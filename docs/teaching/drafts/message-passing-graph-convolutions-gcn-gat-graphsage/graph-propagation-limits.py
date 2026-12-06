@@ -19,7 +19,7 @@ class SymmetricPropagation:
     @classmethod
     def from_edges(cls, nodes, pairs, weights=None, *, loops=True,
                    dtype=torch.float64, device=None):
-        """Each unordered non-loop pair is supplied once; loop weights are one.
+        """Each unordered non-loop pair is given once; loop weights are one.
 
         Zero-weight pairs are allowed. The spectral arguments additionally need
         connectedness and positive degree; construction does not assume them.
@@ -168,7 +168,7 @@ def size_and_variation(operator, features, *, absolute_rank_tolerance=1e-12):
 
 
 def gram_whiten(features, *, ridge=0., tolerance=1e-12):
-    """Equalize retained channel directions using the uncentered Gram matrix.
+    """Equalize the remaining channel directions using the uncentered Gram matrix.
 
     Exact whitening needs full column rank. A positive ridge is a different
     regularized map; no right channel map can restore an erased node direction.

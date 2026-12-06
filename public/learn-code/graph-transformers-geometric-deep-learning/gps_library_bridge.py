@@ -1,7 +1,7 @@
-"""Manual GPS composition versus PyG, using the earlier sparse graph owner.
+"""A GPS layer written out and compared with GPSConv from PyG.
 
-Place graph_library_bridge.py from the Message Passing packet beside this file.
-Requires torch 2.14 and torch-geometric 2.8.0.post1. No dataset or GPU required.
+Place graph_library_bridge.py beside this file.
+Needs torch 2.14 and torch-geometric 2.8.0.post1, but no data and no GPU.
 """
 import json
 import torch

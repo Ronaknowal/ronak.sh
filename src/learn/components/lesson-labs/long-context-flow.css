@@ -1,33 +1,71 @@
 .long-context-lesson.lesson-flow { container-type: inline-size; }
 .long-flow-drawing { margin: 1.5rem 0; padding: 0; min-width: 0; border: 0; background: none; }
 .long-flow-drawing > svg { display: block; width: 100%; height: auto; max-width: 30rem; overflow: visible; }
-.long-flow-drawing > svg text { font-family: var(--font-mono, monospace); }
+.long-flow-drawing > svg text, .long-path-svg text { font-family: var(--font-mono, monospace); }
 .long-flow-drawing figcaption { margin-top: 1rem; color: var(--text-secondary, #bcbcbc); font-size: .9rem; line-height: 1.75; }
 .long-flow-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .long-flow-three > .long-flow-drawing { margin-top: 1rem; }
-@container (max-width: 760px) { .long-flow-three { grid-template-columns: minmax(0, 1fr); } }
 .long-flow-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.long-context-lesson.lesson-flow .flow-select { display:flex; flex-direction:column; gap:.5rem; min-width:0; }
-.long-flow-weights > div { display:grid; grid-template-columns:3rem minmax(0,1fr) 4rem; gap:.75rem; align-items:center; margin:.75rem 0; }
-.long-flow-weights > div > span:nth-child(2) { height:.7rem; background:#baa1e3; }
-.long-context-lesson.lesson-flow .long-figure { border:0; padding:0; background:none; border-radius:0; }
-.long-context-lesson.lesson-flow .long-figure > figcaption { color:var(--text-secondary); font-size:.95rem; margin:0 0 1rem; }
-.long-context-lesson.lesson-flow .katex-mathml { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); clip-path:inset(50%); white-space:nowrap; }
-.long-context-lesson.lesson-flow .neural-equation { min-width:0; max-width:100%; overflow-x:auto; }
-.long-context-lesson.lesson-flow .katex-display { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:.4rem 0; }
-.long-context-lesson.lesson-flow .long-result { padding:0; border:0; background:none; }
-.long-context-lesson.lesson-flow .long-trajectory-grid { grid-template-columns:minmax(0,1fr); }
-.long-context-lesson.lesson-flow .long-trajectory { border:0; background:none; padding:0; }
-.long-context-lesson.lesson-flow .long-attention-bars > div { display:flex; flex-wrap:wrap; gap:.3rem; }
-.long-context-lesson.lesson-flow .long-attention-bars button { position:relative; width:2rem; height:6.25rem; min-width:2rem; flex:0 0 2rem; padding:0; }
-.long-context-lesson.lesson-flow .long-attention-bars button i { background:#baa1e3; }
-.long-context-lesson.lesson-flow .long-attention-bars button[aria-pressed=true] { outline:2px solid #dedede; outline-offset:2px; }
-.long-context-lesson.lesson-flow .long-figure h4 { color:#dedede; font-weight:500; }
-@container(max-width:760px) { .long-context-lesson.lesson-flow .long-measured-panels,.long-context-lesson.lesson-flow .long-path-comparison,.long-flow-two { grid-template-columns:minmax(0,1fr); } }
-
-.long-context-lesson.lesson-flow .long-probabilities i { background:#baa1e3; }
-
-.long-context-lesson.lesson-flow .long-intuition-path svg polyline { stroke:#79c5d8; }
-.long-context-lesson.lesson-flow .long-intuition-path svg circle[fill="#e2b55a"] { fill:#79c5d8; }
-.long-context-lesson.lesson-flow .long-intuition-path svg circle[stroke="#e2b55a"] { stroke:#79c5d8; }
-.long-context-lesson.lesson-flow .long-measured-track i,.long-context-lesson.lesson-flow .long-cost-track i { background:#baa1e3; }
+@container (max-width: 760px) { .long-flow-three { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 40em) { .long-flow-three, .long-flow-two { grid-template-columns: minmax(0, 1fr); } }
+.long-context-lesson.lesson-flow .flow-lab { margin-block: 2rem 2.5rem; }
+.long-context-lesson.lesson-flow .flow-lab > .long-flow-drawing { margin: 0; }
+.long-context-lesson.lesson-flow .flow-select { display: flex; flex-direction: column; gap: .35rem; min-width: min(12rem, 100%); font-size: .9rem; color: var(--flow-muted); }
+.long-context-lesson.lesson-flow .flow-select select { font-size: 1rem; }
+.long-context-lesson.lesson-flow .long-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.long-context-lesson.lesson-flow .flow-controls .long-check { display: flex; gap: .6rem; align-items: center; line-height: 1.5; }
+.long-context-lesson.lesson-flow .flow-controls .long-check input { flex: none; width: 1.4rem; height: 1.4rem; min-height: 0; padding: 0; accent-color: #e2b55a; }
+.long-context-lesson.lesson-flow .katex-mathml { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); white-space: nowrap; }
+.long-context-lesson.lesson-flow .neural-equation { min-width: 0; max-width: 100%; overflow-x: auto; }
+.long-context-lesson.lesson-flow .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .4rem 0; }
+.long-context-lesson.lesson-flow .neural-plot { margin: 1.25rem 0 0; }
+.long-path-svg { display: block; width: 100%; height: auto; max-width: 30rem; }
+.long-path-svg text { font-size: 14px; fill: #dedede; }
+.long-path-svg .long-computed { fill: #baa1e3; }
+.long-path-point { cursor: pointer; }
+.long-drag-handle { cursor: grab; touch-action: none; }
+.long-drag-handle:active { cursor: grabbing; }
+/* Tables: cells wrap at spaces; below its em threshold each row becomes a labelled card. */
+.long-context-lesson .long-table { container: longtable / inline-size; max-width: 100%; min-width: 0; margin: 1.25rem 0 1.5rem; }
+.long-context-lesson .long-table table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.55; }
+.long-context-lesson .long-table caption { text-align: left; font-weight: 600; padding: 0 0 .55rem; line-height: 1.55; color: #ece8df; }
+.long-context-lesson .long-table :is(th, td) { text-align: left; vertical-align: top; padding: .45rem .55rem; border-bottom: 1px solid #3b3b3b; overflow-wrap: normal; word-break: normal; hyphens: manual; font-weight: 400; }
+.long-context-lesson .long-table thead th { color: #cfc9bd; font-weight: 600; }
+.long-context-lesson .long-table tbody th { color: #e8e8e8; }
+.long-context-lesson .long-table-more { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: .5rem 0 0; color: #b9b9b9; }
+.long-context-lesson .long-table-more button { min-height: 44px; color: #e7b74b; border: 1px solid #5a5a5a; background: #161616; padding: .5rem .75rem; font: inherit; cursor: pointer; }
+@container longtable (max-width: 20em) {
+  .long-context-lesson .long-table--20 thead { display: none; }
+  .long-context-lesson .long-table--20 :is(table, caption, tbody, tr, th, td) { display: block; }
+  .long-context-lesson .long-table--20 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .long-context-lesson .long-table--20 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .long-context-lesson .long-table--20 :is(th, td)::before { content: attr(data-label) ": "; color: #b3ada2; }
+}
+@container longtable (max-width: 24em) {
+  .long-context-lesson .long-table--24 thead { display: none; }
+  .long-context-lesson .long-table--24 :is(table, caption, tbody, tr, th, td) { display: block; }
+  .long-context-lesson .long-table--24 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .long-context-lesson .long-table--24 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .long-context-lesson .long-table--24 :is(th, td)::before { content: attr(data-label) ": "; color: #b3ada2; }
+}
+@container longtable (max-width: 30em) {
+  .long-context-lesson .long-table--30 thead { display: none; }
+  .long-context-lesson .long-table--30 :is(table, caption, tbody, tr, th, td) { display: block; }
+  .long-context-lesson .long-table--30 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .long-context-lesson .long-table--30 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .long-context-lesson .long-table--30 :is(th, td)::before { content: attr(data-label) ": "; color: #b3ada2; }
+}
+@container longtable (max-width: 34em) {
+  .long-context-lesson .long-table--34 thead { display: none; }
+  .long-context-lesson .long-table--34 :is(table, caption, tbody, tr, th, td) { display: block; }
+  .long-context-lesson .long-table--34 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .long-context-lesson .long-table--34 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .long-context-lesson .long-table--34 :is(th, td)::before { content: attr(data-label) ": "; color: #b3ada2; }
+}
+@container longtable (max-width: 48em) {
+  .long-context-lesson .long-table--48 thead { display: none; }
+  .long-context-lesson .long-table--48 :is(table, caption, tbody, tr, th, td) { display: block; }
+  .long-context-lesson .long-table--48 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .long-context-lesson .long-table--48 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .long-context-lesson .long-table--48 :is(th, td)::before { content: attr(data-label) ": "; color: #b3ada2; }
+}

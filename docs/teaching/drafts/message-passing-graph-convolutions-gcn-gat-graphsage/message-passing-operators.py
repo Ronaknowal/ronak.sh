@@ -69,7 +69,7 @@ class SparseMeanSage(nn.Module):
     def forward(self, features, edge_index):
         source, target = edge_index
         degree = receiving_degree(target, len(features), features)
-        # An empty incoming list has the declared zero summary.
+        # An empty incoming list has the summary zero.
         mean = incoming_sum(features[source], target, len(features))
         mean = mean / degree.clamp_min(1)[:, None]
         return self.neighbor_projection(mean) + self.own_projection(features)

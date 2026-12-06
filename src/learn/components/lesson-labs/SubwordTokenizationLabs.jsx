@@ -12,6 +12,19 @@ function TokenStrip({ tokens, pair = null }) {
   return tokens.length ? <SpellingSpans pieces={tokens} selected={selected} /> : <p className="subword-empty">Empty sequence</p>;
 }
 
+// A table whose rows become labelled cards in narrow columns, so nothing scrolls sideways.
+function CardTable({ caption, headers, rows }) {
+  return <div className="subword-card-table">
+    <p className="subword-card-caption">{caption}</p>
+    <table aria-label={caption}>
+      <thead><tr>{headers.map(header => <th key={header} scope="col">{header}</th>)}</tr></thead>
+      <tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0
+        ? <th key={j} scope="row" data-label={headers[j]}>{value}</th>
+        : <td key={j} data-label={headers[j]}>{value}</td>)}</tr>)}</tbody>
+    </table>
+  </div>;
+}
+
 function InlineInvestigation({ id, title, children }) {
   return <div data-lab={id}><FlowLab id={id} label={title}>{children}</FlowLab></div>;
 }
@@ -22,16 +35,11 @@ export function BpeMergeLab() {
   const [draft, setDraft] = useState(CLASSIC_BPE_CORPUS);
   const [error, setError] = useState("");
   const [step, setStep] = useState(0);
-  const [query, setQuery] = useState("lowest");
   const model = trainBpe(corpusCounts(corpus), 20);
   const activeStep = Math.min(step, model.merges.length);
   const state = model.states[activeStep];
   const previous = model.states[Math.max(0, activeStep - 1)];
   const nextPair = state.pairs[0];
-  const unseen = [...new Set([...query].filter(char => !model.alphabet.includes(char)))];
-  const queryError = query.includes(BPE_END) ? "Reserved end marker in input." : /\s/u.test(query)
-    ? "Enter one word without whitespace." : unseen.length ? `Unseen characters: ${unseen.join(", ")}. No IDs are invented.` : "";
-  const queryTokens = query && !queryError ? encodeBpe(query, model.merges.slice(0, activeStep)) : [];
   const vocabularySize = new Set([...model.alphabet, ...model.merges.slice(0, activeStep).map(pair => pair.join(""))]).size;
 
   function editCorpus(value) {
@@ -50,7 +58,6 @@ export function BpeMergeLab() {
     setDraft(CLASSIC_BPE_CORPUS);
     setError("");
     setStep(0);
-    setQuery("lowest");
   }
 
   return <InlineInvestigation id="bpe-merge-trainer" title="Build a vocabulary, one merge at a time">
@@ -61,32 +68,51 @@ export function BpeMergeLab() {
       <figcaption>{nextPair ? `White outlines trace next pair ${nextPair.pair.join(" + ")} (weighted count ${format(nextPair.count)}).` : "No adjacent pairs remain."}</figcaption>
     </figure>
     <FlowControls>
-      <FlowSlider name="Completed merges" value={activeStep} min={0} max={model.merges.length} step={1} onChange={setStep} />
-      <button type="button" onClick={() => editCorpus("aaaa aaaa")}>Explore overlapping pairs</button>
-      <button type="button" onClick={reset}>Reset corpus and query</button>
       <label className="subword-text-control" htmlFor={`${id}-corpus`}>Training corpus
         <textarea id={`${id}-corpus`} value={draft} onChange={event => editCorpus(event.target.value)} rows={3} aria-invalid={Boolean(error)} aria-describedby={`${id}-corpus-help`} />
       </label>
+      <button type="button" onClick={() => editCorpus("aaaa aaaa")}>Explore overlapping pairs</button>
+      <button type="button" onClick={reset}>Reset corpus</button>
+      <FlowSlider name="Completed merges" value={activeStep} min={0} max={model.merges.length} step={1} onChange={setStep} />
     </FlowControls>
-    <p id={`${id}-corpus-help`} className="subword-help">Up to 600 Unicode characters, 24 distinct words and 32 characters per word. At most 20 merges are computed in this browser investigation.</p>
     {error && <p role="alert">{error} The diagram still uses the last valid corpus.</p>}
-    <FlowReadout><strong>{activeStep === 0 ? "Initial character state" : `Last merge: ${state.merge.join(" + ")}`}</strong>
-      {activeStep > 0 && `; selected pair count ${format(state.selectedCount)}, actual replacements ${format(previous.totalSymbols - state.totalSymbols)}.`}
-      {` Total pieces ${format(state.totalSymbols)} from ${format(model.states[0].totalSymbols)} initially, including end markers. Dictionary entries: ${vocabularySize}.`}
+    <FlowReadout><strong>{activeStep === 0 ? "Initial characters" : `Merge ${activeStep}: ${state.merge.join(" + ")}`}</strong>
+      {activeStep > 0 && `; pair count ${format(state.selectedCount)}, replacements ${format(previous.totalSymbols - state.totalSymbols)}.`}
+      {` Pieces ${format(state.totalSymbols)} (from ${format(model.states[0].totalSymbols)}), end markers included. Dictionary: ${vocabularySize} entries.`}
     </FlowReadout>
     <NeuralTable caption="Which neighbors occur most often? Equal counts follow the fixed spelling order explained above."
       headers={["Neighboring pieces", "Occurrences in the training text"]} rows={state.pairs.slice(0, 8).map(row => [row.pair.join(" + "), format(row.count)])} />
     {state.pairs.length > 8 && <p>{state.pairs.length - 8} further candidates have lower priority.</p>}
+    <p id={`${id}-corpus-help`} className="subword-help">The corpus box takes up to 600 characters, 24 distinct words and 32 characters per word; at most 20 merges are computed.</p>
+  </InlineInvestigation>;
+}
+
+// Encoding reads a saved artifact: the ranks learned from the lesson's four-word corpus.
+const SAVED_BPE = trainBpe(corpusCounts(CLASSIC_BPE_CORPUS), 20);
+
+export function BpeQueryLab() {
+  const id = useId();
+  const [query, setQuery] = useState("lowest");
+  const [ranks, setRanks] = useState(5);
+  const saved = SAVED_BPE.merges.slice(0, ranks);
+  const unseen = [...new Set([...query].filter(char => !SAVED_BPE.alphabet.includes(char)))];
+  const queryError = query.includes(BPE_END) ? "Reserved end marker in input." : /\s/u.test(query)
+    ? "Enter one word without whitespace." : unseen.length ? `Unseen characters: ${unseen.join(", ")}. No IDs are invented.` : "";
+  const queryTokens = query && !queryError ? encodeBpe(query, saved) : [];
+  return <InlineInvestigation id="bpe-saved-rank-encoder" title="Encode a new word with saved ranks">
     <figure className="subword-figure" data-figure="bpe-query-pieces">
+      <span className="subword-figure-label">{query ? `“${query}” with ${ranks === 0 ? "no saved ranks" : `ranks 0–${ranks - 1}`}` : "No word entered"}</span>
       {queryError ? <p role="status">{queryError}</p> : <TokenStrip tokens={queryTokens} />}
-      <figcaption>New-word encoding under the current saved-rule prefix.</figcaption>
+      <figcaption>Ranks are applied lowest first. Typing a word never adds a rank.</figcaption>
     </figure>
-    <FlowControls><label className="subword-text-control" htmlFor={`${id}-query`}>Encode a new word
-      <input id={`${id}-query`} value={query} maxLength={64} onChange={event => setQuery([...event.target.value].slice(0, 32).join(""))} aria-invalid={Boolean(queryError)} />
-    </label></FlowControls>
-    <p>The word above uses the rules learned so far. Editing it does not teach the tokenizer new rules. With the original corpus and query, five merges turn lowest into low + est&lt;/w&gt;. Reset restores that example.</p>
-    <NeuralTable caption="Learned merge ranks used by the query" headers={["Rank", "Learned pair"]}
-      rows={model.merges.slice(0, activeStep).map((pair, rank) => [rank, pair.join(" + ")])} />
+    <FlowControls>
+      <label className="subword-text-control" htmlFor={`${id}-query`}>Encode a new word
+        <input id={`${id}-query`} value={query} maxLength={64} onChange={event => setQuery([...event.target.value].slice(0, 32).join(""))} aria-invalid={Boolean(queryError)} />
+      </label>
+      <FlowSlider name="Saved ranks used" value={ranks} min={0} max={SAVED_BPE.merges.length} step={1} onChange={setRanks} />
+    </FlowControls>
+    <NeuralTable caption="Saved ranks available to the query" headers={["Rank", "Learned pair"]}
+      rows={saved.map((pair, rank) => [rank, pair.join(" + ")])} />
   </InlineInvestigation>;
 }
 
@@ -135,7 +161,7 @@ export function WordPieceLab() {
       <button type="button" onClick={reset}>Reset word and vocabulary</button>
     </FlowControls>
     {error && <p role="alert">{error}</p>}
-    <NeuralTable caption="Greedy decisions, including a failed attempt" headers={["Start position", "Remaining spelling", "Valid candidates", "Committed piece"]}
+    <CardTable caption="Greedy decisions, including a failed attempt" headers={["Start position", "Remaining spelling", "Valid candidates", "Committed piece"]}
       rows={result.steps.map(step => [step.start, step.remaining, step.matches.map(match => match.token).join(", ") || "None", step.selected || "Failure → whole-word [UNK]"])} />
     <p><strong>Does any complete vocabulary path exist?</strong> {alternative === null ? "No." : alternative.length ? alternative.join(" | ") : "Empty input needs no pieces."}</p>
     <p>{result.failed && alternative ? "A valid alternative exists, but finding it requires revisiting the greedy choice. WordPiece does not perform that search." : result.failed ? "The available pieces cannot spell this input under the start/continuation rules." : "Here greedy commitment reaches a complete path. A different vocabulary can change that."}</p>

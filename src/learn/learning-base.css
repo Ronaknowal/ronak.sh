@@ -735,7 +735,7 @@
   margin: 0;
   color: #ebebeb;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(min(2rem, 12vw), 4vw, 3rem);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1.04;

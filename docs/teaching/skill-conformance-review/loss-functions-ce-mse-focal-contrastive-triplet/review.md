@@ -262,3 +262,41 @@ Build: `dist-review103` on http://localhost:4798 (build started 2026-12-03 22:11
   - **Source.** `find-jsx-comma-text.mjs` is clean on the three topic `.jsx` files. The topic sources, CSS and downloads have no JSX line-break run-ons and no control bytes. Every TeX string sits inside `InlineMath` or `MathBlock`.
   - **Controls.** Triplet handles (largest gap 899 px at 1280 against a 900 px screen), regression, focal and triplet margin are within one screen. The exceptions are defects 1 and 2.
 - **6. Ledger.** The revision-9 proposal lists 16 content files. All 16 raw-byte SHA-256 hashes match the current files.
+
+## Corrections (closure round 4)
+
+Fixed 2026-12-04. Built as `dist-fix-dl03` and served on port 7060; both were removed afterwards. Checked in Edge with a real 32 px default font at 390, 768 and 1280 px, under the single control-distance rule in the fix brief: the gap from a control to the nearest edge of each thing it changes, against the full viewport height.
+
+1. **Threshold lab (`#loss-decisions`): fixed.** The order is now strip, specimen, threshold slider, objective buttons, confusion grid, readout. The readout is shorter: the counts and the range of thresholds that give the same decisions. The sentences on metrics that stay fixed and on clicking a dot were removed because the paragraph above the lab already says both; the per-objective metrics are in the results table. The readout also no longer states the highest threshold that catches all 12 nines, which the investigation asks the learner to find.
+   - Largest gap from any of the 120 dots to anything it changes: 124 px at 390 and 191 px at 768 and 1280.
+   - Largest gap from the slider or an objective button: 706 px at 390 (last objective button to the strip), 430 px at 768 and 1280.
+2. **InfoNCE lab: small change made before the rule was simplified, and kept.** The temperature slider now comes before the case buttons, and the case names are shorter ("positive leads", "negative leads", "all tied"); the similarities are shown in the rows. Largest gap: 388 px at 390.
+3. **Open: triplet board at 1280, not changed.** With the opening points, the highest handle (n2) is 915 px from the readout it changes, against 900 px; the closure recheck measured 899 px. Dragging a handle higher makes the gap larger. The round-4 request was to change nothing else, so this is left for the coordinator. At 768 the same gap is 864 px of 1,024, and at 390 it is 671 px of 844, both measured from the opening points.
+
+Page checks: confusion grid 0 issues over 303 states per width; `sweepall.cjs` 0 issues and 0 page errors over 1,449 states per width; `practice-leak-check.cjs` 0 hits over 1,893 states; `pagebreak.cjs` 0 mid-word splits at any width; page overflow 0 px. The reviewer's `board.cjs` was not rerun, because the triplet board did not change.
+
+Evidence: `C:/Users/ronak/AppData/Local/Temp/claude/ac4861d101058b57/701e4fc4-ad79-4ae0-8fb2-6895880c08a5/scratchpad/fix-dl03/final4/` (`neargap.out`, `neargap.json`, `round3.out`, `sweepall-*.out`, `leak.out`, `pagebreak.out`, screenshots); probe `tools/neargap.cjs`.
+
+## Closure recheck (round 4)
+
+2026-12-04, independent reviewer. Verdict: **ACCEPT**. No blocking defect.
+
+Build: `dist-review112` on http://localhost:4796 (build started 12:30:08). Every topic source is older; the latest is `loss-functions-labs.css` at 00:50:45. Edge, 32 px default font, 390, 768 and 1280. Evidence: `scratchpad/closure/r112a/` (`gap.cjs`, `gapT.cjs`, `gapT-loss-fu-*.json`, `sweep-*-texts.txt`, `sweep3.cjs`, `vals3.py`, `leak3.py`, `hashes.py`, `shots/`). The later dropout sweep overwrote `sweep-<w>.json` for this topic; the loss totals are below.
+
+- **Threshold lab: closed.** The order is strip, specimen, slider, objective buttons, confusion grid, readout.
+  - 663 states per width (3 objectives × 101 thresholds, plus 3 × 120 dots at 0.5) were recomputed from the stored probabilities. Counts, confusion cells, the range to six decimals, and the specimen's source, digit, probability and verdict are all correct.
+  - Largest gap over all 124 controls: 706 px at 390, 430 px at 768 and 1280.
+- **InfoNCE lab: closed.** 120 states per width recomputed: shares and loss are correct. Largest gap: 388 px at 390, 254 px at 768 and 1280.
+- **Other labs.** All gaps are under one screen from the opening points. The n2 handle measured 899 px at 1280 here (915 px in the fixer's measurement); the coordinator accepts it as minor.
+- **Regressions.** 2,184 lab states per width: 0 label, overflow or literal-value issues. Page overflow on direct load is 0 and there are no console errors. The leak scan of the 390 px states finds only coincidental digits in unrelated readouts; no practice phrase appears. `find-jsx-comma-text.mjs` is clean.
+- **Ledger.** All 16 content-file hashes match. Some hashes in the `implementation.reviewedFiles` block no longer match; see minor 3.
+
+Minor, not blocking:
+
+1. Threshold lab at threshold 0 with "Cross-entropy" or "Positive weight 9": the readout says "Any threshold above 0 and up to 0 gives the same decisions". The smallest probability (6 × 10⁻⁸ or less) rounds to 0. The sentence was already there in round 3. Fix: omit the range when its upper end rounds to 0.
+2. Triplet board at 1280: the accepted n2 handle distance.
+3. `implementation.reviewedFiles` in the ledger proposal lists 9 files whose hashes have changed and 1 file that no longer exists (`recorded-output.txt`). Refresh it, or confirm it is meant as a record of the earlier review.
+
+## Coordinator follow-up (2026-12-04)
+
+The threshold readout no longer prints a range whose upper end rounds to 0 (`LossFunctionsLabs.jsx`). Checked on dist-review114 at 390, 768 and 1280 with a 32 px default font at thresholds 0, 0.5 and 1. Accepted as minor: the triplet board's highest handle at 1280 with 32 px text is about one screen (899–915 px, limit 900) from its readout.

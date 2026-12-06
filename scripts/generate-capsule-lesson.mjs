@@ -28,7 +28,7 @@ const rendered = renderPreparedLesson(manuscript, { preserveOpeningFrom: `src/le
 ], additions: [
   ['Derive the two directions separately.','<CapsuleSensitivityFigure />'],
   ['Do not read the output as', '<CapsuleSquashLab />'],
-  ['Save [capsule-learning.py]', '<CapsuleProgram /><Prose>The complete source below is deferred until you open it. The CSV, import helper and mechanics program are available beside it; save these linked files in one directory for the documented local commands.</Prose><p><a href={capsuleAsset + "native-verification.json"}>Actual execution, environment and numerical checks</a> · <a href={capsuleAsset + "calculated-inputs.json"}>Complete measured record</a></p>'],
+  ['Save [capsule-learning.py]', '<CapsuleProgram /><Prose>The complete source below is deferred until you open it. The CSV, import helper and mechanics program are available beside it; save these linked files in one directory for the documented local commands.</Prose><p><a href={capsuleAsset + "calculated-inputs.json"}>Measured results</a></p>'],
   ['This is an exact calculation **because**', '<CapsuleGeometryFigure />'],
   ['The resemblance to [Gaussian-mixture EM]', '<CapsuleEMLab /><CapsuleProgram file="capsule-mechanics.py" title="Read the complete NumPy routing, derivative, geometry and EM program" />'],
   ['The paired route compares', '<CapsuleProgram file="author-checks.py" title="Read the independent NumPy encoder and saved-state comparison" />'],

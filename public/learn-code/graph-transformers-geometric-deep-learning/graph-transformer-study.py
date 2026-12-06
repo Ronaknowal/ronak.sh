@@ -1,4 +1,4 @@
-"""Offline graph-structure study. This is a small teaching model, not Graphormer/GPS."""
+"""Trains four small models on the karate club network. Nothing is downloaded."""
 import json
 from pathlib import Path
 import numpy as np

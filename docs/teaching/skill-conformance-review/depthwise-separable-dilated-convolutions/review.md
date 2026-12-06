@@ -277,3 +277,43 @@ Fixer, 2026-12-03. Build `dist-fix-dl11` served on http://localhost:7067 and che
   - Page overflow is 0 and there are no page errors at 390, 768 and 1280.
   - `node scripts/find-jsx-comma-text.mjs` is clean on the topic and the labs file.
   - Rendered text has no raw `_`, `^`, braces or TeX, and none of the words undefined, null, NaN or Infinity. The revision-word hits are plain uses only: "original image" coordinates and "earlier positions" for causal padding.
+
+## Closure recheck (round 2)
+
+Closure reviewer, 2026-12-04 (independent; did not write the fixes). **Verdict: ACCEPT.** All five material defects from the first closure are closed, and I found no regression. Two minor notes remain.
+
+Build checked: `dist-review102` on http://localhost:4793, build started 2026-12-03 21:50:09. Every topic source is older (latest: `depthwise-flow.css`, 21:19:45), and the dist copies of all 11 public files are byte-identical to `public/`. Every browser check was a DIRECT load in Edge with a real 32 px default font. Evidence is in `scratchpad/closure/dl11r2/`.
+
+### Listed items
+
+1. **TeX (line 42): closed.** No odd-backslash escapes or control bytes in the topic, the Depthwise lab files or the data module. All 203 KaTeX nodes are free of `.katex-error`, "imes" and "rac" at 390, 768 and 1280.
+2. **`direct-loop-reference.py`: closed.**
+   - An AST diff against HEAD's `author-checks.py` shows only the `practice` entry removed and the output file renamed. The docstring also differs.
+   - My rerun (Python 3.12.8, NumPy 2.4.4, PyTorch 2.6.0, run on the CPU) wrote a JSON byte-identical to the published file. Stdout matches the round-1 run and HEAD's programme; no stdout file is published.
+   - The JSON equals HEAD's results minus `practice`, so the provenance note's environment statement is accurate.
+   - No public file contains "practice", `hard_swish_neg2` or a practice answer.
+3. **File names: closed.** The page shows `grouped-equivalence-check.py`, `run-factorization.txt` and `svd-factor-excerpt.py`. No `-example-NN` name remains. The §4 snippet still prints its stated shapes and `True`.
+4. **Line 469 and practice 8: closed.** The rank-9 maximum in `calculated-inputs.json` is 1.7166 × 10⁻⁵. Practice 8 recomputes to 20,736, 2,592 and 432 weights, reading 48, 6 and 1 channels.
+5. **Leak check of all ten practices: clean.** `leak2.py` recomputes every answer, then searches the body, drawing labels, accessible names, lab states, programmes, results, provenance note and lab sources. I read every hit, and all are coincidental (for example the coverage lab's rates stop at 6, so practice 3's rates 3 and 7 are unreachable).
+6. **Mid-word splits and overflow: closed.** Page overflow is 0 at all three widths. No prose or table word splits. At 390 the remaining splits are a long code identifier and a long file name that cannot fit on one line, plus minor note 1.
+7. **Redesigned labs: correct and legible.**
+   - Context lab: all 1,066 states match an independent calculation.
+   - Kernel lab: all 384 states match the stored weights and an independent SVD truncation (largest difference 5 × 10⁻⁷), including the two-decimal cells, "≈0" and the accessible names.
+   - Digit lab: 11 states (four multipliers, seven pixel edits) match a PyTorch forward pass to four decimals. The image and bars sit side by side, and the pixels are 24 px squares at 390. The prose after the lab matches it.
+   - Label check: 0 issues over 305 context and 384 kernel states at each of 390, 768 and 1280. The smallest label in these two labs is 13.54 px.
+   - Control distance, under the 2026-12-04 gap rule: the largest gap from any control to anything it changes is 775 px at 390 (screen 844) and 745 px at 1280 (screen 900), both in the boundary lab.
+8. **Regressions: none.** 41 other drawings have 0 label issues at each width, with a smallest label of 12.50 px at 390. The JSX comma and run-on scans are clean. Process-word and "older/newer" hits all have their plain meaning. There are no page errors.
+9. **Ledger: correct.** All 23 revision-8 content hashes match the raw bytes. The `implementation.reviewedFiles` list is still the October one, so 9 of its 45 entries are out of date. Refresh it when the implementation phase is closed.
+
+### Minor (do not block)
+
+1. **Shared reader header.** At 390 px with a 32 px font the page title breaks as "Convolution / s". The title is 64 px with `overflow-wrap: anywhere`, so this is a shared style, not this topic. Fix: a smaller title size at narrow widths.
+2. The stale `reviewedFiles` entries in item 9.
+
+### Coverage limits
+
+- The full grid sweep of the six unchanged labs was not repeated: those runs crashed or hung. For their leak check I reused the 5,375 states collected in the first closure, after confirming that each lab's current default drawing is among them.
+- The context lab's 1,066 states were checked numerically but not text-searched for leaks. Its labels follow one fixed template, which I read.
+- The page-wide word-split scan ran before the two lazy labs (digit and kernel) had mounted. I checked those two for splits from the 390 px screenshots.
+- Gaps were measured with each slider at both ends and its default, from every choice-button state. In the digit lab that covered six selected pixels for each multiplier.
+- The digit lab's numbers were checked in the 11 states above, not in every reachable image.

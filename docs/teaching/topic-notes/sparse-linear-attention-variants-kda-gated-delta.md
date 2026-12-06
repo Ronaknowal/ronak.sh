@@ -36,3 +36,16 @@ The receiving author may adapt, split, defer or reject this addition with an act
 coverage/pedagogy reason. Record its resolution here when consumed. Existing
 accepted lessons/scientific receipts remain unchanged, and the older destination
 note stays immutable because it belongs to a frozen accepted checkpoint.
+
+## Resolution (2026-12-04)
+
+**Added, in a short form.** Section 8 of the lesson now has "Deeper: forget each
+feature at its own rate, then correct", right after the unit-key delta example.
+
+- Checked sources: Kimi Linear paper v1, Eq. 1 (section 3), section 2.2 and section 4;
+  Qwen3-Next model card (48 layers, three Gated DeltaNet layers for each attention layer).
+- It shows one two-feature case with the two possible orders of forgetting and
+  correcting (reads 3 and 2.22), the KDA equation, and the per-head versus per-feature
+  decay.
+- Not added: scratch code, a library run or a benchmark. The lesson promises none of
+  them, and the recurrent lessons already teach gates.

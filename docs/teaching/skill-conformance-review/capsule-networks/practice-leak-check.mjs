@@ -45,6 +45,8 @@ const state = loadCapsuleWeights(bytes.buffer.slice(bytes.byteOffset, bytes.byte
   const only5 = decodeCapsules(edit(selected, [[5, -.15]]), selected, state);
   const masked = decodeCapsules(edit((selected + 1) % 10, [[2, .15], [5, -.15]]), selected, state);
   answers.p8 = { source: sample.source_id, label: sample.label, selected, jointMax: maxAbs(joint.map((v, i) => v - base[i])), only2Max: maxAbs(only2.map((v, i) => v - base[i])), only5Max: maxAbs(only5.map((v, i) => v - base[i])), sumOfSinglesMax: maxAbs(only2.map((v, i) => v + only5[i] - 2 * base[i])), nonAdditivity: maxAbs(joint.map((v, i) => v - base[i] - (only2[i] - base[i]) - (only5[i] - base[i]))), maskedMax: maxAbs(masked.map((v, i) => v - base[i])) };
+  const twice = edit(selected, [[2, .3], [5, -.3]]), doubled = decodeCapsules(twice, selected, state);
+  Object.assign(answers.p8, { doubledMax: maxAbs(doubled.map((v, i) => v - base[i])), doubledDeparture: maxAbs(doubled.map((v, i) => v + base[i] - 2 * joint[i])), editedLength: norm(edit(selected, [[2, .15], [5, -.15]])[selected]), lengths: encoded.lengths.map(v => Number(v.toFixed(4))) });
 }
 console.log(JSON.stringify(answers, null, 1));
 
@@ -52,11 +54,12 @@ console.log(JSON.stringify(answers, null, 1));
 const targets = {
   length: [['P1 length, three children', answers.p1.lengthThree]],
   share: answers.p2.after.map((value, i) => [`P2 parent ${i + 1} share`, value]),
+  editedLength: [['P8 edited length', answers.p8.editedLength]],
   margin: [['P3 coefficient', answers.p3.coefficient], ['P3 total', answers.p3.total], ...answers.p3.terms.map((value, i) => [`P3 term ${i + 1}`, value])],
   emMass: [['P7 mass', answers.p7.correct.mass], ['P7 in-place round-3 mass', answers.p7.inPlaceRound3.mass]],
   emMean: [['P7 mean', answers.p7.correct.mean], ['P7 in-place round-3 mean', answers.p7.inPlaceRound3.mean]],
   emVariance: [['P7 variance', answers.p7.correct.variance]],
-  latent: [['P8 joint max', answers.p8.jointMax], ['P8 only coordinate 2', answers.p8.only2Max], ['P8 only coordinate 5', answers.p8.only5Max], ['P8 non-additivity', answers.p8.nonAdditivity]],
+  latent: [['P8 joint max', answers.p8.jointMax], ['P8 only coordinate 2', answers.p8.only2Max], ['P8 only coordinate 5', answers.p8.only5Max], ['P8 non-additivity', answers.p8.nonAdditivity], ['P8 doubled max', answers.p8.doubledMax], ['P8 doubled departure', answers.p8.doubledDeparture]],
 };
 const hits = [];
 let states = 0;
@@ -89,6 +92,7 @@ for (const [index, sample] of metadata.examples.entries()) {
     const shift = label => encoded.capsules.map((row, c) => row.map((v, i) => v + (c === label && i === coordinate ? delta : 0)));
     const edited = decodeCapsules(shift(selected), selected, state), masked = decodeCapsules(shift(maskedOut), selected, state);
     states++;
+    inspect('latent', `source ${index} length`, 'editedLength', [n(norm(shift(selected)[selected]), 5)]);
     inspect('latent', `source ${index}, coordinate ${coordinate}, delta ${delta}`, 'latent', [n(Math.max(...edited.map((v, i) => Math.abs(v - base[i]))), 8), n(Math.max(...masked.map((v, i) => Math.abs(v - base[i]))), 8), ...edited.map((v, i) => n(v - base[i], 7))]);
   }
 }
@@ -104,6 +108,6 @@ hits.slice(0, 20).forEach(h => console.log('  HIT', h.lab, '|', h.state, '|', h.
 // ---------- 3. body text outside the practice section ----------
 const source = readFileSync('src/learn/data/topics/capsule-networks.jsx', 'utf8');
 const body = source.slice(0, source.lastIndexOf('9. Practice: implement')) + source.slice(source.lastIndexOf('10. Continue and learn'));
-const phrases = ['(0,2), and', '(−3,−2)', '(-3,-2)', '.59091', '13/22', '(1,2,.5)', '1,2,.5', '.23122', '.2312', '.62853', '.14024', '12\\times12', '12×12', '=.072', '.072 times', '.0144', '.0098', '.0648', '.089"', '.24 and .46', '.24/.46', 'best-of-ten', 'smallest reconstruction error', 'lowest reconstruction error', 'q\\leftarrow', 'in place', '.6 and .2', '.6,.2', '1.75', '1.6875', '1.1071', '+.15', '−.15', '-.15', '0.15', 'coordinates 2 and 5', 'additiv', '0.2689', '.26894', '0.7311', 'inference reconstruction', 'again and again'];
+const phrases = ['(0,2), and', '(−3,−2)', '(-3,-2)', '.59091', '13/22', '(1,2,.5)', '1,2,.5', '.23122', '.2312', '.62853', '.14024', '12\\times12', '12×12', '=.072', '.072 times', '.0144', '.0098', '.0648', '.089"', '.24 and .46', '.24/.46', 'best-of-ten', 'smallest reconstruction error', 'lowest reconstruction error', 'q\\leftarrow', 'in place', '.6 and .2', '.6,.2', '1.75', '1.6875', '1.1071', '+.15', '−.15', '-.15', '0.15', 'coordinates 2 and 5', 'additiv', '0.2689', '.26894', '0.7311', 'inference reconstruction', 'again and again', '.8296', '.2286', '.0359', 'recomputed class 4', 'doubling both', '(a,0)', 'a=3', '-3y'];
 const found = phrases.filter(p => body.includes(p));
 console.log('practice phrases in body:', found.length ? found : 'none');

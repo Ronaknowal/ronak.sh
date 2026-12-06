@@ -1,4 +1,4 @@
-"""Constructed mechanisms with analytical or exhaustive numerical cross-checks."""
+"""The small worked examples of the lesson, each checked a second way."""
 import json
 from pathlib import Path
 import numpy as np
@@ -50,7 +50,7 @@ def run():
               'shift_then_reflect': (reflection @ rotation @ signal).tolist(),
               'reflect_then_shift': (rotation @ reflection @ signal).tolist(), 'tied_matrix': tied.tolist(),
               'tied_output': (tied @ signal).tolist(),
-              'constant_input_false_null': float(np.max(np.abs((reflection @ rotation - rotation @ reflection) @ np.ones(4))))}
+              'constant_input_difference': float(np.max(np.abs((reflection @ rotation - rotation @ reflection) @ np.ones(4))))}
     points = np.array([[0., 0., 0.], [1., 0., 0.], [0., 2., 0.]])
     updated = geometric_update(points)
     transform = np.array([[0., -1., 0.], [1., 0., 0.], [0., 0., 1.]])

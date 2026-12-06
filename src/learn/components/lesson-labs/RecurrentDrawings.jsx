@@ -197,12 +197,12 @@ export function GruBlendDrawing({ old = .8, retain = .75, candidate = -.4 }) {
   </RecurrentDrawing>;
 }
 
-export function GruResetDrawing({ hidden = [1, 2], reset = [.2, .8], matrix = [[1, 2], [3, 4]], bias = [.5, -.5] }) {
+export function GruResetDrawing({ hidden = [1, 2], reset = [.2, .8], matrix = [[1, 2], [3, 4]], bias = [.5, -.5], selected, children }) {
   const scaled = hidden.map((v, i) => v * reset[i]);
   const affine = x => matrix.map((row, i) => row.reduce((s, w, j) => s + w * x[j], bias[i]));
   const before = affine(scaled), unscaled = affine(hidden), after = unscaled.map((v, i) => v * reset[i]);
   const sums = resetAfter => resetAfter ? unscaled : before;
-  return <div className="flow-columns-2">{[false, true].map(resetAfter => <RecurrentDrawing key={String(resetAfter)} name={resetAfter ? 'gru-reset-after' : 'gru-reset-before'} height={resetAfter ? 520 : 440} label={`${resetAfter ? 'Reset after matrix and hidden bias' : 'Reset before matrix'}. Row sums (${sums(resetAfter).map(v => number(v)).join(', ')}); recurrent contribution (${(resetAfter ? after : before).map(v => number(v)).join(', ')}). Each matrix row mixes both source coordinates.`}>
+  const panel = resetAfter => <RecurrentDrawing name={resetAfter ? 'gru-reset-after' : 'gru-reset-before'} height={resetAfter ? 520 : 440} label={`${resetAfter ? 'Reset after matrix and hidden bias' : 'Reset before matrix'}. Row sums (${sums(resetAfter).map(v => number(v)).join(', ')}); recurrent contribution (${(resetAfter ? after : before).map(v => number(v)).join(', ')}). Each matrix row mixes both source coordinates.`}>
     {arrow => <>
       <RecurrentLabel y={24}>{resetAfter ? 'reset after mixing + hidden bias' : 'reset before mixing'}</RecurrentLabel>
       <RecurrentArray x={100} y={58} values={hidden} cell={70} label="previous hidden" />
@@ -219,6 +219,7 @@ export function GruResetDrawing({ hidden = [1, 2], reset = [.2, .8], matrix = [[
       {matrix.map((row, r) => row.map((w, c) => <g key={`${r}:${c}`}><rect x={100 + c * 70} y={250 + r * 32} width="70" height="32" fill="none" stroke={palette.learned} /><RecurrentLabel x={135 + c * 70} y={271 + r * 32}>{number(w, 2)}</RecurrentLabel></g>))}
       <RecurrentLabel x={283} y={242} color="learned">+ b</RecurrentLabel>
       {bias.map((v, r) => <g key={r}><rect x={252} y={250 + r * 32} width="62" height="32" fill="none" stroke={palette.learned} /><RecurrentLabel x={283} y={271 + r * 32}>{number(v, 2)}</RecurrentLabel></g>)}
+      {selected && <rect x={(selected[0] === 'w' ? 100 + Number(selected[2]) * 70 : 252) + 3} y={253 + Number(selected[1]) * 32} width={selected[0] === 'w' ? 64 : 56} height="26" fill="none" stroke={palette.ink} strokeWidth="2" />}
       <RecurrentWire points={[[170, 314], [170, 352]]} arrow={arrow} />
       <RecurrentArray x={100} y={354} values={sums(resetAfter).map(v => number(v, 3))} cell={70} label="" />
       <RecurrentLabel x={92} y={375} anchor="end">row sums</RecurrentLabel>
@@ -228,7 +229,8 @@ export function GruResetDrawing({ hidden = [1, 2], reset = [.2, .8], matrix = [[
       </>}
       <RecurrentLabel y={resetAfter ? 490 : 418} color="computed">contribution ({(resetAfter ? after : before).map(v => number(v, 3)).join(', ')})</RecurrentLabel>
     </>}
-  </RecurrentDrawing>)}</div>;
+  </RecurrentDrawing>;
+  return <div className="recurrent-reset-compare"><div>{panel(false)}</div><div className="recurrent-reset-controls">{children}</div><div>{panel(true)}</div></div>;
 }
 
 export function RecurrentGateFigure() {
@@ -303,11 +305,11 @@ export function RecurrentBoundaryFigure({ boundary = 2 }) {
   </RecurrentDrawing>;
 }
 
-export function RecurrentOwnershipFigure({ swapped = false }) {
+export function RecurrentOwnershipFigure({ swapped = false, boundary = 2 }) {
   return <RecurrentDrawing name="recurrent-state-owners" height={333} label={`Two streams A and B own distinct states. Next batch rows are B,A. ${swapped ? 'Passing state rows in their old order gives the wrong owner to each input.' : 'Reordering both inputs and state rows preserves stream identity.'}`}>
     {arrow => <>
       <RecurrentLabel y={25}>old batch: A, B · new batch: B, A</RecurrentLabel>
-      <RecurrentArray x={20} y={76} values={['state A']} cell={118} label="saved row 0" /><RecurrentArray x={202} y={76} values={['state B']} cell={118} label="saved row 1" />
+      <RecurrentArray x={20} y={76} values={[`A after ${boundary}`]} cell={118} label="saved row 0" /><RecurrentArray x={202} y={76} values={[`B after ${boundary}`]} cell={118} label="saved row 1" />
       <RecurrentWire points={[[79, 110], [79, 145], [swapped ? 79 : 261, 217]]} arrow={arrow} />
       <RecurrentWire points={[[261, 110], [261, 145], [swapped ? 261 : 79, 217]]} arrow={arrow} />
       <RecurrentArray x={20} y={231} values={['input B']} cell={118} role="input" /><RecurrentArray x={202} y={231} values={['input A']} cell={118} role="input" />
@@ -364,7 +366,7 @@ export function LstmJacobianFigure() {
       <RecurrentWire points={[[53, 122], [53, 192], [169, 250]]} arrow={arrow} />
       <RecurrentWire points={[[169, 250], [169, 192], [286, 122]]} arrow={arrow} />
       <RecurrentLabel x={111} y={69} color="computed">.746494</RecurrentLabel><RecurrentLabel x={230} y={69} color="computed">.746494</RecurrentLabel>
-      <RecurrentLabel x={100} y={240} anchor="end" color="computed">.318697</RecurrentLabel><RecurrentLabel x={251} y={211} color="computed">.458119</RecurrentLabel>
+      <RecurrentLabel x={86} y={190} anchor="start" color="computed">.318697</RecurrentLabel><RecurrentLabel x={251} y={211} color="computed">.458119</RecurrentLabel>
       <RecurrentLabel y={334}>direct product .557253</RecurrentLabel><RecurrentLabel y={362}>plus feedback product .146001</RecurrentLabel><RecurrentLabel y={400}>rounded fixed-J illustration: .703254</RecurrentLabel>
     </>}
   </RecurrentDrawing>;
@@ -442,7 +444,7 @@ export function GruCandidateFigure() {
   </RecurrentDrawing>;
 }
 
-export function RecurrentPlot({ title, xLabel, yLabel, xDomain, yDomain, series, marker }) {
+export function RecurrentPlot({ title, xLabel, yLabel, xDomain, yDomain, series }) {
   const x = value => 43 + 184 * (value - xDomain[0]) / (xDomain[1] - xDomain[0]);
   const y = value => 231 - 199 * (value - yDomain[0]) / (yDomain[1] - yDomain[0]);
   const labels = series.map((line, index) => ({ index, desired: y(line.values.at(-1)[1]) + 4 })).sort((a, b) => a.desired - b.desired);
@@ -450,10 +452,9 @@ export function RecurrentPlot({ title, xLabel, yLabel, xDomain, yDomain, series,
   const excess = Math.max(0, labels.at(-1).at - 231);
   labels.forEach(label => { label.at -= excess; });
   return <div>
-    <RecurrentDrawing name={title.toLowerCase().replace(/[^a-z0-9]+/g, '-')} height={287} label={`${title}. Horizontal ${xLabel}, vertical ${yLabel}. Lines are labelled at their endpoints; dots are the plotted samples.${marker !== undefined ? ` Dotted vertical line marks position ${marker}.` : ''}`}>
+    <RecurrentDrawing name={title.toLowerCase().replace(/[^a-z0-9]+/g, '-')} height={287} label={`${title}. Horizontal ${xLabel}, vertical ${yLabel}. Lines are labelled at their endpoints; dots are the plotted samples.`}>
       {() => <>
         <path d="M43 30 V231 H230" stroke="#969696" fill="none" />
-        {marker !== undefined && <path d={`M${x(marker)} 32 V231`} stroke="#e4e4e4" strokeDasharray="2 4" fill="none" />}
         {[0, .5, 1].map(f => <g key={f}><RecurrentLabel x={43 + f * 184} y={255}>{number(xDomain[0] + f * (xDomain[1] - xDomain[0]), 2)}</RecurrentLabel><RecurrentLabel x={36} y={235 - f * 199} anchor="end">{number(yDomain[0] + f * (yDomain[1] - yDomain[0]), 2)}</RecurrentLabel></g>)}
         {series.map((line, i) => { const last = line.values.at(-1), baseline = labels.find(l => l.index === i).at; return <g key={line.label}>
           <polyline fill="none" stroke={line.color} strokeWidth="2" strokeDasharray={line.dashed ? '5 4' : undefined} points={line.values.map(p => `${x(p[0])},${y(p[1])}`).join(' ')} />

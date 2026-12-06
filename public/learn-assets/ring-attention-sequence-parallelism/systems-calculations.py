@@ -1,4 +1,4 @@
-"""Exact ownership/pair counts and an explicitly hypothetical hardware cost model."""
+"""Count allowed pairs per owner, and estimate bytes and times from assumed speeds."""
 from pathlib import Path
 import json
 import numpy as np
@@ -59,7 +59,7 @@ def cost(local_length, ranks, query_heads=8, kv_heads=2, head_width=64, element_
 
 
 def main():
-    examples = [work_counts(length, ranks, kind, tile) for length, ranks in [(16, 4), (12, 3)]
+    examples = [work_counts(16, 4, kind, tile)
                 for kind in ["contiguous", "striped", "zigzag"] for tile in [1, 2, 4]]
     costs = [cost(c, 4) for c in [128, 1024, 4096]]
     strong = [cost(4096 // ranks, ranks) for ranks in [1, 2, 4, 8, 16]]

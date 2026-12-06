@@ -1,8 +1,8 @@
-"""Optional, unexecuted checkpoint application; reads local files only.
+"""Extract DINOv2 features from your own images, using a checkpoint on disk.
 
-Requirements: PyTorch, Transformers, Pillow, NumPy. See lesson §8.
-Example: python inspect-pretrained-features.py --checkpoint ./dinov2-small --output features.npz photo1.png photo2.png
-Prepare the official facebook/dinov2-small checkpoint and processor locally first.
+Requires PyTorch, Transformers, Pillow and NumPy, and a local copy of the
+facebook/dinov2-small checkpoint and processor. It never uses the network.
+python inspect-pretrained-features.py --checkpoint ./dinov2-small --output features.npz photo1.png photo2.png
 """
 import argparse
 from pathlib import Path
@@ -39,7 +39,7 @@ def main():
             global_features.append(tokens[0].cpu().numpy())
             patch_features.append(tokens[1:].cpu().numpy())
             grid_shapes.append(grid)
-    # The processor must return a common size for this compact stacked artifact.
+    # The feature grids can only be stacked when every image gives the same grid.
     if len(set(grid_shapes)) != 1:
         raise ValueError('Use a common processor crop size before stacking feature grids.')
     global_array = np.stack(global_features)

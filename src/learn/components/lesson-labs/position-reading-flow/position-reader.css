@@ -1,0 +1,49 @@
+/* Positional-encoding lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in PositionShared.jsx; every colour also has a printed label. */
+
+.positional-encoding-lesson .pe-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.positional-encoding-lesson .pe-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.positional-encoding-lesson .pe-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #cfc9bd; }
+.positional-encoding-lesson .pe-label { paint-order: stroke; stroke: #0a0a0a; stroke-width: 4px; stroke-linejoin: round; }
+
+.positional-encoding-lesson .pe-figure { margin: 2rem 0 1.6rem; padding: 0; border: 0; min-width: 0; max-width: 100%; color: #dedbd3; }
+.positional-encoding-lesson .pe-figure figcaption { margin: .8rem 0 1rem; line-height: 1.7; }
+.positional-encoding-lesson .pe-figure p { line-height: 1.7; }
+
+.positional-encoding-lesson .pe-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .9rem; line-height: 1.6; color: #cfc9bd; }
+.positional-encoding-lesson .pe-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.positional-encoding-lesson .pe-key svg { flex: none; width: 30px; height: 14px; max-width: none; margin: 0; display: inline-block; }
+
+/* Two drawings side by side when there is room; stacked otherwise. */
+.positional-encoding-lesson .pe-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem 1.4rem; container-type: inline-size; }
+@container (min-width: 0) { .positional-encoding-lesson .pe-pair > * { min-width: 0; } }
+@media (min-width: 900px) { .positional-encoding-lesson .pe-pair.is-wide-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.positional-encoding-lesson .pe-panel-title { font-weight: 600; color: #ece8df; margin: .6rem 0 0; line-height: 1.55; }
+
+/* Tables: wrap first, then cards. */
+.positional-encoding-lesson .pe-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.positional-encoding-lesson .pe-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.positional-encoding-lesson .pe-table caption, .positional-encoding-lesson .pe-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.positional-encoding-lesson .pe-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.positional-encoding-lesson .pe-table th { font-weight: 500; }
+.positional-encoding-lesson .pe-table thead th { color: #cfc9bd; }
+.positional-encoding-lesson .pe-cards ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.positional-encoding-lesson .pe-cards li { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0; min-width: 0; }
+.positional-encoding-lesson .pe-cards dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; }
+.positional-encoding-lesson .pe-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.positional-encoding-lesson .pe-cards dt { color: #b3ada2; }
+.positional-encoding-lesson .pe-cards dt::after { content: ':'; }
+.positional-encoding-lesson .pe-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+.positional-encoding-lesson .pe-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+.positional-encoding-lesson .pe-excerpt button { font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5650; border-radius: 3px; min-height: 2.75rem; padding: .4rem .7rem; cursor: pointer; }
+
+/* Equations keep their own line; a very wide one scrolls inside its own box. */
+.positional-encoding-lesson .neural-equation { max-width: 100%; margin: 1.2rem 0; }
+.positional-encoding-lesson .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; text-align: left; padding-block: .2rem; }
+.positional-encoding-lesson .katex-display > .katex { text-align: left; }
+.positional-encoding-lesson :is(li) { margin: .5rem 0; line-height: 1.75; }
+
+.positional-encoding-lesson .pe-select { display: grid; gap: .4rem; min-width: min(100%, 12rem); flex: 1 1 12rem; font-size: .9rem; color: #b9b9b9; }
+.positional-encoding-lesson .pe-select select { width: 100%; }
+.positional-encoding-lesson :is(p, li) { overflow-wrap: break-word; }
+.positional-encoding-lesson #position-movement .flow-slider { min-width: min(10rem, 100%); flex-basis: 10rem; }

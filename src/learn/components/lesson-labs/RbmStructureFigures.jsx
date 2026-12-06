@@ -2,11 +2,79 @@ import { useId } from 'react';
 import { RbmFigure } from './RbmElements.jsx';
 export function RbmFamilyFigure() {
   const id = useId().replaceAll(':', '');
-  return <div className="rbm-two">{['RBM', 'Deep belief network', 'Deep Boltzmann machine'].map((name, kind) => <RbmFigure key={name} title={name} width={310} height={300} description={kind === 0 ? 'One undirected visible/hidden pair.' : kind === 1 ? 'Only the top pair is undirected. Lower arrows specify conditional generative directions.' : 'All adjacent-layer interactions are undirected; hidden inference no longer separates like one RBM.'}>
-    <defs><marker id={id + kind} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#aaa" /></marker></defs>
-    {(kind === 0 ? [0] : [0, 1]).flatMap(layer => (layer === 0 ? [105, 205] : [75, 155, 235]).flatMap(from => [75, 155, 235].map(to => <line key={layer + '-' + from + '-' + to} x1={from} y1={50 + layer * 95 + 14} x2={to} y2={145 + layer * 95 - 14} stroke={kind === 1 && layer === 1 ? "#aaa" : "#e6b854"} opacity=".8" markerEnd={kind === 1 && layer === 1 ? 'url(#' + id + kind + ')' : undefined} />)))}
-    {(kind === 0 ? [0, 1] : [0, 1, 2]).map(layer => <g key={layer}>{(layer === 0 ? [105, 205] : [75, 155, 235]).map(x => <circle key={x} cx={x} cy={50 + layer * 95} r="14" fill={layer === (kind === 0 ? 1 : 2) ? '#7cc8db22' : '#bd9ee522'} stroke={layer === (kind === 0 ? 1 : 2) ? '#7cc8db' : '#bd9ee5'} />)}<text x="155" y={26 + layer * 95} textAnchor="middle" fill="#eee" fontSize="13">{layer === (kind === 0 ? 1 : 2) ? 'visible variables' : 'hidden layer ' + (kind === 0 ? 1 : 2 - layer)}</text></g>)}
-  </RbmFigure>)}</div>;
+  const lower = [125, 200, 275], upper = [162, 237];
+  return <div className="rbm-family">{[
+    ['RBM', 'One pair of layers, joined by undirected wires.'],
+    ['Deep belief network', 'Only the top pair is undirected. The lower arrows show which layer is generated from which.'],
+    ['Deep Boltzmann machine', 'Every neighbouring pair of layers is undirected, so inferring the hidden layers is harder than in one RBM.'],
+  ].map(([name, description], kind) => {
+    const layers = kind === 0 ? ['hidden', 'visible'] : ['hidden 2', 'hidden 1', 'visible'];
+    const nodes = layer => layer === 0 ? upper : lower;
+    return <RbmFigure key={name} name={name} title={name} width={300} height={kind === 0 ? 140 : 230} description={description}>
+      <defs><marker id={id + kind} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#ccc" /></marker></defs>
+      {layers.slice(1).flatMap((_, layer) => nodes(layer).flatMap(from => lower.map(to => {
+        const directed = kind === 1 && layer === 1;
+        return <line key={layer + '-' + from + '-' + to} x1={from} y1={38 + layer * 88} x2={to} y2={94 + layer * 88} stroke={directed ? '#ccc' : '#e6b854'} opacity=".8" markerEnd={directed ? 'url(#' + id + kind + ')' : undefined} />;
+      })))}
+      {layers.map((label, layer) => <g key={label}>
+        {nodes(layer).map(x => <circle key={x} cx={x} cy={24 + layer * 88} r="14" fill={label === 'visible' ? '#7cc8db22' : '#bd9ee522'} stroke={label === 'visible' ? '#7cc8db' : '#bd9ee5'} />)}
+        <text x="4" y={29 + layer * 88}>{label}</text>
+      </g>)}
+    </RbmFigure>;
+  })}</div>;
+}
+
+// One sampling step, drawn the same way for both kinds of contrastive divergence.
+function Pair({ x, y, values }) {
+  return values.map((value, i) => <g key={i}><circle cx={x} cy={y - 16 + 32 * i} r="14" fill="#7cc8db22" stroke="#7cc8db" /><text x={x} y={y - 11 + 32 * i} textAnchor="middle">{value}</text></g>);
+}
+function Hidden({ x, y, value }) {
+  return <g><circle cx={x} cy={y} r="21" fill="#bd9ee522" stroke="#bd9ee5" /><text x={x} y={y + 5} textAnchor="middle">{value}</text></g>;
+}
+function Step({ id, from, to, y }) {
+  return <line x1={from} y1={y} x2={to} y2={y} stroke="#aaa" strokeWidth="1.5" markerEnd={'url(#' + id + ')'} />;
+}
+function Bracket({ from, to, y, name, sum }) {
+  return <g><path d={`M${from} ${y} v8 H${to} v-8`} fill="none" stroke="#ddd" /><text x={(from + to) / 2} y={y + 26} textAnchor="middle">{name}</text><text x={(from + to) / 2} y={y + 45} textAnchor="middle">{sum}</text></g>;
+}
+function Head({ id }) {
+  return <defs><marker id={id} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#aaa" /></marker></defs>;
+}
+function Update({ y, text }) {
+  return <g><rect x="2" y={y} width="316" height="28" rx="4" fill="none" stroke="#e6b854" /><text x="160" y={y + 19} textAnchor="middle">{text}</text></g>;
+}
+export function RbmContrastiveFigure() {
+  const id = 'cd' + useId().replaceAll(':', '');
+  return <RbmFigure title="Contrastive divergence: the positive statistic is read at the data end of one chain and the negative statistic at its far end" width={320} height={222}>
+    <Head id={id} />
+    {['data v', 'h', 'v′', 'h′'].map((name, i) => <text key={name} x={38 + 82 * i} y="15" textAnchor="middle">{name}</text>)}
+    <Pair x={38} y={62} values={[1, 1]} /><Hidden x={120} y={62} value={1} /><Pair x={202} y={62} values={[1, 0]} /><Hidden x={284} y={62} value="p" />
+    <Step id={id} from={56} to={95} y={62} /><Step id={id} from={144} to={184} y={62} /><Step id={id} from={220} to={259} y={62} />
+    <Bracket from={22} to={142} y={100} name="positive" sum="1×0.9=0.9" /><Bracket from={184} to={304} y={100} name="negative" sum="1×0.75=0.75" />
+    <Drops id={id} y={152} />
+    <Update y={180} text="W₁: 0.9 − 0.75 = 0.15" />
+  </RbmFigure>;
+}
+function Drops({ id, y }) {
+  return [82, 244].map(x => <line key={x} x1={x} y1={y} x2={x} y2={y + 25} stroke="#aaa" strokeWidth="1.5" markerEnd={'url(#' + id + ')'} />);
+}
+export function RbmPersistentFigure() {
+  const id = 'pcd' + useId().replaceAll(':', '');
+  return <RbmFigure title="Persistent contrastive divergence: the data give the positive statistic, and a separate kept particle gives the negative statistic" width={320} height={392}>
+    <Head id={id} />
+    <text x="38" y="15" textAnchor="middle">data v</text><text x="120" y="15" textAnchor="middle">h</text>
+    <Pair x={38} y={62} values={[1, 1]} /><Hidden x={120} y={62} value="p" /><Step id={id} from={56} to={95} y={62} />
+    <path d="M150 62 h8" stroke="#ddd" /><text x="166" y="58">positive</text><text x="166" y="77">1×0.9=0.9</text>
+    {['kept v', 'h', 'v′', 'h′'].map((name, i) => <text key={name} x={i ? 38 + 82 * i : 32} y="137" textAnchor="middle">{name}</text>)}
+    <Pair x={38} y={184} values={[0, 0]} /><Hidden x={120} y={184} value={1} /><Pair x={202} y={184} values={[0, 1]} /><Hidden x={284} y={184} value="p" />
+    <Step id={id} from={56} to={95} y={184} /><Step id={id} from={144} to={184} y={184} /><Step id={id} from={220} to={259} y={184} />
+    <Bracket from={184} to={304} y={222} name="negative" sum="0×0.75=0" />
+    <path d="M187 200 H170 V246 H38 V223" fill="none" stroke="#7cc8db" strokeWidth="1.5" strokeDasharray="5 4" markerEnd={'url(#' + id + ')'} />
+    <text x="4" y="266">v′ starts the</text><text x="4" y="285">next update</text>
+    <line x1="244" y1="274" x2="244" y2="325" stroke="#aaa" strokeWidth="1.5" markerEnd={'url(#' + id + ')'} />
+    <path d="M252 72 H312 V325" fill="none" stroke="#aaa" strokeWidth="1.5" markerEnd={'url(#' + id + ')'} />
+    <Update y={328} text="W₁: 0.9 − 0 = 0.9" />
+  </RbmFigure>;
 }
 export function RbmAisFigure() {
   const onMasses = [1, 3, 9, 27];

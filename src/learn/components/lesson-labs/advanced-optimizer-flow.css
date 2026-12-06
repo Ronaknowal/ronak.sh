@@ -1,26 +1,67 @@
-.lesson-flow.advanced-optimizer-flow .flow-controls :is(input, select, button) { min-height: max(44px, 2.75rem); }
+.lesson-flow.advanced-optimizer-flow .flow-controls :is(input, select, button) { min-height: max(44px, 2.2rem); }
+.lesson-flow.advanced-optimizer-flow .flow-controls { row-gap: .5rem; }
 .advanced-optimizer-flow .optimizer-flow-drawing { margin: 1.35rem 0; padding: 0; border: 0; background: none; }
-.advanced-optimizer-flow .optimizer-flow-drawing svg { display: block; width: min(100%, 430px); height: auto; overflow: visible; }
+.advanced-optimizer-flow .optimizer-flow-drawing svg { display: block; width: min(100%, 360px); height: auto; overflow: visible; }
 .advanced-optimizer-flow .optimizer-flow-drawing text { font-family: var(--font-mono, monospace); font-size: 12px; }
+/* A dark halo keeps every drawing label readable where it sits near a stroke. */
+.advanced-optimizer-flow .optimizer-flow-drawing text:not([fill="#080808"]):not([fill="#070707"]) { paint-order: stroke; stroke: #080808; stroke-width: 3px; stroke-linejoin: round; }
 .advanced-optimizer-flow .optimizer-flow-drawing line,
 .advanced-optimizer-flow .optimizer-flow-drawing polyline,
 .advanced-optimizer-flow .optimizer-flow-drawing rect,
 .advanced-optimizer-flow .optimizer-flow-drawing circle { vector-effect: non-scaling-stroke; }
-.lesson-flow.advanced-optimizer-flow .optimizer-flow-field { display: grid; gap: .4rem; min-width: 0; }
-.lesson-flow.advanced-optimizer-flow .optimizer-flow-field label { min-width: 0; overflow-wrap: anywhere; }
+/* Number fields: label beside a compact input; the error message spans the row. */
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(5em, 7em); align-items: center; column-gap: .75rem; row-gap: .3rem; min-width: 0; flex: 1 1 13rem; }
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field--select { grid-template-columns: minmax(0, 1fr); }
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field label { min-width: 0; overflow-wrap: break-word; }
 .lesson-flow.advanced-optimizer-flow .optimizer-flow-field input,
-.lesson-flow.advanced-optimizer-flow .optimizer-flow-field select { color: var(--color-text, #dedede); background: #0a0a0a; border: 1px solid #454545; border-radius: 3px; min-height: max(44px, 2.75rem); padding: .4rem .5rem; max-width: 100%; width: 100%; min-width: 0; box-sizing: border-box; }
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field select { color: var(--color-text, #dedede); background: #0a0a0a; border: 1px solid #454545; border-radius: 3px; min-height: max(44px, 2.2rem); padding: .3rem .5rem; max-width: 100%; width: 100%; min-width: 0; box-sizing: border-box; }
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field select { white-space: normal; }
 .lesson-flow.advanced-optimizer-flow .optimizer-flow-field input:focus-visible,
 .lesson-flow.advanced-optimizer-flow .optimizer-flow-field select:focus-visible { outline: 2px solid #e6bb60; outline-offset: 2px; }
-.lesson-flow.advanced-optimizer-flow .optimizer-flow-field input[type="range"] { accent-color: #e6bb60; padding: 0; border: 0; }
 .lesson-flow.advanced-optimizer-flow .optimizer-flow-field [aria-invalid="true"] { border-color: #e6bb60; }
-.advanced-optimizer-flow .optimizer-flow-error { color: #e6bb60; margin: .35rem 0 0; }
+.advanced-optimizer-flow .optimizer-flow-error { color: #e6bb60; margin: .35rem 0 0; grid-column: 1 / -1; }
+/* Number fields wrap whole words: the label keeps at least its longest word, and the input moves below it when both do not fit. */
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field:not(.optimizer-flow-field--select) { display: flex; flex-wrap: wrap; align-items: center; }
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field:not(.optimizer-flow-field--select) label { flex: 1 1 0; min-width: min-content; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field:not(.optimizer-flow-field--select) input { flex: 1 1 5em; width: auto; max-width: 7em; }
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field:not(.optimizer-flow-field--select) .optimizer-flow-error { flex: 1 1 100%; }
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-field label, .lesson-flow.advanced-optimizer-flow .flow-slider span { overflow-wrap: normal; word-break: normal; }
 .advanced-optimizer-flow .optimizer-flow-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0; }
 .advanced-optimizer-flow .optimizer-flow-actions button { color: #e6bb60; background: transparent; border: 1px solid #454545; min-height: max(44px, 2.75rem); padding: .4rem .65rem; border-radius: 3px; cursor: pointer; }
 .advanced-optimizer-flow .optimizer-flow-actions button:focus-visible { outline: 2px solid #e6bb60; outline-offset: 2px; }
 .advanced-optimizer-flow .optimizer-flow-actions button:disabled { opacity: .5; cursor: default; }
 .advanced-optimizer-flow .optimizer-flow-retry { color: #e6bb60; background: transparent; border: 1px solid #454545; min-height: max(44px, 2.75rem); padding: .4rem .65rem; cursor: pointer; }
 .advanced-optimizer-flow .optimizer-flow-retry:focus-visible { outline: 2px solid #e6bb60; outline-offset: 2px; }
+.advanced-optimizer-flow .optimizer-flow-note { color: var(--flow-muted, #b9b5af); font-size: .95em; }
+
+/* Tables: cells wrap; in a narrow column every row becomes a labelled card. */
+.advanced-optimizer-flow .optimizer-table { margin: 1rem 0 1.25rem; padding: 0; border: 0; container-type: inline-size; min-width: 0; }
+.advanced-optimizer-flow .optimizer-table-caption { margin: 0 0 .4rem; color: #c9c3ba; font-size: .95em; }
+.advanced-optimizer-flow .optimizer-table table { border-collapse: collapse; width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
+.advanced-optimizer-flow .optimizer-table :is(th, td) { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid #333; overflow-wrap: break-word; word-break: normal; vertical-align: top; }
+.advanced-optimizer-flow .optimizer-table thead th { color: #b9b5af; font-weight: 500; font-size: .9em; }
+.advanced-optimizer-flow .optimizer-table tbody th { color: #eee5d3; font-weight: 600; }
+.advanced-optimizer-flow .optimizer-table-more { color: #b9b5af; font-size: .95em; }
+.advanced-optimizer-flow .optimizer-table-more button { margin-left: .5rem; padding: .3rem .7rem; min-height: max(44px, 2.75rem); color: #e6bb60; background: transparent; border: 1px solid #5a5a5a; border-radius: 4px; cursor: pointer; }
+@container (max-width: 40rem) {
+  .advanced-optimizer-flow .optimizer-table thead { display: none; }
+  .advanced-optimizer-flow .optimizer-table :is(table, tbody, tr, th, td) { display: block; }
+  .advanced-optimizer-flow .optimizer-table tr { border: 1px solid #333; border-radius: 6px; padding: .4rem .6rem; margin-bottom: .6rem; }
+  .advanced-optimizer-flow .optimizer-table :is(th, td) { border: 0; padding: .15rem 0; }
+  .advanced-optimizer-flow .optimizer-table :is(th, td)[data-label]::before { content: attr(data-label) ': '; color: #b9b5af; font-weight: 400; }
+}
+/* Seven or more numeric columns need about 66em at any font size, so those tables become cards below that real column width. */
+@container (max-width: 66em) {
+  .advanced-optimizer-flow .optimizer-table--wide thead { display: none; }
+  .advanced-optimizer-flow .optimizer-table--wide :is(table, tbody, tr, th, td) { display: block; }
+  .advanced-optimizer-flow .optimizer-table--wide tr { border: 1px solid #333; border-radius: 6px; padding: .4rem .6rem; margin-bottom: .6rem; }
+  .advanced-optimizer-flow .optimizer-table--wide :is(th, td) { border: 0; padding: .15rem 0; }
+  .advanced-optimizer-flow .optimizer-table--wide :is(th, td)[data-label]::before { content: attr(data-label) ': '; color: #b9b5af; font-weight: 400; }
+}
 @media (max-width: 420px) {
   .advanced-optimizer-flow .optimizer-flow-drawing text { font-size: 12.5px; }
 }
+/* Display equations: body-size maths, broken into short lines so they fit a narrow column. */
+.advanced-optimizer-flow .optimizer-equation { margin: 1rem 0; max-width: 100%; }
+.advanced-optimizer-flow .optimizer-equation .katex-display { margin: 0; }
+.advanced-optimizer-flow .optimizer-equation .katex-display > .katex { font-size: 1em; white-space: normal; }

@@ -1,34 +1,43 @@
-# Optical digit routing: data and calculation provenance
+# Handwritten digits: where the data come from
 
-Research/write phase, 13 September 2026.
+## Source and licence
 
-## Source, rights and transformations
+The images come from *Optical Recognition of Handwritten Digits* by E. Alpaydin and C. Kaynak, Boğaziçi University, 1998. The [UCI page](https://archive.ics.uci.edu/dataset/80/optical%2Brecognition%2Bof%2Bhandwritten%2Bdigits) offers them under the [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/).
 
-Optical Recognition of Handwritten Digits was contributed by E. Alpaydin and C. Kaynak, Bogazici University, July 1998. The [UCI dataset page](https://archive.ics.uci.edu/dataset/80/optical%2Brecognition%2Bof%2Bhandwritten%2Bdigits) and its [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) were checked for this packet. The complete original optdigits.names was reread. It describes 32×32 normalized bitmaps partitioned into 4×4 blocks; each output count is 0–16, giving 64 features arranged as an 8×8 grid. This is not a timestamped pen trajectory.
+Each digit was a 32×32 black-and-white picture. It was cut into 4×4 blocks, and the dark pixels in each block were counted. The result is an 8×8 grid of numbers from 0 to 16.
 
-This packet reuses verified byte-original files from the earlier xLSTM packet rather than downloading duplicate archives. Original optdigits.tra SHA256 e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd; optdigits.tes 6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8; metadata 3e82f7202d72a2b7dbdbc324c8c90fe8853164f5d6ab978a071357ad3de89f02. The original training file has 3,823 rows from 30 writers; the 1,797-row test file uses 13 different writers. Individual writer IDs within a file are not supplied.
+The original training file (`optdigits.tra`) has 3,823 images by 30 writers. The original test file (`optdigits.tes`) has 1,797 images by 13 other writers. The files do not say who wrote which image.
 
-A single NumPy default_rng(427) stream visits labels 0–9. For each label it first permutes original training indices, then original test indices. First 50 train-file rows become fit, next 15 validation; first 30 test-file rows become assessment. These choices give 500/150/300, balanced across classes. The topic-owned optical-digits.csv contains all 950 selected records with role, original filename, one-based source line ID, pixel_0…pixel_63 and label. SHA256 9ad440c38a738b66ba8ca85ed9097ccafe9e99846517f02cdd6512a79dde9c24. All 950 feature vectors are distinct. Internal fit/validation writer separation is unknown; the assessment inherits original file-level writer separation. Familiar data in other lessons are not independent new evidence.
+## The 950 images in this lesson
 
-The input is divided by 16, then grouped into sixteen 2×2 patches. No learned preprocessing statistic uses validation or assessment data. Source identifiers and role labels are never model inputs. Labels provide fitting targets, validation checkpoint selection and final scoring. Hypothetical edits and expert ablations are derived interventions, with no new observed ground-truth label.
+`optical-digits.csv` holds a random selection with equal numbers of every digit.
 
-## Declared and executed model comparison
+| Use | Images | Taken from |
+| --- | --- | --- |
+| training (`fit`) | 500 | original training file |
+| validation | 150 | original training file |
+| testing (`assessment`) | 300 | original test file |
 
-The protocol was recorded in design.md before fitting. The complete moe_study.py contains data loading, patch projection, positional vectors, two-head attention, normalization, residuals, dense/SwiGLU expert FFNs, gather/scatter dispatch, training, checkpoint selection and scoring. The comparator is width-32 dense FFN; sparse models have four width-16 experts, k=2 selected-logit softmax, no capacity drops. Whole models have 3,162 and 4,762 parameters. Expert matrix MACs per token match, but routing overhead, stored parameters and initial classifier draws differ. Do not call these equal whole-model capacity or measured-time comparisons.
+Each row gives its use, the original file, the row number in that file (counting from 1), the 64 counts and the digit. All 950 images are different. The same people may have written training and validation images, but nobody who wrote a test image wrote a training image.
 
-Conditions are dense and MoE balance coefficients 0/.01/.1. Seeds 17/41/73 give twelve planned fits. Within each seed the three MoE settings begin from identical model parameters and use identical sampled row sequences. Each run uses 240 AdamW updates, lr .003, weight decay .001, default betas .9/.999, batch64 sampled with replacement using a dedicated generator seeded 10000+seed, gradient norm clipping1. Float32 CPU, one thread, no dropout, augmentation, z-loss or later rescue search. Evaluate validation task CE at step1 and every20; keep its strict minimum, selecting the earliest equal value. All twelve runs completed once. All selected checkpoints, curves, original-role confusion matrices and route counts are saved.
+The selection uses NumPy's `default_rng(427)`. For each digit from 0 to 9 it shuffles the matching rows of the training file and takes the first 50 for training and the next 15 for validation. It then shuffles the matching rows of the test file and takes the first 30.
 
-The declared stress zeros the lower four image rows for every assessment input and preserves original labels as stress-scoring targets. It does not describe naturally observed zeroed images. All clean/stress outcomes remain, including unfavorable sparse results. No assessment result selected new hyperparameters, seeds or update budgets. Uniform prediction CE ln10 is a mathematical reference, not a fitted model. No GPU/latency or large-model scaling experiment ran.
+## The study
 
-Files: study-results.json holds all measured records; fitted-models.json contains every selected parameter dictionary as plain numeric arrays. The complete program is also embedded in a closed manuscript block. Python3.12.14, NumPy2.3.5 and PyTorch2.14.0+cpu were the actual environment; no shared dependencies were installed.
+`moe_study.py` divides the counts by 16 and cuts each image into sixteen 2×2 patches. It trains a small Transformer in four settings: with one dense network, and with four experts and balance weights 0, 0.01 and 0.1. Each setting runs with the seeds 17, 41 and 73, so there are twelve runs. The lesson shows all of them.
 
-## Calculations, fresh examples and bounded checks
+- The dense model has 3,162 parameters; the models with experts have 4,762.
+- For one seed, the three models with experts start from the same weights and see the same batches.
+- The validation images decide which weights are kept. The test images decide nothing.
+- The stress test sets the lower four rows of every test image to 0 and keeps the label.
 
-moe_calculations.py reloads every model and exactly reproduces fit/validation/assessment CE and confusion counts (maximum CE difference zero). For all nine selected MoE fits, it compares the sparse gathered path with a separate dense-all-experts reference on four validation images, in float64. Output maximum error is 8.881784197001252e-16; all-parameter task-plus-balance gradient maximum error is 1.7763568394002505e-15. Empty expert branches have absent gradients in the sparse graph and zero gradients in the dense graph; the checker explicitly interprets absent task contributions as zeros. This author-check correction required no refit or model change.
+The lesson's labs use the model with balance weight 0.01 and seed 17. It was chosen as an example, not because it scored best.
 
-calculated-inputs.json contains constructed routing/normalization derivatives, capacity/reordering outputs, balance counterexample, z-loss shifts, selection-bias weights, resource counts, and real saved-model traces. Numerical fixtures are original constructed calculations; they are not corpus observations. The later author closure verifies additional fresh lab/practice arithmetic without rerunning training.
+## Files
 
-Worked observed input: validation digit0, optdigits.tra row1762. Fresh investigation: validation digit7, row2030. The selected model is moe_001_17, fixed for instructional continuity rather than because it wins assessment. Variants are original, lower-half zero, upper-left-patch zero, temperature2 and expert0 disabled without survivor reweighting. Save every patch's expert input, router probabilities, selected IDs/weights, combined vector, attention and final logits. The digit7 upper-left patch is already zero, providing an exact entity-edit null. Digit0 never selects expert0, providing a distinct unused-branch null. Temperature changes weights with unchanged selection; class labels alone can hide the difference. Lower-half edits change the two observed examples' predicted classes. Single-versus-batch output agreement is checked with float32 roundoff, without capacity competition.
+- `study-results.json`: every measurement of the twelve runs.
+- `fitted-models.json`: the kept weights of the twelve runs.
+- `calculated-inputs.json`: small worked calculations, written by `moe_calculations.py`.
+- `moe-routing-dispatch.py`: a faster way to group the work by expert. It needs no data.
 
-These are author calculations and manuscript checks, not independent review, rendered inspection or implementation certification. Preserve all topic-owned files for phase two. Derive small lazy assets and reproduction downloads later; do not eagerly ship the twelve fits, all curves and author-only answers with the article. No disposable media or source archive was created in this packet.
-
+The study ran with Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0 on a CPU.

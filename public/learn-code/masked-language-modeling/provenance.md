@@ -1,4 +1,4 @@
-# Offline real-text provenance
+# Where the Alice text comes from
 
 - Work: Lewis Carroll, *Alice's Adventures in Wonderland* (1865).
 - Source: Project Gutenberg eBook #11, Millennium Fulcrum Edition 3.0.
@@ -8,24 +8,32 @@
   DiBianca and David Widger. The underlying work is public domain in the USA;
   local copyright rules may differ. Gutenberg's terms are at
   https://www.gutenberg.org/policy/license.html .
-- Excerpt: narrative from “Alice was beginning” through the end of Chapter III,
-  stopping before Chapter IV. The original literary wording and punctuation are
-  preserved. Only line endings are normalized to LF and outer whitespace trimmed.
+- Excerpt: the narrative from “Alice was beginning” through the end of Chapter III,
+  stopping before Chapter IV. Carroll's wording and punctuation are kept as
+  published; only line endings are normalized to LF and outer whitespace trimmed.
 - SHA-256 of `alice_excerpt.txt`:
   `d4d1e63f00060bfc541d917618dd62dbaa7b8cfda7cb8ebb4d6ca4d2eb48d42f`.
-- Dataset purpose here: a real sequence whose masked-token reconstruction can be
-  measured, in contrast to the tiny constructed examples used for arithmetic.
+  Compare this with your own copy to be sure you train on the same bytes.
+- Why this text: it is real writing whose masked-word reconstruction can be
+  measured, unlike the tiny constructed examples used for hand arithmetic.
   It was written as literature, not collected as an NLP benchmark.
 
-The programs extract lowercase `[a-z]+` sequences, including chapter headings
-within the excerpt, giving 6,118 word tokens. The first 80% (4,894 tokens) supplies
-training; the final 1,224 supplies held-out text. Vocabulary is learned only from
-the training portion. Each part is independently chunked into at most 24 words
-with CLS/SEP and padding. No chunk crosses the split. This single work shares
-style and characters across the split, so held-out performance is a limited
-within-work diagnostic. It is not evidence of general English competence.
+## How the programs prepare it
 
-All displayed study numbers come from the supplied programs, bound to these bytes
-and the recorded seed/settings. The loss uses fixed held-out corruption and counts
-only eligible known-word targets. Unseen words are reported, not silently treated
-as successfully reconstructed text.
+`tiny_mlm.py` and `library_mlm.py` extract lowercase letter runs (the regular
+expression `[a-z]+`), including the chapter headings inside the excerpt. That gives
+6,118 word tokens. The first 80% (4,894 tokens) is the training part; the last
+1,224 tokens are held out. The vocabulary is learned from the training part only.
+Each part is cut separately into chunks of at most 24 words with `[CLS]` and `[SEP]`
+added and `[PAD]` filling the rest, so no chunk crosses the split.
+
+Both parts share Carroll's style and characters, so held-out performance is a
+limited within-book diagnostic. It is not evidence of general English competence.
+
+## What the reported numbers mean
+
+The lesson's training numbers come from running these programs on this exact file
+with seed 17 and the settings printed in the lesson. Held-out loss uses one fixed
+corruption of the held-out chunks and counts only eligible targets whose word is in
+the vocabulary. Held-out words missing from the vocabulary become `[UNK]`; they are
+counted and reported rather than scored as if they had been reconstructed.

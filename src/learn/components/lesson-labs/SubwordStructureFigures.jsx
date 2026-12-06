@@ -53,7 +53,7 @@ function Node({ x, y, text, role = "parameter", terminal = false, identityKey = 
 export function TextToIdsFigure() {
   return <Drawing name="text-vocabulary-id-correspondence" label="Lowest uses low and est; the illustrated vocabulary maps low to ID 7 and est to ID 12.">
     <div className="subword-correspondence">
-      <div><span className="subword-figure-label">Text supplied</span><SpellingSpans pieces={["lowest"]} kind="input" />
+      <div><span className="subword-figure-label">Text typed</span><SpellingSpans pieces={["lowest"]} kind="input" />
         <span className="subword-down-arrow">↓ choose boundaries</span><SpellingSpans pieces={["low", "est"]} /></div>
       <table className="subword-dictionary"><caption>Illustrated vocabulary</caption><thead><tr><th>Piece</th><th>ID</th></tr></thead><tbody>
         <tr className="token-identity" style={tokenIdentityStyle("low")}><th>low</th><td>7</td></tr><tr className="token-identity" style={tokenIdentityStyle("est")}><th>est</th><td>12</td></tr>
@@ -157,6 +157,7 @@ export function WordPieceTrieFigure() {
       <Node x={63} y={50} text="•" role="operation" /><Node x={63} y={121} text="a" terminal /><Node x={63} y={194} text="b" terminal identityKey="ab" />
       <Node x={240} y={50} text="•" role="operation" /><Node x={191} y={121} text="b" terminal identityKey="##b" /><Node x={291} y={121} text="c" terminal identityKey="##c" /><Node x={191} y={194} text="c" terminal identityKey="##bc" />
       <text x="95" y="128">a</text><text x="95" y="201">ab</text>
+      <text x="223" y="128">##b</text><text x="291" y="167" textAnchor="middle">##c</text><text x="223" y="201">##bc</text>
     </Graph>
     <figcaption>Read edge/node letters from the root. A double circle marks a complete entry; the continuation root supplies ##.</figcaption>
   </Drawing>;
@@ -186,7 +187,7 @@ export function UnigramCreditFigure() {
       <path d="M30 100 Q160 -8 290 100" fill="none" className="subword-parameter-edge subword-identity-path" style={tokenIdentityStyle("ab")} /><text x="160" y="35" textAnchor="middle" className="subword-identity-label" style={tokenIdentityStyle("ab")}>ab:<tspan className="subword-computed-text"> .6</tspan></text>
       <Arrow x1={35} y1={100} x2={150} y2={100} identityKey="a" /><Arrow x1={170} y1={100} x2={285} y2={100} identityKey="b" />
       <line x1="40" y1="110" x2="145" y2="110" className="subword-trace-line" />
-      <text x="91" y="84" textAnchor="middle" className="subword-identity-label" style={tokenIdentityStyle("a")}>a:<tspan className="subword-computed-text"> .2</tspan></text><text x="230" y="84" textAnchor="middle" className="subword-identity-label" style={tokenIdentityStyle("b")}>b:<tspan className="subword-computed-text"> .2</tspan></text>
+      <text x="91" y="90" textAnchor="middle" className="subword-identity-label" style={tokenIdentityStyle("a")}>a:<tspan className="subword-computed-text"> .2</tspan></text><text x="230" y="90" textAnchor="middle" className="subword-identity-label" style={tokenIdentityStyle("b")}>b:<tspan className="subword-computed-text"> .2</tspan></text>
       {[30, 160, 290].map((x, i) => <g key={x}><circle cx={x} cy="100" r="5" className="subword-position" /><text x={x} y="139" textAnchor="middle">{i}</text></g>)}
       <text x="30" y="171" textAnchor="start">F(0)=1</text><text x="173" y="171">B(1)=.2</text>
     </Graph>
@@ -256,11 +257,11 @@ export function TokenizerPipelineFigure() {
 }
 
 export function RecordedTokenizerFigure() {
-  return <Drawing name="recorded-native-pieces-space-contrast" label="The exact recorded Alice was curious outputs differ by visible space markers while both have eight pieces.">
+  return <Drawing name="recorded-native-pieces-space-contrast" label="The exact Alice was curious outputs of the two fits differ by visible space markers while both have eight pieces.">
     <div className="subword-rank-frame"><span>Input</span><SpellingSpans pieces={["Alice was curious."]} kind="input" /></div>
     <div className="subword-native-output"><span>HF BPE, whitespace split</span><SpellingSpans pieces={["Alice", "was", "c", "ur", "i", "ou", "s", "."]} /></div>
     <div className="subword-native-output"><span>SentencePiece BPE, spaces represented</span><SpellingSpans pieces={["Alice", "▁was", "▁c", "ur", "i", "ou", "s", "."]} /></div>
-    <figcaption>Recorded Alice fits, vocabulary target 160. Literal ▁ marks distinguish the space-preserving output.</figcaption>
+    <figcaption>Alice fits, vocabulary target 160. Literal ▁ marks distinguish the space-preserving output.</figcaption>
   </Drawing>;
 }
 

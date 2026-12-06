@@ -33,6 +33,7 @@
 .cf-grid.cf-compact { grid-template-columns: repeat(var(--cols), 1.35em); }
 .cf-channel-row .cf-panel, .cf-outputs .cf-panel { width: min-content; }
 .cf-channel-row .cf-label, .cf-outputs .cf-label { overflow-wrap: normal; }
+.cf-channel-row .cf-panel:last-of-type { width: 4.3em; }
 .cf-grid.cf-tiny { grid-template-columns: repeat(var(--cols), minmax(0, 1.1em)); }
 .cf-cell { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; aspect-ratio: 1; border: 1px solid #4a4a4a; border-radius: 3px; background: #191919; color: #eee; font: inherit; font-size: 0.95rem; font-variant-numeric: tabular-nums; padding: 1px; line-height: 1.1; overflow: hidden; }
 .cf-anatomy:not(.cf-edge) .cf-grid:not(.cf-small):not(.cf-tiny) .cf-cell { aspect-ratio: auto; min-height: 2.2rem; }
@@ -69,8 +70,8 @@ button.cf-cell:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; 
 .cf-rf-layer { background: rgba(199, 165, 238, 0.26); border-color: var(--cv-computed); }
 
 /* Channels: input and kernel slice stay side by side in every width. */
-.cf-channel-rows { display: grid; gap: 0.75rem; margin: 0.5rem 0; }
-.cf-channel-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4rem 0.8rem; padding-bottom: 0.6rem; border-bottom: 1px solid #2c2c2c; }
+.cf-channel-rows { display: grid; gap: 0.5rem; margin: 0.5rem 0; }
+.cf-channel-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4rem 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px solid #2c2c2c; }
 .cf-channel-row .cf-op { flex-basis: auto; padding: 1.4rem 0 0; font-size: 1rem; }
 .cf-partial { flex: 1 1 100%; margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: #d4d4d4; }
 .cf-partial strong { color: var(--cv-computed); }
@@ -139,8 +140,7 @@ button.cf-cell:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; 
 }
 
 /* Static figures in a narrow container (including 32 px text): panels stack and the flow
-   arrows point down. Labs below lay themselves out so each control stays close to every
-   part it changes. */
+   arrows point down. */
 .convolution-lesson :is(.flow-lab, figure) { container-type: inline-size; }
 @container (max-width: 34rem) {
   .cf-op.cf-op-arrow { flex-basis: 100%; padding: 0 0 0 0.8rem; }
@@ -155,38 +155,24 @@ button.cf-cell:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; 
 .cf-anat { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 1rem; margin: 0.5rem 0; }
 .cf-anat-rest { display: flex; align-items: flex-start; gap: 0.35rem; }
 .cf-anat .cf-op { font-size: 1.1rem; padding-top: 2.2rem; }
-.cf-anat .cf-grid { grid-template-columns: repeat(var(--cols), 2.05em); }
-.cf-anat .cf-grid .cf-cell { aspect-ratio: auto; min-height: 2.05em; }
+.cf-anat .cf-grid { grid-template-columns: repeat(var(--cols), max(2.05em, 46px)); }
+.cf-anat .cf-grid .cf-cell { aspect-ratio: auto; min-height: max(2.05em, 44px); }
 .cf-anat-rest .cf-panel { width: min-content; }
 .cf-anat .cf-bias-chip { margin-top: 0.35rem; white-space: nowrap; }
 
 /* Edge maps: digit and map side by side when both fit, otherwise stacked. */
-.cf-edge-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.6em), 1fr)); gap: 0.6rem 1.2rem; align-items: start; margin: 0.5rem 0; }
+.cf-edge-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.6em, 290px)), 1fr)); gap: 0.6rem 1.2rem; align-items: start; margin: 0.5rem 0; }
 .cf-edge-pair .cf-panel { max-width: none; }
-.cf-edge-pair .cf-grid.cf-small { grid-template-columns: repeat(var(--cols), minmax(0, 1.12em)); }
+.cf-edge-pair .cf-grid.cf-small { grid-template-columns: repeat(var(--cols), minmax(0, max(1.35em, 33px))); }
 .cf-edge-pair .cf-small .cf-cell { font-size: clamp(12px, 2.4cqi, 0.68rem); }
-
-/* Channels: the two channel rows side by side when they fit. */
-.cf-channel-rows { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5em), 1fr)); }
-.cf-channel-row { flex-wrap: nowrap; column-gap: 0.4rem; }
-.cf-channel-row .cf-partial { margin: 0.25rem 0 0; white-space: nowrap; }
-.cf-channel-rows { gap: 0.4rem 1.2rem; }
-.cf-channel-row { padding-bottom: 0.3rem; }
-.cf-channel-row .cf-panel, .cf-outputs .cf-panel { width: auto; }
-.cf-channel-row .cf-label, .cf-outputs .cf-label { white-space: nowrap; }
-.cf-outputs { margin-top: 0.4rem; }
 
 /* Padding and stride: narrow = input, switches, output; wide = input | output, switches under. */
 .cf-ps { display: grid; grid-template-areas: "in" "ctl" "out"; gap: 0.3rem 1.6rem; justify-content: start; margin: 0.5rem 0; }
 .cf-ps-in { grid-area: in; } .cf-ps-ctl { grid-area: ctl; } .cf-ps-out { grid-area: out; }
 .cf-ps .flow-controls { margin-block: 0.4rem; }
-.cf-ps .cf-grid.cf-small { grid-template-columns: repeat(var(--cols), 1.15em); }
-.cf-ps .cf-computed { grid-template-columns: repeat(var(--cols), 1.45em); }
+.cf-ps .cf-grid.cf-small { grid-template-columns: repeat(var(--cols), minmax(0, max(1.45em, 30px))); }
+.cf-ps .cf-computed { grid-template-columns: repeat(var(--cols), max(1.45em, 34px)); }
 .cf-ps .cf-computed .cf-cell { aspect-ratio: 1; min-height: 0; font-size: max(12px, 0.68em); }
-@container (min-width: 17em) {
+@container (min-width: 19em) and (min-width: 440px) {
   .cf-ps { grid-template-areas: "in out" "ctl ctl"; }
 }
-
-/* Receptive growth: input, then layer 1 and layer 2 side by side. */
-.cf-rg { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 1.2rem; margin: 0.5rem 0; }
-.cf-rg-layers { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 1rem; }

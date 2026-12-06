@@ -5,75 +5,78 @@ import { StateDrawing as Drawing, StateLabel as Label, StateWire as Wire, StateC
 function Front({
   second = false
 }) {
-  return <Drawing name={second ? 'mamba-two-projections' : 'mamba-one-projections'} height={second ? 1148 : 1066} caption={second ? 'The filtered eight-channel cutaway contains four x channels, two B channels and two C channels. The gate z and positive step Δ bypass that filter. The next picture opens one two-value head.' : 'The four expanded channels are processed independently by their local filters. Their current features select the write/read/step coefficients; the next picture opens one channel.'} label={second ? 'Mamba2Simple projects x, B, C, z and delta in parallel. The causal convolution acts on x/B/C across earlier and current positions. Delta and the outside gate bypass it. The opened head has two value coordinates.' : 'Two normalized features expand to four x features and four gate features. The causal depthwise convolution follows each x channel across earlier and current positions, then SiLU produces four u features. A learned projection selects write, read and step from those features. The gate branch remains separate.'}>
-    <Label x={12} y={22}>Normalized input: two-feature cutaway</Label>
-    <Cells x={126} y={59} cell={48} values={[["f₀", "f₁"]]} role="input" />
-    <Wire points={[[174, 107], [174, 150]]} /><Operation x={96} y={150} width={156} text="learned projection" />
-    <Wire points={[[174, 182], [174, 215]]} /><Cells x={78} y={215} cell={48} values={[["x₀", "x₁", "x₂", "x₃"]]} />
-    <Label x={12} y={292}>Expanded: twice input width</Label>
-    <Wire points={[[252, 166], [341, 166], [341, 346], [270, 346]]} />
-    <Cells x={78} y={322} cell={48} values={[["z₀", "z₁", "z₂", "z₃"]]} />
-    <Label x={12} y={401}>Save z; no convolution</Label>
-    {second && <><Cells x={12} y={439} cell={45} values={[["B₀", "B₁", "C₀", "C₁"]]} /><Label x={202} y={467}>B/C also convolve</Label><Cells x={248} y={510} cell={45} values={[["Δ₀", "Δ₁"]]} /><Label x={12} y={538}>Δ bypasses filtering</Label><Wire points={[[96, 182], [12, 182], [12, 417], [57, 417], [57, 439]]} /><Wire points={[[341, 346], [341, 532], [338, 532]]} /></>}
-    <Label x={12} y={second ? 591 : 465}>Time ↓; channels →</Label>
-    <Cells x={second ? 28 : 78} y={second ? 625 : 499} cell={second ? 38 : 48} values={[Array(second ? 8 : 4).fill("t−2"), Array(second ? 8 : 4).fill("t−1"), Array(second ? 8 : 4).fill("t")]} />
-    <rect x={second ? 27 : 77} y={second ? 624 : 498} width={second ? 39 : 49} height={second ? 116 : 146} fill="none" stroke="#e2b55a" strokeWidth="2" />
-    <Wire points={[[78, 239], [6, 239], [6, second ? 682 : 571], [second ? 28 : 78, second ? 682 : 571]]} />
-    {second && <Wire points={[[192, 461], [199, 461], [199, 560], [351, 560], [351, 682], [332, 682]]} />}
-    <Wire points={[[174, second ? 739 : 643], [174, second ? 811 : 685]]} /><Operation x={76} y={second ? 811 : 685} width={196} text="depthwise conv → SiLU" />
-    <Wire points={[[174, second ? 843 : 717], [174, second ? 885 : 759]]} /><Cells x={78} y={second ? 885 : 759} cell={48} values={[["u₀", "u₁", "u₂", "u₃"]]} />
-    {!second && <><Wire points={[[174, 807], [174, 870]]} /><Operation x={62} y={870} width={224} text="select B/C; positive Δ" />
-      <Wire points={[[94, 902], [44, 902], [44, 946]]} /><Wire points={[[174, 902], [174, 946]]} /><Wire points={[[254, 902], [290, 902], [290, 946]]} />
-      <Cells x={12} y={946} cell={32} values={[["B₀", "B₁"]]} /><Cells x={110} y={946} cell={32} values={[["Δ₀", "Δ₁", "Δ₂", "Δ₃"]]} /><Cells x={258} y={946} cell={32} values={[["C₀", "C₁"]]} />
-      <Label x={12} y={1035}>Shared B/C; per-channel Δ</Label></>}
-    {second && <><Wire points={[[272, 827], [341, 827], [341, 1010], [309, 1010]]} /><Cells x={213} y={986} cell={48} values={[["B₀", "B₁"], ["C₀", "C₁"]]} /><Label x={12} y={1036}>Filtered B/C</Label><Label x={12} y={1130}>Next: one two-value head</Label></>}
+  const top = second ? 384 : 306,
+    cell = second ? 36 : 38,
+    channels = second ? 8 : 4,
+    line = second ? 84 : 88,
+    conv = top + 3 * cell + 32;
+  return <Drawing name={second ? 'mamba-two-projections' : 'mamba-one-projections'} height={second ? 668 : 736} caption={second ? 'The filter acts on eight channels here: four x, two B and two C. The gate z and the step Δ skip it. The next picture opens one two-value head.' : 'Each channel has its own short filter. The filtered features then choose B, C and Δ. The next picture opens one channel.'} label={second ? 'One projection makes x, B, C, the gate z and the step delta in parallel. The causal convolution acts on x, B and C across earlier and current positions. Delta and the gate skip it.' : 'Two normalized features expand to four x features and four gate features. The causal depthwise convolution follows each x channel across earlier and current positions, then SiLU produces four u features. A learned projection selects write, read and step coefficients from those features. The gate features stay separate.'}>
+    <Label x={12} y={22}>Normalized input; two features shown</Label>
+    <Cells x={126} y={40} cell={48} values={[["f₀", "f₁"]]} role="input" />
+    <Wire points={[[174, 88], [174, 120]]} /><Operation x={86} y={120} width={176} text="learned projection" />
+    <Wire points={[[110, 152], [110, 190]]} /><Cells x={12} y={190} cell={38} values={second ? [["x₀", "x₁", "x₂", "x₃"], ["B₀", "B₁", "C₀", "C₁"]] : [["x₀", "x₁", "x₂", "x₃"]]} />
+    <Wire points={[[238, 152], [238, 190]]} /><Cells x={196} y={190} cell={38} values={[["z₀", "z₁", "z₂", "z₃"]]} />
+    <Label x={196} y={250}>gate z skips the</Label><Label x={196} y={270}>filter</Label>
+    {second && <><Wire points={[[262, 136], [354, 136], [354, 313], [272, 313]]} /><Cells x={196} y={294} cell={38} values={[["Δ₀", "Δ₁"]]} /><Label x={196} y={354}>Δ skips it too</Label></>}
+    <Wire points={[[line, second ? 266 : 228], [line, top]]} />
+    {second && ['x₀', 'x₁', 'x₂', 'x₃', 'B₀', 'B₁', 'C₀', 'C₁'].map((name, i) => <Label key={name} x={30 + 36 * i} y={376} anchor="middle">{name}</Label>)}
+    <Cells x={12} y={top} cell={cell} values={['t−2', 't−1', 't'].map(name => Array(channels).fill(name))} />
+    <rect x={12} y={top} width={cell} height={3 * cell} fill="none" stroke="#dedede" strokeWidth="3" />
+    {second ? <Label x={304} y={442}>time ↓</Label> : <><Label x={180} y={336}>time runs down,</Label><Label x={180} y={358}>one column per</Label><Label x={180} y={380}>channel</Label></>}
+    <Wire points={[[line, top + 3 * cell], [line, conv]]} /><Operation x={12} y={conv} width={196} text="depthwise conv → SiLU" />
+    <Wire points={[[line, conv + 32], [line, conv + 64]]} /><Cells x={12} y={conv + 64} cell={38} values={[["u₀", "u₁", "u₂", "u₃"]]} />
+    {!second && <><Wire points={[[88, 554], [88, 586]]} /><Operation x={8} y={586} width={164} text="select B, C and Δ" />
+      <Wire points={[[44, 618], [44, 660]]} /><Wire points={[[140, 618], [140, 660]]} /><Wire points={[[172, 602], [304, 602], [304, 660]]} />
+      <Cells x={12} y={660} cell={32} values={[["B₀", "B₁"]]} /><Cells x={110} y={660} cell={32} values={[["Δ₀", "Δ₁", "Δ₂", "Δ₃"]]} /><Cells x={272} y={660} cell={32} values={[["C₀", "C₁"]]} />
+      <Label x={12} y={722}>B and C are shared; Δ has one each.</Label></>}
+    {second && <><Wire points={[[208, conv + 16], [272, conv + 16], [272, conv + 64]]} /><Cells x={196} y={conv + 64} cell={38} values={[["B₀", "B₁", "C₀", "C₁"]]} /><Label x={12} y={conv + 126}>features u</Label><Label x={196} y={conv + 126}>filtered B and C</Label></>}
   </Drawing>;
 }
 function Core({
   second = false
 }) {
   const p = second ? 2 : 1,
-    old = second ? [['s₀₀', 's₀₁'], ['s₁₀', 's₁₁']] : [['h₀'], ['h₁']];
-  return <Drawing name={second ? 'mamba-two-core' : 'mamba-one-core'} height={1666} caption={`Retained memory and the new write add coordinate by coordinate. Save that new state; C reads it into ${p} feature${p > 1 ? 's' : ''}, then D adds a separate current-input contribution. Only the returned features enter the outside gate.`} label={`An opened ${second ? 'head' : 'channel'} receives old state, current feature, selected delta/write/read and learned rate/direct coefficients as separate operands. Delta and A make retention; delta/B/current feature make the write; retained state and write add. C reads the new state into ${p} returned feature${p > 1 ? 's' : ''}, then a separate D times current feature joins the returned output. Saved state does not go directly into the outside feature gate.`}>
-    <Label x={12} y={22}>{second ? 'One head: K=2 state rows, P=2 values' : 'One expanded channel: two state coordinates'}</Label>
-    <Label x={12} y={57}>selected Δ</Label><Cells x={12} y={79} cell={48} values={[["Δ"]]} />
-    <Label x={180} y={57} role="parameter">learned rates A</Label><Cells x={180} y={79} cell={48} values={second ? [["A"]] : [["A₀", "A₁"]]} role="parameter" />
-    <Wire points={[[36, 127], [36, 174], [111, 174]]} /><Wire points={[[204, 127], [273, 127], [273, 174], [239, 174]]} /><Operation x={111} y={158} width={128} text="exp(Δ × A)" />
-    <Wire points={[[175, 190], [175, 243]]} /><Cells x={second ? 151 : 127} y={243} cell={48} values={second ? [["a"]] : [["a₀", "a₁"]]} />
-    <Label x={12} y={338}>old state</Label><Cells x={12} y={363} cell={58} values={old} role="input" />
-    <Wire points={[[second ? 128 : 70, 421], [150, 421]]} /><Wire points={[[175, 291], [175, 396]]} /><Value x={175} y={421} value="⊗" role="ink" />
-    <Wire points={[[175, 446], [175, 521]]} /><Cells x={117} y={521} cell={58} values={second ? [['aS₀₀', 'aS₀₁'], ['aS₁₀', 'aS₁₁']] : [['a₀h₀'], ['a₁h₁']]} />
-    <Label x={32} y={682}>Separate write</Label>
-    <Cells x={12} y={726} cell={48} values={[["B₀"], ["B₁"]]} /><Cells x={second ? 245 : 269} y={726} cell={48} values={second ? [["u₀", "u₁"]] : [["u"]]} />
-    <Label x={12} y={710}>selected B</Label><Label x={245} y={710}>current u</Label>
-    <Wire points={[[60, 774], [145, 774]]} /><Wire points={[[second ? 245 : 269, 774], [205, 774]]} /><Value x={175} y={774} value="⊗" role="ink" />
-    <Wire points={[[175, 799], [175, 845]]} /><Operation x={133} y={845} width={84} text="× Δ" />
-    <Wire points={[[36, 127], [12, 127], [12, 867], [133, 867]]} />
-    <Wire points={[[175, 877], [175, 921]]} /><Cells x={117} y={921} cell={58} values={second ? [['w₀₀', 'w₀₁'], ['w₁₀', 'w₁₁']] : [['w₀'], ['w₁']]} />
-    <Wire points={[[second ? 233 : 175, 579], [344, 579], [344, 1093], [205, 1093]]} /><Wire points={[[175, 1037], [175, 1068], [180, 1068]]} /><Value x={180} y={1093} value="⊕" role="ink" />
-    <Label x={12} y={1144}>New persisted state</Label><Wire points={[[180, 1118], [180, 1171]]} /><Cells x={second ? 122 : 151} y={1171} cell={58} values={second ? [['S′₀₀', 'S′₀₁'], ['S′₁₀', 'S′₁₁']] : [['h′₀'], ['h′₁']]} />
-    <Wire points={[[180, 1287], [180, 1330]]} /><Operation x={127} y={1330} width={106} text="read C" />
-    <Cells x={12} y={1298} cell={48} values={[["C₀"], ["C₁"]]} /><Wire points={[[60, 1346], [127, 1346]]} />
-    <Label x={12} y={1282}>selected C</Label>
-    <Wire points={[[180, 1362], [180, 1510]]} /><Value x={180} y={1535} value="⊕" role="ink" />
-    <Operation x={257} y={1435} width={91} text="D × u" />
-    <Wire points={[[second ? 341 : 317, 774], [354, 774], [354, 1451], [348, 1451]]} /><Cells x={257} y={1370} cell={48} values={[["D"]]} role="parameter" /><Wire points={[[281, 1418], [281, 1435]]} />
-    <Wire points={[[302, 1467], [302, 1535], [205, 1535]]} /><Wire points={[[180, 1560], [180, 1593]]} /><Cells x={second ? 132 : 156} y={1593} cell={48} values={second ? [["y₀", "y₁"]] : [["y"]]} />
+    wide = 58 * p,
+    old = second ? [['s₀₀', 's₀₁'], ['s₁₀', 's₁₁']] : [['h₀'], ['h₁']],
+    current = second ? [["u₀", "u₁"]] : [["u"]];
+  return <Drawing name={second ? 'mamba-two-core' : 'mamba-one-core'} height={1104} caption={`The kept memory and the new write add cell by cell into the new state. That state is saved for the next position; C reads it into ${p} feature${p > 1 ? 's' : ''}, and D adds the current input directly.`} label={`One ${second ? 'head' : 'channel'}. Delta and the learned rates A make the retention, which multiplies the old state. The selected write B, the current feature u and delta make the new write. Their sum is the new state. C reads it, and a separate D times u joins the returned output.`}>
+    <Label x={12} y={22}>{second ? 'One head: 2 memory rows, 2 value columns' : 'One channel: two memory numbers'}</Label>
+    <Label x={12} y={52}>step Δ</Label><Cells x={12} y={62} cell={48} values={[["Δ"]]} />
+    <Label x={214} y={52} role="parameter">learned rates A</Label><Cells x={214} y={62} cell={48} values={second ? [["A"]] : [["A₀", "A₁"]]} role="parameter" />
+    <Wire points={[[60, 86], [84, 86]]} /><Wire points={[[214, 86], [190, 86]]} /><Operation x={84} y={70} width={106} text="exp(Δ × A)" />
+    <Wire points={[[137, 102], [137, 130]]} /><Cells x={second ? 113 : 89} y={130} cell={48} values={second ? [["a"]] : [["a₀", "a₁"]]} />
+    <Label x={12} y={212} role="input">old state</Label><Cells x={12} y={222} cell={58} values={old} role="input" />
+    <Wire points={[[12 + wide, 280], [153, 280]]} /><Wire points={[[137, 178], [137, 198], [178, 198], [178, 255]]} /><Value x={178} y={280} value="⊗" role="ink" />
+    <Wire points={[[203, 280], [232, 280]]} /><Label x={232} y={212} role="computed">kept</Label><Cells x={232} y={222} cell={58} values={second ? [['as₀₀', 'as₀₁'], ['as₁₀', 'as₁₁']] : [['a₀h₀'], ['a₁h₁']]} />
+    <Label x={12} y={394} role="computed">selected B</Label><Cells x={12} y={404} cell={48} values={[["B₀"], ["B₁"]]} />
+    <Label x={232} y={418} role="input">current u</Label><Cells x={232} y={428} cell={48} values={current} role="input" />
+    <Wire points={[[60, 452], [125, 452]]} /><Wire points={[[232, 452], [175, 452]]} /><Value x={150} y={452} value="⊗" role="ink" />
+    <Wire points={[[150, 477], [150, 504]]} /><Operation x={108} y={504} width={84} text="× Δ" />
+    <Wire points={[[12, 86], [4, 86], [4, 520], [108, 520]]} />
+    <Wire points={[[150, 536], [150, 564]]} /><Label x={12} y={608} role="computed">new</Label><Label x={12} y={628} role="computed">write</Label><Cells x={150 - wide / 2} y={564} cell={58} values={second ? [['w₀₀', 'w₀₁'], ['w₁₀', 'w₁₁']] : [['w₀'], ['w₁']]} />
+    <Wire points={[[232 + wide, 280], [355, 280], [355, 622], [295, 622]]} /><Wire points={[[150 + wide / 2, 622], [245, 622]]} /><Value x={270} y={622} value="⊕" role="ink" />
+    <Wire points={[[270, 647], [270, 704]]} /><Label x={200} y={756} role="computed" anchor="end">new state, saved</Label><Cells x={270 - wide / 2} y={704} cell={58} values={second ? [['s′₀₀', 's′₀₁'], ['s′₁₀', 's′₁₁']] : [['h′₀'], ['h′₁']]} />
+    <Wire points={[[270, 820], [270, 848]]} /><Operation x={216} y={848} width={108} text="C · state" />
+    <Label x={60} y={832} role="computed">selected C</Label><Cells x={60} y={840} cell={48} values={[["C₀", "C₁"]]} /><Wire points={[[156, 864], [216, 864]]} />
+    <Wire points={[[270, 880], [270, 921]]} /><Value x={270} y={946} value="⊕" role="ink" />
+    <Label x={12} y={912} role="parameter">learned D</Label><Cells x={12} y={922} cell={48} values={[["D"]]} role="parameter" /><Wire points={[[60, 946], [96, 946]]} />
+    <Operation x={96} y={930} width={90} text="D × u" /><Wire points={[[186, 946], [245, 946]]} />
+    <Label x={12} y={1015} role="input">current u</Label><Cells x={108} y={986} cell={48} values={current} role="input" /><Wire points={[[132, 986], [132, 962]]} />
+    <Wire points={[[270, 971], [270, 1048]]} /><Cells x={270 - 24 * p} y={1048} cell={48} values={second ? [["y₀", "y₁"]] : [["y"]]} /><Label x={208} y={1078} role="computed" anchor="end">returned y</Label>
   </Drawing>;
 }
 function Output({
   second = false
 }) {
-  return <Drawing name={second ? 'mamba-two-output' : 'mamba-one-output'} height={647} label={`The returned feature vector is distinct from persisted state. An activated outside gate multiplies it elementwise. ${second ? 'In Mamba2Simple default, gating comes before RMS normalization.' : 'Mamba1 does not put an output RMS normalization here.'} The final projection restores original model width; the enclosing residual was drawn separately.`}>
-    <Label x={12} y={22}>Returned features, not the saved state array</Label>
-    <Cells x={12} y={67} cell={48} values={[["y₀", "y₁", "y₂", "y₃"]]} />
-    <Label x={145} y={169}>Repeat each core</Label>
-    <Cells x={12} y={210} cell={48} values={[["z₀", "z₁", "z₂", "z₃"]]} />
-    <Wire points={[[204, 234], [236, 234]]} /><Operation x={236} y={218} width={106} text="SiLU(z)" />
-    <Wire points={[[108, 115], [108, 343], [149, 343]]} /><Wire points={[[289, 250], [289, 343], [199, 343]]} /><Value x={174} y={343} value="⊗" role="ink" />
-    {second ? <><Wire points={[[174, 368], [174, 409]]} /><Operation x={113} y={409} width={122} text="RMSNorm" /><Wire points={[[174, 441], [174, 485]]} /></> : <Wire points={[[174, 368], [174, 485]]} />}
-    <Operation x={113} y={485} width={122} text="project 4 → 2" /><Wire points={[[174, 517], [174, 562]]} /><Cells x={126} y={562} cell={48} values={[["δ₀", "δ₁"]]} />
-    <Label x={12} y={640}>{second ? 'Simple default: gate BEFORE RMSNorm.' : 'Add saved input in its layer.'}</Label>
+  return <Drawing name={second ? 'mamba-two-output' : 'mamba-one-output'} height={second ? 466 : 426} label={`The returned feature vector is separate from the saved state. An activated outside gate multiplies it cell by cell. ${second ? 'In this configuration, gating comes before RMS normalization.' : 'Mamba-1 has no output normalization here.'} The final projection restores the model width.`}>
+    <Label x={12} y={22}>Returned features, not the saved state</Label>
+    <Label x={12} y={52} role="computed">returned y</Label><Cells x={12} y={62} cell={38} values={[["y₀", "y₁", "y₂", "y₃"]]} />
+    <Label x={196} y={52} role="computed">gate z</Label><Cells x={196} y={62} cell={38} values={[["z₀", "z₁", "z₂", "z₃"]]} />
+    <Wire points={[[272, 100], [272, 126]]} /><Operation x={219} y={126} width={106} text="SiLU(z)" />
+    <Wire points={[[88, 100], [88, 206], [155, 206]]} /><Wire points={[[272, 158], [272, 206], [205, 206]]} /><Value x={180} y={206} value="⊗" role="ink" />
+    {second ? <><Wire points={[[180, 231], [180, 258]]} /><Operation x={119} y={258} width={122} text="RMSNorm" /><Wire points={[[180, 290], [180, 316]]} /></> : <Wire points={[[180, 231], [180, 276]]} />}
+    <Operation x={112} y={second ? 316 : 276} width={136} text="project 4 → 2" /><Wire points={[[180, second ? 348 : 308], [180, second ? 374 : 334]]} /><Cells x={132} y={second ? 374 : 334} cell={48} values={[["δ₀", "δ₁"]]} />
+    <Label x={12} y={second ? 454 : 414}>{second ? 'Gate first, then RMSNorm.' : 'The layer then adds its saved input.'}</Label>
   </Drawing>;
 }
 export function StateMambaOneDrawing() {

@@ -1,5 +1,5 @@
-import { createContext, useContext, useState } from 'react';
-import { FlowLab, FlowControls, FlowSlider, FlowReadout, flowNumber as number } from './LessonFlow.jsx';
+import { useState } from 'react';
+import { FlowLab, FlowControls, FlowSlider, FlowReadout } from './LessonFlow.jsx';
 import {
   hybridFlowInitialRecords, hybridFlowMemory, hybridFlowBudget, hybridFlowRouter,
   hybridTinySelectiveStep, hybridFlowDiscretization,
@@ -7,142 +7,143 @@ import {
 import { jambaOriginalBudget } from '../../data/hybrid-jamba-models.js';
 import {
   HybridRecordsDrawing, HybridSummaryStepDrawing, HybridAddressDrawing,
-  HybridFlowDrawing, HybridFlowLabel, HybridFlowWire, HybridFlowValue,
-  HybridFlowMatrix, HybridFlowArray, HybridSelectiveObjectsDrawing,
-  HybridSelectiveCoefficientsDrawing, HybridSelectiveStateDrawing, HybridSoftmaxCircuit, hybridFlowRoles,
+  HybridFlowDrawing, HybridFlowLabel, HybridFlowWire, HybridFlowValue, HybridCells,
+  HybridFlowMatrix, HybridFlowTable, HybridSelectiveObjectsDrawing,
+  HybridSelectiveCoefficientsDrawing, HybridSelectiveStateDrawing, HybridSoftmaxCircuit, HybridGateOutputCircuitFor,
+  hybridFlowRoles, number, sub,
 } from './HybridMemoryFlowFigures.jsx';
 
-const MemoryCase = createContext(null);
-const BudgetCase = createContext(null);
-const RouterCase = createContext(null);
-const SelectiveCase = createContext(null);
+/* Every investigation owns its state: no control changes a figure in another section. */
+
 const originalScores = [Math.log(4), Math.log(2), 0, 0];
 const originalOutputs = [[2, -1], [0, 3], [-2, 0], [1, 1]];
+const startRecords = () => structuredClone(hybridFlowInitialRecords);
+const memoryResult = (records, query = 'A', decay = .5, scoreGap = Math.log(9)) => hybridFlowMemory(records, query, decay, scoreGap);
+const grouped = value => BigInt(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
-export function HybridMemoryFlowProvider({ children }) {
-  const [memory, setMemory] = useState(() => ({ records: structuredClone(hybridFlowInitialRecords), query: 'A', decay: .5, scoreGap: Math.log(9) }));
-  const [memoryPin, setMemoryPin] = useState(null);
-  const [budget, setBudget] = useState(() => ({ ...jambaOriginalBudget }));
-  const [budgetPin, setBudgetPin] = useState(null);
-  const [router, setRouter] = useState(() => ({ scores: [...originalScores], values: structuredClone(originalOutputs), k: 2 }));
-  const [routerPin, setRouterPin] = useState(null);
-  const [selectiveInput, setSelectiveInput] = useState([2, -1]);
-  return <MemoryCase.Provider value={{ memory, setMemory, memoryPin, setMemoryPin }}>
-    <BudgetCase.Provider value={{ budget, setBudget, budgetPin, setBudgetPin }}>
-      <RouterCase.Provider value={{ router, setRouter, routerPin, setRouterPin }}>
-        <SelectiveCase.Provider value={{ input: selectiveInput, setInput: setSelectiveInput }}>{children}</SelectiveCase.Provider>
-      </RouterCase.Provider>
-    </BudgetCase.Provider>
-  </MemoryCase.Provider>;
-}
 
 export function HybridFlowSelect({ name, value, onChange, options }) {
   return <label className="hybrid-flow-select"><span>{name}</span>
-    <select value={value} onChange={event => onChange(event.target.value)} aria-label={name}>
+    <select value={value} onChange={event => onChange(event.target.value)}>
       {options.map(([key, label]) => <option key={String(key)} value={key}>{label}</option>)}
     </select>
   </label>;
 }
 
-function memoryResult(memory) {
-  return hybridFlowMemory(memory.records, memory.query, memory.decay, memory.scoreGap);
-}
+/* ---------------------------------------------------------------- §1 memory */
 
 export function HybridRecordEditFlow() {
-  const { memory, setMemory } = useContext(MemoryCase);
-  const [selected, setSelected] = useState(0);
-  const index = Math.min(selected, memory.records.length - 1);
-  const record = memory.records[index];
-  const edit = (field, value) => setMemory(current => ({ ...current, records: current.records.map((row, position) => position === index ? { ...row, [field]: value } : row) }));
-  const result = memoryResult(memory);
-  return <FlowLab id="hybrid-record-edit" label="Edit the actual record shared by both memory routes">
-    <HybridRecordsDrawing records={memory.records} selected={index}/>
+  const [records, setRecords] = useState(startRecords), [selected, setSelected] = useState(1), [pin, setPin] = useState(null);
+  const index = Math.min(selected, records.length - 1), record = records[index];
+  const edit = (field, value) => setRecords(current => current.map((row, position) => position === index ? { ...row, [field]: value } : row));
+  const result = memoryResult(records), pinned = pin ? memoryResult(pin) : null;
+  return <FlowLab id="hybrid-record-edit" label="Edit a record that both memory routes read">
+    <HybridRecordsDrawing records={records} selected={index} />
     <FlowControls>
-      <HybridFlowSelect name="Record to edit" value={index} onChange={value => setSelected(Number(value))} options={memory.records.map((row, position) => [position, `Arrival ${position + 1}: ${row.key}`])}/>
-      <HybridFlowSelect name="Stored key" value={record.key} onChange={value => edit('key', value)} options={['A', 'B', 'C', 'D'].map(key => [key, key])}/>
-      <FlowSlider name="Stored value" value={record.value} min={-10} max={10} step={.1} onChange={value => edit('value', value)}/>
+      <HybridFlowSelect name="Record to edit" value={index} onChange={value => setSelected(Number(value))} options={records.map((row, position) => [position, `arrival ${position + 1}`])} />
+      <HybridFlowSelect name="Its key" value={record.key} onChange={value => edit('key', value)} options={['A', 'B', 'C', 'D'].map(key => [key, key])} />
+      <FlowSlider name="Its value" value={record.value} min={-10} max={10} step={.1} onChange={value => edit('value', value)} />
+      <button type="button" onClick={() => setPin(structuredClone(records))}>Pin these records</button>
+      <button type="button" onClick={() => { setRecords(startRecords()); setPin(null); setSelected(1); }}>Reset</button>
     </FlowControls>
-    <FlowReadout>These same records now give a summary of <strong>{number(result.summary)}</strong> and a query-{memory.query} read of <strong>{number(result.attention)}</strong>. Relabelling changes only the route that reads keys.</FlowReadout>
+    <FlowReadout>With λ = 0.5, the recency summary is <strong>{number(result.summary)}</strong>; the query-A read is <strong>{number(result.attention)}</strong>. {pinned ? `Since the pin, the summary changed by ${number(result.summary - pinned.summary)} and the query-A read by ${number(result.attention - pinned.attention)}.` : 'Relabelling a record changes only the route that reads keys.'}</FlowReadout>
+    {pin && <p className="hybrid-flow-pinned">Pinned records: {pin.map(row => `${row.key}:${number(row.value)}`).join(', ')}.</p>}
   </FlowLab>;
 }
 
 export function HybridSummaryFlow() {
-  const { memory, setMemory } = useContext(MemoryCase);
-  const [position, setPosition] = useState(1);
-  const selected = Math.min(position, memory.records.length - 1);
-  const result = memoryResult(memory);
+  const records = hybridFlowInitialRecords;
+  const [decay, setDecay] = useState(.5), [position, setPosition] = useState(1);
+  const result = memoryResult(records, 'A', decay);
   return <FlowLab id="hybrid-summary-read" label="Follow one coupled numerator and normalizer update">
-    <HybridSummaryStepDrawing records={memory.records} decay={memory.decay} position={selected}/>
+    <HybridSummaryStepDrawing records={records} decay={decay} position={position} />
     <FlowControls>
-      <FlowSlider name="Recency multiplier λ" value={memory.decay} min={0} max={1} step={.01} onChange={decay => setMemory(current => ({ ...current, decay }))}/>
-      <FlowSlider name="Arrival to trace" value={selected + 1} min={1} max={memory.records.length} step={1} onChange={value => setPosition(value - 1)}/>
+      <FlowSlider name="Recency multiplier λ" value={decay} min={0} max={1} step={.01} onChange={setDecay} />
+      <FlowSlider name="Arrival to trace" value={position + 1} min={1} max={records.length} step={1} onChange={value => setPosition(value - 1)} />
     </FlowControls>
-    <FlowReadout>After arrival {selected + 1}, the two registers are {number(result.states[selected][0])} and {number(result.states[selected][1])}; their ratio is <strong>{number(result.states[selected][2])}</strong>. After all {memory.records.length} arrivals the ratio is {number(result.summary)}.</FlowReadout>
+    <FlowReadout>After arrival {position + 1}, the registers are s = {number(result.states[position][0])} and n = {number(result.states[position][1])}; their ratio is <strong>{number(result.states[position][2])}</strong>. After all three arrivals the summary is {number(result.summary)}.</FlowReadout>
   </FlowLab>;
 }
 
 export function HybridAddressFlow() {
-  const { memory, setMemory } = useContext(MemoryCase);
-  const result = memoryResult(memory);
+  const records = hybridFlowInitialRecords;
+  const [query, setQuery] = useState('A'), [scoreGap, setScoreGap] = useState(Math.log(9));
+  const result = memoryResult(records, query, .5, scoreGap);
+  const matched = records.some(row => row.key === query);
   return <FlowLab id="hybrid-address-read" label="Change the query and follow every signed attention contribution">
-    <HybridAddressDrawing records={memory.records} query={memory.query} scoreGap={memory.scoreGap}/>
+    <HybridAddressDrawing records={records} query={query} scoreGap={scoreGap} part="circuit" />
     <FlowControls>
-      <HybridFlowSelect name="Query key" value={memory.query} onChange={query => setMemory(current => ({ ...current, query }))} options={['A', 'B', 'C', 'D', 'Absent'].map(key => [key, key])}/>
-      <FlowSlider name="Matched score minus other scores" value={memory.scoreGap} min={-6} max={6} step={.01} onChange={scoreGap => setMemory(current => ({ ...current, scoreGap }))}/>
+      <HybridFlowSelect name="Query key" value={query} onChange={setQuery} options={[['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D (no record has it)']]} />
+      <FlowSlider name="Score gap: matched minus others" value={scoreGap} min={-6} max={6} step={.01} onChange={setScoreGap} />
     </FlowControls>
-    <FlowReadout>The normalized value contributions sum to <strong>{number(result.attention)}</strong>; the key-blind summary remains {number(result.summary)}. {memory.records.some(row => row.key === memory.query) ? 'Every matching record receives the same compatibility score.' : 'No key matches: all scores are zero, so this operator returns a uniform mixture rather than an absence flag.'}</FlowReadout>
+    <FlowReadout>The weighted contributions sum to <strong>{number(result.attention)}</strong>; the key-blind summary stays {number(result.summary)}. {matched ? 'The matching record receives the score gap; the others score 0.' : 'No key matches, so every score is 0 and the read is a uniform mixture rather than an absence flag.'}</FlowReadout>
+    <HybridAddressDrawing records={records} query={query} scoreGap={scoreGap} part="table" />
   </FlowLab>;
 }
 
 export function HybridRecordOrderFlow() {
-  const { memory, setMemory } = useContext(MemoryCase);
-  const [selected, setSelected] = useState(0);
-  const index = Math.min(selected, memory.records.length - 1);
+  const [records, setRecords] = useState(startRecords), [selected, setSelected] = useState(0);
+  const index = Math.min(selected, records.length - 1);
   const move = direction => {
-    setMemory(current => {
-      const records = [...current.records];
-      [records[index], records[index + direction]] = [records[index + direction], records[index]];
-      return { ...current, records };
+    setRecords(current => {
+      const next = [...current];
+      [next[index], next[index + direction]] = [next[index + direction], next[index]];
+      return next;
     });
     setSelected(index + direction);
   };
-  const result = memoryResult(memory);
-  return <FlowLab id="hybrid-record-order" label="Reorder existing records without changing their fields">
-    <HybridRecordsDrawing records={memory.records} selected={index}/>
+  const result = memoryResult(records);
+  const weights = records.map((_, position) => .5 ** (records.length - 1 - position));
+  return <FlowLab id="hybrid-record-order" label="Reorder the records without changing their fields">
+    <HybridRecordsDrawing records={records} selected={index} weights={weights} />
     <FlowControls>
-      <HybridFlowSelect name="Record to move" value={index} onChange={value => setSelected(Number(value))} options={memory.records.map((row, position) => [position, `Arrival ${position + 1}: ${row.key}:${number(row.value)}`])}/>
+      <HybridFlowSelect name="Record to move" value={index} onChange={value => setSelected(Number(value))} options={records.map((row, position) => [position, `arrival ${position + 1}: ${row.key}:${number(row.value)}`])} />
       <button type="button" disabled={index === 0} onClick={() => move(-1)}>Move earlier</button>
-      <button type="button" disabled={index === memory.records.length - 1} onClick={() => move(1)}>Move later</button>
+      <button type="button" disabled={index === records.length - 1} onClick={() => move(1)}>Move later</button>
+      <button type="button" onClick={() => { setRecords(startRecords()); setSelected(0); }}>Reset order</button>
     </FlowControls>
-    <FlowReadout>The summary is now <strong>{number(result.summary)}</strong>. The query read is {number(result.attention)}: reordering these unchanged key/value records only permutes the terms of this position-free sum.</FlowReadout>
+    <FlowReadout>The summary is now <strong>{number(result.summary)}</strong>. The query-A read stays <strong>{number(result.attention)}</strong>: reordering these key/value records only permutes the terms of a position-free sum.</FlowReadout>
   </FlowLab>;
+}
+
+function HybridGrowthDrawing({ records, result }) {
+  const rows = Math.ceil(records.length / 4), last = result.states.at(-1);
+  return <HybridFlowDrawing id="memory-growth" label="The summary keeps two registers while the record bank keeps one row per arrival" height={150 + rows * 50}
+    caption="Violet: the two summary registers. Cyan: one stored key/value row per arrival. Only the bank grows with the stream.">
+    <HybridFlowLabel x={10} y={24} role="computed">summary: 2 registers</HybridFlowLabel>
+    <HybridCells x={10} y={38} rows={[[`s ${number(last[0], 3)}`, `n ${number(last[1], 3)}`]]} w={150} h={40} />
+    <HybridFlowLabel x={10} y={118} role="input">record bank: {records.length} {records.length === 1 ? 'row' : 'rows'}</HybridFlowLabel>
+    <HybridCells x={10} y={132} rows={Array.from({ length: rows }, (_, row) => records.slice(row * 4, row * 4 + 4).map(record => `${record.key}:${number(record.value)}`))} w={106} h={46} role="input" fill="#0d1a22" />
+  </HybridFlowDrawing>;
 }
 
 export function HybridMemoryCaseFlow() {
-  const { memory, setMemory, memoryPin, setMemoryPin } = useContext(MemoryCase);
-  const current = memoryResult(memory);
-  const previous = memoryPin ? memoryResult(memoryPin) : null;
-  return <FlowLab id="hybrid-memory-case" label="Change stream length, pin a complete memory case or restore it">
-    <HybridRecordsDrawing records={memory.records}/>
+  const [records, setRecords] = useState(startRecords);
+  const result = memoryResult(records);
+  return <FlowLab id="hybrid-memory-case" label="Change the stream length and compare what each memory stores">
+    <HybridGrowthDrawing records={records} result={result} />
     <FlowControls>
-      <FlowSlider name="Number of stored records" value={memory.records.length} min={1} max={8} step={1} onChange={length => setMemory(state => ({ ...state, records: Array.from({ length }, (_, position) => state.records[position] ?? { key: 'A', value: 0 }) }))}/>
-      <button type="button" onClick={() => setMemoryPin(structuredClone(memory))}>Pin this complete case</button>
-      <button type="button" onClick={() => { setMemory({ records: structuredClone(hybridFlowInitialRecords), query: 'A', decay: .5, scoreGap: Math.log(9) }); setMemoryPin(null); }}>Reset memory case</button>
+      <FlowSlider name="Number of arrivals" value={records.length} min={1} max={8} step={1} onChange={length => setRecords(current => Array.from({ length }, (_, position) => current[position] ?? hybridFlowInitialRecords[position] ?? { key: 'A', value: 0 }))} />
     </FlowControls>
-    <FlowReadout>{previous ? <>Relative to the immutable pinned case, summary changed by {number(current.summary - previous.summary)} and query read by {number(current.attention - previous.attention)}. The pin preserves all keys, values, their order, query and both weighting settings.</> : <>The two-number summary stays fixed in size. The addressable record bank now holds {memory.records.length} key/value pairs. New arrivals initially contain A:0; edit them using the earlier record control.</>}</FlowReadout>
-    {memoryPin && <p>Pinned records: {memoryPin.records.map(row => `${row.key}:${number(row.value)}`).join(', ')}; query {memoryPin.query}; λ={number(memoryPin.decay)}; score gap={number(memoryPin.scoreGap)}.</p>}
+    <FlowReadout>The summary still holds two numbers (current ratio {number(result.summary)}); the record bank holds <strong>{records.length}</strong> key/value {records.length === 1 ? 'pair' : 'pairs'}. Arrivals after the third are A:0 records.</FlowReadout>
   </FlowLab>;
 }
 
+/* ---------------------------------------------------------------- §3 selective state */
+
 export function HybridTinyStateFlow({ view = 'state' }) {
-  const { input, setInput } = useContext(SelectiveCase);
+  const [input, setInput] = useState([2, -1]);
+  if (view === 'objects') return <HybridSelectiveObjectsDrawing />;
+  if (view === 'coefficients') return <HybridSelectiveCoefficientsDrawing />;
+  if (view === 'state') return <HybridSelectiveStateDrawing />;
   const trace = hybridTinySelectiveStep({ input });
-  const Drawing = view === 'objects' ? HybridSelectiveObjectsDrawing
-    : view === 'coefficients' ? HybridSelectiveCoefficientsDrawing : HybridSelectiveStateDrawing;
-  return <FlowLab id={`hybrid-tiny-${view}`} label="Change a taught mixer input while retaining all shown weights and old state">
-    {view === 'output' ? <HybridFlowArray values={trace.output} names={['current output 0', 'current output 1']} label="Current complete selective mixer output"/> : <Drawing trace={trace}/>}
-    <FlowControls>{input.map((value, channel) => <FlowSlider key={channel} name={`Mixer input coordinate ${channel}`} value={value} min={-4} max={4} step={.05} onChange={next => setInput(current => current.map((value, index) => index === channel ? next : value))}/>)}</FlowControls>
-    <FlowReadout>The complete projected, convolved, selectively written and gated output is <strong>[{trace.output.map(value => number(value)).join(', ')}]</strong>. The old state, two history slots and learned matrices remain the constructed coefficients shown above; changing one input recomputes every downstream operand.</FlowReadout>
+  return <FlowLab id="hybrid-tiny-output" label="Change the mixer input while the learned weights and old state stay fixed">
+    <HybridGateOutputCircuitFor trace={trace} />
+    <FlowControls>{input.map((value, channel) => <FlowSlider key={channel} name={<span>Mixer input x{sub(channel)}</span>} value={value} min={-4} max={4} step={.05} onChange={next => setInput(current => current.map((old, index) => index === channel ? next : old))} />)}</FlowControls>
+    <FlowReadout>The projected, convolved, selectively written and gated output is <strong>[{trace.output.map(value => number(value)).join(', ')}]</strong>. The old state, both history slots and every learned matrix stay as drawn in this section; only the input changed.</FlowReadout>
+    <HybridFlowMatrix matrix={[trace.input, trace.projected, trace.convolution, trace.transformed, trace.delta, trace.writeNorm.values, trace.readNorm.values, trace.state[0], trace.state[1], trace.value, trace.gate]}
+      rowNames={['input x', 'projected', 'convolution sum', 'u = SiLU(sum)', 'Δ = softplus', 'B (normalized)', 'C (normalized)', 'new H, channel 0', 'new H, channel 1', 'read + skip', 'gate precursor']} columnNames={['index 0', 'index 1']}
+      label="Every intermediate quantity for the current input (Δ, u and gate are per channel; B and C are per state coordinate)" />
   </FlowLab>;
 }
 
@@ -150,152 +151,142 @@ export function HybridDiscretizationFlow() {
   const [interval, setInterval] = useState(1), [rate, setRate] = useState(-1);
   const result = hybridFlowDiscretization(rate, interval, 2, 1);
   return <FlowLab id="hybrid-discretization" label="Compare exact constant-input integration with the Δ times input write">
-    <HybridFlowDrawing id="discretization" label="One old state receives identical exponential retention and two different constant-input writes" width={550} height={350}>
-      <HybridFlowValue x={275} y={60} value={1} name="old state" role="input"/>
-      {[['exact ZOH',result.exactWrite,result.exactState,140],['Δ × input',result.approximateWrite,result.approximateState,410]].map(([name,write,state,x]) => <g key={name}>
-        <HybridFlowWire points={[[275,89],[275,112],[x,112],[x,149]]}/>
-        <HybridFlowLabel x={x} y={143} anchor="middle">retain ×{number(result.decay,5)}</HybridFlowLabel>
-        <HybridFlowLabel x={x} y={181} role="computed" anchor="middle">write +{number(write,5)}</HybridFlowLabel>
-        <HybridFlowWire points={[[x,193],[x,230]]}/>
-        <HybridFlowValue x={x} y={262} value={state} radius={40}/>
-        <HybridFlowLabel x={x} y={332} anchor="middle">{name}</HybridFlowLabel>
+    <HybridFlowDrawing id="discretization" label="One old state receives the same exponential retention and two different constant-input writes" height={350}
+      caption="Both branches multiply the old state by the same retention factor exp(AΔ). They differ only in the write added for the constant input f = 2.">
+      <HybridFlowValue x={220} y={50} value={1} name="old state" nameAt="right" role="input" />
+      {[['exact ZOH', result.exactWrite, result.exactState, 110], ['Δ × input', result.approximateWrite, result.approximateState, 330]].map(([name, write, state, x]) => <g key={name}>
+        <HybridFlowWire points={[[220, 79], [220, 98], [x, 98], [x, 117]]} />
+        <rect x={x - 95} y={121} width={190} height={78} rx={8} fill="#080808" stroke={hybridFlowRoles.operation} />
+        <HybridFlowLabel x={x} y={152} anchor="middle">retain ×{number(result.decay, 5)}</HybridFlowLabel>
+        <HybridFlowLabel x={x} y={184} role="computed" anchor="middle">write +{number(write, 5)}</HybridFlowLabel>
+        <HybridFlowWire points={[[x, 200], [x, 232]]} />
+        <HybridFlowValue x={x} y={268} value={state} radius={36} name={name} nameAt="below" />
       </g>)}
     </HybridFlowDrawing>
     <FlowControls>
-      <FlowSlider name="Step interval Δ" value={interval} min={0} max={2} step={.01} onChange={setInterval}/>
-      <FlowSlider name="Continuous rate A" value={rate} min={-3} max={0} step={.01} onChange={setRate}/>
+      <FlowSlider name="Step interval Δ" value={interval} min={0} max={2} step={.01} onChange={setInterval} />
+      <FlowSlider name="Continuous rate A" value={rate} min={-3} max={0} step={.01} onChange={setRate} />
     </FlowControls>
-    <FlowReadout>With constant input contribution 2 and starting state 1, exact integration gives <strong>{number(result.exactState)}</strong>; the common selective-model write gives {number(result.approximateState)}. Their signed difference is {number(result.approximateState - result.exactState)}. At A=0 both use the continuous limit Δ; at Δ=0 both leave the state unchanged.</FlowReadout>
+    <FlowReadout>With constant input 2 and starting state 1, exact integration gives <strong>{number(result.exactState)}</strong>; the common selective-model write gives <strong>{number(result.approximateState)}</strong>. Their signed difference is {number(result.approximateState - result.exactState)}. At A = 0 both writes equal Δ times the input; at Δ = 0 both leave the state unchanged.</FlowReadout>
   </FlowLab>;
 }
 
-export function HybridCacheStorageDrawing({ config }) {
-  const result = hybridFlowBudget(config);
-  const recurrentLayers = config.layers - config.attentionLayers;
-  return <figure data-figure="hybrid-cache-objects" aria-label="Separate persistent recurrent state, convolution history and addressable keys and values">
-    <HybridFlowMatrix matrix={[[config.batch,recurrentLayers,config.width*config.expand,config.stateSize,config.stateBytes],[config.batch,recurrentLayers,config.width*config.expand,config.convWidth,config.convBytes]]} rowNames={['H: recurrent state','short projected history']} columnNames={['requests','selective layers','channels','slots per channel','bytes per scalar']} label="Fixed request tensor shapes; model weights and temporary work are separate allocations"/>
-    <HybridFlowMatrix matrix={[[config.batch,config.attentionLayers,2,config.kvHeads,result.retained,config.headWidth,config.kvBytes]]} rowNames={['K and V banks']} columnNames={['requests','attention layers','K/V pair','stored heads','retained positions','head coordinates','bytes per scalar']} label="Addressable storage: every attention layer appends its own keys and values"/>
-    <div className="hybrid-flow-storage-totals">{[['K/V',result.kv],['H',result.recurrent],['short history',result.convolution],['total request',result.total]].map(([name,value]) => <p key={name}>{name}: <strong>{value.toString()} bytes</strong></p>)}</div>
-    <figcaption>Multiply each row's dimensions; add allocations rather than adding dimensions. The history row reserves C slots. The later trained model instead stores only C−1 previous projected inputs.</figcaption>
-  </figure>;
+/* ---------------------------------------------------------------- §5 request storage */
+
+export function HybridCacheStorageDrawing({ config, rows = ['H', 'history', 'kv'], explain = false }) {
+  const result = hybridFlowBudget(config), recurrent = config.layers - config.attentionLayers, channels = config.width * config.expand;
+  const all = {
+    H: ['H (recurrent state)', `${config.batch} × ${recurrent} × ${grouped(channels)} × ${config.stateSize} × ${config.stateBytes}`, grouped(result.recurrent)],
+    history: ['short history', `${config.batch} × ${recurrent} × ${grouped(channels)} × ${config.convWidth} × ${config.convBytes}`, grouped(result.convolution)],
+    kv: ['K and V banks', `${config.batch} × ${config.attentionLayers} × 2 × ${config.kvHeads} × ${grouped(result.retained)} × ${config.headWidth} × ${config.kvBytes}`, grouped(result.kv)],
+  };
+  return <HybridFlowTable caption={explain ? 'Request storage: multiply each row’s factors, then add the rows. H and history: requests × selective layers × channels (d × e) × slots × bytes per scalar. K/V: requests × attention layers × 2 × stored heads × positions × head width × bytes per scalar.' : 'Request storage, factors in the same order as above'}
+    headings={['object', 'factors', 'bytes']} rows={[...rows.map(row => all[row]), ['total request', 'sum of all rows', grouped(result.total)]]} />;
 }
 
 const budgetViews = {
-  request: [['length','Input positions',0,262144,1],['batch','Concurrent requests',1,32,1],['attentionLayers','Attention layers',0,null,1]],
-  state: [['width','Model coordinates d',32,8192,32],['expand','Expanded-channel factor e',1,4,1],['stateSize','State coordinates N',1,256,1]],
-  heads: [['kvHeads','Stored K/V heads',1,64,1],['headWidth','Coordinates per K/V head',8,256,8],['layers','Total depth layers',1,96,1]],
-  history: [['convWidth','Reserved convolution slots C',1,8,1],['stateBytes','H bytes per scalar',1,4,1],['convBytes','History bytes per scalar',1,4,1]],
+  request: [['length', 'Input positions', 0, 262144, 1], ['batch', 'Concurrent requests', 1, 32, 1], ['attentionLayers', 'Attention layers (of 32)', 0, 32, 1]],
+  state: [['width', 'Model coordinates d', 32, 8192, 32], ['expand', 'Expansion factor e', 1, 4, 1], ['stateSize', 'State coordinates N', 1, 256, 1]],
+  heads: [['kvHeads', 'Stored K/V heads', 1, 64, 1], ['headWidth', 'Coordinates per K/V head', 8, 256, 8], ['layers', 'Total depth layers', 4, 96, 1]],
+  history: [['convWidth', 'Reserved history slots C', 1, 8, 1], ['stateBytes', 'H bytes per scalar', 1, 4, 1], ['convBytes', 'History bytes per scalar', 1, 4, 1]],
 };
+const budgetRows = { request: ['H', 'history', 'kv'], state: ['H', 'history'], heads: ['kv'], history: ['H', 'history'] };
 
 export function HybridBudgetFlow({ view = 'request' }) {
-  const { budget, setBudget } = useContext(BudgetCase);
-  const result = hybridFlowBudget(budget);
-  const change = (key,value) => setBudget(current => ({ ...current,[key]:value,...(key==='layers' && current.attentionLayers>value ? {attentionLayers:value}: {}) }));
-  return <FlowLab id={`hybrid-budget-${view}`} label={`Change the ${view} dimensions of the shared request budget`}>
-    <HybridCacheStorageDrawing config={budget}/>
-    <FlowControls>{budgetViews[view].map(([key,name,min,max,step]) => <FlowSlider key={key} name={name} value={budget[key]} min={min} max={max ?? budget.layers} step={step} onChange={value => change(key,value)}/>)}</FlowControls>
-    <FlowReadout>The same shared request configuration now reserves <strong>{result.total.toString()} bytes</strong> ({number(Number(result.total)/2**30,9)} GiB). {view==='heads' ? 'If depth is reduced below the attention count, that count is also reduced and remains visible in the earlier request controls.' : 'Only the dimensions selected here changed; the other request settings remain fixed.'}</FlowReadout>
+  const [budget, setBudget] = useState(() => ({ ...jambaOriginalBudget })), [pin, setPin] = useState(null);
+  const result = hybridFlowBudget(budget), pinned = pin ? hybridFlowBudget(pin) : null;
+  return <FlowLab id={`hybrid-budget-${view}`} label={`Change the ${view} dimensions of a request budget`}>
+    <HybridCacheStorageDrawing config={budget} rows={budgetRows[view]} explain={view === 'request'} />
+    <FlowControls>
+      {budgetViews[view].map(([key, name, min, max, step]) => <FlowSlider key={key} name={name} value={budget[key]} min={min} max={max} step={step} onChange={value => setBudget(current => ({ ...current, [key]: value }))} />)}
+      {view === 'request' && <><button type="button" onClick={() => setPin({ ...budget })}>Pin this budget</button>
+        <button type="button" onClick={() => { setBudget({ ...jambaOriginalBudget }); setPin(null); }}>Reset to Jamba-v0.1</button></>}
+    </FlowControls>
+    <FlowReadout>This request stores <strong>{grouped(result.total)} bytes</strong> ({number(Number(result.total) / 2 ** 30, 6)} GiB). {pinned ? `That is ${grouped(result.total - pinned.total).replace('-', '−')} bytes more than the pinned budget.` : 'The other dimensions stay at the Jamba-v0.1 values.'}</FlowReadout>
   </FlowLab>;
 }
 
 export function HybridWindowFlow() {
-  const { budget, setBudget } = useContext(BudgetCase);
+  const [budget, setBudget] = useState(() => ({ ...jambaOriginalBudget, window: 6 }));
   const result = hybridFlowBudget(budget);
   const expired = budget.length - result.retained;
-  const sample = Array.from({length: Math.min(8,budget.length)},(_,position)=>budget.length-Math.min(8,budget.length)+position);
-  return <FlowLab id="hybrid-budget-window" label="Count retained rows after applying a separately taught attention window">
-    <HybridFlowDrawing id="window-records" label="The last actual integer positions are marked available or expired under the current retention rule" width={620} height={230}>
-      <HybridFlowLabel x={15} y={28}>Last {sample.length} positions of {budget.length}; expired prefix has {expired} positions.</HybridFlowLabel>
-      {sample.map((position,index)=><g key={position}>
-        <rect x={15+index*75} y={70} width={66} height={66} fill={position>=expired?'#152a3a':'#151515'} stroke={position>=expired?hybridFlowRoles.input:'#777'}/>
-        <HybridFlowLabel x={48+index*75} y={108} anchor="middle" role={position>=expired?'input':'operation'}>{position}</HybridFlowLabel>
-        {position<expired&&<path d={`M${20+index*75} 75 l56 56 M${20+index*75} 131 l56 -56`} stroke="#999"/>}
-      </g>)}
-      <HybridFlowLabel x={15} y={184}>Blue rows are directly addressable; crossed rows are unavailable.</HybridFlowLabel>
-      <HybridFlowLabel x={15} y={215}>Exact full bank: {result.retained} rows per K/V head.</HybridFlowLabel>
+  const sample = Array.from({ length: Math.min(8, budget.length) }, (_, position) => budget.length - Math.min(8, budget.length) + position);
+  const reach = budget.window === null ? budget.length : Math.min(budget.length, budget.window);
+  return <FlowLab id="hybrid-budget-window" label="Count the rows kept after applying an attention window">
+    <HybridFlowDrawing id="window-records" label="The last integer positions are marked available or expired under the current retention rule" height={150}
+      caption={`The last eight of ${grouped(budget.length)} positions. Blue cells are directly addressable; dashed grey cells are outside the window.`}>
+      {sample.map((position, index) => {
+        const x = 10 + (index % 4) * 107, y = 10 + Math.floor(index / 4) * 70, on = position >= expired;
+        return <g key={position}>
+          <rect x={x} y={y} width={100} height={56} fill={on ? '#152a3a' : '#151515'} stroke={on ? hybridFlowRoles.input : '#777'} strokeDasharray={on ? undefined : '5 4'} />
+          <HybridFlowLabel x={x + 50} y={y + 34} anchor="middle" color={on ? hybridFlowRoles.input : '#999'}>{position}</HybridFlowLabel>
+        </g>;
+      })}
     </HybridFlowDrawing>
     <FlowControls>
-      <HybridFlowSelect name="Retention rule" value={budget.window===null?'full':'window'} onChange={value=>setBudget(current=>({...current,window:value==='full'?null:4096}))} options={[["full","Full causal bank"],["window","Hypothetical fixed window"]]}/>
-      {budget.window!==null&&<FlowSlider name="Window positions W" value={budget.window} min={1} max={262144} step={1} onChange={window=>setBudget(current=>({...current,window}))}/>}
-      <FlowSlider name="K/V bytes per scalar" value={budget.kvBytes} min={1} max={4} step={1} onChange={kvBytes=>setBudget(current=>({...current,kvBytes}))}/>
+      <HybridFlowSelect name="Retention rule" value={budget.window === null ? 'full' : 'window'} onChange={value => setBudget(current => ({ ...current, window: value === 'full' ? null : 6 }))} options={[['full', 'Full causal bank'], ['window', 'Fixed window W']]} />
+      {budget.window !== null && <FlowSlider name="Window positions W" value={budget.window} min={1} max={262144} step={1} onChange={window => setBudget(current => ({ ...current, window }))} />}
+      <FlowSlider name="K/V bytes per scalar" value={budget.kvBytes} min={1} max={4} step={1} onChange={kvBytes => setBudget(current => ({ ...current, kvBytes }))} />
     </FlowControls>
-    <FlowReadout>K/V now retains <strong>{result.retained}</strong> positions and occupies {result.kv.toString()} bytes. H still occupies {result.recurrent.toString()} bytes. A smaller hypothetical window changes which earlier representations can be read; it is not an exact compression of full attention.</FlowReadout>
+    <FlowReadout>K/V keeps <strong>{grouped(reach)}</strong> positions per attention layer and occupies {grouped(result.kv)} bytes; {grouped(expired)} earlier positions are outside direct reach. H still occupies {grouped(result.recurrent)} bytes. A window changes which representations can be read; it is not an exact compression of full attention.</FlowReadout>
   </FlowLab>;
 }
 
-export function HybridBudgetCaseFlow() {
-  const { budget, setBudget, budgetPin, setBudgetPin } = useContext(BudgetCase);
-  const result = hybridFlowBudget(budget);
-  return <FlowLab id="hybrid-budget-case" label="Preserve or restore the complete request configuration">
-    <HybridCacheStorageDrawing config={budget}/>
-    <FlowControls>
-      <button type="button" onClick={()=>setBudgetPin(structuredClone(budget))}>Pin all budget dimensions</button>
-      <button type="button" onClick={()=>{setBudget({...jambaOriginalBudget});setBudgetPin(null);}}>Reset original dimensions</button>
-    </FlowControls>
-    <FlowReadout>{budgetPin ? <>Current total minus the immutable pinned total is {(result.total-hybridFlowBudget(budgetPin).total).toString()} bytes.</> : <>The default original configuration uses 4.015380859375 GiB of counted request storage at 262,144 positions. This excludes model weights, temporary activations and allocator overhead.</>}</FlowReadout>
-    {budgetPin&&<p>Pinned configuration: {Object.entries(budgetPin).map(([key,value])=>`${key}=${value===null?'full':value}`).join(', ')}.</p>}
-  </FlowLab>;
-}
 
-export function HybridRouterDrawing({ router, renormalize = false }) {
-  const results=hybridFlowRouter(router.scores,router.values,router.k),result=renormalize?results.renormalized:results.retained;
-  return <figure data-figure="hybrid-router" aria-label="All full-softmax probabilities and selected weighted two-coordinate outputs">
-    <HybridSoftmaxCircuit scores={router.scores} labels={router.scores.map((_,index)=>`expert E${index}`)} inputRole="input"/>
-    <HybridFlowDrawing id="expert-probabilities" label="Each of the four expert scores participates in the full denominator; selected experts are marked by the white outline" width={600} height={380}>
-      {result.probabilities.map((probability,index)=><g key={index}>
-        <HybridFlowLabel x={10} y={43+index*78} role="input">E{index} score {number(router.scores[index],4)}</HybridFlowLabel>
-        <rect x={225} y={19+index*78} width={250*probability} height={30} fill={hybridFlowRoles.computed}/>
-        {result.selected.includes(index)&&<rect x={220} y={14+index*78} width={260} height={40} fill="none" stroke="#eee"/>}
-        <HybridFlowLabel x={225} y={72+index*78} role="computed">p={number(probability,6)}; {result.selected.includes(index)?'selected':'not selected'}</HybridFlowLabel>
-      </g>)}
-      <HybridFlowLabel x={10} y={361}>Bar width 250 means probability 1.</HybridFlowLabel>
-    </HybridFlowDrawing>
-    <HybridFlowMatrix matrix={router.values} rowNames={['E0 output','E1 output','E2 output','E3 output']} columnNames={['coordinate 0','coordinate 1']} label="Constructed current expert outputs; these vectors are inputs to the mixing experiment" role="input"/>
-    <HybridFlowMatrix matrix={result.contributions} rowNames={result.selected.map((index,rank)=>`selected E${index}; weight ${number(result.weights[rank],6)}`)} columnNames={['weighted coordinate 0','weighted coordinate 1']} label={renormalize?'Comparison: divide selected probabilities by selected mass before multiplying':'Jamba convention: multiply by retained full-softmax probabilities'}/>
-    <HybridFlowArray values={result.output} names={['sum coordinate 0','sum coordinate 1']} label="Mixture output"/>
-    <figcaption>White outlines mean selected experts; violet bar length means full probability. Selected probability mass is {number(result.selectedMass)}. {result.boundaryTie?'At this tie, the teaching implementation chooses the lower expert ID first; other top-k implementations need not use that tie rule.':'No tie crosses the current selection boundary.'}</figcaption>
-  </figure>;
-}
+/* ---------------------------------------------------------------- §7 router */
 
 export function HybridRouterScoreFlow() {
-  const { router, setRouter }=useContext(RouterCase);const[selected,setSelected]=useState(0);
-  const result=hybridFlowRouter(router.scores,router.values,router.k).retained;
-  return <FlowLab id="hybrid-router-scores" label="Change one expert's score and the selected expert count">
-    <HybridRouterDrawing router={router}/>
+  const [scores, setScores] = useState(() => [...originalScores]), [k, setK] = useState(2), [selected, setSelected] = useState(2);
+  const result = hybridFlowRouter(scores, originalOutputs, k).retained;
+  return <FlowLab id="hybrid-router-scores" label="Change one expert's score and the number of selected experts">
+    <HybridSoftmaxCircuit scores={scores} labels={scores.map((_, index) => `expert E${sub(index)}`)} inputRole="input" selected={result.selected} />
     <FlowControls>
-      <HybridFlowSelect name="Expert score to change" value={selected} onChange={value=>setSelected(Number(value))} options={[0,1,2,3].map(index=>[index,`E${index}`])}/>
-      <FlowSlider name={`E${selected} compatibility score`} value={router.scores[selected]} min={-8} max={8} step={.01} onChange={value=>setRouter(current=>({...current,scores:current.scores.map((score,index)=>index===selected?value:score)}))}/>
-      <FlowSlider name="Selected experts k" value={router.k} min={1} max={4} step={1} onChange={k=>setRouter(current=>({...current,k}))}/>
+      <HybridFlowSelect name="Expert score to change" value={selected} onChange={value => setSelected(Number(value))} options={[0, 1, 2, 3].map(index => [index, `E${index}`])} />
+      <FlowSlider name={<span>E{sub(selected)} score</span>} value={scores[selected]} min={-8} max={8} step={.01} onChange={value => setScores(current => current.map((score, index) => index === selected ? value : score))} />
+      <FlowSlider name="Selected experts k" value={k} min={1} max={4} step={1} onChange={setK} />
+      <button type="button" onClick={() => { setScores([...originalScores]); setK(2); }}>Reset scores</button>
     </FlowControls>
-    <FlowReadout>Selected experts {result.selected.map(index=>`E${index}`).join(', ')} contribute output <strong>[{result.output.map(value=>number(value)).join(', ')}]</strong>. Changing an unselected score can change the full denominator before it changes the selected set.</FlowReadout>
+    <FlowReadout>Selected {result.selected.map(index => `E${index}`).join(', ')} with weights {result.weights.map(value => number(value, 4)).join(', ')} give output <strong>[{result.output.map(value => number(value, 4)).join(', ')}]</strong>. {result.boundaryTie ? 'A tie sits at the selection boundary; this implementation takes the lower expert ID first.' : 'Changing an unselected score still changes the shared denominator.'}</FlowReadout>
+    <HybridFlowMatrix matrix={originalOutputs} rowNames={['E0 output', 'E1 output', 'E2 output', 'E3 output']} columnNames={['coordinate 0', 'coordinate 1']} label="The four expert output vectors used here (fixed in this investigation)" />
   </FlowLab>;
+}
+
+function HybridExpertMixDrawing({ values, result }) {
+  return <HybridFlowDrawing id="expert-mix" label="Each selected expert output is multiplied by its weight and added; unselected outputs are not used" height={400}>
+    <HybridFlowLabel x={125} y={22} role="input">output</HybridFlowLabel>
+    <HybridFlowLabel x={322} y={22} role="computed">weighted</HybridFlowLabel>
+    {values.map((row, index) => {
+      const y = 40 + index * 70, rank = result.selected.indexOf(index), on = rank >= 0;
+      return <g key={index}>
+        {on && <rect x={4} y={y - 6} width={432} height={52} fill="none" stroke="#eee" />}
+        <HybridFlowLabel x={12} y={y + 26} color={on ? '#eee' : '#aaa'}>E{sub(index)}</HybridFlowLabel>
+        <HybridFlowLabel x={50} y={y + 26} role="computed">p {number(result.probabilities[index], 3)}</HybridFlowLabel>
+        <HybridCells x={125} y={y} rows={[row]} w={48} h={40} role={on ? 'input' : 'operation'} fill="#0d0d0d" dash={on ? undefined : '4 4'} digits={1} />
+        {on ? <><HybridFlowLabel x={228} y={y + 26} role="computed">× {number(result.weights[rank], 3)}</HybridFlowLabel>
+          <HybridCells x={322} y={y} rows={[result.contributions[rank]]} w={56} h={40} digits={2} /></>
+          : <HybridFlowLabel x={228} y={y + 26} color="#aaa">not used</HybridFlowLabel>}
+      </g>;
+    })}
+    <HybridFlowLabel x={228} y={356}>sum</HybridFlowLabel>
+    <HybridCells x={322} y={330} rows={[result.output]} w={56} h={40} digits={2} />
+  </HybridFlowDrawing>;
 }
 
 export function HybridRouterValueFlow() {
-  const { router, setRouter }=useContext(RouterCase);const[selected,setSelected]=useState(0),[coordinate,setCoordinate]=useState(0);
-  const result=hybridFlowRouter(router.scores,router.values,router.k).retained;
-  return <FlowLab id="hybrid-router-values" label="Change one coordinate of one expert output without changing scores">
-    <HybridRouterDrawing router={router}/>
+  const [values, setValues] = useState(() => structuredClone(originalOutputs)), [k, setK] = useState(2);
+  const [target, setTarget] = useState(4), [renormalize, setRenormalize] = useState(false);
+  const expert = Math.floor(target / 2), coordinate = target % 2;
+  const results = hybridFlowRouter(originalScores, values, k), result = renormalize ? results.renormalized : results.retained;
+  return <FlowLab id="hybrid-router-values" label="Change one expert output, the number of selected experts or the weighting rule">
+    <HybridExpertMixDrawing values={values} result={result} />
     <FlowControls>
-      <HybridFlowSelect name="Expert output to change" value={selected} onChange={value=>setSelected(Number(value))} options={[0,1,2,3].map(index=>[index,`E${index}`])}/>
-      <HybridFlowSelect name="Output coordinate" value={coordinate} onChange={value=>setCoordinate(Number(value))} options={[[0,'coordinate 0'],[1,'coordinate 1']]}/>
-      <FlowSlider name={`E${selected} coordinate ${coordinate}`} value={router.values[selected][coordinate]} min={-10} max={10} step={.1} onChange={value=>setRouter(current=>({...current,values:current.values.map((row,index)=>row.map((currentValue,column)=>index===selected&&column===coordinate?value:currentValue))}))}/>
+      <HybridFlowSelect name="Output coordinate to change" value={target} onChange={value => setTarget(Number(value))} options={[0, 1, 2, 3].flatMap(index => [[2 * index, `E${index}, coordinate 0`], [2 * index + 1, `E${index}, coordinate 1`]])} />
+      <FlowSlider name={<span>E{sub(expert)} coordinate {coordinate}</span>} value={values[expert][coordinate]} min={-10} max={10} step={.1} onChange={value => setValues(current => current.map((row, index) => row.map((old, column) => index === expert && column === coordinate ? value : old)))} />
+      <FlowSlider name="Selected experts k" value={k} min={1} max={4} step={1} onChange={setK} />
+      <HybridFlowSelect name="Selected-weight rule" value={renormalize ? 'renormalized' : 'retained'} onChange={value => setRenormalize(value === 'renormalized')} options={[['retained', 'Full probabilities (Jamba)'], ['renormalized', 'Renormalized weights']]} />
+      <button type="button" onClick={() => { setValues(structuredClone(originalOutputs)); setK(2); setRenormalize(false); }}>Reset</button>
     </FlowControls>
-    <FlowReadout>The scores and selected set remain fixed. {result.selected.includes(selected)?`E${selected} is selected, so its edited coordinate enters the weighted sum.`:`E${selected} is unselected, so changing its output alone is a genuine null intervention.`} Current output is <strong>[{result.output.map(value=>number(value)).join(', ')}]</strong>.</FlowReadout>
+    <FlowReadout>The mixture is <strong>[{result.output.map(value => number(value, 4)).join(', ')}]</strong> (full probabilities give [{results.retained.output.map(value => number(value, 4)).join(', ')}]; renormalized weights give [{results.renormalized.output.map(value => number(value, 4)).join(', ')}]). {result.selected.includes(expert) ? `E${expert} is selected, so its edited coordinate enters the sum.` : `E${expert} is not selected, so editing its output alone changes nothing.`} {k === 4 ? 'All four experts are selected, so the selected mass is 1 and the two rules coincide.' : ''}</FlowReadout>
   </FlowLab>;
 }
 
-export function HybridRouterConventionFlow() {
-  const { router, setRouter, routerPin, setRouterPin }=useContext(RouterCase);
-  const[renormalize,setRenormalize]=useState(false);const results=hybridFlowRouter(router.scores,router.values,router.k);
-  return <FlowLab id="hybrid-router-convention" label="Compare retained probability mass with a deliberately different renormalized operator">
-    <HybridRouterDrawing router={router} renormalize={renormalize}/>
-    <FlowControls>
-      <HybridFlowSelect name="Selected-weight operator" value={renormalize?'renormalized':'retained'} onChange={value=>setRenormalize(value==='renormalized')} options={[["retained","Retained full probabilities"],["renormalized","Comparison: renormalized selected weights"]]}/>
-      <button type="button" onClick={()=>setRouterPin(structuredClone(router))}>Pin complete router input</button>
-      <button type="button" onClick={()=>{setRouter({scores:[...originalScores],values:structuredClone(originalOutputs),k:2});setRouterPin(null);setRenormalize(false);}}>Reset router case</button>
-    </FlowControls>
-    <FlowReadout>Retaining mass gives [{results.retained.output.map(value=>number(value)).join(', ')}]; renormalizing gives [{results.renormalized.output.map(value=>number(value)).join(', ')}]. {router.k===4?'All experts are selected, so the mass is 1 and both conventions coincide.':'The two routes share the same selected experts and raw outputs; only their weights differ.'}</FlowReadout>
-    {routerPin&&<p>Pinned scores [{routerPin.scores.map(value=>number(value)).join(', ')}], k={routerPin.k}, output vectors {routerPin.values.map(row=>`[${row.map(value=>number(value)).join(', ')}]`).join('; ')}. The pin is an independent copy of all inputs.</p>}
-  </FlowLab>;
-}

@@ -1,0 +1,96 @@
+{
+  "revision": 2,
+  "deliveryMode": "full",
+  "record": "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/delivery.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-12-05T18:58:33.000Z",
+    "manuscript": "src/learn/data/topics/multimodal-tokenization.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/MultimodalTokenizationFlow.jsx",
+    "files": {
+      "src/learn/data/topics/multimodal-tokenization.jsx": "8875a8e8530b4b5939616fedfe064a05e2867fd7546c0a2d01d987c2f4d0f701",
+      "src/learn/components/lesson-labs/MultimodalTokenizationFlow.jsx": "72208ed8287cf5172ba6c478bb6e6053b094ecc1f7147fd8f8bc589c37a9c8ff",
+      "src/learn/components/lesson-labs/multimodal-tokenization-flow.css": "92c1f9a9b9f4e7eecd6ffa3789979db4ea487600c0f857e6b770f5b81563d835",
+      "src/learn/data/multimodal-tokenization-models.js": "89fa49a141082949201b95e6ccd40e391d845e41aaa04de99dc26dc0d45227aa",
+      "public/learn-code/multimodal-tokenization/README.md": "420e6885141cef9aa993bf33ed56b51cc7ef201df9910bee3f531c2ea403f7cd",
+      "public/learn-code/multimodal-tokenization/digits_reconstructions.json": "ca0e8321779fea0e3177599da764b00d0414aa31ffc4882378f94b794319066d",
+      "public/learn-code/multimodal-tokenization/digits_subset.csv": "cfd78aa0f94269c48192b6ac03146422be9d14044fc47a856a85f5372183959c",
+      "public/learn-code/multimodal-tokenization/digits_subset_provenance.md": "e4c4a73865dd2479bfcde844eadc05a30fe33c2716610a7eb200ea5232a618f1",
+      "public/learn-code/multimodal-tokenization/encodec_library.py": "d9e3c2381782cb3d4c48012890b8cf8a83dda750102269b0caf9ca57e6852d49",
+      "public/learn-code/multimodal-tokenization/patch_projection.py": "b279455b5b8bf4e78cbd308411d7c32f18787a12de69883ea56ffe6265cedd47",
+      "public/learn-code/multimodal-tokenization/residual_codec.py": "12685c003f0d714dcf619efbf2a8ac77678ab8d88642d407618bdaadafe28b0d",
+      "public/learn-code/multimodal-tokenization/sequence_geometry.py": "942d6f8f1ddd4be4ddb92c2e9e31074f1ef8931c42c96744a5b71f3f0856de98",
+      "public/learn-code/multimodal-tokenization/vector_quantization.py": "fee02f573b4bb4ce7a815417df274c0cf545db49ee14ffe3520c70b23dafc8b9"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Independent re-review of the skill-conformance fixes (control placement, practices 2-5, narrow-width breaks), then integrate.",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "full",
+      "record": "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/delivery.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "src/learn/data/topics/multimodal-tokenization.jsx",
+        "visualSpecifications": "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/design.md",
+        "files": {
+          "src/learn/data/topics/multimodal-tokenization.jsx": "ca9aae58cd88867ec2b60511115ea70db0af92847ecfecddf594e2585d4d00b8",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/design.md": "8b9d332c5363afd8c873166899cff2aa7274a114bef4460e6c4eceb64bbb7d70",
+          "public/learn-code/multimodal-tokenization/digits_reconstructions.json": "29547eac7fe7124fd00e0b5073840c83ff98c9c658d2fbdbd8db59a0d35e1ad4",
+          "public/learn-code/multimodal-tokenization/digits_subset.csv": "cfd78aa0f94269c48192b6ac03146422be9d14044fc47a856a85f5372183959c",
+          "public/learn-code/multimodal-tokenization/digits_subset_provenance.md": "6e18e67baf8321a8354b0b55652531a9a5a820463f5b60adfaf0d35a8e781120",
+          "public/learn-code/multimodal-tokenization/encodec_library.py": "9bf6bfdcb25c3575fc46ceacd5a4b39f211ad2f9e9f8c10e7bcf43a08e3e2c69",
+          "public/learn-code/multimodal-tokenization/patch_projection.py": "fb048044df86c03d709ecdd0832a4720e15a109d47e4c13afa284c438f851a01",
+          "public/learn-code/multimodal-tokenization/README.md": "8f4b8b5f4665b54bffb7dad4e4b3ff21b316a5b923905afccfd8f2d195091649",
+          "public/learn-code/multimodal-tokenization/residual_codec.py": "12685c003f0d714dcf619efbf2a8ac77678ab8d88642d407618bdaadafe28b0d",
+          "public/learn-code/multimodal-tokenization/sequence_geometry.py": "942d6f8f1ddd4be4ddb92c2e9e31074f1ef8931c42c96744a5b71f3f0856de98",
+          "public/learn-code/multimodal-tokenization/vector_quantization.py": "4667b63bbc66ca84240abb662c4e4b61d856c53b9cf1a37567118af32b0353cd"
+        },
+        "completedAt": "2026-10-06T17:28:04.198Z",
+        "initialCheckpoint": "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/content-checkpoint.json",
+        "reconciledAt": "2026-10-06T20:23:31.784Z"
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-10-06T20:23:31.784Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/multimodal-tokenization.jsx": "ca9aae58cd88867ec2b60511115ea70db0af92847ecfecddf594e2585d4d00b8",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/design.md": "8b9d332c5363afd8c873166899cff2aa7274a114bef4460e6c4eceb64bbb7d70",
+          "public/learn-code/multimodal-tokenization/digits_reconstructions.json": "29547eac7fe7124fd00e0b5073840c83ff98c9c658d2fbdbd8db59a0d35e1ad4",
+          "public/learn-code/multimodal-tokenization/digits_subset.csv": "cfd78aa0f94269c48192b6ac03146422be9d14044fc47a856a85f5372183959c",
+          "public/learn-code/multimodal-tokenization/digits_subset_provenance.md": "6e18e67baf8321a8354b0b55652531a9a5a820463f5b60adfaf0d35a8e781120",
+          "public/learn-code/multimodal-tokenization/encodec_library.py": "9bf6bfdcb25c3575fc46ceacd5a4b39f211ad2f9e9f8c10e7bcf43a08e3e2c69",
+          "public/learn-code/multimodal-tokenization/patch_projection.py": "fb048044df86c03d709ecdd0832a4720e15a109d47e4c13afa284c438f851a01",
+          "public/learn-code/multimodal-tokenization/README.md": "8f4b8b5f4665b54bffb7dad4e4b3ff21b316a5b923905afccfd8f2d195091649",
+          "public/learn-code/multimodal-tokenization/residual_codec.py": "12685c003f0d714dcf619efbf2a8ac77678ab8d88642d407618bdaadafe28b0d",
+          "public/learn-code/multimodal-tokenization/sequence_geometry.py": "942d6f8f1ddd4be4ddb92c2e9e31074f1ef8931c42c96744a5b71f3f0856de98",
+          "public/learn-code/multimodal-tokenization/vector_quantization.py": "4667b63bbc66ca84240abb662c4e4b61d856c53b9cf1a37567118af32b0353cd",
+          "src/learn/data/multimodal-tokenization-models.js": "d709d96540ad4c92d2838f0aa251de2ce2bad8a1e22fe0c5cf3b3d0a2d0eabd4",
+          "src/learn/components/lesson-labs/MultimodalTokenizationFlow.jsx": "e9851716708e6246a1506ed6ec375730af7295db9191869f8571566f7b227411",
+          "src/learn/components/lesson-labs/multimodal-tokenization-flow.css": "88556836086f3526d75641d878ae690d4953edb9f17b320266db9cb1118bed36",
+          "scripts/verify-multimodal-tokenization-browser.cjs": "0e0b9ceac2744fee739e6026cf379e02aecc4a51445b5bd24a68b79237e4eea4",
+          "scripts/verify-multimodal-math-scroll.cjs": "3f1dfd8a416675f0223b8efed7b10f896764614ee6f665c818a0bce98d5f10c8",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/review-original.md": "cb653452234656e0e6ae5f628ad86d3de18605f12b6e4d095c388b9cc9f25117",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/design-review.md": "e0d710504794f1074dc1b034cbc6791c0dd1c611918519b92040b27031ab8286",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/manuscript-review.md": "2d73672fec49735acb2579e9f00e391539472ce7d892f24e280186f9df9c57fb",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/author-review.md": "daa034f0ae3f85a9a5367851bb8ea7ede6a096ab566924ca835033129295d5c4",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/final-review.md": "f52d0eba67bd4869ec45617ba48549150705e48328e65a08bfe6dbdc1b52ddd6",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/delivery.md": "faacd52383e7766ed74b03e21ca3bb69d9efa873af3759d8ad2823a55464c109",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/browser-accepted/report.json": "df4b43cc7de6980a2a08926b938c644d6529b1bf398b77f6edc8df3d0fe71257",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/math-scroll-accepted.json": "8a73c7f25f3d0870e03da2cacbe18d113c476cedece8b008c2f25c50e0d7386d",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/site-build-accepted.json": "0797e547b3beb00a45490ac9d06e4a5fe873fbe0b058bd19757a938a022eb408",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/load-boundaries-accepted.json": "81ef8afe0a6fd86b99b52c967f1af1a5f6ded778860ecb7279fa59f368a49382",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/native-evidence/report.json": "3108b6e6ccd534719a77eaa3a96dca8a0f8e6e9ddfd781f2a22205b024ac37bf",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/native-evidence/source-and-output-bindings.json": "d97e2c3af8892ebdd15bfb309c84b8e7acb0abbc3e3c8f8ce0f06a3cf3d2f755",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/model-evidence.json": "e0d4dc3d3fd76bcdd872b98331719d6cf9b688821322d0423d6f762da9b5dd76",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/content-checkpoint.json": "04e1550d5acbe071f878552b5e1ac2b0462df45d1dd30576e46f99cdc1622359",
+          "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/integration.json": "e6e5fb3446d85d916632559e3a4325a2254724e6e0ab700723ee23424061486a"
+        }
+      },
+      "nextAction": "Completed scoped rewrite. Await user reading feedback; next-topic work is not authorized by this completion."
+    }
+  ]
+}

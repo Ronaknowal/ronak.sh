@@ -1,7 +1,8 @@
-"""Project fixed cross-attention memory once; compare against ordinary MHA.
+"""Project a fixed memory once, then answer several readers from the stored result.
 
-Inference only: a cache belongs to one memory and parameter revision.
-torch 2.14, CPU float64. All fixtures are declared constructed inputs.
+Run: python cross_attention_cache.py
+Needs PyTorch. The layer and its inputs are random numbers; nothing is trained.
+Stored keys and values belong to one memory and one set of weights.
 """
 import math
 import torch
@@ -42,7 +43,7 @@ def main():
     layer = nn.MultiheadAttention(8, 2, dropout=0., batch_first=True).double().eval()
     memory = torch.randn(1, 5, 8, dtype=torch.float64)
     queries = torch.randn(1, 3, 8, dtype=torch.float64)
-    # A query-dependent availability mask, not a square language-causal mask.
+    # The three readers may see the first 2, 4 and 5 memory rows.
     allowed = torch.arange(5)[None, :] < torch.tensor([2, 4, 5])[:, None]
     identity = ("image-17/crop-2", "weights-0")
     with torch.no_grad():
@@ -65,8 +66,10 @@ def main():
             pass
         else:
             raise AssertionError("Stale cache was not rejected")
-    print("full/streamed/library error:", float((manual-reference).abs().max()))
-    print("forbidden-memory null and stale-identity rejection: passed")
+    print("checked: the same answers as nn.MultiheadAttention")
+    print("checked: one reader at a time gives the same answers")
+    print("checked: readers that may not see row 4 ignore its change")
+    print("checked: the old stored memory is refused after the change")
 
 
 if __name__ == "__main__":

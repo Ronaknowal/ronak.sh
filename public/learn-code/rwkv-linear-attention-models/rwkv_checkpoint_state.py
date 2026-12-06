@@ -1,7 +1,6 @@
 """Optional local-checkpoint state continuation using the official rwkv API.
 
-No download, fine-tuning or benchmark. Supply a trusted checkpoint and its tokenizer.
-Contract inspected 22 September 2026; this optional package program is unexecuted.
+No download, fine-tuning or benchmark. Use a checkpoint you trust and its matching tokenizer.
 """
 import argparse
 import copy
@@ -18,9 +17,9 @@ def main():
     parser.add_argument("--text", default="A memory carries information forward.")
     args = parser.parse_args()
     if not args.checkpoint.is_file():
-        raise ValueError("Supply the local checkpoint .pth file")
+        raise ValueError("Give the path of a local checkpoint .pth file")
     if args.tokenizer != "rwkv_vocab_v20230424" and not Path(args.tokenizer).is_file():
-        raise ValueError("Supply the matching local tokenizer JSON")
+        raise ValueError("Give the path of the matching tokenizer JSON")
     os.environ["RWKV_V7_ON"] = "1" if args.generation == "7" else "0"
     os.environ["RWKV_CUDA_ON"] = "0"
     os.environ["RWKV_JIT_ON"] = "0"

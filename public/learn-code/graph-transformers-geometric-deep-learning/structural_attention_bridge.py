@@ -1,6 +1,6 @@
-"""Explicit projections and stable masked attention versus ordinary PyTorch.
+"""Attention with a structural bias, written out and compared with PyTorch.
 
-An empty support row has valid=False; its zero buffer is not a probability.
+A node that may read nothing has valid=False. Its row of zeros is only a placeholder.
 """
 import copy
 import math
@@ -25,8 +25,8 @@ class StructuralRead(nn.Module):
             v=features@self.value.weight.T+self.value.bias
         valid=allowed.any(-1)
         if library:
-            # The API receives a safe row for undefined cases. Its result is
-            # replaced by a zero storage buffer and accompanied by valid=False.
+            # PyTorch needs at least one allowed node per row. Rows without any
+            # get a temporary one, and their result is replaced by zeros.
             safe=allowed.clone()
             safe[~valid,0]=True
             mask=torch.where(safe,bias,-torch.inf)
@@ -67,12 +67,12 @@ def main():
     torch.optim.SGD(library.parameters(),lr=.03).step()
     for a,b in zip(scratch.parameters(),library.parameters(),strict=True):
         torch.testing.assert_close(a,b,atol=1e-12,rtol=1e-12)
-    print('explicit nonzero-content output:',actual.detach().tolist())
-    print('all input/bias/parameter gradients maximum error:',maximum)
+    print('output:',actual.detach().round(decimals=4).tolist())
+    print('largest gradient difference below 1e-11:',maximum<1e-11)
     print('one SGD step: matched')
     empty=allowed.clone();empty[1]=False
     output,defined=scratch(features,bias,empty)
-    print('empty receiver status:',defined.tolist(),'storage row:',output[1].tolist())
+    print('has anything to read:',defined.tolist(),'placeholder row:',output[1].tolist())
 
 
 if __name__=='__main__':

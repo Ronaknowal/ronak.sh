@@ -4,16 +4,16 @@
   "record": "docs/teaching/deep-learning-beginner/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/reading-flow-revision.md",
   "content": {
     "status": "complete",
-    "completedAt": "2026-12-03T18:38:56.000Z",
+    "completedAt": "2026-12-04T06:59:27.000Z",
     "manuscript": "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx",
     "visualSpecifications": "src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx",
     "files": {
-      "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "c64efb1bb494071f417ac6f96371ffa1d09666e2f5745526567e9d169378a73b",
-      "src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx": "805ec83968ec5c2f94cf156c1ab54b5cb3e028bd32bcbe683d0cfce4d05d6378",
-      "src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx": "b0403450f2bed931e01ff55b20c20648539a6241802dfe6c2b0281970a744317",
+      "src/learn/data/topics/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet.jsx": "39554ff32fa57c2ec84fc619e941b03344c346e0ed68f03e364e31c92082f778",
+      "src/learn/components/lesson-labs/LandmarkAnatomyFigures.jsx": "4d1ab6aec5b1f5811c34aa145cbd9bb100eb6781ff3007f25b36dfaafd3ca300",
+      "src/learn/components/lesson-labs/LandmarkArchitectureLabs.jsx": "818c78d41131eda02af3357a6ca173f2826d565c57feda2fc34c14a0660f5ae0",
       "src/learn/components/lesson-labs/LandmarkFamilyIntuition.jsx": "3d5e3c9ae0ecbf5a5144fadcac61b3f6c2b5f0f3d8db7d3272e1ff387dd043e6",
-      "src/learn/components/lesson-labs/landmark-anatomy.css": "8e11b8286bbfe08a40a134d374628656ed2ab103a981cd0e2f0fed57eca3ccd2",
-      "src/learn/components/lesson-labs/landmark-architectures.css": "f8225a14533cf221cd30016f365c6298348880224bf39ba90c85e938a02a9167",
+      "src/learn/components/lesson-labs/landmark-anatomy.css": "8cc44dea24e86c526499cc471e847f06db1ba216d1dccb6f7759885e51d8def9",
+      "src/learn/components/lesson-labs/landmark-architectures.css": "18a9d9e66a6c157e16333b0fbdb82f858bed3639b9c763e158af3b8a25f200bd",
       "src/learn/components/lesson-labs/landmark-family-intuition.css": "37865bcbeda898f33e31dd4f96346d8f6ace7137cf17dd9ef8d3debbf15761fd",
       "src/learn/data/landmark-anatomy-data.json": "9b45e43e737685caa91b357571bcdfc2a8aa9e1210ddee3cdbad61458b92e0f5",
       "src/learn/data/landmark-architecture-measurements.json": "fd07f3545fa4eb84637da8297fd0551404e462ffd2b6cd425f1f5c3b04099876",
@@ -108,7 +108,7 @@
       }
     ]
   },
-  "nextAction": "Closure review round 2 of the skill-conformance corrections (review.md, Corrections (closure round 2)), then integrate.",
+  "nextAction": "Closure review round 3 of the skill-conformance corrections (review.md, Corrections (closure round 3)), then integrate.",
   "previousRevisions": [
     {
       "revision": 1,

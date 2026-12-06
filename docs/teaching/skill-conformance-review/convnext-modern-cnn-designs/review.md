@@ -417,3 +417,49 @@ Evidence is in `scratchpad/closure/dl12r3/`:
 - **Ledger.** Revision 6 lists 18 files. All 18 raw-byte SHA-256 hashes were recomputed and match, and the manuscript and visual-specification paths are among them.
 
 Not blocking (unchanged shared follow-ups): KaTeX displays and code blocks scroll sideways; the download filename splits at 390; three `scripts/verify-convnext-*` / `generate-convnext-lesson.mjs` files still reference the deleted `native-verification.json`.
+
+## Corrections (closure round 4)
+
+Fixer, 2026-12-04. The far-edge rule was withdrawn, so the layout work done only for it was undone. Checked once on a final build in Edge with a 32 px default font at 390, 768 and 1280. Evidence is in `scratchpad/fix-dl12/`: `gap.cjs`, `final.cjs`, `r5-*` and `shots/r5-sheet-{390,1280}.png`.
+
+### Labs changed since round 3
+
+- **Patch lab:** the patch grid and the model output are side by side, so a swap and its effect are seen together. Readout, then Restore, follow. Values print 6 decimals. At 390 each patch button is 38 px wide (81 px at 768, 90 px at 1280).
+- **Pixel lab:** the readout prints 6 decimals, and the "Exact values" summary says it follows the slider. The editable image size and the map names are as in round 3.
+- **Seed lab:** the seed choice is above the bars, with all three buttons on one row at every width. The explanation is now a static note.
+- **Normalization lab:** the statistics table is restored; it had been removed in round 2 only to save height. Each panel now draws input and output side by side.
+- **Budget, GRN and fusion labs:** the readout holds only the live values, and the explanation is a static note below it.
+- **Undone:** smaller readout and slider text, the narrower and shorter GRN drawing, the shrunken editable image and the abbreviated map names.
+
+### Checks
+
+- **Control gaps** (nearest edge of each changed drawing, readout or table; limit one viewport): all pass. The largest are 654 px at 390, 732 px at 768 and 672 px at 1280, from a top-row pixel to the readout.
+- The normalization slider is 474, 261 and 208 px from its statistics table. At 390 that table is a 1,207 px card list, so its last value is 1,655 px from the slider. The rule counts the table as one thing.
+- **Labels:** 0 issues in every lab sweep. No page overflow, console errors, clipped words or KaTeX damage.
+- **Leaks:** 0 hits for current practice answers in `leakcheck.mjs` (26,240 states). The wider 35,339-state check with 6-decimal readouts gives the same counts as the round-3 reviewer's run.
+- **Still open, shared:** the download filename splits mid-word at 390, KaTeX displays scroll sideways, and three ConvNeXt scripts reference the deleted `native-verification.json`.
+
+## Closure recheck (round 4)
+
+Closure recheck, 2026-12-04, by an independent closure reviewer who did not write the fixes.
+**Verdict: ACCEPT.** The far-edge defects of round 3 are withdrawn; under the current gap rule nothing is open.
+
+**Build checked.** `dist-review112` on http://localhost:4796 (build started 12:30:08). All 18 ledger files are older. Edge, 32 px default font, direct load, at 390, 768 and 1280.
+
+**Changed labs**
+- *Patch lab:* all 120 swap readouts at each width match the independent exact-erf calculation to the 6 printed decimals (largest difference 5.9 × 10⁻⁷). Every selection, deselection and Restore message is right.
+- *Normalization lab:* the statistics table is back and correct (for example, GroupNorm mean 52 and variance 2501).
+- *Labels:* 0 issues in the slider sweeps (566, 250, 163, 147 and 66 states). The smallest label is 12.5 px at 390.
+- *Gaps:* the largest from a control to a changed drawing, readout or table are 654, 732 and 672 px (limits 844, 1,024 and 900). At 390 the last value of the statistics cards is 1,655 px from the slider; the rule measures to the table's nearest edge, 474 px by the fixer's measurement.
+- *Screenshots:* I viewed the patch, pixel, normalization and budget labs at 390, and the patch, pixel, normalization, seed, GRN and fusion labs at 768. Nothing useful was lost.
+
+**Other checks**
+- Page overflow 0 and console errors 0.
+- Tables switch layout once while the page loads. They do not remount during scrolling or at idle.
+- Leaks: 35,339 states give the same hit counts as round 3, and the practice text is identical to round 3.
+- `find-jsx-comma-text.mjs` is clean.
+- All 18 ledger-proposal SHA-256 hashes match.
+
+**Minor (not blocking, shared):** the download filename splits at 390; KaTeX displays scroll sideways; three ConvNeXt scripts were recorded as referencing the deleted `native-verification.json` (not rechecked).
+
+**Evidence:** `scratchpad/closure/r112b/cx/` (`out-*/`, `gap*.json`, `sum.out`, `readcmp3.py`, `leak.json`, `stable2.cjs`) and `r112b/hash112.py`. The first 390 run stopped because a table was replaced during the screenshots; the rerun is `run390b.log`.

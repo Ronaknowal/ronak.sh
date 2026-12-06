@@ -722,18 +722,5 @@
     "one_latent_read_plus_8_latent_layers": 139264,
     "full_mha_kv_bytes_one_layer_fp16": 1048576,
     "bounded_mha_kv_bytes_one_layer_fp16": 32768
-  },
-  "practice": {
-    "masked_two_keys": 6.0,
-    "decay_three_steps": 0.84375,
-    "latent_reverse_values": [
-      [
-        7.142857142857142
-      ],
-      [
-        5.428571428571429
-      ]
-    ],
-    "kv_bytes_layers12_heads8_head_dim32_tokens2048_fp16": 25165824
   }
 }

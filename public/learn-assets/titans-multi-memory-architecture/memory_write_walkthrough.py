@@ -12,7 +12,7 @@ def sigmoid(x):
     return result
 
 
-def fixture():
+def starting_parameters():
     return (np.array([[1., -1.], [0., 0.], [0., 0.]]),
             np.zeros(3), np.array([[2., 0., 0.]]), np.zeros(1))
 
@@ -59,7 +59,7 @@ def linear_write(weight, momentum, key, target, rate=.5, retention=0., decay=0.)
 
 if __name__ == '__main__':
     np.set_printoptions(precision=8, suppress=True)
-    parameters = fixture()
+    parameters = starting_parameters()
     momentum = tuple(np.zeros_like(w) for w in parameters)
     key, target = np.array([1., 1.]), np.array([1.])
     updated, state, loss, gradients = write(parameters, momentum, key, target)
@@ -69,5 +69,3 @@ if __name__ == '__main__':
     print('read after write:', forward(updated, key)[0])
     query = np.array([1., -1.])
     print('other query before/after:', forward(parameters, query)[0], forward(updated, query)[0])
-    changed, _, _, _ = write(parameters, momentum, key, np.array([-1.]))
-    print('negative target read:', forward(changed, key)[0])

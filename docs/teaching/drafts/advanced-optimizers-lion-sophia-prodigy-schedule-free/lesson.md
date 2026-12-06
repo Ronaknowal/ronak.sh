@@ -300,7 +300,7 @@ How large can the missing term be? Use f(θ)=θ² as the logit of class 1, a con
 
 At θ=1, p_1=sigmoid(1)≈.731059. The first derivative of the changing logit is 2θ=2, so G=(2θ)²p_1(1−p_1)≈.786448. Its second derivative is 2. The true-label residual is p_1−1≈−.268941, so the additional curvature is 2(p_1−1)≈−.537883. Adding both gives the full loss Hessian .248565. All three are actual values at the same parameter and target; G's positive-semidefinite form did not make it equal to H.
 
-The complete HVP supplement checks this identity with a separate three-logit nonlinear example and autograd/finite differences. Across 18 quadratic and 27 nonlinear comparisons, author and independent CPU executions agreed with maximum finite-difference error 4.8345×10^−10 and chain-rule reconstruction error 4.4409×10^−16. Those checks substantiate the operator and example, not Sophia's universal training effectiveness.
+The complete HVP supplement checks this identity with a separate three-logit nonlinear example and autograd/finite differences. Across 18 quadratic and 27 nonlinear comparisons, author and independent CPU executions agreed with maximum finite-difference error 4.8344×10^−10 and chain-rule reconstruction error 4.4409×10^−16. Those checks substantiate the operator and example, not Sophia's universal training effectiveness.
 
 ### Refresh at a coherent state and identify the stored convention
 

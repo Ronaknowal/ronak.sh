@@ -6,7 +6,7 @@ import { formatDropout as fmt, maskOutcomes, maskShapes, geometryOutput, residua
 import { modePass, branchSentence } from '../../data/dropout-flow.js';
 import measurements from '../../data/dropout-measurements.json';
 import { ResidualBranchDiagram } from './DropoutStructureFigures.jsx';
-import { ExpectationPlane, DepthChain, ModeDrawing, MeasuredPlot } from './DropoutDrawings.jsx';
+import { ExpectationPlane, DepthChain, ModeDrawing, MeasuredPlot, DropoutTable } from './DropoutDrawings.jsx';
 import mcSummaries from '../../data/dropout-mc-summaries.json';
 import './neural-lesson-elements.css';
 import './dropout-labs.css';
@@ -53,7 +53,7 @@ export function DropoutGeometryLab() {
       <div className="dropout-grid">{result.slice(example * 8 + channel * 4, example * 8 + channel * 4 + 4).map((cell, index) => <button type="button" key={index}
         data-mask={cell.factor === 0 ? 0 : 1} aria-pressed={Boolean(cell.bit)} onClick={() => flip(cell.maskIndex)}
         aria-label={`Example ${example + 1}, channel ${channel + 1}, value ${cell.input}: bit ${cell.maskIndex + 1} = ${cell.bit}, output ${cell.output}. Select to flip bit ${cell.maskIndex + 1}.`}>
-        <span>{cell.maskIndex + 1}</span><b>{cell.factor === 0 ? '× 0' : num(cell.output)}</b>
+        <span>{cell.maskIndex + 1}</span><b>{num(cell.input)} → {num(cell.output)}</b>
       </button>)}</div>
     </div>))}</div>
   </FlowLab>;
@@ -93,7 +93,7 @@ export function DropoutDepthLab() {
       <FlowSlider name="Last block's drop rate pₘₐₓ" value={endpoint} onChange={setEndpoint} min={0} max={1} step={.05} format={value => num(value, 2)} />
       <FlowChoice label="Schedule" options={[['original', 'pₗ = pₘₐₓ · l / L'], ['zero-first', 'zero-first']]} value={convention} onChange={setConvention} />
     </FlowControls>
-    <FlowReadout>Keeps <strong>{depth} of {length}</strong> branches; <strong>E[A] = {num(expectedActive(rates), 4)}</strong>. Branch functions run: {eager.calls} of {length} computing first, {lazy.calls} checking the bit first.</FlowReadout>
+    <FlowReadout>This pass keeps {depth} of {length} branches, so the example sees a network {depth} {depth === 1 ? 'block' : 'blocks'} deep. The rates give <strong>E[A] = {num(expectedActive(rates), 4)}</strong> expected active blocks. If the code computes every F(x) and then multiplies by the bit, {eager.calls} of {length} branch functions run; checking the bit first runs {lazy.calls}.</FlowReadout>
   </FlowLab>;
 }
 
@@ -141,14 +141,17 @@ export function DropoutMeasuredLab() {
   const gap = last(variant).validation.cross_entropy - last(baseline).validation.cross_entropy;
   const variantName = run => (family === 'mlp' ? 'element' : run.mode) + ' ' + run.drop_probability;
   return <FlowLab id="dropout-measured" label="Compare saved fits">
+    <FlowControls>
+      <FlowChoice label="Training curves" options={[[false, 'hidden'], [true, 'shown']]} value={showTrain} onChange={setShowTrain} />
+    </FlowControls>
     <MeasuredPlot baseline={baseline} variant={variant} variantName={variantName(variant)} showTrain={showTrain} />
     <FlowControls>
       <FlowChoice label="Family" options={[['mlp', 'MLP'], ['residual', 'Residual MLP']]} value={family} onChange={value => { setFamily(value); setVariantKey('0.2-row'); }} />
       <FlowChoice label="Masking" options={variants.map(run => [run.drop_probability + '-' + run.mode, variantName(run)])} value={variant.drop_probability + '-' + variant.mode} onChange={setVariantKey} />
       <FlowChoice label="Seed" options={[[1, '1'], [2, '2'], [3, '3']]} value={seed} onChange={setSeed} />
-      <FlowChoice label="Training curves" options={[[false, 'hidden'], [true, 'shown']]} value={showTrain} onChange={setShowTrain} />
     </FlowControls>
-    <FlowReadout>Variant minus baseline validation CE = <strong>{num(gap, 6)}</strong>: {Math.abs(gap) < 1e-10 ? 'identical within 10⁻¹⁰' : gap > 0 ? 'masking made validation loss worse in this run' : 'masking made validation loss better in this run'}. Validation correct after 400 updates: no masking: {last(baseline).validation.correct} / 120; {variantName(variant)}: {last(variant).validation.correct} / 120.</FlowReadout>
+    <FlowReadout>Variant minus baseline validation CE = <strong>{num(gap, 6)}</strong>: {Math.abs(gap) < 1e-10 ? 'identical within 10⁻¹⁰' : gap > 0 ? 'worse with masking' : 'better with masking'}.</FlowReadout>
+    <DropoutTable caption="Final values after 400 updates" headers={['Run', 'Train CE', 'Validation CE', 'Validation correct']} rows={[['No masking (white)', baseline], [variantName(variant) + ' (amber)', variant]].map(([name, run]) => [name, num(last(run).train.cross_entropy, 6), num(last(run).validation.cross_entropy, 6), last(run).validation.correct + ' / 120'])} />
   </FlowLab>;
 }
 
@@ -162,7 +165,7 @@ export function DropoutMonteCarloLab() {
   const current = monteCarloSummary(rows.slice(0, count));
   const item = measurements.specimens[index];
   return <FlowLab id="dropout-monte-carlo" label="Average a prefix of saved passes">
-    <div className="dropout-mc-layout flow-columns-2"><Digit specimen={item} /><div className="dropout-class-bars"><p className="dropout-class-bars__head">Digit class · mean probability</p>{current.mean.map((value, digit) => <div key={digit} className={digit === current.choice ? 'is-choice' : undefined}><span>{digit}</span><div className="dropout-probability" aria-hidden="true"><span style={{ width: value * 100 + '%' }} /></div><b>{probabilityText(value)}</b></div>)}</div></div>
+    <div className="dropout-mc-layout"><Digit specimen={item} /><div className="dropout-class-bars"><p className="dropout-class-bars-title">Mean probability</p>{current.mean.map((value, digit) => <div key={digit} className={digit === current.choice ? 'is-choice' : undefined}><span>Digit {digit}</span><div className="dropout-probability" aria-hidden="true"><span style={{ width: value * 100 + '%' }} /></div><b>{probabilityText(value)}</b></div>)}</div></div>
     <FlowControls>
       <FlowChoice label="Digit image" options={measurements.specimens.map((entry, i) => [i, 'source ' + entry.id + ' (a ' + entry.target + ')'])} value={index} onChange={setIndex} />
       <FlowSlider name="Passes averaged T" value={count} onChange={setCount} min={1} max={100} step={1} format={value => String(value)} />

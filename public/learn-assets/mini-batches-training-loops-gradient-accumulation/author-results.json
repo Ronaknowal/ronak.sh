@@ -582,11 +582,7 @@
   "manual_arithmetic": {
     "post_update_loss": "67/108",
     "momentum_second_state": "-1/2",
-    "momentum_second_weight": "13/60",
-    "practice_2_gradient": "-10/3",
-    "practice_2_weight": "1/3",
-    "practice_3_token_mean": "11/4",
-    "practice_3_sequence_mean": "7/2"
+    "momentum_second_weight": "13/60"
   },
   "gradient_sampling": {
     "mean": "-5/3",
@@ -601,7 +597,6 @@
   "input_sha256": {
     "iris.csv": "777674aa8e8ed6bc0a6758822616f02bceac793e0044a2676d9ee328316bf8b0",
     "train_iris.py": "5d9782683eb1fc1811c94ebf0f107cdb39584fd1b770e86de545baba1ea05798",
-    "trace_update.py": "1087dc17806584c6f08bf97c3e523f25ba7d882735165e36da4d6aa23c9ca432",
-    "author_checks.py": "9e51c6efcc27b42a936dace4696ee2d5948f3676c56dd0cce2fe251b64882a4c"
+    "trace_update.py": "1087dc17806584c6f08bf97c3e523f25ba7d882735165e36da4d6aa23c9ca432"
   }
 }

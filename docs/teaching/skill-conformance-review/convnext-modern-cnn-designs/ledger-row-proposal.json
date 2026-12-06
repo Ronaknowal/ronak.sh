@@ -4,15 +4,15 @@
   "record": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-revision.md",
   "content": {
     "status": "complete",
-    "completedAt": "2026-12-03T17:35:42.000Z",
+    "completedAt": "2026-12-04T06:39:40.000Z",
     "manuscript": "src/learn/data/topics/convnext-modern-cnn-designs.jsx",
     "visualSpecifications": "src/learn/components/lesson-labs/ConvNeXtDrawings.jsx",
     "files": {
       "src/learn/data/topics/convnext-modern-cnn-designs.jsx": "4f2a0b58491455a60e41f46851dd5b3f3206bcfaa4ad49d74f27bc2912ef4a02",
-      "src/learn/components/lesson-labs/ConvNeXtDrawings.jsx": "d2323dde9acde39ab38a6a016cac54557ddd30e20843bdef85fd0ff0000418e7",
-      "src/learn/components/lesson-labs/ConvNeXtLabs.jsx": "0e7ff0979c28701ba3faf6df5b412e6a05a688fe172831d90e2d270011a1739a",
+      "src/learn/components/lesson-labs/ConvNeXtDrawings.jsx": "8a2a31eb947d0a9d84b0880e24f95fba26d39a3f9afe05992e3d7c924edddc3c",
+      "src/learn/components/lesson-labs/ConvNeXtLabs.jsx": "05c38c264b4fd295f6090b1adc32ed741c9d3b70672a4ef86bc722c8af5b4a9b",
       "src/learn/components/lesson-labs/convnext.css": "c709208909f212d58b2156b03b04b27d98cb244b7aed3730fdf54787fa72a0b0",
-      "src/learn/components/lesson-labs/convnext-flow.css": "3347cdfd58de8a1149607d20513eeb1719b1613e72782ae7e821b86a0a7ea573",
+      "src/learn/components/lesson-labs/convnext-flow.css": "11339eabe071e30ebe9ecb0044a31c47ad7e95d6498138d417280400b75c62ba",
       "src/learn/data/convnext-models.js": "b0cfb9910170a6873f506834236966fbc81dc8e724d06cc023a47643a7e3aaa1",
       "src/learn/data/convnext-measurements.json": "436fc8d9139e89b30ed25a9b6132115dd947eaf4a92005cc46e963f68e561ecd",
       "public/learn-assets/convnext-modern-cnn-designs/block-check-results.json": "8f6d60c1448874a52f870ffd2c9ef4be90d6bb9892b4cb94d845855141efd206",
@@ -31,7 +31,7 @@
   "implementation": {
     "status": "in-progress"
   },
-  "nextAction": "Skill-conformance fixes applied (docs/teaching/skill-conformance-review/convnext-modern-cnn-designs/review.md, Corrections, closure rounds 2 and 3); independent closure review next.",
+  "nextAction": "Skill-conformance fixes applied (docs/teaching/skill-conformance-review/convnext-modern-cnn-designs/review.md, Corrections, closure rounds 2 to 4); independent closure review next.",
   "previousRevisions": [
     {
       "revision": 1,

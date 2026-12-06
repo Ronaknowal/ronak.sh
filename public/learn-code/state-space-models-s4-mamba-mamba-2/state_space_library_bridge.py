@@ -1,7 +1,7 @@
-"""Connect the lesson's selective recurrence to the maintained Mamba operator.
+"""Compare the selective recurrence with the scan in the mamba_ssm package.
 
 Requires a compatible PyTorch/CUDA/mamba-ssm installation. Run beside
-trajectory_state_models.py. It is a prepared GPU example, not a measured result.
+trajectory_state_models.py.
 """
 from pathlib import Path
 import runpy

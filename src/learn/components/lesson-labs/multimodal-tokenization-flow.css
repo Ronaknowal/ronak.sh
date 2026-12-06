@@ -194,8 +194,38 @@
 
 .multimodal-flow .mm-patch-rows {
   display: grid;
-  gap: 0.7rem;
-  margin-top: 1.25rem;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: #ddd;
+}
+.multimodal-flow .mm-patch-rows .mm-label {
+  margin-bottom: 0.2rem;
+}
+.multimodal-flow .mm-patch-swatch {
+  display: grid;
+  width: 1.6em;
+  height: 1.6em;
+  flex: none;
+  align-self: center;
+  border: 1px solid var(--mm-colour);
+}
+.multimodal-flow .mm-patch-swatch i {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  outline: 1px solid #555;
+  outline-offset: -1px;
+}
+.multimodal-flow .mm-patch-sums {
+  flex: 1 1 100%;
+  color: #ddd;
+  font-variant-numeric: tabular-nums;
+}
+.multimodal-flow .mm-select select {
+  width: 100%;
+}
+.multimodal-flow .mm-lookup {
+  margin-top: 1rem;
 }
 
 .multimodal-flow .mm-patch-rows > div {
@@ -245,6 +275,10 @@
   border-bottom: 1px solid #444;
   color: var(--mm-colour, #ddd);
 }
+.multimodal-flow .mm-table thead th {
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
 
 .multimodal-flow .mm-forward-values {
   display: grid;
@@ -270,6 +304,28 @@
 .multimodal-flow .mm-code-grid .mm-value {
   min-width: 0;
 }
+.multimodal-flow .mm-digit-triplet {
+  display: grid;
+  gap: 1rem 1.5rem;
+  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "original reconstructed" "codes codes";
+}
+.multimodal-flow .mm-digit-triplet > * {
+  min-width: 0;
+}
+.multimodal-flow .mm-digit-triplet .mm-label {
+  overflow-wrap: normal;
+}
+.multimodal-flow .mm-digit-triplet > :nth-child(1) {
+  grid-area: original;
+}
+.multimodal-flow .mm-digit-triplet > :nth-child(2) {
+  grid-area: codes;
+}
+.multimodal-flow .mm-digit-triplet > :nth-child(3) {
+  grid-area: reconstructed;
+}
 .multimodal-flow .mm-grayscale-key {
   display: flex;
   flex-wrap: wrap;
@@ -286,13 +342,54 @@
 }
 .multimodal-flow .mm-audio-matrix {
   display: grid;
-  grid-template-columns: minmax(4rem, 1fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: max-content repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
   max-width: 24rem;
   align-items: center;
 }
 .multimodal-flow .mm-audio-matrix > span {
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.multimodal-flow .mm-audio-matrix .mm-value {
+  min-width: 0;
+  padding-inline: 0.15rem;
+}
+.multimodal-flow .mm-audio-frame {
+  text-align: center;
+}
+.multimodal-flow .mm-rate-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.multimodal-flow .mm-rate-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  padding: 0.4rem 0.7rem;
+  color: var(--mm-colour);
+  border: 1px solid var(--mm-colour);
+  background: color-mix(in srgb, var(--mm-colour) 12%, transparent);
+}
+.multimodal-flow .mm-rate-step strong {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.multimodal-flow .mm-rate-step span {
+  color: #ddd;
+}
+.multimodal-flow .mm-rate-budgets {
+  margin-top: 0.5rem;
+}
+.multimodal-flow .mm-rate-budgets > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.multimodal-flow .mm-rate-budgets .mm-arrow {
+  margin-block: 0.25rem 0.5rem;
 }
 .multimodal-flow .mm-ordered-codes {
   display: flex;
@@ -446,10 +543,12 @@
 @container (min-width: 43rem) {
   .multimodal-flow .mm-digit-triplet {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "original codes reconstructed";
   }
 }
 
 .multimodal-flow .mm-math {
+  position: relative;
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;

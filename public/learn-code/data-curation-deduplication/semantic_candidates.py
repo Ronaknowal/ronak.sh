@@ -1,4 +1,4 @@
-"""Inspect a cosine-based decision on supplied vectors, independent of an encoder."""
+"""Inspect a cosine-based keep/remove decision on given vectors, whatever model produced them."""
 import json
 import math
 import numpy as np

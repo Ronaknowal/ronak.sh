@@ -171,6 +171,7 @@ function LearningPlot({ rows, field }) {
 
 // Development curves: plain against one other body, for one seed and one metric.
 export function LandmarkComparisonLab() {
+  const [showAll, setShowAll] = useState(false);
   const [seed, setSeed] = useState(1), [comparison, setComparison] = useState('residual'), [field, setField] = useState('correct');
   const rows = measured.fits.filter(row => row.seed === seed);
   const pair = [rows.find(row => row.kind === 'plain'), rows.find(row => row.kind === comparison)];
@@ -183,6 +184,9 @@ export function LandmarkComparisonLab() {
     </FlowControls>
     <FlowReadout>Seed {seed}, update 400, development: plain <strong>{pair[0].trace.at(-1).development.correct}/120</strong> (cross-entropy {pair[0].trace.at(-1).development.cross_entropy.toFixed(4)}), {kinds[comparison].toLowerCase()} <strong>{pair[1].trace.at(-1).development.correct}/120</strong> ({pair[1].trace.at(-1).development.cross_entropy.toFixed(4)}). Training: {pair[0].trace.at(-1).train.correct}/280 and {pair[1].trace.at(-1).train.correct}/280.</FlowReadout>
     <p className="landmark-lab-note">Markers are the measured checkpoints; lines only connect them.</p>
+    <details onToggle={event => setShowAll(event.currentTarget.open)}><summary>Every measured checkpoint for all 12 fits</summary>
+      {showAll && <LandmarkTable caption="Training and development results at each checkpoint" headers={['Seed and body', 'Update', 'Training correct/280', 'Training CE', 'Development correct/120', 'Development CE']} rows={measured.fits.flatMap(row => row.trace.map(point => [`${row.seed} · ${kinds[row.kind]}`, point.step, point.train.correct, point.train.cross_entropy.toFixed(6), point.development.correct, point.development.cross_entropy.toFixed(6)]))} />}
+    </details>
   </FlowLab>;
 }
 
@@ -207,7 +211,7 @@ export function LandmarkScoreLab() {
         </div>
       </div>
       <p className="landmark-score-arrow" aria-hidden="true">↓ multiply each map by its class weight, then add the two maps cell by cell</p>
-      <div className="landmark-score-maps landmark-score-out"><TileMap values={result.contributions[0]} title="2 × A" /><TileMap values={result.contributions[1]} title={`${signed(weightB, 2)} × B`} /><TileMap values={result.totalMap} title="Class map" /></div>
+      <div className="landmark-score-maps landmark-score-out"><TileMap values={result.contributions[0]} title="2 × A" /><TileMap values={result.contributions[1]} title={`${signed(weightB, 2)} × B`} /><TileMap values={result.totalMap} title="Class activation map" /></div>
     </div>
     <p className="landmark-lab-note">The second route averages the class map and adds the bias 0.5. The two routes always agree.</p>
   </FlowLab>;
@@ -233,12 +237,12 @@ export function LandmarkRecordedMaps() {
   return <><section className="flow-lab landmark-recorded" ref={teachingSection} aria-label="Saved trained feature maps and class maps, including a mistake">
     {ready && !data && (error ? <p role="alert">Saved maps could not load. <button onClick={() => setAttempt(value => value + 1)}>Retry saved maps</button></p> : <p role="status">Loading only the saved feature and head observations…</p>)}
     {sample && <>
-      <FlowControls><FlowChoice label="Saved specimen" value={specimen} onChange={setSpecimen} options={[[0, 'Correct: source 251'], [1, 'Mistake: source 379']]} /></FlowControls>
       <div className="landmark-recorded-row">
         <div className="landmark-map"><p className="landmark-map-title">Source {sample.source_id}: actual {sample.actual}</p><div className="landmark-pixels" role="img" aria-label={`Source ${sample.source_id}, digit ${sample.actual}, saved 8 × 8 intensities`}>{sample.input.flat().map((value, i) => <span key={i} style={{ background: `rgb(${255 * value} ${255 * value} ${255 * value})` }} />)}</div></div>
         <TileMap values={mapFor(chosen).totalMap} title={`Class ${chosen} map (chosen)`} />
         <TileMap values={mapFor(other).totalMap} title={`Class ${other} map (${other === sample.actual ? 'actual' : 'runner-up'})`} />
       </div>
+      <FlowControls><FlowChoice label="Saved specimen" value={specimen} onChange={setSpecimen} options={[[0, 'Correct: source 251'], [1, 'Mistake: source 379']]} /></FlowControls>
       <FlowReadout>Chosen: <strong>{chosen}</strong>. Class {chosen}: mean map + bias {fixed(mapFor(chosen).viaMap, 6)}, logit {fixed(sample.logits[chosen], 6)}, probability {fixed(sample.probabilities[chosen], 4)}. Class {other}: {fixed(mapFor(other).viaMap, 6)}, logit {fixed(sample.logits[other], 6)}, probability {fixed(sample.probabilities[other], 4)}.</FlowReadout>
       <p className="landmark-lab-note">Both maps come from the same 16 saved feature maps with different head weights. Probabilities come from softmax across all ten logits, not from the map cells.</p>
     </>}

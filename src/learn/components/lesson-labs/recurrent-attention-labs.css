@@ -1,14 +1,7 @@
 .attention-lesson { container-type: inline-size; container-name: recurrent-attention; }
 .attention-lesson summary { color: #f0cd7c; cursor: pointer; padding: .8rem 0; line-height: 1.6; }
-.attention-lesson .neural-table-scroll :is(th, td) { border-color: #444; }
 .attention-lesson .neural-chart text { fill: #ddd; }
 .attention-lesson .neural-chart > line { stroke: #888; }
 .attention-lesson figure { margin: 1.5rem 0; min-width: 0; }
 .attention-lesson figcaption { line-height: 1.7; }
 .attention-curve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
-.attention-matrix-scroll { overflow-x: auto; max-width: 100%; margin: 1rem 0; }
-.attention-matrix { border-collapse: separate; border-spacing: 2px; font: .75rem/1.6 var(--font-mono, monospace); width: 100%; }
-.attention-matrix caption { text-align: left; margin-bottom: .75rem; }
-.attention-matrix :is(th, td) { text-align: center; white-space: nowrap; min-width: 3rem; padding: .4rem; }
-.attention-matrix th { color: #ddd; }
-.attention-matrix td { color: #fff; }

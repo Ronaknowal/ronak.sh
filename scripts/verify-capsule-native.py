@@ -105,5 +105,5 @@ reference.write_text(json.dumps(fixtures, separators=(',', ':')) + '\n', encodin
 sources = {str(path.relative_to(ROOT)).replace('\\', '/'): hashlib.sha256(path.read_bytes()).hexdigest() for path in [ASSETS / name for name in ('capsule-learning.py', 'capsule-mechanics.py', 'author-checks.py', 'digits-400.csv', 'calculated-inputs.json')]}
 result = {'passed': True, 'groups': groups, 'versions': {'python': platform.python_version(), 'torch': torch.__version__, 'numpy': np.__version__, 'sklearn': sklearn.__version__}, 'sources': sources, 'limits': 'CPU small-model/mechanics execution only; no full MNIST, EM-CapsNet, STAR-Caps, VB, GPU or pretrained reproduction. Browser integration and independent review are separate.'}
 OUT.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-(ASSETS / 'native-verification.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+(ROOT / 'docs/teaching/deep-learning-beginner/capsule-networks/native-verification.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
 print(json.dumps({'passed': True, 'groups': len(groups), 'native_inference_fixtures': len(fixtures)}))

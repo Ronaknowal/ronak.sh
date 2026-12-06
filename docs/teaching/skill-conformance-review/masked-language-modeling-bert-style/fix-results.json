@@ -1,0 +1,23 @@
+{
+ "390": {
+  "html": "32px",
+  "pageOverflow": 0,
+  "consoleErrors": 0,
+  "minFigureTextPx": 14.7,
+  "figuresWiderThanColumn": []
+ },
+ "768": {
+  "html": "32px",
+  "pageOverflow": 0,
+  "consoleErrors": 0,
+  "minFigureTextPx": 22.4,
+  "figuresWiderThanColumn": []
+ },
+ "1280": {
+  "html": "32px",
+  "pageOverflow": 0,
+  "consoleErrors": 0,
+  "minFigureTextPx": 21.2,
+  "figuresWiderThanColumn": []
+ }
+}

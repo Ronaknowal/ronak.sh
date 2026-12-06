@@ -1,7 +1,6 @@
-"""Complete operator bridges, not replicas of whole named language models.
+"""Segment memory, a latent read and RG-LRU compared with library operators.
 
 PyTorch is required; --griffin additionally needs recurrentgemma with Torch extras.
-The optional specialist package run is prepared, not claimed executed.
 """
 import argparse
 import math
@@ -97,8 +96,8 @@ def check_griffin_component():
 
     torch.manual_seed(12)
     layer = RGLRU(width=8, num_heads=2)
-    # Moderate decay keeps the demonstration outside the package's special
-    # clipped-sqrt derivative regime; that is a stated comparison boundary.
+    # Moderate decay keeps the demonstration outside the range
+    # where the package clips its square-root derivative.
     with torch.no_grad():
         layer.a_param.zero_()
     inputs = torch.randn(2, 7, 8, requires_grad=True)

@@ -1,7 +1,7 @@
 """Small S4D-style and selective sequence classifiers on local Libras trajectories.
 
-Python3.12+, NumPy, PyTorch, scikit-learn. CPU author experiment, not research
-checkpoint replication. Run beside movement_libras.data. Hyperparameters are fixed.
+Python 3.12+, NumPy, PyTorch, scikit-learn. Runs on a CPU in a few minutes.
+Run beside movement_libras.data. Hyperparameters are fixed.
 """
 from pathlib import Path
 import copy

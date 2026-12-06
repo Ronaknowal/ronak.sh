@@ -1,13 +1,32 @@
 import RemoteCodeBlock from '../content/RemoteCodeBlock.jsx';
 import { useEffect, useRef, useState } from 'react';
-import { NeuralTable, formatNeural as f } from './NeuralLessonElements.jsx';
+// Also loads neural-lesson-elements.css, which this page uses for its equations.
+import './NeuralLessonElements.jsx';
 import { FlowControls } from './LessonFlow.jsx';
 export const rbmAssetBase = '/learn-code/boltzmann-machines-restricted-boltzmann-machines-rbm/';
 export const stateName = v => v.join('');
+const superscript = n => String(n).replace(/./g, c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]);
+export const scientific = (value, digits = 2) => {
+  if (Math.abs(value) < 1e-15) return '0';
+  const [mantissa, exponent] = value.toExponential(digits).split('e');
+  return mantissa.replace('-', '−') + ' × 10' + superscript(Number(exponent));
+};
+// True minus signs, no round-off residue, and powers of ten for very small values.
+export const rbmNumber = (value, digits = 5) => !Number.isFinite(value) ? '—'
+  : Math.abs(value) < 1e-12 ? '0'
+    : Math.abs(value) < 1e-4 ? scientific(value)
+      : Number(value.toFixed(digits)).toString().replace('-', '−');
+const f = rbmNumber;
 export const vector = v => '[' + v.map(x => f(x, 5)).join(', ') + ']';
+// Below `stack` em of available width each row becomes a labelled card, so no table scrolls sideways.
+export function RbmTable({ caption, headers, rows, stack = headers.length > 5 ? 44 : headers.length > 3 ? 34 : 20 }) {
+  return <div className={'rbm-table rbm-stack-' + stack}><p className="rbm-table-caption">{caption}</p><table role="table" aria-label={caption}><thead role="rowgroup"><tr role="row">{headers.map((header, i) => <th key={i} role="columnheader" scope="col">{header}</th>)}</tr></thead>
+    <tbody role="rowgroup">{rows.map((row, i) => <tr key={i} role="row">{row.map((value, j) => <td key={j} role="cell"><span className="rbm-cell-label">{headers[j]}</span><span>{value}</span></td>)}</tr>)}</tbody></table></div>;
+}
 export function RbmFigure({
   title,
   description,
+  name,
   width = 420,
   height,
   children
@@ -15,12 +34,12 @@ export function RbmFigure({
   return <figure className="rbm-figure" aria-label={title}><svg
     style={{ width: '100%', height: 'auto', maxWidth: width }}
     viewBox={'0 0 ' + width + ' ' + height} role="img" aria-label={description || title}>{children}</svg>
-    {description && <figcaption>{description}</figcaption>}</figure>;
+    {description && <figcaption>{name && <strong>{name}. </strong>}{description}</figcaption>}</figure>;
 }
 export function ProbabilityBars({
   title,
   rows,
-  baselineLabel = 'the original model'
+  baselineLabel = 'reference'
 }) {
   return <figure className="rbm-probabilities"><figcaption>{title}</figcaption>{rows.map(({
       label,
@@ -30,10 +49,11 @@ export function ProbabilityBars({
           width: current * 100 + '%'
         }} />{baseline !== undefined && <b style={{
           left: baseline * 100 + '%'
-        }} />}</div><strong>{f(current, 6)}</strong></div>)}<p>Scale 0–1; violet length is probability. {rows.some(row => row.baseline !== undefined) && <>White marker: {baselineLabel}.</>}</p></figure>;
+        }} />}</div><strong>{f(current, 6)}</strong></div>)}<p>A full-width bar is 1.{rows.some(row => row.baseline !== undefined) && <> White marker: {baselineLabel}.</>}</p></figure>;
 }
 export function PixelTile({
   title,
+  label: name = title,
   values,
   mask = null,
   selected = -1,
@@ -41,7 +61,7 @@ export function PixelTile({
   signed = false,
   extent = 1
 }) {
-  return <figure className="rbm-pixel-figure"><figcaption>{title}</figcaption><div className={'rbm-pixels ' + (onSelect ? 'rbm-pixels-interactive' : '')} role={onSelect ? 'group' : undefined} aria-label={title}>{values.map((value, i) => {
+  return <figure className="rbm-pixel-figure"><figcaption>{title}</figcaption><div className={'rbm-pixels ' + (onSelect ? 'rbm-pixels-interactive' : '')} role={onSelect ? 'group' : undefined} aria-label={name}>{values.map((value, i) => {
         const shade = signed ? Math.min(1, Math.abs(value) / extent) : value;
         const background = signed ? value < 0 ? 'rgba(155,187,224,' + shade + ')' : 'rgba(230,184,84,' + shade + ')' : 'rgb(' + [1, 2, 3].map(() => Math.round(25 + 230 * shade)).join(',') + ')';
         const label = 'Pixel ' + i + ', row ' + Math.floor(i / 8) + ', column ' + i % 8 + ': ' + f(value, 6) + (mask && !mask[i] ? ', missing' : '');
@@ -54,7 +74,7 @@ export function PixelTile({
           title: label
         };
         return onSelect ? <button key={i} {...props} onClick={() => onSelect(i)} aria-pressed={i === selected} /> : <span key={i} {...props} />;
-      })}</div>{mask && <small>Hatching marks missing evidence, independently of pixel value.</small>}</figure>;
+      })}</div></figure>;
 }
 export function useRbmAsset(file) {
   const host = useRef(null),
@@ -72,7 +92,7 @@ export function useRbmAsset(file) {
         observer.disconnect();
       }
     }, {
-      rootMargin: '200px'
+      rootMargin: '1500px'
     });
     if (host.current) observer.observe(host.current);
     return () => observer.disconnect();
@@ -100,7 +120,7 @@ export function useRbmAsset(file) {
       if (!control.signal.aborted) setState({
         file,
         data: null,
-        error: 'This saved RBM asset could not be loaded. Retry to request it again.'
+        error: 'The digit model could not be loaded. Retry to request it again.'
       });
     });
     return () => control.abort();
@@ -116,7 +136,7 @@ export function RbmResource({
   resource,
   children
 }) {
-  return <div ref={resource.host}>{resource.error ? <div role="alert"><p>{resource.error}</p><FlowControls><button type="button" onClick={resource.retry}>Retry model download</button></FlowControls></div> : resource.data ? children(resource.data) : <p role="status">Loading this saved RBM asset…</p>}</div>;
+  return <div ref={resource.host}>{resource.error ? <div role="alert"><p>{resource.error}</p><FlowControls><button type="button" onClick={resource.retry}>Retry</button></FlowControls></div> : resource.data ? children(resource.data) : <p role="status">Loading the digit model…</p>}</div>;
 }
 export function SwitchGraph({
   model,
@@ -124,28 +144,29 @@ export function SwitchGraph({
   hidden,
   general = false
 }) {
-  const positions = [[65, 170], [215, 170]];
-  return <RbmFigure title={general ? 'General BM: direct visible interaction' : 'RBM: one hidden and two visible switches'} width={280} height={232}
-    description={general ? 'Cyan circles: two binary visible values. The undirected amber wire is an interaction, counted once; it is neither a forward computation nor a causal arrow.' : 'Cyan circles: observed binary variables. Violet circle: an unobserved binary random variable. Amber wires: learned interactions. No within-layer wire. A question mark means its value has not been sampled.'}>
-    {general ? <><line x1="90" y1="170" x2="190" y2="170" stroke="#e6b854" strokeWidth="2" /><text x="140" y="137" textAnchor="middle">J = {f(model.w[0][0], 3)}</text></> : positions.map(([x, y], i) => <g key={i}>
-      <line x1="140" y1="70" x2={x} y2={y - 25} stroke="#e6b854" strokeWidth="2" />
-      <text x={i ? 224 : 56} y="106" textAnchor="middle">W{i + 1}</text><text x={i ? 232 : 48} y="125" textAnchor="middle">{f(model.w[i][0], 3)}</text>
+  const positions = [[65, 150], [215, 150]], sub = ['₁', '₂'];
+  return general ? <RbmFigure title="Two visible switches joined by one interaction" width={280} height={92}>
+    <line x1="80" y1="55" x2="200" y2="55" stroke="#e6b854" strokeWidth="2" /><text x="140" y="38" textAnchor="middle">J = {f(model.w[0][0], 3)}</text>
+    {positions.map(([x], i) => <g key={i}><circle cx={x - 10 + 20 * i} cy="55" r="25" fill="#7cc8db22" stroke="#7cc8db" /><text x={x - 10 + 20 * i} y="60" textAnchor="middle">v{sub[i]}={visible[i]}</text></g>)}
+  </RbmFigure> : <RbmFigure title="One hidden switch joined to two visible switches" width={280} height={180}>
+    {positions.map(([x, y], i) => <g key={i}>
+      <line x1={i ? 156 : 124} y1="49" x2={i ? x - 14 : x + 14} y2={y - 22} stroke="#e6b854" strokeWidth="2" />
+      <text x={i ? 230 : 50} y="76" textAnchor="middle">W{sub[i]}</text><text x={i ? 236 : 44} y="95" textAnchor="middle">{f(model.w[i][0], 3)}</text>
     </g>)}
-    {!general && <g><circle cx="140" cy="45" r="25" fill="#bd9ee522" stroke="#bd9ee5" /><text x="140" y="50" textAnchor="middle">h = {hidden}</text></g>}
-    {positions.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="25" fill="#7cc8db22" stroke="#7cc8db" /><text x={x} y={y + 5} textAnchor="middle">v{i + 1}={visible[i]}</text></g>)}
-    <text x="140" y="219" textAnchor="middle">{general ? 'four possible visible pairs' : 'eight possible joint configurations'}</text>
+    <circle cx="140" cy="30" r="25" fill="#bd9ee522" stroke="#bd9ee5" /><text x="140" y="35" textAnchor="middle">h={hidden}</text>
+    {positions.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="25" fill="#7cc8db22" stroke="#7cc8db" /><text x={x} y={y + 5} textAnchor="middle">v{sub[i]}={visible[i]}</text></g>)}
   </RbmFigure>;
 }
 export function RbmProgram({
   file
 }) {
   return <>
-    <RemoteCodeBlock source={rbmAssetBase + file} language="python" filename={file} title={"Read the complete " + (file) + " program"} />
+    <RemoteCodeBlock source={rbmAssetBase + file} language="python" filename={file} title={'The complete ' + file + ' programme'} />
     <p><a href={rbmAssetBase + file} download>Download {file}</a></p>
   </>;
 }
 export function RbmStateTable({
   distribution
 }) {
-  return <NeuralTable caption="Every joint event; marginalization adds matching visible rows" headers={['Visible', 'Hidden', 'Energy', 'Joint probability']} rows={distribution.joint.map(row => [stateName(row.v), row.h, f(row.energy, 6), f(row.probability, 8)])} />;
+  return <RbmTable stack={20} caption="All eight joint states" headers={['Visible', 'Hidden', 'Energy', 'Joint probability']} rows={distribution.joint.map(row => [stateName(row.v), row.h, f(row.energy, 6), f(row.probability, 6)])} />;
 }

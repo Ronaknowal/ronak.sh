@@ -9,3 +9,9 @@
 .recurrent-flow-lesson .recurrent-flow-actions button:focus-visible { outline: 2px solid var(--accent, #e4b752); outline-offset: 3px; }
 .recurrent-flow-lesson .recurrent-flow-actions button:disabled { opacity: .45; cursor: default; }
 .recurrent-flow-lesson .recurrent-path circle:focus-visible { stroke: var(--accent, #e4b752); stroke-width: 3; outline: none; }
+/* Two reset panels: controls sit between them when stacked and under both when side by side. */
+.recurrent-flow-lesson .recurrent-reset-compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
+@container (min-width: 41em) {
+  .recurrent-flow-lesson .recurrent-reset-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recurrent-flow-lesson .recurrent-reset-controls { grid-column: 1 / -1; grid-row: 2; }
+}

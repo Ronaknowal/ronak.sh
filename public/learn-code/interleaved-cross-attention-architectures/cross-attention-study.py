@@ -1,7 +1,7 @@
-"""Reproduce the small query-conditioned digits study and exact attention fixtures.
+"""Train three small classifiers that answer two questions about each digit image.
 
-Run beside digits-400.csv with Python, NumPy and CPU PyTorch. No downloads.
-This trains small classifiers from scratch, not pretrained vision-language models.
+Keep digits-400.csv in the same folder. Needs NumPy and PyTorch, and runs on the CPU.
+It also checks the small worked example from section 1 of the lesson.
 """
 import csv
 import json
@@ -65,7 +65,7 @@ def main():
     pixels = np.array([[int(row[f"pixel_{j}"]) for j in range(64)] for row in rows])
     labels = np.array([int(row["digit"]) for row in rows])
     source_ids = [int(row["source_id"]) for row in rows]
-    # Preserve image groups when deriving two related questions per image.
+    # Split the images first, so both questions about an image stay together.
     rng = np.random.default_rng(912)
     train, development, assessment = [], [], []
     for digit in range(10):
@@ -103,7 +103,7 @@ def main():
             model.eval()
             record = {"mode": mode, "seed": seed, "parameters": sum(p.numel() for p in model.parameters()), "history": history}
             with torch.no_grad():
-                # Assessment is displayed evidence, so it is not a future untouched holdout.
+                # These images have been looked at, so a new model needs new test images.
                 for role in ("development", "assessment"):
                     ids = indices[role]
                     logits, _ = model(images[ids], questions[ids])

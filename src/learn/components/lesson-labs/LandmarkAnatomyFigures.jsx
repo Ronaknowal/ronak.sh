@@ -368,7 +368,7 @@ function ExciteNetwork({ means, hidden, gates }) {
   const r = value => flowNumber(value, 4);
   const wire = (x1, y1, x2, y2) => <line x1={x1} y1={y1} x2={x2} y2={y2} className="la-se-wire" />;
   const weight = (x, y, text, anchor) => <text x={x} y={y} textAnchor={anchor} className="la-se-weight">{text}</text>;
-  return <svg className="la-se-net" viewBox="0 0 340 242" role="img" aria-label={`Excitation network: channel means ${r(means[0])} and ${r(means[1])} enter one ReLU unit with weights +1 and −1, giving h = ${r(hidden)}; h enters two sigmoid units with weights +1 and −1, giving gates ${r(gates[0])} for A and ${r(gates[1])} for B`}>
+  return <svg className="la-se-net" viewBox="0 -4 340 250" role="img" aria-label={`Excitation network: channel means ${r(means[0])} and ${r(means[1])} enter one ReLU unit with weights +1 and −1, giving h = ${r(hidden)}; h enters two sigmoid units with weights +1 and −1, giving gates ${r(gates[0])} for A and ${r(gates[1])} for B`}>
     {[[85, 'A’s mean', means[0]], [255, 'B’s mean', means[1]]].map(([x, label, value]) => <g key={label}>
       <text x={x} y="14" textAnchor="middle" className="la-se-text">{label}</text>
       <circle cx={x} cy="40" r="20" className="la-se-value" />
@@ -380,7 +380,7 @@ function ExciteNetwork({ means, hidden, gates }) {
     <text x="170" y="105" textAnchor="middle" className="la-se-tag">ReLU</text>
     <text x="170" y="123" textAnchor="middle" className="la-se-text la-se-strong">h = {r(hidden)}</text>
     {wire(150, 130, 85, 158)}{wire(190, 130, 255, 158)}
-    {weight(108, 150, '+1', 'end')}{weight(232, 150, '−1', 'start')}
+    {weight(102, 142, '+1', 'end')}{weight(238, 142, '−1', 'start')}
     {[[85, gates[0], 'A'], [255, gates[1], 'B']].map(([x, gate, name]) => <g key={name}>
       <rect x={x - 45} y="158" width="90" height="28" rx="6" className="la-se-box" />
       <text x={x} y="177" textAnchor="middle" className="la-se-tag">sigmoid</text>
@@ -392,9 +392,6 @@ function ExciteNetwork({ means, hidden, gates }) {
   </svg>;
 }
 
-// Steps 1 and 3 sit beside the network when the column is wide, and above and below it
-// when narrow; the two controls under all three change every part, so the whole figure
-// is kept within one usable screen.
 export function SqueezeExciteFigure() {
   const [pattern, setPattern] = useState('flat'), [level, setLevel] = useState(1);
   const maps = [sePatterns[pattern], [level, level, level, level]];
@@ -402,15 +399,15 @@ export function SqueezeExciteFigure() {
   const r = value => flowNumber(value, 4);
   return <figure className="la-figure" data-figure="landmark-se" aria-label="Squeeze, excite and scale on a two-channel example">
     <div className="la-se-layout">
-      <div className="la-se-part la-se-in"><p className="la-se-step">1 · Feature maps U</p><div className="la-se-row"><TileGrid values={maps[0]} label="channel A" /><TileGrid values={maps[1]} label="channel B" /></div></div>
-      <div className="la-se-part la-se-mid"><p className="la-se-step">2 · Squeeze to means, excite to gates</p><ExciteNetwork means={c.means} hidden={c.hidden} gates={c.gates} /></div>
-      <div className="la-se-part la-se-out"><p className="la-se-step">3 · Scale (⊗) by the gates</p><div className="la-se-row"><TileGrid values={c.output[0]} label={`A × ${r(c.gates[0])}`} gate={c.gates[0]} /><TileGrid values={c.output[1]} label={`B × ${r(c.gates[1])}`} gate={c.gates[1]} /></div></div>
+      <div className="la-se-part"><p className="la-se-step">1 · Feature maps U: two 2 × 2 channels</p><div className="la-se-row"><TileGrid values={maps[0]} label="channel A" /><TileGrid values={maps[1]} label="channel B" /></div></div>
+      <div className="la-se-part"><p className="la-se-step">2 · Squeeze to means, excite to gates</p><ExciteNetwork means={c.means} hidden={c.hidden} gates={c.gates} /></div>
+      <div className="la-se-part"><p className="la-se-step">3 · Scale (⊗) by the gates</p><div className="la-se-row"><TileGrid values={c.output[0]} label={`A × ${r(c.gates[0])}`} gate={c.gates[0]} /><TileGrid values={c.output[1]} label={`B × ${r(c.gates[1])}`} gate={c.gates[1]} /></div></div>
     </div>
     <FlowControls>
       <FlowChoice label="Channel A’s cells" value={pattern} onChange={setPattern} options={[['flat', 'all 2'], ['uneven', '0, 4, 2, 2']]} />
       <FlowSlider name="Every cell of channel B" value={level} onChange={setLevel} min={0} max={4} step={.25} format={value => flowNumber(value, 2)} />
     </FlowControls>
-    <p className="la-caption">When channel B’s mean is below A’s, h = mean A − mean B is positive: it pushes A’s gate up and B’s down, so through the −1 wire channel B’s level sets channel A’s gate too. When B’s mean is at least A’s, the ReLU makes h = 0 and both gates sit at 0.5, so raising B further changes nothing. Rearranging A’s cells as 0, 4, 2, 2 keeps its mean at 2, so the gates match those for an even channel A.</p>
+    <FlowReadout>Gates: A <strong>{r(c.gates[0])}</strong>, B <strong>{r(c.gates[1])}</strong>. {c.hidden > 0 ? <>Channel B’s mean ({r(c.means[1])}) is below A’s ({r(c.means[0])}), so h = {r(c.hidden)} pushes A’s gate up and B’s down: through the −1 wire, channel B’s level sets channel A’s gate too.</> : <>Channel B’s mean ({r(c.means[1])}) is at least A’s ({r(c.means[0])}), so the ReLU makes h = 0 and both gates sit at 0.5; raising B further changes nothing.</>} {pattern === 'uneven' ? 'A’s cells are rearranged but its mean is still 2, so the gates are the same as for an even channel A.' : ''}</FlowReadout>
   </figure>;
 }
 
@@ -423,15 +420,15 @@ export function CompoundScalingFigure() {
   const layers = Math.round(s.baseLayers * d);
   const net = (depth, width, res, label) => <div className="la-scale-net"><p className="la-bridge-title">{label}</p>
     <div className="la-scale-bars">{Array.from({ length: depth }, (_, i) => <i key={i} style={{ width: `${Math.min(100, 45 * width)}%` }} />)}</div>
-    <div className="la-scale-res"><div className="la-scale-input" style={{ width: `calc(${res} * min(4.5rem, 22vw))`, height: `calc(${res} * min(4.5rem, 22vw))` }} aria-hidden="true" /><span>input image {Math.round(224 * res)} × {Math.round(224 * res)} px</span></div></div>;
+    <div className="la-scale-res"><div className="la-scale-input" style={{ width: `${4.5 * res}rem`, height: `${4.5 * res}rem` }} aria-hidden="true" /><span>input image {Math.round(224 * res)} × {Math.round(224 * res)} px</span></div></div>;
   return <figure className="la-figure" data-figure="landmark-compound-scaling" aria-label="Three ways to grow one network, and the compound rule">
     <div className="la-scale flow-columns-2">{net(s.baseLayers, 1, 1, 'Baseline')}{net(layers, w, r, 'Scaled')}</div>
     <FlowControls>
       <FlowSlider name="Scaling step φ" value={phi} onChange={setPhi} min={0} max={3} step={1} format={value => String(value)} />
       <FlowChoice label="What to scale" value={axis} onChange={setAxis} options={[['width', 'Width'], ['depth', 'Depth'], ['resolution', 'Resolution'], ['compound', 'All three']]} />
     </FlowControls>
-    <FlowReadout>d = {d.toFixed(3)} ({layers} layers from {s.baseLayers}), w = {w.toFixed(3)}, r = {r.toFixed(3)} → parameters × <strong>{(d * w * w).toFixed(3)}</strong>, convolution MACs × <strong>{(d * w * w * r * r).toFixed(3)}</strong>.</FlowReadout>
-    <p className="la-caption">The two factors use the dense-convolution approximation. Each bar is one layer: the number of bars is depth and their common length is channel width. The square is the input image; its side is resolution. The drawing rounds layers to whole numbers, as real models round repeats and channels.</p>
+    <FlowReadout>d = {d.toFixed(3)} ({layers} drawn layers from {s.baseLayers}), w = {w.toFixed(3)}, r = {r.toFixed(3)} → parameters × <strong>{(d * w * w).toFixed(3)}</strong>, convolution multiply-accumulates × <strong>{(d * w * w * r * r).toFixed(3)}</strong> under the dense-convolution approximation.</FlowReadout>
+    <p className="la-caption">Each bar is one layer: the number of bars is depth and their common length is channel width. The square is the input image; its side is resolution. The drawing rounds layers to whole numbers, as real models round repeats and channels.</p>
   </figure>;
 }
 

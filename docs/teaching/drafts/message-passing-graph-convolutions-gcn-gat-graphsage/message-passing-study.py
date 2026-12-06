@@ -1,4 +1,4 @@
-"""Complete CPU study and exact fixtures; reads the adjacent real graph offline."""
+"""Complete CPU study and exact small examples; reads the real graph from the file beside it."""
 import json
 from pathlib import Path
 

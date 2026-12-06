@@ -1,16 +1,11 @@
-import { createContext, useContext, useMemo, useState, useId, useEffect } from 'react';
+import { useMemo, useState, useId, useEffect } from 'react';
 import { FlowLab, FlowControls, FlowSlider, FlowReadout, flowNumber as number } from './LessonFlow.jsx';
 import { linearOdeComparison, scalarOdeGradient } from '../../data/neural-ode-models.js';
 import { adaptiveFlow, observedFlow } from '../../data/neural-ode-flow-models.js';
-import { OdePlane, OdeArray, OdeOperation, OdeWire, OdeCoordinates,
-  OdeLiftDrawing, OdeObservationDrawing, odeFlowRoles } from './NeuralOdeFlowFigures.jsx';
+import { OdePlane, OdeArray, OdeOperation, OdeWire, OdeCoordinates, OdeTable,
+  OdeLiftDrawing, OdeObservationPlot, OdeObservationEvents, odeFlowRoles } from './NeuralOdeFlowFigures.jsx';
 
-const FixedContext = createContext(null);
-const AdaptiveContext = createContext(null);
-const GradientContext = createContext(null);
-const LiftContext = createContext(null);
-const ObservationContext = createContext(null);
-
+// Every investigation owns its case: a control here never changes another section's drawing.
 const fixedDefault = { matrix: [[0, -1], [1, 0]], initial: [.6, .8], endpoint: 1.2,
   intervals: 8, method: 'rk4', selected: 0, probe: 0 };
 const adaptiveDefault = { rates: [-2, -50], initial: [1, .3], endpoint: .4,
@@ -21,7 +16,7 @@ const observationDefault = { events: [{ time: .1, value: 1 }, { time: .7, value:
   { time: 1.4, value: .5 }], decay: .5, mixing: .3, query: 1.6, omit: -1 };
 const clone = value => JSON.parse(JSON.stringify(value));
 
-function FixtureProvider({ context: Context, initial, calculate, children }) {
+function useCase(initial, calculate) {
   const [fixture, setFixture] = useState(() => clone(initial));
   const [pinned, setPinned] = useState(null);
   const [resetEpoch, setResetEpoch] = useState(0);
@@ -47,8 +42,8 @@ function FixtureProvider({ context: Context, initial, calculate, children }) {
     setError('');
     setResetEpoch(epoch => epoch + 1);
   };
-  return <Context.Provider value={{ fixture, change, result, pinned, resetEpoch, error,
-    reset, restore, pin: () => setPinned(clone(fixture)), reject: setError }}>{children}</Context.Provider>;
+  return { fixture, change, result, pinned, resetEpoch, error,
+    reset, restore, pin: () => setPinned(clone(fixture)), reject: setError };
 }
 
 const calculateFixed = fixture => linearOdeComparison(fixture.matrix, fixture.initial,
@@ -59,24 +54,15 @@ const calculateGradient = fixture => scalarOdeGradient(fixture.rate, fixture.ini
 const calculateLift = fixture => ({ heights: fixture.points.map(value => fixture.endpoint * value * value) });
 const calculateObservations = fixture => observedFlow(fixture);
 
+// Kept for compatibility with older imports; each lab now holds its own state.
 export function OdeFlowContexts({ children }) {
-  return <FixtureProvider context={FixedContext} initial={fixedDefault} calculate={calculateFixed}>
-    <FixtureProvider context={AdaptiveContext} initial={adaptiveDefault} calculate={calculateAdaptive}>
-      <FixtureProvider context={GradientContext} initial={gradientDefault} calculate={calculateGradient}>
-        <FixtureProvider context={LiftContext} initial={liftDefault} calculate={calculateLift}>
-          <FixtureProvider context={ObservationContext} initial={observationDefault} calculate={calculateObservations}>
-            {children}
-          </FixtureProvider>
-        </FixtureProvider>
-      </FixtureProvider>
-    </FixtureProvider>
-  </FixtureProvider>;
+  return children;
 }
 
 export function OdeSelect({ label, value, onChange, options }) {
   const id = useId();
   return <label className="ode-flow-select" htmlFor={id}><span>{label}</span>
-    <select id={id} aria-label={label} value={value} onChange={event => onChange(event.target.value)}>
+    <select id={id} value={value} onChange={event => onChange(event.target.value)}>
       {options.map(([key, title]) => <option key={key} value={key}>{title}</option>)}
     </select>
   </label>;
@@ -90,7 +76,7 @@ export function OdeNumber({ label, value, onChange, min, max, integer = false,
   const [error, setError] = useState('');
   useEffect(() => { setDraft(String(value)); setError(''); }, [value, epoch]);
   return <label className="ode-flow-number" htmlFor={id}><span>{label}</span>
-    <input id={id} aria-label={label} type="text" inputMode={integer ? 'numeric' : 'decimal'} value={draft}
+    <input id={id} type="text" inputMode={integer ? 'numeric' : 'decimal'} value={draft}
       aria-invalid={Boolean(error)} aria-describedby={error ? errorId : undefined}
       onChange={event => {
         const next = event.target.value;
@@ -98,317 +84,323 @@ export function OdeNumber({ label, value, onChange, min, max, integer = false,
         const parsed = Number(next);
         if (!next.trim() || !Number.isFinite(parsed) || parsed < min || parsed > max ||
             (integer && !Number.isInteger(parsed))) {
-          const message = `Use ${integer ? 'an integer' : 'a finite value'} from ${min} to ${max}. The last valid result remains.`;
+          const message = `Use ${integer ? 'an integer' : 'a number'} from ${number(min)} to ${number(max)}. The last valid result stays shown.`;
           setError(message);
           reject?.(message);
           return;
         }
         const accepted = onChange(parsed);
-        setError(accepted === false ? 'This edit cannot form a valid case. The last valid result remains shown.' : '');
+        setError(accepted === false ? 'This edit cannot form a valid case. The last valid result stays shown.' : '');
       }} />
     {error && <span id={errorId} role="alert">{error}</span>}
   </label>;
 }
 
-export function OdeFixtureActions({ context, name }) {
+export function OdeFixtureActions({ context, children }) {
   const { pin, reset, restore, pinned, error } = context;
   return <>
     <div className="ode-flow-actions">
-      <button type="button" onClick={pin}>Pin whole {name} case</button>
-      <button type="button" onClick={reset}>Reset whole {name} case</button>
+      {children}
+      <button type="button" onClick={pin}>Pin this case</button>
+      <button type="button" onClick={reset}>Reset this case</button>
       {pinned && <button type="button" onClick={restore}>Restore pinned case</button>}
     </div>
-    <p role="status">{pinned ? 'The full case is pinned; subsequent controls keep that comparison.' : 'Pin saves every model input in this case, not just the selected coordinate.'}</p>
     {error && <p role="alert">{error}</p>}
   </>;
 }
 
-function FixedView({ children, stages = false, resultSentence }) {
-  const context = useContext(FixedContext);
+function FixedLab({ label, context, stages = false, children }) {
   const { fixture, result, pinned } = context;
   const baseline = pinned ? calculateFixed(pinned) : null;
-  return <FlowLab label="Change the shared fixed-solver case">
+  const stageRow = stages ? result.stages[Math.min(fixture.selected, fixture.intervals - 1)] : null;
+  const probeIndex = stageRow ? Math.min(fixture.probe, stageRow.length - 1) : 0;
+  const probeStage = stageRow ? { ...stageRow[probeIndex], index: probeIndex } : null;
+  return <FlowLab label={label}>
     <OdePlane matrix={fixture.matrix} initial={fixture.initial} endpoint={fixture.endpoint}
       steps={fixture.intervals} method={fixture.method}
-      stageIndex={stages ? fixture.selected : null} probe={fixture.probe} />
-    <FlowControls>{children(context)}</FlowControls>
-    <FlowReadout>At depth {number(fixture.endpoint)}, {fixture.method} reaches
+      stageIndex={stages ? fixture.selected : null} probe={fixture.probe} live />
+    <FlowControls>{children}</FlowControls>
+    <OdeFixtureActions context={context} />
+    <FlowReadout>At depth {number(fixture.endpoint)}, {fixture.method === 'rk4' ? 'classical RK4' : 'Euler'} reaches
       {' '}({result.endpoint.map(value => number(value)).join(', ')}), using {result.nfe} rate evaluations.
       {' '}The exact linear endpoint is ({result.exact.map(value => number(value)).join(', ')}),
-      {' '}with endpoint error {number(result.error, 9)}.{resultSentence?.(context)}
-      {baseline && <> The pinned whole-case error is {number(baseline.error, 9)}; changing its field or input also changes the question.</>}
+      {' '}with endpoint error {number(result.error, 9)}.
+      {baseline && <> The pinned case has endpoint error {number(baseline.error, 9)}.</>}
+      {probeStage && <> The thick orange probe is evaluation {probeStage.index + 1} at clock {number(probeStage.time)}, state
+        {' '}({probeStage.state.map(value => number(value)).join(', ')}), rate ({probeStage.derivative.map(value => number(value)).join(', ')});
+        {' '}it is not an accepted step.</>}
     </FlowReadout>
   </FlowLab>;
 }
 
-export function OdeFixedMatrixLab() {
-  const context = useContext(FixedContext);
+const coefficientNames = [['0', 'x rate from x'], ['1', 'x rate from y'], ['2', 'y rate from x'], ['3', 'y rate from y']];
+
+export function OdeFixedFieldLab() {
+  const context = useCase(fixedDefault, calculateFixed);
+  const { fixture, change, resetEpoch, reject } = context;
   const [entry, setEntry] = useState(0);
+  const [coordinate, setCoordinate] = useState(0);
   const row = Math.floor(entry / 2);
   const column = entry % 2;
-  return <><FixedView>{({ fixture, change, resetEpoch, reject }) => <>
+  return <FixedLab label="Change a field coefficient or the starting state" context={context}>
     <OdeSelect label="Field coefficient" value={entry} onChange={value => setEntry(Number(value))}
-      options={[[0, 'x rate from x'], [1, 'x rate from y'], [2, 'y rate from x'], [3, 'y rate from y']]} />
-    <OdeNumber key={entry} label="Selected coefficient value" value={fixture.matrix[row][column]}
+      options={coefficientNames} />
+    <OdeNumber key={`m${entry}`} label="Coefficient value (−4 to 4)" value={fixture.matrix[row][column]}
       min={-4} max={4} epoch={resetEpoch} reject={reject}
       onChange={value => change({ matrix: fixture.matrix.map((values, index) => index === row
-        ? values.map((old, coordinate) => coordinate === column ? value : old) : values) })} />
-  </>}</FixedView><OdeFixtureActions context={context} name="fixed-solver" /></>;
-}
-
-export function OdeFixedInitialLab() {
-  const [coordinate, setCoordinate] = useState(0);
-  return <FixedView>{({ fixture, change, resetEpoch, reject }) => <>
+        ? values.map((old, place) => place === column ? value : old) : values) })} />
     <OdeSelect label="Starting coordinate" value={coordinate} onChange={value => setCoordinate(Number(value))}
-      options={[[0, 'x'], [1, 'y']]} />
-    <OdeNumber key={coordinate} label="Starting value" value={fixture.initial[coordinate]} min={-2} max={2}
+      options={[['0', 'x'], ['1', 'y']]} />
+    <OdeNumber key={`s${coordinate}`} label="Starting value (−2 to 2)" value={fixture.initial[coordinate]} min={-2} max={2}
       epoch={resetEpoch} reject={reject} onChange={value => change({
         initial: fixture.initial.map((old, index) => index === coordinate ? value : old) })} />
-  </>}</FixedView>;
+  </FixedLab>;
 }
 
 export function OdeFixedResolutionLab() {
-  return <FixedView>{({ fixture, change }) => <>
+  const context = useCase(fixedDefault, calculateFixed);
+  const { fixture, change } = context;
+  return <FixedLab label="Change depth, interval count and method" context={context}>
     <FlowSlider name="Final depth T" value={fixture.endpoint} min={0} max={3} step={.05}
       onChange={endpoint => change({ endpoint })} />
     <FlowSlider name="Accepted intervals" value={fixture.intervals} min={1} max={128} step={1}
       onChange={intervals => change({ intervals })} />
-  </>}</FixedView>;
-}
-
-export function OdeFixedWorkLab() {
-  return <FixedView>{({ fixture, change }) => <>
     <OdeSelect label="Numerical method" value={fixture.method} onChange={method => change({ method })}
-      options={[['euler', 'Euler: one rate per interval'], ['rk4', 'Classical RK4: four rates per interval']]} />
-    <FlowSlider name="Accepted interval budget" value={fixture.intervals} min={1} max={128} step={1}
-      onChange={intervals => change({ intervals })} />
-  </>}</FixedView>;
+      options={[['euler', 'Euler (1 rate)'], ['rk4', 'RK4 (4 rates)']]} />
+  </FixedLab>;
 }
 
 export function OdeFixedStageLab() {
-  return <FixedView stages>{({ fixture, change }) => <>
-    <FlowSlider name="Accepted interval index (starts at zero)" min={0} max={fixture.intervals - 1} step={1}
+  const context = useCase(fixedDefault, calculateFixed);
+  const { fixture, change } = context;
+  const probes = fixture.method === 'rk4' ? 4 : 1;
+  return <FixedLab label="Inspect one accepted interval and one of its probes" context={context} stages>
+    <FlowSlider name="Accepted interval (from 0)" min={0} max={fixture.intervals - 1} step={1}
       value={Math.min(fixture.selected, fixture.intervals - 1)} onChange={selected => change({ selected })} />
-    <FlowSlider name="Tentative rate evaluation (starts at one)" min={1} max={fixture.method === 'rk4' ? 4 : 1} step={1}
-      value={Math.min(fixture.probe + 1, fixture.method === 'rk4' ? 4 : 1)}
-      onChange={probe => change({ probe: probe - 1 })} />
-  </>}</FixedView>;
+    <FlowSlider name="Rate evaluation (from 1)" min={1} max={probes} step={1}
+      value={Math.min(fixture.probe + 1, probes)} onChange={probe => change({ probe: probe - 1 })} />
+  </FixedLab>;
 }
 
-function AdaptiveView({ children, inspect = false }) {
-  const context = useContext(AdaptiveContext);
+function AdaptiveLab({ label, context, inspect = false, firstAttempt = false, children }) {
   const { fixture, result } = context;
   const baseline = context.pinned ? calculateAdaptive(context.pinned) : null;
-  const selected = Math.min(fixture.selected, Math.max(0, result.attempts.length - 1));
+  const selected = firstAttempt ? 0 : Math.min(fixture.selected, Math.max(0, result.attempts.length - 1));
   const attempt = result.attempts[selected];
-  return <FlowLab label="Change the shared adaptive-solver case">
+  const focus = inspect || firstAttempt;
+  const endpointError = Math.max(...result.endpoint.map((value, index) => Math.abs(value - result.exact[index])));
+  const first = Math.max(0, selected - 5);
+  const window = result.attempts.slice(first, selected + 6);
+  const bar = ratio => 100 * Math.min(2, ratio) / 2;
+  return <FlowLab label={label}>
     <figure aria-label="Every accepted state is plotted against its actual clock; rejected attempts are not appended to the state path.">
+      {inspect && attempt && <p>Amber lines mark the selected attempt's start (dashed) and proposed end (dotted). Bars below: cyan accepted, orange rejected, capped at r = 2; the amber outline is the selected attempt.</p>}
+      {firstAttempt && attempt && <p>Amber lines mark the first attempt's start (dashed) and proposed end (dotted). Bars below show the error ratios of the first six attempts: cyan accepted, orange rejected, capped at r = 2; the amber outline is attempt 0.</p>}
       <OdeCoordinates series={fixture.initial.map((_, coordinate) => ({
         label: `accepted coordinate ${coordinate + 1}`, dashed: coordinate === 1,
         color: coordinate === 0 ? odeFlowRoles.input : odeFlowRoles.computed,
         values: result.trace.map(row => [row.time, row.state[coordinate]]),
-      }))} xDomain={[0, Math.max(.001, fixture.endpoint)]} />
-      {inspect && attempt && <><OdeArray values={[attempt.time, attempt.step, attempt.ratio]}
-        names={['attempt starting clock', 'proposed interval', 'normalized error ratio']} />
-        <OdeArray values={attempt.before} names={['old coordinate 1', 'old coordinate 2']} role="input" />
-        <OdeWire /><OdeArray values={attempt.euler} names={['tentative Euler 1', 'tentative Euler 2']} />
-        <OdeArray values={attempt.heun} names={['tentative Heun 1', 'tentative Heun 2']} />
-        <OdeWire /><OdeArray values={attempt.scales} names={['computed error scale 1', 'computed error scale 2']} />
-        <OdeArray values={attempt.standardized} names={['standardized error 1', 'standardized error 2']} />
-        <OdeOperation name={attempt.accepted ? 'accept' : 'reject'}>
-          {attempt.accepted ? 'advance to Heun endpoint' : 'retain old state and old clock'}</OdeOperation>
-        <div className="ode-flow-matrix-scroll" tabIndex={0} aria-label="Selected attempt and nearby complete controller rows">
-          <table className="ode-flow-matrix"><caption>Attempts {Math.max(0, selected - 5)} through {Math.min(result.attempts.length - 1, selected + 5)} of {result.attempts.length}; select any attempt below.</caption>
-            <thead><tr>{['index', 'old clock', 'h', 'ratio', 'decision'].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-            <tbody>{result.attempts.slice(Math.max(0, selected - 5), selected + 6).map((row, index) => <tr key={index}>
-              <th scope="row">{Math.max(0, selected - 5) + index}</th><td>{number(row.time)}</td><td>{number(row.step)}</td>
-              <td>{number(row.ratio)}</td><td>{row.accepted ? 'accepted' : 'rejected'}</td>
-            </tr>)}</tbody>
-          </table>
-        </div></>}
+      }))} xDomain={[0, Math.max(.001, fixture.endpoint)]}>
+        {focus && attempt ? ({ x }) => <>
+          <path d={`M${x(attempt.time)} 30 V245`} stroke={odeFlowRoles.parameter} strokeDasharray="4 3" strokeWidth="2" />
+          <path d={`M${x(Math.min(fixture.endpoint, attempt.time + attempt.step))} 30 V245`} stroke={odeFlowRoles.parameter} strokeDasharray="1 4" strokeWidth="2" />
+        </> : undefined}
+      </OdeCoordinates>
+      {focus && attempt && <svg className="ode-flow-scene" viewBox="0 0 360 180" role="img"
+        aria-label={`Error ratios of attempts ${first} to ${first + window.length - 1}: ${window.map((row, index) => `${first + index} ${number(row.ratio, 3)} ${row.accepted ? 'accepted' : 'rejected'}`).join(', ')}.`}>
+        <text x="4" y="16">error ratio r of nearby attempts</text>
+        <path d="M40 130 H356" />
+        <path d={`M40 ${130 - bar(1)} H356`} stroke={odeFlowRoles.parameter} strokeDasharray="5 4" />
+        <text x="34" y={134 - bar(1)} textAnchor="end" fill={odeFlowRoles.parameter}>r=1</text>
+        {window.map((row, index) => <g key={index}>
+          <rect x={44 + 28 * index} y={130 - bar(row.ratio)} width="20" height={Math.max(1, bar(row.ratio))}
+            fill={row.accepted ? odeFlowRoles.input : odeFlowRoles.derivative}
+            stroke={first + index === selected ? odeFlowRoles.parameter : 'none'} strokeWidth="3" />
+          <text x={54 + 28 * index} y="152" textAnchor="middle" className="ode-flow-small-text">{first + index}</text>
+        </g>)}
+        <text x="198" y="170" textAnchor="middle" className="ode-flow-small-text">attempt number</text>
+      </svg>}
     </figure>
-    <FlowControls>{children(context)}</FlowControls>
-    <FlowReadout>At depth {number(fixture.endpoint)}, the solve uses {result.accepted} accepted and
+    <FlowControls>{children}</FlowControls>
+    <OdeFixtureActions context={context} />
+    <FlowReadout>{inspect && attempt ? <>Attempt {selected} of {result.attempts.length}: clock {number(attempt.time)}, h = {number(attempt.step)},
+      {' '}ratio {number(attempt.ratio)}, {attempt.accepted ? 'accepted: it advances the state' : 'rejected: state and clock stay put'}.
+      {' '}The solve to depth {number(fixture.endpoint)} spends {result.nfe} rate evaluations.</> : <>At depth {number(fixture.endpoint)}, the solve uses {result.accepted} accepted and
       {' '}{result.rejected} rejected attempts, {result.nfe} rate evaluations. Its endpoint is
       {' '}({result.endpoint.map(value => number(value)).join(', ')}); exact is
-      {' '}({result.exact.map(value => number(value)).join(', ')}).
-      {attempt && inspect && <> Attempt {selected} {attempt.accepted ? 'advances' : 'does not advance'} the state.</>}
-      {baseline && <> The pinned whole case reaches ({baseline.endpoint.map(value => number(value)).join(', ')})
-        using {baseline.nfe} rate evaluations; its inputs and tolerances stay fixed.</>}
+      {' '}({result.exact.map(value => number(value)).join(', ')}), so the largest endpoint error is {number(endpointError, 9)}.
+      {firstAttempt && attempt && <> Attempt 0 tries h = {number(attempt.step)} from the start: scales
+        {' '}({attempt.scales.map(value => number(value, 6)).join(', ')}), normalized error ratio {number(attempt.ratio)},
+        {' '}{attempt.accepted ? 'accepted' : 'rejected'}.</>}</>}
+      {baseline && <> The pinned case reaches ({baseline.endpoint.map(value => number(value)).join(', ')})
+        {' '}using {baseline.nfe} rate evaluations.</>}
     </FlowReadout>
-    {context.error && <p role="alert">{context.error}</p>}
+    {inspect && attempt && <>
+      <OdeTable caption={`Attempt ${selected}: candidate arithmetic`} role="computed"
+        columns={['quantity', 'coordinate 1', 'coordinate 2']}
+        rows={[['state before', attempt.before], ['Euler candidate', attempt.euler], ['Heun candidate', attempt.heun],
+          ['error scale', attempt.scales], ['scaled Heun − Euler', attempt.standardized]]
+          .map(([head, values]) => ({ head, cells: values.map(value => number(value)) }))} />
+    </>}
   </FlowLab>;
 }
 
-export function OdeAdaptiveRatesLab() {
-  const context = useContext(AdaptiveContext);
-  const [coordinate, setCoordinate] = useState(0);
-  return <><AdaptiveView>{({ fixture, change, resetEpoch, reject }) => <>
-    <OdeSelect label="Decay coordinate" value={coordinate} onChange={value => setCoordinate(Number(value))}
-      options={[[0, 'coordinate 1'], [1, 'coordinate 2']]} />
-    <OdeNumber key={coordinate} label="Rate coefficient" value={fixture.rates[coordinate]} min={-150} max={0}
-      epoch={resetEpoch} reject={reject} onChange={value => change({ rates: fixture.rates.map((old, index) => index === coordinate ? value : old) })} />
-  </>}</AdaptiveView><OdeFixtureActions context={context} name="adaptive" /></>;
-}
-
-export function OdeAdaptiveInitialLab() {
-  const [coordinate, setCoordinate] = useState(0);
-  return <AdaptiveView>{({ fixture, change, resetEpoch, reject }) => <>
-    <OdeSelect label="Initial coordinate" value={coordinate} onChange={value => setCoordinate(Number(value))}
-      options={[[0, 'coordinate 1'], [1, 'coordinate 2']]} />
-    <OdeNumber key={coordinate} label="Initial value" value={fixture.initial[coordinate]} min={-2} max={2}
-      epoch={resetEpoch} reject={reject} onChange={value => change({ initial: fixture.initial.map((old, index) => index === coordinate ? value : old) })} />
-  </>}</AdaptiveView>;
+export function OdeAdaptiveCaseLab() {
+  const context = useCase(adaptiveDefault, calculateAdaptive);
+  const { fixture, change, resetEpoch, reject } = context;
+  const [rateCoordinate, setRateCoordinate] = useState(0);
+  const [startCoordinate, setStartCoordinate] = useState(0);
+  return <AdaptiveLab label="Change one decay rate or one starting value" context={context}>
+    <OdeSelect label="Decay coordinate" value={rateCoordinate} onChange={value => setRateCoordinate(Number(value))}
+      options={[['0', 'coordinate 1'], ['1', 'coordinate 2']]} />
+    <OdeNumber key={`r${rateCoordinate}`} label="Rate (−150 to 0)" value={fixture.rates[rateCoordinate]} min={-150} max={0}
+      epoch={resetEpoch} reject={reject} onChange={value => change({ rates: fixture.rates.map((old, index) => index === rateCoordinate ? value : old) })} />
+    <OdeSelect label="Starting coordinate" value={startCoordinate} onChange={value => setStartCoordinate(Number(value))}
+      options={[['0', 'coordinate 1'], ['1', 'coordinate 2']]} />
+    <OdeNumber key={`i${startCoordinate}`} label="Starting value (−2 to 2)" value={fixture.initial[startCoordinate]} min={-2} max={2}
+      epoch={resetEpoch} reject={reject} onChange={value => change({ initial: fixture.initial.map((old, index) => index === startCoordinate ? value : old) })} />
+  </AdaptiveLab>;
 }
 
 export function OdeAdaptiveTolerancesLab() {
-  return <AdaptiveView>{({ fixture, change }) => <>
+  const context = useCase(adaptiveDefault, calculateAdaptive);
+  const { fixture, change } = context;
+  return <AdaptiveLab label="Change the relative and absolute allowances" context={context} firstAttempt>
     <FlowSlider name="Relative tolerance" min={.001} max={.05} step={.001} value={fixture.relative}
       onChange={relative => change({ relative })} />
-    <FlowSlider name="Absolute tolerance (state units)" min={.00001} max={.005} step={.00001} value={fixture.absolute}
+    <FlowSlider name="Absolute tolerance" min={.00001} max={.005} step={.00001} value={fixture.absolute}
       onChange={absolute => change({ absolute })} />
-  </>}</AdaptiveView>;
+  </AdaptiveLab>;
 }
 
 export function OdeAdaptiveInspectLab() {
-  return <AdaptiveView inspect>{({ fixture, change, result }) => <>
+  const context = useCase(adaptiveDefault, calculateAdaptive);
+  const { fixture, change, result } = context;
+  return <AdaptiveLab label="Inspect any attempted move" context={context} inspect>
     <FlowSlider name="Final depth" min={0} max={1} step={.01} value={fixture.endpoint}
       onChange={endpoint => change({ endpoint })} />
-    <FlowSlider name="Attempt index (starts at zero)" min={0} max={Math.max(0, result.attempts.length - 1)} step={1}
+    <FlowSlider name="Attempt (from 0)" min={0} max={Math.max(0, result.attempts.length - 1)} step={1}
       value={Math.min(fixture.selected, Math.max(0, result.attempts.length - 1))} onChange={selected => change({ selected })} />
-  </>}</AdaptiveView>;
+  </AdaptiveLab>;
 }
 
-function GradientView({ children }) {
-  const context = useContext(GradientContext);
+function GradientLab({ label, context, children }) {
   const { fixture, result } = context;
   const baseline = context.pinned ? calculateGradient(context.pinned) : null;
-  return <FlowLab label="Change the shared scalar loss and numerical gradient case">
-    <OdeArray values={[fixture.rate, fixture.endpoint, fixture.intervals]}
-      names={['field weight θ', 'final depth T', 'accepted intervals']}
-      roles={['parameter', 'input', 'input']} />
-    <OdeArray values={[fixture.initial, result.prediction, fixture.target]}
-      names={['initial state', 'finite numerical endpoint', 'loss target']} roles={['input', 'computed', 'input']} />
-    <OdeWire /><OdeOperation name="loss residual × sensitivity">
-      ({number(result.prediction)} − {number(fixture.target)}) × {number(result.sensitivity)}</OdeOperation>
+  return <FlowLab label={label}>
     <OdeArray values={[result.gradient, result.centralDifference, result.exactGradient, result.continuousAccumulator]}
-      names={['finite-program gradient', 'finite-loss central difference', 'exact continuous-loss gradient', 'continuous backsolve from finite endpoint']} role="derivative" />
-    <FlowControls>{children(context)}</FlowControls>
-    <FlowReadout>The {fixture.method} program uses {fixture.intervals} intervals and has parameter gradient
+      names={['finite-program gradient', 'finite-loss central difference', 'exact continuous gradient', 'continuous backsolve from the finite endpoint']} role="derivative" />
+    <OdeOperation name="finite gradient = residual × sensitivity">finite endpoint {number(result.prediction)}:
+      {' '}({number(result.prediction)} − {number(fixture.target)}) × {number(result.sensitivity)}</OdeOperation>
+    <FlowControls>{children}</FlowControls>
+    <OdeFixtureActions context={context} />
+    <FlowReadout>The {fixture.method === 'rk4' ? 'classical RK4' : 'Euler'} program (θ = {number(fixture.rate)}, start {number(fixture.initial)}, target {number(fixture.target)},
+      {' '}depth {number(fixture.endpoint)}, {fixture.intervals} intervals) has parameter gradient
       {' '}{number(result.gradient, 9)}, checked against its finite loss at {number(result.centralDifference, 9)}.
-      {' '}The separately exact continuous endpoint is {number(result.exactPrediction, 9)},
+      {' '}The exact continuous endpoint is {number(result.exactPrediction, 9)},
       {' '}with continuous-loss gradient {number(result.exactGradient, 9)}.
-      The RK4 continuous backsolve starts from the finite endpoint and its own terminal residual;
-      it gives {number(result.continuousAccumulator, 9)}, including both forward-endpoint and backward-solve approximation.</FlowReadout>
-    {baseline && <p>The pinned whole case has finite endpoint {number(baseline.prediction, 9)} and finite-program gradient
-      {' '}{number(baseline.gradient, 9)}. Its field, loss target, depth and method remain fixed.</p>}
+      {' '}The RK4 continuous backsolve starts from the finite endpoint and its own terminal residual;
+      {' '}it gives {number(result.continuousAccumulator, 9)}, including both forward-endpoint and backward-solve approximation.
+      {baseline && <> The pinned case has finite endpoint {number(baseline.prediction, 9)} and finite-program gradient {number(baseline.gradient, 9)}.</>}
+    </FlowReadout>
   </FlowLab>;
 }
 
-export function OdeGradientFieldLab() {
-  const context = useContext(GradientContext);
-  return <><GradientView>{({ fixture, change }) => <>
+export function OdeGradientLab() {
+  const context = useCase(gradientDefault, calculateGradient);
+  const { fixture, change } = context;
+  return <GradientLab label="Change the field weight, the initial state or the loss target" context={context}>
     <FlowSlider name="Field weight θ" min={-2} max={1} step={.05} value={fixture.rate} onChange={rate => change({ rate })} />
     <FlowSlider name="Initial state" min={-2} max={2} step={.05} value={fixture.initial} onChange={initial => change({ initial })} />
-  </>}</GradientView><OdeFixtureActions context={context} name="sensitivity" /></>;
-}
-
-export function OdeGradientLossLab() {
-  return <GradientView>{({ fixture, change }) => <>
     <FlowSlider name="Loss target" min={-2} max={2} step={.05} value={fixture.target} onChange={target => change({ target })} />
+  </GradientLab>;
+}
+
+export function OdeGradientMethodLab() {
+  const context = useCase(gradientDefault, calculateGradient);
+  const { fixture, change } = context;
+  return <GradientLab label="Change the depth, the finite method or the interval count" context={context}>
     <FlowSlider name="Final depth T" min={0} max={2} step={.05} value={fixture.endpoint} onChange={endpoint => change({ endpoint })} />
-  </>}</GradientView>;
-}
-
-export function OdeGradientResolutionLab() {
-  return <GradientView>{({ fixture, change }) => <>
-    <OdeSelect label="Finite numerical method" value={fixture.method} onChange={method => change({ method })}
+    <OdeSelect label="Finite method" value={fixture.method} onChange={method => change({ method })}
       options={[['euler', 'Euler'], ['rk4', 'Classical RK4']]} />
-    <FlowSlider name="Intervals in the finite loss" min={1} max={64} step={1} value={fixture.intervals}
+    <FlowSlider name="Intervals" min={1} max={64} step={1} value={fixture.intervals}
       onChange={intervals => change({ intervals })} />
-  </>}</GradientView>;
+  </GradientLab>;
 }
 
-export function OdeLiftPointsLab() {
-  const context = useContext(LiftContext);
+export function OdeLiftLab() {
+  const context = useCase(liftDefault, calculateLift);
   const { fixture, change, resetEpoch, reject } = context;
   const [selected, setSelected] = useState(0);
-  return <FlowLab label="Change a starting point in the constructed augmented flow">
+  return <FlowLab label="Move a starting point, the depth or the readout threshold in the constructed augmented flow">
     <OdeLiftDrawing points={fixture.points} endpoint={fixture.endpoint} threshold={fixture.threshold} />
     <FlowControls><OdeSelect label="Starting point" value={selected} onChange={value => setSelected(Number(value))}
-      options={[[0, 'point 1'], [1, 'point 2'], [2, 'point 3']]} />
-      <OdeNumber key={selected} label="Horizontal starting value" value={fixture.points[selected]} min={-3} max={3}
+      options={[['0', 'point 1'], ['1', 'point 2'], ['2', 'point 3']]} />
+      <OdeNumber key={selected} label="Horizontal start (−3 to 3)" value={fixture.points[selected]} min={-3} max={3}
         epoch={resetEpoch} reject={reject} onChange={value => change({ points: fixture.points.map((old, index) => index === selected ? value : old) })} />
+      <FlowSlider name="Depth T" min={0} max={1} step={.05} value={fixture.endpoint} onChange={endpoint => change({ endpoint })} />
+      <FlowSlider name="Height threshold" min={0} max={3} step={.05} value={fixture.threshold} onChange={threshold => change({ threshold })} />
     </FlowControls>
-    <FlowReadout>Starting points keep their x positions and reach heights
-      {' '}{fixture.points.map(value => number(fixture.endpoint * value * value)).join(', ')}.
-      {context.pinned && <> Pinned heights are {context.pinned.points.map(value => number(context.pinned.endpoint * value * value)).join(', ')}
-        {' '}at pinned depth {number(context.pinned.endpoint)} and threshold {number(context.pinned.threshold)}.</>}
-    </FlowReadout>
-    <OdeFixtureActions context={context} name="augmentation" />
-  </FlowLab>;
-}
-
-export function OdeLiftReadoutLab() {
-  const { fixture, change } = useContext(LiftContext);
-  return <FlowLab label="Change augmented depth and the readout threshold">
-    <OdeLiftDrawing points={fixture.points} endpoint={fixture.endpoint} threshold={fixture.threshold} />
-    <FlowControls><FlowSlider name="Depth T" min={0} max={1} step={.05} value={fixture.endpoint} onChange={endpoint => change({ endpoint })} />
-      <FlowSlider name="Height readout threshold" min={0} max={3} step={.05} value={fixture.threshold} onChange={threshold => change({ threshold })} />
-    </FlowControls>
-    <FlowReadout>The strict height rule assigns classes
+    <OdeFixtureActions context={context} />
+    <FlowReadout>The points keep their x positions and reach heights
+      {' '}{fixture.points.map(value => number(fixture.endpoint * value * value)).join(', ')}; the strict height rule assigns classes
       {' '}{fixture.points.map(value => Number(fixture.endpoint * value * value > fixture.threshold)).join(', ')}.
-      Changing the threshold does not change any state trajectory.</FlowReadout>
+      {' '}Moving the threshold changes decisions, not trajectories.
+      {context.pinned && <> Pinned heights are {context.pinned.points.map(value => number(context.pinned.endpoint * value * value)).join(', ')}
+        {' '}at depth {number(context.pinned.endpoint)} and threshold {number(context.pinned.threshold)}.</>}
+    </FlowReadout>
   </FlowLab>;
 }
 
-function ObservationView({ children }) {
-  const context = useContext(ObservationContext);
+function ObservationLab({ label, context, actions, children }) {
   const { fixture, result } = context;
   const baseline = context.pinned ? calculateObservations(context.pinned) : null;
-  return <FlowLab label="Change the shared observation history and query">
-    <OdeObservationDrawing {...fixture} />
-    <FlowControls>{children(context)}</FlowControls>
+  return <FlowLab label={label}>
+    <figure aria-label="Hidden-state decay between measurements and jumps at each available measurement, with the amber query line.">
+      <OdeObservationPlot {...fixture} />
+    </figure>
+    <FlowControls>{children}</FlowControls>
+    <OdeFixtureActions context={context}>{actions}</OdeFixtureActions>
     <FlowReadout>The query at {number(fixture.query)} uses {result.updates.length} available, non-omitted observations
-      {' '}and returns hidden state {number(result.state, 9)}. Future events do not contribute.
-      {baseline && <> The pinned history returns {number(baseline.state, 9)} at its pinned query {number(context.pinned.query)};
-        {' '}its events, omission, decay and mixing stay fixed.</>}
+      {' '}and returns hidden state {number(result.state, 9)}. Measurements after the query do not contribute.
+      {baseline && <> The pinned case returns {number(baseline.state, 9)} at its query {number(context.pinned.query)}.</>}
     </FlowReadout>
-    {context.error && <p role="alert">{context.error}</p>}
+    <OdeObservationEvents {...fixture} />
   </FlowLab>;
 }
 
 export function OdeObservationEventsLab() {
-  const context = useContext(ObservationContext);
+  const context = useCase(observationDefault, calculateObservations);
+  const { fixture, change, resetEpoch, reject } = context;
   const [selected, setSelected] = useState(0);
-  const index = Math.min(selected, Math.max(0, context.fixture.events.length - 1));
-  return <><ObservationView>{({ fixture, change, resetEpoch, reject }) => fixture.events.length ? <>
-    <OdeSelect label="Observation event" value={index} onChange={value => setSelected(Number(value))}
-      options={fixture.events.map((_, eventIndex) => [eventIndex, `event ${eventIndex + 1}`])} />
-    <OdeNumber key={`${index}-time`} label="Event clock time" value={fixture.events[index].time} min={0} max={3}
-      epoch={resetEpoch} reject={reject} onChange={time => change({ events: fixture.events.map((event, i) => i === index ? { ...event, time } : event) })} />
-    <OdeNumber key={`${index}-value`} label="Measured value" value={fixture.events[index].value} min={-3} max={3}
-      epoch={resetEpoch} reject={reject} onChange={value => change({ events: fixture.events.map((event, i) => i === index ? { ...event, value } : event) })} />
-  </> : <p>The history is empty. Add an observation below to edit its clock and value.</p>}</ObservationView>
-    <div className="ode-flow-actions"><button type="button" disabled={context.fixture.events.length >= 8 || (context.fixture.events.at(-1)?.time ?? 0) >= 3}
-      onClick={() => context.change({ events: [...context.fixture.events, { time: Math.min(3, (context.fixture.events.at(-1)?.time ?? 0) + .2), value: 0 }] })}>Add observation after last event</button>
-      <button type="button" disabled={!context.fixture.events.length} onClick={() => context.change({
-        events: context.fixture.events.filter((_, i) => i !== index), omit: -1 })}>Remove selected observation</button></div>
-    <OdeFixtureActions context={context} name="observation" />
+  const index = Math.min(selected, Math.max(0, fixture.events.length - 1));
+  const last = fixture.events.at(-1)?.time ?? 0;
+  const actions = <>
+    <button type="button" disabled={fixture.events.length >= 8 || last >= 3}
+      onClick={() => change({ events: [...fixture.events, { time: Math.min(3, Math.round((last + .2) * 100) / 100), value: 0 }] })}>Add measurement</button>
+    <button type="button" disabled={!fixture.events.length} onClick={() => change({
+      events: fixture.events.filter((_, i) => i !== index), omit: -1 })}>Remove selected</button>
   </>;
+  return <ObservationLab label="Edit, add or remove measurements" context={context} actions={actions}>
+    {fixture.events.length ? <>
+      <OdeSelect label="Measurement" value={index} onChange={value => setSelected(Number(value))}
+        options={fixture.events.map((_, eventIndex) => [String(eventIndex), `event ${eventIndex + 1}`])} />
+      <OdeNumber key={`${index}-time`} label="Clock time (0 to 3)" value={fixture.events[index].time} min={0} max={3}
+        epoch={resetEpoch} reject={reject} onChange={time => change({ events: fixture.events.map((event, i) => i === index ? { ...event, time } : event) })} />
+      <OdeNumber key={`${index}-value`} label="Measured value (−3 to 3)" value={fixture.events[index].value} min={-3} max={3}
+        epoch={resetEpoch} reject={reject} onChange={value => change({ events: fixture.events.map((event, i) => i === index ? { ...event, value } : event) })} />
+    </> : <p>The history is empty. Add a measurement to edit its clock and value.</p>}
+  </ObservationLab>;
 }
 
-export function OdeObservationPropagationLab() {
-  return <ObservationView>{({ fixture, change }) => <>
+export function OdeObservationRuleLab() {
+  const context = useCase(observationDefault, calculateObservations);
+  const { fixture, change } = context;
+  return <ObservationLab label="Change decay, query time, mixing weight or omit an update" context={context}>
     <FlowSlider name="Decay coefficient" min={0} max={2} step={.05} value={fixture.decay} onChange={decay => change({ decay })} />
     <FlowSlider name="Query clock" min={0} max={3} step={.05} value={fixture.query} onChange={query => change({ query })} />
-  </>}</ObservationView>;
-}
-
-export function OdeObservationAssimilationLab() {
-  return <ObservationView>{({ fixture, change }) => <>
-    <FlowSlider name="New-observation mixing weight" min={0} max={1} step={.05} value={fixture.mixing} onChange={mixing => change({ mixing })} />
-    <OdeSelect label="Omit an observation update" value={fixture.omit} onChange={value => change({ omit: Number(value) })}
-      options={[[-1, 'keep every available observation'], ...fixture.events.map((_, index) => [index, `omit event ${index + 1}`])]} />
-  </>}</ObservationView>;
+    <FlowSlider name="Mixing weight" min={0} max={1} step={.05} value={fixture.mixing} onChange={mixing => change({ mixing })} />
+    <OdeSelect label="Omit an update" value={fixture.omit} onChange={value => change({ omit: Number(value) })}
+      options={[['-1', 'keep all'], ...fixture.events.map((_, index) => [String(index), `omit event ${index + 1}`])]} />
+  </ObservationLab>;
 }

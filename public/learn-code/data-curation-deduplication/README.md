@@ -37,7 +37,7 @@ The saved `audit-results.json` contains the actual three-word-shingle pipeline:
 115 inputs, 66 exact representatives, 27 candidates, 19 confirmed lexical pairs
 and 47 retained component representatives. Candidate recall 1.0 is for this
 particular corpus/threshold, not a general LSH guarantee. The ordinary datasketch
-demo starts with all115 records, so its raw counts have a different denominator.
+demo starts with all 115 records, so its raw counts have a different denominator.
 `datatrove-results.json` records55 kept and60 removed under its different policy.
 
 Bloom's fixed1000-key/10000-query experiment observes103 false positives, versus

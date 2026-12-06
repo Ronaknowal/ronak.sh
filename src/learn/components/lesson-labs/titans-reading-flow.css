@@ -1,26 +1,42 @@
-.titans-flow { --titans-paper: #161616; --titans-data: #67d8e8; --titans-computed: #bd9cff; --titans-parameter: #f3bd61; --titans-gradient: #f39a62; --titans-forward: #b5b1aa; overflow-wrap: anywhere; }
-.titans-pan-hint { margin: 0 0 .6em; font-size: 1em; line-height: 1.5; }
-.titans-drawing { margin: 1.5em 0 .75em; color: var(--text-primary, #e8e5df); }
-.titans-drawing-scroll { overflow-x: auto; overscroll-behavior-x: contain; max-width: 100%; padding-bottom: 8px; }
-.titans-drawing svg { display: block; max-width: none; font-family: inherit; font-size: 16px; }
-.titans-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 16px; margin: .5em 0 1.25em; }
-.titans-controls > * { flex: 1 1 160px; max-width: 320px; }
-.titans-controls input, .titans-controls select, .titans-controls button { min-height: 44px; font: inherit; }
-.titans-controls input, .titans-controls select { width: 100%; min-width: 0; }
-.titans-flow .titans-controls .neural-number.neural-number-control--numeric { display: grid; grid-template-columns: minmax(0, 1fr); }
-.titans-controls .neural-number-control--numeric > * { min-width: 0; max-width: 100%; }
-.titans-flow .neural-table { overflow-x: auto; max-width: 100%; }
-.titans-flow .neural-table-scroll { overflow-x: auto; max-width: 100%; }
-.titans-flow .katex { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
-.titans-controls label { display: grid; gap: 8px; }
-.titans-controls button, .titans-controls select { border: 1px solid #8e8577; background: transparent; color: inherit; padding: 8px 12px; border-radius: 3px; }
-.titans-controls button:disabled { opacity: .45; }
-.titans-controls :focus-visible, .titans-drawing-scroll:focus-visible { outline: 2px solid #f3bd61; outline-offset: 3px; }
-.titans-live { line-height: 1.6; overflow-wrap: anywhere; }
-.titans-table-scroll { overflow-x: auto; max-width: 100%; }
-.titans-flow table { border-collapse: collapse; min-width: 500px; width: 100%; font-size: 1em; }
-.titans-flow th, .titans-flow td { padding: 10px 12px; border-bottom: 1px solid #605a50; text-align: left; }
+/* Titans lesson: drawings and labs in the reading flow.
+   Every drawing is at most 420 units wide and scales down to the column, so its 16-unit
+   labels stay at 12 CSS px or more in a 352 px column and nothing scrolls sideways.
+   Colour roles (module vocabulary): cyan data, amber parameters, violet computed values,
+   orange dashed backward signals, grey forward wires. */
+.titans-flow { --titans-paper: #161616; --titans-halo: #0a0a0a; --titans-data: #67d8e8; --titans-computed: #bd9cff; --titans-parameter: #f3bd61; --titans-gradient: #f39a62; --titans-forward: #b5b1aa; --titans-muted: #a9a397; overflow-wrap: break-word; }
+.titans-drawing { margin: 1.5em 0 .75em; color: var(--text-primary, #e8e5df); min-width: 0; }
+.titans-drawing svg { display: block; max-width: 100%; height: auto; font-family: inherit; font-size: 16px; }
+.titans-drawing svg text { paint-order: stroke; stroke: var(--titans-halo); stroke-width: 3px; stroke-linejoin: round; }
+.titans-drawing figcaption { color: #b9b9b9; font-size: .95rem; line-height: 1.7; margin-top: .6rem; }
+.titans-flow .flow-lab .titans-drawing { margin-block: 1rem .5rem; }
+.titans-flow .flow-controls .neural-number { display: grid; gap: .3rem; flex: 1 1 12rem; min-width: min(12rem, 100%); font-size: .9rem; color: #b9b9b9; }
+.titans-flow .flow-controls .neural-number input[type='number'] { width: 100%; }
+.titans-flow .titans-pick { display: grid; gap: .35rem; flex: 1 1 100%; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.titans-flow .titans-pick select { width: 100%; max-width: 100%; }
+.titans-flow .flow-readout { overflow-wrap: break-word; }
+.titans-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.titans-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: center; min-width: 0; }
+.titans-key li::before { content: none; }
+.titans-key svg { flex: none; width: 28px; height: 14px; }
+.titans-flow .neural-equation { container-type: inline-size; }
+.titans-flow .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.titans-table { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.titans-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.titans-table caption, .titans-table .titans-caption { text-align: left; caption-side: top; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.titans-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.titans-table thead th { color: #b3ada2; }
+.titans-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.titans-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.titans-table li::before { content: none; }
+.titans-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.titans-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; min-width: 0; }
+.titans-table dt { color: #b3ada2; }
+.titans-table dt::after { content: ':'; }
+.titans-table dt.titans-no-colon::after { content: none; }
+.titans-table dd { margin: 0; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .titans-error { color: #ffb3a6; }
-[data-theme="light"] .titans-flow { --titans-paper: #f8f6ef; --titans-data: #006b7a; --titans-computed: #6e38a4; --titans-parameter: #8a5400; --titans-gradient: #a64212; --titans-forward: #716c65; }
+.titans-downloads { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .8rem 0; }
+.titans-downloads a { overflow-wrap: anywhere; }
+[data-theme="light"] .titans-flow { --titans-paper: #f8f6ef; --titans-halo: #f8f6ef; --titans-data: #006b7a; --titans-computed: #6e38a4; --titans-parameter: #8a5400; --titans-gradient: #a64212; --titans-forward: #716c65; --titans-muted: #5f5a52; }
 [data-theme="light"] .titans-drawing { color: #292621; }
-@media (prefers-reduced-motion: reduce) { .titans-flow * { scroll-behavior: auto; } }
+.titans-flow .neural-lesson { overflow-wrap: break-word; }

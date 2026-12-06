@@ -1,0 +1,162 @@
+{
+  "topicId": "masked-language-modeling-bert-style",
+  "row": {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/delivery.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-05T21:07:34Z",
+      "manuscript": "src/learn/data/topics/masked-language-modeling.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/MaskedLanguageFlow.jsx",
+      "files": {
+        "src/learn/data/topics/masked-language-modeling.jsx": "b7d2bce8d9536d1561d44aa5a4ee4d47cae4648caedc8e5d9b6326647cc81471",
+        "src/learn/components/lesson-labs/MaskedLanguageFlow.jsx": "26f460cf60729e31ca3680eea1ef97ecfd4a750b9f1e282320f684b396c0c1a7",
+        "src/learn/components/lesson-labs/masked-language-flow.css": "56b9bbdef4f55988bf4c02fd888558dbcb0ee8b4ab87cb7db23ea685b237914b",
+        "src/learn/data/masked-language-models.js": "9f4721b0d2cb55f3a7931d7828f9a44734488ccbe66a6b6494feb49d407d5a5a",
+        "public/learn-code/masked-language-modeling/corruption_loss.py": "1a0be4c9beff85e6a8b48a580de7decc2a3712e930987ee2a37439eaedcd483f",
+        "public/learn-code/masked-language-modeling/tiny_mlm.py": "712e716dc6fe7281b9a09b4dfb3ce8567c7e79b40bd813cb373c82155ca3a9dd",
+        "public/learn-code/masked-language-modeling/library_mlm.py": "7442c39ec10a4d3a67643c622559dbae0f8e6ac7c315d59f6a23807bfde1b86e",
+        "public/learn-code/masked-language-modeling/alice_excerpt.txt": "d4d1e63f00060bfc541d917618dd62dbaa7b8cfda7cb8ebb4d6ca4d2eb48d42f",
+        "public/learn-code/masked-language-modeling/provenance.md": "8ed43eaf48065d8da156408cf6af6e419c6908fc08cb2b50f124ab5df0a08789",
+        "public/learn-code/masked-language-modeling/README.md": "940f5c693c85e20e4a25b54892ac41c3e3359e75611a124c66f3515b4b18dd25",
+        "public/learn-code/masked-language-modeling/scratch-training.json": "65a9d4d64eb0f61e36bb900d3ec8024c2e97d67cb4ee77b97df111b27ea7fd29"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-10-07T00:19:25.332Z",
+      "reviewedFiles": {
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/manuscript.jsx": "e32bcd033bce761abe0b78654cea90d61c3e882fb5edae74885af22890279b3a",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/design.md": "6cc541ae85f7a2c4b01661bade26b3b00c7b0e61d5f647fa9a7121fd9c124ae6",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/author-review.md": "566ca035d26241a05b210751a1c248d7007942d1eb5998753c77adb9af3f8d7c",
+        "public/learn-code/masked-language-modeling/corruption_loss.py": "1a0be4c9beff85e6a8b48a580de7decc2a3712e930987ee2a37439eaedcd483f",
+        "public/learn-code/masked-language-modeling/tiny_mlm.py": "712e716dc6fe7281b9a09b4dfb3ce8567c7e79b40bd813cb373c82155ca3a9dd",
+        "public/learn-code/masked-language-modeling/library_mlm.py": "7442c39ec10a4d3a67643c622559dbae0f8e6ac7c315d59f6a23807bfde1b86e",
+        "public/learn-code/masked-language-modeling/alice_excerpt.txt": "d4d1e63f00060bfc541d917618dd62dbaa7b8cfda7cb8ebb4d6ca4d2eb48d42f",
+        "public/learn-code/masked-language-modeling/provenance.md": "d3fbeba71c4070c051d6b5c49ad9209f6492a2b85d531e73537a43017f8796f1",
+        "public/learn-code/masked-language-modeling/README.md": "bef3622e6260147bad9f6d36bfefd64882ba47b03a92155f3cd1dcf351173657",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/scratch-training.json": "65a9d4d64eb0f61e36bb900d3ec8024c2e97d67cb4ee77b97df111b27ea7fd29",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/library-training.json": "e492360e8d0d2ab29162503445b9fbcc1a23fe3adf0f4053827ae0c284e3f54d",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/native-verification.json": "d039181ee986f6a6bf2785208c8554d6f5d4f5534e22c65390a3ec6c1f87c43f",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/content-review.md": "13e14805480b1cfe99c2afb3e8b3f4dcca7b7ea9c45ed85901c2e859d86624ae",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/design-review.md": "62b5ae52e274389aef47fb182390253c865be440e22e4aa04bbcbd1b9bd736b1",
+        "src/learn/components/lesson-labs/MaskedLanguageFlow.jsx": "070757274cfdf97452fc0d64cf3f3cf60e85c860dc7a9896ac390fe1f3145ee3",
+        "src/learn/components/lesson-labs/masked-language-flow.css": "8088fb3e65f8da3fd5a6fb456f9f8e66ee9ca3e53abd238617a42d1ba1a9a705",
+        "src/learn/data/masked-language-models.js": "ed5f5befc9c343aa2b09db6fca3f714d8e35823914c665ec37b4141700f99e70",
+        "public/learn-code/masked-language-modeling/scratch-training.json": "65a9d4d64eb0f61e36bb900d3ec8024c2e97d67cb4ee77b97df111b27ea7fd29",
+        "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+        "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+        "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+        "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+        "src/learn/data/topics/masked-language-modeling.jsx": "e32bcd033bce761abe0b78654cea90d61c3e882fb5edae74885af22890279b3a",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/browser-evidence-final/report.json": "8e3cd306fe9da27a059f52f75182be4f71c460f915644e454d62365bb08b20d3",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/token-delta/report.json": "9f2030adb853cfeebcb2195edefa572fe9db317cc2fe11ec94a3d564613412ec",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/browser-model-verification.json": "8383a45f0d2933dcc3e81045b07e14cad8fde817fccaa718589b14b387c8810d",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/delivery.md": "8514a042c8479de32edf03496452d06283c58ddff27a6525567300d3d3b3aa5e",
+        "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/runtime-review.md": "1ae835a596448e9fa057a6f01ac4555f96b4a62fe24404102c929a000c756185",
+        "docs/teaching/llm-architecture-training/integration/production-assets.json": "784cbfea3e2768e0a3962c0ce77e77bb9d700feb723c7dc507c56a480beeed64",
+        "docs/teaching/llm-architecture-training/integration/production-browser/report.json": "0f91e45917a5b24f1c172f155ce776c16339237f00eec4f2fc89f767b53ee917",
+        "docs/teaching/llm-architecture-training/integration/site-build.json": "a9ec61faa15c9cfbf4c03bd8cb9d1ab2df089c4324cd5ff2ad73f6b74c37620b",
+        "docs/teaching/llm-architecture-training/integration/load-boundaries.json": "020618331f41443cb4ef5e8a118a9a49f3f3cba6f06a6683eeb21754379f2765",
+        "docs/teaching/llm-architecture-training/integration/lesson-links-review.json": "c424651733114ca8b3b568df5dda29e15343bf5587e7201d0eb4ef30f2afbbd9"
+      },
+      "review": "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/runtime-review.md",
+      "integration": "docs/teaching/llm-architecture-training/integration/production-assets.json",
+      "presentationReviews": [
+        {
+          "date": "2026-10-22",
+          "record": "docs/teaching/reader-text-size/presentation-review.json",
+          "review": "docs/teaching/reader-text-size/README.md",
+          "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+        }
+      ]
+    },
+    "nextAction": "Closure review of the skill-conformance fixes (docs/teaching/skill-conformance-review/masked-language-modeling-bert-style/review.md, Corrections).",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "record": "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/delivery.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-10-06T22:44:10.889235+00:00",
+          "manuscript": "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/manuscript.jsx",
+          "visualSpecifications": "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/design.md",
+          "files": {
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/manuscript.jsx": "e32bcd033bce761abe0b78654cea90d61c3e882fb5edae74885af22890279b3a",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/design.md": "6cc541ae85f7a2c4b01661bade26b3b00c7b0e61d5f647fa9a7121fd9c124ae6",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/author-review.md": "566ca035d26241a05b210751a1c248d7007942d1eb5998753c77adb9af3f8d7c",
+            "public/learn-code/masked-language-modeling/corruption_loss.py": "1a0be4c9beff85e6a8b48a580de7decc2a3712e930987ee2a37439eaedcd483f",
+            "public/learn-code/masked-language-modeling/tiny_mlm.py": "712e716dc6fe7281b9a09b4dfb3ce8567c7e79b40bd813cb373c82155ca3a9dd",
+            "public/learn-code/masked-language-modeling/library_mlm.py": "7442c39ec10a4d3a67643c622559dbae0f8e6ac7c315d59f6a23807bfde1b86e",
+            "public/learn-code/masked-language-modeling/alice_excerpt.txt": "d4d1e63f00060bfc541d917618dd62dbaa7b8cfda7cb8ebb4d6ca4d2eb48d42f",
+            "public/learn-code/masked-language-modeling/provenance.md": "d3fbeba71c4070c051d6b5c49ad9209f6492a2b85d531e73537a43017f8796f1",
+            "public/learn-code/masked-language-modeling/README.md": "bef3622e6260147bad9f6d36bfefd64882ba47b03a92155f3cd1dcf351173657",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/scratch-training.json": "65a9d4d64eb0f61e36bb900d3ec8024c2e97d67cb4ee77b97df111b27ea7fd29",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/library-training.json": "e492360e8d0d2ab29162503445b9fbcc1a23fe3adf0f4053827ae0c284e3f54d",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/native-verification.json": "d039181ee986f6a6bf2785208c8554d6f5d4f5534e22c65390a3ec6c1f87c43f",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/content-review.md": "13e14805480b1cfe99c2afb3e8b3f4dcca7b7ea9c45ed85901c2e859d86624ae",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/design-review.md": "62b5ae52e274389aef47fb182390253c865be440e22e4aa04bbcbd1b9bd736b1"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-10-07T00:19:25.332Z",
+          "reviewedFiles": {
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/manuscript.jsx": "e32bcd033bce761abe0b78654cea90d61c3e882fb5edae74885af22890279b3a",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/design.md": "6cc541ae85f7a2c4b01661bade26b3b00c7b0e61d5f647fa9a7121fd9c124ae6",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/author-review.md": "566ca035d26241a05b210751a1c248d7007942d1eb5998753c77adb9af3f8d7c",
+            "public/learn-code/masked-language-modeling/corruption_loss.py": "1a0be4c9beff85e6a8b48a580de7decc2a3712e930987ee2a37439eaedcd483f",
+            "public/learn-code/masked-language-modeling/tiny_mlm.py": "712e716dc6fe7281b9a09b4dfb3ce8567c7e79b40bd813cb373c82155ca3a9dd",
+            "public/learn-code/masked-language-modeling/library_mlm.py": "7442c39ec10a4d3a67643c622559dbae0f8e6ac7c315d59f6a23807bfde1b86e",
+            "public/learn-code/masked-language-modeling/alice_excerpt.txt": "d4d1e63f00060bfc541d917618dd62dbaa7b8cfda7cb8ebb4d6ca4d2eb48d42f",
+            "public/learn-code/masked-language-modeling/provenance.md": "d3fbeba71c4070c051d6b5c49ad9209f6492a2b85d531e73537a43017f8796f1",
+            "public/learn-code/masked-language-modeling/README.md": "bef3622e6260147bad9f6d36bfefd64882ba47b03a92155f3cd1dcf351173657",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/scratch-training.json": "65a9d4d64eb0f61e36bb900d3ec8024c2e97d67cb4ee77b97df111b27ea7fd29",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/library-training.json": "e492360e8d0d2ab29162503445b9fbcc1a23fe3adf0f4053827ae0c284e3f54d",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/native-verification.json": "d039181ee986f6a6bf2785208c8554d6f5d4f5534e22c65390a3ec6c1f87c43f",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/content-review.md": "13e14805480b1cfe99c2afb3e8b3f4dcca7b7ea9c45ed85901c2e859d86624ae",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/design-review.md": "62b5ae52e274389aef47fb182390253c865be440e22e4aa04bbcbd1b9bd736b1",
+            "src/learn/components/lesson-labs/MaskedLanguageFlow.jsx": "070757274cfdf97452fc0d64cf3f3cf60e85c860dc7a9896ac390fe1f3145ee3",
+            "src/learn/components/lesson-labs/masked-language-flow.css": "8088fb3e65f8da3fd5a6fb456f9f8e66ee9ca3e53abd238617a42d1ba1a9a705",
+            "src/learn/data/masked-language-models.js": "ed5f5befc9c343aa2b09db6fca3f714d8e35823914c665ec37b4141700f99e70",
+            "public/learn-code/masked-language-modeling/scratch-training.json": "65a9d4d64eb0f61e36bb900d3ec8024c2e97d67cb4ee77b97df111b27ea7fd29",
+            "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+            "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+            "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+            "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+            "src/learn/data/topics/masked-language-modeling.jsx": "e32bcd033bce761abe0b78654cea90d61c3e882fb5edae74885af22890279b3a",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/browser-evidence-final/report.json": "8e3cd306fe9da27a059f52f75182be4f71c460f915644e454d62365bb08b20d3",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/token-delta/report.json": "9f2030adb853cfeebcb2195edefa572fe9db317cc2fe11ec94a3d564613412ec",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/browser-model-verification.json": "8383a45f0d2933dcc3e81045b07e14cad8fde817fccaa718589b14b387c8810d",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/delivery.md": "8514a042c8479de32edf03496452d06283c58ddff27a6525567300d3d3b3aa5e",
+            "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/runtime-review.md": "1ae835a596448e9fa057a6f01ac4555f96b4a62fe24404102c929a000c756185",
+            "docs/teaching/llm-architecture-training/integration/production-assets.json": "784cbfea3e2768e0a3962c0ce77e77bb9d700feb723c7dc507c56a480beeed64",
+            "docs/teaching/llm-architecture-training/integration/production-browser/report.json": "0f91e45917a5b24f1c172f155ce776c16339237f00eec4f2fc89f767b53ee917",
+            "docs/teaching/llm-architecture-training/integration/site-build.json": "a9ec61faa15c9cfbf4c03bd8cb9d1ab2df089c4324cd5ff2ad73f6b74c37620b",
+            "docs/teaching/llm-architecture-training/integration/load-boundaries.json": "020618331f41443cb4ef5e8a118a9a49f3f3cba6f06a6683eeb21754379f2765",
+            "docs/teaching/llm-architecture-training/integration/lesson-links-review.json": "c424651733114ca8b3b568df5dda29e15343bf5587e7201d0eb4ef30f2afbbd9"
+          },
+          "review": "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/runtime-review.md",
+          "integration": "docs/teaching/llm-architecture-training/integration/production-assets.json",
+          "presentationReviews": [
+            {
+              "date": "2026-10-22",
+              "record": "docs/teaching/reader-text-size/presentation-review.json",
+              "review": "docs/teaching/reader-text-size/README.md",
+              "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+            }
+          ]
+        },
+        "nextAction": "Both phases are complete for this source-bound revision. Await user reading feedback; no further topic rollout is authorized by this completion."
+      }
+    ]
+  }
+}

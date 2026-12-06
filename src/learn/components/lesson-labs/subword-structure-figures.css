@@ -37,7 +37,7 @@
 .subword-wordpiece-success { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5em; }
 .subword-credit-calculation { display: flex; flex-direction: column; gap: .7em; font: .875rem/1.8 var(--font-mono, monospace); }
 .subword-credit-calculation strong { color: #d5c3ee; }
-.subword-probability-update { display: flex; flex-wrap: wrap; gap: .9em; margin: 1em 0; color: #d5c3ee; font-family: var(--font-mono, monospace); }
+.subword-probability-update { display: flex; flex-wrap: wrap; gap: .9em; margin: 1em 0; color: #d5c3ee; font-family: var(--font-mono, monospace); font-size: 1rem; }
 .subword-row-lookup { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .7em; margin: .7em 0; color: #d5c3ee; }
 .subword-matrix { border-collapse: collapse; font: .875rem/1.7 var(--font-mono, monospace); color: #eac27e; }
 .subword-matrix caption { font: .875rem/1.6 var(--font-body, sans-serif); color: #c4c4c4; margin-bottom: .5em; }

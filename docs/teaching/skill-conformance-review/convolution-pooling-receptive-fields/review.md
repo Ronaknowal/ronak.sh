@@ -353,3 +353,54 @@ Build checked: `dist-review107` on http://localhost:4797. The build started at 2
   - `readouts.cjs` read 447 lab states: every button, and every slider step from the default state. It found no number running into another number and no letter–digit run-on.
   - Every practice and solution was opened and read.
 - **Ledger.** Revision 7 lists 19 files, and all 19 raw-byte SHA-256 hashes match the current files.
+
+## Corrections (closure round 3)
+
+Fixer pass, 2026-12-04. The far-edge control rule used in the round-2 recheck was withdrawn, so most labs are as they were in round 2. Evidence is in `scratchpad/fix-dl09/out/`: `all3.out`, `last3.out`, `last4.out` and `gap2.txt`.
+
+1. **Labs that changed.**
+   - **Anatomy of one convolution output:** input, kernel and output sit in one row when they fit. In a narrow column, kernel and output go side by side under the input.
+   - **Two kernels on a real 7:** the digit and its map sit side by side when they fit.
+   - **Padding and stride:** input and output sit side by side when they fit. In a narrow column the two switches sit between the input and the output.
+   - **One output channel reads every input channel:** the choice label is "Output" instead of "Output channel", so A and B share a row at 390, and the kernel labels wrap less.
+   - Cell sizes have a pixel minimum, so the first three also read well at the normal 16 px font.
+   - Every other lab keeps its round-2 drawing, controls and readout.
+2. **Code tokens at 390 px — fixed where the topic controls them.**
+   - Spaces were added in `nn.Conv2d(1, 8, 3, padding=1)`, `pool(first, 2)` and `row : row + stride*OH : stride`.
+   - `<wbr>` break points were added in `nn.Conv2d(in_channels=2, …`, `conv2d_from_scratch.py`, the Windows interpreter path, `torch.nn.functional.adaptive_avg_pool1d`, and the topic's own `convolution_pullbacks.py` link, command and download link.
+   - "d-th" stays together.
+   - Six breaks remain at 390, all in shared parts: the page title, and the file names and download link of the shared code block.
+3. **Checks.** On the final build with a 32 px default font at 390, 768 and 1280:
+   - All 146 controls pass the gap rule. The largest gap is 815 px of 844 at 390, and 735 px at 768 and 1280.
+   - Page overflow is 0, no text is clipped, and no token breaks mid-word at 768 or 1280.
+   - The practice-leak check finds no leaks.
+
+   The longer sweeps ran on the builds just before it, which differ only in the channel lab's spacing and its "Output" label:
+   - label, font-size, arrowhead, axis and 882-state pooling sweeps: 0 issues;
+   - box-edge and stroke-through-text checks: 0 issues. The word-break check finds only the hyphen break in "max-pool";
+   - rendered-text scan: 0 revision words and 0 run-ons.
+
+## Closure recheck (round 3)
+
+2026-12-04, independent closure reviewer. Build `dist-review113` (port 4797, started 12:56:24; the newest topic source is 12:44:36). Edge with a real 32 px default font at 390, 768 and 1280.
+
+**Verdict: ACCEPT.** No blocking defects.
+
+- **Withdrawn item:** the round-2 far-edge defect no longer applies.
+- **Code wrapping:** closed. The page has 6 mid-token breaks at 390, all in the page title, code-block file names and download links, and none at 768 or 1280. A word diff against the round-2 topic shows only spaces, `<wbr>` and the "d-th" wrapper changed.
+- **Changed labs** (anatomy, edge maps, padding and stride, channel lab): screenshots at all three widths are coherent and legible. The removed panel notes were moved into the legends, and no control or drawing was lost.
+- **Regressions:** direct-load page overflow is 0 and there are no console errors. Label checks at the default state find nothing. `find-jsx-comma-text.mjs` is clean.
+- **Practice leaks:** `practice-leakcheck.mjs` and the rendered-text search for all nine practices find none.
+- **Ledger:** 19 of 19 hashes match.
+
+### Minor
+
+- **Saved-maps lab, control distance.** The Digit buttons are more than a screen from the "Predicted digit …" readout they change: up to 1,520 px of 844 at 390, and 906 px of 900 at 1280 (768 passes). The lab is unchanged in this round. The fixer's 146-control sweep and the round-2 sweep did not include it, because it had not loaded. So "all 146 controls pass" does not cover it. Fix: move the first readout sentence directly above or below the controls.
+
+Evidence: `scratchpad/closure/r113/conv/` (`gap-*`, `page-*`, `sheet-*.png`).
+
+## Coordinator follow-up (2026-12-04)
+
+The round-3 recheck's minor is fixed in the saved-maps lab (`ConvolutionLabs.jsx`): the predicted digit is stated directly under the controls, the fixed explanation is a note at the end, and the gradient drawing comes before the kernel. Checked on dist-review117 with a 32 px default font: the Digit buttons are at most 748 px from anything they change at 390 (limit 844), 476 px at 768 and 1280; no overflow or errors. The 1,245 px figure printed for the fourth grid is the kernel, which the Digit buttons do not change.
+
+`scripts/verify-convolution-models.mjs` (environment note) and `scripts/verify-convolution-beginner.mjs` (two reworded text anchors) were updated; both pass.

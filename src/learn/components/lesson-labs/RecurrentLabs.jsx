@@ -2,7 +2,7 @@ import { CodeBlock } from '../content/Code.jsx';
 import useLessonViewport from './useLessonViewport.js';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { formatNeural as fmt } from './NeuralLessonElements.jsx';
-import { pointStatistics } from '../../data/recurrent-models.js';
+import { pointStatistics, traceArrow } from '../../data/recurrent-models.js';
 import './recurrent-labs.css';
 import { FlowLab, FlowReadout } from './LessonFlow.jsx';
 
@@ -109,23 +109,9 @@ export function PointPath({ points, selected, onSelect, onMove, title = 'Numbere
   return <figure className="recurrent-path"><figcaption>{title}</figcaption><svg ref={svg} viewBox="0 0 330 318" role="img" aria-label={`${title}. Point numbers show order, not elapsed time. Exact coordinates follow.`} onPointerMove={move} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
     <defs><marker id={arrow} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#939393" /></marker></defs>
     <path d="M30 20 V292 H290" fill="none" stroke="#666" />
-    {points.slice(1).map((point, i) => {
-      const [ax, ay] = xy(points[i]), [bx, by] = xy(point), length = Math.hypot(bx - ax, by - ay);
-      if (length < 30) return null;
-      const ux = (bx - ax) / length, uy = (by - ay) / length, gap = 15;
-      // A segment that would run under another numbered point bows sideways around it.
-      const blocked = points.map((other, j) => {
-        if (j === i || j === i + 1) return null;
-        const [px, py] = xy(other), t = ((px - ax) * ux + (py - ay) * uy), d = (px - ax) * uy - (py - ay) * ux;
-        return t > 0 && t < length && Math.abs(d) < 20 ? d : null;
-      }).find(d => d !== null);
-      if (blocked !== undefined) {
-        const side = blocked > 0 ? -1 : 1, cx = (ax + bx) / 2 + uy * 64 * side, cy = (ay + by) / 2 - ux * 64 * side;
-        const start = Math.hypot(cx - ax, cy - ay), end = Math.hypot(bx - cx, by - cy);
-        const sx = ax + (cx - ax) / start * gap, sy = ay + (cy - ay) / start * gap, ex = bx - (bx - cx) / end * gap, ey = by - (by - cy) / end * gap;
-        return <path key={i} d={`M${sx} ${sy} Q${cx} ${cy} ${ex} ${ey}`} fill="none" stroke="#939393" strokeWidth="2" markerEnd={`url(#${arrow})`} />;
-      }
-      return <line key={i} x1={ax + ux * gap} y1={ay + uy * gap} x2={bx - ux * gap} y2={by - uy * gap} stroke="#939393" strokeWidth="2" markerEnd={`url(#${arrow})`} />;
+    {points.slice(1).map((_, i) => {
+      const line = traceArrow(points.map(xy), i);
+      return line && <path key={i} d={line.d} fill="none" stroke="#939393" strokeWidth="2" markerEnd={`url(#${arrow})`} />;
     })}
     {points.map((point, i) => <g key={i}><circle cx={xy(point)[0]} cy={xy(point)[1]} r={i === selected ? 12 : 10} fill="#102329" stroke={i === selected ? '#eee' : '#89bfd0'} role={onSelect ? 'button' : undefined} tabIndex={onSelect ? 0 : undefined} aria-label={onSelect ? `Select point ${i + 1}` : undefined} onKeyDown={event => { if (onSelect && ['Enter', ' '].includes(event.key)) { event.preventDefault(); onSelect(i); } }} onPointerDown={event => {
       if (!onMove) return;

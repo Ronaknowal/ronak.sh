@@ -1,0 +1,21 @@
+A alpha 1 {'news': 0.8067, 'forum': 0.1667, 'legal': 0.0267} {'news': 16, 'forum': 3, 'legal': 1}
+A alpha 0.5 {'news': 0.6111, 'forum': 0.2778, 'legal': 0.1111} {'news': 12, 'forum': 6, 'legal': 2}
+A alpha 0 {'news': 0.3333, 'forum': 0.3333, 'legal': 0.3333} {'news': 6, 'forum': 7, 'legal': 7}
+A legal=0 alpha 1 {'news': 17, 'forum': 3}
+A legal=0 alpha 0.5 {'news': 14, 'forum': 6}
+A legal=0 alpha 0 {'news': 10, 'forum': 10}
+A mass-lab triples reproducing a practice share triple: []
+C params 80411200 MiB 153.3721923828125 untied 306.744384765625
+C head 1.625 pair 0.66015625
+  lab V 50000 T 975 -> head 1.5234 pairs 0.9506
+  lab V 50000 T 1200 -> head 1.875 pairs 1.44
+  lab V 51000 T 975 -> head 1.5539 pairs 0.9506
+  lab V 51000 T 1200 -> head 1.9125 pairs 1.44
+  lab V 100000 T 975 -> head 3.0469 pairs 0.9506
+  lab V 100000 T 1200 -> head 3.75 pairs 1.44
+  lab V 101000 T 975 -> head 3.0773 pairs 0.9506
+  lab V 101000 T 1200 -> head 3.7875 pairs 1.44
+C own-number lab states printing the head or pair answer: []
+C lab states at the practice's T values printing 1.625: []
+C work-lab baseline T is fixed at 1,000, so the practice baseline 1,200 cannot be set
+all checks passed

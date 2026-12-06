@@ -1,3 +1,4 @@
+import { FileName } from './FileName.jsx';
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { codeFilename, downloadText, localCodeAsset } from './code-downloads.js';
 
@@ -61,7 +62,7 @@ export function LessonCodeDownloads({ articleRef, content }) {
   }, [assets, entries]);
   if (!files.length) return null;
   const renderFiles = items => <ul>{items.map(entry => <li key={entry.downloadUrl || entry.id}>
-    <div><span className="lesson-code-downloads__filename">{entry.filename}</span>
+    <div><span className="lesson-code-downloads__filename"><FileName name={entry.filename} /></span>
       <span className="lesson-code-downloads__description">{entry.title && entry.title !== entry.filename ? entry.title : entry.downloadUrl ? 'Lesson file' : `${entry.language || 'Text'} example`}</span></div>
     {entry.downloadUrl ? <a href={entry.downloadUrl} download={entry.filename} aria-label={`Download ${entry.filename}`}>Download</a>
       : <button type="button" onClick={() => downloadText(entry.getText(), entry.filename)} aria-label={`Download ${entry.filename}`}>Download</button>}

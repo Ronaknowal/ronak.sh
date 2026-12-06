@@ -1,4 +1,4 @@
-"""Pair energy, analytic force, central difference and differentiable force loss."""
+"""Energy of springs between points, and three ways to get the force."""
 import torch
 
 
@@ -33,15 +33,15 @@ def main():
     torch.testing.assert_close(force,expected,atol=1e-12,rtol=1e-12)
     difference=central_force(positions.detach(),spring.detach(),1e-5)
     torch.testing.assert_close(force,difference,atol=1e-8,rtol=1e-8)
-    # create_graph keeps the force operation differentiable for a force target.
+    # create_graph=True lets us train on forces: it keeps their own gradient.
     force_loss=.5*force.square().sum()
     spring_gradient=torch.autograd.grad(force_loss,spring)[0]
     print('energy:',float(total.detach()))
     print('force:',force.detach().tolist())
     print('net force:',force.sum(0).detach().tolist())
-    print('central difference maximum error:',float((force-difference).abs().max().detach()))
+    print('central difference agrees to 1e-8:',bool((force-difference).abs().max()<1e-8))
     print('force loss and spring gradient:',float(force_loss.detach()),float(spring_gradient))
-    print('changed spring .4 force:',analytic_force(positions.detach(),.4).tolist())
+    print('force with spring strength 0.4:',analytic_force(positions.detach(),.4).tolist())
 
 
 if __name__=='__main__':

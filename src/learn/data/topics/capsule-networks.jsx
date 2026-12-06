@@ -1,7 +1,7 @@
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock } from '../../components/content/Math.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
-import { CapsuleGrouping, CapsuleInitialSum, CapsuleVoteLab, CapsuleSquashLab, CapsuleEvidenceLab, CapsuleFrozenInvestigation, CapsuleGeometryFigure, CapsuleEMLab, CapsuleMarginLab, CapsuleSensitivityLab, CapsuleTemperatureLab } from '../../components/lesson-labs/CapsuleFlowLabs.jsx';
+import { CapsuleGrouping, CapsuleInitialSum, CapsuleVoteLab, CapsuleRoutingLab, CapsuleSquashLab, CapsuleEvidenceLab, CapsuleFrozenInvestigation, CapsuleGeometryFigure, CapsuleEMLab, CapsuleMarginLab, CapsuleSensitivityLab, CapsuleTemperatureLab } from '../../components/lesson-labs/CapsuleFlowLabs.jsx';
 import { CapsuleTable, CapsuleAnatomy, CapsuleLifetimeDrawing, CapsulePartWholeDrawing, CapsuleVoteDrawing, CapsuleClassifierDrawing, CapsuleDecoderDrawing, CapsuleObjectiveDrawing, CapsuleGradientDrawing, CapsuleFrameDrawing, CapsuleEMProcessDrawing, CapsulePriorDrawing, CapsuleGateDrawing, CapsuleMarginDrawing, CapsuleCoordinateAdditionDrawing, CapsuleDensityDrawing } from '../../components/lesson-labs/CapsuleDrawings.jsx';
 import { CapsuleProgram, capsuleAsset } from '../../components/lesson-labs/CapsuleLabs.jsx';
 export default {
@@ -63,14 +63,16 @@ export default {
 <Prose>Our first outputs used equal fractions. Now the question is: which parts support which parent more strongly? <strong>Routing by agreement</strong> uses the current parent descriptions to revise each child's fractions during one forward pass.</Prose>
 <Prose>A dot product measures the agreement of a vote with its current parent vector: multiply matching coordinates and add. For child 2 and A this is <InlineMath>{"(2,0)\\cdot(0.78535,0.19634)\\approx1.5707"}</InlineMath>. For child 2 and B it is <InlineMath>{"(0,-1)\\cdot(0,0.5)=-0.5"}</InlineMath>. The child's A vote reinforces its parent; its B vote points against B.</Prose>
 <Prose>Keep one running score, called a <strong>logit</strong>, for each child–parent pair. All start at zero. A parent-axis <strong>softmax</strong> turns each child's logits into positive fractions that add to one: the larger relative logit receives the larger share. Read one routing step downward, then use its dot agreements to form the next step's logits.</Prose>
-<CapsuleVoteLab />
-<Prose>The two planes show the current step's contributions head-to-tail, and the sliders directly under them edit child 2's vote for A. Below them, the three numbered circles are the children, each with two outgoing shares. Follow the shares into each parent's sum and squash. Then compare each child's vote with its parent's output and add the dot product to that pair's logit. The step slider under that drawing inspects a computed state; the table gives the current step's input logits, not future ones. Editing child 2's vote reruns every step from zero logits.</Prose>
+<CapsuleRoutingLab />
+<Prose>The three numbered circles are the children, each with two outgoing shares. Follow the shares into each parent's sum and squash. Then compare each child's vote with its parent's output and add the dot product to that pair's logit. The step slider inspects a computed state; the table gives the current step's input logits, not future ones.</Prose>
 <div className="neural-equation"><MathBlock>{"b_{ij}=0\\text{ initially},\\qquad\nc_{ij}=\\frac{\\exp(b_{ij})}{\\sum_k\\exp(b_{ik})},\\quad\ns_j=\\sum_i c_{ij}\\widehat u_{j|i},\\quad v_j=\\operatorname{squash}(s_j),\\quad\nb_{ij}\\leftarrow b_{ij}+\\widehat u_{j|i}^{\\mathsf T}v_j\\quad\\text{if another step remains}."}</MathBlock></div>
 <Prose>Subtract each row's largest logit before exponentiating to obtain the same fractions with better numerical stability. The dot product depends on magnitude as well as direction; normalizing both vectors into a cosine similarity would define a different rule.</Prose>
 <Prose>In step 1, children 1, 2 and 3 have A agreements 1.5707, 1.5707 and 0.1963, and B agreements 0.5, −0.5 and 1.0. Adding them to zero logits makes child 2's next A share <InlineMath>{"\\exp(1.5707)/(\\exp(1.5707)+\\exp(-0.5))\\approx0.8880"}</InlineMath>. The other rows change by their own relative agreements.</Prose>
 <CapsuleTable caption="The first three routing states of the running example" headers={['Step','Child 1 → A','Child 2 → A','Child 3 → A','A length','B length']} rows={[[1,'.5000','.5000','.5000','.8095','.5000'],[2,'.7447','.8880','.3092','.9150','.6993'],[3,'.8996','.9900','.1076','.9346','.7786']]} />
 <Prose>Each B share is one minus its A share. Both parents can have substantial lengths because different children support them. The fractions describe assignments, not class probabilities.</Prose>
 <H3>{"What changes when one part disagrees?"}</H3>
+<Prose>The two planes below show the current step's contributions head-to-tail. The sliders edit child 2's vote for A, and every edit reruns routing from zero logits.</Prose>
+<CapsuleVoteLab />
 <Prose>Set child 2's A vote to (−2,0), keeping its B vote unchanged. At the first step A's horizontal contributions cancel, leaving (0,0.5); B still sums to (0,1). Subsequent agreement moves more of child 3's support toward B. At step 3 the exact rerun gives A length 0.6491 and B length 0.8585. Moving only a part's vote can change both parents through the child's normalized fractions.</Prose>
 <Prose>If every vote is zero, all sums and outputs stay zero, all dot agreements are zero, and fractions stay uniform. If each child sends identical votes to A and B, the parent calculations remain symmetric: no agreement difference can break that symmetry. Two children each voting (1,0) to both parents give each sum (1,0), output length 0.5; four such children give sum (2,0), length 0.8. Those changed counts confirm the incoming operation is a sum.</Prose>
 <Prose>Repeated agreement can concentrate assignments without improving classification or finding the correct grouping. The iteration count is a model setting, not a “run until certain” rule.</Prose>
@@ -188,7 +190,7 @@ export default {
 <Prose>{"Does the fixed model's answer survive a shift of one or two pixels? Shift the image right or down, filling the exposed boundary with zero and discarding pixels that leave the frame. Evaluate with the routing count used for training."}</Prose>
 
 <CapsuleFrozenInvestigation kind="shift" />
-<Prose>The two image grids show the fixed model's input and the shifted input, with the shift sliders directly under them. A shift always starts from the unshifted image, so returning both sliders to zero is an exact null. The score bars compare current lengths with ticks at the unshifted lengths; their winner can change. The all-development comparison below applies the same one-pixel operation to every image, rather than inferring robustness from one example.</Prose>
+<Prose>The two image grids show the fixed model's input and the shifted input, with the shift sliders under them. A shift always starts from the unshifted image, so returning both sliders to zero is an exact null. The score bars compare current lengths with ticks at the unshifted lengths; their winner can change. The all-development comparison below applies the same one-pixel operation to every image, rather than inferring robustness from one example.</Prose>
 <CapsuleTable caption={"Measured one-pixel shifts, all six fixed models; correct of 120"} headers={['Seed', 'Trained steps', 'No shift', 'One pixel right', 'One pixel down']} rows={[[<>{"1"}</>,<>{"1"}</>,<>{"117"}</>,<>{"69"}</>,<>{"75"}</>],[<>{"1"}</>,<>{"3"}</>,<>{"117"}</>,<>{"61"}</>,<>{"72"}</>],[<>{"2"}</>,<>{"1"}</>,<>{"117"}</>,<>{"66"}</>,<>{"72"}</>],[<>{"2"}</>,<>{"3"}</>,<>{"116"}</>,<>{"60"}</>,<>{"77"}</>],[<>{"3"}</>,<>{"1"}</>,<>{"117"}</>,<>{"72"}</>,<>{"76"}</>],[<>{"3"}</>,<>{"3"}</>,<>{"118"}</>,<>{"65"}</>,<>{"78"}</>]]} />
 
 <Prose>{"The model is highly sensitive to these shifts. The experiment uses small images, stride 2, location-specific vote matrices and no shift augmentation. Cropping can also remove meaningful strokes; inspect individual transformed inputs rather than assuming every transformation perfectly preserves the label. Zero shift reproduces the unchanged predictions."}</Prose>
@@ -205,7 +207,9 @@ export default {
 <Prose>{"Choose one class vector, keep the decoder and mask fixed, and change one coordinate by "}<InlineMath>{"-.1"}</InlineMath>{", 0 or "}<InlineMath>{"+.1"}</InlineMath>{". Compare the unedited reconstruction with the edited one at the same intensity scale; the parallel masked-out edit tests what must remain unchanged. This probes how the "}<strong>{"learned decoder"}</strong>{" responds to that coordinate near that specimen."}</Prose>
 
 <CapsuleFrozenInvestigation kind="latent" />
-<Prose>The fixed mask is the predicted class. The bars show that class vector's eight coordinates, and the amber arrow is the edit; the controls under them choose the source image, the coordinate and the change. The selected-class edit changes only the chosen coordinate before decoding; the parallel masked-out edit applies the same change to the next class but keeps the mask. Those altered coordinates are zeroed, so that comparison stays exactly zero. No encoder score is recomputed from an edited decoder vector.</Prose>
+<Prose>The fixed mask is the predicted class. The bars show that class vector's eight coordinates, and the amber arrow is the edit. The controls choose the source image, the coordinate and the change. The selected-class edit changes only the chosen coordinate before decoding; the parallel masked-out edit applies the same change to the next class but keeps the mask. Those altered coordinates are zeroed, so that comparison stays exactly zero. No encoder score is recomputed from an edited decoder vector.</Prose>
+<Prose>The same experiment can be read as numbers. Choose an edit below and compare the decoded intensity of each pixel before and after it.</Prose>
+<CapsuleFrozenInvestigation kind="latent-values" />
 <Prose>{"It may alter several image properties at once. Even if a change resembles thickness in one image, call it a local observed effect until it recurs under broader controlled tests. A coordinate edit is not guaranteed to lie on the distribution of vectors the encoder actually produces."}</Prose>
 
 <Prose>{"There is also a precise null case: if the decoder mask selects class 4, changing only class 5's vector cannot affect the masked decoder input. Changing a caption's label without changing the actual mask cannot affect any arithmetic."}</Prose>
@@ -323,7 +327,7 @@ export default {
 
 <CapsuleProgram file="numpy-reconstruction-check.py" title="Read the separate NumPy encoder and saved-state comparison" />
 
-<Prose>{"Dynamic routing with B examples, I child capsules, J parents, vote width D and R rounds uses O(BIJD·R) routing arithmetic and O(BIJD) vote storage, apart from the learned vote transforms. Parent-batched contractions are appropriate for the small inspected classifier; manufacturing an extra all-pairs child tensor is not. Diagonal EM has a different Gaussian/statistical meaning and stays explicitly a small illustrative calculation, not an implementation claim for the complete Matrix Capsules paper or its convolutional pose system."}</Prose>
+<Prose>{"Dynamic routing with B examples, I child capsules, J parents, vote width D and R rounds uses O(BIJD·R) routing arithmetic and O(BIJD) vote storage, apart from the learned vote transforms. Parent-batched contractions are appropriate for this small classifier; manufacturing an extra all-pairs child tensor is not. Diagonal EM has a different Gaussian/statistical meaning and stays explicitly a small illustrative calculation, not an implementation claim for the complete Matrix Capsules paper or its convolutional pose system."}</Prose>
 
 <Prose>One controllable modification is a positive softmax temperature τ. Divide input logits by τ before parent softmax: a smaller τ makes relative differences sharper. Keep agreement updates unchanged so that you change one defined part of the algorithm.</Prose>
 <CapsuleTemperatureLab />
@@ -391,7 +395,7 @@ export default {
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Sums can cancel"}</H3>
 
-<Prose>{"Three children each send the same vote to every one of three parents: child 1 sends "}<InlineMath>{"(1,0)"}</InlineMath>{", child 2 sends "}<InlineMath>{"(2,0)"}</InlineMath>{" and child 3 sends "}<InlineMath>{"(0,2)"}</InlineMath>{". What is each parent's length after one step? A fourth child then joins and sends "}<InlineMath>{"(-3,-2)"}</InlineMath>{" to every parent. What are the lengths now, and does a second routing step change any child's shares?"}</Prose>
+<Prose>{"Three children each send the same vote to every one of three parents: child 1 sends "}<InlineMath>{"(1,0)"}</InlineMath>{", child 2 sends "}<InlineMath>{"(2,0)"}</InlineMath>{" and child 3 sends "}<InlineMath>{"(0,2)"}</InlineMath>{". What is each parent's length after one step? A fourth child then joins and sends "}<InlineMath>{"(-3,-2)"}</InlineMath>{" to every parent. What are the lengths now? A fifth child then sends "}<InlineMath>{"(a,0)"}</InlineMath>{" to every parent. Which positive "}<InlineMath>{"a"}</InlineMath>{" gives every parent length 0.5 after one step?"}</Prose>
 
 <details>
 
@@ -405,7 +409,7 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"Each parent receives "}<InlineMath>{"s=\\tfrac13\\big[(1,0)+(2,0)+(0,2)\\big]=(1,\\tfrac23)"}</InlineMath>{", so "}<InlineMath>{"r^2=\\tfrac{13}{9}"}</InlineMath>{" and the length is "}<InlineMath>{"r^2/(1+r^2)=\\tfrac{13}{22}\\approx.59091"}</InlineMath>{". With the fourth child every parent receives "}<InlineMath>{"\\tfrac13(0,0)=(0,0)"}</InlineMath>{", so every length is 0. Every agreement is then 0, each row keeps the shares "}<InlineMath>{"(\\tfrac13,\\tfrac13,\\tfrac13)"}</InlineMath>{" and the outputs stay zero. A further child adds a vector, not a positive count: opposing votes cancel in the sum."}</Prose>
+<Prose>{"Each parent receives "}<InlineMath>{"s=\\tfrac13\\big[(1,0)+(2,0)+(0,2)\\big]=(1,\\tfrac23)"}</InlineMath>{", so "}<InlineMath>{"r^2=\\tfrac{13}{9}"}</InlineMath>{" and the length is "}<InlineMath>{"r^2/(1+r^2)=\\tfrac{13}{22}\\approx.59091"}</InlineMath>{". With the fourth child every parent receives "}<InlineMath>{"\\tfrac13(0,0)=(0,0)"}</InlineMath>{", so every length is 0. The fifth child alone then sets the sum, "}<InlineMath>{"(a/3,0)"}</InlineMath>{". Length 0.5 needs a sum of radius 1, so "}<InlineMath>{"a=3"}</InlineMath>{". A further child adds a vector, not a positive count: opposing votes cancel in the sum."}</Prose>
 
 </details></div>
 
@@ -491,7 +495,7 @@ export default {
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. Disprove an equivariance claim"}</H3>
 
-<Prose>{"An engineer says any learned linear vote map preserves rotation because it is a matrix. Use "}<InlineMath>{"u=(1,0)"}</InlineMath>{", "}<InlineMath>{"W=\\operatorname{diag}(3,1)"}</InlineMath>{" and a "}<InlineMath>{"90^\\circ"}</InlineMath>{" rotation to test the claim. What must replace that assertion?"}</Prose>
+<Prose>{"An engineer says any learned linear vote map preserves rotation because it is a matrix. Use "}<InlineMath>{"u=(1,0)"}</InlineMath>{", "}<InlineMath>{"W=\\operatorname{diag}(3,1)"}</InlineMath>{" and a "}<InlineMath>{"90^\\circ"}</InlineMath>{" rotation to test the claim. Is there any nonzero "}<InlineMath>{"u"}</InlineMath>{" for which the two orders agree?"}</Prose>
 
 <details>
 
@@ -505,7 +509,7 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{""}<InlineMath>{"WRu=W(0,1)=(0,1)"}</InlineMath>{", while "}<InlineMath>{"RWu=R(3,0)=(0,3)"}</InlineMath>{". The diagram does not commute. Specify input and output group actions and constrain "}<InlineMath>{"W\\rho_{\\text{in}}=\\rho_{\\text{out}}W"}</InlineMath>{"; also verify that the encoder, nonlinearities, routing and readout keep the intended transformation contract."}</Prose>
+<Prose>{""}<InlineMath>{"WRu=W(0,1)=(0,1)"}</InlineMath>{", while "}<InlineMath>{"RWu=R(3,0)=(0,3)"}</InlineMath>{". The two orders differ. For a general "}<InlineMath>{"u=(x,y)"}</InlineMath>{" they give "}<InlineMath>{"(-3y,x)"}</InlineMath>{" and "}<InlineMath>{"(-y,3x)"}</InlineMath>{", which agree only when "}<InlineMath>{"x=y=0"}</InlineMath>{". So no nonzero vector passes. To claim equivariance, specify input and output group actions and constrain "}<InlineMath>{"W\\rho_{\\text{in}}=\\rho_{\\text{out}}W"}</InlineMath>{"; also verify that the encoder, nonlinearities, routing and readout keep the intended transformation contract."}</Prose>
 
 </details></div>
 
@@ -529,15 +533,15 @@ export default {
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Explain a reconstruction edit without inventing semantics"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Test whether decoder edits add up"}</H3>
 
-<Prose>{"Use source 251 and the fixed seed-1 three-step model. Edit two coordinates of the selected class vector at once: add .15 to coordinate 2 and subtract .15 from coordinate 5. Is the decoded change the sum of the two single-coordinate changes? Which quantities must not change, and what evidence would justify naming either coordinate “stroke thickness”?"}</Prose>
+<Prose>{"Use source 251 and the fixed seed-1 three-step model. Edit two coordinates of the selected class vector at once: add .15 to coordinate 2 and subtract .15 from coordinate 5. Is the decoded change the sum of the two single-coordinate changes? Does doubling both edits double it at every pixel? If someone recomputed class 4's score from the edited vector, what would it be, and would class 4 still have the longest vector?"}</Prose>
 
 <details>
 
 <summary>Hint</summary>
 
-<Prose>{"Decode three edits: each coordinate alone and both together. Compare the joint difference with the sum of the two single differences, and keep encoder scores, decoder inputs and the mask apart."}</Prose>
+<Prose>{"Decode three edits: each coordinate alone and both together. Compare the joint difference with the sum of the two single differences, then repeat with both edits doubled. A score is the length of a class vector."}</Prose>
 
 </details>
 
@@ -545,7 +549,7 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"With the frozen weights the largest pixel change is about .0776 for coordinate 2 alone, .0404 for coordinate 5 alone and .1155 for the joint edit. The joint difference departs from the sum of the two single differences by up to about .0082: the decoder's ReLU and sigmoid layers make the effects nearly, but not exactly, additive. The encoder scores and the mask (class 4) stay unchanged, and the same two-coordinate edit applied to a masked-out class changes no pixel. Naming a coordinate needs consistent, controlled changes across many images and checks for confounded properties, not one appealing morph."}</Prose>
+<Prose>{"With the frozen weights the largest pixel change is about .0776 for coordinate 2 alone, .0404 for coordinate 5 alone and .1155 for the joint edit. The joint difference departs from the sum of the two single differences by up to about .0082: the decoder's ReLU and sigmoid layers make the effects nearly, but not exactly, additive. Doubling both edits raises the largest pixel change from .1155 to about .2286, and some pixels depart from exactly twice their first change by up to about .0359. The edit moves both coordinates towards zero, so class 4's vector shortens from about .9109 to .8296. The next longest vector is about .1834, so class 4 would still win."}</Prose>
 
 </details>
 

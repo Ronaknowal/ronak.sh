@@ -1,4 +1,4 @@
-"""Declared real Iris study: learned depth is not botanical time."""
+"""Real Iris study: learned depth is not botanical time."""
 from copy import deepcopy
 from pathlib import Path
 import csv

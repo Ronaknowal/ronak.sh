@@ -1,38 +1,65 @@
-.hybrid-memory-flow .hybrid-flow-drawing svg { display: block; height: auto; max-width: none; margin-inline: auto; overflow: visible; }
-.hybrid-memory-flow .hybrid-flow-drawing svg text { font-family: var(--font-mono, monospace); font-size: 16px; }
-.hybrid-memory-flow .hybrid-flow-drawing svg :is(path,polyline,line) { vector-effect: non-scaling-stroke; }
-.hybrid-memory-flow :is(.hybrid-flow-scroll,.hybrid-flow-matrix-scroll) { overflow-x: auto; max-width: 100%; min-width: 0; }
-.hybrid-memory-flow :is(.hybrid-flow-scroll,.hybrid-flow-matrix-scroll):focus-visible { outline: 2px solid #e6bb60; outline-offset: 3px; }
-.hybrid-memory-flow .hybrid-flow-scroll-hint { color: #b9b9b9; font-size: .9rem; line-height: 1.7; margin-block: .6rem; }
+/* Hybrid-memory lesson: drawings, tables and labs in the reading flow.
+   Drawings are at most 440 units wide and scale down to the column; they never scroll. */
+
+.hybrid-memory-flow.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.hybrid-memory-flow .hybrid-flow-drawing { margin-block: 1.25rem; min-width: 0; }
+.hybrid-memory-flow .hybrid-flow-drawing svg { display: block; width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+.hybrid-memory-flow .hybrid-flow-drawing svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: 16px; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; }
+.hybrid-memory-flow .hybrid-flow-drawing svg :is(path, polyline, line, rect, circle, polygon) { vector-effect: non-scaling-stroke; }
+.hybrid-memory-flow .hybrid-flow-drawing figcaption,
+.hybrid-memory-flow [data-figure] > figcaption { margin-block: .7rem; color: #bbb; font-size: .95rem; line-height: 1.7; }
+
+/* Values as labelled circles in HTML. */
 .hybrid-memory-flow .hybrid-flow-array { display: flex; flex-wrap: wrap; gap: .75rem 1.1rem; margin-block: 1rem; }
-.hybrid-memory-flow .hybrid-flow-array-cell { display: grid; gap: .6rem; min-width: min(10rem,100%); max-width: 100%; font-variant-numeric: tabular-nums; }
-.hybrid-memory-flow .hybrid-flow-array-cell span { color: var(--hybrid-role); }
-.hybrid-memory-flow .hybrid-flow-array-cell strong { display: grid; place-items: center; width: 6.5rem; min-height: 6.5rem; border: 1px solid var(--hybrid-role); border-radius: 50%; color: var(--hybrid-role); font-family: var(--font-mono,monospace); font-size: 1rem; padding: .4rem; }
-.hybrid-memory-flow .hybrid-flow-matrix { border-collapse: collapse; min-width: 100%; font-family: var(--font-mono,monospace); font-size: 1rem; }
-.hybrid-memory-flow .hybrid-flow-matrix :is(th,td) { border: 1px solid #444; padding: .7rem .85rem; min-width: 6rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.hybrid-memory-flow .hybrid-flow-matrix th { color: var(--hybrid-role); font-weight: 400; }
-.hybrid-memory-flow .hybrid-flow-matrix tr[data-selected] { outline: 2px solid #eee; outline-offset: -2px; }
-.hybrid-memory-flow .hybrid-flow-matrix td[data-sign='positive'] { background: #362a13; }
-.hybrid-memory-flow .hybrid-flow-matrix td[data-sign='negative'] { background: #152a3a; }
-.hybrid-memory-flow .hybrid-flow-matrix td[data-sign='zero'] { background: #151515; }
-.hybrid-memory-flow .hybrid-flow-value-key { color: #bbb; font-size: .9rem; line-height: 1.7; }
-.hybrid-memory-flow .hybrid-flow-records { display: flex; flex-wrap: wrap; gap: 1.2rem; }
-.hybrid-memory-flow .hybrid-flow-record { min-width: min(13rem,100%); max-width: 100%; }
-.hybrid-memory-flow .hybrid-flow-record > span { display: block; margin-block: .5rem; color: #bbb; }
+.hybrid-memory-flow .hybrid-flow-array-cell { display: grid; justify-items: start; gap: .4rem; max-width: 100%; font-variant-numeric: tabular-nums; }
+.hybrid-memory-flow .hybrid-flow-array-cell span { color: var(--hybrid-role); font-size: .9rem; }
+.hybrid-memory-flow .hybrid-flow-array-cell strong { display: grid; place-items: center; min-width: 4.5rem; min-height: 2.6rem; border: 1px solid var(--hybrid-role); border-radius: 1.3rem; color: var(--hybrid-role); font-family: "JetBrains Mono", Consolas, monospace; font-size: .95rem; font-weight: 400; padding: .3rem .8rem; }
+
+/* Tables: cells wrap; a table that still does not fit becomes one labelled card per row. */
+.hybrid-memory-flow .hybrid-flow-table { max-width: 100%; min-width: 0; margin: 1.1rem 0 1.4rem; }
+.hybrid-memory-flow .hybrid-flow-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.hybrid-memory-flow .hybrid-flow-caption { text-align: left; caption-side: top; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; font-weight: 400; }
+.hybrid-memory-flow .hybrid-flow-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .45rem .7rem .45rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.hybrid-memory-flow .hybrid-flow-table thead th { color: #b3ada2; }
+.hybrid-memory-flow .hybrid-flow-table tbody th { color: #d6c3ef; }
+.hybrid-memory-flow .hybrid-flow-table tr[data-selected] :is(th, td) { color: #fff; border-bottom-color: #eee; }
+.hybrid-memory-flow .hybrid-flow-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.hybrid-memory-flow .hybrid-flow-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.hybrid-memory-flow .hybrid-flow-table li[data-selected] { border-left-color: #eee; }
+.hybrid-memory-flow .hybrid-flow-table li::before { content: none; }
+.hybrid-memory-flow .hybrid-flow-table dl { margin: 0; display: grid; gap: .2rem; min-width: 0; }
+.hybrid-memory-flow .hybrid-flow-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.hybrid-memory-flow .hybrid-flow-table dt { color: #b3ada2; }
+.hybrid-memory-flow .hybrid-flow-table dt:not(:empty)::after { content: ':'; }
+.hybrid-memory-flow .hybrid-flow-table dd { margin: 0; min-width: 0; max-width: 100%; font-variant-numeric: tabular-nums; }
+.hybrid-memory-flow .hybrid-flow-more { margin: .6rem 0; line-height: 1.6; }
+.hybrid-memory-flow :is(.hybrid-flow-more, .hybrid-flow-error) button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+
+/* Record cards for the memory investigations. */
+.hybrid-memory-flow .hybrid-flow-records { display: flex; flex-wrap: wrap; gap: 1rem 1.2rem; }
+.hybrid-memory-flow .hybrid-flow-record { min-width: min(10rem, 100%); max-width: 100%; }
+.hybrid-memory-flow .hybrid-flow-record > span { display: block; margin-block: .4rem; color: #bbb; font-size: .9rem; }
+.hybrid-memory-flow .hybrid-flow-record > .hybrid-flow-record-weight { color: #c5a5e8; }
 .hybrid-memory-flow .hybrid-flow-record-fields { display: flex; border: 1px solid #79c8e8; color: #79c8e8; }
-.hybrid-memory-flow .hybrid-flow-record-fields > span { display: grid; gap: .7rem; padding: .8rem 1rem; width: 50%; }
+.hybrid-memory-flow .hybrid-flow-record-fields > span { display: grid; gap: .4rem; padding: .6rem .8rem; width: 50%; }
 .hybrid-memory-flow .hybrid-flow-record-fields > span + span { border-left: 1px solid #79c8e8; }
 .hybrid-memory-flow .hybrid-flow-record[data-selected] .hybrid-flow-record-fields { outline: 2px solid #fff; outline-offset: 3px; }
-.hybrid-memory-flow .flow-controls :is(button,select,input) { min-height: max(44px,2.75rem); }
-.hybrid-memory-flow .hybrid-flow-select { display: grid; gap: .5rem; flex: 1 1 13rem; max-width: 100%; }
-.hybrid-memory-flow .hybrid-flow-select select { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #666; padding: .5rem; max-width: 100%; min-width: 0; }
-.hybrid-memory-flow :is(button,select,input):focus-visible { outline: 2px solid #e6bb60; outline-offset: 3px; }
+
+/* Controls: selects take a whole row so the chosen option is never cut off. */
+.hybrid-memory-flow .flow-controls :is(button, select, input) { min-height: max(44px, 2.75rem); }
+.hybrid-memory-flow .hybrid-flow-select { display: grid; gap: .35rem; flex: 1 1 100%; max-width: 30rem; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.hybrid-memory-flow .flow-controls .hybrid-flow-select select { width: 100%; font-size: min(1em, 5cqi); padding-inline: .4em; color: #f0cd7c; background: #161616; border: 1px solid #666; }
+.hybrid-memory-flow :is(button, select, input):focus-visible { outline: 2px solid #e6bb60; outline-offset: 3px; }
+.hybrid-memory-flow .hybrid-flow-checkbox { display: flex; align-items: center; gap: .7rem; min-height: max(44px, 2.75rem); max-width: 100%; flex: 1 1 100%; }
+.hybrid-memory-flow .flow-controls .hybrid-flow-checkbox input { width: 1.3rem; height: 1.3rem; min-height: 0; padding: 0; accent-color: #e6bb60; flex-shrink: 0; }
 .hybrid-memory-flow .hybrid-flow-error { color: #eee; min-height: 1.7rem; }
-.hybrid-memory-flow .hybrid-flow-storage-totals { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
-.hybrid-memory-flow .hybrid-flow-storage-totals p { margin-block: .25rem; overflow-wrap: anywhere; }
-.hybrid-memory-flow .hybrid-flow-checkbox { display: flex; align-items: center; gap: .7rem; min-height: max(44px,2.75rem); max-width: 100%; }
-.hybrid-memory-flow .hybrid-flow-checkbox input { width: 1.3rem; height: 1.3rem; min-height: 0; accent-color: #e6bb60; flex-shrink: 0; }
-.hybrid-memory-flow .hybrid-flow-error button { min-height: max(44px,2.75rem); padding: .55rem .9rem; font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #666; }
 .hybrid-memory-flow .hybrid-flow-downloads { line-height: 1.9; }
-.hybrid-memory-flow .hybrid-flow-drawing { margin-block: 1.25rem; min-width: 0; }
-.hybrid-memory-flow .hybrid-flow-drawing figcaption { margin-block: .7rem; color: #bbb; font-size: .95rem; line-height: 1.7; }
+.hybrid-memory-flow .hybrid-flow-pinned { color: #bbb; font-size: .95rem; line-height: 1.7; overflow-wrap: anywhere; }
+
+/* Line keys under a plot. */
+.hybrid-memory-flow .hybrid-flow-key { list-style: none; padding: 0; margin: .4rem 0 .8rem; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.hybrid-memory-flow .hybrid-flow-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: center; min-width: 0; }
+.hybrid-memory-flow .hybrid-flow-key li::before { content: none; }
+.hybrid-memory-flow .hybrid-flow-key svg { flex: none; width: 34px; height: 14px; }
+
+.hybrid-memory-flow .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }

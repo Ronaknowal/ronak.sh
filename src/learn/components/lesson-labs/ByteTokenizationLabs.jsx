@@ -55,7 +55,7 @@ function GlyphIdentityText({ text }) {
     </span>
   ));
 }
-function TextEditor({ label, value, onChange }) {
+function TextEditor({ label, value, onChange, note = true }) {
   const id = useId();
   return (
     <label className="byte-text-editor" htmlFor={id}>
@@ -67,9 +67,12 @@ function TextEditor({ label, value, onChange }) {
         rows={2}
         onChange={(event) => onChange(event.target.value)}
       />
-      <small>
-        Up to 48 scalars. ␠ is a space; ↵ is a newline; ⇥ is a tab in drawings.
-      </small>
+      {note && (
+        <small>
+          Up to 48 scalars. ␠ is a space; ↵ is a newline; ⇥ is a tab in
+          drawings.
+        </small>
+      )}
     </label>
   );
 }
@@ -89,52 +92,103 @@ export function UnicodeByteLab() {
         {error ? (
           <p role="alert">{error}</p>
         ) : (
-          <>
-            <ByteDrawing
-              name="unicode-live"
-              description="Matching hues connect a displayed group with its scalars and bytes. Repeated groups keep their hue across byte rows; normalization can change the groups themselves. Outer outlines mark grapheme clusters; U+ and hex labels distinguish scalar and byte units. The counts describe the normalized text."
-            >
-              <div className="byte-graphemes">
-                {(data.graphemes ?? Array.from(data.text)).map(
-                  (grapheme, index) => (
-                    <div className="byte-grapheme" key={index}>
-                      <strong
-                        className="token-identity"
-                        style={tokenIdentityStyle(grapheme.normalize("NFC"))}
-                      >
-                        {visibleText(grapheme)}
-                      </strong>
-                      <div className="byte-scalars">
-                        {Array.from(grapheme).map((character, i) => {
-                          const scalar = inspectByteText(character).scalars[0];
-                          return (
-                            <div className="byte-scalar" key={i}>
-                              <span
-                                className="token-identity"
-                                style={tokenIdentityStyle(
-                                  grapheme.normalize("NFC")
-                                )}
-                              >
-                                {scalar.codePoint}
-                              </span>
-                              <ByteCells
-                                values={scalar.bytes.map(hexByte)}
-                                label={`${scalar.codePoint} bytes`}
-                                identityKeys={scalar.bytes.map(() =>
-                                  grapheme.normalize("NFC")
-                                )}
-                              />
-                            </div>
-                          );
-                        })}
-                      </div>
+          <ByteDrawing
+            name="unicode-live"
+            description="Outlines mark grapheme clusters, U+ labels scalars and hex cells bytes; hues match within a group. ␠, ↵ and ⇥ stand for a space, newline and tab."
+          >
+            <div className="byte-graphemes">
+              {(data.graphemes ?? Array.from(data.text)).map(
+                (grapheme, index) => (
+                  <div className="byte-grapheme" key={index}>
+                    <strong
+                      className="token-identity"
+                      style={tokenIdentityStyle(grapheme.normalize("NFC"))}
+                    >
+                      {visibleText(grapheme)}
+                    </strong>
+                    <div className="byte-scalars">
+                      {Array.from(grapheme).map((character, i) => {
+                        const scalar = inspectByteText(character).scalars[0];
+                        return (
+                          <div className="byte-scalar" key={i}>
+                            <span
+                              className="token-identity"
+                              style={tokenIdentityStyle(
+                                grapheme.normalize("NFC")
+                              )}
+                            >
+                              {scalar.codePoint}
+                            </span>
+                            <ByteCells
+                              values={scalar.bytes.map(hexByte)}
+                              label={`${scalar.codePoint} bytes`}
+                              identityKeys={scalar.bytes.map(() =>
+                                grapheme.normalize("NFC")
+                              )}
+                            />
+                          </div>
+                        );
+                      })}
                     </div>
-                  )
-                )}
-              </div>
-              {!data.bytes.length && (
-                <span>∅ · no scalar or byte positions</span>
+                  </div>
+                )
               )}
+            </div>
+            {!data.bytes.length && <span>∅ · no scalar or byte positions</span>}
+          </ByteDrawing>
+        )}
+        <FlowControls>
+          <button
+            type="button"
+            onClick={() => {
+              setText("café 🌍");
+              setNormalization("none");
+            }}
+          >
+            Reset
+          </button>
+          <label htmlFor={selectId}>
+            Normalization before encoding
+            <select
+              id={selectId}
+              value={normalization}
+              onChange={(event) => setNormalization(event.target.value)}
+            >
+              {[
+                ["none", "None"],
+                ["NFC", "NFC"],
+                ["NFD", "NFD"],
+                ["NFKC", "NFKC"],
+              ].map(([value, label]) => (
+                <option value={value} key={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <TextEditor
+            label="Text to inspect (up to 48 scalars)"
+            value={text}
+            onChange={setText}
+            note={false}
+          />
+        </FlowControls>
+        {!error && (
+          <>
+            <FlowReadout data-byte-summary="">
+              {data.graphemes
+                ? `${data.graphemes.length} grapheme clusters`
+                : "Grapheme segmentation unavailable"}{" "}
+              · {data.scalars.length} scalars · {data.bytes.length} bytes ·{" "}
+              {data.utf16Units} UTF-16 code units.{" "}
+              {data.changed
+                ? "Normalization changed the stored spelling."
+                : "The spelling is unchanged."}
+            </FlowReadout>
+            <ByteDrawing
+              name="unicode-live-bytes"
+              description="The whole byte sequence before and after normalization; hues follow each displayed group. The counts above describe the normalized text."
+            >
               <div className="flow-columns-2">
                 <div>
                   <span>Original bytes</span>
@@ -155,49 +209,8 @@ export function UnicodeByteLab() {
                 </div>
               </div>
             </ByteDrawing>
-            <FlowReadout data-byte-summary="">
-              {data.graphemes
-                ? `${data.graphemes.length} grapheme clusters`
-                : "Grapheme segmentation unavailable"}{" "}
-              · {data.scalars.length} scalars · {data.bytes.length} bytes ·{" "}
-              {data.utf16Units} UTF-16 code units.{" "}
-              {data.changed
-                ? "Normalization changed the stored spelling."
-                : "The spelling is unchanged."}
-            </FlowReadout>
           </>
         )}
-        <FlowControls>
-          <TextEditor label="Text to inspect" value={text} onChange={setText} />
-          <label htmlFor={selectId}>
-            Normalization before encoding
-            <select
-              id={selectId}
-              value={normalization}
-              onChange={(event) => setNormalization(event.target.value)}
-            >
-              {[
-                ["none", "None · original"],
-                ["NFC", "NFC · composed"],
-                ["NFD", "NFD · decomposed"],
-                ["NFKC", "NFKC · compatibility"],
-              ].map(([value, label]) => (
-                <option value={value} key={value}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            type="button"
-            onClick={() => {
-              setText("café 🌍");
-              setNormalization("none");
-            }}
-          >
-            Reset
-          </button>
-        </FlowControls>
       </FlowLab>
     </div>
   );
@@ -419,7 +432,7 @@ export function BytePatchLab() {
                   className="token-identity"
                   style={tokenIdentityStyle(`patch:${index}`)}
                 >
-                  patch {index} · {patch.length} bytes
+                  patch {index} · {patch.length} {patch.length === 1 ? "byte" : "bytes"}
                 </span>
                 <ByteCells
                   values={patch.map((position) =>
@@ -482,19 +495,19 @@ export function BytePatchLab() {
             Reset
           </button>
         </FlowControls>
-        <div className="flow-columns-2">
-          <ByteCausalGrid count={8} label="all byte positions" />
-          <ByteCausalGrid
-            count={result.patches.length}
-            label="global patch positions"
-          />
-        </div>
         <FlowReadout>
           {result.patches.length} global{" "}
           {result.patches.length === 1 ? "position" : "positions"} ·{" "}
           {result.patchPairs} allowed global pairs. Local processing still
           handles all eight bytes.
         </FlowReadout>
+        <div className="flow-columns-2">
+          <ByteCausalGrid
+            count={result.patches.length}
+            label="global patch positions"
+          />
+          <ByteCausalGrid count={8} label="all byte positions" />
+        </div>
       </FlowLab>
     </div>
   );

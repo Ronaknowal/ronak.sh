@@ -313,3 +313,49 @@ Rechecked after these changes, at all three widths:
 2. **Minor: "bits 0 1 0 1" in the BatchNorm mode drawing.** The label "dropout: bits 0 1 0 1, × 2" runs four numbers together. Write it as "bits [0, 1, 0, 1]".
 3. **Minor: uneven button heights at 390.** In the geometry 2 × 2 grid at 390, "Example" is 72 px tall beside the two-line "Whole batch" at 101 px. Stretch both buttons in the row to the same height.
 4. **Minor (shared, noted):** `dd-table` (34rem) and `dx-thinned--four` (44rem) also switch on rem with 32 px text. The tables are labelled cards and the thinned networks sit in a 2 × 2 grid at every width. Both read correctly; this is not blocking.
+
+## Corrections (closure round 4)
+
+Fixed 2026-12-04 by the topic author. The round-3 "farthest edge" rule was withdrawn, so the height-only redesign started for it was undone, and useful content removed earlier only to save height was restored. The control-distance rule used here is the single one at the end of `fix-brief.md`: the gap from each control to the nearest edge of each thing it changes must be under one viewport height.
+
+### Labs changed since round 3
+
+- **Mask geometry.** Each example/channel map is a 2 × 2 grid again, matching the [H, W] maps in the prose, and every cell shows input → output beside its bit number. The maps pair up when the column has room. The two buttons in each row of "One bit covers" have equal heights. The prose under the lab matches.
+- **Saved fits.** The final-values table (training CE, validation CE, correct counts) is back, and the prose refers to it again. "Training curves", which changes only the plot, now sits directly above the plot. The readout gives the validation difference only.
+- **Monte Carlo.** The digit sits beside its class bars whenever both fit, which now includes 768 and 1280 with 32 px text. They stack at 390.
+- **BatchNorm modes.** The gate reads "dropout: bits [0, 1, 0, 1], × 2".
+
+Undone, so unchanged from round 3: the smaller buttons and readouts on every lab, the smaller saved-fits and expectation plots, and the shortened stochastic-depth readout.
+
+### Checks on the final build
+
+Edge, 32 px default font, direct load, at 390, 768 and 1280:
+
+- Control gaps: none reaches one screen. Largest 824 px at 390 (844), 690 px at 768 (1024) and 690 px at 1280 (900). Clickable cells, blocks, mode buttons and the restored table are included.
+- 479 lab states per width: no label, stroke, fill or arrowhead collisions. The closure label checker reports 0 issues.
+- Page overflow 0, no mid-word splits, no console errors. KaTeX displays and code blocks still scroll (shared).
+- Leak check of all seven practices: only the coincidences accepted earlier (0.0238, 0.07, 0.21, 0.35, 1.05).
+
+## Closure recheck (round 4)
+
+2026-12-04, independent reviewer. Verdict: **ACCEPT**. No blocking defect. The far-edge defects in the round 3 recheck are withdrawn.
+
+Build: `dist-review112` on http://localhost:4796 (build started 12:30:08). Every topic source is older; the latest is `DropoutLabs.jsx` at 12:06:09. Edge, 32 px default font, 390, 768 and 1280. Evidence: `scratchpad/closure/r112a/` (`gapT.cjs`, `gapT-dropout-*.json`, `sweep8.cjs`, `sweep8.out`, `vals8.py`, `leak8.py`, `hashes.py`, `shots/c-*.png`).
+
+- **Mask geometry.** All 27 states per width are correct: bit numbers, "input → output", dropped counts and mask shapes. No cell overflows. Example and Whole batch buttons have equal heights at 390. The prose matches.
+- **Saved fits.** The final-values table is back. All 21 variant × seed combinations match `calculated-inputs.json` (validation difference, training CE, validation CE, correct counts). The prose points to the table and to the choice above the plot.
+- **Monte Carlo.** All 300 states per width were recomputed from the saved passes: class probabilities, chosen digit, both entropies and D are correct. The digit is beside its bars at 1280 and above them at 390 and 768.
+- **BatchNorm modes.** The gate reads "bits [0, 1, 0, 1], × 2". The opening state was recomputed and is correct.
+- **Control gaps** (nearest edge of each changed drawing, readout or table): largest 839 px at 390 (844), 614 px at 768 (1024) and 475 px at 1280 (900).
+- **Regressions.** 1,082 lab states per width: 0 label, line, fill or arrowhead issues. Page overflow on direct load is 0 and there are no console errors. The leak check of all seven practices finds the same coincidences, in the same numbers, as round 3. `find-jsx-comma-text.mjs` is clean.
+- **Ledger.** All 19 hashes match.
+
+Minor, not blocking:
+
+1. Mask geometry: dropped cells read "× 5 → 0", which can be taken as "times 5". Drop the "×" (the dashed, dimmed cell already marks it) or put it in the corner, as the BatchNorm drawing does.
+2. Monte Carlo: the class bars have no heading saying they are mean probabilities. The sentence above the lab and the readout imply it.
+3. Monte Carlo at 768: the digit still stacks above its bars, although the round 4 corrections say it sits beside them there. The lab reads correctly and the control gaps pass. Lower the bars' 13rem basis if the side-by-side layout is wanted.
+
+## Coordinator follow-up (2026-12-04)
+
+Mask-geometry cells read "5 → 0" for a dropped value, without the "×" that could be read as "times 5"; dropped cells keep their dashed border. The Monte Carlo bars have a heading. Checked on dist-review114 at 390, 768 and 1280 with a 32 px default font: no overflow or errors, and the digit buttons are at most 836 px from the digit at 390 (limit 844). The heading was then shortened from "Mean probability of each digit" to "Mean probability", which only reduces that gap.

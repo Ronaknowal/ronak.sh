@@ -19,11 +19,11 @@
 .dropout-probability > span { display: block; height: 100%; background: #b9b5af; }
 
 /* §3: cells are buttons; a dropped cell is dimmed, dashed and marked ×. */
-.dropout-rows { margin: .3rem 0; max-width: 24rem; }
-.dropout-row { margin-bottom: .3rem; }
+/* One 2 × 2 map per example and channel; maps pair up when the column has room. */
+.dropout-rows { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .5rem 1rem; margin: .4rem 0; max-width: 32rem; }
 .dropout-row > p { font-size: .7rem; line-height: 1.25; color: #b9b5af; margin: 0 0 .15rem; }
-.dropout-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; }
-.dropout-grid > button { font: inherit; line-height: 1.2; text-align: left; color: #e7e4df; background: #111; border: 1px solid #c7a5ee; border-radius: 4px; padding: .1rem .3rem; min-width: 0; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
+.dropout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
+.dropout-grid > button { font: inherit; line-height: 1.2; text-align: left; color: #e7e4df; background: #111; border: 1px solid #c7a5ee; border-radius: 4px; padding: .3rem; min-width: 0; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .1rem .2rem; }
 .dropout-grid > button[data-mask="0"] { border-style: dashed; border-color: #77736d; color: #8f8a83; }
 .dropout-grid > button:focus-visible { outline: 2px solid var(--dropout-amber); outline-offset: 2px; }
 .dropout-grid span, .dropout-cell-key span { font-size: .65rem; color: #b9b5af; white-space: nowrap; border: 1px solid #5b5752; border-radius: 999px; padding: 0 .2rem; font-variant-numeric: tabular-nums; }
@@ -48,29 +48,13 @@
 .dropout-specimens { display: flex; gap: 1.25rem; flex-wrap: wrap; margin: .25rem 0; }
 .dropout-digit { margin: 0; max-width: 9rem; }
 .dropout-digit figcaption { margin-top: .4rem; font-size: .85rem; }
-.dropout-mc-layout { align-items: start; }
+/* The digit sits beside its class bars whenever both fit, whatever the text size. */
+.dropout-mc-layout { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem 1.25rem; }
+.dropout-mc-layout > .dropout-class-bars { flex: 1 1 13rem; min-width: 0; }
 .dropout-class-bars { display: grid; gap: .45rem; align-content: start; }
+.dropout-class-bars > .dropout-class-bars-title { margin: 0; font-size: .82rem; line-height: 1.4; }
 .dropout-class-bars > div { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 3.6rem; gap: .6rem; align-items: center; font-size: .82rem; }
 .dropout-class-bars > div.is-choice b { color: #c7a5ee; }
 .dropout-class-bars > div.is-choice .dropout-probability > span { background: #c7a5ee; }
 .dropout-class-bars b { text-align: right; font-variant-numeric: tabular-nums; }
 .dropout-mode-chain li.is-input { border-color: #7dd5e9; }
-
-/* Compact lab furniture: with large reader text the shared control and readout sizes push a lab's
-   controls more than a screen away from the drawing above and the sentence below. */
-.neural-lesson.dropout-lesson .flow-controls { gap: .45rem 1rem; margin-block: .5rem .35rem; }
-.neural-lesson.dropout-lesson .flow-controls button { font-size: .85rem; line-height: 1.25; padding: .2rem .55rem; min-height: 44px; }
-.neural-lesson.dropout-lesson .flow-choice { gap: .3rem; }
-.neural-lesson.dropout-lesson .flow-choice-label, .neural-lesson.dropout-lesson .flow-slider { font-size: .82rem; }
-.neural-lesson.dropout-lesson .flow-readout { font-size: .9rem; line-height: 1.5; margin-block: .35rem 0; }
-#dropout-measured .dd-svg--plot { max-width: 15rem; }
-#dropout-expectation .dd-svg { max-width: 17rem; }
-/* MC lab: the digit always sits beside its class bars (the shared two-column grid stacks below 40rem,
-   which is every width with 32 px text). */
-#dropout-monte-carlo .dropout-mc-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: start; }
-#dropout-monte-carlo .neural-pixels { width: clamp(88px, 24vw, 160px); }
-#dropout-monte-carlo .dropout-digit { max-width: clamp(88px, 24vw, 160px); }
-#dropout-monte-carlo .dropout-digit figcaption { font-size: .75rem; line-height: 1.3; }
-#dropout-monte-carlo .dropout-class-bars { gap: .2rem; }
-#dropout-monte-carlo .dropout-class-bars__head { margin: 0 0 .15rem; font-size: .72rem; line-height: 1.25; color: #b9b5af; }
-#dropout-monte-carlo .dropout-class-bars > div { grid-template-columns: 1.2rem minmax(1.5rem, 1fr) 3.4rem; gap: .35rem; font-size: .75rem; line-height: 1.2; }

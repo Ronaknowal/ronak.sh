@@ -1,6 +1,7 @@
-"""Executed teaching mechanisms: patches, shifted windows, DINO and geometry.
+"""Patches, shifted windows, patch merging, position resizing and DINO targets.
 
-No training occurs here. NumPy and PyTorch are the only dependencies.
+Run: python vision-mechanisms.py (NumPy and PyTorch). Nothing is trained.
+It checks each operation, then writes mechanism-results.json beside this file.
 """
 import json
 from pathlib import Path
@@ -28,8 +29,8 @@ def unpartition_windows(windows, window, height, width):
 class ShiftedWindowAttention(nn.Module):
     """Readable BHWC attention with actual relative bias and boundary/padding masks.
 
-    Explicit conceptual region IDs prioritize inspection over a fused implementation.
-    ``wrap=True`` deliberately removes the cyclic boundary mask for diagnosis only.
+    Written to be read: region numbers say which patches share a real window.
+    ``wrap=True`` removes the edge mask, to show what would go wrong without it.
     """
     def __init__(self, width=4, heads=2, window=3, shift=1):
         super().__init__()
@@ -92,7 +93,7 @@ class SwinTeachingBlock(nn.Module):
 
 
 class PatchMerge(nn.Module):
-    """Swin V1 order: concatenate TL, BL, TR, BR; LayerNorm4C; linear4C→2C."""
+    """Swin V1 order: join TL, BL, TR, BR; LayerNorm over 4C; linear map from 4C to 2C."""
     def __init__(self, channels):
         super().__init__()
         self.norm = nn.LayerNorm(4 * channels)
@@ -174,7 +175,7 @@ def main():
         influence = (second @ first)[query[0] * size + query[1]]
         results[f'reach_{size}_{query[0]}_{query[1]}'] = {
             'source_ids': np.flatnonzero(influence).tolist(), 'weights': influence.tolist()}
-    # Independent explicit full-grid reference for nonzero relative bias, padding and reverse shift.
+    # The same read computed patch by patch, to check bias, padding and the reverse roll.
     module = ShiftedWindowAttention().double()
     with torch.no_grad(): module.relative_bias.copy_(torch.randn_like(module.relative_bias) * .2)
     grid = torch.randn(1, 5, 7, 4, dtype=torch.float64, requires_grad=True)
@@ -212,8 +213,8 @@ def main():
     results['position_resize'] = resized.tolist()
     for name, teacher, center, student, teacher_temperature in [
         ('worked', [.4,.1,-.2], [.1,0,-.1], [.1,.2,-.1], .2),
-        ('fresh', [.2,-.1,.4], [.1,.1,0], [0,.2,-.2], .25),
-        ('changed', [.2,-.1,0], [.1,.1,0], [0,.2,-.2], .25),
+        ('moving', [.2,-.1,.4], [.1,.1,0], [0,.2,-.2], .25),
+        ('moved', [.2,-.1,0], [.1,.1,0], [0,.2,-.2], .25),
     ]:
         t=torch.tensor(teacher,dtype=torch.float64);c=torch.tensor(center,dtype=torch.float64)
         s=torch.tensor(student,dtype=torch.float64,requires_grad=True)
@@ -227,15 +228,15 @@ def main():
     cross_loss=dino_cross_view_loss(student,teacher,torch.zeros(3));cross_loss.backward()
     assert teacher.grad is None and student.grad.abs().max()>0
     results['cross_view_loss']=cross_loss.item()
-    features=np.array([[1.,0.],[0.,1.],[-1.,0.]])
+    features=np.array([[1.,0.],[0.,1.],[-1.,0.],[0.,-1.]])
     rotation=np.array([[0.,-1.],[1.,0.]])
-    edited=features.copy();edited[2]=[0,-1]
+    edited=features.copy();edited[3]=[1,0]
     results['gram']={'teacher':features.tolist(),'gram':(features@features.T).tolist(),
                      'rotation_loss':float(np.square((features@rotation)@(features@rotation).T-features@features.T).sum()),
                      'edited_loss':float(np.square(edited@edited.T-features@features.T).sum())}
     results['macs']={str(resolution):count_macs(resolution,resolution,16,3,768,12) for resolution in [224,384,512,1024]}
     results['stem_parameters']=16*16*3*768 + 768 + 768 + 197*768
-    # A predeclared finite search locates an explanatory counterexample, not an empirical benchmark.
+    # Search small integer scores for a case where the two ways of combining heads disagree.
     candidates=[np.array(x,dtype=float) for x in [(a,b,0) for a in range(-3,4) for b in range(-3,4)]]
     for first in candidates:
         for second in candidates:

@@ -1,9 +1,9 @@
 """Occurrence paths, sampled layer blocks, independent batches and typed edges.
 
 Requires torch; ordinary comparisons also require torch_geometric. Keep the
-supplied message-passing-operators.py beside this file. Incoming edge occurrences
+file message-passing-operators.py beside this file. Incoming edge occurrences
 are sampled uniformly, not the cyclic illustration's deterministic ordering.
-No dataset, historical fit or graph-sampling extension is installed by this file.
+This file installs nothing and downloads no data.
 """
 from dataclasses import dataclass
 import importlib.util
@@ -66,7 +66,7 @@ def incoming_index(edge_index, node_count):
 def sample_blocks(incoming, seeds, layer_fanouts, seed=0, replacement=False):
     """Fanouts are in forward-layer order; construct dependencies backwards.
 
-    Coalesce storage for equal global IDs but retain every sampled edge slot.
+    Coalesce storage for equal global IDs but keep every sampled edge slot.
     Each target's own previous-layer row is included even at zero fanout.
     Input seeds must be unique valid IDs. A -1 fanout reads every incoming edge.
     """
@@ -163,7 +163,7 @@ class IndependentBatch:
 def batch_independent_graphs(graphs):
     """Concatenate once, offset both endpoints once; no dense padding required.
 
-    All graph tensors share feature width, dtype and device. Empty graphs retain
+    All graph tensors share feature width, dtype and device. Empty graphs keep
     a slot in ptr/readout; graphs are a nonempty sequence of (features, edges).
     """
     features, edges, membership, ptr = [], [], [], [0]
@@ -206,7 +206,7 @@ def ordinary_typed_layer(relation_maps):
                    root_weight=False, bias=False).to(device=relation_maps.device,
                                                     dtype=relation_maps.dtype)
     # NNConv stores each generated map as (input, output), unlike our (output, input).
-    # Its constructor resets the supplied edge network: assign AFTER construction.
+    # Its constructor resets the edge network: assign AFTER construction.
     with torch.no_grad():
         layer.nn.weight.copy_(relation_maps.permute(2, 1, 0).reshape(
             input_channels * output_channels, relations))

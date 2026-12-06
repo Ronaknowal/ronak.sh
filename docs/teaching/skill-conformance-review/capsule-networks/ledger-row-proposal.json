@@ -1,0 +1,354 @@
+{
+  "topicId": "capsule-networks",
+  "row": {
+    "revision": 6,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/capsule-networks/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-04T07:50:39.000Z",
+      "manuscript": "src/learn/data/topics/capsule-networks.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/CapsuleDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/capsule-networks.jsx": "2517f49ad5f51591618b0b82ac91c24ed8c1f639aa73baf3ffe92888124f7589",
+        "src/learn/components/lesson-labs/CapsuleDrawings.jsx": "979e279b4186ea12bea9d60a257b3aa045c73c6aa5da209ddf0c082b5cdf76bc",
+        "src/learn/components/lesson-labs/CapsuleFlowLabs.jsx": "3c20e5e67e1253b635c6395f131a879fae39945059ab4d389ab1bc8fdbe2156c",
+        "src/learn/components/lesson-labs/CapsuleLabs.jsx": "6372fb2060909c3201bc598116c6459113a7ccd29609e0bcca3c63cf2bd3cfa2",
+        "src/learn/components/lesson-labs/capsule-flow.css": "2c0385b4e893fe756581f7b74a3fa991c1dee308d908a504e6d083ac10a1aef0",
+        "src/learn/components/lesson-labs/capsules.css": "54b658003fe93946b90c1dbde1eb7195451841bedeee68f63304bbd9d85f44fe",
+        "src/learn/data/capsule-models.js": "cbfb2437d446868a51eed9a6e3ca97167cc5bcb7153d2a57faaced9687ced980",
+        "src/learn/data/capsule-measurements.json": "f393919e4f8e3ad4471f6c17220a56bae4b1099ba785967b928f110bfe9a9e03",
+        "public/learn-assets/capsule-networks/calculated-inputs.json": "c855aa2320a113349cddc33af15cd6b890d863edbc8bc8b894777768facc469a",
+        "public/learn-assets/capsule-networks/capsule-learning.py": "b1b66fa28e10828a41cff20a9acc8037d7e3558c416bc0a260718349e3da5648",
+        "public/learn-assets/capsule-networks/capsule-mechanics.py": "d968286b85e87fdd2c3ee88cfaf7b33f6bc2a6187b2779fe42eb1454be98588c",
+        "public/learn-assets/capsule-networks/capsule_learning_import.py": "42c4a9daa70497764641a86ab4d715c2f0b465c070a37ac10ad255cd4d629783",
+        "public/learn-assets/capsule-networks/data-provenance.md": "da4e5f69dac4aa41f31358838f08f8905e548575eb4d15babeca0a94fe815674",
+        "public/learn-assets/capsule-networks/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+        "public/learn-assets/capsule-networks/frozen-model.f32": "6ddc09bb463b9ba876692ad070a61b319b5e5dbdf57c824af8bad3355ed78b59",
+        "public/learn-assets/capsule-networks/frozen-model.json": "b411af025ca40f6c8d52f4849476427b539f2bb707160614caa311f16de12633",
+        "public/learn-assets/capsule-networks/mechanics-results.json": "866ebe2dd806900da674fb0475ce708a680d2a2aaf4709218c134fdb3a10872f",
+        "public/learn-assets/capsule-networks/numpy-reconstruction-check.py": "c25a2267aba22d73b6401127fea67574a8142b775617ba2370abddd46a4f7a1f",
+        "public/learn-assets/capsule-networks/numpy-reconstruction-results.json": "f3da3dd03a0fdf5a1d45a75452ec6fb381979885a9702d2832cc55c8444eca87"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure review of the skill-conformance fixes (docs/teaching/skill-conformance-review/capsule-networks/review.md, Corrections).",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/capsule-networks/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/capsule-networks/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/capsule-networks/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/capsule-networks/author-check-results.json": "535c6b6ce1cbcf1750e05e8366be1c193b93e5207c20eeefe7ccb031084e3123",
+            "docs/teaching/drafts/capsule-networks/author-checks.py": "6113f71a7674dae76bf6328671fe8a47e65acb2fc06931650cd6552979189de9",
+            "docs/teaching/drafts/capsule-networks/calculated-inputs.json": "c855aa2320a113349cddc33af15cd6b890d863edbc8bc8b894777768facc469a",
+            "docs/teaching/drafts/capsule-networks/capsule-learning.py": "f559318f668fac3621ffeeb8755d423ae836d379a4db8a7f0c097dcecbe9783f",
+            "docs/teaching/drafts/capsule-networks/capsule-mechanics.py": "6715a1a3b96696e0ab6c5665a4ccf7969a7ece7772b104c34bfc68505dba40d7",
+            "docs/teaching/drafts/capsule-networks/capsule_learning_import.py": "5793ecce8e5eb9938acc3bb3c362a43e0b9deeb0bf66ed7912e753ae6b2469a2",
+            "docs/teaching/drafts/capsule-networks/data-provenance.md": "2755430cfb39119ff35cc614a463fd32399bb104db9997df53440b5e6713d205",
+            "docs/teaching/drafts/capsule-networks/design.md": "f96189521ee025917499b9779784ecc5bcf1777a07c36fea2c6b8af1414639d6",
+            "docs/teaching/drafts/capsule-networks/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "docs/teaching/drafts/capsule-networks/lesson.md": "11759d8a284bd15d20f340ffd5b9a6b06b7857016350738d11ef69cad939b234",
+            "docs/teaching/drafts/capsule-networks/mechanics-results.json": "866ebe2dd806900da674fb0475ce708a680d2a2aaf4709218c134fdb3a10872f",
+            "docs/teaching/drafts/capsule-networks/visual-specifications.md": "20ec28db2391e2bffe3f484211405f3d49422853d0b9e493693ca4e22d2b5c85"
+          },
+          "completedAt": "2026-09-13T02:08:57.434Z"
+        },
+        "implementation": {
+          "status": "not-started"
+        },
+        "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+      },
+      {
+        "revision": 2,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/drafts/capsule-networks/design.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/capsule-networks/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/capsule-networks/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/capsule-networks/author-check-results.json": "535c6b6ce1cbcf1750e05e8366be1c193b93e5207c20eeefe7ccb031084e3123",
+            "docs/teaching/drafts/capsule-networks/author-checks.py": "6113f71a7674dae76bf6328671fe8a47e65acb2fc06931650cd6552979189de9",
+            "docs/teaching/drafts/capsule-networks/calculated-inputs.json": "c855aa2320a113349cddc33af15cd6b890d863edbc8bc8b894777768facc469a",
+            "docs/teaching/drafts/capsule-networks/capsule-learning.py": "f559318f668fac3621ffeeb8755d423ae836d379a4db8a7f0c097dcecbe9783f",
+            "docs/teaching/drafts/capsule-networks/capsule-mechanics.py": "6715a1a3b96696e0ab6c5665a4ccf7969a7ece7772b104c34bfc68505dba40d7",
+            "docs/teaching/drafts/capsule-networks/capsule_learning_import.py": "5793ecce8e5eb9938acc3bb3c362a43e0b9deeb0bf66ed7912e753ae6b2469a2",
+            "docs/teaching/drafts/capsule-networks/data-provenance.md": "2755430cfb39119ff35cc614a463fd32399bb104db9997df53440b5e6713d205",
+            "docs/teaching/drafts/capsule-networks/design.md": "85a5c4ea8334c309c15d172d18250ebd9a2076b8e1719cfcfed106cf0a89caef",
+            "docs/teaching/drafts/capsule-networks/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "docs/teaching/drafts/capsule-networks/lesson.md": "77f2e5312717ab17d1b02b4c9537d2f94e7cae70b668096a1a6d1c6c128c3188",
+            "docs/teaching/drafts/capsule-networks/mechanics-results.json": "866ebe2dd806900da674fb0475ce708a680d2a2aaf4709218c134fdb3a10872f",
+            "docs/teaching/drafts/capsule-networks/visual-specifications.md": "126ac71c5d399f83bbd893ae5878a218ccdc58d4803c924f75a8941e9b3192e5"
+          },
+          "completedAt": "2026-09-21T15:07:05.786Z"
+        },
+        "implementation": {
+          "status": "not-started"
+        },
+        "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+      },
+      {
+        "revision": 3,
+        "deliveryMode": "content-first",
+        "record": "docs/teaching/DEEP-LEARNING-SEQUENCE-IMPLEMENTATION.md",
+        "content": {
+          "status": "complete",
+          "manuscript": "docs/teaching/drafts/capsule-networks/lesson.md",
+          "visualSpecifications": "docs/teaching/drafts/capsule-networks/visual-specifications.md",
+          "files": {
+            "docs/teaching/drafts/capsule-networks/author-check-results.json": "535c6b6ce1cbcf1750e05e8366be1c193b93e5207c20eeefe7ccb031084e3123",
+            "docs/teaching/drafts/capsule-networks/author-checks.py": "6113f71a7674dae76bf6328671fe8a47e65acb2fc06931650cd6552979189de9",
+            "docs/teaching/drafts/capsule-networks/calculated-inputs.json": "c855aa2320a113349cddc33af15cd6b890d863edbc8bc8b894777768facc469a",
+            "docs/teaching/drafts/capsule-networks/capsule-learning.py": "f559318f668fac3621ffeeb8755d423ae836d379a4db8a7f0c097dcecbe9783f",
+            "docs/teaching/drafts/capsule-networks/capsule-mechanics.py": "6715a1a3b96696e0ab6c5665a4ccf7969a7ece7772b104c34bfc68505dba40d7",
+            "docs/teaching/drafts/capsule-networks/capsule_learning_import.py": "5793ecce8e5eb9938acc3bb3c362a43e0b9deeb0bf66ed7912e753ae6b2469a2",
+            "docs/teaching/drafts/capsule-networks/data-provenance.md": "2755430cfb39119ff35cc614a463fd32399bb104db9997df53440b5e6713d205",
+            "docs/teaching/drafts/capsule-networks/design.md": "7454688ec5a48435ecb6469ad7c7b5a566d731ec0b5324277651d6147adb2898",
+            "docs/teaching/drafts/capsule-networks/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "docs/teaching/drafts/capsule-networks/lesson.md": "642590bb5d986141dd410ddd9c0b773f05e597d08f8a2adcbcfebff8baac2485",
+            "docs/teaching/drafts/capsule-networks/mechanics-results.json": "866ebe2dd806900da674fb0475ce708a680d2a2aaf4709218c134fdb3a10872f",
+            "docs/teaching/drafts/capsule-networks/visual-specifications.md": "ddffb20f93614f1a08454e4af0bbd7dde33d7818a70e07fe67a6185dfc9b3de1"
+          },
+          "completedAt": "2026-09-21T21:02:01.458Z"
+        },
+        "implementation": {
+          "status": "complete",
+          "reviewedFiles": {
+            "src/learn/data/topics/capsule-networks.jsx": "3851e28799ffa6558af92fbd210fa28533a34d6d116e8e19776db62cbe77581d",
+            "src/learn/components/lesson-labs/CapsuleLabs.jsx": "226fa654912fe5f2b3a8f5a99d5dcdd7fb0d14a2fef11e4bc193708125bbfc58",
+            "src/learn/components/lesson-labs/capsules.css": "f5cc6c9888a369263d009d43413d189f991d4058a7b501fe8d862f8611937a59",
+            "src/learn/data/curriculum/blueprints/capsule-networks.js": "4492d3297c8d4ed3ddb14048255e3b77aa7829bfcf0a03af3b9295ec2f6d2152",
+            "src/learn/data/capsule-models.js": "f7b487a168aa79419826a09dbc30def7c63d9fd93b0a272f048fed1f59b49d70",
+            "src/learn/data/capsule-measurements.json": "8efdf10928daa851fbccada070a362f4fd31aae9bba50f1fae85327752ba42f7",
+            "public/learn-assets/capsule-networks/author-check-results.json": "535c6b6ce1cbcf1750e05e8366be1c193b93e5207c20eeefe7ccb031084e3123",
+            "public/learn-assets/capsule-networks/author-checks.py": "6113f71a7674dae76bf6328671fe8a47e65acb2fc06931650cd6552979189de9",
+            "public/learn-assets/capsule-networks/calculated-inputs.json": "c855aa2320a113349cddc33af15cd6b890d863edbc8bc8b894777768facc469a",
+            "public/learn-assets/capsule-networks/capsule-learning.py": "f559318f668fac3621ffeeb8755d423ae836d379a4db8a7f0c097dcecbe9783f",
+            "public/learn-assets/capsule-networks/capsule-mechanics.py": "6715a1a3b96696e0ab6c5665a4ccf7969a7ece7772b104c34bfc68505dba40d7",
+            "public/learn-assets/capsule-networks/capsule_learning_import.py": "5793ecce8e5eb9938acc3bb3c362a43e0b9deeb0bf66ed7912e753ae6b2469a2",
+            "public/learn-assets/capsule-networks/data-provenance.md": "cef1016444094b97c1ca4f369b16a67cd43a2271d3a3bf43201c51d0f9d80233",
+            "public/learn-assets/capsule-networks/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "public/learn-assets/capsule-networks/frozen-model.f32": "6ddc09bb463b9ba876692ad070a61b319b5e5dbdf57c824af8bad3355ed78b59",
+            "public/learn-assets/capsule-networks/frozen-model.json": "10b8aab33ab57f289fc15aa20b4124eb5f5ed9a48dbdc068ea14d532d762074a",
+            "public/learn-assets/capsule-networks/mechanics-results.json": "866ebe2dd806900da674fb0475ce708a680d2a2aaf4709218c134fdb3a10872f",
+            "public/learn-assets/capsule-networks/native-verification.json": "0b2e980945e8d868e4bf01f9e181695ecf67eed596e5e2f58a632587b7227a68",
+            "scripts/generate-capsule-lesson.mjs": "5be5a67dbd11f8a31ba3095341c07c697365a6d57088a103234de972a6edef8e"
+          },
+          "completedAt": "2026-09-22T05:58:21.782Z"
+        },
+        "nextAction": "Both phases complete for this revision. Reuse the current independent/native/browser evidence in the implementation record. Next unimplemented module topic is Attention Mechanism (Bahdanau, Luong), only under a new user-scoped finish request."
+      },
+      {
+        "revision": 4,
+        "deliveryMode": "full",
+        "record": "docs/teaching/concept-intuition/capsule-networks/review.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:07:53.787Z",
+          "manuscript": "docs/teaching/drafts/capsule-networks/lesson.md",
+          "visualSpecifications": "docs/teaching/concept-intuition/capsule-networks/review.md",
+          "files": {
+            "docs/teaching/drafts/capsule-networks/lesson.md": "91892b96705add55988834f3e4ae116ded865f9ec95945f73d9d978d78fcbe3f",
+            "docs/teaching/concept-intuition/capsule-networks/review.md": "7a4a6aeaa67e921404e063c22890a76e735e3c1ec98e10586fe2a47346dead39",
+            "docs/teaching/concept-intuition/capsule-networks/author-checks.json": "3571412e6768062ece9f345a08bfde97f65bb6f0955a2c5b66d0fd3aec33f0a1",
+            "src/learn/data/topics/capsule-networks.jsx": "f1d45e64babd579680ef2406a1c425067411b7678073b190d8de823771c56399",
+            "src/learn/components/lesson-labs/CapsuleIntuitionFigures.jsx": "cfce8d475148edb8778dedd445a68aae72f8c02d020a8f14b8ea50704e3704ad",
+            "src/learn/components/lesson-labs/capsule-intuition.css": "1f76a00f568857d9c06f86f25f97935a0dd42ce055f2151ab7ed45df44f26d77",
+            "scripts/generate-capsule-lesson.mjs": "9e6bb6d2f771f2ee8047ff94f57dfcd0652f6480b320e87a00de1d451db19900"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-09-26T16:12:08.548Z",
+          "reviewedFiles": {
+            "docs/teaching/drafts/capsule-networks/lesson.md": "91892b96705add55988834f3e4ae116ded865f9ec95945f73d9d978d78fcbe3f",
+            "docs/teaching/concept-intuition/capsule-networks/review.md": "7a4a6aeaa67e921404e063c22890a76e735e3c1ec98e10586fe2a47346dead39",
+            "docs/teaching/concept-intuition/capsule-networks/author-checks.json": "3571412e6768062ece9f345a08bfde97f65bb6f0955a2c5b66d0fd3aec33f0a1",
+            "src/learn/data/topics/capsule-networks.jsx": "f1d45e64babd579680ef2406a1c425067411b7678073b190d8de823771c56399",
+            "src/learn/components/lesson-labs/CapsuleIntuitionFigures.jsx": "cfce8d475148edb8778dedd445a68aae72f8c02d020a8f14b8ea50704e3704ad",
+            "src/learn/components/lesson-labs/capsule-intuition.css": "1f76a00f568857d9c06f86f25f97935a0dd42ce055f2151ab7ed45df44f26d77",
+            "scripts/generate-capsule-lesson.mjs": "9e6bb6d2f771f2ee8047ff94f57dfcd0652f6480b320e87a00de1d451db19900",
+            "docs/teaching/concept-intuition/capsule-networks/independent-review.md": "843a230c57f550c0063d37bf20831b242da7b7d8bdd5373cee7f3e099a6e7194",
+            "scripts/review-convolution-sequence-intuition.mjs": "4b0e76a35ef4ecc4904244361dd2b381bf93f18b90168612d7ba41e4c7b3ce06",
+            "docs/teaching/concept-intuition/capsule-networks/independent-checks.json": "4cd48071dd4c3a86486b20bf1078706a4ef6ca7c1a15e23aaa794bc89a0d4a09",
+            "docs/teaching/concept-intuition/capsule-networks/browser-checks.json": "2174e2dca5be4c437e91378d12eafeda9a87010c2d52f1bdf84ad14559dd65b4",
+            "docs/teaching/concept-intuition/integration-checks.json": "2dc722589498e119ce8fc966b5e8866eca48353f8aa736e87f9271a7fc029f1e",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+            "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+            "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+            "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+            "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+            "scripts/lib/lesson-opening-annotations.mjs": "b88656acef65c27dc1c34921a2b9df6e6e1dc3aa849d84692fb4b6f6bd47a990",
+            "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+            "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+          },
+          "evidence": {
+            "author": "docs/teaching/concept-intuition/capsule-networks/author-checks.json",
+            "independent": "docs/teaching/concept-intuition/capsule-networks/independent-checks.json",
+            "browser": "docs/teaching/concept-intuition/capsule-networks/browser-checks.json",
+            "integration": "docs/teaching/concept-intuition/integration-checks.json"
+          },
+          "presentationReviews": [
+            "docs/teaching/lesson-navigation/presentation-review.json",
+            "docs/teaching/lesson-endings/presentation-review.json",
+            "docs/teaching/lesson-code-access/presentation-review.json",
+            "docs/teaching/lesson-code-access/copy-feedback-review.json"
+          ]
+        },
+        "nextAction": "Current concept-by-concept revision is implemented and reviewed. User acceptance remains separate; preserve unchanged numerical evidence and follow the next scoped request."
+      },
+      {
+        "revision": 5,
+        "deliveryMode": "full",
+        "record": "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-revision.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-10-04T21:30:35.236Z",
+          "manuscript": "src/learn/data/topics/capsule-networks.jsx",
+          "visualSpecifications": "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-revision.md",
+          "files": {
+            "src/learn/data/topics/capsule-networks.jsx": "5ebdc784116d6b65c6fd08384c92c2bf276327081e9749c6fa7023474daf0104",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-revision.md": "e9c3c25f5e0708476464100667ae19d840c02c0b3832ec35bce6f596512cb582",
+            "src/learn/components/lesson-labs/CapsuleDrawings.jsx": "f3af9a951878d7c9bb7118978e150417d1e69dbfc2319c68039065d0d45f764f",
+            "src/learn/components/lesson-labs/CapsuleFlowLabs.jsx": "5f8eace29b3d06d474fd2a8235f092ab588dc8df09a7a620fd1e6f3a0a1ebf16",
+            "src/learn/components/lesson-labs/CapsuleLabs.jsx": "6372fb2060909c3201bc598116c6459113a7ccd29609e0bcca3c63cf2bd3cfa2",
+            "src/learn/components/lesson-labs/capsule-flow.css": "a5f849a310b9d90a357c7e1cccca8b5691b20f2211a2d0110571e5b9f4f46485",
+            "src/learn/data/capsule-models.js": "cbfb2437d446868a51eed9a6e3ca97167cc5bcb7153d2a57faaced9687ced980",
+            "src/learn/data/capsule-measurements.json": "f393919e4f8e3ad4471f6c17220a56bae4b1099ba785967b928f110bfe9a9e03",
+            "public/learn-assets/capsule-networks/author-check-results.json": "535c6b6ce1cbcf1750e05e8366be1c193b93e5207c20eeefe7ccb031084e3123",
+            "public/learn-assets/capsule-networks/author-checks.py": "a7ab6cc2fc9d63b73de13e05c809d1e31162f7371bcea2846b1c7a772cbaac2a",
+            "public/learn-assets/capsule-networks/calculated-inputs.json": "c855aa2320a113349cddc33af15cd6b890d863edbc8bc8b894777768facc469a",
+            "public/learn-assets/capsule-networks/capsule-learning.py": "b1b66fa28e10828a41cff20a9acc8037d7e3558c416bc0a260718349e3da5648",
+            "public/learn-assets/capsule-networks/capsule-mechanics.py": "8837b425e43c09bb72064091108cdf07b50fd637fdc0f073e4ec81f12e69b039",
+            "public/learn-assets/capsule-networks/capsule_learning_import.py": "42c4a9daa70497764641a86ab4d715c2f0b465c070a37ac10ad255cd4d629783",
+            "public/learn-assets/capsule-networks/data-provenance.md": "cef1016444094b97c1ca4f369b16a67cd43a2271d3a3bf43201c51d0f9d80233",
+            "public/learn-assets/capsule-networks/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "public/learn-assets/capsule-networks/frozen-model.f32": "6ddc09bb463b9ba876692ad070a61b319b5e5dbdf57c824af8bad3355ed78b59",
+            "public/learn-assets/capsule-networks/frozen-model.json": "b411af025ca40f6c8d52f4849476427b539f2bb707160614caa311f16de12633",
+            "public/learn-assets/capsule-networks/mechanics-results.json": "866ebe2dd806900da674fb0475ce708a680d2a2aaf4709218c134fdb3a10872f",
+            "public/learn-assets/capsule-networks/native-verification.json": "0b2e980945e8d868e4bf01f9e181695ecf67eed596e5e2f58a632587b7227a68"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-10-04T21:52:33.554Z",
+          "reviewedFiles": {
+            "src/learn/data/topics/capsule-networks.jsx": "5ebdc784116d6b65c6fd08384c92c2bf276327081e9749c6fa7023474daf0104",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-revision.md": "e9c3c25f5e0708476464100667ae19d840c02c0b3832ec35bce6f596512cb582",
+            "src/learn/components/lesson-labs/CapsuleDrawings.jsx": "f3af9a951878d7c9bb7118978e150417d1e69dbfc2319c68039065d0d45f764f",
+            "src/learn/components/lesson-labs/CapsuleFlowLabs.jsx": "5f8eace29b3d06d474fd2a8235f092ab588dc8df09a7a620fd1e6f3a0a1ebf16",
+            "src/learn/components/lesson-labs/CapsuleLabs.jsx": "6372fb2060909c3201bc598116c6459113a7ccd29609e0bcca3c63cf2bd3cfa2",
+            "src/learn/components/lesson-labs/capsule-flow.css": "a5f849a310b9d90a357c7e1cccca8b5691b20f2211a2d0110571e5b9f4f46485",
+            "src/learn/data/capsule-models.js": "cbfb2437d446868a51eed9a6e3ca97167cc5bcb7153d2a57faaced9687ced980",
+            "src/learn/data/capsule-measurements.json": "f393919e4f8e3ad4471f6c17220a56bae4b1099ba785967b928f110bfe9a9e03",
+            "public/learn-assets/capsule-networks/author-check-results.json": "535c6b6ce1cbcf1750e05e8366be1c193b93e5207c20eeefe7ccb031084e3123",
+            "public/learn-assets/capsule-networks/author-checks.py": "a7ab6cc2fc9d63b73de13e05c809d1e31162f7371bcea2846b1c7a772cbaac2a",
+            "public/learn-assets/capsule-networks/calculated-inputs.json": "c855aa2320a113349cddc33af15cd6b890d863edbc8bc8b894777768facc469a",
+            "public/learn-assets/capsule-networks/capsule-learning.py": "b1b66fa28e10828a41cff20a9acc8037d7e3558c416bc0a260718349e3da5648",
+            "public/learn-assets/capsule-networks/capsule-mechanics.py": "8837b425e43c09bb72064091108cdf07b50fd637fdc0f073e4ec81f12e69b039",
+            "public/learn-assets/capsule-networks/capsule_learning_import.py": "42c4a9daa70497764641a86ab4d715c2f0b465c070a37ac10ad255cd4d629783",
+            "public/learn-assets/capsule-networks/data-provenance.md": "cef1016444094b97c1ca4f369b16a67cd43a2271d3a3bf43201c51d0f9d80233",
+            "public/learn-assets/capsule-networks/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672",
+            "public/learn-assets/capsule-networks/frozen-model.f32": "6ddc09bb463b9ba876692ad070a61b319b5e5dbdf57c824af8bad3355ed78b59",
+            "public/learn-assets/capsule-networks/frozen-model.json": "b411af025ca40f6c8d52f4849476427b539f2bb707160614caa311f16de12633",
+            "public/learn-assets/capsule-networks/mechanics-results.json": "866ebe2dd806900da674fb0475ce708a680d2a2aaf4709218c134fdb3a10872f",
+            "public/learn-assets/capsule-networks/native-verification.json": "0b2e980945e8d868e4bf01f9e181695ecf67eed596e5e2f58a632587b7227a68",
+            "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+            "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+            "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+            "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-browser.json": "c409d2e4c64290658c945ecec5ed2dafa1e6702b664b0aba1a2a30dee7e3ca3a",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-build.json": "b359b70c19e9775063969477c32ea9f76deaa68470df01ee4b3ba70636bbbadb",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-models.json": "953928fd294e3c1989976bc000e7adb9baf74b767b24828a7b8fdf8e8624a9da",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-native.json": "2f9eed10d605317b2570db71c6db5b3cffb9082050ee6c6a9ada41cbd6609f4c",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-prototype-browser.json": "1b523cebc0cf0b4c31636a5325c00d5e3b5aad023ca65d33e0947958d4e79cc7",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-retained-models.json": "73f1318b3960b696a944a58bb7844c1f5a3779b087268ec0e6943656c34eb0a2",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-review-numerics.json": "9ea8fcd4221ae67bbd4a0ebb4c42fb643bb6eac605aafc181630b88f3c17070a",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-review.md": "70def39d8b24b04d2f4fc779430b490e88fd33ea8d06a83923080e4469ec0f21",
+            "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-scientific-dependencies.json": "9a83165dc6648be93e8250617ec575b531601963a0a66ececfe5bb7237c5cb8c",
+            "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z.json": "25c19a639b3d4d46a596effe0b2708bf298a97d29a117cef508188a46e57149f",
+            "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z-loading.json": "5f99e1b2f6d9417d01e0019b906bdb6f5b089d09a2b0d4c6fe9845b2d0a15d6a",
+            "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+            "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+            "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+            "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+            "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+            "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+            "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+            "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+            "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-classification-proposal.json": "de169b18a9b6530e99a500b4522ade6885cea897e05875a663a5a17c83842923",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-classification-independent-review-packet.json": "8362b8ac0842b692b697495e62007b467fbfc6586971225b35b677343e16e2a2",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-classification-independent-report-erratum.json": "4ed81a755eedb53d031da8e2d54d6f8ca6b246b35acf609adda0991466f55863",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-current-consumer-classification-acceptance.json": "5f18dd2294964119dae955f8f5ab2e6439c9f269704f681fe27d591d7c4949e2",
+            "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/current-consumer-capsule-networks.json": "7800aaafca45b41571fca5efc649cfd3a54b049dcf1daac36e197192a794b170"
+          },
+          "evidence": {
+            "independent": "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-review.md",
+            "integration": "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z.json",
+            "loading": "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z-loading.json",
+            "scientificReuse": "Unchanged programs/models/assets verified against all prior source-bound revisions; fresh topic checks retained in reading-flow receipts."
+          },
+          "dependencyBindings": [
+            {
+              "scope": "Added actual unchanged shared lesson opening, prose, heading, math, table and code-access render dependencies. Prior three-topic production integration tested this runtime; no shared or lesson bytes changed.",
+              "integration": "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z.json",
+              "date": "2026-10-05"
+            },
+            {
+              "scope": "Different-reviewed current consumer continuity; old operational runner is historical execution provenance, not a learner runtime dependency.",
+              "role": "historical-operational-execution",
+              "path": "scripts/verify-reading-flow-integration.cjs",
+              "sha256": "04bafcfe620596b470b16cabbb5f7abca1fcba0e753b27972040802bf3a176a7",
+              "sourceAvailable": false,
+              "equivalentToCurrentTool": false,
+              "record": "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-current-consumer-classification-acceptance.json",
+              "date": "2026-10-07",
+              "preserveOriginalCompletedAt": true
+            }
+          ],
+          "presentationReviews": [
+            {
+              "date": "2026-10-22",
+              "record": "docs/teaching/reader-text-size/presentation-review.json",
+              "review": "docs/teaching/reader-text-size/README.md",
+              "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+            },
+            {
+              "date": "2026-11-27",
+              "record": "docs/teaching/table-presentation/presentation-review.json",
+              "review": "docs/teaching/table-presentation/README.md",
+              "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+            },
+            {
+              "date": "2026-11-27",
+              "record": "docs/teaching/code-presentation/presentation-review.json",
+              "review": "docs/teaching/code-presentation/README.md",
+              "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+            }
+          ]
+        },
+        "nextAction": "Current revision complete; user acceptance separate. Continue the next unfinished authorized DL reading-flow revision in module order."
+      }
+    ]
+  }
+}

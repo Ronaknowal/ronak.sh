@@ -1,34 +1,56 @@
-# Splice-junction data and experiment provenance
+# The splice-junction data and how it was prepared
 
-Retrieved 13 September 2026 from the [official UCI dataset 69 page](https://archive.ics.uci.edu/dataset/69/molecular%2Bbiology%2Bsplice%2Bjunction%2Bgene%2Bsequences), whose current license is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source: primate GenBank 64.1 examples; donors Geoffrey Towell, Michiel Noordewier and Jude Shavlik. Preserve attribution and license with redistributed data. The original `splice.names` file was read in full and contains no conflicting use restriction. These are historical public DNA windows, not new patient records.
+## Where it comes from
 
-Official download: `https://archive.ics.uci.edu/static/public/69/molecular+biology+splice+junction+gene+sequences.zip`. Archive SHA-256: `3e7ce5dcbeec8c221f57dda495611b9d6ec9525551f445419f5c74cc38067e4e`. Only two byte-original members were retained:
+The data is [dataset 69 at the UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/69/molecular%2Bbiology%2Bsplice%2Bjunction%2Bgene%2Bsequences), downloaded on 13 September 2026. Geoffrey Towell, Michiel Noordewier and Jude Shavlik donated it. Its records come from primate genes in GenBank 64.1. The license is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so keep this credit if you share the data. These are old public DNA windows, not new patient records.
+
+The files came from the archive `https://archive.ics.uci.edu/static/public/69/molecular+biology+splice+junction+gene+sequences.zip`, whose SHA-256 was `3e7ce5dcbeec8c221f57dda495611b9d6ec9525551f445419f5c74cc38067e4e`. Only two of its files were kept. `splice.data` and `splice.names` are exact copies of the originals:
 
 | File | SHA-256 |
 | --- | --- |
 | splice.data | ebbae10c85d3c285e2a2489a37e42bc2ee8d91d15005e391a9962fa3389a114f |
 | splice.names | dd67d612a9c57a1230fbeed1e6e0a2130559f419b01765799627236bc7f6fff1 |
 
-There are 3,190 rows, each containing a class, instance identifier and 60 characters. Raw class counts are EI 767, IE 768 and N 1,655. Character counts: C 50,300; G 50,245; T 46,308; A 44,487; N 56; D 2; R 1; S 1. The metadata's 62 attributes include the label and identifier. Array indices 0–29 correspond to −30…−1 and indices 30–59 to +1…+30. Ambiguity symbols D=A/G/T, N=A/C/G/T, R=A/G and S=C/G remain separate tokens. Input N means an ambiguous base; output class N means neither boundary.
+## What a row contains
 
-Original metadata §3b interchanges donor/acceptor terminology; §4 gives the explicit EI=exon/intron and IE=intron/exon directions used here. The manuscript does not copy the misleading description of “superfluous DNA” being removed. Splicing processes RNA; the linked NHGRI background supports that correction.
+Each of the 3,190 rows has a class, a name and 60 characters. Indices 0 to 29 are positions −30 to −1, and indices 30 to 59 are positions +1 to +30. There is no position 0.
 
-## Processing and data roles
+- **EI** (767 rows): the centre is a boundary from exon to intron.
+- **IE** (768 rows): the centre is a boundary from intron to exon.
+- **N** (1,655 rows): neither.
 
-One-based source IDs identify raw lines. Group rows by exact DNA string: there are 3,005 distinct strings. One group, IDs 1022 (IE) and 1969 (N), has conflicting labels; exclude both. Keep the first source occurrence of every other sequence, removing 184 additional repeat rows and leaving 3,004 examples. Retained class counts are EI 679, IE 672 and N 1,653. The complete duplicate-group list is in `splice-results.json.data.duplicate_groups`.
+Besides A, C, G and T, 60 characters mark an uncertain base: D means A, G or T; N means any base; R means A or G; S means C or G. They stay separate input symbols. The input symbol N is not the class N.
 
-Before deduplication, parse the source-record prefix as text before `-DONOR-`, `-ACCEPTOR-` or `-NEG-`. Union prefixes connected by identical DNA strings. Use the resulting connected groups for role assignment, retaining the visible prefix relationships among different windows. This is a specified identifier rule, not a validated gene-family or patient identifier. Homology and other biological relationships can remain across apparently different groups.
+The original notes swap the words “donor” and “acceptor” in one place. This lesson uses only the directions EI and IE.
 
-`GroupShuffleSplit(test_size=.30, random_state=1991)` splits fit groups from the remainder. A second `GroupShuffleSplit(test_size=.5, random_state=1992)` divides the remainder into validation and assessment. Sizes are 2,128 / 460 / 416 rows and 1,008 / 216 / 216 groups. Corresponding EI/IE/N counts are [488,488,1152], [106,101,253] and [85,83,248]. Exact source IDs, group names and role lists are saved. The author checked that groups never overlap across roles. Every model uses these same roles and fixed encoding; identifiers are not input features.
+## How the rows were split
 
-## Executed experiment and retained outputs
+1. Rows with the same 60 characters were grouped. There are 3,005 different sequences.
+2. One sequence appears with two different classes (source rows 1022 and 1969). Both rows were removed.
+3. The first row of every other sequence was kept, which leaves 3,004 rows: 679 EI, 672 IE and 1,653 N.
+4. Rows whose names share the same source record were joined into groups. Sources that share a sequence were joined too.
+5. Whole groups were assigned to one role with scikit-learn’s `GroupShuffleSplit`. The first split used `test_size=.30, random_state=1991`. The second halved the remainder with `random_state=1992`.
 
-`splice_models.py` is complete instructional code. Four fits were declared before the run: linear-29, gated-29, ungated-29 and gated-71. All use 80 epochs, Adam at .003, batches of 128 and gradient clipping at 1. The earliest minimum validation cross-entropy selects the checkpoint. The gated model has width 16 and two blocks, each with one long filter, normalization and residual feed-forward updates. The ungated comparison retains nonlinear feed-forward layers but replaces q and k with ones. Nominal parameter counts are 1,443 for the linear model and 6,771 for each sequence model; unused projection branches in the ungated model mean nominal counts are not equal effective capacity.
+| Role | Rows | Groups | EI | IE | N |
+| --- | --- | --- | --- | --- | --- |
+| Fit | 2,128 | 1,008 | 488 | 488 | 1,152 |
+| Validation | 460 | 216 | 106 | 101 | 253 |
+| Assessment | 416 | 216 | 85 | 83 | 248 |
 
-`splice-results.json` retains the protocol, all 80 validation measurements per fit, selected epochs, role confusion matrices and metrics, and post-fit short-filter/gate-removal interventions. `splice-fits.npz` holds selected weights, buffers and role logits as arrays compatible with `allow_pickle=False`. Assessment data did not choose epochs; all fixed candidates are reported. Post-fit interventions are diagnostics, not separately retrained models or a selection for an assessment winner.
+No group appears in two roles. Every model uses this same split and the same symbol encoding. The row names and source identifiers are not input features. Related genes can still appear under different names, so this split does not show how a model works on a new gene family.
 
-`author_calculations.py` reloads every fit and checks all 460 saved validation logits per fit (maximum difference 0), role-group separation, direct/FFT output and gradient agreement, prefix causality and two actual sequence-edit fixtures. `author-results.json` retains these checks, source IDs, strings, logits, probabilities, the all-N response and actual fitted filters. Source row 3 is the worked example; source row 4 is the fresh investigation. Their synthetic AA edits have no measured biological label; the original label does not transfer to an edited sequence.
+## How the models were trained
 
-Native versions: Python 3.12.14, NumPy 2.3.5, PyTorch 2.14.0+cpu, scikit-learn 1.9.1, scipy 1.18.1; two CPU threads. All four fits and bounded author calculations actually executed. Position coordinates use a fixed reference length of 60. Prefix/future-edit float32 differences are approximately 2–3e−6; the direct/FFT double-precision gradient difference is 1.42e−14. No large pretrained HyenaDNA or StripedHyena download, million-token benchmark, browser lab, rendered review or formal phase-two campaign was performed.
+`splice_models.py` trains four models on the same split: a positional linear model (seed 29), a gated model (seeds 29 and 71) and an ungated model (seed 29). Each runs for 80 epochs with Adam, a learning rate of 0.003, batches of 128 and gradients clipped to norm 1. The epoch with the lowest validation loss is kept. The assessment rows played no part in that choice.
 
-The website and original JSX remain unchanged. Preserve this packet for implementation. Temporary primary-paper text can be removed after the research record closes. External paper or repository licenses do not automatically apply to future pretrained weights; inspect a chosen artifact's license if later using one.
+The linear model has 1,443 parameters and each sequence model has 6,771. The ungated model replaces q and k by 1, so some of its parameters have no effect.
+
+The run used Python 3.12.14, NumPy 2.3.5, PyTorch 2.14.0 (CPU), scikit-learn 1.9.1 and SciPy 1.18.1, with two CPU threads.
+
+## Files you can use
+
+- `splice-results.json`: the split, all validation losses, the chosen epochs and the errors. For the two gated models it also stores two checks on the assessment rows made after training: the same weights with the long filters cut to lags 0 to 4 (`lag_0_to_4`), and with q and k replaced by 1 (`gates_off`). These are diagnostics of the trained weights, not separately retrained models, and they played no part in choosing a model.
+- `splice-fits.npz`: the weights and scores of the four models.
+- `inspect_saved_models.py`: reloads the models, replaces two symbols in each validation window and checks that later symbols never change earlier outputs.
+
+Windows edited in the lesson have no measured class. The class recorded for a row belongs only to the window as it was observed.

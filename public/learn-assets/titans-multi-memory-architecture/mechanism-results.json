@@ -1415,6 +1415,5 @@
     "window_2048_layers_24_batch_4_kv_heads_8_head_dim_128_fp16_GiB": 0.75,
     "full_131072_layers_24_batch_4_kv_heads_8_head_dim_128_fp16_GiB": 48.0
   },
-  "decay_half_life_steps_alpha_001": 68.96756393652842,
-  "momentum_reversal_steps_eta_09": 7
+  "decay_half_life_steps_alpha_001": 68.96756393652842
 }

@@ -1,4 +1,4 @@
-"""Exact constructed attention fixtures; no fitted benchmark is generated here."""
+"""Small attention calculations with hand-chosen numbers; nothing is trained here."""
 from pathlib import Path
 import json
 import numpy as np
@@ -67,7 +67,7 @@ def main():
     contrast_values = VALUES.copy(); contrast_values[1] = [1., 2.]
     changed_keys = KEYS.copy(); changed_keys[1] = [2., 1.]
     same_values = np.tile([.5, .5], (3, 1))
-    fixtures = {"worked": calculate([1., 0.]), "fresh": calculate([.3, -.4]),
+    cases = {"worked": calculate([1., 0.]), "fresh": calculate([.3, -.4]),
         "fresh_key_edit": calculate([.3, -.4], keys=changed_keys),
         "fresh_value_edit": calculate([.3, -.4], values=changed_values),
         "fresh_value_contrast": calculate([.3, -.4], values=contrast_values),
@@ -75,13 +75,13 @@ def main():
         "fresh_zero_rate": calculate([.3, -.4], rate=0.),
         "equal_values": calculate([.3, -.4], values=same_values),
         "equal_values_query_changed": calculate([1.2, .5], values=same_values)}
-    assert fixtures["fresh"]["attention"] == fixtures["fresh_value_edit"]["attention"]
-    assert np.allclose(fixtures["equal_values"]["query_gradient"], 0.)
+    assert cases["fresh"]["attention"] == cases["fresh_value_edit"]["attention"]
+    assert np.allclose(cases["equal_values"]["query_gradient"], 0.)
     padded_keys = np.vstack([KEYS, [1e4, -1e4]])
     padded_values = np.vstack([VALUES, [1e3, 1e3]])
     padded = calculate([.3, -.4], keys=padded_keys, values=padded_values, valid=[1, 1, 1, 0])
-    assert np.allclose(padded["context"], fixtures["fresh"]["context"])
-    fixtures["masked_extra_null"] = padded
+    assert np.allclose(padded["context"], cases["fresh"]["context"])
+    cases["masked_extra_null"] = padded
     q1, q2, scalar_keys = .2, 1.1, np.array([-.7, .1, 1.3])
     linear1 = 2*q1+scalar_keys
     linear2 = 2*q2+scalar_keys
@@ -97,24 +97,21 @@ def main():
     ambiguity = {"values": alternative_values.tolist(), "weights_a": [.4, .4, .2], "weights_b": [.2, .2, .6],
                  "context_a": (np.array([.4, .4, .2])@alternative_values).tolist(),
                  "context_b": (np.array([.2, .2, .6])@alternative_values).tolist()}
-    # Fresh independent values and two distributions retain a deliberate exact affine dependence.
+    # Another set of values where two different share rows give the same context.
     fresh_values = np.array([[2., 1.], [0., 3.], [1., 2.]])
     ambiguity["fresh"] = {"values": fresh_values.tolist(), "weights_a": [.3, .3, .4], "weights_b": [.1, .1, .8],
                          "contexts": [(np.array(a)@fresh_values).tolist() for a in ([.3,.3,.4], [.1,.1,.8])]}
     pointer = {"source": ["Ada", "met", "Ada"], "attention": [.2, .3, .5], "p_generate": .4,
                "vocabulary": {"Ada": .1, "met": .6, "left": .3},
-               "output": {"Ada": .46, "met": .42, "left": .12},
-               "fresh": {"source": ["red", "blue", "red"], "attention": [.15, .25, .6],
-                         "p_generate": .2, "vocabulary": {"blue": .5, "green": .5},
-                         "output": {"red": .6, "blue": .3, "green": .1}}}
-    report = {"fixtures": fixtures, "cancellation": cancellation, "nonidentifiability": ambiguity,
+               "output": {"Ada": .46, "met": .42, "left": .12}}
+    report = {"cases": cases, "cancellation": cancellation, "nonidentifiability": ambiguity,
               "local_worked": local(3, 2), "local_worked_renormalized": local(3, 2, True),
               "local_fresh": local(2.5, 1.5), "local_fresh_shift": local(3.5, 1.5),
               "local_fresh_renormalized": local(2.5, 1.5, True),
               "pointer": pointer, "score_parameters_no_bias": {"query": 96, "memory": 192, "additive_hidden": 64,
                   "additive": 96*64+192*64+64, "general": 96*192, "difference": 64}}
     (ROOT/"analytic-results.json").write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
-    print(json.dumps({"worked": fixtures["worked"], "fresh": fixtures["fresh"],
+    print(json.dumps({"worked": cases["worked"], "fresh": cases["fresh"],
                       "local": report["local_fresh"]}, indent=2))
 
 if __name__ == "__main__":

@@ -1,0 +1,323 @@
+{
+ "practice": {
+  "p1": {
+   "initial": 1020,
+   "merge1": [
+    "a",
+    "a"
+   ],
+   "count1": 555,
+   "replacements1": 315,
+   "total1": 705,
+   "candidatesAfter1": [
+    [
+     "a+</w>",
+     120
+    ],
+    [
+     "aa+a",
+     120
+    ],
+    [
+     "aa+aa",
+     120
+    ],
+    [
+     "aa+c",
+     75
+    ],
+    [
+     "c+</w>",
+     75
+    ]
+   ],
+   "merge2": [
+    "a",
+    "</w>"
+   ],
+   "count2": 120,
+   "replacements2": 120,
+   "total2": 585,
+   "rows": [
+    [
+     "aaaaa",
+     "aa|aa|a</w>"
+    ],
+    [
+     "aac",
+     "aa|c|</w>"
+    ]
+   ],
+   "typedCharacters": 1019
+  },
+  "p2": {
+   "greedySteps": [
+    "unr",
+    "##ea",
+    null
+   ],
+   "output": [
+    "[UNK]"
+   ],
+   "labShowsOnePath": [
+    "un",
+    "##re",
+    "##ad"
+   ],
+   "paths": [
+    [
+     "un|##r|##e|##ad",
+     0.018
+    ],
+    [
+     "un|##re|##ad",
+     0.015
+    ],
+    [
+     "unr|##e|##ad",
+     0.05
+    ]
+   ]
+  },
+  "p3": {
+   "split": 0.15,
+   "mass": 0.35,
+   "post": {
+    "whole": 0.5714285714285715,
+    "split": 0.4285714285714286
+   },
+   "expected": {
+    "ab": 0.5714285714285715,
+    "a": 0.4285714285714286,
+    "b": 0.4285714285714286
+   },
+   "total": 1.4285714285714286,
+   "update": {
+    "ab": 0.4,
+    "a": 0.3,
+    "b": 0.3
+   }
+  },
+  "p4": {
+   "rankOrder": [
+    "a",
+    "bc",
+    "d",
+    "</w>"
+   ]
+  },
+  "leaks": []
+ },
+ "bpeLabGapsPostChange": {
+  "390": {
+   "screen": 844,
+   "trainerWorstGap": 772,
+   "nearLimit": [
+    {
+     "corpus": "default",
+     "s": 1,
+     "worst": 719,
+     "far": [
+      [
+       "low low low low low ",
+       "TABLE",
+       719
+      ],
+      [
+       "Explore overlapping ",
+       "TABLE",
+       594
+      ],
+      [
+       "range",
+       "FIGURE:bpe-word-segments",
+       511
+      ]
+     ]
+    },
+    {
+     "corpus": "default",
+     "s": 2,
+     "worst": 719,
+     "far": [
+      [
+       "low low low low low ",
+       "TABLE",
+       719
+      ],
+      [
+       "Explore overlapping ",
+       "TABLE",
+       594
+      ],
+      [
+       "range",
+       "FIGURE:bpe-word-segments",
+       511
+      ]
+     ]
+    },
+    {
+     "corpus": "default",
+     "s": 3,
+     "worst": 772,
+     "far": [
+      [
+       "low low low low low ",
+       "TABLE",
+       772
+      ],
+      [
+       "Explore overlapping ",
+       "TABLE",
+       647
+      ],
+      [
+       "Reset corpus",
+       "TABLE",
+       551
+      ]
+     ]
+    },
+    {
+     "corpus": "default",
+     "s": 4,
+     "worst": 719,
+     "far": [
+      [
+       "low low low low low ",
+       "TABLE",
+       719
+      ],
+      [
+       "Explore overlapping ",
+       "TABLE",
+       594
+      ],
+      [
+       "range",
+       "FIGURE:bpe-word-segments",
+       511
+      ]
+     ]
+    },
+    {
+     "corpus": "default",
+     "s": 5,
+     "worst": 719,
+     "far": [
+      [
+       "low low low low low ",
+       "TABLE",
+       719
+      ],
+      [
+       "Explore overlapping ",
+       "TABLE",
+       594
+      ],
+      [
+       "range",
+       "FIGURE:bpe-word-segments",
+       511
+      ]
+     ]
+    }
+   ],
+   "encoderWorstGap": 217
+  },
+  "768": {
+   "screen": 1024,
+   "trainerWorstGap": 559,
+   "nearLimit": [],
+   "encoderWorstGap": 217
+  },
+  "1280": {
+   "screen": 900,
+   "trainerWorstGap": 463,
+   "nearLimit": [],
+   "encoderWorstGap": 217
+  }
+ },
+ "layout": {
+  "390": {
+   "katex": [],
+   "prose": "32px",
+   "update": "32px",
+   "cards": [
+    [
+     350,
+     350,
+     "block"
+    ]
+   ],
+   "html": "32px",
+   "doc": [
+    390,
+    390
+   ],
+   "runons": [
+    "s.Wh",
+    "s.Bp"
+   ],
+   "exampleNames": [],
+   "words": []
+  },
+  "768": {
+   "katex": [],
+   "prose": "32px",
+   "update": "32px",
+   "cards": [
+    [
+     691,
+     691,
+     "block"
+    ]
+   ],
+   "html": "32px",
+   "doc": [
+    768,
+    768
+   ],
+   "runons": [
+    "s.Wh",
+    "s.Bp"
+   ],
+   "exampleNames": [],
+   "words": []
+  },
+  "1280": {
+   "katex": [],
+   "prose": "32px",
+   "update": "32px",
+   "cards": [
+    [
+     760,
+     760,
+     "table-row"
+    ]
+   ],
+   "html": "32px",
+   "doc": [
+    1280,
+    1280
+   ],
+   "runons": [
+    "s.Wh",
+    "s.Bp"
+   ],
+   "exampleNames": [],
+   "words": []
+  }
+ },
+ "labelcheck": {
+  "390": "390 page svgs 8 texts 74 issues 0\n390 lab 0 low × 5low</w>lower × 2lower</w>newest × states 7 issues 0\n390 lab 1 “lowest” with ranks 0–4lowest</w>Ranks a states 5 issues 0\n390 lab 2 Input spellingabcGreedy outputab##cPosit states 5 issues 0\n390 lab 3 abab012ab: weight 0.693.75% share among  states 6 issues 0\nerrors 0\n",
+  "768": "768 page svgs 8 texts 74 issues 0\n768 lab 0 low × 5low</w>lower × 2lower</w>newest × states 7 issues 0\n768 lab 1 “lowest” with ranks 0–4lowest</w>Ranks a states 5 issues 0\n768 lab 2 Input spellingabcGreedy outputab##cPosit states 5 issues 0\n768 lab 3 abab012ab: weight 0.693.75% share among  states 6 issues 0\nerrors 0\n",
+  "1280": "1280 page svgs 8 texts 74 issues 0\n1280 lab 0 low × 5low</w>lower × 2lower</w>newest × states 7 issues 0\n1280 lab 1 “lowest” with ranks 0–4lowest</w>Ranks a states 5 issues 0\n1280 lab 2 Input spellingabcGreedy outputab##cPosit states 5 issues 0\n1280 lab 3 abab012ab: weight 0.693.75% share among  states 6 issues 0\nerrors 0\n"
+ },
+ "reviewerGapScript": {
+  "390": "width 390 font 32px controls 13 errors 0 \n  FAR-OWN \"White outlines trace next pair e + s (weighted cou\" | Explore overlapping pairs | max 874 out 0 FIGURE.subword-figure:874:aaaa × 2aaaa</w>White outlines trace nex\n  FAR-OWN \"White outlines trace next pair a + a (weighted cou\" | Reset corpus | max 917 out 0 TABLE.:917:Which neighbors occur most often? Equal \n  NOCHANGE \"A suffix failed, so the entire word becomes [UNK].\" | Remove ##c | max 0 out 0 \n",
+  "768": "width 768 font 32px controls 13 errors 0 \n  NOCHANGE \"A suffix failed, so the entire word becomes [UNK].\" | Remove ##c | max 0 out 0 \n",
+  "1280": "width 1280 font 32px controls 13 errors 0 \n  NOCHANGE \"A suffix failed, so the entire word becomes [UNK].\" | Remove ##c | max 0 out 0 \n"
+ }
+}

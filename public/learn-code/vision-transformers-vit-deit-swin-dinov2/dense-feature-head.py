@@ -1,8 +1,7 @@
-"""A complete local affine patch head, matched Linear route and resize check.
+"""Apply one shared linear head to every patch feature, then resize its scores.
 
-The backbone's features are supplied, not trained here. Float32/64 tensors share
-dtype/device. Returned arrays are B,C,h,w coarse scores and B,C,H,W fine scores.
-No weights/data are downloaded and no files are written.
+Run: python dense-feature-head.py (PyTorch, CPU). Nothing is trained or downloaded.
+Features have shape (batch, rows, columns, width); scores have channels first.
 """
 from numbers import Integral
 import torch
@@ -11,7 +10,7 @@ from torch.nn import functional as F
 
 
 def dense_affine_head(features, weight, bias, output_size):
-    """Explicit shared affine map followed by documented bilinear interpolation."""
+    """Shared linear map and bias at every patch, then bilinear interpolation."""
     if not all(isinstance(value, torch.Tensor) for value in (features, weight, bias)):
         raise TypeError("features, weight and bias must be tensors")
     if features.ndim != 4 or any(size <= 0 for size in features.shape):
@@ -57,7 +56,7 @@ def main():
     library = F.interpolate(ordinary(features).permute(0, 3, 1, 2), size=(4, 4),
                             mode="bilinear", align_corners=False)
     torch.testing.assert_close(fine, library, rtol=0, atol=1e-14)
-    # A fixed nonuniform probe compares all operand gradients, not only shapes.
+    # Weight the 16 outputs unequally so the gradients are compared in full.
     probe = torch.arange(16, dtype=torch.float64).reshape(1, 1, 4, 4) / 16
     explicit_gradients = torch.autograd.grad((fine * probe).sum(), (features, weight, bias))
     library_gradients = torch.autograd.grad((library * probe).sum(),
@@ -66,7 +65,7 @@ def main():
         torch.testing.assert_close(actual, reference, rtol=0, atol=1e-13)
     print("Coarse scores:", coarse.detach().tolist())
     print("Fine scores:", fine.detach().tolist())
-    print("All matched input/weight/bias gradients agree. No task was trained.")
+    print("Feature, weight and bias gradients agree with nn.Linear.")
 
 
 if __name__ == "__main__":

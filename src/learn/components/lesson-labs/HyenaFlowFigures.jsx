@@ -1,82 +1,338 @@
-import { Matrix, Plot, Stems, DnaStrip, Probabilities, Values, f, vec } from './HyenaPrimitives.jsx';
-import { directConvolution, fullConvolution, circularConvolution, toeplitz, gatedConvolution, gatePaths, modalFilter, modalScan, finiteTruncation } from '../../data/hyena-convolution-models.js';
+import { Arc, Arrow, Bars, DnaStrip, Drawing, Label, Matrix, Op, Plot, Route, Stems, Value, computed, f, gradient, input, learned, short } from './HyenaDrawingKit.jsx';
+import { circularConvolution, finiteTruncation, fullConvolution, gatedConvolution, gatePaths, modalFilter, modalScan, toeplitz } from '../../data/hyena-convolution-models.js';
 import { hyenaExamples as examples } from '../../data/hyena-example-inputs.js';
-import './hyena-flow.css';
 
-const input='#79c8e8', learned='#e6bb60', computed='#c5a5e8', forward='#858585', gradient='#f09a68';
-export function HyenaDrawing({label,width=300,height,children}) {
-  return <figure className="hy-flow-drawing"><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>{children}</svg></figure>;
-}
-export function HyenaArrow({x1,y1,x2,y2,color=forward,dashed=false}) {
-  const a=Math.atan2(y2-y1,x2-x1);
-  return <g fill={color} stroke={color}><line x1={x1} y1={y1} x2={x2} y2={y2} strokeDasharray={dashed?'4 3':undefined}/><path d={`M${x2},${y2}L${x2-6*Math.cos(a-.5)},${y2-6*Math.sin(a-.5)}L${x2-6*Math.cos(a+.5)},${y2-6*Math.sin(a+.5)}Z`}/></g>;
-}
-export function HyenaValue({x,y,value,label,color=computed}) {
-  return <g><circle cx={x} cy={y} r="18" fill="#111" stroke={color}/><text x={x} y={y+4} textAnchor="middle" fill={color}>{value}</text>{label&&<text x={x} y={y-26} textAnchor="middle">{label}</text>}</g>;
-}
-export function HyenaOp({x,y,symbol,width=36,color='#dedede'}) {
-  return <g><rect x={x-width/2} y={y-15} width={width} height="30" rx="6" fill="#111" stroke={color}/><text x={x} y={y+4} textAnchor="middle">{symbol}</text></g>;
-}
-function Strip({values,label,color=input}) {
- return <figure className="hy-flow-strip" aria-label={label}><p style={{color}}>{label}</p><div>{values.map((v,i)=><span key={i}><small>position{i}</small><b style={{borderColor:color,color}}>{f(v,3)}</b></span>)}</div></figure>;
-}
-export function DelayAddressFigure(){return <div className="hy-flow-pair"><HyenaDrawing label="Three-position fixed delay" height={205}><text x="8" y="18">Copy at a fixed distance</text>{[4,7,2].map((v,i)=><g key={i}><HyenaValue x={35+95*i} y={55} value={v} label={`input ${i}`} color={input}/><HyenaArrow x1={35+95*i} y1={73} x2={35+95*i} y2={142}/><text x={46+95*i} y="112">lag 3</text><HyenaValue x={35+95*i} y={160} value={v} label={null}/></g>)}<text x="8" y="199">Outputs at positions 3, 4, 5</text></HyenaDrawing><HyenaDrawing label="Content addresses the matching association" height={205}><text x="8" y="18">Find the matching key</text><HyenaValue x={38} y={70} value="A:7" color={input}/><HyenaValue x={132} y={70} value="B:2" color={input}/><HyenaValue x={252} y={70} value="B?" color={input}/><HyenaArrow x1={132} y1={89} x2={210} y2={151}/><text x="8" y="124">Match B, then read its value</text><HyenaValue x={230} y={169} value="2"/><text x="8" y="199">Reordering changes distance, not key</text></HyenaDrawing></div>}
-export function EchoFigure(){return <div className="hy-flow-pair"><HyenaDrawing label="A unit impulse reveals four filter coefficients" height={255}><text x="8" y="18">One pulse leaves an echo</text><HyenaValue x={150} y={60} value="1" color={input} label="input at 0"/>{[1,.5,.25,.125].map((h,r)=><g key={r}><HyenaArrow x1={150} y1={78} x2={35+75*r} y2={173}/><text x={35+75*r} y="158" textAnchor="middle" fill={learned}>lag {r}</text><HyenaValue x={35+75*r} y={194} value={f(h,3)}/><text x={35+75*r} y="244" textAnchor="middle">output {r}</text></g>)}</HyenaDrawing><ContributionsDrawing u={[1,2,3,4]} h={[1,.5,.25,.125]} t={2}/></div>}
-export function ContributionsDrawing({u,h,t,circular=false}) {
- const terms=h.map((a,r)=>{const j=circular?(t-r+u.length)%u.length:t-r;return {r,j,a,v:j>=0?u[j]:0,valid:j>=0,wrap:circular&&t-r<0}});
- return <HyenaDrawing label={`Contributions reaching output ${t}`} height={85+terms.length*64}><text x="8" y="18">Receiver {t}: add delayed contributions</text>{terms.map((s,i)=><g key={s.r}><HyenaValue x={35} y={58+64*i} value={s.valid?f(s.v,3):'0'} color={input}/><text x="8" y={88+64*i}>{s.valid?`u[${s.j}]`:'outside'}</text><HyenaArrow x1={53} y1={58+64*i} x2={111} y2={58+64*i} color={s.wrap?gradient:forward}/><text x="79" y={48+64*i} textAnchor="middle" fill={learned}>h{s.r}={f(s.a,3)}</text><HyenaOp x={130} y={58+64*i} symbol="×"/><HyenaArrow x1={148} y1={58+64*i} x2={200} y2={58+64*i}/><HyenaValue x={224} y={58+64*i} value={f(s.a*s.v,3)}/><text x="268" y={63+64*i}>+</text></g>)}<text x="8" y={70+64*terms.length} fill={computed}>Sum = {f(terms.reduce((s,a)=>s+a.a*a.v,0),6)}</text></HyenaDrawing>
-}
-export function ToeplitzFigure(){return <Matrix title="Equal lags repeat along diagonals" values={toeplitz([1,.5,.25,.125],4)} selected={[2,0]} causal/>}
-export function FourierBasisFigure(){const rows=[[1,1,1,1],[1,0,-1,0],[0,1,0,-1],[1,-1,1,-1]],names=['DC: constant','cosine: one cycle','sine: one cycle','Nyquist: alternating'];return <div className="hy-flow-pair">{rows.map((v,i)=><HyenaDrawing key={i} label={names[i]} height={155}><text x="8" y="18">{names[i]}</text><line x1="20" y1="82" x2="285" y2="82" stroke={forward}/>{v.map((a,j)=><g key={j}><line x1={35+j*75} x2={35+j*75} y1="82" y2={82-a*38} stroke={computed} strokeWidth="3"/><circle cx={35+j*75} cy={82-a*38} r="4" fill={computed}/><text x={35+j*75} y="142" textAnchor="middle">t={j}: {a}</text></g>)}</HyenaDrawing>)}</div>}
-export function FourierPipelineFigure(){return <HyenaDrawing label="Two transforms, matching complex frequency products and inverse transform" height={395}><text x="8" y="18">Samples become frequency coordinates</text><HyenaValue x={65} y={62} value="u" label="input" color={input}/><HyenaValue x={230} y={62} value="h" label="filter" color={learned}/><HyenaArrow x1={65} y1={80} x2={65} y2={119}/><HyenaArrow x1={230} y1={80} x2={230} y2={119}/><HyenaOp x={65} y={137} symbol="FFT"/><HyenaOp x={230} y={137} symbol="FFT"/><HyenaArrow x1={65} y1={155} x2={65} y2={197}/><HyenaArrow x1={230} y1={155} x2={230} y2={197}/><text x="65" y="218" textAnchor="middle" fill={computed}>a + ib</text><text x="230" y="218" textAnchor="middle" fill={computed}>c + id</text><HyenaArrow x1={82} y1={228} x2={130} y2={260}/><HyenaArrow x1={212} y1={228} x2={169} y2={260}/><HyenaOp x={150} y={278} symbol="×"/><text x="8" y="314">(ac − bd) + i(ad + bc), per bin</text><HyenaArrow x1={150} y1={293} x2={150} y2={331}/><text x="150" y="350" textAnchor="middle">inverse FFT → samples → crop</text><text x="8" y="373">Pad → transform → crop</text></HyenaDrawing>}
-export function PaddingFigure(){const full=fullConvolution([1,2,3,4],[1,.5,.25,.125]);return <><div className="hy-flow-pair"><HyenaDrawing label="Linear convolution has seven independent positions" height={285}><text x="8" y="18">Linear support: 4 + 4 − 1 = 7</text>{full.map((v,i)=><g key={i}><HyenaValue x={45+(i%4)*70} y={70+Math.floor(i/4)*85} value={f(v,3)} label={`t=${i}`}/></g>)}<text x="8" y="228">P=8 adds one zero slot after the tail</text><text x="8" y="255">Crop only after preventing wrap</text></HyenaDrawing><HyenaDrawing label="Circular convolution wraps tail onto early positions" height={285}><circle cx="150" cy="144" r="84" fill="none" stroke={forward}/>{circularConvolution([1,2,3,4],[1,.5,.25,.125]).map((v,i)=>{const a=i*Math.PI/2-Math.PI/2;return <g key={i}><HyenaValue x={150+84*Math.cos(a)} y={144+84*Math.sin(a)} value={f(v,3)} color={computed}/><text x={150+116*Math.cos(a)} y={148+116*Math.sin(a)} textAnchor="middle">{i}</text></g>})}<text x="150" y="140" textAnchor="middle">t modulo 4</text><text x="150" y="164" textAnchor="middle">4→0, 5→1, 6→2</text><text x="8" y="274">Tail is added to the wrong early slots</text></HyenaDrawing></div></>}
-export function GateDrawing({v=[1,2,3,4],k=[1,0,-1,2],q=[1,2,-1,.5],h=[1,.5,.25,.125]}){const r=gatedConvolution(v,h,q,k);return <><div className="hy-flow-pair"><Strip label="Value v · cyan input" values={v}/><Strip label="Sender k · cyan editable input" values={k}/></div><HyenaDrawing label="Sending gates multiply values before filtering; receiving gates multiply afterwards" height={395}><text x="8" y="18">At each position: two multiplications</text><HyenaValue x={45} y={70} value="v" color={input}/><HyenaValue x={160} y={70} value="k" color={input}/><HyenaArrow x1={45} y1={88} x2={75} y2={130}/><HyenaArrow x1={160} y1={88} x2={111} y2={130}/><HyenaOp x={93} y={147} symbol="⊗"/><HyenaArrow x1={93} y1={162} x2={93} y2={190}/><text x="8" y="218" fill={computed}>Transmitted values · see exact trace below</text><HyenaArrow x1={93} y1={222} x2={93} y2={245}/><HyenaOp x={93} y={264} symbol="Σh"/><HyenaValue x={240} y={264} value="q" color={input}/><HyenaArrow x1={111} y1={264} x2={146} y2={294}/><HyenaArrow x1={224} y1={279} x2={180} y2={294}/><HyenaOp x={165} y={310} symbol="⊗"/><HyenaArrow x1={165} y1={325} x2={165} y2={353}/><HyenaValue x={165} y={376} value="y" label="final output"/></HyenaDrawing><Values caption="Trace the same signed route" rows={[["Sender k × value v",vec(r.transmitted)],["After long filter",vec(r.filtered)],["Receiver q × filtered",vec(r.output)]]}/></>}
-export function GateRailsFigure(){return <GateDrawing/>}
-export function CoefficientFigure(){const r=gatedConvolution([1,2,3,4],[1,.5,.25,.125],[1,2,-1,.5],[1,0,-1,2]);return <><Matrix title="Receiver row t, sender column j: qₜ hₜ₋ⱼ kⱼ" values={r.matrix} selected={[3,2]} causal/><HyenaDrawing label="Signed coefficient multiplies one value" height={175}><HyenaValue x={40} y={60} value="−.25" label="coefficient"/><HyenaValue x={165} y={60} value="3" label="v₂" color={input}/><HyenaArrow x1={58} y1={60} x2={84} y2={102}/><HyenaArrow x1={165} y1={78} x2={115} y2={102}/><HyenaOp x={100} y={120} symbol="×"/><HyenaArrow x1={118} y1={120} x2={206} y2={120}/><text x="222" y="125">−.75</text><text x="8" y="165">.5 × .5 × (−1) = −.25</text></HyenaDrawing></>}
-export function PathGeometry({t=3,j=0,paths}){return <HyenaDrawing label={`Intermediate paths from sender ${j} to receiver ${t}`} height={95+paths.length*85}><text x="8" y="18">A second filter creates routes through m</text>{paths.map((s,i)=><g key={s.m}><HyenaValue x={30} y={65+i*85} value={j} label="j" color={input}/><HyenaArrow x1={48} y1={65+i*85} x2={124} y2={65+i*85}/><text x="85" y={54+i*85} textAnchor="middle" fill={learned}>φ={f(s.factors[3],3)}</text><HyenaValue x={146} y={65+i*85} value={s.m} label={`k=${f(s.factors[2],3)}`}/><HyenaArrow x1={164} y1={65+i*85} x2={232} y2={65+i*85}/><text x="198" y={54+i*85} textAnchor="middle" fill={learned}>h={f(s.factors[1],3)}</text><HyenaValue x={256} y={65+i*85} value={t} label={`q=${f(s.factors[0],3)}`}/><text x="8" y={98+i*85}>Route coefficient = {f(s.coefficient,6)}</text></g>)}<text x="8" y={80+paths.length*85}>Sum of routes = {f(paths.reduce((a,b)=>a+b.coefficient,0),8)}</text></HyenaDrawing>}
-export function HierarchyFigure(){return <PathGeometry j={1} t={3} paths={gatePaths([1,-.25,.5,0],[1,-.5,2,1],[.5,1,0,-1],[1,-.5,0,0],3,1)}/>}
-export function FilterNetworkFigure(){return <><HyenaDrawing label="Fixed lag coordinates create nine features" height={155}><text x="8" y="18">Lag r uses a fixed ruler: s=r/59</text><line x1="25" x2="275" y1="52" y2="52" stroke={input}/>{[0,1,30,59].map(r=><g key={r}><line x1={25+250*r/59} x2={25+250*r/59} y1="46" y2="58" stroke={input}/><text x={25+250*r/59} y="82" textAnchor="middle">{r}</text></g>)}<text x="8" y="115">s; sine/cosine pairs at 1, 2, 4, 8</text><text x="8" y="145">Nine numbers describe the same lag</text></HyenaDrawing><div className="hy-flow-pair"><HyenaDrawing label="Dense filter generator has widths nine, thirty-two and sixteen" height={305}><text x="8" y="18">One shared filter network</text>{[[45,9,input],[150,32,computed],[255,16,computed]].map(([x,n,c],l)=><g key={x}><text x={x} y="53" textAnchor="middle">{n} units</text>{[0,1,2,3].map(i=><g key={i}>{l<2&&[0,1,2,3].map(j=><line key={j} x1={x+12} x2={x+93} y1={90+i*45} y2={90+j*45} stroke={learned} opacity=".28"/>)}<circle cx={x} cy={90+i*45} r="12" fill="#111" stroke={c}/></g>)}<text x={x} y="268" textAnchor="middle">{l===0?'features':l===1?'sine':'raw h'}</text></g>)}<text x="8" y="302">Four units shown per layer; others omitted</text></HyenaDrawing><HyenaDrawing label="A positive learned envelope multiplies the signed raw coefficient" height={305}><HyenaValue x={65} y={70} value="raw" label="signed"/><HyenaValue x={235} y={70} value="exp" label="positive envelope" color={learned}/><HyenaArrow x1={65} y1={88} x2={130} y2={166}/><HyenaArrow x1={235} y1={88} x2={169} y2={166}/><HyenaOp x={150} y={185} symbol="⊗"/><HyenaArrow x1={150} y1={200} x2={150} y2={244}/><HyenaValue x={150} y={267} value="hᵣ"/><text x="8" y="136">Envelope = exp(−s softplus(a))</text></HyenaDrawing></div></>}
-export function CoordinateFigure(){const h=(r,d)=>Math.exp(-r/d)*Math.cos(2*Math.PI*r/d);return <Plot title="Appending samples must not move the old lag ruler" xLabel="lag r" yLabel="coefficient" series={[{label:'Fixed ruler r/7',values:Array.from({length:8},(_,r)=>[r,h(r,7)])},{label:'Rescaled ruler r/3',values:Array.from({length:4},(_,r)=>[r,h(r,3)])}]}/>}
-export function GradientFigure(){return <HyenaDrawing label="A squared loss sends gradients back to the filter coefficients" height={285}><text x="8" y="18">Two coefficients share one error</text><HyenaValue x={40} y={70} value="2" label="current u₁" color={input}/><HyenaValue x={230} y={70} value="1" label="old u₀" color={input}/><HyenaArrow x1={40} y1={88} x2={120} y2={150}/><HyenaArrow x1={230} y1={88} x2={159} y2={150}/><text x="35" y="117" fill={learned}>× .5</text><text x="235" y="117" fill={learned}>× .25</text><HyenaOp x={140} y={168} symbol="+"/><text x="8" y="206">y=1.25; target=2; error=−.75</text><HyenaArrow x1={121} y1={166} x2={39} y2={132} color={gradient} dashed/><HyenaArrow x1={157} y1={168} x2={235} y2={132} color={gradient} dashed/><text x="8" y="242" fill={gradient}>∂ℒ/∂h = −.75 × [2,1] = [−1.5,−.75]</text><text x="8" y="277">Step .1: h=[.65,.325]; new y=1.625</text></HyenaDrawing>}
-export function GatedBackwardFigure(){return <HyenaDrawing label="Four reverse branches reach q, k, v and h" height={370}><text x="8" y="18">Each multiply has two gradient paths</text><HyenaValue x={40} y={60} value="k" color={input}/><HyenaValue x={245} y={60} value="v" color={input}/><HyenaArrow x1={40} y1={78} x2={130} y2={105}/><HyenaArrow x1={245} y1={78} x2={169} y2={105}/><HyenaOp x={150} y={124} symbol="⊗"/><HyenaArrow x1={150} y1={139} x2={150} y2={190}/><HyenaValue x={45} y={210} value="h" color={learned}/><HyenaArrow x1={63} y1={210} x2={132} y2={210}/><HyenaOp x={150} y={210} symbol="Σh"/><HyenaArrow x1={150} y1={225} x2={150} y2={284}/><HyenaValue x={245} y={302} value="q" color={input}/><HyenaArrow x1={227} y1={302} x2={168} y2={302}/><HyenaOp x={150} y={302} symbol="⊗"/><HyenaArrow x1={150} y1={317} x2={150} y2={350}/><text x="167" y="358">output → loss</text><HyenaArrow x1={178} y1={321} x2={245} y2={320} color={gradient} dashed/><text x="240" y="357" fill={gradient}>dq</text><HyenaArrow x1={174} y1={279} x2={174} y2={214} color={gradient} dashed/><HyenaArrow x1={125} y1={228} x2={44} y2={228} color={gradient} dashed/><text x="32" y="258" fill={gradient}>dh</text><HyenaArrow x1={176} y1={189} x2={176} y2={131} color={gradient} dashed/><HyenaArrow x1={130} y1={105} x2={41} y2={78} color={gradient} dashed/><HyenaArrow x1={170} y1={107} x2={247} y2={78} color={gradient} dashed/><text x="13" y="40" fill={gradient}>dk</text><text x="268" y="40" fill={gradient}>dv</text></HyenaDrawing>}
-function Tensor({rows,cols,label,rowLabel="positions",color=computed}){return <HyenaDrawing label={label} height={165}><text x="8" y="18">{label}</text>{Array.from({length:Math.min(rows,4)},(_,r)=>Array.from({length:Math.min(cols,8)},(_,c)=><rect key={`${r}-${c}`} x={20+c*29} y={38+r*20} width="24" height="15" fill={`${color}25`} stroke={color}/>))}<text x="8" y="123">Rows: {rowLabel}; columns: {rowLabel==="reshape index a"?"index b":"features"}</text><text x="8" y="145">Cutaway: remaining rows/columns omitted</text></HyenaDrawing>}
-export function TokenLookupFigure(){return <HyenaDrawing label="A token ID selects one learned row and returns sixteen features" height={385}><text x="8" y="18">One position: symbol A has token ID0</text><HyenaValue x={48} y={63} value="0" color={input}/><HyenaArrow x1={66} y1={63} x2={109} y2={63}/>{['A','C','G','T','D','N','R','S'].map((symbol,r)=><g key={symbol}><text x="101" y={69+r*25} textAnchor="end" fill={input}>{symbol}</text>{Array.from({length:8},(_,c)=><rect key={c} x={113+c*22} y={53+r*25} width="18" height="20" fill="#e6bb6025" stroke={r===0?'white':learned} strokeWidth={r===0?2:1}/>)}</g>)}<text x="8" y="280">8 learned rows · first8 of16 columns drawn</text><path d="M295 63 L295 310 L170 310" stroke={forward} fill="none"/><HyenaArrow x1={170} y1={310} x2={170} y2={333}/><HyenaValue x={170} y={353} value="x₀"/><text x="8" y="380">Selected row becomes position0's features</text></HyenaDrawing>}
-export function SequenceBlockFigure(){return <><TokenLookupFigure/><div className="hy-flow-pair"><Tensor rows={60} cols={1} label="60 token IDs · eight possible symbols" color={input}/><Tensor rows={8} cols={16} label="Learned lookup: 8 symbols × width16" rowLabel="input symbols" color={learned}/><Tensor rows={60} cols={16} label="60 positions × width16 · per example"/><Tensor rows={60} cols={48} label="Projection expands width16 → width48"/></div><HyenaDrawing label="Feed-forward activations expand from sixteen to thirty-two features and contract back" height={420}><text x="8" y="18">Same positions · changing feature width</text>{[16,32,16].map((n,l)=><g key={l}><text x="8" y={53+l*127}>Width{n}: {l===1?'hidden GELU':'features'}</text>{Array.from({length:3},(_,r)=>Array.from({length:n},(_,c)=><rect key={`${r}-${c}`} x={25+c*7.5} y={65+l*127+r*10} width="6" height="8" fill="#c5a5e825" stroke={computed}/>))}{l<2&&<><HyenaArrow x1={145} y1={100+l*127} x2={145} y2={142+l*127}/><text x="165" y={129+l*127} fill={learned}>Linear{n}→{l===0?32:16}</text></>}</g>)}<text x="8" y="417">Every column drawn; rows0–2 of60 shown</text></HyenaDrawing><HyenaDrawing label="Connected residual block with three short streams, long filter, local skip and width-changing feed-forward network" height={1240}>
-<text x="8" y="18">One full block · main stream width16</text>
-<HyenaValue x={150} y={60} value="X" label="input features" color={input}/>
-<path d="M132 60 L10 60 L10 764 L135 764" stroke={forward} fill="none"/><HyenaArrow x1={110} y1={764} x2={135} y2={764}/><text x="17" y="695">first residual</text>
-<HyenaArrow x1={150} y1={78} x2={150} y2={111}/><HyenaOp x={150} y={128} symbol="LayerNorm" width={100}/>
-<HyenaArrow x1={150} y1={143} x2={150} y2={174}/><HyenaOp x={150} y={193} symbol="Linear16→48" width={116}/><text x="150" y="224" textAnchor="middle" fill={learned}>48×16 weights + 48 biases</text>
-{['q','k','v'].map((name,i)=><g key={name}><HyenaArrow x1={150} y1={230} x2={40+i*108} y2={252}/><HyenaValue x={40+i*108} y={273} value={name} label={null}/><HyenaArrow x1={40+i*108} y1={291} x2={40+i*108} y2={315}/><HyenaOp x={40+i*108} y={333} symbol="3 taps" width={65}/><text x={40+i*108} y="366" textAnchor="middle">width16</text></g>)}
-<text x="8" y="397">Each channel: old, previous, current taps</text>
-<HyenaArrow x1={148} y1={350} x2={177} y2={416}/><HyenaArrow x1={256} y1={350} x2={210} y2={416}/><HyenaOp x={194} y={434} symbol="⊗"/><HyenaArrow x1={194} y1={449} x2={194} y2={476}/><HyenaValue x={194} y={497} value="z" label="k ⊙ v"/>
-<HyenaArrow x1={178} y1={510} x2={151} y2={539}/><HyenaOp x={151} y={558} symbol="Σ h" width={60}/><text x="53" y="550" fill={learned}>long filter</text>
-<HyenaArrow x1={210} y1={509} x2={265} y2={539}/><HyenaOp x={265} y={558} symbol="×b" width={46}/><text x="260" y="596" textAnchor="middle" fill={learned}>local skip b</text>
-<HyenaArrow x1={151} y1={573} x2={173} y2={609}/><HyenaArrow x1={265} y1={573} x2={211} y2={609}/><HyenaOp x={194} y={628} symbol="⊕"/>
-<path d="M40 350 L40 658 L135 658" stroke={forward} fill="none"/><HyenaArrow x1={117} y1={658} x2={135} y2={658}/><HyenaArrow x1={194} y1={643} x2={171} y2={652}/><HyenaOp x={153} y={671} symbol="⊗"/>
-<HyenaArrow x1={153} y1={686} x2={153} y2={704}/><HyenaOp x={153} y={720} symbol="Linear16→16" width={113}/><HyenaArrow x1={153} y1={735} x2={153} y2={747}/><HyenaOp x={153} y={764} symbol="⊕"/>
-<path d="M171 764 L285 764 L285 1007 L171 1007" stroke={forward} fill="none"/><HyenaArrow x1={194} y1={1007} x2={171} y2={1007}/><text x="185" y="1036">second residual</text>
-<HyenaArrow x1={153} y1={779} x2={153} y2={799}/><HyenaOp x={153} y={816} symbol="LayerNorm" width={100}/><HyenaArrow x1={153} y1={831} x2={41} y2={858}/>
-{[[40,16],[150,32],[260,16]].map(([x,n],layer)=><g key={x}><text x={x} y="853" textAnchor="middle">{n}</text>{[0,1,2].map(i=><g key={i}>{layer<2&&[0,1,2].map(j=><line key={j} x1={x+10} x2={x+100} y1={875+35*i} y2={875+35*j} stroke={learned} opacity=".3"/>)}<circle cx={x} cy={875+35*i} r="10" fill="#111" stroke={computed}/></g>)}<text x={x} y="977" textAnchor="middle">{layer===0?'features':layer===1?'GELU':'features'}</text></g>)}
-<path d="M260 954 L260 987 L172 987" fill="none" stroke={forward}/><HyenaArrow x1={190} y1={987} x2={172} y2={1007}/><HyenaOp x={153} y={1007} symbol="⊕"/><text x="8" y="1060">FFN cutaway: 3 units drawn per layer</text>
-<HyenaArrow x1={153} y1={1022} x2={153} y2={1080}/><text x="153" y="1103" textAnchor="middle">Two full blocks, then read position59</text><HyenaArrow x1={153} y1={1110} x2={153} y2={1126}/><HyenaOp x={153} y={1144} symbol="Linear16→3" width={110}/><HyenaArrow x1={153} y1={1159} x2={153} y2={1195}/><HyenaValue x={153} y={1215} value="logits"/>
-</HyenaDrawing></>}
-export function NextTokenFigure(){return <HyenaDrawing label="Teacher forcing aligns each causal output with the next symbol" height={190}>{['A','C','G','T'].map((s,i)=><g key={s}><HyenaValue x={35+75*i} y={65} value={s} color={input} label={`input ${i}`}/>{i<3&&<><HyenaArrow x1={35+75*i} y1={83} x2={110+75*i} y2={130}/><text x={110+75*i} y="150" textAnchor="middle">target {['C','G','T'][i]}</text></>}</g>)}<text x="8" y="185">A final-window classifier uses a different target</text></HyenaDrawing>}
-export function DnaWindowFigure(){return <><HyenaDrawing label="Splicing removes an intron from RNA and joins adjacent exons" height={260}><text x="8" y="18">DNA records the full observed window</text><line x1="20" x2="280" y1="66" y2="66" stroke={input} strokeWidth="10"/><text x="20" y="50">exon</text><text x="126" y="50">intron</text><text x="238" y="50">exon</text><line x1="97" x2="97" y1="56" y2="79" stroke={learned}/><line x1="206" x2="206" y1="56" y2="79" stroke={learned}/><text x="85" y="106">EI</text><text x="194" y="106">IE</text><path d="M98 68 Q150 164 205 68" fill="none" stroke={forward} strokeDasharray="4 3"/><text x="8" y="152">RNA processing removes the intron</text><line x1="20" x2="150" y1="184" y2="184" stroke={computed} strokeWidth="10"/><line x1="151" x2="280" y1="184" y2="184" stroke={computed} strokeWidth="10"/><text x="8" y="217">Joined exons · DNA itself is not removed</text><text x="8" y="239">N: neither boundary</text></HyenaDrawing><DnaStrip title="Source3 · observed EI boundary between indices29 and30" sequence={examples.workedSequence.sequence} observedLabel="EI"/></>}
-export function DataRolesFigure(){return <><HyenaDrawing label="Duplicates and source prefixes connect rows before splitting" height={270}><text x="8" y="18">Connected rows stay in one role</text>{[[45,70,'A'],[240,70,'B'],[45,177,'a'],[240,177,'a']].map(([x,y,v])=><HyenaValue key={`${x}-${y}`} x={x} y={y} value={v} color={input}/>)}<HyenaArrow x1={45} y1={88} x2={45} y2={159}/><HyenaArrow x1={240} y1={88} x2={240} y2={159}/><line x1="64" x2="221" y1="177" y2="177" stroke={input}/><text x="143" y="162" textAnchor="middle">duplicate joins groups</text><text x="8" y="116">Source prefixes A and B</text><text x="8" y="220">3190 rows →3005 unique sequences</text><text x="8" y="246">Exclude one conflict →3004 retained</text></HyenaDrawing><Values caption="Actual distinct role allocations" rows={[["Fit",'2128 rows /1008 groups'],["Validation",'460 rows /216 groups'],["Assessment",'416 rows /216 groups']]}/></>}
-export function LearningCurvesFigure(){return <Plot title="Four saved fits · every measured validation epoch" xLabel="epoch" yLabel="validation cross-entropy" series={examples.fits.map(r=>({label:`${r.kind} seed${r.seed}`,values:r.history.map(h=>[h[0],h[1]])}))} points={examples.fits.map(r=>({x:r.selected_epoch,y:r.history[r.selected_epoch-1][1],label:`${r.kind} selected${r.selected_epoch}`}))}/>}
-export function CounterfactualFigure(){const r=examples.workedSequence;return <><DnaStrip title="Synthetic GT→AA edit at indices30–31" sequence={r.edited_sequence} reference={r.sequence}/><Probabilities title="Fixed gated29 · original versus edited" current={r.after_probabilities} reference={r.before_probabilities}/></>}
-export function TailDrawing({blocks,full}){return <div className="hy-tail-grid" role="region" aria-label="Full block tails aligned to global output positions" tabIndex={0}><div style={{minWidth:100+full.length*62}}>{blocks.map((b,i)=><div key={b.start} className="hy-tail-row"><span>block {i}</span>{full.map((_,t)=><span key={t} data-tail={t>=b.start+b.input.length&&t<b.start+b.convolved.length} data-empty={t<b.start||t>=b.start+b.convolved.length}>{t>=b.start&&t<b.start+b.convolved.length?f(b.convolved[t-b.start],4):'·'}</span>)}</div>)}<div className="hy-tail-row"><span>sum</span>{full.map((v,t)=><span key={t}>{f(v,4)}<small>t={t}</small></span>)}</div></div></div>}
-export function OverlapFigure(){const u=[1,2,3,4],h=[1,.5,.25,.125];return <TailDrawing blocks={[0,2].map(start=>({start,input:u.slice(start,start+2),convolved:fullConvolution(u.slice(start,start+2),h)}))} full={fullConvolution(u,h)}/>}
-export function BlockToeplitzFigure(){const matrix=toeplitz([.5,1,-.25,.125],6);return <><HyenaDrawing label="Actual B2 block partitions H0,H1,H2 in the causal Toeplitz grid" height={355}><text x="8" y="18">B=2, K=4 · sender columns j</text>{Array.from({length:6},(_,j)=><text key={j} x={67+38*j} y="45" textAnchor="middle">{j}</text>)}{matrix.map((row,i)=><g key={i}><text x="28" y={88+38*i} textAnchor="middle">{i}</text>{row.map((v,j)=><g key={j}><rect x={48+38*j} y={65+38*i} width="35" height="35" fill={v>0?'#8e6b2355':v<0?'#315f8b77':'#222'} stroke={i===4&&j===1?'white':'#555'} strokeWidth={i===4&&j===1?3:1}/><text x={66+38*j} y={87+38*i} textAnchor="middle" style={{fontSize:10}}>{f(v,3)}</text></g>)}</g>)}{[0,1,2].map(j=><g key={j}><rect x="46" y={63+j*76} width="76" height="76" fill="none" stroke={computed} strokeWidth="2" strokeDasharray="4 3"/><text x="8" y={77+j*76} fill={computed}>H{j}</text></g>)}<text x="8" y="320">Receiver4, sender1: lag3, coefficient .125</text><text x="8" y="350">H₂ cannot be dropped for this kernel</text></HyenaDrawing><p>White selects H₂[0,1]. Dashed partitions cover two receiving rows and two sending columns; every matrix entry remains explicit.</p></>}
-export function ModalRegisters({row,residues,poles,title='Current state registers'}){return <div className="hy-flow-pair">{residues.map((R,i)=><HyenaDrawing key={i} label={`${title}, mode ${i}`} height={310}><text x="8" y="18">Mode {i}: multiply old state, add input</text><HyenaValue x={62} y={70} value={f(row.before[i],4)} label="old s"/><HyenaValue x={235} y={70} value={f(row.input,4)} label="current u" color={input}/><HyenaArrow x1={62} y1={88} x2={128} y2={134}/><text x="45" y="119" fill={learned}>× λ={f(poles[i],3)}</text><HyenaArrow x1={235} y1={88} x2={167} y2={134}/><HyenaOp x={150} y={153} symbol="+"/><HyenaArrow x1={150} y1={168} x2={150} y2={202}/><HyenaValue x={150} y={225} value={f(row.state[i],5)} label="new s"/><path d="M169 225 L286 225 L286 32 L62 32 L62 50" fill="none" stroke={forward}/><HyenaArrow x1={62} y1={40} x2={62} y2={50}/><text x="195" y="215">next old state</text><text x="8" y="277" fill={learned}>Read: R={f(R,3)} × new state</text><text x="8" y="305" fill={computed}>Contribution = {f(row.contributions[i],6)}</text></HyenaDrawing>)}</div>}
-export function ModesFigure(){const R=[.6,.4],p=[.5,-.25];return <><Plot title="Two decay patterns add into one filter" xLabel="lag r" yLabel="coefficient" series={[...R.map((v,i)=>({label:`mode${i}: ${v} × (${p[i]})ʳ`,values:Array.from({length:6},(_,r)=>[r,v*p[i]**r])})),{label:'sum h',values:modalFilter(R,p,6).map((v,r)=>[r,v])}]}/><ModalRegisters row={modalScan([1,-2,.5,3,-1,2],R,p)[2]} residues={R} poles={p}/></>}
-export function ApproximationFigure(){const h=modalFilter([.6,.4],[.5,-.25],6),r=finiteTruncation([1,-2,.5,3,-1,2],h,2);return <><Stems title="Same lag positions: retain two taps, omit the rest" values={r.approximation} reference={h} referenceLabel="Original"/><Plot title="Finite-horizon error stays below the absolute-mass bound" xLabel="output position" yLabel="absolute error" series={[{label:'Observed error',values:r.errors.map((v,i)=>[i,v])},{label:'Input bound × omitted mass',values:r.errors.map((_,i)=>[i,r.bound]),dashed:true}]}/></>}
-export function HankelFigure(){const h=modalFilter([.6,.4],[.5,-.25],11);return <Matrix title="Hankel: entry (i,j) uses hᵢ₊ⱼ, constant on anti-diagonals" values={Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>h[i+j]))} rowLabel="i" columnLabel="j" selected={[2,1]}/>}
-export function DistillationFigure(){return <HyenaDrawing label="Immediate input and independently carried old states are read before updating the states" height={460}><text x="8" y="18">Read old state first; update it afterward</text><HyenaValue x={52} y={80} value="uₜ" label="current input" color={input}/><HyenaValue x={237} y={80} value="sₜ₋₁" label="history state"/><HyenaArrow x1={52} y1={98} x2={52} y2={137}/><HyenaOp x={52} y={155} symbol="×h₀" width={48}/><HyenaArrow x1={237} y1={98} x2={237} y2={137}/><HyenaOp x={237} y={155} symbol="ΣRs" width={53}/><HyenaArrow x1={52} y1={171} x2={132} y2={216}/><HyenaArrow x1={237} y1={171} x2={170} y2={216}/><HyenaOp x={150} y={235} symbol="⊕"/><text x="8" y="277">yₜ = h₀uₜ + Σ R sₜ₋₁</text><path d="M34 80 L1 80 L1 324 L75 324" fill="none" stroke={forward}/><path d="M254 80 L285 80 L285 324 L226 324" fill="none" stroke={forward}/><text x="8" y="310">Next state uses both input and old state</text><HyenaOp x={150} y={340} symbol="λs + u" width={140}/><HyenaArrow x1={75} y1={324} x2={83} y2={333}/><HyenaArrow x1={226} y1={324} x2={217} y2={333}/><HyenaArrow x1={150} y1={355} x2={150} y2={379}/><HyenaValue x={150} y={402} value="sₜ"/><text x="8" y="439">Delayed: hᵣ = Σ R λʳ⁻¹, r≥1</text></HyenaDrawing>}
-export function MechanismMapFigure(){return <div className="hy-flow-pair"><HyenaDrawing label="A fixed filter mixes by lag" height={260}><text x="8" y="18">Fixed convolution: one repeated lag rule</text>{[0,1,2].map(i=><g key={i}><HyenaValue x={40+108*i} y={70} value={`u${i}`} color={input}/><HyenaArrow x1={40+108*i} y1={88} x2={150} y2={170}/><text x={40+108*i} y="125" textAnchor="middle" fill={learned}>h{2-i}</text></g>)}<HyenaOp x={150} y={190} symbol="Σ"/><text x="8" y="234">Gate-filter-gate adds k and q to each route</text></HyenaDrawing><HyenaDrawing label="Selective recurrence updates and carries a state" height={285}><text x="8" y="18">Selective state: input changes the update</text><HyenaValue x={48} y={70} value="old s"/><HyenaValue x={245} y={70} value="uₜ" color={input}/><HyenaArrow x1={48} y1={88} x2={107} y2={140}/><HyenaArrow x1={245} y1={88} x2={215} y2={140}/><HyenaOp x={162} y={159} symbol="A(u)s + B(u)u" width={140}/><HyenaArrow x1={162} y1={174} x2={162} y2={210}/><HyenaValue x={162} y={232} value="new s"/><path d="M144 232 L15 232 L15 70 L30 70" fill="none" stroke={forward}/><HyenaArrow x1={15} y1={70} x2={30} y2={70}/><text x="8" y="282">Carried state, not direct reads of every input</text></HyenaDrawing></div>}
-export function StripedFigure(){return <><HyenaDrawing label="Mixed-depth architecture chooses different history lengths" height={305}><text x="8" y="18">Different layers retain different history</text>{[['short',7,'≤7 recent values'],['medium',128,'≤128 recent values'],['long','modes','state registers'],['attention','KV','past keys + values']].map(([name,n,store],i)=><g key={name}><line x1="25" x2={i===0?85:i===1?180:275} y1={57+62*i} y2={57+62*i} stroke={learned} strokeWidth="8"/><text x="8" y={43+62*i}>{name}: {n}</text><text x="8" y={85+62*i}>{store}</text></g>)}</HyenaDrawing><p>The lengths shown illustrate the described range choices; they are not measured throughput. Sharing one filter across a channel group does not itself mix those channels.</p></>}
-export function BenchmarkFigure(){return <HyenaDrawing label="Asymptotic operation counts rather than invented timings" height={260}><text x="8" y="18">Count work before measuring wall time</text><line x1="35" x2="285" y1="189" y2="189" stroke={forward}/>{[4,8,16,32].map((L,i)=><g key={L}><line x1={55+65*i} x2={55+65*i} y1="188" y2={188-L*L/8} stroke={input} strokeWidth="5"/><line x1={65+65*i} x2={65+65*i} y1="188" y2={188-L*Math.log2(L)/8} stroke={computed} strokeWidth="5"/><text x={60+65*i} y="215" textAnchor="middle">L={L}</text></g>)}<text x="8" y="48" fill={input}>Cyan: L² pairwise terms</text><text x="8" y="73" fill={computed}>Violet: L log₂ L transform work</text><text x="8" y="239">Shared scale · not timing</text></HyenaDrawing>}
-export function FlashFactorizationFigure(){return <><div className="hy-flow-pair"><Tensor rows={4} cols={4} label="Reshape16 samples: index pair(a,b)" rowLabel="reshape index a" color={input}/><HyenaDrawing label="Factorized transform acts across columns and rows with twiddle factors" height={370}><text x="8" y="18">Smaller transforms become matrix work</text>{Array.from({length:4},(_,r)=>Array.from({length:4},(_,c)=><circle key={`${r}-${c}`} cx={60+c*52} cy={65+r*39} r="10" fill="#111" stroke={computed}/>))}{[0,1,2,3].map(i=><g key={i}><HyenaArrow x1={60+52*i} y1={49} x2={60+52*i} y2={182}/></g>)}<HyenaArrow x1={150} y1={190} x2={150} y2={214}/><HyenaOp x={150} y={234} symbol="× twiddle" width={100}/><HyenaArrow x1={150} y1={249} x2={150} y2={272}/><HyenaOp x={150} y={290} symbol="row FFT" width={88}/><HyenaArrow x1={150} y1={305} x2={150} y2={327}/><HyenaOp x={150} y={346} symbol="restore bin order" width={140}/><text x="8" y="367">Column arrows show the first subtransforms</text></HyenaDrawing></div><p>Fusion keeps intermediate tiles in fast on-chip storage when possible; global-memory traffic, tensor dimensions and recomputation determine the benefit.</p></>}
+const range = n => Array.from({ length: n }, (_, i) => i);
+const Sub = ({ base, sub }) => <><tspan fontSize="13.5">{base}</tspan><tspan fontSize="11.6" dy="3">{sub}</tspan></>;
 
-export function InputGradientChainFigure(){return <HyenaDrawing label="A shared two-feature input projects into three streams and receives all three derivative branches" height={490}><text x="8" y="18">One input X · (N,4,2) in the code check</text><HyenaValue x={150} y={70} value="X" color={input}/>{['q','k','v'].map((name,i)=><g key={name}><HyenaArrow x1={150} y1={88} x2={40+110*i} y2={134}/>{[0,1].map(r=>[0,1].map(c=><rect key={`${r}-${c}`} x={25+110*i+16*c} y={145+16*r} width="13" height="13" fill="#e6bb6025" stroke={learned}/>))}<text x={40+110*i} y="199" textAnchor="middle" fill={learned}>W{name}: 2×2</text><HyenaArrow x1={40+110*i} y1={174} x2={40+110*i} y2={214}/><HyenaValue x={40+110*i} y={236} value={name}/><text x={40+110*i} y="283" textAnchor="middle" fill={gradient}>d{name}</text><HyenaArrow x1={40+110*i} y1={294} x2={40+110*i} y2={326} color={gradient} dashed/><HyenaOp x={40+110*i} y={345} symbol={`d${name} W${name}ᵀ`} width={75} color={gradient}/><HyenaArrow x1={40+110*i} y1={361} x2={150} y2={411} color={gradient} dashed/></g>)}<HyenaOp x={150} y={431} symbol="⊕" color={gradient}/><text x="8" y="484" fill={gradient}>dX sums all three · value-only omits two</text></HyenaDrawing>}
+export function DelayAddressFigure() {
+  const x = i => 28 + 49 * i;
+  return <div className="hy-pair">
+    <Drawing title="Copy at a fixed distance" height={166} note="Every arrow moves three places to the right, whatever the value is.">
+      {[4, 7, 2].map((v, i) => <g key={i}><Arc x1={x(i)} x2={x(i + 3)} y={80} cy={-20 + i * 24} /><Value x={x(i)} y={96} value={v} color={input} /><Value x={x(i + 3)} y={96} value={v} /></g>)}
+      {range(6).map(i => <Label key={i} x={x(i)} y={130}>{i}</Label>)}
+      <Label x={x(1)} y={154} color={input}>inputs</Label><Label x={x(4)} y={154} color={computed}>outputs</Label>
+    </Drawing>
+    <Drawing title="Find the matching key" height={178} note="Moving the pair B:2 changes its distance from the query, but not the match.">
+      <Arc x1={252} x2={132} y={78} cy={2} /><Label x={192} y={24}>same key</Label>
+      <Value x={44} y={94} value="A:7" color={input} /><Value x={132} y={94} value="B:2" color={input} /><Value x={252} y={94} value="B?" color={input} />
+      <Arrow x1={132} y1={109} x2={132} y2={141} /><Label x={146} y={130} anchor="start">read its value</Label><Value x={132} y={157} value="2" />
+    </Drawing>
+  </div>;
+}
+
+export function EchoFigure() {
+  return <div className="hy-pair">
+    <Drawing title="One pulse leaves an echo" height={200}>
+      <Label x={174} y={22} anchor="start">input at position 0</Label><Value x={150} y={18} value="1" color={input} />
+      {[1, .5, .25, .125].map((h, r) => <g key={r}><Arrow x1={150} y1={33} x2={38 + 75 * r} y2={119} /><Value x={38 + 75 * r} y={135} value={h} /><Label x={38 + 75 * r} y={170}>output {r}</Label><Label x={38 + 75 * r} y={190} color={learned}>lag {r}</Label></g>)}
+    </Drawing>
+    <ContributionsDrawing u={[1, 2, 3, 4]} h={[1, .5, .25, .125]} t={2} />
+  </div>;
+}
+export function ContributionsDrawing({ u, h, t }) {
+  const terms = h.map((a, r) => ({ r, a, j: t - r, v: t >= r ? u[t - r] : 0 })), y = i => 22 + 56 * i, end = y(terms.length) + 2;
+  return <Drawing title={`Output ${t} adds these delayed contributions`} height={end + 20}>
+    {terms.map(({ r, a, j, v }, i) => <g key={r}>
+      <Value x={36} y={y(i)} value={short(v)} color={j < 0 ? '#777' : input} /><Label x={4} y={y(i) + 31} anchor="start">{j < 0 ? 'before start' : `position ${j}`}</Label>
+      <Arrow x1={62} y1={y(i)} x2={146} y2={y(i)} /><Label x={102} y={y(i) - 6} color={learned}>× {short(a)}</Label><Label x={102} y={y(i) + 18} color={learned}>lag {r}</Label>
+      <Value x={176} y={y(i)} value={short(a * v)} width={58} /><line x1="206" x2="244" y1={y(i)} y2={y(i)} stroke="#8f8f8f" />
+    </g>)}
+    <Arrow x1={244} y1={y(0)} x2={244} y2={end - 15} /><Value x={244} y={end} value={f(terms.reduce((s, q) => s + q.a * q.v, 0), 4)} /><Label x={190} y={end + 4} anchor="end">sum</Label>
+  </Drawing>;
+}
+export const ToeplitzFigure = () => <Matrix title="Equal distances repeat along diagonals" values={toeplitz([1, .5, .25, .125], 4)} selected={[2, 0]} causal />;
+
+export function FourierBasisFigure() {
+  return <div className="hy-pair">{[['Constant (DC)', [1, 1, 1, 1]], ['Cosine: one cycle', [1, 0, -1, 0]], ['Sine: one cycle', [0, 1, 0, -1]], ['Alternating (Nyquist)', [1, -1, 1, -1]]].map(([name, v]) =>
+    <Drawing key={name} title={name} height={126}><line x1="20" y1="48" x2="285" y2="48" stroke="#888" />
+      {v.map((a, j) => <g key={j}><line x1={38 + j * 75} x2={38 + j * 75} y1="48" y2={48 - a * 36} stroke={computed} strokeWidth="3" /><circle cx={38 + j * 75} cy={48 - a * 36} r="4" fill={computed} /><Label x={38 + j * 75} y={116}>t={j}: {short(a)}</Label></g>)}
+    </Drawing>)}</div>;
+}
+export function FourierPipelineFigure() {
+  return <Drawing title="Samples become frequency coordinates, multiply, and return" height={320} note="Each frequency bin multiplies as two complex numbers: (a + ib)(c + id) = (ac − bd) + i(ad + bc).">
+    {[[75, 'input u', input, 'a + ib'], [225, 'filter h', learned, 'c + id']].map(([x, name, color, bin]) => <g key={name}><Value x={x} y={18} value={name} color={color} /><Arrow x1={x} y1={33} x2={x} y2={58} /><Op x={x} y={73} symbol="pad, FFT" /><Arrow x1={x} y1={88} x2={x} y2={113} /><Value x={x} y={128} value={bin} /><Arrow x1={x} y1={143} x2={x < 150 ? 139 : 161} y2={176} /></g>)}
+    <Op x={150} y={191} symbol="×" /><Arrow x1={150} y1={206} x2={150} y2={231} /><Op x={150} y={246} symbol="inverse FFT" /><Arrow x1={150} y1={261} x2={150} y2={286} /><Value x={150} y={301} value="crop: output y" />
+  </Drawing>;
+}
+export function PaddingFigure() {
+  const full = fullConvolution([1, 2, 3, 4], [1, .5, .25, .125]), wrapped = circularConvolution([1, 2, 3, 4], [1, .5, .25, .125]), at = a => [150 + 86 * Math.cos(a), 112 + 86 * Math.sin(a)];
+  return <div className="hy-pair">
+    <Drawing title="Padded: 4 + 4 − 1 = 7 separate outputs" height={170} note="A length of 8 leaves one spare zero after the tail. Crop to the first four afterwards.">
+      {full.map((v, i) => <g key={i}><Value x={40 + (i % 4) * 73} y={40 + Math.floor(i / 4) * 76} value={short(v)} color={i < 4 ? computed : learned} /><Label x={40 + (i % 4) * 73} y={18 + Math.floor(i / 4) * 76}>t={i}</Label></g>)}
+      <Label x={12} y={160} anchor="start" color={learned}>the tail: t = 4, 5 and 6</Label>
+    </Drawing>
+    <Drawing title="Unpadded: only four slots, so the tail wraps round" height={224} note="Slots 0, 1 and 2 have each received a tail value that does not belong there.">
+      {range(4).map(i => { const a = i * Math.PI / 2 - Math.PI / 2, side = i % 2, [xa, ya] = at(a + (side ? .22 : .36)), [xb, yb] = at(a + Math.PI / 2 - (side ? .36 : .22)); return <path key={i} d={`M${xa} ${ya}A86 86 0 0 1 ${xb} ${yb}`} fill="none" stroke="#8f8f8f" />; })}
+      {wrapped.map((v, i) => { const a = i * Math.PI / 2 - Math.PI / 2, [x, y] = at(a); return <g key={i}><Value x={x} y={y} value={short(v)} /><Label x={i === 1 ? 280 : i === 3 ? 20 : 112} y={i % 2 ? y + 4 : y + (i ? 9 : 1)}>{i}</Label></g>; })}
+      <Label x={150} y={96}>tail 4 → slot 0</Label><Label x={150} y={116}>tail 5 → slot 1</Label><Label x={150} y={136}>tail 6 → slot 2</Label>
+    </Drawing>
+  </div>;
+}
+
+export function GateCircuit() {
+  return <Drawing title="One channel: gate, filter, gate" height={376}>
+    <Value x={50} y={18} value="value v" color={input} /><Value x={210} y={18} value="sending gate k" color={input} />
+    <Arrow x1={50} y1={33} x2={116} y2={64} /><Arrow x1={210} y1={33} x2={144} y2={64} /><Op x={130} y={79} symbol="×" />
+    <Arrow x1={130} y1={94} x2={130} y2={121} /><Value x={130} y={136} value="sent z" /><Arrow x1={130} y1={151} x2={130} y2={178} /><Op x={130} y={193} symbol="filter h: add delayed z" color={learned} />
+    <Arrow x1={130} y1={208} x2={130} y2={235} /><Value x={130} y={250} value="arrived r" /><Arrow x1={130} y1={265} x2={130} y2={292} /><Op x={130} y={307} symbol="×" />
+    <Value x={232} y={307} value="receiving gate q" color={input} /><Arrow x1={166} y1={307} x2={147} y2={307} /><Arrow x1={130} y1={322} x2={130} y2={343} /><Value x={130} y={358} value="output y" />
+  </Drawing>;
+}
+// Positions run down; each operation runs across. The fan shows which senders reach which receivers.
+export function GateRails({ v, k, q, h }) {
+  const r = gatedConvolution(v, h, q, k), y = t => 58 + 34 * t;
+  const columns = [[26, 'v', v, input], [66, 'k', k, input], [106, 'z', r.transmitted, computed], [196, 'r', r.filtered, computed], [236, 'q', q, input], [276, 'y', r.output, computed]];
+  return <Drawing title="The same route with numbers, one position per row" height={y(v.length - 1) + 22} note="Read across: v × k = z, the filter adds earlier z values into r, and r × q = y. Values are rounded to fit.">
+    <Label x={66} y={14}>send gate</Label><Label x={151} y={14} color={learned}>filter h</Label><Label x={236} y={14}>receive gate</Label>
+    {columns.map(([x, name, , color]) => <Label key={name} x={x} y={36} color={color}>{name}</Label>)}
+    {range(v.length).flatMap(t => range(t + 1).map(j => Math.abs(h[t - j] ?? 0) > 1e-9 && Math.abs(r.transmitted[j]) > 1e-9 && <line key={`${t}-${j}`} x1="129" x2="173" y1={y(j)} y2={y(t)} stroke={learned} strokeOpacity=".6" />))}
+    {columns.map(([x, name, values, color]) => values.map((value, t) => <Label key={`${name}${t}`} x={x} y={y(t) + 4} color={color}>{short(value)}</Label>))}
+  </Drawing>;
+}
+export const GateRailsFigure = () => <div className="hy-pair"><GateCircuit /><GateRails v={[1, 2, 3, 4]} k={[1, 0, -1, 2]} q={[1, 2, -1, .5]} h={[1, .5, .25, .125]} /></div>;
+
+export function CoefficientFigure() {
+  const r = gatedConvolution([1, 2, 3, 4], [1, .5, .25, .125], [1, 2, -1, .5], [1, 0, -1, 2]);
+  return <div className="hy-pair"><Matrix title="Coefficient from each sender to each receiver" values={r.matrix} selected={[3, 2]} causal />
+    <Drawing title="The outlined coefficient multiplies one value" height={66}>
+      <Label x={46} y={16}>coefficient</Label><Value x={46} y={42} value="−0.25" /><Label x={98} y={46}>×</Label><Label x={146} y={16} color={input}>v₂</Label><Value x={146} y={42} value="3" color={input} /><Label x={190} y={46}>=</Label><Label x={246} y={16}>contribution</Label><Value x={246} y={42} value="−0.75" />
+    </Drawing></div>;
+}
+export function PathGeometry({ t, j, paths }) {
+  const y = i => 40 + i * 84;
+  return <Drawing title={`Routes from sender ${j} to receiver ${t}`} height={paths.length ? y(paths.length) - 12 : 40} note="Multiply the four numbers along a row, then add the rows. The middle circle is the intermediate position m.">
+    {!paths.length && <Label x={150} y={24}>No route: this sender comes later.</Label>}
+    {paths.map((s, i) => <g key={s.m}>
+      <Label x={24} y={y(i) - 22}>j</Label><Label x={150} y={y(i) - 22}>m: k = {short(s.factors[2])}</Label><Label x={296} y={y(i) - 22} anchor="end">t: q = {short(s.factors[0])}</Label>
+      <Value x={24} y={y(i)} value={j} color={input} /><Arrow x1={40} y1={y(i)} x2={134} y2={y(i)} /><Value x={150} y={y(i)} value={s.m} /><Arrow x1={166} y1={y(i)} x2={258} y2={y(i)} /><Value x={274} y={y(i)} value={t} />
+      <Label x={86} y={y(i) + 18} color={learned}>φ = {short(s.factors[3])}</Label><Label x={212} y={y(i) + 18} color={learned}>h = {short(s.factors[1])}</Label>
+      <Label x={150} y={y(i) + 36} color={computed}>product {f(s.coefficient, 4)}</Label>
+    </g>)}
+    {paths.length > 0 && <Label x={4} y={y(paths.length) - 18} anchor="start">Sum of the rows = {f(paths.reduce((a, b) => a + b.coefficient, 0), 5)}</Label>}
+  </Drawing>;
+}
+export const HierarchyFigure = () => <PathGeometry j={1} t={3} paths={gatePaths([1, -.25, .5, 0], [1, -.5, 2, 1], [.5, 1, 0, -1], [1, -.5, 0, 0], 3, 1)} />;
+
+export function FilterNetworkFigure() {
+  const layers = [[40, 9, 'features', input, 5], [150, 32, 'sine units', computed, 7], [260, 16, 'raw values', computed, 5]], y = (n, i) => 106 + (i - (n - 1) / 2) * 25;
+  return <>
+    <Drawing title="Every lag r has a fixed place on the ruler s = r / 59" height={54} note="Nine features describe a place on the ruler: s itself, and a sine and a cosine at 1, 2, 4 and 8 cycles.">
+      <line x1="25" x2="275" y1="18" y2="18" stroke={input} />{[0, 15, 30, 45, 59].map(r => <g key={r}><line x1={25 + 250 * r / 59} x2={25 + 250 * r / 59} y1="11" y2="25" stroke={input} /><Label x={25 + 250 * r / 59} y={46}>r = {r}</Label></g>)}
+    </Drawing>
+    <div className="hy-pair">
+      <Drawing title="One shared network turns them into 16 channel values" height={232} note="Only some units are drawn in each layer.">
+        {layers.slice(0, 2).map(([x, , , , n], l) => range(n).flatMap(i => range(layers[l + 1][4]).map(j => <line key={`${l}${i}${j}`} x1={x + 9} x2={layers[l + 1][0] - 9} y1={y(n, i)} y2={y(layers[l + 1][4], j)} stroke={learned} strokeOpacity=".3" />)))}
+        {layers.map(([x, count, name, color, n]) => <g key={x}><Label x={x} y={14}>{count}</Label>{range(n).map(i => <circle key={i} cx={x} cy={y(n, i)} r="9" fill="#111" stroke={color} />)}<Label x={x} y={222}>{name}</Label></g>)}
+      </Drawing>
+      <Drawing title="A positive envelope scales each raw value" height={176} note="Envelope = exp(−s × rate). The learned rate is always positive.">
+        <Value x={66} y={18} value="raw value" /><Value x={230} y={18} value="envelope" color={learned} /><Arrow x1={66} y1={33} x2={136} y2={72} /><Arrow x1={230} y1={33} x2={164} y2={72} /><Op x={150} y={87} symbol="×" /><Arrow x1={150} y1={102} x2={150} y2={139} /><Value x={150} y={154} value="coefficient hᵣ" />
+      </Drawing>
+    </div>
+  </>;
+}
+export function CoordinateFigure() {
+  const h = (r, d) => Math.exp(-r / d) * Math.cos(2 * Math.PI * r / d);
+  return <Plot title="Appending samples must not move the old ruler" xLabel="lag r" yLabel="coefficient" series={[{ label: 'fixed ruler r/7', values: range(8).map(r => [r, h(r, 7)]) }, { label: 'stretched ruler r/3', values: range(4).map(r => [r, h(r, 3)]) }]} />;
+}
+export function GradientFigure() {
+  return <Drawing title="Two coefficients share one error" height={306} note="One step of size 0.1 changes h from [0.5, 0.25] to [0.65, 0.325], and the output from 1.25 to 1.625.">
+    <Value x={66} y={18} value="u₁ = 2" color={input} /><Value x={234} y={18} value="u₀ = 1" color={input} />
+    <Arrow x1={66} y1={33} x2={136} y2={78} /><Arrow x1={234} y1={33} x2={164} y2={78} /><Label x={76} y={76} anchor="end" color={learned}>h₀ = 0.5</Label><Label x={224} y={76} anchor="start" color={learned}>h₁ = 0.25</Label>
+    <Op x={150} y={93} symbol="+" /><Arrow x1={150} y1={108} x2={150} y2={131} /><Value x={150} y={146} value="output 1.25" /><Label x={206} y={150} anchor="start">target 2</Label>
+    <Arrow x1={150} y1={161} x2={150} y2={184} /><Value x={150} y={199} value="error −0.75" />
+    <Arrow x1={130} y1={214} x2={72} y2={249} color={gradient} dashed /><Arrow x1={170} y1={214} x2={228} y2={249} color={gradient} dashed />
+    <Value x={66} y={264} value="−1.5" color={gradient} /><Value x={234} y={264} value="−0.75" color={gradient} />
+    <Label x={66} y={296} color={gradient}>error × u₁</Label><Label x={234} y={296} color={gradient}>error × u₀</Label>
+  </Drawing>;
+}
+function GateGraph({ names, color, back, title }) {
+  const Edge = ({ x1, y1, x2, y2 }) => back ? <Arrow x1={x2} y1={y2} x2={x1} y2={y1} color={gradient} dashed /> : <Arrow x1={x1} y1={y1} x2={x2} y2={y2} />;
+  return <Drawing title={title} height={296}>
+    <Value x={60} y={18} value={names[0]} color={color} /><Value x={240} y={18} value={names[1]} color={color} />
+    <Edge x1={60} y1={34} x2={134} y2={64} /><Edge x1={240} y1={34} x2={166} y2={64} /><Op x={150} y={80} symbol="×" /><Edge x1={150} y1={96} x2={150} y2={130} />
+    <Value x={50} y={146} value={names[2]} color={back ? color : learned} /><Edge x1={67} y1={146} x2={133} y2={146} /><Op x={150} y={146} symbol="Σ" /><Edge x1={150} y1={162} x2={150} y2={196} />
+    <Value x={250} y={212} value={names[3]} color={color} /><Edge x1={233} y1={212} x2={167} y2={212} /><Op x={150} y={212} symbol="×" /><Edge x1={150} y1={228} x2={150} y2={262} />
+    <Value x={150} y={278} value={names[4]} color={back ? gradient : computed} />
+  </Drawing>;
+}
+export function GatedBackwardFigure() {
+  return <div className="hy-pair"><GateGraph title="Forward: four inputs meet" names={['k', 'v', 'h', 'q', 'output']} color={input} /><GateGraph title="Backward: four derivatives return" names={['dk', 'dv', 'dh', 'dq', 'output error']} color={gradient} back /></div>;
+}
+export function InputGradientChainFigure() {
+  const xs = [50, 150, 250], names = ['q', 'k', 'v'];
+  return <div className="hy-pair">
+    <Drawing title="Forward: one input X makes three streams" height={176}><Value x={150} y={18} value="X" color={input} />
+      {xs.map((x, i) => <g key={x}><Arrow x1={150 + (i - 1) * 12} y1={33} x2={x} y2={71} />{range(4).map(c => <rect key={c} x={x - 15 + 16 * (c % 2)} y={74 + 16 * (c >> 1)} width="13" height="13" fill="#e6bb6025" stroke={learned} />)}<text x={x + 20} y={94} fill={learned}><Sub base="W" sub={names[i]} /></text><Arrow x1={x} y1={108} x2={x} y2={143} /><Value x={x} y={158} value={names[i]} /></g>)}
+    </Drawing>
+    <Drawing title="Backward: each stream returns through its own weights" height={200} note="The total dX needs all three branches. Following v alone omits two of them.">
+      {xs.map((x, i) => <g key={x}><Value x={x} y={18} value={`d${names[i]}`} color={gradient} /><Arrow x1={x} y1={33} x2={x} y2={59} color={gradient} dashed /><rect x={x - 25} y="60" width="50" height="28" rx="5" fill="#1b1b1b" stroke={gradient} /><text x={x - 17} y="78"><tspan>× </tspan><Sub base="W" sub={names[i]} /></text><Arrow x1={x} y1={89} x2={150 + (i - 1) * 12} y2={126} color={gradient} dashed /></g>)}
+      <Op x={150} y={141} symbol="+" width={44} color={gradient} /><Arrow x1={150} y1={156} x2={150} y2={170} color={gradient} /><Value x={150} y={185} value="dX" color={gradient} />
+    </Drawing>
+  </div>;
+}
+
+const Cells = ({ x = 8, y, rows, cols, size = 5.8, color }) => range(rows * cols).map(i => <rect key={i} x={x + (i % cols) * size} y={y + Math.floor(i / cols) * 10} width={size - 1.2} height="8" fill={`${color}25`} stroke={color} strokeWidth=".7" />);
+export function SequenceBlockFigure() {
+  return <>
+    <Drawing title="Look up one learned row for each symbol" height={158} note="Symbol A has token number 0, so a position holding A receives row 0 of the table: 16 features.">
+      {['A', 'C', 'G', 'T', 'D', 'N', 'R', 'S'].map((s, r) => <g key={s}><Label x={44} y={14.5 + r * 15} color={r === 0 ? input : undefined}>{s}</Label>{range(16).map(c => <rect key={c} x={60 + c * 11} y={5 + r * 15} width="9.5" height="11" fill="#e6bb6025" stroke={learned} />)}</g>)}
+      <rect x="57.5" y="2.5" width="180" height="16" fill="none" stroke="white" strokeWidth="1.6" />
+      <Route points={[[239, 10], [270, 10], [270, 146], [240, 146]]} />{range(16).map(c => <rect key={c} x={60 + c * 11} y="140" width="9.5" height="11" fill="#c5a5e830" stroke={computed} />)}<Label x={50} y={150} anchor="end">x</Label>
+    </Drawing>
+    <Drawing title="Widths drawn to one scale: every feature column is shown" height={200} note="Four of the 60 positions are drawn. The projection makes three streams of 16 features from one.">
+      <Label x={8} y={14} anchor="start">60 positions × 16 features</Label><Cells y={22} rows={4} cols={16} color={computed} />
+      <Arrow x1={54} y1={66} x2={54} y2={104} /><Label x={68} y={90} anchor="start" color={learned}>linear 16 → 48</Label>
+      <Cells y={110} rows={4} cols={16} color={computed} /><Cells x={103} y={110} rows={4} cols={16} color={input} /><Cells x={198} y={110} rows={4} cols={16} color={learned} />
+      {['q', 'k', 'v'].map((n, i) => <Label key={n} x={54 + 95 * i} y={168}>{n}: 16</Label>)}<Label x={8} y={192} anchor="start">60 positions × 48 features</Label>
+    </Drawing>
+    <div className="hy-pair">
+      <Drawing title="One block, first half: mix positions" height={612} note="Each “3 taps” step lets a position read itself and the two positions before it, one channel at a time.">
+        <Value x={150} y={18} value="16 features in" color={input} /><Route points={[[92, 18], [8, 18], [8, 546], [186, 546]]} />
+        <Arrow x1={150} y1={33} x2={150} y2={53} /><Op x={150} y={68} symbol="LayerNorm" /><Arrow x1={150} y1={83} x2={150} y2={103} /><Op x={150} y={118} symbol="linear 16 → 48" />
+        {['q', 'k', 'v'].map((n, i) => <g key={n}><Arrow x1={150 + (i - 1) * 24} y1={133} x2={56 + 98 * i} y2={161} /><Value x={56 + 98 * i} y={176} value={n} /><Arrow x1={56 + 98 * i} y1={191} x2={56 + 98 * i} y2={211} /><Op x={56 + 98 * i} y={226} symbol="3 taps" /></g>)}
+        <Arrow x1={154} y1={241} x2={190} y2={269} /><Arrow x1={252} y1={241} x2={214} y2={269} /><Op x={202} y={284} symbol="×" /><Label x={226} y={288} anchor="start">k × v</Label>
+        <Arrow x1={194} y1={299} x2={146} y2={327} /><Arrow x1={210} y1={299} x2={244} y2={327} /><Op x={138} y={342} symbol="long filter h" color={learned} /><Op x={248} y={342} symbol="local skip" color={learned} />
+        <Arrow x1={146} y1={357} x2={190} y2={385} /><Arrow x1={244} y1={357} x2={214} y2={385} /><Op x={202} y={400} symbol="+" />
+        <Arrow x1={202} y1={415} x2={202} y2={431} /><Route points={[[56, 241], [56, 446], [186, 446]]} /><Op x={202} y={446} symbol="×" />
+        <Arrow x1={202} y1={461} x2={202} y2={481} /><Op x={202} y={496} symbol="linear 16 → 16" /><Arrow x1={202} y1={511} x2={202} y2={531} /><Op x={202} y={546} symbol="+" /><Arrow x1={202} y1={561} x2={202} y2={579} /><Value x={202} y={594} value="16 features out" />
+        <Label x={14} y={566} anchor="start">first residual</Label>
+      </Drawing>
+      <Drawing title="One block, second half: update each position" height={612} note="Four or six circles stand for each layer. The second block repeats both halves; the features at position 59 then give three class scores.">
+        <Value x={134} y={18} value="16 features in" color={input} /><Route points={[[76, 18], [8, 18], [8, 346], [118, 346]]} />
+        <Arrow x1={134} y1={33} x2={134} y2={53} /><Op x={134} y={68} symbol="LayerNorm" /><Arrow x1={134} y1={83} x2={134} y2={118} />
+        {[[132, 4, '16'], [202, 6, '32, GELU'], [272, 4, '16']].map(([y, n, name], l, all) => <g key={y}>{l < 2 && range(n).flatMap(i => range(all[l + 1][1]).map(j => <line key={`${i}${j}`} x1={134 + (i - (n - 1) / 2) * 32} x2={134 + (j - (all[l + 1][1] - 1) / 2) * 32} y1={y + 9} y2={all[l + 1][0] - 9} stroke={learned} strokeOpacity=".35" />))}{range(n).map(i => <circle key={i} cx={134 + (i - (n - 1) / 2) * 32} cy={y} r="9" fill="#111" stroke={computed} />)}<Label x={238} y={y + 4} anchor="start">{name}</Label></g>)}
+        <Arrow x1={134} y1={285} x2={134} y2={331} /><Op x={134} y={346} symbol="+" /><Label x={14} y={366} anchor="start">second residual</Label>
+        <Arrow x1={134} y1={361} x2={134} y2={401} /><Op x={134} y={416} symbol="repeat both halves" /><Arrow x1={134} y1={431} x2={134} y2={461} /><Op x={134} y={476} symbol="take position 59" /><Arrow x1={134} y1={491} x2={134} y2={521} /><Op x={134} y={536} symbol="linear 16 → 3" /><Arrow x1={134} y1={551} x2={134} y2={579} /><Value x={134} y={594} value="EI, IE, N scores" />
+      </Drawing>
+    </div>
+  </>;
+}
+export function NextTokenFigure() {
+  return <Drawing title="Each output is trained to predict the next symbol" height={122}>{['A', 'C', 'G', 'T'].map((s, i) => <g key={s}><Label x={38 + 75 * i} y={14}>input {i}</Label><Value x={38 + 75 * i} y={38} value={s} color={input} />{i < 3 && <><Arrow x1={38 + 75 * i} y1={53} x2={38 + 75 * i} y2={89} /><Value x={38 + 75 * i} y={104} value={`predict ${'CGT'[i]}`} width={70} /></>}</g>)}</Drawing>;
+}
+
+export function DnaWindowFigure() {
+  return <div className="hy-pair"><Drawing title="Splicing removes an intron from the RNA copy" height={158} note="The DNA itself is not cut. A window labelled N has neither kind of boundary at its centre.">
+    <Label x={56} y={14}>exon</Label><Label x={150} y={14}>intron</Label><Label x={244} y={14}>exon</Label>
+    <rect x="20" y="24" width="77" height="12" fill={input} /><rect x="97" y="27" width="109" height="6" fill="#777" /><rect x="206" y="24" width="77" height="12" fill={input} />
+    <Label x={108} y={58}>EI</Label><Label x={196} y={58}>IE</Label><Arrow x1={46} y1={42} x2={84} y2={108} /><Arrow x1={256} y1={42} x2={218} y2={108} />
+    <rect x="74" y="112" width="76" height="12" fill={computed} /><rect x="152" y="112" width="76" height="12" fill={computed} /><Label x={151} y={148}>joined exons in the mature RNA</Label>
+  </Drawing><DnaStrip title="An observed window with an EI boundary (source row 3)" sequence={examples.workedSequence.sequence} /></div>;
+}
+export function DataRolesFigure() {
+  return <Drawing title="Rows that share a source or a sequence stay together" height={194} note="3,190 rows contain 3,005 different sequences. Removing one sequence that has two conflicting labels leaves 3,004.">
+    <Value x={72} y={18} value="source A" color={input} /><Value x={228} y={18} value="source B" color={input} />
+    <Arrow x1={60} y1={33} x2={36} y2={75} /><Arrow x1={84} y1={33} x2={108} y2={75} /><Arrow x1={216} y1={33} x2={192} y2={75} /><Arrow x1={240} y1={33} x2={264} y2={75} />
+    {[[36, 'GTA…'], [108, 'CCT…'], [192, 'CCT…'], [264, 'TGA…']].map(([x, s]) => <Value key={x} x={x} y={90} value={s} width={58} />)}
+    <line x1="138" x2="162" y1="90" y2="90" stroke="white" strokeWidth="2" /><Label x={150} y={124}>same sequence</Label>
+    <Arrow x1={150} y1={131} x2={150} y2={161} /><Op x={150} y={176} symbol="all four rows go to one role" />
+  </Drawing>;
+}
+export function LearningCurvesFigure() {
+  return <Plot title="Validation loss of four models over 80 epochs" xLabel="epoch" yLabel="validation cross-entropy" height={240} note="White-ringed dots mark the epoch chosen for each model: the lowest point of its curve."
+    series={examples.fits.map(r => ({ label: `${r.kind}, seed ${r.seed}`, values: r.history.map(h => [h[0], h[1]]) }))} points={examples.fits.map((r, i) => ({ series: i, x: r.selected_epoch, y: r.history[r.selected_epoch - 1][1], label: `${r.kind}, seed ${r.seed}: epoch ${r.selected_epoch}` }))} />;
+}
+export function CounterfactualFigure() {
+  const r = examples.workedSequence;
+  return <div className="hy-pair"><DnaStrip title="Replace GT by AA at indices 30 and 31" sequence={r.edited_sequence} reference={r.sequence} selected={[30, 31]} note="Amber: edited symbols. Cyan: symbols as observed." /><Bars title="Class probabilities from the gated model, seed 29" current={r.after_probabilities} reference={r.before_probabilities} note="Filled bars: after the edit. White outlines: before the edit." /></div>;
+}
+
+export function OverlapFigure() {
+  const h = [1, .5, .25, .125], blocks = [0, 2].map(start => ({ start, out: fullConvolution([1, 2, 3, 4].slice(start, start + 2), h) })), full = fullConvolution([1, 2, 3, 4], h), x = t => 58 + t * 36.6;
+  return <Drawing title="Two blocks of two inputs, lined up by output position" height={156} note="Amber cells are tails: outputs that arrive after their block has ended. Add each column.">
+    <Label x={2} y={16} anchor="start">time</Label>{full.map((_, t) => <Label key={t} x={x(t)} y={16}>{t}</Label>)}
+    {blocks.map((b, i) => <g key={i}><Label x={2} y={46 + 38 * i} anchor="start">b{i}</Label>{b.out.map((v, k) => <g key={k}><rect x={x(b.start + k) - 18} y={27 + 38 * i} width="36" height="29" fill={k >= 2 ? '#e6bb6022' : '#c5a5e81c'} stroke={k >= 2 ? learned : computed} /><Label x={x(b.start + k)} y={46 + 38 * i} color={k >= 2 ? learned : computed}>{short(v)}</Label></g>)}</g>)}
+    <line x1="42" x2="300" y1="110" y2="110" stroke="#888" /><Label x={2} y={134} anchor="start">sum</Label>{full.map((v, t) => <Label key={t} x={x(t)} y={134}>{short(v)}</Label>)}
+  </Drawing>;
+}
+// One lane of stems per block; amber stems are the tail that belongs to later positions.
+export function BlockLanes({ blocks, full }) {
+  const bound = Math.max(1e-9, ...full.map(Math.abs), ...blocks.flatMap(b => b.convolved.map(Math.abs))), step = 246 / full.length, x = t => 52 + step * (t + .5), bottom = 24 + 46 * blocks.length;
+  const lane = (values, start, own, y) => values.map((v, k) => Math.abs(v) > 1e-9 && <line key={k} x1={x(start + k)} x2={x(start + k)} y1={y} y2={y - v / bound * 19} stroke={k >= own ? learned : computed} strokeWidth={Math.min(8, step * .5)} />);
+  return <Drawing title="What each block adds to every output position" height={bottom + 46} note="Violet stems fall inside the block. Amber stems are its tail. All lanes share one vertical scale.">
+    {blocks.map((b, i) => <g key={i}><Label x={2} y={28 + 46 * i} anchor="start">block {i}</Label><line x1="50" x2="298" y1={24 + 46 * i} y2={24 + 46 * i} stroke="#555" />{lane(b.convolved, b.start, b.input.length, 24 + 46 * i)}</g>)}
+    <Label x={2} y={bottom + 4} anchor="start">sum</Label><line x1="50" x2="298" y1={bottom} y2={bottom} stroke="#aaa" />{lane(full, 0, full.length, bottom)}
+    {full.map((_, t) => <Label key={t} x={x(t)} y={bottom + 38}>{t}</Label>)}
+  </Drawing>;
+}
+export function BlockToeplitzFigure() {
+  const matrix = toeplitz([.5, 1, -.25, .125], 6), x = j => 50 + 41 * j, y = i => 22 + 41 * i;
+  return <Drawing title="The lag matrix cut into 2 × 2 blocks (B = 2, K = 4)" height={272} note="Dashed outlines mark H₀, H₁ and H₂. The white cell is H₂[0, 1]: receiver 4, sender 1, lag 3, coefficient 0.125.">
+    {range(6).map(j => <Label key={j} x={x(j) + 20} y={14}>{j}</Label>)}
+    {matrix.map((row, i) => <g key={i}><Label x={38} y={y(i) + 24}>{i}</Label>{row.map((v, j) => j <= i ? <g key={j}><rect x={x(j) + 2} y={y(i) + 2} width="37" height="37" fill={v > 0 ? '#8e6b2355' : v < 0 ? '#315f8b77' : '#222'} stroke="#555" /><Label x={x(j) + 20.5} y={y(i) + 25}>{short(v)}</Label></g> : <rect key={j} x={x(j) + 2} y={y(i) + 2} width="37" height="37" fill="none" stroke="#2c2c2c" />)}</g>)}
+    {[0, 1, 2].map(j => <g key={j}><rect x={x(0)} y={y(2 * j) + 1} width="82" height="80" fill="none" stroke={computed} strokeWidth="2" strokeDasharray="4 3" /><Label x={12} y={y(2 * j) + 45} color={computed}>{['H₀', 'H₁', 'H₂'][j]}</Label></g>)}
+    <rect x={x(1) + 1.5} y={y(4) + 2} width="38" height="37" fill="none" stroke="white" strokeWidth="2.5" />
+  </Drawing>;
+}
+
+export function ModalRegisters({ row, residues, poles, title = 'One state for each mode' }) {
+  const y = i => 84 + 78 * i, end = y(residues.length) - 8;
+  return <Drawing title={title} height={end + 18} note="Old state × λ, plus the input, gives the new state. The new state × R is what this mode adds to the output. Values are rounded to fit.">
+    <Value x={112} y={18} value={`input ${short(row.input)}`} color={input} />
+    <Label x={30} y={58}>old state</Label><Label x={168} y={58}>new state</Label>
+    {residues.map((R, i) => <g key={i}>
+      <Arrow x1={112} y1={i ? y(i - 1) + 11 : 33} x2={112} y2={y(i) - 11} color={input} />
+      <Value x={30} y={y(i)} value={short(row.before[i])} width={52} /><Arrow x1={57} y1={y(i)} x2={101} y2={y(i)} /><Label x={78} y={y(i) - 7} color={learned}>×{short(poles[i])}</Label>
+      <circle cx="112" cy={y(i)} r="10" fill="#1b1b1b" stroke="#d0d0d0" /><line x1="107" x2="117" y1={y(i)} y2={y(i)} stroke="#dedede" /><line x1="112" x2="112" y1={y(i) - 5} y2={y(i) + 5} stroke="#dedede" />
+      <Arrow x1={123} y1={y(i)} x2={141} y2={y(i)} /><Value x={168} y={y(i)} value={short(row.state[i])} width={52} />
+      <Arrow x1={195} y1={y(i)} x2={239} y2={y(i)} /><Label x={215} y={y(i) - 7} color={learned}>×{short(R)}</Label><Value x={266} y={y(i)} value={short(row.contributions[i])} width={52} />
+      <Route points={[[168, y(i) + 15], [168, y(i) + 27], [30, y(i) + 27], [30, y(i) + 16]]} /><Label x={176} y={y(i) + 34} anchor="start">next old state</Label>
+    </g>)}
+    <Label x={4} y={end + 10} anchor="start" color={computed}>output = sum of last column = {f(row.output, 4)}</Label>
+  </Drawing>;
+}
+export function ModesFigure() {
+  const R = [.6, .4], p = [.5, -.25];
+  return <div className="hy-pair"><Plot title="Two decay patterns add into one filter" xLabel="lag r" yLabel="coefficient" series={[{ label: 'mode 0: 0.6 × 0.5ʳ', values: range(6).map(r => [r, R[0] * p[0] ** r]) }, { label: 'mode 1: 0.4 × (−0.25)ʳ', values: range(6).map(r => [r, R[1] * p[1] ** r]) }, { label: 'their sum h', values: modalFilter(R, p, 6).map((v, r) => [r, v]) }]} />
+    <ModalRegisters row={modalScan([1, -2, .5, 3, -1, 2], R, p)[2]} residues={R} poles={p} title="The two states as input 0.5 arrives at position 2" /></div>;
+}
+export function ApproximationFigure() {
+  const h = modalFilter([.6, .4], [.5, -.25], 6), r = finiteTruncation([1, -2, .5, 3, -1, 2], h, 2);
+  return <div className="hy-pair"><Stems title="Keep the first two taps and drop the rest" values={r.approximation} reference={h} names={['short', 'full']} note="White rings: the full filter. Solid stems: the shortened one." />
+    <Plot title="The output error stays below its bound" xLabel="output position" yLabel="absolute error" series={[{ label: 'actual error', values: r.errors.map((v, i) => [i, v]) }, { label: 'largest input × dropped mass', values: r.errors.map((_, i) => [i, r.bound]) }]} /></div>;
+}
+export function HankelFigure() {
+  const h = modalFilter([.6, .4], [.5, -.25], 11);
+  return <Matrix title="Hankel matrix: row i, column j holds coefficient i + j" values={range(6).map(i => range(6).map(j => h[i + j]))} selected={[2, 1]} note="Equal coefficients run from lower left to upper right. The outlined cell is h₃. “≈0” marks values below 0.0005." />;
+}
+export function DistillationFigure() {
+  return <div className="hy-pair">
+    <Drawing title="First read: the current input and the old states" height={212}>
+      <Value x={66} y={18} value="input uₜ" color={input} /><Value x={234} y={18} value="states sₜ₋₁" /><Arrow x1={66} y1={33} x2={66} y2={61} /><Arrow x1={234} y1={33} x2={234} y2={61} /><Op x={66} y={76} symbol="× h₀" color={learned} /><Op x={234} y={76} symbol="weighted sum" color={learned} /><Arrow x1={66} y1={91} x2={136} y2={123} /><Arrow x1={234} y1={91} x2={164} y2={123} /><Op x={150} y={138} symbol="+" /><Arrow x1={150} y1={153} x2={150} y2={179} /><Value x={150} y={194} value="output yₜ" />
+    </Drawing>
+    <Drawing title="Then update: the same two become the new states" height={212} note="States are read before the update, so the delayed part of this filter starts one step later.">
+      <Value x={66} y={18} value="input uₜ" color={input} /><Value x={234} y={18} value="states sₜ₋₁" /><Arrow x1={234} y1={33} x2={234} y2={61} /><Op x={234} y={76} symbol="× λ" color={learned} /><Arrow x1={66} y1={33} x2={136} y2={123} /><Arrow x1={234} y1={91} x2={164} y2={123} /><Op x={150} y={138} symbol="+" /><Arrow x1={150} y1={153} x2={150} y2={179} /><Value x={150} y={194} value="states sₜ" />
+    </Drawing>
+  </div>;
+}
+
+export function MechanismMapFigure() {
+  return <div className="hy-pair">
+    <Drawing title="Fixed convolution: one weight per lag" height={186} note="Hyena also multiplies by k before this sum and by q after it.">
+      {range(3).map(i => <g key={i}><Value x={42 + 108 * i} y={18} value={`u${'₀₁₂'[i]}`} color={input} /><Arrow x1={42 + 108 * i} y1={33} x2={[136, 150, 164][i]} y2={93} /></g>)}
+      <Label x={66} y={80} anchor="end" color={learned}>h₂</Label><Label x={157} y={60} anchor="start" color={learned}>h₁</Label><Label x={234} y={80} anchor="start" color={learned}>h₀</Label>
+      <Op x={150} y={108} symbol="+" /><Arrow x1={150} y1={123} x2={150} y2={153} /><Value x={150} y={168} value="y₂" />
+    </Drawing>
+    <Drawing title="Selective state: the input changes the update" height={186} note="Earlier inputs reach the output only through the carried state.">
+      <Value x={80} y={18} value="old state s" /><Value x={234} y={18} value="input u" color={input} /><Arrow x1={80} y1={33} x2={134} y2={70} /><Arrow x1={234} y1={33} x2={180} y2={70} /><Op x={155} y={85} symbol="A(u) s + B(u) u" /><Arrow x1={155} y1={100} x2={155} y2={130} /><Value x={155} y={145} value="new state" /><Route points={[[114, 145], [8, 145], [8, 18], [32, 18]]} /><Label x={14} y={174} anchor="start">kept for the next input</Label>
+    </Drawing>
+  </div>;
+}
+export function StripedFigure() {
+  return <Drawing title="What each kind of layer must keep" height={228} note="The lengths illustrate the idea. They are not the layer schedule of a released model.">
+    {[['short filter', '7 recent values', 60, input], ['medium filter', '128 recent values', 150, input], ['long filter', 'a few state values', 24, computed], ['attention', 'a key and a value for every past token', 292, learned]].map(([name, store, w, color], i) => <g key={name}><Label x={4} y={14 + 58 * i} anchor="start">{name}</Label><rect x="4" y={21 + 58 * i} width={w} height="9" fill={color} /><Label x={4} y={45 + 58 * i} anchor="start" color="#b9b9b9">{store}</Label></g>)}
+  </Drawing>;
+}
+export function BenchmarkFigure() {
+  const L = [4, 8, 16, 32], y = v => 160 - v / 1024 * 136;
+  return <Drawing title="Growth of two operation counts" height={188} note="Cyan: L² pairwise terms. Violet: L log₂ L transform terms. Both use one scale. These are counts, not times.">
+    <line x1="20" x2="290" y1="160" y2="160" stroke="#888" />{L.map((n, i) => <g key={n}><rect x={36 + 66 * i} y={y(n * n)} width="16" height={160 - y(n * n)} fill={input} /><rect x={56 + 66 * i} y={y(n * Math.log2(n))} width="16" height={160 - y(n * Math.log2(n))} fill={computed} /><Label x={54 + 66 * i} y={180}>L = {n}</Label>{i > 1 && <><Label x={44 + 66 * i} y={y(n * n) - 6} color={input}>{n * n}</Label>{i > 2 && <Label x={64 + 66 * i} y={y(n * Math.log2(n)) - 6} color={computed}>{n * Math.log2(n)}</Label>}</>}</g>)}
+  </Drawing>;
+}
+export function FlashFactorizationFigure() {
+  const grid = (x0, byColumn) => <>{range(16).map(i => <circle key={i} cx={x0 + 26 * (i % 4)} cy={42 + 26 * Math.floor(i / 4)} r="7" fill="#111" stroke={computed} />)}{range(4).map(i => byColumn ? <rect key={i} x={x0 - 11 + 26 * i} y="30" width="22" height="102" rx="9" fill="none" stroke={learned} /> : <rect key={i} x={x0 - 12} y={31 + 26 * i} width="102" height="22" rx="9" fill="none" stroke={learned} />)}</>;
+  return <Drawing title="A 16-point transform as a 4 × 4 grid" height={192} note="First transform each column, then multiply by phase factors called twiddles, then transform each row. The last step puts the frequencies back in order.">
+    <Label x={57} y={16}>4 column FFTs</Label>{grid(18, true)}<Arrow x1={112} y1={81} x2={190} y2={81} /><Label x={150} y={70}>× twiddle</Label><Label x={244} y={16}>4 row FFTs</Label>{grid(205, false)}<Arrow x1={244} y1={136} x2={244} y2={158} /><Op x={212} y={173} symbol="restore the bin order" />
+  </Drawing>;
+}

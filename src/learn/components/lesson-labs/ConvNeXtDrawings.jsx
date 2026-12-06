@@ -208,7 +208,7 @@ export function ConvNeXtNormalizationDrawing({ locations, local, whole }) {
 /* §4 lab: GRN — each map's length, the shared mean, and the map outputs --------------------- */
 export function ConvNeXtResponseDrawing({ maps, result, scales }) {
   const columns = [[84, 'A', 1], [252, 'B', -1]];
-  return <Panel width={336} height={484} description="Each map's length is measured and compared with the shared mean of lengths plus epsilon. The relative response is multiplied by the learned scale gamma and by the map, then the saved map is added back. Beta is held at zero.">
+  return <Panel width={336} height={492} description="Each map's length is measured and compared with the shared mean of lengths plus epsilon. The relative response is multiplied by the learned scale gamma and by the map, then the saved map is added back. Beta is held at zero.">
     {columns.map(([c, name, side], index) => {
       const labelX = c + side * 8, anchor = side > 0 ? 'start' : 'end';
       const route = c + side * -62;
@@ -225,11 +225,11 @@ export function ConvNeXtResponseDrawing({ maps, result, scales }) {
         <Label x={c + side * 20} y={279} anchor={anchor} role="parameter">γ<Sub>{name}</Sub> = {f(scales[index], 2)}</Label>
         <Wire x1={c} y1={287} x2={c} y2={320}/>
         <Label x={labelX} y={308} anchor={anchor} role="computed">γR = {f(scales[index] * result.relative[index], 3)}</Label>
-        <Circle cx={c} cy={334}>×</Circle><Wire x1={c} y1={347} x2={c} y2={362}/><Circle cx={c} cy={376}>+</Circle>
-        <path d={`M ${c - side * 44},47 H ${route} V 376 H ${c - side * 13} M ${route},334 H ${c - side * 13}`} className="cnx-data-wire"/>
-        <Wire x1={c} y1={389} x2={c} y2={408}/>
-        <Grid x={c - 44} y={410} rows={1} columns={2} cell={44} values={result.output[index]}/>
-        <Label x={c} y={474} anchor="middle" role="computed">output {name}</Label>
+        <Circle cx={c} cy={334}>×</Circle><Wire x1={c} y1={347} x2={c} y2={370}/><Circle cx={c} cy={384}>+</Circle>
+        <path d={`M ${c - side * 44},47 H ${route} V 384 H ${c - side * 13} M ${route},334 H ${c - side * 13}`} className="cnx-data-wire"/>
+        <Wire x1={c} y1={397} x2={c} y2={416}/>
+        <Grid x={c - 44} y={418} rows={1} columns={2} cell={44} values={result.output[index]}/>
+        <Label x={c} y={482} anchor="middle" role="computed">output {name}</Label>
       </g>;
     })}
     <line x1={114} y1={126} x2={136} y2={150} className="cnx-wire"/><line x1={222} y1={126} x2={200} y2={150} className="cnx-wire"/>

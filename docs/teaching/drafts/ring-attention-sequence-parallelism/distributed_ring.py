@@ -1,9 +1,9 @@
-"""Explicit CPU/Gloo ring attention and owner-returning manual backward.
+"""Ring attention between CPU processes, with gradients returned to their owners.
 
 Launch: torchrun --standalone --nproc-per-node=3 distributed_ring.py
-PyTorch 2.14.0 target; float64, one sequence, equal Q/K/V head width,
-contiguous possibly uneven nonempty shards, global causal mask, no dropout.
-This readable synchronous protocol makes no overlap or throughput claim.
+or start each process with RANK, WORLD_SIZE, MASTER_ADDR and MASTER_PORT set.
+One float64 sequence, equal Q/K/V head width, neighbouring nonempty parts that
+may differ in length, a causal mask and no dropout. Every transfer is waited for.
 """
 from datetime import timedelta
 import torch

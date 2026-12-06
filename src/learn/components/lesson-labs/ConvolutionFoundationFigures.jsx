@@ -48,10 +48,9 @@ export function ConvTable({ caption, headers, labels, rows }) {
 function describeCentreChange(centre) {
   if (centre === anatomyImage[1][1]) return '';
   const windows = centreChange(centre);
-  const signed = value => (value > 0 ? `+${n(value)}` : n(value));
-  const moved = windows.filter(w => w.weight !== 0).map(w => `(${w.u}, ${w.v}) ${signed(w.delta)}`);
-  const still = windows.filter(w => w.weight === 0).map(w => `(${w.u}, ${w.v}) unchanged, ${tapName[w.tap]} = 0`);
-  return `Centre in all four windows: ${[...moved, ...still].join('; ')}.`;
+  const moved = windows.filter(w => w.weight !== 0).map((w, i) => `${i === 0 ? 'output ' : ''}(${w.u}, ${w.v}) ${i === 0 ? 'changes ' : ''}by ${n(w.delta)}`);
+  const still = windows.filter(w => w.weight === 0).map(w => `output (${w.u}, ${w.v}) stays the same because its window multiplies the centre by ${tapName[w.tap]} = 0`);
+  return `The centre pixel sits in all four windows: ${moved.join(', ')}${still.length ? `; ${still.join('; ')}` : ''}.`;
 }
 
 export function ConvolutionAnatomyFigure() {
@@ -92,7 +91,7 @@ export function ConvolutionAnatomyFigure() {
       <FlowSlider name="Bias b" value={bias} onChange={setBias} min={-3} max={3} step={1} />
     </FlowControls>
     <FlowReadout>
-      y{subDigit(u)},{subDigit(v)} = {terms.map(term => `${n(term.x)}×${sub(term.w)}`).join(' + ')} + {sub(bias)} = <strong>{n(one.value)}</strong>.
+      Traced output y{subDigit(u)},{subDigit(v)} = {terms.map(term => `${n(term.x)}×${sub(term.w)}`).join(' + ')} + {sub(bias)} = <strong>{n(one.value)}</strong> (each pixel times its weight, then the bias).
       {centreNote ? ` ${centreNote}` : ''}
     </FlowReadout>
     <p className="cf-small-note cf-legend">Kernel W and bias b are learned; the input is data. Each input pixel in the outlined window is multiplied by the weight written under it, the products are added, then the bias. Select an output cell to trace its window.</p>
@@ -110,14 +109,13 @@ export function EdgeMapsFigure() {
   const spec = edgeKernels[key], kernel = spec.kernel;
   const terms = outputTerms([realSeven], [[kernel]], [0], 0, u, v).channels[0].terms;
   const inWindow = (r, c) => r >= u && r < u + 2 && c >= v && c < v + 2;
-  // The digit and its map sit side by side in a wide column and stack in a narrow one; the
-  // kernel switch and the traced sum follow directly under the map.
+  // The digit and its map sit side by side in a wide column and stack in a narrow one.
   return <FlowLab id="edge-maps" label="Two hand-set kernels on a real handwritten 7">
     <div className="cf-edge-pair">
       <Panel label="Input · a real 7 (ink 0–16)">
         <Cells values={realSeven} className="cf-small cf-input" cell={(value, r, c) => <span key={`${r}${c}`} className={`cf-cell cf-ink${inWindow(r, c) ? ' is-traced' : ''}`} style={{ '--ink': value / 16 }}>{value || ''}</span>} />
       </Panel>
-      <Panel label={`${spec.name} map`}>
+      <Panel label={<>{spec.name} <span className="cf-param-text">[{kernel.map(row => row.map(n).join(', ')).join(' ; ')}]</span> · {spec.reads}</>}>
         <Cells values={maps[key]} className="cf-small cf-signed" cell={(value, r, c) => {
           const current = r === u && c === v;
           return <button type="button" key={`${r}${c}`} className={`cf-cell${current ? ' is-traced' : ''}`} style={signedStyle(value, scale)} aria-pressed={current} aria-label={`${spec.name} map row ${r}, column ${c}: ${n(value)}`} onClick={() => setCell([r, c])}>{n(value)}</button>;
@@ -125,8 +123,7 @@ export function EdgeMapsFigure() {
       </Panel>
     </div>
     <FlowControls><FlowChoice label="Kernel" options={edgeOptions} value={key} onChange={setKey} /></FlowControls>
-    <FlowReadout>Kernel <span className="cf-param-text">[{kernel.map(row => row.map(n).join(', ')).join('; ')}]</span>, {spec.reads}. Cell ({u}, {v}): {terms.map(term => `${n(term.x)}·${sub(term.w)}`).join(' + ')} = <strong>{n(maps[key][u][v])}</strong>.</FlowReadout>
-    <p className="cf-small-note cf-legend">Select any map cell to outline its 2×2 window on the digit.</p>
+    <FlowReadout>{spec.name}, traced cell ({u}, {v}): {terms.map(term => `${n(term.x)}·${sub(term.w)}`).join(' + ')} = <strong>{n(maps[key][u][v])}</strong>. Select any map cell to outline its window on the digit.</FlowReadout>
   </FlowLab>;
 }
 
@@ -166,10 +163,10 @@ export function ChannelStackFigure() {
   return <FlowLab id="convolution-channels-stack" label="One output channel reads a patch from every input channel">
     <div className="cf-channel-rows">
       {channelImage.map((channel, c) => <div className="cf-channel-row" key={c}>
-        <Panel label={`Channel ${c}`}><Cells values={channel} className="cf-input cf-compact" cell={(value, r, cc) => <span key={`${r}${cc}`} className={`cf-cell${inWindow(r, cc) ? ' is-traced' : ''}`}>{n(value)}</span>} /></Panel>
+        <Panel label={`Input channel ${c}`}><Cells values={channel} className="cf-input cf-compact" cell={(value, r, cc) => <span key={`${r}${cc}`} className={`cf-cell${inWindow(r, cc) ? ' is-traced' : ''}`}>{n(value)}</span>} /></Panel>
         <Op>×</Op>
-        <Panel label={`Kernel ${names[o]}${subDigit(c)}`}><Cells values={channelWeight[o][c]} className="cf-param cf-compact" cell={(value, r, cc) => <span key={`${r}${cc}`} className="cf-cell">{n(value)}</span>} />
-          <p className="cf-partial">= <strong>{n(result.channels[c].sum)}</strong></p></Panel>
+        <Panel label={`Kernel ${names[o]}, slice ${c}`}><Cells values={channelWeight[o][c]} className="cf-param cf-compact" cell={(value, r, cc) => <span key={`${r}${cc}`} className="cf-cell">{n(value)}</span>} /></Panel>
+        <p className="cf-partial">slice sum: {result.channels[c].terms.map(term => `${n(term.x)}·${sub(term.w)}`).join(' + ')} = <strong>{n(result.channels[c].sum)}</strong></p>
       </div>)}
     </div>
     <FlowControls><FlowChoice label="Output" options={[[0, 'A'], [1, 'B']]} value={o} onChange={setO} /></FlowControls>
@@ -179,8 +176,7 @@ export function ChannelStackFigure() {
         return <button type="button" key={`${r}${c}`} className={`cf-cell${current ? ' is-traced' : ''}`} aria-pressed={current} aria-label={`Output channel ${names[i]}, row ${r}, column ${c}: ${n(value)}`} onClick={() => { setO(i); setPosition([r, c]); }}>{n(value)}</button>;
       }} /></Panel>)}
     </div>
-    <FlowReadout>y{names[o]}[{u}, {v}] = ({result.channels[0].terms.map(term => `${n(term.x)}·${sub(term.w)}`).join(' + ')}) + ({result.channels[1].terms.map(term => `${n(term.x)}·${sub(term.w)}`).join(' + ')}) + bias {sub(result.bias)} = {result.channels.map(ch => sub(ch.sum)).join(' + ')} + {sub(result.bias)} = <strong>{n(result.value)}</strong>.</FlowReadout>
-    <p className="cf-small-note cf-legend">Kernel A₀ and A₁ (or B₀ and B₁) are the two slices of that output channel's kernel, one per input channel; the number under each slice is that slice's sum over the outlined window. Shapes: input [2, 3, 3], weight [2, 2, 2, 2], bias [2], output [2, 2, 2].</p>
+    <FlowReadout>y{names[o]}[{u}, {v}] = {result.channels.map(ch => sub(ch.sum)).join(' + ')} + bias {sub(result.bias)} = <strong>{n(result.value)}</strong>. Shapes: input [2, 3, 3], weight [2, 2, 2, 2], bias [2], output [2, 2, 2].</FlowReadout>
   </FlowLab>;
 }
 
@@ -303,7 +299,7 @@ export function PaddingStrideFigure() {
         </Panel>
       </div>
     </div>
-    <FlowReadout>Output size ⌊(5 + 2·{padding} − 3) / {stride}⌋ + 1 = <strong>{count}</strong> each way. Output ({su}, {sv}) starts at padded row {top}, column {left}.</FlowReadout>
+    <FlowReadout>Output size = ⌊(5 + 2·{padding} − 3) / {stride}⌋ + 1 = <strong>{count}</strong> in each direction. Traced output ({su}, {sv}) starts at padded row {top}, column {left}.</FlowReadout>
     <p className="cf-small-note cf-legend">Dashed cells are padding zeros; a corner triangle marks each window's top-left start; the outlined 3×3 block is the traced window. Select an output cell to trace its window.</p>
   </FlowLab>;
 }
@@ -336,15 +332,15 @@ export function ReceptiveGrowthFigure() {
   const inRange = (r, c, size) => r >= u && r < u + size && c >= v && c < v + size;
   const inPatch = (r, c) => r >= p && r < p + 3 && c >= q && c < q + 3;
   return <FlowLab id="receptive-growth" label="Stacking two 3×3 convolutions widens what one number can see">
-    <div className="cf-rg">
+    <div className="cf-anatomy cf-receptive">
       <Panel label="Input · 7×7"><Cells values={grid(7)} className="cf-tiny" cell={(_, r, c) => <span key={`${r}${c}`} className={`cf-cell${inRange(r, c, 5) ? ' cf-rf-input' : ''}${inPatch(r, c) ? ' is-traced' : ''}`} />} /></Panel>
-      <div className="cf-rg-layers">
-        <Panel label="Layer 1"><Cells values={grid(5)} className="cf-tiny" cell={(_, r, c) => <button type="button" key={`${r}${c}`} className={`cf-cell${inRange(r, c, 3) ? ' cf-rf-layer' : ''}${r === p && c === q ? ' is-traced' : ''}`} aria-pressed={r === p && c === q} aria-label={`Layer 1 row ${r}, column ${c}: outline its own input patch`} onClick={() => setMiddle([r, c])} />} /></Panel>
-        <Panel label="Layer 2"><Cells values={grid(3)} className="cf-tiny cf-computed" cell={(_, r, c) => <button type="button" key={`${r}${c}`} className={`cf-cell${r === u && c === v ? ' is-traced' : ''}`} aria-pressed={r === u && c === v} aria-label={`Layer 2 row ${r}, column ${c}: trace its receptive field`} onClick={() => { setCell([r, c]); setMiddle([r + 1, c + 1]); }} />} /></Panel>
-      </div>
+      <Op arrow />
+      <Panel label="Layer 1 · 5×5"><Cells values={grid(5)} className="cf-tiny" cell={(_, r, c) => <button type="button" key={`${r}${c}`} className={`cf-cell${inRange(r, c, 3) ? ' cf-rf-layer' : ''}${r === p && c === q ? ' is-traced' : ''}`} aria-pressed={r === p && c === q} aria-label={`Layer 1 row ${r}, column ${c}: outline its own input patch`} onClick={() => setMiddle([r, c])} />} /></Panel>
+      <Op arrow />
+      <Panel label="Layer 2 · 3×3"><Cells values={grid(3)} className="cf-tiny cf-computed" cell={(_, r, c) => <button type="button" key={`${r}${c}`} className={`cf-cell${r === u && c === v ? ' is-traced' : ''}`} aria-pressed={r === u && c === v} aria-label={`Layer 2 row ${r}, column ${c}: trace its receptive field`} onClick={() => { setCell([r, c]); setMiddle([r + 1, c + 1]); }} />} /></Panel>
     </div>
-    <FlowReadout>Layer-2 ({u}, {v}) reads layer-1 rows {u}–{u + 2}, columns {v}–{v + 2}, and through them input rows {u}–{u + 4}, columns {v}–{v + 4}: a 5×5 field. Outlined on the input: layer-1 ({p}, {q})'s own 3×3 patch.</FlowReadout>
-    <p className="cf-small-note cf-legend">Layer 1 (5×5) is a 3×3 convolution of the 7×7 input, and layer 2 (3×3) is a 3×3 convolution of layer 1. Cyan: the 5×5 input region the traced layer-2 value (white outline) can see. Violet: the 3×3 block of layer 1 it reads. White outline on the input: one layer-1 value's own 3×3 patch. Select a cell in layer 2 or layer 1 to move them.</p>
+    <p className="cf-small-note cf-legend">Cyan: the 5×5 input region the traced layer-2 value (white outline) can see. Violet: the 3×3 block of layer 1 it reads. White outline on the input: one layer-1 value's own 3×3 patch. Select a cell in layer 2 or layer 1 to move them.</p>
+    <FlowReadout>Traced layer-2 value ({u}, {v}) reads layer-1 rows {u}–{u + 2}, columns {v}–{v + 2}, which together read input rows {u}–{u + 4}, columns {v}–{v + 4}: a 5×5 receptive field. The white outline on the input shows layer-1 value ({p}, {q})'s own 3×3 patch.</FlowReadout>
   </FlowLab>;
 }
 

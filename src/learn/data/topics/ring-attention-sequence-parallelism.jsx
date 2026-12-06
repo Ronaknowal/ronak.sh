@@ -1,784 +1,323 @@
-// Generated from the complete Ring reading-flow manuscript; source-owned by scripts/generate-ring-attention-lesson.mjs.
-import {Prose,H2,H3,CodeBlock} from '../../components/content';
-import {Math as InlineMath,MathBlock} from '../../components/content/Math.jsx';
-import {LessonIntro} from '../../components/lesson-labs/LessonElements.jsx';
-import {NeuralTable} from '../../components/lesson-labs/NeuralLessonElements.jsx';
-import {RingRotaryFlowFigure,RingTargetFigure,RingLossMassFigure,RingKVHeadConstraintFigure,RingHierarchyFigure,RingTokenBudgetFigure,RingContextAPIFlowFigure,RingBufferFlowFigure} from '../../components/lesson-labs/RingAttentionFlowFigures.jsx';
-import {RingFlowProvider,RingWarmupLab,RingOwnershipFlowLab,RingScalarFlowLab,RingScalarActions,RingRecordsFlowLab,RingRecordsOwnershipFlowLab,RingGradientFlowLab,RingScalarGradientFlowLab,RingProjectionGradientFlowLab,RingDerivativeCheckFlowLab,RingRecordsActions} from '../../components/lesson-labs/RingAttentionFlowLabs.jsx';
-import {RingSystemsProvider,RingMemoryFlowFigure,RingWorkFlowLab,RingTimelineFlowLab,RingCostFlowLab,RingScalingFlowLab,RingReshardFlowLab,RingMeshFlowLab,RingSystemsActions} from '../../components/lesson-labs/RingAttentionFlowSystems.jsx';
-import {RingStudyProvider,RingMovementFlowLab,RingStudyActions,RingFlowProgram} from '../../components/lesson-labs/RingAttentionFlowStudy.jsx';
-import '../../components/lesson-labs/neural-lesson-neutral.css';
+import { Prose, H2, H3, CodeBlock } from '../../components/content';
+import { MathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
+import { Table } from '../../components/lesson-labs/RingAttentionFlowShared.jsx';
+import { BufferFigure, ContextApiFigure, DecodeFigure, HeadsFigure, HierarchyFigure, JoinFigure, KvHeadFigure, LocalMaskFigure, LossFigure, OwnerReadFigure, PoolFigure, ReturnPacketFigure, RotaryFigure, StemFigure, TargetFigure, TileCostFigure, TileFigure, TokenBudgetFigure } from '../../components/lesson-labs/RingAttentionFlowFigures.jsx';
+import { EmptyBlockLab, GradientReturnLab, MapGradientLab, MergeLab, ProjectionLab, ReadLab, RecordsLab, RescaleLab, RingLab, ScoreCreditLab, StepSizeLab, WrongMaskLab } from '../../components/lesson-labs/RingAttentionFlowLabs.jsx';
+import { BytesLab, CrossingLab, MeshLab, ReshardLab, RoundWorkLab, ScalingLab, SwapLab, TimelineLab, WorkGridLab } from '../../components/lesson-labs/RingAttentionFlowSystems.jsx';
+import { EditPointLab, ExecutionLab, HandPathLab, PointAttentionLab, RowTraceLab } from '../../components/lesson-labs/RingAttentionFlowStudy.jsx';
+import '../../components/lesson-labs/neural-lesson-elements.css';
 import '../../components/lesson-labs/lesson-flow.css';
-import '../../components/lesson-labs/ring-attention-flow.css';
-export default {title:'Ring Attention & Sequence Parallelism',readTime:'~90 min read + investigations, programs and practice',hasIntegratedGuide:true,content:()=> <RingFlowProvider><RingSystemsProvider><RingStudyProvider><div className="neural-lesson neural-lesson-neutral lesson-flow ring-attention-flow">
-<LessonIntro prerequisites="Weighted sums, array shapes and gradients; attention is refreshed here before it is distributed." sections={[["1-what-is-being-divided","1. What is being divided?"],["2-keep-the-queries-move-the-key-value-blocks","2. Keep the queries; move the key/value blocks"],["3-a-block-s-answer-is-not-enough","3. A block's answer is not enough"],["4-global-meaning-must-survive-local-storage","4. Global meaning must survive local storage"],["5-equal-token-counts-can-hide-unequal-work","5. Equal token counts can hide unequal work"],["6-communication-can-overlap-computation-but-it-takes-time","6. Communication can overlap computation, but it takes time"],["7-what-scales-when-we-add-devices","7. What scales when we add devices?"],["8-ulysses-and-the-overloaded-term-sequence-parallelism","8. Ulysses and the overloaded term “sequence parallelism”"],["9-training-gradients-must-get-home","9. Training: gradients must get home"],["10-a-real-attention-layer-under-a-different-execution-plan","10. A real attention layer under a different execution plan"],["11-from-a-cpu-reference-to-a-distributed-implementation","11. From a CPU reference to a distributed implementation"],["12-long-input-applications-and-one-token-decoding","12. Long-input applications and one-token decoding"],["13-diagnose-a-discrepancy-before-celebrating-a-speedup","13. Diagnose a discrepancy before celebrating a speedup"],["14-practice-repair-the-computation-not-just-the-labels","14. Practice: repair the computation, not just the labels"],["15-continue-learning","15. Continue learning"]]}>Trace a real attention read, keep its global identities, and follow both its forward information and returning derivatives.</LessonIntro>
-<Prose opening="summary">{"Move blocks between devices while keeping the attention result the same. Change scores, values, logical positions and real trajectory points, then follow the contributions and communication they require. The comparisons separate a change to the model’s input from a change to its execution plan."}</Prose>
-
-<Prose>{"Suppose four devices must read one long document. Giving each device a different quarter is easy. Letting a word near the end use information from the beginning is harder: that information now lives elsewhere."}</Prose>
-
-<Prose>{""}<strong>{"Ring Attention keeps each device's questions in place and circulates the information those questions need."}</strong>{" Each device gradually builds the same attention result it would obtain if the entire sequence were available locally. The main change is where data lives and when it moves."}</Prose>
-
-<Prose>{"In "}<a href={"/learn/path/full-curriculum/hyena-long-convolution-models?module=deep-learning-fundamentals"}>{"Hyena"}</a>{", the mixing operation changes. Here we preserve dense softmax attention and distribute its execution. That distinction matters: a systems optimization should first demonstrate equivalence, then establish its resource benefit."}</Prose>
-
-<Prose opening="route">{"You need the idea of an attention-weighted average and basic array shapes. We refresh both below. On a first pass, follow the ownership picture, the four-value calculation, the causal-work grids and the real movement example. The backward derivation and communication model provide a deeper route for implementing or diagnosing a distributed system."}</Prose>
-
-<H2>{"1. What is being divided?"}</H2>
-
-<Prose>{"What must a position read before we decide where to store it? First refresh the actual operation from "}<a href={"/learn/path/full-curriculum/self-attention-multi-head-attention?module=deep-learning-fundamentals"}>{"Self-Attention"}</a>{": the same source row goes through three learned maps."}</Prose>
-
-<RingWarmupLab view="projection"/>
-
-<Prose>{"The cyan rows are two constructed input features: X has rows[1,0] and[0,1]. Amber cells are the learned maps, held fixed while you change a source coordinate. The violet result rows have different jobs. A query Q asks what information this position needs; a key K is the representation it compares against; a value V contains the channels it combines. These names describe a computation, not literal questions inside a computer."}</Prose>
-
-<Prose>{"With row-vector convention, our tiny maps are Wq=I, Wk=[[1,1],[0,1]] and Wv=[[2,−1],[0,3]]. Multiplying X by each map gives Q=[[1,0],[0,1]], K=[[1,1],[0,1]] and V=[[2,−1],[0,3]]. For example, source row[1,0] selects each map's first row. Changing that source affects its query, key and value together; these are not unrelated manually supplied vectors."}</Prose>
-
-<div className="neural-equation"><MathBlock>{"Q=XW_q,\\qquad K=XW_k,\\qquad V=XW_v."}</MathBlock></div>
-
-<Prose>{"How does one query use those rows? Keep query0=[1,0] and let it compare with both keys; this refresh is bidirectional, so key1 is allowed even though its index is later."}</Prose>
-
-<RingWarmupLab view="read"/>
-
-<Prose>{"Follow the left drawing. Each dot product measures query/key agreement, then division by√2 sets the score scale for two channels. Scores are[1/√2,0]. Subtract their shared maximum, exponentiate and add the positive masses. Dividing each mass by their sum produces probabilities[.6697615493,.3302384507]. The shared divisor connects both scores: changing one score also changes the other probability."}</Prose>
-
-<Prose>{"Follow the right drawing. Each probability multiplies the value row with the same record ID. Add the two resulting rows channel by channel. The first channel is.6697615493·2+.3302384507·0=1.3395230987. The second is.6697615493·(−1)+.3302384507·3=.3209538027. The read is a vector, not necessarily one of the source values."}</Prose>
-
-<div className="neural-equation"><MathBlock>{"S=QK^T/\\sqrt d,\\qquad A=\\operatorname{softmax}(S+M),\\qquad O=AV."}</MathBlock></div>
-
-<Prose>{"Here d is the query/key channel count. Softmax means the positive-mass normalization just traced, applied independently to each query row. The mask M is zero for allowed pairs and−∞ for forbidden pairs, whose mass is zero. A denotes attention probabilities; P will denote device count. Query/value widths can differ, although our first example uses equal widths."}</Prose>
-
-<Prose>{"What becomes large with sequence length? The small score grid below separates every pair that must be evaluated from the tiles we choose to store temporarily."}</Prose>
-
-<RingMemoryFlowFigure/>
-
-<Prose>{"For L positions and one head, there are L² query/key comparisons. Increasing L from8 to16 makes four times as many pairs. Q/K/V/O are rows indexed by position and grow linearly; a full stored score grid grows quadratically. "}<strong>{"FlashAttention"}</strong>{" processes small tiles within a device and retains stable row summaries rather than the full grid. "}<strong>{"Ring Attention"}</strong>{" adds ownership across devices. They act at different levels of the memory hierarchy and can be combined. We next derive the summaries needed for either strategy. "}<a href={"https://arxiv.org/pdf/2205.14135"}>{"FlashAttention §3 and AppendixB"}</a>{""}</Prose>
-
-<Prose>{"We use N for batch size, following this module's batch-first(N,L,D) feature convention. Inside attention, head separation gives Q shape(N,Hq,L,d) and K/V shape(N,Hkv,L,d) for this equal-width example. Hq counts query heads; Hkv counts stored key/value heads. Ordinary multi-head attention has Hkv=Hq. "}<a href={"/learn/path/full-curriculum/grouped-query-attention-gqa-multi-query-attention-mqa?module=deep-learning-fundamentals"}>{"GQA/MQA"}</a>{" teaches how query heads can share a KV head; fewer stored heads reduce payload without removing queries."}</Prose>
-
-<Prose>{"A hypothetical float32 score matrix takes4NHqL²bytes. At N=1,L=1,000,000,Hq·d=8192 with MHA and two-byte Q/K/V/O elements, those four linear arrays alone take65,536,000,000bytes, or61.03515625GiB. A byte is a storage unit; GiB means2³⁰bytes. This named inventory excludes weights, optimizer state and other buffers. It is a calculation, not measured peak memory or a universal GPU context limit. Dividing positions does not automatically divide model state."}</Prose>
-
-<H2>{"2. Keep the queries; move the key/value blocks"}</H2>
-
-<Prose>{"We know what a query needs. Now let the input rows live on different devices while preserving that same read. Which rows stay, and which ones travel?"}</Prose>
-
-<RingOwnershipFlowLab/>
-
-<Prose>{"Use eight positions and four devices. Device 0 owns positions 0–1, device 1 owns 2–3, device 2 owns 4–5 and device 3 owns 6–7. Each has local Q, K and V for its positions."}</Prose>
-
-<Prose>{"At round 0, every device combines its own queries with its own key/value block. It also prepares to send that block to its neighbor. At the next round, it combines the "}<strong>{"same queries"}</strong>{" with the incoming block. After four computations, it has visited every key/value block once."}</Prose>
-
-<NeuralTable caption={"2. Keep the queries; move the key/value blocks"} headers={[<>{"Round"}</>,<>{"Device 0 uses KV from"}</>,<>{"Device 1 uses KV from"}</>,<>{"Device 2 uses KV from"}</>,<>{"Device 3 uses KV from"}</>]} rows={[[<>{"0"}</>,<>{"0"}</>,<>{"1"}</>,<>{"2"}</>,<>{"3"}</>],[<>{"1"}</>,<>{"3"}</>,<>{"0"}</>,<>{"1"}</>,<>{"2"}</>],[<>{"2"}</>,<>{"2"}</>,<>{"3"}</>,<>{"0"}</>,<>{"1"}</>],[<>{"3"}</>,<>{"1"}</>,<>{"2"}</>,<>{"3"}</>,<>{"0"}</>]]} />
-
-<Prose>{"This table uses sends from rank i to rank (i+1) mod P. Rank means a process's index in the participating group. There are P block computations and P−1 necessary transfers to make every block available after its initial local use. Our forward schedule omits an unused final circulation. A library may circulate once more for convenient buffer ownership; account for the schedule actually implemented."}</Prose>
-
-<Prose>{"Why circulate K and V together? A key identifies a value. If the two lose alignment, the weighting can be numerically valid while selecting the wrong information. Position IDs and document membership must travel with the records, too."}</Prose>
-
-<Prose>{"Each query owner finally stores only its own output rows. Concatenating outputs in "}<strong>{"logical sequence order"}</strong>{", or keeping them sharded for a positionwise operation, preserves the next layer's meaning. Concatenating rank order is correct only when rank ownership is contiguous and ordered that way."}</Prose>
-
-<Prose>{"The research design combines this circulation with blockwise computation and overlapping communication. Its empirical context-length and utilization results apply to its reported setups; “near-infinite” describes a scaling ambition, not unbounded resources or unlimited learned understanding. "}<a href={"https://arxiv.org/html/2310.01889v4"}>{"Liu, Zaharia and Abbeel, Ring Attention"}</a>{""}</Prose>
-
-<Prose>{"Can we change transport order without changing the document? The current view keeps each global ID attached to its row."}</Prose>
-
-<RingOwnershipFlowLab view="direction"/>
-
-<Prose>{"Reversing circulation while preserving every record’s identity visits the same contributions in another order. In exact arithmetic, the answer is identical. Floating-point addition and rescaling can produce small rounding differences. Reversing the ring is not inherently a positional error; relabeling a received block as though it were local is."}</Prose>
-
-<H2>{"3. A block's answer is not enough"}</H2>
-
-<Prose>{"It is tempting to calculate attention separately within each KV block and average the resulting outputs. That loses how much probability mass each block should receive."}</Prose>
-
-<Prose>{"We will switch from the two-channel projection example to four supplied scalar scores and values, so the next calculations isolate normalization. What goes wrong when each arriving block normalizes alone?"}</Prose>
-
-<RingScalarFlowLab/>
-
-<Prose>{"Consider one query with scores [0, ln2, ln4, 0] and scalar values [2, 8, 1, −2]. Its unnormalized weights are [1,2,4,1]. The correct weighted average is"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"o=\\frac{1(2)+2(8)+4(1)+1(-2)}{1+2+4+1}=\\frac{20}{8}=2.5."}</MathBlock></div>
-
-<Prose>{"The first two records alone give 18/3=6. The last two alone give 2/5=0.4. Averaging those block outputs gives 3.2, which is wrong. Their denominators are 3 and 5, not equal. Combining them with those weights gives (3·6+5·0.4)/8=2.5."}</Prose>
-
-<Prose>{"The correct answer keeps both numerator and mass. Can we store them without overflowing, and keep their scale consistent when a later score is larger? In the drawing, m is a block's largest score, ℓ is its positive mass and u its signed weighted-value sum, each using exponentials after subtracting m. The shared reference m* is the larger block maximum. Moving the block boundary changes which records contribute locally; reversing arrival changes only their visit order. A common offset adds the same number to every score."}</Prose>
-
-<RingScalarFlowLab view="scale"/>
-
-<Prose>{"Large scores introduce another problem: computing exp(1000) overflows ordinary floating point. Subtracting the same maximum from every score preserves softmax, because the common exponential factor cancels between numerator and denominator."}</Prose>
-
-<Prose>{"We can apply that correction incrementally. For each query, retain just three quantities:"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"m=\\max_{j\\text{ visited}}s_j,\\quad\n\\ell=\\sum_{j\\text{ visited}} e^{s_j-m},\\quad\nu=\\sum_{j\\text{ visited}}e^{s_j-m}v_j."}</MathBlock></div>
-
-<Prose>{"m is a scalar score, ℓ a scalar normalizer, and u a vector with the value width. The output is u/ℓ. These are summaries of all visited keys, not trainable model parameters."}</Prose>
-
-<Prose>{"When a new block has maximum b, set m′=max(m,b). Convert the old summary to the new exponential reference with α=exp(m−m′), then add the new contributions:"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"\\ell'=\\alpha\\ell+\\sum_{j\\in\\text{new}}e^{s_j-m'},\\qquad\nu'=\\alpha u+\\sum_{j\\in\\text{new}}e^{s_j-m'}v_j."}</MathBlock></div>
-
-<Prose>{"The common scale matters for "}<strong>{"both"}</strong>{" accumulated quantities. It is not a correction for accidentally counting a token twice. The online-normalizer construction also admits associative merging of independently computed summaries. "}<a href={"https://arxiv.org/pdf/1805.02867"}>{"Milakov and Gimelshein, §3 and §3.1"}</a>{""}</Prose>
-
-<Prose>{"Here is our calculation in the stable representation:"}</Prose>
-
-<NeuralTable caption={"3. A block's answer is not enough"} headers={[<>{"State"}</>,<>{"m"}</>,<>{"ℓ"}</>,<>{"u"}</>,<>{"u/ℓ"}</>]} rows={[[<>{"After records 0–1"}</>,<>{"ln2"}</>,<>{"1.5"}</>,<>{"9"}</>,<>{"6"}</>],[<>{"Rescale old summary to ln4"}</>,<>{"ln4"}</>,<>{"0.75"}</>,<>{"4.5"}</>,<>{"6"}</>],[<>{"Add records 2–3"}</>,<>{"ln4"}</>,<>{"2"}</>,<>{"5"}</>,<>{"2.5"}</>]]} />
-
-<Prose>{"The rescaling line changes the representation without changing its average. The second block contributes 1.25 to ℓ and 0.5 to u. If we neglect rescaling, we obtain 9.5/2.75≈3.4545 instead."}</Prose>
-
-<Prose>{"What if an arriving block has no allowed record? It has nothing to add; it must not erase a valid earlier read."}</Prose>
-
-<RingScalarFlowLab view="empty"/>
-
-<Prose>{"Initialize m=−∞, ℓ=0, u=0. The first valid block gets α=0. A completely masked block contributes nothing. If a query has no valid key in any block, softmax is undefined as a probability distribution: explicitly return the chosen zero-output convention and mark the row invalid, rather than turn 0/0 into a meaningful prediction. The reference program uses zero output and log-normalizer −∞ for that case."}</Prose>
-
-<Prose>{"The record, scale and permission views share the same four-record case. Try a different value, move the block boundary, reverse arrival or add1000 to every score. An offset/order change preserves the mathematical answer; an input or permission change may alter it. Pinning preserves every score/value/permission, block/order, offset and output; reset restores the worked case. Practice1 supplies the independent27/7 case."}</Prose>
-
-<RingScalarActions/>
-
-<H2>{"4. Global meaning must survive local storage"}</H2>
-
-<Prose>{"The summary algebra assumes we have read the intended records. Storage movement must also preserve which records are allowed to interact."}</Prose>
-
-<RingRecordsFlowLab/>
-
-<Prose>{"A causal language model lets query position q attend only to keys k≤q. In distributed storage, a record's local array index is not its position in the document."}</Prose>
-
-<Prose>{"Device 2's first query may be global position 4. When keys 0–1 arrive, both are allowed. Applying a fresh lower-triangular mask to the local 2×2 block would incorrectly forbid key 1 for that query. Instead evaluate the global condition on each pair."}</Prose>
-
-<Prose>{"This distinction becomes even more important when records are deliberately interleaved to balance work. A useful record has at least a payload and its logical identity:"}</Prose>
-
-<Prose>{""}<code>{"(document_id, global_position_within_document, key_vector, value_vector)"}</code>{""}</Prose>
-
-<Prose>{"With packed documents, the allowed condition becomes "}<code>{"same_document AND key_position <= query_position"}</code>{". Padding adds another valid-record condition. Without document membership, the beginning of one document can attend into an unrelated previous document even when every numeric position comparison succeeds."}</Prose>
-
-<Prose>{"A position label also affects the vectors themselves. What changes if a transferred row is assigned a new local phase?"}</Prose>
-
-<RingRotaryFlowFigure/>
-
-<Prose>{"Position encodings must use the same identities. With a two-dimensional rotary pair, unrotated vectors (1,0), angular frequency 1, query position 5 and key position 1, the unscaled rotated dot product is cos4≈−0.6536. Resetting those positions to local indices 0 and 1 changes it to cos1≈0.5403. Moving already correctly rotated Q/K records is safe; computing rotations from wrong indices changes the model. Review "}<a href={"/learn/path/full-curriculum/positional-encodings-sinusoidal-learned-rope-alibi?module=deep-learning-fundamentals"}>{"Positional Encodings"}</a>{" for why the relative phase appears."}</Prose>
-
-<Prose>{"The phase must keep its global meaning; so must the next-token target. Which arrow crosses an owner boundary?"}</Prose>
-
-<RingTargetFigure/>
-
-<Prose>{"Training targets have an analogous boundary. Suppose input tokens are [10,11,12,13,14,15] and the task predicts the next token. The targets are [11,12,13,14,15,ignore]. Splitting first and shifting each half independently produces [11,12,ignore,14,15,ignore], silently losing the target across the partition boundary. Construct logical next-token targets before sharding, with document boundaries respected, or explicitly exchange boundary information."}</Prose>
-
-<Prose>{"Targets survive the split. Now preserve their contribution to the same training objective: count valid items before dividing."}</Prose>
-
-<RingLossMassFigure/>
-
-<Prose>{"Finally, averaging local mean losses is wrong when ranks contribute different valid-token counts. If one rank has three valid tokens with mean loss 2 and another has one with mean loss 6, the global mean is (3·2+1·6)/4=3, not 4. Gradient normalization and the framework's sum/average collectives must implement that same global objective. The official DeepSpeed integration explains target shifting and valid-token-weighted loss aggregation. "}<a href={"https://www.deepspeed.ai/tutorials/ulysses-alst-sequence-parallelism/"}>{"DeepSpeed Ulysses integration, “Nuances” and “Loss averaging”"}</a>{""}</Prose>
-
-<Prose>{"The small seven-position fixture now makes those conditions editable. It has twoheads, threechannels and uneven3/2/2owners; unlike the scalar example, its Q/K/V arrays are independently supplied diagnostic tensors. Its packed documents have IDs[0,0,0,1,1,1,1]. Keep the correct-mask output distinct from the ring execution's same-mask output: two implementations can agree perfectly on an incorrect mask."}</Prose>
-
-<RingRecordsFlowLab view="metadata"/><RingRecordsOwnershipFlowLab/>
-
-<Prose>{"Change the selected record's logical position, document membership or validity. Those edits alter the intended permission predicate. The same current metadata appears in both logical and stored-order views. Rearranging ownership alone must retain exact record IDs and output order."}</Prose>
-
-<RingRecordsFlowLab view="tensors"/>
-
-<Prose>{"The next view changes actual query/key/value channels. All live reads recompute from current arrays and metadata; changing an inspected head/key is only a view change. Keep the current case while exploring how content and permission affect different intermediate values."}</Prose>
-
-<H2>{"5. Equal token counts can hide unequal work"}</H2>
-
-<Prose>{"Correct IDs let us change storage order safely. Does giving each device the same number of positions also give it the same amount of work?"}</Prose>
-
-<RingWorkFlowLab view="pairs"/>
-
-<Prose>{"Consider causal attention over positions 0–15, split four ways. Query 0 has one allowed key; query 15 has sixteen. Four consecutive queries near the end therefore cost more than four near the beginning."}</Prose>
-
-<Prose>{"With c=L/P positions per device, zero-based contiguous rank i has"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"W_i=ic^2+\\frac{c(c+1)}2"}</MathBlock></div>
-
-<Prose>{"allowed query–key pairs. The first term counts all previous chunks; the second counts the local triangle. For c=4, totals are [10,26,42,58]. The busiest device has 5.8 times the first device's useful pair work."}</Prose>
-
-<Prose>{"The individual block counts make the imbalance visible:"}</Prose>
-
-<NeuralTable caption={"5. Equal token counts can hide unequal work"} headers={[<>{"Query owner \\ KV owner"}</>,<>{"0"}</>,<>{"1"}</>,<>{"2"}</>,<>{"3"}</>,<>{"Total"}</>]} rows={[[<>{"0"}</>,<>{"10"}</>,<>{"0"}</>,<>{"0"}</>,<>{"0"}</>,<>{"10"}</>],[<>{"1"}</>,<>{"16"}</>,<>{"10"}</>,<>{"0"}</>,<>{"0"}</>,<>{"26"}</>],[<>{"2"}</>,<>{"16"}</>,<>{"16"}</>,<>{"10"}</>,<>{"0"}</>,<>{"42"}</>],[<>{"3"}</>,<>{"16"}</>,<>{"16"}</>,<>{"16"}</>,<>{"10"}</>,<>{"58"}</>]]} />
-
-<Prose>{"A block whose every pair is masked can be skipped. A mixed block may still execute entire matrix tiles, so useful pairs are not automatically executed FLOPs."}</Prose>
-
-<Prose>{""}<strong>{"Striping"}</strong>{" assigns rank i positions i, i+P, i+2P, and so on. For our example, rank 0 receives [0,4,8,12], rank 1 [1,5,9,13], and so forth. Each owner now has early and late queries. Its useful work is"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"W_i=c(i+1)+\\frac{Pc(c-1)}2."}</MathBlock></div>
-
-<Prose>{"The totals become [28,32,36,40]. Each pair of owner blocks contains either c(c+1)/2 or c(c−1)/2 valid cells, depending on their rank relationship. The input sequence has not been semantically reordered; its records have different storage owners. The Striped Attention paper connects this arrangement to per-round work balance and explicitly discusses tile-granularity limits. "}<a href={"https://arxiv.org/html/2311.09431v1"}>{"Brandon et al., especially §2.2–§4"}</a>{""}</Prose>
-
-<Prose>{"A "}<strong>{"zigzag"}</strong>{" arrangement divides the sequence into 2P consecutive pieces and pairs an early piece with its mirrored late piece. Here the four owners receive [0,1,14,15], [2,3,12,13], [4,5,10,11], and [6,7,8,9]. All four have 34 useful pairs. The paired-chunk approach appears in PyTorch's context-parallel implementation discussion. "}<a href={"https://discuss.pytorch.org/t/distributed-w-torchtitan-breaking-barriers-training-long-context-llms-with-1m-sequence-length-in-pytorch-using-context-parallel/215082"}>{"PyTorch authors, “Tensor Sharding”"}</a>{""}</Prose>
-
-<Prose>{"Does exact pair balance guarantee the best kernel? No. In our deliberately simple cost calculation, sum the maximum work of any rank in each synchronized round. The resulting critical work is:"}</Prose>
-
-<NeuralTable caption={"5. Equal token counts can hide unequal work"} headers={[<>{"Layout"}</>,<>{"One-cell tiles"}</>,<>{"2×2 tiles"}</>,<>{"4×4 tiles"}</>]} rows={[[<>{"Contiguous"}</>,<>{"58"}</>,<>{"60"}</>,<>{"64"}</>],[<>{"Striped"}</>,<>{"40"}</>,<>{"48"}</>,<>{"64"}</>],[<>{"Zigzag"}</>,<>{"34"}</>,<>{"36"}</>,<>{"64"}</>]]} />
-
-<Prose>{"We count a whole tile whenever any cell is valid, with no special triangular kernel optimization. At 4×4 granularity, all layouts have the same critical executed-cell count. These numbers are exact for this defined toy scheduler. They are not GPU timings, and a production kernel's treatment of diagonal tiles may differ."}</Prose>
-
-<Prose>{"Which positions belong together if each query still sees the same past?"}</Prose>
-
-<RingWorkFlowLab view="ownership"/>
-
-<Prose>{"The grid puts the same logical query–key pairs in the new storage order. Its row and column labels retain their global positions. Change the arrangement, then follow how each owner's useful total changes. No future cell becomes allowed merely because it moves to another column."}</Prose>
-
-<Prose>{"Can a small custom change beat one of those standard arrangements?"}</Prose>
-
-<RingWorkFlowLab view="swap"/>
-
-<Prose>{"Choose two actual position IDs and exchange their storage owners. This preserves the set of pairs and the number of rows per owner. The round maximum can change even when the grand total stays fixed. Now change only the rank names:"}</Prose>
-
-<RingWorkFlowLab view="rename"/>
-
-<Prose>{"Renaming every owner cyclically preserves this symmetric ring's critical work. It is a useful null comparison; deleting global position labels would instead change the meaning of the mask."}</Prose>
-
-<Prose>{"What useful work survives the kernel's tile granularity?"}</Prose>
-
-<RingWorkFlowLab view="tiles"/>
-
-<Prose>{"An outlined tile executes whenever any of its cells is allowed in this deliberately simple scheduler. The table separates useful pairs from executed cells for each synchronized round. If one cell in a4×4 block is allowed, the entire block is charged. This explains the64-cell null above without claiming a real GPU uses this exact rule."}</Prose>
-
-<H2>{"6. Communication can overlap computation, but it takes time"}</H2>
-
-<Prose>{"The tile picture separated mathematical work from executed work. Now ask when the next tile is actually ready: compute and transport are different dependencies."}</Prose>
-
-<RingTimelineFlowLab/>
-
-<Prose>{"Violet bars mark compute intervals; cyan bars mark key/value transport on the same microsecond axis. A solid dependency comes from the preceding compute; a dashed dependency comes from the receive completing. Follow both into the next compute start. With four owners, C=4µs and D=7µs, the serial schedule is37µs, ideal overlap is25µs and compute alone is16µs. There are three transfers, with none after the last useful read. Zero duration has zero drawn width."}</Prose>
-
-<Prose>{"A device can multiply its queries by the current KV block while the next block is in transit. It must not read the receive buffer before the transfer completes or overwrite the send buffer while transport still needs it."}</Prose>
-
-<Prose>{"This requires buffer ownership and dependencies, not merely an asynchronous function name. A useful timeline has a compute lane and a communication lane. The next compute block depends on both the current compute finishing and the incoming data becoming ready. An overly early wait serializes work; a missing wait can produce races."}</Prose>
-
-<H3>{"Translate shapes into bytes and time"}</H3>
-
-<Prose>{"The timing sliders changed durations directly. To explain where those durations could come from, start with local row count c, owner count P and the buffers already drawn in "}<strong>{"What is being divided?"}</strong>{""}</Prose>
-
-<RingCostFlowLab/>
-
-<Prose>{"Each bar's length is its share of the listed byte total, with the exact byte count beside it. Changing c changes the local tensor sizes; changing P changes global L=Pc and whether a next-packet buffer is needed. These are calculations, not measured allocations. The head geometry introduces three more quantities:"}</Prose>
-
-<RingCostFlowLab view="heads"/>
-
-<Prose>{"Hq is the number of queries' heads, Hkv the stored key/value heads and d their channel width. "}<a href={"/learn/path/full-curriculum/grouped-query-attention-gqa-multi-query-attention-mqa?module=deep-learning-fundamentals"}>{"GQA/MQA"}</a>{" explains the sharing. This calculator requires Hq divisible by Hkv; an invalid grouping produces a visible explanation instead of a stale inventory."}</Prose>
-
-<Prose>{"What if several sequences are processed together, or an output buffer can be reused?"}</Prose>
-
-<RingCostFlowLab view="batch"/>
-
-<Prose>{"N multiplies these attention buffers and products. The existing systems program calls batch size B, so "}<strong>{"N=B"}</strong>{" in its formulas. Its alias option excludes a separate output allocation only under an explicitly valid storage-reuse assumption. The other allocations do not disappear. Two-byte and four-byte storage change bytes, not the number of attention pairs."}</Prose>
-
-<Prose>{"For an explanatory model, let each rank own c positions, batch size be one, and count only the QKᵀ and AV matrix products. A dense block requires approximately"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"F_{\\text{block}}=4c^2H_qd"}</MathBlock></div>
-
-<Prose>{"floating-point operations when one multiply and one add count separately. Softmax, projections, normalization, mask construction and other layer work are excluded. A key/value transfer sends"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"S_{\\text{KV}}=2cH_{kv}d\\,s"}</MathBlock></div>
-
-<Prose>{"bytes, where s is bytes per stored element. K and V account for the leading 2. Sending and receiving the same-size payload are distinct network directions; do not add both and then divide by an already aggregate bandwidth without defining that bandwidth."}</Prose>
-
-<Prose>{"What throughput, bandwidth and latency would turn those counts into a schedule?"}</Prose>
-
-<RingCostFlowLab view="network"/>
-
-<Prose>{"The three current hardware assumptions are explicitly hypothetical: effective TFLOP/s for these matrix products, one-direction GB/s for these messages and fixed message latency in microseconds. Every dimension comes from the same inventory above. The new timeline shows the resulting computed C and D. There is no real-device label or fabricated benchmark."}</Prose>
-
-<Prose>{"Suppose effective compute throughput is F, effective one-direction link bandwidth is R and message latency is a. Then C=Fblock/F and D=a+SKV/R approximate one round's compute and transfer times. Under ideal independent overlap,"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"T_{\\text{serial}}=PC+(P-1)D,\\qquad\nT_{\\text{overlap}}=C+(P-1)\\max(C,D)."}</MathBlock></div>
-
-<Prose>{"The final compute still has to finish. With C≥D this model hides transfer time; with C<D it exposes network waits. Contention, launch overhead, synchronization, nonuniform causal work and resource interference can all make the measured time worse."}</Prose>
-
-<Prose>{"Here are "}<strong>{"calculated hypothetical values"}</strong>{", not specifications or measurements for any GPU: P=4, Hq=8, Hkv=2, d=64, s=2 bytes, F=100×10¹² FLOP/s, R=50×10⁹ bytes/s and a=2 microseconds."}</Prose>
-
-<NeuralTable caption={"Translate shapes into bytes and time"} headers={[<>{"Positions per rank c"}</>,<>{"Compute C, µs"}</>,<>{"Transfer D, µs"}</>,<>{"Serial total, µs"}</>,<>{"Ideal overlap total, µs"}</>]} rows={[[<>{"128"}</>,<>{"0.336"}</>,<>{"3.311"}</>,<>{"11.274"}</>,<>{"10.268"}</>],[<>{"1024"}</>,<>{"21.475"}</>,<>{"12.486"}</>,<>{"123.357"}</>,<>{"85.899"}</>],[<>{"4096"}</>,<>{"343.597"}</>,<>{"43.943"}</>,<>{"1506.219"}</>,<>{"1374.390"}</>]]} />
-
-<Prose>{"The rows have different "}<strong>{"global sequence lengths"}</strong>{". They show increasing arithmetic intensity, not a claim that a larger input runs faster. Compute grows quadratically in c while transfer payload grows linearly; small shards can leave too little computation to cover communication."}</Prose>
-
-<Prose>{"Memory accounting needs equally explicit boundaries. For c=1024 in this example, Q is 1,048,576 bytes, one KV block is 524,288 bytes and a next-block receive buffer adds another 524,288. A float32 accumulated numerator is 2,097,152 bytes; two float32 row statistics add 65,536. If output is distinct it adds 1,048,576. An illustrative 128×128 float32 score tile for each of eight heads adds 524,288. These listed allocations total 5,832,704 bytes."}</Prose>
-
-<Prose>{"That is a "}<strong>{"forward allocation model"}</strong>{". Aliasing or kernel fusion can change it; backward may retain owned K/V separately and requires gradients and saved/recomputed activations. The CPU reference stores entire arrays and whole local score blocks, so it does not achieve this modeled device footprint. Neither calculation is measured peak GPU memory."}</Prose>
-
-<Prose>{"The next section changes which length is held fixed. Keep the current head and network assumptions while comparing those two distinct questions; selecting a more favorable assumed bandwidth does not establish an actual speedup."}</Prose>
-
-<H2>{"7. What scales when we add devices?"}</H2>
-
-<Prose>{"The preceding schedule used one specific size. Adding devices can mean dividing that same job or giving the system a larger job. Those are different experiments."}</Prose>
-
-<Prose>{"How fast could the same total sequence run on more owners?"}</Prose>
-
-<RingScalingFlowLab/>
-
-<Prose>{"The horizontal owner counts are spaced by powers of two; the vertical values are calculated microseconds and are directly labelled. The table shows global L and local c beside every point. All points reuse the current assumptions above. Only owner counts that evenly divide the chosen L appear in this equal-size model."}</Prose>
-
-<Prose>{"With "}<strong>{"fixed global L"}</strong>{", adding ranks gives each rank fewer queries. Dense attention matrix-product work per rank is about 4BL²Hq d/P. This is strong scaling. Eventually messages, synchronization and too-small kernels limit speedup. In our hypothetical model with L=4096, moving from P=4 to P=16 does not give a fourfold speedup: ideal overlap time moves from about 85.90 to 70.66 microseconds because the shards become communication-bound."}</Prose>
-
-<Prose>{"How much longer a sequence can the same local shard size represent?"}</Prose>
-
-<RingScalingFlowLab view="local"/>
-
-<Prose>{"Now each owner retains c rows. Read the growing global length in the table before comparing duration: a higher P also means more incoming blocks. This is a larger job, not the preceding job with more devices."}</Prose>
-
-<Prose>{"With "}<strong>{"fixed local c"}</strong>{" and L=Pc, activation capacity can grow with P. However, each query must now visit P KV blocks. Per-rank attention work grows with P; aggregate work grows with P². This weak-scaling setup does not keep step duration constant."}</Prose>
-
-<Prose>{"What if the total number of dataset tokens is fixed instead?"}</Prose>
-
-<RingTokenBudgetFigure/>
-
-<Prose>{"Both pictures contain the same sixteen token IDs. Four length-four sequences need4×16=64 dense attention pairs; two length-eight sequences need2×64=128. The total token count stays16 while attention work doubles. The rectangles represent sequences; this constructed dataset comparison is separate from our seven-position gradient fixture."}</Prose>
-
-<Prose>{"For a "}<strong>{"fixed dataset token budget"}</strong>{", doubling context length means processing half as many sequences. Attention work per sequence grows fourfold, so the attention portion of total dataset work doubles. Positionwise projection/MLP work per token is approximately unchanged. State which quantity is held fixed before interpreting a scaling curve."}</Prose>
-
-<Prose>{"The distinction also prevents a learning mistake: fitting a million-token sequence in memory does not demonstrate that a model learned useful million-token dependencies. Position-encoding behavior, training lengths, data quality, optimization and task evaluation remain necessary. A retrieval test measures a particular ability, not end-to-end comprehension of every long document."}</Prose>
-
-<H2>{"8. Ulysses and the overloaded term “sequence parallelism”"}</H2>
-
-<Prose>{"The scaling calculation kept all query heads on each owner. Could moving head slices instead of circulating key/value blocks change the communication plan? "}<strong>{"Ulysses"}</strong>{" makes exactly that change."}</Prose>
-
-<RingReshardFlowLab/>
-
-<Prose>{"Every cell has a persistent token ID t and head ID h. The white outline follows the selected cell. Start with a board containing local tokens and all heads. The middle board holds all tokens but only local heads. The final board restores the original token partition. Read its cell identities, not only its dimensions."}</Prose>
-
-<Prose>{"Start with L/P positions and all H heads per rank. An all-to-all operation routes head slices so each rank obtains all L positions for H/P heads. It computes attention on those heads, then another all-to-all restores the sequence partition. With L=8, H=4 and P=2:"}</Prose>
-
-<NeuralTable caption={"8. Ulysses and the overloaded term “sequence parallelism”"} headers={[<>{"Stage"}</>,<>{"Rank 0"}</>,<>{"Rank 1"}</>,<>{"Elements per rank, per channel"}</>]} rows={[[<>{"Before resharding"}</>,<>{"Tokens 0–3, heads 0–3"}</>,<>{"Tokens 4–7, heads 0–3"}</>,<>{"16"}</>],[<>{"During attention"}</>,<>{"Tokens 0–7, heads 0–1"}</>,<>{"Tokens 0–7, heads 2–3"}</>,<>{"16"}</>],[<>{"After resharding"}</>,<>{"Tokens 0–3, heads 0–3"}</>,<>{"Tokens 4–7, heads 0–3"}</>,<>{"16"}</>]]} />
-
-<Prose>{"Holding the whole sequence for "}<strong>{"fewer heads"}</strong>{" does not restore the original unsharded all-head payload. This is why Ulysses is not limited to the unchanged single-device context capacity. It can also use efficient local attention kernels. "}<a href={"https://arxiv.org/html/2309.14509v2"}>{"DeepSpeed-Ulysses, §3 and §4.1"}</a>{""}</Prose>
-
-<Prose>{"For equal MHA heads and ideal even partitioning, the before/after per-rank payload for one tensor is BLHd/P elements. Each rank sends a fraction (P−1)/P of that to others in one reshard. Q, K, V and O together therefore send 4BLHd·s·(P−1)/P² bytes per rank for these two forward reshard stages. This arithmetic counts application-level nonlocal bytes, not physical network hops, switch contention or a collective's actual schedule."}</Prose>
-
-<Prose>{"For our Ring schedule, forward sends per rank total 2(P−1)B(L/P)Hkv d·s bytes. Comparing these expressions helps identify a tradeoff, but it is not a universal speed ranking. Ring may fit a topology or head arrangement better; all-to-all may move less data but demand a different network pattern. Hybrid approaches can use multiple mesh dimensions."}</Prose>
-
-<Prose>{"Can the same route work for different dimensions, and can an incorrect inverse hide behind a correct shape?"}</Prose>
-
-<RingReshardFlowLab view="dimensions"/>
-
-<Prose>{"Changing L, H and P changes the actual boards. This equal-partition construction requires L and H divisible by P; no previous board is presented as a current result when that contract fails. For a fresh example use12tokens,6heads and3owners."}</Prose>
-
-<RingReshardFlowLab view="fault"/>
-
-<Prose>{"Exchange two arbitrary transmitted cells. Element count stays the same, but the restored mismatch count exposes the incorrect identity. Use Reset exact reshard to remove that deliberate fault."}</Prose>
-
-<Prose>{"What changes when several query heads share only two stored KV heads?"}</Prose>
-
-<RingKVHeadConstraintFigure/>
-
-<Prose>{"The eight query heads can split four ways. The two key/value heads cannot split into four nonempty disjoint sets. Empty outlined places denote the missing head partitions, not zero-valued key vectors."}</Prose>
-
-<Prose>{"Head partitioning has practical constraints. H must be divisible by P for the simple equal Ulysses transformation above. GQA complicates matters: with Hq=8, Hkv=2 and P=4, four disjoint owners cannot each receive a nonempty separate KV-head subset. A capable implementation may replicate or specially route KV heads, use a hybrid partition, or limit that mesh dimension. “Impossible for every implementation” is too strong; “unchanged MHA resharding always works” is also wrong."}</Prose>
-
-<Prose>{"Terminology depends on the framework. In Megatron, earlier "}<strong>{"sequence parallelism"}</strong>{" divides certain activations, such as normalization/dropout regions, in conjunction with tensor parallelism. "}<strong>{"Context parallelism"}</strong>{" extends partitioning across the sequence through the network, with additional attention communication. Inspect the implementation rather than assuming every "}<code>{"sequence_parallel"}</code>{" option means a KV ring. "}<a href={"https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/features/context_parallel.html"}>{"Megatron Core context parallelism overview"}</a>{""}</Prose>
-
-<Prose>{"Other mesh dimensions answer different ownership questions:"}</Prose>
-
-<NeuralTable caption={"8. Ulysses and the overloaded term “sequence parallelism”"} headers={[<>{"Strategy"}</>,<>{"What is divided?"}</>,<>{"What must still be coordinated?"}</>]} rows={[[<>{"Ordinary data parallelism"}</>,<>{"Different examples among model replicas"}</>,<>{"Parameter gradients"}</>],[<>{"Tensor parallelism"}</>,<>{"Parts of a layer's operations/weights"}</>,<>{"Partial layer results"}</>],[<>{"Pipeline parallelism"}</>,<>{"Different depth stages"}</>,<>{"Activations and gradients between stages"}</>],[<>{"Context parallelism"}</>,<>{"Positions of the same sequence"}</>,<>{"Cross-position operations and shared-weight gradients"}</>],[<>{"Expert parallelism"}</>,<>{"Different experts"}</>,<>{"Routed tokens and expert results"}</>],[<>{"FSDP/ZeRO"}</>,<>{"Model-state storage across a chosen group"}</>,<>{"Parameter availability and gradient/optimizer ownership"}</>]]} />
-
-<Prose>{"How do those four independent ownership decisions identify a process?"}</Prose>
-
-<RingMeshFlowLab/>
-
-<Prose>{"Each tuple lists data, tensor, pipeline and context coordinates, in that order: (DP,TP,PP,CP). The white pair holds three coordinates fixed and varies only the selected dimension. Select CP to see two owners of positions in the same example; select DP to compare replicas handling different examples."}</Prose>
-
-<Prose>{"A simple orthogonal DP2×TP2×PP2×CP2 mesh has 16 ranks. It does not mean sixteen independent examples. A CP group participates in the same sequence, and any replicated shared parameters require their contributions to be combined consistently. Real frameworks may overlap or combine groups for model-state sharding; that must be reflected in the actual communication plan."}</Prose>
-
-<Prose>{"Could a machine cluster use both routes at different levels?"}</Prose>
-
-<RingHierarchyFigure/><RingSystemsActions/>
-
-<Prose>{"The within-group arrows redistribute head slices. Across groups, the arrows circulate labelled key/value packets while queries remain fixed. This is a constructed two-level topology: it explains a hybrid dependency graph, not the actual speed of a named cluster. A real implementation must also define process groups, head sharing, masks, buffer lifetimes and the backward reductions."}</Prose>
-
-<H2>{"9. Training: gradients must get home"}</H2>
-
-<Prose>{"The reshard pictures checked output identities. Training asks a stronger question: how much did each input and learned parameter contribute to the loss? A key on one rank may influence queries on several other ranks, so its derivative cannot come only from its local queries."}</Prose>
-
-<H3>{"Start with the same four-value read"}</H3>
-
-<Prose>{"Suppose the loss increases one unit when our scalar output increases one unit. This incoming derivative is G=∂Loss/∂o=1. What credit reaches a value, and what credit reaches a score?"}</Prose>
-
-<RingScalarGradientFlowLab/>
-
-<Prose>{"The first bars are value derivatives: moving a value changes the weighted mean by its probability. The second bars are score derivatives. Increasing one score moves weight toward that record's value and away from the "}<strong>{"complete weighted mean"}</strong>{". Each small drawing subtracts the same current mean from that record's value, then multiplies by its probability. Orange dashed arrows are backward derivative routes; orange numbers are derivatives, not probabilities."}</Prose>
-
-<Prose>{"For our unchanged scores[0,ln2,ln4,0] and values[2,8,1,−2], o=2.5. The value derivatives are[1,2,4,1]/8. The score derivatives are[−0.0625,1.375,−0.75,−0.5625]. They sum to zero because a common score offset leaves the output unchanged. Try a different value in "}<strong>{"A block's answer is not enough"}</strong>{" and return here: the signed score credit changes with that same current read."}</Prose>
-
-<H3>{"Reconstruct a probability tile and add every query's contribution"}</H3>
-
-<Prose>{"To follow channel vectors and remote contributions, switch back to "}<strong>{"IDs survive storage"}</strong>{"'s seven-position, two-head, three-channel fixture. Its current mask and tensors are retained. The incoming derivative now has one entry for every output channel; call that full array G=∂Loss/∂O. It can be positive, negative or zero."}</Prose>
-
-<RingGradientFlowLab view="upstream"/>
-
-<Prose>{"The selected query's G row is used in every probability-gradient calculation for that query. The signed partials come from the query owners labelled beside them. Each plus node adds its owner's new contribution to the accumulating packet. The final arrow delivers the total to the original key/value owner. Local dQ stays with its query owner."}</Prose>
-
-<Prose>{"What if the only queries counted were the ones on that key's original owner?"}</Prose>
-
-<RingGradientFlowLab/>
-
-<Prose>{"The live sentence compares the complete derivative with that deliberately incomplete local-only derivative. Initially key4 and query4 belong to document1; key4 can affect query4 on owner1 as well as queries5–6 on owner2. This avoids a misleading owner-local example in which dropping remote contributions happens to be a null. Select another key to inspect a different dependency, including a genuinely forbidden cross-document pair."}</Prose>
-
-<Prose>{"In formal notation, A is the current row-normalized probability matrix, S the scaled scores and G the incoming output gradient. Backpropagation gives"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"dV=A^TG,\\qquad dA=GV^T,"}</MathBlock></div>
-
-<div className="neural-equation"><MathBlock>{"dS_{ij}=A_{ij}\\left(dA_{ij}-\\sum_k A_{ik}dA_{ik}\\right),\n\\qquad dQ=dSK/\\sqrt d,\\quad dK=dS^TQ/\\sqrt d."}</MathBlock></div>
-
-<Prose>{"The subtraction is the same competition we just traced in one scalar read. The sum for a query row is G_i·O_i, because O_i is already the weighted sum of its values. It is "}<strong>{"the same current G row"}</strong>{", not a derivative selected from another position."}</Prose>
-
-<Prose>{"Forward saved the stable log-normalizer z_i=m_i+lnℓ_i. Recompute each small tile's scores from its labelled Q and K, then recover allowed probabilities as"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"A_{ij}=e^{S_{ij}-z_i}."}</MathBlock></div>
-
-<Prose>{"Forbidden pairs contribute zero. If every pair for a query is forbidden, our explicit zero-output convention uses zero derivatives; it does not manufacture a normalized distribution. The reference guards z=−∞ before exponentiating. This lets backward reconstruct tiles instead of saving an L×L probability matrix."}</Prose>
-
-<Prose>{"Can a numerical perturbation independently check the same derivative?"}</Prose>
-
-<RingDerivativeCheckFlowLab/>
-
-<Prose>{"Perturb the selected current Q, K or V coordinate by ±ε, compute J=sum G·O using the same mask and input elsewhere, and divide the objective difference by2ε. The analytic derivative and finite difference belong to that same objective. A smaller ε reduces truncation error only until floating-point cancellation dominates; the visible error is a useful diagnostic, not a guarantee that arbitrarily small ε is better."}</Prose>
-
-<Prose>{"The preserved small reference comparisons against dense derivatives and Torch autograd had maximum differences below7×10⁻¹⁶; the selected finite differences were below1.9×10⁻¹¹. Deliberately omitting remote KV contributions differed by about0.865. Those numbers belong to the retained fixture and evidence; arbitrary live edits have their own current differences. These checks prove bounded CPU arithmetic, not an untested distributed GPU backend."}</Prose>
-
-<H3>{"Carry gradients through the learned maps"}</H3>
-
-<Prose>{"So far Q,K,V were already projected arrays. Return to "}<strong>{"What is being divided?"}</strong>{"'s two source rows and fixed learned2×2 maps. A researcher training those maps also needs their parameter gradients and the derivative of X."}</Prose>
-
-<RingProjectionGradientFlowLab/>
-
-<Prose>{"Each drawing multiplies the actual source transpose Xᵀ by the current projected derivative. This sums every position's contribution to a shared map. In the initial X=I example, the resulting dW equals the corresponding projected derivative; edit a source coordinate above to see why that equality is a special case, not a rule."}</Prose>
-
-<div className="neural-equation"><MathBlock>{"dW_q=X^T dQ,\\quad dW_k=X^T dK,\\quad dW_v=X^T dV."}</MathBlock></div>
-
-<Prose>{"What reaches a source row that fed all three projections?"}</Prose>
-
-<RingProjectionGradientFlowLab view="source"/>
-
-<Prose>{"The three actual row-gradient drawings are separate routes into the same source coordinates. Their sum is"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"dX=dQW_q^T+dKW_k^T+dVW_v^T."}</MathBlock></div>
-
-<Prose>{"The initial incoming array is G=[[1,−0.5],[0.2,0.3]], and both rows contribute to J=sum G·O. Adjusting its entries changes the objective being differentiated; it does not change the forward attention function."}</Prose>
-
-<Prose>{"Shared parameters add one more reduction issue. If one owner computes its part of XᵀdQ and another computes the remaining part, the required parameter gradient is their "}<strong>{"sum"}</strong>{". An all-reduce configured to average those two partials returns half the wanted result. A framework that averages over P context ranks must compensate by P at the appropriate loss/gradient boundary. Ordinary data-parallel replica averaging can still be intentional; identify the relevant group and the intended global objective before multiplying anything."}</Prose>
-
-<Prose>{"For "}<strong>{"IDs survive storage"}</strong>{"'s unequal valid-target counts, the earlier global loss was (3·2+1·6)/4=3. Form local loss sums divided by the global valid count, then sum their derivatives. Equal averaging of local means gives4 and a different gradient. Correct attention derivatives cannot repair an objective that already lost boundary targets or changed their weights."}</Prose>
-
-<Prose>{"The complete new composition below imports the exact scratch attention reference, projects X, propagates dQ/dK/dV through all maps and compares every source/parameter derivative with ordinary PyTorch SDPA plus autograd. It also checks central finite differences, all-forbidden rows, uneven ownership, both directions, permutations and invalid contracts."}</Prose>
-
-<RingFlowProgram file="projected-ring-gradients.py" title="Complete projected forward, shared-map gradients and independent library checks"/>
-
-<Prose>{"Run "}<code>{"python projected-ring-gradients.py"}</code>{" beside "}<code>{"ring-attention-reference.py"}</code>{" with NumPy and Torch. The executed CPU float64 comparison covered18 native cases and all92 source/parameter coordinates. Its maximum native difference was7.994×10⁻¹⁵; maximum finite-difference error was2.104×10⁻⁹. These are the new composition's results, separate from the preceding smaller fixture's retained checks. The learned maps here are row-vector matrices of shape(input,output); the ordinary Torch route implements the same contractions directly."}</Prose>
-
-<Prose>{"Dropout needs an additional identity contract. Recomputed probability tiles must reproduce the same random mask for the same global batch/head/query/key identities. A rank-local random stream can change the computation when owner count changes. Our references disable dropout; adding it requires deliberate forward, backward and random-state changes."}</Prose>
-
-<RingRecordsActions/>
-
-<Prose>{"Pin a complete record/gradient case to retain its tensors, upstream, mask metadata, ownership, outputs and derivatives while trying a new case. Reset clears even an invalid draft that never changed the numerical input. The separate scalar and real-model families retain their own pins and resets."}</Prose>
-
-<H2>{"10. A real attention layer under a different execution plan"}</H2>
-
-<Prose>{"The small examples isolated correctness. Now keep the same attention and gradient ideas while replacing constructed arrays with a fully retained learned model from "}<a href={"/learn/path/full-curriculum/self-attention-multi-head-attention?module=deep-learning-fundamentals"}>{"Self-Attention"}</a>{". Its input is a Libras movement trajectory:45 recorded two-dimensional hand-centroid positions. The task chooses among15 movement classes; it is not full sign-language translation."}</Prose>
-
-<Prose>{"Where are those45 points before any neural processing?"}</Prose>
-
-<RingMovementFlowLab view="source"/>
-
-<Prose>{"The connected path joins points in recorded sequence order on fixed[0,1] coordinate axes. Cyan is the current path; the dashed neutral path is the original. White selects the edited point; violet selects an attention query and the amber cross selects a donor when those roles are introduced below. Source77 has recorded class4; source20 has recorded class1. Those observed labels belong to the unchanged recordings."}</Prose>
-
-<H3>{"Build a feature row from each coordinate pair"}</H3>
-
-<Prose>{"What actually enters the first learned map?"}</Prose>
-
-<RingMovementFlowLab view="input"/>
-
-<Prose>{"The left matrix has45 rows and two raw coordinates per row. First center each coordinate with2x−1. The selected centered row touches the learned stem's24×2 matrix, then24 learned biases are added and tanh is applied. The full result is45×24: each point has a24-channel feature row. The small cells expose actual selected intermediates; brightness shows magnitude, cyan outlines negative cells, amber marks learned parameters and violet marks computed tensors. A white line always identifies the same selected row."}</Prose>
-
-<Prose>{"This is a rowwise map, not a summary over time. In mathematical row-vector notation a24-channel feature is tanh(x_centered W_stem+b). The stored Python matrix is24×2, or(output,input), so its program computes x_centered@W_stem.T. This transpose changes the storage convention, not the function. Only the stem and final classifier have biases in this particular model."}</Prose>
-
-<H3>{"Project, read and rejoin the two heads"}</H3>
-
-<Prose>{"How does a24-channel feature become two attention heads?"}</Prose>
-
-<RingMovementFlowLab view="projections"/>
-
-<Prose>{"The same current45×24 features multiply three separate learned24×24 matrices for queries, keys and values. Each24-channel result splits into two12-channel heads. Follow the selected row into both45×12 matrices. No Q/K/V biases are present. These maps are the classifier's learned parameters, separate from our constructed2×2 warmup maps."}</Prose>
-
-<Prose>{"Which recorded points contribute to a selected query's read?"}</Prose>
-
-<RingMovementFlowLab view="query"/>
-
-<Prose>{"Choose a head, query point and donor point. Donor disk "}<strong>{"area"}</strong>{" is proportional to that head/query's actual attention probability; zero probability has zero disk area. The selected donor's amber cross is an identity marker, not a probability. This model is bidirectional and has no explicit positional encoding, causal mask or dropout. Do not interpret its path drawing as a claim that its attention learned causality."}</Prose>
-
-<Prose>{"Can we trace all twelve channel operations for that one donor?"}</Prose>
-
-<RingMovementFlowLab view="donor"/>
-
-<Prose>{"The current Q and K rows multiply channel by channel; their products sum and divide by√12 to give the score. Softmax normalizes over all45 donors. That donor's probability multiplies each of its V channels. The final twelve-channel row is the sum over "}<strong>{"all"}</strong>{" weighted donor values, not only the selected donor. Moving the donor selector changes inspection; changing a real input point changes Q,K,V and the read."}</Prose>
-
-<Prose>{"Where do both heads' outputs go?"}</Prose>
-
-<RingMovementFlowLab view="join"/>
-
-<Prose>{"Concatenation joins two twelve-channel reads into one24-channel row, retaining its point ID. A learned bias-free24×24 output map transforms that row. The plus node adds the saved stem feature from the same row and channel: the residual path bypasses attention. Neither concatenation nor this addition averages the45 positions."}</Prose>
-
-<H3>{"From45 feature rows to15 class probabilities"}</H3>
-
-<Prose>{"How can one trajectory have one classification?"}</Prose>
-
-<RingMovementFlowLab view="task"/>
-
-<Prose>{"The first drawing sums the45 residual rows separately in each channel and divides by45, leaving a single24-channel mean. The next drawing multiplies that mean by the15×24 classifier matrix and adds its15 biases. The signed bars are the resulting logits. Softmax across these15 logits supplies class probabilities; the largest probability chooses the class. The recorded target is never an input to this computation."}</Prose>
-
-<Prose>{"All2,751 parameters are retained:72 in the stem(24·2+24),1,728 in Q/K/V(3·24·24),576 in the output map and375 in the classifier(15·24+15). There are no hidden new normalization or position layers. "}<a href={"/learn-assets/ring-attention-sequence-parallelism/movement-attention-model.json"}>{"The complete frozen model"}</a>{" and "}<a href={"/learn-assets/ring-attention-sequence-parallelism/data-provenance.md"}>{"data/provenance"}</a>{" allow this exact route to run offline."}</Prose>
-
-<Prose>{"The earlier duplicate-aware sequence split retained330 distinct trajectories:220 fitting,50 validation and60 assessment. Four declared variants each used three declared seeds and200 Adam epochs at0.01. Checkpoints were selected by validation macro-F1, then cross-entropy and earlier epoch. We reuse the predeclared seed101 two-head model; there is no new fit or model selection for a favorable systems result."}</Prose>
-
-<H3>{"Change execution while holding the learned function fixed"}</H3>
-
-<Prose>{"Does dividing those learned Q/K/V rows change the answer?"}</Prose>
-
-<RingMovementFlowLab view="ownership"/>
-
-<Prose>{"Initially45 positions split as12,11,11,11. Each arriving packet contributes to the same selected head/query; its point IDs are listed beside the current m,ℓ,u and read. Storage and direction alter arrival order, while the fixed weights, edited input and attention semantics stay the same. Both directions preserve the dense result within floating-point tolerance."}</Prose>
-
-<Prose>{"What happened after one particular packet?"}</Prose>
-
-<RingMovementFlowLab view="arrivals"/>
-
-<Prose>{"Choose a round and output channel. The drawing sends accumulated numerator u into division and total mass ℓ into the denominator. The maximum m is a reference for exponentials, "}<strong>{"not the divisor"}</strong>{". The live sentence always compares the final current-input dense and ring outputs, even when an earlier partial round is selected."}</Prose>
-
-<NeuralTable caption={"Change execution while holding the learned function fixed"} headers={[<>{"Source trajectory"}</>,<>{"Recorded class"}</>,<>{"Predicted class, both executions"}</>,<>{"Retained maximum attention-output difference"}</>]} rows={[[<>{"77"}</>,<>{"4"}</>,<>{"5"}</>,<>{"2.22×10⁻¹⁵"}</>],[<>{"20"}</>,<>{"1"}</>,<>{"2"}</>,<>{"1.78×10⁻¹⁵"}</>]]} />
-
-<Prose>{"Both inherited classifications are wrong. A correct execution plan preserves a learned model's mistakes too. Source77's class5 probability is about0.8111; it does not certify correctness or calibration."}</Prose>
-
-<H3>{"Change input and distinguish two different comparisons"}</H3>
-
-<Prose>{"How does moving a real point change the learned function?"}</Prose>
-
-<RingMovementFlowLab view="edit"/>
-
-<Prose>{"The point selector uses zero-based IDs: point22 is frame23. For source77, add0.10 to that point's x coordinate within[0,1]. The largest probability change is about0.00960. Switch explicitly to source20 and subtract0.15 from point9's x coordinate(frame10); the corresponding retained change is about0.00394. Other edits may have small, large or null effects. An edited path has no newly certified movement label."}</Prose>
-
-<RingMovementFlowLab view="probabilities"/>
-
-<Prose>{"The fifteen-row table separates current dense probability minus original probability from current dense versus current ring probability. The first measures an input-induced change to the learned function; the second tests the execution plan on that same changed input. The signed bars show the first comparison with a true zero baseline. All fifteen probabilities remain visible, including classes that were not chosen."}</Prose>
-
-<RingStudyActions/>
-
-<Prose>{"Pin all45 points, execution settings and current probabilities, then make another edit or ownership change. The pin comparison is local to this frozen model. This CPU experiment tests the two supplied recordings and controlled edits, not every possible input; it makes no GPU timing or peak-memory claim."}</Prose>
-
-<H2>{"11. From a CPU reference to a distributed implementation"}</H2>
-
-<Prose>{"The classifier shows the full learned route. Implementation now separates two tasks: reproduce the arithmetic on one CPU, then move the actual buffers between processes. Start with the complete scratch program; its storage shortcuts are explicitly part of its teaching scope."}</Prose>
-
-<Prose>{"The complete program below needs NumPy. It simulates labeled ownership on one CPU, including uneven shards, causal masks and backward accumulation. Run it as "}<code>{"python ring-attention-reference.py"}</code>{"; the author used Python 3.12.14 and NumPy 2.3.5. Its printed forward difference is approximately 2.22×10⁻¹⁶. The separate "}<a href={"/learn-assets/ring-attention-sequence-parallelism/attention-partition-study.py"}>{"partition study"}</a>{" also needs Torch and the local data/model files; it creates the real-input and derivative evidence in "}<a href={"/learn-assets/ring-attention-sequence-parallelism/partition-results.json"}>{"partition-results.json"}</a>{". The "}<a href={"/learn-assets/ring-attention-sequence-parallelism/systems-calculations.py"}>{"systems calculation"}</a>{" computes the ownership and cost tables without GPU dependencies."}</Prose>
-
-<Prose>{"Read the loops as an ownership proof. "}<code>{"query_ids"}</code>{" stay fixed for an owner; "}<code>{"key_ids"}</code>{" change at every step. "}<code>{"allowed[np.ix_(query_ids,key_ids)]"}</code>{" preserves global mask meaning. The numerical guard handles empty rows, and the final assignment places output back at its logical positions."}</Prose>
-
-<Prose>{"The program intentionally allocates a dense reference and all shards in one process. To turn this into an efficient GPU operation, replace global-array access with actual owned buffers, use tiled/fused attention kernels, transport labeled KV shards, implement backward reduction, and check the result under the chosen dtype and backend."}</Prose>
-
-<RingFlowProgram file="ring-attention-reference.py" title="Complete scratch forward and recomputed backward"/><RingFlowProgram file="attention-partition-study.py" title="Complete retained real-input and derivative study"/><RingFlowProgram file="systems-calculations.py" title="Complete ownership, work and resource calculations"/>
-
-<Prose>{"What must an ordinary library shard together?"}</Prose>
-
-<RingContextAPIFlowFigure/>
-
-<Prose>{"The two-rank drawing retains global row IDs across the Q,K,V sequence axis and the position-dependent buffer. The context makes supported SDPA calls communicate, then the unshard operation restores logical O rows. An attention call's ordinary shape is(N,H,L,d); position buffers can have another rank but must declare the same sequence split. This is an API-level dependency picture, not the following CPU transport program."}</Prose>
-
-<Prose>{"For a real backend, begin with its maintained end-to-end example. The PyTorch context-parallel tutorial uses an "}<strong>{"experimental"}</strong>{" context that shards supplied buffers and replaces supported scaled-dot-product attention calls. Its example also restores logical output ordering for comparison. Declaring a "}<code>{"DTensor"}</code>{" shard alone does not automatically implement a correct KV ring. Position-dependent buffers must be included consistently. The author reviewed the 2.14 documentation; the GPU example was not executed here. "}<a href={"https://docs.pytorch.org/tutorials/unstable/context_parallel.html"}>{"PyTorch context-parallel tutorial"}</a>{""}</Prose>
-
-<Prose>{"If writing lower-level communication, PyTorch 2.14's "}<code>{"batch_isend_irecv"}</code>{" takes a list of "}<code>{"P2POp"}</code>{" records and returns request objects; it does not take an "}<code>{"async_op=True"}</code>{" parameter. Requests, stream dependencies and buffer lifetimes must be respected. Blocking “send to next, then receive from previous” on every rank can deadlock in a cycle. Separate the correctness of a communication schedule from its hoped-for overlap. The installed API documentation was inspected for this lesson. "}<a href={"https://docs.pytorch.org/docs/stable/distributed.html"}>{"PyTorch distributed documentation"}</a>{""}</Prose>
-
-<Prose>{"The independent ring-flash-attention project supplies several attention layouts and packed-sequence APIs, but its README also records numerical/buffer limitations and unsupported dropout/window settings. Read those restrictions and the actual version's tests before adoption; a method name does not prove that every mask, dtype or head configuration works. "}<a href={"https://github.com/zhuzilin/ring-flash-attention"}>{"Project README and tests"}</a>{""}</Prose>
-
-<H3>{"Move the buffers between real processes"}</H3>
-
-<Prose>{"The arithmetic reference above is deliberately single-process. "}<a href={"/learn-assets/ring-attention-sequence-parallelism/distributed_ring.py"}>{"distributed_ring.py"}</a>{" is the complete next implementation step: separate PyTorch processes keep local Q/K/V, send K/V to the next rank, receive from the previous rank, and return accumulated key/value gradients to their owners. It uses ordinary "}<code>{"torch.distributed"}</code>{" primitives; it does not import an opaque Ring Attention function. This small CPU/Gloo protocol is also the lowest useful abstraction for learning buffer ownership before a fused GPU backend."}</Prose>
-
-<Prose>{"Why do real sends need a valid-length record and distinct receive storage?"}</Prose>
-
-<RingBufferFlowFigure/>
-
-<Prose>{"The packet drawing shows two constructed three-ID packets padded to four slots; the folded2×2 ID display is only a way to fit those four entries on screen. Crossed padding is storage, not a real key. The program uses the maximum actual shard length for its padded tensor shape, not this picture's illustrative capacity. Its backward packet contains K,V,dK,dV. A posted send keeps its source alive until completion; a receive becomes usable only after its request finishes."}</Prose>
-
-<Prose>{"Use a PyTorch 2.14.0 environment with Gloo support and run "}<code>{"torchrun --standalone --nproc-per-node=3 distributed_ring.py"}</code>{" on one machine. The example uses two heads, equal Q/K/V width three, a single causal sequence and no dropout; the sequence length is "}<code>{"2*world_size+1"}</code>{", making ownership uneven. Each rank knows shard lengths from "}<code>{"all_gather"}</code>{"; global starts determine the causal mask. Padded packets have a common shape for transport, but only the owner's valid rows enter the attention calculation. The complete program has now run in separate CPU/Gloo processes with one, two and three ranks, including a fresh eight-position/three-rank case. Forward outputs and each owner’s Q/K/V gradients matched native scaled-dot-product attention and automatic differentiation at the stated float64 tolerances. The Windows verification launcher supplied the standard rank/master environment with "}<code>{"USE_LIBUV=0"}</code>{"; each rank used one CPU thread. These are correctness checks, not timings."}</Prose>
-
-<Prose>{"Forward processing needs P block visits and P−1 transfers. Backward processing makes P visits "}<strong>{"and P transfers"}</strong>{": the packet contains K, V, dK and dV, and after a complete circuit its partial sums are back at the original owner. dQ stays with its query owner. This is the exact missing operation in a backward implementation that only passes forward parity. The externally supplied "}<code>{"upstream"}</code>{" is ∂L/∂O. "}<strong>{"Carry gradients through the learned maps"}</strong>{" and "}<code>{"projected-ring-gradients.py"}</code>{" supply the complete projection-weight and source-gradient step. The transport program isolates Q/K/V ownership so those two implementations can be understood and checked separately."}</Prose>
-
-<RingFlowProgram file="distributed_ring.py" title="Complete ordinary PyTorch CPU/Gloo multi-process implementation"/>
-
-<Prose>{"The local score tile uses O(H c c_max) memory, with O(H c d) local queries/output and O(H c_max d) circulating packet storage. Per-rank full-sequence arithmetic remains O(H c L d); distributing storage does not make dense attention subquadratic. Backward recomputes score tiles instead of retaining all probabilities. The tiny validator separately creates full arrays and uses "}<code>{"scaled_dot_product_attention"}</code>{" plus autograd as an independent oracle; those deliberately small validation allocations are not part of the ring routines' storage bound. The retained native run verifies those forward and owner-specific gradient comparisons; it does not measure this storage model on a GPU."}</Prose>
-
-<Prose>{""}<code>{"rotate"}</code>{" submits paired send/receive requests together, waits for completion, and only then returns new storage. The immediate wait makes the schedule synchronous; calling an asynchronous API is not evidence of communication overlap. Gloo/CPU proves a different engineering claim from NCCL/CUDA streams, fused kernels or multi-node performance. Those remain specialized production extensions. The concrete transport API and request-lifetime contract are in "}<a href={"https://docs.pytorch.org/docs/2.14/distributed.html"}>{"PyTorch's distributed reference"}</a>{"."}</Prose>
-
-<Prose>{""}<strong>{"Take control."}</strong>{" Run one, two and three ranks. Then change the validation sequence length to eight at three ranks and retain the uneven-shard checks. Finally remove only the last backward rotation to see which owner receives whose partial sums. Repair the error before introducing any faster kernel."}</Prose>
-
-<details><summary>Hint and reasoned solution</summary>
-
-<Prose>{"One rank requires no actual transfer but still computes a complete local forward/backward. The shard counts and offsets must change with eight positions; no rank may attend to padded positions. With P−1 backward transfers the packet at a rank is not its original packet after a full circuit, and it is missing the final return even when every query contribution was added. Matching a global gradient sum is insufficient: compare each owner's dK/dV against its exact logical indices, using nonuniform upstream gradients as supplied. A valid extension to packed documents carries document identities and combines a same-document condition with the global causal comparison; using a local triangle alone fails. This change requires explicit metadata transport, not just a new drawing."}</Prose>
-
+import '../../components/lesson-labs/neural-lesson-neutral.css';
+
+const files = '/learn-assets/ring-attention-sequence-parallelism/';
+const lesson = id => `/learn/path/full-curriculum/${id}?module=deep-learning-fundamentals`;
+const Eq = ({ lines }) => <div className="neural-equation" tabIndex={0} role="region" aria-label="Equation; scroll sideways if needed">{lines.map(line => <MathBlock key={line}>{line}</MathBlock>)}</div>;
+const Hq = () => <span>H<sub>q</sub></span>;
+const Hkv = () => <span>H<sub>kv</sub></span>;
+const Exercise = ({ title, task, hint, children }) => <div className="lesson-exercise" data-lesson-exercise="">
+  <H3>{title}</H3>{task}
+  <details><summary>Hint</summary><Prose>{hint}</Prose></details>
+  <details><summary>Solution</summary>{children}</details>
+</div>;
+
+export default { title: 'Ring Attention & Sequence Parallelism', readTime: '~90 min read + investigations, programs and practice', hasIntegratedGuide: true, content: () => <div className="ring-lesson lesson-flow neural-lesson neural-lesson-neutral">
+<LessonIntro prerequisites="Weighted sums, array shapes and gradients; attention is refreshed here before it is distributed.">Trace one attention read, spread it over several devices, and follow both the answer and the returning gradients.</LessonIntro>
+<Prose opening="summary">Ring Attention moves blocks between devices and keeps the attention result the same. You will change scores, values, positions and real movement points, and see which changes alter the answer and which only alter where the work happens.</Prose>
+
+<Prose>Suppose four devices must read one long document. Giving each device a different quarter is easy. Letting a word near the end use information from the beginning is harder, because that information now lives on another device.</Prose>
+<Prose><strong>Ring Attention keeps each device’s questions in place and passes around the information those questions need.</strong> Step by step, each device builds the same attention result it would get if it held the whole sequence.</Prose>
+<Prose>In the <a href={lesson('hyena-long-convolution-models')}>Hyena lesson</a>, the mixing operation itself changed. Here the operation stays ordinary softmax attention, and only its execution is spread out. So there are two things to check: first that the answer is the same, then that the resources improve.</Prose>
+<Prose opening="route">On a first pass, follow the ring in §2, the four-record merge in §3, the work grids in §5 and the hand movement in §10. The gradients in §9 and the time and memory calculations in §6 are the deeper route for building or debugging such a system.</Prose>
+
+<H2>1. What is being divided?</H2>
+<Prose>Before deciding where to store a position, look at what it has to read. The <a href={lesson('self-attention-multi-head-attention')}>Self-Attention lesson</a> sent the same input row through three learned maps. In this drawing, change one input row and watch all three results change.</Prose>
+<ProjectionLab/>
+<Prose>The input X has the rows [1, 0] and [0, 1]. A query asks what information a position needs. A key describes a position for that comparison. A value holds the numbers that will be combined. All three come from the same input row, so changing the row changes all three.</Prose>
+<Eq lines={['Q=XW_q', 'K=XW_k', 'V=XW_v']}/>
+<Prose>How does one query use those rows? Here query [1, 0] may read both keys.</Prose>
+<ReadLab/>
+<Prose>Follow the drawing from top to bottom. The query is multiplied with each key and the two products are added. Dividing by √2 gives the scores 0.7071 and 0. Softmax turns them into positive weights that add to 1: 0.6698 and 0.3302. Each weight multiplies the value with the same number, and the two products add to the output [1.3395, 0.3210].</Prose>
+<Eq lines={['S=QK^T/\\sqrt d', 'A=\\operatorname{softmax}(S+M)', 'O=AV']}/>
+<Prose>Here d is the number of query and key channels, and A holds the weights. The mask M is 0 for an allowed pair and −∞ for a forbidden pair, whose weight becomes 0. The letter P is kept for the number of devices.</Prose>
+<Prose>What becomes large when the sequence grows? The grid shows every pair that must be scored for eight positions, next to the rows that must be kept.</Prose>
+<TileFigure/>
+<Prose>For L positions and one head there are L² pairs. Going from 8 to 16 positions makes four times as many. The rows Q, K, V and O grow only in step with L. The scores do not all have to be stored: the outlined 2 × 2 tile can be computed, used and thrown away. <strong>FlashAttention</strong> does this inside one device, keeping short summaries instead of the whole grid (<a href="https://arxiv.org/pdf/2205.14135">FlashAttention, §3 and Appendix B</a>). <strong>Ring Attention</strong> adds several devices, and the two can be combined. Section 3 derives the summaries both need.</Prose>
+<Prose>Arrays in this lesson have the shape (N, H, L, d): batch size, heads, positions and channels per head. <Hq/> counts query heads and <Hkv/> counts stored key and value heads. In ordinary multi-head attention they are equal. The <a href={lesson('grouped-query-attention-gqa-multi-query-attention-mqa')}>grouped-query lesson</a> shows how several query heads can share one stored head, which makes the travelling blocks smaller.</Prose>
+<Prose>Even without the scores, the rows can be too large for one device. For one sequence of 1,000,000 positions, 8,192 channels in total and 2 bytes per number, the four arrays Q, K, V and O take 65,536,000,000 bytes, or about 61 GiB (1 GiB is 2³⁰ bytes). Weights, optimizer state and other buffers come on top.</Prose>
+
+<H2>2. Keep the queries; move the key/value blocks</H2>
+<Prose>We know what a query needs. Now the input rows live on different devices, which we call owners. What does one owner do in one round?</Prose>
+<OwnerReadFigure/>
+<Prose>Owner 1 keeps queries 2 and 3. A block of keys and values arrives from owner 0. Owner 1 lets its queries read that block and adds what they found to a running result. Then the block moves on. With several owners doing this at once, the blocks travel around a ring.</Prose>
+<RingLab/>
+<Prose>The drawing has eight positions and four owners. In round 0 every owner reads its own block. In round 1 it reads the block that has just arrived, with the <strong>same queries</strong>. After four rounds it has read every block once. The rows at the bottom fill up as this happens.</Prose>
+<Table caption="Which block each owner reads when blocks move to the next owner" headings={['Round', 'Owner 0', 'Owner 1', 'Owner 2', 'Owner 3']} rows={[['0', '0', '1', '2', '3'], ['1', '3', '0', '1', '2'], ['2', '2', '3', '0', '1'], ['3', '1', '2', '3', '0']]}/>
+<Prose>P owners need P reads and P − 1 transfers. Some libraries make one more transfer so that every block ends where it started, so count what your own schedule does.</Prose>
+<Prose>Keys and values travel together, because a key says which value it belongs to. If the two get out of step, the weights can look fine while they select the wrong information. The position and document of each record must travel with it too.</Prose>
+<Prose>Each owner ends with the output rows of its own queries. Put them back in document order, not in order of owner number, before any step that depends on order.</Prose>
+<Prose>Now set the drawing to send blocks to the previous owner. Every owner still reads every block, in another order. The exact answer is the same; only tiny rounding differences can appear. Reversing the ring is not a position error. Giving an arriving block the position numbers of the receiving owner is.</Prose>
+<Prose>The original design combines this ring with block-by-block computing and transfers that overlap the computing (<a href="https://arxiv.org/html/2310.01889v4">Liu, Zaharia and Abbeel, Ring Attention</a>). Its phrase “near-infinite context” describes how the method scales. It does not mean unlimited memory, or that a model understands unlimited text.</Prose>
+
+<H2>3. A block's answer is not enough</H2>
+<Prose>It is tempting to let each block produce its own finished answer and then average the answers. This loses how much weight each block should get. The drawing uses one query, four records and single-number values. Each record’s weight is <span>e<sup>score</sup></span>, before dividing by the total.</Prose>
+<MergeLab/>
+<Prose>The scores are [0, ln 2, ln 4, 0], so the weights are [1, 2, 4, 1]. The values are [2, 8, 1, −2]. The correct answer divides once, at the end:</Prose>
+<Eq lines={['o=\\frac{1(2)+2(8)+4(1)+1(-2)}{1+2+4+1}', 'o=\\frac{20}{8}=2.5']}/>
+<Prose>Block A alone gives 18 ÷ 3 = 6. Block B alone gives 2 ÷ 5 = 0.4. Their plain average is 3.2, which is wrong, because the blocks hold 3 and 5 units of weight. Using those amounts gives (3 × 6 + 5 × 0.4) ÷ 8 = 2.5.</Prose>
+<Prose>So each block must pass on its weighted sum and its total weight. There is one more problem: <span>e<sup>1000</sup></span> is too large for an ordinary floating-point number. Subtracting the largest score from every score fixes this, because the common factor cancels in the division. But two blocks can have different largest scores. How do we add them?</Prose>
+<RescaleLab/>
+<Prose>Each block keeps three things: its largest score m, its weight ℓ measured relative to m, and its weighted sum u measured the same way. Before adding, both blocks are brought to the larger maximum, written m*. The factor is <span>e<sup>m − m*</sup></span>, and it applies to ℓ and to u.</Prose>
+<Eq lines={['m=\\max_{j} s_j', '\\ell=\\sum_{j} e^{s_j-m}', 'u=\\sum_{j}e^{s_j-m}v_j']}/>
+<Prose>The sums run over the records read so far. The answer is u ÷ ℓ. When the next block has maximum b, set m′ to the larger of m and b, let α be <span>e<sup>m − m′</sup></span>, and add the block’s own contributions:</Prose>
+<Eq lines={["\\ell'=\\alpha\\ell+\\sum_{\\text{new}}e^{s_j-m'}", "u'=\\alpha u+\\sum_{\\text{new}}e^{s_j-m'}v_j"]}/>
+<Prose>Summaries made separately can be merged in any order (<a href="https://arxiv.org/pdf/1805.02867">Milakov and Gimelshein, §3 and §3.1</a>). For the worked case:</Prose>
+<Table caption="The running summary of the four records" headings={['Step', 'm', 'ℓ', 'u', 'u ÷ ℓ']} rows={[['After records 0 and 1', 'ln 2', '1.5', '9', '6'], ['Brought to ln 4', 'ln 4', '0.75', '4.5', '6'], ['After records 2 and 3', 'ln 4', '2', '5', '2.5']]}/>
+<Prose>The middle row changes the numbers but not the average. Leaving it out gives 9.5 ÷ 2.75 ≈ 3.4545, which is wrong.</Prose>
+<Prose>What if a block has no record that this query may read? Switch records on and off.</Prose>
+<EmptyBlockLab/>
+<Prose>A block without allowed records adds nothing, and it must not erase what was found before. Start with m = −∞, ℓ = 0 and u = 0; the first real block then gets α = 0. If no record is allowed in any block, there is no weighted average at all. The programs below return 0 for such a row and mark its logarithm of the total as −∞, instead of computing 0 ÷ 0.</Prose>
+
+<H2>4. Global meaning must survive local storage</H2>
+<Prose>The merge assumed that each query reads the right records. A causal language model lets position q read only keys at positions k ≤ q. When blocks travel, a record’s place in a local array is no longer its position in the document. Owner 2 holds queries 4 and 5, and keys 0 and 1 have just arrived.</Prose>
+<LocalMaskFigure/>
+<Prose>Both keys come before both queries, so all four pairs are allowed. A program that builds a new triangle for this 2 × 2 block wrongly forbids query 4 to read key 1. Compare document positions, not local array places.</Prose>
+<Prose>Several documents are often packed into one sequence. Then a record needs its document number as well:</Prose>
+<CodeBlock language="python" filename="record_and_rule.py">{"record = (document_id, position, key_vector, value_vector)\n\nallowed = (key_document == query_document) and (key_position <= query_position)"}</CodeBlock>
+<Prose>Padding adds one more condition: the key must be a real record. Without the document condition, the start of one document can read the end of another, even though every position comparison succeeds. Edit a record to see which pairs appear and disappear.</Prose>
+<RecordsLab/>
+<Prose>The seven records form two documents: records 0 to 2, and records 3 to 6. White outlines mark the row and column of the chosen record. Moving record 4 to document 0 lets it read records 0 to 2, and stops records 5 and 6 from reading it. Each row of the grid is a query and each column a key. Dealing the records out to three owners changes the storage order: it moves rows and columns together and keeps every pair.</Prose>
+<Prose>Comparing the ring run with a single-device run does not catch a wrong mask if both use it. In the next drawing the bars show what one query reads under a rule you choose, and the white lines show what it should read.</Prose>
+<WrongMaskLab/>
+<Prose>With “position only”, query 4 reads from document 0 as well. The two runs still agree almost exactly, because they are wrong in the same way. Check the mask against the document first, then compare the two runs.</Prose>
+<Prose>A position number can also be built into the vectors. Rotary encoding turns queries and keys by an angle that grows with position. What happens if an arriving block restarts its positions at zero?</Prose>
+<RotaryFigure/>
+<Prose>With query position 5 and key position 1, the two arrows are 4 radians apart and their product is cos 4 ≈ −0.654. Restarting the positions at 0 and 1 changes it to cos 1 ≈ 0.540. Moving vectors that were already turned correctly is safe. Turning them with the wrong positions changes the model. The <a href={lesson('positional-encodings-sinusoidal-learned-rope-alibi')}>positional encodings lesson</a> explains why only the difference matters.</Prose>
+<Prose>Training adds another boundary. The model learns to predict the next token, so each token points to its neighbour. One of these arrows crosses from owner 0 to owner 1.</Prose>
+<TargetFigure/>
+<Prose>The targets of [10, 11, 12, 13, 14, 15] are [11, 12, 13, 14, 15, none]. Token 15 has no next token. If each owner shifts only its own half, token 12 loses its target, because token 13 is stored by the other owner. Make the targets first and split afterwards, or let the owners exchange that one token.</Prose>
+<Prose>The owners’ losses must also be combined correctly. Here owner 0 has three targets and owner 1 has one.</Prose>
+<LossFigure/>
+<Prose>Three losses of 2 and one loss of 6 have the mean (3 × 2 + 1 × 6) ÷ 4 = 3. Averaging the two owner means gives 4, because it counts owner 1’s single target as much as three others. The gradients need the same weighting (<a href="https://www.deepspeed.ai/tutorials/ulysses-alst-sequence-parallelism/">DeepSpeed Ulysses integration, “Nuances” and “Loss averaging”</a>).</Prose>
+
+<H2>5. Equal token counts can hide unequal work</H2>
+<Prose>Correct position numbers let us store records wherever we like. Does giving each owner the same number of positions also give it the same amount of work?</Prose>
+<WorkGridLab/>
+<Prose>Each row is a query and each filled cell is a key it may read. Query 0 has one allowed key and query 15 has sixteen. So an owner with four late queries has much more to do than an owner with four early ones. With c = L ÷ P neighbouring positions per owner, owner i has</Prose>
+<Eq lines={['W_i=ic^2+\\frac{c(c+1)}2']}/>
+<Prose>allowed pairs. The first part counts all blocks before its own, and the second counts the triangle inside its own block. For c = 4 the totals are 10, 26, 42 and 58. The busiest owner has 5.8 times the work of the first.</Prose>
+<Prose>Choose “every P-th position”. This is <strong>striping</strong>: owner 0 gets positions 0, 4, 8 and 12, owner 1 gets 1, 5, 9 and 13, and so on. Every owner now has early and late queries:</Prose>
+<Eq lines={['W_i=c(i+1)+\\frac{Pc(c-1)}2']}/>
+<Prose>The totals become 28, 32, 36 and 40. Only the storage changed; the same pairs are allowed (<a href="https://arxiv.org/html/2311.09431v1">Brandon et al., Striped Attention, §2.2 to §4</a>).</Prose>
+<Prose>A <strong>zigzag</strong> layout cuts the sequence into 2P pieces and gives each owner an early piece and the matching late piece. Here the owners get [0, 1, 14, 15], [2, 3, 12, 13], [4, 5, 10, 11] and [6, 7, 8, 9], and each has 34 pairs. PyTorch’s context-parallel work uses this idea (<a href="https://discuss.pytorch.org/t/distributed-w-torchtitan-breaking-barriers-training-long-context-llms-with-1m-sequence-length-in-pytorch-using-context-parallel/215082">PyTorch authors, “Tensor Sharding”</a>).</Prose>
+<Prose>Equal totals are still not enough. Hardware computes scores in tiles, and a tile runs in full if any of its cells is allowed.</Prose>
+<TileCostFigure/>
+<Prose>The same triangle of ten allowed cells costs 10, 12 or 16 cells, depending on the tile size. The owners also finish each round together, so the slowest one sets the length of the round. Try the three layouts with each tile size.</Prose>
+<RoundWorkLab/>
+<Table caption="Cells of the busiest owner, added over the four rounds" headings={['Layout', '1 × 1 tiles', '2 × 2 tiles', '4 × 4 tiles']} rows={[['Neighbouring', '58', '60', '64'], ['Striped', '40', '48', '64'], ['Zigzag', '34', '36', '64']]}/>
+<Prose>With 4 × 4 tiles every layout costs the same 64 cells, because each tile has at least one allowed cell. These counts are exact for this simple rule. They are not GPU times, and a real kernel may treat the diagonal tiles more cleverly.</Prose>
+<Prose>Can a small custom change do better than the standard layouts? Exchange two positions, or only rename the owners.</Prose>
+<SwapLab/>
+<Prose>An exchange keeps four positions per owner and the same 136 pairs, but the busiest owner of a round can change. Renaming the owners leaves the cost as it was, because only the order around the ring matters. Removing the position numbers would be a different thing: it would change which pairs are allowed.</Prose>
+
+<H2>6. Communication can overlap computation, but it takes time</H2>
+<Prose>The tiles told us how much an owner computes. Now we ask when its next block is ready.</Prose>
+<TimelineLab/>
+<Prose>An owner can compute with one block while the next one is on its way. The next round starts only when both are finished. With four owners, C = 4 µs and D = 7 µs, one step after another takes 37 µs, overlapping takes 25 µs, and computing alone would take 16 µs. The dashed gaps show an owner waiting for data. There are three transfers, and none after the last round.</Prose>
+<Prose>Overlapping needs two buffers and some discipline. An owner must not read the arriving buffer before the transfer is complete, and it must not overwrite a block that is still being sent. Calling an asynchronous function does not arrange this by itself.</Prose>
+<H3>Translate shapes into bytes and time</H3>
+<Prose>Where do C and D come from? Start with what an owner has to store. Each head has 64 channels here, and there is one sequence and four owners.</Prose>
+<BytesLab/>
+<Prose>Queries, running sums and the output grow with the number of query heads. The travelling keys and values grow with the number of stored heads. The score tile stops growing at 128 × 128 per head. A batch of N sequences multiplies every bar by N.</Prose>
+<Prose>With c = 1,024, 8 query heads, 2 stored heads and 2 bytes per number, the buffers hold 5,832,704 bytes. This counts the named buffers of the forward pass only. If the output may overwrite the query buffer, the output bar disappears. Fusing steps can lower the total further, and training adds gradients and saved activations.</Prose>
+<Prose>Now estimate time. Count only the two matrix products QKᵀ and AV. One block needs about</Prose>
+<Eq lines={['F_{\\text{block}}=4c^2H_qd']}/>
+<Prose>floating-point operations for one sequence, counting a multiplication and an addition separately. One transfer of keys and values sends</Prose>
+<Eq lines={['S_{\\text{KV}}=2cH_{kv}d\\,s']}/>
+<Prose>bytes, with s bytes per number. Computing grows with c², and the transfer grows only with c. So larger parts make the transfer easier to hide. Change the three assumed speeds and see where the lines cross.</Prose>
+<CrossingLab/>
+<Prose>Let F be the computing speed, R the link speed and a the start-up delay. Then <span>C = F<sub>block</sub> ÷ F</span> and <span>D = a + S<sub>KV</sub> ÷ R</span>. With perfect overlap:</Prose>
+<Eq lines={['T_{\\text{serial}}=PC+(P-1)D', 'T_{\\text{overlap}}=C+(P-1)\\max(C,D)']}/>
+<Prose>If C ≥ D, the transfers cost no extra time in this model. If C &lt; D, the owners wait for the network. Contention, start-up costs, synchronization and unequal work can all make a real run slower.</Prose>
+<Table caption="Calculated times in µs for 4 owners, 100 TFLOP/s, 50 GB/s and a 2 µs delay" headings={['Part c', 'Compute C', 'Transfer D', 'One after another', 'Overlapping']} rows={[['128', '0.336', '3.311', '11.274', '10.268'], ['1,024', '21.475', '12.486', '123.357', '85.899'], ['4,096', '343.597', '43.943', '1506.219', '1374.390']]}/>
+<Prose>The rows describe sequences of different lengths. They show that the balance shifts from waiting to computing, not that a longer input runs faster.</Prose>
+
+<H2>7. What scales when we add devices?</H2>
+<Prose>More devices can finish the same job sooner, or take on a larger job. These are different experiments, so decide first what stays fixed.</Prose>
+<ScalingLab/>
+<Prose>Start with the whole sequence fixed at L = 4,096. This is called strong scaling. Each owner’s part shrinks as owners are added. Going from 4 to 16 owners does not make the job four times faster: the time only falls from about 85.9 µs to 70.7 µs, because the parts become so small that the owners wait for transfers.</Prose>
+<Prose>Now keep each owner’s part c fixed. This is called weak scaling. The sequence grows with the number of owners, and memory per owner stays the same. But every query must read P blocks, so each owner’s attention work grows with P, and the work of all owners together grows with P².</Prose>
+<Prose>There is a third question: what if the number of training tokens is fixed?</Prose>
+<TokenBudgetFigure/>
+<Prose>Both rows hold the same 16 tokens. Four sequences of 4 tokens need 64 pairs, and two sequences of 8 tokens need 128. Doubling the length halves the number of sequences and makes each four times as expensive, so the attention work doubles. The other layers work on single tokens and cost about the same as before.</Prose>
+<Prose>Fitting a million tokens in memory does not show that a model has learned to use them. Position encoding, training lengths, data and testing still decide that. Finding one hidden sentence in a long text tests a particular skill, not the understanding of every long document.</Prose>
+
+<H2>8. Ulysses and the overloaded term “sequence parallelism”</H2>
+<Prose>The ring leaves every query head on every owner. <strong>Ulysses</strong> does the opposite: it moves head slices, so that each owner sees the whole sequence for some of the heads. Follow one cell through the exchange.</Prose>
+<ReshardLab/>
+<Prose>Rows are tokens, columns are heads, and the colour shows who stores a cell. At first each owner has L ÷ P tokens and all H heads. One exchange gives it all L tokens for H ÷ P heads. It computes attention for those heads, and a second exchange restores the split by tokens. For L = 8, H = 4 and P = 2:</Prose>
+<Table caption="What each owner holds" headings={['Stage', 'Owner 0', 'Owner 1']} rows={[['Before', 'Tokens 0–3, heads 0–3', 'Tokens 4–7, heads 0–3'], ['During attention', 'Tokens 0–7, heads 0–1', 'Tokens 0–7, heads 2–3'], ['After', 'Tokens 0–3, heads 0–3', 'Tokens 4–7, heads 0–3']]}/>
+<Prose>Each owner holds 16 cells at every stage, so the whole sequence never has to fit on one device for all heads. Each owner can also use a fast attention kernel for its own heads (<a href="https://arxiv.org/html/2309.14509v2">DeepSpeed-Ulysses, §3 and §4.1</a>). Let two cells change places on the way back: the board still has the right shape, but its content is wrong. Compare contents, not only shapes.</Prose>
+<Prose>For equal heads, Q, K, V and O together send <span>4NLHd·s·(P − 1) ÷ P²</span> bytes per owner in the two exchanges. The ring sends <span>2(P − 1)N(L ÷ P)H<sub>kv</sub>d·s</span> bytes per owner. These formulas count bytes, not speed: the two methods use the network in different ways, and large systems can combine them.</Prose>
+<Prose>What happens when eight query heads share two stored heads, and there are four owners?</Prose>
+<KvHeadFigure/>
+<Prose>The query heads split evenly. The two stored heads cannot be split into four parts that each contain something. An implementation can copy stored heads, route them specially, or use fewer owners along this dimension. So it is too strong to say that Ulysses cannot work here, and also wrong to expect the simple exchange to work without changes.</Prose>
+<Prose>The names depend on the framework. In Megatron, <strong>sequence parallelism</strong> first meant splitting some activations together with tensor parallelism. <strong>Context parallelism</strong> splits the sequence through the whole network and adds communication for attention. Do not assume that an option called <code>sequence_parallel</code> means a ring of keys and values (<a href="https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/features/context_parallel.html">Megatron Core context parallelism overview</a>).</Prose>
+<Table caption="Six ways to divide a training job" headings={['Method', 'What is divided', 'What must be combined']} rows={[['Data parallelism (DP)', 'Examples, between copies of the model', 'Parameter gradients'], ['Tensor parallelism (TP)', 'Parts of one layer', 'Partial results of the layer'], ['Pipeline parallelism (PP)', 'Layers, by depth', 'Activations and gradients between stages'], ['Context parallelism (CP)', 'Positions of one sequence', 'Attention between positions, and shared-weight gradients'], ['Expert parallelism', 'Different experts', 'Tokens sent to experts, and their results'], ['FSDP and ZeRO', 'Storage of the model’s weights', 'Weights when needed, and their gradients']]}/>
+<Prose>Several of these can be used at once. With two parts along each of DP, TP, PP and CP there are 16 processes. Pick one process and a direction to find its partner.</Prose>
+<MeshLab/>
+<Prose>The outlined pair shares three of its four coordinates. A CP pair holds different positions of the same sequence, so 16 processes do not mean 16 independent examples. Real frameworks may combine these groups in other ways.</Prose>
+<Prose>A cluster could also use both attention methods: a fast exchange of heads inside each machine, and a ring between machines.</Prose>
+<HierarchyFigure/>
+<Prose>The violet arrows exchange head slices, and the amber arrows pass key and value blocks. This is an example of what must be connected, not a measurement of a real cluster.</Prose>
+
+<H2>9. Training: gradients must get home</H2>
+<Prose>So far we checked outputs. Training asks how much each number contributed to the loss. A key on one owner can influence queries on several others, so its gradient cannot come from its own owner alone.</Prose>
+<H3>Start with the same four-value read</H3>
+<Prose>Take the four records of §3, and suppose the loss rises by one when the answer rises by one. How much credit does each score get?</Prose>
+<ScoreCreditLab/>
+<Prose>Raising a value moves the answer by that record’s share of the weight. Raising a score moves weight towards that record and away from all others, so its credit is the share times the gap between the record’s value and the answer. For the values [2, 8, 1, −2] the answer is 2.5, the shares are [0.125, 0.25, 0.5, 0.125], and the score credits are [−0.0625, 1.375, −0.75, −0.5625]. They add to 0, because raising all scores together changes nothing.</Prose>
+<H3>Reconstruct a probability tile and add every query's contribution</H3>
+<Prose>Now use the seven records of §4, with two heads and three channels, stored by three owners. The packet for one record travels around the ring. At each stop, the owner adds the part that comes from its own queries.</Prose>
+<GradientReturnLab/>
+<Prose>Record 3 belongs to document 1 and is stored by owner 1. Queries on owner 1 and owner 2 may read it, so both add to its gradient. After the last owner the packet makes one more transfer and arrives home with the sum. Queries never travel, so their gradients stay where they are.</Prose>
+<Prose>Change owner 2’s loss signal. The gradient stored on owner 1 changes with it. A program that counts only local queries misses this, although its forward result is perfect.</Prose>
+<Prose>In general, G is the loss gradient of the output, A holds the weights and S the scores:</Prose>
+<Eq lines={['dV=A^TG', 'dA=GV^T', 'dS_{ij}=A_{ij}\\Big(dA_{ij}-\\sum_k A_{ik}dA_{ik}\\Big)', 'dQ=dS\\,K/\\sqrt d', 'dK=dS^TQ/\\sqrt d']}/>
+<Prose>The subtraction is the same gap as in the four-record case. The weights A need not be saved. The forward pass keeps one number per query row, <span>z<sub>i</sub> = m<sub>i</sub> + ln ℓ<sub>i</sub></span>, and each tile of weights can be rebuilt from its scores:</Prose>
+<Eq lines={['A_{ij}=e^{S_{ij}-z_i}']}/>
+<Prose>Forbidden pairs contribute 0. If a query may read nothing, its output is 0 by our rule and its gradients are 0 too.</Prose>
+<Prose>You can check a gradient without trusting any of these formulas: move one input number up and down by a small step and see how much the result changes.</Prose>
+<StepSizeLab/>
+<Prose>Smaller steps first make the estimate better. Then rounding takes over, and the error grows again. So a tiny step is not a safer step. With steps of 10⁻⁵, the study program below finds differences under 2 × 10⁻¹¹, and it agrees with PyTorch’s automatic gradients to about 7 × 10⁻¹⁶.</Prose>
+<H3>Carry gradients through the learned maps</H3>
+<Prose>So far Q, K and V were given. Their gradients must go on to the learned maps and to the input. Use the maps of §1, and the input rows [1, 0] and [1, 1].</Prose>
+<MapGradientLab/>
+<Prose>Each shared map collects gradients from every position: the transposed input multiplies the projected gradient.</Prose>
+<Eq lines={['dW_q=X^TdQ', 'dW_k=X^TdK', 'dW_v=X^TdV']}/>
+<Prose>The input fed all three maps, so it receives three gradients. The second drawing adds them.</Prose>
+<Eq lines={['dX=dQ\\,W_q^T+dK\\,W_k^T+dV\\,W_v^T']}/>
+<Prose>If two owners each compute part of <span>XᵀdQ</span>, the right gradient is the <strong>sum</strong> of the parts. A library that averages over P owners returns a result that is P times too small unless the loss makes up for it. Averaging over independent copies of the model can still be right. Know which group a collective call works on.</Prose>
+<Prose>The next program puts it all together. It projects the input, runs the ring read, sends gradients back through all maps, and compares each one with PyTorch. Save it next to <code>ring-attention-reference.py</code> from §11.</Prose>
+<RemoteCodeBlock source={`${files}projected-ring-gradients.py`} language="python" filename="projected-ring-gradients.py" title="Gradients of the shared maps and the input"/>
+<Prose>It ran here with Python 3.12.8, NumPy 2.4.4 and PyTorch 2.6.0 on a CPU. In 18 comparisons the largest difference from PyTorch was 8.0 × 10⁻¹⁵. All 92 input and map gradients also matched small steps, with errors under 2.2 × 10⁻⁹.</Prose>
+<Prose>Dropout adds one more rule. A rebuilt tile must use the same random mask as the forward pass. If each owner has its own random stream, changing the number of owners changes the computation. The programs here use no dropout.</Prose>
+
+<H2>10. A real attention layer under a different execution plan</H2>
+<Prose>Now replace the small arrays with a trained model from the <a href={lesson('self-attention-multi-head-attention')}>Self-Attention lesson</a>. Its input is a hand movement from the Libras data: 45 recorded positions of a hand, each with an x and a y. The model chooses one of 15 kinds of movement. It does not translate sign language.</Prose>
+<HandPathLab/>
+<Prose>In this data y is measured from the top, as in an image, so a larger y is lower in the drawing. Follow recording 77 point by point. The hand rests for about half of the recording, and then moves anti-clockwise along an arc. That is its recorded class, 4.</Prose>
+<H3>Build a feature row from each coordinate pair</H3>
+<Prose>The model treats each point separately at first. The drawing shows the sizes of the arrays to scale, with one point’s row marked.</Prose>
+<StemFigure/>
+<Prose>Each coordinate v becomes 2v − 1, so that 0.5 becomes 0. A learned 24 × 2 map and 24 biases turn the pair into 24 numbers, and tanh keeps them between −1 and 1. There are now 45 rows of 24 features, one row per point.</Prose>
+<H3>Project, read and rejoin the two heads</H3>
+<Prose>Three learned 24 × 24 maps make the queries, keys and values. Each result splits into two heads of 12 channels.</Prose>
+<HeadsFigure/>
+<Prose>Each query then reads all 45 points. Which points matter to one query?</Prose>
+<PointAttentionLab/>
+<Prose>A circle’s area shows how much the query reads from that point. The score is the sum of 12 products of query and key channels, divided by √12. Softmax turns the 45 scores into weights, and the answer is the weighted sum of all 45 values, not only of the point you marked. This model may read in both directions and has no position encoding.</Prose>
+<JoinFigure/>
+<Prose>The two heads’ answers are placed side by side, giving 24 channels again. One more learned map transforms them, and the saved features of the same point are added. No step so far has mixed different rows except the attention read. The next drawing follows one point’s real numbers through the whole layer.</Prose>
+<RowTraceLab/>
+<H3>From 45 feature rows to 15 class probabilities</H3>
+<Prose>One movement needs one answer, so the rows must be combined.</Prose>
+<PoolFigure/>
+<Prose>The 45 rows are averaged, channel by channel. A learned 15 × 24 map with 15 biases turns the average into 15 scores, and softmax turns those into probabilities. The model has 2,751 parameters: 72 in the first map, 1,728 in the query, key and value maps, 576 in the output map and 375 in the classifier. You can download <a href={`${files}movement-attention-model.json`}>the saved model</a>, and read <a href={`${files}data-provenance.md`}>where the data comes from and how the model was trained</a>.</Prose>
+<H3>Change execution while holding the learned function fixed</H3>
+<Prose>Does splitting the 45 points over several owners change the model’s answer? The drawing follows query 22 in head 0 of recording 77.</Prose>
+<ExecutionLab/>
+<Prose>With four owners the points split as 12, 11, 11 and 11. In the “stripes” layout, each owner gets every fourth point instead. The running answer changes as blocks arrive. After the last round it equals the single-device answer, whatever the number of owners, the layout or the direction.</Prose>
+<Table caption="Both ways of running the model, with four owners" headings={['Recording', 'Recorded class', 'Chosen class, both runs', 'Largest difference in the layer’s output']} rows={[['77', '4', '5', '2.2 × 10⁻¹⁵'], ['20', '1', '2', '1.8 × 10⁻¹⁵']]}/>
+<Prose>The model is wrong about both recordings. Splitting the work correctly preserves a model’s mistakes as well. For recording 77 it gives class 5, a clockwise arc, a probability of about 0.811.</Prose>
+<H3>Change input and distinguish two different comparisons</H3>
+<Prose>Now move a point of the path. A larger y moves it down. At the start, point 22 of recording 77 has been moved by 0.1 in x.</Prose>
+<EditPointLab/>
+<Prose>This move changes a class probability by at most 0.0096. Moving point 9 of recording 20 by −0.15 in x changes one by at most 0.0039. These changes come from the input. The difference between the single-device run and the ring run of the same path stays near 10⁻¹⁶. Keep the two comparisons apart: the first tests the model, the second tests how you ran it. A path you have moved no longer has a recorded class.</Prose>
+
+<H2>11. From a CPU reference to a distributed implementation</H2>
+<Prose>Building this takes two steps: get the arithmetic right on one CPU, then move real buffers between processes. The first program does the arithmetic. It needs only NumPy, and it handles parts of unequal size, causal masks and gradients.</Prose>
+<RemoteCodeBlock source={`${files}ring-attention-reference.py`} language="python" filename="ring-attention-reference.py" title="Ring attention on one CPU, forward and backward"/>
+<Prose>It prints the following here (Python 3.12.8, NumPy 2.4.4):</Prose>
+<CodeBlock language="output" filename="ring-attention-reference.txt">{"Dense/ring maximum absolute difference: 2.220446049250313e-16\nBoth directions preserve global causal attention."}</CodeBlock>
+<Prose>Read the loops as a list of who holds what. <code>query_ids</code> stay fixed for an owner, and <code>key_ids</code> change in every round. The line with <code>np.ix_(query_ids, key_ids)</code> picks the right part of the document’s mask. At the end the output goes back to its document positions. The program holds all arrays in one process, so it shows correct arithmetic, not lower memory.</Prose>
+<Prose>Two more programs make the numbers of this lesson. The first runs the gradient checks and the hand-movement model, and needs PyTorch and the <a href={`${files}movement_libras.data`}>data file</a>. The second counts work, bytes and times.</Prose>
+<RemoteCodeBlock source={`${files}attention-partition-study.py`} language="python" filename="attention-partition-study.py" title="Gradient checks and the hand-movement model"/>
+<RemoteCodeBlock source={`${files}systems-calculations.py`} language="python" filename="systems-calculations.py" title="Work, bytes and times"/>
+<Prose>In a real system you would start from a library. What does a library have to cut in the same place?</Prose>
+<ContextApiFigure/>
+<Prose>Queries, keys, values and any table that depends on position are all cut along the sequence. Inside PyTorch’s context, supported attention calls communicate for you, and a last step puts the output rows back in order. This feature is <strong>experimental</strong>. Marking a tensor as a <code>DTensor</code> shard does not create a ring by itself. The tutorial needs several GPUs, and it was not run here (<a href="https://docs.pytorch.org/tutorials/unstable/context_parallel.html">PyTorch context-parallel tutorial</a>).</Prose>
+<Prose>For your own communication, <code>batch_isend_irecv</code> takes a list of <code>P2POp</code> records and returns request objects to wait for. If every process first sends and only then receives, all of them can wait for each other forever (<a href="https://docs.pytorch.org/docs/stable/distributed.html">PyTorch distributed documentation</a>). The separate ring-flash-attention project offers several layouts, and its README lists numerical limits and unsupported settings. Check them before using it (<a href="https://github.com/zhuzilin/ring-flash-attention">project README and tests</a>).</Prose>
+<H3>Move the buffers between real processes</H3>
+<Prose>In the next program, each process keeps its own part of Q, K and V, sends K and V to the next process and receives from the previous one. Why does it need two buffers and padding?</Prose>
+<BufferFigure/>
+<Prose>Parts can have different lengths, but a transfer needs a fixed shape, so shorter parts are padded. Padding is storage, not a key. The program knows each part’s true length and reads only those rows. The arriving block goes into its own buffer, and the two swap only when the read and both transfers are complete.</Prose>
+<Prose>The backward pass carries more, and it needs one more transfer.</Prose>
+<ReturnPacketFigure/>
+<Prose>The forward pass makes P reads and P − 1 transfers. The backward pass makes P reads and <strong>P transfers</strong>. Its packet holds K, V and the two gradient sums, and the last transfer brings the finished sums home.</Prose>
+<RemoteCodeBlock source={`${files}distributed_ring.py`} language="python" filename="distributed_ring.py" title="Ring attention between real processes"/>
+<Prose>The usual way to start it is <code>torchrun --standalone --nproc-per-node=3 distributed_ring.py</code>. That command failed on the Windows machine used for this lesson (PyTorch 2.6.0), with the error “The connection to the C10d store has failed”. The program itself works there when you start the three processes yourself. This script does that in Git Bash:</Prose>
+<CodeBlock language="bash" filename="run-three-processes.sh">{"export USE_LIBUV=0 WORLD_SIZE=3 MASTER_ADDR=127.0.0.1 MASTER_PORT=29517\nfor rank in 0 1 2; do\n  RANK=$rank python distributed_ring.py 2> errors-$rank.txt &\ndone\nwait"}</CodeBlock>
+<CodeBlock language="output" filename="run-three-processes.txt">{"rank 1 positions [3, 4] forward maximum error 2.220446049250313e-16\nrank 0 positions [0, 1, 2] forward maximum error 2.220446049250313e-16\nrank 2 positions [5, 6] forward maximum error 3.3306690738754696e-16"}</CodeBlock>
+<Prose>The processes print in any order. Each one checked its outputs and its own Q, K and V gradients against PyTorch’s attention and automatic gradients. This shows that the transfers are correct. It says nothing about speed: <code>rotate</code> waits for each transfer, so nothing overlaps here.</Prose>
+<Prose>Each process stores its own part, one travelling packet and one block of scores. The arithmetic for the whole sequence stays as large as before. The small test at the end builds full arrays for comparison; they are not part of the method.</Prose>
+<Prose><strong>Take control.</strong> Run the program with one, two and three processes. Then set the test length to 8 with three processes. Finally remove only the last backward transfer and see whose gradients each process ends up with. Repair it before you make anything faster.</Prose>
+<details><summary>What to look for</summary>
+<Prose>One process makes no transfer but still computes a full forward and backward pass. With eight positions, the part lengths and starting positions must change, and padding must stay unread. Without the last transfer, each process holds the finished gradients of a neighbour. Their sum over all processes is still right, so compare each owner’s own rows. For packed documents, the document numbers must travel too.</Prose>
 </details>
 
-<H2>{"12. Long-input applications and one-token decoding"}</H2>
-
-<Prose>{"The same ownership problem appears outside a text document. A video clip may contribute a long sequence of patch tokens. A scientific instrument may produce a long sampled trajectory. A learning agent may consume multiple episodes represented by observations, actions and rewards. In each case, the design question is whether distant interactions are valuable enough to justify dense attention and its communication. These are application possibilities, not claims that every such workload should use Ring Attention."}</Prose>
-
-<Prose>{"Our hand-trajectory example is a small version of this input/output contract. Expanding to a long video adds data encoding, training and task-evaluation problems that distributing the attention layer cannot solve. A long-context retrieval result should not be silently renamed a general reasoning result."}</Prose>
-
-<Prose>{"Inference also contains two different phases. "}<strong>{"Prefill"}</strong>{" processes many query positions against the prompt, resembling the attention calculation we studied. "}<strong>{"Autoregressive decoding"}</strong>{" often adds one query per sequence at a time. With only one query, there may be little computation available to hide movement of a large KV cache."}</Prose>
-
-<Prose>{"Could the small query move while the large cache stays put?"}</Prose>
-
-<RingScalarFlowLab view="decode"/>
-
-<Prose>{"Return explicitly to "}<strong>{"A block's answer is not enough"}</strong>{"'s same current four-record scalar case. The first drawing broadcasts q to two stationary KV shards and performs a MAX collective to agree on m*. The second rescales both local ℓ and u, performs their SUM collective, then divides. MAX and SUM have different jobs; averaging separately normalized shard outputs repeats the earlier3.2 error."}</Prose>
-
-<Prose>{"One alternative is to keep KV shards stationary, distribute the new query, compute each shard's local summary (m,ℓ,u), and merge summaries. Choose global maximum m*, rescale each shard's denominator and numerator by exp(m−m*), sum them, and divide. This is the same stable-merge algebra with a different communication plan. The query and result are small relative to a long cache, though collective latency and batching still matter."}</Prose>
-
-<Prose>{"If one shard has no allowed keys, it contributes zero after the finite common reference is chosen. If "}<strong>{"every"}</strong>{" shard is empty, the global maximum remains−∞: guard this before exp(m−m*) to avoid−∞−(−∞). No probability distribution exists. Our references choose zero output and zero derivatives, and label that convention instead of treating zero as normalized attention."}</Prose>
-
-<Prose>{"Paged cache allocation solves another problem—how cache blocks are stored and reused. It can coexist with distributed ownership. Neither paging nor Ring Attention by itself specifies scheduling, cache eviction, beam reordering or multi-request batching. Those belong to serving-system design."}</Prose>
-
-<Prose>{"The useful question is therefore “which information should move for this workload?” Full-prompt attention, a single new token and a training backward pass have different dependency graphs. Do not infer a proprietary model's architecture from its advertised context window or response latency."}</Prose>
-
-<H2>{"13. Diagnose a discrepancy before celebrating a speedup"}</H2>
-
-<Prose>{"The decoding route changed which object moved. Before optimizing any such route, locate a discrepancy in its identity, objective, arithmetic or synchronization contract. Use the following checks to turn a vague failure into a precise experiment."}</Prose>
-
-<NeuralTable caption={"13. Diagnose a discrepancy before celebrating a speedup"} headers={[<>{"Symptom"}</>,<>{"A targeted investigation"}</>,<>{"What the result would establish"}</>]} rows={[[<>{"Outputs disagree only after a shard boundary"}</>,<>{"Compare global positions, document mask and target alignment"}</>,<>{"Whether sharding changed the intended sequence"}</>],[<>{"Forward agrees, training diverges immediately"}</>,<>{"Compare dQ/dK/dV and shared-weight gradient normalization"}</>,<>{"Whether all loss contributions reach their owners"}</>],[<>{"NaNs at early causal queries"}</>,<>{"Inspect a fully masked incoming block and empty-row convention"}</>,<>{"Whether stable summary updates handle no contribution"}</>],[<>{"More ranks make execution slower"}</>,<>{"Separate C, message latency, transfer time and waits"}</>,<>{"Whether smaller shards expose communication"}</>],[<>{"Memory greatly exceeds an O(L/P) estimate"}</>,<>{"Inventory saved activations, logits, buffers and aliasing"}</>,<>{"Which actual allocations the asymptotic slogan omitted"}</>],[<>{"Different layout appears fast but changes quality"}</>,<>{"Compare identical weights/input/masks and logical ordering first"}</>,<>{"Whether it is still the same attention operation"}</>],[<>{"Correctness differs with dropout or resume"}</>,<>{"Inspect global random identities and saved recomputation state"}</>,<>{"Whether the same stochastic computation is being compared"}</>]]} />
-
-<Prose>{"For a meaningful real benchmark, fix model weights, input lengths/batch, attention semantics, dtype, backward setting and hardware topology. Include warmup and proper device synchronization, measure peak memory with defined allocator semantics, and report whether tokens/second means one long sequence or several shorter ones. Count end-to-end time as well as the attention kernel. Preserve failures and out-of-memory cases rather than plot guessed replacements. These requirements describe a separate performance experiment; the calculations here are not measured GPU benchmarks."}</Prose>
-
-<section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{"14. Practice: repair the computation, not just the labels"}</H2>
-
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Merge a new pair of blocks"}</H3>
-
-<Prose>{"Scores are [ln3,0,ln2,0] and values [4,−1,7,2]. The first two and last two entries arrive separately. Calculate the final output and explain why averaging the two local outputs is wrong."}</Prose>
-
-<details><summary>Hint</summary>
-
-<Prose>{"Use the unnormalized weights [3,1,2,1]. Keep numerator and denominator separately for each block."}</Prose>
-
-</details>
-
-<details><summary>Solution</summary>
-
-<Prose>{"The block numerators are 11 and 16; denominators are 4 and 3. Output is 27/7≈3.85714. Local outputs are 11/4 and 16/3; their equal average is not weighted by their probability masses. In the stable maximum-ln3 representation, ℓ=7/3 and u=9, giving the same answer. Reversing arrival or adding a common score constant changes neither exact result."}</Prose>
-
-</details></div>
-
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A valid shape, an invalid mask"}</H3>
-
-<Prose>{"A query's global position is 5. An incoming block contains keys at positions [0,3,6] from the same document. Which entries are allowed under causal attention? What if key 3 belongs to a different packed document?"}</Prose>
-
-<details><summary>Hint</summary>
-
-<Prose>{"The local query index is irrelevant. There are two logical conditions to check."}</Prose>
-
-</details>
-
-<details><summary>Solution</summary>
-
-<Prose>{"Positions 0 and 3 are allowed; 6 is future. With different document membership, key 3 is forbidden too. Apply same-document and k≤q to the labeled records. A local triangle over array indices can miss both distinctions. An all-masked block contributes zero; it should not reset summaries from earlier valid blocks."}</Prose>
-
-</details></div>
-
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Rebalance a smaller sequence"}</H3>
-
-<Prose>{"Take L=12 and P=3. Compare per-rank causal pair counts for contiguous chunks of four, striping, and paired early/late two-position pieces. What is invariant across the layouts?"}</Prose>
-
-<details><summary>Hint</summary>
-
-<Prose>{"Every global query q contributes q+1 allowed pairs. Sum these over each owner's actual positions."}</Prose>
-
-</details>
-
-<details><summary>Solution</summary>
-
-<Prose>{"Contiguous totals are [10,26,42]. Striped owners [0,3,6,9], [1,4,7,10], [2,5,8,11] yield [22,26,30]. Zigzag owners [0,1,10,11], [2,3,8,9], [4,5,6,7] each yield 26. All total 78=12·13/2, preserving the same allowed pairs. Only their ownership changes. Tile granularity and communication still determine executed time."}</Prose>
-
-</details></div>
-
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Diagnose an overlap claim"}</H3>
-
-<Prose>{"Four ranks each require C=4µs per block; each transfer takes D=7µs. Compute serial and ideal-overlap totals. A slide says “communication is free because the calls are asynchronous.” Repair it."}</Prose>
-
-<details><summary>Hint</summary>
-
-<Prose>{"There are four compute rounds and three required transfers. The next round must wait for the slower prerequisite."}</Prose>
-
-</details>
-
-<details><summary>Solution</summary>
-
-<Prose>{"Serial time is 16+21=37µs. Ideal overlap is 4+3·7=25µs, compared with compute-only 16µs. Overlap helps but exposes 9µs beyond compute-only. Asynchronous submission permits overlap; it neither removes dependencies nor guarantees sufficient bandwidth or compute duration."}</Prose>
-
-</details></div>
-
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. Check the bytes before choosing a mesh"}</H3>
-
-<Prose>{"Use B=2, c=512, Hq=16, Hkv=4, d=64 and two-byte K/V elements. How many bytes does one KV transfer send per rank? For P=8, what is the forward total in our schedule? Would changing only Hq to 32 double these bytes?"}</Prose>
-
-<details><summary>Hint</summary>
-
-<Prose>{"Count both K and V, batch size, stored head count, width and bytes. Forward sends happen P−1 times."}</Prose>
-
-</details>
-
-<details><summary>Solution</summary>
-
-<Prose>{"One transfer is 2·2·512·4·64·2=1,048,576 bytes. Seven sends total 7,340,032 bytes. Changing only query heads does not alter stored KV payload; it changes query/output storage and attention computation. A backend that materializes repeated KV copies would have a different implementation cost and should be identified explicitly."}</Prose>
-
-</details></div>
-
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. Forward passes; gradients fail"}</H3>
-
-<Prose>{"A ring implementation produces correct outputs but accumulates dK only from queries on the key's original owner. Explain the missing dependency and propose a numerical test."}</Prose>
-
-<details><summary>Hint</summary>
-
-<Prose>{"Write dK as a sum over query rows. A key can influence more than its owner's rows."}</Prose>
-
-</details>
-
-<details><summary>Solution</summary>
-
-<Prose>{"dK=dSᵀQ/√d includes all allowed queries. Remote query owners must contribute to each key's gradient, and their contributions must be reduced back to its owner. Use small asymmetric Q/K/V, a nonuniform upstream gradient and a mask with cross-owner valid pairs. Compare dense and distributed gradients, then perturb one remote key coordinate and estimate the loss derivative by a central finite difference. A test where every mask is strictly owner-local would miss the bug."}</Prose>
-
-</details></div>
-
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Preserve the objective at a boundary"}</H3>
-
-<Prose>{"One rank has two valid prediction targets with mean loss 1; another has six with mean loss 3. What should the global mean be? Why does discarding one boundary target remain a bug even if both ranks' local code executes successfully?"}</Prose>
-
-<details><summary>Hint</summary>
-
-<Prose>{"Reconstruct the global loss sum and denominator. The objective is defined over logical tokens."}</Prose>
-
-</details>
-
-<details><summary>Solution</summary>
-
-<Prose>{"The correct mean is (2·1+6·3)/8=2.5. An equal average of local means gives 2. Losing a valid next-token target changes both the numerator and denominator of the training objective. Shift targets using logical sequence/document boundaries before partitioning, or exchange the needed boundary target. The gradient reduction must preserve the same weighted global mean."}</Prose>
-
-</details></div>
-
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Make a fresh real-input change"}</H3>
-
-<Prose>{"Use the retained trajectory 20 with the frozen model. Choose a different point or coordinate edit from the worked case, then compute the model-output change and same-input dense/ring discrepancy separately. Explain what each comparison tests. Repeat using only a different owner assignment."}</Prose>
-
-<details><summary>Hint</summary>
-
-<Prose>{"Separate the function's input from its execution plan. Recompute Q/K/V after a point edit."}</Prose>
-
-</details>
-
-<details><summary>Solution and acceptance criteria</summary>
-
-<Prose>{"There is no fixed class answer for an arbitrary edit. Report the changed coordinates, model identity, before/after probabilities and maximum dense/ring difference. The input edit may change scores, values and classification; a small or null effect is valid evidence. Correct implementations should still agree within a justified floating-point tolerance. Ownership-only changes preserve the mathematical function, provided mask/position/record identities and output order remain correct. Explain any discrepancy instead of accepting a favorable class prediction as proof of systems correctness."}</Prose>
-
-</details></div></section>
-
-<section className="lesson-ending lesson-ending--next" data-lesson-ending="next" data-lesson-resource-list=""><H2>{"15. Continue learning"}</H2>
-
-<Prose>{"You are ready to move on when you can explain why block softmax outputs need their normalizers, trace a global mask through a shard transfer, account for both compute and bytes, and describe how a remote query contributes to a key gradient. The next module-order topic is "}<a href={"/learn/path/full-curriculum/advanced-optimizers-lion-sophia-prodigy-schedule-free?module=deep-learning-fundamentals"}>{"Advanced Optimizers"}</a>{". It asks how gradients update parameters once the distributed computation has produced the intended gradient."}</Prose>
-
-<Prose>{"For deeper GPU work, implement the maintained small distributed example first, then study fused kernels, network topology and profiling. For serving, revisit the one-query case and cache ownership. For model design, compare this exact execution strategy with the different approximations and state representations in sparse attention, Hyena and state-space models."}</Prose>
-
-<Prose>{"Useful alternate routes and references:"}</Prose>
-
-<ul><li>{""}<a href={"https://arxiv.org/html/2310.01889v4"}>{"Ring Attention paper"}</a>{": the primary algorithm, blockwise setup and experimental context. Read §3 with the ownership/merge example here, then distinguish §5's measured setups from extrapolation. Appendix A supplies its JAX forward/backward structure."}</li><li>{""}<a href={"https://arxiv.org/pdf/1805.02867"}>{"Online normalizer calculation"}</a>{": a short mathematical route to stable normalization and parallel summary merging. Useful before implementing custom attention arithmetic."}</li><li>{""}<a href={"https://arxiv.org/pdf/2205.14135"}>{"FlashAttention"}</a>{": §3 explains the memory hierarchy; Appendix B derives forward/backward tiling. This is an advanced kernel-oriented reference, not a prerequisite for the first pass."}</li><li>{""}<a href={"https://arxiv.org/html/2311.09431v1"}>{"Striped Attention"}</a>{": inspect its causal grids and §4 limitations. The paper's performance measurements are configuration-specific; our toy work grid is independently calculated."}</li><li>{""}<a href={"https://arxiv.org/html/2309.14509v2"}>{"DeepSpeed-Ulysses"}</a>{": a different tensor-ownership route. Follow Figure 2, then §3's communication analysis with the token/head puzzle."}</li><li>{""}<a href={"https://docs.pytorch.org/tutorials/unstable/context_parallel.html"}>{"PyTorch context-parallel tutorial"}</a>{": a maintained, executable GPU starting point after the CPU reference. Experimental APIs and supported backends require version checks; its multi-GPU program was read, not run here."}</li><li>{""}<a href={"https://cs336.stanford.edu/spring2025/"}>{"Stanford CS336 Spring 2025 course materials"}</a>{" and "}<a href={"https://www.youtube.com/watch?v=l1RJcDjzK8M"}>{"Stanford Online Lecture 7: Parallelism 1"}</a>{": broader distributed-training background to connect the mesh dimensions. Course schedule and official indexed video identity were verified; the complete video was not watched and no timestamp is claimed. This is supporting parallelism background, not a Ring-specific implementation walkthrough."}</li><li>{""}<a href={"https://archive.ics.uci.edu/dataset/181/libras%2Bmovement"}>{"UCI Libras Movement"}</a>{": source, attribution and schema for the real example. The "}<a href={"/learn-assets/ring-attention-sequence-parallelism/data-provenance.md"}>{"data/provenance record"}</a>{" and "}<a href={"/learn-assets/ring-attention-sequence-parallelism/movement-attention-model.json"}>{"complete frozen model"}</a>{" make the exact input-to-output path reproducible offline."}</li></ul>
-
-<Prose>{"The investigations distinguish live mathematical calculations, frozen-model evidence and hypothetical resource models. The CPU/Gloo program tests actual transport correctness separately; GPU execution and performance benchmarks require their own measured setup."}</Prose></section>
-</div></RingStudyProvider></RingSystemsProvider></RingFlowProvider>};
+<H2>12. Long-input applications and one-token decoding</H2>
+<Prose>Text is not the only long input. A video gives a long sequence of image patches, an instrument gives a long recording, and a learning agent can read many episodes of observations, actions and rewards. In each case, ask whether distant positions really need to be compared. If not, a cheaper method may be enough.</Prose>
+<Prose>Using a trained model has two phases. <strong>Prefill</strong> processes the whole prompt at once, with many queries, as in this lesson. <strong>Decoding</strong> then adds one token at a time. With a single query there is little computing to hide a transfer of the large key and value store. Could the small query travel instead?</Prose>
+<DecodeFigure/>
+<Prose>The query goes to both shards, and the keys and values stay. First the shards agree on the largest maximum. Then each brings its own ℓ and u to that maximum, and the sums are added. One division at the end gives 2.5, as in §3. It is the same merge with a different plan for what moves. If no shard has an allowed key, the maximum stays −∞, so check for that before computing <span>e<sup>m − m*</sup></span>.</Prose>
+<Prose>Splitting the store into pages solves another problem: how its memory is allotted and reused. Scheduling requests and removing old entries are also separate questions. And a product’s advertised context length does not reveal which of these methods it uses.</Prose>
+
+<H2>13. Diagnose a discrepancy before celebrating a speedup</H2>
+<Prose>When a distributed run gives a different result, find out which part of the agreement broke before making it faster.</Prose>
+<Table caption="From a symptom to a useful test" headings={['Symptom', 'Compare this', 'What it tells you']} rows={[['Outputs differ only after a part boundary', 'Positions, document numbers and targets', 'Whether splitting changed the sequence'], ['Outputs agree, but training goes wrong at once', 'The gradients of Q, K, V and the shared weights', 'Whether every contribution reaches its owner'], ['NaN in early rows of a causal model', 'Blocks in which everything is forbidden', 'Whether an empty block is handled'], ['More owners make it slower', 'Compute time, delay, transfer time and waiting', 'Whether the parts have become too small'], ['Memory is far above L ÷ P', 'Saved activations, buffers and outputs', 'Which storage the estimate left out'], ['A faster layout changes the quality', 'Both runs with the same weights, input and mask', 'Whether it is still the same attention'], ['Results differ with dropout or after a restart', 'The random state used for each position', 'Whether both runs use the same random mask']]}/>
+<Prose>For a fair speed test, keep the weights, input lengths, number format and hardware fixed. Warm up first, synchronize the devices before reading the clock, and measure peak memory. Say whether “tokens per second” means one long sequence or several short ones, and report runs that fail. The times in this lesson are calculations, not such measurements.</Prose>
+
+<section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>14. Practice: repair the computation, not just the labels</H2>
+
+<Exercise title="1. Merge three arriving summaries" hint="Bring every summary to the largest maximum, ln 10. The factor for the first shard is 5 ÷ 10." task={<Prose>One query reads three shards. Each sends back its maximum m, its weight ℓ and a sum u with two channels. Shard X sends m = ln 5, ℓ = 1.6 and u = [4, −2]. Shard Y has no allowed key and sends m = −∞, ℓ = 0 and u = [0, 0]. Shard Z sends m = ln 10, ℓ = 1.2 and u = [5, 7]. What is the output? What would you get if you forgot the factors?</Prose>}>
+<Prose>Shard X becomes ℓ = 0.8 and u = [2, −1]. Shard Y adds nothing. The sums are ℓ = 2 and u = [7, 6], so the output is [3.5, 3]. Without the factors, the sums would be ℓ = 2.8 and u = [9, 5], giving about [3.214, 1.786]. The order of arrival does not matter.</Prose></Exercise>
+
+<Exercise title="2. A valid shape, an invalid mask" hint="Give every query its own list. Check the document first, then the position." task={<Prose>An owner holds three queries: document A at positions 40 and 41, then document B at position 0. A block of four key slots arrives: A at 38, A at 41, B at 0, and padding. How many of the twelve pairs are allowed? A program instead allows key slot j for query slot i whenever j ≤ i. Which pairs does it get wrong?</Prose>}>
+<Prose>Query A 40 may read A 38. Query A 41 may read A 38 and A 41. Query B 0 may read B 0. That makes four pairs. The program allows six: it also lets the query of document B read both keys of document A. It forbids no allowed pair here, so a test that only looks for missing pairs would pass.</Prose></Exercise>
+
+<Exercise title="3. Balance an audio clip" hint="Query q has q + 1 allowed keys. Add these over each owner’s own positions." task={<Prose>A causal model reads an audio clip of 18 frames on three owners. Count each owner’s allowed pairs for neighbouring parts of six frames, for striping, and for zigzag pieces of three frames. Which total never changes?</Prose>}>
+<Prose>Neighbouring parts give 21, 57 and 93 pairs. Striping gives 51, 57 and 63. Zigzag gives the owners [0, 1, 2, 15, 16, 17], [3, 4, 5, 12, 13, 14] and [6, 7, 8, 9, 10, 11], with 57 pairs each. All three layouts have 171 pairs, because the same pairs are allowed. Tile size can still change the cost.</Prose></Exercise>
+
+<Exercise title="4. Diagnose an overlap claim" hint="There is one transfer fewer than there are rounds, and each later round waits for the slower of the two." task={<Prose>Twelve owners each need 30 µs to compute a block, and a transfer takes 42 µs. A slide says: “The calls are asynchronous, so communication is free.” How much time does communication really add with perfect overlap? How fast would a transfer have to be for the slide to be true?</Prose>}>
+<Prose>Overlapping takes 30 + 11 × 42 = 492 µs. Computing alone takes 12 × 30 = 360 µs, so communication adds 132 µs. One step after another would take 822 µs, so overlapping helps, but it is not free. A transfer of 30 µs or less would be hidden completely, if nothing else slows it down.</Prose></Exercise>
+
+<Exercise title="5. Check the bytes before choosing a mesh" hint="Count keys and values, the batch, the positions, the stored heads, the channels and the bytes per number." task={<Prose>Three sequences are processed together. Each owner holds 1,500 positions. There are 6 stored heads with 40 channels each, and 2 bytes per number. How many bytes does one transfer send, and how many does an owner send in the forward pass with six owners? Then the same sequences are split over three owners instead. What does each owner send now?</Prose>}>
+<Prose>One transfer sends 2 × 3 × 1,500 × 6 × 40 × 2 = 4,320,000 bytes. Five transfers send 21,600,000 bytes. With three owners each part has 3,000 positions, so a transfer sends 8,640,000 bytes. There are only two, which makes 17,280,000 bytes. Fewer owners send less in total, but each one computes and stores more.</Prose></Exercise>
+
+<Exercise title="6. Three wrong gradients" hint="First work out the correct sum. Then ask which step each program left out or changed." task={<Prose>Three owners hold the queries that read one key. The key’s home is owner 0, and blocks move to the next owner. The parts of one gradient number are 0.7 from owner 0, −1.6 from owner 1 and 0.3 from owner 2. All three programs have a correct forward pass. Program A ends with 0.7 at owner 0. Program B ends with −0.6 at owner 2. Program C ends with −0.2 at owner 0. What is wrong with each?</Prose>}>
+<Prose>The correct result is 0.7 − 1.6 + 0.3 = −0.6 at owner 0. Program A counts only the queries of the home owner. Program B has the right sum but left out the last transfer, so the packet stopped at the last owner it visited. Program C averaged the three parts instead of adding them. A test with different numbers at each owner can tell the three faults apart.</Prose></Exercise>
+
+<Exercise title="7. Preserve the objective at a boundary" hint="Rebuild the sum of all losses and the number of targets before dividing." task={<Prose>One owner has five targets with a mean loss of 1.2, and another has three with a mean loss of 3.6. What is the mean over all targets? Then a faulty split loses one target of the second owner, whose loss was 5.8. What does the program report now, even if it weights the owners correctly?</Prose>}>
+<Prose>The sums are 6 and 10.8, so the mean is 16.8 ÷ 8 = 2.1. Without the lost target the sum is 11 and there are seven targets, so the program reports about 1.571. The loss looks better, although the model has not changed, and the model no longer learns that prediction.</Prose></Exercise>
+
+<Exercise title="8. Test another recording" hint="Call model_inference from attention-partition-study.py. Row 260 of the data file has index 259, and its first 90 numbers are the 45 points." task={<Prose>Use the saved model on recording 260 with five owners. Then add 0.1 to the y of point 30 and run it again. Report the chosen class, the largest change of a class probability, and the largest difference between the single-device run and the ring run. Say what each number tests.</Prose>}>
+<Prose>The model chooses class 11 in both cases, which is also the recorded class. The move changes a class probability by at most about 0.0165; this tests how the model reacts to its input. The two ways of running it differ by less than 10⁻¹⁵ in the probabilities; this tests the split. The last digits can differ on your machine. If the second number were as large as the first, look for a fault in the split.</Prose></Exercise>
+</section>
+
+<section className="lesson-ending lesson-ending--next" data-lesson-ending="next" data-lesson-resource-list=""><H2>15. Continue learning</H2>
+<Prose>You are ready to move on when you can explain why block answers need their weights, follow a mask through a transfer, count both time and bytes, and say how a distant query reaches a key’s gradient. Next comes <a href={lesson('advanced-optimizers-lion-sophia-prodigy-schedule-free')}>Advanced Optimizers</a>, which asks what to do with a gradient once it is correct.</Prose>
+<Prose>For GPU work, run the maintained PyTorch example first, then study fast kernels, network layouts and profiling. For serving, return to the one-query case. For model design, compare this exact method with sparse attention, Hyena and state-space models, which change the computation itself.</Prose>
+<ul>
+<li><a href="https://arxiv.org/html/2310.01889v4">Ring Attention paper</a>: the method and its experiments. Read §3 next to the merge of this lesson. Appendix A has JAX code.</li>
+<li><a href="https://arxiv.org/pdf/1805.02867">Online normalizer calculation</a>: a short derivation of stable merging.</li>
+<li><a href="https://arxiv.org/pdf/2205.14135">FlashAttention</a>: §3 explains memory levels and Appendix B derives the tiles. Written for readers who build kernels.</li>
+<li><a href="https://arxiv.org/html/2311.09431v1">Striped Attention</a>: causal work grids, and the limits set by tiles in §4.</li>
+<li><a href="https://arxiv.org/html/2309.14509v2">DeepSpeed-Ulysses</a>: the head exchange of §8. Start with Figure 2.</li>
+<li><a href="https://docs.pytorch.org/tutorials/unstable/context_parallel.html">PyTorch context-parallel tutorial</a>: a GPU starting point. Check the version, because the feature is experimental.</li>
+<li><a href="https://cs336.stanford.edu/spring2025/">Stanford CS336, Spring 2025</a> and <a href="https://www.youtube.com/watch?v=l1RJcDjzK8M">its Lecture 7, Parallelism 1</a>: background on the other ways to divide training.</li>
+<li><a href="https://archive.ics.uci.edu/dataset/181/libras%2Bmovement">UCI Libras Movement</a>: the source of the hand movements.</li>
+</ul>
+</section>
+</div> };

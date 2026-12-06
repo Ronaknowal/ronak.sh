@@ -201,10 +201,6 @@
       ]
     }
   ],
-  "paired_practice": {
-    "mean": "1/100",
-    "sample_variance": "1/625"
-  },
   "paired_fresh_loss_fixture": {
     "differences": [
       "-1/10",
@@ -240,18 +236,6 @@
       "weight_after": "1/2"
     },
     {
-      "case": "independent_case_a",
-      "omitted_step": false,
-      "gradient": "-19/8",
-      "weight_after": "29/40"
-    },
-    {
-      "case": "independent_case_a",
-      "omitted_step": true,
-      "gradient": "-19/8",
-      "weight_after": "1/4"
-    },
-    {
       "case": "stationary_null",
       "omitted_step": false,
       "gradient": "0",
@@ -268,10 +252,6 @@
     "after_first": "6/5",
     "continued": "37/25",
     "reset": "69/50"
-  },
-  "restart_practice": {
-    "continued": "13/4",
-    "reset": "23/8"
   },
   "nulls": {
     "zero_gradient_hides_omitted_step": true,

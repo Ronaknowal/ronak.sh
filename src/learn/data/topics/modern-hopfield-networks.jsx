@@ -1,13 +1,12 @@
-// Reading-flow revision: preserve this reviewed lesson; the historical generator is guarded.
 import {Prose,H2,H3,CodeBlock} from '../../components/content';
 import {Math as InlineMath,MathBlock} from '../../components/content/Math.jsx';
 import {LessonIntro} from '../../components/lesson-labs/LessonElements.jsx';
-import {NeuralTable} from '../../components/lesson-labs/NeuralLessonElements.jsx';
-import {LookupFigure,NormTrapFigure,SignedMemoryFigure,BinaryWorkedFigure,BinaryEnergyFigure,BinaryCapacityFigure,ContinuousWorkedFigure,CobwebFigure,EnergyLandscapeFigure,KeyValueFigure,ModuleOwnershipFigure,QueryTrainingFigure,DigitRolesFigure,DigitArchitectureFigure,DigitMetricsFigure,MarginFigure,CapacityAxesFigure,ParityFigure,BagPoolingFigure,HopularFigure,SensitivityFigure,ChangingBankFigure,StorageFigure,BinaryNetworkFigure,PairEnergyFigure,SynchronousCycleFigure,EnergyBoundFigure,DigitAnatomyFigure,EnergyTransformerFigure} from '../../components/lesson-labs/HopfieldFlowFigures.jsx';
-import {BinaryMemoryLab,ContinuousMemoryLab,AssociationLab} from '../../components/lesson-labs/HopfieldLabs.jsx';
-import {DigitMemoryLab,DigitStoriesFigure,HopfieldProgram} from '../../components/lesson-labs/HopfieldDigitLab.jsx';
-export default {title:"Modern Hopfield Networks",readTime:"~70 min read + investigations and practice",hasIntegratedGuide:true,content:()=> <div className="neural-lesson neural-lesson-neutral hopfield-lesson lesson-flow"><LessonIntro prerequisites="Vectors, dot products and weighted averages; derivatives and the energy argument are developed here." sections={[["1-a-memory-is-more-than-a-label","1. A memory is more than a label"],["2-classical-hopfield-memory-correct-one-feature-at-a-time","2. Classical Hopfield memory: correct one feature at a time"],["3-continuous-memories-score-distribute-weight-retrieve","3. Continuous memories: score, distribute weight, retrieve"],["4-attention-reads-associations-as-well-as-memories","4. Attention reads associations as well as memories"],["5-a-real-memory-bank-for-handwritten-digits","5. A real memory bank for handwritten digits"],["6-build-a-reliable-association-system","6. Build a reliable association system"],["7-optional-depth-what-capacity-and-energy-really-promise","7. Optional depth: what capacity and energy really promise"],["8-applications-that-make-the-memory-choice-matter","8. Applications that make the memory choice matter"],["9-practice-calculate-modify-and-diagnose","9. Practice: calculate, modify and diagnose"],["references-another-way-to-learn-it","References & another way to learn it"]]}>Turn a partial cue into a memory read, then test what that read actually improves.</LessonIntro>
-<Prose opening="exploration">{""}<strong>{"Explore as you read."}</strong>{" Flip cue bits and visit order, move continuous memories, and edit the keys, values and pixels of a real handwriting cue. Follow the resulting energy, retrieval weights and returned values. Compare cases where recall repairs a memory with cases where a cleaner reconstructed image represents the wrong class."}</Prose>
+import {Table} from '../../components/lesson-labs/HopfieldPrimitives.jsx';
+import {LookupFigure,NormTrapFigure,SignedMemoryFigure,BinaryWorkedFigure,BinaryEnergyFigure,BinaryCapacityFigure,ContinuousWorkedFigure,CobwebFigure,ModuleOwnershipFigure,QueryTrainingFigure,DigitRolesFigure,DigitArchitectureFigure,DigitMetricsFigure,MarginFigure,CapacityAxesFigure,ParityFigure,BagPoolingFigure,HopularFigure,SensitivityFigure,ChangingBankFigure,StorageFigure,BinaryNetworkFigure,PairEnergyFigure,SynchronousCycleFigure,EnergyBoundFigure,DigitAnatomyFigure,EnergyTransformerFigure} from '../../components/lesson-labs/HopfieldFlowFigures.jsx';
+import {RecallLab,InterferenceLab,BankLab,FirstReadLab,EnergyPathLab,KeyValueLab,ClassVoteLab} from '../../components/lesson-labs/HopfieldLabs.jsx';
+import {PixelSharpnessLab,GeometryLab,DigitStoriesFigure,DrawDigitLab,HopfieldProgram} from '../../components/lesson-labs/HopfieldDigitLab.jsx';
+export default {title:"Modern Hopfield Networks",readTime:"~70 min read + labs and practice",hasIntegratedGuide:true,content:()=> <div className="neural-lesson neural-lesson-neutral hopfield-lesson lesson-flow"><LessonIntro prerequisites="Vectors, dot products and weighted averages; derivatives and the energy argument are developed here." sections={[["1-a-memory-is-more-than-a-label","1. A memory is more than a label"],["2-classical-hopfield-memory-correct-one-feature-at-a-time","2. Classical Hopfield memory: correct one feature at a time"],["3-continuous-memories-score-distribute-weight-retrieve","3. Continuous memories: score, distribute weight, retrieve"],["4-attention-reads-associations-as-well-as-memories","4. Attention reads associations as well as memories"],["5-a-real-memory-bank-for-handwritten-digits","5. A real memory bank for handwritten digits"],["6-build-a-reliable-association-system","6. Build a reliable association system"],["7-optional-depth-what-capacity-and-energy-really-promise","7. Optional depth: what capacity and energy really promise"],["8-applications-that-make-the-memory-choice-matter","8. Applications that make the memory choice matter"],["9-practice-calculate-modify-and-diagnose","9. Practice: calculate, modify and diagnose"],["references-another-way-to-learn-it","References & another way to learn it"]]}>Turn a partial cue into a memory read, then test what that read actually improves.</LessonIntro>
+<Prose>Flip the signs of a damaged cue, move stored rows, and change the strokes of a real handwritten digit. Some changes repair a memory. Others give a cleaner image of the wrong digit.</Prose>
 
 <Prose>{"A smudged handwritten digit still contains clues: the bend of a stroke, an opening in a loop, the position of a vertical line. Suppose we keep examples of handwriting and ask a model to reconstruct something useful from those clues. The interesting question is not only which example receives the highest score. It is whether repeatedly using the retrieved information improves the cue, whether several examples should contribute, and how to recognize an incorrect reconstruction."}</Prose>
 
@@ -17,7 +16,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"The preceding "}<a href={"/learn/path/full-curriculum/spectral-normalization-gradient-penalty?module=deep-learning-fundamentals"}>{"Spectral Normalization & Gradient Penalty"}</a>{" lesson asked how strongly a function can change its output when its input changes. Here that becomes a concrete question about retrieval: does a small cue change shrink after another update, or push the state toward a different memory?"}</Prose>
 
-<Prose opening="route">{""}<strong>{"First pass:"}</strong>{" follow §§1–6 and the investigations, then try exercises 1–7. The explicitly optional branches in §7 develop capacity, higher-order memories and energy-derived architectures. The local calculations use vectors, dot products, weighted averages and derivatives, all refreshed where they enter."}</Prose>
+<Prose opening="route">{""}<strong>{"First pass:"}</strong>{" read §§1–6 with their labs, then try exercises 1–7. The explicitly optional branches in §7 develop capacity, higher-order memories and energy-derived architectures. The local calculations use vectors, dot products, weighted averages and derivatives, all refreshed where they enter."}</Prose>
 
 <H2>{"1. A memory is more than a label"}</H2>
 
@@ -33,11 +32,11 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"There are three different success criteria:"}</Prose>
 
-<NeuralTable caption={"1. A memory is more than a label"} headers={[<>{"Goal"}</>,<>{"What counts as success?"}</>,<>{"What must be available?"}</>]} rows={[[<>{"Exact stored-pattern recall"}</>,<>{"Output equals a particular stored vector"}</>,<>{"That vector was stored"}</>],[<>{"Reconstruction"}</>,<>{"Output approaches the clean source under a stated distance"}</>,<>{"Clean reference for evaluation"}</>],[<>{"Classification"}</>,<>{"Associated class is correct"}</>,<>{"Labels attached to reference examples"}</>]]} />
+<Table caption="Three goals of a memory read" headers={[<>{"Goal"}</>,<>{"What counts as success?"}</>,<>{"What must be available?"}</>]} rows={[[<>{"Exact stored-pattern recall"}</>,<>{"Output equals a particular stored vector"}</>,<>{"That vector was stored"}</>],[<>{"Reconstruction"}</>,<>{"Output approaches the clean source under a stated distance"}</>,<>{"Clean reference for evaluation"}</>],[<>{"Classification"}</>,<>{"Associated class is correct"}</>,<>{"Labels attached to reference examples"}</>]]} />
 
-<Prose>{"A new person's handwritten “1” was never in our memory bank. Returning the pixels of an older “1” may classify it correctly while changing its handwriting. A convex combination of several examples may improve average reconstruction error without matching any particular stored image."}</Prose>
+<Prose>{"A new person's handwritten “1” was never in our memory bank. Returning the pixels of a stored “1” may classify it correctly while changing its handwriting. A convex combination of several examples may improve average reconstruction error without matching any particular stored image."}</Prose>
 
-<Prose>To compare continuous shapes later, we need a numerical agreement score. In this new two-coordinate example, the cue q and first memory x₁ coincide; the second memory x₂ is longer. Follow the common coordinate scale.</Prose>
+<Prose>To compare continuous shapes later, we need a numerical agreement score. In this two-coordinate example, the cue q and the first memory x₁ coincide. The second memory x₂ is longer.</Prose>
 
 <NormTrapFigure />
 
@@ -67,21 +66,21 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"For our one memory x = [1, 1, −1, −1], the matrix is"}</Prose>
 
-<NeuralTable caption={"Store relationships"} headers={[<>{"W"}</>,<>{"feature 1"}</>,<>{"feature 2"}</>,<>{"feature 3"}</>,<>{"feature 4"}</>]} rows={[[<>{"feature 1"}</>,<>{"0"}</>,<>{"0.25"}</>,<>{"−0.25"}</>,<>{"−0.25"}</>],[<>{"feature 2"}</>,<>{"0.25"}</>,<>{"0"}</>,<>{"−0.25"}</>,<>{"−0.25"}</>],[<>{"feature 3"}</>,<>{"−0.25"}</>,<>{"−0.25"}</>,<>{"0"}</>,<>{"0.25"}</>],[<>{"feature 4"}</>,<>{"−0.25"}</>,<>{"−0.25"}</>,<>{"0.25"}</>,<>{"0"}</>]]} />
+<Table caption="The weight matrix W" headers={[<>{"W"}</>,<>{"feature 1"}</>,<>{"feature 2"}</>,<>{"feature 3"}</>,<>{"feature 4"}</>]} rows={[[<>{"feature 1"}</>,<>{"0"}</>,<>{"0.25"}</>,<>{"−0.25"}</>,<>{"−0.25"}</>],[<>{"feature 2"}</>,<>{"0.25"}</>,<>{"0"}</>,<>{"−0.25"}</>,<>{"−0.25"}</>],[<>{"feature 3"}</>,<>{"−0.25"}</>,<>{"−0.25"}</>,<>{"0"}</>,<>{"0.25"}</>],[<>{"feature 4"}</>,<>{"−0.25"}</>,<>{"−0.25"}</>,<>{"0.25"}</>,<>{"0"}</>]]} />
 
 <Prose>{"A neuron does not vote for itself: removing the diagonal makes the local field describe the other features' evidence. A nonzero diagonal can change update behavior; it does not simply force every state to become all ones."}</Prose>
 
 <H3>{"Read relationships"}</H3>
 
-<Prose>The stored matrix is now fixed. How can its relationships repair one cell? Each other feature sends its current sign through a signed connection; the three violet products are added. Their sum is the local field at the receiving coordinate.</Prose>
+<Prose>The stored matrix is now fixed. How can its relationships repair one cell? Each other cell sends its current sign through a signed connection, and the three violet products are added. Their sum is the local field of the receiving cell. The drawing starts with the damaged cell 2. Choose another cell to see why it keeps its sign.</Prose>
 
 <SignedMemoryFigure />
 
-<Prose>{"The "}<strong>{"local field"}</strong>{" at coordinate i is hᵢ = Σⱼ Wᵢⱼsⱼ. If it is positive, set sᵢ to +1; if negative, set it to −1. At exactly zero, retain the current value."}</Prose>
+<Prose>{"The "}<strong>{"local field"}</strong>{" at coordinate i is hᵢ = Σⱼ Wᵢⱼsⱼ. If it is positive, set sᵢ to +1; if negative, set it to −1. At exactly zero, keep the current value."}</Prose>
 
 <Prose>{"Update one coordinate, then use the changed state when updating the next coordinate. This is an "}<strong>{"asynchronous update"}</strong>{". A "}<strong>{"sweep"}</strong>{" visits every coordinate once."}</Prose>
 
-<Prose>Here is the moment our running cue changes. The white outline follows coordinate 2; the other signs stay fixed.</Prose>
+<Prose>Here is the moment our cue changes. The white outline follows cell 2; the other signs stay fixed.</Prose>
 
 <BinaryWorkedFigure />
 
@@ -89,7 +88,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <H3>{"Why this particular update settles"}</H3>
 
-<Prose>What does the successful flip improve? Count one contribution from every undirected connection. Preferred sign relationships lower the total; the table-like drawing shows each actual pair before and after coordinate 2 changes.</Prose>
+<Prose>What does the successful flip improve? Count one contribution from every undirected connection. Preferred sign relationships lower the total. The drawing shows every pair before and after cell 2 changes.</Prose>
 
 <PairEnergyFigure />
 
@@ -115,33 +114,41 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{""}<strong>{"Why update order matters."}</strong>{" From [−1, −1, −1, −1], the forward order 1, 2, 3, 4 reaches [1, 1, −1, −1]; the reverse order reaches [−1, −1, 1, 1]. Both have energy −1.5. With no thresholds, E(s) = E(−s), so the inverse pattern is equally plausible to this energy."}</Prose>
 
+<Prose>Which damaged cues come back, and which end at the inverse? Each row shows the state after one visit, and the white outline marks the visited cell. Flip one cell, then two, and change the visit order.</Prose>
+
+<RecallLab />
+
+<Prose>One wrong cell is always repaired. With two wrong cells the cue is as close to the inverse pattern as to the stored one, so the visit order decides.</Prose>
+
 <Prose>What if both neurons update at once from the old state? In this separate two-neuron counterexample, each copies the other, so the signs swap forever.</Prose>
 
 <SynchronousCycleFigure />
 
 <Prose>{"If all coordinates change simultaneously, the proof above no longer applies: each changed field was computed against the old state. For W = [[0, 1], [1, 0]], synchronous updates alternate [1, −1] → [−1, 1] → [1, −1]. A stopping limit is not proof of convergence."}</Prose>
 
-<BinaryMemoryLab />
-
 <H3>{"When memories interfere"}</H3>
 
 <Prose>{"With many stored patterns, W combines competing suggestions. Some errors settle into a "}<strong>{"spurious state"}</strong>{", an attractor that was never deliberately stored. A mixture of correlated memories can be stable. Exact duplicates also alter the strength of their contributions."}</Prose>
 
+<Prose>How few stored patterns can destroy one of them? Here the weights hold three patterns. Pattern 1 is the familiar one, and the other two are copies of the same damaged version. An outline marks a cell that its own pattern can no longer hold. Press any cell to change its stored sign.</Prose>
+
+<InterferenceLab />
+
+<Prose>The two copies outvote pattern 1 at cell 2. Change that cell in one copy, and the damaged pattern that is left gets outvoted instead.</Prose>
+
 <Prose>{"The often quoted 0.138d capacity concerns a particular random-pattern, Hebbian, large-system retrieval regime allowing small errors. It is not a universal hard limit for every learning rule, every finite memory bank, or every definition of successful recall. Exact recovery of most versus every random stored pattern gives different asymptotic conditions. We return to those distinctions in §7."}</Prose>
 
-<Prose>{"A small experiment is easier to interpret than an unexplained theoretical line. With d = 64, eight independently generated banks at each size, and exactly six randomly flipped cue bits, our recorded run gives:"}</Prose>
-
-<Prose>The two bars ask different questions of the same sampled bank: does an undamaged memory stay fixed, and does a damaged cue return exactly?</Prose>
+<Prose>{"A small experiment is easier to interpret than a theoretical line. We use patterns of d = 64 signs, eight random banks of each size, and six randomly flipped signs in every cue. The two bars ask different questions of the same bank: does an undamaged memory stay fixed, and does a damaged cue return exactly?"}</Prose>
 
 <BinaryCapacityFigure />
 
-<NeuralTable caption={"When memories interfere"} headers={[<>{"Patterns per bank"}</>,<>{"Stored patterns tested across 8 banks"}</>,<>{"Exact fixed states"}</>,<>{"Exact recalls from damaged cues"}</>]} rows={[[<>{"2"}</>,<>{"16"}</>,<>{"16"}</>,<>{"16"}</>],[<>{"6"}</>,<>{"48"}</>,<>{"48"}</>,<>{"47"}</>],[<>{"10"}</>,<>{"80"}</>,<>{"61"}</>,<>{"56"}</>],[<>{"16"}</>,<>{"128"}</>,<>{"49"}</>,<>{"29"}</>],[<>{"24"}</>,<>{"192"}</>,<>{"12"}</>,<>{"2"}</>]]} />
+<Table caption="Exact counts from the eight banks of each size" headers={[<>{"Patterns per bank"}</>,<>{"Stored patterns tested across 8 banks"}</>,<>{"Exact fixed states"}</>,<>{"Exact recalls from damaged cues"}</>]} rows={[[<>{"2"}</>,<>{"16"}</>,<>{"16"}</>,<>{"16"}</>],[<>{"6"}</>,<>{"48"}</>,<>{"48"}</>,<>{"47"}</>],[<>{"10"}</>,<>{"80"}</>,<>{"61"}</>,<>{"56"}</>],[<>{"16"}</>,<>{"128"}</>,<>{"49"}</>,<>{"29"}</>],[<>{"24"}</>,<>{"192"}</>,<>{"12"}</>,<>{"2"}</>]]} />
 
-<Prose>{"“Exact fixed state” means the original pattern would retain every coordinate under the tie-preserving local rule. Recall starts with damage and uses sequential updates. The two columns ask different questions, and neither eight-bank experiment estimates a universal capacity constant."}</Prose>
+<Prose>{"“Exact fixed state” means that the stored pattern would keep every coordinate under the tie-preserving local rule. Recall starts with damage and uses sequential updates. The two columns ask different questions, and neither eight-bank experiment estimates a universal capacity constant."}</Prose>
 
 <H2>{"3. Continuous memories: score, distribute weight, retrieve"}</H2>
 
-<Prose>Binary signs cannot express a graded mixture. We now switch explicitly to two real-valued memories [1,0] and [−1,0], and cue q=[0.2,0.4]. A dot measures agreement; β=2 sharpens those scores; softmax turns them into positive shares adding to one. Each share scales its stored row, then the rows are added.</Prose>
+<Prose>Binary signs cannot express a graded mixture. We now switch to two real-valued memories, [1, 0] and [−1, 0], and the cue q = [0.2, 0.4]. From here on, cyan marks the numbers that go in and violet marks the numbers that are computed. A dot measures agreement; β=2 sharpens those scores; softmax turns them into positive shares adding to one. Each share scales its stored row, then the rows are added.</Prose>
 
 <ContinuousWorkedFigure />
 
@@ -153,6 +160,12 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"These normalized weights are an allocation of attention. They are not automatically calibrated probabilities that a memory is correct."}</Prose>
 
+<Prose>How far can a read go? Here a third memory joins, with the same cue and β = 2. The grey outline goes around the stored rows. Move a memory and watch the violet diamond.</Prose>
+
+<BankLab />
+
+<Prose>The read never leaves the outline. Place memory 3 exactly on memory 1: the two copies together then pull the read further to their side than one copy did.</Prose>
+
 <H3>{"Work through two memories"}</H3>
 
 <Prose>{"Keep x₁ = [1, 0], x₂ = [−1, 0], and start at q = [0.2, 0.4]. The scores are [0.2, −0.2]. With β = 2, the logits are [0.4, −0.4], giving weights approximately [0.689974, 0.310026]. Thus"}</Prose>
@@ -163,7 +176,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"Apply the same update again:"}</Prose>
 
-<NeuralTable caption={"Work through two memories"} headers={[<>{"Update count"}</>,<>{"Horizontal coordinate"}</>,<>{"Vertical coordinate"}</>]} rows={[[<>{"0"}</>,<>{"0.200000"}</>,<>{"0.400000"}</>],[<>{"1"}</>,<>{"0.379949"}</>,<>{"0"}</>],[<>{"2"}</>,<>{"0.641017"}</>,<>{"0"}</>],[<>{"3"}</>,<>{"0.857026"}</>,<>{"0"}</>]]} />
+<Table caption="Repeated reads at β = 2" headers={[<>{"Update count"}</>,<>{"Horizontal coordinate"}</>,<>{"Vertical coordinate"}</>]} rows={[[<>{"0"}</>,<>{"0.200000"}</>,<>{"0.400000"}</>],[<>{"1"}</>,<>{"0.379949"}</>,<>{"0"}</>],[<>{"2"}</>,<>{"0.641017"}</>,<>{"0"}</>],[<>{"3"}</>,<>{"0.857026"}</>,<>{"0"}</>]]} />
 
 <Prose>{"For these two memories the whole horizontal recurrence is"}</Prose>
 
@@ -175,7 +188,13 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"Now reduce β to 0.5. The same cue's horizontal coordinates become 0.099668, 0.049793 and 0.024891. Repetition approaches the middle, averaging the memories instead of selecting one."}</Prose>
 
-<Prose>The next-state curve and the identity line show where repetition can stop. The cyan staircase carries a state from the curve across to the identity line, then uses that coordinate for its next read.</Prose>
+<Prose>What do the cue and β each change in the first read? Start with the second coordinate of the cue, then raise β.</Prose>
+
+<FirstReadLab />
+
+<Prose>The second coordinate of the cue never matters here, because neither memory has one. A larger β moves the read toward the memory that already leads.</Prose>
+
+<Prose>The next-state curve and the identity line show where repetition can stop. The cyan staircase starts at 0.2. It goes up to the curve, across to the line y = x, and then starts the next read from there.</Prose>
 
 <CobwebFigure />
 
@@ -183,9 +202,11 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <H3>{"The energy behind the update"}</H3>
 
-<Prose>Why do these reads settle rather than run away? The grey contours group states with equal energy, a scalar objective; the route follows our original cue, and the plot records the same calculated objective after each read.</Prose>
+<Prose>Why do these reads settle instead of running away? The grey contours join states with equal energy, a single number for each state. The violet path shows twelve reads from our cue, and the plot below shows the energy after each read. Move the start, or lower β below 1.</Prose>
 
-<EnergyLandscapeFigure />
+<EnergyPathLab />
+
+<Prose>The path never climbs. Above β = 1 there are two resting points, one near each memory. Below β = 1 every start moves to the middle.</Prose>
 
 <Prose>{"For fixed X and β > 0, write"}</Prose>
 
@@ -199,7 +220,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"A stationary point therefore satisfies q = F(q). Writing this equality identifies a fixed-point equation; it does not solve it in one step."}</Prose>
 
-<Prose>We can show why the update lowers energy by building an easier upper-bound curve that touches the current one. The diagram takes a horizontal slice through the same opposite-memory model; its quadratic bound is minimized at the next read.</Prose>
+<Prose>Why does a read lower the energy? Build a simpler curve that lies above the energy and touches it at the current state. The drawing shows the states with second coordinate 0. The curves touch at 0.2, and the lowest point of the upper curve is the next read.</Prose>
 
 <EnergyBoundFigure />
 
@@ -219,14 +240,13 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>The decrease bound and bounded energy imply that step sizes tend to zero. The paper further establishes stationary limit points; convergence to one state follows when stationary points at the limit energy are finite. A stationary point may be a saddle, and none of this makes one read exact for arbitrary cues.</Prose>
 
-
 <H3>{"A useful sensitivity connection"}</H3>
 
-<Prose>A balanced read may be fragile even when its energy is well defined. Compare a tiny horizontal cue displacement with the actual returned displacement. β controls how strongly the two opposite memories compete.</Prose>
+<Prose>A balanced read may be fragile even when its energy is well defined. Move the cue by a tiny step and compare that step with the change of the read. Try the middle (0) and then a cue near one memory.</Prose>
 
 <SensitivityFigure />
 
-<Prose>The Jacobian J_F lists how each returned coordinate changes for a small change in each cue coordinate. Its norm is the largest local magnification of a small Euclidean displacement. For this read, that derivative is</Prose>
+<Prose>The Jacobian J<sub>F</sub> lists how each returned coordinate changes for a small change in each cue coordinate. Its norm is the largest local magnification of a small Euclidean displacement. For this read, that derivative is</Prose>
 
 <div className="neural-equation"><MathBlock>{"J_F(q)=\\beta X^\\top[\\operatorname{diag}(p)-pp^\\top]X=\\beta\\operatorname{Cov}_p(x)."}</MathBlock></div>
 
@@ -234,25 +254,23 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"In our two-memory example, F′(0) = β. At β = 0.5, small horizontal errors shrink near zero; at β = 2, they grow. This connects the previous lesson's derivative bounds to an observable attraction or repulsion. A small local derivative near one memory does not establish a global contraction over every cue."}</Prose>
 
-<Prose>Now vary the same bank, cue and sharpness together. The investigation exposes the read, energy path and local Jacobian just developed; every row can be edited directly.</Prose>
-
-<ContinuousMemoryLab />
-
 <H2>{"4. Attention reads associations as well as memories"}</H2>
 
-<Prose>So far the matched memory was also the returned vector. What if we want its label or another attached value? A key is the description used for comparison; its value is the attached payload. This separate example uses two-coordinate keys but scalar values 10 and −2.</Prose>
+<Prose>So far the matched memory was also the returned vector. What if we want its label or another attached value? A key is the description used for comparison; its value is the attached payload. This example uses keys with two coordinates and the single numbers 10 and −2 as values. Change a key, then a value, and watch which weights move.</Prose>
 
-<KeyValueFigure />
+<KeyValueLab />
+
+<Prose>A key changes the weight of both records, because the weights share one total. A value changes only what its own record adds.</Prose>
 
 <Prose>{"A library catalogue separates the description used to search from the information returned. A key might describe a book's subject; the value might be its location. Associative neural memory can use the same separation."}</Prose>
 
-<Prose>{"Let K contain P keys of width dₖ, V contain P associated values of width dᵥ, and Q contain N query rows (the retained programs call this batch size B). The read is"}</Prose>
+<Prose>{"Let K contain P keys of width dₖ, V contain P associated values of width dᵥ, and Q contain N query rows (the code below calls this number B). The read is"}</Prose>
 
 <div className="neural-equation"><MathBlock>{"A=\\operatorname{softmax}(\\beta QK^\\top),\\qquad Z=AV."}</MathBlock></div>
 
-<NeuralTable caption={"4. Attention reads associations as well as memories"} headers={[<>{"Quantity"}</>,<>{"Shape"}</>,<>{"Meaning"}</>]} rows={[[<>{"Q"}</>,<>{"N × dₖ"}</>,<>{"N requests"}</>],[<>{"K"}</>,<>{"P × dₖ"}</>,<>{"descriptions used to score memories"}</>],[<>{"QKᵀ"}</>,<>{"N × P"}</>,<>{"one score per query-memory pair"}</>],[<>{"A"}</>,<>{"N × P"}</>,<>{"row-normalized allocation of weight"}</>],[<>{"V"}</>,<>{"P × dᵥ"}</>,<>{"payload attached to each memory"}</>],[<>{"Z"}</>,<>{"N × dᵥ"}</>,<>{"retrieved payloads"}</>]]} />
+<Table caption="The shape of each array" headers={[<>{"Quantity"}</>,<>{"Shape"}</>,<>{"Meaning"}</>]} rows={[[<>{"Q"}</>,<>{"N × dₖ"}</>,<>{"N requests"}</>],[<>{"K"}</>,<>{"P × dₖ"}</>,<>{"descriptions used to score memories"}</>],[<>{"QKᵀ"}</>,<>{"N × P"}</>,<>{"one score per query-memory pair"}</>],[<>{"A"}</>,<>{"N × P"}</>,<>{"row-normalized allocation of weight"}</>],[<>{"V"}</>,<>{"P × dᵥ"}</>,<>{"payload attached to each memory"}</>],[<>{"Z"}</>,<>{"N × dᵥ"}</>,<>{"retrieved payloads"}</>]]} />
 
-<Prose>When keys and values are the same memory rows, K=V=X, this is the earlier weighted-memory read written with query rows rather than a column. With β=1/√d it matches the default attention scale. For a separate three-memory comparison, X=[[1,0],[0,1],[−1,0]], q=[0.3,−0.2], the complete program obtains [0.1688805062,0.4355881251]; its PyTorch float64 difference is 2.78×10⁻¹⁷.</Prose>
+<Prose>When keys and values are the same memory rows, K=V=X, this is the earlier weighted-memory read written with query rows rather than a column. With β=1/√d it matches the default attention scale. For example, take the three memories [1, 0], [0, 1] and [−1, 0.5], and the cue q = [0.3, −0.2]. The program associative_memory.py reads [0.168881, 0.435588], and PyTorch attention gives the same numbers up to rounding.</Prose>
 
 <Prose>{"A learned value projection can then transform the key-space read into another space. Ordinary attention permits keys and values to have independent projections. Its association formula still makes sense, but the output is no longer automatically a state update of the same scalar energy we just derived."}</Prose>
 
@@ -264,13 +282,17 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"Two B memories can jointly outweigh the largest individual A memory. A classifier that chooses the label of the highest-scoring single memory can therefore disagree with one that sums the class weights. Both decisions should be evaluated against the same task."}</Prose>
 
-<Prose>{"If every value equals [4, −2], the output is [4, −2] for every query. The keys can change the weights without changing the retrieved payload. This is why an attention heatmap alone cannot explain all output behavior."}</Prose>
+<Prose>When do the two rules disagree? Memory 1 belongs to class A, and memories 2 and 3 belong to class B. Move the query, then raise β.</Prose>
 
-<AssociationLab />
+<ClassVoteLab />
+
+<Prose>At a larger β the best memory takes nearly all the weight, so the two rules agree more often.</Prose>
+
+<Prose>{"If every value equals [4, −2], the output is [4, −2] for every query. The keys can change the weights without changing the returned value. This is why an attention heatmap alone cannot explain the output."}</Prose>
 
 <H3>{"Three useful module designs"}</H3>
 
-<Prose>The same read can sit inside three different systems. Cyan arrays are supplied by the current input; amber arrays are learned parameters retained between inputs. Notice which side stays in the model.</Prose>
+<Prose>The same read can sit inside three different systems. Cyan arrays come from the current input, and amber arrays are learned and stay in the model. Every array here is a small made-up example with β = 1, and the keys also serve as values.</Prose>
 
 <ModuleOwnershipFigure />
 
@@ -284,7 +306,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <H3>{"Learn where to look"}</H3>
 
-<Prose>Retrieval changes a state using a fixed bank. Training instead uses a target to change the addressing representation. This new example has identity keys, query [0.2,−0.1], β=1, and desired memory 2; the target enters a loss, whose orange gradient returns to the query.</Prose>
+<Prose>Retrieval changes a state using a fixed bank. Training instead uses a target to change the addressing representation. This example has the keys [1, 0] and [0, 1], the query [0.2,−0.1], β=1, and desired memory 2; the target enters a loss, whose orange gradient returns to the query.</Prose>
 
 <QueryTrainingFigure />
 
@@ -298,27 +320,27 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"This is "}<strong>{"parameter or representation learning across examples"}</strong>{". It differs from "}<strong>{"state refinement for one cue"}</strong>{", which reduces the fixed-bank energy. In a network q is produced by learned parameters, and backpropagation carries this gradient into those parameters."}</Prose>
 
-<Prose>{"For a class represented by several memories, let π_c = Σᵢ:yᵢ=c pᵢ. Training uses −log π_c. Its derivative with respect to scaled logit ℓᵢ = βqᵀkᵢ is pᵢ − rᵢ, where rᵢ = pᵢ/π_c for target-class memories and zero otherwise. The target class receives extra weight without requiring every query to match one arbitrarily selected prototype."}</Prose>
+<Prose>{"For a class represented by several memories, let π"}<sub>c</sub>{" = Σᵢ:yᵢ=c pᵢ. Training uses −log π"}<sub>c</sub>{". Its derivative with respect to scaled logit ℓᵢ = βqᵀkᵢ is pᵢ − rᵢ, where rᵢ = pᵢ/π"}<sub>c</sub>{" for target-class memories and zero otherwise. The target class receives extra weight without requiring every query to match one arbitrarily selected prototype."}</Prose>
 
 <H2>{"5. A real memory bank for handwritten digits"}</H2>
 
-<Prose>We now replace our two-coordinate examples with a real image. Each cell in this source image is a count from 0 to 16; reading rows from left to right makes its 64-dimensional vector. This is the same source 3748 that starts the live handwriting investigation.</Prose>
+<Prose>We now replace our two-coordinate examples with a real image. Each cell is a count from 0 to 16. Reading the rows from left to right gives a vector of 64 numbers. The labs below start with this image.</Prose>
 
 <DigitAnatomyFigure />
 
 <Prose>{"We use the "}<a href={"https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"}>{"UCI Optical Recognition of Handwritten Digits dataset"}</a>{". Each image has 8 × 8 cells. A cell records how many pixels were on in a 4 × 4 block of a normalized 32 × 32 handwriting bitmap, so its value is an integer from 0 to 16."}</Prose>
 
-<Prose>{"The original split contains 3,823 training images from 30 writers and 1,797 test images from 13 different writers. We preserve that test boundary. The released 65-column files do not include individual writer IDs within each split."}</Prose>
+<Prose>{"The original split contains 3,823 training images from 30 writers and 1,797 test images from 13 different writers. We keep the test images apart. The released 65-column files do not include individual writer IDs within each split."}</Prose>
 
-<Prose>Which images may be remembered, used to learn, used to choose settings, or assessed only at the end? Follow the disjoint roles and the separate test-writer boundary.</Prose>
+<Prose>Which images may be remembered, used to learn, used to choose settings, or assessed only at the end? No image has two roles, and the test images come from other writers.</Prose>
 
 <DigitRolesFigure />
 
 <Prose>{"Our deliberately small experiment chooses, separately within each digit class and using seed 113:"}</Prose>
 
-<ul><li>{"20 training images as memories: 200 in the bank."}</li><li>{"80 different training images as fitting queries: 800."}</li><li>{"30 further training images as validation queries: 300."}</li><li>{"All 1,797 original test images for assessment."}</li></ul>
+<ul><li>{"20 training images as memories: 200 in the bank."}</li><li>{"80 different training images as fitting queries: 800."}</li><li>{"30 further training images as validation queries: 300."}</li><li>{"All 1,797 test images for the final error counts."}</li></ul>
 
-<Prose>{"The other 2,523 training rows are unused. We checked that all 5,620 images have distinct exact feature vectors, including across the original train/test boundary. The saved source IDs reproduce every role. Validation comes from the original training writers; test evaluates the different-writer split."}</Prose>
+<Prose>{"The other 2,523 training rows are unused. We checked that all 5,620 images have distinct exact feature vectors, also between the training and test files. The file digit-results.json lists the images of every role. The validation images come from the training writers. The test images come from other writers."}</Prose>
 
 <Prose>{"Only memory labels are available to retrieval. Fitting-query labels train the projection; validation labels select settings; test labels score the final comparisons. No validation or test image becomes a stored reference."}</Prose>
 
@@ -326,7 +348,13 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"Divide each intensity by 16, then normalize the 64-dimensional image vector to unit length. Compare the query with the 200 normalized memory vectors."}</Prose>
 
-<Prose>{"The first baseline returns the nearest memory's label by cosine similarity. The second uses softmax weights and sums them by class. Its β is selected from {4, 16, 64, 256} using clean validation cross-entropy. This selects β = 64. The β grid is predefined; we do not select settings on the corrupted test images."}</Prose>
+<Prose>{"The first baseline returns the nearest memory's label by cosine similarity. The second uses softmax weights and sums them by class. Its β is selected from {4, 16, 64, 256} using clean validation cross-entropy. This selects β = 64. The four values were fixed in advance, and the test images play no part in the choice."}</Prose>
+
+<Prose>What does β do with 200 real memories? The bars show the summed weight of each digit for the image above, a handwritten 1.</Prose>
+
+<PixelSharpnessLab />
+
+<Prose>At small β all ten digits get almost the same weight. At large β a few stored images decide. At β = 64 this 1 is read as an 8, because raw pixels are a poor measure of how similar two digits look.</Prose>
 
 <H3>{"Learn a more useful association space"}</H3>
 
@@ -340,59 +368,71 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"It has 1,024 trainable parameters, no bias, and a fixed β = 16. The same projection is applied to both memories and queries, so both sides use the same learned geometry. Softmax operates over 200 memories. Summing weights by memory label gives ten class probabilities."}</Prose>
 
-<Prose>{"We fit Wₑ by mean negative log probability of the correct class, using all 800 fitting queries in each update. Adam uses learning rate 0.005 for 100 epochs. After each update we evaluate clean validation cross-entropy and retain the best epoch. We run seeds 17 and 41 to expose initialization variation. Seed 17 is the predefined demonstration run, not a winner chosen from test performance."}</Prose>
+<Prose>{"We fit Wₑ by mean negative log probability of the correct class, using all 800 fitting queries in each update. Adam uses learning rate 0.005 for 100 epochs. After each update we evaluate clean validation cross-entropy and keep the best epoch. Two runs, with seeds 17 and 41, show how much the starting numbers matter. The examples below use seed 17, which was chosen before any test result was known."}</Prose>
 
 <Prose>{"These are learned associations in a small supervised model. They are not a reproduction of the Ramsauer paper's benchmarks or proof that a Hopfield layer outperforms other architectures."}</Prose>
 
 <H3>{"Run the complete programs"}</H3>
 
-<Prose>{"Download "}<a href={"/learn-code/modern-hopfield-networks/./digit_memory.py"}>{"digit_memory.py"}</a>{", "}<a href={"/learn-code/modern-hopfield-networks/./optdigits.tra"}>{"optdigits.tra"}</a>{", "}<a href={"/learn-code/modern-hopfield-networks/./optdigits.tes"}>{"optdigits.tes"}</a>{" and "}<a href={"/learn-code/modern-hopfield-networks/./optdigits.names"}>{"optdigits.names"}</a>{" into one directory. "}<a href={"/learn-code/modern-hopfield-networks/./data-provenance.md"}>{"Data provenance and role details"}</a>{" describe attribution and the saved split. In a Python environment with NumPy and PyTorch:"}</Prose>
+<Prose>{"Download "}<a href={"/learn-code/modern-hopfield-networks/digit_memory.py"}>{"digit_memory.py"}</a>{", "}<a href={"/learn-code/modern-hopfield-networks/optdigits.tra"}>{"optdigits.tra"}</a>{", "}<a href={"/learn-code/modern-hopfield-networks/optdigits.tes"}>{"optdigits.tes"}</a>{" and "}<a href={"/learn-code/modern-hopfield-networks/optdigits.names"}>{"optdigits.names"}</a>{" into one directory. "}<a href={"/learn-code/modern-hopfield-networks/data-provenance.md"}>{"About the data"}</a>{" names the source and licence and explains the split. In a Python environment with NumPy and PyTorch:"}</Prose>
 
-<CodeBlock language={"text"}>{"python -m pip install numpy torch\npython digit_memory.py"}</CodeBlock>
+<CodeBlock language="bash" filename="run-digit-memory.sh">{"python -m pip install numpy torch\npython digit_memory.py"}</CodeBlock>
 
-<Prose>{"The program reads local files, builds the roles, evaluates the baselines, trains both projections, and saves results and selected weights. It uses the CPU and downloads no model. The recorded run used Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0+cpu. Small floating-point differences can occur in another environment."}</Prose>
+<Prose>{"The program reads local files, builds the roles, evaluates the baselines, trains both projections, and saves results and selected weights. It uses the CPU and downloads no model. The numbers below come from Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0+cpu. Small floating-point differences can occur in another environment."}</Prose>
 
 <Prose>{"The core read, written with explicit shapes, is:"}</Prose>
 
-<CodeBlock language={"python"}>{"import torch\nimport torch.nn.functional as F\n\ndef label_read(query_images, memory_images, memory_labels, projection, beta=16.0):\n    # query_images: B x 64; memory_images: P x 64\n    queries = F.normalize(projection(query_images), dim=-1)\n    keys = F.normalize(projection(memory_images), dim=-1)\n    log_weights = F.log_softmax(beta * queries @ keys.T, dim=-1)\n    # Sum memory mass by class in log space, retaining small probabilities.\n    log_classes = torch.stack([\n        torch.logsumexp(log_weights[:, memory_labels == label], dim=1)\n        for label in range(10)\n    ], dim=1)\n    return log_classes, log_weights.exp()"}</CodeBlock>
+<CodeBlock language="python" filename="label_read.py">{"import torch\nimport torch.nn.functional as F\n\ndef label_read(query_images, memory_images, memory_labels, projection, beta=16.0):\n    # query_images: B x 64; memory_images: P x 64\n    queries = F.normalize(projection(query_images), dim=-1)\n    keys = F.normalize(projection(memory_images), dim=-1)\n    log_weights = F.log_softmax(beta * queries @ keys.T, dim=-1)\n    # Sum the memory weights by class in log space, so small values survive.\n    log_classes = torch.stack([\n        torch.logsumexp(log_weights[:, memory_labels == label], dim=1)\n        for label in range(10)\n    ], dim=1)\n    return log_classes, log_weights.exp()"}</CodeBlock>
 
 <Prose>{"This function assumes that all ten classes are represented in the nonempty memory bank, as they are in the experiment. The complete file supplies inputs, the projection, objective, optimizer, role construction and result reporting. The log-space summation avoids turning very small class probabilities into an artificial zero before taking the loss."}</Prose>
 
-<Prose>{"For the smaller exact mechanisms, save "}<a href={"/learn-code/modern-hopfield-networks/./associative_memory.py"}>{"associative_memory.py"}</a>{" and run it with NumPy and PyTorch available. It reproduces the four-feature recovery, continuous energy trajectories, attention equivalence, gradient example and finite binary-memory scan. Its returned traces distinguish unchanged coordinates from actual flips."}</Prose>
+<Prose>{"For the smaller exact mechanisms, save "}<a href={"/learn-code/modern-hopfield-networks/associative_memory.py"}>{"associative_memory.py"}</a>{" and run it with NumPy and PyTorch available. It reproduces the numbers of the small examples in this lesson."}</Prose>
 
-<HopfieldProgram filename="associative_memory.py" /><HopfieldProgram filename="digit_memory.py" />
+<HopfieldProgram filename="associative_memory.py" title="The small examples" />
+
+<HopfieldProgram filename="digit_memory.py" title="The digit experiment" />
 
 <H3>{"Read the outcomes"}</H3>
 
-<Prose>Does cleaner classification also mean resistance to missing strokes? These are the actual clean and occluded error counts from the same fixed assessment split, using one common bar scale.</Prose>
+<Prose>Does cleaner classification also mean resistance to missing strokes? Amber bars count the errors on clean test images. Cyan bars count the errors on the same images with columns 4 and 5 covered, or occluded.</Prose>
 
 <DigitMetricsFigure />
 
-<Prose>{"To test sensitivity to missing visual evidence, set columns 4 and 5 of each 8 × 8 query image to zero: 16 cells out of 64. The models were fitted and selected on clean inputs. This is a fixed occlusion stress test, not an alternative training distribution selected after inspecting its errors."}</Prose>
+<Prose>{"To test sensitivity to missing visual evidence, set columns 4 and 5 of each 8 × 8 query image to zero: 16 cells out of 64. The models were fitted and selected on clean inputs. This is one fixed kind of damage, chosen in advance."}</Prose>
 
-<NeuralTable caption={"Read the outcomes"} headers={[<>{"Model"}</>,<>{"Clean validation errors / 300"}</>,<>{"Clean test errors / 1,797"}</>,<>{"Occluded test errors / 1,797"}</>]} rows={[[<>{"Nearest of 200 memories, cosine"}</>,<>{"25"}</>,<>{"156"}</>,<>{"663"}</>],[<>{"Weighted labels, fixed pixel geometry, β = 64"}</>,<>{"18"}</>,<>{"136"}</>,<>{"667"}</>],[<>{"Learned projection, seed 17, epoch 100"}</>,<>{"13"}</>,<>{"100"}</>,<>{"564"}</>],[<>{"Learned projection, seed 41, epoch 25"}</>,<>{"16"}</>,<>{"113"}</>,<>{"740"}</>]]} />
+<Table caption="Errors of the four models" headers={[<>{"Model"}</>,<>{"Clean validation errors / 300"}</>,<>{"Clean test errors / 1,797"}</>,<>{"Occluded test errors / 1,797"}</>]} rows={[[<>{"Nearest of 200 memories, cosine"}</>,<>{"25"}</>,<>{"156"}</>,<>{"663"}</>],[<>{"Weighted labels, fixed pixel geometry, β = 64"}</>,<>{"18"}</>,<>{"136"}</>,<>{"667"}</>],[<>{"Learned projection, seed 17, epoch 100"}</>,<>{"13"}</>,<>{"100"}</>,<>{"564"}</>],[<>{"Learned projection, seed 41, epoch 25"}</>,<>{"16"}</>,<>{"113"}</>,<>{"740"}</>]]} />
 
 <Prose>{"The learned geometries improve clean classification in these runs. Occlusion reveals a different story: seed 41 makes more errors than the nearest-memory baseline, even though its clean test result is better. Clean validation quality does not automatically identify the most robust geometry for a new kind of missing input."}</Prose>
+
+<Prose>Do the three geometries fail on the same images? The first picture is the cue. The last three are the stored images with the most weight. Switch between the two learned matrices and the raw pixels, then uncover the cue, then try other images.</Prose>
+
+<GeometryLab />
+
+<Prose>The stored images never change. Only the learned matrix decides which of them look similar to the cue.</Prose>
 
 <Prose>{"The seed-17 fitting queries have zero clean classification errors, yet the test set has 100. The memory bank contains only the 200 reference images; the remaining trainable capacity lies in the projection and its learned similarity function. Perfect fitting-query classification is not a guarantee of generalization."}</Prose>
 
 <H3>{"A cleaner image can tell the wrong story"}</H3>
 
-<Prose>A class label and a reconstructed image can disagree about success. We switch from the default live image, source 3748, to two named validation examples, sources 2946 and 3052, to inspect that difference. Both use the predeclared seed-17 projection; columns 4 and 5 are zeroed for the occluded view.</Prose>
+<Prose>A class label and a reconstructed image can disagree about success. Two validation images show the difference. Both use the seed-17 matrix, and columns 4 and 5 are set to 0 in the covered view. The error is the mean squared pixel difference from the whole image.</Prose>
 
 <DigitStoriesFigure />
 
-<Prose>{"The association weights can also retrieve a weighted image: x read = Σᵢ pᵢxᵢ, using the original memory pixels as values. This output is inspectable, but the classifier was trained for labels rather than pixel reconstruction."}</Prose>
+<Prose>{"The association weights can also retrieve a weighted image: x read = Σᵢ pᵢxᵢ, using the pixels of the stored images as values. You can look at this output, but the classifier was trained for labels rather than pixel reconstruction."}</Prose>
 
-<Prose>{"Consider validation image "}<strong>{"training-source row 2946"}</strong>{", labeled “1.” The clean image receives class-1 mass 0.989362 and predicts 1. After zeroing the two central columns, it predicts 0, with class-1 mass only 0.000141. The strongest clean memory is row 1487, with weight 0.939320. Under occlusion, the top three memories become rows 1786, 699 and 104, with weights 0.285921, 0.183328 and 0.120278."}</Prose>
+<Prose>{"Consider validation image "}<strong>{"row 2946"}</strong>{", labeled “1.” The clean image receives class-1 mass 0.989362 and predicts 1. After zeroing the two central columns, it predicts 0, with class-1 mass only 0.000141. The strongest clean memory is row 1487, with weight 0.939320. Under occlusion, the top three memories become rows 1786, 699 and 104, with weights 0.285921, 0.183328 and 0.120278."}</Prose>
 
-<Prose>{"The retrieved occluded image has mean squared pixel error 0.110814 relative to the original. The damaged input's error is 0.203674. The weighted reconstruction is closer in average pixel error while the class prediction is wrong. This is possible because reconstructing common background and stroke regions can reduce many squared errors while the identifying stroke remains incorrect."}</Prose>
+<Prose>{"The retrieved occluded image has mean squared pixel error 0.110814 relative to the whole image. The damaged input's error is 0.203674. The weighted reconstruction is closer in average pixel error while the class prediction is wrong. This is possible because reconstructing common background and stroke regions can reduce many squared errors while the identifying stroke remains incorrect."}</Prose>
 
 <Prose>{"For another image, row 3052, labeled “0,” the same occlusion retains class 0, with mass 0.838620. Its retrieved image error is 0.022476 versus 0.074036 for the damaged cue. A memory method can be helpful on one shape and misleading on another."}</Prose>
 
-<Prose>{"Across all test images, seed 17's mean squared reconstruction error after occlusion is 0.051198, versus 0.124713 for the damaged input. On clean images, reconstruction error is 0.029621, whereas the original clean input has zero error. Retrieval pulls handwriting toward the memory bank; it is not an identity operation and not an unconditional denoiser."}</Prose>
+<Prose>{"Across all test images, seed 17's mean squared reconstruction error after occlusion is 0.051198, versus 0.124713 for the damaged input. On clean images, reconstruction error is 0.029621, while the clean input itself has zero error. Retrieval pulls handwriting toward the memory bank; it is not an identity operation and not an unconditional denoiser."}</Prose>
 
-<DigitMemoryLab />
+<Prose>Which strokes decide the digit? Press a cell of the image and change its count with the slider. The bars and the read follow at once. The error compares the read with the whole image.</Prose>
+
+<DrawDigitLab />
+
+<Prose>The empty image gives all ten digits the same weight, because every score is 0.</Prose>
 
 <H2>{"6. Build a reliable association system"}</H2>
 
@@ -420,7 +460,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"For N queries and P stored d-dimensional patterns, an explicit read uses O(NPd) arithmetic and may materialize O(NP) scores. Query chunking bounds that intermediate without changing fixed-bank reads. Normalized log-class sums are intentionally used for a tiny ordinary bank; the optional Hopfield package is not required to expose this operation or to train it. The discrete symmetric memory uses O(d²) weight storage, a different object from a P-by-d continuous pattern bank."}</Prose>
 
-<Prose>{""}<strong>{"Change the contract."}</strong>{" Give the three stored keys different two-coordinate values, set β=.7, and compare the explicit read with "}<code>{"scaled_dot_product_attention(query, keys, values, scale=.7, dropout_p=0.)"}</code>{". Then differentiate the squared returned-value norm with respect to the same query in both routes."}</Prose>
+<Prose>{""}<strong>{"Try a change."}</strong>{" Give the three stored keys different two-coordinate values, set β=.7, and compare the explicit read with "}<code>{"scaled_dot_product_attention(query, keys, values, scale=.7, dropout_p=0.)"}</code>{". Then differentiate the squared returned-value norm with respect to the same query in both routes."}</Prose>
 
 <details><summary>Hint and reasoned solution</summary>
 
@@ -432,7 +472,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <H3>{"A margin explains when a single read can work"}</H3>
 
-<Prose>Our failures suggest the right question: how far ahead is the desired memory in score? Its gap is its score minus the largest competing score. A gap of 3 at β=2 makes each competitor's relative exponential mass at most exp(−6); here there are 99 competitors.</Prose>
+<Prose>How far ahead must the wanted memory be? Its gap δ is its score minus the largest other score. With a gap of 3 and β = 2, each of the 99 other memories gets at most exp(−6) of its weight. Change the gap, then β.</Prose>
 
 <MarginFigure />
 
@@ -454,7 +494,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"The last step uses ||xⱼ − xₜ|| ≤ 2M. This derivation explains the three levers: better separation, sharper temperature, and fewer competitors. A high-dimensional memory bank is not enough if the actual query gives the desired memory a poor score."}</Prose>
 
-<Prose>{"For P = 100, δ = 3 and β = 2, the target-weight lower bound is 0.802957. With M = 1, the error upper bound from the tighter expression is 0.394086. These are bounds computed from the assumed gap, not measurements from the handwriting experiment."}</Prose>
+<Prose>{"For P = 100, δ = 3 and β = 2, the target-weight lower bound is 0.802957. With M = 1, the error upper bound from the tighter expression is 0.394086. These are bounds for any bank with this gap, not measurements of the digits."}</Prose>
 
 <Prose>{"A separation statement about the clean memory can be connected to noisy cues. Let Δₜ = ||xₜ||² − maxⱼ≠ₜ xₜᵀxⱼ. If ||q − xₜ|| ≤ r, then by Cauchy–Schwarz,"}</Prose>
 
@@ -464,7 +504,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <H3>{"Three different meanings of “capacity”"}</H3>
 
-<Prose>Before discussing attraction theorems, separate the size of a stored matrix from successful recall. Each stored row consumes coordinates and must be compared with a query; changing these counts changes storage and arithmetic, not a theorem's assumptions.</Prose>
+<Prose>Before discussing attraction theorems, separate the size of a stored matrix from successful recall. Every stored row takes space and must be compared with every query. Change the two sizes.</Prose>
 
 <CapacityAxesFigure />
 
@@ -474,7 +514,9 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"For continuous modern Hopfield memory, the canonical paper establishes exponentially growing storage under a specified random-sphere construction and associated attraction regions. One form of its result uses random patterns on a sphere of radius M = K√(d−1), where K > 0 is a scalar radius multiplier (separate from the earlier key matrix), d > 1, inverse temperature β > 0 and failure probability 0 < p ≤ 1. Define"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"a=\\frac{2[1+\\ln(2\\beta K^2p(d-1))]}{d-1},\\quad b=\\frac{2K^2\\beta}{5},\\quad c=\\frac{b}{W_0(\\exp(a+\\ln b))}."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"a=\\frac{2[1+\\ln(2\\beta K^2p(d-1))]}{d-1},"}</MathBlock></div>
+
+<div className="neural-equation"><MathBlock>{"b=\\frac{2K^2\\beta}{5},\\quad c=\\frac{b}{W_0(\\exp(a+\\ln b))}."}</MathBlock></div>
 
 <Prose>{"W₀ is the principal Lambert W function, defined by W(z)exp(W(z)) = z. Under the theorem's condition c ≥ (2/√p)^(4/(d−1)), the storage lower bound has form √p × c^((d−1)/4), with probability at least 1−p. The point of displaying the parameters is to expose what must be specified: d alone does not produce a universal exp(d/2) guarantee for arbitrary learned keys."}</Prose>
 
@@ -492,15 +534,11 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"with polynomial or rectified-polynomial F. A binary coordinate update can compare the energy with that coordinate set to +1 and to −1, then choose the lower-energy state. Higher powers change how sharply strong matches dominate weak ones."}</Prose>
 
-<Prose>{"For a concrete parity task, store the four triples"}</Prose>
-
-<Prose>Here is a distinct logical example, rather than the handwriting model. Keep two binary inputs fixed and compare candidate output signs. Pairwise and cubic interactions are shown together so the difference is visible without a mode switch.</Prose>
+<Prose>A small logical task shows the difference. Store the four triples [−1, −1, −1], [−1, +1, +1], [+1, −1, +1] and [+1, +1, −1]. Then fix the first two numbers a and b, and compare the energy of both choices for the third number z. The drawing prints the energies for F(z) = z² and for F(z) = z³.</Prose>
 
 <ParityFigure />
 
-<Prose>{"[−1, −1, −1], [−1, +1, +1], [+1, −1, +1], [+1, +1, −1]."}</Prose>
-
-<Prose>{"Clamp the first two coordinates as inputs and infer the third, which should equal −ab. With F(z) = z², both candidate outputs have energy −12 for every input pair. This storage construction cannot distinguish the answers. With F(z) = z³, E(a,b,z) = 24abz on the binary cube. Minimization chooses z = −ab, giving energy −24 rather than +24."}</Prose>
+<Prose>{"The third number should equal −ab. With F(z) = z², both candidate outputs have energy −12 for every input pair. This storage construction cannot distinguish the answers. With F(z) = z³, E(a,b,z) = 24abz on the binary cube. Minimization chooses z = −ab, giving energy −24 rather than +24."}</Prose>
 
 <Prose>{"The example shows why changing the interaction function changes representable relationships. It does not mean a quadratic network with additional hidden units can never represent parity, nor that higher degree always trains better."}</Prose>
 
@@ -510,17 +548,17 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <Prose>{"The "}<a href={"/learn/path/full-curriculum/boltzmann-machines-restricted-boltzmann-machines-rbm?module=deep-learning-fundamentals"}>{"Boltzmann Machines & RBM"}</a>{" lesson uses energy to define probabilities over states and learns through model/data statistics. Classical Hopfield recall here deterministically lowers an energy. A stochastic equilibrium distribution, a deterministic local minimum and a softmax distribution over memory scores are three different objects."}</Prose>
 
-<Prose>What happens if two equally matching records have different ages? An age penalty subtracts a chosen factor times age from the score. This example uses factor 0.5; it changes preference without deleting the stored row.</Prose>
+<Prose>What happens if two equally matching records have different ages? An age penalty subtracts 0.5 × age from the score of each record. It lowers the weight of an old record without deleting it. Make record 2 older.</Prose>
 
 <ChangingBankFigure />
 
 <Prose>{"For a growing sequence memory, causal reading uses only the available prefix. An age bias can modify a score to βqᵀxᵢ − γ(t−i): equally matching older memories receive less unnormalized mass. The factor exp(−γ age) acts as a forgetting preference. This does not make an explicit bank occupy constant storage, and changing time or the bank changes the energy being considered."}</Prose>
 
-<Prose>If token states supply both queries and keys, changing a token affects the energy through both routes. The following drawing shows those two dependencies; it is an energy-derived system, not a claim that any ordinary attention block decreases energy.</Prose>
+<Prose>If token states supply both queries and keys, changing a token affects the energy through both routes. The drawing shows both routes. An ordinary attention block does not follow such an energy.</Prose>
 
 <EnergyTransformerFigure />
 
-<Prose>{"There is also a genuine architecture consequence to requiring a shared energy when both queries and keys evolve. "}<a href={"https://arxiv.org/html/2302.07253v1"}>{"Energy Transformer"}</a>{" derives token dynamics from an engineered energy. Differentiating a token's contribution through both its query role and its key role adds terms absent from ordinary one-way attention. Its memory and attention contributions operate together. This is a specific construction, rather than a new name for an arbitrary transformer stack."}</Prose>
+<Prose>{"A shared energy changes the architecture when both queries and keys change. "}<a href={"https://arxiv.org/html/2302.07253v1"}>{"Energy Transformer"}</a>{" derives token dynamics from an engineered energy. Differentiating a token's contribution through both its query role and its key role adds terms absent from ordinary one-way attention. Its memory and attention contributions operate together. This is a specific construction, rather than a new name for an arbitrary transformer stack."}</Prose>
 
 <Prose>{"The continuous-time energy argument and a numerical discretization are separate: a large finite step can require its own stability analysis. The later "}<a href={"/learn/path/full-curriculum/neural-ode-continuous-depth-models?module=deep-learning-fundamentals"}>{"Neural ODE & Continuous-Depth Models"}</a>{" lesson develops that distinction."}</Prose>
 
@@ -560,117 +598,117 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{"9. Practice: calculate, modify and diagnose"}</H2>
 
-<Prose>{"Attempt each prompt before opening its hint. Changed inputs are intentional: the aim is to use the mechanism, not recall a number from the worked example."}</Prose>
+<Prose>{"Try each question before you open its hint."}</Prose>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Repair a different damaged feature"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. Repair a row of switches"}</H3>
 
-<Prose>{"Store [1, −1, 1, −1] with the Hebbian rule. Start at [1, −1, −1, −1] and visit coordinates 1 through 4. Which update changes the cue, and by how much does energy change at that update?"}</Prose>
+<Prose>{"Six switches store one pattern with the Hebbian rule: [+1, −1, +1, +1, −1, −1]. Two of them are wrong when you arrive, switches 2 and 5. Visit switches 1 to 6 in order. Which visits change a switch, and by how much does the energy change each time?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Build only the row needed for the damaged third coordinate. Its three neighbors currently agree with the stored pattern."}</Prose>
+<Prose>{"With one stored pattern and six cells, every weight has size 1/6. For each visit, count how many of the other five switches are right and how many are wrong."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"The third row is [0.25, −0.25, 0, −0.25]. Its field is 0.75, so the third coordinate changes from −1 to +1. ΔE = −(1−(−1))0.75 = −1.5. Coordinates 1 and 2 remain unchanged before that update, and coordinate 4 remains −1 afterward. The stored pattern is recovered."}</Prose>
+<Prose>{"Visits 2 and 5. At visit 2, four of the other switches are right and one is wrong, so the field has size 3/6 and points to the stored sign −1. The energy changes by −2 × 3/6 = −1. At visit 5 all the others are right, so the field has size 5/6 and the energy changes by −5/3 ≈ −1.667. At every other visit the right switches are in the majority, and the switch keeps its sign. The stored pattern is back after one sweep."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A changed continuous cue"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A tie that does not last"}</H3>
 
-<Prose>{"Keep memories [1, 0] and [−1, 0], but use cue [−0.3, 0.7] and β = 1. What is the first read? Does a second read necessarily equal it?"}</Prose>
+<Prose>{"Two sensor profiles are stored as [3, 0] and [0, 2]. A reading gives the cue [0.4, 0.6], and β = 1. What is the first read? Do further reads stay undecided?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"The vertical coordinate disappears; the horizontal update is tanh(βqₓ)."}</Prose>
+<Prose>{"Compute both dot products of the cue. Then score the first read in the same way."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"The first read is approximately [−0.291313, 0]. The second is [tanh(−0.291313), 0], approximately [−0.283342, 0]. They differ. A one-step read can be a useful feedforward operation without being an exact fixed point."}</Prose>
+<Prose>{"Both scores are 1.2, so each profile gets weight 1/2 and the first read is [1.5, 1]. The next scores are 4.5 and 2, so the first profile gets about 0.924 and the read is about [2.772, 0.152]. The longer profile wins from there on. A tie lasts only if the read it produces also ties."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. One high-scoring memory versus a class"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. How many weaker matches win?"}</H3>
 
-<Prose>{"Three memories have unnormalized weights 4, 3 and 3. Their labels are A, B and B. What do nearest-memory classification and label-summed retrieval predict?"}</Prose>
+<Prose>{"A spam filter sums the weights of stored messages. One stored “wanted” message has the unnormalized weight 6. Every stored “spam” message has the unnormalized weight 1.4. How many spam messages must be stored before the filter says spam?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Normalize by the sum, then aggregate by label."}</Prose>
+<Prose>{"All weights are divided by the same total, so compare the two class sums before dividing."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"The weights are 0.4, 0.3 and 0.3. The highest single memory belongs to A; class masses are A = 0.4 and B = 0.6, so label summation predicts B. Neither rule is intrinsically the correct classifier for every problem; evaluate the rule you intend to use."}</Prose>
+<Prose>{"Four spam messages give 5.6, which is below 6. Five give 7. So five are needed, although the wanted message is still the best single match. Copying a message changes the answer too, so decide whether copies should count."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Can a shared value hide a changed attention map?"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Which part of the output can move?"}</H3>
 
-<Prose>{"Keep the three weights from exercise 3, but attach value [2, 5] to every memory. Then change the weights to [0.9, 0.05, 0.05]. What changes?"}</Prose>
+<Prose>{"Three stored rooms return the pair [floor, temperature]: [2, 5], [2, −1] and [2, 3]. The weights are first [0.4, 0.3, 0.3], and later [0.9, 0.05, 0.05]. Compute both outputs. What could you learn about the weights from each part?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Factor the common value out of the weighted sum."}</Prose>
+<Prose>{"Compute the two parts of the output separately."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"The output remains [2, 5], since the weights sum to one in both cases. The attention distribution changed, but the payload did not. A debugging tool should display both."}</Prose>
+<Prose>{"The outputs are [2, 2.6] and [2, 4.6]. The first part is 2 for any weights, because all rooms share it, so it says nothing about where the model looked. The second part changes, but one number cannot fix three weights: many weightings give 4.6."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. An apparently excellent handwritten-digit result"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. A score that is too good"}</H3>
 
-<Prose>{"A colleague puts all 300 validation images and their labels into the memory bank, then reports near-perfect validation accuracy. Why does that not answer our original evaluation question?"}</Prose>
+<Prose>{"A colleague shifts every digit image by one pixel in four directions and keeps all five versions. Then she splits this larger set at random into stored images and test images. The test score is nearly perfect. A check finds no identical images in the two parts. What went wrong, and what should she do?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Identify which information would be unavailable for a new query."}</Prose>
+<Prose>{"Pick one test image. Where are the other four versions of it?"}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"The bank now contains the evaluation images' correct labels and exact self-matching keys. It evaluates a predictor with information unavailable for a new unlabeled image. Restore the fit-only memory bank and redo the validation protocol. A genuinely transductive task would require a separately stated information boundary; it cannot expose the unknown query labels as values."}</Prose>
+<Prose>{"Most test images have a shifted version of themselves in the bank, with the right label attached. A check for identical images misses these near copies. The score measures how well the model finds a copy, not how well it reads new handwriting. She should split the unshifted images first, by writer if possible, and shift only the images that will be stored or used for fitting."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. A noisy cue with the wrong winner"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. Can a lower β help?"}</H3>
 
-<Prose>{"The intended memory's score is 0.8 and an incorrect memory's score is 0.9. What happens to their relative weight as β increases?"}</Prose>
+<Prose>{"A cue scores 0.9 with one stored image of the wrong digit. It scores 0.8 with three stored images of the right digit. The classifier sums the weights by digit. For which β is the answer right?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Write the ratio of their exponentials."}</Prose>
+<Prose>{"Compare 3 exp(0.8β) with exp(0.9β)."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"The incorrect-to-intended ratio is exp(0.1β), which grows with β. Sharpening strengthens the wrong winner. Improving the representation, acquiring more cue information or changing the decision rule may help; temperature cannot reverse this score ordering."}</Prose>
+<Prose>{"The right digit wins when 3 > exp(0.1β), so for β < 10 ln 3 ≈ 10.99. Above that value the single best match decides, and it is wrong. The order of the scores is the same for every β, but the class sums also depend on how many images share the weight."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Choose the metric before judging the image"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. What does the cue add?"}</H3>
 
-<Prose>{"A reconstruction cuts mean squared error from 0.12 to 0.06 but changes a correctly recognized 7 to a 1. Is this improvement?"}</Prose>
+<Prose>{"After columns 4 and 5 are covered, the test images differ from the whole images by a mean squared error of 0.1247. The read of the seed-17 model brings this down to 0.0512. Can you conclude that the model uses the visible strokes well? Name a comparison that would tell you."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"State the intended task and distinguish two valid measurements."}</Prose>
+<Prose>{"Think of a program that returns the same picture for every cue."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"It improves average squared pixel reconstruction on this example and worsens classification. For a recognition system, report the class failure. For a reconstruction task, inspect whether the metric misses a perceptually or semantically important stroke. A useful report gives both measurements and explains the mismatch rather than choosing whichever makes the method look better."}</Prose>
+<Prose>{"Not yet. Compare with the average of the 200 stored images, returned for every cue. On these test images its error is 0.0737. So the error falls by 0.0510 without any look at the cue, and the cue adds only 0.0225 more. A gain over the damaged input alone says little. Compare with the best answer that ignores the input."}</Prose>
 
 </details></div>
 
@@ -690,19 +728,19 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. Test energy reasoning against an update"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. Go only part of the way"}</H3>
 
-<Prose>{"A system evolves both queries and keys through unrelated learned projections and residual updates. Its authors plot the fixed-X energy from §3 at each layer and claim it must decrease. What must they establish?"}</Prose>
+<Prose>{"A layer keeps the stored rows fixed, but moves the state only part of the way to the read: q ← q + α(F(q) − q). Use the upper curve from §3 to find the α for which the energy cannot rise."}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Ask whether the same scalar function is being minimized and whether every update is derived from it."}</Prose>
+<Prose>{"The upper curve is a parabola with its lowest point at F(q). Moving past that point by the same distance brings you back to the starting height."}</Prose>
 
 </details>
 
 <details><summary>Solution</summary>
 
-<Prose>{"They must define a shared state and energy, include dependencies through changing keys as well as queries, and show that the actual update lowers that energy under its assumptions. Recomputing a different fixed-bank energy at every layer does not prove descent of one objective. Residuals, projections, normalization and finite step sizes need their own treatment."}</Prose>
+<Prose>{"The upper curve at the new state is lower than at q by ½‖F(q) − q‖² (1 − (1 − α)²). This is at least 0 for 0 ≤ α ≤ 2. The energy lies below the upper curve and touches it at q, so it cannot rise for these α. The full read, α = 1, has the largest guaranteed drop. For α above 2 the argument gives no guarantee. It also needs fixed stored rows: if they move during the step, it is a different energy."}</Prose>
 
 </details></div>
 
@@ -718,7 +756,7 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <details><summary>Solution</summary>
 
-<Prose>{"One acceptable plan predefines a distribution of missing-cell masks using fitting data only; trains both clean and mask-augmented projections with the same memory bank, parameter count and optimization budget; selects epochs using a predefined combination of clean and masked validation losses; and evaluates the frozen models on a separately specified test corruption protocol plus clean test images. Report both seeds, error counts and reconstruction metrics. Preserve the original images and masks so another learner can reproduce the comparison. More robust results on one mask family do not establish robustness to every handwriting distortion."}</Prose>
+<Prose>{"One good plan chooses the missing-cell masks from the fitting data only; trains both clean and mask-augmented projections with the same memory bank, parameter count and optimization budget; selects epochs with a fixed combination of clean and masked validation losses; and tests the finished models on clean test images and on a kind of damage that was chosen in advance. Report both seeds, error counts and reconstruction metrics. Keep the images and masks so that others can repeat the comparison. More robust results on one mask family do not establish robustness to every handwriting distortion."}</Prose>
 
 </details></div>
 
@@ -728,5 +766,5 @@ export default {title:"Modern Hopfield Networks",readTime:"~70 min read + invest
 
 <section className="lesson-ending lesson-ending--resources" data-lesson-ending="resources"><H2>{"References & another way to learn it"}</H2>
 
-<ul><li><a href="https://www.cs.toronto.edu/~hinton/coursera/lecture11/lec11.pdf">Geoffrey Hinton, lecture 11 written slides</a> — a standard visual treatment of binary memory, signed connections, energy and spurious minima. It also uses 0/1 conventions in some examples; our ±1 formulas should not be substituted silently into those examples.</li><li>{""}<a href={"https://arxiv.org/html/2008.02217v3"}>{"Ramsauer et al., Hopfield Networks is All You Need"}</a>{" — the main continuous-memory reference. Read §2 after the worked energy calculation, §3 for layer choices, and Appendix A.1.5–A.1.6 for precise stability and capacity assumptions. The introduction's one-update language is made precise in the theorems."}</li><li>{""}<a href={"https://ml-jku.github.io/hopfield-layers/"}>{"Johannes Brandstetter and the JKU authors, Hopfield layers illustrated article"}</a>{" — an alternate visual explanation of memory retrieval, temperature, keys/queries/values and pooling. Its familiar-image examples help establish the geometry; pair its informal convergence wording with the paper's exact statements."}</li><li>{""}<a href={"https://arxiv.org/html/1606.01164v2"}>{"Krotov & Hopfield, Dense Associative Memory for Pattern Recognition"}</a>{" — study §§2–3 for energy-difference updates and the parity example, and §§4–5 for learned features/prototypes and the feedforward interpretation."}</li><li>{""}<a href={"https://pmc.ncbi.nlm.nih.gov/articles/PMC346238/"}>{"Hopfield, Neural networks and physical systems with emergent collective computational abilities"}</a>{" — the 1982 historical starting point. The archive provides the original scanned article and describes content-addressable memory and asynchronous dynamics."}</li><li>{""}<a href={"https://authors.library.caltech.edu/records/q92rz-95p89"}>{"McEliece et al., The capacity of the Hopfield associative memory"}</a>{" — a more mathematical resource separating exact recovery of most memories from exact recovery of all memories. Useful when evaluating a capacity claim."}</li><li>{""}<a href={"https://github.com/ml-jku/hopfield-layers"}>{"Official Hopfield layers code and examples"}</a>{" — compare the three module interfaces and study the bit-pattern and latch-sequence notebook descriptions. Treat its documented older dependency environment as a research-package detail; the notebook experiments were not executed for this lesson."}</li><li>{""}<a href={"https://www.youtube.com/watch?v=nv6oFDp6rNQ"}>{"Yannic Kilcher, Hopfield Networks is All You Need — Paper Explained"}</a>{" — optional advanced paper walkthrough, also linked by the authors' article. The title and author link were verified; the video itself was not reviewed here, so use the paper and checked examples for the technical guarantees."}</li><li>{""}<a href={"https://arxiv.org/abs/2007.13505"}>{"Widrich et al., Modern Hopfield Networks and Attention for Immune Repertoire Classification"}</a>{" — read the Deep Repertoire Classification section to see how the unit of supervision changes from one sequence to a large set of sequences."}</li><li>{""}<a href={"https://arxiv.org/abs/2206.00664"}>{"Schäfl et al., Hopular"}</a>{" — §3 explains the two memory roles in tabular refinement. Follow the distinction between sample-to-sample and feature-to-feature retrieval."}</li><li>{""}<a href={"https://arxiv.org/html/2302.07253v1"}>{"Hoover et al., Energy Transformer"}</a>{" — an advanced extension. §2 explicitly derives dynamics with changing token representations and explains why its energy attention differs from ordinary attention."}</li><li>{""}<a href={"https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"}>{"UCI digit dataset"}</a>{" and "}<a href={"/learn-code/modern-hopfield-networks/./data-provenance.md"}>{"local provenance"}</a>{" — original acquisition, count features, train/test writer split, license, exact downloads and our separate experimental roles."}</li></ul></section>
+<ul><li><a href="https://www.cs.toronto.edu/~hinton/coursera/lecture11/lec11.pdf">Geoffrey Hinton, lecture 11 written slides</a> — a standard visual treatment of binary memory, signed connections, energy and spurious minima. It also uses 0/1 conventions in some examples; our ±1 formulas should not be substituted silently into those examples.</li><li>{""}<a href={"https://arxiv.org/html/2008.02217v3"}>{"Ramsauer et al., Hopfield Networks is All You Need"}</a>{" — the main continuous-memory reference. Read §2 after the worked energy calculation, §3 for layer choices, and Appendix A.1.5–A.1.6 for precise stability and capacity assumptions. The introduction's one-update language is made precise in the theorems."}</li><li>{""}<a href={"https://ml-jku.github.io/hopfield-layers/"}>{"Johannes Brandstetter and the JKU authors, Hopfield layers illustrated article"}</a>{" — an alternate visual explanation of memory retrieval, temperature, keys/queries/values and pooling. Its familiar-image examples help establish the geometry; pair its informal convergence wording with the paper's exact statements."}</li><li>{""}<a href={"https://arxiv.org/html/1606.01164v2"}>{"Krotov & Hopfield, Dense Associative Memory for Pattern Recognition"}</a>{" — study §§2–3 for energy-difference updates and the parity example, and §§4–5 for learned features/prototypes and the feedforward interpretation."}</li><li>{""}<a href={"https://pmc.ncbi.nlm.nih.gov/articles/PMC346238/"}>{"Hopfield, Neural networks and physical systems with emergent collective computational abilities"}</a>{" — the 1982 historical starting point. The archive provides the original scanned article and describes content-addressable memory and asynchronous dynamics."}</li><li>{""}<a href={"https://authors.library.caltech.edu/records/q92rz-95p89"}>{"McEliece et al., The capacity of the Hopfield associative memory"}</a>{" — a more mathematical resource separating exact recovery of most memories from exact recovery of all memories. Useful when evaluating a capacity claim."}</li><li>{""}<a href={"https://github.com/ml-jku/hopfield-layers"}>{"Official Hopfield layers code and examples"}</a>{" — compare the three module interfaces and study the bit-pattern and latch-sequence notebook descriptions. It needs older versions of Python and PyTorch."}</li><li>{""}<a href={"https://www.youtube.com/watch?v=nv6oFDp6rNQ"}>{"Yannic Kilcher, Hopfield Networks is All You Need — Paper Explained"}</a>{" — optional advanced paper walkthrough, also linked by the authors' article. Use the paper for the exact guarantees."}</li><li>{""}<a href={"https://arxiv.org/abs/2007.13505"}>{"Widrich et al., Modern Hopfield Networks and Attention for Immune Repertoire Classification"}</a>{" — read the Deep Repertoire Classification section to see how the unit of supervision changes from one sequence to a large set of sequences."}</li><li>{""}<a href={"https://arxiv.org/abs/2206.00664"}>{"Schäfl et al., Hopular"}</a>{" — §3 explains the two memory roles in tabular refinement. Follow the distinction between sample-to-sample and feature-to-feature retrieval."}</li><li>{""}<a href={"https://arxiv.org/html/2302.07253v1"}>{"Hoover et al., Energy Transformer"}</a>{" — an advanced extension. §2 explicitly derives dynamics with changing token representations and explains why its energy attention differs from ordinary attention."}</li><li>{""}<a href={"https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"}>{"UCI digit dataset"}</a>{" and "}<a href={"/learn-code/modern-hopfield-networks/data-provenance.md"}>{"about the data"}</a>{" — how the images were collected, what the counts mean, the split by writer, and the licence."}</li></ul></section>
 </div>};

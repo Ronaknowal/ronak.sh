@@ -57,7 +57,7 @@ def main():
     matched = matched.numpy()
     assert np.array_equal(unpatchify(patches, image.shape, patch_size), image)
     np.testing.assert_allclose(matched, projected, rtol=1e-12, atol=1e-12)
-    # First retained optical digit: original pixel counts /16, one channel.
+    # First optical digit: original pixel counts /16, one channel.
     rows = np.genfromtxt(Path(__file__).with_name("digits_subset.csv"),
                         delimiter=",", names=True, dtype=None, encoding="utf8")
     digit = np.array([rows[0][f"p{i}"] for i in range(64)], dtype=np.float64)

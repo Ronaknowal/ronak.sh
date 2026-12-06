@@ -1,4 +1,7 @@
-"""Small Bernoulli RBMs with exact normalization; author evidence, CPU only."""
+"""Train small Bernoulli RBMs on 8x8 digits and score them with exact normalization.
+
+Run beside digits-400.csv. CPU only; results are written to calculated-inputs.json.
+"""
 import os
 os.environ['OPENBLAS_NUM_THREADS'] = '1'
 os.environ['OMP_NUM_THREADS'] = '1'
@@ -128,36 +131,6 @@ def exact_checks():
                 reconstruction_counterexample=dict(sharp_correlated=sharp,independent=independent))
 
 
-def investigation_checks(output):
-    w, a, b = np.full((2,1),np.log(3.)), np.zeros(2), np.zeros(1)
-    changed_a = np.array([np.log(2.),0.])
-    changed_probability = np.exp(-free_energy(bits(2),w,changed_a,b)
-                                 -hidden_distribution(w,changed_a,b)[3])
-    pos = positive(np.array([[1.,0.]]),w,b)
-    neg = exact_negative(w,a,b)
-    changed_gradients = [(p-n).tolist() for p,n in zip(pos,neg)]
-    hidden_on = float(expit(2*np.log(3.)+np.log(2.)))
-    after_one_11 = (1-hidden_on)*.25+hidden_on*.75**2
-    zero_input = np.array([[0.,0.]])
-    sharp = metrics(zero_input,np.full((2,1),20.),np.full(2,-10.),np.array([-20.]))
-    independent = metrics(zero_input,np.zeros((2,1)),np.full(2,np.log(9.)),np.zeros(1))
-    fit = output['fits'][0]
-    ww, aa, bb = np.array(fit['weights']), np.array(fit['visible_bias']), np.array(fit['hidden_bias'])
-    rows = list(csv.DictReader((ROOT/'digits-400.csv').open(encoding='utf-8')))
-    row = next(r for r in rows if int(r['source_id'])==fit['intervention']['source_id'])
-    v = np.array([int(row[f'pixel_{j}'])>=8 for j in range(64)],dtype=float)
-    observed = np.array([j%8<4 for j in range(64)])
-    base = conditional_missing(v,observed,ww,aa,bb)
-    changed = v.copy(); changed[18]=1-changed[18]
-    edited = conditional_missing(changed,observed,ww,aa,bb)
-    return dict(bias_edit_probability=changed_probability.tolist(),observation10_gradients=changed_gradients,
-                hidden_bias_ln2_next_probability11=after_one_11,
-                input00_comparison=dict(sharp=sharp,independent=independent),
-                fresh_completion=dict(source_id=int(row['source_id']),observed_index=18,
-                                      original=base.tolist(),edited=edited.tolist(),
-                                      max_missing_change=float(np.max(abs(edited[~observed]-base[~observed])))))
-
-
 def main():
     records = list(csv.DictReader((ROOT/'digits-400.csv').open(encoding='utf-8')))
     retained, seen, dropped = [], {}, []
@@ -219,7 +192,7 @@ def main():
             draw_rng = np.random.default_rng(seed+3000)
             hidden_draws = draw_rng.choice(len(h),size=16,p=hp)
             exact_samples = (draw_rng.random((16,64)) < pv[hidden_draws]).astype(int)
-            # First assessment source only: retain changed-evidence and ignored-missing-value controls.
+            # First assessment image: flip one observed pixel, then one missing placeholder.
             input_case = test[0].copy()
             changed = input_case.copy(); changed[27] = 1-changed[27]  # observed column 3
             null = input_case.copy(); null[28] = 1-null[28]  # unobserved column 4
@@ -249,7 +222,6 @@ def main():
                                 completion_mse=float(np.mean((mean[~observed]-x[role['assessment']][:,~observed])**2)),
                                 completion_correct=int(np.sum((mean[~observed]>=.5)==x[role['assessment']][:,~observed]))),
                   exact=exact_checks(),fits=results)
-    output['investigations'] = investigation_checks(output)
     (ROOT/'calculated-inputs.json').write_text(json.dumps(output,indent=2,allow_nan=False)+'\n',encoding='utf-8')
 
 

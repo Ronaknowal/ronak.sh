@@ -1,4 +1,4 @@
-"""Position mechanisms composed with Embedding and SDPA. PyTorch 2.14 CPU.
+"""Position mechanisms composed with Embedding and SDPA. Needs only PyTorch.
 
 Standard adjacent-pair RoPE and additive ALiBi; no checkpoint-scaling variant.
 """

@@ -1,7 +1,7 @@
 """Normalized feature memory, stable sampled features and independent checks.
 
 Run: python sparse-feature-memory.py
-Optional retained-model check: python sparse-feature-memory.py --saved-models
+Optional check of the saved forecasters: python sparse-feature-memory.py --saved-models
 Requires NumPy and PyTorch; performs no training, download or file writes.
 """
 from __future__ import annotations
@@ -346,7 +346,7 @@ def smoke_checks():
 def saved_model_smoke():
     import torch
     root = Path(__file__).resolve().parent
-    specification = importlib.util.spec_from_file_location('retained_attention_study', root / 'author-calculations.py')
+    specification = importlib.util.spec_from_file_location('forecast_study', root / 'forecast-study.py')
     study = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(study)
     assets = json.loads((root / 'forecast-models.json').read_text(encoding='utf-8'))
@@ -359,7 +359,7 @@ def saved_model_smoke():
             model.eval()
             prefix = points[76:77, :27]
             actual = ((model(prefix)[0][0, -1] + 1) / 2).numpy()
-            expected = np.asarray(assets[mode]['fresh_gated_example']['forecast'])
+            expected = np.asarray(assets[mode]['edited_example']['forecast'])
             error = float(np.max(np.abs(actual - expected)))
             assert error < 2e-6
             report[mode] = {"reload_error": error, "forecast": actual.tolist()}

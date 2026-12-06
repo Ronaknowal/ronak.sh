@@ -18,6 +18,7 @@
   max-width: 100%;
   color: var(--ode-role);
   font-size: 1rem;
+  text-align: center;
 }
 
 .neural-ode-flow .ode-flow-value strong {
@@ -75,59 +76,130 @@
 }
 
 .neural-ode-flow .ode-flow-split-route,
-.neural-ode-flow .ode-flow-unrolled {
+.neural-ode-flow .ode-flow-unrolled,
+.neural-ode-flow .ode-flow-panels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
+  align-items: start;
 }
 
-.neural-ode-flow .ode-flow-matrix-scroll {
-  overflow-x: auto;
-  min-width: 0;
+/* Tables never scroll sideways: when a table does not fit, every row becomes a labelled card. */
+.neural-ode-flow .ode-table-wrap {
   max-width: 100%;
   margin-block: .75rem;
-  outline-offset: .25rem;
+  font-size: .95rem;
 }
 
-.neural-ode-flow .ode-flow-matrix-scroll:focus-visible {
-  outline: 2px solid #e6bb60;
-}
-
-.neural-ode-flow .ode-flow-matrix {
-  width: max-content;
-  min-width: 100%;
-  table-layout: auto;
+.neural-ode-flow .ode-table {
   border-collapse: separate;
   border-spacing: .3rem;
-  font-size: .95rem;
   font-variant-numeric: tabular-nums;
+  margin-inline: auto;
 }
 
-.neural-ode-flow .ode-flow-matrix :is(th, td) {
-  min-width: 5rem;
-  white-space: nowrap;
+.neural-ode-flow .ode-table caption {
+  text-align: left;
+  margin-block: .5rem;
+  color: #b9b9b9;
+  caption-side: top;
+}
+
+.neural-ode-flow .ode-table :is(th, td) {
+  padding: .4rem .5rem;
+  text-align: center;
   overflow-wrap: normal;
   word-break: normal;
 }
 
-.neural-ode-flow .ode-flow-matrix caption {
-  text-align: left;
-  margin-block: .5rem;
-  color: #b9b9b9;
-}
-
-.neural-ode-flow .ode-flow-matrix :is(th, td) {
-  padding: .4rem;
-  text-align: center;
-}
-
-.neural-ode-flow .ode-flow-matrix th {
+.neural-ode-flow .ode-table thead th {
   font-weight: 400;
+  color: #b9b9b9;
+  white-space: normal;
 }
 
-.neural-ode-flow .ode-flow-matrix td {
+.neural-ode-flow .ode-table tbody th {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.neural-ode-flow .ode-table td {
   border: 1px solid var(--ode-role);
   color: var(--ode-role);
+  white-space: nowrap;
+}
+
+.neural-ode-flow .ode-table-wrap.is-text .ode-table {
+  width: 100%;
+}
+
+.neural-ode-flow .ode-table-wrap.is-text .ode-table :is(td, tbody th) {
+  white-space: normal;
+  text-align: left;
+  vertical-align: top;
+}
+
+.neural-ode-flow .ode-table-wrap.is-cards .ode-table,
+.neural-ode-flow .ode-table-wrap.is-cards .ode-table :is(tbody, tr, th, td, caption) {
+  display: block;
+  width: auto;
+}
+
+.neural-ode-flow .ode-table-wrap.is-cards thead {
+  display: none;
+}
+
+.neural-ode-flow .ode-table-wrap.is-cards .ode-table tr {
+  border: 1px solid #3a3a3a;
+  border-radius: .25rem;
+  padding: .4rem .6rem;
+  margin-block: .5rem;
+}
+
+.neural-ode-flow .ode-table-wrap.is-cards .ode-table tbody th {
+  text-align: left;
+  white-space: normal;
+  color: #dedede;
+  padding: .2rem 0;
+}
+
+.neural-ode-flow .ode-table-wrap.is-cards .ode-table td {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem 1rem;
+  border: 0;
+  border-top: 1px solid #2a2a2a;
+  padding: .3rem 0;
+  text-align: right;
+  white-space: normal;
+}
+
+.neural-ode-flow .ode-table-wrap.is-cards .ode-table td::before {
+  content: attr(data-label);
+  padding-right: .75rem;
+  color: #b9b9b9;
+  text-align: left;
+}
+
+.neural-ode-flow .ode-flow-legend {
+  list-style: none;
+  padding: 0;
+  margin-block: .5rem;
+  display: grid;
+  gap: .35rem;
+  color: #cfcfcf;
+}
+
+.neural-ode-flow .ode-flow-legend li {
+  display: flex;
+  gap: .6rem;
+  align-items: baseline;
+}
+
+.neural-ode-flow .ode-flow-legend svg {
+  flex: 0 0 auto;
+  align-self: center;
 }
 
 .neural-ode-flow .ode-flow-scene {
@@ -154,6 +226,19 @@
 .neural-ode-flow .ode-flow-scene text {
   font-size: 16px;
   font-family: inherit;
+  paint-order: stroke;
+  stroke: #0a0a0a;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.neural-ode-flow .ode-flow-scene text.ode-flow-small-text {
+  font-size: 14px;
+}
+
+.neural-ode-flow .ode-flow-scene text.ode-flow-ring-text {
+  font-size: 13px;
+  stroke-width: 0;
 }
 
 .neural-ode-flow .ode-flow-scene text:not([fill]) {
@@ -178,6 +263,7 @@
   gap: .5rem;
   min-width: 0;
   max-width: 100%;
+  flex: 1 1 12rem;
 }
 
 .neural-ode-flow :is(.ode-flow-select select, .ode-flow-number input) {
@@ -197,7 +283,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
-  margin-block: 1rem;
+  margin-block: .75rem;
 }
 
 .neural-ode-flow :is(.ode-flow-actions button, .ode-flow-retry) {
@@ -226,7 +312,8 @@
 
 @container (max-width: 35rem) {
   .neural-ode-flow .ode-flow-split-route,
-  .neural-ode-flow .ode-flow-unrolled {
+  .neural-ode-flow .ode-flow-unrolled,
+  .neural-ode-flow .ode-flow-panels {
     grid-template-columns: minmax(0, 1fr);
   }
 }

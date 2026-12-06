@@ -9,9 +9,9 @@ writeFileSync(report, JSON.stringify({ passed: false, status: 'running' }));
 const groups = [], check = (name, action) => { action(); groups.push(name); }, close = (actual, expected, tolerance = 1e-11) => assert.ok(Math.abs(actual - expected) <= tolerance, `${actual} != ${expected}`);
 function arrays(actual, expected, tolerance = 1e-11) { assert.equal(actual.length, expected.length); actual.forEach((value, i) => Array.isArray(value) ? arrays(value, expected[i], tolerance) : close(value, expected[i], tolerance)); }
 const mechanics = JSON.parse(readFileSync(assets + 'mechanics-results.json')), native = JSON.parse(readFileSync('docs/teaching/evidence/capsule-native-inference.json'));
-check('Complete11section source and lab JSX parse;17 closed manuscript disclosures and full implementation/reference flow retained', () => {
+check('Complete11section source and lab JSX parse;16 closed manuscript disclosures and full implementation/reference flow retained', () => {
   for (const file of ['src/learn/data/topics/capsule-networks.jsx', 'src/learn/components/lesson-labs/CapsuleLabs.jsx']) parse(readFileSync(file, 'utf8'), { sourceType: 'module', plugins: ['jsx'] });
-  const source = readFileSync('src/learn/data/topics/capsule-networks.jsx', 'utf8'); assert.equal((source.match(/<H2>/g) || []).length, 11); assert.equal((source.match(/<details>/g) || []).length, 17); assert.match(source, /Follow routing all the way into a trainable program/); assert.match(source, /Capsule Routing via Variational Bayes/);
+  const source = readFileSync('src/learn/data/topics/capsule-networks.jsx', 'utf8'); assert.equal((source.match(/<H2>/g) || []).length, 11); assert.equal((source.match(/<details>/g) || []).length, 16); assert.match(source, /Follow routing all the way into a trainable program/); assert.match(source, /Capsule Routing via Variational Bayes/);
 });
 check('All256 grouping coordinates and both batches preserve channel, location, type and coordinate identity', () => {
   const seen = new Set();

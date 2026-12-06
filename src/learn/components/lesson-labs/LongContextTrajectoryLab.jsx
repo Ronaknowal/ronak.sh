@@ -1,87 +1,86 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { FlowLab, FlowControls, FlowSlider, FlowReadout } from './LessonFlow.jsx';
-import { NeuralLab, NeuralNumber, NeuralSelect, NeuralTable, NeuralPlot, formatNeural as f } from './NeuralLessonElements.jsx';
+import { useMemo, useRef, useState } from 'react';
+import { FlowLab, FlowControls, FlowSlider, FlowReadout, flowNumber } from './LessonFlow.jsx';
+import { NeuralPlot } from './NeuralLessonElements.jsx';
 import { trajectoryForward, meanTrajectory } from '../../data/long-context-models.js';
-import { longContextAsset, useLongContextResource } from './LongContextLabs.jsx';
+import { useLongContextResource } from './LongContextLabs.jsx';
+import { LongSelect, useNear } from './LongContextFlowLabs.jsx';
 
 const names = ['curved swing', 'horizontal swing', 'vertical swing', 'anti-clockwise arc', 'clockwise arc', 'circle', 'horizontal straight-line', 'vertical straight-line', 'horizontal zigzag', 'vertical zigzag', 'horizontal wavy', 'vertical wavy', 'face-up curve', 'face-down curve', 'tremble'];
 const copyRecords = source => source.map(record => ({ ...record }));
-function TrajectoryWorkbench({ data }) {
-  const initial = data.specimens.find(item => item.sourceRow === 7);
-  const [sourceRow, setSourceRow] = useState(7), [model, setModel] = useState('latents4_seed29'), [records, setRecords] = useState(() => copyRecords(initial.records)), [pointId, setPointId] = useState(1), [latent, setLatent] = useState(0), [message, setMessage] = useState('');
+const chance = p => p === 0 ? '0' : p < 5e-5 ? '<0.0001' : p > 1 - 5e-5 ? '>0.9999' : p.toFixed(4);
+const left = 44, size = 290, px = x => left + size * x, py = y => 20 + size * y; // the recorded y grows downwards, as in an image
+
+function PathDrawing({ records, weights, pointId, onSelect, onMove, current, unedited, mean }) {
   const grab = useRef(null);
-  const arrowId = useId();
-  const specimen = data.specimens.find(item => item.sourceRow === sourceRow), parameters = data.models[model];
-  const current = useMemo(() => trajectoryForward(parameters, records), [parameters, records]);
-  const original = useMemo(() => trajectoryForward(parameters, specimen.records), [parameters, specimen]);
-  const mean = useMemo(() => meanTrajectory(data.mean, records), [data.mean, records]);
-  const index = records.findIndex(r => r.id === pointId), point = records[index], selectedLatent = Math.min(latent, parameters.latent.length - 1);
-  const byTime = [...records].sort((a, b) => a.position - b.position), validCount = records.filter(r => r.valid).length;
-  const updatePoint = (field, value) => { setRecords(previous => previous.map(r => r.id === pointId ? { ...r, [field]: value } : r)); setMessage(''); };
-  const reset = () => { setSourceRow(7); setRecords(copyRecords(initial.records)); setModel('latents4_seed29'); setPointId(1); setLatent(0); setMessage(''); };
-  const coordinate = value => 36 + 248 * value;
-  const beginDrag = (event, record) => {
+  const ordered = records.map((r, i) => ({ ...r, weight: weights[i] })).sort((a, b) => a.position - b.position);
+  const peak = Math.max(...weights), first = ordered[0], last = ordered.at(-1), point = records.find(r => r.id === pointId);
+  const locate = event => {
     const svg = event.currentTarget.ownerSVGElement, matrix = svg.getScreenCTM();
-    if (!matrix) return;
+    if (!matrix) return null;
     const cursor = svg.createSVGPoint(); cursor.x = event.clientX; cursor.y = event.clientY;
-    const local = cursor.matrixTransform(matrix.inverse());
-    grab.current = { x: local.x - coordinate(record.x), y: local.y - coordinate(1-record.y) };
-    event.currentTarget.setPointerCapture(event.pointerId); setPointId(record.id);
+    const at = cursor.matrixTransform(matrix.inverse());
+    return { x: (at.x - left) / size, y: (at.y - 20) / size };
   };
-  const endDrag = event => {
-    grab.current = null;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-  };
+  const begin = event => { const at = locate(event); if (!at) return; grab.current = { x: at.x - point.x, y: at.y - point.y }; event.currentTarget.setPointerCapture(event.pointerId); };
   const drag = event => {
     if (!grab.current || event.buttons !== 1) return;
-    const svg = event.currentTarget.ownerSVGElement, matrix = svg.getScreenCTM();
-    if (!matrix) return;
-    const pointer = svg.createSVGPoint(); pointer.x = event.clientX; pointer.y = event.clientY;
-    const local = pointer.matrixTransform(matrix.inverse());
-    const x = (local.x - grab.current.x - 36) / 248, y = 1 - (local.y - grab.current.y - 36) / 248;
-    // Keep the previous valid coordinate when dragged beyond the declared domain.
-    if (x < 0 || x > 1 || y < 0 || y > 1) return;
-    const id = Number(event.currentTarget.dataset.point);
-    setPointId(id); setRecords(previous => previous.map(r => r.id === id ? { ...r, x, y } : r)); setMessage('');
+    const at = locate(event); if (!at) return;
+    const x = at.x - grab.current.x, y = at.y - grab.current.y;
+    if (x >= 0 && x <= 1 && y >= 0 && y <= 1) onMove({ x, y });
   };
+  const end = event => { grab.current = null; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); };
+  return <svg className="long-path-svg" viewBox="0 0 360 622" role="img" aria-label={`Hand path of 45 points from point ${first.id} to point ${last.id}. Point ${pointId} is selected. Larger discs have larger read weights. Most probable class: ${names[current.predictedClass - 1]}.`}>
+    <rect x={left} y="20" width={size} height={size} fill="none" stroke="#626262" />
+    {[0, .5, 1].map(t => <g key={t}><text x={px(t)} y="343" textAnchor="middle">{flowNumber(t, 1)}</text><text x="26" y={py(t) + 5} textAnchor="end">{flowNumber(t, 1)}</text></g>)}
+    <text x={px(.75)} y="343" textAnchor="middle">x →</text><text x="26" y={py(.75) + 5} textAnchor="end">y ↓</text>
+    {ordered.filter(r => r.valid).map(r => <circle key={r.id} cx={px(r.x)} cy={py(r.y)} r={12 * Math.sqrt(r.weight / peak)} fill="#baa1e3" fillOpacity=".38" />)}
+    <polyline fill="none" stroke="#79c5d8" strokeWidth="1.5" points={ordered.map(r => `${px(r.x)},${py(r.y)}`).join(' ')} />
+    {ordered.map(r => <circle key={r.id} className="long-path-point" cx={px(r.x)} cy={py(r.y)} r="3" fill={r.valid ? '#79c5d8' : '#101010'} stroke={r.valid ? '#79c5d8' : '#9a9a9a'} onClick={() => onSelect(r.id)}><title>{`Point ${r.id}`}</title></circle>)}
+    <g pointerEvents="none" fill="none" stroke="#eee" strokeWidth="1.5"><circle cx={px(first.x)} cy={py(first.y)} r="8" /><rect x={px(last.x) - 7} y={py(last.y) - 7} width="14" height="14" /><circle cx={px(point.x)} cy={py(point.y)} r="5" stroke="#e2b55a" strokeWidth="2.5" /></g>
+    <circle className="long-drag-handle" cx={px(point.x)} cy={py(point.y)} r="16" fill="transparent" onPointerDown={begin} onPointerMove={drag} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={() => { grab.current = null; }}><title>{`Drag point ${point.id}`}</title></circle>
+    <ClassBars current={current} unedited={unedited} mean={mean} />
+  </svg>;
+}
+function ClassBars({ current, unedited, mean }) {
+  const top = current.probabilities.map((p, i) => [p, i]).sort((a, b) => b[0] - a[0]).slice(0, 4);
+  return <g transform="translate(0 366)">
+    {top.map(([p, i], row) => <g key={i}>
+      <text x="4" y={18 + row * 48}>{i + 1}. {names[i]}</text><text x="356" y={18 + row * 48} textAnchor="end" className="long-computed">{chance(p)}</text>
+      <rect x="4" y={26 + row * 48} width="352" height="10" fill="#242424" /><rect x="4" y={26 + row * 48} width={Math.max(1, 352 * p)} height="10" fill="#baa1e3" />
+      <line x1={4 + 352 * unedited.probabilities[i]} x2={4 + 352 * unedited.probabilities[i]} y1={23 + row * 48} y2={39 + row * 48} stroke="#eee" strokeWidth="2" />
+    </g>)}
+    <text x="4" y="218">White tick: unedited path</text>
+    <text x="4" y="244">Centre-only model: class {mean.predictedClass}</text>
+  </g>;
+}
+
+function TrajectoryWorkbench({ data }) {
+  const rowOf = row => data.specimens.find(item => item.sourceRow === row);
+  const [sourceRow, setSourceRow] = useState(7), [model, setModel] = useState('latents4_seed29'), [records, setRecords] = useState(() => copyRecords(rowOf(7).records)), [pointId, setPointId] = useState(1), [latent, setLatent] = useState(0), [mode, setMode] = useState('path');
+  const specimen = rowOf(sourceRow), parameters = data.models[model], row = Math.min(latent, parameters.latent.length - 1);
+  const current = useMemo(() => trajectoryForward(parameters, records), [parameters, records]);
+  const unedited = useMemo(() => trajectoryForward(parameters, specimen.records), [parameters, specimen]);
+  const mean = useMemo(() => meanTrajectory(data.mean, records), [data.mean, records]);
+  const index = records.findIndex(r => r.id === pointId), point = records[index], valid = records.filter(r => r.valid).length;
+  const edit = change => setRecords(previous => previous.map(r => r.id === pointId ? { ...r, ...change } : r));
+  const open = next => { setSourceRow(next); setRecords(copyRecords(rowOf(next).records)); setPointId(1); };
+  const edited = JSON.stringify(records) !== JSON.stringify(specimen.records);
+  const changed = edited || sourceRow !== 7 || model !== 'latents4_seed29' || pointId !== 1 || latent !== 0;
+  const byTag = [...records].sort((a, b) => a.position - b.position);
   return <>
-    <FlowControls><NeuralSelect label="Validation trajectory" value={sourceRow} onChange={value => { const next = data.specimens.find(item => item.sourceRow === Number(value)); setSourceRow(next.sourceRow); setRecords(copyRecords(next.records)); setPointId(1); setLatent(0); setMessage(''); }} options={data.specimens.map(item => [item.sourceRow, `Source row ${item.sourceRow} · class ${item.label}`])} /><NeuralSelect label="Frozen latent model" value={model} onChange={value => { setModel(value); setLatent(old => Math.min(old, data.models[value].latent.length - 1)); setMessage(''); }} options={Object.keys(data.models).map(key => [key, key.replace('latents', 'Latents ').replace('_seed', ', seed ')])} /></FlowControls>
-    <p>Original label: {specimen.label}, {names[specimen.label - 1]}. {validCount}/45 measured points retained. Edited geometry has no automatically certified new label.</p>
-    <p className="long-result">Current model class <strong>{current.predictedClass}: {names[current.predictedClass - 1]}</strong>. P(class 1) {f(current.probabilities[0], 9)}; change from this source's full original input {f(current.probabilities[0] - original.probabilities[0], 9)}. Mean-coordinate baseline class {mean.predictedClass}.</p>
-    <div className="long-trajectory-grid"><figure className="long-trajectory"><figcaption>Measured path in unit coordinates · equal x/y scale</figcaption><svg viewBox="0 0 320 320" role="img" aria-label="Editable hand path. Select a point and edit x and y using the numeric controls; dragging is also available.">
-      <rect x="36" y="36" width="248" height="248" fill="none" stroke="#626262" />
-      {[0, .5, 1].map(t => <g key={t}><text x={coordinate(t)} y="306" textAnchor="middle">{t}</text><text x="26" y={coordinate(1 - t) + 4} textAnchor="end">{t}</text></g>)}
-      <defs><marker id={arrowId} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#eee" /></marker></defs>
-      <polyline fill="none" stroke="#9a9a9a" strokeWidth="1.5" strokeDasharray="3 2" markerEnd={`url(#${arrowId})`} points={byTime.map(r => `${coordinate(r.x)},${coordinate(1-r.y)}`).join(' ')} />
-      {records.map(r => <circle key={r.id} data-point={r.id} cx={coordinate(r.x)} cy={coordinate(1-r.y)} r={r.id === pointId ? 6 : 3.5} fill={r.valid ? '#79c5d8' : '#101010'} stroke={r.id === pointId ? '#fff' : '#8b8b8b'} strokeWidth={r.id === pointId ? 2 : 1} onClick={() => setPointId(r.id)}><title>{`Point ${r.id}; x ${f(r.x)}, y ${f(r.y)}; tag ${f(r.position)}; ${r.valid ? 'retained' : 'masked'}`}</title></circle>)}
-      <g pointerEvents="none"><circle cx={coordinate(byTime[0].x)} cy={coordinate(1-byTime[0].y)} r="10" fill="none" stroke="#eee" strokeWidth="2" /><rect x={coordinate(byTime.at(-1).x)-8} y={coordinate(1-byTime.at(-1).y)-8} width="16" height="16" fill="none" stroke="#eee" strokeWidth="2" /><text x="36" y="21">Selected point {pointId} · tag {f(point.position, 3)}</text></g>
-      <circle className="long-drag-handle" data-point={point.id} cx={coordinate(point.x)} cy={coordinate(1-point.y)} r="22" fill="transparent" stroke="#e2b55a" strokeDasharray="3 4" onPointerDown={event => beginDrag(event, point)} onPointerMove={drag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={() => { grab.current = null; }}><title>Drag selected point {point.id}</title></circle>
-    </svg><p>White ring: start, point {byTime[0].id}. White square and arrow: end, point {byTime.at(-1).id}. Hollow small marks are masked. Drag the amber dashed ring or use the x/y controls. The dashed path follows increasing position tags; complete storage reordering does not change it.</p></figure>
-    <div><FlowControls><FlowSlider name="Inspect point number" value={pointId} min={1} max={45} step={1} onChange={setPointId} /><FlowSlider name="Selected point x" value={point.x} min={0} max={1} step={.01} onChange={value => updatePoint('x', value)} /><FlowSlider name="Selected point y" value={point.y} min={0} max={1} step={.01} onChange={value => updatePoint('y', value)} /></FlowControls>
-      <FlowReadout>Point {point.id}: normalized ({f(2*point.x-1)}, {f(2*point.y-1)}), ordinal tag {f(point.position)}. Current class {current.predictedClass}; P(class 1) changes by {f(current.probabilities[0] - original.probabilities[0], 9)} from this chosen source’s full original input.</FlowReadout>
-    </div></div>
-    <FlowControls><button onClick={() => { setRecords(copyRecords(specimen.records)); setPointId(1); setMessage(''); }}>Restore current trajectory</button><button onClick={reset}>Reset learned read</button></FlowControls>
-    <NeuralPlot title="Coordinates along ordinal position" xLabel="ordinal tag (not elapsed time)" yLabel="raw coordinate" xDomain={[-1,1]} yDomain={[0,1]} series={[{ label: 'x', color: '#79c5d8', values: byTime.map(r => [r.position, r.x]) }, { label: 'y', color: '#79c5d8', dashed: true, values: byTime.map(r => [r.position, r.y]) }]} />
-    <figure className="long-attention-bars"><figcaption>Second-read weights, latent {selectedLatent + 1}; weights sum to one</figcaption><div>{byTime.map(r => <button key={r.id} aria-label={`Inspect attention for point ${r.id}`} aria-pressed={pointId === r.id} onClick={() => setPointId(r.id)}><i style={{ height: `${72 * current.weights[selectedLatent][records.findIndex(item => item.id === r.id)] / Math.max(...current.weights[selectedLatent])}px` }} /><span>{r.id}</span></button>)}</div><p>Shared bar scale: 0 to {f(Math.max(...current.weights[selectedLatent]), 7)} (current largest weight). Exact values are in the point inspector and table. These read weights describe the mechanism, not a full causal attribution.</p></figure>
-    <FlowControls><NeuralSelect label="Inspect second-read latent" value={selectedLatent} onChange={value => setLatent(Number(value))} options={parameters.latent.map((_, i) => [i, `Latent ${i + 1}`])} /></FlowControls>
-    <FlowReadout>Latent {selectedLatent + 1} assigns point {point.id} weight {f(current.weights[selectedLatent][index], 8)}. This is its second input read, after its first round of latent processing.</FlowReadout>
-    <p>Can an absent point still affect a read? Mask a point below. Its key and value leave the probability competition; the last valid point is protected because an empty denominator is undefined. The chosen model and edited coordinates remain the same.</p>
-    <FlowControls><FlowSlider name="Point to mask" value={pointId} min={1} max={45} step={1} onChange={setPointId} /><label className="long-check"><input type="checkbox" checked={point.valid} onChange={() => { if (point.valid && validCount === 1) setMessage('Keep at least one point so the attention denominator is defined.'); else updatePoint('valid', !point.valid); }} />Retain selected point</label></FlowControls>{message && <p role="status">{message}</p>}
-    <FlowReadout>{validCount}/45 points remain; current class {current.predictedClass}, original class {original.predictedClass}. Removing information does not automatically certify a new ground-truth label.</FlowReadout>
-    <p>Does rearranging storage change the path? Move complete tagged rows to preserve associations, then reassign tags to reverse the actual sequence. The first is a numerical null; the second changes which coordinate is earlier.</p>
-    <FlowControls><button onClick={() => setRecords(previous => [...previous].reverse())}>Reverse whole tagged records</button><button onClick={() => setRecords(previous => { const ordered = [...previous].sort((a, b) => a.position - b.position), positions = ordered.map(r => r.position); return ordered.reverse().map((r, i) => ({ ...r, position: positions[i] })); })}>Reverse path under increasing tags</button></FlowControls>
-    <div className="long-probabilities">{current.probabilities.map((probability, i) => <div key={i}><span>{i+1}. {names[i]}</span><div><i style={{ width: `${probability*100}%` }} /></div><output>{f(probability, 7)}</output></div>)}</div>
-    <section data-lesson-teaching="" className="lesson-teaching-section"><h4 className="lesson-teaching-section__title">Complete input rows, read weights and logits</h4><NeuralTable caption="Current records, with the original position tags unless explicitly reassigned" headers={['Point / storage row', 'x / y', 'Tag', 'Retained', 'Selected latent weight']} rows={records.map((r, i) => [r.id + ' / ' + i, `${f(r.x)} / ${f(r.y)}`, f(r.position), r.valid ? 'yes' : 'no', f(current.weights[selectedLatent][i], 9)])} /><NeuralTable caption="Current logits and probabilities; original output remains tied to the source and chosen model" headers={['Class', 'Logit', 'Current P', 'Original P', 'Mean baseline P']} rows={current.logits.map((logit, i) => [i+1, f(logit, 8), f(current.probabilities[i], 9), f(original.probabilities[i], 9), f(mean.probabilities[i], 9)])} /></section>
-    <p>Try source row 7, four latents, seed 29: retaining only point 1 changes class 1 to 10. Restoring all points and reflecting point 23 changes probability while keeping class 1. A full tagged-record reversal is the unchanged case. This workbench exposes only the predeclared validation rows.</p>
+    <PathDrawing records={records} weights={current.weights[row]} pointId={pointId} onSelect={setPointId} onMove={edit} current={current} unedited={unedited} mean={mean} />
+    <FlowControls>
+      <LongSelect name="Change" value={mode} onChange={setMode} options={[['path', 'Path, model'], ['point', 'One point'], ['order', 'Point order']]} />
+      {mode === 'path' && <><LongSelect name="Validation path" value={sourceRow} onChange={open} options={data.specimens.map(item => [item.sourceRow, `${item.sourceRow}: class ${item.label}`])} /><LongSelect name="Fitted model" value={model} onChange={setModel} options={Object.keys(data.models).map(key => [key, key.replace('latents', 'N=').replace('_seed', ', seed ')])} /><LongSelect name="Latent row" value={row} onChange={setLatent} options={parameters.latent.map((_, i) => [i, `Row ${i + 1}`])} /></>}
+      {mode === 'point' && <><FlowSlider name="Point" value={pointId} min={1} max={45} step={1} onChange={setPointId} /><FlowSlider name="x" value={point.x} format={v => flowNumber(v, 3)} min={0} max={1} step={.01} onChange={x => edit({ x })} /><FlowSlider name="y" value={point.y} format={v => flowNumber(v, 3)} min={0} max={1} step={.01} onChange={y => edit({ y })} /><label className="long-check"><input type="checkbox" checked={point.valid} disabled={point.valid && valid === 1} onChange={() => edit({ valid: !point.valid })} /><span>Show this point</span></label></>}
+      {mode === 'order' && <><div className="long-actions"><button type="button" onClick={() => setRecords(previous => [...previous].reverse())}>Reverse storage</button><button type="button" onClick={() => setRecords(previous => { const ordered = [...previous].sort((a, b) => a.position - b.position), positions = ordered.map(r => r.position); return ordered.reverse().map((r, i) => ({ ...r, position: positions[i] })); })}>Reverse path</button></div></>}
+      <div className="long-actions">{mode !== 'path' && <button type="button" disabled={!edited} onClick={() => open(sourceRow)}>Undo edits</button>}<button type="button" disabled={!changed} onClick={() => { open(7); setModel('latents4_seed29'); setLatent(0); }}>Reset</button></div>
+    </FlowControls>
+    <FlowReadout>Labelled class {specimen.label}; predicted class <strong>{current.predictedClass}</strong>. Point {pointId} has weight {chance(current.weights[row][index])}.</FlowReadout>
+    <NeuralPlot title="The same points along the order tag" xLabel="order tag, −1 to 1" yLabel="coordinate" xDomain={[-1, 1]} yDomain={[0, 1]} series={[{ label: 'x', color: '#79c5d8', values: byTag.map(r => [r.position, r.x]) }, { label: 'y', color: '#e2b55a', dashed: true, values: byTag.map(r => [r.position, r.y]) }]} />
   </>;
 }
 export function LongContextTrajectoryLab() {
-  const [open, setOpen] = useState(false), region = useRef(null), resource = useLongContextResource('trajectory-models.json', open, true);
-  useEffect(() => {
-    if (!globalThis.IntersectionObserver) { setOpen(true); return; }
-    const observer = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { setOpen(true); observer.disconnect(); } }, { rootMargin: '500px' });
-    if (region.current) observer.observe(region.current);
-    return () => observer.disconnect();
-  }, []);
-  return <div ref={region}><FlowLab id="long-context-trajectory" label="Change an actual hand path and inspect a learned latent read"><p>Four frozen fitted models and 50 declared validation trajectories. Changing geometry recomputes inference; no browser training. The <a href={longContextAsset + 'data-provenance.md'}>Libras data record</a> provides source IDs and attribution. Choosing a new source restores its original path. Switching models preserves the same edited path, while each original comparison remains the current model applied to the chosen source’s full unedited path.</p>{resource.error ? <><p role="alert">{resource.error}</p><FlowControls><button onClick={resource.retry}>Retry model data</button></FlowControls></> : !resource.data ? <p role="status">Loading frozen model and validation points…</p> : <TrajectoryWorkbench data={resource.data} />}</FlowLab></div>;
+  const [region, near] = useNear(), resource = useLongContextResource('trajectory-models.json', near, true);
+  return <div ref={region}><FlowLab id="long-context-trajectory" label="Change a hand path and see what the fitted model reads">{resource.error ? <><p role="alert">{resource.error}</p><FlowControls><button type="button" onClick={resource.retry}>Retry loading the model</button></FlowControls></> : !resource.data ? <p role="status">Loading the fitted model and validation paths…</p> : <TrajectoryWorkbench data={resource.data} />}</FlowLab></div>;
 }

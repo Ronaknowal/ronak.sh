@@ -2,18 +2,18 @@
 
 Run: python vector_quantization.py --epochs 30
 Requires numpy and torch; download digits_subset.csv alongside this file.
-The retained real UCI/sklearn digits subset contains integer 8x8 pixels.
-The loader divides by16; 320 train images fit the parameters, 80 disjoint
+The real UCI/sklearn digits subset contains integer 8x8 pixels.
+The loader divides by 16; 320 train images fit the parameters, 80 disjoint
 heldout images supply reconstruction and usage diagnostics only. Digit
 labels are metadata; this reconstruction model never uses them as targets.
-Seed0, CPU, one thread, fixed training order make this a reproducible small
+Seed 0, CPU, one thread, fixed training order make this a reproducible small
 experiment, not a claim about perceptual quality or generalization.
 
 VQ-VAE loss: reconstruction MSE + codebook MSE + beta*commitment MSE.
 stop_gradient controls which parameter receives each gradient. Forward
 values are selected vectors; reconstruction gradients reach the encoder
 through the straight-through expression. Source: van den Oord et al.,
-https://arxiv.org/abs/1711.00937 section3.2. This uses gradient updates,
+https://arxiv.org/abs/1711.00937 section 3.2. This uses gradient updates,
 not the alternative exponential-moving-average codebook update.
 """
 
@@ -85,7 +85,7 @@ def scalar_update_demo():
     """One scalar encoder/codebook update, identity decoder, target zero.
 
     With one scalar per term, mean and sum reduction coincide. The hard
-    selection remains e=1 forward. Encoder reconstruction derivative2 is
+    selection remains e=1 forward. Encoder reconstruction derivative 2 is
     the straight-through estimate, not the derivative of hard argmin.
     """
     encoder = torch.tensor([[0.8]], dtype=torch.float64, requires_grad=True)

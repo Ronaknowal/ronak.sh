@@ -1,4 +1,4 @@
-"""Declared small WGAN comparison on real two-coordinate digit measurements."""
+"""Train small GANs on two ink measurements of real digits; compare three ways to control the critic."""
 import os
 os.environ['OMP_NUM_THREADS'] = '1'
 os.environ['OPENBLAS_NUM_THREADS'] = '1'
@@ -70,8 +70,8 @@ def main():
     ids = np.array([int(row['source_id']) for row in records])
     image = pixels.reshape(-1,8,8)
     left = image[:,:,:4].sum((1,2)); right = image[:,:,4:].sum((1,2))
-    values = np.c_[left,right]/512.  # each half:32 pixels, known max16
-    # Equal two-coordinate measurements stay in one role; their frequency is retained.
+    values = np.c_[left,right]/512.  # each half: 32 pixels, largest value 16
+    # Equal two-coordinate measurements stay in one role; none is dropped.
     grouped = {}
     for row,pair in enumerate(zip(left,right)):
         grouped.setdefault(tuple(int(v) for v in pair),[]).append(row)
@@ -150,7 +150,7 @@ def main():
             grid = torch.cartesian_prod(grid_values,grid_values).requires_grad_(True)
             grid_score = critic(grid)
             grid_grad = torch.autograd.grad(grid_score.sum(),grid)[0]
-            # Save a fresh latent-input edit for the later frozen-model investigation.
+            # Save two random inputs and their outputs; sensitivity-calculations.py repeats them.
             latent_pair = torch.tensor([[-.7,.4],[-.7,1.1]])
             with torch.no_grad():
                 edited_outputs = generator(latent_pair)

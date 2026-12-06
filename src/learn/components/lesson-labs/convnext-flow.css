@@ -97,18 +97,7 @@
 .neural-lesson.convnext-lesson.lesson-flow, .neural-lesson.convnext-lesson.lesson-flow :is(p, li, a, code, span, strong, em, dd, dt, td, th, summary, figcaption, caption, label, output) { overflow-wrap:break-word; word-break:normal; }
 /* Patch lab: the patch grid and the model output side by side. */
 .cnx-pair { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.8rem; max-width:24rem; align-items:end; }
-/* Pixel lab: a compact editable grid, Restore beside the slider, the three result maps in one row. */
-.cnx-pixel-edit > .cnx-map-main { max-width:min(15rem, 52vw); }
-.convnext-lesson.lesson-flow .cnx-pixel-edit > .flow-controls { display:grid; grid-template-columns:minmax(0, 1fr) auto; align-items:end; gap:.8rem; }
-.cnx-map-row.cnx-map-three { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.6rem; max-width:36rem; }
-.cnx-map-three > .cnx-map { max-width:none; }
-.cnx-map-three > .cnx-map > p { font-size:.8rem; white-space:nowrap; }
 /* Seed lab: the three seed buttons stay on one row above the bars. */
 .convnext-lesson.lesson-flow .cnx-seed-lab .flow-choice { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.4rem; }
 .convnext-lesson.lesson-flow .cnx-seed-lab .flow-choice .flow-choice-label { grid-column:1 / -1; }
 .cnx-seed-lab p { margin:.5rem 0 .2rem; }
-/* Live readouts and slider names at the prose size, so a control and everything it changes fit one screen. */
-.neural-lesson.convnext-lesson.lesson-flow .flow-readout { font-size:.8rem; }
-.neural-lesson.convnext-lesson.lesson-flow .flow-slider > span { font-size:.8rem; }
-#convnext-grn .flow-controls { row-gap:.4rem; }
-#convnext-grn svg.cnx-drawing { max-width:calc(var(--w) * 1.1px); }

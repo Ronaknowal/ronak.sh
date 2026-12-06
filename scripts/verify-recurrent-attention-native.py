@@ -70,7 +70,7 @@ for run in report["runs"]:
         assert ended == (rows[-1]["emitted"] == native.EOS)
 checks.append("All six saved models reproduce 447 development sequences each; fourteen new NumPy/native state, attention and output comparisons")
 
-for fixture in analytic["fixtures"].values():
+for fixture in analytic["cases"].values():
     result = calculations.calculate(fixture["query"], np.array(fixture["keys"]), np.array(fixture["values"]), fixture["valid"], fixture["rate"])
     np.testing.assert_allclose(result["query_gradient"], fixture["query_gradient"], atol=1e-12)
     np.testing.assert_allclose(result["next_loss"], fixture["next_loss"], atol=1e-12)

@@ -1,9 +1,9 @@
-"""Executable CPU teaching reference, not distributed/FlashAttention code.
+"""Ring attention simulated in one CPU process, for learning rather than speed.
 
 Inputs are [heads, positions, channels]; Q and K have equal channels.
 One sequence, MHA, no dropout or extra positional bias. A boolean mask
 is in GLOBAL position order. Empty rows produce zero, with logsumexp -inf.
-The study driver separately verifies gradients and real frozen attention.
+attention-partition-study.py checks the gradients and runs a saved model.
 """
 import numpy as np
 
@@ -24,7 +24,7 @@ def ring_attention(query, key, value, ownership, allowed, direction=1):
 
     ownership is an exact partition of global positions, possibly uneven.
     direction changes visitation, not sequence positions. CPU arrays already
-    exist in one process: this proves arithmetic, not distributed peak memory.
+    exist in one process: this shows the arithmetic, not a lower memory use.
     """
     length = query.shape[1]
     if not ownership:

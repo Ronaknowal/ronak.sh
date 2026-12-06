@@ -13,14 +13,14 @@
   "maxSavedCAMError": 7.099608431815341e-06,
   "checks": [
     "All five full builders: declared meta shapes and independent parameter totals",
-    "Executed seven-class GAP head exercise at two image sizes; 3,591 head parameters",
+    "Executed the 2 x 2 pooled twenty-class head construction at two image sizes; 40,980 head parameters",
     "Actual ChannelGate spatial-permutation equivariance preserves global context",
     "Fixed p1 division-by-zero; p0/p1/eval identities, real row-sharing and invalid-rate rejection",
-    "B0 complete16-block schedule and squeeze width from each block incoming width",
+    "B0 complete 16-block schedule and squeeze width from each block incoming width",
     "Every saved image/class: scalar CAM reconstruction, spatial-permutation null and signed single-cell intervention"
   ],
   "limits": [
-    "No12-fit rerun",
+    "No 12-fit rerun",
     "Meta shape/count execution is not numerical full-model fitting",
     "No pretrained weights downloaded",
     "No browser or screenshot review"

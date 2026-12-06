@@ -1,17 +1,30 @@
-# RBM digit study: data and evidence provenance
+# Digit images used in the RBM study
 
-Prepared13September2026. Creator dataset: E. Alpaydin and C. Kaynak,1998, [UCI Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), DOI10.24432/C50P49, CC BY4.0. Current primary dataset page inspected. Retain attribution and these transformations when distributing the data.
+## Source
 
-digits-400.csv is an unchanged copy of the prior cross-attention lesson's retained first40occurrences per digit from sklearn.load_digits. Original one-based loader row IDs; row-major64 block-count pixel features0…16; digit label0…9. The1797-row loader derives from the historical UCI test partition. This classroom subset/split is not official UCI evaluation. CSV SHA-256a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672.
+The images come from [Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) by E. Alpaydin and C. Kaynak (1998), DOI 10.24432/C50P49. The licence is CC BY 4.0, so keep this credit if you share the data.
 
-Current task models binary rather than grayscale images: deterministic pixel>=8. Audit after transformation found398distinct signatures. Drop source228duplicate12 and source300duplicate274, keeping the first occurrence before any split. Retained classes1/7 have39images, others40. NumPy default_rng91 permutes within each digit in ascending digit order; last8indices assessment, preceding8development, all remaining fit. Roles238/80/80; each development/assessment class has8. Full IDs and duplicate pairs are in calculated-inputs.json.protocol. Class labels enter only stratification, never unsupervised loss. No fitted preprocessing from held-out roles. Writer IDs unavailable; repeated writers may occur. This reused teaching dataset cannot support an untouched cross-lesson benchmark claim.
+`digits-400.csv` holds the first 40 images of each digit, in the order that scikit-learn's `load_digits` returns them. Each row has a one-based source number, the digit, and 64 pixel values from 0 to 16, stored row by row.
 
-Baseline independent-pixel probabilities=(fit on-count+.5)/(238+1), a symmetric beta(.5,.5) posterior mean. RBM64visible/8hidden,584parameters, Bernoulli units, W stored64×8, exact Z evaluated over256hidden states. Initial W normal0,.01 with seeds11/29/47; visible biases baseline logits; hidden biases0. Exact-gradient, sampled CD1, sampled PCD1 share initialization and corresponding minibatch orders. Fixed300epochs,batch64,ascent rate.05; no momentum/decay/sparsity/dropout/earlystop/hyperparameter search. Persistent64particles initialized from baseline Bernoulli probabilities; retained across minibatches. Positive last minibatch46 and negative64 normalized separately. Sampled negative visibles are binary, final hidden conditional probabilities used for statistics. Every update uses old-state statistics.
+## Preparation
 
-Executed nine CPU fits using shared read-only Python3.12.14, NumPy2.3.5, SciPy1.18.1, with BLAS/OpenMP thread counts1. No installation, network data download, GPU or package mutation. Complete model/data/fit/evaluation program is rbm-study.py. Output includes all9weights,biases,post-epoch1/10/50/100/300 fit/development NLL, final all-role and per-image NLL, deterministic mean-to-mean reconstruction MSE and exact half-image completion. No wall-clock benchmark or published-model reproduction is asserted.
+1. A pixel is on when its value is at least 8. Every image becomes 64 zeros and ones.
+2. Two images then match an earlier one: source 228 matches 12, and source 300 matches 274. The later copy is dropped, which leaves 398 images.
+3. Images of each digit are shuffled with NumPy's `default_rng(91)`. The last 8 are for assessment, the 8 before them for development, and the rest for fitting. The totals are 80, 80 and 238.
 
-Fixed half mask observes columns0…3 and hides4…7 for all80assessmentimages. Conditional probabilities sum over256hidden states with observed variables fixed and missing variables marginalized. MSE and threshold>=.5 accuracy score2560missing pixels. Stored first-assessment-source186 intervention toggles observed index27; ignored-placeholder control toggles missing28. All nine null errors below1e−12. Each model's16generated samples are independent hidden-marginal categorical draws followed by conditional Bernoulli visibles, seed+3000; no rejection/cherry-pick or burn-in chain.
+The digit labels are used only to make this split. The models never see them. The dataset does not say who wrote each digit, so one writer may appear in more than one group.
 
-Exact mathematical evidence in calculated-inputs.json.exact is constructed, not measured dataset statistics: three-switch joint enumeration, analytic conditionals and model expectations, all-parameter central differences(step1e−5,maxerror1.9729e−11), exactly enumerated transition matrix/stationarity, qT traces0…10, likelihood update, energy-offset invariance, clamped conditional5/7 and mean-visible replacement counterexample. A second explicitly constructed two-model fixture compares reconstruction against normalized likelihood. That fixture was added after the nine fits and only the exact-check function was rerun to refresh the exact section; no fitted results or experimental choices changed in response to assessment outcomes. A final author learning review also added fresh hidden-bias/input00/observed-pixel18 challenges through investigation_checks, rerunning only these bounded calculations on frozen parameters; they are saved under investigations.
+## Models
 
-Keep the complete current packet as phase-two inputs. The complete programs are also embedded byte-for-byte in lesson.md; do not let their inline copies drift. Author checks establish numerical inputs for the content; formal independent review, runtime translation, browser behavior, accessibility and integration are deferred. No derived screenshot/image dump or disposable raw-source download was created.
+- **Baseline:** 64 independent pixels. Each on-probability is (number on + 0.5) / (238 + 1).
+- **RBM:** 64 visible and 8 hidden binary variables, 584 parameters. Interactions start as normal draws with standard deviation 0.01. Visible biases start at the baseline's log-odds and hidden biases start at 0.
+- **Training:** exact gradient, CD-1 and PCD-1, each with seeds 11, 29 and 47. Every run uses 300 epochs, batches of 64 and step size 0.05, with no other settings. PCD-1 keeps 64 particles.
+
+The programme was run on a CPU with Python 3.12.8, NumPy 2.4.4 and SciPy 1.16.2.
+
+## Files
+
+- `rbm-study.py` trains all nine models and writes every result.
+- `calculated-inputs.json` is its output: the split, all weights, training history, scores, completions and sixteen generated images per model.
+- `bernoulli_rbm_bridge.py` fits a tiny model with scikit-learn and checks it by enumeration.
+- `assessment-images.json` and the `model-*.json` files are the parts of these results that the lesson's drawings load.

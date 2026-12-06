@@ -1,820 +1,661 @@
-// Generated from the complete prepared manuscript by scripts/generate-xlstm-lesson.mjs.
-import {Prose,H2,H3,CodeBlock} from '../../components/content';
-import {Math as InlineMath,MathBlock} from '../../components/content/Math.jsx';
-import {LessonIntro} from '../../components/lesson-labs/LessonElements.jsx';
-import {NeuralTable} from '../../components/lesson-labs/NeuralLessonElements.jsx';
-import {XOpeningFigure,OrdinaryCellFigure,ScalarWorkedFigure,ScalarMixingFigure,ScalarScaleFigure,GateLearningFigure,OuterProductFigure,MatrixWorkedFigure,SignedReadFigure,MatrixFloorFigure,CausalWorkedFigure,ChunkWorkedFigure,ReaderBlockFigure,DigitScanFigure,RowDataRolesFigure,RowMetricsFigure,WorkedDigitTraceFigure,VersionBlocksFigure,StateAccountingFigure,ApplicationFlowsFigure,MatrixDerivativeFigure,SigmoidVariantFigure,ForecastApplicationFigure,MixerApplicationFigure,EpisodeApplicationFigure,MatrixAccumulationFigure} from '../../components/lesson-labs/XlstmFlowFigures.jsx';
-import {XlstmMemoryProvider,ScalarFlowLab,MatrixFlowLab,ChunkFlowLab} from '../../components/lesson-labs/XlstmFlowLabs.jsx';
-import {XlstmReaderProvider,RowReaderFlow,RowCurveFlow} from '../../components/lesson-labs/XlstmReaderFlow.jsx';
-import {XlstmProgram} from '../../components/lesson-labs/XlstmStudy.jsx';
-export default {title:"xLSTM (Extended LSTM)",readTime:"~75 min read + investigations and practice",hasIntegratedGuide:true,content:()=> <div className="neural-lesson neural-lesson-neutral xlstm-lesson lesson-flow"><XlstmMemoryProvider><XlstmReaderProvider><LessonIntro prerequisites="Weighted sums, vectors and basic neural networks; the cell mechanics and state invariants are developed here." sections={[["1-start-with-an-ordinary-memory-cell","1. Start with an ordinary memory cell"],["2-slstm-as-a-weighted-ledger","2. sLSTM as a weighted ledger"],["3-stabilization-changes-the-representation-not-the-answer","3. Stabilization changes the representation, not the answer"],["4-mlstm-gives-memory-an-address-space","4. mLSTM gives memory an address space"],["5-one-matrix-operation-several-execution-schedules","5. One matrix operation, several execution schedules"],["6-put-the-cell-inside-a-trainable-network","6. Put the cell inside a trainable network"],["7-read-real-handwritten-digits-one-row-at-a-time","7. Read real handwritten digits one row at a time"],["8-distinguish-a-cell-family-from-a-published-model","8. Distinguish a cell family from a published model"],["9-useful-applications-beyond-a-text-decoder","9. Useful applications beyond a text decoder"],["10-diagnose-the-failure-at-the-right-level","10. Diagnose the failure at the right level"],["11-practice-transfer-the-mechanism","11. Practice: transfer the mechanism"],["12-references-and-another-way-to-learn","12. References and another way to learn"]]}>Decide what a recurrent memory stores, how a query reads it, and which state a chunk must preserve.</LessonIntro>
-<Prose>{"A handwritten digit is a small grid of brightness measurements. Imagine showing a model one horizontal row at a time, then taking that row away. After the eighth row, it must decide which digit it saw. How can it carry what it learned from earlier rows without storing every row separately?"}</Prose>
+import { Prose, H2, H3, CodeBlock } from '../../components/content';
+import { Math as M, MathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
+import { Table } from '../../components/lesson-labs/xlstm-reading-flow/XlstmShared.jsx';
+import { LstmFigure, CellPairFigure, LedgerFigure, HeadsFigure, ScaleFigure, GateLearningFigure, GateCurveFigure, OuterFigure, MatrixWritesFigure, SignedReadFigure, FloorFigure, ReadGradientFigure, CausalFigure, JoinFigure } from '../../components/lesson-labs/xlstm-reading-flow/XlstmMemoryFigures.jsx';
+import { LedgerLab, ScaleLab, ReadLab, ChunkLab, WriteCurveLab, StateSizeLab } from '../../components/lesson-labs/xlstm-reading-flow/XlstmMemoryLabs.jsx';
+import { OpeningFigure, ReaderFigure, RolesFigure, ResultsFigure, ResultsTable, ErasedRowsFigure, BlocksFigure, HeadStateFigure, PatchScanFigure, ForecastFigure, MixerFigure, EpisodeFigure } from '../../components/lesson-labs/xlstm-reading-flow/XlstmModelFigures.jsx';
+import { TrainingLab, DigitLab, StateLab } from '../../components/lesson-labs/xlstm-reading-flow/XlstmDigitLabs.jsx';
+import '../../components/lesson-labs/neural-lesson-elements.css';
+import '../../components/lesson-labs/lesson-flow.css';
+import '../../components/lesson-labs/neural-lesson-neutral.css';
 
-<Prose>{"The drawing follows one real image into a row, a carried numerical state and a final decision. Cyan marks supplied inputs; violet marks computed values; amber marks learned parameters. Grey arrows follow the calculation. Numeric grids use amber for positive entries, blue for negative entries and neutral grey for zero."}</Prose>
+const files = '/learn-code/xlstm-extended-lstm/';
+const lesson = { title: 'xLSTM (Extended LSTM)', readTime: '~75 min read + experiments and practice', hasIntegratedGuide: true, content: () => <div className="xr-lesson lesson-flow neural-lesson neural-lesson-neutral">
+<LessonIntro prerequisites="Weighted sums, vectors and basic neural networks; the lesson develops the cell and its state step by step." sections={[["1-start-with-an-ordinary-memory-cell", "1. Start with an ordinary memory cell"], ["2-slstm-as-a-weighted-ledger", "2. sLSTM as a weighted ledger"], ["3-stabilization-changes-the-representation-not-the-answer", "3. Stabilization changes the representation, not the answer"], ["4-mlstm-gives-memory-an-address-space", "4. mLSTM gives memory an address space"], ["5-one-matrix-operation-several-execution-schedules", "5. One matrix operation, several execution schedules"], ["6-put-the-cell-inside-a-trainable-network", "6. Put the cell inside a trainable network"], ["7-read-real-handwritten-digits-one-row-at-a-time", "7. Read real handwritten digits one row at a time"], ["8-distinguish-a-cell-family-from-a-published-model", "8. Distinguish a cell family from a published model"], ["9-useful-applications-beyond-a-text-decoder", "9. Useful applications beyond a text decoder"], ["10-diagnose-the-failure-at-the-right-level", "10. Diagnose the failure at the right level"], ["11-practice-transfer-the-mechanism", "11. Practice: transfer the mechanism"], ["12-references-and-another-way-to-learn", "12. References and another way to learn"]]}>Decide what a recurrent memory stores, how a query reads it, and which state a chunk must pass on.</LessonIntro>
+<Prose opening="exploration">{"Each lab starts from the example in the text above it. Change one thing, and the drawing and the sentence below it answer at once. In section 7 you can erase parts of a real digit and watch a trained memory change its mind."}</Prose>
 
-<XOpeningFigure />
+<Prose>{"A handwritten digit is a small grid of brightness measurements. Imagine showing a model one horizontal row at a time, then taking that row away. After the eighth row, it must decide which digit it saw. How can it carry what it learned from earlier rows without storing every row?"}</Prose>
 
-<Prose>{"The image has eight rows of eight measurements. A row becomes eight numbers between zero and one by dividing the original counts by sixteen. The "}<strong>{"state"}</strong>{" is the set of numbers carried from one row to the next. It summarizes processed rows; it is not a copy of the whole image. At the final row, a learned classifier converts the resulting representation into ten scores, one for each digit. The largest score selects the class. The true digit label is used to teach or assess the model, never supplied as an input pixel."}</Prose>
+<Prose>{"The drawing follows one real image from top to bottom. Cyan marks inputs, amber marks learned parts and violet marks computed values."}</Prose>
 
-<Prose>{"In "}<a href={"/learn/path/full-curriculum/modern-hopfield-networks?module=deep-learning-fundamentals"}>{"Modern Hopfield Networks"}</a>{", a query could inspect an explicit bank of stored patterns. Here we combine arriving information into one state. The previous "}<a href={"/learn/path/full-curriculum/rnns-lstms-grus?module=deep-learning-fundamentals"}>{"RNNs, LSTMs & GRUs"}</a>{" lesson taught how a recurrent cell updates a state. We briefly redraw its ordinary LSTM mechanism, then develop two different extensions and build a complete trainable reader."}</Prose>
+<OpeningFigure />
 
-<Prose>{""}<strong>{"xLSTM"}</strong>{" means *extended long short-term memory*. Its scalar extension keeps a weighted content total and its evidence mass. Its matrix extension stores associations that a query can address. We will develop those words using concrete numbers before using their equations. Keep the digit reader as the motivating task; the hand-chosen numbers below isolate individual memory operations before their gates are learned from pixels."}</Prose>
+<Prose>{"The image has eight rows of eight counts between 0 and 16. Dividing a row by 16 gives eight numbers between 0 and 1. The "}<strong>{"state"}</strong>{" is the set of numbers carried from one row to the next. It sums up the rows read so far; it is not a copy of the image. After the last row, a learned classifier turns the result into ten scores, one per digit, and the largest score wins. The true digit is used to teach and test the model. It is never an input."}</Prose>
 
-<Prose opening="route">{"This lesson starts with the cell and its gates, follows weighted scalar evidence and addressed matrix memory, then builds and inspects a complete trainable image reader. Deeper visible branches develop stability, gradients, parallel schedules and current model variants. Each investigation keeps your edits as the next question exposes another part of the same mechanism."}</Prose>
+<Prose>{"In "}<a href="/learn/path/full-curriculum/modern-hopfield-networks?module=deep-learning-fundamentals">{"Modern Hopfield Networks"}</a>{", a query could look through a bank of stored patterns. Here we fold arriving information into one state instead. The "}<a href="/learn/path/full-curriculum/rnns-lstms-grus?module=deep-learning-fundamentals">{"RNNs, LSTMs & GRUs"}</a>{" lesson taught how a recurrent cell updates such a state. We draw its ordinary LSTM once more, then extend it in two directions."}</Prose>
+
+<Prose><strong>{"xLSTM"}</strong>{" means extended long short-term memory. Its scalar version, sLSTM, keeps a weighted total and the weight behind it. Its matrix version, mLSTM, stores associations that a query can look up."}</Prose>
+
+<Prose opening="route">{"Sections 1–4 build the cells with small numbers. Section 5 shows how a matrix memory can process many steps at once. Sections 6 and 7 train a complete digit reader. Sections 8–10 cover published models, other uses and troubleshooting."}</Prose>
 
 <H2>{"1. Start with an ordinary memory cell"}</H2>
 
-<Prose>{"Start with the familiar cell: how much old content survives, and how much new content joins it? The two numerical paths meet before the exposed output is computed."}</Prose>
+<Prose>{"How much old content survives, and how much new content joins it? Read this cell from top to bottom. The memory itself runs along the lower line, from left to right."}</Prose>
 
-<OrdinaryCellFigure />
+<LstmFigure />
 
-<Prose>{"The old-content path retains half of 0.8, leaving 0.4. The new-candidate path writes a quarter of −0.4, contributing −0.1. Their sum is the new content, 0.3. The separate output path first squashes that content with tanh, then scales it with the output gate. Thus the content carried forward and the output exposed to the rest of the network are different numbers. The input row and previous exposed output enter learned gate projections; their arrows do not mean that a hand-set gate is itself a learned parameter."}</Prose>
+<Prose>{"The old content is 0.8. The forget gate "}<M>{"f"}</M>{" keeps half of it, 0.4. The input gate "}<M>{"i"}</M>{" lets in a quarter of the candidate "}<M>{"z=-0.4"}</M>{", which is −0.1. Their sum, 0.3, is the new content. A separate path makes the output: tanh squashes 0.3 to 0.291, and the output gate "}<M>{"o"}</M>{" exposes half of that. So the content the cell keeps and the output it shows are different numbers."}</Prose>
 
-<Prose>{"A recurrent model receives an input vector "}<code>{"x_t"}</code>{" and a previous state. It produces a new state and an output. The index "}<code>{"t"}</code>{" can mean a text token, a sensor sample, or, in our experiment, an image row. It need not mean one second."}</Prose>
+<Prose>{"The white wire matters. The output "}<M>{"h"}</M>{" goes back to the learned maps, so it helps to decide the next gates."}</Prose>
 
-<Prose>{"A classical LSTM has a cell vector "}<code>{"c_t"}</code>{", which carries information, and a hidden vector "}<code>{"h_t"}</code>{", which is exposed to the surrounding network and used to compute later gates. Each learned gate projection has its own input weights W, recurrent weights R and bias b: it forms Wx + Rh + b. The drawing shows the four resulting fields. A "}<strong>{"sigmoid"}</strong>{", written σ, turns a real score into a number between zero and one; "}<strong>{"tanh"}</strong>{" turns a real score into a number between −1 and +1. The candidate uses tanh; the three gates use sigmoids. For one coordinate, suppressing its index:"}</Prose>
+<Prose>{"At step "}<M>{"t"}</M>{" the cell receives an input vector "}<M>{"x_t"}</M>{" and the previous state. The index can mean a text token, a sensor sample or, in our experiment, an image row. It need not be a moment in time. A classical LSTM has two state vectors: the content "}<M>{"c_t"}</M>{" and the output "}<M>{"h_t"}</M>{". Each gate has its own learned map with input weights "}<M>{"W"}</M>{", recurrent weights "}<M>{"R"}</M>{" and a bias "}<M>{"b"}</M>{", and computes "}<M>{"Wx+Rh+b"}</M>{". A "}<strong>{"sigmoid"}</strong>{", written "}<M>{"\\sigma"}</M>{", then turns that score into a number between 0 and 1. The candidate uses "}<strong>{"tanh"}</strong>{", which gives a number between −1 and 1. For one coordinate:"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"c_t=f_t c_{t-1}+i_t z_t,\\qquad h_t=o_t\\tanh(c_t)."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"c_t=f_t\\,c_{t-1}+i_t\\,z_t"}</MathBlock><MathBlock>{"h_t=o_t\\tanh(c_t)"}</MathBlock></div>
 
-<Prose>{"The forget gate scales old cell content; the input gate scales the candidate; the output gate scales the exposed hidden signal. This multiplication and addition mixes information numerically. A forget gate does not remove an entire old token from a stored list."}</Prose>
+<Prose>{"These operations mix numbers. A forget gate does not delete one whole token from a list. The gates are learned from the task's loss; we set them by hand here only to see the mechanism."}</Prose>
 
-<Prose>{"These gates are learned from the task loss. We hand-set them first so that the mechanism is visible. Later, a neural network will produce them from pixels and state."}</Prose>
-
-<Prose>{"A sigmoid can make a sharp decision: a write gate near one and a forget gate near zero can replace old information strongly. xLSTM is therefore not motivated by an inability of sigmoids to overwrite anything. The useful question is more specific: "}<strong>{"which parameterization of write weights, state normalization and associative storage makes a desired memory operation easier to learn and scale?"}</strong>{""}</Prose>
+<Prose>{"A sigmoid gate can already make a sharp decision: a write gate near 1 and a forget gate near 0 replace the old content. So overwriting is not what an LSTM lacks. The useful question is narrower: "}<strong>{"which kind of write weight, normalization and storage makes a wanted memory operation easier to learn and to scale?"}</strong></Prose>
 
 <H2>{"2. sLSTM as a weighted ledger"}</H2>
 
-<Prose>{"The ordinary cell mixes content. What if we also track how much evidence supports that content? Follow three writes and their surviving weights."}</Prose>
+<Prose>{"The ordinary cell mixes content. What if it also kept track of how much weight stands behind that content? Keep two totals: the weighted content "}<M>{"c"}</M>{" and the total weight "}<M>{"n"}</M>{". Their ratio is the current estimate. Follow three writes with candidates 0.2, −0.6 and 0.8 and write weights 1, 3 and 9. Each step keeps half of both old totals."}</Prose>
 
-<ScalarWorkedFigure />
+<LedgerFigure />
 
-<Prose>{"Each observation has a candidate and a positive write weight. Retention shrinks earlier contributions before the next write joins them. Content can be negative because a candidate can be negative; evidence mass stays positive. At the third observation the surviving weights are 0.25, 1.5 and 9. Dividing their signed weighted content by their total mass gives the estimate; a separate output gate controls how much of that estimate is exposed."}</Prose>
+<Prose>{"Look at write 2. Half of the old totals, 0.1 and 0.5, survive. The write adds 3 × (−0.6) = −1.8 to the content and 3 to the weight. The estimate is −1.7 ÷ 3.5 = −0.486. Content can be negative, because a candidate can be negative. The total weight is always positive. The output gate, 0.75 here, then decides how much of the estimate is shown as "}<M>{"h"}</M>{"."}</Prose>
 
-<Prose>{"Imagine that each observation contributes a signed estimate and a nonnegative amount of evidence. Keep two totals: a weighted content total "}<code>{"c"}</code>{", and the total weight "}<code>{"n"}</code>{". Their ratio is the current estimate. Forgetting scales both totals; a new write adds to both."}</Prose>
+<Prose>{"After write 3, the three candidates have surviving weights 0.25, 1.5 and 9. The newest supplies 83.7% of the total, so it dominates although it is an ordinary number between −1 and 1. This is how the cell revises its mind. It also explains interference: one scalar holds a weighted mixture, and the separate observations cannot be recovered from it."}</Prose>
 
-<Prose>{"For one scalar memory, begin with "}<code>{"c_0=n_0=0"}</code>{" and define"}</Prose>
+<Prose>{"For one scalar memory, start with "}<M>{"c_0=n_0=0"}</M>{" and use"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"i_t=e^{a_t},\\qquad f_t=\\sigma(b_t),\\qquad\nc_t=f_t c_{t-1}+i_t z_t,\\qquad\nn_t=f_t n_{t-1}+i_t,\\qquad\nh_t=o_t\\frac{c_t}{n_t}."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"i_t=e^{a_t},\\qquad f_t=\\sigma(b_t)"}</MathBlock><MathBlock>{"c_t=f_t\\,c_{t-1}+i_t\\,z_t"}</MathBlock><MathBlock>{"n_t=f_t\\,n_{t-1}+i_t"}</MathBlock><MathBlock>{"h_t=o_t\\,c_t/n_t"}</MathBlock></div>
 
-<Prose>{"Here "}<code>{"a_t"}</code>{" is the write "}<strong>{"log-weight"}</strong>{", "}<code>{"b_t"}</code>{" is a forget preactivation, and "}<code>{"o_t"}</code>{" is an output gate. The original family also considers exponential forget gates. We use sigmoid forgetting in the worked core and executable model. It makes the raw retention factor lie between zero and one."}</Prose>
+<Prose>{"Here "}<M>{"a_t"}</M>{" is the write "}<strong>{"log-weight"}</strong>{" and "}<M>{"b_t"}</M>{" is the score behind the forget gate. A write weight may be larger than 1; only its size relative to the surviving old weight matters. With tanh candidates and a sigmoid output gate, the output never exceeds the largest candidate in size. The totals themselves need not stay small. The original family also allows exponential forget gates. This lesson uses sigmoid ones, which keep the factor between 0 and 1."}</Prose>
 
-<Prose>{"The write weight can be larger than one. What matters to the normalized estimate is its size relative to the surviving old mass. With a tanh candidate and a sigmoid output gate, this scalar output remains bounded by the largest magnitude among the candidates written so far. Its internal totals need not be small."}</Prose>
+<Prose>{"Writing out the recurrence shows the whole history as one average:"}</Prose>
 
-<H3>{"Work through the same three observations"}</H3>
+<div className="neural-equation"><MathBlock>{"w_{t,j}=i_j\\prod_{\\ell=j+1}^{t}f_\\ell"}</MathBlock><MathBlock>{"\\frac{c_t}{n_t}=\\frac{\\sum_{j\\le t}w_{t,j}\\,z_j}{\\sum_{j\\le t}w_{t,j}}"}</MathBlock></div>
 
-<Prose>{"Use candidates "}<code>{"[0.2, −0.6, 0.8]"}</code>{", write weights "}<code>{"[1, 3, 9]"}</code>{", retention "}<code>{"0.5"}</code>{" on every step, and output gate "}<code>{"0.75"}</code>{"."}</Prose>
+<Prose>{"A new write is not reduced by its own step's forget gate. That gate acts only on what was already stored. Divided by their sum, the surviving weights are shares that add up to 1, so the estimate always lies between the smallest and the largest candidate. This holds for the scalar memory when it starts empty. It will not hold for the matrix memory."}</Prose>
 
-<NeuralTable caption={"Work through the same three observations"} headers={[<>{"Step"}</>,<>{"Surviving old content"}</>,<>{"New content"}</>,<>{""}<code>{"c_t"}</code>{""}</>,<>{""}<code>{"n_t"}</code>{""}</>,<>{""}<code>{"h_t"}</code>{""}</>]} rows={[[<>{"1"}</>,<>{"0"}</>,<>{"0.2"}</>,<>{"0.2"}</>,<>{"1"}</>,<>{"0.150000"}</>],[<>{"2"}</>,<>{"0.1"}</>,<>{"−1.8"}</>,<>{"−1.7"}</>,<>{"3.5"}</>,<>{"−0.364286"}</>],[<>{"3"}</>,<>{"−0.85"}</>,<>{"7.2"}</>,<>{"6.35"}</>,<>{"10.75"}</>,<>{"0.443023"}</>]]} />
+<Prose>{"How far does one write pull the estimate? The dashed line marks the estimate, and a bigger disc means more surviving weight. Give write 1 a larger weight, or keep less of the old totals."}</Prose>
 
-<Prose>{"At step three, the surviving weights on the original candidates are "}<code>{"[0.25, 1.5, 9]"}</code>{". Their sum is "}<code>{"10.75"}</code>{". The latest candidate supplies about "}<code>{"83.72%"}</code>{" of that mass. The estimate before the output gate is "}<code>{"6.35/10.75 ≈ 0.590698"}</code>{", between the smallest and largest candidates. The output gate then scales it to "}<code>{"0.443023"}</code>{"."}</Prose>
+<LedgerLab />
 
-<Prose>{"This picture explains revision. A large new write can dominate surviving evidence without requiring the raw candidate itself to be large. It also explains interference: one scalar remembers a weighted aggregate, not a recoverable list of all individual observations."}</Prose>
+<Prose>{"Set all three candidates to the same value. The estimate then equals that value, whatever the weights are. All the evidence agrees. With an output gate of 0.8 and three candidates of 0.6, every output is 0.48. Closing the output gate hides the estimate, but it does not erase the content."}</Prose>
 
-<Prose>{"Expanding the recurrence makes the history explicit:"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"w_{t,j}=i_j\\prod_{\\ell=j+1}^{t}f_\\ell,\\qquad\n\\frac{c_t}{n_t}=\\frac{\\sum_{j=1}^{t}w_{t,j}z_j}{\\sum_{j=1}^{t}w_{t,j}}."}</MathBlock></div>
-
-<Prose>{"The empty product for "}<code>{"j=t"}</code>{" equals one. A new write is not immediately multiplied by its own step's forget gate; that gate affects what was already stored. The nonnegative normalized weights sum to one. This convex-average interpretation applies to this scalar recurrence with empty initialization; it will not transfer unchanged to the signed matrix read."}</Prose>
-
-<Prose>{"Change one candidate or its evidence weight and follow the retained contributions. Selecting an observation edits that complete record; it does not reset the history."}</Prose>
-
-<ScalarFlowLab part="evidence" />
-
-<Prose>{"The selected observation also has a retention factor; the output gate controls exposure after the estimate is formed. These controls use the same history you just edited."}</Prose>
-
-<ScalarFlowLab part="exposure" />
+<Prose>{"Here is a second case, with a different forget gate at each step. The candidates are −0.4, 0.7 and −0.2, the weights 2, 1 and 5, the kept shares 0.8, 0.6 and 0.4, and the output gate is 0.8. The last output is −0.124. Weaken the last write from 5 to 0.5 and it becomes −0.007, because the earlier positive candidate now counts for more."}</Prose>
 
 <H3>{"Where learning enters"}</H3>
 
-<Prose>{"We can calculate one coordinate now. How does the actual model choose the next write for many coordinates? Trace hidden outputs through learned connections into gates."}</Prose>
+<Prose>{"The learned maps mix channels before the gates act. A "}<strong>{"channel"}</strong>{" is one coordinate of the state, and a "}<strong>{"head"}</strong>{" is a group of channels with its own recurrent weights. The grid shows which old outputs can influence which gate scores in a model with two heads of three channels."}</Prose>
 
-<ScalarMixingFigure />
+<HeadsFigure />
 
-<Prose>{"A channel is one numerical coordinate. Input coordinates and the previous hidden coordinates enter weighted sums that produce candidate and gate scores. Connections inside one head can cross between channels. A head is a group of channels with its own recurrent mixing; the diagram marks where another head has no cross-head recurrent connection. The later content and mass update remains coordinatewise. This distinguishes mixing while producing gates from multiplying already-produced gate values."}</Prose>
+<Prose>{"Scores 1–3 can use all three outputs of the first head, and none of the second. The later updates of "}<M>{"c"}</M>{" and "}<M>{"n"}</M>{" work on each channel separately, but the cell does not treat channels as independent, because the scores have already mixed them."}</Prose>
 
-<Prose>{"For a vector of channels, each gate has input and recurrent weight matrices. Pointwise multiplication in the later state update does not imply that the whole cell treats every feature independently: the gate projections already mixed hidden coordinates inside their head."}</Prose>
-
-<Prose>{"The next gates depend on a hidden state that depends on previous gates. That dependency matters when we discuss parallel training. It also enables input-conditioned state transitions beyond a fixed decay of past input projections."}</Prose>
+<Prose>{"The next gates depend on "}<M>{"h"}</M>{", which depends on the previous gates. So what the cell keeps and adds can depend on everything it has read, not only on a fixed decay of past inputs. Section 5 shows why this matters for parallel training."}</Prose>
 
 <H2>{"3. Stabilization changes the representation, not the answer"}</H2>
 
-<Prose>{"Those weighted totals may grow very large. Can we change their numerical scale while preserving their ratio? Both totals must move together."}</Prose>
+<Prose>{"Exponential write weights can make both totals enormous. Can we store smaller numbers and keep the same ratio? Divide both totals by the same factor."}</Prose>
 
-<ScalarScaleFigure />
+<ScaleFigure />
 
-<Prose>{"The two rails carry the same content and mass under different units. At step two both raw totals are divided by three; at step three both are divided by nine. The ratio and exposed output remain unchanged. The scale has to be stored too, because the next old contribution and new write must be expressed in the same units. A log-scale records the multiplier without forming a huge exponential."}</Prose>
+<Prose>{"At step 2 both totals are divided by 3, and at step 3 by 9. The ratio does not change. The factor must be stored too, because the next write has to be expressed in the same units. Storing its logarithm "}<M>{"m"}</M>{" avoids ever forming a huge number."}</Prose>
 
-<Prose>{"Exponential write weights are convenient mathematically but dangerous to form directly when their log-weights are very large. We can preserve the answer while storing rescaled totals."}</Prose>
+<Prose>{"Let "}<M>{"c'_t=e^{-m_t}c_t"}</M>{" and "}<M>{"n'_t=e^{-m_t}n_t"}</M>{". The shared factor cancels in "}<M>{"c'_t/n'_t"}</M>{". Choose the new log-scale"}</Prose>
 
-<Prose>{"Let "}<code>{"c'_t=e^(−m_t)c_t"}</code>{" and "}<code>{"n'_t=e^(−m_t)n_t"}</code>{". The shared scale cancels in "}<code>{"c'_t/n'_t"}</code>{". Choose a new log-scale"}</Prose>
+<div className="neural-equation"><MathBlock>{"m_t=\\max\\{\\log f_t+m_{t-1},\\;a_t\\}"}</MathBlock></div>
 
-<div className="neural-equation"><MathBlock>{"m_t=\\max\\{\\log f_t+m_{t-1},\\ a_t\\},"}</MathBlock></div>
+<Prose>{"and then compute"}</Prose>
 
-<Prose>{"then compute"}</Prose>
+<div className="neural-equation"><MathBlock>{"f'_t=e^{\\log f_t+m_{t-1}-m_t}"}</MathBlock><MathBlock>{"i'_t=e^{a_t-m_t}"}</MathBlock><MathBlock>{"c'_t=f'_t\\,c'_{t-1}+i'_t\\,z_t"}</MathBlock><MathBlock>{"n'_t=f'_t\\,n'_{t-1}+i'_t"}</MathBlock><MathBlock>{"h_t=o_t\\,c'_t/n'_t"}</MathBlock></div>
 
-<div className="neural-equation"><MathBlock>{"f'_t=e^{\\log f_t+m_{t-1}-m_t},\\qquad\ni'_t=e^{a_t-m_t},"}</MathBlock></div>
+<Prose>{"Neither exponent is ever positive, and for ordinary finite inputs one of the two factors equals 1. For the same three writes the stored numbers are:"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"c'_t=f'_t c'_{t-1}+i'_t z_t,\\qquad\nn'_t=f'_t n'_{t-1}+i'_t,\\qquad\nh_t=o_t c'_t/n'_t."}</MathBlock></div>
+<Table caption="The stored state at each step" headings={[<>{"Step"}</>, <><M>{"m_t"}</M></>, <><M>{"i'_t"}</M></>, <><M>{"f'_t"}</M></>, <><M>{"c'_t"}</M></>, <><M>{"n'_t"}</M></>, <><M>{"h_t"}</M></>]} rows={[[<>{"1"}</>, <>{"0"}</>, <>{"1"}</>, <>{"0.5"}</>, <>{"0.2"}</>, <>{"1"}</>, <>{"0.150"}</>], [<>{"2"}</>, <>{"ln 3"}</>, <>{"1"}</>, <>{"1/6"}</>, <>{"−0.567"}</>, <>{"1.167"}</>, <>{"−0.364"}</>], [<>{"3"}</>, <>{"ln 9"}</>, <>{"1"}</>, <>{"1/6"}</>, <>{"0.706"}</>, <>{"1.194"}</>, <>{"0.443"}</>]]} />
 
-<Prose>{"Each exponent used for a stabilized gate is nonpositive. At least one of the two stabilized gate factors is one, except at limiting or invalid inputs. This avoids constructing a huge common multiplier. A stabilized write equal to one does not mean that the underlying raw write was one or that the model secretly replaced exponential gating with sigmoid gating."}</Prose>
+<Prose>{"The column of ones does not mean that the three writes were equally strong. Each "}<M>{"i'_t"}</M>{" is measured in its own step's units. Nor has the exponential gate turned into a sigmoid."}</Prose>
 
-<Prose>{"For the three-step example, the stabilized states are:"}</Prose>
+<Prose>{"What happens if every write weight grows at once? Adding a number to every log-weight multiplies both totals by the same factor."}</Prose>
 
-<NeuralTable caption={"3. Stabilization changes the representation, not the answer"} headers={[<>{"Step"}</>,<>{""}<code>{"m_t"}</code>{""}</>,<>{""}<code>{"i'_t"}</code>{""}</>,<>{""}<code>{"f'_t"}</code>{""}</>,<>{""}<code>{"c'_t"}</code>{""}</>,<>{""}<code>{"n'_t"}</code>{""}</>,<>{"Output"}</>]} rows={[[<>{"1"}</>,<>{"0"}</>,<>{"1"}</>,<>{"0.5"}</>,<>{"0.2"}</>,<>{"1"}</>,<>{"0.150000"}</>],[<>{"2"}</>,<>{""}<code>{"ln 3"}</code>{""}</>,<>{"1"}</>,<>{""}<code>{"1/6"}</code>{""}</>,<>{"−0.566667"}</>,<>{"1.166667"}</>,<>{"−0.364286"}</>],[<>{"3"}</>,<>{""}<code>{"ln 9"}</code>{""}</>,<>{"1"}</>,<>{""}<code>{"1/6"}</code>{""}</>,<>{"0.705556"}</>,<>{"1.194444"}</>,<>{"0.443023"}</>]]} />
+<ScaleLab />
 
-<Prose>{"At step two, divide both raw totals by three. At step three, divide both raw totals by nine. Comparing "}<code>{"i'_2"}</code>{" and "}<code>{"i'_3"}</code>{" directly would compare numbers expressed under different scales. Their equality does not erase the original write-weight ratio."}</Prose>
+<Prose>{"This freedom belongs to the scalar ledger when it starts empty. A matrix read has a fixed floor, so it needs more care, as section 4 shows."}</Prose>
 
-<Prose>{"The max state need not increase monotonically: sufficiently strong forgetting and a smaller new write can lower the relevant scale. It must travel with the memory across a sequence boundary. Resetting only "}<code>{"m"}</code>{", or only "}<code>{"n"}</code>{", produces a different state."}</Prose>
+<Prose>{"The scale "}<M>{"m"}</M>{" can also fall, when forgetting is strong and the new write is small. It belongs to the memory and must travel with it across a sequence boundary. Resetting only "}<M>{"m"}</M>{", or only "}<M>{"n"}</M>{", gives a different memory."}</Prose>
 
-<Prose>{"Starting with "}<code>{"n_0=1"}</code>{" would insert a zero-valued unit of prior mass if "}<code>{"c_0=0"}</code>{". That can be an intentional model, but it is not the empty ledger. With finite positive first write, the empty ledger acquires a positive denominator immediately. An implementation still needs a defined response to nonfinite inputs; adding arbitrary epsilon to every formula is not a substitute for choosing the intended operator."}</Prose>
-
-<H3>{"Change the evidence in the same memory"}</H3>
-
-<Prose>{"As a second worked comparison, use candidates "}<code>{"[-0.4, 0.7, −0.2]"}</code>{", weights "}<code>{"[2,1,5]"}</code>{", retention "}<code>{"[0.8,0.6,0.4]"}</code>{" and output gate "}<code>{"0.8"}</code>{". Compare the final output before and after weakening the last write from five to "}<code>{"0.5"}</code>{"."}</Prose>
-
-<Prose>{"The original final output is about "}<code>{"−0.124082"}</code>{"; after that edit it is about "}<code>{"−0.006957"}</code>{". Earlier positive content has more influence. Now set every candidate to "}<code>{"0.6"}</code>{". Changing positive write weights and retention does not change the normalized estimate; with output gate "}<code>{"0.8"}</code>{", every output is "}<code>{"0.48"}</code>{". This is a useful null experiment: the weights changed, but all the available evidence agreed."}</Prose>
-
-<Prose>{"Return to the history you edited in the scalar investigations. The next view changes only its numerical representation: a common shift of every write log-weight rescales all raw weights together, leaving their normalized ratio unchanged. The displayed raw reference is omitted when forming its exponential would overflow; the stabilized answer remains inspectable."}</Prose>
-
-<ScalarFlowLab part="scale" />
-
-<Prose>{"The scale shift null is a property of this normalized scalar read from an empty ledger. It is not a blanket invariance of every downstream architecture or of the matrix read's fixed floor."}</Prose>
-
-<Prose>{"How does the history change when a complete observation moves? Add, remove or reverse records together with their gates; these are operations on your current values."}</Prose>
-
-<ScalarFlowLab part="history" />
-
-<Prose>{"If every candidate agrees, positive evidence weights cannot change that estimate. Closing only the output gate suppresses exposure without erasing content."}</Prose>
-
-<ScalarFlowLab part="null" />
-
-<Prose>{"Keep a reference before changing more than one value; the pin retains every entered candidate, gate and common shift."}</Prose>
-
-<ScalarFlowLab part="compare" />
+<Prose>{"Starting with "}<M>{"n_0=1"}</M>{" and "}<M>{"c_0=0"}</M>{" would put one unit of weight on the value 0. That is a possible model, but it is not an empty ledger. An empty ledger gets a positive denominator from its first write, so it needs no small constant in the division. A program still needs a rule for infinite or missing inputs. A small constant added to every formula is not such a rule."}</Prose>
 
 <H3>{"A learned write, one gradient step at a time"}</H3>
 
-<Prose>{"Rescaling preserves an answer. Learning changes it deliberately: how does the error tell a write weight which way to move? We now isolate a new two-candidate example, −0.2 and +0.8."}</Prose>
+<Prose>{"Rescaling keeps an answer. Learning changes it on purpose. How does an error tell a write weight which way to move? Take two candidates, −0.2 and 0.8. Half of the first write survives, so the memory holds content −0.1 and weight 0.5. The second write has log-weight "}<M>{"\\theta"}</M>{", and the target is 0.7."}</Prose>
 
 <GateLearningFigure />
 
-<Prose>{"The old −0.2 candidate retains mass 0.5. The new +0.8 candidate receives write weight exp(θ). The quotient produces the prediction, then half squared error compares it with target 0.7. Orange dashed arrows trace the derivative backwards through those same operations. Increasing the newer weight moves the estimate toward +0.8. The loss curve shows the checked gradient step, not a newly trained digit model."}</Prose>
+<Prose>{"Read the grey arrows from top to bottom. With "}<M>{"\\theta=0"}</M>{" the write weight is 1, the prediction is 0.7 ÷ 1.5 = 0.467 and the loss is 0.027. The orange dashed line carries the slope back: the loss falls by about 0.052 for each unit of "}<M>{"\\theta"}</M>{". In formulas:"}</Prose>
 
-<Prose>{"Suppose the two candidates are "}<code>{"−0.2"}</code>{" and "}<code>{"0.8"}</code>{", the first write is one, retention at step two is "}<code>{"0.5"}</code>{", and the second write is "}<code>{"e^θ"}</code>{". Expose the normalized output directly and ask it to approach target "}<code>{"0.7"}</code>{":"}</Prose>
+<div className="neural-equation"><MathBlock>{"y(\\theta)=\\frac{-0.1+0.8e^\\theta}{0.5+e^\\theta}"}</MathBlock><MathBlock>{"\\frac{dy}{d\\theta}=\\frac{0.5e^\\theta}{(0.5+e^\\theta)^2}"}</MathBlock><MathBlock>{"\\frac{dL}{d\\theta}=(y-0.7)\\frac{dy}{d\\theta}"}</MathBlock></div>
 
-<div className="neural-equation"><MathBlock>{"y(\\theta)=\\frac{-0.1+0.8e^\\theta}{0.5+e^\\theta},\\qquad\nL=\\tfrac12(y-0.7)^2."}</MathBlock></div>
+<Prose>{"A gradient step with learning rate 0.5 raises "}<M>{"\\theta"}</M>{" to 0.026 and the prediction to 0.472, and lowers the loss from 0.0272 to 0.0259. The target asks for a stronger second write. Repeating the step moves "}<M>{"\\theta"}</M>{" along the loss curve."}</Prose>
 
-<Prose>{"At "}<code>{"θ=0"}</code>{", "}<code>{"y=0.466667"}</code>{". Differentiating the quotient gives"}</Prose>
+<GateCurveFigure />
 
-<div className="neural-equation"><MathBlock>{"\\frac{dy}{d\\theta}=\\frac{0.5e^\\theta}{(0.5+e^\\theta)^2},\\qquad\n\\frac{dL}{d\\theta}=(y-0.7)\\frac{dy}{d\\theta}\\approx-0.051852."}</MathBlock></div>
-
-<Prose>{"A gradient-descent step with learning rate "}<code>{"0.5"}</code>{" raises "}<code>{"θ"}</code>{" to "}<code>{"0.025926"}</code>{", raises the prediction to "}<code>{"0.472403"}</code>{", and lowers the loss from "}<code>{"0.027222"}</code>{" to "}<code>{"0.025900"}</code>{". The target has encouraged a stronger write of the second candidate. In a trained network the same chain rule reaches the matrices that produced the candidates and gates. Stabilization should preserve that calculation; it does not replace optimization or gradient clipping."}</Prose>
+<Prose>{"In a trained network the same chain rule reaches the matrices that produce the candidates and gates. Rescaling must leave these gradients unchanged. It does not replace the optimizer or gradient clipping."}</Prose>
 
 <H2>{"4. mLSTM gives memory an address space"}</H2>
 
-<Prose>{"One scalar blends every observation into the same total. How can different addresses leave different associations? Multiply a key vector by a value vector to draw a matrix of products."}</Prose>
+<Prose>{"One scalar blends every observation into the same total. How can different addresses hold different things? Compare the two cells. They share one layout, read from top to bottom."}</Prose>
 
-<OuterProductFigure />
+<CellPairFigure />
 
-<Prose>{"The key is the address description: its two coordinates label rows. The value is the content: its two coordinates label columns. Each cell multiplies its row key by its column value. The resulting four numbers are an outer product. Retention scales the old matrix; the write weight scales this new product; corresponding cells then add. The stored normalizer follows the same key/retention/write path without multiplying a value. Our key-by-value storage is the transpose of the original paper’s value-by-key notation, with the same operation."}</Prose>
+<Prose>{"The mLSTM replaces the candidate "}<M>{"z"}</M>{" with three learned vectors. A "}<strong>{"key"}</strong>{" "}<M>{"k"}</M>{" says where to write, a "}<strong>{"value"}</strong>{" "}<M>{"v"}</M>{" says what to write, and a "}<strong>{"query"}</strong>{" "}<M>{"q"}</M>{" asks the memory for the values whose keys match. Key and value meet in a product, "}<M>{"k\\otimes v"}</M>{", which the input gate "}<M>{"i"}</M>{" scales. The memory is a matrix "}<M>{"C"}</M>{" with a normalizing vector "}<M>{"n"}</M>{". In both cells, "}<M>{"n"}</M>{" is updated with the same gates "}<M>{"f"}</M>{" and "}<M>{"i"}</M>{" as the content. The query reads both, and the output gate "}<M>{"o"}</M>{" scales the result."}</Prose>
 
-<Prose>{"In a learned model, separate projections produce the key and value from the current input. A third projected vector, the "}<strong>{"query"}</strong>{", asks for values whose keys align with it. First inspect the write; then the next drawing will trace a query through the resulting memory."}</Prose>
+<Prose>{"One wire is missing. The sLSTM sends its last output "}<M>{"h"}</M>{" back to the learned maps. The mLSTM does not, so all its keys, values, queries and gates can be computed from the inputs at once. The original paper draws value rows and key columns; this lesson uses key rows and value columns, with the same operation."}</Prose>
 
-<Prose>{"Use one matrix head. Keys and queries have "}<code>{"d_k"}</code>{" coordinates; values have "}<code>{"d_v"}</code>{". Throughout this lesson, "}<code>{"C"}</code>{" has "}<strong>{"key rows and value columns"}</strong>{", shape "}<code>{"d_k × d_v"}</code>{". Writing a key and value forms their outer product:"}</Prose>
+<Prose>{"How does one write fill the matrix? Each cell is its row's key number times its column's value number."}</Prose>
 
-<div className="neural-equation"><MathBlock>{"C_t=f_t C_{t-1}+i_t k_t v_t^\\top,\\qquad\nn_t=f_t n_{t-1}+i_t k_t."}</MathBlock></div>
+<OuterFigure />
 
-<Prose>{"The outer product contains one product for every key-coordinate/value-coordinate pair. For key "}<code>{"[1,0]"}</code>{" and value "}<code>{"[2,−1]"}</code>{", it is "}<code>{"[[2,−1],[0,0]]"}</code>{". The write changes the first key row. For a general key, it spreads information across rows."}</Prose>
+<Prose>{"The key [1, 0] puts the value in the first row only. The key [0.5, 1] spreads it over both rows. This grid of products is an "}<strong>{"outer product"}</strong>{". With key width "}<M>{"d_k"}</M>{" and value width "}<M>{"d_v"}</M>{":"}</Prose>
 
-<Prose>{"Change the address coordinates and inspect which outer-product rows change. The value and all earlier writes stay as you entered them."}</Prose>
+<div className="neural-equation"><MathBlock>{"C_t=f_t\\,C_{t-1}+i_t\\,k_t v_t^\\top"}</MathBlock><MathBlock>{"n_t=f_t\\,n_{t-1}+i_t\\,k_t"}</MathBlock></div>
 
-<MatrixFlowLab part="keys" />
-
-<Prose>{"Now change its content while holding the same address. The two content coordinates label the matrix columns."}</Prose>
-
-<MatrixFlowLab part="values" />
+<Prose>{"The normalizer follows the same path, without a value."}</Prose>
 
 <H3>{"Three writes, then read an earlier address"}</H3>
 
-<Prose>{"Now use that matrix for three writes, then ask for the first address again. Each grid is the actual state after its labelled step."}</Prose>
+<Prose>{"Now write three values: [2, −1], then [0, 3], then [4, 1]. The first and the third use the same key. Each step keeps half of the old matrix."}</Prose>
 
-<MatrixWorkedFigure />
+<MatrixWritesFigure />
 
-<Prose>{"The first key [1,0] writes [2,−1] into key row one. The second key [0,1] writes [0,3] into row two while retaining half of row one. The third key [1,0] writes twice [4,1] into row one after another half-retention. A query [1,0] selects row one in the matrix read; the normalizer follows the matching address accumulation. The picture displays the numerator vector, signed mass, one denominator and resulting read separately."}</Prose>
+<Prose>{"Ask for each value right after it is written. After write 1 the key [1, 0] returns [2, −1], and after write 2 the key [0, 1] returns [0, 3]."}</Prose>
 
-<Prose>{"Before output gating and the surrounding normalization layer, read"}</Prose>
+<Prose>{"The third write adds twice [4, 1] to the first row. The older value is still there with weight 0.25, against 2 for the newer one. The second row, written under the other key, only fades. This is not a dictionary assignment: nothing is replaced. Nor does a write first subtract what is already stored there, as a delta rule would. One forget gate per head shrinks every old association together, so it cannot keep one and erase another. Separate heads have separate gates."}</Prose>
 
-<div className="neural-equation"><MathBlock>{"r_t=\\frac{C_t^\\top q_t}{\\max\\{|n_t^\\top q_t|,1\\}}."}</MathBlock></div>
+<Prose>{"To read, multiply each row by the matching query number, add the rows, and divide by one shared number:"}</Prose>
 
-<Prose>{"The numerator has "}<code>{"d_v"}</code>{" coordinates. The dot product in the denominator is a scalar. In a learned model we scale a projected query by "}<code>{"1/√d_k"}</code>{" before this formula, exactly once. The hand examples use already-scaled queries so that the arithmetic is transparent."}</Prose>
+<div className="neural-equation"><MathBlock>{"r_t=\\frac{C_t^\\top q_t}{\\max\\{|n_t^\\top q_t|,\\,1\\}}"}</MathBlock></div>
 
-<Prose>{"Why does a query retrieve anything? Substituting the accumulated writes gives"}</Prose>
+<Prose>{"The top has "}<M>{"d_v"}</M>{" numbers and the bottom is one number, shared by all of them."}</Prose>
 
-<div className="neural-equation"><MathBlock>{"C_t^\\top q_t=\\sum_{j\\le t}w_{t,j}v_j(k_j^\\top q_t)."}</MathBlock></div>
+<Prose>{"Change the question or the third key and follow the read. The lab starts with the query [1, 0], which asks for the first address."}</Prose>
 
-<Prose>{"The alignment "}<code>{"k_j^T q_t"}</code>{" multiplies the contribution of the associated value. An orthogonal key contributes zero to that query's numerator. Similar keys can interfere because their values contribute together. The matrix keeps an aggregate of outer products, not a slot for every original item."}</Prose>
+<ReadLab />
 
-<Prose>{"Start empty; let every retention factor be "}<code>{"0.5"}</code>{"."}</Prose>
+<Prose>{"The first answer is [3.78, 0.78], close to the newest value [4, 1]. Set the query to [0, 1] to read the second address instead. A query of [0, 0] returns zeros: the total is 0 and the floor of 1 divides. If all stored values were 0, every read would be 0 too, although the keys and the normalizer would still hold numbers. Reverse the third key to [−1, 0]: the third write now subtracts 2 × [4, 1] from the first row of the matrix instead of adding it, and the read becomes [−4.29, −1.29]."}</Prose>
 
-<NeuralTable caption={"Three writes, then read an earlier address"} headers={[<>{"Step"}</>,<>{"Key"}</>,<>{"Value"}</>,<>{"Write weight"}</>,<>{"Query"}</>]} rows={[[<>{"1"}</>,<>{""}<code>{"[1,0]"}</code>{""}</>,<>{""}<code>{"[2,−1]"}</code>{""}</>,<>{"1"}</>,<>{""}<code>{"[1,0]"}</code>{""}</>],[<>{"2"}</>,<>{""}<code>{"[0,1]"}</code>{""}</>,<>{""}<code>{"[0,3]"}</code>{""}</>,<>{"1"}</>,<>{""}<code>{"[0,1]"}</code>{""}</>],[<>{"3"}</>,<>{""}<code>{"[1,0]"}</code>{""}</>,<>{""}<code>{"[4,1]"}</code>{""}</>,<>{"2"}</>,<>{""}<code>{"[1,0]"}</code>{""}</>]]} />
+<Prose>{"Why does a query retrieve anything? Put the stored writes into the formula:"}</Prose>
 
-<MatrixAccumulationFigure />
+<div className="neural-equation"><MathBlock>{"C_t^\\top q_t=\\sum_{j\\le t}w_{t,j}\\,v_j\\,(k_j^\\top q_t)"}</MathBlock></div>
 
-<Prose>{"At the later third write the drawing retains half of step two’s grid, adds twice the [1,0]⊗[4,1] product and obtains the final grid. First check the earlier reads so that this accumulation has a history."}</Prose>
-
-<Prose>{"The first read returns "}<code>{"[2,−1]"}</code>{". The second matrix is "}<code>{"[[1,−0.5],[0,3]]"}</code>{", with "}<code>{"n=[0.5,1]"}</code>{". Query "}<code>{"[0,1]"}</code>{" selects its second key row and returns "}<code>{"[0,3]"}</code>{"."}</Prose>
-
-<Prose>{"At step three,"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"C_3=\\begin{bmatrix}8.5&1.75\\\\0&1.5\\end{bmatrix},\\qquad\nn_3=\\begin{bmatrix}2.25\\\\0.5\\end{bmatrix}."}</MathBlock></div>
-
-<Prose>{"The query reads the first row: numerator "}<code>{"[8.5,1.75]"}</code>{", denominator "}<code>{"2.25"}</code>{", output approximately "}<code>{"[3.777778,0.777778]"}</code>{". The newer "}<code>{"[4,1]"}</code>{" dominates, but the older value has not been deleted. Its surviving weight is "}<code>{"0.25"}</code>{"; the latest weight is two."}</Prose>
-
-<Prose>{"This is an additive association update. It is not a dictionary assignment, and it is not a delta-rule update that explicitly subtracts the current prediction at an address before writing a correction. One scalar forget gate per head also scales every old association in that head together. It cannot retain one old key and erase another at that same step merely by changing this scalar."}</Prose>
+<Prose>{"Each value counts in proportion to the match "}<M>{"k_j^\\top q_t"}</M>{" between its key and the query. A key at right angles to the query contributes nothing. Similar keys interfere, because their values are added together. The matrix keeps one sum of products, not a place for every item. In a trained model the query is first divided by "}<M>{"\\sqrt{d_k}"}</M>{", exactly once. The small examples here use queries that are already scaled."}</Prose>
 
 <H3>{"Signed retrieval is not softmax attention"}</H3>
 
-<Prose>{"The scalar estimate was a positive-weight average. Does a signed address match still obey that bound? Change to two opposite keys so their normalizing masses cancel."}</Prose>
+<Prose>{"The scalar estimate was an average with positive weights, so it stayed between the candidates. Does a matrix read stay between its stored values? Try two opposite keys, +1 and −1, with values 2 and −1, and ask with the query +1."}</Prose>
 
 <SignedReadFigure />
 
-<Prose>{"Query +1 aligns positively with key +1 and negatively with key −1. The signed content contributions are 2 and +1, because the second value is −1. They sum to 3. The signed normalizing contributions are +1 and −1, which sum to zero. The denominator floor is one, so the returned value is 3, outside the written value interval [−1,2]. Address coefficients are not probabilities."}</Prose>
-
-<Prose>{"A negative dot product reverses a value’s contribution. The signed coefficients in the drawing cannot be called attention probabilities: they neither stay nonnegative nor normalize to a sum of one."}</Prose>
-
-<Prose>{"The denominator prevents division by a signed sum near zero, but it does not make the read universally bounded by the stored value magnitudes. An outer-product memory is sometimes called a covariance-style memory; it is not automatically an empirical centered covariance matrix. Learned projections and biases matter."}</Prose>
+<Prose>{"The second match is negative, so it turns −1 into +1. The products add up to 3, but the matches add up to 0. The floor of 1 takes over as divisor, and the read is 3. That lies outside the written values. So these matches are not attention probabilities: they can be negative and need not add up to 1. The floor prevents a division by nearly nothing. It does not keep the read within the stored values. Such a memory is sometimes called covariance-style, but it is not automatically the covariance of the data: its keys and values come from learned maps with biases."}</Prose>
 
 <H3>{"The stabilization detail that changes the answer"}</H3>
 
-<Prose>{"We already rescaled a scalar quotient. Why does a matrix read need one extra correction? Switch explicitly to one write with key0.25, value4, query0.5 and write log-weight2. Draw its fixed denominator floor under the same change of units."}</Prose>
+<Prose>{"We rescaled the scalar ledger without changing its answer. The matrix read needs one extra step, because its floor of 1 is a fixed number. Take one write with key 0.25, value 4, query 0.5 and log-weight 2. Thick cells mark the larger of match and floor, which divides."}</Prose>
 
-<MatrixFloorFigure />
+<FloorFigure />
 
-<Prose>{"In this isolated one-write example, the raw numerator is 3.694528 and the signed mass is 0.923632. The raw unit floor controls the denominator. Dividing the stored numerator and mass by exp(2) gives 0.5 and 0.125; the floor must also become exp(−2), about 0.135335. The correct read stays 3.694528. Leaving the floor at one instead returns 0.5. This is a changed operator, not rounding error."}</Prose>
+<Prose>{"The stored total and match are "}<M>{"e^2"}</M>{" times smaller than the raw ones, so the floor must shrink by the same factor. Then the read stays 3.695. A floor left at 1 returns 0.5. That is a different operation, not a rounding error. With the same "}<M>{"m"}</M>{" as before:"}</Prose>
 
-<Prose>{"For the exponential variant, use the same "}<code>{"m"}</code>{", "}<code>{"i'"}</code>{" and "}<code>{"f'"}</code>{" idea as before, storing "}<code>{"C'=e^(−m)C"}</code>{" and "}<code>{"n'=e^(−m)n"}</code>{". Now the correct read is"}</Prose>
+<div className="neural-equation"><MathBlock>{"r=\\frac{C'^\\top q}{\\max\\{|n'^\\top q|,\\,e^{-m}\\}}"}</MathBlock></div>
 
-<div className="neural-equation"><MathBlock>{"r=\\frac{C'^\\top q}{\\max\\{|n'^\\top q|,e^{-m}\\}}."}</MathBlock></div>
-
-<Prose>{"Both the variable normalizer and the fixed raw floor must be represented in the new scale. Keeping a floor of one after rescaling changes the operator."}</Prose>
-
-<Prose>{"This is why two implementations agreeing with each other is not sufficient if both copied the same formula error. Compare each to the intended mathematical operator on a case where the floor actually controls the answer."}</Prose>
+<Prose>{"Two implementations can share this mistake and agree with each other. Test a case in which the floor decides the answer."}</Prose>
 
 <H3>{"Deeper branch: which part of the read receives the gradient?"}</H3>
 
-<Prose>{"The matrix floor changed the forward answer. How does it change learning? Keep the same read circuit and send a small loss change backwards through it. We explicitly switch to C=[[2,−1],[0.5,3]], n=[0.5,0.2] and floor one so that both branches can be worked with small numbers."}</Prose>
+<Prose>{"The floor changes the answer. How does it change learning? Use "}<M>{"C=[[2,-1],[0.5,3]]"}</M>{", "}<M>{"n=[0.5,0.2]"}</M>{" and a floor of 1, and send a gradient back through the read. Each panel runs from top to bottom."}</Prose>
 
-<MatrixDerivativeFigure />
+<ReadGradientFigure />
 
-<Prose>{"The numerator is the vector u=Cᵀq. The signed mass is s=nᵀq. The denominator is d=max(|s|,α), where α is the positive floor, and the read is r=u/d. The "}<strong>{"upstream derivative"}</strong>{" p tells us how much the loss changes per coordinate of r; use p=[1,−0.5] in the worked example. It could come from a classifier or another layer. We are differentiating this read, not inventing a different learning objective."}</Prose>
+<Prose>{"Let "}<M>{"u=C^\\top q"}</M>{", "}<M>{"s=n^\\top q"}</M>{" and "}<M>{"d=\\max(|s|,1)"}</M>{", so the read is "}<M>{"r=u/d"}</M>{". The "}<strong>{"upstream derivative"}</strong>{" "}<M>{"p"}</M>{" says how the loss changes with each number of "}<M>{"r"}</M>{". The panels use "}<M>{"p=[1,-0.5]"}</M>{". It could come from a classifier or from another layer. Dividing by "}<M>{"d"}</M>{" gives two backward routes:"}</Prose>
 
-<Prose>{"First divide p by d to get the numerator derivative. Then increasing d while holding u fixed changes the read by −u/d². This gives the two reverse rails:"}</Prose>
+<div className="neural-equation"><MathBlock>{"g_u=p/d"}</MathBlock><MathBlock>{"g_d=-p^\\top u/d^2"}</MathBlock></div>
 
-<div className="neural-equation"><MathBlock>{"g_u=p/d,\\qquad g_d=-p^Tu/d^2."}</MathBlock></div>
+<Prose>{"If "}<M>{"|s|"}</M>{" is smaller than the floor, a small change in the match leaves "}<M>{"d"}</M>{" alone, so "}<M>{"g_s=0"}</M>{". The query still receives a gradient through "}<M>{"u"}</M>{". If "}<M>{"|s|"}</M>{" is larger, "}<M>{"g_s"}</M>{" is "}<M>{"g_d"}</M>{" times the sign of "}<M>{"s"}</M>{", and both routes count. A negative match flips the sign of that route. The rest follows the rows and columns of the matrix:"}</Prose>
 
-<Prose>{"If |s| is smaller than the floor, a small mass change leaves the denominator unchanged. Consequently g_s=0; the read still depends on the query through its numerator. With q=[0.2,0.1], s=0.12, d=1 and r=[0.45,0.1]. The query derivative is [2.5,−1]. A zero denominator-path derivative does "}<strong>{"not"}</strong>{" mean a zero query derivative."}</Prose>
+<div className="neural-equation"><MathBlock>{"g_C=q\\,g_u^\\top,\\qquad g_n=q\\,g_s"}</MathBlock><MathBlock>{"g_q=C g_u+n\\,g_s"}</MathBlock></div>
 
-<Prose>{"If |s| exceeds the floor, the derivative of the denominator is the sign of s. Then g_s=g_d sign(s). With q=[2,1], s=1.2 and r=[3.75,0.833333…]. Numerator and denominator paths both contribute to the query derivative [0.694444… ,−1.388889…]. Negative mass has a different sign on the denominator path; the implementation checks it separately."}</Prose>
+<Prose>{"The first formula spreads each query number along one matrix row. The second sends the match's slope back into the normalizer. The last adds the query's two routes. The floor itself, call it "}<M>{"\\alpha"}</M>{", has slope "}<M>{"g_\\alpha=g_d"}</M>{" when it decides, and 0 otherwise. For a stored floor "}<M>{"\\alpha=e^{-m}"}</M>{", the slope for "}<M>{"m"}</M>{" along this route is "}<M>{"-\\alpha g_\\alpha"}</M>{"."}</Prose>
 
-<Prose>{"The remaining derivatives follow the same key-row/value-column picture:"}</Prose>
+<Prose>{"At "}<M>{"|s|=1"}</M>{" exactly, the two branches meet and there is no single derivative. Automatic differentiation picks one by convention. A numerical test there cannot confirm both sides, so the program rejects this case. A different "}<M>{"p"}</M>{" changes which numbers of the read the loss cares about. It does not change which branch decides. These lines compute the gradients in NumPy:"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"g_C=qg_u^T,\\qquad g_n=qg_s,\\qquad g_q=Cg_u+ng_s."}</MathBlock></div>
+<CodeBlock language="python" filename="read_gradient_excerpt.py" title="The two backward routes">{"numerator_gradient = upstream / denominator\ndenominator_gradient = -float(upstream @ numerator) / denominator**2\nmass_gradient = (denominator_gradient * np.sign(mass)\n                 if abs(mass) > floor else 0.0)\nquery_gradient = cell @ numerator_gradient + normalizer * mass_gradient"}</CodeBlock>
 
-<Prose>{"The first formula distributes each query coordinate across a row of the matrix. The second sends the scalar mass derivative back through the normalizer vector. The last adds the query's numerator and denominator routes. When the floor is active, g_α=g_d; otherwise it is zero. For a stored floor α=exp(−m), its own derivative with respect to m is −αg_α, before adding any other paths through a shared scale representation."}</Prose>
-
-<Prose>{"At |s|=α the maximum has a branch tie. A unique classical derivative is not guaranteed. Automatic-differentiation tools choose a convention for that operation; a symmetric finite difference at the tie cannot certify both one-sided derivatives. The program checks ordinary points in both branches and explicitly rejects the tie as a unique-gradient case."}</Prose>
-
-<CodeBlock language={"python"}>{"numerator_gradient = upstream / denominator\ndenominator_gradient = -float(upstream @ numerator) / denominator**2\nmass_gradient = (denominator_gradient * np.sign(mass)\n                 if abs(mass) > floor else 0.0)\nquery_gradient = cell @ numerator_gradient + normalizer * mass_gradient"}</CodeBlock>
-
-<Prose>{""}<a href={"/learn-code/xlstm-extended-lstm/matrix_read_gradients.py"}>{"Read and download matrix_read_gradients.py"}</a>{". Its complete NumPy vector-Jacobian product computes all C/n/q/floor derivatives without calling autograd. The comparison route constructs the identical Torch quotient and calls backward. Twenty-seven independent coordinate perturbations cover floor-active, positive-alignment-active and negative-alignment-active cases, alongside the tie check. No recurrent fit or pretrained model is needed. Change the downstream derivative vector too: it changes which returned value coordinates the loss cares about, not which branch the forward denominator chooses."}</Prose>
-
-<H3>{"Change an address without changing its value"}</H3>
-
-<Prose>{"Return to the matrix records you edited beside the outer-product drawing. Reverse the last key while keeping its value unchanged and inspect the resulting read. Inspect both the numerator and the normalizer before interpreting the final read. You can edit a key, a value, a query or a write weight independently."}</Prose>
-
-<Prose>{"Then zero every value. Reads must be zero although keys, normalizer and gate history can remain nonzero. Restore the values and try a zero query: its numerator is zero and its denominator is the floor. These null cases distinguish stored address geometry from the information it points to."}</Prose>
-
-<MatrixFlowLab part="query" />
-
-<Prose>{"How do write strength and retention affect those same addresses? Adjust just those two factors; raw and stabilized reads are compared without changing the operator."}</Prose>
-
-<MatrixFlowLab part="gates" />
-
-<Prose>{"Move whole records rather than separating keys from their values. The exact table keeps every entered coordinate inspectable."}</Prose>
-
-<MatrixFlowLab part="history" />
-
-<Prose>{"Test the signed address and zero-numerator cases using current edits. Negating the selected key leaves its value intact; zeroing its query makes that read zero; zeroing all values removes every content contribution."}</Prose>
-
-<MatrixFlowLab part="null" />
-
-<Prose>{"Save the entire matrix history, then compare changed final reads with that reference."}</Prose>
-
-<MatrixFlowLab part="compare" />
+<Prose>{"The complete program in section 6 compares them with PyTorch and with 27 small numerical changes."}</Prose>
 
 <H2>{"5. One matrix operation, several execution schedules"}</H2>
 
-<Prose>{"A query reads all surviving writes. Can we arrange those same coefficients in a time-by-time grid? We now use a seven-record fixture with three key coordinates and two value coordinates."}</Prose>
+<Prose>{"A read uses all surviving writes. Can we compute many reads at once? Put the weights in a grid: one row for each query, one column for each write. These seven records have three key numbers and two value numbers each."}</Prose>
 
-<CausalWorkedFigure />
+<CausalFigure />
 
-<Prose>{"Rows label query time; columns label write time. Crossed-out future cells contribute nothing. A visible coefficient multiplies the current query/key alignment by the write weight and only the retention factors after that write. The diagonal uses an empty retention product of one: a write is not forgotten by its own step. Summing each row’s signed contributions produces the recurrent answer when initialization is empty."}</Prose>
+<Prose>{"Row 5, outlined in white, belongs to the fifth query. Its five numbers say how much each of the first five values counts. A slash marks later writes. Multiplying this grid by the values gives all seven totals in one matrix product, and the row sums give the matches that divide them. The grid assumes a memory that started empty."}</Prose>
 
-<Prose>{""}<strong>{"Deeper branch."}</strong>{" You can proceed to the digit reader after understanding that a memory must be carried across chunks. This derivation explains why matrix-memory training can use large parallel operations while incremental inference updates a state."}</Prose>
+<Prose><strong>{"Going deeper."}</strong>{" For the digit reader it is enough to know that memory must be passed from chunk to chunk. The rest of this section shows why training can be parallel while reading step by step needs only the state."}</Prose>
 
-<Prose>{"For a head whose keys, values, queries and gates have already been computed from the layer input, define the causal write influence"}</Prose>
+<Prose>{"Each number is a match times the weight that survives:"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"g_{t,j}=\\begin{cases}i_j\\prod_{\\ell=j+1}^{t}f_\\ell,&j\\le t,\\\\0,&j>t.\\end{cases}"}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"g_{t,j}=i_j\\prod_{\\ell=j+1}^{t}f_\\ell\\quad(j\\le t)"}</MathBlock></div>
 
-<Prose>{"Collect queries, keys and values into row matrices "}<code>{"Q"}</code>{", "}<code>{"K"}</code>{", "}<code>{"V"}</code>{". If "}<code>{"A=(QK^T)⊙G"}</code>{", row "}<code>{"t"}</code>{" of "}<code>{"AV"}</code>{" is the raw read numerator. The raw denominator for that row is "}<code>{"max(|Σ_j A_tj|,1)"}</code>{". A triangular causal mask prevents future writes from contributing. This is a dense sequence formulation of the same recurrence, not ordinary row-softmax attention."}</Prose>
+<Prose>{"and "}<M>{"g_{t,j}=0"}</M>{" for later writes. For "}<M>{"j=t"}</M>{" the product is empty and equals 1: a write is not forgotten at its own step. With queries, keys and values as the rows of "}<M>{"Q"}</M>{", "}<M>{"K"}</M>{" and "}<M>{"V"}</M>{", the grid is "}<M>{"A=(QK^\\top)\\odot G"}</M>{", and row "}<M>{"t"}</M>{" of "}<M>{"AV"}</M>{" is the raw total. Row "}<M>{"t"}</M>{" is divided by "}<M>{"\\max(|\\sum_j A_{tj}|,1)"}</M>{". This is the same recurrence written all at once, not softmax attention."}</Prose>
 
-<Prose>{"For stability, form logarithmic influences with prefix sums of log retention:"}</Prose>
+<Prose>{"For large weights, work with logarithms and prefix sums:"}</Prose>
 
-<div className="neural-equation"><MathBlock>{"\\log g_{t,j}=a_j+F_t-F_j,\\qquad F_t=\\sum_{\\ell=1}^{t}\\log f_\\ell."}</MathBlock></div>
+<div className="neural-equation"><MathBlock>{"\\log g_{t,j}=a_j+F_t-F_j"}</MathBlock><MathBlock>{"F_t=\\sum_{\\ell=1}^{t}\\log f_\\ell"}</MathBlock></div>
 
-<Prose>{"The diagonal has no retention factor because "}<code>{"F_t−F_t=0"}</code>{". Mask future entries to negative infinity, subtract the largest valid log influence in each row, and exponentiate. The denominator's unit floor becomes "}<code>{"exp(−row_scale)"}</code>{", just as in the recurrent formulation."}</Prose>
-
-<Prose>{"This dense form materializes a "}<code>{"T×T"}</code>{" matrix. It is a useful mathematical reference, but defeats the memory goal for very long sequences. A third schedule uses chunks."}</Prose>
+<Prose>{"Set later writes to minus infinity, subtract the largest value in each row before taking exponentials, and scale that row's floor of 1 by the same factor. The full grid has "}<M>{"T\\times T"}</M>{" numbers. For long sequences that defeats the purpose of a small memory, so practical code uses chunks."}</Prose>
 
 <H3>{"A chunk has old memory and new local writes"}</H3>
 
-<Prose>{"The triangular grid assumed empty initialization. What crosses a chunk boundary when there is earlier memory? The next drawing switches explicitly to a nonzero3×2 incoming matrix and three-coordinate normalizer, then applies the first record from the same seven-record fixture. Follow old memory and new local writes on separate rails."}</Prose>
+<Prose>{"What crosses a chunk boundary? Suppose a chunk begins with a memory that is not empty. Its first query collects one contribution from the old memory and one from the new write."}</Prose>
 
-<ChunkWorkedFigure />
+<JoinFigure />
 
-<Prose>{"The incoming matrix and normalizer contain the prehistory. Retention carries their contributions into each local output. The local triangle supplies writes from the current chunk. Add old and local numerators; independently add old and local signed masses; only then form one denominator and divide once. Boundary arrays preserve the resulting matrix and normalizer for the next chunk. A stabilized implementation carries the log-scale too. Logical chunks and smaller hardware tiles are different scheduling levels."}</Prose>
+<Prose>{"Add the two contributions column by column, and divide once at the end. Dividing each part on its own and then adding would be a different operation. The matches keep their signs until they are added; only then come the absolute value and the floor. If a chunk starts after time "}<M>{"s"}</M>{", let "}<M>{"p_t"}</M>{" be the product of the forget gates from "}<M>{"s+1"}</M>{" to "}<M>{"t"}</M>{". The raw total is"}</Prose>
 
-<Prose>{"Suppose a chunk begins after time "}<code>{"s"}</code>{". For a time "}<code>{"t"}</code>{" inside it, define incoming retention "}<code>{"p_t=∏_(ℓ=s+1)^t f_ℓ"}</code>{". The raw numerator is"}</Prose>
+<div className="neural-equation"><MathBlock>{"p_t\\,C_s^\\top q_t+\\sum_{j=s+1}^{t}g_{t,j}\\,v_j\\,(k_j^\\top q_t)"}</MathBlock></div>
 
-<div className="neural-equation"><MathBlock>{"C_s^\\top q_t\\,p_t+\\sum_{j=s+1}^{t}g_{t,j}v_j(k_j^\\top q_t)."}</MathBlock></div>
+<Prose>{"At the end of the chunk, all its writes enter the stored matrix together:"}</Prose>
 
-<Prose>{"The first term reads memory from before the chunk. The second performs a small causal comparison within the chunk. The signed normalizer combines the corresponding old and new contributions "}<strong>{"before"}</strong>{" applying the absolute value and floor. Normalizing each part separately and then adding would be a different operation."}</Prose>
+<div className="neural-equation"><MathBlock>{"C_{s+b}=p_{s+b}\\,C_s+\\sum_{j=s+1}^{s+b}g_{s+b,j}\\,k_j v_j^\\top"}</MathBlock></div>
 
-<Prose>{"At the chunk's end, update its boundary state in one aggregate write:"}</Prose>
-
-<div className="neural-equation"><MathBlock>{"C_{s+b}=\\left(\\prod_{\\ell=s+1}^{s+b}f_\\ell\\right)C_s\n+\\sum_{j=s+1}^{s+b}g_{s+b,j}k_jv_j^\\top,"}</MathBlock></div>
-
-<Prose>{"with the analogous formula for "}<code>{"n"}</code>{". A final shorter chunk uses its actual length. Stabilized implementations align the scales of incoming and local quantities before combining them."}</Prose>
-
-<Prose>{"The supplied "}<code>{"memory_mechanisms.py"}</code>{" includes a recurrent operator, a stabilized dense operator and an explicit chunk operator for moderate unscaled inputs. A seven-token checked example with key width three and value width two agrees across chunk sizes "}<code>{"1,2,3,4,7,9"}</code>{" to less than "}<code>{"3×10^−15"}</code>{". A nonzero incoming-state case also agrees. Editing the final three values leaves the first four outputs unchanged."}</Prose>
-
-<Prose>{"The chunk program is a teaching reference for the decomposition. Its unscaled moderate-input arithmetic is not a safe replacement for a production stabilized kernel on arbitrary large log-weights."}</Prose>
+<Prose>{"The normalizer works the same way. A shorter last chunk uses its own length. A scaled implementation also carries "}<M>{"m"}</M>{" and brings both parts to one scale before adding them."}</Prose>
 
 <H3>{"Move a boundary while preserving its history"}</H3>
 
-<Prose>{"Edit the seven-write sequence and compare whole-sequence, recurrent and chunk views with a boundary after the third write. Move the chunk size to two, four or larger than the sequence. Outputs should agree to rounding when state carry is correct."}</Prose>
+<Prose>{"Does cutting the sequence change the answers? Circles show one pass over the seven records; crosses show the same records in chunks."}</Prose>
 
-<Prose>{"Now deliberately reset the state at a boundary. The later outputs can change; this is a changed input history, not a faster execution of the same history. Finally edit a future value and check an earlier output. That earlier output must remain unchanged."}</Prose>
+<ChunkLab />
 
-<ChunkFlowLab part="schedule" />
+<Prose>{"With the memory passed on, the crosses stay in the circles for every chunk length. Clearing the memory gives the later records a different past. It is a different computation, not a faster one. In both cases, a change to a later record leaves the earlier answers alone."}</Prose>
 
-<Prose>{"Why does sLSTM not get the same simple schedule? In sLSTM, this layer's gates depend on "}<code>{"h_(t−1)"}</code>{", which itself depends on the previous gates. Those gate values cannot all be precomputed from the layer input alone. This prevents the same direct input-precomputed affine scan. It does not prevent parallelism over batch, channels or heads, or efficient fused sequential kernels. In stacked mLSTM networks, layer inputs already contain learned context from earlier layers; precomputability within one layer does not mean the network is context-free."}</Prose>
-
-<Prose>{"The boundary can be changed while inputs remain fixed. Conversely, change one input coordinate and keep the boundary: these next editors all share the same seven-record experiment. A coordinate selector only chooses which number you are editing; the tables and diagrams retain the others."}</Prose>
-
-<ChunkFlowLab part="query" />
-
-<Prose>{"A key changes where content is written."}</Prose>
-
-<ChunkFlowLab part="key" />
-
-<Prose>{"A value changes the content written at that address."}</Prose>
-
-<ChunkFlowLab part="value" />
-
-<Prose>{"Write and retention factors change the amount that survives."}</Prose>
-
-<ChunkFlowLab part="gates" />
-
-<Prose>{"An incoming state represents earlier observations outside this local sequence. Edit one key-row/value-column entry of that prehistory, then follow its contribution into the same chunked answer."}</Prose>
-
-<ChunkFlowLab part="incoming" />
-
-<Prose>{"Its normalizer must cross the boundary too; it is not reconstructed from the local writes."}</Prose>
-
-<ChunkFlowLab part="normalizer" />
-
-<Prose>{"Add or remove complete records. Restoring the example is an explicit reset of records, boundary and prehistory."}</Prose>
-
-<ChunkFlowLab part="history" />
-
-<Prose>{"A pin saves every input and incoming-state coordinate, chunk size and reset setting, so comparisons cannot silently use a different experiment."}</Prose>
-
-<ChunkFlowLab part="compare" />
+<Prose>{"Why does the sLSTM not get the same schedule? Its gates depend on the last output, which depends on the gates before it, so they cannot all be computed first. It can still work in parallel over sequences, channels and heads, and an efficient kernel can run its steps quickly one after another. An mLSTM layer computes its gates from its inputs alone, but in a deep network those inputs already contain context from the layers below."}</Prose>
 
 <H2>{"6. Put the cell inside a trainable network"}</H2>
 
-<Prose>{"A correct memory operation does not yet classify an image. Where do projection, memory, residual paths and loss fit in the complete network? The arrays show their changing widths."}</Prose>
+<Prose>{"A correct memory does not yet classify an image. What surrounds it? Read the network from top to bottom. The numbers at the side are the vector widths."}</Prose>
 
-<ReaderBlockFigure />
+<ReaderFigure />
 
-<Prose>{"Eight input numbers are projected into sixteen learned features. RMS normalization prepares that vector for the chosen memory cell. Sixteen exposed outputs rejoin the unchanged embedding through the first residual addition. A second normalized branch expands sixteen features into two thirty-two-feature paths, applies SiLU to one, multiplies them, contracts back to sixteen and joins a second residual addition. The final ten-score projection and target-label branch meet at cross-entropy only after the eighth row. Dashed orange routes show how that loss trains the earlier parameters."}</Prose>
+<Prose>{"A learned map turns the eight pixels into sixteen features. The memory reads them, and its output is added back to what went in. A second step widens the vector to 32, multiplies two branches, and returns to sixteen. It has its own bypass, which starts after the first addition. After the last row, the ten scores are compared with the true digit, and the loss trains every amber part."}</Prose>
 
-<Prose>{"A cell describes sequence mixing. A useful neural block also needs transformations around it. Our small experiment uses this complete path:"}</Prose>
+<Prose>{"A "}<strong>{"residual addition"}</strong>{" gives information a path around a step. "}<strong>{"RMS normalization"}</strong>{" divides a vector by the square root of its mean square, plus a tiny constant, and applies learned scales. These steps run at every row. The two-branch step is a SwiGLU: one branch passes through SiLU and multiplies the other."}</Prose>
 
-<Prose>{""}<code>{"8 pixels in one row → learned 8-to-16 projection → RMS normalization → sequence cell → residual addition → RMS normalization → gated feed-forward network → residual addition → ten class logits"}</code>{"."}</Prose>
+<Prose>{"The ten scores "}<M>{"\\ell"}</M>{", called "}<strong>{"logits"}</strong>{", can be any numbers. They become probabilities with a softmax, "}<M>{"p_c=e^{\\ell_c}/\\sum_j e^{\\ell_j}"}</M>{". For the correct class "}<M>{"y"}</M>{" the cross-entropy is "}<M>{"-\\log p_y"}</M>{", so a confident wrong answer costs a lot. Backpropagation sends this loss through every row. Adam updates the parameters."}</Prose>
 
-<Prose>{"A "}<strong>{"residual addition"}</strong>{" gives information a path around a transformation. "}<strong>{"RMS normalization"}</strong>{" divides a vector by the square root of its mean squared coordinate plus epsilon, then applies learned coordinate scales. Our feed-forward branch multiplies a SiLU-transformed projection by another projection before contracting back to width 16; this is a SwiGLU-style gated transformation. These operations are applied at each row. Only the final row's logits contribute to the training loss."}</Prose>
-
-<Prose>{"A logit is an unconstrained class score. To turn the final vector "}<code>{"ℓ"}</code>{" into class probabilities, use "}<code>{"p_c=exp(ℓ_c)/Σ_j exp(ℓ_j)"}</code>{" with a stable softmax. For correct class "}<code>{"y"}</code>{", cross-entropy is "}<code>{"−log p_y"}</code>{". A high probability on the wrong digit incurs a large loss. Backpropagation differentiates this objective through the classifier, feed-forward block, every recurrent step and the learned projections. Adam updates the parameters."}</Prose>
-
-<Prose>{"The scalar cell produces its four groups of preactivations from the current normalized input plus a learned transformation of the previous hidden vector. Its stored state is "}<code>{"(h,c,n,m)"}</code>{", each width 16. The matrix cell uses one key width of eight and a value width of 16. Its stored recurrent state is "}<code>{"(C,n,m)"}</code>{", with shapes "}<code>{"8×16"}</code>{", "}<code>{"8"}</code>{" and scalar. Its query is scaled once, and its read is normalized and output-gated. We cap its gate preactivations smoothly with "}<code>{"15 tanh(raw/15)"}</code>{" to bound the range in this instructional model."}</Prose>
-
-<Prose>{"These are deliberately small one-head blocks. They expose the actual mechanisms without reproducing every projection, head arrangement, convolution or training recipe of a published large model."}</Prose>
+<Prose>{"The sLSTM cell computes its four gate scores from the current row and its last output. It stores "}<M>{"h"}</M>{", "}<M>{"c"}</M>{", "}<M>{"n"}</M>{" and "}<M>{"m"}</M>{", sixteen numbers each. The mLSTM cell uses one head with key width 8 and value width 16. It stores an 8 × 16 matrix, eight normalizers and one scale. Its read passes through one more normalization and the output gate, and its write and forget scores are limited smoothly with "}<M>{"15\\tanh(x/15)"}</M>{". These are small one-head cells. Published models add heads, convolutions and more."}</Prose>
 
 <H3>{"Run the complete programs"}</H3>
 
-<Prose>{"Download "}<a href={"/learn-code/xlstm-extended-lstm/row_sequence_models.py"}>{"row_sequence_models.py"}</a>{", "}<a href={"/learn-code/xlstm-extended-lstm/memory_mechanisms.py"}>{"memory_mechanisms.py"}</a>{", "}<a href={"/learn-code/xlstm-extended-lstm/author_calculations.py"}>{"author_calculations.py"}</a>{" and the attributed "}<a href={"/learn-code/xlstm-extended-lstm/optdigits.tra"}>{"optdigits.tra"}</a>{", "}<a href={"/learn-code/xlstm-extended-lstm/optdigits.tes"}>{"optdigits.tes"}</a>{", "}<a href={"/learn-code/xlstm-extended-lstm/optdigits.names"}>{"optdigits.names"}</a>{" files. "}<a href={"/learn-code/xlstm-extended-lstm/data-provenance.md"}>{"Data provenance"}</a>{" records the exact roles and attribution. Keep those files in one directory. Use a Python environment with NumPy and a CPU-capable PyTorch installation. The author run used Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0+cpu; the bundle records those versions for reproduction."}</Prose>
+<Prose>{"Download these files into one folder: "}<a href="/learn-code/xlstm-extended-lstm/row_sequence_models.py" download>{"row_sequence_models.py"}</a>{", "}<a href="/learn-code/xlstm-extended-lstm/memory_mechanisms.py" download>{"memory_mechanisms.py"}</a>{", "}<a href="/learn-code/xlstm-extended-lstm/matrix_read_gradients.py" download>{"matrix_read_gradients.py"}</a>{", "}<a href="/learn-code/xlstm-extended-lstm/digit_edits.py" download>{"digit_edits.py"}</a>{", and the digits "}<a href="/learn-code/xlstm-extended-lstm/optdigits.tra" download>{"optdigits.tra"}</a>{", "}<a href="/learn-code/xlstm-extended-lstm/optdigits.tes" download>{"optdigits.tes"}</a>{" and "}<a href="/learn-code/xlstm-extended-lstm/optdigits.names" download>{"optdigits.names"}</a>{". "}<a href="/learn-code/xlstm-extended-lstm/data-provenance.md">{"About the data"}</a>{" explains where they come from. You need Python with NumPy and PyTorch; a CPU is enough. No program downloads anything."}</Prose>
 
-<Prose>{"From that directory:"}</Prose>
+<CodeBlock language="bash" filename="run-the-programs.sh">{"python memory_mechanisms.py\npython matrix_read_gradients.py\npython row_sequence_models.py\npython digit_edits.py"}</CodeBlock>
 
-<CodeBlock language={"bash"}>{"python memory_mechanisms.py\npython row_sequence_models.py\npython author_calculations.py\npython matrix_read_gradients.py"}</CodeBlock>
+<Prose>{"Start with the scalar ledger of section 2. This short program needs nothing but Python:"}</Prose>
 
-<Prose>{"The first command produces the exact cell traces and comparison checks. The second trains the six predeclared small models, writes per-epoch loss curves and confusion matrices to "}<code>{"row-sequence-results.json"}</code>{", and saves selected parameters and inspection arrays to "}<code>{"row-sequence-fits.npz"}</code>{". The third loads those saved fits to calculate edited-image investigation fixtures; it does not train again. The fourth independently differentiates the matrix read and checks both denominator branches against Torch autograd and coordinate finite differences. Everything uses the local data; no model download or network call occurs in these programs."}</Prose>
+<CodeBlock language="python" filename="scalar_ledger.py" title="The three-write ledger">{"import math\n\nvalues = [0.2, -0.6, 0.8]\nwrite_logs = [math.log(weight) for weight in [1.0, 3.0, 9.0]]\ncell = normalizer = log_scale = 0.0\nfor value, write_log in zip(values, write_logs):\n    forget_log = math.log(0.5)\n    new_scale = max(forget_log + log_scale, write_log)\n    retain = math.exp(forget_log + log_scale - new_scale)\n    write = math.exp(write_log - new_scale)\n    cell = retain * cell + write * value\n    normalizer = retain * normalizer + write\n    hidden = 0.75 * cell / normalizer\n    log_scale = new_scale\n    print(f\"{hidden:.6f}\")"}</CodeBlock>
 
-<Prose>{"Follow the code in the same order as the drawings. In "}<code>{"memory_mechanisms.py"}</code>{", scalar scans carry two totals and a shared log-scale; matrix scans add one outer product per write, then apply the scaled floor. Dense and chunk routines rearrange that same matrix operation. Their inputs are already-computed candidates, addresses and gates: these routines do not learn projections. The chunk routine deliberately uses moderate unscaled inputs; extreme log-weights belong in the stabilized recurrent routine."}</Prose>
+<Prose>{"It prints the three outputs of the ledger drawing:"}</Prose>
 
-<Prose>{""}<code>{"ScalarMemory.forward"}</code>{" receives a batch of sequences with shape batch×rows×16. At each row, two learned affine maps produce64 numbers: four width16 fields for write, forget, output and content. Splitting those fields, applying log-sigmoid/tanh, and rescaling the old and new contributions follows our scalar calculation coordinate by coordinate. The returned tuple "}<code>{"(h,c,n,m)"}</code>{" is the complete next input state; omitting h changes future gate calculations."}</Prose>
+<CodeBlock language="output" filename="scalar_ledger_output.txt">{"0.150000\n-0.364286\n0.443023"}</CodeBlock>
 
-<Prose>{""}<code>{"MatrixMemory.forward"}</code>{" projects all input rows into queries and keys of width8 and values of width16. Query division by √8 occurs here, once. Its learned write/forget scores are smoothly capped, then the loop updates the batch×8×16 cell and batch×8 normalizer. "}<code>{"einsum(\"bkv,bk->bv\", cell, query)"}</code>{" contracts key rows, leaving one16-number value vector per batch item. The scalar denominator is broadcast across that vector. Read RMSNorm and the16 output gates then produce the cell’s exposed signal. Those learned surrounding operations are deliberately absent from the bare NumPy oracle."}</Prose>
+<Prose>{"These gates are set by hand; the training program below learns its gates. Keeping the two apart helps you see whether a fault lies in the mathematics, in the code or in what a model has learned."}</Prose>
 
-<Prose>{""}<code>{"DigitReader.forward"}</code>{" first embeds eight pixel values, calls the selected cell on normalized embeddings, and adds the original embedding back. Two width32 feed-forward projections produce the SiLU and multiplicative branches; contraction restores width16 before the second residual addition. The classifier returns batch×rows×10 logits. "}<code>{"main"}</code>{" takes only the final row for cross-entropy, clears stale gradients, calls backward, clips the parameter-gradient norm and steps Adam. Validation runs with gradients disabled and selects the checkpoint; test labels assess the selected checkpoint rather than updating it. The ordinary LSTM comparison uses "}<code>{"torch.nn.LSTM"}</code>{" inside exactly the same surrounding reader."}</Prose>
+<Prose>{"The next program holds every memory operation of sections 2–5. Its scalar scan carries two totals and a log-scale. Its matrix scan adds one outer product per write and applies the scaled floor. The grid and chunk functions rearrange the same operation. The chunk function works with unscaled numbers, so keep its log-weights moderate; use the matrix scan for extreme ones. The program also checks itself: the recurrence, the full grid and chunks of 1, 2, 3, 4, 7 and 9 records agree to within rounding, also when the memory does not start empty. These loops are written to be read, not to be fast on a GPU."}</Prose>
 
-<Prose>{"The complete source is included with this lesson. Read these functions beside their diagrams before changing dimensions or state boundaries. The explicit loops make state semantics visible; the reference operators vectorize key/value products and batch arithmetic, but are not presented as high-performance GPU kernels."}</Prose>
+<RemoteCodeBlock source={`${files}memory_mechanisms.py`} title="Every memory operation, step by step" />
 
-<XlstmProgram filename="memory_mechanisms.py" /><XlstmProgram filename="row_sequence_models.py" /><XlstmProgram filename="author_calculations.py" /><XlstmProgram filename="matrix_read_gradients.py" /><p>To inspect the retained experiment without refitting, download the <a href="/learn-code/xlstm-extended-lstm/row-sequence-fits.npz">six selected fits and inspection arrays</a> and <a href="/learn-code/xlstm-extended-lstm/row-sequence-results.json">complete measured curves and confusion matrices</a>. The calculation program reads the fit archive; the training program generates it.</p>
+<Prose>{"The gradient program checks section 4's derivatives on both sides of the floor:"}</Prose>
 
-<Prose>{"Here is a small standalone scalar trace to reproduce the first calculation before running training:"}</Prose>
+<RemoteCodeBlock source={`${files}matrix_read_gradients.py`} title="Gradients of a matrix read" />
 
-<CodeBlock language={"python"}>{"import math\n\nvalues = [0.2, -0.6, 0.8]\nwrite_logs = [math.log(weight) for weight in [1.0, 3.0, 9.0]]\ncell = normalizer = log_scale = 0.0\nfor value, write_log in zip(values, write_logs):\n    forget_log = math.log(0.5)\n    new_scale = max(forget_log + log_scale, write_log)\n    retain = math.exp(forget_log + log_scale - new_scale)\n    write = math.exp(write_log - new_scale)\n    cell = retain * cell + write * value\n    normalizer = retain * normalizer + write\n    hidden = 0.75 * cell / normalizer\n    log_scale = new_scale\n    print(f\"{hidden:.6f}\")"}</CodeBlock>
+<CodeBlock language="output" filename="matrix_read_gradients_output.txt">{"floor read [0.45, 0.10000000000000003] query derivative [2.5, -1.0]\nalignment read [3.75, 0.8333333333333334] query derivative [0.6944444444444446, -1.3888888888888888]\nalignment read [-3.75, -0.8333333333333334] query derivative [0.6944444444444446, -1.3888888888888888]\n27 finite-difference coordinates; largest error 3.931e-10; autograd agrees"}</CodeBlock>
 
-<Prose>{"Expected output:"}</Prose>
+<Prose>{"The training program learns its gates from labelled digits. Read its three classes beside the drawings:"}</Prose>
 
-<CodeBlock language={"text"}>{"0.150000\n-0.364286\n0.443023"}</CodeBlock>
+<ul><li><code>{"ScalarMemory.forward"}</code>{" receives a batch of sequences with sixteen numbers per row. Two learned maps produce 64 numbers, split into write, forget, output and candidate scores. It returns the whole state "}<M>{"(h,c,n,m)"}</M>{". Leaving out "}<M>{"h"}</M>{" would change the next gates."}</li><li><code>{"MatrixMemory.forward"}</code>{" computes all queries, keys and values first, then loops over the rows. It divides the queries by "}<M>{"\\sqrt8"}</M>{" here, once. "}<code>{"einsum(\"bkv,bk->bv\", cell, query)"}</code>{" adds up the key rows and leaves one value vector per sequence. One divisor is shared by the whole vector."}</li><li><code>{"DigitReader.forward"}</code>{" adds the surrounding network. Only the last row's scores enter the loss. The LSTM comparison uses "}<code>{"torch.nn.LSTM"}</code>{" in the same network."}</li><li><code>{"main"}</code>{" clears old gradients, computes the loss, sends it back, clips the gradients and lets Adam take a step. Validation runs without gradients and picks the saved version. The test labels only measure it."}</li></ul>
 
-<Prose>{"This little program computes a mechanism with hand-chosen gates. The training program learns its gates from labeled examples. Keeping those two activities separate helps you identify whether a failure comes from the mathematics, an implementation, or a learned model's behavior."}</Prose>
+<Prose>{"The gradients come from PyTorch. "}<a href="/learn/path/full-curriculum/backpropagation-automatic-differentiation?module=deep-learning-fundamentals">{"Backpropagation & Automatic Differentiation"}</a>{" builds such an engine from scratch."}</Prose>
+
+<RemoteCodeBlock source={`${files}row_sequence_models.py`} title="Train six digit readers" />
+
+<Prose>{"It writes "}<a href="/learn-code/xlstm-extended-lstm/row-sequence-results.json" download>{"the loss curves and error counts"}</a>{" and "}<a href="/learn-code/xlstm-extended-lstm/row-sequence-fits.npz" download>{"the six trained models"}</a>{". You can download both and skip the training. If you compare a cell from the first program with the trained network, remember that the network adds normalization, an output gate and the layers around the cell."}</Prose>
 
 <H2>{"7. Read real handwritten digits one row at a time"}</H2>
 
-<Prose>{"The complete network needs actual examples. Return to the source3451 image from the opening and follow its measurements into the eight-row experiment."}</Prose>
+<Prose>{"Which images may train the model, choose a version of it, or judge the result? The bars are drawn to scale."}</Prose>
 
-<DigitScanFigure />
+<RolesFigure />
 
-<Prose>{"The selected row contains original counts from zero to sixteen. Dividing by sixteen produces the input vector; this preprocessing applies to every row and every data role. The row order is a modeling choice about spatial input, not an acquisition timestamp."}</Prose>
+<Prose>{"The training file holds 3,823 images from thirty people. For each digit, a fixed random order picks 100 images to fit the weights and 30 to choose the best epoch; the rest are unused. The 1,797 test images come from thirteen other people. The files do not say who wrote which training image, so one person may appear in both the fitting and the validation images."}</Prose>
 
-<Prose>{"Which images may train the parameters, choose a checkpoint or assess the final result? The separate branches show different jobs, not interchangeable sample pools."}</Prose>
+<Prose>{"The images come from the UCI collection "}<a href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits">{"Optical Recognition of Handwritten Digits"}</a>{". Each of the 64 numbers counts the dark pixels in one 4 × 4 block of a larger image. No two of the 5,620 images have the same 64 numbers. Reading the image by rows is our choice. The rows were not recorded one after another."}</Prose>
 
-<RowDataRolesFigure />
+<Prose>{"All models train for 150 updates on all 1,000 fitting images, with Adam, learning rate 0.003 and gradients clipped at norm 1. When did each one stop improving on images it was not fitted to?"}</Prose>
 
-<Prose>{"The original training file contains 3,823 images from thirty writers. Classwise selection assigns 1,000 to fitting, 300 to validation and leaves 2,523 unused. A separate file contains 1,797 images from thirteen other writers. Only fitting changes parameters; validation selects the epoch; the separate-writer file measures the selected model. Per-writer identities are not provided for auditing the internal classwise split."}</Prose>
+<TrainingLab />
 
-<Prose>{"The UCI Optical Recognition of Handwritten Digits acquisition turns each4×4 region of a normalized bitmap into one0–16 count. The64 stored measurements are followed by the digit label. "}<a href={"https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"}>{"Dataset, acquisition and license"}</a>{"."}</Prose>
+<Prose>{"The saved model is the one with the lowest validation loss. Each kind of cell was trained from two random starts, seeds 19 and 43. The seeds were fixed before any result was known. Every model was also tested on images with the order of the rows reversed. No model saw reversed images in training."}</Prose>
 
-<Prose>{"The internal fitting/validation assignment uses a fixed random permutation within each class, selecting100 and30 images respectively. Full source IDs and file hashes are retained. All5,620 input vectors are distinct, but unavailable writer identities prevent a writer-level audit of that internal split."}</Prose>
+<ResultsFigure />
 
-<Prose>{"All three models use Adam at learning rate "}<code>{"0.003"}</code>{", 150 full-batch updates, and gradient-norm clipping at one. Each run saves the epoch with lowest clean validation cross-entropy. Seeds 19 and 43 were specified before evaluating their results. Every model is also assessed after reversing the order of its eight input rows, while retaining the same final digit label. This is a fixed stress test of order dependence; no model is trained on reversed images here."}</Prose>
+<ResultsTable />
 
-<NeuralTable caption={"7. Read real handwritten digits one row at a time"} headers={[<>{"Model"}</>,<>{"Seed"}</>,<>{"Parameters"}</>,<>{"Selected epoch"}</>,<>{"Validation errors / 300"}</>,<>{"Clean test errors / 1,797"}</>,<>{"Reversed-row test errors / 1,797"}</>]} rows={[[<>{"LSTM"}</>,<>{"19"}</>,<>{"4,138"}</>,<>{"85"}</>,<>{"36"}</>,<>{"267"}</>,<>{"1,173"}</>],[<>{"LSTM"}</>,<>{"43"}</>,<>{"4,138"}</>,<>{"111"}</>,<>{"29"}</>,<>{"156"}</>,<>{"1,048"}</>],[<>{"sLSTM"}</>,<>{"19"}</>,<>{"4,074"}</>,<>{"138"}</>,<>{"22"}</>,<>{"123"}</>,<>{"1,136"}</>],[<>{"sLSTM"}</>,<>{"43"}</>,<>{"4,074"}</>,<>{"142"}</>,<>{"22"}</>,<>{"137"}</>,<>{"1,136"}</>],[<>{"mLSTM"}</>,<>{"19"}</>,<>{"2,828"}</>,<>{"104"}</>,<>{"67"}</>,<>{"419"}</>,<>{"921"}</>],[<>{"mLSTM"}</>,<>{"43"}</>,<>{"2,828"}</>,<>{"93"}</>,<>{"65"}</>,<>{"402"}</>,<>{"865"}</>]]} />
+<Prose>{"These are results of the program in section 6, not numbers from a paper. In this setup the sLSTM makes the fewest errors and the narrow, one-head mLSTM makes the most. The two LSTM runs differ a lot from each other. The mLSTM has fewer parameters and a different state, so this experiment does not say which cell is better in general. A wider mLSTM, or other training settings, would be a new experiment with its own validation."}</Prose>
 
-<Prose>{"These are executed CPU results for the supplied program, not values copied from a paper. In this setup the scalar variant performs well, while the narrow single-head matrix variant makes substantially more clean errors. The LSTM's two seeds also differ noticeably. The matrix model has fewer parameters, different state geometry and a particular initialization; this experiment does not isolate one universally superior cell design. Increasing its dimensions or changing training would be a new experiment with its own validation protocol."}</Prose>
-
-<Prose>{"Reversing the rows hurts all three. In a causal reader, later evidence is processed after earlier evidence through learned transitions. Fixed-size state does not make the function invariant to order. The matrix model's smaller additional reverse penalty does not establish better overall robustness: its clean performance is already weaker."}</Prose>
+<Prose>{"Reversing the rows hurts every model. A fixed-size state does not make a reader blind to order: later rows are processed on top of what earlier rows left behind. The mLSTM loses the least, but that does not make it more robust: it also started from the weakest result."}</Prose>
 
 <H3>{"Watch evidence arrive, and change it yourself"}</H3>
 
-<Prose>{"The protocol defines what a comparison means. What did all six predeclared fits actually achieve? The dots show measured error counts on the same 1,797 test images."}</Prose>
+<Prose>{"Counts hide the mechanism. What does a model believe after each row? Here is the image from the opening, read by the sLSTM with seed 19. On the right, its last three rows are erased."}</Prose>
 
-<RowMetricsFigure /><RowCurveFlow />
+<ErasedRowsFigure />
 
-<Prose>{"Clean and reversed-row measurements share the same denominator. The separation between each clean circle and reversed-order diamond shows the additional error count caused by changing row order. Each pair uses one fixed selected model; it is not a before-and-after training comparison."}</Prose>
+<Prose>{"The first five rows are identical, so the first five answers are too. After row 3 the model favours 2, and after row 4 it favours 1. Without the last three rows it ends with 9, which is wrong. The loss used only the answer after row 8, so the earlier answers show what the memory holds. They were never trained to be right. So they are no safe rule for stopping early."}</Prose>
 
-<Prose>{"Aggregate error counts hide the mechanism. Where does the worked image first change the readout when later rows are erased? Follow its clean and edited prefixes."}</Prose>
+<Prose>{"How does each row change the scores? This lab starts with another image, a handwritten 4. The Validation image slider picks one of the 300 validation images, which chose the saved epoch but were never fitted. Move through the rows, or change a pixel. The yellow frame marks the rows read so far. A cyan ring with dark edges marks the pixel that the ink slider changes, and the slider names its row and column. Click another pixel, or use the arrow keys, to move it."}</Prose>
 
-<WorkedDigitTraceFigure />
+<DigitLab />
 
-<Prose>{"The unmodified source3451 image has label one. Its clean and bottom-three-rows-erased paths see identical first five rows, so those prefix outputs match. From the first erased row onward their states may diverge. The prefix readouts are inspectable computations, but the training loss supervised the final row only; an early winning class is not a calibrated early-exit policy."}</Prose>
+<Prose>{"Erase rows 6–8 and go back to row 5: its scores do not move, because a later row cannot change an earlier answer. Reversing the rows is different: it changes which evidence arrives first. Then blank the image. The model still picks a digit, because its learned biases keep running. A confident answer is not proof that there was any ink."}</Prose>
 
-<Prose>{"In the selected seed19 scalar model, source3451’s prefix classes are "}<code>{"[1,2,2,1,1,1,1,1]"}</code>{". It favors two after three rows and one after four. Erasing rows six through eight changes those last prefix classes to "}<code>{"[7,9,9]"}</code>{", so the final class becomes wrong. The unchanged first-five prefixes in the drawing are a direct causal check, not merely matching final labels."}</Prose>
+<Prose>{"What does each model carry from one row to the next? Each square is one stored number. Stronger colour means larger within its own group."}</Prose>
 
-<Prose>{"We now start a "}<strong>{"fresh image"}</strong>{", validation source187, rather than editing the worked source3451 above. Choose a pixel directly in the grid; arrow keys move selection and the intensity slider changes that pixel. All six saved fits are selectable. A model switch keeps your edited pixels."}</Prose>
+<StateLab />
 
-<RowReaderFlow part="pixels" />
+<Prose>{"Compare the models: 32 numbers for the LSTM, 64 for the sLSTM and 137 for the mLSTM. The count stays the same after one row and after eight."}</Prose>
 
-<Prose>{"How does each observed row change a class score? The current edited trace and original-image reference share the selected weights. Reversing whole row records deliberately changes the sequence, not the image acquisition process."}</Prose>
+<Prose>{"All of these numbers are needed to continue. Split the reading after row 3 in the lab above. With carry, the second call starts from the complete state after row 3 and reads rows 4–8: the scores match a single pass up to rounding. With clear, row 4 starts from an empty state and the scores change. For the sLSTM the complete state includes "}<M>{"h"}</M>{", because "}<M>{"h"}</M>{" sets the next gates. Compare the scores and the state, not only the winning digit: here every model still favours 4 after clearing, although its scores move."}</Prose>
 
-<RowReaderFlow part="decision" />
+<Prose>{"To train on erased or reordered images, create them from the fitting images, choose the settings on the validation images, and measure once on test images you have not used. The test errors above have been seen. If you tune on them, they are no longer a fresh test."}</Prose>
 
-<Prose>{"What did the memory actually carry at that step? Select a channel, and a key row for matrix memory. The small learned matrix cell uses its own RMS-normalized read; this is not the released7B head norm."}</Prose>
+<Prose>{"The last program repeats these edits for both images and all three kinds of cell. Each line lists the digit favoured after rows 1 to 8:"}</Prose>
 
-<RowReaderFlow part="state" />
+<RemoteCodeBlock source={`${files}digit_edits.py`} title="Edit two digits and reread them" />
 
-<Prose>{"How does that cell output move through the rest of the model? The full vector table follows the same selected prefix through projections, residuals, expansion, contraction and readout."}</Prose>
-
-<RowReaderFlow part="block" />
-
-<Prose>{"Does regrouping the same ordered rows change the result? Move the boundary and carry every state component; then deliberately reset all state. Compare every prefix logit and the complete final state, not just the winning class."}</Prose>
-
-<RowReaderFlow part="boundary" />
-
-<Prose>{"What if only the normalizer is reset? The exponential scalar and matrix cells depend on it; ordinary LSTM has no such state. This intervention preserves other edited settings."}</Prose>
-
-<RowReaderFlow part="normalizer" />
-
-<Prose>{"Erase later rows and check earlier prefixes, or blank the whole image. Learned biases still run on a blank input; a confident output is not evidence that an actual stroke was present."}</Prose>
-
-<RowReaderFlow part="null" />
-
-<Prose>{"Keep an exact image/model/execution reference before experimenting further. Only the explicitly labelled complete reset clears the entire investigation."}</Prose>
-
-<RowReaderFlow part="compare" />
-
-<Prose>{"A useful computational null is to process rows one through three, retain the complete recurrent state, and continue with rows four through eight. The logits should match processing all eight at once to floating-point tolerance. An intentional reset before row four can change them. A blank image need not produce uniform scores because the model has learned biases and its transitions still run; in seed 19, the scalar model predicts nine on the blank fixture. That is a model output without digit evidence, not a genuine recognition success."}</Prose>
-
-<Prose>{"For a practical extension, define an occlusion or scan-order augmentation using fitting data, select any new settings with validation, and assess once on a reserved test protocol. Do not tune an augmentation on the test errors in the table and then call the same table an untouched final test."}</Prose>
-
-<H3>{"Choose the implementation that owns the promised operation"}</H3>
-
-<Prose>{"The scratch source "}<a href={"/learn-code/xlstm-extended-lstm/memory_mechanisms.py"}>{"memory_mechanisms.py"}</a>{" supplies scalar and matrix scans, the dense parallel form and an explicitly moderate-input chunk form. These are complete operators, not pseudocode pointing to an unspecified package. The practical tensor route is "}<a href={"/learn-code/xlstm-extended-lstm/row_sequence_models.py"}>{"row_sequence_models.py"}</a>{": "}<code>{"ScalarMemory"}</code>{" learns its input/recurrent gates; "}<code>{"MatrixMemory"}</code>{" learns Q/K/V and gates while carrying C, n and m; "}<code>{"DigitReader"}</code>{" supplies projections, normalization, residual/FFN composition, logits and the loss/optimizer loop. Autograd is reused from the earlier "}<a href={"/learn/path/full-curriculum/backpropagation-automatic-differentiation?module=deep-learning-fundamentals"}>{"implemented differentiation lesson"}</a>{", whose actual engine and library bridge are available there. Rebuilding that engine inside a memory cell would obscure the new recurrence."}</Prose>
-
-<Prose>{"Map the two sources before changing them. The NumPy C has key rows and value columns, so the batched Torch read is "}<code>{"einsum(\"bkv,bk->bv\", C, q)"}</code>{". Query scaling belongs in one place; the Torch network also applies an output gate and RMS normalization that the bare memory oracle does not. "}<code>{"MatrixMemory"}</code>{" bounds its learned gate preactivations with a tanh transform, a declared architectural choice for this experiment. The scalar model carries the previous hidden output as well as c/n/m because it affects later gates. Its full-versus-carried execution comparisons therefore need every state component and the same fitted weights."}</Prose>
-
-<Prose>{"The output of a bare NumPy cell is not supposed to equal the full network's logits. First compare the matching cell equations, then carry those cell outputs through the same added projections and readout. The retained raw/stabilized, dense/recurrent, chunk-carry and gradient calculations in "}<code>{"memory_mechanisms.py"}</code>{" and "}<code>{"author_calculations.py"}</code>{" make these comparisons explicit. Recurrent matrix work is O(T d_k d_v), with O(d_k d_v+d_k) carried state per head. The dense form stores O(T²) coefficient information. Chunking balances retained matrix state and local chunk scores; the supplied unscaled chunk oracle is restricted to moderate log-gates, so use the stabilized recurrent route for the extreme-log investigation."}</Prose>
-
-<Prose>{""}<strong>{"Control the state boundary."}</strong>{" Change the split of an eight-row input from 3/5 to 5/3 without changing weights. Compare every prefix logit and every returned state component with an unsplit pass. Then deliberately reset only n at the boundary."}</Prose>
-
-<details><summary>Hint and reasoned solution</summary>
-
-<Prose>{"For the valid continuation, pass the complete returned state into the suffix and concatenate outputs along time. In evaluation mode with fixed preprocessing this changes execution grouping, not the mathematical recurrence. Resetting n while retaining C/c changes normalization and therefore the read; it is not a harmless cache optimization. For the scalar cell retain h as well: resetting it can alter later gates even if c/n/m were preserved. Compare state tensors as well as class predictions, because a classifier can keep the same winning class despite a changed internal function. This construction is a complete small trainable sLSTM/mLSTM route; it is not a port of every released xLSTM block or checkpoint."}</Prose>
-
-</details>
+<CodeBlock language="output" filename="digit_edits_output.txt">{"image from line 3451, label 1\n  lstm  whole image     8 5 5 8 1 1 1 1\n  lstm  rows 6-8 erased 8 5 5 8 1 7 7 7\n  lstm  rows reversed   8 8 8 8 8 8 1 1\n  lstm  blank           4 4 7 7 7 7 7 7\n  slstm whole image     1 2 2 1 1 1 1 1\n  slstm rows 6-8 erased 1 2 2 1 1 7 9 9\n  slstm rows reversed   1 2 1 1 1 2 1 1\n  slstm blank           9 9 9 9 9 9 9 9\n  mlstm whole image     1 1 1 1 1 1 1 1\n  mlstm rows 6-8 erased 1 1 1 1 1 7 4 4\n  mlstm rows reversed   2 2 1 1 1 1 1 1\n  mlstm blank           4 4 4 4 4 4 4 4\nimage from line 187, label 4\n  lstm  whole image     4 4 1 2 2 8 8 4\n  lstm  rows 6-8 erased 4 4 1 2 2 7 7 7\n  lstm  rows reversed   4 8 2 2 2 8 4 4\n  lstm  blank           4 4 7 7 7 7 7 7\n  slstm whole image     4 1 1 2 2 2 8 4\n  slstm rows 6-8 erased 4 1 1 2 2 9 9 9\n  slstm rows reversed   4 3 2 2 8 8 8 4\n  slstm blank           9 9 9 9 9 9 9 9\n  mlstm whole image     4 4 2 2 3 3 9 4\n  mlstm rows 6-8 erased 4 4 2 2 3 4 4 4\n  mlstm rows reversed   4 3 2 8 8 8 4 4\n  mlstm blank           4 4 4 4 4 4 4 4"}</CodeBlock>
 
 <H2>{"8. Distinguish a cell family from a published model"}</H2>
 
-<Prose>{"Our small reader taught the operator. Is every published xLSTM built with that same block? Compare expansion placement and actual state shape before naming a release."}</Prose>
+<Prose>{"Our reader showed the two cells. Is every published xLSTM built around the same block? Compare three blocks, read from top to bottom."}</Prose>
 
-<VersionBlocksFigure />
+<BlocksFigure />
 
-<Prose>{"Original scalar blocks expand their feed-forward path after memory; original matrix blocks expand before the memory path and include causal convolution plus a separate value route. The later 7B model uses only matrix blocks with a separate post-memory feed-forward branch. Local arrows distinguish bypasses, gates and projections; array widths show where the work expands. Per-head LayerNorm inside its matrix module differs from the RMSNorms around the block."}</Prose>
+<Prose>{"The original sLSTM block and the xLSTM-7B block have two steps. Each has its own bypass, and the second bypass starts after the first addition. The original mLSTM block has one step: it widens the vector first, runs the memory on one path and multiplies it by the other. Its queries and keys pass through a short convolution, and its values do not."}</Prose>
 
-<Prose>{"The original xLSTM family investigates two answers:"}</Prose>
+<Table caption="Two cells in one family" headings={[<>{"Cell"}</>, <>{"What it stores"}</>, <>{"What sets the next gates"}</>, <>{"How it reads"}</>]} rows={[[<>{"sLSTM"}</>, <>{"One weighted total and one weight per channel"}</>, <>{"The input and the last output, mixed within a head"}</>, <>{"Divides the total by the weight"}</>], [<>{"mLSTM"}</>, <>{"A key-by-value matrix, with a normalizer and a scale"}</>, <>{"The layer's input"}</>, <>{"Matches a query with the stored keys"}</>]]} />
 
-<NeuralTable caption={"8. Distinguish a cell family from a published model"} headers={[<>{"Cell"}</>,<>{"Stored information"}</>,<>{"What determines the next gates?"}</>,<>{"Main mechanism to understand"}</>]} rows={[[<>{"sLSTM"}</>,<>{"Scalar content and normalization mass in each channel"}</>,<>{"Input and previous hidden state, with mixing within a head"}</>,<>{"Normalize a learned history of writes"}</>],[<>{"mLSTM"}</>,<>{"A key-by-value association matrix, plus normalization state in the exponential variant"}</>,<>{"Current layer input, without the same hidden-to-gate recurrence"}</>,<>{"Write outer products and read with a query"}</>]]} />
+<Prose>{"The name xLSTM covers more than one design, so check the cell equations, the block, the gates and the model's configuration. The 2024 paper mixes both cells. A name such as xLSTM[7:1] gives the ratio of mLSTM blocks to sLSTM blocks. It does not put both cells into every block. "}<a href="https://arxiv.org/html/2405.04517v2">{"Original paper, with cell and block diagrams"}</a>{"."}</Prose>
 
-<Prose>{"A matrix head has a key width and a value width, which need not be equal."}</Prose>
-
-<Prose>{""}<strong>{"Deeper branch."}</strong>{" The term xLSTM spans more than one architecture revision. Use the cell equations, block arrangement, gate choices and checkpoint configuration when identifying a model."}</Prose>
-
-<Prose>{"The original 2024 work combines scalar and matrix blocks in different proportions. Its scalar block includes recurrent memory mixing and a feed-forward expansion after the sequence operation. Its original matrix block expands before the memory, with local convolution/projection details and gating around the matrix read. A notation such as "}<code>{"xLSTM[a:b]"}</code>{" describes the ratio of matrix to scalar blocks; it does not require both cell types inside every block. "}<a href={"https://arxiv.org/html/2405.04517v2"}>{"Original paper and cell/block diagrams"}</a>{"."}</Prose>
-
-<Prose>{"The March 2025 xLSTM-7B release uses 32 matrix-memory blocks, not a mixed stack with a few scalar blocks. Its post-expansion block design uses RMS normalization around the memory and feed-forward branches, per-head LayerNorm inside matrix memory, and a SwiGLU feed-forward branch. The released configuration has embedding width 4,096, eight matrix heads, key width 256 and value width 512 per head. It uses a sigmoid forget gate and an exponential write gate, with other gate/normalization choices specified in the model. The paper reports pretraining on 2.3 trillion tokens at an 8,192-token context. These are characteristics of that release, not requirements for every xLSTM. "}<a href={"https://arxiv.org/html/2503.13427v1"}>{"xLSTM-7B paper"}</a>{", "}<a href={"https://huggingface.co/NX-AI/xLSTM-7b/blob/main/config.json"}>{"released configuration"}</a>{"."}</Prose>
+<Prose>{"xLSTM-7B, released in March 2025, uses 32 mLSTM blocks and no sLSTM blocks. It has embedding width 4,096 and eight heads with key width 256 and value width 512. The two widths need not be equal. Its forget gate is a sigmoid and its write gate is exponential. Inside each memory, every head has its own layer normalization; our small cell uses RMS normalization instead. The paper reports training on 2.3 trillion tokens with a context of 8,192 tokens. These choices describe this release, not every xLSTM. "}<a href="https://arxiv.org/html/2503.13427v1">{"xLSTM-7B paper"}</a>{", "}<a href="https://huggingface.co/NX-AI/xLSTM-7b/blob/main/config.json">{"released configuration"}</a>{"."}</Prose>
 
 <H3>{"Carry state through the released interface"}</H3>
 
-<Prose>{"Our reader accepted pixel rows. A released language model instead accepts a batch of integer token IDs, produced by its own tokenizer. The same state-boundary question still applies: consume a prefix, preserve every layer’s state and then consume the suffix. The following adapter follows the inspected official "}<code>{"xLSTMLarge.forward"}</code>{" interface; it requires an already-loaded evaluation model configured with "}<code>{"return_last_states=True"}</code>{" and a compatible kernel backend. It was source-inspected, not executed against a downloaded checkpoint here."}</Prose>
+<Prose>{"Our reader took pixel rows. A released language model takes token numbers from its own tokenizer, but the question is the same: read a first part, keep every layer's state, then read the rest. This function uses the official "}<code>{"xLSTMLarge"}</code>{" interface:"}</Prose>
 
-<CodeBlock language={"python"}>{"import torch\n\n@torch.inference_mode()\ndef continue_token_sequence(model, token_ids, split):\n    if token_ids.ndim != 2 or not 0 < split < token_ids.shape[1]:\n        raise ValueError(\"Use a batch-by-time tensor and a nonempty prefix/suffix.\")\n    if not model.config.return_last_states:\n        raise ValueError(\"Construct the model with return_last_states=True.\")\n    model.eval()\n    prefix_logits, state = model(token_ids[:, :split], state=None)\n    prefix_snapshot = {\n        layer: tuple(tensor.clone() for tensor in tensors)\n        for layer, tensors in state.items()\n    }\n    suffix_logits, final_state = model(token_ids[:, split:], state=state)\n    return torch.cat((prefix_logits, suffix_logits), dim=1), prefix_snapshot, final_state"}</CodeBlock>
+<CodeBlock language="python" filename="continue_tokens.py" title="Read a token sequence in two parts">{"import torch\n\n@torch.inference_mode()\ndef continue_token_sequence(model, token_ids, split):\n    if token_ids.ndim != 2 or not 0 < split < token_ids.shape[1]:\n        raise ValueError(\"Use a batch-by-time tensor and a nonempty prefix/suffix.\")\n    if not model.config.return_last_states:\n        raise ValueError(\"Construct the model with return_last_states=True.\")\n    model.eval()\n    prefix_logits, state = model(token_ids[:, :split], state=None)\n    prefix_snapshot = {\n        layer: tuple(tensor.clone() for tensor in tensors)\n        for layer, tensors in state.items()\n    }\n    suffix_logits, final_state = model(token_ids[:, split:], state=state)\n    return torch.cat((prefix_logits, suffix_logits), dim=1), prefix_snapshot, final_state"}</CodeBlock>
 
-<Prose>{"The input slices change execution grouping, not token order. Outputs retain one vocabulary-score vector per token. The returned dictionary holds each layer’s C/n/m tensors. The implementation may update those tensors in place: cloning them preserves an actual prefix snapshot for comparison. A new independent sequence starts with "}<code>{"state=None"}</code>{". Kernel/device compatibility and checkpoint loading are separate requirements; the executed local Torch reader above remains the complete small-model reproduction. "}<a href={"https://github.com/NX-AI/xlstm/blob/main/xlstm/xlstm_large/model.py"}>{"Official forward/state implementation"}</a>{"."}</Prose>
+<Prose>{"It needs a loaded 7B model and a suitable kernel, so no output is shown here. The returned dictionary holds each layer's "}<M>{"C"}</M>{", "}<M>{"n"}</M>{" and "}<M>{"m"}</M>{". The model may overwrite these tensors, so the function copies them first. The function returns one score vector per token. Splitting changes how the tokens are grouped, not their order. A new, unrelated text starts with "}<code>{"state=None"}</code>{". Loading the weights and finding a suitable kernel are separate steps; the digit reader is the example you can run in full. "}<a href="https://github.com/NX-AI/xlstm/blob/main/xlstm/xlstm_large/model.py">{"Official implementation"}</a>{"."}</Prose>
 
-<Prose>{"There is also a later sigmoid-input matrix variant. Start with its two differently activated write paths before comparing their resulting reads."}</Prose>
+<Prose>{"A later version of the matrix memory replaces the exponential write with a sigmoid. When do the two agree?"}</Prose>
 
-<SigmoidVariantFigure />
+<WriteCurveLab />
 
-<Prose>{"It updates "}<code>{"C=σ(b)C_old+σ(a)kv^T"}</code>{", reads "}<code>{"C^T(q/√d_k)"}</code>{", and applies a normalization layer and output gate. It drops the exponential variant's "}<code>{"n"}</code>{" and "}<code>{"m"}</code>{" states. For very negative inputs, sigmoid and exponential write activations are close, but the two full operators are not universally identical. Normalization can reduce sensitivity to overall scale, while its epsilon matters for very small inputs. This is a purposeful architectural variant, not permission to silently substitute sigmoid into a checkpoint trained with different equations. "}<a href={"https://arxiv.org/html/2503.14376v2"}>{"Tiled Flash Linear Attention, §§4.1–4.2"}</a>{"."}</Prose>
+<Prose>{"For very negative scores the two weights are almost the same. They separate near 0, where the sigmoid levels off. The sigmoid version updates "}<M>{"C=\\sigma(b)\\,C_{\\text{old}}+\\sigma(a)\\,kv^\\top"}</M>{", reads "}<M>{"C^\\top q/\\sqrt{d_k}"}</M>{", normalizes and applies the output gate. It no longer needs "}<M>{"n"}</M>{" and "}<M>{"m"}</M>{". The normalization removes most differences in overall size, as the last line of the lab shows. For very small signals the tiny constant in the normalization matters. The two versions are not interchangeable in a trained model. "}<a href="https://arxiv.org/html/2503.14376v2">{"Tiled Flash Linear Attention, §§4.1–4.2"}</a>{"."}</Prose>
 
 <H3>{"Count state before claiming it is small"}</H3>
 
-<Prose>{"The model keeps a fixed-size state. Fixed relative to what, and how large is it? Count one matrix, one normalizer vector and one log-scale per head first."}</Prose>
+<Prose>{"The state has a fixed size. Reading twice as many tokens does not enlarge it. How large is it? This is one head of the 7B model, with the matrix drawn to scale."}</Prose>
 
-<StateAccountingFigure />
+<HeadStateFigure />
 
-<Prose>{"One head stores key width times value width matrix entries, a key-width normalizer and one scalar scale. Heads and layers multiply those allocations; past sequence length does not. An attention cache instead retains key and value rows for each cached token. The comparison below uses the entered dimensions and float32 bytes, not measured device allocation or a universal crossover."}</Prose>
+<Prose>{"One head stores 256 × 512 numbers in "}<M>{"C"}</M>{", 256 in "}<M>{"n"}</M>{" and one scale. With "}<M>{"L"}</M>{" layers, "}<M>{"H"}</M>{" heads and four bytes per number, the matrices take"}</Prose>
 
-<Prose>{"For "}<code>{"L"}</code>{" layers, "}<code>{"H"}</code>{" heads and float32 state, the matrix storage is"}</Prose>
+<div className="neural-equation"><MathBlock>{"4\\,L\\,H\\,d_k\\,d_v\\ \\text{bytes}"}</MathBlock></div>
 
-<div className="neural-equation"><MathBlock>{"4LHd_kd_v\\ \\text{bytes per sequence}."}</MathBlock></div>
+<Prose>{"For the 7B model this is 4 × 32 × 8 × 256 × 512 = 134,217,728 bytes, or 128 MiB for each sequence. Adding "}<M>{"n"}</M>{" and "}<M>{"m"}</M>{" gives about 128.25 MiB. Weights, activations and workspace come on top. So do gradients during training. With many sequences at once, even a fixed state adds up."}</Prose>
 
-<Prose>{"For the stated 7B configuration, that is "}<code>{"4×32×8×256×512 = 134,217,728"}</code>{" bytes, or "}<strong>{"128 MiB"}</strong>{". Adding one key-width normalizer and one scale value per head gives about "}<strong>{"128.251 MiB"}</strong>{". Model weights, surrounding activations, training gradients, batching and implementation workspaces are additional allocations."}</Prose>
+<Prose>{"An attention model stores keys and values for every token instead. When is the fixed state smaller? The lab compares 32 layers of each. The attention cache has eight heads of width 128, and both use four bytes per number."}</Prose>
 
-<Prose>{"This state does not grow with the number of already-processed tokens. It can nevertheless be substantial, especially across many concurrent sequences. An attention key/value cache grows with cached length and its own head configuration. A comparison must specify both configurations and dtype; the word “constant” alone gives no crossover point."}</Prose>
+<StateSizeLab />
+
+<Prose>{"With the 7B sizes, the cache overtakes the matrix state after 513 tokens. Other head sizes move that point, so \"constant\" alone says little about which is smaller."}</Prose>
 
 <H3>{"Why chunks and kernels still matter"}</H3>
 
-<Prose>{"For fixed head dimensions, recurrent matrix updates and reads cost on the order of "}<code>{"T d_k d_v"}</code>{" over a sequence. Dense causal comparison costs on the order of "}<code>{"T²(d_k+d_v)"}</code>{" and stores quadratic intermediates if materialized. A chunked schedule with chunk length "}<code>{"b"}</code>{" combines approximately "}<code>{"T b(d_k+d_v)"}</code>{" local comparison work with matrix-state read/write work on the order of "}<code>{"T d_k d_v"}</code>{". It does not divide every matrix-memory cost by the chunk size."}</Prose>
+<Prose>{"Reading a sequence of "}<M>{"T"}</M>{" steps with the recurrence costs about "}<M>{"T\\,d_k\\,d_v"}</M>{" operations per head. The full grid of section 5 costs about "}<M>{"T^2(d_k+d_v)"}</M>{" and may store "}<M>{"T^2"}</M>{" numbers. Chunks of length "}<M>{"b"}</M>{" cost about "}<M>{"T\\,b\\,(d_k+d_v)"}</M>{" for the local grids, plus the reads and writes of the matrix. Longer chunks do not make that last part cheaper. Each head carries "}<M>{"d_k d_v+d_k"}</M>{" numbers and a scale."}</Prose>
 
-<Prose>{"Wall-clock speed also depends on where data live and which operations the hardware performs efficiently. Processing one token at a time provides little parallel sequence work. Chunking can use matrix multiplications, while storing too many boundary states consumes memory bandwidth. Tiled Flash Linear Attention separates larger logical chunks from smaller hardware tiles and handles rescaling as contributions are accumulated. Its reported speedups belong to its particular kernels, hardware and shapes; our CPU teaching loop measures none of them. "}<a href={"https://arxiv.org/html/2503.14376v2"}>{"TFLA algorithm and implementation"}</a>{", "}<a href={"https://github.com/NX-AI/mlstm_kernels"}>{"official kernels"}</a>{"."}</Prose>
+<Prose>{"Speed also depends on where the data live and what the hardware does well. One token at a time offers little parallel work. Chunks can use fast matrix products, but many stored boundary states use memory bandwidth. Tiled Flash Linear Attention separates large logical chunks from small hardware tiles, and rescales the sums as it adds them up. Its measured speed-ups belong to its own kernels and hardware. Our programs measure no speed. "}<a href="https://arxiv.org/html/2503.14376v2">{"Algorithm"}</a>{", "}<a href="https://github.com/NX-AI/mlstm_kernels">{"official kernels"}</a>{"."}</Prose>
 
-<Prose>{"A cached attention decode step attends to "}<code>{"T"}</code>{" existing keys and is linear in that cached length for that step; full-sequence dense attention is quadratic in sequence length. These are different workloads. Fixed recurrent state gives an attractive decode memory pattern, but projections, feed-forward work, batching and kernel launch overhead still matter."}</Prose>
+<Prose>{"Compare like with like. One cached attention step looks at "}<M>{"T"}</M>{" stored keys, while dense attention over a whole sequence grows with "}<M>{"T^2"}</M>{". A fixed state is attractive when producing one token at a time, but projections, feed-forward layers, batching and the cost of starting each kernel still count."}</Prose>
 
-<Prose>{"A subsequent scaling-law study compares dense Llama-2-style models and xLSTM across a stated range of model sizes and token budgets. It fits both equal-compute profiles and a parametric loss surface, accounting for context-dependent sequence-mixing cost. Its reported favorable frontier for xLSTM is evidence for that controlled recipe and range. It does not prove superiority over every transformer variant, task or serving deployment, or guarantee that a fitted curve remains valid arbitrarily far beyond the experiments. "}<a href={"https://arxiv.org/html/2510.02228v2"}>{"Study methodology and released runs"}</a>{"."}</Prose>
+<Prose>{"A scaling-law study compares dense Llama-2-style models with xLSTM over a range of sizes and token budgets, at equal compute. It also fits a formula to the losses and accounts for the cost of longer contexts. Its result favours xLSTM for that recipe and range. It does not cover every transformer, task or way of running a model, and a fitted curve may fail far outside the measured runs. "}<a href="https://arxiv.org/html/2510.02228v2">{"Study and released runs"}</a>{"."}</Prose>
 
 <H2>{"9. Useful applications beyond a text decoder"}</H2>
 
-<Prose>{"The digit experiment used image rows. How does a new task change the sequence axis and readout? Start with the complete image patch grid; then we will explicitly change the sequence axis for three other tasks."}</Prose>
+<Prose>{"The digit reader used image rows as its sequence. Other tasks choose another sequence and another output. In each drawing, look for what counts as one step."}</Prose>
 
-<ApplicationFlowsFigure />
+<Prose><strong>{"Image patches."}</strong>{" VisionLSTM cuts an image into patches and scans them in one order, then in the opposite order."}</Prose>
 
-<Prose>{""}<strong>{"Image patches."}</strong>{" VisionLSTM groups pixels into patches, encodes each patch and traverses their spatial order. Odd blocks scan from top-left to bottom-right; even blocks reverse that path. The whole image exists before classification, so future spatial patches are not forbidden as they would be in online forecasting. The newer readout concatenates the first and last patch representations. The official implementation distinguishes that from the original average readout, and distinguishes spatial2D convolution from original causal1D convolution. Those details change the architecture; our eight-row digit reader is an isolated experiment, not an ImageNet VisionLSTM reproduction. "}<a href={"https://nx-ai.github.io/vision-lstm/"}>{"Author project"}</a>{" and "}<a href={"https://github.com/NX-AI/vision-lstm"}>{"official implementation"}</a>{"."}</Prose>
+<PatchScanFigure />
 
-<Prose>{"The spatial patch sequence was fully observed. How do patches represent an unknown future instead? Presence must travel alongside values."}</Prose>
+<Prose>{"The whole image is available from the start, so looking at later patches is allowed. The outputs of the first and the last patch, outlined in white, are joined and classified. The first version averaged the patches instead, and used a causal one-dimensional convolution where the newer one uses a spatial one. Our eight-row reader does not reproduce VisionLSTM. "}<a href="https://nx-ai.github.io/vision-lstm/">{"Author project"}</a>{", "}<a href="https://github.com/NX-AI/vision-lstm">{"official implementation"}</a>{"."}</Prose>
 
-<ForecastApplicationFigure />
+<Prose><strong>{"Time-series patches."}</strong>{" A forecast must run on into steps that have not happened yet. TiRex scales the observations, joins each patch with marks that say which values are known, and turns both into a token."}</Prose>
 
-<Prose>{""}<strong>{"Time-series patches."}</strong>{" TiRex scales observations, concatenates a presence mask with each value patch, projects it into a token and processes scalar-memory blocks. An observed zero has mask1; an unknown value filled with zero has mask0. For multiple future patches, missing inputs continue the recurrent state rather than feeding back a point forecast. A readout returns nine quantiles per future time coordinate. Contiguous patch masking trains on the same kind of missing runs. This can carry uncertainty differently from median-feedback generation, but calibrated performance still requires task-specific assessment. "}<a href={"https://arxiv.org/html/2505.23719v2"}>{"TiRex §2"}</a>{"."}</Prose>
+<ForecastFigure />
 
-<Prose>{"That forecast scanned successive time patches. What if recurrence should connect different variables instead? First forecast each variable, then draw variables as rows and latent coordinates as columns."}</Prose>
+<Prose>{"An observed 0 has the mark 1. An unknown value is also stored as 0, but with the mark 0. The sLSTM state runs on through the unknown patches, and the model returns nine quantiles for each future step. It does not feed its own forecast back in. That treats uncertainty differently from a model that feeds back its middle forecast. Whether the quantiles are well calibrated must be tested for each task. Scale a forecast only with values that are known when it is made. Training hides similar stretches of patches. "}<a href="https://arxiv.org/html/2505.23719v2">{"TiRex §2"}</a>{"."}</Prose>
 
-<MixerApplicationFigure />
+<Prose><strong>{"Variables instead of time steps."}</strong>{" xLSTM-Mixer first normalizes the history of each variable and makes a simple forecast for each with one shared linear map. It then runs the recurrence down the variables."}</Prose>
 
-<Prose>{""}<strong>{"Variables rather than time steps."}</strong>{" Mixer first applies a shared linear forecast to each variable's normalized history. It embeds that forecast horizon into latent coordinates, prepends a learned prefix token and runs scalar recurrence across variable rows. Its second view reverses the latent dimensions, including the prefix representation; it does not reverse the original timestamps or the variable rows. Shared stacks process both views, then a learned projection combines them and reverses the instance normalization. This is a distinct forecasting architecture, not TiRex's missing-patch strategy. "}<a href={"https://arxiv.org/html/2410.16928v3"}>{"Mixer §§3.1–3.3"}</a>{"."}</Prose>
+<MixerFigure />
 
-<Prose>{"A forecast predicts values. An agent chooses actions that influence later observations. Which information exists before each decision? Follow one chronological episode."}</Prose>
+<Prose>{"Each row is one variable, after a learned prefix row. The columns are learned features of its first forecast, not moments in time. The second view reverses the columns in every row, including the prefix. It reverses neither time nor the variables. The same layers process both views, a learned map combines them, and the normalization is undone at the end. This is a different method from TiRex's unknown patches. "}<a href="https://arxiv.org/html/2410.16928v3">{"xLSTM-Mixer §§3.1–3.3"}</a>{"."}</Prose>
 
-<EpisodeApplicationFigure />
+<Prose><strong>{"Decisions in an episode."}</strong>{" A forecast leaves the world alone; an action changes what comes next. Which information exists before each decision?"}</Prose>
 
-<Prose>{""}<strong>{"Decisions in an episode."}</strong>{" LRAM encodes current observations and desired return, with earlier reward history, then predicts the current action. That action causes a reward that can enter only a later decision. Its sequence omits action-input tokens and its shared head predicts discretized action dimensions jointly. Complete recurrent state resets at an independent episode boundary. The reported offline benchmarks do not establish safe real-robot behavior in unfamiliar states. "}<a href={"https://arxiv.org/html/2410.22391v2"}>{"LRAM §3.2"}</a>{"."}</Prose>
+<EpisodeFigure />
 
-<Prose>{"Each example changes representation, traversal, loss or readout deliberately. None establishes that one memory variant is best in every task."}</Prose>
+<Prose>{"LRAM reads the target return, the sensors and earlier rewards, and then picks the action. Earlier actions are not inputs, and one shared output predicts all parts of the action together, each rounded to one of a few levels. Its reward can only influence later decisions. The state is cleared between independent episodes. Good results on recorded data do not show that a real robot is safe in new situations. "}<a href="https://arxiv.org/html/2410.22391v2">{"LRAM §3.2"}</a>{"."}</Prose>
+
+<Prose>{"Each example changes the sequence, the order of reading, the loss or the output on purpose. None shows that one memory is best for every task."}</Prose>
 
 <H2>{"10. Diagnose the failure at the right level"}</H2>
 
-<Prose>{"When a result looks wrong, locate the layer of the problem before changing the model size."}</Prose>
+<Prose>{"When a result looks wrong, find the level of the problem before changing the model's size."}</Prose>
 
-<NeuralTable caption={"10. Diagnose the failure at the right level"} headers={[<>{"Symptom"}</>,<>{"First useful check"}</>,<>{"What the check distinguishes"}</>]} rows={[[<>{"Raw and stabilized scalar outputs differ"}</>,<>{"Rescale content and normalization together; check empty-state initialization"}</>,<>{"Representation error versus a different prior"}</>],[<>{"Matrix outputs differ only for small query alignment"}</>,<>{"Compare the raw unit floor with the scaled "}<code>{"exp(−m)"}</code>{" floor"}</>,<>{"An operator change hidden by ordinary examples"}</>],[<>{"A matrix is being displayed transposed"}</>,<>{"Label key and value dimensions and trace one outer product/read"}</>,<>{"Shape convention versus incorrect multiplication"}</>],[<>{"A future edit changes an earlier output"}</>,<>{"Check causal masks, input projections and sequence indexing"}</>,<>{"Leakage versus legitimate later-state change"}</>],[<>{"Splitting a sequence changes its answer"}</>,<>{"Carry every state component and preserve step order"}</>,<>{"A boundary reset versus the same computation"}</>],[<>{"Matrix training is worse than a scalar baseline"}</>,<>{"Inspect dimensions, normalization, gradients, fit/validation curves and objective"}</>,<>{"A poor configuration versus an architecture theorem"}</>],[<>{"A blank input gives a confident class"}</>,<>{"Inspect biases and the decision rule; assess calibration separately"}</>,<>{"A model preference versus actual input evidence"}</>],[<>{"A long input runs but retrieval fails"}</>,<>{"Measure the task at that length with controlled distractors"}</>,<>{"Executability versus usable memory"}</>]]} />
+<Table caption="Symptoms and first checks" headings={[<>{"Symptom"}</>, <>{"First check"}</>, <>{"What it tells you"}</>]} rows={[[<>{"Raw and scaled ledgers disagree"}</>, <>{"Are "}<M>{"c"}</M>{" and "}<M>{"n"}</M>{" scaled together? Did both start empty?"}</>, <>{"A storage error, or a different starting state"}</>], [<>{"Matrix reads differ only when the match is small"}</>, <>{"Is the floor scaled to "}<M>{"e^{-m}"}</M>{"?"}</>, <>{"A changed operation that ordinary cases hide"}</>], [<>{"The matrix looks transposed"}</>, <>{"Label the key and value sides and trace one write"}</>, <>{"A naming convention, or a wrong product"}</>], [<>{"Changing a later input changes an earlier output"}</>, <>{"Check the mask and the indexing"}</>, <>{"Future information leaks in"}</>], [<>{"Splitting a sequence changes its answer"}</>, <>{"Is every part of the state passed on, in order?"}</>, <>{"A reset at the boundary"}</>], [<>{"The matrix model is worse than the scalar one"}</>, <>{"Check widths, gradients and both loss curves"}</>, <>{"A poor setup, not a law about architectures"}</>], [<>{"A blank input gets a confident class"}</>, <>{"Look at the biases; test its confidence separately"}</>, <>{"A habit of the model, not evidence"}</>], [<>{"A long input runs, but the answer is missing"}</>, <>{"Test recall at that length, with other items in the way"}</>, <>{"Running is not the same as remembering"}</>]]} />
 
-<Prose>{"Finite-precision arithmetic, denominator branches and bounded gates deserve targeted tests. They do not justify inventing universally safe numerical thresholds. The supplied programs use controlled float32 training and float64 mechanism checks; a mixed-precision GPU implementation needs its own affected numerical checks."}</Prose>
+<Prose>{"A GPU version with lower precision needs its own number checks. No single safe limit fits every model. The programs here train in float32 and check the mechanisms in float64."}</Prose>
 
-<section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{"11. Practice: transfer the mechanism"}</H2>
+<section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
 
-<Prose>{"Try each problem before opening its hint or solution. The first four check calculation and representation. The next three check model and sequence reasoning. The final three ask you to design or diagnose a realistic experiment."}</Prose>
+<H2>{"11. Practice: transfer the mechanism"}</H2>
+
+<Prose>{"Try each problem before opening its hint or solution. Problems 1–5 calculate with a memory. Problems 6–8 reason about models and data. Problems 9–11 ask you to diagnose a system."}</Prose>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"1. A different scalar history"}</H3>
 
-<Prose>{"Start with an empty ledger, candidates "}<code>{"[-0.5,0.25,1]"}</code>{", writes "}<code>{"[2,1,4]"}</code>{", retention "}<code>{"[0.5,0.5,0.25]"}</code>{", and output gate one. Calculate the final content, mass and output. Which candidate has the greatest final influence?"}</Prose>
+<Prose>{"A buoy estimates the wave height with one scalar memory, starting empty. The readings are 6, 10, 4 and 12 cm, with write weights 8, 4, 2 and 1. Every step keeps half of the old totals. What is the final estimate, and which reading counts most? Which weight for the last reading would give an estimate of 10 cm?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"At each step, multiply both old totals by that step's retention before adding the new content and weight. Alternatively compute each write's surviving weight at the final step."}</Prose>
+<Prose>{"Find the weight of each reading after the last step. The first reading is halved three times."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"After the first write, "}<code>{"c=−1,n=2"}</code>{". After the second, "}<code>{"c=−0.25,n=2"}</code>{". After the third, "}<code>{"c=3.9375,n=4.5"}</code>{", so the output is "}<code>{"0.875"}</code>{". Final write weights are "}<code>{"[0.25,0.25,4]"}</code>{". The latest candidate supplies "}<code>{"4/4.5"}</code>{" of the mass and has the greatest influence. Its value is not multiplied by the step-three forget gate because it was not in the old state."}</Prose>
+<Prose>{"The weights that remain are 8 ÷ 8 = 1, 4 ÷ 4 = 1, 2 ÷ 2 = 1 and 1. All four readings count equally, so the estimate is 32 ÷ 4 = 8 cm. For a last weight "}<M>{"w"}</M>{", the estimate is "}<M>{"(20+12w)/(3+w)"}</M>{". Setting it to 10 gives "}<M>{"20+12w=30+10w"}</M>{", so "}<M>{"w=5"}</M>{"."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"2. A normalization prior"}</H3>
 
-<Prose>{"For one candidate "}<code>{"0.8"}</code>{" with unit write, unit retention and output gate one, compare initialization "}<code>{"(c_0,n_0)=(0,0)"}</code>{" with "}<code>{"(0,1)"}</code>{". Are the different answers numerical errors?"}</Prose>
+<Prose>{"A new sensor has no readings yet. You want its memory to begin at 0.4 and to trust that value as much as two ordinary writes of weight 1. Which "}<M>{"c_0"}</M>{" and "}<M>{"n_0"}</M>{" do you choose? Nothing is forgotten. What does the memory say after two readings of 1? How many such readings does it take until the starting value holds less than 10% of the weight?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Interpret the second initialization as an extra piece of zero-valued evidence."}</Prose>
+<Prose>{"The starting value behaves like a write. Its content is value times weight."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"The empty ledger returns "}<code>{"0.8/1=0.8"}</code>{". The second returns "}<code>{"0.8/2=0.4"}</code>{". Both follow their stated recurrences, but the second contains a zero-valued prior with unit mass. They implement different memory semantics. A programmer must not insert "}<code>{"n_0=1"}</code>{" while claiming exact equivalence to an empty ledger."}</Prose>
+<Prose>{"Choose "}<M>{"n_0=2"}</M>{" and "}<M>{"c_0=2\\times0.4=0.8"}</M>{". After two readings of 1, "}<M>{"c=2.8"}</M>{" and "}<M>{"n=4"}</M>{", so the estimate is 0.7. After "}<M>{"k"}</M>{" readings the starting value holds "}<M>{"2/(2+k)"}</M>{" of the weight. That is below 0.1 when "}<M>{"k>18"}</M>{", so it takes 19 readings."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"3. Stabilize a matrix floor"}</H3>
 
-<Prose>{"A one-step memory has key "}<code>{"0.2"}</code>{", value three, query "}<code>{"0.5"}</code>{", and write log-weight "}<code>{"ln 5"}</code>{". Compute its raw read and its correctly stabilized read. What does a stabilized floor of one incorrectly produce?"}</Prose>
+<Prose>{"Two programs read the same one-write memory. The write has key 0.3, value 5 and weight 8, and the query is 0.4. Program A answers 4.8 and program B answers 0.6. Both store numbers divided by 8. Which one is right, and what did the other one forget? For which larger queries do they agree?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"The raw matrix equals three and its normalizer equals one. After rescaling by five, the fixed raw floor must be divided by five too."}</Prose>
+<Prose>{"Compute the raw total, the raw match and the raw floor. Then divide all three by 8."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"Raw numerator is "}<code>{"3×0.5=1.5"}</code>{"; signed mass is "}<code>{"1×0.5=0.5"}</code>{"; denominator is one, giving "}<code>{"1.5"}</code>{". Scaled "}<code>{"C'=0.6,n'=0.2,m=ln 5"}</code>{" gives numerator "}<code>{"0.3"}</code>{" and denominator "}<code>{"max(0.1,0.2)=0.2"}</code>{", again "}<code>{"1.5"}</code>{". Keeping a floor of one would give "}<code>{"0.3"}</code>{". This case deliberately activates the floor, which a large-alignment test might miss."}</Prose>
+<Prose>{"The raw total is 8 × 0.3 × 5 × 0.4 = 4.8 and the match is 0.96. The floor of 1 divides, so A is right. B divides 0.6 by a floor that should have been 1/8 = 0.125. B's mistake disappears only when its scaled match, 0.3 times the query, reaches 1. From a query of about 3.33 on, both answer 5."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Can a head forget only one address?"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"4. Correct one stored code"}</H3>
 
-<Prose>{"A matrix head contains two orthogonal keys with useful values. At the next step you want to halve the old contribution for key A while leaving the old contribution for key B unchanged. Can the head's single scalar forget gate do this by itself? Propose a meaningful architectural or input change."}</Prose>
+<Prose>{"A delivery robot keeps two door codes in one mLSTM head: 4 under the key [1, 0] and 7 under the key [0, 1], each written with weight 1. The first code changes to 10. The forget gate stays at 1. Which value must be written under [1, 0] with weight 3, so that the query [1, 0] returns 10? Does the other code survive? What does the writer need to know?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Write the old-state term as one scalar multiplying the entire matrix."}</Prose>
+<Prose>{"The read is a weighted average of everything written under that key."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"No: "}<code>{"f C_old"}</code>{" scales both old contributions by the same factor. Separate heads could place them under different scalar gates if the learned representation supports that separation. A structured/vector forget operator or a targeted corrective write would be another mechanism, but changes the operation or relies on knowing the needed correction. The matrix's addressability at read time is not selective deletion at write time."}</Prose>
+<Prose>{"The read would be "}<M>{"(4+3v)/(1+3)"}</M>{". It equals 10 when "}<M>{"v=12"}</M>{". The query [0, 1] still returns 7, because the new key does not match it. The written value is not the new code itself: the writer must know the old code and its weight to aim past the target. A very strong write of 10 would come close without that knowledge."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"5. A chunk-normalization trap"}</H3>
 
-<Prose>{"At one output, the old-state numerator is two with signed mass two, and the local numerator is three with signed mass negative one. Compare normalizing the combined result with normalizing the two parts separately. Use a raw denominator floor of one."}</Prose>
+<Prose>{"At one step, the old memory contributes a total of 6 with match 3, and the local chunk contributes a total of −2 with match −2. The floor is 1. What is the correct read? What would you get by dividing the two parts separately and adding the results?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Absolute value and the maximum are nonlinear. They cannot be distributed across a sum."}</Prose>
+<Prose>{"Add the totals, and add the matches, before taking the absolute value."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"Correct combination gives numerator five, signed mass one and output five. Separate normalization gives "}<code>{"2/max(2,1)+3/max(1,1)=1+3=4"}</code>{". A chunk boundary must not change where normalization occurs. Align old/local scales, combine their numerator and signed mass, and then apply the shared denominator."}</Prose>
+<Prose>{"Together the total is 4 and the match is 1, so the read is 4. Separately, 6 ÷ 3 = 2 and −2 ÷ 2 = −1, which add up to 1. Where you divide is part of the operation."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"6. What can an early prediction see?"}</H3>
 
-<Prose>{"A digit reader has processed rows one through five. You edit row eight, rerun from the beginning, and see its row-three logits change. Name two possible implementation errors. Would reversing every input row be a valid null test for those logits?"}</Prose>
+<Prose>{"A speech model gives different scores for the first second of a recording than it gave live, with the same weights and the same state handling. Before the model, the recording program divides the whole clip by its loudest sample. The live program divides by the loudest sample so far. Take the samples 2, 4, 8. What does the model receive in each case? For which recordings do the two agree?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Check both the recurrent computation and preprocessing that might combine rows before the recurrence."}</Prose>
+<Prose>{"Ask when the number used for dividing becomes known."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"A noncausal mixing operation or an incorrect future mask could leak row eight. Preprocessing that recomputes a per-image statistic using all eight rows could also change earlier inputs. Our fixed division by 16 avoids that particular dependency. Reversing all rows is not a null: it changes which evidence arrives in the first three steps. Editing only a future row under fixed causal preprocessing is the appropriate prefix-invariance check."}</Prose>
+<Prose>{"Live, the model receives 2/2, 4/4 and 8/8, so 1, 1, 1. From the recording it receives 0.25, 0.5 and 1. The early inputs of the recording depend on a later sample. The two agree only when the loudest sample comes first. A fixed divisor would remove the difference. The memory cell is not at fault."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"7. Count two different states"}</H3>
 
-<Prose>{"A model has 12 matrix-memory layers, four heads per layer, key width 32, value width 64, and float32 state. Calculate matrix bytes per sequence and then add "}<code>{"n"}</code>{" and "}<code>{"m"}</code>{" for the exponential variant. Does processing twice as many tokens double this persistent state?"}</Prose>
+<Prose>{"A phone app keeps one mLSTM state for each open chat. The model has 6 layers with 3 heads, key width 40 and value width 100, and uses two bytes per number. How many chats fit in 10,000,000 bytes? An attention model with the same layers and heads keeps keys and values of width 40. After how many tokens does its cache need more memory than one mLSTM state?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"There are "}<code>{"12×4"}</code>{" heads. Each stores "}<code>{"32×64"}</code>{" matrix values, 32 normalizer values and one scale value."}</Prose>
+<Prose>{"One head stores the matrix, the normalizer and one scale. One cached token stores two vectors per head."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"Matrix storage is "}<code>{"12×4×32×64×4=393,216"}</code>{" bytes, or "}<code>{"384 KiB"}</code>{". Adding normalization and scale gives "}<code>{"12×4×(2048+32+1)×4=399,552"}</code>{" bytes, or "}<code>{"390.1875 KiB"}</code>{". Persistent recurrent state does not double with processed length at fixed dimensions. Training activations and other execution buffers are separate and may depend on sequence length."}</Prose>
+<Prose>{"One head stores 4,000 + 40 + 1 = 4,041 numbers. Eighteen heads store 72,738 numbers, or 145,476 bytes, so 68 chats fit. One cached token takes 6 × 3 × 2 × 40 × 2 = 2,880 bytes. The cache is larger from the 51st token on."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"8. Improve the weak matrix digit model honestly"}</H3>
 
-<Prose>{"You want to try a larger matrix head and row-order augmentation after reading the result table. Specify which data roles make decisions, which outcome you will optimize, and how you will avoid presenting this development process as an untouched new test."}</Prose>
+<Prose>{"Someone says the mLSTM reader is weak only because it has 2,828 parameters, against 4,074 for the sLSTM. Only its query map and its key map depend on the key width. Each has 16 inputs and one bias per output. Which key width brings the two parameter counts closest? Would the two models then be matched in every way?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Distinguish fitting parameters, selecting settings and estimating final performance. Previously inspected test outcomes cannot become unseen again."}</Prose>
+<Prose>{"Count the parameters that one more key coordinate adds to the two maps."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"Fit candidate models on fitting images, including augmentation generated only from those images. Choose the head sizes, augmentation policy and stopping epoch with a declared validation objective, such as clean validation cross-entropy plus a separately declared stress requirement. Keep all candidate and selection decisions recorded. Because the published test table has already informed this development, describe the result as follow-up analysis on that benchmark; use a genuinely new reserved assessment set or a predeclared external protocol for a fresh final generalization claim. Report parameter counts and clean/stress performance together."}</Prose>
+<Prose>{"One more key coordinate adds 2 × 17 = 34 parameters. A key width of 45 gives 2,828 + 37 × 34 = 4,086, twelve more than the sLSTM. A width of 44 gives 4,052, which is 22 fewer. So choose 45. The states are still very different: 45 × 16 + 45 + 1 = 766 stored numbers against 64. Equal parameter counts do not mean equal memories."}</Prose>
 
 </details></div>
 
 <div className="lesson-exercise" data-lesson-exercise=""><H3>{"9. Design a memory test instead of a speed claim"}</H3>
 
-<Prose>{"Two models can process 100,000 tokens. One has fixed recurrent state and the other a growing cache. Design a small controlled retrieval task that tests useful memory without confusing it with execution success."}</Prose>
+<Prose>{"Two imagined models must recall the value stored under a key. With 4 pairs, model A scores 98%, 97% and 97% after 1,000, 10,000 and 100,000 tokens of delay, and model B scores 99%, 80% and 41%. With a short delay and 4, 32 and 256 pairs, model A scores 98%, 71% and 22%, and model B scores 99%, 98% and 97%. What limits each model? Which one would you use to remember a single setting through a long log, and which for a short address book with many entries?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Vary one demand on memory at a time: delay, distractors, number of associations or updates to an address."}</Prose>
+<Prose>{"One test changes only the delay. The other changes only the number of pairs."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"Generate sequences that introduce random key/value pairs and later query a specified key. Keep key/value distributions and output scoring fixed. Vary delay separately from the number of intervening unrelated pairs, then add a condition where a key receives a new value and the correct answer is its latest value. Prevent accidental answer cues in position or token frequency. Report retrieval accuracy by condition and length, alongside any measured memory/latency under explicit hardware and batch settings. A model finishing the input is not evidence that it retrieved the association correctly; a small random-key task is still not every long-context application."}</Prose>
+<Prose>{"Model A keeps its content for a long time but confuses many pairs: its stored associations interfere. Model B separates many pairs but loses them with time. Use A for one setting in a long log, and B for the address book. Both models could process every input. Only the recall scores show the difference. To build such a test yourself, use random pairs, keep position and frequency from giving the answer away, and add a condition in which a key receives a new value. Even a good recall test does not stand for every long task."}</Prose>
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"10. A forecast mask and an episode boundary"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"10. Episode boundaries in a batch and across files"}</H3>
 
-<Prose>{"A forecasting system inserts zeros for unknown future values but has no presence mask. A control system carries its recurrent state from one independent episode into the next. Explain the information problem in each, and propose a corrected contract."}</Prose>
+<Prose>{"A trainer packs two robot episodes of 3 and 5 steps into one batch. After step 3 the first episode ends, and the code sets the state of the whole batch to zero. Separately, a 900-step episode was saved in two files because of a size limit, and the loader starts each file with an empty state. What goes wrong in each case, and what should happen instead?"}</Prose>
 
 <details><summary>Hint</summary>
 
-<Prose>{"Ask whether a zero was observed and whether previous state belongs to the same causal history."}</Prose>
+<Prose>{"For each row of the batch, ask whether its past still belongs to the same episode."}</Prose>
 
 </details>
-
 <details><summary>Solution</summary>
 
-<Prose>{"Without a mask, a forecast model cannot directly distinguish an observed zero from an unknown value represented by zero. Provide presence information and train the model under the missing-input pattern used during forecasting, while fitting normalization on information available at forecast time. For independent control episodes, reset every required state component and any other cache at the episode boundary. Carrying state is appropriate only when the task explicitly defines a continuous history; otherwise it introduces irrelevant prior-episode information and can invalidate evaluation."}</Prose>
+<Prose>{"In the batch, the second episode loses its first three steps although it is still running. Clear only the first row of every state tensor: "}<M>{"h"}</M>{", "}<M>{"c"}</M>{", "}<M>{"n"}</M>{" and "}<M>{"m"}</M>{" for an sLSTM. For the split file, the boundary is an accident of storage. The second file must start with the state that the first one ended with. A reset belongs to the end of an episode, not to the end of a file or a batch."}</Prose>
 
-</details></div></section>
+</details></div>
 
-<section className="lesson-ending lesson-ending--resources" data-lesson-ending="resources" data-lesson-resource-list=""><H2>{"12. References and another way to learn"}</H2>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"11. A restored memory"}</H3>
 
-<Prose>{"Use these resources for their different teaching roles. The calculations and small experiments above are self-contained; no video is required to understand an equation."}</Prose>
+<Prose>{"A service saves an sLSTM channel as "}<M>{"c'=0.6"}</M>{", "}<M>{"n'=1.5"}</M>{" and "}<M>{"m=\\ln 4"}</M>{". A loading error sets "}<M>{"m"}</M>{" to 0. The next step keeps half of the old totals and writes the candidate −1 with weight 2. What is the new estimate with and without the error? Which way does the error push the memory?"}</Prose>
 
-<ul><li>{""}<a href={"https://colah.github.io/posts/2015-08-Understanding-LSTMs/"}>{"Olah’s illustrated LSTM anatomy"}</a>{" and "}<a href={"https://d2l.ai/chapter_recurrent-modern/lstm.html"}>{"D2L’s LSTM chapter"}</a>{". Two alternative foundations for gates, separate content/hidden states and scratch/tensor implementations; read these before the original xLSTM equations if ordinary recurrence still feels unfamiliar."}</li><li>{""}<a href={"https://arxiv.org/html/2405.04517v2"}>{"Original xLSTM paper, Beck and colleagues"}</a>{". Advanced primary reference for both cell families. After the scalar and matrix examples, inspect the main cell equations, then Appendix A's vector forms and block diagrams. Its benchmark settings and architecture variants should not be silently transferred to later releases."}</li><li>{""}<a href={"https://arxiv.org/html/2503.13427v1"}>{"xLSTM-7B paper"}</a>{". Read the architecture changes alongside the "}<a href={"https://huggingface.co/NX-AI/xLSTM-7b/blob/main/config.json"}>{"released configuration"}</a>{"; this is the best route for understanding why a family diagram and a specific checkpoint may differ."}</li><li>{""}<a href={"https://github.com/NX-AI/xlstm"}>{"Official xLSTM repository"}</a>{" and "}<a href={"https://huggingface.co/NX-AI/xLSTM-7b"}>{"7B model card"}</a>{". Practical integration references with current backend and loading instructions. The model card provides a Transformers loading route as checked in September 2026. Check the exact package revision and checkpoint license before using it; the released weights have the NXAI Community License. No pretrained-model execution is needed for this lesson's offline program."}</li><li>{""}<a href={"https://arxiv.org/html/2503.14376v2"}>{"Tiled Flash Linear Attention"}</a>{" and "}<a href={"https://github.com/NX-AI/mlstm_kernels"}>{"kernel repository"}</a>{". Read the recurrent/chunk equations first, then the two-level tiling and sigmoid-variant sections. GPU kernel details are an optional branch after the mathematical operator is clear."}</li><li>{""}<a href={"https://www.youtube.com/watch?v=KjvCtslDJv0"}>{"Maximilian Beck's author presentation"}</a>{", with "}<a href={"https://maxbeck.ai/resources/talks/2026-03-PhD_Defense_Beck_share_selected.pdf"}>{"selected 2026 defense slides"}</a>{" and "}<a href={"https://maxbeck.ai/talks/"}>{"author talks index"}</a>{". An alternate visual route through recurrent memories, kernels and the later work. The author-linked recording was identified and selected slide text was reviewed for this lesson; the recording was not watched and no unverified timestamps are supplied."}</li><li>{""}<a href={"https://arxiv.org/html/2510.02228v2"}>{"xLSTM scaling-law study"}</a>{" and "}<a href={"https://github.com/NX-AI/xlstm_scaling_laws"}>{"released analysis materials"}</a>{". Useful for practicing critical reading of equal-compute comparisons. Separate fitted curves, measured training runs and extrapolations; the notebooks are optional and were not run for this lesson."}</li><li>{""}<a href={"https://nx-ai.github.io/vision-lstm/"}>{"VisionLSTM author project"}</a>{", "}<a href={"https://arxiv.org/html/2505.23719v2"}>{"TiRex method"}</a>{", "}<a href={"https://arxiv.org/html/2410.16928v3"}>{"xLSTM-Mixer method"}</a>{", and "}<a href={"https://arxiv.org/html/2410.22391v2"}>{"LRAM method"}</a>{". These are application-specific readings. Focus on the sequence axis, what information is available at a step, the task loss and the readout before looking at benchmark tables."}</li><li>{""}<a href={"https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits"}>{"UCI Optical Recognition of Handwritten Digits"}</a>{". Original source and attribution for the executable experiment. The lesson's row-scanning protocol, split assignments, trained models and stress results are its own derived work."}</li></ul>
+<details><summary>Hint</summary>
 
-<Prose>{"You are ready to move on when you can trace one scalar and one matrix update, explain the changed-scale denominator, distinguish a computational schedule from an architectural change, and interpret the real experiment's success and failure without overclaiming."}</Prose>
+<Prose>{"Turn the saved numbers back into raw totals first."}</Prose>
 
-<Prose>{"The next topic in this module is "}<a href={"/learn/path/full-curriculum/hyena-long-convolution-models?module=deep-learning-fundamentals"}>{"Hyena: Long-Convolution Models"}</a>{". It asks how long filters and input-dependent gates can mix a sequence without either an explicit all-pairs attention matrix or this particular recurrent memory cell. For comparison, revisit the earlier "}<a href={"/learn/path/full-curriculum/rwkv-linear-attention-models?module=deep-learning-fundamentals"}>{"RWKV and linear-attention models"}</a>{" and "}<a href={"/learn/path/full-curriculum/state-space-models-s4-mamba-mamba-2?module=deep-learning-fundamentals"}>{"state-space models"}</a>{"; their state updates share some computational ideas while retaining different operators."}</Prose></section>
-</XlstmReaderProvider></XlstmMemoryProvider></div>};
+</details>
+<details><summary>Solution</summary>
+
+<Prose>{"The raw totals are "}<M>{"c=2.4"}</M>{" and "}<M>{"n=6"}</M>{". After the step, "}<M>{"c=1.2-2=-0.8"}</M>{" and "}<M>{"n=3+2=5"}</M>{", so the estimate is −0.16. With the error, "}<M>{"c=0.3-2=-1.7"}</M>{" and "}<M>{"n=0.75+2=2.75"}</M>{", so the estimate is −0.618. The old totals look four times too small, so the newest write counts for 73% of the weight instead of 40%."}</Prose>
+
+</details></div>
+
+</section>
+
+<section className="lesson-ending lesson-ending--resources" data-lesson-ending="resources" data-lesson-resource-list="">
+
+<H2>{"12. References and another way to learn"}</H2>
+
+<ul><li><a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">{"Olah's illustrated guide to LSTMs"}</a>{" and "}<a href="https://d2l.ai/chapter_recurrent-modern/lstm.html">{"D2L's LSTM chapter"}</a>{". Start here if gates or the two state vectors still feel unfamiliar."}</li><li><a href="https://arxiv.org/html/2405.04517v2">{"Original xLSTM paper, Beck and colleagues"}</a>{". Read the cell equations first, then the vector forms and block diagrams in its appendix. Its benchmark settings belong to that version, not to later releases."}</li><li><a href="https://arxiv.org/html/2503.13427v1">{"xLSTM-7B paper"}</a>{" with the "}<a href="https://huggingface.co/NX-AI/xLSTM-7b/blob/main/config.json">{"released configuration"}</a>{". They show how a released model differs from the family diagrams."}</li><li><a href="https://github.com/NX-AI/xlstm">{"Official xLSTM code"}</a>{" and the "}<a href="https://huggingface.co/NX-AI/xLSTM-7b">{"7B model card"}</a>{". Use these to load a released model; the card also shows a route through the Transformers library. Check the package version and the NXAI Community License first."}</li><li><a href="https://arxiv.org/html/2503.14376v2">{"Tiled Flash Linear Attention"}</a>{" and its "}<a href="https://github.com/NX-AI/mlstm_kernels">{"kernels"}</a>{". Read the recurrence and the chunks first, then the hardware tiles and the sigmoid version."}</li><li><a href="https://www.youtube.com/watch?v=KjvCtslDJv0">{"Maximilian Beck's presentation"}</a>{", "}<a href="https://maxbeck.ai/resources/talks/2026-03-PhD_Defense_Beck_share_selected.pdf">{"slides from 2026"}</a>{" and "}<a href="https://maxbeck.ai/talks/">{"more talks"}</a>{". An author's own explanation of the memories and kernels."}</li><li><a href="https://arxiv.org/html/2510.02228v2">{"xLSTM scaling-law study"}</a>{" and its "}<a href="https://github.com/NX-AI/xlstm_scaling_laws">{"analysis files"}</a>{". Good practice in telling measured runs from fitted curves and from predictions beyond the data."}</li><li><a href="https://nx-ai.github.io/vision-lstm/">{"VisionLSTM"}</a>{", "}<a href="https://arxiv.org/html/2505.23719v2">{"TiRex"}</a>{", "}<a href="https://arxiv.org/html/2410.16928v3">{"xLSTM-Mixer"}</a>{" and "}<a href="https://arxiv.org/html/2410.22391v2">{"LRAM"}</a>{". Look for the sequence, the information available at each step and the output before the benchmark tables."}</li><li><a href="https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits">{"Optical Recognition of Handwritten Digits"}</a>{", by E. Alpaydin and C. Kaynak, UCI, CC BY 4.0. The digits used here."}</li></ul>
+
+<Prose>{"You are ready to move on when you can trace one scalar and one matrix update, explain why the floor must be scaled, and say what a chunk must pass on."}</Prose>
+
+<Prose>{"The next topic is "}<a href="/learn/path/full-curriculum/hyena-long-convolution-models?module=deep-learning-fundamentals">{"Hyena: Long-Convolution Models"}</a>{". It asks how long filters and gates can mix a sequence without all-pairs attention and without this memory cell. For comparison, revisit "}<a href="/learn/path/full-curriculum/rwkv-linear-attention-models?module=deep-learning-fundamentals">{"RWKV and linear-attention models"}</a>{" and "}<a href="/learn/path/full-curriculum/state-space-models-s4-mamba-mamba-2?module=deep-learning-fundamentals">{"state-space models"}</a>{"."}</Prose>
+
+</section>
+</div> };
+
+export default lesson;

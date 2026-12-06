@@ -21,9 +21,9 @@ downloads = root / 'public/learn-code' / topic
 evidence = root / 'docs/teaching/deep-learning-completion' / topic
 for folder in (assets, downloads, evidence):
     folder.mkdir(parents=True, exist_ok=True)
-learner_files = ('author_calculations.py', 'data-provenance.md', 'investigation-checks.json',
+learner_files = ('investigation-checks.json',
                  'linear_memory_mechanisms.py', 'mechanism-results.json', 'movement_libras.data',
-                 'movement_libras.names', 'rwkv_checkpoint_state.py', 'trajectory_memory_models.py',
+                 'movement_libras.names', 'trajectory_memory_models.py',
                  'trajectory-memory-fits.npz', 'trajectory-results.json')
 for name in learner_files:
     shutil.copyfile(packet / name, downloads / name)

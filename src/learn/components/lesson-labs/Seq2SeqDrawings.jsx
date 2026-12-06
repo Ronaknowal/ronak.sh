@@ -343,7 +343,7 @@ export function SeqPackingFigure() {
   return <SeqDrawing name="seq2seq-length-gather" height={395} title="Each source row selects its own last valid state" description="Two rows have different source lengths. The dense scratch recurrence computes padding too, but selects each context at length minus one; the packed library recurrence skips storage padding. Both keep the valid states.">
     <Label x={170} y={21}>Variable source lengths · one batch</Label>
     {[{length:6,y:67},{length:9,y:174}].map((row,r)=><g key={r}>{Array.from({length:9},(_,i)=><g key={i}><rect x={22+i*33} y={row.y} width={29} height={28} fill="none" stroke={i<row.length?color.input:color.forward} strokeDasharray={i<row.length?undefined:'3 3'}/><Label x={36+i*33} y={row.y+19} small>{i<row.length?i+1:'PAD'}</Label><Wire points={`${36+i*33},${row.y+28} ${36+i*33},${row.y+53}`}/><rect x={22+i*33} y={row.y+53} width={29} height={20} fill="none" stroke={color.computed}/></g>)}<rect x={22+(row.length-1)*33-3} y={row.y+50} width={35} height={26} fill="none" stroke="#fff" strokeWidth={2}/><Wire points={`${36+(row.length-1)*33},${row.y+77} ${36+(row.length-1)*33},${row.y+88} ${r?332:8},${row.y+88} ${r?332:8},310 ${r?312:28},310`}/></g>)}
-    <Vector x={28} y={302} width={118} length={64} label="row 1: state at 5"/><Vector x={194} y={302} width={118} length={64} label="row 2: state at 8"/>
+    <Vector x={28} y={302} width={118} length={64} label="row 1: state 6"/><Vector x={194} y={302} width={118} length={64} label="row 2: state 9"/>
     <Label x={170} y={383} small>(N, 64) ↔ (1, N, 64): layer axis</Label>
   </SeqDrawing>;
 }

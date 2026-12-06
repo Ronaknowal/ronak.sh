@@ -1,0 +1,490 @@
+{
+  "revision": 5,
+  "deliveryMode": "full",
+  "record": "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-revision.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-12-04T09:58:24.000Z",
+    "manuscript": "src/learn/data/topics/self-attention-multi-head-attention.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/SelfAttentionFlowFigures.jsx",
+    "files": {
+      "src/learn/data/topics/self-attention-multi-head-attention.jsx": "110e2095381962d0597449174286ed22f1dd44c0a24fee0be21584004e0cd0cc",
+      "src/learn/components/lesson-labs/SelfAttentionFlowFigures.jsx": "f87032049cb03a0c0e996d505807a5d3823d389b3cd540776aba53ebf84236d3",
+      "src/learn/components/lesson-labs/SelfAttentionLabs.jsx": "bc2bb779cdd4e672a3987f3d26489dfce21f73ee958bcf1a0ef643c7bc55e0a0",
+      "src/learn/components/lesson-labs/SelfAttentionShared.jsx": "221cad7c50cf376ba4806855669bcc42a3dafca3fd8245a8ba0e9f9ac8d4d996",
+      "src/learn/components/lesson-labs/self-attention-labs.css": "24ca4fd871cf249a2623e6470b473bede8d34efc020f141c8b5852a464b3f8d1",
+      "src/learn/data/self-attention-models.js": "47afb9f5870b77dbb6d62ea52fa0c3587dcf60cea352b747e57db92054688971",
+      "public/learn-assets/self-attention-multi-head-attention/trajectory-model.json": "e822bcaa9899e5579ac29e80a683b8f62f567225e09d64458bd12592209761d0",
+      "public/learn-code/self-attention-multi-head-attention/attention-model.json": "1549b6404dbca6b0113570449e868d7b53d8eb51097fc7e311038dd7f8b4c1a2",
+      "public/learn-code/self-attention-multi-head-attention/author-calculations.py": "b7ca52115ec3131ae725c8c6cdcab1a6414590b6ca35f3be61269e73cef6fd80",
+      "public/learn-code/self-attention-multi-head-attention/data-provenance.md": "9005100491b6b38ca2751476039bb8f1fba7ef032aef2208a177d2709f491ecd",
+      "public/learn-code/self-attention-multi-head-attention/movement-results.json": "9a72c62219700891d5379d023625912c9f25cb45c7ed2aad0af1cd33b19d62df",
+      "public/learn-code/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+      "public/learn-code/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+      "public/learn-code/self-attention-multi-head-attention/trajectory_attention.py": "b7ca52115ec3131ae725c8c6cdcab1a6414590b6ca35f3be61269e73cef6fd80"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Closure review of docs/teaching/skill-conformance-review/self-attention-multi-head-attention/review.md (Corrections).",
+  "previousRevisions": [
+    {
+      "revision": 1,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/drafts/self-attention-multi-head-attention/design.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+          "docs/teaching/drafts/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+          "docs/teaching/drafts/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+          "docs/teaching/drafts/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+          "docs/teaching/drafts/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+          "docs/teaching/drafts/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+          "docs/teaching/drafts/self-attention-multi-head-attention/design.md": "6ecc7b65212afd82aa744872bcd36addf61b44302e9a4ab92c09b4bfb361b976",
+          "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md": "2aaa21477a4d69b888254258322dfc7247bae4520bdc73d549fa004660d84c4e",
+          "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+          "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+          "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md": "5b2007d4de171cdf6f1071c3e8f49e181940d72392ccb8564e94b92a80482d63"
+        },
+        "completedAt": "2026-09-13T00:32:26.197Z"
+      },
+      "implementation": {
+        "status": "not-started"
+      },
+      "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+    },
+    {
+      "revision": 2,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/drafts/self-attention-multi-head-attention/design.md",
+      "content": {
+        "status": "complete",
+        "manuscript": "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+          "docs/teaching/drafts/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+          "docs/teaching/drafts/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+          "docs/teaching/drafts/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+          "docs/teaching/drafts/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+          "docs/teaching/drafts/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+          "docs/teaching/drafts/self-attention-multi-head-attention/design.md": "049b83c81d585211edad0309ecb61191d1b4d91b3438676d32d683110fb459a4",
+          "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md": "609fb7709db76d4409a27665427bbd455046664de3bd7f0c98b9cc5b9f0556e2",
+          "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+          "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+          "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md": "71962eca1d678f09e8bd6f9e37f8e96b29becd8909e9691d4747a5fc0dab574d"
+        },
+        "completedAt": "2026-09-21T15:07:05.991Z"
+      },
+      "implementation": {
+        "status": "not-started"
+      },
+      "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+    },
+    {
+      "revision": 3,
+      "deliveryMode": "content-first",
+      "record": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-review.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-09-26T18:59:38.177Z",
+        "manuscript": "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md",
+        "visualSpecifications": "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md",
+        "files": {
+          "docs/teaching/drafts/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+          "docs/teaching/drafts/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+          "docs/teaching/drafts/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+          "docs/teaching/drafts/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+          "docs/teaching/drafts/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+          "docs/teaching/drafts/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+          "docs/teaching/drafts/self-attention-multi-head-attention/design.md": "b7e2896c0ae4380f912f6bf86dcf5cfe904edffe8f4c9294930938e0874b2160",
+          "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md": "4b764408f7737715855dbe39402265644fde9670d61f596e78e06399993ef334",
+          "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+          "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+          "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md": "7e528dbdab6393d95edd21cd1dc59ece677e3b8310f67fe0d3d0bebb95a68521",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/content-checks.json": "fc80915797c2274cbd6a98f16a8b4e4531b5260b9420c2fc65497ade97021c65"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-09-26T18:59:45.015Z",
+        "reviewedFiles": {
+          "docs/teaching/drafts/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+          "docs/teaching/drafts/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+          "docs/teaching/drafts/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+          "docs/teaching/drafts/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+          "docs/teaching/drafts/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+          "docs/teaching/drafts/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+          "docs/teaching/drafts/self-attention-multi-head-attention/design.md": "b7e2896c0ae4380f912f6bf86dcf5cfe904edffe8f4c9294930938e0874b2160",
+          "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md": "4b764408f7737715855dbe39402265644fde9670d61f596e78e06399993ef334",
+          "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+          "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+          "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md": "7e528dbdab6393d95edd21cd1dc59ece677e3b8310f67fe0d3d0bebb95a68521",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/content-checks.json": "fc80915797c2274cbd6a98f16a8b4e4531b5260b9420c2fc65497ade97021c65",
+          "src/learn/data/topics/self-attention-multi-head-attention.jsx": "2f2b2879fb051cee83044c99f797768f47b4cb33c355739591b460ccf4c713a2",
+          "src/learn/data/self-attention-models.js": "47afb9f5870b77dbb6d62ea52fa0c3587dcf60cea352b747e57db92054688971",
+          "src/learn/data/self-attention-trajectory-example.json": "59fe1280422d5ef9cb79aacbc524c9238377ddc0ec127a2afd4369a09d56d41b",
+          "src/learn/components/lesson-labs/SelfAttentionLabs.jsx": "5bf702beb078cf89b9d475e8ee8531ddaadcb024f22fba280156a9ce45074e10",
+          "src/learn/components/lesson-labs/SelfAttentionFigures.jsx": "02cc13cf327f9c7c16b53a59b0c6ee8107767016a27e76471e55517739899e9e",
+          "src/learn/components/lesson-labs/self-attention-labs.css": "83d653562be7bf603f0a1ea2f9b8581aadafb23a2eb8cc7a163fdc52131a8dcb",
+          "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+          "public/learn-assets/self-attention-multi-head-attention/trajectory-model.json": "e822bcaa9899e5579ac29e80a683b8f62f567225e09d64458bd12592209761d0",
+          "scripts/prepare-self-attention-assets.py": "fdd4b52d6a7b5c00fbf1ac199e2857f818962d9cba4086952740dbc35047a551",
+          "scripts/render-self-attention-lesson.mjs": "96fd988d87bbf4169ac729321a26f059b570137dafabf051b95539af6f4364a9",
+          "scripts/verify-self-attention-models.mjs": "27e84ad25bb3180522755127e02884096c0d521d0cb6e178b42ba99126273b2f",
+          "src/learn/components/lesson-labs/NeuralNumberControl.jsx": "b21ebb44a9baa18e87792d6a04ceb3ef13380806c4a43b65c09ec9594bbf425d",
+          "src/learn/components/lesson-labs/neural-number-control.css": "add042fdb3f86e63c8ea3e0c67a12ea1bf1d3bcb3deb612193b5834ed953bc09",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/native-checks.json": "2ae746f7b3c676835d7d7c6b6b34ff2b8ce37f3a76c64474917a34f9fcb161ec",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/native-fixtures.json": "255a3a237cfb562a271f6e6cad0220e4c311af3910420368e92e60a0b452fd63",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/model-checks.json": "19e10d2deb299c4c87bbb352b9ba3bbd5395a5ba27784e92da0f8626917df51c",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/design.md": "d95ad626035f41cea34a9e1d56da84626340cbabbba501fe631e63c212bfbd8b",
+          "public/learn-code/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+          "public/learn-code/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+          "public/learn-code/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+          "public/learn-code/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+          "public/learn-code/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+          "public/learn-code/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+          "public/learn-code/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+          "public/learn-code/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-review.md": "e9df087d98984105d9bd9e18d34a4173bfb4655edaa624fe89e902686500b004",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-model-checks.json": "f3182a7b3b1b018d841f7c20948faf4136ba3bf94190c0f09f688e82849377c0",
+          "scripts/review-self-attention.mjs": "6c5f30b061106b28a7829fd5550012ceb24fbab2bbb5cffad091e70867e1e471",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/browser-review.md": "e3b02a28c71b01b15ecb0a92fd37d0aa375f69b913624c68a8e3e63b3c05abe9",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/implementation-checks.json": "b877a170ea1af21e238f5c6dd468f256382e98d324f4a476525c6414c1deb65b",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-checks.json": "619c11ae063465afb3bb8a3f2db914f42db38699452fba84df20f8b0ab93ba6e",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/browser-checks.json": "72145c0a54af20a3d3dff10e1a4d510e3c5c29298f271b613cfa13467554e3a9",
+          "docs/teaching/deep-learning-completion/builds/2026-09-26T18-53-46-807Z.json": "9afd73d77408894e9796c58ec367e4a2c8f4d5e81dcf46db493d48c4ae949646",
+          "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/integration-checks.json": "4bfcc1eca151fe45c368b0738ef105306bbc0a940fe0b93e28a99f7e52cfe7ab",
+          "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+          "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+          "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+          "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+          "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+          "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+          "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+          "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+          "scripts/lib/lesson-opening-annotations.mjs": "b88656acef65c27dc1c34921a2b9df6e6e1dc3aa849d84692fb4b6f6bd47a990",
+          "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+          "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+          "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+          "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+          "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+          "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+          "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+        },
+        "evidence": {
+          "author": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/implementation-checks.json",
+          "independent": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-checks.json",
+          "browser": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/browser-checks.json",
+          "integration": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/integration-checks.json"
+        },
+        "presentationReviews": [
+          "docs/teaching/lesson-navigation/presentation-review.json",
+          "docs/teaching/lesson-endings/presentation-review.json",
+          "docs/teaching/lesson-code-access/presentation-review.json",
+          "docs/teaching/lesson-code-access/copy-feedback-review.json"
+        ]
+      },
+      "nextAction": "Prepared revision implemented with independent, browser and build review. User acceptance remains separate. Preserve current sources and proceed only within the authorized module scope."
+    },
+    {
+      "revision": 4,
+      "deliveryMode": "full",
+      "record": "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-revision.md",
+      "content": {
+        "status": "complete",
+        "completedAt": "2026-10-04T21:30:35.250Z",
+        "manuscript": "src/learn/data/topics/self-attention-multi-head-attention.jsx",
+        "visualSpecifications": "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-revision.md",
+        "files": {
+          "src/learn/data/topics/self-attention-multi-head-attention.jsx": "77b7e638c6e4405f1865fcfcd1cd829782615cc14e64f320e6e90ab9b4a2dd87",
+          "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-revision.md": "09e7b4374dfe44f2cafc28404ad2ca919d3135377a9d10ddf612ddc38c175a9b",
+          "src/learn/components/lesson-labs/SelfAttentionLabs.jsx": "9149612d8af7ba8b68f5530506a0da0d1b4e287582af2b33a0b8b329b04983a9",
+          "src/learn/components/lesson-labs/SelfAttentionFlowFigures.jsx": "0136d754d29c56ba2cca812d7ed8d98a4b3cbbdb423ca59470d33d2913ac9c32",
+          "src/learn/components/lesson-labs/self-attention-labs.css": "0a1870fca2b35fb9cf27b86b332f834ee18249cf6a5d19523371efe54a1c94a1",
+          "src/learn/data/self-attention-models.js": "47afb9f5870b77dbb6d62ea52fa0c3587dcf60cea352b747e57db92054688971",
+          "src/learn/data/self-attention-trajectory-example.json": "59fe1280422d5ef9cb79aacbc524c9238377ddc0ec127a2afd4369a09d56d41b",
+          "public/learn-assets/self-attention-multi-head-attention/trajectory-model.json": "e822bcaa9899e5579ac29e80a683b8f62f567225e09d64458bd12592209761d0",
+          "public/learn-code/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+          "public/learn-code/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+          "public/learn-code/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+          "public/learn-code/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+          "public/learn-code/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+          "public/learn-code/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+          "public/learn-code/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+          "public/learn-code/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35"
+        }
+      },
+      "implementation": {
+        "status": "complete",
+        "completedAt": "2026-10-04T21:52:33.607Z",
+        "reviewedFiles": {
+          "src/learn/data/topics/self-attention-multi-head-attention.jsx": "77b7e638c6e4405f1865fcfcd1cd829782615cc14e64f320e6e90ab9b4a2dd87",
+          "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-revision.md": "09e7b4374dfe44f2cafc28404ad2ca919d3135377a9d10ddf612ddc38c175a9b",
+          "src/learn/components/lesson-labs/SelfAttentionLabs.jsx": "9149612d8af7ba8b68f5530506a0da0d1b4e287582af2b33a0b8b329b04983a9",
+          "src/learn/components/lesson-labs/SelfAttentionFlowFigures.jsx": "0136d754d29c56ba2cca812d7ed8d98a4b3cbbdb423ca59470d33d2913ac9c32",
+          "src/learn/components/lesson-labs/self-attention-labs.css": "0a1870fca2b35fb9cf27b86b332f834ee18249cf6a5d19523371efe54a1c94a1",
+          "src/learn/data/self-attention-models.js": "47afb9f5870b77dbb6d62ea52fa0c3587dcf60cea352b747e57db92054688971",
+          "src/learn/data/self-attention-trajectory-example.json": "59fe1280422d5ef9cb79aacbc524c9238377ddc0ec127a2afd4369a09d56d41b",
+          "public/learn-assets/self-attention-multi-head-attention/trajectory-model.json": "e822bcaa9899e5579ac29e80a683b8f62f567225e09d64458bd12592209761d0",
+          "public/learn-code/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+          "public/learn-code/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+          "public/learn-code/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+          "public/learn-code/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+          "public/learn-code/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+          "public/learn-code/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+          "public/learn-code/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+          "public/learn-code/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+          "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+          "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+          "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838",
+          "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+          "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+          "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-browser-checks.json": "6b2b90dfa560a6c954cd9646ed317431def7d0ae976ef37db03ae63b101cb2fc",
+          "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-head-geometry.json": "64b02449cc6c8e26a540a4bf105eb3861a4b07bc7eccd9f520674a3f7cc19eb2",
+          "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-model-checks.json": "00ad1e9f7deb0df7825be6c4056655a0aaebde96003693edef0274fcf4a87fec",
+          "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-native-checks.json": "c0ca2ad2910cbd80ad50af210e29163e2e7e595f070f6b0f9ffd0d82032b9632",
+          "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-review-numerics.json": "c78f07df87d9fbe40495d7936f5f02c67509aa16a7c8a8d4c67f44ea395beec2",
+          "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-review.md": "d1378b81b961f270cb8a183ea1412b5d5324083e72609d6a91c4713c33256fdf",
+          "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-sources.json": "f6af6a888f5c6bded80952c9a765ff3b50003170c095fc51da92868dd0b00f34",
+          "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z.json": "25c19a639b3d4d46a596effe0b2708bf298a97d29a117cef508188a46e57149f",
+          "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z-loading.json": "5f99e1b2f6d9417d01e0019b906bdb6f5b089d09a2b0d4c6fe9845b2d0a15d6a",
+          "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+          "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+          "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+          "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+          "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+          "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+          "src/learn/components/content/lesson-code.css": "6e11aa6d8ee9246ce11a61fb72473bc8bd9382f5e23502c891b8c49c527f6129",
+          "src/learn/components/lesson-labs/LessonElements.jsx": "8ce79ddb58056d42991f66c6ef0c5b1e54295d0dd29811cb46391b19f5bc1555",
+          "src/learn/components/lesson-labs/lessons.css": "0e90a2b09ec0952bd5e2bf59d6cd9197ac27dd1dfdf3a987550197ed3ff336d1",
+          "src/learn/components/lesson-labs/NeuralLessonElements.jsx": "97a3e3b4bd5053a9dde53cc60485b2878700e349195a7c2e0e06c836f6e081e4",
+          "src/learn/components/lesson-labs/neural-lesson-elements.css": "b73cd8e309a490eed0357cdeb650218c24e7259de4a1a74856189d9699da1e63",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-attention-layout-continuation-acceptance.json": "e0d9f9b44e1e756a79f14aeac4e05682fdb597f15a047730c26e693f2af23d23",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/attention-layout-independent-review-packet.json": "95847b88dda64ee5267d60563a06b01b5ea7843ca2210a5feed10defd419dbc6",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/attention-layout-author-review-packet.json": "13f75bb94a1f3b2f7d3334437f76647c6f0cbdf9a6971b3acfa527f8713873f2",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/attention-layout-assessment.md": "c33b9879fce7132a69225054985f0e393da7fe8fef00bbc0f3baed6e2866d3a7",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/attention-layout-browser.json": "77bd5342ef07774b4bbabc3da0964b442c5693f14d558fad6290a7154cbd295e",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/attention-keyboard-continuation.json": "23255f67c9ebdd9b5f34a92f44f917f83eb52956cecaad5d46bd15b55c8ce188",
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/attention-layout-independent-native-settled.json": "07e8402f0ddda1873656bd8d62913d8ca2f5240213f7b5623be9d046f90ad8d7"
+        },
+        "evidence": {
+          "independent": "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-review.md",
+          "integration": "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z.json",
+          "loading": "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z-loading.json",
+          "scientificReuse": "Unchanged programs/models/assets verified against all prior source-bound revisions; fresh topic checks retained in reading-flow receipts."
+        },
+        "dependencyBindings": [
+          {
+            "scope": "Added actual unchanged shared lesson opening, prose, heading, math, table and code-access render dependencies. Prior three-topic production integration tested this runtime; no shared or lesson bytes changed.",
+            "integration": "docs/teaching/deep-learning-beginner/integration/2026-10-04T21-31-29.256Z.json",
+            "date": "2026-10-05"
+          },
+          {
+            "scope": "Different-reviewed CSS successor and unchanged scientific consumer continuity; original operational runner retained as historical execution provenance.",
+            "role": "historical-operational-execution",
+            "path": "scripts/verify-reading-flow-integration.cjs",
+            "sha256": "04bafcfe620596b470b16cabbb5f7abca1fcba0e753b27972040802bf3a176a7",
+            "sourceAvailable": false,
+            "equivalentToCurrentTool": false,
+            "record": "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-attention-layout-continuation-acceptance.json",
+            "date": "2026-10-07",
+            "preserveOriginalCompletedAt": true
+          }
+        ],
+        "presentationReviews": [
+          "docs/teaching/deep-learning-beginner/integration/source-currency-reconciliation/root-attention-layout-continuation-acceptance.json",
+          {
+            "date": "2026-10-22",
+            "record": "docs/teaching/reader-text-size/presentation-review.json",
+            "review": "docs/teaching/reader-text-size/README.md",
+            "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+          },
+          {
+            "date": "2026-11-27",
+            "record": "docs/teaching/table-presentation/presentation-review.json",
+            "review": "docs/teaching/table-presentation/README.md",
+            "scope": "Shared LessonTable presentation: the table wrapper is a size container; below 40rem a table with three or more columns shows one block per row with each cell labelled by its column header (data-label, rendered with ::before), compact tables only when narrower than their estimated width; explicit table/row/header roles and scope attributes keep the table semantics; code in stacked cells wraps between words. Identical layout at widths of 40rem and above. Scientific content, table text and numerical evidence unchanged."
+          },
+          {
+            "date": "2026-11-27",
+            "record": "docs/teaching/code-presentation/presentation-review.json",
+            "review": "docs/teaching/code-presentation/README.md",
+            "scope": "Shared code-block presentation (lesson-code.css): code and programme output in CodeBlock, PythonExample, RunnableExample and RemoteCodeBlock are sized 0.8125rem (13px at 16px) instead of a fixed 12px, so they follow the reader's default font; line-height 1.7; long lines still scroll inside the focusable block (never wrap) with a thin amber scrollbar and edge shadows while scrollable; bare inline <code> outside pre (lab notes, investigations, disclosures) gets JetBrains Mono at 0.9em through a zero-specificity rule instead of the browser's fixed 13px monospace; ligatures are off for code, pre, kbd and samp in the reader. Code text, programme output, scientific content and numerical evidence unchanged."
+          }
+        ]
+      },
+      "nextAction": "Current revision complete; user acceptance separate. Continue the next unfinished authorized DL reading-flow revision in module order.",
+      "previousRevisions": [
+        {
+          "revision": 1,
+          "deliveryMode": "content-first",
+          "record": "docs/teaching/drafts/self-attention-multi-head-attention/design.md",
+          "content": {
+            "status": "complete",
+            "manuscript": "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md",
+            "visualSpecifications": "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md",
+            "files": {
+              "docs/teaching/drafts/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+              "docs/teaching/drafts/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+              "docs/teaching/drafts/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+              "docs/teaching/drafts/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+              "docs/teaching/drafts/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+              "docs/teaching/drafts/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+              "docs/teaching/drafts/self-attention-multi-head-attention/design.md": "6ecc7b65212afd82aa744872bcd36addf61b44302e9a4ab92c09b4bfb361b976",
+              "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md": "2aaa21477a4d69b888254258322dfc7247bae4520bdc73d549fa004660d84c4e",
+              "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+              "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+              "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md": "5b2007d4de171cdf6f1071c3e8f49e181940d72392ccb8564e94b92a80482d63"
+            },
+            "completedAt": "2026-09-13T00:32:26.197Z"
+          },
+          "implementation": {
+            "status": "not-started"
+          },
+          "nextAction": "On an explicit finish request, pass --work finish and consume the complete manuscript, specifications, design/research and offline inputs. Implement the lesson and visuals/labs, execute final displayed programs, complete independent correctness and learning-experience review, applicable fixes/checks and integration. Content is complete; implementation has not started."
+        },
+        {
+          "revision": 2,
+          "deliveryMode": "content-first",
+          "record": "docs/teaching/drafts/self-attention-multi-head-attention/design.md",
+          "content": {
+            "status": "complete",
+            "manuscript": "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md",
+            "visualSpecifications": "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md",
+            "files": {
+              "docs/teaching/drafts/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+              "docs/teaching/drafts/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+              "docs/teaching/drafts/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+              "docs/teaching/drafts/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+              "docs/teaching/drafts/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+              "docs/teaching/drafts/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+              "docs/teaching/drafts/self-attention-multi-head-attention/design.md": "049b83c81d585211edad0309ecb61191d1b4d91b3438676d32d683110fb459a4",
+              "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md": "609fb7709db76d4409a27665427bbd455046664de3bd7f0c98b9cc5b9f0556e2",
+              "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+              "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+              "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md": "71962eca1d678f09e8bd6f9e37f8e96b29becd8909e9691d4747a5fc0dab574d"
+            },
+            "completedAt": "2026-09-21T15:07:05.991Z"
+          },
+          "implementation": {
+            "status": "not-started"
+          },
+          "nextAction": "Content and topic-specific live-exploration specifications are complete. Under an authorized finish request, implement the prepared packet without learner prediction inputs or gates, then complete model/runtime, independent, accessibility and production review. See docs/teaching/LIVE-EXPLORATION-PREPARED-CONTENT.md."
+        },
+        {
+          "revision": 3,
+          "deliveryMode": "content-first",
+          "record": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-review.md",
+          "content": {
+            "status": "complete",
+            "completedAt": "2026-09-26T18:59:38.177Z",
+            "manuscript": "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md",
+            "visualSpecifications": "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md",
+            "files": {
+              "docs/teaching/drafts/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+              "docs/teaching/drafts/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+              "docs/teaching/drafts/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+              "docs/teaching/drafts/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+              "docs/teaching/drafts/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+              "docs/teaching/drafts/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+              "docs/teaching/drafts/self-attention-multi-head-attention/design.md": "b7e2896c0ae4380f912f6bf86dcf5cfe904edffe8f4c9294930938e0874b2160",
+              "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md": "4b764408f7737715855dbe39402265644fde9670d61f596e78e06399993ef334",
+              "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+              "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+              "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md": "7e528dbdab6393d95edd21cd1dc59ece677e3b8310f67fe0d3d0bebb95a68521",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/content-checks.json": "fc80915797c2274cbd6a98f16a8b4e4531b5260b9420c2fc65497ade97021c65"
+            }
+          },
+          "implementation": {
+            "status": "complete",
+            "completedAt": "2026-09-26T18:59:45.015Z",
+            "reviewedFiles": {
+              "docs/teaching/drafts/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+              "docs/teaching/drafts/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+              "docs/teaching/drafts/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+              "docs/teaching/drafts/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+              "docs/teaching/drafts/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+              "docs/teaching/drafts/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+              "docs/teaching/drafts/self-attention-multi-head-attention/design.md": "b7e2896c0ae4380f912f6bf86dcf5cfe904edffe8f4c9294930938e0874b2160",
+              "docs/teaching/drafts/self-attention-multi-head-attention/lesson.md": "4b764408f7737715855dbe39402265644fde9670d61f596e78e06399993ef334",
+              "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+              "docs/teaching/drafts/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+              "docs/teaching/drafts/self-attention-multi-head-attention/visual-specifications.md": "7e528dbdab6393d95edd21cd1dc59ece677e3b8310f67fe0d3d0bebb95a68521",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/content-checks.json": "fc80915797c2274cbd6a98f16a8b4e4531b5260b9420c2fc65497ade97021c65",
+              "src/learn/data/topics/self-attention-multi-head-attention.jsx": "2f2b2879fb051cee83044c99f797768f47b4cb33c355739591b460ccf4c713a2",
+              "src/learn/data/self-attention-models.js": "47afb9f5870b77dbb6d62ea52fa0c3587dcf60cea352b747e57db92054688971",
+              "src/learn/data/self-attention-trajectory-example.json": "59fe1280422d5ef9cb79aacbc524c9238377ddc0ec127a2afd4369a09d56d41b",
+              "src/learn/components/lesson-labs/SelfAttentionLabs.jsx": "5bf702beb078cf89b9d475e8ee8531ddaadcb024f22fba280156a9ce45074e10",
+              "src/learn/components/lesson-labs/SelfAttentionFigures.jsx": "02cc13cf327f9c7c16b53a59b0c6ee8107767016a27e76471e55517739899e9e",
+              "src/learn/components/lesson-labs/self-attention-labs.css": "83d653562be7bf603f0a1ea2f9b8581aadafb23a2eb8cc7a163fdc52131a8dcb",
+              "src/learn/components/lesson-labs/neural-lesson-neutral.css": "d4273f8dee9703647c6e54762c7f0e79ccaf1d2e868a31a3f9f7a82aa2758063",
+              "public/learn-assets/self-attention-multi-head-attention/trajectory-model.json": "e822bcaa9899e5579ac29e80a683b8f62f567225e09d64458bd12592209761d0",
+              "scripts/prepare-self-attention-assets.py": "fdd4b52d6a7b5c00fbf1ac199e2857f818962d9cba4086952740dbc35047a551",
+              "scripts/render-self-attention-lesson.mjs": "96fd988d87bbf4169ac729321a26f059b570137dafabf051b95539af6f4364a9",
+              "scripts/verify-self-attention-models.mjs": "27e84ad25bb3180522755127e02884096c0d521d0cb6e178b42ba99126273b2f",
+              "src/learn/components/lesson-labs/NeuralNumberControl.jsx": "b21ebb44a9baa18e87792d6a04ceb3ef13380806c4a43b65c09ec9594bbf425d",
+              "src/learn/components/lesson-labs/neural-number-control.css": "add042fdb3f86e63c8ea3e0c67a12ea1bf1d3bcb3deb612193b5834ed953bc09",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/native-checks.json": "2ae746f7b3c676835d7d7c6b6b34ff2b8ce37f3a76c64474917a34f9fcb161ec",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/native-fixtures.json": "255a3a237cfb562a271f6e6cad0220e4c311af3910420368e92e60a0b452fd63",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/model-checks.json": "19e10d2deb299c4c87bbb352b9ba3bbd5395a5ba27784e92da0f8626917df51c",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/design.md": "d95ad626035f41cea34a9e1d56da84626340cbabbba501fe631e63c212bfbd8b",
+              "public/learn-code/self-attention-multi-head-attention/additional-calculations.py": "b6cb8b4443b5dfc0fcfba17639ea95e2d214f7cd6e6c0b91a9c488edf36b8bca",
+              "public/learn-code/self-attention-multi-head-attention/additional-fixtures.json": "4d8c7d340a10281f888d749a36b89153cc047caf463d54931c7d74cec047abac",
+              "public/learn-code/self-attention-multi-head-attention/attention-model.json": "1c4f90ac50b9759cf6a7b38c2291c243e27a21fd56d55e61e19493b7958eacaf",
+              "public/learn-code/self-attention-multi-head-attention/author-calculations.py": "62bf46fd8b2c97173c5cb2cf5bfa39e9e629e2834391c33286f80e231f978fc1",
+              "public/learn-code/self-attention-multi-head-attention/author-results.json": "168c0cb0504ceae9f0638825a6a2c7427364ee5a25e5ad49aaf0b62898aa95c4",
+              "public/learn-code/self-attention-multi-head-attention/data-provenance.md": "addb7421f4812ab6321f7fc58cef8d2637722288f6768a995c52defba89079d8",
+              "public/learn-code/self-attention-multi-head-attention/movement_libras.data": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
+              "public/learn-code/self-attention-multi-head-attention/movement_libras.names": "1b0702f0b664c84e66a908f07a967e56f18aea2b8a85d40f44a0d1cc2fd18c35",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-review.md": "e9df087d98984105d9bd9e18d34a4173bfb4655edaa624fe89e902686500b004",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-model-checks.json": "f3182a7b3b1b018d841f7c20948faf4136ba3bf94190c0f09f688e82849377c0",
+              "scripts/review-self-attention.mjs": "6c5f30b061106b28a7829fd5550012ceb24fbab2bbb5cffad091e70867e1e471",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/browser-review.md": "e3b02a28c71b01b15ecb0a92fd37d0aa375f69b913624c68a8e3e63b3c05abe9",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/implementation-checks.json": "b877a170ea1af21e238f5c6dd468f256382e98d324f4a476525c6414c1deb65b",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-checks.json": "619c11ae063465afb3bb8a3f2db914f42db38699452fba84df20f8b0ab93ba6e",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/browser-checks.json": "72145c0a54af20a3d3dff10e1a4d510e3c5c29298f271b613cfa13467554e3a9",
+              "docs/teaching/deep-learning-completion/builds/2026-09-26T18-53-46-807Z.json": "9afd73d77408894e9796c58ec367e4a2c8f4d5e81dcf46db493d48c4ae949646",
+              "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/integration-checks.json": "4bfcc1eca151fe45c368b0738ef105306bbc0a940fe0b93e28a99f7e52cfe7ab",
+              "src/learn/components/LessonOpening.jsx": "2fa02df542ec025b2e738578eb3efb8eec1556939d57d8b888937870b7ec0348",
+              "src/learn/components/LessonGuide.jsx": "7b7f9f95d61e5335cddc6f9626fb0a770f7b353bc50d332e7fb533bbdb6b6acb",
+              "src/learn/components/lesson-navigation.js": "43da1442fea7ff0558efa30063535b410ffdc8c41cca4eba1d7e1f88fff4394b",
+              "src/learn/components/lesson-guide.css": "6f8bd387c8573f001efcf36b78789ada244a7f2a808e935b1e444ab619b9cdd2",
+              "src/learn/components/TopicContent.jsx": "b37f0a392e215e344aaca0d1cffc2081b94c939d8f79b0126161c74aa597a0c6",
+              "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+              "src/learn/components/content/Headings.jsx": "5db5b3f2bd423c33ee48dc43910219b6bff2785b8672a6c13442f945e670992f",
+              "src/learn/components/lesson-labs/LessonElements.jsx": "8bb65cf49315753531a00f639d497f493c75ac964f722462cfe606f38f3854d2",
+              "src/learn/learning-base.css": "434562e545573a931609a0695c71ac1f309401179b88bda5db086591fe09a919",
+              "scripts/lib/lesson-opening-annotations.mjs": "b88656acef65c27dc1c34921a2b9df6e6e1dc3aa849d84692fb4b6f6bd47a990",
+              "src/learn/components/lesson-endings.css": "0b81870e56db0ef20ae81f51b9c1e5c7cfafaaebdbb9ac102479fdfc8f9d7ad6",
+              "src/learn/components/content/Code.jsx": "c264f6dbf0affb20309ff9b4576bfad076e4861994aee1a5d1aea06bc28ccd8e",
+              "src/learn/components/content/RemoteCodeBlock.jsx": "fb3c96ec5e562175286e82537acaed027ef33ff00ee1aa505d32a92bed772290",
+              "src/learn/components/content/LessonCodeDownloads.jsx": "bccf743ce3b54fc96a0d2c122a471dee2dac08f4c9e7bd0e68eef7a45b1c0720",
+              "src/learn/components/content/code-downloads.js": "304dc9623de8903efbe9b304d9affa5ae53bc42822286b1abcd68c72f060f82d",
+              "src/learn/components/content/lesson-code.css": "7144ad583572a6a6a2676d766102faf97f08e5150562de20bbfea40b90bfe283",
+              "src/learn/components/lesson-labs/useLessonViewport.js": "3bca9b88a8c2b10792c493b4410a0531f2e3a015e73a0838facebb692cd54838"
+            },
+            "evidence": {
+              "author": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/implementation-checks.json",
+              "independent": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/independent-checks.json",
+              "browser": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/browser-checks.json",
+              "integration": "docs/teaching/deep-learning-completion/self-attention-multi-head-attention/integration-checks.json"
+            },
+            "presentationReviews": [
+              "docs/teaching/lesson-navigation/presentation-review.json",
+              "docs/teaching/lesson-endings/presentation-review.json",
+              "docs/teaching/lesson-code-access/presentation-review.json",
+              "docs/teaching/lesson-code-access/copy-feedback-review.json"
+            ]
+          },
+          "nextAction": "Prepared revision implemented with independent, browser and build review. User acceptance remains separate. Preserve current sources and proceed only within the authorized module scope."
+        }
+      ]
+    }
+  ]
+}

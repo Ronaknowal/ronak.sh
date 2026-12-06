@@ -1,0 +1,75 @@
+/* Vision Transformer lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in VitShared.jsx; every colour also has a printed label. */
+.vit-lesson { font-size: 1rem; }
+.vit-lesson .vt-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .5rem 0; contain: inline-size; overflow: hidden; }
+.vit-lesson .vt-canvas svg { display: block; max-width: 100%; margin: 0; overflow: visible; }
+.vit-lesson .vt-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #cfc9bd; }
+.vit-lesson .vt-label { paint-order: stroke; stroke: #0a0a0a; stroke-width: 4px; stroke-linejoin: round; }
+.vit-lesson .vt-label.is-plain { stroke: none; }
+.vit-lesson .vt-hit { cursor: pointer; }
+
+.vit-lesson .vt-figure { margin: 1.8rem 0 1.5rem; padding: 0; border: 0; min-width: 0; max-width: 100%; color: #dedbd3; }
+.vit-lesson .vt-figure figcaption { margin: .7rem 0 1rem; font-weight: 400; line-height: 1.7; }
+.vit-lesson .vt-panels { container-type: inline-size; }
+.vit-lesson .vt-panels > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem 1.6rem; align-items: start; }
+.vit-lesson .vt-panels > div > div { min-width: 0; }
+.vit-lesson .vt-panels.is-tight > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .8rem; }
+/* Two drawings with the controls between them when stacked, below them when side by side. */
+.vit-lesson .vt-split { container-type: inline-size; }
+.vit-lesson .vt-split > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem 1.6rem; align-items: start; }
+.vit-lesson .vt-split > div > * { min-width: 0; }
+@container (min-width: 600px) {
+  .vit-lesson .vt-split > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vit-lesson .vt-split > div > .vt-split-controls { grid-column: 1 / -1; grid-row: 2; }
+  .vit-lesson .vt-panels.is-2 > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (min-width: 38em) {
+  .vit-lesson .vt-panels.is-3 > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vit-lesson .vt-panels.is-4 > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (min-width: 19em) and (max-width: 37.99em) {
+  .vit-lesson .vt-panels.is-4 > div, .vit-lesson .vt-panels.is-3 > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.vit-lesson .vt-panel-title { font-weight: 600; color: #ece8df; margin: .5rem 0 0; line-height: 1.5; }
+.vit-lesson .vt-panel-note { margin: .2rem 0 .4rem; line-height: 1.55; }
+
+.vit-lesson .flow-lab { min-width: 0; max-width: 100%; }
+.vit-lesson .vt-select { display: flex; flex-direction: column; gap: .35rem; flex: 1 1 11rem; min-width: 0; max-width: 100%; line-height: 1.4; }
+.vit-lesson .vt-select select { font: inherit; box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.75rem; padding: .3rem 1.6rem .3rem .4rem; color: #f0e6cf; background: #111; border: 1px solid #6a655c; border-radius: 3px; }
+.vit-lesson .vt-select select:focus-visible { outline: 2px solid #e4b752; outline-offset: 3px; }
+
+.vit-lesson .vt-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; font-size: 1rem; }
+.vit-lesson .vt-table { border-collapse: collapse; width: 100%; line-height: 1.55; font-size: 1rem; }
+.vit-lesson .vt-table caption, .vit-lesson .vt-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.vit-lesson .vt-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; font-size: 1rem; }
+.vit-lesson .vt-table th { font-weight: 500; }
+.vit-lesson .vt-table thead th { color: #cfc9bd; }
+.vit-lesson .vt-cards ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.vit-lesson .vt-cards li { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0; min-width: 0; }
+.vit-lesson .vt-cards dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; }
+.vit-lesson .vt-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.vit-lesson .vt-cards dt { color: #b3ada2; }
+.vit-lesson .vt-cards dt::after { content: ':'; }
+.vit-lesson .vt-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+.vit-lesson .vt-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+.vit-lesson .vt-excerpt button { font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5650; border-radius: 3px; min-height: 2.75rem; padding: .4rem .7rem; cursor: pointer; }
+
+.vit-lesson .vt-equation { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.vit-lesson .vt-equation .katex-display { text-align: left; }
+.vit-lesson .vt-equation .katex-display > .katex { text-align: left; }
+.vit-lesson .vt-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 3px; }
+
+.vit-lesson .flow-controls input[type='range'] { margin: 0; box-sizing: border-box; min-width: 0; }
+.vit-lesson :is(p, li, dd) { overflow-wrap: break-word; }
+.vit-lesson :is(p, li) > code { overflow-wrap: anywhere; }
+
+.vit-lesson .flow-lab .flow-controls { row-gap: max(8px, .3rem); }
+.vit-lesson .flow-lab .flow-choice button { padding-inline: .35rem; min-width: 44px; }
+.vit-lesson .vt-select.is-inline { flex-direction: row; align-items: center; gap: .25rem .3rem; flex: 1 1 10rem; }
+.vit-lesson .vt-select.is-inline > span { flex: none; }
+.vit-lesson .vt-select.is-inline > select { flex: 1 1 0; width: auto; padding-inline: .3rem .5rem; }
+/* Stacked, the two drawings stay close enough for a change in one to be seen in the other. */
+@container (max-width: 599.99px) {
+  .vit-lesson .vt-reach .vt-canvas { max-width: 280px; margin-block: .25rem; }
+  .vit-lesson .vt-reach .vt-split > div { row-gap: 0; }
+}

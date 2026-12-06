@@ -107,7 +107,7 @@ export default {
 
 <Prose>{"With learning rate "}<InlineMath>{"0.1"}</InlineMath>{", subtract "}<InlineMath>{"0.1"}</InlineMath>{" times each gradient. The updated parameters are approximately "}<InlineMath>{"(0.785877,0.591802,0.062234)"}</InlineMath>{"; recalculating the sequence gives loss "}<InlineMath>{"0.042839"}</InlineMath>{". Automatic differentiation gives the same gradient. This single successful step explains the mechanism; it does not establish that any learning rate will improve every step."}</Prose>
 
-<Prose>Now inspect backward contributions for this same current forward circuit. The three rows are three uses of the input weight, recurrent weight and bias; orange dashed arrows add them into one gradient. Changing only the target changes error and credit while leaving forward states fixed. A zero learning rate leaves the parameters where they are.</Prose>
+<Prose>Now inspect backward contributions for this same current forward circuit. The three rows are three uses of the input weight, recurrent weight and bias; orange dashed arrows add them into one gradient. Changing only the target changes error and credit while leaving forward states fixed. A zero learning rate leaves the parameters where they are. How do the target and the step size change the update?</Prose>
 <RecurrentCreditLab />
 
 <Prose>{"If there are losses at several positions, add each position's direct loss gradient to the gradient arriving from the future before propagating backward. The "}<a href={"/learn/path/full-curriculum/backpropagation-automatic-differentiation?module=deep-learning-fundamentals"}>{"Backpropagation & Automatic Differentiation lesson"}</a>{" gives the general graph perspective."}</Prose>
@@ -134,15 +134,15 @@ export default {
 
 <Prose>{"Here "}<InlineMath>{"f_t"}</InlineMath>{" controls retention, "}<InlineMath>{"i_t"}</InlineMath>{" controls writing, "}<InlineMath>{"g_t"}</InlineMath>{" proposes a signed value, and "}<InlineMath>{"o_t"}</InlineMath>{" controls how much of the transformed cell is exposed. Each symbol is one coordinate here; a real layer performs these operations component by component."}</Prose>
 
-<Prose>First isolate retention: multiply the old cell by a factor f between zero and one. The ⊗ node means multiplication. These ideal gate controls may reach zero and one exactly; a sigmoid from a finite learned preactivation only approaches those endpoints.</Prose>
+<Prose>First isolate retention: multiply the old cell by a factor f between zero and one. The ⊗ node means multiplication. These ideal gate controls may reach zero and one exactly; a sigmoid from a finite learned preactivation only approaches those endpoints. How much of a stored value, positive or negative, survives a given f?</Prose>
 <LstmRetainLab />
-<Prose>Keeping .9 of the old cell .8 gives .72. A negative old cell stays negative: retention does not turn a stored sign into a probability. Next add a second branch: multiply a signed candidate g by write factor i, then join the terms at ⊕, the addition node.</Prose>
+<Prose>Keeping .9 of the old cell .8 gives .72. A negative old cell stays negative: retention does not turn a stored sign into a probability. Next add a second branch: multiply a signed candidate g by write factor i, then join the terms at ⊕, the addition node. Which term decides the new cell when both branches are open?</Prose>
 <LstmMemoryLab />
 
 <Prose>{"If the old cell is "}<InlineMath>{"0.8"}</InlineMath>{", retention "}<InlineMath>{"f=0.9"}</InlineMath>{", input gate "}<InlineMath>{"i=0.2"}</InlineMath>{", candidate "}<InlineMath>{"g=-0.5"}</InlineMath>{", and output gate "}<InlineMath>{"o=0.6"}</InlineMath>{", then:"}</Prose>
 
 <ol start={1}><li>{"Keep "}<InlineMath>{"0.9\\times0.8=0.72"}</InlineMath>{" from the old cell."}</li><li>{"Write "}<InlineMath>{"0.2\\times(-0.5)=-0.10"}</InlineMath>{"."}</li><li>{"Add them to get "}<InlineMath>{"c=0.62"}</InlineMath>{"."}</li><li>{"Expose "}<InlineMath>{"h=0.6\\tanh(0.62)\\approx0.330677"}</InlineMath>{"."}</li></ol>
-<Prose>The last item is a separate read operation. Hold the stored cell at .62 to isolate it: pass it through tanh, then multiply by output factor o. The continuing cell rail and the hidden-output branch are different paths.</Prose>
+<Prose>The last item is a separate read operation. Hold the stored cell at .62 to isolate it: pass it through tanh, then multiply by output factor o. The continuing cell rail and the hidden-output branch are different paths. Which of the two moves when you change o?</Prose>
 <LstmReadoutLab />
 <Prose>At o = .6 the hidden value is .330677. Changing this factor cannot change this step's stored cell, but it changes the hidden state that will help generate later gates. Storing and reading are the two halves of the cell equation at the start of this section.</Prose>
 
@@ -172,7 +172,7 @@ export default {
 
 <Prose>How close to one must a fixed factor be to keep a chosen fraction over a chosen number of positions? Set both below and read the required factor.</Prose>
 <LstmRetentionLab />
-<Prose>Retention affects a newly written value too. Switch deliberately to f = .99, a 100-position path and starting cell 1. A signed write at position k joins the cell once, then crosses 100 − k remaining retention multiplications. Its final contribution is write × .99<sup>100−k</sup>. A later write crosses fewer factors. The lab below starts with a write of .3 at position 25; move it later, or set it to zero to make both curves identical.</Prose>
+<Prose>Retention affects a newly written value too. Switch deliberately to f = .99, a 100-position path and starting cell 1. A signed write at position k joins the cell once, then crosses 100 − k remaining retention multiplications. Its final contribution is write × .99<sup>100−k</sup>. A later write crosses fewer factors. The lab below starts with a write of .3 at position 25; move it later, or set it to zero to make both curves identical. How much of that write is left at position 100?</Prose>
 <LstmWriteRetentionLab />
 
 <Prose>{"This controllable additive route helps with learning long dependencies. It is not a promise that every LSTM gradient stays constant: gates can close, output tanh can saturate, and the complete state has additional derivative paths."}</Prose>
@@ -201,7 +201,7 @@ export default {
 
 <Prose>{"The "}<a href={"https://docs.pytorch.org/docs/stable/generated/torch.nn.GRU.html"}>{"official GRU documentation"}</a>{" specifies this reset-after-recurrent-affine form. The "}<a href={"https://arxiv.org/abs/1406.1078"}>{"Cho et al. encoder–decoder paper"}</a>{" uses a reset-before-matrix form. They are not interchangeable when copying weights between implementations."}</Prose>
 
-<Prose>{"To see the difference without an entire network, let "}<InlineMath>{"h=[1,2]^T"}</InlineMath>{", "}<InlineMath>{"r=[0.2,0.8]^T"}</InlineMath>{", "}<InlineMath>{"W=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"}</InlineMath>{", and recurrent bias "}<InlineMath>{"b=[0.5,-0.5]^T"}</InlineMath>{". Does reset scale the sources or the mixed rows? The two panels below compute both orders for these values; the sliders under them change the reset factors."}</Prose>
+<Prose>{"To see the difference without an entire network, let "}<InlineMath>{"h=[1,2]^T"}</InlineMath>{", "}<InlineMath>{"r=[0.2,0.8]^T"}</InlineMath>{", "}<InlineMath>{"W=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"}</InlineMath>{", and recurrent bias "}<InlineMath>{"b=[0.5,-0.5]^T"}</InlineMath>{". Does reset scale the sources or the mixed rows? The two panels below compute both orders for these values; the sliders change the reset factors in both."}</Prose>
 
 <GruResetLab />
 <Prose>In the panel titled “reset before mixing”, reset scales the sources to (.2, 1.6) before they enter the amber matrix W. Row 1 adds 1 × .2 + 2 × 1.6 + .5 = 3.9. In the panel titled “reset after mixing + hidden bias”, the unscaled sources first give row 1: 1 × 1 + 2 × 2 + .5 = 5.5; then reset gives .2 × 5.5 = 1.1. Row 2 uses the second matrix row and bias. These are recurrent contributions before the input-side term and final candidate tanh.</Prose>
@@ -210,7 +210,7 @@ export default {
 
 <Prose>{"Multiplying individual coordinates before mixing them is a different operation from scaling the mixed outputs. The recurrent candidate bias is also inside the reset multiplication in the PyTorch form."}</Prose>
 
-<Prose>Which learned entry makes the operations differ? This editor changes one of the same matrix or hidden-bias entries and shares the reset factors above. Remove both off-diagonal weights and both biases to make the diagonal zero-bias comparison agree; then restore a bias or mixing entry to locate the changed path.</Prose>
+<Prose>Which learned entry makes the operations differ? This editor changes one of the same matrix or hidden-bias entries and shares the reset factors above. Remove both off-diagonal weights and both biases to make the diagonal zero-bias comparison agree; then restore a bias or mixing entry to locate the changed path. The white outline marks the entry the slider edits.</Prose>
 <GruMixingLab />
 
 <Prose>{"Matched at the same hidden width, a GRU has three affine groups and a standard LSTM has four. That gives a smaller recurrent parameter count under the same bias convention. It does not establish a universal runtime or accuracy ranking, and a GRU is not literally an LSTM with one gate deleted."}</Prose>
@@ -327,7 +327,7 @@ export default {
 <Prose>The upper arrow reads A through D, ending with its full forward history at D. The lower arrow reads D through A, ending with its full backward history at A. Both enter the concatenated endpoint vector. Reading both halves at D would instead combine the whole forward summary with a backward summary that has only read D.</Prose>
 
 
-<Prose>{"Packing tells the native recurrent module each sequence's actual length. What do padded updates change, and which states does packing protect? Set the number of valid positions and the padding value below; the note under the table also counts valid loss targets."}</Prose>
+<Prose>{"Packing tells the native recurrent module each sequence's actual length. What do padded updates change, and which states does packing protect? Set the number of valid positions and the padding value below; the note under the drawing also counts valid loss targets."}</Prose>
 
 <RecurrentPaddingLab />
 
@@ -604,7 +604,7 @@ export default {
 
 <summary>Solution</summary>
 
-<Prose>{"The valid observations sit at positions 3 and 4. The forward recurrence visits padded positions 1 and 2 first, so its valid outputs at 3 and 4, including its final state, can change with the padding values. The backward recurrence starts at position 4, which is valid, and reaches padding only after both valid observations, so its valid outputs at 4 and 3 are unaffected. Its final state, however, is read after it has also passed positions 2 and 1, so it includes padded updates; the backward output at position 3 is the clean backward summary. Packing with the true lengths removes the padded updates from both directions."}</Prose>
+<Prose>{"The valid observations sit at positions 3 and 4. The forward recurrence visits padded positions 1 and 2 first, so its valid outputs at 3 and 4, including its final state, can change with the padding values. The backward recurrence starts at position 4, which is valid, and reaches padding only after both valid observations, so its valid outputs at 4 and 3 are unaffected. Its final state, however, is read after it has also passed positions 2 and 1, so it includes padded updates; the backward output at position 3 is the clean backward summary. Packing this layout as it stands does not help: pack_padded_sequence keeps the first positions of each row, so for length 2 it would keep the padding at 1 and 2 and drop the observations at 3 and 4. Move each row's valid observations to the front, then pack with the true lengths; both directions then read only valid observations."}</Prose>
 
 </details></div>
 

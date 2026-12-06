@@ -4,17 +4,17 @@ import numpy as np
 import torch
 from torch import nn
 from torch.func import functional_call
-from memory_write_walkthrough import fixture, forward, write
+from memory_write_walkthrough import starting_parameters, forward, write
 
 
 def memory_module():
     return nn.Sequential(nn.Linear(2, 3), nn.SiLU(), nn.Linear(3, 1)).double()
 
 
-def fast_fixture():
+def fast_starting_parameters():
     names = ['0.weight', '0.bias', '2.weight', '2.bias']
     return OrderedDict((name, torch.tensor(value, dtype=torch.float64, requires_grad=True))
-                       for name, value in zip(names, fixture()))
+                       for name, value in zip(names, starting_parameters()))
 
 
 def functional_write(model, parameters, momentum, key, target,
@@ -56,12 +56,13 @@ def learn_scalar_rate(rate=.25, outer_rate=.01, connected=True):
 
 if __name__ == '__main__':
     model = memory_module()
-    parameters = fast_fixture()
+    parameters = fast_starting_parameters()
     momentum = OrderedDict((name, torch.zeros_like(value)) for name, value in parameters.items())
     key = torch.tensor([1., 1.], dtype=torch.float64)
     target = torch.tensor([1.], dtype=torch.float64)
     updated, state, loss, gradients = functional_write(model, parameters, momentum, key, target)
-    manual, _, _, manual_gradients = write(fixture(), tuple(np.zeros_like(w) for w in fixture()),
+    start = starting_parameters()
+    manual, _, _, manual_gradients = write(start, tuple(np.zeros_like(w) for w in start),
                                          key.numpy(), target.numpy())
     print('manual/functional read:', forward(manual, key.numpy())[0],
           functional_call(model, updated, (key,)).detach().numpy())

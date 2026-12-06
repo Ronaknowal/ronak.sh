@@ -58,3 +58,25 @@
   .subword-actions button { flex: 1 1 150px; }
   .subword-lattice text { font-size: 17px; }
 }
+.subword-card-table { margin: 18px 0; min-width: 0; }
+.subword-card-table table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.6; }
+.subword-card-table .subword-card-caption { font-weight: 600; margin: 0 0 8px; font-size: .875rem; }
+.subword-card-table :is(th, td) { text-align: left; vertical-align: top; padding: .5em .45em; border-bottom: 1px solid #393939; overflow-wrap: anywhere; }
+.subword-card-table thead th { overflow-wrap: normal; }
+@container (max-width: 22em) {
+  .subword-card-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .subword-card-table :is(table, tbody, tr, th, td) { display: block; }
+  .subword-card-table tr { border-bottom: 1px solid #393939; padding: .4em 0; }
+  .subword-card-table tbody :is(th, td) { border: 0; padding: .15em 0; font-weight: 400; }
+  .subword-card-table tbody :is(th, td)::before { content: attr(data-label) ": "; color: #b4b4b4; }
+}
+.subword-unknown-spans { margin: 0 0 1.2em; padding-left: 1.4em; }
+.subword-unknown-spans li { margin: .3em 0; }
+.subword-unknown-spans li > span { color: #b9b9b9; }
+.subword-unknown-spans li > span::before { content: "— "; }
+.subword-math-narrow { display: none; }
+@media (max-width: 600px) {
+  .subword-math-wide { display: none; }
+  .subword-math-narrow { display: block; }
+  .subword-lesson .katex-display > .katex { font-size: .92em; }
+}

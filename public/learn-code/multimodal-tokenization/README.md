@@ -1,7 +1,8 @@
 # Multimodal tokenization programs
 
-Save these files in one directory. The programs print JSON with actual
-intermediate values and measurements; the lesson interprets those values.
+Save these files in one folder. Each program prints JSON with its actual
+intermediate values and measurements; the lesson explains what those values
+mean.
 
 ```sh
 python -m venv .venv
@@ -15,52 +16,65 @@ python sequence_geometry.py
 python encodec_library.py path/to/input.wav --output decoded.wav
 ```
 
-`patch_projection.py` and `vector_quantization.py` need `digits_subset.csv` beside them; retain
-`digits_subset_provenance.md` for dataset attribution. No network is used by
-the patch, residual, or digits programs. The EnCodec pretrained route
-downloads `facebook/encodec_24khz` to Hugging Face's usual model cache on its
-first run. It consumes a local uncompressed PCM WAV, converts channels to
-mono, and resamples to the checkpoint's 24 kHz sample clock.
-The optional output saves the trimmed decoded waveform as mono PCM16,
-clipping to[-1,1] and rounding times32767. Float reconstruction MSE is
-measured before this file conversion. Choose an explicit output path.
+## What each program needs
 
-`digits_reconstructions.json` retains two actual heldout reconstructions,
-their original8×8 grids and4×4 code IDs, aggregate MSE, and program/data
-hashes. Regenerate it with the command above. `sequence_geometry.py`
-demonstrates reversible frame patches/tubelets, matched Conv3d projection,
-namespace offsets and causal target alignment; its separate verifier owns
-those checks.
+- `patch_projection.py` and `vector_quantization.py` read `digits_subset.csv`
+  from the same folder. Keep `digits_subset_provenance.md` with it: that file
+  credits the dataset and explains how the subset was chosen.
+- The patch, residual, digit and sequence programs never use the network.
+- `encodec_library.py` downloads the pretrained `facebook/encodec_24khz`
+  checkpoint into Hugging Face's usual model cache the first time you run it.
+  It reads a local uncompressed PCM WAV, averages its channels to mono and
+  resamples it to the checkpoint's 24 kHz sample clock.
+- `--output decoded.wav` saves the trimmed reconstruction as mono 16-bit PCM:
+  values are clipped to [-1, 1] and multiplied by 32767 before rounding. The
+  printed mean squared error is measured on the decoded floating-point values,
+  before that conversion. Choose the output path yourself.
+- `python encodec_library.py path/to/input.wav --offline-shape` builds a small
+  model with random weights and runs the same processor, encode and decode
+  steps without downloading anything. Use it to check tensor shapes; its
+  reconstruction numbers come from random parameters, not a trained codec.
 
-`python encodec_library.py path/to/input.wav --offline-shape` constructs a
-small random model and exercises the same processor/encode/decode shape
-contract without downloading weights. Its reconstruction measures are for
-random parameters, not a trained codec result.
+## What the outputs contain
 
-The native verification snapshot uses Python 3.12.14, NumPy 2.3.5,
-PyTorch 2.14.0+cpu, SciPy 1.18.1 and Transformers 5.17.0. The provenance
-check also uses scikit-learn 1.9.1; the downloadable training program does
-not require scikit-learn. These are executed versions, not a statement
-that all are the newest releases. PyTorch build and processor APIs may
-vary across installations. Encoder scale tensors and padding fields must
-remain paired with their codes when using another Transformers version.
+`digits_reconstructions.json` holds two held-out digits from one 30-epoch run:
+each original 8×8 grid, its 4×4 code IDs and the decoded 8×8 grid, plus the
+aggregate error before and after training and hashes of the program and data
+files. The second `vector_quantization.py` command above regenerates it. This
+file came from that command run on a CPU with Python 3.12.8, NumPy
+2.4.4 and PyTorch 2.6.0+cu124 (about 30 seconds). Other PyTorch builds can
+change the decoded pixels in the seventh decimal place.
 
-Teaching boundaries:
+`sequence_geometry.py` cuts a small video into frame patches and tubelets,
+checks that a matched `Conv3d` gives the same projection, maps local IDs into
+separate namespace ranges and aligns next-token targets.
 
-- Patchify preserves pixels. The linear projection can discard information;
-  the matched Conv2d checks orientation and values before any training.
-- The efficient distance implementation uses matrix multiplication and a
-  bounded chunk temporary; it does not allocate every pair's coordinate
-  difference. Exact ties select the first codebook row. Very large common
-  coordinate offsets can cause cancellation in the norm expansion.
-- The small VQ-VAE trains its encoder, codebook and decoder on only the
-  explicit train rows. Its MSE and usage counts describe this subset and
-  run. Code usage is not semantic correctness or perceptual quality.
-- The RVQ example quantizes two dimensional latent vectors. Its errors are
-  squared coordinate **sums**. Waveform quality also depends on the learned
-  encoder and decoder. Stage IDs require a stage namespace, frame count,
-  stage count and serialization order to decode the payload correctly.
-- The bitrate function counts fixed width IDs. Container headers, scales,
-  padding and entropy coding can change an actual file's rate. EnCodec
-  reconstruction on a constructed tone verifies the API route; it does not
-  benchmark speech or music quality.
+## Versions used for the other programs
+
+The other programs and the EnCodec bridge were run with Python 3.12.14, NumPy 2.3.5, PyTorch 2.14.0+cpu, SciPy 1.18.1 and
+Transformers 5.17.0. The dataset subset was extracted with scikit-learn 1.9.1;
+the programs themselves do not need scikit-learn. Other versions usually work,
+but processor and model APIs change between releases. When you use another
+Transformers version, keep the EnCodec scale tensors and padding fields paired
+with their codes.
+
+## Limits of these examples
+
+- Patchify only rearranges pixels, so it can be undone exactly. The linear
+  projection after it can discard information; the matched `Conv2d` comparison
+  checks orientation and values before any training.
+- The fast distance calculation uses a matrix product and processes features in
+  bounded chunks, so it never stores every coordinate difference. Exact ties
+  select the first codebook row. Very large shared coordinate offsets can lose
+  precision in the norm expansion.
+- The small VQ-VAE trains its encoder, codebook and decoder only on the train
+  rows. Its errors and code-usage counts describe this subset and this run.
+  Even code usage says nothing about semantic correctness or perceived quality.
+- The residual example quantizes two-dimensional latent vectors, and its errors
+  are squared coordinate **sums**. Real waveform quality also depends on the
+  learned encoder and decoder. To decode a residual payload you need the stage
+  of each ID, the frame count, the stage count and the serialization order.
+- The bitrate calculation counts fixed-width IDs. Container headers, scales,
+  padding and entropy coding change an actual file's size. Running EnCodec on a
+  constructed tone checks the library route; it does not measure speech or
+  music quality.

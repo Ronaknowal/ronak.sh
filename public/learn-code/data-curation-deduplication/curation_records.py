@@ -8,7 +8,7 @@ import unicodedata
 
 
 class ArticleText(HTMLParser):
-    """Extract a controlled <article> fixture, not arbitrary web boilerplate."""
+    """Read the text inside one known <article> page; this is not a general web-page cleaner."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.depth = 0
@@ -62,7 +62,7 @@ def exact_groups(records, *, fold_case=False):
 
 
 def representative(ids, records):
-    """Prefer declared quality, then stable ID; quality is supplied metadata."""
+    """Prefer the higher quality value stored in each record, then the smaller ID."""
     by_id = {record['id']: record for record in records}
     return min(ids, key=lambda i: (-by_id[i].get('quality', 0), i))
 

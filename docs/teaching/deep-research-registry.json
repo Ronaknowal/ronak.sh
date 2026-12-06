@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-12-03",
+  "updatedOn": "2026-12-06",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -16,7 +16,9 @@
     },
     "loss-functions-ce-mse-focal-contrastive-triplet": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/loss-functions-ce-mse-focal-contrastive-triplet/review.md"
     },
     "batch-layer-group-rms-normalization": {
       "basis": "user decision",
@@ -44,115 +46,171 @@
     },
     "dropout-droppath-stochastic-depth": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/dropout-droppath-stochastic-depth/review.md"
     },
     "convolution-pooling-receptive-fields": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/convolution-pooling-receptive-fields/review.md"
     },
     "landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/reading-flow.md"
+      "record": "docs/teaching/deep-learning-beginner/reading-flow.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/landmark-architectures-lenet-alexnet-vgg-resnet-efficientnet/review.md"
     },
     "depthwise-separable-dilated-convolutions": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/depthwise-separable-dilated-convolutions/drawings-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/depthwise-separable-dilated-convolutions/review.md"
     },
     "convnext-modern-cnn-designs": {
       "basis": "user decision",
-      "record": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/convnext-modern-cnn-designs/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/convnext-modern-cnn-designs/review.md"
     },
     "capsule-networks": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/capsule-networks/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/capsule-networks/review.md"
     },
     "self-attention-multi-head-attention": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/self-attention-multi-head-attention/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/self-attention-multi-head-attention/review.md"
     },
     "boltzmann-machines-restricted-boltzmann-machines-rbm": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/deep-learning-beginner/boltzmann-machines-restricted-boltzmann-machines-rbm/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/boltzmann-machines-restricted-boltzmann-machines-rbm/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/boltzmann-machines-restricted-boltzmann-machines-rbm/review.md"
     },
     "transformer-block-architecture": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/deep-learning-beginner/transformer-block-architecture/reading-flow-research.md"
+      "record": "docs/teaching/deep-learning-beginner/transformer-block-architecture/reading-flow-research.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/transformer-block-architecture/review.md"
     },
     "spectral-normalization-gradient-penalty": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/deep-learning-beginner/spectral-normalization-gradient-penalty/reading-flow-design.md"
+      "record": "docs/teaching/deep-learning-beginner/spectral-normalization-gradient-penalty/reading-flow-design.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/spectral-normalization-gradient-penalty/review.md"
     },
     "rnns-lstms-grus": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/rnns-lstms-grus/review.md"
     },
     "modern-hopfield-networks": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/deep-learning-beginner/modern-hopfield-networks/reading-flow-design.md"
+      "record": "docs/teaching/deep-learning-beginner/modern-hopfield-networks/reading-flow-design.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/modern-hopfield-networks/review.md"
     },
     "positional-encodings-sinusoidal-learned-rope-alibi": {
       "basis": "Full deep-dive canonical/original/official-method research for reading-flow revision4, with independent complete-source closure.",
-      "record": "docs/teaching/deep-learning-beginner/positional-encodings-sinusoidal-learned-rope-alibi/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/positional-encodings-sinusoidal-learned-rope-alibi/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/positional-encodings-sinusoidal-learned-rope-alibi/review.md"
     },
     "xlstm-extended-lstm": {
       "basis": "Full canonical/original/official-method deep research and independently closed complete revision4 reading-flow coverage.",
-      "record": "docs/teaching/deep-learning-beginner/xlstm-extended-lstm/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/xlstm-extended-lstm/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/xlstm-extended-lstm/review.md"
     },
     "sequence-to-sequence-encoder-decoder": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/deep-learning-beginner/sequence-to-sequence-encoder-decoder/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/sequence-to-sequence-encoder-decoder/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/sequence-to-sequence-encoder-decoder/review.md"
     },
     "hyena-long-convolution-models": {
       "basis": "Full deep-dive canonical/original/official-method research and independent whole-source reading-flow review.",
-      "record": "docs/teaching/deep-learning-beginner/hyena-long-convolution-models/reading-flow-design.md"
+      "record": "docs/teaching/deep-learning-beginner/hyena-long-convolution-models/reading-flow-design.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/hyena-long-convolution-models/review.md"
     },
     "attention-mechanism-bahdanau-luong": {
       "basis": "Full deep-dive canonical/original/official research, complete reading-flow source and independent arithmetic/review closure.",
-      "record": "docs/teaching/deep-learning-beginner/attention-mechanism-bahdanau-luong/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/attention-mechanism-bahdanau-luong/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/attention-mechanism-bahdanau-luong/review.md"
     },
     "grouped-query-attention-gqa-multi-query-attention-mqa": {
       "basis": "Full canonical/original/official deep-dive research and independent complete-source review, with new native checked scratch/cache/gradient program.",
-      "record": "docs/teaching/deep-learning-beginner/grouped-query-attention-gqa-multi-query-attention-mqa/reading-flow-research.md"
+      "record": "docs/teaching/deep-learning-beginner/grouped-query-attention-gqa-multi-query-attention-mqa/reading-flow-research.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/grouped-query-attention-gqa-multi-query-attention-mqa/review.md"
     },
     "ring-attention-sequence-parallelism": {
       "basis": "Full canonical/original/official assessment, exact accepted design and independent complete-manuscript/program/drawing review with new learned-map native bridge.",
-      "record": "docs/teaching/deep-learning-beginner/ring-attention-sequence-parallelism/reading-flow-assessment.md"
+      "record": "docs/teaching/deep-learning-beginner/ring-attention-sequence-parallelism/reading-flow-assessment.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/ring-attention-sequence-parallelism/review.md"
     },
     "long-context-sequence-models-transformer-xl-griffin-perceiver": {
       "basis": "Complete canonical/original/official research and independently accepted complete teaching/visual source, with new executed memory operators and context adaptation contracts; large-checkpoint training not claimed.",
-      "record": "docs/teaching/deep-learning-beginner/long-context-sequence-models-transformer-xl-griffin-perceiver/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/long-context-sequence-models-transformer-xl-griffin-perceiver/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/long-context-sequence-models-transformer-xl-griffin-perceiver/review.md"
     },
     "multi-head-latent-attention-mla": {
       "basis": "Complete canonical/original/official research and independently accepted whole teaching source, actual factor/cache/model paths and executed compact cache/gradient supplement. Scientific fits conserved; no new GPU benchmark.",
-      "record": "docs/teaching/deep-learning-beginner/multi-head-latent-attention-mla/reading-flow-research.md"
+      "record": "docs/teaching/deep-learning-beginner/multi-head-latent-attention-mla/reading-flow-research.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/multi-head-latent-attention-mla/review.md"
     },
     "advanced-optimizers-lion-sophia-prodigy-schedule-free": {
       "basis": "Complete two-canonical/original/official specialist research with whole concept/coverage/implementation map and independent exact manuscript/source acceptance. Historical experiments preserved.",
-      "record": "docs/teaching/deep-learning-beginner/advanced-optimizers-lion-sophia-prodigy-schedule-free/reading-flow-assessment.md"
+      "record": "docs/teaching/deep-learning-beginner/advanced-optimizers-lion-sophia-prodigy-schedule-free/reading-flow-assessment.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/advanced-optimizers-lion-sophia-prodigy-schedule-free/review.md"
     },
     "state-space-models-s4-mamba-mamba-2": {
       "basis": "Complete specialist two-treatment/original/current-official research, full continuous manuscript and concept/drawing/code coverage; exact whole-source independent acceptance. Original scientific evidence conserved.",
-      "record": "docs/teaching/deep-learning-beginner/state-space-models-s4-mamba-mamba-2/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/state-space-models-s4-mamba-mamba-2/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/state-space-models-s4-mamba-mamba-2/review.md"
     },
     "sparse-linear-attention-variants": {
       "basis": "Full two-treatment/original/current-official specialist research and continuous concept/drawing/code coverage independently accepted against exact immutable97-binding packet plus reviewed affine geometry override. Historical scientific trials preserved.",
-      "record": "docs/teaching/deep-learning-beginner/sparse-linear-attention-variants/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/sparse-linear-attention-variants/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/sparse-linear-attention-variants/review.md"
     },
     "neural-ode-continuous-depth-models": {
       "basis": "Full two-treatment, original-paper and current official-source research, 13-section continuous reading flow,65 drawings/shared views, four complete programmes and ten solved practices independently accepted. Whole30 arithmetic and54 sensitivity groups conserved;29 historical scientific files exact.",
-      "record": "docs/teaching/deep-learning-beginner/neural-ode-continuous-depth-models/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/neural-ode-continuous-depth-models/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-ode-continuous-depth-models/review.md"
     },
     "rwkv-linear-attention-models": {
       "basis": "Full two-standard-treatment/original-paper/current-source deep research and whole continuous manuscript independently accepted; actual summary/weighted/Goose/classifier anatomy, portable scratch and source-only library route, ten solved practices; original four fits conserved. Shared production integration pending separately.",
-      "record": "docs/teaching/deep-learning-beginner/rwkv-linear-attention-models/reading-flow-revision.md"
+      "record": "docs/teaching/deep-learning-beginner/rwkv-linear-attention-models/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/rwkv-linear-attention-models/review.md"
     },
     "vision-transformers-vit-deit-swin-dinov2": {
       "basis": "Full canonical treatments, original ViT/DeiT/Swin/DINO family papers and current official-source research; complete beginner-to-specialist manuscript and operator/dense-head additions independently accepted. Seven original fits preserved. Shared production integration remains separate.",
-      "record": "docs/teaching/deep-learning-beginner/vision-transformers-vit-deit-swin-dinov2/reading-flow-research.md"
+      "record": "docs/teaching/deep-learning-beginner/vision-transformers-vit-deit-swin-dinov2/reading-flow-research.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/vision-transformers-vit-deit-swin-dinov2/review.md"
     },
     "hybrid-ssm-transformer-architectures-jamba": {
       "basis": "Full canonical treatments, original hybrid/selective/attention/expert and current official-source research; complete beginner-to-specialist reading-flow manuscript, actual operation circuits and optional source-only request adapter independently accepted. All original science/six fits retained. Shared production integration remains separate.",
-      "record": "docs/teaching/deep-learning-beginner/hybrid-ssm-transformer-architectures-jamba/reading-flow-research.md"
+      "record": "docs/teaching/deep-learning-beginner/hybrid-ssm-transformer-architectures-jamba/reading-flow-research.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/hybrid-ssm-transformer-architectures-jamba/review.md"
     },
     "linear-logistic-regression": {
       "basis": "Full canonical treatments, original regression/existence/high-dimensional papers and current official solver/API research; complete14-section reading-flow manuscript and specialist coverage independently accepted, with five bounded findings closed. Shared integration remains separate.",
@@ -164,13 +222,17 @@
       "basis": "Completed full deep-research reading-flow revision4 with independent design and complete-source closure; exact preserved science and current production/loading.",
       "record": "docs/teaching/deep-learning-beginner/titans-multi-memory-architecture/reading-flow-research.md",
       "coverageMap": "docs/teaching/deep-learning-beginner/titans-multi-memory-architecture/reading-flow-design.md",
-      "review": "docs/teaching/deep-learning-beginner/titans-multi-memory-architecture/reading-flow-final-review.md"
+      "review": "docs/teaching/deep-learning-beginner/titans-multi-memory-architecture/reading-flow-final-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/titans-multi-memory-architecture/review.md"
     },
     "mixture-of-experts-transformers-moe": {
       "basis": "Completed full specialist canonical/original-paper/official-doc research with complete reading-flow design, independent whole-source/correction closure and current production/loading integration.",
       "record": "docs/teaching/deep-learning-beginner/mixture-of-experts-transformers-moe/reading-flow-integration.md",
       "coverageMap": "docs/teaching/deep-learning-beginner/mixture-of-experts-transformers-moe/reading-flow-design.md",
-      "review": "docs/teaching/deep-learning-beginner/mixture-of-experts-transformers-moe/reading-flow-independent-review.md"
+      "review": "docs/teaching/deep-learning-beginner/mixture-of-experts-transformers-moe/reading-flow-independent-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/mixture-of-experts-transformers-moe/review.md"
     },
     "decision-trees-random-forests": {
       "basis": "Completed full specialist canonical/original-paper/official-doc research with complete reading-flow design, independent whole-source/correction closure and current production/loading integration.",
@@ -182,7 +244,9 @@
     },
     "mini-batches-training-loops-gradient-accumulation": {
       "basis": "Full specialist research/design, independently assessed complete manuscript/source and correction closure, current production integration",
-      "record": "docs/teaching/deep-learning-beginner/mini-batches-training-loops-gradient-accumulation/reading-flow-integration.md"
+      "record": "docs/teaching/deep-learning-beginner/mini-batches-training-loops-gradient-accumulation/reading-flow-integration.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/mini-batches-training-loops-gradient-accumulation/review.md"
     },
     "k-nearest-neighbors-knn": {
       "basis": "Completed full specialist canonical/original-paper/official-doc research, independent entire source and bounded correction review, and actual shared production/loading integration.",
@@ -196,7 +260,9 @@
       "basis": "Completed full specialist canonical/original-paper/official-doc research, independent entire source and bounded correction review, and actual shared production/loading integration.",
       "record": "docs/teaching/deep-learning-beginner/neural-training-diagnostics-reproducible-experiments/reading-flow-integration.md",
       "coverageMap": "docs/teaching/deep-learning-beginner/neural-training-diagnostics-reproducible-experiments/reading-flow-design.md",
-      "review": "docs/teaching/deep-learning-beginner/neural-training-diagnostics-reproducible-experiments/reading-flow-independent-review.md"
+      "review": "docs/teaching/deep-learning-beginner/neural-training-diagnostics-reproducible-experiments/reading-flow-independent-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/neural-training-diagnostics-reproducible-experiments/review.md"
     },
     "vectors-matrices-tensor-operations": {
       "basis": "Full primary-source deep research, complete coverage map and independently accepted reading-flow revision4",
@@ -208,19 +274,27 @@
       "basis": "Completed full canonical/original-paper/official-doc research, independent complete source and same-reviewer bounded correction closure, current production/loading and complementary actual-reader verification.",
       "record": "docs/teaching/deep-learning-beginner/interleaved-cross-attention-architectures/reading-flow-integration.md",
       "coverageMap": "docs/teaching/deep-learning-beginner/interleaved-cross-attention-architectures/reading-flow-design.md",
-      "review": "docs/teaching/deep-learning-beginner/interleaved-cross-attention-architectures/reading-flow-independent-complete-review.md"
+      "review": "docs/teaching/deep-learning-beginner/interleaved-cross-attention-architectures/reading-flow-independent-complete-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/interleaved-cross-attention-architectures/review.md"
     },
     "byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/tokenization/byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram/reading-flow-revision.md"
+      "record": "docs/teaching/tokenization/byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram/review.md"
     },
     "byte-level-tokenization-token-free-models": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/tokenization/byte-level-tokenization-token-free-models/reading-flow-revision.md"
+      "record": "docs/teaching/tokenization/byte-level-tokenization-token-free-models/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/byte-level-tokenization-token-free-models/review.md"
     },
     "vocabulary-design-multilingual-tokenization": {
       "basis": "deep-dive coverage map",
-      "record": "docs/teaching/tokenization/vocabulary-design-multilingual-tokenization/reading-flow-revision.md"
+      "record": "docs/teaching/tokenization/vocabulary-design-multilingual-tokenization/reading-flow-revision.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/vocabulary-design-multilingual-tokenization/review.md"
     },
     "matrix-decompositions-svd-qr-cholesky-lu": {
       "basis": "Complete two-canonical, original Householder/LAPACK, current NumPy/SciPy and observed NIST deep-dive coverage; independent whole-source and current actual paint closure.",
@@ -255,7 +329,9 @@
     "multimodal-tokenization-visual-audio-video": {
       "basis": "Full canonical/original-paper and official-library research recorded in the independently accepted design; complete scratch/library execution including pretrained EnCodec and actual held-out digits; independent whole-source and current responsive/changed/error paint acceptance.",
       "record": "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/design.md",
-      "deliveryRecord": "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/delivery.md"
+      "deliveryRecord": "docs/teaching/tokenization/multimodal-tokenization-visual-audio-video/delivery.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/multimodal-tokenization-visual-audio-video/review.md"
     },
     "sets-logic-relations-proof-techniques": {
       "basis": "Selected MIT6.042 and Hammack canonical passages with current SymPy contracts; complete design/content/whole-runtime source and actual-paint independent acceptance, all complete scratch/tool programs and current integration.",
@@ -273,7 +349,9 @@
       "basis": "Completed full canonical/original-paper/official-documentation research, different whole-source review, bounded correction closure, current scoped production/loading and complementary actual-reader verification.",
       "record": "docs/teaching/deep-learning-beginner/graph-transformers-geometric-deep-learning/message-passing-prerequisite-continuation.md",
       "coverageMap": "docs/teaching/deep-learning-beginner/graph-transformers-geometric-deep-learning/reading-flow-design.md",
-      "review": "docs/teaching/deep-learning-beginner/graph-transformers-geometric-deep-learning/reading-flow-independent-review.md"
+      "review": "docs/teaching/deep-learning-beginner/graph-transformers-geometric-deep-learning/reading-flow-independent-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/graph-transformers-geometric-deep-learning/review.md"
     },
     "gradient-boosted-trees-xgboost-lightgbm-catboost": {
       "basis": "Completed full canonical/original-paper/official-documentation research, different whole-source review, bounded correction closure, current scoped production/loading and complementary actual-reader verification.",
@@ -309,17 +387,23 @@
     "causal-language-modeling-next-token-prediction": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/causal-language-modeling-next-token-prediction/review.md"
     },
     "masked-language-modeling-bert-style": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/masked-language-modeling-bert-style/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/masked-language-modeling-bert-style/review.md"
     },
     "data-curation-deduplication-minhash-bloom-filters": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/data-curation-deduplication-minhash-bloom-filters/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/data-curation-deduplication-minhash-bloom-filters/review.md"
     },
     "scaling-laws-kaplan-chinchilla-beyond": {
       "basis": "deep-dive coverage map",
@@ -373,7 +457,9 @@
       "record": "docs/teaching/deep-learning-beginner/message-passing-graph-convolutions-gcn-gat-graphsage/reading-flow-integration.md",
       "coverageMap": "docs/teaching/deep-learning-beginner/message-passing-graph-convolutions-gcn-gat-graphsage/reading-flow-design.md",
       "research": "docs/teaching/deep-learning-beginner/message-passing-graph-convolutions-gcn-gat-graphsage/reading-flow-research.md",
-      "review": "docs/teaching/deep-learning-beginner/message-passing-graph-convolutions-gcn-gat-graphsage/reading-flow-runtime-independent-whole-review.md"
+      "review": "docs/teaching/deep-learning-beginner/message-passing-graph-convolutions-gcn-gat-graphsage/reading-flow-runtime-independent-whole-review.md",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/message-passing-graph-convolutions-gcn-gat-graphsage/review.md"
     },
     "tensor-algebra-einsum-notation": {
       "basis": "Source-current complete tensor/einsum manuscript,48 mechanisms and18 fully executed scratch/library programs; canonical tensor/contraction references, recorded-data identity and separate source/paint/loading integration, with exact predecessor scopes retained.",

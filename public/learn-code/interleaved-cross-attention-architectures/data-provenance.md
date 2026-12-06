@@ -1,21 +1,37 @@
-# Cross-attention study: data and evidence provenance
+# Two questions about handwritten digits: where the data come from
 
-Prepared2026-09-13. Dataset creators E.Alpaydin and C.Kaynak,1998: [UCI Optical Recognition of Handwritten Digits](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits), [DOI10.24432/C50P49](https://doi.org/10.24432/C50P49), CC BY4.0 (license inspected at the primary UCI page). This is not MNIST. Attribution and subset transformation must accompany distributed data.
+## Source and licence
 
-digits-400.csv is an unchanged copy of the first40 occurrences of every digit in sklearn.load_digits, from the earlier convolution packet. Source IDs are original one-based sklearn rows. The sklearn1797-row dataset derives from the historical UCI test partition; using a classroom split here is not official UCI evaluation. Fields pixel_0..pixel_63 are row-major8×8 block counts0..16; digit is0..9. Known-bound division by16 is not a fitted transformation. Source CSV SHA-256 a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672. Actual400 source IDs and all64-feature signatures are unique; repeated writers may still occur and writer IDs are unavailable.
+The images come from *Optical Recognition of Handwritten Digits* by E. Alpaydin and C. Kaynak, 1998. The [UCI page](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) offers them under the [CC BY 4.0 licence](https://creativecommons.org/licenses/by/4.0/). This is not MNIST.
 
-The author constructs two question templates per image: digit recognition(label0..9) and parity(label10=even,11=odd). These are synthetic question forms over real images/annotations, not a natural-language VQA dataset. Split images before generating questions using NumPy default_rng912 separately within each digit:24 fit,8 development,8 assessment per class;240/80/80 images,480/160/160 question rows. Full source-ID assignments live in calculated-inputs.json. This subset is shared by earlier teaching examples and cannot support untouched cross-lesson benchmark claims.
+Each image is an 8×8 grid. Every number counts the dark pixels in one small block of the scan, from 0 to 16.
 
-cross-attention-study.py contains the complete data loading, three from-scratch classifiers, nine fits, all evaluation and exact fixtures. Python3.12.14, NumPy2.3.5, torch2.14.0+cpu, one torch CPU thread; shared environment read-only, no installs or model downloads. Seeds11/29/47; fixed160epochs, batch64, AdamW.003, weight decay.01; no dropout, data augmentation, checkpoint selection or held-out hyperparameter search. All nine fixed fits are shown. Parameters and fitting/development loss at actual epochs1/10/40/80/160 are retained.
+## The 400 images in this lesson
 
-Models: flat64-pixel+24-query MLP88→48→12; cross classifier16patches×4values→24channels plus16 learned positions,3head cross read, residual LayerNorm24/MLP24→48→24 and12-way head; gated adds scalar tanh gate initialized zero only on cross-attention output. All parameters train from scratch. Different capacity/initializations are not a matched-compute or pretrained-backbone ablation.
+`digits-400.csv` holds the first 40 images of every digit in scikit-learn's `load_digits`. Each row gives the image's row number in that dataset (`source_id`, counting from 1), its 64 counts and its digit. All 400 images are different.
 
-Assessment outputs include digit/parity correct counts, two image perturbations, and selected actual per-head maps. A first author run exposed a weak diagnostic: a one-image cyclic shift of label-grouped rows preserves most labels. The corrected final program retains that weak control explicitly and adds seeded5129 image-group shuffling, with exact semantic match counts. It reruns the affected study because earlier final weights were not retained. No model/hyperparameter changed in response to assessment scores; the control repair and all retained outcomes are disclosed. Future tuning still requires fresh evaluation data.
+| Use | Images | Question rows |
+| --- | --- | --- |
+| training (`fit`) | 240 | 480 |
+| checking during training (`development`) | 80 | 160 |
+| testing (`assessment`) | 80 | 160 |
 
-Only saved source/query/head combinations have trained attention maps. Full model weights are not retained; arbitrary browser neural edits are not supported by this packet. Maps are row-normalized mixing weights over actual2×2 patches, not ground-truth explanations. Complete numerical results and current code are required phase-two inputs, not scratch.
+The images are split first, with the same number of every digit in each group. Only then does each image get its two questions: "which digit?" and "even or odd?". Both questions about an image therefore stay in one group. The files do not say who wrote which image, so the same person may appear in several groups. Other lessons on this site use the same 400 images.
 
-The NumPy fixtures are constructed exact arithmetic with floating-point evaluation: rectangular softmax, masks, masked-value null and paired permutation. Scalar gate and cache arithmetic are independently transparent in manuscript/specifications. They are not observations about a production model. No inherited hand-entered training/accuracy/latency curve or unlabeled invented heatmap is retained as measured evidence.
+## The study
 
-## Implementation execution — 27 September 2026
+`cross-attention-study.py` trains three kinds of small classifier from scratch, each with the seeds 11, 29 and 47. The lesson shows all nine results.
 
-The complete companion program was rerun with Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0+cpu, one CPU thread. Every saved JSON value from all nine fits reproduced exactly. The live inspector adds the first assessment source of each digit and both questions from all six cross/gated runs (120 actual observations), selected independently of correctness. Original four-source maps remain unchanged in calculated-inputs.json. The inspector displays these observed maps and probabilities; it does not claim editable trained inference. The separate small Q/K/V and two-head cache models are genuine live calculations, checked against new NumPy/PyTorch fixtures. No pretrained model or additional dataset was downloaded.
+- **flat**: a plain network that receives all 64 pixels and the question (4,908 parameters).
+- **cross**: the question reads sixteen image patches with three attention heads (5,676 parameters).
+- **gated**: the same, with a learned gate on the read that starts closed (5,677 parameters).
+
+Each runs for 160 epochs with batches of 64 and AdamW (learning rate 0.003, weight decay 0.01). Nothing was chosen by looking at the test images.
+
+The stored results were made with Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0 on one CPU thread. With other versions, some cross and gated counts come out a few answers higher or lower.
+
+## Files
+
+- `calculated-inputs.json`: every measurement of the nine models.
+- `observed-reads.json`: attention weights and answers of the six cross and gated models for the first test image of every digit, whether or not the models answered correctly. It also holds the attention weights for three further zeros.
+- `cross-11-state.json`: all weights of the cross model with seed 11. `saved_cross_image.py` and the lesson's labs use it.

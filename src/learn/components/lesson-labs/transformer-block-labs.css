@@ -1,34 +1,40 @@
-.transformer-block-lesson.lesson-flow { --flow-input:#77cddb; --flow-parameter:#e4b752; --flow-computed:#be9cf5; }
-.transformer-block-lesson .block-flow-pair { display:grid; grid-template-columns:minmax(0,1fr); gap:1.5rem; align-items:start; }
-.transformer-block-lesson .block-flow-pair > *, .transformer-block-lesson .block-feature-circuit { min-width:0; }
-.transformer-block-lesson .block-flow-drawing,.transformer-block-lesson .block-movement-drawing { margin:1.4rem 0; padding:0; border:0; background:none; }
-.transformer-block-lesson .block-drawing-scroll,.transformer-block-lesson .block-array-scroll,.transformer-block-lesson .block-plot-scroll { max-width:100%; overflow-x:auto; scrollbar-color:#e4b752 #151515; }
-.transformer-block-lesson .block-flow-drawing svg { display:block; width:100%; min-width:760px; height:auto; }
-.transformer-block-lesson .block-flow-pair .block-flow-drawing svg { min-width:670px; }
-.transformer-block-lesson .block-flow-drawing svg text { font-family:var(--font-mono,monospace); }
-.transformer-block-lesson .block-flow-array { margin:.9rem 0; min-width:0; }
-.transformer-block-lesson .block-array-label { display:block; color:var(--block-role); margin-bottom:.5rem; font-weight:600; }
-.transformer-block-lesson .block-flow-array table { border-collapse:collapse; width:max-content; min-width:100%; font-family:var(--font-mono,monospace); font-size:1rem; }
-.transformer-block-lesson .block-flow-array th { text-align:left; font-weight:400; padding:.35rem .65rem; color:#aaa79e; white-space:nowrap; }
-.transformer-block-lesson .block-flow-array td { text-align:center; border:1px solid var(--block-role); padding:.65rem .8rem; min-width:4.5rem; white-space:nowrap; color:#e8e6df; }
-.transformer-block-lesson .block-flow-array td[data-sign="1"] { background:#e4b75218; }
-.transformer-block-lesson .block-flow-array td[data-sign="-1"] { background:#77cddb18; }
-.transformer-block-lesson .block-operation-label { color:#aaa79e; margin:.8rem 0; }
-.transformer-block-lesson .block-movement-drawing svg { width:100%; min-width:340px; max-width:460px; display:block; height:auto; margin:auto; }
-.transformer-block-lesson .block-movement-drawing { overflow-x:auto; }
-.transformer-block-lesson .block-movement-drawing text { font-family:var(--font-mono,monospace); font-size:13px; fill:#e8e6df; }
-.transformer-block-lesson .block-flow-select { display:grid; gap:.5rem; min-width:0; }
-.transformer-block-lesson select { border:1px solid #555149; background:#10100f; color:#e8e6df; padding:.65rem; font:inherit; max-width:100%; }
-.transformer-block-lesson .block-plot-size { min-width:400px; }
-.transformer-block-lesson .neural-plot { padding:0; border:0; background:none; }
-.transformer-block-lesson .neural-chart { min-width:400px; }
-.transformer-block-lesson .flow-readout { overflow-wrap:anywhere; }
-.transformer-block-lesson button,.transformer-block-lesson input,.transformer-block-lesson select { accent-color:#e4b752; }
-.transformer-block-lesson :focus-visible { outline:2px solid #e4b752; outline-offset:3px; }
+/* Transformer block lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in TransformerBlockShared.jsx; every colour also has a printed label. */
 
-.transformer-block-lesson .block-feature-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(95px,1fr)); gap:0; }
-.transformer-block-lesson .block-feature-row > div { border:1px solid var(--block-role); padding:.5rem; display:grid; gap:.3rem; min-width:0; }
-.transformer-block-lesson .block-feature-row span { color:#aaa79e; font-size:.8rem; }
-.transformer-block-lesson .block-feature-row strong { font-family:var(--font-mono,monospace); font-weight:400; }
-.transformer-block-lesson .block-feature-row [data-sign="1"] { background:#e4b75218; }
-.transformer-block-lesson .block-feature-row [data-sign="-1"] { background:#77cddb18; }
+.transformer-block-lesson.lesson-flow { overflow-wrap: break-word; color: #e7ebe8; }
+.transformer-block-lesson li { margin: .5rem 0; line-height: 1.75; }
+.transformer-block-lesson .flow-readout { overflow-wrap: break-word; }
+.transformer-block-lesson .flow-slider > span { overflow-wrap: break-word; }
+.transformer-block-lesson .neural-equation { overflow-x: auto; max-width: 100%; margin: 18px 0; }
+
+.transformer-block-lesson .tb-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; max-width: 100%; }
+.transformer-block-lesson .tb-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.transformer-block-lesson .tb-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.transformer-block-lesson .tb-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: 10px; fill: #e8e6df; }
+.transformer-block-lesson .tb-label { paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.4px; stroke-linejoin: round; }
+/* Inside a filled cell the halo would cut the fill, so cell numbers have none. */
+.transformer-block-lesson rect + .tb-label { stroke: none; }
+
+.transformer-block-lesson select { border: 1px solid #555149; background: #10100f; color: #e8e6df; padding: .5rem; font: inherit; max-width: 100%; }
+.transformer-block-lesson .tb-select { display: grid; gap: .4rem; min-width: 0; color: #b9b9b9; font-size: .9rem; }
+.transformer-block-lesson :focus-visible { outline: 2px solid #e4b752; outline-offset: 3px; }
+
+/* Tables: wrap first, then one card per row. */
+.transformer-block-lesson .tb-table-wrap { max-width: 100%; min-width: 0; margin: 1.1rem 0 1.5rem; }
+.transformer-block-lesson .tb-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.transformer-block-lesson .tb-table caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; line-height: 1.55; color: #ece8df; }
+.transformer-block-lesson .tb-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.transformer-block-lesson .tb-table th { font-weight: 500; }
+.transformer-block-lesson .tb-table thead th { color: #cfc9bd; }
+.transformer-block-lesson .tb-cards > p { font-weight: 500; line-height: 1.55; color: #ece8df; margin: .4rem 0 .6rem; }
+.transformer-block-lesson .tb-cards ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.transformer-block-lesson .tb-cards li { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0; min-width: 0; }
+.transformer-block-lesson .tb-cards dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; }
+.transformer-block-lesson .tb-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.transformer-block-lesson .tb-cards dt { color: #b3ada2; }
+.transformer-block-lesson .tb-cards dt::after { content: ':'; }
+.transformer-block-lesson .tb-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+.transformer-block-lesson .tb-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
+.transformer-block-lesson .tb-excerpt button { font: inherit; color: #e5ddce; background: #151515; border: 1px solid #5a5650; border-radius: 3px; min-height: 2.75rem; padding: .4rem .7rem; cursor: pointer; }
+.transformer-block-lesson .tb-select { flex: 1 1 100%; }
+.transformer-block-lesson .tb-select select { width: min(100%, 20rem); }

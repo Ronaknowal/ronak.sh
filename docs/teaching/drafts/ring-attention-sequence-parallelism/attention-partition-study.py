@@ -1,5 +1,7 @@
-"""Bounded author calculations: exact partition identities, gradients and frozen real input.
-No fitting, GPU communication, runtime/memory measurement or performance benchmark.
+"""Compare split and unsplit attention: outputs, gradients and a saved hand-movement model.
+
+Needs ring-attention-reference.py, movement-attention-model.json and movement_libras.data
+in the same folder. Runs on one CPU; it trains nothing and measures no speed.
 """
 from pathlib import Path
 import hashlib
@@ -105,11 +107,11 @@ def main():
             (result * torch.tensor(upstream)).sum().backward()
             record["torch_autograd_errors"] = [maximum_error(g, t.grad.numpy()) for g, t in zip(gradients, tensors)]
         gradient_checks.append(record)
-    # Fresh asymmetric content; repair metadata is a null, discarding document IDs is not.
+    # Dropping the document numbers changes the output; so does editing one value.
     packed_output = reference.dense_attention(*arrays, packed)[0]
     wrong_output = reference.dense_attention(*arrays, causal)[0]
     changed = [a.copy() for a in arrays]; changed[2][0, 1, 0] += 1.25
-    fresh_output = reference.ring_attention(*changed, partitions, packed)[0]
+    edited_output = reference.ring_attention(*changed, partitions, packed)[0]
     missing_gradient = reference.blockwise_backward(*arrays, [partitions[0]], packed,
         reference.dense_attention(*arrays, packed)[0],
         # LSE from the complete ring: the bug below drops all other pairs, not normalization.
@@ -121,7 +123,6 @@ def main():
     scalar_values = [2, 8, 1, -2]
     scalar = scalar_online(scalar_scores, scalar_values, [[0, 1], [2, 3]])
     scalar_shift = scalar_online(np.asarray(scalar_scores) + 1000, scalar_values, [[0, 1], [2, 3]])
-    fresh_scalar = scalar_online([np.log(3), 0, np.log(2), 0], [4, -1, 7, 2], [[0, 1], [2, 3]])
     model = json.loads((DIRECTORY / "movement-attention-model.json").read_text())
     data = np.loadtxt(DIRECTORY / "movement_libras.data", delimiter=",")
     examples = []
@@ -140,9 +141,9 @@ def main():
               "source_data_sha256": hashlib.sha256((DIRECTORY / "movement_libras.data").read_bytes()).hexdigest(),
               "identities": identities, "gradients": gradient_checks,
               "packed_mask_missing_metadata_change": maximum_error(packed_output, wrong_output),
-              "fresh_value_edit_change": maximum_error(packed_output, fresh_output),
+              "value_edit_change": maximum_error(packed_output, edited_output),
               "missing_remote_key_gradient_change": maximum_error(missing_gradient, correct_gradient),
-              "scalar": scalar, "scalar_offset_1000": scalar_shift, "fresh_scalar": fresh_scalar,
+              "scalar": scalar, "scalar_offset_1000": scalar_shift,
               "scalar_score_gradient": (np.array([1, 2, 4, 1]) / 8 * (np.array(scalar_values) - 2.5)),
               "real_examples": examples}
     def convert(value):
@@ -151,7 +152,7 @@ def main():
         raise TypeError(type(value).__name__)
     (DIRECTORY / "partition-results.json").write_text(json.dumps(result, default=convert, indent=2, allow_nan=False) + "\n")
     print(json.dumps({"identities": identities, "gradients": gradient_checks,
-                      "scalars": [scalar[-1], fresh_scalar[-1]],
+                      "scalar": scalar[-1],
                       "real": [{"source": e["source_id"], "actual": e["actual_class"],
                                 "predicted": e["before"]["predicted_class_one_based"],
                                 "error": e["before"]["output_error"], "edit_change": e["edit_probability_change"]}

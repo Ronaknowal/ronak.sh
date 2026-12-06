@@ -3,7 +3,7 @@ import useLessonViewport from './useLessonViewport.js';
 import { FlowLab, FlowControls, FlowSlider, FlowChoice, FlowReadout, flowNumber as n } from './LessonFlow.jsx';
 import { capsuleVotes, emVotes, capsuleIndex, norm, squash, routeCapsules, squashProbe, diagonalCapsuleEM, shiftCapsuleImage, loadCapsuleWeights, encodeCapsuleImage, decodeCapsules } from '../../data/capsule-models.js';
 import evidence from '../../data/capsule-measurements.json';
-import { CapsuleColumns, CapsuleTable, CapsuleGroupDrawing, CapsuleContributionDrawing, contributionLimit, CapsuleSquashDrawing, CapsuleRoutingDrawing, CapsuleMarginDrawing, CapsuleSensitivityDrawing, CapsuleFrameDrawing, CapsuleEMDrawing, CapsuleClassVectorDrawing, CapsulePredictionGrid } from './CapsuleDrawings.jsx';
+import { CapsuleColumns, CapsuleSplit, CapsuleTable, CapsuleGroupDrawing, CapsuleContributionDrawing, contributionLimit, CapsuleSquashDrawing, CapsuleRoutingDrawing, CapsuleMarginDrawing, CapsuleSensitivityDrawing, CapsuleFrameDrawing, CapsuleEMDrawing, CapsuleClassVectorDrawing, CapsulePredictionGrid } from './CapsuleDrawings.jsx';
 import './capsules.css';
 import './capsule-flow.css';
 
@@ -43,12 +43,22 @@ export function CapsuleVoteLab() {
   const votes = copy(capsuleVotes);
   votes[1][0] = [x, y];
   const state = routeCapsules(votes, 8)[step - 1], limit = contributionLimit(votes, state);
-  return <FlowLab id="capsule-votes" label="Change child 2's vote for A and inspect one routing step">
-    <CapsuleColumns>{[0, 1].map(parent => <CapsuleContributionDrawing key={parent} votes={votes} state={state} parent={parent} limit={limit} />)}</CapsuleColumns>
-    <FlowControls><FlowSlider name="Child 2 → A coordinate 1" value={x} onChange={setX} min={-3} max={3} step={.1} /><FlowSlider name="Child 2 → A coordinate 2" value={y} onChange={setY} min={-3} max={3} step={.1} /></FlowControls>
+  return <FlowLab id="capsule-votes" label="Change child 2's vote for A and see both parents' sums">
+    <CapsuleSplit panels={[0, 1].map(parent => <CapsuleContributionDrawing key={parent} votes={votes} state={state} parent={parent} limit={limit} />)}>
+      <FlowControls><FlowSlider name="Vote coordinate 1" value={x} onChange={setX} min={-3} max={3} step={.1} /><FlowSlider name="Vote coordinate 2" value={y} onChange={setY} min={-3} max={3} step={.1} /><FlowSlider name="Routing step" value={step} onChange={setStep} min={1} max={8} step={1} /><button type="button" onClick={() => { setX(2); setY(0); setStep(1); }}>Reset votes</button></FlowControls>
+      <FlowReadout data-result="votes">At step {step}, A has length <strong>{n(state.lengths[0])}</strong> and B has length <strong>{n(state.lengths[1])}</strong>.</FlowReadout>
+    </CapsuleSplit>
+  </FlowLab>;
+}
+export function CapsuleRoutingLab() {
+  const [vote, setVote] = useState(2), [step, setStep] = useState(1);
+  const votes = copy(capsuleVotes);
+  votes[1][0] = [vote, 0];
+  const state = routeCapsules(votes, 8)[step - 1];
+  return <FlowLab id="capsule-routing-steps" label="Step through routing for two versions of child 2's vote">
     <CapsuleRoutingDrawing state={state} />
-    <FlowControls><FlowSlider name="Routing step" value={step} onChange={setStep} min={1} max={8} step={1} /><button type="button" onClick={() => { setX(2); setY(0); setStep(1); }}>Reset routing</button></FlowControls>
-    <FlowReadout data-result="routing">Step {step} gives A length <strong>{n(state.lengths[0])}</strong> and B length <strong>{n(state.lengths[1])}</strong>; every vote edit restarts the computation from zero logits.</FlowReadout>
+    <FlowControls><FlowChoice label="Child 2's vote for A" options={[[2, '(2, 0)'], [-2, '(−2, 0)']]} value={vote} onChange={setVote} /><FlowSlider name="Routing step" value={step} onChange={setStep} min={1} max={8} step={1} /><button type="button" onClick={() => { setVote(2); setStep(1); }}>Reset routing</button></FlowControls>
+    <FlowReadout data-result="routing">Step {step} gives A length <strong>{n(state.lengths[0])}</strong> and B length <strong>{n(state.lengths[1])}</strong>.</FlowReadout>
     <CapsuleTable caption="This step's inputs, shares, contributions and agreement" headers={['Child', 'Input logits A, B', 'Shares A, B', 'Contribution A', 'Contribution B', 'Dot agreements A, B']} rows={votes.map((row, child) => [child + 1, vector(state.logits[child]), vector(state.coupling[child]), ...row.map((vote, parent) => vector(vote.map(value => value * state.coupling[child][parent]))), vector(state.agreement[child])])} />
   </FlowLab>;
 }
@@ -135,45 +145,48 @@ function FrozenCapsuleLab({ metadata, state, kind }) {
   const current = useMemo(() => encodeCapsuleImage(image, state), [image, state]);
   const selectSource = value => { setSpecimen(value); setPixels([...metadata.examples[Number(value)].image]); setCell(27); setDx(0); setDy(0); setCoordinate(0); setDelta(.1); };
   const sourceControl = <Select label="Source image" value={specimen} onChange={selectSource} options={metadata.examples.map((example, index) => [String(index), `Source ${example.source_id} · digit ${example.label}`])} />;
-  if (kind === 'latent') {
+  if (kind === 'latent' || kind === 'latent-values') {
     const selected = original.predicted, maskedOut = (selected + 1) % 10;
     const editClass = label => original.capsules.map((row, classIndex) => row.map((value, index) => value + (classIndex === label && index === coordinate ? delta : 0)));
     const baseline = decodeCapsules(original.capsules, selected, state), edited = decodeCapsules(editClass(selected), selected, state), nullEdit = decodeCapsules(editClass(maskedOut), selected, state);
     const rows = baseline.map((value, index) => ({ index, value, edited: edited[index], change: edited[index] - value, masked: nullEdit[index] - value })).sort((a, b) => Math.abs(b.change) - Math.abs(a.change) || a.index - b.index);
+    const controls = <FlowControls>{sourceControl}<FlowSlider name="Edited coordinate" value={coordinate} onChange={setCoordinate} min={0} max={7} step={1} /><FlowChoice label="Coordinate change" options={deltaChoices} value={delta} onChange={setDelta} /><button type="button" onClick={() => selectSource('0')}>Reset edit</button></FlowControls>;
+    if (kind === 'latent-values') return <FlowLab id="capsule-latent-values" label="Read the decoded pixel changes as numbers">
+      {controls}
+      <CapsuleTable caption="Largest selected-class changes first" excerpt={8} excerptNote="ordered by the size of the selected-class change" headers={['Pixel (row, column)', 'Unedited', 'Edited selected', 'Selected difference', 'Masked-out difference']} rows={rows.map(row => [`(${Math.floor(row.index / 8)}, ${row.index % 8})`, n(row.value), n(row.edited), n(row.change, 7), n(row.masked, 7)])} />
+    </FlowLab>;
     return <FlowLab id="capsule-latent" label="Decoder-only selected versus masked-out coordinate edits">
       <CapsuleClassVectorDrawing values={original.capsules[selected]} selected={selected} coordinate={coordinate} delta={delta} />
-      <FlowControls>{sourceControl}<FlowSlider name="Edited coordinate" value={coordinate} onChange={setCoordinate} min={0} max={7} step={1} /><FlowChoice label="Coordinate change" options={deltaChoices} value={delta} onChange={setDelta} /><button type="button" onClick={() => selectSource('0')}>Reset decoder investigation</button></FlowControls>
-      <div className="capsule-pixel-row"><PixelImage values={baseline} label={`Mask class ${selected} · unedited`} /><PixelImage values={edited} label={`Class ${selected} edited · decoded`} /><PixelImage values={edited.map((value, index) => value - baseline[index])} label="Signed difference · fixed −1 to 1" differenceMap /><PixelImage values={nullEdit} label={`Same edit to class ${maskedOut} · masked out`} /></div>
-      <FlowReadout data-result="latent">Class {selected}'s edit changes pixels by at most <strong>{n(difference(edited, baseline), 8)}</strong>; class {maskedOut}'s same edit changes them by <strong>{n(difference(nullEdit, baseline), 8)}</strong>. The encoder's ten scores stay fixed.</FlowReadout>
-      <p>Difference colours encode sign: amber positive, blue negative, charcoal zero; every image intensity uses 0–1. The mask stays class {selected} for both comparisons.</p>
-      <CapsuleTable caption="Reconstruction changes, largest selected-class changes first; encoder outputs are unchanged" excerpt={8} excerptNote="ordered by the size of the selected-class change" headers={['Pixel (row, column)', 'Unedited', 'Edited selected', 'Selected difference', 'Masked-out difference']} rows={rows.map(row => [`(${Math.floor(row.index / 8)}, ${row.index % 8})`, n(row.value), n(row.edited), n(row.change, 7), n(row.masked, 7)])} />
+      <div className="capsule-pixel-row"><PixelImage values={baseline} label="Unedited" /><PixelImage values={edited} label={`Class ${selected} edited`} /></div>
+      {controls}
+      <FlowReadout data-result="latent">Largest pixel change: <strong>{n(difference(edited, baseline), 8)}</strong> from editing class {selected}; <strong>{n(difference(nullEdit, baseline), 8)}</strong> from editing class {maskedOut}.</FlowReadout>
+      <div className="capsule-pixel-row"><PixelImage values={edited.map((value, index) => value - baseline[index])} label="Difference" differenceMap /><PixelImage values={nullEdit} label={`Class ${maskedOut} edited`} /></div>
+      <p>In the difference image, amber is positive, blue negative and charcoal zero, on a fixed scale from −1 to 1; every other image uses 0–1. The mask stays class {selected} for both edits, and the encoder's ten scores stay fixed.</p>
     </FlowLab>;
   }
   const shift = kind === 'shift';
   return <FlowLab id={shift ? 'capsule-shift' : 'capsule-frozen'} label="Image intervention with fixed encoder and decoder weights">
     <div className="capsule-pixel-row"><PixelImage values={sample.image} label="Unedited input · intensities 0–1" /><PixelImage values={image} label={shift ? `Shifted input · ${dx} columns, ${dy} rows` : 'Editable input · select a pixel'} selected={cell} onSelect={shift ? undefined : setCell} /></div>
-    <FlowControls>{sourceControl}{shift ? <><FlowSlider name="Horizontal shift" value={dx} onChange={setDx} min={-2} max={2} step={1} /><FlowSlider name="Vertical shift" value={dy} onChange={setDy} min={-2} max={2} step={1} /></> : <><FlowSlider name="Selected pixel index (row × 8 + column)" value={cell} onChange={setCell} min={0} max={63} step={1} /><FlowSlider name={`Pixel (${Math.floor(cell / 8)}, ${cell % 8}) intensity`} value={pixels[cell]} onChange={value => setPixels(previous => previous.map((old, index) => index === cell ? value : old))} min={0} max={1} step={.025} /></>}<button type="button" onClick={() => selectSource('0')}>Reset image investigation</button></FlowControls>
-    <FlowReadout data-result={shift ? 'shift' : 'frozen'}>Unedited winner {original.predicted}; current winner <strong>{current.predicted}</strong>. Largest score change <strong>{n(difference(original.lengths, current.lengths), 8)}</strong>; weights stay fixed.</FlowReadout>
+    <FlowControls>{sourceControl}{shift ? <><FlowSlider name="Horizontal shift" value={dx} onChange={setDx} min={-2} max={2} step={1} /><FlowSlider name="Vertical shift" value={dy} onChange={setDy} min={-2} max={2} step={1} /></> : <><FlowSlider name="Selected pixel" value={cell} onChange={setCell} min={0} max={63} step={1} /><FlowSlider name={`Pixel (${Math.floor(cell / 8)}, ${cell % 8}) intensity`} value={pixels[cell]} onChange={value => setPixels(previous => previous.map((old, index) => index === cell ? value : old))} min={0} max={1} step={.025} /></>}<button type="button" onClick={() => selectSource('0')}>Reset image</button></FlowControls>
+    <FlowReadout data-result={shift ? 'shift' : 'frozen'}>Winner: {original.predicted} before, <strong>{current.predicted}</strong> now. Largest score change: <strong>{n(difference(original.lengths, current.lengths), 8)}</strong>.</FlowReadout>
     <div className="capsule-score-bars" aria-label="Class scores on zero-to-one axes; bars are current lengths, neutral ticks unedited lengths">{current.lengths.map((length, label) => <div key={label}><span>Class {label}</span><div><i style={{ width: `${100 * length}%` }} /><b style={{ left: `${100 * original.lengths[label]}%` }} /></div><span>{n(length, 5)}</span></div>)}</div>
-    <div className="capsule-pixel-row"><PixelImage values={current.reconstruction} label={`Reconstruction · predicted mask ${current.predicted}`} /></div>
-    <p>Violet bars are current lengths; neutral ticks are the unedited lengths. They are not sum-one probabilities. Source {sample.source_id}'s label {sample.label} is an annotation, never an encoder input. Exact score ties choose the lowest class index. Shifts zero-fill exposed pixels and crop the opposite edge.</p>
+    <div className="capsule-pixel-row"><PixelImage values={current.reconstruction} label={`Reconstruction · class ${current.predicted}`} /></div>
+    <p>The model's weights stay fixed. Violet bars are current lengths; neutral ticks are the unedited lengths. They are not sum-one probabilities. Source {sample.source_id}'s label {sample.label} is an annotation, never an encoder input. Exact score ties choose the lowest class index. Shifts zero-fill exposed pixels and crop the opposite edge.</p>
   </FlowLab>;
 }
 
 export function CapsuleSensitivityLab() {
-  const [radius, setRadius] = useState(.5), [delta, setDelta] = useState(.02);
+  const [radius, setRadius] = useState(.5), [delta, setDelta] = useState(.03);
   const values = [.6 * radius, .8 * radius], radial = squashProbe(values, delta, 'radial'), tangent = squashProbe(values, delta, 'tangent');
   return <FlowLab id="capsule-sensitivity" label="Equal radial and perpendicular perturbations with different output sensitivity">
-    <CapsuleSensitivityDrawing radius={radius} delta={delta} />
-    <FlowControls><FlowSlider name="Input radius" value={radius} onChange={setRadius} min={0} max={5} step={.1} /><FlowSlider name="Perturbation length" value={delta} onChange={setDelta} min={0} max={.05} step={.001} /><button type="button" onClick={() => { setRadius(.5); setDelta(.02); }}>Reset sensitivity</button></FlowControls>
+    <CapsuleSensitivityDrawing radius={radius} delta={delta}><FlowControls><FlowSlider name="Input radius" value={radius} onChange={setRadius} min={0} max={5} step={.1} /><FlowSlider name="Perturbation length" value={delta} onChange={setDelta} min={.01} max={.05} step={.005} /><button type="button" onClick={() => { setRadius(.5); setDelta(.03); }}>Reset sensitivity</button></FlowControls></CapsuleSensitivityDrawing>
     <FlowReadout data-result="sensitivity">Finite radial output change <strong>{n(radial.change, 8)}</strong>; perpendicular change <strong>{n(tangent.change, 8)}</strong>. Infinitesimal sensitivities are {n(radial.radial, 8)} and {n(radial.tangent, 8)}.{radius === 0 && ' At zero the arrow has no direction; the probes use the Cartesian x and y axes.'}</FlowReadout>
   </FlowLab>;
 }
 export function CapsuleGeometryFigure() {
   const [angle, setAngle] = useState(90), [stretch, setStretch] = useState(2);
   return <FlowLab id="capsule-geometry" label="Compare a stated frame identity with a learned-map counterexample">
-    <CapsuleColumns><CapsuleFrameDrawing angle={angle} stretch={stretch} /><CapsuleFrameDrawing angle={angle} stretch={stretch} physical={false} /></CapsuleColumns>
-    <FlowControls><FlowSlider name="Scene rotation (degrees)" value={angle} onChange={setAngle} min={-180} max={180} step={5} /><FlowSlider name="Vector-map horizontal scale" value={stretch} onChange={setStretch} min={.5} max={3} step={.1} /><button type="button" onClick={() => { setAngle(90); setStretch(2); }}>Reset transformations</button></FlowControls>
+    <CapsuleSplit panels={[true, false].map(physical => <CapsuleFrameDrawing key={String(physical)} angle={angle} stretch={stretch} physical={physical} />)}><FlowControls><FlowSlider name="Scene rotation (degrees)" value={angle} onChange={setAngle} min={-180} max={180} step={5} /><FlowSlider name="Vector-map horizontal scale" value={stretch} onChange={setStretch} min={.5} max={3} step={.1} /><button type="button" onClick={() => { setAngle(90); setStretch(2); }}>Reset transformations</button></FlowControls></CapsuleSplit>
     <FlowReadout data-result="geometry">The matrix-frame routes always coincide; the unequal-scale vector map coincides for all rotations only at scale 1. A single zero-angle match does not establish the identity.</FlowReadout>
   </FlowLab>;
 }
@@ -184,8 +197,8 @@ export function CapsuleEMLab({ allEvidence = false }) {
   const state = diagonalCapsuleEM(votes, activations, 3)[step - 1];
   return <FlowLab id={allEvidence ? 'capsule-em-evidence' : 'capsule-em'} label="Diagonal EM effective evidence and identified means">
     <CapsuleColumns>{[0, 1].map(parent => <CapsuleEMDrawing key={parent} votes={votes} state={state} parent={parent} />)}</CapsuleColumns>
-    <FlowControls>{allEvidence ? <FlowSlider name="All child activation gain" value={gain} onChange={setGain} min={0} max={1} step={.05} /> : <><FlowSlider name="Child 3 activation" value={activation} onChange={setActivation} min={0} max={1} step={.05} /><FlowSlider name="Child 3 → A coordinate 1" value={x} onChange={setX} min={-1} max={4} step={.1} /><FlowSlider name="EM round" value={step} onChange={setStep} min={1} max={3} step={1} /></>}<button type="button" onClick={() => { setActivation(.5); setX(2); setStep(1); setGain(1); }}>Reset EM evidence</button></FlowControls>
-    <FlowReadout data-result={allEvidence ? 'em-evidence' : 'em'}>{state ? <>Round {step}: means <strong>{vector(state.means[0])}</strong> and <strong>{vector(state.means[1])}</strong>; mass {vector(state.mass)}, parent activations {vector(state.parentActivation)}.</> : 'No active evidence: parent means are not identified; a guarded zero is not a discovered object.'}</FlowReadout>
+    <FlowControls>{allEvidence ? <FlowSlider name="All child activation gain" value={gain} onChange={setGain} min={0} max={1} step={.05} /> : <><FlowSlider name="Child 3 activation" value={activation} onChange={setActivation} min={0} max={1} step={.05} /><FlowSlider name="Child 3 → A vote" value={x} onChange={setX} min={-1} max={4} step={.1} /><FlowSlider name="EM round" value={step} onChange={setStep} min={1} max={3} step={1} /></>}<button type="button" onClick={() => { setActivation(.5); setX(2); setStep(1); setGain(1); }}>Reset EM evidence</button></FlowControls>
+    <FlowReadout data-result={allEvidence ? 'em-evidence' : 'em'}>{state ? <>Round {step}: parent activations A <strong>{n(state.parentActivation[0])}</strong>, B <strong>{n(state.parentActivation[1])}</strong>.</> : 'No active evidence: parent means are not identified; a guarded zero is not a discovered object.'}</FlowReadout>
     {state && <CapsuleTable caption="Multiply the normalized responsibility by the fixed child activation once" headers={['Child', 'Activation', 'Share in A, B', 'Effective mass A, B', 'Share out A, B']} rows={activations.map((value, child) => [child + 1, n(value), vector(state.responsibility[child]), vector(state.effective[child]), vector(state.next[child])])} />}
   </FlowLab>;
 }

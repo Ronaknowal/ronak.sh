@@ -1,4 +1,4 @@
-"""Executed author calculations; no retraining. All synthetic cases labelled."""
+"""Calculations from the saved weights; no refitting. Every constructed case is labelled."""
 from pathlib import Path
 import json
 import math
@@ -30,7 +30,7 @@ def fixed_solve(field, initial, endpoint, steps, method="rk4"):
 
 
 def adaptive_heun(field, initial, endpoint, tolerance, initial_step=.1):
-    """Embedded Euler/Heun, RMS scaled error, with every attempted step retained."""
+    """Embedded Euler/Heun, RMS scaled error, recording every attempted step."""
     state, time, step_size = np.asarray(initial, dtype=float), 0., initial_step
     attempts = []
     while time < endpoint:

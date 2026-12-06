@@ -1,0 +1,44 @@
+/* Message-passing lesson: inline drawings, labs and tables in the reading flow.
+   Color roles are declared in MessageShared.jsx; every color also has a printed name. */
+
+.msg-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.msg-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.msg-lesson .neural-equation .katex-display { margin: .7em 0; }
+.msg-lesson .msg-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.msg-lesson .msg-canvas svg { display: block; max-width: 100%; margin: 0 auto; }
+.msg-lesson .msg-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.msg-lesson .msg-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.msg-lesson .msg-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.msg-lesson .msg-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.msg-lesson .msg-key li::before { content: none; }
+.msg-lesson .msg-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.msg-lesson .msg-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.msg-lesson .msg-pick { display: grid; gap: .35rem; flex: 1 1 100%; max-width: 28rem; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.msg-lesson .flow-controls .msg-pick select { width: 100%; font-size: min(1em, 5cqi); padding-inline: .4em; }
+.msg-lesson .flow-controls button { min-height: 2.5rem; }
+
+.msg-lesson .msg-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.msg-lesson .msg-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.msg-lesson .msg-table .msg-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.msg-lesson .msg-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.msg-lesson .msg-table thead th { color: #b3ada2; }
+.msg-lesson .msg-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.msg-lesson .msg-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.msg-lesson .msg-table li::before { content: none; }
+.msg-lesson .msg-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.msg-lesson .msg-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.msg-lesson .msg-table dt { color: #b3ada2; }
+.msg-lesson .msg-table dt::after { content: ':'; }
+.msg-lesson .msg-table dd { margin: 0; min-width: 0; max-width: 100%; }
+/* File names break only at their hyphens and <wbr> points; if one cannot fit, the table switches to cards. */
+.msg-lesson .msg-table tbody th a, .msg-lesson .msg-table li dl > div:first-child dd a { overflow-wrap: normal; word-break: normal; }
+.msg-lesson .msg-more { margin: .6rem 0; line-height: 1.6; }
+.msg-lesson .msg-more button,
+.msg-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.msg-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.msg-lesson .neural-equation .katex-display { text-align: left; }
+
+/* The exact numbers of one row of the saved model. */
+.msg-lesson .msg-values { font-family: "JetBrains Mono", Consolas, monospace; font-size: .85rem; line-height: 1.7; margin: .5rem 0 0; color: #cfc9bd; }

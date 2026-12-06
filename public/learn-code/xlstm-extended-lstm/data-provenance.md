@@ -1,46 +1,42 @@
-# Optical digits for xLSTM: provenance and experiment
+# About the handwritten digits
 
-Prepared 13 September 2026, research/write phase only.
+## Where they come from
 
-## Source, acquisition and permission
+The images belong to the collection *Optical Recognition of Handwritten Digits*, given to the UCI Machine Learning Repository in July 1998 by E. Alpaydin and C. Kaynak, Department of Computer Engineering, Bogazici University. The [dataset page](https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits) offers it under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/). Please credit the collectors if you use it.
 
-Optical Recognition of Handwritten Digits, UCI dataset 80, was contributed by E. Alpaydin and C. Kaynak, Department of Computer Engineering, Bogazici University, July 1998. Dataset page: https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits . Official ZIP: https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip . The UCI page explicitly identifies Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/ .
+| File | Contents |
+| --- | --- |
+| `optdigits.tra` | 3,823 images written by 30 people |
+| `optdigits.tes` | 1,797 images written by 13 other people |
+| `optdigits.names` | The collectors' own description |
 
-The original dataset and license were read in this same authorized session during the preceding Modern Hopfield packet; this packet copied its verified byte-original files, not a fresh download. The complete `optdigits.names` was reread for this packet. It has acquisition details and no conflicting use restriction. ZIP SHA256: `0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0`.
+These three files are exact copies of the published ones.
 
-| Retained file | Rows / role | SHA256 |
-| --- | --- | --- |
-| optdigits.tra | 3,823 original training images | e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd |
-| optdigits.tes | 1,797 original test images | 6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8 |
-| optdigits.names | Original metadata and attribution | 3e82f7202d72a2b7dbdbc324c8c90fe8853164f5d6ab978a071357ad3de89f02 |
+Each line holds 64 counts from 0 to 16 and then the digit, 0 to 9. Every count is the number of dark pixels in one 4 × 4 block of a 32 × 32 image, which gives 8 rows of 8 counts. Nothing is missing, and no two images have the same 64 counts. The files do not say who wrote which image.
 
-Each row has 64 integer features in [0,16] and a label 0–9. The features count on-pixels in nonoverlapping 4×4 blocks of a normalized 32×32 bitmap, giving an 8×8 grid in row-major order. There are no missing input values. These counts are not timestamps, continuous pen trajectories or calibrated image intensities. Our choice to process eight horizontal strips as sequence steps is a derived modeling choice.
+## How the lesson uses them
 
-The original training and test files come from 30 and 13 different writers respectively. Individual writer IDs are absent within each file. Our internal fit/validation split cannot claim separation by writer. The source's historical within-training experiment is not our experiment. All 5,620 feature vectors are distinct; no exact feature duplicate crosses any role in the supplied data.
+- **Reading by rows.** The models read each image as eight rows, from top to bottom. This order is the lesson's choice. The rows were not recorded one after another.
+- **Scaling.** Every count is divided by 16.
+- **Fitting images.** For each digit, 100 images from `optdigits.tra` fit the weights: 1,000 in all.
+- **Validation images.** For each digit, 30 other images choose the best epoch: 300 in all. One person may have written both fitting and validation images. The other 2,523 images are not used.
+- **Test images.** All 1,797 images of `optdigits.tes` measure the result.
 
-## Exact derived protocol
+## How the models were trained
 
-`row_sequence_models.py` uses one NumPy default_rng(157) stream and iterates class labels 0–9. Each class's training-file indices are permuted; first 100 go to fit, next 30 to validation. Totals are 1,000 fit and 300 validation, with 2,523 unused training-file rows. All 1,797 test-file rows are assessed. Source IDs are one-based line numbers within their respective original file, saved in `row-sequence-results.json`; a train ID and test ID with the same number are not the same observation.
+Six small readers were trained: an LSTM, an sLSTM and an mLSTM, each from the random seeds 19 and 43. Each made 150 updates on all fitting images with Adam, learning rate 0.003, and gradients clipped at norm 1. The saved model is the one with the lowest validation loss. All six are reported. The models were also tested with the rows of each image in reverse order. They never saw reversed images while training.
 
-Inputs are divided by 16, with no learned preprocessing statistic. Labels optimize cross-entropy on the fitting set, select the minimum-validation-cross-entropy epoch, and measure the assessment set, respectively. Inference takes only pixels and optional recurrent state.
+The fitting loss of an epoch is measured before that epoch's update, and the validation loss after it. Only the scores after row 8 were trained. The scores after earlier rows show what the memory holds.
 
-The complete instructional architecture is in `DigitReader`: row projection 8→16, pre-RMSNorm, selected sequence cell, residual, post-RMSNorm, SwiGLU-style expansion 16→32→16, residual, classifier 16→10. Only final-row logits enter fitting loss. Ordinary LSTM has 4,138 parameters; one-head sLSTM 4,074; one-head mLSTM 2,828, with key width eight and value width 16. They are not parameter-matched or reproductions of a large published model.
+## Files you can download
 
-Each of three cell choices has two predeclared seeds, 19 and 43. Adam learning rate .003, 150 full-batch updates, gradient norm clipped at one. Checkpoint selection uses clean validation cross-entropy after each update. All six selected runs are reported, including unfavorable matrix-model outcomes. No new configuration was chosen to rescue that result after test inspection.
+| File | Contents |
+| --- | --- |
+| `row_sequence_models.py` | The three models and their training |
+| `row-sequence-results.json` | Loss curves, error counts and the line numbers of the images used |
+| `row-sequence-fits.npz` | The weights of the six saved models |
+| `digit_edits.py` | Edits two validation images and rereads them |
+| `memory_mechanisms.py` | The memory operations with small numbers |
+| `matrix_read_gradients.py` | Gradients of one matrix read |
 
-The fixed stress condition reverses the eight rows before processing while preserving each row's pixel order and the image label. Models fit only clean natural-order images. It is not a horizontal mirror, random pixel permutation or augmented training run. Additional single-image illustrations zero the final three rows or all pixels. They demonstrate causal computation on validation examples, not a new population-level robustness benchmark.
-
-The code saves fit loss before the optimizer update and validation loss after the update for each epoch. A chart must label that difference. Per-prefix logits are computed for inspection; these prefixes were not separately supervised. Probabilities are not assessed as calibrated confidence.
-
-## Evidence and retained assets
-
-- `row_sequence_models.py`: complete offline data loading, training, selection, evaluation and state-carry checks.
-- `row-sequence-results.json`: source hashes/IDs, all six curves, selected epochs, parameter counts, clean/reverse confusion matrices, cross-entropy and state/prefix checks.
-- `row-sequence-fits.npz`: each selected parameter dictionary plus the 300 validation images/labels and all eight prefix logits for clean/reverse conditions.
-- `memory_mechanisms.py` / `mechanism-results.json`: constructed scalar/matrix/operator examples and mathematical checks, not real-data model measurements.
-- `author_calculations.py` / `investigation-results.json`: exact new scalar/matrix questions, one gradient step, changed practice calculation, and actual validation image fixtures with edited/reversed/blank/carry/reset outputs and state traces.
-- `check_author_packet.py` / `author-checks.json`: bounded checks of the completed packet, added during author closure.
-
-All six fits ran on CPU in Python 3.12.14 with NumPy 2.3.5 and PyTorch 2.14.0+cpu. No pretrained download, GPU benchmark, official-kernel execution or browser implementation was performed. Hardware speed ratios and large-model quality scores are not inferred from these tiny fits.
-
-Credit the collectors and UCI beside the data download and digit investigation. The byte-original inputs are unchanged; normalization, row scanning, split roles, learned fits and edited-image results are lesson-derived modifications. Phase two should derive compact, attributed, lazily loaded teaching assets and preserve parity to these retained results. Do not eagerly ship the raw dataset, all curves or author evidence to every page. Keep this pending packet intact until implementation has consumed it and an explicit retention decision is recorded.
+The saved models were trained with Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0 on a CPU. Training again with Python 3.12.8, NumPy 2.4.4 and PyTorch 2.6.0 gave the same chosen epochs and error counts.

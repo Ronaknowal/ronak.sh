@@ -1,290 +1,257 @@
-import {useId} from 'react';
-import {flowNumber as f} from './LessonFlow.jsx';
-import './ring-attention-flow.css';
+import { C, Canvas, Cells, Figure, Key, L, Node, R, T, ink, owners } from './RingAttentionFlowShared.jsx';
 
-export const ringPaint={input:'#79c8e8',parameter:'#e6bb60',computed:'#c5a5e8',line:'#858585',gradient:'#f09a68',text:'#dedede'};
-export const ringNumbers=a=>a.map(x=>f(x,5)).join(', ');
+/* Fixed drawings of the ring-attention lesson. All coordinates are in a 236-unit column. */
 
-export function RingFlowFigure({label,width=350,height=300,children,wide=false}) {
-  const id=useId().replaceAll(':','');
-  return <figure className={`ring-flow-figure${wide?' ring-flow-wide':''}`} tabIndex={wide?0:undefined} aria-label={wide?`${label}; scroll horizontally if needed`:undefined}><svg style={wide?{width,minWidth:width}:undefined} viewBox={`0 0 ${width} ${height}`} width={width} height={height} role="img" aria-label={label}>
-    <defs><marker id={`ring-forward-${id}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill={ringPaint.line}/></marker><marker id={`ring-gradient-${id}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill={ringPaint.gradient}/></marker></defs>
-    {typeof children==='function'?children({arrow:`url(#ring-forward-${id})`,reverse:`url(#ring-gradient-${id})`}):children}
-  </svg></figure>;
-}
-export function RingWire({path,arrow,reverse=false}) {return <path d={path} fill="none" stroke={reverse?ringPaint.gradient:ringPaint.line} strokeWidth="1.6" strokeDasharray={reverse?'5 4':undefined} markerEnd={arrow}/>;}
-export function RingCells({values,x=20,y=40,label,paint=ringPaint.computed,cell=48,selected=-1}) {
-  return <g><text x={x} y={y-12}>{label}</text>{values.map((v,i)=><g key={i}><rect x={x+i*cell} y={y} width={cell-5} height="29" fill={paint} fillOpacity=".10" stroke={i===selected?'#fff':paint} strokeWidth={i===selected?2:1}/><text x={x+i*cell+(cell-5)/2} y={y+20} textAnchor="middle" fill={paint}>{typeof v==='number'?f(v,3):v}</text></g>)}</g>;
-}
-export function RingMatrix({values,x=20,y=40,label,paint=ringPaint.parameter,cell=38,rowCell=cell}) {
-  return <g><text x={x} y={y-12}>{label}</text>{values.map((row,r)=>row.map((v,c)=><g key={`${r}-${c}`}><rect x={x+c*cell} y={y+r*rowCell} width={cell-4} height={rowCell-4} fill={paint} fillOpacity=".08" stroke={paint}/><text x={x+c*cell+(cell-4)/2} y={y+r*rowCell+22} textAnchor="middle" fill={paint}>{typeof v==='number'?f(v,2):v}</text></g>))}</g>;
-}
+const times = (n, draw) => Array.from({ length: n }, (_, i) => draw(i));
+const add = (points, dx, dy = 0) => points.map(([x, y]) => [x + dx, y + dy]);
 
-export function RingProjectionFigure({rows=[[1,0],[0,1]],selected=0}) {
-  const maps=[['Q',[[1,0],[0,1]]],['K',[[1,1],[0,1]]],['V',[[2,-1],[0,3]]]];
-  return <div className="ring-flow-scenes">{maps.map(([name,map])=>{
-    const output=rows.map(row=>map[0].map((_,c)=>row.reduce((s,v,r)=>s+v*map[r][c],0)));
-    return <RingFlowFigure key={name} label={`Same source rows multiplied by learned W${name} create ${name} rows`} height={305}>{({arrow})=><>
-      <RingMatrix values={rows} x={18} y={35} label="X · source rows" paint={ringPaint.input}/>
-      <text x={120} y={78}>×</text><RingMatrix values={map} x={159} y={35} label={`W${name} · learned map`}/>
-      <RingWire path="M90 108 V137 H155 V184" arrow={arrow}/><RingWire path="M197 108 V137 H155"/>
-      <RingMatrix values={output} x={117} y={188} paint={ringPaint.computed}/>
-      <text x={210} y={209}>{name} = X W{name}</text>
-      <text x={18} y={291}>Follow row {selected}: [{ringNumbers(output[selected])}]</text>
-    </>}</RingFlowFigure>;
-  })}</div>;
+/* ------------------------------------------------------------ section 1 */
+
+export function TileFigure() {
+  const s = 13;
+  return <Figure id="ring-score-tile"><Canvas label="Sixty-four query and key pairs form a square grid; only a two-by-two tile of scores is stored, beside the rows Q, K, V and O" height={166}>
+    {() => <g>
+      <T x={14} y={11} a="start" b c={ink.text}>score pairs</T><T x={142} y={11} a="start" b c={ink.text}>kept rows</T>
+      {times(8, i => <g key={i}><T x={20.5 + i * s} y={27} c={ink.muted}>{i}</T><T x={4} y={41.5 + i * s} c={ink.muted}>{i}</T></g>)}
+      {times(64, i => <R key={i} x={14 + (i % 8) * s} y={32 + Math.floor(i / 8) * s} w={s - 1.5} h={s - 1.5} r={0} sw={1} c={i % 8 < 2 && i < 16 ? ink.computed : ink.axis} fill={i % 8 < 2 && i < 16 ? ink.computed : 'none'} o={0.45} />)}
+      <R x={12} y={30} w={2 * s + 2.5} h={2 * s + 2.5} c={ink.text} sw={2.4} r={0} />
+      {['Q', 'K', 'V', 'O'].map((name, j) => <g key={name}><T x={149 + j * 25} y={27} c={ink.computed}>{name}</T>
+        {times(16, i => <R key={i} x={142 + j * 25 + (i % 2) * 8} y={32 + Math.floor(i / 2) * s} w={6.6} h={s - 1.5} r={0} sw={1} c={ink.computed} fill={ink.computed} o={0.2} />)}</g>)}
+      <T x={14} y={154} a="start">8 × 8 = 64</T><T x={142} y={154} a="start">8 rows each</T>
+    </g>}
+  </Canvas></Figure>;
 }
 
-export function RingReadFigure({query=[1,0],keys=[[1,1],[0,1]],values=[[2,-1],[0,3]]}) {
-  const scores=keys.map(k=>k.reduce((s,v,c)=>s+v*query[c],0)/Math.sqrt(query.length)),max=Math.max(...scores),mass=scores.map(s=>Math.exp(s-max)),total=mass.reduce((s,x)=>s+x,0),weights=mass.map(x=>x/total),out=values[0].map((_,c)=>weights.reduce((s,w,i)=>s+w*values[i][c],0));
-  return <div className="ring-flow-scenes"><RingFlowFigure label="Query meets two keys; scores become positive mass and normalized weights" height={395}>{({arrow})=><>
-    <RingCells values={query} x={100} y={35} label="q · current query" paint={ringPaint.computed}/>
-    {keys.map((k,i)=><g key={i}><RingCells values={k} x={15+i*175} y={109} label={`k${i} · key row`}/><RingWire path={i===0?'M100 50 H3 V124 H11':'M192 50 H317 V124 H286'} arrow={arrow}/><text x={15+i*175} y={166}>dot / √{query.length} = {f(scores[i],4)}</text><RingWire path={`M${65+i*175} 174 V190`} arrow={arrow}/><text x={15+i*175} y={211}>mass{i} = {f(mass[i],4)}</text><RingWire path={`M${65+i*175} 218 V239 H170 V251`} arrow={arrow}/></g>)}
-    <text x={175} y={276} textAnchor="middle">sum mass = {f(total,5)}</text>
-    {weights.map((w,i)=><g key={i}><RingWire path={`M170 283 V305 H${65+i*175} V320`} arrow={arrow}/><text x={15+i*175} y={346}>a{i} = mass{i} / sum</text><text x={15+i*175} y={372} fill={ringPaint.computed}>{f(w,6)}</text></g>)}
-  </>}</RingFlowFigure><RingFlowFigure label="Each normalized weight multiplies its own value; both channel sums produce the read" height={335}>{({arrow})=><>
-    {values.map((v,i)=><g key={i}><RingCells values={v} x={25+i*175} y={35} label={`v${i} · value row`}/><RingWire path={`M${72+i*175} 66 V85`} arrow={arrow}/><text x={25+i*175} y={106}>× a{i}={f(weights[i],5)}</text><RingWire path={`M${72+i*175} 116 V158`} arrow={arrow}/><RingCells values={v.map(x=>x*weights[i])} x={25+i*175} y={163}/><text x={25+i*175} y={219}>weighted channels</text></g>)}
-    <RingWire path="M72 195 V236 H172 V261" arrow={arrow}/><RingWire path="M247 195 V236 H172"/>
-    <RingCells values={out} x={125} y={266}/><text x={18} y={313}>o · add both weighted rows</text>
-  </>}</RingFlowFigure></div>;
+/* ------------------------------------------------------------ section 2 */
+
+export function OwnerReadFigure() {
+  return <Figure id="ring-owner-read"><Canvas label="Owner 1 keeps queries 2 and 3, reads keys and values 0 and 1 that arrived from owner 0, and adds the result to its running result" height={166}>
+    {() => <g>
+      <T x={0} y={11} a="start" c={owners[1]}>stays: queries</T><T x={236} y={11} a="end" c={owners[0]}>arrives: K and V</T>
+      <Cells x={0} y={18} w={30} rows={[['q₂', 'q₃']]} c={owners[1]} text={owners[1]} />
+      <Cells x={176} y={18} w={30} rows={[['k₀', 'k₁'], ['v₀', 'v₁']]} c={owners[0]} text={owners[0]} />
+      <L p={[[30, 37], [30, 84], [98, 84]]} c={owners[1]} /><L p={[[206, 55], [206, 84], [138, 84]]} c={owners[0]} />
+      <C x={118} y={84} r={18} c={ink.computed} /><T x={118} y={87.6} c={ink.text}>read</T>
+      <L p={[[118, 103], [118, 124]]} c={ink.computed} />
+      <R x={30} y={126} w={176} h={22} c={ink.computed} fill={ink.fill} /><T x={118} y={140.6} c={ink.text}>running result, 2 rows</T>
+    </g>}
+  </Canvas></Figure>;
 }
 
-export function RingOwnedRowsFigure({owners=[[0,1],[2,3],[4,5],[6,7]],round=0,direction=1}) {
-  const ranks=owners.length;
-  return <div className="ring-flow-scenes">{owners.map((ids,rank)=>{
-    const owner=(rank-direction*round+ranks*8)%ranks,visits=Array.from({length:round+1},(_,s)=>(rank-direction*s+ranks*8)%ranks);
-    const qEnd=18+ids.length*Math.min(48,300/ids.length)-5,kvEnd=18+owners[owner].length*Math.min(48,300/owners[owner].length)-5;
-    return <RingFlowFigure key={rank} label={`Rank${rank} holds query positions${ids.join(',')}; round${round} reads keys and values from owner${owner}`} height={400}>{({arrow})=><>
-      <text x={18} y={22}>rank {rank} · Q stays here</text>
-      <RingCells values={ids.map(i=>`q${i}`)} x={18} y={52} label="Owned query rows · global IDs" cell={Math.min(48,300/ids.length)}/>
-      <RingCells values={owners[owner].map(i=>`k${i}`)} x={18} y={125} label={`Visiting K · original owner${owner}`} cell={Math.min(48,300/owners[owner].length)}/>
-      <RingCells values={owners[owner].map(i=>`v${i}`)} x={18} y={184} label={`Visiting V · same global IDs`} cell={Math.min(48,300/owners[owner].length)}/>
-      <circle cx="175" cy="275" r="26" fill="none" stroke={ringPaint.line}/><text x="175" y="279" textAnchor="middle">read</text>
-      <RingWire path={`M${qEnd} 68 H330 V275 H202`} arrow={arrow}/>
-      <RingWire path={`M${kvEnd} 140 H319 V239 H175 V248`} arrow={arrow}/>
-      <RingWire path={`M${kvEnd} 199 H307 V315 H175 V302`} arrow={arrow}/>
-      <text x="18" y="240">Match Q/K; weight V</text>
-      <RingWire path="M175 302 V320 H239 V329" arrow={arrow}/><RingCells values={['summary']} x={216} y={333} cell={110}/><text x="18" y="391">{ranks===1?'One local read; no transport.':`Visited owners: ${visits.join(' → ')}`}</text>
-      <text x="18" y="375">Summary combines every visited block.</text>
-    </>}</RingFlowFigure>;
-  })}</div>;
+/* ------------------------------------------------------------ section 4 */
+
+export function LocalMaskFigure() {
+  const grid = (x, title, ok) => <g>
+    <T x={x} y={11} a="start" b c={ink.text}>{title}</T>
+    <T x={x + 39} y={29} c={ink.muted}>0</T><T x={x + 65} y={29} c={ink.muted}>1</T>
+    {times(4, i => { const r = Math.floor(i / 2), c = i % 2, on = ok(r, c), a = x + 26 + c * 26, b = 35 + r * 26; return <g key={i}>
+      <R x={a} y={b} w={24} h={24} c={on ? ink.computed : ink.backward} fill={on ? ink.computed : 'none'} o={0.35} r={0} />
+      {!on && <><L plain p={[[a + 7, b + 7], [a + 17, b + 17]]} c={ink.backward} sw={2.2} /><L plain p={[[a + 17, b + 7], [a + 7, b + 17]]} c={ink.backward} sw={2.2} /></>}
+    </g>; })}
+    <T x={x + 12} y={50.6} c={ink.muted}>4</T><T x={x + 12} y={76.6} c={ink.muted}>5</T>
+  </g>;
+  return <Figure id="ring-local-mask"><Canvas label="Queries 4 and 5 meet keys 0 and 1. Comparing positions allows all four pairs. A fresh triangle wrongly forbids query 4 to read key 1" height={92}>
+    {() => <g>{grid(0, 'by position', () => true)}{grid(126, 'new triangle', (r, c) => c <= r)}</g>}
+  </Canvas><Key items={[{ name: 'allowed pair', shape: 'square', c: ink.computed }, { name: 'forbidden pair', shape: 'cross', c: ink.backward }]} /></Figure>;
 }
 
-export function RingTransportFigure({owners,round,direction}) {
-  const P=owners.length,point=rank=>P===1?[175,180]:[175+115*Math.sin(2*Math.PI*rank/P),185-115*Math.cos(2*Math.PI*rank/P)];
-  return <RingFlowFigure label="Actual process ring: queries stay at rank nodes, labelled KV packets advance to the neighbour" height={420}>{({arrow})=><>
-    {P>1&&owners.map((_,rank)=>{const next=(rank+direction+P)%P,[x,y]=point(rank),[u,v]=point(next),dx=u-x,dy=v-y,n=Math.hypot(dx,dy),sx=x+30*dx/n,sy=y+30*dy/n,ex=u-30*dx/n,ey=v-30*dy/n;
-      return <RingWire key={rank} path={P===2?`M${sx} ${sy} Q${(x+u)/2+25*dy/n} ${(y+v)/2-25*dx/n} ${ex} ${ey}`:`M${sx} ${sy} L${ex} ${ey}`} arrow={round<P-1?arrow:undefined}/>;
-    })}
-    {owners.map((_,rank)=>{const [x,y]=point(rank),owner=(rank-direction*round+P*8)%P;return <g key={rank}><circle cx={x} cy={y} r="28" fill="none" stroke={ringPaint.line}/><text x={x} y={y+5} textAnchor="middle">rank{rank}</text><text x={x} y={y+46} textAnchor="middle">KV owner{owner}</text></g>;})}
-    <text x="18" y="381">Node: process · KV label: current packet owner</text>
-    <text x="18" y="409">{P===1?'One local block; no network edge.':round===P-1?'All owners visited; no unused final send.':'Arrows: next transfer, not query movement.'}</text>
-  </>}</RingFlowFigure>;
+export function RotaryFigure() {
+  const dial = (x, title, q, k) => <g>
+    <T x={x} y={11} b c={ink.text}>{title}</T>
+    <C x={x} y={66} r={44} c={ink.axis} fill="none" sw={1} />
+    <L p={[[x, 66], [x + 42 * Math.cos(q), 66 - 42 * Math.sin(q)]]} c={ink.computed} sw={2.2} />
+    <L p={[[x, 66], [x + 42 * Math.cos(k), 66 - 42 * Math.sin(k)]]} c={ink.param} sw={2.2} />
+    <T x={x} y={128}>q {q}, k {k}</T><T x={x} y={144}>cos {Math.abs(q - k)} = {Math.cos(q - k).toFixed(3).replace('-', '−')}</T>
+  </g>;
+  return <Figure id="ring-rotary"><Canvas label="With positions 5 and 1 the two arrows are 4 radians apart; restarting the positions at 0 and 1 puts them 1 radian apart" height={150}>
+    {() => <g>{dial(56, 'document', 5, 1)}{dial(180, 'restarted', 0, 1)}</g>}
+  </Canvas><Key items={[{ name: 'query angle', line: true, c: ink.computed }, { name: 'key angle', line: true, c: ink.param }]} /></Figure>;
 }
 
-export function RingRotaryFlowFigure() {
-  const cases=[['Global phase',5,1],['Wrong local reset',0,1]],radius=80;
-  return <div className="ring-flow-scenes">{cases.map(([label,q,k])=><RingFlowFigure key={label} label={label} height={340}>{({arrow})=><>
-    <line x1="68" x2="282" y1="164" y2="164" stroke={ringPaint.line}/><line x1="175" x2="175" y1="57" y2="271" stroke={ringPaint.line}/>
-    <circle cx="175" cy="164" r={radius} fill="none" stroke={ringPaint.line} strokeDasharray="3 3"/>
-    <path d={`M175 164 L${175+radius*Math.cos(q)} ${164-radius*Math.sin(q)}`} stroke={ringPaint.computed} markerEnd={arrow}/>
-    <path d={`M175 164 L${175+radius*Math.cos(k)} ${164-radius*Math.sin(k)}`} stroke={ringPaint.computed} strokeDasharray="4 4" markerEnd={arrow}/>
-    <text x="18" y="24">{label}: frequency1 rad/position</text><text x="18" y="299">Solid query θ={q}; dashed key θ={k}.</text><text x="18" y="330">Dot = cos({q}−{k}) = {f(Math.cos(q-k),6)}</text>
-  </>}</RingFlowFigure>)}</div>;
+export function TargetFigure() {
+  const at = i => 4 + i * 38.6, w = 35, mid = i => at(i) + w / 2;
+  const row = (y, values, name, lost = -1) => <g><T x={4} y={y - 6} a="start">{name}</T>
+    {values.map((v, i) => <Cells key={i} x={at(i)} y={y} w={w} rows={[[v]]} c={i === lost ? ink.backward : v === 'none' ? ink.axis : ink.computed} text={i === lost ? ink.backward : v === 'none' ? ink.muted : ink.text} sw={i === lost ? 2.6 : 1.4} />)}</g>;
+  return <Figure id="ring-targets"><Canvas label="Each token points to the next one: 10 to 11, 11 to 12, 12 to 13 across the owner boundary, 13 to 14 and 14 to 15. Token 15 has no arrow" height={158}>
+    {() => <g>
+      <T x={4} y={11} a="start" c={owners[0]}>owner 0</T><T x={at(5) + w} y={11} a="end" c={owners[1]}>owner 1</T>
+      {times(5, i => <L key={i} p={[[mid(i) + 5, 42], [mid(i) + 5, 26], [mid(i + 1) - 5, 26], [mid(i + 1) - 5, 42]]} c={i === 2 ? ink.text : ink.line} sw={i === 2 ? 3 : 1.6} />)}
+      {times(6, i => <Cells key={i} x={at(i)} y={44} w={w} rows={[[String(10 + i)]]} c={owners[i < 3 ? 0 : 1]} text={owners[i < 3 ? 0 : 1]} />)}
+      {row(86, ['11', '12', '13', '14', '15', 'none'], 'targets set first')}
+      {row(130, ['11', '12', 'none', '14', '15', 'none'], 'split first, then shifted', 2)}
+    </g>}
+  </Canvas><Key items={[{ name: 'next token', line: true, c: ink.line }, { name: 'next token stored by the other owner', line: true, c: ink.text }, { name: 'lost target', shape: 'square', c: ink.backward, hollow: true }]} /></Figure>;
 }
 
-export function RingKVHeadConstraintFigure() {
-  return <div className="ring-flow-scenes">{[0,1,2,3].map(rank=><RingFlowFigure key={rank} label={`Rank${rank} owns two query heads; four ranks cannot each receive a distinct nonempty part of two KV heads`} height={210}>
-    <RingCells values={[`qH${rank*2}`,`qH${rank*2+1}`]} x={18} y={55} label={`rank${rank} · query heads`} cell={100}/>
-    {rank<2?<RingCells values={[`KV H${rank}`]} x={18} y={133} label="Distinct KV-head slice" cell={110}/>:<><text x="18" y="124">No distinct unused KV head remains.</text><path d="M18 142 L46 170 M46 142 L18 170" stroke={ringPaint.line}/></>}
-    <text x="18" y="205">Hq=8, Hkv=2, P=4 · allocation problem</text>
-  </RingFlowFigure>)}</div>;
+export function LossFigure() {
+  const base = 102, u = 14, heights = [2, 2, 2, 6];
+  return <Figure id="ring-loss-mean"><Canvas label="Owner 0 has three targets with loss 2 and owner 1 has one with loss 6. Their mean is 3; averaging the two owner means gives 4" height={122}>
+    {() => <g>
+      <L plain p={[[4, base], [232, base]]} c={ink.axis} />
+      {heights.map((v, i) => <g key={i}><R x={12 + i * 34 + (i === 3 ? 16 : 0)} y={base - v * u} w={26} h={v * u} r={0} c={owners[i < 3 ? 0 : 1]} fill={owners[i < 3 ? 0 : 1]} o={0.35} /><T x={25 + i * 34 + (i === 3 ? 16 : 0)} y={base - v * u - 5}>{v}</T></g>)}
+      <L plain p={[[170, base - 3 * u], [186, base - 3 * u]]} c={ink.computed} sw={3} /><T x={190} y={base - 3 * u + 3.6} a="start" c={ink.computed}>mean 3</T>
+      <L plain p={[[170, base - 4 * u], [186, base - 4 * u]]} c={ink.backward} sw={3} dash="4 3" /><T x={190} y={base - 4 * u + 3.6} a="start" c={ink.backward}>not 4</T>
+      <T x={59} y={base + 14} c={owners[0]}>owner 0</T><T x={143} y={base + 14} c={owners[1]}>owner 1</T>
+    </g>}
+  </Canvas></Figure>;
 }
 
-export function RingHierarchyFigure() {
-  return <RingFlowFigure label="Two head groups exchange internally by all-to-all, while corresponding groups circulate KV across nodes" width={650} height={310} wide>{({arrow})=><>
-    {[0,1].map(node=><g key={node}><text x={22+node*335} y="29">node{node} · fast local links</text>{[0,1].map(local=><g key={local}><circle cx={65+node*335+local*120} cy="94" r="26" fill="none" stroke={ringPaint.line}/><text x={65+node*335+local*120} y="99" textAnchor="middle">r{node*2+local}</text></g>)}<RingWire path={`M${92+node*335} 85 H${157+node*335}`} arrow={arrow}/><RingWire path={`M${158+node*335} 109 H${92+node*335}`} arrow={arrow}/><text x={22+node*335} y="153">Within node: head reshard</text></g>)}
-    <RingWire path="M65 121 V220 H400 V123" arrow={arrow}/><RingWire path="M520 121 V257 H185 V123" arrow={arrow}/>
-    <text x="212" y="203">Across nodes: KV packets</text><text x="18" y="298">Different mesh axes own the two communication jobs.</text>
-  </>}</RingFlowFigure>;
+/* ------------------------------------------------------------ section 5 */
+
+export function TileCostFigure() {
+  return <Figure id="ring-tile-cost"><Canvas label="A four-by-four triangle of ten allowed cells costs ten cells with tiles of one, twelve with tiles of two and sixteen with one tile of four" height={108}>
+    {() => <g>{[1, 2, 4].map((t, p) => { const x = p * 86, n = 4 / t; let cost = 0; const run = times(n * n, i => { const r = Math.floor(i / n), c = i % n, on = c <= r; if (on) cost += t * t; return on; }); return <g key={t}>
+      <T x={x + 32} y={11} b c={ink.text}>{t} × {t}</T>
+      {times(16, i => { const r = Math.floor(i / 4), c = i % 4; return <R key={i} x={x + c * 16} y={20 + r * 16} w={16} h={16} r={0} sw={0.8} c={ink.axis} fill={c <= r ? ink.computed : 'none'} o={0.4} />; })}
+      {run.map((on, i) => on && <R key={i} x={x + (i % n) * t * 16} y={20 + Math.floor(i / n) * t * 16} w={t * 16} h={t * 16} r={0} sw={2.2} c={ink.param} />)}
+      <T x={x + 32} y={101}>{cost} cells</T>
+    </g>; })}</g>}
+  </Canvas><Key items={[{ name: 'allowed pair', shape: 'square', c: ink.computed }, { name: 'tile that has to run', shape: 'square', c: ink.param, hollow: true }]} /></Figure>;
 }
 
-export function RingBufferFlowFigure() {
-  return <div className="ring-flow-scenes"><RingFlowFigure label="Current and next padded KV buffers have separate transport lifetimes" height={370}>{({arrow})=><>
-    <RingMatrix values={[[0,1],[2,'pad']]} x={18} y={57} label="current K/V IDs" paint={ringPaint.computed} cell={65}/>
-    <RingMatrix values={[[3,4],[5,'pad']]} x={193} y={57} label="next K/V IDs" paint={ringPaint.input} cell={65}/>
-    <RingWire path="M80 184 V227 H139" arrow={arrow}/><text x="155" y="232">compute current</text>
-    <RingWire path="M259 184 V271 H139" arrow={arrow}/><text x="155" y="276">wait for incoming</text>
-    <text x="18" y="325">Only then swap current/next buffer roles.</text><text x="18" y="354">Valid length masks padding; pad is not a key.</text>
-  </>}</RingFlowFigure><RingFlowFigure label="Backward transports K,V,dK,dV together until all derivative contributions return home" height={370}>{({reverse})=><>
-    {['K','V','dK','dV'].map((name,i)=><RingCells key={name} values={[`${name}0`,`${name}1`]} x={18} y={45+i*60} label={`Same owner IDs · ${name}`} paint={i<2?ringPaint.computed:ringPaint.gradient} cell={110}/>)}
-    <path d="M240 45 H264 V257 H240" stroke={ringPaint.line} fill="none"/><RingWire path="M264 150 H323" arrow={reverse} reverse/>
-    <text x="18" y="302">Four packed fields keep the same record IDs.</text><text x="18" y="331">Last backward transfer returns dK/dV home.</text><text x="18" y="359">Never overwrite a buffer still being sent.</text>
-  </>}</RingFlowFigure></div>;
+/* ------------------------------------------------------------ section 7 */
+
+export function TokenBudgetFigure() {
+  const s = 7.5;
+  const grids = (y, count, length) => times(count, g => <g key={g}>{times(length * length, i => <R key={i} x={g * (length * s + 10) + (i % length) * s} y={y + Math.floor(i / length) * s} w={s - 1} h={s - 1} r={0} sw={0.8} c={ink.computed} fill={ink.computed} o={0.3} />)}</g>);
+  return <Figure id="ring-token-budget"><Canvas label="Sixteen tokens as four sequences of four make 64 pairs; as two sequences of eight they make 128 pairs" height={148}>
+    {() => <g><T x={0} y={11} a="start">4 sequences of 4: 64 pairs</T>{grids(18, 4, 4)}
+      <T x={0} y={72} a="start">2 sequences of 8: 128 pairs</T>{grids(79, 2, 8)}</g>}
+  </Canvas></Figure>;
 }
 
-export function RingSignedBars({values,labels,unit='signed contribution'}) {
-  const bound=Math.max(...values.map(Math.abs),1e-12),height=78+values.length*62;
-  return <div><RingFlowFigure label={unit} width={350} height={height}>
-    <text x="18" y="19">Bar extent: magnitude · line: zero</text><text x="18" y="39">Violet: computed · cyan edge: negative</text><line x1="184" x2="184" y1="70" y2={height-15} stroke={ringPaint.line}/>
-    {values.map((value,i)=>{const width=Math.abs(value)/bound*110,y=84+i*62;return <g key={i}><text x="18" y={y-10}>{labels?.[i]??i}</text><rect x={value<0?184-width:184} y={y} width={width} height="18" fill={ringPaint.computed} stroke={value<0?ringPaint.input:'none'}/><text x="18" y={y+34} fill={ringPaint.computed}>{f(value,7)}</text></g>;})}
-  </RingFlowFigure><p className="flow-note">{unit}</p></div>;
+/* ------------------------------------------------------------ section 8 */
+
+export function KvHeadFigure() {
+  return <Figure id="ring-kv-heads"><Canvas label="Eight query heads split evenly over four owners. The two key/value heads reach only owners 0 and 1; owners 2 and 3 get none" height={104}>
+    {() => <g>{times(4, i => { const x = i * 60 + 1; return <g key={i}><T x={x + 27} y={11} c={owners[i]}>owner {i}</T>
+      <Cells x={x} y={20} w={27} rows={[[`Q${2 * i}`, `Q${2 * i + 1}`]]} c={owners[i]} text={owners[i]} />
+      {i < 2 ? <Cells x={x} y={56} w={54} rows={[[`KV${i}`]]} c={owners[i]} text={owners[i]} /> : <Cells x={x} y={56} w={54} rows={[['none']]} c={ink.axis} text={ink.muted} dash="4 3" />}
+    </g>; })}<T x={118} y={96}>8 query heads, 2 KV heads</T></g>}
+  </Canvas></Figure>;
 }
 
-export function RingRecordFigure({records,query,keyId,allowed,order=records.map((_,i)=>i)}) {
-  const cell=33,left=42,top=85;
-  return <RingFlowFigure label="Logical record IDs keep their document, position and validity when storage moves" height={390}>
-    <text x="18" y="22">qID{query} reads kID{keyId} · selected white cell</text>
-    <text x="18" y="47">Filled: allowed · ×: future / other doc / pad</text>
-    <text x="115" y="70">key global record ID →</text>
-    {order.map((id,c)=><text key={id} x={left+c*cell+14} y={top-4} textAnchor="middle">{id}</text>)}
-    {order.map((q,r)=><g key={q}><text x={left-13} y={top+r*cell+21} textAnchor="end">{q}</text>{order.map((k,c)=><g key={k}><rect x={left+c*cell} y={top+r*cell} width={cell-3} height={cell-3} fill={allowed[q][k]?ringPaint.computed:'transparent'} fillOpacity={allowed[q][k]?.2:1} stroke={q===query&&k===keyId?'#fff':ringPaint.line} strokeWidth={q===query&&k===keyId?2:1}/>{!allowed[q][k]&&<text x={left+c*cell+14} y={top+r*cell+21} textAnchor="middle">×</text>}</g>)}</g>)}
-    <text x="18" y="337">q: doc{records[query].document}, pos{records[query].position}, valid{String(records[query].valid)}</text>
-    <text x="18" y="366">k: doc{records[keyId].document}, pos{records[keyId].position}, valid{String(records[keyId].valid)}</text>
-  </RingFlowFigure>;
+export function HierarchyFigure() {
+  return <Figure id="ring-two-levels"><Canvas label="Inside each machine two owners exchange head slices. Between the machines, matching owners pass key and value blocks in both directions" height={196}>
+    {() => <g>{[0, 1].map(m => <g key={m}>
+      <R x={1} y={m * 124 + 1} w={234} h={62} c={ink.axis} r={4} /><T x={118} y={m * 124 + 58} c={ink.muted}>machine {m}</T>
+      {[0, 1].map(j => <Node key={j} x={48 + j * 140} y={m * 124 + 38} r={15} c={owners[2 * m + j]}>{2 * m + j}</Node>)}
+      <L p={[[65, m * 124 + 33], [171, m * 124 + 33]]} c={ink.computed} /><L p={[[171, m * 124 + 44], [65, m * 124 + 44]]} c={ink.computed} />
+      </g>)}
+      <T x={118} y={22} c={ink.computed}>heads</T><T x={118} y={146} c={ink.computed}>heads</T>
+      {[0, 1].map(j => <g key={j}><L p={add([[42, 54], [42, 146]], j * 140)} c={ink.param} /><L p={add([[54, 146], [54, 54]], j * 140)} c={ink.param} /></g>)}
+      <T x={118} y={97.6} c={ink.param}>K, V blocks</T>
+    </g>}
+  </Canvas></Figure>;
 }
 
-export function RingRecordPayloadFigure({id,record,query,keyVector,value}) {
-  return <RingFlowFigure label={`Record${id} carries actual vectors and attached global metadata`} height={350}>{({arrow})=><>
-    <text x="18" y="22">record ID{id} · stays the same after transport</text>
-    <text x="18" y="53">document{record.document} · position{record.position}</text>
-    <text x="18" y="81">valid{String(record.valid)} · false means padding</text>
-    <RingCells values={query} x={18} y={122} label="Q · permanent query row" cell={80}/>
-    <RingCells values={keyVector} x={18} y={184} label="K · comparison row" cell={80}/>
-    <RingCells values={value} x={18} y={246} label="V · matching information row" cell={80}/>
-    <path d="M258 184 H273 V275 H258" fill="none" stroke={ringPaint.line}/>
-    <RingWire path="M273 230 H318" arrow={arrow}/>
-    <text x="18" y="311">Bracket: one K/V packet, not K producing V.</text>
-    <text x="18" y="338">Transport keeps both vectors and their IDs.</text>
-  </>}</RingFlowFigure>;
+/* ------------------------------------------------------------ section 10: shapes drawn to scale */
+
+/** 45 rows by `channels`; `at` marks one point's row. */
+function Block({ x, y, channels, label, c = ink.computed, rows = 45, at = 22, unit = 2, row = 1.4, size = `${rows} × ${channels}` }) {
+  const w = channels * unit, h = rows * row;
+  return <g>{label && <T x={x} y={y - 5} a="start">{label}</T>}<R x={x} y={y} w={w} h={h} c={c} fill={c} o={0.22} r={0} />
+    {rows === 45 && at >= 0 && <L plain p={[[x, y + (at + 0.5) * row], [x + w, y + (at + 0.5) * row]]} c={ink.text} sw={2.2} />}
+    <T x={x} y={y + h + 12} a="start" c={ink.muted}>{size}</T></g>;
 }
 
-export function RingGradientReturnFigure({partials,owner,channel=0,target='dK'}) {
-  const values=partials.map(p=>p[target][channel]),total=values.reduce((s,v)=>s+v,0);
-  const n=partials.length,packetY=75+(n-1)*91,homeY=packetY+105,height=homeY+91;
-  return <div className="ring-flow-scenes"><RingSignedBars values={values} labels={partials.map(p=>`query owner${p.owner}`)} unit={`${target}[${channel}] · signed partials`}/><RingFlowFigure label="Each query owner adds its own derivative into a travelling sum, then the complete packet returns home" height={height}>{({reverse})=><>
-    <text x="18" y="23">Gradient packet starts at zero.</text>
-    {partials.map((p,i)=>{const y=75+i*91,accumulated=values.slice(0,i+1).reduce((s,v)=>s+v,0);return <g key={i}>
-      <text x="18" y={y-32}>query owner{p.owner} · IDs[{p.ids.join(',')}]</text>
-      <RingCells values={[values[i]]} x={18} y={y} cell={100} paint={ringPaint.gradient}/>
-      <text x="18" y={y-10}>partial</text><RingCells values={[accumulated]} x={193} y={y} cell={100} paint={ringPaint.gradient}/><text x="193" y={y-10}>packet sum</text>
-      <circle cx="151" cy={y+15} r="12" fill="none" stroke={ringPaint.gradient}/><text x="151" y={y+20} textAnchor="middle">+</text>
-      <RingWire path={`M113 ${y+15} H138`} arrow={reverse} reverse/><RingWire path={`M164 ${y+15} H189`} arrow={reverse} reverse/>
-      {i>0?<RingWire path={`M241 ${y-62} H323 V${y+49} H151 V${y+29}`} arrow={reverse} reverse/>:<><RingCells values={[0]} x={231} y={y+41} cell={65} paint={ringPaint.gradient}/><RingWire path={`M230 ${y+56} H151 V${y+29}`} arrow={reverse} reverse/></>}
-    </g>;})}
-    <RingWire path={`M241 ${packetY+29} V${packetY+52} H323 V${homeY+15} H213`} arrow={reverse} reverse/>
-    <RingCells values={[total]} x={100} y={homeY} cell={115} label={`Original K/V owner${owner}`} paint={ringPaint.gradient}/>
-    <text x="18" y={homeY+61}>Final transfer returns the complete sum.</text>
-    <text x="18" y={homeY+85}>dQ stays on its query owner.</text>
-  </>}</RingFlowFigure></div>;
+export function StemFigure() {
+  return <Figure id="ring-stem-shapes"><Canvas label="45 rows of two coordinates pass through a learned map and tanh, giving 45 rows of 24 features" height={106}>
+    {() => <g>
+      <Block x={4} y={22} channels={2} unit={5} label="points" c={ink.input} />
+      <L p={[[17, 53.5], [58, 53.5]]} /><R x={60} y={40} w={74} h={27} c={ink.param} fill={ink.fill} /><T x={97} y={57} c={ink.param}>map, tanh</T>
+      <L p={[[136, 53.5], [178, 53.5]]} /><Block x={180} y={22} channels={24} label="features" />
+    </g>}
+  </Canvas></Figure>;
 }
 
-export function RingStableMergeFigure({first={maximum:Math.log(2),total:1.5,numerator:9},second={maximum:Math.log(4),total:1.25,numerator:.5}}) {
-  const max=Math.max(first.maximum,second.maximum),scale=[first,second].map(s=>Math.exp(s.maximum-max)),total=scale[0]*first.total+scale[1]*second.total,numerator=scale[0]*first.numerator+scale[1]*second.numerator;
-  return <div className="ring-flow-scenes">{[first,second].map((state,i)=><RingFlowFigure key={i} label={`Summary${i} rescales both mass and numerator to common reference`} height={320}>{({arrow})=><>
-    <text x={18} y={20}>block {i} · reference m={f(state.maximum,5)}</text>
-    <RingCells values={[state.total,state.numerator]} x={55} y={60} label="ℓ · mass       u · numerator" cell={110}/>
-    <RingWire path="M107 91 V144" arrow={arrow}/><RingWire path="M215 91 V144" arrow={arrow}/>
-    <text x={18} y={121}>Both × exp(m−m*)={f(scale[i],5)}</text>
-    <RingCells values={[state.total*scale[i],state.numerator*scale[i]]} x={55} y={166} label={`At common m*=${f(max,5)}`} cell={110}/>
-    <RingWire path="M107 200 V234 H215 V200"/>
-    <text x={18} y={260}>Add rescaled blocks: ℓ={f(total,6)}, u={f(numerator,6)}</text>
-    <text x={18} y={293}>Read u / ℓ = {f(numerator/total,6)}</text>
-  </>}</RingFlowFigure>)}</div>;
+export function HeadsFigure() {
+  return <Figure id="ring-head-shapes"><Canvas label="The 45 by 24 features go through three learned maps. Queries, keys and values each split into two heads of 12 channels" height={250}>
+    {() => <g>
+      <Block x={2} y={90} channels={24} label="features" />
+      {['queries', 'keys', 'values'].map((name, i) => { const y = 18 + i * 80; return <g key={name}>
+        <L p={[[52, 121.5], [68, 121.5], [68, y + 25], [84, y + 25]]} c={ink.param} /><R x={86} y={y + 14} w={34} h={22} c={ink.param} fill={ink.fill} /><T x={103} y={y + 28.6} c={ink.param}>map</T>
+        <L p={[[122, y + 25], [138, y + 25]]} />
+        {[0, 1].map(h => <g key={h}><Block x={141 + h * 50} y={y} channels={12} unit={3} row={1.1} c={ink.computed} size="45 × 12" /></g>)}
+        <T x={141} y={y - 5} a="start">{name}</T></g>; })}
+    </g>}
+  </Canvas></Figure>;
 }
 
-export function RingScalarGradientFigure({probabilities,values,output}) {
-  const dp=values,ds=probabilities?.map((p,i)=>p*(values[i]-output))??values.map(()=>0);
-  return <div className="ring-flow-scenes"><RingSignedBars values={probabilities??values.map(()=>0)} labels={values.map((_,i)=>`record${i}`)} unit="dV = probability × upstream1"/><RingSignedBars values={ds} labels={values.map((_,i)=>`score${i}`)} unit="dS = probability × (value − complete read)"/>{values.map((v,i)=><RingFlowFigure key={i} label={`Record${i}'s value competes against the same full weighted mean, then its probability weights the derivative`} height={310}>{({reverse})=><>
-    <RingCells values={[v,output]} x={18} y={50} label="Value · complete read" cell={145}/>
-    <text x="18" y="112">Subtract: value − read = {f(v-output,6)}</text>
-    <circle cx="175" cy="174" r="18" fill="none" stroke={ringPaint.gradient}/><text x="175" y="179" textAnchor="middle">×</text>
-    <RingWire path="M155 120 H175 V153" arrow={reverse} reverse/>
-    <RingCells values={[probabilities?.[i]??0]} x={18} y={161} cell={100}/><RingWire path="M113 176 H154" arrow={reverse} reverse/>
-    <text x="18" y="150">probability</text><RingWire path="M175 194 V243" arrow={reverse} reverse/>
-    <RingCells values={[ds[i]]} x={125} y={247} cell={110} paint={ringPaint.gradient}/><text x="18" y="305">Signed score credit; not a probability.</text>
-  </>}</RingFlowFigure>)}</div>;
+export function JoinFigure() {
+  return <Figure id="ring-join-shapes"><Canvas label="Two 45 by 12 reads sit side by side as 45 by 24, pass one learned output map, and the saved features are added" height={196}>
+    {() => <g>
+      <Block x={2} y={20} channels={12} label="head 0" /><Block x={58} y={20} channels={12} label="head 1" />
+      <L p={[[84, 51.5], [108, 51.5]]} /><Block x={112} y={20} channels={24} label="joined" />
+      <L p={[[162, 51.5], [184, 51.5]]} /><R x={186} y={40} w={42} h={23} c={ink.param} fill={ink.fill} /><T x={207} y={55.2} c={ink.param}>map</T>
+      <L p={[[207, 64], [207, 138], [148, 138]]} />
+      <Block x={2} y={116} channels={24} label="saved features" row={1.1} /><L p={[[52, 138], [124, 138]]} c={ink.computed} />
+      <Node x={136} y={138} r={10}>+</Node><L p={[[136, 149], [136, 168], [156, 168]]} /><T x={160} y={171.6} a="start" c={ink.text}>45 × 24</T>
+    </g>}
+  </Canvas></Figure>;
 }
 
-export function RingMapGradientFigure({source,projectedGradient,mapGradient,name}) {
-  const transpose=source[0].map((_,c)=>source.map(row=>row[c]));
-  return <RingFlowFigure label={`Actual current source transpose multiplies actual d${name} into shared-map gradient dW${name}`} height={355}>{({reverse})=><>
-    <RingMatrix values={transpose} x={18} y={52} label="Xᵀ · source" paint={ringPaint.input}/>
-    <RingMatrix values={projectedGradient} x={193} y={52} label={`d${name} · all rows`} paint={ringPaint.gradient}/>
-    <circle cx="175" cy="183" r="18" fill="none" stroke={ringPaint.gradient}/><text x="175" y="188" textAnchor="middle">×</text>
-    <RingWire path="M54 126 V183 H154" arrow={reverse} reverse/><RingWire path="M230 126 V183 H195" arrow={reverse} reverse/>
-    <RingWire path="M175 203 V249" arrow={reverse} reverse/><RingMatrix values={mapGradient} x={138} y={255} paint={ringPaint.gradient}/>
-    <text x="18" y="282">dW{name}</text><text x="18" y="349">Sum positions; then SUM owner contributions.</text>
-  </>}</RingFlowFigure>;
+export function PoolFigure() {
+  return <Figure id="ring-pool-shapes"><Canvas label="The 45 rows are averaged into one row of 24 channels, and a learned map turns it into 15 class scores" height={100}>
+    {() => <g>
+      <Block x={2} y={18} channels={24} at={-1} rows={45} label="" />
+      <L p={[[52, 49.5], [92, 49.5]]} /><T x={72} y={42}>mean</T>
+      <R x={95} y={46} w={48} h={7} c={ink.computed} fill={ink.computed} o={0.3} r={0} /><T x={119} y={70} c={ink.muted}>1 × 24</T>
+      <L p={[[146, 49.5], [194, 49.5]]} c={ink.param} /><T x={169} y={42} c={ink.param}>map</T>
+      <R x={197} y={46} w={30} h={7} c={ink.computed} fill={ink.computed} o={0.3} r={0} /><T x={212} y={70} c={ink.muted}>1 × 15</T>
+    </g>}
+  </Canvas></Figure>;
 }
 
-export function RingTargetFigure() {
-  return <RingFlowFigure label="Shift next-token targets in logical order before splitting owners" height={240}>{({arrow})=><>
-    <RingCells values={[10,11,12,13,14,15]} y={43} label="Logical input · before sharding" cell={50}/>
-    <RingCells values={[11,12,13,14,15,'—']} y={149} label="Logical target · final token ignored" cell={50}/>
-    {[0,1,2,3,4].map(i=><RingWire key={i} path={`M${20+(i+1)*50+22} 75 V101 H${20+i*50+22} V133`} arrow={arrow}/>)}
-    <line x1="167" x2="167" y1="20" y2="191" stroke={ringPaint.input} strokeDasharray="4 4"/>
-    <text x="18" y="215">Owner boundary does not remove target13.</text>
-  </>}</RingFlowFigure>;
+/* ------------------------------------------------------------ section 11 */
+
+export function ContextApiFigure() {
+  const strip = (y, name, c) => <g><T x={0} y={y - 5} a="start" c={c}>{name}</T>{times(8, i => <Cells key={i} x={i * 29 + (i > 3 ? 4 : 0)} y={y} w={28} rows={[[String(i)]]} c={owners[i < 4 ? 0 : 1]} text={owners[i < 4 ? 0 : 1]} />)}</g>;
+  return <Figure id="ring-context-api"><Canvas label="Queries, keys, values and the position table are cut at the same place. Both owners run the attention call together, and the output rows return in order" height={184}>
+    {() => <g>{strip(18, 'Q, K, V rows', ink.text)}{strip(58, 'position table', ink.text)}
+      <L p={[[58, 78], [58, 96]]} c={owners[0]} /><L p={[[178, 78], [178, 96]]} c={owners[1]} />
+      <R x={1} y={98} w={234} h={22} c={ink.param} fill={ink.fill} /><T x={118} y={112.6} c={ink.param}>one shared attention call</T>
+      <L p={[[58, 122], [58, 141]]} c={owners[0]} /><L p={[[178, 122], [178, 141]]} c={owners[1]} />
+      <g>{times(8, i => <Cells key={i} x={i * 29 + (i > 3 ? 4 : 0)} y={143} w={28} rows={[[String(i)]]} c={owners[i < 4 ? 0 : 1]} text={owners[i < 4 ? 0 : 1]} />)}</g>
+      <T x={0} y={176} a="start" c={ink.text}>output rows, in order</T>
+    </g>}
+  </Canvas><Key items={[{ name: 'owner 0', shape: 'square', c: owners[0] }, { name: 'owner 1', shape: 'square', c: owners[1] }]} /></Figure>;
 }
 
-export function RingLossMassFigure({counts=[3,1],means=[2,6]}) {
-  const total=counts.reduce((s,v)=>s+v,0),sum=counts.reduce((s,v,i)=>s+v*means[i],0);
-  return <RingFlowFigure label="Global loss is sum of all valid losses divided by their total count" height={250}>{({arrow})=><>
-    {counts.map((count,r)=><g key={r}><text x="18" y={23+r*72}>rank{r}: {count} valid targets, local mean{means[r]}</text>{Array.from({length:count},(_,i)=><rect key={i} x={18+i*45} y={35+r*72} width="35" height={means[r]*5} fill={ringPaint.computed}/>)}<text x="238" y={54+r*72}>sum{count*means[r]}</text></g>)}
-    <RingWire path="M279 60 V163 H173 V184" arrow={arrow}/><RingWire path="M279 133 V163"/>
-    <text x="18" y="208">All losses {sum} / all valid targets {total} = {f(sum/total)}</text>
-    <text x="18" y="237">A mean of local means gives {(means[0]+means[1])/2}.</text>
-  </>}</RingFlowFigure>;
+export function BufferFigure() {
+  const buffer = (y, ids, name, c) => <g><T x={0} y={y - 5} a="start" c={c}>{name}</T><Cells x={0} y={y} w={30} rows={[ids]} c={c} text={ink.text} /><Cells x={90} y={y} w={30} rows={[['pad']]} c={ink.axis} text={ink.muted} dash="4 3" /></g>;
+  return <Figure id="ring-buffers"><Canvas label="While the read uses the current buffer, the next block arrives in a second buffer. The two swap only after the read and both transfers are complete" height={122}>
+    {() => <g>{buffer(18, ['0', '1', '2'], 'current K, V', owners[0])}{buffer(82, ['3', '4', '5'], 'arriving K, V', owners[1])}
+      <L p={[[122, 27], [160, 27]]} c={owners[0]} /><T x={164} y={30.6} a="start">read, send</T>
+      <L p={[[200, 91], [124, 91]]} c={owners[1]} /><T x={204} y={94.6} a="start">wait</T>
+      <L p={[[136, 82], [136, 37]]} /><T x={144} y={63.6} a="start">then swap</T>
+    </g>}
+  </Canvas></Figure>;
 }
 
-export function RingSharedGradientFigure() {
-  return <div className="ring-flow-scenes">{['Q','K','V'].map(name=><RingFlowFigure key={name} label={`Every position owner contributes X transpose times d${name} to shared parameter gradient`} height={335}>{({arrow,reverse})=><>
-    <RingMatrix values={[[1,0],[0,1]]} x={18} y={40} label="X · two source rows" paint={ringPaint.input}/>
-    <RingMatrix values={[[`${name}0,0`,`${name}0,1`],[`${name}1,0`,`${name}1,1`]]} x={176} y={40} label={`d${name} · all owners`} paint={ringPaint.gradient} cell={65}/>
-    <text x={18} y={156}>dW{name} = Xᵀ d{name} · sum positions</text>
-    <RingWire path="M60 111 V192 H173 V216" arrow={reverse} reverse/>
-    <RingWire path="M238 172 V192 H173" reverse/>
-    <text x={18} y={246}>owner0 partial + owner1 partial</text>
-    <text x={18} y={280}>Every replica needs this same global sum.</text>
-    <text x={18} y={314}>dX branch = d{name} W{name}ᵀ</text>
-  </>}</RingFlowFigure>)}</div>;
+export function ReturnPacketFigure() {
+  return <Figure id="ring-return-packet"><Canvas label="The backward packet carries keys, values and their two unfinished gradient sums; after one transfer per owner it is home again" height={108}>
+    {() => <g>{['K', 'V', 'dK', 'dV'].map((name, i) => <Cells key={name} x={i * 34 + 50} y={2} w={34} rows={[[name]]} c={i > 1 ? ink.backward : ink.computed} text={i > 1 ? ink.backward : ink.computed} />)}
+      {times(3, i => <Node key={i} x={38 + i * 80} y={56} r={14} c={owners[i]}>{i}</Node>)}
+      <L p={[[54, 56], [100, 56]]} c={ink.backward} /><L p={[[134, 56], [180, 56]]} c={ink.backward} /><L p={[[198, 72], [198, 88], [38, 88], [38, 73]]} c={ink.backward} />
+      <T x={118} y={104}>third transfer: home</T></g>}
+  </Canvas></Figure>;
 }
 
-export function RingDecodeCollectivesFigure({states=[{maximum:Math.log(2),total:1.5,numerator:9},{maximum:Math.log(4),total:1.25,numerator:.5}]}) {
-  const max=Math.max(...states.map(s=>s.maximum)),empty=!Number.isFinite(max),scaled=states.map(s=>({total:empty?0:s.total*Math.exp(s.maximum-max),numerator:empty?0:s.numerator*Math.exp(s.maximum-max)})),total=scaled.reduce((a,s)=>a+s.total,0),numerator=scaled.reduce((a,s)=>a+s.numerator,0);
-  return <div className="ring-flow-scenes"><RingFlowFigure label="First MAX collective agrees on reference; stationary cache summaries are rescaled" height={330}>{({arrow})=><>
-    <RingCells values={['q']} x={150} y={34} label="New query · broadcast" paint={ringPaint.input}/>
-    {states.map((s,i)=><g key={i}><RingWire path={`M171 63 V85 H${57+i*175} V104`} arrow={arrow}/><RingCells values={[`K${i}`,`V${i}`]} x={15+i*175} y={123} label={`Stationary shard${i}`} cell={60}/><text x={15+i*175} y={177}>m{i}={Number.isFinite(s.maximum)?f(s.maximum,5):'−∞'}</text><RingWire path={`M${65+i*175} 185 V204 H174 V228`} arrow={arrow}/></g>)}
-    <text x={18} y={252}>1 · MAX reduction → m*={empty?'−∞':f(max,5)}</text>
-    <text x={18} y={283}>Return m* to every shard; keep K/V here.</text>
-    <text x={18} y={314}>Local-empty shard contributes zero.</text>
-  </>}</RingFlowFigure><RingFlowFigure label="Second SUM collective adds rescaled mass and signed numerators before division" height={330}>{({arrow})=><>
-    {scaled.map((s,i)=><g key={i}><RingCells values={[s.total,s.numerator]} x={15+i*175} y={43} label={`shard${i}: scaled ℓ, u`} cell={70}/><RingWire path={`M${82+i*175} 77 V126 H174 V148`} arrow={arrow}/></g>)}
-    <text x={18} y={180}>2 · SUM reduction → ℓ={f(total)}, u={f(numerator)}</text>
-    <RingWire path="M174 198 V226" arrow={arrow}/>
-    <text x={18} y={255}>{empty?'No valid key · distribution undefined':`Read output u / ℓ = ${f(numerator/total)}`}</text>
-    <text x={18} y={290}>{empty?'Zero output is our explicit convention.':'The two collectives do different jobs.'}</text>
-  </>}</RingFlowFigure></div>;
-}
+/* ------------------------------------------------------------ section 12 */
 
-export function RingTokenBudgetFigure() {
-  return <div className="ring-flow-scenes">{[4,8].map(length=><RingFlowFigure key={length} label={`The same sixteen dataset tokens form${16/length} sequences of${length}; each sequence has${length*length} attention pairs`} height={145+16/length*38}>
-    <text x="18" y="22">Fixed dataset budget:16 tokens</text>
-    {Array.from({length:16/length},(_,r)=><RingCells key={r} values={Array.from({length},(_,i)=>r*length+i)} x={18} y={42+r*38} cell={length===8?38:60}/>)}
-    <text x="18" y={79+16/length*38}>{16/length} sequences × {length*length} pairs = {16*length}</text>
-    <text x="18" y={110+16/length*38}>Same token count; dense pair work changes.</text>
-  </RingFlowFigure>)}</div>;
-}
-
-export function RingContextAPIFlowFigure() {
-  return <RingFlowFigure label="An ordinary context-parallel API shards the sequence axis of attention and position buffers consistently, then restores logical output rows" height={475}>{({arrow})=><>
-    <RingCells values={['0','1','2','3','4','5','6','7']} x={18} y={47} label="Q,K,V: (N,H,L,d) · global positions" cell={38}/>
-    <RingCells values={[0,1,2,3,4,5,6,7]} x={18} y={116} label="Position buffer: same sequence-axis split" cell={38}/>
-    <RingWire path="M169 146 V179" arrow={arrow}/><text x="18" y="205">CP context: shard buffers along L</text>
-    <RingCells values={[0,1,2,3]} x={18} y={252} label="rank0 · Q IDs" cell={38}/><RingCells values={[4,5,6,7]} x={184} y={252} label="rank1 · Q IDs" cell={38}/>
-    <RingWire path="M90 282 V314 H171 V338" arrow={arrow}/><RingWire path="M258 282 V314 H171"/>
-    <text x="18" y="361">Supported SDPA uses CP communication</text><RingWire path="M171 376 V405" arrow={arrow}/>
-    <RingCells values={[0,1,2,3,4,5,6,7]} x={18} y={420} label="Unshard O · original logical rows" cell={38}/>
-  </>}</RingFlowFigure>;
+export function DecodeFigure() {
+  const box = (x, w, y, text, c = ink.computed) => <g><R x={x} y={y} w={w} h={20} c={c} fill={ink.fill} /><T x={x + w / 2} y={y + 13.6} c={ink.text}>{text}</T></g>;
+  return <Figure id="ring-decode"><Canvas label="One new query goes to both stored shards. They agree on the larger maximum, rescale their own sums, and add them before one division" height={214}>
+    {() => <g>
+      {box(78, 80, 1, 'new query', ink.input)}
+      <L p={[[76, 11], [53, 11], [53, 34]]} c={ink.input} /><L p={[[160, 11], [183, 11], [183, 34]]} c={ink.input} />
+      {[0, 1].map(i => <g key={i}><R x={i * 130} y={36} w={106} h={36} c={owners[i]} fill={ink.fill} /><T x={i * 130 + 53} y={50} c={owners[i]}>shard {i} stays</T><T x={i * 130 + 53} y={65}>m = {i ? 'ln 4' : 'ln 2'}</T>
+        <L p={[[i * 130 + 53, 74], [i * 130 + 53, 88]]} c={owners[i]} /></g>)}
+      {box(8, 220, 90, 'MAX: both use ln 4')}
+      {[0, 1].map(i => <g key={i}><L p={[[i * 130 + 53, 111], [i * 130 + 53, 122]]} c={owners[i]} /><T x={i * 130 + 53} y={135}>{i ? 'ℓ 1.25, u 0.5' : 'ℓ 0.75, u 4.5'}</T><L p={[[i * 130 + 53, 140], [i * 130 + 53, 151]]} c={owners[i]} /></g>)}
+      {box(8, 220, 153, 'SUM: ℓ = 2, u = 5')}
+      <L p={[[118, 174], [118, 188]]} /><T x={118} y={203} b c={ink.text}>u ÷ ℓ = 2.5</T>
+    </g>}
+  </Canvas></Figure>;
 }

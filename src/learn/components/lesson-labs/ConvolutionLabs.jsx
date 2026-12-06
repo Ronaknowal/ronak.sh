@@ -46,7 +46,7 @@ function SignedGrid({ label, values }) {
 }
 
 /* §4 One axis: dilation, asymmetric padding and window centres ---------------------------- */
-const kernelOptions = [['k3', '3'], ['k3d2', '3, dilation 2'], ['k4', '4']];
+const kernelOptions = [['k3', '3 taps'], ['k3d2', '3 taps, dilation 2'], ['k4', '4 taps']];
 const kernelSettings = { k3: { k: 3, d: 1 }, k3d2: { k: 3, d: 2 }, k4: { k: 4, d: 1 } };
 const paddingOptions = [['0,0', '0, 0'], ['1,1', '1, 1'], ['1,2', '1, 2'], ['2,1', '2, 1'], ['2,2', '2, 2']];
 export function DilationRulerLab() {
@@ -60,16 +60,15 @@ export function DilationRulerLab() {
     const pad = index < 0 || index >= settings.n, tap = sampled.indexOf(index);
     return { key: index, index: n(index), mark: tap >= 0 ? String(tap) : pad ? 'P' : '·', className: `${pad ? 'is-padding' : 'is-input'}${tap >= 0 ? ' is-traced' : ''}` };
   });
-  // The slider sits first, next to the ruler; the short status line follows the controls.
   return <FlowLab id="convolution-geometry" label="One axis: count the window starts, then check where they sit">
     <Ruler cells={cells} label="Input positions with padding; outlined cells are the traced window's taps" />
-    {geometry.count > 0 && <div className="cl-geometry-controls"><FlowControls>
-      <FlowSlider name="Traced window" value={current} onChange={setSelection} min={0} max={geometry.count - 1} step={1} format={value => String(value)} />
-      <FlowChoice label="Kernel taps" options={kernelOptions} value={kernel} onChange={setKernel} />
+    <p className="cl-legend">Top: position. Outlined: a tap of the traced window, numbered 0, 1, 2, …; P: padding; ·: an input pixel.</p>
+    {geometry.count > 0 && <FlowControls>
+      <FlowChoice label="Kernel" options={kernelOptions} value={kernel} onChange={setKernel} />
       <FlowChoice label="Padding left, right" options={paddingOptions} value={padding} onChange={setPadding} />
-    </FlowControls></div>}
-    <FlowReadout>Span <strong>{geometry.span}</strong>, so <strong>{geometry.count}</strong> windows fit; first centre {n(geometry.center)}. Window {current} samples [{sampled.map(position => n(position)).join(', ')}].</FlowReadout>
-    <p className="cl-legend">Width 8, stride 1. Top of each cell: position. Outlined: a tap of the traced window, numbered 0, 1, 2, …; P: padding; ·: an input pixel. Pixel centres are 0.5, 1.5, …, so a window's centre can fall on a pixel boundary.</p>
+      <FlowSlider name="Traced window" value={current} onChange={setSelection} min={0} max={geometry.count - 1} step={1} format={value => String(value)} />
+    </FlowControls>}
+    <FlowReadout>Width 8, stride 1: the kernel spans <strong>{geometry.span}</strong> positions, so <strong>{geometry.count}</strong> windows fit; the first window's centre is at {n(geometry.center)} (pixel centres are 0.5, 1.5, …). Traced window {current} samples positions [{sampled.map(position => n(position)).join(', ')}].</FlowReadout>
   </FlowLab>;
 }
 
@@ -116,9 +115,9 @@ export function PoolingRoutesLab() {
       <div className="cl-mode"><p className="cl-label">Max pool, size 2, stride 1</p><PoolingRoutes values={values} result={max} mode="max" /></div>
       <div className="cl-mode"><p className="cl-label">Average pool, size 2, stride 1</p><PoolingRoutes values={values} result={mean} mode="mean" /></div>
     </div>
-    <div className="cl-inline-sliders"><FlowControls>{values.map((value, i) => <FlowSlider key={i} name={`x${subDigit(i)}`} value={value} onChange={set(i)} min={-4} max={5} step={0.5} format={v => n(v)} />)}</FlowControls></div>
-    <FlowReadout>Max gradient <strong>[{max.gradient.map(g => n(g)).join(', ')}]</strong>{max.gradient.includes(2) ? ' (one input wins both windows)' : ''}; average <strong>[{mean.gradient.map(g => n(g)).join(', ')}]</strong>.{values[0] === values[1] || values[1] === values[2] ? ' Tie: the first maximum gets it.' : ''}</FlowReadout>
-    <p className="cl-legend">Sliders x₀, x₁, x₂ set the three inputs (cyan). Violet: the outputs of windows [0, 1] and [1, 2]. Max sends each window's gradient only to its winner; average splits it equally. Each orange arrow carries one output's gradient back to an input; the orange number above each input is the total it receives for the sum of the outputs.</p>
+    <FlowControls>{values.map((value, i) => <FlowSlider key={i} name={`Input ${i}`} value={value} onChange={set(i)} min={-4} max={5} step={0.5} format={v => n(v)} />)}</FlowControls>
+    <FlowReadout>Max sends each window's gradient only to its winner, giving <strong>[{max.gradient.map(g => n(g)).join(', ')}]</strong>{max.gradient.includes(2) ? ': one input wins both windows and collects both routes' : ''}; average splits each window's gradient equally, giving <strong>[{mean.gradient.map(g => n(g)).join(', ')}]</strong>.{values[0] === values[1] || values[1] === values[2] ? ' A tie: this model gives the first maximizing position the gradient.' : ''}</FlowReadout>
+    <p className="cl-legend">Cyan: the three inputs. Violet: the outputs of windows [0, 1] and [1, 2]. Each orange arrow carries one output's gradient back to an input; the orange number above each input is the total it receives for the sum of the outputs.</p>
   </FlowLab>;
 }
 
@@ -133,12 +132,12 @@ export function ReceptiveTraceLab() {
   const cells = Array.from({ length: 32 }, (_, i) => ({ key: i, index: String(i), mark: '', className: `is-input${ancestors.includes(i) ? ' is-traced' : ''}` }));
   return <FlowLab id="convolution-receptive" label="A bounding interval is not the set of observed pixels">
     <Ruler cells={cells} className="cl-ruler-fold" label="The 32 input pixels in rows; outlined pixels reach the traced output" />
+    <p className="cl-legend">The 32 input pixels, read row by row. Outlined, tinted pixels reach the traced output.</p>
     <FlowControls>
+      <FlowChoice label="After layer" options={traceRows.map((r, i) => [i, `${i + 1}. ${r.name}`])} value={stage} onChange={value => { setStage(value); setIndex(0); }} />
       {row.n > 1 && <FlowSlider name="Traced output position" value={position} onChange={setIndex} min={0} max={row.n - 1} step={1} format={value => String(value)} />}
-      <FlowSlider name="After layer" value={stage} onChange={value => { setStage(value); setIndex(0); }} min={0} max={traceRows.length - 1} step={1} format={value => `${value + 1}: ${traceRows[value].name}`} />
     </FlowControls>
-    <FlowReadout>Output {position} of {row.n} after layer {stage + 1}: centre {n(center)}, interval [{n(low)}, {n(high)}] ({row.r} wide); <strong>{ancestors.length}</strong> real pixels reach it{ancestors.length < row.r ? `, ${row.r - ancestors.length} ${row.r - ancestors.length === 1 ? 'position is' : 'positions are'} padding` : ', none is padding'}.</FlowReadout>
-    <p className="cl-legend">The 32 input pixels, read row by row. Outlined, tinted pixels reach the traced output. Padding positions inside the interval add no image information.</p>
+    <FlowReadout>Output {position} of {row.n} after layer {stage + 1}: centre {n(center)}, bounding interval [{n(low)}, {n(high)}] ({row.r} wide), and <strong>{ancestors.length}</strong> actual pixels reach it{ancestors.length < row.r ? `; the other ${row.r - ancestors.length} ${row.r - ancestors.length === 1 ? 'position' : 'positions'} of the interval ${row.r - ancestors.length === 1 ? 'is' : 'are'} padding, which adds no image information` : ', so here every position in the interval is a real pixel'}.</FlowReadout>
   </FlowLab>;
 }
 
@@ -253,11 +252,10 @@ export function CoverageLab() {
   const coverage = transpose1d([1, 1, 1], Array(size).fill(1), 2).output;
   const grid = coverage.map(a => coverage.map(b => a * b));
   return <FlowLab id="convolution-coverage" label="Stride-2 footprints overlap unevenly">
-    <Rail label="1-D: footprints covering each position" values={coverage} kind="cl-computed cl-rail-compact" />
+    <Rail label="One dimension: how many footprints cover each output position" values={coverage} kind="cl-computed" />
+    <SignedGrid label="Two dimensions: row count × column count" values={grid} />
     <FlowControls><FlowChoice label="Footprint size (stride 2)" options={[[2, '2'], [3, '3'], [4, '4']]} value={size} onChange={setSize} /></FlowControls>
-    <div className="cl-coverage-grid"><SignedGrid label="2-D: row count × column count" values={grid} /></div>
-    <FlowReadout>{size === 3 ? 'Size 3: interior counts alternate 1, 2, 1, 2, a checkerboard in 2-D.' : size === 4 ? 'Size 4, a multiple of 2: equal interior counts.' : 'Size 2 equals the stride: no overlap.'}</FlowReadout>
-    <p className="cl-legend">Each input value's footprint is written into the output with stride 2; the numbers count how many footprints cover each output position. A count that alternates across the interior shows up as a checkerboard in two dimensions; only the borders differ when the size is a multiple of the stride.</p>
+    <FlowReadout>{size === 3 ? 'Size 3 with stride 2: interior counts alternate 1, 2, 1, 2 — the 2-D grid shows the checkerboard.' : size === 4 ? 'Size 4 is divisible by the stride: interior counts are equal; only the borders differ.' : 'Size 2 equals the stride: footprints tile without overlap.'}</FlowReadout>
   </FlowLab>;
 }
 
@@ -362,14 +360,14 @@ function SavedMaps({ data }) {
       <FlowChoice label="Layer" options={layerOptions} value={layer} onChange={value => { setLayer(value); setChannel(value === 'first_maps' ? 3 : 0); }} />
       <FlowSlider name="Channel" value={ch} onChange={setChannel} min={0} max={count - 1} step={1} format={v => String(v)} />
     </FlowControls>
+    <FlowReadout>Predicted digit <strong>{row.predicted}</strong> with probability {n(Math.max(...row.probabilities), 3)}.{row.logit_input_gradient.flat().every(value => value === 0) && ' All input derivatives are zero at this input: every route to the logit is closed by ReLU here, which is not the same as the pixels being irrelevant.'}</FlowReadout>
     <div className="cl-pair">
+      <SignedGrid label={`How logit ${row.predicted} changes per input pixel (local gradient)`} values={row.logit_input_gradient} />
       {firstLayer
         ? <SignedGrid label={`First-layer kernel ${ch}: the learned 3×3 weights that made this map`} values={maps.first_layer_kernels[ch]} />
         : <p className="cl-note">Deeper maps mix all eight first-layer channels through further learned kernels, so no single 3×3 kernel produced this map; choose the first layer to see the kernel behind each map.</p>}
-      <SignedGrid label={`How logit ${row.predicted} changes per input pixel (local gradient)`} values={row.logit_input_gradient} />
     </div>
-    <FlowReadout>Predicted digit <strong>{row.predicted}</strong> with probability {n(Math.max(...row.probabilities), 3)}. These are the max-pool CNN's saved values for seed 1 at update 400; maps are after ReLU, so negative responses show as 0. A cell marked ≈0 is nonzero but smaller than 0.005 in size. Each grid scales its shading to its own largest value, so compare the printed numbers, not the shading, between grids.</FlowReadout>
-    {row.logit_input_gradient.flat().every(value => value === 0) && <FlowReadout>All input derivatives are zero at this input: every route to the logit is closed by ReLU here, which is not the same as the pixels being irrelevant.</FlowReadout>}
+    <p className="cl-note">These are the max-pool CNN's saved values for seed 1 at update 400; maps are after ReLU, so negative responses show as 0. A cell marked ≈0 is nonzero but smaller than 0.005 in size. Each grid scales its shading to its own largest value, so compare the printed numbers, not the shading, between grids.</p>
   </>;
 }
 

@@ -1,4 +1,4 @@
-"""Optional large-model example, not executed by the lesson author.
+"""Optional large-model example. It downloads released model weights and has not been run here.
 
 Requires a compatible CUDA/PyTorch/Transformers/Accelerate installation and the
 Mamba and causal-convolution kernels appropriate to it. Provision all model

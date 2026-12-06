@@ -107,14 +107,13 @@ def main():
                   'local_score_slots_per_layer':n*window,
                   'one_latent_read_plus_8_latent_layers':n*latent_count+8*latent_count**2,
                   'full_mha_kv_bytes_one_layer_fp16':2*n*width*2,
-                  'bounded_mha_kv_bytes_one_layer_fp16':2*window*width*2},
-              'practice':{'masked_two_keys':float((3*7+1*3)/4),
-                  'decay_three_steps':.75**3*2,'latent_reverse_values':reattached.tolist(),
-                  'kv_bytes_layers12_heads8_head_dim32_tokens2048_fp16':2*12*2048*8*32*2}}
+                  'bounded_mha_kv_bytes_one_layer_fp16':2*window*width*2}}
     Path(__file__).with_name('checked-results.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({'segment_last_outputs':{k:v['outputs'][-1] for k,v in segment_cases.items()},
-                      'recurrence_last':{k:v[-1]['state'] for k,v in recurrence.items()},
-                      'latent_outputs':latent.tolist(),'cost':result['cost']},indent=2))
+    for memory, case in segment_cases.items():
+        print(f"Final output with memory {memory}: {case['outputs'][-1]:.6f}")
+    print(f"Impulse state after six steps, ordinary decay: {ordinary[-1]['state']:.6f}")
+    print(f"Impulse state after six steps, near-hold gates: {near_hold[-1]['state']:.6f}")
+    print(f"Two latent outputs: {latent[0, 0]:.6f}, {latent[1, 0]:.6f}")
 
 
 if __name__ == '__main__':

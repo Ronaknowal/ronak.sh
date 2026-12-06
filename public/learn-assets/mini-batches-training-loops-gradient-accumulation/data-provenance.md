@@ -1,21 +1,31 @@
-# Offline Iris observations
+# Iris observations used in this lesson
 
-Prepared 13 September 2026 for the training-loop and accumulation experiment. This is real observed data; the scalar and normalization investigation fixtures are explicitly constructed examples.
+The flower measurements in `iris.csv` are real observed data. The scalar rows, weighted rows and normalization rows in the lesson's drawings and labs are small constructed examples.
 
-- Dataset attribution: Fisher, R. (1936). Iris [Dataset]. UCI Machine Learning Repository. DOI [10.24432/C56C76](https://doi.org/10.24432/C56C76). [UCI page](https://archive.ics.uci.edu/dataset/53/iris), metadata and license inspected 13 September 2026.
-- Underlying data license: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), as stated by UCI. Retain attribution and this adaptation notice with the downloadable CSV.
-- Exact local variant: `sklearn.datasets.load_iris()` in scikit-learn 1.9.1, already installed in the shared lesson runtime. Exported once on 13 September 2026; no new package or dataset download occurred. [Official load_iris documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) states that two incorrect values were corrected in version 0.20 according to Fisher's paper; its bundled variant matches R and differs from the older UCI copy. Do not claim our file is byte-identical to the old UCI `iris.data` file.
-- Export transformations: preserve all 150 rows and their order; retain all four measured features and class IDs; add one-based `row_id` and descriptive header; serialize measurement floats to one decimal and class IDs as integers. No observations were synthesized, imputed or removed.
-- File: [iris.csv](iris.csv), UTF-8 ASCII content, CSV header plus 150 observations. SHA-256 `777674aa8e8ed6bc0a6758822616f02bceac793e0044a2676d9ee328316bf8b0`.
-- Columns: `row_id`, `sepal_length_cm`, `sepal_width_cm`, `petal_length_cm`, `petal_width_cm`, `class_id`. Classes 0=setosa, 1=versicolor, 2=virginica; 50 observations per species. The new row ID is an export locator, not a newly discovered collector identifier.
-- Original educational/scientific question: distinguish three Iris species using flower measurements. Our chosen neural network is a new instructional experiment, not a reproduction of Fisher's discriminant analysis or a model recommended for field identification.
+## Source and licence
 
-## Reproduction protocol
+- Dataset: Fisher, R. (1936). Iris [Dataset]. UCI Machine Learning Repository. DOI [10.24432/C56C76](https://doi.org/10.24432/C56C76). [UCI page](https://archive.ics.uci.edu/dataset/53/iris).
+- Licence: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), as stated by UCI. Keep this attribution and the adaptation notes below with the CSV.
+- Variant: the copy bundled with scikit-learn 1.9.1 (`sklearn.datasets.load_iris()`). The [load_iris documentation](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html) explains that two incorrect values were corrected in version 0.20 to match Fisher's paper, so this variant matches R and differs from the older UCI `iris.data` file. The CSV is therefore not byte-identical to that older file.
 
-[train_iris.py](train_iris.py) reads only the supplied CSV. It stratifies the fixed rows into 40 training/10 validation per class using NumPy generator seed 17; training indices define feature means and population standard deviations. The validation partition never enters normalization fitting or backpropagation. Model initialization uses torch seed 17. Twenty epoch orders are generated once using NumPy generator seed 29, shared between the two runs.
+## What was changed
 
-Both models are a 4→8→3 tanh network, CPU float64, one Torch thread, SGD(lr=0.05,momentum=0.9), with no clipping, scheduler, dropout, batch normalization, weight decay or AMP. Effective groups per epoch are 32,32,32,24. The compared microbatch limits are 32 versus 12; the changed practice additionally executes limit 7 with the same effective groups. All labels are integer class targets, so cross-entropy sum divided by group row count is the intended objective.
+- All 150 rows are kept in the dataset's order, with the four measured features and the class IDs.
+- A one-based `row_id` column and a descriptive header were added. The row ID only locates a row; it is not a measurement.
+- Measurements are written with one decimal place and class IDs as integers. No observation was synthesized, imputed or removed.
 
-The single fixed twenty-epoch experiment was selected to test loop equivalence, with no hyperparameter or seed sweep. Its validation rows are an observed diagnostic split, not an untouched final test set. No performance timing, peak-memory measurement, external deployment or multi-seed uncertainty estimate was collected. Do not convert the displayed counts into a universal accuracy or speed claim. Preserve the full epoch history, including accuracy regressions, in [author-results.json](author-results.json).
+## File
 
-The final source-bound record identifies Python 3.12.14, Torch 2.14.0+cpu and NumPy 2.3.5 on Windows. The runtime's scikit-learn is needed only to explain/export the provenance; learners running the saved program need NumPy and Torch, not scikit-learn or internet access.
+- [iris.csv](iris.csv): ASCII CSV with a header and 150 observations. SHA-256 `777674aa8e8ed6bc0a6758822616f02bceac793e0044a2676d9ee328316bf8b0`.
+- Columns: `row_id`, `sepal_length_cm`, `sepal_width_cm`, `petal_length_cm`, `petal_width_cm`, `class_id`. Classes: 0 setosa, 1 versicolor, 2 virginica; 50 observations each.
+- The dataset's original question was to distinguish three Iris species from flower measurements. The neural network in this lesson is a teaching experiment about training loops, not a reproduction of Fisher's discriminant analysis or a model for identifying flowers in the field.
+
+## How train_iris.py uses it
+
+[train_iris.py](train_iris.py) reads only `iris.csv`. It splits each species into 40 training and 10 validation rows using NumPy generator seed 17; the training rows alone set the feature means and population standard deviations, and validation rows are never used for normalization or backpropagation. The model is initialized with torch seed 17, and twenty epoch orders are drawn once with NumPy generator seed 29 and shared by both runs.
+
+Both runs train a 4→8→3 tanh network on CPU in float64 with one thread, using SGD with learning rate 0.05 and momentum 0.9, and no clipping, scheduler, dropout, batch normalization, weight decay or mixed precision. Each epoch has effective groups of 32, 32, 32 and 24 rows. One run processes each group in one chunk; the other splits it into chunks of at most 12 rows. A separate run with chunks of at most 7 rows used the same groups. All labels are integer class targets, so the summed cross-entropy divided by the group's row count is the intended objective.
+
+This is one fixed twenty-epoch run chosen to test loop equivalence, with no hyperparameter or seed search. The validation rows are a diagnostic split, not an untouched test set. No timing, memory, deployment or multi-seed measurement was collected, so the counts it prints are not a general accuracy or speed claim. [iris-run-results.json](iris-run-results.json) keeps the full epoch history, including the epochs where validation accuracy drops.
+
+The run shown in the lesson used Python 3.12.14, PyTorch 2.14.0+cpu and NumPy 2.3.5 on Windows. Running `train_iris.py` needs only NumPy and PyTorch; it needs neither scikit-learn nor internet access.

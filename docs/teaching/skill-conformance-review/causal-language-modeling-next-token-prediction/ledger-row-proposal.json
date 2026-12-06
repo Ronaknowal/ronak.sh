@@ -1,0 +1,167 @@
+{
+  "topicId": "causal-language-modeling-next-token-prediction",
+  "row": {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/delivery.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-05T20:21:58.645860+00:00",
+      "manuscript": "src/learn/data/topics/causal-language-modeling.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/CausalLanguageModelingFlow.jsx",
+      "files": {
+        "src/learn/data/topics/causal-language-modeling.jsx": "c5aa259820fa3767ad7ca75728f785e4d2fb7a567eefb2edd9a23f6855b7baa0",
+        "src/learn/components/lesson-labs/CausalLanguageModelingFlow.jsx": "df9f0c3fa7d7d52f251075edff454f0fedeb0d905ae22cdd053228f984727c43",
+        "src/learn/components/lesson-labs/causal-language-modeling-flow.css": "4baebdb096213b2b4ecf94180de7c4f81b8e4b8e67db41e41258b497cf111977",
+        "src/learn/data/causal-language-modeling-models.js": "b00c4baa473bd3a68d4aac5cc05904a0693bf9cdaa4e03d8a637a7557e97ef39",
+        "public/learn-code/causal-language-modeling/README.md": "78c8f211a973bbf752a8819aaf97462d42d341032e9ccb5f8b8b877bd6bb1259",
+        "public/learn-code/causal-language-modeling/alice-heldout.txt": "80b2a646a8645f3913838ccca8289c824159ed5db2c5ab427ed0600d640878db",
+        "public/learn-code/causal-language-modeling/alice-provenance.json": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741",
+        "public/learn-code/causal-language-modeling/alice-train.txt": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed",
+        "public/learn-code/causal-language-modeling/causal_library.py": "124aa702ed0cccddd16865b288d70596c43f4e3a8b976b517987d4c968d0c505",
+        "public/learn-code/causal-language-modeling/causal_objective.py": "fa33920c6de3f9525089073faa7187512f0ab1121149f922c7677a30df3856be",
+        "public/learn-code/causal-language-modeling/score_windows.py": "81fab8721f93e268108ff3a56efc100e456c37ed8ad7ef96a34c885d0ad6a150",
+        "public/learn-code/causal-language-modeling/study.json": "bd7e421ae76ec9f4df351ce367471ca7013a97fcf716cd3bcd7256424ce67a0f",
+        "public/learn-code/causal-language-modeling/tiny_causal_lm.py": "5bdd75897af6b072a5fe439780416a8f8c28b76e1c3afcf011ca0f048c7eaeba",
+        "scripts/verify-causal-language-modeling.py": "c1048d51324d84ecf090082a16cff94bac912ba5c59fb112b6f2c50773144f85",
+        "scripts/verify-causal-language-modeling-browser.cjs": "1be84442e62d40aa81d36f3b8a3804c73d1b16e61b50edec940d01907b088963"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "completedAt": "2026-10-07T00:19:25.332Z",
+      "reviewedFiles": {
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/causal-language-modeling.jsx": "a33bbce7d75bddda60c387ac5971a1b9b3fe4ab5813d92390fc46fb301cfdd85",
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/design.md": "9e1491c611da873409721ed90ff0c74a52abc4d22136cba58741237cc747aa1b",
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/design-review.md": "846908b067d38f2b47c9e2502d50829d80fcc968ef11c66c1f410e64f429ab7d",
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/content-review.md": "20e744eb8869b55f6391ecd1ba5b557d3118773627bc0ba1d6107a2134aeae6e",
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/native-verification.md": "cd7612abdcddc3b584ae843bd50d80572304afede886fb97c3152f18be61f9d9",
+        "public/learn-code/causal-language-modeling/alice-heldout.txt": "80b2a646a8645f3913838ccca8289c824159ed5db2c5ab427ed0600d640878db",
+        "public/learn-code/causal-language-modeling/alice-provenance.json": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741",
+        "public/learn-code/causal-language-modeling/alice-train.txt": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed",
+        "public/learn-code/causal-language-modeling/causal_library.py": "124aa702ed0cccddd16865b288d70596c43f4e3a8b976b517987d4c968d0c505",
+        "public/learn-code/causal-language-modeling/causal_objective.py": "fa33920c6de3f9525089073faa7187512f0ab1121149f922c7677a30df3856be",
+        "public/learn-code/causal-language-modeling/README.md": "9e0d279ed24c1ff89925e99b620bbd72be4b42acac79d621e65dcacc7e20a1e9",
+        "public/learn-code/causal-language-modeling/score_windows.py": "81fab8721f93e268108ff3a56efc100e456c37ed8ad7ef96a34c885d0ad6a150",
+        "public/learn-code/causal-language-modeling/study.json": "bd7e421ae76ec9f4df351ce367471ca7013a97fcf716cd3bcd7256424ce67a0f",
+        "public/learn-code/causal-language-modeling/tiny_causal_lm.py": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103",
+        "scripts/verify-causal-language-modeling.py": "c1048d51324d84ecf090082a16cff94bac912ba5c59fb112b6f2c50773144f85",
+        "src/learn/components/lesson-labs/CausalLanguageModelingFlow.jsx": "de343d2e4c494b51931ec51e8cbe45d146339b14dbb6c24ca01a0a39b6d8c1bf",
+        "src/learn/components/lesson-labs/causal-language-modeling-flow.css": "2f57dab0b4d4b37b45ba755f1fadb5a952e8ff18c098d25dc79f6c8da15d9644",
+        "src/learn/data/causal-language-modeling-models.js": "b00c4baa473bd3a68d4aac5cc05904a0693bf9cdaa4e03d8a637a7557e97ef39",
+        "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+        "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+        "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+        "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+        "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+        "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+        "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+        "src/learn/data/topics/causal-language-modeling.jsx": "a33bbce7d75bddda60c387ac5971a1b9b3fe4ab5813d92390fc46fb301cfdd85",
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/browser-evidence/browser-report.json": "33e074a8496743690173a67b7f30c081e7db2dd9e80ee441cfa26c9bf73737f7",
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/browser-evidence/review-fix-closure.json": "9ebefa960a3f8578776776120dcdccae2a47a34c6ce6484c23fc2def78b65c7c",
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/delivery.md": "a64327febb4dc9cbde4f7f33ce5290c42fc267d7cefffa29cc8bcee030e89981",
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/runtime-author-review.md": "7bb602b8d61207d7b41a8c35023ec93f60ae0a4ac14775d3c616d5f24fbb825c",
+        "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/runtime-review.md": "17ade1da7f67781198b3fc7dbb80aec9130972e074c67c197fd1ee5b5361bd82",
+        "docs/teaching/llm-architecture-training/integration/production-assets.json": "784cbfea3e2768e0a3962c0ce77e77bb9d700feb723c7dc507c56a480beeed64",
+        "docs/teaching/llm-architecture-training/integration/production-browser/report.json": "0f91e45917a5b24f1c172f155ce776c16339237f00eec4f2fc89f767b53ee917",
+        "docs/teaching/llm-architecture-training/integration/site-build.json": "a9ec61faa15c9cfbf4c03bd8cb9d1ab2df089c4324cd5ff2ad73f6b74c37620b",
+        "docs/teaching/llm-architecture-training/integration/load-boundaries.json": "020618331f41443cb4ef5e8a118a9a49f3f3cba6f06a6683eeb21754379f2765",
+        "docs/teaching/llm-architecture-training/integration/lesson-links-review.json": "c424651733114ca8b3b568df5dda29e15343bf5587e7201d0eb4ef30f2afbbd9"
+      },
+      "review": "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/runtime-review.md",
+      "integration": "docs/teaching/llm-architecture-training/integration/production-assets.json",
+      "presentationReviews": [
+        {
+          "date": "2026-10-22",
+          "record": "docs/teaching/reader-text-size/presentation-review.json",
+          "review": "docs/teaching/reader-text-size/README.md",
+          "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+        }
+      ]
+    },
+    "nextAction": "Independent re-review of the targeted fixes (wide drawings, mono chips, practices 1/2/3/6, perplexity strip) at 390/768/1280 with a 32 px font.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "record": "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/delivery.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-10-06T22:38:55.356678+00:00",
+          "manuscript": "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/causal-language-modeling.jsx",
+          "visualSpecifications": "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/design.md",
+          "files": {
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/causal-language-modeling.jsx": "a33bbce7d75bddda60c387ac5971a1b9b3fe4ab5813d92390fc46fb301cfdd85",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/design.md": "9e1491c611da873409721ed90ff0c74a52abc4d22136cba58741237cc747aa1b",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/design-review.md": "846908b067d38f2b47c9e2502d50829d80fcc968ef11c66c1f410e64f429ab7d",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/content-review.md": "20e744eb8869b55f6391ecd1ba5b557d3118773627bc0ba1d6107a2134aeae6e",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/native-verification.md": "cd7612abdcddc3b584ae843bd50d80572304afede886fb97c3152f18be61f9d9",
+            "public/learn-code/causal-language-modeling/alice-heldout.txt": "80b2a646a8645f3913838ccca8289c824159ed5db2c5ab427ed0600d640878db",
+            "public/learn-code/causal-language-modeling/alice-provenance.json": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741",
+            "public/learn-code/causal-language-modeling/alice-train.txt": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed",
+            "public/learn-code/causal-language-modeling/causal_library.py": "124aa702ed0cccddd16865b288d70596c43f4e3a8b976b517987d4c968d0c505",
+            "public/learn-code/causal-language-modeling/causal_objective.py": "fa33920c6de3f9525089073faa7187512f0ab1121149f922c7677a30df3856be",
+            "public/learn-code/causal-language-modeling/README.md": "9e0d279ed24c1ff89925e99b620bbd72be4b42acac79d621e65dcacc7e20a1e9",
+            "public/learn-code/causal-language-modeling/score_windows.py": "81fab8721f93e268108ff3a56efc100e456c37ed8ad7ef96a34c885d0ad6a150",
+            "public/learn-code/causal-language-modeling/study.json": "bd7e421ae76ec9f4df351ce367471ca7013a97fcf716cd3bcd7256424ce67a0f",
+            "public/learn-code/causal-language-modeling/tiny_causal_lm.py": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103",
+            "scripts/verify-causal-language-modeling.py": "c1048d51324d84ecf090082a16cff94bac912ba5c59fb112b6f2c50773144f85"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-10-07T00:19:25.332Z",
+          "reviewedFiles": {
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/causal-language-modeling.jsx": "a33bbce7d75bddda60c387ac5971a1b9b3fe4ab5813d92390fc46fb301cfdd85",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/design.md": "9e1491c611da873409721ed90ff0c74a52abc4d22136cba58741237cc747aa1b",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/design-review.md": "846908b067d38f2b47c9e2502d50829d80fcc968ef11c66c1f410e64f429ab7d",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/content-review.md": "20e744eb8869b55f6391ecd1ba5b557d3118773627bc0ba1d6107a2134aeae6e",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/native-verification.md": "cd7612abdcddc3b584ae843bd50d80572304afede886fb97c3152f18be61f9d9",
+            "public/learn-code/causal-language-modeling/alice-heldout.txt": "80b2a646a8645f3913838ccca8289c824159ed5db2c5ab427ed0600d640878db",
+            "public/learn-code/causal-language-modeling/alice-provenance.json": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741",
+            "public/learn-code/causal-language-modeling/alice-train.txt": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed",
+            "public/learn-code/causal-language-modeling/causal_library.py": "124aa702ed0cccddd16865b288d70596c43f4e3a8b976b517987d4c968d0c505",
+            "public/learn-code/causal-language-modeling/causal_objective.py": "fa33920c6de3f9525089073faa7187512f0ab1121149f922c7677a30df3856be",
+            "public/learn-code/causal-language-modeling/README.md": "9e0d279ed24c1ff89925e99b620bbd72be4b42acac79d621e65dcacc7e20a1e9",
+            "public/learn-code/causal-language-modeling/score_windows.py": "81fab8721f93e268108ff3a56efc100e456c37ed8ad7ef96a34c885d0ad6a150",
+            "public/learn-code/causal-language-modeling/study.json": "bd7e421ae76ec9f4df351ce367471ca7013a97fcf716cd3bcd7256424ce67a0f",
+            "public/learn-code/causal-language-modeling/tiny_causal_lm.py": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103",
+            "scripts/verify-causal-language-modeling.py": "c1048d51324d84ecf090082a16cff94bac912ba5c59fb112b6f2c50773144f85",
+            "src/learn/components/lesson-labs/CausalLanguageModelingFlow.jsx": "de343d2e4c494b51931ec51e8cbe45d146339b14dbb6c24ca01a0a39b6d8c1bf",
+            "src/learn/components/lesson-labs/causal-language-modeling-flow.css": "2f57dab0b4d4b37b45ba755f1fadb5a952e8ff18c098d25dc79f6c8da15d9644",
+            "src/learn/data/causal-language-modeling-models.js": "b00c4baa473bd3a68d4aac5cc05904a0693bf9cdaa4e03d8a637a7557e97ef39",
+            "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+            "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+            "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+            "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+            "src/learn/data/topics/causal-language-modeling.jsx": "a33bbce7d75bddda60c387ac5971a1b9b3fe4ab5813d92390fc46fb301cfdd85",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/browser-evidence/browser-report.json": "33e074a8496743690173a67b7f30c081e7db2dd9e80ee441cfa26c9bf73737f7",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/browser-evidence/review-fix-closure.json": "9ebefa960a3f8578776776120dcdccae2a47a34c6ce6484c23fc2def78b65c7c",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/delivery.md": "a64327febb4dc9cbde4f7f33ce5290c42fc267d7cefffa29cc8bcee030e89981",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/runtime-author-review.md": "7bb602b8d61207d7b41a8c35023ec93f60ae0a4ac14775d3c616d5f24fbb825c",
+            "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/runtime-review.md": "17ade1da7f67781198b3fc7dbb80aec9130972e074c67c197fd1ee5b5361bd82",
+            "docs/teaching/llm-architecture-training/integration/production-assets.json": "784cbfea3e2768e0a3962c0ce77e77bb9d700feb723c7dc507c56a480beeed64",
+            "docs/teaching/llm-architecture-training/integration/production-browser/report.json": "0f91e45917a5b24f1c172f155ce776c16339237f00eec4f2fc89f767b53ee917",
+            "docs/teaching/llm-architecture-training/integration/site-build.json": "a9ec61faa15c9cfbf4c03bd8cb9d1ab2df089c4324cd5ff2ad73f6b74c37620b",
+            "docs/teaching/llm-architecture-training/integration/load-boundaries.json": "020618331f41443cb4ef5e8a118a9a49f3f3cba6f06a6683eeb21754379f2765",
+            "docs/teaching/llm-architecture-training/integration/lesson-links-review.json": "c424651733114ca8b3b568df5dda29e15343bf5587e7201d0eb4ef30f2afbbd9"
+          },
+          "review": "docs/teaching/llm-architecture-training/causal-language-modeling-next-token-prediction/runtime-review.md",
+          "integration": "docs/teaching/llm-architecture-training/integration/production-assets.json",
+          "presentationReviews": [
+            {
+              "date": "2026-10-22",
+              "record": "docs/teaching/reader-text-size/presentation-review.json",
+              "review": "docs/teaching/reader-text-size/README.md",
+              "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+            }
+          ]
+        },
+        "nextAction": "Both phases are complete for this source-bound revision. Await user reading feedback; no further topic rollout is authorized by this completion."
+      }
+    ]
+  }
+}

@@ -1,8 +1,8 @@
-"""Portable MoE selection, allocation and grouped return; prints, never writes.
+"""Choose experts, give out places, group the work by expert and return the answers.
 
-Run with Python and CPU PyTorch. Learned expert maps use output-by-input rows.
-The grouped route owns the algorithm; bmm is an ordinary tool bridge, and the
-dense route is a bounded correctness oracle. No checkpoint download or fitting.
+Needs Python and PyTorch on a CPU. Every weight matrix has one row per output.
+grouped_experts is the fast version. batched_experts does the same with torch.bmm,
+and dense_reference runs every expert so that the other two can be checked.
 """
 import math
 import torch
@@ -19,7 +19,7 @@ def finite(name, value, dimensions=None):
 
 
 def select_gates(logits, k, selected_normalization=True):
-    """Lower expert ID wins an exact tie; this is a declared teaching policy."""
+    """Choose the k highest scores. The lower expert number wins an exact tie."""
     finite("logits", logits, 2)
     if isinstance(k, bool) or not isinstance(k, int) or not 1 <= k <= logits.shape[1]:
         raise ValueError("k must be an integer from 1 to the expert count")
@@ -30,10 +30,10 @@ def select_gates(logits, k, selected_normalization=True):
 
 
 def allocate(ids, expert_count, capacity=None, order=None):
-    """Allocate in token priority and slot order, before sorting by expert.
+    """Give out places in token order, before any sorting by expert.
 
-    Acceptance counts assignments, including a zero-weight assignment. None
-    means dropless. A dropped assignment cannot reach an expert computation.
+    A request with weight zero still takes a place. capacity=None means that
+    every request is accepted.
     """
     if isinstance(expert_count, bool) or not isinstance(expert_count, int) or expert_count <= 0:
         raise ValueError("expert_count must be a strictly positive integer")
@@ -91,7 +91,7 @@ def effective_weights(weights, kept, renormalize_survivors=False):
     effective = weights * kept
     if renormalize_survivors:
         mass = effective.sum(-1, keepdim=True)
-        # Zero support means a zero expert update, not a probability distribution.
+        # If no weight survives, the expert update is zero.
         divisor = torch.where(mass > 0, mass, torch.ones_like(mass))
         effective = effective / divisor
     return effective
@@ -99,7 +99,7 @@ def effective_weights(weights, kept, renormalize_survivors=False):
 
 def grouped_experts(x, gate_map, up_map, down_map, ids, weights, kept,
                     renormalize_survivors=False):
-    """Sort accepted assignments once, then process contiguous active groups."""
+    """Sort the accepted requests by expert, then run one group per expert."""
     validate_experts(x, gate_map, up_map, down_map, ids, weights, kept)
     effective = effective_weights(weights, kept, renormalize_survivors)
     flat = kept.reshape(-1).nonzero().flatten()
@@ -125,9 +125,9 @@ def grouped_experts(x, gate_map, up_map, down_map, ids, weights, kept,
     return output
 
 
-def batched_tool_experts(x, gate_map, up_map, down_map, ids, weights, kept,
+def batched_experts(x, gate_map, up_map, down_map, ids, weights, kept,
                          renormalize_survivors=False):
-    """Ordinary bmm bridge; selected map copies cost O(T*k*d*m) memory."""
+    """The same layer with torch.bmm. It copies weights: O(T*k*d*m) memory."""
     validate_experts(x, gate_map, up_map, down_map, ids, weights, kept)
     flat = kept.reshape(-1).nonzero().flatten()
     if not len(flat):
@@ -145,27 +145,27 @@ def batched_tool_experts(x, gate_map, up_map, down_map, ids, weights, kept,
     return output
 
 
-def dense_oracle(x, gate_map, up_map, down_map, ids, weights, kept,
+def dense_reference(x, gate_map, up_map, down_map, ids, weights, kept,
                  renormalize_survivors=False):
-    """Compute all experts only for a small correctness comparison."""
+    """Run every expert. Useful only to check the other two versions."""
     validate_experts(x, gate_map, up_map, down_map, ids, weights, kept)
     answers = torch.stack([F.linear(F.silu(F.linear(x, g)) * F.linear(x, u), d)
                            for g, u, d in zip(gate_map, up_map, down_map)], dim=1)
     selected = answers.gather(1, ids[..., None].expand(-1, -1, x.shape[1]))
     output = (selected * effective_weights(weights, kept, renormalize_survivors)[..., None]).sum(1)
-    finite("dense oracle return", output)
+    finite("dense return", output)
     return output
 
 
 def noisy_crossing(clean, sigma, threshold):
-    """Conditional on all other sampled noisy scores, whose kth score is fixed."""
+    """Chance that a noisy score passes a threshold set by the other experts."""
     if not all(math.isfinite(v) for v in (clean, sigma, threshold)) or sigma <= 0:
         raise ValueError("finite clean/threshold and strictly positive sigma are required")
     return .5 * math.erfc((threshold - clean) / (sigma * math.sqrt(2)))
 
 
 def soft_slots(x, phi, expert_maps):
-    """One slot per expert; whole-sequence toy, not causal decoder attention."""
+    """One slot per expert. Every token reads every other token."""
     finite("slot input", x, 2)
     finite("slot projection", phi, 2)
     finite("slot expert maps", expert_maps, 3)
@@ -189,9 +189,8 @@ def soft_slots(x, phi, expert_maps):
 def expected_load(clean, scale, thresholds):
     """Sum conditional crossing probabilities over token rows, for each expert.
 
-    Each threshold is the kth score of the OTHER fixed sampled experts for that
-    token. Averaging over those other samples is separate from this conditional
-    calculation. This routine does not call a single sample an expectation.
+    Each threshold is the kth highest noisy score of the other experts for that
+    token. Those scores are held fixed here.
     """
     finite("clean scores", clean, 2)
     finite("noise scales", scale, 2)
@@ -211,15 +210,15 @@ def cv_squared(load):
     return load.var(unbiased=False) / load.mean().square()
 
 
-def comparison_fixture(seed=19, tokens=5, experts=4, width=3, hidden=5):
+def comparison_inputs(seed=19, tokens=5, experts=4, width=3, hidden=5):
     generator = torch.Generator().manual_seed(seed)
     shapes = [(tokens, width), (experts, width), (experts, hidden, width),
               (experts, hidden, width), (experts, width, hidden)]
     return [torch.randn(shape, generator=generator, dtype=torch.float64) * .35 for shape in shapes]
 
 
-def forward_with_credit(function, fixture, k=2, normalize=True, capacity=None, order=None):
-    operands = [value.detach().clone().requires_grad_() for value in fixture]
+def forward_with_credit(function, inputs, k=2, normalize=True, capacity=None, order=None):
+    operands = [value.detach().clone().requires_grad_() for value in inputs]
     x, router, gate, up, down = operands
     logits = F.linear(x, router)
     ids, weights, _ = select_gates(logits, k, normalize)
@@ -228,29 +227,29 @@ def forward_with_credit(function, fixture, k=2, normalize=True, capacity=None, o
     direction = torch.linspace(.4, 1.1, output.numel(), dtype=x.dtype).reshape_as(output)
     loss = (output * direction).sum() + .07 * output.square().sum()
     raw_gradients = torch.autograd.grad(loss, operands, allow_unused=True)
-    # Equality of numerical derivatives is separate from optimizer None handling.
+    # A missing gradient counts as zero in this comparison.
     gradients = [torch.zeros_like(v) if g is None else g for v, g in zip(operands, raw_gradients)]
     return output.detach(), gradients, used
 
 
 def main():
-    fixture = comparison_fixture()
-    reference, gradients, _ = forward_with_credit(dense_oracle, fixture)
-    for function in (grouped_experts, batched_tool_experts):
-        output, credit, _ = forward_with_credit(function, fixture)
+    inputs = comparison_inputs()
+    reference, gradients, _ = forward_with_credit(dense_reference, inputs)
+    for function in (grouped_experts, batched_experts):
+        output, credit, _ = forward_with_credit(function, inputs)
         torch.testing.assert_close(output, reference, rtol=1e-12, atol=1e-12)
         for actual, expected in zip(credit, gradients):
             torch.testing.assert_close(actual, expected, rtol=1e-11, atol=1e-12)
-        # One same-state update; no training loop or saved experiment is changed.
-        updated = [v - .03 * g for v, g in zip(fixture, credit)]
-        updated_reference = [v - .03 * g for v, g in zip(fixture, gradients)]
+        # One gradient step from the same starting weights.
+        updated = [v - .03 * g for v, g in zip(inputs, credit)]
+        updated_reference = [v - .03 * g for v, g in zip(inputs, gradients)]
         for a, b in zip(updated, updated_reference):
             torch.testing.assert_close(a, b, rtol=1e-12, atol=1e-12)
     modes = [(1, True, None), (1, False, None), (2, True, 1), (4, False, None), (2, True, 0)]
     for k, normalized, capacity in modes:
-        expected, expected_gradients, _ = forward_with_credit(dense_oracle, fixture, k, normalized, capacity)
-        for function in (grouped_experts, batched_tool_experts):
-            output, actual_gradients, used = forward_with_credit(function, fixture, k, normalized, capacity)
+        expected, expected_gradients, _ = forward_with_credit(dense_reference, inputs, k, normalized, capacity)
+        for function in (grouped_experts, batched_experts):
+            output, actual_gradients, used = forward_with_credit(function, inputs, k, normalized, capacity)
             torch.testing.assert_close(output, expected, rtol=1e-12, atol=1e-12)
             for actual, target in zip(actual_gradients, expected_gradients):
                 torch.testing.assert_close(actual, target, rtol=1e-11, atol=1e-12)
@@ -263,11 +262,11 @@ def main():
         torch.full((2, 2), .5, dtype=x.dtype), torch.tensor([[.5, 0], [.5, 0]], dtype=x.dtype))
     torch.testing.assert_close(load, torch.tensor([2 * noisy_crossing(0, .5, .5), 1], dtype=x.dtype))
     print("expected load and CV squared:", load.tolist(), float(cv_squared(load)))
-    print("grouped/bmm/dense output and all operand gradients: equal")
-    print("one same-state update: equal")
-    print("conditional noisy load:", noisy_crossing(0, .5, .5))
+    print("grouped, bmm and dense versions: equal outputs and gradients")
+    print("one gradient step: equal")
+    print("chance of passing the threshold:", noisy_crossing(0, .5, .5))
     print("Soft MoE outputs:", output.tolist())
-    print("finite reference output:", reference.tolist())
+    print("dense output:", reference.tolist())
 
 
 if __name__ == "__main__":

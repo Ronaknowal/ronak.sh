@@ -23,7 +23,7 @@ def recurrent_type():
         repository = next((parent for parent in Path(__file__).resolve().parents
                            if (parent / 'package.json').is_file()), None)
         if repository is None:
-            raise FileNotFoundError('Place the supplied recurrent-cells.py beside this program.')
+            raise FileNotFoundError('Place recurrent-cells.py beside this program.')
         path = repository / 'public/learn-assets/rnns-lstms-grus/recurrent-cells.py'
     spec = importlib.util.spec_from_file_location('reused_recurrent_cells', path)
     module = importlib.util.module_from_spec(spec)
@@ -53,7 +53,7 @@ def mapped_padded_pool(scalar_weight, scalar_bias):
     """Map scalar 1->2 pooling to PyG's input-width-preserving projector."""
     from torch_geometric.nn import SAGEConv
     if scalar_weight.shape != (2, 1):
-        raise ValueError('This declared mapping uses scalar donors and two pooled channels.')
+        raise ValueError('This mapping uses scalar donors and two pooled channels.')
     layer = SAGEConv(2, 2, aggr='max', project=True, root_weight=False,
                      bias=False).to(device=scalar_weight.device,
                                     dtype=scalar_weight.dtype)
@@ -94,7 +94,7 @@ def ordered_neighbors(recurrent, neighborhoods):
 
 
 def ordered_example():
-    """A declared one-channel fixture, independent of initialization draws."""
+    """A one-channel example with every parameter written out."""
     model = recurrent_type()('lstm', 1, 1).double()
     with torch.no_grad():
         model.weight_ih_l0.copy_(model.weight_ih_l0.new_tensor([[.4], [.1], [.6], [.2]]))
@@ -152,7 +152,7 @@ class SparseGin(nn.Module):
 
 
 def ordinary_gin_layer(layer):
-    """Match an MLP/epsilon only after GINConv has reset its supplied MLP."""
+    """Match an MLP/epsilon only after GINConv has reset its MLP."""
     from torch_geometric.nn import GINConv
     parameter = next(layer.transform.parameters())
     train_epsilon = isinstance(layer.epsilon, nn.Parameter)
@@ -173,7 +173,7 @@ def ordinary_gin_layer(layer):
 
 
 def matched_gin_example(train_epsilon=True):
-    """A changed four-node fixture: outputs, derivatives, then equal SGD steps."""
+    """A four-node example: outputs, derivatives, then equal SGD steps."""
     dtype = torch.float64
     features = torch.tensor([[1., .2], [-.4, 1.1], [.7, -.3], [1.8, .5]],
                             dtype=dtype)
@@ -192,7 +192,7 @@ def matched_gin_example(train_epsilon=True):
     actual = scratch(left, edges)
     expected = ordinary(right, edges)
     torch.testing.assert_close(actual, expected, atol=1e-12, rtol=1e-12)
-    # A declared scalar objective makes every compared derivative meaningful.
+    # One number to differentiate makes every compared derivative meaningful.
     probe = torch.arange(1, actual.numel() + 1, dtype=dtype).reshape_as(actual) / 7
     (actual * probe).sum().backward()
     (expected * probe).sum().backward()

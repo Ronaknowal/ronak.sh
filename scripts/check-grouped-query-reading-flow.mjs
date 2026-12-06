@@ -51,7 +51,7 @@ for(const heads of [4,2,1]) {
     let cache=null;const incremental=test.points.map(point=>{const current=groupedForecast(weights,[point],heads,test.shift,cache);cache=current.cache;return current.predictions[0];});near(incremental,result.predictions,1e-12);near(groupedForecast(weights,test.points,heads,test.shift+100).predictions,result.predictions,1e-12);
   });
 }
-const sources=[`src/learn/data/topics/${id}.jsx`,'src/learn/components/lesson-labs/GroupedQueryFlowFigures.jsx','src/learn/components/lesson-labs/GroupedQueryFlowLabs.jsx','src/learn/components/lesson-labs/grouped-query-flow.css','src/learn/data/grouped-query-reading-fixtures.js','src/learn/data/grouped-query-reading-traces.js','src/learn/data/grouped-query-models.js','src/learn/data/grouped-query-study.js',`public/learn-code/${id}/grouped-attention-cache.py`];
+const sources=[`src/learn/data/topics/${id}.jsx`,...['GqFigures.jsx','GqLabs.jsx','GqForecastLabs.jsx','GqShared.jsx','gq-reader.css'].map(file=>`src/learn/components/lesson-labs/grouped-query-reading-flow/${file}`),'src/learn/data/grouped-query-reading-fixtures.js','src/learn/data/grouped-query-reading-traces.js','src/learn/data/grouped-query-models.js','src/learn/data/grouped-query-study.js',`public/learn-code/${id}/grouped-attention-cache.py`];
 let mathCount=0;
 check('Every literal lesson equation parses as actual KaTeX, including new formal definitions',()=>{
   const tree=parse(fs.readFileSync(sources[0],'utf8'),{sourceType:'module',plugins:['jsx']});

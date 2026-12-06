@@ -1,7 +1,8 @@
-"""Small, offline patch/class-token/distillation study. Run this file to reproduce.
+"""Train a small CNN, a ViT and a distilled ViT on 8x8 handwritten digits.
 
-Requires Python 3.12, NumPy, PyTorch and scikit-learn. No network or GPU access.
-See experiment-contract.md and provenance.md for the declared protocol.
+Requires NumPy, PyTorch and scikit-learn. No network or GPU. Keep the optdigits
+files beside this program. It overwrites study-results.json and vision-models.json.
+See data-provenance.md for the data and the training settings.
 """
 from pathlib import Path
 import copy

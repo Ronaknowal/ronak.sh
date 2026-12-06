@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import {
   FlowLab,
   FlowControls,
@@ -29,6 +29,7 @@ import "./multimodal-tokenization-flow.css";
 const colour = (index) => IDENTITY_COLORS[index % IDENTITY_COLORS.length];
 const vectorText = (values) =>
   `[${values.map((value) => flowNumber(value, 4)).join(", ")}]`;
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 const modalityStyle = (name) => ({ "--mm-colour": MODALITY_COLORS[name] });
 const identityStyle = (index) => ({ "--mm-colour": colour(index) });
 
@@ -181,12 +182,6 @@ function PixelGrid({
             </span>
           ))}
       </div>
-      {onSelectPatch && (
-        <small>
-          Pixels toggle intensity. Choose a labelled patch below to trace its
-          row.
-        </small>
-      )}
     </div>
   );
 }
@@ -340,6 +335,8 @@ export function PatchProjectionLab() {
     setPatchSide(2);
     setSelectedPatch(0);
   }
+  const evenTerms = patch.values.filter((_, index) => index % 2 === 0);
+  const oddTerms = patch.values.filter((_, index) => index % 2 === 1);
   return (
     <FlowLab
       id="mm-patch-projection"
@@ -347,70 +344,21 @@ export function PatchProjectionLab() {
     >
       <Drawing
         name="patch-projection"
-        label="A selected square of pixels becomes an ordered vector and two projected values"
+        label="A 4×4 grayscale image divided into labelled square patches"
       >
-        <div className="mm-grid-2">
-          <PixelGrid
-            values={pixels}
-            label="4×4 image · intensity 0 dark, 1 bright"
-            editable
-            onEdit={(index) =>
-              setPixels((previous) =>
-                previous.map((value, i) => (i === index ? 1 - value : value))
-              )
-            }
-            patchSide={patchSide}
-            selectedPatch={selectedPatch}
-            onSelectPatch={setSelectedPatch}
-          />
-          <div>
-            <PixelGrid
-              values={patch.values}
-              side={patchSide}
-              label={`Selected patch ${patch.id} · ${patchSide}×${patchSide}`}
-            />
-            <Arrow label="row-major: left to right, top to bottom" />
-            <Vector
-              values={patch.values}
-              identity={patch.index}
-              patchId={patch.id}
-              label={`${patch.id}'s flattened row · ${data.vectorWidth} entries`}
-            />
-            <Arrow label="same supplied projection for every patch" />
-            <Vector
-              values={patch.projected}
-              identity={patch.index}
-              patchId={patch.id}
-              label="Output: sum even indices, sum odd indices"
-            />
-            <p className="mm-equation">
-              {patch.values.filter((_, index) => index % 2 === 0).join(" + ") ||
-                "0"}{" "}
-              = {flowNumber(patch.projected[0])}
-              <br />
-              {patch.values.filter((_, index) => index % 2 === 1).join(" + ") ||
-                "0"}{" "}
-              = {flowNumber(patch.projected[1])}
-            </p>
-          </div>
-        </div>
-        <div
-          className="mm-patch-rows"
-          aria-label="Every patch uses the same projection"
-        >
-          {data.patches.map((item) => (
-            <div
-              key={item.id}
-              data-patch-id={item.id}
-              className={item.index === selectedPatch ? "mm-selected-row" : ""}
-              style={identityStyle(item.index)}
-            >
-              <strong>{item.id}</strong>
-              <span>{vectorText(item.values)}</span>
-              <span>→ {vectorText(item.projected)}</span>
-            </div>
-          ))}
-        </div>
+        <PixelGrid
+          values={pixels}
+          label="4×4 image · intensity 0 dark, 1 bright"
+          editable
+          onEdit={(index) =>
+            setPixels((previous) =>
+              previous.map((value, i) => (i === index ? 1 - value : value))
+            )
+          }
+          patchSide={patchSide}
+          selectedPatch={selectedPatch}
+          onSelectPatch={setSelectedPatch}
+        />
       </Drawing>
       <FlowControls>
         <FlowChoice
@@ -423,9 +371,8 @@ export function PatchProjectionLab() {
           value={patchSide}
           onChange={changePatchSide}
         />
-        <FlowChoice
-          label="Trace patch"
-          options={data.patches.map((item) => [item.index, item.id])}
+        <PatchSelect
+          patches={data.patches}
           value={selectedPatch}
           onChange={setSelectedPatch}
         />
@@ -433,19 +380,87 @@ export function PatchProjectionLab() {
           Reset
         </button>
       </FlowControls>
-      <FlowReadout
-        data-model={JSON.stringify({
-          pixels,
-          patchSide,
-          selectedPatch,
-          ...data,
-        })}
+      <div
+        className="mm-patch-rows"
+        data-figure="patch-rows"
+        role="group"
+        aria-label="Every patch, read row-major into one row, uses the same two-output projection"
       >
-        {data.count} patches, each containing {data.vectorWidth} pixels, become{" "}
-        {data.count} vectors of width 2. Dashed white selection follows patch{" "}
-        {patch.id}; its identity hue stays fixed.
-      </FlowReadout>
+        <FlowReadout
+          data-model={JSON.stringify({
+            pixels,
+            patchSide,
+            selectedPatch,
+            ...data,
+          })}
+        >
+          {plural(data.count, "patch", "patches")} of{" "}
+          {plural(data.vectorWidth, "pixel", "pixels")}{" "}
+          {data.count === 1 ? "becomes" : "become"}{" "}
+          {plural(data.count, "vector", "vectors")} of width 2. Each square is read row-major into one row;
+          output 1 sums entries 1, 3, …; output 2 sums entries 2, 4, …
+        </FlowReadout>
+        {data.patches.map((item) => (
+          <div
+            key={item.id}
+            data-patch-id={item.id}
+            className={item.index === selectedPatch ? "mm-selected-row" : ""}
+            style={identityStyle(item.index)}
+          >
+            <span
+              className="mm-patch-swatch"
+              aria-hidden="true"
+              style={{ gridTemplateColumns: `repeat(${patchSide}, 1fr)` }}
+            >
+              {item.values.map((value, index) => {
+                const gray = Math.round(value * 255);
+                return (
+                  <i
+                    key={index}
+                    style={{ backgroundColor: `rgb(${gray}, ${gray}, ${gray})` }}
+                  />
+                );
+              })}
+            </span>
+            <strong>{item.id}</strong>
+            <span>{vectorText(item.values)}</span>
+            <span>→ {vectorText(item.projected)}</span>
+            {item.index === selectedPatch && (
+              <span className="mm-patch-sums">
+                Output 1: {evenTerms.join(" + ")} ={" "}
+                {flowNumber(patch.projected[0])}. Output 2:{" "}
+                {oddTerms.length
+                  ? `${oddTerms.join(" + ")} = ${flowNumber(
+                      patch.projected[1]
+                    )}`
+                  : "no entry 2, so 0"}
+                .
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
     </FlowLab>
+  );
+}
+
+function PatchSelect({ patches, value, onChange }) {
+  const id = useId();
+  return (
+    <label htmlFor={id} className="flow-slider mm-select">
+      <span>Trace patch</span>
+      <select
+        id={id}
+        value={value}
+        onChange={(event) => onChange(Number(event.target.value))}
+      >
+        {patches.map((item) => (
+          <option key={item.id} value={item.index}>
+            {item.id}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
@@ -556,13 +571,13 @@ function Plane({ title, children }) {
       />
       <line x1="34" y1={plotY(0)} x2="262" y2={plotY(0)} className="mm-axis" />
       <line x1={plotX(0)} y1="34" x2={plotX(0)} y2="262" className="mm-axis" />
-      <text x="34" y="282">
+      <text x="34" y="296">
         −1.5
       </text>
-      <text x="244" y="282">
+      <text x="244" y="296">
         1.5
       </text>
-      <text x="147" y="295">
+      <text x="147" y="296">
         x
       </text>
       <text x="3" y="40">
@@ -592,81 +607,47 @@ export function QuantizationLab() {
         name="quantization"
         label="Four fixed dictionary points and a moving encoder feature"
       >
-        <div className="mm-grid-2">
-          <Plane title="Equal-scale nearest-code geometry: four corners at ±1; white circle is the encoder feature">
-            <ArrowLine from={[x, y]} to={result.vector} dashed />
-            {CODEBOOK.map((point, index) => (
-              <g key={index}>
+        <Plane title="Equal-scale nearest-code geometry: four corners at ±1; white circle is the encoder feature">
+          <ArrowLine from={[x, y]} to={result.vector} dashed />
+          {CODEBOOK.map((point, index) => (
+            <g key={index}>
+              <rect
+                data-code-id={index}
+                x={plotX(point[0]) - 5}
+                y={plotY(point[1]) - 5}
+                width="10"
+                height="10"
+                fill={colour(index)}
+              />
+              <text
+                x={plotX(point[0])}
+                y={point[1] > 0 ? 24 : 280}
+                textAnchor="middle"
+                style={{ fill: colour(index) }}
+              >
+                k {index}
+              </text>
+              {index === result.index && (
                 <rect
-                  data-code-id={index}
-                  x={plotX(point[0]) - 5}
-                  y={plotY(point[1]) - 5}
-                  width="10"
-                  height="10"
-                  fill={colour(index)}
+                  x={plotX(point[0]) - 9}
+                  y={plotY(point[1]) - 9}
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="#fff"
+                  strokeDasharray="3 2"
                 />
-                <text
-                  x={plotX(point[0]) + (point[0] < 0 ? -20 : 9)}
-                  y={plotY(point[1]) + (point[1] > 0 ? -12 : 22)}
-                  style={{ fill: colour(index) }}
-                >
-                  k {index}
-                </text>
-                {index === result.index && (
-                  <rect
-                    x={plotX(point[0]) - 9}
-                    y={plotY(point[1]) - 9}
-                    width="18"
-                    height="18"
-                    fill="none"
-                    stroke="#fff"
-                    strokeDasharray="3 2"
-                  />
-                )}
-              </g>
-            ))}
-            <circle
-              cx={plotX(x)}
-              cy={plotY(y)}
-              r="5"
-              fill="#fff"
-              stroke="#111"
-            />
-          </Plane>
-          <div>
-            <p className="mm-label">Squared distance to each labelled code</p>
-            <table className="mm-table">
-              <thead>
-                <tr>
-                  <th>Code</th>
-                  <th>Vector</th>
-                  <th>‖z−e‖²</th>
-                </tr>
-              </thead>
-              <tbody>
-                {CODEBOOK.map((point, index) => (
-                  <tr
-                    key={index}
-                    style={identityStyle(index)}
-                    className={index === result.index ? "mm-selected-row" : ""}
-                  >
-                    <th>k {index}</th>
-                    <td>{vectorText(point)}</td>
-                    <td>{flowNumber(result.distances[index], 4)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <Arrow
-              label={`store integer ${result.index}, then dictionary lookup`}
-            />
-            <Vector
-              values={result.vector}
-              identity={result.index}
-              label={`Retrieved k ${result.index}`}
-            />
-          </div>
-        </div>
+              )}
+            </g>
+          ))}
+          <circle
+            cx={plotX(x)}
+            cy={plotY(y)}
+            r="5"
+            fill="#fff"
+            stroke="#111"
+          />
+        </Plane>
       </Drawing>
       <FlowControls>
         <FlowSlider
@@ -701,6 +682,37 @@ export function QuantizationLab() {
         {flowNumber(result.distance, 4)}. At exact ties the first index wins;
         hues identify entries, not distance.
       </FlowReadout>
+      <div className="mm-lookup" data-figure="quantization-lookup">
+        <p className="mm-label">Squared distance to each labelled code</p>
+        <table className="mm-table">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Vector</th>
+              <th>‖z−e‖²</th>
+            </tr>
+          </thead>
+          <tbody>
+            {CODEBOOK.map((point, index) => (
+              <tr
+                key={index}
+                style={identityStyle(index)}
+                className={index === result.index ? "mm-selected-row" : ""}
+              >
+                <th>k {index}</th>
+                <td>{vectorText(point)}</td>
+                <td>{flowNumber(result.distances[index], 4)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <Arrow label={`store integer ${result.index}, then dictionary lookup`} />
+        <Vector
+          values={result.vector}
+          identity={result.index}
+          label={`Retrieved k ${result.index}`}
+        />
+      </div>
     </FlowLab>
   );
 }
@@ -944,6 +956,26 @@ export function DigitReconstructionFigure() {
       id="mm-digit-reconstruction"
       label="Inspect two actual held-out digit reconstructions from the fixed trained model"
     >
+      {record && (
+        <>
+          <FlowControls>
+            <FlowChoice
+              label="Held-out example"
+              options={record.examples.map((item, index) => [
+                index,
+                `Digit ${item.label} · source ${item.source_index}`,
+              ])}
+              value={selected}
+              onChange={setSelected}
+            />
+          </FlowControls>
+          <FlowReadout>
+            Source {example.source_index}, digit {example.label}, held-out:
+            mean squared pixel error{" "}
+            {flowNumber(example.reconstruction_mse_mean, 6)}.
+          </FlowReadout>
+        </>
+      )}
       <Drawing
         name="digit-reconstruction"
         label="Actual original digit, learned code grid and decoded reconstruction"
@@ -968,10 +1000,13 @@ export function DigitReconstructionFigure() {
         )}
         {example && (
           <>
-            <div className="mm-grid-3 mm-digit-triplet">
+            <div className="mm-digit-triplet">
               <GrayscaleImage grid={example.original_8x8} label="Original" />
-              <div>
-                <p className="mm-label">Encoder → code IDs · 4×4</p>
+              <div className="mm-digit-codes">
+                <p className="mm-label">
+                  Encoder → code IDs · 4×4; the matching dictionary and pixel
+                  decoder turn them into the reconstruction
+                </p>
                 <div className="mm-code-grid">
                   {example.latent_ids_4x4.flat().map((id, index) => (
                     <span
@@ -984,11 +1019,10 @@ export function DigitReconstructionFigure() {
                     </span>
                   ))}
                 </div>
-                <Arrow label="matching dictionary + pixel decoder" />
               </div>
               <GrayscaleImage
                 grid={example.reconstructed_8x8}
-                label="Reconstructed"
+                label="Decoded"
               />
             </div>
             <div className="mm-grayscale-key">
@@ -999,33 +1033,12 @@ export function DigitReconstructionFigure() {
             <p className="mm-note">
               The same grayscale scale applies to both images. Code hues repeat;
               literal IDs identify the learned entries. This is saved output
-              from 30 epochs, not live training.
+              from 30 epochs, not live training: {record.train_images} training
+              and {record.heldout_images} held-out images, seed {record.seed}.
             </p>
           </>
         )}
       </Drawing>
-      {record && (
-        <>
-          <FlowControls>
-            <FlowChoice
-              label="Held-out example"
-              options={record.examples.map((item, index) => [
-                index,
-                `Digit ${item.label} · source ${item.source_index}`,
-              ])}
-              value={selected}
-              onChange={setSelected}
-            />
-          </FlowControls>
-          <FlowReadout>
-            Source {example.source_index}, label {example.label}, held-out
-            split. Mean squared pixel error{" "}
-            {flowNumber(example.reconstruction_mse_mean, 6)}. Fixed run:{" "}
-            {record.train_images} training and {record.heldout_images} held-out
-            images; seed {record.seed}.
-          </FlowReadout>
-        </>
-      )}
     </FlowLab>
   );
 }
@@ -1092,20 +1105,24 @@ export function UtilizationFigure() {
             <title>Fixed product grid: k = i₀ + 3i₁</title>
             {[0, 1, 2].map((i) => (
               <g key={i}>
-                <line
-                  x1="70"
-                  y1={174 - i * 62}
-                  x2="230"
-                  y2={174 - i * 62}
-                  className="mm-grid-line"
-                />
-                <line
-                  x1={70 + i * 80}
-                  y1="50"
-                  x2={70 + i * 80}
-                  y2="174"
-                  className="mm-grid-line"
-                />
+                {[0, 1].map((j) => (
+                  <g key={j}>
+                    <line
+                      x1={86 + j * 80}
+                      y1={174 - i * 62}
+                      x2={134 + j * 80}
+                      y2={174 - i * 62}
+                      className="mm-grid-line"
+                    />
+                    <line
+                      x1={70 + i * 80}
+                      y1={158 - j * 62}
+                      x2={70 + i * 80}
+                      y2={128 - j * 62}
+                      className="mm-grid-line"
+                    />
+                  </g>
+                ))}
                 <text x={70 + i * 80} y="207" textAnchor="middle">
                   {i}
                 </text>
@@ -1163,70 +1180,39 @@ export function ResidualLab() {
         name="residual"
         label="Successive code vectors add to approximate one input feature"
       >
-        <div className="mm-grid-2">
-          <div>
-            <Plane title="Residual quantization in equal-scale coordinates: white input circle, violet selected sum and dashed remaining residual">
-              {result.stages.map((stage, index) => (
-                <ArrowLine
-                  key={stage.level}
-                  from={index === 0 ? [0, 0] : result.stages[index - 1].sum}
-                  to={stage.sum}
-                  stroke={colour(stage.index)}
-                />
-              ))}
-              <ArrowLine from={result.sum} to={[0.8, 0.6]} dashed />
-              <rect
-                x={plotX(result.sum[0]) - 5}
-                y={plotY(result.sum[1]) - 5}
-                width="10"
-                height="10"
-                fill={MODALITY_COLORS.audio}
-              />
-              <circle
-                cx={plotX(0.8)}
-                cy={plotY(0.6)}
-                r="4"
-                fill="#fff"
-                stroke="#111"
-              />
-              <text x={plotX(0) + 8} y={plotY(0) + 19}>
-                origin
-              </text>
-            </Plane>
-            <p className="mm-note">
-              Circle: input z=(.8,.6). Violet square: selected sum. Each
-              coloured segment adds a labelled code vector; dashed white segment
-              is what remains.
-            </p>
-          </div>
-          <div className="mm-residual-stages">
-            {allStages.map((stage) => (
-              <div
-                key={stage.level}
-                className={stage.level === levels ? "mm-selected-row" : ""}
-              >
-                <p className="mm-label">
-                  Stage {stage.level} · book coordinates ±
-                  {flowNumber(1 / 2 ** (stage.level - 1), 2)}
-                </p>
-                <Vector
-                  values={stage.vector}
-                  identity={stage.index}
-                  label={`Chosen local k ${stage.index}`}
-                />
-                <p>
-                  Input residual {vectorText(stage.inputResidual)}
-                  <br />
-                  Sum {vectorText(stage.sum)}
-                  <br />
-                  Remaining {vectorText(stage.residual)}
-                  <br />
-                  Squared error {flowNumber(stage.error, 4)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <Plane title="Residual quantization in equal-scale coordinates: white input circle, violet selected sum and dashed remaining residual">
+          {result.stages.map((stage, index) => (
+            <ArrowLine
+              key={stage.level}
+              from={index === 0 ? [0, 0] : result.stages[index - 1].sum}
+              to={stage.sum}
+              stroke={colour(stage.index)}
+            />
+          ))}
+          <ArrowLine from={result.sum} to={[0.8, 0.6]} dashed />
+          <rect
+            x={plotX(result.sum[0]) - 5}
+            y={plotY(result.sum[1]) - 5}
+            width="10"
+            height="10"
+            fill={MODALITY_COLORS.audio}
+          />
+          <circle
+            cx={plotX(0.8)}
+            cy={plotY(0.6)}
+            r="4"
+            fill="#fff"
+            stroke="#111"
+          />
+          <text x={plotX(0) + 8} y={plotY(0) + 19}>
+            origin
+          </text>
+        </Plane>
+        <p className="mm-note">
+          Circle: input z=(.8,.6). Violet square: selected sum. Each
+          coloured segment adds a labelled code vector; dashed white segment
+          is what remains.
+        </p>
       </Drawing>
       <FlowControls>
         <FlowSlider
@@ -1248,7 +1234,74 @@ export function ResidualLab() {
         {flowNumber(result.error, 4)}. Later-stage calculations stay visible;
         white outline identifies the current depth.
       </FlowReadout>
+      <div className="mm-residual-stages" data-figure="residual-stages">
+        {allStages.map((stage) => (
+          <div
+            key={stage.level}
+            className={stage.level === levels ? "mm-selected-row" : ""}
+          >
+            <p className="mm-label">
+              Stage {stage.level} · book coordinates ±
+              {flowNumber(1 / 2 ** (stage.level - 1), 2)}
+            </p>
+            <Vector
+              values={stage.vector}
+              identity={stage.index}
+              label={`Chosen local k ${stage.index}`}
+            />
+            <p>
+              Input residual {vectorText(stage.inputResidual)}
+              <br />
+              Sum {vectorText(stage.sum)}
+              <br />
+              Remaining {vectorText(stage.residual)}
+              <br />
+              Squared error {flowNumber(stage.error, 4)}
+            </p>
+          </div>
+        ))}
+      </div>
     </FlowLab>
+  );
+}
+
+function RateStep({ value, unit }) {
+  return (
+    <div className="mm-rate-step">
+      <strong>{value}</strong>
+      <span>{unit}</span>
+    </div>
+  );
+}
+
+export function RateStripFigure() {
+  return (
+    <Drawing
+      name="rate-strip"
+      label="One second of 24 kHz audio counted once as language-model positions and once as stored bits"
+      caption="Both budgets start from the same 600 indices per second. Positions count indices; bits count the width used to store each index."
+    >
+      <div className="mm-rate-strip" style={modalityStyle("audio")}>
+        <p className="mm-label">One second of 24 kHz audio</p>
+        <RateStep value="24,000" unit="waveform samples" />
+        <Arrow label="encoder stride 320: one frame per 320 samples" />
+        <RateStep value="75" unit="latent frames" />
+        <Arrow label="× 8 RVQ levels: one index per level per frame" />
+        <RateStep value="600" unit="indices" />
+      </div>
+      <div className="mm-grid-2 mm-rate-budgets">
+        <div style={modalityStyle("audio")}>
+          <p className="mm-label">Position budget · flattened sequence</p>
+          <Arrow label="one index = one language-model position" />
+          <RateStep value="600" unit="positions per second" />
+        </div>
+        <div style={modalityStyle("audio")}>
+          <p className="mm-label">Bit budget · fixed-width storage</p>
+          <Arrow label="× 10 bits per index (K = 1024)" />
+          <RateStep value="6,000" unit="bits per second before entropy coding" />
+        </div>
+      </div>
+    </Drawing>
   );
 }
 
@@ -1265,10 +1318,15 @@ export function AudioOrderingLab() {
         label="Two levels and three frames serialize in time-major or level-major order"
         caption="Hues follow level identity here: level 0 and level 1 use different dictionaries. Each output retains its (frame, level) labels; ordering changes neighbours, not the indices."
       >
+        <p className="mm-label">
+          Frame-by-level matrix · columns f0, f1, f2 are frames 0, 1, 2
+        </p>
         <div className="mm-audio-matrix">
           <span />
           {[0, 1, 2].map((frame) => (
-            <span key={frame}>frame {frame}</span>
+            <span key={frame} className="mm-audio-frame">
+              f{frame}
+            </span>
           ))}
           {AUDIO_MATRIX.flatMap((row, level) => [
             <span key={`label-${level}`} style={identityStyle(level)}>
@@ -1578,7 +1636,7 @@ export function NamespaceFigure() {
           <table className="mm-table">
             <thead>
               <tr>
-                <th>Namespace</th>
+                <th>Range</th>
                 <th>Local</th>
                 <th>Global</th>
               </tr>

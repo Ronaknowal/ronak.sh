@@ -1,8 +1,8 @@
 {
   "environment": {
-    "python": "3.12.14",
-    "numpy": "2.3.5",
-    "torch": "2.14.0+cpu",
+    "python": "3.12.8",
+    "numpy": "2.4.4",
+    "torch": "2.6.0+cu124",
     "platform": "Windows-11-10.0.26200-SP0",
     "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
     "device": "CPU",
@@ -13,7 +13,7 @@
   "input_sha256": {
     "wine.csv": "68386101f5ee41ef2a03d50bb8fe6dc5d4ac86aac31b6e987616be00a8c9c728",
     "split.json": "8204aed7bd9edff16f90355f6640629fc46e0e862820dfc87ba1dce7d3491e73",
-    "experiment-protocol.md": "e9d40df4e70499f3980936dd3ee367a4c53c2bf233843e068f563b8824115032"
+    "experiment-protocol.md": "ffd6ec34588924d08091c834a38f37122fdc69bf675d97086a2b9460f3b201e0"
   },
   "training_mean": [
     13.120416666666666,

@@ -1,7 +1,6 @@
-"""BernoulliRBM fit/transform plus a matched, finite-state probability oracle.
+"""Fit scikit-learn's BernoulliRBM, then check its probabilities by exact enumeration.
 
-Authoring target: NumPy 2.3.5, SciPy 1.18.1, scikit-learn 1.9.1.
-Run beside rbm-study.py. This short constructed fit is not a new digit benchmark.
+Run beside rbm-study.py. The fitting data are four made-up binary patterns.
 """
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
@@ -11,7 +10,7 @@ from sklearn.neural_network import BernoulliRBM
 
 
 def load_mechanisms():
-    # The earlier program's hyphenated download name is not a Python identifier.
+    # A hyphenated file name cannot be imported with a plain import statement.
     spec = spec_from_file_location("rbm_mechanisms", Path(__file__).with_name("rbm-study.py"))
     module = module_from_spec(spec)
     spec.loader.exec_module(module)

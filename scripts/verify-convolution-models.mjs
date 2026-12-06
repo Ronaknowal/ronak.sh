@@ -82,7 +82,7 @@ for (const file of files) {
   if (/\.(jsx|js)$/.test(file)) parse(text.toString(), { sourceType: 'module', plugins: ['jsx'] });
   report.sourceHashes[file] = crypto.createHash('sha256').update(text).digest('hex');
 }
-report.nativeExecution = { python: '3.12.14', torch: '2.14.0+cpu', experiment: 'All twelve fits and fixtures executed from canonical public program; complete JSON equality checked above.', pullbacks: 'Canonical convolution_pullbacks.py executed: dense valid forward/input/weight/bias derivatives, overlapping max/mean pooling, adaptive values/derivatives passed.' };
+report.nativeExecution = { python: '3.12.8', torch: '2.6.0 (CPU)', experiment: 'All twelve fits and mechanism checks executed from canonical public program; complete JSON equality checked above.', pullbacks: 'Canonical convolution_pullbacks.py executed: dense valid forward/input/weight/bias derivatives, overlapping max/mean pooling, adaptive values/derivatives passed.' };
 report.passed = true;
 fs.writeFileSync(reportFile, JSON.stringify(report, null, 2) + '\n');
 console.log(`PASS: ${report.groups.length} substantive convolution author groups; exact full native replay.`);

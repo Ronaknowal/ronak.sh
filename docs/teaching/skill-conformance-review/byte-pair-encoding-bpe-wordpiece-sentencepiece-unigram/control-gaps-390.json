@@ -1,0 +1,343 @@
+[
+ {
+  "i": 0,
+  "title": "White outlines trace next pair e + s (weighted cou",
+  "label": "Completed merges 0",
+  "tag": "INPUT",
+  "changed": 6,
+  "max": 2088,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 169,
+    "txt": "low × 5low</w>lower × 2lower</w>newest ×"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 105,
+    "txt": "15"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 655,
+    "txt": "Last merge: low + er</w>; selected pair "
+   },
+   {
+    "k": "TABLE.",
+    "own": true,
+    "gap": 1155,
+    "txt": "Which neighbors occur most often? Equal "
+   },
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 1244,
+    "txt": "lowest</w>New-word encoding under the cu"
+   },
+   {
+    "k": "TABLE.",
+    "own": true,
+    "gap": 2088,
+    "txt": "Learned merge ranks used by the query"
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "title": "White outlines trace next pair e + s (weighted cou",
+  "label": "Explore overlapping pairs",
+  "tag": "BUTTON",
+  "changed": 4,
+  "max": 671,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 642,
+    "txt": "aaaa × 2aaaa</w>White outlines trace nex"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 153,
+    "txt": "Initial character state Total pieces 10 "
+   },
+   {
+    "k": "TABLE.",
+    "own": true,
+    "gap": 493,
+    "txt": "Which neighbors occur most often? Equal "
+   },
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 671,
+    "txt": "Unseen characters: l, o, w, e, s, t. No "
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "title": "White outlines trace next pair a + a (weighted cou",
+  "label": "Reset corpus and query",
+  "tag": "BUTTON",
+  "changed": 6,
+  "max": 2696,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 0,
+    "txt": "low × 5low</w>lower × 2lower</w>newest ×"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 104,
+    "txt": "0"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 972,
+    "txt": "Initial character state Total pieces 95 "
+   },
+   {
+    "k": "TABLE.",
+    "own": true,
+    "gap": 1312,
+    "txt": "Which neighbors occur most often? Equal "
+   },
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 1852,
+    "txt": "lowest</w>New-word encoding under the cu"
+   },
+   {
+    "k": "TABLE.",
+    "own": true,
+    "gap": 2696,
+    "txt": "Learned merge ranks used by the query"
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "title": "White outlines trace next pair e + s (weighted cou",
+  "label": "Training corpuslow low low low low lower lower new",
+  "tag": "TEXTAREA",
+  "changed": 3,
+  "max": 781,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 310,
+    "txt": "low × 5low</w>lower × 2lower</w>newest ×"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 441,
+    "txt": "Initial character state Total pieces 96 "
+   },
+   {
+    "k": "TABLE.",
+    "own": true,
+    "gap": 781,
+    "txt": "Which neighbors occur most often? Equal "
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "title": "White outlines trace next pair e + s (weighted cou",
+  "label": "Encode a new word",
+  "tag": "INPUT",
+  "changed": 1,
+  "max": 76,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 76,
+    "txt": "lowesta</w>New-word encoding under the c"
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "title": "Each chosen piece reaches a valid next position.",
+  "label": "Word to encode",
+  "tag": "INPUT",
+  "changed": 2,
+  "max": 594,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 0,
+    "txt": "Input spellingabcaGreedy output[UNK]Posi"
+   },
+   {
+    "k": "TABLE.",
+    "own": true,
+    "gap": 594,
+    "txt": "Greedy decisions, including a failed att"
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "title": "Each chosen piece reaches a valid next position.",
+  "label": "Vocabulary pieces (comma separated)a, ab, ##b, ##b",
+  "tag": "TEXTAREA",
+  "changed": 2,
+  "max": 319,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 207,
+    "txt": "Input spellingabcGreedy output[UNK]Posit"
+   },
+   {
+    "k": "TABLE.",
+    "own": true,
+    "gap": 319,
+    "txt": "Greedy decisions, including a failed att"
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "title": "A suffix failed, so the entire word becomes [UNK].",
+  "label": "Remove ##c",
+  "tag": "BUTTON",
+  "changed": 0,
+  "max": 0,
+  "maxOut": 0,
+  "gaps": []
+ },
+ {
+  "i": 8,
+  "title": "A suffix failed, so the entire word becomes [UNK].",
+  "label": "Reset word and vocabulary",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 531,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 531,
+    "txt": "Input spellingabcGreedy outputab##cPosit"
+   },
+   {
+    "k": "TABLE.",
+    "own": true,
+    "gap": 2,
+    "txt": "Greedy decisions, including a failed att"
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "title": "Positions lie between letters; edges spell the let",
+  "label": "Whole-piece probability (%) 60",
+  "tag": "INPUT",
+  "changed": 3,
+  "max": 273,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 110,
+    "txt": "abab012ab: weight 0.9999.9975% share amo"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "99"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 273,
+    "txt": "p(a) = p(b) = 0.005; p(ab) = 0.99. Total"
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "title": "Positions lie between letters; edges spell the let",
+  "label": "Include ab in the vocabulary",
+  "tag": "INPUT",
+  "changed": 3,
+  "max": 843,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 430,
+    "txt": "ab012a | b: weight 0.25100% share among "
+   },
+   {
+    "k": "svg.subword-lattice",
+    "own": true,
+    "gap": 843,
+    "txt": "The a edge goes from position 0 to 1, b "
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 0,
+    "txt": "p(a) = p(b) = 0.5; ab is absent. Only th"
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "title": "Positions lie between letters; edges spell the let",
+  "label": "Reset probabilities and vocabulary",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 338,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.subword-figure",
+    "own": true,
+    "gap": 338,
+    "txt": "abab012ab: weight 0.693.75% share among "
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 238,
+    "txt": "60"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 16,
+    "txt": "p(a) = p(b) = 0.2; p(ab) = 0.6. Total pa"
+   }
+  ]
+ }
+]

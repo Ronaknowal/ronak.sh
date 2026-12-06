@@ -140,3 +140,22 @@
   .vocabulary-lesson .vocabulary-converge { justify-items: start; text-align: left; margin-top: 1rem; }
   .vocabulary-lesson .vocabulary-merge-sequence > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
 }
+.vocabulary-lesson .vocabulary-probability-strip > span > span { white-space: nowrap; }
+/* The matrix tables sit in columns of very different widths (side by side at 1280, full width at 390).
+   When a table is narrow its three value cells take their own full-width line under ID and piece,
+   pieces stay whole words, and the values never run into each other. */
+.vocabulary-lesson .vocabulary-matrix-table { container-type: inline-size; }
+.vocabulary-lesson .vocabulary-output-path > div:first-child .vocabulary-vector { grid-template-columns: minmax(0, 3.5em); }
+@container (max-width: 20em) {
+  .vocabulary-lesson .vocabulary-matrix-table > div { grid-template-columns: 1.5em minmax(0, 1fr); row-gap: .3rem; }
+  .vocabulary-lesson .vocabulary-matrix-table > div > .vocabulary-vector { grid-column: 1 / -1; font-size: .85em; }
+  .vocabulary-lesson .vocabulary-matrix-table > .vocabulary-matrix-header > span:last-child { grid-column: 1 / -1; }
+  .vocabulary-lesson .vocabulary-matrix-table bdi { overflow-wrap: normal; justify-self: start; }
+  .vocabulary-lesson .vocabulary-matrix-table .vocabulary-vector > span { white-space: nowrap; }
+}
+/* Phone widths (32 px default font included): whole-word pieces and unsplit percentages. */
+@media (max-width: 600px) {
+  .vocabulary-lesson .vocabulary-choice-row .vocabulary-piece, .vocabulary-lesson .vocabulary-reuse-drawing .vocabulary-piece { overflow-wrap: normal; }
+  .vocabulary-lesson .vocabulary-reuse-drawing { grid-template-columns: min-content 2.5em minmax(0, 1fr); }
+  .vocabulary-lesson .vocabulary-probability-strip > span { font-size: .8em; }
+}

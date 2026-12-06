@@ -1,22 +1,39 @@
-.rwkv-reading-flow .rwkv-flow-drawing { margin: 1.5rem 0 1.1rem; }
-.rwkv-reading-flow .rwkv-flow-scroll { overflow-x: auto; max-width: 100%; }
-.rwkv-reading-flow .rwkv-flow-drawing svg { display: block; width: min(100%, 35rem); min-width: 35rem; height: auto; margin-inline: auto; overflow: visible; }
-.rwkv-reading-flow .rwkv-flow-scroll-hint { color: #bbb; font-size: .9rem; line-height: 1.6; }
-@container (min-width: 35rem) { .rwkv-reading-flow .rwkv-flow-scroll-hint { display: none; } }
-.rwkv-reading-flow .rwkv-flow-drawing text { font-family: var(--font-mono, monospace); font-size: 12px; }
-.rwkv-reading-flow .rwkv-flow-drawing text.small { font-size: 10px; }
-.rwkv-reading-flow .rwkv-flow-drawing figcaption { color: var(--text-secondary, #bbb); font-size: .9rem; line-height: 1.6; margin-top: .7rem; }
-.rwkv-reading-flow .rwkv-flow-select { display: flex; flex-direction: column; gap: .4rem; }
-.rwkv-reading-flow .rwkv-flow-select select { min-height: max(44px, 2.75rem); max-width: 100%; background: #111; color: #ddd; border: 1px solid #666; border-radius: 2px; padding: .5rem; font: inherit; }
-.rwkv-reading-flow .flow-controls button { min-height: 44px; }
-.rwkv-reading-flow .flow-controls input { min-height: max(44px, 2.75rem); }
-.rwkv-reading-flow :is(button, select, input):focus-visible { outline: 2px solid #e4b752; outline-offset: 3px; }
-.rwkv-reading-flow .flow-lab { border: 0; background: transparent; padding: 0; }
-.rwkv-reading-flow .rwkv-flow-table { max-width: 100%; overflow: auto; }
-.rwkv-reading-flow .rwkv-flow-table table { border-collapse: collapse; min-width: 26rem; width: 100%; }
-.rwkv-reading-flow .rwkv-flow-table :is(th,td) { padding: .6rem .7rem; text-align: left; border-bottom: 1px solid #333; font-variant-numeric: tabular-nums; }
-.rwkv-reading-flow .rwkv-flow-table caption { text-align: left; margin-bottom: .5rem; color: #bbb; }
-.rwkv-reading-flow .rwkv-flow-table th { color: #e4b752; }
+/* RWKV lesson: inline drawings, equations, labs and tables. Colours are declared in RwkvShared.jsx. */
+.rwkv-reading-flow { color: #e0ddd6; min-width: 0; overflow-wrap: break-word; }
+.rwkv-reading-flow li { margin: .5rem 0; line-height: 1.75; }
+
+.rwkv-reading-flow .rwkv-equation { max-width: 100%; min-width: 0; }
+.rwkv-reading-flow .rwkv-equation .katex-display { margin: .8em 0; overflow: visible; }
+.rwkv-reading-flow .rwkv-equation .katex-html { overflow: visible; }
+
+.rwkv-reading-flow .rwkv-figure { margin: 1.6rem 0 1.3rem; min-width: 0; max-width: 100%; }
+.rwkv-reading-flow .rwkv-figure figcaption { font-size: .95rem; line-height: 1.7; margin-top: .6rem; color: #bab6ad; }
+.rwkv-reading-flow .rwkv-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .5rem 0; }
+.rwkv-reading-flow .rwkv-canvas svg { display: block; margin-inline: auto; max-width: none; overflow: visible; }
+.rwkv-reading-flow .rwkv-canvas text { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-size: inherit; paint-order: stroke; stroke: #070707; stroke-width: 3px; stroke-linejoin: round; }
+.rwkv-reading-flow .rwkv-panel-title { margin: .9rem 0 .2rem; line-height: 1.6; font-weight: 600; color: #ece8df; text-align: center; }
+.rwkv-reading-flow .rwkv-plot-note { margin: .3rem 0; font-size: .95rem; line-height: 1.6; color: #bab6ad; text-align: center; }
+.rwkv-reading-flow .rwkv-key { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; margin: .4rem 0; font-size: .95rem; line-height: 1.6; color: #cfcbc2; }
+.rwkv-reading-flow .rwkv-key > span { display: inline-flex; align-items: center; gap: .45rem; min-width: 0; }
+.rwkv-reading-flow .rwkv-key svg { flex: none; }
 .rwkv-reading-flow .rwkv-drag-point { cursor: grab; touch-action: none; }
-.rwkv-reading-flow .rwkv-flow-drawing svg :is(line,polyline,path) { vector-effect: non-scaling-stroke; }
-@media (max-width: 420px) { .rwkv-reading-flow .flow-controls { align-items: stretch; } }
+
+.rwkv-reading-flow .flow-controls button { min-height: 2.75rem; }
+.rwkv-reading-flow .flow-choice button { min-width: 2.75rem; }
+.rwkv-reading-flow .rwkv-select { display: grid; gap: .4rem; flex: 1 1 100%; min-width: 0; color: #bab6ad; font-size: .9rem; }
+.rwkv-reading-flow .rwkv-select select { width: min(100%, 24rem); min-height: 2.75rem; padding-inline: .4rem; }
+
+.rwkv-reading-flow .rwkv-table { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.rwkv-reading-flow .rwkv-table table { border-collapse: collapse; width: 100%; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.rwkv-reading-flow :is(.rwkv-table caption, .rwkv-table-caption) { text-align: left; margin: 0; padding-bottom: .5rem; line-height: 1.6; color: #ece8df; font-weight: 600; }
+.rwkv-reading-flow .rwkv-table :is(th, td) { border-bottom: 1px solid #35322d; padding: .5rem .6rem; text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: normal; }
+.rwkv-reading-flow .rwkv-table thead th { color: #bab6ad; }
+.rwkv-reading-flow .rwkv-cards ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr); }
+.rwkv-reading-flow .rwkv-cards li { border-left: 2px solid #4a4640; padding-left: .8rem; margin: 0; min-width: 0; }
+.rwkv-reading-flow .rwkv-cards dl { margin: 0; }
+.rwkv-reading-flow .rwkv-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.6; }
+.rwkv-reading-flow .rwkv-cards dt { color: #bab6ad; }
+.rwkv-reading-flow .rwkv-cards dt:not([data-question])::after { content: ':'; }
+.rwkv-reading-flow .rwkv-cards dd { margin: 0; min-width: 0; }
+.rwkv-reading-flow .rwkv-more button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; min-height: 2.75rem; padding: .3rem .7rem; cursor: pointer; }
+.rwkv-reading-flow :is(button, select, input, summary, a):focus-visible { outline: 2px solid #e4b752; outline-offset: 3px; }

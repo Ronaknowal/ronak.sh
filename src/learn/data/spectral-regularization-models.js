@@ -81,7 +81,7 @@ export function convolution(kernel,mode,input,stride=mode==='disjoint'?2:1) {
     row[start]=kernel[0];row[(start+1)%n]=kernel[1];return row;
   });
   const kernelNorm=norm(kernel),operatorNorm=smallOperatorNorm(matrix);
-  return {matrix,kernelNorm,operatorNorm,normalizedNorm:kernelNorm>1e-12?operatorNorm/kernelNorm:0,output:matvec(matrix,input.slice(0,n)),zero:kernelNorm<=1e-12};
+  return {matrix,stride,kernelNorm,operatorNorm,normalizedNorm:kernelNorm>1e-12?operatorNorm/kernelNorm:0,output:matvec(matrix,input.slice(0,n)),zero:kernelNorm<=1e-12};
 }
 export function penaltyValue(r,kind='target-one',strength=1) {
   return strength*(kind==='zero'?r*r:kind==='one-sided'?Math.max(0,r-1)**2:(r-1)**2);

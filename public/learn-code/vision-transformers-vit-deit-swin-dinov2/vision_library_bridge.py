@@ -1,6 +1,7 @@
-"""Swin V1 parameter/layout bridge to torchvision 0.29; native checked 27 September 2026.
+"""Copy the weights of our Swin operations into torchvision and compare.
 
-Keep vision-mechanisms.py beside this program. No pretrained download or fitting.
+Run: python vision_library_bridge.py with vision-mechanisms.py beside it.
+Needs PyTorch and a matching torchvision. Nothing is downloaded or trained.
 """
 import importlib.util
 from pathlib import Path
@@ -22,7 +23,7 @@ def main():
     with torch.no_grad():
         manual.relative_bias.copy_(torch.randn_like(manual.relative_bias)*.1)
         library.relative_position_bias_table.copy_(manual.relative_bias.T)
-    # Divisible dimensions isolate the shared operator. Padding policies differ.
+    # 6x9 divides into 3x3 windows, so padding (which differs) plays no part.
     x = torch.randn(1, 6, 9, 4, dtype=torch.float64, requires_grad=True)
     y = x.detach().clone().requires_grad_()
     ours, theirs = manual(x), library(y)

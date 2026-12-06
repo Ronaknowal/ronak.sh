@@ -27,9 +27,9 @@ function CompactPredictions() {
   return <div className="clm-compact-predictions"><p>position · input → next target</p>{inputs.map((text, index) => <div className="clm-step" key={text}><span>i = {index}</span><Token text={text} /><span>→</span><Token text={targets[index]} /></div>)}</div>;
 }
 function Matrix({ mask, row = null, labels, caption }) {
-  return <Scroll label={caption}><table className="clm-matrix"><caption>{caption}</caption><thead><tr><th scope="col">query ↓ / key →</th>{mask.map((_, index) => <th scope="col" key={index}>{labels?.[index] || index}</th>)}</tr></thead>
+  return <><p className="clm-matrix-title" aria-hidden="true">{caption}</p><Scroll label={caption}><table className="clm-matrix" aria-label={caption}><thead><tr><th scope="col">query ↓ / key →</th>{mask.map((_, index) => <th scope="col" key={index}>{labels?.[index] || index}</th>)}</tr></thead>
     <tbody>{mask.map((entries, index) => <tr key={index} data-selected={row === index}><th scope="row">{labels?.[index] || index}</th>{entries.map((allowed, col) => <td key={col} data-allowed={allowed} aria-label={`row ${index}, column ${col}: ${allowed ? 'allowed' : 'blocked'}`}>{allowed ? '1' : '—'}</td>)}</tr>)}</tbody>
-  </table></Scroll>;
+  </table></Scroll></>;
 }
 
 export function DistributionFigure() {
@@ -86,6 +86,7 @@ export function LossLab() {
     <Figure name="loss" label="Logits become probabilities and loss derivatives">
       <ProbabilityBars probabilities={result.probabilities} target={target} />
       <p>Observed target: <strong style={{ color: CLM_TOKENS[target].color }}>{CLM_TOKENS[target].text}</strong>. −ln p = <strong>{flowNumber(result.loss)}</strong> nats.</p>
+      <p className="clm-loss-summary">Target probability <strong>{flowNumber(result.probabilities[target])}</strong> · one-target perplexity <strong>{flowNumber(Math.exp(result.loss))}</strong> · the four derivatives sum to <strong>{flowNumber(result.gradient.reduce((sum, value) => sum + value, 0))}</strong>.</p>
       <p className="clm-muted">Gradient ∂loss/∂logit · −1 ← 0 → +1</p>
       {result.gradient.map((value, index) => <div className="clm-gradient-row" key={index} style={style(CLM_TOKENS[index].color)}>
         <span className="clm-bar-name">{CLM_TOKENS[index].text}</span><div className="clm-gradient-track"><div className="clm-gradient-mark" style={{ left: `${value < 0 ? 50 + value * 50 : 50}%`, width: `${Math.abs(value) * 50}%` }} /></div><span>{flowNumber(value, 3)}</span>
@@ -93,11 +94,20 @@ export function LossLab() {
       <figcaption>Gradient descent subtracts this derivative: the negative target derivative raises its logit; positive derivatives lower the alternatives.</figcaption>
     </Figure>
     <div className="clm-inputs">{CLM_TOKENS.map((token, index) => <label key={token.text} style={style(token.color)}>{token.text} logit<input type="number" min={-20} max={20} step={.1} value={logits[index]} onChange={event => update(index, event.target.valueAsNumber)} /></label>)}</div>
-    <FlowControls><FlowChoice label="Observed token" value={target} onChange={setTarget} options={CLM_TOKENS.map((token, index) => [index, token.text])} />
-      <button type="button" onClick={() => setLogits([0, 0, 0, 0])}>Uniform logits</button><button type="button" onClick={() => { setLogits([...DEFAULT_LOGITS]); setTarget(0); }}>Reset loss</button>
-    </FlowControls>
-    <FlowReadout>Target probability {flowNumber(result.probabilities[target])}; one-target perplexity {flowNumber(Math.exp(result.loss))}. The four derivatives sum to {flowNumber(result.gradient.reduce((sum, value) => sum + value, 0))}.</FlowReadout>
+    <FlowControls><button type="button" onClick={() => setLogits([0, 0, 0, 0])}>Uniform logits</button><button type="button" onClick={() => { setLogits([...DEFAULT_LOGITS]); setTarget(0); }}>Reset loss</button></FlowControls>
+    <FlowControls><FlowChoice label="Observed token" value={target} onChange={setTarget} options={CLM_TOKENS.map((token, index) => [index, token.text])} /></FlowControls>
   </FlowLab>;
+}
+
+export function PerplexityFigure() {
+  const mean = 1 / Math.sqrt(8);
+  const choices = [mean, mean, 1 - 2 * mean];
+  return <Figure name="perplexity" label="Perplexity as an effective number of equally likely choices" caption="Bar length is probability on a common 0–1 scale. The geometric mean of the two observed probabilities is 1/√8 ≈ 0.354; about 2.83 choices of that size fill the whole unit line, so the perplexity is √8 ≈ 2.83.">
+    <div className="clm-ppl">
+      {[['Observed target 1: p = 1/2', .5, '#c084fc'], ['Observed target 2: p = 1/4', .25, '#60a5fa'], ['Geometric mean: √(1/2 × 1/4) = 1/√8 ≈ 0.354', mean, '#e2b55a']].map(([text, value, color]) => <div className="clm-ppl-row" key={text} style={style(color)}><span>{text}</span><div className="clm-ppl-track"><div className="clm-ppl-fill" style={{ width: `${100 * value}%` }} /></div></div>)}
+      <div className="clm-ppl-row" style={style('#e2b55a')}><span>Equal choices of size 0.354 in the unit line: 1 ÷ (1/√8) = √8 ≈ 2.83</span><div className="clm-ppl-track">{choices.map((value, index) => <div className="clm-ppl-choice" key={index} data-partial={index === 2} style={{ width: `${100 * value}%` }} />)}</div></div>
+    </div>
+  </Figure>;
 }
 
 export function LossMaskLab() {
@@ -106,26 +116,26 @@ export function LossMaskLab() {
   const rows = [['A0', 'the', .5], ['A1', 'EOS', .5], ['B0', 'cat', .25], ['B1', 'EOS', .25]];
   return <FlowLab label="Choose which targets contribute to the loss">
     <Figure name="loss-mask" label="Individual target losses and their denominator" caption="These four assigned target probabilities are a controlled example. Padding contributes neither a loss nor a count; a real EOS contributes both.">
-      <Scroll label="Target eligibility and individual losses"><table className="clm-loss-table"><thead><tr><th>Score?</th><th>Position</th><th>Target</th><th>p(target)</th><th>Contribution</th></tr></thead><tbody>
-        {rows.map(([position, text, probability], index) => <tr key={position}><td><input type="checkbox" aria-label={`Score ${position} ${text}`} checked={enabled[index]} onChange={() => setEnabled(values => values.map((value, i) => i === index ? !value : value))} /></td><td>{position}</td><td><Token text={text} /></td><td>{probability}</td><td>{enabled[index] ? flowNumber(result.losses[index]) : 'excluded'}</td></tr>)}
-        <tr><td><input type="checkbox" disabled checked={false} aria-label="Padding is always excluded" readOnly /></td><td>B2</td><td><Token text="PAD" /></td><td>—</td><td>excluded</td></tr>
-      </tbody></table></Scroll>
-      <p><strong>{flowNumber(result.sum)}</strong> nats ÷ <strong>{result.count}</strong> targets → <strong>{flowNumber(result.mean)}</strong> nats/target</p>
+      <div className="clm-mask-wrap"><table className="clm-loss-table clm-mask-table"><thead><tr><th scope="col">Score · position · target</th><th scope="col">p</th><th scope="col">−ln p (nats)</th></tr></thead><tbody>
+        {rows.map(([position, text, probability], index) => <tr key={position}><td><label className="clm-mask-pick"><input type="checkbox" aria-label={`Score ${position} ${text}`} checked={enabled[index]} onChange={() => setEnabled(values => values.map((value, i) => i === index ? !value : value))} /><span>{position}</span><Token text={text} /></label></td><td>{probability}</td><td>{enabled[index] ? flowNumber(result.losses[index]) : 'excluded'}</td></tr>)}
+        <tr><td><span className="clm-mask-pick"><input type="checkbox" disabled checked={false} aria-label="Padding is always excluded" readOnly /><span>B2</span><Token text="PAD" /></span></td><td>—</td><td>excluded</td></tr>
+      </tbody></table></div>
+      <p><strong>{flowNumber(result.sum)}</strong> nats ÷ <strong>{result.count}</strong> targets → {result.count ? <><strong>{flowNumber(result.mean)}</strong> nats/target; perplexity = exp(mean) = <strong>{flowNumber(result.perplexity)}</strong></> : <><strong>—</strong> (no mean, no perplexity; skip the optimizer step)</>}</p>
     </Figure>
     <FlowControls><button type="button" onClick={() => setEnabled([false, false, false, false])}>Exclude all</button><button type="button" onClick={() => setEnabled([true, true, true, true])}>Restore all</button></FlowControls>
-    <FlowReadout>{result.count ? <>Perplexity = exp(mean) = <strong>{flowNumber(result.perplexity)}</strong>. Exclusions change both numerator and denominator.</> : 'No eligible targets: mean and perplexity are undefined. Skip the optimizer step.'}</FlowReadout>
+    <FlowReadout>Exclusions change both numerator and denominator. With no eligible targets there is no mean or perplexity to report, so the optimizer step is skipped.</FlowReadout>
   </FlowLab>;
 }
 
 export function PackingLab() {
   const [independent, setIndependent] = useState(false);
-  const labels = ['BOSₐ', 'A', 'EOSₐ', 'BOSᵦ', 'B', 'EOSᵦ'];
+  const labels = ['BOS·A', 'A', 'EOS·A', 'BOS·B', 'B', 'EOS·B'];
   return <FlowLab label="Compare continuous and independent document packing">
-    <Figure name="packing" label="Packed documents with attention and boundary targets" caption="Document membership is shown by brackets and labels. EOS remains an end-token identity in both documents; it is not an attention reset operation.">
+    <Figure name="packing" label="Packed documents with attention and boundary targets" caption="Document membership is shown by the doc A/doc B rows and the matrix labels. EOS remains an end-token identity in both documents; it is not an attention reset operation.">
       <div className="clm-documents">{['A', 'B'].map(doc => <div className="clm-document" key={doc}><span>doc {doc}:</span><Token text="BOS" /><Token text={doc} /><Token text="EOS" /></div>)}</div>
       <Matrix mask={packedMask(independent)} labels={labels} caption="Packed visibility: query rows × key columns" />
-      <p>Across the boundary: EOSₐ → BOSᵦ is <strong>{independent ? 'excluded from loss' : 'a scored next-token transition'}</strong>.</p>
-      <p>Other scored pairs: BOSₐ → A → EOSₐ; BOSᵦ → B → EOSᵦ.</p>
+      <p>Across the boundary: EOS·A → BOS·B is <strong>{independent ? 'excluded from loss' : 'a scored next-token transition'}</strong>.</p>
+      <p>Other scored pairs: BOS·A → A → EOS·A; BOS·B → B → EOS·B.</p>
     </Figure>
     <FlowControls><FlowChoice label="Training objective" value={independent} onChange={setIndependent} options={[[false, 'Continuous stream'], [true, 'Independent documents']]} /></FlowControls>
     <FlowReadout>{independent ? 'The second triangle cannot read the first document. Excluding the boundary target and blocking cross-document attention enforce the independent-document objective.' : 'The second document can read the first. EOS tells the model a boundary occurred, but the lower-left attention entries remain allowed.'}</FlowReadout>
@@ -140,12 +150,12 @@ export function DecoderFigure() {
     <div className="clm-architecture">
       <div className="clm-tensor-row"><Token text="IDs" /><span>lookup + position →</span><Tensor /><span>T × d</span></div>
       <span>↓</span>
-      <div className="clm-residual"><span>LayerNorm → Q, K, V projections</span><div className="clm-branches">{['Q', 'K', 'V'].map(name => <div key={name}><span>{name}: T × d</span><Tensor color="#e2b55a" /></div>)}</div>
+      <div className="clm-residual"><span className="clm-sublayer">Attention sublayer</span><span>LayerNorm → Q, K, V projections</span><div className="clm-branches">{['Q', 'K', 'V'].map(name => <div key={name}><span>{name}: T × d</span><Tensor color="#e2b55a" /></div>)}</div>
         <span>QKᵀ / √dₕ → causal mask → softmax</span><Matrix mask={objectiveMask('causal')} caption="Per-head attention T × T (T = 4 sketch)" />
         <span>weights × V → join heads → projection</span><div className="clm-tensor-row"><Tensor /><span>⊕ add original hidden stream</span></div>
       </div>
       <span>↓ T × d</span>
-      <div className="clm-residual"><span>LayerNorm → token-local MLP</span><div className="clm-tensor-row"><Tensor rows={1} cols={2} /><span>→</span><Tensor rows={1} cols={8} color="#c084fc" /><span>→</span><Tensor rows={1} cols={2} /></div><span>d → 4d + GELU → d · each row separately</span><span>⊕ add original hidden stream</span></div>
+      <div className="clm-residual"><span className="clm-sublayer">MLP sublayer</span><span>LayerNorm → token-local MLP</span><div className="clm-tensor-row clm-mlp-row"><Tensor rows={1} cols={2} /><span>→</span><Tensor rows={1} cols={8} color="#c084fc" /><span>→</span><Tensor rows={1} cols={2} /></div><span>d → 4d + GELU → d · each row separately</span><span>⊕ add original hidden stream</span></div>
       <span>↓ repeat blocks → final LayerNorm</span>
       <div className="clm-tensor-row"><Tensor /><span>× Wᵤ →</span><Tensor cols={6} color="#f472b6" /><span>T × V logits</span></div>
     </div>
@@ -170,24 +180,43 @@ export function StudyFigure() {
   if (state.error) return <div role="alert">The saved study could not load. <button type="button" onClick={() => setAttempt(value => value + 1)}>Retry study</button></div>;
   if (!state.data) return <p role="status">Loading the saved CPU study…</p>;
   const data = state.data;
-  const x = step => 65 + step / 300 * 485;
-  const y = loss => 225 - (loss - 2) / 2.5 * 190;
+  const x = step => 50 + step / 300 * 350;
+  const y = loss => 240 - (loss - 2) / 2.5 * 190;
   const points = split => data.history.map(point => `${x(point.step)},${y(point[split].mean_nats)}`).join(' ');
-  return <Figure name="study" label="Measured train and heldout loss versus updates" caption="Saved run: seed 17, 300 CPU updates. Blue=train, rose=heldout; dashed grey=heldout bigram baseline. All losses are natural-log nats per scored character.">
+  const legend = [['train', '#60a5fa', null, 4.25], ['heldout', '#f472b6', null, 3.75], ['heldout bigram', '#bbb', '6 5', 3.25]];
+  return <Figure name="study" label="Measured train and heldout loss versus updates" caption="Saved run: seed 17, 300 CPU updates. Blue = train, rose = heldout; dashed grey = heldout bigram baseline. All losses are natural-log nats per scored character.">
     <div className="clm-study-data"><span>Train: {data.train_characters.toLocaleString()} characters</span><span>Heldout: {data.heldout_characters.toLocaleString()} characters</span><span>{data.heldout_unknown} heldout unknown · {data.vocabulary} IDs</span></div>
-    <Scroll label="Measured loss chart"><svg className="clm-chart" viewBox="0 0 620 300" role="img" aria-label="Train and heldout loss decline; heldout ends at 2.521 above bigram 2.497">
-      {[2, 2.5, 3, 3.5, 4, 4.5].map(loss => <g key={loss}><line x1={65} x2={550} y1={y(loss)} y2={y(loss)} stroke="#444" /><text x={52} y={y(loss) + 5} textAnchor="end">{loss}</text></g>)}
-      {[0, 100, 200, 300].map(step => <text key={step} x={x(step)} y={255} textAnchor="middle">{step}</text>)}
-      <text x={310} y={282} textAnchor="middle">training updates</text><text x={65} y={20}>nats / character ↓ better</text>
-      <line x1={65} x2={550} y1={y(data.bigram.mean_nats)} y2={y(data.bigram.mean_nats)} stroke="#bbb" strokeDasharray="6 5" />
+    <svg className="clm-chart" viewBox="0 0 420 300" role="img" aria-label="Train and heldout loss decline; heldout ends at 2.521 above bigram 2.497">
+      {[2, 2.5, 3, 3.5, 4, 4.5].map(loss => <g key={loss}><line x1={50} x2={400} y1={y(loss)} y2={y(loss)} stroke="#444" /><text x={42} y={y(loss) + 5} textAnchor="end">{loss}</text></g>)}
+      {[0, 100, 200, 300].map(step => <text key={step} x={x(step)} y={262} textAnchor="middle">{step}</text>)}
+      <text x={225} y={290} textAnchor="middle">training updates</text><text x={50} y={24}>nats / character ↓ better</text>
+      <line x1={50} x2={400} y1={y(data.bigram.mean_nats)} y2={y(data.bigram.mean_nats)} stroke="#bbb" strokeDasharray="6 5" />
       <polyline points={points('train')} className="clm-train" strokeWidth={3} /><polyline points={points('heldout')} className="clm-heldout" strokeWidth={3} />
       {data.history.map(point => <g key={point.step}><circle cx={x(point.step)} cy={y(point.train.mean_nats)} r={4} fill="#60a5fa" /><circle cx={x(point.step)} cy={y(point.heldout.mean_nats)} r={4} fill="#f472b6" /></g>)}
-    </svg></Scroll>
-    <Scroll label="Exact measured loss table"><table className="clm-loss-table"><thead><tr><th>Update</th><th>Train nats/char</th><th>Heldout nats/char</th><th>Heldout targets</th></tr></thead><tbody>{data.history.map(point => <tr key={point.step}><td>{point.step}</td><td>{flowNumber(point.train.mean_nats)}</td><td>{flowNumber(point.heldout.mean_nats)}</td><td>{point.heldout.targets}</td></tr>)}</tbody></table></Scroll>
+      {legend.map(([name, color, dash, level]) => <g key={name}><line x1={236} x2={264} y1={y(level) - 5} y2={y(level) - 5} stroke={color} strokeWidth={3} strokeDasharray={dash || undefined} /><text x={272} y={y(level)}>{name}</text></g>)}
+    </svg>
+    <Scroll label="Exact measured loss table"><table className="clm-loss-table clm-cards"><thead><tr><th>Update</th><th>Train nats/char</th><th>Heldout nats/char</th><th>Heldout targets</th></tr></thead><tbody>{data.history.map(point => <tr key={point.step}><td data-label="Update">{point.step}</td><td data-label="Train nats/char">{point.train.mean_nats.toFixed(6)}</td><td data-label="Heldout nats/char">{point.heldout.mean_nats.toFixed(6)}</td><td data-label="Heldout targets">{point.heldout.targets}</td></tr>)}</tbody></table></Scroll>
     <p>Heldout bigram: <strong>{flowNumber(data.bigram.mean_nats)}</strong> nats/character. Its lower loss wins this comparison.</p>
     <p>Greedy sample, unedited:</p><div className="clm-sample">{data.greedy}</div>
     <p>Sampling at temperature 1, unedited:</p><div className="clm-sample">{data.sample_temperature_1}</div>
   </Figure>;
+}
+
+const GREEDY_BRANCHES = [
+  { name: 'A', title: 'A · greedy first', color: '#e2b55a', first: '0.6', leaves: [['A₁', '0.5', '0.6 × 0.5', '= 0.30'], ['A₂', '0.5', '0.6 × 0.5', '= 0.30']] },
+  { name: 'B', title: 'B', color: '#60a5fa', first: '0.4', leaves: [['B₁ · best path', '0.9', '0.4 × 0.9', '= 0.36'], ['B₂', '0.1', '0.4 × 0.1', '= 0.04']] },
+];
+function GreedyBranch({ name, title, color, first, leaves }) {
+  const [left, right] = leaves;
+  const description = `From the same prefix, ${name} has probability ${first}. Its continuations ${left[0]} and ${right[0]} have probabilities ${left[1]} and ${right[1]}, giving path probabilities ${left[3].slice(2)} and ${right[3].slice(2)}.`;
+  return <svg className="clm-tree" viewBox="0 0 300 256" role="img" aria-label={description}>
+    <g fill="none" strokeWidth="2" stroke={color}><path d="M150 30 L150 78 M150 108 L75 170 M150 108 L225 170" /></g>
+    <g textAnchor="middle"><text className="clm-tree-root" x="150" y="20">same prefix</text>
+      <g fill={color}><text x="160" y="60" textAnchor="start">{first}</text><text x="150" y="98">{title}</text>
+        <text x="100" y="135" textAnchor="end">{left[1]}</text><text x="200" y="135" textAnchor="start">{right[1]}</text>
+        {[left, right].map((leaf, index) => <g key={leaf[0]}><text x={75 + 150 * index} y="190">{leaf[0]}</text><text x={75 + 150 * index} y="215">{leaf[2]}</text><text x={75 + 150 * index} y="240">{leaf[3]}</text></g>)}
+      </g></g>
+  </svg>;
 }
 
 export function GenerationLab() {
@@ -200,17 +229,14 @@ export function GenerationLab() {
   return <FlowLab label="Inspect temperature and a categorical draw">
     <Figure name="generation" label="Probability intervals select the next token" caption="Interval length is probability. The white marker is the fixed uniform draw u; intervals include their left boundary and exclude their right. Temperature changes the intervals, not the random marker.">
       <ProbabilityBars probabilities={probabilities} target={selected} />
-      <div className="clm-intervals" aria-label="Cumulative probability intervals">{sample.intervals.map((interval, index) => <div key={index} className="clm-interval" style={{ ...style(CLM_TOKENS[index].color), width: `${100 * probabilities[index]}%` }} />)}{!greedy && <div className="clm-cursor" style={{ left: `${100 * uniform}%` }}><span>u={flowNumber(uniform, 2)}</span></div>}</div>
+      <div className="clm-intervals" aria-label="Cumulative probability intervals">{sample.intervals.map((interval, index) => <div key={index} className="clm-interval" style={{ ...style(CLM_TOKENS[index].color), width: `${100 * probabilities[index]}%` }} />)}{!greedy && <div className="clm-cursor" data-anchor={uniform < .2 ? 'start' : uniform > .8 ? 'end' : 'middle'} style={{ left: `${100 * uniform}%` }}><span>u = {flowNumber(uniform, 2)}</span></div>}</div>
       <p>{sample.intervals.map((interval, index) => <span key={index} style={{ color: CLM_TOKENS[index].color }}>{CLM_TOKENS[index].text} [{flowNumber(interval.start, 3)}, {flowNumber(interval.end, 3)}){index < 3 ? ' · ' : ''}</span>)}</p>
       <p>Chosen token → <strong style={{ color: CLM_TOKENS[selected].color }}>{CLM_TOKENS[selected].text}</strong> → append to prefix → recompute next distribution.</p>
     </Figure>
     <FlowControls><FlowSlider name="Temperature" value={temperature} onChange={setTemperature} min={.25} max={2} step={.25} /><FlowSlider name="Uniform draw u" value={uniform} onChange={setUniform} min={0} max={.99} step={.01} /><FlowChoice label="Selection" value={greedy} onChange={setGreedy} options={[[false, 'Sample'], [true, 'Greedy']]} /><button type="button" onClick={() => { setTemperature(1); setUniform(.6); setGreedy(false); }}>Reset generation</button></FlowControls>
     <FlowReadout>{greedy ? 'Greedy takes the highest-probability token and ignores u. Positive temperature preserves this argmax here.' : `The draw falls inside ${CLM_TOKENS[selected].text}'s interval; changing temperature can move a boundary across the same draw.`}</FlowReadout>
-    <Figure name="greedy-tree" label="A two-step counterexample to greedy sequence optimality" caption="A separate constructed two-step tree: path probability multiplies edge probabilities. Greedy selects A first, even though B followed by its best continuation has the larger product.">
-      <Scroll label="Two-step probability tree with four complete paths"><svg className="clm-tree" viewBox="0 0 640 320" role="img" aria-label="Prefix branches to A with probability 0.6 and B with probability 0.4. A branches equally to two endings, each path probability 0.30. B branches with probabilities 0.9 and 0.1, giving paths 0.36 and 0.04.">
-        <g fill="none" strokeWidth="2"><path stroke="#e2b55a" d="M320 38 L170 110 M170 140 L80 225 M170 140 L230 225" /><path stroke="#60a5fa" d="M320 38 L470 110 M470 140 L410 225 M470 140 L560 225" /></g>
-        <g textAnchor="middle"><text x="320" y="25">same prefix</text><g fill="#e2b55a"><text x="230" y="65">0.6</text><text x="170" y="130">A · greedy first</text><text x="112" y="177">0.5</text><text x="226" y="177">0.5</text><text x="80" y="250">A₁</text><text x="230" y="250">A₂</text><text x="80" y="279">0.6 × 0.5</text><text x="230" y="279">0.6 × 0.5</text><text x="80" y="307">= 0.30</text><text x="230" y="307">= 0.30</text></g><g fill="#60a5fa"><text x="410" y="65">0.4</text><text x="470" y="130">B</text><text x="414" y="177">0.9</text><text x="540" y="177">0.1</text><text x="410" y="250">B₁ · best path</text><text x="560" y="250">B₂</text><text x="410" y="279">0.4 × 0.9</text><text x="560" y="279">0.4 × 0.1</text><text x="410" y="307">= 0.36</text><text x="560" y="307">= 0.04</text></g></g>
-      </svg></Scroll>
+    <Figure name="greedy-tree" label="A two-step counterexample to greedy sequence optimality" caption="A separate constructed two-step tree, drawn as one panel per first choice from the same prefix. Path probability multiplies edge probabilities. Greedy selects A first, even though B followed by its best continuation has the larger product.">
+      <div className="clm-tree-pair"><GreedyBranch {...GREEDY_BRANCHES[0]} /><GreedyBranch {...GREEDY_BRANCHES[1]} /></div>
     </Figure>
   </FlowLab>;
 }
@@ -226,7 +252,7 @@ export function WindowLab() {
   const [target, setTarget] = useState(1);
   const context = scoringWindow(target);
   return <FlowLab label="Inspect each target's finite context">
-    <Figure name="window" label="A moving four-input context with exactly one scored target" caption="Indices are original positions, not token IDs. Blue underlines mark input-only context. White outline marks the single target scored on this step.">
+    <Figure name="window" label="A moving four-input context with exactly one scored target" caption="Indices are positions in the full sequence, not token IDs. Blue underlines mark input-only context. White outline marks the single target scored on this step.">
       <Scroll label="Seven original positions and current context"><div className="clm-window">{Array.from({ length: 7 }, (_, index) => <div className="clm-window-item" key={index} data-context={context.includes(index)} data-target={target === index}><span>pos {index}</span><Token text={`x${index}`} /><span>{target === index ? 'score' : context.includes(index) ? 'input' : '—'}</span></div>)}</div></Scroll>
       <p>Read positions [{context.join(', ')}] → predict position {target}. Local positional indices restart at 0.</p>
       <p>Already counted: {target === 1 ? 'none' : `positions 1–${target - 1}`} · count after this step: <strong>{target}</strong></p>
@@ -246,7 +272,7 @@ export function ObjectiveFigure() {
       <p>Scored outputs: <strong>{kind === 'causal' ? 'the, cat, sat, EOS — one shifted target per row' : kind === 'prefix' ? 'cat after the prefix, then sat, then EOS; no loss inside the prefix' : 'cat at the [MASK] position; other positions supply context'}</strong>.</p>
     </Figure>
     <FlowControls><FlowChoice label="Objective" value={kind} onChange={setKind} options={[[ 'causal', 'Causal' ], [ 'prefix', 'Prefix' ], [ 'masked', 'Masked' ]]} /></FlowControls>
-    <FlowReadout>{kind === 'masked' ? 'Bidirectional context is legitimate because the original target token was corrupted. This leads into the next lesson.' : kind === 'prefix' ? 'The prefix can read itself in both directions; suffix predictions remain causal. Targets begin immediately after the supplied prefix.' : 'Each true next token remains outside its predicting row’s visible inputs.'}</FlowReadout>
+    <FlowReadout>{kind === 'masked' ? 'Bidirectional context is legitimate because the true target token was corrupted in the input. This leads into the next lesson.' : kind === 'prefix' ? 'The prefix can read itself in both directions; suffix predictions remain causal. Targets begin immediately after the given prefix.' : 'Each true next token remains outside its predicting row’s visible inputs.'}</FlowReadout>
     <Figure name="encoder-decoder" label="Separate encoder states supply keys and values to a causal decoder" caption="The decoder's cross-attention reads encoder states as keys and values. Its own target-side self-attention stays causal; these are two different connections.">
       <div className="clm-branches">
         <div><span>source inputs</span><Tensor rows={3} cols={3} color="#e2b55a" /><span>↓ bidirectional encoder</span><Tensor rows={3} cols={3} color="#e2b55a" /><span>encoder states: K, V</span></div>

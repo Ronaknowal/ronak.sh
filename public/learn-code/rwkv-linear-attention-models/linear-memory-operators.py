@@ -111,7 +111,7 @@ def chunked(q, k, v, size, state=None, valid=None, reset=None):
 
 
 def dense_oracle(q, k, v, state=None, valid=None, reset=None):
-    """Full T² score table, for small verification fixtures only."""
+    """Full T² score table, for small comparison tests only."""
     (initial_s, initial_z), valid, reset = validate(q, k, v, state, valid, reset)
     q, k, v = [torch.where(valid[..., None, None], x, torch.zeros_like(x)) for x in (q, k, v)]
     scores = torch.einsum("nthm,nshm->nhts", q, k)

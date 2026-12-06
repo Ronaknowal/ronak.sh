@@ -1,10 +1,10 @@
-"""Transparent trainable memory operators, with independent loop/library checks.
+"""Trainable memory operators, checked against loops and library calls.
 
 Run: python explicit-memory-operators.py
-Dependencies: torch. No data download, training run or pretrained-model claim.
-The relative head is one head over lower-layer hidden rows, not an entire LM.
-The recurrence owns gates/reset/state and follows the published RG-LRU equation;
-its ordinary route and explicit optional capped-backward route are distinguished.
+Needs only torch. Nothing is downloaded or trained.
+The relative head is one head over lower-layer hidden rows, not a language model.
+The recurrence follows the published RG-LRU equation, with an optional cap on
+the slope of its square root.
 """
 from __future__ import annotations
 
@@ -140,8 +140,7 @@ class InputGatedRecurrence(nn.Module):
     reset [N,T] zeroes incoming state AND makes injection scale one. State is
     accumulated in float32 for half/bfloat input, otherwise the input precision.
     Default autograd uses the mathematical sqrt derivative. Set capped_backward
-    to reproduce the released-source slope cap explicitly. The checks do not
-    execute the optional native RecurrentGemma package.
+    to use the slope cap of the released RecurrentGemma code.
     """
     def __init__(self, width: int = 4, blocks: int = 2):
         super().__init__()

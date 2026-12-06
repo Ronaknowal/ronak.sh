@@ -1,4 +1,4 @@
-"""Fetch one pinned UniMorph file, audit groups, and retain a licensed small extract."""
+"""Fetch one pinned UniMorph file, check lemma groups, and write a small licensed extract."""
 from pathlib import Path
 from collections import defaultdict, Counter
 import csv

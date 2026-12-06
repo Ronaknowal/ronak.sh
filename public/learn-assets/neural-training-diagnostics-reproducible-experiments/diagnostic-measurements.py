@@ -191,7 +191,7 @@ def main():
     print('Jacobian', diagnostic_jacobian(point).tolist())
     print('direction', directional_check(diagnostic_vector, point,
           diagnostic_jacobian(point), [1., -1.], [2., -1.], 1e-4))
-    print('paired', paired_summary([(.80, .81), (.83, .80), (.79, .84)]))
+    print('paired', paired_summary([(.7, .6), (.8, .85), (.9, .85)]))
     saved = momentum_step(MomentumState(1.), 3., .1, .5)
     print('restart', continue_momentum(saved, 3., .1, .5, 1)[0],
           continue_momentum(saved, 3., .1, .5, 1, True)[0])

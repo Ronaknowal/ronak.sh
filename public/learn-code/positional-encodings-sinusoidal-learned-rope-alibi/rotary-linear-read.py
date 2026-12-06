@@ -46,7 +46,7 @@ def ordinary_read(q,k,v,m,n,theta):
         c,s=a.cos(),a.sin()
         return torch.stack((pair[...,0]*c-pair[...,1]*s,
                             pair[...,0]*s+pair[...,1]*c),-1).reshape_as(x)
-    # Ordinary differentiable tensor operations retain the same reassociation.
+    # Ordinary differentiable tensor operations use the same reordering of sums.
     summary=rotation(k,n).transpose(0,1) @ v
     numerator=rotation(q,m) @ summary
     denominator=q @ k.sum(dim=0)

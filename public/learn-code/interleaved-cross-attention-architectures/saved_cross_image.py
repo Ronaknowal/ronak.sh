@@ -1,10 +1,9 @@
-"""Compute an original or edited image with the retained cross/seed11 state.
+"""Run the trained cross-attention classifier on one image, edited or not.
 
-Run beside cross-11-state.json and observed-reads.json:
-  python -B saved_cross_image.py --source 127 --question 1 --pixel 9 --value 16
-Dependencies: NumPy and CPU PyTorch. This performs inference only: no fitting,
-download, historical writer, checkpoint export or other recorded model run.
-Raw image counts are 0..16. Questions: 0=digit, 1=even/odd. Outputs: 12 classes.
+Keep cross-11-state.json and observed-reads.json in the same folder:
+  python saved_cross_image.py --source 127 --question 1 --pixel 9 --value 16
+Needs NumPy and PyTorch. It trains nothing and downloads nothing.
+Pixel counts are 0..16. Questions: 0 = which digit, 1 = even or odd.
 """
 import argparse
 import json
@@ -16,7 +15,7 @@ from torch import nn
 
 
 class SavedCrossClassifier(nn.Module):
-    """Exact cross branch of the supplied classroom classifier."""
+    """The cross-attention classifier of cross-attention-study.py."""
     def __init__(self):
         super().__init__()
         self.query=nn.Embedding(2,24)
@@ -51,15 +50,11 @@ def stable_softmax(values):
 
 
 def forward(pixels,question,state):
-    """Explicit float64 forward; returns all intermediates used by the drawings.
-
-    No autograd engine is needed for this inference computation. Parameters
-    were learned earlier; these arrays are read without modification.
-    """
+    """Every step of the model in NumPy, with all values between the steps."""
     image=validate(pixels,question)
     s={k:np.asarray(v,dtype=np.float64) for k,v in state.items()}
     lin=lambda x,n:x@s[n+'.weight'].T+s[n+'.bias']
-    # Pair within each patch; preserve row-block then column-block addresses.
+    # Sixteen 2x2 patches, row by row.
     patches=(image/16).reshape(4,2,4,2).transpose(0,2,1,3).reshape(16,4)
     memory=lin(patches,'patch')+s['position'][0]
     query=s['query.weight'][question]
@@ -94,7 +89,7 @@ def load_state(path):
     model.load_state_dict({k:torch.tensor(v,dtype=torch.float32) for k,v in state.items()},strict=True)
     model.eval()
     if sum(p.numel() for p in model.parameters()) != 5676:
-        raise ValueError('Expected the complete 5,676-parameter cross/seed11 model')
+        raise ValueError('Expected the complete model with 5,676 parameters')
     return state,model
 
 
@@ -110,7 +105,7 @@ def main():
     args=parser.parse_args()
     data=json.loads(args.observations.read_text(encoding='utf8'))
     image=next((r for r in data['images'] if r['source_id']==args.source),None)
-    if image is None: raise ValueError('Select an existing retained source ID')
+    if image is None: raise ValueError('No image with this source number')
     raw=np.array(image['pixels'],dtype=np.float64).reshape(64).copy()
     if args.pixel is not None:
         if args.pixel not in range(64): raise ValueError('Pixel index must be 0..63')
@@ -121,17 +116,14 @@ def main():
     result=forward(raw,args.question,state)
     with torch.no_grad():
         logits,weights=model(torch.tensor(raw.reshape(1,8,8)/16,dtype=torch.float32),torch.tensor([args.question]))
-    native=logits.softmax(-1)[0].numpy()
-    np.testing.assert_allclose(result['probabilities'],native,rtol=1e-5,atol=1e-5)
+    torch_probabilities=logits.softmax(-1)[0].numpy()
+    np.testing.assert_allclose(result['probabilities'],torch_probabilities,rtol=1e-5,atol=1e-5)
     np.testing.assert_allclose(result['shares'],weights[0,:,0].numpy(),rtol=1e-5,atol=1e-5)
     target=image['digit'] if args.question==0 else 10+image['digit']%2
-    print(json.dumps(dict(category='computed from retained cross/seed11 state',
-                         source_id=args.source,edited=args.pixel is not None,question=args.question,
-                         original_source_target=target,prediction=result['prediction'],
-                         probabilities=result['probabilities'].tolist(),
-                         maximum_native_probability_gap=float(abs(result['probabilities']-native).max()),
+    print(json.dumps(dict(source_id=args.source,edited=args.pixel is not None,question=args.question,
+                         answer_for_the_unedited_image=target,prediction=result['prediction'],
+                         probabilities=result['probabilities'].round(4).tolist(),
                          patch=args.pixel//16*4+(args.pixel%8)//2 if args.pixel is not None else None),indent=2))
-    # The source label is only provenance once pixels change, not a new ground truth.
 
 
 if __name__=='__main__':

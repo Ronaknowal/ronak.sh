@@ -120,3 +120,50 @@ Still open:
 - "NaN" and "null" occur only as explanatory prose words.
 - With a 32 px font the tables render as cards even at 1280, because the column is under 30 em there; they never scroll.
 - Other topics' evidence files that pin hashes of `sequence-mechanics.py`, `explicit-inflector.py` or `prepare-inflection-data.py` will see new hashes.
+
+
+## Closure
+
+Closure review, round 1, 2026-12-04. Reviewer: independent of the fixes. Build checked: `dist-review110` on http://localhost:4797, started 00:44:09; the newest topic source is 00:22:48.
+
+**Verdict: not yet accepted. One material item remains (a small table fix) plus minors.**
+
+### Remaining
+
+1. **Material — finding 3 (tables), one state still open.** In the fitted-state lab at 390 px with a 32 px font, "Show all 32" makes the next-token table 412 px wide in a 350 px column. The document is then 42 px too wide, and because the body hides overflow, the right edge of "Probability" and "< 0.000001" is cut off. The cause is the unbreakable row labels `participle` and `third_person`, together with `cards={0}`. Fix: make the expanded table fit at 390 (cards at that width, or narrower cells with "third person" written with a space), then remeasure with show-all open. The four-row excerpt fits.
+2. **Minor — wrong count.** The prose after that lab says the table "lists the five most probable tokens"; it lists four.
+3. **Minor — restore the shared-weight slider in the forward lab** (range −1.5 to 1.5, reset to 0.7), and drop "the shared weight stays 0.7". See the judgement below.
+4. **Minor — environment sentence.** "The results on this page come from Python 3.12.14 …" does not cover the `saved-inflection-output.txt` block, which was captured with Python 3.12.8 / NumPy 2.4.4 / PyTorch 2.6.0. Say "The training results on this page come from …", and give the saved-weights output its own environment. `mechanics-results.json` also comes from the local run, but it states no environment and the page does not link it.
+5. **Minor — packing drawing** (older than these fixes): "row 1: state at 5" and "row 2: state at 8" are zero-based, while the boxes are numbered from 1 and the outlined boxes are 6 and 9. Write "index 5" and "index 8", or use the box numbers.
+
+### Two removals the coordinator asked about
+
+- **Forward-lab weight slider: the lesson teaches slightly worse without it; bring it back.** The section's point is that one weight is reused at both encoder positions, and section 4 differentiates the loss with respect to that weight. The learner can no longer change it anywhere: the credit lab only moves it from 0.7 to 0.70055696. The slider was also not a distance problem under the current rule. This is not blocking, because the prose matches the lab as it stands.
+- **Fitted-state step cutaway: no real loss; it need not return.** Section 2 draws the same decoder step, the ring marks the selected step, the trajectory shows the old and new coordinate values as neighbouring points, and the table gives the chosen token's probability.
+
+### Verified closed
+
+- **Practices.** Answers to practices 1–7 recomputed and correct, including 0.189 / 1.666008 / 0.555336 / 0.333202; the width 1–3 searches; 0.9375; 5/22 and 3/22. Practice 7 was read from the live lab: −1.274735 and −0.941481 at cap 16, −1.27437 and −0.940967 at cap 5. Practice 8 is an unchanged design question with no numeric answer. No answer or setup appears in the body, drawing labels, programmes, result files or provenance. No mask-lab state prints a practice 2 loss. No tree-lab state shows more than 3 of the 6 practice 4 route values. Typing `wade` is the practice 7 task itself; the shift lab cannot hold `acknowledged`.
+- **Programmes.** AST diff against 3f426dcd: `explicit-inflector.py` identical; `prepare-inflection-data.py` docstring only; `sequence-mechanics.py` docstring plus removal of the retired tree and cap-3 results. A rerun reproduces the published `mechanics-results.json` byte for byte. Against the earlier file, only the removed keys and six parity errors (at most 3e-7) differ. `saved-inflection.py` prints the shown output. No programme computes a practice answer.
+- **Process words.** None left in the rendered text, programmes or `data-provenance.md`; remaining matches are plain uses.
+- **Labels and wires.** 0 issues for label size, overlap, strokes, fills and arrowheads in about 1,350 lab states at each of 390, 768 and 1280, and on every static drawing. The smallest label is 12.5 px. All 32 drawings were also inspected by eye.
+- **Controls.** Gap rule (nearest edge, full viewport height): 0 of 38 controls fail at any width. The largest gaps are 671 px at 390, 635 at 768 and 635 at 1280.
+- **Tables otherwise.** The other seven tables fit at all three widths with show-all open; no mid-word splits.
+- **Regressions.** Direct load has no page overflow, no page errors, and no control characters, damaged TeX or run-on numbers. The default `emmove + past` values match the prose.
+- **Earlier minors 1–3** are closed; 4 (KaTeX scrolling) stays a shared follow-up.
+- **Ledger proposal.** Revision 6; all 21 raw-byte SHA-256 values match. They will need refreshing after the fixes above.
+
+Noted only: other topics' evidence (for example the attention lesson) pins hashes of the edited programmes.
+
+Evidence: `scratchpad/closure/dl15/` (`page-*.out`, `sweep-*.out`, `overflow-390.out`, `astdiff.out`, `leak.out`, `run/`, `shots/sheet-0..3.png`, `shots/nexttoken-390.png`). `ctrl2-*.out` used the withdrawn far-edge rule and should be ignored.
+
+## Coordinator follow-up (2026-12-04)
+
+The closure left one material table item and four minors. All were fixed by the coordinator.
+
+- **Fitted-state table:** it becomes cards in a narrow column (`cards={14}`). With all 32 rows open, it fits at 390, 768 and 1280.
+- **Forward lab:** the shared-weight slider is back (range −1.5 to 1.5, default 0.7), and the sentence above the lab now asks what it does.
+- **Wording:** the table lists four tokens; "The training results on this page come from …"; the saved-inflection output names the versions that produced it.
+- **Packing drawing:** "state 6" and "state 9" match its numbered boxes.
+
+Verified on dist-review111 (port 4797), Edge with a 32 px default font, using the closure reviewer's sweep.cjs at 390, 768 and 1280: 39 controls, none at or over one viewport (largest gap 731 px); 0 label issues; no page errors or page overflow. The practice leak sweep was not rerun: the forward lab prints only the context and P(EOS), which no practice asks for. Evidence: coordinator scratch `coord/dl15fix/`.

@@ -1,11 +1,11 @@
-"""Complete differentiable reference Mamba-1/Mamba-2 block compositions.
+"""Complete differentiable Mamba-1 and Mamba-2 blocks built from explicit parts.
 
 Run beside state-space-operators.py, PyTorch required. Ordinary Linear, Conv1d,
 SiLU and RMS normalization are primitives; every temporal state operation is
-implemented in the companion program. CPU references, not fused GPU kernels.
+implemented in the companion program. Runs on a CPU; GPU packages use fused kernels.
 The supported Mamba-2 configuration is one B/C group, all inner channels using
 SSD, one scalar D per head and gate BEFORE full-width RMSNorm (Mamba2Simple's
-norm_before_gate=False). No unsupported flag-parity promise.
+norm_before_gate=False).
 """
 from pathlib import Path
 import runpy

@@ -1,0 +1,329 @@
+[
+ {
+  "i": 0,
+  "title": "How does alpha change actual BPE pieces?",
+  "label": "Rebalance α 0.5",
+  "tag": "INPUT",
+  "changed": 2,
+  "max": 122,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 122,
+    "txt": "4 joins learned. English cat:1; Hindi घर"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 58,
+    "txt": "1"
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "title": "How does alpha change actual BPE pieces?",
+  "label": "Reset α",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 170,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 170,
+    "txt": "4 joins learned. English cat:1; Hindi घर"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 106,
+    "txt": "0.5"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "title": "Change collection masses with alpha and joins fixe",
+  "label": "English mass 80",
+  "tag": "INPUT",
+  "changed": 1,
+  "max": 10,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "100"
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "title": "Change collection masses with alpha and joins fixe",
+  "label": "Hindi mass 15",
+  "tag": "INPUT",
+  "changed": 2,
+  "max": 207,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 207,
+    "txt": "4 joins learned. English cat:2; Hindi घर"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 2,
+    "txt": "100"
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "title": "Change collection masses with alpha and joins fixe",
+  "label": "Chinese mass 5",
+  "tag": "INPUT",
+  "changed": 2,
+  "max": 359,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 359,
+    "txt": "4 joins learned. English cat:1; Hindi घर"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 12,
+    "txt": "100"
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "title": "Change collection masses with alpha and joins fixe",
+  "label": "Reset masses",
+  "tag": "BUTTON",
+  "changed": 1,
+  "max": 389,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 389,
+    "txt": "80"
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "title": "Vary only the finite join budget",
+  "label": "Allowed BPE joins 4",
+  "tag": "INPUT",
+  "changed": 2,
+  "max": 3681,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 3440,
+    "txt": "13 joins learned. English cat:1; Hindi घ"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 3681,
+    "txt": "16"
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "title": "Vary only the finite join budget",
+  "label": "Reset joins",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 170,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 170,
+    "txt": "4 joins learned. English cat:1; Hindi घर"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 106,
+    "txt": "4"
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "title": "Table storage under vocabulary, width and tying ed",
+  "label": "Vocabulary entries V 128,000",
+  "tag": "INPUT",
+  "changed": 2,
+  "max": 110,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 110,
+    "txt": "1,048,576,000 parameters ×2 bytes =2000 "
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "256,000"
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "title": "Table storage under vocabulary, width and tying ed",
+  "label": "Values per row d 4,096",
+  "tag": "INPUT",
+  "changed": 2,
+  "max": 251,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 251,
+    "txt": "1,048,576,000 parameters ×2 bytes =2000 "
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "8,192"
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "title": "Table storage under vocabulary, width and tying ed",
+  "label": "Tie input/output weights",
+  "tag": "INPUT",
+  "changed": 1,
+  "max": 0,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 0,
+    "txt": "1,048,576,000 parameters ×2 bytes =2000 "
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "title": "Table storage under vocabulary, width and tying ed",
+  "label": "Reset storage",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 451,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 451,
+    "txt": "524,288,000 parameters ×2 bytes =1000 Mi"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 351,
+    "txt": "128,000"
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "title": "Head work versus attention pairs at fixed baseline",
+  "label": "Candidate V 128,000",
+  "tag": "INPUT",
+  "changed": 2,
+  "max": 74,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 74,
+    "txt": "Candidate head:786,432,000,000 MACs; bas"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "256,000"
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "title": "Head work versus attention pairs at fixed baseline",
+  "label": "Same text: candidate T 750",
+  "tag": "INPUT",
+  "changed": 2,
+  "max": 251,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 251,
+    "txt": "Candidate head:1,048,576,000,000 MACs; b"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "2,000"
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "title": "Head work versus attention pairs at fixed baseline",
+  "label": "Reset work",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 347,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 347,
+    "txt": "Candidate head:393,216,000,000 MACs; bas"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 283,
+    "txt": "128,000"
+   }
+  ]
+ }
+]

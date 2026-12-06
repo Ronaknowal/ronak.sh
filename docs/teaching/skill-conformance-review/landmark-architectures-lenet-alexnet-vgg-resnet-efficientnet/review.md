@@ -439,3 +439,64 @@ Revision 7 lists 16 `content.files`. The raw-byte SHA-256 of all 16 matches the 
 - `srcscan.py`.
 - `evrun/`: verifier outputs.
 - `shots/`.
+
+## Corrections (closure round 3)
+
+Fixed on 2026-12-04. The far-edge version of M3 was withdrawn, so this round applies the single gap rule at the end of the fix brief: the gap from a control to the nearest edge of each thing it changes, against the full viewport height.
+
+**Correction to the round-2 section above.** It called the 793/729/729 px figures distances to the "farthest part". They are gaps to the nearest edge of each changed part; the largest such gap is reported.
+
+**Labs changed**
+- **SE:** one column again (steps 1, 2, 3), then the controls and the full state-dependent readout, which is restored. The network drawing is shorter, and its weight labels no longer touch the wires.
+- **Score lab:** the sliders and readout sit beside the feature maps when the column is wide. The weighted maps and the class activation map share a row where they fit.
+- **Comparison:** the checkpoint data removed in round 2 is back, as a static "Every measured checkpoint for all 12 fits" table that opens on demand (72 rows, cross-entropy at 6 dp).
+- **Saved maps and head lab:** readouts hold only the values that change; the fixed explanations are notes below.
+- **Compound scaling:** back to its round-2 drawing and readout.
+- The smaller buttons, labels and readouts I had introduced only to save height are removed. They made text about 12.5 px for readers with a normal 16 px font.
+
+**Minors**
+- **m4:** the Inception strip cells are exactly proportional, with the channel counts underneath.
+- **n1:** the practice-4 matrix does not wrap and uses "−".
+- **n2:** the gated generator writes `saved-feature-maps.json` and no longer links `native-verification.json`.
+- **n3:** the logit table shows fixed 6 dp, and "< 0.000001" for a positive probability that rounds to zero.
+- The §8 table reads "116 / 115 / 112".
+- **Verifiers:** `verify-landmark-flow.mjs` pins a hash of the practice section. `verify-landmark-independent.py` checks the 40,980 head instead of the retired 3,591, and its run-on words are fixed. All four verifiers ran last, on the final sources, and pass.
+
+**Checks on the final build** (32 px default font, direct load, 390/768/1280)
+- `check.cjs`: page overflow 0, console errors 0, 0 label issues in all 8 labs, nothing clipped. No control exceeds the gap rule; the largest gaps are 839, 740 and 740 px (limits 844, 1,024 and 900). The 390 figure is close to its limit.
+- My sweeps: 231 states per width, 0 label issues.
+- Screenshots at 16 px and 32 px were viewed. They exposed two defects the checkers had not reported (clipped SE tiles at 1280, and a weight label on a wire); both are fixed.
+- `htmloverlap.cjs`, `textclip.cjs` and `leak-check.py` ran on the build before the last one, which differs only by a 4-unit shift of the SE drawing's viewBox. They found nothing new: only the accepted "60,000" coincidence and the KaTeX hat glyph.
+- Still open and shared: the reader header splits "Architectur|es:" at 390, and KaTeX and code blocks scroll sideways.
+
+## Closure recheck (round 3)
+
+Closure recheck, 2026-12-04, by an independent closure reviewer who did not write the fixes.
+**Verdict: ACCEPT.** M3's far-edge version is withdrawn; under the current gap rule nothing is open.
+
+**Build checked.** `dist-review112` on http://localhost:4796 (build started 12:30:08). All 16 ledger files are older. Edge, 32 px default font, direct load, at 390, 768 and 1280.
+
+**Round-2 minors, all closed**
+- m4: the Inception strip cells are exactly proportional (64/128/32/192 draw at 53.8/107.7/26.9/161.5 px at 390). The counts are underneath.
+- n1: the practice-4 matrix stays on one line at 360, 390, 768 and 1280 and uses "−".
+- n2: the gated generator writes `saved-feature-maps.json` and no longer mentions `native-verification.json`.
+- n3: the logit table shows 6 dp and "< 0.000001".
+- Verifiers: the pinned practice-section hash matches the source, and `verify-landmark-independent.py` checks 40,980. I read these pins and recomputed the hash; I did not rerun the four verifiers.
+
+**Changed labs**
+- *Labels:* `check.cjs` found 0 issues in every lab state at each width. `htmloverlap.cjs` found 0.
+- *Gaps:* the largest are 839 px (SE) and 838 px (score lab) at 390, against a limit of 844. I swept all 151 states of those two labs.
+- *Comparison table:* all 72 rows match `landmark-architecture-measurements.json`. It opens without overflow.
+- *Screenshots:* I viewed the SE, score and saved-maps labs at 390 and 1280, the comparison lab at 390 and 1280, and the head lab, Inception strip and open table at 390. Nothing useful was lost.
+
+**Other checks**
+- Page overflow 0 and console errors 0.
+- Leaks: only the residuals accepted earlier ("60,000" and the score lab's −0.5 weight).
+- `find-jsx-comma-text.mjs` is clean.
+- All 16 ledger-proposal SHA-256 hashes match.
+
+**Minor (not blocking)**
+- The SE and score-lab gaps at 390 are within 6 px of the limit, so any added line there would break it.
+- Shared: the header splits "Architectur|es:" at 390; KaTeX displays and code blocks scroll sideways.
+
+**Evidence:** `scratchpad/closure/r112b/lm/` (`check-*.out`, `misc.log`, `segap.cjs`, `tabcheck.py`, `shots/`), `r112b/hash112.py` and `r112b/pins.py`.

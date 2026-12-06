@@ -57,7 +57,8 @@
 .rbm-flow-select select { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; background: #151515; color: #eee; border: 1px solid #555; padding: .5rem; }
 .rbm-matrix-transpose figure { margin: 0; flex: 1; min-width: min(100%,220px); }
 .rbm-matrix-row { display: flex; }
-.rbm-matrix-column { display: grid; max-width: 160px; }
+.rbm-matrix-column { display: grid; width: max-content; }
+.rbm-matrix-row > span, .rbm-matrix-column > span { white-space: nowrap; }
 .rbm-matrix-row > span, .rbm-matrix-column > span { border: 1px solid #e6b854; padding: .6rem; font-variant-numeric: tabular-nums; }
 /* Generic pressed-button paint must not replace the quantitative pixel shade. */
 .rbm-lesson.lesson-flow .rbm-pixels > :is(button,span),
@@ -87,3 +88,62 @@
 .rbm-study-input > figcaption { grid-column: 1 / -1; }
 .rbm-lesson.lesson-flow .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .3rem; }
 .rbm-lesson.lesson-flow .katex-mathml { overflow: hidden; }
+
+/* Bars, tables and digit grids follow the width of their own column, in em, so large text stacks them. */
+.rbm-lesson.lesson-flow .rbm-probability-row strong { font: max(12px, .8rem) ui-monospace, monospace; }
+.rbm-family { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.rbm-hidden-sums svg { margin: 0 auto; }
+.rbm-return { line-height: 2; }
+.rbm-nowrap { white-space: nowrap; }
+.rbm-filter-grid .rbm-probability-track { height: 10px; margin-top: 4px; }
+.rbm-filter-grid .rbm-probability-track i { background: #bd9ee5; }
+@container (max-width: 30em) {
+  .rbm-lesson.lesson-flow .rbm-probability-row { grid-template-columns: 1fr auto; gap: .15rem .6rem; }
+  .rbm-lesson.lesson-flow .rbm-probability-row .rbm-probability-track { grid-row: 2; grid-column: 1 / -1; }
+}
+.rbm-table { container-type: inline-size; margin-block: 1.1rem; }
+.rbm-table-caption { font-size: .9rem; font-weight: 600; line-height: 1.6; margin: 0 0 .5rem; }
+.rbm-table table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.6; }
+.rbm-table :is(th, td) { text-align: left; vertical-align: top; padding: .55rem .5rem; border-bottom: 1px solid #444; overflow-wrap: normal; word-break: normal; }
+.rbm-table td:first-child { font-weight: 600; }
+.rbm-cell-label { display: none; }
+@container (max-width: 20em) {
+  .rbm-stack-20 thead { display: none; }
+  .rbm-stack-20 :is(table, tbody, tr, td) { display: block; }
+  .rbm-stack-20 tr { border-bottom: 1px solid #555; padding-block: .5rem; }
+  .rbm-stack-20 td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; border: 0; padding: .1rem 0; }
+  .rbm-stack-20 .rbm-cell-label { display: inline; color: #bbb; font-weight: 400; }
+}
+@container (max-width: 34em) {
+  .rbm-stack-34 thead { display: none; }
+  .rbm-stack-34 :is(table, tbody, tr, td) { display: block; }
+  .rbm-stack-34 tr { border-bottom: 1px solid #555; padding-block: .5rem; }
+  .rbm-stack-34 td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; border: 0; padding: .1rem 0; }
+  .rbm-stack-34 .rbm-cell-label { display: inline; color: #bbb; font-weight: 400; }
+}
+@container (max-width: 44em) {
+  .rbm-stack-44 thead { display: none; }
+  .rbm-stack-44 :is(table, tbody, tr, td) { display: block; }
+  .rbm-stack-44 tr { border-bottom: 1px solid #555; padding-block: .5rem; }
+  .rbm-stack-44 td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; border: 0; padding: .1rem 0; }
+  .rbm-stack-44 .rbm-cell-label { display: inline; color: #bbb; font-weight: 400; }
+}
+
+/* Digit labs: evidence, its controls, then the computed grids; side by side when the column allows. */
+.rbm-case { display: grid; gap: .6rem 1.2rem; }
+.rbm-case > * { min-width: 0; }
+.rbm-case-outputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-content: start; }
+.rbm-lesson.lesson-flow .rbm-pixel-figure { margin: 0; }
+.rbm-lesson.lesson-flow .rbm-pixel-figure figcaption { min-height: 0; margin: 0 0 .3rem; }
+.rbm-filter-grid, .rbm-sample-grid { grid-template-columns: repeat(auto-fill, minmax(min(45%, 92px), 1fr)); gap: .7rem; }
+.rbm-study-input { display: block; }
+.rbm-study-input svg { display: block; width: 100%; max-width: 340px; margin: auto; }
+@container (min-width: 620px) {
+  .rbm-case { grid-template-columns: 280px minmax(0, 1fr); grid-template-areas: 'evidence outputs' 'controls controls' 'readout readout'; }
+  .rbm-case-evidence { grid-area: evidence; } .rbm-case-controls { grid-area: controls; }
+  .rbm-case-outputs { grid-area: outputs; } .rbm-case-readout { grid-area: readout; }
+  .rbm-case-outputs .rbm-pixels { max-width: 100%; }
+}
+.rbm-lesson .neural-select select { color: #eee; background: #151515; min-height: 44px; border: 1px solid #555; width: 100%; }
+.rbm-lesson.lesson-flow .flow-controls > .neural-select { flex: 1 1 10.5rem; max-width: 100%; }
+.rbm-lesson.lesson-flow .flow-controls .neural-select select { padding-inline: .5rem .2rem; }

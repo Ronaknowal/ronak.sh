@@ -286,18 +286,18 @@ export function ByteNormalizationFigure() {
 export function ByteMergeFigure() {
   const bytes = ["63", "61", "66", "C3", "A9"];
   const rows = [
-    ["base bytes", [1, 1, 1, 1, 1], ["c", "a", "f", "byte:195", "byte:169"]],
-    ["rank 1: c + a", [2, 1, 1, 1], ["ca", "f", "byte:195", "byte:169"]],
-    ["rank 2: ca + f", [3, 1, 1], ["caf", "byte:195", "byte:169"]],
-    ["rank 3: C3 + A9", [3, 2], ["caf", "é"]],
-    ["rank 4: caf + é", [5], ["café"]],
+    ["base bytes", [1, 1, 1, 1, 1], ["c", "a", "f", "byte:195", "byte:169"], ["c", "a", "f", "C3", "A9"]],
+    ["rank 1: c + a", [2, 1, 1, 1], ["ca", "f", "byte:195", "byte:169"], ["ca", "f", "C3", "A9"]],
+    ["rank 2: ca + f", [3, 1, 1], ["caf", "byte:195", "byte:169"], ["caf", "C3", "A9"]],
+    ["rank 3: C3 + A9", [3, 2], ["caf", "é"], ["caf", "é"]],
+    ["rank 4: caf + é", [5], ["café"], ["café"]],
   ];
   return (
     <ByteDrawing
       name="byte-merges"
-      description="Bracket hues follow each learned piece; byte-cell hues keep their glyph correspondence. The same five byte columns remain aligned through four merge ranks; no byte is removed."
+      description="Each bracket names one token piece, and its hue follows that piece; byte-cell hues keep their glyph correspondence. Single bytes that are not yet merged are named by their hex value. The same five byte columns remain aligned through four merge ranks; no byte is removed."
     >
-      {rows.map(([label, lengths, pieces]) => (
+      {rows.map(([label, lengths, pieces, names]) => (
         <div className="byte-merge-drawn" key={label}>
           <span>
             {label} · {lengths.length}{" "}
@@ -315,13 +315,7 @@ export function ByteMergeFigure() {
                 style={tokenIdentityStyle(pieces[index])}
                 key={index}
               >
-                {n === 5
-                  ? "café"
-                  : n === 3
-                  ? "caf"
-                  : n === 2 && index === 0
-                  ? "ca"
-                  : `${n}B`}
+                {names[index]}
               </span>
             ))}
           </div>
@@ -426,7 +420,7 @@ export function ByteTargetsFigure() {
     >
       <span>Input IDs · available prefix ends here</span>
       <ByteCells
-        values={["2 BOS", "198 C3", "172 A9"]}
+        values={["2\u00a0BOS", "198\u00a0C3", "172\u00a0A9"]}
         label="Input IDs"
         identityKeys={["BOS", "byte:195", "byte:169"]}
       />
@@ -437,7 +431,7 @@ export function ByteTargetsFigure() {
       </div>
       <span>Next target IDs · what the loss scores</span>
       <ByteCells
-        values={["198 C3", "172 A9", "1 EOS"]}
+        values={["198\u00a0C3", "172\u00a0A9", "1\u00a0EOS"]}
         label="Target IDs"
         tone="computed"
         identityKeys={["byte:195", "byte:169", "EOS"]}
@@ -506,8 +500,8 @@ export function ByteMasksFigure() {
     >
       <div className="flow-columns-2">
         {[
-          ["A", ["2 BOS", "68 A", "0 PAD"], ["68 A", "1 EOS", "0 PAD"]],
-          ["é", ["2 BOS", "198 C3", "172 A9"], ["198 C3", "172 A9", "1 EOS"]],
+          ["A", ["2\u00a0BOS", "68\u00a0A", "0\u00a0PAD"], ["68\u00a0A", "1\u00a0EOS", "0\u00a0PAD"]],
+          ["é", ["2\u00a0BOS", "198\u00a0C3", "172\u00a0A9"], ["198\u00a0C3", "172\u00a0A9", "1\u00a0EOS"]],
         ].map(([name, input, target]) => (
           <div key={name}>
             <span>text {name} · inputs</span>
@@ -739,9 +733,18 @@ export function ByteMambaFigure() {
               >
                 {byte}
               </span>
-              <span>→ {i ? "update" : "initialize"}</span>
+              <span>
+                <span className="byte-dir-wide" aria-hidden="true">
+                  →{" "}
+                </span>
+                {i ? "update" : "initialize"}
+                <span className="byte-dir-narrow" aria-hidden="true">
+                  {" "}
+                  ↓
+                </span>
+              </span>
             </div>
-            <div>
+            <div className="byte-recurrent-state">
               <div className="byte-state-circle">
                 <strong>{state}</strong>
                 <small>state vector</small>
@@ -749,7 +752,16 @@ export function ByteMambaFigure() {
               {i < 3 && <Arrow>state passed to next update</Arrow>}
             </div>
             <div className="byte-recurrent-output">
-              <span>output →</span>
+              <span>
+                <span className="byte-dir-narrow" aria-hidden="true">
+                  ↓{" "}
+                </span>
+                output
+                <span className="byte-dir-wide" aria-hidden="true">
+                  {" "}
+                  →
+                </span>
+              </span>
               <span className="byte-computed">next-byte scores</span>
             </div>
           </div>
@@ -798,17 +810,17 @@ export function ByteBltFigure() {
       <div
         className="byte-bracket-row"
         style={{
-          gridTemplateColumns: "3fr 3fr 2fr",
+          gridTemplateColumns: "minmax(min-content, 3fr) minmax(min-content, 3fr) minmax(min-content, 2fr)",
         }}
       >
         <span className="token-identity" style={tokenIdentityStyle("patch:0")}>
-          patch 0 · 3 bytes
+          {"patch\u00a00 · 3\u00a0bytes"}
         </span>
         <span className="token-identity" style={tokenIdentityStyle("patch:1")}>
-          patch 1 · 3 bytes
+          {"patch\u00a01 · 3\u00a0bytes"}
         </span>
         <span className="token-identity" style={tokenIdentityStyle("patch:2")}>
-          patch 2 · 2 bytes
+          {"patch\u00a02 · 2\u00a0bytes"}
         </span>
       </div>
       <Arrow>learned patch aggregation</Arrow>

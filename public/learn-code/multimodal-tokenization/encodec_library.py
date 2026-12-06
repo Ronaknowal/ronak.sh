@@ -7,18 +7,18 @@ First pretrained run downloads facebook/encodec_24khz to the normal HF cache.
 Run offline API/shape experiment: python encodec_library.py input.wav --offline-shape
 The offline mode constructs a SMALL RANDOM model; it tests tensor contracts,
 not trained compression quality. The two routes deliberately report their
-different parameter origin. Both explicitly request6.0kbps bandwidth.
+different parameter origin. Both explicitly request 6.0 kbps bandwidth.
 
-The24kHz checkpoint is mono: stereo WAV channels are averaged before
+The 24 kHz checkpoint is mono: stereo WAV channels are averaged before
 resampling. Resampling changes the sample clock using scipy.resample_poly;
 it is not merely relabelling the sampling_rate argument. Processor padding
 mask, encoder scales and final-frame padding are carried into decode. The
 decoded waveform is trimmed to the resampled input's valid sample length.
-Optional output clips to[-1,1], rounds times32767 and writes symmetric
+Optional output clips to [-1, 1], rounds times 32767 and writes symmetric
 16-bit PCM at the model's actual sample rate. The printed MSE is computed
 on floating decode values before this file conversion.
 API reference: https://huggingface.co/docs/transformers/model_doc/encodec
-Codec mechanism: https://arxiv.org/abs/2210.13438 section3.2.
+Codec mechanism: https://arxiv.org/abs/2210.13438 section 3.2.
 """
 
 import argparse
@@ -35,7 +35,7 @@ from transformers import (AutoProcessor, EncodecConfig, EncodecFeatureExtractor,
 
 
 def read_pcm_wav(path):
-    """Return samples [time,channel] in[-1,1] and the actual sample rate."""
+    """Return samples [time, channel] in [-1, 1] and the actual sample rate."""
     with wave.open(str(path), "rb") as handle:
         if handle.getcomptype() != "NONE":
             raise ValueError("Use an uncompressed PCM WAV")
@@ -52,7 +52,7 @@ def read_pcm_wav(path):
         samples = bytes_[:, 0] | (bytes_[:, 1] << 8) | (bytes_[:, 2] << 16)
         samples = ((samples ^ 0x800000) - 0x800000) / float(0x800000)
     else:
-        raise ValueError("PCM sample width must be1,2,3or4 bytes")
+        raise ValueError("PCM sample width must be 1, 2, 3 or 4 bytes")
     return samples.reshape(-1, channels).astype(np.float32), rate
 
 

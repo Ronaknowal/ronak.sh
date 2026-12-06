@@ -1,142 +1,188 @@
-import {createContext,useContext,useMemo,useState} from 'react';
-import {FlowControls,FlowLab,FlowReadout,FlowSlider,flowNumber as f} from './LessonFlow.jsx';
-import {NeuralTable} from './NeuralLessonElements.jsx';
-import {RingCells,RingFlowFigure,RingMatrix,RingSignedBars,RingWire,ringPaint} from './RingAttentionFlowFigures.jsx';
-import {RingFlowNumber,RingFlowSelect} from './RingAttentionFlowLabs.jsx';
+import { useState } from 'react';
+import { FlowChoice, FlowControls, FlowLab, FlowReadout, FlowSlider } from './LessonFlow.jsx';
+import { Canvas, Cells, Key, L, R, T, Table, big, ink, num, owners } from './RingAttentionFlowShared.jsx';
 import * as m from '../../data/ring-attention-models.js';
 
-const Context=createContext(null);
-const freshWork=()=>({length:16,ranks:4,kind:'contiguous',owners:null,tile:1,round:0,first:0,second:15});
-const freshCost=()=>({local:1024,ranks:4,B:1,Hq:8,Hkv:2,d:64,bytes:2,flops:100,bandwidth:50,latency:2,alias:false,global:4096,C:4,D:7});
-const freshReshard=()=>({length:8,heads:4,ranks:2,token:0,head:0,swapFirst:0,swapSecond:4,swapped:null,rank:0,axis:3});
-export function RingSystemsProvider({children}) {
-  const [work,setWork]=useState(freshWork),[cost,setCost]=useState(freshCost),[reshard,setReshard]=useState(freshReshard);
-  const [resetKey,setResetKey]=useState(0);
-  const resetSystems=()=>{setWork(freshWork());setCost(freshCost());setReshard(freshReshard());setResetKey(x=>x+1);};
-  const value=useMemo(()=>({work,setWork,cost,setCost,reshard,setReshard,resetSystems,resetKey}),[work,cost,reshard,resetKey]);
-  return <Context.Provider value={value}>{children}</Context.Provider>;
-}
-function useSystems(){const state=useContext(Context);if(!state)throw Error('Ring systems view requires its topic provider');return state;}
+/* Labs of sections 5 to 8. Every lab keeps its own state. */
 
-function RingSystemNumber(props) { const {resetKey}=useSystems(); return <RingFlowNumber {...props} resetToken={resetKey}/>; }
+const times = (n, draw) => Array.from({ length: n }, (_, i) => draw(i));
+const layouts = [['contiguous', 'neighbours'], ['striped', 'striped'], ['zigzag', 'zigzag']];
 
-export function RingMemoryFlowFigure() {
-  return <div className="ring-flow-scenes"><RingFlowFigure label="Eight query rows meet eight key rows, but only a two-by-two score tile is stored" height={340}>
-    <text x="18" y="22">Rows: query ID · columns: key ID</text>
-    {Array.from({length:8},(_,r)=><g key={r}><text x="21" y={63+r*25}>{r}</text>{Array.from({length:8},(_,c)=><rect key={c} x={50+c*25} y={45+r*25} width="22" height="22" fill={r<2&&c<2?ringPaint.computed:'transparent'} fillOpacity=".3" stroke={ringPaint.line}/>)}</g>)}
-    {Array.from({length:8},(_,c)=><text key={c} x={56+c*25} y="37">{c}</text>)}
-    <rect x="48" y="43" width="51" height="51" fill="none" stroke={ringPaint.computed} strokeWidth="3"/>
-    <text x="18" y="282">Violet outline: the current 2×2 score tile.</text><text x="18" y="311">64 pairs still exist; only 4 scores live here.</text>
-  </RingFlowFigure><RingFlowFigure label="Actual projected rows, output rows and two scalar row statistics remain stored" height={340}>
-    {['Q','K','V','O'].map((name,i)=><g key={name}><text x={18+i*80} y="22">{name}: 8×2</text>{Array.from({length:8},(_,r)=>[0,1].map(c=><rect key={`${r}-${c}`} x={18+i*80+c*22} y={39+r*24} width="19" height="20" fill={ringPaint.computed} fillOpacity=".15" stroke={ringPaint.computed}/>))}</g>)}
-    <RingCells values={['maximum','mass']} x={18} y={280} label="Two small row summaries · derived in §3" cell={145}/>
-    <text x="18" y="335">The numerator has the value-row width.</text>
-  </RingFlowFigure></div>;
-}
+/* ------------------------------------------------------------ section 5 */
 
-function WorkGrid({owners,tile=1,round=null}) {
-  const length=owners.flat().length,cell=22,left=48,top=51,width=Math.max(350,left+length*cell+24),height=top+length*cell+64;
-  const order=owners.flat(),P=owners.length;
-  return <RingFlowFigure wide label="Actual causal cells in owner storage order; outlined executed tiles retain global identities" width={width} height={height}>
-    <text x="18" y="20">qID↓ · kID→; violet legal, × future</text>
-    {order.map((id,c)=><text key={id} x={left+c*cell+7} y={top-7}>{id}</text>)}
-    {order.map((q,r)=><g key={q}><text x={left-7} y={top+r*cell+16} textAnchor="end">{q}</text>{order.map((k,c)=><g key={k}><rect x={left+c*cell} y={top+r*cell} width={cell-2} height={cell-2} fill={k<=q?ringPaint.computed:'transparent'} fillOpacity=".25" stroke={ringPaint.line}/>{k>q&&<text x={left+c*cell+5} y={top+r*cell+15}>×</text>}</g>)}</g>)}
-    {round!==null&&owners.flatMap((qs,rank)=>{
-      const owner=(rank-round+P)%P,ks=owners[owner],rowOffset=owners.slice(0,rank).flat().length,colOffset=owners.slice(0,owner).flat().length;
-      return Array.from({length:Math.ceil(qs.length/tile)},(_,r)=>Array.from({length:Math.ceil(ks.length/tile)},(_,c)=>{
-        const q=qs.slice(r*tile,(r+1)*tile),k=ks.slice(c*tile,(c+1)*tile),runs=q.some(i=>k.some(j=>j<=i));
-        return runs?<rect key={`${rank}-${r}-${c}`} x={left+(colOffset+c*tile)*cell-1} y={top+(rowOffset+r*tile)*cell-1} width={k.length*cell} height={q.length*cell} fill="none" stroke={ringPaint.parameter} strokeWidth="2"/>:null;
-      }));
-    })}
-    <text x="18" y={height-31}>Same global IDs in current owner order.</text>
-    <text x="18" y={height-7}>{round===null?'Same global causal pairs, different storage.':`Amber outline: entire executed tile, round${round}.`}</text>
-  </RingFlowFigure>;
-}
-export function RingWorkFlowLab({view='pairs'}) {
-  const {work:s,setWork}=useSystems(),valid=s.ranks<=s.length&&(s.kind!=='zigzag'||s.length%(2*s.ranks)===0),owners=valid?(s.owners??m.ownership(s.length,s.ranks,s.kind)):null,result=owners?m.workCounts(owners,s.tile):null;
-  const up=(name,value)=>setWork(x=>({...x,[name]:value}));
-  const dimension=(name,value)=>setWork(x=>({...x,[name]:value,owners:null,round:0,first:0,second:(name==='length'?value:x.length)-1}));
-  let controls;
-  if(view==='pairs')controls=<><RingSystemNumber label="Global positions L" min={4} max={32} integer value={s.length} onChange={value=>dimension('length',value)}/><RingSystemNumber label="Query/KV owners P" min={1} max={8} integer value={s.ranks} onChange={value=>dimension('ranks',value)}/></>;
-  else if(view==='tiles')controls=<><RingSystemNumber label="Cells per tile side" min={1} max={8} integer value={s.tile} onChange={value=>up('tile',value)}/><FlowSlider name="Synchronized round" value={Math.min(s.round,s.ranks-1)} min={0} max={s.ranks-1} step={1} onChange={value=>up('round',value)}/></>;
-  else if(view==='ownership')controls=<RingFlowSelect label="Logical position assignment" value={s.kind} onChange={value=>setWork(x=>({...x,kind:value,owners:null}))} options={['contiguous','striped','zigzag'].map(name=>[name,name])}/>;
-  else if(view==='swap')controls=<><FlowSlider name="First record ID to swap" value={s.first} min={0} max={s.length-1} step={1} onChange={value=>up('first',value)}/><FlowSlider name="Second record ID to swap" value={s.second} min={0} max={s.length-1} step={1} onChange={value=>up('second',value)}/><button type="button" disabled={!owners||s.first===s.second} onClick={()=>up('owners',owners.map(ids=>ids.map(id=>id===s.first?s.second:id===s.second?s.first:id)))}>Swap selected records</button></>;
-  else if(view==='rename')controls=<button type="button" disabled={!owners} onClick={()=>up('owners',[owners.at(-1),...owners.slice(0,-1)])}>Rotate rank names without changing records</button>;
-  return <FlowLab label={`Causal work: ${view}`}>
-    {owners?<WorkGrid owners={owners} tile={s.tile} round={view==='tiles'?Math.min(s.round,s.ranks-1):null}/>:<p role="alert">Every owner needs a position; equal zigzag pieces additionally need L divisible by2P. No stale result is shown.</p>}
-    <FlowControls>{controls}</FlowControls>
-    {result&&<><FlowReadout>Same {result.usefulTotal} legal pairs; owner useful totals[{result.totals.join(',')}]. Adding each round’s largest whole-tile work gives <strong>{result.critical}</strong> executed cells. This is the defined scheduler, not GPU time.</FlowReadout>{view==='tiles'&&<NeuralTable caption="Every synchronized round uses its busiest rank" headers={['Round',...owners.map((_,i)=>`r${i}: owner/useful/executed`),'Maximum']} rows={result.rounds.map((row,r)=>[r,...row.map(x=>`${x.owner}/${x.useful}/${x.executed}`),Math.max(...row.map(x=>x.executed))])}/>}</>}
+export function WorkGridLab() {
+  const [kind, setKind] = useState('contiguous'), [P, setP] = useState(4);
+  const ids = m.ownership(16, P, kind), list = ids.flat(), counts = m.workCounts(ids), s = 11.6, left = 17, top = 28;
+  return <FlowLab id="ring-work-grid" label="Which owner has how much allowed work">
+    <Canvas label={`Sixteen queries by sixteen keys, stored by ${P} owners. Filled cells are allowed pairs; the right column counts each owner's pairs`} height={218}>
+      {() => <g>
+        {list.map((id, c) => <T key={id} x={left + (c + 0.5) * s} y={c % 2 ? 24 : 11} c={owners[m.ownerOf(ids, id)]}>{id}</T>)}
+        {list.map((q, r) => <g key={q}><T x={left - 3} y={top + (r + 0.5) * s + 3.4} a="end" c={owners[m.ownerOf(ids, q)]}>{q}</T>
+          {list.map((k, c) => <R key={k} x={left + c * s} y={top + r * s} w={s - 1.2} h={s - 1.2} r={0} sw={0.8} c={k <= q ? owners[m.ownerOf(ids, q)] : ink.axis} fill={k <= q ? owners[m.ownerOf(ids, q)] : 'none'} o={0.5} />)}</g>)}
+        {counts.totals.map((total, o) => <T key={o} x={236} y={top + (o + 0.5) * (16 / P) * s + 3.4} a="end" b c={owners[o]}>{total}</T>)}
+      </g>}
+    </Canvas>
+    <FlowControls>
+      <FlowChoice label="Each owner gets" options={[['contiguous', 'neighbouring positions'], ['striped', 'every P-th position'], ['zigzag', 'an early and a late piece']]} value={kind} onChange={setKind} />
+      <FlowChoice label="Owners" options={[[2, '2'], [4, '4'], [8, '8']]} value={P} onChange={setP} />
+    </FlowControls>
+    <FlowReadout>The owners have <strong>{counts.totals.join(', ')}</strong> allowed pairs. They always add to {counts.usefulTotal}.</FlowReadout>
   </FlowLab>;
 }
 
-function TimelineFigure({P,C,D}) {
-  const r=m.timeline(P,C,D),end=Math.max(r.overlap,r.serial,1e-9),scale=280/end;
-  return <RingFlowFigure label="Compute and transfer lanes share time; next compute waits for both dependencies" height={180+P*58}>
-    <text x="18" y="22">Hypothetical time, µs · same scale</text>
-    {r.compute.map((c,i)=><g key={i}><text x="18" y={51+i*58}>round{i}: compute {f(c.start)}→{f(c.end)}</text><rect x={58+c.start*scale} y={58+i*58} width={C*scale} height="13" fill={ringPaint.computed}/>{r.transfer[i]&&<><rect x={58+r.transfer[i].start*scale} y={80+i*58} width={D*scale} height="7" fill={ringPaint.input}/><line x1={58+r.transfer[i].end*scale} x2={58+r.compute[i+1].start*scale} y1={87+i*58} y2={116+i*58} stroke={ringPaint.line} strokeDasharray="3 3"/><line x1={58+c.end*scale} x2={58+r.compute[i+1].start*scale} y1={71+i*58} y2={116+i*58} stroke={ringPaint.line}/></>}</g>)}
-    <text x="18" y={84+P*58}>Violet compute · cyan KV send/receive</text>
-    <text x="18" y={112+P*58}>Dashed dependency: incoming data ready.</text>
-    <text x="18" y={140+P*58}>Last round has no next-block transfer.</text>
-  </RingFlowFigure>;
+function Rounds({ counts }) {
+  return <Canvas label="For each of four rounds, four bars show the cells each owner runs; the solid part is allowed work. The tallest bar sets the round's length" height={116}>
+    {() => <g><L plain p={[[0, 96], [236, 96]]} c={ink.axis} />
+      {counts.rounds.map((row, r) => { const x = r * 60, most = Math.max(...row.map(o => o.executed)); return <g key={r}>
+        <T x={x + 27} y={111} c={ink.muted}>round {r}</T><T x={x + 27} y={88 - most * 4.2} c={ink.text}>{most}</T>
+        {row.map((o, i) => <g key={i}><R x={x + 1 + i * 13} y={96 - o.executed * 4.2} w={11} h={o.executed * 4.2} r={0} c={owners[i]} sw={o.executed ? 1.4 : 0} /><R x={x + 1 + i * 13} y={96 - o.useful * 4.2} w={11} h={o.useful * 4.2} r={0} c={owners[i]} fill={owners[i]} o={0.5} sw={0} /></g>)}
+      </g>; })}</g>}
+  </Canvas>;
 }
-export function RingTimelineFlowLab() {
-  const {cost:s,setCost}=useSystems(),r=m.timeline(s.ranks,s.C,s.D),up=(name,value)=>setCost(x=>({...x,[name]:value}));
-  return <FlowLab label="Change compute/transfer durations and see their dependencies"><TimelineFigure P={s.ranks} C={s.C} D={s.D}/><FlowControls><FlowSlider name="Compute C, µs" value={s.C} min={0} max={20} step={.25} onChange={value=>up('C',value)}/><FlowSlider name="Transfer D, µs" value={s.D} min={0} max={20} step={.25} onChange={value=>up('D',value)}/><FlowSlider name="Owners P" value={s.ranks} min={1} max={8} step={1} onChange={value=>up('ranks',value)}/></FlowControls><FlowReadout>Serial {f(r.serial)}µs; ideal overlap <strong>{f(r.overlap)}µs</strong>; compute-only {f(r.computeOnly)}µs. {s.ranks===1?'One owner needs no transfer.':s.C>=s.D?'Under this ideal premise compute covers transfer.':'The next block waits for the slower transfer.'}</FlowReadout></FlowLab>;
-}
+const ownerKey = times(4, i => ({ name: `owner ${i}`, shape: 'square', c: owners[i] }));
 
-function InventoryFigure({cost}) {
-  const rows=Object.entries(cost.inventory),bound=Number(cost.totalBytes)||1;
-  return <RingFlowFigure label="Each named allocation occupies its exact fraction of the listed byte total" height={65+rows.length*62}>
-    {rows.map(([name,bytes],i)=><g key={name}><text x="18" y={23+i*62}>{name}</text><rect x="18" y={32+i*62} width={300*Number(bytes)/bound} height="14" fill={name==='Q'?ringPaint.computed:ringPaint.input}/><text x="18" y={63+i*62}>{bytes.toLocaleString()} bytes</text></g>)}
-    <text x="18" y={57+rows.length*62}>Zero bytes draws zero width, not a base bar.</text>
-  </RingFlowFigure>;
-}
-export function RingCostFlowLab({view='dimensions'}) {
-  const {cost:s,setCost}=useSystems(),valid=s.Hq%s.Hkv===0,cost=valid?m.resourceCost(s):null,up=(name,value)=>setCost(x=>({...x,[name]:value}));
-  const number=(name,label,min,max)=> <RingSystemNumber key={name} label={label} value={s[name]} integer min={min} max={max} onChange={value=>up(name,value)}/>;
-  const controls=view==='dimensions'?<>{number('local','Positions per owner c',1,16777216)}{number('ranks','Owners P',1,16)}</>:view==='heads'?<>{number('Hq','Query heads Hq',1,256)}{number('Hkv','Stored KV heads Hkv',1,256)}{number('d','Channels per head d',1,1024)}</>:view==='batch'?<>{number('B','Batch N = B in the program',1,64)}<RingFlowSelect label="Stored bytes per element" value={s.bytes} onChange={value=>up('bytes',Number(value))} options={[[2,'2 bytes'],[4,'4 bytes']]}/><RingFlowSelect label="Separate output allocation" value={String(s.alias)} onChange={value=>up('alias',value==='true')} options={[[false,'Include distinct output'],[true,'Assume valid output storage reuse']]}/></>:<><RingSystemNumber label="Hypothetical effective TFLOP/s" min={.1} max={10000} value={s.flops} onChange={value=>up('flops',value)}/><RingSystemNumber label="Hypothetical one-direction GB/s" min={.1} max={10000} value={s.bandwidth} onChange={value=>up('bandwidth',value)}/><RingSystemNumber label="Hypothetical message latency µs" min={0} max={1000} value={s.latency} onChange={value=>up('latency',value)}/></>;
-  return <FlowLab label={`Shared exact resource inventory: ${view}`}>
-    {cost?view==='network'?<TimelineFigure P={s.ranks} C={cost.C} D={cost.D}/>:<InventoryFigure cost={cost}/>:<p role="alert">Hq must be divisible by Hkv for this declared grouping. Repair the current dimensions; an earlier inventory is not shown.</p>}
-    <FlowControls>{controls}</FlowControls>
-    {cost&&<FlowReadout>Global L={cost.global.toLocaleString()}; current listed total <strong>{cost.totalBytes.toLocaleString()} bytes</strong>. Each KV message {cost.payload.toLocaleString()} bytes; all forward sends {cost.forwardBytes.toLocaleString()} bytes. Matrix products {cost.flops.toLocaleString()} FLOPs/block; C={f(cost.C,6)}, D={f(cost.D,6)}, ideal total {f(cost.overlap,6)}µs. Counts are exact integers; times are hypothetical.</FlowReadout>}
+export function RoundWorkLab() {
+  const [kind, setKind] = useState('contiguous'), [tile, setTile] = useState(1), counts = m.workCounts(m.ownership(16, 4, kind), tile);
+  return <FlowLab id="ring-round-work" label="The busiest owner sets the length of each round">
+    <Rounds counts={counts} /><Key items={[...ownerKey, { name: 'run, but not allowed', shape: 'square', hollow: true, c: ink.neutral }]} />
+    <FlowControls><FlowChoice label="Layout" options={layouts} value={kind} onChange={setKind} /><FlowChoice label="Tile size" options={[[1, '1 × 1'], [2, '2 × 2'], [4, '4 × 4']]} value={tile} onChange={setTile} /></FlowControls>
+    <FlowReadout>The tallest bars add to {counts.rounds.map(row => Math.max(...row.map(o => o.executed))).join(' + ')} = <strong>{counts.critical}</strong> cells. The allowed work is always {counts.usefulTotal} pairs.</FlowReadout>
   </FlowLab>;
 }
-export function RingScalingFlowLab({view='global'}) {
-  const {cost:s,setCost}=useSystems(),fixed=view==='global'?s.global:s.local,owners=[1,2,4,8,16].filter(p=>view!=='global'||fixed%p===0),rows=owners.map(P=>m.resourceCost({...s,ranks:P,local:view==='global'?fixed/P:fixed})),max=Math.max(...rows.map(r=>r.overlap),1e-9);
-  if(s.Hq%s.Hkv!==0)return <p role="alert">Scaling uses the same head dimensions: Hq must be divisible by Hkv. Repair the current shared head counts above; no curve is shown for an invalid grouping.</p>;
-  return <FlowLab label={view==='global'?'Hold global length fixed while adding devices':'Hold each owner’s local rows fixed while adding devices'}><RingFlowFigure label="Directly labelled calculated overlap time versus owner count on log2-spaced horizontal positions" height={300}>
-    <text x="18" y="22">Hypothetical ideal overlap time, µs</text>
-    <line x1="40" x2="319" y1="242" y2="242" stroke={ringPaint.line}/><line x1="40" x2="40" y1="55" y2="242" stroke={ringPaint.line}/>
-    <polyline points={rows.map((r,i)=>`${45+i*66},${242-r.overlap/max*165}`).join(' ')} fill="none" stroke={ringPaint.computed}/>
-    {rows.map((r,i)=><g key={i}><circle cx={45+i*66} cy={242-r.overlap/max*165} r="3" fill={ringPaint.computed}/><text x={45+i*66} y={226-r.overlap/max*165} textAnchor="middle">{f(r.overlap,2)}</text><text x={45+i*66} y="266" textAnchor="middle">{owners[i]}</text></g>)}
-    <text x="18" y="295">Owner count P · log₂ spacing, values labelled</text>
-  </RingFlowFigure><FlowControls><RingSystemNumber label={view==='global'?'Fixed global length L':'Fixed local length c'} value={fixed} min={16} max={16777216} integer onChange={value=>setCost(x=>({...x,[view==='global'?'global':'local']:value}))}/></FlowControls><FlowReadout>{view==='global'?'Same total sequence, smaller local shards.':'Same local shards, a longer total sequence.'} These calculated points use the current heads, batch and network assumptions above; no device benchmark is implied.</FlowReadout><NeuralTable caption={`Calculated ${view==='global'?'strong':'weak'} scaling`} headers={['P','L','c','C µs','D µs','ideal µs']} rows={rows.map((r,i)=>[owners[i],r.global,r.global/owners[i],f(r.C,6),f(r.D,6),f(r.overlap,6)])}/></FlowLab>;
+
+export function SwapLab() {
+  const [ids, setIds] = useState(m.ownership(16, 4)), [a, setA] = useState(3), [b, setB] = useState(12);
+  const counts = m.workCounts(ids), swap = () => setIds(all => all.map(list => list.map(id => (id === a ? b : id === b ? a : id))));
+  return <FlowLab id="ring-swap" label="Exchange two positions between owners">
+    <Canvas label="Four owners each hold four numbered positions; the number of allowed pairs stands at the end of each row" height={98}>
+      {() => <g>{ids.map((list, o) => { const y = 2 + o * 24; return <g key={o}><T x={0} y={y + 12.6} a="start" c={owners[o]}>owner {o}</T>
+        {list.map((id, j) => <Cells key={j} x={50 + j * 30} y={y} w={28} rows={[[String(id)]]} c={id === a || id === b ? ink.text : owners[o]} sw={id === a || id === b ? 2.8 : 1.4} />)}
+        <T x={236} y={y + 12.6} a="end" b c={owners[o]}>{counts.totals[o]} pairs</T></g>; })}</g>}
+    </Canvas>
+    <FlowControls>
+      <FlowSlider name="First position" value={a} min={0} max={15} step={1} onChange={setA} /><FlowSlider name="Second position" value={b} min={0} max={15} step={1} onChange={setB} />
+      <button type="button" disabled={a === b} onClick={swap}>Exchange them</button><button type="button" onClick={() => setIds(all => [all[3], ...all.slice(0, 3)])}>Rename the owners</button><button type="button" onClick={() => setIds(m.ownership(16, 4))}>Start again</button>
+    </FlowControls>
+    <FlowReadout>Over the four rounds the busiest owners run <strong>{counts.critical}</strong> cells. The total stays {counts.usefulTotal}.</FlowReadout>
+  </FlowLab>;
 }
 
-function CellBoard({rows,label,selected,heads}) {
-  return <RingFlowFigure wide label={label} width={Math.max(350,rows[0].length*61+36)} height={75+rows.length*38}>
-    <text x="18" y="22">{label}</text>{rows.map((row,r)=>row.map((id,c)=><g key={`${r}-${c}`}><rect x={18+c*61} y={38+r*38} width="56" height="32" fill={ringPaint.computed} fillOpacity=".12" stroke={id===selected?'#fff':ringPaint.computed} strokeWidth={id===selected?2:1}/><text x={46+c*61} y={59+r*38} textAnchor="middle">t{Math.floor(id/heads)}h{id%heads}</text></g>))}
-    <text x="18" y={68+rows.length*38}>{rows.length} rows × {rows[0].length} heads</text>
-  </RingFlowFigure>;
-}
-export function RingReshardFlowLab({view='route'}) {
-  const {reshard:s,setReshard}=useSystems(),up=(name,value)=>setReshard(x=>({...x,[name]:value})),valid=s.length%s.ranks===0&&s.heads%s.ranks===0;
-  const dimensions=<FlowControls>{[['length','Global token rows L',1,16],['heads','Head columns H',1,8],['ranks','Owners P',1,4]].map(([name,label,min,max])=><RingSystemNumber key={name} label={label} value={s[name]} min={min} max={max} integer onChange={value=>setReshard(x=>({...x,[name]:value,token:0,head:0,swapped:null,swapFirst:0,swapSecond:0}))}/>)}</FlowControls>;
-  if(!valid)return <FlowLab label="Reshard dimensions need exact nonempty even groups"><p role="alert">For this equal-board transformation, both L and H must be divisible by P. No previous board is shown as current.</p>{dimensions}</FlowLab>;
-  const r=m.reshard(s.length,s.heads,s.ranks),selected=s.token*s.heads+s.head;
-  const boards=structuredClone(r.boards);
-  if(s.swapped){const [a,b]=s.swapped;const locate=id=>[Math.floor((id%s.heads)/(s.heads/s.ranks)),Math.floor(id/s.heads),(id%s.heads)%(s.heads/s.ranks)];const [ar,at,ah]=locate(a),[br,bt,bh]=locate(b);[boards[ar][at][ah],boards[br][bt][bh]]=[boards[br][bt][bh],boards[ar][at][ah]];}
-  const restored=r.tensor.map((_,i)=>boards.flatMap(b=>b[i])),mismatch=restored.flatMap((row,i)=>row.filter((id,h)=>id!==i*s.heads+h)).length,seqOwner=Math.floor(s.token/(s.length/s.ranks)),headOwner=Math.floor(s.head/(s.heads/s.ranks));
-  return <FlowLab label="Track the same token/head cell through both exact reshard stages"><div className="ring-flow-scenes"><CellBoard rows={r.sequence[seqOwner]} label={`Before: token owner${seqOwner}`} selected={selected} heads={s.heads}/><CellBoard rows={boards[headOwner]} label={`Attention: head owner${headOwner}`} selected={selected} heads={s.heads}/><CellBoard rows={m.ownership(s.length,s.ranks)[seqOwner].map(i=>restored[i])} label={`After: token owner${seqOwner}`} selected={selected} heads={s.heads}/></div>{view==='dimensions'?dimensions:<FlowControls>{view==='route'?<><FlowSlider name="Persistent token ID" value={s.token} min={0} max={s.length-1} step={1} onChange={value=>up('token',value)}/><FlowSlider name="Persistent head ID" value={s.head} min={0} max={s.heads-1} step={1} onChange={value=>up('head',value)}/></>:<><FlowSlider name="First transmitted cell ID" value={s.swapFirst} min={0} max={s.length*s.heads-1} step={1} onChange={value=>up('swapFirst',value)}/><FlowSlider name="Second transmitted cell ID" value={s.swapSecond} min={0} max={s.length*s.heads-1} step={1} onChange={value=>up('swapSecond',value)}/><button type="button" onClick={()=>up('swapped',[s.swapFirst,s.swapSecond])}>Swap those transmitted cells</button></>}</FlowControls>}<FlowReadout>Cell t{s.token}h{s.head} goes token-owner{seqOwner}→head-owner{headOwner}→token-owner{seqOwner}. Each rank holds {r.perRank} cells/channel and sends {r.nonlocal} nonlocal cells per reshard. Restored mismatches <strong>{mismatch}</strong>; keeping every shape does not prove the correct inverse.</FlowReadout>{view==='fault'&&<FlowControls><button type="button" onClick={()=>setReshard(freshReshard())}>Reset exact reshard</button></FlowControls>}</FlowLab>;
+/* ------------------------------------------------------------ section 6 */
+
+export function TimelineLab() {
+  const [P, setP] = useState(4), [c, setC] = useState(4), [d, setD] = useState(7);
+  const r = m.timeline(P, c, d), end = Math.max(r.serial, 1e-9), x = t => 1 + t * 234 / end;
+  const bar = (key, y, start, length, colour, name) => { const w = length * 234 / end; return w > 0 && <g key={key}><R x={x(start)} y={y} w={Math.max(0.4, w - 1)} h={16} r={0} sw={0.8} c={colour} fill={colour} o={0.4} />{name !== undefined && w > 9 && <T x={x(start) + w / 2} y={y + 11.6} c={ink.text}>{name}</T>}</g>; };
+  return <FlowLab id="ring-timeline" label="Overlap computing and transferring">
+    <Canvas label="Upper part: computing and transferring overlap, and dashed gaps show waiting. Lower part: the same work one step after another" height={124}>
+      {() => <g><T x={0} y={11} a="start">overlapping</T>
+        {r.compute.map((q, i) => <g key={i}>{i > 0 && d > c && <R x={x(q.start - (d - c))} y={18} w={Math.max(0, (d - c) * 234 / end - 1)} h={16} r={0} sw={1} dash="3 3" c={ink.muted} />}{bar('c', 18, q.start, c, ink.computed, i)}</g>)}
+        {r.transfer.map((q, i) => bar(i, 38, q.start, d, ink.input))}
+        <T x={0} y={74} a="start">one after another</T>
+        {times(P, i => bar(i, 81, i * (c + d), c, ink.computed, i))}{times(P - 1, i => bar(i, 81, i * (c + d) + c, d, ink.input))}
+        <L plain p={[[0, 103], [236, 103]]} c={ink.axis} /><T x={0} y={117} a="start" c={ink.muted}>0</T><T x={236} y={117} a="end" c={ink.muted}>{num(r.serial)} µs</T>
+      </g>}
+    </Canvas>
+    <Key items={[{ name: 'compute, with round number', shape: 'square', c: ink.computed }, { name: 'transfer K and V', shape: 'square', c: ink.input }, ...(d > c && P > 1 ? [{ name: 'waiting for data', shape: 'square', hollow: true, c: ink.muted }] : [])]} />
+    <FlowControls>
+      <FlowSlider name="Compute C, µs" value={c} min={0} max={20} step={0.25} onChange={setC} /><FlowSlider name="Transfer D, µs" value={d} min={0} max={20} step={0.25} onChange={setD} /><FlowSlider name="Owners P" value={P} min={1} max={8} step={1} onChange={setP} />
+    </FlowControls>
+    <FlowReadout>Overlapping takes <strong>{num(r.overlap)} µs</strong> and one after another takes {num(r.serial)} µs. Computing alone takes {num(r.computeOnly)} µs. {P === 1 ? 'One owner has nothing to transfer.' : c >= d ? 'Each transfer finishes while the owner computes.' : 'Each round after the first has to wait for its data.'}</FlowReadout>
+  </FlowLab>;
 }
 
-export function RingMeshFlowLab() {
-  const {reshard:s,setReshard}=useSystems(),coords=[(s.rank>>3)&1,(s.rank>>2)&1,(s.rank>>1)&1,s.rank&1],names=['DP','TP','PP','CP'];
-  return <FlowLab label="Find one communication group inside a sixteen-rank mesh"><RingFlowFigure label="Sixteen actual rank coordinates; outlined pairs differ only on the chosen mesh axis" height={435}>
-    <text x="18" y="22">Rank tuples are (DP,TP,PP,CP)</text>
-    {Array.from({length:16},(_,rank)=>{const c=[(rank>>3)&1,(rank>>2)&1,(rank>>1)&1,rank&1],chosen=c.every((v,i)=>i===s.axis||v===coords[i]),x=18+(rank%2)*163,y=43+Math.floor(rank/2)*43;return <g key={rank}><rect x={x} y={y} width="154" height="36" fill={ringPaint.computed} fillOpacity={chosen?.2:.04} stroke={chosen?'#fff':ringPaint.line}/><text x={x+8} y={y+24}>r{rank}: ({c.join(',')})</text></g>;})}
-    <text x="18" y="419">White pair varies only {names[s.axis]}.</text>
-  </RingFlowFigure><FlowControls><FlowSlider name="Selected rank" value={s.rank} min={0} max={15} step={1} onChange={rank=>setReshard(x=>({...x,rank}))}/><RingFlowSelect label="Group dimension" value={s.axis} onChange={value=>setReshard(x=>({...x,axis:Number(value)}))} options={names.map((name,i)=>[i,name])}/></FlowControls><FlowReadout>Rank {s.rank} has tuple ({coords.join(',')}); the selected {names[s.axis]} group fixes the other three coordinates. A CP pair reads positions of the same example; sixteen ranks do not mean sixteen independent examples.</FlowReadout></FlowLab>;
+const power = v => big(2 ** v);
+const bytesNames = { Q: 'queries', currentKV: 'keys, values now', nextKV: 'keys, values next', FP32Numerator: 'running sums u', FP32RowStatistics: 'm and ℓ', distinctOutput: 'output', FP32ScoreTile: 'score tile' };
+export function BytesLab() {
+  const [local, setLocal] = useState(10), [Hq, setHq] = useState(8), [Hkv, setHkv] = useState(2), [bytes, setBytes] = useState(2);
+  const cost = m.resourceCost({ local: 2 ** local, ranks: 4, Hq, Hkv, bytes }), rows = Object.entries(cost.inventory).map(([k, v]) => [bytesNames[k], Number(v)]), most = Math.max(...rows.map(r => r[1]));
+  return <FlowLab id="ring-bytes" label="Which buffers one owner holds">
+    <Canvas label="One bar per buffer, all on the same byte scale" height={150}>
+      {() => <g>{rows.map(([name, value], i) => { const y = 11 + i * 20.8; return <g key={name}><T x={0} y={y} a="start">{name}</T><T x={236} y={y} a="end" c={ink.text}>{big(value)}</T><R x={1} y={y + 4} w={234 * value / most} h={5} r={0} sw={value ? 1 : 0} c={ink.computed} fill={ink.computed} o={0.5} /></g>; })}</g>}
+    </Canvas>
+    <FlowControls>
+      <FlowSlider name="Part c" value={local} min={7} max={14} step={1} format={power} onChange={setLocal} />
+      <FlowChoice label="Query heads" options={[[8, '8'], [16, '16'], [32, '32']]} value={Hq} onChange={setHq} /><FlowChoice label="K, V heads" options={[[1, '1'], [2, '2'], [8, '8']]} value={Hkv} onChange={setHkv} />
+      <FlowChoice label="Bytes per number" options={[[2, '2'], [4, '4']]} value={bytes} onChange={setBytes} />
+    </FlowControls>
+    <FlowReadout>These buffers hold <strong>{big(Number(cost.totalBytes))} bytes</strong>. One transfer of keys and values sends {big(Number(cost.payload))} bytes.</FlowReadout>
+  </FlowLab>;
 }
 
-export function RingSystemsActions() {const {resetSystems}=useSystems();return <FlowControls><button type="button" onClick={resetSystems}>Reset work, resource and reshard cases</button></FlowControls>;}
+const sizes = times(7, i => 2 ** (7 + i));
+export function CrossingLab() {
+  const [flops, setFlops] = useState(100), [bandwidth, setBandwidth] = useState(50), [latency, setLatency] = useState(2);
+  const rows = sizes.map(local => m.resourceCost({ local, flops, bandwidth, latency })), x = i => 48 + i * 30, y = t => 14 + (5 - Math.log10(t)) * 17;
+  const first = rows.findIndex(r => r.C >= r.D);
+  return <FlowLab id="ring-crossing" label="When does computing cover the transfer">
+    <Canvas label="Compute and transfer time for 128 to 8,192 positions per owner, both on logarithmic axes. Compute time rises faster" height={176}>
+      {() => <g><L plain p={[[42, 8], [42, 142], [236, 142]]} c={ink.axis} />
+        {[['10⁴', 4], ['100', 2], ['1', 0], ['0.01', -2]].map(([name, p]) => <T key={name} x={38} y={y(10 ** p) + 3.6} a="end">{name}</T>)}
+        <L plain p={rows.map((r, i) => [x(i), y(r.D)])} c={ink.input} sw={2.4} dash="6 4" /><L plain p={rows.map((r, i) => [x(i), y(r.C)])} c={ink.computed} sw={2.4} />
+        {[[0, 0], [2, 0], [4, 0], [6, -11]].map(([i, dx]) => <T key={i} x={x(i) + dx} y={156}>{big(sizes[i])}</T>)}<T x={138} y={171} c={ink.muted}>positions per owner</T>
+        <T x={48} y={11} a="start" c={ink.muted}>µs</T>
+      </g>}
+    </Canvas>
+    <Key items={[{ name: 'compute one block', line: true, c: ink.computed }, { name: 'transfer one block', line: true, dash: '6 4', c: ink.input }]} />
+    <FlowControls>
+      <FlowSlider name="Computing speed, TFLOP/s" value={flops} min={20} max={1000} step={20} onChange={setFlops} /><FlowSlider name="Link speed, GB/s" value={bandwidth} min={10} max={400} step={10} onChange={setBandwidth} /><FlowSlider name="Start-up delay, µs" value={latency} min={0} max={20} step={1} onChange={setLatency} />
+    </FlowControls>
+    <FlowReadout>{first < 0 ? 'At every size shown, the transfer takes longer than the computing.' : <>From <strong>{big(sizes[first])}</strong> positions per owner upwards, computing one block takes at least as long as transferring the next.</>} These speeds are assumptions, not measurements of a device.</FlowReadout>
+  </FlowLab>;
+}
+
+/* ------------------------------------------------------------ section 7 */
+
+export function ScalingLab() {
+  const [fixed, setFixed] = useState('total'), [size, setSize] = useState(12);
+  const rows = [1, 2, 4, 8, 16].map(P => ({ P, ...m.resourceCost({ ranks: P, local: fixed === 'total' ? 2 ** size / P : 2 ** size }) })), most = Math.max(...rows.map(r => r.overlap));
+  return <FlowLab id="ring-scaling" label="Add owners to the same job or to a growing job">
+    <Canvas label="Calculated time for 1, 2, 4, 8 and 16 owners, as bars on one scale" height={130}>
+      {() => <g><T x={0} y={11} a="start" c={ink.muted}>owners</T><T x={236} y={11} a="end" c={ink.muted}>time, µs</T>
+        {rows.map((r, i) => { const y = 18 + i * 22; return <g key={r.P}><T x={0} y={y + 11.6} a="start">{r.P}</T><R x={20} y={y} w={Math.max(1, 144 * r.overlap / most)} h={16} r={0} c={ink.computed} fill={ink.computed} o={0.45} /><T x={236} y={y + 11.6} a="end" c={ink.text}>{r.overlap.toFixed(1)}</T></g>; })}</g>}
+    </Canvas>
+    <FlowControls>
+      <FlowChoice label="Keep fixed" options={[['total', 'the whole sequence L'], ['local', 'each owner’s part c']]} value={fixed} onChange={setFixed} />
+      <FlowSlider name={fixed === 'total' ? 'Whole sequence L' : 'Each owner’s part c'} value={size} min={9} max={15} step={1} format={power} onChange={setSize} />
+    </FlowControls>
+    <FlowReadout>With 16 owners the sequence has <strong>{big(rows[4].global)}</strong> positions and each owner keeps {big(rows[4].global / 16)}. {fixed === 'total' ? 'It is the same job, cut into smaller parts.' : 'It is a 16 times longer job than with one owner.'}</FlowReadout>
+    <Table key={fixed + size} caption={fixed === 'total' ? 'The same sequence on more owners' : 'A longer sequence on more owners'} headings={['Owners P', 'Sequence L', 'Part c', 'Compute µs', 'Transfer µs']} rows={rows.map(r => [r.P, big(r.global), big(r.global / r.P), r.C.toFixed(3), r.P === 1 ? 'none' : r.D.toFixed(3)])} />
+  </FlowLab>;
+}
+
+/* ------------------------------------------------------------ section 8 */
+
+export function ReshardLab() {
+  const [token, setToken] = useState(5), [head, setHead] = useState(1), [P, setP] = useState(2), [swapped, setSwapped] = useState(false);
+  const board = (x, title, hue, marks) => <g><T x={x + 28} y={11} c={ink.text}>{title}</T>{times(4, h => <T key={h} x={x + 7 + h * 14} y={27} c={ink.muted}>{h}</T>)}
+    {times(32, i => { const t = i >> 2, h = i % 4, a = x + h * 14, y = 33 + t * 14, wrong = marks && swapped && h === 0 && (t === 0 || t === 7); return <g key={i}><R x={a} y={y} w={12.6} h={12.6} r={0} sw={1} c={owners[hue(t, h)]} fill={owners[hue(t, h)]} o={0.35} />
+      {wrong && <><L plain p={[[a + 3, y + 3], [a + 9.6, y + 9.6]]} c={ink.backward} sw={2.4} /><L plain p={[[a + 9.6, y + 3], [a + 3, y + 9.6]]} c={ink.backward} sw={2.4} /></>}</g>; })}
+    <R x={x + head * 14 - 0.8} y={33 + token * 14 - 0.8} w={14.2} h={14.2} r={0} c={ink.text} sw={2.8} /></g>;
+  const byToken = t => Math.floor(t / (8 / P)), byHead = (t, h) => Math.floor(h / (4 / P));
+  return <FlowLab id="ring-reshard" label="Follow one token and head cell through both exchanges">
+    <Canvas label="Three boards of eight tokens by four heads. First each owner holds some tokens, then some heads, then the same tokens again" height={152}>
+      {() => <g>{times(8, t => <T key={t} x={4} y={43 + t * 14} c={ink.muted}>{t}</T>)}
+        {board(12, 'by token', byToken)}{board(96, 'by head', byHead)}{board(180, 'by token', byToken, true)}
+        <L p={[[70, 89], [92, 89]]} /><L p={[[154, 89], [176, 89]]} /></g>}
+    </Canvas>
+    <FlowControls>
+      <FlowChoice label="On the way back" options={[[false, 'every cell returns to its place'], [true, 'two cells change places']]} value={swapped} onChange={setSwapped} /><FlowChoice label="Owners" options={[[2, '2'], [4, '4']]} value={P} onChange={setP} />
+      <FlowSlider name="Token" value={token} min={0} max={7} step={1} onChange={setToken} /><FlowSlider name="Head" value={head} min={0} max={3} step={1} onChange={setHead} />
+    </FlowControls>
+    <Key items={[...times(P, i => ({ name: `owner ${i}`, shape: 'square', c: owners[i] })), { name: 'the cell you follow', shape: 'square', hollow: true, c: ink.text }, ...(swapped ? [{ name: 'wrong content', shape: 'cross', c: ink.backward }] : [])]} />
+    <FlowReadout>Token {token}, head {head} moves from owner <strong>{byToken(token)}</strong> to owner <strong>{byHead(token, head)}</strong> and back. Each owner holds {32 / P} cells at every stage.{swapped ? ' Every board still has the right shape, but two cells of head 0 now belong to the wrong tokens.' : ''}</FlowReadout>
+  </FlowLab>;
+}
+
+export function MeshLab() {
+  const [rank, setRank] = useState(0), [axis, setAxis] = useState(3), names = ['DP', 'TP', 'PP', 'CP'], bits = r => [3, 2, 1, 0].map(b => (r >> b) & 1), me = bits(rank);
+  return <FlowLab id="ring-mesh" label="Find one communication group among sixteen processes">
+    <Canvas label={`Sixteen processes in a grid. The outlined pair differs only in its ${names[axis]} coordinate`} height={134}>
+      {() => <g>{times(4, c => <g key={c}><T x={84 + c * 44} y={11} c={ink.muted}>PP {c >> 1}</T><T x={84 + c * 44} y={25} c={ink.muted}>CP {c & 1}</T></g>)}
+        {times(4, r => <T key={r} x={0} y={46.6 + r * 25} a="start" c={ink.muted}>DP{r >> 1} TP{r & 1}</T>)}
+        {times(16, r => { const on = bits(r).every((v, i) => i === axis || v === me[i]); return <Cells key={r} x={64 + (r & 3) * 44} y={33 + (r >> 2) * 25} w={40} h={20} rows={[[String(r)]]} c={on ? ink.text : ink.axis} sw={on ? 3 : 1.2} text={on ? ink.text : ink.muted} />; })}</g>}
+    </Canvas>
+    <FlowControls><FlowSlider name="Process" value={rank} min={0} max={15} step={1} onChange={setRank} /><FlowChoice label="Group along" options={names.map((n, i) => [i, n])} value={axis} onChange={setAxis} /></FlowControls>
+    <FlowReadout>Process {rank} works with process <strong>{rank ^ (1 << (3 - axis))}</strong>. {['They hold copies of the model and see different examples.', 'They hold different parts of the same layer.', 'They hold different layers.', 'They hold different positions of the same sequence.'][axis]}</FlowReadout>
+  </FlowLab>;
+}

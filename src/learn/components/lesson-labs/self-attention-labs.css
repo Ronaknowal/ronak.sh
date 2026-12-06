@@ -1,35 +1,29 @@
-.self-attention-lesson .attention-flow-drawing { margin: 1.3rem 0; overflow-x: auto; }
-.self-attention-lesson .attention-flow-drawing svg { display: block; width: 100%; max-width: 680px; min-width: 600px; height: auto; }
-.self-attention-lesson .attention-flow-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; align-items: center; }
-.self-attention-lesson .attention-flow-comparison .attention-flow-drawing svg { min-width: 390px; }
-.self-attention-lesson .attention-flow-matrices { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin: 1.4rem 0; }
-.self-attention-lesson .attention-matrix { overflow-x: auto; max-width: 100%; }
-.self-attention-lesson .attention-matrix-label { display: block; margin-bottom: .8rem; font-size: .9rem; }
-.self-attention-lesson .attention-matrix table { border-collapse: collapse; background: none; width: auto; font-family: var(--font-mono, monospace); }
-.self-attention-lesson .attention-matrix th { padding: .45rem .6rem; font-size: .85rem; font-weight: 400; white-space: nowrap; }
-.self-attention-lesson .attention-matrix td { padding: .45rem .6rem; border: 1px solid var(--matrix-color); color: var(--matrix-color); text-align: center; min-width: 2.3rem; white-space: nowrap; }
-.self-attention-lesson .attention-matrix [data-selected] td { outline: 1px solid #fff; outline-offset: -3px; }
-.self-attention-lesson .attention-flow-bars { display: flex; align-items: flex-end; gap: .5rem; min-height: 190px; padding-top: .6rem; overflow-x: auto; }
-.self-attention-lesson .attention-flow-bars > div { min-width: 45px; text-align: center; }
-.self-attention-lesson .attention-flow-bars > div[data-selected] { outline: 1px solid #fff; outline-offset: 3px; }
-.self-attention-lesson .attention-flow-bars span, .self-attention-lesson .attention-flow-bars output { display: block; font: .8rem var(--font-mono, monospace); }
-.self-attention-lesson .attention-flow-bar-track { position: relative; height: 140px; width: 22px; margin: .5rem auto; border-bottom: 1px solid #777; }
-.self-attention-lesson .attention-flow-bar-track i { position: absolute; bottom: 0; width: 100%; background: #be9cf5; }
-.self-attention-lesson .attention-weight-label { font-size: .9rem; }
-.self-attention-lesson .attention-contributions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; margin: 1.4rem 0; }
-.self-attention-lesson .attention-contribution { margin: .7rem 0; }
-.self-attention-lesson .attention-contribution > div { height: 20px; position: relative; border-bottom: 1px solid #777; }
-.self-attention-lesson .attention-contribution > div::after { content: ''; position: absolute; left: 50%; top: 0; height: 100%; border-left: 1px solid #ddd; }
-.self-attention-lesson .attention-contribution i { position: absolute; top: 0; height: 15px; background: #be9cf5; }
-.self-attention-lesson .attention-copy-drawing { overflow-x: auto; }
-.self-attention-lesson .attention-copy-strip { display: flex; gap: .4rem; width: max-content; }
-.self-attention-lesson .attention-copy-strip > span { min-width: 66px; text-align: center; border-bottom: 1px solid currentColor; padding: .5rem .1rem; }
-.self-attention-lesson .attention-copy-strip small { display: block; color: #bbb; font-size: .7rem; }
-.self-attention-lesson .attention-pipeline-grids { display: flex; align-items: center; flex-wrap: wrap; gap: 1.2rem; }
-.self-attention-lesson .attention-trajectory-drawing svg { max-width: 390px; min-width: 340px; }
-@media (max-width: 650px) { .self-attention-lesson .attention-flow-comparison, .self-attention-lesson .attention-contributions { grid-template-columns: 1fr; } }
+/* Self-attention lesson: drawings, labs and tables in the reading flow.
+   Drawings fill their column up to a limit in rem, so labels follow the reader's text size. */
+.self-attention-lesson { color: #e7e7e7; overflow-wrap: break-word; }
+.self-attention-lesson .sa-equation { max-width: 100%; min-width: 0; }
+.self-attention-lesson .sa-equation .katex-display { margin: .8em 0; overflow: visible; }
+.self-attention-lesson .sa-equation .katex-html { overflow: visible; }
+.self-attention-lesson .sa-drawing { margin: 1.3rem 0; padding: 0; min-width: 0; }
+.self-attention-lesson .sa-drawing > svg { display: block; width: 100%; max-width: min(24rem, 560px); height: auto; margin: 0; }
+.self-attention-lesson .sa-drawing.is-small > svg { max-width: min(21rem, 480px); }
+.self-attention-lesson .sa-drawing text { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+.self-attention-lesson .sa-label { paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; }
+.self-attention-lesson .sa-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 332px), 1fr)); gap: 0 20px; }
+.self-attention-lesson .sa-pair > * { min-width: 0; }
+.self-attention-lesson .sa-key { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: .2rem 0 1.2rem; font-size: .9rem; line-height: 1.6; color: #c9c5bb; }
+.self-attention-lesson .sa-key > span { display: inline-flex; align-items: center; gap: .45rem; }
+.self-attention-lesson .sa-key svg { width: 26px; height: 12px; flex: none; }
 
-/* Keep numeric tokens intact and adapt comparisons to actual reading width. */
-.self-attention-lesson .attention-flow-comparison > *, .self-attention-lesson .attention-contributions > * { min-width: 0; }
-.self-attention-lesson .attention-flow-bars > div { min-width: max-content; }
-.self-attention-lesson .attention-flow-bars span, .self-attention-lesson .attention-flow-bars output { white-space: nowrap; }
+.self-attention-lesson .sa-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; line-height: 1.6; }
+.self-attention-lesson .sa-table table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.self-attention-lesson .sa-table :is(caption, .sa-table-caption) { text-align: left; margin: 0; padding: .3rem 0 .6rem; color: #cfcbc1; font-size: .95rem; }
+.self-attention-lesson .sa-table :is(th, td) { border-bottom: 1px solid #393939; padding: .55rem .6rem; text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: normal; word-break: normal; }
+.self-attention-lesson .sa-table thead th { color: #b7b3aa; }
+.self-attention-lesson .sa-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.self-attention-lesson .sa-table li { border-left: 2px solid #4a4640; margin: 0; padding: .1rem 0 .1rem .8rem; min-width: 0; }
+.self-attention-lesson .sa-table dl { margin: 0; }
+.self-attention-lesson .sa-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; min-width: 0; }
+.self-attention-lesson .sa-table dt { color: #b7b3aa; }
+.self-attention-lesson .sa-table dt::after { content: ':'; }
+.self-attention-lesson .sa-table dd { margin: 0; min-width: 0; max-width: 100%; overflow-wrap: break-word; }

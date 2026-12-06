@@ -50,4 +50,17 @@ export const ILLUSTRATIVE_EMBEDDINGS = {
   position: [[.1,0,.2,-.1],[0,.2,-.1,.1],[.2,-.1,0,.1],[-.1,.1,.2,0]],
   segment: [[.1,-.1,.1,0],[.1,-.1,.1,0],[.1,-.1,.1,0],[.1,-.1,.1,0]],
 };
+// Toy context step for the opening figure: made-up 4-number embeddings, one attention
+// head with identity projections. h = x_p + sum_j a_j x_j, a = softmax(x_p · x_j / sqrt(4)).
+export const CONTEXT_EMBEDDINGS = {
+  the: [.2, .4, -.1, .3], '[MASK]': [.5, -.2, .1, .4], was: [-.1, .3, .6, .2],
+  flooded: [.9, -.6, .3, -.3], closed: [-.5, .7, -.3, .6],
+};
+export function contextState(words, position = 1) {
+  const x = words.map(w => CONTEXT_EMBEDDINGS[w]), d = x[position].length;
+  const scores = x.map(row => row.reduce((s, v, k) => s + v * x[position][k], 0) / Math.sqrt(d));
+  const top = Math.max(...scores), exp = scores.map(s => Math.exp(s - top)), total = exp.reduce((a, b) => a + b, 0);
+  const weights = exp.map(v => v / total);
+  return { weights, state: x[position].map((v, k) => v + weights.reduce((s, a, j) => s + a * x[j][k], 0)) };
+}
 export const embeddingSum = ILLUSTRATIVE_EMBEDDINGS.token.map((row, i) => row.map((v, j) => v + ILLUSTRATIVE_EMBEDDINGS.position[i][j] + ILLUSTRATIVE_EMBEDDINGS.segment[i][j]));

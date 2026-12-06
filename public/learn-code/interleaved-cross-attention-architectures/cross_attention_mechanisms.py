@@ -1,10 +1,10 @@
-"""Rectangular attention, complete local pullback and ordinary torch bridges.
+"""Cross-attention by hand, its gradients, and the same read with PyTorch.
 
-Run: python -B cross_attention_mechanisms.py
-Dependencies: NumPy and CPU PyTorch. No download, fitting or evidence writer.
-Rows contain features; every learned weight is out-by-in, as in nn.Linear.
-The pullback covers deterministic attention and its four linear maps. Residual,
-normalization, dropout and an enclosing loss are explicit additional operations.
+Run: python cross_attention_mechanisms.py
+Needs NumPy and PyTorch. It runs on the CPU and downloads nothing.
+Rows hold features. Every learned weight has shape outputs x inputs, as in nn.Linear.
+The gradients cover attention and its four linear maps. A residual, normalization,
+dropout and the loss around them are separate steps.
 """
 import math
 import numpy as np
@@ -21,7 +21,7 @@ def array(value, name, rank):
 
 
 def head(query, key, value, allowed=None):
-    """Already projected 2-D arrays. True means permitted; empty rows reject."""
+    """One head. Inputs are already projected. True in `allowed` means may be read."""
     q, k, v = [array(x, n, 2) for x, n in
                ((query, 'query'), (key, 'key'), (value, 'value'))]
     if not q.shape[0] or not k.shape[0] or not q.shape[1] or not v.shape[1]:
@@ -45,14 +45,14 @@ def head(query, key, value, allowed=None):
 
 
 def head_pullback(tape, output_credit):
-    """Credit means a derivative of the enclosing scalar loss at this output."""
+    """Gradients of one head, given the gradient of the loss at its output."""
     q, k, v, a = (tape[n] for n in ('q', 'k', 'v', 'weights'))
     g = array(output_credit, 'output credit', 2)
     if g.shape != (len(q), v.shape[1]):
         raise ValueError("Output credit must have the output's shape")
     dv = a.T @ g
     da = g @ v.T
-    # Each softmax row subtracts its weighted mean credit before multiplying.
+    # Each softmax row subtracts its weighted mean before multiplying.
     ds = a * (da - (a*da).sum(axis=-1, keepdims=True))
     ds = np.where(tape['allowed'], ds, 0.)
     dq, dk = ds @ k / tape['scale'], ds.T @ q / tape['scale']
@@ -64,10 +64,10 @@ def linear(x, weight, bias):
 
 
 def cross_block(readers, memory, state, heads, allowed=None):
-    """Different raw source widths; independent matching and carried widths.
+    """Project both sources, read with every head, join the heads and map back.
 
-    No residual or normalization is silently applied. Returns mapped update.
-    State: q/k/v/o weights and biases, all out-by-in. Heads split coordinates.
+    Readers and memory may have different widths, and so may keys and values.
+    The result is the update only: no residual and no normalization.
     """
     x, m = array(readers, 'readers', 2), array(memory, 'memory', 2)
     if not isinstance(heads, int) or heads < 1:
@@ -93,7 +93,7 @@ def cross_block(readers, memory, state, heads, allowed=None):
 
 
 def cross_pullback(tape, output_credit):
-    """All raw-source, weight and bias gradients for the exact local block."""
+    """Gradients of cross_block for both sources, all weights and all biases."""
     g = array(output_credit,'output credit',2)
     if g.shape != tape['output'].shape:
         raise ValueError("Output credit shape differs from mapped output")
@@ -112,7 +112,7 @@ def cross_pullback(tape, output_credit):
 
 
 class CrossBlock(nn.Module):
-    """Explicit torch split/read/join with arbitrary positive d_k and d_v."""
+    """The same block in PyTorch; key width and value width may differ."""
     def __init__(self, reader_width, memory_width, heads, key_width, value_width):
         super().__init__()
         if any(not isinstance(v,int) or v < 1 for v in
@@ -169,14 +169,14 @@ def main():
     np.testing.assert_allclose(out,[[1.5,1.5],[1,2.5]])
     np.testing.assert_allclose(pull['value'],[[.5,-.5],[.25,-.25],[.25,-.25]])
     np.testing.assert_allclose(pull['key'],[[1,0],[-1,0],[0,0]],atol=1e-15)
-    # Distinct raw widths and carried width are deliberately different here.
+    # Different reader, memory, key and value widths, and some blocked entries.
     torch.manual_seed(821)
     model=CrossBlock(5,7,2,3,4).double()
     x=torch.randn(1,3,5,dtype=torch.float64,requires_grad=True)
     memory=torch.randn(1,4,7,dtype=torch.float64,requires_grad=True)
     allowed=torch.tensor([[1,1,0,0],[0,1,1,0],[1,0,1,1]],dtype=torch.bool)
-    explicit,weights=model(x,memory,allowed);native,_=model(x,memory,allowed,library=True)
-    torch.testing.assert_close(explicit,native,rtol=1e-12,atol=1e-12)
+    explicit,weights=model(x,memory,allowed);library,_=model(x,memory,allowed,library=True)
+    torch.testing.assert_close(explicit,library,rtol=1e-12,atol=1e-12)
     state={p+'_'+kind:getattr(getattr(model,p),kind).detach().numpy()
            for p in ('q','k','v','o') for kind in ('weight','bias')}
     result,tape=cross_block(x.detach().numpy()[0],memory.detach().numpy()[0],state,2,allowed.numpy())
@@ -188,7 +188,7 @@ def main():
     for p in ('q','k','v','o'):
         for kind in ('weight','bias'):
             np.testing.assert_allclose(expected['parameters'][p+'_'+kind],getattr(getattr(model,p),kind).grad.numpy(),atol=1e-12)
-    # MHA's ordinary route uses one projected width; kdim/vdim are RAW widths.
+    # nn.MultiheadAttention has one projected width; kdim and vdim are input widths.
     mha=nn.MultiheadAttention(8,2,kdim=6,vdim=4,batch_first=True,dropout=0).double()
     reader=torch.randn(1,2,8,dtype=torch.float64);keys=torch.randn(1,3,6,dtype=torch.float64);values=torch.randn(1,3,4,dtype=torch.float64)
     permit=torch.tensor([[1,1,0],[1,0,1]],dtype=torch.bool)
@@ -199,13 +199,14 @@ def main():
     projected_v=split(F.linear(values,mha.v_proj_weight,mha.in_proj_bias[16:]))
     joined=F.scaled_dot_product_attention(projected_q,projected_k,projected_v,attn_mask=permit,dropout_p=0).transpose(1,2).reshape(1,2,8)
     torch.testing.assert_close(answer,F.linear(joined,mha.out_proj.weight,mha.out_proj.bias),rtol=1e-12,atol=1e-12)
-    # Freezing parameter updates does not detach the input's derivative.
+    # A frozen weight still passes a gradient to its input.
     a=torch.tensor(1.,requires_grad=True);frozen=torch.tensor(2.,requires_grad=False)
     loss=.5*(frozen*a-3)**2;loss.backward();torch.testing.assert_close(a.grad,torch.tensor(-2.))
-    print('Exact read:',out.tolist())
-    print('Third donor key/value credits:',pull['key'][2].tolist(),pull['value'][2].tolist())
-    print('Complete projection pullback, manual/SDPA and same-state MHA: passed')
-    print('Frozen weight input credit:',float(a.grad))
+    print('Read:',[[round(v,4) for v in row] for row in out.tolist()])
+    print('Third key and value gradients:',pull['key'][2].round(4).tolist(),pull['value'][2].round(4).tolist())
+    print('Hand-written gradients agree with PyTorch')
+    print('Both PyTorch attention functions agree with the hand-written read')
+    print('Gradient that passes through a frozen weight:',float(a.grad))
 
 
 if __name__=='__main__':

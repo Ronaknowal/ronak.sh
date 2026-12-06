@@ -20,7 +20,7 @@ function close(actual, expected, tolerance = 1e-10) {
     assert.ok(Number.isFinite(actual) && Math.abs(actual - expected) <= tolerance, `${actual} != ${expected}`);
   }
 }
-for (const fixture of Object.values(analytic.fixtures)) {
+for (const fixture of Object.values(analytic.cases)) {
   const result = memoryRead(fixture.query, fixture.keys, fixture.values, fixture.valid, fixture.rate);
   for (const key of ['scores', 'attention', 'context', 'loss']) close(result[key], fixture[key]);
   for (const [current, saved] of [['probabilities', 'class_probabilities'], ['scoreGradient', 'score_gradient'], ['queryGradient', 'query_gradient'], ['nextQuery', 'next_query'], ['nextLoss', 'next_loss']]) close(result[current], fixture[saved]);

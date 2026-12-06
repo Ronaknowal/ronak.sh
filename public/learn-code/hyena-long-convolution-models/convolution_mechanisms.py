@@ -1,4 +1,4 @@
-"""Exact teaching oracles for causal convolution, gates and compact recurrences."""
+"""Causal convolution, gates and compact recurrences, each checked against a direct sum."""
 from pathlib import Path
 import json
 import numpy as np

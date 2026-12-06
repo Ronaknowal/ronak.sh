@@ -70,7 +70,7 @@ export function orderAudio(matrix = AUDIO_MATRIX, order = 'time') {
   if (!['time', 'level'].includes(order) || !Array.isArray(matrix) || matrix.length > 2) throw new RangeError('Use time or level order and at most two declared codebooks');
   if (!matrix.length) return [];
   const frames = matrix[0].length;
-  if (!matrix.every(row => row.length === frames && row.every(id => Number.isInteger(id) && id >= 0 && id < 4))) throw new RangeError('Rectangular frame grid with IDs0..3 required');
+  if (!matrix.every(row => row.length === frames && row.every(id => Number.isInteger(id) && id >= 0 && id < 4))) throw new RangeError('Rectangular frame grid with IDs 0..3 required');
   const cells = [];
   const emit = (level, frame) => { const id = matrix[level][frame]; cells.push({ level, frame, id, globalId: namespaceId(`audio${level}`, id) }); };
   if (order === 'time') for (let f = 0; f < frames; f++) for (let l = 0; l < matrix.length; l++) emit(l, f);

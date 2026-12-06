@@ -1,4 +1,4 @@
-"""Exact small SSM computations, NumPy/SciPy; all fixtures are original.
+"""Exact small state-space calculations with NumPy and SciPy.
 
 Run this file to write mechanism-results.json. It implements transparent operators,
 not optimized S4/Mamba kernels or learned replicas of large language models.
@@ -144,7 +144,7 @@ def main():
     zero=selective_scalar([0.]*4,gate)
     z=.7;delta=np.logaddexp(0,z);g=1/(1+np.exp(-z))
     assert np.allclose([np.exp(-delta),-np.expm1(-delta)],[1-g,g])
-    # Complete SSD fixture: state N2 by value P2, four positions.
+    # Complete SSD example: state N2 by value P2, four positions.
     decay=np.array([.5,.5,.25,.8]);write=np.array([[1,0],[0,1],[1,1],[1,-1.]],float)
     read=np.array([[1,0],[1,1],[0,1],[1,2.]],float)
     value=np.array([[2,1],[3,-1],[1,2],[-2,1.]],float)

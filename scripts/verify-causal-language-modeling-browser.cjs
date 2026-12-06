@@ -71,7 +71,7 @@ fs.mkdirSync(output, { recursive: true });
   await shot('desktop-edited-logit', '[aria-label="Trace logits through probability loss and gradient"]');
   await page.getByRole('button', { name: 'Exclude all', exact: true }).click();
   await shot('desktop-no-targets', '[aria-label="Choose which targets contribute to the loss"]');
-  assert.match(await page.locator('[data-clm-figure="loss-mask"]').innerText(), /undefined/);
+  assert.match(await page.locator('[data-clm-figure="loss-mask"]').innerText(), /no mean/);
   await page.getByRole('button', { name: 'Independent documents', exact: true }).click();
   await shot('desktop-independent-documents', '[aria-label="Compare continuous and independent document packing"]');
   await page.getByRole('slider', { name: 'Temperature' }).fill('0.25');

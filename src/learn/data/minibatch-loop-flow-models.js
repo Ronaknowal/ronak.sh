@@ -12,7 +12,7 @@ export const minibatchMassRows = () => [
 export const minibatchNormalizationRows = () => [1, 3, 7, 9].map((x, i) => ({ id: i + 1, x, y: [0, 1, 0, 2][i], group: Math.floor(i / 2) }));
 export const sumBatch = values => values.reduce((total, value) => total + value, 0);
 export const meanBatch = values => sumBatch(values) / values.length;
-export const minibatchNumber = (value, places = 6) => value === null || value === undefined ? 'undefined'
+export const minibatchNumber = (value, places = 6) => value === null || value === undefined ? '—'
   : !Number.isFinite(value) ? 'unrepresentable'
     : (value !== 0 && Math.abs(value) < 1e-5 ? value.toExponential(3) : Number(value.toFixed(places)).toString()).replaceAll('-', '−');
 

@@ -186,6 +186,15 @@
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
 }
+.byte-merge-drawn .byte-cell {
+  white-space: nowrap;
+  padding-inline: 0.15rem;
+  min-width: 0;
+}
+.byte-merge-drawn .byte-bracket-row > span {
+  white-space: nowrap;
+  padding-inline: 0;
+}
 .byte-converging-wires {
   display: flex;
   justify-content: center;
@@ -604,14 +613,17 @@
   font-size: 0.8rem;
   line-height: 1.6;
 }
-.byte-lesson .flow-controls > label:not(.byte-text-editor):not(.flow-slider) {
+.byte-lesson .flow-controls > label:not(.byte-text-editor):not(.flow-slider):not(.byte-checkbox) {
   display: grid;
   gap: 0.4rem;
   min-width: 0;
 }
 .byte-lesson .flow-controls select {
   display: block;
+  width: 100%;
+  min-width: 0;
   max-width: 100%;
+  box-sizing: border-box;
 }
 .byte-lesson .flow-controls .byte-checkbox {
   display: flex;
@@ -713,7 +725,48 @@
   font-size: 0.8rem;
   color: var(--byte-value);
 }
+.byte-dir-narrow {
+  display: none;
+}
 @media (max-width: 500px) {
+  .byte-recurrent-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .byte-recurrent-state {
+    display: contents;
+  }
+  .byte-recurrent-input,
+  .byte-recurrent-output {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.6rem;
+    padding-top: 0;
+  }
+  .byte-recurrent-output {
+    order: 3;
+  }
+  .byte-recurrent-step > .byte-recurrent-state > .byte-drawn-arrow {
+    order: 4;
+    align-self: stretch;
+  }
+  .byte-dir-wide {
+    display: none;
+  }
+  .byte-grid-with-axis {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+  .byte-grid-with-axis > span {
+    width: auto;
+  }
+  .byte-dir-narrow {
+    display: inline;
+  }
   .byte-storage-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.2rem;
@@ -734,4 +787,7 @@
   .byte-state-path > .byte-drawn-arrow i {
     transform: rotate(-90deg);
   }
+}
+.byte-drawing .byte-cell {
+  overflow-wrap: normal;
 }

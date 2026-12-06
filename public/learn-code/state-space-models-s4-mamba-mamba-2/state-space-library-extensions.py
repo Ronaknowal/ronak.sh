@@ -1,9 +1,8 @@
-"""Ordinary maintained Mamba-3 training and explicit-cache inference route.
+"""Train a Mamba-3 classifier with the mamba_ssm package, then continue token by token.
 
-Source checked against state-spaces/mamba on 5 October 2026. Requires a compatible
-GPU installation and its SISO/step kernels. The lesson's CPU reference checks do
-not certify execution of this GPU programme or claim pretrained-model quality.
-Run after installing the source version and its documented accelerator extras.
+Written for state-spaces/mamba as of 5 October 2026. Requires an NVIDIA GPU with
+CUDA and the package's SISO and step kernels. Install the source version and its
+documented accelerator extras first.
 """
 import torch
 from torch import nn
@@ -11,7 +10,7 @@ from torch.nn import functional as F
 
 
 class SequenceClassifier(nn.Module):
-    """An ordinary full-block task scaffold, not a reproduction of a paper model."""
+    """A small classifier around one complete block."""
     def __init__(self, block, width, classes):
         super().__init__()
         self.block = block

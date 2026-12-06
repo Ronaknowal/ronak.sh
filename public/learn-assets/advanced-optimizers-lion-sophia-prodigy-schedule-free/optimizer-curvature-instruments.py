@@ -10,7 +10,7 @@ import torch
 
 
 def hessian_vector(loss_function, parameters, probe):
-    """Return gradient and H @ fixed probe at a fresh, unchanged parameter state.
+    """Return gradient and H @ fixed probe from a new graph at the same parameters.
 
     One reverse pass creates the gradient graph; a second differentiates its
     inner product with the detached probe. Never mutate parameters between them.
@@ -35,7 +35,7 @@ def hessian_vector(loss_function, parameters, probe):
 
 
 def finite_difference_product(loss_function, parameters, probe, epsilon=1e-6):
-    """Independent directional difference of freshly evaluated gradients."""
+    """Independent directional difference of newly evaluated gradients."""
     derivatives = []
     for sign in (1., -1.):
         point = (parameters + sign * epsilon * probe).detach().requires_grad_(True)
@@ -117,7 +117,7 @@ def main():
                 errors.append(error)
             assert np.linalg.eigvalsh(ggn).min() >= -1e-12
 
-    # The manuscript's single-weight counterexample: logits [theta², 0], label0.
+    # The lesson's single-weight counterexample: logits [theta², 0], label 0.
     theta = torch.tensor([1.], dtype=dtype)
     def scalar_loss(x):
         scores = torch.stack((x[0]**2, x[0]*0))
@@ -139,7 +139,7 @@ def main():
             pass
         else:
             raise AssertionError("Invalid probe was accepted")
-    print("18 quadratic and27 nonlinear HVP/finite-difference comparisons passed.")
+    print("18 quadratic and 27 nonlinear HVP/finite-difference comparisons passed.")
     print("Maximum finite-difference error:", max(errors))
     print("Maximum explicit chain-rule error:", largest_chain_error)
     print("Versions:", np.__version__, torch.__version__, "; CPU float64; no fits/files.")

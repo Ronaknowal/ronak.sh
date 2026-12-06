@@ -1,128 +1,161 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import RemoteCodeBlock from '../content/RemoteCodeBlock.jsx';
-import { FlowLab, FlowControls, FlowReadout } from './LessonFlow.jsx';
+import { FlowControls, FlowReadout } from './LessonFlow.jsx';
 import { MinibatchNumber, MinibatchSelect } from './MinibatchLoopFlowLabs.jsx';
-import { MinibatchDrawing, MbOperand, MbOperation, MbWire, MbArray, MinibatchTable, mbColors } from './MinibatchLoopFlowFigures.jsx';
+import { MbLab, MinibatchDrawing, MbOperand, MbOperation, MbWire, MbArray, MinibatchTable, mbColors } from './MinibatchLoopFlowFigures.jsx';
 import { minibatchNumber as f } from '../../data/minibatch-loop-flow-models.js';
 import { irisGroupAccumulation } from '../../data/minibatch-loop-models.js';
 import { minibatchStudy as data } from '../../data/minibatch-loop-study.js';
-const base='/learn-assets/mini-batches-training-loops-gradient-accumulation/';
-const IrisContext=createContext(null), names=['Sepal length','Sepal width','Petal length','Petal width'];
+const base = '/learn-assets/mini-batches-training-loops-gradient-accumulation/';
+const IrisContext = createContext(null), names = ['Sepal length', 'Sepal width', 'Petal length', 'Petal width'], species = ['setosa', 'versicolor', 'virginica'];
 
-export function MinibatchIrisProvider({children}) {
-  const [kind,setKind]=useState('initial'),[count,setCount]=useState(32),[physical,setPhysical]=useState(12),[edited,setEdited]=useState(()=>structuredClone(data.records)),[selected,setSelected]=useState(0),[feature,setFeature]=useState(0),[classIndex,setClass]=useState(0),[hiddenIndex,setHidden]=useState(0),[revision,setRevision]=useState(0),[resource,setResource]=useState(null),[failed,setFailed]=useState(null),[attempt,setAttempt]=useState(0),[visible,setVisible]=useState(false);
-  const anchor=useRef(null);
-  useEffect(()=>{const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){setVisible(true);observer.disconnect();}},{rootMargin:'220px'});if(anchor.current)observer.observe(anchor.current);return()=>observer.disconnect();},[]);
-  useEffect(()=>{if(!visible)return;const controller=new AbortController();setResource(null);setFailed(null);fetch(`${base}iris-${kind}.json`,{signal:controller.signal}).then(response=>{if(!response.ok)throw Error('Saved model unavailable');return response.json();}).then(value=>{if(!controller.signal.aborted)setResource({kind,value});}).catch(()=>{if(!controller.signal.aborted)setFailed(kind);});return()=>controller.abort();},[kind,attempt,visible]);
-  const rows=useMemo(()=>edited.slice(0,count),[edited,count]),index=Math.min(selected,count-1),snapshot=resource?.kind===kind?resource.value:null;
-  const result=useMemo(()=>snapshot?irisGroupAccumulation(snapshot,rows,physical):null,[snapshot,rows,physical]);
-  function change(key,value){setEdited(old=>old.map((row,i)=>i===index?{...row,[key]:value}:row));}
-  function reset(){setKind('initial');setCount(32);setPhysical(12);setEdited(structuredClone(data.records));setSelected(0);setFeature(0);setClass(0);setHidden(0);setRevision(old=>old+1);}
-  const c={kind,setKind,count,setCount,physical,setPhysical,rows,index,selected,setSelected,feature,setFeature,classIndex,setClass,hiddenIndex,setHidden,revision,setRevision,snapshot,result,failed:failed===kind,retry:()=>setAttempt(old=>old+1),anchor,change,reset,setEdited};
-  return <IrisContext.Provider value={c}>{children}</IrisContext.Provider>;
+// The provider only loads the two saved classifier states; every lab keeps its own edits.
+export function MinibatchIrisProvider({ children }) {
+  const [snapshots, setSnapshots] = useState({}), [failed, setFailed] = useState(false), [attempt, setAttempt] = useState(0), [visible, setVisible] = useState(false), anchor = useRef(null);
+  // The two saved states are small (under 5 kB), so they load with the page rather than on scroll.
+  useEffect(() => { setVisible(true); }, []);
+  useEffect(() => {
+    if (!visible) return; const controller = new AbortController(); setFailed(false);
+    Promise.all(['initial', 'trained20'].map(kind => fetch(`${base}iris-${kind}.json`, { signal: controller.signal }).then(response => { if (!response.ok) throw Error('Saved model unavailable'); return response.json(); }).then(value => [kind, value])))
+      .then(entries => { if (!controller.signal.aborted) setSnapshots(Object.fromEntries(entries)); }).catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    return () => controller.abort();
+  }, [attempt, visible]);
+  return <IrisContext.Provider value={{ snapshots, failed, retry: () => setAttempt(old => old + 1), anchor }}>{children}</IrisContext.Provider>;
 }
-export function MinibatchIrisStatus(){const c=useContext(IrisContext);return <div ref={c.anchor}>{c.failed?<p role="alert">The selected saved classifier could not be loaded. Your current measurements remain intact. <button type="button" onClick={c.retry}>Retry saved classifier</button></p>:!c.snapshot?<p role="status">Loading matching saved parameters and momentum… Current measurements remain intact.</p>:<p role="status">Loaded {c.kind==='initial'?'initial':'epoch-20'} parameters and momentum. The following calculation is one hypothetical update from that saved state.</p>}</div>;}
-function SelectedFlower({c}){return <MinibatchSelect name="Flower source record" value={c.index} onChange={v=>c.setSelected(Number(v))} options={c.rows.map((row,i)=>[i,`Position ${i}; source row ${row.id}`])}/>;}
-export function MinibatchIrisInvestigation({question}) {
-  const c=useContext(IrisContext),row=c.rows[c.index];let controls;
-  if(question==='group')controls=<><MinibatchSelect name="Saved classifier state" value={c.kind} onChange={c.setKind} options={[["initial","Before training"],["trained20","After 20 epochs"]]}/><MinibatchSelect name="Effective group prefix" value={c.count} onChange={v=>c.setCount(Number(v))} options={[8,24,32].map(n=>[n,`${n} records`])}/><MinibatchSelect name="Physical flower capacity" value={c.physical} onChange={v=>c.setPhysical(Number(v))} options={[4,7,12,32].map(n=>[n,`${n} records`])}/></>;
-  else if(question==='measurement')controls=<><SelectedFlower c={c}/><MinibatchSelect name="Flower measurement coordinate" value={c.feature} onChange={v=>c.setFeature(Number(v))} options={names.map((name,i)=>[i,name])}/><MinibatchNumber name="Selected flower measurement (cm)" value={row.features[c.feature]} min={0} max={10} resetToken={`${c.revision}:${c.index}:${c.feature}`} onChange={value=>c.change('features',row.features.map((v,i)=>i===c.feature?value:v))}/></>;
-  else if(question==='target')controls=<><SelectedFlower c={c}/><MinibatchSelect name="Hypothetical flower target" value={row.target} onChange={v=>c.change('target',Number(v))} options={[[0,"0 setosa"],[1,"1 versicolor"],[2,"2 virginica"]]}/></>;
-  else if(question==='coordinate')controls=<><MinibatchSelect name="Output class coordinate" value={c.classIndex} onChange={v=>c.setClass(Number(v))} options={[0,1,2].map(i=>[i,`Class ${i}`])}/><MinibatchSelect name="Hidden coordinate" value={c.hiddenIndex} onChange={v=>c.setHidden(Number(v))} options={Array.from({length:8},(_,i)=>[i,`Hidden ${i}`])}/></>;
-  else if(question==='restore')controls=<><button type="button" onClick={()=>{c.change('features',row.features.map((v,i)=>i===2?Math.min(10,data.records[c.index].features[2]+.5):v));c.setRevision(v=>v+1);}}>Original petal length +0.5 cm</button><button type="button" onClick={()=>{c.setEdited(old=>old.map((r,i)=>i===c.index?structuredClone(data.records[i]):r));c.setRevision(v=>v+1);}}>Restore selected flower</button><button type="button" onClick={c.reset}>Reset flower case</button></>;
-  else throw Error(`Unknown Iris question ${question}`);
-  return <FlowLab label={`Hypothetical flower update: ${question}`}>{c.result?(question==='measurement'||question==='target'?<MinibatchFlowerForward c={c}/>:question==='coordinate'?<MinibatchFlowerReverse c={c}/>:<MinibatchFlowerGroup c={c}/>):<p>The drawings wait for the matching classifier state above.</p>}<FlowControls>{controls}</FlowControls><FlowReadout>Source row {row.id}: [{row.features.map(v=>String(v)).join(', ')}] cm; class {row.target}. All views use these same current edits. Prefix 24 is a subset of the first shuffled 32, rather than the epoch's final group.</FlowReadout></FlowLab>;
+export function MinibatchIrisStatus() { const c = useContext(IrisContext); return <div ref={c.anchor}>{c.failed ? <p role="alert">The saved classifier states could not be loaded. <button type="button" onClick={c.retry}>Retry</button></p> : !c.snapshots.initial ? <p role="status">Loading the saved parameters and momentum…</p> : <p role="status">The saved initial and epoch-20 parameters and momentum are loaded. Each calculation below is one hypothetical update from a saved state.</p>}</div>; }
+
+function useIrisCase() {
+  const { snapshots } = useContext(IrisContext);
+  const [kind, setKind] = useState('initial'), [count, setCount] = useState(32), [physical, setPhysical] = useState(12), [edited, setEdited] = useState(() => structuredClone(data.records)), [selected, setSelected] = useState(0), [feature, setFeature] = useState(2), [classIndex, setClass] = useState(0), [hiddenIndex, setHidden] = useState(0), [revision, setRevision] = useState(0);
+  const rows = useMemo(() => edited.slice(0, count), [edited, count]), index = Math.min(selected, count - 1), snapshot = snapshots[kind] ?? null;
+  const result = useMemo(() => snapshot ? irisGroupAccumulation(snapshot, rows, physical) : null, [snapshot, rows, physical]);
+  return { kind, setKind, count, setCount, physical, setPhysical, rows, index, setSelected, feature, setFeature, classIndex, setClass, hiddenIndex, setHidden, revision, snapshot, result,
+    change: (key, value) => setEdited(old => old.map((row, i) => i === index ? { ...row, [key]: value } : row)),
+    reset: () => { setKind('initial'); setCount(32); setPhysical(12); setEdited(structuredClone(data.records)); setSelected(0); setFeature(2); setClass(0); setHidden(0); setRevision(old => old + 1); } };
 }
+function FlowerSelect({ c }) { return <MinibatchSelect name="Flower" value={c.index} onChange={v => c.setSelected(Number(v))} options={c.rows.map((row, i) => [i, `Row ${row.id}`])} />; }
 
-export function MinibatchFlowerAnatomy(){return <><MinibatchDrawing label="Four measured flower coordinates and a stratified train validation split" width={750} height={350}>{marker=><>
-  <g stroke={mbColors.input} fill="none"><ellipse cx="67" cy="94" rx="24" ry="60"/><ellipse cx="67" cy="94" rx="60" ry="24"/><circle cx="67" cy="94" r="16"/><path d="M67 154 V270 M67 220 Q115 165 115 220 Q115 250 67 250"/></g>
-  <text x="8" y="317" className="mb-small">Flower row 21; class 0</text><MbArray x={160} y={45} label="Supplied measurements, cm" values={[5.4,3.4,1.7,.2]} columns={2} role="input" cellWidth={140}/>{names.map((name,i)=><text x="160" y={186+i*30} key={name} className="mb-small">{i}: {name}</text>)}
-  <MbOperand x={475} y={45} label="150 observations" value="3 species × 50" role="input" width={255}/><MbWire marker={marker} d="M602 85 V135 H602"/><MbOperand x={475} y={135} label="Training-only fit" value="120 rows; 40/species" role="neutral" width={255}/><MbOperand x={475} y={235} label="Held validation" value="30 rows; 10/species" role="neutral" width={255}/>
-  </>}</MinibatchDrawing><MinibatchNetworkDrawing/></>;}
-export function MinibatchNetworkDrawing(){return <MinibatchDrawing label="Every input hidden neuron and output neuron in the four eight three network" width={930} height={660}>{()=><>
-  <text x="8" y="30">Scaled inputs x: 4</text><text x="335" y="30">Tanh hidden h: 8</text><text x="665" y="30">Raw logits z: 3</text>
-  {Array.from({length:4},(_,i)=>Array.from({length:8},(_,j)=><line key={`${i}-${j}`} x1="108" y1={150+i*115} x2="368" y2={82+j*70} stroke={mbColors.parameter} strokeOpacity=".2"/>))}
-  {Array.from({length:8},(_,i)=>Array.from({length:3},(_,j)=><line key={`${i}-${j}`} x1="432" y1={82+i*70} x2="715" y2={175+j*150} stroke={mbColors.parameter} strokeOpacity=".2"/>))}
-  {[[4,75,150,115,'x',mbColors.input],[8,400,82,70,'h',mbColors.value],[3,747,175,150,'z',mbColors.value]].map(([n,x,start,gap,prefix,color])=>Array.from({length:n},(_,i)=><g key={`${prefix}${i}`}><circle cx={x} cy={start+i*gap} r="32" fill="#090909" stroke={color}/><text x={x} y={start+i*gap+6} textAnchor="middle">{prefix}{i}</text></g>))}
-  <text x="135" y="605" style={{fill:mbColors.parameter}}>W₁: 8×4; b₁: 8</text><text x="510" y="605" style={{fill:mbColors.parameter}}>W₂: 3×8; b₂: 3</text><text x="8" y="646" className="mb-small">Each h receives 4 weighted inputs plus bias; each z receives 8 h values plus bias.</text>
-  </>}</MinibatchDrawing>;}
-
-export function MinibatchFlowerForward({c}) {
-  const r=c.result.rows[c.index],p=c.snapshot.parameters,j=c.hiddenIndex,k=c.classIndex;
-  const products=r.x.map((x,i)=>x*p['0.weight'][j][i]),pre=products.reduce((a,b)=>a+b,0)+p['0.bias'][j],out=r.hidden.map((h,i)=>h*p['2.weight'][k][i]);
-  const feature=c.feature,target=c.rows[c.index].target,maximum=Math.max(...r.logits),shifted=r.logits.map(z=>z-maximum),exponentials=shifted.map(z=>Math.exp(z)),normalizer=exponentials.reduce((a,b)=>a+b,0);
-  return <><MinibatchDrawing label="One actual flower is transformed by saved training-only statistics" width={790} height={450}>{marker=><>
-    <MbArray x={8} y={35} label={`Current row ${c.rows[c.index].id}: centimeters`} values={c.rows[c.index].features} role="input" cellWidth={184}/><MbArray x={8} y={135} label="Saved training mean" values={c.snapshot.center} cellWidth={184}/><MbArray x={8} y={235} label="Saved training population standard deviation" values={c.snapshot.scale} cellWidth={184}/><MbArray x={8} y={355} label="Computed x = (cm − mean) / standard deviation" values={r.x} cellWidth={184}/>
-    {r.x.map((_,i)=><MbWire marker={marker} key={i} d={`M${98+i*184} 75 V133 M${98+i*184} 175 V233 M${98+i*184} 275 V353`}/>)}
-  </>}</MinibatchDrawing><MinibatchDrawing label="An actual saved weight multiplies the current selected scaled measurement" width={650} height={390}>{marker=><>
-    <MbOperand x={8} y={35} label={`Learned W₁[${j},${feature}]`} value={p['0.weight'][j][feature]} role="parameter" width={260}/><MbOperand x={350} y={35} label={`Computed input x[${feature}]`} value={r.x[feature]} width={260}/>
-    <MbWire marker={marker} d="M138 75 V160 H274"/><MbWire marker={marker} d="M480 75 V160 H346"/><MbOperation x={310} y={140} label="×"/>
-    <MbWire marker={marker} d="M310 180 V205 H0 V265 H190"/><MbOperand x={190} y={245} label="Selected weight/input product" value={products[feature]} width={240}/><text x="8" y="367" className="mb-small">This exact product enters the four-value reduction below.</text>
-  </>}</MinibatchDrawing><MinibatchDrawing label="Actual hidden and output neuron products precede tanh and softmax" width={950} height={710}>{marker=><>
-    <MbArray x={8} y={35} label={`Hidden neuron ${j}: four W₁[j,i] × x[i] products`} values={products} cellWidth={180}/><MbWire marker={marker} d="M358 75 V140"/><MbOperation x={358} y={140} label="Σ + b₁" width={140}/><MbOperand x={580} y={140} label={`Bias b₁[${j}]`} value={p['0.bias'][j]} role="parameter" width={200}/><MbWire marker={marker} d="M580 160 H430"/><MbWire marker={marker} d="M358 180 V197 H245 V240 H258"/><MbOperand x={258} y={220} label="Preactivation" value={pre} width={200}/><MbWire marker={marker} d="M358 260 V299"/><MbOperation x={358} y={299} label="tanh" width={110}/><MbOperand x={580} y={299} label={`Computed h[${j}]`} value={r.hidden[j]} width={200}/><MbWire marker={marker} d="M415 319 H580"/>
-    <MbArray x={8} y={415} label={`Output neuron ${k}: eight W₂[k,j] × h[j] products`} values={out} columns={4} cellWidth={180}/><MbWire marker={marker} d="M358 503 V543"/><MbOperation x={358} y={543} label="Σ + b₂" width={140}/><MbOperand x={580} y={543} label={`Bias b₂[${k}]`} value={p['2.bias'][k]} role="parameter" width={200}/><MbWire marker={marker} d="M580 563 H430"/>
-    <MbWire marker={marker} d="M358 583 V640 H580"/><MbOperand x={580} y={620} label={`Computed logit z[${k}]`} value={r.logits[k]} width={200}/><text x="8" y="699" className="mb-small">The same reduction in all three output neurons supplies the next array.</text>
-  </>}</MinibatchDrawing><MinibatchDrawing label="The actual three logits pass through stable softmax operations" width={780} height={1050}>{marker=><>
-    <MbArray x={8} y={35} label="Computed logits z: classes 0, 1, 2" values={r.logits} cellWidth={240}/><MbWire marker={marker} d="M368 75 V125"/><MbOperation x={368} y={125} label="max" width={110}/>
-    <MbWire marker={marker} d="M368 165 V185 H0 V250 H278"/><MbOperand x={278} y={230} label="Largest logit m" value={maximum} width={180}/>
-    <MbWire marker={marker} d="M724 55 H766 V350 H438"/><MbWire marker={marker} d="M368 270 V330"/><MbOperation x={368} y={330} label="z − m" width={140}/>
-    <MbWire marker={marker} d="M368 370 V392 H0 V450 H8"/><MbArray x={8} y={430} label="Shifted logits: z − m" values={shifted} cellWidth={240}/>
-    <MbWire marker={marker} d="M368 470 V525"/><MbOperation x={368} y={525} label="exp each" width={180}/>
-    <MbWire marker={marker} d="M368 565 V586 H0 V645 H8"/><MbArray x={8} y={625} label="Positive exponentials of the shifted logits" values={exponentials} cellWidth={240}/>
-    <MbWire marker={marker} d="M368 665 V720"/><MbOperation x={368} y={720} label="Σ" width={110}/><MbWire marker={marker} d="M423 740 H530"/><MbOperand x={530} y={720} label="Positive sum" value={normalizer} width={220}/>
-    <MbWire marker={marker} d="M724 645 H766 V875 H468"/><MbWire marker={marker} d="M640 760 V825 H368 V855"/><MbOperation x={368} y={855} label="exp ÷ sum" width={200}/>
-    <MbWire marker={marker} d="M368 895 V916 H0 V975 H8"/><MbArray x={8} y={955} label="Computed p: probabilities sum to one" values={r.probabilities} cellWidth={240}/>
-    <text x="8" y="1035" className="mb-small">Subtracting one common maximum keeps every probability unchanged.</text>
-  </>}</MinibatchDrawing><MinibatchDrawing label="The supplied species selects its probability before negative log gives row loss" width={780} height={690}>{marker=><>
-    <MbArray x={8} y={35} label="The same computed p from stable softmax above" values={r.probabilities} cellWidth={240}/><MbOperand x={8} y={150} label="Supplied species target y" value={target} role="input" width={240}/>
-    <MbWire marker={marker} d="M128 190 V280 H278"/><MbWire marker={marker} d="M724 55 H766 V280 H458"/><MbOperation x={368} y={260} label="select p[y]" width={180}/>
-    <MbWire marker={marker} d="M368 300 V320 H0 V385 H278"/><MbOperand x={278} y={365} label={`Selected p[${target}]`} value={r.probabilities[target]} width={180}/>
-    <MbWire marker={marker} d="M368 405 V475"/><MbOperation x={368} y={475} label="−log" width={180}/>
-    <MbWire marker={marker} d="M368 515 V535 H0 V595 H278"/><MbOperand x={278} y={575} label="Current row class loss" value={r.loss} width={180}/><text x="8" y="670" className="mb-small">The target is supplied; this scalar judges the saved model's probability.</text>
-  </>}</MinibatchDrawing></>;
+export function MinibatchIrisInvestigation({ question }) {
+  const c = useIrisCase(), row = c.rows[c.index]; let controls, drawing = null, readout = null, table = null;
+  if (!c.result) return <MbLab label="Saved classifier calculation"><p role="status">The drawing appears when the saved classifier state has loaded.</p></MbLab>;
+  const r = c.result.rows[c.index];
+  if (question === 'measurement') {
+    controls = <><FlowerSelect c={c} /><MinibatchSelect name="Measurement" value={c.feature} onChange={v => c.setFeature(Number(v))} options={names.map((name, i) => [i, name])} /><MinibatchNumber name="Value (cm)" value={row.features[c.feature]} min={0} max={10} resetToken={`${c.revision}:${c.index}:${c.feature}`} onChange={value => c.change('features', row.features.map((v, i) => i === c.feature ? value : v))} /><MinibatchSelect name="Hidden unit" value={c.hiddenIndex} onChange={v => c.setHidden(Number(v))} options={Array.from({ length: 8 }, (_, i) => [i, `Hidden ${i}`])} /><button type="button" onClick={c.reset}>Reset flowers</button></>;
+    drawing = <MinibatchMeasurementDrawing c={c} r={r} />;
+    readout = <>Row {row.id} measures [{row.features.map(v => f(v)).join(', ')}] cm. Its scaled {names[c.feature].toLowerCase()} is <strong>{f(r.x[c.feature])}</strong>, and hidden unit {c.hiddenIndex} outputs <strong>{f(r.hidden[c.hiddenIndex])}</strong>.</>;
+  } else if (question === 'target') {
+    controls = <><FlowerSelect c={c} /><MinibatchSelect name="Target class" value={row.target} onChange={v => c.change('target', Number(v))} options={species.map((name, i) => [i, `${i} ${name}`])} /><button type="button" onClick={c.reset}>Reset flowers</button></>;
+    drawing = <MinibatchSoftmaxDrawing r={r} target={row.target} />;
+    readout = <>The same probabilities p = [{r.probabilities.map(v => f(v, 4)).join(', ')}] are judged against class {row.target} ({species[row.target]}): the row loss is <strong>{f(r.loss)}</strong>.</>;
+  } else if (question === 'coordinate') {
+    controls = <><FlowerSelect c={c} /><MinibatchSelect name="Output class k" value={c.classIndex} onChange={v => c.setClass(Number(v))} options={[0, 1, 2].map(i => [i, `Class ${i}`])} /><MinibatchSelect name="Hidden unit j" value={c.hiddenIndex} onChange={v => c.setHidden(Number(v))} options={Array.from({ length: 8 }, (_, i) => [i, `Hidden ${i}`])} /></>;
+    drawing = <MinibatchReverseDrawing r={r} snapshot={c.snapshot} k={c.classIndex} j={c.hiddenIndex} />;
+    readout = <>Selected W₂[{c.classIndex}, {c.hiddenIndex}] credit: ({f(r.probabilities[c.classIndex])} − {Number(c.classIndex === row.target)}) × {f(r.hidden[c.hiddenIndex])} = <strong>{f(r.gradient['2.weight'][c.classIndex][c.hiddenIndex], 10)}</strong>. In the group update every row's 67 credits are divided by D = {c.count}.</>;
+  } else if (question === 'group') {
+    const res = c.result, old = c.snapshot.parameters['2.weight'][0][0], v = c.snapshot.momentum?.['2.weight'][0][0] ?? 0;
+    controls = <><MinibatchSelect name="Saved state" value={c.kind} onChange={c.setKind} options={[['initial', 'Initial'], ['trained20', 'Epoch 20']]} /><MinibatchSelect name="Group size D" value={c.count} onChange={v2 => c.setCount(Number(v2))} options={[8, 24, 32].map(n => [n, `${n} rows`])} /><MinibatchSelect name="Chunk capacity" value={c.physical} onChange={v2 => c.setPhysical(Number(v2))} options={[4, 7, 12, 32].map(n => [n, `${n} rows`])} /></>;
+    drawing = <MinibatchFlowerGroupDrawing res={res} count={c.count} />;
+    readout = <>{res.chunks.length} backward calls fill one buffer for all 67 coordinates; the largest gap between the full-group and chunked derivatives is <strong>{res.gap.toExponential(3)}</strong>.</>;
+    table = <MinibatchTable caption="One hypothetical update from the saved parameters and momentum" headers={['Quantity', 'Value']} rows={[
+      ['Mean class loss', res.loss], ['Largest full/chunked gap, all 67 derivatives', res.gap.toExponential(8)], ['Old W₂[0, 0]', old], ['Old momentum', v], ['Accumulated credit g', res.accumulated['2.weight'][0][0]], ['New momentum 0.9v + g', res.buffer['2.weight'][0][0]], ['New weight w − 0.05v', res.parameters['2.weight'][0][0]], ['Backward calls / updates', `${res.chunks.length} / 1`],
+    ]} />;
+  } else throw Error(`Unknown Iris question ${question}`);
+  return <MbLab label={`Saved flower classifier: ${question}`}>{drawing}<FlowControls>{controls}</FlowControls><FlowReadout>{readout}</FlowReadout>{question === 'coordinate' && <MinibatchTable caption="Exact values behind the selected W₂ column" headers={['Class', 'p', 'One-hot target', 'δ₂', 'Selected h', 'W₂ credit']} rows={r.probabilities.map((v, i) => [i, v, Number(i === row.target), r.gradient['2.bias'][i], r.hidden[c.hiddenIndex], r.gradient['2.weight'][i][c.hiddenIndex]])} />}{table}</MbLab>;
 }
 
-export function MinibatchFlowerReverse({c}) {
-  const r=c.result.rows[c.index],p=c.snapshot.parameters,delta=r.gradient['2.bias'],d1=r.gradient['0.bias'],k=c.classIndex,j=c.hiddenIndex;
-  const projected=r.hidden.map((_,hidden)=>delta.reduce((sum,value,output)=>sum+value*p['2.weight'][output][hidden],0)),tanhFactors=r.hidden.map(h=>1-h*h);
-  return <><MinibatchDrawing label="Saved output weights transpose class credit before tanh factors multiply it" width={1180} height={650}>{marker=><>
-    <MbArray x={8} y={35} label="Learned W₂: 3 output rows × 8 hidden columns" values={p['2.weight'].flat()} columns={8} cellWidth={140} role="parameter"/>
-    <MbArray x={8} y={235} label="Class credit δ₂: 3" values={delta} cellWidth={170} role="credit"/>
-    <MbWire marker={marker} d="M568 167 V200 H570 V350 H565"/><MbWire marker={marker} reverse d="M263 275 V310 H0 V380 H8"/>
-    <MbArray x={8} y={360} label="Column sums W₂ᵀδ₂: 8" values={projected} columns={4} cellWidth={140} role="credit"/>
-    <MbArray x={610} y={235} label="Tanh local factors (1−h²): 8" values={tanhFactors} columns={4} cellWidth={140}/>
-    <MbWire marker={marker} reverse d="M568 425 H814"/><MbWire marker={marker} d="M880 323 V395"/><MbOperation x={850} y={405} label="×"/>
-    <MbWire marker={marker} reverse d="M850 445 V470 H0 V530 H8"/><MbArray x={8} y={510} label="Hidden credit δ₁: 8; coordinatewise product" values={d1} columns={4} cellWidth={140} role="credit"/>
-    <text x="8" y="635" className="mb-small">For each hidden j: sum W₂[k,j]δ₂[k] over k, then multiply by 1−h[j]².</text>
-  </>}</MinibatchDrawing><MinibatchDrawing label="Reverse outer products land on all sixty-seven parameter coordinates" width={1180} height={1220}>{marker=><>
-    <MbArray x={8} y={35} label="Class credit δ₂ = p − onehot(y)" values={delta} role="credit" cellWidth={170}/><MbArray x={650} y={35} label="Hidden activations h: 8" values={r.hidden} columns={4} cellWidth={125}/>
-    <MbArray x={8} y={200} label="W₂ credit = δ₂ ⊗ h: 3 rows × 8 columns (24)" values={r.gradient['2.weight'].flat()} columns={8} cellWidth={140} role="credit"/><MbWire marker={marker} reverse d="M263 75 V155 H0 V220 H8"/><MbWire marker={marker} reverse d="M900 123 V172 H1160 V220 H1124"/>
-    <MbArray x={8} y={430} label="b₂ credit = δ₂: 3 coordinates" values={delta} role="credit" cellWidth={170}/><MbWire marker={marker} reverse d="M530 55 H590 V135 H0 V450 H8"/>
-    <MbArray x={8} y={565} label="δ₁ = (W₂ᵀ δ₂) × (1−h²): 8 coordinates" values={d1} columns={4} cellWidth={190} role="credit"/><MbWire marker={marker} reverse d="M530 55 H595 V160 H1170 V525 H0 V585 H8"/><MbWire marker={marker} d="M900 123 H1140 V520 H788 V590"/>
-    <MbArray x={840} y={565} label="Scaled x: 4" values={r.x} columns={2} cellWidth={145}/><MbArray x={8} y={745} label="W₁ credit = δ₁ ⊗ x: 8 rows × 4 columns (32)" values={r.gradient['0.weight'].flat()} columns={4} cellWidth={190} role="credit"/><MbWire marker={marker} reverse d="M388 653 V705 H0 V765 H8"/><MbWire marker={marker} d="M985 653 V705 H788 V765"/>
-    <MbArray x={840} y={830} label="b₁ credit = δ₁: 8" values={d1} columns={2} cellWidth={145} role="credit"/><MbWire marker={marker} reverse d="M788 590 H820 V850 H840"/>
-    <text x="8" y="1170">Selected W₂[{k},{j}]: ({f(r.probabilities[k])}−{Number(k===c.rows[c.index].target)}) × {f(r.hidden[j])} = {f(r.gradient['2.weight'][k][j],10)}.</text><text x="8" y="1206" className="mb-small">32 + 8 + 24 + 3 = 67 gradient coordinates; one group divides every row contribution by D={c.count}.</text>
-  </>}</MinibatchDrawing><MinibatchTable caption="Exact selected row values for the reverse route" headers={['Class','p','Onehot target','δ₂','Selected h','W₂ row derivative']} rows={r.probabilities.map((v,i)=>[i,v,Number(i===c.rows[c.index].target),delta[i],r.hidden[j],r.gradient['2.weight'][i][j]])}/></>;
-}
-export function MinibatchFlowerGroup({c}) {
-  const r=c.result,k=c.classIndex,j=c.hiddenIndex,gradient=r.accumulated['2.weight'][k][j],old=c.snapshot.parameters['2.weight'][k][j],v=c.snapshot.momentum?.['2.weight'][k][j]??0;
-  return <><MinibatchDrawing label="Actual flower chunks share one sixty-seven-coordinate buffer" width={780} height={180+r.chunks.length*90}>{marker=><>
-    {r.chunks.map((chunk,i)=><g key={i}><MbArray x={8} y={35+i*90} label={`Chunk ${i+1}: ${chunk.size} rows / actual D=${c.count}`} values={[chunk.gradient['2.weight'][k][j]]} role="credit" cellWidth={290}/><MbWire marker={marker} reverse d={`M294 ${55+i*90} H430 V${55+r.chunks.length*90} H465`}/></g>)}<MbOperand x={465} y={35+r.chunks.length*90} label={`One persistent G; W₂[${k},${j}]`} value={gradient} role="credit" width={300}/><text x="8" y={130+r.chunks.length*90}>All 67 derivatives: maximum full/split gap {r.gap.toExponential(3)}.</text>
-  </>}</MinibatchDrawing><MinibatchTable caption="Current hypothetical update from the matching saved parameter and optimizer state" headers={['Quantity','Current value']} rows={[
-    ['Mean class loss',r.loss],['All-67 full/split derivative maximum gap',r.gap.toExponential(8)],['Selected old weight',old],['Selected old momentum',v],['Selected accumulated credit',gradient],['New momentum .9v+g',r.buffer['2.weight'][k][j]],['New weight w−.05v_new',r.parameters['2.weight'][k][j]],['Backward calls / optimizer updates',`${r.chunks.length} / 1`]
-  ]}/></>;
-}
-
-function HistoryPlot({accuracy=false}) {
-  const history=data.iris.history,W=800,H=470,X=e=>65+e*24,Y=v=>340-v*(accuracy?270:245),series=accuracy?[["Train /120",history.map(r=>r[3]/120),mbColors.input],["Validation /30",history.map(r=>r[5]/30),mbColors.value],["Constant species 10/30",history.map(()=>1/3),'#bbb']]:[["Train loss",history.map(r=>r[2]),mbColors.input],["Validation loss",history.map(r=>r[4]),mbColors.value],["Uniform: log 3",history.map(()=>Math.log(3)),'#bbb']];
-  return <MinibatchDrawing label={accuracy?'All twenty-one measured train and validation accuracies':'All twenty-one measured train and validation losses'} width={W} height={H}>{()=><>
-    <path d="M65 35 V340 H545" fill="none" stroke="#aaa"/><text x="8" y="24">{accuracy?'Correct fraction':'Mean cross-entropy'}</text>
-    {[0,1,5,10,20].map(e=><g key={e}><path d={`M${X(e)} 340 v7`} stroke="#aaa"/><text x={X(e)} y="373" textAnchor="middle">{e}</text></g>)}<text x="480" y="404">Epoch</text>
-    {[0,.5,1].map(v=><text key={v} x="8" y={Y(v)+5}>{v}</text>)}
-    {series.map(([label,values,color],s)=><g key={label}><path d={values.map((v,e)=>`${e?'L':'M'}${X(e)} ${Y(v)}`).join(' ')} fill="none" stroke={color} strokeWidth="2.5" strokeDasharray={s?'7 4':undefined}/>{values.map((v,e)=>s===1?<rect key={e} x={X(e)-5} y={Y(v)-5} width="10" height="10" fill="none" stroke={color}/>:<circle key={e} cx={X(e)} cy={Y(v)} r={s===0?3:1.5} fill={color}/>)}<path d={`M565 ${42+s*32} H595`} stroke={color} strokeDasharray={s?'7 4':undefined}/><text x="600" y={48+s*32} className="mb-small">{label}</text></g>)}
-    <text x="8" y="444" className="mb-small">{accuracy?'Validation reverses: 28/30 at epoch 3 → 27/30 at epoch 5.':'Lines join saved epoch points; there is no interpolation measurement.'}</text>
+function MinibatchMeasurementDrawing({ c, r }) {
+  const cols = [['i', 8, 24], ['cm', 38, 88], ['mean', 132, 88], ['std', 226, 88], ['x', 320, 88]], row = c.rows[c.index];
+  const p = c.snapshot.parameters, j = c.hiddenIndex, products = r.x.map((x, i) => x * p['0.weight'][j][i]), pre = products.reduce((a, b) => a + b, 0) + p['0.bias'][j], o = 300;
+  return <MinibatchDrawing label="One flower's measurements are scaled, weighted and summed into one hidden unit" width={410} height={o + 440} caption="Upper table: x = (cm − mean) / std with the training rows' statistics (i: 0 sepal length, 1 sepal width, 2 petal length, 3 petal width). Lower part: x[i] × W₁[j, i], plus the bias, then tanh. Outlined cells follow your edit.">{marker => <>
+    <text x="8" y="24" className="mb-small">x = (cm − mean) / std, row {row.id}</text>
+    {cols.map(([name, x, width]) => <text key={name} x={x + width / 2} y="56" textAnchor="middle" className="mb-small" style={{ fill: name === 'cm' ? mbColors.input : name === 'x' ? mbColors.value : '#ddd' }}>{name}</text>)}
+    {[0, 1, 2, 3].map(i => { const values = [i, row.features[i], c.snapshot.center[i], c.snapshot.scale[i], r.x[i]], roles = ['neutral', 'input', 'neutral', 'neutral', 'value']; return <g key={i}>{cols.map(([name, x, width], k) => <g key={name}><rect x={x} y={66 + i * 48} width={width} height="40" fill="#090909" stroke={i === c.feature && (k === 1 || k === 4) ? mbColors.parameter : mbColors[roles[k]]} strokeWidth={i === c.feature && (k === 1 || k === 4) ? 3 : 1} /><text x={x + width / 2} y={92 + i * 48} textAnchor="middle" className="mb-small">{f(values[k], 4)}</text></g>)}</g>; })}
+    <MbArray x={8} y={o + 35} label={`W₁[${j}, i] × x[i] for i = 0…3`} values={products} cellWidth={98} small places={4} selected={c.feature} />
+    <MbWire marker={marker} d={`M150 ${o + 75} V${o + 128}`} /><MbOperation x={150} y={o + 130} label="Σ + b₁" width={120} />
+    <MbOperand x={262} y={o + 130} label={`b₁[${j}]`} value={p['0.bias'][j]} role="parameter" width={130} small places={4} /><MbWire marker={marker} d={`M262 ${o + 150} H212`} />
+    <MbWire marker={marker} d={`M150 ${o + 170} V${o + 218}`} /><MbOperand x={60} y={o + 220} label="" value={pre} width={180} places={5} /><text x="250" y={o + 246} className="mb-small">preactivation</text>
+    <MbWire marker={marker} d={`M150 ${o + 260} V${o + 298}`} /><MbOperation x={150} y={o + 300} label="tanh" width={90} />
+    <MbWire marker={marker} d={`M150 ${o + 340} V${o + 378}`} /><MbOperand x={60} y={o + 380} label="" value={r.hidden[j]} width={180} places={5} /><text x="250" y={o + 406} className="mb-small">h[{j}]</text>
   </>}</MinibatchDrawing>;
 }
-export function MinibatchMeasuredHistory(){return <><HistoryPlot/><HistoryPlot accuracy/><MinibatchTable caption="Complete fixed twenty-epoch study, including initialization and reversals" headers={['Epoch','Updates','Train loss','Train correct /120','Validation loss','Validation correct /30']} rows={data.iris.history}/><MinibatchTable caption="Paired-state equivalence is separate from prediction quality" headers={['Physical capacity','Backward calls','Updates','Max parameter gap','Max momentum gap']} rows={[[32,80,80,'reference','reference'],[12,220,80,data.iris.parameter_gap.toExponential(8),data.iris.momentum_gap.toExponential(8)],[7,380,80,data.size7.parameter_gap.toExponential(8),data.size7.momentum_gap.toExponential(8)]]}/></>;}
-export function MinibatchFlowProgram({file}){return <RemoteCodeBlock source={base+file} language="python" filename={file}/>;}
-export function MinibatchFlowFiles(){return <nav className="mb-files" aria-label="Complete programs and observations">{['manual-gradient-accumulation.py','trace_update.py','train_iris.py','iris.csv','data-provenance.md','author-results.json'].map(file=><a key={file} href={base+file}>{file}</a>)}</nav>;}
+function MinibatchSoftmaxDrawing({ r, target }) {
+  const maximum = Math.max(...r.logits), shifted = r.logits.map(z => z - maximum), exponentials = shifted.map(z => Math.exp(z)), total = exponentials.reduce((a, b) => a + b, 0), cx = 8 + target * 128 + 62;
+  return <MinibatchDrawing label="Stable softmax turns three logits into probabilities; the target selects one" width={400} height={850} caption="Subtracting the common maximum leaves every probability unchanged. The supplied class y only chooses which probability the loss reads.">{marker => <>
+    <MbArray x={8} y={35} label="Logits z for classes 0, 1, 2" values={r.logits} cellWidth={128} places={4} />
+    <MbWire marker={marker} d="M200 75 V128" /><MbOperation x={200} y={130} label="z − max z" width={150} /><text x="284" y="156" className="mb-small">max {f(maximum, 4)}</text>
+    <MbWire marker={marker} d="M200 170 V228" /><MbArray x={8} y={230} label="Shifted logits" values={shifted} cellWidth={128} places={4} />
+    <MbWire marker={marker} d="M200 270 V318" /><MbOperation x={200} y={320} label="exp" width={80} />
+    <MbWire marker={marker} d="M200 360 V418" /><MbArray x={8} y={420} label="Exponentials" values={exponentials} cellWidth={128} places={4} />
+    <MbWire marker={marker} d="M200 460 V508" /><MbOperation x={200} y={510} label="÷ sum" width={90} /><text x="254" y="536" className="mb-small">sum {f(total, 4)}</text>
+    <MbWire marker={marker} d="M200 550 V608" /><MbArray x={8} y={610} label="Probabilities p" values={r.probabilities} cellWidth={128} places={4} selected={target} />
+    <MbWire marker={marker} d={`M${cx} 650 V672 H200 V698`} /><MbOperation x={200} y={700} label={`−log p[${target}]`} width={160} />
+    <MbWire marker={marker} d="M200 740 V788" /><MbOperand x={110} y={790} label="" value={r.loss} width={180} /><text x="298" y="816" className="mb-small">row loss</text>
+  </>}</MinibatchDrawing>;
+}
+function MinibatchReverseDrawing({ r, snapshot, k, j }) {
+  const p = snapshot.parameters, delta = r.gradient['2.bias'], d1 = r.gradient['0.bias'];
+  const projected = r.hidden.map((_, hidden) => delta.reduce((sum, value, output) => sum + value * p['2.weight'][output][hidden], 0)), tanhFactors = r.hidden.map(h => 1 - h * h);
+  const cell = (x, y, w, value, role, on, key) => <g key={key}><rect x={x} y={y} width={w} height="38" fill="#090909" stroke={on ? mbColors.parameter : mbColors[role]} strokeWidth={on ? 3 : 1} /><text x={x + w / 2} y={y + 25} textAnchor="middle" className="mb-small">{f(value, 4)}</text></g>;
+  const head = (x, y, w, text, role = 'neutral') => <text key={`${x}-${text}`} x={x + w / 2} y={y} textAnchor="middle" className="mb-small" style={{ fill: mbColors[role] }}>{text}</text>;
+  const rowsY = top => Array.from({ length: 8 }, (_, h) => top + h * 42);
+  return <MinibatchDrawing label="Reverse outer products land on all sixty-seven parameter coordinates" width={432} height={1430} caption="Bias credits need no extra product: b₂ receives δ₂ (3 values) and b₁ receives δ₁ (8 values). With the 24 W₂ and 32 W₁ credits, one row supplies 24 + 3 + 32 + 8 = 67 derivatives.">{marker => <>
+    <MbArray x={40} y={35} label="Class credit δ₂ = p − onehot(y)" values={delta} cellWidth={128} role="credit" small places={4} selected={k} />
+    <MbWire marker={marker} reverse d="M20 80 V128" />
+    <text x="40" y="118" className="mb-small" style={{ fill: mbColors.credit }}>W₂ credit[k, j] = δ₂[k] × h[j]</text>
+    {head(8, 150, 24, 'j')}{head(36, 150, 90, 'h', 'value')}{[0, 1, 2].map(i => head(136 + i * 100, 150, 90, `k=${i}`, 'credit'))}
+    {rowsY(160).map((y, h) => <g key={h}><text x="20" y={y + 25} textAnchor="middle" className="mb-small">{h}</text>{cell(36, y, 90, r.hidden[h], 'value', false, 'h')}{[0, 1, 2].map(i => cell(136 + i * 100, y, 90, r.gradient['2.weight'][i][h], 'credit', i === k && h === j, i))}</g>)}
+    <MbWire marker={marker} reverse d="M20 500 V548" />
+    <text x="40" y="538" className="mb-small" style={{ fill: mbColors.credit }}>δ₁ = (W₂ᵀδ₂) × (1 − h²)</text>
+    {head(8, 570, 24, 'j')}{head(36, 570, 120, 'W₂ᵀδ₂', 'credit')}{head(166, 570, 120, '1 − h²', 'value')}{head(296, 570, 120, 'δ₁', 'credit')}
+    {rowsY(580).map((y, h) => <g key={h}><text x="20" y={y + 25} textAnchor="middle" className="mb-small">{h}</text>{cell(36, y, 120, projected[h], 'credit', false, 'a')}{cell(166, y, 120, tanhFactors[h], 'value', false, 'b')}{cell(296, y, 120, d1[h], 'credit', h === j, 'c')}</g>)}
+    <MbWire marker={marker} reverse d="M20 920 V968" />
+    <text x="40" y="958" className="mb-small" style={{ fill: mbColors.credit }}>W₁ credit[j, i] = δ₁[j] × x[i]</text>
+    {head(8, 990, 24, 'x')}{r.x.map((v, i) => cell(40 + i * 98, 1000, 94, v, 'value', false, `x${i}`))}
+    {head(8, 1066, 24, 'j')}{[0, 1, 2, 3].map(i => head(40 + i * 98, 1066, 94, `i=${i}`))}
+    {rowsY(1076).map((y, h) => <g key={h}><text x="20" y={y + 25} textAnchor="middle" className="mb-small">{h}</text>{[0, 1, 2, 3].map(i => cell(40 + i * 98, y, 94, r.gradient['0.weight'][h][i], 'credit', h === j, i))}</g>)}
+  </>}</MinibatchDrawing>;
+}
+function MinibatchFlowerGroupDrawing({ res, count }) {
+  const n = res.chunks.length, end = 40 + n * 70;
+  return <MinibatchDrawing label="Flower chunks add into one buffer for every coordinate" width={400} height={end + 80} caption="Shown for one coordinate, W₂[0, 0]; the other 66 coordinates are added the same way.">{marker => <>
+    {res.chunks.map((chunk, i) => <g key={i}><text x="8" y={30 + i * 70} className="mb-small">Chunk {i + 1}: {chunk.size} rows, ÷ {count}</text><MbOperand x={8} y={38 + i * 70} label="" value={chunk.gradient['2.weight'][0][0]} role="credit" width={170} small places={8} /><MbWire marker={marker} reverse d={`M178 ${58 + i * 70} H300 V${end - 2}`} /></g>)}
+    <MbOperand x={210} y={end} label="" value={res.accumulated['2.weight'][0][0]} role="credit" width={180} small places={8} /><text x="210" y={end + 62} className="mb-small" style={{ fill: mbColors.credit }}>One buffer G</text>
+  </>}</MinibatchDrawing>;
+}
+
+export function MinibatchFlowerAnatomy() {
+  return <><MinibatchDrawing label="Four measured flower coordinates and a stratified train and validation split" width={400} height={610}>{marker => <>
+    <g stroke={mbColors.input} fill="none"><ellipse cx="60" cy="90" rx="22" ry="54" /><ellipse cx="60" cy="90" rx="54" ry="22" /><circle cx="60" cy="90" r="14" /><path d="M60 144 V250 M60 200 Q100 150 100 200 Q100 228 60 228" /></g>
+    <MbArray x={140} y={45} label="Measurements (cm)" values={[5.4, 3.4, 1.7, .2]} columns={2} role="input" cellWidth={128} />
+    {names.map((name, i) => <text x="140" y={170 + i * 28} key={name} className="mb-small">{i}: {name}</text>)}
+    <text x="8" y="290" className="mb-small">Flower row 21; class 0</text>
+    <MbOperand x={8} y={350} label="150 observations" value="3 species × 50" role="input" width={300} />
+    <MbOperand x={8} y={450} label="Training-only fit" value="120 rows, 40 per species" role="neutral" width={300} />
+    <MbOperand x={8} y={550} label="Held-out validation" value="30 rows, 10 per species" role="neutral" width={300} />
+    <MbWire marker={marker} d="M308 370 H340 V470 H310" /><MbWire marker={marker} d="M340 470 V570 H310" />
+  </>}</MinibatchDrawing><MinibatchNetworkDrawing /></>;
+}
+export function MinibatchNetworkDrawing() {
+  const inputs = [110, 230, 350, 470], hidden = Array.from({ length: 8 }, (_, i) => 80 + i * 60), outputs = [140, 290, 440];
+  return <MinibatchDrawing label="Every input, hidden unit and output unit in the four-eight-three network" width={400} height={580} caption="Each hidden unit receives four weighted inputs plus a bias; each logit receives eight hidden values plus a bias.">{() => <>
+    <text x="8" y="30">Scaled x</text><text x="160" y="30">Tanh h</text><text x="310" y="30">Logits z</text>
+    {inputs.map((a, i) => hidden.map((b, j) => <line key={`${i}-${j}`} x1="72" y1={a} x2="178" y2={b} stroke={mbColors.parameter} strokeOpacity=".25" />))}
+    {hidden.map((a, i) => outputs.map((b, j) => <line key={`${i}-${j}`} x1="222" y1={a} x2="328" y2={b} stroke={mbColors.parameter} strokeOpacity=".25" />))}
+    {[[inputs, 50, 'x', mbColors.input], [hidden, 200, 'h', mbColors.value], [outputs, 350, 'z', mbColors.value]].map(([ys, x, prefix, color]) => ys.map((y, i) => <g key={`${prefix}${i}`}><circle cx={x} cy={y} r="22" fill="#090909" stroke={color} /><text x={x} y={y + 6} textAnchor="middle" className="mb-small">{prefix}{i}</text></g>))}
+    <text x="8" y="560" className="mb-small" style={{ fill: mbColors.parameter }}>W₁: 8×4, b₁: 8</text><text x="220" y="560" className="mb-small" style={{ fill: mbColors.parameter }}>W₂: 3×8, b₂: 3</text>
+  </>}</MinibatchDrawing>;
+}
+
+function HistoryPlot({ accuracy = false }) {
+  const history = data.iris.history, X = e => 56 + e * 15, Y = v => 300 - v * (accuracy ? 240 : 230);
+  const series = accuracy ? [['Train (of 120)', history.map(r => r[3] / 120), mbColors.input], ['Validation (of 30)', history.map(r => r[5] / 30), mbColors.value], ['Constant species, 10/30', history.map(() => 1 / 3), '#bbb']] : [['Train loss', history.map(r => r[2]), mbColors.input], ['Validation loss', history.map(r => r[4]), mbColors.value], ['Uniform guess, log 3', history.map(() => Math.log(3)), '#bbb']];
+  return <MinibatchDrawing label={accuracy ? 'All twenty-one measured train and validation accuracies' : 'All twenty-one measured train and validation losses'} width={400} height={470} caption={accuracy ? 'Validation accuracy is not monotone: 28/30 at epoch 3, 27/30 at epoch 5.' : 'Lines join the saved epoch points; nothing between them was measured.'}>{() => <>
+    <path d="M56 40 V300 H360" fill="none" stroke="#aaa" /><text x="8" y="24" className="mb-small">{accuracy ? 'Correct fraction' : 'Mean cross-entropy'}</text>
+    {[0, 1, 5, 10, 20].map(e => <g key={e}><path d={`M${X(e)} 300 v7`} stroke="#aaa" /><text x={X(e)} y="328" textAnchor="middle" className="mb-small">{e}</text></g>)}<text x="360" y="354" textAnchor="end" className="mb-small">Epoch</text>
+    {[0, .5, 1].map(v => <g key={v}><path d={`M56 ${Y(v)} h-6`} stroke="#aaa" /><text x="44" y={Y(v) + 5} textAnchor="end" className="mb-small">{f(v)}</text></g>)}
+    {series.map(([label, values, color], s) => <g key={label}><path d={values.map((v, e) => `${e ? 'L' : 'M'}${X(e)} ${Y(v)}`).join(' ')} fill="none" stroke={color} strokeWidth="2.5" strokeDasharray={s ? '7 4' : undefined} />{values.map((v, e) => s === 1 ? <rect key={e} x={X(e) - 4} y={Y(v) - 4} width="8" height="8" fill="none" stroke={color} /> : <circle key={e} cx={X(e)} cy={Y(v)} r={s === 0 ? 3 : 1.5} fill={color} />)}<path d={`M8 ${384 + s * 30} H44`} stroke={color} strokeWidth="2.5" strokeDasharray={s ? '7 4' : undefined} /><text x="54" y={390 + s * 30} className="mb-small">{label}</text></g>)}
+  </>}</MinibatchDrawing>;
+}
+export function MinibatchMeasuredHistory() { return <><div className="mb-scenes"><HistoryPlot /><HistoryPlot accuracy /></div><MinibatchTable caption="The complete fixed twenty-epoch run, including initialization" headers={['Epoch', 'Updates', 'Train loss', 'Train correct /120', 'Validation loss', 'Validation correct /30']} rows={data.iris.history} excerpt={8} /><MinibatchTable caption="Paired-state agreement is a separate check from prediction quality" headers={['Chunk capacity', 'Backward calls', 'Updates', 'Largest parameter gap', 'Largest momentum gap']} rows={[[32, 80, 80, 'reference', 'reference'], [12, 220, 80, data.iris.parameter_gap.toExponential(3), data.iris.momentum_gap.toExponential(3)]]} /></>; }
+export function MinibatchFlowProgram({ file }) { return <RemoteCodeBlock source={base + file} language="python" filename={file} />; }
+export function MinibatchFlowFiles() { return <nav className="mb-files" aria-label="Complete programs and observations">{['manual-gradient-accumulation.py', 'trace_update.py', 'train_iris.py', 'iris.csv', 'data-provenance.md', 'iris-run-results.json'].map(file => <a key={file} href={base + file}>{file}</a>)}</nav>; }

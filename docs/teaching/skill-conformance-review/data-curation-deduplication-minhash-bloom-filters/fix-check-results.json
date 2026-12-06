@@ -1,0 +1,289 @@
+{
+ "checkedAt": "2026-12-05T20:49:49.834116+00:00",
+ "font": "32px default (Edge profile)",
+ "widths": {
+  "390": {
+   "column": 350,
+   "pageOverflow": 0,
+   "overflowAfterSweeps": 0,
+   "consoleErrors": [],
+   "literalUndefinedNaN": [],
+   "bodyLeaks": [],
+   "labs": {
+    "weights": {
+     "states": 9,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "extraction": {
+     "states": 1,
+     "issues": [],
+     "minSvgLabelPx": 14.4,
+     "leaks": []
+    },
+    "exact": {
+     "states": 3,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "shingles": {
+     "states": 5,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "minhash": {
+     "states": 25,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "signature-error": {
+     "states": 65,
+     "issues": [],
+     "minSvgLabelPx": 14.6,
+     "leaks": []
+    },
+    "bands": {
+     "states": 64,
+     "issues": [],
+     "minSvgLabelPx": 14.6,
+     "leaks": []
+    },
+    "clusters": {
+     "states": 17,
+     "issues": [],
+     "minSvgLabelPx": 17.5,
+     "leaks": []
+    },
+    "bloom-bits": {
+     "states": 65,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "bloom-budget": {
+     "states": 94,
+     "issues": [],
+     "minSvgLabelPx": 14.6,
+     "leaks": []
+    },
+    "audit": {
+     "states": 91,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "shards": {
+     "states": 1,
+     "issues": [],
+     "minSvgLabelPx": 14.6,
+     "leaks": []
+    },
+    "containment": {
+     "states": 10,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "semantic": {
+     "states": 100,
+     "issues": [],
+     "minSvgLabelPx": 17.5,
+     "leaks": []
+    }
+   }
+  },
+  "768": {
+   "column": 691,
+   "pageOverflow": 0,
+   "overflowAfterSweeps": 0,
+   "consoleErrors": [],
+   "literalUndefinedNaN": [],
+   "bodyLeaks": [],
+   "labs": {
+    "weights": {
+     "states": 9,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "extraction": {
+     "states": 1,
+     "issues": [],
+     "minSvgLabelPx": 28.5,
+     "leaks": []
+    },
+    "exact": {
+     "states": 3,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "shingles": {
+     "states": 5,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "minhash": {
+     "states": 25,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "signature-error": {
+     "states": 65,
+     "issues": [],
+     "minSvgLabelPx": 24,
+     "leaks": []
+    },
+    "bands": {
+     "states": 64,
+     "issues": [],
+     "minSvgLabelPx": 24,
+     "leaks": []
+    },
+    "clusters": {
+     "states": 17,
+     "issues": [],
+     "minSvgLabelPx": 34.6,
+     "leaks": []
+    },
+    "bloom-bits": {
+     "states": 65,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "bloom-budget": {
+     "states": 94,
+     "issues": [],
+     "minSvgLabelPx": 24,
+     "leaks": []
+    },
+    "audit": {
+     "states": 91,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "shards": {
+     "states": 1,
+     "issues": [],
+     "minSvgLabelPx": 24,
+     "leaks": []
+    },
+    "containment": {
+     "states": 10,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "semantic": {
+     "states": 100,
+     "issues": [],
+     "minSvgLabelPx": 34.6,
+     "leaks": []
+    }
+   }
+  },
+  "1280": {
+   "column": 760,
+   "pageOverflow": 0,
+   "overflowAfterSweeps": 0,
+   "consoleErrors": [],
+   "literalUndefinedNaN": [],
+   "bodyLeaks": [],
+   "labs": {
+    "weights": {
+     "states": 9,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "extraction": {
+     "states": 1,
+     "issues": [],
+     "minSvgLabelPx": 31.3,
+     "leaks": []
+    },
+    "exact": {
+     "states": 3,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "shingles": {
+     "states": 5,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "minhash": {
+     "states": 25,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "signature-error": {
+     "states": 65,
+     "issues": [],
+     "minSvgLabelPx": 24,
+     "leaks": []
+    },
+    "bands": {
+     "states": 64,
+     "issues": [],
+     "minSvgLabelPx": 24,
+     "leaks": []
+    },
+    "clusters": {
+     "states": 17,
+     "issues": [],
+     "minSvgLabelPx": 38,
+     "leaks": []
+    },
+    "bloom-bits": {
+     "states": 65,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "bloom-budget": {
+     "states": 94,
+     "issues": [],
+     "minSvgLabelPx": 24,
+     "leaks": []
+    },
+    "audit": {
+     "states": 91,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "shards": {
+     "states": 1,
+     "issues": [],
+     "minSvgLabelPx": 24,
+     "leaks": []
+    },
+    "containment": {
+     "states": 10,
+     "issues": [],
+     "minSvgLabelPx": null,
+     "leaks": []
+    },
+    "semantic": {
+     "states": 100,
+     "issues": [],
+     "minSvgLabelPx": 38,
+     "leaks": []
+    }
+   }
+  }
+ },
+ "note": "Every control combination of every figure.curation-figure was swept (grid). Leak needles: practice 2/5/6 setup and answer strings. 'pine' hits in the audit lab are the Alice word 'pine-apple', unrelated to practice 5's key name and excluded here."
+}

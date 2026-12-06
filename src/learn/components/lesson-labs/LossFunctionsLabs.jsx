@@ -197,7 +197,7 @@ export function LossDecisionLab() {
         <div role="row"><span role="rowheader">actual other</span><span role="cell" className="lf-cm-bad">{counts.fp} false {counts.fp === 1 ? 'alarm' : 'alarms'}</span><span role="cell" className="lf-cm-good">{counts.tn} rejected</span></div>
       </div>
     </div>
-    <FlowReadout>Threshold <strong>{fmt(threshold, 2)}</strong>: {counts.tp} of 12 nines caught, {counts.fp} false {counts.fp === 1 ? 'alarm' : 'alarms'}. Any threshold above {fmt(lower, 6)} and up to {fmt(upper, 6)} gives the same decisions.</FlowReadout>
+    <FlowReadout>Threshold <strong>{fmt(threshold, 2)}</strong>: {counts.tp} of 12 nines caught, {counts.fp} false {counts.fp === 1 ? 'alarm' : 'alarms'}.{Number(upper.toFixed(6)) > 0 && <>{' '}Any threshold above {fmt(lower, 6)} and up to {fmt(upper, 6)} gives the same decisions.</>}</FlowReadout>
   </FlowLab>;
 }
 

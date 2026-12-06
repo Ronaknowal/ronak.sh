@@ -1,10 +1,9 @@
-"""Local audited Transformers-format RWKV7 continuation, source checked only.
+"""Continue a local Transformers-format RWKV-7 model from its saved state.
 
-This is specifically the bundled model API of
-RWKV/RWKV7-G1j-7.2B-20260831 inspected 2026-10-05, not FLA's Cache API.
-Before running: obtain an immutable snapshot of model/config/tokenizer files,
-inspect the bundled Python, record its repository revision and SHA256. No
-network download is requested here. Loading this local model executes its code.
+This follows the model code bundled with RWKV/RWKV7-G1j-7.2B-20260831, not
+FLA's Cache API. Before running: get a fixed snapshot of the model, config and
+tokenizer files, read the bundled Python, and note its repository revision and
+SHA256. Nothing is downloaded here. Loading this local model executes its code.
 Requires a compatible Transformers >=5.15 environment and enough model memory.
 Use eager explicitly; the bundled default chunked backend has other dependencies.
 """
@@ -31,8 +30,8 @@ def inventory(state):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--snapshot', type=Path, required=True)
-    parser.add_argument('--revision', required=True, help='Immutable repository revision recorded when obtaining this local snapshot')
-    parser.add_argument('--model-source-sha256', required=True, help='Independently audited hash of modeling_rwkv7.py')
+    parser.add_argument('--revision', required=True, help='Repository revision of this local snapshot')
+    parser.add_argument('--model-source-sha256', required=True, help='SHA256 of the modeling_rwkv7.py you read')
     parser.add_argument('--prompt', default='A sensor reads 2, then reads 5. Its latest reading is')
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--split', type=int, default=4)
@@ -42,7 +41,7 @@ def main():
     source = folder / 'modeling_rwkv7.py'
     actual_hash = hashlib.sha256(source.read_bytes()).hexdigest()
     if actual_hash != args.model_source_sha256.lower():
-        raise ValueError('The local model code differs from the independently audited hash.')
+        raise ValueError('The local model code differs from the SHA256 you gave.')
     config = AutoConfig.from_pretrained(folder, trust_remote_code=True, local_files_only=True)
     config.wkv_implementation = 'eager'
     tokenizer = AutoTokenizer.from_pretrained(folder, trust_remote_code=True, local_files_only=True)

@@ -129,15 +129,13 @@
 .la-dw-in { padding: 2px 8px; border: 1px dashed var(--la-computed); font-size: .8rem; color: #f2f2f2; }
 .la-dw p { margin: 0; font-size: .86rem; color: #c8c8c8; }
 
-.la-se-layout { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px 16px; align-items: start; }
+.la-se-layout { display: grid; gap: 10px; max-width: 36rem; margin: 0 auto; }
 .la-se-part { min-width: 0; }
-.la-se-in, .la-se-out { width: min-content; }
-.la-se-in .la-se-row, .la-se-out .la-se-row { flex-direction: column; gap: 8px; }
-.la-se-layout p { margin: 0 0 4px; font-size: .8rem; }
+.la-se-layout p { margin: 0 0 4px; font-size: .88rem; }
 .la-se-step { color: #e8e8e8; }
 .la-se-row { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
 .la-se-grid { display: grid; gap: 4px; min-width: 6.5rem; }
-.la-se-label { font-size: .75rem; color: #b8b8b8; white-space: nowrap; }
+.la-se-label { font-size: .8rem; color: #b8b8b8; white-space: nowrap; }
 .la-tiles { display: grid; grid-template-columns: repeat(2, 2.6rem); gap: 3px; }
 .la-tiles span { display: grid; place-items: center; height: 2.2rem; border: 1px solid var(--la-computed); font-size: .8rem; color: #f2f2f2; font-variant-numeric: tabular-nums; }
 .la-gate-bar { display: block; height: 4px; background: var(--la-computed); }
@@ -209,12 +207,3 @@
 .landmark-lesson .la-role--body .flow-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
 .landmark-lesson .la-role--body .flow-choice .flow-choice-label { grid-column: 1 / -1; }
 .la-variant.la-role { padding-top: 1.9rem; }
-
-/* Narrow column: steps 1 and 3 become rows above and below the network. */
-@container (max-width: 600px) {
-  .la-se-layout { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .la-se-in, .la-se-out { width: auto; }
-  .la-se-in .la-se-row, .la-se-out .la-se-row { flex-direction: row; gap: 14px; }
-  .la-tiles span { height: 1.5rem; font-size: min(.8rem, 4.2vw); }
-  .la-se-net { max-width: 300px; }
-}

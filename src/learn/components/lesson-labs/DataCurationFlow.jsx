@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FlowControls, FlowSlider, FlowChoice, FlowReadout, flowNumber as n } from './LessonFlow.jsx';
 import { CURATION_COLORS as C, comparisonKey, shingles, overlap, ORDERS, SET_A, SET_B, minHashTrace, signatureSE, candidateProbability, halfCrossing, bandMatches, retention, BLOOM_ADDRESSES, bloomTrace, bloomBudget, bloomRate, semanticTrace } from '../../data/data-curation-models.js';
 import './data-curation-flow.css';
@@ -9,15 +9,41 @@ function Figure({name,label,children,caption}) { return <figure className="curat
 function Scroll({children,label}) { return <div className="curation-scroll" tabIndex={0} role="region" aria-label={label}>{children}</div>; }
 function Piece({children,color,selected=false}) { return <span className={`curation-piece${selected?' is-selected':''}`} style={{'--piece-color':color||colorOf(String(children))}}>{children}</span>; }
 function Bar({label,value,max=1,color=C[0],suffix=''}) { return <div className="curation-bar"><span>{label}</span><span className="curation-bar-track"><i style={{width:`${100*Math.min(1,Math.max(0,value/max))}%`,background:color}} /></span><output>{n(value,4)}{suffix}</output></div>; }
+const show = (value, digits = 6) => value === null || value === undefined || Number.isNaN(value) ? '—' : n(value, digits);
+/* Drawings below are laid out in CSS pixels at their measured column width, so their labels keep a
+   readable size (at least 13 px, at most three quarters of the reader's text) at every width. */
+function useMeasure() {
+  const ref=useRef(null),[size,setSize]=useState({width:560,rem:16});
+  useEffect(()=>{
+    const update=()=>{ if(!ref.current)return; const width=Math.max(220,ref.current.clientWidth),rem=parseFloat(getComputedStyle(ref.current).fontSize)||16; setSize(p=>p.width===width&&p.rem===rem?p:{width,rem}); };
+    const observer=new ResizeObserver(update); if(ref.current)observer.observe(ref.current); observer.observe(document.documentElement); update();
+    return ()=>observer.disconnect();
+  },[]);
+  return {ref,...size};
+}
+const labelPx=(width,rem)=>Math.max(13,Math.min(.75*rem,width/24));
+const textW=(text,fs)=>String(text).length*.6*fs+2;
+function Canvas({label,height,width,measure,fs,children}) {
+  return <div ref={measure} className="curation-canvas"><svg width={width} height={Math.ceil(height)} viewBox={`0 0 ${width} ${Math.ceil(height)}`} role="img" aria-label={label} style={{fontSize:`${fs}px`}}>{children}</svg></div>;
+}
+function Arrow({x1,y1,x2,y2,color='#aaa',head=8}) {
+  const a=Math.atan2(y2-y1,x2-x1),s=head*.55,bx=x2-head*Math.cos(a),by=y2-head*Math.sin(a);
+  return <g><line x1={x1} y1={y1} x2={x2-(head-1)*Math.cos(a)} y2={y2-(head-1)*Math.sin(a)} stroke={color} strokeWidth="1.6"/><path d={`M${x2},${y2}L${bx-s*Math.sin(a)},${by+s*Math.cos(a)}L${bx+s*Math.sin(a)},${by-s*Math.cos(a)}Z`} fill={color}/></g>;
+}
 function Plot({series,point,xLabel,yLabel,xMin=0,xMax=1,yMax=1}) {
-  const x=v=>50+(v-xMin)/(xMax-xMin)*460, y=v=>205-v/yMax*165;
-  return <Scroll label={`${yLabel} against ${xLabel}`}><svg className="curation-chart" viewBox="0 0 560 260" role="img" aria-label={`${yLabel} against ${xLabel}`}>
-    <path d="M50 35V205H520" fill="none" stroke="#8f8f8f" />
-    {[0,.5,1].map(t=><g key={t}><path d={`M50 ${y(t*yMax)}H520`} stroke="#444" strokeDasharray="3 5"/><text x="42" y={y(t*yMax)+4} textAnchor="end">{n(t*yMax,3)}</text><text x={x(xMin+t*(xMax-xMin))} y="227" textAnchor="middle">{n(xMin+t*(xMax-xMin),3)}</text></g>)}
-    <text x="50" y="22">{yLabel}</text><text x="280" y="251" textAnchor="middle">{xLabel}</text>
+  const {ref,width,rem}=useMeasure(),fs=labelPx(width,rem);
+  const ticksY=[0,.5,1].map(t=>t*yMax),ticksX=[0,.5,1].map(t=>xMin+t*(xMax-xMin));
+  const left=Math.max(...ticksY.map(v=>textW(n(v,3),fs)))+fs*.7,right=Math.max(fs,textW(n(xMax,3),fs)/2+4),top=fs*2.2;
+  const plotH=Math.max(fs*7,Math.min(width*.42,340)),H=top+plotH+fs*3.3;
+  const x=v=>left+(v-xMin)/(xMax-xMin)*(width-left-right),y=v=>top+plotH-v/yMax*plotH,base=top+plotH;
+  return <Canvas measure={ref} width={width} height={H} fs={fs} label={`${yLabel} against ${xLabel}`}>
+    <path d={`M${left} ${top}V${base}H${width-right}`} fill="none" stroke="#8f8f8f"/>
+    {ticksY.map(v=><g key={v}><path d={`M${left} ${y(v)}H${width-right}`} stroke="#444" strokeDasharray="3 5"/><text x={left-fs*.4} y={y(v)+fs*.35} textAnchor="end">{n(v,3)}</text></g>)}
+    {ticksX.map(v=><text key={v} x={x(v)} y={base+fs*1.3} textAnchor="middle">{n(v,3)}</text>)}
+    <text x="0" y={fs*1.1}>{yLabel}</text><text x={(left+width-right)/2} y={H-fs*.4} textAnchor="middle">{xLabel}</text>
     {series.map(({values,color,label})=><polyline key={label} points={values.map(([a,b])=>`${x(a)},${y(b)}`).join(' ')} fill="none" stroke={color} strokeWidth="2.5"><title>{label}</title></polyline>)}
-    {point&&<g><line x1={x(point[0])} x2={x(point[0])} y1="35" y2="205" stroke="#fff" strokeDasharray="4 4"/><circle cx={x(point[0])} cy={y(point[1])} r="5" fill="#202020" stroke="#fff" strokeWidth="2"/></g>}
-  </svg></Scroll>;
+    {point&&<g><line x1={x(point[0])} x2={x(point[0])} y1={top} y2={base} stroke="#fff" strokeDasharray="4 4"/><circle cx={x(point[0])} cy={y(point[1])} r="5" fill="#202020" stroke="#fff" strokeWidth="2"/></g>}
+  </Canvas>;
 }
 
 export function WeightLab() {
@@ -51,18 +77,18 @@ export function ExactKeyLab() {
 }
 export function ShingleLab() {
   const [text,setText]=useState('the dog sat down'),[width,setWidth]=useState(2);
-  const a=shingles('the cat sat down',width),b=shingles(text,width),result=overlap(a.set,b.set);
-  return <Figure name="shingles" label="Consecutive word windows become sets and overlap counts" caption="Identical labelled shingles keep their hue across both rows. Set membership collapses repeated windows.">
-    <div className="curation-windowrows">{[['A','the cat sat down',a],['B',text,b]].map(([name,raw,data])=><div key={name}><p><strong>{name}</strong> · {raw||'(empty text)'}</p><div className="curation-windows">{data.windows.length?data.windows.map((piece,i)=><div className="curation-window" key={i}><small>positions {i}–{i+width-1}</small><Piece>{piece}</Piece></div>):<span>No complete windows</span>}</div></div>)}</div>
-    <Scroll label="Shingle membership in each document"><table className="curation-table"><thead><tr><th>Shingle</th><th>A</th><th>B</th></tr></thead><tbody>{result.union.map(piece=><tr key={piece}><th><Piece>{piece}</Piece></th><td>{a.set.has(piece)?'1':'—'}</td><td>{b.set.has(piece)?'1':'—'}</td></tr>)}</tbody></table></Scroll>
+  const a=shingles('the cat sat down',width),b=shingles(text,width),result=overlap(a.set,b.set),tone=piece=>a.set.has(piece)&&b.set.has(piece)?C[2]:a.set.has(piece)?C[0]:C[1];
+  return <Figure name="shingles" label="Consecutive word windows become sets and overlap counts" caption="Violet shingles occur in both documents; amber ones occur only in A and blue ones only in B. Set membership collapses repeated windows.">
+    <div className="curation-windowrows">{[['A','the cat sat down',a],['B',text,b]].map(([name,raw,data])=><div key={name}><p><strong>{name}</strong> · {raw||'(empty text)'}</p><div className="curation-windows">{data.windows.length?data.windows.map((piece,i)=><div className="curation-window" key={i}><small>positions {i}–{i+width-1}</small><Piece color={tone(piece)}>{piece}</Piece></div>):<span>No complete windows</span>}</div></div>)}</div>
     <FlowControls><label className="curation-field">Document B<input value={text} maxLength={70} onChange={e=>setText(e.target.value)}/></label><FlowSlider name="Words per shingle" min={1} max={4} step={1} value={width} onChange={setWidth}/><button onClick={()=>{setText('the dog sat down');setWidth(2);}}>Reset</button></FlowControls>
-    <FlowReadout>Intersection <strong>{result.intersection.length}</strong>; union <strong>{result.union.length}</strong>; Jaccard <strong>{n(result.jaccard)}</strong>. Containment A→B <strong>{n(result.containmentA)}</strong>, B→A <strong>{n(result.containmentB)}</strong>. {!a.set.size||!b.set.size?'An empty shingle set needs a separate short-text policy.':''}</FlowReadout>
+    <FlowReadout>Intersection <strong>{result.intersection.length}</strong>; union <strong>{result.union.length}</strong>; Jaccard <strong>{show(result.jaccard)}</strong>. Containment A→B <strong>{show(result.containmentA)}</strong>, B→A <strong>{show(result.containmentB)}</strong>. {!a.set.size||!b.set.size?'An empty shingle set needs a separate short-text policy.':''}</FlowReadout>
+    <Scroll label="Shingle membership in each document"><table className="curation-table"><thead><tr><th>Shingle</th><th>A</th><th>B</th></tr></thead><tbody>{result.union.map(piece=><tr key={piece}><th><Piece color={tone(piece)}>{piece}</Piece></th><td>{a.set.has(piece)?'1':'—'}</td><td>{b.set.has(piece)?'1':'—'}</td></tr>)}</tbody></table></Scroll>
   </Figure>;
 }
 export function MinHashLab() {
   const [index,setIndex]=useState(0); const order=ORDERS[index],trace=minHashTrace(order);
-  return <Figure name="minhash" label="One shared order produces first-present MinHash values" caption="The same shingle identity moves with the ordering. White outlines mark the first occupied row in each column.">
-    <p>A = {'{a,b,c}'} · B = {'{b,c,d}'}</p><table className="curation-table curation-permutation"><thead><tr><th>Rank</th><th>Shingle</th><th>In A</th><th>In B</th></tr></thead><tbody>{order.map((item,i)=><tr key={item}><td>{i+1}</td><th><Piece color={C['abcd'.indexOf(item)]}>{item}</Piece></th><td className={item===trace.firstA?'curation-selected-cell':''}>{SET_A.has(item)?'1':'—'}</td><td className={item===trace.firstB?'curation-selected-cell':''}>{SET_B.has(item)?'1':'—'}</td></tr>)}</tbody></table>
+  return <Figure name="minhash" label="One shared order produces first-present MinHash values" caption="Columns A and B mark membership with 1. The same shingle identity moves with the ordering. White outlines mark the first occupied row in each column.">
+    <p>A = {'{a,b,c}'} · B = {'{b,c,d}'}</p><table className="curation-table curation-permutation"><thead><tr><th>Rank</th><th>Shingle</th><th>A</th><th>B</th></tr></thead><tbody>{order.map((item,i)=><tr key={item}><td>{i+1}</td><th><Piece color={C['abcd'.indexOf(item)]}>{item}</Piece></th><td className={item===trace.firstA?'curation-selected-cell':''}>{SET_A.has(item)?'1':'—'}</td><td className={item===trace.firstB?'curation-selected-cell':''}>{SET_B.has(item)?'1':'—'}</td></tr>)}</tbody></table>
     <div className="curation-signatures"><span>h(A) <Piece color={C['abcd'.indexOf(trace.firstA)]}>{trace.firstA}</Piece></span><span>h(B) <Piece color={C['abcd'.indexOf(trace.firstB)]}>{trace.firstB}</Piece></span></div>
     <FlowControls><FlowSlider name="Shared ordering" value={index} onChange={setIndex} min={0} max={23} step={1} format={v=>`${v+1} of 24`}/><button onClick={()=>setIndex(0)}>Reset</button></FlowControls>
     <FlowReadout>This ordering <strong>{trace.match?'matches':'does not match'}</strong>. Across all 24 orderings, <strong>{ORDERS.filter(p=>minHashTrace(p).match).length}</strong> match: exact probability 1/2.</FlowReadout>
@@ -81,8 +107,8 @@ export function SignatureLab() {
 export function BandLab() {
   const [rows,setRows]=useState(4),[similarity,setSimilarity]=useState(.5);
   const bands=12/rows,groups=bandMatches(rows),p=candidateProbability(similarity,bands,rows);
-  return <Figure name="bands" label="Band tuple equality creates candidates; the probability curve is separate" caption="Twelve constructed signature rows expose the buckets. The curve uses the ideal independent-row probability model; it is not a probability inferred from this one pair.">
-    <div className="curation-bands">{groups.map(group=><div className="curation-band" key={group.band}><strong>band {group.band}</strong><div>A <code>{group.first.join(' · ')}</code></div><div>B <code>{group.second.join(' · ')}</code></div><div className={group.match?'curation-match':'curation-muted'}>{group.match?'↳ same bucket · candidate':'↳ different buckets'}</div></div>)}</div>
+  return <Figure name="bands" label="Band tuple equality creates candidates; the probability curve is separate" caption="Twelve constructed signature rows, split into bands; violet cells are equal in A and B, dashed grey cells differ. The curve uses the ideal independent-row probability model; it is not a probability inferred from this one pair.">
+    <div className="curation-bands" style={{'--rows':rows}}>{groups.map(group=><div className="curation-band" key={group.band}><strong>band {group.band}</strong><div className="curation-band-grid" role="table" aria-label={`Band ${group.band}: A ${group.first.join(', ')}; B ${group.second.join(', ')}`}>{[['A',group.first,C[0]],['B',group.second,C[1]]].map(([name,values,color])=><div role="row" key={name}><span role="rowheader" style={{color}}>{name}</span>{values.map((v,i)=><span role="cell" key={i} className={v===(name==='A'?group.second:group.first)[i]?'is-same':'is-different'}>{v}</span>)}</div>)}</div><div className={group.match?'curation-match':'curation-muted'}>{group.match?'↳ every row equal · same bucket · candidate':'↳ a row differs · different buckets'}</div></div>)}</div>
     <Plot series={[{label:'Candidate probability',color:C[2],values:Array.from({length:101},(_,i)=>[i/100,candidateProbability(i/100,bands,rows)])}]} point={[similarity,p]} xLabel="True Jaccard s" yLabel="Probability of candidate"/>
     <FlowControls><FlowChoice label="Twelve-row layout" options={[[4,'3 bands × 4 rows'],[2,'6 × 2'],[6,'2 × 6']]} value={rows} onChange={setRows}/><FlowSlider name="True similarity for curve" value={similarity} onChange={setSimilarity} min={0} max={1} step={.05}/><button onClick={()=>{setRows(4);setSimilarity(.5);}}>Reset</button></FlowControls>
     <FlowReadout>Literal pair: <strong>{groups.some(g=>g.match)?'candidate':'not retrieved'}</strong>. Ideal probability at s={n(similarity)}: <strong>{n(p)}</strong>; exact 50% crossing <strong>{n(halfCrossing(bands,rows))}</strong>.</FlowReadout>
@@ -93,7 +119,7 @@ export function ClusterLab() {
   const points=[[55,65],[170,180],[285,65]];
   return <Figure name="clusters" label="A chain of verified similarities is not a clique" caption="Solid violet edges pass the exact threshold. Dashed grey edges fail it. White outlines show retained records under the selected policy.">
     <svg className="curation-small-svg" viewBox="0 0 340 270" role="img" aria-label={`Retain ${result.kept.map(i=>letters[i]).join(', ')} at threshold ${threshold}`}>
-      {result.edges.map(e=><g key={`${e.i}-${e.j}`}><line x1={points[e.i][0]} y1={points[e.i][1]} x2={points[e.j][0]} y2={points[e.j][1]} stroke={e.pass?C[2]:'#888'} strokeWidth={e.pass?3:1.5} strokeDasharray={e.pass?'':'5 5'}/><text x={(points[e.i][0]+points[e.j][0])/2+(e.i===0&&e.j===1?-28:e.i===1?28:0)} y={(points[e.i][1]+points[e.j][1])/2+(e.i===0&&e.j===2?-12:24)} textAnchor="middle">{e.score===1/3?'1/3':'2/3'}</text></g>)}
+      {result.edges.map(e=>{const [x1,y1]=points[e.i],[x2,y2]=points[e.j],d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d*26,uy=(y2-y1)/d*26;return <g key={`${e.i}-${e.j}`}><line x1={x1+ux} y1={y1+uy} x2={x2-ux} y2={y2-uy} stroke={e.pass?C[2]:'#888'} strokeWidth={e.pass?3:1.5} strokeDasharray={e.pass?'':'5 5'}/><text x={(points[e.i][0]+points[e.j][0])/2+(e.i===0&&e.j===1?-28:e.i===1?28:0)} y={(points[e.i][1]+points[e.j][1])/2+(e.i===0&&e.j===2?-12:24)} textAnchor="middle">{e.score===1/3?'1/3':'2/3'}</text></g>;})}
       {points.map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="24" fill="#202020" stroke={result.kept.includes(i)?'#fff':C[i]} strokeWidth={result.kept.includes(i)?3:1}/><text x={x} y={y+5} textAnchor="middle" fill={C[i]}>{letters[i]}</text><text x={x} y={y+49} textAnchor="middle">{['{1,2}','{1,2,3}','{2,3}'][i]}</text></g>)}
     </svg>
     <FlowControls><FlowSlider name="Jaccard threshold" value={threshold} onChange={setThreshold} min={.2} max={.9} step={.1}/><FlowChoice label="Keep policy · first ID wins" options={[['component','One per component'],['direct','Directly match a kept record']]} value={policy} onChange={setPolicy}/><button onClick={()=>{setThreshold(.6);setPolicy('component');}}>Reset</button></FlowControls>
@@ -104,10 +130,10 @@ export function BloomLab() {
   const [inserted,setInserted]=useState(['oak','elm','ash']),[query,setQuery]=useState('query-49'),[clear,setClear]=useState(false);
   const trace=bloomTrace(inserted,query,clear),addresses=BLOOM_ADDRESSES[query];
   return <Figure name="bloom-bits" label="Actual Bloom addresses, shared bits and a confirmed false positive" caption="Small colour ticks identify which inserted keys address a bit. Bit values are neutral 0/1; white query outlines preserve those identities.">
-    <div className="curation-bitarray">{trace.bits.map((bit,i)=><div key={i} className={`curation-bit${addresses.includes(i)?' is-query':''}`}><small>{i}</small><strong>{bit?1:0}</strong><span className="curation-contributors">{['oak','elm','ash'].map((key,j)=>inserted.includes(key)&&BLOOM_ADDRESSES[key].includes(i)?<i key={key} style={{background:C[j]}} title={key}/>:null)}</span></div>)}</div>
     <div className="curation-hashroutes">{['oak','elm','ash'].map((key,i)=><p key={key}><Piece color={C[i]}>{key}</Piece> → {BLOOM_ADDRESSES[key].join(', ')} {inserted.includes(key)?'(inserted)':'(not inserted)'}</p>)}</div>
+    <div className="curation-bitarray">{trace.bits.map((bit,i)=><div key={i} className={`curation-bit${addresses.includes(i)?' is-query':''}`}><small>{i}</small><strong>{bit?1:0}</strong><span className="curation-contributors">{['oak','elm','ash'].map((key,j)=>inserted.includes(key)&&BLOOM_ADDRESSES[key].includes(i)?<i key={key} style={{background:C[j]}} title={key}/>:null)}</span></div>)}</div>
+    <FlowControls><button onClick={()=>{setInserted(['oak','elm','ash']);setQuery('query-49');setClear(false);}}>Reset</button><div className="curation-checkboxes" role="group" aria-label="Inserted keys">{['oak','elm','ash'].map(key=><label key={key}><input type="checkbox" checked={inserted.includes(key)} onChange={()=>setInserted(values=>values.includes(key)?values.filter(x=>x!==key):[...values,key])}/>{key}</label>)}</div><FlowChoice label="Query key" options={['query-49','query-0','oak','elm'].map(k=>[k,k])} value={query} onChange={setQuery}/><label className="curation-check"><input type="checkbox" checked={clear} onChange={e=>setClear(e.target.checked)}/>Clear oak's bits (unsafe deletion)</label></FlowControls>
     <p>query <strong>{query}</strong> → {addresses.join(', ')} → <strong>{trace.positive?'all addressed bits are 1':'at least one addressed bit is 0'}</strong></p>
-    <FlowControls><div className="curation-checkboxes" role="group" aria-label="Inserted keys">{['oak','elm','ash'].map(key=><label key={key}><input type="checkbox" checked={inserted.includes(key)} onChange={()=>setInserted(values=>values.includes(key)?values.filter(x=>x!==key):[...values,key])}/>{key}</label>)}</div><FlowChoice label="Query key" options={['query-49','query-0','oak','elm'].map(k=>[k,k])} value={query} onChange={setQuery}/><label className="curation-check"><input type="checkbox" checked={clear} onChange={e=>setClear(e.target.checked)}/>Clear oak's bits (unsafe deletion)</label><button onClick={()=>{setInserted(['oak','elm','ash']);setQuery('query-49');setClear(false);}}>Reset</button></FlowControls>
     <FlowReadout>Filter says <strong>{trace.positive?'possibly present':'absent'}</strong>. Exact insertion record: <strong>{trace.actuallyPresent?'present':'absent'}</strong>. {trace.positive&&!trace.actuallyPresent?'This is a false positive; exact confirmation prevents discarding a new key.':''} {trace.falseNegatives.length?`Unsafe clearing now makes inserted ${trace.falseNegatives.join(', ')} falsely absent.`:''}</FlowReadout>
   </Figure>;
 }
@@ -128,32 +154,53 @@ export function AuditFigure() {
       <p>Candidate precision <strong>{n(data.candidate_precision)}</strong> · recall <strong>{n(data.candidate_recall)}</strong> against {data.exhaustive_positive_pairs} exact above-threshold pairs.</p>
       <div className="curation-survivors"><strong>Actual survivors (first eight IDs)</strong><ol>{data.kept_ids.slice(0,8).map(id=><li key={id}>{id}</li>)}</ol></div>
       <p>Short records: {data.short_ids.join(', ')}. Cross-split exact groups: <strong>{data.cross_split_exact_groups.length}</strong>.</p>
-      <AuditPair pair={data.details.find(pair=>pair.id===selected)||data.details[0]}/>
+      <AuditPair pair={data.details.find(pair=>pair.id===selected)||data.details[0]}>
       <FlowControls><label className="curation-field">Actual pair<select value={selected} onChange={event=>setSelected(event.target.value)}>{data.details.map(pair=><option key={pair.id} value={pair.id}>{pair.id}</option>)}</select></label></FlowControls>
-
+      </AuditPair>
     </>}
   </Figure>;
 }
-function AuditPair({pair}) {
+function AuditPair({pair,children}) {
   return <div className="curation-pair-inspector">
+    <p>Distinct 3-word shingles: A <strong>{pair.shingles_a}</strong>, B <strong>{pair.shingles_b}</strong>; intersection <strong>{pair.intersection}</strong>, union <strong>{pair.union}</strong>.</p>
+    {pair.jaccard!==null&&<Bar label="Exact Jaccard" value={pair.jaccard} color={C[2]}/>}
+    {pair.jaccard===null&&<p>Both shingle sets are empty, so the union is empty and Jaccard has no value (—).</p>}
+    <p>Containment A→B <strong>{show(pair.containment_a_in_b)}</strong>; B→A <strong>{show(pair.containment_b_in_a)}</strong>.{pair.containment_a_in_b===null||pair.containment_b_in_a===null?' A record with no shingles gives containment no denominator, so it goes to the short-text policy.':''}</p>
+    {children}
+    <FlowReadout>{pair.collapsed_exact?'The full normalized keys match: exact deduplication collapses this pair before LSH.':pair.candidate?`LSH retrieved this actual pair. Exact Jaccard ${pair.verified?'passes':'fails'} the 0.8 threshold.`:'LSH did not retrieve this pair. The exact score is computed for this small audit; the retrieval pipeline would not verify an absent candidate.'} Family membership and lexical overlap do not decide semantic equivalence.</FlowReadout>
     <div className="curation-pair-records">{[pair.a,pair.b].map((record,i)=><div key={record.id}>
       <p><strong style={{color:C[i]}}>{record.id}</strong></p>
       <div className="curation-source-text" tabIndex={0} role="region" aria-label={`${record.id} full source text`}>{record.text}</div>
       <p><strong>{record.disposition}</strong> → retained representative <code>{record.retained_representative}</code></p>
     </div>)}</div>
-    <p>Distinct 3-word shingles: A <strong>{pair.shingles_a}</strong>, B <strong>{pair.shingles_b}</strong>; intersection <strong>{pair.intersection}</strong>, union <strong>{pair.union}</strong>.</p>
-    {pair.jaccard!==null&&<Bar label="Exact Jaccard" value={pair.jaccard} color={C[2]}/>}
-    {pair.jaccard===null&&<p>No union: Jaccard is undefined.</p>}
-    <p>Containment A→B <strong>{n(pair.containment_a_in_b)}</strong>; B→A <strong>{n(pair.containment_b_in_a)}</strong>.</p>
-    <FlowReadout>{pair.collapsed_exact?'The full normalized keys match: exact deduplication collapses this pair before LSH.':pair.candidate?`LSH retrieved this actual pair. Exact Jaccard ${pair.verified?'passes':'fails'} the 0.8 threshold.`:'LSH did not retrieve this pair. The exact score is computed for this small audit; the retrieval pipeline would not verify an absent candidate.'} Family membership and lexical overlap do not decide semantic equivalence.</FlowReadout>
   </div>;
 }
 export function ShardFigure() {
-  return <Figure name="shards" label="Two shard records rendezvous at one band owner before the original input is replayed" caption="The same bucket key routes records together across shards. Original record order returns at the filtering stage.">
-    <Scroll label="Cross-shard bucket routing"><svg className="curation-routing" viewBox="0 0 480 460" role="img" aria-label="A from shard0 and B from shard1 share band2 tuple7,4; their cluster removal is applied to the same original record order">
-      <g fill="none" stroke="#aaa" strokeWidth="1.5"><path d="M95 75V92M95 122L240 180M385 75V92M385 122L240 180M240 208V220M240 251V280M240 307V355H95V388M240 355H385V388"/></g>
-      <g textAnchor="middle"><text x="95" y="24">input shard 0</text><text x="385" y="24">input shard 1</text><text x="95" y="64" fill={C[0]}>A · row 17</text><text x="385" y="64" fill={C[1]}>B · row 9</text><text x="95" y="112">band 2: (7,4)</text><text x="385" y="112">band 2: (7,4)</text><text x="240" y="197" fill={C[2]}>bucket (2,7,4): A, B</text><text x="240" y="238">equal-band candidate edge A–B</text><text x="240" y="296">cluster → keep A, remove B</text><text x="95" y="414" fill={C[0]}>replay shard 0 · keep row 17</text><text x="385" y="414" fill={C[1]}>replay shard 1 · remove row 9</text><text x="240" y="451">same input partition and record order</text></g>
-    </svg></Scroll>
+  const {ref,width,rem}=useMeasure(),fs=labelPx(width,rem),W=width,cx=[W/4,3*W/4],colW=W/2-fs*.8;
+  const rowH=fs*1.75,headH=fs*1.9,pad=fs*.45,shardTop=2,shardH=headH+3*rowH+pad;
+  const shards=[{name:'0',rows:[16,17,18],hit:17,id:'A',color:C[0],keep:true},{name:'1',rows:[8,9,10],hit:9,id:'B',color:C[1],keep:false}];
+  const tupleTop=shardTop+shardH+fs*1.4,cell=fs*1.9,tupleBottom=tupleTop+fs*1.7;
+  const lines1=['bucket owner (2, 7, 4)','receives A and B'],lines2=['candidate edge A–B','cluster: keep A, remove B'];
+  const boxW=Math.min(W-4,Math.max(...[...lines1,...lines2].map(t=>textW(t,fs)))+fs*1.6);
+  const bucketTop=tupleBottom+fs*2.6,bucketH=fs*3.3,clusterTop=bucketTop+bucketH+fs*2.4,clusterH=fs*3.3,replayTop=clusterTop+clusterH+fs*2.6,H=replayTop+shardH+4;
+  const records=(s,top,replay)=>s.rows.map((r,i)=>{const hit=r===s.hit,y=top+headH+i*rowH,removed=replay&&hit&&!s.keep;
+    return <g key={r}><rect x={cx[+s.name]-colW/2+pad} y={y} width={colW-2*pad} height={rowH-fs*.3} fill={hit?'#1c1c1c':'#151515'} stroke={hit?(replay&&s.keep?'#fff':s.color):'#555'} strokeWidth={hit?2:1} strokeDasharray={removed?'5 4':''}/>
+      <text x={cx[+s.name]} y={y+rowH*.62} textAnchor="middle" fill={removed?'#9a9a9a':hit?s.color:'#bbb'}>{hit?(replay?`row ${r} · ${s.keep?'keep':'remove'}`:`row ${r} · ${s.id}`):`row ${r}`}</text></g>;});
+  const shardBox=(s,top,replay)=><g key={s.name+top}><rect x={cx[+s.name]-colW/2} y={top} width={colW} height={shardH} fill="none" stroke="#777"/><text x={cx[+s.name]} y={top+fs*1.3} textAnchor="middle">{replay?'replay':'input'} shard {s.name}</text>{records(s,top,replay)}</g>;
+  return <Figure name="shards" label="Two shard records rendezvous at one band owner before the original input is replayed" caption="The same bucket key routes records together across shards. Each shard is replayed in its same input partition and record order at the filtering stage.">
+    <Canvas measure={ref} width={W} height={H} fs={fs} label="Record A in input shard 0 and record B in input shard 1 both have band 2 tuple (7, 4); one bucket owner receives both, the cluster keeps A and removes B, and each shard is replayed in its original order">
+      {shards.map(s=>shardBox(s,shardTop,false))}
+      {shards.map(s=>{const label='band 2',lw=textW(label,fs),total=lw+fs*.4+2*cell,x0=cx[+s.name]-total/2;
+        return <g key={'t'+s.name}><Arrow x1={cx[+s.name]} y1={shardTop+shardH} x2={cx[+s.name]} y2={tupleTop-2}/><text x={x0} y={tupleTop+fs*1.15}>{label}</text>{[7,4].map((v,i)=><g key={i}><rect x={x0+lw+fs*.4+i*cell} y={tupleTop} width={cell-3} height={fs*1.7} fill="#1e1726" stroke={C[2]}/><text x={x0+lw+fs*.4+i*cell+(cell-3)/2} y={tupleTop+fs*1.2} textAnchor="middle" fill={C[2]}>{v}</text></g>)}
+          <Arrow x1={cx[+s.name]} y1={tupleBottom+2} x2={W/2+(s.name==='0'?-1:1)*boxW/4} y2={bucketTop-2}/></g>;})}
+      <rect x={W/2-boxW/2} y={bucketTop} width={boxW} height={bucketH} fill="#1e1726" stroke={C[2]} strokeWidth="2"/>
+      {lines1.map((t,i)=><text key={t} x={W/2} y={bucketTop+fs*(1.35+1.3*i)} textAnchor="middle" fill={i?'#ddd':C[2]}>{t}</text>)}
+      <Arrow x1={W/2} y1={bucketTop+bucketH} x2={W/2} y2={clusterTop-2}/>
+      <rect x={W/2-boxW/2} y={clusterTop} width={boxW} height={clusterH} fill="none" stroke="#999"/>
+      {lines2.map((t,i)=><text key={t} x={W/2} y={clusterTop+fs*(1.35+1.3*i)} textAnchor="middle">{t}</text>)}
+      {shards.map(s=><Arrow key={'r'+s.name} x1={W/2+(s.name==='0'?-1:1)*boxW/4} y1={clusterTop+clusterH} x2={cx[+s.name]} y2={replayTop-2}/>)}
+      {shards.map(s=>shardBox(s,replayTop,true))}
+    </Canvas>
   </Figure>;
 }
 export function ContainmentFigure() {
@@ -167,11 +214,11 @@ export function ContainmentFigure() {
 export function SemanticLab() {
   const [angle,setAngle]=useState(40),[threshold,setThreshold]=useState(.9);const result=semanticTrace(angle,threshold);
   const x=v=>170+v*110,y=v=>155-v*110;
-  return <Figure name="semantic" label="Cosine proximity and direct representative retention on constructed unit vectors" caption="Arrow direction is the supplied vector; labelled hues track records. White endpoints are retained. No text encoder produced these vectors.">
-    <svg className="curation-small-svg" viewBox="0 0 340 315" role="img" aria-label={`Unit vectors at 0,20,${angle},110 degrees; keep ${result.kept.map(i=>letters[i]).join(', ')}`}>
+  return <Figure name="semantic" label="Cosine proximity and direct representative retention on constructed unit vectors" caption="Every arrow has unit length, so cosine is the normalized dot product. Arrow direction is the constructed vector; labelled hues track records. White endpoints are retained. No text encoder produced these vectors.">
+    <svg className="curation-small-svg" viewBox="0 0 340 290" role="img" aria-label={`Unit vectors at 0,20,${angle},110 degrees; keep ${result.kept.map(i=>letters[i]).join(', ')}`}>
       <circle cx="170" cy="155" r="110" fill="none" stroke="#666"/><path d="M35 155H310M170 20V285" stroke="#777"/>
-      {result.vectors.map(([a,b],i)=><g key={i}><line x1="170" y1="155" x2={x(a)} y2={y(b)} stroke={C[i]} strokeWidth="2.5"/><circle cx={x(a)} cy={y(b)} r="4" fill={C[i]} stroke={result.kept.includes(i)?'#fff':C[i]} strokeWidth="2"/><text x={x(a)+12} y={y(b)+(i===0?19:-9)} fill={C[i]}>{letters[i]}</text></g>)}
-      <text x="321" y="159">x</text><text x="183" y="28">y</text><text x="170" y="309" textAnchor="middle">unit length · cosine is normalized dot product</text>
+      {result.vectors.map(([a,b],i)=><g key={i}><line x1="170" y1="155" x2={x(a)} y2={y(b)} stroke={C[i]} strokeWidth="2.5"/><circle cx={x(a)} cy={y(b)} r="4" fill={C[i]} stroke={result.kept.includes(i)?'#fff':C[i]} strokeWidth="2"/><text x={170+130*Math.cos((result.angles[i]+[-8,-6,6,6][i])*Math.PI/180)} y={155-130*Math.sin((result.angles[i]+[-8,-6,6,6][i])*Math.PI/180)+6} textAnchor="middle" fill={C[i]}>{letters[i]}</text></g>)}
+      <text x="318" y="161">x</text><text x="160" y="30" textAnchor="end">y</text>
     </svg>
     <div className="curation-cosines">{[[0,1],[1,2],[0,2]].map(([a,b])=><Bar key={`${a}${b}`} label={`${letters[a]}–${letters[b]}`} value={result.cosine[a][b]} color={C[2]}/>)}</div>
     <FlowControls><FlowSlider name="Direction of C (degrees)" value={angle} onChange={setAngle} min={30} max={70} step={5}/><FlowSlider name="Cosine threshold" value={threshold} onChange={setThreshold} min={.5} max={1} step={.05}/><button onClick={()=>{setAngle(40);setThreshold(.9);}}>Reset</button></FlowControls>

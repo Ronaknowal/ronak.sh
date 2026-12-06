@@ -2,8 +2,16 @@ import { Prose, H2, H3, Code, CodeBlock } from "../../components/content";
 import { MathBlock } from "../../components/content/Math.jsx";
 import { LessonIntro, LessonTable, Sources } from "../../components/lesson-labs/LessonElements.jsx";
 import RemoteCodeBlock from "../../components/content/RemoteCodeBlock.jsx";
-import { BpeMergeLab, WordPieceLab, UnigramLatticeLab } from "../../components/lesson-labs/SubwordTokenizationLabs.jsx";
+import { BpeMergeLab, BpeQueryLab, WordPieceLab, UnigramLatticeLab } from "../../components/lesson-labs/SubwordTokenizationLabs.jsx";
 import { TextToIdsFigure, SubwordChoiceFigure, FirstMergeFigure, BpeMergeTreeFigure, BpeEncodingFigure, BpeIndexFigure, WordPieceWalkthroughFigure, WordPieceTrieFigure, UnigramPrefixFigure, UnigramCreditFigure, UnigramPruningFigure, UnigramSamplingFigure, SentencePieceSpaceFigure, RecordedTokenizerFigure, TokenizerPipelineFigure, TokenizerBudgetFigure, TokenizerMismatchFigure } from "../../components/lesson-labs/SubwordStructureFigures.jsx";
+
+// Long displays get a stacked form in narrow columns, so equations never scroll sideways.
+function SplitMath({ wide, narrow }) {
+  return <>
+    <div className="subword-math-wide"><MathBlock>{wide}</MathBlock></div>
+    <div className="subword-math-narrow"><MathBlock>{narrow}</MathBlock></div>
+  </>;
+}
 
 export default {
   title: "Byte-Pair Encoding (BPE), WordPiece, SentencePiece, Unigram",
@@ -65,7 +73,7 @@ export default {
       </Prose>
       <Prose>
         We have chosen low and est by hand so far. The real question is:
-        <em> how could a program discover useful pieces from ordinary text?</em>
+        <em> how could a program discover useful pieces from ordinary text?</em>{" "}
         We will build three answers. BPE repeatedly joins common neighbors;
         WordPiece chooses the longest available piece when reading a word;
         Unigram compares complete ways to split it. SentencePiece later packages
@@ -149,8 +157,12 @@ export default {
         <strong>Training a tokenizer</strong> means discovering pieces and merge
         rules from the corpus. <strong>Encoding a word</strong> means using those
         already learned rules. We train once, save the rules, and reuse them on
-        each new input. In the lab, the large text box changes the training text;
-        the small word box only asks how the rules would split that word.
+        each new input. The lab below trains: its text box changes the training
+        text. Section 3 then encodes new words with rules saved from our corpus.
+      </Prose>
+      <Prose>
+        How does each merge change the training rows, their pair counts and
+        their total length? Move the merge count and watch the rows.
       </Prose>
       <BpeMergeLab />
 
@@ -158,17 +170,18 @@ export default {
       <span id="3-make-the-idea-precise" />
       <H2>3. Count during training, use saved ranks during encoding</H2>
       <Prose>
-        <strong>Now give our counting operation a compact mathematical name.</strong>
+        <strong>Now give our counting operation a compact mathematical name.</strong>{" "}
         You have already performed it in the picture. Let <Code>f(w)</Code> be a word's count and <Code>s(w)</Code> its current
         symbol list. Count every adjacent occurrence of a pair, then add its
         contribution across words. This formula expresses the weighted counting
         operation we just performed:
       </Prose>
-      <MathBlock>{"c(a,b)=\\sum_w f(w)\\sum_{i=1}^{|s(w)|-1}\\mathbf 1[s_i=a\\land s_{i+1}=b]."}</MathBlock>
+      <MathBlock>{"c(a,b)=\\sum_w f(w)\\,n_w(a,b),"}</MathBlock>
+      <SplitMath wide={"n_w(a,b)=\\sum_{i=1}^{|s(w)|-1}\\mathbf 1[s_i=a\\land s_{i+1}=b]."} narrow={"\\begin{aligned}n_w(a,b)=&\\sum_{i=1}^{|s(w)|-1}\\mathbf 1[s_i=a\\\\&\\qquad\\land s_{i+1}=b].\\end{aligned}"} />
       <MathBlock>{"(a^*,b^*)=\\arg\\max_{(a,b)}c(a,b)."}</MathBlock>
       <Prose>
-        Read the inner sum as “visit each neighboring position and count one
-        when the pieces are a then b.” The indicator, <Code>1[condition]</Code>,
+        Read <em>n</em><sub>w</sub>(a,b), the inner sum, as “visit each neighboring
+        position of word w and count one when the pieces are a then b.” The indicator, <Code>1[condition]</Code>,
         is one when the condition is true and zero otherwise. Multiply by the
         word's frequency, then add across words. For e+s, the nonzero terms are
         6×1 + 3×1 = 9. <Code>argmax</Code> simply says “return the pair with
@@ -199,6 +212,12 @@ export default {
         unseen-character error. The next lesson replaces the character alphabet
         with a byte representation and studies what coverage and decoding then mean.
       </Prose>
+      <Prose>
+        How does a word you choose split as more saved ranks become available?
+        The ranks below come from our four-word corpus; typing a word only
+        reads them.
+      </Prose>
+      <BpeQueryLab />
       <H3>Make the next merge cheap</H3>
       <Prose>
         <strong>Implementation depth: do the same work without repeatedly scanning
@@ -302,7 +321,7 @@ export default {
         To explore vocabulary construction, one teaching heuristic scores each
         pair by <Code>count(a,b)/(count(a)·count(b))</Code>. A pair scores
         highly when its parts rarely occur apart, even if a different pair has
-        a higher raw count. The supplied <Code>train_wordpiece_proxy</Code>
+        a higher raw count. The program's <Code>train_wordpiece_proxy</Code>{" "}
         implements that objective with continuation markers so you can inspect
         and modify the resulting vocabulary.
       </Prose>
@@ -324,7 +343,7 @@ export default {
         stores the four words and their frequencies. Each list holds the current
         pieces for a word; neighboring list entries are a candidate pair.
       </Prose>
-      <CodeBlock language="python">{`from collections import Counter
+      <CodeBlock language="python" filename="count_pairs.py">{`from collections import Counter
 
 word_counts = {"low": 5, "lower": 2, "newest": 6, "widest": 3}
 pieces = {word: list(word) + ["</w>"] for word in word_counts}
@@ -352,12 +371,12 @@ print(pair_counts["e", "s"])  # 9: six newest + three widest`}</CodeBlock>
         The program uses Python containers and heap operations to implement the
         algorithms themselves. <Code>train_bpe</Code> accepts positive word counts
         or sampling weights; <Code>apply_bpe</Code> is reused by the next lesson
-        after bytes are represented as symbols. Setting <Code>end_marker=None</Code>
+        after bytes are represented as symbols. Setting <Code>end_marker=None</Code>{" "}
         leaves out word-end markers for the matched library comparison in section 7.
       </Prose>
       <RemoteCodeBlock source="/learn-code/byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram/subword_tokenizers.py" filename="subword_tokenizers.py" title="Complete efficient implementation of the operations explained above" />
-      <CodeBlock language="shell">{"python subword_tokenizers.py"}</CodeBlock>
-      <CodeBlock language="output">{`lowest ['low', 'est</w>']
+      <CodeBlock language="shell" filename="run_subword_tokenizers.sh">{"python subword_tokenizers.py"}</CodeBlock>
+      <CodeBlock language="output" filename="subword_tokenizers_output.txt">{`lowest ['low', 'est</w>']
 round_trip lower newest
 wordpiece_abc ['ab', '##c']
 wordpiece_abz ['[UNK]']`}</CodeBlock>
@@ -419,7 +438,7 @@ wordpiece_abz ['[UNK]']`}</CodeBlock>
       <UnigramPrefixFigure />
       <Prose>
         A longer word can have many possible cuts. Different full paths often
-        share the same beginning, so recalculating that beginning is wasted work.
+        share the same beginning, so recalculating that beginning is wasted work.{" "}
         <strong>Dynamic programming</strong> stores one answer for each prefix
         and builds longer answers from it. F(j) is the total weight of all ways
         to reach position j. Set F(0)=1. For each piece ending at j, add the
@@ -448,8 +467,8 @@ wordpiece_abz ['[UNK]']`}</CodeBlock>
         their sum. In code, logarithms turn multiplication into addition:
         log(xy) = log(x) + log(y), and preserve which positive product is largest.
       </Prose>
-      <MathBlock>{"F(j)=\\sum_{(i,t):\\,w[i:j]=t}F(i)p(t)."}</MathBlock>
-      <MathBlock>{"V(j)=\\max_{(i,t):\\,w[i:j]=t}\\{V(i)+\\log p(t)\\}."}</MathBlock>
+      <MathBlock>{"F(j)=\\sum_{t=w[i:j]}F(i)\\,p(t)."}</MathBlock>
+      <SplitMath wide={"V(j)=\\max_{t=w[i:j]}\\{V(i)+\\log p(t)\\}."} narrow={"\\begin{aligned}V(j)=&\\max_{t=w[i:j]}\\{V(i)\\\\&\\qquad+\\log p(t)\\}.\\end{aligned}"} />
       <Prose>
         F is marginal path weight; V is best log weight, with V(0)=0. Here
         F(1)=0.2 and F(2)=0.6+0.2·0.2=0.64. The best path weighs log(0.6).
@@ -502,9 +521,10 @@ wordpiece_abz ['[UNK]']`}</CodeBlock>
         so F(n) is the weight of all complete paths. The backward total at the
         end is one: there is nothing left to append.
       </Prose>
-      <MathBlock>{"q(i\\to j,t\\mid w)=\\frac{F(i)p(t)B(j)}{F(n)}."}</MathBlock>
+      <MathBlock>{"\\begin{aligned}&q(i\\to j,t\\mid w)\\\\&\\quad=\\frac{F(i)\\,p(t)\\,B(j)}{F(n)}.\\end{aligned}"}</MathBlock>
       <Prose>Write N(t) for the expected usage of token t across the corpus. The denominator in the update counts expected token occurrences, rather than observed words:</Prose>
-      <MathBlock>{"N(t)=\\sum_w f(w)\\sum_{e:t_e=t}q(e\\mid w),\\qquad p_{\\mathrm{new}}(t)=\\frac{N(t)}{\\sum_u N(u)}."}</MathBlock>
+      <SplitMath wide={"N(t)=\\sum_w f(w)\\sum_{e:\\,t_e=t}q(e\\mid w),"} narrow={"\\begin{aligned}N(t)=&\\sum_w f(w)\\\\&\\times\\sum_{e:\\,t_e=t}q(e\\mid w),\\end{aligned}"} />
+      <MathBlock>{"p_{\\mathrm{new}}(t)=\\frac{N(t)}{\\sum_u N(u)}."}</MathBlock>
       <Prose>
         Long paths multiply many small numbers. The program stores log weights
         and combines alternatives with log-sum-exp, including expected counts.
@@ -545,8 +565,8 @@ wordpiece_abz ['[UNK]']`}</CodeBlock>
         method is not a reproduction of SentencePiece's optimized trainer.
       </Prose>
       <RemoteCodeBlock source="/learn-code/byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram/unigram_model.py" filename="unigram_model.py" title="Log-space lattice, exact EM, sampling and bounded vocabulary pruning" />
-      <CodeBlock language="shell">{"python unigram_model.py"}</CodeBlock>
-      <CodeBlock language="output">{`segmentation_mass 0.64
+      <CodeBlock language="shell" filename="run_unigram_model.sh">{"python unigram_model.py"}</CodeBlock>
+      <CodeBlock language="output" filename="unigram_model_output.txt">{`segmentation_mass 0.64
 expected_counts {'a': 0.0625, 'ab': 0.9375, 'b': 0.0625}
 best ['ab']
 learned_size 15
@@ -669,8 +689,8 @@ lowest ['low', 'e', 's', 't']`}</CodeBlock>
         marks a word boundary. This example deliberately uses the familiar tiny
         corpus so you can see what each API call does before running Alice.
       </Prose>
-      <CodeBlock language="shell">{"python -m pip install tokenizers==0.23.2 sentencepiece==0.2.2"}</CodeBlock>
-      <CodeBlock language="python">{`from tokenizers import Tokenizer, models, trainers, pre_tokenizers, decoders
+      <CodeBlock language="shell" filename="install_tokenizer_libraries.sh">{"python -m pip install tokenizers==0.23.2 sentencepiece==0.2.2"}</CodeBlock>
+      <CodeBlock language="python" filename="train_small_bpe.py">{`from tokenizers import Tokenizer, models, trainers, pre_tokenizers, decoders
 
 tokenizer = Tokenizer(models.BPE(unk_token="[UNK]"))
 tokenizer.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
@@ -687,9 +707,9 @@ print(tokenizer.decode(encoded.ids))   # Reconstruct their spelling.
 tokenizer.save("small-tokenizer.json")
 restored = Tokenizer.from_file("small-tokenizer.json")
 assert restored.encode("lowest").ids == encoded.ids`}</CodeBlock>
-      <CodeBlock language="output">{"['lo', 'w', 'est</w>']\nlowest"}</CodeBlock>
+      <CodeBlock language="output" filename="train_small_bpe_output.txt">{"['lo', 'w', 'est</w>']\nlowest"}</CodeBlock>
       <Prose>
-        Those are the outputs recorded for this library run. Its dictionary
+        Those outputs come from this library run. Its dictionary
         cuts lowest as lo | w | est&lt;/w&gt;, while our earlier scratch dictionary
         learned low | est&lt;/w&gt;. Both recover the same word. Trainer settings,
         boundary conventions and choices between tied counts can change the
@@ -697,18 +717,18 @@ assert restored.encode("lowest").ids == encoded.ids`}</CodeBlock>
         full experiment also supplies the same saved dictionary and rules to both.
       </Prose>
       <Prose>
-        <Code>encoded.tokens</Code> shows pieces for a person to inspect;
-        <Code>encoded.ids</Code> is the corresponding numeric list for a model.
+        <Code>encoded.tokens</Code> shows pieces for a person to inspect;{" "}
+        <Code>encoded.ids</Code> is the corresponding numeric list for a model.{" "}
         <Code>vocab_size</Code> sets the target dictionary size. The saved JSON
         keeps the learned rules and surrounding settings together, so reloading
         does not have to learn them again. The assertion checks that the IDs
         survive saving. The full program now extends this workflow to other
         methods and to our real training/evaluation text.
       </Prose>
-      <CodeBlock language="shell">{"python tokenizer_libraries.py"}</CodeBlock>
+      <CodeBlock language="shell" filename="run_tokenizer_libraries.sh">{"python tokenizer_libraries.py"}</CodeBlock>
       <RemoteCodeBlock source="/learn-code/byte-pair-encoding-bpe-wordpiece-sentencepiece-unigram/tokenizer_libraries.py" filename="tokenizer_libraries.py" title="Matched native encoders, local training routes and persistence checks" />
       <RecordedTokenizerFigure />
-      <LessonTable caption="Recorded CPU fits at vocabulary target 160; no timing or quality ranking" headers={["Pipeline", "Held-out tokens", "Unknown emissions"]} rows={[
+      <LessonTable caption="CPU fits at vocabulary target 160 (tokenizers 0.23.2, SentencePiece 0.2.2); no timing or quality ranking" headers={["Pipeline", "Held-out tokens", "Unknown emissions"]} rows={[
         ["HF BPE + whitespace split", "867", "1"],
         ["HF WordPiece + whitespace split", "1,013", "3"],
         ["HF Unigram + whitespace split", "874", "1"],
@@ -726,19 +746,26 @@ assert restored.encode("lowest").ids == encoded.ids`}</CodeBlock>
       </Prose>
       <Prose>
         The program also prints the unknown spans. In this run, BPE and
-        Unigram encounter an unseen uppercase C. WordPiece returns whole-word
-        unknowns for <Code>{'“Come,'}</Code>, <Code>croquet</Code> and
-        {" "}<Code>{'“But'}</Code>: its position-specific alphabet
-        and greedy path can fail even when some individual letters were seen.
-        That diagnostic explains the difference between one and three unknown
-        emissions; the output length alone would hide it.
+        Unigram encounter an unseen uppercase C. WordPiece returns a whole-word
+        unknown for each of these three whitespace-separated spans:
+      </Prose>
+      <ul className="subword-unknown-spans" aria-label="WordPiece unknown spans">
+        <li><Code>{'“Come,'}</Code> <span>opening quote, word and comma</span></li>
+        <li><Code>croquet</Code> <span>one word</span></li>
+        <li><Code>{'“But'}</Code> <span>opening quote and word</span></li>
+      </ul>
+      <Prose>
+        Its position-specific alphabet and greedy path can fail even when some
+        individual letters were seen. That diagnostic explains the difference
+        between one and three unknown emissions; the output length alone would
+        hide it.
       </Prose>
       <Prose>
         The program saves and reloads Hugging Face tokenizers, checking identical
         IDs, and passes serialized model bytes to SentencePiece. Its identity
         normalizer, disabled dummy prefix and preserved repeated whitespace
         are deliberate: they round-trip <Code>Alice  was curious.</Code> with
-        two spaces in this fixture. Usual normalization defaults have a
+        two spaces in this example. Usual normalization defaults have a
         different contract. Character coverage selects an alphabet from the
         training distribution; byte fallback is a separate option taught next.
       </Prose>
@@ -819,27 +846,28 @@ assert restored.encode("lowest").ids == encoded.ids`}</CodeBlock>
         <H2>10. Self-check exercises</H2>
         <div className="lesson-exercise" data-lesson-exercise="">
           <H3>1. Overlap is not a merge twice</H3>
-          <Prose>For <Code>aaa aaa</Code>, include the separate end marker and do one BPE merge. Report pair count, replacements and weighted symbol count. Then change to <Code>aaaa aaaa</Code>.</Prose>
-          <details><summary>Hint</summary><Prose>Adjacent occurrences can share a middle symbol. A replacement consumes both symbols and continues after them.</Prose></details>
-          <details><summary>Solution</summary><Prose>For two aaa rows, a+a has count four but only two replacements occur. Four symbols per row become three: weighted total six. For two aaaa rows, the pair count is six and four replacements occur; each row becomes aa,aa,marker, again totaling six. Claiming six replacements double-counts shared positions.</Prose></details>
+          <Prose>A stored corpus has two rows: <Code>aaaaa</Code> with count 120 and <Code>aac</Code> with count 75. Each row ends with the separate end marker. Do the first BPE merge and report the chosen pair, its weighted count, the number of replacements and the new weighted symbol total. Then do the second merge, using the lesson's rule for equal counts.</Prose>
+          <details><summary>Hint</summary><Prose>Count every adjacent occurrence, even when two occurrences share a middle symbol, then multiply by the row's count. Replacement scans left to right and skips the symbol it has just consumed. For equal counts, compare the first strings of the pairs, then the second strings, in code-point order; a shorter string that is a prefix of a longer one comes first.</Prose></details>
+          <details><summary>Solution</summary><Prose>The rows start as 6 and 4 symbols, so the weighted total is 6×120 + 4×75 = 1,020. Merge one is a+a. Its count is 4×120 + 1×75 = 555, because aaaaa contains four overlapping a+a positions. Only 2×120 + 1×75 = 315 replacements happen: aaaaa becomes aa | aa | a | end marker, and aac becomes aa | c | end marker. The total falls to 1,020 − 315 = 705, not 1,020 − 555.</Prose>
+            <Prose>Before merge two, aa+aa, aa+a and a+end marker each occur 120 times; aa+c and c+end marker occur 75 times. The tie goes to a+end marker, because its first string a sorts before aa. That makes 120 replacements: aaaaa becomes aa | aa | a&lt;/w&gt;, and the total is 585.</Prose></details>
         </div>
         <div className="lesson-exercise" data-lesson-exercise="">
-          <H3>2. A valid path that greedy WordPiece misses</H3>
-          <Prose>Vocabulary: <Code>a, ab, ##bc, [UNK]</Code>. Encode abc, then add one token repairing the chosen path. Explain why finding any valid segmentation gives the wrong answer.</Prose>
-          <details><summary>Hint</summary><Prose>The first operation is longest-prefix commitment; it is not reconsidered after a suffix failure.</Prose></details>
-          <details><summary>Solution</summary><Prose>It chooses ab, cannot encode c and returns [UNK]. Adding ##c produces ab,##c. The alternative a,##bc existed already, but taking it requires a different, backtracking algorithm.</Prose></details>
+          <H3>2. Where greedy WordPiece fails, and what a complete search finds</H3>
+          <Prose>Vocabulary: <Code>un, unr, ##r, ##re, ##e, ##ea, ##ad</Code>. Encode <Code>unread</Code> with greedy WordPiece and say at which step it fails. Then list every complete segmentation the vocabulary allows. Suppose a Unigram model used the same pieces with probabilities un .3, unr .25, ##r .3, ##re .1, ##e .4, ##ea .3 and ##ad .5. Which complete path has the largest weight?</Prose>
+          <details><summary>Hint</summary><Prose>Mark positions 0 to 6 between the letters and draw an edge for each piece that fits. Greedy follows only the longest edge from each position; the complete paths are all routes from 0 to 6.</Prose></details>
+          <details><summary>Solution</summary><Prose>Greedy takes unr (the longest start), then ##ea (longer than ##e), and at position 5 finds no piece for d. That third step fails, so BERT-style WordPiece returns one [UNK]. Three complete paths exist: un | ##re | ##ad with weight .3×.1×.5 = .015; un | ##r | ##e | ##ad with .3×.3×.4×.5 = .018; and unr | ##e | ##ad with .25×.4×.5 = .05. The best path starts with the same unr greedy chose. Greedy went wrong at its second choice, which a search over complete paths reconsiders and WordPiece does not.</Prose></details>
         </div>
         <div className="lesson-exercise" data-lesson-exercise="">
-          <H3>3. Fractional credit, then an update</H3>
-          <Prose>Set p(a)=p(b)=0.4 and p(ab)=0.2. Calculate the posterior paths for ab, expected counts and one EM update using one observation. Verify with <Code>forward_backward</Code> and <Code>em_step</Code>.</Prose>
-          <details><summary>Hint</summary><Prose>The denominator is 0.2+0.16. Expected token count exceeds one because the two-piece path retains mass.</Prose></details>
-          <details><summary>Solution</summary><Prose>The whole-piece posterior is 5/9, the split posterior 4/9. Expected counts are ab=5/9, a=b=4/9, totaling 13/9. The update gives p(ab)=5/13 and p(a)=p(b)=4/13. Keeping only the winning path would be hard assignment.</Prose></details>
+          <H3>3. Fractional credit with unequal pieces</H3>
+          <Prose>Set p(a)=0.5, p(b)=0.3 and p(ab)=0.2. For one observation of ab, calculate both path posteriors, the expected count of each piece and one EM update. Verify with <Code>forward_backward</Code> and <Code>em_step</Code>.</Prose>
+          <details><summary>Hint</summary><Prose>The split path weighs p(a)·p(b). Normalize the update by expected piece uses, which exceed one because the split path uses two pieces.</Prose></details>
+          <details><summary>Solution</summary><Prose>The split weighs 0.5×0.3 = 0.15 and the whole piece 0.2, so the total is 0.35. Posteriors: ab gets 0.2/0.35 = 4/7, a | b gets 0.15/0.35 = 3/7. Expected counts: ab = 4/7, a = 3/7, b = 3/7, totaling 10/7. The update gives p(ab) = 4/10 = 0.4 and p(a) = p(b) = 3/10 = 0.3. Although a started more probable than b, both appear only together on the split path, so they receive the same credit. Keeping only the winning path would give ab all the credit: a hard assignment.</Prose></details>
         </div>
         <div className="lesson-exercise" data-lesson-exercise="">
           <H3>4. Verify the optimized encoder independently</H3>
           <Prose>Write a list-based rank encoder as an oracle. Compare to <Code>apply_bpe</Code> for repeated letters, competing neighbors, no merges and an unseen combination. Check complete piece sequences, not just concatenation.</Prose>
           <details><summary>Hint</summary><Prose>Enumerate adjacent pairs; minimize rank then position; replace one occurrence. A slower oracle is appropriate for small independent checks.</Prose></details>
-          <details><summary>Solution and acceptance criteria</summary><Prose>Both must return identical ordered pieces under the same ranks and overlap rule. Concatenation misses rank bugs because a|bc and ab|c have identical spelling. For merges b+c then a+b on abc, bc wins and yields a|bc. For a+a on aaa, the result is aa|a. Neither encoder retrains on the query.</Prose></details>
+          <details><summary>Solution and acceptance criteria</summary><Prose>Both must return identical ordered pieces under the same ranks and overlap rule. Concatenation misses rank bugs because a|bc and ab|c have identical spelling. For ranked merges b+c, a+b, c+d on abcd, the rank encoder gives a | bc | d, while an encoder that applies the leftmost eligible merge would give ab | cd. For a+a on aaa, the result is aa|a. Neither encoder retrains on the query.</Prose></details>
         </div>
         <div className="lesson-exercise" data-lesson-exercise="">
           <H3>5. Change a library decision without changing the question</H3>
@@ -856,7 +884,7 @@ assert restored.encode("lowest").ids == encoded.ids`}</CodeBlock>
       <Sources alternatives={<ul>
         <li><a href="https://web.stanford.edu/~jurafsky/slp3/2.pdf">Jurafsky and Martin, Words and Tokens</a> — textbook chapter connecting corpora, tokenization, Unicode and language variation; useful after your first BPE trace.</li>
         <li><a href="https://huggingface.co/learn/llm-course/en/chapter6/5">Hugging Face: BPE</a>, <a href="https://huggingface.co/learn/llm-course/en/chapter6/6">WordPiece</a> and <a href="https://huggingface.co/learn/llm-course/en/chapter6/7">Unigram</a> — a second route through concrete word lists, intermediate counts and small implementations. Read beside our coloured traces; the WordPiece page distinguishes its training reconstruction from Google's implementation.</li>
-        <li><a href="https://www.youtube.com/watch?v=zduSFxRajkE">Andrej Karpathy: Let's build the GPT Tokenizer</a> — video build-along with <a href="https://github.com/karpathy/minbpe">minbpe code and exercises</a>. Companion code/outline reviewed; full video viewing is not claimed. Its byte route connects to the next lesson.</li>
+        <li><a href="https://www.youtube.com/watch?v=zduSFxRajkE">Andrej Karpathy: Let's build the GPT Tokenizer</a> — video build-along with <a href="https://github.com/karpathy/minbpe">minbpe code and exercises</a>. The companion repository holds the code and exercises to run alongside the video. Its byte route connects to the next lesson.</li>
       </ul>}>
         <li><a href="https://aclanthology.org/P16-1162/">Sennrich, Haddow and Birch (2016)</a> — section 3.2, weighted word dictionaries and BPE's translation motivation.</li>
         <li><a href="https://github.com/google-research/bert/blob/master/tokenization.py">BERT tokenization source</a> — longest match, continuation convention and whole-word unknown fallback.</li>
@@ -864,7 +892,7 @@ assert restored.encode("lowest").ids == encoded.ids`}</CodeBlock>
         <li><a href="https://aclanthology.org/D18-2012/">Kudo and Richardson (2018), SentencePiece</a> and <a href="https://github.com/google/sentencepiece/blob/master/doc/options.md">training options</a> — pipeline and configuration.</li>
         <li><a href="https://huggingface.co/docs/tokenizers/api/models">Tokenizers models</a> and <a href="https://huggingface.co/docs/tokenizers/api/trainers">trainers</a> — native contracts. Executed with Tokenizers 0.23.2 and SentencePiece 0.2.2.</li>
         <li><a href="https://aclanthology.org/2020.acl-main.170/">Provilkov, Emelianenko and Voita (2020)</a> — BPE-dropout's training-time mechanism.</li>
-        <li><a href="https://www.gutenberg.org/ebooks/11">Project Gutenberg: Alice's Adventures in Wonderland</a> — real-text source. Source bodies reviewed 28 September 2026; outputs concern the supplied local experiment.</li>
+        <li><a href="https://www.gutenberg.org/ebooks/11">Project Gutenberg: Alice's Adventures in Wonderland</a> — the source of the Alice excerpt; the downloadable provenance record names the paragraphs used for training and evaluation.</li>
       </Sources>
     </div>
   ),

@@ -1,11 +1,9 @@
-"""Explicit positional-policy search; no pretrained model or quality claim.
+"""Search over rotary position policies, shown on a made-up objective.
 
-Requires numpy, torch, transformers==5.17.0 because the reused frequency file
-imports those tools. Keep the ../positional-encodings-... sibling directory, or
-pass that exact prerequisite file to load_frequency_operators(path).
-An objective callback evaluates REAL model/data tokens in a research run.
-The executable demonstration checks search/rotation contracts on a synthetic
-objective only; its numbers are NOT perplexity or a context-quality result.
+Requires numpy, torch and transformers==5.17.0, which the frequency file imports.
+Keep the ../positional-encodings-... sibling directory, or pass that file to
+load_frequency_operators(path). In a research run, replace the made-up objective
+with the loss of one fixed model on one fixed dataset.
 """
 from __future__ import annotations
 import importlib.util
@@ -68,7 +66,7 @@ def token_nll(logits, targets, eligible):
 def evolutionary_search(objective: Callable[[np.ndarray, int], float], pairs=2,
                         population=8, generations=6, seed=17, maximum_factor=8.,
                         prefixes=(0, 4), monotone=False):
-    """Minimize a supplied evaluation loss; preserve the best, mutate and cross.
+    """Minimize an evaluation loss; keep the best, mutate and cross.
 
     All candidates use the same caller-owned evaluation protocol. Use a separate
     held-out protocol after selection. A seed makes proposal sampling repeatable,
@@ -122,8 +120,7 @@ def main():
     np.testing.assert_allclose(observed, expected, atol=1e-14)
     prefixed = rotate_policy(values, positions, theta, factors, 3)
     np.testing.assert_allclose(np.sum(prefixed ** 2, -1), np.sum(values ** 2, -1), atol=1e-14)
-    # This deliberately labelled synthetic loss tests selection and replay. It
-    # neither calls a language model nor estimates its perplexity.
+    # A made-up loss, so the search can run without a language model.
     synthetic = lambda factor, prefix: float(np.sum((np.log(factor) - np.log([2., 4.])) ** 2) + .01 * abs(prefix - 4))
     winner, history = evolutionary_search(synthetic)
     repeat, repeated_history = evolutionary_search(synthetic)

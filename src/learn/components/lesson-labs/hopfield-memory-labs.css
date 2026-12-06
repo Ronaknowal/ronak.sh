@@ -1,28 +1,50 @@
-.hopfield-lesson{--hm-gold:#e6b854;--hm-blue:#92c9e6;--hm-red:#e69456}
-.hopfield-lesson .hm-figure{margin:1.5rem 0}
-.hopfield-lesson .hm-figure>figcaption{font-weight:400;margin:.75rem 0 0;line-height:1.65}
-.hopfield-lesson .hm-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
-.hopfield-lesson .hm-scroll:focus-visible{outline:2px solid var(--hm-gold);outline-offset:3px}
-.hopfield-lesson .hm-figure svg{display:block;color:#ddd;height:auto}
-.hopfield-lesson .hm-figure svg text{font:14px system-ui,sans-serif}
-.hopfield-lesson .hm-figure svg text:not([fill]){fill:currentColor}
-.hopfield-lesson .hm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.hopfield-lesson .hm-two>*{min-width:0}
-.hopfield-lesson .hm-controls,.hopfield-lesson .hm-bits{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
-.hopfield-lesson .hm-controls button,.hopfield-lesson .hm-bits button,.hopfield-lesson [role=alert] button{min-height:42px;background:#080808;border:1px solid #665028;color:var(--hm-gold);padding:.5rem .75rem;border-radius:3px;cursor:pointer}
-.hopfield-lesson button:focus-visible{outline:2px solid var(--hm-gold);outline-offset:3px}
-.hopfield-lesson button:disabled{opacity:.4;cursor:default}
-.hopfield-lesson .hm-pixels{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));max-width:320px;gap:2px;margin:1rem 0}
-.hopfield-lesson .hm-pixels button{aspect-ratio:1;min-height:0;padding:0;border:1px solid #555;font:11px system-ui;position:relative;cursor:pointer}
-.hopfield-lesson .hm-pixels button[aria-pressed=true]{outline:3px solid white;z-index:1}
-.hopfield-lesson .hm-images{display:flex;gap:.9rem;flex-wrap:wrap;margin:1rem 0}
-.hopfield-lesson .hm-image{margin:0;max-width:145px}
-.hopfield-lesson .hm-image svg{width:112px;height:112px;display:block}
-.hopfield-lesson .hm-image figcaption{font-size:.9rem;line-height:1.5;margin-top:.4rem}
-.hopfield-lesson .hm-result,.hopfield-lesson .hm-pinned{padding:0;border:0;background:none;margin:1rem 0;line-height:1.7}
-.hopfield-lesson .hm-model-select{display:grid;gap:.4rem;min-width:0;max-width:100%}
-.hopfield-lesson .hm-model-select select{width:100%;padding:.65rem;background:#080808;border:1px solid #665028;color:var(--hm-gold);font:inherit;border-radius:3px}
-.hopfield-lesson .hm-program{margin:1.5rem 0}
-@media(max-width:760px){.hopfield-lesson .hm-two{grid-template-columns:minmax(0,1fr)}.hopfield-lesson .hm-image{max-width:115px}.hopfield-lesson .hm-images{gap:.55rem}}
+/* Hopfield lesson: drawings, pixel editor and tables in the reading flow. */
+.hopfield-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.hopfield-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(13px, 4.2cqi)); }
+.hopfield-lesson .neural-equation .katex-display { margin: .7em 0; text-align: left; }
+.hopfield-lesson .hm-figure { margin: 1.5rem 0; }
+.hopfield-lesson .hm-figure svg { display: block; color: #ddd; height: auto; }
+.hopfield-lesson .hm-figure svg text { font: 14px system-ui, sans-serif; paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; }
+.hopfield-lesson .hm-figure svg text:not([fill]) { fill: currentColor; }
 
-.hopfield-lesson .hm-pixels button:focus-visible{box-shadow:0 0 0 5px var(--hm-gold);outline-offset:0}
+.hopfield-lesson .hm-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.hopfield-lesson .hm-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; line-height: 1.6; }
+.hopfield-lesson .hm-key li::before { content: none; }
+.hopfield-lesson .hm-key svg { flex: none; width: 26px; height: 16px; margin: 0; }
+.hopfield-lesson .hm-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+/* Stored patterns whose cells can be flipped. */
+.hopfield-lesson .hm-grids { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.2rem 0 .6rem; }
+.hopfield-lesson .hm-grids > div > p { margin: 0 0 .3rem; font-size: .92rem; line-height: 1.5; }
+.hopfield-lesson .hm-signs { display: grid; grid-template-columns: repeat(2, 4.6rem); gap: .25rem; }
+.hopfield-lesson .hm-signs button { font: inherit; font-size: .9rem; line-height: 1.3; min-height: 3.4rem; padding: .2rem; border: 1px solid #777; border-radius: 3px; color: #f1ede4; cursor: pointer; }
+.hopfield-lesson .hm-signs button small { display: block; font-size: .8rem; color: #cfc9bd; }
+.hopfield-lesson .hm-signs button[data-unstable='true'] { outline: 2px solid #fff; outline-offset: -2px; }
+
+.hopfield-lesson .hm-pixels { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); max-width: 16rem; gap: 1px; margin: 1rem 0 .6rem; }
+.hopfield-lesson .hm-pixels button { aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; border: 0; font: .75rem/1 system-ui, sans-serif; position: relative; cursor: pointer; }
+.hopfield-lesson .hm-pixels button[aria-pressed='true'] { outline: 3px solid #fff; z-index: 1; }
+.hopfield-lesson :is(.hm-pixels, .hm-signs, .hm-more) button:focus-visible { outline: 3px solid #e6b854; outline-offset: 1px; z-index: 2; }
+
+.hopfield-lesson .hm-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8rem, 45%), 1fr)); gap: .9rem; margin: 1rem 0; }
+.hopfield-lesson .hm-three { grid-template-columns: repeat(3, minmax(0, 8rem)); }
+.hopfield-lesson .hm-image { margin: 0; min-width: 0; }
+.hopfield-lesson .hm-image svg { width: min(100%, 7rem); height: auto; display: block; }
+.hopfield-lesson .hm-image p { font-size: .9rem; line-height: 1.5; margin: .4rem 0 0; }
+.hopfield-lesson .hm-wait { min-height: 20rem; }
+
+.hopfield-lesson .hm-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.hopfield-lesson .hm-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.hopfield-lesson .hm-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.hopfield-lesson .hm-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.hopfield-lesson .hm-table thead th { color: #b3ada2; }
+.hopfield-lesson .hm-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.hopfield-lesson .hm-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.hopfield-lesson .hm-table li::before { content: none; }
+.hopfield-lesson .hm-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.hopfield-lesson .hm-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.hopfield-lesson .hm-table dt { color: #b3ada2; }
+.hopfield-lesson .hm-table dt::after { content: ':'; }
+.hopfield-lesson .hm-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.hopfield-lesson .hm-more { margin: .6rem 0; line-height: 1.6; }
+.hopfield-lesson .hm-more button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }

@@ -17,6 +17,10 @@ export function CapsuleColumns({ count = 2, children }) {
   return <div className="capsule-cols"><div className={`capsule-cols-grid capsule-cols-${count}`}>{children}</div></div>;
 }
 // A table whose rows become labelled cards in narrow columns. Long tables show an excerpt first.
+/* Two panels with their controls: side by side when wide, controls between the panels when stacked. */
+export function CapsuleSplit({ panels, children }) {
+  return <div className="capsule-cols"><div className="capsule-split">{panels[0]}<div className="capsule-split-controls">{children}</div>{panels[1]}</div></div>;
+}
 export function CapsuleTable({ caption, headers, rows, excerpt = 0, excerptNote }) {
   const [all, setAll] = useState(false);
   const shown = excerpt && !all ? rows.slice(0, excerpt) : rows;
@@ -61,13 +65,69 @@ function VectorArrow({ vector, start = [0, 0], color = output, originX = 145, or
   return <CapsuleWire x1={originX + scale * start[0]} y1={originY - scale * start[1]} x2={originX + scale * vector[0]} y2={originY - scale * vector[1]} color={color} dash={dash} width={width} />;
 }
 
+// A framed square plane with ticks at ±limit; planeScale maps vectors onto it.
+const planeFrame = { left: 58, top: 46, side: 236, cx: 176, cy: 164 };
+const planeLimits = [.05, .1, .2, .3, .5, .8, 1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8];
+const fitLimit = vectors => { const largest = Math.max(...vectors.flat().map(Math.abs)); return largest ? planeLimits.find(limit => limit >= largest * 1.08) ?? planeLimits.at(-1) : 1; };
+function VectorPlane({ title, limit }) {
+  const { left, top, side, cx, cy } = planeFrame;
+  return <g>
+    <Label x={160} y={22}>{title}</Label>
+    <rect x={left} y={top} width={side} height={side} fill="none" stroke="#3b3b3b" />
+    <path d={`M${left},${cy} H${left + side} M${cx},${top} V${top + side}`} stroke="#555" strokeWidth="1" />
+    <Label x={left} y={top + side + 18} small>−{limit}</Label><Label x={cx} y={top + side + 18} small>0</Label><Label x={left + side} y={top + side + 18} small>{limit}</Label>
+    <Label x={left - 6} y={top + 5} anchor="end" small>{limit}</Label><Label x={left - 6} y={cy + 5} anchor="end" small>0</Label><Label x={left - 6} y={top + side - 4} anchor="end" small>−{limit}</Label>
+    <Label x={cx} y={top + side + 38} small>coordinate 1</Label>
+    <Label x={18} y={cy} small rotate={-90}>coordinate 2</Label>
+  </g>;
+}
+const onPlane = (start, end, limit) => { const s = planeFrame.side / 2 / limit; return [planeFrame.cx + s * start[0], planeFrame.cy - s * start[1], planeFrame.cx + s * end[0], planeFrame.cy - s * end[1]]; };
+const arrowLength = ([x1, y1, x2, y2]) => Math.hypot(x2 - x1, y2 - y1);
+// How far two nearly parallel arrows run on top of each other, as a fraction of the shorter one.
+export const arrowOverlap = (a, b) => Math.max(overlapAlong(a, b), overlapAlong(b, a));
+function overlapAlong(a, b, clearance = 7) {
+  const la = arrowLength(a), lb = arrowLength(b);
+  if (la < 1 || lb < 1) return 0;
+  const ux = (a[2] - a[0]) / la, uy = (a[3] - a[1]) / la, vx = (b[2] - b[0]) / lb, vy = (b[3] - b[1]) / lb;
+  if (Math.abs(ux * vy - uy * vx) > .2) return 0;
+  const along = (x, y) => (x - a[0]) * ux + (y - a[1]) * uy, across = (x, y) => (y - a[1]) * ux - (x - a[0]) * uy;
+  const p = along(b[0], b[1]), q = along(b[2], b[3]), from = Math.max(0, Math.min(p, q)), to = Math.min(la, Math.max(p, q));
+  if (to - from < 1) return 0;
+  const middle = ((from + to) / 2 - p) / (q - p || 1);
+  const distance = Math.abs(across(b[0], b[1]) + middle * (across(b[2], b[3]) - across(b[0], b[1])));
+  return distance < clearance ? (to - from) / Math.min(la, lb) : 0;
+}
+// Move arrows that would cover each other sideways into parallel lanes.
+export function separateArrows(arrows, gap = 8) {
+  const placed = [];
+  for (const arrow of arrows) {
+    const length = arrowLength(arrow);
+    if (length < 1) { placed.push(arrow); continue; }
+    let nx = -(arrow[3] - arrow[1]) / length, ny = (arrow[2] - arrow[0]) / length;
+    if (nx < -1e-9 || (Math.abs(nx) < 1e-9 && ny < 0)) { nx = -nx; ny = -ny; }
+    const options = [0, 1, -1, 2, -2, 3, -3].map(lane => {
+      const moved = [arrow[0] + lane * gap * nx, arrow[1] + lane * gap * ny, arrow[2] + lane * gap * nx, arrow[3] + lane * gap * ny];
+      return { moved, covered: Math.max(0, ...placed.map(other => arrowOverlap(moved, other))) };
+    });
+    placed.push((options.find(option => option.covered < .12) ?? options.reduce((best, option) => option.covered < best.covered ? option : best)).moved);
+  }
+  return placed;
+}
+// An arrow on the plane; one shorter than its own head is drawn as a dot.
+function PlaneArrow({ arrow, color, dash, width = 2.4 }) {
+  const length = arrowLength(arrow);
+  if (length < .05) return null;
+  if (length < 4) return <circle cx={arrow[2]} cy={arrow[3]} r="2.4" fill={color} />;
+  return <CapsuleWire x1={arrow[0]} y1={arrow[1]} x2={arrow[2]} y2={arrow[3]} color={color} dash={dash} width={width} />;
+}
+
 export function CapsuleAnatomy() {
   return <CapsuleDrawing name="capsule-anatomy" label="An arrow from zero to coordinates 0.3 and 0.4, with projected coordinate values, length 0.5 and direction" height={300}>
-    <Axes originX={65} originY={220} scale={320} limit={.55} minX={0} minY={0} />
+    <Axes originX={65} originY={220} scale={320} limit={.55} minX={0} minY={0} xlabelY={265} />
     <path d="M65,92 H161 V220" stroke={input} fill="none" strokeDasharray="3 4" />
     <VectorArrow vector={[.3, .4]} originX={65} originY={220} scale={320} color={input} />
     <Label x={200} y={25} color={input}>u = (0.3, 0.4)</Label>
-    <Label x={161} y={264} color={input}>0.3</Label><Label x={53} y={99} color={input} anchor="end">0.4</Label>
+    <Label x={161} y={241} color={input}>0.3</Label><Label x={53} y={99} color={input} anchor="end">0.4</Label>
     <Label x={226} y={140}>length 0.5</Label><Label x={226} y={168}>direction ↗</Label>
     <Label x={160} y={292} small>Both coordinates describe one entity.</Label>
   </CapsuleDrawing>;
@@ -108,7 +168,7 @@ export function CapsuleVoteDrawing() {
     <CoordinateVector x={104} y={44} count={4} color={input} />
     {[0, 1].map(parent => <g key={parent}>
       <CapsuleWire x1={parent ? 186 : 134} y1={74} x2={parent ? 246 : 74} y2={109} />
-      <Label x={parent ? 246 : 74} y={130} color={learned}>Wᵢ{parent ? 'B' : 'A'}</Label>
+      <Label x={parent ? 246 : 74} y={130} color={learned}>W<tspan dy="4" fontSize="12.5">i{parent ? 'B' : 'A'}</tspan></Label>
       <MapGrid x={parent ? 214 : 42} y={153} size={4} rows={8} side={64} color={learned} />
       <Label x={parent ? 246 : 74} y={303} small>8 out × 4 in</Label>
       <CapsuleWire x1={parent ? 246 : 74} y1={313} x2={parent ? 246 : 74} y2={333} />
@@ -130,38 +190,36 @@ export function contributionLimit(votes, state) {
   return niceLimits.find(limit => limit >= largest * 1.08) ?? niceLimits.at(-1);
 }
 export function CapsuleContributionDrawing({ votes, state, parent, limit = contributionLimit(votes, state) }) {
-  const left = 58, top = 46, side = 236, cx = left + side / 2, cy = top + side / 2, scale = side / 2 / limit;
-  let end = [0, 0];
   const name = parent ? 'B' : 'A';
-  return <CapsuleDrawing name={`capsule-contributions-${parent}`} label={`Parent ${name}: weighted child votes placed head-to-tail; axes run from minus ${limit} to ${limit}`} height={416}>
-    <Label x={160} y={22}>Parent {name} · head-to-tail sum</Label>
-    <rect x={left} y={top} width={side} height={side} fill="none" stroke="#3b3b3b" />
-    <path d={`M${left},${cy} H${left + side} M${cx},${top} V${top + side}`} stroke="#555" strokeWidth="1" />
-    <Label x={left} y={top + side + 18} small>−{limit}</Label><Label x={cx} y={top + side + 18} small>0</Label><Label x={left + side} y={top + side + 18} small>{limit}</Label>
-    <Label x={left - 6} y={top + 5} anchor="end" small>{limit}</Label><Label x={left - 6} y={cy + 5} anchor="end" small>0</Label><Label x={left - 6} y={top + side - 4} anchor="end" small>−{limit}</Label>
-    <Label x={cx} y={top + side + 38} small>coordinate 1</Label>
-    <Label x={18} y={cy} small rotate={-90}>coordinate 2</Label>
-    {votes.map((row, child) => {
-      const start = end;
-      end = end.map((value, coordinate) => value + state.coupling[child][parent] * row[parent][coordinate]);
-      return <VectorArrow key={child} start={start} vector={end} color={childSeries[child]} originX={cx} originY={cy} scale={scale} width={2.6} />;
-    })}
-    <VectorArrow vector={state.sums[parent]} originX={cx} originY={cy} scale={scale} color={neutral} dash="5 4" width={1.6} />
-    <circle cx={cx} cy={cy} r="3" fill={neutral} />
+  let end = [0, 0];
+  const exact = [...votes.map((row, child) => {
+    const start = end;
+    end = end.map((value, coordinate) => value + state.coupling[child][parent] * row[parent][coordinate]);
+    return onPlane(start, end, limit);
+  }), onPlane([0, 0], state.sums[parent], limit)];
+  const arrows = separateArrows(exact), shifted = arrows.some((arrow, index) => arrow.some((value, k) => Math.abs(value - exact[index][k]) > .01));
+  return <CapsuleDrawing name={`capsule-contributions-${parent}`} label={`Parent ${name}: weighted child votes placed head-to-tail, with overlapping arrows side by side; axes run from minus ${limit} to ${limit}`} height={438}>
+    <VectorPlane title={`Parent ${name} · head-to-tail sum`} limit={limit} />
+    <circle cx={planeFrame.cx} cy={planeFrame.cy} r="2" fill={neutral} />
+    {votes.map((row, child) => <PlaneArrow key={child} arrow={arrows[child]} color={childSeries[child]} width={2.6} />)}
+    <PlaneArrow arrow={arrows.at(-1)} color={neutral} dash="5 4" width={1.6} />
     {votes.map((row, child) => <Label key={child} x={160} y={346 + 22 * child} color={childSeries[child]} small>child {child + 1}: {n(state.coupling[child][parent], 4)} × ({row[parent].map(value => n(value)).join(', ')})</Label>)}
-    <Label x={160} y={414} small>dashed sum ({state.sums[parent].map(value => n(value, 4)).join(', ')})</Label>
+    <Label x={160} y={412} small>dashed sum ({state.sums[parent].map(value => n(value, 4)).join(', ')})</Label>
+    {shifted && <Label x={160} y={434} small>Overlaps are drawn side by side.</Label>}
   </CapsuleDrawing>;
 }
 
 export function CapsuleSquashDrawing({ values }) {
-  const result = squash(values), radius = norm(values);
+  const result = squash(values), radius = norm(values), limit = fitLimit([values, result]);
+  const arrows = separateArrows([values, result].map(vector => onPlane([0, 0], vector, limit)));
   return <CapsuleColumns>
-    <CapsuleDrawing name="capsule-squash-vectors" label="Input and squashed output arrows on the same coordinate axes; squash preserves direction" height={330}>
-      <Axes originY={155} scale={22} limit={5} showZero={false} xlabelY={283} />
-      <VectorArrow vector={values} originY={155} scale={22} color={input} />
-      <VectorArrow vector={result} originY={155} scale={22} color={output} width={2.6} />
-      <Label x={160} y={306} color={input}>input ({values.map(value => n(value, 2)).join(', ')})</Label>
-      <Label x={160} y={330} color={output}>output ({result.map(value => n(value, 4)).join(', ')})</Label>
+    <CapsuleDrawing name="capsule-squash-vectors" label={`Input and squashed output arrows on the same coordinate axes, side by side; squash preserves direction; axes run from minus ${limit} to ${limit}`} height={388}>
+      <VectorPlane title="input and output arrows" limit={limit} />
+      <PlaneArrow arrow={arrows[0]} color={input} />
+      <PlaneArrow arrow={arrows[1]} color={output} />
+      <Label x={160} y={340} color={input}>input ({values.map(value => n(value, 2)).join(', ')})</Label>
+      <Label x={160} y={363} color={output}>output ({result.map(value => n(value, 4)).join(', ')})</Label>
+      <Label x={160} y={385} small>Both start at 0; drawn side by side.</Label>
     </CapsuleDrawing>
     <CapsuleDrawing name="capsule-squash-curve" label="Input radius against output length on the curve r squared over 1 plus r squared, with the current point marked" height={310}>
       <Label x={160} y={23}>output length (a score)</Label>
@@ -208,7 +266,7 @@ export function CapsuleLifetimeDrawing() {
     <Label x={160} y={105} color={learned}>learned W · shared by every image</Label>
     <CapsuleWire x1={138} y1={117} x2={76} y2={149} /><CapsuleWire x1={182} y1={117} x2={244} y2={149} />
     <CoordinateVector x={18} y={161} count={4} color={input} /><CoordinateVector x={190} y={161} count={4} color={input} />
-    <Label x={74} y={218} small>image 1: b starts 0</Label><Label x={246} y={243} small>image 2: b starts 0</Label>
+    <Label x={74} y={218} small>image 1: b starts 0</Label><Label x={246} y={218} small>image 2: b starts 0</Label>
   </CapsuleDrawing>;
 }
 
@@ -267,7 +325,7 @@ export function CapsuleDecoderDrawing({ selected = 4 }) {
     <CapsuleWire x1={160} y1={317} x2={160} y2={395} />
     <Label x={64} y={342} small>training:</Label><Label x={64} y={366} color={input} small>true class y</Label>
     <Label x={256} y={342} small>inference:</Label><Label x={256} y={366} color={output} small>longest class</Label>
-    <CapsuleWire x1={65} y1={381} x2={105} y2={411} /><CapsuleWire x1={255} y1={381} x2={215} y2={411} />
+    <CapsuleWire x1={65} y1={374} x2={90} y2={393} /><CapsuleWire x1={255} y1={374} x2={230} y2={393} />
     <Operation y={413} width={180}>keep class {selected}</Operation>
     <CapsuleWire x1={160} y1={435} x2={160} y2={458} />
     {Array.from({ length: 10 }, (_, row) => <g key={row}>
@@ -306,27 +364,27 @@ export function CapsuleClassVectorDrawing({ values, selected, coordinate, delta 
 
 export function CapsuleObjectiveDrawing() {
   return <CapsuleDrawing name="capsule-objective-routes" label="The true class targets the margin loss and chooses the training decoder mask; the input pixels target the reconstruction loss; margin plus 0.0005 times the summed squared reconstruction error gives the total training loss; targets never enter the encoder" height={650}>
-    <Label x={56} y={25} color={input}>pixels x</Label><Label x={257} y={25} color={input}>true class y</Label>
-    <CapsuleWire x1={56} y1={42} x2={56} y2={80} />
-    <Operation x={56} y={101} width={100}>encoder</Operation>
-    <CapsuleWire x1={56} y1={121} x2={56} y2={151} />
-    {Array.from({ length: 10 }, (_, row) => <CoordinateVector key={row} x={17} y={141 + row * 8} width={78} height={6} count={8} />)}
-    <Label x={56} y={246} color={output} small>10 × 8</Label>
-    <CapsuleWire x1={56} y1={255} x2={56} y2={266} />
-    <Operation x={56} y={284} width={100}>lengths</Operation>
-    <CapsuleWire x1={111} y1={284} x2={166} y2={284} />
-    <Operation x={236} y={284} width={140}>margin loss</Operation>
+    <Label x={74} y={25} color={input}>pixels x</Label><Label x={257} y={25} color={input}>true class y</Label>
+    <CapsuleWire x1={74} y1={42} x2={74} y2={81} />
+    <Operation x={74} y={101} width={100}>encoder</Operation>
+    <CapsuleWire x1={74} y1={120} x2={74} y2={138} />
+    {Array.from({ length: 10 }, (_, row) => <CoordinateVector key={row} x={35} y={141 + row * 8} width={78} height={6} count={8} />)}
+    <Label x={74} y={246} color={output} small>10 × 8</Label>
+    <CapsuleWire x1={74} y1={252} x2={74} y2={265} />
+    <Operation x={74} y={284} width={100}>lengths</Operation>
+    <CapsuleWire x1={125} y1={284} x2={176} y2={284} />
+    <Operation x={238} y={284} width={122}>margin loss</Operation>
     <CapsuleWire x1={257} y1={43} x2={257} y2={266} color={input} />
-    <path d="M95,175 H158 V327" fill="none" stroke={output} />
-    <CapsuleWire x1={158} y1={327} x2={158} y2={350} color={output} />
+    <path d="M114,181 H142 V340" fill="none" stroke={output} />
+    <CapsuleWire x1={142} y1={330} x2={142} y2={356} color={output} />
     <Operation x={158} y={375} width={140}>mask → decoder</Operation>
     <path d="M257,56 H312 V375 H229" fill="none" stroke={input} strokeDasharray="4 4" />
     <circle cx="257" cy="56" r="3" fill={input} />
     <CapsuleWire x1={243} y1={375} x2={228} y2={375} color={input} />
     <CapsuleWire x1={158} y1={395} x2={158} y2={438} color={output} />
     <Operation x={158} y={462} width={228}>reconstruction loss</Operation>
-    <path d="M56,52 H6 V462 H42" fill="none" stroke={input} strokeDasharray="4 4" />
-    <circle cx="56" cy="52" r="3" fill={input} />
+    <path d="M74,52 H8 V462 H30" fill="none" stroke={input} strokeDasharray="4 4" />
+    <circle cx="74" cy="52" r="3" fill={input} />
     <CapsuleWire x1={26} y1={462} x2={42} y2={462} color={input} />
     <CapsuleWire x1={158} y1={480} x2={158} y2={516} />
     <Operation x={158} y={539} width={140}>× 0.0005</Operation>
@@ -372,22 +430,31 @@ export function CapsuleMarginDrawing({ trueLength = .7, wrongLength = .3, spread
   </CapsuleDrawing>;
 }
 
-export function CapsuleSensitivityDrawing({ radius = .5, delta = .02 }) {
-  const direction = radius ? [.6, .8] : [1, 0], tangent = [-direction[1], direction[0]], base = direction.map(value => value * radius), result = squash(base);
-  const points = [base.map((value, index) => value + delta * direction[index]), base.map((value, index) => value + delta * tangent[index])];
-  const originY = 186;
-  return <CapsuleColumns>{[false, true].map(isOutput => <CapsuleDrawing key={String(isOutput)} name={isOutput ? 'capsule-sensitivity-output' : 'capsule-sensitivity-input'} label={isOutput ? 'Output changes from equal radial and perpendicular input perturbations, enlarged to show the finite displacements' : 'Equal radial and perpendicular input perturbations at the same arrow endpoint'} height={392}>
-    <Label x={160} y={22}>{isOutput ? 'output changes · enlarged' : 'input changes · enlarged'}</Label>
-    <Axes originX={145} originY={originY} scale={isOutput ? 85 : 20} limit={isOutput ? 1.5 : 6} ylabelX={152} ylabelY={originY - (isOutput ? 127.5 : 120) - 10} ylabelAnchor="start" />
-    <VectorArrow vector={isOutput ? result : base} originX={145} originY={originY} scale={isOutput ? 85 : 20} color={isOutput ? output : input} />
-    {points.map((point, index) => {
-      const change = isOutput ? squash(point).map((value, axis) => value - result[axis]) : point.map((value, axis) => value - base[axis]);
-      const origin = isOutput ? result : base;
-      return <VectorArrow key={index} start={origin} vector={origin.map((value, axis) => value + change[axis] * (isOutput ? 10 : 40))} originX={145} originY={originY} scale={isOutput ? 85 : 20} color={index ? learned : input} width={2.4} />;
-    })}
-    <Label x={160} y={340} color={input}>radial · along arrow</Label><Label x={160} y={364} color={learned}>perpendicular · turns arrow</Label>
-    <Label x={160} y={390} small>Axes {isOutput ? '±1.5; perturbations ×10' : '±6; perturbations ×40'}.</Label>
-  </CapsuleDrawing>)}</CapsuleColumns>;
+const enlargements = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 40, 50, 60, 80, 100, 150];
+const largestProbe = .05;
+// One enlargement and one axis range per input radius, so the perturbation slider changes the arrows and not the scale.
+export function sensitivityView(radius, delta, isOutput) {
+  const direction = [.6, .8], base = direction.map(value => value * radius), probes = [radius ? direction : [1, 0], radius ? [-.8, .6] : [0, 1]];
+  const map = isOutput ? squash : vector => vector, start = map(base);
+  const changes = size => probes.map(probe => map(base.map((value, axis) => value + size * probe[axis])).map((value, axis) => value - start[axis]));
+  const widest = Math.max(...changes(largestProbe).map(norm)), room = radius ? 1.4 * norm(start) : .3;
+  const factor = enlargements.filter(value => value * widest <= room).at(-1) ?? 1;
+  const ends = size => changes(size).map(change => change.map((value, axis) => start[axis] + factor * value));
+  const limit = fitLimit([start, ...ends(largestProbe)]);
+  return { factor, limit, arrows: [onPlane([0, 0], start, limit), ...ends(delta).map(end => onPlane(start, end, limit))] };
+}
+export function CapsuleSensitivityDrawing({ radius = .5, delta = .02, children }) {
+  return <CapsuleSplit panels={[false, true].map(isOutput => {
+    const { factor, limit, arrows } = sensitivityView(radius, delta, isOutput), small = arrows.slice(1).map(arrow => arrowLength(arrow) < 4);
+    return <CapsuleDrawing key={String(isOutput)} name={isOutput ? 'capsule-sensitivity-output' : 'capsule-sensitivity-input'} label={`${isOutput ? 'Output changes from equal' : 'Equal'} radial and perpendicular input perturbations, enlarged ${factor} times; axes run from minus ${limit} to ${limit}`} height={388}>
+      <VectorPlane title={isOutput ? 'output and its changes' : 'input and its changes'} limit={limit} />
+      <PlaneArrow arrow={arrows[0]} color={isOutput ? output : input} />
+      <PlaneArrow arrow={arrows[1]} color={neutral} /><PlaneArrow arrow={arrows[2]} color={learned} />
+      <Label x={160} y={340}>{small[0] ? 'radial · almost no change' : 'radial · along arrow'}</Label>
+      <Label x={160} y={363} color={learned}>{small[1] ? 'perpendicular · tiny change' : 'perpendicular · turns arrow'}</Label>
+      <Label x={160} y={385} small>The two changes are drawn ×{factor}.</Label>
+    </CapsuleDrawing>;
+  })}>{children}</CapsuleSplit>;
 }
 
 export function CapsuleGradientDrawing() {
@@ -430,16 +497,16 @@ export function CapsuleFrameDrawing({ angle = 90, stretch = 2, physical = true }
 export function CapsuleEMDrawing({ votes, state, parent = 0 }) {
   const identified = state && state.mass[parent] > 1e-12;
   const scale = 42;
-  return <CapsuleDrawing name={`capsule-em-distribution-${parent}`} label={`Parent ${parent ? 'B' : 'A'} sees its own transformed votes; effective mass determines the mean and diagonal spread, or no evidence is identified`} height={338}>
+  return <CapsuleDrawing name={`capsule-em-distribution-${parent}`} label={`Parent ${parent ? 'B' : 'A'} sees its own transformed votes; effective mass determines the mean and diagonal spread, or no evidence is identified`} height={274}>
     <Label x={160} y={24}>Parent {parent ? 'B' : 'A'} · transformed vote plane</Label>
-    <path d="M14,175 H290 M64,214 V119" stroke={line} fill="none" />
-    <Label x={290} y={205} anchor="end" small>coordinate 1 →</Label><Label x={64} y={108} small>coordinate 2 ↑</Label>
-    {identified && <ellipse cx={64 + scale * state.means[parent][0]} cy={175 - scale * state.means[parent][1]} rx={scale * Math.sqrt(state.variance[parent][0])} ry={scale * Math.sqrt(state.variance[parent][1])} stroke={output} fill="none" strokeDasharray="4 4" />}
-    {votes.map((row, child) => <g key={child}><circle cx={64 + scale * row[parent][0]} cy={175 - scale * row[parent][1]} r={3 + (state?.effective[child][parent] ?? 0) * 6} fill={childSeries[child]} fillOpacity=".85" /><Label x={52 + 108 * child} y={262} color={childSeries[child]} small>child {child + 1}</Label></g>)}
-    {identified && <path d={`M${58 + scale * state.means[parent][0]},${175 - scale * state.means[parent][1]}h12m-6,-6v12`} stroke={output} strokeWidth="2" />}
-    <Label x={160} y={290} color={output} small>{identified ? `mean ${n(state.means[parent][0], 5)}; mass ${n(state.mass[parent], 5)}` : 'mean not identified · no active evidence'}</Label>
-    <Label x={160} y={312} small>{identified ? `horizontal variance ${n(state.variance[parent][0], 5)}` : 'A guard cannot create evidence.'}</Label>
-    <Label x={160} y={334} small>Vertical floor 0.01; not observed spread.</Label>
+    <path d="M14,135 H290 M64,174 V79" stroke={line} fill="none" />
+    <Label x={290} y={165} anchor="end" small>coordinate 1 →</Label><Label x={64} y={68} small>coordinate 2 ↑</Label>
+    {identified && <ellipse cx={64 + scale * state.means[parent][0]} cy={135 - scale * state.means[parent][1]} rx={scale * Math.sqrt(state.variance[parent][0])} ry={scale * Math.sqrt(state.variance[parent][1])} stroke={output} fill="none" strokeDasharray="4 4" />}
+    {votes.map((row, child) => <g key={child}><circle cx={64 + scale * row[parent][0]} cy={135 - scale * row[parent][1]} r={3 + (state?.effective[child][parent] ?? 0) * 6} fill={childSeries[child]} fillOpacity=".85" /><Label x={52 + 108 * child} y={200} color={childSeries[child]} small>child {child + 1}</Label></g>)}
+    {identified && <path d={`M${58 + scale * state.means[parent][0]},${135 - scale * state.means[parent][1]}h12m-6,-6v12`} stroke={output} strokeWidth="2" />}
+    <Label x={160} y={226} color={output} small>{identified ? `mean ${n(state.means[parent][0], 5)}; mass ${n(state.mass[parent], 5)}` : 'mean not identified · no active evidence'}</Label>
+    <Label x={160} y={248} small>{identified ? `horizontal variance ${n(state.variance[parent][0], 5)}` : 'A guard cannot create evidence.'}</Label>
+    <Label x={160} y={270} small>Vertical floor 0.01; not observed spread.</Label>
   </CapsuleDrawing>;
 }
 

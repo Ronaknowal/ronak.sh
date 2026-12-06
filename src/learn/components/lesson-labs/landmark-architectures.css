@@ -46,9 +46,7 @@
 .landmark-score-arrow { margin: .1rem 0; font-size: .82rem; color: #b8b8b8; }
 
 .landmark-recorded-row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: flex-start; }
-.landmark-recorded-row .landmark-map-title { font-size: .75rem; }
-.landmark-recorded-row .landmark-grid > span { padding: .3rem .2rem; font-size: min(.85rem, 4vw); }
-.landmark-pixels { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: min(8.5rem, 30vw); max-width: 100%; border: 1px solid #7dd5e9; }
+.landmark-pixels { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; width: 8.5rem; max-width: 100%; border: 1px solid #7dd5e9; }
 
 
 /* Spacing between a download link and the next paragraph. */
@@ -73,25 +71,13 @@
 
 /* Value-grid pairs stay side by side in narrow columns so a control sits near every map it changes. */
 /* Score lab: the two sliders and their readout sit beside the two feature maps when the
-   column is wide; the weighted maps and the class map share one row. */
+   column is wide; the weighted maps and the class map follow below. */
 .landmark-score-top { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: flex-start; }
-.landmark-score-maps { display: flex; flex-wrap: nowrap; gap: .8rem; align-items: flex-start; }
+.landmark-score-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; align-items: end; flex: 1 1 15rem; min-width: 0; }
+.landmark-score-out { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 40%), 1fr)); }
 .landmark-score-side { flex: 1 1 10rem; min-width: 0; }
 .landmark-score-side .flow-controls { margin-block: 0 .2rem; }
-.landmark-score-flow .landmark-map-title { font-size: .75rem; white-space: nowrap; }
-.landmark-score-flow .landmark-grid { max-width: none; gap: 3px; }
-.landmark-score-flow .landmark-grid > span { padding: .25rem .2rem; font-size: min(.85rem, 4vw); }
-.landmark-score-out { gap: .6rem; }
 
-/* Lab chrome in this lesson: compact controls and readouts so that every control stays
-   within one screen of everything it changes at 32 px text. Static explanations are notes. */
-.landmark-lesson.lesson-flow .flow-controls { gap: .35rem .9rem; margin-block: .5rem .25rem; }
-.landmark-lesson.lesson-flow .flow-choice { gap: .3rem; }
-.landmark-lesson.lesson-flow .flow-controls button { font-size: .78rem; min-height: 0; padding: .12rem .5rem; }
-.landmark-lesson.lesson-flow .flow-choice-label { font-size: .78rem; }
-.landmark-lesson.lesson-flow .flow-slider { font-size: .78rem; gap: .1rem; flex: 1 1 9rem; min-width: min(9rem, 100%); }
-.landmark-lesson.lesson-flow :is(.flow-lab, .la-figure) .flow-readout { font-size: .8rem; line-height: 1.5; margin-block: .3rem 0; }
-.landmark-lesson .landmark-lab-note { font-size: .8rem; line-height: 1.55; color: #bdbdbd; margin: .5rem 0 0; }
-.landmark-lesson .landmark-bar-row { font-size: .8rem; gap: .15rem; }
-.landmark-lesson .landmark-bars { gap: .4rem; }
+/* Static explanation under a lab: it does not change with the controls. */
+.landmark-lesson .landmark-lab-note { font-size: .92rem; line-height: 1.65; color: #bdbdbd; margin: .5rem 0 0; }
 .landmark-lesson code.landmark-nowrap { white-space: nowrap; overflow-wrap: normal; word-break: normal; }

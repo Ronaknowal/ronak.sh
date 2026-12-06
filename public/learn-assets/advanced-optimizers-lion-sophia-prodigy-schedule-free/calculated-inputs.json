@@ -21,7 +21,7 @@
         0.188
       ]
     },
-    "fresh": {
+    "lab": {
       "initial": -0.4,
       "momentum": -0.3,
       "gradient": 2.0,
@@ -114,7 +114,7 @@
       2.06,
       2.94
     ],
-    "fresh": {
+    "lab": {
       "inputs": [
         3.0,
         1.0
@@ -259,7 +259,7 @@
       }
     ],
     "zero_gradient_initial_null": true,
-    "fresh": {
+    "lab": {
       "initial": 1.0,
       "target": -2.0,
       "scale": 0.3,
@@ -350,7 +350,7 @@
         }
       ]
     },
-    "fresh_scale_contrast": {
+    "lab_scale_contrast": {
       "initial": 1.0,
       "target": -2.0,
       "scale": 1.0,
@@ -477,7 +477,7 @@
         "loss": 0.6267789506879999
       }
     ],
-    "fresh": [
+    "lab": [
       {
         "step": 1,
         "training": -1.0,
@@ -511,7 +511,7 @@
         "loss": 0.7134867968
       }
     ],
-    "fresh_beta_zero": [
+    "lab_beta_zero": [
       {
         "step": 1,
         "training": -1.0,
@@ -545,7 +545,7 @@
         "loss": 0.729632
       }
     ],
-    "fresh_beta_one": [
+    "lab_beta_one": [
       {
         "step": 1,
         "training": -1.0,
@@ -698,11 +698,6 @@
         1.0
       ]
     ]
-  },
-  "practice_loss": {
-    "A": 0.1758738902060675,
-    "B": 0.17908784721955387,
-    "changed_A": 0.24735652505931116
   },
   "real_pixel_edit": [
     {
@@ -1091,8 +1086,8 @@
     }
   ],
   "environment": {
-    "numpy": "2.3.5",
-    "torch": "2.14.0+cpu",
+    "numpy": "2.4.4",
+    "torch": "2.6.0+cu124",
     "dtype": "float64"
   }
 }

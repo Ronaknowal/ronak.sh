@@ -101,3 +101,113 @@ Results on the final build (evidence in `scratchpad/fix-dl14/rnn/`, screenshots 
 - Figure-local control distance (`ctrldiffg`, change each control and diff each drawing): 38 controls, 0 more than one screen from the drawing they change at 390 and 1280. 4 controls change no drawing: the input-position and matrix-entry pickers (they choose which slider is active), learning rate (readout only) and the default-state reset button.
 - Rendered text at 390 and 1280 (details opened): no raw TeX or `^`, no literal undefined/null/NaN/Infinity, no process words, no "Left:/Right:", no `example-NN` names, no console errors, no page overflow, no clipped text (`textclip`), every `<select>` fits its selected option. Remaining underscores are inside code (`pack_padded_sequence`, `h_n`); "run-on" hits are KaTeX's duplicated accessible text. KaTeX displays and code blocks still scroll internally (shared follow-up); no table scrolls.
 - `node scripts/find-jsx-comma-text.mjs` on the changed .jsx files: clean. No control bytes in edited files.
+
+## Closure
+
+2026-12-04, round 1, independent closure reviewer. Build `dist-review104` (port 4794, started 22:17:44 on 2026-12-03; every topic source is older). Edge with a real 32 px default font.
+
+**Verdict: not accepted. Three material defects remain.**
+
+### Material
+
+1. **Practice 6 solution states something false.** It ends "Packing with the true lengths removes the padded updates from both directions", but the task pads on the left. `pack_padded_sequence` keeps the first `length` positions, so it would keep the padding and drop the valid observations. A real run on a left-padded length-2 row kept `[99.0, 99.0]`, the padding value (`run/leftpack.py`). Fix: say that the valid observations must first be moved to the front (right padding), then packed with the true lengths.
+2. **Controls a screen or more from something they change** (vertical gap to the nearest edge; limits 844 / 1024 / 900 px at 390 / 768 / 1280):
+
+   | Lab: control | Changed part | 390 | 768 | 1280 |
+   | --- | --- | --- | --- | --- |
+   | GRU reset: coordinate 1 | "reset before mixing" panel | 758 (ok) | 1280 | 1385 |
+   | GRU reset: coordinate 2 | same panel | 899 | 1421 | 1526 |
+   | GRU reset: reset button | same panel | 997 | 1519 | 1624 |
+   | GRU mixing: entry value | same panel | 894 | 1416 | 1522 |
+   | Measured runs: architecture / seed | parameter and clipping sentence under the table | 3021 / 2884 | 2026 | 1973 |
+   | Padding: valid positions / reset button | loss-denominator sentence under the table | 3288 / 2974 | 1904 / 1666 | 1851 / 1613 |
+   | Padding: valid positions | states table | 905 | ok | ok |
+   | Boundary: slider / reset button | second table | 1877 / 1780 | 1366 / 1270 | 1263 / 1167 |
+   | Pen edit: specimen / x / y | probability table | 1231 / 1090 / 948 | ok | ok |
+   | Pen state: model | second table | 1503 | 1084 | 1030 |
+   | Pen state: hidden feature | second table | 1361 | ok | ok |
+
+   The Corrections' "0 more than one screen" counted drawings only and, for the two-panel GRU labs, not the farther panel. Fix: put the controls between the two GRU panels (or keep the panels side by side); move the measured and padding sentences above their tables; place controls next to the table they change, or split the lab. Do not delete useful content.
+3. **Pen trajectory arrows fail for specimen pendigits.tes:2 with no dragging.** The bowed 1→2 arrow is cut off by the top of the drawing (7→8 after Reverse). After "Swap points 3 and 4", the 2→3 arrow also runs under point 7 (`shots/penundragged-0.png`, `bow.out`). Fix: choose a bow side and size that stay inside the drawing and clear every other point; check all 3 specimens × {none, reverse, swap, both}.
+
+### Minor
+
+- Seven labs have a lead sentence but no question before them: credit, LSTM retain, write, readout, write-retention, pen-state, ownership.
+- Corrections say the matrix-entry picker now changes the drawing. It does not; nothing marks the selected entry. Correct the record or highlight the cell.
+- In the ownership lab, "Boundary after position" changes nothing in the default state.
+- Dragging a pen point close to another can hide an arrow behind a point or overlap two numbers.
+- Jacobian figure: ".318697" sits just above the h0 box and can read as belonging to it.
+- Coordinator item: the stale "Current next action" paragraph in `reading-flow-revision.md`.
+
+### Closed
+
+- **Finding 1 (leaks):** all 8 practices recomputed; every number is correct. No 6-decimal answer or practice setup appears in the body, drawing labels, 390 px lab-state text, programmes, result files or provenance note. A separate full-grid enumeration of the retain, write, readout, blend and retention labs gave 0 hits. Four-decimal matches are unrelated scalar-circuit values. No programme computes an answer.
+- **Finding 2 (process words):** clean; remaining hits have plain meanings. `recurrent-mechanics.py` differs from HEAD only in its docstring (AST). Its rerun differs from the published JSON in 5 gradient entries by at most 5.6e-17. That is round-off, and nothing on the page claims byte identity, so keeping the JSON is acceptable.
+- **Findings 3, 4, 6, 7:** closed. No table scrolls, and no token splits mid-word in a table cell. The cell equation precedes its symbols.
+- **Finding 5 (labels):** closed except for the pen arrows above. The GRU reset grid matches the equations (3.9, 6.5 and 1.1, 8.4).
+- **Programmes rerun:** the packing output is identical under Python 3.12.8 and PyTorch 2.6.0, which the prose names. `pen-sequence-learning.py` differs only in four version strings. `recurrent-cells.py` (seed 7) matches the prose.
+- **Regressions:** on direct load, no page overflow or console errors at 390, 768 or 1280. JSX, control-byte and TeX scans are clean. Smallest drawing label 13.4 px. Equations and code blocks still scroll (shared follow-up).
+- **Ledger:** 19 of 19 raw-byte SHA-256 values match.
+
+### Coverage
+
+At 390 px each slider was taken through every step with the others at default, plus a quarter-point grid over all choices. At 1280 the grid ran on every lab; at 768 on every lab except pen edit. The only label findings were in the pen-edit lab. The sweep records each distinct message once, so undragged pen states were checked separately; that is how material 3 was found.
+
+Evidence: `scratchpad/closure/dl14/` (`ctrl-*.json`, `sweep-*`, `undragged.out`, `leak_*`, `tables.out`, `page-*.out`, `run/`).
+
+## Corrections (closure round 2)
+
+2026-12-04. Evidence: `scratchpad/fix-dl14/` (`run/`, `tools/r2-*`, `shots/`).
+
+1. **Practice 6 — fixed.** The solution now says packing a left-padded row as it stands keeps the padding and drops the observations, so the valid observations must be moved to the front before packing. `run/leftpad.py` (PyTorch 2.6.0): packing as is keeps `[99.0, 99.0]`; moved to the front and packed, outputs and final states equal the sequence run alone. The same run confirms the rest of the solution (forward outputs and the backward final state change with the padding; backward outputs at 3 and 4 do not).
+2. **Control distance — fixed.** With the closure reviewer's `ctrl.cjs` and the single gap rule, 0 of 68 controls are a screen or more from anything they change in their lab. Largest gaps: 798 of 844 px at 390, 630 of 1024 px at 768, 509 of 900 px at 1280.
+   - GRU labs: controls and readout sit between the two panels when stacked, and under both when side by side.
+   - Measured and padding labs: the sentence that sat under each table is now above the controls.
+   - Pen edit: the buttons come first, two button labels and the readout are shorter; the sentence about specimen and model changes moved to the paragraph after the lab.
+   - Pen state and boundary labs: each second table became its own small lab with its own controls (`recurrent-pen-gates`, `recurrent-boundary-detail`). No table or control was removed. The dotted position marker in the hidden-value plot was removed, because the position control now belongs to the gate table.
+3. **Pen arrows — fixed.** `traceArrow` in `recurrent-models.js` picks the flattest curve that stays inside the plot and clears every other point. All 3 specimens × none, reverse, swap and both orders of the two: 0 problems (`run/arrows.mjs`); the reviewer's undragged check also reports 0 issues in its 12 states.
+
+Minors:
+- All seven named labs now have a question before them.
+- The selected matrix or bias entry has a white outline. The first Corrections section was wrong to say the picker already changed the drawing.
+- Ownership: the slider now changes the saved-state labels ("A after 2"), and the text says why correctly owned states give the same final result at every split.
+- ".318697" moved beside its own arrow, away from h0.
+- **Still open:** dragging a pen point onto or next to another can still overlap their numbers or put an arrowhead on a point. Both points are drawn at their true coordinates.
+- **Not changed:** the stale paragraph in `reading-flow-revision.md` (coordinator item).
+
+Final check on the last build, 32 px default font:
+- Reviewer's `sweep.cjs` in grid mode: every lab at 390 and 1280; nine labs at 768. Pen edit at 768 timed out and was not completed there. The only label findings are dragged-pen-point overlaps, plus one line break at the hyphen in "eight-position" at 390.
+- `page.cjs` at 390, 768 and 1280: no console errors, no page overflow, no table scrolling. Equations and code blocks still scroll (shared follow-up).
+- `practice-leak-check.py`: 0 matches. `find-jsx-comma-text.mjs`: clean.
+
+## Closure recheck (round 2)
+
+2026-12-04, independent closure reviewer. Build `dist-review113` (port 4797, started 12:56:24; the newest topic source is 12:07:46). Edge with a real 32 px default font at 390, 768 and 1280.
+
+**Verdict: not accepted. One small regression remains; all three round-1 material items are closed.**
+
+### Blocking
+
+1. **The text points to a note that has moved.** The paragraph before the padding lab (topic line 330) says "the note under the table also counts valid loss targets". Round 2 moved that note above the controls, so nothing is under the table. Fix: "the note under the drawing also counts valid loss targets". A source check of this sentence is enough to close it.
+
+### Closed
+
+- **Practice 6:** the solution is correct. I ran `leftpad.py` again (PyTorch 2.6.0): packing the left-padded row as it stands keeps `[99.0, 99.0]`. With the valid observations moved to the front, outputs and final states equal the sequence run alone. The other claims in the solution also hold.
+- **Control distance:** 68 controls at each width. No drawing, readout or table in a control's own lab is a screen or more away.
+- **Pen arrows:** all 3 specimens with none, reverse, swap and both. The label check finds 0 issues in 12 states, and all 12 screenshots are clear. `arrows.mjs` reports 0 problems, including both orders of reverse and swap.
+- **Round-1 minors:** the questions before the labs, the selected-entry outline, the ownership labels and the ownership explanation are in place. The label check finds no issue at the Jacobian figure.
+- **Regressions:** page overflow is 0, no table scrolls and there are no console errors. Label checks at the default state find nothing. `find-jsx-comma-text.mjs` is clean.
+- **Practice leaks:** `practice-leak-check.py` reports 0, and a rendered-text search for the distinctive answers finds none.
+- **Ledger:** 19 of 19 hashes match. They will need updating after the fix above.
+
+### Minor
+
+- Selecting pen point 1 or 2 at 390 also renames the "Point n y" slider, 883 and 875 px away (844 is one screen). The drawing itself responds at once.
+- "Recurrent model" in the pen-state lab also changes the readout and probabilities in the pen-edit lab above it, several screens away. This was already so before these rounds.
+- Known and still open: dragging one pen point onto another can overlap their numbers. The stale paragraph in `reading-flow-revision.md` is a coordinator item.
+
+Evidence: `scratchpad/closure/r113/rnn/` (`gap-*`, `page-*`, `undragged.out`, `pen-all.png`, `labs-*.png`) and `scratchpad/closure/r113/run/`.
+
+## Coordinator follow-up (2026-12-04)
+
+The one blocking item in the round-2 recheck is fixed: the padding lab's introduction now says "the note under the drawing". Checked in the source and in the built bundle (dist-review116). The stale "Current next action" paragraph in `docs/teaching/deep-learning-beginner/rnns-lstms-grus/reading-flow-revision.md` now points to this record. Open minors: dragging one pen point onto another can overlap their numbers; the pen-state lab's model selector also changes the pen-edit lab above it.

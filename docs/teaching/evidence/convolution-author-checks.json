@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "checkedAt": "2026-12-03T18:48:12.490Z",
+  "checkedAt": "2026-12-04T07:25:40.231Z",
   "groups": [
     "Patch correspondence, changed filter and zero-weight null",
     "Shared derivatives checked by independent perturbations, descent, overshoot and null",
@@ -11,9 +11,9 @@
   ],
   "sourceHashes": {
     "src/learn/data/convolution-models.js": "c6851f060bcc23ded03cf6e7ecc9bc058b9cba33c2eb974b675a9f17300a8982",
-    "src/learn/components/lesson-labs/ConvolutionLabs.jsx": "87bff4d99ae4383ba5f14c8c19cc55376c9c8ec2bc8b77a2c98a1ae0e6138647",
-    "src/learn/components/lesson-labs/convolution-labs.css": "899fe4d994e6f717ca2505905b520b51393382eff4af5e7f4c2b7e88d3eed430",
-    "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "97b292997224399830febc8c37089bfacd77f713e6e180a7829e0a10989e4215",
+    "src/learn/components/lesson-labs/ConvolutionLabs.jsx": "b06ebd557970d79ad892dc47ba9356bd69f78344369bb84be7f7db52e976d005",
+    "src/learn/components/lesson-labs/convolution-labs.css": "ca51ef6820b16cf7fca6ee41b8ef060f61d97e710a158852e605bc5c94981ccb",
+    "src/learn/data/topics/convolution-pooling-receptive-fields.jsx": "50cbcac75c00a6ced728b47a882e52d26fdaba28caa40e8908a455a3b5699db4",
     "src/learn/data/curriculum/blueprints/convolution-pooling-receptive-fields.js": "c64c093e0ad424965940eec050331d1aa28cd23f9703bc7b2d257932d98444c3",
     "public/learn-code/convolution-pooling-receptive-fields/convolution-experiments.py": "1c375d0c69ca351df4a92786aab02af5a7cc97560c21b479fd999ac886813972",
     "public/learn-code/convolution-pooling-receptive-fields/convolution_pullbacks.py": "5b090d9d0e18db8ef105db06c9bb9f01926cd2665e8b40beeab72657397e62ab",
@@ -21,9 +21,9 @@
     "public/learn-code/convolution-pooling-receptive-fields/digits-400.csv": "a5b50ff0418e2b470140153a399c9200b2bba68468232507fd393ba89c4fc672"
   },
   "nativeExecution": {
-    "python": "3.12.14",
-    "torch": "2.14.0+cpu",
-    "experiment": "All twelve fits and fixtures executed from canonical public program; complete JSON equality checked above.",
+    "python": "3.12.8",
+    "torch": "2.6.0 (CPU)",
+    "experiment": "All twelve fits and mechanism checks executed from canonical public program; complete JSON equality checked above.",
     "pullbacks": "Canonical convolution_pullbacks.py executed: dense valid forward/input/weight/bias derivatives, overlapping max/mean pooling, adaptive values/derivatives passed."
   }
 }

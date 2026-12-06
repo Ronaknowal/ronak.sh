@@ -156,7 +156,7 @@ export default {
 
 <DilationRulerLab />
 
-<Prose>Under “Kernel taps”, choose “3, dilation 2” and the outlined taps spread out with a gap between each pair. Then choose “4” and compare padding (1, 2) with (2, 1): both give eight outputs, but the first window's centre moves by a whole pixel. The readout measures centres with pixel centres at 0.5, 1.5, 2.5, …, so a window covering pixels 0–2 is centred at 1.5.</Prose>
+<Prose>Choose “3 taps, dilation 2” and the outlined taps spread out with a gap between each pair. Then choose “4 taps” and compare padding (1, 2) with (2, 1): both give eight outputs, but the first window's centre moves by a whole pixel. The readout measures centres with pixel centres at 0.5, 1.5, 2.5, …, so a window covering pixels 0–2 is centred at 1.5.</Prose>
 
 <Prose>For one dimension, let input size be <InlineMath>{"n"}</InlineMath>, kernel size <InlineMath>{"k"}</InlineMath>, dilation <InlineMath>{"d"}</InlineMath>, stride <InlineMath>{"s"}</InlineMath>, and left/right padding <InlineMath>{"p_l,p_r"}</InlineMath>. The sampled span is <InlineMath>{"k_{\\rm eff}=d(k-1)+1"}</InlineMath>. Counting the window starts that fit gives</Prose>
 

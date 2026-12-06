@@ -116,16 +116,5 @@
 .convolution-lesson .neural-equation { position: relative; max-width: 100%; min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .convolution-lesson svg.cl-routes text { font-size: 18px; }
 
-/* Compact control rows: the pooling inputs share one row, so the two route drawings, the
-   sliders and the readout stay within one screen of each other. */
-.cl-inline-sliders .flow-controls { flex-wrap: nowrap; gap: 0.6rem; }
-.lesson-flow .cl-inline-sliders .flow-controls .flow-slider { min-width: 0; flex: 1 1 0; }
-.cl-geometry-controls .flow-controls { row-gap: 0.5rem; margin-top: 0.5rem; }
-
-/* Overlap counts: compact count cells and a grid capped near the column's reading size. */
-.cl-rail-compact li { min-width: 1.9em; padding: 4px 6px; }
-.cl-coverage-grid .cl-grid { max-width: min(100%, calc(var(--columns) * 1.5em)); }
-.cl-coverage-grid .cl-grid span { font-size: clamp(12px, calc(26cqi / var(--columns)), 0.62rem); }
-
 /* Inline maths that must stay with its suffix ("d-th"). */
 .cv-nowrap { white-space: nowrap; }

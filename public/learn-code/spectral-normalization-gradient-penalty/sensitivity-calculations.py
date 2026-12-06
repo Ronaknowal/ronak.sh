@@ -1,4 +1,4 @@
-"""Exact small sensitivity examples and frozen-model checks; no GAN refitting."""
+"""Small sensitivity examples, and a check of the saved networks. Nothing is trained."""
 import json
 from pathlib import Path
 import numpy as np
@@ -40,7 +40,7 @@ def forward(points, layers, kind):
 
 def main():
     diagonal = np.diag([3.,1.])
-    fresh = np.array([[2.,1.],[0.,1.]])
+    second = np.array([[2.,1.],[0.,1.]])
     convolution = np.array([[1.,1.,0.],[0.,1.,1.]])
     nonoverlap = np.array([[1.,1.,0.,0.],[0.,0.,1.,1.]])
     circular = np.array([[1.,1.,0.,0.],[0.,1.,1.,0.],[0.,0.,1.,1.],[1.,0.,0.,1.]])
@@ -77,7 +77,7 @@ def main():
         generated = forward(study['evaluation_latents'],result['generator_layers'],'generator')
         critic_values = forward(study['measurements'],result['critic_layers'],'critic').ravel()
         edited = forward(result['latent_intervention']['inputs'],result['generator_layers'],'generator')
-        # A nontrivial symmetry null: change latent coordinates and first-layer columns together.
+        # Swap the two inputs and the two first-layer columns together: the output must stay.
         swapped = json.loads(json.dumps(result['generator_layers']))
         swapped[0]['weight'] = np.asarray(swapped[0]['weight'])[:,::-1].tolist()
         joint_swap = forward(np.asarray(study['evaluation_latents'])[:,::-1],swapped,'generator')
@@ -90,8 +90,8 @@ def main():
                             latent_only_max_change=float(np.max(np.abs(latent_only-generated)))))
     output = dict(
         circle=dict(matrix=diagonal.tolist(),singular_values=[3.,1.],frobenius=float(np.sqrt(10)),
-                    normalized=[[1.,0.],[0.,1/3]],fresh_matrix=fresh.tolist(),
-                    fresh_singular_values=np.linalg.svd(fresh,compute_uv=False).tolist()),
+                    normalized=[[1.,0.],[0.,1/3]],second_matrix=second.tolist(),
+                    second_singular_values=np.linalg.svd(second,compute_uv=False).tolist()),
         power=dict(generic=power_trace(diagonal,[1,1]),orthogonal=power_trace(diagonal,[0,1]),
                    slow_gap=power_trace(np.diag([1.01,1]),[1,1]),
                    rotated_weight_cached_vector=power_trace(np.diag([1.,3.]),[1,0])),
@@ -104,14 +104,14 @@ def main():
                      norms=[0,.5,1,2],two_sided=[1,.25,0,1],one_sided=[0,0,0,1],zero_centered=[0,.25,1,4]),
         missed_region=dict(function='x+4*ReLU(x-1)',sampled_points=[-.5,0,.5],sampled_gradients=[1,1,1],
                            sampled_penalty=0,outside_point=2,outside_gradient=5,outside_unit_penalty=16,
-                           fresh_knot=2,fresh_probe=1.5,fresh_probe_gradient=1),
+                           second_knot=2,second_probe=1.5,second_probe_gradient=1),
         batch=dict(jacobian=jacobian.tolist(),gradient_of_sum=jacobian.sum(0).tolist(),self_derivatives=[.5,.5]),
         composition=dict(first=[[3.,0.],[0.,1/3]],second=[[1/3,0.],[0.,3.]],product_bound=9.,actual_norm=1.,
                          residual_branch_norm=.5,residual_total_norm=1.5),
         margin=dict(weights=[[1.,0.],[0.,1.]],input=[2.,0.],logits=[2.,0.],gap=2.,
                     joint_lipschitz=1.,pair_lipschitz=float(np.sqrt(2)),radius=float(np.sqrt(2)),
                     boundary_perturbation=[-1.,1.],boundary_logits=[1.,1.]),
-        fresh_investigations=dict(
+        more_examples=dict(
             convolution_normalized_norm=float(np.linalg.svd([[1.,2.,0.],[0.,1.,2.]],compute_uv=False)[0]/np.sqrt(5)),
             moved_probe_penalty=float(2*np.mean((np.array([1.,1.,5.])-1)**2)),
             margin_input=[1.5,.25],margin_gap=1.25,margin_radius=float(1.25/np.sqrt(2))),

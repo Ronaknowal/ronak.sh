@@ -1,6 +1,6 @@
 """A matched Euler program, adaptive solve, and continuous-adjoint comparison.
 
-Authoring targets: torch 2.14.0, torchdiffeq 0.2.5. CPU float64.
+Tested with torch 2.14.0 and torchdiffeq 0.2.5, CPU float64.
 Run beside neural_ode_study.py; no fitting or dataset download occurs.
 """
 import torch

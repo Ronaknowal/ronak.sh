@@ -1,47 +1,132 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
 import RemoteCodeBlock from '../content/RemoteCodeBlock.jsx';
-import {createContext,useContext,useEffect,useMemo,useRef,useState} from 'react';
-import {FlowLab,FlowControls,FlowSlider,FlowReadout} from './LessonFlow.jsx';
-import {NeuralTable} from './NeuralLessonElements.jsx';
-import {Plot,Values,DnaStrip,Probabilities,f,vec,positionLabel} from './HyenaPrimitives.jsx';
-import {FilterNetworkFigure,HyenaDrawing,HyenaValue,HyenaArrow,HyenaOp} from './HyenaFlowFigures.jsx';
-import {alphabet,classes,generateFilter,prepareHyenaModel,spliceForward} from '../../data/hyena-convolution-models.js';
-import {hyenaExamples as examples} from '../../data/hyena-example-inputs.js';
-const base='/learn-code/hyena-long-convolution-models/';
-export const hyenaModelIds=['linear_29','gated_29','ungated_29','gated_71'];
-const assets=new Map();
-const preparedModels=new WeakMap(),forwardResults=new WeakMap();
-function preparedFor(model){if(!preparedModels.has(model))preparedModels.set(model,prepareHyenaModel(model));return preparedModels.get(model)}
-function forwardFor(sequence,model,kernelLimit,gatesOff){let cache=forwardResults.get(model);if(!cache){cache=new Map();forwardResults.set(model,cache)}const key=`${sequence}:${kernelLimit}:${gatesOff}`;if(!cache.has(key)){const result=spliceForward(sequence,model,{kernelLimit,gatesOff,preparedFilters:preparedFor(model)});cache.set(key,result);if(cache.size>8)cache.delete(cache.keys().next().value)}return cache.get(key)}
-function loadAsset(name){if(!assets.has(name)){const promise=fetch(base+name).then(r=>{if(!r.ok)throw Error('Saved asset unavailable');return r.json()}).catch(error=>{if(assets.get(name)===promise)assets.delete(name);throw error});assets.set(name,promise)}return assets.get(name)}
-function useNear(){const ref=useRef(null),[near,setNear]=useState(false);useEffect(()=>{if(!ref.current)return;if(!globalThis.IntersectionObserver){setNear(true);return}const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){setNear(true);observer.disconnect()}},{rootMargin:'350px'});observer.observe(ref.current);return()=>observer.disconnect()},[]);return[ref,near]}
-function useAsset(name,enabled,retry){const[state,setState]=useState({});useEffect(()=>{if(!enabled)return;let active=true;setState({name});loadAsset(name).then(data=>{if(active)setState({name,data})}).catch(()=>{if(active)setState({name,error:true})});return()=>{active=false}},[name,enabled,retry]);return state.name===name?state:{}}
-function Loading({error,onRetry,embedded=false}){const retry=<button onClick={onRetry}>Retry saved Hyena data</button>;return <div role={error?'alert':'status'}>{error?<><p>The saved calculation could not load. Your edits remain intact.</p>{embedded?retry:<FlowControls>{retry}</FlowControls>}</>:<p>Loading the saved fit…</p>}</div>}
-const Context=createContext(null),initial=examples.freshSequence;
-export const initialDnaState=()=>({rowIndex:1,original:initial.sequence,sequence:initial.sequence,raw:initial.sequence,sourceId:initial.source_id,label:'EI',selected:30,span:'30,31',fill:'A',gatesOff:false,kernelLimit:60,block:0,channel:0,pinned:null,modelId:'gated_29'});
-export function HyenaStudyProvider({children}){const[state,setState]=useState(initialDnaState);return <Context.Provider value={{state,update:patch=>setState(s=>({...s,...patch}))}}>{children}</Context.Provider>}
-export function FilterReadView({model,block=0,channel=0,anatomy=true}){const filter=useMemo(()=>generateFilter(model,block),[model,block]);return <>{anatomy&&<FilterNetworkFigure/>}<Plot title={`Actual ${model.id} · block${block} · channel${channel}`} xLabel="lag r, coordinate r/59" yLabel="coefficient / envelope" series={[{label:'Raw fitted output',values:filter.raw.map((row,r)=>[r,row[channel]])},{label:'Positive envelope',values:filter.window.map((row,r)=>[r,row[channel]])},{label:'Product: long filter',values:filter.kernel.map((row,r)=>[r,row[channel]])}]}/></>}
-export function LearnedFilterFigure(){const[ref,near]=useNear(),[retry,setRetry]=useState(0),[block,setBlock]=useState(0),[channel,setChannel]=useState(0),asset=useAsset('model-gated_29.json',near,retry);return <FlowLab label="Actual learned lag-to-filter function"><div ref={ref}><FilterNetworkFigure/>{asset.data?<FilterReadView model={asset.data} block={block} channel={channel} anatomy={false}/>:<Loading error={asset.error} onRetry={()=>setRetry(v=>v+1)}/>}<FlowControls><FlowSlider name="Fitted block" value={block} min={0} max={1} step={1} onChange={setBlock}/><FlowSlider name="Fitted channel" value={channel} min={0} max={15} step={1} onChange={setChannel}/></FlowControls><FlowReadout>Block{block}, channel{channel}: sixty fixed coordinates generate one actual fitted filter. Moving the channel changes learned parameters, not the coordinate ruler.</FlowReadout></div></FlowLab>}
-function useStudy(view){const{state,update}=useContext(Context),[ref,near]=useNear(),[retry,setRetry]=useState(0),needsModel=!['edit','position','span'].includes(view),model=useAsset('model-'+state.modelId+'.json',near&&needsModel,retry),data=useAsset('validation-sequences.json',near&&view==='edit',retry);const current=useMemo(()=>model.data?forwardFor(state.sequence,model.data,state.kernelLimit,state.gatesOff):null,[model.data,state.sequence,state.kernelLimit,state.gatesOff]),original=useMemo(()=>model.data?forwardFor(state.original,model.data,state.kernelLimit,state.gatesOff):null,[model.data,state.original,state.kernelLimit,state.gatesOff]);return {state,update,ref,model,data,current,original,retry:()=>setRetry(v=>v+1)}}
-function Scores({current,original,label}){return <><Probabilities title={label} current={current.probabilities} reference={original.probabilities}/><NeuralTable caption="All three exact class scores" headers={['Class','Original logit','Current logit','Original probability','Current probability']} rows={classes.map((c,i)=>[c,f(original.logits[i],8),f(current.logits[i],8),f(original.probabilities[i],8),f(current.probabilities[i],8)])}/></>}
-function Trace({block,channel,j,skipCoefficient}){
-const z=block.transmitted[j][channel],h=block.kernel[59-j][channel],contribution=z*h,skip=skipCoefficient*block.transmitted[59][channel];
-return <HyenaDrawing label={`Actual complete sender${j} path through fixed block channel${channel} to receiver59`} height={820}>
-<text x="8" y="18">Sender {j} → receiver59 · channel{channel}</text>
-<HyenaValue x={48} y={70} value={f(block.key[j][channel],3)} label="k sender"/><HyenaValue x={245} y={70} value={f(block.value[j][channel],3)} label="v value"/>
-<HyenaArrow x1={48} y1={88} x2={130} y2={120}/><HyenaArrow x1={245} y1={88} x2={169} y2={120}/><HyenaOp x={150} y={140} symbol="⊗"/>
-<HyenaArrow x1={150} y1={155} x2={150} y2={188}/><HyenaValue x={150} y={210} value={f(z,3)} label="transmitted z"/>
-<HyenaArrow x1={150} y1={228} x2={150} y2={255}/><HyenaOp x={150} y={274} symbol="×h"/>
-<text x="8" y="268" fill="#e6bb60">lag{59-j}</text><text x="8" y="298" fill="#e6bb60">h={f(h,5)}</text>
-<HyenaArrow x1={150} y1={289} x2={150} y2={319}/><HyenaValue x={150} y={341} value={f(contribution,3)} label="one contribution"/>
-<HyenaArrow x1={150} y1={359} x2={150} y2={396}/><HyenaOp x={150} y={416} symbol="Σ"/>
-<HyenaArrow x1={55} y1={416} x2={132} y2={416}/><text x="8" y="399">others</text>
-<HyenaArrow x1={150} y1={431} x2={150} y2={469}/><HyenaValue x={150} y={491} value={f(block.convolved[59][channel],3)} label="all contributions"/>
-<HyenaArrow x1={150} y1={509} x2={150} y2={548}/><HyenaOp x={150} y={568} symbol="⊕"/>
-<HyenaValue x={260} y={568} value={f(skip,3)} label="local skip"/><HyenaArrow x1={242} y1={568} x2={169} y2={568}/>
-<HyenaArrow x1={150} y1={583} x2={150} y2={641}/><HyenaOp x={150} y={661} symbol="⊗"/>
-<HyenaValue x={260} y={661} value={f(block.query[59][channel],3)} label="receiver q₅₉"/><HyenaArrow x1={242} y1={661} x2={169} y2={661}/>
-<HyenaArrow x1={150} y1={676} x2={150} y2={729}/><HyenaValue x={150} y={751} value={f(block.mixed[59][channel],3)} label="final mixed value"/>
-<text x="8" y="797">Rounded labels; full arrays follow below</text>
-</HyenaDrawing>}
-export function DnaStudy({view='edit'}){const{state:s,update,ref,model,data,current,original,retry}=useStudy(view),setSequence=sequence=>update({sequence,raw:sequence});const changed=[...s.sequence].flatMap((c,i)=>c!==s.original[i]?[i]:[]),prefix=changed.length?Math.min(...changed):60;const hiddenDelta=current?.hidden&&original?.hidden?Math.max(0,...current.hidden.slice(0,prefix).flatMap((row,t)=>row.map((v,c)=>Math.abs(v-original.hidden[t][c])))):null;const chooseRow=index=>{const row=data.data?.rows[index];if(row)update({rowIndex:index,sourceId:row.sourceId,label:row.label,original:row.sequence,sequence:row.sequence,raw:row.sequence})};const invalid=s.raw!==s.sequence,span=s.span.split(',').map(Number),validSpan=span.length===2&&span.every(v=>Number.isInteger(v)&&v>=0&&v<60);return <FlowLab id={`hyena-dna-${view}`} label={`Saved classifier investigation: ${view}`}><div ref={ref}>{view==='edit'?<><DnaStrip title="Current sixty observed symbols" sequence={s.sequence} reference={s.original} selected={s.selected} observedLabel={changed.length?null:s.label}/><FlowControls><label className="hy-vector-input">Complete60-symbol sequence<textarea value={s.raw} aria-invalid={invalid} onChange={e=>{const raw=e.target.value.toUpperCase().replace(/\s/g,'');update(raw.length===60&&[...raw].every(c=>alphabet.includes(c))?{raw,sequence:raw}:{raw})}}/></label>{data.data?<FlowSlider name="Validation row" value={s.rowIndex} min={0} max={459} step={1} onChange={chooseRow}/>:<Loading error={data.error} onRetry={retry} embedded/>}</FlowControls>{invalid&&<p role="alert" className="hy-control-error">Use exactly60 symbols from A,C,G,T,D,N,R,S; the last valid sequence remains in the drawing and calculation.</p>}<FlowReadout>Original source{s.sourceId} has observed class{s.label}; {changed.length} positions are edited. {changed.length?'This synthetic string has no newly measured biological label.':'The exact original is restored.'}</FlowReadout></>:view==='position'?<><DnaStrip title="One selected input symbol" sequence={s.sequence} reference={s.original} selected={s.selected} observedLabel={changed.length?null:s.label}/><FlowControls><FlowSlider name="Array index" value={s.selected} min={0} max={59} step={1} onChange={selected=>update({selected})}/><label className="hy-vector-input">Symbol at biological{positionLabel(s.selected)}<select value={s.sequence[s.selected]} onChange={e=>setSequence([...s.sequence].map((c,i)=>i===s.selected?e.target.value:c).join(''))}>{[...alphabet].map(c=><option key={c}>{c}</option>)}</select></label><button onClick={()=>setSequence(s.original)}>Restore original symbols</button></FlowControls><FlowReadout>Selected index{s.selected} is biological{positionLabel(s.selected)}; changing it recomputes affected causal paths and the final class.</FlowReadout></>:view==='span'?<><DnaStrip title="An editable span in the same sequence" sequence={s.sequence} reference={s.original} observedLabel={changed.length?null:s.label}/><FlowControls><label className="hy-vector-input">Inclusive indices, start/end<input value={s.span} aria-invalid={!validSpan} onChange={e=>update({span:e.target.value})}/></label><label className="hy-vector-input">Fill symbol<select value={s.fill} onChange={e=>update({fill:e.target.value})}>{[...alphabet].map(c=><option key={c}>{c}</option>)}</select></label><button disabled={!validSpan} onClick={()=>setSequence([...s.sequence].map((c,i)=>i>=Math.min(...span)&&i<=Math.max(...span)?s.fill:c).join(''))}>Apply span edit</button></FlowControls><FlowReadout>Apply replaces only the stated inclusive span. Filling0–59 with N tests an ambiguous input, not a promised uniform output.</FlowReadout></>:model.data&&current&&original?<>{view==='fit'?<><Scores current={current} original={original} label="Current and original input through the same selected fit"/><FlowControls><label className="hy-vector-input">Saved fit<select value={s.modelId} onChange={e=>update({modelId:e.target.value})}>{hyenaModelIds.map(id=><option key={id}>{id}</option>)}</select></label><button onClick={()=>update({pinned:{sequence:s.sequence,gatesOff:s.gatesOff,kernelLimit:s.kernelLimit,modelId:s.modelId,logits:[...current.logits],probabilities:[...current.probabilities]}})}>Pin this full model result</button><button onClick={()=>update({pinned:null})}>Clear pin</button></FlowControls><FlowReadout>Saved {model.data.id} predicts {classes[current.prediction]} at epoch{model.data.selectedEpoch}. Fit changes preserve your sequence and interventions.</FlowReadout>{s.pinned&&<><Probabilities title="Current score versus frozen pinned score" current={current.probabilities} reference={s.pinned.probabilities} referenceLabel={`Frozen ${s.pinned.modelId}`}/><p>Pin: {s.pinned.modelId}, sequence{s.pinned.sequence}, gates{s.pinned.gatesOff?'unit':'saved'}, taps{s.pinned.kernelLimit}, logits{vec(s.pinned.logits)}. The pin retains its original fit and outputs.</p></>}</>:view==='ablation'?<><Scores current={current} original={original} label="Same weights after a deliberate internal intervention"/><FlowControls><FlowSlider name="Retain filter taps" value={s.kernelLimit} min={1} max={60} step={1} onChange={kernelLimit=>update({kernelLimit})}/><label><input type="checkbox" checked={s.gatesOff} onChange={e=>update({gatesOff:e.target.checked})}/>Override gates to1</label></FlowControls><FlowReadout>{model.data.kind==='linear'?'The linear baseline has no long filter or gates, so these interventions have no effect.':model.data.kind==='ungated'?'This model trained with unit gates; overriding them is an exact no-op.':`Same saved weights, ${s.kernelLimit} taps, gates ${s.gatesOff?'overridden to1':'unchanged'}.`} This is not a refit.</FlowReadout></>:current.blocks[s.block]?<><Trace block={current.blocks[s.block]} channel={s.channel} j={s.selected} skipCoefficient={model.data.parameters[`blocks.${s.block}.skip`][s.channel]}/><Plot title="Every sender contribution to final receiver59" xLabel="sender index j" yLabel="signed value" series={[{label:'Transmitted kⱼvⱼ',values:current.blocks[s.block].transmitted.map((r,j)=>[j,r[s.channel]])},{label:'h₅₉₋ⱼkⱼvⱼ',values:current.blocks[s.block].transmitted.map((r,j)=>[j,r[s.channel]*current.blocks[s.block].kernel[59-j][s.channel]])}]}/><FlowControls><FlowSlider name="Network block" value={s.block} min={0} max={1} step={1} onChange={block=>update({block})}/><FlowSlider name="Channel" value={s.channel} min={0} max={15} step={1} onChange={channel=>update({channel})}/></FlowControls><FlowReadout>Before edited index{prefix}, final hidden vectors differ by at most{f(hiddenDelta,12)} across{prefix} positions. The final class sees all sixty observed symbols.</FlowReadout><NeuralTable caption="Complete final hidden vectors and selected block intermediates" headers={['Position','q','k','v','convolved','final hidden']} rows={current.hidden.map((row,t)=>[t,...['query','key','value','convolved'].map(key=>f(current.blocks[s.block][key][t][s.channel],7)),vec(row)])}/><FilterReadView model={model.data} block={s.block} channel={s.channel} anatomy={false}/></>:<p>The linear baseline has no blocks or hidden channels; returning to a sequence fit preserves those selections.</p>}</>:<Loading error={model.error} onRetry={retry}/>}</div></FlowLab>}
-export function HyenaProgram({filename}){return <RemoteCodeBlock source={base+filename} language="python" filename={filename} title={`Complete program: ${filename}`}/>}
+import { FlowControls, FlowLab, FlowReadout, FlowSlider } from './LessonFlow.jsx';
+import { Arrow, Bars, DnaStrip, Drawing, Exact, HyenaTable, Label, Op, Plot, Value, f, input, learned, positionLabel, short } from './HyenaDrawingKit.jsx';
+import { FilterNetworkFigure } from './HyenaFlowFigures.jsx';
+import { alphabet, classes, generateFilter, prepareHyenaModel, spliceForward } from '../../data/hyena-convolution-models.js';
+import { hyenaExamples as examples } from '../../data/hyena-example-inputs.js';
+
+const base = '/learn-code/hyena-long-convolution-models/';
+const models = [['gated_29', 'gated, 29'], ['gated_71', 'gated, 71'], ['ungated_29', 'ungated, 29'], ['linear_29', 'linear, 29']];
+const assets = new Map(), prepared = new WeakMap();
+function loadAsset(name) {
+  if (!assets.has(name)) {
+    const promise = fetch(base + name).then(r => { if (!r.ok) throw Error('Saved file unavailable'); return r.json(); }).catch(error => { assets.delete(name); throw error; });
+    assets.set(name, promise);
+  }
+  return assets.get(name);
+}
+function run(sequence, model, options = {}) {
+  if (!prepared.has(model)) prepared.set(model, prepareHyenaModel(model));
+  return spliceForward(sequence, model, { ...options, preparedFilters: prepared.get(model) });
+}
+function useNear() {
+  const ref = useRef(null), [near, setNear] = useState(false);
+  useEffect(() => {
+    if (!globalThis.IntersectionObserver) { setNear(true); return; }
+    const observer = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting)) { setNear(true); observer.disconnect(); } }, { rootMargin: '600px' });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, near];
+}
+function useAsset(name, enabled) {
+  const [state, setState] = useState({}), [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!enabled) return;
+    let active = true;
+    loadAsset(name).then(data => { if (active) setState({ name, data }); }).catch(() => { if (active) setState({ name, error: true }); });
+    return () => { active = false; };
+  }, [name, enabled, attempt]);
+  // Until another file arrives, keep showing the last one that loaded.
+  return { data: state.data, error: state.error && state.name === name, retry: () => setAttempt(n => n + 1) };
+}
+function Waiting({ error, retry }) {
+  return error ? <p role="alert">The saved model could not load. <button type="button" onClick={retry}>Try again</button></p> : <p role="status">Loading the saved model…</p>;
+}
+
+export function LearnedFilterFigure() {
+  const [ref, near] = useNear(), [block, setBlock] = useState(0), [channel, setChannel] = useState(0), asset = useAsset('model-gated_29.json', near);
+  const filter = useMemo(() => asset.data && generateFilter(asset.data, block), [asset.data, block]);
+  const curve = rows => rows.map((row, r) => [r, row[channel]]);
+  return <FlowLab label="One trained filter"><div ref={ref}>
+    <FilterNetworkFigure />
+    {filter ? <>
+      <Plot title="A trained filter: raw values × envelope = coefficients" xLabel="lag r" yLabel="value" series={[{ label: 'coefficient h', values: curve(filter.kernel) }, { label: 'raw network value', values: curve(filter.raw) }, { label: 'positive envelope', values: curve(filter.window) }]} />
+      <FlowControls><FlowSlider name="Block" value={block} min={0} max={1} step={1} onChange={setBlock} /><FlowSlider name="Channel" value={channel} min={0} max={15} step={1} onChange={setChannel} /></FlowControls>
+      <FlowReadout>Block {block}, channel {channel}: the current input has coefficient {f(filter.kernel[0][channel], 4)} and the input 30 places back has <strong>{f(filter.kernel[30][channel], 4)}</strong>. Every channel uses the same ruler.</FlowReadout>
+    </> : <Waiting {...asset} />}
+  </div></FlowLab>;
+}
+
+export function DnaStudy({ view = 'edit' }) {
+  return view === 'edit' ? <EditLab /> : view === 'model' ? <ModelLab /> : <TraceLab />;
+}
+const start = examples.freshSequence;
+function EditLab() {
+  const [ref, near] = useNear(), model = useAsset('model-gated_29.json', near), data = useAsset('validation-sequences.json', near);
+  const [s, setState] = useState({ row: 1, source: start.source_id, label: 'EI', original: start.sequence, sequence: start.sequence, from: 30, to: 31 }), edit = patch => setState(old => ({ ...old, ...patch }));
+  const original = useMemo(() => model.data && run(s.original, model.data), [model.data, s.original]), current = useMemo(() => model.data && run(s.sequence, model.data), [model.data, s.sequence]);
+  const changed = [...s.sequence].flatMap((c, i) => c !== s.original[i] ? [i] : []), span = s.sequence.slice(s.from, s.to + 1), same = [...span].every(c => c === span[0]);
+  const chooseRow = row => { const r = data.data.rows[row]; edit({ row, source: r.sourceId, label: r.label, original: r.sequence, sequence: r.sequence }); };
+  const fill = symbol => symbol && edit({ sequence: [...s.sequence].map((c, i) => i >= s.from && i <= s.to ? symbol : c).join('') });
+  return <FlowLab id="hyena-dna-edit" label="Edit a DNA window and watch the class"><div ref={ref}>{current && data.data ? <>
+    <DnaStrip title="The window the model reads" sequence={s.sequence} reference={s.original} selected={[s.from, s.to]} note={null} />
+    <FlowControls>
+      <FlowSlider name="Validation row" value={s.row} min={0} max={459} step={1} onChange={chooseRow} />
+      <FlowSlider name="From index" value={s.from} min={0} max={59} step={1} onChange={from => edit({ from, to: Math.max(from, s.to) })} /><FlowSlider name="To index" value={s.to} min={0} max={59} step={1} onChange={to => edit({ to, from: Math.min(to, s.from) })} />
+      <label className="hy-field"><span>Replace with</span><select value={same ? span[0] : ''} onChange={e => fill(e.target.value)}>{!same && <option value="" disabled>choose</option>}{[...alphabet].map(c => <option key={c}>{c}</option>)}</select></label>
+      <button type="button" disabled={!changed.length} onClick={() => edit({ sequence: s.original })}>Undo all edits</button>
+    </FlowControls>
+    <FlowReadout>The model now says <strong>{classes[current.prediction]}</strong>. {changed.length ? <>{changed.length} {changed.length === 1 ? 'symbol' : 'symbols'} edited; no class was measured for this window.</> : <>Source row {s.source}; observed class {s.label}.</>}</FlowReadout>
+    <Bars title="Class probabilities" current={current.probabilities} reference={original.probabilities} />
+  </> : <Waiting error={model.error || data.error} retry={() => { model.retry(); data.retry(); }} />}</div></FlowLab>;
+}
+
+function ModelLab() {
+  const [ref, near] = useNear(), [s, setState] = useState({ text: start.sequence, sequence: start.sequence, id: 'gated_29', taps: 60, open: false, kept: null }), edit = patch => setState(old => ({ ...old, ...patch })), model = useAsset(`model-${s.id}.json`, near);
+  const kind = model.data?.kind, normal = useMemo(() => model.data && run(s.sequence, model.data), [model.data, s.sequence]), current = useMemo(() => model.data && run(s.sequence, model.data, { kernelLimit: s.taps, gatesOff: s.open }), [model.data, s.sequence, s.taps, s.open]);
+  const type = value => { const text = value.toUpperCase().replace(/\s/g, ''), valid = text.length === 60 && [...text].every(c => alphabet.includes(c)); edit(valid ? { text, sequence: text } : { text }); };
+  const reference = s.kept || normal?.probabilities;
+  return <FlowLab id="hyena-dna-model" label="Change the model instead of the sequence"><div ref={ref}>{current ? <>
+    <Bars title="Class probabilities for the typed window" current={current.probabilities} reference={reference} note={`Filled bars: with your changes. White outlines: ${s.kept ? 'the result you kept' : 'the same model, unchanged'}.`} />
+    <FlowControls>
+      <label className="hy-field"><span>Saved model and its seed</span><select value={s.id} onChange={e => edit({ id: e.target.value })}>{models.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>
+      <FlowSlider name="Filter taps to keep" value={s.taps} min={1} max={60} step={1} onChange={taps => edit({ taps })} />
+      <label className="hy-check"><input type="checkbox" checked={s.open} onChange={e => edit({ open: e.target.checked })} />Set every gate to 1</label>
+      <button type="button" onClick={() => edit({ kept: s.kept ? null : [...current.probabilities] })}>{s.kept ? 'Stop comparing' : 'Keep this result to compare'}</button>
+      <label className="hy-field"><span>Sixty symbols</span><textarea value={s.text} rows={2} spellCheck={false} aria-invalid={s.text !== s.sequence} onChange={e => type(e.target.value)} />{s.text !== s.sequence && <small role="alert">Use exactly 60 symbols from A, C, G, T, D, N, R and S. The last valid window is still shown.</small>}</label>
+    </FlowControls>
+    <FlowReadout>The model says <strong>{classes[current.prediction]}</strong>; unchanged it says {classes[normal.prediction]}. {kind === 'linear' ? 'The linear model has no filter or gates, so those two controls do nothing.' : kind === 'ungated' ? 'This model was trained with every gate at 1, so that box does nothing.' : 'The weights were not trained again after these changes.'}</FlowReadout>
+    <Exact summary="Scores before and after softmax"><HyenaTable headers={['Class', 'Score before softmax', 'Probability']} rows={classes.map((c, i) => [c, f(current.logits[i], 4), f(current.probabilities[i], 5)])} /></Exact>
+  </> : <Waiting {...model} />}</div></FlowLab>;
+}
+
+function Trace({ block, channel, j, skip }) {
+  const z = block.transmitted[j][channel], h = block.kernel[59 - j][channel], y = i => 18 + i * 62;
+  return <Drawing title={`Sender ${j} to position 59, channel ${channel}`} height={516} note="Values are rounded to fit.">
+    <Value x={50} y={y(0)} value={`k = ${short(block.key[j][channel])}`} color={input} /><Value x={190} y={y(0)} value={`v = ${short(block.value[j][channel])}`} color={input} /><Arrow x1={50} y1={33} x2={106} y2={65} /><Arrow x1={190} y1={33} x2={134} y2={65} />
+    <Op x={120} y={y(1)} symbol="×" /><Arrow x1={120} y1={95} x2={120} y2={127} /><Value x={120} y={y(2)} value={`sent ${short(z)}`} />
+    <Arrow x1={120} y1={157} x2={120} y2={189} /><Label x={136} y={178} anchor="start" color={learned}>lag {59 - j}: × {f(h, 4)}</Label><Value x={120} y={y(3)} value={`adds ${short(z * h)}`} />
+    <Arrow x1={120} y1={219} x2={120} y2={251} /><Op x={120} y={y(4)} symbol="+ all other senders" /><Arrow x1={120} y1={281} x2={120} y2={313} /><Value x={120} y={y(5)} value={`total ${short(block.convolved[59][channel])}`} />
+    <Arrow x1={120} y1={343} x2={120} y2={375} /><Op x={120} y={y(6)} symbol="+" /><Value x={234} y={y(6)} value={`skip ${short(skip * block.transmitted[59][channel])}`} /><Arrow x1={188} y1={y(6)} x2={137} y2={y(6)} />
+    <Arrow x1={120} y1={405} x2={120} y2={437} /><Op x={120} y={y(7)} symbol="×" /><Value x={234} y={y(7)} value={`q = ${short(block.query[59][channel])}`} color={input} /><Arrow x1={188} y1={y(7)} x2={137} y2={y(7)} />
+    <Arrow x1={120} y1={467} x2={120} y2={485} /><Value x={120} y={500} value={`out ${short(block.mixed[59][channel])}`} />
+  </Drawing>;
+}
+function TraceLab() {
+  const [ref, near] = useNear(), model = useAsset('model-gated_29.json', near), [s, setState] = useState({ block: 0, channel: 0, j: 30 }), edit = patch => setState(old => ({ ...old, ...patch }));
+  const result = useMemo(() => model.data && run(start.sequence, model.data), [model.data]), block = result?.blocks[s.block];
+  const adds = block?.transmitted.map((r, j) => [j, r[s.channel] * block.kernel[59 - j][s.channel]]);
+  return <FlowLab id="hyena-dna-trace" label="Follow one symbol to the last position"><div ref={ref}>{block ? <>
+    <Trace block={block} channel={s.channel} j={s.j} skip={model.data.parameters[`blocks.${s.block}.skip`][s.channel]} />
+    <FlowControls><FlowSlider name="Sender position" value={s.j} min={0} max={59} step={1} onChange={j => edit({ j })} /><FlowSlider name="Block" value={s.block} min={0} max={1} step={1} onChange={block => edit({ block })} /><FlowSlider name="Channel" value={s.channel} min={0} max={15} step={1} onChange={channel => edit({ channel })} /></FlowControls>
+    <FlowReadout>Sender {s.j} adds <strong>{f(adds[s.j][1], 5)}</strong> to a total of {f(block.convolved[59][s.channel], 5)} at position 59.</FlowReadout>
+    <Plot title="What every sender adds at position 59" xLabel="sender position" yLabel="amount added" series={[{ label: 'h × k × v', values: adds }]} points={[{ series: 0, x: s.j, y: adds[s.j][1], label: `sender ${s.j}` }]} />
+    <Exact summary="Values at all 60 positions"><HyenaTable headers={['Position', 'q', 'k', 'v', 'after filter']} rows={block.query.map((_, t) => [t, ...['query', 'key', 'value', 'convolved'].map(key => f(block[key][t][s.channel], 5))])} /></Exact>
+  </> : <Waiting {...model} />}</div></FlowLab>;
+}
+
+export function HyenaProgram({ filename, title }) {
+  return <RemoteCodeBlock source={base + filename} language="python" filename={filename} title={title || filename} />;
+}

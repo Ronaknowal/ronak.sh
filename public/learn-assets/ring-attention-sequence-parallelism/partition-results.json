@@ -1,7 +1,7 @@
 {
   "environment": {
-    "numpy": "2.3.5",
-    "torch": "2.14.0+cpu"
+    "numpy": "2.4.4",
+    "torch": "2.6.0+cu124"
   },
   "source_data_sha256": "97ebdaa6a9b28ab4a2cdd84b14f19a95a7456a46137c362b65a0669eca3c3c4d",
   "identities": [
@@ -100,7 +100,7 @@
     }
   ],
   "packed_mask_missing_metadata_change": 1.7043724677029004,
-  "fresh_value_edit_change": 1.0618276716016204,
+  "value_edit_change": 1.0618276716016204,
   "missing_remote_key_gradient_change": 0.8648028023868628,
   "scalar": [
     {
@@ -132,22 +132,6 @@
       "numerator": 4.999999999999765,
       "correction": 0.49999999999997063,
       "output": 2.499999999999921
-    }
-  ],
-  "fresh_scalar": [
-    {
-      "maximum": 1.0986122886681098,
-      "total": 1.3333333333333333,
-      "numerator": 3.6666666666666665,
-      "correction": 0.0,
-      "output": 2.75
-    },
-    {
-      "maximum": 1.0986122886681098,
-      "total": 2.333333333333333,
-      "numerator": 9.0,
-      "correction": 1.0,
-      "output": 3.8571428571428577
     }
   ],
   "scalar_score_gradient": [

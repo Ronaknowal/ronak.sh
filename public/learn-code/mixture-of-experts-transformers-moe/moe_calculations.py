@@ -1,4 +1,4 @@
-"""Constructed routing arithmetic and saved-model author checks; never fits."""
+"""Check the routing arithmetic and the saved models. This program trains nothing."""
 from pathlib import Path
 import hashlib,json
 import numpy as np
@@ -7,7 +7,7 @@ import torch.nn.functional as F
 from moe_study import DigitTransformer,load_data,evaluate
 HERE=Path(__file__).resolve().parent
 
-def route_fixture(masses, outputs, k, renormalize=True):
+def route_example(masses, outputs, k, renormalize=True):
     logits=torch.log(torch.tensor(masses,dtype=torch.float64)).requires_grad_()
     experts=torch.tensor(outputs,dtype=torch.float64)
     selected_logits,selected=logits.topk(k)
@@ -52,14 +52,14 @@ def dense_reference(model,pixels):
 
 def main():
     result={}
-    result["routing"]={name:route_fixture(masses,outputs,k,renorm) for name,masses,outputs,k,renorm in [
+    result["routing"]={name:route_example(masses,outputs,k,renorm) for name,masses,outputs,k,renorm in [
         ("worked_selected",[4,2,1],[[2,0],[0,3],[-1,1]],2,True),
         ("worked_full",[4,2,1],[[2,0],[0,3],[-1,1]],2,False),
-        ("fresh_selected",[1,3,2,4],[[2,-1],[1,2],[-1,4],[3,0]],2,True),
-        ("fresh_changed",[1,3,5,4],[[2,-1],[1,2],[-1,4],[3,0]],2,True),
-        ("fresh_top1",[1,3,2,4],[[2,-1],[1,2],[-1,4],[3,0]],1,True),
-        ("fresh_top1_full",[1,3,2,4],[[2,-1],[1,2],[-1,4],[3,0]],1,False),
-        ("constant_null",[1,3,2,4],[[2,-1]]*4,2,True)]}
+        ("four_experts_selected",[1,3,2,4],[[2,-1],[1,2],[-1,4],[3,0]],2,True),
+        ("four_experts_changed",[1,3,5,4],[[2,-1],[1,2],[-1,4],[3,0]],2,True),
+        ("four_experts_top1",[1,3,2,4],[[2,-1],[1,2],[-1,4],[3,0]],1,True),
+        ("four_experts_top1_full",[1,3,2,4],[[2,-1],[1,2],[-1,4],[3,0]],1,False),
+        ("equal_answers",[1,3,2,4],[[2,-1]]*4,2,True)]}
     selected=[[0,1],[0,2],[0,3],[1,2],[0,1]]
     result["capacity"]={str(c):capacity(selected,c) for c in (2,3,4)}
     result["capacity"]["reordered"]=capacity(selected,2,[4,0,1,2,3])
@@ -105,7 +105,7 @@ def main():
             ref_gradients=torch.autograd.grad(ref_loss,tuple(model.parameters()))
             maximum_reference_error=max(maximum_reference_error,(logits-reference).abs().max().item())
             maximum_gradient_error=max(maximum_gradient_error,max((a-b).abs().max().item() for a,b in zip(gradients,ref_gradients)))
-    fixtures={}
+    examples={}
     for label in (0,7):
         index=next(int(i) for i in roles["validation"] if int(labels[i])==label)
         record=rows[index]; image=pixels[index:index+1]
@@ -124,16 +124,16 @@ def main():
         with torch.no_grad():
             single=model(image)[0]
             repeated=model(torch.cat((pixels[roles["validation"][:3]],image),0))[0][-1:]
-        fixtures[str(label)]=dict(source_file=record["source_file"],source_id=int(record["source_id"]),label=label,
-                                  variants=variants,batch_companion_null_max=(single-repeated).abs().max().item())
-    result["trained_fixtures"]=fixtures
+        examples[str(label)]=dict(source_file=record["source_file"],source_id=int(record["source_id"]),label=label,
+                                  variants=variants,largest_change_from_batch=(single-repeated).abs().max().item())
+    result["saved_model_examples"]=examples
     result["checks"]=dict(saved_metric_max_error=maximum_metric_error,dense_dispatch_max_output_error=maximum_reference_error,
                           all_parameter_gradient_max_error=maximum_gradient_error,
                           data_sha256=hashlib.sha256((HERE/"optical-digits.csv").read_bytes()).hexdigest())
     assert maximum_metric_error==0 and maximum_reference_error<1e-12 and maximum_gradient_error<1e-12
     (HERE/"calculated-inputs.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result["checks"]))
-    for label,fixture in fixtures.items():
-        print(label,fixture["source_id"],{k:dict(prediction=int(np.argmax(v["class_probabilities"])),
-            label_probability=v["class_probabilities"][int(label)],counts=v["counts"]) for k,v in fixture["variants"].items()})
+    for label,example in examples.items():
+        print(label,example["source_id"],{k:dict(prediction=int(np.argmax(v["class_probabilities"])),
+            label_probability=v["class_probabilities"][int(label)],counts=v["counts"]) for k,v in example["variants"].items()})
 if __name__=="__main__":main()

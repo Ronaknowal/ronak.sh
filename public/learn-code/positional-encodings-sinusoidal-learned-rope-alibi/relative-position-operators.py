@@ -1,7 +1,7 @@
 """Transparent Shaw/T5 attention and ordinary PyTorch composition.
 
 Run: python relative-position-operators.py
-Requires NumPy and PyTorch. The fixture is float64, dropout-free, one head.
+Requires NumPy and PyTorch. One head, float64, no dropout.
 Rows are sequence positions; relation offset is key ID minus query ID.
 These small operators teach relative lookup and both gradient routes. They are
 not optimized kernels: Shaw explicitly materializes Lq x Lk x d relations.
@@ -17,7 +17,7 @@ def validate_rows(q, k, v, q_ids, k_ids, allowed):
     q, k, v = (np.asarray(a, dtype=np.float64) for a in (q, k, v))
     q_ids, k_ids = (np.asarray(a) for a in (q_ids, k_ids))
     if not all(np.issubdtype(a.dtype, np.integer) for a in (q_ids, k_ids)):
-        raise ValueError('Logical relation IDs must be integers in this discrete fixture.')
+        raise ValueError('Position IDs must be integers.')
     allowed = np.asarray(allowed, dtype=bool)
     if (q.ndim != 2 or k.ndim != 2 or v.ndim != 2
             or not len(q) or not len(k) or not q.shape[1] or not v.shape[1]
@@ -75,7 +75,7 @@ def t5_attention(q, k, v, q_ids, k_ids, allowed, bias_table, bidirectional=True)
     q, k, v, q_ids, k_ids, allowed = validate_rows(q, k, v, q_ids, k_ids, allowed)
     bias_table = np.asarray(bias_table, dtype=np.float64)
     if bias_table.shape != (32,) or not np.isfinite(bias_table).all():
-        raise ValueError('This fixture uses a finite 32-entry scalar bias table.')
+        raise ValueError('Use a finite 32-entry scalar bias table.')
     indices = t5_buckets(k_ids[None, :] - q_ids[:, None], bidirectional)
     # Native T5's score scale is 1; it does not divide by sqrt(d).
     weights = stable_weights(q @ k.T + bias_table[indices], allowed)

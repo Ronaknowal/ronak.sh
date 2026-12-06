@@ -1,5 +1,5 @@
 {
-  "fixtures": {
+  "cases": {
     "worked": {
       "query": [
         1.0,
@@ -1164,28 +1164,6 @@
       "Ada": 0.46,
       "met": 0.42,
       "left": 0.12
-    },
-    "fresh": {
-      "source": [
-        "red",
-        "blue",
-        "red"
-      ],
-      "attention": [
-        0.15,
-        0.25,
-        0.6
-      ],
-      "p_generate": 0.2,
-      "vocabulary": {
-        "blue": 0.5,
-        "green": 0.5
-      },
-      "output": {
-        "red": 0.6,
-        "blue": 0.3,
-        "green": 0.1
-      }
     }
   },
   "score_parameters_no_bias": {

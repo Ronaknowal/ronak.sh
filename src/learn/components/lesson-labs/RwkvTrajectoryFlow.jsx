@@ -1,223 +1,173 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import useLessonViewport from './useLessonViewport.js';
-import { FlowLab, FlowControls, FlowSlider, FlowReadout, flowNumber as f } from './LessonFlow.jsx';
-import { RwkvFlowSelect } from './RwkvFlowLabs.jsx';
-import { RwkvFlowScroll, RwkvBoundaryDrawing } from './RwkvFlowDrawings.jsx';
-import { NeuralTable } from './NeuralLessonElements.jsx';
+import { FlowLab, FlowControls, FlowSlider, FlowChoice, FlowReadout } from './LessonFlow.jsx';
+import { Canvas, Figure, Key, Label, Table, ink } from './RwkvShared.jsx';
+import { num } from './rwkv-drawing-specs.js';
 import { trajectoryMemoryForward } from '../../data/rwkv-memory-models.js';
+
 const Context = createContext(null);
-const clonePoints = points => points.map(row => [...row]);
 const url = '/learn-assets/rwkv-linear-attention-models/trajectory-reading-flow-models.json';
-export function RwkvTrajectoryProvider({
-  children
-}) {
-  const [data, setData] = useState(null),
-    [error, setError] = useState(''),
-    [attempt, setAttempt] = useState(0),
-    [load, setLoad] = useState(false);
-  const [source, setSource] = useState(20),
-    [kind, setKind] = useState('rwkv4'),
-    [seed, setSeed] = useState(17);
-  const [points, setPoints] = useState(null),
-    [point, setPoint] = useState(15),
-    [cut, setCut] = useState(15),
-    [pin, setPin] = useState(null);
+const modelNames = { rwkv4: 'RWKV-4 style', positive_kernel: 'Positive kernel' };
+const copy = points => points.map(row => [...row]);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/** Loads the four fitted models once, when the first lab that needs them comes near. */
+export function RwkvTrajectoryProvider({ children }) {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
+  const [load, setLoad] = useState(false);
   useEffect(() => {
     if (!load) return undefined;
     const controller = new AbortController();
-    fetch(url, {
-      signal: controller.signal
-    }).then(response => {
-      if (!response.ok) throw new Error(`Lab data returned ${response.status}.`);
+    fetch(url, { signal: controller.signal }).then(response => {
+      if (!response.ok) throw new Error(`The fitted models could not load (${response.status}).`);
       return response.json();
-    }).then(result => {
-      setData(result);
-      setError('');
-      setPoints(previous => previous ?? clonePoints(result.specimens.find(row => row.sourceRow === 20).points));
-    }).catch(reason => {
-      if (reason.name !== 'AbortError') setError(reason.message);
-    });
+    }).then(result => { setData(result); setError(''); })
+      .catch(reason => { if (reason.name !== 'AbortError') setError(reason.message); });
     return () => controller.abort();
   }, [load, attempt]);
-  const results = useMemo(() => {
-    if (!data || !points) return null;
-    const parameters = data.models[`${kind}:${seed}`];
-    const current = trajectoryMemoryForward(parameters, points, kind);
-    const carried = trajectoryMemoryForward(parameters, points, kind, {
-      cut
-    });
-    const reset = trajectoryMemoryForward(parameters, points, kind, {
-      cut,
-      reset: true
-    });
-    const original = trajectoryMemoryForward(parameters, data.specimens.find(row => row.sourceRow === source).points, kind);
-    const prefixError = Math.max(0, ...current.features.slice(0, point).flatMap((row, i) => row.map((value, j) => Math.abs(value - original.features[i][j]))));
-    return {
-      current,
-      carried,
-      reset,
-      prefixError,
-      carryError: Math.max(...current.logits.map((v, i) => Math.abs(v - carried.logits[i])))
-    };
-  }, [data, points, kind, seed, cut, source, point]);
-  return <Context.Provider value={{
-    data,
-    error,
-    retry: () => {
-      setError('');
-      setAttempt(a => a + 1);
-    },
-    setLoad,
-    source,
-    setSource,
-    kind,
-    setKind,
-    seed,
-    setSeed,
-    points,
-    setPoints,
-    point,
-    setPoint,
-    cut,
-    setCut,
-    pin,
-    setPin,
-    results
-  }}>{children}</Context.Provider>;
+  const retry = () => { setError(''); setAttempt(value => value + 1); };
+  return <Context.Provider value={{ data, error, retry, setLoad }}>{children}</Context.Provider>;
 }
-function PathDrawing({
-  points,
-  point,
-  setPoint,
-  setPoints,
-  cut
-}) {
-  const changeByPointer = (event, index) => {
-    const rectangle = event.currentTarget.ownerSVGElement.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, ((event.clientX - rectangle.left) / rectangle.width * 350 - 40) / 270));
-    const y = Math.max(0, Math.min(1, (315 - (event.clientY - rectangle.top) / rectangle.height * 365) / 270));
-    setPoint(index);
-    setPoints(previous => previous.map((row, i) => i === index ? [x, y] : row));
-  };
-  return <figure className="rwkv-flow-drawing" data-figure="rwkv-trajectory-path"><RwkvFlowScroll label="Supplied movement path and editable points">
-    <svg viewBox="0 0 350 365" role="img" aria-label={`Completed movement path; point ${point + 1} selected; cut after ${cut}. Drag a point or use the controls.`}>
-      <rect x="40" y="45" width="270" height="270" fill="none" stroke="#777" />
-      <polyline points={points.map(p => `${40 + 270 * p[0]},${315 - 270 * p[1]}`).join(' ')} fill="none" stroke="#999" />
-      {points.map((p, i) => <g key={i}>
-        <circle cx={40 + 270 * p[0]} cy={315 - 270 * p[1]} r={i === point ? 7 : 3} fill="#83b4e8" stroke={i === point ? '#fff' : 'none'} strokeWidth="2" />
-        <circle className="rwkv-drag-point" cx={40 + 270 * p[0]} cy={315 - 270 * p[1]} r="11" fill="transparent" onPointerDown={event => {
-            event.currentTarget.setPointerCapture(event.pointerId);
-            setPoint(i);
-            changeByPointer(event, i);
-          }} onPointerMove={event => {
-            if (event.currentTarget.hasPointerCapture(event.pointerId)) changeByPointer(event, i);
-          }} onPointerUp={event => {
-            if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-          }}><title>Point {i + 1}: x {f(p[0])}, y {f(p[1])}</title></circle>
-      </g>)}
-      <circle cx={40 + 270 * points[0][0]} cy={315 - 270 * points[0][1]} r="10" fill="none" stroke="#fff" />
-      <rect x={35 + 270 * points.at(-1)[0]} y={310 - 270 * points.at(-1)[1]} width="10" height="10" fill="none" stroke="#fff" />
-      <text x="175" y="24" textAnchor="middle" fill="#83b4e8">normalized x/y; equal unit scales</text>
-      <text x="175" y="345" textAnchor="middle" fill="#ddd">ring start; square end; white selected point</text>
-      <text x="35" y="330" fill="#aaa">0</text><text x="302" y="330" fill="#aaa">1</text><text x="23" y="52" fill="#aaa">1</text><text x="23" y="316" fill="#aaa">0</text>
-    </svg></RwkvFlowScroll><figcaption>The supplied coordinates stay cyan. Point index is resampling order, not physical time. Sliders provide the same edit without dragging.</figcaption></figure>;
-}
-function ProbabilityDrawing({
-  results
-}) {
-  return <figure className="rwkv-flow-drawing" data-figure="rwkv-class-probabilities"><RwkvFlowScroll label="All fifteen class probabilities"><svg viewBox="0 0 350 418" role="img" aria-label="All fifteen current class probabilities on a fixed zero to one scale">
-    {results.current.probabilities.map((probability, i) => <g key={i}><text x="12" y={23 + i * 25} fill="#ddd">class {i + 1}</text><rect x="92" y={10 + i * 25} width={180 * probability} height="13" fill="#c1a0dc" /><text x="281" y={23 + i * 25} fill="#c1a0dc">{f(probability, 4)}</text></g>)}
-    <text x="92" y="401" fill="#aaa">0</text><text x="264" y="401" fill="#aaa">1</text>
-  </svg></RwkvFlowScroll><figcaption>Computed probabilities use violet; changing models holds the edited path fixed. The scale stays 0…1.</figcaption></figure>;
-}
-export function RwkvFittedFlow({
-  study
-}) {
-  const context = useContext(Context),
-    [section, ready] = useLessonViewport();
-  useEffect(() => {
-    if (ready) context.setLoad(true);
-  }, [ready, context.setLoad]);
-  const {
-    data,
-    error,
-    retry,
-    source,
-    setSource,
-    kind,
-    setKind,
-    seed,
-    setSeed,
-    points,
-    setPoints,
-    point,
-    setPoint,
-    cut,
-    setCut,
-    pin,
-    setPin,
-    results
-  } = context;
-  const specimen = data?.specimens.find(row => row.sourceRow === source);
-  const restore = () => setPoints(clonePoints(specimen.points));
-  const controls = () => {
-    if (study === 'source') return <RwkvFlowSelect name="Validation source" value={source} options={data.specimens.map(row => [row.sourceRow, `Source ${row.sourceRow}; class ${row.label}`])} onChange={v => {
-      const row = data.specimens.find(s => s.sourceRow === Number(v));
-      setSource(row.sourceRow);
-      setPoints(clonePoints(row.points));
-    }} />;
-    if (study === 'edit') return <><FlowSlider name="Selected point" min={1} max={45} step={1} value={point + 1} onChange={v => setPoint(v - 1)} />{['x', 'y'].map((axis, index) => <FlowSlider key={axis} name={`Selected ${axis}`} min={0} max={1} step={.001} value={points[point][index]} onChange={v => setPoints(points.map((row, i) => i === point ? row.map((x, j) => j === index ? v : x) : row))} />)}</>;
-    if (study === 'model') return <><RwkvFlowSelect name="Memory model" value={kind} options={[["rwkv4", "RWKV-4 style"], ["positive_kernel", "Positive kernel"]]} onChange={setKind} /><RwkvFlowSelect name="Retained seed" value={seed} options={[[17, '17'], [41, '41']]} onChange={v => setSeed(Number(v))} /></>;
-    if (study === 'order') return <><button onClick={() => setPoints([...points].reverse())}>Reverse chronology</button><button onClick={() => setPoints(points.map((row, i) => i === point ? [1 - row[0], row[1]] : row))}>Reflect selected x</button><button onClick={restore}>Restore source</button></>;
-    if (study === 'cut') return <FlowSlider name="Cut after point" value={cut} min={1} max={44} step={1} onChange={setCut} />;
-    return <><button onClick={() => setPin({
-        source,
-        kind,
-        seed,
-        cut,
-        points: clonePoints(points),
-        probabilities: [...results.current.probabilities]
-      })}>Pin current edited case</button><button disabled={!pin} onClick={() => setPin(null)}>Clear pin</button></>;
-  };
-  return <FlowLab id={`rwkv-fitted-${study}`} label={`Fitted movement ${study} investigation`}>
-    <div ref={section}>
-      {error ? <><p role="alert">{error}</p><FlowControls><button onClick={retry}>Retry fitted data</button></FlowControls></> : !results ? <p role="status">Loading the retained movement models…</p> : <>
-        {study === 'model' ? <ProbabilityDrawing results={results} /> : study === 'cut' ? <RwkvBoundaryDrawing /> : <PathDrawing points={points} point={point} setPoint={setPoint} setPoints={setPoints} cut={cut} />}
-        <FlowControls>{controls()}</FlowControls>
-        <FlowReadout>Source {source}, {kind === 'rwkv4' ? 'RWKV-4 style' : 'positive kernel'} seed {seed}: whole class {results.current.predicted}; carried class {results.carried.predicted}; reset class {results.reset.predicted}. Whole/carry logit difference {f(results.carryError, 9)}. Original class {specimen.label} probability is {f(results.current.probabilities[specimen.label - 1])}; modified inputs have no certified replacement label.{study === 'edit' && <> Selected point {point + 1} is [{points[point].map(v => f(v)).join(', ')}]. Prefix difference before it, compared with this source's original path, is {f(results.prefixError, 9)}; earlier edits can already change that prefix.</>}{study === 'pin' && <> {pin ? `Pinned source ${pin.source}, ${pin.kind}, seed ${pin.seed}, cut ${pin.cut}; later edits do not change that saved input.` : 'No current pin.'}</>}</FlowReadout>
-        {study === 'model' && <NeuralTable caption="All fifteen distributions, same current path" headers={['Recorded class', 'Whole', 'Carried', 'Reset']} rows={results.current.probabilities.map((p, i) => [i + 1, f(p, 8), f(results.carried.probabilities[i], 8), f(results.reset.probabilities[i], 8)])} />}
-        {study === 'cut' && <NeuralTable caption="Current per-position feature inspection; coordinates 1 and 2 of 16" headers={['Point', 'Feature 1', 'Feature 2', 'Boundary']} rows={results.current.features.map((row, i) => [i + 1, f(row[0]), f(row[1]), i + 1 === cut ? 'last before cut' : ''])} />}
-        {study === 'pin' && pin && <NeuralTable caption="Pinned and current complete class evidence" headers={['Class', 'Pinned case', 'Current case']} rows={pin.probabilities.map((p, i) => [i + 1, f(p, 8), f(results.current.probabilities[i], 8)])} />}
-      </>}
-    </div>
-  </FlowLab>;
-}
-export function RwkvRecordedEvidence() {
-  const context = useContext(Context),
-    [section, ready] = useLessonViewport();
-  useEffect(() => {
-    if (ready) context.setLoad(true);
-  }, [ready, context.setLoad]);
+
+/** Children receive the data; until then a status line holds the place. */
+function WithModels({ children }) {
+  const { data, error, retry, setLoad } = useContext(Context);
+  const [section, ready] = useLessonViewport();
+  useEffect(() => { if (ready) setLoad(true); }, [ready, setLoad]);
   return <div ref={section}>
-    {context.error ? <><p role="alert">{context.error}</p><FlowControls><button onClick={context.retry}>Retry recorded data</button></FlowControls></> : !context.data ? <p role="status">Loading recorded losses…</p> : context.data.recorded.map(record => {
-      const maximum = Math.max(...record.history.flatMap(row => row.slice(1))) * 1.12;
-      const x = epoch => 43 + 2.1 * (epoch - 1),
-        y = loss => 228 - 180 * loss / maximum;
-      return <figure className="rwkv-flow-drawing" data-figure={`rwkv-evidence-${record.kind}-${record.seed}`} key={`${record.kind}:${record.seed}`}>
-        <RwkvFlowScroll label={`${record.kind} seed ${record.seed} recorded learning history`}><svg viewBox="0 0 350 315" role="img" aria-label={`${record.kind} seed ${record.seed}, all 100 recorded fit and validation cross entropy values`}>
-          <text x="175" y="22" textAnchor="middle" fill="#ddd">{record.kind}; seed {record.seed}</text>
-          <line x1="43" x2="253" y1="228" y2="228" stroke="#777" /><line x1="43" x2="43" y1="40" y2="228" stroke="#777" />
-          {[0, maximum / 2, maximum].map(value => <text key={value} x="36" y={y(value) + 4} textAnchor="end" fill="#aaa">{f(value, 2)}</text>)}
-          {[1, 50, 100].map(epoch => <text key={epoch} x={x(epoch)} y="251" textAnchor="middle" fill="#aaa">{epoch}</text>)}
-          {[[1, 'fit', '#e39d6a', 273], [2, 'validation', '#c1a0dc', 296]].map(([column, name, color, labelY]) => <g key={name}>
-            <polyline points={record.history.map(row => `${x(row[0])},${y(row[column])}`).join(' ')} stroke={color} fill="none" strokeWidth="1.8" />
-            <polyline points={`${x(100)},${y(record.history.at(-1)[column])} 290,${y(record.history.at(-1)[column])} 290,${labelY - 5} 270,${labelY - 5}`} fill="none" stroke={color} />
-            <text x="255" y={labelY} textAnchor="end" fill={color}>{name} {f(record.history.at(-1)[column], 4)}</text>
-          </g>)}
-          <line x1={x(record.selected_epoch)} x2={x(record.selected_epoch)} y1="43" y2="228" stroke="#e4b752" strokeDasharray="3 3" />
-        </svg></RwkvFlowScroll>
-        <figcaption>Actual epochs 1…100; dashed amber marks retained epoch {record.selected_epoch}. Axes: epoch horizontally, cross-entropy vertically. Separate direct labels keep both trajectories identifiable.</figcaption>
-      </figure>;
-    })}
+    {error ? <><p role="alert">{error}</p><FlowControls><button type="button" onClick={retry}>Try again</button></FlowControls></>
+      : data ? children(data) : <p role="status">Loading the fitted models…</p>}
   </div>;
+}
+
+/** The recorded y is an image coordinate: 0 is the top edge and y grows downwards. */
+function PathDrawing({ points, point, onMove, cut, after }) {
+  const colour = i => (cut !== undefined && i >= cut ? ink.param : ink.input);
+  return <Figure name="trajectory-path">
+    <Canvas label={`Hand path of 45 points${cut !== undefined ? `, cut after point ${cut}` : point !== undefined ? `, point ${point + 1} selected` : ''}`} maxWidth={400}>{({ width, fs }) => {
+      const left = 0.7 * fs + 18, side = width - left - 12, top = 12;
+      const x = v => left + side * v, y = v => top + side * v;
+      const drag = (event, index) => {
+        const box = event.currentTarget.ownerSVGElement.getBoundingClientRect();
+        const scale = width / box.width;
+        const clamp = value => Math.max(0, Math.min(1, Number(value.toFixed(3))));
+        onMove(index, [clamp(((event.clientX - box.left) * scale - left) / side), clamp(((event.clientY - box.top) * scale - top) / side)]);
+      };
+      return { height: top + side + 16 + 1.2 * fs, content: <>
+        <rect x={left} y={top} width={side} height={side} fill="none" stroke={ink.axis} />
+        {[0, 1].map(v => <g key={v}><Label x={left - 14} y={y(v) + (v ? 0 : 0.75) * fs} fs={fs} anchor="end">{v}</Label><Label x={x(v) - (v ? 0.4 * fs : -0.4 * fs)} y={top + side + 14 + 0.85 * fs} fs={fs}>{v}</Label></g>)}
+        <Label x={left - 14} y={top + side / 2 + 0.35 * fs} fs={fs} anchor="end">y</Label>
+        <Label x={left + side / 2} y={top + side + 14 + 0.85 * fs} fs={fs}>x</Label>
+        <polyline points={points.map(p => `${x(p[0])},${y(p[1])}`).join(' ')} fill="none" stroke="#8d877c" />
+        {points.map((p, i) => <circle key={i} cx={x(p[0])} cy={y(p[1])} r={i === point ? 7 : 3.5} fill={colour(i)} stroke={i === point ? '#fff' : 'none'} strokeWidth="2.5" />)}
+        <circle cx={x(points[0][0])} cy={y(points[0][1])} r="10" fill="none" stroke="#fff" strokeWidth="1.6" />
+        <rect x={x(points.at(-1)[0]) - 8} y={y(points.at(-1)[1]) - 8} width="16" height="16" fill="none" stroke="#fff" strokeWidth="1.6" />
+        {onMove && points.map((p, i) => <circle key={`d${i}`} className="rwkv-drag-point" cx={x(p[0])} cy={y(p[1])} r="11" fill="transparent"
+          onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); onMove(i, points[i]); }}
+          onPointerMove={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) drag(event, i); }} />)}
+      </> };
+    }}</Canvas>
+    <p className="rwkv-plot-note">x is measured from the left and y from the top, so a larger y is lower. White ring: first point. White square: last point.{point !== undefined && ` White outline: point ${point + 1}.`}</p>
+    {after}
+  </Figure>;
+}
+
+/** Horizontal bars on a fixed 0 to 1 scale. Rows: [name, value, colour]. */
+function Bars({ label, rows }) {
+  return <Canvas label={label} maxWidth={560}>{({ width, fs }) => {
+    const step = 1.75 * fs, left = Math.max(...rows.map(row => row[0].length)) * 0.62 * fs + 0.8 * fs, right = width - 4.2 * fs;
+    return { height: rows.length * step + 4, content: rows.map(([name, value, colour = ink.computed], i) => <g key={name}>
+      <Label x={0} y={i * step + 1.2 * fs} fs={fs} anchor="start">{name}</Label>
+      <rect x={left} y={i * step + 0.4 * fs} width={right - left} height={fs} fill="#1c1b19" />
+      <rect x={left} y={i * step + 0.4 * fs} width={(right - left) * value} height={fs} fill={colour} />
+      <Label x={width} y={i * step + 1.2 * fs} fs={fs} anchor="end" fill={colour}>{num(value)}</Label>
+    </g>) };
+  }}</Canvas>;
+}
+
+function Fitted({ study, data }) {
+  const specimen = row => data.specimens.find(item => item.sourceRow === row);
+  const [source, setSource] = useState(20);
+  const [kind, setKind] = useState('rwkv4');
+  const [seed, setSeed] = useState(17);
+  const [points, setPoints] = useState(() => copy(specimen(20).points));
+  const [point, setPoint] = useState(15);
+  const [cut, setCut] = useState(15);
+  const [pin, setPin] = useState(null);
+  const label = specimen(source).label;
+  const original = specimen(source).points;
+  const parameters = data.models[`${kind}:${seed}`];
+  const current = useMemo(() => trajectoryMemoryForward(parameters, points, kind), [parameters, points, kind]);
+  const split = useMemo(() => (study === 'cut' ? {
+    carried: trajectoryMemoryForward(parameters, points, kind, { cut }),
+    reset: trajectoryMemoryForward(parameters, points, kind, { cut, reset: true }),
+  } : null), [study, parameters, points, kind, cut]);
+  const before = useMemo(() => {
+    if (study !== 'edit') return 0;
+    const base = trajectoryMemoryForward(parameters, original, kind);
+    return Math.max(0, ...current.features.slice(0, point).flatMap((row, i) => row.map((v, j) => Math.abs(v - base.features[i][j]))));
+  }, [study, parameters, original, kind, current, point]);
+  const move = (index, value) => { setPoint(index); setPoints(previous => previous.map((row, i) => (i === index ? value : row))); };
+  const probability = result => result.probabilities[label - 1];
+  const modelChoices = <><FlowChoice label="Model" value={kind} onChange={setKind} options={Object.entries(modelNames)} /><FlowChoice label="Seed" value={seed} onChange={setSeed} options={[[17, '17'], [41, '41']]} /></>;
+  const now = { kind, seed, probabilities: current.probabilities };
+  const verdict = <>The model predicts <strong>class {current.predicted}</strong>. It gives class {label}, the label of row {source}, a probability of <strong>{num(probability(current))}</strong>.</>;
+
+  const drawing = study === 'model' || study === 'pin'
+    ? <Figure name="class-probabilities"><Bars label="Probability of each of the fifteen classes" rows={current.probabilities.map((p, i) => [`class ${i + 1}`, p])} /></Figure>
+    : study === 'cut'
+      ? <PathDrawing points={points} cut={cut} after={<>
+        <Key items={[{ block: true, colour: ink.input, name: 'before the cut' }, { block: true, colour: ink.param, name: 'after the cut' }]} />
+        <p className="rwkv-plot-note">Probability of class {label}, the label of this path:</p>
+        <Bars label="Probability of the labelled class without a cut, with carried memory and with reset memory" rows={[['no cut', probability(current)], ['carried', probability(split.carried)], ['reset', probability(split.reset), ink.credit]]} /></>} />
+      : <PathDrawing points={points} point={study === 'source' ? undefined : point} onMove={study === 'edit' ? move : undefined} />;
+  return <>
+    {drawing}
+    <FlowControls>
+      {study === 'source' && <label className="rwkv-select"><span>Validation path</span><select value={source} onChange={event => { const row = Number(event.target.value); setSource(row); setPoints(copy(specimen(row).points)); }}>
+        {data.specimens.map(row => <option key={row.sourceRow} value={row.sourceRow}>row {row.sourceRow}, class {row.label}</option>)}</select></label>}
+      {study === 'edit' && <><FlowSlider name="Point" min={1} max={45} step={1} value={point + 1} onChange={v => setPoint(v - 1)} />
+        {['x', 'y'].map((axis, i) => <FlowSlider key={axis} name={`Its ${axis}, from the ${axis === 'x' ? 'left' : 'top'}`} min={0} max={1} step={0.001} format={num} value={points[point][i]} onChange={v => move(point, points[point].map((old, j) => (i === j ? v : old)))} />)}</>}
+      {(study === 'model' || study === 'pin') && modelChoices}
+      {study === 'order' && <><button type="button" onClick={() => setPoints([...points].reverse())}>Reverse the order</button>
+        <button type="button" onClick={() => move(point, [1 - points[point][0], points[point][1]])}>Mirror point {point + 1} left–right</button>
+        <button type="button" disabled={same(points, original)} onClick={() => setPoints(copy(original))}>Restore the path</button></>}
+      {study === 'cut' && <FlowSlider name="Cut after point" value={cut} min={1} max={44} step={1} onChange={setCut} />}
+      {study === 'pin' && <><button type="button" disabled={same(pin, now)} onClick={() => setPin(now)}>Pin these probabilities</button><button type="button" disabled={!pin} onClick={() => setPin(null)}>Clear</button></>}
+    </FlowControls>
+    <FlowReadout>{study === 'cut'
+      ? <>Without a cut the model predicts class {current.predicted}. With carried memory it predicts <strong>class {split.carried.predicted}</strong>; with reset memory, <strong>class {split.reset.predicted}</strong>.</>
+      : verdict}
+      {study === 'edit' && <> {before < 1e-9 ? `The features of the points before point ${point + 1} are unchanged.` : `An edited point lies before point ${point + 1}, so features there have changed too.`}</>}
+      {study === 'pin' && <> {pin ? `Pinned: ${modelNames[pin.kind]}, seed ${pin.seed}.` : 'Nothing is pinned yet.'}</>}</FlowReadout>
+    {study === 'cut' && <Table caption="First two of the 16 features at every point" headers={['Point', 'Feature 1', 'Feature 2', 'Chunk']} rows={current.features.map((row, i) => [i + 1, num(row[0]), num(row[1]), i < cut ? 'before the cut' : 'after the cut'])} />}
+    {study === 'pin' && pin && <Table caption="Probability of every class" headers={['Class', 'Pinned', 'Now']} rows={pin.probabilities.map((p, i) => [i + 1, num(p), num(current.probabilities[i])])} />}
+  </>;
+}
+
+export function RwkvFittedFlow({ study }) {
+  return <FlowLab id={`rwkv-fitted-${study}`} label={`Movement classifier: ${study}`}><WithModels>{data => <Fitted study={study} data={data} />}</WithModels></FlowLab>;
+}
+
+const curves = [[1, 'fitting paths', '#83b4e8'], [2, 'validation paths', '#c7a5ee']];
+export function RwkvLearningCurves() {
+  return <WithModels>{data => <Figure name="learning-curves" caption="All 100 epochs on one loss scale. The dashed line marks the epoch that was kept, where validation loss was lowest.">
+    <div className="flow-columns-2">{data.recorded.map(run => <div key={`${run.kind}${run.seed}`}>
+      <p className="rwkv-panel-title">{modelNames[run.kind]}, seed {run.seed}: epoch {run.selected_epoch} kept</p>
+      <Canvas label={`${modelNames[run.kind]}, seed ${run.seed}: fitting and validation loss over 100 epochs`} maxWidth={420}>{({ width, fs }) => {
+        const left = 2.2 * fs, right = width - 1.2 * fs, top = 2 * fs, bottom = top + Math.max(140, 9 * fs);
+        const x = epoch => left + (right - left) * (epoch - 1) / 99, y = loss => bottom - (bottom - top) * loss / 3;
+        return { height: bottom + 3.3 * fs, content: <>
+          <line x1={left} x2={right} y1={bottom} y2={bottom} stroke={ink.axis} /><line x1={left} x2={left} y1={top} y2={bottom} stroke={ink.axis} />
+          {[0, 1, 2, 3].map(v => <Label key={v} x={left - 0.5 * fs} y={y(v) + 0.35 * fs} fs={fs} anchor="end">{v}</Label>)}
+          {[1, 50, 100].map(v => <Label key={v} x={x(v)} y={bottom + 1.4 * fs} fs={fs}>{v}</Label>)}
+          <Label x={0} y={0.9 * fs} fs={fs} anchor="start">loss</Label><Label x={(left + right) / 2} y={bottom + 2.8 * fs} fs={fs}>epoch</Label>
+          <line x1={x(run.selected_epoch)} x2={x(run.selected_epoch)} y1={top} y2={bottom} stroke="#e4b752" strokeDasharray="4 4" />
+          {curves.map(([c, name, colour]) => <polyline key={name} points={run.history.map(row => `${x(row[0]).toFixed(1)},${y(row[c]).toFixed(1)}`).join(' ')} fill="none" stroke={colour} strokeWidth="2" />)}
+        </> };
+      }}</Canvas></div>)}</div>
+    <Key items={curves.map(([, name, colour]) => ({ name, colour }))} />
+  </Figure>}</WithModels>;
 }

@@ -38,14 +38,15 @@ function WordPieces({
   tokens
 }) {
   return <div className="vocabulary-word-group">
-  <span>Word: 
+  <span>Word:{" "}
     <bdi>
       {word}
     </bdi>
   </span>
   <Pieces tokens={tokens} />
   <span>
-    {tokens.length} pieces
+    {tokens.length}{" "}
+    {tokens.length === 1 ? "piece" : "pieces"}
   </span>
 </div>;
 }
@@ -171,7 +172,7 @@ export function VocabularyParallelFigure() {
   return <Drawing id="vocabulary-parallel-denominators" label="Twelve versus eighteen model positions, eight versus six counted words">
   {[["Reference", 12, 8], ["Translation", 18, 6]].map(([name, tokens, words]) => <div className="vocabulary-parallel-row" key={name}>
     <span>
-      {name}: 
+      {name}:{" "}
       {tokens} positions
     </span>
     <div className="vocabulary-position-cells" aria-hidden="true">
@@ -217,7 +218,7 @@ export function VocabularySamplingFigure() {
           backgroundColor: tokenIdentityStyle("corpus:A")["--token-identity-color"],
           color: "#151515",
           width: `${a}%`
-        }}>A 
+        }}>A{" "}
         {a}%
       </i>
       <i className="token-identity" style={{
@@ -226,26 +227,33 @@ export function VocabularySamplingFigure() {
           width: `${100 - a}%`
         }} />
     </div>
-    <span>B 
+    <span>B{" "}
       {100 - a}%
     </span>
   </div>)}
   <p className="flow-note">Common 0–100% scale. Exposure shares influence the shared trainer; they do not reserve vocabulary slots.</p>
 </Drawing>;
 }
+// Order: share bars, then the lab's controls, then readout, word strips and join trace.
+// Every control changes the share bars or the readout, so both sit next to the controls;
+// the tall word strips and the growing join trace follow below.
 function MixtureView({
   masses,
   alpha,
-  merges
+  merges,
+  controls
 }) {
   const result = mixtureExperiment(masses, alpha, merges);
   const baseline = mixtureExperiment(masses, 1, merges);
-  if (!result) return <p role="status" className="vocabulary-missing">No collection has positive weight. Raise a weight to supply training text.</p>;
+  if (!result) return <>
+    <p role="status" className="vocabulary-missing">No collection has positive weight. Raise a weight to supply training text.</p>
+    {controls}
+  </>;
   return <>
   <div className="vocabulary-live-shares">
     {result.rows.map((row, index) => <div className="vocabulary-corpus-series" style={corpusStyle(["corpus:english", "corpus:hindi", "corpus:chinese"][index])} key={row.id}>
       <span>
-        {row.name}: 
+        {row.name}:{" "}
         {format(row.share * 100, 2)}%
       </span>
       <div className="vocabulary-bar-track">
@@ -253,11 +261,17 @@ function MixtureView({
             width: `${row.share * 100}%`
           }} />
       </div>
-      <small>α=1 reference: 
+      <small>α=1 reference:{" "}
         {format(baseline.shares[index] * 100, 2)}%
       </small>
     </div>)}
   </div>
+  {controls}
+  <FlowReadout>
+    {result.model.merges.length} joins learned. English cat:{" "}
+    {result.rows[0].pieces[0].tokens?.length ?? "cannot encode"}; Hindi घर:{" "}
+    {result.rows[1].pieces[0].tokens?.length ?? "cannot encode"}. Counts include every end-marker tile.
+  </FlowReadout>
   <div className="vocabulary-mixture-words">
     {result.rows.map((row, index) => <div className="vocabulary-corpus-series" style={corpusStyle(["corpus:english", "corpus:hindi", "corpus:chinese"][index])} key={row.id}>
       <span>
@@ -276,9 +290,10 @@ function MixtureView({
       </div>)}
     </div>)}
   </div>
+  <p className="vocabulary-merge-caption">Learned joins, in the order the trainer chose them:</p>
   <div className="vocabulary-merge-sequence" aria-label="Actual learned joins in order">
     {result.model.merges.map((pair, index) => <div className="vocabulary-corpus-series" style={joinCorpusStyle(pair)} key={index}>
-      <small>Join 
+      <small>Join{" "}
         {index + 1}
       </small>
       <Pieces tokens={pair} />
@@ -287,11 +302,6 @@ function MixtureView({
     </div>)}
     {!result.model.merges.length && <p>No joins: keep characters and end marker separate.</p>}
   </div>
-  <FlowReadout>
-    {result.model.merges.length} joins learned. English cat: 
-    {result.rows[0].pieces[0].tokens?.length ?? "cannot encode"}; Hindi घर: 
-    {result.rows[1].pieces[0].tokens?.length ?? "cannot encode"}. Counts include every end-marker tile.
-  </FlowReadout>
 </>;
 }
 export function VocabularyMixtureLab() {
@@ -299,11 +309,10 @@ export function VocabularyMixtureLab() {
   return <div data-lab="vocabulary-mixture">
   <FlowLab id="vocabulary-mixture" label="How does alpha change actual BPE pieces?">
     <p>Fixed words: cat×8/cats×2; घर×8/घरों×2; 猫×8/猫咪×2. Starting weights 80:15:5; four joins. Each collection has the same 8:2 pattern.</p>
-    <MixtureView masses={[80, 15, 5]} alpha={alpha} merges={4} />
-    <FlowControls>
+    <MixtureView masses={[80, 15, 5]} alpha={alpha} merges={4} controls={<FlowControls>
       <FlowSlider name="Rebalance α" value={alpha} min={0} max={1} step={.01} onChange={setAlpha} />
       <button type="button" onClick={() => setAlpha(.5)}>Reset α</button>
-    </FlowControls>
+    </FlowControls>} />
     <p className="flow-note">Try α=1, then 0. At 1 both displays match. A small change may leave the same winning pair; a crossover changes the join. Share bars use 0–100%.</p>
   </FlowLab>
 </div>;
@@ -312,11 +321,10 @@ export function VocabularyMassLab() {
   const [masses, setMasses] = useState([80, 15, 5]);
   return <div data-lab="vocabulary-masses">
   <FlowLab id="vocabulary-masses" label="Change collection masses with alpha and joins fixed">
-    <MixtureView masses={masses} alpha={.5} merges={4} />
-    <FlowControls>
+    <MixtureView masses={masses} alpha={.5} merges={4} controls={<FlowControls>
       {["English mass", "Hindi mass", "Chinese mass"].map((name, index) => <FlowSlider key={name} name={name} value={masses[index]} min={0} max={100} step={1} onChange={value => setMasses(masses.map((mass, i) => i === index ? value : mass))} />)}
       <button type="button" onClick={() => setMasses([80, 15, 5])}>Reset masses</button>
-    </FlowControls>
+    </FlowControls>} />
     <p className="flow-note">α=.5 and four joins stay fixed. Zero excludes a collection; all-zero mass supplies no text. Constructed strings show allocation, not language rankings.</p>
   </FlowLab>
 </div>;
@@ -325,11 +333,10 @@ export function VocabularyJoinsLab() {
   const [merges, setMerges] = useState(4);
   return <div data-lab="vocabulary-joins">
   <FlowLab id="vocabulary-joins" label="Vary only the finite join budget">
-    <MixtureView masses={[80, 15, 5]} alpha={.5} merges={merges} />
-    <FlowControls>
+    <MixtureView masses={[80, 15, 5]} alpha={.5} merges={merges} controls={<FlowControls>
       <FlowSlider name="Allowed BPE joins" value={merges} min={0} max={16} step={1} onChange={setMerges} />
       <button type="button" onClick={() => setMerges(4)}>Reset joins</button>
-    </FlowControls>
+    </FlowControls>} />
     <p className="flow-note">Weights 80:15:5 and α=.5 stay fixed. The α=1 reference has the same allowed joins. Zero joins removes weighting's effect on lengths; pairs may run out before 16.</p>
   </FlowLab>
 </div>;
@@ -344,7 +351,7 @@ export function VocabularyAllocationFigure() {
       {i < 10 ? "A" : i === 10 ? "B" : "?"}
     </span>)}
   </div>
-  <p>Floors: 10 A+1 B=11 assigned. Remainders: .8 A versus .2 B.</p>
+  <p>Floors: 10 A + 1 B = 11 assigned. Remainders: .8 A versus .2 B.</p>
   <Arrow>remaining slot goes to A</Arrow>
   <div className="vocabulary-allocation">
     {Array.from({
@@ -353,7 +360,7 @@ export function VocabularyAllocationFigure() {
       {i === 10 ? "B" : "A"}
     </span>)}
   </div>
-  <p className="flow-note">Final: 11 A,1 B. The white underline marks the extra slot.</p>
+  <p className="flow-note">Final: 11 A, 1 B. The white underline marks the extra slot.</p>
 </Drawing>;
 }
 export function VocabularyEmbeddingFigure() {
@@ -396,7 +403,7 @@ export function VocabularyOutputFigure() {
           {embeddingRows[i][0]}
         </bdi>
         <span>
-          {format(score, 2)} → 
+          {format(score, 2)} →{" "}
           {format(100 * Math.exp(score) / total, 2)}%
         </span>
       </div>)}
@@ -486,9 +493,9 @@ export function VocabularyStorageLab() {
       {(tied ? ["Shared table"] : ["Input table", "Output table"]).map(label => <StorageRectangle key={label} label={label} vocabulary={vocabulary} width={width} />)}
     </div>
     <FlowReadout>
-      {count(result.parameters)} parameters ×2 bytes = 
+      {count(result.parameters)} parameters × 2 bytes ={" "}
       <strong>
-        {format(result.mebibytes, 3)} MiB
+        {Number(format(result.mebibytes, 3)).toLocaleString("en-US", { maximumFractionDigits: 3 })} MiB
       </strong>.
     </FlowReadout>
     <FlowControls>
@@ -522,7 +529,7 @@ export function VocabularyBudgetLab() {
     <div className="vocabulary-budget-bars">
       {[["Head work / baseline", result.headRatio], ["Full-attention pairs / baseline", result.attentionPairRatio]].map(([label, ratio]) => <div key={label}>
         <span>
-          {label}: 
+          {label}:{" "}
           {format(ratio, 4)}×
         </span>
         <div className="vocabulary-ratio-track">
@@ -535,11 +542,11 @@ export function VocabularyBudgetLab() {
         </div>
       </div>)}
     </div>
-    <FlowReadout>Candidate head: 
+    <FlowReadout>Candidate head:{" "}
       <strong>
         {count(result.headMacs)} MACs
-      </strong>; baseline: 
-      {count(result.baselineHeadMacs)}. Candidate pairs: 
+      </strong>; baseline:{" "}
+      {count(result.baselineHeadMacs)}. Candidate pairs:{" "}
       {count(candidateTokens ** 2)}; baseline: 1,000,000.
     </FlowReadout>
     <FlowControls>
@@ -550,7 +557,7 @@ export function VocabularyBudgetLab() {
           setCandidateTokens(750);
         }}>Reset work</button>
     </FlowControls>
-    <p className="flow-note">Baseline: V=32,000,T=1,000; fixed d=4,096. Common 0–16× tracks, 1× baseline tick. Try V=64,000,T=500: equal head work, quarter pairs. T is independently measured or hypothetical.</p>
+    <p className="flow-note">Baseline: V=32,000, T=1,000; fixed d=4,096. Common 0–16× tracks, 1× baseline tick. Try V=64,000, T=500: equal head work, quarter pairs. T is independently measured or hypothetical.</p>
   </FlowLab>
 </div>;
 }
@@ -576,7 +583,7 @@ export function VocabularyBoundaryFigure() {
   return <Drawing id="vocabulary-pretokenizer-boundaries" label="Three pretokenized regions block cross-boundary pieces">
   <div className="vocabulary-boundaries">
     {["solar", "-", "panel"].map((text, i) => <div key={text}>
-      <span>Region 
+      <span>Region{" "}
         {i + 1}
       </span>
       <div>
@@ -599,14 +606,14 @@ export function VocabularyCountsFigure() {
   return <Drawing id="vocabulary-shared-word-count" label="Solar combines weighted occurrence contributions from both corpora">
   <div className="vocabulary-counts-branches">
     {[["a", ["solar", "panel", "solar"], ".75", "2/3", ".5"], ["b", ["solar", "cell", "cell"], ".25", "1/3", "1/12"]].map(([name, words, share, fraction, result]) => <div key={name}>
-      <span>Collection 
+      <span>Collection{" "}
         {name}
       </span>
       <Pieces tokens={words} />
-      <span>solar fraction: 
+      <span>solar fraction:{" "}
         {fraction}
       </span>
-      <Arrow>× share 
+      <Arrow>× share{" "}
         {share}
       </Arrow>
       <output>
@@ -634,7 +641,7 @@ function DataSheets({
         }, (_, i) => <i key={i} />)}
     </div>
     <span>
-      {language}: 
+      {language}:{" "}
       {amount} sentences
     </span>
   </div>)}
@@ -664,7 +671,7 @@ export function VocabularyExperimentFigure() {
     <Arrow>same unseen inputs into all four encoders</Arrow>
     <span className="vocabulary-computed">Four audits: tokens, fallback, roundtrip</span>
   </div>
-  <p className="flow-note">Heldout: 60 sentences,20 matched IDs per language. Grid cells abbreviate records; exact counts are labelled. Heldout feeds encoding only, never fitting. No model training.</p>
+  <p className="flow-note">Held-out text: 60 sentences, 20 matched IDs per language. Grid cells abbreviate records; exact counts are labelled. Held-out text feeds encoding only, never fitting. No model training.</p>
 </Drawing>;
 }
 export function VocabularyCompatibilityFigure() {
@@ -675,7 +682,7 @@ export function VocabularyCompatibilityFigure() {
       <span>Original table</span>
       <Matrix rows={rows} selected={1} label="Original four rows" />
     </div>
-    <Arrow>copy rows; append ID4</Arrow>
+    <Arrow>copy rows; append ID 4</Arrow>
     <div>
       <span>Extended table</span>
       <Matrix rows={[...rows, ["photovoltaic", "μ₀", "μ₁", "μ₂"]]} selected={4} label="Five rows; four old rows exact" />
@@ -683,13 +690,13 @@ export function VocabularyCompatibilityFigure() {
   </div>
   <div className="vocabulary-address-drawing">
     <bdi className="token-identity vocabulary-identity-label" style={tokenIdentityStyle("solar")}>solar</bdi>
-    <Arrow>original ID1</Arrow>
-    <span className="vocabulary-traced vocabulary-identity-label" style={tokenIdentityStyle("solar")}>[e10,e11,e12] solar row</span>
+    <Arrow>original ID 1</Arrow>
+    <span className="vocabulary-traced vocabulary-identity-label" style={tokenIdentityStyle("solar")}>[e10, e11, e12] solar row</span>
   </div>
   <div className="vocabulary-address-drawing vocabulary-wrong-route">
     <bdi className="token-identity vocabulary-identity-label" style={tokenIdentityStyle("solar")}>solar</bdi>
-    <Arrow>wrong replacement ID3</Arrow>
-    <span className="vocabulary-identity-label" style={tokenIdentityStyle("cost")}>[e30,e31,e32] cost row</span>
+    <Arrow>wrong replacement ID 3</Arrow>
+    <span className="vocabulary-identity-label" style={tokenIdentityStyle("cost")}>[e30, e31, e32] cost row</span>
   </div>
   <p className="flow-note">ID addresses a physical row. μ₀, μ₁, μ₂ are the old rows' column means. They initialize the appended row, whose meaning still needs training.</p>
 </Drawing>;
@@ -698,7 +705,7 @@ export function VocabularySoftmaxFigure() {
   return <Drawing id="vocabulary-softmax-expansion" label="Four zero logits yield twenty-five percent each, five yield twenty percent">
   {[4, 5].map(size => <div className="vocabulary-softmax-row" key={size}>
     <span>
-      {size} logits: all 0 → exponential sum 
+      {size} logits: all 0 → exponential sum{" "}
       {size}
     </span>
     <div className="vocabulary-probability-strip">
@@ -706,18 +713,18 @@ export function VocabularySoftmaxFigure() {
           length: size
         }, (_, i) => <span key={i} style={{
           width: `${100 / size}%`
-        }}>ID
-        {i}
+        }}><span>ID{" "}
+        {i}</span>
         <br />
-        {100 / size}%
+        <span>{100 / size}%</span>
       </span>)}
     </div>
   </div>)}
-  <p className="flow-note">Both strips cover 0–100%. Added ID4 takes20%; old scores remain0 while their shares shrink.</p>
+  <p className="flow-note">Both strips cover 0–100%. Added ID 4 takes 20%; old scores remain 0 while their shares shrink.</p>
 </Drawing>;
 }
 export function MultilingualResultsFigure() {
-  return <Drawing id="multilingual-heldout-counts" label="Recorded SentencePiece0.2.2 heldout token totals">
+  return <Drawing id="multilingual-heldout-counts" label="SentencePiece 0.2.2 held-out token totals">
   <div className="vocabulary-results">
     {["English", "Hindi", "Simplified Chinese"].map((language, index) => <div className="vocabulary-corpus-series" style={corpusStyle(["corpus:english", "corpus:hindi", "corpus:chinese"][index])} key={language}>
       <p>
@@ -739,7 +746,7 @@ export function MultilingualResultsFigure() {
       </div>)}
     </div>)}
   </div>
-  <p className="flow-note">Common 0–2,500 scale. Gray: α=1 reference; each labelled language keeps its hue for α=.5. Recorded CPU run, SentencePiece0.2.2, exact inputs/configuration supplied.</p>
+  <p className="flow-note">Common 0–2,500 scale. Gray: α=1 reference; each labelled language keeps its hue for α=.5. CPU run with SentencePiece 0.2.2; the program and sample above reproduce it.</p>
 </Drawing>;
 }
 export function VocabularyRetrievalFigure() {
@@ -753,13 +760,13 @@ export function VocabularyRetrievalFigure() {
       }} />
   </div>
   <div className="vocabulary-budget-labels">
-    <span>Template+question:500</span>
-    <span>Source capacity:3,500</span>
-    <span>Total:4,000</span>
+    <span>Template + question: 500</span>
+    <span>Source capacity: 3,500</span>
+    <span>Total: 4,000</span>
   </div>
   {[["Reference source", 3200], ["Translated source", 3800]].map(([label, length]) => <div className="vocabulary-source-capacity" key={label}>
     <span>
-      {label}: 
+      {label}:{" "}
       {count(length)} tokens
     </span>
     <div>

@@ -1,7 +1,7 @@
 {
   "passed": true,
   "groups": [
-    "Complete11section source and lab JSX parse;17 closed manuscript disclosures and full implementation/reference flow retained",
+    "Complete11section source and lab JSX parse;16 closed manuscript disclosures and full implementation/reference flow retained",
     "All256 grouping coordinates and both batches preserve channel, location, type and coordinate identity",
     "Allrouting trace fields match independent NumPy fixtures; zero, symmetry, permutation, rotation and temperature boundaries preserve the intended contract",
     "Actual finite perturbations match independent formula evaluations; radial/tangent derivatives and zero behavior agree with native probes",
@@ -13,20 +13,19 @@
   "boundedInference": {
     "runtime": "v22.18.0",
     "warmedRuns": 40,
-    "medianMs": 3.4242000000000417,
-    "p95Ms": 6.133600000000001,
+    "medianMs": 3.870200000000011,
+    "p95Ms": 7.574099999999987,
     "limit": "Node timing only; final browser latency measured separately. No training occurs in the reader."
   },
   "sources": {
-    "src/learn/data/topics/capsule-networks.jsx": "3851e28799ffa6558af92fbd210fa28533a34d6d116e8e19776db62cbe77581d",
-    "src/learn/data/capsule-models.js": "f7b487a168aa79419826a09dbc30def7c63d9fd93b0a272f048fed1f59b49d70",
-    "src/learn/data/capsule-measurements.json": "8efdf10928daa851fbccada070a362f4fd31aae9bba50f1fae85327752ba42f7",
-    "src/learn/components/lesson-labs/CapsuleLabs.jsx": "226fa654912fe5f2b3a8f5a99d5dcdd7fb0d14a2fef11e4bc193708125bbfc58",
-    "src/learn/components/lesson-labs/capsules.css": "f5cc6c9888a369263d009d43413d189f991d4058a7b501fe8d862f8611937a59",
-    "scripts/generate-capsule-lesson.mjs": "5be5a67dbd11f8a31ba3095341c07c697365a6d57088a103234de972a6edef8e",
+    "src/learn/data/topics/capsule-networks.jsx": "2517f49ad5f51591618b0b82ac91c24ed8c1f639aa73baf3ffe92888124f7589",
+    "src/learn/data/capsule-models.js": "cbfb2437d446868a51eed9a6e3ca97167cc5bcb7153d2a57faaced9687ced980",
+    "src/learn/data/capsule-measurements.json": "f393919e4f8e3ad4471f6c17220a56bae4b1099ba785967b928f110bfe9a9e03",
+    "src/learn/components/lesson-labs/CapsuleLabs.jsx": "6372fb2060909c3201bc598116c6459113a7ccd29609e0bcca3c63cf2bd3cfa2",
+    "src/learn/components/lesson-labs/capsules.css": "54b658003fe93946b90c1dbde1eb7195451841bedeee68f63304bbd9d85f44fe",
+    "scripts/generate-capsule-lesson.mjs": "acab4b96000ec1a98a97e64e86f792f2ee9d9c532a3e2154716b89331f34960c",
     "public/learn-assets/capsule-networks/frozen-model.f32": "6ddc09bb463b9ba876692ad070a61b319b5e5dbdf57c824af8bad3355ed78b59",
-    "public/learn-assets/capsule-networks/frozen-model.json": "10b8aab33ab57f289fc15aa20b4124eb5f5ed9a48dbdc068ea14d532d762074a"
+    "public/learn-assets/capsule-networks/frozen-model.json": "b411af025ca40f6c8d52f4849476427b539f2bb707160614caa311f16de12633"
   },
-  "limits": "Author source/model checks; independent review, production browser/perceptual checks remain separate.",
-  "lastScopedReview": "Visible editable-grid horizontal-scroll/row-column hint only; reconstructing source before insertion matches the previously passed author hash. JSX parsed; no numerical/native code changed."
+  "limits": "Author source/model checks; independent review, production browser/perceptual checks remain separate."
 }

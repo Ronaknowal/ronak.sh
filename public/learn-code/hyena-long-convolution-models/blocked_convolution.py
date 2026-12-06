@@ -1,6 +1,6 @@
-"""Bounded FFT blocks, a reusable filter spectrum, and the ordinary SciPy route.
+"""Convolve in blocks with one reusable filter transform, and compare with SciPy.
 
-NumPy 2.3.5 and SciPy 1.18.1 targets. Real, finite, nonempty 1-D arrays.
+Needs NumPy and SciPy. Real, finite, nonempty 1-D arrays.
 The output is the first len(values) samples of linear causal convolution.
 """
 import numpy as np
@@ -16,7 +16,7 @@ def overlap_add_fft(values, kernel, block_size):
         raise ValueError("block_size must be positive")
     size = 1 << (block_size + len(kernel)-2).bit_length()
     filter_spectrum = np.fft.rfft(kernel, n=size)
-    # All requested output samples must be retained; no all-pairs Toeplitz matrix.
+    # Only the requested outputs are stored; no matrix of all pairs is built.
     output = np.zeros(len(values))
     for start in range(0, len(values), block_size):
         block = values[start:start+block_size]

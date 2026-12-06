@@ -11,7 +11,7 @@
     },
     "collection.json": {
       "source": "public/learn-code/data-curation-pipelines/collection.json",
-      "sha256": "e7e9b8f94a4ec95dc57dbe61f57239807c139219a7fa02239f48ecbd617c79d3"
+      "sha256": "c2ed8995195e8277a33a571a0784b693bab5948b11c36f6b6fa3e870260e5eeb"
     },
     "curation_libraries.py": {
       "source": "public/learn-code/data-curation-pipelines/curation_libraries.py",
@@ -71,7 +71,7 @@
     },
     "curation_records.py": {
       "source": "public/learn-code/data-curation-deduplication/curation_records.py",
-      "sha256": "5478ab8a35d6cc13beaa21bd7054e1c1c210558696d80e226ceb2b790f03bd57"
+      "sha256": "a612b613ac892387979dad6e8423e44bdbc313afa50cb56a72188e2e9d8502fd"
     },
     "lexical_dedup.py": {
       "source": "public/learn-code/data-curation-deduplication/lexical_dedup.py",

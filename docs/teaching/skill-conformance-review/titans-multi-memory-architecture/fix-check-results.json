@@ -1,0 +1,1750 @@
+{
+ "built": "dist-fix-dl40, port 7097, Edge with 32 px default font",
+ "static": {
+  "390": {
+   "geo": [],
+   "rootFont": "32px",
+   "docOverflow": 0,
+   "scrollers": [],
+   "equations": 0,
+   "selects": [
+    {
+     "need": 145,
+     "inner": 279,
+     "worst": 180,
+     "wt": "May 30, 2012"
+    }
+   ],
+   "bad": [
+    "nonfinite"
+   ],
+   "words": [
+    "new",
+    "earlier",
+    "original",
+    "New",
+    "unchanged",
+    "retains",
+    "retained"
+   ],
+   "runons": [
+    ",0",
+    ";k",
+    ",v",
+    ",1",
+    ",−",
+    ",2",
+    "t−1",
+    "t6",
+    "e−6",
+    "e−5",
+    "e−7",
+    "e−4",
+    "t−7",
+    "t−6",
+    "t−5",
+    "t−4",
+    "t−3",
+    "t−2",
+    ":r",
+    ":n",
+    "t3",
+    "S−0",
+    "S+0"
+   ],
+   "exampleNames": [],
+   "clipped": [],
+   "svgWidths": [
+    350
+   ],
+   "column": 191
+  },
+  "768": {
+   "geo": [],
+   "rootFont": "32px",
+   "docOverflow": 0,
+   "scrollers": [],
+   "equations": 0,
+   "selects": [
+    {
+     "need": 145,
+     "inner": 620,
+     "worst": 180,
+     "wt": "May 30, 2012"
+    }
+   ],
+   "bad": [
+    "nonfinite"
+   ],
+   "words": [
+    "new",
+    "earlier",
+    "original",
+    "New",
+    "unchanged",
+    "retains",
+    "retained"
+   ],
+   "runons": [
+    ",0",
+    ";k",
+    ",v",
+    ",1",
+    ",−",
+    ",2",
+    "t−1",
+    "t6",
+    "e−6",
+    "e−5",
+    "e−7",
+    "e−4",
+    "t−7",
+    "t−6",
+    "t−5",
+    "t−4",
+    "t−3",
+    "t−2",
+    ":r",
+    ":n",
+    "t3",
+    "S−0",
+    "S+0"
+   ],
+   "exampleNames": [],
+   "clipped": [],
+   "svgWidths": [
+    691
+   ],
+   "column": 251
+  },
+  "1280": {
+   "geo": [],
+   "rootFont": "32px",
+   "docOverflow": 0,
+   "scrollers": [],
+   "equations": 0,
+   "selects": [
+    {
+     "need": 145,
+     "inner": 689,
+     "worst": 180,
+     "wt": "May 30, 2012"
+    }
+   ],
+   "bad": [
+    "nonfinite"
+   ],
+   "words": [
+    "new",
+    "earlier",
+    "original",
+    "New",
+    "unchanged",
+    "retains",
+    "retained"
+   ],
+   "runons": [
+    ",0",
+    ";k",
+    ",v",
+    ",1",
+    ",−",
+    ",2",
+    "t−1",
+    "t6",
+    "e−6",
+    "e−5",
+    "e−7",
+    "e−4",
+    "t−7",
+    "t−6",
+    "t−5",
+    "t−4",
+    "t−3",
+    "t−2",
+    ":r",
+    ":n",
+    "t3",
+    "S−0",
+    "S+0"
+   ],
+   "exampleNames": [],
+   "clipped": [],
+   "svgWidths": [
+    760
+   ],
+   "column": 251
+  }
+ },
+ "labs": {
+  "390": {
+   "titans-first-write": {
+    "states": 33,
+    "issues": 0
+   },
+   "titans-interference": {
+    "states": 42,
+    "issues": 0
+   },
+   "titans-update-history": {
+    "states": 132,
+    "issues": 0
+   },
+   "titans-stability": {
+    "states": 18,
+    "issues": 0
+   },
+   "titans-nonlinear": {
+    "states": 38,
+    "issues": 0
+   },
+   "titans-projection": {
+    "states": 3,
+    "issues": 0
+   },
+   "titans-gated-position": {
+    "states": 176,
+    "issues": 0
+   },
+   "titans-continuation": {
+    "states": 22,
+    "issues": 0
+   },
+   "titans-outer-scalar": {
+    "states": 24,
+    "issues": 0
+   },
+   "titans-outer-nonlinear": {
+    "states": 24,
+    "issues": 0
+   },
+   "titans-rental-network": {
+    "states": 3,
+    "issues": 0
+   },
+   "titans-rental-edit": {
+    "states": 7,
+    "issues": 0
+   },
+   "titans-rental-inspect": {
+    "states": 13,
+    "issues": 0
+   },
+   "titans-chunk": {
+    "states": 154,
+    "issues": 0
+   },
+   "titans-objective": {
+    "states": 18,
+    "issues": 0
+   }
+  },
+  "1280": {
+   "titans-first-write": {
+    "states": 33,
+    "issues": 0
+   },
+   "titans-interference": {
+    "states": 42,
+    "issues": 0
+   },
+   "titans-update-history": {
+    "states": 132,
+    "issues": 0
+   },
+   "titans-stability": {
+    "states": 18,
+    "issues": 0
+   },
+   "titans-nonlinear": {
+    "states": 38,
+    "issues": 0
+   },
+   "titans-projection": {
+    "states": 3,
+    "issues": 0
+   },
+   "titans-gated-position": {
+    "states": 176,
+    "issues": 0
+   },
+   "titans-continuation": {
+    "states": 22,
+    "issues": 0
+   },
+   "titans-outer-scalar": {
+    "states": 24,
+    "issues": 0
+   },
+   "titans-outer-nonlinear": {
+    "states": 24,
+    "issues": 0
+   },
+   "titans-rental-network": {
+    "states": 3,
+    "issues": 0
+   },
+   "titans-rental-edit": {
+    "states": 7,
+    "issues": 0
+   },
+   "titans-rental-inspect": {
+    "states": 13,
+    "issues": 0
+   },
+   "titans-chunk": {
+    "states": 154,
+    "issues": 0
+   },
+   "titans-objective": {
+    "states": 18,
+    "issues": 0
+   }
+  }
+ },
+ "keyQueryGridIssues": 0,
+ "controlGaps": {
+  "390": [
+   {
+    "lab": "titans-first-write",
+    "control": "Target v\n2",
+    "changed": 2,
+    "worst": 254,
+    "over": false
+   },
+   {
+    "lab": "titans-first-write",
+    "control": "Write rate θ\n0.5",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-first-write",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 311,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Key k₁\n0",
+    "changed": 2,
+    "worst": 678,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Key k₂\n1",
+    "changed": 1,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Second target v\n4",
+    "changed": 2,
+    "worst": 395,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Query q₁\n1",
+    "changed": 2,
+    "worst": 498,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Query q₂\n0",
+    "changed": 2,
+    "worst": 640,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 736,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Momentum retention η\n0",
+    "changed": 2,
+    "worst": 721,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Weight decay α\n0",
+    "changed": 2,
+    "worst": 579,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Association 2 target\n4",
+    "changed": 2,
+    "worst": 438,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "1: (1, 0) → 2",
+    "changed": 2,
+    "worst": 538,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "2: (0, 1) → 4.5",
+    "changed": 2,
+    "worst": 622,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Write",
+    "changed": 3,
+    "worst": 718,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Undo",
+    "changed": 3,
+    "worst": 718,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 814,
+    "over": false
+   },
+   {
+    "lab": "titans-stability",
+    "control": "Write rate θ (key length 1)\n0.5",
+    "changed": 2,
+    "worst": 158,
+    "over": false
+   },
+   {
+    "lab": "titans-stability",
+    "control": "Steps shown\n6",
+    "changed": 2,
+    "worst": 251,
+    "over": false
+   },
+   {
+    "lab": "titans-nonlinear",
+    "control": "Target v\n1",
+    "changed": 2,
+    "worst": 254,
+    "over": false
+   },
+   {
+    "lab": "titans-nonlinear",
+    "control": "Write rate θ\n0.1",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-nonlinear",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 311,
+    "over": false
+   },
+   {
+    "lab": "titans-projection",
+    "control": "query q",
+    "changed": 2,
+    "worst": 101,
+    "over": false
+   },
+   {
+    "lab": "titans-projection",
+    "control": "key k",
+    "changed": 2,
+    "worst": 113,
+    "over": false
+   },
+   {
+    "lab": "titans-projection",
+    "control": "value v",
+    "changed": 2,
+    "worst": 113,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "1",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "2",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "3",
+    "changed": 1,
+    "worst": 113,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "4",
+    "changed": 1,
+    "worst": 113,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "x₁ at position 4\n1",
+    "changed": 2,
+    "worst": 579,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "x₂ at position 4\n−1",
+    "changed": 2,
+    "worst": 438,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "present",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "absent",
+    "changed": 2,
+    "worst": 577,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "rate 0.5",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "rate 0",
+    "changed": 2,
+    "worst": 722,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 818,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Boundary after position\n2",
+    "changed": 1,
+    "worst": 110,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "carried state",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "fresh state",
+    "changed": 3,
+    "worst": 781,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Append token (0.5, −0.5)",
+    "changed": 2,
+    "worst": 656,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Remove last token",
+    "changed": 2,
+    "worst": 560,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Reverse final token",
+    "changed": 2,
+    "worst": 464,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Reset",
+    "changed": 3,
+    "worst": 752,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-scalar",
+    "control": "Write rate θ\n0.25",
+    "changed": 2,
+    "worst": 197,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-scalar",
+    "control": "differentiable",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-scalar",
+    "control": "detached",
+    "changed": 2,
+    "worst": 254,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-nonlinear",
+    "control": "Write rate θ\n0.1",
+    "changed": 3,
+    "worst": 570,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-nonlinear",
+    "control": "differentiable",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-nonlinear",
+    "control": "detached",
+    "changed": 2,
+    "worst": 390,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-network",
+    "control": "seed 3",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-network",
+    "control": "seed 7",
+    "changed": 2,
+    "worst": 113,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-network",
+    "control": "seed 19",
+    "changed": 2,
+    "worst": 113,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-edit",
+    "control": "Arrival date to edit\nJan 1, 2012\nJan 2, ",
+    "changed": 3,
+    "worst": 569,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-edit",
+    "control": "number",
+    "changed": 3,
+    "worst": 718,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-edit",
+    "control": "Restore the real count",
+    "changed": 3,
+    "worst": 814,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-inspect",
+    "control": "number",
+    "changed": 2,
+    "worst": 208,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-inspect",
+    "control": "Previous day",
+    "changed": 2,
+    "worst": 206,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-inspect",
+    "control": "Next day",
+    "changed": 2,
+    "worst": 302,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Starting weight w₀\n0",
+    "changed": 2,
+    "worst": 766,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Target 1\n1",
+    "changed": 2,
+    "worst": 625,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Target 2\n2",
+    "changed": 2,
+    "worst": 483,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Rate θ\n0.5",
+    "changed": 2,
+    "worst": 498,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "1 arrival",
+    "changed": 2,
+    "worst": 643,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "2 arrivals",
+    "changed": 2,
+    "worst": 728,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 824,
+    "over": false
+   },
+   {
+    "lab": "titans-objective",
+    "control": "Target v\n4",
+    "changed": 2,
+    "worst": 74,
+    "over": false
+   }
+  ],
+  "768": [
+   {
+    "lab": "titans-first-write",
+    "control": "Target v\n2",
+    "changed": 2,
+    "worst": 158,
+    "over": false
+   },
+   {
+    "lab": "titans-first-write",
+    "control": "Write rate θ\n0.5",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-first-write",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Key k₁\n0",
+    "changed": 2,
+    "worst": 582,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Key k₂\n1",
+    "changed": 1,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Second target v\n4",
+    "changed": 2,
+    "worst": 357,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Query q₁\n1",
+    "changed": 2,
+    "worst": 498,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Query q₂\n0",
+    "changed": 2,
+    "worst": 640,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 640,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Momentum retention η\n0",
+    "changed": 2,
+    "worst": 491,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Weight decay α\n0",
+    "changed": 2,
+    "worst": 350,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Association 2 target\n4",
+    "changed": 2,
+    "worst": 357,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "1: (1, 0) → 2",
+    "changed": 2,
+    "worst": 453,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "2: (0, 1) → 4.5",
+    "changed": 2,
+    "worst": 453,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Write",
+    "changed": 3,
+    "worst": 549,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Undo",
+    "changed": 3,
+    "worst": 549,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 549,
+    "over": false
+   },
+   {
+    "lab": "titans-stability",
+    "control": "Write rate θ (key length 1)\n0.5",
+    "changed": 2,
+    "worst": 158,
+    "over": false
+   },
+   {
+    "lab": "titans-stability",
+    "control": "Steps shown\n6",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-nonlinear",
+    "control": "Target v\n1",
+    "changed": 2,
+    "worst": 158,
+    "over": false
+   },
+   {
+    "lab": "titans-nonlinear",
+    "control": "Write rate θ\n0.1",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-nonlinear",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-projection",
+    "control": "query q",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-projection",
+    "control": "key k",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-projection",
+    "control": "value v",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "1",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "2",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "3",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "4",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "x₁ at position 4\n1",
+    "changed": 2,
+    "worst": 446,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "x₂ at position 4\n−1",
+    "changed": 2,
+    "worst": 311,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "present",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "absent",
+    "changed": 2,
+    "worst": 407,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "rate 0.5",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "rate 0",
+    "changed": 2,
+    "worst": 503,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 599,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Boundary after position\n2",
+    "changed": 1,
+    "worst": 74,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "carried state",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "fresh state",
+    "changed": 3,
+    "worst": 496,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Append token (0.5, −0.5)",
+    "changed": 2,
+    "worst": 400,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Remove last token",
+    "changed": 2,
+    "worst": 446,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Reverse final token",
+    "changed": 2,
+    "worst": 208,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Reset",
+    "changed": 3,
+    "worst": 542,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-scalar",
+    "control": "Write rate θ\n0.25",
+    "changed": 2,
+    "worst": 112,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-scalar",
+    "control": "differentiable",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-scalar",
+    "control": "detached",
+    "changed": 2,
+    "worst": 170,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-nonlinear",
+    "control": "Write rate θ\n0.1",
+    "changed": 3,
+    "worst": 819,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-nonlinear",
+    "control": "differentiable",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-nonlinear",
+    "control": "detached",
+    "changed": 2,
+    "worst": 723,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-network",
+    "control": "seed 3",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-network",
+    "control": "seed 7",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-network",
+    "control": "seed 19",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-edit",
+    "control": "Arrival date to edit\nJan 1, 2012\nJan 2, ",
+    "changed": 3,
+    "worst": 717,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-edit",
+    "control": "number",
+    "changed": 3,
+    "worst": 575,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-edit",
+    "control": "Restore the real count",
+    "changed": 3,
+    "worst": 595,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-inspect",
+    "control": "number",
+    "changed": 2,
+    "worst": 112,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-inspect",
+    "control": "Previous day",
+    "changed": 2,
+    "worst": 112,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-inspect",
+    "control": "Next day",
+    "changed": 2,
+    "worst": 170,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Starting weight w₀\n0",
+    "changed": 2,
+    "worst": 633,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Target 1\n1",
+    "changed": 2,
+    "worst": 491,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Target 2\n2",
+    "changed": 2,
+    "worst": 357,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Rate θ\n0.5",
+    "changed": 2,
+    "worst": 498,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "1 arrival",
+    "changed": 2,
+    "worst": 594,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "2 arrivals",
+    "changed": 2,
+    "worst": 594,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 690,
+    "over": false
+   },
+   {
+    "lab": "titans-objective",
+    "control": "Target v\n4",
+    "changed": 2,
+    "worst": 74,
+    "over": false
+   }
+  ],
+  "1280": [
+   {
+    "lab": "titans-first-write",
+    "control": "Target v\n2",
+    "changed": 2,
+    "worst": 158,
+    "over": false
+   },
+   {
+    "lab": "titans-first-write",
+    "control": "Write rate θ\n0.5",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-first-write",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Key k₁\n0",
+    "changed": 2,
+    "worst": 582,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Key k₂\n1",
+    "changed": 1,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Second target v\n4",
+    "changed": 2,
+    "worst": 357,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Query q₁\n1",
+    "changed": 2,
+    "worst": 498,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Query q₂\n0",
+    "changed": 2,
+    "worst": 640,
+    "over": false
+   },
+   {
+    "lab": "titans-interference",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 640,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Momentum retention η\n0",
+    "changed": 2,
+    "worst": 491,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Weight decay α\n0",
+    "changed": 2,
+    "worst": 350,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Association 2 target\n4",
+    "changed": 2,
+    "worst": 357,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "1: (1, 0) → 2",
+    "changed": 2,
+    "worst": 453,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "2: (0, 1) → 4.5",
+    "changed": 2,
+    "worst": 453,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Write",
+    "changed": 3,
+    "worst": 549,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Undo",
+    "changed": 3,
+    "worst": 549,
+    "over": false
+   },
+   {
+    "lab": "titans-update-history",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 549,
+    "over": false
+   },
+   {
+    "lab": "titans-stability",
+    "control": "Write rate θ (key length 1)\n0.5",
+    "changed": 2,
+    "worst": 158,
+    "over": false
+   },
+   {
+    "lab": "titans-stability",
+    "control": "Steps shown\n6",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-nonlinear",
+    "control": "Target v\n1",
+    "changed": 2,
+    "worst": 158,
+    "over": false
+   },
+   {
+    "lab": "titans-nonlinear",
+    "control": "Write rate θ\n0.1",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-nonlinear",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 215,
+    "over": false
+   },
+   {
+    "lab": "titans-projection",
+    "control": "query q",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-projection",
+    "control": "key k",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-projection",
+    "control": "value v",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "1",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "2",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "3",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "4",
+    "changed": 1,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "x₁ at position 4\n1",
+    "changed": 2,
+    "worst": 446,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "x₂ at position 4\n−1",
+    "changed": 2,
+    "worst": 311,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "present",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "absent",
+    "changed": 2,
+    "worst": 407,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "rate 0.5",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "rate 0",
+    "changed": 2,
+    "worst": 503,
+    "over": false
+   },
+   {
+    "lab": "titans-gated-position",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 599,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Boundary after position\n2",
+    "changed": 1,
+    "worst": 74,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "carried state",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "fresh state",
+    "changed": 3,
+    "worst": 496,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Append token (0.5, −0.5)",
+    "changed": 2,
+    "worst": 400,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Remove last token",
+    "changed": 2,
+    "worst": 362,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Reverse final token",
+    "changed": 2,
+    "worst": 304,
+    "over": false
+   },
+   {
+    "lab": "titans-continuation",
+    "control": "Reset",
+    "changed": 3,
+    "worst": 458,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-scalar",
+    "control": "Write rate θ\n0.25",
+    "changed": 2,
+    "worst": 112,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-scalar",
+    "control": "differentiable",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-scalar",
+    "control": "detached",
+    "changed": 2,
+    "worst": 170,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-nonlinear",
+    "control": "Write rate θ\n0.1",
+    "changed": 3,
+    "worst": 886,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-nonlinear",
+    "control": "differentiable",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-outer-nonlinear",
+    "control": "detached",
+    "changed": 2,
+    "worst": 790,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-network",
+    "control": "seed 3",
+    "changed": 0,
+    "worst": 0,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-network",
+    "control": "seed 7",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-network",
+    "control": "seed 19",
+    "changed": 2,
+    "worst": 28,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-edit",
+    "control": "Arrival date to edit\nJan 1, 2012\nJan 2, ",
+    "changed": 3,
+    "worst": 760,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-edit",
+    "control": "number",
+    "changed": 3,
+    "worst": 618,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-edit",
+    "control": "Restore the real count",
+    "changed": 3,
+    "worst": 595,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-inspect",
+    "control": "number",
+    "changed": 2,
+    "worst": 112,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-inspect",
+    "control": "Previous day",
+    "changed": 2,
+    "worst": 112,
+    "over": false
+   },
+   {
+    "lab": "titans-rental-inspect",
+    "control": "Next day",
+    "changed": 2,
+    "worst": 170,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Starting weight w₀\n0",
+    "changed": 2,
+    "worst": 633,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Target 1\n1",
+    "changed": 2,
+    "worst": 491,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Target 2\n2",
+    "changed": 2,
+    "worst": 357,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Rate θ\n0.5",
+    "changed": 2,
+    "worst": 498,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "1 arrival",
+    "changed": 2,
+    "worst": 594,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "2 arrivals",
+    "changed": 2,
+    "worst": 594,
+    "over": false
+   },
+   {
+    "lab": "titans-chunk",
+    "control": "Reset",
+    "changed": 2,
+    "worst": 690,
+    "over": false
+   },
+   {
+    "lab": "titans-objective",
+    "control": "Target v\n4",
+    "changed": 2,
+    "worst": 74,
+    "over": false
+   }
+  ]
+ },
+ "rentalExtremes": {
+  "0@0": {
+   "issues": [],
+   "bad": null
+  },
+  "0@1": {
+   "issues": [],
+   "bad": null
+  },
+  "0@183": {
+   "issues": [],
+   "bad": null
+  },
+  "0@365": {
+   "issues": [],
+   "bad": null
+  },
+  "20000@0": {
+   "issues": [],
+   "bad": null
+  },
+  "20000@1": {
+   "issues": [],
+   "bad": null
+  },
+  "20000@183": {
+   "issues": [],
+   "bad": null
+  },
+  "20000@365": {
+   "issues": [],
+   "bad": null
+  },
+  "1@0": {
+   "issues": [],
+   "bad": null
+  },
+  "1@1": {
+   "issues": [],
+   "bad": null
+  },
+  "1@183": {
+   "issues": [],
+   "bad": null
+  },
+  "1@365": {
+   "issues": [],
+   "bad": null
+  }
+ }
+}

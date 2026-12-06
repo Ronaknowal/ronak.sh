@@ -120,8 +120,7 @@ def calculations():
                 2*4*24*2048*8*128*2/2**30,
             'full_131072_layers_24_batch_4_kv_heads_8_head_dim_128_fp16_GiB':
                 2*4*24*131072*8*128*2/2**30},
-        'decay_half_life_steps_alpha_001': float(np.log(0.5)/np.log(0.99)),
-        'momentum_reversal_steps_eta_09': int(np.floor(np.log(0.5)/np.log(0.9)) + 1)}
+        'decay_half_life_steps_alpha_001': float(np.log(0.5)/np.log(0.99))}
     (Path(__file__).resolve().parent / 'mechanism-results.json').write_text(
         json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({key: result[key] for key in ['scalar_outer', 'nonlinear_outer', 'memory_bytes']}, indent=2))

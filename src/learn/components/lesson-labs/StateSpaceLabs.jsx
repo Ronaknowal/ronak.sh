@@ -20,12 +20,13 @@ const domain = values => {
 export function StateTrace({
   title,
   series,
-  yLabel = 'arbitrary state units'
+  yLabel = 'arbitrary state units',
+  marker
 }) {
-  return <StateSpaceLinePlot title={title} xLabel="step (zero-based)" yLabel={yLabel} xDomain={[0, Math.max(1, series[0].values.length - 1)]} yDomain={domain(series.flatMap(line => line.values))} series={series.map((line, i) => ({
+  return <StateSpaceLinePlot title={title} marker={marker === undefined ? undefined : marker + 1} xLabel={marker === undefined ? 'step (zero-based)' : 'point of the path'} yLabel={yLabel} xDomain={marker === undefined ? [0, Math.max(1, series[0].values.length - 1)] : [1, series[0].values.length]} yDomain={domain(series.flatMap(line => line.values))} series={series.map((line, i) => ({
     ...line,
     color: line.color ?? stateColors[i],
-    values: line.values.map((value, t) => [t, value])
+    values: line.values.map((value, t) => [marker === undefined ? t : t + 1, value])
   }))} />;
 }
 export function StateMatrix({
@@ -112,8 +113,8 @@ export function StateSpaceExcerpt({
   const text = ['import torch', ...names.map(name => chunks.find(chunk => chunk.startsWith(`def ${name}(`))?.trim()).filter(Boolean)].join('\n\n\n');
   const missing = resource.data && names.some(name => !chunks.some(chunk => chunk.startsWith(`def ${name}(`)));
   return <div ref={section} data-program-excerpt={filename}>
-    {resource.error || missing ? <><p role="alert">{resource.error || 'The requested source section is unavailable.'}</p><FlowControls><button type="button" onClick={resource.retry}>Retry code excerpt</button></FlowControls></> : ready && resource.data ? <CodeBlock language="python" filename={filename} title={title}>{text}</CodeBlock> : <p role="status">Loading the explained code…</p>}
-    <p>This is an excerpt. The <a href={stateSpaceAsset + 'state-space-operators.py'}>complete runnable operator program</a> includes the later mechanisms.</p>
+    {resource.error || missing ? <><p role="alert">{resource.error || 'The requested source section is unavailable.'}</p><FlowControls><button type="button" onClick={resource.retry}>Retry code excerpt</button></FlowControls></> : ready && resource.data ? <CodeBlock language="python" filename={filename} title={title}>{text}</CodeBlock> : <p role="status">Loading the code…</p>}
+    <p>These functions are part of the <a href={stateSpaceAsset + 'state-space-operators.py'}>complete operator program</a>.</p>
   </div>;
 }
 function SystemLaboratory() {
@@ -299,7 +300,7 @@ export function TrajectoryPlot({
   const drag = useRef(null);
   const position = (svg, event) => {
     const coordinates = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
-    return [(coordinates.x - 35) / 250, (285 - coordinates.y) / 250];
+    return [(coordinates.x - 35) / 250, (coordinates.y - 35) / 250];
   };
   const start = event => {
     if (!onChange || selected < 0) return;
@@ -321,21 +322,22 @@ export function TrajectoryPlot({
     if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
     drag.current = null;
   };
-  return <figure className="ssm-path"><figcaption>{title}</figcaption><svg viewBox="0 0 320 320" role="img" aria-label={`${title}. Equal-scale x and y coordinates, 0 to 1. Start circle and end square show traversal order.`} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={() => {
+  return <figure className="ssm-path"><figcaption>{title}</figcaption><svg viewBox="0 0 320 320" role="img" aria-label={`${title}. Equal scales from 0 to 1: x is measured from the left and y from the top. Start circle and end square show traversal order.`} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} onLostPointerCapture={() => {
       drag.current = null;
     }}>
     <rect x="35" y="35" width="250" height="250" fill="#0a0a0a" stroke="#555" />
-    {[0, .5, 1].map(value => <g key={value}><text x={35 + value * 250} y="305" textAnchor="middle">{value}</text><text x="26" y={289 - value * 250} textAnchor="end">{value}</text></g>)}
-    {baseline && <polyline points={baseline.map(([x, y]) => `${35 + x * 250},${285 - y * 250}`).join(' ')} fill="none" stroke="#777" strokeDasharray="5 4" strokeWidth="2" />}
-    <polyline points={points.map(([x, y]) => `${35 + x * 250},${285 - y * 250}`).join(' ')} fill="none" stroke="#79c5d8" strokeWidth="2" />
-    {points.map(([x, y], i) => i % 10 === 0 || i === selected ? <g key={i}><circle cx={35 + x * 250} cy={285 - y * 250} r={i === selected ? 8 : 4} fill="#79c5d8" stroke={i === selected ? '#fff' : '#050505'} strokeWidth="2" /><title>Point {i + 1}: ({f(x)}, {f(y)})</title></g> : null)}
-    <circle cx={35 + points[0][0] * 250} cy={285 - points[0][1] * 250} r="6" fill="#fff" stroke="#050505" strokeWidth="2" />
-    <rect x={31 + points.at(-1)[0] * 250} y={281 - points.at(-1)[1] * 250} width="8" height="8" fill="#79c5d8" stroke="#fff" />
-    {onChange && selected >= 0 && <circle data-ssm-drag-handle="true" cx={35 + points[selected][0] * 250} cy={285 - points[selected][1] * 250} r="22" fill="transparent" stroke="#fff" strokeDasharray="3 4" onPointerDown={start} style={{
+    {[0, .5, 1].map(value => <g key={value}><text x={35 + value * 250} y="305" textAnchor="middle">{value}</text><text x="26" y={40 + value * 250} textAnchor="end">{value}</text></g>)}
+    <text x="222" y="305" textAnchor="middle">x →</text><text x="28" y="102" textAnchor="end">y ↓</text>
+    {baseline && <polyline points={baseline.map(([x, y]) => `${35 + x * 250},${35 + y * 250}`).join(' ')} fill="none" stroke="#777" strokeDasharray="5 4" strokeWidth="2" />}
+    <polyline points={points.map(([x, y]) => `${35 + x * 250},${35 + y * 250}`).join(' ')} fill="none" stroke="#79c5d8" strokeWidth="2" />
+    {points.map(([x, y], i) => i % 10 === 0 || i === selected ? <g key={i}><circle cx={35 + x * 250} cy={35 + y * 250} r={i === selected ? 8 : 4} fill="#79c5d8" stroke={i === selected ? '#fff' : '#050505'} strokeWidth="2" /><title>Point {i + 1}: ({f(x)}, {f(y)})</title></g> : null)}
+    <circle cx={35 + points[0][0] * 250} cy={35 + points[0][1] * 250} r="6" fill="#fff" stroke="#050505" strokeWidth="2" />
+    <rect x={31 + points.at(-1)[0] * 250} y={31 + points.at(-1)[1] * 250} width="8" height="8" fill="#79c5d8" stroke="#fff" />
+    {onChange && selected >= 0 && <circle data-ssm-drag-handle="true" cx={35 + points[selected][0] * 250} cy={35 + points[selected][1] * 250} r="22" fill="transparent" stroke="#fff" strokeDasharray="3 4" onPointerDown={start} style={{
         touchAction: 'none',
         cursor: 'grab'
       }}><title>Drag selected point {selected + 1}</title></circle>}
-  </svg><p>Horizontal x; vertical y. White circle = start, cyan square = end. {onChange && 'Drag the white dashed ring around the selected point; the numeric controls are equivalent.'}</p></figure>;
+  </svg><p>x is measured from the left, y from the top. White circle = start, cyan square = end. {onChange && 'Drag the white dashed ring around the selected point; the numeric controls are equivalent.'}</p></figure>;
 }
 function FittedTrajectory({
   data

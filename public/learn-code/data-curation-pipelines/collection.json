@@ -126,6 +126,6 @@
   },
   "helper_sha256": {
     "lexical_dedup.py": "267fade775be363b29f399fe84914b8c68c6087bd847caf7476423bfa42a95e1",
-    "curation_records.py": "5478ab8a35d6cc13beaa21bd7054e1c1c210558696d80e226ceb2b790f03bd57"
+    "curation_records.py": "a612b613ac892387979dad6e8423e44bdbc313afa50cb56a72188e2e9d8502fd"
   }
 }

@@ -1,4 +1,4 @@
-"""Reproduce the declared 24-fit classroom comparison, not an LLM benchmark."""
+"""Reproduce the 24-fit digit comparison: a small study, not an LLM benchmark."""
 from pathlib import Path
 import hashlib
 import json

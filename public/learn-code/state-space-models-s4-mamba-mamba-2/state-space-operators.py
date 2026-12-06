@@ -177,7 +177,7 @@ def ssd_chunked(decay, write, read, values, chunk_size, initial=None):
 
     Arbitrary final tail length; zero decays; nonzero initial/final state.
     Local memory O(q²+qK+qP), state O(KP) per head, excluding returned outputs.
-    This reference is not the fused GPU algorithm or a fastest-kernel claim.
+    GPU packages use a faster fused algorithm.
     """
     carry = _ssd_contract(decay, write, read, values, initial)
     if not isinstance(chunk_size, int) or chunk_size < 1:
@@ -227,7 +227,7 @@ def accumulate_angles(increments, previous=None):
 
 def endpoint_recurrent(decay, interval, mix, write, read, values, angles, initial=None,
                        previous_write=None, previous_angles=None):
-    """Constructed Mamba-3 coefficient core, not its full architecture.
+    """The Mamba-3 coefficient core, without the rest of its block.
 
     decay/interval/mix [N,T,H]; write/read [N,T,H,R,K]; values [N,T,H,R,P];
     angles [N,T,H,K/2] are cumulative angles. State [N,H,K,P] is retained
@@ -235,7 +235,7 @@ def endpoint_recurrent(decay, interval, mix, write, read, values, angles, initia
     Return state, previous unscaled outer-product write and cumulative angles.
     Use the last angles in accumulate_angles when preparing the next chunk;
     already-absolute angles passed here need no second accumulation. This is
-    a coefficient core, not a reproduction of the full maintained block cache.
+    a coefficient core; the full block caches more arrays.
     """
     N, T, H = decay.shape
     if write.shape != read.shape or write.ndim != 5 or values.shape[:4] != write.shape[:4]:

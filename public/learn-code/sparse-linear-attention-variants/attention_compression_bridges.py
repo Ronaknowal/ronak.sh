@@ -1,7 +1,7 @@
 """Trainable sequence-compression mechanisms and ordinary tensor/library routes.
 
 Linformer and Nyström here are bidirectional operators, not causal decoders.
-Python 3.12+, torch 2.14. Small float64 probes; no training benchmark.
+Needs PyTorch. Small float64 checks; nothing is trained.
 """
 import math
 import torch

@@ -1,0 +1,1136 @@
+[
+ {
+  "i": 0,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 1, column 1: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 733,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 717,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 733,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 1,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 1, column 2: intensity 1; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 733,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 717,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 733,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 2,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 1, column 3: intensity 1; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 733,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 717,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 733,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 3,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 1, column 4: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 733,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 717,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 733,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 4,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 2, column 1: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 645,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 629,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 645,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 5,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 2, column 2: intensity 1; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 645,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 629,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 645,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 2, column 3: intensity 1; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 645,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 629,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 645,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 7,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 2, column 4: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 645,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 629,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 645,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 8,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 3, column 1: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 558,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 542,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 558,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 9,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 3, column 2: intensity 1; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 558,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 542,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 558,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 10,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 3, column 3: intensity 1; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 558,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 542,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 558,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 11,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 3, column 4: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 558,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 542,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 558,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 4, column 1: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 470,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 454,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 470,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 13,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 4, column 2: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 470,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 454,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 470,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 14,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 4, column 3: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 470,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 454,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 470,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 15,
+  "title": "A 4×4 grayscale image divided into labelled square",
+  "label": "Row 4, column 4: intensity 0; toggle pixel",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 0,
+  "maxOut": 470,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": false,
+    "gap": 454,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": false,
+    "gap": 470,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "title": "Change pixel groups and trace their shared linear ",
+  "label": "1",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 370,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 28,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": true,
+    "gap": 354,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 370,
+    "txt": "16 patches of 1 pixel become 16 vectors "
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "title": "Change pixel groups and trace their shared linear ",
+  "label": "2",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 370,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 28,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": true,
+    "gap": 354,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 370,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 18,
+  "title": "Change pixel groups and trace their shared linear ",
+  "label": "4",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 286,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 113,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": true,
+    "gap": 270,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 286,
+    "txt": "1 patch of 16 pixels becomes 1 vector of"
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "title": "Change pixel groups and trace their shared linear ",
+  "label": "Trace patchA",
+  "tag": "SELECT",
+  "changed": 0,
+  "max": 0,
+  "maxOut": 0,
+  "gaps": []
+ },
+ {
+  "i": 20,
+  "title": "Change pixel groups and trace their shared linear ",
+  "label": "Reset",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 350,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 350,
+    "txt": "A 4×4 grayscale image divided into label"
+   },
+   {
+    "k": "DIV.mm-patch-rows",
+    "own": true,
+    "gap": 32,
+    "txt": "Every patch, read row-major into one row"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 48,
+    "txt": "4 patches of 4 pixels become 4 vectors o"
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "title": "Move a continuous feature and inspect its nearest ",
+  "label": "Encoder x 0.8",
+  "tag": "INPUT",
+  "changed": 6,
+  "max": 774,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 74,
+    "txt": "Four fixed dictionary points and a movin"
+   },
+   {
+    "k": "svg.mm-svg mm-plane",
+    "own": true,
+    "gap": 258,
+    "txt": "Equal-scale nearest-code geometry: four "
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "1.5"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 254,
+    "txt": "Feature [1.5, 0.6] selects k 3, [1, 1]. "
+   },
+   {
+    "k": "DIV.mm-lookup",
+    "own": true,
+    "gap": 659,
+    "txt": "Squared distance to each labelled codeCo"
+   },
+   {
+    "k": "TABLE.mm-table",
+    "own": true,
+    "gap": 774,
+    "txt": "CodeVector‖z−e‖²k 0[−1, −1]8.81k 1[1, −1"
+   }
+  ]
+ },
+ {
+  "i": 22,
+  "title": "Move a continuous feature and inspect its nearest ",
+  "label": "Encoder y 0.6",
+  "tag": "INPUT",
+  "changed": 6,
+  "max": 632,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 215,
+    "txt": "Four fixed dictionary points and a movin"
+   },
+   {
+    "k": "svg.mm-svg mm-plane",
+    "own": true,
+    "gap": 399,
+    "txt": "Equal-scale nearest-code geometry: four "
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "1.5"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 112,
+    "txt": "Feature [0.8, 1.5] selects k 3, [1, 1]. "
+   },
+   {
+    "k": "DIV.mm-lookup",
+    "own": true,
+    "gap": 517,
+    "txt": "Squared distance to each labelled codeCo"
+   },
+   {
+    "k": "TABLE.mm-table",
+    "own": true,
+    "gap": 632,
+    "txt": "CodeVector‖z−e‖²k 0[−1, −1]9.49k 1[1, −1"
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "title": "Move a continuous feature and inspect its nearest ",
+  "label": "Reset",
+  "tag": "BUTTON",
+  "changed": 6,
+  "max": 536,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 311,
+    "txt": "Four fixed dictionary points and a movin"
+   },
+   {
+    "k": "svg.mm-svg mm-plane",
+    "own": true,
+    "gap": 495,
+    "txt": "Equal-scale nearest-code geometry: four "
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 247,
+    "txt": "0.8"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 16,
+    "txt": "Feature [0.8, 0.6] selects k 3, [1, 1]. "
+   },
+   {
+    "k": "DIV.mm-lookup",
+    "own": true,
+    "gap": 421,
+    "txt": "Squared distance to each labelled codeCo"
+   },
+   {
+    "k": "TABLE.mm-table",
+    "own": true,
+    "gap": 536,
+    "txt": "CodeVector‖z−e‖²k 0[−1, −1]5.8k 1[1, −1]"
+   }
+  ]
+ },
+ {
+  "i": 24,
+  "title": "Inspect two actual held-out digit reconstructions ",
+  "label": "Digit 0 · source 305",
+  "tag": "BUTTON",
+  "changed": 0,
+  "max": 0,
+  "maxOut": 0,
+  "gaps": []
+ },
+ {
+  "i": 25,
+  "title": "Inspect two actual held-out digit reconstructions ",
+  "label": "Digit 5 · source 302",
+  "tag": "BUTTON",
+  "changed": 4,
+  "max": 368,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 16,
+    "txt": "Source 302, digit 5, held-out: mean squa"
+   },
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 253,
+    "txt": "Actual original digit, learned code grid"
+   },
+   {
+    "k": "svg.mm-svg mm-digit-image",
+    "own": true,
+    "gap": 368,
+    "txt": "Original; intensities from 0 dark to 1 b"
+   },
+   {
+    "k": "svg.mm-svg mm-digit-image",
+    "own": true,
+    "gap": 368,
+    "txt": "Decoded; intensities from 0 dark to 1 br"
+   }
+  ]
+ },
+ {
+  "i": 26,
+  "title": "Add quantized corrections and inspect the remainin",
+  "label": "Residual levels 3",
+  "tag": "INPUT",
+  "changed": 5,
+  "max": 562,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 74,
+    "txt": "Successive code vectors add to approxima"
+   },
+   {
+    "k": "svg.mm-svg mm-plane",
+    "own": true,
+    "gap": 396,
+    "txt": "Residual quantization in equal-scale coo"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "1"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 112,
+    "txt": "1 levels reconstruct [1, 1]. Remaining r"
+   },
+   {
+    "k": "DIV.mm-residual-stages",
+    "own": true,
+    "gap": 562,
+    "txt": "Stage 1 · book coordinates ±1Chosen loca"
+   }
+  ]
+ },
+ {
+  "i": 27,
+  "title": "Add quantized corrections and inspect the remainin",
+  "label": "Reset",
+  "tag": "BUTTON",
+  "changed": 5,
+  "max": 520,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 170,
+    "txt": "Successive code vectors add to approxima"
+   },
+   {
+    "k": "svg.mm-svg mm-plane",
+    "own": true,
+    "gap": 492,
+    "txt": "Residual quantization in equal-scale coo"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 106,
+    "txt": "3"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 16,
+    "txt": "3 levels reconstruct [0.75, 0.75]. Remai"
+   },
+   {
+    "k": "DIV.mm-residual-stages",
+    "own": true,
+    "gap": 520,
+    "txt": "Stage 1 · book coordinates ±1Chosen loca"
+   }
+  ]
+ },
+ {
+  "i": 28,
+  "title": "Hues follow level identity here: level 0 and level",
+  "label": "Time-major",
+  "tag": "BUTTON",
+  "changed": 0,
+  "max": 0,
+  "maxOut": 0,
+  "gaps": []
+ },
+ {
+  "i": 29,
+  "title": "Hues follow level identity here: level 0 and level",
+  "label": "Level-major",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 162,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 162,
+    "txt": "Two levels and three frames serialize in"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 112,
+    "txt": "6 IDs in both orders. Preserve 3 frames,"
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "title": "Hues follow level identity here: level 0 and level",
+  "label": "Reset",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 258,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 258,
+    "txt": "Two levels and three frames serialize in"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 16,
+    "txt": "6 IDs in both orders. Preserve 3 frames,"
+   }
+  ]
+ },
+ {
+  "i": 31,
+  "title": "Change frame sampling and see whether it observes ",
+  "label": "Sampling rate (frames/s) 4",
+  "tag": "INPUT",
+  "changed": 4,
+  "max": 402,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 0,
+    "txt": "Sampling instants on a two-second clip c"
+   },
+   {
+    "k": "svg.mm-svg mm-timeline",
+    "own": true,
+    "gap": 402,
+    "txt": "8 frames per second; flash sampled"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 78,
+    "txt": "8"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 344,
+    "txt": "16 sampled frames. Flash retained at 0.5"
+   }
+  ]
+ },
+ {
+  "i": 32,
+  "title": "Change frame sampling and see whether it observes ",
+  "label": "Reset",
+  "tag": "BUTTON",
+  "changed": 4,
+  "max": 498,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 206,
+    "txt": "Sampling instants on a two-second clip c"
+   },
+   {
+    "k": "svg.mm-svg mm-timeline",
+    "own": true,
+    "gap": 498,
+    "txt": "4 frames per second; flash sampled"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 106,
+    "txt": "4"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 16,
+    "txt": "8 sampled frames. Flash retained at 0.5 "
+   }
+  ]
+ },
+ {
+  "i": 33,
+  "title": "Allocate an inline input budget to text, image and",
+  "label": "Audio duration (s) 2",
+  "tag": "INPUT",
+  "changed": 3,
+  "max": 293,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 74,
+    "txt": "Exact stacked input positions compared w"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 10,
+    "txt": "10"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 293,
+    "txt": "6040 used input positions. Over budget b"
+   }
+  ]
+ },
+ {
+  "i": 34,
+  "title": "Allocate an inline input budget to text, image and",
+  "label": "2",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 197,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 170,
+    "txt": "Exact stacked input positions compared w"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 197,
+    "txt": "340 used input positions. 1708 positions"
+   }
+  ]
+ },
+ {
+  "i": 35,
+  "title": "Allocate an inline input budget to text, image and",
+  "label": "4",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 197,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 170,
+    "txt": "Exact stacked input positions compared w"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 197,
+    "txt": "640 used input positions. 1408 positions"
+   }
+  ]
+ },
+ {
+  "i": 36,
+  "title": "Allocate an inline input budget to text, image and",
+  "label": "8",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 254,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 254,
+    "txt": "Exact stacked input positions compared w"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 112,
+    "txt": "1240 used input positions. 808 positions"
+   }
+  ]
+ },
+ {
+  "i": 37,
+  "title": "Allocate an inline input budget to text, image and",
+  "label": "16",
+  "tag": "BUTTON",
+  "changed": 2,
+  "max": 254,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 254,
+    "txt": "Exact stacked input positions compared w"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 112,
+    "txt": "2440 used input positions. Over budget b"
+   }
+  ]
+ },
+ {
+  "i": 38,
+  "title": "Allocate an inline input budget to text, image and",
+  "label": "Reset",
+  "tag": "BUTTON",
+  "changed": 3,
+  "max": 350,
+  "maxOut": 0,
+  "gaps": [
+   {
+    "k": "FIGURE.mm-drawing",
+    "own": true,
+    "gap": 350,
+    "txt": "Exact stacked input positions compared w"
+   },
+   {
+    "k": "OUTPUT.",
+    "own": true,
+    "gap": 286,
+    "txt": "2"
+   },
+   {
+    "k": "P.flow-readout",
+    "own": true,
+    "gap": 16,
+    "txt": "1240 used input positions. 808 positions"
+   }
+  ]
+ }
+]

@@ -239,7 +239,7 @@ check('Reading flow: each figure comes before the prose that walks through it', 
     ['<ChannelMixFigure />', 'output A computes'],
     ['<GroupsFigure />', 'Each half of the outputs'],
     ['<SharedUpdateFigure />', 'switch the figure to'],
-    ['<PaddingStrideFigure />', 'adds a border of supplied values'],
+    ['<PaddingStrideFigure />', 'adds a border of chosen values'],
     ['<DilationRulerLab />', 'compare padding (1, 2) with (2, 1)'],
     ['<PoolingWindowsFigure />', 'Window A holds'],
     ['<PoolingRoutesLab />', 'the gradient of their sum is'],
@@ -373,7 +373,7 @@ check('Reading flow: wording survives stacked figures; Dropout notation current;
   assert.ok(labs.includes('maps.first_layer_kernels[ch]') && /firstLayer\s*\?/.test(labs), 'saved-maps kernel follows the selected first-layer channel and is shown only for first-layer maps');
   assert.ok(labs.includes('compare the printed numbers, not the shading'), 'per-grid shading scale is stated');
   assert.ok(labs.includes('All input derivatives are zero at this input'), 'all-zero local gradient is reported');
-  assert.ok(labs.includes('nothing between them was recorded'), 'recorded checkpoints are not presented as a continuous curve');
+  assert.ok(labs.includes('nothing between them was measured'), 'recorded checkpoints are not presented as a continuous curve');
   assert.ok(lesson.includes('nothing is trained in your browser'), 'recorded results are labelled as recorded');
   assert.ok(lesson.includes('the four windows do not overlap'), 'stride-2 pooling windows stated as non-overlapping');
 });

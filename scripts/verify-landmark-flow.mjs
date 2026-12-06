@@ -138,13 +138,14 @@ check('Vocabulary: operation boxes neutral; computed chips violet; input chip cy
 });
 
 // Skill-conformance correction (2026-12-03): practices 1, 2, 5 and 8 were rewritten so the body
-// no longer prints their answers, so the practice bytes are no longer pinned to the old copy.
+// no longer prints their answers, so the practice section is pinned by its own hash instead of the old copy.
 check('Lesson keeps every H2 anchor title and eight numbered practice tasks', () => {
   const before = readFileSync(`docs/teaching/deep-learning-beginner/original/before-reading-flow/${id}/${lessonPath}`, 'utf8');
   const h2 = text => [...text.matchAll(/<H2>\{"([^"]+)"\}<\/H2>/g)].map(m => m[1]);
   assert.deepEqual(h2(lesson), h2(before));
   const tail = lesson.slice(lesson.indexOf('<section className="lesson-ending lesson-ending--practice"'));
   assert.deepEqual([...tail.matchAll(/<H3>\{"(\d)\. /g)].map(m => m[1]), ['1', '2', '3', '4', '5', '6', '7', '8']);
+  assert.equal(createHash('sha256').update(tail.replace(/\r\n/g, '\n')).digest('hex'), '5227696ac81cdaaed3820a819f0ffb850b041bbe7cd12ed2829b0a7c64944786', 'practice section and endings');
 });
 
 // Skill-conformance correction (2026-12-03): the experiment was rerun locally, so the compact

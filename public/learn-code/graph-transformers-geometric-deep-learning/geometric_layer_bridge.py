@@ -1,7 +1,7 @@
-"""An invariant scalar-message network updates scalar features and 3D points.
+"""A graph layer that updates features and 3D points and follows rotations.
 
-Edges are unique directed (source, receiver) pairs without self edges.
-Requires PyTorch; no dataset, pretrained weights or fitting is needed.
+Each edge is a (source, receiver) pair. No node sends to itself.
+Needs only PyTorch: no data and no training.
 """
 import copy
 import math
@@ -26,8 +26,7 @@ class GeometricLayer(nn.Module):
                             squared_distance, attributes[:, None]), -1)
         messages = self.edge(inputs)
         coefficients = self.coefficient(messages)
-        # Each fresh accumulator belongs to this call. index_add_ accumulates
-        # repeated receivers without copying the full output for every group.
+        # index_add_ adds up all messages that go to the same receiver.
         message_sum = features.new_zeros((len(features), messages.shape[-1]))
         message_sum.index_add_(0, receiver, messages)
         displacement = torch.zeros_like(positions)
@@ -95,7 +94,7 @@ def main():
     expected = dense_reference(other,right[0],right[1],edges,right[2])
     for a,b in zip(actual, expected, strict=True):
         torch.testing.assert_close(a,b,atol=1e-12,rtol=1e-12)
-    # One scalar probe tests all input/attribute and learned parameter routes.
+    # One loss checks the gradients of all inputs and all learned numbers.
     sum(v.square().sum() for v in actual).backward()
     sum(v.square().sum() for v in expected).backward()
     for a,b in zip(left+list(layer.parameters()),right+list(other.parameters()),strict=True):
@@ -112,17 +111,18 @@ def main():
         torch.testing.assert_close(moved[0],base[0],atol=1e-12,rtol=1e-12)
         torch.testing.assert_close(moved[1],base[1]@q.T+shift,atol=1e-12,rtol=1e-12)
     print('input shapes:', tuple(features.shape),tuple(positions.shape),tuple(edges.shape))
-    print('saved rule positions:', hand_rule(positions).tolist())
-    print('learned scalar output:', base[0].tolist())
-    print('learned point output:', base[1].tolist())
-    print('dense output, all gradients and one SGD step: matched')
-    print('proper/reflected common motion: matched')
+    print('hand rule, new points:', hand_rule(positions).round(decimals=4).tolist())
+    print('layer, new features:', base[0].round(decimals=4).tolist())
+    print('layer, new points:', base[1].round(decimals=4).tolist())
+    print('pair-grid version: same output, gradients and training step')
+    print('rotation and mirror image: the output follows')
     r_i,r_j=rotation_z(90),rotation_z(-90)
     frame=frame_mix(torch.tensor([1.,0.,0.],dtype=torch.float64),
                     torch.tensor([0.,1.,0.],dtype=torch.float64),r_i,r_j,
                     torch.tensor([2.,0.,0.],dtype=torch.float64),
                     torch.tensor([0.,2.,0.],dtype=torch.float64))
-    print('frame query/key/distance/global/local:', [v.tolist() for v in frame])
+    for name, value in zip(('point A', 'point B', 'squared distance', 'mixture', 'mixture seen from frame A'), frame):
+        print(f'{name}:', value.round(decimals=4).tolist())
 
 
 if __name__ == '__main__':

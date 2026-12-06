@@ -1,33 +1,37 @@
-.lesson-flow.hyena-lesson .hy-flow-drawing{margin:1.2rem 0;padding:0;border:0;background:none;box-shadow:none;min-width:0}
-.lesson-flow.hyena-lesson .hy-flow-drawing svg{display:block;width:100%;max-width:420px;height:auto;overflow:visible}
-.lesson-flow.hyena-lesson .hy-flow-drawing text{font-family:inherit;font-size:12px}
-.lesson-flow.hyena-lesson .hy-flow-drawing text:not([fill]){fill:var(--text,#dedede)}
-.lesson-flow.hyena-lesson .hy-flow-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;align-items:start}
-.lesson-flow.hyena-lesson .hy-flow-pair .hy-flow-drawing{max-width:420px}
-.lesson-flow.hyena-lesson .hy-figure{border:0;padding:0;background:none;box-shadow:none;margin:1.3rem 0}
-.lesson-flow.hyena-lesson .hy-figure>figcaption{display:none}
-.lesson-flow.hyena-lesson .hy-tail-grid{overflow:auto;margin:1.4rem 0}
-.lesson-flow.hyena-lesson .hy-tail-row{display:flex;align-items:center;gap:0}
-.lesson-flow.hyena-lesson .hy-tail-row>span{flex:0 0 62px;text-align:center;min-height:48px;border-bottom:1px solid #333;padding:8px 0;color:#c5a5e8;font-size:.85rem}
-.lesson-flow.hyena-lesson .hy-tail-row>span:first-child{flex-basis:90px;color:var(--text,#dedede);text-align:left}
-.lesson-flow.hyena-lesson .hy-tail-row>span[data-tail=true]{background:#e6bb6020;color:#e6bb60}
-.lesson-flow.hyena-lesson .hy-tail-row>span[data-empty=true]{color:#656565}
-.lesson-flow.hyena-lesson .hy-tail-row small{display:block;color:#999}
-.lesson-flow.hyena-lesson .hy-vector-input{display:flex;flex-direction:column;gap:.4rem;min-width:0;flex:1 1 220px}
-.lesson-flow.hyena-lesson .hy-vector-input input,.lesson-flow.hyena-lesson .hy-vector-input textarea,.lesson-flow.hyena-lesson select{width:100%;color:var(--text,#dedede);background:#111;border:1px solid #555;padding:.6rem;font:inherit;border-radius:3px}
-.lesson-flow.hyena-lesson .hy-vector-input input:focus-visible,.lesson-flow.hyena-lesson select:focus-visible{outline:2px solid #e6bb60;outline-offset:3px}
-.lesson-flow.hyena-lesson .hy-result{padding:0;border:0;background:none}
-.lesson-flow.hyena-lesson .hy-control-error{color:#e6bb60}
-.lesson-flow.hyena-lesson .hy-flow-strip{margin:1rem 0;padding:0;border:0;background:none}
-.lesson-flow.hyena-lesson .hy-flow-strip>div{display:flex;flex-wrap:wrap;gap:1rem}
-.lesson-flow.hyena-lesson .hy-flow-strip span{display:grid;justify-items:center;gap:.3rem}
-.lesson-flow.hyena-lesson .hy-flow-strip b{border:1px solid;border-radius:50%;width:3rem;height:3rem;display:grid;place-items:center;font-weight:400}
-.lesson-flow.hyena-lesson .hy-dna-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:.8rem .3rem}
-.lesson-flow.hyena-lesson .hy-dna-strip>span{display:grid;justify-items:center;gap:.3rem;min-width:0}
-.lesson-flow.hyena-lesson .hy-dna-strip small{font-size:.75rem;color:#999}
-.lesson-flow.hyena-lesson .hy-dna-strip b{font-size:1rem;font-weight:400;color:#79c8e8}
-.lesson-flow.hyena-lesson .hy-dna-strip [data-changed=true] b{color:#c5a5e8;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.lesson-flow.hyena-lesson .hy-dna-strip [data-selected=true]{outline:2px solid #eee;outline-offset:2px}
-.lesson-flow.hyena-lesson .hy-dna-strip [data-boundary=true]{border-top:2px solid #eee}
-@media(max-width:680px){.lesson-flow.hyena-lesson .hy-flow-pair{grid-template-columns:1fr;gap:.4rem}}
-@media(min-width:681px){html[style*="200%"] .lesson-flow.hyena-lesson .hy-flow-pair{grid-template-columns:1fr}}
+.hyena-lesson { overflow-wrap: break-word; }
+.hyena-lesson .hy-drawing { margin: 1.4rem 0; min-width: 0; }
+.hyena-lesson .hy-drawing > svg { display: block; width: 100%; max-width: 420px; height: auto; }
+.hyena-lesson .hy-drawing > svg text { font-family: inherit; font-size: 12.4px; }
+.hyena-lesson .hy-drawing > svg text:not([fill]) { fill: #dedede; }
+.hyena-lesson .hy-title { margin: 0 0 .5rem; color: #dedede; font-size: .95rem; line-height: 1.5; }
+.hyena-lesson .hy-note { margin: .5rem 0 0; color: #b9b9b9; font-size: .9rem; line-height: 1.6; max-width: 36rem; }
+.hyena-lesson .hy-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 1.6rem; align-items: start; }
+.hyena-lesson .hy-pair > * { min-width: 0; }
+.hyena-lesson .hy-legend { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; list-style: none; padding: 0; margin: .4rem 0 0; font-size: .85rem; }
+.hyena-lesson .hy-legend li { display: flex; align-items: center; gap: .45rem; margin: 0; }
+.hyena-lesson .hy-legend svg { flex: none; width: 30px; height: 10px; }
+
+.hyena-lesson .hy-table { container-type: inline-size; margin: 1.2rem 0; }
+.hyena-lesson .hy-table-caption { margin: 0 0 .4rem; font-size: .9rem; line-height: 1.6; font-weight: 600; }
+.hyena-lesson .hy-table table { width: 100%; border-collapse: collapse; font-size: .875rem; line-height: 1.6; }
+.hyena-lesson .hy-table :is(th, td) { text-align: left; vertical-align: top; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid #393939; font-variant-numeric: tabular-nums; }
+.hyena-lesson .hy-table tbody th { font-weight: 400; }
+.hyena-lesson .hy-table thead th { overflow-wrap: normal; word-break: normal; }
+.hyena-lesson .hy-cell-label { display: none; }
+@container (max-width: 30rem) {
+  .hyena-lesson .hy-table[data-cards='true'] :is(table, tbody, tr, th, td) { display: block; }
+  .hyena-lesson .hy-table[data-cards='true'] thead { display: none; }
+  .hyena-lesson .hy-table[data-cards='true'] tr { border-bottom: 1px solid #393939; padding: .5rem 0; }
+  .hyena-lesson .hy-table[data-cards='true'] :is(th, td) { border: 0; padding: .1rem 0; }
+  .hyena-lesson .hy-table[data-cards='true'] .hy-cell-label { display: inline; color: #a8a8a8; }
+}
+
+.hyena-lesson .hy-cell-button { cursor: pointer; }
+.hyena-lesson .hy-cell-button:focus-visible { outline: 2px solid #e6bb60; outline-offset: -2px; }
+.hyena-lesson .hy-exact { margin: .7rem 0; }
+.hyena-lesson .hy-field { display: grid; gap: .3rem; min-width: 0; flex: 1 1 14rem; font-size: .9rem; color: var(--flow-muted); }
+.hyena-lesson .hy-field :is(input, select, textarea) { width: 100%; box-sizing: border-box; }
+.hyena-lesson .hy-field textarea { min-height: 4.6rem; field-sizing: content; overflow-wrap: anywhere; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .6rem; font: inherit; }
+.hyena-lesson .hy-field [role='alert'] { color: #e6bb60; }
+.hyena-lesson .hy-check { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+.hyena-lesson .hy-check input { min-height: 0; width: 1.2rem; height: 1.2rem; }

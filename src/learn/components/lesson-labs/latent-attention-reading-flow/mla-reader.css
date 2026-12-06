@@ -1,0 +1,42 @@
+/* Latent attention lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in MlaShared.jsx; every colour also has a printed name. */
+
+.mla-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.mla-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.mla-lesson .neural-equation .katex-display { margin: .7em 0; }
+.mla-lesson .mla-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.mla-lesson .mla-canvas svg { display: block; max-width: 100%; margin: 0 auto; }
+.mla-lesson .mla-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.mla-lesson .mla-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.mla-lesson .mla-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.mla-lesson .mla-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.mla-lesson .mla-key li::before { content: none; }
+.mla-lesson .mla-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.mla-lesson .mla-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.mla-lesson .mla-pick { display: grid; gap: .35rem; flex: 1 1 100%; max-width: 28rem; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.mla-lesson .flow-controls .mla-pick select { width: 100%; font-size: min(1em, 5cqi); padding-inline: .4em; }
+.mla-lesson .flow-controls button { min-height: 2.5rem; }
+
+.mla-lesson .mla-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.mla-lesson .mla-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.mla-lesson .mla-table .mla-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.mla-lesson .mla-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.mla-lesson .mla-table thead th { color: #b3ada2; }
+.mla-lesson .mla-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.mla-lesson .mla-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.mla-lesson .mla-table li::before { content: none; }
+.mla-lesson .mla-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.mla-lesson .mla-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.mla-lesson .mla-table dt { color: #b3ada2; }
+.mla-lesson .mla-table dt::after { content: ':'; }
+.mla-lesson .mla-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.mla-lesson .mla-more { margin: .6rem 0; line-height: 1.6; }
+.mla-lesson .mla-more button,
+.mla-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.mla-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.mla-lesson .neural-equation .katex-display { text-align: left; }
+
+/* The exact numbers of one row of the saved model. */
+.mla-lesson .mla-values { font-family: "JetBrains Mono", Consolas, monospace; font-size: .85rem; line-height: 1.7; margin: .5rem 0 0; color: #cfc9bd; }

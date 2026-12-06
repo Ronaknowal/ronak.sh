@@ -19,3 +19,24 @@
 .state-space-lesson.lesson-flow .neural-equation { min-width: 0; max-width: 100%; overflow-x: auto; }
 .state-space-lesson.lesson-flow .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .4rem 0; }
 .lesson-flow.state-space-lesson .ssm-prob-current { background: #baa1e3; }
+/* Words wrap only between words; a control's label wraps before its value. */
+.state-space-lesson.lesson-flow,
+.state-space-lesson.lesson-flow :is(.flow-readout, .flow-slider > span) { overflow-wrap: break-word; }
+.state-space-lesson.lesson-flow .flow-slider > span { flex-wrap: wrap; }
+.state-space-lesson.lesson-flow .state-flow-select { flex: 1 1 100%; max-width: 22rem; }
+.state-space-lesson.lesson-flow .state-flow-drawing svg text { paint-order: stroke; stroke: #0a0a0a; stroke-width: 3px; stroke-linejoin: round; }
+/* Tables: cells wrap; when that is not enough, each row becomes a labelled card. */
+.state-table { max-width: 100%; min-width: 0; margin: 1rem 0 1.5rem; }
+.state-table table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.state-table caption, .state-table-caption { text-align: left; font-weight: 600; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; }
+.state-table :is(th, td) { border-bottom: 1px solid #3a3a3a; padding: .5rem .6rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-variant-numeric: tabular-nums; }
+.state-table th { font-weight: 600; }
+.state-space-lesson .state-table ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.state-space-lesson .state-table li { border-left: 2px solid #555; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.state-table dl { margin: 0; display: grid; gap: .2rem; min-width: 0; }
+.state-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.5; min-width: 0; }
+.state-table dt { color: #b5b5b5; }
+.state-table dt::after { content: ':'; }
+.state-table dd { margin: 0; min-width: 0; }
+.state-table-more { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; }
+.state-space-lesson .state-table-more button { font: inherit; }

@@ -9,10 +9,16 @@
 }
 .attention-flow-drawing text {
   font: 14px/1.4 var(--font-mono, monospace);
+  paint-order: stroke;
+  stroke: #090a0c;
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 .attention-flow-drawing text.attention-flow-small {
-  font-size: 11px;
+  font-size: 12.5px;
 }
+.attention-flow-drawing text.attention-flow-plain { stroke: none; }
+.attention-flow-drawing tspan.attention-flow-sub { font-size: 12.5px; }
 .attention-flow-columns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
@@ -45,28 +51,69 @@
 .attention-flow-toggle { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
 .attention-flow-toggle input { width: 1.2rem; height: 1.2rem; accent-color: #e2b55a; }
 .attention-flow-field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
-.attention-flow-heatmap { display: grid; grid-template-columns: minmax(4rem, 1fr) repeat(var(--source-count), minmax(3.4rem, 1fr)); overflow-x: auto; font: .75rem/1.6 var(--font-mono, monospace); }
-.attention-flow-heatmap-row { display: contents; }
-.attention-flow-heatmap span { padding: .3rem; text-align: center; border: 1px solid #333; }
-.attention-flow-heatmap .is-selected { outline: 1px solid #eee; outline-offset: -2px; }
-.attention-flow-source-label { color: #77c8da; }
-.attention-flow-coordinate-grids { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem; }
-.attention-flow-coordinate-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); font: .7rem/1.6 var(--font-mono, monospace); }
-.attention-flow-coordinate-grid span { color: #bc9ce7; text-align: center; padding: .35rem .1rem; border: 1px solid #666; overflow-wrap: anywhere; }
-.attention-flow-coordinate-grid .is-selected { outline: 2px solid #eee; outline-offset: -2px; }
-.attention-lesson.lesson-flow .attention-flow-heatmap { max-width: 100%; width: 100%; box-sizing: border-box; }
 .attention-lesson.lesson-flow .attention-flow-token-strip { display: flex; flex-wrap: wrap; padding: 0; gap: .4rem; list-style: none; }
 .attention-flow-token-strip li { display: grid; gap: .3rem; min-width: 2rem; padding: .4rem .6rem; border: 1px solid #bc9ce7; color: #bc9ce7; text-align: center; }
 .attention-flow-token-strip.is-input li { border-color: #77c8da; color: #77c8da; }
 .attention-flow-token-strip li.is-selected { outline: 2px solid #eee; outline-offset: -2px; }
 .attention-flow-token-strip small { color: #bbb; font-size: .75rem; }
 .attention-flow-strip-label { color: #bbb; margin-bottom: .5rem; }
-.attention-flow-padding-bars { display: grid; gap: .7rem; }
-.attention-flow-padding-bars > div { display: grid; grid-template-columns: minmax(4rem, auto) minmax(3rem, 1fr) minmax(3rem, 1fr) minmax(6rem, auto); gap: .5rem; align-items: center; font: .8rem/1.6 var(--font-mono, monospace); }
-.attention-flow-padding-bars > div > div { height: 1rem; background: #222; }
-.attention-flow-padding-bars > div > div > span { display: block; height: 100%; }
-@container recurrent-attention (max-width: 31rem) {
-  .attention-flow-padding-bars > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* Narrow page with an enlarged font: compact tokens keep the source strip near its controls. */
+@media (max-width: 20em) {
+  .attention-lesson.lesson-flow .attention-flow-token-strip { gap: .2rem; margin-block: .25rem; }
+  .attention-lesson.lesson-flow .attention-flow-token-strip li { gap: 0; min-width: 1.4rem; margin: 0; padding: .1rem .2rem; line-height: 1.2; }
 }
 .attention-lesson.lesson-flow .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
-.attention-lesson.lesson-flow .attention-matrix-scroll { border: 0; }
+.attention-lesson.neural-lesson { overflow-wrap: break-word; }
+.attention-lesson .flow-controls > .attention-flow-actions { flex: 0 0 auto; }
+.attention-lesson .flow-controls > .attention-flow-field { flex: 1 1 14rem; }
+.attention-flow-field input { box-sizing: border-box; width: 100%; }
+.attention-flow-field small { color: #f6c1a4; font-size: .85rem; line-height: 1.5; }
+.attention-lesson.lesson-flow .flow-readout { overflow-wrap: break-word; }
+
+/* Topic tables: real tables while they fit, labelled cards below an em threshold. */
+.attention-lesson .attention-table { container: attentiontable / inline-size; max-width: 100%; min-width: 0; margin: 1.25rem 0 1.5rem; }
+.attention-lesson .attention-table table { width: 100%; border-collapse: collapse; font-size: .92rem; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.attention-lesson .attention-table caption { text-align: left; font-weight: 600; padding: 0 0 .55rem; line-height: 1.55; color: #ece8df; }
+.attention-lesson .attention-table :is(th, td) { text-align: left; vertical-align: top; padding: .45rem .55rem; border-bottom: 1px solid #3b3b3b; overflow-wrap: normal; word-break: normal; hyphens: manual; font-weight: 400; }
+.attention-lesson .attention-table thead th { color: #cfc9bd; font-weight: 600; }
+.attention-lesson .attention-table tbody th { color: #e8e8e8; }
+.attention-lesson .attention-table-label { display: none; color: #b3ada2; }
+.attention-lesson .attention-table-more { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: .5rem 0 0; color: #b9b9b9; }
+.attention-lesson .attention-table-more button { min-height: 44px; color: #eee; border: 1px solid #666; border-radius: 3px; background: #101010; padding: .5rem .75rem; font: inherit; cursor: pointer; }
+.attention-lesson .attention-table-more button:is(:hover, :focus-visible) { border-color: #e2b55a; color: #e2b55a; }
+.attention-lesson .attention-table-more button:focus-visible { outline: 2px solid #e2b55a; outline-offset: 3px; }
+@container attentiontable (max-width: 16em) {
+  .attention-lesson .attention-table--16 thead { display: none; }
+  .attention-lesson .attention-table--16 :is(table, tbody, tr, th, td, caption) { display: block; }
+  .attention-lesson .attention-table--16 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .attention-lesson .attention-table--16 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .attention-lesson .attention-table--16 .attention-table-label { display: inline; }
+}
+@container attentiontable (max-width: 22em) {
+  .attention-lesson .attention-table--22 thead { display: none; }
+  .attention-lesson .attention-table--22 :is(table, tbody, tr, th, td, caption) { display: block; }
+  .attention-lesson .attention-table--22 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .attention-lesson .attention-table--22 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .attention-lesson .attention-table--22 .attention-table-label { display: inline; }
+}
+@container attentiontable (max-width: 26em) {
+  .attention-lesson .attention-table--26 thead { display: none; }
+  .attention-lesson .attention-table--26 :is(table, tbody, tr, th, td, caption) { display: block; }
+  .attention-lesson .attention-table--26 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .attention-lesson .attention-table--26 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .attention-lesson .attention-table--26 .attention-table-label { display: inline; }
+}
+@container attentiontable (max-width: 30em) {
+  .attention-lesson .attention-table--30 thead { display: none; }
+  .attention-lesson .attention-table--30 :is(table, tbody, tr, th, td, caption) { display: block; }
+  .attention-lesson .attention-table--30 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .attention-lesson .attention-table--30 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .attention-lesson .attention-table--30 .attention-table-label { display: inline; }
+}
+@container attentiontable (max-width: 40em) {
+  .attention-lesson .attention-table--40 thead { display: none; }
+  .attention-lesson .attention-table--40 :is(table, tbody, tr, th, td, caption) { display: block; }
+  .attention-lesson .attention-table--40 tr { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0 0 .7rem; }
+  .attention-lesson .attention-table--40 :is(th, td) { border: 0; padding: .1rem 0; overflow-wrap: break-word; }
+  .attention-lesson .attention-table--40 .attention-table-label { display: inline; }
+}

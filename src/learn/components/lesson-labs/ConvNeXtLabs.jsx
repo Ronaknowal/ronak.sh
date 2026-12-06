@@ -75,7 +75,11 @@ export function ConvNeXtNormalizationLab() {
   return <FlowLab id="convnext-normalization" label="Compare channel normalization groups on one image">
     <ConvNeXtNormalizationDrawing locations={locations} local={local} whole={whole}/>
     <FlowControls><FlowSlider name="Location 1, channel A input" value={secondValue} onChange={setSecondValue} min={-20} max={120} step={.25}/></FlowControls>
-    <FlowReadout>Location 0 output: LayerNorm [{local.output[0].map(value => number(value)).join(', ')}]; GroupNorm [{whole.output[0].map(value => number(value)).join(', ')}]. Means: {number(local.statistics[0].mean)} and {number(local.statistics[1].mean)} per location, {number(whole.statistics[0].mean)} for the one group. Population variances: {number(local.statistics[0].variance)} and {number(local.statistics[1].variance)}, then {number(whole.statistics[0].variance)}.</FlowReadout>
+    <FlowReadout>Location 0 output: LayerNorm [{local.output[0].map(value => number(value)).join(', ')}]; GroupNorm [{whole.output[0].map(value => number(value)).join(', ')}]. Only GroupNorm shares statistics across locations.</FlowReadout>
+    <ConvNeXtTable caption="The values in each outlined group determine these statistics" headers={['Group', 'Mean', 'Population variance']} rows={[
+      ...local.statistics.map((stat, index) => [`Channel LayerNorm: location ${index}`, number(stat.mean), number(stat.variance)]),
+      ['GroupNorm: both locations', number(whole.statistics[0].mean), number(whole.statistics[0].variance)],
+    ]}/>
   </FlowLab>;
 }
 
@@ -96,7 +100,7 @@ export function ConvNeXtResponseLab() {
   const result = responseNormalize(maps, [firstScale, -.5], [0, 0]);
   return <FlowLab id="convnext-grn" label="One whole channel map changes another through a shared denominator">
     <ConvNeXtResponseDrawing maps={maps} result={result} scales={[firstScale, -.5]}/>
-    <FlowControls><FlowSlider name="Map B, second value" value={secondChannelValue} onChange={setSecondChannelValue} min={0} max={24} step={.25}/><FlowSlider name={<span>Map A scale γ<sub>A</sub></span>} value={firstScale} onChange={setFirstScale} min={-1} max={1} step={.05}/></FlowControls>
+    <FlowControls><FlowSlider name="Map B, second spatial value" value={secondChannelValue} onChange={setSecondChannelValue} min={0} max={24} step={.25}/><FlowSlider name={<span>Map A scale γ<sub>A</sub></span>} value={firstScale} onChange={setFirstScale} min={-1} max={1} step={.05}/></FlowControls>
     <FlowReadout>A's first output: <strong>{number(result.output[0][0])}</strong> = 3 × (1 + γ<sub>A</sub> × R<sub>A</sub>).</FlowReadout>
     <p className="cnx-note">A's first input stays 3. The other map changes R<sub>A</sub> through the shared mean; γ<sub>A</sub> decides how much R<sub>A</sub> matters.</p>
   </FlowLab>;
@@ -160,16 +164,16 @@ function PixelIntervention({ models }) {
   const result = useMemo(() => reconstruct(model.model_state, pixels, example.visible_patches), [model, pixels, example]);
   const row = Math.floor(selectedPixel / 8), column = selectedPixel % 8;
   const hidden = !example.visible_patches[Math.floor(row / 2)][Math.floor(column / 2)];
-  return <div className="cnx-pixel-lab cnx-pixel-edit">
-    <PixelMap main label={`Source ${example.source_id} (digit ${example.actual}): select a pixel`} values={pixels} mask={example.visible_patches} selected={selectedPixel} onSelect={setSelectedPixel}/>
-    <FlowControls><FlowSlider name={`Row ${row}, column ${column} (${hidden ? 'hidden target' : 'visible input'})`} value={pixels[row][column]} onChange={value => setPixels(current => current.map((values, y) => values.map((entry, x) => y === row && x === column ? value : entry)))} min={0} max={1} step={.0625}/><button type="button" onClick={() => setPixels(example.input)}>Restore</button></FlowControls>
+  return <div className="cnx-pixel-lab">
+    <PixelMap main label={`Editable image: source ${example.source_id}, actual digit ${example.actual}; select a pixel`} values={pixels} mask={example.visible_patches} selected={selectedPixel} onSelect={setSelectedPixel}/>
+    <FlowControls><FlowSlider name={`Row ${row}, column ${column} (${hidden ? 'hidden target' : 'visible input'})`} value={pixels[row][column]} onChange={value => setPixels(current => current.map((values, y) => values.map((entry, x) => y === row && x === column ? value : entry)))} min={0} max={1} step={.0625}/><button type="button" onClick={() => setPixels(example.input)}>Restore image</button></FlowControls>
     <FlowReadout>Hidden-pixel MSE <strong>{number(result.mse, 6)}</strong> (unedited: {number(baseline.mse, 6)}); largest output change: <strong>{number(maxDifference(result.output, baseline.output), 6)}</strong>. {hidden ? 'A hidden target enters scoring only.' : 'A visible value enters the encoder.'}</FlowReadout>
-    <div className="cnx-map-row cnx-map-three">
+    <div className="cnx-map-row">
       <PixelMap label="Model output" values={result.output}/>
-      <PixelMap label="Error²" values={result.errors}/>
-      <PixelMap label="Encoder in" values={result.visibleInput} mask={example.visible_patches}/>
+      <PixelMap label="Squared error" values={result.errors}/>
+      <PixelMap label="Encoder input" values={result.visibleInput} mask={example.visible_patches}/>
     </div>
-    <p className="cnx-note">Output is the model's reconstruction; Error² is the squared error, zero at visible pixels; Encoder in is what the encoder receives. Black = 0, amber = 1 (colour is clipped to that range; arithmetic is not). × marks a hidden pixel.</p>
+    <p className="cnx-note">Model output is the reconstruction; squared error is zero at visible pixels. Black = 0, amber = 1 (colour is clipped to that range; arithmetic is not). × marks a hidden pixel.</p>
     <details className="cnx-values"><summary>Exact values for the current state (follows the slider)</summary><ValueBlocks title="Reconstruction, rows 0–7" values={result.output}/><ValueBlocks title="Squared error; visible pixels contribute 0" values={result.errors}/></details>
   </div>;
 }

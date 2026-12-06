@@ -1,8 +1,8 @@
-"""Sparse graph mechanisms and matched PyG layers; no training dataset required.
+"""Graph layers written out and compared with PyG. No data needed.
 
-Python 3.12+, torch 2.14; optional torch-geometric 2.8.0.post1 (executed) for the library checks.
-Run --scratch-only without PyG. The default compares values, derivatives and SGD.
-Simple unweighted graph, unique (source,target) edges, no input self-loops.
+Python 3.12+ and torch 2.14. The comparison also needs torch-geometric 2.8.0.post1;
+without it, use --scratch-only.
+Each edge is a (source, target) pair. Do not add self-loops to the input.
 """
 import argparse
 import copy
@@ -142,7 +142,7 @@ def main():
         for kind in ("gcn", "sage", "gat"):
             layer = SparseGraphLayer(2, 3, kind).double()
             results[f"{name}/{kind}"] = compare(layer, features, edges, not args.scratch_only)
-    print(json.dumps({"route": "dense scratch oracle" if args.scratch_only else "PyG " + __import__("torch_geometric").__version__,
+    print(json.dumps({"route": "pair-grid version" if args.scratch_only else "PyG " + __import__("torch_geometric").__version__,
                       "torch": torch.__version__, "checks": results}, indent=2))
 
 

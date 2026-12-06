@@ -144,3 +144,26 @@ export function pointStatistics(points) {
     return { mean, standardDeviation: Math.sqrt(values.reduce((sum, value) => sum + (value - mean) ** 2, 0) / values.length), min: Math.min(...values), max: Math.max(...values) };
   });
 }
+
+// Arrow i of a numbered trace in drawing units: the flattest curve from point i to i + 1 that
+// stays inside the plot box and clears every other numbered point. Null when the ends touch.
+export function traceArrow(centres, i, { gap = 15, clear = 19, box = [35, 322, 8, 288] } = {}) {
+  const [ax, ay] = centres[i], [bx, by] = centres[i + 1], length = Math.hypot(bx - ax, by - ay);
+  if (length < 2 * gap) return null;
+  const nx = (by - ay) / length, ny = (ax - bx) / length;
+  const others = centres.filter((_, j) => j !== i && j !== i + 1);
+  let best = null;
+  for (let size = 0; size <= 150; size += 6) for (const bend of size ? [size, -size] : [0]) {
+    const cx = (ax + bx) / 2 + nx * bend, cy = (ay + by) / 2 + ny * bend;
+    const trim = (x, y) => { const d = Math.hypot(cx - x, cy - y); return [x + (cx - x) / d * gap, y + (cy - y) / d * gap]; };
+    const [sx, sy] = trim(ax, ay), [ex, ey] = trim(bx, by);
+    let room = Infinity;
+    for (let k = 0; k <= 40; k++) {
+      const t = k / 40, u = 1 - t, x = u * u * sx + 2 * u * t * cx + t * t * ex, y = u * u * sy + 2 * u * t * cy + t * t * ey;
+      room = Math.min(room, x - box[0] + clear, box[1] - x + clear, y - box[2] + clear, box[3] - y + clear, ...others.map(([px, py]) => Math.hypot(px - x, py - y)));
+    }
+    if (!best || room > best.room) best = { room, d: `M${sx} ${sy} Q${cx} ${cy} ${ex} ${ey}` };
+    if (room >= clear) return { room, d: `M${sx} ${sy} Q${cx} ${cy} ${ex} ${ey}` };
+  }
+  return best;
+}

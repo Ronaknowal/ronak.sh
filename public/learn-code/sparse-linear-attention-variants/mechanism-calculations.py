@@ -1,7 +1,7 @@
-"""Executed, offline float64 mechanism fixtures; no training or GPU benchmark.
+"""The lesson's small calculations: sparse reads, graphs, memories and samples.
 
-Run: python mechanism-calculations.py. Requires NumPy. The JSON includes
-calculated examples and practice answers; live lab results remain immediately visible.
+Run: python mechanism-calculations.py. Needs only NumPy; trains nothing.
+Writes every calculated example to mechanism-results.json.
 """
 from pathlib import Path
 import json
@@ -100,34 +100,33 @@ def convert(value):
 
 def main():
     results = {}
-    # A worked probability example, not a graded default.
     weights = np.array([.5, .25, .25]); values = np.array([2., -1., 4.])
     keep = np.array([0, 1]); reduced = weights[keep] / weights[keep].sum()
     results['removed_mass_worked'] = dict(weights=weights, values=values,
         original=float(weights @ values), selected=float(reduced @ values[keep]),
         removed_mass=.25, bound=2 * 4 * .25)
-    # Fresh I1 numerical case: original scores log(1),log(3),log(2),log(4).
-    fresh_weights = np.array([1., 3., 2., 4.]) / 10
-    fresh_values = np.array([[-2., 1.], [1., 2.], [3., -1.], [0., 4.]])
-    fresh_keep = [0, 2, 3]
-    results['removed_mass_fresh'] = dict(weights=fresh_weights, values=fresh_values,
-        keep=fresh_keep, original=fresh_weights @ fresh_values,
-        selected=(fresh_weights[fresh_keep] @ fresh_values[fresh_keep]) / .7,
+    # Four records with two-coordinate messages: scores log(1),log(3),log(2),log(4).
+    four_weights = np.array([1., 3., 2., 4.]) / 10
+    four_values = np.array([[-2., 1.], [1., 2.], [3., -1.], [0., 4.]])
+    four_keep = [0, 2, 3]
+    results['removed_mass_four_records'] = dict(weights=four_weights, values=four_values,
+        keep=four_keep, original=four_weights @ four_values,
+        selected=(four_weights[four_keep] @ four_values[four_keep]) / .7,
         removed_mass=.3, constant_value_null=[2., -1.])
     graph = {}
     for name, length, window, hub, source, target in (
         ('worked_local', 12, 3, (), 2, 11),
         ('worked_hub6', 12, 3, (6,), 2, 11),
         ('worked_hub0', 12, 3, (0,), 2, 11),
-        ('fresh_local', 10, 2, (), 1, 9),
-        ('fresh_hub4', 10, 2, (4,), 1, 9),
-        ('fresh_hub0', 10, 2, (0,), 1, 9)):
+        ('ten_local', 10, 2, (), 1, 9),
+        ('ten_hub4', 10, 2, (4,), 1, 9),
+        ('ten_hub0', 10, 2, (0,), 1, 9)):
         mask = causal_window(length, window, hub)
         graph[name] = dict(mask=mask, edges=int(mask.sum()), source=source,
                            target=target, reaches_after_two=bool(reachable(mask, 2)[target, source]))
     assert graph['worked_local']['edges'] == 33
     assert graph['worked_hub6']['reaches_after_two'] and not graph['worked_hub0']['reaches_after_two']
-    assert graph['fresh_hub4']['reaches_after_two'] and not graph['fresh_hub0']['reaches_after_two']
+    assert graph['ten_hub4']['reaches_after_two'] and not graph['ten_hub0']['reaches_after_two']
     results['graphs'] = graph
     generator = np.random.default_rng(23)
     query, key, value = generator.normal(size=(3, 7, 3))
@@ -140,9 +139,9 @@ def main():
     results['feature_worked'] = feature_read([2, 1], [[1, 0], [0, 1], [1, 1]], [[2], [-1], [3]])
     k = np.array([[1., 2.], [2., 1.], [1., 1.]])
     v = np.array([[1., -1.], [0., 2.], [3., 1.]])
-    fresh = feature_read([1, 3], k, v)
+    baseline = feature_read([1, 3], k, v)
     changed = v.copy(); changed[2] = [-1, 3]
-    results['feature_fresh'] = dict(query=[1, 3], keys=k, values=v, baseline=fresh,
+    results['feature_three_records'] = dict(query=[1, 3], keys=k, values=v, baseline=baseline,
         changed_values=changed, changed=feature_read([1, 3], k, changed),
         constant_null=feature_read([1, 3], k, np.tile([2., -2.], (3, 1))),
         evict_first=feature_read([1, 3], k[1:], v[1:]))
@@ -153,15 +152,15 @@ def main():
         full_output=5., prefix0_output=.5, changed_future_output=1.)
     coefficients = np.array([.25, .5, 0, .25]); values = np.array([4., -2., 3., 8.])
     changed = values.copy(); changed[3] = -4
-    results['projection_fresh'] = dict(coefficients=coefficients, values=values,
+    results['projection_four_records'] = dict(coefficients=coefficients, values=values,
         changed_values=changed, full_output=float(coefficients @ values),
         changed_full_output=float(coefficients @ changed), prefix1_output=float(coefficients[:2] @ values[:2]))
     diagonal = np.eye(8, dtype=bool)
     scattered = np.zeros((8, 8), bool); scattered[np.arange(8), 2*np.arange(8) % 8] = True
     results['tiles_worked'] = dict(diagonal=occupied_tiles(diagonal), scattered=occupied_tiles(scattered))
-    fresh_a = np.zeros((8, 8), bool); fresh_a[:4, :2] = True
-    fresh_b = np.zeros((8, 8), bool); fresh_b[np.arange(8), (3*np.arange(8)) % 8] = True
-    results['tiles_fresh'] = dict(clustered=occupied_tiles(fresh_a), dispersed=occupied_tiles(fresh_b))
+    clustered = np.zeros((8, 8), bool); clustered[:4, :2] = True
+    dispersed = np.zeros((8, 8), bool); dispersed[np.arange(8), (3*np.arange(8)) % 8] = True
+    results['tiles_shifted'] = dict(clustered=occupied_tiles(clustered), dispersed=occupied_tiles(dispersed))
     # Small Nyström example; the pseudoinverse also supports singular matrices.
     q = np.array([[1., 0.], [0., 1.], [1., 1.], [-1., 0.]])
     k = np.array([[1., 1.], [2., 0.], [0., -1.], [-1., 1.]])
@@ -180,32 +179,26 @@ def main():
     for block in orthogonal.reshape(3, 4, 4):
         unit = block / np.linalg.norm(block, axis=1, keepdims=True)
         assert np.allclose(unit @ unit.T, np.eye(4), atol=1e-14)
-    results['random_features'] = dict(orthogonal_projection=orthogonal,
+    results['gaussian_sampler'] = dict(orthogonal_projection=orthogonal,
         fixed_radius_1d_expectation=math.exp(-1)*math.cosh(2), gaussian_1d_expectation=math.e,
         iid_variance_x1_y1_m64=math.exp(2)*math.expm1(4)/64)
-    # Fresh gated random-feature operator, not the manuscript's trained-head data.
+    # Random features on four small records.
     query = np.array([[.1, .4], [.6, -.2], [-.3, .7], [.2, .5]])
     key = np.array([[.4, -.1], [.2, .8], [-.5, .3], [.6, .2]])
     value = np.array([[1., 0.], [-1., 2.], [3., 1.], [0., -2.]])
     exact = row_softmax(np.where(np.tri(4, dtype=bool), query @ key.T, -np.inf)) @ value
     projections = np.random.default_rng(5).normal(size=(64, 2))
     changed_key = key.copy(); changed_key[1] = [-.4, 1.2]
-    results['random_features_fresh'] = dict(query_scaled=query, key_scaled=key, value=value,
+    results['random_features'] = dict(query_scaled=query, key_scaled=key, value=value,
         projections=projections, reference_output=exact,
         m8=positive_random_attention(query, key, value, projections[:8])[0],
         m64=positive_random_attention(query, key, value, projections)[0],
         changed_key=changed_key,
         changed_m8=positive_random_attention(query, changed_key, value, projections[:8])[0],
         constant_value_null=positive_random_attention(query, key, np.tile([2., -1.], (4, 1)), projections[:8])[0])
-    # Independent practice answers, different from both explanations and labs.
-    results['practice'] = dict(window_L20_W4_edges=int(causal_window(20, 4).sum()),
-        feature=feature_read([2, 1], [[1, 2], [3, 1]], [[-2], [4]]),
-        cache_dense_L2048_H4_d16_bytes=2048*4*16*2*4,
-        cache_kernel_H4_m24_dv16_bytes=4*24*17*4,
-        cache_window_H4_W32_d16_bytes=4*32*16*2*4)
     (ROOT / 'mechanism-results.json').write_text(json.dumps(convert(results), separators=(',', ':')), encoding='utf-8')
-    print('PASS: gathered sparse equality, causal graph reach, state reads and controls, projection leakage, tile counts, Gaussian-marginal sampler and fresh gated fixtures.')
-    print(json.dumps(convert({key: results[key] for key in ('feature_fresh','projection_fresh','tiles_fresh','practice')}), indent=2))
+    print('PASS: gathered sparse equality, causal graph reach, state reads and controls, projection leakage, tile counts, Gaussian-marginal sampler and random features.')
+    print('Wrote mechanism-results.json')
 
 
 if __name__ == '__main__':

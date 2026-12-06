@@ -6,14 +6,14 @@
     "record": "docs/teaching/skill-conformance-review/loss-functions-ce-mse-focal-contrastive-triplet/review.md",
     "content": {
       "status": "complete",
-      "completedAt": "2026-12-03T16:40:38.657766+00:00",
+      "completedAt": "2026-12-04T06:35:06.366438+00:00",
       "manuscript": "src/learn/data/topics/loss-functions-ce-mse-focal-contrastive-triplet.jsx",
       "visualSpecifications": "src/learn/components/lesson-labs/LossIntuitionFigures.jsx",
       "files": {
         "src/learn/data/topics/loss-functions-ce-mse-focal-contrastive-triplet.jsx": "7a4703d35ec87fa08acadefe615d61a03a1246669e1bf830a740a28a7d671b8a",
-        "src/learn/components/lesson-labs/LossFunctionsLabs.jsx": "7ae8214c4bf7d97a73216491c544fbb8f929457279502f92dd4aff2f419e0b3b",
+        "src/learn/components/lesson-labs/LossFunctionsLabs.jsx": "aa733c4781c73787ae62abf0c2716d1ebdcbaa56879dd747a91eb9a5d7a27976",
         "src/learn/components/lesson-labs/LossIntuitionFigures.jsx": "83a337ea64f3d6edf1b211a1af7eef47e76f75f8777e0167edf01d85f3a68113",
-        "src/learn/components/lesson-labs/loss-functions-labs.css": "a9719c029c1f0a9dbecc5a6cf5d002af4ad8e8c767916dd19e869e1934674524",
+        "src/learn/components/lesson-labs/loss-functions-labs.css": "5aab2ca61c0b4f4ca536238cfcc4bed4729e2217228df5a63e40003badf09455",
         "src/learn/components/lesson-labs/loss-intuition.css": "2c87110c03e9aee904bfc287a6e814c76861d1c6236930352f408d0604d9ece9",
         "src/learn/data/loss-functions-models.js": "2e4969229d51448df23dc4143e9c3f3a4be38a73b1c394080f28370ad2f8a780",
         "src/learn/data/loss-functions-measurements.js": "a393eb293a42b7bf9cdfc5011bc1b9076060037d591bf885b9378650b7942ae5",

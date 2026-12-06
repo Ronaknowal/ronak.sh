@@ -1,6 +1,6 @@
 """Train a small patch Transformer with dense or sparse expert FFNs."""
 from pathlib import Path
-import csv, copy, hashlib, json
+import csv, copy, hashlib, json, platform
 import numpy as np
 import torch
 from torch import nn
@@ -136,7 +136,7 @@ def run_study():
                                 curve=curve,measurements=measurements))
             print(key, selected_step, measurements["assessment"]["correct"], flush=True)
     (HERE/"fitted-models.json").write_text(json.dumps(fits,separators=(",",":"))+"\n")
-    output=dict(python="3.12.14",numpy=np.__version__,torch=torch.__version__,
+    output=dict(python=platform.python_version(),numpy=np.__version__,torch=torch.__version__,
                 data_sha256=hashlib.sha256((HERE/"optical-digits.csv").read_bytes()).hexdigest(),runs=results)
     (HERE/"study-results.json").write_text(json.dumps(output,indent=2)+"\n")
 

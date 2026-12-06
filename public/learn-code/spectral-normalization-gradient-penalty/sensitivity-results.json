@@ -25,7 +25,7 @@
         0.3333333333333333
       ]
     ],
-    "fresh_matrix": [
+    "second_matrix": [
       [
         2.0,
         1.0
@@ -35,7 +35,7 @@
         1.0
       ]
     ],
-    "fresh_singular_values": [
+    "second_singular_values": [
       2.2882456112707374,
       0.8740320488976421
     ]
@@ -585,9 +585,9 @@
     "outside_point": 2,
     "outside_gradient": 5,
     "outside_unit_penalty": 16,
-    "fresh_knot": 2,
-    "fresh_probe": 1.5,
-    "fresh_probe_gradient": 1
+    "second_knot": 2,
+    "second_probe": 1.5,
+    "second_probe_gradient": 1
   },
   "batch": {
     "jacobian": [
@@ -667,7 +667,7 @@
       1.0
     ]
   },
-  "fresh_investigations": {
+  "more_examples": {
     "convolution_normalized_norm": 1.1832159566199232,
     "moved_probe_penalty": 10.666666666666666,
     "margin_input": [
