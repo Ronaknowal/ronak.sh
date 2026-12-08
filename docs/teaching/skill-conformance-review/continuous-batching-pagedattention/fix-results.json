@@ -1,0 +1,56 @@
+{
+ "served": "vite preview of dist-fix-llm28 on port 7150, Edge persistent profile with 32 px default font (html 32px), viewports 390x844, 768x1024, 1280x900",
+ "controlDistance": {
+  "390": {
+   "viewport": 844,
+   "controls": 110,
+   "measured": 108,
+   "overLimit": 0,
+   "maxGap": 788,
+   "maxAt": "Workloadeight requestsequal lengthsone request",
+   "pageErrors": 0
+  },
+  "768": {
+   "viewport": 1024,
+   "controls": 110,
+   "measured": 108,
+   "overLimit": 0,
+   "maxGap": 801,
+   "maxAt": "Iteration index: 0",
+   "pageErrors": 0
+  },
+  "1280": {
+   "viewport": 900,
+   "controls": 110,
+   "measured": 108,
+   "overLimit": 0,
+   "maxGap": 762,
+   "maxAt": "mutate, then refuse",
+   "pageErrors": 0
+  }
+ },
+ "remountSafeDataFigures390": {
+  "controls": 7,
+  "maxGap": 523
+ },
+ "labelCheck": {
+  "390": "0 issues, 31 labs swept",
+  "768": "0 issues",
+  "1280": "0 issues"
+ },
+ "minLabelPx": "no drawing label below 12 px at 390, 768 or 1280 (minfont3)",
+ "textScan": {
+  "390": "page overflow 0; 13 selects, 0 clipped; only intended splits after slashes/hyphens",
+  "768": "overflow 0; selects clipped 0",
+  "1280": "overflow 0; selects clipped 0",
+  "1280@16px": "overflow 0; selects clipped 0"
+ },
+ "practiceLeakCheck": "practice-leak-check.py: 0 hits over 32 sources",
+ "programmeReruns": {
+  "python": "3.12.8",
+  "numpy": "2.4.4",
+  "iteration_scheduler.py": "stdout identical to saved result minus the removed transfer case",
+  "shared_pool.py": "stdout identical to saved result minus the (7,5) and (8,8) cases",
+  "serving_simulation.py": "cases identical except the reworded scope string"
+ }
+}

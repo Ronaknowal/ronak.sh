@@ -10,7 +10,7 @@ const folder='docs/teaching/llm-architecture-training/decoding-strategies-greedy
 const manuscriptSource = `${folder}/runtime-review-successor/lesson.md`;
 const raw=fs.readFileSync(manuscriptSource,'utf8');
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
-const expected='9d487b60ce5ce0e6b16af259d5689525c289e392f33b5649bfa76fe2e2360a89';
+const expected='059983623f6fdb2af91b796a406f452557d5e64a5b7b31c3186f897a060dbeb3';
 if(hash(raw)!==expected)throw Error('Frozen manuscript changed');
 if(!fs.existsSync(`${folder}/content-acceptance.json`))throw Error('Content acceptance required');
 const normalized=raw.replaceAll('\r\n','\n');
@@ -48,7 +48,7 @@ for(const match of practices) for(const i of [3,4,5]) {
  match[i]=after;
 }
 fs.writeFileSync(`${folder}/runtime-paint-correction/practice-spacing.json`,JSON.stringify({manuscript:expected,changes:spacingChanges,rule:'Whitespace only in explicitly listed practice literals; no manuscript mutation.'},null,2)+'\n');
-if(figures.length!==30||programs.length!==9||practices.length!==18)throw Error('Incomplete contracts');
+if(figures.length!==30||programs.length!==8||practices.length!==18)throw Error('Incomplete contracts');
 const replacements=[];
 let compatible=normalized;
 for(const match of figures){const marker=`<!-- ${match[1]} -->`;compatible=compatible.replace(match[0],marker);replacements.push([marker,`<${match[2]} />`]);}
@@ -57,6 +57,8 @@ for(const match of practices){const marker=`<!-- PRACTICE ${match[1]} -->`;compa
 // Resolve stable lesson IDs into the actual reader route, retaining fragments.
 compatible=compatible.replace(/\]\(\/learn\/([^/)#?]+)(#[^)]*)?\)/g,(_,id,fragment='')=>`](/learn/path/full-curriculum/${id}?module=large-language-models${fragment})`);
 let body=renderPreparedLesson(compatible,{replacements,opening:[['The prerequisite is','prerequisites']],endings:[{title:'18. Practice',level:'H2',kind:'practice'},{title:'19. Programs and evidence',level:'H2',kind:'resources'},{title:'20. Sources and next steps',level:'H2',kind:'references'},{title:'What to carry forward',level:'H3',kind:'next'},{title:'Ready to continue',level:'H3',kind:'next'}]}).jsx;
+// Long identifiers in inline code may break only after an underscore or dot.
+body=body.replace(/<code>\{("[^"]*")\}<\/code>/g,(whole,literal)=>{const value=JSON.parse(literal);if(value.length<18||!/[_.]/.test(value))return whole;return `<code>${value.split(/(?<=[_.])/).map(part=>`{${JSON.stringify(part)}}`).join('<wbr />')}</code>`;});
 const headings=[...normalized.matchAll(/^## (.+)$/gm)].map(m=>m[1]);
 const aliases=JSON.parse(fs.readFileSync(`${folder}/legacy-aliases.json`,'utf8'));
 for(const [id,n] of Object.entries(aliases)){const heading=`<H2>{${JSON.stringify(headings[n-1])}}</H2>`;if(!body.includes(heading))throw Error(`Missing alias ${id}`);body=body.replace(heading,`<span id=${JSON.stringify(id)} aria-hidden="true"/>${heading}`);}
@@ -80,4 +82,4 @@ fs.writeFileSync(`${folder}/renderer-receipt.json`,JSON.stringify({manuscriptSou
 for(const file of ['src/learn/data/decoding-strategies-models.js',...['DecodingElements','DecodingFoundations','DecodingFilters','DecodingSearch','DecodingEvidence','DecodingStrategiesFlow'].map(n=>`src/learn/components/lesson-labs/${n}.jsx`)]){
   const text=fs.readFileSync(file,'utf8');parse(text,{sourceType:'module',plugins:['jsx']});fs.writeFileSync(file,await format(text,{parser:'babel',plugins:[babel,estree],singleQuote:true,printWidth:100}));
 }
-console.log(JSON.stringify({figures:30,programs:9,practice:18,hash:hash(formatted)}));
+console.log(JSON.stringify({figures:30,programs:8,practice:18,hash:hash(formatted)}));

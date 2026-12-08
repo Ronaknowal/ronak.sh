@@ -1,0 +1,3235 @@
+{
+ "width": 1280,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "Position 0: piece ĠâĢľ, ID 773",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Position 1: piece What, ID 1276",
+   "changed": 2,
+   "worst": {
+    "gap": 281,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Position 2: piece Ġa, ID 247",
+   "changed": 2,
+   "worst": {
+    "gap": 281,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Position 3: piece Ġcurious, ID 14338",
+   "changed": 2,
+   "worst": {
+    "gap": 281,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Position 4: piece Ġfeeling, ID 5471",
+   "changed": 2,
+   "worst": {
+    "gap": 281,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Position 5: piece !âĢĿ, ID 11602",
+   "changed": 2,
+   "worst": {
+    "gap": 281,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 6,
+   "tag": "BUTTON:button",
+   "label": "Position 6: piece Ġsaid, ID 753",
+   "changed": 2,
+   "worst": {
+    "gap": 281,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 7,
+   "tag": "BUTTON:button",
+   "label": "Position 7: piece ĠAlice, ID 16922",
+   "changed": 2,
+   "worst": {
+    "gap": 281,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 8,
+   "tag": "BUTTON:button",
+   "label": "Position 8: piece ;, ID 28",
+   "changed": 2,
+   "worst": {
+    "gap": 281,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 9,
+   "tag": "BUTTON:button",
+   "label": "Position 9: piece ĠâĢľ, ID 773",
+   "changed": 2,
+   "worst": {
+    "gap": 187,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 10,
+   "tag": "BUTTON:button",
+   "label": "Position 10: piece I, ID 42",
+   "changed": 2,
+   "worst": {
+    "gap": 187,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 11,
+   "tag": "BUTTON:button",
+   "label": "Position 11: piece Ġmust, ID 1364",
+   "changed": 2,
+   "worst": {
+    "gap": 187,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 12,
+   "tag": "BUTTON:button",
+   "label": "Position 12: piece Ġbe, ID 320",
+   "changed": 2,
+   "worst": {
+    "gap": 187,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 13,
+   "tag": "BUTTON:button",
+   "label": "Position 13: piece Ġshutting, ID 40806",
+   "changed": 2,
+   "worst": {
+    "gap": 187,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 14,
+   "tag": "BUTTON:button",
+   "label": "Position 14: piece Ġup, ID 598",
+   "changed": 2,
+   "worst": {
+    "gap": 187,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 15,
+   "tag": "BUTTON:button",
+   "label": "Position 15: piece Ġlike, ID 751",
+   "changed": 2,
+   "worst": {
+    "gap": 187,
+    "k": "P.cost-readout",
+    "txt": "Whole text: 80 code points; 88 UTF-8 bytes; 19 tokenizer IDs",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 16,
+   "tag": "BUTTON:button",
+   "label": "D01 reset scenario",
+   "changed": 3,
+   "worst": {
+    "gap": 309,
+    "k": "BLOCKQUOTE.cost-text",
+    "txt": " “What a curious feeling!” said Alice; “I must be shutting u",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D01: Text bytes and token objects",
+   "li": 0,
+   "ci": 17,
+   "tag": "SELECT:select-one",
+   "label": "Saved inputAlice-1Alice-2Alice-3Alice-4Empty textUnicode exa",
+   "changed": 81,
+   "worst": {
+    "gap": 306,
+    "k": "BLOCKQUOTE.cost-text",
+    "txt": "And so it was indeed: she was now only ten inches high, and ",
+    "action": "set 1"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D02: Disjoint bill categories",
+   "li": 1,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D02 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D02: Disjoint bill categories",
+   "li": 1,
+   "ci": 1,
+   "tag": "INPUT:number",
+   "label": "Uncached input",
+   "changed": 16,
+   "worst": {
+    "gap": 526,
+    "k": "DIV.cost-bar-head",
+    "txt": "Uncached input: 0 × $2/M0 USD",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D02: Disjoint bill categories",
+   "li": 1,
+   "ci": 2,
+   "tag": "INPUT:number",
+   "label": "Five-minute creation",
+   "changed": 11,
+   "worst": {
+    "gap": 448,
+    "k": "DIV.cost-bar-head",
+    "txt": "Five-minute creation: 3 × $2.5/M0.0000075 USD",
+    "action": "set 3"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D02: Disjoint bill categories",
+   "li": 1,
+   "ci": 3,
+   "tag": "INPUT:number",
+   "label": "One-hour creation",
+   "changed": 11,
+   "worst": {
+    "gap": 370,
+    "k": "DIV.cost-bar-head",
+    "txt": "One-hour creation: 3 × $4/M0.000012 USD",
+    "action": "set 3"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D02: Disjoint bill categories",
+   "li": 1,
+   "ci": 4,
+   "tag": "INPUT:number",
+   "label": "Cache read",
+   "changed": 11,
+   "worst": {
+    "gap": 398,
+    "k": "DIV.cost-bar-head",
+    "txt": "Cache read: 3 × $0.1/M0.0000003 USD",
+    "action": "set 3"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D02: Disjoint bill categories",
+   "li": 1,
+   "ci": 5,
+   "tag": "INPUT:number",
+   "label": "Output",
+   "changed": 16,
+   "worst": {
+    "gap": 320,
+    "k": "DIV.cost-bar-head",
+    "txt": "Output: 0 × $10/M0 USD",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D03: Prefill and dependent decode work",
+   "li": 2,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D03 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D03: Prefill and dependent decode work",
+   "li": 2,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Work shape = Long input / short output",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D03: Prefill and dependent decode work",
+   "li": 2,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Work shape = Short input / long output",
+   "changed": 2,
+   "worst": {
+    "gap": 250,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Causal grid with 2 prefill query rows and 15 decode rows, be",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D03: Prefill and dependent decode work",
+   "li": 2,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Work shape = Zero emitted output",
+   "changed": 2,
+   "worst": {
+    "gap": 313,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Causal grid with 16 prefill query rows and 0 decode rows, be",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D04: Occupied and reserved device time",
+   "li": 3,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D04 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D04: Occupied and reserved device time",
+   "li": 3,
+   "ci": 1,
+   "tag": "INPUT:number",
+   "label": "Active hours",
+   "changed": 23,
+   "worst": {
+    "gap": 222,
+    "k": "DIV.cost-strip",
+    "txt": "",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D04: Occupied and reserved device time",
+   "li": 3,
+   "ci": 2,
+   "tag": "INPUT:number",
+   "label": "Devices",
+   "changed": 36,
+   "worst": {
+    "gap": 534,
+    "k": "DIV.cost-strip",
+    "txt": "",
+    "action": "set 8"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D04: Occupied and reserved device time",
+   "li": 3,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Billing assumption = 720-hour reservation",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D04: Occupied and reserved device time",
+   "li": 3,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Billing assumption = Active hours only",
+   "changed": 1,
+   "worst": {
+    "gap": 32,
+    "k": "P.cost-readout",
+    "txt": "2 devices × 80 billable hours × $4.29 = $686.4.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D05: Parameter elements occupy byte cells",
+   "li": 4,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D05 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D05: Parameter elements occupy byte cells",
+   "li": 4,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Stored parameters = 7 billion",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D05: Parameter elements occupy byte cells",
+   "li": 4,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Stored parameters = 70 billion",
+   "changed": 10,
+   "worst": {
+    "gap": 364,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "14 tiles of one billion elements, each with 2 byte cells",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D05: Parameter elements occupy byte cells",
+   "li": 4,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Stored parameters = Zero",
+   "changed": 8,
+   "worst": {
+    "gap": 368,
+    "k": "SPAN.cost-empty-region",
+    "txt": "Zero stored elements: empty weight extent",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D05: Parameter elements occupy byte cells",
+   "li": 4,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Element bytes = 1 byte",
+   "changed": 2,
+   "worst": {
+    "gap": 385,
+    "k": "P.cost-axis",
+    "txt": "Each tile = one billion elements; small squares = bytes per ",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D05: Parameter elements occupy byte cells",
+   "li": 4,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Element bytes = 2 bytes",
+   "changed": 2,
+   "worst": {
+    "gap": 385,
+    "k": "P.cost-axis",
+    "txt": "Each tile = one billion elements; small squares = bytes per ",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D05: Parameter elements occupy byte cells",
+   "li": 4,
+   "ci": 6,
+   "tag": "BUTTON:button",
+   "label": "Element bytes = 4 bytes",
+   "changed": 2,
+   "worst": {
+    "gap": 385,
+    "k": "P.cost-axis",
+    "txt": "Each tile = one billion elements; small squares = bytes per ",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D05: Parameter elements occupy byte cells",
+   "li": 4,
+   "ci": 7,
+   "tag": "BUTTON:button",
+   "label": "Parameter evidence = Known count",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D05: Parameter elements occupy byte cells",
+   "li": 4,
+   "ci": 8,
+   "tag": "BUTTON:button",
+   "label": "Parameter evidence = Unknown count",
+   "changed": 3,
+   "worst": {
+    "gap": 282,
+    "k": "DIV.cost-unknown",
+    "txt": "Unknown weight extent",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D06 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "KV heads = 1",
+   "changed": 2,
+   "worst": {
+    "gap": 174,
+    "k": "P.cost-readout",
+    "txt": "2 tensors × 32 layers × 1 KV heads × 128 width × 16,384 tota",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "KV heads = 4",
+   "changed": 2,
+   "worst": {
+    "gap": 174,
+    "k": "P.cost-readout",
+    "txt": "2 tensors × 32 layers × 4 KV heads × 128 width × 16,384 tota",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "KV heads = 8",
+   "changed": 2,
+   "worst": {
+    "gap": 174,
+    "k": "P.cost-readout",
+    "txt": "2 tensors × 32 layers × 8 KV heads × 128 width × 16,384 tota",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "KV heads = 32",
+   "changed": 3,
+   "worst": {
+    "gap": 189,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "K and V for one layer of request A: 32 KV heads, 4096 positi",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Query heads (not stored) = 32",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 6,
+   "tag": "BUTTON:button",
+   "label": "Query heads (not stored) = 64",
+   "changed": 1,
+   "worst": {
+    "gap": 174,
+    "k": "P.cost-readout",
+    "txt": "2 tensors × 32 layers × 32 KV heads × 128 width × 16,384 tot",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 7,
+   "tag": "BUTTON:button",
+   "label": "Lengths = Equal",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 8,
+   "tag": "BUTTON:button",
+   "label": "Lengths = Four unequal",
+   "changed": 1,
+   "worst": {
+    "gap": 32,
+    "k": "P.cost-readout",
+    "txt": "Four requests: A 4,096 + B 2,048 + C 1,024 + D 512 = 7,680 p",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 9,
+   "tag": "INPUT:number",
+   "label": "Positions per request",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D06: KV tensor axes",
+   "li": 5,
+   "ci": 10,
+   "tag": "INPUT:number",
+   "label": "Requests",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D07: Whole caches fit within device bytes",
+   "li": 6,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D07 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D07: Whole caches fit within device bytes",
+   "li": 6,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "undefined = Last fitting count",
+   "changed": 19,
+   "worst": {
+    "gap": 346,
+    "k": "P.cost-readout",
+    "txt": "23,516,192,768 occupied bytes: fits. 536,870,912 bytes per r",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D07: Whole caches fit within device bytes",
+   "li": 6,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "undefined = First overflowing count",
+   "changed": 27,
+   "worst": {
+    "gap": 346,
+    "k": "P.cost-readout",
+    "txt": "24,053,063,680 occupied bytes: does not fit. 536,870,912 byt",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D07: Whole caches fit within device bytes",
+   "li": 6,
+   "ci": 3,
+   "tag": "INPUT:number",
+   "label": "Concurrent requests",
+   "changed": 84,
+   "worst": {
+    "gap": 249,
+    "k": "DIV.cost-strip",
+    "txt": "",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D07: Whole caches fit within device bytes",
+   "li": 6,
+   "ci": 4,
+   "tag": "INPUT:number",
+   "label": "Context positions",
+   "changed": 76,
+   "worst": {
+    "gap": 249,
+    "k": "DIV.cost-strip",
+    "txt": "",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D08: Resident and active expert parameters",
+   "li": 7,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "Expert 1: 6B resident parameters, same device",
+   "changed": 1,
+   "worst": {
+    "gap": 356,
+    "k": "P.cost-readout",
+    "txt": "Resident: 1B + 4 × 6B = 25B parameters = 50 GB at two bytes.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D08: Resident and active expert parameters",
+   "li": 7,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Expert 2: 6B resident parameters, same device",
+   "changed": 1,
+   "worst": {
+    "gap": 356,
+    "k": "P.cost-readout",
+    "txt": "Resident: 1B + 4 × 6B = 25B parameters = 50 GB at two bytes.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D08: Resident and active expert parameters",
+   "li": 7,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Expert 3: 6B resident parameters, same device",
+   "changed": 1,
+   "worst": {
+    "gap": 208,
+    "k": "P.cost-readout",
+    "txt": "Resident: 1B + 4 × 6B = 25B parameters = 50 GB at two bytes.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D08: Resident and active expert parameters",
+   "li": 7,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Expert 4: 6B resident parameters, same device",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D08: Resident and active expert parameters",
+   "li": 7,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "D08 reset scenario",
+   "changed": 2,
+   "worst": {
+    "gap": 88,
+    "k": "P.cost-readout",
+    "txt": "Resident: 1B + 4 × 6B = 25B parameters = 50 GB at two bytes.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D08: Resident and active expert parameters",
+   "li": 7,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Placement = One placement",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D08: Resident and active expert parameters",
+   "li": 7,
+   "ci": 6,
+   "tag": "BUTTON:button",
+   "label": "Placement = Split across devices",
+   "changed": 6,
+   "worst": {
+    "gap": 348,
+    "k": "SPAN.",
+    "txt": "device A",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D08: Resident and active expert parameters",
+   "li": 7,
+   "ci": 7,
+   "tag": "BUTTON:button",
+   "label": "undefined = One selected expert",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 18,
+   "tag": "BUTTON:button",
+   "label": "Y · 2×4 row 1, column 1: 7",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 19,
+   "tag": "BUTTON:button",
+   "label": "Y · 2×4 row 1, column 2: 5",
+   "changed": 2,
+   "worst": {
+    "gap": 194,
+    "k": "P.cost-readout",
+    "txt": "Y[0,1] = 1×0 + 2×1 + 3×1 = 5. Nominal multiply/add operation",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 20,
+   "tag": "BUTTON:button",
+   "label": "Y · 2×4 row 1, column 3: -1",
+   "changed": 2,
+   "worst": {
+    "gap": 194,
+    "k": "P.cost-readout",
+    "txt": "Y[0,2] = 1×1 + 2×-1 + 3×0 = -1. Nominal multiply/add operati",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 21,
+   "tag": "BUTTON:button",
+   "label": "Y · 2×4 row 1, column 4: 9",
+   "changed": 2,
+   "worst": {
+    "gap": 194,
+    "k": "P.cost-readout",
+    "txt": "Y[0,3] = 1×2 + 2×2 + 3×1 = 9. Nominal multiply/add operation",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 22,
+   "tag": "BUTTON:button",
+   "label": "Y · 2×4 row 2, column 1: 0",
+   "changed": 3,
+   "worst": {
+    "gap": 154,
+    "k": "P.cost-readout",
+    "txt": "Y[1,0] = 2×1 + 0×0 + -1×2 = 0. Nominal multiply/add operatio",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 23,
+   "tag": "BUTTON:button",
+   "label": "Y · 2×4 row 2, column 2: -1",
+   "changed": 2,
+   "worst": {
+    "gap": 154,
+    "k": "P.cost-readout",
+    "txt": "Y[1,1] = 2×0 + 0×1 + -1×1 = -1. Nominal multiply/add operati",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 24,
+   "tag": "BUTTON:button",
+   "label": "Y · 2×4 row 2, column 3: 2",
+   "changed": 2,
+   "worst": {
+    "gap": 154,
+    "k": "P.cost-readout",
+    "txt": "Y[1,2] = 2×1 + 0×-1 + -1×0 = 2. Nominal multiply/add operati",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 25,
+   "tag": "BUTTON:button",
+   "label": "Y · 2×4 row 2, column 4: 3",
+   "changed": 2,
+   "worst": {
+    "gap": 154,
+    "k": "P.cost-readout",
+    "txt": "Y[1,3] = 2×2 + 0×2 + -1×1 = 3. Nominal multiply/add operatio",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 26,
+   "tag": "BUTTON:button",
+   "label": "D09 reset scenario",
+   "changed": 4,
+   "worst": {
+    "gap": 200,
+    "k": "DIV.cost-matrix-grid",
+    "txt": "1020111-10221",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 27,
+   "tag": "BUTTON:button",
+   "label": "Input rows = Two rows",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 28,
+   "tag": "BUTTON:button",
+   "label": "Input rows = Eight rows",
+   "changed": 5,
+   "worst": {
+    "gap": 396,
+    "k": "SPAN.",
+    "txt": "X · 8×3",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D09: Matrix products and compulsory traffic",
+   "li": 8,
+   "ci": 29,
+   "tag": "BUTTON:button",
+   "label": "Input rows = Zero rows",
+   "changed": 7,
+   "worst": {
+    "gap": 112,
+    "k": "SPAN.",
+    "txt": "X · 0×3",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D10: Shared projection weights and private history",
+   "li": 9,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D10 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D10: Shared projection weights and private history",
+   "li": 9,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Decode batch = One request",
+   "changed": 1,
+   "worst": {
+    "gap": 189,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Shared W read by 16 prefill rows and by 1 decode requests, e",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D10: Shared projection weights and private history",
+   "li": 9,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Decode batch = Four requests",
+   "changed": 1,
+   "worst": {
+    "gap": 189,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Shared W read by 16 prefill rows and by 4 decode requests, e",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D10: Shared projection weights and private history",
+   "li": 9,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Cached positions = 16",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D10: Shared projection weights and private history",
+   "li": 9,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Cached positions = 32",
+   "changed": 3,
+   "worst": {
+    "gap": 300,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Shared W read by 16 prefill rows and by 4 decode requests, e",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D10: Shared projection weights and private history",
+   "li": 9,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Cached positions = None",
+   "changed": 3,
+   "worst": {
+    "gap": 300,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Shared W read by 16 prefill rows and by 4 decode requests, e",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D11: Arithmetic and traffic lower bounds",
+   "li": 10,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D11 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D11: Arithmetic and traffic lower bounds",
+   "li": 10,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Work item = 400 GFLOP / 20 GB",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D11: Arithmetic and traffic lower bounds",
+   "li": 10,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Work item = Eight: 3.2 TFLOP / 22 GB",
+   "changed": 10,
+   "worst": {
+    "gap": 352,
+    "k": "P.cost-readout",
+    "txt": "max(32 ms, 22 ms) = 32 ms under ideal overlap; 4 ms per item",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D11: Arithmetic and traffic lower bounds",
+   "li": 10,
+   "ci": 3,
+   "tag": "INPUT:number",
+   "label": "Usable TFLOP/s",
+   "changed": 22,
+   "worst": {
+    "gap": 300,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Roofline with a linear FLOP-per-byte axis and a linear usabl",
+    "action": "set 10000"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D11: Arithmetic and traffic lower bounds",
+   "li": 10,
+   "ci": 4,
+   "tag": "INPUT:number",
+   "label": "Usable TB/s",
+   "changed": 22,
+   "worst": {
+    "gap": 300,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Roofline with a linear FLOP-per-byte axis and a linear usabl",
+    "action": "set 100"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12: Output tiles across processing lanes and devices",
+   "li": 11,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D12 tiles reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12: Output tiles across processing lanes and devices",
+   "li": 11,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Available independent tiles = Small matrix",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12: Output tiles across processing lanes and devices",
+   "li": 11,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Available independent tiles = Batched matrix",
+   "changed": 19,
+   "worst": {
+    "gap": 286,
+    "k": "DIV.cost-matrix-grid",
+    "txt": "12320-112320-1",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12: Output tiles across processing lanes and devices",
+   "li": 11,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "undefined = Y[0,0]=7",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12: Output tiles across processing lanes and devices",
+   "li": 11,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "undefined = Y[0,1]=5",
+   "changed": 2,
+   "worst": {
+    "gap": 363,
+    "k": "P.cost-readout",
+    "txt": "Selected tile Y[0,1] on device A: 1×0 + 2×1 + 3×1 = 5.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12: Output tiles across processing lanes and devices",
+   "li": 11,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "undefined = Y[0,2]=-1",
+   "changed": 3,
+   "worst": {
+    "gap": 363,
+    "k": "P.cost-readout",
+    "txt": "Selected tile Y[1,0] on device A: 2×1 + 0×0 + -1×2 = 0.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12: Output tiles across processing lanes and devices",
+   "li": 11,
+   "ci": 6,
+   "tag": "BUTTON:button",
+   "label": "undefined = Y[0,3]=9",
+   "changed": 2,
+   "worst": {
+    "gap": 311,
+    "k": "P.cost-readout",
+    "txt": "Selected tile Y[1,1] on device A: 2×0 + 0×1 + -1×1 = -1.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12-schedule: Compute and collective dependency schedule",
+   "li": 12,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D12 schedule reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12-schedule: Compute and collective dependency schedule",
+   "li": 12,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Dependency schedule = Unoverlapped collective",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12-schedule: Compute and collective dependency schedule",
+   "li": 12,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Dependency schedule = Explicitly valid overlap",
+   "changed": 2,
+   "worst": {
+    "gap": 212,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Concurrent compute and collective join at 32 milliseconds",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12-schedule: Compute and collective dependency schedule",
+   "li": 12,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Communication = 3 ms",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12-schedule: Compute and collective dependency schedule",
+   "li": 12,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Communication = Zero",
+   "changed": 2,
+   "worst": {
+    "gap": 322,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Concurrent compute and collective join at 32 milliseconds",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D12-schedule: Compute and collective dependency schedule",
+   "li": 12,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Communication = Unknown",
+   "changed": 2,
+   "worst": {
+    "gap": 322,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Compute 32 milliseconds; collective duration and join time u",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D13: Hardware expense and delivered output denominator",
+   "li": 13,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D13 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D13: Hardware expense and delivered output denominator",
+   "li": 13,
+   "ci": 1,
+   "tag": "INPUT:number",
+   "label": "Delivered fraction",
+   "changed": 21,
+   "worst": {
+    "gap": 148,
+    "k": "DIV.cost-strip",
+    "txt": "",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D13: Hardware expense and delivered output denominator",
+   "li": 13,
+   "ci": 2,
+   "tag": "INPUT:number",
+   "label": "Aggregate output tokens/s",
+   "changed": 3,
+   "worst": {
+    "gap": 26,
+    "k": "P.cost-readout",
+    "txt": "0 aggregate tokens/s × 0.25 × 2,592,000 s = 0 output tokens.",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D14: Expense attribution",
+   "li": 14,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D14 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D14: Expense attribution",
+   "li": 14,
+   "ci": 1,
+   "tag": "INPUT:number",
+   "label": "Workload A share",
+   "changed": 17,
+   "worst": {
+    "gap": 192,
+    "k": "DIV.cost-strip",
+    "txt": "",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D14: Expense attribution",
+   "li": 14,
+   "ci": 2,
+   "tag": "INPUT:number",
+   "label": "Workload B share",
+   "changed": 17,
+   "worst": {
+    "gap": 192,
+    "k": "DIV.cost-strip",
+    "txt": "",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D14: Expense attribution",
+   "li": 14,
+   "ci": 3,
+   "tag": "INPUT:number",
+   "label": "Separate storage USD",
+   "changed": 2,
+   "worst": {
+    "gap": 136,
+    "k": "P.cost-readout",
+    "txt": "Lease $6,177.6 + independent storage $3 = $6,180.6. Attribut",
+    "action": "set 3"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D14: Expense attribution",
+   "li": 14,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Attribution policy = Declared shares",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D14: Expense attribution",
+   "li": 14,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Attribution policy = Unknown allocation",
+   "changed": 1,
+   "worst": {
+    "gap": 204,
+    "k": "DIV.cost-unknown",
+    "txt": "Lease $6,177.60 — allocation unknown",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D15: Declared workload response surface",
+   "li": 15,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D15 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D15: Declared workload response surface",
+   "li": 15,
+   "ci": 1,
+   "tag": "INPUT:number",
+   "label": "Long class fraction among known classes",
+   "changed": 21,
+   "worst": {
+    "gap": 192,
+    "k": "DIV.cost-strip",
+    "txt": "",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D15: Declared workload response surface",
+   "li": 15,
+   "ci": 2,
+   "tag": "INPUT:number",
+   "label": "Unknown class weight",
+   "changed": 18,
+   "worst": {
+    "gap": 192,
+    "k": "DIV.cost-strip",
+    "txt": "",
+    "action": "set 1"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D16: Integer capacity and fixed expense",
+   "li": 16,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D16 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D16: Integer capacity and fixed expense",
+   "li": 16,
+   "ci": 1,
+   "tag": "INPUT:number",
+   "label": "Tasks in horizon",
+   "changed": 11,
+   "worst": {
+    "gap": 806,
+    "k": "DIV.",
+    "txt": "Replica 1 · 180,000 tasks · $1,200",
+    "action": "set 540000"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D16: Integer capacity and fixed expense",
+   "li": 16,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Zero-demand policy = Release all slots",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D16: Integer capacity and fixed expense",
+   "li": 16,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Zero-demand policy = Keep one always on",
+   "changed": 1,
+   "worst": {
+    "gap": 262,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Expense against completed task volume with integer capacity ",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D16: Integer capacity and fixed expense",
+   "li": 16,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "undefined = At capacity",
+   "changed": 2,
+   "worst": {
+    "gap": 268,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Expense against completed task volume with integer capacity ",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D16: Integer capacity and fixed expense",
+   "li": 16,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "undefined = One task beyond",
+   "changed": 3,
+   "worst": {
+    "gap": 833,
+    "k": "DIV.",
+    "txt": "Replica 2 · 180,000 tasks · $1,200",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D17: Usable supply after one failure",
+   "li": 17,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "undefined = Replica 1: failed, zero supply",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D17: Usable supply after one failure",
+   "li": 17,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "undefined = Replica 2: 70,000 usable of 100,000",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D17: Usable supply after one failure",
+   "li": 17,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "undefined = Replica 3: 70,000 usable of 100,000",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D17: Usable supply after one failure",
+   "li": 17,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "undefined = Replica 4: 70,000 usable of 100,000",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D17: Usable supply after one failure",
+   "li": 17,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "D17 reset scenario",
+   "changed": 1,
+   "worst": {
+    "gap": 278,
+    "k": "DIV.cost-replicas cost-replicas-co",
+    "txt": "Replica 1: failed, zero supplyReplica 2: 70,000 usable of 10",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D17: Usable supply after one failure",
+   "li": 17,
+   "ci": 5,
+   "tag": "INPUT:number",
+   "label": "Replicas",
+   "changed": 21,
+   "worst": {
+    "gap": 275,
+    "k": "DIV.cost-replicas cost-replicas-co",
+    "txt": "Replica 1: failed, zero supply",
+    "action": "set 1"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D17: Usable supply after one failure",
+   "li": 17,
+   "ci": 6,
+   "tag": "INPUT:number",
+   "label": "Demand",
+   "changed": 17,
+   "worst": {
+    "gap": 192,
+    "k": "DIV.cost-bar-track",
+    "txt": "",
+    "action": "set 1000000"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D17: Usable supply after one failure",
+   "li": 17,
+   "ci": 7,
+   "tag": "INPUT:number",
+   "label": "Usable fraction",
+   "changed": 21,
+   "worst": {
+    "gap": 275,
+    "k": "DIV.cost-replicas cost-replicas-co",
+    "txt": "Replica 1: failed, zero supplyReplica 2: 0 usable of 100,000",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D18: Feasible economic crossover",
+   "li": 18,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D18 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D18: Feasible economic crossover",
+   "li": 18,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Per-slot capacity = 180,000",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D18: Feasible economic crossover",
+   "li": 18,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Per-slot capacity = 100,000",
+   "changed": 8,
+   "worst": {
+    "gap": 402,
+    "k": "P.cost-readout",
+    "txt": "At 160,000 tasks: reserved $2,720 versus metered $1,600.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D18: Feasible economic crossover",
+   "li": 18,
+   "ci": 3,
+   "tag": "INPUT:number",
+   "label": "Metered USD / task",
+   "changed": 15,
+   "worst": {
+    "gap": 396,
+    "k": "P.cost-readout",
+    "txt": "At 160,000 tasks: reserved $2,720 versus metered $1,600.",
+    "action": "set 0.01"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D18: Feasible economic crossover",
+   "li": 18,
+   "ci": 4,
+   "tag": "INPUT:number",
+   "label": "Tasks",
+   "changed": 6,
+   "worst": {
+    "gap": 310,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Expense against completed task volume with integer capacity ",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D19: Cost of one more task",
+   "li": 19,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D19 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D19: Cost of one more task",
+   "li": 19,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Starting demand = 160,000",
+   "changed": 5,
+   "worst": {
+    "gap": 213,
+    "k": "STRONG.",
+    "txt": "160,000 tasks",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D19: Cost of one more task",
+   "li": 19,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Starting demand = 180,000",
+   "changed": 6,
+   "worst": {
+    "gap": 213,
+    "k": "STRONG.",
+    "txt": "180,000 tasks",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D19: Cost of one more task",
+   "li": 19,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Short-run boundary = Plan all required slots",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D19: Cost of one more task",
+   "li": 19,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Short-run boundary = Inspect paid spare slot",
+   "changed": 1,
+   "worst": {
+    "gap": 32,
+    "k": "P.cost-readout",
+    "txt": "Next-task increment: $2,760.002 − $1,560 = $1,200.002. Curre",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D20: Shared prefix billing",
+   "li": 20,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D20 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D20: Shared prefix billing",
+   "li": 20,
+   "ci": 1,
+   "tag": "INPUT:number",
+   "label": "Common prefix tokens",
+   "changed": 6,
+   "worst": {
+    "gap": 156,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Prefix ancestry and per-request token bars",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D20: Shared prefix billing",
+   "li": 20,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Request B identity = Same prefix P",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D20: Shared prefix billing",
+   "li": 20,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Request B identity = Different prefix Q",
+   "changed": 2,
+   "worst": {
+    "gap": 262,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Prefix ancestry and per-request token bars",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D20: Shared prefix billing",
+   "li": 20,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Cache = Enabled",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D20: Shared prefix billing",
+   "li": 20,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Cache = Uncached",
+   "changed": 2,
+   "worst": {
+    "gap": 262,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Prefix ancestry and per-request token bars",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D21: Cache availability and expiry",
+   "li": 21,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D21 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D21: Cache availability and expiry",
+   "li": 21,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Arrival pattern = 0 / 120 / 240 s",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D21: Cache availability and expiry",
+   "li": 21,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Arrival pattern = 0 / 360 / 720 s",
+   "changed": 5,
+   "worst": {
+    "gap": 347,
+    "k": "SPAN.cost-readout-line",
+    "txt": "C at 720s: miss, writes; usable 720–1020s; $0.00445.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D21: Cache availability and expiry",
+   "li": 21,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Arrival pattern = 0 / 1 / 5 s",
+   "changed": 5,
+   "worst": {
+    "gap": 347,
+    "k": "SPAN.cost-readout-line",
+    "txt": "C at 5s: reads A's entry, now expiring 305s; $0.00229.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D21: Cache availability and expiry",
+   "li": 21,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Lifetime = Five minutes",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D21: Cache availability and expiry",
+   "li": 21,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Lifetime = One hour",
+   "changed": 6,
+   "worst": {
+    "gap": 261,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Request starts, write availability and exclusive expiry in s",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D21: Cache availability and expiry",
+   "li": 21,
+   "ci": 6,
+   "tag": "INPUT:number",
+   "label": "Write availability delay (s)",
+   "changed": 12,
+   "worst": {
+    "gap": 265,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Request starts, write availability and exclusive expiry in s",
+    "action": "set 100"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D22: Mixed cache usage fields",
+   "li": 22,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D22 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D22: Mixed cache usage fields",
+   "li": 22,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Returned usage case = Complete",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D22: Mixed cache usage fields",
+   "li": 22,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Returned usage case = Missing TTL split",
+   "changed": 4,
+   "worst": {
+    "gap": 313,
+    "k": "SPAN.",
+    "txt": "↳ ephemeral_5m_input_tokens: ?",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D22: Mixed cache usage fields",
+   "li": 22,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Returned usage case = Inconsistent subtotal",
+   "changed": 4,
+   "worst": {
+    "gap": 313,
+    "k": "SPAN.",
+    "txt": "↳ ephemeral_5m_input_tokens: 148",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D22: Mixed cache usage fields",
+   "li": 22,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Returned usage case = Reversed TTL boundary",
+   "changed": 3,
+   "worst": {
+    "gap": 337,
+    "k": "SPAN.",
+    "txt": "↳ ephemeral_1h_input_tokens: 100",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D23: Attempt tree with terminal outcomes",
+   "li": 23,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D23 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D23: Attempt tree with terminal outcomes",
+   "li": 23,
+   "ci": 1,
+   "tag": "INPUT:range",
+   "label": "undefined =",
+   "changed": 11,
+   "worst": {
+    "gap": 189,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Attempt probability tree with leaf masses and cumulative spe",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D23: Attempt tree with terminal outcomes",
+   "li": 23,
+   "ci": 2,
+   "tag": "INPUT:range",
+   "label": "undefined =",
+   "changed": 11,
+   "worst": {
+    "gap": 300,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Attempt probability tree with leaf masses and cumulative spe",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D23: Attempt tree with terminal outcomes",
+   "li": 23,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Retry policy = One retry",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D23: Attempt tree with terminal outcomes",
+   "li": 23,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Retry policy = No retry",
+   "changed": 2,
+   "worst": {
+    "gap": 285,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Attempt probability tree with leaf masses and cumulative spe",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D24: Verifier-conditioned routing cohorts",
+   "li": 24,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D24 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D24: Verifier-conditioned routing cohorts",
+   "li": 24,
+   "ci": 1,
+   "tag": "INPUT:number",
+   "label": "False-positive probability",
+   "changed": 6,
+   "worst": {
+    "gap": 261,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Routing tree: cheap answers, verifier flags, strong-route re",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D24: Verifier-conditioned routing cohorts",
+   "li": 24,
+   "ci": 2,
+   "tag": "INPUT:number",
+   "label": "Miss probability",
+   "changed": 6,
+   "worst": {
+    "gap": 261,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Routing tree: cheap answers, verifier flags, strong-route re",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D24: Verifier-conditioned routing cohorts",
+   "li": 24,
+   "ci": 3,
+   "tag": "INPUT:number",
+   "label": "Strong quality on flagged cohort",
+   "changed": 6,
+   "worst": {
+    "gap": 261,
+    "k": "svg.cost-chart cost-chart-narrow",
+    "txt": "Routing tree: cheap answers, verifier flags, strong-route re",
+    "action": "set 0"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "undefined = (0,3)supply 6cost 12",
+   "changed": 2,
+   "worst": {
+    "gap": 421,
+    "k": "P.cost-readout",
+    "txt": "Selected (0,3): 4x + 2y = 6 < 7; x + y = 3 ≤ 3; cost 7x + 4y",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "undefined = (1,3)supply 10cost 19",
+   "changed": 1,
+   "worst": {
+    "gap": 421,
+    "k": "P.cost-readout",
+    "txt": "Selected (1,3): 4x + 2y = 10 ≥ 7; x + y = 4 > 3; cost 7x + 4",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "undefined = (2,3)supply 14cost 26",
+   "changed": 1,
+   "worst": {
+    "gap": 421,
+    "k": "P.cost-readout",
+    "txt": "Selected (2,3): 4x + 2y = 14 ≥ 7; x + y = 5 > 3; cost 7x + 4",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "undefined = (3,3)supply 18cost 33",
+   "changed": 1,
+   "worst": {
+    "gap": 421,
+    "k": "P.cost-readout",
+    "txt": "Selected (3,3): 4x + 2y = 18 ≥ 7; x + y = 6 > 3; cost 7x + 4",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "undefined = (0,2)supply 4cost 8",
+   "changed": 2,
+   "worst": {
+    "gap": 331,
+    "k": "P.cost-readout",
+    "txt": "Selected (0,2): 4x + 2y = 4 < 7; x + y = 2 ≤ 3; cost 7x + 4y",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "undefined = (1,2)supply 8cost 15",
+   "changed": 1,
+   "worst": {
+    "gap": 331,
+    "k": "P.cost-readout",
+    "txt": "Selected (1,2): 4x + 2y = 8 ≥ 7; x + y = 3 ≤ 3; cost 7x + 4y",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 6,
+   "tag": "BUTTON:button",
+   "label": "undefined = (2,2)supply 12cost 22",
+   "changed": 1,
+   "worst": {
+    "gap": 331,
+    "k": "P.cost-readout",
+    "txt": "Selected (2,2): 4x + 2y = 12 ≥ 7; x + y = 4 > 3; cost 7x + 4",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 7,
+   "tag": "BUTTON:button",
+   "label": "undefined = (3,2)supply 16cost 29",
+   "changed": 1,
+   "worst": {
+    "gap": 331,
+    "k": "P.cost-readout",
+    "txt": "Selected (3,2): 4x + 2y = 16 ≥ 7; x + y = 5 > 3; cost 7x + 4",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 8,
+   "tag": "BUTTON:button",
+   "label": "undefined = (0,1)supply 2cost 4",
+   "changed": 2,
+   "worst": {
+    "gap": 240,
+    "k": "P.cost-readout",
+    "txt": "Selected (0,1): 4x + 2y = 2 < 7; x + y = 1 ≤ 3; cost 7x + 4y",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 9,
+   "tag": "BUTTON:button",
+   "label": "undefined = (1,1)supply 6cost 11",
+   "changed": 1,
+   "worst": {
+    "gap": 240,
+    "k": "P.cost-readout",
+    "txt": "Selected (1,1): 4x + 2y = 6 < 7; x + y = 2 ≤ 3; cost 7x + 4y",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 10,
+   "tag": "BUTTON:button",
+   "label": "undefined = (2,1)supply 10cost 18",
+   "changed": 1,
+   "worst": {
+    "gap": 240,
+    "k": "P.cost-readout",
+    "txt": "Selected (2,1): 4x + 2y = 10 ≥ 7; x + y = 3 ≤ 3; cost 7x + 4",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 11,
+   "tag": "BUTTON:button",
+   "label": "undefined = (3,1)supply 14cost 25",
+   "changed": 1,
+   "worst": {
+    "gap": 240,
+    "k": "P.cost-readout",
+    "txt": "Selected (3,1): 4x + 2y = 14 ≥ 7; x + y = 4 > 3; cost 7x + 4",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 12,
+   "tag": "BUTTON:button",
+   "label": "undefined = (0,0)supply 0cost 0",
+   "changed": 2,
+   "worst": {
+    "gap": 146,
+    "k": "P.cost-readout",
+    "txt": "Selected (0,0): 4x + 2y = 0 < 7; x + y = 0 ≤ 3; cost 7x + 4y",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 13,
+   "tag": "BUTTON:button",
+   "label": "undefined = (1,0)supply 4cost 7",
+   "changed": 1,
+   "worst": {
+    "gap": 146,
+    "k": "P.cost-readout",
+    "txt": "Selected (1,0): 4x + 2y = 4 < 7; x + y = 1 ≤ 3; cost 7x + 4y",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 14,
+   "tag": "BUTTON:button",
+   "label": "undefined = (2,0)supply 8cost 14",
+   "changed": 1,
+   "worst": {
+    "gap": 146,
+    "k": "P.cost-readout",
+    "txt": "Selected (2,0): 4x + 2y = 8 ≥ 7; x + y = 2 ≤ 3; cost 7x + 4y",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 15,
+   "tag": "BUTTON:button",
+   "label": "undefined = (3,0)supply 12cost 21",
+   "changed": 1,
+   "worst": {
+    "gap": 146,
+    "k": "P.cost-readout",
+    "txt": "Selected (3,0): 4x + 2y = 12 ≥ 7; x + y = 3 ≤ 3; cost 7x + 4",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 16,
+   "tag": "BUTTON:button",
+   "label": "D25 reset scenario",
+   "changed": 2,
+   "worst": {
+    "gap": 69,
+    "k": "DIV.cost-lattice-row",
+    "txt": "y=0(0,0)supply 0cost 0(1,0)supply 4cost 7(2,0)supply 8cost 1",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 17,
+   "tag": "BUTTON:button",
+   "label": "Required supply = Seven units",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D25: Integer allocation lattice",
+   "li": 25,
+   "ci": 18,
+   "tag": "BUTTON:button",
+   "label": "Required supply = Thirteen units",
+   "changed": 4,
+   "worst": {
+    "gap": 242,
+    "k": "DIV.cost-lattice-row",
+    "txt": "y=2(0,2)supply 4cost 8(1,2)supply 8cost 15(2,2)supply 12cost",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D26: Class-conditional route eligibility",
+   "li": 26,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D26 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D26: Class-conditional route eligibility",
+   "li": 26,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Required hard-class quality = .40",
+   "changed": 1,
+   "worst": {
+    "gap": 272,
+    "k": "P.",
+    "txt": "Cheap .5 eligible; strong .95 eligible",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D26: Class-conditional route eligibility",
+   "li": 26,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Required hard-class quality = .90",
+   "changed": 1,
+   "worst": {
+    "gap": 272,
+    "k": "P.",
+    "txt": "Cheap .5 ineligible; strong .95 eligible",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D26: Class-conditional route eligibility",
+   "li": 26,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Required hard-class quality = .99",
+   "changed": 6,
+   "worst": {
+    "gap": 272,
+    "k": "P.",
+    "txt": "Cheap .5 ineligible; strong .95 ineligible",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D26: Class-conditional route eligibility",
+   "li": 26,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Strong capacity = Ten",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D26: Class-conditional route eligibility",
+   "li": 26,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Strong capacity = Five",
+   "changed": 1,
+   "worst": {
+    "gap": 61,
+    "k": "DIV.",
+    "txt": "Strong route— / 5 capacity$0.02 per task",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D26: Class-conditional route eligibility",
+   "li": 26,
+   "ci": 6,
+   "tag": "BUTTON:button",
+   "label": "Cheap capacity = Twenty",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D26: Class-conditional route eligibility",
+   "li": 26,
+   "ci": 7,
+   "tag": "BUTTON:button",
+   "label": "Cheap capacity = Thirty",
+   "changed": 1,
+   "worst": {
+    "gap": 172,
+    "k": "DIV.",
+    "txt": "Cheap route— / 30 capacity$0.002 per task",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D27: Solver arrays and saved SciPy results",
+   "li": 27,
+   "ci": 6,
+   "tag": "BUTTON:button",
+   "label": "D27 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D27: Solver arrays and saved SciPy results",
+   "li": 27,
+   "ci": 7,
+   "tag": "BUTTON:button",
+   "label": "Solver case = Whole-slot optimum",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D27: Solver arrays and saved SciPy results",
+   "li": 27,
+   "ci": 8,
+   "tag": "BUTTON:button",
+   "label": "Solver case = Demand thirteen",
+   "changed": 2,
+   "worst": {
+    "gap": 204,
+    "k": "P.cost-readout",
+    "txt": "SciPy status 2: infeasible; no allocation or expense to depl",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D27: Solver arrays and saved SciPy results",
+   "li": 27,
+   "ci": 9,
+   "tag": "BUTTON:button",
+   "label": "Solver case = Continuous relaxation",
+   "changed": 2,
+   "worst": {
+    "gap": 193,
+    "k": "P.",
+    "txt": "lower = [7, −∞]upper = [∞, 3]variable bounds = [0, 3] eachin",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D27: Solver arrays and saved SciPy results",
+   "li": 27,
+   "ci": 10,
+   "tag": "BUTTON:button",
+   "label": "Trace a constraint = Capacity row",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D27: Solver arrays and saved SciPy results",
+   "li": 27,
+   "ci": 11,
+   "tag": "BUTTON:button",
+   "label": "Trace a constraint = Slot row",
+   "changed": 2,
+   "worst": {
+    "gap": 478,
+    "k": "STRONG.",
+    "txt": "Slot row: x + y",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28: Actual named tensor storage",
+   "li": 28,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D28 resident tensors reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28: Actual named tensor storage",
+   "li": 28,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Named resident set = Parameters",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28: Actual named tensor storage",
+   "li": 28,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Named resident set = With buffers",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28: Actual named tensor storage",
+   "li": 28,
+   "ci": 3,
+   "tag": "SELECT:select-one",
+   "label": "Model partEmbeddingLayer 0Layer 1Layer 2Layer 3Layer 4Layer ",
+   "changed": 24,
+   "worst": {
+    "gap": 263,
+    "k": "STRONG.cost-tensor-name",
+    "txt": "gpt_neox.layers.0.input_layernorm.weight",
+    "action": "set 1"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28: Actual named tensor storage",
+   "li": 28,
+   "ci": 4,
+   "tag": "SELECT:select-one",
+   "label": "Tensorweight",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28-cache: Actual cache tensor storage",
+   "li": 29,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D28 cache tensors reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28-cache: Actual cache tensor storage",
+   "li": 29,
+   "ci": 1,
+   "tag": "SELECT:select-one",
+   "label": "Saved requestAlice-1Alice-2Alice-3Alice-4",
+   "changed": 4,
+   "worst": {
+    "gap": 266,
+    "k": "STRONG.",
+    "txt": "layer0.K · Alice-2 · step 0",
+    "action": "set 1"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28-cache: Actual cache tensor storage",
+   "li": 29,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Step = Prefill",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28-cache: Actual cache tensor storage",
+   "li": 29,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Step = First decode",
+   "changed": 5,
+   "worst": {
+    "gap": 371,
+    "k": "STRONG.",
+    "txt": "layer0.K · Alice-1 · step 1",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28-cache: Actual cache tensor storage",
+   "li": 29,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Step = Final inspection",
+   "changed": 5,
+   "worst": {
+    "gap": 371,
+    "k": "STRONG.",
+    "txt": "layer0.K · Alice-1 · step 2",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D28-cache: Actual cache tensor storage",
+   "li": 29,
+   "ci": 5,
+   "tag": "SELECT:select-one",
+   "label": "Cache tensorlayer0.Klayer0.Vlayer1.Klayer1.Vlayer2.Klayer2.V",
+   "changed": 12,
+   "worst": {
+    "gap": 376,
+    "k": "STRONG.",
+    "txt": "layer0.V · Alice-1 · step 2",
+    "action": "set 1"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29: Actual forward calls and output positions",
+   "li": 30,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D29 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29: Actual forward calls and output positions",
+   "li": 30,
+   "ci": 1,
+   "tag": "SELECT:select-one",
+   "label": "Saved requestAlice-1Alice-2Alice-3Alice-4",
+   "changed": 83,
+   "worst": {
+    "gap": 309,
+    "k": "SPAN.",
+    "txt": "1113048",
+    "action": "set 1"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29: Actual forward calls and output positions",
+   "li": 30,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "undefined = Forward 016 query · cache 16selects ID 436",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29: Actual forward calls and output positions",
+   "li": 30,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "undefined = Forward 11 query · cache 17selects ID 1425",
+   "changed": 9,
+   "worst": {
+    "gap": 251,
+    "k": "P.cost-axis",
+    "txt": "Scale: 0 to 201,216 bytes; Common scale",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29: Actual forward calls and output positions",
+   "li": 30,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "undefined = Forward 21 query · cache 18inspection only",
+   "changed": 6,
+   "worst": {
+    "gap": 133,
+    "k": "DIV.cost-bar-track",
+    "txt": "",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29-linear: Counted Linear calls in one forward",
+   "li": 31,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D29 Linear calls reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29-linear: Counted Linear calls in one forward",
+   "li": 31,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Forward = Prefill",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29-linear: Counted Linear calls in one forward",
+   "li": 31,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Forward = Forward 1",
+   "changed": 4,
+   "worst": {
+    "gap": 137,
+    "k": "P.cost-readout",
+    "txt": "Nominal multiply/add operations for this call: 98,304. All 2",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29-linear: Counted Linear calls in one forward",
+   "li": 31,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Forward = Forward 2",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29-linear: Counted Linear calls in one forward",
+   "li": 31,
+   "ci": 4,
+   "tag": "SELECT:select-one",
+   "label": "BlockLayer 0Layer 1Layer 2Layer 3Layer 4Layer 5Output head",
+   "changed": 14,
+   "worst": {
+    "gap": 236,
+    "k": "STRONG.",
+    "txt": "gpt_neox.layers.1.attention.query_key_value",
+    "action": "set 1"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D29-linear: Counted Linear calls in one forward",
+   "li": 31,
+   "ci": 5,
+   "tag": "SELECT:select-one",
+   "label": "ProjectionQKVAttn outMLP upMLP down",
+   "changed": 17,
+   "worst": {
+    "gap": 236,
+    "k": "STRONG.",
+    "txt": "gpt_neox.layers.0.attention.dense",
+    "action": "set 1"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D30: Cost bands across declared assumptions",
+   "li": 32,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D30 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D30: Cost bands across declared assumptions",
+   "li": 32,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Declared input range = Fixed 1000–1400; demand 120–160k",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D30: Cost bands across declared assumptions",
+   "li": 32,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Declared input range = Fixed 1000–1100; demand 160–170k",
+   "changed": 9,
+   "worst": {
+    "gap": 392,
+    "k": "P.cost-readout",
+    "txt": "Reserved expense is lower across every declared endpoint and",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D30: Cost bands across declared assumptions",
+   "li": 32,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Declared input range = Cross the 180k capacity stair",
+   "changed": 17,
+   "worst": {
+    "gap": 442,
+    "k": "P.cost-readout",
+    "txt": "Ordering changes or overlaps within this declared range; no ",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D30: Cost bands across declared assumptions",
+   "li": 32,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Quality requirement = Both known eligible",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D30: Cost bands across declared assumptions",
+   "li": 32,
+   "ci": 5,
+   "tag": "BUTTON:button",
+   "label": "Quality requirement = Quality unknown",
+   "changed": 1,
+   "worst": {
+    "gap": 332,
+    "k": "P.cost-readout",
+    "txt": "No eligible winner: required quality is unknown.",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D31: Joined request and task denominators",
+   "li": 33,
+   "ci": 0,
+   "tag": "BUTTON:button",
+   "label": "D31 reset scenario",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D31: Joined request and task denominators",
+   "li": 33,
+   "ci": 1,
+   "tag": "BUTTON:button",
+   "label": "Output count = 20 and 300",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D31: Joined request and task denominators",
+   "li": 33,
+   "ci": 2,
+   "tag": "BUTTON:button",
+   "label": "Output count = Both zero",
+   "changed": 9,
+   "worst": {
+    "gap": 191,
+    "k": "DIV.",
+    "txt": "Request A → attempt A → task A$0.004; 0 output tokensOutcome",
+    "action": "click"
+   },
+   "lost": false
+  },
+  {
+   "lab": "D31: Joined request and task denominators",
+   "li": 33,
+   "ci": 3,
+   "tag": "BUTTON:button",
+   "label": "Outcome join = Known outcomes",
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "lost": false
+  },
+  {
+   "lab": "D31: Joined request and task denominators",
+   "li": 33,
+   "ci": 4,
+   "tag": "BUTTON:button",
+   "label": "Outcome join = Missing outcomes",
+   "changed": 3,
+   "worst": {
+    "gap": 301,
+    "k": "DIV.",
+    "txt": "Request A → attempt A → task A$0.004; 0 output tokensOutcome",
+    "action": "click"
+   },
+   "lost": false
+  }
+ ]
+}

@@ -14,13 +14,26 @@
 
 .reasoning-figure p,
 .reasoning-practice p,
-.reasoning-figure code {
-  overflow-wrap: anywhere;
+.reasoning-flow code {
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
-.reasoning-parser-name { text-decoration: underline; text-underline-offset: .25em; }
-.reasoning-parser-number { color: var(--reasoning-amber); }
-.reasoning-parser-separator { color: #aaa; }
+.reasoning-tree-key {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.reasoning-parser-name {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.reasoning-parser-number {
+  color: var(--reasoning-amber);
+}
+.reasoning-parser-separator {
+  color: #aaa;
+}
 
 .reasoning-controls {
   display: flex;
@@ -72,6 +85,10 @@
   min-width: 0;
 }
 
+.reasoning-field input[type='text'] {
+  font-size: 0.9em;
+}
+
 .reasoning-toggle {
   display: flex;
   align-items: center;
@@ -113,7 +130,6 @@
 
 .reasoning-scroll svg {
   display: block;
-  max-width: none;
   margin-inline: auto;
   color: #bbb;
 }
@@ -160,6 +176,57 @@
   padding: 0.5rem 0;
 }
 
+.reasoning-table-shell {
+  min-width: 0;
+  max-width: 100%;
+  margin-block: 0.6rem;
+}
+
+/* Rows become labelled cards when the columns cannot fit beside each other. */
+/* Each card cell repeats its column name, so the header row is not shown in card form. */
+.reasoning-table--cards thead {
+  display: none;
+}
+
+.reasoning-table--cards .reasoning-probability-cell {
+  min-width: 0;
+}
+
+.reasoning-table--cards,
+.reasoning-table--cards tbody,
+.reasoning-table--cards tr,
+.reasoning-table--cards td {
+  display: block;
+}
+
+.reasoning-table--cards caption {
+  display: block;
+}
+
+.reasoning-table--cards tr {
+  border-bottom: 1px solid #555;
+  padding-block: 0.4rem;
+}
+
+.reasoning-table--cards td {
+  border: 0;
+  padding: 0.25rem 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.reasoning-table--cards td::before {
+  content: attr(data-label);
+  color: #aaa;
+  font-size: 0.85em;
+}
+
+.reasoning-table-more {
+  font-size: 0.9rem;
+}
+
 .reasoning-tokens {
   display: flex;
   flex-wrap: wrap;
@@ -178,7 +245,7 @@
   padding: 0.25rem 0.45rem;
   box-sizing: border-box;
   background: #171717;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   max-width: 100%;
 }
 
@@ -220,20 +287,6 @@
   margin: 0;
 }
 
-.reasoning-branches {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.reasoning-branches > div {
-  min-width: 0;
-}
-
-.reasoning-branches svg {
-  margin-inline: 0;
-}
-
 .reasoning-masses {
   display: grid;
   gap: 0.7rem;
@@ -261,7 +314,7 @@
 }
 
 .reasoning-track--signed::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 50%;
   height: 100%;
@@ -298,7 +351,7 @@
 .reasoning-literal,
 .reasoning-raw-text {
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   line-height: 1.8;
 }
 
@@ -419,7 +472,13 @@
 }
 
 .reasoning-budget-track .reasoning-partial {
-  background: repeating-linear-gradient(135deg, #e7bb72 0, #e7bb72 4px, #292929 4px, #292929 8px);
+  background: repeating-linear-gradient(
+    135deg,
+    #e7bb72 0,
+    #e7bb72 4px,
+    #292929 4px,
+    #292929 8px
+  );
 }
 
 .reasoning-stage-lane {
@@ -439,6 +498,18 @@
   font-size: 0.9rem;
 }
 
+.reasoning-branch-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.reasoning-branch-pair > .reasoning-stage-lane {
+  margin-block: 0;
+  border-left: 2px solid #777;
+  padding-left: 0.8rem;
+}
+
 .reasoning-data-handoff {
   border-block: 1px dashed #777;
   padding-block: 0.5rem;
@@ -455,7 +526,8 @@
 
 .reasoning-set-matrix > div {
   background: #080808;
-  padding: 0.8rem;
+  padding: 0.5rem;
+  min-width: 0;
 }
 
 .reasoning-diagnosis dt {
@@ -472,21 +544,31 @@
   margin-block: 0.7rem;
 }
 
+.reasoning-evidence-details {
+  margin-block: 0.5rem;
+}
+
 .reasoning-practice summary,
+.reasoning-evidence-details summary,
 .reasoning-file-index summary {
   cursor: pointer;
   color: var(--reasoning-amber);
 }
 
-@container (max-width: 62rem) {
-  .reasoning-branches {
+@container (max-width: 40rem) {
+  .reasoning-branch-pair {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @container (max-width: 32rem) {
   .reasoning-masses > div {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 0.6rem;
+  }
+  .reasoning-masses .reasoning-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .reasoning-responses dl {
     grid-template-columns: minmax(0, 1fr);

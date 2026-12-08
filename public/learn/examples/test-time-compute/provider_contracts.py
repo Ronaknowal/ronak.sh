@@ -1,7 +1,7 @@
-"""Offline tests on supplied JSON and intercepted HTTP; zero hosted calls.
+"""Offline tests on constructed JSON and intercepted HTTP; zero hosted calls.
 
 python provider_contracts.py
-These fixtures test this client's contracts, not live provider availability.
+These constructed responses test this client's contracts, not live provider availability.
 """
 import io
 import json
@@ -40,7 +40,7 @@ def verify():
                "output": [], "usage": {"output_tokens": 100, "output_tokens_details": {"reasoning_tokens": 70}}}
     result = summarize("openai", fixture)
     check("incomplete preserves empty answer", result["text"] == "" and result["status"] == "incomplete")
-    check("raw counters retained", result["usage"] == fixture["usage"] and result["reasoning_tokens"] == 70)
+    check("raw counters kept", result["usage"] == fixture["usage"] and result["reasoning_tokens"] == 70)
     check("no guessed visible count", "visible_tokens" not in result)
     check("missing usage unknown", summarize("openai", {})["reasoning_tokens"] is None)
     result = summarize("claude", {"content": [{"type": "thinking", "thinking": "supplied hidden block"},
@@ -62,7 +62,7 @@ def verify():
         with patch("urllib.request.urlopen", side_effect=urllib.error.URLError("fixture")) as mocked:
             rejects("transport failure", lambda: send("openai", payload))
             check("transport no retry", mocked.call_count == 1)
-    return {"status": "pass", "scope": "supplied fixtures and mocked transport; no network calls", "checks": checks}
+    return {"status": "pass", "scope": "constructed responses and mocked transport; no network calls", "checks": checks}
 
 
 if __name__ == "__main__":

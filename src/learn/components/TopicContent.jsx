@@ -12,6 +12,7 @@ import "./topic-content.css";
 import "./lesson-endings.css";
 import { LessonCodeProvider, LessonCodeDownloads } from './content/LessonCodeDownloads.jsx';
 import './content/lesson-code.css';
+import { BreakableText } from './content/FileName.jsx';
 import { projects } from "../data/projects/catalogue.js";
 
 export default function TopicContent({ topic, context, track, currentModule, previousStep, nextStep, isComplete, toggleComplete, basePath }) {
@@ -73,7 +74,7 @@ export default function TopicContent({ topic, context, track, currentModule, pre
         </div>
       ))}
       <header className="reader-header">
-        <h1>{topic.title}</h1>
+        <h1><BreakableText>{topic.title}</BreakableText></h1>
         <div className="reader-header__meta">
           <LevelBadge level={topic.level} size="normal" />
           <span className={`topic-status topic-status--${topic.status}`}>{topic.status}</span>
@@ -98,7 +99,7 @@ export default function TopicContent({ topic, context, track, currentModule, pre
               const SectionContent = section.content;
               return (
                 <section key={section.id || index} id={section.id} className="reader-article__section">
-                  {section.title && <h2>{section.title}</h2>}
+                  {section.title && <h2><BreakableText>{section.title}</BreakableText></h2>}
                   <SectionContent />
                 </section>
               );

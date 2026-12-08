@@ -23,7 +23,7 @@ export function KvCausalCone() {
     <Scroll label="Two-layer causal dependency graph">
       <svg className="kv-dependency" viewBox="0 0 540 300" role="img" aria-label={`Edit at position ${edit}; ${unrestricted ? 'all-to-all' : 'causal'} attention`}>
         {[0, 1].flatMap(layer => [0, 1, 2, 3].flatMap(query => [0, 1, 2, 3].filter(key => unrestricted || key <= query).map(key =>
-          <line key={`${layer}-${query}-${key}`} x1={115 + 110 * key} y1={50 + layer * 100} x2={115 + 110 * query} y2={150 + layer * 100}
+          <line key={`${layer}-${query}-${key}`} x1={115 + 110 * key} y1={70 + layer * 100} x2={115 + 110 * query} y2={130 + layer * 100}
             stroke={reach[layer][key] ? cacheColors[key] : '#535765'} opacity={reach[layer][key] ? .75 : .35} />))) }
         {reach.map((row, layer) => <g key={layer}>
           <text x="8" y={55 + layer * 100}>{['input', 'layer 1', 'layer 2'][layer]}</text>
@@ -34,11 +34,11 @@ export function KvCausalCone() {
         </g>)}
       </svg>
     </Scroll>
-    <p>Old positions affected at layer 2: {reach[2].slice(0, 3).flatMap((value, index) => value ? [index] : []).join(', ') || 'none'}.</p>
     <Controls reset={() => { setUnrestricted(false); setEdit(3); }}>
       <Range label="Edited input position" value={edit} min={0} max={3} onChange={setEdit} />
       <Check label="Unrestricted attention" checked={unrestricted} onChange={setUnrestricted} />
     </Controls>
+    <p>Old positions affected at layer 2: {reach[2].slice(0, 3).flatMap((value, index) => value ? [index] : []).join(', ') || 'none'}.</p>
   </Figure>;
 }
 
@@ -61,17 +61,21 @@ export function KvAttentionRead() {
   const [equal, setEqual] = useState(false);
   const result = traceAttention({ qx, qy, value, equal });
   return <Figure id="D04" caption="Three occupied records, before the append. At the initial query the weights are 2/5, 1/5, 2/5 and the output is [6/5, 4/5]. Arrows use equal x/y scales and join head to tail.">
-    <Pair><Matrix title={`Query ${vec(result.query)} reads these keys`} rows={result.keys} rowLabels={['the · 0', 'cat · 1', 'sat · 2']} />
-      <Matrix title="Stored value coordinates" rows={result.values} rowLabels={['the · 0', 'cat · 1', 'sat · 2']} /></Pair>
-    <Table label="Dot products become one probability distribution" headers={['record', 'q·k / √2', 'weight', 'weighted value']}
-      rows={result.scores.map((score, index) => [index, score, result.weights[index], vec(result.contributions[index])])} />
-    <VectorPlot title={`Weighted-value sum = ${vec(result.output)}`} chained vectors={result.contributions.map((valueAt, index) => ({ label: `record ${index}`, value: valueAt }))} />
-    <Controls reset={() => { setQx(initial); setQy(0); setValue(2); setEqual(false); }}>
+    <VectorPlot title="Weighted values, chained head to tail" chained vectors={result.contributions.map((valueAt, index) => ({ label: `record ${index}`, value: valueAt }))} />
+    <Controls>
       <Range label="Query x" value={qx} min={-2} max={2} step="any" onChange={setQx} />
+      <button type="button" onClick={() => { setQx(initial); setQy(0); }}>Starting query √2·[ln 2, 0]</button>
       <Range label="Query y" value={qy} min={-2} max={2} step={.05} onChange={setQy} />
       <Range label="Record 0 value x" value={value} min={-2} max={3} step={.1} onChange={setValue} disabled={equal} />
       <Check label="All values equal [1, 0.5]" checked={equal} onChange={setEqual} />
     </Controls>
+    <p>Query {vec(result.query)}; weighted-value sum {vec(result.output)}.</p>
+    <Matrix compact digits={3} corner="record" identity={false} title="Scores and softmax weights"
+      columnLabels={['q·k / √2', 'weight']} rowLabels={['the', 'cat', 'sat']}
+      rows={result.scores.map((score, index) => [score, result.weights[index]])} />
+    <Pair keep><Matrix compact title="Keys" rows={result.keys} rowLabels={['the', 'cat', 'sat']} />
+      <Matrix compact title="Values" rows={result.values} rowLabels={['the', 'cat', 'sat']} /></Pair>
+    <p>Each arrow in the drawing is one weighted value row (weight × value); the arrows chain to the output.</p>
   </Figure>;
 }
 
@@ -82,14 +86,17 @@ export function KvAppend() {
   const result = traceAttention({ append: true, newKey: key, newValue: value });
   return <Figure id="D05" caption="The new projected record is written at position 3 before a read can include it. Steps reconstruct snapshots, so moving back and forward never appends twice.">
     <Slots title={step === 0 ? 'Before append' : 'After append'} length={step === 0 ? 3 : 4} capacity={6} labels />
-    <Pair><Matrix title="K backing store" rows={[...result.keys.slice(0, step === 0 ? 3 : 4), ...Array.from({ length: step === 0 ? 3 : 2 }, () => ['unused', 'unused'])]} selected={step > 0 ? 3 : -1} />
-      <Matrix title="V backing store" rows={[...result.values.slice(0, step === 0 ? 3 : 4), ...Array.from({ length: step === 0 ? 3 : 2 }, () => ['unused', 'unused'])]} selected={step > 0 ? 3 : -1} /></Pair>
-    <p>{step < 2 ? 'Read preview after the write' : 'Current read over four occupied records'}: weights {vec(result.weights)} → output {vec(result.output)}.</p>
+    <p>Hatched rows marked — are unused capacity.</p>
+    <Pair keep><Matrix compact title="K backing store" rows={[...result.keys.slice(0, step === 0 ? 3 : 4), ...Array.from({ length: step === 0 ? 3 : 2 }, () => ['—', '—'])]} selected={step > 0 ? 3 : -1}
+      permitted={Array.from({ length: 6 }, (_, index) => [index < (step === 0 ? 3 : 4), index < (step === 0 ? 3 : 4)])} />
+      <Matrix compact title="V backing store" rows={[...result.values.slice(0, step === 0 ? 3 : 4), ...Array.from({ length: step === 0 ? 3 : 2 }, () => ['—', '—'])]} selected={step > 0 ? 3 : -1}
+        permitted={Array.from({ length: 6 }, (_, index) => [index < (step === 0 ? 3 : 4), index < (step === 0 ? 3 : 4)])} /></Pair>
     <Controls reset={() => { setStep(1); setKey(-1); setValue(-1); }}>
-      <Select label="Operation" value={step} onChange={valueAt => setStep(Number(valueAt))} options={[[0, 'Before append'], [1, 'Write position 3'], [2, 'Read occupied records']]} />
+      <Select label="Operation" value={step} onChange={valueAt => setStep(Number(valueAt))} options={[[0, 'Before append'], [1, 'Write slot 3'], [2, 'Read all four']]} />
       <Range label="New key x" value={key} min={-2} max={2} step={.1} onChange={setKey} />
       <Range label="New value x" value={value} min={-2} max={2} step={.1} onChange={setValue} />
     </Controls>
+    <p>{step < 2 ? 'Read preview after the write' : 'Current read over four occupied records'}: weights {vec(result.weights)} → output {vec(result.output)}.</p>
   </Figure>;
 }
 
@@ -100,15 +107,15 @@ export function KvOffsetMask() {
   const current = maskedTrace(past, count, mode);
   const correct = maskedTrace(past, count, 'correct');
   return <Figure id="D06" caption="Read permission requires both a valid stored key and key position ≤ query position. The wrong upper-left mask forgets the past-length offset; all comparisons use the same Q/K/V.">
-    <Matrix title={`${count} query rows × ${past + count + 2} physical key slots`} rows={current.grid.map(row => row.map(cell => cell[mode] ? 'read' : '×'))}
-      rowLabels={current.grid.map(row => `query ${row[0].position}`)} columnLabels={current.grid[0].map(cell => `key ${cell.key}`)} permitted={current.grid.map(row => row.map(cell => cell[mode]))} />
-    <Table label="Actual finite attention outputs" headers={['query position', 'selected mask', 'correct offset mask']}
-      rows={current.results.map((result, index) => [past + index, vec(result.output), vec(correct.results[index].output)])} />
+    <Matrix compact corner="query" title={`${count} query rows × ${past + count + 2} physical key slots (columns) · ✓ read, × blocked`} rows={current.grid.map(row => row.map(cell => cell[mode] ? '✓' : '×'))}
+      rowLabels={current.grid.map(row => `${row[0].position}`)} columnLabels={current.grid[0].map(cell => String(cell.key))} permitted={current.grid.map(row => row.map(cell => cell[mode]))} />
     <Controls reset={() => { setPast(3); setCount(2); setMode('correct'); }}>
       <Range label="Past length P" value={past} min={0} max={4} onChange={setPast} />
       <Range label="New query rows T" value={count} min={1} max={3} onChange={setCount} />
-      <Select label="Permission rule" value={mode} onChange={setMode} options={[["correct", 'Offset causal'], ['upperLeft', 'Wrong upper-left triangle']]} />
+      <Select label="Permission rule" value={mode} onChange={setMode} options={[["correct", 'Offset causal'], ['upperLeft', 'Upper-left (wrong)']]} />
     </Controls>
+    <p>Actual finite attention outputs, selected rule versus correct offset mask:</p>
+    {current.results.map((result, index) => <p key={index}>Query {past + index}: {vec(result.output)} versus {vec(correct.results[index].output)}</p>)}
   </Figure>;
 }
 
@@ -119,19 +126,19 @@ export function KvPoisonedCapacity() {
   const reference = poisonedTail(poison, false);
   return <Figure id="D07" caption="Allocated tail rows exist physically but are not request history. Finite changes to their values leave the correctly masked output unchanged.">
     <Slots title="Occupied boundary" length={5} capacity={7} labels />
-    <Matrix title="Value storage including unused slots 5 and 6" rows={result.values} permitted={result.valid.map(valid => [valid, valid])} />
     <Bars title="Attention mass by physical slot" names={result.weights.map((_, index) => `slot ${index}`)} values={result.weights} maximum={1} />
-    <p>Current output {vec(result.output)}; correctly masked reference {vec(reference.output)}.</p>
     <Controls reset={() => { setPoison(20); setOmit(false); }}>
       <Range label="Unused-slot value" value={poison} min={-50} max={50} onChange={setPoison} />
       <Check label="Omit occupied-length validity mask" checked={omit} onChange={setOmit} />
     </Controls>
+    <p>Current output {vec(result.output)}; correctly masked reference {vec(reference.output)}.</p>
+    <Matrix compact title="Value storage including unused slots 5 and 6" rows={result.values} rowLabels={result.values.map((_, index) => `slot ${index}`)} permitted={result.valid.map(valid => [valid, valid])} />
   </Figure>;
 }
 
 export function KvPadding() {
   return <Figure id="D08" caption="The validity mask identifies padding; token ID 0 can also be a real token. Logical positions count valid tokens while physical backing slots include the padding columns.">
-    <Matrix title="Two padded input requests · physical columns 0–3" identity={false} columnLabels={['slot 0', 'slot 1', 'slot 2', 'slot 3']}
+    <Matrix compact corner="slot" title="Two padded input requests · physical slots 0–3" identity={false} columnLabels={['0', '1', '2', '3']}
       rowLabels={['A token ID', 'A valid', 'A position', 'B token ID', 'B valid', 'B position']}
       rows={[[0, 0, 7, 8], [0, 0, 1, 1], ['—', '—', 0, 1], [0, 4, 5, 6], [1, 1, 1, 1], [0, 1, 2, 3]]} />
     <Pair><Tokens title="A logical history" items={['7', '8']} /><Tokens title="B logical history · leading ID 0 is valid" items={['0', '4', '5', '6']} /></Pair>
@@ -171,20 +178,25 @@ export function KvDecoder() {
   if (!data) return <Figure id="D09" caption="The complete decoder has three actual layers."><ObservationStatus error={error} retry={retry} /></Figure>;
   const record = data.decoder.cases[schedule];
   const steps = record.chunks;
-  return <Figure id="D09" caption="Executed random TinyLM: two requests, three layers, model width 16, four heads of width 4. One request's current row follows the main path; each layer has its own K/V. Shapes are derived from the recorded architecture, not invented saved coordinates.">
-    <Tokens title="Request A's eight supplied token IDs · selected chunk schedule below" items={[1, 4, 7, 2, 9, 3, 8, 5]} />
+  return <Figure id="D09" caption="Executed random TinyLM: two requests, three layers, model width 16, four heads of width 4. One request's current row follows the main path; each layer has its own K/V. Shapes come from the model's architecture; no saved coordinates are shown.">
+    <Tokens title="Request A's eight input token IDs" items={[1, 4, 7, 2, 9, 3, 8, 5]} />
     <Arrow>token embedding + absolute position embedding · width 16</Arrow>
-    <div className="kv-stack">{[0, 1, 2].map(index => <div key={index} className={`kv-stage ${layer === index ? 'kv-selected' : ''}`} style={{ '--kv-identity': cacheColors[index] }}>
-      <p>Layer {index + 1} · two residual additions preserve a path for the current row</p>
-      <Pair><DecoderBlockDrawing layer={index} />
-        <div><Slots title={`Layer ${index + 1} K and V · 4 heads × 4 coordinates each`} length={8} capacity={10} color={cacheColors[index]} /><p>Each backing tensor has shape [2, 4, 10, 4]. Write new rows only; old rows stay stored.</p></div></Pair>
-    </div>)}</div>
-    <Arrow>final normalization → vocabulary head → logits for new rows</Arrow>
-    <Table label="Recorded full-versus-cached comparison" headers={['quantity', 'value']}
-      rows={[["chunk lengths", vec(steps)], ['maximum absolute logit error', record.max_absolute_error], ['occupied bytes', record.occupied_bytes], ['reserved bytes', record.reserved_bytes]]} />
-    <Controls reset={() => { setLayer(0); setSchedule(2); }}>
-      <Select label="Inspect layer" value={layer} onChange={value => setLayer(Number(value))} options={[[0, 'Layer 1'], [1, 'Layer 2'], [2, 'Layer 3']]} />
-      <Select label="Recorded schedule" value={schedule} onChange={value => setSchedule(Number(value))} options={data.decoder.cases.map((row, index) => [index, vec(row.chunks)])} />
+    <div className="kv-stage" style={{ '--kv-identity': cacheColors[layer] }}>
+      <p>Layer {layer + 1} of 3 · two residual additions preserve a path for the current row</p>
+      <DecoderBlockDrawing layer={layer} />
+    </div>
+    <Controls>
+      <Select label="Show decoder layer" value={layer} onChange={value => setLayer(Number(value))} options={[[0, 'Layer 1'], [1, 'Layer 2'], [2, 'Layer 3']]} />
     </Controls>
+    <div className="kv-stack">{[0, 1, 2].map(index => <div key={index} className={`kv-stage ${layer === index ? 'kv-selected' : ''}`} style={{ '--kv-identity': cacheColors[index] }}>
+      <Slots title={`Layer ${index + 1} K and V store`} length={8} capacity={10} color={cacheColors[index]} />
+    </div>)}</div>
+    <p>Each layer's backing K and V tensors have shape [2, 4, 10, 4]: two requests, four heads, ten slots, four coordinates. A call writes only its new rows; old rows stay stored.</p>
+    <Arrow>final normalization → vocabulary head → logits for new rows</Arrow>
+    <Controls>
+      <Select label="Chunk schedule for the eight IDs" value={schedule} onChange={value => setSchedule(Number(value))} options={data.decoder.cases.map((row, index) => [index, vec(row.chunks)])} />
+    </Controls>
+    <Table label="Saved full-versus-cached comparison" headers={['quantity', 'value']}
+      rows={[["chunk lengths", vec(steps)], ['maximum absolute logit error', record.max_absolute_error], ['occupied bytes', record.occupied_bytes], ['reserved bytes', record.reserved_bytes]]} />
   </Figure>;
 }

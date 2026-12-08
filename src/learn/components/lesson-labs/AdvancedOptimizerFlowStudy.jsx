@@ -238,6 +238,11 @@ function OptimizerStateCellDrawing({
     {lines.map(([name, old, updated], i) => <g key={name}><OptimizerFlowText x={15} y={74 + i * 46} color={i ? color.computed : color.parameter}>{name}</OptimizerFlowText><OptimizerFlowText x={30} y={96 + i * 46}>{optimizerLabelNumber(old, 8)} → {optimizerLabelNumber(updated, 8)}</OptimizerFlowText></g>)}
   </OptimizerFlowDrawing>;
 }
+// Plain decimals for the worked tables: no e-notation for tiny values.
+const plain = (value, digits) => {
+  const text = (Number(value.toFixed(digits)) || 0).toFixed(digits).replace(/0+$/, '').replace(/\.$/, '');
+  return text.replace(/-/g, '−');
+};
 const initialDiagnosticPixels = () => {
   const pixels = [...optimizerReadingDigits[312].pixels];
   pixels[28] = 16;
@@ -251,8 +256,8 @@ export function OptimizerWorkedStudyFlow({
     digit = optimizerReadingDigits[277],
     workedResult = useMemo(() => worked.value ? digitUpdate(worked.value, digit.pixels, 0) : null, [worked.value, digit]);
   if (view === 'image') return <OptimizerDigitDrawing pixels={digit.pixels} selected={18} source={277} />;
-  if (view === 'model') return <div ref={near.container}><SavedOptimizerStatus resource={worked} label="AdamW model" />{workedResult && <><OptimizerFullMapDrawing snapshot={worked.value} pixels={digit.pixels} /><OptimizerTable caption="Each full score sums all 65 features" headers={['Class', 'Full score', 'Probability', 'Bias weight']} rows={workedResult.training.probabilities.map((p, j) => [j, f(workedResult.training.scores[j], 8), f(p, 8), f(worked.value.parameters[64][j], 8)])} /></>}</div>;
-  if (view === 'gradient') return <div ref={near.container}><SavedOptimizerStatus resource={worked} label="AdamW model" />{workedResult && <><OptimizerGradientDrawing result={workedResult} pixel={18} target={0} /><OptimizerTable caption="The bias row uses feature value 1" headers={['Class', 'Bias gradient', 'Pixel 18 gradient']} rows={workedResult.gradient[64].map((value, j) => [j, f(value, 9), f(workedResult.gradient[18][j], 9)])} /></>}</div>;
+  if (view === 'model') return <div ref={near.container}><SavedOptimizerStatus resource={worked} label="AdamW model" />{workedResult && <><OptimizerFullMapDrawing snapshot={worked.value} pixels={digit.pixels} /><OptimizerTable caption="Each full score sums all 65 features" headers={['Class', 'Full score', 'Probability', 'Bias weight']} rows={workedResult.training.probabilities.map((p, j) => [j, plain(workedResult.training.scores[j], 8), plain(p, 8), plain(worked.value.parameters[64][j], 8)])} /></>}</div>;
+  if (view === 'gradient') return <div ref={near.container}><SavedOptimizerStatus resource={worked} label="AdamW model" />{workedResult && <><OptimizerGradientDrawing result={workedResult} pixel={18} target={0} /><OptimizerTable caption="The bias row uses feature value 1" headers={['Class', 'Bias gradient', 'Pixel 18 gradient']} rows={workedResult.gradient[64].map((value, j) => [j, plain(value, 9), plain(workedResult.gradient[18][j], 9)])} /></>}</div>;
   throw new Error(`Unknown worked study view ${view}`);
 }
 const digitDefaults = () => ({

@@ -35,14 +35,14 @@
     "selection": "sigmoid affinities, original selected-score normalization, no drops",
     "evaluation": "every byte once within its own paragraph; no held-out checkpoint selection"
   },
-  "numpy": "2.3.5",
+  "numpy": "2.4.4",
   "device": "CPU",
   "sources": {
     "moe_mechanisms.py": "079ae6685b05f42a4c2424ee238c08aeb05950914c32a414df31784453522128",
     "moe_language_study.py": "d5e61ce9dc40252dd73df7bad5d33676c8e039e7327dc8bad3777e3859ce3213",
     "alice-train.txt": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed",
     "alice-heldout.txt": "80b2a646a8645f3913838ccca8289c824159ed5db2c5ab427ed0600d640878db",
-    "alice-provenance.json": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741"
+    "alice-provenance.json": "69ce3557fc464d7ee4bf282c35fbb5e9bc74cb64a165b4e7eddb480cb67f3457"
   },
   "train_targets": 8679,
   "heldout_targets": 1949,

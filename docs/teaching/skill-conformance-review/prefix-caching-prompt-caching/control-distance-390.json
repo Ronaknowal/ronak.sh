@@ -1,0 +1,1579 @@
+{
+ "width": 390,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "i": 0,
+   "fig": "Each layer has its own K and V. The selected head's query at",
+   "label": "Inspect KV headHead 0Head 1",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 226,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Two layers of keys and values, position rows versu"
+   },
+   "far": []
+  },
+  {
+   "i": 1,
+   "fig": "Each layer has its own K and V. The selected head's query at",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 2,
+   "fig": "Arrows are references, not copies. Blue and rose identify re",
+   "label": "Change B's ID at position 5 from 6 to 20",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 227,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Logical request tables and shared physical K/V pag"
+   },
+   "far": []
+  },
+  {
+   "i": 3,
+   "fig": "Arrows are references, not copies. Blue and rose identify re",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 4,
+   "fig": "The white outlines are ancestors of layer 3, position 3. Pin",
+   "label": "Edited token positionFuture position 8Earlier posi",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 226,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Layer-by-position causal ancestors"
+   },
+   "far": []
+  },
+  {
+   "i": 5,
+   "fig": "The white outlines are ancestors of layer 3, position 3. Pin",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 6,
+   "fig": "The first unequal effective input invalidates that row and a",
+   "label": "B token position: 5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 9,
+   "worst": {
+    "gap": 440,
+    "k": "SPAN.pc-selected ",
+    "own": true,
+    "txt": "pos 01"
+   },
+   "far": []
+  },
+  {
+   "i": 7,
+   "fig": "The first unequal effective input invalidates that row and a",
+   "label": "Replacement token ID",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 135,
+    "k": "P.",
+    "own": true,
+    "txt": "Enter an integer from 0 to 4294967295; last valid "
+   },
+   "far": []
+  },
+  {
+   "i": 8,
+   "fig": "The first unequal effective input invalidates that row and a",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 9,
+   "fig": "A namespace describes effective computation and sharing poli",
+   "label": "B adapternoneadapter-v2",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 450,
+    "k": "P.",
+    "own": true,
+    "txt": "Reuse refused: first unequal field is adapter."
+   },
+   "far": []
+  },
+  {
+   "i": 10,
+   "fig": "A namespace describes effective computation and sharing poli",
+   "label": "B position policyabsoluteoffset-8",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 530,
+    "k": "TR.",
+    "own": true,
+    "txt": "positionsabsoluteoffset-8mismatch"
+   },
+   "far": []
+  },
+  {
+   "i": 11,
+   "fig": "A namespace describes effective computation and sharing poli",
+   "label": "B trust groupdemoisolated",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 542,
+    "k": "TR.",
+    "own": true,
+    "txt": "trustdemoisolatedmismatch"
+   },
+   "far": []
+  },
+  {
+   "i": 12,
+   "fig": "A namespace describes effective computation and sharing poli",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 13,
+   "fig": "Only full blocks before the required final query are eligibl",
+   "label": "Prompt rows L: 10",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 226,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Full cache pages and last-query boundary"
+   },
+   "far": []
+  },
+  {
+   "i": 14,
+   "fig": "Only full blocks before the required final query are eligibl",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 15,
+   "fig": "A read-only lookup follows consecutive parent identities. An",
+   "label": "Second prefix block is absent",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 207,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Resident hash chain with lookup stopping at a miss"
+   },
+   "far": []
+  },
+  {
+   "i": 16,
+   "fig": "A read-only lookup follows consecutive parent identities. An",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 17,
+   "fig": "Every filled cell is one causal query/key pair. Faint cells ",
+   "label": "Prompt length L: 10",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 11,
+   "worst": {
+    "gap": 264,
+    "k": "P.",
+    "own": true,
+    "txt": "10 full pairs − 6 avoided = 4 remaining = 3 prefix"
+   },
+   "far": []
+  },
+  {
+   "i": 18,
+   "fig": "Every filled cell is one causal query/key pair. Faint cells ",
+   "label": "Retained rows P: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 9,
+   "worst": {
+    "gap": 355,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Causal attention pairs, retained prefix and live s"
+   },
+   "far": []
+  },
+  {
+   "i": 19,
+   "fig": "Every filled cell is one causal query/key pair. Faint cells ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 431,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Causal attention pairs, retained prefix and live s"
+   },
+   "far": []
+  },
+  {
+   "i": 20,
+   "fig": "Each event updates the request tables, references and inacti",
+   "label": "Back",
+   "disabled": true
+  },
+  {
+   "i": 21,
+   "fig": "Each event updates the request tables, references and inacti",
+   "label": "Event: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 13,
+   "worst": {
+    "gap": 993,
+    "k": "P.",
+    "own": true,
+    "txt": "C reacquires A prefix"
+   },
+   "far": [
+    {
+     "gap": 993,
+     "k": "P.",
+     "own": true,
+     "txt": "C reacquires A prefix"
+    },
+    {
+     "gap": 831,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p0 · g1owners C"
+    },
+    {
+     "gap": 740,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p1 · g1owners C"
+    },
+    {
+     "gap": 650,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p2 · g1free"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "fig": "Each event updates the request tables, references and inacti",
+   "label": "Next",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 11,
+   "worst": {
+    "gap": 1069,
+    "k": "P.",
+    "own": true,
+    "txt": "A reserves three pages"
+   },
+   "far": [
+    {
+     "gap": 1069,
+     "k": "P.",
+     "own": true,
+     "txt": "A reserves three pages"
+    },
+    {
+     "gap": 907,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p0 · g1owners A · reserved"
+    },
+    {
+     "gap": 816,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p1 · g1owners A · reserved"
+    },
+    {
+     "gap": 726,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p2 · g1owners A · reserved"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "fig": "Each event updates the request tables, references and inacti",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 7,
+   "worst": {
+    "gap": 1069,
+    "k": "P.",
+    "own": true,
+    "txt": "Initial free pool"
+   },
+   "far": [
+    {
+     "gap": 1069,
+     "k": "P.",
+     "own": true,
+     "txt": "Initial free pool"
+    },
+    {
+     "gap": 907,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p0 · g0free"
+    },
+    {
+     "gap": 816,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p1 · g0free"
+    },
+    {
+     "gap": 726,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p2 · g0free"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "fig": "C has thirteen IDs, including A's first full block. Its four",
+   "label": "Physical pool pages: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 15,
+   "worst": {
+    "gap": 1503,
+    "k": "P.",
+    "own": true,
+    "txt": "Free: [6, 7]. Inactive LRU oldest→newest: []."
+   },
+   "far": [
+    {
+     "gap": 639,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p0 · g1owners A+C"
+    },
+    {
+     "gap": 909,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p3 · g1owners C · reserved"
+    },
+    {
+     "gap": 1000,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p4 · g1owners C · reserved"
+    },
+    {
+     "gap": 1090,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p5 · g1owners C · reserved"
+    },
+    {
+     "gap": 1180,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p6 · g0free"
+    },
+    {
+     "gap": 1270,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p7 · g0free"
+    },
+    {
+     "gap": 1503,
+     "k": "P.",
+     "own": true,
+     "txt": "Free: [6, 7]. Inactive LRU oldest→newest: []."
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "fig": "C has thirteen IDs, including A's first full block. Its four",
+   "label": "A remains active",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 11,
+   "worst": {
+    "gap": 1084,
+    "k": "P.",
+    "own": true,
+    "txt": "Free: []. Inactive LRU oldest→newest: []."
+   },
+   "far": [
+    {
+     "gap": 727,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p0 · g1retained"
+    },
+    {
+     "gap": 637,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p1 · g1retained"
+    },
+    {
+     "gap": 670,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p1 · g2owners C · reserved"
+    },
+    {
+     "gap": 761,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p2 · g2owners C · reserved"
+    },
+    {
+     "gap": 851,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p3 · g1owners C · reserved"
+    },
+    {
+     "gap": 1084,
+     "k": "P.",
+     "own": true,
+     "txt": "Free: []. Inactive LRU oldest→newest: []."
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "fig": "C has thirteen IDs, including A's first full block. Its four",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 27,
+   "fig": "Each tail page is a separate physical allocation; repeated l",
+   "label": "Private tail pages per request: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 266,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Logical request tables and shared physical K/V pag"
+   },
+   "far": []
+  },
+  {
+   "i": 28,
+   "fig": "Each tail page is a separate physical allocation; repeated l",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 29,
+   "fig": "The parent digest carries earlier context into the next hash",
+   "label": "Force digest to zero (teaching collision)",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 14,
+   "worst": {
+    "gap": 939,
+    "k": "SPAN.pc-number",
+    "own": true,
+    "txt": "00"
+   },
+   "far": [
+    {
+     "gap": 633,
+     "k": "SPAN.pc-number",
+     "own": true,
+     "txt": "00"
+    },
+    {
+     "gap": 769,
+     "k": "TR.",
+     "own": true,
+     "txt": "B block 0[1, 3]00"
+    },
+    {
+     "gap": 769,
+     "k": "TD.",
+     "own": true,
+     "txt": "00"
+    },
+    {
+     "gap": 786,
+     "k": "SPAN.pc-number",
+     "own": true,
+     "txt": "00"
+    },
+    {
+     "gap": 922,
+     "k": "TR.",
+     "own": true,
+     "txt": "B block 1[1, 3, 5, 7]00"
+    },
+    {
+     "gap": 922,
+     "k": "TD.",
+     "own": true,
+     "txt": "00"
+    },
+    {
+     "gap": 939,
+     "k": "SPAN.pc-number",
+     "own": true,
+     "txt": "00"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "fig": "The parent digest carries earlier context into the next hash",
+   "label": "Change B's earlier block to [8, 6]",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 11,
+   "worst": {
+    "gap": 2886,
+    "k": "P.",
+    "own": true,
+    "txt": "Last digest different; exact prefix different: reu"
+   },
+   "far": [
+    {
+     "gap": 1577,
+     "k": "TR.",
+     "own": true,
+     "txt": "B block 0[8, 6]94305b5ea420ff7bf1c67386d29a883be25"
+    },
+    {
+     "gap": 1577,
+     "k": "TD.",
+     "own": true,
+     "txt": "[8, 6]"
+    },
+    {
+     "gap": 1577,
+     "k": "TD.",
+     "own": true,
+     "txt": "94305b5ea420ff7bf1c67386d29a883be259ccec0f1bdb2c6f"
+    },
+    {
+     "gap": 1594,
+     "k": "SPAN.pc-hash",
+     "own": true,
+     "txt": "94305b5ea420ff7bf1c67386d29a883be259ccec0f1bdb2c6f"
+    },
+    {
+     "gap": 2170,
+     "k": "TR.",
+     "own": true,
+     "txt": "B block 1[8, 6, 5, 7]0165cf59203503eecd1257cff0a49"
+    },
+    {
+     "gap": 2170,
+     "k": "TD.",
+     "own": true,
+     "txt": "[8, 6, 5, 7]"
+    },
+    {
+     "gap": 2170,
+     "k": "TD.",
+     "own": true,
+     "txt": "0165cf59203503eecd1257cff0a49b77ab1be01a4e77bbe3b3"
+    },
+    {
+     "gap": 2187,
+     "k": "SPAN.pc-hash",
+     "own": true,
+     "txt": "0165cf59203503eecd1257cff0a49b77ab1be01a4e77bbe3b3"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "fig": "The parent digest carries earlier context into the next hash",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 32,
+   "fig": "Selected requests arrive sequentially; each completes and re",
+   "label": "Request sequenceCold AWarm A → B → AReordered A → ",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 598,
+    "k": "P.",
+    "own": true,
+    "txt": "Current request: matched [], new query rows 10; ev"
+   },
+   "far": []
+  },
+  {
+   "i": 33,
+   "fig": "Selected requests arrive sequentially; each completes and re",
+   "label": "Trace pool pages: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 705,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "p5 · g0free"
+   },
+   "far": [
+    {
+     "gap": 705,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p5 · g0free"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "fig": "Selected requests arrive sequentially; each completes and re",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 35,
+   "fig": "Selected requests arrive sequentially; each completes and re",
+   "label": "Back",
+   "disabled": true
+  },
+  {
+   "i": 36,
+   "fig": "Selected requests arrive sequentially; each completes and re",
+   "label": "Event: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 14,
+   "worst": {
+    "gap": 1292,
+    "k": "P.",
+    "own": true,
+    "txt": "B release"
+   },
+   "far": [
+    {
+     "gap": 1292,
+     "k": "P.",
+     "own": true,
+     "txt": "B release"
+    },
+    {
+     "gap": 1130,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p0 · g1retained"
+    },
+    {
+     "gap": 1039,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p1 · g1retained"
+    },
+    {
+     "gap": 949,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p2 · g3free"
+    },
+    {
+     "gap": 859,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p3 · g1retained"
+    },
+    {
+     "gap": 861,
+     "k": "DIV.pc-page-cells",
+     "own": true,
+     "txt": "20212223"
+    },
+    {
+     "gap": 861,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 861,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "21"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "fig": "Selected requests arrive sequentially; each completes and re",
+   "label": "Next",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 6,
+   "worst": {
+    "gap": 1328,
+    "k": "P.",
+    "own": true,
+    "txt": "A complete"
+   },
+   "far": [
+    {
+     "gap": 1328,
+     "k": "P.",
+     "own": true,
+     "txt": "A complete"
+    },
+    {
+     "gap": 1166,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p0 · g1owners A0"
+    },
+    {
+     "gap": 1075,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p1 · g1owners A0"
+    },
+    {
+     "gap": 985,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p2 · g1owners A0"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "fig": "Selected requests arrive sequentially; each completes and re",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1328,
+    "k": "P.",
+    "own": true,
+    "txt": "A admission"
+   },
+   "far": [
+    {
+     "gap": 1328,
+     "k": "P.",
+     "own": true,
+     "txt": "A admission"
+    },
+    {
+     "gap": 1166,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p0 · g1owners A0 · reserved"
+    },
+    {
+     "gap": 1075,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p1 · g1owners A0 · reserved"
+    },
+    {
+     "gap": 985,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "p2 · g1owners A0 · reserved"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "fig": "A request hit contributes one regardless of its length. The ",
+   "label": "Metric fixtureUnequal lengths: 6, 10, 14Two short ",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 373,
+    "k": "TR.",
+    "own": true,
+    "txt": "A43yes"
+   },
+   "far": []
+  },
+  {
+   "i": 40,
+   "fig": "A request hit contributes one regardless of its length. The ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 41,
+   "fig": "These are the saved Pythia-14m FP64/eager results, not a bro",
+   "label": "Saved native comparisonPrefix 8, tail 0Prefix 8, t",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 74,
+   "worst": {
+    "gap": 2451,
+    "k": "P.",
+    "own": true,
+    "txt": "Actual prefix IDs (32 rows)"
+   },
+   "far": [
+    {
+     "gap": 2451,
+     "k": "P.",
+     "own": true,
+     "txt": "Actual prefix IDs (32 rows)"
+    },
+    {
+     "gap": 667,
+     "k": "DIV.pc-tokens",
+     "own": true,
+     "txt": "pos 02422pos 1547pos 2369pos 35068pos 4281pos 5755"
+    },
+    {
+     "gap": 1969,
+     "k": "SPAN. ",
+     "own": true,
+     "txt": "pos 8273"
+    },
+    {
+     "gap": 1969,
+     "k": "SPAN. ",
+     "own": true,
+     "txt": "pos 97063"
+    },
+    {
+     "gap": 1851,
+     "k": "SPAN. ",
+     "own": true,
+     "txt": "pos 10407"
+    },
+    {
+     "gap": 1851,
+     "k": "SPAN. ",
+     "own": true,
+     "txt": "pos 11617"
+    },
+    {
+     "gap": 1733,
+     "k": "SPAN. ",
+     "own": true,
+     "txt": "pos 127586"
+    },
+    {
+     "gap": 1733,
+     "k": "SPAN. ",
+     "own": true,
+     "txt": "pos 13327"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "fig": "These are the saved Pythia-14m FP64/eager results, not a bro",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 43,
+   "fig": "Actual observed allocator IDs and state. The shared-referenc",
+   "label": "Back",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 754,
+    "k": "P.",
+    "own": true,
+    "txt": "Recorded event: write-B-layer-1"
+   },
+   "far": [
+    {
+     "gap": 754,
+     "k": "P.",
+     "own": true,
+     "txt": "Recorded event: write-B-layer-1"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "fig": "Actual observed allocator IDs and state. The shared-referenc",
+   "label": "Event: 5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 16,
+   "worst": {
+    "gap": 2454,
+    "k": "P.",
+    "own": true,
+    "txt": "All four sectors returned outward; zero assigned f"
+   },
+   "far": [
+    {
+     "gap": 909,
+     "k": "P.",
+     "own": true,
+     "txt": "Recorded event: initial"
+    },
+    {
+     "gap": 909,
+     "k": "P.",
+     "own": true,
+     "txt": "Recorded event: return-sectors"
+    },
+    {
+     "gap": 2454,
+     "k": "P.",
+     "own": true,
+     "txt": "All four sectors returned outward; zero assigned f"
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "fig": "Actual observed allocator IDs and state. The shared-referenc",
+   "label": "Next",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 985,
+    "k": "P.",
+    "own": true,
+    "txt": "Recorded event: both-active"
+   },
+   "far": [
+    {
+     "gap": 985,
+     "k": "P.",
+     "own": true,
+     "txt": "Recorded event: both-active"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "fig": "Actual observed allocator IDs and state. The shared-referenc",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 47,
+   "fig": "Actual observed allocator IDs and state. The shared-referenc",
+   "label": "Saved address observation layerLayer 0Layer 1",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 135,
+    "k": "P.",
+    "own": true,
+    "txt": "Both-active byte offsets from A key address 629924"
+   },
+   "far": []
+  },
+  {
+   "i": 48,
+   "fig": "Actual observed allocator IDs and state. The shared-referenc",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 49,
+   "fig": "Each edge holds an exact token sequence; circles identify pe",
+   "label": "Insertion boundaryA only: 1,2,3,4,5Then B: 1,2,3,9",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 16,
+   "worst": {
+    "gap": 852,
+    "k": "TR.",
+    "own": true,
+    "txt": "32[9][]"
+   },
+   "far": [
+    {
+     "gap": 666,
+     "k": "TR.",
+     "own": true,
+     "txt": "10[1, 2, 3, 4, 5][]"
+    },
+    {
+     "gap": 666,
+     "k": "TD.",
+     "own": true,
+     "txt": "[1, 2, 3, 4, 5]"
+    },
+    {
+     "gap": 666,
+     "k": "TR.",
+     "own": true,
+     "txt": "20[1, 2, 3][1, 3]"
+    },
+    {
+     "gap": 666,
+     "k": "TD.",
+     "own": true,
+     "txt": "[1, 2, 3]"
+    },
+    {
+     "gap": 779,
+     "k": "TR.",
+     "own": true,
+     "txt": "12[4, 5][]"
+    },
+    {
+     "gap": 779,
+     "k": "TD.",
+     "own": true,
+     "txt": "[4, 5]"
+    },
+    {
+     "gap": 852,
+     "k": "TR.",
+     "own": true,
+     "txt": "32[9][]"
+    },
+    {
+     "gap": 852,
+     "k": "TD.",
+     "own": true,
+     "txt": "[9]"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "fig": "Each edge holds an exact token sequence; circles identify pe",
+   "label": "Third sequence (comma-separated IDs)",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 135,
+    "k": "P.",
+    "own": true,
+    "txt": "Use comma-separated nonnegative integer IDs. Last "
+   },
+   "far": []
+  },
+  {
+   "i": 51,
+   "fig": "Each edge holds an exact token sequence; circles identify pe",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 52,
+   "fig": "A is pinned before the later edge splits. Its new intermedia",
+   "label": "Also pin B and the third path (all leaves protecte",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 227,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Pinned radix paths and leaf eviction"
+   },
+   "far": []
+  },
+  {
+   "i": 53,
+   "fig": "A is pinned before the later edge splits. Its new intermedia",
+   "label": "Eviction attempts: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 378,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Pinned radix paths and leaf eviction"
+   },
+   "far": []
+  },
+  {
+   "i": 54,
+   "fig": "A is pinned before the later edge splits. Its new intermedia",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 55,
+   "fig": "Fixed token-granularity tree; the whole current path fits ca",
+   "label": "Traversal orderDepth first: A → B → CInterleaved: ",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1601,
+    "k": "P.",
+    "own": true,
+    "txt": "Current path stack follows root → shared four → A;"
+   },
+   "far": [
+    {
+     "gap": 1027,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "VisitNew IDsNew query rowsA1–1010C20–256B5–8,11,12"
+    },
+    {
+     "gap": 1326,
+     "k": "TR.",
+     "own": true,
+     "txt": "B5–8,11,126"
+    },
+    {
+     "gap": 1326,
+     "k": "TD.",
+     "own": true,
+     "txt": "5–8,11,12"
+    },
+    {
+     "gap": 1601,
+     "k": "P.",
+     "own": true,
+     "txt": "Current path stack follows root → shared four → A;"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "fig": "Fixed token-granularity tree; the whole current path fits ca",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 57,
+   "fig": "Supplied waiting/service estimates on one arrival-to-finish ",
+   "label": "Warm waiting time (ms): 20",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 9,
+   "worst": {
+    "gap": 266,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Aligned worker waiting and service timelines"
+   },
+   "far": []
+  },
+  {
+   "i": 58,
+   "fig": "Supplied waiting/service estimates on one arrival-to-finish ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 59,
+   "fig": "Illustrative cost units: initial cached write 1.25, each cac",
+   "label": "Later hits: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 18,
+   "worst": {
+    "gap": 736,
+    "k": "SPAN.pc-number",
+    "own": true,
+    "txt": "-0.25"
+   },
+   "far": [
+    {
+     "gap": 719,
+     "k": "TR.",
+     "own": true,
+     "txt": "Saving-0.25"
+    },
+    {
+     "gap": 719,
+     "k": "TD.",
+     "own": true,
+     "txt": "-0.25"
+    },
+    {
+     "gap": 736,
+     "k": "SPAN.pc-number",
+     "own": true,
+     "txt": "-0.25"
+    },
+    {
+     "gap": 719,
+     "k": "TR.",
+     "own": true,
+     "txt": "Saving8.75"
+    },
+    {
+     "gap": 719,
+     "k": "TD.",
+     "own": true,
+     "txt": "8.75"
+    },
+    {
+     "gap": 736,
+     "k": "SPAN.pc-number",
+     "own": true,
+     "txt": "8.75"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "fig": "Illustrative cost units: initial cached write 1.25, each cac",
+   "label": "Total storage charge (cents): 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 777,
+    "k": "TR.",
+    "own": true,
+    "txt": "First strictly cheaper hit count4"
+   },
+   "far": [
+    {
+     "gap": 777,
+     "k": "TR.",
+     "own": true,
+     "txt": "First strictly cheaper hit count4"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "fig": "Illustrative cost units: initial cached write 1.25, each cac",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 62,
+   "fig": "The actual finite eight-request trace uses three pages. Each",
+   "label": "Saved eviction policyInactive LRUHistorical freque",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 14,
+   "worst": {
+    "gap": 1763,
+    "k": "TR.",
+    "own": true,
+    "txt": "All-eight reused / requested rows16 / 40"
+   },
+   "far": [
+    {
+     "gap": 828,
+     "k": "P.",
+     "own": true,
+     "txt": "Free: []. Inactive LRU oldest→newest: [0]."
+    },
+    {
+     "gap": 1039,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "QuantitySaved valueMatched physical pages[]Evicted"
+    },
+    {
+     "gap": 1151,
+     "k": "TR.",
+     "own": true,
+     "txt": "Matched physical pages[]"
+    },
+    {
+     "gap": 1304,
+     "k": "TR.",
+     "own": true,
+     "txt": "Evicted physical pages[1]"
+    },
+    {
+     "gap": 1304,
+     "k": "TD.",
+     "own": true,
+     "txt": "[1]"
+    },
+    {
+     "gap": 1457,
+     "k": "TR.",
+     "own": true,
+     "txt": "Reused rows on this request0"
+    },
+    {
+     "gap": 1650,
+     "k": "TR.",
+     "own": true,
+     "txt": "New query rows5"
+    },
+    {
+     "gap": 1650,
+     "k": "TD.",
+     "own": true,
+     "txt": "5"
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "fig": "The actual finite eight-request trace uses three pages. Each",
+   "label": "Request index: 7",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 29,
+   "worst": {
+    "gap": 1481,
+    "k": "TR.",
+    "own": true,
+    "txt": "New query rows5"
+   },
+   "far": [
+    {
+     "gap": 659,
+     "k": "P.",
+     "own": true,
+     "txt": "Free: [2]. Inactive LRU oldest→newest: []."
+    },
+    {
+     "gap": 870,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "QuantitySaved valueMatched physical pages[]Evicted"
+    },
+    {
+     "gap": 982,
+     "k": "TR.",
+     "own": true,
+     "txt": "Matched physical pages[]"
+    },
+    {
+     "gap": 1288,
+     "k": "TR.",
+     "own": true,
+     "txt": "Reused rows on this request0"
+    },
+    {
+     "gap": 1481,
+     "k": "TR.",
+     "own": true,
+     "txt": "New query rows5"
+    },
+    {
+     "gap": 1481,
+     "k": "TD.",
+     "own": true,
+     "txt": "5"
+    },
+    {
+     "gap": 659,
+     "k": "P.",
+     "own": true,
+     "txt": "Free: []. Inactive LRU oldest→newest: [1]."
+    },
+    {
+     "gap": 870,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "QuantitySaved valueMatched physical pages[2]Evicte"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "fig": "The actual finite eight-request trace uses three pages. Each",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 65,
+   "fig": "Numerical correctness and information exposure are separate ",
+   "label": "Isolate the two trust namespaces",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 207,
+    "k": "svg.pc-graph",
+    "own": true,
+    "txt": "Two trust groups, a correct-output path and a cach"
+   },
+   "far": []
+  },
+  {
+   "i": 66,
+   "fig": "Numerical correctness and information exposure are separate ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  }
+ ]
+}

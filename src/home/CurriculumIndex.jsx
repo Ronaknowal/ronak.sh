@@ -100,7 +100,7 @@ export default function CurriculumIndex({ homeIndex, summary, onSelect }) {
         onClick={() => { setIsOpen(open => !open); load(); }}>
         <span>
           <strong>Or open the whole curriculum</strong>
-          <small>{summary.lessons.toLocaleString()} lessons · {summary.tracks} tracks · {summary.stages} stages · {summary.open} open now</small>
+          <small>{summary.lessons.toLocaleString('en-US')} lessons · {summary.tracks} tracks · {summary.stages} stages · {summary.open} open now</small>
         </span>
         <span className="home-curriculum__plus" aria-hidden="true" />
       </button>

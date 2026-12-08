@@ -1,7 +1,7 @@
 """Rollout estimates, value/progress and complete finite-policy credit.
 
 python prm_rollouts_rewards.py --output rewards.json
-Requires NumPy and PyTorch. Exact finite fixtures test mechanisms; no Math-Shepherd
+Requires NumPy and PyTorch. Exact finite examples test mechanisms; no Math-Shepherd
 or PAV experiment is reproduced and no efficiency gain is inferred.
 """
 
@@ -236,9 +236,6 @@ def verify():
     close("return to go", return_to_go([0.1, 0.1, 1], 0.9), [1, 1, 1])
     own = pav_at_iterate()
     close("own advantage changes positive scale", own["surrogate_gradient"], own["outcome_gradient"] * 1.5)
-    changed = policy_leaves(0.5, 0.9, 0.1)
-    close("changed policy practice", [changed["expected_return"], *changed["gradient"]], [0.5, 0.2, 0.045, 0.045])
-    close("changed potential practice", potential_shaping([0.4, 0.6, 0], 1)["sum"], -0.4)
     failures = proxy_failures()
     assert failures["lost_solution"]["checker_accepts_any_valid_root"]
     assert not failures["lost_solution"]["complete_solution_set_correct"]
@@ -251,7 +248,6 @@ def verify():
             "value_advantage": values, "policy": policy, "baseline_policy": with_baseline,
             "potential": shaped, "own_advantage": own,
             "active_priority": active_priority([[0.9, 0.05, 0.05], [1/3, 1/3, 1/3], [0.2, 0.4, 0.4]], [False, False, True]),
-            "practice_policy": changed,
             "proxy_failures": failures,
             "scope": "Exact constructed finite mechanisms; no fitted reward or efficiency claim"}
 

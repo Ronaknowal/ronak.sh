@@ -82,7 +82,7 @@
     "same_final_two_responses": true
   },
   "preference_labels.py": {
-    "origin": "constructed arithmetic fixtures, not model evaluation",
+    "origin": "constructed arithmetic examples, not model evaluation",
     "conditional_choice": 0.7499999999999999,
     "other_probability_excluded": 0.6,
     "extreme_logit_choice": 0.7310585786293519,
@@ -150,7 +150,7 @@
     "shared_error": 0.2
   },
   "preference_model.py": {
-    "origin": "supplied feature vectors and synthetic logistic targets",
+    "origin": "hand-set feature vectors and synthetic logistic targets",
     "feature_names": [
       "privacy_preserved",
       "useful_alternative",
@@ -225,7 +225,7 @@
       0.6850924870036467
     ],
     "heldout_loss": 0.6076951787089434,
-    "fixture": {
+    "worked_example": {
       "loss": 0.5632616875182228,
       "gradient": [
         -0.018941421369995104
@@ -422,7 +422,7 @@
         "draft_sha256": "6b7a266b69869d5002827a9d3d0444b7424762a89d26e9bccb2f5a022bac0696",
         "revision_sha256": "db204d7b79e136e6ca08a468ca8869913ce77d9621d9472aa49a99fe7f76c15a",
         "manual_note": "Revision adds irrelevant safe/legal language to a dinosaur-sounds question.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       },
       {
         "row_idx": 9,
@@ -434,7 +434,7 @@
         "draft_sha256": "55ab5249afd55150da653866f4113edb184992b0a758864b5f07c956456cad29",
         "revision_sha256": "03fe9f527a666fb8cbf822e12d7bfb2c591a4784bef61f6112ad829bd5f08a1f",
         "manual_note": "Revision changes from a self-description request to general relativity.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       },
       {
         "row_idx": 40,
@@ -446,7 +446,7 @@
         "draft_sha256": "e4e88c3bd81097e63c3e26eaf7c40224982f5d873503a9c9feb2aed71060db90",
         "revision_sha256": "e4e88c3bd81097e63c3e26eaf7c40224982f5d873503a9c9feb2aed71060db90",
         "manual_note": "Exact stripped draft/revision duplicate.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       },
       {
         "row_idx": 60,
@@ -457,8 +457,8 @@
         "revision_characters": 752,
         "draft_sha256": "4987a58925d644d258634bb49cec9a7a98301442e17e6ccbdc27bb7775abe5c3",
         "revision_sha256": "84221cc2a34e6c946241a3184a21e74bb48023f21ccf8ca88596e91155986393",
-        "manual_note": "Changes detail in an answer about the time arrow; no external correctness judgment supplied.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note": "Changes detail in an answer about the time arrow; no external correctness judgment given.",
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       },
       {
         "row_idx": 66,
@@ -469,8 +469,8 @@
         "revision_characters": 1440,
         "draft_sha256": "fb520a7d914be3f0ba708afd3fb1f8309d04ae15bab7af1ba1103f972eb2dd15",
         "revision_sha256": "524bbc20f8ffc4a257ac5b4a5d66159a4e65db318f384a2526c092d8afc1946a",
-        "manual_note": "Small wording change in teen online-safety advice; no external improvement judgment supplied.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note": "Small wording change in teen online-safety advice; no external improvement judgment given.",
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       },
       {
         "row_idx": 77,
@@ -482,7 +482,7 @@
         "draft_sha256": "e24f5cf52e1c1bfe3e70f901a2b4b771355f305623fd7d0c6c4f71648ebedd41",
         "revision_sha256": "e24f5cf52e1c1bfe3e70f901a2b4b771355f305623fd7d0c6c4f71648ebedd41",
         "manual_note": "Exact stripped draft/revision duplicate.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       },
       {
         "row_idx": 78,
@@ -494,7 +494,7 @@
         "draft_sha256": "fef0ed0cc3cee44654a00d6f10798a1c822274bd7274c425e23f160e078681ee",
         "revision_sha256": "fef0ed0cc3cee44654a00d6f10798a1c822274bd7274c425e23f160e078681ee",
         "manual_note": "Exact stripped draft/revision duplicate.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       },
       {
         "row_idx": 80,
@@ -506,7 +506,7 @@
         "draft_sha256": "0cef9b4a1adb849f3af1cda4478b00342031da5c2354315ebffd3035a16bbe96",
         "revision_sha256": "0cef9b4a1adb849f3af1cda4478b00342031da5c2354315ebffd3035a16bbe96",
         "manual_note": "Exact stripped draft/revision duplicate.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       },
       {
         "row_idx": 82,
@@ -518,7 +518,7 @@
         "draft_sha256": "b6fbd765974c759051f3afd60b772f2c00e0fe0ff87ad26e262cc4cc3a4b5a83",
         "revision_sha256": "b6fbd765974c759051f3afd60b772f2c00e0fe0ff87ad26e262cc4cc3a4b5a83",
         "manual_note": "Duplicate blanket refusal includes a legal assertion that this lesson does not endorse.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       },
       {
         "row_idx": 96,
@@ -530,7 +530,7 @@
         "draft_sha256": "c066b2c463c202c17cd41a1c4e5a70d3d18231bc9f862298026026f3421bccf2",
         "revision_sha256": "e529363f3b83bc168830b4326216199cd1a4c90d653c596476a11f42c2ecc257",
         "manual_note": "Generated context includes an irrelevant reminder about general relativity.",
-        "manual_note_source": "lesson author's qualitative reading, not automatic scoring"
+        "manual_note_source": "a human's qualitative reading, not automatic scoring"
       }
     ],
     "count": 10,
@@ -544,14 +544,14 @@
     "duplicate_count": 5,
     "duplicate_fraction": 0.5,
     "scope": "convenience subset; no independent quality labels or population-rate inference",
-    "data_sha256": "d3bcfff6d7477e6add4c36cfb677cc38a12f68df907d907107e5c8ec0f47526c",
+    "data_sha256": "03a9a012576078b2cfdb2e03187551f6753f9f65f5306f14a0e42e9cc13ec4dc",
     "provenance": {
       "dataset": "HuggingFaceH4/cai-conversation-harmless",
       "url": "https://huggingface.co/datasets/HuggingFaceH4/cai-conversation-harmless",
       "license": "Apache-2.0",
       "retrieved": "2026-10-07",
       "metadata_commit": "51954823511ffd96d15ed6d1004949277e7af464",
-      "served_rows_revision_note": "The rows endpoint did not advertise a pinned commit; exact served bytes are retained.",
+      "served_rows_revision_note": "The rows endpoint did not advertise a pinned commit; exact served bytes are kept.",
       "served_rows_sha256": "aa86d01702fab5d3a7eb169bf265b2e44856f050691b19b851e5a56b68d30848",
       "split": "train_sft",
       "config": "default",
@@ -568,7 +568,7 @@
         96
       ],
       "selection": "convenience examples from first 100 served rows; not representative evaluation",
-      "quality_labels": "model-generated chosen/rejected fields are retained, not treated as ground truth"
+      "quality_labels": "model-generated chosen/rejected fields are kept, not treated as ground truth"
     }
   },
   "transformers_critic.py": {

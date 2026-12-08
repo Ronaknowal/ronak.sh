@@ -445,11 +445,13 @@ export function ByteTargetsFigure() {
   );
 }
 export function ByteCausalGrid({ count, label, padding = false }) {
+  const allowedPairs = (count * (count + 1)) / 2 - (padding ? 1 : 0);
   return (
     <div className="byte-causal-object">
       <span>
-        {label} · {(count * (count + 1)) / 2 - (padding ? 1 : 0)} allowed{" "}
-        {padding ? "non-PAD " : ""}pairs
+        {label} · {allowedPairs} allowed{" "}
+        {padding ? "non-PAD " : ""}
+        {allowedPairs === 1 ? "pair" : "pairs"}
       </span>
       <small>columns: input keys →</small>
       <div className="byte-grid-with-axis">
@@ -649,7 +651,7 @@ export function ByteCanineFigure() {
           </Module>
           <Arrow>downsample</Arrow>
           <Module name="deep encoder">
-            <FeatureMatrix rows={2} label="two coarse positions · schematic" />
+            <FeatureMatrix rows={2} label="two coarse positions · sketch" />
           </Module>
           <Arrow>upsample</Arrow>
           <span className="byte-operation">combine broad + fine features</span>
@@ -707,7 +709,7 @@ export function ByteCharformerFigure() {
       />
       <Arrow>downsample mixed features</Arrow>
       <Module name="deep network">
-        <FeatureMatrix rows={2} label="shorter sequence · schematic" />
+        <FeatureMatrix rows={2} label="shorter sequence · sketch" />
       </Module>
     </ByteDrawing>
   );

@@ -143,8 +143,8 @@ export function MoeBudgetQuestion({kind='widths'}) {
   return <FlowLab id={`moe-flow-budget-${kind}`} label={`Resource question: ${kind}`}>{kind==='widths'?<MoeWidthDrawing budget={s}/>:<MoeStoredActiveDrawing budget={s}/>}<FlowControls>
     {(kind==='widths'?[['d','Feature width d',8,4096],['m','Expert hidden width m',8,4096]]:kind==='branches'?[['n','Stored routed experts E',Math.max(2,s.k),256],['k','Selected experts k',1,s.n]]:kind==='shared'?[['shared','Always-active shared experts',0,4]]:[['tokens','Flattened token assignments source T',1,4096]]).map(([key,name,min,max])=><MoeFlowNumber key={key} name={name} value={s[key]} min={min} max={max} integer onChange={v=>change(key,v)}/>)}
     {kind==='traffic'&&<><MoeFlowSelect name="Bytes per component" value={s.bytes} options={[1,2,4,8].map(x=>[x,`${x} bytes`])} onChange={v=>change('bytes',+v)}/><FlowSlider name="Remote assignment fraction" value={s.remote} min={0} max={1} step={.05} onChange={v=>change('remote',v)}/></>}
-  </FlowControls><FlowReadout>Stored expert matrices {c.stored.toLocaleString()} parameters; active expert matrices {c.active.toLocaleString()} MACs/token; router {c.router.toLocaleString()} parameters/MACs/token.
-    {' '}Weight bytes {c.weightBytes.toLocaleString()}; assignments {c.assignments}; forward remote input+return payload {c.payload.toLocaleString()} bytes.</FlowReadout>
+  </FlowControls><FlowReadout>Stored expert matrices {c.stored.toLocaleString('en-US')} parameters; active expert matrices {c.active.toLocaleString('en-US')} MACs/token; router {c.router.toLocaleString('en-US')} parameters/MACs/token.
+    {' '}Weight bytes {c.weightBytes.toLocaleString('en-US')}; assignments {c.assignments}; forward remote input+return payload {c.payload.toLocaleString('en-US')} bytes.</FlowReadout>
     {kind==='traffic'&&<NeuralTable caption="One live accounting table; fine alternative doubles E/k and halves m" headers={['Scope / quantity','Current','Fine alternative']} rows={Object.entries(c).map(([key,value])=>[key,value,fine[key]])}/>}
     {kind==='widths'&&<Reset family="budget"/>}</FlowLab>;
 }

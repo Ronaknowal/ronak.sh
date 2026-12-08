@@ -18,8 +18,8 @@
     },
     {
       "path": "FILES.md",
-      "sha256": "a2778b88fe33bba3b8370c288e087a10070896b3c519cf73b71f88aa802743d5",
-      "bytes": 3621
+      "sha256": "50709a8de099c3f8919bd43d6cd79a3f370a296afa25bacc33f610693a006dbe",
+      "bytes": 3737
     },
     {
       "path": "finite_preferences.py",
@@ -88,8 +88,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "687ac49e9b837794f90784546fe8ee7b166fee073eca444bc4ab70cb4670244e",
-      "bytes": 4085
+      "sha256": "213bf4c00e4fdd4c9c8d325f1526862ddc95c54e611f8c9adbdca822d8616e59",
+      "bytes": 4226
     },
     {
       "path": "records.json",

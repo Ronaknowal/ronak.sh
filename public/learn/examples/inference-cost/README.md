@@ -1,6 +1,6 @@
 # Inference cost accounting programs
 
-The [complete file index](FILES.md) links every supplied file. Extract the
+The [complete file index](FILES.md) links every file. Extract the
 [program archive](inference-cost-programs.zip) before following these commands.
 
 Keep the Python, JSON and text files together. Python 3.11 or later is required.
@@ -14,7 +14,7 @@ python -m venv .venv
 
 Activate `.venv\Scripts\Activate.ps1` in PowerShell,
 `.venv\Scripts\activate.bat` in cmd, or `source .venv/bin/activate` in a POSIX shell.
-Install the package snapshot used for this lesson, then run the finite examples:
+Install the package snapshot used for this lesson, then run the local examples:
 
 ```bash
 python -m pip install numpy==2.3.5 scipy==1.18.1 torch==2.14.0 transformers==5.19.0 tokenizers==0.23.2 huggingface-hub==1.33.0 safetensors==0.8.0
@@ -23,7 +23,6 @@ python work_and_memory.py
 python capacity_cost.py
 python cache_accounting.py
 python allocation_solver.py
-python practice_answers.py
 ```
 
 The price file is a first-party quote snapshot retrieved on 8 October 2026,
@@ -39,47 +38,48 @@ variable expense. The capacity/quality/rate scenarios are constructed inputs,
 not measured throughput or real model rankings. In `allocation_solver.py`, the
 finite lattice and SciPy `milp` solve identical objective/constraint arrays.
 A successful integer solution is checked for integrality and feasibility;
-infeasible status does not supply a zero-dollar optimum. The relaxed result
+infeasible status does not produce a zero-dollar optimum. The relaxed result
 allows fractional replicas intentionally.
 
 Overlapping cache misses each pay their own creation charge. In the declared
 lifetime scenario, every pending write keeps its availability time; a later
 miss cannot cancel an earlier write that becomes reusable. A hit refreshes
 the unexpired available entry with the latest expiry, while other pending
-writes retain their own clocks. Expiry is exclusive and availability inclusive.
+writes keep their own clocks. Expiry is exclusive and availability inclusive.
 The cache program separately prints the continuous read-hit threshold and
 its ceiling as a whole-number minimum. Break-even permits equality; strictly
 cheaper operation requires the corresponding strict inequality instead.
 
 ## Inspect the actual checkpoint
 
-`acquire_model.py` is the exact KV Cache prerequisite utility. It retrieves six
-files from the pinned Pythia-14M revision in `model-source-report.json` and
-checks their hashes. This optional network/disk operation is separate from
-inference. Existing valid bytes are reused; mismatching files are preserved.
-Weights are not included in the program archive.
+`acquire_model.py` is the hash-checking download utility shared with the KV
+Cache lesson. It retrieves six files from the pinned Pythia-14M revision in
+`model-source-report.json` and checks their hashes. This optional network/disk
+operation is separate from inference. Existing valid bytes are reused;
+mismatching files are kept for inspection. Weights are not included in the
+program archive.
 
 ```bash
 python acquire_model.py --output model-cache
 python native_model_accounting.py --model model-cache --output my-observations
-python practice_answers.py --native-report my-observations/report.json
 ```
 
-The fixed native route uses four real public-domain Alice excerpts and their
-first sixteen token IDs, recorded in `native-prompts.json`. The original text
-and its provenance are supplied. Model loading is local-only, CPU float32,
-evaluation mode, eager attention, no gradients, and two CPU threads. Each
-request has exactly three forwards: prefill selects output one; cached forward
-one processes that ID and selects output two; cached forward two processes
-output two solely to inspect its stored K/V. No third token is emitted. These
-fixed two-token continuations count work; they are not a language-quality
-study, and EOS is not a stopping rule for this explicit call sequence.
+The fixed native route uses four public-domain Alice excerpts and their first
+sixteen token IDs, listed in `native-prompts.json` together with the full
+source text; `alice-heldout.txt` and `alice-provenance.json` give the text and
+its source. Model loading is local-only, CPU float32, evaluation mode, eager
+attention, no gradients, and two CPU threads. Each request has exactly three
+forwards: prefill selects output one; cached forward one processes that ID and
+selects output two; cached forward two processes output two solely to inspect
+its stored K/V. No third token is emitted. These fixed two-token continuations
+count work; they are not a language-quality study, and EOS is not a stopping
+rule for this explicit call sequence.
 
 Every completed forward is saved before its shape/byte interpretation is
-asserted. An existing output directory is refused; failures retain their
-active stage and all previously saved records. Do not delete failed evidence
-to replay an unfavorable run. A separate intended experiment needs a new
-declared protocol and fresh directory.
+asserted. An existing output directory is refused; a failed run keeps its
+active stage and all previously saved records. Keep a failed run's directory
+rather than deleting it and rerunning until the result looks better; a
+separate experiment belongs in a fresh directory.
 
 The report distinguishes logical tensor bytes from unique backing storage,
 deduplicating aliases. Parameters, buffers, K/V and logits have named shape and
@@ -100,22 +100,15 @@ HBM traffic, latency, GPU throughput or a provider's expense.
 | cache_accounting.py | Disjoint usage normalization and a declared lifetime/prefix identity scenario |
 | allocation_solver.py | Complete finite enumeration and the same ordinary SciPy MILP |
 | native_model_accounting.py | Pinned ordinary CPU forwards, exact named tensor/storage and partial Linear counts |
-| practice_answers.py | Sixteen changed-input tasks; task 16 reads the actual saved native record |
-| acquire_model.py | Exact earlier hash-checked checkpoint acquisition utility |
-| alice-heldout.txt / alice-provenance.json | Public-domain source/provenance, preserved from the prerequisite |
+| acquire_model.py | Hash-checked checkpoint download utility, shared with the KV Cache lesson |
+| alice-heldout.txt / alice-provenance.json | Public-domain source text and its provenance, shared with the KV Cache lesson |
 | native-prompts.json / model-source-report.json | Exact selected token IDs and pinned model file identity |
 | usage.jsonl / documented-usage.json | Constructed request attempts and source-labelled documentation schema |
 | price-snapshot.json | Dated first-party quote categories, units and limitations |
-| native-observations.json | Exact retained CPU report: twelve forwards, eight selected outputs, all tensor/count rows |
-| finite-observations.json | Original local accounting, NumPy, SciPy and changed-practice output rows with receipt hashes |
+| native-observations.json | Saved CPU report: twelve forwards, eight selected outputs, all tensor/count rows |
 
-Read the retained observations without generating another native run:
-
-```bash
-python practice_answers.py --native-report native-observations.json
-```
-
-The saved native report records 56,270,848 parameter bytes and 32 buffer bytes.
+The saved native report is plain JSON, so you can read it without generating
+another native run. It lists 56,270,848 parameter bytes and 32 buffer bytes.
 Cache logical/backing bytes progress from 98,304 to 104,448 to 110,592 for each
-selected request. These are the actual CPU float32 observations. They are not
+selected request. These are actual CPU float32 observations. They are not
 GPU capacity, latency, process-memory or answer-quality measurements.

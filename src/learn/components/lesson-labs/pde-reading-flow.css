@@ -61,3 +61,5 @@
 .pde-reading-gradient-key > i { display: block; flex: 0 1 12rem; height: .85rem; border: 1px solid #5d626b; background: linear-gradient(to right, rgba(232,179,75,.04), rgba(232,179,75,.84)); }
 
 .pde-reading-gradient-key span { white-space: nowrap; }
+/* Narrow-viewport containment */
+.pde-reading-key li { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }

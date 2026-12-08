@@ -19,18 +19,36 @@
 .simpo-controls { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .9rem 1.2rem; margin: 1.2rem 0 0; padding: 1rem 0 0; border: 0; border-top: 1px solid #444; min-width: 0; }
 .simpo-controls legend { padding: 0 .65rem 0 0; color: #c5c5c5; font-size: .82em; }
 .simpo-field { display: flex; flex-direction: column; gap: .35rem; min-width: 0; max-width: 100%; }
-.simpo-field select, .simpo-field input, .simpo-controls button { font: inherit; color: #eee; background: #222; border: 1px solid #666; border-radius: .25rem; min-height: 2.75rem; padding: .45rem .65rem; max-width: 100%; }
+.simpo-field select, .simpo-field input, .simpo-controls button { font: inherit; color: #eee; background: #222; border: 1px solid #666; border-radius: .25rem; min-height: 2.75em; padding: .45rem .65rem; max-width: 100%; }
 .simpo-field input { width: 8rem; }
-.simpo-field select { width: min(100%, 25rem); }
+.simpo-field select { width: auto; max-width: 100%; }
 .simpo-controls button { cursor: pointer; }
 .simpo-controls :is(select, input, button):focus-visible, .simpo-local:focus-visible, .simpo-math:focus-visible { outline: 2px solid #efb66b; outline-offset: 3px; }
 .simpo-local, .simpo-math { overflow-x: auto; max-width: 100%; overscroll-behavior-x: contain; padding-bottom: .6rem; }
 .simpo-local-wrap { min-width: 0; max-width: 100%; }
 .simpo-scroll-hint { color: #efb66b; font-size: .86em; }
-.simpo-table { margin: 1rem 0; }
-.simpo-table table { border-collapse: collapse; min-width: 100%; font-size: .9em; }
-.simpo-table :is(th, td) { padding: .55rem .75rem; text-align: left; border-bottom: 1px solid #444; white-space: nowrap; }
+.simpo-table { margin: 1rem 0; container-type: inline-size; container-name: simpo-table; }
+.simpo-table table { border-collapse: collapse; width: 100%; font-size: .9em; }
+.simpo-table :is(th, td) { padding: .55em .6em; text-align: left; vertical-align: top; border-bottom: 1px solid #444; overflow-wrap: break-word; }
 .simpo-table th { color: #eee; font-weight: 600; }
+.simpo-row-outline td { outline: 1px solid #eee; }
+@container simpo-table (max-width: 16em) {
+  .simpo-table-narrow :is(table, tbody, tr, td) { display: block; width: auto; }
+  .simpo-table-narrow thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .simpo-table-narrow tr { padding: .5em 0; border-bottom: 1px solid #555; }
+  .simpo-table-narrow td { display: grid; grid-template-columns: minmax(min-content, 40%) minmax(0, 1fr); gap: .6em; padding: .2em 0; border: 0; }
+  .simpo-table-narrow td::before { content: attr(data-label); color: #aaa; }
+  .simpo-table-narrow .simpo-row-extra { display: none; }
+  .simpo-table-narrow td { padding: .05em 0; line-height: 1.35; }
+  .simpo-table-narrow .simpo-narrow-only { display: block; }
+}
+@container simpo-table (max-width: 18em) {
+  .simpo-table-wide :is(table, tbody, tr, td) { display: block; width: auto; }
+  .simpo-table-wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .simpo-table-wide tr { padding: .5em 0; border-bottom: 1px solid #555; }
+  .simpo-table-wide td { display: grid; grid-template-columns: minmax(min-content, 40%) minmax(0, 1fr); gap: .6em; padding: .2em 0; border: 0; }
+  .simpo-table-wide td::before { content: attr(data-label); color: #aaa; }
+}
 .simpo-tokens { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0; }
 .simpo-tokens > span { display: flex; flex-direction: column; padding: .3rem .55rem; min-width: 2.3rem; border-bottom: 3px solid var(--entity); color: var(--entity); background: #222; }
 .simpo-tokens small { color: #aaa; font-size: .65em; }
@@ -86,8 +104,66 @@
 .simpo-cache i { font-style: normal; color: #86c9f1; border-bottom: 1px solid #86c9f1; text-align: center; }
 .simpo-record-stack { display: flex; flex-direction: column; gap: .25rem; }
 .simpo-record-stack span { padding: .35rem .55rem; border-left: 2px solid var(--entity); background: #232323; }
-@container simpo (max-width: 38rem) {
+
+.simpo-field-note { color: #bbb; font-size: .82em; max-width: 16em; }
+.simpo-field select:disabled, .simpo-field input:disabled { opacity: .55; cursor: not-allowed; }
+.simpo-svg-wrap { margin: 1rem 0; }
+.simpo-svg { display: block; width: 100%; max-width: 32em; margin: 0 auto; overflow: visible; }
+.simpo-svg-label { font-size: 16px; paint-order: stroke; stroke: #101010; stroke-width: 3px; stroke-linejoin: round; }
+.simpo-svg-small { font-size: 14px; paint-order: stroke; stroke: #101010; stroke-width: 3px; stroke-linejoin: round; }
+.simpo-svg text:not([fill]) { fill: #e2e2e2; }
+.simpo-svg-key { font-size: .9em; color: #c8c8c8; }
+.simpo-logit-blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.8em, 1fr)); gap: .6em; font-size: .8em; font-variant-numeric: tabular-nums; }
+.simpo-logit-block { display: flex; flex-direction: column; border-top: 2px solid #555; padding-top: .3em; }
+.simpo-logit-block > strong { padding: .15em .3em; }
+.simpo-logit-block > span { display: flex; justify-content: space-between; gap: .4em; padding: 0 .3em; line-height: 1.15; }
+.simpo-logit-block > span small { color: #aaa; }
+.simpo-logit-active { border-top-color: #efb66b; background: #2b261d; }
+.simpo-logit-block > .simpo-cell-target { background: #efb66b; color: #171717; outline: 2px solid white; outline-offset: -2px; }
+.simpo-logit-block > .simpo-cell-target small { color: #171717; }
+.simpo-native-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(1.05em, 1fr)); gap: .18em; margin: 1rem 0 .4rem; }
+.simpo-native-map i, .simpo-map-key i { display: block; aspect-ratio: 1; min-height: .9em; }
+.simpo-map-prompt { background: #5a5a5a; }
+.simpo-map-target { background: var(--entity); }
+.simpo-map-pad { border: 1px dashed #888; }
+.simpo-map-selected { outline: 3px solid #ffffff; outline-offset: 1px; position: relative; z-index: 1; }
+.simpo-map-key { display: flex; flex-wrap: wrap; gap: .3em 1.1em; font-size: .86em; }
+.simpo-map-key span { display: inline-flex; align-items: center; gap: .4em; }
+.simpo-map-key i { width: .9em; }
+.simpo-positions { margin: .8rem 0; }
+.simpo-positions summary { cursor: pointer; color: #e6d3b1; }
+.simpo-position-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(9em, 1fr)); gap: .3em; margin-top: .6em; font-size: .82em; }
+.simpo-position-cards > span { display: flex; flex-direction: column; padding: .3em .45em; background: #222; }
+.simpo-position-cards small { color: #aaa; }
+.simpo-record-block { margin: .6rem 0; }
+.simpo-narrow-only { display: none; font-size: .86em; color: #c8c8c8; }
+.simpo-logit-narrow-note { display: none; font-size: .86em; color: #c8c8c8; }
+.simpo-tokens-compact { font-size: .8em; gap: .25em; }
+.simpo-tokens-compact > span { padding: .1em .4em; min-width: 0; line-height: 1.25; }
+.simpo-generation > p:first-child { margin-top: 0; }
+.simpo-record-block .simpo-record { margin: 0 0 .3rem; font-size: .88em; }
+.simpo-more { font: inherit; font-size: .82em; color: #eee; background: #222; border: 1px solid #666; border-radius: .25rem; min-height: 2.4em; padding: .3em .6em; cursor: pointer; }
+.simpo-more:focus-visible { outline: 2px solid #efb66b; outline-offset: 3px; }
+.simpo-digest-short { font-size: .85em; }
+@container simpo (max-width: 18em) {
   .simpo-branches, .simpo-method-fork { grid-template-columns: minmax(0, 1fr); }
+  .simpo-branches.simpo-branches-keep { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8em; font-size: .9em; overflow-wrap: break-word; }
+  .simpo-controls { font-size: .85em; gap: .5rem .8rem; margin-top: .8rem; padding-top: .6rem; }
+  .simpo-logit-block:not(.simpo-logit-active) { display: none; }
+  .simpo-logit-narrow-note { display: block; }
+  .simpo-controls legend { font-size: .9em; }
+  .simpo-controls > button { order: -1; margin-left: auto; }
+  .simpo-field { gap: .15rem; }
+  .simpo-field select, .simpo-field input, .simpo-controls button { min-height: 2.3em; padding: .25em .5em; }
+  .simpo-table :is(th, td) { padding: .3em .35em; }
+  .simpo-table-fit table { font-size: .8em; }
+  .simpo-pipeline { gap: .3rem .6rem; margin: .6rem 0; }
+  .simpo-pipeline > span { padding: .3rem .1rem; }
+  .simpo-split-graph { font-size: .8em; gap: 0 .5rem; margin: .4rem 0; justify-content: flex-start; text-align: left; }
+  .simpo-split-graph > span { padding: .1rem 0; border-top: 0; }
+  .simpo-figure blockquote { margin: .4rem 0; padding-left: .5rem; }
+}
+@container simpo (max-width: 18em) {
   .simpo-tree { grid-template-columns: minmax(0, 1fr); border-top: 0; }
   .simpo-tree-arm { padding-top: .4rem; }
   .simpo-controls { align-items: stretch; }

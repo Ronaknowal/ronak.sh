@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CodeBlock } from './Code.jsx';
+import { FileName } from './FileName.jsx';
 import { useCodeDownload } from './LessonCodeDownloads.jsx';
 
 function RemoteCode({ source, filename, language = 'python', title }) {
@@ -30,10 +31,10 @@ function RemoteCode({ source, filename, language = 'python', title }) {
   }, [source, near, attempt]);
   return <div ref={container} className="lesson-code-source">
     {code !== null ? <CodeBlock filename={file} language={language} title={title} downloadUrl={source}>{code}</CodeBlock>
-      : <div className="lesson-code-source__pending"><p>{title || file}</p>
+      : <div className="lesson-code-source__pending"><p>{title || <FileName name={file} />}</p>
         {error ? <p role="alert">The program could not load. <button type="button" onClick={() => setAttempt(value => value + 1)}>Retry</button></p>
           : <p role="status">Loading program…</p>}
-        <a href={source} download={file}>Download {file}</a>
+        <a href={source} download={file}><span>Download <FileName name={file} /></span></a>
       </div>}
   </div>;
 }

@@ -69,3 +69,5 @@
 .fd-table--stacked tr { border-bottom: 1px solid #ffffff30; padding: .4rem 0; }
 .fd-table--stacked th, .fd-table--stacked td { border-bottom: 0; padding: .2rem .3rem; overflow-wrap: anywhere; }
 .fd-table--stacked td::before, .fd-table--stacked th[scope=row]::before { content: attr(data-label) ": "; color: #bdb5aa; font-weight: 400; }
+/* Narrow-viewport containment */
+.divergence-reading p, .divergence-reading li { overflow-wrap: break-word; }

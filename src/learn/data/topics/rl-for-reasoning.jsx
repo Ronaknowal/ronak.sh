@@ -71,9 +71,11 @@ function FileIndex() {
     'observations.json',
     'download-manifest.json',
   ];
+  const breakable = (file) =>
+    file.split(/(?<=[_/-])/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
   return (
     <details className="reasoning-file-index">
-      <summary>Complete program, data and recorded-result files</summary>
+      <summary>Complete programs, data and saved results</summary>
       <p>
         <a href="/learn-code/rl-reasoning/rl-reasoning.zip" download>
           Download the complete bundle
@@ -82,7 +84,7 @@ function FileIndex() {
       <ul>
         {files.map((file) => (
           <li key={file}>
-            <a href={'/learn-code/rl-reasoning/' + file}>{file}</a>
+            <a href={'/learn-code/rl-reasoning/' + file}>{breakable(file)}</a>
           </li>
         ))}
       </ul>
@@ -157,7 +159,7 @@ function ReasoningLesson() {
           {'Supervised Fine-Tuning'}
         </a>
         {
-          ', and basic probability and derivatives. Each new reward, gradient and evaluation operation is worked through here.'
+          ', and basic probability and derivatives. Each reward, gradient and evaluation operation is worked through here.'
         }
       </Prose>
 
@@ -195,7 +197,7 @@ function ReasoningLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            '\\pi_\\theta(y\\mid x)=\\prod_{t=1}^{T}\\pi_\\theta(y_t\\mid x,y_{<t}),\\qquad \\log\\pi_\\theta(y\\mid x)=\\sum_{t=1}^{T}\\log\\pi_\\theta(y_t\\mid x,y_{<t}).'
+            '\\begin{aligned}\n&\\pi_\\theta(y\\mid x)\\\\\n&\\quad=\\prod_{t=1}^{T}\\pi_\\theta(y_t\\mid x,y_{<t}),\\\\\n&\\log\\pi_\\theta(y\\mid x)\\\\\n&\\quad=\\sum_{t=1}^{T}\\log\\pi_\\theta(y_t\\mid x,y_{<t}).\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -236,13 +238,21 @@ function ReasoningLesson() {
           <code>{'README.md'}</code>
         </a>
         {' gives the separate commands and scientific-run boundaries. Run the first example with '}
-        <code>{'python sequence_policy.py'}</code>
+        <code>
+          {'python sequence_'}
+          <wbr />
+          {'policy.py'}
+        </code>
         {'.'}
       </Prose>
 
       <Prose>
         {''}
-        <code>{'sequence_policy.py'}</code>
+        <code>
+          {'sequence_'}
+          <wbr />
+          {'policy.py'}
+        </code>
         {' writes the finite tree explicitly. '}
         <code>{'trajectories'}</code>
         {' multiplies a root probability by its selected conditional probability. Its stable '}
@@ -306,7 +316,11 @@ function ReasoningLesson() {
         {'; it never runs model-produced text with '}
         <code>{'eval'}</code>
         {'. For real GSM8K questions, '}
-        <code>{'terminal_number'}</code>
+        <code>
+          {'terminal_'}
+          <wbr />
+          {'number'}
+        </code>
         {' requires exactly one '}
         <code>{'####'}</code>
         {' marker followed by a terminal decimal number. It converts the decimal to an exact '}
@@ -384,7 +398,7 @@ function ReasoningLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            '\\nabla J=\\sum_y\\pi_\\theta(y\\mid x)R(y)\\nabla\\log\\pi_\\theta(y\\mid x)=\\mathbb E_{y\\sim\\pi_\\theta}\\!\\left[R(y)\\sum_t\\nabla\\log\\pi_\\theta(y_t\\mid x,y_{<t})\\right].'
+            '\\begin{aligned}\n\\nabla J&=\\sum_y\\pi_\\theta(y\\mid x)\\,R(y)\\\\\n&\\quad\\times\\nabla\\log\\pi_\\theta(y\\mid x)\\\\\n&=\\mathbb E_{y\\sim\\pi_\\theta}\\Big[R(y)\\\\\n&\\quad\\times\\sum_t\\nabla\\log\\pi_\\theta(y_t\\mid x,y_{<t})\\Big].\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -417,7 +431,9 @@ function ReasoningLesson() {
 
       <div className="neural-equation">
         <MathBlock>
-          {'\\mathbb E[(R-b)\\nabla\\log\\pi]=\\nabla J-b\\nabla\\sum_y\\pi(y)=\\nabla J.'}
+          {
+            '\\begin{aligned}\n&\\mathbb E[(R-b)\\nabla\\log\\pi]\\\\\n&\\quad=\\nabla J-b\\nabla\\sum_y\\pi(y)\\\\\n&\\quad=\\nabla J.\n\\end{aligned}'
+          }
         </MathBlock>
       </div>
 
@@ -439,7 +455,11 @@ function ReasoningLesson() {
         {
           '. The sum-5 branch gains probability, while the two weaker branches lose it. Child-node derivatives also include the probability of reaching that child. '
         }
-        <code>{'exact_gradient'}</code>
+        <code>
+          {'exact_'}
+          <wbr />
+          {'gradient'}
+        </code>
         {' computes these reverse values directly; '}
         <code>{'update'}</code>
         {' performs gradient '}
@@ -488,7 +508,7 @@ function ReasoningLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            'A_i=R_i-\\frac{1}{G-1}\\sum_{j\\ne i}R_j,\\qquad L=-\\frac1{BG}\\sum_{b,i}A_{b,i}\\sum_t m_{b,i,t}\\log\\pi_\\theta(y_{b,i,t}\\mid x_b,y_{b,i,<t}).'
+            '\\begin{aligned}\nA_i&=R_i-\\frac{1}{G-1}\\sum_{j\\ne i}R_j,\\\\\nL&=-\\frac1{BG}\\sum_{b,i}A_{b,i}\\sum_t m_{b,i,t}\\\\\n&\\qquad\\times\\log\\pi_\\theta(y_{b,i,t}\\mid x_b,y_{b,i,<t}).\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -513,7 +533,19 @@ function ReasoningLesson() {
         {' policy being optimized. Their token probability ratio is '}
         <code>{'r = exp(log π_current − log π_old)'}</code>
         {'. The objective maximizes '}
-        <code>{'min(rA, clip(r,1−ε,1+ε)A)'}</code>
+        <code>
+          {'min('}
+          <wbr />
+          {'rA,'}
+          <wbr />
+          {' clip('}
+          <wbr />
+          {'r,'}
+          <wbr />
+          {'1−ε,'}
+          <wbr />
+          {'1+ε)A)'}
+        </code>
         {
           '. For positive A, increasing r past the upper boundary stops increasing the clipped benefit. For negative A, decreasing r below the lower boundary stops increasing that benefit. The opposite directions can still be penalized. The sign of A determines which side matters.'
         }
@@ -533,7 +565,7 @@ function ReasoningLesson() {
           {'group-relative optimization lesson'}
         </a>
         {
-          ' owns the broader algorithm comparison. Here the finite derivation and two concrete programs make the particular choices inspectable.'
+          ' covers the broader algorithm comparison. Here the finite derivation and two concrete programs make the particular choices inspectable.'
         }
       </Prose>
 
@@ -549,7 +581,7 @@ function ReasoningLesson() {
 
       <Prose>
         {
-          'Temperature divides logits by a positive T before softmax. A smaller temperature concentrates mass on larger logits; a larger temperature spreads it out. Nucleus, or top-p, sampling sorts token probabilities, retains the smallest prefix whose cumulative mass reaches p, and renormalizes that retained mass. The token crossing the threshold stays. A removed token has zero probability under this sampler even if the underlying full softmax assigns it positive probability.'
+          'Temperature divides logits by a positive T before softmax. A smaller temperature concentrates mass on larger logits; a larger temperature spreads it out. Nucleus, or top-p, sampling sorts token probabilities, keeps the smallest prefix whose cumulative mass reaches p, and renormalizes that kept mass. The token crossing the threshold stays. A removed token has zero probability under this sampler even if the underlying full softmax assigns it positive probability.'
         }
       </Prose>
 
@@ -569,7 +601,11 @@ function ReasoningLesson() {
         {', all-successful probability '}
         <code>{'p^G'}</code>
         {', and mixed probability '}
-        <code>{'1−(1−p)^G−p^G'}</code>
+        <code>
+          {'1−('}
+          <wbr />
+          {'1−p)^G−p^G'}
+        </code>
         {
           '. With p=.1 and G=8, all-failed probability is about .430467 and mixed probability is about .569533. Increasing G can reveal a rare reward contrast, but it also spends more generated tokens. When p is already close to one, all-successful groups become common instead.'
         }
@@ -614,7 +650,23 @@ function ReasoningLesson() {
         {
           'Suppose one response has two token contributions of 1 and another has four token contributions of 3. Equal-response averaging gives '
         }
-        <code>{'((1+1)/2 + (3+3+3+3)/4)/2 = 2'}</code>
+        <code>
+          {'('}
+          <wbr />
+          {'('}
+          <wbr />
+          {'1+1)/'}
+          <wbr />
+          {'2 + ('}
+          <wbr />
+          {'3+3+3+3)/'}
+          <wbr />
+          {'4)/'}
+          <wbr />
+          {'2 ='}
+          <wbr />
+          {' 2'}
+        </code>
         {'. Pooling all six tokens gives '}
         <code>{'(2+12)/6 = 7/3'}</code>
         {'. Averaging sequence sums gives '}
@@ -664,9 +716,13 @@ function ReasoningLesson() {
         <strong>{'66,528 parameters'}</strong>
         {'. The architecture is the exact '}
         <code>{'TinyLM'}</code>
-        {' supplied by Causal Language Modeling; '}
-        <code>{'reasoning_train.py'}</code>
-        {' owns the new task, generation mask, rewards and learning objectives.'}
+        {' from Causal Language Modeling; '}
+        <code>
+          {'reasoning_'}
+          <wbr />
+          {'train.py'}
+        </code>
+        {' adds the arithmetic task, generation mask, rewards and learning objectives.'}
       </Prose>
 
       <Program file="tiny_causal_lm.py" />
@@ -681,7 +737,7 @@ function ReasoningLesson() {
         {' adds attention and feed-forward residual updates; '}
         <code>{'TinyLM'}</code>
         {
-          ' adds token and position embeddings before those blocks and projects each output to vocabulary logits. The original Alice experiment at the bottom is retained with its data; the arithmetic runner imports the classes and supplies its own vocabulary and records.'
+          ' adds token and position embeddings before those blocks and projects each output to vocabulary logits. The character-level Alice experiment at the bottom of the file still runs with its bundled text; the arithmetic runner imports the classes and provides its own vocabulary and examples.'
         }
       </Prose>
 
@@ -693,13 +749,21 @@ function ReasoningLesson() {
 
       <Prose>
         {''}
-        <code>{'completion_logits'}</code>
+        <code>
+          {'completion_'}
+          <wbr />
+          {'logits'}
+        </code>
         {
           ' concatenates the prompt with all but the last completion token and takes predictor positions beginning at index seven. Thus the last prompt token predicts SUM, and the last content token predicts EOS. '
         }
         <code>{'rollout'}</code>
         {' appends sampled tokens to the actual causal history. '}
-        <code>{'reinforce_loss'}</code>
+        <code>
+          {'reinforce_'}
+          <wbr />
+          {'loss'}
+        </code>
         {
           ' gathers those same sampled targets, selects emitted positions, sums log probabilities and multiplies by detached leave-one-out advantages. The reward computation itself remains outside autograd.'
         }
@@ -715,13 +779,17 @@ function ReasoningLesson() {
         {' is '}
         <code>{'sum = 8; answer = 32'}</code>
         {
-          ", with five active targets and reward 1. Its group contains one failure, so this successful response's leave-one-out advantage is approximately 1/7. Each of its five recorded token log probabilities contributes to the same reward-weighted sequence score. At another saved step all rewards are one and the reward gradient is zero. Adam's existing moment estimates can still affect an update; inspect actual parameter state rather than equating a zero current gradient with a fresh optimizer."
+          ", with five active targets and reward 1. Its group contains one failure, so this successful response's leave-one-out advantage is approximately 1/7. Each of its five saved token log probabilities contributes to the same reward-weighted sequence score. At another saved step all rewards are one and the reward gradient is zero. Adam's existing moment estimates can still affect an update; inspect actual parameter state rather than equating a zero current gradient with a fresh optimizer."
         }
       </Prose>
 
       <Prose>
         {''}
-        <code>{'reasoning_study.py'}</code>
+        <code>
+          {'reasoning_'}
+          <wbr />
+          {'study.py'}
+        </code>
         {
           ' writes the exact source hashes, split, seeds, budgets and evaluation plan before fitting. It refuses an existing output directory. All three warm starts and all six continuations finish before the held-out campaign starts. We then evaluate the already declared checkpoints 0, 20, 40, 60 and 80; none is selected for looking best on test. Each evaluated model generates 16 attempts for each of the 40 test questions under T=1, full support and a five-token cap.'
         }
@@ -787,12 +855,18 @@ function ReasoningLesson() {
       <NativeTrace />
 
       <Prose>
-        {'The supplied route loads the actual pretrained '}
+        {'The library route loads the actual pretrained '}
         <strong>{'Pythia-14m'}</strong>
-        {', pinned to revision '}
-        <code>{'cf967c0a9a04383db6f7b1108d86b2962634b4ac'}</code>
+        {' with 14,067,712 parameters, pinned to revision '}
+        <code>{'cf967c0a9a04'}</code>
+        {' (the full hash is in '}
+        <code>
+          {'acquire_'}
+          <wbr />
+          {'model.py'}
+        </code>
         {
-          ", with 14,067,712 parameters. This is a small English base model, not an instruction-tuned reasoning model. The data contains the first 16 training and 8 test questions of the pinned MIT-licensed GSM8K files, with their original solutions. For example, Janet's 16 daily eggs minus 3 eaten and 4 used for muffins leave 9 eggs; selling them for $2 gives $18. The prompt requests a terminal "
+          " and the model-card link in section 17). This is a small English base model, not an instruction-tuned reasoning model. The data contains the first 16 training and 8 test questions of the pinned MIT-licensed GSM8K files, with their reference solutions. For example, Janet's 16 daily eggs minus 3 eaten and 4 used for muffins leave 9 eggs; selling them for $2 gives $18. The prompt requests a terminal "
         }
         <code>{'####'}</code>
         {' numeric answer; the callback checks that value and an actual EOS.'}
@@ -810,21 +884,45 @@ function ReasoningLesson() {
 
       <Prose>
         {''}
-        <code>{'reasoning_trl.py'}</code>
+        <code>
+          {'reasoning_'}
+          <wbr />
+          {'trl.py'}
+        </code>
         {
           ' uses TRL 1.14.2 and Transformers 5.19.0. It sets CPU float32, four generations per question, batch eight, two optimizer steps, learning rate 1e-6, a 96-token completion cap, T=1, top-p=1 and top-k=0. '
         }
-        <code>{"loss_type='grpo'"}</code>
+        <code>
+          {'loss_'}
+          <wbr />
+          {'type='}
+          <wbr />
+          {"'grpo'"}
+        </code>
         {' chooses per-response averaging; '}
-        <code>{"scale_rewards='group'"}</code>
+        <code>
+          {'scale_'}
+          <wbr />
+          {'rewards='}
+          <wbr />
+          {"'group'"}
+        </code>
         {' chooses group standardization; '}
         <code>{'beta=0'}</code>
         {
-          ' removes the reference KL term. Current TRL defaults are not a statement of the original R1 recipe, so these choices are explicit. '
+          ' removes the reference KL term. Current TRL defaults are not a statement of the R1 recipe, so these choices are explicit. '
         }
-        <code>{'mask_truncated_completions=False'}</code>
+        <code>
+          {'mask_'}
+          <wbr />
+          {'truncated_'}
+          <wbr />
+          {'completions='}
+          <wbr />
+          {'False'}
+        </code>
         {
-          ' retains cap-cut completion positions in the loss mask, while the custom reward still gives them zero for missing EOS.'
+          ' keeps cap-cut completion positions in the loss mask, while the custom reward still gives them zero for missing EOS.'
         }
       </Prose>
 
@@ -848,9 +946,13 @@ function ReasoningLesson() {
 
       <Prose>
         {
-          "The real two-update run consumes 16 completions from four distinct training questions, drawn from the available 16-record dataset. All rewards are zero. The subsequent 8-question, 4-attempt evaluation has zero rewards in all 32 completions. With a fresh optimizer, zero KL and zero weight decay, the saved policy's tensor digest remains identical; reloading it is exact. Raw completions are retained so that the empty reward signal is observable. Merely calling "
+          "The real two-update run consumes 16 completions from four distinct training questions, drawn from the available 16-record dataset. All rewards are zero. The subsequent 8-question, 4-attempt evaluation has zero rewards in all 32 completions. With a fresh optimizer, zero KL and zero weight decay, the saved policy's tensor digest remains identical; reloading it is exact. Raw completions are saved so that the empty reward signal is observable. Merely calling "
         }
-        <code>{'trainer.train()'}</code>
+        <code>
+          {'trainer.train('}
+          <wbr />
+          {')'}
+        </code>
         {' did not produce a reasoning improvement.'}
       </Prose>
 
@@ -903,7 +1005,7 @@ function ReasoningLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            '\\widehat{\\operatorname{pass@k}}=1-\\frac{\\binom{n-c}{k}}{\\binom{n}{k}},\\qquad 1\\le k\\le n.'
+            '\\begin{aligned}\n\\widehat{\\operatorname{pass@k}}&=1-\\frac{\\binom{n-c}{k}}{\\binom{n}{k}},\\\\\n&\\qquad 1\\le k\\le n.\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -934,7 +1036,11 @@ function ReasoningLesson() {
 
       <Prose>
         {'A fixed sample count does not fix work when lengths vary. '}
-        <code>{'budget_prefix'}</code>
+        <code>
+          {'budget_'}
+          <wbr />
+          {'prefix'}
+        </code>
         {
           " replays attempts in generation order under a hard emitted-token budget. If only part of the next attempt fits, those tokens consume the remaining budget and that unfinished attempt casts no vote. The policy cannot look at an attempt's eventual length and skip it for free. Select first-answer, majority or explicitly named oracle outcomes on that same budget prefix; keep selection quality separate from whether any correct candidate exists."
         }
@@ -944,7 +1050,7 @@ function ReasoningLesson() {
 
       <Prose>
         {
-          'When comparing two models, pair observations on the same questions. Our five multipliers share one (a,b) family, so the study first averages within each family and resamples the eight family differences. It retains all three training seeds separately. The all-zero RL differences produce a bootstrap interval '
+          'When comparing two models, pair observations on the same questions. Our five multipliers share one (a,b) family, so the study first averages within each family and resamples the eight family differences. It keeps all three training seeds separate. The all-zero RL differences produce a bootstrap interval '
         }
         <code>{'[0,0]'}</code>
         {
@@ -974,7 +1080,7 @@ function ReasoningLesson() {
 
       <Prose>
         {
-          'The original January 2025 report and the expanded January 2026 version contain different descriptions and results. When interpreting a number, retain its version, model, benchmark and selection rule. In particular, averaging binary correctness over many sampled responses estimates pass@1; majority voting and oracle success among those responses are different metrics. A development benchmark used to guide training is not an untouched final test. The '
+          'The first (January 2025) report and the expanded January 2026 version contain different descriptions and results. When interpreting a number, note its version, model, benchmark and selection rule. In particular, averaging binary correctness over many sampled responses estimates pass@1; majority voting and oracle success among those responses are different metrics. A development benchmark used to guide training is not an untouched final test. The '
         }
         <a href={'https://arxiv.org/html/2501.12948v2'}>{'expanded R1 report'}</a>
         {' supplies the relevant training and evaluation detail.'}
@@ -1044,7 +1150,7 @@ function ReasoningLesson() {
         }
         <a href={'https://arxiv.org/html/2606.22317v1'}>{'Boundary-Aware Curriculum RL'}</a>
         {
-          ', a June 2026 preprint, explicitly includes such a teacher/SFT bridge. Its results therefore concern a system with new demonstration information. They cannot settle a claim restricted to reward-only learning from an unchanged starting distribution. '
+          ', a June 2026 preprint, explicitly includes such a teacher/SFT bridge. Its results therefore concern a system with additional demonstration information. They cannot settle a claim restricted to reward-only learning from an unchanged starting distribution. '
         }
         <a href={'https://aclanthology.org/2026.acl-long.1994.pdf'}>{'RL-PLUS'}</a>
         {
@@ -1077,13 +1183,13 @@ function ReasoningLesson() {
 
       <Prose>
         {
-          'For numerical tasks, a reference answer can make a terminal check exact within a specified grammar. For code tasks, passing executable tests certifies those tests, not all possible inputs. The same loop—sample, check, update, evaluate—has different guarantees because the checker has different coverage. Design evaluation around the intended use, including the cost of selecting an answer, then change one justified element and test it on new evidence.'
+          'For numerical tasks, a reference answer can make a terminal check exact within a specified grammar. For code tasks, passing executable tests certifies those tests, not all possible inputs. The same loop—sample, check, update, evaluate—has different guarantees because the checker has different coverage. Design evaluation around the intended use, including the cost of selecting an answer, then change one justified element and test it on fresh evidence.'
         }
       </Prose>
 
       <Prose>
         {
-          'The downloadable files include complete programs, real records and retained observations. Begin with the finite tree, change a reward or conditional probability, and check the gradient. Then change the neural experiment prospectively, conserving its split and recording a new protocol. A useful extension explains why its metric should change and reports the result even when it does not.'
+          'The downloadable files include complete programs, real data and saved observations. Begin with the finite tree, change a reward or conditional probability, and check the gradient. Then change the neural experiment prospectively: keep its split and write a separate protocol before fitting. A useful extension explains why its metric should change and reports the result even when it does not.'
         }
       </Prose>
       <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
@@ -1091,7 +1197,7 @@ function ReasoningLesson() {
         <H2>{'14. Independent practice'}</H2>
         <Prose>
           {
-            'Try the changed cases before opening their hints or solutions. These exercises use the same mechanisms with new inputs; the live investigations remain freely editable.'
+            'Try the changed cases before opening their hints or solutions. These exercises use the same mechanisms with different inputs; the live investigations remain freely editable.'
           }
         </Prose>
         <section className="reasoning-practice lesson-exercise" data-lesson-exercise>
@@ -1137,13 +1243,31 @@ function ReasoningLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {' '}
-              <code>{'J=.3×.9+.7×.2=.41'}</code>
+              <code>
+                {'J='}
+                <wbr />
+                {'.3×.9+.7×.2='}
+                <wbr />
+                {'.41'}
+              </code>
               {'. The derivatives are '}
-              <code>{'.3×(.9−.41)=.147'}</code>
+              <code>
+                {'.3×('}
+                <wbr />
+                {'.9−.41)='}
+                <wbr />
+                {'.147'}
+              </code>
               {' and '}
-              <code>{'.7×(.2−.41)=−.147'}</code>
+              <code>
+                {'.7×('}
+                <wbr />
+                {'.2−.41)='}
+                <wbr />
+                {'−.147'}
+              </code>
               {
-                '. Increasing the first logit and decreasing the second shifts probability toward the stronger branch. Their sum is zero because a common logit shift cannot affect softmax. Compare your result with central differences using a changed two-branch fixture; both the objective and the gradient must use the same conditional rewards.'
+                '. Increasing the first logit and decreasing the second shifts probability toward the stronger branch. Their sum is zero because a common logit shift cannot affect softmax. Compare your result with central differences on this two-branch example; both the objective and the gradient must use the same conditional rewards.'
               }
             </Prose>
           </details>
@@ -1184,14 +1308,30 @@ function ReasoningLesson() {
 
           <Prose>
             {
-              'All rewards in a group are one. The current binary policy has p=.8, its reference has q=.5, and a forward-KL penalty is enabled. Is the entire gradient zero?'
+              'Every sampled proof attempt in a group passes its checker, so all rewards are one. The current binary policy has p=.75, its reference has q=.4, and a forward-KL penalty is enabled. Is the entire gradient zero?'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
               {' Differentiate '}
-              <code>{'p log(p/q)+(1−p)log((1−p)/(1−q))'}</code>
+              <code>
+                {'p log('}
+                <wbr />
+                {'p/'}
+                <wbr />
+                {'q)+('}
+                <wbr />
+                {'1−p)log('}
+                <wbr />
+                {'('}
+                <wbr />
+                {'1−p)/'}
+                <wbr />
+                {'('}
+                <wbr />
+                {'1−q))'}
+              </code>
               {' with respect to the current logit.'}
             </Prose>
           </details>
@@ -1199,7 +1339,23 @@ function ReasoningLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {' The centered reward gradient is zero. The KL derivative is '}
-              <code>{'p(1−p)[logit(p)−logit(q)] = .16 log 4 ≈ .221807'}</code>
+              <code>
+                {'p('}
+                <wbr />
+                {'1−p)['}
+                <wbr />
+                {'logit('}
+                <wbr />
+                {'p)−logit('}
+                <wbr />
+                {'q)] ='}
+                <wbr />
+                {' .1875 log 4.5 ≈'}
+                <wbr />
+                {' .282015'}
+              </code>
+              {', because '}
+              <code>{'logit(.75) − logit(.4) = log 3 − log(2/3) = log 4.5'}</code>
               {
                 '. Minimizing a positive multiple of this penalty moves p toward the reference. The total loss can therefore move the policy. With KL disabled, existing optimizer momentum or other terms must still be considered separately.'
               }
@@ -1211,7 +1367,7 @@ function ReasoningLesson() {
 
           <Prose>
             {
-              'Let ε=.2, r=1.4 and A=−2. Compute the unclipped and clipped products and the minimum used by the maximization objective. Repeat with A=+2.'
+              "A trainer uses a wider clipping range, ε=.25. One token's probability has grown to r=1.6 times its old value, and its advantage is A=−3. Compute the unclipped and clipped products and the minimum used by the maximization objective. Repeat with A=+3."
             }
           </Prose>
           <details>
@@ -1221,8 +1377,10 @@ function ReasoningLesson() {
           <details>
             <summary>Worked solution</summary>
             <Prose>
+              {' The clipped ratio is '}
+              <code>{'clip(1.6, .75, 1.25) = 1.25'}</code>
               {
-                ' For A=−2, products are −2.8 and −2.4; the minimum is −2.8. The adverse increase in a negatively advantaged action remains penalized. For A=+2, products are 2.8 and 2.4; the minimum is 2.4, so additional beneficial increase past the upper limit is clipped. Clipping r without retaining the signed minimum gives the wrong behavior.'
+                '. For A=−3, products are −4.8 and −3.75; the minimum is −4.8. The adverse increase in a negatively advantaged action remains penalized. For A=+3, products are 4.8 and 3.75; the minimum is 3.75, so additional beneficial increase past the upper limit is clipped. Clipping r without keeping the signed minimum gives the wrong behavior.'
               }
             </Prose>
           </details>
@@ -1232,14 +1390,14 @@ function ReasoningLesson() {
 
           <Prose>
             {
-              'Independent attempts succeed with p=.02. What is the probability that a group of 16 has no success? Can 16 failures establish p=0?'
+              'A hard coding question is solved by independent samples with p=.015. What is the probability that a group of 80 has no success? Can 80 failures establish p=0? Give the one-sided 90% upper confidence bound after zero successes in 80 attempts.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
               {
-                ' Every draw must fail; then invert the probability of observing all failures for the confidence bound.'
+                ' Every draw must fail; then invert the probability of observing all failures for the confidence bound, using .1 in place of .05 for 90% confidence.'
               }
             </Prose>
           </details>
@@ -1247,11 +1405,11 @@ function ReasoningLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {' All-failed probability is '}
-              <code>{'.98^16 ≈ .723798'}</code>
+              <code>{'.985^80 ≈ .298468'}</code>
               {
-                '. Such failure is common even though success has positive probability. Under a fixed iid sampler, zero of 16 gives one-sided 95% upper bound '
+                '. Such failure is common even though success has positive probability. Under a fixed iid sampler, zero of 80 gives one-sided 90% upper bound '
               }
-              <code>{'1−.05^(1/16) ≈ .170749'}</code>
+              <code>{'1−.1^(1/80) ≈ .028372'}</code>
               {
                 ', not zero. A group-size decision should compare the added chance of useful contrast with the emitted-token cost.'
               }
@@ -1268,7 +1426,7 @@ function ReasoningLesson() {
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{' Retain the token that first crosses the cumulative threshold.'}</Prose>
+            <Prose>{' Keep the token that first crosses the cumulative threshold.'}</Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
@@ -1280,7 +1438,7 @@ function ReasoningLesson() {
               {' and '}
               <code>{'.3/.85'}</code>
               {
-                '; success through the third token is impossible under this truncated sampler. Full support retains probability .15 for it. This is a statement about the sampling rule, not proof that its logits were negative infinity in the underlying model.'
+                '; success through the third token is impossible under this truncated sampler. Full support keeps probability .15 for it. This is a statement about the sampling rule, not proof that its logits were negative infinity in the underlying model.'
               }
             </Prose>
           </details>
@@ -1338,7 +1496,29 @@ function ReasoningLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {' Pass@1 is .3. Pass@3 is '}
-              <code>{'1−C(7,3)/C(10,3)=1−35/120=17/24≈.708333'}</code>
+              <code>
+                {'1−C('}
+                <wbr />
+                {'7,'}
+                <wbr />
+                {'3)/'}
+                <wbr />
+                {'C('}
+                <wbr />
+                {'10,'}
+                <wbr />
+                {'3)='}
+                <wbr />
+                {'1−35/'}
+                <wbr />
+                {'120='}
+                <wbr />
+                {'17/'}
+                <wbr />
+                {'24≈'}
+                <wbr />
+                {'.708333'}
+              </code>
               {
                 '. Oracle success is one because a correct answer exists. Majority correctness is zero because the wrong answer has seven votes. A sampler and a selector can therefore change different metrics.'
               }
@@ -1350,7 +1530,7 @@ function ReasoningLesson() {
 
           <Prose>
             {
-              'Three sequential attempts require 4, 7 and 3 emitted tokens. The first is wrong, the second correct and the third wrong. With a budget of 8, which completed attempts can vote and how many tokens are charged?'
+              'A unit-conversion question is answered by sequential attempts that require 6, 10 and 3 emitted tokens. The first is wrong, the second correct and the third wrong. With a budget of 13, which completed attempts can vote and how many tokens are charged?'
             }
           </Prose>
           <details>
@@ -1365,11 +1545,15 @@ function ReasoningLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                ' The first four-token attempt completes. Four tokens of the second attempt consume the remaining budget, but its final answer is unavailable and cannot vote. Charge all eight tokens. Do not skip the second attempt using knowledge of its eventual seven-token length to obtain the third cheaply. '
+                ' The first six-token attempt completes. Seven tokens of the second attempt consume the remaining budget, but its final answer is unavailable and cannot vote. Charge all thirteen tokens. Do not skip the second attempt using knowledge of its eventual ten-token length to obtain the three-token third attempt within budget. '
               }
-              <code>{'budget_prefix'}</code>
+              <code>
+                {'budget_'}
+                <wbr />
+                {'prefix'}
+              </code>
               {
-                ' returns one completed attempt, four partial tokens and an unfinished-attempt flag.'
+                ' returns one completed attempt, seven partial tokens and an unfinished-attempt flag; only the wrong first answer can vote.'
               }
             </Prose>
           </details>
@@ -1398,7 +1582,7 @@ function ReasoningLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                ' Syntax is valid; 8 is not 3+4; 14 is not 8×2; the final answer is nevertheless the correct 14. With EOS the final-answer reward is one and derivation correctness is false. Without EOS the reward is zero. A strict process-and-outcome reward would be a changed objective, not a corrected implementation of the original final-only objective.'
+                ' Syntax is valid; 8 is not 3+4; 14 is not 8×2; the final answer is nevertheless the correct 14. With EOS the final-answer reward is one and derivation correctness is false. Without EOS the reward is zero. A strict process-and-outcome reward would be a changed objective, not a corrected implementation of the final-only objective.'
               }
             </Prose>
           </details>
@@ -1476,10 +1660,20 @@ function ReasoningLesson() {
           <details>
             <summary>Worked solution</summary>
             <Prose>
-              {' Define the new training reward as '}
-              <code>{"int(result['derivation_correct'] and result['terminated'])"}</code>
+              {' Define the training reward as '}
+              <code>
+                {'int('}
+                <wbr />
+                {'result['}
+                <wbr />
+                {"'derivation_"}
+                <wbr />
+                {"correct'] and result["}
+                <wbr />
+                {"'terminated'])"}
+              </code>
               {
-                '. Keep the old final-answer metric and add the new process-and-outcome metric in evaluation. The '
+                '. Keep the final-answer metric and add the process-and-outcome metric in evaluation. The '
               }
               <code>{'sum = 6; answer = 15'}</code>
               {' countercase must now receive zero for '}
@@ -1487,7 +1681,7 @@ function ReasoningLesson() {
               {'; '}
               <code>{'sum = 5; answer = 15'}</code>
               {
-                " with EOS gets one; the same text without EOS gets zero. First test masks, reward cases and a nonzero changed-gradient fixture. Save a new prospective protocol and output directory, run every declared seed once, and compare fixed checkpoints on new or genuinely held-out evaluation data. Report all-failed/all-successful/mixed groups, emitted tokens, final-answer and derivation metrics, and each seed's outcomes. This is an implementation and experimental-design solution; it does not invent a result from an experiment we have not run."
+                " with EOS gets one; the same text without EOS gets zero. First test masks, reward cases and one nonzero gradient case under the changed reward. Write a separate prospective protocol and output directory, run every declared seed once, and compare fixed checkpoints on fresh or genuinely held-out evaluation data. Report all-failed/all-successful/mixed groups, emitted tokens, final-answer and derivation metrics, and each seed's outcomes. This is an implementation and experimental-design solution; it does not invent a result from an experiment we have not run."
               }
             </Prose>
           </details>
@@ -1542,7 +1736,7 @@ function ReasoningLesson() {
               {'.'}
             </strong>
             {
-              " Use the policy/return and group-relative diagrams after sections 4–5, then compare its pipeline diagrams with section 11. The current main-branch deck contains later examples as well as the course's original material; check its version when citing it."
+              ' Use the policy/return and group-relative diagrams after sections 4–5, then compare its pipeline diagrams with section 11. The main-branch deck can change over time; check its version when citing it.'
             }
           </li>
           <li>
@@ -1606,7 +1800,7 @@ function ReasoningLesson() {
         <ul>
           <li>
             {''}
-            <a href={'https://arxiv.org/html/2501.12948v1'}>{'DeepSeek-R1 original version'}</a>
+            <a href={'https://arxiv.org/html/2501.12948v1'}>{'DeepSeek-R1 first version'}</a>
             {' and '}
             <a href={'https://arxiv.org/html/2501.12948v2'}>{'expanded version'}</a>
             {': method, stage and evaluation provenance.'}
@@ -1649,8 +1843,14 @@ function ReasoningLesson() {
             >
               {'GSM8K source and license'}
             </a>
+            {': question/solution records. The bundled '}
+            <code>
+              {'data/'}
+              <wbr />
+              {'source.json'}
+            </code>
             {
-              ': original question/solution records. The supplied source report binds the exact selected bytes and checker differences.'
+              " lists the digests of the selected records and how this lesson's checker differs from the official evaluator."
             }
           </li>
         </ul>

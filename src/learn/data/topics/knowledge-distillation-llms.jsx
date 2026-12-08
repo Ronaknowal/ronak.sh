@@ -61,13 +61,13 @@ function DistillationLesson() {
     }</Prose>
     
     <Prose>{
-      "Our ordinary pretrained example keeps the student's embedding width and vocabulary but " +
-      "retains only base-model blocks 0, 2 and 4 from a six-block Pythia model. The teacher is a " +
-      "separately fine-tuned six-block model. Keeping alternate blocks is a concrete initialization " +
-      "choice, not a theorem that alternate layers are sufficient. The retained embeddings and " +
-      "output head dominate this particular model's parameter count: 14,067,712 teacher parameters " +
-      "become 13,472,896 student parameters, about 4.23% fewer. Half the blocks does not mean half " +
-      "the parameters."
+      "Our ordinary pretrained example keeps the student's embedding width and vocabulary but keeps " +
+      "only base-model blocks 0, 2 and 4 from a six-block Pythia model. The teacher is a separately " +
+      "fine-tuned six-block model. Keeping alternate blocks is a concrete initialization choice, " +
+      "not a theorem that alternate layers are sufficient. The full-width embeddings and output " +
+      "head dominate this particular model's parameter count: 14,067,712 teacher parameters become " +
+      "13,472,896 student parameters, about 4.23% fewer. Half the blocks does not mean half the " +
+      "parameters."
     }</Prose>
     
     <DistillDeployment />
@@ -93,7 +93,7 @@ function DistillationLesson() {
     
     <DistillSignals />
     
-    <Prose>{"Imagine that the next-token events are "}<code>{"5"}</code>{", "}<code>{"6"}</code>{", "}<code>{"20"}</code>{" and "}<code>{"other"}</code>{". A teacher gives them probabilities "}<code>{"[0.60, 0.20, 0.15, 0.05]"}</code>{". Copying its most likely token retains only "}<code>{"5"}</code>{
+    <Prose>{"Imagine that the next-token events are "}<code>{"5"}</code>{", "}<code>{"6"}</code>{", "}<code>{"20"}</code>{" and "}<code>{"other"}</code>{". A teacher gives them probabilities "}<code>{"[0.60, 0.20, 0.15, 0.05]"}</code>{". Copying its most likely token keeps only "}<code>{"5"}</code>{
       ". A hard target assigns all training mass to that token. Keeping the full vector also " +
       "communicates that "
     }<code>{"6"}</code>{" was more plausible than "}<code>{"other"}</code>{". This extra information is often called a "}<strong>{"soft target"}</strong>{
@@ -129,7 +129,7 @@ function DistillationLesson() {
       "maps the chosen position back to its original token ID. This matters at an endpoint such as " +
       "uniform zero: a zero-probability leading token must never be returned just because its " +
       "cumulative mass equals zero. Neural softmax is positive mathematically, but finite " +
-      "calculations and constructed fixtures can contain exact zeros."
+      "calculations and constructed examples can contain exact zeros."
     }</Prose>
     
     <span id="3-mathematical-foundation" aria-hidden="true" />
@@ -146,17 +146,24 @@ function DistillationLesson() {
     }<strong>{"forward KL"}</strong>{". We use natural logarithms, so the unit is a *nat*."}</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"H(q)=-\\sum_v q(v)\\log q(v),\\qquad H(q,p)=-\\sum_v q(v)\\log p(v)."}</MathBlock>
+    <MathBlock>{"H(q)=-\\sum_v q(v)\\log q(v),"}</MathBlock>
     </div>
     
     <div className="neural-equation">
-    <MathBlock>{"D_{\\mathrm{KL}}(q\\Vert p)=\\sum_v q(v)\\log\\frac{q(v)}{p(v)}=H(q,p)-H(q)."}</MathBlock>
+    <MathBlock>{"H(q,p)=-\\sum_v q(v)\\log p(v)."}</MathBlock>
     </div>
     
-    <Prose>{"For "}<code>{"q=[0.6,0.2,0.15,0.05]"}</code>{" and "}<code>{"p=[0.4,0.3,0.2,0.1]"}</code>{
+    <div className="neural-equation">
+    <MathBlock>{
+      "\\begin{aligned}D_{\\mathrm{KL}}(q\\Vert p)&=\\sum_v " +
+      "q(v)\\log\\frac{q(v)}{p(v)}\\\\&=H(q,p)-H(q).\\end{aligned}"
+    }</MathBlock>
+    </div>
+    
+    <Prose>{"For "}<code>{"q="}<wbr />{"[0.6,"}<wbr />{"0.2,"}<wbr />{"0.15,"}<wbr />{"0.05]"}</code>{" and "}<code>{"p="}<wbr />{"[0.4,"}<wbr />{"0.3,"}<wbr />{"0.2,"}<wbr />{"0.1]"}</code>{
       ", entropy is 1.062738 nats, cross-entropy is 1.147114 and KL is 0.084376. The four KL terms " +
       "are approximately "
-    }<code>{"[0.243279,−0.081093,−0.043152,−0.034657]"}</code>{
+    }<code>{"[0.243279,"}<wbr />{"−0.081093,"}<wbr />{"−0.043152,"}<wbr />{"−0.034657]"}</code>{
       ". Individual terms can be negative: the student can assign one event more probability than " +
       "the teacher. The sum is nonnegative for valid distributions. If "
     }<code>{"p=q"}</code>{", KL is zero while cross-entropy equals the teacher's generally nonzero entropy."}</Prose>
@@ -191,9 +198,9 @@ function DistillationLesson() {
       "In the native program both models use the same explicitly loaded tokenizer. We also check " +
       "that the teacher's saved vocabulary and EOS identity agree, and that all task prompts and " +
       "complete candidate-label encodings match. Byte-identical JSON is stronger than necessary and " +
-      "can fail after harmless serialization normalization; both original file identities remain " +
-      "recorded in the protocol. Semantic checks must establish the required event correspondence " +
-      "rather than silently accepting a mismatch."
+      "can fail after harmless serialization normalization, so the check compares meaning rather " +
+      "than bytes. Semantic checks must establish the required event correspondence rather than " +
+      "silently accepting a mismatch."
     }</Prose>
     
     <span id="4-from-scratch-implementation" aria-hidden="true" />
@@ -208,10 +215,14 @@ function DistillationLesson() {
     }</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"q_T(v)=\\frac{\\exp(t_v/T)}{\\sum_j\\exp(t_j/T)},\\qquad p_T(v)=\\frac{\\exp(z_v/T)}{\\sum_j\\exp(z_j/T)}."}</MathBlock>
+    <MathBlock>{"q_T(v)=\\frac{\\exp(t_v/T)}{\\sum_j\\exp(t_j/T)},"}</MathBlock>
     </div>
     
-    <Prose>{"Here "}<code>{"t"}</code>{" is the fixed teacher logit vector and "}<code>{"z"}</code>{" is the student's. Try teacher logits "}<code>{"[2,0,−1,−3]"}</code>{" and student logits "}<code>{"[0.7,0.2,−0.1,−0.8]"}</code>{
+    <div className="neural-equation">
+    <MathBlock>{"p_T(v)=\\frac{\\exp(z_v/T)}{\\sum_j\\exp(z_j/T)}."}</MathBlock>
+    </div>
+    
+    <Prose>{"Here "}<code>{"t"}</code>{" is the fixed teacher logit vector and "}<code>{"z"}</code>{" is the student's. Try teacher logits "}<code>{"[2,0,−1,−3]"}</code>{" and student logits "}<code>{"[0.7,"}<wbr />{"0.2,"}<wbr />{"−0.1,"}<wbr />{"−0.8]"}</code>{
       ". Temperature 2 exposes more teacher mass on the lower-ranked events than temperature 1. " +
       "Adding the same constant to every teacher logit changes neither distribution: only " +
       "within-row differences matter. As temperature approaches zero, a unique maximum receives " +
@@ -221,10 +232,13 @@ function DistillationLesson() {
     
     <DistillUpdate />
     
-    <Prose>{"Let the soft loss be "}<code>{"T² KL(qT || pT)"}</code>{". Differentiate log-softmax first: "}<code>{"∂ log pT(v)/∂ zj = (1[v=j]−pT(j))/T"}</code>{". The fixed teacher row sums to one, so the derivative of its cross-entropy is "}<code>{"(pT(j)−qT(j))/T"}</code>{". Multiplying by "}<code>{"T²"}</code>{" gives"}</Prose>
+    <Prose>{"Let the soft loss be "}<code>{"T² KL(qT || pT)"}</code>{". Differentiate log-softmax first: "}<code>{"∂ log pT(v)/∂ zj = (1[v=j]−pT(j))/T"}</code>{". The fixed teacher row sums to one, so the derivative of its cross-entropy is "}<code>{"(pT(j)−qT(j))/"}<wbr />{"T"}</code>{". Multiplying by "}<code>{"T²"}</code>{" gives"}</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"\\frac{\\partial [T^2D_{\\mathrm{KL}}(q_T\\Vert p_T)]}{\\partial z_j}=T\\,[p_T(j)-q_T(j)]."}</MathBlock>
+    <MathBlock>{
+      "\\begin{aligned}&\\frac{\\partial [T^2D_{\\mathrm{KL}}(q_T\\Vert p_T)]}{\\partial " +
+      "z_j}\\\\&\\quad=T\\,[p_T(j)-q_T(j)].\\end{aligned}"
+    }</MathBlock>
     </div>
     
     <Prose>{
@@ -239,8 +253,8 @@ function DistillationLesson() {
     
     <div className="neural-equation">
     <MathBlock>{
-      "L=(1-\\alpha)\\,\\operatorname{CE}(y,p_1)+\\alpha T^2D_{\\mathrm{KL}}(q_T\\Vert p_T),\\qquad " +
-      "0\\leq\\alpha\\leq1."
+      "\\begin{aligned}L&=(1-\\alpha)\\,\\operatorname{CE}(y,p_1)\\\\&\\quad+\\alpha " +
+      "T^2D_{\\mathrm{KL}}(q_T\\Vert p_T),\\\\&\\qquad 0\\leq\\alpha\\leq1.\\end{aligned}"
     }</MathBlock>
     </div>
     
@@ -275,16 +289,16 @@ function DistillationLesson() {
       "it."
     }</Prose>
     
-    <Prose>{""}<strong>{"Run the finite examples."}</strong>{" Download and extract the "}<a href={"/learn-code/llm-distillation/llm-distillation.zip"}>{"complete program bundle"}</a>{", then open a terminal in its folder containing "}<code>{"distillation_loss.py"}</code>{". The "}<a href={"/learn-code/llm-distillation/README.md"}>{"README"}</a>{
-      " gives the full file order, recorded results and separate pretrained-model setup. The " +
-      "examples here need Python 3.12, NumPy and PyTorch; a CPU is sufficient."
+    <Prose>{""}<strong>{"Run the finite examples."}</strong>{" Download and extract the "}<a href={"/learn-code/llm-distillation/llm-distillation.zip"}>{"complete program bundle"}</a>{", then open a terminal in its folder containing "}<code>{"distillation_"}<wbr />{"loss.py"}</code>{". The "}<a href={"/learn-code/llm-distillation/README.md"}>{"README"}</a>{
+      " gives the full file order, saved results and separate pretrained-model setup. The examples " +
+      "here need Python 3.12, NumPy and PyTorch; a CPU is sufficient."
     }</Prose>
     
     <Prose>{"Create an isolated environment:"}</Prose>
     
     <CodeBlock language={"sh"}>{"python -m venv .venv"}</CodeBlock>
     
-    <Prose>{"Activate it with "}<code>{".venv\\Scripts\\Activate.ps1"}</code>{" in Windows PowerShell, or "}<code>{"source .venv/bin/activate"}</code>{
+    <Prose>{"Activate it with "}<code>{".venv\\"}<wbr />{"Scripts\\"}<wbr />{"Activate.ps1"}</code>{" in Windows PowerShell, or "}<code>{"source .venv/bin/activate"}</code>{
       " on macOS/Linux. With that environment active, install the two dependencies and run the " +
       "current loss check and the sequence check introduced in section 6:"
     }</Prose>
@@ -296,12 +310,11 @@ function DistillationLesson() {
     }</CodeBlock>
     
     <Prose>{
-      "The recorded environment used NumPy 2.3.5 and PyTorch 2.14.0+cpu; select a " +
-      "platform-appropriate PyTorch build if necessary. Both commands compare manual derivatives " +
-      "with autograd on finite examples and save their checks as JSON. They do not download a model " +
-      "or fit the arithmetic study. Keep the extracted programs together for their local imports. " +
-      "Section 12 adds the Transformers, TRL and checkpoint requirements when we reach the ordinary " +
-      "pretrained route."
+      "The reference run used NumPy 2.3.5 and PyTorch 2.14.0+cpu; select a platform-appropriate " +
+      "PyTorch build if necessary. Both commands compare manual derivatives with autograd on finite " +
+      "examples and save their checks as JSON. They do not download a model or fit the arithmetic " +
+      "study. Keep the extracted programs together for their local imports. Section 12 adds the " +
+      "Transformers, TRL and checkpoint requirements when we reach the ordinary pretrained route."
     }</Prose>
     
     <Program file="distillation_loss.py" />
@@ -314,8 +327,8 @@ function DistillationLesson() {
     
     <div className="neural-equation">
     <MathBlock>{
-      "\\lim_{T\\to\\infty} T^2D_{\\mathrm{KL}}(q_T\\Vert p_T)=\\frac{1}{2V}\\sum_j(\\widetilde " +
-      "z_j-\\widetilde t_j)^2."
+      "\\begin{aligned}&\\lim_{T\\to\\infty} T^2D_{\\mathrm{KL}}(q_T\\Vert " +
+      "p_T)\\\\&\\quad=\\frac{1}{2V}\\sum_j(\\widetilde z_j-\\widetilde t_j)^2.\\end{aligned}"
     }</MathBlock>
     </div>
     
@@ -345,7 +358,7 @@ function DistillationLesson() {
       "of arbitrary softmax vectors. It becomes a useful description under particular restrictions."
     }</Prose>
     
-    <Prose>{"Consider "}<code>{"q=[0.49,0.02,0.49]"}</code>{", which has two large separated events. Restrict the student to "}<code>{"p(u)=[u²,2u(1−u),(1−u)²]"}</code>{" with "}<code>{"0<u<1"}</code>{". At "}<code>{"u=0.5"}</code>{", it assigns "}<code>{"[0.25,0.5,0.25]"}</code>{
+    <Prose>{"Consider "}<code>{"q="}<wbr />{"[0.49,"}<wbr />{"0.02,"}<wbr />{"0.49]"}</code>{", which has two large separated events. Restrict the student to "}<code>{"p(u)="}<wbr />{"[u²,"}<wbr />{"2u(1−u),"}<wbr />{"(1−u)²]"}</code>{" with "}<code>{"0<u<1"}</code>{". At "}<code>{"u=0.5"}</code>{", it assigns "}<code>{"[0.25,"}<wbr />{"0.5,"}<wbr />{"0.25]"}</code>{
       ": covering both extremes forces much more middle mass than the teacher wants. Forward KL is " +
       "minimized at "
     }<code>{"u=0.5"}</code>{". Reverse KL has symmetric minima near the endpoints, close to "}<code>{"u=0.024"}</code>{" and "}<code>{"u=0.976"}</code>{
@@ -353,11 +366,11 @@ function DistillationLesson() {
       "and this target. They do not establish which objective wins on language tasks."
     }</Prose>
     
-    <Prose>{"For one finite-logit row, write "}<code>{"D=KL(pT||qT)"}</code>{". The unscaled reverse-KL gradient is "}<code>{"pj[log(pj/qj)−D]/T"}</code>{". The subtraction of "}<code>{"D"}</code>{
+    <Prose>{"For one finite-logit row, write "}<code>{"D=KL(pT||qT)"}</code>{". The unscaled reverse-KL gradient is "}<code>{"pj[log(pj/"}<wbr />{"qj)−D]/"}<wbr />{"T"}</code>{". The subtraction of "}<code>{"D"}</code>{
       " again makes the logit derivatives sum to zero. The probability weighting is now itself " +
       "differentiated. If the teacher assigns exact zero probability where the student has positive " +
       "mass, reverse KL is infinite; forward and reverse thus penalize different support failures. " +
-      "Stable finite-logit fixtures avoid accidental numerical zeros."
+      "Stable finite-logit examples avoid accidental numerical zeros."
     }</Prose>
     
     <DistillDirections />
@@ -365,12 +378,15 @@ function DistillationLesson() {
     <Prose>{"An interior generalized Jensen–Shannon divergence uses a mixture "}<code>{"m=βq+(1−β)p"}</code>{":"}</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"J_\\beta(q,p)=\\beta D_{\\mathrm{KL}}(q\\Vert m)+(1-\\beta)D_{\\mathrm{KL}}(p\\Vert m),\\qquad 0<\\beta<1."}</MathBlock>
+    <MathBlock>{
+      "\\begin{aligned}J_\\beta(q,p)&=\\beta D_{\\mathrm{KL}}(q\\Vert " +
+      "m)\\\\&\\quad+(1-\\beta)D_{\\mathrm{KL}}(p\\Vert m),\\\\&\\qquad 0<\\beta<1.\\end{aligned}"
+    }</MathBlock>
     </div>
     
     <Prose>{"At "}<code>{"β=0.5"}</code>{
       " both distributions contribute equally. The unnormalized expression approaches zero as " +
-      "either mixture coefficient approaches an endpoint. The inspected TRL interface separately " +
+      "either mixture coefficient approaches an endpoint. The TRL 1.14.2 interface separately " +
       "defines "
     }<code>{"β=0"}</code>{" as pure forward KL and "}<code>{"β=1"}</code>{
       " as pure reverse KL. These replacements are an API convention, not the continuous limits of " +
@@ -392,7 +408,7 @@ function DistillationLesson() {
     }</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"p(y_1,y_2\\mid x)=p(y_1\\mid x)\\,p(y_2\\mid x,y_1)."}</MathBlock>
+    <MathBlock>{"\\begin{aligned}&p(y_1,y_2\\mid x)\\\\&\\quad=p(y_1\\mid x)\\,p(y_2\\mid x,y_1).\\end{aligned}"}</MathBlock>
     </div>
     
     <Prose>{
@@ -462,7 +478,7 @@ function DistillationLesson() {
       "For a batch with one response of two tokens and another of nine, a pooled token mean gives " +
       "the second response more total weight. If their negative-log- probability sums are 4 and 9 " +
       "nats, the pooled mean is "
-    }<code>{"13/11≈1.1818"}</code>{", while the mean of their own means is "}<code>{"(4/2+9/9)/2=1.5"}</code>{
+    }<code>{"13/11≈1.1818"}</code>{", while the mean of their own means is "}<code>{"(4/"}<wbr />{"2+9/"}<wbr />{"9)/"}<wbr />{"2="}<wbr />{"1.5"}</code>{
       ". Neither denominator can be inferred from the word “average.” Our loops use the pooled " +
       "count of actual supervised positions. Across evaluation batches, we add sums and counts " +
       "before dividing."
@@ -473,8 +489,8 @@ function DistillationLesson() {
       "especially important when a library uses EOS's ID as the padding value. An emitted BOS or " +
       "PAD-like token is still a real generated action, even when it makes the output invalid; " +
       "silently removing it could turn a bad completion into a valid label. A completion that hits " +
-      "its horizon without EOS is retained as such. The offline pretrained route excludes that " +
-      "whole nonterminated completion from training rather than adding a made-up EOS or " +
+      "its horizon without EOS is kept and counted as such. The offline pretrained route excludes " +
+      "that whole nonterminated completion from training rather than adding a made-up EOS or " +
       "substituting the correct label."
     }</Prose>
     
@@ -518,8 +534,9 @@ function DistillationLesson() {
     
     <div className="neural-equation">
     <MathBlock>{
-      "D_{\\mathrm{KL}}(p_{\\mathrm{seq}}\\Vert q_{\\mathrm{seq}})=D_{\\mathrm{KL}}(p_0\\Vert " +
-      "q_0)+\\sum_{a\\in\\{A,B\\}}p_0(a)D_{\\mathrm{KL}}(p_a\\Vert q_a)."
+      "\\begin{aligned}&D_{\\mathrm{KL}}(p_{\\mathrm{seq}}\\Vert " +
+      "q_{\\mathrm{seq}})\\\\&\\quad=D_{\\mathrm{KL}}(p_0\\Vert " +
+      "q_0)\\\\&\\qquad+\\sum_{a\\in\\{A,B\\}}p_0(a)D_{\\mathrm{KL}}(p_a\\Vert q_a).\\end{aligned}"
     }</MathBlock>
     </div>
     
@@ -534,7 +551,7 @@ function DistillationLesson() {
       "The finite program's default rows give sequence reverse KL about 0.044675, with root KL " +
       "about 0.027955 and weighted continuation KL about 0.016720. Its first-row visitation " +
       "derivative is approximately "
-    }<code>{"[−0.007618,+0.007618]"}</code>{
+    }<code>{"[−0.007618,"}<wbr />{"+0.007618]"}</code>{
       ". Torch differentiating the full graph matches the manually added term and finite " +
       "differences. Detaching only the prefix weights matches the separate local gradient. If both " +
       "continuation KLs are equal, this term vanishes: shifting visits between equal-cost futures " +
@@ -579,10 +596,10 @@ function DistillationLesson() {
     
     <Prose>{
       "Filtering with a checker changes the training distribution. Some parents may contribute two " +
-      "candidates, others one or none. An accepted corpus can appear very accurate partly because " +
-      "difficult or malformed cases were removed. Report the original candidate count, retained " +
-      "count and parent coverage along with any accuracy among accepted items. A perfect accepted " +
-      "fraction on an empty set is undefined, not 100%."
+      "candidates, others one or none. A filtered corpus can appear very accurate partly because " +
+      "difficult or malformed cases were removed. Report the full candidate count, kept count and " +
+      "parent coverage along with any accuracy among kept items. A perfect kept fraction on an " +
+      "empty set is undefined, not 100%."
     }</Prose>
     
     <Prose>{
@@ -617,12 +634,13 @@ function DistillationLesson() {
     }</Prose>
     
     <Prose>{
-      "The inspected second paper version, dated 4 January 2026, describes approximately 600,000 " +
-      "reasoning examples and 200,000 other examples; its detailed Table 5 totals 804,745. " +
-      "Reasoning selection uses rule-based checks and DeepSeek-V3 judgment. Other data includes " +
-      "reused V3 supervised data and generated responses. This is more than “sample 800,000 " +
-      "arbitrary answers”: selection, prompt coverage and supervision mixture are part of the " +
-      "method."
+      "The paper's second arXiv version (4 January 2026) describes approximately 600,000 reasoning " +
+      "examples and 200,000 other examples; its detailed Table 5 totals 804,745. The reasoning " +
+      "examples come from rejection sampling on the checkpoint of the first-stage RL training, kept " +
+      "when rule-based checks or DeepSeek-V3 judgment accept them. The other examples reuse " +
+      "DeepSeek-V3 supervised data plus chain-of-thought written by V3; they do not pass through " +
+      "that reasoning filter. This is more than “sample 800,000 arbitrary answers”: selection, " +
+      "prompt coverage and supervision mixture are part of the method."
     }</Prose>
     
     <NeuralTable caption={"10. What DeepSeek-R1-Distill actually did"} headers={[<>{"Distilled release size"}</>,<>{"Starting dense base reported in the recipe"}</>]} rows={[[<>{"1.5B"}</>,<>{"Qwen2.5-Math-1.5B"}</>],[<>{"7B"}</>,<>{"Qwen2.5-Math-7B"}</>],[<>{"14B"}</>,<>{"Qwen2.5-14B"}</>],[<>{"32B"}</>,<>{"Qwen2.5-32B"}</>],[<>{"8B"}</>,<>{"Llama-3.1-8B"}</>],[<>{"70B"}</>,<>{"Llama-3.3-70B-Instruct"}</>]]} />
@@ -637,10 +655,10 @@ function DistillationLesson() {
     
     <Prose>{
       "Our local experiment does not reproduce R1 training, its scale, its data mixture or its " +
-      "benchmark scores. It isolates the transferable mechanics: freeze a neural teacher, preserve " +
-      "its actual outputs and selection decisions, train another autoregressive model, then " +
-      "evaluate against independent answers. The retained negative result is as important as that " +
-      "mechanical correspondence."
+      "benchmark scores. It isolates the transferable mechanics: freeze a neural teacher, save its " +
+      "actual outputs and selection decisions, train another autoregressive model, then evaluate " +
+      "against independent answers. The negative result is as important as that mechanical " +
+      "correspondence."
     }</Prose>
     
     <H2>{"11. Build and freeze a neural transfer experiment"}</H2>
@@ -648,10 +666,10 @@ function DistillationLesson() {
     <DistillExperiment />
     
     <Prose>{"Our task is "}<code>{"(a+b)*c"}</code>{", with "}<code>{"1≤a≤b≤9"}</code>{" and training-range multipliers "}<code>{"c=1…4"}</code>{". There are 45 unordered "}<code>{"(a,b)"}</code>{
-      " families. We sort them by a predeclared SHA256 rule: the first 32 supply 128 training " +
-      "prompts, the next 6 supply 24 development prompts, and the last 7 supply 28 test prompts. " +
-      "Keeping a whole family together prevents a copied candidate or another multiplier variant of " +
-      "that family from crossing the split. The distribution-shift test uses those same seven test " +
+      " families. We sort them by a fixed SHA256 rule: the first 32 supply 128 training prompts, " +
+      "the next 6 supply 24 development prompts, and the last 7 supply 28 test prompts. Keeping a " +
+      "whole family together prevents a copied candidate or another multiplier variant of that " +
+      "family from crossing the split. The distribution-shift test uses those same seven test " +
       "families at "
     }<code>{"c=5,6"}</code>{
       ", giving 14 additional questions. Some target integers may be unseen in training; that is " +
@@ -670,8 +688,8 @@ function DistillationLesson() {
       "embeddings and positions, explicit causal attention, residual feed-forward blocks, " +
       "normalization and a vocabulary head. The teacher uses width 64, four heads and two blocks: " +
       "117,120 parameters. The student uses width 32, two heads and one block: 21,408 parameters. " +
-      "Context length 32 contains the nine-token prompt and the predeclared generation horizon of " +
-      "twelve new tokens."
+      "Context length 32 contains the nine-token prompt and the fixed generation horizon of twelve " +
+      "new tokens."
     }</Prose>
     
     <Prose>{
@@ -695,9 +713,9 @@ function DistillationLesson() {
       "The selected teacher generates exactly two candidates for each of the 128 training prompts: " +
       "one greedy and one temperature-1 full-vocabulary sample. Sampling seeds are tied to " +
       "parent/candidate identity, so a change in batch grouping does not change their random " +
-      "stream. Generation stops at the first EOS or twelve-token horizon. Every candidate retains " +
-      "its parent, emitted IDs, literal decoded text, probability vectors at its visited prefixes " +
-      "and checker outcome. We do not regenerate a bad candidate."
+      "stream. Generation stops at the first EOS or twelve-token horizon. Every candidate keeps its " +
+      "parent, emitted IDs, literal decoded text, probability vectors at its visited prefixes and " +
+      "checker outcome. We do not regenerate a bad candidate."
     }</Prose>
     
     <Program file="tiny_causal_lm.py" />
@@ -709,22 +727,21 @@ function DistillationLesson() {
     <Prose>{
       "The actual corpus contains 256 candidates and 2,304 emitted tokens. Of those candidates, 255 " +
       "match the grammar, 253 have a correct final answer, and 252 pass every step check. All 128 " +
-      "parents retain at least one full-step-correct candidate. The small differences are concrete " +
+      "parents keep at least one full-step-correct candidate. The small differences are concrete " +
       "rather than theoretical:"
     }</Prose>
     
     <NeuralTable caption={"11. Build and freeze a neural transfer experiment"} headers={[<>{"Saved candidate"}</>,<>{"Literal generated text, before EOS"}</>,<>{"What fails"}</>]} rows={[[<>{""}<code>{"3:3:3/sample"}</code>{""}</>,<>{""}<code>{"sum 6 ; product 9 ; answer 18"}</code>{""}</>,<>{"Final answer is right, but the product and its connection to the answer are wrong"}</>],[<>{""}<code>{"3:4:3/sample"}</code>{""}</>,<>{""}<code>{"sum ; ; product 16 ; answer 24"}</code>{""}</>,<>{"Grammar: the sum field is not an integer"}</>]]} />
     
     <Prose>{
-      "The first two wrong or malformed IDs in sorted order were predeclared as displayed examples; " +
-      "these two satisfy that rule. Their contents are actual neural outputs, not handwritten " +
-      "illustrations. The separate three-row table in section 9 is explicitly constructed to teach " +
-      "the checker."
+      "They are the first two wrong or malformed IDs in sorted order. Their contents are actual " +
+      "neural outputs, not handwritten illustrations. The separate three-row table in section 9 is " +
+      "explicitly constructed to teach the checker."
     }</Prose>
     
     <Prose>{"We train five recipes for each seed 17, 29 and 43:"}</Prose>
     
-    <NeuralTable caption={"11. Build and freeze a neural transfer experiment"} headers={[<>{"Recipe"}</>,<>{"Targets and prefixes"}</>,<>{"Retained candidate rows"}</>]} rows={[[<>{"Gold trace"}</>,<>{"Correct trace for each eligible candidate's parent"}</>,<>{"255"}</>],[<>{"Copied hard trace"}</>,<>{"Literal teacher response tokens"}</>,<>{"255"}</>],[<>{"Soft teacher"}</>,<>{"Full teacher distribution at each exact copied-trace prefix"}</>,<>{"255"}</>],[<>{"Answer only"}</>,<>{"Copied final integer and EOS"}</>,<>{"255"}</>],[<>{"Verified trace"}</>,<>{"Copied traces that pass every step check"}</>,<>{"252"}</>]]} />
+    <NeuralTable caption={"11. Build and freeze a neural transfer experiment"} headers={[<>{"Recipe"}</>,<>{"Targets and prefixes"}</>,<>{"Kept candidate rows"}</>]} rows={[[<>{"Gold trace"}</>,<>{"Correct trace for each eligible candidate's parent"}</>,<>{"255"}</>],[<>{"Copied hard trace"}</>,<>{"Literal teacher response tokens"}</>,<>{"255"}</>],[<>{"Soft teacher"}</>,<>{"Full teacher distribution at each exact copied-trace prefix"}</>,<>{"255"}</>],[<>{"Answer only"}</>,<>{"Copied final integer and EOS"}</>,<>{"255"}</>],[<>{"Verified trace"}</>,<>{"Copied traces that pass every step check"}</>,<>{"252"}</>]]} />
     
     <Prose>{
       "The gold recipe repeats a parent's gold trace as many times as that parent has eligible " +
@@ -739,8 +756,8 @@ function DistillationLesson() {
       "Every arm starts from exactly the same saved initial weights within a seed. All perform 600 " +
       "AdamW updates at learning rate 0.003, batch 16, zero weight decay and clipping at 1. The " +
       "four unfiltered arms share the same eligible-ID shuffle plan. The verified arm shuffles its " +
-      "retained support under its predeclared plan. We retain the last short batch rather than " +
-      "dropping it. A pooled token mean is computed within each batch."
+      "kept support under its own fixed plan. We keep the last short batch rather than dropping it. " +
+      "A pooled token mean is computed within each batch."
     }</Prose>
     
     <Prose>{"The soft route's core is the same explicit objective already tested on arrays:"}</Prose>
@@ -763,7 +780,7 @@ function DistillationLesson() {
       "optimizer.step()"
     }</CodeBlock>
     
-    <Prose>{"Here "}<code>{"teacher_logits"}</code>{
+    <Prose>{"Here "}<code>{"teacher_"}<wbr />{"logits"}</code>{
       " stores saved teacher log probabilities. Log-softmax at temperature 1 returns the same " +
       "normalized target up to numerical precision. It is not a teacher trainable parameter. The " +
       "response mask aligns the first distribution with the predictor of the first response token. " +
@@ -774,8 +791,8 @@ function DistillationLesson() {
       "At steps 0, 200, 400 and 600, development free-generation final-answer accuracy chooses each " +
       "student's checkpoint, with the earliest step winning every tie. No NLL tiebreaker is added " +
       "after seeing the results. All arms still finish 600 updates. Only after all fifteen terminal " +
-      "outcomes are recorded does the driver seal selections and evaluate test and shift questions. " +
-      "Model, optimizer, RNG, batch plans and histories are retained for interrupted-run recovery."
+      "outcomes are saved does the driver seal selections and evaluate test and shift questions. " +
+      "Model, optimizer, RNG, batch plans and histories are saved so an interrupted run can resume."
     }</Prose>
     
     <Program file="distillation_student.py" />
@@ -798,9 +815,9 @@ function DistillationLesson() {
       "Our teacher is the exact response-only SFT checkpoint for seed 17 from the earlier lesson. " +
       "Choosing that identity in advance avoids selecting whichever teacher happens to make this " +
       "experiment look best. The student starts from the original Pythia-14M base with only blocks " +
-      "0, 2 and 4 retained. It copies base embeddings, final normalization and vocabulary head, " +
-      "rather than copying the teacher's fine-tuned blocks. The complete code checks the teacher " +
-      "weight identity, both parameter counts and the selected layers before training."
+      "0, 2 and 4 kept. It copies base embeddings, final normalization and vocabulary head, rather " +
+      "than copying the teacher's fine-tuned blocks. The complete code checks the teacher weight " +
+      "identity, both parameter counts and the selected layers before training."
     }</Prose>
     
     <CodeBlock language={"python"}>{
@@ -816,12 +833,11 @@ function DistillationLesson() {
     }</CodeBlock>
     
     <Prose>{
-      "The last two lines repair the cache addresses carried by copied modules. Original block 4 is " +
-      "now student block 2, so it must write to cache slot 2. Changing the module list and " +
-      "configuration alone leaves the original 0/2/4 addresses behind. Our first native generation " +
-      "attempt exposed this mismatch before its first output batch or optimizer step. Renumbering " +
-      "this metadata preserves every parameter tensor; a fixed-token cached-versus-full forward " +
-      "check verifies the correction. The completed offline corpus and fit are reused."
+      "The last two lines repair the cache addresses carried by copied modules. Base block 4 is now " +
+      "student block 2, so it must write to cache slot 2. Changing the module list and " +
+      "configuration alone leaves the base 0/2/4 addresses behind, and cached generation then fails " +
+      "before it produces its first output batch. Renumbering this metadata leaves every parameter " +
+      "tensor unchanged; a fixed-token cached-versus-full forward check verifies the correction."
     }</Prose>
     
     <Prose>{
@@ -829,9 +845,9 @@ function DistillationLesson() {
       "serialization. A hash mismatch therefore prompted a semantic check, not an assumption that " +
       "their token events matched. We verified exact vocabulary and EOS identity and the actual " +
       "prompt/full-response encodings of all 1,052 source records for each of the three sentiment " +
-      "candidates. Both original file identities remain recorded. Training uses one tokenizer for " +
-      "both models. This check establishes the actual data interface used here; it is not a " +
-      "universal equivalence proof for arbitrary Unicode strings."
+      "candidates. Training uses one tokenizer for both models. This check establishes the actual " +
+      "data interface used here; it is not a universal equivalence proof for arbitrary Unicode " +
+      "strings."
     }</Prose>
     
     <DistillChunks />
@@ -855,9 +871,9 @@ function DistillationLesson() {
       "reference agree; all 40 student parameter tensors receive finite gradients and the frozen " +
       "teacher receives none. In FP32, the whole gradient's relative L2 difference is at most " +
       "0.00004511. Repeating these diagnostic forwards/backwards with FP64 projection/backbone " +
-      "arithmetic, while retaining the native FP32 softmax, reduces the difference below 9e-14. " +
-      "This distinguishes numerical reduction-order sensitivity from a changed objective. The " +
-      "reference uses the native stack/log-sum-exp mixture primitive for beta 0.5; an algebraically " +
+      "arithmetic, while keeping the native FP32 softmax, reduces the difference below 9e-14. This " +
+      "distinguishes numerical reduction-order sensitivity from a changed objective. The reference " +
+      "uses the native stack/log-sum-exp mixture primitive for beta 0.5; an algebraically " +
       "equivalent "
     }<code>{"logaddexp"}</code>{" has different FP32 rounding."}</Prose>
     
@@ -899,17 +915,17 @@ function DistillationLesson() {
     }</Prose>
     
     <Prose>{
-      "There are two prospectively specified routes on the first 64 training poems in original-ID " +
-      "order. The offline route generates one greedy teacher response per prompt, retains only " +
+      "There are two prospectively specified routes on the first 64 training poems in source-ID " +
+      "order. The offline route generates one greedy teacher response per prompt, keeps only " +
       "responses ending in EOS within eight tokens, and trains response-only hard CE. The on-policy " +
       "route uses the native trainer above. Both start from the exact same three-block student, use " +
       "seed 17 and perform 24 updates with batch four, constant learning rate 1e-4, no weight decay " +
-      "and gradient clipping at one. Every final short offline batch is retained. The routes change " +
+      "and gradient clipping at one. Every final short offline batch is kept. The routes change " +
       "both target information and prefix source; their comparison does not isolate either choice."
     }</Prose>
     
     <Prose>{
-      "The native on-policy route retains the sampled valid positions even when a continuation " +
+      "The native on-policy route keeps the sampled valid positions even when a continuation " +
       "reaches the eight-token horizon without EOS. This differs from the offline route's " +
       "whole-sequence termination filter: local teacher vectors are still available at those " +
       "visited positions. In the actual 24 generated batches, 96 student continuations provide 390 " +
@@ -928,17 +944,17 @@ function DistillationLesson() {
       "completions."
     }</Prose>
     
-    <Prose>{"The older experimental "}<code>{"GKDTrainer"}</code>{" is a different API. In the inspected version, its "}<code>{"seq_kd=True"}</code>{
+    <Prose>{"The older experimental "}<code>{"GKDTrainer"}</code>{" is a different API. In TRL 1.14.2, its "}<code>{"seq_kd=True"}</code>{
       " option changes where the sequence comes from but still uses a distribution loss; it does " +
-      "not implement hard sequence CE merely because its name contains “sequence.” Its inspected " +
-      "loss path also does not forward the configured temperature into the loss helper. Read the " +
+      "not implement hard sequence CE merely because its name contains “sequence.” Its loss path in " +
+      "that version also does not forward the configured temperature into the loss helper. Read the " +
       "pinned implementation when reproducing a paper; a similarly named flag is not a mathematical " +
       "contract. The complete program here uses "
     }<code>{"DistillationTrainer"}</code>{"."}</Prose>
     
     <Program file="distillation_native.py" />
     
-    <Prose>{"The input downloader verifies the pinned base-file hashes before loading. "}<code>{"sft_data.py"}</code>{" reuses the previously taught literal prompt and response boundary; "}<code>{"sft_evaluate.py"}</code>{
+    <Prose>{"The input downloader verifies the pinned base-file hashes before loading. "}<code>{"sft_data.py"}</code>{" reuses the previously taught literal prompt and response boundary; "}<code>{"sft_"}<wbr />{"evaluate.py"}</code>{
       " separately reports free greedy generation, complete candidate label probability and pooled " +
       "reference-token NLL. Reusing these implementations keeps the evaluation definition " +
       "consistent across SFT and distillation. The complete setup and commands are in the " +
@@ -971,9 +987,9 @@ function DistillationLesson() {
     }</Prose>
     
     <Prose>{
-      "These are the first two held-out families in the predeclared display order, including all " +
-      "four multipliers. Every shown teacher response ends in a real EOS. The repeated wrong sums " +
-      "make the generalization failure concrete."
+      "These are the first two held-out families in the fixed display order, including all four " +
+      "multipliers. Every shown teacher response ends in a real EOS. The repeated wrong sums make " +
+      "the generalization failure concrete."
     }</Prose>
     
     <NeuralTable caption={"13. Measure transfer and account for its cost"} headers={[<>{"Prompt (a:b:c)"}</>,<>{"Correct answer"}</>,<>{"Literal selected-teacher response before EOS"}</>]} rows={[[<>{"2:5:1"}</>,<>{"7"}</>,<>{""}<code>{"sum 5 ; product 5 ; answer 5"}</code>{""}</>],[<>{"2:5:2"}</>,<>{"14"}</>,<>{""}<code>{"sum 10 ; product 20 ; answer 20"}</code>{""}</>],[<>{"2:5:3"}</>,<>{"21"}</>,<>{""}<code>{"sum 5 ; product 15 ; answer 15"}</code>{""}</>],[<>{"2:5:4"}</>,<>{"28"}</>,<>{""}<code>{"sum 5 ; product 20 ; answer 20"}</code>{""}</>],[<>{"4:5:1"}</>,<>{"9"}</>,<>{""}<code>{"sum 12 ; product 12 ; answer 12"}</code>{""}</>],[<>{"4:5:2"}</>,<>{"18"}</>,<>{""}<code>{"sum 12 ; product 24 ; answer 24"}</code>{""}</>],[<>{"4:5:3"}</>,<>{"27"}</>,<>{""}<code>{"sum 12 ; product 36 ; answer 36"}</code>{""}</>],[<>{"4:5:4"}</>,<>{"36"}</>,<>{""}<code>{"sum 12 ; product 48 ; answer 48"}</code>{""}</>]]} />
@@ -1001,16 +1017,16 @@ function DistillationLesson() {
       "shifted success does not establish a robust advantage. The samples are small, four prompts " +
       "share each held-out (a,b) family, and all shifted cases reuse those families. Treating the " +
       "28 prompts as 28 independent arithmetic families would understate uncertainty. The download " +
-      "includes the paired outputs so a difference can be inspected by family, rather than inferred " +
+      "includes the paired outputs so a difference can be compared by family, rather than inferred " +
       "from a mean-only ranking."
     }</Prose>
     
     <Prose>{
-      "The pretrained poem experiment also retains every planned outcome. Its offline teacher " +
+      "The pretrained poem experiment also reports every planned outcome. Its offline teacher " +
       "collection produces 64 responses, of which 63 end in EOS within eight tokens and become hard " +
       "training targets. Both student routes complete 24 updates. Their final free generations " +
       "choose "
-    }<code>{"no impact"}</code>{" for every development and test poem: the original training-majority decision."}</Prose>
+    }<code>{"no impact"}</code>{" for every development and test poem: the training-majority decision."}</Prose>
     
     <NeuralTable caption={"13. Measure transfer and account for its cost"} headers={[<>{"Model / split"}</>,<>{"Free correct"}</>,<>{"Macro F1"}</>,<>{"Invalid"}</>,<>{"Candidate correct"}</>,<>{"Reference NLL"}</>,<>{"Exact teacher-ID agreement"}</>]} rows={[[<>{"Teacher / dev"}</>,<>{"78/105"}</>,<>{"0.646732"}</>,<>{"0/105"}</>,<>{"78/105"}</>,<>{"0.261543"}</>,<>{"—"}</>],[<>{"Teacher / test"}</>,<>{"77/104"}</>,<>{"0.620514"}</>,<>{"0/104"}</>,<>{"77/104"}</>,<>{"0.260335"}</>,<>{"—"}</>],[<>{"Initial student / dev"}</>,<>{"0/105"}</>,<>{"0"}</>,<>{"105/105"}</>,<>{"17/105"}</>,<>{"13.802400"}</>,<>{"0/105"}</>],[<>{"Initial student / test"}</>,<>{"0/104"}</>,<>{"0"}</>,<>{"104/104"}</>,<>{"16/104"}</>,<>{"13.837628"}</>,<>{"0/104"}</>],[<>{"Offline CE / dev"}</>,<>{"69/105"}</>,<>{"0.264368"}</>,<>{"0/105"}</>,<>{"69/105"}</>,<>{"0.630983"}</>,<>{"77/105"}</>],[<>{"Offline CE / test"}</>,<>{"69/104"}</>,<>{"0.265896"}</>,<>{"0/104"}</>,<>{"69/104"}</>,<>{"0.640743"}</>,<>{"76/104"}</>],[<>{"On-policy KL / dev"}</>,<>{"69/105"}</>,<>{"0.264368"}</>,<>{"0/105"}</>,<>{"69/105"}</>,<>{"0.348979"}</>,<>{"77/105"}</>],[<>{"On-policy KL / test"}</>,<>{"69/104"}</>,<>{"0.265896"}</>,<>{"0/104"}</>,<>{"69/104"}</>,<>{"0.351303"}</>,<>{"76/104"}</>]]} />
     
@@ -1038,12 +1054,12 @@ function DistillationLesson() {
     }</Prose>
     
     <Prose>{
-      "The retained teacher fitting wall time is about 38.5 seconds in this CPU run, and its " +
-      "candidate generation takes about 2.58 seconds. These are observations of this run with its " +
-      "small models and environment, not comparative serving benchmarks. We did not measure " +
-      "end-to-end deployed latency, throughput or GPU memory, so the parameter reduction cannot be " +
-      "presented as a measured speedup. In the native example, dropping half the blocks removes " +
-      "only 594,816 parameters: the 50,304-by-128 embedding and vocabulary matrices remain large."
+      "The teacher fitting wall time is about 38.5 seconds in this CPU run, and its candidate " +
+      "generation takes about 2.58 seconds. These are observations of this run with its small " +
+      "models and environment, not comparative serving benchmarks. We did not measure end-to-end " +
+      "deployed latency, throughput or GPU memory, so the parameter reduction cannot be presented " +
+      "as a measured speedup. In the native example, dropping half the blocks removes only 594,816 " +
+      "parameters: the 50,304-by-128 embedding and vocabulary matrices remain large."
     }</Prose>
     
     <Prose>{
@@ -1131,8 +1147,8 @@ function DistillationLesson() {
     <Prose>{
       "A training loop includes both teacher and student parameters in AdamW, and the teacher " +
       "forward runs with gradient tracking. Its loss is KL(qθ∥pφ). Explain why a falling loss does " +
-      "not demonstrate that the student learned the original teacher. Repair the parameter and " +
-      "graph ownership without using "
+      "not demonstrate that the student learned the teacher's starting distribution. Repair the " +
+      "parameter and graph ownership without using "
     }<code>{"no_grad()"}</code>{" around the student."}</Prose>
     <details>
     <summary>Hint</summary>
@@ -1140,12 +1156,12 @@ function DistillationLesson() {
     </details>
     <details>
     <summary>Worked solution</summary>
-    <Prose>{" The optimizer can move q as well as p; agreement may improve because the target changes. Set "}<code>{"teacher.requires_grad_(False)"}</code>{
+    <Prose>{" The optimizer can move q as well as p; agreement may improve because the target changes. Set "}<code>{"teacher.requires_"}<wbr />{"grad_"}<wbr />{"(False)"}</code>{
       ", evaluate the teacher without a gradient graph, and pass only student parameters to the " +
-      "optimizer. The student forward must retain its graph so the loss can reach φ. Record the " +
-      "teacher state before and after an update and require exact equality. Also require nonzero " +
-      "finite student gradients on a mismatched fixture: an unchanged teacher alone does not prove " +
-      "a functioning learning path."
+      "optimizer. The student forward must keep its graph so the loss can reach φ. Save the teacher " +
+      "state before and after an update and require exact equality. Also require nonzero finite " +
+      "student gradients on a mismatched example: an unchanged teacher alone does not prove a " +
+      "functioning learning path."
     }</Prose>
     </details>
     </section>
@@ -1178,7 +1194,7 @@ function DistillationLesson() {
     <Prose>{
       "Teacher IDs are [red, blue, EOS], student IDs [EOS, red, blue]. Teacher q is [0.5, 0.3, " +
       "0.2]; student probabilities in its own ID order are [0.2, 0.5, 0.3]. Should KL be zero? " +
-      "Modify the vocabulary-alignment fixture to show both the incorrect direct-index calculation " +
+      "Modify the vocabulary-alignment example to show both the incorrect direct-index calculation " +
       "and the repaired result."
     }</Prose>
     <details>
@@ -1338,7 +1354,7 @@ function DistillationLesson() {
       "probability cannot change the expectation. Detaching p also gives zero from this path, even " +
       "when the costs differ. Local divergence losses may supply other gradients, but they do not " +
       "restore this missing path. Extend "
-    }<code>{"distillation_sequences.py"}</code>{
+    }<code>{"distillation_"}<wbr />{"sequences.py"}</code>{
       " with a new pair of continuation rows and require the full finite-difference gradient to " +
       "match local plus visitation terms; require only the detached autograd calculation to match " +
       "the local-only derivative."
@@ -1410,8 +1426,8 @@ function DistillationLesson() {
     <Prose>{
       " The test assesses a new multiplier within a seen addend family, where learning or " +
       "memorizing the intermediate sum can help. It does not establish transfer to unseen addend " +
-      "families. Use a canonical group key "
-    }<code>{"(min(a,b),max(a,b))"}</code>{
+      "families. Use an order-free group key "
+    }<code>{"(min(a,"}<wbr />{"b),"}<wbr />{"max(a,"}<wbr />{"b))"}</code>{
       " so commutative forms and all multiplier variants stay in one split. Our separate " +
       "shifted-multiplier set deliberately asks another question; its relationship to test families " +
       "must remain explicit."
@@ -1458,7 +1474,7 @@ function DistillationLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " The systems tie at 120/(0.05−0.02)=4,000 queries; student serving is cheaper above that " +
+      " The systems tie at 120/(0.05 − 0.02) = 4,000 queries; student serving is cheaper above that " +
       "under this cost model. Accuracy is 15%, validity 60% and agreement 75%. Dividing 3 by 12 " +
       "would instead report accuracy conditional on validity and would conceal eight invalid " +
       "outputs. Agreement does not establish correctness unless the teacher is an independently " +
@@ -1512,7 +1528,7 @@ function DistillationLesson() {
       "and faithful internal reasoning are distinct questions."
     }</li>
     <li>{
-      "Working loss code is not a task-quality result. Retain poor seeds, invalid outputs, all " +
+      "Working loss code is not a task-quality result. Report poor seeds, invalid outputs, all " +
       "selection rules, actual token costs and the teacher's own errors."
     }</li>
     </ul>
@@ -1569,7 +1585,7 @@ function DistillationLesson() {
     
     <Prose>{
       "Run the finite probability and sequence programs first, then inspect the saved candidate " +
-      "ledger and all held-out outputs before deciding whether a new fit is worth its cost. The "
+      "list and all held-out outputs before deciding whether a new fit is worth its cost. The "
     }<a href={"/learn/path/full-curriculum/rl-for-reasoning-deepseek-r1-style?module=large-language-models"}>{"RL for Reasoning lesson"}</a>{
       " continues from imitation to outcome-driven policy updates. The distillation programs remain " +
       "useful there as a way to package a stronger model's behavior into another student, with the " +

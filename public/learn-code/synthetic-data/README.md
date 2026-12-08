@@ -1,4 +1,4 @@
-# Synthetic data: complete programs and retained results
+# Synthetic data: complete programs and saved results
 
 Extract `synthetic-programs-data.zip` into one directory and open a terminal
 there. Python 3.12 was used. Create an environment with `python -m venv .venv`,
@@ -23,7 +23,7 @@ Tokenizers 0.23.2 and SentencePiece 0.2.1. No GPU is required.
   categorical population is not a language model.
 - `study-recipe.md` describes the fixed generation and student settings.
 
-The three supplied `*-seed17.pt` files contain student parameter dictionaries.
+The three included `*-seed17.pt` files contain student parameter dictionaries.
 Load only these trusted local files with `torch.load(path, weights_only=True)`
 into `TinyLM(256, context=32, width=32, heads=2, layers=2)`. The complete helper
 `tiny_causal_lm.py` is unchanged from Causal Language Modeling.

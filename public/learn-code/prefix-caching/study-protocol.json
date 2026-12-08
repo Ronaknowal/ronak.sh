@@ -270,8 +270,7 @@
       "prefix_workload",
       "radix_prefix",
       "prefix_routing",
-      "prefix_cost",
-      "practice"
+      "prefix_cost"
     ],
     "scope": "Once per complete verify function; constructed inputs in frozen sources, no stochastic simulation."
   },

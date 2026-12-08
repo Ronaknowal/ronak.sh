@@ -1,8 +1,9 @@
-"""Run and retain each declared experiment once, with source identities.
+"""Run each experiment stage once and save its result with code and data hashes.
 
 python rlhf_study.py --output results --workdir trainer-output
-Install the dependencies used by the seven supplied programs first. Every stage
-writes its own receipt; an existing result is conserved and hash-verified.
+Install the dependencies of the seven teaching programs first. Every stage writes
+its result and a small JSON record of its inputs; an existing result is checked
+against those hashes and kept instead of being run again.
 """
 import argparse
 import hashlib
@@ -40,23 +41,23 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def verify_retained_result(stage, destination, receipt, inputs):
-    """Accept unchanged historical outputs only with their actual source/data."""
-    previous = json.loads(receipt.read_text(encoding="utf-8"))
+def verify_retained_result(stage, destination, hash_record, inputs):
+    """Reuse a saved output only if its code and data hashes still match."""
+    previous = json.loads(hash_record.read_text(encoding="utf-8"))
     if previous.get("stage") != stage or previous.get("status") != "passed":
-        raise ValueError("The retained receipt does not describe a successful matching stage")
+        raise ValueError("The saved record does not describe a successful run of this stage")
     if previous["result_sha256"] != sha(destination):
-        raise ValueError("Retained output changed")
+        raise ValueError("The saved output no longer matches its hash")
     previous_inputs = previous["inputs"]
     for filename in STAGE_SOURCES[stage]:
         previous_hash = previous_inputs["source_sha256"].get(filename)
         current_hash = inputs["source_sha256"].get(filename)
         if previous_hash is None or current_hash is None or previous_hash != current_hash:
-            raise ValueError(f"Source changed or missing: {filename}; review before rerunning")
+            raise ValueError(f"Source changed or missing: {filename}; use a new output folder for a new experiment")
     previous_records = previous_inputs.get("records_sha256")
     current_records = inputs.get("records_sha256")
     if previous_records is None or current_records is None or previous_records != current_records:
-        raise ValueError("Preference records changed; review before rerunning")
+        raise ValueError("Preference records changed; use a new output folder for a new experiment")
     return previous
 
 
@@ -79,10 +80,10 @@ def main():
     stages = STAGES if args.stage == "all" else {args.stage: STAGES[args.stage]}
     for name, module_name in stages.items():
         destination = args.output / (name + ".json")
-        receipt = args.output / (name + "-receipt.json")
+        hash_record = args.output / (name + "-hashes.json")
         if destination.exists():
-            verify_retained_result(name, destination, receipt, inputs)
-            print(json.dumps({"stage": name, "status": "conserved existing result"}), flush=True)
+            verify_retained_result(name, destination, hash_record, inputs)
+            print(json.dumps({"stage": name, "status": "kept existing result"}), flush=True)
             continue
         started = time.time()
         try:
@@ -91,7 +92,7 @@ def main():
             destination.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             metadata = {"stage": name, "status": "passed", "elapsed_seconds": time.time() - started,
                         "inputs": inputs, "result_sha256": sha(destination)}
-            receipt.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+            hash_record.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
             print(json.dumps({key: value for key, value in metadata.items() if key != "inputs"}), flush=True)
         except Exception:
             failure = args.output / (name + "-failure-" + str(time.time_ns()) + ".json")

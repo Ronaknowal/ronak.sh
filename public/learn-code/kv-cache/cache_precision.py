@@ -1,7 +1,7 @@
 """Actual affine 4/8-bit group packing and dequantized attention error.
 
 Run: python cache_precision.py
-NumPy+PyTorch CPU reference. Each supplied array is one flattened group,
+NumPy+PyTorch CPU reference. Each input array is one flattened group,
 not KIVI's asymmetric key/value grouping or a fused quantized-attention kernel.
 """
 import json
@@ -94,7 +94,7 @@ def examples():
         variants[name] = {"output": output.tolist(), "weights": current_weights.tolist(),
                           "output_max_error": float(np.max(np.abs(output-exact)))}
     # Small reconstruction error can cross a deliberately close decision bound.
-    # This constructed witness demonstrates sensitivity, not measured LM quality.
+    # This constructed example demonstrates sensitivity, not measured LM quality.
     close = np.array([0, 0.49, 1], dtype=np.float32)
     close_d = dequantize_group(quantize_group(close))
     threshold = 0.48
@@ -106,7 +106,7 @@ def examples():
             "constant_scale": float(constant["scale"]), "exact_output": exact.tolist(),
             "exact_weights": weights.tolist(), "variants": variants,
             "storage": storage_bytes([kg, vg], np.empty((2, 2), dtype=np.float16)),
-            "threshold_witness": {"before": close.tolist(), "after": close_d.tolist(),
+            "threshold_example": {"before": close.tolist(), "after": close_d.tolist(),
                                   "rmse": float(np.sqrt(np.mean((close-close_d)**2))), "threshold": threshold}}
 
 

@@ -470,7 +470,7 @@ export function HessianProbeDrawing({
     {H.map((row, i) => row.map((value, j) => <OptimizerFlowCell key={`${i}-${j}`} x={14 + j * 68} y={32 + i * 43} width={59} value={value} />))}
     {probe.map((value, i) => <OptimizerFlowCell key={i} x={249} y={32 + i * 43} width={59} value={value} role="input" />)}
     <OptimizerFlowText x={190} y={78} anchor="middle">×</OptimizerFlowText><OptimizerFlowWire from={[175, 117]} to={[175, 146]} marker={forward} />
-    {H.map((row, i) => <OptimizerFlowText key={i} x={175} y={171 + i * 28} anchor="middle">row {i + 1}: {f(row[0])}×{probe[0]} + {f(row[1])}×{probe[1]}</OptimizerFlowText>)}
+    {H.map((row, i) => <OptimizerFlowText key={i} x={175} y={171 + i * 28} anchor="middle">row {i + 1}: {f(row[0])}×{f(probe[0])} + {f(row[1])}×{f(probe[1])}</OptimizerFlowText>)}
     <OptimizerFlowText x={175} y={237} anchor="middle" color={c.computed}>Hu={optimizerVector(product)}</OptimizerFlowText><OptimizerFlowWire from={[175, 250]} to={[175, 278]} marker={forward} /><OptimizerFlowText x={175} y={303} anchor="middle">multiply each result by its u</OptimizerFlowText><OptimizerFlowText x={175} y={335} anchor="middle" color={c.computed}>u⊙Hu={optimizerVector(estimate)}</OptimizerFlowText>
     <OptimizerFlowText x={15} y={378}>all four equally likely sign probes:</OptimizerFlowText>
     {hessianProbes(a, b, d).values.map((row, i) => <OptimizerFlowText key={i} x={15} y={402 + i * 22} color={row.u[0] === probe[0] && row.u[1] === probe[1] ? c.computed : c.text}>u={optimizerVector(row.u)} → {optimizerVector(row.estimate)}</OptimizerFlowText>)}
@@ -814,7 +814,7 @@ export function ScheduleFreeConvexDrawing() {
       const value = -1 + i / 20;
       return `${x(value)},${y(value)}`;
     }).join(' ')} fill="none" stroke={c.computed} /><line x1={50} x2={300} y1={90} y2={90} stroke={c.operator} strokeDasharray="5 4" />
-    {[-1, 0, 1].map(value => <g key={value}><circle cx={x(value)} cy={y(value)} r={5} fill={value === 0 ? c.parameter : c.computed} /><OptimizerFlowText x={x(value)} y={310} anchor="middle">{value === 0 ? 'average 0' : `point ${value}`}</OptimizerFlowText></g>)}
+    {[-1, 0, 1].map(value => <g key={value}><circle cx={x(value)} cy={y(value)} r={5} fill={value === 0 ? c.parameter : c.computed} /><OptimizerFlowText x={x(value)} y={310} anchor="middle">{value === 0 ? 'average 0' : `point ${f(value)}`}</OptimizerFlowText></g>)}
     <OptimizerFlowText x={175} y={69} anchor="middle">mean of endpoint losses = .5</OptimizerFlowText><OptimizerFlowText x={175} y={341} anchor="middle">loss of average = 0 ≤ .5</OptimizerFlowText><OptimizerFlowText x={175} y={368} anchor="middle">a convexity picture; theorem needs more</OptimizerFlowText>
   </OptimizerFlowDrawing>;
 }

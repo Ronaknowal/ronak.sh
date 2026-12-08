@@ -40,9 +40,9 @@ def verify():
     cases = [
         decision("1.25", "1", ".1", s, n) for s in ["0", ".65", "1.55", "3"] for n in range(11)
     ]
-    tie = decision("4", "1", ".4", ".6", 6)
-    assert tie["first_not_more_expensive"] == 6 and tie["first_strictly_cheaper"] == 7
-    assert tie["saving"] == "0.0"
+    tie = decision("1.25", "1", ".1", ".65", 1)
+    assert tie["first_not_more_expensive"] == 1 and tie["first_strictly_cheaper"] == 2
+    assert Decimal(tie["saving"]) == 0
     no_benefit = decision("2", "1", "1", "0", 20)
     assert no_benefit["first_not_more_expensive"] is None
     return {

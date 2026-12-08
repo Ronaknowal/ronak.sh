@@ -27,7 +27,7 @@ class Principle:
 
 def critique_prompt(prompt, draft, principle):
     if not prompt.strip():
-        raise ValueError("A critique needs the original user request.")
+        raise ValueError("A critique needs the user's request.")
     return (
         f"User request: {prompt}\nDraft response: {draft}\n"
         f"{principle.instruction()}\n"
@@ -43,11 +43,11 @@ def revision_prompt(prompt, draft, principle, critique):
     )
 
 
-def replay_revisions(prompt, draft, principles, recorded_rounds):
-    """Replay explicitly authored artifacts, keeping a trace of every dependency."""
+def replay_revisions(prompt, draft, principles, given_rounds):
+    """Replay explicitly written artifacts, keeping a trace of every dependency."""
     records = []
     current = draft
-    for index, (principle, output) in enumerate(zip(principles, recorded_rounds), 1):
+    for index, (principle, output) in enumerate(zip(principles, given_rounds), 1):
         critique, revised = output
         records.append({
             "round": index,
@@ -61,7 +61,7 @@ def replay_revisions(prompt, draft, principles, recorded_rounds):
             "origin": "constructed artifact replay; no model inference",
         })
         current = revised
-    if len(principles) != len(recorded_rounds):
+    if len(principles) != len(given_rounds):
         raise ValueError("Each replayed round needs its own principle and output.")
     return records
 

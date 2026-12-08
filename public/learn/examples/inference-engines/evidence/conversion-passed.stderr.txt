@@ -102,6 +102,6 @@ INFO:gguf.vocab:Setting special token type unk to 0
 INFO:gguf.vocab:Setting add_bos_token to False
 INFO:gguf.vocab:Setting add_eos_token to False
 INFO:gguf.gguf_writer:Writing the following files:
-INFO:gguf.gguf_writer:C:\Personal Projects and files\Portfolio\Portfolio\scratch\inference-engines-research\study\conversion-hf457\pythia-14m-f16.gguf: n_tensors = 76, total_size = 28.2M
+INFO:gguf.gguf_writer:converted-model/pythia-14m-f16.gguf: n_tensors = 76, total_size = 28.2M
 Writing:   0%|          | 0.00/28.2M [00:00<?, ?byte/s]Writing:  91%|#########1| 25.8M/28.2M [00:00<00:00, 246Mbyte/s]Writing: 100%|##########| 28.2M/28.2M [00:00<00:00, 104Mbyte/s]
-INFO:hf-to-gguf:Model successfully exported to C:\Personal Projects and files\Portfolio\Portfolio\scratch\inference-engines-research\study\conversion-hf457\pythia-14m-f16.gguf
+INFO:hf-to-gguf:Model successfully exported to converted-model/pythia-14m-f16.gguf

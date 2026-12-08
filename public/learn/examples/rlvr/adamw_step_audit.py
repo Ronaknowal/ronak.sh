@@ -1,4 +1,4 @@
-"""Read-only first-step AdamW arithmetic from retained tensors and moments.
+"""Read-only first-step AdamW arithmetic from saved tensors and moments.
 
 No model, forward, optimizer construction/step or parameter mutation. The
 cross-implementation equality threshold remains separate from this arithmetic
@@ -15,7 +15,7 @@ def maximum(value):
 def audit_step(starting, completed, optimizer, gradients):
     """Audit one CPU float32, fresh-moment, zero-decay AdamW step.
 
-    Parameter order is the retained named-parameter gradient dictionary order;
+    Parameter order is the saved named-parameter gradient dictionary order;
     state_dict aliases such as tied lm_head.weight are not additional parameters.
     The coordinate error allowance is four float32 ULPs at the predicted value,
     plus four machine-epsilon multiples of the analytical displacement. This is
@@ -24,7 +24,7 @@ def audit_step(starting, completed, optimizer, gradients):
     names = list(gradients)
     groups = optimizer["param_groups"]
     ids = [identity for group in groups for identity in group["params"]]
-    assert ids == list(range(len(names))), "Unexpected retained parameter order"
+    assert ids == list(range(len(names))), "Unexpected saved parameter order"
     rows = []
     for group in groups:
         assert group["weight_decay"] == 0 and not group["amsgrad"]
@@ -66,7 +66,7 @@ def audit_step(starting, completed, optimizer, gradients):
                 rtol=32 * torch.finfo(torch.float32).eps,
                 atol=0,
             )
-            # Independent high-precision equation evaluated from retained actual
+            # Independent high-precision equation evaluated from saved actual
             # moments, then rounded to the parameter dtype. No optimizer call.
             denominator = variance.double().sqrt() / ((1 - beta2) ** 0.5) + group["eps"]
             displacement = (group["lr"] / (1 - beta1)) * moment.double() / denominator
@@ -143,7 +143,7 @@ def exact_row_mapping(captured, loss_inputs):
             )
         ]
         if not matches:
-            raise ValueError("Loss input has no exact retained address/mask row")
+            raise ValueError("Loss input has no exact saved address/mask row")
         chosen = matches[0]
         remaining.remove(chosen)
         mapping.append(chosen)

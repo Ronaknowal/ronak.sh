@@ -2,7 +2,6 @@ import { Prose, H2, Code } from '../../../../src/learn/components/content';
 import RemoteCodeBlock from '../../../../src/learn/components/content/RemoteCodeBlock.jsx';
 import {
   LessonIntro,
-  LessonTable,
   Sources,
 } from '../../../../src/learn/components/lesson-labs/LessonElements.jsx';
 import {
@@ -34,6 +33,7 @@ import {
   ContradictoryLabels,
   ObjectiveCoordinates,
   OfflineAndRefresh,
+  Table as ResultsTable,
 } from '../../../../src/learn/components/lesson-labs/SimPOFlow.jsx';
 import '../../../../src/learn/components/lesson-labs/lesson-flow.css';
 
@@ -84,7 +84,7 @@ const simpo = {
       </Prose>
       <PairRequest />
       <Prose>
-        The request branches into two whole responses, while the supplied label sits beside them.
+        The request branches into two whole responses, while the given label sits beside them.
         Change the request to ask for a sentence and the stipulated label changes. Remove the format
         requirement and this example alone no longer justifies the same preference. Response
         identity stays fixed through the lesson: A is amber, B violet and a third possible response
@@ -119,10 +119,10 @@ const simpo = {
       <Anchor id="2-build-the-intuition" />
       <H2>2. Follow one response through the model</H2>
       <Prose>
-        A causal decoder receives a prompt followed by a supplied response. At each position it
+        A causal decoder receives a prompt followed by a given response. At each position it
         predicts the next token from earlier context. Scoring a response means reading the model's
-        probability for each of those supplied next tokens. This is teacher forcing: a
-        low-probability supplied token remains in the input for later predictions, even if a sampler
+        probability for each of those given next tokens. This is teacher forcing: a
+        low-probability given token remains in the input for later predictions, even if a sampler
         would have chosen something else.
       </Prose>
       <CausalGather />
@@ -130,10 +130,10 @@ const simpo = {
         Follow the row containing BOS, Q, Paris and EOS. The output after Q predicts Paris; the
         output after Paris predicts EOS, the end-of-sequence token. Each output is a vector over the
         vocabulary. Log-softmax converts that vector into log probabilities, and gathering selects
-        the coordinate for the supplied target. The last input position has no following target
+        the coordinate for the given target. The last input position has no following target
         here. We shift logits against target IDs once, not once in each of two helpers.
       </Prose>
-      <MathBlock>{String.raw`a_t=\log\pi_\theta(y_t\mid x,y_{<t}),\qquad s_\theta(x,y)=\sum_{t=1}^{L_y}a_t=\log\pi_\theta(y\mid x)`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}a_t=\log\pi_\theta(y_t\mid x,y_{<t})\\ s_\theta(x,y)=\sum_{t=1}^{L_y}a_t=\log\pi_\theta(y\mid x)\end{gathered}`}</MathBlock>
       <Prose>
         Here x is the prompt, y the scored suffix, θ the shared model parameters, L the number of
         genuine response targets and a the selected token log probability. The product rule for a
@@ -154,7 +154,7 @@ const simpo = {
         numerical token ID now appears both at a real stop and in padding, yet only the real stop
         counts. A token-ID inequality cannot recover that positional distinction.
       </Prose>
-      <MathBlock>{String.raw`m_t=\mathbf1[\text{response target at }t]\,\mathbf1[\text{real target and predictor}],\quad s=\sum_t m_t a_t,\quad L=\sum_t m_t>0`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}m_t&=\mathbf1[\text{response target at }t]\\&\quad\times\mathbf1[\text{real target and predictor}]\\s&=\sum_t m_t a_t,\qquad L=\sum_t m_t>0\end{aligned}`}</MathBlock>
       <Prose>
         The complete scorer validates a nonempty prompt and response, rejects targets in padding,
         and rejects a target at the first input position because it has no preceding predictor. A
@@ -163,7 +163,7 @@ const simpo = {
         <a href="/learn/path/full-curriculum/supervised-fine-tuning-sft?module=large-language-models#3-choose-the-predictions-that-count">
           {' '}
           SFT target-mask explanation
-        </a>
+        </a>{' '}
         uses the same separation between visibility and selected targets.
       </Prose>
 
@@ -179,10 +179,10 @@ const simpo = {
         A's two contributions −0.4 and −0.6 sum to −1. B's four contributions −0.2, −0.3, −0.4 and
         −0.3 sum to −1.2. The sum prefers A because −1 is larger. Their means are −0.5 and −0.3, so
         the mean prefers B. B's individual actions are easier on average, although the probability
-        of the complete supplied path is lower. These stipulated terms illustrate a scoring
+        of the complete given path is lower. These stipulated terms illustrate a scoring
         distinction; they do not imply that longer answers are better or worse.
       </Prose>
-      <MathBlock>{String.raw`u_\theta(x,y)=\frac{s_\theta(x,y)}{L_y},\qquad \exp(u_\theta)=\left(\prod_{t=1}^{L_y}\pi_\theta(y_t\mid x,y_{<t})\right)^{1/L_y}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}u_\theta(x,y)=\frac{s_\theta(x,y)}{L_y}\\ \exp(u_\theta)=\left(\prod_{t=1}^{L_y}\pi_\theta(y_t\mid x,y_{<t})\right)^{1/L_y}\end{gathered}`}</MathBlock>
       <Prose>
         The exponential of u is the geometric mean of the target probabilities. It is positive and
         at most one. It is not generally the probability of a complete response. To see why, use a
@@ -209,15 +209,15 @@ const simpo = {
         mean is −1; represent it as four and the mean is −.5. This arithmetic isolates the
         denominator. Changing a real tokenizer also changes the model's parameters and event
         representation, so it is not a neutral deployment switch. Likewise, adding an EOS term
-        changes both the numerator and denominator. Freeze tokenizer, template, response boundary
-        and stop convention when comparing objectives.
+        changes both the numerator and denominator. Keep tokenizer, template, response boundary
+        and stop convention fixed when comparing objectives.
       </Prose>
 
       <Anchor id="3-mathematical-foundation" />
       <Anchor id="3-make-the-idea-precise" />
       <H2>4. Ask for a larger gap</H2>
       <Prose>
-        We now have one mean score for each response. The supplied comparison asks the chosen mean
+        We now have one mean score for each response. The comparison asks the chosen mean
         to exceed the rejected mean. SimPO goes further: it subtracts a positive margin from the
         scaled gap before applying a smooth logistic loss. Walk through one pair first.
       </Prose>
@@ -228,10 +228,10 @@ const simpo = {
         log(1+exp(v)); computing it stably avoids overflow for large v. Minimizing this loss pushes
         z upward, which pushes the chosen-minus-rejected mean gap upward.
       </Prose>
-      <MathBlock>{String.raw`d=u_\theta(x,y^+)-u_\theta(x,y^-),\quad z=\beta d-\gamma,\quad \ell=-\log\sigma(z)=\operatorname{softplus}(\gamma-\beta d)`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}d&=u_\theta(x,y^+)-u_\theta(x,y^-)\\z&=\beta d-\gamma\\\ell&=-\log\sigma(z)=\operatorname{softplus}(\gamma-\beta d)\end{aligned}`}</MathBlock>
       <Prose>
-        Superscripts + and − identify the supplied chosen and rejected suffixes; σ is the sigmoid
-        1/(1+exp(−z)). Training averages this loss over comparison records. The original paper calls
+        Superscripts + and − identify the chosen and rejected suffixes; σ is the sigmoid
+        1/(1+exp(−z)). Training averages this loss over comparison records. The SimPO paper calls
         β times the mean an implicit reward. Here that is a policy-derived training score, not a
         separately fitted reward model or an independently validated quality score.
       </Prose>
@@ -243,11 +243,11 @@ const simpo = {
         instead have a flat region; the comparison curve names that different choice. A larger
         margin strengthens the gradient at a fixed current gap. A zero margin still learns.
       </Prose>
-      <MathBlock>{String.raw`\frac{\partial\ell}{\partial d}=-\beta\sigma(\gamma-\beta d),\qquad \ell(\gamma/\beta)=\log2,\qquad \ell'(\gamma/\beta)=-\beta/2`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\frac{\partial\ell}{\partial d}=-\beta\sigma(\gamma-\beta d)\\ \ell(\gamma/\beta)=\log2,\qquad \ell'(\gamma/\beta)=-\beta/2\end{gathered}`}</MathBlock>
       <Prose>
         There are two legitimate margin units. The absolute margin γ is subtracted after scaling.
         The ratio δ=γ/β specifies the desired gap in unscaled mean-log-probability units. Confusing
-        them changes the objective. This matters when moving between the original implementation's
+        them changes the objective. This matters when moving between the authors' implementation's
         gamma/beta-ratio setting and TRL's absolute <Code>simpo_gamma</Code> field.
       </Prose>
       <MarginUnits />
@@ -265,9 +265,9 @@ const simpo = {
           complete SimPO archive
         </a>{' '}
         and extract it. The <a href={root + 'README.md'}>README</a> gives virtual-environment
-        activation commands; create it with <Code>python -m venv .venv</Code> and install
+        activation commands; create it with <Code>python -m venv .venv</Code> and install{' '}
         <Code>python -m pip install -r requirements.txt</Code>. The pinned versions are in
-        <a href={root + 'requirements.txt'}> requirements.txt</a>. Run
+        <a href={root + 'requirements.txt'}> requirements.txt</a>. Run{' '}
         <Code>python -B simpo_algebra.py --output algebra-results.json</Code> from the extracted
         directory. This first program uses only Python's standard library and performs no fitting.
       </Prose>
@@ -276,8 +276,8 @@ const simpo = {
         title="Complete score, margin, probability-tree and drift mathematics"
       />
       <Prose>
-        Read <Code>pair</Code> as the wired computation above. <Code>probability_tree</Code>
-        enumerates complete paths instead of normalizing their geometric means into a new invented
+        Read <Code>pair</Code> as the wired computation above. <Code>probability_tree</Code>{' '}
+        enumerates complete paths instead of normalizing their geometric means into an invented
         sampler. <Code>softplus</Code> and <Code>sigmoid</Code> avoid large positive exponentials.
         The checks compare derivatives with finite differences, include arguments of magnitude 1000,
         and verify that the threshold is neither zero loss nor zero gradient. Later sections explain
@@ -299,7 +299,7 @@ const simpo = {
         before averaging across pairs. This equal path sum does not imply equal parameter-gradient
         norms.
       </Prose>
-      <MathBlock>{String.raw`\frac{\partial\ell}{\partial a_t^+}=-\frac{w}{L_+},\quad \frac{\partial\ell}{\partial a_t^-}=\frac{w}{L_-},\qquad \nabla_\theta\ell=-w\left(\frac1{L_+}\sum_t\nabla_\theta a_t^+-\frac1{L_-}\sum_t\nabla_\theta a_t^-\right)`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}\frac{\partial\ell}{\partial a_t^+}&=-\frac{w}{L_+},\qquad \frac{\partial\ell}{\partial a_t^-}=\frac{w}{L_-}\\\nabla_\theta\ell&=-\frac{w}{L_+}\sum_t\nabla_\theta a_t^+\\&\quad+\frac{w}{L_-}\sum_t\nabla_\theta a_t^-\end{aligned}`}</MathBlock>
       <Prose>
         A log probability is itself a log-softmax coordinate. Its logit derivative is the selected
         target's one-hot vector minus the vocabulary probability vector. Increasing one vocabulary
@@ -314,7 +314,7 @@ const simpo = {
         Crossed-out prompt targets mean “do not score those predictions,” not “erase these inputs.”
         In the complete decoder probe, the unique BOS, request and country embeddings all receive
         nonzero gradients from the first response target alone. Recomputing its predictor on the
-        truncated prefix gives the same logits: future supplied response tokens cannot affect it.
+        truncated prefix gives the same logits: future response tokens cannot affect it.
         This connects the target mask to the actual attention computation.
       </Prose>
       <Program
@@ -322,9 +322,9 @@ const simpo = {
         title="Complete causal sum/count scoring and mean-score pair gradients"
       />
       <Prose>
-        Run <Code>python -B response_scores.py --output response-scores-results.json</Code>.
+        Run <Code>python -B response_scores.py --output response-scores-results.json</Code>.{' '}
         <Code>pack</Code> records attention and completion masks separately.{' '}
-        <Code>response_scores</Code>
+        <Code>response_scores</Code>{' '}
         aligns logits at positions before each target, gathers their log probabilities and reduces
         only valid response positions. <Code>pair_loss</Code> divides by each row's own positive
         count, subtracts the chosen and rejected means, then averages pair losses. Rows must be all
@@ -341,7 +341,7 @@ const simpo = {
 
       <H2>6. What mean-score ranking says about generation</H2>
       <Prose>
-        Pair training reads supplied suffixes. Generation makes a sequence of fresh choices. They
+        Pair training reads given suffixes. Generation makes a sequence of fresh choices. They
         share a model but answer different questions. Return to the complete tree to separate the
         response selected by mean score from the responses produced by its actual transitions.
       </Prose>
@@ -368,7 +368,7 @@ const simpo = {
         calibrated binary human judgment. An empirical preference win rate needs actual judgments
         under a specified evaluation, not a relabelled loss output.
       </Prose>
-      <MathBlock>{String.raw`\sigma(\beta d-\gamma)+\sigma(-\beta d-\gamma)<1\quad(\gamma>0),\qquad \sigma(\beta d)+\sigma(-\beta d)=1`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\sigma(\beta d-\gamma)+\sigma(-\beta d-\gamma)<1\quad(\gamma>0)\\ \sigma(\beta d)+\sigma(-\beta d)=1\end{gathered}`}</MathBlock>
 
       <H2>7. A margin does not preserve the starting policy</H2>
       <Prose>
@@ -383,9 +383,9 @@ const simpo = {
         beta 1 and gamma .4, the derivative at zero is −2σ(.4), about −1.197375. One gradient
         descent step of size .1 sets theta to .119738. The A/B gap rises to .239475, yet their
         probabilities fall to .211650 and .166578; C grows to .621772. The strongly shared C logit
-        captures the probability mass. This is a possibility witness, not a prevalence estimate.
+        captures the probability mass. This example shows a possibility, not a prevalence estimate.
       </Prose>
-      <MathBlock>{String.raw`p_\theta=\operatorname{softmax}(\theta,-\theta,10\theta),\quad d=\log p_A-\log p_B=2\theta,\quad D_{\mathrm{KL}}(p_{\mathrm{after}}\Vert p_0)=\sum_jp_j\log\frac{p_j}{1/3}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}p_\theta=\operatorname{softmax}(\theta,-\theta,10\theta)\\ d=\log p_A-\log p_B=2\theta\\ D_{\mathrm{KL}}(p_{\mathrm{after}}\Vert p_0)=\sum_jp_j\log\frac{p_j}{1/3}\end{gathered}`}</MathBlock>
       <Prose>
         All three outcomes are enumerated, so this KL is a genuine normalized-distribution
         divergence, about .175947 nats after the step. A margin shift contains no term that fixes it
@@ -410,7 +410,7 @@ const simpo = {
         opposes the preference direction along theta and also moves phi. With learning rate .1, NLL
         weight .1 gives step (.096404, .01); weight 1 gives (−.113596, .1). These are vector
         additions through shared parameters, not a promise that both objectives improve
-        simultaneously. The auxiliary weight is a new hyperparameter and does not create a hard KL
+        simultaneously. The auxiliary weight is an extra hyperparameter and does not create a hard KL
         bound. Setting phi to zero recovers the earlier model.
       </Prose>
       <MathBlock>{String.raw`\mathcal L=\frac1N\sum_{i=1}^N\ell_i+\lambda\left(-\frac{\sum_i s_i^+}{\sum_i L_i^+}\right)`}</MathBlock>
@@ -464,12 +464,12 @@ const simpo = {
       </Prose>
       <Program
         file="causal_backbone.py"
-        title="Complete prerequisite causal Transformer, supplied locally"
+        title="Complete prerequisite causal Transformer, included in the download"
       />
       <Prose>
         In <Code>CausalAttention</Code>, query/key scores receive a lower-triangular causal mask
-        before softmax. The projected weighted values then join the residual stream. Each
-        <Code>Block</Code> applies attention and a feed-forward network around that stream;
+        before softmax. The projected weighted values then join the residual stream. Each{' '}
+        <Code>Block</Code> applies attention and a feed-forward network around that stream;{' '}
         <Code>TinyLM</Code> adds positions and maps the final hidden vectors to vocabulary logits.
         Its three model classes match the prerequisite exactly. Only the local download description
         changes. Right padding occurs after real context, so its later keys cannot affect genuine
@@ -490,13 +490,13 @@ const simpo = {
         Run{' '}
         <Code>
           python -B scratch_simpo.py --output my-scratch.json --workdir my-scratch-weights
-        </Code>
-        in a fresh destination. <Code>sft</Code> trains only genuine response targets. Each
+        </Code>{' '}
+        in a fresh destination. <Code>sft</Code> trains only genuine response targets. Each{' '}
         <Code>continuation</Code> makes a deep copy, builds chosen-first pairs and passes the
         selected reduction/margin/NLL weight to the same loss. Every tenth update saves scores and
         generates eight samples for each prompt. The generator resets to seed 947 for each
         method/checkpoint, draws from the full vocabulary at temperature 1 and stops at EOS or eight
-        new actions. PAD and BOS draws remain real malformed outputs, not hidden exclusions.
+        generated actions. PAD and BOS draws remain real malformed outputs, not hidden exclusions.
       </Prose>
       <AblationOutcomes />
       <Prose>
@@ -507,8 +507,8 @@ const simpo = {
         at 29. Each result belongs to this one seed, vocabulary, criterion and budget. A smaller raw
         loss from a differently defined objective is not a common quality score.
       </Prose>
-      <LessonTable
-        caption="Observed constructed-task outcomes; 32 samples at each checkpoint"
+      <ResultsTable
+        label="Observed constructed-task outcomes; 32 samples at each checkpoint"
         headers={[
           'Continuation',
           'Criterion at 0 / 10 / 20 / 30 / 40',
@@ -537,8 +537,8 @@ const simpo = {
       <Prose>
         The scratch loop makes each operation visible. An ordinary trainer should now implement the
         same contract on genuine comparison records. The next experiment uses a small released
-        Anthropic HH helpful-base subset with its original strings, chosen/rejected labels and MIT
-        license. A supplied preference label is evidence about that comparison, not a guarantee that
+        Anthropic HH helpful-base subset with its exact strings, chosen/rejected labels and MIT
+        license. A dataset preference label is evidence about that comparison, not a guarantee that
         every statement in its response is factual.
       </Prose>
       <RecordAndSplit />
@@ -555,12 +555,12 @@ const simpo = {
         title="Complete exact-text and prompt-family audit for the released comparisons"
       />
       <Prose>
-        Run <Code>python -B pair_records.py</Code> to audit the supplied offline
+        Run <Code>python -B pair_records.py</Code> to audit the offline
         <a href={root + 'records.json'}> records</a>. The optional source mode reconstructs the
         selection from an exact-hash upstream gzip. The normal lesson route needs no network
-        download. <Code>audit</Code> verifies the reconstructed original chosen/rejected strings,
-        pair digests, unique original row IDs and disjoint prompt families. Reusing the previous
-        data allows continuity; the new model seed and score convention still make this a separate
+        download. <Code>audit</Code> verifies the reconstructed source chosen/rejected strings,
+        pair digests, unique source row IDs and disjoint prompt families. Reusing the previous
+        data allows continuity; the different model seed and score convention still make this a separate
         experiment, not a controlled rerun of DPO's measured performance.
       </Prose>
       <Prose>
@@ -579,7 +579,7 @@ const simpo = {
         not the padded width: a response mean divides by its genuine response targets alone.
       </Prose>
       <Prose>
-        The no-update preflight verifies every retained response row and compares the full native
+        The no-update preflight verifies every kept response row and compares the full native
         batch with our independent packer. On the randomly initialized model, loss is .88256061 and
         the largest parameter-gradient difference is about 8.01×10⁻⁸. The check runs again on the
         saved SFT initializer before preference fitting: native and independent losses agree within
@@ -588,12 +588,12 @@ const simpo = {
       </Prose>
       <ConfigurationMap />
       <Prose>
-        Use <Code>from trl.experimental.cpo import CPOConfig, CPOTrainer</Code> with the supplied
-        TRL 1.14.2 environment. Set <Code>loss_type="simpo"</Code>, <Code>beta=2</Code> and
-        <Code>simpo_gamma=.4</Code>. Set <Code>cpo_alpha=0</Code>, <Code>alpha=0</Code> and
+        Use <Code>from trl.experimental.cpo import CPOConfig, CPOTrainer</Code> with the pinned
+        TRL 1.14.2 environment. Set <Code>loss_type="simpo"</Code>, <Code>beta=2</Code> and{' '}
+        <Code>simpo_gamma=.4</Code>. Set <Code>cpo_alpha=0</Code>, <Code>alpha=0</Code> and{' '}
         <Code>label_smoothing=0</Code> explicitly. CPO's auxiliary chosen NLL defaults to enabled;
         AlphaPO shaping and smoothing are also separate objective choices. Experimental APIs can
-        move, so the download records both package versions and the actual inspected source hashes.
+        move, so the download stores both package versions and the hashes of the TRL source files it was checked against.
       </Prose>
       <Program
         file="trl_simpo.py"
@@ -622,7 +622,7 @@ const simpo = {
       </Prose>
       <Prose>
         <Code>assess</Code> independently scores every fixed held-out pair, while{' '}
-        <Code>generate</Code>
+        <Code>generate</Code>{' '}
         samples fresh suffixes. Initial and final model states plus the tokenizer are saved for
         further no-fit checks. Reloading the final model reproduces every held-out score exactly.
         The source has no custom trainer subclass, and the parity test consumes the native API's
@@ -653,7 +653,7 @@ const simpo = {
         corresponding average mean-score changes are −.315298 and −.354377. Unequal lengths explain
         why the relative movement of sums need not match that of means. This measured score
         displacement is consistent with the possibility exposed by the earlier shared-logit example;
-        these finite supplied paths do not enumerate the whole policy or yield its full KL.
+        these finite dataset paths do not enumerate the whole policy or yield its full KL.
       </Prose>
       <Prose>
         The native trainer's logged reward accuracy uses a strict positive unshifted score gap. It
@@ -698,15 +698,15 @@ const simpo = {
       </Prose>
       <Program
         file="simpo_study.py"
-        title="Complete prospective freeze, stage runner and exact-result conservation"
+        title="Complete study protocol, stage runner and exact-result checks"
       />
       <Prose>
-        Read <a href={root + 'study-protocol.md'}>study-protocol.md</a> before starting a new fit.
+        Read <a href={root + 'study-protocol.md'}>study-protocol.md</a> before starting a fit of your own.{' '}
         <Code>python -B simpo_study.py --output-dir my-simpo-observations</Code> runs the four
-        declared stages with the supplied prospective freeze. The runner binds every program,
+        declared stages with the included study protocol. The runner binds every program,
         record, tokenizer selection, protocol and dependency version, plus the actual native CPO
         sources. It saves commands, logs and output hashes, and reuses a completed stage only when
-        all these inputs and result bytes match. A changed study needs a separately named freeze and
+        all these inputs and result bytes match. A changed study needs a separately named protocol file and
         destination, as the README explains. Failed runs remain available for diagnosis.
       </Prose>
       <Prose>
@@ -736,7 +736,7 @@ const simpo = {
         fixed-orientation smoothing applies fractional positive and negative labels to the one logit
         z=βd−γ; its negative-label term is softplus(βd−γ), with the opposite margin sign.
       </Prose>
-      <MathBlock>{String.raw`R(d)=q\operatorname{softplus}(\gamma-\beta d)+(1-q)\operatorname{softplus}(\gamma+\beta d),\quad R'(d)=\beta[(1-q)\sigma(\gamma+\beta d)-q\sigma(\gamma-\beta d)]`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}R(d)&=q\operatorname{softplus}(\gamma-\beta d)\\&\quad+(1-q)\operatorname{softplus}(\gamma+\beta d)\\R'(d)&=\beta(1-q)\,\sigma(\gamma+\beta d)\\&\quad-\beta q\,\sigma(\gamma-\beta d)\end{aligned}`}</MathBlock>
       <Prose>
         For q=.75, beta 2 and gamma .5, solving that monotone derivative gives d≈.698124. The
         fixed-orientation smoothed objective instead minimizes at d=(γ+log(q/(1−q)))/β≈.799306. At
@@ -745,7 +745,7 @@ const simpo = {
         constraints and regularization can of course prevent a real model from realizing an
         arbitrary score gap.
       </Prose>
-      <MathBlock>{String.raw`S(d)=q\operatorname{softplus}(-z)+(1-q)\operatorname{softplus}(z),\quad z=\beta d-\gamma,\quad d_S^*=\frac{\gamma+\log(q/(1-q))}{\beta}\quad(0<q<1)`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}S(d)&=q\operatorname{softplus}(-z)\\&\quad+(1-q)\operatorname{softplus}(z)\\z&=\beta d-\gamma\\d_S^*&=\frac{\gamma+\log(q/(1-q))}{\beta}\quad(0<q<1)\end{aligned}`}</MathBlock>
       <Prose>
         The algebra program brackets and bisects the derivative root instead of assuming the
         no-margin logistic optimum still applies. Its endpoint handling reports no finite minimum
@@ -761,26 +761,26 @@ const simpo = {
         select SimPO means with that auxiliary weight set to zero. “Reference-free” is not a
         complete definition of the loss or its denominator.
       </Prose>
-      <MathBlock>{String.raw`\Delta_{\mathrm{ref}}=(s^+-s_{\mathrm{ref}}^+)-(s^--s_{\mathrm{ref}}^-),\quad \ell_{\mathrm{DPO}}=\operatorname{softplus}(-\beta\Delta_{\mathrm{ref}}),\quad \ell_{\mathrm{IPO}}=\left(\Delta_{\mathrm{ref}}-\frac1{2\tau}\right)^2`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}\Delta_{\mathrm{ref}}&=(s^+-s_{\mathrm{ref}}^+)-(s^--s_{\mathrm{ref}}^-)\\\ell_{\mathrm{DPO}}&=\operatorname{softplus}(-\beta\Delta_{\mathrm{ref}})\\\ell_{\mathrm{IPO}}&=\left(\Delta_{\mathrm{ref}}-\frac1{2\tau}\right)^2\end{aligned}`}</MathBlock>
       <Prose>
         Here tau is IPO's positive regularization parameter under this stated convention. Other
         implementations can change length reductions, so compare their actual scores before
         comparing hyperparameters. Even SimPO with gamma zero equals a particular DPO scalar
         expression only under extra restrictions, such as equal candidate lengths and zero reference
         log-score difference with an appropriate beta rescaling. Those special cases do not make the
-        general methods interchangeable or restore the original KL derivation.
+        general methods interchangeable or restore DPO's KL derivation.
       </Prose>
       <OfflineAndRefresh />
       <Prose>
         Finally, offline pairs may describe responses the current model rarely generates. Refreshing
-        candidates from the current policy changes the data distribution; obtaining new human or
+        candidates from the current policy changes the data distribution; obtaining fresh human or
         model judgments then changes the evidence supporting their labels. Keep prompt-family
         boundaries, candidate-generation settings, judge provenance and frozen evaluation separate.
         A more recent dataset does not automatically have better labels, and feeding current samples
         back into training does not by itself correct reward hacking or weak task criteria.
       </Prose>
       <Prose>
-        For a new task, first check whether the comparisons express its actual constraints and
+        For another task, first check whether the comparisons express its actual constraints and
         whether response boundaries and lengths are defensible. Then choose the score, margin units,
         auxiliary terms and reference behavior explicitly. Preserve absolute likelihood diagnostics
         and free generations on held-out prompts. The model can optimize exactly what was
@@ -788,14 +788,15 @@ const simpo = {
       </Prose>
 
       <Anchor id="11-self-check-exercises" />
-      <H2>12. Practice with changed cases</H2>
+      <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
+        <H2>12. Practice with changed cases</H2>
       <Exercise
         title="1. A short answer can miss the task"
         hint={<Prose>Separate the request's constraint from answer length and model score.</Prose>}
         solution={
           <Prose>
             A valid pair might be A: “It is faster,” and B: “It is faster and uses less memory.” If
-            the prompt requests two reasons and both B reasons are supported, a supplied label can
+            the prompt requests two reasons and both B reasons are supported, a label can
             choose B. A's brevity does not satisfy the missing second reason. Neither the label nor
             the length tells us the policy's probability. If factual support or the meaning of
             “reason” is unclear, resolve that criterion first. The loss optimizes a mistaken label
@@ -855,7 +856,7 @@ const simpo = {
           <Prose>
             The means are −3/2=−1.5 and −3/6=−.5 despite the same stipulated event mass exp(−3). A
             real tokenizer swap generally changes the model and its probabilities as well as the
-            denominator. Freeze tokenizer, template and EOS when attributing an observed change to
+            denominator. Keep tokenizer, template and EOS fixed when attributing an observed change to
             the objective. If tokenization is the intended intervention, declare it explicitly and
             evaluate a task criterion not defined only per token.
           </Prose>
@@ -883,21 +884,24 @@ const simpo = {
         title="6. Translate margin units before changing beta"
         hint={
           <Prose>
-            Use gamma=beta times the ratio, then hold each of the two quantities fixed separately.
+            The ratio is already a gap in mean-log-probability units; TRL's field is that gap
+            multiplied by beta. Then hold each quantity fixed in turn.
           </Prose>
         }
         solution={
           <Prose>
-            Ratio .25 with beta 4 requires absolute gamma 1 in TRL. Halving beta to 2 while keeping
-            gamma 1 doubles the desired gap from .25 to .5. Keeping ratio .25 instead requires gamma
-            .5, so the desired gap stays .25. Even then, gradient scale and sharpness change with
-            beta. Passing .25 as the original absolute gamma accidentally requests gap .0625 instead
-            of .25.
+            TRL needs simpo_gamma = 8 × .3 = 2.4. At beta 5, holding the ratio requires gamma 5 × .3
+            = 1.5 and keeps the desired gap at .3. Holding gamma at 2.4 instead moves the desired
+            gap to 2.4/5 = .48. Neither choice keeps the gradient scale or the sharpness of the
+            loss, which both change with beta. Passing .3 straight into simpo_gamma at beta 8 asks
+            for a gap of only .3/8 = .0375.
           </Prose>
         }
       >
-        A recipe uses gamma/beta ratio .25 and beta 4. Translate it to TRL, then compare halving
-        beta while holding gamma or the ratio fixed.
+        A recipe written for the authors' trainer sets beta 8 and gamma/beta ratio .3. Give the
+        absolute simpo_gamma TRL needs. Then lower beta to 5 and compare holding the ratio with
+        holding the absolute gamma. What desired gap results if someone passes .3 straight into
+        simpo_gamma at beta 8?
       </Exercise>
       <Exercise
         title="7. Token coefficients are not parameter gradients"
@@ -921,20 +925,26 @@ const simpo = {
       <Exercise
         title="8. Repair an alleged human-win probability"
         hint={
-          <Prose>The reverse record subtracts the same positive gamma from its reversed gap.</Prose>
+          <Prose>
+            Each orientation subtracts the same positive gamma from its own signed scaled gap.
+          </Prose>
         }
         solution={
           <Prose>
-            The logits are 2(.4)−.6=.2 and −2(.4)−.6=−1.4. Their links are approximately .549834 and
-            .197816, summing to .747650. They cannot describe complementary outcomes of one binary
-            judgment. Report shifted training links if useful; an actual win-probability claim needs
-            an appropriate evaluated probabilistic model or held-out judgments. The loss terms
-            themselves are not measured human preferences.
+            The A-chosen logit is 3(.8) − .5 = 1.9 and the reversed logit is −3(.8) − .5 = −2.9.
+            Their sigmoids are about .869892 and .052154, which sum to about .922045, so .077955 is
+            missing. With gamma 1 the logits are 1.4 and −3.4, the values about .802184 and
+            .032295, and the shortfall grows to .165521. A larger margin lowers both orientations,
+            so the pair cannot describe the two outcomes of one binary judgment. Call them shifted
+            training links; a win-probability claim needs a calibrated probabilistic model or
+            held-out human judgments.
           </Prose>
         }
       >
-        At gap .4, beta 2 and gamma .6, a report calls the two oriented sigmoid values human-win
-        probabilities. Compute them and repair the interpretation.
+        A dashboard evaluates one pair with mean gap .8 under beta 3 and gamma .5, and labels the
+        two oriented sigmoid values “chance annotators pick A” and “chance annotators pick B”.
+        Compute both values and how far their sum falls short of one. How does the shortfall change
+        if gamma rises to 1? Repair the dashboard's interpretation.
       </Exercise>
       <Exercise
         title="9. A larger gap with a smaller chosen probability"
@@ -949,7 +959,7 @@ const simpo = {
             to .0549834 and the gap to .1099668. Softmax of theta, minus theta and six times theta
             gives approximately (.311305, .278887, .409808). Both A and B fall below one third
             despite the improved gap. The third outcome gains mass through shared parameters. This
-            witness establishes possibility, not prevalence.
+            example establishes possibility, not prevalence.
           </Prose>
         }
       >
@@ -995,31 +1005,43 @@ const simpo = {
         summed-score branch cannot simply be called DPO.
       </Exercise>
       <Exercise
-        title="12. Fix the trainer and target contract together"
+        title="12. Find what a configuration actually trains"
         hint={
           <Prose>
-            Separate ratio conversion from the auxiliary weight, then inspect native IDs and labels.
+            Translate the desired gap into TRL's absolute gamma, then check each field that selects
+            a separate mechanism. For the smoothing term, use the section 11 optimum with q = 1 − ε.
           </Prose>
         }
         solution={
-          <Prose>
-            Use the experimental CPO import with loss_type="simpo", beta=2, simpo_gamma=.4,
-            cpo_alpha=0, alpha=0 and label_smoothing=0. Verify prompt BOS, one response EOS and −100
-            prompt/padding labels. Count selected shifted targets from positions, not padded width.
-            Reject both members of a pair if either whole sequence exceeds the budget, before native
-            truncation. Compare native/manual loss and every parameter gradient with dropout
-            disabled before interpreting a fit.
-          </Prose>
+          <>
+            <Prose>
+              simpo_gamma is absolute, so .25 asks for a gap of only .25/6 ≈ .041667; the intended
+              gap needs simpo_gamma = 6 × .25 = 1.5. Leaving cpo_alpha at its default keeps the
+              chosen-token NLL term switched on, which adds a second objective. label_smoothing=.1
+              replaces the oriented logistic loss with fixed-orientation smoothing of z = βd − γ:
+              each pair contributes .9 softplus(−z) + .1 softplus(z).
+            </Prose>
+            <Prose>
+              With the repaired gamma, that smoothed pair loss is smallest at d = (1.5 + log 9)/6 ≈
+              .616204, so it pulls the gap back toward a finite value instead of rewarding any
+              larger gap. That is a deliberate objective change, not a treatment of noisy labels.
+              Plain SimPO here is loss_type="simpo", beta=6, simpo_gamma=1.5, cpo_alpha=0, alpha=0
+              and label_smoothing=0.
+            </Prose>
+          </>
         }
       >
-        A plain SimPO config uses beta 2 and desired gap .2, leaves cpo_alpha at its default, and
-        passes .2 as simpo_gamma. Repair it and specify the target/count checks it still needs.
+        A colleague wants plain SimPO with beta 6 and a desired mean-score gap of .25. Their
+        CPOConfig sets loss_type="simpo", beta=6, simpo_gamma=.25, alpha=0 and label_smoothing=.1
+        “for noisy labels”, and leaves cpo_alpha at its default. List every way the trained
+        objective differs from the intended one and repair the configuration. For one pair, at what
+        gap is the smoothed loss smallest once gamma is repaired?
       </Exercise>
       <Exercise
         title="13. A fixed-pair success does not describe free generations"
         hint={
           <Prose>
-            Track absolute score movement and sample outcomes outside the supplied pair.
+            Track absolute score movement and sample outcomes outside the given pair.
           </Prose>
         }
         solution={
@@ -1037,49 +1059,76 @@ const simpo = {
         interpretation and identify evidence needed for a generation-quality conclusion.
       </Exercise>
       <Exercise
-        title="14. Count a concrete reference computation"
+        title="14. Count a shared-base adapter reference"
         hint={
           <Prose>
-            Distinguish work moved to preprocessing from work removed from the objective.
+            Separate weights that must be stored, computations that still run during training, and
+            work moved to a pass before training.
           </Prose>
         }
-        solution={
-          <Prose>
-            Online-reference DPO runs policy and reference on both suffixes, with backward gradients
-            only through the policy. Cached-reference DPO computes frozen scores earlier and reads
-            them during training. SimPO removes that reference-scoring requirement but still
-            computes policy logits, gradients and optimizer state. A valid cache requires exact
-            weights, tokenizer/template, IDs/masks and pair correspondence. Activations, batch
-            shape, adapters, hardware and distributed execution still affect speed and memory, so no
-            universal performance multiplier follows from these operator roles.
-          </Prose>
-        }
-      >
-        Compare online-reference DPO, cached-reference DPO and SimPO. What disappears, what moves,
-        and why is a fixed performance multiplier unjustified?
-      </Exercise>
-      <Exercise
-        title="15. Conflicting records differ from fixed-orientation smoothing"
-        hint={<Prose>Write each actual label orientation, keeping its gamma positive.</Prose>}
         solution={
           <>
             <Prose>
-              The repeated-record objective is .75 softplus(.5−2d)+.25 softplus(.5+2d), with
-              derivative 2[.25σ(.5+2d)−.75σ(.5−2d)] and root .698124. Fixed-orientation smoothing
-              instead uses .75 softplus(−z)+.25 softplus(z), z=2d−.5, with optimum (.5+log
-              3)/2≈.799306. The negative-label terms have different margin signs.
+              All four set-ups train the same 6 million adapter parameters, with their gradients and
+              optimizer state. A separate reference copy adds 1.2 billion × 2 = 2.4 billion bytes
+              and two reference forwards per pair, with no reference backward. The adapter-disabled
+              reference adds no weight bytes, because it reuses the base weights already in memory,
+              but it still runs two forwards per pair with the adapters bypassed. Cached float32
+              scores need 2.5 million × 2 × 4 = 20 million bytes and no reference forwards during
+              training; those forwards were paid once beforehand, and the cache is valid only for
+              the exact weights, tokenizer, template, IDs, masks and pairs it was built from. SimPO
+              needs no reference weights, forwards or cache.
             </Prose>
             <Prose>
-              At gamma zero they coincide and minimize at log 3/2. With only A-wins, the
-              unconstrained infimum occurs at infinite positive gap; the desired margin is not a
-              finite optimum. The algebra program solves the derivative only for interior label
-              frequencies and names the endpoint limitation.
+              Switching the adapters off reproduces the starting policy only while the adapters
+              start as an exact no-op (for example, LoRA's zero-initialized up-projection) and the
+              base weights stay frozen; otherwise it is a different reference. Activations, batch
+              shape, hardware and distributed execution still decide actual speed and memory, so no
+              fixed multiplier follows from these counts.
             </Prose>
           </>
         }
       >
-        For A-wins frequency .75, beta 2 and gamma .5, derive the objective, derivative and
-        numerical optimum. Compare fixed-orientation smoothing, gamma zero and the endpoints.
+        A team trains LoRA adapters with 6 million parameters on a 1.2-billion-parameter base
+        stored at 2 bytes per weight, using 2.5 million comparison pairs. Their DPO reference is the
+        same model with the adapters switched off. Compare DPO with a separate frozen reference
+        copy, DPO with the adapter-disabled reference, DPO with cached float32 reference scores,
+        and SimPO: give the extra stored bytes and the reference forward passes per pair during
+        training. When is the adapter-disabled model a valid reference?
+      </Exercise>
+      <Exercise
+        title="15. Conflicting annotators differ from label smoothing"
+        hint={
+          <Prose>
+            Keep gamma positive in both record orientations and bisect the derivative, which
+            increases with d. For the last part, solve the smoothing optimum for its label
+            fraction.
+          </Prose>
+        }
+        solution={
+          <>
+            <Prose>
+              The objective is .6 softplus(.9 − 3d) + .4 softplus(.9 + 3d), with derivative 3[.4σ(.9
+              + 3d) − .6σ(.9 − 3d)]. Its root is d ≈ .228597, below the desired gap .9/3 = .3: the
+              minority records pull the optimum under the margin's target.
+            </Prose>
+            <Prose>
+              Fixed-orientation smoothing uses .6 softplus(−z) + .4 softplus(z) with z = 3d − .9,
+              minimized at (.9 + log 1.5)/3 ≈ .435155, above the desired gap. Matching .228597 would
+              need log((1 − ε)/ε) = 3(.228597) − .9, so ε = σ(.9 − 3 × .228597) ≈ .553349. That is
+              above one half: the “smoothing” would weight B more than A, although most annotators
+              chose A. No ordinary smoothing value reproduces repeated opposite records, because
+              each reversed record subtracts its own positive margin.
+            </Prose>
+          </>
+        }
+      >
+        Three of five annotators prefer A for one pair, so A wins a fraction q = .6 of its repeated
+        records. With beta 3 and gamma .9, write the repeated-record objective and its derivative,
+        find the optimal gap numerically and compare it with the desired gap γ/β. Then find the
+        fixed-orientation smoothing optimum at ε = .4 (q = 1 − ε). Which smoothing value ε would
+        put the smoothing optimum at the repeated-record optimum, and why does that value not
+        describe ordinary smoothing?
       </Exercise>
       <Exercise
         title="16. Make a changed task falsifiable"
@@ -1091,9 +1140,9 @@ const simpo = {
         solution={
           <Prose>
             One valid project adds a request for two factual clauses and changes the grammar and
-            comparisons accordingly. Freeze new data, protocol and source hashes before fitting.
-            Copy one new SFT initializer across declared variants with matched
-            records/order/schedule and retain a baseline. Define exact clause-count/fact criteria
+            comparisons accordingly. Fix the data, protocol and source hashes before fitting.
+            Copy one SFT initializer across declared variants with matched
+            records/<wbr />order/<wbr />schedule and retain a baseline. Define exact clause-count/fact criteria
             independently of loss; use held-out prompt families for generalization claims and fixed
             decoding seeds/budgets. Keep every sample and fixed-pair score change. A valid
             conclusion is that pair loss improved while held-out task success did not. That
@@ -1102,9 +1151,11 @@ const simpo = {
           </Prose>
         }
       >
-        Design a new task and controlled experiment capable of disproving “this objective improves
-        the behavior.” Specify inputs, state reuse, metrics and retained evidence.
+        Design a different task and a controlled experiment capable of disproving “this objective improves
+        the behavior.” Specify inputs, state reuse, metrics and the evidence to keep.
       </Exercise>
+
+      </section>
 
       <Anchor id="10-primary-sources" />
       <Sources
@@ -1130,7 +1181,7 @@ const simpo = {
               <a href="https://huggingface.co/docs/trl/cpo_trainer">The TRL CPO trainer guide</a>{' '}
               maps preference data to a maintained trainer. Read its loss-specific options beside
               the source when reproducing mean reduction, auxiliary NLL or an experimental import.
-              The supplied programs use one exact tested version.
+              The lesson's programs use one exact tested version.
             </Prose>
           </>
         }
@@ -1144,9 +1195,9 @@ const simpo = {
         </li>
         <li>
           <a href="https://github.com/princeton-nlp/SimPO/blob/main/scripts/simpo_trainer.py">
-            Original SimPO trainer implementation
+            Authors' SimPO trainer implementation
           </a>{' '}
-          — response normalization and original gamma/beta-ratio convention. Match target masks and
+          — response normalization and authors' gamma/beta-ratio convention. Match target masks and
           reductions before treating another configuration as equivalent.
         </li>
         <li>
@@ -1165,7 +1216,7 @@ const simpo = {
         </li>
         <li>
           <a href="https://github.com/anthropics/hh-rlhf">Anthropic HH-RLHF data and license</a> —
-          original comparison source. The archive preserves exact selected text, source row/family
+          source of the comparisons. The archive preserves exact selected text, source row/family
           identities, hashes and MIT license for offline reproduction.
         </li>
       </Sources>

@@ -1,8 +1,8 @@
-# Six ordinary entrypoints, source-checked and unexecuted
+# Six ordinary entrypoints, checked against their sources and not run here
 
-These are complete usage examples for an already prepared compatible engine environment. No recipe below was run during authoring. The native CPU acquisition/conversion/measurement program is a separate controlled route owned by `native_cpu_route.py`; do not count these optional commands as its observations or add them to its four-request campaign.
+These are complete usage examples for an already prepared compatible engine environment. None of the recipes below has been run for this lesson. The native CPU acquisition/conversion/measurement program is a separate controlled route owned by `native_cpu_route.py`; do not count these optional commands as its observations or add them to its four-request campaign.
 
-`engine-evidence.json` binds the exact saved primary documents, commit URLs and local hashes. A documentation commit identifies the inspected interface, not the installed binary, CUDA stack or container image. Before executing a recipe, install that engine following its platform-specific installation guide, verify the actual executable/package revision, choose a supported model/backend/precision combination and record the complete environment. GPU recipes require an appropriate GPU environment. They are not Windows CPU instructions. Model IDs may download weights; an existing compatible local path avoids that only where the engine supports it. Nothing here downloads a model on behalf of the reader.
+`engine-evidence.json` binds the exact saved primary documents, commit URLs and local hashes. A documentation commit identifies the documented interface, not the installed binary, CUDA stack or container image. Before executing a recipe, install that engine following its platform-specific installation guide, verify the actual executable/package revision, choose a supported model/backend/precision combination and write down the complete environment. GPU recipes require an appropriate GPU environment. They are not Windows CPU instructions. Model IDs may download weights; an existing compatible local path avoids that only where the engine supports it. Nothing here downloads a model on behalf of the reader.
 
 For the POSIX-shell examples, set `MODEL` to your selected compatible model ID/path. Chat routes additionally require the model's correct chat template. These examples set a 16-new-token request limit; stop semantics remain endpoint-specific. Keep each server in its own foreground terminal and stop that process with Ctrl+C after use. Do not launch the examples simultaneously on their default ports.
 
@@ -69,7 +69,7 @@ The one-shot Python process owns and releases its model on exit. This is an alte
 
 ## SGLang
 
-The [pinned request tutorial](https://github.com/sgl-project/sglang/blob/d8448d2e6212920eb816390a37e7f8b40cbf0a3a/docs/docs/basic_usage/send_request.mdx) supplies launch, chat and native generation examples. The host is narrowed to loopback here:
+The [pinned request tutorial](https://github.com/sgl-project/sglang/blob/d8448d2e6212920eb816390a37e7f8b40cbf0a3a/docs/docs/basic_usage/send_request.mdx) gives launch, chat and native generation examples. The host is narrowed to loopback here:
 
 ```sh
 : "${MODEL:?Set MODEL to a supported model ID or local path}"
@@ -128,7 +128,7 @@ This displays raw SSE records. Feed their bytes through `sse_records.py` for str
 
 ## llama.cpp
 
-The [release-pinned native server README](https://github.com/ggml-org/llama.cpp/blob/d81235049384534c167caea52b85a694f6103d14/tools/server/README.md) supplies CPU flags and `/completion`. Use a verified existing `llama-server` binary and compatible GGUF file. In Windows PowerShell:
+The [release-pinned native server README](https://github.com/ggml-org/llama.cpp/blob/d81235049384534c167caea52b85a694f6103d14/tools/server/README.md) gives CPU flags and `/completion`. Use a verified existing `llama-server` binary and compatible GGUF file. In Windows PowerShell:
 
 ```powershell
 $serverPath = Read-Host 'Absolute path to the verified llama-server.exe'
@@ -181,4 +181,4 @@ For a nonpersistent alternative, use `pipe = mii.pipeline(os.environ['MODEL'])`,
 
 ## What the examples establish
 
-The six routes demonstrate distinct documented entrypoints and lifetimes. They supply no measured ranking, universal joint-feature matrix or native success receipt. Each eventual run must bind its actual model/tokenizer, executable, configuration and outputs. Use `engine_requirements.py` to retain unknown requirements, and `compare_traces.py` only after exact common manifests and complete offered-request receipts agree.
+The six routes demonstrate distinct documented entrypoints and lifetimes. They provide no measured ranking, universal joint-feature matrix or native success record. Each eventual run must bind its actual model/tokenizer, executable, configuration and outputs. Use `engine_requirements.py` to keep unknown requirements visible, and `compare_traces.py` only after exact common manifests and a complete outcome row for every offered request agree.

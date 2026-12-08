@@ -8,8 +8,8 @@
     "bytes": 1955
   },
   "alice-provenance.json": {
-    "sha256": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741",
-    "bytes": 979
+    "sha256": "9178eec1223ce6698f7f85644be05eae043ca200abf3943cd32d839e479cd208",
+    "bytes": 1019
   },
   "alice-train.txt": {
     "sha256": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed",
@@ -208,8 +208,8 @@
     "bytes": 31780
   },
   "README.md": {
-    "sha256": "edfb7491f918c1e2b76c9daa371aa57e107a1009e497c08b056c46689ecf4959",
-    "bytes": 4435
+    "sha256": "f97e2f610b1b8177b97193b2d9ec365230d856d05866adbeb18257f69d1e3db1",
+    "bytes": 4619
   },
   "reasoning_checks.py": {
     "sha256": "f6456f997be6b64bc5c6b68978306969cb80892abfdb9e0c5b7c2fdfa5c898b4",

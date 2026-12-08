@@ -1,4 +1,4 @@
-// Generated from immutable content by scripts/render-soft-prompt-lesson.mjs.
+// Hand-maintained since the 2026-12 conformance fixes; do not regenerate with scripts/render-soft-prompt-lesson.mjs.
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
@@ -61,15 +61,15 @@ function SoftPromptLesson() {
     <SoftSharedBase />
     
     <Prose>{
-      "Call the fixed base parameters θ and the new task parameters φ. The model's answer " +
-      "distribution is πθ,φ. We minimize the selected response loss with respect to φ while holding " +
+      "Call the fixed base parameters θ and the added task parameters φ. The model's answer " +
+      "distribution is "}<InlineMath>{"\\pi_{\\theta,\\phi}"}</InlineMath>{". We minimize the selected response loss with respect to φ while holding " +
       "θ constant:"
     }</Prose>
     
     <div className="neural-equation">
     <MathBlock>{
-      "\\mathcal L(\\phi)=-\\frac1N\\sum_{t\\in\\mathcal T}\n" +
-      "\\log\\pi_{\\theta,\\phi}(y_t\\mid x,y_{<t}),\\qquad \\theta\\text{ fixed}."
+      "\\begin{gathered}\\mathcal L(\\phi)=-\\frac1N\\sum_{t\\in\\mathcal T}\n" +
+      "\\log\\pi_{\\theta,\\phi}(y_t\\mid x,y_{<t}),\\\\ \\theta\\text{ fixed}.\\end{gathered}"
     }</MathBlock>
     </div>
     
@@ -104,7 +104,7 @@ function SoftPromptLesson() {
     
     <Prose>{
       "A discrete prompt contains token IDs. Each ID selects one row of the model's existing " +
-      "vocabulary embedding table. A soft prompt instead stores new vectors directly. With m " +
+      "vocabulary embedding table. A soft prompt instead stores its own vectors directly. With m " +
       "virtual positions and hidden width d, its matrix P has shape m×d. A row of P need not equal " +
       "any vocabulary embedding and need not decode to a natural-language word."
     }</Prose>
@@ -114,7 +114,7 @@ function SoftPromptLesson() {
     <Prose>{"For a prefix input prompt, concatenate P before the real token embeddings:"}</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"H^{(0)}=[P;E(x_0);\\ldots;E(x_{n-1})]+\\text{position information}."}</MathBlock>
+    <MathBlock>{"\\begin{gathered}H^{(0)}=[P;E(x_0);\\ldots;E(x_{n-1})]\\\\+\\text{position information}.\\end{gathered}"}</MathBlock>
     </div>
     
     <Prose>{
@@ -152,7 +152,7 @@ function SoftPromptLesson() {
       "Those vectors need an initial value before gradient descent. Random rows, copied vocabulary " +
       "embeddings and encoder-generated rows start at different functions. Copying meaningful token " +
       "embeddings may supply a useful starting scale or content in some settings; it does not " +
-      "constrain later rows to stay on vocabulary entries. The original prompt-tuning experiments " +
+      "constrain later rows to stay on vocabulary entries. The prompt-tuning paper's experiments " +
       "studied these choices with T5 and its stated pretraining/task conditions. Our comparison " +
       "declares its own initialization and tests equal starting vectors where that equality is part " +
       "of the question."
@@ -164,8 +164,8 @@ function SoftPromptLesson() {
     <Prose>{
       "Before adapting a full Transformer, isolate one real query that can read two prompt rows and " +
       "two real context rows. This small calculation uses fixed numbers, not a trained sentiment " +
-      "model. Row vectors have two coordinates. The real query is q=[0.6,−0.2]; the prompt rows are " +
-      "[0.2,−0.4] and [0.5, 0.1]. The real rows are [0.4, 0.7] and [−0.3, 0.5]."
+      "model. Row vectors have two coordinates. The real query is q=[0.6, −0.2]; the prompt rows are " +
+      "[0.2, −0.4] and [0.5, 0.1]. The real rows are [0.4, 0.7] and [−0.3, 0.5]."
     }</Prose>
     
     <SoftProjection />
@@ -177,7 +177,7 @@ function SoftPromptLesson() {
     </div>
     
     <Prose>{
-      "For the first prompt row, pW_K=[0.08,−0.30] and pW_V=[0.30,−0.34]. The same p changes both " +
+      "For the first prompt row, "}<InlineMath>{"pW_K=[0.08,\\ -0.30]"}</InlineMath>{" and "}<InlineMath>{"pW_V=[0.30,\\ -0.34]"}</InlineMath>{". The same p changes both " +
       "the key used to decide attention weight and the value returned when that row receives " +
       "weight. A control that changed those two objects independently would be a different " +
       "parameterization."
@@ -186,7 +186,7 @@ function SoftPromptLesson() {
     <Prose>{
       "Concatenate prompt and real keys into K, and their values into V. Compute s=qKᵀ/√2, " +
       "a=softmax(s), and o=aV. The four scores are approximately [0.076368, 0.190919, " +
-      "0.152735,−0.114551]. Their normalized weights are [0.248328, 0.278468, 0.268035, 0.205169], " +
+      "0.152735, −0.114551]. Their normalized weights are [0.248328, 0.278468, 0.268035, 0.205169], " +
       "summing to one. The output vector is [0.076704, 0.220308]. Every output coordinate is a " +
       "weighted sum of the corresponding value coordinate."
     }</Prose>
@@ -194,24 +194,24 @@ function SoftPromptLesson() {
     <SoftReadout />
     
     <Prose>{
-      "For this mechanism fixture, project o through C=[[0.9,−0.5],[0.3, 0.8]]. Its two class " +
+      "For this mechanism calculation, project o through "}<InlineMath>{"C=\\begin{bmatrix}0.9&-0.5\\\\0.3&0.8\\end{bmatrix}"}</InlineMath>{". Its two class " +
       "logits are approximately [0.135126, 0.137895], yielding probabilities [0.499308, 0.500692]. " +
-      "If class 0 is the target, cross-entropy is −log(0.499308)=0.694532. The classifier is a " +
+      "If class 0 is the target, cross-entropy is −log(0.499308) = 0.694532. The classifier is a " +
       "small way to finish the attention-to-loss chain; it is not the full vocabulary head of the " +
       "later language model."
     }</Prose>
     
     <Prose>{
       "Let a bar over a quantity denote its derivative from the loss. Softmax followed by " +
-      "cross-entropy gives z̄=softmax(z)−onehot(target), so for class 0 the logit derivative is " +
+      "cross-entropy gives z̄ = softmax(z) − onehot(target), so for class 0 the logit derivative is " +
       "[−0.500692, 0.500692]. Then ō=z̄Cᵀ. The attention backward pass is"
     }</Prose>
     
     <div className="neural-equation">
     <MathBlock>{
-      "\\bar V=a^\\top\\bar o,\\quad \\bar a=\\bar oV^\\top,\\quad\n" +
-      "\\bar s=a\\odot\\left(\\bar a-\\sum_j a_j\\bar a_j\\right),\\quad\n" +
-      "\\bar K=\\bar s^\\top q/\\sqrt2."
+      "\\begin{gathered}\\bar V=a^\\top\\bar o,\\quad \\bar a=\\bar oV^\\top,\\\\\n" +
+      "\\bar s=a\\odot\\left(\\bar a-\\sum_j a_j\\bar a_j\\right),\\\\\n" +
+      "\\bar K=\\bar s^\\top q/\\sqrt2.\\end{gathered}"
     }</MathBlock>
     </div>
     
@@ -231,10 +231,10 @@ function SoftPromptLesson() {
     <Prose>{
       "For the first prompt row, the key path contributes approximately [−0.028142, 0] and the " +
       "value path [−0.115632, 0.125579]. Their sum is [−0.143775, 0.125579]. The second row's " +
-      "derivative is [−0.149193, 0.140821]. A step P←P−0.2 P̄ produces rows [0.228755,−0.425116] " +
-      "and [0.529839, 0.071836]; the new class 0 loss is 0.678875. A zero learning rate preserves P " +
+      "derivative is [−0.149193, 0.140821]. A step P←P−0.2 P̄ produces rows [0.228755, −0.425116] " +
+      "and [0.529839, 0.071836]; the class 0 loss after the step is 0.678875. A zero learning rate preserves P " +
       "and its loss exactly. Changing the target to class 1 reverses the direction of this " +
-      "two-class error, while the original forward calculation remains the same."
+      "two-class error, while the forward calculation stays the same."
     }</Prose>
     
     <Prose>{
@@ -294,7 +294,7 @@ function SoftPromptLesson() {
     
     <Prose>{"That return convention differs from a library wrapper that returns all virtual and real rows. Here "}<code>{"selected_loss"}</code>{
       " receives labels already aligned to real predictor positions. For real inputs [1, 2, 3, 4], " +
-      "labels [−100,−100, 4, 5] select the row seeing [1, 2, 3] to predict 4 and the row seeing [1, " +
+      "labels [−100, −100, 4, 5] select the row seeing [1, 2, 3] to predict 4 and the row seeing [1, " +
       "2, 3, 4] to predict 5. Do not shift those labels again. In an ordinary language-model API, " +
       "labels instead sit at target positions and the model shifts internally. Both can be correct; " +
       "mixing them is an off-by-one training bug."
@@ -341,8 +341,8 @@ function SoftPromptLesson() {
     <Prose>{
       "Input prompts must travel through the lower frozen blocks before they can influence deeper " +
       "attention. Another interface supplies learned keys and values directly to each layer. For " +
-      "layer ℓ, let Kᵖℓ and Vᵖℓ contain m memory rows. The real token states still produce their " +
-      "ordinary Qℓ, Kℓ, Vℓ."
+      "layer ℓ, let "}<InlineMath>{"K^p_\\ell"}</InlineMath>{" and "}<InlineMath>{"V^p_\\ell"}</InlineMath>{" contain m memory rows. The real token states still produce their " +
+      "ordinary "}<InlineMath>{"Q_\\ell,\\ K_\\ell,\\ V_\\ell"}</InlineMath>{"."
     }</Prose>
     
     <SoftLayerMemory />
@@ -351,14 +351,14 @@ function SoftPromptLesson() {
     
     <div className="neural-equation">
     <MathBlock>{
-      "A_\\ell=\\operatorname{softmax}\\left(\n" +
-      "Q_\\ell[K^p_\\ell;K_\\ell]^\\top/\\sqrt{d_h}+M_\\ell\\right),\\quad\n" +
-      "O_\\ell=A_\\ell[V^p_\\ell;V_\\ell]."
+      "\\begin{gathered}S_\\ell=Q_\\ell[K^p_\\ell;K_\\ell]^\\top/\\sqrt{d_h}+M_\\ell,\\\\\n" +
+      "A_\\ell=\\operatorname{softmax}(S_\\ell),\\quad\n" +
+      "O_\\ell=A_\\ell[V^p_\\ell;V_\\ell].\\end{gathered}"
     }</MathBlock>
     </div>
     
     <Prose>{
-      "The head width is d_h. The mask M permits every declared prefix key and only causally " +
+      "Here "}<InlineMath>{"S_\\ell"}</InlineMath>{" holds the scores and the head width is "}<InlineMath>{"d_h"}</InlineMath>{". The mask "}<InlineMath>{"M_\\ell"}</InlineMath>{" permits every declared prefix key and only causally " +
       "available, valid real keys. With n real queries, the score matrix has n rows and m+n " +
       "columns. Attention still returns n output rows. Added memory changes what a real query can " +
       "read; it does not create m additional real predictions or require a feed-forward update for " +
@@ -378,11 +378,11 @@ function SoftPromptLesson() {
     
     <Prose>{"In "}<code>{"SoftDecoder"}</code>{", the "}<code>{"kv"}</code>{
       " route stores one tensor with shape [layers, 2, m, width]. The size 2 axis distinguishes K " +
-      "from V. It reshapes width into heads×head_width and concatenates on the key-position axis. " +
-      "The normalized real states, residuals and feed-forward networks remain the original blocks. " +
-      "With two layers, width 8 and m=2, the route trains 64 numbers. Its separate random fixture " +
+      "from V. It reshapes width into heads × head width and concatenates on the key-position axis. " +
+      "The normalized real states, residuals and feed-forward networks remain the base model's blocks. " +
+      "With two layers, width 8 and m=2, the route trains 64 numbers. Its separate random-model " +
       "step changes loss 2.0184533875 to 2.0184246665. This different initial function should not " +
-      "be ranked against the input fixture's loss."
+      "be ranked against the input route's loss."
     }</Prose>
     
     <SoftZeroMemory />
@@ -390,14 +390,14 @@ function SoftPromptLesson() {
     <Prose>{
       "Zero memory is not absent memory. If Kᵖ=0, each added score is zero and contributes exp(0)=1 " +
       "to the softmax denominator. If Vᵖ=0 too, those rows return zero values but still take " +
-      "attention mass from real rows. In section 3's class 1 fixture, removing the prefix gives " +
+      "attention mass from real rows. In section 3's class 1 calculation, removing the prefix gives " +
       "output [−0.177765, 0.561607] and loss 0.462977. Keeping two zero K/V rows gives [−0.090127, " +
       "0.284734] and loss 0.567863. The two extra weights are each 0.246501."
     }</Prose>
     
     <Prose>{
       "The key and value derivatives remain separate trainable paths. Direct K/V does not multiply " +
-      "them back through W_K/W_V to a shared P row. A prefix encoder can introduce such coupling " +
+      "them back through "}<InlineMath>{"W_K"}</InlineMath>{" and "}<InlineMath>{"W_V"}</InlineMath>{" to a shared P row. A prefix encoder can introduce such coupling " +
       "through a different network, which we will examine after counting the state and work this " +
       "interface requires."
     }</Prose>
@@ -407,7 +407,7 @@ function SoftPromptLesson() {
       "prepends memory after real Q/K/V projection. A native decoder can instead incorporate prefix " +
       "length into position or cache handling. The attention-memory idea does not force those " +
       "conventions to be identical. Likewise, an encoder-decoder model has encoder attention, " +
-      "decoder self-attention and cross-attention interfaces; the original prefix-tuning paper and " +
+      "decoder self-attention and cross-attention interfaces; the prefix-tuning paper and " +
       "a particular library may support different subsets. Check the actual module and position " +
       "contract instead of treating every “prefix” API as the same architecture."
     }</Prose>
@@ -416,17 +416,17 @@ function SoftPromptLesson() {
     <H2>{"6. Count parameters, positions and work separately"}</H2>
     
     <Prose>{
-      "For a flat input prompt, the trainable count is md. For direct attention memory at L layers, " +
-      "with h_kv key/value heads each of width d_h, it is 2Lmh_kv d_h. Ordinary multi-head " +
-      "attention has h_kv d_h=d, giving 2Lmd. Grouped-query attention can have fewer KV heads than " +
+      "For a flat input prompt, the trainable count is "}<InlineMath>{"md"}</InlineMath>{". For direct attention memory at L layers, " +
+      "with "}<InlineMath>{"h_{kv}"}</InlineMath>{" key/value heads each of width "}<InlineMath>{"d_h"}</InlineMath>{", it is "}<InlineMath>{"2Lm\\,h_{kv}d_h"}</InlineMath>{". Ordinary multi-head " +
+      "attention has "}<InlineMath>{"h_{kv}d_h=d"}</InlineMath>{", giving "}<InlineMath>{"2Lmd"}</InlineMath>{". Grouped-query attention can have fewer KV heads than " +
       "query heads; count the stored KV width, not the number of queries reading it."
     }</Prose>
     
     <SoftWorkCounts />
     
     <Prose>{
-      "With d=128, L=6, m=8 and four ordinary heads, flat input has 1024 numbers and direct K/V has " +
-      "12288. At four bytes per float32 value their raw tensor payloads are 4096 and 49152 bytes. A " +
+      "With d=128, L=6, m=8 and four ordinary heads, flat input has 1,024 numbers and direct K/V has " +
+      "12,288. At four bytes per float32 value their raw tensor payloads are 4,096 and 49,152 bytes. A " +
       "serialized artifact also stores names, shapes and metadata; its on-disk size is not exactly " +
       "that arithmetic. An encoder used during training can have many more parameters than its " +
       "materialized prompt. In the completed study, each flat or materialized-MLP "
@@ -439,7 +439,7 @@ function SoftPromptLesson() {
     <Prose>{
       "Input prompts create n+m query rows as well as keys/values. A dense attention matrix " +
       "contains (n+m)² entries per head per layer. Direct K/V has n(m+n) entries, because only real " +
-      "queries are evaluated. At n=32, m=8 these are 1600 and 1280, compared with 1024 without " +
+      "queries are evaluated. At n=32, m=8 these are 1,600 and 1,280, compared with 1,024 without " +
       "either prompt. The masks determine which entries contribute, and an implementation may " +
       "exploit them differently."
     }</Prose>
@@ -457,8 +457,8 @@ function SoftPromptLesson() {
     <H2>{"7. Optimize an encoder that produces the prompt"}</H2>
     
     <Prose>{
-      "So far each entry of P is a parameter. We can instead optimize latent rows Eφ and a small " +
-      "network gφ, with P=gφ(Eφ). The answer loss still receives the materialized prompt P; the " +
+      "So far each entry of P is a parameter. We can instead optimize latent rows "}<InlineMath>{"E_\\phi"}</InlineMath>{" and a small " +
+      "network "}<InlineMath>{"g_\\phi"}</InlineMath>{", with "}<InlineMath>{"P=g_\\phi(E_\\phi)"}</InlineMath>{". The answer loss still receives the materialized prompt P; the " +
       "optimizer now moves the encoder and latent rows. The chain rule multiplies the prompt " +
       "derivative by the encoder's Jacobian. Two parameterizations can therefore start with " +
       "identical P and identical predictions yet take different updates."
@@ -483,9 +483,9 @@ function SoftPromptLesson() {
     
     <div className="neural-equation">
     <MathBlock>{
-      "i=\\sigma(a_i),\\quad f=\\sigma(a_f),\\quad g=\\tanh(a_g),\\quad\n" +
-      "o=\\sigma(a_o),\\qquad c_i=f\\odot c_{i-1}+i\\odot g,\\quad\n" +
-      "h_i=o\\odot\\tanh(c_i)."
+      "\\begin{gathered}i=\\sigma(a_i),\\quad f=\\sigma(a_f),\\\\ g=\\tanh(a_g),\\quad\n" +
+      "o=\\sigma(a_o),\\\\ c_i=f\\odot c_{i-1}+i\\odot g,\\\\\n" +
+      "h_i=o\\odot\\tanh(c_i).\\end{gathered}"
     }</MathBlock>
     </div>
     
@@ -515,7 +515,7 @@ function SoftPromptLesson() {
     }<code>{"torch.nn.LSTM"}</code>{
       " using copied parameters. The native gate order is i, f, g, o. Distinct weights on each " +
       "output coordinate make the gradient test more informative than a symmetric sum. Its small " +
-      "float64 fixture perturbs one latent row: only that MLP output row changes, whereas all three " +
+      "float64 example perturbs one latent row: only that MLP output row changes, whereas all three " +
       "BiLSTM output rows change. These observations test the dependency structure, not an " +
       "empirical claim that recurrence wins."
     }</Prose>
@@ -525,7 +525,7 @@ function SoftPromptLesson() {
     <Program file="soft_encoders.py" />
     
     <Prose>{
-      "Once training finishes, evaluate gφ once and store its output P. If the same base receives " +
+      "Once training finishes, evaluate "}<InlineMath>{"g_\\phi"}</InlineMath>{" once and store its output P. If the same base receives " +
       "the same materialized tensor under the same inference operations, it does not need the " +
       "prompt encoder to regenerate P on every request. This is "
     }<strong>{"materialization"}</strong>{": exporting the values consumed by the base, rather than every parameter that produced them."}</Prose>
@@ -536,13 +536,13 @@ function SoftPromptLesson() {
       "An eight-row, width 128 MLP prompt has 10,432 training parameters but only 1,024 " +
       "materialized input numbers. The corresponding BiLSTM recipe has 80,064 training parameters. " +
       "This does not mean the MLP optimizer has the same memory or update geometry as optimizing " +
-      "1,024 flat numbers. An inference prompt also does not contain the original encoder weights, " +
+      "1,024 flat numbers. An inference prompt also does not contain the encoder weights, " +
       "Adam moments or RNG state needed to resume its training. Preserve a separate training " +
       "checkpoint for that purpose."
     }</Prose>
     
     <Prose>{
-      "The original P-Tuning work motivated an encoder parameterization and explored different " +
+      "The P-Tuning paper motivated an encoder parameterization and explored different " +
       "prompt placements. It does not establish that an encoder avoids all local minima. " +
       "Initialization, task, backbone and optimization settings matter; the controlled flat/MLP " +
       "comparison later keeps the initial materialized prompt exactly equal so that this " +
@@ -552,7 +552,7 @@ function SoftPromptLesson() {
     <H2>{"8. Place learned rows where the task supplies a gap"}</H2>
     
     <Prose>{
-      "An input prefix is one placement. Original P-Tuning also used continuous spans among " +
+      "An input prefix is one placement. The P-Tuning paper also used continuous spans among " +
       "discrete context and anchor tokens. For example, an input can contain real text, then soft " +
       "rows, then an anchor and a position whose prediction is supervised. The exact order " +
       "determines which information can reach that prediction."
@@ -564,14 +564,14 @@ function SoftPromptLesson() {
       "In a causal model, a soft row inserted strictly after a selected predictor cannot influence " +
       "that predictor. "
     }<code>{"SoftDecoder"}</code>{
-      " makes the original-to-expanded position map explicit. Its fixture inserts two rows after " +
+      " makes the original-to-expanded position map explicit. Its test inserts two rows after " +
       "real position 2 and backpropagates from real predictor 1; the prompt gradient is exactly " +
       "zero. Inserting before that predictor produces a nonzero gradient. This is a causal mask " +
       "consequence, not evidence that the later prompt is badly initialized."
     }</Prose>
     
     <Prose>{
-      "The fixture deliberately attaches targets to selected real predictor rows. If an infix is " +
+      "That test deliberately attaches targets to selected real predictor rows. If an infix is " +
       "placed between a real predictor and the token it normally predicts, ordinary " +
       "expanded-sequence next-token labeling would instead use the last intervening virtual row. " +
       "Decide which operation the task requires and build its target map explicitly; do not blindly " +
@@ -581,14 +581,14 @@ function SoftPromptLesson() {
     <Prose>{
       "Bidirectional masked-language-model tasks have different visibility. Their prediction " +
       "position can use context on both sides, so the causal zero-gradient argument does not " +
-      "automatically apply. The inspected revised original P-Tuning paper includes frozen-base LAMA " +
-      "experiments and jointly tuned SuperGLUE settings. Calling every original result “a frozen " +
+      "automatically apply. The revised P-Tuning paper (v2) includes frozen-base LAMA " +
+      "experiments and jointly tuned SuperGLUE settings. Calling every result in that paper “a frozen " +
       "model plus a prefix” would erase both the placement and trainable-parameter distinctions."
     }</Prose>
     
     <Prose>{"PEFT's current "}<code>{"P_TUNING"}</code>{
       " causal wrapper prepends the encoder-generated rows. Its name does not promise arbitrary " +
-      "original-v1 infix placement. Use the explicit construction when the task calls for an " +
+      "the paper's infix placement. Use the explicit construction when the task calls for an " +
       "internal span, and verify positions, visibility and target ownership before treating it as " +
       "equivalent."
     }</Prose>
@@ -596,7 +596,7 @@ function SoftPromptLesson() {
     <H2>{"9. Predict one label per real token"}</H2>
     
     <Prose>{
-      "Some tasks tag each input token instead of generating a label string. A named- entity " +
+      "Some tasks tag each input token instead of generating a label string. A named-entity " +
       "tagger, for example, needs one class distribution per selected real position. Deep prompt " +
       "state can influence a frozen bidirectional encoder, while a trainable task head maps each " +
       "final token vector to class logits."
@@ -605,8 +605,8 @@ function SoftPromptLesson() {
     <SoftTokenHead />
     
     <Prose>{
-      "The constructed fixture has two rows of five IDs. Labels are [−100, 0, 1, 2,−100] and [−100, " +
-      "2, 1,−100,−100], so exactly five token targets contribute. The last position in the second " +
+      "The constructed example has two rows of five IDs. Labels are [−100, 0, 1, 2, −100] and [−100, " +
+      "2, 1, −100, −100], so exactly five token targets contribute. The last position in the second " +
       "row is padding; the other ignored positions are special tokens. Ignored labels do not remove " +
       "valid context, while padded keys must be hidden from attention."
     }</Prose>
@@ -622,7 +622,7 @@ function SoftPromptLesson() {
     <SoftHeadGradient />
     
     <Prose>{""}<code>{"soft_token_head.py"}</code>{" provides both a complete explicit two-layer bidirectional attention encoder and an ordinary "}<code>{"BertForTokenClassification"}</code>{" plus PEFT "}<code>{"PrefixTuningConfig(task_type=\"TOKEN_CLS\")"}</code>{
-      ". Both start randomly and fit this five-target fixture for 30 updates. The explicit model " +
+      ". Both start randomly and fit this five-target example for 30 updates. The explicit model " +
       "reaches loss 0.01324659; the native model reaches 0.01131616. Their architectures differ, so " +
       "this is an execution demonstration, not an accuracy comparison or a reproduction of an NLU " +
       "benchmark."
@@ -702,7 +702,7 @@ function SoftPromptLesson() {
     
     <Prose>{
       "In the diagnostic, 31 real prompt positions plus 8 virtual positions give 39 prefill cache " +
-      "rows. Emitting three new IDs evaluates only the first two emitted tokens after prefill; the " +
+      "rows. Emitting three IDs evaluates only the first two emitted tokens after prefill; the " +
       "last selected token has not yet been fed back. The final cache length is therefore " +
       "31+8+3−1=41, with each layer's keys shaped [1, 4, 41, 32]. The observed shape and selected " +
       "IDs agree with the intended flow."
@@ -711,14 +711,14 @@ function SoftPromptLesson() {
     <Prose>{
       "The program also compares native cached logits with full recomputation. FP32 execution is " +
       "not bitwise identical: the flat-input route records maximum absolute differences about " +
-      "0.00000668, 0.00126076 and 0.00304818 across its three steps. The recorded greedy IDs agree " +
-      "for this fixture. A separate float64 comparison uses a much tighter numerical tolerance. " +
+      "0.00000668, 0.00126076 and 0.00304818 across its three steps. The saved greedy IDs agree " +
+      "for this diagnostic. A separate float64 comparison uses a much tighter numerical tolerance. " +
       "Different kernel and matrix shapes can change rounding; close scores do not guarantee " +
       "identical argmax near a tie in every possible input."
     }</Prose>
     
     <Prose>{
-      "Materialization needs the same care. The BiLSTM's CPU inference and gradient- enabled paths " +
+      "Materialization needs the same care. The BiLSTM's CPU inference and gradient-enabled paths " +
       "differed by roughly 2.98×10⁻⁸ in prompt entries in an initial diagnosis. Exporting under " +
       "evaluation/no-gradient conditions aligns it with the inference route. A projected-KV batch " +
       "of two versus a materialized single prompt also showed batch-dependent FP32 rounding, " +
@@ -768,8 +768,8 @@ function SoftPromptLesson() {
     <Prose>{
       "Joint prompt/answer tokenization must preserve the prompt prefix, and each complete real " +
       "sequence must fit the declared 64-token limit. Virtual input rows additionally consume " +
-      "positions in the model's context. These runs use a new package/optimizer route and a fresh " +
-      "declared baseline; historical full-model SFT scores are not folded into a paired comparison."
+      "positions in the model's context. These runs use the PEFT route and their own " +
+      "declared baseline; full-model SFT scores from the SFT lesson are not folded into a paired comparison."
     }</Prose>
     
     <SoftExperiment />
@@ -787,7 +787,7 @@ function SoftPromptLesson() {
       "gradients enabled, and AdamW learning rate 0.03. Its betas are (0.9, 0.999), epsilon 10⁻⁸, " +
       "weight decay 0 and global gradient clipping norm 1; the learning rate stays constant. These " +
       "are fixed instructional settings, not recommended optimal hyperparameters. No outcome " +
-      "selects a new rate or seed."
+      "selects a different rate or seed."
     }</Prose>
     
     <Prose>{
@@ -847,9 +847,9 @@ function SoftPromptLesson() {
     <Program file="soft_evaluate.py" />
     
     <Prose>{"The complete reusable "}<code>{"sft_data.py"}</code>{" constructs and audits targets and "}<code>{"sft_evaluate.py"}</code>{
-      " implements all three metrics. Their full source is included; the new wrapper does not " +
+      " implements all three metrics. Their full source is included; the wrapper does not " +
       "silently change their label or EOS conventions. An emitted token ID is interpreted using its " +
-      "recorded emitted length, so it cannot vanish merely because the same ID also appears in " +
+      "stored emitted length, so it cannot vanish merely because the same ID also appears in " +
       "padding storage."
     }</Prose>
     
@@ -877,7 +877,7 @@ function SoftPromptLesson() {
       "every negative and positive example is wrong. Candidate scoring also selects "
     }<code>{"no impact"}</code>{
       " every time. This is exactly the training-majority predictor's classification behavior, not " +
-      "a new class-discrimination success."
+      "a class-discrimination success."
     }</Prose>
     
     <Prose>{
@@ -929,7 +929,7 @@ function SoftPromptLesson() {
       "It does not establish that soft prompts cannot learn sentiment, that small models " +
       "universally fail, or that K/V is inherently better because one NLL is smaller. Learning " +
       "rate, initialization, data balance, model pretraining and task representation are plausible " +
-      "follow-up variables. A new comparison would declare those changes, retain all outcomes and " +
+      "follow-up variables. A follow-up comparison would declare those changes, retain all outcomes and " +
       "keep test data out of selection. Three seeds on one fixed test set do not provide three " +
       "independent samples of the deployment population. Dataset and pretraining provenance also do " +
       "not prove the base has never encountered related text."
@@ -1005,9 +1005,8 @@ function SoftPromptLesson() {
     <H3>{"B. Add two derivative paths"}</H3>
     
     <Prose>{
-      "A prompt row has key derivative [0.3,−0.2] and value derivative [−0.4, 0.1]. Use W_K=[[1, " +
-      "0],[0, 2]] and W_V=[[0, 1],[1, 0]]. Find its prompt derivative and the result of a 0.1 SGD " +
-      "step from p=[0.2, 0.5]."
+      "A prompt row has key derivative [0.3, −0.2] and value derivative [−0.4, 0.1]. Use "}<InlineMath>{"W_K=\\begin{bmatrix}1&0\\\\0&2\\end{bmatrix}"}</InlineMath>{" and "}<InlineMath>{"W_V=\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}"}</InlineMath>{". Find its prompt derivative and the result of a 0.1 SGD " +
+      "step from p = [0.2, 0.5]."
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1016,29 +1015,36 @@ function SoftPromptLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " The key path is [0.3,−0.4], the value path [0.1,−0.4], so p̄=[0.4,−0.8]. The new p is " +
+      " The key path is [0.3, −0.4], the value path [0.1, −0.4], so p̄=[0.4, −0.8]. The updated p is " +
       "[0.16, 0.58]. Updating with only the value path would miss the effect of changing attention " +
       "weights. The fixed projection matrices are used in the derivative without being updated."
     }</Prose>
     </details>
     </section>
     <section className="soft-practice" data-lesson-exercise>
-    <H3>{"C. Is zero memory a no-op?"}</H3>
-    
+        <H3>{"C. When does an added memory row leave the output alone?"}</H3>
+
     <Prose>{
-      "A query has one real key with score 0 and value 6. Add two prefix keys with score 0 and " +
-      "value 0. What output results, and which operation restores 6?"
+      "A query reads two real keys with scores 1 and 0 and scalar values 4 and −2. Compute its " +
+      "output. Then add one prefix row with score 0.5 and value 0. What is the resulting output? At that " +
+      "score, which prefix value would leave the output unchanged, and can any finite score make the " +
+      "zero-value row harmless?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Include every visible key in the softmax denominator."}</Prose>
+    <Prose>{" Write the resulting output as a weighted average of the prefix value and the old output."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " All three weights are 1/3, so output is 2. Removing or masking the extra columns restores " +
-      "the single weight 1 and output 6. Zeroing their values does not remove their two denominator " +
-      "contributions. This conclusion needs no training or model-quality assumption."
+      " Without the prefix the weights are e/(e+1) ≈ 0.731059 and 1/(e+1) ≈ 0.268941, so the " +
+      "output is 4(0.731059) − 2(0.268941) ≈ 2.386351. The prefix weight is " +
+      "√e/(e + 1 + √e) ≈ 0.307196, and the real weights shrink by the same factor 1 − 0.307196. " +
+      "The resulting output is (1 − 0.307196)(2.386351) + 0.307196 × 0 ≈ 1.653274. In general the result " +
+      "is w·v + (1 − w)·2.386351, so it stays at 2.386351 only if the prefix value equals " +
+      "2.386351, or if its weight w is exactly zero. A finite score always gives positive weight, so a " +
+      "zero-value row always pulls the output toward 0; only masking or removing the column restores " +
+      "2.386351."
     }</Prose>
     </details>
     </section>
@@ -1086,93 +1092,108 @@ function SoftPromptLesson() {
     </details>
     </section>
     <section className="soft-practice" data-lesson-exercise>
-    <H3>{"F. Find the row-coupling mistake"}</H3>
-    
+        <H3>{"F. Add a normalization across rows"}</H3>
+
     <Prose>{
-      "A shared rowwise MLP produces four virtual rows. Someone claims that editing latent row 2 " +
-      "must immediately change all four outputs because weights are shared. Give a counterexample " +
-      "and distinguish an optimizer update."
+      "A prompt encoder applies one shared linear map to each of four latent rows, then centres every " +
+      "coordinate across the four rows: it subtracts that coordinate's mean over rows. For one " +
+      "coordinate the shared map gives [1, 2, 3, 6]. Editing latent row 2 changes its value to 5 while " +
+      "the weights stay fixed. Which output rows change? Would they change if the centring instead " +
+      "subtracted each row's mean over its own coordinates?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Hold the network weights fixed during the input edit."}</Prose>
+    <Prose>{" Find every output that reads the edited value, directly or through a statistic."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Let the MLP be the identity on positive inputs. Editing only row 2 changes only output 2; " +
-      "all other rows receive unchanged inputs through unchanged operations. Even a non-identity " +
-      "pointwise MLP has that independence. A loss-driven update to a shared matrix can " +
-      "subsequently change all outputs. The latter does not create cross-row input dependence in " +
-      "the former forward pass."
+      " Before the edit the mean is 3, giving [−2, −1, 0, 3]. After it the values are [1, 2, 5, 6] " +
+      "with mean 3.5, giving [−2.5, −1.5, 1.5, 2.5]: all four rows change, because each output reads " +
+      "the mean over rows. Shared weights did not cause this; the across-row statistic did. With " +
+      "per-row centring, each output uses only its own row, so editing row 2 changes only output 2. " +
+      "An optimizer update to the shared weights is a third case: it can change every row in either " +
+      "design."
     }</Prose>
     </details>
     </section>
     <section className="soft-practice" data-lesson-exercise>
-    <H3>{"G. Trace a backward recurrent influence"}</H3>
-    
+        <H3>{"G. Stack two one-way recurrent layers"}</H3>
+
     <Prose>{
-      "Three latent positions feed a bidirectional LSTM. Explain a path by which editing position 2 " +
-      "affects output 0, and why the same path is absent in a forward-only chain. Must every such " +
-      "derivative be nonzero?"
+      "A prompt encoder has three latent positions. Its first LSTM layer runs forward, 0→1→2. Its " +
+      "second layer reads the first layer's outputs in reverse order, 2→1→0, and its outputs are put " +
+      "back into original order. Can editing position 2 change final output 0? Can editing position 0 " +
+      "change final output 2? What changes if the second layer also runs forward?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Trace the direction that visits 2 before 1 before 0."}</Prose>
+    <Prose>{" Track which first-layer outputs an edit reaches, then which second-layer states read them."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " The backward state from 2 enters the recurrence at 1, then 0; output 0 includes that " +
-      "backward hidden state. A forward-only state at 0 has not visited 2. This is a possible " +
-      "dependency, not a guaranteed nonzero value: weights, saturating gates or downstream " +
-      "projections can make a derivative zero. The explicit fixture observed nonzero coupling under " +
-      "its stated weights."
+      " Editing position 2 changes only the first layer's output 2, because that chain has already " +
+      "passed 0 and 1. The reversed second layer reads output 2 first and carries its state to 1 and " +
+      "then 0, so final output 0 can change. Editing position 0 changes first-layer outputs 0, 1 and " +
+      "2; the second layer reads output 2 at its first step, so final output 2 can change too. Two " +
+      "one-way layers in opposite directions therefore connect every position to every output. If " +
+      "both layers run forward, an edit at 2 cannot reach outputs 0 or 1. These are possible paths, " +
+      "not guaranteed nonzero derivatives: particular weights or saturated gates can still give zero."
     }</Prose>
     </details>
     </section>
     <section className="soft-practice" data-lesson-exercise>
-    <H3>{"H. Move an infix across a causal boundary"}</H3>
-    
+        <H3>{"H. Place trainable rows in an encoder–decoder"}</H3>
+
     <Prose>{
-      "A selected real predictor is at expanded position 4. Two trainable rows sit at positions 6 " +
-      "and 7. Can the loss on that predictor train them? What changes if the model is " +
-      "bidirectional?"
+      "A sequence-to-sequence model has a bidirectional encoder over five source tokens and a causal " +
+      "decoder. The loss is selected only at decoder position 1. Two trainable rows can go in one of " +
+      "three places: (a) after source token 4 in the encoder input; (b) in the decoder input after " +
+      "decoder position 2; (c) as prefix keys and values in every decoder cross-attention layer. " +
+      "Which placements can receive a derivative from that loss?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Differentiate only along allowed attention paths."}</Prose>
+    <Prose>{" For each placement, ask which mask stands between the rows and the decoder query at position 1."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " In the causal decoder the rows are in the predictor's future, so their derivative from that " +
-      "loss is zero at every causal layer. Moving them before position 4 can create a path, subject " +
-      "to the actual operations. Bidirectional visibility can permit later rows to affect position " +
-      "4; check its mask rather than reuse the causal answer. Target maps must be updated when " +
-      "inserting or moving rows."
+      " (a) Yes: the encoder is bidirectional, so the rows can change every encoder output, and " +
+      "cross-attention lets each decoder query read all valid encoder outputs. They must not be " +
+      "masked as padding. (b) No: decoder self-attention is causal, so rows after position 2 are in " +
+      "position 1's future at every layer, and the derivative is exactly zero. (c) Yes: cross-attention " +
+      "has no causal order over its keys, so prefix memory there is visible to every decoder query, " +
+      "including position 1. In (a) and (c) a path exists; the derivative can still be zero for " +
+      "particular weights."
     }</Prose>
     </details>
     </section>
     <section className="soft-practice" data-lesson-exercise>
-    <H3>{"I. Distinguish export from resume"}</H3>
-    
+        <H3>{"I. Choose the files to resume a run"}</H3>
+
     <Prose>{
-      "An encoder with 50,000 parameters produces a 20×64 prompt. How many float32 payload bytes " +
-      "can its materialized input tensor occupy? Can that artifact resume the exact encoder " +
-      "optimization after an interruption?"
+      "An MLP prompt-encoder run is interrupted after update 120 of 300. Its folder holds: (1) a " +
+      "materialized 16×96 float32 prompt; (2) the latent rows and MLP weights; (3) AdamW moments and " +
+      "step count; (4) RNG states; (5) the seeded batch plan; (6) a training-loss log; (7) a manifest " +
+      "with the base revision, tokenizer and template; (8) dev predictions. How many raw payload bytes " +
+      "does item 1 hold? Which items are needed to continue training exactly, and which to serve the " +
+      "task?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Count the exported values, then identify information lost by gφ."}</Prose>
+    <Prose>{" Ask what the optimizer, the random draws and the next batch each depend on."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " It has 1,280 values or 5,120 raw payload bytes, plus serialization metadata. The tensor " +
-      "generally does not determine the encoder parameters that produced it and contains no Adam " +
-      "moments or RNG state. It can reproduce the specified inference input on the matching base; " +
-      "exact training resume requires the separate encoder and optimizer checkpoint."
+      " Item 1 holds 16×96 = 1,536 values, or 6,144 bytes before serialization metadata. Exact " +
+      "resumption needs (2), (3), (4), (5) and (7): the encoder parameters, the optimizer state, the " +
+      "random state, where the run is in its batch plan, and the identities that make the loss mean " +
+      "the same thing. Item 1 can be recomputed from (2) and cannot replace it, because many encoders " +
+      "produce the same prompt. Items 6 and 8 are useful records but not needed. Serving needs (1) " +
+      "and (7) only."
     }</Prose>
     </details>
     </section>
@@ -1199,49 +1220,52 @@ function SoftPromptLesson() {
     </details>
     </section>
     <section className="soft-practice" data-lesson-exercise>
-    <H3>{"K. Diagnose a cache and reload report"}</H3>
-    
+        <H3>{"K. Diagnose a cache report"}</H3>
+
     <Prose>{
       "With 20 real and 4 virtual prefill positions, generation emits 5 tokens but does not " +
-      "evaluate the last emitted token. What cache length is expected? A reload uses a different " +
-      "base checkpoint of the same shape; what does equal shape prove?"
+      "evaluate the last emitted token. What cache length is expected? A buggy loop prepends the four " +
+      "virtual rows again at every decoding call that evaluates a token. What length does it report, " +
+      "and why might its greedy IDs still look plausible?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Count prefill plus the new IDs actually passed through the model."}</Prose>
+    <Prose>{" Count prefill plus the IDs actually passed through the model, then add the repeats."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Expected length is 20+4+5−1=28. A jump of four extra rows at every decoding step suggests " +
-      "repeated prefix insertion. Equal base shape proves only dimensional compatibility. Validate " +
-      "the base/tokenizer identity, materialized state and matched input/output contract before " +
-      "treating changed logits as an adapter serialization defect."
+      " Expected length is 20 + 4 + 5 − 1 = 28. Four decoding calls evaluate a token, so the buggy " +
+      "loop adds 4 × 4 = 16 extra rows: 44. Repeated prefix rows change every later softmax " +
+      "denominator, but if they move probabilities only slightly, the argmax can stay the same for a " +
+      "few steps. Check the cache length and compare cached logits with a full recomputation instead " +
+      "of trusting plausible text."
     }</Prose>
     </details>
     </section>
     <section className="soft-practice" data-lesson-exercise>
-    <H3>{"L. Design the next honest comparison"}</H3>
-    
+        <H3>{"L. Read a balanced split before redesigning"}</H3>
+
     <Prose>{
-      "All three recipes achieve 70% accuracy on a split with 70% majority-class examples. Their " +
-      "NLLs differ. Specify evidence that would distinguish useful classification from majority " +
-      "prediction, and a follow-up that does not tune on these test outcomes."
+      "A balanced test split has 30 negative, 30 no-impact and 30 positive verses. One recipe gets every " +
+      "negative and no-impact verse right but predicts no impact for every positive verse. Compute " +
+      "its accuracy and macro F1. What would you report, and what follow-up avoids tuning on these " +
+      "test outcomes?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Start with each class's predictions, then separate a new hypothesis from a new selection rule."}</Prose>
+    <Prose>{" Build the confusion matrix first; no-impact precision counts the misrouted positives."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Retain full predictions, confusion matrices, per-class and macro F1, valid-label/EOS rates " +
-      "and the training-majority baseline. If every output is majority class, the accuracy does not " +
-      "establish discrimination. One valid follow-up declares a class-balanced training sampler and " +
-      "an unchanged response objective before fitting, with matched record budgets/initialization " +
-      "controls, dev-only selection and a separately held-out evaluation plan. Keep all seeds and " +
-      "failed outcomes. Do not choose the best test NLL and call it a prospective winner, or " +
-      "quietly repeat the old study until accuracy improves."
+      " Accuracy is 60/90 ≈ 0.666667. Negative F1 is 1. No impact has precision 30/60 = 0.5 and " +
+      "recall 1, so F1 = 2(0.5)(1)/1.5 ≈ 0.666667. Positive F1 is 0. Macro F1 is " +
+      "(1 + 0.666667 + 0)/3 ≈ 0.555556. Report the confusion matrix, per-class F1, label validity and " +
+      "a majority baseline (accuracy 30/90 here), not accuracy alone. A follow-up declares one change " +
+      "before fitting, for example more positive examples or a class-balanced sampler, keeps budgets " +
+      "and initialization matched, selects on development data only, evaluates once on a held-out " +
+      "split and keeps every seed and outcome."
     }</Prose>
     </details>
     </section>
@@ -1270,7 +1294,7 @@ function SoftPromptLesson() {
     <li>{""}<a href={"https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture09-peft.pdf"}>{"Stanford CS224N, Winter 2026 parameter-efficient fine-tuning slides"}</a>{
       " give a broad picture of where task parameters can enter a shared model. Use the " +
       "prompt/prefix diagrams after sections 2 and 5, then add the masks and gradient paths that " +
-      "the local programs make explicit. Their scale comparison needs the original model/task " +
+      "the local programs make explicit. Their scale comparison needs its own model/task " +
       "context; no lecture-video viewing is assumed."
     }</li>
     <li>{""}<a href={"https://web.stanford.edu/~jurafsky/slp3/8.pdf"}>{"Speech and Language Processing, chapter 8"}</a>{
@@ -1298,13 +1322,13 @@ function SoftPromptLesson() {
       " develops per-layer prefix state and training-time reparameterization for generation. Its " +
       "encoder/decoder settings and materialization choices matter."
     }</li>
-    <li>{""}<a href={"https://arxiv.org/html/2103.10385v2"}>{"Liu et al.: GPT Understands, Too, revised original P-Tuning"}</a>{
+    <li>{""}<a href={"https://arxiv.org/html/2103.10385v2"}>{"Liu et al.: GPT Understands, Too (the revised P-Tuning paper, v2)"}</a>{
       " supplies the encoder/infix/anchor distinctions and the different frozen versus jointly " +
-      "tuned task settings. The inspected revision is later than its 2021 initial proposal."
+      "tuned task settings. This v2 is a later revision of the 2021 paper."
     }</li>
     <li>{""}<a href={"https://aclanthology.org/2022.acl-short.8/"}>{"Liu et al.: P-Tuning v2"}</a>{
       " studies deep prompt tuning and task heads across its stated NLU tasks, model sizes and " +
-      "configurations; the local token fixture implements the interface without claiming to " +
+      "configurations; the local token example implements the interface without claiming to " +
       "reproduce those quality results."
     }</li>
     <li>{""}<a href={"https://github.com/huggingface/peft/tree/v0.21.2/src/peft"}>{"PEFT 0.21.2 source"}</a>{
@@ -1318,7 +1342,7 @@ function SoftPromptLesson() {
     }</li>
     </ul>
     
-    <Prose>{"The "}<a href={"/learn-code/p-tuning/README.md"}>{"full file index and commands"}</a>{" and "}<a href={"/learn-code/p-tuning/p-tuning.zip"}>{"complete downloadable packet"}</a>{" include seven new programs, the exact "}{"prerequisite/"}<wbr />{"data/"}<wbr />{"evaluation"}{
+    <Prose>{"The "}<a href={"/learn-code/p-tuning/README.md"}>{"full file index and commands"}</a>{" and "}<a href={"/learn-code/p-tuning/p-tuning.zip"}>{"complete downloadable packet"}</a>{" include seven programs, the exact "}{"prerequisite/"}<wbr />{"data/"}<wbr />{"evaluation"}{
       " helpers, observed outputs, selected adapters and the prospective protocol. Large base " +
       "weights are acquired by the pinned downloader; they are not duplicated into every task " +
       "artifact."

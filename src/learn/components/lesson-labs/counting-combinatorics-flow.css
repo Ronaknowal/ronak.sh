@@ -88,3 +88,6 @@
 .counting-flow table.cc-compact th,.counting-flow table.cc-compact td{padding:.35rem .45rem;white-space:normal}
 .counting-flow .cc-wrap-table td,.counting-flow .cc-wrap-table th{white-space:normal}
 .counting-flow .cc-wrap-table{width:100%;min-width:0}
+/* Narrow-viewport containment */
+.counting-lesson p, .counting-lesson li { overflow-wrap: break-word; }
+.counting-flow .cc-ring-row { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }

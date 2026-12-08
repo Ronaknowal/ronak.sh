@@ -1,0 +1,3189 @@
+{
+ "width": 390,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "i": 0,
+   "fig": "An outline marks states that may depend on the edited input.",
+   "label": "Edited input position: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 454,
+    "k": "svg.kv-dependency",
+    "own": true,
+    "txt": "Edit at position 0; causal attention"
+   },
+   "far": []
+  },
+  {
+   "i": 1,
+   "fig": "An outline marks states that may depend on the edited input.",
+   "label": "Unrestricted attention",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 561,
+    "k": "svg.kv-dependency",
+    "own": true,
+    "txt": "Edit at position 3; all-to-all attention"
+   },
+   "far": []
+  },
+  {
+   "i": 2,
+   "fig": "An outline marks states that may depend on the edited input.",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 3,
+   "fig": "Three occupied records, before the append. At the initial qu",
+   "label": "Query x: 0.9803",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 75,
+   "worst": {
+    "gap": 3090,
+    "k": "P.",
+    "own": true,
+    "txt": "Query [-2, 0] reads these keys"
+   },
+   "far": [
+    {
+     "gap": 3090,
+     "k": "P.",
+     "own": true,
+     "txt": "Query [-2, 0] reads these keys"
+    },
+    {
+     "gap": 1449,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "recordq·k / √2weightweighted value0-1.41420.1636[0"
+    },
+    {
+     "gap": 1727,
+     "k": "TR.",
+     "own": true,
+     "txt": "0-1.41420.1636[0.3272, 0]"
+    },
+    {
+     "gap": 1727,
+     "k": "TD.",
+     "own": true,
+     "txt": "-1.4142"
+    },
+    {
+     "gap": 1800,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-1.4142"
+    },
+    {
+     "gap": 1727,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1636"
+    },
+    {
+     "gap": 1800,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.1636"
+    },
+    {
+     "gap": 1727,
+     "k": "TD.",
+     "own": true,
+     "txt": "[0.3272, 0]"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "fig": "Three occupied records, before the append. At the initial qu",
+   "label": "Query y: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 75,
+   "worst": {
+    "gap": 3216,
+    "k": "P.",
+    "own": true,
+    "txt": "Query [0.9803, -2] reads these keys"
+   },
+   "far": [
+    {
+     "gap": 3216,
+     "k": "P.",
+     "own": true,
+     "txt": "Query [0.9803, -2] reads these keys"
+    },
+    {
+     "gap": 1575,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "recordq·k / √2weightweighted value00.69310.7328[1."
+    },
+    {
+     "gap": 1853,
+     "k": "TR.",
+     "own": true,
+     "txt": "00.69310.7328[1.4656, 0]"
+    },
+    {
+     "gap": 1853,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.7328"
+    },
+    {
+     "gap": 1926,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.7328"
+    },
+    {
+     "gap": 1853,
+     "k": "TD.",
+     "own": true,
+     "txt": "[1.4656, 0]"
+    },
+    {
+     "gap": 1878,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[1.4656, 0]"
+    },
+    {
+     "gap": 1715,
+     "k": "TR.",
+     "own": true,
+     "txt": "1-1.41420.0891[0, 0.1781]"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "fig": "Three occupied records, before the append. At the initial qu",
+   "label": "Record 0 value x: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 31,
+   "worst": {
+    "gap": 2464,
+    "k": "SPAN.kv-number",
+    "own": true,
+    "txt": "-2"
+   },
+   "far": [
+    {
+     "gap": 2293,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1the · 0-20cat · 102sat · 211"
+    },
+    {
+     "gap": 2446,
+     "k": "TR.",
+     "own": true,
+     "txt": "the · 0-20"
+    },
+    {
+     "gap": 2446,
+     "k": "TD. ",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 2464,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 1649,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "recordq·k / √2weightweighted value00.69310.4[-0.8,"
+    },
+    {
+     "gap": 1831,
+     "k": "TR.",
+     "own": true,
+     "txt": "00.69310.4[-0.8, 0]"
+    },
+    {
+     "gap": 1831,
+     "k": "TD.",
+     "own": true,
+     "txt": "[-0.8, 0]"
+    },
+    {
+     "gap": 1856,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[-0.8, 0]"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "fig": "Three occupied records, before the append. At the initial qu",
+   "label": "All values equal [1, 0.5]",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 26,
+   "worst": {
+    "gap": 2553,
+    "k": "TR.",
+    "own": true,
+    "txt": "the · 010.5"
+   },
+   "far": [
+    {
+     "gap": 2400,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1the · 010.5cat · 110.5sat · 210.5"
+    },
+    {
+     "gap": 2553,
+     "k": "TR.",
+     "own": true,
+     "txt": "the · 010.5"
+    },
+    {
+     "gap": 2477,
+     "k": "TR.",
+     "own": true,
+     "txt": "cat · 110.5"
+    },
+    {
+     "gap": 2401,
+     "k": "TR.",
+     "own": true,
+     "txt": "sat · 210.5"
+    },
+    {
+     "gap": 1756,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "recordq·k / √2weightweighted value00.69310.4[0.4, "
+    },
+    {
+     "gap": 1938,
+     "k": "TR.",
+     "own": true,
+     "txt": "00.69310.4[0.4, 0.2]"
+    },
+    {
+     "gap": 1938,
+     "k": "TD.",
+     "own": true,
+     "txt": "[0.4, 0.2]"
+    },
+    {
+     "gap": 1963,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[0.4, 0.2]"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "fig": "Three occupied records, before the append. At the initial qu",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 8,
+   "fig": "The new projected record is written at position 3 before a r",
+   "label": "OperationBefore appendWrite position 3Read occupie",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 17,
+   "worst": {
+    "gap": 2167,
+    "k": "P.",
+    "own": true,
+    "txt": "Before append: 3 occupied / 6 allocated"
+   },
+   "far": [
+    {
+     "gap": 2167,
+     "k": "P.",
+     "own": true,
+     "txt": "Before append: 3 occupied / 6 allocated"
+    },
+    {
+     "gap": 2096,
+     "k": "DIV.",
+     "own": true,
+     "txt": "012345"
+    },
+    {
+     "gap": 1467,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c10101012113unusedunused4unusedunused5unusedu"
+    },
+    {
+     "gap": 1620,
+     "k": "TR.",
+     "own": true,
+     "txt": "3unusedunused"
+    },
+    {
+     "gap": 734,
+     "k": "TR.",
+     "own": true,
+     "txt": "3unusedunused"
+    },
+    {
+     "gap": 2167,
+     "k": "P.",
+     "own": true,
+     "txt": "After append: 4 occupied / 6 allocated"
+    },
+    {
+     "gap": 2096,
+     "k": "DIV.",
+     "own": true,
+     "txt": "012345"
+    },
+    {
+     "gap": 1467,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c10101012113-104unusedunused5unusedunused"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "fig": "The new projected record is written at position 3 before a r",
+   "label": "New key x: -1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 14,
+   "worst": {
+    "gap": 1792,
+    "k": "SPAN.kv-number",
+    "own": true,
+    "txt": "-2"
+   },
+   "far": [
+    {
+     "gap": 1622,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c10101012113-204unusedunused5unusedunused"
+    },
+    {
+     "gap": 1774,
+     "k": "TR.",
+     "own": true,
+     "txt": "3-20"
+    },
+    {
+     "gap": 1774,
+     "k": "TD.kv-selected ",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 1792,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 1622,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c10101012113204unusedunused5unusedunused"
+    },
+    {
+     "gap": 1774,
+     "k": "TR.",
+     "own": true,
+     "txt": "320"
+    },
+    {
+     "gap": 1774,
+     "k": "TD.kv-selected ",
+     "own": true,
+     "txt": "2"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "fig": "The new projected record is written at position 3 before a r",
+   "label": "New value x: -1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 14,
+   "worst": {
+    "gap": 1084,
+    "k": "SPAN.kv-number",
+    "own": true,
+    "txt": "-2"
+   },
+   "far": [
+    {
+     "gap": 913,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c10201022113-214unusedunused5unusedunused"
+    },
+    {
+     "gap": 1066,
+     "k": "TR.",
+     "own": true,
+     "txt": "3-21"
+    },
+    {
+     "gap": 1066,
+     "k": "TD.kv-selected ",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 1084,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 913,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c10201022113214unusedunused5unusedunused"
+    },
+    {
+     "gap": 1066,
+     "k": "TR.",
+     "own": true,
+     "txt": "321"
+    },
+    {
+     "gap": 1066,
+     "k": "TD.kv-selected ",
+     "own": true,
+     "txt": "2"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "fig": "The new projected record is written at position 3 before a r",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 12,
+   "fig": "Read permission requires both a valid stored key and key pos",
+   "label": "Past length P: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 35,
+   "worst": {
+    "gap": 1437,
+    "k": "P.",
+    "own": true,
+    "txt": "2 query rows × 8 physical key slots"
+   },
+   "far": [
+    {
+     "gap": 1389,
+     "k": "P.",
+     "own": true,
+     "txt": "2 query rows × 4 physical key slots"
+    },
+    {
+     "gap": 1039,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowkey 0key 1key 2key 3query 0read×××query 1readre"
+    },
+    {
+     "gap": 1145,
+     "k": "TR.",
+     "own": true,
+     "txt": "query 0read×××"
+    },
+    {
+     "gap": 1040,
+     "k": "TR.",
+     "own": true,
+     "txt": "query 1readread××"
+    },
+    {
+     "gap": 1437,
+     "k": "P.",
+     "own": true,
+     "txt": "2 query rows × 8 physical key slots"
+    },
+    {
+     "gap": 1087,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowkey 0key 1key 2key 3key 4key 5key 6key 7query 4"
+    },
+    {
+     "gap": 1299,
+     "k": "TR.",
+     "own": true,
+     "txt": "rowkey 0key 1key 2key 3key 4key 5key 6key 7"
+    },
+    {
+     "gap": 1193,
+     "k": "TR.",
+     "own": true,
+     "txt": "query 4readreadreadreadread×××"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "fig": "Read permission requires both a valid stored key and key pos",
+   "label": "New query rows T: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 25,
+   "worst": {
+    "gap": 1808,
+    "k": "P.",
+    "own": true,
+    "txt": "3 query rows × 8 physical key slots"
+   },
+   "far": [
+    {
+     "gap": 1319,
+     "k": "P.",
+     "own": true,
+     "txt": "1 query rows × 6 physical key slots"
+    },
+    {
+     "gap": 1075,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowkey 0key 1key 2key 3key 4key 5query 3readreadre"
+    },
+    {
+     "gap": 1076,
+     "k": "TR.",
+     "own": true,
+     "txt": "query 3readreadreadread××"
+    },
+    {
+     "gap": 1808,
+     "k": "P.",
+     "own": true,
+     "txt": "3 query rows × 8 physical key slots"
+    },
+    {
+     "gap": 1352,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowkey 0key 1key 2key 3key 4key 5key 6key 7query 3"
+    },
+    {
+     "gap": 1670,
+     "k": "TR.",
+     "own": true,
+     "txt": "rowkey 0key 1key 2key 3key 4key 5key 6key 7"
+    },
+    {
+     "gap": 1564,
+     "k": "TR.",
+     "own": true,
+     "txt": "query 3readreadreadread××××"
+    },
+    {
+     "gap": 1458,
+     "k": "TR.",
+     "own": true,
+     "txt": "query 4readreadreadreadread×××"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "fig": "Read permission requires both a valid stored key and key pos",
+   "label": "Permission ruleOffset causalWrong upper-left trian",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 10,
+   "worst": {
+    "gap": 1446,
+    "k": "TR.",
+    "own": true,
+    "txt": "query 3read××××××"
+   },
+   "far": [
+    {
+     "gap": 1340,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowkey 0key 1key 2key 3key 4key 5key 6query 3read×"
+    },
+    {
+     "gap": 1446,
+     "k": "TR.",
+     "own": true,
+     "txt": "query 3read××××××"
+    },
+    {
+     "gap": 1341,
+     "k": "TR.",
+     "own": true,
+     "txt": "query 4readread×××××"
+    },
+    {
+     "gap": 672,
+     "k": "TR.",
+     "own": true,
+     "txt": "3[0, 1][1.7293, -0.7293]"
+    },
+    {
+     "gap": 672,
+     "k": "TD.",
+     "own": true,
+     "txt": "[0, 1]"
+    },
+    {
+     "gap": 746,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[0, 1]"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "fig": "Read permission requires both a valid stored key and key pos",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 16,
+   "fig": "Allocated tail rows exist physically but are not request his",
+   "label": "Unused-slot value: 20",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 28,
+   "worst": {
+    "gap": 1363,
+    "k": "SPAN.kv-number",
+    "own": true,
+    "txt": "-50"
+   },
+   "far": [
+    {
+     "gap": 1269,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c10201022113-1140.50.55-50-506-50-50"
+    },
+    {
+     "gap": 1345,
+     "k": "TR.",
+     "own": true,
+     "txt": "5-50-50"
+    },
+    {
+     "gap": 1345,
+     "k": "TD. kv-invalid",
+     "own": true,
+     "txt": "-50"
+    },
+    {
+     "gap": 1363,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-50"
+    },
+    {
+     "gap": 1345,
+     "k": "TD. kv-invalid",
+     "own": true,
+     "txt": "-50"
+    },
+    {
+     "gap": 1363,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-50"
+    },
+    {
+     "gap": 1269,
+     "k": "TR.",
+     "own": true,
+     "txt": "6-50-50"
+    },
+    {
+     "gap": 1269,
+     "k": "TD. kv-invalid",
+     "own": true,
+     "txt": "-50"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "fig": "Allocated tail rows exist physically but are not request his",
+   "label": "Omit occupied-length validity mask",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 22,
+   "worst": {
+    "gap": 1412,
+    "k": "TR.",
+    "own": true,
+    "txt": "52020"
+   },
+   "far": [
+    {
+     "gap": 1336,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c10201022113-1140.50.55202062020"
+    },
+    {
+     "gap": 1412,
+     "k": "TR.",
+     "own": true,
+     "txt": "52020"
+    },
+    {
+     "gap": 1412,
+     "k": "TD. ",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 1412,
+     "k": "TD. ",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 1336,
+     "k": "TR.",
+     "own": true,
+     "txt": "62020"
+    },
+    {
+     "gap": 1336,
+     "k": "TD. ",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 1336,
+     "k": "TD. ",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 1072,
+     "k": "DIV.kv-bar-track ",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "fig": "Allocated tail rows exist physically but are not request his",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 19,
+   "fig": "Executed random TinyLM: two requests, three layers, model wi",
+   "label": "Inspect layerLayer 1Layer 2Layer 3",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 20,
+   "fig": "Executed random TinyLM: two requests, three layers, model wi",
+   "label": "Recorded schedule[8][1, 1, 1, 1, 1, 1, 1, 1][3, 2,",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 18,
+   "worst": {
+    "gap": 1021,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "[8]"
+   },
+   "far": [
+    {
+     "gap": 947,
+     "k": "TR.",
+     "own": true,
+     "txt": "chunk lengths[8]"
+    },
+    {
+     "gap": 947,
+     "k": "TD.",
+     "own": true,
+     "txt": "[8]"
+    },
+    {
+     "gap": 1021,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[8]"
+    },
+    {
+     "gap": 947,
+     "k": "TR.",
+     "own": true,
+     "txt": "chunk lengths[1, 1, 1, 1, 1, 1, 1, 1]"
+    },
+    {
+     "gap": 947,
+     "k": "TD.",
+     "own": true,
+     "txt": "[1, 1, 1, 1, 1, 1, 1, 1]"
+    },
+    {
+     "gap": 973,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[1, 1, 1, 1, 1, 1, 1, 1]"
+    },
+    {
+     "gap": 713,
+     "k": "TR.",
+     "own": true,
+     "txt": "maximum absolute logit error5.551e-16"
+    },
+    {
+     "gap": 713,
+     "k": "TD.",
+     "own": true,
+     "txt": "5.551e-16"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "fig": "Executed random TinyLM: two requests, three layers, model wi",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 22,
+   "fig": "Actual Pythia14M, CPU FP32, same frozen inputs. The six cach",
+   "label": "Prompt tokens83296",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 75,
+   "worst": {
+    "gap": 5047,
+    "k": "P.",
+    "own": true,
+    "txt": "Recorded Alice prompt IDs · positions 0–7 of 32"
+   },
+   "far": [
+    {
+     "gap": 5047,
+     "k": "P.",
+     "own": true,
+     "txt": "Recorded Alice prompt IDs · positions 0–7 of 32"
+    },
+    {
+     "gap": 3611,
+     "k": "DIV.kv-token  kv-selected",
+     "own": true,
+     "txt": "position 0562"
+    },
+    {
+     "gap": 3627,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "562"
+    },
+    {
+     "gap": 3611,
+     "k": "DIV.kv-token  ",
+     "own": true,
+     "txt": "position 113"
+    },
+    {
+     "gap": 3627,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "13"
+    },
+    {
+     "gap": 3486,
+     "k": "DIV.kv-token  ",
+     "own": true,
+     "txt": "position 2703"
+    },
+    {
+     "gap": 3501,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "703"
+    },
+    {
+     "gap": 3486,
+     "k": "DIV.kv-token  ",
+     "own": true,
+     "txt": "position 3369"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "fig": "Actual Pythia14M, CPU FP32, same frozen inputs. The six cach",
+   "label": "Execution routefulldynamicstatic",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 43,
+   "worst": {
+    "gap": 4023,
+    "k": "P.kv-arrow",
+    "own": true,
+    "txt": "these fixed prompt IDs → static execution → select"
+   },
+   "far": [
+    {
+     "gap": 3032,
+     "k": "P.kv-arrow",
+     "own": true,
+     "txt": "these fixed prompt IDs → full execution → selected"
+    },
+    {
+     "gap": 1944,
+     "k": "P.",
+     "own": true,
+     "txt": "Full recomputation retains no past-key/value paylo"
+    },
+    {
+     "gap": 1411,
+     "k": "TR.",
+     "own": true,
+     "txt": "maximum absolute error0"
+    },
+    {
+     "gap": 1224,
+     "k": "TR.",
+     "own": true,
+     "txt": "maximum relative error0"
+    },
+    {
+     "gap": 899,
+     "k": "TR.",
+     "own": true,
+     "txt": "elementwise criterionpassed (full reference)"
+    },
+    {
+     "gap": 899,
+     "k": "TD.",
+     "own": true,
+     "txt": "passed (full reference)"
+    },
+    {
+     "gap": 925,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "passed (full reference)"
+    },
+    {
+     "gap": 713,
+     "k": "TR.",
+     "own": true,
+     "txt": "elements outside criterion0"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "fig": "Actual Pythia14M, CPU FP32, same frozen inputs. The six cach",
+   "label": "Recorded input position: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 5264,
+    "k": "DIV.kv-token  ",
+    "own": true,
+    "txt": "position 02422"
+   },
+   "far": [
+    {
+     "gap": 5264,
+     "k": "DIV.kv-token  ",
+     "own": true,
+     "txt": "position 02422"
+    },
+    {
+     "gap": 4887,
+     "k": "DIV.kv-token  kv-selected",
+     "own": true,
+     "txt": "position 711870"
+    },
+    {
+     "gap": 4608,
+     "k": "P.",
+     "own": true,
+     "txt": "Input position 7: ID 11870, tokenizer piece Ġtired"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "fig": "Actual Pythia14M, CPU FP32, same frozen inputs. The six cach",
+   "label": "Recorded output index: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 4127,
+    "k": "DIV.kv-token  ",
+    "own": true,
+    "txt": "position 015"
+   },
+   "far": [
+    {
+     "gap": 4127,
+     "k": "DIV.kv-token  ",
+     "own": true,
+     "txt": "position 015"
+    },
+    {
+     "gap": 3749,
+     "k": "DIV.kv-token  kv-selected",
+     "own": true,
+     "txt": "position 72119"
+    },
+    {
+     "gap": 3573,
+     "k": "P.",
+     "own": true,
+     "txt": "Output step 8: ID 2119; recorded top-two margin 0."
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "fig": "Actual Pythia14M, CPU FP32, same frozen inputs. The six cach",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 27,
+   "fig": "Analytic counts, not elapsed time or a hardware FLOP counter",
+   "label": "Prompt P: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 66,
+   "worst": {
+    "gap": 4316,
+    "k": "svg.kv-work-drawing",
+    "own": true,
+    "txt": "Full-prefix projection rows: rows per call [32, 33"
+   },
+   "far": [
+    {
+     "gap": 3446,
+     "k": "svg.kv-work-drawing",
+     "own": true,
+     "txt": "Full-prefix projection rows: rows per call [1, 2, "
+    },
+    {
+     "gap": 2608,
+     "k": "svg.kv-work-drawing",
+     "own": true,
+     "txt": "Cached projection rows: rows per call [1, 1, 1, 1]"
+    },
+    {
+     "gap": 2141,
+     "k": "P.",
+     "own": true,
+     "txt": "First full/prefill attention · 1 legal pairs"
+    },
+    {
+     "gap": 1966,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc00●"
+    },
+    {
+     "gap": 2042,
+     "k": "TR.",
+     "own": true,
+     "txt": "rowc0"
+    },
+    {
+     "gap": 1966,
+     "k": "TR.",
+     "own": true,
+     "txt": "0●"
+    },
+    {
+     "gap": 1058,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "callfull trianglecache1112323634104"
+    },
+    {
+     "gap": 1331,
+     "k": "TR.",
+     "own": true,
+     "txt": "111"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "fig": "Analytic counts, not elapsed time or a hardware FLOP counter",
+   "label": "Emitted outputs G: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 152,
+   "worst": {
+    "gap": 7839,
+    "k": "svg.kv-work-drawing",
+    "own": true,
+    "txt": "Full-prefix projection rows: rows per call [3, 4, "
+   },
+   "far": [
+    {
+     "gap": 3543,
+     "k": "svg.kv-work-drawing",
+     "own": true,
+     "txt": "Full-prefix projection rows: rows per call [3]"
+    },
+    {
+     "gap": 2849,
+     "k": "svg.kv-work-drawing",
+     "own": true,
+     "txt": "Cached projection rows: rows per call [3]"
+    },
+    {
+     "gap": 1185,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "callfull trianglecache166"
+    },
+    {
+     "gap": 7839,
+     "k": "svg.kv-work-drawing",
+     "own": true,
+     "txt": "Full-prefix projection rows: rows per call [3, 4, "
+    },
+    {
+     "gap": 5657,
+     "k": "svg.kv-work-drawing",
+     "own": true,
+     "txt": "Cached projection rows: rows per call [3, 1, 1, 1,"
+    },
+    {
+     "gap": 1185,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "callfull trianglecache1662104315542165287636874598"
+    },
+    {
+     "gap": 3903,
+     "k": "TR.",
+     "own": true,
+     "txt": "2104"
+    },
+    {
+     "gap": 3813,
+     "k": "TR.",
+     "own": true,
+     "txt": "3155"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "fig": "Analytic counts, not elapsed time or a hardware FLOP counter",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 30,
+   "fig": "One warmup plus five cyclically ordered measured repetitions",
+   "label": "Plot measurementtotalprefilldecode",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 3984,
+    "k": "P.",
+    "own": true,
+    "txt": "Prompt 8 · prefill milliseconds"
+   },
+   "far": [
+    {
+     "gap": 3984,
+     "k": "P.",
+     "own": true,
+     "txt": "Prompt 8 · prefill milliseconds"
+    },
+    {
+     "gap": 3684,
+     "k": "svg.",
+     "own": true,
+     "txt": "All 15 timings at prompt 8"
+    },
+    {
+     "gap": 3364,
+     "k": "P.",
+     "own": true,
+     "txt": "Prompt 32 · prefill milliseconds"
+    },
+    {
+     "gap": 3063,
+     "k": "svg.",
+     "own": true,
+     "txt": "All 15 timings at prompt 32"
+    },
+    {
+     "gap": 2743,
+     "k": "P.",
+     "own": true,
+     "txt": "Prompt 96 · prefill milliseconds"
+    },
+    {
+     "gap": 2442,
+     "k": "svg.",
+     "own": true,
+     "txt": "All 15 timings at prompt 96"
+    },
+    {
+     "gap": 3984,
+     "k": "P.",
+     "own": true,
+     "txt": "Prompt 8 · decode milliseconds"
+    },
+    {
+     "gap": 3684,
+     "k": "svg.",
+     "own": true,
+     "txt": "All 15 timings at prompt 8"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "fig": "One warmup plus five cyclically ordered measured repetitions",
+   "label": "Detailed prompt83296",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 62,
+   "worst": {
+    "gap": 3838,
+    "k": "svg.",
+    "own": true,
+    "txt": "All 15 timings at prompt 8"
+   },
+   "far": [
+    {
+     "gap": 3838,
+     "k": "svg.",
+     "own": true,
+     "txt": "All 15 timings at prompt 8"
+    },
+    {
+     "gap": 3217,
+     "k": "svg.",
+     "own": true,
+     "txt": "All 15 timings at prompt 32"
+    },
+    {
+     "gap": 2277,
+     "k": "P.",
+     "own": true,
+     "txt": "Exact repeat 1 at prompt 32"
+    },
+    {
+     "gap": 1786,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "armconstruction msprefill ms7 decode calls mstotal"
+    },
+    {
+     "gap": 1968,
+     "k": "TR.",
+     "own": true,
+     "txt": "full0.00118.941448.071957.0144"
+    },
+    {
+     "gap": 1968,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0011"
+    },
+    {
+     "gap": 1993,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.0011"
+    },
+    {
+     "gap": 1968,
+     "k": "TD.",
+     "own": true,
+     "txt": "8.9414"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "fig": "One warmup plus five cyclically ordered measured repetitions",
+   "label": "Detailed repeat index: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 32,
+   "worst": {
+    "gap": 4032,
+    "k": "svg.",
+    "own": true,
+    "txt": "All 15 timings at prompt 8"
+   },
+   "far": [
+    {
+     "gap": 4032,
+     "k": "svg.",
+     "own": true,
+     "txt": "All 15 timings at prompt 8"
+    },
+    {
+     "gap": 2471,
+     "k": "P.",
+     "own": true,
+     "txt": "Exact repeat 5 at prompt 8"
+    },
+    {
+     "gap": 1981,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "armconstruction msprefill ms7 decode calls mstotal"
+    },
+    {
+     "gap": 2162,
+     "k": "TR.",
+     "own": true,
+     "txt": "dynamic0.184910.453475.348785.987"
+    },
+    {
+     "gap": 2162,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1849"
+    },
+    {
+     "gap": 2188,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.1849"
+    },
+    {
+     "gap": 2162,
+     "k": "TD.",
+     "own": true,
+     "txt": "10.4534"
+    },
+    {
+     "gap": 2188,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "10.4534"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "fig": "One warmup plus five cyclically ordered measured repetitions",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 34,
+   "fig": "Same occupied records, different allocation rules. Page-tail",
+   "label": "Request A length: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 61,
+   "worst": {
+    "gap": 4651,
+    "k": "P.",
+    "own": true,
+    "txt": "Request A: 12 occupied / 12 allocated"
+   },
+   "far": [
+    {
+     "gap": 3172,
+     "k": "P.",
+     "own": true,
+     "txt": "Request A: 1 occupied / 1 allocated"
+    },
+    {
+     "gap": 3102,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2410,
+     "k": "P.",
+     "own": true,
+     "txt": "Request A: 1 occupied / 8 allocated"
+    },
+    {
+     "gap": 2288,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2340,
+     "k": "SPAN.kv-invalid ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2340,
+     "k": "SPAN.kv-invalid ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1595,
+     "k": "P.",
+     "own": true,
+     "txt": "Request A: 1 occupied / 4 allocated"
+    },
+    {
+     "gap": 1525,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "fig": "Same occupied records, different allocation rules. Page-tail",
+   "label": "Request B length: 5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 55,
+   "worst": {
+    "gap": 4531,
+    "k": "P.",
+    "own": true,
+    "txt": "Request B: 12 occupied / 12 allocated"
+   },
+   "far": [
+    {
+     "gap": 3051,
+     "k": "P.",
+     "own": true,
+     "txt": "Request B: 1 occupied / 1 allocated"
+    },
+    {
+     "gap": 2981,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2238,
+     "k": "P.",
+     "own": true,
+     "txt": "Request B: 1 occupied / 8 allocated"
+    },
+    {
+     "gap": 2115,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2167,
+     "k": "SPAN.kv-invalid ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2167,
+     "k": "SPAN.kv-invalid ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1475,
+     "k": "P.",
+     "own": true,
+     "txt": "Request B: 1 occupied / 4 allocated"
+    },
+    {
+     "gap": 1404,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "fig": "Same occupied records, different allocation rules. Page-tail",
+   "label": "Request C length: 8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 58,
+   "worst": {
+    "gap": 4410,
+    "k": "P.",
+    "own": true,
+    "txt": "Request C: 12 occupied / 12 allocated"
+   },
+   "far": [
+    {
+     "gap": 2931,
+     "k": "P.",
+     "own": true,
+     "txt": "Request C: 1 occupied / 1 allocated"
+    },
+    {
+     "gap": 2860,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2117,
+     "k": "P.",
+     "own": true,
+     "txt": "Request C: 1 occupied / 8 allocated"
+    },
+    {
+     "gap": 1995,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2047,
+     "k": "SPAN.kv-invalid ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2047,
+     "k": "SPAN.kv-invalid ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1354,
+     "k": "P.",
+     "own": true,
+     "txt": "Request C: 1 occupied / 4 allocated"
+    },
+    {
+     "gap": 1284,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "fig": "Same occupied records, different allocation rules. Page-tail",
+   "label": "Static capacity: 8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 64,
+   "worst": {
+    "gap": 5704,
+    "k": "P.",
+    "own": true,
+    "txt": "Request A: 1 occupied / 1 allocated"
+   },
+   "far": [
+    {
+     "gap": 5704,
+     "k": "P.",
+     "own": true,
+     "txt": "Request A: 1 occupied / 1 allocated"
+    },
+    {
+     "gap": 5633,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 5508,
+     "k": "P.",
+     "own": true,
+     "txt": "2 required records have no allocated slot"
+    },
+    {
+     "gap": 5337,
+     "k": "DIV.kv-token kv-invalid ",
+     "own": true,
+     "txt": "position 1record 1unallocated"
+    },
+    {
+     "gap": 5392,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "record 1"
+    },
+    {
+     "gap": 5172,
+     "k": "DIV.kv-token kv-invalid ",
+     "own": true,
+     "txt": "position 2record 2unallocated"
+    },
+    {
+     "gap": 5227,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "record 2"
+    },
+    {
+     "gap": 5048,
+     "k": "P.",
+     "own": true,
+     "txt": "Request B: 1 occupied / 1 allocated"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "fig": "Same occupied records, different allocation rules. Page-tail",
+   "label": "Page size: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 31,
+   "worst": {
+    "gap": 2278,
+    "k": "P.",
+    "own": true,
+    "txt": "Blocks of 8"
+   },
+   "far": [
+    {
+     "gap": 2174,
+     "k": "P.",
+     "own": true,
+     "txt": "Blocks of 1"
+    },
+    {
+     "gap": 1979,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1979,
+     "k": "SPAN. kv-page-start",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1979,
+     "k": "SPAN. kv-page-start",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1784,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1784,
+     "k": "SPAN. kv-page-start",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1784,
+     "k": "SPAN. kv-page-start",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1784,
+     "k": "SPAN. kv-page-start",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "fig": "Same occupied records, different allocation rules. Page-tail",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 40,
+   "fig": "Hypothetical per-device budget, not a measured 70B deploymen",
+   "label": "Simultaneous requests: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 19,
+   "worst": {
+    "gap": 1794,
+    "k": "DIV.kv-bar-track kv-signed",
+    "own": true,
+    "txt": ""
+   },
+   "far": [
+    {
+     "gap": 1794,
+     "k": "DIV.kv-bar-track kv-signed",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1696,
+     "k": "DIV.kv-bar-track kv-signed",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1690,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "5.75"
+    },
+    {
+     "gap": 1794,
+     "k": "DIV.kv-bar-track kv-signed",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1696,
+     "k": "DIV.kv-bar-track kv-signed",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1690,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-8"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "fig": "Hypothetical per-device budget, not a measured 70B deploymen",
+   "label": "Stored tokens / request: 8192",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 34,
+   "worst": {
+    "gap": 1960,
+    "k": "DIV.kv-bar-track kv-signed",
+    "own": true,
+    "txt": ""
+   },
+   "far": [
+    {
+     "gap": 1960,
+     "k": "DIV.kv-bar-track kv-signed",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1954,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.3125"
+    },
+    {
+     "gap": 1862,
+     "k": "DIV.kv-bar-track kv-signed",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1856,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "6.6875"
+    },
+    {
+     "gap": 1191,
+     "k": "TR.",
+     "own": true,
+     "txt": "global cache / request GiB0.3125"
+    },
+    {
+     "gap": 1191,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.3125"
+    },
+    {
+     "gap": 1361,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.3125"
+    },
+    {
+     "gap": 957,
+     "k": "TR.",
+     "own": true,
+     "txt": "cache / device / request GiB0.1563"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "fig": "Hypothetical per-device budget, not a measured 70B deploymen",
+   "label": "Device capacity GiB: 24",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 23,
+   "worst": {
+    "gap": 2533,
+    "k": "P.",
+    "own": true,
+    "txt": "Each device · available capacity 12 GiB; −24 to +2"
+   },
+   "far": [
+    {
+     "gap": 2533,
+     "k": "P.",
+     "own": true,
+     "txt": "Each device · available capacity 12 GiB; −24 to +2"
+    },
+    {
+     "gap": 2029,
+     "k": "DIV.kv-bar-track kv-signed",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2022,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-7.5"
+    },
+    {
+     "gap": 653,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "quantityvalueKV heads owned by each device4global "
+    },
+    {
+     "gap": 840,
+     "k": "TR.",
+     "own": true,
+     "txt": "maximum requests under this budget0"
+    },
+    {
+     "gap": 654,
+     "k": "TR.",
+     "own": true,
+     "txt": "signed remaining GiB-7.5"
+    },
+    {
+     "gap": 654,
+     "k": "TD.",
+     "own": true,
+     "txt": "-7.5"
+    },
+    {
+     "gap": 775,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-7.5"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "fig": "Hypothetical per-device budget, not a measured 70B deploymen",
+   "label": "Replicate all eight KV heads on both devices",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 9,
+   "worst": {
+    "gap": 2254,
+    "k": "DIV.kv-bar-track kv-signed",
+    "own": true,
+    "txt": ""
+   },
+   "far": [
+    {
+     "gap": 2254,
+     "k": "DIV.kv-bar-track kv-signed",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2156,
+     "k": "DIV.kv-bar-track kv-signed",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 780,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "quantityvalueKV heads owned by each device8global "
+    },
+    {
+     "gap": 1719,
+     "k": "TR.",
+     "own": true,
+     "txt": "KV heads owned by each device8"
+    },
+    {
+     "gap": 1250,
+     "k": "TR.",
+     "own": true,
+     "txt": "cache / device / request GiB2.5"
+    },
+    {
+     "gap": 968,
+     "k": "TR.",
+     "own": true,
+     "txt": "maximum requests under this budget2"
+    },
+    {
+     "gap": 968,
+     "k": "TD.",
+     "own": true,
+     "txt": "2"
+    },
+    {
+     "gap": 781,
+     "k": "TR.",
+     "own": true,
+     "txt": "signed remaining GiB2"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "fig": "Hypothetical per-device budget, not a measured 70B deploymen",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 45,
+   "fig": "Four query readers retain their identities while stored head",
+   "label": "Stored KV heads4 · MHA2 · GQA1 · MQA",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 619,
+    "k": "svg.kv-dependency",
+    "own": true,
+    "txt": "4 query heads connect to 4 KV heads"
+   },
+   "far": []
+  },
+  {
+   "i": 46,
+   "fig": "Four query readers retain their identities while stored head",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 47,
+   "fig": "A changed earlier input can affect every later hidden row. R",
+   "label": "Edited position: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 9,
+   "worst": {
+    "gap": 981,
+    "k": "DIV.kv-token kv-invalid kv-selecte",
+    "own": true,
+    "txt": "position 0new IDinvalid / recompute"
+   },
+   "far": [
+    {
+     "gap": 981,
+     "k": "DIV.kv-token kv-invalid kv-selecte",
+     "own": true,
+     "txt": "position 0new IDinvalid / recompute"
+    },
+    {
+     "gap": 816,
+     "k": "DIV.kv-token kv-invalid ",
+     "own": true,
+     "txt": "position 1catinvalid / recompute"
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "fig": "A changed earlier input can affect every later hidden row. R",
+   "label": "Replace with the identical ID",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 629,
+    "k": "DIV.kv-token  kv-selected",
+    "own": true,
+    "txt": "position 1cat"
+   },
+   "far": []
+  },
+  {
+   "i": 49,
+   "fig": "A changed earlier input can affect every later hidden row. R",
+   "label": "Change model or adapter identity",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 1200,
+    "k": "DIV.kv-token kv-invalid ",
+    "own": true,
+    "txt": "position 0theinvalid / recompute"
+   },
+   "far": [
+    {
+     "gap": 1200,
+     "k": "DIV.kv-token kv-invalid ",
+     "own": true,
+     "txt": "position 0theinvalid / recompute"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "fig": "A changed earlier input can affect every later hidden row. R",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 51,
+   "fig": "The query is at logical position 3, the stored key at positi",
+   "label": "Angle θ in degrees: 30",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 27,
+   "worst": {
+    "gap": 2054,
+    "k": "P.",
+    "own": true,
+    "txt": "θ = 60° · physical destination 4"
+   },
+   "far": [
+    {
+     "gap": 2001,
+     "k": "P.",
+     "own": true,
+     "txt": "θ = 0° · physical destination 4"
+    },
+    {
+     "gap": 1409,
+     "k": "svg.kv-vector",
+     "own": true,
+     "txt": "θ = 0° · physical destination 4; equal coordinate "
+    },
+    {
+     "gap": 905,
+     "k": "DIV.kv-legend",
+     "own": true,
+     "txt": "query R(3θ)[1,0]: [1, 0]stored key R(θ)[1,0]: [1, "
+    },
+    {
+     "gap": 1148,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "query R(3θ)[1,0]: [1, 0]"
+    },
+    {
+     "gap": 1026,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "stored key R(θ)[1,0]: [1, 0]"
+    },
+    {
+     "gap": 905,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "moved key, logical 1: [1, 0]"
+    },
+    {
+     "gap": 2054,
+     "k": "P.",
+     "own": true,
+     "txt": "θ = 60° · physical destination 4"
+    },
+    {
+     "gap": 1462,
+     "k": "svg.kv-vector",
+     "own": true,
+     "txt": "θ = 60° · physical destination 4; equal coordinate"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "fig": "The query is at logical position 3, the stored key at positi",
+   "label": "Physical destination slot: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 2220,
+    "k": "P.",
+    "own": true,
+    "txt": "θ = 30° · physical destination 0"
+   },
+   "far": [
+    {
+     "gap": 2220,
+     "k": "P.",
+     "own": true,
+     "txt": "θ = 30° · physical destination 0"
+    },
+    {
+     "gap": 1628,
+     "k": "svg.kv-vector",
+     "own": true,
+     "txt": "θ = 30° · physical destination 0; equal coordinate"
+    },
+    {
+     "gap": 763,
+     "k": "DIV.kv-token  kv-selected",
+     "own": true,
+     "txt": "position 0key @ logical 1"
+    },
+    {
+     "gap": 2220,
+     "k": "P.",
+     "own": true,
+     "txt": "θ = 30° · physical destination 5"
+    },
+    {
+     "gap": 1628,
+     "k": "svg.kv-vector",
+     "own": true,
+     "txt": "θ = 30° · physical destination 5; equal coordinate"
+    },
+    {
+     "gap": 763,
+     "k": "DIV.kv-token  ",
+     "own": true,
+     "txt": "position 0empty"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "fig": "The query is at logical position 3, the stored key at positi",
+   "label": "Wrongly reinterpret key at logical position 0",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 1807,
+    "k": "svg.kv-vector",
+    "own": true,
+    "txt": "θ = 30° · physical destination 4; equal coordinate"
+   },
+   "far": [
+    {
+     "gap": 1807,
+     "k": "svg.kv-vector",
+     "own": true,
+     "txt": "θ = 30° · physical destination 4; equal coordinate"
+    },
+    {
+     "gap": 1249,
+     "k": "DIV.kv-legend",
+     "own": true,
+     "txt": "query R(3θ)[1,0]: [6.123e-17, 1]stored key R(θ)[1,"
+    },
+    {
+     "gap": 1249,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "wrong key at logical 0: [1, 0]"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "fig": "The query is at logical position 3, the stored key at positi",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 55,
+   "fig": "A scalar record coordinate makes addresses inspectable; the ",
+   "label": "Logical record position: 9",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 22,
+   "worst": {
+    "gap": 1237,
+    "k": "P.kv-arrow",
+    "own": true,
+    "txt": "position 0 → logical block 0, offset 0 → physical "
+   },
+   "far": [
+    {
+     "gap": 1237,
+     "k": "P.kv-arrow",
+     "own": true,
+     "txt": "position 0 → logical block 0, offset 0 → physical "
+    },
+    {
+     "gap": 868,
+     "k": "TR.",
+     "own": true,
+     "txt": "page 00123"
+    },
+    {
+     "gap": 868,
+     "k": "TD.kv-selected ",
+     "own": true,
+     "txt": "2"
+    },
+    {
+     "gap": 868,
+     "k": "TD.kv-selected ",
+     "own": true,
+     "txt": "3"
+    },
+    {
+     "gap": 1237,
+     "k": "P.kv-arrow",
+     "own": true,
+     "txt": "position 9 → logical block 2, offset 1 → physical "
+    },
+    {
+     "gap": 868,
+     "k": "TR.",
+     "own": true,
+     "txt": "page 00123"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "fig": "A scalar record coordinate makes addresses inspectable; the ",
+   "label": "Append one A record",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 6,
+   "worst": {
+    "gap": 1856,
+    "k": "TR.",
+    "own": true,
+    "txt": "A11[0, 2, 3]"
+   },
+   "far": [
+    {
+     "gap": 1765,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestoccupied recordsphysical pages in logical o"
+    },
+    {
+     "gap": 1856,
+     "k": "TR.",
+     "own": true,
+     "txt": "A11[0, 2, 3]"
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "fig": "A scalar record coordinate makes addresses inspectable; the ",
+   "label": "Release request B",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1904,
+    "k": "TABLE.",
+    "own": true,
+    "txt": "requestoccupied recordsphysical pages in logical o"
+   },
+   "far": [
+    {
+     "gap": 1904,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestoccupied recordsphysical pages in logical o"
+    },
+    {
+     "gap": 659,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowoffset 0offset 1offset 2offset 3page 00123page "
+    },
+    {
+     "gap": 976,
+     "k": "TR.",
+     "own": true,
+     "txt": "page 1freefreefreefree"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "fig": "A scalar record coordinate makes addresses inspectable; the ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 16,
+   "worst": {
+    "gap": 2095,
+    "k": "TR.",
+    "own": true,
+    "txt": "A10[0, 2, 3]"
+   },
+   "far": [
+    {
+     "gap": 2004,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestoccupied recordsphysical pages in logical o"
+    },
+    {
+     "gap": 2095,
+     "k": "TR.",
+     "own": true,
+     "txt": "A10[0, 2, 3]"
+    },
+    {
+     "gap": 2004,
+     "k": "TR.",
+     "own": true,
+     "txt": "B4[1]"
+    },
+    {
+     "gap": 2004,
+     "k": "TD.",
+     "own": true,
+     "txt": "[1]"
+    },
+    {
+     "gap": 2030,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[1]"
+    },
+    {
+     "gap": 758,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowoffset 0offset 1offset 2offset 3page 00123page "
+    },
+    {
+     "gap": 1075,
+     "k": "TR.",
+     "own": true,
+     "txt": "page 110111213"
+    },
+    {
+     "gap": 1075,
+     "k": "TD. ",
+     "own": true,
+     "txt": "10"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "fig": "Each supplied array is one flattened group. Four-bit codes o",
+   "label": "Third value: 0.4667",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 18,
+   "worst": {
+    "gap": 2364,
+    "k": "TR.",
+    "own": true,
+    "txt": "input FP320100.53330.2"
+   },
+   "far": [
+    {
+     "gap": 2211,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1c2c3c4input FP320100.53330.24-bit code01508"
+    },
+    {
+     "gap": 2364,
+     "k": "TR.",
+     "own": true,
+     "txt": "input FP320100.53330.2"
+    },
+    {
+     "gap": 2288,
+     "k": "TR.",
+     "own": true,
+     "txt": "4-bit code015083"
+    },
+    {
+     "gap": 2211,
+     "k": "TR.",
+     "own": true,
+     "txt": "reconstructed0100.53330.2"
+    },
+    {
+     "gap": 1370,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "byte 1: 128"
+    },
+    {
+     "gap": 1274,
+     "k": "DIV.",
+     "own": true,
+     "txt": "high 8low 0"
+    },
+    {
+     "gap": 1275,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "low 0"
+    },
+    {
+     "gap": 2211,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1c2c3c4input FP320110.53330.24-bit code01515"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "fig": "Each supplied array is one flattened group. Four-bit codes o",
+   "label": "Group coordinates: 5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 55,
+   "worst": {
+    "gap": 2695,
+    "k": "TR.",
+    "own": true,
+    "txt": "rowc0c1c2c3c4c5c6c7"
+   },
+   "far": [
+    {
+     "gap": 2169,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1c2input FP32010.46674-bit code0157reconstru"
+    },
+    {
+     "gap": 2322,
+     "k": "TR.",
+     "own": true,
+     "txt": "input FP32010.4667"
+    },
+    {
+     "gap": 2246,
+     "k": "TR.",
+     "own": true,
+     "txt": "4-bit code0157"
+    },
+    {
+     "gap": 2170,
+     "k": "TR.",
+     "own": true,
+     "txt": "reconstructed010.4667"
+    },
+    {
+     "gap": 1328,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "byte 1: 7"
+    },
+    {
+     "gap": 1192,
+     "k": "DIV.",
+     "own": true,
+     "txt": "high unused 0low 7"
+    },
+    {
+     "gap": 1193,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "high unused 0"
+    },
+    {
+     "gap": 807,
+     "k": "TR.",
+     "own": true,
+     "txt": "Uint8 payload2"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "fig": "Each supplied array is one flattened group. Four-bit codes o",
+   "label": "Code bits48",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 30,
+   "worst": {
+    "gap": 2653,
+    "k": "SPAN.kv-number",
+    "own": true,
+    "txt": "255"
+   },
+   "far": [
+    {
+     "gap": 2559,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1c2c3c4input FP32010.46670.53330.28-bit code"
+    },
+    {
+     "gap": 2635,
+     "k": "TR.",
+     "own": true,
+     "txt": "8-bit code025511913651"
+    },
+    {
+     "gap": 2635,
+     "k": "TD. ",
+     "own": true,
+     "txt": "255"
+    },
+    {
+     "gap": 2653,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "255"
+    },
+    {
+     "gap": 2635,
+     "k": "TD. ",
+     "own": true,
+     "txt": "119"
+    },
+    {
+     "gap": 2653,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "119"
+    },
+    {
+     "gap": 2635,
+     "k": "TD. ",
+     "own": true,
+     "txt": "136"
+    },
+    {
+     "gap": 2653,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "136"
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "fig": "Each supplied array is one flattened group. Four-bit codes o",
+   "label": "Constant group [2.5, …]",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 26,
+   "worst": {
+    "gap": 2752,
+    "k": "TR.",
+    "own": true,
+    "txt": "input FP322.52.52.52.52.5"
+   },
+   "far": [
+    {
+     "gap": 2599,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1c2c3c4input FP322.52.52.52.52.54-bit code00"
+    },
+    {
+     "gap": 2752,
+     "k": "TR.",
+     "own": true,
+     "txt": "input FP322.52.52.52.52.5"
+    },
+    {
+     "gap": 2752,
+     "k": "TD. ",
+     "own": true,
+     "txt": "2.5"
+    },
+    {
+     "gap": 2752,
+     "k": "TD. ",
+     "own": true,
+     "txt": "2.5"
+    },
+    {
+     "gap": 2752,
+     "k": "TD. ",
+     "own": true,
+     "txt": "2.5"
+    },
+    {
+     "gap": 2752,
+     "k": "TD. ",
+     "own": true,
+     "txt": "2.5"
+    },
+    {
+     "gap": 2752,
+     "k": "TD. ",
+     "own": true,
+     "txt": "2.5"
+    },
+    {
+     "gap": 2676,
+     "k": "TR.",
+     "own": true,
+     "txt": "4-bit code00000"
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "fig": "Each supplied array is one flattened group. Four-bit codes o",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 64,
+   "fig": "Changing K changes scores and weights; changing V changes th",
+   "label": "Query x (query y stays −0.4): 0.7",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 55,
+   "worst": {
+    "gap": 2130,
+    "k": "DIV.kv-bar-track ",
+    "own": true,
+    "txt": ""
+   },
+   "far": [
+    {
+     "gap": 2130,
+     "k": "DIV.kv-bar-track ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2124,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.5365"
+    },
+    {
+     "gap": 2032,
+     "k": "DIV.kv-bar-track ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2026,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.1731"
+    },
+    {
+     "gap": 1935,
+     "k": "DIV.kv-bar-track ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1928,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.2904"
+    },
+    {
+     "gap": 1591,
+     "k": "DIV.kv-bar-track ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1584,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.5328"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "fig": "Changing K changes scores and weights; changing V changes th",
+   "label": "First value x: 0.12",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 50,
+   "worst": {
+    "gap": 2856,
+    "k": "TR.",
+    "own": true,
+    "txt": "0-11"
+   },
+   "far": [
+    {
+     "gap": 2703,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c10-111-0.46670.733320.6-0.2"
+    },
+    {
+     "gap": 2856,
+     "k": "TR.",
+     "own": true,
+     "txt": "0-11"
+    },
+    {
+     "gap": 2780,
+     "k": "TR.",
+     "own": true,
+     "txt": "1-0.46670.7333"
+    },
+    {
+     "gap": 2780,
+     "k": "TD. ",
+     "own": true,
+     "txt": "-0.4667"
+    },
+    {
+     "gap": 2798,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-0.4667"
+    },
+    {
+     "gap": 2780,
+     "k": "TD. ",
+     "own": true,
+     "txt": "0.7333"
+    },
+    {
+     "gap": 2798,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.7333"
+    },
+    {
+     "gap": 2704,
+     "k": "TR.",
+     "own": true,
+     "txt": "20.6-0.2"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "fig": "Changing K changes scores and weights; changing V changes th",
+   "label": "Quantized partsK onlyV onlyK and V",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 47,
+   "worst": {
+    "gap": 3526,
+    "k": "SPAN.kv-number",
+    "own": true,
+    "txt": "0.3"
+   },
+   "far": [
+    {
+     "gap": 2647,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c100.1211-0.40.720.6-0.2"
+    },
+    {
+     "gap": 2800,
+     "k": "TR.",
+     "own": true,
+     "txt": "00.121"
+    },
+    {
+     "gap": 2800,
+     "k": "TD. ",
+     "own": true,
+     "txt": "0.12"
+    },
+    {
+     "gap": 2818,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.12"
+    },
+    {
+     "gap": 2723,
+     "k": "TR.",
+     "own": true,
+     "txt": "1-0.40.7"
+    },
+    {
+     "gap": 2723,
+     "k": "TD. ",
+     "own": true,
+     "txt": "0.7"
+    },
+    {
+     "gap": 2741,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.7"
+    },
+    {
+     "gap": 2647,
+     "k": "TR.",
+     "own": true,
+     "txt": "20.6-0.2"
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "fig": "Changing K changes scores and weights; changing V changes th",
+   "label": "All V coordinates equal 0.75",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 30,
+   "worst": {
+    "gap": 2849,
+    "k": "SPAN.kv-number",
+    "own": true,
+    "txt": "0.75"
+   },
+   "far": [
+    {
+     "gap": 2678,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c100.750.7510.750.7520.750.75"
+    },
+    {
+     "gap": 2831,
+     "k": "TR.",
+     "own": true,
+     "txt": "00.750.75"
+    },
+    {
+     "gap": 2831,
+     "k": "TD. ",
+     "own": true,
+     "txt": "0.75"
+    },
+    {
+     "gap": 2849,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.75"
+    },
+    {
+     "gap": 2831,
+     "k": "TD. ",
+     "own": true,
+     "txt": "0.75"
+    },
+    {
+     "gap": 2849,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "0.75"
+    },
+    {
+     "gap": 2755,
+     "k": "TR.",
+     "own": true,
+     "txt": "10.750.75"
+    },
+    {
+     "gap": 2755,
+     "k": "TD. ",
+     "own": true,
+     "txt": "0.75"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "fig": "Changing K changes scores and weights; changing V changes th",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 69,
+   "fig": "Both paths use the same unscaled content scores and softmax.",
+   "label": "C row 0, coordinate 1: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 53,
+   "worst": {
+    "gap": 7148,
+    "k": "SPAN.kv-number",
+    "own": true,
+    "txt": "-2"
+   },
+   "far": [
+    {
+     "gap": 7053,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c101-21-11"
+    },
+    {
+     "gap": 7130,
+     "k": "TR.",
+     "own": true,
+     "txt": "01-2"
+    },
+    {
+     "gap": 7130,
+     "k": "TD. ",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 7148,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 5934,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1c201-241-11-3"
+    },
+    {
+     "gap": 6011,
+     "k": "TR.",
+     "own": true,
+     "txt": "01-24"
+    },
+    {
+     "gap": 6011,
+     "k": "TD. ",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 6029,
+     "k": "SPAN.kv-number",
+     "own": true,
+     "txt": "-2"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "fig": "Both paths use the same unscaled content scores and softmax.",
+   "label": "Rotation angle in degrees: 60",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 20,
+   "worst": {
+    "gap": 2276,
+    "k": "svg.kv-vector",
+    "own": true,
+    "txt": "Projection and rotation order; equal coordinate sc"
+   },
+   "far": [
+    {
+     "gap": 2276,
+     "k": "svg.kv-vector",
+     "own": true,
+     "txt": "Projection and rotation order; equal coordinate sc"
+    },
+    {
+     "gap": 1840,
+     "k": "DIV.kv-legend",
+     "own": true,
+     "txt": "project then rotate: [2, 3]rotate then project: [2"
+    },
+    {
+     "gap": 1962,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "project then rotate: [2, 3]"
+    },
+    {
+     "gap": 1969,
+     "k": "SPAN.",
+     "own": true,
+     "txt": ", 3"
+    },
+    {
+     "gap": 1840,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "rotate then project: [2, 3]"
+    },
+    {
+     "gap": 1847,
+     "k": "SPAN.",
+     "own": true,
+     "txt": ", 3"
+    },
+    {
+     "gap": 2276,
+     "k": "svg.kv-vector",
+     "own": true,
+     "txt": "Projection and rotation order; equal coordinate sc"
+    },
+    {
+     "gap": 1840,
+     "k": "DIV.kv-legend",
+     "own": true,
+     "txt": "project then rotate: [-3, 2]rotate then project: ["
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "fig": "Both paths use the same unscaled content scores and softmax.",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  }
+ ]
+}

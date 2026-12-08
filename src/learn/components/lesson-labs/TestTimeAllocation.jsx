@@ -8,9 +8,16 @@ import {
   Table,
   Status,
   Plot,
+  T,
+  Arrow,
+  Cross,
+  Path,
   colors,
   fmt,
+  tw,
 } from './TestTimeShared.jsx';
+
+const muted = '#9aa1ad';
 
 export function BudgetFrontier() {
   const [budget, setBudget] = useState(3),
@@ -19,7 +26,7 @@ export function BudgetFrontier() {
   return (
     <Figure
       id="D17"
-      caption="Constructed validation option values. Faint feasible region excludes overhead first. White-ring choice uses exact hundredths and lexicographic ties; these are not the GSM8K test results."
+      caption="Constructed validation option values. The faint band is the feasible request work after overhead. The white-ringed point is the choice, using exact hundredths and lexicographic ties; these are not the GSM8K test results."
     >
       <Table
         headers={['Request', 'Option 0: work 0', 'Option 1: work 1', 'Option 2: work 2']}
@@ -28,6 +35,7 @@ export function BudgetFrontier() {
       <Plot
         xMax={4}
         yMax={2}
+        xTicks={[0, 1, 2, 3, 4]}
         xLabel="Additional request work"
         yLabel="Expected correct answers across two requests"
         region={budget - overhead}
@@ -40,11 +48,6 @@ export function BudgetFrontier() {
           },
         ]}
       />
-      <Status>
-        {value.selected
-          ? `Chosen [${value.selected.choices.join(', ')}]: request work ${value.selected.work} + overhead ${overhead} ≤ budget ${budget}; expected correct ${fmt(value.selected.value / 100)}, mean ${fmt(value.selected.value / 200)}.`
-          : `Infeasible: overhead ${overhead} exceeds budget ${budget}.`}
-      </Status>
       <Controls
         reset={() => {
           setBudget(3);
@@ -54,104 +57,162 @@ export function BudgetFrontier() {
         <Range label="Total work budget" value={budget} min={0} max={4} onChange={setBudget} />
         <Range label="Routing overhead" value={overhead} min={0} max={4} onChange={setOverhead} />
       </Controls>
+      <Status>
+        {value.selected
+          ? `Chosen [${value.selected.choices.join(', ')}]: request work ${value.selected.work} + overhead ${overhead} ≤ budget ${budget}; expected correct ${fmt(value.selected.value / 100)}, mean ${fmt(value.selected.value / 200)}.`
+          : `Infeasible: overhead ${overhead} exceeds budget ${budget}.`}
+      </Status>
       <p>A separate nonconcave counterexample: each step costs one unit.</p>
       <Drawing
         label="Greedy spends one step on each request; the better path takes both steps on B"
-        height={210}
+        layout={(w, fs) => {
+          const left = tw('0.9', fs) + 1 * fs,
+            right = w - tw('B: 0, .2, .9', fs) - 1.2 * fs,
+            top = 0.9 * fs,
+            bottom = top + 9 * fs;
+          return {
+            left,
+            right,
+            top,
+            bottom,
+            x: (u) => left + 0.6 * fs + ((right - left - 1.2 * fs) * u) / 2,
+            y: (v) => bottom - (9 * fs * v) / 0.9,
+            height: bottom + 3.4 * fs,
+          };
+        }}
       >
-        <path d="M70 165H550M70 165V25" fill="none" stroke="#adb3bf" />
-        {[0, 0.3, 0.6, 0.9].map((v) => (
-          <text key={v} x="55" y={170 - v * 145} textAnchor="end">
-            {v}
-          </text>
-        ))}
-        <path d="M70 165H200V121.5H340H490" fill="none" stroke={colors[0]} strokeWidth="2" />
-        <path d="M70 165H200V136H340V34.5H490" fill="none" stroke={colors[1]} strokeWidth="2" />
-        <text x="500" y="125">
-          A: 0,.3,.3
-        </text>
-        <text x="500" y="39">
-          B: 0,.2,.9
-        </text>
-        <text x="180" y="197">
-          Option 1
-        </text>
-        <text x="320" y="197">
-          Option 2
-        </text>
+        {({ fs, left, right, bottom, x, y }) => (
+          <>
+            <path d={`M${left} ${y(0.9) - 4}V${bottom}H${right}`} fill="none" stroke="#adb3bf" />
+            {[0, 0.3, 0.6, 0.9].map((v) => (
+              <T key={v} x={left - 0.45 * fs} y={y(v) + 0.35 * fs} anchor="end">
+                {v}
+              </T>
+            ))}
+            {[
+              { name: 'A: 0, .3, .3', vals: [0, 0.3, 0.3], c: colors[0], dash: '6 5' },
+              { name: 'B: 0, .2, .9', vals: [0, 0.2, 0.9], c: colors[1] },
+            ].map((s) => (
+              <g key={s.name}>
+                <path
+                  d={s.vals.map((v, u) => `${u ? 'L' : 'M'}${x(u)} ${y(v)}`).join('')}
+                  fill="none"
+                  stroke={s.c}
+                  strokeWidth="2"
+                  strokeDasharray={s.dash}
+                />
+                {s.vals.map((v, u) => (
+                  <circle key={u} cx={x(u)} cy={y(v)} r={0.3 * fs} fill={s.c} />
+                ))}
+                <T x={x(2) + 0.8 * fs} y={y(s.vals[2]) + 0.35 * fs} fill={s.c}>
+                  {s.name}
+                </T>
+              </g>
+            ))}
+            {[0, 1, 2].map((u) => (
+              <T key={u} x={x(u)} y={bottom + 1.3 * fs} anchor="middle">
+                {u}
+              </T>
+            ))}
+            <T x={(left + right) / 2} y={bottom + 2.9 * fs} anchor="middle">
+              Units spent on the request
+            </T>
+          </>
+        )}
       </Drawing>
       <p>
-        Greedy takes A's .3 then B's .2, totaling .5. Exact allocation spends both units on B,
+        Greedy takes A&apos;s .3 then B&apos;s .2, totaling .5. Exact allocation spends both units on B,
         totaling .9. The second B increment requires its first.
       </p>
     </Figure>
+  );
+}
+function Box({ x, y, w, h, lines, fs, stroke = '#c6cbd6', dash }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} fill="#101216" stroke={stroke} strokeDasharray={dash} />
+      {lines.map((l, i) => (
+        <T key={l} x={x + 0.6 * fs} y={y + h / 2 + 0.36 * fs + (i - (lines.length - 1) / 2) * 1.3 * fs}>
+          {l}
+        </T>
+      ))}
+    </g>
   );
 }
 export function AllocationInformation() {
   return (
     <Figure
       id="D18"
-      caption="Proposed evaluation architecture. Gold labels never enter the live router or selector. Sample marks indicate partitions, not a quantitative split ratio."
+      caption="Proposed evaluation architecture. Solid arrows carry information available before an answer is returned; the dashed amber arrow carries test labels to evaluation only. Gold labels never enter the live router or selector."
     >
       <Drawing
-        label="Validation data freezes a policy; live inputs pass through the policy before test-label evaluation"
-        height={350}
+        label="Validation data freezes a policy; live prompts pass through the policy before test-label evaluation"
+        layout={(w, fs) => {
+          const lw = tw('Generate, then select', fs) + 1.4 * fs,
+            rw = tw('test labels', fs) + 1.4 * fs,
+            rx = w - rw,
+            bh = 2.2 * fs,
+            pitch = 5 * fs,
+            rowY = (i) => 0.3 * fs + i * pitch;
+          return { lw, rw, rx, bh, rowY, height: rowY(3) + bh + 1.8 * fs };
+        }}
       >
-        {[0, 1, 2].map((row) => (
-          <g key={row}>
-            {Array.from({ length: 5 }, (_, j) => (
-              <circle
-                key={j}
-                cx={30 + 22 * j}
-                cy={45 + 120 * row}
-                r="6"
-                fill={colors[row]}
-                fillOpacity={row === 2 ? 0 : 0.6}
-                stroke={colors[row]}
+        {({ fs, lw, rw, rx, bh, rowY }) => {
+          const ax = 1.2 * fs,
+            mid = (i) => rowY(i) + bh / 2;
+          return (
+            <>
+              <Box x={0} y={rowY(0)} w={lw} h={bh} lines={['Validation set']} fs={fs} stroke={colors[0]} />
+              <Arrow x1={ax} y1={rowY(0) + bh} x2={ax} y2={rowY(1)} color={colors[0]} />
+              <T x={ax + 0.8 * fs} y={rowY(0) + bh + 1.75 * fs} fill={colors[0]}>
+                estimate, then freeze
+              </T>
+              <Box x={0} y={rowY(1)} w={lw} h={bh} lines={['Router (frozen)']} fs={fs} />
+              <Box x={rx} y={rowY(1)} w={rw} h={bh} lines={['Live prompts']} fs={fs} stroke={colors[1]} />
+              <Arrow x1={rx} y1={mid(1)} x2={lw} y2={mid(1)} color={colors[1]} />
+              <Arrow x1={ax} y1={rowY(1) + bh} x2={ax} y2={rowY(2)} color={colors[1]} />
+              <T x={ax + 0.8 * fs} y={rowY(1) + bh + 1.75 * fs} fill={colors[1]}>
+                generate, then select
+              </T>
+              <Box x={0} y={rowY(2)} w={lw} h={bh} lines={['Returned answer']} fs={fs} />
+              <Arrow x1={ax} y1={rowY(2) + bh} x2={ax} y2={rowY(3)} color="#e2e5ec" />
+              <Box x={0} y={rowY(3)} w={lw} h={bh} lines={['Evaluation']} fs={fs} stroke="#eee" />
+              <Box
+                x={rx}
+                y={rowY(3) - 0.6 * fs}
+                w={rw}
+                h={bh + 1.2 * fs}
+                lines={['Untouched', 'test labels']}
+                fs={fs}
+                stroke={colors[2]}
+                dash="5 4"
               />
-            ))}
-          </g>
-        ))}
-        <text x="10" y="75">
-          Validation
-        </text>
-        <text x="10" y="195">
-          Live prompts
-        </text>
-        <text x="10" y="315">
-          Untouched test labels
-        </text>
-        <path d="M145 45H290V120" fill="none" stroke={colors[0]} />
-        <text x="175" y="34">
-          estimate → freeze
-        </text>
-        <path d="M290 125l55 40 -55 40 -55 -40Z" fill="none" stroke="#c6cbd6" />
-        <text x="265" y="170">
-          router
-        </text>
-        <path d="M145 165H235M345 165H475" fill="none" stroke={colors[1]} />
-        <text x="360" y="145">
-          generate → select
-        </text>
-        <circle cx="510" cy="165" r="25" fill="none" stroke="#eee" />
-        <text x="495" y="170">
-          eval
-        </text>
-        <path d="M145 285H510V194" fill="none" stroke={colors[2]} strokeDasharray="5 5" />
-        <path d="M145 285L265 205" stroke="#777" strokeDasharray="3 5" />
-        <path d="M195 235l18 18m0 -18l-18 18" stroke="#f498ba" strokeWidth="3" />
-        <text x="235" y="270">
-          blocked leakage
-        </text>
+              <Arrow x1={rx} y1={mid(3)} x2={lw} y2={mid(3)} color={colors[2]} dash="5 4" />
+              <path
+                d={`M${rx + 0.9 * fs} ${rowY(3) - 0.6 * fs}V${mid(2)}`}
+                stroke="#8a919f"
+                strokeDasharray="3 4"
+              />
+              <Cross x={rx + 0.9 * fs} y={mid(2)} size={0.45 * fs} />
+              <T x={rx + 1.9 * fs} y={mid(2) + 0.36 * fs} fill="#f498ba">
+                blocked
+              </T>
+            </>
+          );
+        }}
       </Drawing>
+      <p>Test labels have no path to the router or the selector: the only arrow they feed ends at evaluation.</p>
     </Figure>
   );
 }
 export function AmortizedWork() {
   const [y, setY] = useState(10),
     [m, setM] = useState(2),
-    value = exchange(y, m),
-    px = (n) => (450 * n) / value.total;
+    value = exchange(y, m);
+  const bars = [
+    { label: 'Larger model', train: 100 * m, infer: m * y },
+    { label: 'Smaller model', train: 100, infer: value.inference },
+  ];
   return (
     <Figure
       id="D19"
@@ -159,49 +220,46 @@ export function AmortizedWork() {
     >
       <Drawing
         label="Equal total work divided between larger-model training and smaller-model inference"
-        height={230}
+        layout={(w, fs) => {
+          const bw = w - 0.4 * fs,
+            row = 5.4 * fs;
+          return { bw, row, px: (n) => (bw * n) / value.total, height: 2 * row + 3 * fs };
+        }}
       >
-        {[
-          { label: 'Larger', train: 100 * m, infer: m * y },
-          { label: 'Smaller', train: 100, infer: value.inference },
-        ].map((r, i) => (
-          <g key={r.label}>
-            <text x="5" y={65 + i * 80}>
-              {r.label}
-            </text>
-            <rect
-              x="110"
-              y={40 + i * 80}
-              width={px(r.train)}
-              height="30"
-              fill={colors[0]}
-              fillOpacity=".4"
-            />
-            <rect
-              x={110 + px(r.train)}
-              y={40 + i * 80}
-              width={px(r.infer)}
-              height="30"
-              fill={colors[2]}
-              fillOpacity=".4"
-            />
-            <text x="110" y={95 + i * 80}>
-              Training {fmt(r.train)} + inference {fmt(r.infer)}
-            </text>
-          </g>
-        ))}
-        <path d="M110 190H560" stroke="#aeb5c4" />
-        <text x="110" y="215">
-          0
-        </text>
-        <text x="560" y="215" textAnchor="end">
-          {fmt(value.total)} work units
-        </text>
+        {({ fs, bw, row, px }) => (
+          <>
+            {bars.map((r, i) => {
+              const y0 = i * row;
+              return (
+                <g key={r.label}>
+                  <T x={0} y={y0 + 1.1 * fs}>
+                    {r.label}
+                  </T>
+                  <rect x={0} y={y0 + 1.6 * fs} width={px(r.train)} height={1.5 * fs} fill={colors[0]} fillOpacity=".45" />
+                  <rect
+                    x={px(r.train)}
+                    y={y0 + 1.6 * fs}
+                    width={px(r.infer)}
+                    height={1.5 * fs}
+                    fill={colors[2]}
+                    fillOpacity=".45"
+                  />
+                  <T x={0} y={y0 + 4.4 * fs} fill={muted}>
+                    training {fmt(r.train)} + inference {fmt(r.infer)}
+                  </T>
+                </g>
+              );
+            })}
+            <path d={`M0 ${2 * row + 0.2 * fs}H${bw}`} stroke="#aeb5c4" />
+            <T x={0} y={2 * row + 1.7 * fs}>
+              0
+            </T>
+            <T x={bw} y={2 * row + 1.7 * fs} anchor="end">
+              {fmt(value.total)} work units
+            </T>
+          </>
+        )}
       </Drawing>
-      <Status>
-        Available inference multiplier a = {fmt(value.multiplier)}. Both totals = {fmt(value.total)}{' '}
-        work units.
-      </Status>
       <Controls
         reset={() => {
           setY(10);
@@ -225,73 +283,99 @@ export function AmortizedWork() {
           onChange={setM}
         />
       </Controls>
+      <Status>
+        Available inference multiplier a = {fmt(value.multiplier)}. Both totals = {fmt(value.total)}{' '}
+        work units.
+      </Status>
     </Figure>
   );
 }
+const cell = (...lines) =>
+  lines.map((l, i) => (
+    <span key={i} className="ttc-field-line">
+      {l}
+    </span>
+  ));
 export function ProviderFields() {
   return (
     <Figure
       id="D20"
-      caption="UNSENT requests and a SUPPLIED accounting example. These fields do not establish that a selected model supports the same options or that a request was executed."
+      caption="Request fields this lesson's client would send (nothing was sent) and a constructed accounting example. These fields do not establish that a selected model supports the same options or that a request was executed."
     >
       <Table
-        headers={['Provider', 'Request paths → purpose', 'Response paths → retained observation']}
+        headers={['Provider', 'Request fields → purpose', 'Response fields to keep']}
         rows={[
           [
             'OpenAI',
-            <span className="ttc-file-path">
-              reasoning.{'{'}effort{'}'} → effort hint
-              <br />
-              max_output_tokens → output cap
-            </span>,
-            <span className="ttc-file-path">
-              status / incomplete_details
-              <br />
-              usage.{'{'}output_tokens, output_tokens_details.reasoning_tokens{'}'}
-            </span>,
+            cell(
+              <>
+                <Path>reasoning.effort</Path> → effort hint
+              </>,
+              <>
+                <Path>max_output_tokens</Path> → output cap
+              </>,
+            ),
+            cell(
+              <>
+                <Path>status</Path>, <Path>incomplete_details</Path>
+              </>,
+              <Path>usage.output_tokens</Path>,
+              <Path>usage.output_tokens_details.reasoning_tokens</Path>,
+            ),
           ],
           [
             'Claude',
-            <span className="ttc-file-path">
-              thinking.type: adaptive + output_config.effort
-              <br />
-              or manual thinking.budget_tokens
-            </span>,
-            <span className="ttc-file-path">
-              stop_reason
-              <br />
-              usage.{'{'}input_tokens, output_tokens{'}'}
-            </span>,
+            cell(
+              <>
+                <Path>thinking.type</Path>: adaptive, with <Path>output_config.effort</Path>
+              </>,
+              <>
+                or manual <Path>thinking.budget_tokens</Path>
+              </>,
+            ),
+            cell(
+              <Path>stop_reason</Path>,
+              <>
+                <Path>usage.input_tokens</Path>, <Path>usage.output_tokens</Path>
+              </>,
+            ),
           ],
           [
             'DeepSeek',
-            <span className="ttc-file-path">
-              thinking.{'{'}type{'}'} → thinking mode
-            </span>,
-            <span className="ttc-file-path">
-              choices[].message.reasoning_content
-              <br />
-              finish_reason / usage
-            </span>,
+            cell(
+              <>
+                <Path>thinking.type</Path> → thinking mode
+              </>,
+            ),
+            cell(
+              <Path>choices[].message.reasoning_content</Path>,
+              <>
+                <Path>finish_reason</Path>, <Path>usage</Path>
+              </>,
+            ),
           ],
         ]}
       />
       <Drawing
         label="Output accounting 100 includes 70 reasoning tokens and 30 other accounted tokens"
-        height={145}
+        layout={(w, fs) => ({ bw: w - 0.4 * fs, height: 7.6 * fs })}
       >
-        <path d="M65 25V15H565V25" stroke="#d0d5df" fill="none" />
-        <text x="310" y="42" textAnchor="middle">
-          100 output tokens
-        </text>
-        <rect x="65" y="58" width="350" height="27" fill={colors[1]} fillOpacity=".45" />
-        <rect x="415" y="58" width="150" height="27" fill="#8a919f" fillOpacity=".3" />
-        <text x="80" y="113">
-          70 reasoning
-        </text>
-        <text x="395" y="113">
-          30 other accounting
-        </text>
+        {({ fs, bw }) => (
+          <>
+            <path d={`M0 ${2.4 * fs}V${1.9 * fs}H${bw}V${2.4 * fs}`} stroke="#d0d5df" fill="none" />
+            <T x={bw / 2} y={1.3 * fs} anchor="middle">
+              100 output tokens
+            </T>
+            <rect x={0} y={3 * fs} width={0.7 * bw} height={1.6 * fs} fill={colors[1]} fillOpacity=".45" />
+            <rect x={0.7 * bw} y={3 * fs} width={0.3 * bw} height={1.6 * fs} fill="#8a919f" fillOpacity=".3" />
+            <T x={0} y={6 * fs}>
+              70 reasoning
+            </T>
+            <T x={bw} y={6 * fs} anchor="end">
+              30 other accounting
+            </T>
+          </>
+        )}
       </Drawing>
       <p>The remainder is not a verified count of visible-text tokens.</p>
     </Figure>

@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "scope": "deterministic finite algorithms and supplied records; no native/model calls",
+  "scope": "deterministic finite algorithms and given records; no native/model calls",
   "cases": [
     {
       "name": "invalid-cap-0",
@@ -1164,7 +1164,7 @@
             "request": "A",
             "event": "runner_error",
             "type": "RuntimeError",
-            "message": "explicit supplied runner failure"
+            "message": "explicit scripted runner failure"
           },
           {
             "time": 1.0,
@@ -3305,7 +3305,7 @@
       "name": "clock-endpoints",
       "inputs": {
         "request_id": "A",
-        "clock_domain": "fixture",
+        "clock_domain": "example",
         "arrival": 0,
         "admitted": 0.05,
         "start": 0.1,
@@ -3325,7 +3325,7 @@
       },
       "result": {
         "request_id": "A",
-        "clock_domain": "fixture",
+        "clock_domain": "example",
         "observed_outcome": "completed",
         "admitted_observed": true,
         "queue_to_start_s": 0.1,
@@ -3377,7 +3377,7 @@
         "rows": [
           {
             "request_id": "A",
-            "clock_domain": "fixture",
+            "clock_domain": "example",
             "observed_outcome": "completed",
             "admitted_observed": true,
             "queue_to_start_s": 0.1,
@@ -3404,7 +3404,7 @@
           },
           {
             "request_id": "B",
-            "clock_domain": "fixture",
+            "clock_domain": "example",
             "observed_outcome": "completed",
             "admitted_observed": true,
             "queue_to_start_s": 0.1,
@@ -3427,7 +3427,7 @@
           },
           {
             "request_id": "C",
-            "clock_domain": "fixture",
+            "clock_domain": "example",
             "observed_outcome": "rejected",
             "admitted_observed": false,
             "queue_to_start_s": null,
@@ -3452,7 +3452,7 @@
           },
           {
             "request_id": "D",
-            "clock_domain": "fixture",
+            "clock_domain": "example",
             "observed_outcome": "canceled",
             "admitted_observed": true,
             "queue_to_start_s": 0.04999999999999999,
@@ -3486,7 +3486,7 @@
       },
       "result": {
         "request_id": "A",
-        "clock_domain": "fixture",
+        "clock_domain": "example",
         "observed_outcome": "censored",
         "admitted_observed": true,
         "queue_to_start_s": 0.1,
@@ -3510,7 +3510,7 @@
       "inputs": {},
       "result": {
         "request_id": "B",
-        "clock_domain": "fixture",
+        "clock_domain": "example",
         "observed_outcome": "completed",
         "admitted_observed": true,
         "queue_to_start_s": 0.1,
@@ -3840,10 +3840,10 @@
       "result": {
         "comparable": true,
         "audit": {
-          "left_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
-          "right_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
+          "left_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
+          "right_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
           "held_fields_differ": [],
-          "missing_receipts": {
+          "missing_traces": {
             "left": [],
             "right": []
           },
@@ -3884,7 +3884,7 @@
           "rows": [
             {
               "request_id": "A",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "completed",
               "admitted_observed": true,
               "queue_to_start_s": 0,
@@ -3907,7 +3907,7 @@
             },
             {
               "request_id": "B",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "rejected",
               "admitted_observed": false,
               "queue_to_start_s": null,
@@ -3956,7 +3956,7 @@
           "rows": [
             {
               "request_id": "A",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "completed",
               "admitted_observed": true,
               "queue_to_start_s": 0,
@@ -3979,7 +3979,7 @@
             },
             {
               "request_id": "B",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "rejected",
               "admitted_observed": false,
               "queue_to_start_s": null,
@@ -4009,7 +4009,7 @@
             "request_id": "A",
             "left": {
               "request_id": "A",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "completed",
               "admitted_observed": true,
               "queue_to_start_s": 0,
@@ -4032,7 +4032,7 @@
             },
             "right": {
               "request_id": "A",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "completed",
               "admitted_observed": true,
               "queue_to_start_s": 0,
@@ -4060,7 +4060,7 @@
             "request_id": "B",
             "left": {
               "request_id": "B",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "rejected",
               "admitted_observed": false,
               "queue_to_start_s": null,
@@ -4085,7 +4085,7 @@
             },
             "right": {
               "request_id": "B",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "rejected",
               "admitted_observed": false,
               "queue_to_start_s": null,
@@ -4123,12 +4123,12 @@
       "result": {
         "comparable": false,
         "audit": {
-          "left_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
-          "right_manifest_sha256": "2b596add305ab852890eb37257a7c62ac385609b35b51aba876574eaa09be0cc",
+          "left_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
+          "right_manifest_sha256": "1395b5e39ac37c5e5aca09f05846b053cd5a4f74b8f4be37874386a6c55eb565",
           "held_fields_differ": [
             "cache_policy"
           ],
-          "missing_receipts": {
+          "missing_traces": {
             "left": [],
             "right": []
           },
@@ -4149,7 +4149,7 @@
           "left": [
             {
               "request_id": "A",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "arrival": 0,
               "admitted": 0,
               "start": 0,
@@ -4164,7 +4164,7 @@
             },
             {
               "request_id": "B",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "arrival": 0,
               "admitted": null,
               "start": null,
@@ -4178,7 +4178,7 @@
           "right": [
             {
               "request_id": "A",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "arrival": 0,
               "admitted": 0,
               "start": 0,
@@ -4193,7 +4193,7 @@
             },
             {
               "request_id": "B",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "arrival": 0,
               "admitted": null,
               "start": null,
@@ -4210,15 +4210,15 @@
       "passed": true
     },
     {
-      "name": "missing-offered-receipt",
+      "name": "missing-offered-trace",
       "inputs": {},
       "result": {
         "comparable": false,
         "audit": {
-          "left_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
-          "right_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
+          "left_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
+          "right_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
           "held_fields_differ": [],
-          "missing_receipts": {
+          "missing_traces": {
             "left": [],
             "right": [
               "B"
@@ -4241,7 +4241,7 @@
           "left": [
             {
               "request_id": "A",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "arrival": 0,
               "admitted": 0,
               "start": 0,
@@ -4256,7 +4256,7 @@
             },
             {
               "request_id": "B",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "arrival": 0,
               "admitted": null,
               "start": null,
@@ -4270,7 +4270,7 @@
           "right": [
             {
               "request_id": "A",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "arrival": 0,
               "admitted": 0,
               "start": 0,

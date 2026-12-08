@@ -1,5 +1,5 @@
 {
-  "source": "Retained native-evidence mains; projection only, no rerun.",
+  "source": "Values copied from the saved program outputs; no rerun.",
   "retryUniforms": [
     1.0219839097124932,
     1.306690777118679
@@ -190,7 +190,7 @@
         ],
         "mean_population": 0.5714285714285714
       },
-      "tie_note": "SimPy handles equal-time events in insertion order; this unbounded FCFS fixture agrees in starts/departures despite zero-duration scheduling microsteps."
+      "tie_note": "SimPy handles equal-time events in insertion order; this unbounded FCFS example agrees in starts/departures despite zero-duration scheduling microsteps."
     },
     "scratch": {
       "servers": 1,

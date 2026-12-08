@@ -45,7 +45,7 @@ def read_ledger(path, rates):
 
 
 def retry_accounting(first_success, retry_conditional_success, attempt_cost):
-    """One retry after failure; conditional probability is supplied, not inferred."""
+    """One retry after failure; conditional probability is an explicit input, not inferred."""
     first, retry, cost = map(Decimal, map(str, (
         first_success, retry_conditional_success, attempt_cost)))
     if not 0 <= first <= 1 or not 0 <= retry <= 1 or cost < 0:

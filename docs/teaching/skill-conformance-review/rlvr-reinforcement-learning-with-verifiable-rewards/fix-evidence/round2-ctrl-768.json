@@ -1,0 +1,2532 @@
+{
+ "width": 768,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "i": 0,
+   "fig": "Four responses placed by checker verdict and by whether thei",
+   "label": "As written",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 1,
+   "fig": "Four responses placed by checker verdict and by whether thei",
+   "label": "No #### marker",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 71,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Two by two grid: checker accepts or rejects by val"
+   },
+   "far": []
+  },
+  {
+   "i": 2,
+   "fig": "Four responses placed by checker verdict and by whether thei",
+   "label": "Final 72 → 24",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 71,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Two by two grid: checker accepts or rejects by val"
+   },
+   "far": []
+  },
+  {
+   "i": 3,
+   "fig": "Where feedback comes from versus how the update uses it",
+   "label": "Tülu PPO",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 87,
+    "k": "P.",
+    "own": true,
+    "txt": "Tülu PPO: Programmatic rewards; policy update with"
+   },
+   "far": []
+  },
+  {
+   "i": 4,
+   "fig": "Where feedback comes from versus how the update uses it",
+   "label": "R1-Zero",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 87,
+    "k": "P.",
+    "own": true,
+    "txt": "R1-Zero: Accuracy and format rules; group policy u"
+   },
+   "far": []
+  },
+  {
+   "i": 5,
+   "fig": "Where feedback comes from versus how the update uses it",
+   "label": "DeepSeekMath",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 87,
+    "k": "P.",
+    "own": true,
+    "txt": "DeepSeekMath: Learned reward model; group policy u"
+   },
+   "far": []
+  },
+  {
+   "i": 6,
+   "fig": "Where feedback comes from versus how the update uses it",
+   "label": "Verified SFT",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 122,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Recipe placements on feedback-source rows and lear"
+   },
+   "far": []
+  },
+  {
+   "i": 7,
+   "fig": "Response characters, chosen span and parsed rational number",
+   "label": "Raw response48+24=72. #### 72",
+   "tag": "TEXTAREA:textarea",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 150,
+    "k": "P.",
+    "own": true,
+    "txt": "Selected span: [15, 19) · rational number: none · "
+   },
+   "far": []
+  },
+  {
+   "i": 8,
+   "fig": "Response characters, chosen span and parsed rational number",
+   "label": "Narrow boxed-number extractor",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 207,
+    "k": "DIV.rlvr-tokens",
+    "own": true,
+    "txt": "04182+32445=67728.9↵10#11#12#13#14␠157162"
+   },
+   "far": []
+  },
+  {
+   "i": 9,
+   "fig": "Response characters, chosen span and parsed rational number",
+   "label": "Nested fraction",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 182,
+    "k": "DIV.rlvr-tokens",
+    "own": true,
+    "txt": "0\\1b2o3x4e5d6{7\\8f9r10a11c12{13114}15{16217}18}"
+   },
+   "far": []
+  },
+  {
+   "i": 10,
+   "fig": "Response characters, chosen span and parsed rational number",
+   "label": "Two markers",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 245,
+    "k": "DIV.rlvr-tokens",
+    "own": true,
+    "txt": "0#1#2#3#4␠52647↵8#9#10#11#12␠137142"
+   },
+   "far": []
+  },
+  {
+   "i": 11,
+   "fig": "Response characters, chosen span and parsed rational number",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 245,
+    "k": "DIV.rlvr-tokens",
+    "own": true,
+    "txt": "04182+32445=67728.9↵10#11#12#13#14␠157162"
+   },
+   "far": []
+  },
+  {
+   "i": 12,
+   "fig": "Parser and verifier outcomes on complete raw cases",
+   "label": "Parser casedecimalnested fractionwrong fractionbar",
+   "tag": "SELECT:select-one",
+   "actions": 10,
+   "changed": 25,
+   "worst": {
+    "gap": 242,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Math-Verify and TRL 1.14.2 outputs saved from a lo"
+   },
+   "far": []
+  },
+  {
+   "i": 13,
+   "fig": "Expression tree, finite tests and an added counterexample",
+   "label": "x",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 14,
+   "fig": "Expression tree, finite tests and an added counterexample",
+   "label": "x+y",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 71,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Restricted expression tree with each node's value "
+   },
+   "far": []
+  },
+  {
+   "i": 15,
+   "fig": "Expression tree, finite tests and an added counterexample",
+   "label": "x−y",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 71,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Restricted expression tree with each node's value "
+   },
+   "far": []
+  },
+  {
+   "i": 16,
+   "fig": "Expression tree, finite tests and an added counterexample",
+   "label": "x×y",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 188,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "xyExpectedCandidate outputTest verdict2020fail−10−"
+   },
+   "far": []
+  },
+  {
+   "i": 17,
+   "fig": "Expression tree, finite tests and an added counterexample",
+   "label": "call()",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 231,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "xyExpectedCandidate outputTest verdict202—fail−10−"
+   },
+   "far": []
+  },
+  {
+   "i": 18,
+   "fig": "Expression tree, finite tests and an added counterexample",
+   "label": "Add the (2,3) → 5 test",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 179,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "xyExpectedCandidate outputTest verdict202—fail−10−"
+   },
+   "far": []
+  },
+  {
+   "i": 19,
+   "fig": "Conjunction elimination, introduction and assumption dischar",
+   "label": "Right, then left",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 20,
+   "fig": "Conjunction elimination, introduction and assumption dischar",
+   "label": "Left twice",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 71,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Proof tree with the binder's scope drawn as a dash"
+   },
+   "far": []
+  },
+  {
+   "i": 21,
+   "fig": "Conjunction elimination, introduction and assumption dischar",
+   "label": "No binder",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 71,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Proof tree with the binder's scope drawn as a dash"
+   },
+   "far": []
+  },
+  {
+   "i": 22,
+   "fig": "Three-response probability triangle and exact logit gradient",
+   "label": "A raw mass: 0.2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 386,
+    "k": "DIV.rlvr-bars",
+    "own": true,
+    "txt": "∂J/∂z for A0∂J/∂z for C0∂J/∂z for D0Centre = 0; fu"
+   },
+   "far": []
+  },
+  {
+   "i": 23,
+   "fig": "Three-response probability triangle and exact logit gradient",
+   "label": "C raw mass: 0.5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 275,
+    "k": "DIV.rlvr-bars",
+    "own": true,
+    "txt": "∂J/∂z for A0.16∂J/∂z for C0∂J/∂z for D−0.16Centre "
+   },
+   "far": []
+  },
+  {
+   "i": 24,
+   "fig": "Predictor position, gathered probability, included log-sum a",
+   "label": "Position 1, ID 65, excluded target",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 84,
+    "k": "P.",
+    "own": true,
+    "txt": "Target 1: excluded, no response-score contribution"
+   },
+   "far": []
+  },
+  {
+   "i": 25,
+   "fig": "Predictor position, gathered probability, included log-sum a",
+   "label": "Position 2, ID SEP, excluded target",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 84,
+    "k": "P.",
+    "own": true,
+    "txt": "Target 2: excluded, no response-score contribution"
+   },
+   "far": []
+  },
+  {
+   "i": 26,
+   "fig": "Predictor position, gathered probability, included log-sum a",
+   "label": "Position 3, ID 35, included target",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 84,
+    "k": "P.",
+    "own": true,
+    "txt": "Target 3: included, log p = −1.386294. Product 0.2"
+   },
+   "far": []
+  },
+  {
+   "i": 27,
+   "fig": "Predictor position, gathered probability, included log-sum a",
+   "label": "Position 4, ID EOS, included target",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 84,
+    "k": "P.",
+    "own": true,
+    "txt": "Target 4: included, log p = −0.693147. Product 0.2"
+   },
+   "far": []
+  },
+  {
+   "i": 28,
+   "fig": "Predictor position, gathered probability, included log-sum a",
+   "label": "Position 5, ID PAD, excluded target",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 84,
+    "k": "P.",
+    "own": true,
+    "txt": "Target 5: excluded, no response-score contribution"
+   },
+   "far": []
+  },
+  {
+   "i": 29,
+   "fig": "Predictor position, gathered probability, included log-sum a",
+   "label": "Response ends with a generated EOS",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 159,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Input row, shifted target row, gathered probabilit"
+   },
+   "far": []
+  },
+  {
+   "i": 30,
+   "fig": "One prompt, four independently sampled responses and their r",
+   "label": "Mixed",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 31,
+   "fig": "One prompt, four independently sampled responses and their r",
+   "label": "All pass",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 71,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Prompt root with four response branches, rewards a"
+   },
+   "far": []
+  },
+  {
+   "i": 32,
+   "fig": "One prompt, four independently sampled responses and their r",
+   "label": "All fail",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 71,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Prompt root with four response branches, rewards a"
+   },
+   "far": []
+  },
+  {
+   "i": 33,
+   "fig": "Reward rows through the mean, centred values and scaled coef",
+   "label": "Mixed",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 34,
+   "fig": "Reward rows through the mean, centred values and scaled coef",
+   "label": "All fail",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 281,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "ResponseRewardMinus meanDivide byCoefficientA000 +"
+   },
+   "far": []
+  },
+  {
+   "i": 35,
+   "fig": "Reward rows through the mean, centred values and scaled coef",
+   "label": "All pass",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 281,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "ResponseRewardMinus meanDivide byCoefficientA100 +"
+   },
+   "far": []
+  },
+  {
+   "i": 36,
+   "fig": "Reward rows through the mean, centred values and scaled coef",
+   "label": "One missing",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 281,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Response AReward 1Minus mean 0.666667Divide by 0.4"
+   },
+   "far": []
+  },
+  {
+   "i": 37,
+   "fig": "Reward rows through the mean, centred values and scaled coef",
+   "label": "One available",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 231,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Response AReward 1Minus mean 0Divide by 0 + 0Coeff"
+   },
+   "far": []
+  },
+  {
+   "i": 38,
+   "fig": "Reward rows through the mean, centred values and scaled coef",
+   "label": "None available",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 275,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Response AReward missingMinus mean —Divide by —Coe"
+   },
+   "far": []
+  },
+  {
+   "i": 39,
+   "fig": "Reward rows through the mean, centred values and scaled coef",
+   "label": "Sample SD (divide by G−1)",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 33,
+    "k": "P.",
+    "own": true,
+    "txt": "Available rows 0; mean —; sample SD — (not defined"
+   },
+   "far": []
+  },
+  {
+   "i": 40,
+   "fig": "Reward rows through the mean, centred values and scaled coef",
+   "label": "Add .0001 to the scale",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 41,
+   "fig": "Every binary outcome group with its probability and score es",
+   "label": "Success probability p: 0.25",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 401,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 16PreviousNextAll 16 outcome groups fo"
+   },
+   "far": []
+  },
+  {
+   "i": 42,
+   "fig": "Every binary outcome group with its probability and score es",
+   "label": "2",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 312,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 4PreviousNextAll 4 outcome groups for "
+   },
+   "far": []
+  },
+  {
+   "i": 43,
+   "fig": "Every binary outcome group with its probability and score es",
+   "label": "3",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 312,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 8PreviousNextAll 8 outcome groups for "
+   },
+   "far": []
+  },
+  {
+   "i": 44,
+   "fig": "Every binary outcome group with its probability and score es",
+   "label": "4",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 312,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 16PreviousNextAll 16 outcome groups fo"
+   },
+   "far": []
+  },
+  {
+   "i": 45,
+   "fig": "Every binary outcome group with its probability and score es",
+   "label": "5",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 312,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 32PreviousNextAll 32 outcome groups fo"
+   },
+   "far": []
+  },
+  {
+   "i": 46,
+   "fig": "Every binary outcome group with its probability and score es",
+   "label": "Previous",
+   "disabled": true
+  },
+  {
+   "i": 47,
+   "fig": "Every binary outcome group with its probability and score es",
+   "label": "Next",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 48,
+   "fig": "Current, old and reference probabilities at one sampled targ",
+   "label": "Current p: 0.4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 572,
+    "k": "P.",
+    "own": true,
+    "txt": "Sampled-token log probabilities: current −2.995732"
+   },
+   "far": []
+  },
+  {
+   "i": 49,
+   "fig": "Current, old and reference probabilities at one sampled targ",
+   "label": "Stored old p: 0.4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 461,
+    "k": "P.",
+    "own": true,
+    "txt": "Sampled-token log probabilities: current −0.916291"
+   },
+   "far": []
+  },
+  {
+   "i": 50,
+   "fig": "Current, old and reference probabilities at one sampled targ",
+   "label": "Reference q: 0.5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 351,
+    "k": "P.",
+    "own": true,
+    "txt": "Sampled-token log probabilities: current −0.916291"
+   },
+   "far": []
+  },
+  {
+   "i": 51,
+   "fig": "Positive and negative signed clipping curves with a live rat",
+   "label": "Ratio ρ: 1.4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 62,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Two signed surrogates; the plateau starts at 1.2 f"
+   },
+   "far": []
+  },
+  {
+   "i": 52,
+   "fig": "Positive and negative signed clipping curves with a live rat",
+   "label": "1",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 53,
+   "fig": "Positive and negative signed clipping curves with a live rat",
+   "label": "−1",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 37,
+    "k": "P.",
+    "own": true,
+    "txt": "A = −1; ρ = 1.4; surrogate = −1.4; loss = 1.4. Rat"
+   },
+   "far": []
+  },
+  {
+   "i": 54,
+   "fig": "Two token meshes and three reduction denominators",
+   "label": "Response B token length: 6",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 154,
+    "k": "P.",
+    "own": true,
+    "txt": "Response B · 1 included tokens"
+   },
+   "far": []
+  },
+  {
+   "i": 55,
+   "fig": "Two token meshes and three reduction denominators",
+   "label": "Exclude every target",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 355,
+    "k": "P.",
+    "own": true,
+    "txt": "Response A · 0 included tokens"
+   },
+   "far": []
+  },
+  {
+   "i": 56,
+   "fig": "Directed two-action policy-to-reference KL with signed terms",
+   "label": "Policy p₁: 0.8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 347,
+    "k": "P.",
+    "own": true,
+    "txt": "Policy ∥ reference KL = 0.693147 nats; exact deriv"
+   },
+   "far": []
+  },
+  {
+   "i": 57,
+   "fig": "Directed two-action policy-to-reference KL with signed terms",
+   "label": "Reference q₁: 0.5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 338,
+    "k": "P.",
+    "own": true,
+    "txt": "Positive policy mass outside the reference support"
+   },
+   "far": []
+  },
+  {
+   "i": 58,
+   "fig": "Directed two-action policy-to-reference KL with signed terms",
+   "label": "Match q to p",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 230,
+    "k": "P.",
+    "own": true,
+    "txt": "Policy ∥ reference KL = 0 nats; exact derivative w"
+   },
+   "far": []
+  },
+  {
+   "i": 59,
+   "fig": "Directed two-action policy-to-reference KL with signed terms",
+   "label": "Missing support",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 6,
+   "worst": {
+    "gap": 485,
+    "k": "DIV.rlvr-bars",
+    "own": true,
+    "txt": "Policy action 11Policy action 20Left = 0; full tra"
+   },
+   "far": []
+  },
+  {
+   "i": 60,
+   "fig": "Three derivative graphs with the same matched forward value",
+   "label": "Current p: 0.8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 506,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Action 1p mass 0.05q/p 10k₃ 6.697415Weighted contr"
+   },
+   "far": []
+  },
+  {
+   "i": 61,
+   "fig": "Three derivative graphs with the same matched forward value",
+   "label": "Reference q: 0.5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 395,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Action 1p mass 0.8q/p 0.0625k₃ 1.835089Weighted co"
+   },
+   "far": []
+  },
+  {
+   "i": 62,
+   "fig": "Outcome groups and the distinct any-success and mixed-group ",
+   "label": "Pass probability p: 0.25",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 313,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–8 of 16PreviousNextAll 16 outcome groups fo"
+   },
+   "far": []
+  },
+  {
+   "i": 63,
+   "fig": "Outcome groups and the distinct any-success and mixed-group ",
+   "label": "2",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 241,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Group event probability (IID) against Pass probabi"
+   },
+   "far": []
+  },
+  {
+   "i": 64,
+   "fig": "Outcome groups and the distinct any-success and mixed-group ",
+   "label": "3",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 241,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Group event probability (IID) against Pass probabi"
+   },
+   "far": []
+  },
+  {
+   "i": 65,
+   "fig": "Outcome groups and the distinct any-success and mixed-group ",
+   "label": "4",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 241,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Group event probability (IID) against Pass probabi"
+   },
+   "far": []
+  },
+  {
+   "i": 66,
+   "fig": "Outcome groups and the distinct any-success and mixed-group ",
+   "label": "5",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 241,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Group event probability (IID) against Pass probabi"
+   },
+   "far": []
+  },
+  {
+   "i": 67,
+   "fig": "Outcome groups and the distinct any-success and mixed-group ",
+   "label": "p = .9",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 219,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Group event probability (IID) against Pass probabi"
+   },
+   "far": []
+  },
+  {
+   "i": 68,
+   "gone": true
+  },
+  {
+   "i": 69,
+   "gone": true
+  },
+  {
+   "i": 70,
+   "fig": "Temperature-scaled response masses and support deletion",
+   "label": "Temperature T: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 207,
+    "k": "P.",
+    "own": true,
+    "txt": "Entropy = 0.037786 nats; expected answer reward = "
+   },
+   "far": []
+  },
+  {
+   "i": 71,
+   "fig": "Temperature-scaled response masses and support deletion",
+   "label": "No truncation",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 72,
+   "fig": "Temperature-scaled response masses and support deletion",
+   "label": "1",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 182,
+    "k": "DIV.rlvr-bars",
+    "own": true,
+    "txt": "A: correct 720C: wrong 241D: malformed0Left = 0; f"
+   },
+   "far": []
+  },
+  {
+   "i": 73,
+   "fig": "Temperature-scaled response masses and support deletion",
+   "label": "2",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 182,
+    "k": "DIV.rlvr-bars",
+    "own": true,
+    "txt": "A: correct 720C: wrong 240.625D: malformed0.375Lef"
+   },
+   "far": []
+  },
+  {
+   "i": 74,
+   "fig": "Temperature-scaled response masses and support deletion",
+   "label": "3",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 182,
+    "k": "DIV.rlvr-bars",
+    "own": true,
+    "txt": "A: correct 720.2C: wrong 240.5D: malformed0.3Left "
+   },
+   "far": []
+  },
+  {
+   "i": 75,
+   "fig": "Two tasks sharing one parameter, with editable start, offset",
+   "label": "uniform",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 76,
+   "fig": "Two tasks sharing one parameter, with editable start, offset",
+   "label": "easy-first",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 579,
+    "k": "P.",
+    "own": true,
+    "txt": "Pass probabilities now 0.1192 and 0.7311; mixed-gr"
+   },
+   "far": []
+  },
+  {
+   "i": 77,
+   "fig": "Two tasks sharing one parameter, with editable start, offset",
+   "label": "mixed-rate",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 646,
+    "k": "P.",
+    "own": true,
+    "txt": "Pass probabilities now 0.1192 and 0.7311; mixed-gr"
+   },
+   "far": []
+  },
+  {
+   "i": 78,
+   "fig": "Two tasks sharing one parameter, with editable start, offset",
+   "label": "Step: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 527,
+    "k": "P.",
+    "own": true,
+    "txt": "Pass probabilities now 0.1684 and 0.8027; mixed-gr"
+   },
+   "far": []
+  },
+  {
+   "i": 79,
+   "fig": "Two tasks sharing one parameter, with editable start, offset",
+   "label": "Starting θ: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 417,
+    "k": "P.",
+    "own": true,
+    "txt": "Pass probabilities now 0.018 and 0.2689; mixed-gro"
+   },
+   "far": []
+  },
+  {
+   "i": 80,
+   "fig": "Two tasks sharing one parameter, with editable start, offset",
+   "label": "Task 1 logit offset: −2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 380,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "One shared theta feeding two task-conditioned prob"
+   },
+   "far": []
+  },
+  {
+   "i": 81,
+   "fig": "Sampled responses with their lineage, the kept response targ",
+   "label": "As sampled",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 82,
+   "fig": "Sampled responses with their lineage, the kept response targ",
+   "label": "Every answer wrong",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 71,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Each response's lineage and whether it becomes a l"
+   },
+   "far": []
+  },
+  {
+   "i": 83,
+   "fig": "Unit square split by true success and by acceptance; the acc",
+   "label": "True-success prevalence: 0.2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 250,
+    "k": "P.",
+    "own": true,
+    "txt": "Out of 100 responses: 0 true successes accepted, 0"
+   },
+   "far": []
+  },
+  {
+   "i": 84,
+   "fig": "Unit square split by true success and by acceptance; the acc",
+   "label": "False-positive rate: 0.1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 172,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Area diagram of true success by acceptance with th"
+   },
+   "far": []
+  },
+  {
+   "i": 85,
+   "fig": "Unit square split by true success and by acceptance; the acc",
+   "label": "False-negative rate: 0.2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 283,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Area diagram of true success by acceptance with th"
+   },
+   "far": []
+  },
+  {
+   "i": 86,
+   "fig": "Observed rewards, the known-rate correction and the scaled c",
+   "label": "Known FP rate: 0.1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 285,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Response AObserved 1Corrected —Raw scaled 1Correct"
+   },
+   "far": []
+  },
+  {
+   "i": 87,
+   "fig": "Observed rewards, the known-rate correction and the scaled c",
+   "label": "Known FN rate: 0.2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 185,
+    "k": "DIV.rlvr-bars",
+    "own": true,
+    "txt": "A corrected1B corrected−1C corrected1D corrected−1"
+   },
+   "far": []
+  },
+  {
+   "i": 88,
+   "fig": "Observed rewards, the known-rate correction and the scaled c",
+   "label": "Fixed epsilon .0001",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 469,
+    "k": "DIV.rlvr-bars",
+    "own": true,
+    "txt": "A raw0.9998B raw−0.9998C raw0.9998D raw−0.9998Cent"
+   },
+   "far": []
+  },
+  {
+   "i": 89,
+   "fig": "Four responses by three tests with corruption masks",
+   "label": "None",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 90,
+   "fig": "Four responses by three tests with corruption masks",
+   "label": "One cell",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 87,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "ResponseMean test rewardCentredScaled coefficientA"
+   },
+   "far": []
+  },
+  {
+   "i": 91,
+   "fig": "Four responses by three tests with corruption masks",
+   "label": "Row A",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 87,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "ResponseMean test rewardCentredScaled coefficientA"
+   },
+   "far": []
+  },
+  {
+   "i": 92,
+   "fig": "Four responses by three tests with corruption masks",
+   "label": "Test 2 column",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 87,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "ResponseMean test rewardCentredScaled coefficientA"
+   },
+   "far": []
+  },
+  {
+   "i": 93,
+   "fig": "Four responses by three tests with corruption masks",
+   "label": "Every cell",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 122,
+    "k": "DIV.rlvr-columns",
+    "own": true,
+    "txt": "Clean tests · tests 1, 2, 3A·T11A·T21A·T31B·T11B·T"
+   },
+   "far": []
+  },
+  {
+   "i": 94,
+   "fig": "An accepted weak property and the first stronger check that ",
+   "label": "Answer vs steps",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 95,
+   "fig": "An accepted weak property and the first stronger check that ",
+   "label": "Program tests",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 136,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "PropertyVerdictWhat decides itPasses the two y=0 t"
+   },
+   "far": []
+  },
+  {
+   "i": 96,
+   "fig": "An accepted weak property and the first stronger check that ",
+   "label": "Empty answer tag",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 122,
+    "k": "DIV.rlvr-raw",
+    "own": true,
+    "txt": "<answer></answer>"
+   },
+   "far": []
+  },
+  {
+   "i": 97,
+   "fig": "An accepted weak property and the first stronger check that ",
+   "label": "Apply the stronger contract",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 413,
+    "k": "P.",
+    "own": true,
+    "txt": "The stronger property exposes the gap. The counter"
+   },
+   "far": []
+  },
+  {
+   "i": 98,
+   "fig": "Area-proportional joint masses of reasoning class and answer",
+   "label": "P(correct reasoning): 0.25",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 466,
+    "k": "P.",
+    "own": true,
+    "txt": "Answer mean 0.23; population SD 0.420833. Expected"
+   },
+   "far": []
+  },
+  {
+   "i": 99,
+   "fig": "Area-proportional joint masses of reasoning class and answer",
+   "label": "P(answer | correct reasoning) α: 0.8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 356,
+    "k": "P.",
+    "own": true,
+    "txt": "Answer mean 0.15; population SD 0.357071. Expected"
+   },
+   "far": []
+  },
+  {
+   "i": 100,
+   "fig": "Area-proportional joint masses of reasoning class and answer",
+   "label": "P(answer | wrong reasoning) b: 0.2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 283,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Unit rectangle split by reasoning class and by ans"
+   },
+   "far": []
+  },
+  {
+   "i": 101,
+   "fig": "Area-proportional joint masses of reasoning class and answer",
+   "label": "Swap α and b",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 284,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Unit rectangle split by reasoning class and by ans"
+   },
+   "far": []
+  },
+  {
+   "i": 102,
+   "fig": "Eight annotated responses with answer and reasoning denomina",
+   "label": "No answer passes",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 485,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "ResponseAnswer passesReasoning checkResponse 1noye"
+   },
+   "far": []
+  },
+  {
+   "i": 103,
+   "fig": "Eight annotated responses with answer and reasoning denomina",
+   "label": "Reasoning annotations missing",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 436,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "ResponseAnswer passesReasoning checkResponse 1yesn"
+   },
+   "far": []
+  },
+  {
+   "i": 104,
+   "fig": "All selected GSM8K records with their question and reference",
+   "label": "train",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 105,
+   "fig": "All selected GSM8K records with their question and reference",
+   "label": "test",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 332,
+    "k": "DIV.rlvr-raw",
+    "own": true,
+    "txt": "It takes 2/2=<<2/2=1>>1 bolt of white fiber So the"
+   },
+   "far": []
+  },
+  {
+   "i": 106,
+   "fig": "All selected GSM8K records with their question and reference",
+   "label": "Recordtest-1test-5test-13test-14test-18test-21test",
+   "tag": "SELECT:select-one",
+   "actions": 11,
+   "changed": 44,
+   "worst": {
+    "gap": 403,
+    "k": "DIV.rlvr-raw",
+    "own": true,
+    "txt": "The discount price of one glass is 60/100 * 5 = $<"
+   },
+   "far": []
+  },
+  {
+   "i": 107,
+   "fig": "Byte tensor shapes, two attention heads, causal mask and res",
+   "label": "Predictor position: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 2,
+   "worst": {
+    "gap": 261,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Prompt bytes around position 202"
+   },
+   "far": []
+  },
+  {
+   "i": 108,
+   "fig": "Every saved sampled group: response, reward, group mean, spr",
+   "label": "Run (seed · arm)17 · Scaled GRPO17 · Unscaled GRPO",
+   "tag": "SELECT:select-one",
+   "actions": 8,
+   "changed": 27,
+   "worst": {
+    "gap": 519,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Sample 0Response #####6Reward 0Mean —Population SD"
+   },
+   "far": []
+  },
+  {
+   "i": 109,
+   "fig": "Every saved sampled group: response, reward, group mean, spr",
+   "label": "Rollout: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 282,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Sample 0Response ######## 6Reward 0Mean 0Populatio"
+   },
+   "far": []
+  },
+  {
+   "i": 110,
+   "fig": "Every saved sampled group: response, reward, group mean, spr",
+   "label": "train-52",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 111,
+   "fig": "Every saved sampled group: response, reward, group mean, spr",
+   "label": "train-62",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 193,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Sample 0Response #### 15Reward 1Mean 0.25Populatio"
+   },
+   "far": []
+  },
+  {
+   "i": 112,
+   "fig": "One saved response: targets, bytes and saved log probabiliti",
+   "label": "Run (seed · arm)17 · Scaled GRPO17 · Unscaled GRPO",
+   "tag": "SELECT:select-one",
+   "actions": 8,
+   "changed": 32,
+   "worst": {
+    "gap": 657,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted nothing · outside the declared numeric g"
+   },
+   "far": []
+  },
+  {
+   "i": 113,
+   "fig": "One saved response: targets, bytes and saved log probabiliti",
+   "label": "Rollout: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 553,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted 6 · numeric mismatch · reward 0 · 11 gen"
+   },
+   "far": []
+  },
+  {
+   "i": 114,
+   "fig": "One saved response: targets, bytes and saved log probabiliti",
+   "label": "Responsetrain-52 · 0train-52 · 1train-52 · 2train-",
+   "tag": "SELECT:select-one",
+   "actions": 7,
+   "changed": 17,
+   "worst": {
+    "gap": 547,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted 6 · numeric mismatch · reward 0 · 11 gen"
+   },
+   "far": []
+  },
+  {
+   "i": 115,
+   "fig": "One rollout's update boundary: scores, update count and weig",
+   "label": "Run (seed · arm)17 · Scaled GRPO17 · Unscaled GRPO",
+   "tag": "SELECT:select-one",
+   "actions": 8,
+   "changed": 18,
+   "worst": {
+    "gap": 654,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Epoch 1Response-equal loss 0Gradient L₂ 0Parameter"
+   },
+   "far": []
+  },
+  {
+   "i": 116,
+   "fig": "One rollout's update boundary: scores, update count and weig",
+   "label": "Rollout: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 2,
+   "worst": {
+    "gap": 549,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Epoch 1Response-equal loss 0.0002221352Gradient L₂"
+   },
+   "far": []
+  },
+  {
+   "i": 117,
+   "fig": "Token scores of one response under the old, reference and cu",
+   "label": "Run (seed · arm)17 · Scaled GRPO17 · Unscaled GRPO",
+   "tag": "SELECT:select-one",
+   "actions": 5,
+   "changed": 15,
+   "worst": {
+    "gap": 445,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 12PreviousNextTarget ID 35Old log p −0"
+   },
+   "far": []
+  },
+  {
+   "i": 118,
+   "fig": "Token scores of one response under the old, reference and cu",
+   "label": "Rollout: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 384,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 11PreviousNextTarget ID 35Old log p −0"
+   },
+   "far": []
+  },
+  {
+   "i": 119,
+   "fig": "Token scores of one response under the old, reference and cu",
+   "label": "First",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 120,
+   "fig": "Token scores of one response under the old, reference and cu",
+   "label": "Second",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 392,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 7PreviousNextTarget ID 35Old log p −0."
+   },
+   "far": []
+  },
+  {
+   "i": 121,
+   "fig": "Token scores of one response under the old, reference and cu",
+   "label": "Responsetrain-52 · 0train-52 · 1train-52 · 2train-",
+   "tag": "SELECT:select-one",
+   "actions": 7,
+   "changed": 18,
+   "worst": {
+    "gap": 272,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 11PreviousNextTarget ID 35Old log p −0"
+   },
+   "far": []
+  },
+  {
+   "i": 122,
+   "gone": true
+  },
+  {
+   "i": 123,
+   "gone": true
+  },
+  {
+   "i": 124,
+   "fig": "Three arms that start from one identical warm checkpoint per",
+   "label": "17",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 125,
+   "fig": "Three arms that start from one identical warm checkpoint per",
+   "label": "29",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 139,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Arm Scaled GRPOStarting hash 577da543 1f293f0d c31"
+   },
+   "far": []
+  },
+  {
+   "i": 126,
+   "fig": "Three arms that start from one identical warm checkpoint per",
+   "label": "43",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 139,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Arm Scaled GRPOStarting hash c10e5fed e8fd9285 043"
+   },
+   "far": []
+  },
+  {
+   "i": 127,
+   "fig": "Every scheduled rollout of the three arms on shared axes",
+   "label": "Run (seed · arm for the tables)17 · Scaled GRPO17 ",
+   "tag": "SELECT:select-one",
+   "actions": 8,
+   "changed": 15,
+   "worst": {
+    "gap": 410,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Held-out checkpoints, fixed before the run (no bes"
+   },
+   "far": []
+  },
+  {
+   "i": 128,
+   "fig": "Every scheduled rollout of the three arms on shared axes",
+   "label": "Answers accepted",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 129,
+   "fig": "Every scheduled rollout of the three arms on shared axes",
+   "label": "Mixed groups",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 177,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Fraction of mixed groups against Scheduled rollout"
+   },
+   "far": []
+  },
+  {
+   "i": 130,
+   "fig": "Every scheduled rollout of the three arms on shared axes",
+   "label": "Mean length",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 227,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Mean generated positions against Scheduled rollout"
+   },
+   "far": []
+  },
+  {
+   "i": 131,
+   "fig": "Every scheduled rollout of the three arms on shared axes",
+   "label": "Updates",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 227,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Optimizer updates this rollout against Scheduled r"
+   },
+   "far": []
+  },
+  {
+   "i": 132,
+   "fig": "Every scheduled rollout of the three arms on shared axes",
+   "label": "Sampled k₃",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 227,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Last-epoch sampled k₃ against Scheduled rollout"
+   },
+   "far": []
+  },
+  {
+   "i": 133,
+   "fig": "All eight fresh samples for one untouched test record at one",
+   "label": "Run (seed · arm)17 · Scaled GRPO17 · Unscaled GRPO",
+   "tag": "SELECT:select-one",
+   "actions": 8,
+   "changed": 16,
+   "worst": {
+    "gap": 324,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 8PreviousNextSample 0Full response ## "
+   },
+   "far": []
+  },
+  {
+   "i": 134,
+   "fig": "All eight fresh samples for one untouched test record at one",
+   "label": "0",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 338,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 8PreviousNextSample 0Full response �Pa"
+   },
+   "far": []
+  },
+  {
+   "i": 135,
+   "fig": "All eight fresh samples for one untouched test record at one",
+   "label": "16",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 338,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 8PreviousNextSample 0Full response ## "
+   },
+   "far": []
+  },
+  {
+   "i": 136,
+   "fig": "All eight fresh samples for one untouched test record at one",
+   "label": "32",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 338,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 8PreviousNextSample 0Full response ## "
+   },
+   "far": []
+  },
+  {
+   "i": 137,
+   "fig": "All eight fresh samples for one untouched test record at one",
+   "label": "48",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 338,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 8PreviousNextSample 0Full response ###"
+   },
+   "far": []
+  },
+  {
+   "i": 138,
+   "fig": "All eight fresh samples for one untouched test record at one",
+   "label": "Test recordtest-1test-5test-13test-14test-18test-2",
+   "tag": "SELECT:select-one",
+   "actions": 11,
+   "changed": 24,
+   "worst": {
+    "gap": 218,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 8PreviousNextSample 0Full response ###"
+   },
+   "far": []
+  },
+  {
+   "i": 139,
+   "fig": "One fresh held-out sample, target by target",
+   "label": "Run (seed · arm)17 · Scaled GRPO17 · Unscaled GRPO",
+   "tag": "SELECT:select-one",
+   "actions": 8,
+   "changed": 23,
+   "worst": {
+    "gap": 692,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted nothing · outside the declared numeric g"
+   },
+   "far": []
+  },
+  {
+   "i": 140,
+   "fig": "One fresh held-out sample, target by target",
+   "label": "0",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 445,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted nothing · missing final marker · reward "
+   },
+   "far": []
+  },
+  {
+   "i": 141,
+   "fig": "One fresh held-out sample, target by target",
+   "label": "16",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 576,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted nothing · missing final marker · reward "
+   },
+   "far": []
+  },
+  {
+   "i": 142,
+   "fig": "One fresh held-out sample, target by target",
+   "label": "32",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 576,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted nothing · missing final marker · reward "
+   },
+   "far": []
+  },
+  {
+   "i": 143,
+   "fig": "One fresh held-out sample, target by target",
+   "label": "48",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 576,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted 0 · numeric mismatch · reward 0 · 9 gene"
+   },
+   "far": []
+  },
+  {
+   "i": 144,
+   "fig": "One fresh held-out sample, target by target",
+   "label": "Test recordtest-1test-5test-13test-14test-18test-2",
+   "tag": "SELECT:select-one",
+   "actions": 11,
+   "changed": 43,
+   "worst": {
+    "gap": 586,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted nothing · outside the declared numeric g"
+   },
+   "far": []
+  },
+  {
+   "i": 145,
+   "fig": "One fresh held-out sample, target by target",
+   "label": "Sample01234567",
+   "tag": "SELECT:select-one",
+   "actions": 7,
+   "changed": 16,
+   "worst": {
+    "gap": 456,
+    "k": "P.",
+    "own": true,
+    "txt": "Extracted nothing · outside the declared numeric g"
+   },
+   "far": []
+  },
+  {
+   "i": 146,
+   "fig": "One fresh held-out sample, target by target",
+   "label": "Also show checkpoint 0",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 83,
+    "k": "SPAN.rlvr-raw",
+    "own": true,
+    "txt": " �"
+   },
+   "far": []
+  },
+  {
+   "i": 147,
+   "fig": "Encoder-decoder baseline: prompt, decoder start and generate",
+   "label": "Test recordtest-1test-5test-13test-14test-18test-2",
+   "tag": "SELECT:select-one",
+   "actions": 11,
+   "changed": 41,
+   "worst": {
+    "gap": 797,
+    "k": "DIV.rlvr-raw",
+    "own": true,
+    "txt": "Kylar went to the store to buy glasses for his new"
+   },
+   "far": [
+    {
+     "gap": 797,
+     "k": "DIV.rlvr-raw",
+     "own": true,
+     "txt": "Kylar went to the store to buy glasses for his new"
+    },
+    {
+     "gap": 797,
+     "k": "DIV.rlvr-raw",
+     "own": true,
+     "txt": "Melanie is a door-to-door saleswoman. She sold a t"
+    },
+    {
+     "gap": 797,
+     "k": "DIV.rlvr-raw",
+     "own": true,
+     "txt": "In a dance class of 20 students, 20% enrolled in c"
+    },
+    {
+     "gap": 797,
+     "k": "DIV.rlvr-raw",
+     "own": true,
+     "txt": "Claire makes a 3 egg omelet every morning for brea"
+    },
+    {
+     "gap": 797,
+     "k": "DIV.rlvr-raw",
+     "own": true,
+     "txt": "Raymond and Samantha are cousins. Raymond was born"
+    },
+    {
+     "gap": 797,
+     "k": "DIV.rlvr-raw",
+     "own": true,
+     "txt": "Billy sells DVDs. He has 8 customers on Tuesday. H"
+    },
+    {
+     "gap": 797,
+     "k": "DIV.rlvr-raw",
+     "own": true,
+     "txt": "A candle melts by 2 centimeters every hour that it"
+    },
+    {
+     "gap": 797,
+     "k": "DIV.rlvr-raw",
+     "own": true,
+     "txt": "Kyle bought last year's best-selling book for $19."
+    }
+   ]
+  },
+  {
+   "i": 148,
+   "fig": "Native GRPO step: response rows, target mask, loss and gradi",
+   "label": "0",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 149,
+   "fig": "Native GRPO step: response rows, target mask, loss and gradi",
+   "label": "1",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 701,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 12PreviousNextColumn 0ID 35Included ye"
+   },
+   "far": []
+  },
+  {
+   "i": 150,
+   "fig": "Native GRPO step: response rows, target mask, loss and gradi",
+   "label": "2",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 701,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 12PreviousNextColumn 0ID 35Included ye"
+   },
+   "far": []
+  },
+  {
+   "i": 151,
+   "fig": "Native GRPO step: response rows, target mask, loss and gradi",
+   "label": "3",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 701,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 12PreviousNextColumn 0ID 35Included ye"
+   },
+   "far": []
+  },
+  {
+   "i": 152,
+   "fig": "Native GRPO step: response rows, target mask, loss and gradi",
+   "label": "Sampled (all 0)",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 153,
+   "fig": "Native GRPO step: response rows, target mask, loss and gradi",
+   "label": "Constructed ±1",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 604,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Rows 1–2 of 12PreviousNextColumn 0ID 35Included ye"
+   },
+   "far": []
+  },
+  {
+   "i": 154,
+   "fig": "Native GRPO step: response rows, target mask, loss and gradi",
+   "label": "Previous",
+   "disabled": true
+  },
+  {
+   "i": 155,
+   "fig": "Native GRPO step: response rows, target mask, loss and gradi",
+   "label": "Next",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 156,
+   "fig": "Eight response slots, every k-subset and separate voting rul",
+   "label": "Subset size k: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 463,
+    "k": "DIV.rlvr-subsets",
+    "own": true,
+    "txt": "All 8 subsets of size 1"
+   },
+   "far": []
+  },
+  {
+   "i": 157,
+   "fig": "Eight response slots, every k-subset and separate voting rul",
+   "label": "Two pass",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 158,
+   "fig": "Eight response slots, every k-subset and separate voting rul",
+   "label": "None pass",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 374,
+    "k": "DIV.rlvr-subsets",
+    "own": true,
+    "txt": "All 70 subsets of size 4"
+   },
+   "far": []
+  },
+  {
+   "i": 159,
+   "fig": "Eight response slots, every k-subset and separate voting rul",
+   "label": "Three-way tie",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 417,
+    "k": "DIV.rlvr-subsets",
+    "own": true,
+    "txt": "All 70 subsets of size 4"
+   },
+   "far": []
+  },
+  {
+   "i": 160,
+   "fig": "Each source's protocol kept in its own column, without mixin",
+   "label": "Tülu 3 v3",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 441,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Tülu 3 v3, as its source reports itFieldSource cla"
+   },
+   "far": []
+  },
+  {
+   "i": 161,
+   "fig": "Each source's protocol kept in its own column, without mixin",
+   "label": "DeepSeekMath v2",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 441,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "DeepSeekMath v2, as its source reports itFieldSour"
+   },
+   "far": []
+  },
+  {
+   "i": 162,
+   "fig": "Each source's protocol kept in its own column, without mixin",
+   "label": "R1-Zero (Jan. v1)",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 391,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "R1-Zero (Jan. v1), as its source reports itFieldSo"
+   },
+   "far": []
+  },
+  {
+   "i": 163,
+   "fig": "Each source's protocol kept in its own column, without mixin",
+   "label": "R1 (Jan. v1)",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 391,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "R1 (Jan. v1), as its source reports itFieldSource "
+   },
+   "far": []
+  },
+  {
+   "i": 164,
+   "fig": "Each source's protocol kept in its own column, without mixin",
+   "label": "R1 (Nature)",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 391,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "R1 (Nature), as its source reports itFieldSource c"
+   },
+   "far": []
+  },
+  {
+   "i": 165,
+   "fig": "Each source's protocol kept in its own column, without mixin",
+   "label": "Open-R1 (pinned)",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 341,
+    "k": "DIV.rlvr-table-wrap",
+    "own": true,
+    "txt": "Open-R1 (pinned), as its source reports itFieldSou"
+   },
+   "far": []
+  },
+  {
+   "i": 166,
+   "fig": "Counted work in each role and the storage objects each updat",
+   "label": "Group-relative",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 167,
+   "fig": "Counted work in each role and the storage objects each updat",
+   "label": "PPO with value model",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 37,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Policy, frozen reference, score buffer and optimiz"
+   },
+   "far": []
+  },
+  {
+   "i": 168,
+   "fig": "Decision tree: six questions, each with a no-branch action",
+   "label": "All conditions met",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 169,
+   "fig": "Decision tree: six questions, each with a no-branch action",
+   "label": "Subjective style",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 87,
+    "k": "P.",
+    "own": true,
+    "txt": "Subjective style: consider human or learned feedba"
+   },
+   "far": []
+  },
+  {
+   "i": 170,
+   "fig": "Decision tree: six questions, each with a no-branch action",
+   "label": "No gold",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 87,
+    "k": "P.",
+    "own": true,
+    "txt": "Numeric task without gold: return unknown, not an "
+   },
+   "far": []
+  },
+  {
+   "i": 171,
+   "fig": "Decision tree: six questions, each with a no-branch action",
+   "label": "No support",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 122,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Six stacked yes/no questions; each no leads to an "
+   },
+   "far": []
+  },
+  {
+   "i": 172,
+   "fig": "Decision tree: six questions, each with a no-branch action",
+   "label": "No contrast",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 122,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Six stacked yes/no questions; each no leads to an "
+   },
+   "far": []
+  },
+  {
+   "i": 173,
+   "fig": "Decision tree: six questions, each with a no-branch action",
+   "label": "Weak tests",
+   "tag": "INPUT:radio",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 122,
+    "k": "svg.rlvr-svg",
+    "own": true,
+    "txt": "Six stacked yes/no questions; each no leads to an "
+   },
+   "far": []
+  }
+ ]
+}

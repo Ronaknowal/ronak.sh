@@ -1,34 +1,47 @@
 .speculative-figure { margin:1.7em 0 2em; padding:0; min-width:0; }
-.speculative-figure p { line-height:1.65; }
-.speculative-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.9em 1.2em; border:0; padding:1em 0 0; margin:0; min-inline-size:0; max-width:100%; }
-.speculative-controls legend { padding:0; color:#bbb; font-size:.85em; }
-.speculative-controls label { display:flex; flex-direction:column; gap:.35em; min-width:7em; max-width:100%; }
-.speculative-controls input,.speculative-controls select,.speculative-controls button,.speculative-evidence button { font:inherit; color:#eee; background:#222; border:1px solid #666; border-radius:4px; padding:.45em .6em; max-width:100%; min-height:2.6em; }
+.speculative-figure p { line-height:1.6; }
+/* Compact controls directly under the drawing they change. */
+.speculative-controls { display:flex; flex-wrap:wrap; align-items:end; gap:.45em 1em; border:0; padding:.5em 0 0; margin:0; min-inline-size:0; max-width:100%; font-size:max(.8em, 13px); }
+.speculative-controls legend { padding:0; color:#bbb; font-size:.95em; }
+.speculative-controls label { display:flex; flex-direction:column; gap:.25em; min-width:7em; max-width:100%; }
+.speculative-controls input,.speculative-controls select,.speculative-controls button,.speculative-evidence button,.speculative-more { font:inherit; color:#eee; background:#222; border:1px solid #666; border-radius:4px; padding:.4em .6em; max-width:100%; min-height:2.4em; }
 .speculative-controls select { min-width:0; width:100%; }
-.speculative-controls input[type=range] { width:12em; padding:0; }
-.speculative-controls button,.speculative-evidence button { cursor:pointer; }
+.speculative-controls input[type=range] { width:12em; max-width:100%; padding:0; }
+.speculative-controls button,.speculative-evidence button,.speculative-more { cursor:pointer; }
 .speculative-controls :disabled { opacity:.6; cursor:default; }
 .speculative-flow :focus-visible { outline:2px solid #efb66b; outline-offset:4px; }
-.speculative-local { max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-color:#888 #222; padding-bottom:.5em; }
-.speculative-pan { margin:.2em 0 .55em; color:#bbb; font-size:.85em; }
-.speculative-local svg { display:block; width:100%; height:auto; }
+/* Drawings and formulas fit the column; nothing scrolls sideways. */
+.speculative-local { max-width:100%; min-width:0; }
+.speculative-local svg { display:block; width:100%; height:auto; overflow:visible; }
 .speculative-local svg text { font-family:inherit; fill:#e8e8e8; }
-.speculative-table { border-collapse:collapse; font-size:.9em; min-width:30em; width:100%; }
-.speculative-table td,.speculative-table th { padding:.55em .8em; text-align:left; border-bottom:1px solid #444; white-space:normal; }
+.speculative-local svg text, .speculative-local svg .speculative-label { paint-order:stroke; stroke:#111; stroke-width:3px; stroke-linejoin:round; }
+.speculative-flow .speculative-local .katex-display { overflow:visible; }
+@media (max-width: 520px) { .speculative-flow .speculative-local .katex-display { font-size:.72em; } }
+/* Tables wrap; when a row still cannot fit it becomes a labelled card. */
+.speculative-table-wrap { position:relative; max-width:100%; margin:.8em 0; }
+.speculative-caption { color:#bbb; margin:0 0 .3em; }
+.speculative-table { border-collapse:collapse; font-size:.9em; width:100%; }
+.speculative-measure { position:absolute; inset:0 0 auto 0; height:0; overflow:hidden; visibility:hidden; pointer-events:none; }
+.speculative-table td,.speculative-table th { padding:.45em .7em; text-align:left; border-bottom:1px solid #444; white-space:normal; overflow-wrap:normal; }
 .speculative-table th { color:#ddd; font-weight:600; }
-.speculative-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr)); gap:1.5em; }
-.speculative-bars { display:grid; gap:.6em; min-width:0; }
-.speculative-bar { display:grid; grid-template-columns:1fr auto; gap:.3em .6em; color:var(--entity); }
-.speculative-track { grid-column:1/-1; height:1.1em; background:#252525; }
-.speculative-track > span { height:100%; display:block; background:var(--entity); }
-.speculative-tokens { display:flex; flex-wrap:wrap; align-items:center; gap:.7em; line-height:1.7; }
-.speculative-tokens > span { color:var(--entity,#ddd); border-bottom:2px solid var(--entity,#999); padding:.25em .4em; }
+.speculative-table--small { font-size:max(.72em, 12.5px); }
+.speculative-table--small td,.speculative-table--small th { padding:.35em .4em; }
+.speculative-cards { display:grid; gap:.2em; }
+.speculative-card { margin:0; padding:.3em 0; border-bottom:1px solid #444; font-size:max(.82em, 12.5px); line-height:1.45; overflow-wrap:break-word; }
+.speculative-card-key { color:#b8b8b8; }
+.speculative-more { margin-top:.5em; font-size:max(.8em, 13px); }
+.speculative-tokens { display:flex; flex-wrap:wrap; align-items:center; gap:.5em; line-height:1.5; }
+.speculative-tokens > span { color:var(--entity,#ddd); border-bottom:2px solid var(--entity,#999); padding:.15em .4em; }
 .speculative-tokens > span[data-state=discarded] { border:1px dashed var(--entity); }
 .speculative-tokens > span[data-state=provisional] { border-bottom-style:dashed; }
 .speculative-tokens small { display:block; color:#ddd; font-size:.8em; }
-.speculative-readout { border-left:2px solid #777; padding-left:.8em; overflow-wrap:anywhere; }
+.speculative-readout { border-left:2px solid #777; padding-left:.8em; overflow-wrap:break-word; }
+.speculative-note { color:#c8c8c8; font-size:.92em; }
 .speculative-flow details { margin:1em 0; }
 .speculative-flow summary { cursor:pointer; padding:.45em 0; }
-.speculative-flow p,.speculative-flow li { overflow-wrap:anywhere; }
-.speculative-output { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; }
+.speculative-flow p,.speculative-flow li { overflow-wrap:break-word; }
+.speculative-output { white-space:pre-wrap; overflow-wrap:break-word; font:inherit; }
 .reader-content:has(.speculative-flow) .lesson-compass .lesson-compass__sections { grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr)); }
+/* File names in the code-source and download lists wrap only where they must. */
+.reader-content:has(.speculative-flow) :is(.lesson-code-source__pending p, .lesson-code-source__pending a, .lesson-code-downloads__description) { overflow-wrap:break-word; }
+.reader-content:has(.speculative-flow) :is(.lesson-code-source__pending p, .lesson-code-downloads__description) { font-size:.8em; }

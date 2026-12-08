@@ -1,7 +1,7 @@
 """Match a linear PRM's scratch loss/gradient/update using ordinary PyTorch.
 
 python prm_torch.py --data data --model study/model.json --output torch.json
-The default verifies a matched update and conserved fitted weights; it does not
+The default verifies a matched update and the saved fitted weights; it does not
 run another scientific fit. --fit-out NEW_DIRECTORY explicitly offers that route.
 """
 
@@ -66,7 +66,7 @@ def verify(data, model_path, fit_out=None):
         model.bias.copy_(torch.tensor(saved["bias"], dtype=torch.float64))
     for split, (split_x, _) in matrices.items():
         probabilities = model(torch.from_numpy(split_x)).softmax(dim=-1).detach().numpy()
-        close(f"retained fitted {split} probabilities", probabilities,
+        close(f"saved fitted {split} probabilities", probabilities,
               softmax(split_x @ np.array(saved["weights"]) + np.array(saved["bias"])))
 
     executed_fits = 0

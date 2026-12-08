@@ -34,3 +34,6 @@
 .geometry-flow figcaption { overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
 .geometry-flow figcaption strong { color:var(--geo-gold); }
 @container (max-width:42rem) { .geometry-flow .geo-comparison,.geometry-flow .geo-comparison.geo-three { grid-template-columns:minmax(0,1fr); } }
+/* Narrow-viewport containment */
+.geometry-lesson p, .geometry-lesson li { overflow-wrap: break-word; }
+.geometry-flow .geo-select select { min-width: 0; max-width: 100%; }

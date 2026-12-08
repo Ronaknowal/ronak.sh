@@ -32,14 +32,16 @@ def inorder(root):
         result.append(current.key)
         current = current.right
     return result
+`;
 
+const keysSetup = `${treeSetup}
 KEYS = [8, 3, 10, 1, 6, 14, 4, 7, 13]
 `;
 
 export const treeExamples = {
   search: {
     title: "Build an ordered set and explain a search path",
-    code: `${treeSetup}
+    code: `${keysSetup}
 def search(root, key):
     path = []
     while root is not None:
@@ -60,7 +62,7 @@ print("empty:", search(None, 7))
   },
   traversals: {
     title: "One tree, four orders, and an explicit stack",
-    code: `${treeSetup}
+    code: `${keysSetup}
 from collections import deque
 
 def depth_first(root, order):
@@ -100,7 +102,7 @@ print("iterative matches", inorder(root) == depth_first(root, "in"))
   },
   deletion: {
     title: "Delete a key and reconnect the surviving subtree",
-    code: `${treeSetup}
+    code: `${keysSetup}
 def delete(root, key):
     if root is None:
         return None
@@ -136,7 +138,7 @@ print("singleton:", delete(Node(1), 1))
   },
   validation: {
     title: "Carry all ancestor restrictions into a subtree",
-    code: `${treeSetup}
+    code: `${keysSetup}
 def is_bst(root, lower=None, upper=None):
     if root is None:
         return True
@@ -158,7 +160,7 @@ print("empty:", is_bst(None))
   },
   orderedQueries: {
     title: "Find a compatible version and prune an inclusive range",
-    code: `${treeSetup}
+    code: `${keysSetup}
 def floor_key(root, target):
     candidate = None
     while root is not None:
@@ -216,7 +218,7 @@ print("(2 + 3) * (9 - 4) =", evaluate(expression))
   },
   summaries: {
     title: "Return a subtree result: height, diameter and common ancestor",
-    code: `${treeSetup}
+    code: `${keysSetup}
 def summarize(root):
     if root is None:
         return -1, 0  # height in edges, diameter in edges

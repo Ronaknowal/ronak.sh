@@ -2,8 +2,8 @@
 
 python constrained_loop.py
 Requires NumPy, adjacent automata.py/token_index.py, and the exact sampling.py
-from the preceding Decoding Strategies lesson. The supplied score provider is
-a deterministic teaching fixture, not a trained language model.
+from the preceding Decoding Strategies lesson. The score provider used here
+is a deterministic example, not a trained language model.
 """
 
 import json

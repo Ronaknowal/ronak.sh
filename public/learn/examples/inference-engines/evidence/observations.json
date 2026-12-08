@@ -1,9 +1,10 @@
 {
   "schema": 1,
   "scope": "One finite campaign and four sequential native functional probes; no quality or performance benchmark.",
+  "path_note": "After the run, local file-system paths that the server and converter reported were shortened to relative names (for example converted-model/pythia-14m-f16.gguf). The byte counts and SHA-256 values stored for native-*-raw.bin describe the shortened files.",
   "finite": {
     "status": "passed",
-    "scope": "deterministic finite algorithms and supplied records; no native/model calls",
+    "scope": "deterministic finite algorithms and given records; no native/model calls",
     "cases": [
       {
         "name": "invalid-cap-0",
@@ -1167,7 +1168,7 @@
               "request": "A",
               "event": "runner_error",
               "type": "RuntimeError",
-              "message": "explicit supplied runner failure"
+              "message": "explicit scripted runner failure"
             },
             {
               "time": 1.0,
@@ -3308,7 +3309,7 @@
         "name": "clock-endpoints",
         "inputs": {
           "request_id": "A",
-          "clock_domain": "fixture",
+          "clock_domain": "example",
           "arrival": 0,
           "admitted": 0.05,
           "start": 0.1,
@@ -3328,7 +3329,7 @@
         },
         "result": {
           "request_id": "A",
-          "clock_domain": "fixture",
+          "clock_domain": "example",
           "observed_outcome": "completed",
           "admitted_observed": true,
           "queue_to_start_s": 0.1,
@@ -3380,7 +3381,7 @@
           "rows": [
             {
               "request_id": "A",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "completed",
               "admitted_observed": true,
               "queue_to_start_s": 0.1,
@@ -3407,7 +3408,7 @@
             },
             {
               "request_id": "B",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "completed",
               "admitted_observed": true,
               "queue_to_start_s": 0.1,
@@ -3430,7 +3431,7 @@
             },
             {
               "request_id": "C",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "rejected",
               "admitted_observed": false,
               "queue_to_start_s": null,
@@ -3455,7 +3456,7 @@
             },
             {
               "request_id": "D",
-              "clock_domain": "fixture",
+              "clock_domain": "example",
               "observed_outcome": "canceled",
               "admitted_observed": true,
               "queue_to_start_s": 0.04999999999999999,
@@ -3489,7 +3490,7 @@
         },
         "result": {
           "request_id": "A",
-          "clock_domain": "fixture",
+          "clock_domain": "example",
           "observed_outcome": "censored",
           "admitted_observed": true,
           "queue_to_start_s": 0.1,
@@ -3513,7 +3514,7 @@
         "inputs": {},
         "result": {
           "request_id": "B",
-          "clock_domain": "fixture",
+          "clock_domain": "example",
           "observed_outcome": "completed",
           "admitted_observed": true,
           "queue_to_start_s": 0.1,
@@ -3843,10 +3844,10 @@
         "result": {
           "comparable": true,
           "audit": {
-            "left_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
-            "right_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
+            "left_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
+            "right_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
             "held_fields_differ": [],
-            "missing_receipts": {
+            "missing_traces": {
               "left": [],
               "right": []
             },
@@ -3887,7 +3888,7 @@
             "rows": [
               {
                 "request_id": "A",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "observed_outcome": "completed",
                 "admitted_observed": true,
                 "queue_to_start_s": 0,
@@ -3910,7 +3911,7 @@
               },
               {
                 "request_id": "B",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "observed_outcome": "rejected",
                 "admitted_observed": false,
                 "queue_to_start_s": null,
@@ -3959,7 +3960,7 @@
             "rows": [
               {
                 "request_id": "A",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "observed_outcome": "completed",
                 "admitted_observed": true,
                 "queue_to_start_s": 0,
@@ -3982,7 +3983,7 @@
               },
               {
                 "request_id": "B",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "observed_outcome": "rejected",
                 "admitted_observed": false,
                 "queue_to_start_s": null,
@@ -4012,7 +4013,7 @@
               "request_id": "A",
               "left": {
                 "request_id": "A",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "observed_outcome": "completed",
                 "admitted_observed": true,
                 "queue_to_start_s": 0,
@@ -4035,7 +4036,7 @@
               },
               "right": {
                 "request_id": "A",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "observed_outcome": "completed",
                 "admitted_observed": true,
                 "queue_to_start_s": 0,
@@ -4063,7 +4064,7 @@
               "request_id": "B",
               "left": {
                 "request_id": "B",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "observed_outcome": "rejected",
                 "admitted_observed": false,
                 "queue_to_start_s": null,
@@ -4088,7 +4089,7 @@
               },
               "right": {
                 "request_id": "B",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "observed_outcome": "rejected",
                 "admitted_observed": false,
                 "queue_to_start_s": null,
@@ -4126,12 +4127,12 @@
         "result": {
           "comparable": false,
           "audit": {
-            "left_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
-            "right_manifest_sha256": "2b596add305ab852890eb37257a7c62ac385609b35b51aba876574eaa09be0cc",
+            "left_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
+            "right_manifest_sha256": "1395b5e39ac37c5e5aca09f05846b053cd5a4f74b8f4be37874386a6c55eb565",
             "held_fields_differ": [
               "cache_policy"
             ],
-            "missing_receipts": {
+            "missing_traces": {
               "left": [],
               "right": []
             },
@@ -4152,7 +4153,7 @@
             "left": [
               {
                 "request_id": "A",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "arrival": 0,
                 "admitted": 0,
                 "start": 0,
@@ -4167,7 +4168,7 @@
               },
               {
                 "request_id": "B",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "arrival": 0,
                 "admitted": null,
                 "start": null,
@@ -4181,7 +4182,7 @@
             "right": [
               {
                 "request_id": "A",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "arrival": 0,
                 "admitted": 0,
                 "start": 0,
@@ -4196,7 +4197,7 @@
               },
               {
                 "request_id": "B",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "arrival": 0,
                 "admitted": null,
                 "start": null,
@@ -4213,15 +4214,15 @@
         "passed": true
       },
       {
-        "name": "missing-offered-receipt",
+        "name": "missing-offered-trace",
         "inputs": {},
         "result": {
           "comparable": false,
           "audit": {
-            "left_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
-            "right_manifest_sha256": "a5d2ff9e3d4da34dc810c2fe93db1ba1a85501f379333ccdcd3096515a8ec32f",
+            "left_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
+            "right_manifest_sha256": "45807458af8297f1405174f0852a86dfb442b5e8be63f5f69507b583890272be",
             "held_fields_differ": [],
-            "missing_receipts": {
+            "missing_traces": {
               "left": [],
               "right": [
                 "B"
@@ -4244,7 +4245,7 @@
             "left": [
               {
                 "request_id": "A",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "arrival": 0,
                 "admitted": 0,
                 "start": 0,
@@ -4259,7 +4260,7 @@
               },
               {
                 "request_id": "B",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "arrival": 0,
                 "admitted": null,
                 "start": null,
@@ -4273,7 +4274,7 @@
             "right": [
               {
                 "request_id": "A",
-                "clock_domain": "fixture",
+                "clock_domain": "example",
                 "arrival": 0,
                 "admitted": 0,
                 "start": 0,
@@ -4561,7 +4562,7 @@
               "tokens": [],
               "id_slot": 0,
               "stop": true,
-              "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+              "model": "converted-model/pythia-14m-f16.gguf",
               "tokens_predicted": 16,
               "tokens_evaluated": 5,
               "generation_settings": {
@@ -4648,7 +4649,7 @@
           "tokens": [],
           "id_slot": 0,
           "stop": true,
-          "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+          "model": "converted-model/pythia-14m-f16.gguf",
           "tokens_predicted": 16,
           "tokens_evaluated": 5,
           "generation_settings": {
@@ -4727,8 +4728,8 @@
             "predicted_per_second": 408.2188052796299
           }
         },
-        "raw_bytes": 3627,
-        "raw_sha256": "c66200af00562f05b29c0f883a5485b4e94a4fd535ca3b0fe0cf63c2e44cfb41"
+        "raw_bytes": 3526,
+        "raw_sha256": "4ca51f0d212952993d84ae2382652ed70c7587e048c1ab57cfbb7e11fd67d57b"
       },
       {
         "id": "B",
@@ -5000,7 +5001,7 @@
               "tokens": [],
               "id_slot": 0,
               "stop": true,
-              "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+              "model": "converted-model/pythia-14m-f16.gguf",
               "tokens_predicted": 16,
               "tokens_evaluated": 10,
               "generation_settings": {
@@ -5087,7 +5088,7 @@
           "tokens": [],
           "id_slot": 0,
           "stop": true,
-          "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+          "model": "converted-model/pythia-14m-f16.gguf",
           "tokens_predicted": 16,
           "tokens_evaluated": 10,
           "generation_settings": {
@@ -5166,8 +5167,8 @@
             "predicted_per_second": 342.09085933223867
           }
         },
-        "raw_bytes": 3628,
-        "raw_sha256": "c10a5de248354bdba4e151003533497dad11210cc3890b131fb8f1f55c931ce9"
+        "raw_bytes": 3527,
+        "raw_sha256": "d42c1012b713054a178c4955a78ff92fb54f5b7edf7575a432de2633d83e3f6c"
       },
       {
         "id": "C",
@@ -5439,7 +5440,7 @@
               "tokens": [],
               "id_slot": 0,
               "stop": true,
-              "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+              "model": "converted-model/pythia-14m-f16.gguf",
               "tokens_predicted": 16,
               "tokens_evaluated": 10,
               "generation_settings": {
@@ -5526,7 +5527,7 @@
           "tokens": [],
           "id_slot": 0,
           "stop": true,
-          "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+          "model": "converted-model/pythia-14m-f16.gguf",
           "tokens_predicted": 16,
           "tokens_evaluated": 10,
           "generation_settings": {
@@ -5605,8 +5606,8 @@
             "predicted_per_second": 421.324644682883
           }
         },
-        "raw_bytes": 3572,
-        "raw_sha256": "c7a5573562440e7ae0cc91b051aa0a09427f99002e1b2e018b334f037773d153"
+        "raw_bytes": 3471,
+        "raw_sha256": "e659eb8c301cd6c21a51e74aeab2a3939bfa08aa49b964fe9ec7df0d1a413686"
       },
       {
         "id": "D",
@@ -5872,7 +5873,7 @@
               "tokens": [],
               "id_slot": 0,
               "stop": true,
-              "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+              "model": "converted-model/pythia-14m-f16.gguf",
               "tokens_predicted": 16,
               "tokens_evaluated": 4,
               "generation_settings": {
@@ -5959,7 +5960,7 @@
           "tokens": [],
           "id_slot": 0,
           "stop": true,
-          "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+          "model": "converted-model/pythia-14m-f16.gguf",
           "tokens_predicted": 16,
           "tokens_evaluated": 4,
           "generation_settings": {
@@ -6038,14 +6039,14 @@
             "predicted_per_second": 402.15555376819754
           }
         },
-        "raw_bytes": 3618,
-        "raw_sha256": "2295da0cfc401adaa02fb1a2124cc5d6ae7a6d8bd91c9a7dc82196d27e987fdb"
+        "raw_bytes": 3517,
+        "raw_sha256": "e09157dcf490ce887192cacc730eeb529a8c23bed97b4110e2299d6f45c67d94"
       }
     ],
     "command": [
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\artifacts\\binary\\llama-server.exe",
+      "engine-artifacts/binary/llama-server.exe",
       "-m",
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+      "converted-model/pythia-14m-f16.gguf",
       "-ngl",
       "0",
       "-c",
@@ -6076,12 +6077,12 @@
   "conversion": {
     "status": "passed",
     "command": [
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\lesson-tools\\Scripts\\python.exe",
+      "python",
       "-B",
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\artifacts\\source\\llama.cpp-d81235049384534c167caea52b85a694f6103d14\\convert_hf_to_gguf.py",
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\pythia-14m",
+      "engine-artifacts/source/llama.cpp-d81235049384534c167caea52b85a694f6103d14/convert_hf_to_gguf.py",
+      "pythia-14m",
       "--outfile",
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+      "converted-model/pythia-14m-f16.gguf",
       "--outtype",
       "f16"
     ],
@@ -6125,20 +6126,20 @@
     "acquisition_sha256": "3ca50b64723c1f22bda15ae39f135b61415c9887e6726d78a126864e8003531e",
     "exit_code": 0,
     "gguf": {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+      "path": "converted-model/pythia-14m-f16.gguf",
       "bytes": 29929408,
       "sha256": "8977255964083cdf425026d13e1af3595c97e94e93ae123baa4412853bf682bf"
     }
   },
-  "original_conversion_failure": {
+  "transformers_5_conversion_attempt": {
     "status": "failed",
     "command": [
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\lesson-tools\\Scripts\\python.exe",
+      "python",
       "-B",
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\artifacts\\source\\llama.cpp-d81235049384534c167caea52b85a694f6103d14\\convert_hf_to_gguf.py",
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\pythia-14m",
+      "engine-artifacts/source/llama.cpp-d81235049384534c167caea52b85a694f6103d14/convert_hf_to_gguf.py",
+      "pythia-14m",
       "--outfile",
-      "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion\\pythia-14m-f16.gguf",
+      "results/conversion/pythia-14m-f16.gguf",
       "--outtype",
       "f16"
     ],
@@ -6252,7 +6253,7 @@
       "begin_suppress_tokens": null,
       "num_beam_groups": 1,
       "diversity_penalty": 0.0,
-      "_name_or_path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\pythia-14m",
+      "_name_or_path": "pythia-14m",
       "transformers_version": "4.57.6",
       "model_type": "gpt_neox",
       "tf_legacy_loss": false,
@@ -7026,9 +7027,9 @@
       "n_ctx": 512
     },
     "total_slots": 1,
-    "model_alias": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+    "model_alias": "converted-model/pythia-14m-f16.gguf",
     "model_ftype": "(guessed) all F32",
-    "model_path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+    "model_path": "converted-model/pythia-14m-f16.gguf",
     "modalities": {
       "vision": false,
       "video": false,
@@ -7061,8 +7062,8 @@
   "native_models": {
     "models": [
       {
-        "name": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
-        "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+        "name": "converted-model/pythia-14m-f16.gguf",
+        "model": "converted-model/pythia-14m-f16.gguf",
         "modified_at": "",
         "size": "",
         "digest": "",
@@ -7090,9 +7091,9 @@
     "object": "list",
     "data": [
       {
-        "id": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+        "id": "converted-model/pythia-14m-f16.gguf",
         "aliases": [
-          "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf"
+          "converted-model/pythia-14m-f16.gguf"
         ],
         "tags": [],
         "object": "model",
@@ -7120,7 +7121,7 @@
     ]
   },
   "measurement_limits": [
-    "One-byte client instrumentation affects receipt clocks.",
+    "One-byte client instrumentation affects the client receive-time clocks.",
     "Actual events here each carry one ID, but no server production-token timing is inferred.",
     "All terminal token arrays are empty; none is added again.",
     "No native cancellation, concurrency, cache-hit, quality, GPU or tail-latency test."

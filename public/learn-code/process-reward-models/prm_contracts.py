@@ -86,19 +86,6 @@ def selective_accuracy(scores, correctness, threshold):
             "accuracy": sum(accepted) / len(accepted) if accepted else None}
 
 
-def exercise_checks():
-    return {
-        "binary_changed": {"p": 0.25, "target": 1,
-                           "loss": float(-np.log(0.25)), "logit_gradient": -0.75},
-        "neutral_changed": {"probabilities": [0.1, 0.6, 0.3],
-                            "acceptable": 0.9, "strict_progress": 0.3,
-                            "gradient": [0.1, -0.4, 0.3]},
-        "product_changed": {"A": 0.8 ** 2, "B4": 0.9 ** 4, "B5": 0.9 ** 5},
-        "harmonic_changed": localization_metrics([0, 1, -1, -1, -1, -1, -1, -1, 0],
-                                                   [0, 1, 2, 2, 3, -1, -1, -1, -1]),
-    }
-
-
 def verify():
     checks = []
 
@@ -172,12 +159,10 @@ def verify():
     assert aggregate([], "product") is None
     assert aggregate([1, 0], "log_product") == -float("inf")
     checks.append({"name": "unknown/empty/exact-zero contracts", "passed": True})
-    changed = exercise_checks()
-    close("changed harmonic", changed["harmonic_changed"]["harmonic"], 12 / 23)
     return {"checks": checks, "passed": len(checks), "torch": torch.__version__,
             "tokens": tokens, "labels": targets_at_current_boundary,
-            "visibility": triangle.tolist(), "practice": changed,
-            "contextual_fixture": {"question_embedding": [0, 2], "current_embedding": [2, 2],
+            "visibility": triangle.tolist(),
+            "contextual_example": {"question_embedding": [0, 2], "current_embedding": [2, 2],
                                    "hidden": [1, 2], "head": [0.4, 0.3],
                                    "bias": float(np.log(4) - 1), "logit": float(logit.detach()),
                                    "head_gradient": head.grad.tolist(),

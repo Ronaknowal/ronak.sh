@@ -1,0 +1,3798 @@
+{
+ "width": 390,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "i": 0,
+   "fig": "Selecting a token does not yet materialize its K/V. These fi",
+   "label": "Process pending ID 9",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 13,
+   "worst": {
+    "gap": 2793,
+    "k": "DIV.cb-token  ",
+    "own": true,
+    "txt": "position 39"
+   },
+   "far": [
+    {
+     "gap": 2793,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "position 39"
+    },
+    {
+     "gap": 2634,
+     "k": "DIV.cb-token cb-invalid ",
+     "own": true,
+     "txt": "position 44pending input"
+    },
+    {
+     "gap": 1759,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowK c0K c1V c0V c1A position 010-10.5A position 1"
+    },
+    {
+     "gap": 1759,
+     "k": "TR.",
+     "own": true,
+     "txt": "A position 343-40.5"
+    },
+    {
+     "gap": 1759,
+     "k": "TD. ",
+     "own": true,
+     "txt": "-4"
+    },
+    {
+     "gap": 1854,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "-4"
+    },
+    {
+     "gap": 682,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowK c0K c1V c0V c1A position 02-1-11.5A position "
+    },
+    {
+     "gap": 682,
+     "k": "TR.",
+     "own": true,
+     "txt": "A position 352-41.5"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "fig": "Selecting a token does not yet materialize its K/V. These fi",
+   "label": "Stop at output cap",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 2697,
+    "k": "DIV.cb-token cb-invalid ",
+    "own": true,
+    "txt": "position 44stopped: never processed"
+   },
+   "far": [
+    {
+     "gap": 2697,
+     "k": "DIV.cb-token cb-invalid ",
+     "own": true,
+     "txt": "position 44stopped: never processed"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "fig": "Selecting a token does not yet materialize its K/V. These fi",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 7,
+   "worst": {
+    "gap": 2580,
+    "k": "DIV.cb-token cb-invalid ",
+    "own": true,
+    "txt": "position 39pending input"
+   },
+   "far": [
+    {
+     "gap": 2580,
+     "k": "DIV.cb-token cb-invalid ",
+     "own": true,
+     "txt": "position 39pending input"
+    },
+    {
+     "gap": 1854,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowK c0K c1V c0V c1A position 010-10.5A position 1"
+    },
+    {
+     "gap": 927,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowK c0K c1V c0V c1A position 02-1-11.5A position "
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "fig": "A's assembled forward cannot acquire B halfway through. This",
+   "label": "Boundary operation: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1117,
+    "k": "SPAN.cb-id",
+    "own": true,
+    "txt": "A: finished"
+   },
+   "far": [
+    {
+     "gap": 1108,
+     "k": "DIV.cb-rail",
+     "own": true,
+     "txt": "A: finished"
+    },
+    {
+     "gap": 1117,
+     "k": "SPAN.cb-id",
+     "own": true,
+     "txt": "A: finished"
+    },
+    {
+     "gap": 882,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "operation 0admit"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "fig": "A's assembled forward cannot acquire B halfway through. This",
+   "label": "B arrives during the forward",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 199,
+    "k": "P.",
+    "own": true,
+    "txt": "Assembled request IDs: [A, B]. The current tensor "
+   },
+   "far": []
+  },
+  {
+   "i": 5,
+   "fig": "A's assembled forward cannot acquire B halfway through. This",
+   "label": "Cancel B at the observed boundary",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 6,
+   "fig": "A's assembled forward cannot acquire B halfway through. This",
+   "label": "Observe B cancellationbefore next assembly",
+   "disabled": true
+  },
+  {
+   "i": 7,
+   "fig": "A's assembled forward cannot acquire B halfway through. This",
+   "label": "Try duplicate ID A",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 586,
+    "k": "P.",
+    "own": true,
+    "txt": "Duplicate A refused before insertion; the four lan"
+   },
+   "far": []
+  },
+  {
+   "i": 8,
+   "fig": "A's assembled forward cannot acquire B halfway through. This",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 9,
+   "fig": "The two policies do identical prescribed request work. Empty",
+   "label": "Workloadoriginalequalsingle",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 57,
+   "worst": {
+    "gap": 4218,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Static batch: admission waits for the whole group;"
+   },
+   "far": [
+    {
+     "gap": 4218,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Static batch: admission waits for the whole group;"
+    },
+    {
+     "gap": 3144,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestlanebeginendA0030B1030C2030D3030E03060F1306"
+    },
+    {
+     "gap": 3563,
+     "k": "TR.",
+     "own": true,
+     "txt": "B1030"
+    },
+    {
+     "gap": 3493,
+     "k": "TR.",
+     "own": true,
+     "txt": "C2030"
+    },
+    {
+     "gap": 3423,
+     "k": "TR.",
+     "own": true,
+     "txt": "D3030"
+    },
+    {
+     "gap": 3353,
+     "k": "TR.",
+     "own": true,
+     "txt": "E03060"
+    },
+    {
+     "gap": 3353,
+     "k": "TD.",
+     "own": true,
+     "txt": "60"
+    },
+    {
+     "gap": 3368,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "60"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "fig": "The two policies do identical prescribed request work. Empty",
+   "label": "Request slots: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 144,
+   "worst": {
+    "gap": 4374,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Static batch: admission waits for the whole group;"
+   },
+   "far": [
+    {
+     "gap": 3999,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Static batch: admission waits for the whole group;"
+    },
+    {
+     "gap": 2925,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestlanebeginendA0030B030530C0530555D05551035E0"
+    },
+    {
+     "gap": 3344,
+     "k": "TR.",
+     "own": true,
+     "txt": "B030530"
+    },
+    {
+     "gap": 3344,
+     "k": "TD.",
+     "own": true,
+     "txt": "530"
+    },
+    {
+     "gap": 3359,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "530"
+    },
+    {
+     "gap": 3275,
+     "k": "TR.",
+     "own": true,
+     "txt": "C0530555"
+    },
+    {
+     "gap": 3275,
+     "k": "TD.",
+     "own": true,
+     "txt": "530"
+    },
+    {
+     "gap": 3289,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "530"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "fig": "The two policies do identical prescribed request work. Empty",
+   "label": "C work length: 25",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 66,
+   "worst": {
+    "gap": 4501,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Static batch: admission waits for the whole group;"
+   },
+   "far": [
+    {
+     "gap": 4501,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Static batch: admission waits for the whole group;"
+    },
+    {
+     "gap": 3427,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestlanebeginendA0030B10500C205D30480E0500540F1"
+    },
+    {
+     "gap": 3776,
+     "k": "TR.",
+     "own": true,
+     "txt": "C205"
+    },
+    {
+     "gap": 2835,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Continuous: refill each empty slot; axis 0 to 1010"
+    },
+    {
+     "gap": 1761,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestlanebeginendA0030B10500C205D30480E2545F0304"
+    },
+    {
+     "gap": 2110,
+     "k": "TR.",
+     "own": true,
+     "txt": "C205"
+    },
+    {
+     "gap": 1970,
+     "k": "TR.",
+     "own": true,
+     "txt": "E2545"
+    },
+    {
+     "gap": 1970,
+     "k": "TD.",
+     "own": true,
+     "txt": "45"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "fig": "The two policies do identical prescribed request work. Empty",
+   "label": "E arrival: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 28,
+   "worst": {
+    "gap": 4628,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Static batch: admission waits for the whole group;"
+   },
+   "far": [
+    {
+     "gap": 4628,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Static batch: admission waits for the whole group;"
+    },
+    {
+     "gap": 3554,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestlanebeginendA0030B10500C2025D30480E3500540F"
+    },
+    {
+     "gap": 3764,
+     "k": "TR.",
+     "own": true,
+     "txt": "E3500540"
+    },
+    {
+     "gap": 3694,
+     "k": "TR.",
+     "own": true,
+     "txt": "F0500950"
+    },
+    {
+     "gap": 3624,
+     "k": "TR.",
+     "own": true,
+     "txt": "G1500520"
+    },
+    {
+     "gap": 3554,
+     "k": "TR.",
+     "own": true,
+     "txt": "H25001010"
+    },
+    {
+     "gap": 2962,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Continuous: refill each empty slot; axis 0 to 1010"
+    },
+    {
+     "gap": 1888,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestlanebeginendA0030B10500C2025D30480E2475515F"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "fig": "The two policies do identical prescribed request work. Empty",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 14,
+   "fig": "Slot 2 changes ownership at boundary 25. The output is deliv",
+   "label": "Work boundary: 25",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 26,
+   "worst": {
+    "gap": 1435,
+    "k": "P.",
+    "own": true,
+    "txt": "Waiting at boundary 26"
+   },
+   "far": [
+    {
+     "gap": 1398,
+     "k": "P.",
+     "own": true,
+     "txt": "Waiting at boundary 24"
+    },
+    {
+     "gap": 1271,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "queue entry 0E"
+    },
+    {
+     "gap": 1288,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "E"
+    },
+    {
+     "gap": 1148,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "queue entry 1F"
+    },
+    {
+     "gap": 1026,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "queue entry 2G"
+    },
+    {
+     "gap": 903,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "queue entry 3H"
+    },
+    {
+     "gap": 1435,
+     "k": "P.",
+     "own": true,
+     "txt": "Waiting at boundary 26"
+    },
+    {
+     "gap": 1307,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "queue entry 0F"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "fig": "Slot 2 changes ownership at boundary 25. The output is deliv",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 16,
+   "fig": "A page shared by A and B counts once physically. Unscheduled",
+   "label": "Query-row budget: 6",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 38,
+   "worst": {
+    "gap": 2371,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "D prefill"
+   },
+   "far": [
+    {
+     "gap": 1901,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "request slot 2idle"
+    },
+    {
+     "gap": 1919,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "idle"
+    },
+    {
+     "gap": 1797,
+     "k": "P.",
+     "own": true,
+     "txt": "2 query rows selected"
+    },
+    {
+     "gap": 690,
+     "k": "TR.",
+     "own": true,
+     "txt": "requests2 / 3fits"
+    },
+    {
+     "gap": 690,
+     "k": "TD.",
+     "own": true,
+     "txt": "2 / 3"
+    },
+    {
+     "gap": 2354,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "request slot 2D prefill"
+    },
+    {
+     "gap": 2371,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "D prefill"
+    },
+    {
+     "gap": 2250,
+     "k": "P.",
+     "own": true,
+     "txt": "6 query rows selected"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "fig": "A page shared by A and B counts once physically. Unscheduled",
+   "label": "Physical page capacity: 5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 16,
+   "worst": {
+    "gap": 1365,
+    "k": "DIV.cb-token  ",
+    "own": true,
+    "txt": "page 3p3: C resident, unscheduled"
+   },
+   "far": [
+    {
+     "gap": 1242,
+     "k": "DIV.cb-token cb-invalid ",
+     "own": true,
+     "txt": "page 3p3: C resident, unscheduleddoes not fit"
+    },
+    {
+     "gap": 1083,
+     "k": "DIV.cb-token cb-invalid ",
+     "own": true,
+     "txt": "page 4p4: D proposeddoes not fit"
+    },
+    {
+     "gap": 1365,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "page 3p3: C resident, unscheduled"
+    },
+    {
+     "gap": 1243,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "page 4p4: D proposed"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "fig": "A page shared by A and B counts once physically. Unscheduled",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 19,
+   "fig": "These declared times illustrate subtraction, not measured ha",
+   "label": "Additional initial delay: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 11,
+   "worst": {
+    "gap": 1116,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Request A: supplied arrival and emission clocks. a"
+   },
+   "far": [
+    {
+     "gap": 1116,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Request A: supplied arrival and emission clocks. a"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "fig": "These declared times illustrate subtraction, not measured ha",
+   "label": "One output only",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 7,
+   "worst": {
+    "gap": 1165,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Request A: supplied arrival and emission clocks. a"
+   },
+   "far": [
+    {
+     "gap": 1165,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Request A: supplied arrival and emission clocks. a"
+    },
+    {
+     "gap": 649,
+     "k": "TR.",
+     "own": true,
+     "txt": "emissions[5]"
+    },
+    {
+     "gap": 649,
+     "k": "TD.",
+     "own": true,
+     "txt": "[5]"
+    },
+    {
+     "gap": 664,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[5]"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "fig": "These declared times illustrate subtraction, not measured ha",
+   "label": "Canceled after last shown output",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 1257,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Request A: supplied arrival and emission clocks. a"
+   },
+   "far": [
+    {
+     "gap": 1257,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Request A: supplied arrival and emission clocks. a"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "fig": "These declared times illustrate subtraction, not measured ha",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 23,
+   "fig": "Rows are token positions; columns are feature coordinates. R",
+   "label": "A query rows: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 17,
+   "worst": {
+    "gap": 2983,
+    "k": "P.",
+    "own": true,
+    "txt": "Packed hidden rows (4 × 4)"
+   },
+   "far": [
+    {
+     "gap": 2384,
+     "k": "P.",
+     "own": true,
+     "txt": "Packed hidden rows (2 × 4)"
+    },
+    {
+     "gap": 1988,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1c2c3A position 2120-1B position 500121"
+    },
+    {
+     "gap": 2983,
+     "k": "P.",
+     "own": true,
+     "txt": "Packed hidden rows (4 × 4)"
+    },
+    {
+     "gap": 2287,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1c2c3A position 2120-1A position 3220-1A pos"
+    },
+    {
+     "gap": 2587,
+     "k": "TR.",
+     "own": true,
+     "txt": "A position 3220-1"
+    },
+    {
+     "gap": 2438,
+     "k": "TR.",
+     "own": true,
+     "txt": "A position 4320-1"
+    },
+    {
+     "gap": 749,
+     "k": "TR.",
+     "own": true,
+     "txt": "A position 313-1"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "fig": "Rows are token positions; columns are feature coordinates. R",
+   "label": "Pack B before A",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 2227,
+    "k": "TABLE.",
+    "own": true,
+    "txt": "rowc0c1c2c3B position 500121A position 2120-1A pos"
+   },
+   "far": [
+    {
+     "gap": 2227,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowc0c1c2c3B position 500121A position 2120-1A pos"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "fig": "Rows are token positions; columns are feature coordinates. R",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 26,
+   "fig": "Hatched cells are forbidden, not small probabilities. A glob",
+   "label": "Perturb only A keys and values: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 27,
+   "worst": {
+    "gap": 1757,
+    "k": "TR.",
+    "own": true,
+    "txt": "A2-1maskedmasked"
+   },
+   "far": [
+    {
+     "gap": 1617,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowA2A3B50A2-1maskedmaskedA3-1-0.5maskedB50maskedm"
+    },
+    {
+     "gap": 1757,
+     "k": "TR.",
+     "own": true,
+     "txt": "A2-1maskedmasked"
+    },
+    {
+     "gap": 1688,
+     "k": "TR.",
+     "own": true,
+     "txt": "A3-1-0.5masked"
+    },
+    {
+     "gap": 1688,
+     "k": "TD. ",
+     "own": true,
+     "txt": "-0.5"
+    },
+    {
+     "gap": 1703,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "-0.5"
+    },
+    {
+     "gap": 1617,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowA2A3B50A22maskedmaskedA322.5maskedB50maskedmask"
+    },
+    {
+     "gap": 1757,
+     "k": "TR.",
+     "own": true,
+     "txt": "A22maskedmasked"
+    },
+    {
+     "gap": 1688,
+     "k": "TR.",
+     "own": true,
+     "txt": "A322.5masked"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "fig": "Hatched cells are forbidden, not small probabilities. A glob",
+   "label": "Bug: global lower-triangular mask",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 14,
+   "worst": {
+    "gap": 1727,
+    "k": "TABLE.",
+    "own": true,
+    "txt": "rowA2A3B50A20.5maskedmaskedA30.51maskedB500.511.5"
+   },
+   "far": [
+    {
+     "gap": 1727,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowA2A3B50A20.5maskedmaskedA30.51maskedB500.511.5"
+    },
+    {
+     "gap": 1727,
+     "k": "TR.",
+     "own": true,
+     "txt": "B500.511.5"
+    },
+    {
+     "gap": 1120,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowA2A3B50A2100A30.37750.62250B500.18630.30720.506"
+    },
+    {
+     "gap": 1120,
+     "k": "TR.",
+     "own": true,
+     "txt": "B500.18630.30720.5065"
+    },
+    {
+     "gap": 1120,
+     "k": "TD. ",
+     "own": true,
+     "txt": "0.1863"
+    },
+    {
+     "gap": 1135,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "0.1863"
+    },
+    {
+     "gap": 1120,
+     "k": "TD. ",
+     "own": true,
+     "txt": "0.3072"
+    },
+    {
+     "gap": 1135,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "0.3072"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "fig": "Hatched cells are forbidden, not small probabilities. A glob",
+   "label": "All keys invalid",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 34,
+   "worst": {
+    "gap": 2440,
+    "k": "TR.",
+    "own": true,
+    "txt": "A2maskedmaskedmasked"
+   },
+   "far": [
+    {
+     "gap": 2300,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowA2A3B50A2maskedmaskedmaskedA3maskedmaskedmasked"
+    },
+    {
+     "gap": 2440,
+     "k": "TR.",
+     "own": true,
+     "txt": "A2maskedmaskedmasked"
+    },
+    {
+     "gap": 2370,
+     "k": "TR.",
+     "own": true,
+     "txt": "A3maskedmaskedmasked"
+    },
+    {
+     "gap": 2301,
+     "k": "TR.",
+     "own": true,
+     "txt": "B50maskedmaskedmasked"
+    },
+    {
+     "gap": 1693,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "rowA2A3B50A2undefinedundefinedundefinedA3undefined"
+    },
+    {
+     "gap": 1833,
+     "k": "TR.",
+     "own": true,
+     "txt": "A2undefinedundefinedundefined"
+    },
+    {
+     "gap": 1833,
+     "k": "TD. cb-invalid",
+     "own": true,
+     "txt": "undefined"
+    },
+    {
+     "gap": 1848,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "undefined"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "fig": "Hatched cells are forbidden, not small probabilities. A glob",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 30,
+   "fig": "Scatter follows recorded segment boundaries and IDs. An empt",
+   "label": "Pack B before A",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 2399,
+    "k": "TR.",
+    "own": true,
+    "txt": "0B / 50[1, 0, 3]"
+   },
+   "far": [
+    {
+     "gap": 2259,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "packed indexrequest / absolute positionprojected v"
+    },
+    {
+     "gap": 2399,
+     "k": "TR.",
+     "own": true,
+     "txt": "0B / 50[1, 0, 3]"
+    },
+    {
+     "gap": 2330,
+     "k": "TR.",
+     "own": true,
+     "txt": "1A / 2[0, 3, -1]"
+    },
+    {
+     "gap": 2260,
+     "k": "TR.",
+     "own": true,
+     "txt": "2A / 3[1, 3, -1]"
+    },
+    {
+     "gap": 1988,
+     "k": "P.cb-arrow",
+     "own": true,
+     "txt": "scatter through offsets [0, 1, 3]"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "fig": "Scatter follows recorded segment boundaries and IDs. An empt",
+   "label": "A contributes zero rows",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 1992,
+    "k": "TR.",
+    "own": true,
+    "txt": "0B / 50[1, 0, 3]"
+   },
+   "far": [
+    {
+     "gap": 1991,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "packed indexrequest / absolute positionprojected v"
+    },
+    {
+     "gap": 1992,
+     "k": "TR.",
+     "own": true,
+     "txt": "0B / 50[1, 0, 3]"
+    },
+    {
+     "gap": 1720,
+     "k": "P.cb-arrow",
+     "own": true,
+     "txt": "scatter through offsets [0, 0, 1]"
+    },
+    {
+     "gap": 1378,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestrowsA[]B[1, 0, 3]"
+    },
+    {
+     "gap": 1449,
+     "k": "TR.",
+     "own": true,
+     "txt": "A[]"
+    },
+    {
+     "gap": 664,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestcached positions beforenew absolute positio"
+    },
+    {
+     "gap": 934,
+     "k": "TR.",
+     "own": true,
+     "txt": "A2[]unchanged: no new row"
+    },
+    {
+     "gap": 934,
+     "k": "TD.",
+     "own": true,
+     "txt": "unchanged: no new row"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "fig": "Scatter follows recorded segment boundaries and IDs. An empt",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 33,
+   "fig": "The logical read is unchanged when the final page's values a",
+   "label": "Logical position: 5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 15,
+   "worst": {
+    "gap": 3668,
+    "k": "DIV.cb-token  ",
+    "own": true,
+    "txt": "position 00"
+   },
+   "far": [
+    {
+     "gap": 3548,
+     "k": "DIV.cb-token  cb-selected",
+     "own": true,
+     "txt": "position 00"
+    },
+    {
+     "gap": 3303,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "position 55"
+    },
+    {
+     "gap": 2960,
+     "k": "P.cb-arrow",
+     "own": true,
+     "txt": "0 ÷ 3 → block 0, offset 0 → table[0] = page 4"
+    },
+    {
+     "gap": 1253,
+     "k": "DIV.cb-cell  ",
+     "own": true,
+     "txt": "offset 2K 6V -6"
+    },
+    {
+     "gap": 782,
+     "k": "DIV.cb-cell  cb-selected",
+     "own": true,
+     "txt": "offset 0K 1V -1"
+    },
+    {
+     "gap": 3668,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "position 00"
+    },
+    {
+     "gap": 3264,
+     "k": "DIV.cb-token cb-invalid cb-selecte",
+     "own": true,
+     "txt": "position 77not stored"
+    },
+    {
+     "gap": 3080,
+     "k": "P.cb-arrow",
+     "own": true,
+     "txt": "7 ÷ 3 → block 2, offset 1 → table[2] = page 6"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "fig": "The logical read is unchanged when the final page's values a",
+   "label": "Relocate final page 6 → 2, including its values",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 2713,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "[4, 1, 2]"
+   },
+   "far": [
+    {
+     "gap": 2697,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDvalid lengthtableA7[4, 1, 2]"
+    },
+    {
+     "gap": 2698,
+     "k": "TR.",
+     "own": true,
+     "txt": "A7[4, 1, 2]"
+    },
+    {
+     "gap": 2698,
+     "k": "TD.",
+     "own": true,
+     "txt": "[4, 1, 2]"
+    },
+    {
+     "gap": 2713,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[4, 1, 2]"
+    },
+    {
+     "gap": 2058,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 4, 1, 2"
+    },
+    {
+     "gap": 1252,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "page 2refs 1 · A"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "fig": "The logical read is unchanged when the final page's values a",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 36,
+   "fig": "All bars use token slots on the same scale. Byte storage mul",
+   "label": "Page size481632",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 60,
+   "worst": {
+    "gap": 1780,
+    "k": "DIV.cb-bar-track ",
+    "own": true,
+    "txt": ""
+   },
+   "far": [
+    {
+     "gap": 1780,
+     "k": "DIV.cb-bar-track ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1776,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "796"
+    },
+    {
+     "gap": 1294,
+     "k": "DIV.cb-invalid",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1171,
+     "k": "DIV.cb-invalid",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 925,
+     "k": "DIV.cb-invalid",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 634,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "35"
+    },
+    {
+     "gap": 634,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "140"
+    },
+    {
+     "gap": 1780,
+     "k": "DIV.cb-bar-track ",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "fig": "All bars use token slots on the same scale. Byte storage mul",
+   "label": "A valid length: 137",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 30,
+   "worst": {
+    "gap": 2035,
+    "k": "DIV.cb-bar-track ",
+    "own": true,
+    "txt": ""
+   },
+   "far": [
+    {
+     "gap": 2035,
+     "k": "DIV.cb-bar-track ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2031,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "652"
+    },
+    {
+     "gap": 1936,
+     "k": "DIV.cb-bar-track ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1932,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "688"
+    },
+    {
+     "gap": 1450,
+     "k": "DIV.cb-invalid",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1450,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 775,
+     "k": "TR.",
+     "own": true,
+     "txt": "A111615"
+    },
+    {
+     "gap": 775,
+     "k": "TD.",
+     "own": true,
+     "txt": "15"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "fig": "All bars use token slots on the same scale. Byte storage mul",
+   "label": "Use page-divisible lengths",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 27,
+   "worst": {
+    "gap": 2259,
+    "k": "P.",
+    "own": true,
+    "txt": "Storage comparison in token slots; 0 to 512"
+   },
+   "far": [
+    {
+     "gap": 2259,
+     "k": "P.",
+     "own": true,
+     "txt": "Storage comparison in token slots; 0 to 512"
+    },
+    {
+     "gap": 2144,
+     "k": "DIV.cb-bar-track ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2140,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "272"
+    },
+    {
+     "gap": 2045,
+     "k": "DIV.cb-bar-track ",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2041,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "272"
+    },
+    {
+     "gap": 1683,
+     "k": "P.",
+     "own": true,
+     "txt": "Each request below uses the same 0–128 slot scale."
+    },
+    {
+     "gap": 1559,
+     "k": "DIV.cb-invalid",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1559,
+     "k": "DIV.",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "fig": "All bars use token slots on the same scale. Byte storage mul",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 40,
+   "fig": "The two-row append is one transaction. Insufficient capacity",
+   "label": "Pool page capacity: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 1578,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "A logical blocks map to physical pages 0, 1"
+   },
+   "far": [
+    {
+     "gap": 1264,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0, 1"
+    },
+    {
+     "gap": 1578,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0, 1"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "fig": "The two-row append is one transaction. Insufficient capacity",
+   "label": "Next transaction stage",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 2524,
+    "k": "DIV.cb-token  ",
+    "own": true,
+    "txt": "stage 0before: length 5"
+   },
+   "far": [
+    {
+     "gap": 2524,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "stage 0before: length 5"
+    },
+    {
+     "gap": 2401,
+     "k": "DIV.cb-token  cb-selected",
+     "own": true,
+     "txt": "stage 1reserve 1 page"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "fig": "The two-row append is one transaction. Insufficient capacity",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 2627,
+    "k": "DIV.cb-token  cb-selected",
+    "own": true,
+    "txt": "stage 0before: length 5"
+   },
+   "far": [
+    {
+     "gap": 2627,
+     "k": "DIV.cb-token  cb-selected",
+     "own": true,
+     "txt": "stage 0before: length 5"
+    },
+    {
+     "gap": 2504,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "stage 1reserve 1 page"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "fig": "An address can be reused after its last reference disappears",
+   "label": "Release / reuse stage: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 24,
+   "worst": {
+    "gap": 1633,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "[1, 0]"
+   },
+   "far": [
+    {
+     "gap": 1617,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDvalid lengthtableC4[1, 0]"
+    },
+    {
+     "gap": 1618,
+     "k": "TR.",
+     "own": true,
+     "txt": "C4[1, 0]"
+    },
+    {
+     "gap": 1618,
+     "k": "TD.",
+     "own": true,
+     "txt": "[1, 0]"
+    },
+    {
+     "gap": 1633,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[1, 0]"
+    },
+    {
+     "gap": 1264,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "C logical blocks map to physical pages 1, 0"
+    },
+    {
+     "gap": 771,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "page 0refs 1 · C"
+    },
+    {
+     "gap": 745,
+     "k": "DIV.cb-cell  ",
+     "own": true,
+     "txt": "offset 0K 94V -94"
+    },
+    {
+     "gap": 798,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "K 94"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "fig": "An address can be reused after its last reference disappears",
+   "label": "Release child B first",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 45,
+   "fig": "An address can be reused after its last reference disappears",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 46,
+   "fig": "The tables may point to the same physical cell while their v",
+   "label": "B shared prefix length: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 17,
+   "worst": {
+    "gap": 2743,
+    "k": "TR.",
+    "own": true,
+    "txt": "B5[0, 1]"
+   },
+   "far": [
+    {
+     "gap": 2528,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDvalid lengthtableA5[0, 1]B0[]"
+    },
+    {
+     "gap": 2528,
+     "k": "TR.",
+     "own": true,
+     "txt": "B0[]"
+    },
+    {
+     "gap": 2035,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0, 1; B log"
+    },
+    {
+     "gap": 2742,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDvalid lengthtableA5[0, 1]B5[0, 1]"
+    },
+    {
+     "gap": 2743,
+     "k": "TR.",
+     "own": true,
+     "txt": "B5[0, 1]"
+    },
+    {
+     "gap": 2249,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0, 1; B log"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "fig": "The tables may point to the same physical cell while their v",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 48,
+   "fig": "A partial shared tail must become private before B writes. A",
+   "label": "Aligned parent and child length 6",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 15,
+   "worst": {
+    "gap": 3426,
+    "k": "TR.",
+    "own": true,
+    "txt": "A6[0, 1]"
+   },
+   "far": [
+    {
+     "gap": 3356,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDvalid lengthtableA6[0, 1]B6[0, 1]"
+    },
+    {
+     "gap": 3426,
+     "k": "TR.",
+     "own": true,
+     "txt": "A6[0, 1]"
+    },
+    {
+     "gap": 3356,
+     "k": "TR.",
+     "own": true,
+     "txt": "B6[0, 1]"
+    },
+    {
+     "gap": 2863,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0, 1; B log"
+    },
+    {
+     "gap": 2187,
+     "k": "DIV.cb-cell  ",
+     "own": true,
+     "txt": "offset 2K 6V -6"
+    },
+    {
+     "gap": 988,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "objectbeforeafterB table[0, 1][0, 1]page reference"
+    },
+    {
+     "gap": 989,
+     "k": "TR.",
+     "own": true,
+     "txt": "B permitted keys[1, 2, 3, 4, 5, 6][1, 2, 3, 4, 5, "
+    },
+    {
+     "gap": 989,
+     "k": "TD.",
+     "own": true,
+     "txt": "[1, 2, 3, 4, 5, 6]"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "fig": "A partial shared tail must become private before B writes. A",
+   "label": "Only two physical pages",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 7,
+   "worst": {
+    "gap": 2661,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "A logical blocks map to physical pages 0, 1; B log"
+   },
+   "far": [
+    {
+     "gap": 2661,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0, 1; B log"
+    },
+    {
+     "gap": 1100,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "objectbeforeafterB table[0, 1][0, 1]page reference"
+    },
+    {
+     "gap": 1250,
+     "k": "TR.",
+     "own": true,
+     "txt": "page references[2, 2][2, 2]"
+    },
+    {
+     "gap": 1250,
+     "k": "TD.",
+     "own": true,
+     "txt": "[2, 2]"
+    },
+    {
+     "gap": 1305,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[2, 2]"
+    },
+    {
+     "gap": 1250,
+     "k": "TD.",
+     "own": true,
+     "txt": "[2, 2]"
+    },
+    {
+     "gap": 1265,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[2, 2]"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "fig": "A partial shared tail must become private before B writes. A",
+   "label": "Append key 99 to B",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 15,
+   "worst": {
+    "gap": 3280,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "A logical blocks map to physical pages 0, 1; B log"
+   },
+   "far": [
+    {
+     "gap": 3280,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0, 1; B log"
+    },
+    {
+     "gap": 1972,
+     "k": "P.",
+     "own": true,
+     "txt": "Free page addresses: [3]. Hatching means no live r"
+    },
+    {
+     "gap": 1406,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "objectbeforeafterB table[0, 1][0, 2]page reference"
+    },
+    {
+     "gap": 1666,
+     "k": "TR.",
+     "own": true,
+     "txt": "B table[0, 1][0, 2]"
+    },
+    {
+     "gap": 1556,
+     "k": "TR.",
+     "own": true,
+     "txt": "page references[2, 2, 0, 0][2, 1, 1, 0]"
+    },
+    {
+     "gap": 1556,
+     "k": "TD.",
+     "own": true,
+     "txt": "[2, 1, 1, 0]"
+    },
+    {
+     "gap": 1571,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[2, 1, 1, 0]"
+    },
+    {
+     "gap": 1407,
+     "k": "TR.",
+     "own": true,
+     "txt": "B permitted keys[1, 2, 3, 4][1, 2, 3, 4, 99]"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "fig": "A partial shared tail must become private before B writes. A",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 12,
+   "worst": {
+    "gap": 3156,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "A logical blocks map to physical pages 0, 1; B log"
+   },
+   "far": [
+    {
+     "gap": 3156,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0, 1; B log"
+    },
+    {
+     "gap": 1847,
+     "k": "P.",
+     "own": true,
+     "txt": "Free page addresses: [2, 3]. Hatching means no liv"
+    },
+    {
+     "gap": 1281,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "objectbeforeafterB table[0, 1][0, 1]page reference"
+    },
+    {
+     "gap": 1542,
+     "k": "TR.",
+     "own": true,
+     "txt": "B table[0, 1][0, 1]"
+    },
+    {
+     "gap": 1432,
+     "k": "TR.",
+     "own": true,
+     "txt": "page references[2, 2, 0, 0][2, 2, 0, 0]"
+    },
+    {
+     "gap": 1282,
+     "k": "TR.",
+     "own": true,
+     "txt": "B permitted keys[1, 2, 3, 4][1, 2, 3, 4]"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "fig": "Page-local outputs must be weighted by their masses. Averagi",
+   "label": "Read page 1 before page 0",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 970,
+    "k": "TABLE.",
+    "own": true,
+    "txt": "pageweightsvaluesmassweighted sumlocal outputpage "
+   },
+   "far": [
+    {
+     "gap": 970,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "pageweightsvaluesmassweighted sumlocal outputpage "
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "fig": "Page-local outputs must be weighted by their masses. Averagi",
+   "label": "Use equal page masses",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 7,
+   "worst": {
+    "gap": 1083,
+    "k": "TR.",
+    "own": true,
+    "txt": "page 1[1, 2][4, 1]362"
+   },
+   "far": [
+    {
+     "gap": 1082,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "pageweightsvaluesmassweighted sumlocal outputpage "
+    },
+    {
+     "gap": 1083,
+     "k": "TR.",
+     "own": true,
+     "txt": "page 1[1, 2][4, 1]362"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "fig": "Page-local outputs must be weighted by their masses. Averagi",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 55,
+   "fig": "When the running maximum changes, both old accumulators resc",
+   "label": "Pages consumed: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 35,
+   "worst": {
+    "gap": 1395,
+    "k": "SPAN.cb-number",
+    "own": true,
+    "txt": "0.6931"
+   },
+   "far": [
+    {
+     "gap": 1310,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "pagenew maximum mold rescalemass ℓnumerator uu / ℓ"
+    },
+    {
+     "gap": 1380,
+     "k": "TR.",
+     "own": true,
+     "txt": "00.693101.510.6667"
+    },
+    {
+     "gap": 1380,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.6931"
+    },
+    {
+     "gap": 1395,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "0.6931"
+    },
+    {
+     "gap": 1380,
+     "k": "TD.",
+     "own": true,
+     "txt": "1.5"
+    },
+    {
+     "gap": 1311,
+     "k": "TR.",
+     "own": true,
+     "txt": "11.38630.52.54.51.8"
+    },
+    {
+     "gap": 1311,
+     "k": "TD.",
+     "own": true,
+     "txt": "1.3863"
+    },
+    {
+     "gap": 1326,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "1.3863"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "fig": "When the running maximum changes, both old accumulators resc",
+   "label": "Common score offset-100001000",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 38,
+   "worst": {
+    "gap": 2238,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "-1000"
+   },
+   "far": [
+    {
+     "gap": 2221,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "key row 0-1000"
+    },
+    {
+     "gap": 2238,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-1000"
+    },
+    {
+     "gap": 2098,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "key row 1-999.3069"
+    },
+    {
+     "gap": 2116,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-999.3069"
+    },
+    {
+     "gap": 1976,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "key row 2-998.9014"
+    },
+    {
+     "gap": 1993,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-998.9014"
+    },
+    {
+     "gap": 1853,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "key row 3-998.6137"
+    },
+    {
+     "gap": 1871,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-998.6137"
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "fig": "When the running maximum changes, both old accumulators resc",
+   "label": "Maskall rows permittedfirst page maskedall rows ma",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 23,
+   "worst": {
+    "gap": 1664,
+    "k": "TR.",
+    "own": true,
+    "txt": "0skip: no permitted rows00"
+   },
+   "far": [
+    {
+     "gap": 1593,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "pagenew maximum mold rescalemass ℓnumerator uu / ℓ"
+    },
+    {
+     "gap": 1664,
+     "k": "TR.",
+     "own": true,
+     "txt": "0skip: no permitted rows00"
+    },
+    {
+     "gap": 1664,
+     "k": "TD.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1664,
+     "k": "TD.",
+     "own": true,
+     "txt": "skip: no permitted rows"
+    },
+    {
+     "gap": 1664,
+     "k": "TD.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1594,
+     "k": "TR.",
+     "own": true,
+     "txt": "11.386301.7542.2857"
+    },
+    {
+     "gap": 1594,
+     "k": "TD.",
+     "own": true,
+     "txt": "1.75"
+    },
+    {
+     "gap": 1609,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "1.75"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "fig": "When the running maximum changes, both old accumulators resc",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 59,
+   "fig": "This boundary presents A, B, then long in FIFO order. Cap re",
+   "label": "Pool pages: 10",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 29,
+   "worst": {
+    "gap": 1172,
+    "k": "TR.",
+    "own": true,
+    "txt": "A3830 + 3 > 2infeasible alone"
+   },
+   "far": [
+    {
+     "gap": 952,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDpromptoutput caprequested pagesinequalitydecisio"
+    },
+    {
+     "gap": 1172,
+     "k": "TR.",
+     "own": true,
+     "txt": "A3830 + 3 > 2infeasible alone"
+    },
+    {
+     "gap": 1172,
+     "k": "TD.",
+     "own": true,
+     "txt": "0 + 3 > 2"
+    },
+    {
+     "gap": 1172,
+     "k": "TD.",
+     "own": true,
+     "txt": "infeasible alone"
+    },
+    {
+     "gap": 1062,
+     "k": "TR.",
+     "own": true,
+     "txt": "B3830 + 3 > 2infeasible alone"
+    },
+    {
+     "gap": 1062,
+     "k": "TD.",
+     "own": true,
+     "txt": "0 + 3 > 2"
+    },
+    {
+     "gap": 1062,
+     "k": "TD.",
+     "own": true,
+     "txt": "infeasible alone"
+    },
+    {
+     "gap": 952,
+     "k": "TR.",
+     "own": true,
+     "txt": "long12340 + 4 > 2infeasible alone"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "fig": "This boundary presents A, B, then long in FIFO order. Cap re",
+   "label": "A/B output cap: 8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 25,
+   "worst": {
+    "gap": 1299,
+    "k": "TR.",
+    "own": true,
+    "txt": "A31650 + 5 ≤ 10admit"
+   },
+   "far": [
+    {
+     "gap": 1079,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDpromptoutput caprequested pagesinequalitydecisio"
+    },
+    {
+     "gap": 1219,
+     "k": "TR.",
+     "own": true,
+     "txt": "A3110 + 1 ≤ 10admit"
+    },
+    {
+     "gap": 1219,
+     "k": "TD.",
+     "own": true,
+     "txt": "0 + 1 ≤ 10"
+    },
+    {
+     "gap": 1149,
+     "k": "TR.",
+     "own": true,
+     "txt": "B3111 + 1 ≤ 10admit"
+    },
+    {
+     "gap": 1149,
+     "k": "TD.",
+     "own": true,
+     "txt": "1 + 1 ≤ 10"
+    },
+    {
+     "gap": 1080,
+     "k": "TR.",
+     "own": true,
+     "txt": "long12342 + 4 ≤ 10admit"
+    },
+    {
+     "gap": 1080,
+     "k": "TD.",
+     "own": true,
+     "txt": "2 + 4 ≤ 10"
+    },
+    {
+     "gap": 1079,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDpromptoutput caprequested pagesinequalitydecisio"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "fig": "This boundary presents A, B, then long in FIFO order. Cap re",
+   "label": "Reserve through output cap",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 1329,
+    "k": "TR.",
+    "own": true,
+    "txt": "A3810 + 1 ≤ 10admit"
+   },
+   "far": [
+    {
+     "gap": 1189,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDpromptoutput caprequested pagesinequalitydecisio"
+    },
+    {
+     "gap": 1329,
+     "k": "TR.",
+     "own": true,
+     "txt": "A3810 + 1 ≤ 10admit"
+    },
+    {
+     "gap": 1329,
+     "k": "TD.",
+     "own": true,
+     "txt": "0 + 1 ≤ 10"
+    },
+    {
+     "gap": 1259,
+     "k": "TR.",
+     "own": true,
+     "txt": "B3811 + 1 ≤ 10admit"
+    },
+    {
+     "gap": 1259,
+     "k": "TD.",
+     "own": true,
+     "txt": "1 + 1 ≤ 10"
+    },
+    {
+     "gap": 1189,
+     "k": "TR.",
+     "own": true,
+     "txt": "long12312 + 1 ≤ 10admit"
+    },
+    {
+     "gap": 1189,
+     "k": "TD.",
+     "own": true,
+     "txt": "2 + 1 ≤ 10"
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "fig": "This boundary presents A, B, then long in FIFO order. Cap re",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 63,
+   "fig": "Recomputation restores already-known prefix rows after a vic",
+   "label": "Pool pages5810",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 19,
+   "worst": {
+    "gap": 4368,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "A logical blocks map to physical pages 0; B logica"
+   },
+   "far": [
+    {
+     "gap": 4245,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0; B logica"
+    },
+    {
+     "gap": 2810,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "page 6refs 0 · free"
+    },
+    {
+     "gap": 2653,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "page 7refs 0 · free"
+    },
+    {
+     "gap": 2268,
+     "k": "P.",
+     "own": true,
+     "txt": "Free page addresses: [2, 3, 4, 5, 6, 7]. Hatching "
+    },
+    {
+     "gap": 677,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDnew rowsrepeated rowspreemptionsemittedterminalA"
+    },
+    {
+     "gap": 677,
+     "k": "TR.",
+     "own": true,
+     "txt": "long141313finished"
+    },
+    {
+     "gap": 677,
+     "k": "TD.",
+     "own": true,
+     "txt": "13"
+    },
+    {
+     "gap": 692,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "13"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "fig": "Recomputation restores already-known prefix rows after a vic",
+   "label": "Iteration index: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 67,
+   "worst": {
+    "gap": 4871,
+    "k": "P.",
+    "own": true,
+    "txt": "Iteration 13: 4.461 → 4.725 modeled seconds"
+   },
+   "far": [
+    {
+     "gap": 4871,
+     "k": "P.",
+     "own": true,
+     "txt": "Iteration 13: 4.461 → 4.725 modeled seconds"
+    },
+    {
+     "gap": 4664,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "requestkindposition beginrowsnewrepeatedlongdecode"
+    },
+    {
+     "gap": 4665,
+     "k": "TR.",
+     "own": true,
+     "txt": "longdecode13110"
+    },
+    {
+     "gap": 4665,
+     "k": "TD.",
+     "own": true,
+     "txt": "decode"
+    },
+    {
+     "gap": 4665,
+     "k": "TD.",
+     "own": true,
+     "txt": "13"
+    },
+    {
+     "gap": 4680,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "13"
+    },
+    {
+     "gap": 4248,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDvalid lengthtable"
+    },
+    {
+     "gap": 3730,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "No live request tables"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "fig": "Recomputation restores already-known prefix rows after a vic",
+   "label": "Cancel B at first boundary at or after 1.2 s",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 11,
+   "worst": {
+    "gap": 1102,
+    "k": "TR.",
+    "own": true,
+    "txt": "B5003canceled"
+   },
+   "far": [
+    {
+     "gap": 1032,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDnew rowsrepeated rowspreemptionsemittedterminalA"
+    },
+    {
+     "gap": 1102,
+     "k": "TR.",
+     "own": true,
+     "txt": "B5003canceled"
+    },
+    {
+     "gap": 1102,
+     "k": "TD.",
+     "own": true,
+     "txt": "canceled"
+    },
+    {
+     "gap": 1032,
+     "k": "TR.",
+     "own": true,
+     "txt": "long141213finished"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "fig": "Recomputation restores already-known prefix rows after a vic",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 67,
+   "fig": "Each chunk reads an old-prefix rectangle plus its own causal",
+   "label": "Chunk rows234612",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 50,
+   "worst": {
+    "gap": 1485,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "12-position causal triangle, 2-row chunks, 78 perm"
+   },
+   "far": [
+    {
+     "gap": 1485,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "12-position causal triangle, 2-row chunks, 78 perm"
+    },
+    {
+     "gap": 879,
+     "k": "TR.",
+     "own": true,
+     "txt": "chunk 00–1203"
+    },
+    {
+     "gap": 879,
+     "k": "TD.",
+     "own": true,
+     "txt": "0–1"
+    },
+    {
+     "gap": 769,
+     "k": "TR.",
+     "own": true,
+     "txt": "chunk 12–3243"
+    },
+    {
+     "gap": 769,
+     "k": "TD.",
+     "own": true,
+     "txt": "2–3"
+    },
+    {
+     "gap": 659,
+     "k": "TR.",
+     "own": true,
+     "txt": "chunk 24–5283"
+    },
+    {
+     "gap": 659,
+     "k": "TD.",
+     "own": true,
+     "txt": "4–5"
+    },
+    {
+     "gap": 1265,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "12-position causal triangle, 3-row chunks, 78 perm"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "fig": "Each chunk reads an old-prefix rectangle plus its own causal",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 69,
+   "fig": "Decode rows are selected first in this boundary fixture, the",
+   "label": "Query budget: 6",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 18,
+   "worst": {
+    "gap": 1811,
+    "k": "DIV.cb-token ",
+    "own": true,
+    "txt": "query slot 3longprefill"
+   },
+   "far": [
+    {
+     "gap": 1036,
+     "k": "P.",
+     "own": true,
+     "txt": "2 decode + 1 prefill = 3 ≤ 3 query rows. 0 unused."
+    },
+    {
+     "gap": 1811,
+     "k": "DIV.cb-token ",
+     "own": true,
+     "txt": "query slot 3longprefill"
+    },
+    {
+     "gap": 1652,
+     "k": "DIV.cb-token ",
+     "own": true,
+     "txt": "query slot 4longprefill"
+    },
+    {
+     "gap": 1493,
+     "k": "DIV.cb-token ",
+     "own": true,
+     "txt": "query slot 5longprefill"
+    },
+    {
+     "gap": 1334,
+     "k": "DIV.cb-token cb-invalid",
+     "own": true,
+     "txt": "query slot 6unusedchunk limit"
+    },
+    {
+     "gap": 1388,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "unused"
+    },
+    {
+     "gap": 1175,
+     "k": "DIV.cb-token cb-invalid",
+     "own": true,
+     "txt": "query slot 7unusedchunk limit"
+    },
+    {
+     "gap": 1229,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "unused"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "fig": "Decode rows are selected first in this boundary fixture, the",
+   "label": "Decode requests before completion: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 24,
+   "worst": {
+    "gap": 2137,
+    "k": "DIV.cb-token ",
+    "own": true,
+    "txt": "query slot 0Adecode"
+   },
+   "far": [
+    {
+     "gap": 1837,
+     "k": "DIV.cb-token ",
+     "own": true,
+     "txt": "query slot 0longprefill"
+    },
+    {
+     "gap": 1678,
+     "k": "DIV.cb-token ",
+     "own": true,
+     "txt": "query slot 1longprefill"
+    },
+    {
+     "gap": 1201,
+     "k": "DIV.cb-token cb-invalid",
+     "own": true,
+     "txt": "query slot 4unusedchunk limit"
+    },
+    {
+     "gap": 1255,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "unused"
+    },
+    {
+     "gap": 1042,
+     "k": "DIV.cb-token cb-invalid",
+     "own": true,
+     "txt": "query slot 5unusedchunk limit"
+    },
+    {
+     "gap": 1096,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "unused"
+    },
+    {
+     "gap": 903,
+     "k": "P.",
+     "own": true,
+     "txt": "0 decode + 4 prefill = 4 ≤ 6 query rows. 2 unused."
+    },
+    {
+     "gap": 2137,
+     "k": "DIV.cb-token ",
+     "own": true,
+     "txt": "query slot 0Adecode"
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "fig": "Decode rows are selected first in this boundary fixture, the",
+   "label": "Last decode finished at preceding boundary",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1957,
+    "k": "DIV.cb-token ",
+    "own": true,
+    "txt": "query slot 1longprefill"
+   },
+   "far": [
+    {
+     "gap": 1957,
+     "k": "DIV.cb-token ",
+     "own": true,
+     "txt": "query slot 1longprefill"
+    },
+    {
+     "gap": 1322,
+     "k": "DIV.cb-token cb-invalid",
+     "own": true,
+     "txt": "query slot 5unusedchunk limit"
+    },
+    {
+     "gap": 1375,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "unused"
+    },
+    {
+     "gap": 1182,
+     "k": "P.",
+     "own": true,
+     "txt": "1 decode + 4 prefill = 5 ≤ 6 query rows. 1 unused."
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "fig": "Decode rows are selected first in this boundary fixture, the",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 73,
+   "fig": "Iteration duration = 0.2 + selected rows × row cost + attent",
+   "label": "Maximum prefill chunk24664",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 72,
+   "worst": {
+    "gap": 1894,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Modeled scheduled work; white ticks mark emissions"
+   },
+   "far": [
+    {
+     "gap": 1894,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Modeled scheduled work; white ticks mark emissions"
+    },
+    {
+     "gap": 989,
+     "k": "TR.",
+     "own": true,
+     "txt": "A[0.712, 1.123, 1.54, 1.963, 2.392, 2.827, 3.268, "
+    },
+    {
+     "gap": 989,
+     "k": "TD.",
+     "own": true,
+     "txt": "[0.712, 1.123, 1.54, 1.963, 2.392, 2.827, 3.268, 3"
+    },
+    {
+     "gap": 1004,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[0.712, 1.123, 1.54, 1.963, 2.392, 2.827, 3.268, 3"
+    },
+    {
+     "gap": 1284,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "0.712"
+    },
+    {
+     "gap": 1244,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "1.123"
+    },
+    {
+     "gap": 1204,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "1.54"
+    },
+    {
+     "gap": 1164,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "1.963"
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "fig": "Iteration duration = 0.2 + selected rows × row cost + attent",
+   "label": "Seconds per selected query row: 0.05",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 74,
+   "worst": {
+    "gap": 2090,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Modeled scheduled work; white ticks mark emissions"
+   },
+   "far": [
+    {
+     "gap": 2010,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Modeled scheduled work; white ticks mark emissions"
+    },
+    {
+     "gap": 685,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDemissionsTTFTnew rowsrepeated rowsA[0.272, 0.5, "
+    },
+    {
+     "gap": 1145,
+     "k": "TR.",
+     "own": true,
+     "txt": "A[0.272, 0.5, 0.73, 1.012, 1.312, 1.63, 1.891, 2.1"
+    },
+    {
+     "gap": 1145,
+     "k": "TD.",
+     "own": true,
+     "txt": "[0.272, 0.5, 0.73, 1.012, 1.312, 1.63, 1.891, 2.15"
+    },
+    {
+     "gap": 1160,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[0.272, 0.5, 0.73, 1.012, 1.312, 1.63, 1.891, 2.15"
+    },
+    {
+     "gap": 1400,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "0.272"
+    },
+    {
+     "gap": 1360,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "0.73"
+    },
+    {
+     "gap": 1320,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "1.012"
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "fig": "Iteration duration = 0.2 + selected rows × row cost + attent",
+   "label": "Only the long request",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 11,
+   "worst": {
+    "gap": 1500,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Modeled scheduled work; white ticks mark emissions"
+   },
+   "far": [
+    {
+     "gap": 1500,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Modeled scheduled work; white ticks mark emissions"
+    },
+    {
+     "gap": 795,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDemissionsTTFTnew rowsrepeated rowslong[1.878, 2."
+    },
+    {
+     "gap": 795,
+     "k": "TR.",
+     "own": true,
+     "txt": "long[1.878, 2.141, 2.405]1.278140"
+    },
+    {
+     "gap": 795,
+     "k": "TD.",
+     "own": true,
+     "txt": "[1.878, 2.141, 2.405]"
+    },
+    {
+     "gap": 810,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "[1.878, 2.141, 2.405]"
+    },
+    {
+     "gap": 850,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "2.141"
+    },
+    {
+     "gap": 810,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "2.405"
+    },
+    {
+     "gap": 795,
+     "k": "TD.",
+     "own": true,
+     "txt": "1.278"
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "fig": "Iteration duration = 0.2 + selected rows × row cost + attent",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 77,
+   "fig": "These are saved outputs from the actual CPU manager, keyed b",
+   "label": "Inspect request IDalice-8alice-12alice-20alice-32a",
+   "tag": "SELECT:select-one",
+   "actions": 5,
+   "changed": 273,
+   "worst": {
+    "gap": 4827,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Six recorded request IDs retain their identities t"
+   },
+   "far": [
+    {
+     "gap": 1640,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Six recorded request IDs retain their identities t"
+    },
+    {
+     "gap": 1401,
+     "k": "P.",
+     "own": true,
+     "txt": "alice-12: saved prompt IDs"
+    },
+    {
+     "gap": 1273,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "position 02422"
+    },
+    {
+     "gap": 1273,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "position 1547"
+    },
+    {
+     "gap": 1151,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "position 2369"
+    },
+    {
+     "gap": 1151,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "position 35068"
+    },
+    {
+     "gap": 1028,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "position 4281"
+    },
+    {
+     "gap": 1028,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "position 5755"
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "fig": "These are saved outputs from the actual CPU manager, keyed b",
+   "label": "Reverse request display order",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 1493,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Six recorded request IDs retain their identities t"
+   },
+   "far": [
+    {
+     "gap": 1493,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "Six recorded request IDs retain their identities t"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "fig": "These are saved outputs from the actual CPU manager, keyed b",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 80,
+   "fig": "The bounded native preflight removed pending C without retur",
+   "label": "Lifecycle operation: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 2450,
+    "k": "DIV.cb-token  ",
+    "own": true,
+    "txt": "operation 0queue three"
+   },
+   "far": [
+    {
+     "gap": 2450,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "operation 0queue three"
+    },
+    {
+     "gap": 2083,
+     "k": "DIV.cb-token  cb-selected",
+     "own": true,
+     "txt": "operation 3stop and destroy"
+    },
+    {
+     "gap": 1830,
+     "k": "DIV.cb-rail",
+     "own": true,
+     "txt": "AB"
+    },
+    {
+     "gap": 1694,
+     "k": "DIV.cb-rail",
+     "own": true,
+     "txt": "C"
+    },
+    {
+     "gap": 1555,
+     "k": "P.",
+     "own": true,
+     "txt": "Manager thread: stopped. Processor: cleared by sto"
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "fig": "The bounded native preflight removed pending C without retur",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 82,
+   "fig": "All 18 recorded request runs finished and all 108 manager ou",
+   "label": "Recorded query budget163264",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 1997,
+    "k": "P.",
+    "own": true,
+    "txt": "alice-8: manager with query budget 32"
+   },
+   "far": [
+    {
+     "gap": 1997,
+     "k": "P.",
+     "own": true,
+     "txt": "alice-8: manager with query budget 32"
+    },
+    {
+     "gap": 1019,
+     "k": "TR.",
+     "own": true,
+     "txt": "alice-8FINISHED · 6 IDs · matchFINISHED · 6 IDs · "
+    },
+    {
+     "gap": 1997,
+     "k": "P.",
+     "own": true,
+     "txt": "alice-8: manager with query budget 64"
+    },
+    {
+     "gap": 1019,
+     "k": "TR.",
+     "own": true,
+     "txt": "alice-8FINISHED · 6 IDs · matchFINISHED · 6 IDs · "
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "fig": "All 18 recorded request runs finished and all 108 manager ou",
+   "label": "Recorded requestalice-8alice-12alice-20alice-32ali",
+   "tag": "SELECT:select-one",
+   "actions": 5,
+   "changed": 121,
+   "worst": {
+    "gap": 2624,
+    "k": "P.",
+    "own": true,
+    "txt": "alice-12: independent full-prefix reference"
+   },
+   "far": [
+    {
+     "gap": 2624,
+     "k": "P.",
+     "own": true,
+     "txt": "alice-12: independent full-prefix reference"
+    },
+    {
+     "gap": 2497,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "output 01930"
+    },
+    {
+     "gap": 2514,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1930"
+    },
+    {
+     "gap": 2497,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "output 115"
+    },
+    {
+     "gap": 2374,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "output 3187"
+    },
+    {
+     "gap": 2252,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "output 43"
+    },
+    {
+     "gap": 2252,
+     "k": "DIV.cb-token  ",
+     "own": true,
+     "txt": "output 542"
+    },
+    {
+     "gap": 2153,
+     "k": "P.",
+     "own": true,
+     "txt": "alice-12: manager with query budget 16"
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "fig": "All 18 recorded request runs finished and all 108 manager ou",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 85,
+   "fig": "Times are relative to this arm's manager origin. Creation an",
+   "label": "Recorded query budget163264",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 81,
+   "worst": {
+    "gap": 2940,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "alice-8: saved lifespan; white ticks mark actual e"
+   },
+   "far": [
+    {
+     "gap": 2940,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "alice-8: saved lifespan; white ticks mark actual e"
+    },
+    {
+     "gap": 1476,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "eventsecondscreation0.0007lifespan start0.0089emis"
+    },
+    {
+     "gap": 2245,
+     "k": "TR.",
+     "own": true,
+     "txt": "lifespan start0.0089"
+    },
+    {
+     "gap": 2245,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0089"
+    },
+    {
+     "gap": 2300,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "0.0089"
+    },
+    {
+     "gap": 2135,
+     "k": "TR.",
+     "own": true,
+     "txt": "emission 10.0243"
+    },
+    {
+     "gap": 2135,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0243"
+    },
+    {
+     "gap": 2190,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "0.0243"
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "fig": "Times are relative to this arm's manager origin. Creation an",
+   "label": "Recorded requestalice-8alice-12alice-20alice-32ali",
+   "tag": "SELECT:select-one",
+   "actions": 5,
+   "changed": 162,
+   "worst": {
+    "gap": 3261,
+    "k": "P.",
+    "own": true,
+    "txt": "alice-12: saved lifespan; white ticks mark actual "
+   },
+   "far": [
+    {
+     "gap": 3261,
+     "k": "P.",
+     "own": true,
+     "txt": "alice-12: saved lifespan; white ticks mark actual "
+    },
+    {
+     "gap": 3095,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "alice-12: saved lifespan; white ticks mark actual "
+    },
+    {
+     "gap": 1632,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "eventsecondscreation0.0007lifespan start0.012emiss"
+    },
+    {
+     "gap": 2401,
+     "k": "TR.",
+     "own": true,
+     "txt": "lifespan start0.012"
+    },
+    {
+     "gap": 2401,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.012"
+    },
+    {
+     "gap": 2455,
+     "k": "SPAN.cb-number",
+     "own": true,
+     "txt": "0.012"
+    },
+    {
+     "gap": 2291,
+     "k": "TR.",
+     "own": true,
+     "txt": "emission 10.1776"
+    },
+    {
+     "gap": 2181,
+     "k": "TR.",
+     "own": true,
+     "txt": "emission 20.1908"
+    }
+   ]
+  },
+  {
+   "i": 87,
+   "fig": "Times are relative to this arm's manager origin. Creation an",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 88,
+   "fig": "Illustration only: a shared logical decision identifies requ",
+   "label": "Illustrated partitionhead shardslayer stages",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 2424,
+    "k": "P.",
+    "own": true,
+    "txt": "Worker 0: layers 0–1, all heads"
+   },
+   "far": [
+    {
+     "gap": 2424,
+     "k": "P.",
+     "own": true,
+     "txt": "Worker 0: layers 0–1, all heads"
+    },
+    {
+     "gap": 1273,
+     "k": "P.",
+     "own": true,
+     "txt": "Worker 1: layers 2–3, all heads"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "fig": "Illustration only: a shared logical decision identifies requ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 90,
+   "fig": "Stage 1 takes two units and stage 2 takes three per microbat",
+   "label": "Microbatches: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 588,
+    "k": "svg.cb-timeline",
+    "own": true,
+    "txt": "Two-stage dependency schedule; dashed paths carry "
+   },
+   "far": []
+  },
+  {
+   "i": 91,
+   "fig": "Stage 1 takes two units and stage 2 takes three per microbat",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 92,
+   "fig": "Each injected fault changes a real mapping, stored cell, mas",
+   "label": "Mechanism statecorrectrow-ID swapuse parent offset",
+   "tag": "SELECT:select-one",
+   "actions": 5,
+   "changed": 44,
+   "worst": {
+    "gap": 4080,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "[0, 2]"
+   },
+   "far": [
+    {
+     "gap": 1768,
+     "k": "TR.",
+     "own": true,
+     "txt": "B (wrong destination for A2)3"
+    },
+    {
+     "gap": 1619,
+     "k": "TR.",
+     "own": true,
+     "txt": "B (wrong destination for A3)4.2449"
+    },
+    {
+     "gap": 1469,
+     "k": "TR.",
+     "own": true,
+     "txt": "A (wrong destination for B50)7"
+    },
+    {
+     "gap": 4065,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "IDvalid lengthtableA5[0, 1]B6[0, 1]"
+    },
+    {
+     "gap": 4065,
+     "k": "TR.",
+     "own": true,
+     "txt": "B6[0, 1]"
+    },
+    {
+     "gap": 3572,
+     "k": "svg.cb-timeline",
+     "own": true,
+     "txt": "A logical blocks map to physical pages 0, 1; B log"
+    },
+    {
+     "gap": 2896,
+     "k": "DIV.cb-cell  ",
+     "own": true,
+     "txt": "offset 2K 99V -99"
+    },
+    {
+     "gap": 1608,
+     "k": "TR.",
+     "own": true,
+     "txt": "A23"
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "fig": "Each injected fault changes a real mapping, stored cell, mas",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 94,
+   "fig": "Find the binding unit before changing capacity. Empty reques",
+   "label": "Scenariono pages, spare request slotsquery budget ",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 15,
+   "worst": {
+    "gap": 936,
+    "k": "TR.",
+    "own": true,
+    "txt": "slots231"
+   },
+   "far": [
+    {
+     "gap": 796,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "resourceusedcapacityremainingslots231queries660pag"
+    },
+    {
+     "gap": 936,
+     "k": "TR.",
+     "own": true,
+     "txt": "slots231"
+    },
+    {
+     "gap": 866,
+     "k": "TR.",
+     "own": true,
+     "txt": "queries660"
+    },
+    {
+     "gap": 796,
+     "k": "TR.",
+     "own": true,
+     "txt": "pages385"
+    },
+    {
+     "gap": 636,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "resourceusedcapacityremainingslots033queries066pag"
+    },
+    {
+     "gap": 776,
+     "k": "TR.",
+     "own": true,
+     "txt": "slots033"
+    },
+    {
+     "gap": 706,
+     "k": "TR.",
+     "own": true,
+     "txt": "queries066"
+    },
+    {
+     "gap": 636,
+     "k": "TR.",
+     "own": true,
+     "txt": "pages088"
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "fig": "Find the binding unit before changing capacity. Empty reques",
+   "label": "Additional pages: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 792,
+    "k": "TABLE.",
+    "own": true,
+    "txt": "resourceusedcapacityremainingslots132queries264pag"
+   },
+   "far": [
+    {
+     "gap": 792,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "resourceusedcapacityremainingslots132queries264pag"
+    },
+    {
+     "gap": 792,
+     "k": "TR.",
+     "own": true,
+     "txt": "pages473"
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "fig": "Find the binding unit before changing capacity. Empty reques",
+   "label": "Additional nonbinding request slots: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 1478,
+    "k": "TR.",
+    "own": true,
+    "txt": "slots154"
+   },
+   "far": [
+    {
+     "gap": 1338,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "resourceusedcapacityremainingslots154queries264pag"
+    },
+    {
+     "gap": 1478,
+     "k": "TR.",
+     "own": true,
+     "txt": "slots154"
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "fig": "Find the binding unit before changing capacity. Empty reques",
+   "label": "Advance to A's arrival",
+   "disabled": true
+  },
+  {
+   "i": 98,
+   "fig": "Find the binding unit before changing capacity. Empty reques",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  }
+ ]
+}

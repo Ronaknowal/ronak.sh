@@ -528,7 +528,7 @@ export default {title:'Neural Training Diagnostics & Reproducible Experiments',r
 
 </details></div>
 
-<div className="lesson-exercise" data-lesson-exercise=""><H3>{"Case B: a loss that stops falling after one update"}</H3>
+<div className="lesson-exercise" data-lesson-exercise=""><H3>{"Case B: identical predictions after one update"}</H3>
 
 <Prose>{"A ReLU network with 13 inputs, 16 hidden units and one output predicts house prices in dollars. The targets lie between 120,000 and 900,000 and are not rescaled; training uses full-batch SGD at learning rate 0.01. The first update reports a gradient norm of about "}<InlineMath>{"4\\times10^{8}"}</InlineMath>{". After it, every row receives the same prediction, and every hidden-layer gradient is exactly zero. A colleague suspects "}<code>{"optimizer.step()"}</code>{" has stopped running. Design a first investigation that separates this from at least one other explanation, and name the outcome that would favour each."}</Prose>
 

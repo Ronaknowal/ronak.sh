@@ -1,8 +1,8 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { roles } from '../../data/sft-models.js';
 import './sft-flow.css';
 
-export const fmt = (value, places = 5) => value == null ? 'undefined'
+export const fmt = (value, places = 5) => value == null ? '—'
   : Number.isInteger(value) ? String(value) : value.toFixed(places).replace(/0+$/, '').replace(/\.$/, '');
 export const vec = values => `[${values.map(value => typeof value === 'number' ? fmt(value) : value).join(', ')}]`;
 
@@ -36,51 +36,143 @@ export function Check({ label, checked, onChange }) {
   return <label className="sft-check"><input type="checkbox" checked={checked}
     onChange={event => onChange(event.target.checked)} /><span>{label}</span></label>;
 }
-export function Scroll({ label, children, start = 'left' }) {
+
+/* Measured drawing geometry: drawings are laid out in CSS pixels at the column width. */
+export function useGeometry() {
   const ref = useRef(null);
-  const [overflow, setOverflow] = useState(false);
+  const [size, setSize] = useState({ width: 600, em: 16 });
   useEffect(() => {
-    const el = ref.current;
-    let previousWidth = -1;
     const update = () => {
-      setOverflow(el.scrollWidth > el.clientWidth + 1);
-      if (el.clientWidth !== previousWidth) {
-        if (start === 'right') el.scrollLeft = el.scrollWidth - el.clientWidth;
-        previousWidth = el.clientWidth;
-      }
+      if (!ref.current) return;
+      const width = Math.max(200, ref.current.clientWidth);
+      const em = parseFloat(getComputedStyle(ref.current).fontSize) || 16;
+      setSize(previous => previous.width === width && previous.em === em ? previous : { width, em });
     };
     const observer = new ResizeObserver(update);
-    observer.observe(el);
-    if (el.firstElementChild) observer.observe(el.firstElementChild);
+    if (ref.current) observer.observe(ref.current);
+    observer.observe(document.documentElement);
     update();
     return () => observer.disconnect();
   }, []);
-  return <div className="sft-scroll-shell">
-    <div className="sft-scroll" role="region" tabIndex={0} ref={ref}
-      aria-label={`${label}${overflow ? '; scroll horizontally with arrow keys' : ''}`}>{children}</div>
-    {overflow && <p className="sft-scroll-cue">↔ Scroll sideways, or focus this drawing and use arrow keys.</p>}
+  return { ref, ...size };
+}
+/** Drawing label size: at least 13 px, at most .8 of the reader's text size. */
+export const labelSize = (width, em, divisor = 24) => Math.max(13, Math.min(.8 * em, width / divisor));
+/** Generous width estimate for a label in the reader's proportional font. */
+export const textWidth = (text, px) => String(text).length * .6 * px + 2;
+
+/** A drawing at its measured width: layout(width, fs) returns { height, ... }. */
+export function Canvas({ label, layout, children, divisor = 24 }) {
+  const { ref, width, em } = useGeometry();
+  const fs = labelSize(width, em, divisor);
+  const geometry = layout(width, fs);
+  return <div ref={ref} className="sft-canvas">
+    <svg width={width} height={geometry.height} viewBox={`0 0 ${width} ${geometry.height}`} role="img" aria-label={label}
+      style={{ fontSize: `${fs}px` }}>{children(geometry, fs, width)}</svg>
   </div>;
 }
+
+const textOf = node => typeof node === 'string' || typeof node === 'number' ? String(node)
+  : Array.isArray(node) ? node.map(textOf).join('') : node?.props ? textOf(node.props.children) : '';
+const isEmpty = cell => cell === '' || cell === null || cell === undefined;
+
+/** Topic table: cells wrap first; if it still does not fit, every row becomes a labelled card. */
 export function SftTable({ caption, label, headers, rows }) {
   const title = label || caption;
-  return <div className="sft-table-object"><p className="sft-small">{title}</p>
-    <Scroll label={title}><table className={`sft-table${headers.length === 2 ? ' sft-table-compact' : ''}`}>
-      <thead><tr>{headers.map((text, i) => <th key={i} scope="col">{text}</th>)}</tr></thead>
-      <tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0
-        ? <th key={j} scope="row">{value}</th> : <td key={j}>{value}</td>)}</tr>)}</tbody>
-    </table></Scroll>
+  const ref = useRef(null);
+  const [mode, setMode] = useState('table');
+  const [width, setWidth] = useState(0);
+  const key = rows.map(row => row.map(textOf).join('|')).join('/');
+  useLayoutEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new ResizeObserver(() => setWidth(ref.current ? ref.current.clientWidth : 0));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => { setMode('table'); }, [width, key]);
+  useLayoutEffect(() => {
+    if (mode !== 'table' || !ref.current) return;
+    const table = ref.current.querySelector('table');
+    if (table && table.scrollWidth > ref.current.clientWidth + 1) setMode('cards');
+  }, [mode, width, key]);
+  return <div ref={ref} className="sft-table-object">
+    {mode === 'table'
+      ? <table className={`sft-table${headers.length === 2 ? ' sft-table-compact' : ''}`}>
+        <caption>{title}</caption>
+        <thead><tr>{headers.map((text, i) => <th key={i} scope="col">{text}</th>)}</tr></thead>
+        <tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0
+          ? <th key={j} scope="row">{isEmpty(value) ? '—' : value}</th> : <td key={j}>{isEmpty(value) ? '—' : value}</td>)}</tr>)}</tbody>
+      </table>
+      : <div className="sft-cards"><p className="sft-small">{title}</p>
+        <ul>{rows.map((row, i) => <li key={i}><dl>
+          {row.map((value, j) => <div key={j}><dt>{headers[j]}</dt><dd>{isEmpty(value) ? '—' : value}</dd></div>)}
+        </dl></li>)}</ul></div>}
   </div>;
 }
+
+/**
+ * Aligned position lanes. When all columns do not fit the column width, the strip
+ * wraps into consecutive groups of columns (each group repeats the lane names); long
+ * strips with few lanes turn into one row per position instead.
+ */
 export function Lanes({ rows, label = 'Aligned position lanes' }) {
-  return <Scroll label={label}><table className="sft-lanes"><tbody>
-    {rows.map(({ name, values, colors, selected }, i) => <tr key={i}>
-      <th scope="row">{name}</th>{values.map((value, j) => <td key={j}
-        style={{ '--role': colors?.[j] || roles.muted }} data-selected={selected?.[j] || undefined}>
-        {typeof value === 'number' ? fmt(value) : value}
-      </td>)}
-    </tr>)}
-  </tbody></table></Scroll>;
+  const ref = useRef(null);
+  const total = Math.max(...rows.map(row => row.values.length));
+  const [width, setWidth] = useState(0);
+  const [layout, setLayout] = useState({ n: total, transposed: false, tried: false });
+  const key = rows.map(row => row.name + ':' + row.values.join(',')).join('/');
+  useLayoutEffect(() => {
+    if (!ref.current) return undefined;
+    const observer = new ResizeObserver(() => setWidth(ref.current ? ref.current.clientWidth : 0));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => { setLayout({ n: total, transposed: false, tried: false }); }, [width, key, total]);
+  useLayoutEffect(() => {
+    const box = ref.current;
+    if (!box) return;
+    const available = box.clientWidth;
+    const widest = Math.max(...[...box.querySelectorAll('table')].map(table => table.scrollWidth));
+    if (layout.transposed) {
+      if (widest > available + 1) setLayout(previous => ({ ...previous, transposed: false }));
+      return;
+    }
+    if (widest > available + 1 && layout.n > 1) {
+      const next = Math.max(1, Math.min(layout.n - 1, Math.floor(layout.n * available / widest)));
+      setLayout(previous => ({ ...previous, n: next }));
+      return;
+    }
+    const groups = Math.ceil(total / layout.n);
+    if (!layout.tried && groups >= 3 && rows.length <= 6 && total + 1 < groups * rows.length)
+      setLayout(previous => ({ ...previous, transposed: true, tried: true }));
+  }, [layout, width, key, total, rows.length]);
+  const cell = (row, j) => {
+    const value = row.values[j];
+    return <td key={j} style={{ '--role': row.colors?.[j] || roles.muted }} data-selected={row.selected?.[j] || undefined}>
+      {value === undefined ? '—' : typeof value === 'number' ? fmt(value) : value}
+    </td>;
+  };
+  if (layout.transposed) {
+    const indexed = rows[0].values.length === total && rows[0].values.every((value, j) => value === j);
+    const shown = indexed ? rows.slice(1) : rows;
+    return <div ref={ref} className="sft-lanes-box">
+      <table className="sft-lanes sft-lanes-transposed" aria-label={`${label}, one row per position`}>
+        <thead><tr><th scope="col">{indexed ? rows[0].name : '#'}</th>{shown.map((row, i) => <th key={i} scope="col">{row.name}</th>)}</tr></thead>
+        <tbody>{Array.from({ length: total }, (_, j) => <tr key={j}><th scope="row">{j}</th>{shown.map(row => cell(row, j))}</tr>)}</tbody>
+      </table>
+    </div>;
+  }
+  const groups = Array.from({ length: Math.ceil(total / layout.n) }, (_, g) => [g * layout.n, Math.min(total, (g + 1) * layout.n)]);
+  return <div ref={ref} className="sft-lanes-box">
+    {groups.map(([start, end]) => <table key={start} className="sft-lanes"
+      aria-label={groups.length > 1 ? `${label}, columns ${start}–${end - 1}` : label}><tbody>
+      {rows.map((row, i) => <tr key={i}>
+        <th scope="row">{row.name}</th>{Array.from({ length: end - start }, (_, k) => cell(row, start + k))}
+      </tr>)}
+    </tbody></table>)}
+  </div>;
 }
+
 export function Bars({ names, values, color = roles.answer, selected, maximum = 1, label }) {
   return <div className="sft-bars" aria-label={label}>{values.map((value, i) =>
     <div key={i} className="sft-bar-row" data-selected={selected === i || undefined}>
@@ -89,25 +181,34 @@ export function Bars({ names, values, color = roles.answer, selected, maximum = 
       </div><output>{fmt(value, 4)}</output>
     </div>)}</div>;
 }
+
+/** Query-by-key attention permissions; the matrix scales to the column width. */
 export function AttentionMatrix({ graph, lengths, activeRow, onRow, label = 'Query rows by key columns' }) {
   let boundary = 0;
   const starts = lengths.map(length => { const start = boundary; boundary += length; return start; });
   const segment = index => starts.findLastIndex(start => index >= start);
-  return <Scroll label={label}><table className="sft-attention" aria-label={label}>
-    <thead><tr><th>q ↓ / k →</th>{graph.map((_, j) => <th key={j} scope="col">{j}</th>)}</tr></thead>
+  return <table className="sft-attention" aria-label={label} style={{ '--n': graph.length }}>
+    <colgroup><col className="sft-attention-head" />{graph.map((_, j) => <col key={j} />)}</colgroup>
+    <thead><tr><th><span aria-hidden="true">q↓ k→</span><span className="sft-sr">Query rows, key columns</span></th>
+      {graph.map((_, j) => <th key={j} scope="col">{j}</th>)}</tr></thead>
     <tbody>{graph.map((row, i) => <tr key={i} data-active={activeRow === i || undefined}>
       <th scope="row">{onRow ? <button type="button" aria-label={`Inspect query ${i}`}
         aria-pressed={activeRow === i} onClick={() => onRow(i)}>{i}</button> : i}</th>
       {row.map((allowed, j) => <td key={j} data-allowed={allowed || undefined}
         data-cross={allowed && segment(i) !== segment(j) || undefined}
-        style={{ '--role': segment(i) === 0 ? roles.prompt : roles.tool }}
+        style={{ '--role': segment(i) === 0 ? roles.prompt : segment(i) === 1 ? roles.tool : roles.answer }}
         aria-label={`Query ${i}, key ${j}: ${allowed ? 'allowed' : 'blocked'}`}>
         {allowed ? '●' : '·'}
       </td>)}
     </tr>)}</tbody>
-  </table></Scroll>;
+  </table>;
 }
-export function Decoder({ label, changed = false, blocks = 2 }) {
+
+/** Text with a break opportunity after each slash. */
+export const Breakable = ({ text }) => <>{String(text).split('/').map((part, i, all) =>
+  <Fragment key={i}>{part}{i < all.length - 1 && <>/<wbr /></>}</Fragment>)}</>;
+
+export function Decoder({ label, changed = false, blocks = 2, note = true }) {
   const height = 58 + blocks * 56;
   return <div className="sft-decoder">
     <strong>{label}</strong>
@@ -126,6 +227,6 @@ export function Decoder({ label, changed = false, blocks = 2 }) {
         </g>)}
       </g>
     </svg>
-    <span>Token rows ↑ {blocks} causal blocks + residual paths ↑ logits. Token count and width are schematic.</span>
+    {note && <span>Token rows ↑ {blocks} causal blocks + residual paths ↑ logits. Token count and width are schematic.</span>}
   </div>;
 }

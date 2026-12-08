@@ -49,7 +49,7 @@
     },
     "attention_bias": true,
     "is_decoder": false,
-    "_name_or_path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\pythia-14m",
+    "_name_or_path": "pythia-14m",
     "model_type": "gpt_neox",
     "output_attentions": false
   },

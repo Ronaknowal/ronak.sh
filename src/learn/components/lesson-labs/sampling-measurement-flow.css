@@ -62,3 +62,5 @@
 .sampling-lesson .sm-table-wide td::before{content:attr(data-label);color:#aaa;text-align:left;flex:0 1 auto}
 }
 .sampling-lesson .sm-prop{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+/* Narrow-viewport containment */
+.sampling-lesson p, .sampling-lesson li { overflow-wrap: break-word; }

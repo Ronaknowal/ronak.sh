@@ -11,7 +11,7 @@ const folder='docs/teaching/llm-architecture-training/speculative-decoding';
 const sourcePath=`${folder}/lesson.md`;
 const raw=fs.readFileSync(sourcePath,'utf8');
 const sha=value=>crypto.createHash('sha256').update(value).digest('hex');
-const expected='28a3951724098d951983500f0b49c22a7fab4e416f94f49c598e23d36dfee276';
+const expected='10865d35ef70551361a0f64772d325c4a704b0f190bace64cd45d38027c17a44';
 if(sha(raw)!==expected) throw Error('Accepted manuscript differs');
 if(!fs.existsSync(`${folder}/content-release-root.json`)) throw Error('Root content release required');
 const names=['DecoderPaths','PolicyProposal','VerificationMatrix','ShiftedScores','RejectionTrace','BonusAndStop','SharedMass','AcceptanceInterval','ResidualRouting','MassRecovery','PrefixFork','SequenceLaw','SupportCases','ProcessedPolicy','RollbackGrid','PendingToken','ScratchAnatomy','CacheParity','TailSum','CostTimeline','WorkMemory','LookaheadPolicies','TreeAttention','GreedyTraversal','TwoProposals','MedusaHeads','EagleOne','EagleThree','NativeCall','PairedObservations','WorkLedger','TokenizerBoundary','ResourceCompetition','PromptLookup','EarlyExit','CheckpointMtp'];
@@ -19,7 +19,7 @@ let compatible=raw.replaceAll('\r\n','\n');
 const figures=[...compatible.matchAll(/<!-- (D\d\d): [^\n]+ -->/g)];
 const programs=[...compatible.matchAll(/<!-- PROGRAM: ([^\n]+) -->/g)];
 const practices=[...compatible.matchAll(/### (\d+)\. ([^\n]+)\n\n([\s\S]*?)\n\n<details><summary>Hint<\/summary>([\s\S]*?)<\/details>\n<details><summary>Solution<\/summary>([\s\S]*?)<\/details>/g)];
-if(figures.length!==36||programs.length!==12||practices.length!==18) throw Error('Incomplete mechanism/program/practice mapping');
+if(figures.length!==36||programs.length!==11||practices.length!==18) throw Error('Incomplete mechanism/program/practice mapping');
 const replacements=[];
 for(const m of figures) replacements.push([m[0],`<${names[Number(m[1].slice(1))-1]}/>`]);
 for(const m of programs) replacements.push([m[0],`<Program file=${JSON.stringify(m[1])}/>`]);
@@ -29,6 +29,9 @@ for(const m of practices){
   compatible=compatible.replace(m[0],marker); replacements.push([marker,jsx]);
 }
 let body=renderPreparedLesson(compatible,{replacements,opening:[['The [decoding lesson]','prerequisites']],endings:[{title:'17. Independent practice',level:'H2',kind:'practice'},{title:'18. Further learning and readiness',level:'H2',kind:'further-learning'}]}).jsx;
+// Long identifiers in inline code get line-break opportunities after underscores, equals signs and call parentheses.
+body=body.replace(/<code>\{("(?:[^"\\]|\\.)*")\}<\/code>/g,(match,literal)=>{const value=JSON.parse(literal);if(value.length<=14)return match;const parts=value.split(/(?<=[_=]|[A-Za-z]\()(?=.)/);return parts.length<2?match:`<code>${parts.map(part=>`{${JSON.stringify(part)}}`).join('<wbr/>')}</code>`;});
+body=body.replace(/(<a href=\{"[^"]*"\}>)\{("(?:[^"\\]|\\.)*")\}<\/a>/g,(match,open,literal)=>{const parts=JSON.parse(literal).split(/(?<=_)(?=.)/);return parts.length<2?match:`${open}${parts.map(part=>`{${JSON.stringify(part)}}`).join('<wbr/>')}</a>`;});
 const headings=[...raw.matchAll(/^## (.+)\r?$/gm)].map(m=>m[1].trim());
 const aliases=JSON.parse(fs.readFileSync(`${folder}/historical-anchors.json`,'utf8')).aliases;
 for(const [alias,target] of Object.entries(aliases)){

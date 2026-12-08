@@ -5,7 +5,7 @@ import {
   MathBlock as SharedMathBlock,
 } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
-import { Local, Table as DapoTable } from '../../components/lesson-labs/DapoElements.jsx';
+import { FitMath, Table as DapoTable } from '../../components/lesson-labs/DapoElements.jsx';
 import {
   DapoEvidenceProvider,
   AnswerPaths,
@@ -47,9 +47,16 @@ import {
 } from '../../components/lesson-labs/DapoFlow.jsx';
 import '../../components/lesson-labs/lesson-flow.css';
 const MathBlock = ({ children }) => (
-  <Local label="Mathematical relationship">
+  <FitMath>
     <SharedMathBlock>{children}</SharedMathBlock>
-  </Local>
+  </FitMath>
+);
+const InlineCode = ({ text }) => (
+  <code className="dapo-code">
+    {text
+      .split(/(?<=[_=.,/\\(-])(?=.)/)
+      .flatMap((part, index) => (index ? [<wbr key={index} />, part] : [part]))}
+  </code>
 );
 const NeuralTable = ({ headers, rows, ...props }) => (
   <DapoTable headers={headers} rows={rows} label={props.caption ?? 'Comparison'} />
@@ -110,7 +117,7 @@ function DapoLesson() {
 
         <Prose>
           {'Consider the question '}
-          <code>{'7 + 5'}</code>
+          <InlineCode text={'7 + 5'} />
           {
             '. A model can continue that prefix in several ways. Each answer is an ordered sequence of sampled tokens; the probability of its next token depends on the question and the tokens already emitted. We call the question a '
           }
@@ -193,7 +200,7 @@ function DapoLesson() {
         <div className="neural-equation">
           <MathBlock>
             {
-              'r_{i,t}(\\theta)=\n\\frac{\\pi_\\theta(o_{i,t}\\mid q,o_{i,<t})}\n{\\pi_{\\mathrm{old}}(o_{i,t}\\mid q,o_{i,<t})}\n=\\exp\\bigl(\\ell_{i,t}(\\theta)-\\ell^{\\mathrm{old}}_{i,t}\\bigr).'
+              '\\begin{aligned}\nr_{i,t}(\\theta)&=\n\\frac{\\pi_\\theta(o_{i,t}\\mid q,o_{i,<t})}\n{\\pi_{\\mathrm{old}}(o_{i,t}\\mid q,o_{i,<t})}\\\\\n&=\\exp\\bigl(\\ell_{i,t}(\\theta)-\\ell^{\\mathrm{old}}_{i,t}\\bigr).\n\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -285,7 +292,7 @@ function DapoLesson() {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\bar R=\\frac1G\\sum_{i=1}^{G}R_i,\\qquad\ns_R=\\sqrt{\\frac{\\sum_i(R_i-\\bar R)^2}{G-1}},\\qquad\nA_i=\\frac{R_i-\\bar R}{s_R+\\varepsilon}.'
+              '\\begin{gathered}\n\\bar R=\\frac1G\\sum_{i=1}^{G}R_i,\\\\\ns_R=\\sqrt{\\frac{\\sum_i(R_i-\\bar R)^2}{G-1}},\\\\\nA_i=\\frac{R_i-\\bar R}{s_R+\\varepsilon}.\n\\end{gathered}'
             }
           </MathBlock>
         </div>
@@ -374,7 +381,9 @@ function DapoLesson() {
 
         <div className="neural-equation">
           <MathBlock>
-            {'S(r,A)=\\min\\{rA,\\operatorname{clip}(r,l,u)A\\},\\qquad\nL(r,A)=-S(r,A).'}
+            {
+              '\\begin{gathered}\nS(r,A)=\\min\\{rA,\\operatorname{clip}(r,l,u)A\\},\\\\\nL(r,A)=-S(r,A).\n\\end{gathered}'
+            }
           </MathBlock>
         </div>
 
@@ -519,7 +528,7 @@ function DapoLesson() {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\mathcal L_{\\mathrm{response}}=\n\\frac1N\\sum_i\\frac{\\sum_tM_{i,t}L(r_{i,t},A_i)}{L_i},\n\\qquad\n\\mathcal L_{\\mathrm{token}}=\n\\frac{\\sum_{i,t}M_{i,t}L(r_{i,t},A_i)}{\\sum_{i,t}M_{i,t}}.'
+              '\\begin{gathered}\n\\mathcal L_{\\mathrm{response}}=\n\\frac1N\\sum_i\\frac{\\sum_tM_{i,t}L(r_{i,t},A_i)}{L_i},\\\\\n\\mathcal L_{\\mathrm{token}}=\n\\frac{\\sum_{i,t}M_{i,t}L(r_{i,t},A_i)}{\\sum_{i,t}M_{i,t}}.\n\\end{gathered}'
             }
           </MathBlock>
         </div>
@@ -775,7 +784,7 @@ function DapoLesson() {
         <div className="neural-equation">
           <MathBlock>
             {
-              'P(L)=\\begin{cases}\n0,&L\\le M-B,\\\\\n(M-B-L)/B,&M-B<L\\le M,\\\\\n-1,&L>M.\n\\end{cases}\n\\qquad R_i=R^{\\mathrm{correctness}}_i+P(L_i).'
+              '\\begin{gathered}\nP(L)=\\begin{cases}\n0,&L\\le M-B,\\\\\n(M-B-L)/B,&M-B<L\\le M,\\\\\n-1,&L>M,\n\\end{cases}\\\\\nR_i=R^{\\mathrm{correctness}}_i+P(L_i).\n\\end{gathered}'
             }
           </MathBlock>
         </div>
@@ -796,7 +805,7 @@ function DapoLesson() {
           {
             "The original reproduction reports that its best runs mostly omit hard overlong filtering. TRL's published DAPO configuration example instead enables "
           }
-          <code>{'mask_truncated_completions'}</code>
+          <InlineCode text={'mask_truncated_completions'} />
           {
             '. Our primary native campaign leaves it disabled; its finite preflight separately examines the optional resulting mask. The source comparison later keeps these recipes distinct. Soft shaping and hard masking must not be silently merged under one “overlong handling” flag.'
           }
@@ -823,7 +832,7 @@ function DapoLesson() {
         <div className="neural-equation">
           <MathBlock>
             {
-              '\\mathcal L(\\theta)=\n-\\frac1Z\\sum_{i,t}M_{i,t}\n\\min\\!\\left(r_{i,t}(\\theta)A_i,\n\\operatorname{clip}(r_{i,t}(\\theta),.8,1.28)A_i\\right),\n\\quad Z=\\sum_{i,t}M_{i,t}>0.'
+              '\\begin{aligned}\n\\mathcal L(\\theta)=-\\frac1Z\\sum_{i,t}M_{i,t}\n\\min\\!\\Bigl(&r_{i,t}(\\theta)A_i,\\\\\n&\\operatorname{clip}(r_{i,t}(\\theta),.8,1.28)A_i\\Bigr),\\\\\nZ=\\sum_{i,t}M_{i,t}&>0.\n\\end{aligned}'
             }
           </MathBlock>
         </div>
@@ -892,7 +901,7 @@ function DapoLesson() {
           {
             'The pinned original verl actor weights dynamic microbatch means by the number of response rows. That does not automatically equal weighting by selected token counts when lengths differ. Modern library implementations can use a generation-batch token normalizer with process/accumulation factors. We inspect the pinned native denominator and compare actual gradients instead of assuming that a '
           }
-          <code>{'token-mean'}</code>
+          <InlineCode text={'token-mean'} />
           {' label establishes equivalence at every batching boundary.'}
         </Prose>
 
@@ -915,17 +924,17 @@ function DapoLesson() {
 
         <Prose>
           {''}
-          <code>{'complete_groups'}</code>
+          <InlineCode text={'complete_groups'} />
           {
             ' checks unique response UIDs, exactly G rows per group, one prompt identity per group and identical prompt token sequences within that group. '
           }
-          <code>{'collect'}</code>
-          {' retains entire original records. Its '}
-          <code>{'decisions'}</code>
+          <InlineCode text={'collect'} />
+          {' keeps each record whole. Its '}
+          <InlineCode text={'decisions'} />
           {
             ' list also records generated groups excluded by the quota, so discarded work remains visible. A caller must inspect '
           }
-          <code>{'status'}</code>
+          <InlineCode text={'status'} />
           {
             ': an exhausted collector may contain some eligible groups but has not fulfilled the requested optimization batch. Our training program records that slot and performs no update.'
           }
@@ -937,21 +946,23 @@ function DapoLesson() {
           {'. The '}
           <a href={'/learn-code/dapo/README.md'}>{'README'}</a>
           {' describes its files and environment. In the extracted '}
-          <code>{'dapo'}</code>
-          {' directory, create a Python 3.12 virtual environment with '}
-          <code>{'python -m venv .venv'}</code>
-          {', activate it for your shell ('}
-          <code>{'.venv\\Scripts\\Activate.ps1'}</code>
-          {' in PowerShell or '}
-          <code>{'source .venv/bin/activate'}</code>
-          {' in bash), then install '}
-          <code>{'python -m pip install -r requirements.txt'}</code>
-          {'. Run '}
-          <code>{'python dapo_checks.py --output finite.json'}</code>
-          {' from that same directory. '}
-          <code>{'dapo_collect.py'}</code>
+          <InlineCode text={'dapo'} />
+          {
+            ' directory, create a Python 3.12 virtual environment, activate it for your shell, install the pinned requirements and run the finite checks from that same directory:'
+          }
+        </Prose>
+
+        <CodeBlock language={'sh'}>
+          {
+            'python -m venv .venv\n# PowerShell: .venv\\Scripts\\Activate.ps1\n# bash: source .venv/bin/activate\npython -m pip install -r requirements.txt\npython dapo_checks.py --output finite.json'
+          }
+        </CodeBlock>
+
+        <Prose>
+          {''}
+          <InlineCode text={'dapo_collect.py'} />
           {' and '}
-          <code>{'dapo_math.py'}</code>
+          <InlineCode text={'dapo_math.py'} />
           {
             ' are imported helpers; the finite check command uses constructed tensors and the library reward helper without loading or training a language model. The model-acquisition commands follow in section 12.'
           }
@@ -961,9 +972,9 @@ function DapoLesson() {
 
         <Prose>
           {'Read the collector from the inner loop outward. '}
-          <code>{'mixed'}</code>
+          <InlineCode text={'mixed'} />
           {' asks whether both correctness outcomes occur. '}
-          <code>{'room'}</code>
+          <InlineCode text={'room'} />
           {
             ' asks whether another complete group fits. Only their conjunction selects a group in dynamic mode. Reordering storage within a known group must preserve its fields. Changing the arrival order of eligible groups can change which ones fill the quota; the program does not claim that a first-arrival policy is permutation invariant.'
           }
@@ -973,9 +984,9 @@ function DapoLesson() {
 
         <Prose>
           {'The objective receives already gathered current and old token log probabilities. '}
-          <code>{'advantages'}</code>
+          <InlineCode text={'advantages'} />
           {' detaches the group statistics; '}
-          <code>{'objective'}</code>
+          <InlineCode text={'objective'} />
           {
             ' broadcasts one coefficient per response, computes the signed clipped surrogate and reduces over explicit selected positions. It returns intermediate tensors so a failed case can be inspected without reimplementing the loss in a plotting script.'
           }
@@ -985,13 +996,13 @@ function DapoLesson() {
 
         <Prose>
           {
-            'Padding is an address convention, not a reward convention. If PAD and EOS share an ID, comparing every token ID with EOS would erase a genuine emitted EOS. The recorded generation length determines which positions are valid. The causal gather scores each completion token from its preceding prefix, including the first completion token predicted from the last prompt position.'
+            'Padding is an address convention, not a reward convention. If PAD and EOS share an ID, comparing every token ID with EOS would erase a genuine emitted EOS. The saved generation length determines which positions are valid. The causal gather scores each completion token from its preceding prefix, including the first completion token predicted from the last prompt position.'
           }
         </Prose>
 
         <Prose>
           {''}
-          <code>{'dapo_checks.py'}</code>
+          <InlineCode text={'dapo_checks.py'} />
           {
             " exercises the branches that a lucky model batch can miss: positive and negative clipping, optional dual clipping, unequal lengths, all-masked rejection, whole-group selection, quota overflow, finite exhaustion, microbatch denominators and the ordinary library's soft length penalty. Its finite-difference checks stay away from clipping knees, where the loss is continuous but a unique derivative need not exist."
           }
@@ -1038,12 +1049,18 @@ function DapoLesson() {
         </Prose>
 
         <Prose>
-          {'All six runs start from the same SFT response-only seed 17 selected checkpoint. The '}
-          <code>{'model.safetensors'}</code>
-          {' identity is '}
-          <code>{'8ffe40fc676d22d608b58b35af11bf467c36981dbb3ccfe373a7d574bd8251cd'}</code>
+          {'All six runs start from the same SFT response-only seed 17 selected checkpoint. Its '}
+          <InlineCode text={'model.safetensors'} />
+          {' file has this SHA-256 hash:'}
+        </Prose>
+
+        <CodeBlock language={'text'}>
+          {'8ffe40fc676d22d608b58b35af11bf467c36981dbb3ccfe373a7d574bd8251cd'}
+        </CodeBlock>
+
+        <Prose>
           {
-            '. Seeds 73, 89 and 101 prescribe prompt order and generation randomness; they do not select three different initial models. Both methods share the candidate prompt plan, although different updates can make their later generated answers differ even when their sampling seeds agree.'
+            'Seeds 73, 89 and 101 prescribe prompt order and generation randomness; they do not select three different initial models. Both methods share the candidate prompt plan, although different updates can make their later generated answers differ even when their sampling seeds agree.'
           }
         </Prose>
 
@@ -1082,7 +1099,7 @@ function DapoLesson() {
 
         <Prose>
           {
-            "The training loop first saves raw candidate records and gathers whole eligible groups. It then recomputes old token scores, checks them against the probabilities used during generation and takes the two prescribed updates. Every selected token's current score and clipped term remain inspectable. Finally it evaluates the terminal policy and verifies that a saved-and-reloaded model has exactly the same parameters. Reload equality checks serialization; it does not establish better predictions."
+            "The training loop first saves raw candidate records and gathers whole eligible groups. It then recomputes old token scores, checks them against the probabilities used during generation and takes the two planned updates. Every selected token's current score and clipped term remain inspectable. Finally it evaluates the terminal policy and verifies that a saved-and-reloaded model has exactly the same parameters. Reload equality checks serialization; it does not establish better predictions."
           }
         </Prose>
 
@@ -1090,7 +1107,7 @@ function DapoLesson() {
 
         <Prose>
           {
-            'Use Python 3.12, create a virtual environment, and install the supplied pinned requirements. Reuse the SFT checkpoint directory, including its tokenizer; the downloadable sources contain acquisition instructions and data provenance. Adapted model weights are not bundled. A fresh SFT run produces a new model observation even if it uses the same command.'
+            'Use Python 3.12, create a virtual environment, and install the pinned requirements. Reuse the SFT checkpoint directory, including its tokenizer; the downloadable sources contain acquisition instructions and data provenance. Adapted model weights are not bundled. A fresh SFT run produces a new model observation even if it uses the same command.'
           }
         </Prose>
 
@@ -1119,17 +1136,17 @@ function DapoLesson() {
 
         <Prose>
           {'The pinned TRL 1.14.2 route uses '}
-          <code>{'GRPOTrainer'}</code>
+          <InlineCode text={'GRPOTrainer'} />
           {' with '}
-          <code>{'loss_type="dapo"'}</code>
+          <InlineCode text={'loss_type="dapo"'} />
           {', '}
-          <code>{'epsilon=.2'}</code>
+          <InlineCode text={'epsilon=.2'} />
           {', '}
-          <code>{'epsilon_high=.28'}</code>
+          <InlineCode text={'epsilon_high=.28'} />
           {', '}
-          <code>{'beta=0'}</code>
+          <InlineCode text={'beta=0'} />
           {' and '}
-          <code>{'scale_rewards="group"'}</code>
+          <InlineCode text={'scale_rewards="group"'} />
           {
             ". Its correctness reward and ordinary soft-overlong reward are summed before normalization. The library's group denominator is sample standard deviation plus 1e−4, whereas our scratch route uses 1e−6. Small numerical conventions belong in the comparison, even when they rarely dominate the outcome."
           }
@@ -1137,7 +1154,7 @@ function DapoLesson() {
 
         <Prose>
           {''}
-          <code>{'loss_type="dapo"'}</code>
+          <InlineCode text={'loss_type="dapo"'} />
           {
             ' chooses a token normalization path. It does not provide the bounded mixed-group refill collector from section 7. A reward callback returns scores for completions that already exist; it cannot by itself request new prompt groups until a quota is filled. A pre-generation data collator has even less information: it has no sampled responses or observed correctness yet.'
           }
@@ -1153,7 +1170,7 @@ function DapoLesson() {
 
         <Prose>
           {
-            'Before scientific updates, the program compares the maintained native loss with an explicit mathematical objective on six constructed cases: three signed log-probability shifts, each with and without the declared masked row. These FP64 cases exercise active and flat clipping branches. It compares every parameter gradient. Only the first case also compares a shadow SGD update. The preflight then restores all original FP32 parameters exactly. The shadow calculation is a parity fixture, not another training observation. Across the six cases, the largest all-parameter gradient discrepancy was 3.2792×10⁻¹²; the first shadow update differed by at most 2.1337×10⁻¹⁶.'
+            'Before scientific updates, the program compares the maintained native loss with an explicit mathematical objective on six constructed cases: three signed log-probability shifts, each with and without the declared masked row. These FP64 cases exercise active and flat clipping branches. It compares every parameter gradient. Only the first case also compares a shadow SGD update. The preflight then restores every FP32 parameter to its starting value exactly. The shadow calculation is a parity check, not another training observation. Across the six cases, the largest all-parameter gradient discrepancy was 3.2792×10⁻¹²; the first shadow update differed by at most 2.1337×10⁻¹⁶.'
           }
         </Prose>
 
@@ -1167,7 +1184,7 @@ function DapoLesson() {
 
         <Prose>
           {'Read '}
-          <code>{'_compute_loss'}</code>
+          <InlineCode text={'_compute_loss'} />
           {
             " alongside its explicit comparison. The denominator includes the native generation-batch selected-token count and the pinned trainer's process/accumulation scaling. That is why copying only a one-line token mean can fail when batch layout changes. This study uses one process and the fixed configuration in the program; a distributed adaptation needs its own scaling check."
           }
@@ -1191,7 +1208,7 @@ function DapoLesson() {
           {'The evaluator keeps three questions separate. '}
           <strong>{'Response NLL'}</strong>
           {
-            " pools the negative log probabilities of the gold label's tokens and EOS, conditioned on the supplied prompt. "
+            " pools the negative log probabilities of the gold label's tokens and EOS, conditioned on the given prompt. "
           }
           <strong>{'Free-generation accuracy'}</strong>
           {
@@ -1215,7 +1232,7 @@ function DapoLesson() {
           {' and '}
           <strong>{'20/32'}</strong>
           {
-            ' correct under both decision rules. The prescribed outcomes are below. A stopped run has no terminal evaluation; a blank metric is not zero accuracy.'
+            ' correct under both decision rules. All planned outcomes are below. A stopped run has no terminal evaluation; a blank metric is not zero accuracy.'
           }
         </Prose>
 
@@ -1299,15 +1316,15 @@ function DapoLesson() {
           {
             'The combined seed 73 completed its first two updates. Before updating the second slot, a sampled selected-token log probability was −0.5820778608 while the batched recomputation was −0.5821170807. Their absolute difference was 0.0000392199, exceeding the declared '
           }
-          <code>{'atol=2e-5, rtol=2e-5'}</code>
+          <InlineCode text={'atol=2e-5, rtol=2e-5'} />
           {
-            ' comparison for that value. The program preserved the complete batch, frozen old scores, model, optimizer and random state and stopped. We did not relax the guard, repeat the run, or manufacture a final metric. This is a failed consistency check between two scoring paths; the stored difference alone does not prove which floating-point operation caused it. The other originally prescribed runs were attempted once with their unchanged settings.'
+            ' comparison for that value. The program saved the complete batch, the fixed old scores, the model, optimizer and random state, then stopped. The guard was not relaxed, the run was not repeated and no final metric was made up. This is a failed consistency check between two scoring paths; the stored difference alone does not prove which floating-point operation caused it. Every other planned run was run once with its planned settings.'
           }
         </Prose>
 
         <Prose>
           {
-            'All completed routes reload their saved weights exactly. Exact reload checks serialization; it cannot turn the failed score check or a worse prediction into a success. The full output retains every per-record prediction and every prescribed seed, including the interrupted one.'
+            'All completed routes reload their saved weights exactly. Exact reload checks serialization; it cannot turn the failed score check or a worse prediction into a success. The full output retains every per-record prediction and every planned seed, including the interrupted one.'
           }
         </Prose>
 
@@ -1315,7 +1332,7 @@ function DapoLesson() {
 
         <Prose>
           {
-            "A selected group can be used in two optimizer iterations, so generated tokens, selected tokens and tokens processed by optimizer steps are different counts. An exhausted slot can have generated many tokens and selected a partial set, yet contribute no optimizer update. Count that work when discussing efficiency. Local timings include a shared host and the recorded workload. They are not a measurement of the paper's distributed throughput."
+            "A selected group can be used in two optimizer iterations, so generated tokens, selected tokens and tokens processed by optimizer steps are different counts. An exhausted slot can have generated many tokens and selected a partial set, yet contribute no optimizer update. Count that work when discussing efficiency. Local timings come from a shared machine running this small workload. They are not a measurement of the paper's distributed throughput."
           }
         </Prose>
 
@@ -1347,9 +1364,9 @@ function DapoLesson() {
 
         <Prose>
           {''}
-          <code>{'report_dapo.py'}</code>
+          <InlineCode text={'report_dapo.py'} />
           {
-            ' reads the six prescribed directories and the native directory. It makes no training calls and selects no winning seed. The complete source shows which stored quantities enter each displayed result.'
+            ' reads the six planned run directories and the native directory. It makes no training calls and selects no winning seed. The complete source shows which stored quantities enter each displayed result.'
           }
         </Prose>
 
@@ -1371,13 +1388,13 @@ function DapoLesson() {
 
         <Prose>
           {'Our finite parser finds the last literal '}
-          <code>{'\\boxed{'}</code>
+          <InlineCode text={'\\boxed{'} />
           {
             ' marker, takes characters up to the next closing brace, strips surrounding whitespace and accepts a signed decimal integer. It does not evaluate expressions. Thus '
           }
-          <code>{'\\boxed{12}'}</code>
+          <InlineCode text={'\\boxed{12}'} />
           {' can pass a target of 12; '}
-          <code>{'\\boxed{6+6}'}</code>
+          <InlineCode text={'\\boxed{6+6}'} />
           {
             ' fails this contract even though a person can evaluate it. Repeated boxes use the last marker. A marker nested inside another box can therefore be selected; this deliberately narrow parser is not a balanced-brace LaTeX parser.'
           }
@@ -1387,7 +1404,7 @@ function DapoLesson() {
           {
             'The pinned original DAPO checker has a different contract. Its default path looks for the last '
           }
-          <code>{'Answer:'}</code>
+          <InlineCode text={'Answer:'} />
           {
             ' match in a restricted trailing window and applies string normalization. Its optional strict-box path extracts a balanced boxed span from a shorter trailing window. The outer scoring function first keeps the final 300 characters; the ordinary strict-box branch then examines the final 100. The local full-context integer function is not an exact port of either route. A benchmark result is meaningful only together with the actual parser, normalization and extraction settings.'
           }
@@ -1395,7 +1412,7 @@ function DapoLesson() {
 
         <Prose>
           {
-            'The official data release makes integer answers convenient, but convenience does not establish the correctness of a transformed question. The retained sample contains twelve official records with question, target and source fields. It is a small inspection sample, not an audit of the entire corpus. The dataset metadata revision and the unversioned first-rows response are recorded separately; the sample is not asserted to come from that exact metadata revision.'
+            'The official data release makes integer answers convenient, but convenience does not establish the correctness of a transformed question. The twelve-record sample shown here contains official records with question, target and source fields. It is a small sample, not an audit of the entire corpus, and it cannot be tied to one exact metadata revision of the dataset.'
           }
         </Prose>
 
@@ -1422,7 +1439,7 @@ function DapoLesson() {
           <InlineMath>{'\\sqrt{72}=6\\sqrt2'}</InlineMath>
           {', and its minimum x-coordinate is '}
           <InlineMath>{'11-6\\sqrt2'}</InlineMath>
-          {". The inspected PDF's example prints "}
+          {". The paper's PDF prints "}
           <InlineMath>{'11-2\\sqrt6'}</InlineMath>
           {' instead. These are different real numbers.'}
         </Prose>
@@ -1431,7 +1448,7 @@ function DapoLesson() {
           {'Yet the transformation asks for a sum of coefficients in the form '}
           <InlineMath>{'a-b\\sqrt c'}</InlineMath>
           {
-            '. The triples (11,6,2) and (11,2,6) both sum to 19. A final integer checker can therefore accept 19 without detecting this intermediate disagreement. This is a specific collision in an inspected example, not a claim about the prevalence of errors throughout the released dataset.'
+            '. The triples (11,6,2) and (11,2,6) both sum to 19. A final integer checker can therefore accept 19 without detecting this intermediate disagreement. This is a specific collision in one example, not a claim about the prevalence of errors throughout the released dataset.'
           }
         </Prose>
 
@@ -1475,9 +1492,9 @@ function DapoLesson() {
           {
             'The separately reported DeepSeek-R1-Zero-Qwen-32B comparison is 47. It is a 32B-model comparison, not a result against the full 671B DeepSeek-R1 model. '
           }
-          <code>{'avg@32'}</code>
+          <InlineCode text={'avg@32'} />
           {' averages repeated sampled correctness; it is not '}
-          <code>{'pass@32'}</code>
+          <InlineCode text={'pass@32'} />
           {
             ', which asks whether at least one of 32 samples succeeds, nor a consensus-vote score. The paper specifies evaluation temperature 1 and top-p .7. Its reported training-step reduction does not itself measure an equal reduction in generated tokens, hardware time or cost. '
           }
@@ -1542,9 +1559,9 @@ function DapoLesson() {
 
         <Prose>
           {
-            'The original reproduction script and the later retained recipe both expose those large-scale group, clip and buffer settings, but they are different code snapshots. For example, the retained rollout GPU-memory setting changes from .7 to .80. The paper describes a 20-rollout-step warm-up, while the pinned scripts set '
+            'The original reproduction script and the later recipe repository both expose those large-scale group, clip and buffer settings, but they are different code snapshots. For example, the rollout GPU-memory setting is .7 in the first and .80 in the second. The paper describes a 20-rollout-step warm-up, while the pinned scripts set '
           }
-          <code>{'lr_warmup_steps=10'}</code>
+          <InlineCode text={'lr_warmup_steps=10'} />
           {
             "; those fields should not be silently declared identical. Configuration, units and the executing implementation all matter. The old actor's microbatch weighting issue from section 10 remains relevant even when the configuration says token mean."
           }
@@ -1612,14 +1629,14 @@ function DapoLesson() {
 
         <Prose>
           {
-            'Take two responses with rewards −1 and +1 and lengths 2 and 3. Assume no length penalty in this finite fixture. The group is mixed, its mean is 0 and its sample standard deviation is '
+            'Take two responses with rewards −1 and +1 and lengths 2 and 3. Assume no length penalty in this example. The group is mixed, its mean is 0 and its sample standard deviation is '
           }
           <InlineMath>{'\\sqrt2'}</InlineMath>
           {'. Write '}
           <InlineMath>{'a=1/(\\sqrt2+10^{-6})'}</InlineMath>
           {'; advantages are '}
           <InlineMath>{'[-a,+a]'}</InlineMath>
-          {'. Old scores are frozen. The current-to-old ratios are '}
+          {'. Old scores are held fixed. The current-to-old ratios are '}
           <InlineMath>{'[.9,1.1]'}</InlineMath>
           {' for the negative response and '}
           <InlineMath>{'[1,1.3,1.1]'}</InlineMath>
@@ -1713,9 +1730,9 @@ function DapoLesson() {
 
             <Prose>
               {
-                'Compute the ratio for old probability .12 and current probability .09. An implementation then adds '
+                'Compute the ratio for old probability .15 and current probability .12. An implementation then adds '
               }
-              <code>{'old_logp - reference_logp'}</code>
+              <InlineCode text={'old_logp - reference_logp'} />
               {
                 ' to the loss, with both tensors detached. Does that term regularize the current parameters?'
               }
@@ -1728,9 +1745,9 @@ function DapoLesson() {
               <summary>Worked solution</summary>
               <Prose>
                 {' The ratio is '}
-                <InlineMath>{'.09/.12=.75'}</InlineMath>
+                <InlineMath>{'.12/.15=.8'}</InlineMath>
                 {
-                  ': the selected action is 25% less likely. The additional detached difference has derivative zero with respect to the current parameters. It may be a reported statistic or part of a fixed reward construction, but by itself it cannot act as a differentiable current-policy regularizer.'
+                  ': the selected action is 20% less likely. The additional detached difference has derivative zero with respect to the current parameters. It may be a reported statistic or part of a fixed reward construction, but by itself it cannot act as a differentiable current-policy regularizer.'
                 }
               </Prose>
             </details>
@@ -1739,9 +1756,9 @@ function DapoLesson() {
             <H3>{'P03. Change one reward'}</H3>
 
             <Prose>
-              {'For '}
-              <InlineMath>{'(-1,+1,+1,+1)'}</InlineMath>
-              {', compute the mean, sample SD and advantages with '}
+              {'A group of five responses has rewards '}
+              <InlineMath>{'(-1,+1,+1,+1,+1)'}</InlineMath>
+              {'. Compute the mean, sample SD and advantages with '}
               <InlineMath>{'\\varepsilon=10^{-6}'}</InlineMath>
               {'. What must also change for exact invariance when all rewards are multiplied by 2?'}
             </Prose>
@@ -1749,17 +1766,23 @@ function DapoLesson() {
               <summary>Hint</summary>
               <Prose>
                 {' The squared centered values are '}
-                <InlineMath>{'2.25,.25,.25,.25'}</InlineMath>
+                <InlineMath>{'2.56,.16,.16,.16,.16'}</InlineMath>
+                {'; divide their sum by '}
+                <InlineMath>{'G-1=4'}</InlineMath>
                 {'.'}
               </Prose>
             </details>
             <details>
               <summary>Worked solution</summary>
               <Prose>
-                {' The mean is .5, sample variance is '}
-                <InlineMath>{'3/3=1'}</InlineMath>
-                {', and the advantages are '}
-                <InlineMath>{'(-1.5,.5,.5,.5)/(1+10^{-6})'}</InlineMath>
+                {' The mean is .6 and the sample variance is '}
+                <InlineMath>{'3.2/4=.8'}</InlineMath>
+                {', so the sample SD is '}
+                <InlineMath>{'\\sqrt{.8}\\approx.8944'}</InlineMath>
+                {'. The advantages are '}
+                <InlineMath>
+                  {'(-1.6,.4,.4,.4,.4)/(\\sqrt{.8}+10^{-6})\\approx(-1.789,.447,.447,.447,.447)'}
+                </InlineMath>
                 {
                   '. Multiplying rewards by 2 requires multiplying epsilon by 2 for exact equality. Keeping epsilon fixed gives a very close but different vector.'
                 }
@@ -1770,27 +1793,47 @@ function DapoLesson() {
             <H3>{'P04. Compare both signs'}</H3>
 
             <Prose>
-              {'At '}
-              <InlineMath>{'r=1.24'}</InlineMath>
-              {', compare symmetric '}
-              <InlineMath>{'.2'}</InlineMath>
-              {' and asymmetric '}
-              <InlineMath>{'.2/.28'}</InlineMath>
-              {' clipping for '}
-              <InlineMath>{'A=+2'}</InlineMath>
-              {' and '}
-              <InlineMath>{'A=-2'}</InlineMath>
-              {'. Can you conclude that no future ratio will exceed 1.28?'}
+              {'Use a lower epsilon of .1, so the lower ratio bound is .9. For '}
+              <InlineMath>{'A=+3'}</InlineMath>
+              {' at '}
+              <InlineMath>{'r=1.2'}</InlineMath>
+              {
+                ', compare a symmetric upper epsilon of .1 with a Clip-Higher upper epsilon of .3. For '
+              }
+              <InlineMath>{'A=-3'}</InlineMath>
+              {' at '}
+              <InlineMath>{'r=.85'}</InlineMath>
+              {
+                ', does the upper setting matter? Give each surrogate and the loss derivative with respect to the selected log probability. Can you conclude that no future ratio will exceed 1.3?'
+              }
             </Prose>
             <details>
               <summary>Hint</summary>
-              <Prose>{' Multiply by the advantage before selecting the smaller surrogate.'}</Prose>
+              <Prose>
+                {
+                  ' Multiply by the advantage before selecting the smaller surrogate; a term on its flat branch has derivative zero.'
+                }
+              </Prose>
             </details>
             <details>
               <summary>Worked solution</summary>
               <Prose>
+                {' For '}
+                <InlineMath>{'A=+3'}</InlineMath>
+                {', symmetric clipping caps the ratio at 1.1, so the surrogate is '}
+                <InlineMath>{'\\min(3.6,3.3)=3.3'}</InlineMath>
                 {
-                  " Positive advantages give 2.4 versus 2.48; negative advantages give −2.48 in both cases. No hard ratio bound follows. The objective changes the selected term's derivative and does not constrain every possible parameter update."
+                  ' on the flat branch and the derivative is 0. With upper bound 1.3 the ratio is not clipped: the surrogate is 3.6 and the loss derivative is '
+                }
+                <InlineMath>{'-rA=-3.6'}</InlineMath>
+                {'. For '}
+                <InlineMath>{'A=-3'}</InlineMath>
+                {' at '}
+                <InlineMath>{'r=.85'}</InlineMath>
+                {', the clipped ratio is .9, so the surrogate is '}
+                <InlineMath>{'\\min(-2.55,-2.7)=-2.7'}</InlineMath>
+                {
+                  ": the term is on its flat branch, the loss is 2.7 and its derivative is 0 under both upper settings. No hard ratio bound follows. The objective changes the selected term's derivative and does not constrain every possible parameter update."
                 }
               </Prose>
             </details>
@@ -1800,11 +1843,11 @@ function DapoLesson() {
 
             <Prose>
               {'Compare the entropy of '}
-              <InlineMath>{'(.2,.8)'}</InlineMath>
+              <InlineMath>{'(.15,.85)'}</InlineMath>
               {' with '}
-              <InlineMath>{'(.3,.7)'}</InlineMath>
+              <InlineMath>{'(.35,.65)'}</InlineMath>
               {'. Then compute the dual-clipped loss for '}
-              <InlineMath>{'A=-.5,r=8,c=6'}</InlineMath>
+              <InlineMath>{'A=-.5,r=9,c=7'}</InlineMath>
               {'. Explain why this entropy change differs from section 5.'}
             </Prose>
             <details>
@@ -1821,7 +1864,7 @@ function DapoLesson() {
               <summary>Worked solution</summary>
               <Prose>
                 {
-                  ' Entropy increases from approximately .5004 to .6109 nats because the initially rarer outcome becomes more likely, moving toward a balanced distribution. The ordinary negative-advantage loss is 4; the additional cap gives 3. The opposite entropy directions here and in section 5 show why a ratio incentive alone supplies no entropy guarantee.'
+                  ' Entropy increases from approximately .4227 to .6474 nats because the initially rarer outcome becomes more likely, moving toward a balanced distribution. The ordinary negative-advantage loss is 4.5; the additional cap gives 3.5. The opposite entropy directions here and in section 5 show why a ratio incentive alone supplies no entropy guarantee.'
                 }
               </Prose>
             </details>
@@ -1831,7 +1874,7 @@ function DapoLesson() {
 
             <Prose>
               {
-                'Two responses have lengths 3 and 9, with mean token-loss contributions 2 and −1. Compute the response-equal and pooled-token means.'
+                'Two responses have lengths 3 and 9, with mean token-loss contributions 2.2 and −1.3. Compute the response-equal and pooled-token means.'
               }
             </Prose>
             <details>
@@ -1842,9 +1885,9 @@ function DapoLesson() {
               <summary>Worked solution</summary>
               <Prose>
                 {' Response-equal gives '}
-                <InlineMath>{'(2-1)/2=.5'}</InlineMath>
+                <InlineMath>{'(2.2-1.3)/2=.45'}</InlineMath>
                 {'. Pooled-token gives '}
-                <InlineMath>{'(3\\cdot2+9\\cdot(-1))/12=-.25'}</InlineMath>
+                <InlineMath>{'(3\\cdot2.2+9\\cdot(-1.3))/12=-.425'}</InlineMath>
                 {
                   ". Even the sign can differ. Duplicating a selected token changes the pooled denominator and that response's total influence; it is not a cosmetic padding operation."
                 }
@@ -1856,11 +1899,11 @@ function DapoLesson() {
 
             <Prose>
               {'The target is three mixed groups. Three successive candidate batches are '}
-              <code>{'[all-pass, mixed]'}</code>
+              <InlineCode text={'[all-pass, mixed]'} />
               {', '}
-              <code>{'[all-fail, mixed]'}</code>
+              <InlineCode text={'[all-fail, mixed]'} />
               {', and '}
-              <code>{'[mixed, mixed]'}</code>
+              <InlineCode text={'[mixed, mixed]'} />
               {
                 '. Which groups are retained if arrival order breaks ties? Which generated work is discarded?'
               }
@@ -1883,7 +1926,7 @@ function DapoLesson() {
 
             <Prose>
               {'With '}
-              <InlineMath>{'G=3,p=.25'}</InlineMath>
+              <InlineMath>{'G=5,p=.3'}</InlineMath>
               {
                 ', calculate mixed probability and the unlimited-IID expected candidate count for four accepted groups. Why is this insufficient to predict wall time for a language model?'
               }
@@ -1896,11 +1939,11 @@ function DapoLesson() {
               <summary>Worked solution</summary>
               <Prose>
                 {' Mixed probability is '}
-                <InlineMath>{'1-.25^3-.75^3=.5625'}</InlineMath>
-                {', so expected candidate count is '}
-                <InlineMath>{'4/.5625=64/9'}</InlineMath>
+                <InlineMath>{'1-.3^5-.7^5=1-.00243-.16807=.8295'}</InlineMath>
+                {', so the expected candidate count is '}
+                <InlineMath>{'4/.8295\\approx4.822'}</InlineMath>
                 {
-                  ', approximately 7.111. The formula assumes identical independent trials and says nothing about token lengths, batching, model cost or a finite cap. Equal accepted-update counts can correspond to different generation and optimization work.'
+                  '. The formula assumes identical independent trials and says nothing about token lengths, batching, model cost or a finite cap. Equal accepted-update counts can correspond to different generation and optimization work.'
                 }
               </Prose>
             </details>
@@ -1910,9 +1953,9 @@ function DapoLesson() {
 
             <Prose>
               {
-                'Compute the penalty at length 90 with maximum 120 and buffer 40. Then explain why reward zero in the group '
+                'Compute the penalty at length 79 with maximum 120 and buffer 50. Then explain why reward zero in the group '
               }
-              <InlineMath>{'(0,2,2,2)'}</InlineMath>
+              <InlineMath>{'(0,2,2,4)'}</InlineMath>
               {" does not remove that response's policy-gradient contribution."}
             </Prose>
             <details>
@@ -1924,10 +1967,14 @@ function DapoLesson() {
             <details>
               <summary>Worked solution</summary>
               <Prose>
-                {' The buffer begins at 80; the penalty is '}
-                <InlineMath>{'(80-90)/40=-.25'}</InlineMath>
+                {' The buffer begins at 70; the penalty is '}
+                <InlineMath>{'(70-79)/50=-.18'}</InlineMath>
                 {
-                  '. The zero reward has centered value −1.5, so its standardized advantage is negative. A loss mask of zero removes its token terms; changing reward to zero does not perform that masking operation.'
+                  '. The group mean is 2, so the zero reward has centered value −2 and standardized advantage about '
+                }
+                <InlineMath>{'-2/1.633\\approx-1.22'}</InlineMath>
+                {
+                  '. A loss mask of zero removes its token terms; changing reward to zero does not perform that masking operation.'
                 }
               </Prose>
             </details>
@@ -1981,14 +2028,14 @@ function DapoLesson() {
 
             <Prose>
               {
-                'A group has rewards [1,1,1,1]. There is no KL or auxiliary objective. What are its advantages, and what can you conclude about training?'
+                "A group's correctness rewards are [−1,−1,−1,−1] and its soft length penalties are [0,−.5,−.75,0]. There is no KL or auxiliary objective. What are the advantages if the group is normalized on correctness alone, and on the shaped reward? Does this lesson's collector keep the group?"
               }
             </Prose>
             <details>
               <summary>Hint</summary>
               <Prose>
                 {
-                  ' Separate success on the sampled answers from information in their relative comparison.'
+                  ' Compute the group statistics twice: once on the correctness column, once on correctness plus penalty.'
                 }
               </Prose>
             </details>
@@ -1996,7 +2043,7 @@ function DapoLesson() {
               <summary>Worked solution</summary>
               <Prose>
                 {
-                  " All centered rewards and all advantages are zero. Its policy-loss gradient is zero even though all four sampled answers passed. That is neither proof of generalization nor an implementation failure. Dynamic selection skips this group because it offers no within-prompt correctness contrast. If length shaping makes rewards differ, coefficients could differ, but this lesson's collector still filters on correctness before shaping."
+                  " On correctness alone every centered reward is zero, so all advantages and the policy-loss gradient are zero. That is not an implementation error; the group simply has no within-prompt correctness contrast. The shaped rewards are (−1, −1.5, −1.75, −1), with mean −1.3125 and sample SD .375, giving advantages about (.833, −.5, −1.167, .833): shorter wrong answers would be preferred over longer wrong answers. This lesson's collector filters on correctness before shaping, so it discards the group. Keeping it would be a different, explicitly named selection rule that trains length preference among uniformly wrong answers."
                 }
               </Prose>
             </details>
@@ -2094,7 +2141,7 @@ function DapoLesson() {
 
             <Prose>
               {
-                'Run A generates 20 prompt groups and keeps 10. Run B generates 50 and keeps 10. Their reward curves over accepted updates look identical. What can you conclude about generation efficiency?'
+                'Run A generates 25 prompt groups and keeps 10. Run B generates 40 and keeps 10. Their reward curves over accepted updates look identical. What can you conclude about generation efficiency?'
               }
             </Prose>
             <details>
@@ -2105,7 +2152,7 @@ function DapoLesson() {
               <summary>Worked solution</summary>
               <Prose>
                 {
-                  ' Acceptance rates are .5 and .2. Run B generates more candidate groups for the same retained count, but exact compute also depends on token lengths, batching and hardware. Record generated tokens, actual masks and elapsed workload before claiming a speed ratio. Equal reward curves alone conceal this difference.'
+                  ' Acceptance rates are .4 and .25. Run B generates more candidate groups for the same retained count, but exact compute also depends on token lengths, batching and hardware. Record generated tokens, actual masks and elapsed workload before claiming a speed ratio. Equal reward curves alone conceal this difference.'
                 }
               </Prose>
             </details>
@@ -2121,7 +2168,7 @@ function DapoLesson() {
               {'. Keep sample-SD epsilon '}
               <InlineMath>{'10^{-6}'}</InlineMath>
               {
-                ', ratio bounds .8/1.28, no shaping and all five positions selected. Compute the loss and its selected-log-probability derivatives. Then describe a reproducible small application using the supplied Poem Sentiment data and initial checkpoint, including finite failure handling.'
+                ', ratio bounds .8/1.28, no shaping and all five positions selected. Compute the loss and its selected-log-probability derivatives. Then describe a reproducible small application using the bundled Poem Sentiment data and initial checkpoint, including finite failure handling.'
               }
             </Prose>
             <details>
@@ -2148,16 +2195,21 @@ function DapoLesson() {
                 {' and '}
                 <InlineMath>{'[-1.1a/5,0]'}</InlineMath>
                 {
-                  '. Both the negative ratio .7 and the positive ratio 1.4 lie on their respective flat branches. For the application, use Poem Sentiment revision '
+                  '. Both the negative ratio .7 and the positive ratio 1.4 lie on their respective flat branches.'
                 }
-                <code>{'612e9a1f86799126c68f0c5d9c3f1fc28f88068f'}</code>
+              </Prose>
+
+              <Prose>{'For the application, use this Poem Sentiment revision:'}</Prose>
+
+              <CodeBlock language={'text'}>{'612e9a1f86799126c68f0c5d9c3f1fc28f88068f'}</CodeBlock>
+
+              <Prose>
                 {
-                  ', the first 16 eligible train and 32 test IDs in the supplied selection, and the exact SFT model hash from section 12. Prespecify seeds 73/89/101, group 4, target 2, at most 3 candidate batches, cap 8 and two updates per filled slot. Retain exhausted slots with no update, raw responses and coherent state. Compare all prescribed terminal observations with the same initial checkpoint; do not select a seed afterward. The short-label task tests collector/objective mechanics, not long reasoning.'
+                  'Take the first 16 eligible train and 32 test IDs in the bundled selection, and the exact SFT model hash from section 12. Prespecify seeds 73/89/101, group 4, target 2, at most 3 candidate batches, cap 8 and two updates per filled slot. Retain exhausted slots with no update, raw responses and coherent state. Compare all planned terminal observations with the same initial checkpoint; do not select a seed afterward. The short-label task tests collector/objective mechanics, not long reasoning.'
                 }
               </Prose>
             </details>
           </section>
-          <Program file="practice_answers.py" />
         </section>
         <section className="lesson-ending lesson-ending--next" data-lesson-ending="next">
           <H2>{'What to carry forward'}</H2>
@@ -2218,7 +2270,7 @@ function DapoLesson() {
                   'https://github.com/verl-project/verl-recipe/tree/242c73fcadf331e7214c4b48f67423f45239cea8/dapo'
                 }
               >
-                {'Later retained DAPO recipe'}
+                {'Later DAPO recipe'}
               </a>
               {
                 ': compare the pinned snapshot rather than assuming the live branch matches an older paper.'
@@ -2261,7 +2313,7 @@ function DapoLesson() {
                 {'Official DAPO-Math-17k release'}
               </a>
               {
-                ': inspect original records, release metadata and answer formatting. A small inspected sample cannot establish a corpus-wide error rate.'
+                ': inspect original records, release metadata and answer formatting. A small sample cannot establish a corpus-wide error rate.'
               }
             </li>
           </ul>
@@ -2272,7 +2324,7 @@ function DapoLesson() {
 
           <Prose>
             {
-              'The math, collector, checks, training, native route, report and solved-practice programs appear where their concepts are taught. Four unchanged prerequisite helpers complete the executable bundle: model loading/full-support generation, causal token gathering, data formatting and evaluation. Their full sources follow so the local program can be inspected and run without guessing an unexplained dependency. Their original mathematical walkthrough remains in the linked SFT and GRPO lessons.'
+              'The math, collector, checks, training, native route and report programs appear where their concepts are taught. Four prerequisite helpers, copied exactly from the SFT and GRPO lessons, complete the executable bundle: model loading and full-support generation, causal token gathering, data formatting and evaluation. Their full sources follow so the local program can be inspected and run without guessing an unexplained dependency. The SFT and GRPO lessons explain their mathematics.'
             }
           </Prose>
 
@@ -2286,7 +2338,7 @@ function DapoLesson() {
 
           <Prose>
             {
-              'The final helper preserves observations and coherent training state when a later comparison fails. Its event log is append-only; its latest checkpoint is replaced atomically and includes the context needed for a deliberately reviewed continuation. It is the unchanged helper from the RLVR lesson. Writing a checkpoint is not an automatic instruction to resume or repeat work.'
+              'The final helper preserves observations and coherent training state when a later comparison fails. Its event log is append-only; its latest checkpoint is replaced atomically and includes the context needed for a deliberately reviewed continuation. It is the same helper used in the RLVR lesson. Writing a checkpoint is not an automatic instruction to resume or repeat work.'
             }
           </Prose>
 
@@ -2304,7 +2356,7 @@ function DapoLesson() {
 
           <Prose>
             {
-              'For an extension, choose one component question and specify the comparison before running it. Keep all prescribed outcomes, including exhausted slots and unchanged predictions. Explain which observations concern a mathematical fixture, a small language-model run or a published large-scale result. Those boundaries make the implementation useful when its first experiment fails.'
+              'For an extension, choose one component question and specify the comparison before running it. Keep all planned outcomes, including exhausted slots and unchanged predictions. Explain which observations concern a constructed mathematical example, a small language-model run or a published large-scale result. Those boundaries make the implementation useful when its first experiment fails.'
             }
           </Prose>
         </section>

@@ -1,0 +1,116 @@
+{
+ "date": "2026-12-06",
+ "fontDefault": "32px (Edge profile), plus 1280 at 16px",
+ "tool": "reviewers ctrlgap2.cjs (operate each control, diff markup, gap to nearest edge of every changed element)",
+ "controlDistance": {
+  "390": {
+   "controls": 83,
+   "limit": 844,
+   "max": 835,
+   "over": 0,
+   "top3": [
+    {
+     "fig": "Scored pair paths and actual freely generated cont",
+     "control": "Held-out promptRow 81Row 220Ro",
+     "gap": 835
+    },
+    {
+     "fig": "Real held-out margins, lengths and absolute likeli",
+     "control": "Measured checkpointBefore DPOA",
+     "gap": 793
+    },
+    {
+     "fig": "Shared parameters can move both compared probabili",
+     "control": "Initial theta",
+     "gap": 786
+    }
+   ]
+  },
+  "768": {
+   "controls": 83,
+   "limit": 1024,
+   "max": 745,
+   "over": 0,
+   "top3": [
+    {
+     "fig": "DPO logistic loss and update weight",
+     "control": "Relative margin m",
+     "gap": 745
+    },
+    {
+     "fig": "DPO logistic loss and update weight",
+     "control": "Beta",
+     "gap": 745
+    },
+    {
+     "fig": "DPO logistic loss and update weight",
+     "control": "Zero margin",
+     "gap": 745
+    }
+   ]
+  },
+  "1280": {
+   "controls": 83,
+   "limit": 900,
+   "max": 776,
+   "over": 0,
+   "top3": [
+    {
+     "fig": "DPO logistic loss and update weight",
+     "control": "Relative margin m",
+     "gap": 776
+    },
+    {
+     "fig": "DPO logistic loss and update weight",
+     "control": "Beta",
+     "gap": 776
+    },
+    {
+     "fig": "DPO logistic loss and update weight",
+     "control": "Zero margin",
+     "gap": 776
+    }
+   ]
+  }
+ },
+ "sidewaysScrollers": {
+  "390": 0,
+  "768": 0,
+  "1280": 0,
+  "1280@16px": 0
+ },
+ "pageOverflowPx": {
+  "390": 0,
+  "768": 0,
+  "1280": 0
+ },
+ "consoleErrors": 0,
+ "textUnder12px": 0,
+ "clippedText": 0,
+ "labelCheck": {
+  "390": 0,
+  "1280": 0,
+  "note": "all lab states swept; D25 tick-corner collision fixed"
+ },
+ "selects": "all options visible (screenshots); checker allowance 24px arrow over-strict by 1-4px",
+ "smallestKatexPx390": 22.4,
+ "practiceLeakCheck": "practice-leak-check.mjs: all checks passed",
+ "round2": {
+  "date": "2026-12-06",
+  "controlDistanceMax": {
+   "390": 835,
+   "768": 745,
+   "1280": 776
+  },
+  "labelCheckIssues": {
+   "1280": 0,
+   "390": 0
+  },
+  "smallestDrawingTextPx390": {
+   "D03": 14.6,
+   "D22": 13.4
+  },
+  "scrollers": 0,
+  "consoleErrors": 0
+ }
+}

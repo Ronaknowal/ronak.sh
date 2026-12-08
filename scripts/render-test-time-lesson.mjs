@@ -6,7 +6,7 @@ import { renderPreparedLesson } from './lib/prepared-lesson-renderer.mjs';
 const folder = 'docs/teaching/llm-architecture-training/test-time-compute-scaling';
 const sha = (value) => createHash('sha256').update(value).digest('hex');
 const manuscript = fs.readFileSync(`${folder}/lesson.md`, 'utf8');
-assert.equal(sha(manuscript), '11bc7f818e60efd9859425381a9650eaf5566f71701d4a9f72ca46cd029cebaa');
+assert.equal(sha(manuscript), 'f6b0e3f4d7f355d98a7ac2cd38202e83113eb5c220f994bcec43fdcd6defeba8');
 const groups = {
   Selection: [
     'CandidateBoundary',
@@ -17,16 +17,18 @@ const groups = {
     'AnswerGroups',
     'VoteDistribution',
     'RiskMatrix',
+    'Aggregation',
   ],
   Search: ['SearchTree', 'SearchWork', 'Revisions', 'HybridSchedule', 'BudgetController'],
-  Evidence: ['CandidateInspector', 'OutcomeGrid', 'ObservedCost'],
+  Evidence: ['CandidateInspector', 'OutcomeGrid', 'ObservedCost', 'PassAtK'],
   Allocation: ['BudgetFrontier', 'AllocationInformation', 'AmortizedWork', 'ProviderFields'],
 };
+// Figure markers D01–D20 follow the group order; D21 and D22 are numbered after them.
+const added = ['Aggregation', 'PassAtK'];
+const figures = [...Object.values(groups).flat().filter((n) => !added.includes(n)), ...added];
 const programs = [...manuscript.matchAll(/<!-- CODE ([a-z_]+\.py) -->/g)].map((m) => m[1]);
 const replacements = [
-  ...Object.values(groups)
-    .flat()
-    .map((name, i) => [`<!-- D${String(i + 1).padStart(2, '0')} `, `<${name}/>`]),
+  ...figures.map((name, i) => [`<!-- D${String(i + 1).padStart(2, '0')} `, `<${name}/>`]),
   ...programs.map((file) => [`<!-- CODE ${file}`, `<Program file="${file}"/>`]),
 ];
 function render(text, options = {}) {
@@ -74,6 +76,31 @@ for (const [heading, kind] of [
     `</section><section className="lesson-ending lesson-ending--${kind}" data-lesson-ending="${kind}"><H2>{${JSON.stringify(heading)}}</H2>`,
   );
 body += '</section>';
+// Long file and field names in inline code or link text may break only after '.', '/' or '_'.
+const breakable = (text) => text.split(/(?<=[./_])/).map((part) => JSON.stringify(part)).join('}<wbr/>{');
+body = body
+  .replace(/<code>\{("(?:[^"\\]|\\.)*")\}<\/code>/g, (m, lit) => {
+    const text = JSON.parse(lit);
+    return text.length > 12 && /[./_]/.test(text) && !/\s/.test(text) ? `<code>{${breakable(text)}}</code>` : m;
+  })
+  .replace(/(<a href=\{"[^"]*"\}>)\{("[A-Za-z0-9_./-]+\.(?:py|json|jsonl|md|zip)")\}<\/a>/g, (m, open, lit) => {
+    const text = JSON.parse(lit);
+    return text.length > 12 ? `${open}{${breakable(text)}}</a>` : m;
+  });
+// Every shell block gets a learner-facing file name instead of a generated example number.
+const shellNames = [
+  ['python -m venv', 'setup-environment.sh'],
+  ['python probability.py', 'run-probability.sh'],
+  ['python selection.py', 'run-selection.sh'],
+  ['python search_budget.py', 'run-search-budget.sh'],
+  ['hf download', 'repeat-study.sh'],
+  ['python provider_budget.py', 'provider-requests.sh'],
+];
+body = body.replace(/<CodeBlock language=\{"shell"\}>\{"([^"]*)/g, (m, start) => {
+  const hit = shellNames.find(([prefix]) => start.startsWith(prefix));
+  assert.ok(hit, `unnamed shell block: ${start.slice(0, 40)}`);
+  return `<CodeBlock language={"shell"} filename={${JSON.stringify(hit[1])}}>{"${start}`;
+});
 const aliases = [
   ['1. Spend work before choosing an answer', ['1-why-it-exists', '1-start-with-the-problem']],
   ['3. A correct candidate is an opportunity', ['2-core-intuition', '2-build-the-intuition']],
@@ -123,7 +150,7 @@ fs.writeFileSync(
     {
       manuscript: sha(manuscript),
       runtime: sha(source),
-      figures: Object.values(groups).flat(),
+      figures,
       programs,
       practices: exercises.length,
     },
@@ -132,5 +159,5 @@ fs.writeFileSync(
   ) + '\n',
 );
 console.log(
-  JSON.stringify({ figures: 20, programs: programs.length, practices: 16, runtime: sha(source) }),
+  JSON.stringify({ figures: figures.length, programs: programs.length, practices: 16, runtime: sha(source) }),
 );

@@ -1,4 +1,4 @@
-"""Count actual retained outputs and distinguish pass@K from answer voting.
+"""Count actual saved outputs and distinguish pass@K from answer voting.
 
 python -B evaluate_rollouts.py --study observations/tiny-study.json --output observations/metrics.json
 Standard library only; it reads complete study outputs without fitting a model.

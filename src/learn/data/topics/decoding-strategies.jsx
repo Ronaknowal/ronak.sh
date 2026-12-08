@@ -184,7 +184,9 @@ function DecodingLesson() {
       </Prose>
 
       <div className="neural-equation">
-        <MathBlock>{'i=\\min\\{j:C_j>u\\},\\qquad u\\in[0,1).'}</MathBlock>
+        <MathBlock>
+          {'\\begin{gathered}i=\\min\\{j:C_j>u\\},\\\\ u\\in[0,1).\\end{gathered}'}
+        </MathBlock>
       </div>
 
       <Prose>
@@ -214,7 +216,7 @@ function DecodingLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            'p(y\\mid x)=\\prod_{t=1}^{L}p(y_t\\mid x,y_{<t}),\\qquad\n\\log p(y\\mid x)=\\sum_{t=1}^{L}\\log p(y_t\\mid x,y_{<t}).'
+            '\\begin{gathered}p(y\\mid x)=\\prod_{t=1}^{L}p(y_t\\mid x,y_{<t}),\\\\\n\\log p(y\\mid x)\\\\=\\sum_{t=1}^{L}\\log p(y_t\\mid x,y_{<t}).\\end{gathered}'
           }
         </MathBlock>
       </div>
@@ -328,7 +330,7 @@ function DecodingLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            'q_i(T)=\\frac{\\exp(z_i/T)}{\\sum_j\\exp(z_j/T)},\\qquad\n\\log\\frac{q_i(T)}{q_j(T)}=\\frac{z_i-z_j}{T}.'
+            '\\begin{gathered}q_i(T)=\\frac{\\exp(z_i/T)}{\\sum_j\\exp(z_j/T)},\\\\\n\\log\\frac{q_i(T)}{q_j(T)}=\\frac{z_i-z_j}{T}.\\end{gathered}'
           }
         </MathBlock>
       </div>
@@ -500,7 +502,9 @@ function DecodingLesson() {
       </Prose>
 
       <div className="neural-equation">
-        <MathBlock>{'K=\\{i:p_i\\geq m\\max_jp_j\\},\\qquad 0\\leq m\\leq1.'}</MathBlock>
+        <MathBlock>
+          {'\\begin{gathered}K=\\{i:p_i\\geq m\\max_jp_j\\},\\\\ 0\\leq m\\leq1.\\end{gathered}'}
+        </MathBlock>
       </div>
 
       <Prose>
@@ -637,7 +641,7 @@ function DecodingLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            "z_i'=\\begin{cases}\nz_i/r,&i\\text{ seen and }z_i\\geq0,\\\\\nr z_i,&i\\text{ seen and }z_i<0,\\\\\nz_i,&i\\text{ unseen.}\n\\end{cases}"
+            "z_i'=\\begin{cases}\nz_i/r,&i\\text{ seen, }z_i\\geq0,\\\\\nr z_i,&i\\text{ seen, }z_i<0,\\\\\nz_i,&i\\text{ not seen.}\n\\end{cases}"
           }
         </MathBlock>
       </div>
@@ -809,7 +813,7 @@ function DecodingLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            '\\operatorname{score}(y)=\\frac{S(y)}{L(y)^\\alpha},\\qquad S(y)=\\sum_t\\log p(y_t\\mid x,y_{<t}).'
+            '\\begin{gathered}\\operatorname{score}(y)=\\frac{S(y)}{L(y)^\\alpha},\\\\ S(y)=\\sum_t\\log p(y_t\\mid x,y_{<t}).\\end{gathered}'
           }
         </MathBlock>
       </div>
@@ -971,7 +975,7 @@ function DecodingLesson() {
 
       <Prose>
         {
-          'The driver fits the count model once, saves it and generates a fixed matrix: four prompts; greedy and two beam widths once each; six sampling settings at seeds 17, 29 and 43. Each method sees the same prompt strings and a maximum of 32 new tokens. The source/data identity and immediate row hashes let analysis reuse those records. A started operation without a completed row blocks silent repetition after a failure.'
+          'The driver fits the count model once, saves it and generates a fixed matrix: four prompts; greedy and two beam widths once each; six sampling settings at seeds 17, 29 and 43. Each method sees the same prompt strings and a maximum of 32 new tokens. Each output is saved with a hash as soon as it completes, so analysis can reuse the saved outputs. An operation that started but never completed is reported rather than silently repeated.'
         }
       </Prose>
 
@@ -980,7 +984,7 @@ function DecodingLesson() {
 
       <Prose>
         {
-          'A neural model supplies richer conditional scores through the same decoder boundary. The native example uses the actual Pythia-14M checkpoint through Transformers 5.19.0. Its weights remain unchanged; the experiment changes decoding configurations only.'
+          'A neural model supplies richer conditional scores through the same decoder boundary. The native example uses the actual Pythia-14M checkpoint through Transformers 5.19.0. Its weights are never trained here; the experiment varies decoding configurations only.'
         }
       </Prose>
 
@@ -994,8 +998,10 @@ function DecodingLesson() {
 
       <Prose>
         {
-          'Download the exact checkpoint revision and run the complete native program in the environment prepared earlier:'
+          'Download the exact checkpoint revision and run the complete native program in the environment installed from '
         }
+        <code>{'requirements.txt'}</code>
+        {':'}
       </Prose>
 
       <CodeBlock language={'sh'}>
@@ -1024,7 +1030,7 @@ function DecodingLesson() {
 
       <Prose>
         {
-          'The probes compare scratch and native masks and probabilities on all four real score rows. They also compare a manual full-prefix greedy loop with cached native greedy, repeat one sampled generation with the same seed, and verify unchanged weights and greedy IDs after save/reload. Those checks passed on this pinned stack. They do not imply that another library version, tokenizer or random-number implementation will return identical samples.'
+          'The probes compare scratch and native masks and probabilities on all four real score rows. They also compare a manual full-prefix greedy loop with cached native greedy, repeat one sampled generation with the same seed, and verify that weights and greedy IDs are identical after save/reload. Those checks passed on this pinned stack. They do not imply that another library version, tokenizer or random-number implementation will return identical samples.'
         }
       </Prose>
 
@@ -1038,7 +1044,13 @@ function DecodingLesson() {
 
       <Prose>
         {''}
-        <code>{'compute_transition_scores'}</code>
+        <code>
+          {'compute_'}
+          <wbr />
+          {'transition_'}
+          <wbr />
+          {'scores'}
+        </code>
         {
           ' uses returned ancestry to recover the chosen path. In the eight-token beam probe, summing processed transition scores and dividing by generated length gives −1.211869303, agreeing with the returned score −1.211869359 within floating precision. Prompt length is excluded. The output is capped after eight tokens rather than EOS-completed.'
         }
@@ -1046,7 +1058,7 @@ function DecodingLesson() {
 
       <Prose>
         {
-          "Raw model log probabilities and processed beam scores are saved separately. The API's FP32 log-softmax and the display's float64 reconstruction can differ slightly because of precision and tensor layout: among 36 retained probe selections, the largest observed difference was about 0.00022 nats. A saved-logit arithmetic check reproduced that scale without another model call. The figure labels native recorded scores and reconstructed display values instead of presenting them as bit-identical."
+          "Raw model log probabilities and processed beam scores are saved separately. The API's FP32 log-softmax and the display's float64 reconstruction can differ slightly because of precision and tensor layout: among the 36 saved probe selections, the largest observed difference was about 0.00022 nats. A saved-logit arithmetic check reproduced that scale without another model call. The figure labels the scores the library returned and the values reconstructed for display, rather than presenting them as bit-identical."
         }
       </Prose>
 
@@ -1066,7 +1078,7 @@ function DecodingLesson() {
 
       <Prose>
         {
-          'The run also records two harmless API warnings: zero minimum-new-token length takes precedence over zero minimum length, and the BPE tokenizer ignores an inherited WordPiece cleanup option. The generated text is retained as returned; no cleanup or replacement was applied to improve the result.'
+          'The run also logs two harmless API warnings: zero minimum-new-token length takes precedence over zero minimum length, and the BPE tokenizer ignores an inherited WordPiece cleanup option. The generated text is shown exactly as returned, without cleanup.'
         }
       </Prose>
 
@@ -1083,7 +1095,7 @@ function DecodingLesson() {
 
       <Prose>
         {
-          'Each model contributed 84 outputs. All 84 native continuations reached the 32-token cap. The count model produced immediate EOS for the eight beam outputs, and four of its twelve T0.7 samples ended with EOS; its remaining outputs reached the cap. These outcomes follow the specified algorithms and model scores. We did not regenerate poor outputs or add a minimum-length rule afterward.'
+          'Each model contributed 84 outputs. All 84 native continuations reached the 32-token cap. The count model produced immediate EOS for the eight beam outputs, and four of its twelve T0.7 samples ended with EOS; its remaining outputs reached the cap. These outcomes follow from the specified algorithms and model scores. Every output is shown, including poor ones, and no minimum-length rule is applied.'
         }
       </Prose>
 
@@ -1146,7 +1158,7 @@ function DecodingLesson() {
 
       <Prose>
         {
-          'The count model also illustrates the top-k tie convention in practice. Additive smoothing gives many unseen successors the same score. A requested k20 can therefore retain many more than twenty entries when the kth score lands on that tied tail. The stored support tells you what was actually eligible; the knob label alone does not.'
+          'The count model also illustrates the top-k tie convention in practice. Additive smoothing gives many unseen successors the same score. A requested k20 can therefore keep many more than twenty entries when the kth score lands on that tied tail. The stored support tells you what was actually eligible; the knob label alone does not.'
         }
       </Prose>
 
@@ -1154,8 +1166,10 @@ function DecodingLesson() {
 
       <Prose>
         {
-          'The analysis loads hash-bound completed records, reconstructs selected log p and computes metrics without a model. It preserves undefined values rather than filling them with favorable numbers. Its output contains every text row and per-method aggregates. To analyze the supplied run, use the retained records; a change to a plot does not require generation again.'
+          'The analysis loads the saved, hash-checked outputs, reconstructs selected log p and computes metrics without a model. It reports undefined values as undefined rather than filling them with favorable numbers. Its output contains every text row and per-method aggregates. To analyze these outputs, use the saved files in '
         }
+        <code>{'evidence/'}</code>
+        {'; changing a plot does not require generating text again.'}
       </Prose>
 
       <H2>{'16. Probability and utility answer different questions'}</H2>
@@ -1314,40 +1328,50 @@ function DecodingLesson() {
 
           <Prose>
             {
-              'For logits (log 4, log 2, log 1), calculate q at T=.5 and the odds of token 1 versus token 2.'
+              'For logits (log 3, log 2, log 1), calculate q at T = .5 and the odds of token 1 versus token 2. Compare those odds with T = 1.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'Dividing these logarithms by .5 squares their unnormalized weights.'}</Prose>
+            <Prose>
+              {'Dividing a logarithm by .5 doubles it, so each unnormalized weight is squared.'}
+            </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'Weights become 16,4,1 and sum 21, so q=(16/21,4/21,1/21). The first/second odds are 4 rather than 2. Positive temperature preserves their ranking while changing their odds.'
+                'The weights become 9, 4 and 1, which sum to 14, so q = (9/14, 2/7, 1/14). The first/second odds are 9/4 = 2.25, compared with 3/2 at T = 1. Positive temperature preserves the ranking while changing the odds.'
               }
             </Prose>
           </details>
         </section>
 
         <section className="lesson-exercise" data-lesson-exercise="3">
-          <H3>{'3. A tied cold limit'}</H3>
+          <H3>{'3. A three-way cold limit'}</H3>
 
           <Prose>
             {
-              'Two logits tie for the maximum and a third is smaller. What are q and H as T approaches zero? Does greedy have to return both?'
+              'Logits are (3, 3, 3, 1). Calculate q at T = 1. What do q and the entropy H approach as T approaches zero, and as T grows without bound? Does greedy have to return all three tied tokens?'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'Equal exponential weights remain equal at every positive T.'}</Prose>
+            <Prose>
+              {'Factor '}
+              <InlineMath>{'e^{3/T}'}</InlineMath>
+              {' out of every weight; equal weights stay equal at every positive T.'}
+            </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'The smaller score loses all limiting mass; q tends to (.5,.5,0), so H tends to log 2 ≈ .693147 nats. Greedy emits one token using a separate tie rule, such as the smallest token ID. Its point decision distribution is not the same as this two-way sampling limit.'
+                'At T = 1 the weights are e³, e³, e³ and e, so q ≈ (.318945, .318945, .318945, .043165). As T approaches zero the fourth weight ratio '
+              }
+              <InlineMath>{'e^{-2/T}'}</InlineMath>
+              {
+                ' vanishes: q tends to (1/3, 1/3, 1/3, 0) and H tends to log 3 ≈ 1.098612 nats. As T grows, every weight ratio tends to 1: q tends to (1/4, 1/4, 1/4, 1/4) and H tends to log 4 ≈ 1.386294 nats. Greedy emits one token using a separate tie rule, such as the smallest token ID, so its decision distribution is a point mass with zero entropy. That is not the same as this three-way sampling limit.'
               }
             </Prose>
           </details>
@@ -1358,7 +1382,7 @@ function DecodingLesson() {
 
           <Prose>
             {
-              'For p=(.45,.2,.2,.1,.05) and k 2, compare a kth-score threshold with exact-k using ID order.'
+              'For p = (.45, .2, .2, .1, .05) and k = 2, compare a kth-score threshold with exact-k using ID order.'
             }
           </Prose>
           <details>
@@ -1369,7 +1393,7 @@ function DecodingLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'The threshold keeps three entries with mass .85 and q=(9/17,4/17,4/17,0,0). Exact-k keeps the first two, mass .65 and q=(9/13,4/13,0,0,0). Requested k alone does not identify the survivor count.'
+                'The threshold keeps three entries with mass .85 and q = (9/17, 4/17, 4/17, 0, 0). Exact-k keeps the first two, mass .65 and q = (9/13, 4/13, 0, 0, 0). Requested k alone does not identify the survivor count.'
               }
             </Prose>
           </details>
@@ -1379,7 +1403,7 @@ function DecodingLesson() {
           <H3>{'5. Nucleus equality'}</H3>
 
           <Prose>
-            {'For p=(.4,.3,.2,.1), compare target mass .70 and .71 in exact arithmetic.'}
+            {'For p = (.4, .3, .2, .1), compare target mass .70 and .71 in exact arithmetic.'}
           </Prose>
           <details>
             <summary>Hint</summary>
@@ -1389,7 +1413,7 @@ function DecodingLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'Target .70 keeps the first two; target .71 needs the third, reaching .90. The crossing token stays. Their q values are (4/7,3/7,0,0) and (4/9,3/9,2/9,0). Floating cumulative sums at an exact boundary can differ between implementations; record the convention and inspect neighboring thresholds before diagnosing a logic error.'
+                'Target .70 keeps the first two; target .71 needs the third, reaching .90. The crossing token stays. Their q values are (4/7, 3/7, 0, 0) and (4/9, 3/9, 2/9, 0). Floating cumulative sums at an exact boundary can differ between implementations; check the convention and inspect neighboring thresholds before diagnosing a logic error.'
               }
             </Prose>
           </details>
@@ -1398,7 +1422,7 @@ function DecodingLesson() {
         <section className="lesson-exercise" data-lesson-exercise="6">
           <H3>{'6. Relative cutoff'}</H3>
 
-          <Prose>{'For p=(.6,.2,.15,.05), apply min-p .25. Compare m 0 and m 1.'}</Prose>
+          <Prose>{'For p = (.6, .2, .15, .05), apply min-p .25. Compare m = 0 and m = 1.'}</Prose>
           <details>
             <summary>Hint</summary>
             <Prose>{'Multiply .25 by the peak .6, then include equality.'}</Prose>
@@ -1407,7 +1431,7 @@ function DecodingLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'The cutoff is .15. The first three survive with mass .95 and q=(12/19,4/19,3/19,0). At m 0 all four remain; at m 1 only the unique peak remains. Tied maxima would all survive m 1.'
+                'The cutoff is .15. The first three survive with mass .95 and q = (12/19, 4/19, 3/19, 0). At m = 0 all four remain; at m = 1 only the unique peak remains. Tied maxima would all survive m = 1.'
               }
             </Prose>
           </details>
@@ -1417,7 +1441,7 @@ function DecodingLesson() {
           <H3>{'7. Operation order'}</H3>
 
           <Prose>
-            {'For p=(.8,.15,.05), compare T 2 then min-p .3 against min-p .3 then T 2.'}
+            {'For p = (.8, .15, .05), compare T = 2 then min-p .3 against min-p .3 then T = 2.'}
           </Prose>
           <details>
             <summary>Hint</summary>
@@ -1429,7 +1453,7 @@ function DecodingLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'Heating first produces weights (sqrt .8,sqrt .15,sqrt .05). The second/first ratio is sqrt(.15/.8)≈.433, so the second survives; the third ratio is .25, so it does not. Normalizing the first two gives approximately (.69783,.30217,0). Filtering first uses cutoff .24 and retains only the first entry. Heating that point mass leaves q=(1,0,0).'
+                'Heating first produces weights (√.8, √.15, √.05). The second/first ratio is √(.15/.8) ≈ .433, so the second survives; the third ratio is .25, so it does not. Normalizing the first two gives approximately (.69783, .30217, 0). Filtering first uses cutoff .24 and keeps only the first entry. Heating that point mass leaves q = (1, 0, 0).'
               }
             </Prose>
           </details>
@@ -1466,7 +1490,7 @@ function DecodingLesson() {
 
           <Prose>
             {
-              'Seen-token logits are [-2,2]. Apply repetition penalty 1.5, then compare applying additive bias −.5 to both entries.'
+              'Seen-token logits are [−1.2, 2.4]. Apply repetition penalty 1.5, then compare applying additive bias −.5 to both entries.'
             }
           </Prose>
           <details>
@@ -1479,7 +1503,7 @@ function DecodingLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'Signed repetition gives [-3,4/3]. Additive bias gives [-2.5,1.5]. If these are the entire vocabulary, the shared additive shift leaves their softmax unchanged; if only these seen entries are shifted among other candidates, their probabilities relative to unshifted competitors decrease. Repeating an ID in the history does not repeatedly apply this penalty.'
+                'Signed repetition multiplies the negative score and divides the positive one: [−1.8, 1.6]. Additive bias gives [−1.7, 1.9]. If these are the entire vocabulary, the shared additive shift leaves their softmax unchanged, while the signed rule narrows their gap from 3.6 to 3.4; if only these seen entries are shifted among other candidates, their probabilities relative to unshifted competitors decrease. Repeating an ID in the history does not repeatedly apply this penalty.'
               }
             </Prose>
           </details>
@@ -1490,18 +1514,22 @@ function DecodingLesson() {
 
           <Prose>
             {
-              'History is “red blue red”. Build the no-repeat-bigram lookup and state the banned next token. Give a legitimate phrase this style of rule could damage.'
+              'History is “red blue green red blue”. Build the no-repeat-trigram lookup, whose keys are two-token prefixes, and state the banned next token. Give a legitimate phrase this style of rule could damage.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'Store observed prefix→next pairs, then query the current suffix.'}</Prose>
+            <Prose>
+              {
+                'Slide a three-token window along the history. Its first two tokens are the key and its last token is the observed next token; then query the last two tokens.'
+              }
+            </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'The map contains red:{blue} and blue:{red}. Current suffix red bans blue. A repeated name such as “New York New York” can be damaged by the same rule. Matching token IDs is not a judgment of whether repetition is meaningful.'
+                'The windows are (red, blue, green), (blue, green, red) and (green, red, blue), so the map is red blue → {green}, blue green → {red} and green red → {blue}. The current suffix red blue bans green. Laughter written as “ha ha ha ha” is damaged: after “ha ha ha” the key ha ha has already been followed by ha, so the fourth ha is banned. Matching token IDs is not a judgment of whether repetition is meaningful.'
               }
             </Prose>
           </details>
@@ -1578,18 +1606,24 @@ function DecodingLesson() {
 
           <Prose>
             {
-              'A live prefix has S=−1.2, maximum generated length 6 and alpha 1. The best finished score is −.25. Can its retained descendants be ruled out? What if the finished score is −.15?'
+              'A live prefix has S = −2.7, maximum generated length 9 and alpha .5. The best finished score is −.95. Can its descendants be ruled out? What if the finished score is −.85?'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'Use the most optimistic allowed denominator.'}</Prose>
+            <Prose>
+              {
+                'Log probabilities can only fall as tokens are added. Use the most optimistic allowed denominator.'
+              }
+            </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
+              {'The largest denominator is '}
+              <InlineMath>{'9^{0.5}=3'}</InlineMath>
               {
-                'The upper bound is −1.2/6=−.2. A finished score −.25 is below that bound, so the live branch may still beat it. A finished score −.15 exceeds the bound and rules out this retained branch. Check every live branch; previously pruned branches are outside the certificate.'
+                ', so the upper bound is −2.7/3 = −.9. A finished score −.95 is below that bound, so the live branch may still beat it. A finished score −.85 exceeds the bound and rules out this branch. Check every live branch; previously pruned branches are outside the certificate.'
               }
             </Prose>
           </details>
@@ -1678,7 +1712,7 @@ function DecodingLesson() {
 
           <Prose>
             {
-              'Five active prefixes each score 800 vocabulary entries for four steps. Two finish after the first step; one more finishes after the third. Finished prefixes are not replaced. How many cells are scored at each step and in total? Is this a measured speedup?'
+              'Six active prefixes each score 2,500 vocabulary entries for four steps. Two finish during the first step; one more finishes during the second. Finished prefixes are not replaced. How many cells are scored at each step and in total? Is this a measured speedup?'
             }
           </Prose>
           <details>
@@ -1693,19 +1727,11 @@ function DecodingLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'Active row counts are 5, 3, 3, 2. The steps score 4000, 2400, 2400, 1600 cells, totaling 10400. A beam that replenishes its live frontier could have a different count. This is an analytic operation count, not wall time; cache behavior, batching, kernels and hardware still matter.'
+                'Active row counts are 6, 4, 3, 3. The steps score 15,000, 10,000, 7,500 and 7,500 cells, totaling 40,000. A beam that replenishes its live frontier could have a different count. This is an analytic operation count, not wall time; cache behavior, batching, kernels and hardware still matter.'
               }
             </Prose>
           </details>
         </section>
-
-        <Program file="practice_answers.py" />
-
-        <Prose>
-          {
-            "The solution program uses direct arithmetic, fractions and explicit finite enumeration. It makes the changed values reproducible without calling a pretrained model or relying on the body examples' filter implementation."
-          }
-        </Prose>
       </section>
 
       <section className="lesson-ending lesson-ending--resources" data-lesson-ending="resources">
@@ -1715,7 +1741,7 @@ function DecodingLesson() {
           {'The '}
           <a href={'/learn-code/decoding-strategies-examples.zip'}>{'complete archive'}</a>
           {
-            " contains the nine full programs, environment requirements, licensed data, saved observations and source-bound output records. The README gives the execution order. Model weights are excluded; use the exact checkpoint revision shown in section 14. Individual program displays provide Copy and Download controls, so a function's explanation and its complete runnable context remain connected."
+            " contains the eight full programs, environment requirements, licensed data, saved observations and the saved output files. The README gives the execution order. Model weights are excluded; use the exact checkpoint revision shown in section 14. Individual program displays provide Copy and Download controls, so a function's explanation and its complete runnable context remain connected."
           }
         </Prose>
 
@@ -1773,7 +1799,9 @@ function DecodingLesson() {
                 </a>
                 {''}
               </>,
-              <>{'The fixed count-model experiment and immediate record conservation.'}</>,
+              <>
+                {'The fixed count-model experiment, saving each output as soon as it completes.'}
+              </>,
             ],
             [
               <>
@@ -1799,19 +1827,9 @@ function DecodingLesson() {
               </>,
               <>
                 {
-                  'Every measured text row, defined/undefined metrics and aggregates without regeneration.'
+                  'Every measured text row, defined and undefined metrics, and aggregates, computed without generating text.'
                 }
               </>,
-            ],
-            [
-              <>
-                {''}
-                <a href={'/learn-code/decoding-strategies/practice_answers.py'}>
-                  {'practice_answers.py'}
-                </a>
-                {''}
-              </>,
-              <>{'Independent changed-input numerical workings.'}</>,
             ],
           ]}
         />
@@ -1826,7 +1844,7 @@ function DecodingLesson() {
 
         <Prose>
           {
-            'The supplied records separate constructed examples from actual count and native outputs. They retain resolved configurations, prompts, seeds, selected tokens, model scores and stopping reasons. The native model was unchanged; count estimation happened once. A new scientific experiment should state its new protocol and use another output directory, while a presentation change should continue to use the existing records.'
+            'The saved files separate constructed examples from actual count and native outputs. They contain resolved configurations, prompts, seeds, selected tokens, model scores and stopping reasons. The native model is used as downloaded, and the count model is fitted once. To run a different experiment, state its protocol and write to another output directory; to redraw or re-tabulate these results, reuse the saved files.'
           }
         </Prose>
       </section>
@@ -1873,7 +1891,7 @@ function DecodingLesson() {
           {''}
           <a href={'https://aclanthology.org/D17-1227/'}>{'Huang, Zhao and Ma, When to Finish?'}</a>
           {
-            ' explains careful beam completion and stopping guarantees relative to the retained search. '
+            ' explains careful beam completion and stopping guarantees relative to the frontier the search keeps. '
           }
           <a href={'https://aclanthology.org/D19-1331/'}>
             {'Stahlberg and Byrne, On NMT Search Errors and Model Errors'}
@@ -1915,7 +1933,7 @@ function DecodingLesson() {
             {'v5.19.0 generation source'}
           </a>
           {
-            ", because filter order, tie handling and beam details belong to a versioned implementation contract. In particular, the inspected chain applies temperature before the core truncation filters; a historical paper's different order description should not be used as a current API fact."
+            ', because filter order, tie handling and beam details belong to a versioned implementation contract. In particular, this version applies temperature before the core truncation filters; a paper that describes a different order is not a description of this API version.'
           }
         </Prose>
 
@@ -1949,7 +1967,7 @@ function DecodingLesson() {
 
         <Prose>
           {
-            "You should be able to compute one filtered and renormalized row, trace a beam's selected ancestry and generated-length score, and distinguish an EOS completion from a cap or an empty-support failure. You should also be able to identify the effective native configuration, inspect its retained p/q evidence, and explain why local masking can differ from global conditioning. These are the tools the next lesson uses to make structured-output guarantees precise."
+            "You should be able to compute one filtered and renormalized row, trace a beam's selected ancestry and generated-length score, and distinguish an EOS completion from a cap or an empty-support failure. You should also be able to identify the effective native configuration, inspect its saved p/q evidence, and explain why local masking can differ from global conditioning. These are the tools the next lesson uses to make structured-output guarantees precise."
           }
         </Prose>
       </section>

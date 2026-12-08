@@ -71,7 +71,7 @@ export function Mark({ x, y, label, kind = 1, support = false, size = 6, labelDx
   const hue = kind === -1 ? colors.negative : kind === 1 ? colors.positive : colors.query;
   return <g>{support && <circle cx={x} cy={y} r={size + 5} fill="none" stroke={hue} strokeWidth="2" />}
     {kind === -1 ? <rect x={x - size} y={y - size} width={2 * size} height={2 * size} fill={hue} /> : kind === 1 ? <circle cx={x} cy={y} r={size} fill={hue} /> : <path d={`M${x},${y - size - 2}l${size + 2},${size + 2}l${-size - 2},${size + 2}l${-size - 2},${-size - 2}Z`} fill={hue} />}
-    {label && <Text x={x + labelDx} y={y + labelDy} hue={hue} anchor={anchor}>{label}</Text>}</g>;
+    {label && <Text x={x + labelDx} y={y + labelDy} hue={hue} anchor={anchor} className="svm-flow-halo">{label}</Text>}</g>;
 }
 export function Bracket({ x1, x2, y, label, hue = colors.query, labelY = 24 }) {
   return <g><Wire x1={x1} x2={x2} y1={y} y2={y} hue={hue}/><Wire x1={x1} x2={x1} y1={y - 5} y2={y + 5} hue={hue}/><Wire x1={x2} x2={x2} y1={y - 5} y2={y + 5} hue={hue}/>{label && <Text x={(x1 + x2) / 2} y={y + labelY} anchor="middle" hue={hue}>{label}</Text>}</g>;

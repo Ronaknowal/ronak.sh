@@ -1,0 +1,64 @@
+{
+ "font": "32px default",
+ "controlGaps": {
+  "390": {
+   "controls": 112,
+   "maxGap": 813,
+   "maxGapControl": "Target ID for row 00123",
+   "overOneScreen": [],
+   "note": "D13 observations were still loading in this run; measured separately after scrolling to D13: largest gap 799 px"
+  },
+  "768": {
+   "controls": 113,
+   "maxGap": 659,
+   "maxGapControl": "Target ID for row 00123",
+   "overOneScreen": []
+  },
+  "1280": {
+   "controls": 116,
+   "maxGap": 661,
+   "maxGapControl": "Subtract each action's own reward (biased)",
+   "overOneScreen": []
+  }
+ },
+ "drawingLabelsUnder12px": 0,
+ "sidewaysScrollRegions": "none",
+ "labelStrokeCheck": "0 issues at 390, 768, 1280",
+ "midWordSplits": "0 at 1280/32, 1280/16 and 390/16; at 390/32 only code file names, at their underscore break points",
+ "numberInputs": "no clipped default value in any number/text input at 390, 768, 1280 (32 px) and 1280 (16 px); D24 qA shows 0.6324555320336759 in full",
+ "d24ControlGaps": {
+  "390": 788,
+  "768": 557,
+  "1280": 506
+ },
+ "round2": {
+  "date": "2026-12-07",
+  "observationsLoaded": "all; slow scroll then scroll to every remaining loading placeholder until none left",
+  "controlGaps": {
+   "390": {
+    "controls": 140,
+    "maxGap": 813,
+    "maxGapControl": "Target ID for row 0 (One target per predictor row figure)",
+    "overOneScreen": []
+   },
+   "768": {
+    "controls": 140,
+    "maxGap": 659,
+    "maxGapControl": "Target ID for row 0 (One target per predictor row figure)",
+    "overOneScreen": []
+   },
+   "1280": {
+    "controls": 140,
+    "maxGap": 661,
+    "maxGapControl": "Subtract each action's own reward (biased) (weighted score-function figure)",
+    "overOneScreen": []
+   }
+  },
+  "textScan": "with every <details> open: 0 mid-token splits, 0 clipped inputs, 0 clipped select options at 390/768/1280 (32 px) and 1280/390 (16 px)",
+  "selectsLongestOption": "D01, D28, D30, D32, D33 set to their longest option: all fit at 390/768/1280 (32 px) and 1280/390 (16 px); screenshots r2-sel-*.png",
+  "labelStrokeCheck": "0 issues at 390, 768, 1280",
+  "drawingLabelsUnder12px": 0,
+  "zip": "inner download-manifest.json byte-identical to outer; 28/28 entries match disk and archive",
+  "practiceLeaks": []
+ }
+}

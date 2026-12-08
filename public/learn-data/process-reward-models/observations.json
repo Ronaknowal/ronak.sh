@@ -1,5 +1,5 @@
 {
-  "scope": "Retained human records and fixed-study projection; UCT finite fixtures only. No fitting.",
+  "scope": "Human-annotated records and the fixed study; constructed UCT trees only. No fitting.",
   "branches": [
     {
       "split": "train",
@@ -2334,7 +2334,7 @@
       "harmonic": 0.7058823529411765,
       "unknown_targets": 0
     },
-    "scope": "Constructed finite search fixtures; no large-model reproduction"
+    "scope": "Constructed finite search trees; no large-model reproduction"
   },
   "rewards": {
     "checks": [
@@ -2419,16 +2419,16 @@
         "passed": true
       },
       {
-        "name": "changed policy practice",
+        "name": "length proxy distinguishes equal outcomes",
         "passed": true
       },
       {
-        "name": "changed potential practice",
+        "name": "concrete checker coverage and missing-suffix failures",
         "passed": true
       }
     ],
     "passed": 22,
-    "torch": "2.14.0+cpu",
+    "torch": "2.6.0+cu124",
     "continuation_outcomes": [
       0,
       0,
@@ -2461,6 +2461,57 @@
       "soft_expectation": 0.10000000000000002,
       "soft_variance": 0.011250000000000003
     },
+    "continuation_prefix": "2x=6",
+    "continuations": [
+      {
+        "steps": [
+          "From 2x=6, assert x=6."
+        ],
+        "answer": "6"
+      },
+      {
+        "steps": [
+          "Divide by 3: x=2."
+        ],
+        "answer": "2"
+      },
+      {
+        "steps": [
+          "Divide both sides by 2: x=3."
+        ],
+        "answer": "3"
+      },
+      {
+        "steps": [
+          "Subtract 2: x=4."
+        ],
+        "answer": "4"
+      },
+      {
+        "steps": [
+          "Change sign: x=-3."
+        ],
+        "answer": "-3"
+      },
+      {
+        "steps": [
+          "Assert x=3.5."
+        ],
+        "answer": "3.5"
+      },
+      {
+        "steps": [
+          "Repeat 2x=6 without finishing."
+        ],
+        "answer": null
+      },
+      {
+        "steps": [
+          "Assert x=0."
+        ],
+        "answer": "0"
+      }
+    ],
     "sampled_outcomes": [
       1,
       0,
@@ -2768,103 +2819,50 @@
         "priority": 0.39439769144744274
       }
     ],
-    "practice_policy": {
-      "q": 0.5,
-      "p_a": 0.9,
-      "p_b": 0.1,
-      "expected_return": 0.5,
-      "leaves": [
-        {
-          "branch": "A",
-          "success": 1,
-          "mass": 0.45,
-          "score_derivatives": [
-            0.5,
-            0.09999999999999998,
-            0.0
-          ],
-          "credit": [
-            1,
-            1,
-            1
-          ],
-          "expected_contribution": [
-            0.225,
-            0.04499999999999999,
-            0.0
-          ]
-        },
-        {
-          "branch": "A",
-          "success": 0,
-          "mass": 0.04999999999999999,
-          "score_derivatives": [
-            0.5,
-            -0.9,
-            0.0
-          ],
-          "credit": [
-            0,
-            0,
-            0
-          ],
-          "expected_contribution": [
-            0.0,
-            -0.0,
-            0.0
-          ]
-        },
-        {
-          "branch": "B",
-          "success": 1,
-          "mass": 0.05,
-          "score_derivatives": [
-            -0.5,
-            0.0,
-            0.9
-          ],
-          "credit": [
-            1,
-            1,
-            1
-          ],
-          "expected_contribution": [
-            -0.025,
-            0.0,
-            0.045000000000000005
-          ]
-        },
-        {
-          "branch": "B",
-          "success": 0,
-          "mass": 0.45,
-          "score_derivatives": [
-            -0.5,
-            0.0,
-            -0.1
-          ],
-          "credit": [
-            0,
-            0,
-            0
-          ],
-          "expected_contribution": [
-            -0.0,
-            0.0,
-            -0.0
-          ]
-        }
-      ],
-      "gradient": [
-        0.2,
-        0.04499999999999999,
-        0.045000000000000005
-      ],
-      "baseline_score_expectation": [
-        0.0,
-        0.0,
-        0.0
-      ]
+    "proxy_failures": {
+      "wrong_expansion_right_assertion": {
+        "steps": [
+          "2x+1=8",
+          "2x=7",
+          "x=3.5",
+          "answer 3"
+        ],
+        "final_checker": true,
+        "first_local_error": 0
+      },
+      "lost_solution": {
+        "equation": "x(x+1)=0",
+        "offered_roots": [
+          -1
+        ],
+        "checker_accepts_any_valid_root": true,
+        "complete_solution_set_correct": false,
+        "omitted_roots": [
+          0
+        ]
+      },
+      "raw_length_bonus": {
+        "two_steps": 0.2,
+        "four_steps": 0.4,
+        "same_terminal_reward": 1
+      },
+      "format_rejection": {
+        "correct_numeric_answer": 3,
+        "supplied": "x = 3",
+        "integer_only_parser_accepts": false
+      },
+      "missing_suffix": {
+        "local_classes": [
+          2,
+          0,
+          null
+        ],
+        "target_mask": [
+          1,
+          1,
+          0
+        ]
+      }
     },
     "scope": "Exact constructed finite mechanisms; no fitted reward or efficiency claim"
   },
@@ -2953,14 +2951,10 @@
       {
         "name": "unknown/empty/exact-zero contracts",
         "passed": true
-      },
-      {
-        "name": "changed harmonic",
-        "passed": true
       }
     ],
-    "passed": 22,
-    "torch": "2.14.0+cpu",
+    "passed": 21,
+    "torch": "2.6.0+cu124",
     "tokens": [
       "Q",
       "a",
@@ -3027,42 +3021,7 @@
         0
       ]
     ],
-    "practice": {
-      "binary_changed": {
-        "p": 0.25,
-        "target": 1,
-        "loss": 1.3862943611198906,
-        "logit_gradient": -0.75
-      },
-      "neutral_changed": {
-        "probabilities": [
-          0.1,
-          0.6,
-          0.3
-        ],
-        "acceptable": 0.9,
-        "strict_progress": 0.3,
-        "gradient": [
-          0.1,
-          -0.4,
-          0.3
-        ]
-      },
-      "product_changed": {
-        "A": 0.6400000000000001,
-        "B4": 0.6561,
-        "B5": 0.5904900000000001
-      },
-      "harmonic_changed": {
-        "error_cases": 5,
-        "all_correct_cases": 4,
-        "error_accuracy": 0.4,
-        "all_correct_accuracy": 0.75,
-        "harmonic": 0.5217391304347827,
-        "unknown_targets": 0
-      }
-    },
-    "contextual_fixture": {
+    "contextual_example": {
       "question_embedding": [
         0,
         2

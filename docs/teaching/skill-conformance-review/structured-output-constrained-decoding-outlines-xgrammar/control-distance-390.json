@@ -1,0 +1,1287 @@
+{
+ "width": 390,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "i": 0,
+   "fig": "Double rings mark complete strings. White outline marks the ",
+   "label": "Prefix",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 295,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Completion trie for cat and car"
+   },
+   "far": []
+  },
+  {
+   "i": 1,
+   "fig": "Double rings mark complete strings. White outline marks the ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 2,
+   "fig": "Each step consumes exactly one byte. Missing transitions ent",
+   "label": "Number bytes",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 295,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Nonnegative decimal finite state machine"
+   },
+   "far": []
+  },
+  {
+   "i": 3,
+   "fig": "Each step consumes exactly one byte. Missing transitions ent",
+   "label": "Bytes consumed: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 500,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Nonnegative decimal finite state machine"
+   },
+   "far": []
+  },
+  {
+   "i": 4,
+   "fig": "Each step consumes exactly one byte. Missing transitions ent",
+   "label": "Back",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 576,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Nonnegative decimal finite state machine"
+   },
+   "far": []
+  },
+  {
+   "i": 5,
+   "fig": "Each step consumes exactly one byte. Missing transitions ent",
+   "label": "Step",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 536,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Nonnegative decimal finite state machine"
+   },
+   "far": []
+  },
+  {
+   "i": 6,
+   "fig": "Each step consumes exactly one byte. Missing transitions ent",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 676,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Nonnegative decimal finite state machine"
+   },
+   "far": [
+    {
+     "gap": 676,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Nonnegative decimal finite state machine"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "fig": "The same colour follows a token through all its bytes. A fai",
+   "label": "Grammar prefixEmpty: start3: integer3.: dot",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 255,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Whole token transition trace"
+   },
+   "far": []
+  },
+  {
+   "i": 8,
+   "fig": "The same colour follows a token through all its bytes. A fai",
+   "label": "Token ID0: abc1: 422: 73: 3x4: EOS",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 6,
+   "worst": {
+    "gap": 490,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Whole token transition trace"
+   },
+   "far": []
+  },
+  {
+   "i": 9,
+   "fig": "The same colour follows a token through all its bytes. A fai",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 10,
+   "fig": "The reference compares two valid token segmentations. The se",
+   "label": "Byte sequenceE2 82 AC82 first — invalidE2 41 — inv",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 375,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Actual selected bytes and recognizer result"
+   },
+   "far": []
+  },
+  {
+   "i": 11,
+   "fig": "The reference compares two valid token segmentations. The se",
+   "label": "Bytes consumed: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 622,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Actual selected bytes and recognizer result"
+   },
+   "far": []
+  },
+  {
+   "i": 12,
+   "fig": "The reference compares two valid token segmentations. The se",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 698,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Actual selected bytes and recognizer result"
+   },
+   "far": [
+    {
+     "gap": 698,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Actual selected bytes and recognizer result"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "fig": "Supplied probabilities remain fixed to isolate the grammar's",
+   "label": "Decimal prefix",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 85,
+    "k": "P.cd-status",
+    "own": true,
+    "txt": "Mask [0, 0, 0, 0, 0]; legal original mass 0. Empty"
+   },
+   "far": []
+  },
+  {
+   "i": 14,
+   "gone": true
+  },
+  {
+   "i": 15,
+   "fig": "Supplied probabilities remain fixed to isolate the grammar's",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 16,
+   "fig": "Token identity stays fixed across both orders. No legal mass",
+   "label": "k: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 1507,
+    "k": "P.",
+    "own": true,
+    "txt": "Top-5 → grammar (scale 0–1)"
+   },
+   "far": [
+    {
+     "gap": 1507,
+     "k": "P.",
+     "own": true,
+     "txt": "Top-5 → grammar (scale 0–1)"
+    },
+    {
+     "gap": 838,
+     "k": "P.",
+     "own": true,
+     "txt": "Grammar → top-5 (scale 0–1)"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "fig": "Token identity stays fixed across both orders. No legal mass",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 18,
+   "fig": "The grammar accepts ab, ac or ba. Node colour identifies the",
+   "label": "Grammar prefix",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 619,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Vocabulary trie with tested and pruned byte edges"
+   },
+   "far": []
+  },
+  {
+   "i": 19,
+   "fig": "The grammar accepts ab, ac or ba. Node colour identifies the",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 20,
+   "fig": "Rows belong to this decimal grammar and this exact vocabular",
+   "label": "Index prefix",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 7,
+   "worst": {
+    "gap": 724,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "start"
+   },
+   "far": [
+    {
+     "gap": 698,
+     "k": "TR.",
+     "own": true,
+     "txt": "start×integerinteger××"
+    },
+    {
+     "gap": 724,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "start"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "fig": "Rows belong to this decimal grammar and this exact vocabular",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 22,
+   "fig": "This small regular-expression AST has a choice followed by c",
+   "label": "Compiler input",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 256,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "AST, epsilon NFA and subset DFA for a or b followe"
+   },
+   "far": []
+  },
+  {
+   "i": 23,
+   "fig": "This small regular-expression AST has a choice followed by c",
+   "label": "Bytes consumed: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 500,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "AST, epsilon NFA and subset DFA for a or b followe"
+   },
+   "far": []
+  },
+  {
+   "i": 24,
+   "fig": "This small regular-expression AST has a choice followed by c",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 576,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "AST, epsilon NFA and subset DFA for a or b followe"
+   },
+   "far": []
+  },
+  {
+   "i": 25,
+   "fig": "An opening bracket pushes a return frame. A closing bracket ",
+   "label": "Array bytes",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 789,
+    "k": "SPAN.cd-byte ",
+    "own": true,
+    "txt": "["
+   },
+   "far": [
+    {
+     "gap": 789,
+     "k": "SPAN.cd-byte ",
+     "own": true,
+     "txt": "["
+    },
+    {
+     "gap": 728,
+     "k": "SPAN.cd-byte ",
+     "own": true,
+     "txt": " "
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "fig": "An opening bracket pushes a return frame. A closing bracket ",
+   "label": "Bytes consumed: 9",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 11,
+   "worst": {
+    "gap": 832,
+    "k": "DIV.cd-byte-row",
+    "own": true,
+    "txt": "[2,[3,4]]"
+   },
+   "far": [
+    {
+     "gap": 832,
+     "k": "DIV.cd-byte-row",
+     "own": true,
+     "txt": "[2,[3,4]]"
+    },
+    {
+     "gap": 832,
+     "k": "SPAN.cd-byte ",
+     "own": true,
+     "txt": "]"
+    },
+    {
+     "gap": 792,
+     "k": "DIV.cd-byte-row",
+     "own": true,
+     "txt": "[2,[3,4]]"
+    },
+    {
+     "gap": 792,
+     "k": "SPAN.cd-byte cd-active",
+     "own": true,
+     "txt": "]"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "fig": "An opening bracket pushes a return frame. A closing bracket ",
+   "label": "Back",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 6,
+   "worst": {
+    "gap": 912,
+    "k": "DIV.cd-byte-row",
+    "own": true,
+    "txt": "[2,[3,4]]"
+   },
+   "far": [
+    {
+     "gap": 912,
+     "k": "DIV.cd-byte-row",
+     "own": true,
+     "txt": "[2,[3,4]]"
+    },
+    {
+     "gap": 912,
+     "k": "SPAN.cd-byte cd-active",
+     "own": true,
+     "txt": "]"
+    },
+    {
+     "gap": 912,
+     "k": "SPAN.cd-byte ",
+     "own": true,
+     "txt": "]"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "fig": "An opening bracket pushes a return frame. A closing bracket ",
+   "label": "Step",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 7,
+   "worst": {
+    "gap": 868,
+    "k": "DIV.cd-byte-row",
+    "own": true,
+    "txt": "[2,[3,4]]"
+   },
+   "far": [
+    {
+     "gap": 868,
+     "k": "DIV.cd-byte-row",
+     "own": true,
+     "txt": "[2,[3,4]]"
+    },
+    {
+     "gap": 868,
+     "k": "SPAN.cd-byte ",
+     "own": true,
+     "txt": "]"
+    },
+    {
+     "gap": 868,
+     "k": "SPAN.cd-byte cd-active",
+     "own": true,
+     "txt": "]"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "fig": "An opening bracket pushes a return frame. A closing bracket ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 7,
+   "worst": {
+    "gap": 1217,
+    "k": "SPAN.cd-byte cd-active",
+    "own": true,
+    "txt": "["
+   },
+   "far": [
+    {
+     "gap": 1135,
+     "k": "DIV.cd-byte-row",
+     "own": true,
+     "txt": "[2,[3,4]]"
+    },
+    {
+     "gap": 1217,
+     "k": "SPAN.cd-byte cd-active",
+     "own": true,
+     "txt": "["
+    },
+    {
+     "gap": 1135,
+     "k": "SPAN.cd-byte ",
+     "own": true,
+     "txt": "]"
+    },
+    {
+     "gap": 676,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Parser return frames, top to bottom"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "fig": "The branches keep the same immutable parent. Cyan and rose i",
+   "label": "A accepts [",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 282,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Two parser branches sharing an immutable parent re"
+   },
+   "far": []
+  },
+  {
+   "i": 31,
+   "fig": "The branches keep the same immutable parent. Cyan and rose i",
+   "label": "B accepts 7",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 382,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Two parser branches sharing an immutable parent re"
+   },
+   "far": []
+  },
+  {
+   "i": 32,
+   "fig": "The branches keep the same immutable parent. Cyan and rose i",
+   "label": "A rollback",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 482,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Two parser branches sharing an immutable parent re"
+   },
+   "far": []
+  },
+  {
+   "i": 33,
+   "fig": "The branches keep the same immutable parent. Cyan and rose i",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 581,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Two parser branches sharing an immutable parent re"
+   },
+   "far": []
+  },
+  {
+   "i": 34,
+   "fig": "Deterministic teaching fixtures, not model inference. Cancel",
+   "label": "Fixture42, then EOS3, dot, 2, then EOSE2, then 82 ",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 17,
+   "worst": {
+    "gap": 894,
+    "k": "DIV.cd-byte-row",
+    "own": true,
+    "txt": "1: 3"
+   },
+   "far": [
+    {
+     "gap": 894,
+     "k": "DIV.cd-byte-row",
+     "own": true,
+     "txt": "1: 3"
+    },
+    {
+     "gap": 894,
+     "k": "SPAN.cd-byte",
+     "own": true,
+     "txt": "1: 3"
+    },
+    {
+     "gap": 894,
+     "k": "DIV.cd-byte-row",
+     "own": true,
+     "txt": "1: E2"
+    },
+    {
+     "gap": 894,
+     "k": "SPAN.cd-byte",
+     "own": true,
+     "txt": "1: E2"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "fig": "Deterministic teaching fixtures, not model inference. Cancel",
+   "label": "Accepted token cap: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 19,
+   "worst": {
+    "gap": 1101,
+    "k": "DIV.cd-byte-row",
+    "own": true,
+    "txt": ""
+   },
+   "far": [
+    {
+     "gap": 1101,
+     "k": "DIV.cd-byte-row",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 745,
+     "k": "TR.",
+     "own": true,
+     "txt": "Raw byte hex(empty)"
+    },
+    {
+     "gap": 745,
+     "k": "TD.",
+     "own": true,
+     "txt": "(empty)"
+    },
+    {
+     "gap": 655,
+     "k": "TR.",
+     "own": true,
+     "txt": "Decoded text\"\""
+    },
+    {
+     "gap": 1101,
+     "k": "DIV.cd-byte-row",
+     "own": true,
+     "txt": "1: 422: EOS"
+    },
+    {
+     "gap": 1101,
+     "k": "SPAN.cd-byte",
+     "own": true,
+     "txt": "1: 42"
+    },
+    {
+     "gap": 1101,
+     "k": "SPAN.cd-byte",
+     "own": true,
+     "txt": "2: EOS"
+    },
+    {
+     "gap": 836,
+     "k": "TR.",
+     "own": true,
+     "txt": "Stop reasoneos"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "fig": "Deterministic teaching fixtures, not model inference. Cancel",
+   "label": "Stop policyNormal cap or EOSCancel before next cal",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 964,
+    "k": "TR.",
+    "own": true,
+    "txt": "Stop reasoncanceled"
+   },
+   "far": [
+    {
+     "gap": 964,
+     "k": "TR.",
+     "own": true,
+     "txt": "Stop reasoncanceled"
+    },
+    {
+     "gap": 964,
+     "k": "TD.",
+     "own": true,
+     "txt": "canceled"
+    },
+    {
+     "gap": 964,
+     "k": "TR.",
+     "own": true,
+     "txt": "Stop reasonempty finite support"
+    },
+    {
+     "gap": 964,
+     "k": "TD.",
+     "own": true,
+     "txt": "empty finite support"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "fig": "Deterministic teaching fixtures, not model inference. Cancel",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 38,
+   "fig": "Solid x leaves satisfy the grammar. Dashed other leaves are ",
+   "label": "P(x | A): 0.1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 15,
+   "worst": {
+    "gap": 692,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Two-step probability tree comparing local and futu"
+   },
+   "far": [
+    {
+     "gap": 692,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Two-step probability tree comparing local and futu"
+    },
+    {
+     "gap": 692,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Two-step probability tree comparing local and futu"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "fig": "Solid x leaves satisfy the grammar. Dashed other leaves are ",
+   "label": "P(x | B): 0.9",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 15,
+   "worst": {
+    "gap": 873,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Two-step probability tree comparing local and futu"
+   },
+   "far": [
+    {
+     "gap": 873,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Two-step probability tree comparing local and futu"
+    },
+    {
+     "gap": 873,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Two-step probability tree comparing local and futu"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "fig": "Solid x leaves satisfy the grammar. Dashed other leaves are ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 41,
+   "fig": "Local browser model of request isolation. The next figure sh",
+   "label": "A accepts 42",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 213,
+    "k": "TR.",
+    "own": true,
+    "txt": "A\"42\"integer1, 2, 4"
+   },
+   "far": []
+  },
+  {
+   "i": 42,
+   "fig": "Local browser model of request isolation. The next figure sh",
+   "label": "B accepts 7",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 222,
+    "k": "TABLE.cd-table",
+    "own": true,
+    "txt": "RequestPrefixStateAllowed IDsA\"42\"integer1, 2, 4B\""
+   },
+   "far": []
+  },
+  {
+   "i": 43,
+   "fig": "Local browser model of request isolation. The next figure sh",
+   "label": "A rollback",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 413,
+    "k": "TR.",
+    "own": true,
+    "txt": "A\"\"start1, 2"
+   },
+   "far": []
+  },
+  {
+   "i": 44,
+   "fig": "Local browser model of request isolation. The next figure sh",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 422,
+    "k": "TR.",
+    "own": true,
+    "txt": "B\"\"start1, 2"
+   },
+   "far": []
+  },
+  {
+   "i": 45,
+   "fig": "Recorded XGrammar 0.2.8 execution. Five vocabulary entries o",
+   "label": "Recorded action: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 527,
+    "k": "P.",
+    "own": true,
+    "txt": "reset"
+   },
+   "far": []
+  },
+  {
+   "i": 46,
+   "fig": "Recorded XGrammar 0.2.8 execution. Five vocabulary entries o",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 47,
+   "fig": "All raw responses are retained. Times are individual serial ",
+   "label": "Source row012350515253100101102103",
+   "tag": "SELECT:select-one",
+   "actions": 11,
+   "changed": 93,
+   "worst": {
+    "gap": 2900,
+    "k": "P.",
+    "own": true,
+    "txt": "UCI Iris row 2. Source: species setosa; sepal leng"
+   },
+   "far": [
+    {
+     "gap": 1803,
+     "k": "P.",
+     "own": true,
+     "txt": "UCI Iris row 1. Source: species setosa; sepal leng"
+    },
+    {
+     "gap": 1648,
+     "k": "PRE.cd-raw",
+     "own": true,
+     "txt": "Extract the stated species and sepal length into a"
+    },
+    {
+     "gap": 692,
+     "k": "TR.",
+     "own": true,
+     "txt": "Generated token IDs9819, 84, 1553, 447, 1381, 3, 8"
+    },
+    {
+     "gap": 692,
+     "k": "TD.",
+     "own": true,
+     "txt": "9819, 84, 1553, 447, 1381, 3, 84, 292, 375, 66, 99"
+    },
+    {
+     "gap": 2900,
+     "k": "P.",
+     "own": true,
+     "txt": "UCI Iris row 2. Source: species setosa; sepal leng"
+    },
+    {
+     "gap": 2745,
+     "k": "PRE.cd-raw",
+     "own": true,
+     "txt": "Extract the stated species and sepal length into a"
+    },
+    {
+     "gap": 2616,
+     "k": "PRE.cd-raw",
+     "own": true,
+     "txt": "{\"species\":\"setosa\",\"sepal_cm\":5.0999999999999996}"
+    },
+    {
+     "gap": 2129,
+     "k": "TR.",
+     "own": true,
+     "txt": "Exact-number schemafalse"
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "fig": "All raw responses are retained. Times are individual serial ",
+   "label": "Generation armUnconstrainedXGrammar generic JSONXG",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 36,
+   "worst": {
+    "gap": 2002,
+    "k": "PRE.cd-raw",
+    "own": true,
+    "txt": " ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` `"
+   },
+   "far": [
+    {
+     "gap": 2002,
+     "k": "PRE.cd-raw",
+     "own": true,
+     "txt": " ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` ``` `"
+    },
+    {
+     "gap": 1759,
+     "k": "TR.",
+     "own": true,
+     "txt": "JSON syntaxfalse"
+    },
+    {
+     "gap": 1618,
+     "k": "TR.",
+     "own": true,
+     "txt": "Exact-number schemafalse"
+    },
+    {
+     "gap": 1476,
+     "k": "TR.",
+     "own": true,
+     "txt": "Original float-schemafalse"
+    },
+    {
+     "gap": 1244,
+     "k": "TR.",
+     "own": true,
+     "txt": "Stop statuscap"
+    },
+    {
+     "gap": 1244,
+     "k": "TD.",
+     "own": true,
+     "txt": "cap"
+    },
+    {
+     "gap": 897,
+     "k": "TR.",
+     "own": true,
+     "txt": "Generated token IDs187, 187, 11202, 187, 187, 1120"
+    },
+    {
+     "gap": 897,
+     "k": "TD.",
+     "own": true,
+     "txt": "187, 187, 11202, 187, 187, 11202, 187, 187, 11202,"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "fig": "All raw responses are retained. Times are individual serial ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 50,
+   "fig": "Each cell keeps one original row and one arm. The denominato",
+   "label": "Evaluation metricJSON parseExact-number schemaOrig",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 155,
+   "worst": {
+    "gap": 2143,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "× · 2 tokens"
+   },
+   "far": [
+    {
+     "gap": 2037,
+     "k": "TR.",
+     "own": true,
+     "txt": "0× · 48 tokens✓ · 2 tokens✓ · 25 tokens✓ · 27 toke"
+    },
+    {
+     "gap": 2037,
+     "k": "TD.",
+     "own": true,
+     "txt": "✓ · 2 tokens"
+    },
+    {
+     "gap": 2063,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "✓ · 2 tokens"
+    },
+    {
+     "gap": 1895,
+     "k": "TR.",
+     "own": true,
+     "txt": "1× · 48 tokens✓ · 2 tokens✓ · 23 tokens✓ · 25 toke"
+    },
+    {
+     "gap": 1895,
+     "k": "TD.",
+     "own": true,
+     "txt": "✓ · 2 tokens"
+    },
+    {
+     "gap": 1921,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "✓ · 2 tokens"
+    },
+    {
+     "gap": 1753,
+     "k": "TR.",
+     "own": true,
+     "txt": "2× · 48 tokens✓ · 2 tokens✓ · 29 tokens✓ · 25 toke"
+    },
+    {
+     "gap": 1753,
+     "k": "TD.",
+     "own": true,
+     "txt": "✓ · 2 tokens"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "fig": "Each cell keeps one original row and one arm. The denominato",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 52,
+   "fig": "Constructed rule a followed by a caller's continuation. This",
+   "label": "Parent continuationbc",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 651,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Local rule and parent-dependent token bytes"
+   },
+   "far": [
+    {
+     "gap": 651,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Local rule and parent-dependent token bytes"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "fig": "Constructed rule a followed by a caller's continuation. This",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 54,
+   "fig": "Modeled durations in milliseconds, not GPU measurements. Ove",
+   "label": "Model work (ms): 8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 388,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Serial execution compared with ideal overlapping m"
+   },
+   "far": []
+  },
+  {
+   "i": 55,
+   "fig": "Modeled durations in milliseconds, not GPU measurements. Ove",
+   "label": "Mask work (ms): 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 570,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Serial execution compared with ideal overlapping m"
+   },
+   "far": []
+  },
+  {
+   "i": 56,
+   "fig": "Modeled durations in milliseconds, not GPU measurements. Ove",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 57,
+   "fig": "Supplied cost model: 12 ms compile, 20 ms model work and 1 m",
+   "label": "Requests R: 12",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 468,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Cost against request count with compilation and re"
+   },
+   "far": []
+  },
+  {
+   "i": 58,
+   "fig": "Supplied cost model: 12 ms compile, 20 ms model work and 1 m",
+   "label": "Retry failure probability: 0.1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 690,
+    "k": "svg.cd-drawing",
+    "own": true,
+    "txt": "Cost against request count with compilation and re"
+   },
+   "far": [
+    {
+     "gap": 690,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Cost against request count with compilation and re"
+    },
+    {
+     "gap": 650,
+     "k": "svg.cd-drawing",
+     "own": true,
+     "txt": "Cost against request count with compilation and re"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "fig": "Supplied cost model: 12 ms compile, 20 ms model work and 1 m",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  }
+ ]
+}

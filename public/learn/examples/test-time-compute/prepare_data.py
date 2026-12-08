@@ -1,7 +1,7 @@
 """Retrieve and verify the fixed GSM8K lesson subset before generation.
 
 python prepare_data.py --output data
-Requires a network connection once; the supplied data directory works offline.
+Requires a network connection once; the bundled data directory works offline.
 """
 from pathlib import Path
 import argparse

@@ -139,7 +139,7 @@ function PathDirectory({ trackProgress }) {
           <span className="workspace-eyebrow">THE COMPLETE MAP</span>
           <h2>Browse the full curriculum</h2>
           <p>
-            {moduleCount} modules · {allTopicsOrdered.length.toLocaleString()} topics · {trackProgress(allTopicsOrdered.map(topic => topic.id)).done} completed
+            {moduleCount} modules · {allTopicsOrdered.length.toLocaleString('en-US')} topics · {trackProgress(allTopicsOrdered.map(topic => topic.id)).done} completed
           </p>
         </div>
         <span aria-hidden="true">↗</span>

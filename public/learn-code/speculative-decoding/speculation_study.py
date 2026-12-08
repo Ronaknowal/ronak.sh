@@ -48,7 +48,7 @@ def prepare(directory,record):
     for index,(line,old) in enumerate(zip(lines,selected['prompts'])):
         ids = tokenizer(line,add_special_tokens=False).input_ids
         if ids[:32]!=old['selected_ids'] or len(ids)!=old['source_token_count']:
-            raise ValueError('Tokenizer-only extraction disagrees with reviewed IDs.')
+            raise ValueError('Tokenizer-only extraction disagrees with the selected prompt IDs.')
         prompts.append({'id':f'line-{index+1}','source_text':line,
                         'source_length':len(ids),'ids':ids[:32]})
     files = sorted([*HERE.glob('*.py'),*HERE.glob('*.txt'),
@@ -163,14 +163,14 @@ def run(directory,record,output,stage):
         if stage=='finite':
             report['result'] = {name:getattr(importlib.import_module(name),function)()
                                 for name,function in [('speculative_math','verify'),('speculative_decode','verify'),
-                                                      ('sequence_law','verify'),('practice_answers','answers')]}
+                                                      ('sequence_law','verify')]}
         elif stage in ['cache','tree','heads']:
             module = {'cache':'speculative_cache','tree':'tree_verification','heads':'proposal_heads'}[stage]
             report['result'] = importlib.import_module(module).verify(observer=lambda event:append(journal,event))
         elif stage=='native':
             report['result'] = diagnostic(directory,output/'native-detail.json')
             if not report['result']['passed']:
-                raise RuntimeError('Native diagnostics failed; retain all detail.')
+                raise RuntimeError('Native diagnostics failed; keep the detail file for inspection.')
         else:
             report['result'] = measured_study(directory,protocol,journal)
         report['passed'] = True

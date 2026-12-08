@@ -5,9 +5,9 @@ import { renderPreparedLesson } from './lib/prepared-lesson-renderer.mjs';
 
 const directory = 'docs/teaching/llm-architecture-training/continuous-batching-pagedattention';
 const manuscript = fs.readFileSync(`${directory}/lesson.md`, 'utf8');
-const expected = 'c43e504c0015f1bd33c3290262b4faaa75ebb2b9ceea28c73354e28b11fc4224';
+const expected = '3cfb9a9629e61a8f0766bbde03b3d736c3144c963ce12227265dfa8d69f01408';
 const digest = value => createHash('sha256').update(value).digest('hex');
-if (digest(manuscript) !== expected) throw new Error('Accepted manuscript changed');
+if (digest(manuscript) !== expected) throw new Error('Manuscript changed');
 const groups = {
   Foundations: ['Request', 'Boundary', 'Schedules', 'Refill', 'Budgets', 'Clocks', 'Projection', 'Segmented', 'Scatter'],
   Storage: ['Addresses', 'Slack', 'Transaction', 'Release', 'Fork', 'CopyOnWrite', 'PageNormalization', 'OnlineSoftmax', 'Admission', 'Rebuild'],
@@ -15,13 +15,16 @@ const groups = {
 };
 const names = Object.values(groups).flat();
 const programs = [...manuscript.matchAll(/<!-- PROGRAM: ([a-z_]+\.py) -->/g)].map(match => match[1]);
-if (new Set(programs).size !== 10 || names.length !== 30) throw new Error('Incorrect content mapping');
+if (new Set(programs).size !== 9 || names.length !== 30) throw new Error('Incorrect content mapping');
 const replacements = [
   ...names.map((name, index) => [`<!-- D${String(index + 1).padStart(2, '0')}:`, `<Cb${name} />`]),
   ...programs.map(name => [`<!-- PROGRAM: ${name}`, `<Program file="${name}" />`]),
 ];
 function render(text, options = {}) {
-  const joined = text.replaceAll('\r\n', '\n')
+  // A zero-width space after a slash between words lets "layer/head/row" wrap at its slashes.
+  const breakable = text.split(/(`[^`]*`|\]\([^)]*\)|<!--[\s\S]*?-->|\$\$[\s\S]*?\$\$)/)
+    .map((part, index) => index % 2 ? part : part.replace(/(?<=[A-Za-z)\]]{3})\/(?=[A-Za-z(\[]{3})/g, '/​')).join('');
+  const joined = breakable.replaceAll('\r\n', '\n')
     .replace(/^(\s*(?:- |\d+\. ).*)(?:\n {2}(\S[^\n]*))+/gm, block => block.replace(/\n {2}/g, ' '))
     .replace(/^\$\$([\s\S]*?)\$\$$/gm, (_, expression) => `\\[\n${expression.trim()}\n\\]`);
   return renderPreparedLesson(joined, { ...options, replacements: replacements.filter(([prefix]) => joined.includes(prefix)) }).jsx;
@@ -48,6 +51,22 @@ for (const [title, kind] of [['Further learning', 'further-learning'], ['Technic
   body = body.replace(`<H2>{${JSON.stringify(title)}}</H2>`, `</section>\n<section className="lesson-ending lesson-ending--resources" data-lesson-ending="${kind}">\n<H2>{${JSON.stringify(title)}}</H2>`);
 }
 body += '\n</section>';
+// Shell blocks get learner-facing download names, in manuscript order.
+const shellNames = ['setup_environment.sh', 'install_transformers.sh', 'run_campaign.sh'];
+let shellIndex = 0;
+body = body.replace(/<CodeBlock language=\{"bash"\}>/g, () => {
+  const name = shellNames[shellIndex++];
+  if (!name) throw new Error('Unnamed shell block');
+  return `<CodeBlock language={"bash"} filename={${JSON.stringify(name)}} title={${JSON.stringify(name)}}>`;
+});
+if (shellIndex !== shellNames.length) throw new Error('Shell block names do not match the manuscript');
+// Inline code may break only after punctuation boundaries, never inside an identifier.
+body = body.replace(/<code>\{("(?:[^"\\]|\\.)*")\}<\/code>/g, (match, literal) => {
+  const value = JSON.parse(literal);
+  if (value.length < 13) return match;
+  const parts = value.split(/(?<=[._=(,/-])(?=\S)/);
+  return parts.length < 2 ? match : `<code>${parts.map(part => `{${JSON.stringify(part)}}`).join('<wbr />')}</code>`;
+});
 const aliases = {
   '1-why-it-exists': '1-keep-a-request-separate-from-its-last-selected-token',
   '2-core-intuition': '3-refill-the-empty-slot',
@@ -75,7 +94,7 @@ body = body.replace(/\{("(?:[^"\\]|\\.)*")\}/g, (match, literal) => {
   const parts = value.match(/.{1,92}(?:\s|$)|\S+/g) || [value];
   return parts.join('') === value ? `{\n${parts.map(part => '  ' + JSON.stringify(part)).join(' +\n')}\n}` : match;
 }).replaceAll('><', '>\n<');
-const source = `// Generated from accepted immutable content by scripts/render-continuous-batching-lesson.mjs.
+const source = `// Generated from the manuscript by scripts/render-continuous-batching-lesson.mjs.
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
@@ -106,5 +125,5 @@ parse(source, { sourceType: 'module', plugins: ['jsx'] });
 if (source.includes('$$')) throw new Error('Unrendered display mathematics');
 fs.writeFileSync(`${directory}/lesson.jsx`, source);
 fs.writeFileSync(`${directory}/runtime-compatibility.json`, JSON.stringify({ manuscript: expected, aliases, figures: names, programs,
-  presentation: 'Frozen manuscript rendered with explicit figure/program placements, shared practice endings and two setup delivery links; no scientific edit.' }, null, 2) + '\n');
+  presentation: 'Manuscript rendered with explicit figure/program placements, shared practice endings, setup links and break points inside long inline code.' }, null, 2) + '\n');
 console.log(JSON.stringify({ manuscript: expected, runtime: digest(source), figures: names.length, programs: programs.length, practices: exercises.length, aliases: matched }));

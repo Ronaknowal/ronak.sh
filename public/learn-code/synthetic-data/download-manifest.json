@@ -9,11 +9,11 @@
     "generated-seed17.pt": "e89dbbd939d1d2f81480e63fa77034c0e3327fefad8713defacc67f0f89b6e18",
     "program-outputs.json": "21ea745c8cad1dc494a34828319437c29b08051b89993c9ae0d3cdb4605dcaaf",
     "raw-seed17.pt": "a2e9b4164c5f222138614880b01e49e8d782b7844f94c6f0660038d4b7df9af0",
-    "README.md": "049c10a48598c3275229830a2bbdb5d6965c1df6c7e55b268f284f07e3bfead0",
+    "README.md": "97d93920728bfacf6c39a23891e7c70638a1b4003d99f1e2ad6919cc11954019",
     "requirements.txt": "793caf23afdd389a001cb8bafce8704e15c4d6c6e2bc4765e4371b347d31d993",
     "selection.json": "4a564d9a711b7f1ffb31fc3eb9314229914e3dfeead3800e6805a70c8a12d838",
     "source-records.json": "dd5dcba28ed50d670be9081d71a0d497feb6068f1d8027bfbb653510e956c546",
-    "study-recipe.md": "8381423ca52cf8b975948c28641760e385e69bbadb91699beb384abce2af8786",
+    "study-recipe.md": "8790a307dc306637d0dd28eac161247dac2bd9f169d89c54bec46b7ae3c84931",
     "study.json": "344eb4c47766151ab0fd87d4ac674a26bc414b813b1e7445d7350c93e562cde1",
     "synthetic_corpus.py": "525ef47584105223d904f5f67c5f7c5fa10387a5df8898f16236788ed9d972e2",
     "synthetic_generate.py": "4e91ae3738bcd33bc65708b54473f2b2a6c48482eb7ed3794b87a0ba5590425b",
@@ -26,6 +26,6 @@
   },
   "archive": {
     "name": "synthetic-programs-data.zip",
-    "sha256": "116217182060d4e8036b350dcac043dbc65c9224aab0b35e2eaebe6ba5ac5b1c"
+    "sha256": "e7ffcd859231043545bb79be9d0266c28d61cc8172753cc9e8747e6fa7008536"
   }
 }

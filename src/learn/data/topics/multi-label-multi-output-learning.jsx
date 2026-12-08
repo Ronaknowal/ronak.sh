@@ -1386,7 +1386,7 @@ const files = [
   },
   {
     "filename": "ranking-and-calibrated-labels.stdout.txt",
-    "sha256": "409a394b92c208495f0f563e1b00963582b3883a7e9d6b2716f99cddab05508c",
+    "sha256": "fa0531c2eb5312d9842820647488754526c53e8956a0fb958eff01bcef5434b1",
     "title": "Recorded program output"
   },
   {

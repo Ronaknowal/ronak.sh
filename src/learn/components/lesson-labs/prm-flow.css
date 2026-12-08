@@ -7,8 +7,10 @@
 .prm-scroll-shell { max-width: 100%; min-width: 0; }
 .prm-scroll-hint { color: #b9c4d8; font-size: .85rem; margin: .35rem 0 1rem; line-height: 1.6; }
 .prm-scroll:focus-visible, .prm-controls :focus-visible, .prm-figure button:focus-visible, .prm-flow details summary:focus-visible { outline: 2px solid #f0bd68; outline-offset: 4px; }
-.prm-figure svg { display: block; max-width: none; }
-.prm-figure svg text { font: 14px system-ui, sans-serif; }
+.prm-drawing { width: 100%; min-width: 0; margin-block: .5rem; }
+.prm-figure svg { display: block; max-width: 100%; margin-inline: auto; }
+.prm-figure svg text { font: 14px system-ui, sans-serif; paint-order: stroke; stroke: #050505; stroke-width: 3px; stroke-linejoin: round; }
+.prm-figure svg text.prm-in { stroke: none; }
 .prm-figure svg text:not([fill]) { fill: #e3eaf7; }
 .prm-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-top: 1.3rem; padding-top: 1rem; border-top: 1px solid #3b475e; }
 .prm-controls label { display: flex; flex-direction: column; gap: .45rem; flex: 1 1 12rem; min-width: 0; font-size: .92rem; }
@@ -18,7 +20,14 @@
 .prm-controls textarea { min-height: 7rem; width: 100%; }
 .prm-figure button { cursor: pointer; }
 .prm-output { margin-block: 1rem; padding: 0; line-height: 1.65; overflow-wrap: anywhere; }
-.prm-table { border-collapse: collapse; width: 100%; min-width: 30rem; text-align: left; }
+.prm-table-shell { width: 100%; min-width: 0; margin-block: 1rem; }
+.prm-table { border-collapse: collapse; width: 100%; text-align: left; overflow-wrap: normal; word-break: normal; }
+.prm-cards-caption { color: var(--prm-muted); margin: .4rem 0 .6rem; }
+.prm-card { margin: 0 0 .8rem; padding: .5rem .8rem; border-left: 2px solid var(--prm-line); }
+.prm-card > div { display: flex; flex-wrap: wrap; gap: .1rem .8rem; padding-block: .2rem; }
+.prm-card dt { color: var(--prm-muted); }
+.prm-card dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
+.prm-math { max-width: 100%; overflow-x: auto; }
 .prm-table caption { text-align: left; padding-block: .4rem .9rem; color: var(--prm-muted); }
 .prm-table th, .prm-table td { padding: .65rem .7rem; border-bottom: 1px solid #414f68; vertical-align: top; }
 .prm-table th { font-weight: 600; color: #cddbf3; }
@@ -40,6 +49,8 @@
 .prm-expression-row, .prm-token-line { display: flex; gap: .6rem; flex-wrap: wrap; }
 .prm-expression-row > div, .prm-token-line > span { flex: 1 1 8rem; border-bottom: 2px solid #ba9bff; padding: .7rem; display: flex; flex-direction: column; gap: .6rem; }
 .prm-parent { border-bottom: 2px solid #76d0d9; padding: .7rem 0 1rem; }
+/* Each row already names its step, so the list marker would number it twice. */
+.prm-prefix-list { list-style: none; padding-left: 0; }
 .prm-source-math-shell { display: inline-block; max-width: 100%; vertical-align: middle; }
 .prm-source-math { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
 .prm-source-math > span { font-size: inherit !important; }
@@ -60,7 +71,9 @@
 .prm-reduction-pools { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-block: 1.2rem; }
 .prm-reduction-pools > div { display: flex; flex-direction: column; gap: .8rem; }
 .prm-bracket { border: 1px solid #8799bb; border-bottom: none; padding: .75rem .4rem; text-align: center; }
-.prm-masses > div { display: grid; grid-template-columns: 6.5rem minmax(4rem, 1fr) 5rem; align-items: center; gap: .7rem; padding: .55rem 0; }
+.prm-masses > div { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; padding: .35rem 0; }
+.prm-masses > div > span:first-child { min-width: 0; }
+.prm-masses .prm-mass-track { flex: 1 1 5rem; min-width: 4rem; }
 .prm-mass-track { height: 1.3rem; background: #29344b; }
 .prm-mass-track > span { display: block; height: 100%; }
 .prm-corpus-nest, .prm-corpus-nest div { border: 1px solid #7892ae; border-left: 3px solid #76b8ff; padding: 1rem; margin-top: .8rem; }
@@ -115,5 +128,12 @@
   .prm-loss-rows > div { flex-wrap: wrap; }
   .prm-loss-rows > div > b { width: 100%; }
   .prm-corpus-nest, .prm-corpus-nest div { padding: .7rem; }
-  .prm-masses > div { grid-template-columns: 5.5rem minmax(2rem, 1fr) 3.5rem; gap: .4rem; font-size: .9rem; }
 }
+.prm-flow p code, .prm-flow li code { overflow-wrap: anywhere; }
+.prm-flow p, .prm-flow li, .prm-flow dd { overflow-wrap: break-word; }
+.prm-block { display: block; }
+.prm-credit ul { padding-left: 1.2rem; margin: .4rem 0 0; }
+.prm-credit li { margin: .3rem 0; }
+.prm-button-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+.prm-metric-list { padding-left: 1.2rem; margin: .4rem 0 0; }
+.prm-metric-list li { margin: .3rem 0; }

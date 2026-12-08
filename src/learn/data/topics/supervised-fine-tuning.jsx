@@ -1,4 +1,4 @@
-// Generated from frozen content by scripts/render-sft-lesson.mjs.
+// Hand-maintained since the 2026-12 conformance fixes; do not regenerate with scripts/render-sft-lesson.mjs.
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
@@ -75,7 +75,7 @@ function SftLesson() {
     
     <SftChoices />
     
-    <NeuralTable caption={"1. Continue the model toward desired responses"} headers={[<>{"Choice"}</>,<>{"This lesson's real experiment"}</>,<>{"What can change independently?"}</>]} rows={[[<>{"Source of targets"}</>,<>{"Released human sentiment annotations"}</>,<>{"Generated responses or executable task answers"}</>],[<>{"Objective"}</>,<>{"Response-only or full-sequence next-token cross-entropy"}</>,<>{"Preference or reward objectives require a different contract"}</>],[<>{"Trainable parameters"}</>,<>{"All parameters of one pretrained model"}</>,<>{"LoRA adapters or soft prompts can restrict the updated subset"}</>],[<>{"Inference format"}</>,<>{"The same literal sentiment prompt used in training"}</>,<>{"A different template may change the model's conditioning"}</>]]} />
+    <NeuralTable caption={"Four separate choices in an SFT run"} headers={[<>{"Choice"}</>,<>{"This lesson's real experiment"}</>,<>{"What can change independently?"}</>]} rows={[[<>{"Source of targets"}</>,<>{"Released human sentiment annotations"}</>,<>{"Generated responses or executable task answers"}</>],[<>{"Objective"}</>,<>{"Response-only or full-sequence next-token cross-entropy"}</>,<>{"Preference or reward objectives require a different contract"}</>],[<>{"Trainable parameters"}</>,<>{"All parameters of one pretrained model"}</>,<>{"LoRA adapters or soft prompts can restrict the updated subset"}</>],[<>{"Inference format"}</>,<>{"The same literal sentiment prompt used in training"}</>,<>{"A different template may change the model's conditioning"}</>]]} />
     
     <Prose>{
       "SFT is often one stage of post-training. That is a description of a pipeline, not evidence " +
@@ -552,6 +552,16 @@ function SftLesson() {
       "performance is relevant."
     }</Prose>
     
+    <Prose>{
+      "How do padding, packing, target selection and one gradient step fit together on a single " +
+      "page? The manual investigation below pads two short records, packs them with independent " +
+      "causal blocks and computes one head entry's SGD update with the mean-context model. Change " +
+      "record B's answer or drop the EOS targets, then follow how the edge count, the target count " +
+      "and every contribution to that entry respond."
+    }</Prose>
+    
+    <SftCapstone />
+    
     <Prose>{"The last part of the data path is evaluation. The complete "}<a href={"/learn-code/supervised-fine-tuning/sft_evaluate.py"}>{"sft_evaluate.py"}</a>{" has separate functions for response NLL, greedy output and three-candidate classification. "}<code>{"response_nll"}</code>{" adds per-target losses and counts across batches; it does not average unequal batch means. "}<code>{"greedy_completions"}</code>{
       " gathers the last real position for each padded prompt, appends the chosen token, and stops " +
       "that row at EOS. The full model output vocabulary is eligible. If a padded vocabulary entry " +
@@ -667,7 +677,7 @@ function SftLesson() {
       "receives the same order. The final short batch of an epoch is retained."
     }</Prose>
     
-    <NeuralTable caption={"10. Run a controlled adaptation experiment"} headers={[<>{"Protocol choice"}</>,<>{"Fixed setting and reason"}</>]} rows={[[<>{"Training data"}</>,<>{"843 official training rows after predeclared mixed-label exclusion"}</>],[<>{"Development/test"}</>,<>{"105/104 official rows; no inferred poem-family independence"}</>],[<>{"Optimizer"}</>,<>{"AdamW, learning rate .0001, beta .9/.999, epsilon 10⁻⁸, weight decay 0"}</>],[<>{"Gradient handling"}</>,<>{"Token mean within each batch, clip global norm at 1, no scientific accumulation"}</>],[<>{"Schedule"}</>,<>{"Constant learning rate; no hyperparameter search"}</>],[<>{"Development evaluations"}</>,<>{"Updates 0, 50, 100, 150, 200; response-only NLL for both policies"}</>],[<>{"Checkpoint selection"}</>,<>{"Lowest pooled development response NLL; earlier step on a tie, including the base at step 0"}</>],[<>{"Test evaluation"}</>,<>{"All six selected outcomes after all fits finish; base once and training-majority baseline"}</>],[<>{"Free generation"}</>,<>{"Full-vocabulary greedy, at most eight new tokens, first EOS stops"}</>],[<>{"Constrained classifier"}</>,<>{"Sum each exact label-plus-EOS log probability; no length normalization"}</>]]} />
+    <NeuralTable caption={"Fixed protocol of the Pythia-14M experiment"} headers={[<>{"Protocol choice"}</>,<>{"Fixed setting and reason"}</>]} rows={[[<>{"Training data"}</>,<>{"843 official training rows after predeclared mixed-label exclusion"}</>],[<>{"Development/test"}</>,<>{"105/104 official rows; no inferred poem-family independence"}</>],[<>{"Optimizer"}</>,<>{"AdamW, learning rate .0001, beta .9/.999, epsilon 10⁻⁸, weight decay 0"}</>],[<>{"Gradient handling"}</>,<>{"Token mean within each batch, clip global norm at 1, no scientific accumulation"}</>],[<>{"Schedule"}</>,<>{"Constant learning rate; no hyper­parameter search"}</>],[<>{"Development evaluations"}</>,<>{"Updates 0, 50, 100, 150, 200; response-only NLL for both policies"}</>],[<>{"Checkpoint selection"}</>,<>{"Lowest pooled development response NLL; earlier step on a tie, including the base at step 0"}</>],[<>{"Test evaluation"}</>,<>{"All six selected outcomes after all fits finish; base once and training-majority baseline"}</>],[<>{"Free generation"}</>,<>{"Full-vocabulary greedy, at most eight new tokens, first EOS stops"}</>],[<>{"Constrained classifier"}</>,<>{"Sum each exact label-plus-EOS log probability; no length normalization"}</>]]} />
     
     <Prose>{
       "Each schedule presents 1,595 records: one complete 843-record pass and 94 additional full " +
@@ -782,7 +792,7 @@ function SftLesson() {
       "distinct from the 200 steps actually executed."
     }</Prose>
     
-    <NeuralTable caption={"11. Read results without overstating them"} headers={[<>{"Objective / seed"}</>,<>{"Selected step"}</>,<>{"Development NLL"}</>,<>{"Test response NLL"}</>,<>{"Free accuracy"}</>,<>{"Free macro F1"}</>,<>{"Constrained accuracy"}</>]} rows={[[<>{"Pretrained base"}</>,<>{"0"}</>,<>{"—"}</>,<>{"7.052725"}</>,<>{".000000"}</>,<>{".000000"}</>,<>{".365385"}</>],[<>{"Training-majority label"}</>,<>{"—"}</>,<>{"—"}</>,<>{"—"}</>,<>{".663462"}</>,<>{".265896"}</>,<>{"—"}</>],[<>{"Response / 17"}</>,<>{"200"}</>,<>{".261543"}</>,<>{".260335"}</>,<>{".740385"}</>,<>{".620514"}</>,<>{".740385"}</>],[<>{"Response / 29"}</>,<>{"150"}</>,<>{".266238"}</>,<>{".311177"}</>,<>{".740385"}</>,<>{".554834"}</>,<>{".740385"}</>],[<>{"Response / 43"}</>,<>{"200"}</>,<>{".269652"}</>,<>{".302642"}</>,<>{".682692"}</>,<>{".517401"}</>,<>{".682692"}</>],[<>{"Full text / 17"}</>,<>{"200"}</>,<>{".304800"}</>,<>{".308565"}</>,<>{".663462"}</>,<>{".328071"}</>,<>{".663462"}</>],[<>{"Full text / 29"}</>,<>{"100"}</>,<>{".339927"}</>,<>{".338234"}</>,<>{".663462"}</>,<>{".265896"}</>,<>{".663462"}</>],[<>{"Full text / 43"}</>,<>{"200"}</>,<>{".312839"}</>,<>{".311034"}</>,<>{".644231"}</>,<>{".477477"}</>,<>{".644231"}</>]]} />
+    <NeuralTable caption={"Each run: selected step, development NLL and test measurements"} headers={[<>{"Objective / seed"}</>,<>{"Selected step"}</>,<>{"Development NLL"}</>,<>{"Test response NLL"}</>,<>{"Free accuracy"}</>,<>{"Free macro F1"}</>,<>{"Constrained accuracy"}</>]} rows={[[<>{"Pretrained base"}</>,<>{"0"}</>,<>{"—"}</>,<>{"7.052725"}</>,<>{".000000"}</>,<>{".000000"}</>,<>{".365385"}</>],[<>{"Training-majority label"}</>,<>{"—"}</>,<>{"—"}</>,<>{"—"}</>,<>{".663462"}</>,<>{".265896"}</>,<>{"—"}</>],[<>{"Response / 17"}</>,<>{"200"}</>,<>{".261543"}</>,<>{".260335"}</>,<>{".740385"}</>,<>{".620514"}</>,<>{".740385"}</>],[<>{"Response / 29"}</>,<>{"150"}</>,<>{".266238"}</>,<>{".311177"}</>,<>{".740385"}</>,<>{".554834"}</>,<>{".740385"}</>],[<>{"Response / 43"}</>,<>{"200"}</>,<>{".269652"}</>,<>{".302642"}</>,<>{".682692"}</>,<>{".517401"}</>,<>{".682692"}</>],[<>{"Full text / 17"}</>,<>{"200"}</>,<>{".304800"}</>,<>{".308565"}</>,<>{".663462"}</>,<>{".328071"}</>,<>{".663462"}</>],[<>{"Full text / 29"}</>,<>{"100"}</>,<>{".339927"}</>,<>{".338234"}</>,<>{".663462"}</>,<>{".265896"}</>,<>{".663462"}</>],[<>{"Full text / 43"}</>,<>{"200"}</>,<>{".312839"}</>,<>{".311034"}</>,<>{".644231"}</>,<>{".477477"}</>,<>{".644231"}</>]]} />
     
     <Prose>{
       "The base generated no valid label and never reached EOS within the eight-token cap. " +
@@ -847,9 +857,9 @@ function SftLesson() {
       "compactness, "
     }<code>{"neg"}</code>{", "}<code>{"none"}</code>{" and "}<code>{"pos"}</code>{" below stand for the complete strings "}<code>{"negative"}</code>{", "}<code>{"no impact"}</code>{" and "}<code>{"positive"}</code>{". Every adapted entry terminated with EOS."}</Prose>
     
-    <NeuralTable caption={"11. Read results without overstating them"} headers={[<>{"Source ID / gold"}</>,<>{"Verse"}</>,<>{"Response17"}</>,<>{"Response29"}</>,<>{"Response43"}</>,<>{"Full17"}</>,<>{"Full29"}</>,<>{"Full43"}</>]} rows={[[<>{"5 / neg"}</>,<>{"indignantly i hurled the cry:"}</>,<>{"neg"}</>,<>{"neg"}</>,<>{"neg"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>],[<>{"6 / neg"}</>,<>{"with which his house is haunted;"}</>,<>{"neg"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"neg"}</>],[<>{"0 / none"}</>,<>{"my canoe to make more steady,"}</>,<>{"pos"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"pos"}</>],[<>{"2 / none"}</>,<>{"and when they reached the strait symplegades"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>],[<>{"1 / pos"}</>,<>{"and be glad in the summer morning when the kindred ride on their way;"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>],[<>{"10 / pos"}</>,<>{"on thine own bird the sweet enthusiasm"}</>,<>{"pos"}</>,<>{"pos"}</>,<>{"pos"}</>,<>{"none"}</>,<>{"none"}</>,<>{"pos"}</>]]} />
+    <NeuralTable caption={"Free-generation labels for the six predeclared test records"} headers={[<>{"Source ID / gold"}</>,<>{"Verse"}</>,<>{"Response 17"}</>,<>{"Response 29"}</>,<>{"Response 43"}</>,<>{"Full 17"}</>,<>{"Full 29"}</>,<>{"Full 43"}</>]} rows={[[<>{"5 / neg"}</>,<>{"indignantly i hurled the cry:"}</>,<>{"neg"}</>,<>{"neg"}</>,<>{"neg"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>],[<>{"6 / neg"}</>,<>{"with which his house is haunted;"}</>,<>{"neg"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"neg"}</>],[<>{"0 / none"}</>,<>{"my canoe to make more steady,"}</>,<>{"pos"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"pos"}</>],[<>{"2 / none"}</>,<>{"and when they reached the strait symplegades"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>],[<>{"1 / pos"}</>,<>{"and be glad in the summer morning when the kindred ride on their way;"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>,<>{"none"}</>],[<>{"10 / pos"}</>,<>{"on thine own bird the sweet enthusiasm"}</>,<>{"pos"}</>,<>{"pos"}</>,<>{"pos"}</>,<>{"none"}</>,<>{"none"}</>,<>{"pos"}</>]]} />
     
-    <Prose>{"For ID0, response/17 emitted "}<code>{"[2762,0]"}</code>{", decoded as "}<code>{" positive"}</code>{
+    <Prose>{"For ID 0, response/17 emitted "}<code>{"[2762,0]"}</code>{", decoded as "}<code>{" positive"}</code>{
       " followed by EOS, although the supplied label is no impact. Its complete negative/no-impact/ " +
       "positive candidate log probabilities are −6.201137, −2.871139 and −.064857. The model is " +
       "strongly confident in this wrong label under its own scores. Confidence is not correctness, " +
@@ -945,24 +955,36 @@ function SftLesson() {
       "solutions are separate from the live investigations."
     }</Prose>
     <section className="sft-practice" data-lesson-exercise>
-    <H3>{"A. Identify the missing checkpoint"}</H3>
+    <H3>{"A. Audit a claimed starting checkpoint"}</H3>
     
     <Prose>{
-      "A team initializes a decoder randomly, renders 500 examples as chat messages, and calls its " +
-      "run “supervised fine-tuning.” What information is missing, and what would make the " +
-      "description accurate?"
+      "A run report says “SFT of pythia-14m, revision main.” The weights file it loaded has a " +
+      "SHA-256 hash that differs from the one published for the pinned release. Before any update, " +
+      "its logged response NLL on the training batch is 10.83 nats per selected token, and the " +
+      "output layer has 50,304 entries. What does each observation show, what does it not show, " +
+      "and what evidence would justify calling the run a fine-tune?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" The data's appearance and the parameter initialization are independent."}</Prose>
+    <Prose>{
+      " Work out the loss of a model that gives every output entry the same probability. Then " +
+      "compare it with the step-0 development NLL of the pinned checkpoint in section 11."
+    }</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " The described run has supervised targets but starts from random parameters, so it is " +
-      "training from scratch. To describe fine-tuning, identify an existing learned checkpoint and " +
-      "show that its parameters initialize the run. Model name, immutable revision and file hashes " +
-      "make that lineage checkable. Chat delimiters do not establish a pretrained starting point."
+      " A uniform distribution over 50,304 entries gives −log(1/50,304) = log 50,304 ≈ 10.826 nats " +
+      "for every target, so the logged 10.83 is what an untrained, near-uniform output layer " +
+      "produces. The pinned pretrained checkpoint started near 6.98 on this lesson's development " +
+      "responses. The loss therefore suggests random initialization or weights that silently " +
+      "failed to load. The hash mismatch shows only that the file is not the pinned release; a " +
+      "moving name such as main can point at different contents. Neither observation alone proves " +
+      "random initialization. To call the run fine-tuning, record the immutable revision and " +
+      "matching file hashes, confirm the load reported no missing or unexpected parameters, and " +
+      "evaluate the loaded model before any update against the reference checkpoint's outputs. If " +
+      "the parameters were in fact random, the run is training from scratch on supervised targets, " +
+      "whatever chat formatting the data uses."
     }</Prose>
     </details>
     </section>
@@ -991,22 +1013,22 @@ function SftLesson() {
     </section>
     
     <section className="sft-practice" data-lesson-exercise>
-    <H3>{"C. Shift a two-token answer"}</H3>
+    <H3>{"C. Shift a three-token answer"}</H3>
     
-    <Prose>{"Use "}<code>{"[BOS,user,q,assistant,not,sure,EOS]"}</code>{
-      ", with answer content and EOS selected. Write aligned labels, the selected logit positions " +
-      "and the target count."
+    <Prose>{"Use "}<code>{"[BOS, system, user, q, assistant, not, quite, sure, EOS]"}</code>{
+      ", with answer content and EOS selected; the system and role markers are context. Write the " +
+      "aligned labels, the logit row that predicts each selected target, and the target count."
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" The first answer token is predicted from the final prompt position."}</Prose>
+    <Prose>{" Number the positions from 0. The first answer token is predicted from the last prompt position, the assistant marker."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
-    <Prose>{" Aligned labels are "}<code>{"[-100,-100,-100,-100,not,sure,EOS]"}</code>{
-      ". Logit rows 3,4,5 predict token positions 4,5,6 respectively, giving three selected " +
-      "targets. The last logit at position 6 has no next token in this record. Pass aligned labels " +
-      "to an internally shifting API, or explicitly pair "
+    <Prose>{" Aligned labels are "}<code>{"[-100, -100, -100, -100, -100, not, quite, sure, EOS]"}</code>{
+      ". Logit rows 4, 5, 6 and 7 predict positions 5, 6, 7 and 8, giving four selected targets. " +
+      "The last logit, at position 8, has no next token in this record. Pass aligned labels to an " +
+      "internally shifting API, or explicitly pair "
     }<code>{"logits[:,:-1]"}</code>{" with "}<code>{"labels[:,1:]"}</code>{"; do not apply both shifts."}</Prose>
     </details>
     </section>
@@ -1015,8 +1037,9 @@ function SftLesson() {
     <H3>{"D. Change the probabilities and ownership"}</H3>
     
     <Prose>{
-      "For that answer, the correct-token probabilities are .5,.5,.25. Compute the token mean. Then " +
-      "select only EOS. What happens if every label is ignored?"
+      "For the answer in C, the model gives the correct tokens not, quite, sure and EOS the " +
+      "probabilities .83, .61, .47 and .31. Compute the token mean. Then select only EOS. What " +
+      "happens if every label is ignored?"
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1025,9 +1048,10 @@ function SftLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " The sum is twice log2 plus log4, or 4log2. Dividing by 3 gives .924196 nats. EOS alone " +
-      "gives log4≈1.386294, with count 1, not the old denominator 3. With zero targets the mean is " +
-      "undefined; the program rejects the batch. A zero reported training loss would falsely " +
+      " The terms are −log .83 ≈ .186330, −log .61 ≈ .494296, −log .47 ≈ .755023 and " +
+      "−log .31 ≈ 1.171183. Their sum is about 2.606831; dividing by 4 gives about .651708 nats. " +
+      "EOS alone gives 1.171183 with count 1, not the old denominator 4. With zero targets the mean " +
+      "is undefined; the program rejects the batch. A zero reported training loss would falsely " +
       "describe the absence of supervision as perfect prediction."
     }</Prose>
     </details>
@@ -1083,20 +1107,40 @@ function SftLesson() {
     <H3>{"G. Mark assistant ownership"}</H3>
     
     <Prose>{
-      "A conversation has user content, assistant answer A/EOS, tool content, then assistant answer " +
-      "B/EOS. Compare all-assistant and final-assistant supervision. Should the word “assistant” " +
-      "inside tool text start a new span?"
+      "A rendered conversation has a system message, three assistant turns and a tool result. " +
+      "Position 10 is the word “assistant” printed inside the tool's output text; every other " +
+      "role name is a structural role marker."
+    }</Prose>
+    
+    <CodeBlock language={"text"}>{
+      " 0 system     1 be-brief   2 EOS\n" +
+      " 3 user       4 hi         5 EOS\n" +
+      " 6 assistant  7 hello      8 EOS\n" +
+      " 9 tool      10 assistant 11 ok    12 EOS\n" +
+      "13 assistant 14 done      15 EOS\n" +
+      "16 user      17 thanks    18 EOS\n" +
+      "19 assistant 20 bye       21 now   22 EOS"
+    }</CodeBlock>
+    
+    <Prose>{
+      "Using this lesson's convention, list the selected label positions and the target count " +
+      "for every-assistant supervision and for last-assistant supervision. Then give the " +
+      "every-assistant positions a loader would select if it started a new assistant span at " +
+      "every token spelled “assistant”."
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Use structured roles and actual template spans, not substring matches."}</Prose>
+    <Prose>{" Each assistant span owns its content and its own EOS, not the role marker. Use structured roles and actual template spans, not substring matches."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " All-assistant selects A/EOS and B/EOS. Final-assistant selects B/EOS only. Under the " +
-      "declared convention, tool/user contents and role prefixes remain context in both cases. A " +
-      "word inside tool text has no structural authority to change its role. Inspect the template's " +
+      " Every-assistant selects positions 7, 8, 14, 15, 20, 21 and 22: seven targets. " +
+      "Last-assistant selects 20, 21 and 22: three targets. Positions 0–6, 9–13 and 16–19 remain " +
+      "context in both cases, including the system message and all role markers. The substring " +
+      "loader would treat position 10 as a marker and add the tool's own output, positions 11 and " +
+      "12, giving nine targets; the model would then be trained to imitate tool output. A word " +
+      "inside tool text has no structural authority to change its role. Inspect the template's " +
       "token-level generation mask, including end positions, and verify that the prepared labels " +
       "match those spans before training."
     }</Prose>
@@ -1174,18 +1218,26 @@ function SftLesson() {
     <section className="sft-practice" data-lesson-exercise>
     <H3>{"K. Diagnose a trainer schema"}</H3>
     
-    <Prose>{"Two prompt/completion examples have five selected answer/EOS targets. After combining each into a "}<code>{"text"}</code>{
-      " field, a trainer selects nine next-token targets. Is the trainer necessarily broken? What " +
-      "should be checked?"
+    <Prose>{
+      "Three chat records are rendered by one template and batched without packing. Record 1 has " +
+      "9 template and prompt tokens followed by 3 assistant tokens (content and EOS); record 2 has " +
+      "6 followed by 4; record 3 has 12 followed by 3. How many targets does assistant-only loss " +
+      "select? A teammate flattens each record into one "
+    }<code>{"text"}</code>{
+      " field and the trainer now reports a different count under its full-text default. What " +
+      "count should it report, is the trainer necessarily broken, and what should be checked?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Dataset fields and explicit loss flags define different contracts."}</Prose>
+    <Prose>{" Every token after the first in a record has a preceding logit. Dataset fields and explicit loss flags define different contracts."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " A full-text language-modeling default can correctly select nine targets under that schema. " +
+      " Assistant-only loss selects 3+4+3 = 10 targets; each record's first assistant token is " +
+      "predicted from its last prompt position. Full text selects every position after the first " +
+      "in each record: 11+9+14 = 34 targets. A full-text language-modeling default correctly " +
+      "selects 34 under that schema. " +
       "The bug is expecting response-only behavior without preserving or rebuilding its boundary. " +
       "Keep prompt/completion fields and set the intended flag, or provide explicit prepared labels " +
       "under a supported API. Inspect actual IDs, validity, EOS and labels from the collator. Then " +
@@ -1221,56 +1273,61 @@ function SftLesson() {
     </section>
     
     <section className="sft-practice" data-lesson-exercise>
-    <H3>{"M. Complete a changed-data update"}</H3>
-    
-    <SftCapstone />
+    <H3>{"M. Complete a three-record update"}</H3>
     
     <Prose>{
-      "Use vocabulary IDs BOS=0, user=1, q=2, assistant=3, yes=4, no=5, EOS=6; padding also stores " +
-      "6. Record A is "
-    }<code>{"[0,1,2,3,4,6]"}</code>{" and record B "}<code>{"[0,1,2,3,5,4,6]"}</code>{
-      ". Select answer content plus EOS. Construct padded masks, the packed graph and the global " +
-      "mean. Then use the manual mean-context model with identity embeddings, a zero 7×7 head and " +
-      "SGD rate .1 to compute one head entry's update. Explain what a separate test would need to " +
-      "establish."
+      "The vocabulary has nine entries: BOS=0, user=1, q=2, assistant=3, yes=4, no=5, maybe=6, " +
+      "unsure=7, EOS=8, and padding also stores 8. Three records answer the same question: A is "
+    }<code>{"[0,1,2,3,5,8]"}</code>{", B is "}<code>{"[0,1,2,3,4,8]"}</code>{" and C is "}<code>{"[0,1,2,3,6,4,8]"}</code>{
+      ". Select answer content plus EOS. Construct padded validity and labels, the packed graph " +
+      "and its edge count, the target count and the initial mean NLL. Then use the manual " +
+      "mean-context model with identity embeddings, a zero 9×9 head and SGD rate .1 to compute " +
+      "the update to head entry W[user, yes]. Explain what a separate test would need to establish."
     }</Prose>
     <details>
     <summary>Hint</summary>
     <Prose>{
-      " A has two targets, B has three. The initial distribution is uniform. For head entry " +
-      "W[q,yes], sum q's context weight times the yes-logit derivative over all five selected " +
-      "predictions."
+      " A and B have two targets each and C has three. The zero head makes the initial " +
+      "distribution uniform over nine entries. For W[user, yes], sum user's context weight times " +
+      "the yes-logit derivative over all seven selected predictions."
     }</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
-    <Prose>{" A's padded validity is "}<code>{"[1,1,1,1,1,1,0]"}</code>{" and labels "}<code>{"[-100,-100,-100,-100,4,6,-100]"}</code>{"; B's validity is all ones and labels "}<code>{"[-100,-100,-100,-100,5,4,6]"}</code>{
-      ". Count 2+3=5, so each selected non-target logit has derivative 1/35 and each selected " +
-      "target logit−6/35. The initial mean is log7≈1.945910. Accumulated example means require " +
-      "weights 2/5 and 3/5."
+    <Prose>{" Pad to length 7. A and B have validity "}<code>{"[1,1,1,1,1,1,0]"}</code>{"; A's labels are "}<code>{"[-100,-100,-100,-100,5,8,-100]"}</code>{" and B's "}<code>{"[-100,-100,-100,-100,4,8,-100]"}</code>{
+      ". The padded seventh entry stores 8 like EOS; validity, not the ID, marks it. C's validity is all ones and " +
+      "its labels are "
+    }<code>{"[-100,-100,-100,-100,6,4,8]"}</code>{
+      ". The count is 2+2+3 = 7, so each selected logit row has derivative 1/(9·7) = 1/63 at a " +
+      "non-target entry and −8/63 at its target. The initial mean is log 9 ≈ 2.197225. Accumulating " +
+      "the three record means would need weights 2/7, 2/7 and 3/7."
     }</Prose>
     
     <Prose>{
-      "The packed attention matrix has independent 6×6 and 7×7 causal blocks, with 21+28=49 allowed " +
-      "edges. Reset B's positions to 0…6 and ignore its first token as a boundary target. In the " +
-      "mean-context fixture, q appears once in each relevant prefix. The five prefix lengths are " +
-      "4,5 for A and 4,5,6 for B; yes is the target at A's first and B's second selected " +
-      "prediction. Thus"
+      "The packed attention matrix has independent 6×6, 6×6 and 7×7 causal blocks, with " +
+      "21+21+28 = 70 allowed edges. Positions reset to 0⁠…⁠5, 0⁠…⁠5 and 0⁠…⁠6, and the first token of " +
+      "each later record is not a target of the previous record's last row. With identity " +
+      "embeddings, user appears once in each prefix, so its context weight at a logit row with a " +
+      "prefix of length n is 1/n. The seven selected rows have prefix lengths 4 and 5 in every " +
+      "record, plus 6 for C's EOS; yes is the target at B's first and C's second selected row. Thus"
     }</Prose>
     
     <div className="neural-equation">
     <MathBlock>{
-      "\\frac{\\partial L}{\\partial W_{q,yes}}\n" +
-      "=\\frac15\\left[-\\frac6{7\\cdot4}+\\frac1{7\\cdot5}\n" +
-      "+\\frac1{7\\cdot4}-\\frac6{7\\cdot5}+\\frac1{7\\cdot6}\\right]\n" +
-      "=-\\frac5{84}."
+      "\\frac{\\partial L}{\\partial W_{user,yes}}\n" +
+      "=\\frac17\\left[\\frac19\\left(\\frac34+\\frac35+\\frac16\\right)-\\frac14-\\frac15\\right]\n" +
+      "=\\frac17\\left(\\frac{91}{540}-\\frac{243}{540}\\right)\n" +
+      "=-\\frac{38}{945}."
     }</MathBlock>
     </div>
     
     <Prose>{
-      "The first update makes this entry 0−.1(−5/84)=1/168≈.00595238. Since the initial head is " +
+      "The three 1/4 terms come from the rows predicting each record's first answer token, the " +
+      "three 1/5 terms from the next row, and 1/6 from C's EOS row; the two subtractions are the " +
+      "rows whose target is yes. The first update makes this entry " +
+      "0 − .1(−38/945) = 19/4725 ≈ .00402116. Since the initial head is " +
       "zero, the embedding gradient is zero on this first step; that does not invalidate the " +
-      "earlier nonzero-prompt example with a nonzero head. Check the whole gradient/update with "
+      "nonzero-prompt example of section 4, which has a nonzero head. Check the whole gradient/update with "
     }<code>{"context_backward"}</code>{
       ", then compare the packed decoder only against its own separate-example computation. These " +
       "are different models. A separate test needs an untouched source/group boundary, the same " +

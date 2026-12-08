@@ -10039,7 +10039,7 @@
     },
     "attention_bias": true,
     "is_decoder": false,
-    "_name_or_path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\study\\response-17\\selected",
+    "_name_or_path": "scratch\\sft-research\\study\\response-17\\selected",
     "model_type": "gpt_neox",
     "output_attentions": false
   },

@@ -161,7 +161,7 @@ export function runEngine({
       if (failure && failure[0] === id && failure[1] === s.outputs.length) {
         record(s, 'runner_error', {
           type: 'RuntimeError',
-          message: 'explicit supplied runner failure'
+          message: 'explicit declared runner failure'
         });
         finish(s, 'error');
         continue;

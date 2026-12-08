@@ -25,7 +25,7 @@ def verify():
         direct = sum(q + 1 for q in range(row["reused"], row["length"]))
         assert direct == row["remaining_pairs"]
         assert row["avoided_pairs"] + direct == row["total_pairs"]
-    return {"cases": rows, "anchor": work(10, 8), "changed": work(12, 6)}
+    return {"cases": rows, "anchor": work(10, 8)}
 
 
 if __name__ == "__main__":

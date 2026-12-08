@@ -1,0 +1,2543 @@
+{
+ "width": 390,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "i": 0,
+   "fig": "Target and draft decoder structure",
+   "label": "Illustrated draft depth1 blocks3 blocks6 blocks",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 768,
+    "k": "svg.",
+    "own": true,
+    "txt": "Six sequential Pythia blocks; separate copied draf"
+   },
+   "far": [
+    {
+     "gap": 768,
+     "k": "svg.",
+     "own": true,
+     "txt": "Six sequential Pythia blocks; separate copied draf"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "fig": "Target and draft decoder structure",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 2,
+   "fig": "Desired target and draft proposal",
+   "label": "Probability pairOverlapping p and qEqual distribut",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 29,
+   "worst": {
+    "gap": 1100,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "0.3"
+   },
+   "far": [
+    {
+     "gap": 1056,
+     "k": "DIV.speculative-bar",
+     "own": true,
+     "txt": "A0"
+    },
+    {
+     "gap": 952,
+     "k": "DIV.speculative-bar",
+     "own": true,
+     "txt": "B0.6"
+    },
+    {
+     "gap": 996,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.6"
+    },
+    {
+     "gap": 952,
+     "k": "SPAN.speculative-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 952,
+     "k": "SPAN.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 848,
+     "k": "DIV.speculative-bar",
+     "own": true,
+     "txt": "C0.4"
+    },
+    {
+     "gap": 892,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.4"
+    },
+    {
+     "gap": 848,
+     "k": "SPAN.speculative-track",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "fig": "Desired target and draft proposal",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 4,
+   "fig": "Causal verification matrix",
+   "label": "Candidate count K: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 10,
+   "worst": {
+    "gap": 662,
+    "k": "svg.",
+    "own": true,
+    "txt": "Each query can read only its actual prefix and its"
+   },
+   "far": [
+    {
+     "gap": 662,
+     "k": "svg.",
+     "own": true,
+     "txt": "Each query can read only its actual prefix and its"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "fig": "Causal verification matrix",
+   "label": "Selected score row: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 825,
+    "k": "svg.",
+    "own": true,
+    "txt": "Each query can read only its actual prefix and its"
+   },
+   "far": [
+    {
+     "gap": 825,
+     "k": "svg.",
+     "own": true,
+     "txt": "Each query can read only its actual prefix and its"
+    },
+    {
+     "gap": 825,
+     "k": "svg.",
+     "own": true,
+     "txt": "Each query can read only its actual prefix and its"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "fig": "Causal verification matrix",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 7,
+   "fig": "Input and next-token score alignment",
+   "label": "Computed prefix length: 5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 544,
+    "k": "svg.",
+    "own": true,
+    "txt": "Each processed input row predicts the next absolut"
+   },
+   "far": []
+  },
+  {
+   "i": 8,
+   "fig": "Input and next-token score alignment",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 9,
+   "fig": "First rejection and discarded suffix",
+   "label": "Second acceptance uniform: 0.6",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 24,
+   "worst": {
+    "gap": 1913,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "Arejected"
+   },
+   "far": [
+    {
+     "gap": 1666,
+     "k": "DIV.speculative-tokens",
+     "own": true,
+     "txt": "BacceptedAacceptedCaccepted"
+    },
+    {
+     "gap": 1666,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "Caccepted"
+    },
+    {
+     "gap": 1147,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Positionq(proposed)p(proposed)ThresholdUniformActi"
+    },
+    {
+     "gap": 1216,
+     "k": "TR.",
+     "own": true,
+     "txt": "20.50.20.40accept"
+    },
+    {
+     "gap": 1147,
+     "k": "TR.",
+     "own": true,
+     "txt": "30.20.310.1accept"
+    },
+    {
+     "gap": 1774,
+     "k": "DIV.speculative-tokens",
+     "own": true,
+     "txt": "BacceptedArejectedCdiscarded"
+    },
+    {
+     "gap": 1913,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "Arejected"
+    },
+    {
+     "gap": 1774,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "Cdiscarded"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "fig": "First rejection and discarded suffix",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 11,
+   "fig": "Bonus, EOS and output budget",
+   "label": "Stop scenarioAll accepted + bonusAccepted EOSRepai",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 13,
+   "worst": {
+    "gap": 1828,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "Bdiscarded"
+   },
+   "far": [
+    {
+     "gap": 1689,
+     "k": "DIV.speculative-tokens",
+     "own": true,
+     "txt": "AacceptedEOSaccepted"
+    },
+    {
+     "gap": 1689,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "EOSaccepted"
+    },
+    {
+     "gap": 1205,
+     "k": "svg.",
+     "own": true,
+     "txt": "Acceptance chooses the repair or bonus branch"
+    },
+    {
+     "gap": 1063,
+     "k": "DIV.speculative-tokens",
+     "own": true,
+     "txt": "AEOS"
+    },
+    {
+     "gap": 1063,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "EOS"
+    },
+    {
+     "gap": 1689,
+     "k": "DIV.speculative-tokens",
+     "own": true,
+     "txt": "AacceptedBdiscardedAdiscarded"
+    },
+    {
+     "gap": 1828,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "Bdiscarded"
+    },
+    {
+     "gap": 1689,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "Adiscarded"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "fig": "Bonus, EOS and output budget",
+   "label": "Remaining output budget124",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 14,
+   "worst": {
+    "gap": 1893,
+    "k": "DIV.speculative-tokens",
+    "own": true,
+    "txt": "Aaccepted"
+   },
+   "far": [
+    {
+     "gap": 1840,
+     "k": "DIV.speculative-tokens",
+     "own": true,
+     "txt": "No token in this lane"
+    },
+    {
+     "gap": 1840,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "No token in this lane"
+    },
+    {
+     "gap": 1355,
+     "k": "svg.",
+     "own": true,
+     "txt": "Acceptance chooses the repair or bonus branch"
+    },
+    {
+     "gap": 1214,
+     "k": "DIV.speculative-tokens",
+     "own": true,
+     "txt": "B"
+    },
+    {
+     "gap": 760,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "ProposedAcceptedEmittedTarget score rowsRemaining "
+    },
+    {
+     "gap": 760,
+     "k": "TR.",
+     "own": true,
+     "txt": "00111"
+    },
+    {
+     "gap": 1893,
+     "k": "DIV.speculative-tokens",
+     "own": true,
+     "txt": "Aaccepted"
+    },
+    {
+     "gap": 1893,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "Aaccepted"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "fig": "Bonus, EOS and output budget",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 14,
+   "fig": "Common, excess and missing probability",
+   "label": "Probability pairOverlapping p and qEqual distribut",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 18,
+   "worst": {
+    "gap": 864,
+    "k": "svg.",
+    "own": true,
+    "txt": "Per-token draft and target columns show shared and"
+   },
+   "far": [
+    {
+     "gap": 864,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-token draft and target columns show shared and"
+    },
+    {
+     "gap": 864,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-token draft and target columns show shared and"
+    },
+    {
+     "gap": 864,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-token draft and target columns show shared and"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "fig": "Common, excess and missing probability",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 16,
+   "fig": "Uniform acceptance interval",
+   "label": "Probability pairOverlapping p and qEqual distribut",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 5,
+   "worst": {
+    "gap": 451,
+    "k": "svg.",
+    "own": true,
+    "txt": "Unit acceptance interval, strict boundary and curr"
+   },
+   "far": []
+  },
+  {
+   "i": 17,
+   "fig": "Uniform acceptance interval",
+   "label": "Proposed tokenABC",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 2,
+   "worst": {
+    "gap": 403,
+    "k": "svg.",
+    "own": true,
+    "txt": "Unit acceptance interval, strict boundary and curr"
+   },
+   "far": []
+  },
+  {
+   "i": 18,
+   "fig": "Uniform acceptance interval",
+   "label": "Acceptance uniform: 0.3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 606,
+    "k": "svg.",
+    "own": true,
+    "txt": "Unit acceptance interval, strict boundary and curr"
+   },
+   "far": []
+  },
+  {
+   "i": 19,
+   "fig": "Uniform acceptance interval",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 20,
+   "fig": "Route rejected mass into target deficits",
+   "label": "Probability pairOverlapping p and qEqual distribut",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 6,
+   "worst": {
+    "gap": 504,
+    "k": "svg.",
+    "own": true,
+    "txt": "Rejected event branches into each positive deficit"
+   },
+   "far": []
+  },
+  {
+   "i": 21,
+   "fig": "Route rejected mass into target deficits",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 22,
+   "fig": "Accepted and repaired mass recover the target",
+   "label": "Probability pairOverlapping p and qEqual distribut",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 6,
+   "worst": {
+    "gap": 451,
+    "k": "svg.",
+    "own": true,
+    "txt": "Stacked unconditional masses share a probability a"
+   },
+   "far": []
+  },
+  {
+   "i": 23,
+   "fig": "Accepted and repaired mass recover the target",
+   "label": "Track tokenABC",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 614,
+    "k": "svg.",
+    "own": true,
+    "txt": "Stacked unconditional masses share a probability a"
+   },
+   "far": []
+  },
+  {
+   "i": 24,
+   "fig": "Accepted and repaired mass recover the target",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 25,
+   "fig": "Rejection changes the subsequent conditional prefix",
+   "label": "Accepted before rejection0 kept1 kept2 keptAll 3 a",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 6,
+   "worst": {
+    "gap": 491,
+    "k": "svg.",
+    "own": true,
+    "txt": "Old draft continuation and repaired branch remain "
+   },
+   "far": []
+  },
+  {
+   "i": 26,
+   "fig": "Rejection changes the subsequent conditional prefix",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 27,
+   "fig": "Complete finite terminal sequence law",
+   "label": "Lookahead K012",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 17,
+   "worst": {
+    "gap": 3076,
+    "k": "TR.",
+    "own": true,
+    "txt": "A → B → A0.10.10"
+   },
+   "far": [
+    {
+     "gap": 2320,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Terminal IDsDirect targetSpeculativeDifferenceA → "
+    },
+    {
+     "gap": 3076,
+     "k": "TR.",
+     "own": true,
+     "txt": "A → B → A0.10.10"
+    },
+    {
+     "gap": 3007,
+     "k": "TR.",
+     "own": true,
+     "txt": "A → B → B0.0250.0250"
+    },
+    {
+     "gap": 2939,
+     "k": "TR.",
+     "own": true,
+     "txt": "A → B → EOS0.1250.1250"
+    },
+    {
+     "gap": 1724,
+     "k": "P.speculative-readout",
+     "own": true,
+     "txt": "Current K = 0; all 15 terminal paths are displayed"
+    },
+    {
+     "gap": 1198,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Proposed IDsProposal probabilityAcceptance / repai"
+    },
+    {
+     "gap": 1198,
+     "k": "TR.",
+     "own": true,
+     "txt": "none10 accepted, target bonusA0.50.250.125"
+    },
+    {
+     "gap": 1198,
+     "k": "TD.",
+     "own": true,
+     "txt": "none"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "fig": "Complete finite terminal sequence law",
+   "label": "Trace terminal pathA → A → AA → A → BA → A → EOSA ",
+   "tag": "SELECT:select-one",
+   "actions": 14,
+   "changed": 128,
+   "worst": {
+    "gap": 4655,
+    "k": "svg.",
+    "own": true,
+    "txt": "Selected terminal path multiplies actual context p"
+   },
+   "far": [
+    {
+     "gap": 4426,
+     "k": "svg.",
+     "own": true,
+     "txt": "Selected terminal path multiplies actual context p"
+    },
+    {
+     "gap": 2417,
+     "k": "P.speculative-readout",
+     "own": true,
+     "txt": "Current K = 2; all 15 terminal paths are displayed"
+    },
+    {
+     "gap": 1361,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Proposed IDsProposal probabilityAcceptance / repai"
+    },
+    {
+     "gap": 1891,
+     "k": "TR.",
+     "own": true,
+     "txt": "A → A0.122 accepted, target bonusA → A → A0.00810."
+    },
+    {
+     "gap": 1891,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.008"
+    },
+    {
+     "gap": 1891,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.008"
+    },
+    {
+     "gap": 1715,
+     "k": "TR.",
+     "own": true,
+     "txt": "B → A0.120 accepted, reject position 1, repairA0.0"
+    },
+    {
+     "gap": 1715,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0024"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "fig": "Complete finite terminal sequence law",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 30,
+   "fig": "Target and proposal support",
+   "label": "Support caseOverlapping p and qEqual distributions",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 19,
+   "worst": {
+    "gap": 670,
+    "k": "svg.",
+    "own": true,
+    "txt": "Support membership separates proposal acceptance a"
+   },
+   "far": [
+    {
+     "gap": 670,
+     "k": "svg.",
+     "own": true,
+     "txt": "Support membership separates proposal acceptance a"
+    },
+    {
+     "gap": 670,
+     "k": "svg.",
+     "own": true,
+     "txt": "Support membership separates proposal acceptance a"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "fig": "Target and proposal support",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 32,
+   "fig": "Use actual processed probability rows",
+   "label": "Target temperature0.512",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 39,
+   "worst": {
+    "gap": 2133,
+    "k": "svg.",
+    "own": true,
+    "txt": "Raw scores become declared sampling probabilities "
+   },
+   "far": [
+    {
+     "gap": 2133,
+     "k": "svg.",
+     "own": true,
+     "txt": "Raw scores become declared sampling probabilities "
+    },
+    {
+     "gap": 1908,
+     "k": "DIV.speculative-bar",
+     "own": true,
+     "txt": "A0.8"
+    },
+    {
+     "gap": 1953,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.8"
+    },
+    {
+     "gap": 1908,
+     "k": "SPAN.speculative-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1908,
+     "k": "SPAN.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1804,
+     "k": "DIV.speculative-bar",
+     "own": true,
+     "txt": "B0.2"
+    },
+    {
+     "gap": 1442,
+     "k": "DIV.speculative-bar",
+     "own": true,
+     "txt": "A0.8"
+    },
+    {
+     "gap": 1487,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.8"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "fig": "Use actual processed probability rows",
+   "label": "Target top-k123",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 37,
+   "worst": {
+    "gap": 2297,
+    "k": "svg.",
+    "own": true,
+    "txt": "Raw scores become declared sampling probabilities "
+   },
+   "far": [
+    {
+     "gap": 2297,
+     "k": "svg.",
+     "own": true,
+     "txt": "Raw scores become declared sampling probabilities "
+    },
+    {
+     "gap": 2071,
+     "k": "DIV.speculative-bar",
+     "own": true,
+     "txt": "A1"
+    },
+    {
+     "gap": 2116,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1"
+    },
+    {
+     "gap": 2071,
+     "k": "SPAN.speculative-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2071,
+     "k": "SPAN.",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1967,
+     "k": "DIV.speculative-bar",
+     "own": true,
+     "txt": "B0"
+    },
+    {
+     "gap": 1605,
+     "k": "DIV.speculative-bar",
+     "own": true,
+     "txt": "A1"
+    },
+    {
+     "gap": 1650,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "fig": "Use actual processed probability rows",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 35,
+   "fig": "Logical cache rollback across layers and heads",
+   "label": "Accepted candidate rows: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 702,
+    "k": "svg.",
+    "own": true,
+    "txt": "Constructed K/V backing values and a separately ma"
+   },
+   "far": [
+    {
+     "gap": 702,
+     "k": "svg.",
+     "own": true,
+     "txt": "Constructed K/V backing values and a separately ma"
+    },
+    {
+     "gap": 702,
+     "k": "svg.",
+     "own": true,
+     "txt": "Constructed K/V backing values and a separately ma"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "fig": "Logical cache rollback across layers and heads",
+   "label": "Unused key poison123999−321",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 2,
+   "worst": {
+    "gap": 865,
+    "k": "svg.",
+    "own": true,
+    "txt": "Constructed K/V backing values and a separately ma"
+   },
+   "far": [
+    {
+     "gap": 865,
+     "k": "svg.",
+     "own": true,
+     "txt": "Constructed K/V backing values and a separately ma"
+    },
+    {
+     "gap": 865,
+     "k": "svg.",
+     "own": true,
+     "txt": "Constructed K/V backing values and a separately ma"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "fig": "Logical cache rollback across layers and heads",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 38,
+   "fig": "Committed output versus computed cache state",
+   "label": "Round conditionContinuing repairTerminal repair EO",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 504,
+    "k": "svg.",
+    "own": true,
+    "txt": "Both scratch caches crop before the pending repair"
+   },
+   "far": []
+  },
+  {
+   "i": 39,
+   "fig": "Committed output versus computed cache state",
+   "label": "Current operationBefore draftingAfter candidate fo",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 6,
+   "worst": {
+    "gap": 561,
+    "k": "svg.",
+    "own": true,
+    "txt": "Both scratch caches crop before the pending repair"
+   },
+   "far": []
+  },
+  {
+   "i": 40,
+   "fig": "Committed output versus computed cache state",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 41,
+   "fig": "Actual TinyLM scratch architecture",
+   "label": "Expanded layer012",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 2,
+   "worst": {
+    "gap": 715,
+    "k": "svg.",
+    "own": true,
+    "txt": "Three sequential TinyLM blocks with sequential res"
+   },
+   "far": [
+    {
+     "gap": 715,
+     "k": "svg.",
+     "own": true,
+     "txt": "Three sequential TinyLM blocks with sequential res"
+    },
+    {
+     "gap": 715,
+     "k": "svg.",
+     "own": true,
+     "txt": "Three sequential TinyLM blocks with sequential res"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "fig": "Actual TinyLM scratch architecture",
+   "label": "K/V head0123",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 3,
+   "worst": {
+    "gap": 878,
+    "k": "svg.",
+    "own": true,
+    "txt": "Three sequential TinyLM blocks with sequential res"
+   },
+   "far": [
+    {
+     "gap": 878,
+     "k": "svg.",
+     "own": true,
+     "txt": "Three sequential TinyLM blocks with sequential res"
+    },
+    {
+     "gap": 878,
+     "k": "svg.",
+     "own": true,
+     "txt": "Three sequential TinyLM blocks with sequential res"
+    },
+    {
+     "gap": 878,
+     "k": "svg.",
+     "own": true,
+     "txt": "Three sequential TinyLM blocks with sequential res"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "fig": "Actual TinyLM scratch architecture",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 44,
+   "fig": "Retained actual cache parity",
+   "label": "Retained greedy cache routeK 0, cleanK 0, poisoned",
+   "tag": "SELECT:select-one",
+   "actions": 5,
+   "changed": 15,
+   "worst": {
+    "gap": 175,
+    "k": "TR.",
+    "own": true,
+    "txt": "K 0, unused poison false8, 13, 13, 2, 16, 28, 8cap"
+   },
+   "far": []
+  },
+  {
+   "i": 45,
+   "fig": "Retained actual cache parity",
+   "label": "Retained score comparisonContinuing next-score eve",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 120,
+   "worst": {
+    "gap": 3122,
+    "k": "svg.",
+    "own": true,
+    "txt": "Actual cache and independent full-prefix next-toke"
+   },
+   "far": [
+    {
+     "gap": 3122,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual cache and independent full-prefix next-toke"
+    },
+    {
+     "gap": 1589,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "IDCache logitFull referenceAbsolute difference00.4"
+    },
+    {
+     "gap": 2688,
+     "k": "TR.",
+     "own": true,
+     "txt": "00.465105209214004220.465105209214004285.55e-17"
+    },
+    {
+     "gap": 2688,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.46510520921400422"
+    },
+    {
+     "gap": 2688,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.46510520921400428"
+    },
+    {
+     "gap": 2619,
+     "k": "TR.",
+     "own": true,
+     "txt": "10.639009370587455660.639009370587455551.11e-16"
+    },
+    {
+     "gap": 2619,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.63900937058745566"
+    },
+    {
+     "gap": 2619,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.63900937058745555"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "fig": "Retained actual cache parity",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 47,
+   "fig": "Expected accepted and emitted counts",
+   "label": "Common acceptance α: 0.7",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 755,
+    "k": "svg.",
+    "own": true,
+    "txt": "Tail probabilities of reaching and accepting each "
+   },
+   "far": [
+    {
+     "gap": 755,
+     "k": "svg.",
+     "own": true,
+     "txt": "Tail probabilities of reaching and accepting each "
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "fig": "Expected accepted and emitted counts",
+   "label": "Lookahead K: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 865,
+    "k": "svg.",
+    "own": true,
+    "txt": "Tail probabilities of reaching and accepting each "
+   },
+   "far": [
+    {
+     "gap": 865,
+     "k": "svg.",
+     "own": true,
+     "txt": "Tail probabilities of reaching and accepting each "
+    },
+    {
+     "gap": 760,
+     "k": "svg.",
+     "own": true,
+     "txt": "Tail probabilities of reaching and accepting each "
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "fig": "Expected accepted and emitted counts",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 50,
+   "fig": "Constructed cost and speedup",
+   "label": "Draft ms per proposal: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 755,
+    "k": "svg.",
+    "own": true,
+    "txt": "Same time axis compares expected baseline and a co"
+   },
+   "far": [
+    {
+     "gap": 702,
+     "k": "svg.",
+     "own": true,
+     "txt": "Same time axis compares expected baseline and a co"
+    },
+    {
+     "gap": 755,
+     "k": "svg.",
+     "own": true,
+     "txt": "Same time axis compares expected baseline and a co"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "fig": "Constructed cost and speedup",
+   "label": "Verification growth ms per candidate: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 958,
+    "k": "svg.",
+    "own": true,
+    "txt": "Same time axis compares expected baseline and a co"
+   },
+   "far": [
+    {
+     "gap": 905,
+     "k": "svg.",
+     "own": true,
+     "txt": "Same time axis compares expected baseline and a co"
+    },
+    {
+     "gap": 958,
+     "k": "svg.",
+     "own": true,
+     "txt": "Same time axis compares expected baseline and a co"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "fig": "Constructed cost and speedup",
+   "label": "Lookahead K: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 1121,
+    "k": "svg.",
+    "own": true,
+    "txt": "Same time axis compares expected baseline and a co"
+   },
+   "far": [
+    {
+     "gap": 1121,
+     "k": "svg.",
+     "own": true,
+     "txt": "Same time axis compares expected baseline and a co"
+    },
+    {
+     "gap": 1069,
+     "k": "svg.",
+     "own": true,
+     "txt": "Same time axis compares expected baseline and a co"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "fig": "Constructed cost and speedup",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 54,
+   "fig": "Separate weight reuse, row work and cache memory",
+   "label": "Lookahead K: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 873,
+    "k": "svg.",
+    "own": true,
+    "txt": "Weight matrices feed multiple query rows; target a"
+   },
+   "far": [
+    {
+     "gap": 873,
+     "k": "svg.",
+     "own": true,
+     "txt": "Weight matrices feed multiple query rows; target a"
+    },
+    {
+     "gap": 873,
+     "k": "svg.",
+     "own": true,
+     "txt": "Weight matrices feed multiple query rows; target a"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "fig": "Separate weight reuse, row work and cache memory",
+   "label": "Concurrent requests: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 1077,
+    "k": "svg.",
+    "own": true,
+    "txt": "Weight matrices feed multiple query rows; target a"
+   },
+   "far": [
+    {
+     "gap": 1077,
+     "k": "svg.",
+     "own": true,
+     "txt": "Weight matrices feed multiple query rows; target a"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "fig": "Separate weight reuse, row work and cache memory",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 57,
+   "fig": "Lookahead policies on the same constructed trace",
+   "label": "Minimum draft confidence: 0.5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 9,
+   "worst": {
+    "gap": 1698,
+    "k": "svg.",
+    "own": true,
+    "txt": "Proposal effort and accepted prefix differ for fix"
+   },
+   "far": [
+    {
+     "gap": 1698,
+     "k": "svg.",
+     "own": true,
+     "txt": "Proposal effort and accepted prefix differ for fix"
+    },
+    {
+     "gap": 1019,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "PolicyDraftedAccepted prefixTarget verification ca"
+    },
+    {
+     "gap": 1124,
+     "k": "TR.",
+     "own": true,
+     "txt": "Confidence stop521"
+    },
+    {
+     "gap": 1698,
+     "k": "svg.",
+     "own": true,
+     "txt": "Proposal effort and accepted prefix differ for fix"
+    },
+    {
+     "gap": 1019,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "PolicyDraftedAccepted prefixTarget verification ca"
+    },
+    {
+     "gap": 1124,
+     "k": "TR.",
+     "own": true,
+     "txt": "Confidence stop001"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "fig": "Lookahead policies on the same constructed trace",
+   "label": "Constructed traceMixed confidenceAll low confidenc",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1862,
+    "k": "svg.",
+    "own": true,
+    "txt": "Proposal effort and accepted prefix differ for fix"
+   },
+   "far": [
+    {
+     "gap": 1862,
+     "k": "svg.",
+     "own": true,
+     "txt": "Proposal effort and accepted prefix differ for fix"
+    },
+    {
+     "gap": 1182,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "PolicyDraftedAccepted prefixTarget verification ca"
+    },
+    {
+     "gap": 1392,
+     "k": "TR.",
+     "own": true,
+     "txt": "Fixed cap501"
+    },
+    {
+     "gap": 1287,
+     "k": "TR.",
+     "own": true,
+     "txt": "Confidence stop001"
+    },
+    {
+     "gap": 1183,
+     "k": "TR.",
+     "own": true,
+     "txt": "Retrospective oracle001"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "fig": "Lookahead policies on the same constructed trace",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 60,
+   "fig": "Packed tree attention preserves each ancestor path",
+   "label": "Select node/pathnode 0, token 2node 1, token 5node",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 138,
+   "worst": {
+    "gap": 2850,
+    "k": "svg.",
+    "own": true,
+    "txt": "Four candidate nodes share a prefix but siblings c"
+   },
+   "far": [
+    {
+     "gap": 2850,
+     "k": "svg.",
+     "own": true,
+     "txt": "Four candidate nodes share a prefix but siblings c"
+    },
+    {
+     "gap": 2138,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Queryprompt 0prompt 1prompt 2node 0node 1node 2nod"
+    },
+    {
+     "gap": 2344,
+     "k": "TR.",
+     "own": true,
+     "txt": "node 0 ← selected1111×××3"
+    },
+    {
+     "gap": 2344,
+     "k": "TD.",
+     "own": true,
+     "txt": "node 0 ← selected"
+    },
+    {
+     "gap": 2207,
+     "k": "TR.",
+     "own": true,
+     "txt": "node 21111×1×4"
+    },
+    {
+     "gap": 2207,
+     "k": "TD.",
+     "own": true,
+     "txt": "node 2"
+    },
+    {
+     "gap": 1752,
+     "k": "P.speculative-readout",
+     "own": true,
+     "txt": "Selected node 0 can read packed keys 0, 1, 2, 3. P"
+    },
+    {
+     "gap": 1371,
+     "k": "TR.",
+     "own": true,
+     "txt": "0-1.1836921"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "fig": "Packed tree attention preserves each ancestor path",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 62,
+   "fig": "Greedy target traversal through a candidate tree",
+   "label": "Tree/target caseMatching first childFirst argmax c",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 946,
+    "k": "svg.",
+    "own": true,
+    "txt": "Target argmax follows matching children and stops "
+   },
+   "far": [
+    {
+     "gap": 946,
+     "k": "svg.",
+     "own": true,
+     "txt": "Target argmax follows matching children and stops "
+    },
+    {
+     "gap": 857,
+     "k": "DIV.speculative-tokens",
+     "own": true,
+     "txt": "ABC"
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "fig": "Greedy target traversal through a candidate tree",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 64,
+   "fig": "Update the residual between stochastic proposals",
+   "label": "First q proposalAB",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 848,
+    "k": "svg.",
+    "own": true,
+    "txt": "A rejected first q draw changes the desired row be"
+   },
+   "far": [
+    {
+     "gap": 848,
+     "k": "svg.",
+     "own": true,
+     "txt": "A rejected first q draw changes the desired row be"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "fig": "Update the residual between stochastic proposals",
+   "label": "First acceptance uniform: 0.8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 1104,
+    "k": "svg.",
+    "own": true,
+    "txt": "A rejected first q draw changes the desired row be"
+   },
+   "far": [
+    {
+     "gap": 1051,
+     "k": "svg.",
+     "own": true,
+     "txt": "A rejected first q draw changes the desired row be"
+    },
+    {
+     "gap": 824,
+     "k": "P.speculative-readout",
+     "own": true,
+     "txt": "Emitted B. First acceptance short-circuits the sec"
+    },
+    {
+     "gap": 1104,
+     "k": "svg.",
+     "own": true,
+     "txt": "A rejected first q draw changes the desired row be"
+    },
+    {
+     "gap": 824,
+     "k": "P.speculative-readout",
+     "own": true,
+     "txt": "Emitted A. After first rejection, the second desir"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "fig": "Update the residual between stochastic proposals",
+   "label": "Second q proposalAB",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 1267,
+    "k": "svg.",
+    "own": true,
+    "txt": "A rejected first q draw changes the desired row be"
+   },
+   "far": [
+    {
+     "gap": 1267,
+     "k": "svg.",
+     "own": true,
+     "txt": "A rejected first q draw changes the desired row be"
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "fig": "Update the residual between stochastic proposals",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 68,
+   "fig": "Residual proposal heads and gradient ownership",
+   "label": "Training gradient routeFrozen backboneJoint backbo",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 1502,
+    "k": "svg.",
+    "own": true,
+    "txt": "One backbone state branches into three independent"
+   },
+   "far": [
+    {
+     "gap": 1502,
+     "k": "svg.",
+     "own": true,
+     "txt": "One backbone state branches into three independent"
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "fig": "Residual proposal heads and gradient ownership",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 70,
+   "fig": "EAGLE-1 feature and advanced-token dependency",
+   "label": "Advanced selected tokenABC",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 861,
+    "k": "svg.",
+    "own": true,
+    "txt": "The advanced token distinguishes continuations sha"
+   },
+   "far": [
+    {
+     "gap": 861,
+     "k": "svg.",
+     "own": true,
+     "txt": "The advanced token distinguishes continuations sha"
+    },
+    {
+     "gap": 861,
+     "k": "svg.",
+     "own": true,
+     "txt": "The advanced token distinguishes continuations sha"
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "fig": "EAGLE-1 feature and advanced-token dependency",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 72,
+   "fig": "EAGLE-3 feature fusion and own-state training",
+   "label": "Second training-step stateOwn draft-state feedback",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 861,
+    "k": "svg.",
+    "own": true,
+    "txt": "Three feature taps fuse before two unrolled propos"
+   },
+   "far": [
+    {
+     "gap": 861,
+     "k": "svg.",
+     "own": true,
+     "txt": "Three feature taps fuse before two unrolled propos"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "fig": "EAGLE-3 feature fusion and own-state training",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 74,
+   "fig": "Actual native call, failure and crop",
+   "label": "Recorded diagnosticCompleted sampled diagnosticOri",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 16,
+   "worst": {
+    "gap": 2252,
+    "k": "P.speculative-readout",
+    "own": true,
+    "txt": "Original greedy diagnostic failed during its secon"
+   },
+   "far": [
+    {
+     "gap": 2252,
+     "k": "P.speculative-readout",
+     "own": true,
+     "txt": "Original greedy diagnostic failed during its secon"
+    },
+    {
+     "gap": 1591,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Candidate positionIDActual selected qActual select"
+    },
+    {
+     "gap": 1728,
+     "k": "TR.",
+     "own": true,
+     "txt": "12810.397130.01862"
+    },
+    {
+     "gap": 1728,
+     "k": "TD.",
+     "own": true,
+     "txt": "281"
+    },
+    {
+     "gap": 1728,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.39713"
+    },
+    {
+     "gap": 1728,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.01862"
+    },
+    {
+     "gap": 1660,
+     "k": "TR.",
+     "own": true,
+     "txt": "2480560.606476.70e-8"
+    },
+    {
+     "gap": 1660,
+     "k": "TD.",
+     "own": true,
+     "txt": "48056"
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "fig": "Actual native call, failure and crop",
+   "label": "Recorded round1234567",
+   "tag": "SELECT:select-one",
+   "actions": 6,
+   "changed": 79,
+   "worst": {
+    "gap": 2309,
+    "k": "P.",
+    "own": true,
+    "txt": "Prompt IDs: [510, 1355, 2502, 9735, 313, 395]"
+   },
+   "far": [
+    {
+     "gap": 2309,
+     "k": "P.",
+     "own": true,
+     "txt": "Prompt IDs: [510, 1355, 2502, 9735, 313, 395]"
+    },
+    {
+     "gap": 1754,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Candidate positionIDActual selected qActual select"
+    },
+    {
+     "gap": 1892,
+     "k": "TR.",
+     "own": true,
+     "txt": "16430.903020.00938"
+    },
+    {
+     "gap": 1892,
+     "k": "TD.",
+     "own": true,
+     "txt": "643"
+    },
+    {
+     "gap": 1892,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.90302"
+    },
+    {
+     "gap": 1892,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.00938"
+    },
+    {
+     "gap": 1823,
+     "k": "TR.",
+     "own": true,
+     "txt": "2372990.507951.89e-8"
+    },
+    {
+     "gap": 1823,
+     "k": "TD.",
+     "own": true,
+     "txt": "37299"
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "fig": "Actual native call, failure and crop",
+   "label": "Native configuration boundarySupported batch-one r",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 2,
+   "worst": {
+    "gap": 485,
+    "k": "P.speculative-readout",
+    "own": true,
+    "txt": "Unavailable route: this pinned assisted call requi"
+   },
+   "far": []
+  },
+  {
+   "i": 77,
+   "fig": "Actual native call, failure and crop",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 78,
+   "fig": "Copy a prompt continuation and verify it",
+   "label": "Prompt rowA B C D A BA B C D E F",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 662,
+    "k": "svg.",
+    "own": true,
+    "txt": "Current suffix matches an earlier token span; only"
+   },
+   "far": [
+    {
+     "gap": 662,
+     "k": "svg.",
+     "own": true,
+     "txt": "Current suffix matches an earlier token span; only"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "fig": "Copy a prompt continuation and verify it",
+   "label": "Remaining output slots14",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 971,
+    "k": "svg.",
+    "own": true,
+    "txt": "Current suffix matches an earlier token span; only"
+   },
+   "far": [
+    {
+     "gap": 971,
+     "k": "svg.",
+     "own": true,
+     "txt": "Current suffix matches an earlier token span; only"
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "fig": "Copy a prompt continuation and verify it",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 81,
+   "fig": "A trained early exit uses one model",
+   "label": "Illustrated exit boundary246",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 1125,
+    "k": "svg.",
+    "own": true,
+    "txt": "One sequential decoder retains full-depth verifica"
+   },
+   "far": [
+    {
+     "gap": 1125,
+     "k": "svg.",
+     "own": true,
+     "txt": "One sequential decoder retains full-depth verifica"
+    },
+    {
+     "gap": 1125,
+     "k": "svg.",
+     "own": true,
+     "txt": "One sequential decoder retains full-depth verifica"
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "fig": "A trained early exit uses one model",
+   "label": "Checkpoint conditionTrained early-exit checkpointU",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 321,
+    "k": "P.speculative-readout",
+    "own": true,
+    "txt": "Unavailable: arbitrary intermediate layers do not "
+   },
+   "far": []
+  },
+  {
+   "i": 83,
+   "fig": "A trained early exit uses one model",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 84,
+   "fig": "Sequential checkpoint-trained MTP modules",
+   "label": "Highlight module12",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 1137,
+    "k": "svg.",
+    "own": true,
+    "txt": "Each trained module consumes both the previous sta"
+   },
+   "far": [
+    {
+     "gap": 1137,
+     "k": "svg.",
+     "own": true,
+     "txt": "Each trained module consumes both the previous sta"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "fig": "Sequential checkpoint-trained MTP modules",
+   "label": "Checkpoint supportSupported trained MTPNo trained ",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 281,
+    "k": "P.speculative-readout",
+    "own": true,
+    "txt": "Unavailable: a positive layer count or random extr"
+   },
+   "far": []
+  },
+  {
+   "i": 86,
+   "fig": "Sequential checkpoint-trained MTP modules",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 87,
+   "fig": "Actual paired CPU measurements",
+   "label": "Sampling policyGreedySampled T = 0.8",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 182,
+   "worst": {
+    "gap": 4693,
+    "k": "svg.",
+    "own": true,
+    "txt": "Every retained sample whole-call timing point"
+   },
+   "far": [
+    {
+     "gap": 4693,
+     "k": "svg.",
+     "own": true,
+     "txt": "Every retained sample whole-call timing point"
+    },
+    {
+     "gap": 1032,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "PromptKRepeatEmitted IDsCall msms/IDPaired speedup"
+    },
+    {
+     "gap": 4259,
+     "k": "TR.",
+     "own": true,
+     "txt": "line-11024563.19323.46640.59318"
+    },
+    {
+     "gap": 4259,
+     "k": "TD.",
+     "own": true,
+     "txt": "563.193"
+    },
+    {
+     "gap": 4259,
+     "k": "TD.",
+     "own": true,
+     "txt": "23.4664"
+    },
+    {
+     "gap": 4259,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.59318"
+    },
+    {
+     "gap": 4190,
+     "k": "TR.",
+     "own": true,
+     "txt": "line-13024928.67238.69470.35974"
+    },
+    {
+     "gap": 4190,
+     "k": "TD.",
+     "own": true,
+     "txt": "928.672"
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "fig": "Actual paired CPU measurements",
+   "label": "Prompt subsetAll four promptsLine 1Line 2Line 3Lin",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 180,
+   "worst": {
+    "gap": 2384,
+    "k": "svg.",
+    "own": true,
+    "txt": "Every retained greedy whole-call timing point"
+   },
+   "far": [
+    {
+     "gap": 2384,
+     "k": "svg.",
+     "own": true,
+     "txt": "Every retained greedy whole-call timing point"
+    },
+    {
+     "gap": 1195,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "PromptKRepeatEmitted IDsCall msms/IDPaired speedup"
+    },
+    {
+     "gap": 2384,
+     "k": "svg.",
+     "own": true,
+     "txt": "Every retained greedy whole-call timing point"
+    },
+    {
+     "gap": 1195,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "PromptKRepeatEmitted IDsCall msms/IDPaired speedup"
+    },
+    {
+     "gap": 1951,
+     "k": "TR.",
+     "own": true,
+     "txt": "line-21024488.95520.37310.4589"
+    },
+    {
+     "gap": 1951,
+     "k": "TD.",
+     "own": true,
+     "txt": "line-2"
+    },
+    {
+     "gap": 1951,
+     "k": "TD.",
+     "own": true,
+     "txt": "488.955"
+    },
+    {
+     "gap": 1951,
+     "k": "TD.",
+     "own": true,
+     "txt": "20.3731"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "fig": "Actual paired CPU measurements",
+   "label": "Displayed time unitWhole call, msPer emitted ID, m",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 5019,
+    "k": "svg.",
+    "own": true,
+    "txt": "Every retained greedy per-output-token timing poin"
+   },
+   "far": [
+    {
+     "gap": 5019,
+     "k": "svg.",
+     "own": true,
+     "txt": "Every retained greedy per-output-token timing poin"
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "fig": "Actual paired CPU measurements",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 91,
+   "fig": "Measured work and separately recorded native round",
+   "label": "Measured modeGreedySampled",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 1591,
+    "k": "svg.",
+    "own": true,
+    "txt": "Actual aggregate forward calls and input rows meas"
+   },
+   "far": [
+    {
+     "gap": 1591,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual aggregate forward calls and input rows meas"
+    }
+   ]
+  },
+  {
+   "i": 92,
+   "fig": "Measured work and separately recorded native round",
+   "label": "Measured armTarget onlyK = 1K = 3K = 5",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 3,
+   "worst": {
+    "gap": 1754,
+    "k": "svg.",
+    "own": true,
+    "txt": "Actual aggregate forward calls and input rows meas"
+   },
+   "far": [
+    {
+     "gap": 1754,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual aggregate forward calls and input rows meas"
+    },
+    {
+     "gap": 1754,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual aggregate forward calls and input rows meas"
+    },
+    {
+     "gap": 1754,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual aggregate forward calls and input rows meas"
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "fig": "Measured work and separately recorded native round",
+   "label": "Separate diagnostic round1234567",
+   "tag": "SELECT:select-one",
+   "actions": 6,
+   "changed": 18,
+   "worst": {
+    "gap": 1451,
+    "k": "TABLE.speculative-table",
+    "own": true,
+    "txt": "Native sampled diagnostic roundCandidatesEmittedSc"
+   },
+   "far": [
+    {
+     "gap": 1451,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Native sampled diagnostic roundCandidatesEmittedSc"
+    },
+    {
+     "gap": 1451,
+     "k": "TR.",
+     "own": true,
+     "txt": "231460"
+    },
+    {
+     "gap": 1276,
+     "k": "P.",
+     "own": true,
+     "txt": "Candidate IDs: [643, 37299, 187] → emitted IDs: [2"
+    },
+    {
+     "gap": 1451,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Native sampled diagnostic roundCandidatesEmittedSc"
+    },
+    {
+     "gap": 1451,
+     "k": "TR.",
+     "own": true,
+     "txt": "331470"
+    },
+    {
+     "gap": 1276,
+     "k": "P.",
+     "own": true,
+     "txt": "Candidate IDs: [346, 262, 281] → emitted IDs: [264"
+    },
+    {
+     "gap": 1451,
+     "k": "TABLE.speculative-table",
+     "own": true,
+     "txt": "Native sampled diagnostic roundCandidatesEmittedSc"
+    },
+    {
+     "gap": 1451,
+     "k": "TR.",
+     "own": true,
+     "txt": "431480"
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "fig": "Measured work and separately recorded native round",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 95,
+   "fig": "Character spans connect incompatible token IDs",
+   "label": "Text and boundariesunhappyunhappiness",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 873,
+    "k": "svg.",
+    "own": true,
+    "txt": "Constructed tokenizations align by character spans"
+   },
+   "far": [
+    {
+     "gap": 873,
+     "k": "svg.",
+     "own": true,
+     "txt": "Constructed tokenizations align by character spans"
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "fig": "Character spans connect incompatible token IDs",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 97,
+   "fig": "Draft work competes with other requests",
+   "label": "Constructed resource placementDraft shares the bus",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 808,
+    "k": "svg.",
+    "own": true,
+    "txt": "Constructed compute schedule and independent cache"
+   },
+   "far": [
+    {
+     "gap": 808,
+     "k": "svg.",
+     "own": true,
+     "txt": "Constructed compute schedule and independent cache"
+    }
+   ]
+  },
+  {
+   "i": 98,
+   "fig": "Draft work competes with other requests",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  }
+ ]
+}

@@ -13,7 +13,7 @@
     "distillation_teacher.py": "fc7bc10a5738b4695898546edada08543b8ca05dc15348812f1f4c2a08ee67fb",
     "distillation_traces.py": "dce5274ef664863899abd27a81d1b4d0bf657cf57fb5c9d690c030c13f9fd710",
     "model-source-report.json": "e13a9a5010fac493941bd918af38ee9186e7618544888d7be0e0afac196f0819",
-    "README.md": "04179e89872d89a0b624d66b7d7c2e84df9512827932279850844212f981df6c",
+    "README.md": "007cbc3bc38d8f43f4aa10d7b82b417ade19e65b4a90f0718539340be499764b",
     "results/arithmetic/answer-17/completed.json": "7bbf7ab4d4d9bb4a760f20957348880ca738173394ca2cfd8984d2ab8404d078",
     "results/arithmetic/answer-17/inputs.json": "be4a57354ce2c57c92176cf74ace881ea305821af64ae9bb2287cd2fdc75e9e2",
     "results/arithmetic/answer-17/selected.pt": "b80ff6b2bbe6359895d578ccf8b797827491ec0a7902bd27c2fc85fc5dd7c610",

@@ -1,7 +1,7 @@
 """Distinguish total work, idealized makespan and an amortization identity.
 
 python budgeting.py
-Times are supplied scheduling examples, never measured GPU latencies.
+Times are declared scheduling examples, never measured GPU latencies.
 """
 import heapq
 import json

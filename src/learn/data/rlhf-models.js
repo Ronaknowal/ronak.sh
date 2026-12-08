@@ -42,20 +42,24 @@ export function referenceTerms(
   rewards = [1, 0.4, -0.2],
   beta = 0.5,
 ) {
-  if (policy.some((value) => value < 0) || Math.abs(sum(policy) - 1) > 1e-9)
+  // Masses below this tolerance are floating-point residue (1 − 0.7 − 0.3 is 5.6e−17), not support.
+  const tiny = 1e-12;
+  if (policy.some((value) => value < -tiny) || Math.abs(sum(policy) - 1) > 1e-9)
     return { valid: false, reason: 'Current probabilities must be nonnegative and sum to one.' };
   if (reference.some((value) => value < 0) || Math.abs(sum(reference) - 1) > 1e-9)
     return { valid: false, reason: 'Reference probabilities must form a distribution.' };
-  const unsupported = policy.some((value, i) => value > 0 && reference[i] === 0);
-  const ratios = policy.map((value, i) => (value === 0 ? null : Math.log(value / reference[i])));
-  const contributions = policy.map((value, i) => (value === 0 ? 0 : value * ratios[i]));
-  const rewardParts = policy.map((value, i) => value * rewards[i]);
-  const kl = unsupported ? Infinity : sum(contributions);
+  const absent = policy.map((value) => value <= tiny);
+  const unsupported = policy.findIndex((value, i) => !absent[i] && reference[i] <= tiny);
+  const ratios = policy.map((value, i) => (absent[i] ? null : Math.log(value / reference[i])));
+  const contributions = policy.map((value, i) => (absent[i] ? 0 : value * ratios[i]));
+  const rewardParts = policy.map((value, i) => (absent[i] ? 0 : value * rewards[i]));
+  const kl = unsupported >= 0 ? Infinity : sum(contributions);
   return {
-    valid: !unsupported,
-    reason: unsupported
-      ? 'Positive current mass on zero reference support gives infinite KL.'
-      : null,
+    valid: unsupported < 0,
+    reason:
+      unsupported >= 0
+        ? `Response ${responses[unsupported].id} has current mass ${Number(policy[unsupported].toFixed(6))} but reference mass 0, so the KL is infinite.`
+        : null,
     policy,
     reference,
     rewards,

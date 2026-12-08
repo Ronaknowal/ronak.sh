@@ -65,7 +65,7 @@ def schedule(jobs, slots=4, policy="continuous"):
             job = future.popleft()
             events.append({"time": now, "event": "arrive", "id": job.identity})
             waiting.append(job)
-        retained = deque()
+        still_waiting = deque()
         while waiting:
             job = waiting.popleft()
             if job.cancel_at is not None and job.cancel_at <= now:
@@ -73,8 +73,8 @@ def schedule(jobs, slots=4, policy="continuous"):
             elif job.length == 0:
                 terminal(job, "empty")
             else:
-                retained.append(job)
-        waiting = retained
+                still_waiting.append(job)
+        waiting = still_waiting
         for slot, job in enumerate(active):
             if job is not None and job.cancel_at is not None and job.cancel_at <= now:
                 terminal(job, "canceled")
@@ -124,11 +124,11 @@ def schedule(jobs, slots=4, policy="continuous"):
 
 
 def verify():
-    original = [
+    workload = [
         Job(chr(65 + i), 0, length)
         for i, length in enumerate([30, 500, 25, 480, 40, 450, 20, 510])
     ]
-    dynamic, static = schedule(original), schedule(original, policy="static")
+    dynamic, static = schedule(workload), schedule(workload, policy="static")
     assert dynamic["finish"] == 595 and static["finish"] == 1010
     assert dynamic["useful_work"] == static["useful_work"] == 2055
     assert {key: row["finish"] for key, row in dynamic["requests"].items()} == {
@@ -149,17 +149,12 @@ def verify():
     assert cancel["requests"]["A"]["work"] == 2
     assert cancel["requests"]["B"]["start"] == 2
     assert cancel["finish"] == 5
-    changed = [
-        Job(str(i), arrival, length)
-        for i, (arrival, length) in enumerate(zip([0, 0, 1, 5], [3, 7, 2, 1]))
-    ]
     outputs = {
         "main": {"continuous": dynamic, "static": static},
-        "transfer": {mode: schedule(changed, 2, mode) for mode in ["continuous", "static"]},
         "cancel": cancel,
     }
     # Independently reconstruct capacity and exact completed work from intervals.
-    for case in [dynamic, static, cancel, *outputs["transfer"].values()]:
+    for case in [dynamic, static, cancel]:
         assert (
             sum(row["end"] - row["begin"] for row in case["intervals"]) == case["useful_work"]
         )

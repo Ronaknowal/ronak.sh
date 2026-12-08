@@ -1,0 +1,30 @@
+{
+ "controlGap_390": {
+  "controls": 178,
+  "maxGap": 833,
+  "over_one_screen": 0
+ },
+ "controlGap_1280": {
+  "controls": 174,
+  "maxGap": 852,
+  "over_one_screen": 0
+ },
+ "svg390": {
+  "drawings": 31,
+  "minLabelPx": 12.64,
+  "labelsOutsideViewBox": 0,
+  "pageErrors": 0
+ },
+ "labelcheck390": "0 issues in all labs (labelcheck16.cjs)",
+ "textscan": {
+  "390": "1 at-punct split (boxed LaTeX code literal), 0 mid-word",
+  "768": "1 at-punct split, 0 mid-word",
+  "selectsCut": 0
+ },
+ "note": "Measured on dist-fix-llm20, Edge with 32 px default font. control-gap-check.cjs measures each control against the nearest edge of each changed drawing, readout, table, bar group, token strip or text block.",
+ "controlGap_768": {
+  "controls": 174,
+  "maxGap": 797,
+  "over_one_screen": 0
+ }
+}

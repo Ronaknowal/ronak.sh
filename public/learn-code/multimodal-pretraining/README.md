@@ -14,7 +14,7 @@ python multimodal_interfaces.py
 
 `clip_library.py` also saves the complete CLIP checkpoint, tokenizer and image
 processor beside its output report. `CLIPModel.from_pretrained` reloads that
-local directory and checks the same fixture's logits. It does not download a
+local directory and checks the same test batch's logits. It does not download a
 checkpoint with that name.
 
 ## What each program owns
@@ -47,24 +47,24 @@ Source: E. Alpaydin and C. Kaynak, *Optical Recognition of Handwritten Digits*
 https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits,
 licensed CC BY 4.0. DOI: https://doi.org/10.24432/C50P49.
 The English captions `digit zero` through `digit nine` are this lesson's
-authored transformations of the supplied class labels. Pixel scaling by 1/16,
+captions, written from the dataset's class labels. Pixel scaling by 1/16,
 subset selection and image controls are also lesson transformations.
 
 All 1,797 source rows have distinct exact pixel hashes; no conflicting-label
 groups were found. Take the first 100 unique source rows per class, shuffle
 within class with `np.random.default_rng(17)`, and assign 60 fit, 20 development,
-20 assessment. Preserve original source indices. Thus 1,000 rows are used and
+20 assessment. Keep the source indices. Thus 1,000 rows are used and
 797 are unused. Writer independence is not established. Earlier lessons use
 this public dataset; this local assessment is not a fresh benchmark.
 
 Every batch samples one fit image per class using a separate RNG seeded 23.
 Caption identity is the class name, so text-to-image gallery relevance uses
-class labels rather than requiring one arbitrary original pair ID. Changing
+class labels rather than requiring one arbitrary pair ID. Changing
 to arbitrary repeated-class batches requires reconsidering the target relation.
 
 ## Fixed experiment and actual results
 
-Both runs use model seed 17, 400 optimizer updates and recorded checkpoints
+Both runs use model seed 17, 400 optimizer updates and saved checkpoints
 0/50/100/200/300/400. This duration was fixed before fitting; assessment results
 did not select a checkpoint. Both use AdamW with weight decay 0.01 and bound the
 log scale to `[0, ln 100]` after each update. Initial scale is 2.
@@ -85,17 +85,17 @@ words + EOS with maximum 8 positions; learning rate 0.001.
 | Mean first-relevant rank |1|1|
 
 The fit-only nearest-centroid baseline gets 185/200 assessment images correct.
-The shuffle retains the target class for 12/200 rows. Its classification
+The shuffle keeps the target class for 12/200 rows. Its classification
 accuracy need not equal that count because predictions can be wrong on the
 moved image. Blank images get one constant predicted class, yielding 20/200
 on this balanced set. Neither control establishes a general visual-reasoning
-claim. The original and edited pixel scores are also retained.
+claim. The unedited and edited pixel scores are also saved.
 
-The library returned-loss comparison and save/reload fixture-logit comparison
-both have maximum absolute difference 0 in the recorded run. The programs
-retain all predictions, source IDs and recorded checkpoints, not just means.
+The library returned-loss comparison and save/reload test-batch logit comparison
+both have maximum absolute difference 0 in the saved run. The programs
+keep all predictions, source IDs and checkpoints, not just means.
 The scratch JSON includes every fitted weight, caption vector and assessment
-pixel array used by browser inference. The library JSON reports a recorded
+pixel array used by browser inference. The library JSON reports a measured
 native experiment; the browser does not execute the CLIP Transformer.
 
 ## Tested environment and boundaries
@@ -105,7 +105,14 @@ The isolated Transformers 5.17.0 environment used PyTorch 2.14.0+cpu,
 NumPy 2.5.3 and scikit-learn 1.9.1. Its `CLIPImageProcessor` used the library's
 PIL fallback because torchvision was absent; the program verifies the resulting
 pixels exactly equal the intended measurement/16 tensors. These are actual
-recorded environments, not a claim that every earlier version has the same API.
+measured environments, not a claim that every earlier version has the same API.
+
+`multimodal_interfaces.py` builds a randomly initialized miniature LLaVA. Its
+absolute loss (3.665634394) and projector gradient norm (2.720619) were
+measured with Transformers 5.17.0; other Transformers versions initialize the
+miniature differently and print different values. The equality of the library
+loss and the explicit shifted cross-entropy is the check that holds across
+versions.
 
 Norms at or below 1e−12 are outside the explicit cosine mechanism contract.
 Torch's normalization epsilon fallback is not a semantic direction at zero.

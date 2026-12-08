@@ -296,6 +296,7 @@ export function TopologicalDependencyLab() {
   const [order, setOrder] = useState([]);
   const state = dependencyState(6, editor.edges, order);
   const cycleEdges = state.cycle ? state.cycle.slice(1).map((vertex, index) => editor.edges.find(edge => edge.u === state.cycle[index] && edge.v === vertex).id) : [];
+  const hasBackEdge = editor.edges.some(edge => edge.u === 4 && edge.v === 2);
   const status = vertex => order.includes(vertex) ? 'emitted' : state.ready.includes(vertex) ? 'ready' : 'waiting';
   const vertexClass = GRAPH_LABELS.map((_, vertex) => ({ emitted: 'is-emitted', ready: 'is-pending', waiting: '' })[status(vertex)]);
   return <LabSection title="Topological order: choose among jobs whose prerequisites are done">
@@ -306,10 +307,11 @@ export function TopologicalDependencyLab() {
       <button type="button" disabled={!order.length} onClick={() => setOrder(order.slice(0, -1))}>Undo</button>
       <button type="button" disabled={!order.length} onClick={() => setOrder([])}>Restart</button>
       <button type="button" onClick={() => {
-        editor.setDraft(DEPENDENCY_CYCLE_TEXT);
-        editor.apply(DEPENDENCY_CYCLE_TEXT);
+        const text = hasBackEdge ? editor.edges.filter(edge => !(edge.u === 4 && edge.v === 2)).map(edge => `${label(edge.u)} ${label(edge.v)}`).join('\n') : DEPENDENCY_CYCLE_TEXT;
+        editor.setDraft(text);
+        editor.apply(text);
         setOrder([]);
-      }}>Add E→C</button>
+      }}>{hasBackEdge ? 'Remove E→C' : 'Add E→C'}</button>
     </div>
     <p className="wg-live" role="status">{state.complete ? 'Complete: every dependency points forward in the output.' : state.cycle ? `No job is ready. Cycle witness: ${state.cycle.map(label).join(' → ')}. Still waiting: ${state.remaining.map(label).join(', ')}; waiting does not mean on the cycle.` : `Ready now: ${state.ready.map(label).join(', ')}. Each has no remaining prerequisite.`}</p>
     <p className="wg-readout">Output so far{order.length ? ':' : ': empty.'}</p>

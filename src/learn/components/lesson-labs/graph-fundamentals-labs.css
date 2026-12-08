@@ -80,3 +80,7 @@
   .graph-fundamentals-lesson .gf-value-matrix td,.graph-fundamentals-lesson .gf-value-matrix th { padding:.3rem .2rem; }
   .graph-fundamentals-lesson .gf-value-matrix thead th { white-space:normal; }
 }
+/* Narrow-viewport containment */
+.graph-fundamentals-lesson p, .graph-fundamentals-lesson li { overflow-wrap: break-word; }
+.graph-fundamentals-lesson .flow-controls > label { min-width: 0; max-width: 100%; }
+.graph-fundamentals-lesson .flow-controls select { min-width: 0; max-width: 100%; }

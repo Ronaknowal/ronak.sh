@@ -2,8 +2,8 @@
 
 These programs accompany **KV-Cache & Memory Management**. Keep the extracted
 files together. No program in the lesson requires training. The copied
-`tiny_causal_lm.py` includes its original training command, but the cache adapter
-imports its class without invoking that command.
+`tiny_causal_lm.py` still contains its training command from the prerequisite
+lesson, but the cache adapter imports its class without invoking that command.
 
 ## Finite examples
 
@@ -46,8 +46,8 @@ uses only that directory and `local_files_only=True`.
 `native_cache.py` runs full-prefix, DynamicCache and StaticCache comparisons,
 chunked append, reset, poisoned unused slots and left-padding cases. It reports
 pass/fail counts at an unchanged `atol=rtol=2e-4`. A false tolerance flag is a
-failed numerical criterion, even if top-choice IDs agree. The supplied study
-retains such FP32 failures. A separate same-weight FP64 diagnostic supports a
+failed numerical criterion, even if top-choice IDs agree. The saved study
+results include such FP32 failures. A separate same-weight FP64 diagnostic supports a
 floating-point explanation for the tested short prefix; it is not a blanket
 guarantee for all future cases.
 
@@ -59,14 +59,14 @@ python cache_study.py run --model model-cache --record my-protocol.json --output
 ```
 
 Preparing verifies source/model identities and selects the first 104 token IDs
-of the supplied Alice training-text file; it does not run model inference.
+of the bundled Alice training-text file; it does not run model inference.
 Running loads one FP32 CPU model and compares prompt lengths 8, 32 and 96.
 Every arm computes one vocabulary-logit row per call. Timing teacher-forces
 the same seven next IDs after prefill. Each arm/length has one warmup and five
-recorded repetitions with a rotating arm order. Greedy output is a separate
+measured repetitions with a rotating arm order. Greedy output is a separate
 eight-ID comparison with no early stop on EOS.
 
-Keep new records separate from the supplied `study-protocol.json` and
+Keep your own records separate from the bundled `study-protocol.json` and
 `study-results.json`. The program refuses existing record/output paths. A run
 failure is meaningful evidence: preserve the terminal message and any existing
 files before deciding which affected operation to retry. Timings vary with the
@@ -77,7 +77,7 @@ execution, serving throughput or model quality.
 
 - `cache_trace.py`: hand-computable Q/K/V projections, append and SDPA bridge.
 - `grouped_attention_cache.py`: exact prerequisite projected attention/cache source.
-- `cached_decoder.py`: new per-layer cached inference and greedy generation adapter.
+- `cached_decoder.py`: per-layer cached inference and greedy generation adapter.
 - `tiny_causal_lm.py`: exact prerequisite complete decoder; import its class here.
 - `native_cache.py`: current library calls, cache observations and comparison counts.
 - `cache_study.py`: prospective selection, matching calls, timing and saved outcomes.
@@ -86,9 +86,9 @@ execution, serving throughput or model quality.
 - `paged_storage.py`: finite block allocation, address translation, release and gather.
 - `cache_precision.py`: real packed 4/8-bit payload, metadata, reconstruction and attention error.
 - `latent_cache.py`: content projection absorption and a noncommuting rotation.
-- `alice-train.txt`, `alice-provenance.json`: supplied public-domain text and exact provenance.
-- `study-protocol.json`, `study-results.json`: recorded workload and all measured observations.
-- `native-diagnosis.json`, `study-first-failure.json`: retained numerical failure and bounded diagnosis.
+- `alice-train.txt`, `alice-provenance.json`: public-domain text and its exact source.
+- `study-protocol.json`, `study-results.json`: the timed workload and all measured observations.
+- `native-diagnosis.json`: FP32 chunk comparisons that fail the tolerance, and the same-weight FP64 diagnosis.
 
 The page allocator is an inspectable reference, not a GPU PagedAttention kernel.
 The quantizer uses a simple grouping rule, not a KIVI implementation. The latent

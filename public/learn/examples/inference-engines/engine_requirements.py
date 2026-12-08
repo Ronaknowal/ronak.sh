@@ -37,12 +37,12 @@ def validate_manifest(manifest, source_root=None):
             raise ValueError(f'{key}: URL must identify the exact source commit')
         relative = Path(nonempty(source.get('saved_path'), 'saved source path'))
         if relative.is_absolute() or '..' in relative.parts:
-            raise ValueError('source path must stay within supplied source root')
+            raise ValueError('source path must stay within the given source root')
         if source_root is not None:
             root = Path(source_root).resolve()
             actual = (root/relative).resolve()
             if not actual.is_relative_to(root):
-                raise ValueError('source path escaped supplied root')
+                raise ValueError('source path escaped the given source root')
             if hashlib.sha256(actual.read_bytes()).hexdigest() != source['sha256']:
                 raise ValueError(f'{key}: saved source hash mismatch')
             checked.append(key)
@@ -82,9 +82,9 @@ def validate_manifest(manifest, source_root=None):
                 observation = claim.get('observation', {})
                 if not isinstance(observation, dict):
                     raise ValueError('observation must be an object')
-                nonempty(observation.get('path'), 'observation receipt')
+                nonempty(observation.get('path'), 'observation record')
                 if not re.fullmatch(r'[0-9a-f]{64}', observation.get('sha256','')):
-                    raise ValueError('observed status needs an exact receipt identity')
+                    raise ValueError('observed status needs an exact observation identity')
     return {'saved_source_hashes_verified': checked,
             'verification': 'local bytes checked' if source_root is not None else 'pin metadata only'}
 

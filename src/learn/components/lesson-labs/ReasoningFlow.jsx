@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import * as M from '../../data/reasoning-models.js';
 import './reasoning-flow.css';
 
@@ -118,12 +118,28 @@ export function ReasoningScroll({ label, children }) {
   const [overflow, setOverflow] = useState(false);
   useEffect(() => {
     const node = reference.current;
-    const measure = () => setOverflow(node.scrollWidth > node.clientWidth + 1);
+    const measure = () => {
+      // Display equations shrink (down to 0.55 of their size) to fit narrow columns before scrolling.
+      const display = node.querySelector('.katex-display');
+      if (display) {
+        display.style.fontSize = '';
+        let factor = 1;
+        for (let k = 0; k < 4 && factor > 0.55 && node.scrollWidth > node.clientWidth + 1; k += 1) {
+          factor = Math.max(0.55, factor * (node.clientWidth / node.scrollWidth) * 0.98);
+          display.style.fontSize = `${factor}em`;
+        }
+      }
+      setOverflow(node.scrollWidth > node.clientWidth + 1);
+    };
     const resize = new ResizeObserver(measure);
     resize.observe(node);
     if (node.firstElementChild) resize.observe(node.firstElementChild);
     const changes = new MutationObserver(measure);
-    changes.observe(node, { subtree: true, childList: true, characterData: true });
+    changes.observe(node, {
+      subtree: true,
+      childList: true,
+      characterData: true,
+    });
     const visible = new IntersectionObserver(measure);
     visible.observe(node);
     document.fonts?.addEventListener('loadingdone', measure);
@@ -156,10 +172,45 @@ export function ReasoningScroll({ label, children }) {
   );
 }
 
+// A table that turns each row into a labelled card when its columns cannot fit the column width.
 export function ReasoningTable({ caption, headers, rows }) {
+  const shell = useRef(null);
+  const [cards, setCards] = useState(false);
+  const needed = useRef(0);
+  useLayoutEffect(() => {
+    const node = shell.current;
+    if (!node || cards) return;
+    const table = node.querySelector('table');
+    if (table && table.scrollWidth > node.clientWidth + 1) {
+      needed.current = table.scrollWidth;
+      setCards(true);
+    }
+  });
+  useEffect(() => {
+    const node = shell.current;
+    const resize = new ResizeObserver(() => {
+      if (!node) return;
+      setCards((current) => {
+        if (current && node.clientWidth >= needed.current) return false;
+        if (!current) {
+          const table = node.querySelector('table');
+          if (table && table.scrollWidth > node.clientWidth + 1) {
+            needed.current = table.scrollWidth;
+            return true;
+          }
+        }
+        return current;
+      });
+    });
+    resize.observe(node);
+    return () => resize.disconnect();
+  }, []);
+  const [all, setAll] = useState(false);
+  const long = rows.length > 12;
+  const shown = long && !all ? rows.slice(0, 8) : rows;
   return (
-    <ReasoningScroll label={caption}>
-      <table className="reasoning-table">
+    <div ref={shell} className="reasoning-table-shell">
+      <table className={`reasoning-table${cards ? ' reasoning-table--cards' : ''}`}>
         <caption>{caption}</caption>
         <thead>
           <tr>
@@ -171,16 +222,26 @@ export function ReasoningTable({ caption, headers, rows }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, i) => (
+          {shown.map((row, i) => (
             <tr key={i}>
               {row.map((cell, j) => (
-                <td key={j}>{cell}</td>
+                <td key={j} data-label={headers[j]}>
+                  {cell}
+                </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
-    </ReasoningScroll>
+      {long && (
+        <p className="reasoning-table-more">
+          Showing {shown.length} of {rows.length} rows.{' '}
+          <button type="button" className="reasoning-retry" onClick={() => setAll(!all)}>
+            {all ? 'Show first 8 rows' : `Show all ${rows.length} rows`}
+          </button>
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -190,7 +251,7 @@ function SVG({ width = 600, height, label, children }) {
     <ReasoningScroll label={label}>
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        style={{ width: `${width / 16}rem`, height: `${height / 16}rem` }}
+        style={{ width: '100%', maxWidth: `${width / 16}rem`, height: 'auto' }}
         role="img"
         aria-label={label}
       >
@@ -267,7 +328,10 @@ function TokenRow({ values, masks, colour = '#e7bb72' }) {
       {values.map((value, i) => (
         <span
           key={i}
-          style={{ borderColor: colour, color: masks && !masks[i] ? '#aaa' : colour }}
+          style={{
+            borderColor: colour,
+            color: masks && !masks[i] ? '#aaa' : colour,
+          }}
           className={masks && !masks[i] ? 'reasoning-token--padding' : ''}
         >
           {value}
@@ -324,7 +388,6 @@ export function ExpressionTree() {
 }
 
 export function ExposedEvidence() {
-  const [selected, setSelected] = useState('0');
   const responses = ['sum = 5; answer = 15', 'sum = 6; answer = 15', 'answer = 15'];
   return (
     <Figure id="D02" label="Same final answer with different exposed evidence">
@@ -332,11 +395,7 @@ export function ExposedEvidence() {
         {responses.map((text, i) => {
           const checked = M.checkTrace(2, 3, 3, text);
           return (
-            <div
-              key={text}
-              className={Number(selected) === i ? 'reasoning-selected' : ''}
-              style={{ '--identity': hues[i] }}
-            >
+            <div key={text} style={{ '--identity': hues[i] }}>
               <p>
                 <strong>Response {i + 1}</strong> <code>{text}</code>
               </p>
@@ -357,68 +416,138 @@ export function ExposedEvidence() {
           );
         })}
       </div>
-      <Controls reset={() => setSelected('0')}>
-        <Select
-          label="Outline response"
-          value={selected}
-          onChange={setSelected}
-          options={responses.map((_, i) => [String(i), `Response ${i + 1}`])}
-        />
-      </Controls>
     </Figure>
   );
 }
 
-function PrefixBranches({ state, sampled = false }) {
-  const root = sampled ? state.nodes[0].sampled : state.probabilities[0];
+// Shorten a segment so it starts and stops at the rims of the circles it joins.
+function rim(x1, y1, x2, y2, r1, r2) {
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const ux = (x2 - x1) / length;
+  const uy = (y2 - y1) / length;
+  return {
+    x1: x1 + ux * r1,
+    y1: y1 + uy * r1,
+    x2: x2 - ux * r2,
+    y2: y2 - uy * r2,
+  };
+}
+
+const treeLeafY = (i, j) => 64 + (i * 3 + j) * 42 + i * 10;
+
+/**
+ * The whole nine-path language as one tree: prompt → three sums → nine answers.
+ * rootText(i) labels sum i's edge probability; columnA/columnB print two values per leaf.
+ */
+function NineTree({
+  label,
+  root,
+  child,
+  rewards,
+  rootText = (i) => f(root[i], 3),
+  columnA = (i, j) => f(child[i][j], 3),
+  columnB = (i, j) => f(root[i] * child[i][j], 4),
+  headerA = 'answer p',
+  headerB = 'path mass',
+  highlight = null,
+}) {
+  const rootY = treeLeafY(1, 1);
+  const dim = (i, j) => (highlight === null || highlight === i * 3 + j ? 1 : 0.6);
+  const dimSum = (i) => (highlight === null || Math.floor(highlight / 3) === i ? 1 : 0.6);
+  const width = (on) => (on ? 3 : 1.5);
   return (
-    <div className="reasoning-branches">
-      {M.sums.map((sum, i) => (
-        <div key={sum}>
-          <p style={{ color: hues[i] }}>
-            Path {String.fromCharCode(65 + i)} · sum {sum}: root mass {f(root[i])}
-          </p>
-          <SVG width={310} height={380} label={`Prefix branch for sum ${sum}`}>
-            <text x={155} y={23} textAnchor="middle">
-              prompt (2+3)×3
-            </text>
-            <Wire x1={155} y1={33} x2={155} y2={96} colour={hues[i]} dashed={root[i] === 0} />
-            <text x={183} y={70}>
-              {f(root[i], 3)}
-            </text>
-            <g transform="translate(0, 100)">
-              <Circle x={155} y={35} value={sum} colour={hues[i]} />
-              {M.answers.map((answer, j) => {
-                const x = 45 + j * 110;
-                const p = sampled ? state.nodes[i + 1].sampled[j] : state.probabilities[i + 1][j];
-                return (
-                  <g key={answer}>
-                    <Wire
-                      x1={155}
-                      y1={62}
-                      x2={x}
-                      y2={153}
-                      colour={hues[i]}
-                      dashed={p === 0 || root[i] === 0}
+    <SVG width={460} height={448} label={label}>
+      <text x={40} y={26} textAnchor="middle">
+        prompt
+      </text>
+      <text x={150} y={26} textAnchor="middle">
+        sum
+      </text>
+      <text x={232} y={26} textAnchor="middle">
+        answer
+      </text>
+      <text x={276} y={26}>
+        {headerA}
+      </text>
+      <text x={368} y={26}>
+        {headerB}
+      </text>
+      {M.sums.map((sum, i) => {
+        const sy = treeLeafY(i, 1);
+        const edge = rim(40, rootY, 150, sy, 11, 21);
+        return (
+          <g key={sum}>
+            <line
+              {...edge}
+              opacity={dimSum(i)}
+              stroke={hues[i]}
+              strokeWidth={width(highlight !== null && dimSum(i) === 1)}
+              strokeDasharray={root[i] === 0 ? '5 4' : undefined}
+              className="reasoning-wire"
+            />
+            {M.answers.map((answer, j) => {
+              const ly = treeLeafY(i, j);
+              const leafEdge = rim(150, sy, 232, ly, 19, rewards[i * 3 + j] ? 26 : 20);
+              return (
+                <g key={answer} opacity={dim(i, j)}>
+                  <line
+                    {...leafEdge}
+                    stroke={hues[i]}
+                    strokeWidth={width(highlight === i * 3 + j)}
+                    strokeDasharray={child[i][j] === 0 || root[i] === 0 ? '5 4' : undefined}
+                    className="reasoning-wire"
+                  />
+                  {rewards[i * 3 + j] ? (
+                    <circle
+                      cx={232}
+                      cy={ly}
+                      r={22}
+                      fill="none"
+                      stroke="#e7bb72"
+                      strokeWidth={2.5}
                     />
-                    <text x={x} y={123} textAnchor="middle" className="reasoning-label-backed">
-                      {f(p, 3)}
-                    </text>
-                    <Circle x={x} y={178} value={answer} colour={hues[i]} />
-                    <text x={x} y={230} textAnchor="middle">
-                      {f(root[i] * p, 4)}
-                    </text>
-                  </g>
-                );
-              })}
-              <text x={155} y={268} textAnchor="middle">
-                path mass, then fixed EOS (1)
-              </text>
-            </g>
-          </SVG>
-        </div>
-      ))}
-    </div>
+                  ) : null}
+                  <circle cx={232} cy={ly} r={17} fill="#171717" stroke={hues[i]} strokeWidth={2} />
+                  <text x={232} y={ly + 6} textAnchor="middle" style={{ fill: hues[i] }}>
+                    {answer}
+                  </text>
+                  <text x={276} y={ly + 6} style={{ fill: hues[i] }}>
+                    {columnA(i, j)}
+                  </text>
+                  <text x={368} y={ly + 6}>
+                    {columnB(i, j)}
+                  </text>
+                </g>
+              );
+            })}
+            <circle cx={150} cy={sy} r={18} fill="#171717" stroke={hues[i]} strokeWidth={2} />
+            <text x={150} y={sy + 6} textAnchor="middle" style={{ fill: hues[i] }}>
+              {sum}
+            </text>
+            <text
+              x={150}
+              y={i === 0 ? sy - 30 : sy + 42}
+              textAnchor="middle"
+              className="reasoning-label-backed"
+              style={{ fill: hues[i] }}
+            >
+              {rootText(i)}
+            </text>
+          </g>
+        );
+      })}
+      <circle cx={40} cy={rootY} r={10} fill="#e7bb72" />
+    </SVG>
+  );
+}
+
+function TreeKey({ reward = false, children }) {
+  return (
+    <p className="reasoning-tree-key">
+      Prompt (2+3)×3 at the left. The number beside each sum is its root probability; a path mass is
+      root probability × answer probability, followed by a fixed EOS with probability 1.
+      {reward ? ' Leaves ringed in amber receive reward 1.' : ''} {children}
+    </p>
   );
 }
 
@@ -427,8 +556,13 @@ export function ConditionalTree() {
   const state = M.tree(offset);
   return (
     <Figure id="D03" label="Conditional prefix probabilities">
-      <PrefixBranches state={state} />
-      <p>All nine terminal masses sum to {f(M.total(state.paths.map((p) => p.probability)))}.</p>
+      <TreeKey />
+      <NineTree
+        label="Nine-path prefix tree with conditional probabilities and path masses"
+        root={state.probabilities[0]}
+        child={state.probabilities.slice(1)}
+        rewards={state.paths.map(() => 0)}
+      />
       <Controls reset={() => setOffset(0)}>
         <NumberField
           label="Sum-5 root logit offset"
@@ -438,6 +572,11 @@ export function ConditionalTree() {
           onChange={setOffset}
         />
       </Controls>
+      <p>
+        Root probabilities {vector(state.probabilities[0])}. Path “sum 5, answer 15” has mass{' '}
+        {f(state.paths[4].probability)}. All nine terminal masses sum to{' '}
+        {f(M.total(state.paths.map((p) => p.probability)))}.
+      </p>
     </Figure>
   );
 }
@@ -450,8 +589,7 @@ export function SharedDecoder() {
   const history = [...inputs, ...['SUM', 5].slice(0, prefix)];
   return (
     <Figure id="D04" label="Shared decoder weights and separate prefix states">
-      <TokenRow values={history} colour={hues[Number(prompt)]} />
-      <SVG width={560} height={420} label="Causal decoder parameter and activation shapes">
+      <SVG width={470} height={440} label="Causal decoder parameter and activation shapes">
         <text x={15} y={28}>
           same token embedding: 99 × 48
         </text>
@@ -468,16 +606,16 @@ export function SharedDecoder() {
             />
           )),
         )}
-        <text x={196} y={79}>
+        <text x={180} y={79}>
           {history.length} token positions × 48
         </text>
         <Wire x1={100} y1={111} x2={100} y2={145} />
         {[0, 1].map((block) => (
           <g key={block} transform={`translate(0, ${block * 112})`}>
-            <text x={190} y={158}>
+            <text x={160} y={158}>
               causal block {block + 1}
             </text>
-            <text x={190} y={185}>
+            <text x={160} y={185}>
               attention → residual → MLP
             </text>
             {Array.from({ length: 6 }, (_, row) =>
@@ -497,16 +635,14 @@ export function SharedDecoder() {
             <Wire x1={75} y1={214} x2={75} y2={239} />
           </g>
         ))}
-        <text x={20} y={390}>
-          shared 48 × 99 output weights → 99 next-token logits
+        <text x={20} y={392}>
+          shared 48 × 99 output weights
+        </text>
+        <text x={20} y={422}>
+          → 99 next-token logits
         </text>
       </SVG>
-      <p>
-        Shape schematic: the arrays show representative cells, and each attention triangle shows the
-        first six positions. Cell colours show allowed causal positions, not measured attention
-        values. The same 66,528 parameters process either prefix. Each new token extends the
-        history.
-      </p>
+      <TokenRow values={history} colour={hues[Number(prompt)]} />
       <Controls
         reset={() => {
           setPrompt('0');
@@ -531,6 +667,12 @@ export function SharedDecoder() {
           onChange={setPrefix}
         />
       </Controls>
+      <p>
+        Shape schematic: the arrays show representative cells, and each attention triangle shows the
+        first six positions. Cell colours show allowed causal positions, not measured attention
+        values. The same 66,528 parameters process either prefix. Each emitted token extends the
+        history.
+      </p>
     </Figure>
   );
 }
@@ -580,6 +722,28 @@ export function TraceChecker() {
         Underlined names identify fields; amber integers are parsed values; neutral separators
         delimit the grammar.
       </p>
+      <Controls reset={() => select('valid')}>
+        <Select
+          label="Trace case"
+          value={preset}
+          onChange={select}
+          options={Object.keys(presets).map((key) => [
+            key,
+            {
+              valid: 'Valid derivation',
+              false: 'False sum',
+              malformed: 'Incomplete text',
+              cap: 'No EOS',
+              direct: 'No displayed sum',
+            }[key],
+          ])}
+        />
+        <label className="reasoning-field">
+          Response text
+          <input type="text" value={text} onChange={(e) => setText(e.target.value)} />
+        </label>
+        <Toggle label="Actual EOS emitted" value={eos} onChange={setEos} />
+      </Controls>
       <ReasoningTable
         caption="Separate checker outputs"
         headers={['Operation', 'Observed value', 'Result']}
@@ -610,28 +774,6 @@ export function TraceChecker() {
           ['Training reward', 'final correct AND actual EOS', checked.reward],
         ]}
       />
-      <Controls reset={() => select('valid')}>
-        <Select
-          label="Trace case"
-          value={preset}
-          onChange={select}
-          options={Object.keys(presets).map((key) => [
-            key,
-            {
-              valid: 'Valid derivation',
-              false: 'False sum',
-              malformed: 'Incomplete text',
-              cap: 'No EOS',
-              direct: 'No displayed sum',
-            }[key],
-          ])}
-        />
-        <label className="reasoning-field">
-          Response text
-          <input type="text" value={text} onChange={(e) => setText(e.target.value)} />
-        </label>
-        <Toggle label="Actual EOS emitted" value={eos} onChange={setEos} />
-      </Controls>
     </Figure>
   );
 }
@@ -641,6 +783,27 @@ export function ProbabilityContributions() {
   const state = M.tree(0, strict);
   return (
     <Figure id="D06" label="Path probability times reward">
+      <TreeKey reward />
+      <NineTree
+        label="Nine-path tree with rewarded leaves ringed"
+        root={state.probabilities[0]}
+        child={state.probabilities.slice(1)}
+        rewards={state.paths.map((p) => p.reward)}
+        columnA={(i, j) => f(state.paths[i * 3 + j].probability, 4)}
+        columnB={(i, j) => {
+          const path = state.paths[i * 3 + j];
+          return path.reward ? `+${f(path.probability, 4)}` : '0';
+        }}
+        headerA="mass"
+        headerB="counted"
+      />
+      <Controls reset={() => setStrict(false)}>
+        <Toggle label="Require correct displayed sum" value={strict} onChange={setStrict} />
+      </Controls>
+      <p>
+        Expected reward J = {f(state.value)}: the sum of the masses of the ringed leaves. Changing
+        the reward rule changes which mass counts, not the policy.
+      </p>
       <ReasoningTable
         caption="Nine path contributions on a common probability scale"
         headers={['Path', 'Probability', 'Reward', 'Contribution']}
@@ -649,23 +812,27 @@ export function ProbabilityContributions() {
             {p.sum} → {p.answer}
           </span>,
           <span className="reasoning-probability-cell">
-            <i style={{ width: `${p.probability * 100}%`, background: hues[p.i] }} />
+            <i
+              style={{
+                width: `${p.probability * 100}%`,
+                background: hues[p.i],
+              }}
+            />
             {f(p.probability)}
           </span>,
           p.reward,
           <span className="reasoning-probability-cell">
-            <i style={{ width: `${p.probability * p.reward * 100}%`, background: hues[p.i] }} />
+            <i
+              style={{
+                width: `${p.probability * p.reward * 100}%`,
+                background: hues[p.i],
+              }}
+            />
             {f(p.probability * p.reward)}
           </span>,
         ])}
       />
-      <p>
-        Expected reward J = {f(state.value)}. Widths show probability on [0, 1]; the reward chooses
-        which mass counts.
-      </p>
-      <Controls reset={() => setStrict(false)}>
-        <Toggle label="Require correct displayed sum" value={strict} onChange={setStrict} />
-      </Controls>
+      <p>Table bar widths show probability on [0, 1].</p>
     </Figure>
   );
 }
@@ -675,26 +842,26 @@ export function ScoreCoordinates() {
   const [baseline, setBaseline] = useState(0);
   const state = M.tree();
   const selected = M.trajectoryScore(state, Number(path), baseline);
+  const signed = (v) => (Math.abs(v) < 1e-12 ? '0' : v > 0 ? `+${f(v, 3)}` : f(v, 3));
   return (
     <Figure id="D07" label="Selected trajectory score coordinates">
-      <p style={{ color: hues[selected.path.i] }}>
-        sum {selected.path.sum} → answer {selected.path.answer}; path probability{' '}
-        {f(selected.path.probability)}; reward {selected.path.reward}
+      <p className="reasoning-tree-key">
+        The sampled path is drawn bold. Beside each sum: its root score coordinate 1[k=j] − p
+        <sub>k</sub>. Leaf columns: the score coordinate of the answer logit at the visited sum node
+        (zero at unvisited nodes) and that coordinate × (reward − baseline).
       </p>
-      <ReasoningTable
-        caption="One-hot minus probability at every decision node"
-        headers={['Node', 'Probabilities', 'Score ∂logπ/∂logits', '(reward−baseline) × score']}
-        rows={state.probabilities.map((row, i) => [
-          i === 0 ? 'root' : `after sum ${M.sums[i - 1]}`,
-          vector(row),
-          vector(selected.score[i]),
-          vector(selected.weighted[i]),
-        ])}
+      <NineTree
+        label="Score coordinates on the nine-path tree for the sampled path"
+        root={state.probabilities[0]}
+        child={state.probabilities.slice(1)}
+        rewards={state.paths.map((p) => p.reward)}
+        highlight={Number(path)}
+        rootText={(i) => signed(selected.score[0][i])}
+        columnA={(i, j) => signed(selected.score[i + 1][j])}
+        columnB={(i, j) => signed(selected.weighted[i + 1][j])}
+        headerA="score"
+        headerB="weighted"
       />
-      <p>
-        Constant-baseline expected score contribution across all nine paths: 0. Unvisited
-        conditional rows are zero for this sample.
-      </p>
       <Controls
         reset={() => {
           setPath('4');
@@ -715,6 +882,25 @@ export function ScoreCoordinates() {
           onChange={setBaseline}
         />
       </Controls>
+      <p style={{ color: hues[selected.path.i] }}>
+        sum {selected.path.sum} → answer {selected.path.answer}; path probability{' '}
+        {f(selected.path.probability)}; reward {selected.path.reward}; root score{' '}
+        {vector(selected.score[0])}.
+      </p>
+      <ReasoningTable
+        caption="One-hot minus probability at every decision node"
+        headers={['Node', 'Probabilities', 'Score ∂logπ/∂logits', '(reward−baseline) × score']}
+        rows={state.probabilities.map((row, i) => [
+          i === 0 ? 'root' : `after sum ${M.sums[i - 1]}`,
+          vector(row),
+          vector(selected.score[i]),
+          vector(selected.weighted[i]),
+        ])}
+      />
+      <p>
+        Constant-baseline expected score contribution across all nine paths: 0. Unvisited
+        conditional rows are zero for this sample.
+      </p>
     </Figure>
   );
 }
@@ -731,20 +917,6 @@ export function GradientUpdate() {
         maximum={0.25}
         signed
       />
-      <ReasoningTable
-        caption="All logit coordinates and their changed probabilities"
-        headers={['Node', 'Old logits', 'Gradient', 'New probabilities']}
-        rows={before.logits.map((row, i) => [
-          i === 0 ? 'root' : `sum ${M.sums[i - 1]}`,
-          vector(row),
-          vector(before.gradient[i]),
-          vector(after.probabilities[i]),
-        ])}
-      />
-      <p>
-        Gradient ascent z ← z + {f(rate)}∇J. Expected reward {f(before.value)} → {f(after.value)};
-        new root mass {f(M.total(after.probabilities[0]))}.
-      </p>
       <Controls
         reset={() => {
           setRate(0.1);
@@ -754,6 +926,20 @@ export function GradientUpdate() {
         <NumberField label="Ascent step size" value={rate} min={0} max={0.5} onChange={setRate} />
         <Toggle label="Require correct displayed sum" value={strict} onChange={setStrict} />
       </Controls>
+      <p>
+        Gradient ascent z ← z + {f(rate)}∇J. Expected reward {f(before.value)} → {f(after.value)};
+        updated root mass {f(M.total(after.probabilities[0]))}.
+      </p>
+      <ReasoningTable
+        caption="All logit coordinates and their changed probabilities"
+        headers={['Node', 'Logits before', 'Gradient', 'Probabilities after']}
+        rows={before.logits.map((row, i) => [
+          i === 0 ? 'root' : `sum ${M.sums[i - 1]}`,
+          vector(row),
+          vector(before.gradient[i]),
+          vector(after.probabilities[i]),
+        ])}
+      />
     </Figure>
   );
 }
@@ -767,10 +953,6 @@ export function GroupComparison() {
   return (
     <Figure id="D09" label="Same-question group reward comparison">
       <TokenRow values={rewards.map((r, i) => `response ${i + 1}: ${r}`)} />
-      <p>
-        Group mean {f(state.mean)}; sample SD {f(state.standardDeviation)} (denominator G−1 = 3);
-        epsilon 0.0001.
-      </p>
       <Masses
         names={rewards.map((_, i) => `response ${i + 1}`)}
         values={state.advantages}
@@ -778,19 +960,6 @@ export function GroupComparison() {
         maximum={1}
         colours={['#e7bb72']}
       />
-      <ReasoningTable
-        caption="Separate reward comparison and binary-reference penalty"
-        headers={['Contribution', 'Value']}
-        rows={[
-          ['Centered standardized advantages', vector(state.advantages)],
-          ['Leave-one-out advantages', vector(state.loo)],
-          ['Binary forward-KL loss derivative', f(klGradient)],
-        ]}
-      />
-      <p>
-        The KL illustration uses current p=.8 and reference q=.5. Other optimizer terms are outside
-        this calculation; zero current reward advantage does not describe optimizer momentum.
-      </p>
       <Controls
         reset={() => {
           setPreset('mixed');
@@ -815,6 +984,23 @@ export function GroupComparison() {
           onChange={setBeta}
         />
       </Controls>
+      <p>
+        Group mean {f(state.mean)}; sample SD {f(state.standardDeviation)} (denominator G−1 = 3);
+        epsilon 0.0001.
+      </p>
+      <ReasoningTable
+        caption="Separate reward comparison and binary-reference penalty"
+        headers={['Contribution', 'Value']}
+        rows={[
+          ['Centered standardized advantages', vector(state.advantages)],
+          ['Leave-one-out advantages', vector(state.loo)],
+          ['Binary forward-KL loss derivative', f(klGradient)],
+        ]}
+      />
+      <p>
+        The KL illustration uses current p=.8 and reference q=.5. Other optimizer terms are outside
+        this calculation; zero current reward advantage does not describe optimizer momentum.
+      </p>
     </Figure>
   );
 }
@@ -849,17 +1035,6 @@ export function SignedClipping() {
         ))}
         <circle cx={35 + ((ratio - 0.2) / 1.8) * 370} cy={45} r={7} fill="#e7bb72" />
       </SVG>
-      <Masses
-        names={['r × A', 'clip(r) × A', 'selected minimum']}
-        values={[state.raw, state.bounded, state.objective]}
-        signed
-        maximum={4}
-        colours={['#83baff', '#c1a0ed', '#e7bb72']}
-      />
-      <p>
-        Maximize the minimum {f(state.objective)}. This illustration has no reference-KL term; the
-        reference bar is a separate policy role.
-      </p>
       <Controls
         reset={() => {
           setRatio(1);
@@ -881,6 +1056,17 @@ export function SignedClipping() {
           onChange={setAdvantage}
         />
       </Controls>
+      <p>
+        Maximize the minimum {f(state.objective)}. This illustration has no reference-KL term; the
+        reference bar is a separate policy role.
+      </p>
+      <Masses
+        names={['r × A', 'clip(r) × A', 'selected minimum']}
+        values={[state.raw, state.bounded, state.objective]}
+        signed
+        maximum={4}
+        colours={['#83baff', '#c1a0ed', '#e7bb72']}
+      />
     </Figure>
   );
 }
@@ -888,30 +1074,22 @@ export function SignedClipping() {
 export function SamplerSupport() {
   const [temperature, setTemperature] = useState(1);
   const [topP, setTopP] = useState(1);
-  const [fixture, setFixture] = useState('initial');
-  const state = M.sampledTree(temperature, topP, fixture === 'cut');
+  const [start, setStart] = useState('initial');
+  const state = M.sampledTree(temperature, topP, start === 'cut');
   return (
     <Figure id="D11" label="Temperature and nucleus support on the prefix tree">
-      <PrefixBranches state={state} sampled />
-      <ReasoningTable
-        caption="Full temperature-softmax and retained support"
-        headers={['Decision', 'Original mass', 'After nucleus', 'Retained mass']}
-        rows={state.nodes.map((node, i) => [
-          i === 0 ? 'root' : `sum ${M.sums[i - 1]}`,
-          vector(node.original),
-          vector(node.sampled),
-          f(node.mass),
-        ])}
+      <TreeKey reward>Dashed edges have zero probability under this sampler.</TreeKey>
+      <NineTree
+        label="Nine-path tree under the chosen temperature and nucleus sampler"
+        root={state.nodes[0].sampled}
+        child={state.nodes.slice(1).map((node) => node.sampled)}
+        rewards={state.paths.map((p) => Number(p.answer === 15))}
       />
-      <p>
-        Calculated sampled final-answer success: {f(state.success)}. Ghost edges have zero
-        probability under this sampler.
-      </p>
       <Controls
         reset={() => {
           setTemperature(1);
           setTopP(1);
-          setFixture('initial');
+          setStart('initial');
         }}
       >
         <NumberField
@@ -924,14 +1102,28 @@ export function SamplerSupport() {
         <NumberField label="Nucleus top-p" value={topP} min={0.1} max={1} onChange={setTopP} />
         <Select
           label="Root distribution"
-          value={fixture}
-          onChange={setFixture}
+          value={start}
+          onChange={setStart}
           options={[
             ['initial', 'Initial'],
-            ['cut', 'Useful path below cutoff'],
+            ['cut', 'Sum 5 unlikely'],
           ]}
         />
       </Controls>
+      <p>
+        Calculated sampled final-answer success: {f(state.success)}. Root sampling probabilities{' '}
+        {vector(state.nodes[0].sampled)}.
+      </p>
+      <ReasoningTable
+        caption="Full temperature-softmax and kept support"
+        headers={['Decision', 'Full-softmax mass', 'After nucleus', 'Kept mass']}
+        rows={state.nodes.map((node, i) => [
+          i === 0 ? 'root' : `sum ${M.sums[i - 1]}`,
+          vector(node.original),
+          vector(node.sampled),
+          f(node.mass),
+        ])}
+      />
     </Figure>
   );
 }
@@ -949,23 +1141,6 @@ export function GroupComposition() {
           <span key={i} style={{ flexBasis: `${v * 100}%`, background: hues[i] }} />
         ))}
       </div>
-      <ReasoningTable
-        caption="Exact independent group events"
-        headers={['Event', 'Probability']}
-        rows={['All fail', 'Mixed rewards', 'All succeed'].map((name, i) => [
-          <span style={{ color: hues[i] }}>{name}</span>,
-          values[i] === 0
-            ? '0'
-            : values[i] < 0.00001
-              ? values[i].toExponential(7)
-              : f(values[i], 8),
-        ])}
-      />
-      <p>
-        After zero successes in {trials} attempts, one-sided 95% upper bound:{' '}
-        {f(M.noSuccessUpper(trials), 8)}. Both calculations assume independent draws from one fixed
-        question and sampler.
-      </p>
       <Controls
         reset={() => {
           setP(0.1);
@@ -991,6 +1166,23 @@ export function GroupComposition() {
           onChange={setTrials}
         />
       </Controls>
+      <p>
+        After zero successes in {trials} attempts, one-sided 95% upper bound:{' '}
+        {f(M.noSuccessUpper(trials), 8)}. Both calculations assume independent draws from one fixed
+        question and sampler.
+      </p>
+      <ReasoningTable
+        caption="Exact independent group events"
+        headers={['Event', 'Probability']}
+        rows={['All fail', 'Mixed rewards', 'All succeed'].map((name, i) => [
+          <span style={{ color: hues[i] }}>{name}</span>,
+          values[i] === 0
+            ? '0'
+            : values[i] < 0.00001
+              ? values[i].toExponential(7)
+              : f(values[i], 8),
+        ])}
+      />
     </Figure>
   );
 }
@@ -998,7 +1190,11 @@ export function GroupComposition() {
 export function GenerationTimeline() {
   const [preset, setPreset] = useState('full');
   const [cap, setCap] = useState(5);
-  const cases = { full: [91, 5, 92, 15, 98], early: [92, 15, 98, 98, 98], cut: [91, 5, 92, 15] };
+  const cases = {
+    full: [91, 5, 92, 15, 98],
+    early: [92, 15, 98, 98, 98],
+    cut: [91, 5, 92, 15],
+  };
   const state = M.emitted(cases[preset], cap);
   return (
     <Figure id="D13" label="Prompt, emitted tokens, padding and cap">
@@ -1006,24 +1202,6 @@ export function GenerationTimeline() {
       <TokenRow values={['(', 2, '+', 3, ')', '×', 3, '=']} colour="#aaa" />
       <p>Completion IDs: 91 = SUM; 92 = ANSWER; 98 = EOS (also padding)</p>
       <TokenRow values={state.tokens} masks={state.mask} />
-      <ReasoningTable
-        caption="Generation history determines supervision"
-        headers={['Position', 'Token ID', 'Emitted mask', 'Role']}
-        rows={state.tokens.map((id, i) => [
-          i + 1,
-          id,
-          Number(state.mask[i]),
-          !state.mask[i] ? 'padding' : id === 98 ? 'actual EOS included' : 'emitted target',
-        ])}
-      />
-      <p>
-        Eight prompt positions; {state.count} emitted targets and{' '}
-        {state.tokens.length - state.count} padding positions in {state.tokens.length} completion
-        tensor positions. End event: {state.terminated ? 'actual EOS' : 'cap / supplied cutoff'}.
-        Final-only reward{' '}
-        {state.terminated && ((preset === 'full' && cap === 5) || preset === 'early') ? 1 : 0} for
-        the supplied trace.
-      </p>
       <Controls
         reset={() => {
           setPreset('full');
@@ -1031,12 +1209,12 @@ export function GenerationTimeline() {
         }}
       >
         <Select
-          label="Recorded token case"
+          label="Token case"
           value={preset}
           onChange={setPreset}
           options={[
-            ['full', 'Five-token derivation'],
-            ['early', 'Early direct answer'],
+            ['full', 'Full derivation'],
+            ['early', 'Direct answer'],
             ['cut', 'No EOS'],
           ]}
         />
@@ -1049,6 +1227,24 @@ export function GenerationTimeline() {
           onChange={setCap}
         />
       </Controls>
+      <p>
+        Eight prompt positions; {state.count} emitted targets and{' '}
+        {state.tokens.length - state.count} padding positions in {state.tokens.length} completion
+        tensor positions. End event: {state.terminated ? 'actual EOS' : 'no EOS before the cap'}.
+        Final-only reward{' '}
+        {state.terminated && ((preset === 'full' && cap === 5) || preset === 'early') ? 1 : 0} for
+        this trace.
+      </p>
+      <ReasoningTable
+        caption="Generation history determines supervision"
+        headers={['Position', 'Token ID', 'Emitted mask', 'Role']}
+        rows={state.tokens.map((id, i) => [
+          i + 1,
+          id,
+          Number(state.mask[i]),
+          !state.mask[i] ? 'padding' : id === 98 ? 'actual EOS included' : 'emitted target',
+        ])}
+      />
     </Figure>
   );
 }
@@ -1071,15 +1267,6 @@ export function ReductionWeights() {
           sum {f(length * value)} ÷ length {length} = {f(value)}
         </p>
       </div>
-      <ReasoningTable
-        caption="Different averaging operations on the same token contributions"
-        headers={['Reduction', 'Arithmetic', 'Value']}
-        rows={[
-          ['Mean sequence sum', `(2 + ${f(length * value)}) / 2`, f(state.sequence)],
-          ['Mean response mean', `(1 + ${f(value)}) / 2`, f(state.response)],
-          ['Pooled token mean', `(2 + ${f(length * value)}) / ${2 + length}`, f(state.pooled)],
-        ]}
-      />
       <Controls
         reset={() => {
           setLength(4);
@@ -1102,6 +1289,15 @@ export function ReductionWeights() {
           onChange={setValue}
         />
       </Controls>
+      <ReasoningTable
+        caption="Different averaging operations on the same token contributions"
+        headers={['Reduction', 'Arithmetic', 'Value']}
+        rows={[
+          ['Mean sequence sum', `(2 + ${f(length * value)}) / 2`, f(state.sequence)],
+          ['Mean response mean', `(1 + ${f(value)}) / 2`, f(state.response)],
+          ['Pooled token mean', `(2 + ${f(length * value)}) / ${2 + length}`, f(state.pooled)],
+        ]}
+      />
     </Figure>
   );
 }
@@ -1144,13 +1340,13 @@ function Recorded({ file, children }) {
   if (failed)
     return (
       <p role="alert">
-        The recorded observations could not load.{' '}
+        The saved observations could not load.{' '}
         <button className="reasoning-retry" type="button" onClick={() => setAttempt((n) => n + 1)}>
           Retry
         </button>
       </p>
     );
-  if (result === null) return <p role="status">Loading the recorded observations…</p>;
+  if (result === null) return <p role="status">Loading the saved observations…</p>;
   return children(result);
 }
 
@@ -1177,11 +1373,11 @@ function LinePlot({
   cursor,
 }) {
   const [inspected, setInspected] = useState(null);
-  const x = (value) => 72 + (value / xMaximum) * 460;
+  const x = (value) => 62 + (value / xMaximum) * 350;
   const y = (value) => 250 - ((value - minimum) / (maximum - minimum || 1)) * 190;
   return (
     <>
-      <SVG width={600} height={325} label={label}>
+      <SVG width={440} height={325} label={label}>
         {cursor !== undefined && (
           <line
             x1={x(cursor)}
@@ -1194,8 +1390,8 @@ function LinePlot({
         )}
         {[minimum, (minimum + maximum) / 2, maximum].map((tick) => (
           <g key={tick}>
-            <line x1={72} x2={532} y1={y(tick)} y2={y(tick)} stroke="#444" />
-            <text x={63} y={y(tick) + 5} textAnchor="end">
+            <line x1={62} x2={412} y1={y(tick)} y2={y(tick)} stroke="#444" />
+            <text x={54} y={y(tick) + 5} textAnchor="end">
               {f(tick, 3)}
             </text>
           </g>
@@ -1253,7 +1449,7 @@ function LinePlot({
               ))}
           </g>
         ))}
-        <text x={302} y={309} textAnchor="middle">
+        <text x={237} y={309} textAnchor="middle">
           {xLabel}
         </text>
       </SVG>
@@ -1264,6 +1460,78 @@ function LinePlot({
         </p>
       )}
     </>
+  );
+}
+
+function FamilyGrid({ partitions, family }) {
+  const cell = 30;
+  const left = 44;
+  const top = 58;
+  const owner = new Map();
+  partitions.forEach(([name, rows], index) =>
+    rows.forEach((row) => owner.set(row.family, { name, index, a: row.a, b: row.b })),
+  );
+  const letters = ['', 'D', 'T'];
+  return (
+    <SVG width={360} height={372} label="Operand families (a, b) coloured by partition">
+      <text x={left + 5 * cell} y={20} textAnchor="middle">
+        b →
+      </text>
+      <text x={14} y={top + 5 * cell} textAnchor="middle">
+        a
+      </text>
+      <text x={14} y={top + 5 * cell + 22} textAnchor="middle">
+        ↓
+      </text>
+      {Array.from({ length: 10 }, (_, v) => (
+        <g key={v}>
+          <text x={left + v * cell + cell / 2} y={top - 10} textAnchor="middle">
+            {v}
+          </text>
+          <text x={left - 8} y={top + v * cell + cell / 2 + 6} textAnchor="end">
+            {v}
+          </text>
+        </g>
+      ))}
+      {[...owner.values()].map(({ name, index, a, b }) => {
+        const selected = `${a}-${b}` === family;
+        return (
+          <g key={`${a}-${b}`}>
+            <rect
+              x={left + b * cell + 1}
+              y={top + a * cell + 1}
+              width={cell - 2}
+              height={cell - 2}
+              fill={hues[index]}
+              fillOpacity={index === 0 ? 0.3 : 0.75}
+            >
+              <title>{`(${a}, ${b}): ${name}`}</title>
+            </rect>
+            {letters[index] && (
+              <text
+                x={left + b * cell + cell / 2}
+                y={top + a * cell + cell / 2 + 6}
+                textAnchor="middle"
+                style={{ fill: '#080808' }}
+              >
+                {letters[index]}
+              </text>
+            )}
+            {selected && (
+              <rect
+                x={left + b * cell - 2}
+                y={top + a * cell - 2}
+                width={cell + 4}
+                height={cell + 4}
+                fill="none"
+                stroke="#e7bb72"
+                strokeWidth={3}
+              />
+            )}
+          </g>
+        );
+      })}
+    </SVG>
   );
 }
 
@@ -1283,46 +1551,15 @@ export function StudySplit() {
           )[0];
           return (
             <>
-              <div className="reasoning-family-groups">
-                {partitions.map(([name, rows], index) => {
-                  const families = [...new Set(rows.map((row) => row.family))];
-                  return (
-                    <div key={name}>
-                      <p style={{ color: hues[index] }}>
-                        {name}: {families.length} families / {rows.length} questions
-                      </p>
-                      <div className="reasoning-family-dots">
-                        {families.map((id) => (
-                          <span
-                            key={id}
-                            className={family === id ? 'reasoning-selected' : ''}
-                            style={{ color: hues[index] }}
-                          >
-                            {id}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-              <p>
-                Family ({record.a}, {record.b}) stays entirely in {partition}: multipliers 1, 2, 3,
-                4, 5.
+              <p className="reasoning-legend">
+                {partitions.map(([name, rows], index) => (
+                  <span key={name} style={{ color: hues[index] }}>
+                    {['■', 'D', 'T'][index]} {name}: {new Set(rows.map((row) => row.family)).size}{' '}
+                    families / {rows.length} questions
+                  </span>
+                ))}
               </p>
-              <div className="reasoning-fork">
-                <CheckpointGlyph label={`Seed ${seed}: 500 SFT updates`} />
-                <span className="reasoning-branch-arrow">↓ clone the same weights</span>
-                <div>
-                  <CheckpointGlyph label="80 SFT updates" colour="#8cd2d9" />
-                  <CheckpointGlyph label="80 RL updates" colour={hues[1]} />
-                  <CheckpointGlyph label="Unchanged warm checkpoint" colour="#aaa" />
-                </div>
-              </div>
-              <p>
-                All nine fits finish before the fixed held-out checkpoint campaign. No test-feedback
-                edge selects a checkpoint.
-              </p>
+              <FamilyGrid partitions={partitions} family={family} />
               <Controls
                 reset={() => {
                   setFamily('2-6');
@@ -1338,12 +1575,29 @@ export function StudySplit() {
                     .map((id) => [id, id])}
                 />
                 <Select
-                  label="Recorded training seed"
+                  label="Training seed"
                   value={seed}
                   onChange={setSeed}
                   options={['17', '29', '43'].map((v) => [v, v])}
                 />
               </Controls>
+              <p>
+                Family ({record.a}, {record.b}), outlined in amber, stays entirely in {partition}:
+                multipliers 1, 2, 3, 4, 5.
+              </p>
+              <div className="reasoning-fork">
+                <CheckpointGlyph label={`Seed ${seed}: 500 SFT updates`} />
+                <span className="reasoning-branch-arrow">↓ clone the same weights</span>
+                <div>
+                  <CheckpointGlyph label="80 SFT updates" colour="#8cd2d9" />
+                  <CheckpointGlyph label="80 RL updates" colour={hues[1]} />
+                  <CheckpointGlyph label="Warm checkpoint, no further updates" colour="#aaa" />
+                </div>
+              </div>
+              <p>
+                All nine fits finish before the fixed held-out checkpoint campaign. No test-feedback
+                edge selects a checkpoint.
+              </p>
             </>
           );
         }}
@@ -1364,26 +1618,8 @@ export function SavedRollout() {
           const sequenceLog = M.total(row.sample_logps.map((p, i) => p * Number(sample.mask[i])));
           return (
             <>
-              <p>
-                Recorded seed {seed}, update {step}, question {sample.id}:{' '}
-                <code>{sample.text}</code>
-              </p>
+              <p>Completion token IDs of the sampled response; grey IDs have emitted mask 0</p>
               <TokenRow values={sample.ids} masks={sample.mask} colour={hues[1]} />
-              <ReasoningTable
-                caption="Actual saved token contributions"
-                headers={['Target position', 'ID', 'Emitted mask', 'log π']}
-                rows={sample.ids.map((id, i) => [
-                  i + 1,
-                  id,
-                  Number(sample.mask[i]),
-                  f(row.sample_logps[i], 8),
-                ])}
-              />
-              <p>
-                Reward {sample.reward}; LOO advantage {f(row.sample_advantage, 8)}; selected log sum{' '}
-                {f(sequenceLog, 8)}; individual negative weighted score{' '}
-                {f(-sequenceLog * row.sample_advantage, 8)}.
-              </p>
               <p>
                 The entire 64-response batch loss is {f(row.loss, 8)}. Mean reward{' '}
                 {f(row.reward_mean)}; mixed groups {row.mixed_groups}/8; pre-clipping gradient norm{' '}
@@ -1399,7 +1635,7 @@ export function SavedRollout() {
                 }}
               >
                 <Select
-                  label="Recorded seed"
+                  label="Seed"
                   value={seed}
                   onChange={setSeed}
                   options={['17', '29', '43'].map((v) => [v, v])}
@@ -1413,6 +1649,24 @@ export function SavedRollout() {
                   onChange={setStep}
                 />
               </Controls>
+              <p>
+                Seed {seed}, update {step}, question {sample.id}: <code>{sample.text}</code>
+              </p>
+              <p>
+                Reward {sample.reward}; LOO advantage {f(row.sample_advantage, 8)}; selected log sum{' '}
+                {f(sequenceLog, 8)}; individual negative weighted score{' '}
+                {f(-sequenceLog * row.sample_advantage, 8)}.
+              </p>
+              <ReasoningTable
+                caption="Actual saved token contributions"
+                headers={['Target position', 'ID', 'Emitted mask', 'log π']}
+                rows={sample.ids.map((id, i) => [
+                  i + 1,
+                  id,
+                  Number(sample.mask[i]),
+                  f(row.sample_logps[i], 8),
+                ])}
+              />
             </>
           );
         }}
@@ -1425,7 +1679,7 @@ export function TransferResults() {
   const [seed, setSeed] = useState('17');
   const [metric, setMetric] = useState('pass1');
   return (
-    <Figure id="D17" label="Recorded training reward and held-out transfer">
+    <Figure id="D17" label="Training reward and held-out transfer">
       <Recorded file="observations.json">
         {(observations) => {
           const rows = observations.summary.evaluations.filter((row) => row.seed === Number(seed));
@@ -1434,6 +1688,12 @@ export function TransferResults() {
             format: 'valid format fraction',
             derivation: 'valid derivation fraction',
             nll: 'reference NLL, nats/token',
+          };
+          const short = {
+            pass1: 'Pass@1',
+            format: 'Format',
+            derivation: 'Derivation',
+            nll: 'Reference NLL',
           };
           const series = [
             ['warm', '#aaa'],
@@ -1468,36 +1728,17 @@ export function TransferResults() {
                   </>
                 )}
               </Recorded>
-              <p>{names[metric]} · 40 test questions × 16 attempts</p>
               <LinePlot
                 label={`Held-out ${names[metric]}`}
                 xMaximum={80}
                 maximum={maximum}
                 series={series}
               />
+              <p>{names[metric]} · 40 test questions × 16 attempts</p>
               <p className="reasoning-legend">
                 <span style={{ color: '#aaa' }}>● warm</span>
                 <span style={{ color: '#8cd2d9' }}>□ SFT, dashed</span>
                 <span style={{ color: hues[1] }}>△ RL, dotted</span>
-              </p>
-              <ReasoningTable
-                caption="All fixed checkpoints for this seed"
-                headers={['Method / update', names[metric], 'Recorded file']}
-                rows={rows.map((row) => [
-                  <span
-                    style={{
-                      color: row.arm === 'rl' ? hues[1] : row.arm === 'sft' ? '#8cd2d9' : '#aaa',
-                    }}
-                  >
-                    {row.arm} / {row.step}
-                  </span>,
-                  f(row[metric], 8),
-                  row.file,
-                ])}
-              />
-              <p>
-                Coincident zero marks keep their exact coordinates. The terminal paired RL bootstrap
-                [0, 0] resamples observed zeros; it does not establish zero population uncertainty.
               </p>
               <Controls
                 reset={() => {
@@ -1515,9 +1756,28 @@ export function TransferResults() {
                   label="Held-out measurement"
                   value={metric}
                   onChange={setMetric}
-                  options={Object.entries(names)}
+                  options={Object.entries(short)}
                 />
               </Controls>
+              <ReasoningTable
+                caption="All fixed checkpoints for this seed"
+                headers={['Method / update', names[metric], 'Saved file']}
+                rows={rows.map((row) => [
+                  <span
+                    style={{
+                      color: row.arm === 'rl' ? hues[1] : row.arm === 'sft' ? '#8cd2d9' : '#aaa',
+                    }}
+                  >
+                    {row.arm} / {row.step}
+                  </span>,
+                  f(row[metric], 8),
+                  row.file,
+                ])}
+              />
+              <p>
+                Coincident zero marks keep their exact coordinates. The terminal paired RL bootstrap
+                [0, 0] resamples observed zeros; it does not establish zero population uncertainty.
+              </p>
             </>
           );
         }}
@@ -1540,27 +1800,66 @@ export function NativeTrace() {
             <>
               <p>
                 Pythia-14m · TRL 1.14.2 · two updates. Available train records: 16; consumed
-                questions: 4; train completions: 16. Held-out: 8 questions × 4 attempts.
+                questions: 4; train completions: 16. Held-out: 8 questions × 4 attempts. Sampling
+                T=1, top-p=1, top-k=0, cap 96; group 4, beta 0, per-response reduction.
               </p>
+              <Controls
+                reset={() => {
+                  setSplit('train');
+                  setIndex(0);
+                  setView('sample');
+                }}
+              >
+                <Select
+                  label="Evidence view"
+                  value={view}
+                  onChange={setView}
+                  options={[
+                    ['sample', 'Completions'],
+                    ['parity', 'Gradient checks'],
+                  ]}
+                />
+                <Select
+                  label="Split"
+                  value={split}
+                  onChange={(value) => {
+                    setSplit(value);
+                    setIndex(0);
+                  }}
+                  options={[
+                    ['train', 'Training'],
+                    ['test', 'Held-out'],
+                  ]}
+                />
+                <NumberField
+                  label="Sample index (zero-based)"
+                  value={index}
+                  min={0}
+                  max={rows.length - 1}
+                  step={1}
+                  onChange={setIndex}
+                />
+              </Controls>
               {view === 'sample' ? (
                 <>
                   <p>
-                    <strong>{row.id}</strong>
+                    <strong>{row.id}</strong>: {row.ids.length} emitted token IDs; actual EOS{' '}
+                    {row.terminated ? 'yes' : 'no'}; reward {row.reward}. The full sampled
+                    completion is printed below.
                   </p>
-                  <p className="reasoning-raw-text">
-                    {row.prompt ||
-                      `Solve the arithmetic word problem. End with #### followed by the numeric answer.\nQuestion: ${row.question}\nAnswer:`}
-                  </p>
-                  <p>Full sampled completion</p>
+                  <details className="reasoning-evidence-details">
+                    <summary>Prompt, reference solution and token IDs</summary>
+                    <p>Prompt</p>
+                    <p className="reasoning-raw-text">
+                      {row.prompt ||
+                        `Solve the arithmetic word problem. End with #### followed by the numeric answer.\nQuestion: ${row.question}\nAnswer:`}
+                    </p>
+                    <p>Reference solution</p>
+                    <p className="reasoning-raw-text">{row.reference}</p>
+                    <p>All {row.ids.length} emitted token IDs</p>
+                    <TokenRow values={row.ids} masks={row.ids.map(() => true)} colour={hues[0]} />
+                  </details>
                   <p className="reasoning-raw-text">{row.completion ?? row.text}</p>
-                  <p>Original reference</p>
-                  <p className="reasoning-raw-text">{row.reference}</p>
-                  <TokenRow values={row.ids} masks={row.ids.map(() => true)} colour={hues[0]} />
-                  <p>
-                    {row.ids.length} emitted token IDs; actual EOS {row.terminated ? 'yes' : 'no'};
-                    reward {row.reward}. T=1, top-p=1, top-k=0, cap 96; group 4, beta 0,
-                    per-response reduction.
-                  </p>
                 </>
               ) : (
                 <>
@@ -1596,46 +1895,9 @@ export function NativeTrace() {
               )}
               <p>
                 All sampled task rewards are zero. Weights{' '}
-                {report.weights_changed ? 'changed' : 'unchanged'}; saved reload{' '}
+                {report.weights_changed ? 'changed' : 'did not change'}; saved reload{' '}
                 {report.saved_reload_exact ? 'exact' : 'not exact'}.
               </p>
-              <Controls
-                reset={() => {
-                  setSplit('train');
-                  setIndex(0);
-                  setView('sample');
-                }}
-              >
-                <Select
-                  label="Evidence view"
-                  value={view}
-                  onChange={setView}
-                  options={[
-                    ['sample', 'Actual completions'],
-                    ['parity', 'Constructed derivatives'],
-                  ]}
-                />
-                <Select
-                  label="Recorded split"
-                  value={split}
-                  onChange={(value) => {
-                    setSplit(value);
-                    setIndex(0);
-                  }}
-                  options={[
-                    ['train', 'Training'],
-                    ['test', 'Held-out'],
-                  ]}
-                />
-                <NumberField
-                  label="Sample index (zero-based)"
-                  value={index}
-                  min={0}
-                  max={rows.length - 1}
-                  step={1}
-                  onChange={setIndex}
-                />
-              </Controls>
             </>
           );
         }}
@@ -1668,6 +1930,16 @@ export function SampleMatrix() {
             )),
         ])}
       />
+      <Controls reset={() => setCount(8)}>
+        <NumberField
+          label="First n attempts"
+          value={count}
+          min={1}
+          max={8}
+          step={1}
+          onChange={setCount}
+        />
+      </Controls>
       <ReasoningTable
         caption="Sampler success and selector success are different"
         headers={[
@@ -1694,16 +1966,6 @@ export function SampleMatrix() {
         Invalid outputs do not vote. Ties use the first occurring answer. All metrics use the same
         visible attempt prefix.
       </p>
-      <Controls reset={() => setCount(8)}>
-        <NumberField
-          label="First n attempts"
-          value={count}
-          min={1}
-          max={8}
-          step={1}
-          onChange={setCount}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -1725,22 +1987,6 @@ export function SubsetCounting() {
       <TokenRow
         values={Array.from({ length: 8 }, (_, i) => `${i + 1}: ${i < correct ? '✓' : '×'}`)}
       />
-      <div
-        className="reasoning-subsets"
-        aria-label="Every unordered subset of these eight attempts"
-      >
-        {groups.map((group, i) => (
-          <div key={i} className={group.some((v) => v < correct) ? 'reasoning-subset-success' : ''}>
-            <span>{group.map((v) => v + 1).join(', ')}</span>
-            <strong>{group.some((v) => v < correct) ? '✓ contains success' : '× all fail'}</strong>
-          </div>
-        ))}
-      </div>
-      <p>
-        {groups.length} total subsets; {failures} failure-only subsets. Estimated pass@{k} = 1 −{' '}
-        {failures}/{groups.length} = {f(M.passAtK(8, correct, k))}. These are subsets of existing
-        attempts, not new model calls.
-      </p>
       <Controls
         reset={() => {
           setCorrect(2);
@@ -1757,11 +2003,27 @@ export function SubsetCounting() {
         />
         <NumberField label="Subset size k" value={k} min={1} max={8} step={1} onChange={setK} />
       </Controls>
+      <p>
+        {groups.length} total subsets; {failures} failure-only subsets. Estimated pass@{k} = 1 −{' '}
+        {failures}/{groups.length} = {f(M.passAtK(8, correct, k))}. These are subsets of existing
+        attempts, not further model calls.
+      </p>
+      <div
+        className="reasoning-subsets"
+        aria-label="Every unordered subset of these eight attempts"
+      >
+        {groups.map((group, i) => (
+          <div key={i} className={group.some((v) => v < correct) ? 'reasoning-subset-success' : ''}>
+            <span>{group.map((v) => v + 1).join(', ')}</span>
+            <strong>{group.some((v) => v < correct) ? '✓ contains success' : '× all fail'}</strong>
+          </div>
+        ))}
+      </div>
     </Figure>
   );
 }
 
-function BudgetDrawing({ attempts, budget, selector, truth }) {
+function BudgetDrawing({ attempts, budget, selector, truth, controls, source }) {
   const state = M.budgetPrefix(attempts, budget);
   const vote =
     selector === 'oracle'
@@ -1773,6 +2035,7 @@ function BudgetDrawing({ attempts, budget, selector, truth }) {
           ? null
           : (state.completed[0]?.answer ?? null)
         : M.majority(state.completed.map((r) => (r.terminated === false ? null : r.answer)));
+  const complete = state.completed.length;
   let spent = 0;
   return (
     <>
@@ -1783,7 +2046,12 @@ function BudgetDrawing({ attempts, budget, selector, truth }) {
           return (
             <div key={i}>
               <span>
-                Attempt {i + 1}: {attempt.tokens} tokens
+                Attempt {i + 1}: {attempt.tokens} tokens,{' '}
+                {available === attempt.tokens
+                  ? 'complete'
+                  : available > 0
+                    ? `${available} charged, incomplete`
+                    : 'not generated'}
               </span>
               <div
                 className="reasoning-budget-track"
@@ -1796,20 +2064,15 @@ function BudgetDrawing({ attempts, budget, selector, truth }) {
                   className={available < attempt.tokens ? 'reasoning-partial' : ''}
                 />
               </div>
-              <span>
-                {available === attempt.tokens
-                  ? 'complete'
-                  : available > 0
-                    ? `${available} charged, incomplete`
-                    : 'not generated'}
-              </span>
             </div>
           );
         })}
       </div>
+      {controls}
       <p>
-        Charged {state.used} tokens; {state.completed.length} complete attempts; {state.partial}{' '}
-        partial tokens.{' '}
+        {source ? `${source} ` : ''}Charged {state.used} tokens; {complete} complete{' '}
+        {complete === 1 ? 'attempt' : 'attempts'}; {state.partial} partial{' '}
+        {state.partial === 1 ? 'token' : 'tokens'}.{' '}
         {selector === 'oracle'
           ? 'Ground-truth oracle'
           : selector === 'majority'
@@ -1827,7 +2090,7 @@ function BudgetDrawing({ attempts, budget, selector, truth }) {
 }
 
 export function TokenBudget() {
-  const [fixture, setFixture] = useState('constructed');
+  const [stream, setStream] = useState('constructed');
   const [budget, setBudget] = useState(8);
   const [selector, setSelector] = useState('majority');
   const constructed = [
@@ -1835,63 +2098,70 @@ export function TokenBudget() {
     { tokens: 7, answer: 15, correct: true, text: 'correct second response' },
     { tokens: 3, answer: 12, correct: false, text: 'wrong third response' },
   ];
+  const controls = (
+    <Controls
+      reset={() => {
+        setStream('constructed');
+        setBudget(8);
+        setSelector('majority');
+      }}
+    >
+      <Select
+        label="Attempt stream"
+        value={stream}
+        onChange={(v) => {
+          setStream(v);
+          setBudget(8);
+        }}
+        options={[
+          ['constructed', '4, 7, 3 tokens'],
+          ['saved', 'Seed 17 RL'],
+        ]}
+      />
+      <NumberField
+        label="Emitted-token budget"
+        value={budget}
+        min={0}
+        max={stream === 'constructed' ? 14 : 80}
+        step={1}
+        onChange={setBudget}
+      />
+      <Select
+        label="Answer selector"
+        value={selector}
+        onChange={setSelector}
+        options={[
+          ['first', 'First complete'],
+          ['majority', 'Majority'],
+          ['oracle', 'Oracle'],
+        ]}
+      />
+    </Controls>
+  );
   return (
     <Figure id="D21" label="Hard emitted-token budget with a charged partial attempt">
-      {fixture === 'constructed' ? (
-        <BudgetDrawing attempts={constructed} budget={budget} selector={selector} truth={15} />
+      {stream === 'constructed' ? (
+        <BudgetDrawing
+          attempts={constructed}
+          budget={budget}
+          selector={selector}
+          truth={15}
+          controls={controls}
+        />
       ) : (
         <Recorded file="observations/scratch/evaluation-17-rl-80.json">
           {(data) => (
-            <>
-              <p>Recorded seed 17 terminal RL, question {data.rows[0].id}</p>
-              <BudgetDrawing
-                attempts={data.rows[0].attempts}
-                budget={budget}
-                selector={selector}
-                truth={data.rows[0].truth}
-              />
-            </>
+            <BudgetDrawing
+              attempts={data.rows[0].attempts}
+              budget={budget}
+              selector={selector}
+              truth={data.rows[0].truth}
+              controls={controls}
+              source={`Seed 17 terminal RL model, question ${data.rows[0].id}.`}
+            />
           )}
         </Recorded>
       )}
-      <Controls
-        reset={() => {
-          setFixture('constructed');
-          setBudget(8);
-          setSelector('majority');
-        }}
-      >
-        <Select
-          label="Attempt stream"
-          value={fixture}
-          onChange={(v) => {
-            setFixture(v);
-            setBudget(8);
-          }}
-          options={[
-            ['constructed', 'Constructed 4 / 7 / 3'],
-            ['recorded', 'Recorded terminal RL'],
-          ]}
-        />
-        <NumberField
-          label="Emitted-token budget"
-          value={budget}
-          min={0}
-          max={fixture === 'constructed' ? 14 : 80}
-          step={1}
-          onChange={setBudget}
-        />
-        <Select
-          label="Answer selector"
-          value={selector}
-          onChange={setSelector}
-          options={[
-            ['first', 'First complete'],
-            ['majority', 'Majority'],
-            ['oracle', 'Ground-truth oracle'],
-          ]}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -1948,26 +2218,27 @@ export function TrainingStages() {
           values={['selected reasoning traces', 'other supervised data']}
           colour="#8cd2d9"
         />
-        <p>↓ collected data goes to two distinct weight updates</p>
+        <p>↓ the collected data feeds two separate branches</p>
       </div>
-      <div className="reasoning-stage-lane">
-        <Stage name="Fresh DeepSeek-V3-Base">Base weights receive the collected targets</Stage>
-        <span className="reasoning-stage-arrow">↓ SFT weight update</span>
-        <Stage name="R1 supervised stage" kind="sft">
-          Train on the selected and other demonstrations
-        </Stage>
-        <span className="reasoning-stage-arrow">↓ broader feedback</span>
-        <Stage name="Broader RL" kind="rl">
-          Later feedback extends the recipe
-        </Stage>
-      </div>
-      <p className="reasoning-branch-arrow">
-        Separate branch from the collected demonstrations above ↓
-      </p>
-      <div className="reasoning-stage-lane">
-        <Stage name="Separate distilled students" kind="sft">
-          Collected demonstrations also train separate student models
-        </Stage>
+      <div className="reasoning-branch-pair">
+        <div className="reasoning-stage-lane">
+          <p className="reasoning-branch-arrow">Branch 1: the R1 model</p>
+          <Stage name="Fresh DeepSeek-V3-Base">Base weights receive the collected targets</Stage>
+          <span className="reasoning-stage-arrow">↓ SFT weight update</span>
+          <Stage name="R1 supervised stage" kind="sft">
+            Train on the selected and other demonstrations
+          </Stage>
+          <span className="reasoning-stage-arrow">↓ broader feedback</span>
+          <Stage name="Broader RL" kind="rl">
+            Later feedback extends the recipe
+          </Stage>
+        </div>
+        <div className="reasoning-stage-lane">
+          <p className="reasoning-branch-arrow">Branch 2: distillation</p>
+          <Stage name="Separate distilled students" kind="sft">
+            Collected demonstrations also train separate student models
+          </Stage>
+        </div>
       </div>
       <p>
         Token targets and outcome checks are different data. Array marks show checkpoint artifacts
@@ -1981,17 +2252,17 @@ export function TrainingStages() {
 export function TrainingInterventions() {
   const [step, setStep] = useState(8200);
   const state = M.reportedSchedule(step);
-  const x = (value) => 45 + (value / 10400) * 520;
+  const x = (value) => 30 + (value / 10400) * 380;
   return (
     <Figure id="D23" label="Reported R1-Zero training interventions">
-      <SVG width={640} height={200} label="Reported reference refresh and length-cap timeline">
-        <line x1={45} x2={565} y1={75} y2={75} stroke="#999" />
+      <SVG width={440} height={200} label="Reported reference refresh and length-cap timeline">
+        <line x1={30} x2={410} y1={75} y2={75} stroke="#999" />
         {Array.from({ length: 27 }, (_, i) => (
           <line key={i} x1={x(i * 400)} x2={x(i * 400)} y1={65} y2={85} stroke="#aaa" />
         ))}
         <line x1={x(8200)} x2={x(8200)} y1={30} y2={145} stroke={hues[2]} strokeDasharray="4 3" />
         <circle cx={x(step)} cy={75} r={7} fill="#e7bb72" />
-        <text x={45} y={115}>
+        <text x={30} y={115} textAnchor="middle">
           0
         </text>
         <text x={x(4000)} y={115} textAnchor="middle">
@@ -2000,10 +2271,10 @@ export function TrainingInterventions() {
         <text x={x(8000)} y={115} textAnchor="end">
           8,000
         </text>
-        <text x={565} y={115} textAnchor="end">
+        <text x={410} y={115} textAnchor="end">
           10,400
         </text>
-        <text x={45} y={160}>
+        <text x={14} y={160}>
           cap 32,768
         </text>
         <text x={x(8200) + 8} y={160}>
@@ -2013,13 +2284,23 @@ export function TrainingInterventions() {
           step 8,200
         </text>
       </SVG>
+      <Controls reset={() => setStep(8200)}>
+        <NumberField
+          label="Reported training step"
+          value={step}
+          min={0}
+          max={10400}
+          step={1}
+          onChange={setStep}
+        />
+      </Controls>
       <ReasoningTable
         caption="Reported training and evaluation configurations, R1 v2"
         headers={['Role', 'Configuration']}
         rows={[
           [
             'At selected training step',
-            `step ${step}; cap ${state.cap.toLocaleString()}; latest reference ${state.reference === 0 ? 'initial checkpoint' : `step ${state.reference}`}`,
+            `step ${step}; cap ${state.cap.toLocaleString('en-US')}; latest reference ${state.reference === 0 ? 'initial checkpoint' : `step ${state.reference}`}`,
           ],
           [
             'Training',
@@ -2032,16 +2313,6 @@ export function TrainingInterventions() {
         The cap change at 8,200 is not itself a 400-step reference refresh. This is a configuration
         timeline from v2 G.1/D.1, not a measured performance curve from the local study.
       </p>
-      <Controls reset={() => setStep(8200)}>
-        <NumberField
-          label="Reported training step"
-          value={step}
-          min={0}
-          max={10400}
-          step={1}
-          onChange={setStep}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -2053,32 +2324,27 @@ export function CrossingCurves() {
   const points = Array.from({ length: 64 }, (_, i) => [i + 1, M.crossing(i + 1, probability)]);
   return (
     <Figure id="D24" label="Constructed single-draw improvement and finite coverage reversal">
-      <ReasoningTable
-        caption="Two equally weighted constructed questions"
-        headers={['Policy', 'Question 1 success', 'Question 2 success']}
-        rows={[
-          ['Base', 0.2, 0.2],
-          ['Changed', 0.8, probability],
-        ]}
-      />
       <LinePlot
         label="Exact probability of at least one success versus number of attempts"
         xMaximum={64}
         xLabel="independent attempts k"
         cursor={count}
         series={[
-          { name: 'base', colour: hues[0], points: points.map(([k, row]) => [k, row.base]) },
-          { name: 'changed', colour: hues[1], points: points.map(([k, row]) => [k, row.changed]) },
+          {
+            name: 'base',
+            colour: hues[0],
+            points: points.map(([k, row]) => [k, row.base]),
+          },
+          {
+            name: 'changed',
+            colour: hues[1],
+            points: points.map(([k, row]) => [k, row.changed]),
+          },
         ]}
       />
       <p className="reasoning-legend">
         <span style={{ color: hues[0] }}>● base</span>
         <span style={{ color: hues[1] }}>□ changed</span>
-      </p>
-      <p>
-        At {count} independent attempts: base {f(current.base)}, changed {f(current.changed)}. The
-        horizontal coordinate is number of attempts k, not training updates. Exact calculation, not
-        a benchmark observation.
       </p>
       <Controls
         reset={() => {
@@ -2102,6 +2368,19 @@ export function CrossingCurves() {
           onChange={setCount}
         />
       </Controls>
+      <p>
+        At {count} independent attempts: base {f(current.base)}, changed {f(current.changed)}. The
+        horizontal coordinate is number of attempts k, not training updates. Exact calculation, not
+        a benchmark observation.
+      </p>
+      <ReasoningTable
+        caption="Two equally weighted constructed questions"
+        headers={['Policy', 'Question 1 success', 'Question 2 success']}
+        rows={[
+          ['Base', 0.2, 0.2],
+          ['Changed', 0.8, probability],
+        ]}
+      />
     </Figure>
   );
 }
@@ -2121,10 +2400,10 @@ export function ObservedSets() {
             <p>
               {
                 {
-                  both: 'Both observed',
+                  both: 'Both',
                   base: 'Base only',
                   changed: 'Changed only',
-                  neither: 'Neither observed',
+                  neither: 'Neither',
                 }[key]
               }
               : {ids.length}
@@ -2132,7 +2411,11 @@ export function ObservedSets() {
             <div className="reasoning-family-dots">
               {ids.length ? (
                 ids.map((id) => (
-                  <span key={id} style={{ color: hues[(id - 1) % 3] }}>
+                  <span
+                    key={id}
+                    className={String(id) === identity ? 'reasoning-selected' : ''}
+                    style={{ color: hues[(id - 1) % 3] }}
+                  >
                     Q{id}
                   </span>
                 ))
@@ -2143,10 +2426,6 @@ export function ObservedSets() {
           </div>
         ))}
       </div>
-      <p>
-        Constructed observations under 16 attempts per question. Dots count question identities;
-        cell areas have no quantitative meaning. “Neither observed” does not mean impossible.
-      </p>
       <Controls
         reset={() => {
           setIdentity('1');
@@ -2171,13 +2450,18 @@ export function ObservedSets() {
           onChange={(value) => toggle(changed, setChanged, value)}
         />
       </Controls>
+      <p>
+        Constructed observations under 16 attempts per question. Dots count question identities;
+        cell areas have no quantitative meaning. The question chosen below is outlined. “Neither”
+        means no success was observed, not that success is impossible.
+      </p>
     </Figure>
   );
 }
 
 export function TeacherInformation() {
   return (
-    <Figure id="D26" label="Teacher demonstrations introduce new information">
+    <Figure id="D26" label="Teacher demonstrations add information">
       <p>Constructed question: (2 + 3) × 3. The teacher trace below exposes sum 5 and answer 15.</p>
       <div className="reasoning-stage-lane">
         <Stage name="Student exploration" kind="rl">
@@ -2191,7 +2475,7 @@ export function TeacherInformation() {
         </div>
         <span className="reasoning-stage-arrow">↓ demonstration tokens → SFT weight update</span>
         <Stage name="Student SFT bridge" kind="sft">
-          New target information changes the student weights
+          Teacher target tokens change the student weights
         </Stage>
         <span className="reasoning-stage-arrow">↓ sample again</span>
         <Stage name="Fresh student RL" kind="rl">
@@ -2221,9 +2505,9 @@ export function EvidenceDiagnosis() {
       next: 'Measure cap-cut frequency and compare the intended termination contract.',
     },
     contrast: {
-      artifact: 'Recorded native run: 16 training completions, all rewards 0',
+      artifact: 'Native run: 16 training completions, all rewards 0',
       observation: 'No group has reward contrast; saved tensor weights are unchanged.',
-      next: 'Inspect full raw completions and model/task compatibility; preserve the zero-signal observation.',
+      next: 'Inspect full raw completions and model/task compatibility; keep the zero-signal observation.',
     },
     transfer: {
       artifact: 'Seed 17: mean train rollout reward .985546875; terminal test 0/640',
@@ -2231,7 +2515,7 @@ export function EvidenceDiagnosis() {
       next: 'Inspect family coverage and representation on development data before more updates.',
     },
     derivation: {
-      artifact: 'Recorded seed 29 terminal SFT: sum = 56; answer = 12 for (1+5)×2',
+      artifact: 'Seed 29 terminal SFT: sum = 56; answer = 12 for (1+5)×2',
       observation: 'Final-answer match with an invalid displayed sum and product.',
       next: 'Compare the requested property with the final-only reward, then predeclare any process-reward change.',
     },
@@ -2248,12 +2532,6 @@ export function EvidenceDiagnosis() {
       <p className="reasoning-literal">
         <code>{current.artifact}</code>
       </p>
-      <dl className="reasoning-diagnosis">
-        <dt>What the artifact establishes</dt>
-        <dd>{current.observation}</dd>
-        <dt>Next measurement</dt>
-        <dd>{current.next}</dd>
-      </dl>
       <Controls reset={() => setSymptom('transfer')}>
         <Select
           label="Observed failure"
@@ -2262,13 +2540,19 @@ export function EvidenceDiagnosis() {
           options={[
             ['format', 'Invalid format'],
             ['cap', 'Missing EOS'],
-            ['contrast', 'No reward contrast'],
+            ['contrast', 'Equal rewards'],
             ['transfer', 'Failed transfer'],
             ['derivation', 'False derivation'],
             ['length', 'Longer output'],
           ]}
         />
       </Controls>
+      <dl className="reasoning-diagnosis">
+        <dt>What the artifact establishes</dt>
+        <dd>{current.observation}</dd>
+        <dt>Next measurement</dt>
+        <dd>{current.next}</dd>
+      </dl>
     </Figure>
   );
 }

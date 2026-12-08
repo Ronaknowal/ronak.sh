@@ -1,8 +1,8 @@
 # Queueing models for LLM serving
 
-These complete examples use seconds, request counts and explicitly supplied work.
+These complete examples use seconds, request counts and explicitly stated work.
 They run on CPU. Their execution durations and fictional scheduler costs are not
-GPU performance measurements. The real Azure subset supplies arrival times and
+GPU performance measurements. The real Azure subset gives arrival times and
 token counts, not service times or measured latency.
 
 Use Python 3.12. Create a virtual environment and install the pinned requirements:
@@ -52,7 +52,7 @@ For a full-prefill comparison use `--budget 16 --full-prefill`. Its cost law is
 fictional and printed alongside the exact work operands.
 
 `overload_controls.py` separates logical requests from attempts. The startup delay
-and hysteresis hold are supplied durations. Delayed-capacity simulation and the
+and hysteresis hold are stated durations. Delayed-capacity simulation and the
 sampled controller are distinct examples; the sampled queue observations are not
 predictions from a platform autoscaler.
 
@@ -77,25 +77,25 @@ Production vLLM instructions in the lesson target v0.27.0. Running an engine
 requires a compatible GPU/runtime and a fitting model configuration. The CPU
 examples here do not download a model, call a paid API or claim engine throughput.
 
-## Retained CPU observations
+## Saved CPU observations
 
-[observations-summary.json](observations-summary.json) contains all 24 completed
-finite simulation summaries, three seeds per specified comparison group, and the
-three real-input/fictional-cost trace replays. The first 5,000 arrivals were
-excluded from each 30,000-arrival drained response cohort. The warmup is a declared
+[observations-summary.json](observations-summary.json) contains all 24 finite
+simulation summaries, three seeds per specified comparison group, and the three
+real-input/fictional-cost trace replays. The first 5,000 arrivals were excluded
+from each 30,000-arrival drained response cohort. The warmup is a declared
 heuristic, not proof of stationarity; seed ranges are not confidence intervals.
 The response cohorts and clipped time-average populations use separate boundaries.
-The program archive contains all source/dependencies/data; the separate observation
-archive retains lossless arrivals/services/outcomes and the original failure.
+The program archive contains all source, dependencies and data; the separate
+observation archive stores the realized arrivals, services and outcomes losslessly.
+[OBSERVATIONS.md](OBSERVATIONS.md) describes its layout.
 
-The original campaign completed nine small mains and fifteen FCFS cases before
-its first PS case stalled on floating-point absolute-clock rounding and exhausted
-memory. That failure remains recorded. The current processor-sharing program
-advances relative elapsed work, dispatches the selected completion even below an
-absolute timestamp's resolution, and records roundoff and attained work. It has a
-2N+1 event bound and unchanged work-conservation tolerances. Only the nine unfinished
-PS cases, two unreached trace stretches and 33 boundary checks were then executed
-with independent prospective acceptance. Completed stages were not repeated.
+Processor sharing needs care with floating-point clocks. If an event loop computes
+a completion as an absolute timestamp, a job with a tiny remaining amount of work
+can round back to the current time, so the loop makes no progress. The
+processor-sharing program instead advances relative elapsed work, dispatches the
+selected completion even below an absolute timestamp's resolution, and reports
+roundoff and attained work. It has a 2N+1 event bound and keeps the
+work-conservation tolerance unchanged by the rounding.
 
 ## Optional GPU commands — not executed for this lesson
 

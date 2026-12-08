@@ -731,7 +731,9 @@
 
 .reader-header h1 {
   max-width: 800px;
-  overflow-wrap: anywhere;
+  /* Wrap between words; split a word only when it alone is wider than the line. */
+  overflow-wrap: break-word;
+  hyphens: manual;
   margin: 0;
   color: #ebebeb;
   font-family: "Space Grotesk", sans-serif;
@@ -779,6 +781,7 @@
   font-size: 1.375rem; /* 22px at the default 16px */
   letter-spacing: -0.03em;
   overflow-wrap: break-word;
+  hyphens: manual;
 }
 
 /* An inline formula wider than the column wraps inside itself instead of widening the page.

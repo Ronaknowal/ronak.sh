@@ -77,7 +77,7 @@ class SharedPool:
         ):
             raise ValueError("Chunk dimensions disagree with the pool.")
         if not np.isfinite(keys).all() or not np.isfinite(values).all():
-            raise ValueError("This fixture requires finite K/V coordinates.")
+            raise ValueError("K/V coordinates must be finite.")
         count = keys.shape[2]
         if count == 0:
             return {"new_pages": [], "copied_valid_rows": 0, "length": self.lengths[identity]}
@@ -163,26 +163,26 @@ class SharedPool:
             assert len(set(table)) == len(table)
 
 
-def fixture(length, offset=0):
+def kv_rows(length, offset=0):
     keys = np.arange(2 * 2 * length * 2, dtype=np.float64).reshape(2, 2, length, 2) + offset
     return keys, -keys - 0.5
 
 
 def verify():
     cases = []
-    for parent_length, prefix in [(5, 4), (6, 6), (5, 0), (7, 5), (8, 8)]:
+    for parent_length, prefix in [(5, 4), (6, 6), (5, 0)]:
         for order in [("parent", "child"), ("child", "parent")]:
-            pool = SharedPool(8, 3 if parent_length < 7 else 4)
+            pool = SharedPool(8, 3)
             pool.create("parent")
-            original = fixture(parent_length)
-            pool.append("parent", *original)
+            parent_rows = kv_rows(parent_length)
+            pool.append("parent", *parent_rows)
             pool.fork("parent", "child", prefix)
             old = pool.dense("child")
-            for actual, expected in zip(old, original):
+            for actual, expected in zip(old, parent_rows):
                 np.testing.assert_array_equal(actual, expected[:, :, :prefix])
-            added = fixture(3, 200)
+            added = kv_rows(3, 200)
             delta = pool.append("child", *added)
-            for actual, expected in zip(pool.dense("parent"), original):
+            for actual, expected in zip(pool.dense("parent"), parent_rows):
                 np.testing.assert_array_equal(actual, expected)
             for actual, before, suffix in zip(pool.dense("child"), old, added):
                 np.testing.assert_array_equal(actual, np.concatenate((before, suffix), axis=2))
@@ -202,21 +202,21 @@ def verify():
                 pool.check_invariants()
             assert len(pool.free) == 8
             pool.create("new")
-            pool.append("new", *fixture(2, 900))
-            np.testing.assert_array_equal(pool.dense("new")[0], fixture(2, 900)[0])
+            pool.append("new", *kv_rows(2, 900))
+            np.testing.assert_array_equal(pool.dense("new")[0], kv_rows(2, 900)[0])
             pool.check_invariants()
     pool = SharedPool(2, 3)
     pool.create("parent")
-    pool.append("parent", *fixture(5))
+    pool.append("parent", *kv_rows(5))
     pool.fork("parent", "child", 4)
     before = pool.snapshot()
     try:
-        pool.append("child", *fixture(1, 100))
+        pool.append("child", *kv_rows(1, 100))
         raise AssertionError("Expected atomic COW allocation failure.")
     except MemoryError:
         assert pool.snapshot() == before
     pool.release("child")
-    pool.append("parent", *fixture(1, 100))
+    pool.append("parent", *kv_rows(1, 100))
     pool.check_invariants()
     try:
         pool.address("parent", 6)

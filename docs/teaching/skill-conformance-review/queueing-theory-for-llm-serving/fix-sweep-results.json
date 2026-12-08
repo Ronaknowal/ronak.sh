@@ -1,0 +1,2218 @@
+{
+ "r2-390": {
+  "root": "32px",
+  "width": 390,
+  "overflow": 0,
+  "errors": 0,
+  "figures": [
+   {
+    "id": "D01",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Output count",
+      "states": 5,
+      "worstGap": 420,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Output timestamps (seconds, comma separated)3, 3.4",
+      "states": 1,
+      "worstGap": 0,
+      "changed": ""
+     }
+    ]
+   },
+   {
+    "id": "D02",
+    "issues": [],
+    "controls": [
+     {
+      "label": "A service: 3 s",
+      "states": 10,
+      "worstGap": 665,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "D arrival: 6 s",
+      "states": 10,
+      "worstGap": 533,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D03",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Outlined request",
+      "states": 5,
+      "worstGap": 580,
+      "changed": "P.sq-readout"
+     },
+     {
+      "label": "Population",
+      "states": 3,
+      "worstGap": 677,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Boundary one: 0 s",
+      "states": 16,
+      "worstGap": 596,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Boundary two: 7 s",
+      "states": 16,
+      "worstGap": 522,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D04",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Offered timestamps",
+      "states": 4,
+      "worstGap": 552,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Editable offered times (seconds)0, 1, 2, 3, 4, 5, ",
+      "states": 1,
+      "worstGap": 0,
+      "changed": ""
+     },
+     {
+      "label": "Bin width: 2 s",
+      "states": 6,
+      "worstGap": 640,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D05",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service per request: 1 s",
+      "states": 7,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D06",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival rate λ: 0.8 /s",
+      "states": 26,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D07",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Load ρ: 0.8 ",
+      "states": 22,
+      "worstGap": 270,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Service rate μ: 1 /s",
+      "states": 7,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D08",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Load ρ: 0.9 ",
+      "states": 21,
+      "worstGap": 448,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Quantile p",
+      "states": 5,
+      "worstGap": 270,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Deadline: 10 s",
+      "states": 12,
+      "worstGap": 398,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D09",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service distribution",
+      "states": 3,
+      "worstGap": 270,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Time observation: 7 s",
+      "states": 21,
+      "worstGap": 306,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D10",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service law",
+      "states": 4,
+      "worstGap": 270,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Arrival rate λ: 0.8 /s",
+      "states": 21,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D11",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival squared CV Cₐ²: 4 ",
+      "states": 12,
+      "worstGap": 792,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Service squared CV Cₛ²: 1 ",
+      "states": 12,
+      "worstGap": 620,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Load ρ: 0.8 ",
+      "states": 21,
+      "worstGap": 488,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Mean service: 1 s",
+      "states": 5,
+      "worstGap": 356,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Arrival assumption",
+      "states": 3,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D12",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Aggregate capacity: 1 unit/s",
+      "states": 4,
+      "worstGap": 758,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "B required work: 1 units",
+      "states": 8,
+      "worstGap": 586,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D13",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Architecture",
+      "states": 4,
+      "worstGap": 656,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D14",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival rate λ: 3 /s",
+      "states": 14,
+      "worstGap": 270,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Worker count c: 2 ",
+      "states": 4,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D15",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Offered rate λ: 1 /s",
+      "states": 10,
+      "worstGap": 310,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Total resident bound K: 3 ",
+      "states": 7,
+      "worstGap": 260,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D16",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Available KV blocks: 8 ",
+      "states": 9,
+      "worstGap": 545,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Iteration: 1 ",
+      "states": 6,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D17",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Input-token budget: 4 ",
+      "states": 5,
+      "worstGap": 128,
+      "changed": "svg"
+     },
+     {
+      "label": "Prompt policy",
+      "states": 3,
+      "worstGap": 356,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Output targets",
+      "states": 3,
+      "worstGap": 342,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D18",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Input-token budget: 4 ",
+      "states": 5,
+      "worstGap": 442,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Active-sequence limit: 3 ",
+      "states": 3,
+      "worstGap": 270,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "KV blocks: 8 ",
+      "states": 5,
+      "worstGap": 392,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D19",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Routing quantity",
+      "states": 4,
+      "worstGap": 310,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Worker 0 unfinished work: 8 units",
+      "states": 14,
+      "worstGap": 478,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D20",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Estimated queue delay: 2 s",
+      "states": 10,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "B absolute deadline: 2 s",
+      "states": 13,
+      "worstGap": 804,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Cancellation handling",
+      "states": 4,
+      "worstGap": 586,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D21",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Retry policy",
+      "states": 4,
+      "worstGap": 620,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Resident capacity",
+      "states": 3,
+      "worstGap": 443,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Backoff scale: 0.4 s",
+      "states": 9,
+      "worstGap": 496,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D22",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Startup delay",
+      "states": 4,
+      "worstGap": 797,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D23",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Source row: 1 ",
+      "states": 513,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D24",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival stretch",
+      "states": 4,
+      "worstGap": 700,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "α seconds per input token: 0.0002 ",
+      "states": 6,
+      "worstGap": 528,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "β seconds per output token: 0.003 ",
+      "states": 8,
+      "worstGap": 425,
+      "changed": "svg"
+     },
+     {
+      "label": "Completion observation window",
+      "states": 3,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D25",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Window end: 2 s",
+      "states": 22,
+      "worstGap": 831,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "TTFT target: 0.5 s",
+      "states": 17,
+      "worstGap": 596,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "E2E target: 1 s",
+      "states": 22,
+      "worstGap": 464,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D26",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Replica case",
+      "states": 4,
+      "worstGap": 640,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Quantile probability",
+      "states": 4,
+      "worstGap": 302,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D28",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Constructed requeue interval: 0 s",
+      "states": 12,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D27",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Event case",
+      "states": 3,
+      "worstGap": 639,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   }
+  ]
+ },
+ "r2-768": {
+  "root": "32px",
+  "width": 768,
+  "overflow": 0,
+  "errors": 0,
+  "figures": [
+   {
+    "id": "D01",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Output count",
+      "states": 5,
+      "worstGap": 274,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Output timestamps (seconds, comma separated)3, 3.4",
+      "states": 1,
+      "worstGap": 0,
+      "changed": ""
+     }
+    ]
+   },
+   {
+    "id": "D02",
+    "issues": [],
+    "controls": [
+     {
+      "label": "A service: 3 s",
+      "states": 10,
+      "worstGap": 401,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "D arrival: 6 s",
+      "states": 10,
+      "worstGap": 269,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D03",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Outlined request",
+      "states": 5,
+      "worstGap": 421,
+      "changed": "P.sq-readout"
+     },
+     {
+      "label": "Population",
+      "states": 3,
+      "worstGap": 469,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Boundary one: 0 s",
+      "states": 16,
+      "worstGap": 338,
+      "changed": "svg"
+     },
+     {
+      "label": "Boundary two: 7 s",
+      "states": 16,
+      "worstGap": 470,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D04",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Offered timestamps",
+      "states": 4,
+      "worstGap": 406,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Editable offered times (seconds)0, 1, 2, 3, 4, 5, ",
+      "states": 1,
+      "worstGap": 0,
+      "changed": ""
+     },
+     {
+      "label": "Bin width: 2 s",
+      "states": 6,
+      "worstGap": 560,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D05",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service per request: 1 s",
+      "states": 7,
+      "worstGap": 88,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D06",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival rate λ: 0.8 /s",
+      "states": 26,
+      "worstGap": 88,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D07",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Load ρ: 0.8 ",
+      "states": 22,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Service rate μ: 1 /s",
+      "states": 7,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D08",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Load ρ: 0.9 ",
+      "states": 21,
+      "worstGap": 289,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Quantile p",
+      "states": 5,
+      "worstGap": 164,
+      "changed": "svg"
+     },
+     {
+      "label": "Deadline: 10 s",
+      "states": 12,
+      "worstGap": 345,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D09",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service distribution",
+      "states": 3,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Time observation: 7 s",
+      "states": 21,
+      "worstGap": 213,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D10",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service law",
+      "states": 4,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Arrival rate λ: 0.8 /s",
+      "states": 21,
+      "worstGap": 32,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D11",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival squared CV Cₐ²: 4 ",
+      "states": 12,
+      "worstGap": 712,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Service squared CV Cₛ²: 1 ",
+      "states": 12,
+      "worstGap": 580,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Load ρ: 0.8 ",
+      "states": 21,
+      "worstGap": 448,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Mean service: 1 s",
+      "states": 5,
+      "worstGap": 316,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Arrival assumption",
+      "states": 3,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D12",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Aggregate capacity: 1 unit/s",
+      "states": 4,
+      "worstGap": 401,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "B required work: 1 units",
+      "states": 8,
+      "worstGap": 269,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D13",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Architecture",
+      "states": 4,
+      "worstGap": 612,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D14",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival rate λ: 3 /s",
+      "states": 14,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Worker count c: 2 ",
+      "states": 4,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D15",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Offered rate λ: 1 /s",
+      "states": 10,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Total resident bound K: 3 ",
+      "states": 7,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D16",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Available KV blocks: 8 ",
+      "states": 9,
+      "worstGap": 337,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Iteration: 1 ",
+      "states": 6,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D17",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Input-token budget: 4 ",
+      "states": 5,
+      "worstGap": 88,
+      "changed": "svg"
+     },
+     {
+      "label": "Prompt policy",
+      "states": 3,
+      "worstGap": 316,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Output targets",
+      "states": 3,
+      "worstGap": 289,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D18",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Input-token budget: 4 ",
+      "states": 5,
+      "worstGap": 296,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Active-sequence limit: 3 ",
+      "states": 3,
+      "worstGap": 220,
+      "changed": "svg"
+     },
+     {
+      "label": "KV blocks: 8 ",
+      "states": 5,
+      "worstGap": 352,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D19",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Routing quantity",
+      "states": 4,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Worker 0 unfinished work: 8 units",
+      "states": 14,
+      "worstGap": 358,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D20",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Estimated queue delay: 2 s",
+      "states": 10,
+      "worstGap": 88,
+      "changed": "svg"
+     },
+     {
+      "label": "B absolute deadline: 2 s",
+      "states": 13,
+      "worstGap": 605,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Cancellation handling",
+      "states": 4,
+      "worstGap": 375,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D21",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Retry policy",
+      "states": 4,
+      "worstGap": 410,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Resident capacity",
+      "states": 3,
+      "worstGap": 286,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Backoff scale: 0.4 s",
+      "states": 9,
+      "worstGap": 390,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D22",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Startup delay",
+      "states": 4,
+      "worstGap": 480,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D23",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Source row: 1 ",
+      "states": 513,
+      "worstGap": 88,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D24",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival stretch",
+      "states": 4,
+      "worstGap": 527,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "α seconds per input token: 0.0002 ",
+      "states": 6,
+      "worstGap": 395,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "β seconds per output token: 0.003 ",
+      "states": 8,
+      "worstGap": 345,
+      "changed": "svg"
+     },
+     {
+      "label": "Completion observation window",
+      "states": 3,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D25",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Window end: 2 s",
+      "states": 22,
+      "worstGap": 520,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "TTFT target: 0.5 s",
+      "states": 17,
+      "worstGap": 337,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "E2E target: 1 s",
+      "states": 22,
+      "worstGap": 352,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D26",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Replica case",
+      "states": 4,
+      "worstGap": 487,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Quantile probability",
+      "states": 4,
+      "worstGap": 210,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D28",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Constructed requeue interval: 0 s",
+      "states": 12,
+      "worstGap": 128,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D27",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Event case",
+      "states": 3,
+      "worstGap": 428,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   }
+  ]
+ },
+ "r2-1280": {
+  "root": "32px",
+  "width": 1280,
+  "overflow": 0,
+  "errors": 0,
+  "figures": [
+   {
+    "id": "D01",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Output count",
+      "states": 5,
+      "worstGap": 274,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Output timestamps (seconds, comma separated)3, 3.4",
+      "states": 1,
+      "worstGap": 0,
+      "changed": ""
+     }
+    ]
+   },
+   {
+    "id": "D02",
+    "issues": [],
+    "controls": [
+     {
+      "label": "A service: 3 s",
+      "states": 10,
+      "worstGap": 348,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "D arrival: 6 s",
+      "states": 10,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D03",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Outlined request",
+      "states": 5,
+      "worstGap": 421,
+      "changed": "P.sq-readout"
+     },
+     {
+      "label": "Population",
+      "states": 3,
+      "worstGap": 469,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Boundary one: 0 s",
+      "states": 16,
+      "worstGap": 338,
+      "changed": "svg"
+     },
+     {
+      "label": "Boundary two: 7 s",
+      "states": 16,
+      "worstGap": 470,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D04",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Offered timestamps",
+      "states": 4,
+      "worstGap": 406,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Editable offered times (seconds)0, 1, 2, 3, 4, 5, ",
+      "states": 1,
+      "worstGap": 0,
+      "changed": ""
+     },
+     {
+      "label": "Bin width: 2 s",
+      "states": 6,
+      "worstGap": 560,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D05",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service per request: 1 s",
+      "states": 7,
+      "worstGap": 88,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D06",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival rate λ: 0.8 /s",
+      "states": 26,
+      "worstGap": 88,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D07",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Load ρ: 0.8 ",
+      "states": 22,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Service rate μ: 1 /s",
+      "states": 7,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D08",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Load ρ: 0.9 ",
+      "states": 21,
+      "worstGap": 289,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Quantile p",
+      "states": 5,
+      "worstGap": 164,
+      "changed": "svg"
+     },
+     {
+      "label": "Deadline: 10 s",
+      "states": 12,
+      "worstGap": 345,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D09",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service distribution",
+      "states": 3,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Time observation: 7 s",
+      "states": 21,
+      "worstGap": 213,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D10",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service law",
+      "states": 4,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Arrival rate λ: 0.8 /s",
+      "states": 21,
+      "worstGap": 32,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D11",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival squared CV Cₐ²: 4 ",
+      "states": 12,
+      "worstGap": 712,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Service squared CV Cₛ²: 1 ",
+      "states": 12,
+      "worstGap": 580,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Load ρ: 0.8 ",
+      "states": 21,
+      "worstGap": 448,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Mean service: 1 s",
+      "states": 5,
+      "worstGap": 316,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Arrival assumption",
+      "states": 3,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D12",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Aggregate capacity: 1 unit/s",
+      "states": 4,
+      "worstGap": 401,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "B required work: 1 units",
+      "states": 8,
+      "worstGap": 269,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D13",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Architecture",
+      "states": 4,
+      "worstGap": 642,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D14",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival rate λ: 3 /s",
+      "states": 14,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Worker count c: 2 ",
+      "states": 4,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D15",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Offered rate λ: 1 /s",
+      "states": 10,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Total resident bound K: 3 ",
+      "states": 7,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D16",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Available KV blocks: 8 ",
+      "states": 9,
+      "worstGap": 286,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Iteration: 1 ",
+      "states": 6,
+      "worstGap": 220,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D17",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Input-token budget: 4 ",
+      "states": 5,
+      "worstGap": 88,
+      "changed": "svg"
+     },
+     {
+      "label": "Prompt policy",
+      "states": 3,
+      "worstGap": 263,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Output targets",
+      "states": 3,
+      "worstGap": 289,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D18",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Input-token budget: 4 ",
+      "states": 5,
+      "worstGap": 296,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Active-sequence limit: 3 ",
+      "states": 3,
+      "worstGap": 220,
+      "changed": "svg"
+     },
+     {
+      "label": "KV blocks: 8 ",
+      "states": 5,
+      "worstGap": 352,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D19",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Routing quantity",
+      "states": 4,
+      "worstGap": 164,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Worker 0 unfinished work: 8 units",
+      "states": 14,
+      "worstGap": 318,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D20",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Estimated queue delay: 2 s",
+      "states": 10,
+      "worstGap": 88,
+      "changed": "svg"
+     },
+     {
+      "label": "B absolute deadline: 2 s",
+      "states": 13,
+      "worstGap": 605,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Cancellation handling",
+      "states": 4,
+      "worstGap": 375,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D21",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Retry policy",
+      "states": 4,
+      "worstGap": 410,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Resident capacity",
+      "states": 3,
+      "worstGap": 286,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Backoff scale: 0.4 s",
+      "states": 9,
+      "worstGap": 390,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D22",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Startup delay",
+      "states": 4,
+      "worstGap": 428,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D23",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Source row: 1 ",
+      "states": 513,
+      "worstGap": 88,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D24",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival stretch",
+      "states": 4,
+      "worstGap": 527,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "α seconds per input token: 0.0002 ",
+      "states": 6,
+      "worstGap": 395,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "β seconds per output token: 0.003 ",
+      "states": 8,
+      "worstGap": 345,
+      "changed": "svg"
+     },
+     {
+      "label": "Completion observation window",
+      "states": 3,
+      "worstGap": 138,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D25",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Window end: 2 s",
+      "states": 22,
+      "worstGap": 469,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "TTFT target: 0.5 s",
+      "states": 17,
+      "worstGap": 337,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "E2E target: 1 s",
+      "states": 22,
+      "worstGap": 352,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D26",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Replica case",
+      "states": 4,
+      "worstGap": 436,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Quantile probability",
+      "states": 4,
+      "worstGap": 210,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D28",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Constructed requeue interval: 0 s",
+      "states": 12,
+      "worstGap": 88,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D27",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Event case",
+      "states": 3,
+      "worstGap": 375,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   }
+  ]
+ },
+ "r2-1280-16": {
+  "root": "16px",
+  "width": 1280,
+  "overflow": 0,
+  "errors": 0,
+  "figures": [
+   {
+    "id": "D01",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Output count",
+      "states": 5,
+      "worstGap": 121,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Output timestamps (seconds, comma separated)3, 3.4",
+      "states": 1,
+      "worstGap": 0,
+      "changed": ""
+     }
+    ]
+   },
+   {
+    "id": "D02",
+    "issues": [],
+    "controls": [
+     {
+      "label": "A service: 3 s",
+      "states": 10,
+      "worstGap": 82,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "D arrival: 6 s",
+      "states": 10,
+      "worstGap": 82,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D03",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Outlined request",
+      "states": 5,
+      "worstGap": 169,
+      "changed": "P.sq-readout"
+     },
+     {
+      "label": "Population",
+      "states": 3,
+      "worstGap": 166,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Boundary one: 0 s",
+      "states": 16,
+      "worstGap": 174,
+      "changed": "svg"
+     },
+     {
+      "label": "Boundary two: 7 s",
+      "states": 16,
+      "worstGap": 174,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D04",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Offered timestamps",
+      "states": 4,
+      "worstGap": 142,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Editable offered times (seconds)0, 1, 2, 3, 4, 5, ",
+      "states": 1,
+      "worstGap": 0,
+      "changed": ""
+     },
+     {
+      "label": "Bin width: 2 s",
+      "states": 6,
+      "worstGap": 146,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D05",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service per request: 1 s",
+      "states": 7,
+      "worstGap": 45,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D06",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival rate λ: 0.8 /s",
+      "states": 26,
+      "worstGap": 45,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D07",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Load ρ: 0.8 ",
+      "states": 22,
+      "worstGap": 45,
+      "changed": "svg"
+     },
+     {
+      "label": "Service rate μ: 1 /s",
+      "states": 7,
+      "worstGap": 45,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D08",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Load ρ: 0.9 ",
+      "states": 21,
+      "worstGap": 169,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Quantile p",
+      "states": 5,
+      "worstGap": 105,
+      "changed": "svg"
+     },
+     {
+      "label": "Deadline: 10 s",
+      "states": 12,
+      "worstGap": 198,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D09",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service distribution",
+      "states": 3,
+      "worstGap": 105,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Time observation: 7 s",
+      "states": 21,
+      "worstGap": 109,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D10",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Service law",
+      "states": 4,
+      "worstGap": 105,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Arrival rate λ: 0.8 /s",
+      "states": 21,
+      "worstGap": 16,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D11",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival squared CV Cₐ²: 4 ",
+      "states": 12,
+      "worstGap": 229,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Service squared CV Cₛ²: 1 ",
+      "states": 12,
+      "worstGap": 229,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Load ρ: 0.8 ",
+      "states": 21,
+      "worstGap": 229,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Mean service: 1 s",
+      "states": 5,
+      "worstGap": 140,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Arrival assumption",
+      "states": 3,
+      "worstGap": 76,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D12",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Aggregate capacity: 1 unit/s",
+      "states": 4,
+      "worstGap": 82,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "B required work: 1 units",
+      "states": 8,
+      "worstGap": 82,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D13",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Architecture",
+      "states": 4,
+      "worstGap": 466,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D14",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival rate λ: 3 /s",
+      "states": 14,
+      "worstGap": 45,
+      "changed": "svg"
+     },
+     {
+      "label": "Worker count c: 2 ",
+      "states": 4,
+      "worstGap": 45,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D15",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Offered rate λ: 1 /s",
+      "states": 10,
+      "worstGap": 45,
+      "changed": "svg"
+     },
+     {
+      "label": "Total resident bound K: 3 ",
+      "states": 7,
+      "worstGap": 45,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D16",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Available KV blocks: 8 ",
+      "states": 9,
+      "worstGap": 51,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Iteration: 1 ",
+      "states": 6,
+      "worstGap": 45,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D17",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Input-token budget: 4 ",
+      "states": 5,
+      "worstGap": 45,
+      "changed": "svg"
+     },
+     {
+      "label": "Prompt policy",
+      "states": 3,
+      "worstGap": 140,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Output targets",
+      "states": 3,
+      "worstGap": 169,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D18",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Input-token budget: 4 ",
+      "states": 5,
+      "worstGap": 45,
+      "changed": "svg"
+     },
+     {
+      "label": "Active-sequence limit: 3 ",
+      "states": 3,
+      "worstGap": 45,
+      "changed": "svg"
+     },
+     {
+      "label": "KV blocks: 8 ",
+      "states": 5,
+      "worstGap": 45,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D19",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Routing quantity",
+      "states": 4,
+      "worstGap": 105,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Worker 0 unfinished work: 8 units",
+      "states": 14,
+      "worstGap": 109,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D20",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Estimated queue delay: 2 s",
+      "states": 10,
+      "worstGap": 45,
+      "changed": "svg"
+     },
+     {
+      "label": "B absolute deadline: 2 s",
+      "states": 13,
+      "worstGap": 206,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Cancellation handling",
+      "states": 4,
+      "worstGap": 142,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D21",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Retry policy",
+      "states": 4,
+      "worstGap": 205,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Resident capacity",
+      "states": 3,
+      "worstGap": 140,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Backoff scale: 0.4 s",
+      "states": 9,
+      "worstGap": 174,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D22",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Startup delay",
+      "states": 4,
+      "worstGap": 168,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D23",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Source row: 1 ",
+      "states": 513,
+      "worstGap": 45,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D24",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Arrival stretch",
+      "states": 4,
+      "worstGap": 229,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "α seconds per input token: 0.0002 ",
+      "states": 6,
+      "worstGap": 140,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "β seconds per output token: 0.003 ",
+      "states": 8,
+      "worstGap": 140,
+      "changed": "FIGCAPTION"
+     },
+     {
+      "label": "Completion observation window",
+      "states": 3,
+      "worstGap": 76,
+      "changed": "FIGCAPTION"
+     }
+    ]
+   },
+   {
+    "id": "D25",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Window end: 2 s",
+      "states": 22,
+      "worstGap": 77,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "TTFT target: 0.5 s",
+      "states": 17,
+      "worstGap": 77,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "E2E target: 1 s",
+      "states": 22,
+      "worstGap": 77,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   },
+   {
+    "id": "D26",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Replica case",
+      "states": 4,
+      "worstGap": 201,
+      "changed": "DIV.sq-table"
+     },
+     {
+      "label": "Quantile probability",
+      "states": 4,
+      "worstGap": 80,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D28",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Constructed requeue interval: 0 s",
+      "states": 12,
+      "worstGap": 45,
+      "changed": "svg"
+     }
+    ]
+   },
+   {
+    "id": "D27",
+    "issues": [],
+    "controls": [
+     {
+      "label": "Event case",
+      "states": 3,
+      "worstGap": 142,
+      "changed": "DIV.sq-table"
+     }
+    ]
+   }
+  ]
+ }
+}

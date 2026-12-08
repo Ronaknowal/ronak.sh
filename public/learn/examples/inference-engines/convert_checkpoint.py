@@ -1,4 +1,4 @@
-"""Verify the retained checkpoint and convert once with the matching converter.
+"""Verify the downloaded checkpoint and convert once with the matching converter.
 
 Set up the converter's documented dependencies before invoking this command.
 This uses its native F16 conversion, not a claim of numerical bit identity.
@@ -16,7 +16,7 @@ def convert(acquisition, checkpoint, identity, output):
     acquisition, checkpoint, identity, output = map(Path, (acquisition, checkpoint, identity, output))
     acquired = json.loads(acquisition.read_text(encoding="utf8"))
     if acquired.get("status") != "passed" or acquired.get("commit") != COMMIT:
-        raise ValueError("expected the accepted exact acquisition")
+        raise ValueError("expected the pinned checkpoint download")
     model = json.loads(identity.read_text(encoding="utf8"))
     if model.get("model") != "EleutherAI/pythia-14m" or model.get("revision") != "cf967c0a9a04383db6f7b1108d86b2962634b4ac":
         raise ValueError("unexpected model identity")

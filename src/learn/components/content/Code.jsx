@@ -1,4 +1,4 @@
-import { FileName } from './FileName.jsx';
+import { BreakableText, FileName } from './FileName.jsx';
 import { colors, fonts } from "../../styles";
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCodeDownload } from './LessonCodeDownloads.jsx';
@@ -48,7 +48,7 @@ export function CodeBlock({ children, language, filename, downloadUrl, title, ki
   }
   return <div className="lesson-code" data-code-kind={output ? 'output' : 'code'}>
     <div className="lesson-code__toolbar">
-      <div className="lesson-code__identity"><span>{title || (output ? 'Output' : language || 'Code')}</span><span className="lesson-code__filename"><FileName name={file} /></span></div>
+      <div className="lesson-code__identity"><span>{title ? <BreakableText>{title}</BreakableText> : output ? 'Output' : language || 'Code'}</span><span className="lesson-code__filename"><FileName name={file} /></span></div>
       <div className="lesson-code__actions"><button type="button" className="lesson-code__copy" data-copied={message === 'Copied' ? '' : undefined} onClick={copy} aria-label={`Copy ${file}`}>{message === 'Copied' ? <><span aria-hidden="true">✓</span> Copied</> : 'Copy'}</button>
         {downloadUrl ? <a href={downloadUrl} download={file} aria-label={`Download ${file}`}>Download</a>
           : <button type="button" onClick={() => downloadText(getText(), file)} aria-label={`Download ${file}`}>Download</button>}</div>

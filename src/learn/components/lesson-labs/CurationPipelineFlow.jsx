@@ -21,9 +21,49 @@ import {
 import observed from '../../data/curation-pipeline-recorded-study.json';
 import './curation-pipeline-flow.css';
 
-const n = (value, digits = 4) => flowNumber(value, digits);
-const percent = (value) => (value === null ? 'undefined' : `${n(100 * value, 2)}%`);
+// An absent value (empty denominator, empty bin) prints as a dash; the nearby text says why.
+const n = (value, digits = 4) =>
+  value === null || value === undefined || Number.isNaN(value) ? '—' : flowNumber(value, digits);
+const percent = (value) => (value === null ? '—' : `${n(100 * value, 2)}%`);
 const hue = (id) => COLORS[Math.max(0, DOCUMENTS.indexOf(id)) % COLORS.length];
+/* Drawings are laid out in CSS pixels at their measured column width, so their labels keep a
+   readable size (at least 13 px, at most three quarters of the reader's text) at every width. */
+function useMeasure() {
+  const ref = useRef(null),
+    [size, setSize] = useState({ width: 560, rem: 16 });
+  useEffect(() => {
+    const update = () => {
+      if (!ref.current) return;
+      const width = Math.max(220, ref.current.clientWidth),
+        rem = parseFloat(getComputedStyle(ref.current).fontSize) || 16;
+      setSize((p) => (p.width === width && p.rem === rem ? p : { width, rem }));
+    };
+    const observer = new ResizeObserver(update);
+    if (ref.current) observer.observe(ref.current);
+    observer.observe(document.documentElement);
+    update();
+    return () => observer.disconnect();
+  }, []);
+  return { ref, ...size };
+}
+const labelPx = (width, rem) => Math.max(13, Math.min(0.75 * rem, width / 24));
+const textW = (text, fs) => String(text).length * 0.6 * fs + 2;
+function Canvas({ label, height, width, measure, fs, children }) {
+  return (
+    <div ref={measure} className="curation-canvas">
+      <svg
+        width={width}
+        height={Math.ceil(height)}
+        viewBox={`0 0 ${width} ${Math.ceil(height)}`}
+        role="img"
+        aria-label={label}
+        style={{ fontSize: `${fs}px` }}
+      >
+        {children}
+      </svg>
+    </div>
+  );
+}
 function Figure({ id, label, children, note }) {
   return (
     <figure className="curation-figure" data-curation-figure={id} aria-label={label}>
@@ -94,7 +134,7 @@ function Table({ title, headers, rows }) {
                     {v}
                   </th>
                 ) : (
-                  <td key={j}>
+                  <td key={j} data-label={headers[j]}>
                     {typeof v === 'string' && /^[a-f0-9]{40,}$/.test(v) ? (
                       <span className="curation-digest">{v}</span>
                     ) : (
@@ -146,7 +186,7 @@ function Bars({ rows, maximum = 1, label }) {
               />
             )}
           </div>
-          <output>{value === null ? 'undefined' : n(value)}</output>
+          <output>{n(value)}</output>
         </div>
       ))}
     </div>
@@ -160,10 +200,10 @@ function Confusion({ result, showIds = true }) {
           <span>
             {
               {
-                tp: 'Label 1 · keep',
-                fn: 'Label 1 · remove',
-                fp: 'Label 0 · keep',
-                tn: 'Label 0 · remove',
+                tp: 'Label 1 ·\u00a0keep',
+                fn: 'Label 1 ·\u00a0remove',
+                fp: 'Label 0 ·\u00a0keep',
+                tn: 'Label 0 ·\u00a0remove',
               }[key]
             }
           </span>
@@ -247,7 +287,7 @@ function Extraction() {
         />
       </FlowControls>
       <p className="curation-provenance">
-        Source: authored article.html → immutable raw bytes; derived text → extractor choice + its
+        Source: constructed article.html → immutable raw bytes; derived text → extractor choice + its
         own digest. URL alone cannot identify the extraction.
       </p>
     </Figure>
@@ -402,22 +442,10 @@ function Reference({ candidate = false }) {
           </p>
         </>
       ) : (
-        <>
-          <Table
-            title="Count mass and smoothing on shared support"
-            headers={['Outcome', 'Observed count', '+ α', 'Probability']}
-            rows={SUPPORT.map((word, i) => [
-              word,
-              distribution.counts[i],
-              alpha,
-              `${n(distribution.counts[i] + alpha)} / ${n(distribution.denominator)} = ${n(distribution.probabilities[i])}`,
-            ])}
-          />
-          <Bars
-            rows={SUPPORT.map((word, i) => [word, distribution.probabilities[i]])}
-            label="Reference probability mass"
-          />
-        </>
+        <Bars
+          rows={SUPPORT.map((word, i) => [word, distribution.probabilities[i]])}
+          label="Reference probability mass"
+        />
       )}
       <FlowControls>
         <FlowChoice
@@ -457,46 +485,74 @@ function Reference({ candidate = false }) {
         {candidate
           ? result.rows.length
             ? `Each unknown spelling reads the same UNK probability; mean surprise ${n(result.mean)} nats per whitespace word.`
-            : 'No words: mean loss and perplexity are undefined.'
+            : 'No words: mean loss and perplexity have no value (nothing to average).'
           : `The ${SUPPORT.length} probabilities sum to ${n(distribution.probabilities.reduce((a, b) => a + b, 0))}. UNK is one outcome.`}
       </FlowReadout>
+      {!candidate && (
+        <Table
+          title="Count mass and smoothing on shared support"
+          headers={['Outcome', 'Observed count', '+ α', 'Probability']}
+          rows={SUPPORT.map((word, i) => [
+            word,
+            distribution.counts[i],
+            alpha,
+            `${n(distribution.counts[i] + alpha)} / ${n(distribution.denominator)} = ${n(distribution.probabilities[i])}`,
+          ])}
+        />
+      )}
     </Figure>
   );
 }
 function LabelSources() {
   return (
     <Figure id="C06" label="Teacher rubric and reference-membership labels">
-      <div className="curation-pair">
-        <div>
+      <div className="curation-pair curation-label-routes">
+        <div className="curation-route">
+          <strong>Route 1 · teacher rubric</strong>
           <div className="curation-page-lines">
             <span>record prefix · first 1,000 characters</span>
             <i />
             <i />
             <i />
           </div>
-          <Arrow>text + educational rubric → teacher</Arrow>
-          <Vector
-            label="Released annotation fields"
-            values={['score: 3', 'target: score ≥ 3']}
-            role="weight"
-          />
+          <Arrow>a teacher model reads the prefix and applies the educational rubric</Arrow>
+          <div className="curation-teacher">teacher → integer score 3</div>
+          <Arrow>label = 1 when score ≥ 3</Arrow>
+          <Vector label="Label from the rubric" values={['y = 1']} role="weight" />
           <p>A proxy judgment about educational value; no absent rationale is invented.</p>
         </div>
-        <div>
-          <div className="curation-membership">
+        <div className="curation-route">
+          <strong>Route 2 · source membership</strong>
+          <div className="curation-source-set">
+            <span>chosen reference set</span>
             <div>
-              chosen reference set <Doc id="A" />
+              <Doc id="A" />
               <Doc id="D" />
             </div>
+          </div>
+          <div className="curation-source-set is-background">
+            <span>background web set</span>
             <div>
-              background set <Doc id="B" />
+              <Doc id="B" />
               <Doc id="C" />
             </div>
           </div>
-          <Arrow>source membership → target</Arrow>
-          <Vector label="Membership labels" values={['A,D: 1', 'B,C: 0']} role="weight" />
+          <Arrow>label = which container the record came from</Arrow>
+          <Vector label="Labels from membership" values={['A, D: 1', 'B, C: 0']} role="weight" />
           <p>Predicting a source's identity is different from learning the teacher rubric.</p>
         </div>
+      </div>
+      <div className="curation-merge" aria-hidden="true">
+        <span>↓ either label source</span>
+        <span>↓</span>
+      </div>
+      <div className="curation-classifier">
+        <strong>The same classifier</strong>
+        <span>text features → weights → probability p</span>
+        <span>
+          It learns whatever separates its labels. With membership labels, a source's style or
+          template can become a shortcut.
+        </span>
       </div>
     </Figure>
   );
@@ -515,7 +571,7 @@ function Features() {
         <Vector label="smoothed IDF" values={[idf, idf]} />
         <Arrow>multiply counts, then divide by length {n(norm)}</Arrow>
         <Vector label="L2 feature x" values={[0.6, 0.8]} />
-        <Vector label="supplied weights w" values={[w0, w1]} role="weight" />
+        <Vector label="chosen weights w" values={[w0, w1]} role="weight" />
         <Arrow>coordinate products, then sum + intercept .1</Arrow>
         <Vector label="x × w contributions" values={[0.6 * w0, 0.8 * w1]} role="contribution" />
       </div>
@@ -595,6 +651,103 @@ function Update() {
     </Figure>
   );
 }
+const PARTITION_NAMES = ['Train', 'Tune', 'Final'];
+const PARTITION_COLORS = ['#75b7fa', '#edb864', '#bca0ed'];
+function GroupGraph({ ids, edges, groups, partitions, wrong }) {
+  const { ref, width, rem } = useMeasure(),
+    fs = labelPx(width, rem);
+  const gap = fs * 0.6,
+    colW = (width - 2 * gap) / 3,
+    r = fs * 1.05,
+    rowH = 2 * r + fs * 1.1,
+    top = fs * 2.6;
+  const rows = Math.max(1, ...partitions.map((p) => p.length));
+  const boxH = top + rows * rowH + fs * 0.2,
+    H = boxH + 2;
+  const position = {};
+  partitions.forEach((members, c) =>
+    members.forEach((id, k) => {
+      position[id] = { x: c * (colW + gap) + colW / 2, y: top + r + k * rowH, c };
+    }),
+  );
+  const component = Object.fromEntries(groups.flatMap((g, i) => g.map((id) => [id, i])));
+  const kind = (a, b) => (a + b === 'A2B1' || a + b === 'B1A2' ? 'near' : 'exact');
+  const groupNames = groups.map((g) => g.join(', ')).join('; ');
+  return (
+    <Canvas
+      measure={ref}
+      width={width}
+      height={H}
+      fs={fs}
+      label={`${groups.length} connected components (${groupNames}). ${wrong ? 'Rows assigned one by one' : 'Whole components assigned'}: ${partitions
+        .map((p, i) => `${PARTITION_NAMES[i]} ${p.join(', ') || 'empty'}`)
+        .join('; ')}.`}
+    >
+      {PARTITION_NAMES.map((name, c) => (
+        <g key={name}>
+          <rect
+            x={c * (colW + gap) + 1}
+            y={1}
+            width={colW - 2}
+            height={boxH - 1}
+            rx={fs * 0.3}
+            fill="none"
+            stroke={PARTITION_COLORS[c]}
+            strokeWidth="1.5"
+          />
+          <text x={c * (colW + gap) + colW / 2} y={fs * 1.5} textAnchor="middle" fill={PARTITION_COLORS[c]}>
+            {name}
+          </text>
+          {!partitions[c].length && (
+            <text x={c * (colW + gap) + colW / 2} y={top + r + fs * 0.35} textAnchor="middle" fill="#9a9a9a">
+              empty
+            </text>
+          )}
+        </g>
+      ))}
+      {edges.map(([a, b]) => {
+        const p = position[a],
+          q = position[b];
+        if (!p || !q) return null;
+        const dx = q.x - p.x,
+          dy = q.y - p.y,
+          d = Math.hypot(dx, dy) || 1;
+        const crosses = p.c !== q.c;
+        return (
+          <line
+            key={a + b}
+            data-edge={`${a}-${b}`}
+            x1={p.x + (dx / d) * (r + 2)}
+            y1={p.y + (dy / d) * (r + 2)}
+            x2={q.x - (dx / d) * (r + 2)}
+            y2={q.y - (dy / d) * (r + 2)}
+            stroke={crosses ? '#ef9fba' : '#d8d8d8'}
+            strokeWidth={crosses ? 3 : 2}
+            strokeDasharray={kind(a, b) === 'near' ? '6 5' : undefined}
+          />
+        );
+      })}
+      {ids.map((id) => {
+        const p = position[id];
+        if (!p) return null;
+        return (
+          <g key={id}>
+            <circle cx={p.x} cy={p.y} r={r} fill={COLORS[component[id] % COLORS.length]} />
+            <text
+              className="curation-node-label"
+              x={p.x}
+              y={p.y + fs * 0.35}
+              textAnchor="middle"
+              fill="#101010"
+            >
+              {id}
+            </text>
+          </g>
+        );
+      })}
+    </Canvas>
+  );
+}
 function Splits() {
   const [bridge, setBridge] = useState(false),
     [wrong, setWrong] = useState(false);
@@ -606,27 +759,13 @@ function Splits() {
     : [groups[0], groups[1] || [], groups[2] || []];
   return (
     <Figure id="C09" label="Connected source groups precede partition assignment">
-      <div className="curation-group-graph">
-        {groups.map((group, i) => (
-          <div key={i} style={{ '--identity': COLORS[i] }}>
-            <span>component {i + 1}</span>
-            <strong>{group.join(' ↔ ')}</strong>
-          </div>
-        ))}
-      </div>
-      <Arrow>{wrong ? 'Wrong: independent row assignment' : 'Move each whole component'}</Arrow>
-      <div className="curation-partitions">
-        {[
-          'Train · fit features/weights',
-          'Tune · select threshold',
-          'Final · assess frozen rule',
-        ].map((name, i) => (
-          <div key={name}>
-            <strong>{name}</strong>
-            <p>{partitions[i].join(', ') || 'empty in this constructed fixture'}</p>
-          </div>
-        ))}
-      </div>
+      <GroupGraph ids={ids} edges={edges} groups={groups} partitions={partitions} wrong={wrong} />
+      <p className="curation-plot-legend">
+        <span>A1–A2: same host</span>
+        <span>C1–C2: exact prefix</span>
+        <span>A2–B1: verified near duplicate (dashed)</span>
+        <span style={{ color: 'var(--cur-rose)' }}>rose edge: crosses a partition</span>
+      </p>
       <FlowControls>
         <FlowChoice
           label="Known A2—B1 duplicate edge"
@@ -658,14 +797,19 @@ function Splits() {
           ? 'Known related records cross partitions: A1/A2 and C1/C2 leak.'
           : 'No declared edge crosses partitions. This does not establish that every semantic relation was detected.'}
       </FlowReadout>
+      <ul className="curation-partition-roles">
+        <li>Train: fit features and weights</li>
+        <li>Tune: select the threshold</li>
+        <li>Final: assess the frozen rule</li>
+      </ul>
     </Figure>
   );
 }
 const scoredRows = [
-  { id: 'A', score: 0.95, label: 1 },
-  { id: 'B', score: 0.8, label: 1 },
-  { id: 'C', score: 0.75, label: 0 },
-  { id: 'D', score: 0.7, label: 1 },
+  { id: 'A', score: 0.9, label: 1 },
+  { id: 'B', score: 0.8, label: 0 },
+  { id: 'C', score: 0.7, label: 1 },
+  { id: 'D', score: 0.35, label: 0 },
 ];
 function Selection() {
   const [mode, setMode] = useState('threshold'),
@@ -680,6 +824,7 @@ function Selection() {
     r = metrics(rows, kept);
   return (
     <Figure id="C10" label="Ranked scores, keep rule and actual confusion cells">
+      <p>Score axis: 0 → 1; line marks the current threshold.</p>
       <div className="curation-score-ruler">
         {select(rows, 'count', 4).map((row) => (
           <div key={row.id}>
@@ -694,14 +839,21 @@ function Selection() {
               />
             </span>
             <span>
-              {n(row.score)} · label {row.label}
+              {n(row.score)} · label{'\u00a0'}
+              {row.label}
             </span>
           </div>
         ))}
       </div>
-      <p>Score axis: 0 → 1; line marks the current threshold.</p>
-      <Confusion result={r} />
       <FlowControls>
+        <Reset
+          onClick={() => {
+            setMode('threshold');
+            setThreshold(0.7);
+            setCount(2);
+            setTies(false);
+          }}
+        />
         <FlowChoice
           label="Selection rule"
           options={[
@@ -726,68 +878,85 @@ function Selection() {
         <FlowChoice
           label="A and B score tie"
           options={[
-            [false, 'Original'],
-            [true, 'Tie at .8'],
+            [false, 'A at .9'],
+            [true, 'A tied with B at .8'],
           ]}
           value={ties}
           onChange={setTies}
         />
-        <Reset
-          onClick={() => {
-            setMode('threshold');
-            setThreshold(0.7);
-            setCount(2);
-            setTies(false);
-          }}
-        />
       </FlowControls>
       <FlowReadout>
-        Precision {n(r.precision)}, recall {n(r.recall)}, F1 {n(r.f1)}. Exact counts split ties by
-        ID; thresholding includes every tied score at the boundary.
+        Kept {kept.map((row) => row.id).join(', ') || 'nothing'}. Precision {n(r.precision)}
+        {r.precision === null ? ' (no kept records, so no denominator)' : ''}, recall{' '}
+        {n(r.recall)}, F1 {n(r.f1)}.
       </FlowReadout>
+      <Confusion result={r} />
     </Figure>
   );
 }
+const CALIBRATION_ROWS = [
+  { id: 'A', score: 0.6, label: 1 },
+  { id: 'B', score: 0.8, label: 0 },
+];
+const BIN_EDGES = { wide: [0, 0.5, 1], five: [0, 0.2, 0.4, 0.6, 0.8, 1] };
 function Calibration() {
-  const [square, setSquare] = useState(false);
-  const rows = [
-    { id: 'A', score: square ? 0.64 : 0.8, label: 1 },
-    { id: 'B', score: square ? 0.16 : 0.4, label: 0 },
-  ];
-  const bins = calibration(rows),
-    r = metrics(rows, []);
+  const [square, setSquare] = useState(false),
+    [binning, setBinning] = useState('wide');
+  const rows = CALIBRATION_ROWS.map((row) => ({
+    ...row,
+    score: square ? Math.round(row.score * row.score * 1e6) / 1e6 : row.score,
+  }));
+  const edges = BIN_EDGES[binning];
+  const bins = edges.slice(0, -1).map((low, i) => {
+    const high = edges[i + 1],
+      last = i === edges.length - 2;
+    const members = rows.filter((row) => row.score >= low && (last ? row.score <= high : row.score < high));
+    const mean = (key) =>
+      members.length ? members.reduce((a, row) => a + row[key], 0) / members.length : null;
+    return { low, high, last, members, count: members.length, score: mean('score'), frequency: mean('label') };
+  });
+  const r = metrics(rows, []);
+  const cohortMean = rows.reduce((a, row) => a + row.score, 0) / rows.length;
   return (
-    <Figure id="C11" label="Calibration bins and per-record Brier errors">
-      <div className="curation-calibration">
-        {bins.map((bin, i) => (
-          <div key={i}>
-            <span>
-              {n(bin.low, 1)}–{n(bin.high, 1)}
+    <Figure id="C11" label="Two scored records, calibration bins and per-record squared errors">
+      <div className="curation-score-ruler curation-bin-ruler">
+        {rows.map((row) => (
+          <div key={row.id}>
+            <Doc id={row.id}>label {row.label}</Doc>
+            <span className="curation-score-track">
+              {edges.map((edge) => (
+                <b key={edge} className="curation-bin-edge" style={{ left: `${edge * 100}%` }} />
+              ))}
+              <i style={{ left: `${row.score * 100}%`, background: hue(row.id) }} />
             </span>
-            <div className="curation-bin-bars">
-              <i style={{ height: `${(bin.score || 0) * 100}%` }} />
-              <b style={{ height: `${(bin.frequency || 0) * 100}%` }} />
-            </div>
-            <span>n = {bin.count}</span>
-            <span>score {n(bin.score)}</span>
-            <span>observed {n(bin.frequency)}</span>
+            <span>
+              score {n(row.score)} · (p−y)² {n((row.score - row.label) ** 2)}
+            </span>
           </div>
         ))}
+        <div className="curation-bin-ticks" aria-hidden="true">
+          {edges.map((edge) => (
+            <span key={edge} style={{ left: `${edge * 100}%` }}>
+              {n(edge, 1)}
+            </span>
+          ))}
+        </div>
       </div>
-      <p>
-        Bar height: fraction 0–1. Blue = mean score; amber = observed positive fraction. Empty bins
-        remain undefined.
-      </p>
-      <Table
-        title="Individual squared errors"
-        headers={['ID', 'Probability', 'Label', '(p−y)²']}
-        rows={rows.map((r) => [r.id, r.score, r.label, n((r.score - r.label) ** 2)])}
-      />
+      <p>Probability axis 0 → 1; vertical lines are bin edges.</p>
       <FlowControls>
+        <FlowChoice
+          label="Bins"
+          options={[
+            ['wide', 'Two wide bins'],
+            ['five', 'Five program bins'],
+          ]}
+          value={binning}
+          onChange={setBinning}
+        />
         <FlowChoice
           label="Monotone probability transform"
           options={[
-            [false, 'Original'],
+            [false, 'Scores as predicted'],
             [true, 'Square scores'],
           ]}
           value={square}
@@ -795,9 +964,31 @@ function Calibration() {
         />
       </FlowControls>
       <FlowReadout>
-        A ranks above B in both states. Brier mean = {n(r.brier)}; bin membership is recomputed
-        after the transformation.
+        A stays below B in both states. Mean of both scores {n(cohortMean)}; positive fraction 0.5.
+        Brier mean {n(r.brier)}, the average of the two (p−y)² values.
       </FlowReadout>
+      <div className="curation-calibration">
+        {bins.map((bin, i) => (
+          <div key={i}>
+            <span>
+              [{n(bin.low, 1)}, {n(bin.high, 1)}
+              {bin.last ? ']' : ')'}
+            </span>
+            <div className="curation-bin-bars">
+              <i style={{ height: `${(bin.score || 0) * 100}%` }} />
+              <b style={{ height: `${(bin.frequency || 0) * 100}%` }} />
+            </div>
+            <span>n = {bin.count}</span>
+            <span>{bin.count ? bin.members.map((row) => row.id).join(', ') : 'empty'}</span>
+            <span>mean score {n(bin.score)}</span>
+            <span>positive fraction {n(bin.frequency)}</span>
+          </div>
+        ))}
+      </div>
+      <p>
+        Bar height: fraction 0–1. Blue = mean score; amber = positive fraction. An empty bin has no
+        records to average, shown as —.
+      </p>
     </Figure>
   );
 }
@@ -867,7 +1058,113 @@ function StudyAnatomy() {
     </Figure>
   );
 }
-function UnitPlot({ label, horizontal, vertical, series, diagonal = false }) {
+const LABEL_COLORS = { 1: '#75b7fa', 0: '#ef9fba' };
+function ScoreDistribution({ rows, threshold, policy }) {
+  const { ref, width, rem } = useMeasure(),
+    fs = labelPx(width, rem);
+  const lo = 0.07,
+    hi = 0.16,
+    binWidth = 0.0025,
+    binCount = Math.round((hi - lo) / binWidth);
+  const counts = { 1: Array(binCount).fill(0), 0: Array(binCount).fill(0) };
+  rows.forEach((row) => {
+    const k = Math.min(binCount - 1, Math.max(0, Math.floor((row.score - lo) / binWidth)));
+    counts[row.label][k] += 1;
+  });
+  const peak = { 1: Math.max(...counts[1]), 0: Math.max(...counts[0]) };
+  const left = Math.max(textW(peak[0], fs), textW(peak[1], fs)) + fs * 0.5,
+    right = textW('0.16', fs) / 2 + 4;
+  const plotW = width - left - right;
+  const x = (v) => left + ((v - lo) / (hi - lo)) * plotW;
+  // Overview strip: the whole probability scale with the five calibration bin edges.
+  const ox = (v) => left + v * plotW;
+  const oTop = fs * 0.4,
+    oH = fs * 1.1,
+    oTicks = oTop + oH + fs * 1.3;
+  const zTop = oTicks + fs * 2.6,
+    tauRow = zTop,
+    panel1 = tauRow + fs * 0.8,
+    h1 = Math.max(fs * 3, 60),
+    gapP = fs * 0.8,
+    panel0 = panel1 + h1 + gapP,
+    h0 = Math.max(fs * 5, 100),
+    axis = panel0 + h0,
+    H = axis + fs * 1.6;
+  const inZoom = threshold <= hi;
+  const tx = inZoom ? x(threshold) : x(hi);
+  const tauText = inZoom ? `threshold ${n(threshold, 2)}` : `threshold ${n(threshold, 2)} is off this scale →`;
+  const tauW = textW(tauText, fs);
+  const tauX = Math.min(width - tauW / 2 - 1, Math.max(tauW / 2 + 1, tx));
+  const bars = (label, top, h) =>
+    counts[label].map((c, k) => {
+      if (!c) return null;
+      const bh = (c / peak[label]) * h,
+        start = lo + k * binWidth;
+      const kept = start + binWidth / 2 >= threshold;
+      return (
+        <rect
+          key={k}
+          x={x(start) + 0.5}
+          y={top + h - bh}
+          width={Math.max(1, x(start + binWidth) - x(start) - 1)}
+          height={bh}
+          fill={LABEL_COLORS[label]}
+          opacity={kept ? 1 : 0.35}
+        />
+      );
+    });
+  const minScore = Math.min(...rows.map((row) => row.score)),
+    maxScore = Math.max(...rows.map((row) => row.score));
+  return (
+    <Canvas
+      measure={ref}
+      width={width}
+      height={H}
+      fs={fs}
+      label={`${policy} scores of ${rows.length} final records range from ${n(minScore, 3)} to ${n(maxScore, 3)}, all inside the first calibration bin 0 to 0.2. Histograms of teacher label 1 and label 0 between 0.07 and 0.16, with the threshold at ${n(threshold, 2)}.`}
+    >
+      <rect x={ox(0)} y={oTop} width={plotW} height={oH} fill="none" stroke="#8f8f8f" />
+      <rect x={ox(minScore)} y={oTop} width={Math.max(2, ox(maxScore) - ox(minScore))} height={oH} fill="#d8d8d8" />
+      <line x1={ox(threshold)} x2={ox(threshold)} y1={oTop - 3} y2={oTop + oH + 3} stroke="#edb864" strokeWidth="2.5" />
+      {[0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => (
+        <g key={t}>
+          <line x1={ox(t)} x2={ox(t)} y1={oTop + oH} y2={oTop + oH + 5} stroke="#8f8f8f" />
+          <text x={ox(t)} y={oTicks} textAnchor="middle">
+            {n(t, 1)}
+          </text>
+        </g>
+      ))}
+      <path
+        d={`M${ox(lo)} ${oTicks + fs * 0.45}L${x(lo)} ${zTop - fs * 1.1}M${ox(hi)} ${oTicks + fs * 0.45}L${x(hi)} ${zTop - fs * 1.1}`}
+        stroke="#6a6a6a"
+        strokeDasharray="3 4"
+        fill="none"
+      />
+      <text x={tauX} y={tauRow} textAnchor="middle" fill="#edb864">
+        {tauText}
+      </text>
+      {bars(1, panel1, h1)}
+      {bars(0, panel0, h0)}
+      <line x1={left} x2={width - right} y1={panel1 + h1} y2={panel1 + h1} stroke="#8f8f8f" />
+      <line x1={left} x2={width - right} y1={axis} y2={axis} stroke="#8f8f8f" />
+      <text x={left - fs * 0.3} y={panel1 + fs * 0.75} textAnchor="end" fill={LABEL_COLORS[1]}>
+        {peak[1]}
+      </text>
+      <text x={left - fs * 0.3} y={panel0 + fs * 0.75} textAnchor="end" fill={LABEL_COLORS[0]}>
+        {peak[0]}
+      </text>
+      {inZoom && (
+        <line x1={tx} x2={tx} y1={panel1 - 2} y2={axis + 4} stroke="#edb864" strokeWidth="2" />
+      )}
+      {[0.07, 0.1, 0.13, 0.16].map((t) => (
+        <text key={t} x={x(t)} y={axis + fs * 1.25} textAnchor="middle">
+          {n(t, 2)}
+        </text>
+      ))}
+    </Canvas>
+  );
+}
+function UnitPlot({ label, horizontal, vertical, series, diagonal = false, marker = null }) {
   return (
     <div className="curation-unit-plot">
       <p>{vertical}: 0 at bottom → 1 at top</p>
@@ -902,6 +1199,20 @@ function UnitPlot({ label, horizontal, vertical, series, diagonal = false }) {
               ))}
           </g>
         ))}
+        {marker &&
+          marker.points
+            .filter((p) => p[1] !== null)
+            .map(([x, y], i) => (
+              <circle
+                key={i}
+                cx={15 + 310 * x}
+                cy={215 - 200 * y}
+                r="8"
+                fill="none"
+                stroke="#edb864"
+                strokeWidth="2.5"
+              />
+            ))}
       </svg>
       <p>{horizontal}: 0 at left → 1 at right</p>
       <div className="curation-plot-legend">
@@ -910,61 +1221,130 @@ function UnitPlot({ label, horizontal, vertical, series, diagonal = false }) {
             ● {s.name}
           </span>
         ))}
+        {marker && <span style={{ color: '#edb864' }}>○ {marker.name}</span>}
       </div>
     </div>
   );
 }
+const POLICY_NAMES = { scratch: 'scratch', library: 'scikit-learn', constant: 'constant baseline' };
+function PolicyChoice({ value, onChange }) {
+  return (
+    <FlowChoice
+      label="Saved classifier"
+      options={[
+        ['scratch', 'Scratch'],
+        ['library', 'scikit-learn'],
+        ['constant', 'Constant baseline'],
+      ]}
+      value={value}
+      onChange={onChange}
+    />
+  );
+}
 function StudyResults() {
   const [policy, setPolicy] = useState('scratch'),
-    [threshold, setThreshold] = useState(0.1),
-    [rowIndex, setRowIndex] = useState(0);
+    [threshold, setThreshold] = useState(0.1);
   const rows = observed.predictions.map((row) => ({ ...row, score: row[policy] }));
-  const r = metrics(rows, select(rows, 'threshold', threshold)),
-    row = rows[rowIndex];
+  const r = metrics(rows, select(rows, 'threshold', threshold));
   const curve = Array.from({ length: 17 }, (_, i) => {
     const t = (10 + 5 * i) / 100,
       kept = select(rows, 'threshold', t),
       result = metrics(rows, kept);
     return { threshold: t, retention: kept.length / rows.length, ...result };
   });
+  const retention = (r.tp + r.fp) / rows.length;
+  return (
+    <Figure id="C13" label="Final score distribution and the operating point a threshold chooses">
+      <p>
+        Top strip: the whole 0–1 probability scale with the five calibration bin edges; the grey band
+        is where all final scores lie. Below: that band enlarged, each histogram scaled to its own
+        tallest bar (number at left).
+      </p>
+      <p className="curation-plot-legend">
+        <span style={{ color: LABEL_COLORS[1] }}>■ teacher label 1 (28 records, upper histogram)</span>
+        <span style={{ color: LABEL_COLORS[0] }}>■ teacher label 0 (396 records, lower histogram)</span>
+        <span>faded bars: removed, left of the threshold</span>
+      </p>
+      <ScoreDistribution rows={rows} threshold={threshold} policy={POLICY_NAMES[policy]} />
+      <FlowReadout>
+        Kept {r.tp + r.fp} of {rows.length} (≈ {n(retention, 3)}): {r.tp} label 1, {r.fp} label 0.
+        Precision {n(r.precision)}, recall {n(r.recall)}, Brier {n(r.brier, 6)}.
+      </FlowReadout>
+      <FlowControls>
+        <PolicyChoice value={policy} onChange={setPolicy} />
+        <button type="button" onClick={() => setThreshold(observed.selected[policy].threshold)}>
+          Use tune threshold ({observed.selected[policy].threshold})
+        </button>
+        <FlowSlider
+          name="Threshold"
+          min={0.1}
+          max={0.9}
+          step={0.05}
+          value={threshold}
+          onChange={setThreshold}
+        />
+      </FlowControls>
+      <UnitPlot
+        label="Observed final precision and recall at the seventeen declared thresholds"
+        horizontal="Retained-record fraction"
+        vertical="Metric fraction"
+        series={[
+          {
+            name: 'Precision',
+            color: COLORS[0],
+            points: curve.map((p) => [p.retention, p.precision]),
+            connect: true,
+          },
+          {
+            name: 'Recall',
+            color: COLORS[1],
+            points: curve.map((p) => [p.retention, p.recall]),
+            connect: true,
+          },
+        ]}
+        marker={{
+          name: 'current threshold',
+          points: [
+            [retention, r.precision],
+            [retention, r.recall],
+          ],
+        }}
+      />
+      <p>
+        Every threshold from .15 up keeps nothing, so those points sit at retention 0, where
+        precision has no value and recall is 0. Exploring final thresholds here does not change the
+        study or create a new unbiased selection.
+      </p>
+    </Figure>
+  );
+}
+function StudyCalibration() {
+  const [policy, setPolicy] = useState('scratch');
+  const rows = observed.predictions.map((row) => ({ ...row, score: row[policy] }));
   const bins = calibration(rows);
   return (
-    <Figure id="C13" label="Actual final predictions and descriptive operating-point inspection">
-      <Confusion result={r} showIds={false} />
-      <div className="curation-pair">
-        <UnitPlot
-          label="Observed final precision and recall at the seventeen declared thresholds"
-          horizontal="Retained-record fraction"
-          vertical="Metric fraction"
-          series={[
-            {
-              name: 'Precision',
-              color: COLORS[0],
-              points: curve.map((p) => [p.retention, p.precision]),
-              connect: true,
-            },
-            {
-              name: 'Recall',
-              color: COLORS[1],
-              points: curve.map((p) => [p.retention, p.recall]),
-              connect: true,
-            },
-          ]}
-        />
-        <UnitPlot
-          label="Observed final calibration bins, empty bins omitted"
-          horizontal="Mean predicted probability"
-          vertical="Observed positive fraction"
-          diagonal
-          series={[
-            {
-              name: 'Nonempty calibration bins',
-              color: COLORS[2],
-              points: bins.filter((b) => b.count).map((b) => [b.score, b.frequency]),
-            },
-          ]}
-        />
-      </div>
+    <Figure id="C13B" label="Calibration bins of the saved final predictions">
+      <UnitPlot
+        label="Observed final calibration bins, empty bins omitted"
+        horizontal="Mean predicted probability"
+        vertical="Observed positive fraction"
+        diagonal
+        series={[
+          {
+            name: 'Nonempty calibration bins',
+            color: COLORS[2],
+            points: bins.filter((b) => b.count).map((b) => [b.score, b.frequency]),
+          },
+        ]}
+      />
+      <p>Dashed diagonal: predicted probability equals observed positive fraction.</p>
+      <FlowControls>
+        <PolicyChoice value={policy} onChange={setPolicy} />
+      </FlowControls>
+      <FlowReadout>
+        {bins.filter((b) => b.count).length} of 5 bins hold records; empty bins have no mean and
+        show —.
+      </FlowReadout>
       <Table
         title="Measured final calibration support"
         headers={['Bin', 'Records', 'Mean score', 'Positive fraction']}
@@ -975,71 +1355,42 @@ function StudyResults() {
           n(b.frequency),
         ])}
       />
-      <Bars
-        rows={[
-          ['Precision', r.precision, COLORS[0]],
-          ['Recall', r.recall || 0, COLORS[1]],
-          ['Record retention', (r.tp + r.fp) / rows.length, COLORS[2]],
-        ]}
-        label="Final precision recall retention fractions"
-      />
-      <p>
-        {r.precision === null && 'Precision is undefined: there are no kept records. '}Brier{' '}
-        {n(r.brier, 6)}. {rows.length} final prefixes; labels are teacher judgments.
-      </p>
-      <FlowControls>
-        <FlowChoice
-          label="Saved classifier"
-          options={[
-            ['scratch', 'Scratch'],
-            ['library', 'scikit-learn'],
-            ['constant', 'Constant baseline'],
-          ]}
-          value={policy}
-          onChange={setPolicy}
-        />
-        <FlowSlider
-          name="Descriptive threshold"
-          min={0.1}
-          max={0.9}
-          step={0.05}
-          value={threshold}
-          onChange={setThreshold}
-        />
-        <button type="button" onClick={() => setThreshold(observed.selected[policy].threshold)}>
-          Restore tune-selected threshold
-        </button>
-      </FlowControls>
-      <FlowReadout>
-        The fixed tune-selected {policy} threshold is {observed.selected[policy].threshold}.
-        Exploring final thresholds here does not change the original study or create a new unbiased
-        selection.
-      </FlowReadout>
-      <Table
-        title="Recorded final row"
-        headers={['Field', 'Value']}
-        rows={[
-          ['ID / source row', `${row.id} / ${row.source_row}`],
-          ['Teacher integer / binary label', `${row.teacher_score} / ${row.label}`],
-          [
-            'Saved score / decision',
-            `${n(row.score, 8)} / ${row.score >= threshold ? 'keep' : 'remove'}`,
-          ],
-          ['Prefix UTF-8 bytes', row.prefix_bytes],
-          ['Group identity', row.group],
-          ['Text digest', row.text_sha256],
-        ]}
-      />
+    </Figure>
+  );
+}
+function StudyRecord() {
+  const [rowIndex, setRowIndex] = useState(0);
+  const row = observed.predictions[rowIndex];
+  const decision = (policy) => {
+    const t = observed.selected[policy].threshold;
+    return `${n(row[policy], 8)} → ${row[policy] >= t ? 'keep' : 'remove'} at ${t}`;
+  };
+  return (
+    <Figure id="C13C" label="One saved final record with its scores and identifiers">
       <FlowControls>
         <FlowSlider
           name="Final record index"
           min={0}
-          max={rows.length - 1}
+          max={observed.predictions.length - 1}
           step={1}
           value={rowIndex}
           onChange={setRowIndex}
         />
       </FlowControls>
+      <Table
+        title="Saved final row"
+        headers={['Field', 'Value']}
+        rows={[
+          ['ID / source row', `${row.id} / ${row.source_row}`],
+          ['Teacher integer / binary label', `${row.teacher_score} / ${row.label}`],
+          ['Scratch score → decision', decision('scratch')],
+          ['scikit-learn score → decision', decision('library')],
+          ['Constant baseline → decision', decision('constant')],
+          ['Prefix UTF-8 bytes', row.prefix_bytes],
+          ['Group identity', row.group],
+          ['Text digest', row.text_sha256],
+        ]}
+      />
     </Figure>
   );
 }
@@ -1049,6 +1400,19 @@ function NeuralAnatomy() {
   return (
     <Figure id="C14" label="Actual released BERT curator and recorded input">
       <p>{row.text}</p>
+      <FlowControls>
+        <FlowChoice
+          label="Saved model input"
+          options={observed.neural.examples.map((r, i) => [i, r.id])}
+          value={index}
+          onChange={setIndex}
+        />
+      </FlowControls>
+      <FlowReadout>
+        Saved raw scalar <strong>{n(row.raw_score, 6)}</strong> → clamp {n(row.clamped, 6)} →
+        integer {row.integer_score} → {row.kept ? 'keep' : 'remove'}. {row.characters} Unicode
+        characters → {row.model_tokens} model positions, each valid (mask 1).
+      </FlowReadout>
       <div className="curation-token-ids">
         {row.ids.map((id, i) => (
           <span key={i} className={i === 0 ? 'is-cls' : ''}>
@@ -1057,10 +1421,6 @@ function NeuralAnatomy() {
           </span>
         ))}
       </div>
-      <p>
-        {row.characters} Unicode characters → {row.model_tokens} model positions; this example has
-        validity 1 at every shown position.
-      </p>
       <div className="curation-bert-stack">
         {Array.from({ length: 12 }, (_, i) => (
           <div key={i}>
@@ -1079,21 +1439,9 @@ function NeuralAnatomy() {
         role="weight"
       />
       <p>
-        Recorded raw scalar <strong>{n(row.raw_score, 6)}</strong> → clamp {n(row.clamped, 6)} →
-        integer {row.integer_score} → {row.kept ? 'keep' : 'remove'}
-      </p>
-      <FlowControls>
-        <FlowChoice
-          label="Recorded model input"
-          options={observed.neural.examples.map((r, i) => [i, r.id])}
-          value={index}
-          onChange={setIndex}
-        />
-      </FlowControls>
-      <FlowReadout>
         Actual CPU inference, pinned revision 284663cb… . This regressor predicts an
         educational-rubric score; its single scalar is not a probability.
-      </FlowReadout>
+      </p>
     </Figure>
   );
 }
@@ -1161,7 +1509,7 @@ function Pipeline({ audit = false }) {
           : 'Record conservation through pure filtering'
       }
     >
-      <p>Supplied scores A .85 · B .35 · C {overlap ? '.40' : '.90'} · D .70; curator keeps scores ≥.50. C fails repetition.</p>
+      {!audit && <p>Scores A .85 · B .35 · C .90 · D .70; curator keeps scores ≥.50. C fails repetition.</p>}
       {audit ? (
         <Table
           title="The same immutable rows, two predicates"
@@ -1213,21 +1561,22 @@ function Pipeline({ audit = false }) {
           value={reverse}
           onChange={setReverse}
         />
+        {audit && (
+          <button type="button" aria-pressed={overlap} onClick={() => setOverlap(!overlap)}>
+            {overlap ? 'Restore C score .90' : 'Change C score to .40: fail both'}
+          </button>
+        )}
       </FlowControls>
+      {audit && <p>Scores A .85 · B .35 · C {overlap ? '.40' : '.90'} · D .70; curator keeps scores ≥.50. C fails repetition.</p>}
       <FlowReadout>
-        A,D survive both orders. C's first-removal reason is{' '}
+        A, D survive both orders. C's first-removal reason is{' '}
         {rows.find((row) => row.id === 'C').first}; its inclusive failures stay{' '}
         {overlap ? 'repetition and curator' : 'repetition only'}.
-        {' '}Accepted A,D plus rejected B,C account for every ID once.
-        {audit && !overlap && ' Lower C’s supplied score to create an overlapping failure, then swap the order.'}
+        {' '}Kept A, D and removed B, C account for every ID once.
+        {audit && !overlap && ' Lower C’s score to create an overlapping failure, then swap the order.'}
       </FlowReadout>
       {audit && (
         <>
-          <FlowControls>
-            <button type="button" onClick={() => setOverlap(!overlap)}>
-              {overlap ? 'Restore C score .90' : 'Change C score to .40: fail both'}
-            </button>
-          </FlowControls>
           <p>
             Now change the kind of stage: in a duplicate pair X1/X2, choose the first
             representative. X1 fails the score; X2 passes.
@@ -1252,7 +1601,7 @@ function Pipeline({ audit = false }) {
             {representativeFirst
               ? 'Choose X1 first, then remove it: nothing survives.'
               : 'Remove X1 first, then choose X2: X2 survives.'}{' '}
-            Representative selection is not an independent predicate on each original row.
+            Representative selection is not an independent predicate on each input row.
           </FlowReadout>
         </>
       )}
@@ -1270,16 +1619,6 @@ function Ratio() {
     mean = a.rows.length ? total / a.rows.length : null;
   return (
     <Figure id="C18" label="Shared-support reference ratio contributions">
-      <Table
-        title="Both references on the same outcomes"
-        headers={['Outcome', 'General p', 'Target q', 'ln(q/p)']}
-        rows={SUPPORT.map((word, i) => [
-          word,
-          n(general.probabilities[i]),
-          n(target.probabilities[i]),
-          n(Math.log(target.probabilities[i] / general.probabilities[i])),
-        ])}
-      />
       <div className="curation-ratio-terms">
         {a.rows.map((row, i) => (
           <div key={i}>
@@ -1291,7 +1630,7 @@ function Ratio() {
       </div>
       <p>
         Total log ratio {n(total)}; word mean {n(mean)}. Exponentiated total {n(Math.exp(total))};
-        exponentiated mean {mean === null ? 'undefined' : n(Math.exp(mean))}.
+        exponentiated mean {mean === null ? '— (no words to average)' : n(Math.exp(mean))}.
       </p>
       <FlowControls>
         <label className="curation-field">
@@ -1320,6 +1659,16 @@ function Ratio() {
           : 'Positive means the target reference assigns greater probability to the sequence.'}{' '}
         The mean removes length scaling; it is a different selection score.
       </FlowReadout>
+      <Table
+        title="Both references on the same outcomes"
+        headers={['Outcome', 'General p', 'Target q', 'ln(q/p)']}
+        rows={SUPPORT.map((word, i) => [
+          word,
+          n(general.probabilities[i]),
+          n(target.probabilities[i]),
+          n(Math.log(target.probabilities[i] / general.probabilities[i])),
+        ])}
+      />
     </Figure>
   );
 }
@@ -1358,17 +1707,15 @@ function Ensemble() {
           ))}
         </div>
       </div>
-      <Arrow>
-        {mode === 'union'
-          ? 'max percentile = selected by either'
-          : 'min percentile = selected by both'}
-      </Arrow>
-      <div className="curation-record-marks">
-        {DOCUMENTS.map((id) => (
-          <Doc key={id} id={id} rejected={!kept.includes(id)} />
-        ))}
-      </div>
       <FlowControls>
+        <FlowSlider
+          name="Percentile cutoff"
+          value={cutoff}
+          onChange={setCutoff}
+          min={0}
+          max={1}
+          step={0.05}
+        />
         <FlowChoice
           label="Combine"
           options={[
@@ -1377,14 +1724,6 @@ function Ensemble() {
           ]}
           value={mode}
           onChange={setMode}
-        />
-        <FlowSlider
-          name="Percentile cutoff"
-          value={cutoff}
-          onChange={setCutoff}
-          min={0}
-          max={1}
-          step={0.05}
         />
         <FlowChoice
           label="Rankings"
@@ -1404,9 +1743,19 @@ function Ensemble() {
         />
       </FlowControls>
       <FlowReadout>
-        {kept.length}/4 kept: {kept.join(', ') || 'none'}. Percentile alignment does not calibrate
-        truth probabilities or conserve the retained count.
+        {kept.length}/4 kept: {kept.join(', ') || 'none'}.
       </FlowReadout>
+      <Arrow>
+        {mode === 'union'
+          ? 'max percentile = selected by either'
+          : 'min percentile = selected by both'}
+      </Arrow>
+      <div className="curation-record-marks">
+        {DOCUMENTS.map((id) => (
+          <Doc key={id} id={id} rejected={!kept.includes(id)} />
+        ))}
+      </div>
+      <p>Percentile alignment does not calibrate truth probabilities or conserve the retained count.</p>
     </Figure>
   );
 }
@@ -1467,10 +1816,6 @@ function Work() {
         Constructed independent pass fractions and fixed costs. Audit-all-predicates work and
         correlated conditional retention need separate accounting.
       </FlowReadout>
-      <p>
-        Teacher/student account: teacher labels 50 × 20 + fit 200 + student scores N × 2. Direct
-        teacher N × 20. Crossover: N &gt; 1200/18, first integer 67.
-      </p>
     </Figure>
   );
 }
@@ -1492,7 +1837,7 @@ function Downstream() {
         </div>
         <div className="curation-pair">
           <div>
-            <strong>Original pool</strong>
+            <strong>Unfiltered pool</strong>
             <div className="curation-pool-grid">
               {Array.from({ length: 100 }, (_, i) => (
                 <i key={i} />
@@ -1558,6 +1903,8 @@ const FIGURES = {
   C11: Calibration,
   C12: StudyAnatomy,
   C13: StudyResults,
+  C13B: StudyCalibration,
+  C13C: StudyRecord,
   C14: NeuralAnatomy,
   C15: Rounding,
   C16: () => <Pipeline />,

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import data from '../../data/sft-runtime-data.json';
 import { roles, conditionalUpdate, contextTrace, selectedLoss, softmax } from '../../data/sft-models.js';
-import { Figure, Controls, Select, Range, Check, Scroll, Lanes, Bars, Decoder, SftTable, fmt, vec } from './SftFlowShared.jsx';
+import { Figure, Controls, Select, Range, Check, Canvas, textWidth, Lanes, Bars, Decoder, fmt, vec } from './SftFlowShared.jsx';
 
 const tokenNames = ['BOS', 'user', 'q', 'assistant', 'yes', 'EOS', 'no'];
 const link = slug => `/learn/path/full-curriculum/${slug}?module=large-language-models`;
@@ -11,18 +11,22 @@ export function SftUpdate() {
   const [rate, setRate] = useState(.5);
   const trace = conditionalUpdate(target, rate);
   return <Figure id="S01" caption="The decoder drawing shows unchanged architecture. The bars compute an explicit two-row conditional-logit fixture; this direct logit update illustrates the objective, not the fitted Pythia model.">
-    <p className="sft-prompt">Prompt: user asks q → demonstrated answer {tokenNames[target]} → EOS</p>
-    <div className="sft-comparison">
-      <div><Decoder label="Before: fixed initial parameters" /><Bars names={tokenNames} values={trace.before[0]} selected={target} label="Initial first-answer distribution" />
-        <p>p(EOS | gold answer) = {fmt(trace.before[1][5])}; mean NLL {fmt(trace.beforeLoss)}</p></div>
-      <div><Decoder label="After: updated parameters" changed /><Bars names={tokenNames} values={trace.after[0]} selected={target} label="Updated first-answer distribution" />
-        <p>p(EOS | gold answer) = {fmt(trace.after[1][5])}; mean NLL {fmt(trace.afterLoss)}</p></div>
+    <div className="sft-update-grid">
+      <div className="sft-update-before"><Decoder label="Before: fixed initial parameters" />
+        <p>p(EOS | gold answer) = {fmt(trace.before[1][5])}; mean NLL {fmt(trace.beforeLoss)}</p>
+        <Bars names={tokenNames} values={trace.before[0]} selected={target} label="Initial first-answer distribution" /></div>
+      <div className="sft-update-controls">
+        <p className="sft-prompt">Prompt: user asks q → demonstrated answer {tokenNames[target]} → EOS</p>
+        <Controls reset={() => { setTarget(4); setRate(.5); }}>
+          <Select label="Demonstrated answer" value={target} options={[[4, 'yes'], [6, 'no']]} onChange={value => setTarget(Number(value))} />
+          <Range label="Illustrative SGD rate" value={rate} min={0} max={1} onChange={setRate} />
+        </Controls>
+      </div>
+      <div className="sft-update-after"><Decoder label="After: updated parameters" changed note={false} />
+        <p>p(EOS | gold answer) = {fmt(trace.after[1][5])}; mean NLL {fmt(trace.afterLoss)}</p>
+        <Bars names={tokenNames} values={trace.after[0]} selected={target} label="Updated first-answer distribution" /></div>
     </div>
     <p className="sft-backward">Two target losses → dlogit = (p − one-hot target) / 2 → logit − rate × dlogit</p>
-    <Controls reset={() => { setTarget(4); setRate(.5); }}>
-      <Select label="Demonstrated answer" value={target} options={[[4, 'yes'], [6, 'no']]} onChange={value => setTarget(Number(value))} />
-      <Range label="Illustrative SGD rate" value={rate} min={0} max={1} onChange={setRate} />
-    </Controls>
   </Figure>;
 }
 
@@ -49,36 +53,70 @@ export function SftSerialization() {
   const prompt = `Classify the verse sentiment as negative, no impact, or positive.\nVerse: ${verse}\nAnswer:`;
   return <Figure id="S03" caption="This editable verse is a constructed record, demo-A. Its label and text are separate fields. The rendered text is exact; these word lanes are not Pythia token IDs.">
     <div className="sft-source-fields"><b>demo-A</b><dl><dt>verse</dt><dd>{verse || '(empty verse)'}</dd><dt>raw label</dt><dd>{({ negative: -1, 'no impact': 0, positive: 1 })[label]}</dd><dt>named label</dt><dd>{label}</dd></dl></div>
-    <p className="sft-arrow">Fields fill the literal template ↓</p>
-    <pre className="sft-text-view">{prompt}</pre>
-    <Lanes rows={[{ name: 'Response text', values: ['leading space', label, 'EOS'], colors: [roles.answer, roles.answer, roles.boundary] }]} />
     <Controls reset={() => { setVerse('The morning brings a gentle light.'); setLabel('positive'); }}>
       <label className="sft-control sft-control-wide"><span>Constructed verse</span><textarea value={verse} rows={2} maxLength={180} onChange={event => setVerse(event.target.value)} /></label>
       <Select label="Annotation" value={label} options={['negative', 'no impact', 'positive'].map(value => [value, value])} onChange={setLabel} />
     </Controls>
+    <p className="sft-arrow">Fields fill the literal template ↓</p>
+    <pre className="sft-text-view">{prompt}</pre>
+    <Lanes rows={[{ name: 'Response text', values: ['leading space', label, 'EOS'], colors: [roles.answer, roles.answer, roles.boundary] }]} />
   </Figure>;
 }
+
+const subscript = n => String(n).split('').map(d => '₀₁₂₃₄₅₆₇₈₉'[Number(d)]).join('');
+const arrowHead = (x1, y1, x2, y2, size) => {
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  const a = angle + Math.PI * .85, b = angle - Math.PI * .85;
+  return `M${x2 + size * Math.cos(a)} ${y2 + size * Math.sin(a)} L${x2} ${y2} L${x2 + size * Math.cos(b)} ${y2 + size * Math.sin(b)} Z`;
+};
 
 export function SftFamilies() {
   const [leak, setLeak] = useState(true);
   const [repair, setRepair] = useState(false);
-  const positions = [repair ? 325 : 70, repair ? 325 : 70, repair || leak ? 325 : 70, 560, 560];
+  const columns = [repair ? 1 : 0, repair ? 1 : 0, repair || leak ? 1 : 0, 2, 2];
   const names = ['A original', 'A rewrite', 'A translation', 'B original', 'B rewrite'];
-  return <Figure id="S04" caption="Colored circles encode source family; columns encode the split. A derived record crossing a split retains its family relation. The poem TSV has no poem-level parent IDs, so this stronger check cannot be inferred from its row IDs.">
-    <Scroll label="Family graph across train, development and test">
-      <svg className="sft-wide-svg" viewBox="0 0 690 330" role="img" aria-label={repair ? 'All A records moved to development' : leak ? 'Family A crosses training and development' : 'Family A stays in training'}>
-        {['Train', 'Development', 'Test'].map((name, i) => <g key={name}>
-          <text x={70 + i * 245} y="25" textAnchor="middle">{name}</text>
-          <path d={`M${180 + i * 245} 42 V310`} stroke="#50535d" strokeDasharray="4 5" />
+  const splits = ['Train', 'Development', 'Test'];
+  const layout = (width, fs) => {
+    const r = Math.max(6, fs * .38);
+    const rowGap = fs * 2.1;
+    const columnWidth = width / 3;
+    const wide = textWidth('A translation', fs) + 2 * r + fs * 1.6 <= columnWidth;
+    if (wide) {
+      const top = fs * 2.6;
+      const nodes = names.map((name, i) => ({ name, x: columns[i] * columnWidth + fs * 1.3, y: top + i * rowGap, gutter: columns[i] * columnWidth + fs * .4 }));
+      return { wide, r, nodes, columnWidth, height: top + 4 * rowGap + fs * 1.2, headers: splits.map((name, i) => ({ name, x: (i + .5) * columnWidth, y: fs * 1.1 })) };
+    }
+    const order = names.map((_, i) => i).sort((a, b) => columns[a] - columns[b] || a - b);
+    let y = fs * .4;
+    const headers = [], nodes = Array(5);
+    splits.forEach((name, split) => {
+      y += fs * 1.3;
+      headers.push({ name, x: fs * 1.3, y, split });
+      y += fs * .5;
+      const members = order.filter(i => columns[i] === split);
+      if (!members.length) { y += fs * 1.6; headers[headers.length - 1].empty = true; }
+      members.forEach(i => { y += fs * 1.7; nodes[i] = { name: names[i], x: fs * 1.3, y, gutter: fs * .4 }; });
+      y += fs * .6;
+    });
+    return { wide, r, nodes, headers, height: y + fs * .2 };
+  };
+  const link = (from, to) => `M${from.x - 1} ${from.y} H${from.gutter} V${to.y} H${to.x - 1}`;
+  return <Figure id="S04" caption="Colored circles encode source family; the heading over each group names its split. A derived record crossing a split keeps its family relation. The poem TSV has no poem-level parent IDs, so this stronger check cannot be inferred from its row IDs.">
+    <Canvas divisor={14} label={repair ? 'All A records in development; B records in test' : leak ? 'Family A crosses training and development' : 'Family A stays in training'} layout={layout}>
+      {({ wide, r, nodes, headers, columnWidth, height }, fs) => <>
+        {headers.map(header => <g key={header.name}>
+          <text x={header.x} y={header.y} textAnchor={wide ? 'middle' : 'start'} fontWeight="600">{header.name}{header.empty ? ': no records' : ''}</text>
+          {!wide && <path d={`M${fs * .4} ${header.y + fs * .45} H${fs * 12}`} stroke="#50535d" />}
         </g>)}
-        {[1, 2, 4].map(i => <path key={i} d={`M${positions[i === 4 ? 3 : 0]} ${i === 4 ? 235 : 80} L${positions[i]} ${[80, 140, 200, 235, 295][i]}`}
-          stroke={i === 4 ? roles.tool : roles.prompt} strokeWidth="2" fill="none" />)}
-        {names.map((name, i) => <g key={name} transform={`translate(${positions[i]},${[80, 140, 200, 235, 295][i]})`}>
-          <circle r="8" fill={i < 3 ? roles.prompt : roles.tool} />
-          <text x="15" y="5">{name}</text>
+        {wide && [1, 2].map(i => <path key={i} d={`M${i * columnWidth} ${fs * 1.7} V${height}`} stroke="#50535d" strokeDasharray="4 5" />)}
+        {[1, 2].map(i => <path key={i} d={link(nodes[0], nodes[i])} stroke={roles.prompt} strokeWidth="2" fill="none" />)}
+        <path d={link(nodes[3], nodes[4])} stroke={roles.tool} strokeWidth="2" fill="none" />
+        {nodes.map((node, i) => <g key={node.name}>
+          <circle cx={node.x} cy={node.y} r={r} fill={i < 3 ? roles.prompt : roles.tool} />
+          <text x={node.x + r + fs * .45} y={node.y + fs * .35}>{node.name}</text>
         </g>)}
-      </svg>
-    </Scroll>
+      </>}
+    </Canvas>
     <p>{repair ? 'Whole family A assigned to development; independent training data must now replace it.' : leak ? 'A translation leaks family A across train/development.' : 'Family A is wholly within training.'}</p>
     <Controls reset={() => { setLeak(true); setRepair(false); }}>
       <Check label="Move A translation to development" checked={leak} onChange={value => { setLeak(value); setRepair(false); }} />
@@ -91,6 +129,19 @@ export function SftShift() {
   const [long, setLong] = useState(false);
   const tokens = ['BOS', 'user', 'q', 'assistant', 'yes', ...(long ? ['indeed'] : []), 'EOS'];
   const colors = tokens.map((token, j) => token === 'EOS' || token === 'BOS' ? roles.boundary : j >= 4 ? roles.answer : roles.prompt);
+  const layout = (width, fs) => {
+    const n = tokens.length;
+    const step = width / n;
+    if (step >= textWidth('assistant', fs) + fs * .6) {
+      return { horizontal: true, height: fs * 6.2, logit: j => ({ x: (j + .5) * step, y: fs * 1.2 }), token: j => ({ x: (j + .5) * step, y: fs * 5.6 }) };
+    }
+    const rowGap = fs * 1.8;
+    const top = fs * 2.6;
+    const left = textWidth('logit row', fs) + 4;
+    const right = Math.max(left + fs * 3, width * .5);
+    return { horizontal: false, height: top + (n - 1) * rowGap + fs * .8, top, left, right,
+      logit: j => ({ x: left, y: top + j * rowGap }), token: j => ({ x: right, y: top + j * rowGap }) };
+  };
   return <Figure id="S05" caption="Columns align by storage position. Every selected target at j uses the logit at j−1. The last input has a logit but no following token in this example.">
     <Lanes rows={[
       { name: 'Position j', values: tokens.map((_, j) => j) },
@@ -98,12 +149,31 @@ export function SftShift() {
       { name: 'Aligned label', values: tokens.map((token, j) => j < 4 ? '−100' : token), colors },
       { name: 'Prediction from', values: tokens.map((_, j) => j < 4 ? 'ignored' : `logit ${j - 1}`), colors },
     ]} />
-    <Scroll label="One-step diagonal prediction arrows" start="right"><svg className="sft-shift-svg" viewBox={`0 0 ${tokens.length * 94} 140`} role="img" aria-label="Each selected logit points diagonally to the next token position">
-      {tokens.map((token, j) => <g key={j}><text x={j * 94 + 44} y="22" textAnchor="middle">z{j}</text>
-        <text x={j * 94 + 44} y="126" textAnchor="middle" fill={colors[j]}>{token}</text>
-        {j >= 3 && j < tokens.length - 1 && <path d={`M${j * 94 + 44} 35 L${(j + 1) * 94 + 44} 103 l-12 -5 m12 5 l-3 -13`} stroke={roles.answer} strokeWidth="2" fill="none" />}
-      </g>)}
-    </svg></Scroll>
+    <Canvas divisor={14} label="Each selected logit row points to the next token position" layout={layout}>
+      {({ horizontal, logit, token, top, left, right }, fs) => <>
+        {!horizontal && <>
+          <text x={left} y={top - fs * 1.4} textAnchor="end" fill="#aeb4c2">logit row</text>
+          <text x={right} y={top - fs * 1.4} fill="#aeb4c2">next token</text>
+        </>}
+        {tokens.map((name, j) => {
+          const from = logit(j), to = token(j);
+          return <g key={j}>
+            <text x={from.x} y={from.y} textAnchor={horizontal ? 'middle' : 'end'}>z{subscript(j)}</text>
+            <text x={to.x} y={to.y} textAnchor={horizontal ? 'middle' : 'start'} fill={colors[j]}>{name}</text>
+          </g>;
+        })}
+        {tokens.map((_, j) => {
+          if (j < 3 || j >= tokens.length - 1) return null;
+          const from = logit(j), to = token(j + 1);
+          const x1 = horizontal ? from.x : from.x + fs * .35, y1 = horizontal ? from.y + fs * .5 : from.y - fs * .3;
+          const x2 = horizontal ? to.x : to.x - fs * .35, y2 = horizontal ? to.y - fs * 1.2 : to.y - fs * .3;
+          return <g key={`a${j}`} stroke={roles.answer} strokeWidth="2">
+            <path d={`M${x1} ${y1} L${x2} ${y2}`} fill="none" />
+            <path d={arrowHead(x1, y1, x2, y2, fs * .45)} fill={roles.answer} />
+          </g>;
+        })}
+      </>}
+    </Canvas>
     <Controls><Check label="Use the longer answer: yes indeed" checked={long} onChange={setLong} /></Controls>
   </Figure>;
 }
@@ -136,19 +206,33 @@ export function SftPromptCredit() {
   const graph = fixture.ids.map((_, j) => fixture.ids.map((__, k) => k <= j && (visible || k !== 1 || j === 1)));
   const labels = full ? [-100, ...fixture.ids.slice(1)] : fixture.labels;
   const trace = contextTrace({ ...fixture, labels, visible: graph });
-  return <Figure id="S07" caption="Actual manual mean-context fixture: token ID 1 is the user marker. Solid blue paths carry context, pink dashed paths carry credit; target ownership and context visibility are separate decisions. The drawing traces one answer-loss branch; the numeric gradient sums every selected loss term.">
-    <Scroll label="Prompt context and backward credit graph"><svg className="sft-wide-svg" viewBox="0 0 690 280" role="img" aria-label={visible ? 'Answer loss backpropagates through the user embedding despite its ignored output loss' : 'Removing the user marker from later context cuts its answer-loss path'}>
-      <g fill="none" strokeWidth="2">
-        <path d="M90 205 L270 145 L440 85 L610 85" stroke={visible ? roles.prompt : '#555'} strokeDasharray={visible ? undefined : '3 5'} />
-        <path d="M90 205 L265 240" stroke={full ? roles.answer : '#666'} />
-        {visible && <path d="M600 107 L445 107 L278 168 L99 224" stroke={roles.gradient} strokeDasharray="7 5" />}
-      </g>
-      {[['E[user]', 90, 205, roles.prompt], ['mean context H₃', 270, 145, roles.prompt], ['logit₃[yes]', 440, 85, roles.answer], ['answer loss', 610, 85, roles.answer]].map(([name,x,y,color]) => <g key={name}>
-        <circle cx={x} cy={y} r="10" fill={color} /><text x={x} y={y-23} textAnchor="middle">{name}</text>
-      </g>)}
-      <text x="270" y="268" textAnchor="middle">{full ? 'user-position output: selected' : 'user-position output: ignored ×'}</text>
-      <text x="395" y="199" fill={roles.gradient}>backward through permitted context</text>
-    </svg></Scroll>
+  const layout = (width, fs) => {
+    const rowGap = fs * 2.3;
+    const x = fs * 2.2;
+    const y = i => fs * 1.1 + i * rowGap;
+    return { x, y, r: fs * .42, height: y(4) + fs * 2 };
+  };
+  const nodes = [['answer loss', roles.answer], ['logit₃[yes]', roles.answer], ['mean context H₃', roles.prompt], ['E[user]', roles.prompt]];
+  return <Figure id="S07" caption="Actual manual mean-context fixture: token ID 1 is the user marker. Read the drawing from the bottom up. Solid blue paths carry context forward; the pink dashed path carries credit backward through permitted context. Target ownership and context visibility are separate decisions. The drawing traces one answer-loss branch; the numeric gradient sums every selected loss term.">
+    <Canvas divisor={18} label={visible ? 'Answer loss backpropagates through the user embedding despite its ignored output loss' : 'Removing the user marker from later context cuts its answer-loss path'} layout={layout}>
+      {({ x, y, r }, fs) => {
+        const gx = x - fs * 1.1;
+        const outX = x + fs * 1.6;
+        return <>
+          <path d={`M${x} ${y(3) - r} V${y(2) + r}`} stroke={visible ? roles.prompt : '#6b6f79'} strokeWidth="2" strokeDasharray={visible ? undefined : '3 5'} />
+          <path d={`M${x} ${y(2) - r} V${y(0) + r}`} stroke={roles.prompt} strokeWidth="2" />
+          <path d={`M${x + r * .7} ${y(3) + r * .7} L${outX} ${y(4) - fs * .1}`} stroke={full ? roles.answer : '#7a7f8a'} strokeWidth="2" />
+          <path d={`M${x - r} ${y(0)} H${gx} V${y(visible ? 3 : 2)} H${x - r - fs * .2}`} stroke={roles.gradient} strokeWidth="2" strokeDasharray="7 5" fill="none" />
+          <path d={arrowHead(gx, y(visible ? 3 : 2), x - r - fs * .2, y(visible ? 3 : 2), fs * .4)} fill={roles.gradient} />
+          {nodes.map(([name, color], i) => <g key={name}>
+            <circle cx={x} cy={y(i)} r={r} fill={color} />
+            <text x={x + r + fs * .5} y={y(i) + fs * .35}>{name}</text>
+          </g>)}
+          <circle cx={outX} cy={y(4) + fs * .15} r={r * .7} fill="none" stroke={full ? roles.answer : '#7a7f8a'} strokeWidth="2" />
+          <text x={outX + r + fs * .4} y={y(4) + fs * .5}><tspan>user-position output:</tspan><tspan x={outX + r + fs * .4} dy={fs * 1.2}>{full ? 'selected' : 'ignored ×'}</tspan></text>
+        </>;
+      }}
+    </Canvas>
     <Lanes rows={[
       { name: 'User embedding', values: fixture.embedding[1], colors: Array(3).fill(roles.prompt) },
       { name: 'dE[user]', values: trace.dembedding[1], colors: Array(3).fill(roles.gradient) },
@@ -183,14 +267,14 @@ export function SftRoles() {
   const selected = text.map((_, j) => (policy === 'all' && [4, 5].includes(j)) || [10, 11].includes(j));
   const colors = text.map((token, j) => token === 'EOS' ? roles.boundary : j < 3 ? roles.prompt : j < 6 ? roles.answer : j < 9 ? roles.tool : roles.answer);
   return <Figure id="S09" caption="Actual native template fixture. Role markers and tool content remain valid context. Only assistant content and its EOS belong to this loss policy.">
+    <Controls><Select label="Assistant target policy" value={policy} options={[['all', 'All assistant messages'], ['last', 'Last assistant message']]} onChange={setPolicy} /></Controls>
+    <p>Selected positions {vec(selected.flatMap((value, i) => value ? [i] : []))}; count {selected.filter(Boolean).length}. Outline = loss selected; color = role or boundary.</p>
     <Lanes rows={[
       { name: 'Position', values: text.map((_, j) => j) },
       { name: 'Role / content', values: text, colors, selected },
       { name: 'Actual token ID', values: native.input_ids, colors },
       { name: 'Aligned labels', values: native.input_ids.map((id, j) => selected[j] ? id : '−100'), colors, selected },
     ]} />
-    <p>Selected positions {vec(selected.flatMap((value, i) => value ? [i] : []))}; count {selected.filter(Boolean).length}. Outline = loss selected; color = role or boundary.</p>
-    <Controls><Select label="Assistant target policy" value={policy} options={[['all', 'All assistant messages'], ['last', 'Last assistant message']]} onChange={setPolicy} /></Controls>
   </Figure>;
 }
 

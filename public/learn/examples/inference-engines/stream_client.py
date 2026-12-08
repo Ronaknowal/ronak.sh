@@ -1,4 +1,4 @@
-"""Record a loopback POST completion stream, retaining bytes before parsing.
+"""Record a loopback POST completion stream, keeping bytes before parsing.
 
 The caller may supervise this process with a hard wall timeout. Socket timeout
 is a per-read limit; content receive times are client clocks, not kernel clocks.

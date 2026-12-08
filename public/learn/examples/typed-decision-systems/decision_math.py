@@ -118,11 +118,11 @@ def verify():
         else:
             raise AssertionError('invalid mask accepted')
     rare = np.array([1-1e-6,1e-6]); changed = np.array([1-.5e-6,.5e-6])
-    witness = {str(w): clipped_recipe(rare,changed,w)-clipped_recipe(rare,rare,w) for w in [.5,.75]}
-    assert all(v > 0 for v in witness.values())
+    gains = [clipped_recipe(rare,changed,w)-clipped_recipe(rare,rare,w) for w in [.5,.75]]
+    assert all(v > 0 for v in gains)
+    checks.append('clipped log floor admits a better-than-truth report')
     return {'scope':'constructed finite examples','checks':checks,'probabilities':p.tolist(),
             'truth':truth.tolist(),'report':q.tolist(),'truth_scores':good,'report_scores':bad,
-            'clipped_rare_class_reward_gain':witness,
             'cost_example':expected_cost([.6,.3,.1],[[0,4,10],[3,0,2],[8,2,0],[1,1,1]])}
 
 

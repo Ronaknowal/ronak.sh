@@ -61,7 +61,7 @@ def rank_pool(count, method="product"):
     first_seen = {}
     masses = vote_masses([item["score"] for item in scored], method)
     for item, mass in zip(scored, masses):
-        # Fixture answers are already normalized. Real mathematical equivalence
+        # These constructed answers are already normalized. Real mathematical equivalence
         # needs its own parser; whitespace removal is not a proof checker.
         votes[item["answer"]] += mass
         first_seen.setdefault(item["answer"], item["index"])
@@ -228,7 +228,7 @@ def verify():
             "ranked": ranked, "ranked_log_product": logged,
             "beam1": b1, "beam2": b2, "uct": visits,
             "localization": metrics,
-            "scope": "Constructed finite search fixtures; no large-model reproduction"}
+            "scope": "Constructed finite search trees; no large-model reproduction"}
 
 
 def main():

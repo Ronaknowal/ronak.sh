@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import "./lessons.css";
+import { useTableFit } from "./useTableFit.js";
 import { LessonOrientation } from "../LessonOpening.jsx";
 import { H2 } from "../content/Headings.jsx";
 
@@ -41,12 +43,16 @@ function stackMode(headers, rows) {
   return estimate <= 20 ? "compact" : estimate <= 30 ? "medium" : "";
 }
 
-/** A table that stays a semantic table. In a narrow column (lessons.css), it shows each row as a
- * block whose cells carry their column header as a label
- * (data-label); explicit roles keep the table, row and header semantics when the display changes. */
+/** A table that stays a semantic table. When it does not fit its column (useTableFit measures the
+ * real width it needs at the reader's text size), it shows each row as a block whose cells carry
+ * their column header as a label (data-label); explicit roles keep the table, row and header
+ * semantics when the display changes. A stacked table longer than 12 rows scrolls inside a bounded
+ * region (data-long). Before measurement, data-stack drives the stylesheet's fallback. */
 export function LessonTable({ caption, headers, rows }) {
   const labels = headers.map(header => nodeText(header));
-  return <div className="lesson-table-wrap lesson-table-wrap--reflow" data-stack={stackMode(headers, rows)} tabIndex={0} role="region" aria-label={caption}>
+  const wrap = useRef(null);
+  useTableFit(wrap, headers.length, rows);
+  return <div ref={wrap} className="lesson-table-wrap lesson-table-wrap--reflow" data-stack={stackMode(headers, rows)} data-long={rows.length > 12 ? "" : undefined} tabIndex={0} role="region" aria-label={caption}>
     <table role="table"><caption>{caption}</caption><thead role="rowgroup"><tr role="row">{headers.map(h => <th scope="col" role="columnheader" key={h}>{h}</th>)}</tr></thead>
       <tbody role="rowgroup">{rows.map((row, i) => <tr role="row" key={i}>{row.map((v, j) => j === 0 ? <th scope="row" role="rowheader" data-label={labels[j]} key={j}>{v}</th> : <td role="cell" data-label={labels[j]} key={j}>{v}</td>)}</tr>)}</tbody>
     </table>

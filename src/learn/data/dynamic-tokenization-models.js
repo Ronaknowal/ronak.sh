@@ -13,10 +13,13 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8',{fatal:true});
 export const byteString = text => Array.from(encoder.encode(text), value=>String.fromCharCode(value)).join('');
 export function pieceLabel(piece) {
-  try { return decoder.decode(Uint8Array.from(piece, character=>character.charCodeAt(0))).replaceAll(' ','␠').replaceAll('\n','↵'); }
+  try { return decoder.decode(Uint8Array.from(piece, character=>character.charCodeAt(0))).replaceAll(' ','␣').replaceAll('\n','↵'); }
   catch { return Array.from(piece, character=>`\\x${character.charCodeAt(0).toString(16).padStart(2,'0')}`).join(''); }
 }
+// Each dictionary and lattice piece gets its own hue; other pieces fall back to a repeating palette.
+export const PIECE_HUES = Object.freeze({a:'#e2b55a',b:'#60a5fa',ab:'#c084fc',aba:'#f472b6',bab:'#67e8f9',abab:'#fb923c'});
 export function pieceColour(piece) {
+  if(Object.hasOwn(PIECE_HUES,piece))return PIECE_HUES[piece];
   // Same literal bytes keep the same hue across all connected views and edits.
   let hash=2166136261;
   for(const character of piece)hash=Math.imul(hash^character.charCodeAt(0),16777619)>>>0;
@@ -101,7 +104,7 @@ export function unigramLattice(text='abab',weights=LATTICE_WEIGHTS,excluded=[]) 
   paths.forEach(path=>{path.posterior=Math.exp(path.log-forward[n]);});
   const expected={};
   if(forward[n]!==-Infinity)for(const row of edges)for(const edge of row)expected[edge.piece]=(expected[edge.piece]||0)+Math.exp(forward[edge.start]+edge.log+backward[edge.end]-forward[n]);
-  return {raw,edges,probabilities,forward,backward,paths,best:reconstruct(parent),minimum:reconstruct(countParent),
+  return {raw,edges,probabilities,forward,backward,viterbi:best,parents:parent,paths,best:reconstruct(parent),minimum:reconstruct(countParent),
     marginal:Math.exp(forward[n]),logMarginal:forward[n],covered:forward[n]!==-Infinity,expected};
 }
 export function seededSample(paths,alpha=1,seed=13) {

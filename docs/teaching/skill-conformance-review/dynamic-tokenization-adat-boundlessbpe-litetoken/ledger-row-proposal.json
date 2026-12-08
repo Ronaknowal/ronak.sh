@@ -1,0 +1,137 @@
+{
+  "topicId": "dynamic-tokenization-adat-boundlessbpe-litetoken",
+  "row": {
+    "revision": 2,
+    "deliveryMode": "full",
+    "record": "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/delivery.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-05T20:34:09.857971+00:00",
+      "manuscript": "src/learn/data/topics/dynamic-tokenization.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/DynamicTokenizationFlow.jsx",
+      "files": {
+        "src/learn/data/topics/dynamic-tokenization.jsx": "d07d6c571fe850438bd380e12ea96a2b51a1ec5dd92205fdf2faca37d66641f7",
+        "src/learn/components/lesson-labs/DynamicTokenizationFlow.jsx": "80245504c567dcc2bd703b2f2d46ae73c9cc817a5af04875893a5c0e058b9c8e",
+        "src/learn/components/lesson-labs/dynamic-tokenization-flow.css": "841d4340e9bb62e869fd9bdd019349ff74cdcc541bb6ff1f8576399a04160f4c",
+        "src/learn/data/dynamic-tokenization-models.js": "a0f2c0546d53180a971bc6921b42402a84eb51719da7c2946bc2ef17602fc004",
+        "public/learn/examples/dynamic-tokenization/DATA-LICENSE.txt": "12695113c432290c7cfc5ba5bfb545ff330be81a1f78d420c33e27e8aa09c027",
+        "public/learn/examples/dynamic-tokenization/adaptive_unigram.py": "e5edd4abdd712f0d3a10a291605976e4b29a2d3e388ad5a363599394eb35fcc4",
+        "public/learn/examples/dynamic-tokenization/boundless_library.py": "e463e2d2b8e2196d3c638a3c08cbea62dd316575ee007e7554509e2b0374c3f3",
+        "public/learn/examples/dynamic-tokenization/boundless_reference.py": "a29832d37637b6ba8557765735e9158e2e88257cafe5aef4c9a8d8c7adcde8af",
+        "public/learn/examples/dynamic-tokenization/measured-study.json": "fd9684acbec61fe2f71ca53180cabc04ebd6c142bc121106cd3c824de4b2535d",
+        "public/learn/examples/dynamic-tokenization/residue_cleanup.py": "e82ee620b7dfee380bb762d4d852517351376e6ea39d753a480ef12679c2b5fb",
+        "public/learn/examples/dynamic-tokenization/tokenizer_library_study.py": "eeb31cda13c9ef5c318cd154ffc5ec7c5cec93266b9b2f2e8ae0323ec04e26f9",
+        "public/learn/examples/dynamic-tokenization/vocabulary_contract.py": "8844f958fb45221a40085d64a9cae73b655c7a601c0cfcf017c956ad5b63295f",
+        "public/learn/examples/dynamic-tokenization/wikitext_excerpt.json": "6d6f6ffb546da51a219932b2abe2bd63768bb13694cd60dc1d4d54a65a200d1e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "review": "docs/teaching/skill-conformance-review/dynamic-tokenization-adat-boundlessbpe-litetoken/review.md"
+    },
+    "nextAction": "Independent re-review of the targeted fixes (practices, lattice, cleanup strips, residue tree, split merge labs, dynamic-programming drawing); then mark implementation complete.",
+    "previousRevisions": [
+      {
+        "revision": 1,
+        "deliveryMode": "full",
+        "record": "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/delivery.md",
+        "content": {
+          "status": "complete",
+          "completedAt": "2026-10-06T23:15:16.691818+00:00",
+          "manuscript": "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/manuscript.jsx",
+          "visualSpecifications": "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/design.md",
+          "files": {
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/manuscript.jsx": "fb9e5a7043d01022e0de99dffa14fb4318356de2357450965e3a402377199b89",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/design.md": "017ef008b5b28cae1e6d28aed836c9cc0b1bdcc53079265ba89bec370c7814fc",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/design-review.md": "27e070b7f403b2e898916cec7cb58b9491aba5dc6d63b9140c19c6affcecc2a4",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/research.md": "c4edfd17241ec5022f3891475bc753815244ee990fae6b6e9708591a4b5786e7",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/content-review.md": "d14f21bdd5e85f6cba56422fd8c7a978341fcf094989ece11f4ff76ae1e022d6",
+            "public/learn/examples/dynamic-tokenization/adaptive_unigram.py": "e5edd4abdd712f0d3a10a291605976e4b29a2d3e388ad5a363599394eb35fcc4",
+            "public/learn/examples/dynamic-tokenization/boundless_library.py": "e463e2d2b8e2196d3c638a3c08cbea62dd316575ee007e7554509e2b0374c3f3",
+            "public/learn/examples/dynamic-tokenization/boundless_reference.py": "a29832d37637b6ba8557765735e9158e2e88257cafe5aef4c9a8d8c7adcde8af",
+            "public/learn/examples/dynamic-tokenization/DATA-LICENSE.txt": "12695113c432290c7cfc5ba5bfb545ff330be81a1f78d420c33e27e8aa09c027",
+            "public/learn/examples/dynamic-tokenization/measured-study.json": "fd9684acbec61fe2f71ca53180cabc04ebd6c142bc121106cd3c824de4b2535d",
+            "public/learn/examples/dynamic-tokenization/residue_cleanup.py": "e82ee620b7dfee380bb762d4d852517351376e6ea39d753a480ef12679c2b5fb",
+            "public/learn/examples/dynamic-tokenization/tokenizer_library_study.py": "eeb31cda13c9ef5c318cd154ffc5ec7c5cec93266b9b2f2e8ae0323ec04e26f9",
+            "public/learn/examples/dynamic-tokenization/vocabulary_contract.py": "8844f958fb45221a40085d64a9cae73b655c7a601c0cfcf017c956ad5b63295f",
+            "public/learn/examples/dynamic-tokenization/wikitext_excerpt.json": "6d6f6ffb546da51a219932b2abe2bd63768bb13694cd60dc1d4d54a65a200d1e",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/adaptive.json": "17c7c8341d50110ff1b4a53116b6385982e47513275430652671949f578634d0",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/boundless-reference.json": "594e0bd7cdb850968dbd0e2606e97263decf5b0e4910a98c5e0bc9570c34934f",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/contract-tied-receipt.json": "d62caf116e6187301a4def6e1903e9658e44d374ff4db32bbd703c28817830bb",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/contract-tied.json": "599ce4c7f7e99b4424d94901291e70aa1cc0ba7e2189bb74f1908e2bb4875332",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/contract.json": "e79566d1f7159d0adcd853888e55579e53f9e9fc825d792b8432d139d03b55f4",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/libraries.json": "1b8aa235355ccb9d66c407e51dffeeb325083007fc82c24ea25734797100b519",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/official-default.json": "98ddc50898bb46e73d9530ab5dbe5c3ee2683193798961806db765808ed6ab1c",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/official-deletions.json": "0de924c9f5bcaf347866569e0ef946a65bb417b1dc04436397e2db8d2f2e70c0",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/report.json": "146af1e4bc6e4e18a3206665b10d0c70865739c915f9b961409b9e745bc613f1",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/residue.json": "02dca0b6b272e2a8dddf310ca095e5becd71c345d949e7bff2b3ec09987bcc08"
+          }
+        },
+        "implementation": {
+          "status": "complete",
+          "completedAt": "2026-10-07T00:19:25.332Z",
+          "reviewedFiles": {
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/manuscript.jsx": "fb9e5a7043d01022e0de99dffa14fb4318356de2357450965e3a402377199b89",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/design.md": "017ef008b5b28cae1e6d28aed836c9cc0b1bdcc53079265ba89bec370c7814fc",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/design-review.md": "27e070b7f403b2e898916cec7cb58b9491aba5dc6d63b9140c19c6affcecc2a4",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/research.md": "c4edfd17241ec5022f3891475bc753815244ee990fae6b6e9708591a4b5786e7",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/content-review.md": "d14f21bdd5e85f6cba56422fd8c7a978341fcf094989ece11f4ff76ae1e022d6",
+            "public/learn/examples/dynamic-tokenization/adaptive_unigram.py": "e5edd4abdd712f0d3a10a291605976e4b29a2d3e388ad5a363599394eb35fcc4",
+            "public/learn/examples/dynamic-tokenization/boundless_library.py": "e463e2d2b8e2196d3c638a3c08cbea62dd316575ee007e7554509e2b0374c3f3",
+            "public/learn/examples/dynamic-tokenization/boundless_reference.py": "a29832d37637b6ba8557765735e9158e2e88257cafe5aef4c9a8d8c7adcde8af",
+            "public/learn/examples/dynamic-tokenization/DATA-LICENSE.txt": "12695113c432290c7cfc5ba5bfb545ff330be81a1f78d420c33e27e8aa09c027",
+            "public/learn/examples/dynamic-tokenization/measured-study.json": "fd9684acbec61fe2f71ca53180cabc04ebd6c142bc121106cd3c824de4b2535d",
+            "public/learn/examples/dynamic-tokenization/residue_cleanup.py": "e82ee620b7dfee380bb762d4d852517351376e6ea39d753a480ef12679c2b5fb",
+            "public/learn/examples/dynamic-tokenization/tokenizer_library_study.py": "eeb31cda13c9ef5c318cd154ffc5ec7c5cec93266b9b2f2e8ae0323ec04e26f9",
+            "public/learn/examples/dynamic-tokenization/vocabulary_contract.py": "8844f958fb45221a40085d64a9cae73b655c7a601c0cfcf017c956ad5b63295f",
+            "public/learn/examples/dynamic-tokenization/wikitext_excerpt.json": "6d6f6ffb546da51a219932b2abe2bd63768bb13694cd60dc1d4d54a65a200d1e",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/adaptive.json": "17c7c8341d50110ff1b4a53116b6385982e47513275430652671949f578634d0",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/boundless-reference.json": "594e0bd7cdb850968dbd0e2606e97263decf5b0e4910a98c5e0bc9570c34934f",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/contract-tied-receipt.json": "d62caf116e6187301a4def6e1903e9658e44d374ff4db32bbd703c28817830bb",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/contract-tied.json": "599ce4c7f7e99b4424d94901291e70aa1cc0ba7e2189bb74f1908e2bb4875332",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/contract.json": "e79566d1f7159d0adcd853888e55579e53f9e9fc825d792b8432d139d03b55f4",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/libraries.json": "1b8aa235355ccb9d66c407e51dffeeb325083007fc82c24ea25734797100b519",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/official-default.json": "98ddc50898bb46e73d9530ab5dbe5c3ee2683193798961806db765808ed6ab1c",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/official-deletions.json": "0de924c9f5bcaf347866569e0ef946a65bb417b1dc04436397e2db8d2f2e70c0",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/report.json": "146af1e4bc6e4e18a3206665b10d0c70865739c915f9b961409b9e745bc613f1",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/native-evidence/residue.json": "02dca0b6b272e2a8dddf310ca095e5becd71c345d949e7bff2b3ec09987bcc08",
+            "src/learn/components/lesson-labs/DynamicTokenizationFlow.jsx": "f370df64c64d8505bc60f696576f6d157f344eaac92d6045ab7d48ad844bec8c",
+            "src/learn/components/lesson-labs/dynamic-tokenization-flow.css": "8730f5cc6aa1580c66e94ca9578d4b75e9eb8039465c0262c64a6dbdd855fabd",
+            "src/learn/data/dynamic-tokenization-models.js": "9deec4038d934bcf493446f63781ea36488fcf101f7f217d89dd44c05e9fefb2",
+            "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+            "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+            "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+            "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+            "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+            "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+            "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+            "src/learn/data/topics/dynamic-tokenization.jsx": "fb9e5a7043d01022e0de99dffa14fb4318356de2357450965e3a402377199b89",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/browser-tree-closure/report.json": "9b2524410dba2da41e49caff317a546546597875c151813e62fa7d9d5807cbb5",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/tree-geometry.json": "4981d1da72c767c1428afc4a456a1f05c1b5154be1ca4f2d36e0ad7834b286a8",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/state-closure/report.json": "41e8d8aac323b3e9399316909f15de7e221e434e894c3deb8a83fb334cb47453",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/model-evidence-tree-closure.json": "dc315dc1cd3b0589ee04aba762ef6c5d9e17a0f974ebfdfc8f49ccc1352788ca",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/delivery.md": "e3085ac3cabf15a1858a91ae5331426aec75f15283daf302ad4d49ce87a66ebc",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/runtime-author-review.md": "ccdb7361d81075ea9b0ba402b5db40e22f49b4fc99d643a9680a1e491899089c",
+            "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/runtime-review.md": "8c5071c4c013dd0422e82ac35e16240e0755e8d36ca908b0b8a2ec85f5acc2c6",
+            "docs/teaching/llm-architecture-training/integration/production-assets.json": "784cbfea3e2768e0a3962c0ce77e77bb9d700feb723c7dc507c56a480beeed64",
+            "docs/teaching/llm-architecture-training/integration/production-browser/report.json": "0f91e45917a5b24f1c172f155ce776c16339237f00eec4f2fc89f767b53ee917",
+            "docs/teaching/llm-architecture-training/integration/site-build.json": "a9ec61faa15c9cfbf4c03bd8cb9d1ab2df089c4324cd5ff2ad73f6b74c37620b",
+            "docs/teaching/llm-architecture-training/integration/load-boundaries.json": "020618331f41443cb4ef5e8a118a9a49f3f3cba6f06a6683eeb21754379f2765",
+            "docs/teaching/llm-architecture-training/integration/lesson-links-review.json": "c424651733114ca8b3b568df5dda29e15343bf5587e7201d0eb4ef30f2afbbd9"
+          },
+          "review": "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/runtime-review.md",
+          "integration": "docs/teaching/llm-architecture-training/integration/production-assets.json",
+          "presentationReviews": [
+            {
+              "date": "2026-10-22",
+              "record": "docs/teaching/reader-text-size/presentation-review.json",
+              "review": "docs/teaching/reader-text-size/README.md",
+              "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+            }
+          ]
+        },
+        "nextAction": "Both phases are complete for this source-bound revision. Await user reading feedback; no further topic rollout is authorized by this completion."
+      }
+    ]
+  }
+}

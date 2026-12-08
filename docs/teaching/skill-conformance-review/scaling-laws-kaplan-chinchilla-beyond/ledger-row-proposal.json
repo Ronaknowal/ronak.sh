@@ -1,0 +1,168 @@
+{
+ "topicId": "scaling-laws-kaplan-chinchilla-beyond",
+ "row": {
+  "revision": 2,
+  "deliveryMode": "full",
+  "record": "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/delivery.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-06T06:19:38.621672+00:00",
+   "manuscript": "src/learn/data/topics/scaling-laws.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/ScalingLawsFlow.jsx",
+   "files": {
+    "src/learn/data/topics/scaling-laws.jsx": "85eba04772f9c3bae29e7a78c08dfb99c6d61e8d86bd008c2e1d14e4871f7a2f",
+    "src/learn/components/lesson-labs/ScalingLawsFlow.jsx": "f13396c897d37512f7e459c6f505e0f86beb4cfd4e1977f7149e6a74d7d4cc0b",
+    "src/learn/components/lesson-labs/scaling-laws-flow.css": "64c1ed317cb405c970241ee5d3303f7d58a544a817a558391494fc9fcfb3161e",
+    "src/learn/data/scaling-laws-models.js": "13f884af584d21beef4e3bf2d770ee1af966b7861730ac302b116b5029036c21",
+    "public/learn-code/scaling-laws/README.md": "dc3391fc01ef003098069131f15fb162f222a70075c483998b70485732ab2bfc",
+    "public/learn-code/scaling-laws/data-provenance.json": "ae4fd7a9a9c1091315db04cdfb6d7c799ef628d255a529425497dac31bf87bd2",
+    "public/learn-code/scaling-laws/data_constrained.py": "55c23abb8be5d8d9edba20a5b4ff150f2096db3f0e11177e7bb92e85b76b7972",
+    "public/learn-code/scaling-laws/fit-results.json": "d89695315ef4dc23e28e7a0043ead09415a2ca7d2d9afca75d239008ada8a105",
+    "public/learn-code/scaling-laws/fit_scaling.py": "794a28fb36aa50c65827a837f9abd01fd59b0f92d9584d74ea88380749c108fb",
+    "public/learn-code/scaling-laws/lifetime_compute.py": "7d79a49a7a620cfcd9c4afa7b6103c96bd3d88d7fcbe3f44d5f3f97faa5686dd",
+    "public/learn-code/scaling-laws/metric_sensitivity.py": "98b45cd260f9c799e85439d34fb0e66b30e8cfe0e48c70c5aa78f8dfd5f0aac9",
+    "public/learn-code/scaling-laws/repetition-curve.csv": "d3831011c3f08ae30e0a22efd9e00ebed1ece7b4105b55e39bffb368ddc9d3a8",
+    "public/learn-code/scaling-laws/requirements.txt": "076aa9bde07633b47295c869fc04b3492e23cce68fece534127161d0e0274d89",
+    "public/learn-code/scaling-laws/scaling_allocation.py": "cf4ac66068ea8074ec27d3ab42f607ffadde78820fe93817b2019eacbd7bea4c"
+   }
+  },
+  "implementation": {
+   "status": "in-progress",
+   "completedAt": "2026-10-07T00:19:25.332Z",
+   "reviewedFiles": {
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/scaling-laws.jsx": "5e88972345734abfa581759a698c24e8fb5e6e03fb2602cec662251469ce4475",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/design.md": "5617a3b0cc86849cbb1708a027299737c68b4dd906d0077d32dad99c58a9e0bf",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/design-review.md": "20402bdb8e24b53d458dc63a08778a81de147212e2ee0badc3c3d578f0567bd6",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/research-notes.md": "4201502193792a092483b4b5a422f1a1e46487fe0c41d49727779bf3a5f14522",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/content-review.md": "77e414d2b08f684b3f8ce3a5aa6cdddcd2d92bd794634341625138aabdf78911",
+    "public/learn-code/scaling-laws/data-provenance.json": "4907b8dfa964fe9c54d74aaee472a0885b902ec29d14345a89475a6f20d96152",
+    "public/learn-code/scaling-laws/data_constrained.py": "55c23abb8be5d8d9edba20a5b4ff150f2096db3f0e11177e7bb92e85b76b7972",
+    "public/learn-code/scaling-laws/fit-results.json": "d89695315ef4dc23e28e7a0043ead09415a2ca7d2d9afca75d239008ada8a105",
+    "public/learn-code/scaling-laws/fit_scaling.py": "794a28fb36aa50c65827a837f9abd01fd59b0f92d9584d74ea88380749c108fb",
+    "public/learn-code/scaling-laws/lifetime_compute.py": "7d79a49a7a620cfcd9c4afa7b6103c96bd3d88d7fcbe3f44d5f3f97faa5686dd",
+    "public/learn-code/scaling-laws/metric_sensitivity.py": "98b45cd260f9c799e85439d34fb0e66b30e8cfe0e48c70c5aa78f8dfd5f0aac9",
+    "public/learn-code/scaling-laws/README.md": "812e69c53e29cf34d26fa67cec4223c76f935f3d907675e841c7d1c5d005aed3",
+    "public/learn-code/scaling-laws/repetition-curve.csv": "d3831011c3f08ae30e0a22efd9e00ebed1ece7b4105b55e39bffb368ddc9d3a8",
+    "public/learn-code/scaling-laws/requirements.txt": "076aa9bde07633b47295c869fc04b3492e23cce68fece534127161d0e0274d89",
+    "public/learn-code/scaling-laws/scaling_allocation.py": "cf4ac66068ea8074ec27d3ab42f607ffadde78820fe93817b2019eacbd7bea4c",
+    "src/learn/components/lesson-labs/ScalingLawsFlow.jsx": "93d69f081f59043e3924aa77c5a48596d290aea22a1e248a43ba04cef8b699d9",
+    "src/learn/components/lesson-labs/scaling-laws-flow.css": "8db723e26a94595c0a6fb40cbb125f023a34321749105e6a6a6763fc2da44fba",
+    "src/learn/data/scaling-laws-models.js": "13f884af584d21beef4e3bf2d770ee1af966b7861730ac302b116b5029036c21",
+    "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+    "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+    "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+    "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+    "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+    "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+    "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+    "src/learn/data/topics/scaling-laws.jsx": "5e88972345734abfa581759a698c24e8fb5e6e03fb2602cec662251469ce4475",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/browser-evidence/browser-report.json": "a1a61b842c46d193756be7709d5deba9d9669018b2b99fad8e77c5be3a5d0953",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/native-results.json": "0215d43639be10f92dd98b5ce727ca506c97d988e9fcc4803180015d3fc99e9f",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/native-verification.md": "dfe86b77eecfb8f5b5bc7eb5683466511b2c5e387d17572d79d85f33b158b809",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/delivery.md": "c2b7a4909a22c079c3338aacd6d606200d305bec1f948ea36a057c28a4b467d2",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/runtime-author-review.md": "caa74e263382e274e7ec7a7cf2ec994f3e61cd0e3c21b4a9ede128926ebf30a3",
+    "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/runtime-review.md": "6c3bf67cd275f06f2100932004dbb0398cf7cfff715c1a45cb3e556d6ca935e2",
+    "docs/teaching/llm-architecture-training/integration/production-assets.json": "784cbfea3e2768e0a3962c0ce77e77bb9d700feb723c7dc507c56a480beeed64",
+    "docs/teaching/llm-architecture-training/integration/production-browser/report.json": "0f91e45917a5b24f1c172f155ce776c16339237f00eec4f2fc89f767b53ee917",
+    "docs/teaching/llm-architecture-training/integration/site-build.json": "a9ec61faa15c9cfbf4c03bd8cb9d1ab2df089c4324cd5ff2ad73f6b74c37620b",
+    "docs/teaching/llm-architecture-training/integration/load-boundaries.json": "020618331f41443cb4ef5e8a118a9a49f3f3cba6f06a6683eeb21754379f2765",
+    "docs/teaching/llm-architecture-training/integration/lesson-links-review.json": "c424651733114ca8b3b568df5dda29e15343bf5587e7201d0eb4ef30f2afbbd9"
+   },
+   "review": "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/runtime-review.md",
+   "integration": "docs/teaching/llm-architecture-training/integration/production-assets.json",
+   "presentationReviews": [
+    {
+     "date": "2026-10-22",
+     "record": "docs/teaching/reader-text-size/presentation-review.json",
+     "review": "docs/teaching/reader-text-size/README.md",
+     "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+    }
+   ]
+  },
+  "nextAction": "Independent re-review of the targeted fixes (column-sized plots, new practice setups, allocation-exponent figure, control layout), then re-run integration.",
+  "previousRevisions": [
+   {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/delivery.md",
+    "content": {
+     "status": "complete",
+     "completedAt": "2026-10-06T23:36:35.472957+00:00",
+     "manuscript": "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/scaling-laws.jsx",
+     "visualSpecifications": "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/design.md",
+     "files": {
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/scaling-laws.jsx": "5e88972345734abfa581759a698c24e8fb5e6e03fb2602cec662251469ce4475",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/design.md": "5617a3b0cc86849cbb1708a027299737c68b4dd906d0077d32dad99c58a9e0bf",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/design-review.md": "20402bdb8e24b53d458dc63a08778a81de147212e2ee0badc3c3d578f0567bd6",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/research-notes.md": "4201502193792a092483b4b5a422f1a1e46487fe0c41d49727779bf3a5f14522",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/content-review.md": "77e414d2b08f684b3f8ce3a5aa6cdddcd2d92bd794634341625138aabdf78911",
+      "public/learn-code/scaling-laws/data-provenance.json": "4907b8dfa964fe9c54d74aaee472a0885b902ec29d14345a89475a6f20d96152",
+      "public/learn-code/scaling-laws/data_constrained.py": "55c23abb8be5d8d9edba20a5b4ff150f2096db3f0e11177e7bb92e85b76b7972",
+      "public/learn-code/scaling-laws/fit-results.json": "d89695315ef4dc23e28e7a0043ead09415a2ca7d2d9afca75d239008ada8a105",
+      "public/learn-code/scaling-laws/fit_scaling.py": "794a28fb36aa50c65827a837f9abd01fd59b0f92d9584d74ea88380749c108fb",
+      "public/learn-code/scaling-laws/lifetime_compute.py": "7d79a49a7a620cfcd9c4afa7b6103c96bd3d88d7fcbe3f44d5f3f97faa5686dd",
+      "public/learn-code/scaling-laws/metric_sensitivity.py": "98b45cd260f9c799e85439d34fb0e66b30e8cfe0e48c70c5aa78f8dfd5f0aac9",
+      "public/learn-code/scaling-laws/README.md": "812e69c53e29cf34d26fa67cec4223c76f935f3d907675e841c7d1c5d005aed3",
+      "public/learn-code/scaling-laws/repetition-curve.csv": "d3831011c3f08ae30e0a22efd9e00ebed1ece7b4105b55e39bffb368ddc9d3a8",
+      "public/learn-code/scaling-laws/requirements.txt": "076aa9bde07633b47295c869fc04b3492e23cce68fece534127161d0e0274d89",
+      "public/learn-code/scaling-laws/scaling_allocation.py": "cf4ac66068ea8074ec27d3ab42f607ffadde78820fe93817b2019eacbd7bea4c"
+     }
+    },
+    "implementation": {
+     "status": "complete",
+     "completedAt": "2026-10-07T00:19:25.332Z",
+     "reviewedFiles": {
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/scaling-laws.jsx": "5e88972345734abfa581759a698c24e8fb5e6e03fb2602cec662251469ce4475",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/design.md": "5617a3b0cc86849cbb1708a027299737c68b4dd906d0077d32dad99c58a9e0bf",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/design-review.md": "20402bdb8e24b53d458dc63a08778a81de147212e2ee0badc3c3d578f0567bd6",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/research-notes.md": "4201502193792a092483b4b5a422f1a1e46487fe0c41d49727779bf3a5f14522",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/content-review.md": "77e414d2b08f684b3f8ce3a5aa6cdddcd2d92bd794634341625138aabdf78911",
+      "public/learn-code/scaling-laws/data-provenance.json": "4907b8dfa964fe9c54d74aaee472a0885b902ec29d14345a89475a6f20d96152",
+      "public/learn-code/scaling-laws/data_constrained.py": "55c23abb8be5d8d9edba20a5b4ff150f2096db3f0e11177e7bb92e85b76b7972",
+      "public/learn-code/scaling-laws/fit-results.json": "d89695315ef4dc23e28e7a0043ead09415a2ca7d2d9afca75d239008ada8a105",
+      "public/learn-code/scaling-laws/fit_scaling.py": "794a28fb36aa50c65827a837f9abd01fd59b0f92d9584d74ea88380749c108fb",
+      "public/learn-code/scaling-laws/lifetime_compute.py": "7d79a49a7a620cfcd9c4afa7b6103c96bd3d88d7fcbe3f44d5f3f97faa5686dd",
+      "public/learn-code/scaling-laws/metric_sensitivity.py": "98b45cd260f9c799e85439d34fb0e66b30e8cfe0e48c70c5aa78f8dfd5f0aac9",
+      "public/learn-code/scaling-laws/README.md": "812e69c53e29cf34d26fa67cec4223c76f935f3d907675e841c7d1c5d005aed3",
+      "public/learn-code/scaling-laws/repetition-curve.csv": "d3831011c3f08ae30e0a22efd9e00ebed1ece7b4105b55e39bffb368ddc9d3a8",
+      "public/learn-code/scaling-laws/requirements.txt": "076aa9bde07633b47295c869fc04b3492e23cce68fece534127161d0e0274d89",
+      "public/learn-code/scaling-laws/scaling_allocation.py": "cf4ac66068ea8074ec27d3ab42f607ffadde78820fe93817b2019eacbd7bea4c",
+      "src/learn/components/lesson-labs/ScalingLawsFlow.jsx": "93d69f081f59043e3924aa77c5a48596d290aea22a1e248a43ba04cef8b699d9",
+      "src/learn/components/lesson-labs/scaling-laws-flow.css": "8db723e26a94595c0a6fb40cbb125f023a34321749105e6a6a6763fc2da44fba",
+      "src/learn/data/scaling-laws-models.js": "13f884af584d21beef4e3bf2d770ee1af966b7861730ac302b116b5029036c21",
+      "src/learn/components/lesson-labs/LessonFlow.jsx": "6ecee56b6be29529599bb05053925c752be919d8d94e0c8630c762ae5fc2e7dd",
+      "src/learn/components/lesson-labs/lesson-flow.css": "a951cac6f1d7f9e03df98046b11180df992673b21115bc8183de7a06b33e3b7a",
+      "src/learn/components/content/RemoteCodeBlock.jsx": "8df868ad5f7cf4753a8eafa424137dbb1670f74dac940b8f5f2f1a2c507864f4",
+      "src/learn/components/content/Code.jsx": "b6a6ee6012550f905d35aa7fff18f5965e6e2d2d92ee725e79d38d48a84aa8c8",
+      "src/learn/components/content/Headings.jsx": "c84bbd3910d17e95c5d18bd6b8d987ce1a04919e5d5aa9ff6e5982001786839f",
+      "src/learn/components/content/Prose.jsx": "e3cc90613a71a02dc1880fb5771685267b7dc17ed68cc3d184b45dd40e350aff",
+      "src/learn/components/content/Math.jsx": "c755cd3d68a0976471e14f2f4803268deffc1ee6ad3f69c0ddf09563aefc1e2c",
+      "src/learn/data/topics/scaling-laws.jsx": "5e88972345734abfa581759a698c24e8fb5e6e03fb2602cec662251469ce4475",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/browser-evidence/browser-report.json": "a1a61b842c46d193756be7709d5deba9d9669018b2b99fad8e77c5be3a5d0953",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/native-results.json": "0215d43639be10f92dd98b5ce727ca506c97d988e9fcc4803180015d3fc99e9f",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/native-verification.md": "dfe86b77eecfb8f5b5bc7eb5683466511b2c5e387d17572d79d85f33b158b809",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/delivery.md": "c2b7a4909a22c079c3338aacd6d606200d305bec1f948ea36a057c28a4b467d2",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/runtime-author-review.md": "caa74e263382e274e7ec7a7cf2ec994f3e61cd0e3c21b4a9ede128926ebf30a3",
+      "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/runtime-review.md": "6c3bf67cd275f06f2100932004dbb0398cf7cfff715c1a45cb3e556d6ca935e2",
+      "docs/teaching/llm-architecture-training/integration/production-assets.json": "784cbfea3e2768e0a3962c0ce77e77bb9d700feb723c7dc507c56a480beeed64",
+      "docs/teaching/llm-architecture-training/integration/production-browser/report.json": "0f91e45917a5b24f1c172f155ce776c16339237f00eec4f2fc89f767b53ee917",
+      "docs/teaching/llm-architecture-training/integration/site-build.json": "a9ec61faa15c9cfbf4c03bd8cb9d1ab2df089c4324cd5ff2ad73f6b74c37620b",
+      "docs/teaching/llm-architecture-training/integration/load-boundaries.json": "020618331f41443cb4ef5e8a118a9a49f3f3cba6f06a6683eeb21754379f2765",
+      "docs/teaching/llm-architecture-training/integration/lesson-links-review.json": "c424651733114ca8b3b568df5dda29e15343bf5587e7201d0eb4ef30f2afbbd9"
+     },
+     "review": "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/runtime-review.md",
+     "integration": "docs/teaching/llm-architecture-training/integration/production-assets.json",
+     "presentationReviews": [
+      {
+       "date": "2026-10-22",
+       "record": "docs/teaching/reader-text-size/presentation-review.json",
+       "review": "docs/teaching/reader-text-size/README.md",
+       "scope": "Shared reader text-size presentation: em breakpoints (identical at the default 16px), rem inline math/code and the shared text that can contain them (callouts, captions, headings, lesson tables, notes), slider readouts that keep each value whole, wrappable code links, neutral program loading text; one topic table/sentence shows PyTorch identifiers as code with unchanged text. Scientific content and numerical evidence unchanged."
+      }
+     ]
+    },
+    "nextAction": "Both phases are complete for this source-bound revision. Await user reading feedback; no further topic rollout is authorized by this completion."
+   }
+  ]
+ }
+}

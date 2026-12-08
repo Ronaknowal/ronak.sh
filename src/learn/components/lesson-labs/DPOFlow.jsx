@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useId, useLayoutEffect, useRef, useState } from 'react';
 import { MathBlock as SharedMathBlock } from '../content/Math.jsx';
 import * as model from '../../data/dpo-models.js';
 import { observations as saved } from '../../data/dpo-observations.js';
@@ -6,25 +6,31 @@ import './dpo-flow.css';
 
 const fmt = (value, digits = 4) =>
   Number.isFinite(value)
-    ? Number(value.toFixed(digits)).toString()
+    ? Number(value.toFixed(digits)).toString().replace('-', '−')
     : value === -Infinity
       ? '−∞'
       : '∞';
 const vector = (values) => `[${values.map((value) => fmt(value)).join(', ')}]`;
 const colours = ['#efb66b', '#c5a3ed', '#86c9f1'];
+const tones = { policy: '#86c9f1', reward: '#e7a3b5' };
 const records = saved.records.records;
 
 function Figure({ id, label, children }) {
   return (
-    <figure className="dpo-figure" data-dpo-figure={id} aria-label={label}>
+    <figure
+      className="dpo-figure"
+      id={`dpo-${id.toLowerCase()}`}
+      data-dpo-figure={id}
+      aria-label={label}
+    >
       {children}
     </figure>
   );
 }
-function Controls({ children, reset }) {
+function Controls({ children, reset, legend = 'Change this example' }) {
   return (
     <fieldset className="dpo-controls">
-      <legend>Change this example</legend>
+      <legend>{legend}</legend>
       {children}
       <button type="button" onClick={reset}>
         Reset
@@ -32,10 +38,10 @@ function Controls({ children, reset }) {
     </fieldset>
   );
 }
-function NumberField({ label, value, onChange, min = -5, max = 5, step = 0.1 }) {
+function NumberField({ label, value, onChange, min = -5, max = 5, step = 0.1, disabled = false }) {
   const id = useId();
   return (
-    <label className="dpo-field" htmlFor={id}>
+    <label className="dpo-field dpo-field-number" htmlFor={id}>
       <span>{label}</span>
       <input
         id={id}
@@ -44,6 +50,7 @@ function NumberField({ label, value, onChange, min = -5, max = 5, step = 0.1 }) 
         min={min}
         max={max}
         step={step}
+        disabled={disabled}
         onChange={(event) => {
           const next = Number(event.target.value);
           if (event.target.value !== '' && Number.isFinite(next))
@@ -53,10 +60,10 @@ function NumberField({ label, value, onChange, min = -5, max = 5, step = 0.1 }) 
     </label>
   );
 }
-function Select({ label, value, onChange, options }) {
+function Select({ label, value, onChange, options, compact = false }) {
   const id = useId();
   return (
-    <label className="dpo-field" htmlFor={id}>
+    <label className={`dpo-field${compact ? ' dpo-field-number' : ''}`} htmlFor={id}>
       <span>{label}</span>
       <select id={id} value={value} onChange={(event) => onChange(event.target.value)}>
         {options.map(([key, title]) => (
@@ -74,9 +81,12 @@ function Arrow({ children = '↓' }) {
 function Identity({ index = 0, children }) {
   return <strong style={{ color: colours[index] }}>{children}</strong>;
 }
-function Matrix({ label, rows = 3, columns = 4, frozen = false }) {
+function Matrix({ label, rows = 3, columns = 4, frozen = false, tone = 'policy' }) {
   return (
-    <div className={`dpo-matrix ${frozen ? 'dpo-frozen' : ''}`}>
+    <div
+      className={`dpo-matrix ${frozen ? 'dpo-frozen' : ''}`}
+      style={frozen ? undefined : { color: tones[tone] }}
+    >
       <span>{label}</span>
       <div
         className="dpo-matrix-cells"
@@ -93,56 +103,74 @@ function Matrix({ label, rows = 3, columns = 4, frozen = false }) {
     </div>
   );
 }
-function Branches({ children }) {
-  return <div className="dpo-branches">{children}</div>;
+function Branches({ children, pair = false }) {
+  return <div className={`dpo-branches${pair ? ' dpo-pair' : ''}`}>{children}</div>;
 }
-function Response({ index = 0, title, children }) {
+function Response({ index = 0, title, children, literal = false }) {
   return (
     <div className="dpo-response" style={{ '--dpo-entity': colours[index] }}>
       <Identity index={index}>{title}</Identity>
-      <div>{children}</div>
+      <div className={literal ? 'dpo-literal' : undefined}>{children}</div>
     </div>
   );
 }
-function Local({ label, children, className = 'dpo-local', equation = false }) {
+/* Display equations shrink to their column instead of scrolling sideways. */
+export function MathEquation({ children }) {
   const ref = useRef(null);
-  const [overflow, setOverflow] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current;
-    const measure = () => setOverflow(node.scrollWidth > node.clientWidth + 1);
-    measure();
-    const observer = new ResizeObserver(measure);
+    let width = -1;
+    let live = true;
+    const fit = (force = false) => {
+      if (!force && node.clientWidth === width) return;
+      width = node.clientWidth;
+      node.style.fontSize = '';
+      let scale = 1;
+      for (let pass = 0; pass < 4 && node.scrollWidth > width + 1 && scale > 0.45; pass += 1) {
+        scale = Math.max(0.45, (scale * (width - 2)) / node.scrollWidth);
+        node.style.fontSize = `${scale}em`;
+      }
+    };
+    fit(true);
+    const observer = new ResizeObserver(() => fit());
     observer.observe(node);
-    for (const child of node.children) observer.observe(child);
-    return () => observer.disconnect();
+    if (document.fonts) document.fonts.ready.then(() => live && fit(true));
+    return () => {
+      live = false;
+      observer.disconnect();
+    };
   }, [children]);
   return (
-    <div className="dpo-local-wrap">
-      {overflow && (
-        <p className="dpo-scroll-hint">
-          {equation ? 'Scroll this equation horizontally' : 'Scroll this aligned view horizontally'}
-          ; focus it and use the arrow keys.
-        </p>
-      )}
-      <div ref={ref} className={className} tabIndex={0} role="region" aria-label={label}>
-        {children}
-      </div>
+    <div ref={ref} className="dpo-math" role="group" aria-label="Mathematical relationship">
+      <SharedMathBlock>{children}</SharedMathBlock>
     </div>
   );
 }
-export function MathEquation({ children }) {
-  return (
-    <Local label="Mathematical relationship" className="dpo-math" equation>
-      <SharedMathBlock>{children}</SharedMathBlock>
-    </Local>
-  );
-}
+/* A table that becomes one labelled card per row when its columns no longer fit. */
 function Table({ label, headers, rows }) {
+  const ref = useRef(null);
+  const needed = useRef(0);
+  const [cards, setCards] = useState(false);
+  useLayoutEffect(() => {
+    const node = ref.current;
+    const check = () => {
+      if (!cards) {
+        if (node.scrollWidth > node.clientWidth + 1) {
+          needed.current = node.scrollWidth;
+          setCards(true);
+        }
+      } else if (node.clientWidth >= needed.current) setCards(false);
+    };
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [cards, rows]);
   return (
     <div className="dpo-table-wrap">
       <p>{label}</p>
-      <Local label={label}>
-        <table>
+      <div ref={ref} className={`dpo-local ${cards ? 'dpo-cards' : ''}`}>
+        <table aria-label={label}>
           <thead>
             <tr>
               {headers.map((header) => (
@@ -154,13 +182,23 @@ function Table({ label, headers, rows }) {
             {rows.map((row, i) => (
               <tr key={i}>
                 {row.map((cell, j) => (
-                  <td key={j}>{cell}</td>
+                  <td key={j} data-label={headers[j]}>
+                    {cell}
+                  </td>
                 ))}
               </tr>
             ))}
           </tbody>
         </table>
-      </Local>
+      </div>
+    </div>
+  );
+}
+/* Data tables in the reading flow use the same card fallback as the figures. */
+export function DataTable({ caption, headers, rows }) {
+  return (
+    <div className="dpo-figure dpo-data-table">
+      <Table label={caption} headers={headers} rows={rows} />
     </div>
   );
 }
@@ -187,6 +225,7 @@ function Bars({ rows, min = 0, max = 1, unit = 'probability' }) {
       {rows.map(([label, value, colour], i) => (
         <div className="dpo-bar-row" key={label}>
           <span>{label}</span>
+          <strong>{fmt(value)}</strong>
           <div className="dpo-bar-track">
             <i className="dpo-bar-zero" style={{ left: `${zero}%` }} />
             <i
@@ -198,7 +237,6 @@ function Bars({ rows, min = 0, max = 1, unit = 'probability' }) {
               }}
             />
           </div>
-          <strong>{fmt(value)}</strong>
         </div>
       ))}
       <div className="dpo-bar-scale">
@@ -212,27 +250,59 @@ function Bars({ rows, min = 0, max = 1, unit = 'probability' }) {
     </div>
   );
 }
+function niceTicks(min, max, target = 4) {
+  const raw = (max - min) / target;
+  const magnitude = 10 ** Math.floor(Math.log10(raw));
+  const normal = raw / magnitude;
+  const step = (normal < 1.5 ? 1 : normal < 3 ? 2 : normal < 7 ? 5 : 10) * magnitude;
+  const values = [];
+  for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + step * 1e-6; v += step)
+    values.push(Number(v.toFixed(10)));
+  return values;
+}
+const tickText = (value) =>
+  String(Math.abs(value) < 1e-12 ? 0 : Number(value.toFixed(3))).replace('-', '−');
+const halo = { paintOrder: 'stroke', stroke: '#111', strokeWidth: 5, strokeLinejoin: 'round' };
 function Chart({ series, xLabel, yLabel, xMin, xMax, yMin, yMax, point }) {
-  const x = (v) => 15 + (570 * (v - xMin)) / (xMax - xMin);
-  const y = (v) => 210 - (195 * (v - yMin)) / (yMax - yMin);
+  const left = 92;
+  const right = 585;
+  const top = 15;
+  const bottom = 215;
+  const x = (v) => left + ((right - left) * (v - xMin)) / (xMax - xMin);
+  const y = (v) => bottom - ((bottom - top) * (v - yMin)) / (yMax - yMin);
+  const xTicks = niceTicks(xMin, xMax);
+  const yTicks = niceTicks(yMin, yMax);
   return (
     <div className="dpo-chart">
-      <div className="dpo-axis">
-        <span>{yLabel}</span>
-        <span>
-          {fmt(yMin)} → {fmt(yMax)}
-        </span>
-      </div>
+      <p className="dpo-chart-label">{yLabel}</p>
       <svg
-        viewBox="0 0 600 225"
+        viewBox="0 0 600 268"
         role="img"
         aria-label={`${yLabel} versus ${xLabel}; exact selected values follow`}
       >
-        <path d="M15 15V210H585" fill="none" stroke="#777" />
-        {xMin <= 0 && xMax >= 0 && (
-          <path d={`M${x(0)} 15V210`} stroke="#666" strokeDasharray="4 5" />
+        {yTicks.map((v) => (
+          <path key={`g${v}`} d={`M${left} ${y(v)}H${right}`} stroke="#34312c" />
+        ))}
+        <path d={`M${left} ${top}V${bottom}H${right}`} fill="none" stroke="#8d877b" />
+        {xTicks.map((v) => (
+          <g key={`x${v}`}>
+            <path d={`M${x(v)} ${bottom}v7`} stroke="#8d877b" />
+            <text x={x(v)} y={bottom + 42} textAnchor="middle" fontSize="23" fill="#c9c3b7" style={halo}>
+              {tickText(v)}
+            </text>
+          </g>
+        ))}
+        {yTicks.map((v) => (
+          <g key={`y${v}`}>
+            <path d={`M${left - 7} ${y(v)}h7`} stroke="#8d877b" />
+            <text x={left - 12} y={y(v) + 8} textAnchor="end" fontSize="23" fill="#c9c3b7" style={halo}>
+              {tickText(v)}
+            </text>
+          </g>
+        ))}
+        {xMin < 0 && xMax > 0 && (
+          <path d={`M${x(0)} ${top}V${bottom}`} stroke="#6d675e" strokeDasharray="4 5" />
         )}
-        {yMin < 0 && yMax > 0 && <path d={`M15 ${y(0)}H585`} stroke="#666" strokeDasharray="4 5" />}
         {series.map((line, i) => (
           <polyline
             key={line.label}
@@ -245,11 +315,7 @@ function Chart({ series, xLabel, yLabel, xMin, xMax, yMin, yMax, point }) {
         ))}
         {point && <circle cx={x(point[0])} cy={y(point[1])} r="6" fill="#fff" />}
       </svg>
-      <div className="dpo-axis">
-        <span>{fmt(xMin)}</span>
-        <span>{xLabel}</span>
-        <span>{fmt(xMax)}</span>
-      </div>
+      <p className="dpo-chart-label dpo-chart-x">{xLabel}</p>
       <div className="dpo-legend">
         {series.map((line, i) => (
           <span key={line.label} style={{ color: line.colour || colours[i % 3] }}>
@@ -277,6 +343,18 @@ export function PairAnatomy() {
   return (
     <Figure id="D01" label="A request and its supplied comparison">
       <p className="dpo-prompt">{instructions[criterion]}</p>
+      <Controls reset={() => setCriterion('word')}>
+        <Select
+          label="Requested form"
+          value={criterion}
+          onChange={setCriterion}
+          options={[
+            ['word', 'One word'],
+            ['sentence', 'A sentence'],
+            ['unknown', 'Unspecified'],
+          ]}
+        />
+      </Controls>
       <div className="dpo-fork" aria-hidden="true">
         ↙ same request ↘
       </div>
@@ -291,18 +369,6 @@ export function PairAnatomy() {
           ? 'No format preference supplied: do not invent a winner.'
           : `Supplied format preference: ${criterion === 'word' ? 'A over B' : 'B over A'}. Both answers contain the correct fact.`}
       </p>
-      <Controls reset={() => setCriterion('word')}>
-        <Select
-          label="Requested form"
-          value={criterion}
-          onChange={setCriterion}
-          options={[
-            ['word', 'One word'],
-            ['sentence', 'A sentence'],
-            ['unknown', 'Unspecified'],
-          ]}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -314,7 +380,7 @@ export function OperationAnatomy() {
           <p>Learn a reward, then sample</p>
           <Tokens values={['prompt', 'A preferred', 'B']} />
           <Arrow>↓ fit scalar score</Arrow>
-          <Matrix label="Reward head + language representation" />
+          <Matrix label="Reward head + language representation" tone="reward" />
           <Branches>
             <Matrix label="Policy generates a continuation" />
             <Matrix label="Fixed reference scores that continuation" frozen />
@@ -340,34 +406,118 @@ export function OperationAnatomy() {
   );
 }
 export function ModelBranches() {
+  const marker = useId().replace(/:/g, '');
+  const label = { fontSize: 20, textAnchor: 'middle', style: halo };
+  const neutral = '#e8e5df';
   return (
-    <Figure id="D03" label="Two responses share each model's parameters">
-      <p className="dpo-prompt">One prompt x; two known responses</p>
-      <Branches>
-        {[false, true].map((frozen) => (
-          <div key={String(frozen)}>
-            <Matrix
-              label={frozen ? 'Reference parameters φ' : 'Policy parameters θ'}
-              frozen={frozen}
-            />
-            <div className="dpo-fork">↙ shared weights ↘</div>
-            <Branches>
-              <Response title="A">x, A → {frozen ? 'fA = −3' : 'sA = −2'}</Response>
-              <Response index={1} title="B">
-                x, B → {frozen ? 'fB = −3.5' : 'sB = −4'}
-              </Response>
-            </Branches>
-            <div className="dpo-loop">
-              {frozen
-                ? '⊣ Stop gradient; reference stays fixed'
-                : '↑ Gradients from both response paths add into θ'}
-            </div>
-          </div>
+    <Figure id="D03" label="Two responses through a trainable policy and a frozen reference give four scores">
+      <svg
+        className="dpo-anatomy"
+        viewBox="0 0 480 572"
+        role="img"
+        aria-label="Prompt x forks into responses A and B. Each response is scored by the trainable policy and by the frozen reference, giving policy scores s and reference scores f. Each row's gain is s minus f; the margin m is A's gain minus B's gain; the loss gradient returns only to the policy."
+      >
+        <defs>
+          <marker id={`${marker}-n`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill={neutral} />
+          </marker>
+          <marker id={`${marker}-g`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill={tones.policy} />
+          </marker>
+        </defs>
+        <rect x="140" y="10" width="200" height="40" rx="4" fill="#1a1917" stroke="#aaa7a1" />
+        <text x="240" y="37" fill={neutral} {...label}>
+          prompt x
+        </text>
+        <path d="M200 50L120 84M280 50L360 84" stroke="#8d877b" strokeWidth="2" />
+        <rect x="20" y="84" width="200" height="42" rx="4" fill="#1a1917" stroke={colours[0]} strokeWidth="2" />
+        <text x="120" y="112" fill={colours[0]} {...label}>
+          A · chosen y⁺
+        </text>
+        <rect x="260" y="84" width="200" height="42" rx="4" fill="#1a1917" stroke={colours[1]} strokeWidth="2" />
+        <text x="360" y="112" fill={colours[1]} {...label}>
+          B · rejected y⁻
+        </text>
+        <path d="M95 126L85 176M145 126L325 176" stroke={colours[0]} strokeWidth="3" />
+        <path d="M335 126L155 176M385 126L395 176" stroke={colours[1]} strokeWidth="3" />
+        <rect x="20" y="176" width="200" height="92" rx="8" fill="rgba(134,201,241,.08)" stroke={tones.policy} strokeWidth="2" />
+        <text x="120" y="204" fill={tones.policy} fontWeight="600" {...label}>
+          policy θ
+        </text>
+        <text x="120" y="230" fill={neutral} {...label}>
+          trainable
+        </text>
+        <text x="120" y="256" fill={neutral} {...label}>
+          gets gradients
+        </text>
+        <rect x="260" y="176" width="200" height="92" rx="8" fill="#1a1917" stroke="#aaa7a1" strokeWidth="2" strokeDasharray="7 5" />
+        <text x="360" y="204" fill="#cac5bb" fontWeight="600" {...label}>
+          reference
+        </text>
+        <text x="360" y="230" fill={neutral} {...label}>
+          frozen copy
+        </text>
+        <text x="360" y="256" fill={neutral} {...label}>
+          no gradient
+        </text>
+        <path d="M120 268L146 318" stroke={tones.policy} strokeWidth="3" />
+        <path d="M360 268L256 318" stroke="#aaa7a1" strokeWidth="3" strokeDasharray="6 5" />
+        <path d="M327.9 267.9L340.1 293.1" stroke={neutral} strokeWidth="5" />
+        <text x="381" y="304" fill="#cac5bb" {...label}>
+          gain
+        </text>
+        {[
+          ['A', 318, colours[0], '−2', '−3', '1'],
+          ['B', 366, colours[1], '−4', '−3.5', '−0.5'],
+        ].map(([name, top, colour, s, f, gain]) => (
+          <g key={name}>
+            <text x="60" y={top + 27} fill={colour} fontWeight="700" {...label}>
+              {name}
+            </text>
+            <rect x="96" y={top} width="100" height="40" fill="rgba(134,201,241,.1)" stroke={tones.policy} />
+            <text x="146" y={top + 27} fill={neutral} {...label}>
+              s = {s}
+            </text>
+            <rect x="206" y={top} width="100" height="40" fill="#1a1917" stroke="#aaa7a1" strokeDasharray="5 4" />
+            <text x="256" y={top + 27} fill={neutral} {...label}>
+              f = {f}
+            </text>
+            <rect x="322" y={top} width="118" height="40" fill="#1a1917" stroke={colour} />
+            <text x="381" y={top + 27} fill={colour} {...label}>
+              {gain}
+            </text>
+          </g>
         ))}
-      </Branches>
+        <path d="M444 338H456V386H444" fill="none" stroke={neutral} strokeWidth="2" />
+        <path d="M456 362V452H442" fill="none" stroke={neutral} strokeWidth="2" markerEnd={`url(#${marker}-n)`} />
+        <rect x="200" y="432" width="240" height="40" rx="4" fill="#1a1917" stroke={neutral} />
+        <text x="320" y="459" fill={neutral} {...label}>
+          m = 1 − (−0.5) = 1.5
+        </text>
+        <path d="M320 472V492" stroke={neutral} strokeWidth="2" markerEnd={`url(#${marker}-n)`} />
+        <rect x="200" y="494" width="240" height="40" rx="4" fill="#1a1917" stroke={neutral} />
+        <text x="320" y="521" fill={neutral} {...label}>
+          loss −log σ(βm)
+        </text>
+        <path
+          d="M200 514H10V222H18"
+          fill="none"
+          stroke={tones.policy}
+          strokeWidth="2.5"
+          strokeDasharray="8 6"
+          markerEnd={`url(#${marker}-g)`}
+        />
+        <text x="14" y="558" fill={tones.policy} fontSize="20" style={halo}>
+          gradient reaches the policy only
+        </text>
+      </svg>
       <figcaption>
-        Four forward scores do not mean four separately trained model copies. The weight grids show
-        architecture, not measured parameter values.
+        Solid amber and violet paths carry the two supplied responses, teacher-forced through both
+        models. One trainable parameter set θ scores A and B; the dashed frozen reference scores
+        the same tokens, and the white bar marks where no gradient passes. Each row's gain is its
+        policy score s minus its reference score f, and the bracket subtracts B's gain from A's to
+        give the margin m. The dashed blue return path is the loss gradient: contributions through the A and B
+        paths add into θ alone. Four forward scores do not mean four separately trained model copies.
       </figcaption>
     </Figure>
   );
@@ -382,9 +532,9 @@ export function FourScores() {
         label="Response log-probability, nats"
         headers={['Model', 'A', 'B']}
         rows={[
-          ['Policy', fmt(scores[0]), fmt(scores[1])],
-          ['Reference', fmt(scores[2]), fmt(scores[3])],
-          ['Policy minus reference', fmt(result.gains[0]), fmt(result.gains[1])],
+          ['Policy s', fmt(scores[0]), fmt(scores[1])],
+          ['Reference f', fmt(scores[2]), fmt(scores[3])],
+          ['Gain s − f', fmt(result.gains[0]), fmt(result.gains[1])],
         ]}
       />
       <div className="dpo-fork">A gain − B gain ↓</div>
@@ -435,11 +585,6 @@ export function RelativeShift() {
       <p className="dpo-bracket">
         A − B = <strong>{fmt(a - b)} nats</strong>
       </p>
-      <p>
-        Reference scores fixed at A {reference[0]} and B {reference[1]}. Policy scores are{' '}
-        {fmt(reference[0] + a)} and {fmt(reference[1] + b)}; raw A − B ={' '}
-        {fmt(reference[0] - reference[1] + a - b)}.
-      </p>
       <Controls
         reset={() => {
           setA(1);
@@ -450,12 +595,12 @@ export function RelativeShift() {
         <NumberField label="A gain" value={a} onChange={setA} min={-2} max={2} />
         <NumberField label="B gain" value={b} onChange={setB} min={-2} max={2} />
         <Select
-          label="Reference score fixture"
+          label="Reference scores"
           value={base}
           onChange={setBase}
           options={[
             ['original', 'A −3, B −3.5'],
-            ['raw-reversal', 'A −5, B −3: raw ranking can differ'],
+            ['raw-reversal', 'A −5, B −3'],
           ]}
         />
         <button
@@ -468,6 +613,12 @@ export function RelativeShift() {
           Equal gains
         </button>
       </Controls>
+      <p>
+        Reference scores fixed at A {reference[0]} and B {reference[1]}. Policy scores are{' '}
+        {fmt(reference[0] + a)} and {fmt(reference[1] + b)}; raw A − B ={' '}
+        {fmt(reference[0] - reference[1] + a - b)}, so the raw ranking can differ from the sign of
+        the relative margin.
+      </p>
     </Figure>
   );
 }
@@ -505,6 +656,18 @@ export function LossSlope() {
         ]}
         point={[margin, result.probability]}
       />
+      <Controls
+        reset={() => {
+          setMargin(1.5);
+          setBeta(0.4);
+        }}
+      >
+        <NumberField label="Relative margin m" value={margin} onChange={setMargin} />
+        <NumberField label="Beta" value={beta} onChange={setBeta} min={0.05} max={2} step={0.05} />
+        <button type="button" onClick={() => setMargin(0)}>
+          Zero margin
+        </button>
+      </Controls>
       <Chart
         xMin={-5}
         xMax={5}
@@ -522,22 +685,10 @@ export function LossSlope() {
         point={[margin, result.weight]}
       />
       <p>
-        At m = {fmt(margin)}: logit {fmt(result.logit)}, modeled A preference{' '}
-        {fmt(result.probability)}, loss <strong>{fmt(result.loss)}</strong>, signed slope{' '}
-        <strong>−{fmt(result.weight)}</strong>.
+        At m = {fmt(margin, 6)} and β = {fmt(beta, 6)}: logit {fmt(result.logit, 6)}, modeled A
+        preference {fmt(result.probability, 6)}, loss <strong>{fmt(result.loss, 6)}</strong>, signed
+        slope <strong>−{fmt(result.weight, 6)}</strong>.
       </p>
-      <Controls
-        reset={() => {
-          setMargin(1.5);
-          setBeta(0.4);
-        }}
-      >
-        <NumberField label="Relative margin m" value={margin} onChange={setMargin} />
-        <NumberField label="Beta" value={beta} onChange={setBeta} min={0.05} max={2} step={0.05} />
-        <button type="button" onClick={() => setMargin(0)}>
-          Zero margin
-        </button>
-      </Controls>
     </Figure>
   );
 }
@@ -549,6 +700,24 @@ export function TokenScore() {
     <Figure id="D07" label="Causal vocabulary matrix and response gather">
       <Tokens values={fixture.tokens} selected={[row, row + 1]} />
       <Arrow>predictor row t → target at t + 1</Arrow>
+      <Controls reset={() => setSelected('1')}>
+        <Select
+          label="Predictor row"
+          value={selected}
+          onChange={setSelected}
+          options={[
+            ['0', 'BOS predicts Q'],
+            ['1', 'Q predicts Paris'],
+            ['2', 'Paris predicts EOS'],
+          ]}
+        />
+      </Controls>
+      <p>
+        Selected row {row} sees {fixture.tokens.slice(0, row + 1).join(', ')}. Its next target is{' '}
+        {fixture.tokens[row + 1]}. Response sum = <strong>{fmt(fixture.responseSum)}</strong> nats.
+        This is a constructed four-symbol calculation, separate from the measured tensor example
+        below.
+      </p>
       <Table
         label="Constructed vocabulary logits; selected cells are next-token targets"
         headers={['Predictor', ...fixture.vocabulary]}
@@ -568,24 +737,6 @@ export function TokenScore() {
           fixture.selected[i] ? 'yes' : 'no',
         ])}
       />
-      <p>
-        Selected row {row} sees {fixture.tokens.slice(0, row + 1).join(', ')}. Its next target is{' '}
-        {fixture.tokens[row + 1]}. Response sum = <strong>{fmt(fixture.responseSum)}</strong> nats.
-        This is a constructed four-symbol calculation, separate from the recorded tensor example
-        below.
-      </p>
-      <Controls reset={() => setSelected('1')}>
-        <Select
-          label="Predictor row"
-          value={selected}
-          onChange={setSelected}
-          options={[
-            ['0', 'BOS predicts Q'],
-            ['1', 'Q predicts Paris'],
-            ['2', 'Paris predicts EOS'],
-          ]}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -594,29 +745,34 @@ export function Masks() {
   const tokens = ['BOS', 'Q', 'Paris', 'EOS', mode === 'shared' ? 'EOS (padding)' : 'PAD'];
   return (
     <Figure id="D08" label="Attention visibility and target supervision differ">
-      <Table
-        label="Causal attention: a row can use earlier genuine positions"
-        headers={['Query / key', ...tokens]}
-        rows={tokens.map((token, row) => [
-          token,
-          ...tokens.map((_, column) => (row < 4 && column <= row ? '●' : '·')),
-        ])}
-      />
-      <Table
-        label="Unshifted token roles; move the target mask with targets when shifting"
-        headers={['Position', 'Token', 'Visible', 'Supervised target']}
-        rows={tokens.map((token, i) => [
-          i,
-          token,
-          i < 4 ? 1 : 0,
-          mode !== 'empty' && i >= 2 && i < 4 ? 1 : 0,
-        ])}
-      />
-      <p>
-        {mode === 'empty'
-          ? 'Invalid example: no response targets. Reject this pair before computing its loss.'
-          : 'Paris and the genuine EOS are supervised; the padded position is excluded by position. Q remains visible context even though its target is ignored.'}
-      </p>
+      <p>Causal attention: a query row can use earlier genuine key positions (● may attend).</p>
+      <div
+        className="dpo-attention"
+        role="img"
+        aria-label={`Causal attention grid over ${tokens.join(', ')}: rows 0 to 3 attend to themselves and earlier positions; the padded position attends to nothing and is never attended to.`}
+      >
+        <span className="dpo-attention-corner">query ↓ key →</span>
+        {tokens.map((_, i) => (
+          <span key={`h${i}`} className="dpo-attention-head">
+            {i}
+          </span>
+        ))}
+        {tokens.map((token, row) => (
+          <React.Fragment key={token + row}>
+            <span className="dpo-attention-row">
+              {row} {token}
+            </span>
+            {tokens.map((_, column) => (
+              <i
+                key={column}
+                className={row < 4 && column <= row ? 'dpo-attention-on' : 'dpo-attention-off'}
+              >
+                {row < 4 && column <= row ? '●' : '·'}
+              </i>
+            ))}
+          </React.Fragment>
+        ))}
+      </div>
       <Controls reset={() => setMode('separate')}>
         <Select
           label="Token convention"
@@ -625,10 +781,32 @@ export function Masks() {
           options={[
             ['separate', 'Distinct PAD and EOS'],
             ['shared', 'PAD shares EOS ID'],
-            ['empty', 'Malformed empty targets'],
+            ['empty', 'Empty targets'],
           ]}
         />
       </Controls>
+      <p>Unshifted token roles; move the target mask with targets when shifting</p>
+      <div className="dpo-position" style={{ '--dpo-entity': colours[0] }}>
+        {tokens.map((token, i) => {
+          const supervised = mode !== 'empty' && i >= 2 && i < 4;
+          return (
+            <span
+              key={i}
+              className={supervised ? 'dpo-position-target' : i < 4 ? '' : 'dpo-position-pad'}
+            >
+              <small>position {i}</small>
+              <strong>{token}</strong>
+              <span>visible {i < 4 ? 1 : 0}</span>
+              <span>target {supervised ? 1 : 0}</span>
+            </span>
+          );
+        })}
+      </div>
+      <p>
+        {mode === 'empty'
+          ? 'Invalid example: no response targets. Reject this pair before computing its loss.'
+          : 'Paris and the genuine EOS are supervised; the padded position is excluded by position. Q remains visible context even though its target is ignored.'}
+      </p>
     </Figure>
   );
 }
@@ -645,56 +823,52 @@ export function BoundaryAudit() {
           />
           <Arrow>join raw text, then tokenize ↓</Arrow>
           <Tokens values={merge === 'merge' ? ['ab → ID 2'] : ['a → ID 0', 'b → ID 1']} />
+          <Controls reset={() => setMerge('merge')} legend="Change the boundary">
+            <Select
+              label="Boundary example"
+              value={merge}
+              onChange={setMerge}
+              options={[
+                ['merge', 'BPE merge'],
+                ['stable', 'Stable delimiter'],
+              ]}
+            />
+          </Controls>
           <p>
             {merge === 'merge'
-              ? 'Actual BPE fixture: the prompt token is no longer a prefix. Reject the assumed boundary.'
+              ? 'Actual BPE tokenizer example: the prompt token is no longer a prefix. Reject the assumed boundary.'
               : 'Schematic stable delimiter: the full prompt IDs remain a prefix.'}
           </p>
         </div>
         <div>
           <p>Complete target sequence</p>
           <Tokens values={['BOS', 'request', 'Paris', 'is', 'correct', 'EOS']} selected={[4, 5]} />
+          <div
+            className="dpo-capacity"
+            style={{ width: `${(budget / 6) * 100}%` }}
+            aria-hidden="true"
+          />
+          <Controls reset={() => setBudget(6)} legend="Change the context budget">
+            <NumberField
+              label="Context positions"
+              value={budget}
+              onChange={setBudget}
+              min={3}
+              max={6}
+              step={1}
+            />
+          </Controls>
           <p>
             Context budget {budget};{' '}
             {budget < 6
               ? 'the full pair is rejected, not relabelled after truncation.'
               : 'all decisive targets and EOS fit.'}
           </p>
-          <div
-            className="dpo-capacity"
-            style={{ width: `${(budget / 6) * 100}%` }}
-            aria-hidden="true"
-          />
         </div>
       </Branches>
-      <Controls
-        reset={() => {
-          setBudget(6);
-          setMerge('merge');
-        }}
-      >
-        <Select
-          label="Boundary fixture"
-          value={merge}
-          onChange={setMerge}
-          options={[
-            ['merge', 'Cross-boundary BPE merge'],
-            ['stable', 'Stable delimiter illustration'],
-          ]}
-        />
-        <NumberField
-          label="Context positions"
-          value={budget}
-          onChange={setBudget}
-          min={3}
-          max={6}
-          step={1}
-        />
-      </Controls>
     </Figure>
   );
 }
-
 export function TiltNormalize() {
   const [rewardA, setRewardA] = useState(1);
   const [beta, setBeta] = useState(1);
@@ -706,14 +880,8 @@ export function TiltNormalize() {
   return (
     <Figure id="D10" label="Exponential reweighting and shared normalization">
       <Table
-        label="Three complete response outcomes"
-        headers={[
-          'Response',
-          'Reference mass',
-          'Reward',
-          'Multiply by exp(reward / beta)',
-          'Normalized mass',
-        ]}
+        label="Three complete response outcomes; weight = reference mass × exp(reward / β)"
+        headers={['Response', 'Reference mass', 'Reward', 'Weight', 'Normalized mass']}
         rows={reference.map((p, i) => [
           <Identity index={i}>{'ABC'[i]}</Identity>,
           p,
@@ -722,14 +890,6 @@ export function TiltNormalize() {
           fmt(result.probabilities[i]),
         ])}
       />
-      <Arrow>
-        pool all weighted masses → one shared normalizer Z = {fmt(Math.exp(result.logZ))}
-      </Arrow>
-      <Bars rows={result.probabilities.map((p, i) => [`${'ABC'[i]} after tilt`, p])} />
-      <p>
-        The masses sum to {fmt(model.sum(result.probabilities))}. A common reward shift changes Z
-        but leaves normalized probabilities unchanged.
-      </p>
       <Controls
         reset={() => {
           setRewardA(1);
@@ -763,6 +923,14 @@ export function TiltNormalize() {
           Equal rewards
         </button>
       </Controls>
+      <Arrow>
+        pool all weighted masses → one shared normalizer Z = {fmt(Math.exp(result.logZ))}
+      </Arrow>
+      <Bars rows={result.probabilities.map((p, i) => [`${'ABC'[i]} after tilt`, p])} />
+      <p>
+        The masses sum to {fmt(model.sum(result.probabilities))}. A common reward shift changes Z
+        but leaves normalized probabilities unchanged.
+      </p>
     </Figure>
   );
 }
@@ -798,11 +966,6 @@ export function ObjectiveGeometry() {
         series={series}
         point={[p, point.objective]}
       />
-      <p>
-        At A mass {fmt(p, 8)}, reward {fmt(point.reward, 8)} − beta KL {fmt(point.penalty)} ={' '}
-        <strong>{fmt(point.objective)}</strong>. The global optimum in this two-response space is A
-        ≈ <strong>{fmt(optimum, 8)}</strong>.
-      </p>
       <Controls
         reset={() => {
           setBeta(0.7);
@@ -822,6 +985,11 @@ export function ObjectiveGeometry() {
           Move to exact optimum
         </button>
       </Controls>
+      <p>
+        At A mass {fmt(p, 8)}, reward {fmt(point.reward, 8)} − beta KL {fmt(point.penalty)} ={' '}
+        <strong>{fmt(point.objective)}</strong>. The global optimum in this two-response space is A
+        ≈ <strong>{fmt(optimum, 8)}</strong>.
+      </p>
     </Figure>
   );
 }
@@ -836,6 +1004,23 @@ export function Cancellation() {
           ? `One prompt x supplies c(x) = ${fmt(constant)} to both paths`
           : `Different prompts: c(xA) = ${fmt(constant)}, c(xB) = −1`}
       </p>
+      <Controls
+        reset={() => {
+          setConstant(2);
+          setSame('same');
+        }}
+      >
+        <NumberField label="Prompt A constant" value={constant} onChange={setConstant} />
+        <Select
+          label="Prompt identity"
+          value={same}
+          onChange={setSame}
+          options={[
+            ['same', 'Same prompt'],
+            ['different', 'Different prompts'],
+          ]}
+        />
+      </Controls>
       <div className="dpo-fork">↙ shared or separate constants ↘</div>
       <Branches>
         <Response title="A reward">
@@ -858,23 +1043,6 @@ export function Cancellation() {
           ? 'The normalizer cancels because both answers share x.'
           : 'The uncancelled prompt term prevents using the same-prompt derivation.'}
       </p>
-      <Controls
-        reset={() => {
-          setConstant(2);
-          setSame('same');
-        }}
-      >
-        <NumberField label="Prompt A constant" value={constant} onChange={setConstant} />
-        <Select
-          label="Prompt identity"
-          value={same}
-          onChange={setSame}
-          options={[
-            ['same', 'Same prompt'],
-            ['different', 'Different prompts'],
-          ]}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -917,20 +1085,15 @@ export function RewardClasses() {
     <Figure id="D13" label="Reward shifts preserve policy, support limits remain">
       <Table
         label="Same normalized policy under an additive reward constant"
-        headers={['Response', 'r', 'r + common shift', 'Reference mass', 'Tilted mass']}
+        headers={['Response', 'r', 'r + shift', 'Reference mass', 'Tilted mass']}
         rows={base.map((r, i) => [
           <Identity index={i}>{'ABC'[i]}</Identity>,
-          r,
+          fmt(r),
           fmt(r + shift),
           reference[i],
           fmt(result.probabilities[i]),
         ])}
       />
-      <p>
-        {support === 'full'
-          ? 'Adding the same constant to all rewards leaves every normalized probability unchanged.'
-          : 'Reference C mass is zero. A candidate with positive C mass has infinite KL; a finite reward tilt cannot create supported C mass.'}
-      </p>
       <Controls
         reset={() => {
           setShift(2);
@@ -943,11 +1106,16 @@ export function RewardClasses() {
           value={support}
           onChange={setSupport}
           options={[
-            ['full', 'All responses supported'],
-            ['zero', 'C has zero reference mass'],
+            ['full', 'Full support'],
+            ['zero', 'C: zero mass'],
           ]}
         />
       </Controls>
+      <p>
+        {support === 'full'
+          ? 'Adding the same constant to all rewards leaves every normalized probability unchanged.'
+          : 'Reference C mass is zero. A candidate with positive C mass has infinite KL; a finite reward tilt cannot create supported C mass.'}
+      </p>
     </Figure>
   );
 }
@@ -961,10 +1129,6 @@ export function GradientFanIn() {
   const jacobian = probabilities.map((p, i) => (i === 1 ? 1 : 0) - p);
   return (
     <Figure id="D14" label="One pair weight multiplies distinct token Jacobians">
-      <p>
-        Pair loss → relative margin {fmt(effectiveMargin)}; weight w ={' '}
-        <strong>{fmt(weight)}</strong>
-      </p>
       <Branches>
         <Response title="A response targets">
           <Tokens values={['Paris', 'EOS']} />
@@ -980,21 +1144,6 @@ export function GradientFanIn() {
       </Branches>
       <Arrow>token Jacobians fan back into the same parameter matrix ↓</Arrow>
       <Matrix label="One shared θ receives the summed path derivatives" />
-      <Table
-        label="One selected vocabulary row: target is the middle token"
-        headers={[
-          'Vocabulary coordinate',
-          'Softmax probability',
-          'd log p(target) / d logit',
-          'A loss derivative',
-        ]}
-        rows={probabilities.map((p, i) => [i, p, fmt(jacobian[i]), fmt(-weight * jacobian[i])])}
-      />
-      <p>
-        {mode === 'same'
-          ? 'Identical full response paths have identical Jacobians; the opposite signs cancel exactly.'
-          : 'Different tokens and contexts have different Jacobians. Equal direct coefficients do not mean equal parameter updates.'}
-      </p>
       <Controls
         reset={() => {
           setMargin(1.5);
@@ -1002,26 +1151,40 @@ export function GradientFanIn() {
           setMode('different');
         }}
       >
-        {mode !== 'same' && (
-          <NumberField
-            label="Relative margin"
-            value={margin}
-            onChange={setMargin}
-            min={-5}
-            max={20}
-          />
-        )}
-        <NumberField label="Beta" value={beta} onChange={setBeta} min={0.05} max={2} />
         <Select
-          label="Response paths"
+          label="Completions"
           value={mode}
           onChange={setMode}
           options={[
-            ['different', 'Different completions'],
-            ['same', 'Identical completions'],
+            ['different', 'Different'],
+            ['same', 'Identical'],
           ]}
         />
+        <NumberField
+          label="Relative margin"
+          value={margin}
+          onChange={setMargin}
+          min={-5}
+          max={5}
+          disabled={mode === 'same'}
+        />
+        <NumberField label="Beta" value={beta} onChange={setBeta} min={0.05} max={2} />
       </Controls>
+      <p>
+        Pair loss → relative margin {fmt(effectiveMargin)}; weight w ={' '}
+        <strong>{fmt(weight, 6)}</strong>. A loss derivative for the selected row below, −w × (d
+        log p(target) / d logit): [{jacobian.map((value) => fmt(-weight * value)).join(', ')}].
+      </p>
+      <p>
+        {mode === 'same'
+          ? 'Identical full response paths have identical Jacobians; the opposite signs cancel exactly.'
+          : 'Different tokens and contexts have different Jacobians. Equal direct coefficients do not mean equal parameter updates.'}
+      </p>
+      <Table
+        label="One selected vocabulary row: target is the middle token"
+        headers={['Vocabulary coordinate', 'Softmax probability', 'd log p(target) / d logit']}
+        rows={probabilities.map((p, i) => [i, p, fmt(jacobian[i])])}
+      />
     </Figure>
   );
 }
@@ -1033,29 +1196,14 @@ export function SharedMass() {
   return (
     <Figure id="D15" label="Shared parameters can move both compared probabilities down">
       <p className="dpo-prompt">One parameter θ = {fmt(theta)} feeds all three logits</p>
-      <Branches>
+      <p className="dpo-logit-line">
         {[1, -1, Number(third)].map((coefficient, i) => (
-          <Response key={i} index={i} title={`Response ${'ABC'[i]}`}>
-            {coefficient} × θ → logit {fmt(coefficient * theta)}
-          </Response>
+          <Identity key={i} index={i}>
+            {'ABC'[i]}: {coefficient} × θ = {fmt(coefficient * theta)}
+          </Identity>
         ))}
-      </Branches>
-      <Arrow>one descent step: θ − η × derivative = {fmt(result.next)}</Arrow>
-      <Branches>
-        <div>
-          <p>Before update</p>
-          <Bars rows={result.before.map((p, i) => ['ABC'[i], p])} />
-        </div>
-        <div>
-          <p>After update</p>
-          <Bars rows={result.after.map((p, i) => ['ABC'[i], p])} />
-        </div>
-      </Branches>
-      <p>
-        Relative A/B margin {fmt(result.beforeMargin)} → <strong>{fmt(result.afterMargin)}</strong>;
-        derivative {fmt(result.derivative)}. A mass change {fmt(result.after[0] - result.before[0])}
-        ; B change {fmt(result.after[1] - result.before[1])}.
       </p>
+      <Bars unit="probability before update" rows={result.before.map((p, i) => ['ABC'[i], p])} />
       <Controls
         reset={() => {
           setTheta(0);
@@ -1089,6 +1237,13 @@ export function SharedMass() {
           ]}
         />
       </Controls>
+      <p>
+        Relative A/B margin {fmt(result.beforeMargin)} → <strong>{fmt(result.afterMargin)}</strong>;
+        derivative {fmt(result.derivative)}. A mass change {fmt(result.after[0] - result.before[0])}
+        ; B change {fmt(result.after[1] - result.before[1])}.
+      </p>
+      <Arrow>one descent step: θ − η × derivative = {fmt(result.next)}</Arrow>
+      <Bars unit="probability after update" rows={result.after.map((p, i) => ['ABC'[i], p])} />
     </Figure>
   );
 }
@@ -1101,23 +1256,9 @@ export function BetaQuestions() {
       id="D16"
       label="Beta changes a fixed-reward optimum differently from a fixed-margin gradient"
     >
-      <Branches>
-        <div>
-          <p>Hold rewards [1, 0] and reference [0.5, 0.5] fixed</p>
-          <Bars rows={probabilities.map((p, i) => [`${'AB'[i]} optimum`, p])} />
-          <p>Higher beta makes this optimum closer to the reference.</p>
-        </div>
-        <div>
-          <p>Hold the current relative margin m = {fmt(margin)} fixed</p>
-          <Bars
-            min={0}
-            max={3}
-            unit="gradient magnitude"
-            rows={[['beta × sigmoid(−beta m)', beta * model.sigmoid(-beta * margin)]]}
-          />
-          <p>At zero margin, the gradient magnitude is beta / 2.</p>
-        </div>
-      </Branches>
+      <p>Question 1: hold rewards [1, 0] and reference [0.5, 0.5] fixed</p>
+      <Bars rows={probabilities.map((p, i) => [`${'AB'[i]} optimum`, p])} />
+      <p>Higher beta makes this optimum closer to the reference.</p>
       <Controls
         reset={() => {
           setBeta(0.4);
@@ -1139,10 +1280,17 @@ export function BetaQuestions() {
           max={2}
         />
       </Controls>
+      <p>Question 2: hold the current relative margin m = {fmt(margin)} fixed</p>
+      <Bars
+        min={0}
+        max={3}
+        unit="gradient magnitude"
+        rows={[['beta × sigmoid(−beta m)', beta * model.sigmoid(-beta * margin)]]}
+      />
+      <p>At zero margin, the gradient magnitude is beta / 2.</p>
     </Figure>
   );
 }
-
 export function UpdateGraph() {
   const [checkpoint, setCheckpoint] = useState('0');
   const [pairIndex, setPairIndex] = useState('0');
@@ -1168,29 +1316,9 @@ export function UpdateGraph() {
           <Matrix label="Same frozen starting decoder" frozen rows={2} columns={4} />
           <Arrow>16 reference sums, cached ↓</Arrow>
           <p>Reference remains fixed across all 40 updates.</p>
-          <Table
-            label={`Saved pair ${pairIndex} at step ${current.step}`}
-            headers={['Score', 'A', 'B']}
-            rows={[
-              ['Policy sum', fmt(pair.chosen_logp), fmt(pair.rejected_logp)],
-              ['Reference sum', fmt(pair.reference_chosen_logp), fmt(pair.reference_rejected_logp)],
-              ['Targets', pair.chosen_targets, pair.rejected_targets],
-            ]}
-          />
         </div>
       </Branches>
       <Arrow>8 relative margins → 8 losses → mean → optimizer → policy only</Arrow>
-      <p>
-        Selected margin <strong>{fmt(pair.margin)}</strong>; loss {fmt(pair.loss)}. Full batch pair
-        loss {fmt(current.pair_loss)}.{' '}
-        {history
-          ? `Recorded pre-clip gradient norm at update ${current.step}: ${fmt(history.gradient_norm_before_clip)}.`
-          : 'Checkpoint zero is the shared SFT initializer, before any DPO update.'}
-      </p>
-      <figcaption>
-        Shapes, scores and gradient norms are recorded observations. The small weight grids show
-        structure; intermediate parameter arrays were not recorded.
-      </figcaption>
       <Controls
         reset={() => {
           setCheckpoint('0');
@@ -1199,6 +1327,7 @@ export function UpdateGraph() {
       >
         <Select
           label="Saved checkpoint"
+          compact
           value={checkpoint}
           onChange={setCheckpoint}
           options={run.checkpoints.map((row, i) => [String(i), `Step ${row.step}`])}
@@ -1210,6 +1339,26 @@ export function UpdateGraph() {
           options={current.pairs.map((row, i) => [String(i), `Comparison ${row.index}`])}
         />
       </Controls>
+      <p>
+        Selected margin <strong>{fmt(pair.margin)}</strong>; loss {fmt(pair.loss)}. Full batch pair
+        loss {fmt(current.pair_loss)}.{' '}
+        {history
+          ? `Measured pre-clip gradient norm at update ${current.step}: ${fmt(history.gradient_norm_before_clip)}.`
+          : 'Checkpoint zero is the shared SFT initializer, before any DPO update.'}
+      </p>
+      <Table
+        label={`Saved pair ${pairIndex} at step ${current.step}`}
+        headers={['Score', 'A', 'B']}
+        rows={[
+          ['Policy sum', fmt(pair.chosen_logp), fmt(pair.rejected_logp)],
+          ['Reference sum', fmt(pair.reference_chosen_logp), fmt(pair.reference_rejected_logp)],
+          ['Targets', pair.chosen_targets, pair.rejected_targets],
+        ]}
+      />
+      <figcaption>
+        Shapes, scores and gradient norms are saved measurements. The small weight grids show
+        structure; parameter arrays between checkpoints were not saved.
+      </figcaption>
     </Figure>
   );
 }
@@ -1221,7 +1370,7 @@ export function ConstructedRun() {
   const current = run.checkpoints[Number(checkpoint)];
   const outputs = current.generation.outputs.slice(Number(prompt) * 8, Number(prompt) * 8 + 8);
   return (
-    <Figure id="D18" label="Recorded constructed training and independent request checks">
+    <Figure id="D18" label="Measured constructed training and independent request checks">
       <Chart
         xMin={0}
         xMax={40}
@@ -1241,22 +1390,6 @@ export function ConstructedRun() {
         <strong>{current.generation.criterion_count}/32</strong>; mean length{' '}
         {fmt(current.generation.mean_length)} targets.
       </p>
-      <p className="dpo-prompt">{outputs[0].prompt}</p>
-      <Table
-        label="All eight recorded samples for this prompt"
-        headers={['Sample', 'Literal response', 'Exact task', 'Stop']}
-        rows={outputs.map((row) => [
-          row.sample,
-          row.response,
-          row.criterion ? 'pass' : 'fail',
-          row.stop,
-        ])}
-      />
-      <figcaption>
-        These are the four constructed training prompts, temperature 1 and seed 941. The methods use
-        different token/compute budgets. Connecting checkpoint points is a guide to recorded
-        observations, not unrecorded intermediate measurements.
-      </figcaption>
       <Controls
         reset={() => {
           setMethod('0');
@@ -1266,12 +1399,14 @@ export function ConstructedRun() {
       >
         <Select
           label="Continuation"
+          compact
           value={method}
           onChange={setMethod}
           options={saved.scratch.methods.map((row, i) => [String(i), row.method])}
         />
         <Select
           label="Saved checkpoint"
+          compact
           value={checkpoint}
           onChange={setCheckpoint}
           options={run.checkpoints.map((row, i) => [String(i), `Step ${row.step}`])}
@@ -1288,6 +1423,28 @@ export function ConstructedRun() {
           ].map((text, i) => [String(i), text])}
         />
       </Controls>
+      <p>
+        All eight saved samples for <code>{outputs[0].prompt}</code>, with exact-task pass or
+        fail:
+      </p>
+      <ol className="dpo-samples">
+        {outputs.map((row) => (
+          <li key={row.sample}>
+            <span className={row.criterion ? 'dpo-pass' : 'dpo-fail'}>
+              {row.sample} {row.criterion ? 'pass' : 'fail'}
+            </span>
+            <span>
+              {row.response}
+              {row.stop === 'EOS' ? '' : ` · stopped at the ${row.stop}`}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <figcaption>
+        These are the four constructed training prompts, temperature 1 and seed 941. The methods use
+        different token/compute budgets. Lines join the saved checkpoints as a guide;
+        nothing was measured between them.
+      </figcaption>
     </Figure>
   );
 }
@@ -1310,23 +1467,10 @@ export function RealDataSplit() {
       </Branches>
       <p>
         Shared family identities across the two sets: <strong>0</strong>. All 192 selected pairs fit
-        the declared whole-pair context filter.
+        the declared whole-pair context filter. Labels are released comparisons; the text may
+        contain factual errors.
       </p>
-      <p>
-        Row {row.row_id}; {row.split}; family {row.family_id.slice(0, 12)}…
-      </p>
-      <p className="dpo-prompt">{row.prompt}</p>
-      <Branches>
-        <Response title="A · supplied chosen">{row.chosen}</Response>
-        <Response index={1} title="B · supplied rejected">
-          {row.rejected}
-        </Response>
-      </Branches>
-      <p>
-        Prepared response target counts: A {selection.chosen_ids.length}, B{' '}
-        {selection.rejected_ids.length}, including EOS. Labels are released comparisons; the text
-        may contain factual errors.
-      </p>
+      <p className="dpo-prompt dpo-literal">{row.prompt}</p>
       <Controls
         reset={() => {
           setSplit('train');
@@ -1335,6 +1479,7 @@ export function RealDataSplit() {
       >
         <Select
           label="Split"
+          compact
           value={split}
           onChange={(value) => {
             setSplit(value);
@@ -1347,11 +1492,24 @@ export function RealDataSplit() {
         />
         <Select
           label="Actual row"
+          compact
           value={index}
           onChange={setIndex}
           options={available.map((item, i) => [String(i), `Row ${item.row_id}`])}
         />
       </Controls>
+      <p>
+        Row {row.row_id}; {row.split}; family {row.family_id.slice(0, 12)}…; prepared response
+        targets A {selection.chosen_ids.length}, B {selection.rejected_ids.length}, including EOS.
+      </p>
+      <Branches pair>
+        <Response title="A · supplied chosen" literal>
+          {row.chosen}
+        </Response>
+        <Response index={1} title="B · supplied rejected" literal>
+          {row.rejected}
+        </Response>
+      </Branches>
     </Figure>
   );
 }
@@ -1364,6 +1522,7 @@ export function NativeParity() {
   const ids = parity.batch.input_ids[index];
   const visible = parity.batch.attention_mask[index];
   const targets = parity.batch.completion_mask[index];
+  const width = ids.length;
   const vocabulary = Object.fromEntries(
     Object.entries(saved.selection.vocabulary).map(([token, id]) => [id, token]),
   );
@@ -1380,49 +1539,123 @@ export function NativeParity() {
         </div>
       </Branches>
       <p>
-        Full batch: 16 rows × 85 positions. Gray = prompt context; amber/violet = A/B response
-        targets; dark = padding. White outline = selected row.
+        Full batch: 16 rows × {width} positions, drawn at the column's width. Gray = prompt context;
+        amber/violet = A/B response targets; dark = padding. White outline = selected row; the white
+        tick marks the inspected position.
       </p>
-      <Local label="Full native target-mask matrix">
-        <div className="dpo-native-matrix">
-          {parity.batch.input_ids.map((row, r) => (
-            <div key={r} className={r === index ? 'dpo-native-selected' : ''}>
-              <span>
-                {r < 8 ? 'A' : 'B'}
-                {r % 8}
-              </span>
+      <div
+        className="dpo-native-matrix"
+        role="img"
+        aria-label={`Full native target mask: 16 rows by ${width} positions; row ${index} selected at position ${position}.`}
+      >
+        {parity.batch.input_ids.map((row, r) => (
+          <div key={r} className={`dpo-native-row ${r === index ? 'dpo-native-selected' : ''}`}>
+            <span>
+              {r < 8 ? 'A' : 'B'}
+              {r % 8}
+            </span>
+            <svg viewBox={`0 0 ${width} 1`} preserveAspectRatio="none" aria-hidden="true">
               {row.map((_, c) => (
-                <i
+                <rect
                   key={c}
-                  style={{
-                    background: parity.batch.completion_mask[r][c]
+                  x={c}
+                  y="0"
+                  width="0.86"
+                  height="1"
+                  fill={
+                    parity.batch.completion_mask[r][c]
                       ? colours[r < 8 ? 0 : 1]
                       : parity.batch.attention_mask[r][c]
                         ? '#77716a'
-                        : '#262420',
-                  }}
+                        : '#262420'
+                  }
                 />
               ))}
-            </div>
-          ))}
+              {r === index && (
+                <rect
+                  x={position}
+                  y="0"
+                  width="0.86"
+                  height="1"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth="3"
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
+            </svg>
+          </div>
+        ))}
+        <div className="dpo-native-row dpo-native-axis" aria-hidden="true">
+          <span />
+          <div className="dpo-axis">
+            <span>position 0</span>
+            <span>{width - 1}</span>
+          </div>
         </div>
-      </Local>
-      <Table
-        label={`Actual row ${index}: positions ${Math.max(0, position - 2)}–${Math.min(84, position + 2)} of 85`}
-        headers={['Position', 'Token / ID', 'Visible', 'Target', 'Predictor']}
-        rows={ids
-          .map((id, i) => [
-            i,
-            `${vocabulary[id]} / ${id}`,
-            visible[i],
-            targets[i],
-            targets[i] && i ? i - 1 : 'excluded',
-          ])
-          .slice(Math.max(0, position - 2), Math.min(85, position + 3))}
-      />
+      </div>
+      <Controls
+        reset={() => {
+          setPair('0');
+          setSide('0');
+          setPosition(30);
+        }}
+      >
+        <Select
+          label="Native batch pair"
+          compact
+          value={pair}
+          onChange={setPair}
+          options={Array.from({ length: 8 }, (_, i) => [String(i), `Pair ${i}`])}
+        />
+        <Select
+          label="Response"
+          compact
+          value={side}
+          onChange={setSide}
+          options={[
+            ['0', 'A chosen'],
+            ['1', 'B rejected'],
+          ]}
+        />
+        <NumberField
+          label="Inspect token position"
+          value={position}
+          onChange={setPosition}
+          min={0}
+          max={width - 1}
+          step={1}
+        />
+      </Controls>
+      <div className="dpo-position" style={{ '--dpo-entity': colours[index < 8 ? 0 : 1] }}>
+        {ids
+          .map((id, i) => [id, i])
+          .slice(Math.max(0, position - 2), Math.min(width, position + 3))
+          .map(([id, i]) => (
+            <span
+              key={i}
+              className={[
+                targets[i] ? 'dpo-position-target' : visible[i] ? '' : 'dpo-position-pad',
+                i === position ? 'dpo-position-current' : '',
+              ].join(' ')}
+            >
+              <small>
+                position {i} · ID {id}
+              </small>
+              <strong>{vocabulary[id]}</strong>
+              <span>
+                {visible[i] ? 'visible' : 'padding'} ·{' '}
+                {targets[i] ? `target ← ${i - 1}` : 'no target'}
+              </span>
+            </span>
+          ))}
+      </div>
       <p>
-        Genuine response targets in selected row: <strong>{model.sum(targets)}</strong>. Policy sum{' '}
-        {fmt(parity.policy_sums[index])}; reference sum {fmt(parity.reference_sums[index])}.
+        Genuine response targets in selected row {index}: <strong>{model.sum(targets)}</strong>.
+        Policy sum {fmt(parity.policy_sums[index])}; reference sum{' '}
+        {fmt(parity.reference_sums[index])}. Positions {Math.max(0, position - 2)}–
+        {Math.min(width - 1, position + 2)} of row {index} follow; the outlined box is the inspected
+        position, and “target ← t” marks a response target predicted from position t.
       </p>
       <Table
         label="Same eight pairs and same fixed weights"
@@ -1441,37 +1674,6 @@ export function NativeParity() {
         not per-token numerical logits. The scratch TinyLM is a different architecture; parity here
         uses the same GPT2 on both routes.
       </figcaption>
-      <Controls
-        reset={() => {
-          setPair('0');
-          setSide('0');
-          setPosition(30);
-        }}
-      >
-        <Select
-          label="Native batch pair"
-          value={pair}
-          onChange={setPair}
-          options={Array.from({ length: 8 }, (_, i) => [String(i), `Pair ${i}`])}
-        />
-        <Select
-          label="Response"
-          value={side}
-          onChange={setSide}
-          options={[
-            ['0', 'A chosen'],
-            ['1', 'B rejected'],
-          ]}
-        />
-        <NumberField
-          label="Inspect token position"
-          value={position}
-          onChange={setPosition}
-          min={0}
-          max={84}
-          step={1}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -1508,16 +1710,6 @@ export function CacheLineage() {
         </div>
       </Branches>
       <Arrow>join by exact pair order → current policy loss</Arrow>
-      <p role="status">
-        {valid
-          ? `Policy-only changes keep this reference cache valid. Recorded changed-policy loss: ${fmt(saved.cache.changed_policy.cached_loss, 10)}; cached/direct gradient difference: 0.`
-          : `${failures[change]}. Reject this cache and recompute the affected reference scores.`}
-      </p>
-      <figcaption>
-        The numerical score cache records semantic scoring conventions. The surrounding runner
-        separately binds exact source files. Caching removes repeated reference forwards; policy
-        forward and backward still run.
-      </figcaption>
       <Controls reset={() => setChange('policy')}>
         <Select
           label="Change one dependency"
@@ -1533,6 +1725,16 @@ export function CacheLineage() {
           ]}
         />
       </Controls>
+      <p role="status">
+        {valid
+          ? `Policy-only changes keep this reference cache valid. Measured changed-policy loss: ${fmt(saved.cache.changed_policy.cached_loss, 10)}; cached/direct gradient difference: 0.`
+          : `${failures[change]}. Reject this cache and recompute the affected reference scores.`}
+      </p>
+      <figcaption>
+        The numerical score cache records semantic scoring conventions. The surrounding runner
+        separately binds exact source files. Caching removes repeated reference forwards; policy
+        forward and backward still run.
+      </figcaption>
     </Figure>
   );
 }
@@ -1541,40 +1743,66 @@ function Scatter({ rows, selected, field, xLabel }) {
   const margins = rows.map((row) => row.margin);
   const boundX = Math.max(1, ...values.map(Math.abs));
   const boundY = Math.max(1, ...margins.map(Math.abs));
-  const x = (value) => 300 + (value / boundX) * 280;
-  const y = (value) => 115 - (value / boundY) * 95;
+  const left = 100;
+  const right = 566;
+  const top = 18;
+  const bottom = 262;
+  const x = (value) => (left + right) / 2 + (value / boundX) * ((right - left) / 2);
+  const y = (value) => (top + bottom) / 2 - (value / boundY) * ((bottom - top) / 2);
+  const tick = { fontSize: 23, fill: '#c9c3b7', style: halo };
+  const order = rows.map((_, i) => i).filter((i) => i !== selected).concat(selected);
   return (
     <div className="dpo-chart">
-      <p>
-        Relative margin, nats: −{fmt(boundY)} to {fmt(boundY)}
-      </p>
       <svg
-        viewBox="0 0 600 230"
+        viewBox="0 0 600 316"
         role="img"
-        aria-label={`${xLabel} against relative margin for 64 held-out pairs`}
+        aria-label={`${xLabel} from −${fmt(boundX)} to ${fmt(boundX)} against relative margin from −${fmt(boundY)} to ${fmt(boundY)} nats, for 64 held-out pairs`}
       >
-        <path d="M20 115H580M300 20V210" stroke="#797267" />
-        {rows.map((row, i) => (
-          <circle
-            key={row.row_id}
-            cx={x(values[i])}
-            cy={y(row.margin)}
-            r={i === selected ? 7 : 3.5}
-            fill={row.margin >= 0 ? colours[0] : colours[1]}
-            stroke={i === selected ? '#fff' : 'none'}
-            strokeWidth="2"
-          >
-            <title>
-              Row {row.row_id}: {fmt(values[i])}, margin {fmt(row.margin)}
-            </title>
-          </circle>
-        ))}
+        <rect x={left} y={top} width={right - left} height={bottom - top} fill="none" stroke="#3a3630" />
+        <path
+          d={`M${left} ${y(0)}H${right}M${x(0)} ${top}V${bottom}`}
+          stroke="#797267"
+          strokeDasharray="4 5"
+        />
+        {order.map((i) => {
+          const row = rows[i];
+          return (
+            <circle
+              key={row.row_id}
+              cx={x(values[i])}
+              cy={y(row.margin)}
+              r={i === selected ? 9 : 4.5}
+              fill={row.margin >= 0 ? colours[0] : colours[1]}
+              stroke={i === selected ? '#fff' : 'none'}
+              strokeWidth="3"
+            >
+              <title>
+                Row {row.row_id}: {fmt(values[i])}, margin {fmt(row.margin)}
+              </title>
+            </circle>
+          );
+        })}
+        <text x={left} y={bottom + 34} textAnchor="start" {...tick}>
+          −{fmt(boundX)}
+        </text>
+        <text x={x(0)} y={bottom + 34} textAnchor="middle" {...tick}>
+          0
+        </text>
+        <text x={right} y={bottom + 34} textAnchor="end" {...tick}>
+          {fmt(boundX)}
+        </text>
+        <text x={left - 10} y={top + 16} textAnchor="end" {...tick}>
+          {fmt(boundY)}
+        </text>
+        <text x={left - 10} y={y(0) + 8} textAnchor="end" {...tick}>
+          0
+        </text>
+        <text x={left - 10} y={bottom} textAnchor="end" {...tick}>
+          −{fmt(boundY)}
+        </text>
       </svg>
-      <div className="dpo-axis">
-        <span>−{fmt(boundX)}</span>
-        <span>{xLabel}</span>
-        <span>{fmt(boundX)}</span>
-      </div>
+      <p className="dpo-chart-label dpo-chart-x">{xLabel}</p>
+      <p className="dpo-chart-label">Vertical: relative margin, nats</p>
     </div>
   );
 }
@@ -1583,7 +1811,6 @@ export function EvidenceReadout() {
   const [selected, setSelected] = useState('0');
   const rows = saved.native[checkpoint].predictions;
   const row = rows[Number(selected)];
-  const record = records.find((item) => item.row_id === row.row_id);
   return (
     <Figure id="D22" label="Real held-out margins, lengths and absolute likelihood changes">
       <Scatter
@@ -1592,34 +1819,6 @@ export function EvidenceReadout() {
         field={(item) => item.chosen_length - item.rejected_length}
         xLabel="Chosen minus rejected length, targets"
       />
-      <Scatter
-        rows={rows}
-        selected={Number(selected)}
-        field={(item) => item.chosen_logp - item.reference_chosen_logp}
-        xLabel="Chosen log-probability change, nats"
-      />
-      <p>
-        Amber marks nonnegative margin; violet marks negative margin. The outlined point is row{' '}
-        {row.row_id}. No fitted trend or causal length effect is implied.
-      </p>
-      <Table
-        label={`Selected held-out row ${row.row_id}`}
-        headers={['Quantity', 'Value']}
-        rows={[
-          ['Reference A − B', fmt(row.reference_chosen_logp - row.reference_rejected_logp)],
-          ['Policy A − B', fmt(row.chosen_logp - row.rejected_logp)],
-          ['Relative gain', fmt(row.margin)],
-          ['Implicit preference probability', fmt(row.probability)],
-          ['A / B targets', `${row.chosen_length} / ${row.rejected_length}`],
-        ]}
-      />
-      <p className="dpo-prompt">{record.prompt}</p>
-      <Branches>
-        <Response title="Supplied A">{record.chosen}</Response>
-        <Response index={1} title="Supplied B">
-          {record.rejected}
-        </Response>
-      </Branches>
       <Controls
         reset={() => {
           setCheckpoint('after');
@@ -1628,6 +1827,7 @@ export function EvidenceReadout() {
       >
         <Select
           label="Measured checkpoint"
+          compact
           value={checkpoint}
           onChange={setCheckpoint}
           options={[
@@ -1637,11 +1837,40 @@ export function EvidenceReadout() {
         />
         <Select
           label="Held-out row"
+          compact
           value={selected}
           onChange={setSelected}
           options={rows.map((item, i) => [String(i), `Row ${item.row_id}`])}
         />
       </Controls>
+      <ul className="dpo-facts" aria-label={`Selected held-out row ${row.row_id}`}>
+        <li>Selected held-out row {row.row_id}</li>
+        <li>
+          Reference A − B {fmt(row.reference_chosen_logp - row.reference_rejected_logp)}; policy A −
+          B {fmt(row.chosen_logp - row.rejected_logp)}
+        </li>
+        <li>
+          Relative margin {fmt(row.margin)}; implicit preference probability {fmt(row.probability)}
+        </li>
+        <li>
+          A / B targets {row.chosen_length} / {row.rejected_length}
+        </li>
+      </ul>
+      <Scatter
+        rows={rows}
+        selected={Number(selected)}
+        field={(item) => item.chosen_logp - item.reference_chosen_logp}
+        xLabel="Chosen log-probability change, nats"
+      />
+      <p>
+        Amber marks nonnegative margin; violet marks negative margin. The white-outlined point in
+        both plots, above and below the controls, is the selected held-out row. No fitted trend or causal length effect is implied.
+      </p>
+      <figcaption>
+        To read the selected row's prompt and both supplied responses, choose Held out and the same
+        row number in the <a href="#dpo-d19">split figure of section 8</a>; the two figures list the
+        same 64 held-out rows in the same order.
+      </figcaption>
     </Figure>
   );
 }
@@ -1654,32 +1883,15 @@ export function GenerationAudit() {
   const row = records.find((item) => item.row_id === outputs[0].row_id);
   return (
     <Figure id="D23" label="Scored pair paths and actual freely generated continuations">
-      <p className="dpo-prompt">{row.prompt}</p>
+      <p className="dpo-prompt dpo-literal">{row.prompt}</p>
       <Branches>
-        <div>
-          <p>Teacher-forced paths used for pair scoring</p>
-          <Response title="A supplied continuation">{row.chosen}</Response>
-          <Response index={1} title="B supplied continuation">
-            {row.rejected}
-          </Response>
-        </div>
-        <div>
-          <p>Free autoregressive paths from the same prompt</p>
-          {outputs.map((output, i) => (
-            <Response key={i} index={2} title={`Recorded sample ${output.sample}`}>
-              <p>{output.response}</p>
-              <p>
-                {output.length} new actions · {output.stop}; token IDs{' '}
-                {output.response_ids.join(', ')}
-              </p>
-            </Response>
-          ))}
-        </div>
+        <Response title="A supplied continuation, teacher-forced" literal>
+          {row.chosen}
+        </Response>
+        <Response index={1} title="B supplied continuation, teacher-forced" literal>
+          {row.rejected}
+        </Response>
       </Branches>
-      <figcaption>
-        Temperature 1, seed 943, EOS or 24 actions. These literal outputs receive no new human
-        helpfulness labels. Generated tokens can leave both supplied paths immediately.
-      </figcaption>
       <Controls
         reset={() => {
           setCheckpoint('final');
@@ -1688,23 +1900,42 @@ export function GenerationAudit() {
       >
         <Select
           label="Policy checkpoint"
+          compact
           value={checkpoint}
           onChange={setCheckpoint}
           options={[
             ['baseline', 'Before DPO'],
-            ['final', 'After 40 DPO updates'],
+            ['final', 'After 40 updates'],
           ]}
         />
         <Select
-          label="Recorded prompt"
+          label="Held-out prompt"
+          compact
           value={prompt}
           onChange={setPrompt}
           options={Array.from({ length: 4 }, (_, i) => [
             String(i),
-            `Held-out row ${all[i * 2].row_id}`,
+            `Row ${all[i * 2].row_id}`,
           ])}
         />
       </Controls>
+      <Branches pair>
+        {outputs.map((output, i) => (
+          <Response key={i} index={2} title={`Free sample ${output.sample}`} literal>
+            <p>
+              {output.length} new actions · {output.stop}; token IDs{' '}
+              {output.response_ids.join(', ')}
+            </p>
+            <p>{output.response}</p>
+          </Response>
+        ))}
+      </Branches>
+      <figcaption>
+        The supplied continuations are scored teacher-forced; the free samples are generated
+        autoregressively from the same prompt, token IDs first and decoded text below. Temperature
+        1, seed 943, EOS or 24 actions. These literal outputs receive no human
+        helpfulness labels. Generated tokens can leave both supplied paths immediately.
+      </figcaption>
     </Figure>
   );
 }
@@ -1715,15 +1946,8 @@ export function RepeatedLabels() {
   const result = model.repeated(a, b, z);
   return (
     <Figure id="D24" label="Repeated comparison labels determine a finite or unbounded target">
-      <Branches>
-        <Response title="A preferred">{a} labels</Response>
-        <Response index={1} title="B preferred">
-          {b} labels
-        </Response>
-      </Branches>
       {result ? (
         <>
-          <Arrow>empirical fraction q = {fmt(result.q)} ↓</Arrow>
           <Chart
             xMin={-5}
             xMax={5}
@@ -1739,16 +1963,20 @@ export function RepeatedLabels() {
             ]}
             point={[z, result.loss]}
           />
-          <p>
-            At z = {fmt(z)}, loss {fmt(result.loss)}, derivative {fmt(result.derivative)}.{' '}
-            {Number.isFinite(result.optimum)
-              ? `Exact optimum z = ${fmt(result.optimum)}.`
-              : `There is no finite optimum: the target tends to ${fmt(result.optimum)}.`}
-          </p>
         </>
       ) : (
-        <p role="status">No labels: the empirical fraction and mean loss are undefined.</p>
+        <p role="status">
+          No labels: there is no empirical fraction and no mean loss to plot. Add at least one
+          label.
+        </p>
       )}
+      <Branches pair>
+        <Response title="A preferred">{a} labels</Response>
+        <Response index={1} title="B preferred">
+          {b} labels
+        </Response>
+      </Branches>
+      {result && <Arrow>empirical fraction q = {fmt(result.q)}</Arrow>}
       <Controls
         reset={() => {
           setA(8);
@@ -1783,6 +2011,14 @@ export function RepeatedLabels() {
           All labels prefer A
         </button>
       </Controls>
+      {result && (
+        <p>
+          At z = {fmt(z)}, loss {fmt(result.loss)}, derivative {fmt(result.derivative)}.{' '}
+          {Number.isFinite(result.optimum)
+            ? `Exact optimum z = ${fmt(result.optimum)}.`
+            : `There is no finite optimum: the target tends to ${fmt(result.optimum)}.`}
+        </p>
+      )}
     </Figure>
   );
 }
@@ -1794,12 +2030,12 @@ export function ObjectiveContrast() {
   const losses = {
     logistic: (m) => model.softplus(-m),
     conservative: (m) => 0.8 * model.softplus(-m) + 0.2 * model.softplus(m),
-    ipo: (m) => (m - 2) ** 2,
+    ipo: (m) => (m - 1.25) ** 2,
   };
   const labels = {
     logistic: 'Logistic DPO, beta 1',
     conservative: 'Smoothed logistic, epsilon 0.2',
-    ipo: 'IPO quadratic, tau 0.25',
+    ipo: 'IPO quadratic, tau 0.4',
   };
   return (
     <Figure id="D25" label="Objective targets and length reductions are separate choices">
@@ -1807,17 +2043,29 @@ export function ObjectiveContrast() {
         xMin={-2}
         xMax={4}
         yMin={0}
-        yMax={kind === 'ipo' ? 16 : 3}
+        yMax={kind === 'ipo' ? 11 : 3}
         xLabel="Relative gap under the selected reduction"
         yLabel={kind === 'ipo' ? 'Squared gap units' : 'Logistic loss, nats'}
         series={[{ label: labels[kind], points: curve(losses[kind], -2, 4) }]}
       />
+      <Controls reset={() => setKind('logistic')} legend="Change the objective">
+        <Select
+          label="Objective"
+          value={kind}
+          onChange={setKind}
+          options={[
+            ['logistic', 'Logistic, β 1'],
+            ['conservative', 'Smoothed, ε 0.2'],
+            ['ipo', 'IPO, τ 0.4'],
+          ]}
+        />
+      </Controls>
       <p>
         {kind === 'logistic'
           ? 'The separable logistic target is unbounded.'
           : kind === 'conservative'
             ? `The smoothed target is log(4) = ${fmt(Math.log(4))}.`
-            : 'IPO targets the finite gap 1 / (2 tau) = 2 under its own score convention.'}
+            : 'IPO targets the finite gap 1 / (2 tau) = 1.25 under its own score convention.'}
       </p>
       <Table
         label="Stipulated relative gains, same pair but different reduction"
@@ -1833,18 +2081,12 @@ export function ObjectiveContrast() {
         log-probabilities; its IPO branch averages them.
       </p>
       <Controls
+        legend="Change the target counts"
         reset={() => {
-          setKind('logistic');
           setLengthA(3);
           setLengthB(6);
         }}
       >
-        <Select
-          label="Objective"
-          value={kind}
-          onChange={setKind}
-          options={Object.entries(labels)}
-        />
         <NumberField
           label="A target count"
           value={lengthA}

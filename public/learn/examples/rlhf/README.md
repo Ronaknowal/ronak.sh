@@ -10,19 +10,19 @@ Activate that environment using your shell's usual command (.venv\Scripts\Activa
     python -B preference_records.py
     python -B rlhf_study.py --output my-results --workdir trainer-output
 
-The canonical native run used CPU Torch 2.14.0+cpu, Python 3.12.14 and the listed library versions. A CPU wheel can be installed from PyTorch's official CPU index when appropriate for your platform. The miniature uses two Torch threads. No pretrained weights or network dataset download is needed after installation. Use a standard virtual environment/site-packages layout: datasets fingerprinting through dill can misclassify modules in arbitrary pip --target folders.
+The lesson's results came from CPU Torch 2.14.0+cpu, Python 3.12.14 and the listed library versions. A CPU wheel can be installed from PyTorch's official CPU index when appropriate for your platform. The miniature uses two Torch threads. No pretrained weights or network dataset download is needed after installation. Use a standard virtual environment/site-packages layout: datasets fingerprinting through dill can misclassify modules in arbitrary pip --target folders.
 
-Keep all nine Python files together. Eight are complete instructional programs; causal_backbone.py is the unmodified model-class helper from the earlier Causal Language Modeling lesson. backbone-provenance.json identifies its original source. records.json contains exact released comparison text, source row IDs, split groups and source hashes; HH-LICENSE.txt retains the dataset license.
+Keep all nine Python files together. Eight are complete teaching programs; causal_backbone.py contains the model classes from the Causal Language Modeling lesson, byte for byte, and backbone-provenance.json identifies their source. records.json contains the exact released comparison text, source row IDs, split groups and source hashes; HH-LICENSE.txt is the dataset license. study-protocol.md lists every setting the programs use.
 
-The driver runs each selected stage once and writes an output plus its receipt. The --stage argument accepts pairwise, categorical, credit, token_ppo, transformers or reward_trainer. Before reusing a result, it checks the successful stage identity, output hash, main program, every transitive local dependency and preference-record hash. A changed dependency or dataset requires a reviewed new experiment; use a new output directory for that intentional run. A run failure is retained, never silently turned into a successful measurement.
+rlhf_study.py runs each selected stage once and writes its output plus a small JSON file with the code and data hashes and package versions. The --stage argument accepts pairwise, categorical, credit, token_ppo, transformers or reward_trainer. If an output already exists, the driver checks it against those hashes and keeps it instead of running again. If you change a program, its dependencies or the records, start a new output folder: that is a new experiment. A failed run writes a failure file; it is never reported as a successful measurement.
 
 - preference_records.py: reproduce or audit source extraction and prompt-family splits.
 - pairwise_reward.py: analytic/Torch reward-head checks and a real-data linear/length baseline.
-- policy_gradient.py: exact and sampled categorical gradients, baselines and PPO clipping witness.
+- policy_gradient.py: exact and sampled categorical gradients, baselines and a shared-parameter clipping example.
 - token_credit.py: shifted targets, role-based masks, terminal rewards, GAE and normalization.
 - token_ppo.py: actual autoregressive SFT, reward fitting and twenty token-PPO rounds.
 - transformers_bridge.py: native GPT2 objective/interface parity and one actor/value update.
 - reward_trainer.py: current TRL reward training on the fixed real comparison subset.
-- rlhf_study.py: source-bound execution driver.
+- rlhf_study.py: runs the stages and checks saved results against their code and data hashes.
 
-The constructed token experiment and real human-comparison study answer different questions. Its complete generated strings, including malformed or incorrect outputs, are meaningful results. Changing seeds or budgets makes a new experiment; do not mix its numbers into the original lesson's canonical trace.
+The constructed token experiment and the real human-comparison study answer different questions. Their complete generated strings, including malformed or incorrect outputs, are meaningful results. Changing seeds or budgets makes a new experiment; keep its numbers separate from the lesson's results.

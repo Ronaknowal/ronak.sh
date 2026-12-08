@@ -48,3 +48,5 @@
 .rla-sign-panels>div{flex:0 1 auto}
 @container(max-width:38rem){.rla-array-sequence{display:block}.rla-array{margin-bottom:1rem}}
 @media(max-width:760px){.rla-array-sequence{display:block}.rla-array{margin-bottom:1rem}}
+/* Narrow-viewport containment */
+.rla-array:not(.rla-array--compact) { overflow-x: auto; overscroll-behavior-inline: contain; }

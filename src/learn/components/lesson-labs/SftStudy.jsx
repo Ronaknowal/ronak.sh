@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import data from '../../data/sft-runtime-data.json';
 import { roles } from '../../data/sft-models.js';
-import { Figure, Controls, Select, Scroll, Lanes, SftTable, fmt, vec } from './SftFlowShared.jsx';
+import { Figure, Controls, Select, Canvas, textWidth, Lanes, SftTable, Breakable, fmt, vec } from './SftFlowShared.jsx';
 
 function useRecordedStudy() {
   const [attempt, setAttempt] = useState(0);
@@ -21,6 +21,9 @@ function useRecordedStudy() {
   return { ...state, retry: () => setAttempt(value => value + 1) };
 }
 
+const abbreviations = { negative: 'neg', 'no impact': 'none', positive: 'pos', invalid: 'inv.' };
+const Label = ({ name }) => <><span className="sft-full">{name}</span><span className="sft-abbr" aria-hidden="true">{abbreviations[name] || name}</span></>;
+
 function Loading({ state }) {
   return <div role="status" className="sft-data-state">
     <p>{state.error ? `Recorded results could not load: ${state.error}.` : 'Loading the recorded experiment…'}</p>
@@ -28,9 +31,7 @@ function Loading({ state }) {
   </div>;
 }
 
-function Curve({ run, selected }) {
-  const x = step => 65 + step * 2.8;
-  const y = nll => 315 - Math.log(nll / .2) / Math.log(8 / .2) * 270;
+function Curve({ run, selected, x, y }) {
   const color = run.policy === 'response' ? roles.answer : roles.prompt;
   return <g opacity={selected ? 1 : .35}>
     <path d={run.history.map((row, i) => `${i ? 'L' : 'M'}${x(row.step)} ${y(row.development_response.nll)}`).join(' ')}
@@ -52,17 +53,25 @@ export function SftResults() {
   const study = state.value;
   const run = study.runs.find(row => `${row.policy}-${row.seed}` === selected);
   const test = run.test;
-  const x = step => 65 + step * 2.8;
-  const y = nll => 315 - Math.log(nll / .2) / Math.log(8 / .2) * 270;
+  const layout = (width, fs) => {
+    const left = textWidth('0.5', fs) + fs * .6, right = width - fs * 1.2, top = fs * .8;
+    const height = Math.max(fs * 16, Math.min(width * .72, fs * 24));
+    const bottom = height - fs * 3.3;
+    return { height, left, right, top, bottom,
+      x: step => left + step / 200 * (right - left),
+      y: nll => bottom - Math.log(nll / .2) / Math.log(8 / .2) * (bottom - top) };
+  };
   return <Figure id="S18" caption="Actual development response NLL; logarithmic vertical axis. Gold = response objective, blue = full objective. Seed 17 is solid, 29 dashed, 43 dotted. White rings mark predeclared development-selected checkpoints; controls inspect saved results only.">
-    <Scroll label="All six recorded development curves"><svg className="sft-wide-svg" viewBox="0 0 690 380" role="img" aria-label="Recorded development NLL curves with selected checkpoint rings">
-      {[.2, .5, 1, 2, 4, 8].map(value => <g key={value}><path d={`M65 ${y(value)} H625`} stroke="#3f424b" /><text x="52" y={y(value) + 5} textAnchor="end">{value}</text></g>)}
-      {[0, 50, 100, 150, 200].map(step => <g key={step}><text x={x(step)} y="344" textAnchor="middle">{step}</text><path d={`M${x(step)} 315 V323`} stroke="#ccc" /></g>)}
-      <text x="345" y="374" textAnchor="middle">Optimizer updates</text>
-      <text x="65" y="25">Development response NLL (nats / selected token; log scale)</text>
-      {study.runs.filter(row => `${row.policy}-${row.seed}` !== selected).map(row => <Curve key={`${row.policy}-${row.seed}`} run={row} selected={false} />)}
-      <Curve run={run} selected />
-    </svg></Scroll>
+    <p className="sft-small">Development response NLL (nats per selected token, log scale) against optimizer updates</p>
+    <Canvas label="Recorded development NLL curves with selected checkpoint rings" layout={layout}>
+      {({ x, y, left, right, bottom, height }, fs) => <>
+        {[.2, .5, 1, 2, 4, 8].map(value => <g key={value}><path d={`M${left} ${y(value)} H${right}`} stroke="#3f424b" /><text x={left - fs * .4} y={y(value) + fs * .35} textAnchor="end">{value}</text></g>)}
+        {[0, 50, 100, 150, 200].map(step => <g key={step}><text x={x(step)} y={bottom + fs * 1.35} textAnchor="middle">{step}</text><path d={`M${x(step)} ${bottom} V${bottom + fs * .3}`} stroke="#ccc" /></g>)}
+        <text x={(left + right) / 2} y={height - fs * .35} textAnchor="middle">Optimizer updates</text>
+        {study.runs.filter(row => `${row.policy}-${row.seed}` !== selected).map(row => <Curve key={`${row.policy}-${row.seed}`} run={row} selected={false} x={x} y={y} />)}
+        <Curve run={run} selected x={x} y={y} />
+      </>}
+    </Canvas>
     <Controls><Select label="Highlight recorded run" value={selected} options={study.runs.map(row => [`${row.policy}-${row.seed}`, `${row.policy} / seed ${row.seed}`])} onChange={setSelected} /></Controls>
     <Lanes rows={[
       { name: 'Checkpoint step', values: run.history.map(row => row.step), selected: run.history.map(row => row.step === run.selected_step) },
@@ -94,27 +103,30 @@ export function SftConfusion() {
   const goldIndex = metrics.gold_order.indexOf(source.label);
   const predictionIndex = metrics.prediction_order.indexOf(prediction);
   return <Figure id="S19" caption="All 104 test records contribute to the confusion matrix. The inspector is restricted to the six test IDs declared before evaluation. Gold class is a row; prediction is a column, including invalid output.">
-    <Scroll label="Three gold classes by four prediction outcomes"><table className="sft-confusion">
-      <thead><tr><th>Gold ↓ / prediction →</th>{metrics.prediction_order.map(name => <th scope="col" key={name}>{name}</th>)}</tr></thead>
-      <tbody>{metrics.gold_order.map((name, i) => <tr key={name}><th scope="row">{name}</th>{metrics.confusion[i].map((value, j) => <td key={j}
+    <table className="sft-confusion" aria-label="Three gold classes by four prediction outcomes">
+      <colgroup><col /><col /><col /><col /><col /></colgroup>
+      <thead><tr><th><span className="sft-full">Gold ↓ / prediction →</span><span className="sft-abbr" aria-hidden="true">gold ↓ pred. →</span></th>{metrics.prediction_order.map(name => <th scope="col" key={name}><Label name={name} /></th>)}</tr></thead>
+      <tbody>{metrics.gold_order.map((name, i) => <tr key={name}><th scope="row"><Label name={name} /></th>{metrics.confusion[i].map((value, j) => <td key={j}
         data-selected={i === goldIndex && j === predictionIndex || undefined}
         style={{ background: `rgba(133,182,255,${.04 + value / 104 * .65})` }}>{value}</td>)}</tr>)}</tbody>
-    </table></Scroll>
+    </table>
     <Controls reset={() => { setModel('response-17'); setIdentity(0); setMode('generation'); }}>
       <Select label="Recorded model" value={model} options={[
         ['base', 'Base checkpoint'], ...study.runs.map(row => [`${row.policy}-${row.seed}`, `${row.policy} / seed ${row.seed}`]),
       ]} onChange={setModel} />
-      <Select label="Evaluation method" value={mode} options={[['generation', 'Free full-vocabulary generation'], ['constrained', 'Three complete label candidates']]} onChange={setMode} />
       <Select label="Predeclared test example" value={identity} options={data.study.test_records.map(row => [row.id, `Test ${row.id} — ${row.label}`])} onChange={value => setIdentity(Number(value))} />
+      <Select label="Evaluation method" value={mode} options={[['generation', 'Free full-vocabulary generation'], ['constrained', 'Three complete label candidates']]} onChange={setMode} />
     </Controls>
+    <p className="sft-small sft-confusion-key">neg = negative, none = no impact, pos = positive, inv. = invalid output.</p>
     <p>Accuracy {fmt(metrics.accuracy, 4)}; macro-F1 {fmt(metrics.macro_f1, 4)}.
       Highlight: gold <b>{source.label}</b>, {mode === 'generation' ? 'generated' : 'candidate'} prediction <b>{prediction}</b>.</p>
-    <pre className="sft-text-view">{`Classify the verse sentiment as negative, no impact, or positive.\nVerse: ${source.verse}\nAnswer:`}</pre>
-    <div className="sft-record-output"><strong>Actual free generation</strong><pre className="sft-text-view">{generated.text ?? '(unmapped token IDs)'}</pre>
-      <p>Emitted IDs {vec(generated.ids)}; {generated.eos_stopped ? 'stopped at EOS' : 'reached the 8-token cap'};
-        validated label: {generated.prediction}.</p></div>
-    <SftTable label="Separate complete-candidate scores, including EOS" headers={['Candidate', 'Sum of token log probabilities']} rows={['negative', 'no impact', 'positive'].map((name, i) => [name, fmt(constrained.candidate_logp[i], 6)])} />
-    <p>No candidate-length normalization is applied. A valid output and EOS termination are separate observations.</p>
+    <p className="sft-verse"><span className="sft-small">Test {source.id} verse: </span>{source.verse}</p>
+    {mode === 'generation'
+      ? <div className="sft-record-output"><strong>Actual free generation</strong><pre className="sft-text-view">{generated.text ?? '(unmapped token IDs)'}</pre>
+        <p>Emitted IDs {vec(generated.ids)}; {generated.eos_stopped ? 'stopped at EOS' : 'reached the 8-token cap'};
+          validated label: {generated.prediction}.</p></div>
+      : <SftTable label="Complete-candidate scores, including EOS" headers={['Candidate', 'Log probability sum']} rows={['negative', 'no impact', 'positive'].map((name, i) => [name, fmt(constrained.candidate_logp[i], 6)])} />}
+    <p>The method menu switches the confusion matrix, the accuracy and macro-F1 line and the inspector between free generation and the three candidate scores. No candidate-length normalization is applied. A valid output and EOS termination are separate observations.</p>
   </Figure>;
 }
 
@@ -130,11 +142,11 @@ export function SftDiagnosis() {
   const current = paths[failure];
   return <Figure id="S20" caption="A failure is evidence to inspect a specific object. An intervention needs a new, declared comparison; these links do not diagnose every poor result from one metric.">
     <div className="sft-diagnostic-tree">
-      <div className="sft-diagnostic-root"><span className="sft-observed" />{current[0]}</div>
+      <div className="sft-diagnostic-root"><span className="sft-observed" /><span><Breakable text={current[0]} /></span></div>
       <div className="sft-diagnostic-stem" />
-      <div className="sft-diagnostic-object"><span className="sft-inspected" />{current[1]}</div>
+      <div className="sft-diagnostic-object"><span className="sft-inspected" /><span><Breakable text={current[1]} /></span></div>
       <div className="sft-diagnostic-stem" />
-      <div className="sft-diagnostic-action"><span className="sft-intervention" />{current[2]}</div>
+      <div className="sft-diagnostic-action"><span className="sft-intervention" /><span><Breakable text={current[2]} /></span></div>
       <div className="sft-diagnostic-branches"><a href="/learn/path/full-curriculum/data-curation-pipelines-curator-models-quality-filtering?module=large-language-models">Data quality</a>
         <a href="/learn/path/full-curriculum/p-tuning-soft-prompt-methods?module=large-language-models">Trainable parameter subset</a>
         <a href="/learn/path/full-curriculum/rlhf-reinforcement-learning-from-human-feedback?module=large-language-models">Preference and reward objective</a></div>

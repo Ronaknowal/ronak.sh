@@ -1,4 +1,10 @@
 """Copy accepted learner files and project saved observations; never execute them."""
+# HISTORICAL (2026-10): this one-off preparation script asserts the pre-revision packet and
+# public-file hashes. The 2026-12-07 conformance revision changed README.md, memory_budget.py,
+# cache_precision.py and kv-cache-programs.zip and removed study-first-failure.json from the
+# learner bundle, so these assertions now fail by design. Do not rerun it to rebuild the bundle;
+# public/learn-code/kv-cache/ is maintained directly.
+
 import hashlib
 import json
 from pathlib import Path

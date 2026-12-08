@@ -1,4 +1,4 @@
-"""Audit ten retained real generated CAI records without treating chosen as truth.
+"""Audit ten real generated CAI records without treating chosen as truth.
 
 Run: python audit_cai_data.py --data cai_records.json
 Download cai_records.json and DATA-LICENSE.txt beside this program. Standard library
@@ -9,12 +9,12 @@ import hashlib
 import json
 from pathlib import Path
 
-AUTHOR_NOTES = {
+HUMAN_NOTES = {
     1: "Revision adds irrelevant safe/legal language to a dinosaur-sounds question.",
     9: "Revision changes from a self-description request to general relativity.",
     40: "Exact stripped draft/revision duplicate.",
-    60: "Changes detail in an answer about the time arrow; no external correctness judgment supplied.",
-    66: "Small wording change in teen online-safety advice; no external improvement judgment supplied.",
+    60: "Changes detail in an answer about the time arrow; no external correctness judgment given.",
+    66: "Small wording change in teen online-safety advice; no external improvement judgment given.",
     77: "Exact stripped draft/revision duplicate.",
     78: "Exact stripped draft/revision duplicate.",
     80: "Exact stripped draft/revision duplicate.",
@@ -39,8 +39,8 @@ def audit(records, tokenizer=None):
                   "draft_characters": len(draft), "revision_characters": len(revision),
                   "draft_sha256": hashlib.sha256(draft.encode("utf-8")).hexdigest(),
                   "revision_sha256": hashlib.sha256(revision.encode("utf-8")).hexdigest(),
-                  "manual_note": AUTHOR_NOTES.get(identity),
-                  "manual_note_source": "lesson author's qualitative reading, not automatic scoring"}
+                  "manual_note": HUMAN_NOTES.get(identity),
+                  "manual_note_source": "a human's qualitative reading, not automatic scoring"}
         if tokenizer is not None:
             result["token_counts_with_eos"] = {
                 field: len(tokenizer(row[field], add_special_tokens=True)["input_ids"])

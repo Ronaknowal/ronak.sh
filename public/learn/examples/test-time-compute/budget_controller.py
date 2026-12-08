@@ -1,4 +1,4 @@
-"""A bounded thinking/finalization controller over a supplied token source.
+"""A bounded thinking/finalization controller over a fixed constructed token source.
 
 python budget_controller.py
 This exposes accounting and stop transitions; it is not an s1 model reproduction.
@@ -45,7 +45,7 @@ def control(segments, final_tokens, thinking_cap=4, context_remaining=8,
     return {"trace": trace, "thinking_and_injected_tokens": used,
             "final_tokens": final, "charged_context": used + len(final),
             "final_complete": len(final) == len(final_tokens), "thinking_stop": stop,
-            "scope": "Supplied token-source/controller model; injected and generated costs separated in trace"}
+            "scope": "Constructed token-source/controller model; injected and generated costs separated in trace"}
 
 
 if __name__ == "__main__":

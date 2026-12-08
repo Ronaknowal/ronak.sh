@@ -2,10 +2,14 @@
 .reader-article .lesson-code-source { min-width: 0; max-width: 100%; margin-block: 18px 24px; }
 .reader-article .lesson-code { border: 1px solid #333; border-radius: 4px; background: #0b0b0b; overflow: hidden; color: #c9c9c9; }
 .reader-article .lesson-code__toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding: 12px 16px; border-bottom: 1px solid #333; white-space: normal; }
-.reader-article .lesson-code__identity { display: grid; gap: 4px; min-width: 0; flex: 1 1 200px; }
-.reader-article .lesson-code__identity > :first-child { font-size: .8rem; color: #bdbdbd; }
+.reader-article .lesson-code__identity { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; flex: 1 1 200px; }
+.reader-article .lesson-code__identity > :first-child { font-size: .8rem; color: #bdbdbd; overflow-wrap: break-word; hyphens: manual; }
 .reader-article .lesson-code__filename,
-.lesson-code-downloads__filename { font-family: 'JetBrains Mono', monospace; font-size: .8rem; overflow-wrap: anywhere; }
+.lesson-code-downloads__filename { font-family: 'JetBrains Mono', monospace; font-size: .8rem; overflow-wrap: break-word; }
+/* FileName (FileName.jsx) marks its own break points: after "_", "-" or "/", and before ".".
+   Its own value outranks an inherited `overflow-wrap: anywhere` (buttons, links, table cells),
+   so a file name splits mid-word only when one segment is wider than the whole line. */
+.file-name { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
 .reader-article .lesson-code__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .reader-article .lesson-code .lesson-code__copy { min-width: 88px; gap: 5px; }
 .reader-article .lesson-code .lesson-code__copy[data-copied] { color: #f3cd81; border-color: #e2b55a; background: #292111; }
@@ -47,7 +51,7 @@
 .reader-article .lesson-code__status:empty { display: none; }
 .reader-article .lesson-code__status--success { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .reader-article .lesson-code-source__pending { padding: 18px; border: 1px solid #333; border-radius: 4px; background: #111; }
-.reader-article .lesson-code-source__pending p { margin: 0 0 12px; overflow-wrap: anywhere; }
+.reader-article .lesson-code-source__pending p { margin: 0 0 12px; overflow-wrap: break-word; }
 .reader-article .lesson-teaching-section { margin-block: 28px; min-width: 0; }
 .reader-article .lesson-teaching-section > .lesson-teaching-section__title { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; font-weight: 600; color: #e8e8e8; line-height: 1.6; margin-block: 0 16px; }
 .lesson-code-downloads { margin: 44px 0; padding-top: 28px; border-top: 1px solid #333; min-width: 0; color: #bdbdbd; }

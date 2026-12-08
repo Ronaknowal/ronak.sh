@@ -114,3 +114,5 @@
 .functional-analysis-lesson .katex-display { position: relative; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 0.2rem; }
 .functional-analysis-lesson .fa-thin { stroke-width: 1.2; }
 .functional-analysis-lesson .fa-sub { font-size: 75%; }
+/* Narrow-viewport containment */
+.functional-analysis-lesson p, .functional-analysis-lesson li { overflow-wrap: break-word; }

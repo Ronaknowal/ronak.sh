@@ -1,4 +1,4 @@
-"""Compile a declared subset of JSON Schema to one canonical serialization.
+"""Compile a declared subset of JSON Schema to one fixed serialization.
 
 python finite_schema.py
 All fields are required, additional fields forbidden, and each field has a

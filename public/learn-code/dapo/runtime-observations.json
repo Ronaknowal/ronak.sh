@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "d065ecc292ee89b5b991280229db60ef94f8655260b91b685d391146252a64ac",
+  "sourceSha256": "7c64921da4b6493e6926caf9089ccff163c0a1af950a8c046b45c8399c92cd0e",
   "boundary": "Exact projection of preserved outcomes; no re-execution or selected winner.",
   "runs": [
     {
@@ -3828,7 +3828,7 @@
       "changed_elements": 1167877
     },
     "configuration": {
-      "output_dir": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\dapo-research\\study\\native\\trainer",
+      "output_dir": "scratch\\dapo-research\\study\\native\\trainer",
       "per_device_train_batch_size": 4,
       "num_train_epochs": 3.0,
       "max_steps": 2,

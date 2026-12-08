@@ -1,6 +1,6 @@
 """One actual native GRPO step; explicit loss/gradient bridge and own-step audit.
 
-Cross-implementation update equality is reported with its original threshold.
+Cross-implementation update equality is reported against its fixed threshold.
 Own-step analytical consistency is a distinct condition; no equality is implied.
 
 python -B trl_bridge.py --output observations/trl.json --workdir native-work
@@ -363,7 +363,7 @@ def run(workdir, journal):
         ),
         "native-one-update-parity",
     )
-    # Preserve the original cross-implementation threshold and report its
+    # Keep the fixed cross-implementation threshold and report its
     # outcome; own-step arithmetic consistency is a separate condition.
     own_step_audit = audit_pair(
         training_state(
@@ -427,7 +427,7 @@ def finish_remaining_fixture(trainer, model, settings, batch, reward_calls, jour
     )
     assert torch.allclose(batch["advantages"], expected, atol=2e-6)
 
-    # A declared mixed fixture, separate from the genuinely sampled group's outcomes.
+    # Constructed mixed coefficients, separate from the sampled group's outcomes.
     fixture = {
         key: value.clone() if isinstance(value, torch.Tensor) else value
         for key, value in batch.items()

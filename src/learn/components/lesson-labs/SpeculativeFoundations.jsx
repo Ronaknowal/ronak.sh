@@ -6,11 +6,12 @@ import {
   Slider,
   Readout,
   Table,
-  Bars,
+  SeriesBars,
   Tokens,
   Drawing,
   Wire,
   Box,
+  T,
   tokenColours,
   targetColour,
   draftColour,
@@ -31,82 +32,122 @@ import {
 } from '../../data/speculative-decoding-models.js';
 
 const presetOptions = [
-  ['overlap', 'Overlapping p and q'],
-  ['equal', 'Equal distributions'],
-  ['disjoint', 'Disjoint supports'],
+  ['overlap', 'Overlapping'],
+  ['equal', 'Equal p and q'],
+  ['disjoint', 'Disjoint'],
   ['targetOnly', 'Target-only A'],
 ];
 const Preset = ({ value, onChange }) => (
   <Select label="Probability pair" value={value} onChange={onChange} options={presetOptions} />
 );
+const finiteNames = ['A', 'B', 'EOS'];
 
 export function DecoderPaths() {
   const [depth, setDepth] = useState('3');
+  const n = Number(depth);
   return (
     <Figure id="D01" label="Target and draft decoder structure">
       <Drawing
-        width={1100}
-        height={450}
+        height={790}
         label="Six sequential Pythia blocks; separate copied draft and expanded parallel residual block"
       >
-        <text x="20" y="25" fontSize="17">
-          Same committed token IDs → embedding and positions → sequential blocks → final norm /
-          vocabulary head
-        </text>
+        <T x={4} y={18}>
+          Both decoders read the same committed
+        </T>
+        <T x={4} y={36}>
+          token IDs; their blocks run in sequence.
+        </T>
         {[
-          ['Target', 6, targetColour, 70],
-          ['Draft illustration', Number(depth), draftColour, 150],
-        ].map(([name, n, colour, y]) => (
+          ['Target', 6, targetColour, 20],
+          ['Draft illustration', n, draftColour, 190],
+        ].map(([name, count, colour, x]) => (
           <g key={name}>
-            <text x="20" y={y + 23} fontSize="16" style={{ fill: colour }}>
+            <T x={x + 75} y={62} anchor="middle" fill={colour}>
               {name}
-            </text>
-            <Box x={190} y={y} w={100} label="embed 128" colour={colour} />
-            {Array.from({ length: n }, (_, i) => (
+            </T>
+            <Box x={x} y={72} w={150} h={30} label="embed 128" colour={colour} />
+            {Array.from({ length: count }, (_, i) => (
               <g key={i}>
-                <Wire x1={290 + i * 91} y1={y + 18} x2={305 + i * 91} y2={y + 18} colour={colour} />
-                <Box x={305 + i * 91} y={y} w={76} label={`block ${i + 1}`} colour={colour} />
+                <Wire x1={x + 75} y1={102 + i * 40} x2={x + 75} y2={112 + i * 40} colour={colour} />
+                <Box
+                  x={x}
+                  y={112 + i * 40}
+                  w={150}
+                  h={30}
+                  label={`block ${i + 1}`}
+                  colour={colour}
+                />
               </g>
             ))}
-            <Wire x1={290 + n * 91} y1={y + 18} x2={882} y2={y + 18} colour={colour} />
-            <Box x={890} y={y} w={180} label="norm → shared ID space" colour={colour} />
+            <Wire
+              x1={x + 75}
+              y1={102 + count * 40}
+              x2={x + 75}
+              y2={112 + count * 40}
+              colour={colour}
+            />
+            <Box
+              x={x}
+              y={112 + count * 40}
+              w={150}
+              h={30}
+              size={14}
+              label="norm → vocab head"
+              colour={colour}
+            />
           </g>
         ))}
-        <text x="20" y="225" fontSize="17">
-          Inside one target block: parallel residual branches (checkpoint setting)
-        </text>
-        <Box x={30} y={310} w={100} label="state h" colour={targetColour} />
-        <Wire x1={130} y1={328} x2={220} y2={275} />
-        <Wire x1={130} y1={328} x2={220} y2={365} />
-        <Box x={220} y={255} w={130} label="layer norm 1" />
-        <Box x={220} y={345} w={130} label="layer norm 2" />
-        <Wire x1={350} y1={273} x2={390} y2={273} />
-        <Wire x1={350} y1={363} x2={390} y2={363} />
-        <Box x={390} y={255} w={215} label="causal attention · 4 heads" colour={targetColour} />
-        <Box x={390} y={345} w={215} label="MLP 128 → 512 → 128" colour={draftColour} />
-        <Wire x1={605} y1={273} x2={740} y2={318} />
-        <Wire x1={605} y1={363} x2={740} y2={328} />
-        <path d="M80 310V242H755V297" fill="none" stroke="#ddd" />
-        <text x="650" y="235" fontSize="15">
+        <T x={4} y={412}>
+          Inside one target block: parallel
+        </T>
+        <T x={4} y={430}>
+          residual branches (checkpoint setting)
+        </T>
+        <Box x={130} y={445} w={100} h={30} label="state h" colour={targetColour} />
+        <Wire x1={160} y1={475} x2={95} y2={505} />
+        <Wire x1={200} y1={475} x2={265} y2={505} />
+        <Box x={20} y={505} w={150} h={30} label="layer norm 1" />
+        <Box x={190} y={505} w={150} h={30} label="layer norm 2" />
+        <Wire x1={95} y1={535} x2={95} y2={555} />
+        <Wire x1={265} y1={535} x2={265} y2={555} />
+        <Box
+          x={20}
+          y={555}
+          w={150}
+          h={46}
+          size={14}
+          label={['causal attention', '4 heads']}
+          colour={targetColour}
+        />
+        <Box
+          x={190}
+          y={555}
+          w={150}
+          h={46}
+          size={14}
+          label={['MLP', '128 → 512 → 128']}
+          colour={draftColour}
+        />
+        <Wire x1={95} y1={601} x2={165} y2={630} />
+        <Wire x1={265} y1={601} x2={195} y2={630} />
+        <path d="M230 460H352V642H206" fill="none" stroke="#ddd" strokeWidth="1.6" />
+        <path d="M206 642l8 -4v8z" fill="#ddd" />
+        <T x={346} y={493} anchor="end">
           residual h
-        </text>
-        <circle cx="760" cy="325" r="25" fill="#191919" stroke="#ddd" />
-        <text x="760" y="332" textAnchor="middle" fontSize="24">
+        </T>
+        <circle cx="180" cy="642" r="18" fill="#191919" stroke="#ddd" />
+        <T x={180} y={649} anchor="middle" size={22}>
           +
-        </text>
-        <Wire x1={786} y1={325} x2={900} y2={325} />
-        <Box x={905} y={307} w={145} label="next block state" colour={targetColour} />
-        <text x="220" y="424" fontSize="15">
-          Both branches read the same incoming state. Their outputs and the residual are summed.
-        </text>
+        </T>
+        <Wire x1={180} y1={660} x2={180} y2={690} />
+        <Box x={95} y={690} w={170} h={30} label="next block state" colour={targetColour} />
+        <T x={4} y={752}>
+          Both branches read the same incoming state;
+        </T>
+        <T x={4} y={772}>
+          their outputs and the residual are summed.
+        </T>
       </Drawing>
-      <Readout>
-        Native target: six blocks; actual native draft: three. This depth control only illustrates
-        architecture.{' '}
-        {depth === '6'
-          ? 'Equal depth removes the assumed block-count saving.'
-          : 'Fewer blocks change the proposal distribution; no speed measurement is assigned to this edit.'}
-      </Readout>
       <Controls reset={() => setDepth('3')}>
         <Select
           label="Illustrated draft depth"
@@ -115,6 +156,15 @@ export function DecoderPaths() {
           options={['1', '3', '6'].map((x) => [x, `${x} blocks`])}
         />
       </Controls>
+      <Readout>
+        {depth === '6'
+          ? 'Equal depth removes the assumed block-count saving.'
+          : `A ${depth}-block draft changes the proposal distribution; no speed measurement is assigned to this edit.`}
+      </Readout>
+      <p className="speculative-note">
+        The native target has six blocks and the native draft three; this control only illustrates
+        architecture.
+      </p>
     </Figure>
   );
 }
@@ -123,19 +173,22 @@ export function PolicyProposal() {
   const values = mass(policies[preset].p, policies[preset].q);
   return (
     <Figure id="D02" label="Desired target and draft proposal">
-      <div className="speculative-columns">
-        <Bars label="Target p · desired output law" values={values.p} />
-        <Bars label="Draft q · proposal law" values={values.q} />
-      </div>
+      <SeriesBars
+        label="Target p (desired output law) and draft q (proposal law) for A, B and C"
+        series={[
+          { tag: 'p', values: values.p },
+          { tag: 'q', values: values.q, opacity: 0.35 },
+        ]}
+      />
+      <Controls reset={() => setPreset('overlap')}>
+        <Preset value={preset} onChange={setPreset} />
+      </Controls>
       <Readout>
         Shared probability mass = {fmt(values.overlap)}. Returning q directly{' '}
         {preset === 'equal'
           ? 'agrees with p in this equal-law case.'
           : 'would change the desired output law.'}
       </Readout>
-      <Controls reset={() => setPreset('overlap')}>
-        <Preset value={preset} onChange={setPreset} />
-      </Controls>
     </Figure>
   );
 }
@@ -143,55 +196,53 @@ export function VerificationMatrix() {
   const [k, setK] = useState(3),
     [row, setRow] = useState(1);
   const selected = Math.min(row, k);
+  const cx = (j) => 126 + j * 31;
   return (
     <Figure id="D03" label="Causal verification matrix">
-      <Drawing
-        width={820}
-        height={390}
-        label="Each query can read only its actual prefix and itself"
-      >
-        <text x="190" y="24" fontSize="16">
+      <Drawing height={250} label="Each query can read only its actual prefix and itself">
+        <T x={112} y={16}>
           Absolute key positions
-        </text>
+        </T>
         {Array.from({ length: 8 }, (_, j) => (
-          <text key={j} x={220 + j * 64} y="53" textAnchor="middle" fontSize="15">
+          <T key={j} x={cx(j)} y={38} anchor="middle">
             {j}
-          </text>
+          </T>
         ))}
         {Array.from({ length: k + 1 }, (_, i) => (
           <g key={i}>
-            <text x="15" y={94 + i * 62} fontSize="15">
-              {i === 0 ? 'prefix tail, pos 4' : `candidate ${i}, pos ${4 + i}`}
-            </text>
+            <T x={4} y={70 + i * 40}>
+              {i === 0 ? 'prefix, pos 4' : `cand. ${i}, pos ${4 + i}`}
+            </T>
             {Array.from({ length: 8 }, (_, j) => (
               <g key={j}>
                 <rect
-                  x={193 + j * 64}
-                  y={70 + i * 62}
-                  width="54"
-                  height="44"
+                  x={cx(j) - 14}
+                  y={48 + i * 40}
+                  width="28"
+                  height="32"
                   fill={j <= 4 + i ? targetColour : '#191919'}
-                  fillOpacity={j <= 4 + i ? 0.25 : 1}
+                  fillOpacity={j <= 4 + i ? 0.35 : 1}
                   stroke={i === selected ? '#fff' : '#666'}
                   strokeWidth={i === selected ? 2 : 1}
                 />
-                <text x={220 + j * 64} y={98 + i * 62} textAnchor="middle" fontSize="14">
-                  {j <= 4 + i ? 'read' : '×'}
-                </text>
+                {j > 4 + i && (
+                  <path
+                    d={`M${cx(j) - 5} ${59 + i * 40}l10 10m0 -10l-10 10`}
+                    stroke="#999"
+                    strokeWidth="1.5"
+                  />
+                )}
               </g>
             ))}
           </g>
         ))}
-        <text x="20" y="355" fontSize="16">
-          Selected row {4 + selected}: legal keys 0–{4 + selected}; later positions are masked.
-        </text>
+        <T x={4} y={226}>
+          Filled: readable key · ×: masked. Row {4 + selected}
+        </T>
+        <T x={4} y={244}>
+          reads keys 0–{4 + selected}; later positions are masked.
+        </T>
       </Drawing>
-      <Readout>
-        {k} known candidate IDs supply {k + 1} score rows including the saved prefix-tail score.{' '}
-        {k === 0
-          ? 'No candidates: one ordinary target choice remains.'
-          : 'The candidate chunk groups target computation; every candidate position still does work.'}
-      </Readout>
       <Controls
         reset={() => {
           setK(3);
@@ -209,6 +260,12 @@ export function VerificationMatrix() {
           disabled={k === 0}
         />
       </Controls>
+      <Readout>
+        {k} known candidate IDs supply {k + 1} score rows including the saved prefix-tail score.{' '}
+        {k === 0
+          ? 'No candidates: one ordinary target choice remains.'
+          : 'The candidate chunk groups target computation; every candidate position still does work.'}
+      </Readout>
     </Figure>
   );
 }
@@ -216,55 +273,50 @@ export function ShiftedScores() {
   const [prefix, setPrefix] = useState(5);
   return (
     <Figure id="D04" label="Input and next-token score alignment">
-      <Drawing
-        width={860}
-        height={265}
-        label="Each processed input row predicts the next absolute position"
-      >
-        <text x="20" y="30" fontSize="16">
+      <Drawing height={268} label="Each processed input row predicts the next absolute position">
+        <T x={90} y={18} anchor="middle">
           Processed input
-        </text>
-        <text x="20" y="166" fontSize="16">
+        </T>
+        <T x={275} y={18} anchor="middle">
           Score predicts
-        </text>
+        </T>
         {Array.from({ length: 4 }, (_, i) => (
           <g key={i}>
             <Box
-              x={210 + i * 150}
-              y={15}
-              w={130}
-              label={i === 0 ? (prefix ? 'prefix tail' : 'no context') : `candidate ${i}`}
+              x={10}
+              y={30 + i * 58}
+              w={160}
+              h={46}
+              size={14}
+              label={[
+                i === 0 ? (prefix ? 'prefix tail' : 'no context') : `candidate ${i}`,
+                prefix ? `position ${prefix - 1 + i}` : 'context required',
+              ]}
               colour={i === 0 ? targetColour : tokenColours[(i - 1) % 3]}
             />
-            <text x={275 + i * 150} y="78" textAnchor="middle" fontSize="15">
-              {prefix ? `position ${prefix - 1 + i}` : 'context required'}
-            </text>
             <Wire
-              x1={275 + i * 150}
-              y1={88}
-              x2={275 + i * 150}
-              y2={133}
+              x1={170}
+              y1={53 + i * 58}
+              x2={198}
+              y2={53 + i * 58}
               colour={prefix ? targetColour : '#777'}
               dashed={!prefix}
             />
             <Box
-              x={210 + i * 150}
-              y={145}
-              w={130}
-              label={prefix ? (i === 3 ? 'bonus' : 'candidate ' + (i + 1)) : 'unavailable'}
+              x={200}
+              y={30 + i * 58}
+              w={150}
+              h={46}
+              size={14}
+              label={[
+                prefix ? (i === 3 ? 'bonus' : `candidate ${i + 1}`) : 'unavailable',
+                prefix ? `position ${prefix + i}` : 'needs BOS/prefix',
+              ]}
               colour={targetColour}
             />
-            <text x={275 + i * 150} y="211" textAnchor="middle" fontSize="15">
-              {prefix ? `position ${prefix + i}` : 'provide BOS/prefix'}
-            </text>
           </g>
         ))}
       </Drawing>
-      <Readout>
-        {prefix
-          ? `Candidate 1 is tested by input row ${prefix - 1}, before that candidate is fed. The last candidate row scores the bonus.`
-          : 'No score exists before a supplied context. Provide a nonempty prompt or explicit beginning-of-sequence input.'}
-      </Readout>
       <Controls reset={() => setPrefix(5)}>
         <Slider
           label="Computed prefix length"
@@ -275,52 +327,86 @@ export function ShiftedScores() {
           onChange={setPrefix}
         />
       </Controls>
+      <Readout>
+        {prefix
+          ? `Candidate 1 is tested by input row ${prefix - 1}, before that candidate is fed. The last candidate row scores the bonus.`
+          : 'No score exists before a supplied context. Provide a nonempty prompt or explicit beginning-of-sequence input.'}
+      </Readout>
     </Figure>
   );
 }
 export function RejectionTrace() {
   const [u, setU] = useState(0.6);
   const result = firstRejection(u);
+  const state = (r) => (!r.tested ? 'discard' : r.accepted ? 'accept' : 'reject');
   return (
     <Figure id="D05" label="First rejection and discarded suffix">
-      <p>Draft path: B → A → C. Fixed first/third acceptance uniforms: 0.2 and 0.1.</p>
-      <Tokens
-        ids={[1, 0, 2]}
-        states={result.rows.map((r) =>
-          !r.tested ? 'discarded' : r.accepted ? 'accepted' : 'rejected',
-        )}
-      />
-      <Table
-        headers={['Position', 'q(proposed)', 'p(proposed)', 'Threshold', 'Uniform', 'Action']}
-        rows={result.rows.map((r, i) => [
-          i + 1,
-          fmt(r.q),
-          fmt(r.p),
-          fmt(r.alpha),
-          fmt(r.uniform),
-          !r.tested ? 'discard without testing' : r.accepted ? 'accept' : 'first rejection',
-        ])}
-      />
-      <Drawing width={720} height={135} label="Commit an accepted prefix and one repair or bonus">
-        <Box x={15} y={35} w={180} label="accepted prefix" colour={targetColour} />
-        <Wire x1={195} y1={53} x2={280} y2={53} />
-        <Box x={285} y={35} w={190} label={result.ending} colour={tokenColours[2]} />
-        <Wire x1={475} y1={53} x2={530} y2={53} />
-        <text x="540" y="60" fontSize="16">
-          commit outputs
-        </text>
-        <text x="20" y="115" fontSize="15">
-          Repair uses r = (0, 2/3, 1/3), repair uniform 0.8 → C; bonus choice is fixed C.
-        </text>
+      <Drawing height={282} label="Per-position test of the draft path and the committed outputs">
+        <T x={4} y={16}>
+          Draft path B → A → C, tested left to right
+        </T>
+        {result.rows.map((r, i) => {
+          const cx = 60 + i * 120,
+            s = state(r);
+          return (
+            <g key={i}>
+              <Box
+                x={cx - 45}
+                y={28}
+                w={90}
+                h={34}
+                label={`${i + 1}: ${tokenNames[r.id]}`}
+                colour={tokenColours[r.id]}
+                dashed={!r.tested}
+              />
+              <T x={cx} y={84} anchor="middle">
+                q = {fmt(r.q)}
+              </T>
+              <T x={cx} y={102} anchor="middle">
+                p = {fmt(r.p)}
+              </T>
+              <T x={cx} y={120} anchor="middle">
+                a = {fmt(r.alpha)}
+              </T>
+              <T x={cx} y={138} anchor="middle">
+                u = {r.tested ? fmt(r.uniform) : '—'}
+              </T>
+              <T
+                x={cx}
+                y={160}
+                anchor="middle"
+                weight={600}
+                fill={s === 'accept' ? targetColour : s === 'reject' ? tokenColours[2] : '#bbb'}
+              >
+                {s}
+              </T>
+            </g>
+          );
+        })}
+        <T x={4} y={198}>
+          Commit:
+        </T>
+        {result.emitted.map((id, i) => (
+          <Box
+            key={i}
+            x={70 + i * 70}
+            y={178}
+            w={62}
+            h={30}
+            label={tokenNames[id]}
+            colour={tokenColours[id]}
+          />
+        ))}
+        <T x={4} y={232}>
+          Last output: {result.ending}. Repair r = (0, 2/3, 1/3)
+        </T>
+        <T x={4} y={250}>
+          with repair uniform 0.8 → C; the bonus choice
+        </T>
+        <T x={4} y={268}>
+          is fixed at C.
+        </T>
       </Drawing>
-      <Tokens ids={result.emitted} />
-      <Readout>
-        {result.acceptanceDraws} acceptance draws consumed.{' '}
-        {result.rejectedAt < 0
-          ? 'All proposals accepted; take the target-only bonus.'
-          : `Stop at candidate ${result.rejectedAt + 1}; later proposal context is invalid.`}{' '}
-        Equality u = 0.4 rejects under the strict rule.
-      </Readout>
       <Controls reset={() => setU(0.6)}>
         <Slider
           label="Second acceptance uniform"
@@ -331,6 +417,16 @@ export function RejectionTrace() {
           onChange={setU}
         />
       </Controls>
+      <Readout>
+        {result.acceptanceDraws} acceptance draws consumed.{' '}
+        {result.rejectedAt < 0
+          ? 'All proposals accepted; take the target-only bonus.'
+          : `Stop at candidate ${result.rejectedAt + 1}; later proposal context is invalid.`}{' '}
+        Equality u = 0.4 rejects under the strict rule.
+      </Readout>
+      <p className="speculative-note">
+        The first and third acceptance uniforms are fixed at 0.2 and 0.1.
+      </p>
     </Figure>
   );
 }
@@ -338,42 +434,68 @@ export function BonusAndStop() {
   const [mode, setMode] = useState('bonus'),
     [budget, setBudget] = useState('4');
   const result = stopRound(mode, Number(budget));
+  const row = (ids, y, states) =>
+    ids.length ? (
+      ids.map((id, i) => (
+        <g key={i}>
+          <Box
+            x={10 + i * 80}
+            y={y}
+            w={70}
+            h={32}
+            label={finiteNames[id]}
+            colour={tokenColours[id]}
+            dashed={states?.[i] === 'discarded'}
+          />
+          {states && (
+            <T x={45 + i * 80} y={y + 50} anchor="middle">
+              {states[i]}
+            </T>
+          )}
+        </g>
+      ))
+    ) : (
+      <T x={10} y={y + 21}>
+        none drafted
+      </T>
+    );
   return (
     <Figure id="D06" label="Bonus, EOS and output budget">
-      <p>Drafted candidates</p>
-      <Tokens
-        ids={result.candidates}
-        names={['A', 'B', 'EOS']}
-        states={result.candidates.map((_, i) => (i < result.accepted ? 'accepted' : 'discarded'))}
-      />
-      <Drawing width={700} height={120} label="Acceptance chooses the repair or bonus branch">
-        <Box x={10} y={30} w={190} label={`${result.accepted} accepted`} colour={targetColour} />
-        <Wire x1={200} y1={48} x2={285} y2={48} />
+      <Drawing height={248} label="Drafted candidates, the round ending and the emitted outputs">
+        <T x={4} y={16}>
+          Drafted candidates
+        </T>
+        {row(
+          result.candidates,
+          26,
+          result.candidates.map((_, i) => (i < result.accepted ? 'accepted' : 'discarded')),
+        )}
         <Box
-          x={290}
-          y={30}
-          w={220}
+          x={10}
+          y={96}
+          w={140}
+          h={34}
+          label={`${result.accepted} accepted`}
+          colour={targetColour}
+        />
+        <Wire x1={150} y1={113} x2={183} y2={113} />
+        <Box
+          x={185}
+          y={96}
+          w={170}
+          h={34}
+          size={14}
           label={result.end}
           colour={result.end.includes('EOS') ? tokenColours[2] : targetColour}
         />
-        <text x="540" y="56" fontSize="17">
+        <T x={270} y={150} anchor="middle" weight={600}>
           {result.end.includes('EOS') ? 'STOP' : 'emit'}
-        </text>
+        </T>
+        <T x={4} y={180}>
+          Emitted outputs
+        </T>
+        {row(result.emitted, 190)}
       </Drawing>
-      <p>Emitted outputs</p>
-      <Tokens ids={result.emitted} names={['A', 'B', 'EOS']} />
-      <Table
-        headers={['Proposed', 'Accepted', 'Emitted', 'Target score rows', 'Remaining budget']}
-        rows={[
-          [result.proposed, result.accepted, result.emitted.length, result.targetScoreRows, budget],
-        ]}
-      />
-      <Readout>
-        The scratch convention reserves one slot for repair/bonus.{' '}
-        {Number(budget) === 1
-          ? 'No candidate is drafted; the selected stop scenario is inactive.'
-          : 'EOS ends the round immediately; no bonus follows an accepted or repaired EOS.'}
-      </Readout>
       <Controls
         reset={() => {
           setMode('bonus');
@@ -386,7 +508,7 @@ export function BonusAndStop() {
           onChange={setMode}
           disabled={budget === '1'}
           options={[
-            ['bonus', 'All accepted + bonus'],
+            ['bonus', 'All pass, bonus'],
             ['acceptedEos', 'Accepted EOS'],
             ['repairEos', 'Repaired EOS'],
           ]}
@@ -398,6 +520,20 @@ export function BonusAndStop() {
           options={['1', '2', '4'].map((x) => [x, x])}
         />
       </Controls>
+      <Readout>
+        {Number(budget) === 1
+          ? 'One slot left: no candidate is drafted and the stop scenario is inactive.'
+          : 'EOS ends the round immediately; no bonus follows an accepted or repaired EOS.'}
+      </Readout>
+      <Table
+        headers={['Proposed', 'Accepted', 'Emitted', 'Target score rows', 'Remaining budget']}
+        rows={[
+          [result.proposed, result.accepted, result.emitted.length, result.targetScoreRows, budget],
+        ]}
+      />
+      <p className="speculative-note">
+        The scratch convention reserves one slot for repair or bonus.
+      </p>
     </Figure>
   );
 }
@@ -405,82 +541,76 @@ export function BonusAndStop() {
 export function SharedMass() {
   const [preset, setPreset] = useState('overlap');
   const m = mass(policies[preset].p, policies[preset].q);
+  const y = (v) => 250 - 200 * v;
   return (
     <Figure id="D07" label="Common, excess and missing probability">
       <Drawing
-        width={820}
-        height={345}
+        height={284}
         label="Per-token draft and target columns show shared and unmatched probability mass"
       >
-        <text x="20" y="23" fontSize="16">
-          Probability mass · common base; dashed top is unmatched
-        </text>
-        {[0, 0.25, 0.5, 0.75, 1].map((v) => (
+        <T x={4} y={16}>
+          Solid: common mass · dashed top: unmatched
+        </T>
+        <line x1="40" y1="44" x2="40" y2="250" stroke="#999" />
+        <line x1="40" y1="250" x2="356" y2="250" stroke="#999" />
+        {[0, 0.5, 1].map((v) => (
           <g key={v}>
-            <line x1="65" y1={285 - 220 * v} x2="770" y2={285 - 220 * v} stroke="#333" />
-            <text x="52" y={290 - 220 * v} fontSize="14" textAnchor="end">
+            <line x1="35" y1={y(v)} x2="40" y2={y(v)} stroke="#999" />
+            <T x={31} y={y(v) + 5} anchor="end">
               {v}
-            </text>
+            </T>
           </g>
         ))}
-        {m.p.map((_, i) => (
-          <g key={i}>
-            {[
-              ['q', m.q[i], m.excess[i]],
-              ['p', m.p[i], m.deficit[i]],
-            ].map(([name, total, extra], j) => (
-              <g key={name}>
+        {m.p.map((_, i) =>
+          [
+            ['q', m.q[i], m.excess[i]],
+            ['p', m.p[i], m.deficit[i]],
+          ].map(([name, total, extra], j) => {
+            const x = 52 + i * 104 + j * 46;
+            return (
+              <g key={`${i}${name}`}>
                 <rect
-                  x={120 + i * 215 + j * 78}
-                  y={285 - m.common[i] * 220}
-                  width="58"
-                  height={m.common[i] * 220}
+                  x={x}
+                  y={y(m.common[i])}
+                  width="38"
+                  height={200 * m.common[i]}
                   fill={tokenColours[i]}
                   fillOpacity=".6"
                 />
-                <rect
-                  x={120 + i * 215 + j * 78}
-                  y={285 - total * 220}
-                  width="58"
-                  height={extra * 220}
-                  fill="none"
-                  stroke={tokenColours[i]}
-                  strokeWidth="2"
-                  strokeDasharray="5 3"
-                />
-                <text
-                  x={149 + i * 215 + j * 78}
-                  y={272 - total * 220}
-                  textAnchor="middle"
-                  fontSize="15"
-                >
+                {extra > 0 && (
+                  <rect
+                    x={x}
+                    y={y(total)}
+                    width="38"
+                    height={200 * extra}
+                    fill="none"
+                    stroke={tokenColours[i]}
+                    strokeWidth="2"
+                    strokeDasharray="5 3"
+                  />
+                )}
+                <T x={x + 19} y={y(total) - 6} anchor="middle">
                   {fmt(total)}
-                </text>
-                <text
-                  x={149 + i * 215 + j * 78}
-                  y="313"
-                  textAnchor="middle"
-                  fontSize="16"
-                  style={{ fill: tokenColours[i] }}
-                >
+                </T>
+                <T x={x + 19} y={272} anchor="middle" fill={tokenColours[i]}>
                   {name}({tokenNames[i]})
-                </text>
+                </T>
               </g>
-            ))}
-          </g>
-        ))}
+            );
+          }),
+        )}
       </Drawing>
-      <Table
-        headers={['Token', 'Common min(p,q)', 'q-only rejected', 'p-only deficit']}
-        rows={tokenNames.map((n, i) => [n, fmt(m.common[i]), fmt(m.excess[i]), fmt(m.deficit[i])])}
-      />
+      <Controls reset={() => setPreset('overlap')}>
+        <Preset value={preset} onChange={setPreset} />
+      </Controls>
       <Readout>
         Kept {fmt(m.overlap)} + rejected {fmt(m.rejected)} = 1. The deficit total is also{' '}
         {fmt(m.rejected)}.
       </Readout>
-      <Controls reset={() => setPreset('overlap')}>
-        <Preset value={preset} onChange={setPreset} />
-      </Controls>
+      <Table
+        headers={['Token', 'Common min(p,q)', 'q-only rejected', 'p-only deficit']}
+        rows={tokenNames.map((n, i) => [n, fmt(m.common[i]), fmt(m.excess[i]), fmt(m.deficit[i])])}
+      />
     </Figure>
   );
 }
@@ -490,62 +620,46 @@ export function AcceptanceInterval() {
     [u, setU] = useState(0.3);
   const { p, q } = policies[preset],
     a = threshold(p, q, Number(id));
+  const x = (v) => 30 + 300 * v;
   return (
     <Figure id="D08" label="Uniform acceptance interval">
-      <Drawing
-        width={740}
-        height={180}
-        label="Unit acceptance interval, strict boundary and current uniform"
-      >
-        <text x="20" y="25" fontSize="16">
+      <Drawing height={160} label="Unit acceptance interval, strict boundary and current uniform">
+        <T x={4} y={18}>
           Proposed {tokenNames[id]}: p = {fmt(p[id])}; q = {fmt(q[id])}
-        </text>
-        <rect x="60" y="65" width="600" height="40" fill="#222" stroke="#aaa" />
+        </T>
+        <rect x="30" y="60" width="300" height="32" fill="#222" stroke="#aaa" />
         {a !== null && (
           <>
             <rect
-              x="60"
-              y="65"
-              width={600 * a}
-              height="40"
+              x="30"
+              y="60"
+              width={300 * a}
+              height="32"
               fill={tokenColours[id]}
               fillOpacity=".6"
             />
-            <line x1={60 + 600 * a} y1="55" x2={60 + 600 * a} y2="115" stroke="#fff" />
-            <text
-              x={Math.min(595, Math.max(105, 60 + 600 * a))}
-              y="45"
-              textAnchor="middle"
-              fontSize="15"
-            >
+            <line x1={x(a)} y1="54" x2={x(a)} y2="98" stroke="#fff" strokeWidth="2" />
+            <T x={Math.min(300, Math.max(60, x(a)))} y={46} anchor="middle">
               a = {fmt(a)}
-            </text>
-            <path d={`M${60 + 600 * u} 145v-10`} stroke="#fff" strokeWidth="3" />
-            <text
-              x={Math.min(620, Math.max(95, 60 + 600 * u))}
-              y="163"
-              textAnchor="middle"
-              fontSize="15"
-            >
+            </T>
+            <path d={`M${x(u)} 100l-6 12h12z`} fill="#fff" />
+            <T x={Math.min(300, Math.max(60, x(u)))} y={132} anchor="middle">
               u = {fmt(u)}
-            </text>
+            </T>
           </>
         )}
-        <text x="53" y="128" fontSize="15">
+        {a === null && (
+          <T x={180} y={81} anchor="middle">
+            q = 0: never proposed
+          </T>
+        )}
+        <T x={30} y={152} anchor="middle">
           0
-        </text>
-        <text x="658" y="128" fontSize="15">
+        </T>
+        <T x={330} y={152} anchor="middle">
           1
-        </text>
+        </T>
       </Drawing>
-      <Readout>
-        {a === null
-          ? 'Unavailable proposal: q is zero, so a valid categorical sampler cannot propose this ID.'
-          : u < a
-            ? 'Accept: u is strictly below the threshold.'
-            : 'Reject: u is at or above the threshold.'}{' '}
-        {a === 0 ? 'Even u = 0 rejects.' : ''}
-      </Readout>
       <Controls
         reset={() => {
           setPreset('overlap');
@@ -568,6 +682,14 @@ export function AcceptanceInterval() {
           disabled={a === null}
         />
       </Controls>
+      <Readout>
+        {a === null
+          ? 'Unavailable proposal: q is zero, so a valid categorical sampler cannot propose this ID.'
+          : u < a
+            ? 'Accept: u is strictly below the threshold.'
+            : 'Reject: u is at or above the threshold.'}{' '}
+        {a === 0 ? 'Even u = 0 rejects.' : ''}
+      </Readout>
     </Figure>
   );
 }
@@ -577,57 +699,54 @@ export function ResidualRouting() {
   return (
     <Figure id="D09" label="Route rejected mass into target deficits">
       <Drawing
-        width={840}
-        height={300}
+        height={200}
         label="Rejected event branches into each positive deficit, then normalizes"
       >
         <Box
-          x={20}
-          y={117}
-          w={175}
-          h={55}
+          x={105}
+          y={8}
+          w={150}
+          h={36}
           label={`rejected ${fmt(m.rejected)}`}
           colour={draftColour}
         />
-        {m.deficit.map((v, i) => (
-          <g key={i}>
-            <Wire
-              x1={195}
-              y1={144}
-              x2={355}
-              y2={60 + i * 86}
-              colour={tokenColours[i]}
-              dashed={v === 0}
-            />
-            <Box
-              x={360}
-              y={42 + i * 86}
-              w={185}
-              label={`${tokenNames[i]} deficit ${fmt(v)}`}
-              colour={tokenColours[i]}
-            />
-            <Wire
-              x1={545}
-              y1={60 + i * 86}
-              x2={620}
-              y2={60 + i * 86}
-              colour={tokenColours[i]}
-              dashed={m.repair === null}
-            />
-            <text x="635" y={65 + i * 86} fontSize="16">
-              {m.repair ? `r = ${fmt(m.repair[i])}` : 'unreachable'}
-            </text>
-          </g>
-        ))}
+        {m.deficit.map((v, i) => {
+          const cx = 60 + i * 120;
+          return (
+            <g key={i}>
+              <Wire x1={180} y1={44} x2={cx} y2={88} colour={tokenColours[i]} dashed={v === 0} />
+              <Box
+                x={cx - 54}
+                y={90}
+                w={108}
+                h={46}
+                size={14}
+                label={[`${tokenNames[i]} deficit`, fmt(v)]}
+                colour={tokenColours[i]}
+              />
+              <Wire
+                x1={cx}
+                y1={136}
+                x2={cx}
+                y2={160}
+                colour={tokenColours[i]}
+                dashed={m.repair === null}
+              />
+              <T x={cx} y={184} anchor="middle">
+                {m.repair ? `r = ${fmt(m.repair[i])}` : 'unreachable'}
+              </T>
+            </g>
+          );
+        })}
       </Drawing>
+      <Controls reset={() => setPreset('overlap')}>
+        <Preset value={preset} onChange={setPreset} />
+      </Controls>
       <Readout>
         {m.repair
           ? `Conditional repair r = ${vector(m.repair)}. Multiplying by rejection mass ${fmt(m.rejected)} returns the unconditional deficits.`
           : 'p = q: no rejection can occur. The zero-denominator residual is an unreachable branch, not a uniform distribution.'}
       </Readout>
-      <Controls reset={() => setPreset('overlap')}>
-        <Preset value={preset} onChange={setPreset} />
-      </Controls>
     </Figure>
   );
 }
@@ -635,57 +754,52 @@ export function MassRecovery() {
   const [preset, setPreset] = useState('overlap'),
     [selected, setSelected] = useState('1');
   const m = mass(policies[preset].p, policies[preset].q);
+  const x = (v) => 30 + 240 * v;
   return (
     <Figure id="D10" label="Accepted and repaired mass recover the target">
-      <Drawing
-        width={800}
-        height={280}
-        label="Stacked unconditional masses share a probability axis"
-      >
-        <text x="130" y="25" fontSize="16">
-          Solid: accepted mass · outline: repaired mass · sum = target p
-        </text>
+      <Drawing height={222} label="Stacked unconditional masses share a probability axis">
+        <T x={4} y={16}>
+          Solid: accepted · outline: repaired · sum = p
+        </T>
         {tokenNames.map((n, i) => (
           <g key={i}>
-            <text x="25" y={78 + i * 65} fontSize="18" style={{ fill: tokenColours[i] }}>
+            {Number(selected) === i && (
+              <rect x="2" y={26 + i * 56} width="356" height="44" fill="none" stroke="#fff" />
+            )}
+            <T x={8} y={54 + i * 56} size={16} fill={tokenColours[i]}>
               {n}
-            </text>
+            </T>
             <rect
-              x="90"
-              y={55 + i * 65}
-              width={560 * m.common[i]}
-              height="32"
+              x="30"
+              y={34 + i * 56}
+              width={240 * m.common[i]}
+              height="28"
               fill={tokenColours[i]}
               fillOpacity=".65"
             />
-            <rect
-              x={90 + 560 * m.common[i]}
-              y={55 + i * 65}
-              width={560 * m.deficit[i]}
-              height="32"
-              fill="none"
-              stroke={tokenColours[i]}
-              strokeWidth="2"
-            />
-            <text x="670" y={78 + i * 65} fontSize="16">
-              p = {fmt(m.p[i])}
-            </text>
-            {Number(selected) === i && (
-              <rect x="15" y={47 + i * 65} width="770" height="49" fill="none" stroke="#fff" />
+            {m.deficit[i] > 0 && (
+              <rect
+                x={x(m.common[i])}
+                y={34 + i * 56}
+                width={240 * m.deficit[i]}
+                height="28"
+                fill="none"
+                stroke={tokenColours[i]}
+                strokeWidth="2"
+              />
             )}
+            <T x={284} y={54 + i * 56}>
+              p = {fmt(m.p[i])}
+            </T>
           </g>
         ))}
-        {[0, 0.25, 0.5, 0.75, 1].map((v) => (
-          <text key={v} x={90 + 560 * v} y="265" fontSize="14" textAnchor="middle">
+        <line x1="30" y1="196" x2="270" y2="196" stroke="#999" />
+        {[0, 0.5, 1].map((v) => (
+          <T key={v} x={x(v)} y={214} anchor="middle">
             {v}
-          </text>
+          </T>
         ))}
       </Drawing>
-      <Readout>
-        {tokenNames[selected]}: accepted {fmt(m.common[selected])} + unconditional repaired{' '}
-        {fmt(m.deficit[selected])} = target {fmt(m.p[selected])}. The proof includes target-only
-        support.
-      </Readout>
       <Controls
         reset={() => {
           setPreset('overlap');
@@ -700,6 +814,11 @@ export function MassRecovery() {
           options={tokenNames.map((n, i) => [String(i), n])}
         />
       </Controls>
+      <Readout>
+        {tokenNames[selected]}: accepted {fmt(m.common[selected])} + unconditional repaired{' '}
+        {fmt(m.deficit[selected])} = target {fmt(m.p[selected])}. The proof includes target-only
+        support.
+      </Readout>
     </Figure>
   );
 }
@@ -709,42 +828,64 @@ export function PrefixFork() {
   return (
     <Figure id="D11" label="Rejection changes the subsequent conditional prefix">
       <Drawing
-        width={840}
-        height={300}
+        height={258}
         label="Old draft continuation and repaired branch remain visibly distinct"
       >
-        <Box x={20} y={125} w={180} label={`committed h + ${depth} kept`} colour={targetColour} />
-        <Wire x1={200} y1={143} x2={330} y2={70} colour={tokenColours[1]} />
-        <Box x={335} y={50} w={120} label="proposal B" colour={tokenColours[1]} dashed={rejected} />
-        <Wire x1={455} y1={68} x2={570} y2={68} colour={draftColour} dashed={rejected} />
         <Box
-          x={575}
-          y={50}
-          w={220}
+          x={80}
+          y={8}
+          w={200}
+          h={34}
+          label={`committed h + ${depth} kept`}
+          colour={targetColour}
+        />
+        <Wire x1={150} y1={42} x2={90} y2={78} colour={tokenColours[1]} />
+        <Box
+          x={10}
+          y={80}
+          w={160}
+          h={34}
+          label="proposal B"
+          colour={tokenColours[1]}
+          dashed={rejected}
+        />
+        <Wire x1={90} y1={114} x2={90} y2={146} colour={draftColour} dashed={rejected} />
+        <Box
+          x={10}
+          y={148}
+          w={160}
+          h={34}
+          size={14}
           label="old A: q(A | h, B)"
           colour={tokenColours[0]}
           dashed={rejected}
         />
-        <text x="335" y="115" fontSize="16">
-          {rejected ? 'Rejected history: discard later A' : 'No rejection: this path remains valid'}
-        </text>
+        <T x={10} y={206}>
+          {rejected ? 'rejected: discard A' : 'no rejection: valid'}
+        </T>
         {rejected && (
           <>
-            <Wire x1={200} y1={143} x2={330} y2={222} colour={tokenColours[2]} />
-            <Box x={335} y={203} w={120} label="repair C" colour={tokenColours[2]} />
-            <Wire x1={455} y1={221} x2={570} y2={221} colour={targetColour} />
-            <Box x={575} y={203} w={220} label="new q(· | h, C)" colour={targetColour} />
-            <text x="335" y="270" fontSize="16">
-              Recompute from C; the old A probability belongs to B.
-            </text>
+            <Wire x1={210} y1={42} x2={270} y2={78} colour={tokenColours[2]} />
+            <Box x={190} y={80} w={160} h={34} label="repair C" colour={tokenColours[2]} />
+            <Wire x1={270} y1={114} x2={270} y2={146} colour={targetColour} />
+            <Box
+              x={190}
+              y={148}
+              w={160}
+              h={34}
+              size={14}
+              label="new q(· | h, C)"
+              colour={targetColour}
+            />
+            <T x={190} y={206}>
+              recompute from C
+            </T>
+            <T x={10} y={244}>
+              The old A probability belongs to the B history.
+            </T>
           </>
         )}
       </Drawing>
-      <Readout>
-        {rejected
-          ? `After ${depth} accepted candidates, the next proposal fails. A later score must be conditioned on the repaired branch.`
-          : 'All three candidates pass; no history fork is introduced. The target may supply a bonus.'}
-      </Readout>
       <Controls reset={() => setDepth('1')}>
         <Select
           label="Accepted before rejection"
@@ -758,6 +899,11 @@ export function PrefixFork() {
           ]}
         />
       </Controls>
+      <Readout>
+        {rejected
+          ? `After ${depth} accepted candidates, the next proposal fails. A later score must be conditioned on the repaired branch.`
+          : 'All three candidates pass; no history fork is introduced. The target may supply a bonus.'}
+      </Readout>
     </Figure>
   );
 }
@@ -770,9 +916,7 @@ export function SequenceLaw() {
   const prefixes = chosen.split(',').map(Number),
     contexts = prefixes.map((id, i) => ({ id, p: conditional(prefixes.slice(0, i))[id] }));
   const contributions = [];
-  const firstRound = [...roundLaw([], 3, Number(k), contributions)].filter(([suffix]) =>
-    chosen.startsWith(suffix),
-  );
+  roundLaw([], 3, Number(k), contributions);
   const contributing = contributions
     .filter((r) => r.ids.every((id, i) => prefixes[i] === id))
     .map((r) => {
@@ -781,68 +925,56 @@ export function SequenceLaw() {
         .reduce((value, id, i) => value * conditional(prefixes.slice(0, r.ids.length + i))[id], 1);
       return { ...r, continuation, terminalMass: r.probability * continuation };
     });
+  const pathName = (ids) => ids.map((id) => finiteNames[id]).join(' → ');
+  const bottom = 8 + contexts.length * 62 + 34;
   return (
     <Figure id="D12" label="Complete finite terminal sequence law">
-      <Drawing
-        width={810}
-        height={225}
-        label="Selected terminal path multiplies actual context probabilities"
-      >
-        <Box x={10} y={75} w={100} label="prefix ∅" />
+      <Drawing height={366} label="Selected terminal path multiplies actual context probabilities">
+        <Box x={40} y={8} w={110} h={34} label="prefix ∅" />
         {contexts.map((c, i) => (
           <g key={i}>
-            <Wire
-              x1={110 + i * 220}
-              y1={93}
-              x2={185 + i * 220}
-              y2={93}
-              colour={tokenColours[c.id]}
-            />
-            <text x={145 + i * 220} y="62" fontSize="15" textAnchor="middle">
+            <Wire x1={95} y1={42 + i * 62} x2={95} y2={68 + i * 62} colour={tokenColours[c.id]} />
+            <T x={110} y={61 + i * 62}>
               p = {fmt(c.p)}
-            </text>
+            </T>
             <Box
-              x={190 + i * 220}
-              y={75}
-              w={140}
-              label={['A', 'B', 'EOS'][c.id]}
+              x={40}
+              y={70 + i * 62}
+              w={110}
+              h={34}
+              label={finiteNames[c.id]}
               colour={tokenColours[c.id]}
             />
           </g>
         ))}
-        <text x="20" y="173" fontSize="16">
-          Terminal mass: {contexts.map((c) => fmt(c.p)).join(' × ')} = {fmt(row?.probability)}
-        </text>
-        <text x="20" y="207" fontSize="15">
-          EOS ends a path immediately. All other paths stop at three outputs.
-        </text>
+        <T x={4} y={bottom + 22}>
+          Terminal mass:
+        </T>
+        <T x={4} y={bottom + 42}>
+          {contexts.map((c) => fmt(c.p)).join(' × ')} = {fmt(row?.probability)}
+        </T>
+        <T x={4} y={338}>
+          EOS ends a path immediately; every
+        </T>
+        <T x={4} y={356}>
+          other path stops at three outputs.
+        </T>
       </Drawing>
-      <Table
-        headers={['Terminal IDs', 'Direct target', 'Speculative', 'Difference']}
-        rows={actual.map((r, i) => [
-          r.ids.map((id) => ['A', 'B', 'EOS'][id]).join(' → '),
-          fmt(baseline[i].probability),
-          fmt(r.probability),
-          fmt(r.probability - baseline[i].probability),
-        ])}
-      />
+      <Controls reset={() => setChosen('0,1,2')}>
+        <Select
+          label="Trace terminal path"
+          value={chosen}
+          onChange={setChosen}
+          options={actual.map((r) => [r.ids.join(','), pathName(r.ids)])}
+        />
+      </Controls>
       <Readout>
-        Current K = {k}; all 15 terminal paths are displayed. Browser arithmetic is floating point;
-        the complete Python program enumerates exact fractions. Compatible first-round emissions for
-        this path:{' '}
-        {firstRound
-          .map(
-            ([s, p]) =>
-              `${s
-                .split(',')
-                .map((i) => ['A', 'B', 'EOS'][i])
-                .join('→')} (${fmt(p)})`,
-          )
-          .join('; ')}
-        .
+        Path {pathName(prefixes)}: the first-round events below sum to{' '}
+        {fmt(contributing.reduce((sum, r) => sum + r.terminalMass, 0))}, the direct target mass.
       </Readout>
       <Table
-        label="Every first-round event contributing to the selected terminal path"
+        caption
+        label="First-round events that lead to the selected path"
         headers={[
           'Proposed IDs',
           'Proposal probability',
@@ -853,22 +985,46 @@ export function SequenceLaw() {
           'Terminal contribution',
         ]}
         rows={contributing.map((r) => [
-          r.proposal.map((i) => ['A', 'B', 'EOS'][i]).join(' → ') || 'none',
+          pathName(r.proposal) || 'none',
           fmt(r.proposalMass),
           r.event,
-          r.ids.map((i) => ['A', 'B', 'EOS'][i]).join(' → '),
+          pathName(r.ids),
           fmt(r.probability),
           fmt(r.continuation),
           fmt(r.terminalMass),
         ])}
       />
-      <Readout>
-        Each row multiplies its round-event mass by the remaining target conditional probabilities.
-        Their sum is {fmt(contributing.reduce((sum, r) => sum + r.terminalMass, 0))}. Later rounds
-        preserve those same conditionals.
-      </Readout>
+      <Controls reset={() => setK('2')}>
+        <Select
+          label="Lookahead K"
+          value={k}
+          onChange={setK}
+          options={['0', '1', '2'].map((x) => [x, x])}
+        />
+      </Controls>
       <Table
-        label="Separate deliberately stale-history witness, horizon two"
+        caption
+        label={`All 15 terminal paths, direct target versus speculative rounds with K = ${k}`}
+        headers={['Terminal IDs', 'Direct target', 'Speculative', 'Difference']}
+        rows={actual.map((r, i) => [
+          pathName(r.ids),
+          fmt(baseline[i].probability),
+          fmt(r.probability),
+          fmt(
+            Math.abs(r.probability - baseline[i].probability) < 1e-12
+              ? 0
+              : r.probability - baseline[i].probability,
+          ),
+        ])}
+      />
+      <p className="speculative-note">
+        Each event multiplies its round mass by the remaining target conditional probabilities;
+        later rounds preserve those same conditionals. Browser arithmetic is floating point; the
+        complete Python program enumerates exact fractions.
+      </p>
+      <Table
+        caption
+        label="Separate deliberately stale-history counterexample, horizon two"
         headers={['Path', 'Correct mass', 'Wrong stale-target mass']}
         rows={[
           ['A A', 0.1, 0.16],
@@ -876,28 +1032,6 @@ export function SequenceLaw() {
           ['A EOS', 0.15, 0.21],
         ]}
       />
-      <Controls
-        reset={() => {
-          setK('2');
-          setChosen('0,1,2');
-        }}
-      >
-        <Select
-          label="Lookahead K"
-          value={k}
-          onChange={setK}
-          options={['0', '1', '2'].map((x) => [x, x])}
-        />
-        <Select
-          label="Trace terminal path"
-          value={chosen}
-          onChange={setChosen}
-          options={actual.map((r) => [
-            r.ids.join(','),
-            r.ids.map((id) => ['A', 'B', 'EOS'][id]).join(' → '),
-          ])}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -907,60 +1041,74 @@ export function SupportCases() {
   const pair = invalid ? null : policies[choice];
   return (
     <Figure id="D13" label="Target and proposal support">
-      <Drawing
-        width={760}
-        height={250}
-        label="Support membership separates proposal acceptance and repair"
-      >
+      <Drawing height={256} label="Support membership separates proposal acceptance and repair">
         <rect
-          x="50"
-          y="50"
-          width="300"
-          height="135"
-          rx="55"
+          x="8"
+          y="40"
+          width="200"
+          height="124"
+          rx="45"
           fill="none"
           stroke={targetColour}
           strokeWidth="2"
         />
         <rect
-          x="260"
-          y="50"
-          width="300"
-          height="135"
-          rx="55"
+          x="152"
+          y="40"
+          width="200"
+          height="124"
+          rx="45"
           fill="none"
           stroke={draftColour}
           strokeWidth="2"
         />
-        <text x="80" y="30" fontSize="17" style={{ fill: targetColour }}>
-          target support p &gt; 0
-        </text>
-        <text x="385" y="30" fontSize="17" style={{ fill: draftColour }}>
+        <T x={12} y={28} fill={targetColour}>
+          target p &gt; 0
+        </T>
+        <T x={350} y={28} anchor="end" fill={draftColour}>
           proposal q &gt; 0
-        </text>
+        </T>
+        <T x={10} y={192}>
+          absent from both:
+        </T>
         {pair &&
           tokenNames.map((n, i) => {
-            const x =
-              pair.p[i] > 0 && pair.q[i] > 0
-                ? 305
+            const absent = !(pair.p[i] > 0) && !(pair.q[i] > 0);
+            const x = absent
+              ? 150 + i * 26
+              : pair.p[i] > 0 && pair.q[i] > 0
+                ? 180
                 : pair.p[i] > 0
-                  ? 160
-                  : pair.q[i] > 0
-                    ? 440
-                    : 650;
+                  ? 80
+                  : 280;
             return (
-              <text key={i} x={x} y={92 + i * 31} fontSize="20" style={{ fill: tokenColours[i] }}>
+              <T
+                key={i}
+                x={x}
+                y={absent ? 192 : 78 + i * 32}
+                anchor="middle"
+                size={20}
+                fill={tokenColours[i]}
+              >
                 {n}
-              </text>
+              </T>
             );
           })}
-        <text x="610" y="190" fontSize="15">
-          absent from both
-        </text>
-        <text x="35" y="228" fontSize="15">
-          p-only → repair · q-only → reject · common → accept some/all · absent → no mass
-        </text>
+        <T x={4} y={226}>
+          p-only → repair · q-only → reject
+        </T>
+        <T x={4} y={246}>
+          common → accept some or all · absent → no mass
+        </T>
       </Drawing>
+      <Controls reset={() => setChoice('targetOnly')}>
+        <Select
+          label="Support case"
+          value={choice}
+          onChange={setChoice}
+          options={[...presetOptions, ['invalid', 'All-zero rows']]}
+        />
+      </Controls>
       {invalid ? (
         <Readout role="alert">
           Invalid all-zero rows: no probability distribution exists. Normalization is refused.
@@ -982,14 +1130,6 @@ export function SupportCases() {
           ])}
         />
       )}
-      <Controls reset={() => setChoice('targetOnly')}>
-        <Select
-          label="Support case"
-          value={choice}
-          onChange={setChoice}
-          options={[...presetOptions, ['invalid', 'Invalid all-zero rows']]}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -1007,34 +1147,34 @@ export function ProcessedPolicy() {
   return (
     <Figure id="D14" label="Use actual processed probability rows">
       <Drawing
-        width={820}
-        height={175}
+        height={244}
         label="Raw scores become declared sampling probabilities before verification"
       >
-        <Box x={10} y={50} w={155} label="log 6, log 3, log 1" />
-        <Wire x1={165} y1={68} x2={220} y2={68} />
-        <Box x={225} y={50} w={140} label={`temperature ${temperature}`} />
-        <Wire x1={365} y1={68} x2={420} y2={68} />
-        <Box x={425} y={50} w={135} label={`keep top ${cut}`} />
-        <Wire x1={560} y1={68} x2={610} y2={68} />
-        <Box x={615} y={50} w={180} label="normalize → target p" colour={targetColour} />
-        <text x="20" y="133" fontSize="15">
-          Draft actually samples q = (0.2, 0.3, 0.5); the ratio must use that exact row.
-        </text>
+        {[
+          ['scores log 6, log 3, log 1', '#ccc'],
+          [`temperature ${temperature}`, '#ccc'],
+          [`keep top ${cut}`, '#ccc'],
+          ['normalize → target p', targetColour],
+        ].map(([text, colour], i) => (
+          <g key={i}>
+            {i > 0 && <Wire x1={180} y1={i * 50 - 10} x2={180} y2={i * 50 + 6} />}
+            <Box x={60} y={8 + i * 50} w={240} h={32} size={14} label={text} colour={colour} />
+          </g>
+        ))}
+        <T x={4} y={218}>
+          The draft samples q = (0.2, 0.3, 0.5); the
+        </T>
+        <T x={4} y={236}>
+          ratio must use that exact row.
+        </T>
       </Drawing>
-      <div className="speculative-columns">
-        <Bars label="Processed desired p" values={p} />
-        <Bars label="Correct repaired output law" values={correct.final} />
-      </div>
-      <Table
-        headers={['Token', 'Actual q', 'Wrong stale q', 'Wrong output mass']}
-        rows={tokenNames.map((n, i) => [n, q[i], stale[i], fmt(wrong[i])])}
+      <SeriesBars
+        label="Processed desired p and the correct repaired output law"
+        series={[
+          { tag: 'p', values: p },
+          { tag: 'output', values: correct.final, opacity: 0.35 },
+        ]}
       />
-      <Readout>
-        Correct repair r = {vector(correct.repair)}. The wrong branch divides by stale q and
-        constructs its residual from that same wrong row while proposals actually follow q; total
-        variation error = {fmt(wrong.reduce((sum, v, i) => sum + Math.abs(v - p[i]), 0) / 2)}.
-      </Readout>
       <Controls
         reset={() => {
           setTemperature('1');
@@ -1058,6 +1198,15 @@ export function ProcessedPolicy() {
           options={['1', '2', '3'].map((x) => [x, x])}
         />
       </Controls>
+      <Readout>
+        Correct repair r = {vector(correct.repair)}. The wrong branch divides by stale q while
+        proposals actually follow q; its total variation error is{' '}
+        {fmt(wrong.reduce((sum, v, i) => sum + Math.abs(v - p[i]), 0) / 2)}.
+      </Readout>
+      <Table
+        headers={['Token', 'Actual q', 'Wrong stale q', 'Wrong output mass']}
+        rows={tokenNames.map((n, i) => [n, q[i], stale[i], fmt(wrong[i])])}
+      />
     </Figure>
   );
 }

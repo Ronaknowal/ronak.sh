@@ -5,6 +5,8 @@
 .svm-reading-flow .svm-flow-scene { display:block; font-size:1em; margin:0 0 .6em; }
 .svm-reading-flow .svm-flow-scene + .svm-flow-scene { margin-top:1.2em; }
 .svm-reading-flow .svm-flow-scene text { font-family:inherit; font-size:16px; font-weight:400; }
+/* Point names stay legible where a boundary, level line or support ring crosses them. */
+.svm-reading-flow .svm-flow-scene text.svm-flow-halo { paint-order:stroke; stroke:#050505; stroke-width:4px; stroke-linejoin:round; }
 .svm-reading-flow .svm-flow-equation { max-width:100%; overflow-x:auto; }
 .svm-reading-flow .svm-flow-equation:focus-visible, .svm-reading-flow .svm-flow-table:focus-visible { outline:2px solid #e8b76c; outline-offset:3px; }
 .svm-reading-flow .svm-flow-equation > div { text-align:left !important; }

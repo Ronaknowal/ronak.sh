@@ -236,7 +236,7 @@
         "tokens": [],
         "id_slot": 0,
         "stop": true,
-        "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+        "model": "converted-model/pythia-14m-f16.gguf",
         "tokens_predicted": 16,
         "tokens_evaluated": 10,
         "generation_settings": {
@@ -320,7 +320,7 @@
   "first_content_seconds": 0.06383889995049685,
   "terminal_seconds": 0.22877399995923042,
   "connection_end_seconds": 0.2296632999787107,
-  "raw_bytes": 3572,
+  "raw_bytes": 3471,
   "assembled_content": " b.b.b.b.b.b.b.b.",
   "nonterminal_token_ids": [
     270,
@@ -346,7 +346,7 @@
     "tokens": [],
     "id_slot": 0,
     "stop": true,
-    "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+    "model": "converted-model/pythia-14m-f16.gguf",
     "tokens_predicted": 16,
     "tokens_evaluated": 10,
     "generation_settings": {

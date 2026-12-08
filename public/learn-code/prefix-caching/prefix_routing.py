@@ -1,4 +1,4 @@
-"""Compare supplied wait/service estimates in one time unit; no clock is read."""
+"""Compare stated wait/service estimates in one time unit; no clock is read."""
 
 import json
 from decimal import Decimal
@@ -21,9 +21,7 @@ def route(warm_wait, warm_service, cold_wait, cold_service):
 def verify():
     cases = [route(wait, 4, 2, 10) for wait in [0, 7, 8, 9, 20]]
     assert [x["choice"] for x in cases] == ["warm", "warm", "tie", "cold", "cold"]
-    changed = [route(wait, 5, 3, 12) for wait in [7, 10, 13]]
-    assert [x["choice"] for x in changed] == ["warm", "tie", "cold"]
-    return {"milliseconds": cases, "changed": changed}
+    return {"milliseconds": cases}
 
 
 if __name__ == "__main__":

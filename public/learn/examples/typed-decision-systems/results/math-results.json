@@ -9,7 +9,8 @@
     "log regret is KL",
     "Brier regret is squared distance",
     "invalid mask rejected",
-    "invalid mask rejected"
+    "invalid mask rejected",
+    "clipped log floor admits a better-than-truth report"
   ],
   "probabilities": [
     [
@@ -44,10 +45,6 @@
     "brier_reward": -0.8600000000000001,
     "spherical_reward": 0.42177569493998257,
     "rps_loss": 0.325
-  },
-  "clipped_rare_class_reward_gain": {
-    "0.5": 4.999998125532201e-07,
-    "0.75": 4.999997813559531e-07
   },
   "cost_example": {
     "risks": [

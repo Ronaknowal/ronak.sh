@@ -32,7 +32,7 @@ def stream_records(records):
     return IterableDataset.from_generator(yield_records, gen_kwargs={"records": records})
 
 
-def fixture():
+def toy_sources():
     return [stream_records([{"domain": "A", "id": f"A{i}", "eligible_targets": 2}
                              for i in range(2)]),
             stream_records([{"domain": "B", "id": f"B{i}", "eligible_targets": 8}
@@ -40,7 +40,7 @@ def fixture():
 
 
 def main():
-    sources = fixture()
+    sources = toy_sources()
     outputs = {}
     for policy in ("first_exhausted", "all_exhausted", "all_exhausted_without_replacement"):
         mixed = interleave_datasets(sources, probabilities=[.5, .5], seed=17,

@@ -32,7 +32,7 @@ class ScriptedRunner:
 
     def next_id(self, state, input_ids):
         if self.fail_on == (state.request.request_id, len(state.outputs)):
-            raise RuntimeError("explicit supplied runner failure")
+            raise RuntimeError("explicit scripted runner failure")
         expected = state.request.prompt if not state.outputs else (state.outputs[-1],)
         if tuple(input_ids) != expected:
             raise ValueError("runner received the wrong forward input")
@@ -157,7 +157,7 @@ class Engine:
             if not (self.waiting or self.active) and self.future:
                 self.time = max(self.time, self.states[self.future[0]].request.arrival)
             self.step(cancel_at)
-        raise RuntimeError("explicit logical-iteration bound reached; inspect retained events")
+        raise RuntimeError("explicit logical-iteration bound reached; see the journal events")
 
 
 if __name__ == "__main__":

@@ -2,11 +2,11 @@ import { Prose, H2, H3, Code } from '../../../../src/learn/components/content';
 import RemoteCodeBlock from '../../../../src/learn/components/content/RemoteCodeBlock.jsx';
 import {
   LessonIntro,
-  LessonTable,
   Sources,
 } from '../../../../src/learn/components/lesson-labs/LessonElements.jsx';
 import {
   MathEquation as MathBlock,
+  DataTable,
   PairAnatomy,
   OperationAnatomy,
   ModelBranches,
@@ -109,7 +109,7 @@ const dpo = {
         </a>
         , comparisons can train a reward predictor, and a policy can then optimize its scores on
         newly sampled responses. Direct Preference Optimization, or DPO, asks whether the policy can
-        learn directly from the comparison rows. The answer begins with the same policy/reference
+        learn directly from the comparison rows. The answer begins with the same policy/<wbr />reference
         relationship that appeared in RLHF, but the training operation changes.
       </Prose>
 
@@ -166,7 +166,7 @@ const dpo = {
         changes in log probabilities, so a gain of 1 means multiplication of probability by e, not
         addition of one probability point. The next section compares those two gains. If edited
         values put more than total probability one on two distinct complete responses, the display
-        diagnoses the invalid distribution rather than accepting an impossible fixture.
+        diagnoses the invalid distribution rather than using an impossible pair of scores.
       </Prose>
 
       <H2>3. Build the relative preference margin</H2>
@@ -285,7 +285,7 @@ const dpo = {
       {/* D09: verified BPE a+b->ab merge, stable boundary, and whole-pair rejection when context removes decisive tokens. */}
       <BoundaryAudit />
       <Prose>
-        The actual BPE fixture gives the prompt “a” token ID 0 but joined “ab” token ID 2. The old
+        The actual BPE tokenizer example gives the prompt “a” token ID 0 but joined “ab” token ID 2. The old
         prompt IDs are no longer a prefix of the full IDs, so simply masking the first token as
         prompt would discard the response too. Our plain-text route requires a stable prompt prefix
         for both candidates and appends a genuine EOS once. If either full pair member exceeds the
@@ -301,7 +301,7 @@ const dpo = {
         <Code>python -m pip install -r requirements.txt</Code>. Run{' '}
         <Code>python -B response_scores.py --output my-response-scores.json</Code> to inspect
         the selected targets and loss calculations without training a model. Section 10 joins
-        the full study commands, companion files and recorded results.
+        the full study commands, companion files and saved results.
       </Prose>
       <Program
         file="response_scores.py"
@@ -310,10 +310,11 @@ const dpo = {
       <Prose>
         Read <Code>pack</Code> first: it constructs right padding, visibility and response roles
         from lengths. <Code>response_scores</Code> shifts the target and its masks together, applies
-        log-softmax across vocabulary, gathers actual next tokens and sums valid terms.
+        log-softmax across vocabulary, gathers actual next tokens and sums valid terms.{' '}
         <Code>pair_loss</Code> expects all chosen rows followed by all rejected rows, subtracts
-        detached reference sums and averages pair losses. For its two-pair fixture the margins are
-        1.5 and 0.5, the losses approximately 0.554355 and 0.644397, and their mean 0.599376. The{' '}
+        detached reference sums and averages pair losses. For its two-pair check, with β = 0.2, the
+        margins are 1.5 and 0.5, the losses approximately 0.554355 and 0.644397, and their mean
+        0.599376. The{' '}
         <Code>boundary</Code> function supplies explicit errors for ambiguous or incomplete
         responses. These are different checks of one data contract, not interchangeable masks.
       </Prose>
@@ -382,7 +383,7 @@ const dpo = {
       </Prose>
       <Prose>
         Rearrange the same tilted-policy equation to express its reward using a log probability
-        ratio plus a prompt-dependent constant. Now compare two answers to the <em>same</em>
+        ratio plus a prompt-dependent constant. Now compare two answers to the <em>same</em>{' '}
         prompt. Draw the origin of the shared constant before cancelling it.
       </Prose>
       {/* D12: same prompt feeds common c(x) into both reward equations; different-prompt edit leaves residual constants. */}
@@ -445,7 +446,7 @@ const dpo = {
       <Prose>
         The program follows the derivation in executable pieces. <Code>dpo</Code> validates four log
         probabilities and computes the two gains, margin, logit, probability, loss and score
-        partials. <Code>tilted</Code> uses log-sum-exp only on supported responses;
+        partials. <Code>tilted</Code> uses log-sum-exp only on supported responses;{' '}
         <Code>kl</Code> returns infinity when a positive candidate mass lacks reference support. The
         checks compare the exact objective identity, common shifts, joint reward/β scaling,
         finite-difference signs, a different-prompt residual and the alternatives introduced later.
@@ -538,11 +539,11 @@ const dpo = {
         position. This small implementation uses right padding: because valid tokens precede padded
         positions, causal attention keeps the future padding from changing valid prefix states. Its
         response-scoring mask still removes padded targets. Arbitrary left padding would require a
-        different attention/position treatment and is not supported by this wrapper.
+        different attention/<wbr />position treatment and is not supported by this wrapper.
       </Prose>
       <Prose>
         The constructed experiment uses 13 tokens: PAD, BOS, EOS, one, sentence, France, Italy,
-        Paris, Rome, is, capital, of and period. The literal vocabulary token <Code>period</Code>
+        Paris, Rome, is, capital, of and period. The literal vocabulary token <Code>period</Code>{' '}
         is a word representing punctuation in this small grammar. Four prompts combine two
         instructions with two countries. SFT sees both a short capital answer and a long sentence
         for every prompt. DPO then receives two comparisons per prompt: the instruction-appropriate
@@ -567,14 +568,14 @@ const dpo = {
         gradient norm before clipping is 0.518972. The optimizer changes the shared policy weights,
         while the copied reference's hash and absent gradients remain fixed. Checkpoint selectors
         expose saved scores and update diagnostics; they do not simulate a new browser fit or invent
-        unrecorded intermediate parameter values.
+        parameter values between the saved checkpoints.
       </Prose>
       <Prose>
         DPO runs 40 full-batch updates with β = 0.2, learning rate 0.001, zero weight decay and norm
         limit one. A second continuation trains only the chosen responses for 40 updates with the
         same optimizer settings, using a response-token mean NLL. It has 36 response targets per
         update rather than DPO's 72. Both begin with fresh optimizer moments. Equal update counts
-        therefore do not establish equal FLOPs, token budgets or information use. The unchanged SFT
+        therefore do not establish equal FLOPs, token budgets or information use. The SFT
         checkpoint provides the common step-zero baseline.
       </Prose>
       <Program
@@ -582,7 +583,7 @@ const dpo = {
         title="Complete SFT initialization, DPO and chosen-only continuation with free generation"
       />
       <Prose>
-        Begin at <Code>fixture</Code>, then follow <Code>sft</Code>, <Code>frozen_copy</Code> and
+        Begin at <Code>fixture</Code>, which builds the small country–capital prompts, demonstrations and comparisons, then follow <Code>sft</Code>, <Code>frozen_copy</Code> and{' '}
         <Code>continuation</Code>. The reference scores are collected under no-grad and reused
         because those weights, tokens and masks stay fixed. Each DPO step recomputes policy scores
         and applies the response-sum, pair-mean loss. The chosen-only branch slices the chosen rows
@@ -601,15 +602,15 @@ const dpo = {
       {/* D18: saved two-method checkpoints and all 320 literal outputs; no interpolation or unrecorded decoding seeds. */}
       <ConstructedRun />
       <Prose>
-        DPO's pair loss falls at every recorded checkpoint, and all eight supplied pairs already
+        DPO's pair loss falls at every saved checkpoint, and all eight supplied pairs already
         have positive relative margins at update 10. Yet only 22 of its 32 free generations meet the
         exact task at that point. By update 40 the count is 30, with one response still ending at
         the horizon. The chosen-only continuation finishes with 31 exact responses and a higher DPO
         diagnostic loss of 0.381460. A diagnostic preference loss and free-generation task success
         answer different questions even on these four training prompts.
       </Prose>
-      <LessonTable
-        caption="Recorded constructed-task outcomes; 32 generations per method and checkpoint"
+      <DataTable
+        caption="Measured constructed-task outcomes; 32 generations per method and checkpoint"
         headers={[
           'Update',
           'DPO pair loss',
@@ -690,7 +691,7 @@ const dpo = {
       <Prose>
         Inspect the native dataset and collator before trusting the trainer label. The first eight
         pairs become 16 rows of padded width 85, with 398 response targets. The program checks exact
-        prompt/chosen/rejected IDs against its independently prepared records and checks the
+        prompt/<wbr />chosen/<wbr />rejected IDs against its independently prepared records and checks the
         chosen-first batch, attention and completion masks. On the same warm-started weights, native
         and manual losses both equal 0.6931471825; the maximum absolute policy-gradient difference
         is about 3.353 × 10⁻⁸, below the declared 2 × 10⁻⁵ tolerance. Equality of the initial loss
@@ -702,7 +703,7 @@ const dpo = {
         title="Current native DPOTrainer: exact preparation, parity, fitting and held-out observations"
       />
       <Prose>
-        <Code>prepare</Code> fixes the training-only tokenizer and exact row membership;
+        <Code>prepare</Code> fixes the training-only tokenizer and exact row membership;{' '}
         <Code>verify_preparation</Code> compares the trainer's normal text route to independently
         constructed IDs and masks. <Code>parity</Code> compares two copies of identical weights,
         uses evaluation mode to avoid a training-token counter side effect, and flushes its
@@ -713,11 +714,11 @@ const dpo = {
       </Prose>
       <Prose>
         The installed configuration field is <Code>precompute_ref_log_probs</Code>; this run keeps
-        it false. The first attempted native program used an obsolete spelling and stopped after its
-        warm-start, before any DPO update. The corrected configuration is validated earlier, and a
-        separate no-fit preflight checked the actual interface before the corrected run. Its
-        original failure and source are available in the bundle's provenance. No scientific setting
-        or selected row was tuned in response to a preference result.
+        it false. A run that used an obsolete spelling of this field stopped after its warm-start,
+        before any DPO update; the program therefore checks the configuration before fitting, and a
+        separate no-fit check confirms the installed interface first. The bundle's provenance folder
+        keeps that run's source. No scientific setting or selected row was tuned in response to a
+        preference result.
       </Prose>
       <Prose>
         For larger pretrained models, the same data, mask and objective checks still matter, while
@@ -739,7 +740,7 @@ const dpo = {
       <CacheLineage />
       <Prose>
         Start at the frozen reference identity and follow the tokenizer, template, token IDs,
-        attention/completion masks and row ordering into the stored sums. A policy update changes
+        attention/<wbr />completion masks and row ordering into the stored sums. A policy update changes
         none of those reference inputs, so the cache remains valid. An added assistant header, a
         different EOS rule or a swapped pair order changes the claim even if the reference
         checkpoint filename stays the same. The cache validator rejects that mismatch; changing a
@@ -760,7 +761,7 @@ const dpo = {
       </Prose>
       <Prose>
         Caching can remove repeated reference forwards from the update loop, at the cost of
-        precomputation, storage and invalidation. It does not remove the chosen/rejected policy
+        precomputation, storage and invalidation. It does not remove the chosen/<wbr />rejected policy
         forwards or their backward pass. Concatenating candidates into one batch is not four
         independent models, and “two scores per pair” is not a universal memory-saving percentage:
         weights, optimizer state, activations, sequence lengths and scheduling also matter.
@@ -777,7 +778,8 @@ const dpo = {
         objective. It does not directly tell us how well new comparisons are discriminated, how
         calibrated their probabilities are or how free responses read. Keep the four held-out
         sequence scores, response lengths and literal texts connected so one attractive average
-        cannot hide the quantity it summarizes.
+        cannot hide the quantity it summarizes. Each plotted row's prompt and responses can be read
+        in the split figure of section 8.
       </Prose>
       {/* D22: actual 64 held-out rows, raw/reference gaps, relative margins, lengths and chosen/rejected changes; no invented trend fit. */}
       <EvidenceReadout />
@@ -797,7 +799,7 @@ const dpo = {
         prediction lies on; the probability losses also penalize confidence on the wrong side. A
         gain in one metric need not imply a gain in another.
       </Prose>
-      <LessonTable
+      <DataTable
         caption="Native held-out comparison evidence; the same 64 untouched prompt-family-separated pairs"
         headers={['Quantity', 'Initial policy = reference', 'After 40 DPO updates']}
         rows={[
@@ -816,10 +818,10 @@ const dpo = {
       <Prose>
         The initial implicit probability is exactly 0.5 because current and reference scores
         coincide; it is not a measurement that the initial model has random semantic knowledge.
-        These held-out response lengths are fixed properties of the recorded candidates, not lengths
+        These held-out response lengths are fixed properties of the supplied candidates, not lengths
         sampled from the policy. The chosen candidates average more tokens here. That correlation
         motivates inspecting length and subgroup counts, but does not by itself establish that the
-        loss learned a length shortcut. A controlled label/content/length comparison would be needed
+        loss learned a length shortcut. A controlled label/<wbr />content/<wbr />length comparison would be needed
         for that causal claim.
       </Prose>
       <Prose>
@@ -861,12 +863,11 @@ const dpo = {
       />
       <Prose>
         Use <Code>--freeze --freeze-file my-study-freeze.json</Code> to record your own current
-        environment, then pass that same <Code>--freeze-file</Code> to the run. The historical
-        initial and native-continuation freezes in the archive describe the recorded observations;
-        they should not be overwritten with your environment. The initial native failure completed a
-        warm-start but no DPO update, and its unpersisted warm-start had to be repeated by the
-        explicit API continuation. The constructed fit and the original three no-fit stages were
-        conserved. The runner's source/data guards make these execution identities visible.
+        environment, then pass that same <Code>--freeze-file</Code> to the run. The two freeze files
+        in the archive describe the environment behind the results shown here; do not overwrite them
+        with your own. The native run was restarted once, before any DPO update, after a
+        configuration-argument error; the constructed fit and the three no-fit stages were not
+        rerun. The runner's source and data checks show which files produced each result.
       </Prose>
       <div className="lesson-file-index">
         <p>
@@ -884,7 +885,7 @@ const dpo = {
             <a href={root + 'selection.json'}>Exact native membership and tokenization</a>
           </li>
           <li>
-            <a href={root + 'records.json'}>Original comparison records</a> ·{' '}
+            <a href={root + 'records.json'}>Comparison records as released</a> ·{' '}
             <a href={root + 'HH-LICENSE.txt'}>Data license</a>
           </li>
           <li>
@@ -939,9 +940,10 @@ const dpo = {
       <Prose>
         Under the displayed IPO convention, the relative log-ratio gap is trained toward 1/(2τ),
         where τ is its positive regularization parameter. Its squared residual measures a gap error,
-        not an error between a probability and a human rating. At τ = 0.4 the target is 1.25.
+        not an error between a probability and a human rating. The drawing uses τ = 0.4, so the
+        target is 1.25.
         Comparing the heights of logistic and squared loss curves is not an algorithm quality
-        comparison because their scales and interpretations differ. The original IPO analysis also
+        comparison because their scales and interpretations differ. The IPO paper's analysis also
         has population and pair-sampling assumptions; arbitrary missing empirical comparisons do not
         inherit a universal identification guarantee.
       </Prose>
@@ -1030,17 +1032,18 @@ const dpo = {
         solution={
           <>
             <Prose>
-              A gains −5 − (−7) = 2 nats; B gains −4 − (−5.5) = 1.5 nats. The relative margin is 0.5
-              nats in favour of A. Nevertheless, the policy's raw log-probability gap is −1, so A
-              has exp(−1) times B's complete-response probability. The reference gap was −1.5. DPO's
-              relative comparison says the A-to-B odds improved from that reference; it does not say
-              A is now the more probable answer.
+              A gains −42 − (−46.5) = 4.5 nats; B gains −38 − (−40) = 2 nats. The relative margin
+              is 2.5 nats in favour of A. Nevertheless, the policy's raw log-probability gap is −42
+              − (−38) = −4, so A has exp(−4) ≈ 0.0183 times B's complete-response probability. The
+              reference gap was −6.5. DPO's relative comparison says the A-to-B odds improved by
+              2.5 nats from that reference; it does not say A is now the more probable answer.
             </Prose>
           </>
         }
       >
-        The policy scores A at −5 and B at −4. The reference scores A at −7 and B at −5.5. Compute
-        the DPO margin. Which response is more probable under the policy?
+        A long chosen answer A and a short rejected answer B receive policy scores −42 and −38
+        nats. The reference scored them −46.5 and −40. Compute the DPO margin. Which response is
+        more probable under the policy, and by what factor?
       </Exercise>
       <Exercise
         title="3. Follow the loss and both score derivatives"
@@ -1052,18 +1055,20 @@ const dpo = {
         solution={
           <>
             <Prose>
-              The gains are 0.4 and −0.2, giving m = 0.6 and z = 0.18. The modeled preference
-              probability is 0.544879; the loss is 0.607192. The derivative magnitude is 0.3 × (1 −
-              0.544879) = 0.136536. The chosen-score derivative is −0.136536 and the rejected-score
-              derivative is +0.136536. These signs describe derivatives with respect to the two
-              scores. A shared parameter step also depends on their score Jacobians.
+              The gains are 0.3 and 0.1, giving m = 0.2 and z = 3.5 × 0.2 = 0.7. The modeled
+              preference probability is σ(0.7) ≈ 0.668188; the loss is softplus(−0.7) ≈ 0.403186.
+              The derivative magnitude is 3.5 × (1 − 0.668188) ≈ 1.161343. The chosen-score
+              derivative is −1.161343 and the rejected-score derivative is +1.161343. A large β
+              turns a small margin into a sizable logit and a large score multiplier. These signs
+              describe derivatives with respect to the two scores; a shared parameter step also
+              depends on their score Jacobians.
             </Prose>
           </>
         }
       >
-        Let β = 0.3, policy scores (−2.4, −3.1) and reference scores (−2.8, −2.9), with A preferred.
-        Compute the margin, preference probability, loss and derivatives with respect to both policy
-        scores.
+        Let β = 3.5, policy scores (−36.2, −41.9) and reference scores (−36.5, −42.0), with A
+        preferred. Compute the margin, preference probability, loss and derivatives with respect to
+        both policy scores.
       </Exercise>
       <Exercise
         title="4. Where can probability go?"
@@ -1154,30 +1159,36 @@ const dpo = {
         and the ideal tilted policy. What changes if every reward increases by 3?
       </Exercise>
       <Exercise
-        title="8. Diagnose support and prompt identity"
+        title="8. Diagnose tiny support and prompt identity"
         hint={
           <Prose>
-            Inspect the denominator in each log ratio and the argument of each normalizer.
+            Evaluate p log(p/q) for response C. Then ask whether the complete conditioning text x is
+            identical in both rows.
           </Prose>
         }
         solution={
           <Prose>
-            Positive candidate mass where the reference has zero mass makes forward KL infinite, so
-            it cannot be a finite-KL candidate under this objective. Adding epsilon and
-            renormalizing creates a different reference and therefore a different optimization
-            problem; it is not an exact evaluation of the original ratio. For different prompts, the
-            recovered rewards contain β log Z(x₁) and β log Z(x₂). Their difference generally
-            remains. The same-prompt cancellation that yields the simple DPO margin therefore does
-            not justify comparing two unrelated requests this way.
+            C contributes 0.1 × log(0.1/10⁻⁹) = 0.1 × log(10⁸) ≈ 0.1 × 18.420681 ≈ 1.842068 nats.
+            The term is finite because the reference mass is positive, but it is large: with
+            penalty coefficient β the objective charges β × 1.842068 for this one response, so a
+            reference that is tiny rather than zero still strongly resists moving mass there. A
+            system message is part of the prompt x, so the two rows condition on different prompts
+            x₁ and x₂. Their recovered rewards contain β log Z(x₁) and β log Z(x₂), which generally
+            differ, so the subtraction keeps c(x₁) − c(x₂). A shared user question does not make the
+            prompts identical. Compare two answers within one rendered prompt, or score both answers
+            under the same prompt.
           </Prose>
         }
       >
-        A reference assigns zero mass to C, but a candidate policy assigns C probability 0.1. A
-        colleague adds epsilon to the reference and also compares answers from different prompts,
-        claiming both operations preserve the derivation. Assess the two claims.
+        A reference gives response C probability 10⁻⁹ rather than zero, and a candidate policy gives
+        C probability 0.1. What does C contribute to the KL divergence from candidate to reference,
+        and is it finite? Separately, two rows share one user question, but one prompt begins with
+        the system message “Answer briefly.” A colleague subtracts the implied reward of the chosen
+        answer in one row from that of the rejected answer in the other and calls the result a DPO
+        margin. Assess that claim.
       </Exercise>
       <Exercise
-        title="9. A new shared-parameter counterexample"
+        title="9. Another shared-parameter counterexample"
         hint={
           <Prose>
             The log-probability difference cancels the softmax normalizer, so log π(A) − log π(B) =
@@ -1203,23 +1214,35 @@ const dpo = {
       </Exercise>
       <Exercise
         title="10. Two meanings of changing beta"
-        hint={<Prose>State what stays fixed in each question before taking a limit.</Prose>}
+        hint={
+          <Prose>
+            State what stays fixed in each question. Write u = βm and differentiate β σ(−u) with m
+            fixed; for the second question, set the two tilted weights equal.
+          </Prose>
+        }
         solution={
           <Prose>
-            At fixed margin zero, the score-gradient magnitude is β/2. Doubling β doubles it; for
-            example β = 0.2 gives 0.1 and β = 0.4 gives 0.2. In the separate ideal fixed-reward
-            problem, exp(r/β) tends to 1 as β grows, so the optimal policy approaches the reference.
-            As positive β tends toward zero, a finite-action policy concentrates on maximal-reward
-            actions that have reference support; tied maxima retain relative reference weights.
-            These are different held-fixed questions. Setting β to exactly zero in the training
-            formula removes its margin gradient and is not the same as solving that limiting reward
-            problem.
+            With m fixed, the derivative of β σ(−βm) with respect to β is σ(−βm)(1 − βm σ(βm)). It
+            is zero when u σ(u) = 1 for u = βm, which gives u ≈ 1.278465. So β ≈ 1.278465/6 ≈
+            0.213077, and the largest magnitude is 0.213077 × σ(−1.278465) ≈ 0.046411. A smaller β
+            shrinks the coefficient; a larger β saturates the sigmoid, so the magnitude falls on both
+            sides. In the separate fixed-reward problem the tilted weights are 0.25 e<sup>2/β</sup>{' '}
+            and 0.75. They are equal when e<sup>2/β</sup> = 3, so β = 2/log 3 ≈ 1.820478. For
+            smaller β the reward factor exceeds 3 and the rewarded response gains mass toward one;
+            for larger β the optimum moves back toward the reference [0.25, 0.75]. In general, as
+            positive β tends toward zero a finite-action policy concentrates on maximal-reward
+            actions that have reference support, and tied maxima keep their relative reference
+            weights; as β grows the policy approaches the reference. The two
+            questions hold different things fixed, so their β effects need not point the same way.
+            Setting β to exactly zero in the training formula removes its margin gradient and is not
+            the same as solving the limiting reward problem.
           </Prose>
         }
       >
-        At margin zero, beta doubles. What happens to the score-gradient magnitude? Separately, for
-        fixed rewards and a finite supported action set, what happens to the ideal policy as beta
-        becomes very large or tends toward zero?
+        Hold the current relative margin fixed at m = 6. Which β makes the score-gradient magnitude
+        β σ(−βm) largest, and what is that magnitude? Separately, an ideal fixed-reward problem has
+        two responses with reference [0.25, 0.75] and rewards [2, 0]. Find the β at which the tilted
+        optimum gives both responses mass 0.5, and say which response gains mass when β is smaller.
       </Exercise>
       <Exercise
         title="11. Repair the objective, then test it"
@@ -1279,28 +1302,36 @@ const dpo = {
         title="13. Does this reference cache still apply?"
         hint={
           <Prose>
-            The reference scores depend on the exact scored tokens and masks, not merely on model
-            weights.
+            A cached score is a claim about the exact computation that produced it: inputs, model
+            state and numerical procedure.
           </Prose>
         }
         solution={
           <Prose>
-            The added assistant header changes rendering and potentially token IDs, context and
-            response boundaries, so the old cache is invalid even with unchanged reference weights.
-            A policy-only update leaves reference scores valid if every other scoring input stays
-            identical. Bind reference state, tokenizer and vocabulary, rendering/template, record
-            order or row identities, exact token IDs, attention and completion masks,
-            context/truncation convention and response-score reduction. Verify alignment when
-            loading the two sums for each pair. This example's cache key names the scoring
-            convention; the surrounding study runner additionally binds actual scoring-source bytes.
-            A persistent cache reused outside that runner would need that source identity or an
-            equally explicit version contract too.
+            After the tokenizer upgrade, the scored inputs are unchanged if every row's IDs and masks
+            are verified identical, so the cached sums still describe the same computation. A key
+            that binds only the tokenizer's version string would reject the cache conservatively;
+            binding a digest of the actual IDs and masks lets verified rows be reused, and any row
+            whose IDs differ must be recomputed. Scoring in bfloat16 keeps the weights but changes
+            the arithmetic: rounding in activations and log-softmax terms means freshly computed
+            sums would generally differ from the float32 cache. The cache remains a valid fixed
+            baseline only for an experiment that declares float32 reference scoring; describing it
+            as a bfloat16 reference would be false. Bind reference state, numerical precision and
+            scoring settings, tokenizer and vocabulary, rendering/<wbr />template, record order or row
+            identities, exact token IDs, attention and completion masks, context/<wbr />truncation
+            convention and response-score reduction. Verify alignment when loading the two sums for
+            each pair. This example's cache key names the scoring convention; the surrounding study
+            runner additionally binds actual scoring-source bytes. A persistent cache reused outside
+            that runner would need that source identity or an equally explicit version contract
+            too.
           </Prose>
         }
       >
-        The reference weights are unchanged, but a chat template adds an assistant header. In a
-        separate run, only policy weights change. Decide which cached reference scores remain valid
-        and list the identities you would bind.
+        A study caches float32 reference sums. First, a tokenizer library upgrade is installed;
+        re-tokenizing every cached row gives byte-identical token IDs and masks. Second, in a
+        separate run, a teammate scores the reference in bfloat16 to save memory, leaving its
+        weights unchanged. Decide whether the cached sums remain valid in each case and list the
+        identities you would bind.
       </Exercise>
       <Exercise
         title="14. Interpret an apparently successful run"
@@ -1336,20 +1367,20 @@ const dpo = {
         solution={
           <>
             <Prose>
-              Seven wins and three losses give q = 0.7. Setting the derivative to zero gives z =
-              log(0.7/0.3) = 0.847298. Its relative-margin target is z/β, not z unless β = 1. With
-              only wins, the infimum occurs as z grows without bound; there is no finite
-              unconstrained minimum. Smoothing a positive label with ε = 0.2 changes its target to q
-              = 0.8, so the optimal logit is log 4 = 1.386294. Under the displayed IPO convention, τ
-              = 0.25 gives a relative-gap target 1/(2τ) = 2. This is a log-ratio gap, not a
-              probability, and is distinct from either logistic logit target.
+              Twenty-three wins and seven losses give q = 23/30 ≈ 0.766667. Setting the derivative
+              to zero gives z = log(23/7) ≈ 1.189584. Its relative-margin target is z/β, not z
+              unless β = 1. With only wins, the infimum occurs as z grows without bound; there is no
+              finite unconstrained minimum. Smoothing a positive label with ε = 0.12 changes its
+              target to q = 0.88, so the optimal logit is log(0.88/0.12) = log(22/3) ≈ 1.992430.
+              Under the IPO convention of section 11, τ = 0.3 gives a relative-gap target 1/(2τ) ≈
+              1.666667. This is a log-ratio gap, not a probability, and is distinct from either
+              logistic logit target.
             </Prose>
           </>
         }
       >
-        A repeated pair receives seven A-wins and three B-wins. Derive the logistic optimum and
-        contrast it with all wins, a positive label smoothed with ε = 0.2, and the displayed IPO
-        target at τ = 0.25.
+        A repeated pair receives 23 A-wins and 7 B-wins. Derive the logistic optimum and contrast it
+        with all wins, a positive label smoothed with ε = 0.12, and the IPO target at τ = 0.3.
       </Exercise>
       <Exercise
         title="16. Length normalization changes the question"
@@ -1397,7 +1428,7 @@ const dpo = {
               <a href="https://arxiv.org/html/2410.08847v4">
                 Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization
               </a>{' '}
-              develops the shared-representation issue beyond our three-logit witness. Read the
+              develops the shared-representation issue beyond our three-logit counterexample. Read the
               assumptions of its geometric analysis before applying its conclusions to another
               architecture; our one-parameter example establishes possibility rather than
               prevalence.
@@ -1409,7 +1440,7 @@ const dpo = {
           <a href="https://arxiv.org/html/2305.18290v3">
             Rafailov et al., Direct Preference Optimization
           </a>{' '}
-          — original regularized-objective derivation, reward equivalence, preference loss and
+          — the regularized-objective derivation, reward equivalence, preference loss and
           experimental setup. Its benchmark results describe those models and evaluations, not a
           universal ranking of alignment methods.
         </li>
@@ -1436,7 +1467,7 @@ const dpo = {
         </li>
         <li>
           <a href="https://github.com/anthropics/hh-rlhf">Anthropic HH-RLHF data and MIT license</a>{' '}
-          — original source for the supplied small helpful-base record subset. The download retains
+          — source of the supplied small helpful-base record subset. The download retains
           the selected texts, family split and source digest so the local experiment can be audited
           offline.
         </li>

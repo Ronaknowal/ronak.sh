@@ -1,4 +1,4 @@
-"""Canonical full-block identities and a collision-safe lookup index.
+"""Stable full-block identities and a collision-safe lookup index.
 
 Run: python prefix_identity.py
 Only full blocks are indexed. A digest accelerates lookup; exact namespace and
@@ -100,7 +100,7 @@ def verify():
     }
     collision = lambda _: b"\x00"
     a = block_identities([1, 3, 5, 7], 2, namespace, collision)
-    b = block_identities([2, 4, 5, 7], 2, namespace, collision)
+    b = block_identities([8, 6, 5, 7], 2, namespace, collision)
     index = ExactIndex()
     index.add(a[1], 4)
     assert a[1].digest == b[1].digest and index.find(b[1]) is None

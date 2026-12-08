@@ -1,5 +1,6 @@
 import { colors, fonts } from "../../styles";
 import { sectionLabel } from "../lesson-navigation.js";
+import { BreakableText } from "./FileName.jsx";
 
 const teachingLabels = {
   "1. Why it exists": "1. Start with the problem",
@@ -24,10 +25,11 @@ export function H2({ children }) {
       fontSize: "1.375rem", // 22px at the default 16px
       fontWeight: 600,
       overflowWrap: "break-word",
+      hyphens: "manual",
       color: colors.textPrimary,
       margin: "32px 0 14px",
     }}>
-      {displayLabel}
+      <BreakableText>{displayLabel}</BreakableText>
     </h2>
   );
 }
@@ -39,10 +41,11 @@ export function H3({ children }) {
       fontSize: "1.25rem", // 20px at the default 16px
       fontWeight: 600,
       overflowWrap: "break-word",
+      hyphens: "manual",
       color: colors.textPrimary,
       margin: "24px 0 12px",
     }}>
-      {children}
+      <BreakableText>{children}</BreakableText>
     </h3>
   );
 }

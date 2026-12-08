@@ -93,7 +93,7 @@ export function LossLab() {
       </div>)}
       <figcaption>Gradient descent subtracts this derivative: the negative target derivative raises its logit; positive derivatives lower the alternatives.</figcaption>
     </Figure>
-    <div className="clm-inputs">{CLM_TOKENS.map((token, index) => <label key={token.text} style={style(token.color)}>{token.text} logit<input type="number" min={-20} max={20} step={.1} value={logits[index]} onChange={event => update(index, event.target.valueAsNumber)} /></label>)}</div>
+    <div className="clm-inputs">{CLM_TOKENS.map((token, index) => <label key={token.text} style={style(token.color)}>{token.text} logit<input type="number" min={-20} max={20} step={.1} value={Number(logits[index].toFixed(6))} onChange={event => update(index, event.target.valueAsNumber)} /></label>)}</div>
     <FlowControls><button type="button" onClick={() => setLogits([0, 0, 0, 0])}>Uniform logits</button><button type="button" onClick={() => { setLogits([...DEFAULT_LOGITS]); setTarget(0); }}>Reset loss</button></FlowControls>
     <FlowControls><FlowChoice label="Observed token" value={target} onChange={setTarget} options={CLM_TOKENS.map((token, index) => [index, token.text])} /></FlowControls>
   </FlowLab>;
@@ -120,7 +120,7 @@ export function LossMaskLab() {
         {rows.map(([position, text, probability], index) => <tr key={position}><td><label className="clm-mask-pick"><input type="checkbox" aria-label={`Score ${position} ${text}`} checked={enabled[index]} onChange={() => setEnabled(values => values.map((value, i) => i === index ? !value : value))} /><span>{position}</span><Token text={text} /></label></td><td>{probability}</td><td>{enabled[index] ? flowNumber(result.losses[index]) : 'excluded'}</td></tr>)}
         <tr><td><span className="clm-mask-pick"><input type="checkbox" disabled checked={false} aria-label="Padding is always excluded" readOnly /><span>B2</span><Token text="PAD" /></span></td><td>—</td><td>excluded</td></tr>
       </tbody></table></div>
-      <p><strong>{flowNumber(result.sum)}</strong> nats ÷ <strong>{result.count}</strong> targets → {result.count ? <><strong>{flowNumber(result.mean)}</strong> nats/target; perplexity = exp(mean) = <strong>{flowNumber(result.perplexity)}</strong></> : <><strong>—</strong> (no mean, no perplexity; skip the optimizer step)</>}</p>
+      <p><strong>{flowNumber(result.sum)}</strong> nats ÷ <strong>{result.count}</strong> {result.count === 1 ? 'target' : 'targets'} → {result.count ? <><strong>{flowNumber(result.mean)}</strong> nats/target; perplexity = exp(mean) = <strong>{flowNumber(result.perplexity)}</strong></> : <><strong>—</strong> (no mean, no perplexity; skip the optimizer step)</>}</p>
     </Figure>
     <FlowControls><button type="button" onClick={() => setEnabled([false, false, false, false])}>Exclude all</button><button type="button" onClick={() => setEnabled([true, true, true, true])}>Restore all</button></FlowControls>
     <FlowReadout>Exclusions change both numerator and denominator. With no eligible targets there is no mean or perplexity to report, so the optimizer step is skipped.</FlowReadout>
@@ -185,7 +185,7 @@ export function StudyFigure() {
   const points = split => data.history.map(point => `${x(point.step)},${y(point[split].mean_nats)}`).join(' ');
   const legend = [['train', '#60a5fa', null, 4.25], ['heldout', '#f472b6', null, 3.75], ['heldout bigram', '#bbb', '6 5', 3.25]];
   return <Figure name="study" label="Measured train and heldout loss versus updates" caption="Saved run: seed 17, 300 CPU updates. Blue = train, rose = heldout; dashed grey = heldout bigram baseline. All losses are natural-log nats per scored character.">
-    <div className="clm-study-data"><span>Train: {data.train_characters.toLocaleString()} characters</span><span>Heldout: {data.heldout_characters.toLocaleString()} characters</span><span>{data.heldout_unknown} heldout unknown · {data.vocabulary} IDs</span></div>
+    <div className="clm-study-data"><span>Train: {data.train_characters.toLocaleString('en-US')} characters</span><span>Heldout: {data.heldout_characters.toLocaleString('en-US')} characters</span><span>{data.heldout_unknown} heldout unknown · {data.vocabulary} IDs</span></div>
     <svg className="clm-chart" viewBox="0 0 420 300" role="img" aria-label="Train and heldout loss decline; heldout ends at 2.521 above bigram 2.497">
       {[2, 2.5, 3, 3.5, 4, 4.5].map(loss => <g key={loss}><line x1={50} x2={400} y1={y(loss)} y2={y(loss)} stroke="#444" /><text x={42} y={y(loss) + 5} textAnchor="end">{loss}</text></g>)}
       {[0, 100, 200, 300].map(step => <text key={step} x={x(step)} y={262} textAnchor="middle">{step}</text>)}

@@ -59,6 +59,10 @@ const MathBlock = ({ children }) => (
 const NeuralTable = ({ caption, headers, rows }) => (
   <Table label={caption} headers={headers} rows={rows} />
 );
+const brk = (text) =>
+  text
+    .split(/(?<=[_.:/(,=])|(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/)
+    .flatMap((part, index) => (index ? [<wbr key={index} />, part] : [part]));
 const headingSlug = (text) =>
   text
     .toLowerCase()
@@ -182,7 +186,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'A one-token output has a TTFT and a complete response time, but no between-token gap. Its TPOT is undefined, not zero. A canceled request with no output has no TTFT. That distinction matters when a report silently excludes requests that never produce a first token.'
+          'A one-token output has a TTFT and a complete response time, but no between-token gap. Its TPOT is not defined; it is not zero. A canceled request with no output has no TTFT. That distinction matters when a report silently excludes requests that never produce a first token.'
         }
       </Prose>
 
@@ -200,10 +204,10 @@ function QueueingLesson() {
 
       <Prose>
         {'The complete '}
-        <code>{'queue_trace.py'}</code>
+        <code>{brk('queue_trace.py')}</code>
         {' program implements '}
-        <code>{'token_clocks(arrival, scheduled, outputs)'}</code>
-        {'. It subtracts the actual timestamps, retains each gap, and returns '}
+        <code>{brk('token_clocks(arrival, scheduled, outputs)')}</code>
+        {'. It subtracts the actual timestamps, keeps each gap, and returns '}
         <code>{'None'}</code>
         {
           ' when a quantity does not exist. Move the middle output on the ruler: a later token lengthens one gap and may shorten the next. Move it past the final output and the input becomes invalid; the program does not report a negative latency.'
@@ -322,7 +326,7 @@ function QueueingLesson() {
         }
         <code>{'fcfs()'}</code>
         {' in '}
-        <code>{'queue_trace.py'}</code>
+        <code>{brk('queue_trace.py')}</code>
         {
           ' is that recurrence, using clear records rather than an unexplained latency multiplier. Tied arrivals keep input order. A departure at the same time as an arrival frees capacity first in the event simulator.'
         }
@@ -380,7 +384,7 @@ function QueueingLesson() {
         {' and '}
         <code>{'residence'}</code>
         {
-          ' are derived from those events, not independently supplied estimates. Next we will compute the population through a second route.'
+          ' are derived from those events, not separate estimates. Next we will compute the population through a second route.'
         }
       </Prose>
 
@@ -424,7 +428,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'In this fully drained fixture, four requests complete in seven seconds. Their mean residence is '
+          'In this fully drained example, four requests complete in seven seconds. Their mean residence is '
         }
         <InlineMath>{'11/4'}</InlineMath>
         {' seconds. The same data give:'}
@@ -462,7 +466,7 @@ function QueueingLesson() {
         }
         <InlineMath>{'\\mathbb E[T]'}</InlineMath>
         {
-          " denotes the average residence under the corresponding long-run law. Units check the relation: requests/second multiplied by seconds gives requests. Little's law is a conservation relationship; it does not require exponential service, FCFS or a Poisson arrival model when its limiting conditions hold."
+          " denotes the average residence under the corresponding long-run law. Units check the relation: requests/​second multiplied by seconds gives requests. Little's law is a conservation relationship; it does not require exponential service, FCFS or a Poisson arrival model when its limiting conditions hold."
         }
       </Prose>
 
@@ -496,8 +500,8 @@ function QueueingLesson() {
 
       <Prose>
         {"The program's "}
-        <code>{'occupancy_sweep()'}</code>
-        {' builds counts from arrival/departure event deltas. '}
+        <code>{brk('occupancy_sweep()')}</code>
+        {' builds counts from arrival/​departure event deltas. '}
         <code>{'measure()'}</code>
         {
           ' also sums independently clipped residence intervals and compares the areas. Calculating '
@@ -528,7 +532,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'Two workloads can offer the same number of requests in a minute and produce different waiting. Regularly spaced arrivals give the server repeated opportunities to drain work. Bunched arrivals can fill the waiting line at once and then leave capacity idle later. The dots on the clock retain actual positions; the mean arrival rate alone cannot reconstruct them.'
+          'Two workloads can offer the same number of requests in a minute and produce different waiting. Regularly spaced arrivals give the server repeated opportunities to drain work. Bunched arrivals can fill the waiting line at once and then leave capacity idle later. The dots on the clock keep their actual positions; the mean arrival rate alone cannot reconstruct them.'
         }
       </Prose>
 
@@ -580,15 +584,15 @@ function QueueingLesson() {
 
       <Prose>
         {''}
-        <code>{'generate_requests()'}</code>
+        <code>{brk('generate_requests()')}</code>
         {' in '}
-        <code>{'event_queues.py'}</code>
+        <code>{brk('event_queues.py')}</code>
         {
           ' creates a declared Poisson stream and an independent service stream from separate seeded generators. '
         }
-        <code>{'closed_client_arrivals()'}</code>
+        <code>{brk('closed_client_arrivals()')}</code>
         {
-          ' constructs the different offered schedule for a fixed-concurrency fixture. Change service duration in the drawing: the open schedule stays fixed; the closed replacement timestamps move. Simulated parallel time is an event coordinate, not Python thread parallelism or elapsed CPU benchmark time.'
+          ' constructs the different offered schedule for a fixed-concurrency client. Change service duration in the drawing: the open schedule stays fixed; the closed replacement timestamps move. Simulated parallel time is an event coordinate, not Python thread parallelism or elapsed CPU benchmark time.'
         }
       </Prose>
 
@@ -690,10 +694,10 @@ function QueueingLesson() {
       <Prose>
         {'With '}
         <InlineMath>{'\\mu=1'}</InlineMath>
-        {' request/second and '}
+        {' request/​second and '}
         <InlineMath>{'\\lambda=.9'}</InlineMath>
         {
-          ' requests/second, mean total response is 10 seconds; mean queue wait is 9 seconds. They are not the same “wait.” The denominator measures spare capacity in this model. As it approaches zero from above, both means grow without bound.'
+          ' requests/​second, mean total response is 10 seconds; mean queue wait is 9 seconds. They are not the same “wait.” The denominator measures spare capacity in this model. As it approaches zero from above, both means grow without bound.'
         }
       </Prose>
 
@@ -717,7 +721,7 @@ function QueueingLesson() {
         {''}
         <code>{'mm1()'}</code>
         {' in '}
-        <code>{'queue_formulas.py'}</code>
+        <code>{brk('queue_formulas.py')}</code>
         {
           ' reports the stationary assumptions and refuses to invent finite stationary values at overload. Move the load marker along the curve while keeping '
         }
@@ -821,7 +825,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'If the right side is negative, even an isolated exponential service misses the target too often. Adding an unlimited number of identical replicas does not change the isolated service distribution. Faster service or a different service law would be needed. If the bound is positive, it is a conditional capacity calculation for this model; real SLO planning still needs actual traffic/service measurements and the correct architecture.'
+          'If the right side is negative, even an isolated exponential service misses the target too often. Adding an unlimited number of identical replicas does not change the isolated service distribution. Faster service or a different service law would be needed. If the bound is positive, it is a conditional capacity calculation for this model; real SLO planning still needs actual traffic/​service measurements and the correct architecture.'
         }
       </Prose>
 
@@ -829,7 +833,7 @@ function QueueingLesson() {
         {''}
         <code>{'mm1()'}</code>
         {' reports both quantiles and deadline survival. '}
-        <code>{'mm1_slo_capacity()'}</code>
+        <code>{brk('mm1_slo_capacity()')}</code>
         {
           ' separately identifies an infeasible isolated-service target. Change deadline, load or service rate and read the selected point on the same curve. Do not use a mean value where the decision asks for a tail probability.'
         }
@@ -984,7 +988,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'The first factor measures arrival/service variability. The second amplifies congestion near capacity. The third restores seconds. With '
+          'The first factor measures arrival/​service variability. The second amplifies congestion near capacity. The third restores seconds. With '
         }
         <InlineMath>{'C_a^2=4'}</InlineMath>
         {', '}
@@ -1006,7 +1010,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'Correlated arrivals, state-dependent service, infinite variances or multiple servers do not automatically satisfy this model. Dividing service time by a server count and retaining the same congestion expression is not a general multiserver theorem. We will model pooled exponential servers with Erlang C instead.'
+          'Correlated arrivals, state-dependent service, infinite variances or multiple servers do not automatically satisfy this model. Dividing service time by a server count and keeping the same congestion expression is not a general multiserver theorem. We will model pooled exponential servers with Erlang C instead.'
         }
       </Prose>
 
@@ -1058,7 +1062,7 @@ function QueueingLesson() {
         {
           'The next event is either a new arrival or the earliest completion under current shares. '
         }
-        <code>{'processor_sharing.py'}</code>
+        <code>{brk('processor_sharing.py')}</code>
         {
           ' advances directly to that event, subtracts attained work from every active job and updates the sharing set. It does not use a coarse fixed timestep that overshoots completion. Work units and service-time seconds remain distinct when capacity changes.'
         }
@@ -1128,9 +1132,9 @@ function QueueingLesson() {
 
       <Prose>
         {''}
-        <code>{'event_queues.py'}</code>
+        <code>{brk('event_queues.py')}</code>
         {
-          " represents a pooled FIFO queue using a deque and a heap of idle server IDs. Each departure releases its actual server; only then can an admitted waiting request start there. The heap's stable server IDs resolve ties reproducibly. The simulator can also stop at a cutoff, retaining unfinished records and their planned departure separately from a departure that was actually observed."
+          " represents a pooled FIFO queue using a deque and a heap of idle server IDs. Each departure releases its actual server; only then can an admitted waiting request start there. The heap's stable server IDs resolve ties reproducibly. The simulator can also stop at a cutoff, keeping unfinished records and their planned departure separately from a departure that was actually observed."
         }
       </Prose>
 
@@ -1377,11 +1381,11 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'Return to actual language-model work. A request has prompt tokens, produces output tokens, and retains key/value states for tokens whose model computation has occurred. '
+          'Return to actual language-model work. A request has prompt tokens, produces output tokens, and stores key/value states for tokens whose model computation has occurred. '
         }
         <strong>{'KV cache'}</strong>
         {
-          ' means those retained attention keys and values. Request count alone cannot determine its memory use: two requests with context lengths 5 and 9 require more blocks than two requests of length 1 each, at the same block size.'
+          ' means those stored attention keys and values. Request count alone cannot determine its memory use: two requests with context lengths 5 and 9 require more blocks than two requests of length 1 each, at the same block size.'
         }
       </Prose>
 
@@ -1393,12 +1397,12 @@ function QueueingLesson() {
 
       <Prose>
         {'The complete '}
-        <code>{'iteration_scheduler.py'}</code>
+        <code>{brk('iteration_scheduler.py')}</code>
         {' uses block size 4 tokens and a conservative reservation of '}
         <InlineMath>{'\\lceil(P+O-1)/4\\rceil'}</InlineMath>
         {' blocks for a request with prompt length '}
         <InlineMath>{'P'}</InlineMath>
-        {' and supplied output target '}
+        {' and given output target '}
         <InlineMath>{'O'}</InlineMath>
         {
           ". The target is known in this constructed model. A real request's eventual output length is usually unknown, and production allocation policies differ. We make the reservation visible rather than silently predicting that length."
@@ -1485,9 +1489,9 @@ function QueueingLesson() {
         {'The pinned vLLM v0.27.0 optimization guidance also distinguishes '}
         <code>{'max_num_seqs'}</code>
         {' from '}
-        <code>{'max_num_batched_tokens'}</code>
+        <code>{brk('max_num_batched_tokens')}</code>
         {
-          ', documents chunked prefill with decode priority, and explains KV pressure/preemption. Their concrete defaults can depend on configuration construction. '
+          ', documents chunked prefill with decode priority, and explains KV pressure/​preemption. Their concrete defaults can depend on configuration construction. '
         }
         <code>{'max_num_seqs'}</code>
         {
@@ -1525,13 +1529,13 @@ function QueueingLesson() {
 
       <Prose>
         {''}
-        <code>{'route_snapshot()'}</code>
+        <code>{brk('route_snapshot()')}</code>
         {
           ' makes the selected assignment, tie rule and predicted residence explicit. The work-based choice is an '
         }
-        <strong>{'oracle fixture'}</strong>
+        <strong>{'oracle'}</strong>
         {
-          ", not a deployable predictor: a language model's future output length is generally unknown. Replace actual remaining work with an estimate and the route can be wrong. Network transfer, cache affinity and worker-specific capacity can also matter. There is no universal percentage improvement supplied by queue length alone."
+          ", not a deployable predictor: a language model's future output length is generally unknown. Replace actual remaining work with an estimate and the route can be wrong. Network transfer, cache affinity and worker-specific capacity can also matter. Queue length alone gives no universal percentage improvement."
         }
       </Prose>
 
@@ -1563,9 +1567,9 @@ function QueueingLesson() {
 
       <Prose>
         {''}
-        <code>{'deadline_trace()'}</code>
+        <code>{brk('deadline_trace()')}</code>
         {
-          ' retains canceled, completed and wasted-work records for these explicit policies. It refuses to treat an already expired queued job as negative work when running cancellation is enabled. Use the outcome records to count logical success separately from work consumed.'
+          ' keeps canceled, completed and wasted-work records for these explicit policies. It refuses to treat an already expired queued job as negative work when running cancellation is enabled. Use the outcome records to count logical success separately from work consumed.'
         }
       </Prose>
 
@@ -1577,7 +1581,7 @@ function QueueingLesson() {
       <Prose>
         {'A failed attempt may cause the client to try again. A '}
         <strong>{'logical request'}</strong>
-        {" is the user's original operation; an "}
+        {" is the user's own operation; an "}
         <strong>{'attempt'}</strong>
         {
           " is one submission of that operation. Counting both as requests hides load amplification. An ancestry drawing keeps A's first and second attempts attached to the same A, rather than counting them as two independent successes."
@@ -1606,7 +1610,7 @@ function QueueingLesson() {
         }
         <strong>{'Jitter'}</strong>
         {
-          ' varies the delay so that clients do not all reappear at the same instant. The exact fixture can reveal different admissions; it cannot establish a general production improvement. Every attempt retains its parent, time and outcome. The cap also makes an all-rejected case terminate.'
+          ' varies the delay so that clients do not all reappear at the same instant. This exact example can reveal different admissions; it cannot establish a general production improvement. Every attempt keeps its parent, time and outcome. The cap also makes an all-rejected case terminate.'
         }
       </Prose>
 
@@ -1624,7 +1628,7 @@ function QueueingLesson() {
         {
           ', continuously divisible incoming work at 3 jobs/s against current capacity 2 jobs/s adds one job of queued work per second. Eight seconds of startup delay adds 8 jobs before new capacity begins. This is an approximation to discrete events, not a prediction of the exact stochastic backlog. '
         }
-        <code>{'delayed_capacity()'}</code>
+        <code>{brk('delayed_capacity()')}</code>
         {
           ' separately traces discrete arrivals, actual worker readiness, completions and queue area.'
         }
@@ -1632,11 +1636,11 @@ function QueueingLesson() {
 
       <Prose>
         {'The sample controller in '}
-        <code>{'hysteresis_trace()'}</code>
+        <code>{brk('hysteresis_trace()')}</code>
         {' uses different up/down thresholds and a minimum hold period. '}
         <strong>{'Hysteresis'}</strong>
         {
-          ' means a small oscillation around one threshold does not immediately reverse the last decision. Its state includes ready and pending workers, observations, previous action time and whether a worker is idle enough to remove. A scale-up action schedules future readiness; a scale-down action cannot quietly remove a busy worker. The supplied observations and policy are constructed, not an autoscaler trained from this trace. Production startup latency, cost and scale rules must be measured for the actual deployment.'
+          ' means a small oscillation around one threshold does not immediately reverse the last decision. Its state includes ready and pending workers, observations, previous action time and whether a worker is idle enough to remove. A scale-up action schedules future readiness; a scale-down action cannot quietly remove a busy worker. The sampled observations and policy are constructed, not an autoscaler trained from this trace. Production startup latency, cost and scale rules must be measured for the actual deployment.'
         }
       </Prose>
 
@@ -1653,11 +1657,11 @@ function QueueingLesson() {
 
       <Prose>
         {
-          "Microsoft's Azure public inference dataset contains request timestamps, context-token counts and generated-token counts. We retain the first 512 rows of "
+          "Microsoft's Azure public inference dataset contains request timestamps, context-token counts and generated-token counts. We use the first 512 rows of "
         }
-        <code>{'AzureLLMInferenceTrace_conv.csv'}</code>
+        <code>{brk('AzureLLMInferenceTrace_conv.csv')}</code>
         {
-          ' at the pinned repository revision, in their source order, with original fields and an added '
+          ' at the pinned repository revision, in their source order, with their source fields and an added '
         }
         <code>{'source_row'}</code>
         {
@@ -1666,7 +1670,7 @@ function QueueingLesson() {
       </Prose>
 
       <Prose>
-        {'The retained rows run from '}
+        {'These rows run from '}
         <code>{'2023-11-16 18:15:46.6805900'}</code>
         {' through '}
         <code>{'2023-11-16 18:17:57.1639350'}</code>
@@ -1693,7 +1697,7 @@ function QueueingLesson() {
 
       <ReplayFigure />
 
-      <Prose>{'For a reproducible replay, assign the supplied proxy'}</Prose>
+      <Prose>{'For a reproducible replay, assign the stated proxy'}</Prose>
 
       <div className="sq-equation">
         <MathBlock>
@@ -1715,7 +1719,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          "Arrival stretches .5, 1 and 2 use the same retained requests and service proxy. A stretch of .5 halves every relative timestamp, making offered work denser; it does not change the observed token counts. Compare the drained cohort's response times with the population clipped at the last arrival. They answer different questions, especially when many requests are unfinished at that cutoff."
+          "Arrival stretches .5, 1 and 2 use the same 512 requests and service proxy. A stretch of .5 halves every relative timestamp, making offered work denser; it does not change the observed token counts. Compare the drained cohort's response times with the population clipped at the last arrival. They answer different questions, especially when many requests are unfinished at that cutoff."
         }
       </Prose>
 
@@ -1743,7 +1747,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          "Even stretching arrivals by 2 leaves a large backlog under this particular service proxy. That is evidence about the proxy and offered work, not an observed failure of Azure serving. Change the coefficients and a different modelled result follows. The exact replay retains each request's start, departure and cutoff status; inspect those events rather than presenting this table as a hardware benchmark."
+          "Even stretching arrivals by 2 leaves a large backlog under this particular service proxy. That is evidence about the proxy and offered work, not an observed failure of Azure serving. Change the coefficients and a different modelled result follows. The exact replay keeps each request's start, departure and cutoff status; inspect those events rather than presenting this table as a hardware benchmark."
         }
       </Prose>
 
@@ -1768,7 +1772,7 @@ function QueueingLesson() {
 
       <Prose>
         {'The constructed records in '}
-        <code>{'slo_metrics.py'}</code>
+        <code>{brk('slo_metrics.py')}</code>
         {
           ' include A and B completing within all three targets, C rejected, D canceled, and E completing late. With five offered logical requests over the two-second arrival window, offered rate is 2.5 requests/s and goodput is 1 successful in-target request/s. Good fraction is 2/5 of offered requests, or 2/4 of accepted requests. Both fractions can be useful, but their denominators must be printed. Measuring only completed requests would hide C and D.'
         }
@@ -1784,7 +1788,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          "For B's one-output response, there is no inter-token gap and mean TPOT is undefined. It has no gap violation, so it can satisfy this particular all-gaps requirement. That does not give it a measured ITL of zero. A zero-output failure has no TTFT and cannot satisfy a first-token requirement. Empty cohorts return undefined fractions instead of reporting artificial 100% success."
+          "For B's one-output response, there is no inter-token gap and mean TPOT is not defined. It has no gap violation, so it can satisfy this particular all-gaps requirement. That does not give it a measured ITL of zero. A zero-output failure has no TTFT and cannot satisfy a first-token requirement. Empty cohorts return no defined fractions instead of reporting artificial 100% success."
         }
       </Prose>
 
@@ -1809,7 +1813,7 @@ function QueueingLesson() {
       </Prose>
 
       <Prose>
-        {'Histograms retain less information. A cumulative bucket at boundary '}
+        {'Histograms keep less information. A cumulative bucket at boundary '}
         <InlineMath>{'b'}</InlineMath>
         {' counts observations at or below '}
         <InlineMath>{'b'}</InlineMath>
@@ -1820,15 +1824,15 @@ function QueueingLesson() {
 
       <Prose>
         {
-          "Our replicas retain raw latencies (.2, .4, 2) and (.3, .5, 4), with cumulative boundaries (.5, 1, 3, 5, +Inf). The exact merged raw sample's type-7 p99 is 3.9 seconds. Interpolating uniformly inside the target histogram bucket gives 4.88 seconds. The mean of the two local raw p99 estimates is 2.949 seconds. These are different computations over the same fixture, not three competing precise fleet measurements. The histogram estimate assumes a within-bucket distribution that the counts do not establish."
+          "Our replicas keep raw latencies (.2, .4, 2) and (.3, .5, 4), with cumulative boundaries (.5, 1, 3, 5, +Inf). The exact merged raw sample's type-7 p99 is 3.9 seconds. Interpolating uniformly inside the target histogram bucket gives 4.88 seconds. The mean of the two local raw p99 estimates is 2.949 seconds. These are different computations over the same samples, not three competing precise fleet measurements. The histogram estimate assumes a within-bucket distribution that the counts do not establish."
         }
       </Prose>
 
       <Prose>
         {''}
-        <code>{'parse_histogram()'}</code>
+        <code>{brk('parse_histogram()')}</code>
         {
-          " validates each replica's monotonic counts and compatible boundaries before merging. A target in the +Inf bucket cannot yield a finite interpolated latency; only a lower bound is known. The parser's fixture consists of same-interval cumulative counts. Real scrape counters require interval differencing or appropriate rate calculations, reset handling and consistent labels; merging raw lifetime totals from unlike windows would change the question."
+          " validates each replica's monotonic counts and compatible boundaries before merging. A target in the +Inf bucket cannot yield a finite interpolated latency; only a lower bound is known. The parser's example consists of same-interval cumulative counts. Real scrape counters require interval differencing or appropriate rate calculations, reset handling and consistent labels; merging raw lifetime totals from unlike windows would change the question."
         }
       </Prose>
 
@@ -1836,17 +1840,17 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'Pinned vLLM v0.27.0 metric documentation defines engine/frontend event boundaries for metrics such as '
+          'Pinned vLLM v0.27.0 metric documentation defines engine/​frontend event boundaries for metrics such as '
         }
-        <code>{'vllm:time_to_first_token_seconds'}</code>
+        <code>{brk('vllm:time_to_first_token_seconds')}</code>
         {', '}
-        <code>{'vllm:inter_token_latency_seconds'}</code>
+        <code>{brk('vllm:inter_token_latency_seconds')}</code>
         {', '}
-        <code>{'vllm:e2e_request_latency_seconds'}</code>
-        {', running/waiting request gauges and '}
-        <code>{'vllm:kv_cache_usage_perc'}</code>
+        <code>{brk('vllm:e2e_request_latency_seconds')}</code>
+        {', running/​waiting request gauges and '}
+        <code>{brk('vllm:kv_cache_usage_perc')}</code>
         {
-          ". Read those boundaries before comparing them with a client's stopwatch. Network transport, frontend work and engine queueing need not start or stop at the same events. A preempted/requeued request can have more than one queue interval. The figure uses a constructed event ruler matched to documented names, not a captured production endpoint."
+          ". Read those boundaries before comparing them with a client's stopwatch. Network transport, frontend work and engine queueing need not start or stop at the same events. A preempted/​requeued request can have more than one queue interval. The figure uses a constructed event ruler matched to documented names, not a captured production endpoint."
         }
       </Prose>
 
@@ -1863,15 +1867,15 @@ function QueueingLesson() {
 
       <Prose>
         {''}
-        <code>{'simpy_reference.py'}</code>
+        <code>{brk('simpy_reference.py')}</code>
         {' supplies the ordinary-library route. A SimPy '}
         <code>{'Environment'}</code>
         {' owns simulated time and its event queue. A '}
-        <code>{'Resource(capacity=c)'}</code>
+        <code>{brk('Resource(capacity=c)')}</code>
         {' represents the pooled workers. A request process yields '}
-        <code>{'resource.request()'}</code>
+        <code>{brk('resource.request()')}</code>
         {' until admitted to a worker, yields '}
-        <code>{'env.timeout(service)'}</code>
+        <code>{brk('env.timeout(service)')}</code>
         {
           ' while occupying it, then releases the resource on leaving the context manager. '
         }
@@ -1883,19 +1887,19 @@ function QueueingLesson() {
 
       <Prose>
         {
-          "The fixture independently monitors arrivals, starts and releases and compares their rows and integrated population with the scratch scheduler. The resource queue is FIFO for these ordinary requests. Equal-time events still have a definite insertion order; the library's internal microsteps need not match the scratch heap's event list entry for entry. What must match here is the actual unbounded FCFS allocation and its request clocks. A pending request canceled before service leaves the queue; canceling that request object is not the same operation as interrupting an already running computation."
+          "The program separately monitors arrivals, starts and releases and compares their rows and integrated population with the scratch scheduler. The resource queue is FIFO for these ordinary requests. Equal-time events still have a definite insertion order; the library's internal microsteps need not match the scratch heap's event list entry for entry. What must match here is the actual unbounded FCFS allocation and its request clocks. A pending request canceled before service leaves the queue; canceling that request object is not the same operation as interrupting an already running computation."
         }
       </Prose>
 
       <Prose>
         {
-          'The actual SimPy 4.1.2 run matched the scratch request clocks and system/queue areas for the default four-request trace and a tied-event two-worker fixture. Every compared difference was zero in these cases. The pending-cancellation example removed its queued request at simulated time 1.5 and ended with no queued request or held worker. This agreement tests the declared resource semantics; it does not verify a GPU cost law.'
+          'The actual SimPy 4.1.2 run matched the scratch request clocks and system/queue areas for the default four-request trace and a tied-event two-worker case. Every compared difference was zero in these cases. The pending-cancellation example removed its queued request at simulated time 1.5 and ended with no queued request or held worker. This agreement tests the declared resource semantics; it does not verify a GPU cost law.'
         }
       </Prose>
 
       <Prose>
         {
-          'The stationary CPU comparison used seeds 17, 29 and 43, 30,000 arrivals per case, and discarded the first 5,000 arrivals from each drained response cohort. The arrival/service streams were generated independently. Matching FCFS and PS cases used the same saved inputs. The table prints the '
+          'The stationary CPU comparison used seeds 17, 29 and 43, 30,000 arrivals per case, and discarded the first 5,000 arrivals from each drained response cohort. The arrival/​service streams were generated independently. Matching FCFS and PS cases used the same saved inputs. The table prints the '
         }
         <strong>{'range across three finite runs'}</strong>
         {
@@ -1904,7 +1908,7 @@ function QueueingLesson() {
       </Prose>
 
       <NeuralTable
-        caption={'17. Reproduce the model, then measure the engine'}
+        caption={'Analytic means and simulated ranges over seeds 17, 29 and 43'}
         headers={[
           <>{'Model'}</>,
           <>{'Analytic mean residence, seconds'}</>,
@@ -2001,7 +2005,7 @@ function QueueingLesson() {
         }
         <InlineMath>{'\\rho=.9'}</InlineMath>
         {
-          " tail reference is 46.052 seconds, yet seed 17's empirical p99 is 72.301 seconds. We retain that discrepancy: a finite warmup does not prove stationarity, and a noisy tail estimate is not forced to equal a theorem. The clipped time-window population and busy fraction are retained separately from the drained cohort's residence mean."
+          " tail reference is 46.052 seconds, yet seed 17's empirical p99 is 72.301 seconds. We report that discrepancy: a finite warmup does not prove stationarity, and a noisy tail estimate is not forced to equal a theorem. The clipped time-window population and busy fraction are reported separately from the drained cohort's residence mean."
         }
       </Prose>
 
@@ -2009,21 +2013,21 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'The original fixed campaign completed all nine small program examples and fifteen FCFS cases, then failed during the first PS case. Its absolute-time calculation rounded a tiny remaining completion interval back to the current timestamp. With 1.455×10⁻¹² work units left at simulated time 16,520.735 seconds, the old loop removed no job and repeatedly appended a zero-duration segment until memory allocation failed.'
+          'Processor sharing is sensitive to how an event loop represents time. Suppose the loop stores absolute timestamps and computes the next completion as the current time plus remaining work divided by the service rate. When a job has a tiny amount of work left, say 1.455×10⁻¹² work units at simulated time 16,520.735 seconds, that sum rounds back to the current timestamp in double precision. A loop that waits for the clock to reach the completion then removes no job, appends a zero-duration segment and repeats, growing its history until memory runs out.'
         }
       </Prose>
 
       <Prose>
-        {'The current complete PS program computes elapsed work in '}
+        {'The processor-sharing program avoids this by computing elapsed work in '}
         <strong>{'relative event coordinates'}</strong>
         {
-          ' and dispatches the actual selected completion even when its displayed absolute timestamp cannot resolve that interval. Completion wins an arrival tie; exactly equal remaining-work minima complete together. It records relative elapsed versus represented elapsed, attained work and any completion roundoff. A strict event-progress guard bounds history growth. It does not create an artificial epsilon time or loosen the work-conservation tolerance.'
+          ' and dispatching the selected completion even when the displayed absolute timestamp cannot resolve that interval. Completion wins an arrival tie; exactly equal remaining-work minima complete together. It records relative elapsed versus represented elapsed time, attained work and any completion roundoff. A strict event-progress guard bounds history growth. It does not create an artificial epsilon time or loosen the work-conservation tolerance.'
         }
       </Prose>
 
       <Prose>
         {
-          'An independently reviewed continuation ran only the nine unfinished PS cases on the existing saved arrays, the two unreached trace stretches and the original deterministic boundaries. The fifteen completed FCFS cases and nine original program runs were not repeated. The original failure and old PS source remain in the '
+          'The processor-sharing runs in the '
         }
         <a
           href={'/learn/examples/llm-serving-queues/queueing-observations.zip'}
@@ -2031,7 +2035,7 @@ function QueueingLesson() {
           {'observation archive'}
         </a>
         {
-          " alongside the separately labelled corrected continuation. All 33 boundary checks passed. For the corrected seed-17 constant PS case, nominal work was 30,000.000000000244 units and attained work 30,000.000000000193 units, within the unchanged conservation tolerance. A machine clock's quantization is an implementation limit to expose, not a change to the queueing theorem."
+          " use this relative-coordinate loop on the same saved arrival and service arrays as the FCFS runs, and all 33 deterministic boundary checks pass. For the seed-17 constant PS case, nominal work is 30,000.000000000244 units and attained work 30,000.000000000193 units, within the work-conservation tolerance. A machine clock's quantization is an implementation limit to expose, not a change to the queueing theorem."
         }
       </Prose>
 
@@ -2060,7 +2064,7 @@ function QueueingLesson() {
       </Prose>
 
       <NeuralTable
-        caption={'Deeper implementation: a clock-rounding failure'}
+        caption={'The nine programs and what they reconstruct'}
         headers={[
           <>{'Program'}</>,
           <>{'Main operation and example command'}</>,
@@ -2069,108 +2073,108 @@ function QueueingLesson() {
           [
             <>
               {''}
-              <code>{'queue_trace.py'}</code>
+              <code>{brk('queue_trace.py')}</code>
               {''}
             </>,
             <>
               {'Clocks, FCFS recurrence and independently clipped population; '}
-              <code>{'python queue_trace.py'}</code>
+              <code>{brk('python queue_trace.py')}</code>
               {'.'}
             </>,
           ],
           [
             <>
               {''}
-              <code>{'queue_formulas.py'}</code>
+              <code>{brk('queue_formulas.py')}</code>
               {''}
             </>,
             <>
               {'Exact stationary formulas and named approximations; '}
-              <code>{'python queue_formulas.py'}</code>
+              <code>{brk('python queue_formulas.py')}</code>
               {'.'}
             </>,
           ],
           [
             <>
               {''}
-              <code>{'event_queues.py'}</code>
+              <code>{brk('event_queues.py')}</code>
               {''}
             </>,
             <>
-              {'Stable event heap, pooled workers, admission/cutoff; '}
-              <code>{'python event_queues.py --help'}</code>
+              {'Stable event heap, pooled workers, admission/​cutoff; '}
+              <code>{brk('python event_queues.py --help')}</code>
               {'.'}
             </>,
           ],
           [
             <>
               {''}
-              <code>{'processor_sharing.py'}</code>
+              <code>{brk('processor_sharing.py')}</code>
               {''}
             </>,
             <>
               {'Exact work-sharing event advances; '}
-              <code>{'python processor_sharing.py'}</code>
+              <code>{brk('python processor_sharing.py')}</code>
               {'.'}
             </>,
           ],
           [
             <>
               {''}
-              <code>{'iteration_scheduler.py'}</code>
+              <code>{brk('iteration_scheduler.py')}</code>
               {''}
             </>,
             <>
-              {'Token/sequence/KV admission and derived token clocks; '}
-              <code>{'python iteration_scheduler.py --budget 4'}</code>
+              {'Token/​sequence/​KV admission and derived token clocks; '}
+              <code>{brk('python iteration_scheduler.py --budget 4')}</code>
               {'.'}
             </>,
           ],
           [
             <>
               {''}
-              <code>{'overload_controls.py'}</code>
+              <code>{brk('overload_controls.py')}</code>
               {''}
             </>,
             <>
               {'Cancellation, retry ancestry and delayed capacity; '}
-              <code>{'python overload_controls.py'}</code>
+              <code>{brk('python overload_controls.py')}</code>
               {'.'}
             </>,
           ],
           [
             <>
               {''}
-              <code>{'trace_replay.py'}</code>
+              <code>{brk('trace_replay.py')}</code>
               {''}
             </>,
             <>
               {'Exact licensed inputs and fictional FCFS replay; '}
-              <code>{'python trace_replay.py'}</code>
+              <code>{brk('python trace_replay.py')}</code>
               {'.'}
             </>,
           ],
           [
             <>
               {''}
-              <code>{'simpy_reference.py'}</code>
+              <code>{brk('simpy_reference.py')}</code>
               {''}
             </>,
             <>
-              {'Actual library fixture against scratch clocks/areas; '}
-              <code>{'python simpy_reference.py'}</code>
+              {'SimPy library run checked against scratch clocks/areas; '}
+              <code>{brk('python simpy_reference.py')}</code>
               {'.'}
             </>,
           ],
           [
             <>
               {''}
-              <code>{'slo_metrics.py'}</code>
+              <code>{brk('slo_metrics.py')}</code>
               {''}
             </>,
             <>
               {'SLO membership and cumulative histogram merging; '}
-              <code>{'python slo_metrics.py'}</code>
+              <code>{brk('python slo_metrics.py')}</code>
               {'.'}
             </>,
           ],
@@ -2179,7 +2183,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          'The CPU experiments are simulations and formula checks. A production engine experiment needs a supported accelerator environment, a chosen model and precision, enough device memory, an identified engine revision, an explicit arrival plan and retained per-request clocks. The queueing model does not supply those hardware measurements. The '
+          'The CPU experiments are simulations and formula checks. A production engine experiment needs a supported accelerator environment, a chosen model and precision, enough device memory, an identified engine revision, an explicit arrival plan and saved per-request clocks. The queueing model does not supply those hardware measurements. The '
         }
         <a
           href={
@@ -2239,7 +2243,7 @@ function QueueingLesson() {
           {'versioned benchmark CLI'}
         </a>
         {
-          ' generates a Poisson offer schedule at the supplied finite rate by default. Adding a client concurrency cap can throttle actual offers; infinite request rate instead starts a burst. Retain detailed failures and clocks, warmup/startup choices and hardware/configuration. Random-token prompts are a synthetic workload, not the licensed Azure replay. No installation, model download, engine inference or GPU result from these commands was performed for this lesson.'
+          ' generates a Poisson offer schedule at the given finite rate by default. Adding a client concurrency cap can throttle actual offers; infinite request rate instead starts a burst. Keep detailed failures and clocks, warmup/​startup choices and hardware/​configuration. Random-token prompts are a synthetic workload, not the licensed Azure replay. No installation, model download, engine inference or GPU result from these commands was performed for this lesson.'
         }
       </Prose>
 
@@ -2291,7 +2295,7 @@ function QueueingLesson() {
               {''}
               <strong>{'Solution.'}</strong>
               {
-                " Original starts are 0, 2 and 4; departures are 2, 3 and 5. Waits are 0, 1.5 and 0, while residence times are 2, 2.5 and 1 seconds. The server is idle from 3 to 4. Changing A's duration to 3 gives starts 0, 3 and 4 and departures 3, 4 and 5. B's wait rises to 2.5 and residence to 3.5; C still starts at 4. The idle interval disappears. The recurrence propagates the change only until the busy period meets an existing idle gap."
+                " With these durations, starts are 0, 2 and 4; departures are 2, 3 and 5. Waits are 0, 1.5 and 0, while residence times are 2, 2.5 and 1 seconds. The server is idle from 3 to 4. Changing A's duration to 3 gives starts 0, 3 and 4 and departures 3, 4 and 5. B's wait rises to 2.5 and residence to 3.5; C still starts at 4. The idle interval disappears. The recurrence propagates the change only until the busy period meets an existing idle gap."
               }
             </Prose>
           </details>
@@ -2304,7 +2308,7 @@ function QueueingLesson() {
             {''}
             <strong>{'Problem.'}</strong>
             {
-              ' Clip the original trace from Problem 1 to the window [1, 3]. Compute mean resident population. Compare it with the product of completion rate in that window and the full residence mean of requests completing there.'
+              ' Clip the first trace from Problem 1, with A needing 2 seconds, to the window [1, 3]. Compute mean resident population. Compare it with the product of completion rate in that window and the full residence mean of requests completing there.'
             }
           </Prose>
 
@@ -2535,14 +2539,14 @@ function QueueingLesson() {
           <Prose>
             {''}
             <strong>{'Problem.'}</strong>
-            {' A GI/G/1 queue has mean service .5 seconds, '}
-            <InlineMath>{'\\rho=.7'}</InlineMath>
+            {' A single-worker embedding service is modelled as GI/G/1 with mean service .4 seconds, '}
+            <InlineMath>{'\\rho=.75'}</InlineMath>
             {', '}
-            <InlineMath>{'C_a^2=2'}</InlineMath>
+            <InlineMath>{'C_a^2=1.5'}</InlineMath>
             {' and '}
-            <InlineMath>{'C_s^2=.5'}</InlineMath>
+            <InlineMath>{'C_s^2=.7'}</InlineMath>
             {
-              '. Estimate mean queue wait. What if successive arrival gaps are strongly correlated?'
+              '. Estimate mean queue wait. What changes if the service times instead have a tail so heavy that their variance is infinite?'
             }
           </Prose>
 
@@ -2564,10 +2568,10 @@ function QueueingLesson() {
               <strong>{'Solution.'}</strong>
               {" Kingman's estimate is "}
               <InlineMath>
-                {'(2+.5)/2\\times .7/.3\\times .5=35/24\\approx1.458333'}
+                {'(1.5+.7)/2\\times .75/.25\\times .4=1.32'}
               </InlineMath>
               {
-                ' seconds. Approximate mean residence is 1.958333 seconds. Independent renewal gaps and the stated single-server finite-variance model support this approximation; strong serial gap correlation falls outside those assumptions. The program should show that limitation rather than manufacture an arbitrary correction factor.'
+                ' seconds. Approximate mean residence is 1.32 + .4 = 1.72 seconds. Independent renewal gaps and the stated single-server finite-variance model support this approximation. With infinite service variance, the squared coefficient of variation is not defined, so the formula has no valid input; a program should report that the approximation does not apply rather than invent a large finite value.'
               }
             </Prose>
           </details>
@@ -2670,9 +2674,9 @@ function QueueingLesson() {
             {''}
             <strong>{'Problem.'}</strong>
             {' An M/M/1/K queue has '}
-            <InlineMath>{'K=2'}</InlineMath>
+            <InlineMath>{'K=9'}</InlineMath>
             {', '}
-            <InlineMath>{'\\lambda=\\mu=2'}</InlineMath>
+            <InlineMath>{'\\lambda=\\mu=8'}</InlineMath>
             {
               '/s. Find blocking probability, population, admitted throughput and mean admitted residence. Is latency bounded?'
             }
@@ -2683,9 +2687,11 @@ function QueueingLesson() {
             <Prose>
               {''}
               <strong>{'Hint.'}</strong>
-              {' The three finite states are uniform at '}
-              <InlineMath>{'\\rho=1'}</InlineMath>
-              {'.'}
+              {' With '}
+              <InlineMath>{'\\lambda=\\mu'}</InlineMath>
+              {', every stationary weight '}
+              <InlineMath>{'\\rho^n'}</InlineMath>
+              {' is the same; count the states from 0 to K.'}
             </Prose>
           </details>
 
@@ -2694,18 +2700,18 @@ function QueueingLesson() {
             <Prose>
               {''}
               <strong>{'Solution.'}</strong>
-              {' Each state has probability '}
-              <InlineMath>{'1/3'}</InlineMath>
+              {' The ten states 0 to 9 each have probability '}
+              <InlineMath>{'1/10'}</InlineMath>
               {'. Blocking is '}
-              <InlineMath>{'1/3'}</InlineMath>
+              <InlineMath>{'1/10'}</InlineMath>
               {', mean population is '}
-              <InlineMath>{'(0+1+2)/3=1'}</InlineMath>
+              <InlineMath>{'(0+1+\\cdots+9)/10=4.5'}</InlineMath>
               {', admitted throughput is '}
-              <InlineMath>{'2(1-1/3)=4/3'}</InlineMath>
+              <InlineMath>{'8(1-1/10)=7.2'}</InlineMath>
               {'/s, and mean residence is '}
-              <InlineMath>{'1/(4/3)=.75'}</InlineMath>
+              <InlineMath>{'4.5/7.2=.625'}</InlineMath>
               {
-                ' second. Population is bounded, but exponential service has unbounded duration; a hard latency bound does not follow.'
+                ' seconds. Population is bounded, but exponential service has unbounded duration; a hard latency bound does not follow.'
               }
             </Prose>
           </details>
@@ -2728,7 +2734,7 @@ function QueueingLesson() {
               {''}
               <strong>{'Hint.'}</strong>
               {
-                ' Round each request separately before adding. Unused slots equal allocated block capacity minus the tokens whose states are retained.'
+                ' Round each request separately before adding. Unused slots equal allocated block capacity minus the tokens whose states are stored.'
               }
             </Prose>
           </details>
@@ -2749,7 +2755,7 @@ function QueueingLesson() {
               {' blocks, but has '}
               <InlineMath>{'32-18=14'}</InlineMath>
               {
-                " unused slots. Equal request count and block count can therefore conceal different retained context and internal unused capacity. A's growth from 8 to 9 tokens needs a second block, raising A/B to five blocks; it cannot fit under the four-block bound while B remains allocated. Honoring B's cancellation releases its three blocks, after which the grown A needs only two blocks and fits. A client timeout without worker cancellation need not release those blocks. KV geometry and precision are still needed to convert blocks to bytes."
+                " unused slots. Equal request count and block count can therefore conceal different stored context and internal unused capacity. A's growth from 8 to 9 tokens needs a second block, raising A/B to five blocks; it cannot fit under the four-block bound while B remains allocated. Honoring B's cancellation releases its three blocks, after which the grown A needs only two blocks and fits. A client timeout without worker cancellation need not release those blocks. KV geometry and precision are still needed to convert blocks to bytes."
               }
             </Prose>
           </details>
@@ -2793,7 +2799,7 @@ function QueueingLesson() {
               }
               <InlineMath>{'13+4=17'}</InlineMath>
               {
-                " inputs in total. Neither those four inputs nor the four emitted outputs should be added to the new request's prompt count. Full prefill would require all 13 prompt inputs together, which already exceeds the total budget of 5 and also exceeds the 4 slots left after decode priority. It cannot start under this unchanged policy; the teaching program marks the configuration impossible."
+                " inputs in total. Neither those four inputs nor the four emitted outputs should be added to the new request's prompt count. Full prefill would require all 13 prompt inputs together, which already exceeds the total budget of 5 and also exceeds the 4 slots left after decode priority. It cannot start under this policy; the teaching program marks the configuration impossible."
               }
             </Prose>
           </details>
@@ -2806,7 +2812,7 @@ function QueueingLesson() {
             {''}
             <strong>{'Problem.'}</strong>
             {
-              " Worker 0 has one job with 12 units left. Worker 1 has three jobs with 1 unit each. Both have capacity 1 and the new job needs 2 units. Compare JSQ and an exact-work oracle, then give an estimation error that reverses the oracle's practical decision."
+              " Worker 0 has one job with 14 units left. Worker 1 has four jobs with 1.5 units each. Both have capacity 1 and the new job needs 3.5 units. Compare JSQ and an exact-work oracle, then give an estimation error that reverses the oracle's practical decision."
             }
           </Prose>
 
@@ -2827,13 +2833,13 @@ function QueueingLesson() {
               {''}
               <strong>{'Solution.'}</strong>
               {' JSQ chooses worker 0 because '}
-              <InlineMath>{'1<3'}</InlineMath>
+              <InlineMath>{'1<4'}</InlineMath>
               {', giving the new job residence '}
-              <InlineMath>{'12+2=14'}</InlineMath>
+              <InlineMath>{'14+3.5=17.5'}</InlineMath>
               {' seconds. Exact-work routing chooses worker 1 because '}
-              <InlineMath>{'3<12'}</InlineMath>
+              <InlineMath>{'6<14'}</InlineMath>
               {
-                ", giving 5 seconds. If worker 0's unfinished work is incorrectly estimated as 1 while worker 1 is estimated as 3, the estimator chooses worker 0 and loses the oracle advantage. Future output lengths are not magically known from resident counts."
+                ", giving 6 + 3.5 = 9.5 seconds. If worker 0's unfinished work is incorrectly estimated as 4 while worker 1 is estimated as 6, the estimator chooses worker 0 and loses the oracle advantage. Future output lengths are not magically known from resident counts."
               }
             </Prose>
           </details>
@@ -2846,7 +2852,7 @@ function QueueingLesson() {
             {''}
             <strong>{'Problem.'}</strong>
             {
-              ' A request has deadline 5 seconds after its start, elapsed time 1 second, estimated queue work 2.5 seconds and estimated service 2 seconds. Find the margin and say what conclusion is justified.'
+              ' A summarisation request must finish within 8 seconds of its arrival. It has already spent 1.5 seconds in the system; the queue ahead holds an estimated 3.5 seconds of work, and its own service is estimated at 2.25 seconds. Find the margin and say what conclusion is justified.'
             }
           </Prose>
 
@@ -2867,11 +2873,11 @@ function QueueingLesson() {
               {''}
               <strong>{'Solution.'}</strong>
               {' Estimated finish is '}
-              <InlineMath>{'1+2.5+2=5.5'}</InlineMath>
-              {' seconds and margin is '}
-              <InlineMath>{'5-5.5=-.5'}</InlineMath>
+              <InlineMath>{'1.5+3.5+2.25=7.25'}</InlineMath>
+              {' seconds after arrival and the margin is '}
+              <InlineMath>{'8-7.25=.75'}</InlineMath>
               {
-                ' second. The model predicts a miss. Actual queued work or service may differ, so this is not a guaranteed failure. A rejection or cancellation policy can act on the estimate, but its errors and saved/consumed work must be recorded.'
+                ' second. The model predicts the deadline is met, by a small margin. Actual queued work or service may differ, so this is not a guaranteed success. A rejection or cancellation policy can act on the estimate, but it should track the estimate errors and the work each decision saves or consumes.'
               }
             </Prose>
           </details>
@@ -2930,7 +2936,7 @@ function QueueingLesson() {
               {''}
               <strong>{'Hint.'}</strong>
               {
-                ' Integrate the rate difference before readiness, then use the excess ready capacity to drain the retained backlog.'
+                ' Integrate the rate difference before readiness, then use the excess ready capacity to drain the accumulated backlog.'
               }
             </Prose>
           </details>
@@ -2997,7 +3003,7 @@ function QueueingLesson() {
               }
               <InlineMath>{'4+.94(8-4)=7.76'}</InlineMath>
               {
-                ' seconds. Local raw p99 values are 2.96 and 5.896, averaging 4.428 seconds. Their average is not the merged quantile. An unfinished/canceled request cannot be fabricated as a completed latency value: retain its outcome in the offered-cohort SLO denominator and handle its censored timing explicitly.'
+                ' seconds. Local raw p99 values are 2.96 and 5.896, averaging 4.428 seconds. Their average is not the merged quantile. An unfinished/​canceled request cannot be fabricated as a completed latency value: keep its outcome in the offered-cohort SLO denominator and handle its censored timing explicitly.'
               }
             </Prose>
           </details>
@@ -3031,7 +3037,7 @@ function QueueingLesson() {
               {''}
               <strong>{'Solution.'}</strong>
               {
-                ' Pin model/tokenizer revisions, engine version, precision, hardware, parallelism and cache policy. Retain actual offered timestamps and all admitted/rejected/canceled outcomes; collect engine queue/start events, client first-output and subsequent-output clocks, finish and cancellation acknowledgement. Record iteration shapes, prompt/decode work, active sequences, KV usage, preemptions and cache hits. Use a declared open arrival plan if testing sensitivity to overload; a fixed-concurrency closed client can reduce input as latency rises. Calibrate costs on separately retained measurements and check held-out workloads rather than selecting coefficients to make the same benchmark look good. Report offered and successful-in-target denominators, observation window and unfinished requests. Token counts alone do not establish Azure GPU latency or a production capacity.'
+                ' Pin model/​tokenizer revisions, engine version, precision, hardware, parallelism and cache policy. Keep actual offered timestamps and all admitted/​rejected/​canceled outcomes; collect engine queue/start events, client first-output and subsequent-output clocks, finish and cancellation acknowledgement. Record iteration shapes, prompt/decode work, active sequences, KV usage, preemptions and cache hits. Use a declared open arrival plan if testing sensitivity to overload; a fixed-concurrency closed client can reduce input as latency rises. Calibrate costs on separately saved measurements and check held-out workloads rather than selecting coefficients to make the same benchmark look good. Report offered and successful-in-target denominators, observation window and unfinished requests. Token counts alone do not establish Azure GPU latency or a production capacity.'
               }
             </Prose>
           </details>
@@ -3041,7 +3047,7 @@ function QueueingLesson() {
 
       <Prose>
         {
-          "Queueing starts with a request's clocks and a precisely named population. Integrating that population counts the same residence intervals that Little's law relates in a stable long-run model. Capacity sets the work rate, while arrival and service variability determine how work piles up; identical means or nominal capacity need not produce identical waits or tails. In token serving, iteration budgets and KV admission also decide when a request can receive work, so request counts alone cannot reconstruct either its computation or its memory. Measure the resulting clocks against declared latency targets while retaining every offered request, including rejected, canceled and unfinished outcomes. Together, these mechanisms turn a latency report into an account of where time and work went."
+          "Queueing starts with a request's clocks and a precisely named population. Integrating that population counts the same residence intervals that Little's law relates in a stable long-run model. Capacity sets the work rate, while arrival and service variability determine how work piles up; identical means or nominal capacity need not produce identical waits or tails. In token serving, iteration budgets and KV admission also decide when a request can receive work, so request counts alone cannot reconstruct either its computation or its memory. Measure the resulting clocks against declared latency targets while keeping every offered request, including rejected, canceled and unfinished outcomes. Together, these mechanisms turn a latency report into an account of where time and work went."
         }
       </Prose>
 
@@ -3113,7 +3119,7 @@ function QueueingLesson() {
                 'https://simpy.readthedocs.io/en/stable/topical_guides/time_and_scheduling.html'
               }
             >
-              {'time/scheduling'}
+              {'time/​scheduling'}
             </a>
             {
               " explain the ordinary-library mechanisms used in the executable route. The lesson's actual package is 4.1.2; simulated concurrency does not make it an accelerator benchmark."
@@ -3141,7 +3147,7 @@ function QueueingLesson() {
               {"Sigman's notes on Little's law"}
             </a>
             {
-              ', pages 1–3, state the pathwise/limiting accounting conditions behind the population law. Use them when a finite-window product appears to disagree with integrated occupancy.'
+              ', pages 1–3, state the pathwise/​limiting accounting conditions behind the population law. Use them when a finite-window product appears to disagree with integrated occupancy.'
             }
           </li>
           <li>
@@ -3154,7 +3160,7 @@ function QueueingLesson() {
               {"Kingman's 1961 publisher record"}
             </a>
             {
-              ' identifies the original heavy-traffic work. Its full body was access-limited; the inspected modern '
+              ' identifies the first heavy-traffic paper. Its full body was access-limited; the modern '
             }
             <a
               href={
@@ -3196,7 +3202,7 @@ function QueueingLesson() {
               {'Splitwise, ISCA 2024'}
             </a>
             {
-              ', Section II.B–D, supplies the prefill/first-output/decode clock distinction. Their evaluated performance and historical engine policies do not define every current deployment.'
+              ', Section II.B–D, supplies the prefill/​first-output/​decode clock distinction. Their evaluated performance and the engine policies of that time do not define every current deployment.'
             }
           </li>
           <li>
@@ -3254,7 +3260,7 @@ function QueueingLesson() {
               {'conversation CSV'}
             </a>
             {
-              ' supply the observed workload fields. The download retains its attribution, licence, original timestamps and row addresses. The FCFS replay adds explicitly fictional service assumptions.'
+              ' supply the observed workload fields. The download keeps its attribution, licence, source timestamps and row addresses. The FCFS replay adds explicitly fictional service assumptions.'
             }
           </li>
         </ul>

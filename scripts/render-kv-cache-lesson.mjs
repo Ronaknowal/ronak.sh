@@ -5,7 +5,7 @@ import { renderPreparedLesson } from './lib/prepared-lesson-renderer.mjs';
 
 const directory = 'docs/teaching/llm-architecture-training/kv-cache-memory-management';
 const manuscript = fs.readFileSync(`${directory}/lesson.md`, 'utf8');
-const expected = 'b1d4e74fc78c97908e3f80e6ecb26e6d17a71eea71d7510448593d6a3c7aa9f8';
+const expected = 'e79dc42b9ecba06017a65b36d692c15f9bf17fb71fc8e6b7d6e9fd5a9e9c4d84';
 const digest = value => createHash('sha256').update(value).digest('hex');
 if (digest(manuscript) !== expected) throw new Error('Accepted manuscript changed');
 const groups = {
@@ -68,6 +68,17 @@ body = body.replace(/<H2>\{("(?:[^"\\]|\\.)*")}<\/H2>/g, (heading, literal) => {
   return targets.map(([alias]) => `<span id="${alias}" aria-hidden="true" />\n`).join('') + heading;
 });
 if (matched !== 11) throw new Error(`Only ${matched} legacy anchors mapped`);
+// Long inline code may wrap only after a separator (., _, =, (, /, \), never inside a word.
+body = body.replace(/<code>\{("(?:[^"\\]|\\.)*")\}<\/code>/g, (match, literal) => {
+  const value = JSON.parse(literal);
+  if (value.length < 14) return match;
+  const parts = value.split(/(?<=[._=(\/\\,])(?=[^._=(\/\\,)\s])/).reduce((list, part) => {
+    if (list.length && (part.length < 3 || list[list.length - 1].length < 3)) list[list.length - 1] += part;
+    else list.push(part);
+    return list;
+  }, []);
+  return parts.length < 2 ? match : `<code>${parts.map(part => `{${JSON.stringify(part)}}`).join('<wbr />')}</code>`;
+});
 body = body.replace(/\{("(?:[^"\\]|\\.)*")\}/g, (match, literal) => {
   const value = JSON.parse(literal);
   if (value.length < 100) return match;

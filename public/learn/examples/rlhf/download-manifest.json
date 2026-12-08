@@ -26,7 +26,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "198498ed60b7b2379735b4d5e08d8e16a336dcc2aece3c8ea3aa1b692374479b"
+      "sha256": "d33371a3248a207d0ea9080d3670484f229049d23bff0f9a0e91743155fe4097"
     },
     {
       "path": "records.json",
@@ -42,11 +42,11 @@
     },
     {
       "path": "rlhf_study.py",
-      "sha256": "55e62ce26d38c9d705944afc5f8b6b2259b877dd4712333b4876fd0f89142395"
+      "sha256": "464e5062cd9fec83d1aca8e0578d92c5dea6f08fe392c4cddb15609560232e7a"
     },
     {
       "path": "study-protocol.md",
-      "sha256": "34fbd4c396b20ee8163c0cfb5ea8c5dee2ad6a6f8e9e8aae1b1ccfe3113743d3"
+      "sha256": "39d12ec96b5a5988958b465ea4585d441f3063197e5ce07cece34aa5d43c6c80"
     },
     {
       "path": "token_credit.py",

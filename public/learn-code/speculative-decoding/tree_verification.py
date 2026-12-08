@@ -1,7 +1,7 @@
 """Actual ancestor-masked TinyLM forward and exact ordered proposal correction.
 
 python tree_verification.py
-The small packed tree is a correctness fixture, not a full SpecInfer engine.
+The small packed tree is a correctness example, not a full SpecInfer engine.
 """
 
 from collections import defaultdict

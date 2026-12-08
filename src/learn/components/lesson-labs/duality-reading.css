@@ -18,3 +18,5 @@
 .duality-plot--narrow{max-width:30rem}
 .duality-loop{min-width:0}.duality-loop svg{display:block;width:100%;height:auto;max-width:30rem;margin-inline:auto}.duality-loop__title{margin:.2rem 0 .4rem;color:#ccc}
 .duality-matrix td[data-sign=negative]{outline:2px dashed #bbb;outline-offset:-6px}
+/* Narrow-viewport containment */
+.duality-reading div:has(> .duality-matrix) { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }

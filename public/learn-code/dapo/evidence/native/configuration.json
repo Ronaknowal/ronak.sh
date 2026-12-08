@@ -1,5 +1,5 @@
 {
-  "output_dir": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\dapo-research\\study\\native\\trainer",
+  "output_dir": "scratch\\dapo-research\\study\\native\\trainer",
   "per_device_train_batch_size": 4,
   "num_train_epochs": 3.0,
   "max_steps": 2,

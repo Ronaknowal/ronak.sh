@@ -1,7 +1,7 @@
 """Extract known-valid-prefix local labels from pinned PRM800K records.
 
 python prm_records.py --train phase2_train.jsonl --test phase2_test.jsonl --out data
-Inputs may be the retained complete-record prefixes or full upstream files.
+Inputs may be the bundled complete-record prefixes or full upstream files.
 Only source addresses and grouping use IDs; no label or answer becomes a feature.
 """
 

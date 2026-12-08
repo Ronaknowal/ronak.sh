@@ -1,4 +1,5 @@
-// Generated from the accepted manuscript by scripts/render-prefix-caching-lesson.mjs.
+// Hand-maintained. First generated from docs/teaching/llm-architecture-training/prefix-caching-prompt-caching/lesson.md
+// by scripts/render-prefix-caching-lesson.mjs; edit this file directly and do not regenerate it.
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
@@ -30,7 +31,7 @@ function PrefixCachingLesson() {
       <strong>
         {"You will learn to"}
       </strong>
-      {" trace a new query through retained keys and values; identify a compatible prefix; manage finite shared pages without corrupting active requests; count saved work and physical bytes; reuse a real decoder cache; and interpret a provider's cache lifetime and usage fields."}
+      {" trace a new query through cached keys and values; identify a compatible prefix; manage finite shared pages without corrupting active requests; count saved work and physical bytes; reuse a real decoder cache; and interpret a provider's cache lifetime and usage fields."}
     </Prose>
 
 
@@ -77,11 +78,11 @@ function PrefixCachingLesson() {
     <Prose>
       {"Consider token-ID sequences A="}
       <code>
-        {"[1,2,3,4,5,6,7,8,9,10]"}
+        {"[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"}
       </code>
       {" and B="}
       <code>
-        {"[1,2,3,4,5,6,7,8,11,12]"}
+        {"[1, 2, 3, 4, 5, 6, 7, 8, 11, 12]"}
       </code>
       {". These are integer token IDs, not an assertion that each written word is one token. Their first eight IDs agree. A's last two IDs and B's last two IDs differ."}
     </Prose>
@@ -157,7 +158,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"Change B's zero-based index 5 from 6 to 20. Positions 0–4 remain the same causal prefix, but positions 5 onward need new computation. With page size 4, only the first complete page remains eligible. Changing an index in B's last two tokens instead preserves the first eight positions. Restore the original ID to recover the original compatibility boundary."}
+      {"Change B's zero-based index 5 from 6 to 20. Positions 0–4 remain the same causal prefix, but positions 5 onward need new computation. With page size 4, only the first complete page remains eligible. Changing an index in B's last two tokens instead preserves the first eight positions. Restore B's unedited ID 6 to recover the eight-row compatibility boundary."}
     </Prose>
 
 
@@ -169,7 +170,7 @@ function PrefixCachingLesson() {
       <strong>
         {"compatibility namespace"}
       </strong>
-      {" identifies the model revision, adapter, tokenization/input convention, positional treatment, attention-mask policy and any other effective inputs, including multimodal state when present. A "}
+      {" identifies the model revision, adapter, tokenization/<wbr />input convention, positional treatment, attention-mask policy and any other effective inputs, including multimodal state when present. A "}
       <strong>
         {"trust group"}
       </strong>
@@ -254,7 +255,7 @@ function PrefixCachingLesson() {
     </Prose>
 
 
-    <CodeBlock language={"sh"}>
+    <CodeBlock language={"sh"} filename={"setup-and-first-stages.sh"}>
       {"python -m venv .venv\n# Windows PowerShell: .venv/Scripts/Activate.ps1\n# macOS/Linux: source .venv/bin/activate\npython -m pip install -r requirements.txt\npython prefix_study.py --stage finite --output results\npython prefix_study.py --stage tiny --output results"}
     </CodeBlock>
 
@@ -264,7 +265,7 @@ function PrefixCachingLesson() {
       <code>
         {"README.md"}
       </code>
-      {" gives the full sequence and separate optional API setup. Saved JSON observations let you inspect the supplied results without running a model. New runs create an exclusive stage directory so a previous result is not silently replaced; use a new output directory for your own changed experiment."}
+      {" gives the full sequence and separate optional API setup. Saved JSON observations let you inspect the results of a complete run without running a model. New runs create an exclusive stage directory so a previous result is not silently replaced; use a new output directory for your own changed experiment."}
     </Prose>
 
 
@@ -314,7 +315,7 @@ function PrefixCachingLesson() {
       <code>
         {"eligible_rows(9,4)"}
       </code>
-      {" gives 8. The program's complete finite checks include the supplied boundary cases and a deliberately colliding digest. All new cache code here is batch-independent bookkeeping; it does not normalize token IDs or alter model inputs to manufacture a hit."}
+      {" gives 8. The program's complete finite checks include these boundary cases and a deliberately colliding digest. All new cache code here is batch-independent bookkeeping; it does not normalize token IDs or alter model inputs to manufacture a hit."}
     </Prose>
 
 
@@ -346,7 +347,7 @@ function PrefixCachingLesson() {
       <InlineMath>
         {"T(n)=n(n+1)/2"}
       </InlineMath>
-      {", retained prefix length "}
+      {", reused prefix length "}
       <InlineMath>
         {"P"}
       </InlineMath>
@@ -361,7 +362,7 @@ function PrefixCachingLesson() {
     <div className="pc-equation">
 
       <MathBlock>
-        {"\\text{avoided pairs}=T(P),\\qquad\n\\text{remaining pairs}=T(L)-T(P)=RP+\\frac{R(R+1)}2."}
+        {"\\begin{aligned}\\text{avoided pairs}&=T(P),\\\\\\text{remaining pairs}&=T(L)-T(P)\\\\&=RP+\\frac{R(R+1)}2.\\end{aligned}"}
       </MathBlock>
 
     </div>
@@ -427,7 +428,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"A free page has no owner or reusable content. Admission reserves a page for a request before computation has finished. Successful computation fills it; a full page can then be indexed as complete. An active page has at least one owner and cannot be evicted. When its last owner releases it, a complete page becomes retained inactive: it still occupies memory and remains reusable, but is eligible for eviction. An incomplete tail in this implementation returns to the free pool after its last owner releases it."}
+      {"A free page has no owner or reusable content. Admission reserves a page for a request before computation has finished. Successful computation fills it; a full page can then be indexed as complete. An active page has at least one owner and cannot be evicted. When its last owner releases it, a complete page becomes inactive but cached: it still occupies memory and remains reusable, but is eligible for eviction. An incomplete tail in this implementation returns to the free pool after its last owner releases it."}
     </Prose>
 
 
@@ -448,7 +449,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"Admission must be planned before mutation. Suppose a request can reuse one retained page and needs two new pages. It must exclude the matched page from the eviction candidates. If only one unprotected page can be reclaimed, admission fails without altering ownership, contents, index or queue order. Otherwise a rejected request could damage the very cache state it was trying to reuse."}
+      {"Admission must be planned before mutation. Suppose a request can reuse one inactive cached page and needs two new pages. It must exclude the matched page from the eviction candidates. If only one unprotected page can be reclaimed, admission fails without altering ownership, contents, index or queue order. Otherwise a rejected request could damage the very cache state it was trying to reuse."}
     </Prose>
 
 
@@ -510,7 +511,7 @@ function PrefixCachingLesson() {
       <code>
         {"[0,1,3]"}
       </code>
-      {", with two owners on pages 0 and 1. An unrelated request is denied while all four pages are active; the snapshot stays identical. After both releases, pages 2 and 3 are free and pages 0 and 1 are retained. The invariant checks ensure each physical page is in exactly one of free, retained inactive or active ownership."}
+      {", with two owners on pages 0 and 1. An unrelated request is denied while all four pages are active; the snapshot stays identical. After both releases, pages 2 and 3 are free and pages 0 and 1 stay cached. The invariant checks ensure each physical page is in exactly one of free, inactive cached or active ownership."}
     </Prose>
 
 
@@ -557,7 +558,7 @@ function PrefixCachingLesson() {
       <InlineMath>
         {"6M"}
       </InlineMath>
-      {". A retained inactive page also occupies physical bytes even when no live request table points to it. Metadata and unused tail slots need separate accounting."}
+      {". An inactive cached page also occupies physical bytes even when no live request table points to it. Metadata and unused tail slots need separate accounting."}
     </Prose>
 
 
@@ -596,7 +597,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"The 2 counts K and V. Our native fixture later uses two layers, two KV heads, four positions, four features and FP32 scalars: 512 bytes per all-layer block. Four occupied blocks use 2048 bytes of payload; six independently allocated logical blocks would use 3072. Its allocator additionally reserves two trash sectors, so the actual backing allocation is 3072 bytes even when the ordinary data blocks total 2048. Backing and occupied payload answer different questions."}
+      {"The 2 counts K and V. The native allocator example in section 9 uses two layers, two KV heads, four positions, four features and FP32 scalars: 512 bytes per all-layer block. Four occupied blocks use 2048 bytes of payload; six independently allocated logical blocks would use 3072. Its allocator additionally reserves two trash sectors, so the actual backing allocation is 3072 bytes even when the ordinary data blocks total 2048. Backing and occupied payload answer different questions."}
     </Prose>
 
 
@@ -727,7 +728,7 @@ function PrefixCachingLesson() {
     <Prose>
       {"Introduce C="}
       <code>
-        {"[1,2,3,4,20,21,22,23,24,25]"}
+        {"[1, 2, 3, 4, 20, 21, 22, 23, 24, 25]"}
       </code>
       {". It shares only A's first page. The examples below run one request at a time and release it before the next arrives; they are constructed workloads, not captured service traffic."}
     </Prose>
@@ -737,7 +738,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"After A completes and releases, its first two pages remain retained and its two-token tail is free. B can acquire both retained pages and allocate a private tail. If C arrives between A and B, C's unrelated blocks consume capacity. With fewer physical pages, completing C can evict the second block that B later wants. The event grid distinguishes a slot reused for new content from the same prefix continuing to reside there."}
+      {"After A completes and releases, its first two pages stay cached and its two-token tail is free. B can acquire both cached pages and allocate a private tail. If C arrives between A and B, C's unrelated blocks consume capacity. With fewer physical pages, completing C can evict the second block that B later wants. The event grid distinguishes a slot reused for new content from the same prefix continuing to reside there."}
     </Prose>
 
 
@@ -848,7 +849,7 @@ function PrefixCachingLesson() {
       <code>
         {"equal_prefix"}
       </code>
-      {" checks that the original decoder still has exactly that length and those values after both branches append. The complete file includes the fixed comparison and recorded operands, rather than requiring a hidden helper to construct the branches."}
+      {" checks that the base decoder still has exactly that length and those values after both branches append. The complete file also builds the fixed comparison and saves its operands, so no hidden helper constructs the branches."}
     </Prose>
 
 
@@ -904,7 +905,7 @@ function PrefixCachingLesson() {
       <code>
         {"DynamicCache"}
       </code>
-      {" using its configuration. For each saved prefix, it records the original K/V arrays. Each tail gets a fresh full-prompt reference and an independent "}
+      {" using its configuration. For each prefix, it saves the prefix's K/V arrays before any tail runs. Each tail gets a fresh full-prompt reference and an independent "}
       <code>
         {"copy.deepcopy(cache)"}
       </code>
@@ -912,7 +913,7 @@ function PrefixCachingLesson() {
       <code>
         {"forward(..., begin=length, last_only=False)"}
       </code>
-      {" compares every tail row, not just the last logit vector. Different backing pointers establish that these branches are copies; exact base comparisons establish that neither append mutated the retained prefix."}
+      {" compares every tail row, not just the last logit vector. Different backing pointers establish that these branches are copies; exact base comparisons establish that neither append mutated the saved prefix."}
     </Prose>
 
 
@@ -921,15 +922,15 @@ function PrefixCachingLesson() {
     </Prose>
 
 
-    <CodeBlock language={"sh"}>
+    <CodeBlock language={"sh"} filename={"native-stages.sh"}>
       {"python acquire_model.py --output model-cache\npython prefix_study.py --stage native --output results --model model-cache\npython prefix_study.py --stage allocator --output results"}
     </CodeBlock>
 
 
     <Prose>
-      {"Acquisition is separate from inference. The loader checks the six model files against the supplied identity report and uses local-only loading. The saved run used EleutherAI/pythia-14m revision "}
+      {"Acquisition is separate from inference. The loader checks the six model files against the included identity report and uses local-only loading. The saved run used EleutherAI/pythia-14m revision "}
       <code>
-        {"cf967c0a9a04383db6f7b1108d86b2962634b4ac"}
+        {"cf967c0a"}<wbr />{"9a04383d"}<wbr />{"b6f7b110"}<wbr />{"8d86b296"}<wbr />{"2634b4ac"}
       </code>
       {", Torch 2.14.0+cpu, Transformers 5.19.0 and eager attention. Alice provides an attributed public-domain input: prefix lengths 8 and 32 use the saved leading IDs; the two eight-ID tails use offsets [40, 48) and [48, 56). These spliced inputs test compatible computation, not coherent answers or extraction quality."}
     </Prose>
@@ -940,8 +941,8 @@ function PrefixCachingLesson() {
 
     <NeuralTable 
       caption={"The ordinary library route"} 
-      headers={[<>{"Prefix rows"}</>, <>{"Tail slice"}</>, <>{"Maximum absolute error"}</>, <>{"Compared logits"}</>, <>{"Tolerance failures"}</>, <>{"Copied prefix bytes"}</>, <>{"Branch bytes"}</>]} 
-      rows={[[<>{"8"}</>, <>{"[40, 48)"}</>, <>{"3.552713678800501e−14"}</>, <>{"402432"}</>, <>{"0"}</>, <>{"98304"}</>, <>{"196608"}</>], [<>{"8"}</>, <>{"[48, 56)"}</>, <>{"9.592326932761353e−14"}</>, <>{"402432"}</>, <>{"0"}</>, <>{"98304"}</>, <>{"196608"}</>], [<>{"32"}</>, <>{"[40, 48)"}</>, <>{"3.197442310920451e−14"}</>, <>{"402432"}</>, <>{"0"}</>, <>{"393216"}</>, <>{"491520"}</>], [<>{"32"}</>, <>{"[48, 56)"}</>, <>{"2.7533531010703882e−14"}</>, <>{"402432"}</>, <>{"0"}</>, <>{"393216"}</>, <>{"491520"}</>]]} 
+      headers={[<>{"Prefix rows"}</>, <>{"Tail slice"}</>, <>{"Maximum absolute error (4 significant digits)"}</>, <>{"Compared logits"}</>, <>{"Tolerance failures"}</>, <>{"Copied prefix bytes"}</>, <>{"Branch bytes"}</>]} 
+      rows={[[<>{"8"}</>, <>{"[40, 48)"}</>, <>{"3.553e−14"}</>, <>{"402432"}</>, <>{"0"}</>, <>{"98304"}</>, <>{"196608"}</>], [<>{"8"}</>, <>{"[48, 56)"}</>, <>{"9.592e−14"}</>, <>{"402432"}</>, <>{"0"}</>, <>{"98304"}</>, <>{"196608"}</>], [<>{"32"}</>, <>{"[40, 48)"}</>, <>{"3.197e−14"}</>, <>{"402432"}</>, <>{"0"}</>, <>{"393216"}</>, <>{"491520"}</>], [<>{"32"}</>, <>{"[48, 56)"}</>, <>{"2.753e−14"}</>, <>{"402432"}</>, <>{"0"}</>, <>{"393216"}</>, <>{"491520"}</>]]} 
     />
 
 
@@ -950,7 +951,7 @@ function PrefixCachingLesson() {
       <InlineMath>
         {"|a-r|\\le2\\times10^{-9}+2\\times10^{-9}|r|"}
       </InlineMath>
-      {" and separately had equal top-1 IDs. The original prefix cache and weights remained unchanged. Two prefills, four full references and four cached-tail forwards account for all ten calls. There is no timed arm: copied storage and all-logit agreement cannot establish a serving speedup. The nonzero differences also explain why causal compatibility should not be described as universal bitwise equality."}
+      {" and separately had equal top-1 IDs. The prefix cache and the weights were unchanged after both tails ran. Two prefills, four full references and four cached-tail forwards account for all ten calls. There is no timed arm: copied storage and all-logit agreement cannot establish a serving speedup. The nonzero differences also explain why causal compatibility should not be described as universal bitwise equality."}
     </Prose>
 
 
@@ -960,7 +961,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"The ordinary cache branch intentionally copied data. To verify the different claim that two request tables share backing addresses, the next program uses the actual pinned Transformers allocator with supplied K/V values and no model."}
+      {"The ordinary cache branch intentionally copied data. To verify the different claim that two request tables share backing addresses, the next program uses the actual pinned Transformers allocator with constructed K/V values and no model."}
     </Prose>
 
 
@@ -990,7 +991,7 @@ function PrefixCachingLesson() {
       </code>
       {" function encodes layer, position, token, head and feature into deterministic scalar values, so a misplaced row is inspectable. "}
       <code>
-        {"allocate_cache_to_request"}
+        {"allocate_"}<wbr />{"cache_"}<wbr />{"to_"}<wbr />{"request"}
       </code>
       {" reserves A's storage; "}
       <code>
@@ -998,15 +999,15 @@ function PrefixCachingLesson() {
       </code>
       {" writes those values; "}
       <code>
-        {"mark_complete_blocks"}
+        {"mark_"}<wbr />{"complete_"}<wbr />{"blocks"}
       </code>
       {" exposes the two full blocks. Only then can "}
       <code>
-        {"match_prefix_blocks"}
+        {"match_"}<wbr />{"prefix_"}<wbr />{"blocks"}
       </code>
       {" and "}
       <code>
-        {"acquire_prefix_blocks"}
+        {"acquire_"}<wbr />{"prefix_"}<wbr />{"blocks"}
       </code>
       {" provide B's shared prefix. B allocates and writes its own tail."}
     </Prose>
@@ -1030,7 +1031,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"After A and B release, their tails are free and blocks 5 and 4 remain retained. C can reacquire those retained blocks, release them, and leave them evictable again. Eviction returns all four blocks to their assigned sectors. Returning those sectors to the outer pool leaves "}
+      {"After A and B release, their tails are free and blocks 5 and 4 stay cached. C can reacquire those cached blocks, release them, and leave them evictable again. Eviction returns all four blocks to their assigned sectors. Returning those sectors to the outer pool leaves "}
       <code>
         {"free_sectors=4"}
       </code>
@@ -1043,7 +1044,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"This is an executed storage fixture on Transformers 5.19.0 internals, not a live serving-manager hit-rate test. Its BLAKE2b-64 parent index lacks the scratch program's exact collision fallback and trust namespace. Ordinary engine automatic prefix caching, such as "}
+      {"This is an executed storage example on Transformers 5.19.0 internals, not a live serving-manager hit-rate test. Its BLAKE2b-64 parent index lacks the scratch program's exact collision fallback and trust namespace. Ordinary engine automatic prefix caching, such as "}
       <a href={"https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"}>
         {"vLLM's maintained APC interface"}
       </a>
@@ -1139,14 +1140,14 @@ function PrefixCachingLesson() {
       </code>
       {" follows current parent pointers, so it still works after a split. "}
       <code>
-        {"evict_leaf "}
+        {"evict_leaf"}
       </code>
       {" chooses an unpinned leaf by access order, then removes just that edge. Its parent can become a later candidate only when it is itself a leaf and unpinned."}
     </Prose>
 
 
     <Prose>
-      {"The supplied check pins A before either split, then inserts the two other branches. It evicts "}
+      {"The program's check pins A before either split, then inserts the two other branches. It evicts "}
       <code>
         {"[9]"}
       </code>
@@ -1224,7 +1225,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"Suppose a warm worker needs 4 ms of service, while a cold worker waits 2 ms then needs 10 ms. These are supplied estimates, not measurements. Cold finishes 12 ms after arrival. Warm wins when its wait is below 8 ms, ties at 8, and loses above 8. At a 20 ms warm queue it finishes at 24 ms, twice the cold estimate, despite the cache hit."}
+      {"Suppose a warm worker needs 4 ms of service, while a cold worker waits 2 ms then needs 10 ms. These are stated estimates, not measurements. Cold finishes 12 ms after arrival. Warm wins when its wait is below 8 ms, ties at 8, and loses above 8. At a 20 ms warm queue it finishes at 24 ms, twice the cold estimate, despite the cache hit."}
     </Prose>
 
 
@@ -1236,7 +1237,7 @@ function PrefixCachingLesson() {
       <code>
         {"route"}
       </code>
-      {" uses nonnegative Decimal inputs and returns both finish times, the tie threshold and the choice. At warm waits 0, 7, 8, 9, 20 it chooses warm,warm,tie,cold,cold. Reuse affinity is one routing input, not permission to ignore waiting. The wider scheduling and tail-latency issues belong with the queueing and serving lessons."}
+      {" uses nonnegative Decimal inputs and returns both finish times, the tie threshold and the choice. At warm waits 0, 7, 8, 9, 20 it chooses warm, warm, tie, cold, cold. Reuse affinity is one routing input, not permission to ignore waiting. The wider scheduling and tail-latency issues belong with the queueing and serving lessons."}
     </Prose>
 
 
@@ -1281,11 +1282,11 @@ function PrefixCachingLesson() {
     <Prose>
       {"The Claude branch puts a breakpoint on the stable document block and the varying question after it. It prints complete response usage; "}
       <code>
-        {"cache_read_input_tokens"}
+        {"cache_"}<wbr />{"read_"}<wbr />{"input_"}<wbr />{"tokens"}
       </code>
       {", "}
       <code>
-        {"cache_creation_input_tokens"}
+        {"cache_"}<wbr />{"creation_"}<wbr />{"input_"}<wbr />{"tokens"}
       </code>
       {" and uncached "}
       <code>
@@ -1302,7 +1303,7 @@ function PrefixCachingLesson() {
     <Prose>
       {"The OpenAI branch is explicitly for the documented GPT-5.6-and-later contract. It sets an explicit content breakpoint and "}
       <code>
-        {"prompt_cache_options"}
+        {"prompt_"}<wbr />{"cache_"}<wbr />{"options"}
       </code>
       {" with a 30m lifetime, forwards those wire options through "}
       <code>
@@ -1359,7 +1360,7 @@ function PrefixCachingLesson() {
     </Prose>
 
 
-    <CodeBlock language={"sh"}>
+    <CodeBlock language={"sh"} filename={"provider-example.sh"}>
       {"python provider_cache_examples.py --provider google --model YOUR_SUPPORTED_MODEL --document your-document.txt --question \"Summarize the main claim.\" --question \"What evidence supports it?\""}
     </CodeBlock>
 
@@ -1389,7 +1390,7 @@ function PrefixCachingLesson() {
       <code>
         {"OPENAI_API_KEY"}
       </code>
-      {". These calls transmit the supplied document and can incur charges. They are separate from the local stage runner. Check current model minima and pricing before choosing a model; this lesson's arithmetic uses explicit illustrative units instead of freezing a provider price table into a general rule."}
+      {". These calls transmit your document and can incur charges. They are separate from the local stage runner. Check current model minima and pricing before choosing a model; this lesson's arithmetic uses explicit illustrative units instead of freezing a provider price table into a general rule."}
     </Prose>
 
 
@@ -1439,7 +1440,7 @@ function PrefixCachingLesson() {
     <div className="pc-equation">
 
       <MathBlock>
-        {"C_{cache}=C_w+nC_h+C_s,\\qquad C_{normal}=(n+1)C_n."}
+        {"\\begin{aligned}C_{cache}&=C_w+nC_h+C_s,\\\\C_{normal}&=(n+1)C_n.\\end{aligned}"}
       </MathBlock>
 
     </div>
@@ -1489,7 +1490,7 @@ function PrefixCachingLesson() {
       </code>
       {" uses Decimal so an exact monetary tie does not become a rounding accident. It returns current costs, current saving, first non-more-expensive and first strictly cheaper counts. If the per-hit benefit is zero or negative, additional hits cannot improve saving. With positive fixed overhead there is no break-even. If the write path begins cheaper but hits later cost more than normal, a first qualifying count of 0 does not mean all larger counts remain economical: inspect the current saving and "}
       <code>
-        {"extra_hits_improve_saving"}
+        {"extra_"}<wbr />{"hits_"}<wbr />{"improve_"}<wbr />{"saving"}
       </code>
       {" as well."}
     </Prose>
@@ -1504,7 +1505,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"Keeping historically popular content is also not always the best policy. In the supplied three-page trace, a five-token A occurs five times and then never returns. New five-token B and C arrive, followed by B again. Each request needs one reusable four-token block plus its private final-query page. Historical frequency can retain A's old hot block and discard B, even though A's session has ended. In this exact trace, inactive LRU reuses 20 of 40 requested rows; the simple frequency policy reuses 16. The last B gets a four-row hit under LRU and zero under frequency."}
+      {"Keeping previously popular content is also not always the best policy. In this constructed three-page trace, a five-token A occurs five times and then never returns. New five-token B and C arrive, followed by B again. Each request needs one reusable four-token block plus its private final-query page. A frequency policy can keep A's old hot block and discard B, even though A's session has ended. In this exact trace, inactive LRU reuses 20 of 40 requested rows; the simple frequency policy reuses 16. The last B gets a four-row hit under LRU and zero under frequency."}
     </Prose>
 
 
@@ -1513,7 +1514,7 @@ function PrefixCachingLesson() {
       <code>
         {"FrequencyStore"}
       </code>
-      {" changes only victim choice: it sorts inactive, unprotected candidates by historical complete-block count, using inactive order to break ties. It deliberately retains old counts and scans candidates, so this is a concrete counterexample rather than a general ranking of production policies. The recent preprint "}
+      {" changes only victim choice: it sorts inactive, unprotected candidates by lifetime complete-block count, using inactive order to break ties. It deliberately keeps old counts and scans candidates, so this is a concrete counterexample rather than a general ranking of production policies. The recent preprint "}
       <a href={"https://arxiv.org/html/2609.28870v1"}>
         {"When Fancy Eviction Fails"}
       </a>
@@ -1564,11 +1565,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"Each task changes the worked example or asks you to combine its boundaries. Try the question before opening its separate hint and solution. The final complete "}
-      <code>
-        {"practice.py"}
-      </code>
-      {" computes the core supplied fixtures; the worked solutions also explain their interpretation and storage extensions. It does not call a model."}
+      {"Each task changes the worked example or asks you to combine its boundaries. Try the question before opening its separate hint and solution; the worked solutions explain the interpretation as well as the arithmetic."}
     </Prose>
 
     <section 
@@ -1649,24 +1646,24 @@ function PrefixCachingLesson() {
     >
 
       <H3>
-        {"3. Include the parent"}
+        {"3. Name what a block key must bind"}
       </H3>
 
 
       <Prose>
-        {"With page size 2, compare "}
+        {"With page size 3, two requests in the same namespace are "}
         <code>
-          {"[2,4,7,9,11]"}
+          {"[4, 1, 6, 2, 2, 9, 3]"}
         </code>
         {" and "}
         <code>
-          {"[8,6,7,9,12]"}
+          {"[5, 1, 6, 2, 2, 9, 8]"}
         </code>
         {". Their second full blocks are both "}
         <code>
-          {"[7,9]"}
+          {"[2, 2, 9]"}
         </code>
-        {". Is that block's K/V interchangeable?"}
+        {". List what a lookup key for that second block must bind. Can the first request's K/V for that block serve the second request?"}
       </Prose>
 
       <details>
@@ -1674,7 +1671,7 @@ function PrefixCachingLesson() {
         <summary>Hint</summary>
 
         <Prose>
-          {" inspect the older keys and values available when its rows were computed."}
+          {" ask which earlier rows the block's queries attended to, and which settings changed the arithmetic."}
         </Prose>
 
       </details>
@@ -1684,15 +1681,19 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" no. The exact contexts are "}
+          {" the key must bind the compatibility namespace (model revision, adapter, input and position conventions, mask policy and trust group), the complete parent prefix, and the block's own IDs; the parent length fixes its absolute positions. Here the parents are "}
           <code>
-            {"([2,4],[7,9])"}
+            {"[4, 1, 6]"}
           </code>
           {" and "}
           <code>
-            {"([8,6],[7,9])"}
+            {"[5, 1, 6]"}
           </code>
-          {". The second block attends to different parent prefixes, so equal current IDs do not establish equal hidden representations or K/V. A current-block-only key merges incompatible computations. Bind the full causal identity through a parent chain and appropriate exact comparison."}
+          {", which differ at position 0, so the second block attended to different context and its K/V cannot be reused. Both requests have length 7, so the final-query limit "}
+          <InlineMath>
+            {"3\\lfloor 6/3\\rfloor=6"}
+          </InlineMath>
+          {" would allow two blocks, but the first block already misses: lookup reuses zero rows. A key built from the current block alone would merge these incompatible computations."}
         </Prose>
 
       </details>
@@ -1760,7 +1761,7 @@ function PrefixCachingLesson() {
       <Prose>
         {"For "}
         <InlineMath>
-          {"L=12,P=6"}
+          {"L=22,P=17"}
         </InlineMath>
         {", find new query rows, full causal pairs, avoided pairs and remaining pairs. Repeat at "}
         <InlineMath>
@@ -1784,23 +1785,23 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" six query rows remain. Full pairs are "}
+          {" five query rows remain. Full pairs are "}
           <InlineMath>
-            {"12\\times13/2=78"}
+            {"22\\times23/2=253"}
           </InlineMath>
           {"; avoided pairs are "}
           <InlineMath>
-            {"6\\times7/2=21"}
+            {"17\\times18/2=153"}
           </InlineMath>
-          {". Remaining pairs are 57, also "}
+          {". Remaining pairs are 100, also "}
           <InlineMath>
-            {"6\\times6+6\\times7/2=36+21"}
+            {"5\\times17+5\\times6/2=85+15"}
           </InlineMath>
           {". At "}
           <InlineMath>
             {"P=0"}
           </InlineMath>
-          {", all 12 rows and 78 pairs remain. Calling the six reused rows a 50% latency saving would confuse a row count with a measured workload result."}
+          {", all 22 rows and 253 pairs remain. Calling the 17 reused rows a 77% latency saving would confuse a row count with a measured workload result."}
         </Prose>
 
       </details>
@@ -1836,11 +1837,7 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" the reference count goes 2→1 after A. The missing B release leaves it at 1, so the allocator correctly refuses to evict it. Run exactly one B release to reach 0; a complete page then becomes retained and evictable. Releasing B twice is an ownership bug. The program's "}
-          <code>
-            {"leaked_owner"}
-          </code>
-          {" case retains both the unchanged denied state and the explicit duplicate-release refusal."}
+          {" the reference count goes 2→1 after A. The missing B release leaves it at 1, so the allocator correctly refuses to evict it, and C's admission is denied without changing any state. Run exactly one B release to reach 0; a complete page then becomes inactive and evictable. Releasing B a second time must be refused: it is an ownership bug, not a way to create capacity."}
         </Prose>
 
       </details>
@@ -1858,7 +1855,7 @@ function PrefixCachingLesson() {
 
 
       <Prose>
-        {"A three-page pool contains active p0, retained matching p1 and retained p2. A new request needs p1 plus two new pages. What changes after a failed admission? What if it needs only one new page?"}
+        {"A three-page pool contains active p0, inactive cached p1, which matches, and inactive cached p2. A new request needs p1 plus two new pages. What changes after a failed admission? What if it needs only one new page?"}
       </Prose>
 
       <details>
@@ -1876,7 +1873,7 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" p0 is active and p1 is a needed hit, leaving only p2 evictable. Two new pages cannot fit, so ownership, contents, index and inactive order remain unchanged. For one new page, acquire p1, reclaim p2 for a new generation and leave p0 untouched. Evicting p1 to pass the capacity check would destroy a needed prefix rather than satisfy the original request."}
+          {" p0 is active and p1 is a needed hit, leaving only p2 evictable. Two new pages cannot fit, so ownership, contents, index and inactive order remain unchanged. For one new page, acquire p1, reclaim p2 for a new generation and leave p0 untouched. Evicting p1 to pass the capacity check would destroy a needed prefix rather than satisfy the request."}
         </Prose>
 
       </details>
@@ -1906,7 +1903,7 @@ function PrefixCachingLesson() {
         <code>
           {"[p1,p4]"}
         </code>
-        {". Every physical page occupies 2048 bytes, and no other pages are retained. Find logical-reference bytes and actual physical payload."}
+        {". Every physical page occupies 2048 bytes, and no other pages are cached. Find logical-reference bytes and actual physical payload."}
       </Prose>
 
       <details>
@@ -1942,11 +1939,11 @@ function PrefixCachingLesson() {
 
 
       <Prose>
-        {"A size 4 page contains "}
+        {"A size 3 page contains "}
         <code>
-          {"[5,6,7,_]"}
+          {"[12, 13, _]"}
         </code>
-        {". Two branches append 8 and 9. Each branch also refers to three earlier complete pages shared by both. Show correct storage, count physical pages versus logical references, and diagnose a faulty shared in-place append."}
+        {". Two branches append 14 and 15. Each branch also refers to two earlier complete pages shared by both. Show correct storage, count physical pages versus logical references, and diagnose a faulty shared in-place append."}
       </Prose>
 
       <details>
@@ -1964,15 +1961,15 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" make independent physical tail copies, producing "}
+          {" copy the partial tail before either write, producing "}
           <code>
-            {"[5,6,7,8]"}
+            {"[12, 13, 14]"}
           </code>
           {" and "}
           <code>
-            {"[5,6,7,9]"}
+            {"[12, 13, 15]"}
           </code>
-          {"; preceding full pages can remain shared. With one writable tail, the later append replaces the earlier branch's fourth position, so at least one branch reads the wrong state. The three earlier shared pages plus two private tails occupy five physical pages, while the two four-entry request tables contain eight logical references. Correct allocation and per-branch ownership must precede the writes."}
+          {" in separate slots; the earlier full pages stay shared. With one writable tail, the later append replaces the earlier branch's third position, so both branches read 15 there. The two shared pages plus two private tails occupy four physical pages, while the two three-entry request tables contain six logical references. Correct allocation and per-branch ownership must precede the writes."}
         </Prose>
 
       </details>
@@ -1985,24 +1982,20 @@ function PrefixCachingLesson() {
     >
 
       <H3>
-        {"10. Defeat a forced collision"}
+        {"10. Repair a truncated-digest bucket"}
       </H3>
 
 
       <Prose>
-        {"A teaching hash returns zero for every input. In namespace N, prefixes "}
+        {"A teaching index keeps only the first byte of each digest, and a bucket entry stores just the current block and its parent digest. With three-token pages in namespace N, "}
         <code>
-          {"[1,3,5,7]"}
+          {"[10, 11, 12, 20, 21, 22]"}
         </code>
-        {" and "}
+        {" is indexed first. Two lookups for the second block follow: "}
         <code>
-          {"[2,4,5,7]"}
+          {"[13, 14, 15, 20, 21, 22]"}
         </code>
-        {" use two-token pages. A bucket compares only current block "}
-        <code>
-          {"[5,7]"}
-        </code>
-        {" and parent digest 0. Diagnose and repair it."}
+        {" in N, whose parent digest happens to share that first byte, and the first prefix's exact tokens from trust group T2. Which lookups does this bucket accept, and what must the repair compare?"}
       </Prose>
 
       <details>
@@ -2010,7 +2003,7 @@ function PrefixCachingLesson() {
         <summary>Hint</summary>
 
         <Prose>
-          {" a collided parent digest is not an exact parent identity."}
+          {" list the fields the bucket actually checks, then the fields that make two computations interchangeable."}
         </Prose>
 
       </details>
@@ -2020,11 +2013,7 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" both checked pieces agree even though the causal prefixes differ, so this comparator falsely accepts. Compare the namespace and complete effective prefix, or use an equivalent collision-safe interned parent identity. "}
-          <code>
-            {"ExactIndex"}
-          </code>
-          {" in the supplied example refuses the second prefix after indexing the first. Changing trust namespace must also refuse reuse even if the token tuples match. A cryptographic hash's low collision probability and the comparator's exact-equality guarantee are different statements."}
+          {" the bucket accepts both. The first lookup has the same current block and a colliding parent byte although its parent tokens differ; the second has identical tokens but no namespace check, so it crosses a trust boundary. Compare the namespace and the complete effective prefix (or an equivalent collision-safe interned parent identity) after selecting the bucket: that refuses the first lookup for its different parent and the second for its different trust group. A wider digest lowers the collision probability, but only the exact comparison guarantees that a matched entry is compatible."}
         </Prose>
 
       </details>
@@ -2042,7 +2031,7 @@ function PrefixCachingLesson() {
 
 
       <Prose>
-        {"Three prompts have lengths 6, 10, 14 and reuse 0, 8, 4 rows. Find request hit rate, reused-token fraction and new query count. After pressure removes the first block of the third prompt, a later block remains resident. May lookup skip ahead?"}
+        {"Four prompts have lengths 5, 12, 20, 9 and reuse 4, 0, 16, 0 rows. Find the request hit rate, reused-token fraction and new query count. After pressure removes the first block of the third prompt, a later block of it remains resident. May lookup skip ahead, and what happens to the two rates?"}
       </Prose>
 
       <details>
@@ -2060,7 +2049,7 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" two of three requests hit. Reuse totals 12 of 30 rows, or 40%; 18 new query rows remain. If the first block is absent, lookup for that prompt begins with a miss and returns zero reusable rows. The later resident descendant does not supply its missing ancestor's K/V. The original 40% describes the original three observations, not the changed pressured state."}
+          {" two of four requests hit, a rate of 1/2. Reuse totals 20 of 46 rows, about 43.48%; 26 new query rows remain. If the third prompt's first block is absent, its lookup begins with a miss and returns zero reusable rows: the later resident descendant does not supply its missing ancestor's K/V. The rates become 1/4 of requests and 4/46, about 8.70%, of rows, with 42 new query rows. The 43.48% describes the four requests as first given, not the pressured state."}
         </Prose>
 
       </details>
@@ -2220,7 +2209,7 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" warm finish times are 12, 15, 18 ms; cold is 15 ms. Choose warm, tie, cold. The warm-wait threshold is 10 ms. The arithmetic uses supplied estimates and does not measure either worker. A cache-affinity rule that always selects the warm worker loses on the last case."}
+          {" warm finish times are 12, 15, 18 ms; cold is 15 ms. Choose warm, tie, cold. The warm-wait threshold is 10 ms. The arithmetic uses stated estimates and does not measure either worker. A cache-affinity rule that always selects the warm worker loses on the last case."}
         </Prose>
 
       </details>
@@ -2238,7 +2227,7 @@ function PrefixCachingLesson() {
 
 
       <Prose>
-        {"A named resource created at 0 expires at 90 seconds, with exclusive expiry. Which calls at 89 and 90 may use it? Separately, a write path adds 3 units over normal processing, each later hit saves 0.6 units and total storage costs 0.6 units. Find the first non-more-expensive and first strictly cheaper hit counts."}
+        {"A named resource is created at 40 s with a 120-second lifetime and exclusive expiry. Which calls at 159, 160 and 161 s may use it? Separately, a write path adds 3 units over normal processing, each later hit saves 0.6 units and total storage costs 0.6 units. Find the first non-more-expensive and first strictly cheaper hit counts."}
       </Prose>
 
       <details>
@@ -2260,11 +2249,7 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" the 89-second request is eligible subject to the API contract; at 90 the resource is expired. For cost, six hits recover exactly 3.6 and tie; seven strictly save. "}
-          <code>
-            {"practice.py"}
-          </code>
-          {" represents these charges as total write 4, normal 1, hit 0.4 and storage 0.6, which has the same 3.6 fixed overhead and 0.6 per-hit benefit. If per-hit saving is nonpositive and fixed overhead positive, no number of additional hits breaks even."}
+          {" the resource expires at 40 + 120 = 160 s, and exclusive expiry means 160 itself is already outside the lifetime. The call at 159 s is eligible subject to the API contract; the calls at 160 and 161 s need recreation or another route. For cost, six hits recover exactly 3.6 and tie; seven strictly save. Any charges with the same 3.6 fixed overhead and 0.6 per-hit benefit give the same counts. If per-hit saving is nonpositive and fixed overhead positive, no number of additional hits breaks even."}
         </Prose>
 
       </details>
@@ -2284,7 +2269,7 @@ function PrefixCachingLesson() {
       <Prose>
         {"A pool holds three full pages of two tokens each. This exercise's pool stores "}
         <strong>
-          {"only retained full prefixes"}
+          {"only cached full prefixes"}
         </strong>
         {": the final one-token query's temporary K/V lives outside this three-page budget. At t=0, complete and release A="}
         <code>
@@ -2318,7 +2303,7 @@ function PrefixCachingLesson() {
         <summary>Hint</summary>
 
         <Prose>
-          {" list the three physical contents before C and recall that a retained descendant cannot bypass a missing ancestor."}
+          {" list the three physical contents before C and recall that a cached descendant cannot bypass a missing ancestor."}
         </Prose>
 
       </details>
@@ -2328,7 +2313,7 @@ function PrefixCachingLesson() {
         <summary>Worked solution</summary>
 
         <Prose>
-          {" after A, x and y are retained and one page is free. B reuses x and uses the free page for z. After B, x,y,z are retained; no eviction was needed. Correct C protects x and y and needs no new full prefix page, so it reuses four rows. Its one final query reads five positions: five pairs."}
+          {" after A, x and y are cached and one page is free. B reuses x and uses the free page for z. After B, x, y and z are cached; no eviction was needed. Correct C protects x and y and needs no new full prefix page, so it reuses four rows. Its one final query reads five positions: five pairs."}
         </Prose>
 
 
@@ -2341,24 +2326,7 @@ function PrefixCachingLesson() {
         </Prose>
 
 
-        <Program file="practice.py" />
-
-
-        <Prose>
-          {""}
-          <code>
-            {"answers"}
-          </code>
-          {" combines independent arithmetic with finite ownership traces. "}
-          <code>
-            {"PrefixOnlyPool"}
-          </code>
-          {" is confined to task 16 and removes the ordinary final-block restriction only because it receives complete retained prefix IDs, not whole request prompts. "}
-          <code>
-            {"capstone"}
-          </code>
-          {" records both correct matching-first and explicitly buggy ancestor-eviction states. This subclass is not a replacement for the full-request store used earlier."}
-        </Prose>
+        
 
       </details>
 
@@ -2403,7 +2371,7 @@ function PrefixCachingLesson() {
         <a href={"https://arxiv.org/html/2312.07104v2"}>
           {"SGLang's paper, section 3 and appendix scheduler discussion"}
         </a>
-        {" gives the original radix-cache/scheduling mechanism and fixed-tree DFS argument. Compare its assumptions with the small "}
+        {" introduces the radix-cache and scheduling mechanism and fixed-tree DFS argument. Compare its assumptions with the small "}
         <code>
           {"order_work"}
         </code>
@@ -2499,7 +2467,7 @@ function PrefixCachingLesson() {
 
 
     <Prose>
-      {"The complete bundle includes all twelve subject programs, "}
+      {"The complete bundle includes all eleven lesson programs, "}
       <code>
         {"prefix_study.py"}
       </code>
@@ -2507,7 +2475,7 @@ function PrefixCachingLesson() {
       <code>
         {"observations.py"}
       </code>
-      {", the four unchanged prerequisite programs, pinned requirements, model identity, attributed Alice input, fixed token-ID protocol and saved JSON observations. The stage runner checks "}
+      {", the four prerequisite programs, pinned requirements, model identity, attributed Alice input, fixed token-ID protocol and saved JSON observations. The stage runner checks "}
       <code>
         {"source-manifest.json"}
       </code>
@@ -2536,28 +2504,28 @@ function PrefixCachingLesson() {
       <code>
         {"acquire_model.py"}
       </code>
-      {". Only their required classes, loader, direct-forward, payload and file-acquisition interfaces are reused here; their older training, timing and verification mains were not rerun. The saved local sequence consists of finite checks, eight TinyLM forwards, ten Pythia forwards and the supplied-tensor allocator lifecycle, each once. All stages passed. No optimizer, autoregressive generation, timed workload, GPU execution or provider request is included."}
+      {". Only their required classes, loader, direct-forward, payload and file-acquisition interfaces are used here; their own training, timing and verification entry points are not run. The local sequence consists of finite checks, eight TinyLM forwards, ten Pythia forwards and the constructed-tensor allocator lifecycle, and all four stages passed. No optimizer, autoregressive generation, timed workload, GPU execution or provider request is included."}
     </Prose>
 
 
     <Prose>
       {"Use the file index to download individual complete sources or the full archive. Inspect "}
       <code>
-        {"saved-results/finite/result.json"}
+        {"saved-results/"}<wbr />{"finite/"}<wbr />{"result.json"}
       </code>
       {", "}
       <code>
-        {"saved-results/tiny/result.json"}
+        {"saved-results/"}<wbr />{"tiny/"}<wbr />{"result.json"}
       </code>
       {", "}
       <code>
-        {"saved-results/native/result.json"}
+        {"saved-results/"}<wbr />{"native/"}<wbr />{"result.json"}
       </code>
       {" and "}
       <code>
-        {"saved-results/allocator/result.json"}
+        {"saved-results/"}<wbr />{"allocator/"}<wbr />{"result.json"}
       </code>
-      {" before deciding whether you need a new run. Binary tensor journals were retained locally for the recorded experiment; the lightweight downloadable result summaries bind their source identities and report the actual outcomes."}
+      {" before deciding whether you need a run of your own. Each summary reports its stage's outcome and the source digests it used. Raw tensor files are not included; a fresh run writes its own."}
     </Prose>
 
 
@@ -2576,7 +2544,7 @@ function PrefixCachingLesson() {
         <a href={"https://arxiv.org/abs/2309.06180"}>
           {"Kwon et al., PagedAttention"}
         </a>
-        {": paged logical/physical cache management and sharing. The earlier Continuous Batching lesson owns the detailed mechanism and accepted prerequisite source."}
+        {": paged logical/<wbr />physical cache management and sharing. The Continuous Batching lesson covers the detailed mechanism."}
       </li>
 
       <li>
@@ -2594,13 +2562,13 @@ function PrefixCachingLesson() {
         </a>
         {": the pinned "}
         <code>
-          {"FullAttentionCacheAllocator"}
+          {"FullAttention"}<wbr />{"Cache"}<wbr />{"Allocator"}
         </code>
         {", "}
         <code>
           {"CachePool"}
         </code>
-        {" and ledger interfaces used for the supplied K/V fixture. The ordinary model example uses "}
+        {" and ledger interfaces used for the constructed K/V example. The ordinary model example uses "}
         <code>
           {"DynamicCache"}
         </code>
@@ -2624,7 +2592,7 @@ function PrefixCachingLesson() {
         <a href={"https://github.com/googleapis/python-genai/blob/main/google/genai/caches.py"}>
           {"Google SDK cache source"}
         </a>
-        {": current source-checked request/lifetime/usage contracts, with optional examples unexecuted remotely."}
+        {": current source-checked request, lifetime and usage contracts; the optional examples were not run against the remote services."}
       </li>
 
       <li>

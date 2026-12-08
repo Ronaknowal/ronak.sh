@@ -48,38 +48,52 @@
 .lesson-table-wrap--reflow { container-type: inline-size; }
 .lesson-table-wrap--reflow tbody tr > :is(th, td) { --lesson-table-label: min(12em, 38cqi); }
 @container (max-width: 40rem) {
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) :is(table, caption, tbody, tr) { display: block; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) table { width: auto; min-width: 0; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""]) :is(th, td) code { overflow-wrap: break-word; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""]) :is(table, caption, tbody, tr) { display: block; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""]) table { width: auto; min-width: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""]) :is(th, td) code { overflow-wrap: break-word; }
 }
 @container (max-width: 30rem) {
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) :is(table, caption, tbody, tr) { display: block; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) table { width: auto; min-width: 0; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack=""], [data-stack="medium"]) :is(th, td) code { overflow-wrap: break-word; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""], [data-stack="medium"]) :is(table, caption, tbody, tr) { display: block; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""], [data-stack="medium"]) table { width: auto; min-width: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""], [data-stack="medium"]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""], [data-stack="medium"]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""], [data-stack="medium"]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""], [data-stack="medium"]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack=""], [data-stack="medium"]) :is(th, td) code { overflow-wrap: break-word; }
 }
 @container (max-width: 20rem) {
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) :is(table, caption, tbody, tr) { display: block; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) table { width: auto; min-width: 0; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
-  .lesson-table-wrap.lesson-table-wrap--reflow:is([data-stack]) :is(th, td) code { overflow-wrap: break-word; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack]) :is(table, caption, tbody, tr) { display: block; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack]) table { width: auto; min-width: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack]) thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack]) tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack]) tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack]) tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:not([data-layout]):is([data-stack]) :is(th, td) code { overflow-wrap: break-word; }
 }
+/* Measured layout (useTableFit): data-layout="stack" when the table does not fit its column at the
+   reader's text size, "table" when it does; the container queries above are only the fallback before
+   measurement. A stacked table longer than 12 rows (data-long) is a bounded region that scrolls
+   inside itself; the wrapper is focusable, so the keyboard can scroll it. */
+.lesson-table-wrap.lesson-table-wrap--reflow[data-layout="stack"] :is(table, caption, tbody, tr) { display: block; }
+.lesson-table-wrap.lesson-table-wrap--reflow[data-layout="stack"] table { width: auto; min-width: 0; }
+.lesson-table-wrap.lesson-table-wrap--reflow[data-layout="stack"] thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.lesson-table-wrap.lesson-table-wrap--reflow[data-layout="stack"] tbody tr { padding: 0.5em 0; border-bottom: 1px solid #333; }
+.lesson-table-wrap.lesson-table-wrap--reflow[data-layout="stack"] tbody tr > :is(th, td) { display: flow-root; width: auto; padding: 0.2em 0 0.2em var(--lesson-table-label); border: 0; white-space: normal; overflow-wrap: break-word; }
+.lesson-table-wrap.lesson-table-wrap--reflow[data-layout="stack"] tbody tr > :is(th, td)::before { content: attr(data-label); content: attr(data-label) / ""; float: left; box-sizing: border-box; width: var(--lesson-table-label); margin-left: calc(-1 * var(--lesson-table-label)); padding-right: 0.75em; color: #a3a3a3; font-weight: 400; }
+.lesson-table-wrap.lesson-table-wrap--reflow[data-layout="stack"] :is(th, td) code { overflow-wrap: break-word; }
+.lesson-table-wrap.lesson-table-wrap--reflow[data-layout="stack"][data-long] { max-height: min(75vh, 60em); overflow-y: auto; overscroll-behavior: contain; }
+.lesson-table-wrap.lesson-table-wrap--reflow[data-layout="stack"][data-long] caption { position: sticky; top: 0; z-index: 1; background: var(--learn-surface, #0c0c0c); }
+.lesson-table-wrap--reflow:focus-visible { outline: 2px solid #e2b55a; outline-offset: 2px; }
 /* Too narrow for a label column: the label sits above its value. Size, letter-spacing and a trailing
    colon mark it as a label (not colour alone), and each label/value pair has more space around it
    than between its label and value, so a column of short numeric pairs still reads as pairs. */
 @container (max-width: 18rem) {
-  .lesson-table-wrap.lesson-table-wrap--reflow[data-stack] tbody tr > :is(th, td) { padding: 0.45em 0; }
-  .lesson-table-wrap.lesson-table-wrap--reflow[data-stack] tbody tr > :is(th, td)::before {
+  .lesson-table-wrap.lesson-table-wrap--reflow:is(:not([data-layout])[data-stack], [data-layout="stack"]) tbody tr > :is(th, td) { padding: 0.45em 0; }
+  .lesson-table-wrap.lesson-table-wrap--reflow:is(:not([data-layout])[data-stack], [data-layout="stack"]) tbody tr > :is(th, td)::before {
     content: attr(data-label) ":"; content: attr(data-label) ":" / "";
     float: none; display: block; width: auto; margin: 0 0 0.1em; padding-right: 0;
     font-size: 0.8em; letter-spacing: 0.04em; line-height: 1.4;

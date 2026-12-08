@@ -43,15 +43,15 @@ export function SftDenominator() {
         <p className="sft-backward">mean gradient {fixtureGradients[i]} × weight {fmt(weights[i])}</p>
       </div>)}
     </div>
-    <div className="sft-converge" aria-hidden="true" />
-    <p className="sft-small">Scalar fixture at θ = 0: L_A = .5 + θ and L_B = 2 − 2θ, giving mean gradients +1 and −2.</p>
-    <p>Token mean: ({sums[0]} + {sums[1]}) / {n} = <b>{fmt(sum(sums) / n)}</b></p>
-    <p>{naive ? 'Naive equal' : 'Count-weighted'} accumulation: loss {fmt(sum(means.map((value, i) => value * weights[i])))};
-      gradient <b>{fmt(sum(fixtureGradients.map((value, i) => value * weights[i])))}</b>.</p>
     <Controls reset={() => { setLongCount(4); setNaive(false); }}>
       <Range label="B target count" min={2} max={8} step={1} value={longCount} onChange={setLongCount} />
       <Check label="Use naive equal microbatch weights" checked={naive} onChange={setNaive} />
     </Controls>
+    <div className="sft-converge" aria-hidden="true" />
+    <p className="sft-small">Scalar fixture at θ = 0: L<sub>A</sub> = .5 + θ and L<sub>B</sub> = 2 − 2θ, giving mean gradients +1 and −2.</p>
+    <p>Token mean: ({sums[0]} + {sums[1]}) / {n} = <b>{fmt(sum(sums) / n)}</b></p>
+    <p>{naive ? 'Naive equal' : 'Count-weighted'} accumulation: loss {fmt(sum(means.map((value, i) => value * weights[i])))};
+      gradient <b>{fmt(sum(fixtureGradients.map((value, i) => value * weights[i])))}</b>.</p>
     <p className="sft-small">Executed TinyLM check: weighted gradient difference {data.reports['batching-report.json'].accumulation_error.toExponential(2)};
       naive difference {fmt(data.reports['batching-report.json'].naive_accumulation_gradient_error, 6)}.</p>
   </Figure>;
@@ -66,12 +66,12 @@ export function SftPackedMask() {
   return <Figure id="S13" caption="The exact native fixture packs a 5-token record and a 7-token record. Blue and teal distinguish their causal blocks; pink marks cross-record context newly admitted by ordinary causal masking.">
     <Lanes rows={[{ name: 'Packed IDs', values: report.packed_ids[0], colors: report.packed_ids[0].map((_, j) => j < 5 ? roles.prompt : roles.tool) }]} />
     <AttentionMatrix graph={graph} lengths={[5, 7]} activeRow={query} onRow={setQuery} />
+    <p>Query {query} can read keys {vec(keys)}. {isolated ? 'No A→B context edge exists.' : 'B can read A: the training problem has changed.'}</p>
+    <p>Recorded native comparison against separate evaluation: {isolated ? 'every valid logit agrees within numerical tolerance' : `maximum changed logit = ${fmt(report.cross_record_logit_error, 6)}`}.</p>
     <Controls reset={() => { setIsolated(true); setQuery(8); }}>
       <Check label="Isolate record boundaries" checked={isolated} onChange={setIsolated} />
       <Select label="Inspect query row" value={query} options={graph.map((_, j) => [j, `Query ${j}`])} onChange={value => setQuery(Number(value))} />
     </Controls>
-    <p>Query {query} can read keys {vec(keys)}. {isolated ? 'No A→B context edge exists.' : 'B can read A: the training problem has changed.'}</p>
-    <p>Recorded native comparison against separate evaluation: {isolated ? 'every valid logit agrees within numerical tolerance' : `maximum changed logit = ${fmt(report.cross_record_logit_error, 6)}`}.</p>
   </Figure>;
 }
 
@@ -107,13 +107,13 @@ export function SftPipeline() {
     <ol className="sft-stage-map">{stages.map(([key, name], i) => <li key={key} data-selected={stage === key || undefined}>
       <b>{i + 1}</b><span>{name}</span>{i < stages.length - 1 && <i aria-hidden="true">→</i>}
     </li>)}</ol>
+    <Controls><Select label="Inspect pipeline stage" value={stage} options={stages} onChange={setStage} /></Controls>
     {stage === 'source' && <dl className="sft-fields"><dt>Test ID</dt><dd>{row.id}</dd><dt>Verse</dt><dd>{row.verse}</dd><dt>Gold label</dt><dd>{row.label}</dd></dl>}
     {stage === 'tokens' && <><pre className="sft-text-view">{prompt + ' ' + row.label + ' [EOS]'}</pre><Lanes rows={[{ name: 'Actual joint IDs', values: row.ids }]} /></>}
     {stage === 'labels' && <Lanes rows={[{ name: 'Input validity', values: row.ids.map(() => 1) }, { name: 'Aligned labels', values: labels, colors: labels.map(id => id === -100 ? roles.prompt : roles.answer) }]} />}
     {stage === 'loss' && <><Lanes rows={[{ name: 'Selected target position', values: row.ids.flatMap((_, j) => j >= row.boundary ? [j] : []) }, { name: 'Predicting logit position', values: row.ids.flatMap((_, j) => j >= row.boundary ? [j - 1] : []) }]} /><p>Selected NLL sum / {row.ids.length - row.boundary} targets. Exactly one causal shift.</p></>}
     {stage === 'update' && <div className="sft-update-chain"><span>Training-record mean loss</span><span>↓ backward through decoder</span><span>global gradient norm clipping</span><span>↓ AdamW moments + parameter update</span><span>save model state</span></div>}
     {stage === 'inference' && <><pre className="sft-text-view">{prompt}</pre><p className="sft-arrow">Prompt → saved decoder → model-emitted IDs → EOS or cap → output validation</p><p>No gold answer is in the input.</p></>}
-    <Controls><Select label="Inspect pipeline stage" value={stage} options={stages} onChange={setStage} /></Controls>
   </Figure>;
 }
 
@@ -143,58 +143,73 @@ export function SftExperiment() {
   const [policy, setPolicy] = useState('response');
   const [seed, setSeed] = useState(17);
   const run = data.summary.runs.find(row => row.policy === policy && row.seed === seed);
-  return <Figure id="S17" caption="The six actual runs share a pinned pretrained checkpoint, record-order seeds and optimizer update count. Objective choice changes selected targets, so this is not an equal-target-budget comparison.">
-    <div className="sft-experiment-root"><Decoder label="One pretrained Pythia-14M checkpoint" blocks={6} /><p>14,067,712 trainable parameters; same architecture and tokenizer</p></div>
+  const record = data.tokenized_record;
+  const selectedBy = name => record.ids.map((_, j) => name === 'response' ? j >= record.boundary : j >= 1);
+  return <Figure id="S17" caption="The six actual runs share a pinned pretrained checkpoint, record-order seeds and optimizer update count. Each square strip is the same serialized verse record, one square per token position; filled squares are the positions that receive loss under that objective. Objective choice changes selected targets, so this is not an equal-target-budget comparison.">
+    <div className="sft-experiment-root"><Decoder label="One pretrained Pythia-14M checkpoint" blocks={6} /><p>14,067,712 trainable parameters; same architecture and tokenizer. Every arm: 843 training records → 200 updates.</p></div>
     <div className="sft-fork" aria-hidden="true" />
-    <div className="sft-comparison">{['response', 'full'].map(name => <div key={name} className="sft-experiment-arm" data-selected={name === policy || undefined}>
-      <strong style={{ color: name === 'response' ? roles.answer : roles.prompt }}>{name === 'response' ? 'Answer + EOS targets' : 'All available next-token targets'}</strong>
-      <div className="sft-seed-row">{[17, 29, 43].map(value => <span key={value} data-selected={value === seed && name === policy || undefined}>seed {value}</span>)}</div>
-      <p>843 training records → 200 updates each</p>
-    </div>)}</div>
-    <div className="sft-selection-route"><span>Development at 0 / 50 / 100 / 150 / 200</span><b>↓ lowest response NLL, earliest tie</b><span>Save selected checkpoint</span><b>↓ after all six fits finish</b><span>104 test records, frozen inference contract</span></div>
+    <div className="sft-comparison">{['response', 'full'].map(name => {
+      const selected = selectedBy(name);
+      const color = name === 'response' ? roles.answer : roles.prompt;
+      return <div key={name} className="sft-experiment-arm" data-selected={name === policy || undefined}>
+        <strong style={{ color }}>{name === 'response' ? 'Answer + EOS targets' : 'All available next-token targets'}</strong>
+        <div className="sft-target-strip" role="img" aria-label={`${selected.filter(Boolean).length} of ${record.ids.length} positions of one record receive loss`}>
+          {selected.map((value, j) => <i key={j} style={{ '--role': color }} data-selected={value || undefined} />)}
+        </div>
+        <p className="sft-small">{selected.filter(Boolean).length} of {record.ids.length} positions are targets</p>
+        <div className="sft-seed-row">{[17, 29, 43].map(value => <span key={value} data-selected={value === seed && name === policy || undefined}>seed {value}</span>)}</div>
+      </div>;
+    })}</div>
     <Controls reset={() => { setPolicy('response'); setSeed(17); }}>
       <Select label="Objective" value={policy} options={[['response', 'Response only'], ['full', 'Full sequence']]} onChange={setPolicy} />
       <Select label="Order seed" value={seed} options={[17, 29, 43].map(value => [value, String(value)])} onChange={value => setSeed(Number(value))} />
     </Controls>
-    <p>Actual run {policy}-{seed}: {run.presentations} record presentations; {run.input_positions.toLocaleString()} valid input positions;
-      <b> {run.selected_targets.toLocaleString()} selected training targets</b>; development chose step {run.selected_step}.</p>
+    <p>Actual run {policy}-{seed}: {run.presentations} record presentations; {run.input_positions.toLocaleString('en-US')} valid input positions;
+      <b> {run.selected_targets.toLocaleString('en-US')} selected training targets</b>; development chose step {run.selected_step}.</p>
+    <div className="sft-selection-route"><span>Development at 0 / 50 / 100 / 150 / 200</span><b>↓ lowest response NLL, earliest tie</b><span>Save selected checkpoint</span><b>↓ after all six fits finish</b><span>104 test records, frozen inference contract</span></div>
   </Figure>;
 }
 
+const capstoneTokens = ['BOS', 'user', 'q', 'assistant', 'yes', 'no', 'EOS'];
 export function SftCapstone() {
   const [long, setLong] = useState(true);
   const [eos, setEos] = useState(true);
+  const [view, setView] = useState('records');
   const trace = capstone(long, eos);
   const gradient = trace.dhead[2][4];
   const paddedLength = Math.max(...trace.records.map(row => row.length));
-  return <Figure id="S21" caption="Changed-data capstone: identity embeddings, zero 7×7 head, independent record contexts. Controls recompute the entire manual graph; the fixed exercise below retains its original question and solution.">
+  const qWeight = row => sum(trace.mixing[row.logitPosition].map((w, k) => trace.ids[k] === 2 ? w : 0));
+  return <Figure id="S21" caption="Manual end-to-end step: identity embeddings, a zero 7×7 head, two packed records with independent contexts, SGD rate .1. The checkboxes recompute every mask, edge and derivative; the view menu chooses which intermediate object is drawn.">
     <Lanes label="Capstone vocabulary" rows={[
       { name: 'Vocabulary ID', values: [0, 1, 2, 3, 4, 5, 6] },
-      { name: 'Token', values: ['BOS', 'user', 'q', 'assistant', 'yes', 'no', 'EOS'], colors: [roles.boundary, roles.prompt, roles.prompt, roles.prompt, roles.answer, roles.answer, roles.boundary] },
+      { name: 'Token', values: capstoneTokens, colors: [roles.boundary, roles.prompt, roles.prompt, roles.prompt, roles.answer, roles.answer, roles.boundary] },
     ]} />
-    {trace.records.map((record, r) => <Lanes key={r} label={`Capstone padded record ${r ? 'B' : 'A'}`} rows={[
-      { name: `${r ? 'B' : 'A'} padded IDs`, values: Array.from({ length: paddedLength }, (_, j) => record[j] ?? 6) },
-      { name: 'Input validity', values: Array.from({ length: paddedLength }, (_, j) => Number(j < record.length)) },
-      { name: 'Aligned labels', values: Array.from({ length: paddedLength }, (_, j) => j < record.length && j >= 4 && (eos || record[j] !== 6) ? record[j] : -100) },
-    ]} />)}
-    <Lanes rows={[
-      { name: 'Packed input IDs', values: trace.ids, colors: trace.ids.map((_, j) => j < 6 ? roles.prompt : roles.tool) },
-      { name: 'Reset positions', values: trace.positions },
-      { name: 'Target labels', values: trace.labels, selected: trace.labels.map(id => id !== -100) },
-    ]} />
-    <AttentionMatrix graph={trace.visible} lengths={trace.records.map(row => row.length)} label="Capstone independent causal blocks" />
-    <Controls reset={() => { setLong(true); setEos(true); }}>
-      <Check label="B answer contains no then yes" checked={long} onChange={setLong} />
-      <Check label="Select genuine EOS targets" checked={eos} onChange={setEos} />
-    </Controls>
-    <SftTable label="Every selected contribution to W[q, yes]" headers={['Predicting row', 'Target ID', 'q context weight', 'dlogit[yes]', 'Product']} rows={trace.selected.map(row => [
-      row.logitPosition, row.target,
-      fmt(sum(trace.mixing[row.logitPosition].map((w, k) => trace.ids[k] === 2 ? w : 0)), 6),
-      fmt(trace.dlogits[row.logitPosition][4], 6),
-      fmt(sum(trace.mixing[row.logitPosition].map((w, k) => trace.ids[k] === 2 ? w : 0)) * trace.dlogits[row.logitPosition][4], 6),
-    ])} />
+    <p className="sft-small">Record A is BOS user q assistant yes EOS. Record B answers {long ? 'no yes' : 'no'}, then EOS. Padding stores 6.</p>
     <p>{sum(trace.visible.flat().map(Number))} allowed context edges; {trace.count} targets; initial NLL log 7 = {fmt(trace.loss, 6)}.</p>
     <p className="sft-backward">dW[q,yes] = {fmt(gradient, 8)} → SGD .1 → W[q,yes] = {fmt(-.1 * gradient, 8)}.</p>
+    <Controls reset={() => { setLong(true); setEos(true); setView('records'); }}>
+      <Check label="B answer contains no then yes" checked={long} onChange={setLong} />
+      <Check label="Select genuine EOS targets" checked={eos} onChange={setEos} />
+      <Select label="Show" value={view} options={[['records', 'Padded records'], ['packed', 'Packed row'], ['attention', 'Attention graph'], ['gradient', 'Contributions to W[q, yes]']]} onChange={setView} />
+    </Controls>
+    {view === 'records' && <Lanes label="Capstone padded records A and B" rows={trace.records.flatMap((record, r) => [
+      { name: `${r ? 'B' : 'A'} padded IDs`, values: Array.from({ length: paddedLength }, (_, j) => record[j] ?? 6), colors: Array.from({ length: paddedLength }, (_, j) => j < record.length ? (r ? roles.tool : roles.prompt) : roles.muted) },
+      { name: `${r ? 'B' : 'A'} validity`, values: Array.from({ length: paddedLength }, (_, j) => Number(j < record.length)) },
+      { name: `${r ? 'B' : 'A'} labels`, values: Array.from({ length: paddedLength }, (_, j) => j < record.length && j >= 4 && (eos || record[j] !== 6) ? record[j] : '−100'),
+        selected: Array.from({ length: paddedLength }, (_, j) => j < record.length && j >= 4 && (eos || record[j] !== 6)) },
+    ])} />}
+    {view === 'packed' && <>
+      <Lanes label="Capstone packed row" rows={[
+        { name: 'Packed input IDs', values: trace.ids, colors: trace.ids.map((_, j) => j < trace.records[0].length ? roles.prompt : roles.tool) },
+        { name: 'Reset positions', values: trace.positions },
+        { name: 'Target labels', values: trace.labels.map(id => id === -100 ? '−100' : id), selected: trace.labels.map(id => id !== -100) },
+      ]} />
+    </>}
+    {view === 'attention' && <AttentionMatrix graph={trace.visible} lengths={trace.records.map(row => row.length)} label="Capstone independent causal blocks" />}
+    {view === 'gradient' && <SftTable label="Every selected contribution to W[q, yes]" headers={['Predicting row', 'Target ID', 'q context weight', 'dlogit[yes]', 'Product']} rows={trace.selected.map(row => [
+      row.logitPosition, row.target, fmt(qWeight(row), 6), fmt(trace.dlogits[row.logitPosition][4], 6),
+      fmt(qWeight(row) * trace.dlogits[row.logitPosition][4], 6),
+    ])} />}
     <p>Zero initial head gives zero embedding gradient on this first step. An untouched test still needs the declared prompt, validation and baselines.</p>
   </Figure>;
 }

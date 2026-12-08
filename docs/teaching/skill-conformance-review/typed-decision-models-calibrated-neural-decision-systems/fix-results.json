@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-07",
+ "font": "32px default (Edge profile)",
+ "server": "vite preview of dist-fix-llm24 on port 7146",
+ "w390": {
+  "controls": 89,
+  "pageErrors": 0,
+  "maxControlGap": {
+   "gap": 839,
+   "control": "Question typeintenturgencyrefund",
+   "figure": "Pinned English Laya: ModernBERT width 1,024, a question-type"
+  },
+  "viewportHeight": 844,
+  "pageOverflowPx": 0,
+  "processWordHitsOutsideCode": [
+   "projection",
+   "projection",
+   "reviewer",
+   "reviewer"
+  ],
+  "clippedSelects": 0
+ },
+ "w768": {
+  "controls": 89,
+  "pageErrors": 0,
+  "maxControlGap": {
+   "gap": 822,
+   "control": "Target in the saved updatehard targetsoft target",
+   "figure": "Saved seed-211 one-step example: two requests, SGD rate 0.05"
+  },
+  "viewportHeight": 1024,
+  "pageOverflowPx": 0,
+  "processWordHitsOutsideCode": [
+   "projection",
+   "projection",
+   "reviewer",
+   "reviewer"
+  ],
+  "clippedSelects": 0
+ },
+ "w1280": {
+  "controls": 89,
+  "pageErrors": 0,
+  "maxControlGap": {
+   "gap": 822,
+   "control": "Target in the saved updatehard targetsoft target",
+   "figure": "Saved seed-211 one-step example: two requests, SGD rate 0.05"
+  },
+  "viewportHeight": 900,
+  "pageOverflowPx": 0,
+  "processWordHitsOutsideCode": [
+   "projection",
+   "projection",
+   "reviewer",
+   "reviewer"
+  ],
+  "clippedSelects": 0
+ },
+ "labelcheck": {
+  "390": "0 issues",
+  "1280": "0 issues"
+ },
+ "minLabelPx390": "12.8 px (smallest drawing label at 390/32)",
+ "midWordSplits": "only SHA-256 hashes (deliberate break-all)",
+ "round2": {
+  "D35_all_24_values_x_3_seeds": {
+   "390": {
+    "maxSliderGap": 747,
+    "maxSeedGap": 456,
+    "viewport": 844
+   },
+   "768": {
+    "maxSliderGap": 419,
+    "maxSeedGap": 296,
+    "viewport": 1024
+   },
+   "1280": {
+    "maxSliderGap": 419,
+    "maxSeedGap": 296,
+    "viewport": 900
+   }
+  },
+  "ctrlgapMax": {
+   "390": 839,
+   "768": 822,
+   "1280": 822
+  },
+  "overflow": {
+   "390": 0,
+   "768": 0,
+   "1280": 0
+  },
+  "clippedSelects": 0,
+  "labelcheck": "0 stroke/fill/size issues at 390 and 1280; the only remaining flags are the word \"null\" in the requested \"null case\" labels (D17, D24)",
+  "minLabelPx390": 12.8,
+  "practiceLeakCheck": "passes, P3 and P5 grid-checked against D07"
+ }
+}

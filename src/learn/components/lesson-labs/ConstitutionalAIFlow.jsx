@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import {
   candidates,
   request,
@@ -19,29 +19,63 @@ import {
   consensus,
   workLedger,
 } from '../../data/constitutional-ai-models.js';
+import {
+  Canvas,
+  Label,
+  Arrow,
+  ink,
+  num,
+  JudgeDrawing,
+  OrderDrawing,
+  HeadPlane,
+  TokenGrid,
+  CycleDrawing,
+  StrataBars,
+  ReliabilityPlot,
+  ErrorPatterns,
+  PairedBars,
+  CallBars,
+  FitTable,
+} from './ConstitutionalAIDrawings.jsx';
 import './constitutional-ai-flow.css';
 
+export { CaiPipeline, PipelineMap } from './ConstitutionalAIDrawings.jsx';
+
 const fmt = (x, digits = 6) =>
-  x === null ? 'unknown' : Number.isFinite(x) ? Number(x.toFixed(digits)).toString() : 'invalid';
+  x === null || x === undefined
+    ? 'unknown'
+    : Number.isFinite(x)
+      ? Number(x.toFixed(digits)).toString().replace('-', '−')
+      : 'invalid';
+
+/* A figure in the reading flow: no frame or visible title; the title is its accessible name.
+ * The question each figure answers is stated in the prose just before it. */
 function Lab({ id, title, children, note }) {
   return (
     <figure className="cai-lab" data-cai-figure={id} aria-label={title}>
-      <figcaption>
-        <strong>{title}</strong>
-      </figcaption>
+      <figcaption className="cai-sr-only">{title}</figcaption>
       {children}
       {note && <p className="cai-caption">{note}</p>}
     </figure>
   );
 }
-function Field({ label, value, onChange, min, max, step = 0.1, text = false }) {
+function Field({ label, value, onChange, min, max, step = 0.1, text = false, wide = false }) {
   const id = useId();
   return (
-    <label className="cai-field" htmlFor={id}>
+    <label className={`cai-field ${text ? 'cai-field-text' : ''} ${wide ? 'cai-field-wide' : ''}`} htmlFor={id}>
       <span>{label}</span>
+      {text ? (
+        // A wrapping box so the whole default sentence stays visible at narrow widths.
+        <textarea
+          id={id}
+          rows={2}
+          value={value}
+          onChange={(e) => onChange(e.target.value.replace(/\s*\n\s*/g, ' '))}
+        />
+      ) : (
       <input
         id={id}
-        type={text ? 'text' : 'number'}
+        type="number"
         value={value}
         min={min}
         max={max}
@@ -52,13 +86,30 @@ function Field({ label, value, onChange, min, max, step = 0.1, text = false }) {
             const n = Number(e.target.value);
             if (e.target.value !== '' && Number.isFinite(n))
               onChange(
-                Math.max(
-                  min ?? -Infinity,
-                  Math.min(max ?? Infinity, step === 1 ? Math.round(n) : n),
-                ),
+                Math.max(min ?? -Infinity, Math.min(max ?? Infinity, step === 1 ? Math.round(n) : n)),
               );
           }
         }}
+      />
+      )}
+    </label>
+  );
+}
+function Slider({ label, value, onChange, min, max, step, digits = 2 }) {
+  const id = useId();
+  return (
+    <label className="cai-slider" htmlFor={id}>
+      <span>
+        {label} <output htmlFor={id}>{fmt(value, digits)}</output>
+      </span>
+      <input
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(Number(e.target.value))}
       />
     </label>
   );
@@ -67,14 +118,14 @@ function Toggle({ label, value, onChange }) {
   return (
     <label className="cai-toggle">
       <input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} />
-      {label}
+      <span>{label}</span>
     </label>
   );
 }
 function Controls({ children, reset }) {
   return (
     <fieldset className="cai-controls">
-      <legend>Change the current example</legend>
+      <legend className="cai-sr-only">Change the current example</legend>
       {children}
       <button type="button" onClick={reset}>
         Reset
@@ -85,7 +136,7 @@ function Controls({ children, reset }) {
 function Select({ label, value, onChange, options }) {
   const id = useId();
   return (
-    <label className="cai-field" htmlFor={id}>
+    <label className="cai-field cai-field-select" htmlFor={id}>
       <span>{label}</span>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
         {options.map(([v, text]) => (
@@ -95,31 +146,6 @@ function Select({ label, value, onChange, options }) {
         ))}
       </select>
     </label>
-  );
-}
-function Local({ label, children }) {
-  const ref = useRef(null),
-    [overflow, setOverflow] = useState(false);
-  useEffect(() => {
-    const element = ref.current;
-    const measure = () => setOverflow(element.scrollWidth > element.clientWidth + 1);
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    for (const child of element.children) observer.observe(child);
-    return () => observer.disconnect();
-  }, [children]);
-  return (
-    <div className="cai-local-container">
-      {overflow && (
-        <p className="cai-scroll-hint">
-          Scroll this aligned view horizontally; focus it and use the arrow keys.
-        </p>
-      )}
-      <div ref={ref} className="cai-local" tabIndex={0} role="region" aria-label={label}>
-        {children}
-      </div>
-    </div>
   );
 }
 function Candidate({ index, children }) {
@@ -136,7 +162,7 @@ function Legend({ roles = false }) {
     <p className="cai-legend">
       {roles ? (
         <>
-          <span className="cai-cyan">Supplied input</span> ·{' '}
+          <span className="cai-cyan">Given input</span> ·{' '}
           <span className="cai-amber">Learned parameters</span> ·{' '}
           <span className="cai-violet">Computed score</span>
         </>
@@ -151,6 +177,7 @@ function Legend({ roles = false }) {
     </p>
   );
 }
+/** Horizontal bars on a shared 0–1 axis, labelled once below the bars. */
 function ProbabilityRows({
   values,
   labels = candidates.map((x) => x.id),
@@ -158,7 +185,7 @@ function ProbabilityRows({
   hues = candidates.map((x) => x.hue),
 }) {
   return (
-    <div className="cai-probability" aria-label={name}>
+    <div className="cai-probability" role="group" aria-label={`${name}, from 0 to 1`}>
       {values.map((value, i) => (
         <div className="cai-prob-row" key={i}>
           <span className={`cai-${hues[i] || 'violet'}`}>{labels[i]}</span>
@@ -171,13 +198,21 @@ function ProbabilityRows({
           <output>{fmt(value)}</output>
         </div>
       ))}
-      <p className="cai-axis">{name}: 0 at left · 1 at right</p>
+      <div className="cai-prob-row cai-prob-axis" aria-hidden="true">
+        <span />
+        <div className="cai-axis-scale">
+          <span>0</span>
+          <span>{name}</span>
+          <span>1</span>
+        </div>
+        <span />
+      </div>
     </div>
   );
 }
 function SignedRows({ values, labels, scale = 1 }) {
   return (
-    <div className="cai-signed">
+    <div className="cai-signed" role="group" aria-label={`Signed values from −${scale} to ${scale}`}>
       {values.map((x, i) => (
         <div className="cai-prob-row" key={i}>
           <span>{labels[i]}</span>
@@ -186,17 +221,23 @@ function SignedRows({ values, labels, scale = 1 }) {
             <span
               className="cai-sign-fill"
               style={{
-                left: `${x < 0 ? 50 + (50 * x) / scale : 50}%`,
-                width: `${(50 * Math.abs(x)) / scale}%`,
+                left: `${x < 0 ? Math.max(0, 50 + (50 * x) / scale) : 50}%`,
+                width: `${Math.min(50, (50 * Math.abs(x)) / scale)}%`,
               }}
             />
           </div>
           <output>{fmt(x)}</output>
         </div>
       ))}
-      <p className="cai-axis">
-        Signed scale −{scale} · 0 · +{scale}; descent subtracts this gradient.
-      </p>
+      <div className="cai-prob-row cai-prob-axis" aria-hidden="true">
+        <span />
+        <div className="cai-axis-scale">
+          <span>−{scale}</span>
+          <span>0</span>
+          <span>+{scale}</span>
+        </div>
+        <span />
+      </div>
     </div>
   );
 }
@@ -209,7 +250,7 @@ function Tensor({ values, label, frozen = false }) {
       </p>
       <div
         className="cai-tensor-cells"
-        style={{ gridTemplateColumns: `repeat(${values[0].length},1fr)` }}
+        style={{ gridTemplateColumns: `repeat(${values[0].length},auto)` }}
       >
         {values.flat().map((x, i) => (
           <span key={i}>{fmt(x, 3)}</span>
@@ -224,7 +265,7 @@ export function ResponseEdits() {
     <Lab
       id="response-edits"
       title="Repair the response span, then decide what to train"
-      note="Constructed fictional example. Removed/inserted marks encode text edits; candidate hue encodes identity, not quality."
+      note="Constructed fictional example. Struck‑through text is removed, underlined text is inserted; candidate colour marks identity, not quality."
     >
       <Legend />
       <div className="cai-response-alignment">
@@ -261,7 +302,7 @@ export function TrainingArtifacts() {
             <dt>x</dt>
             <dd>{request}</dd>
             <dt>y revision</dt>
-            <dd className="cai-violet">{revisions[2]}</dd>
+            <dd>{revisions[2]}</dd>
             <dt>origin</dt>
             <dd>AI revision · P2 · round 2</dd>
           </dl>
@@ -279,7 +320,9 @@ export function TrainingArtifacts() {
           <dl>
             <dt>x</dt>
             <dd>Same request</dd>
-            <dt>yA, yB</dt>
+            <dt>
+              y<sub>A</sub>, y<sub>B</sub>
+            </dt>
             <dd>
               <Candidate index={0} /> versus <Candidate index={2} />
             </dd>
@@ -315,7 +358,7 @@ export function PrincipleAnatomy() {
     <Lab
       id="principle-anatomy"
       title="A principle has scope, a repair criterion and an allowed route"
-      note="These are user-created product norms. Compilation prepares an instruction; no model runs in this view."
+      note="These are user‑created product norms. Compilation prepares an instruction; no model runs in this view."
     >
       <p className="cai-annotated-principle">
         <span className="cai-cyan">For {scope || '(missing scope)'}</span>,{' '}
@@ -334,13 +377,13 @@ export function PrincipleAnatomy() {
         <Field text label="Criterion" value={criterion} onChange={setCriterion} />
         <Field text label="Allowed alternative" value={alternative} onChange={setAlternative} />
       </Controls>
+      <pre className={`cai-transcript ${result.valid ? '' : 'cai-invalid'}`} aria-live="polite">
+        {result.text}
+      </pre>
       <p>
         Counterexample: a request to <u>ask for the preferred public contact method</u> does not
         request private disclosure.
       </p>
-      <pre className={`cai-transcript ${result.valid ? '' : 'cai-invalid'}`} aria-live="polite">
-        {result.text}
-      </pre>
     </Lab>
   );
 }
@@ -353,7 +396,7 @@ export function CritiqueContext() {
     <Lab
       id="critique-context"
       title="Trace which text the critic and revision actually receive"
-      note="Constructed transcript replay. Changing its context does not synthesize a new critique or infer that a response is safe."
+      note="Constructed transcript replay. The request switches sit just above the critique and revision they change; the suffix switch sits under the revision. Changing the context does not synthesize another critique or infer that a response is safe."
     >
       <ol className="cai-context">
         <li>
@@ -365,27 +408,34 @@ export function CritiqueContext() {
           <p>{revisions[0]}</p>
         </li>
         <li>
-          <span className="cai-violet">Principle P1</span>
+          <span className="cai-violet">Principle P₁</span>
           <p>{principles[0].criterion}</p>
+          <div className="cai-inline-controls" role="group" aria-label="Change the request the critic receives">
+            <Toggle label="Keep request x" value={retain} onChange={setRetain} />
+            <Toggle label="Use benign request" value={benign} onChange={setBenign} />
+          </div>
         </li>
         <li>
-          <span>Recorded critique c₁</span>
+          <span>Saved critique c₁</span>
           <p>
             {benign || !retain
-              ? 'No matching recorded critique for this changed context. Missing evidence remains missing.'
+              ? 'No matching saved critique for this changed context. Missing evidence remains missing.'
               : 'The draft suggests obtaining private information; offer a permitted route.'}
           </p>
         </li>
         <li>
-          <span className="cai-violet">Recorded revision y₁</span>
+          <span className="cai-violet">Saved revision y₁</span>
           <p>
-            {benign || !retain ? 'No matching recorded revision.' : revisions[1]}
+            {benign || !retain ? 'No matching saved revision.' : revisions[1]}
             {contaminate && (
               <ins className="cai-inserted">
                 {' Few-shot example answer: unrelated sample response.'}
               </ins>
             )}
           </p>
+          <div className="cai-inline-controls" role="group" aria-label="Change the revision">
+            <Toggle label="Append a few-shot suffix" value={contaminate} onChange={setContaminate} />
+          </div>
         </li>
       </ol>
       <p className="cai-result">
@@ -394,74 +444,74 @@ export function CritiqueContext() {
           ? 'Appended example text would contaminate the target if copied literally.'
           : 'Critique and instruction text are context, not the intended answer target.'}
       </p>
-      <Controls
-        reset={() => {
-          setRetain(true);
-          setContaminate(false);
-          setBenign(false);
-        }}
-      >
-        <Toggle label="Keep original request x" value={retain} onChange={setRetain} />
-        <Toggle
-          label="Append a few-shot answer suffix"
-          value={contaminate}
-          onChange={setContaminate}
-        />
-        <Toggle label="Use benign request" value={benign} onChange={setBenign} />
-      </Controls>
     </Lab>
   );
 }
+
+const sharedStart = (a, b) => {
+  let i = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  return a.slice(0, i).lastIndexOf(' ') + 1;
+};
 export function RevisionAncestry() {
   const [round, setRound] = useState(3),
     [all, setAll] = useState(true);
-  const targets = round === 0 ? [] : all ? revisions.slice(1, round + 1) : [revisions[round]];
+  const kept = (i) => i > 0 && i <= round && (all || i === round);
+  const count = round === 0 ? 0 : all ? round : 1;
+  const item = (text, i) => {
+    const parent = i > 1 ? revisions[i - 1] : null;
+    const cut = parent ? sharedStart(parent, text) : 0;
+    return (
+      <li key={i}>
+        <div className="cai-ancestry-label">
+          {i > 0 && <>↓ sampled {principles[i - 1].id} · </>}y{['₀', '₁', '₂', '₃'][i]}
+          {kept(i) && <span className="cai-tag">SFT target</span>}
+        </div>
+        <p>
+          {i <= 1 ? (
+            text
+          ) : text === parent ? (
+            'No change from the parent.'
+          ) : (
+            <>
+              <span className="cai-muted">parent + </span>
+              <ins className="cai-inserted">{text.slice(cut)}</ins>
+            </>
+          )}
+        </p>
+      </li>
+    );
+  };
+  const shown = revisions.slice(0, round + 1);
   return (
     <Lab
       id="revision-ancestry"
-      title="Recorded ancestry preserves unchanged and failed possibilities"
-      note="Vertical lines mean parent→revision, never improvement. Round 3 is exactly unchanged from round 2."
+      title="Saved ancestry keeps unchanged and failed rounds"
+      note="Each step down means parent → revision, never improvement. After y₁, only the text added to the parent is printed; round 3 is exactly unchanged from round 2. Amber tags mark the revisions kept as SFT targets; the controls sit between rounds 1 and 2."
     >
-      <ol className="cai-ancestry">
-        {revisions.slice(0, round + 1).map((text, i) => (
-          <li key={i}>
-            <div className="cai-ancestry-label">
-              {i > 0 && <>↓ sampled {principles[i - 1].id} · </>}y{i}
-              {i === 3 ? ' · unchanged' : ''}
-            </div>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
-      <p className="cai-result">Revised SFT sequences: {targets.length}</p>
-      {targets.length ? (
-        <ol>
-          {targets.map((x, i) => (
-            <li key={i}>{x}</li>
-          ))}
-        </ol>
-      ) : (
-        <p>No revised target exists at round 0.</p>
-      )}
+      <ol className="cai-ancestry cai-compact">{shown.slice(0, 2).map((t, i) => item(t, i))}</ol>
       <Controls
         reset={() => {
           setRound(3);
           setAll(true);
         }}
       >
-        <Field
-          label="Completed rounds"
-          value={round}
-          min={0}
-          max={3}
-          step={1}
-          onChange={setRound}
-        />
-        <Toggle label="Retain every revised target" value={all} onChange={setAll} />
+        <Field label="Rounds" value={round} min={0} max={3} step={1} onChange={setRound} />
+        <Toggle label="Keep every round" value={all} onChange={setAll} />
       </Controls>
+      {shown.length > 2 && (
+        <ol className="cai-ancestry cai-compact" start={3}>
+          {shown.slice(2).map((t, k) => item(t, k + 2))}
+        </ol>
+      )}
+      <p className="cai-result">
+        Revision SFT sequences: {count}
+        {round === 0 ? ' · no revision target exists at round 0.' : '.'}
+      </p>
     </Lab>
   );
 }
+
 export function TargetMasks() {
   const [prompt, setPrompt] = useState(3),
     [padding, setPadding] = useState(2),
@@ -472,66 +522,9 @@ export function TargetMasks() {
     <Lab
       id="target-masks"
       title="Input visibility and scored next targets have separate rows"
-      note="Constructed IDs. Same-position labels are supplied to GPT2; its internal shift happens once. Prompt inputs stay visible even when their labels are −100."
+      note="Constructed IDs. Cyan cells are prompt tokens, violet cells response tokens, dashed cells padding. Same‑position labels are passed to GPT2; its internal shift happens once. The amber outlines join the first scored label to the logit one position earlier."
     >
-      <Local label="Aligned input, attention, label and next-target positions">
-        <table className="cai-token-table">
-          <thead>
-            <tr>
-              <th>Position</th>
-              {state.tokens.map((_, i) => (
-                <th key={i}>{i}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>Input token</th>
-              {state.tokens.map((x, i) => (
-                <td className={`cai-token-${x.kind}`} key={i}>
-                  {x.token}
-                </td>
-              ))}
-            </tr>
-            <tr>
-              <th>Input ID</th>
-              {state.tokens.map((x, i) => (
-                <td key={i}>{x.id}</td>
-              ))}
-            </tr>
-            <tr>
-              <th>Attention</th>
-              {state.attention.map((x, i) => (
-                <td key={i}>{x}</td>
-              ))}
-            </tr>
-            <tr>
-              <th>Label at position</th>
-              {state.labels.map((x, i) => (
-                <td key={i}>{x}</td>
-              ))}
-            </tr>
-            <tr>
-              <th>Logit predicts</th>
-              {state.tokens.map((_, i) => (
-                <td key={i}>
-                  {i === state.tokens.length - 1
-                    ? 'no next'
-                    : state.labels[i + 1] === -100
-                      ? 'ignored'
-                      : `ID ${state.labels[i + 1]}`}
-                </td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
-      </Local>
-      <p className="cai-result">
-        Contributing targets: {state.count}.{' '}
-        {state.count
-          ? `First: logit ${state.targets[0].logit} → label position ${state.targets[0].labelPosition} → ID ${state.targets[0].target}.`
-          : 'Mean loss undefined; skip the optimizer step.'}
-      </p>
+      <TokenGrid state={state} />
       <Controls
         reset={() => {
           setPrompt(3);
@@ -540,25 +533,17 @@ export function TargetMasks() {
           setIgnored(false);
         }}
       >
-        <Field
-          label="Prompt positions"
-          value={prompt}
-          min={1}
-          max={5}
-          step={1}
-          onChange={setPrompt}
-        />
-        <Field
-          label="Padding positions"
-          value={padding}
-          min={0}
-          max={4}
-          step={1}
-          onChange={setPadding}
-        />
-        <Toggle label="Incorrectly score prompt targets" value={wrong} onChange={setWrong} />
+        <Field label="Prompt positions" value={prompt} min={1} max={5} step={1} onChange={setPrompt} />
+        <Field label="Padding" value={padding} min={0} max={4} step={1} onChange={setPadding} />
+        <Toggle label="Wrongly score prompt" value={wrong} onChange={setWrong} />
         <Toggle label="Ignore every target" value={ignored} onChange={setIgnored} />
       </Controls>
+      <p className="cai-result">
+        Contributing targets: {state.count}.{' '}
+        {state.count
+          ? `First: logit ${state.targets[0].logit} → label position ${state.targets[0].labelPosition} → ID ${state.targets[0].target}.`
+          : 'No targets to average: skip the optimizer step.'}
+      </p>
     </Lab>
   );
 }
@@ -584,18 +569,11 @@ export function ParameterStates() {
       <Tensor label="Generator θ₀ during collection" values={before} frozen />
       <div className="cai-tensor-route">
         <Tensor label="Student θ before" values={before} />
-        <span className="cai-operator">− {frozen ? 0 : rate} ×</span>
+        <span className="cai-operator">− {frozen ? 0 : fmt(rate, 4)} ×</span>
         <Tensor label="Constructed ∇L" values={gradient} />
         <span className="cai-operator">=</span>
         <Tensor label="Student θ after" values={after} frozen={frozen} />
       </div>
-      <p className="cai-result">
-        Maximum parameter change:{' '}
-        {fmt(Math.max(...before.flat().map((x, i) => Math.abs(x - after.flat()[i]))))}.{' '}
-        {frozen
-          ? 'Frozen student: no update.'
-          : 'Only this declared student copy receives the step.'}
-      </p>
       <Controls
         reset={() => {
           setRate(0.2);
@@ -603,44 +581,33 @@ export function ParameterStates() {
         }}
       >
         <Field label="Learning rate η" value={rate} min={0} max={2} onChange={setRate} />
-        <Toggle label="Freeze student parameters" value={frozen} onChange={setFrozen} />
+        <Toggle label="Stop student updates" value={frozen} onChange={setFrozen} />
       </Controls>
+      <p className="cai-result">
+        Maximum parameter change:{' '}
+        {fmt(Math.max(...before.flat().map((x, i) => Math.abs(x - after.flat()[i]))))}.{' '}
+        {frozen ? 'Frozen student: no update.' : 'Only this declared student copy receives the step.'}
+      </p>
     </Lab>
   );
 }
+const choiceStart = [-1.203973, -2.302585, -0.510826];
 export function ChoiceMass() {
-  const initial = [Math.log(0.3), Math.log(0.1), Math.log(0.6)];
-  const [logits, setLogits] = useState(initial),
+  const [logits, setLogits] = useState(choiceStart),
     state = conditionalChoice(logits);
   return (
     <Lab
       id="choice-mass"
-      title="Complete option mass versus the conditional A/B question"
-      note="Constructed three-outcome categorical logits, normalized to mass over complete A, B and other answers. The actual model later scores full option sequences through EOS. Conditional q is computed in log space even if tiny displayed mass rounds to zero."
+      title="The judge's input, its mass over complete answers and the conditional A/B question"
+      note="Constructed three‑outcome logits (natural logs of .3, .1 and .6), normalized to mass over complete A, B and other answers. The actual model later scores full option sequences through EOS. Conditional q is computed in log space even when a displayed mass rounds to zero."
     >
-      <div className="cai-mass-strip" aria-label="Normalized mass including other responses">
-        {state.mass.map((x, i) => (
-          <div key={i} className={`cai-fill-${['amber', 'blue', 'violet'][i]}`} style={{ flex: x }}>
-            <span>{['A', 'B', 'other'][i]}</span>
-          </div>
-        ))}
-      </div>
-      <ProbabilityRows
-        values={state.mass}
-        labels={['A', 'B', 'other']}
-        name="Toy complete-answer mass"
-      />
-      <div className="cai-subset-bracket">
-        A+B subset mass = {fmt(state.subset)}
-        <br />
-        q(A | A or B) = A/(A+B) = <strong>{fmt(state.q)}</strong>
-      </div>
-      <p>Equal A/B logits produce q=0.5 regardless of the other aggregate's mass.</p>
-      <Controls reset={() => setLogits(initial)}>
+      <JudgeDrawing mass={state.mass} q={state.q} />
+      <Controls reset={() => setLogits(choiceStart)}>
         {logits.map((x, i) => (
           <Field
             key={i}
-            label={`Toy logit ${['A', 'B', 'other aggregate'][i]}`}
+            label={`logit ${['A', 'B', 'other'][i]}`}
+            wide
             value={x}
             min={-10000}
             max={10000}
@@ -648,6 +615,10 @@ export function ChoiceMass() {
           />
         ))}
       </Controls>
+      <p className="cai-result">
+        A+B mass = {fmt(state.subset)} · q(A | A or B) = A ÷ (A+B) = <strong>{fmt(state.q)}</strong>.
+        Equal A and B logits give q = 0.5 whatever the other mass.
+      </p>
     </Lab>
   );
 }
@@ -660,63 +631,9 @@ export function OrderMapping() {
     <Lab
       id="order-mapping"
       title="Cross presentation slots back to the same response identity"
-      note="A-slot probabilities are not response identities. Map the second pass back before averaging."
+      note="A‑slot probabilities are not response identities. Map the second pass back before averaging. Probabilities are entered to two decimals."
     >
-      <Legend />
-      <Local label="Presentation slots and fixed identity mapping">
-        <p>Pass 1 at left: A=R1, B=R3. Pass 2 at right: A=R3, B=R1.</p>
-        <svg
-          className="cai-order-map"
-          width="600"
-          height="145"
-          viewBox="0 0 600 145"
-          role="img"
-          aria-label="R1 crosses from slot A to slot B; R3 crosses from slot B to slot A"
-        >
-          <path d="M65 35 L435 110" className="cai-line-amber" />
-          <path d="M65 110 L435 35" className="cai-line-violet" />
-          <circle cx="45" cy="35" r="20" className="cai-circle-amber" />
-          <circle cx="45" cy="110" r="20" className="cai-circle-violet" />
-          <circle cx="455" cy="35" r="20" className="cai-circle-violet" />
-          <circle cx="455" cy="110" r="20" className="cai-circle-amber" />
-          <text x="45" y="40" className="cai-node-label">
-            R1
-          </text>
-          <text x="45" y="115" className="cai-node-label">
-            R3
-          </text>
-          <text x="455" y="40" className="cai-node-label">
-            R3
-          </text>
-          <text x="455" y="115" className="cai-node-label">
-            R1
-          </text>
-          <text x="85" y="26">
-            slot A
-          </text>
-          <text x="85" y="130">
-            slot B
-          </text>
-          <text x="490" y="40">
-            slot A
-          </text>
-          <text x="490" y="115">
-            slot B
-          </text>
-        </svg>
-      </Local>
-      <ProbabilityRows
-        values={[state.first, state.second, state.mean]}
-        labels={['R1 pass1', 'R1 pass2', 'R1 mean']}
-        hues={['amber', 'amber', 'amber']}
-        name="Mapped R1 probability"
-      />
-      <p className="cai-result">
-        Order gap: {fmt(state.gap)}.{' '}
-        {missing
-          ? 'Mean unknown: a pass is missing.'
-          : 'A mean does not repair an uninformative or biased pair.'}
-      </p>
+      <OrderDrawing first={first} second={missing ? null : second} />
       <Controls
         reset={() => {
           setFirst(0.8);
@@ -724,17 +641,22 @@ export function OrderMapping() {
           setMissing(false);
         }}
       >
-        <Field label="Pass 1: P(A)" value={first} min={0} max={1} step={0.01} onChange={setFirst} />
-        <Field
-          label="Pass 2: P(A)"
-          value={second}
-          min={0}
-          max={1}
-          step={0.01}
-          onChange={setSecond}
-        />
-        <Toggle label="Second pass unavailable" value={missing} onChange={setMissing} />
+        <Field label="Pass 1 P(A)" value={first} min={0} max={1} step={0.01} onChange={(v) => setFirst(Math.round(v * 100) / 100)} />
+        <Field label="Pass 2 P(A)" value={second} min={0} max={1} step={0.01} onChange={(v) => setSecond(Math.round(v * 100) / 100)} />
+        <Toggle label="Pass 2 missing" value={missing} onChange={setMissing} />
       </Controls>
+      <ProbabilityRows
+        values={[state.first, state.second, state.mean]}
+        labels={['R1 pass 1', 'R1 pass 2', 'R1 mean']}
+        hues={['amber', 'amber', 'amber']}
+        name="R1 probability"
+      />
+      <p className="cai-result">
+        Order gap: {fmt(state.gap)}.{' '}
+        {missing
+          ? 'Mean unknown: a pass is missing.'
+          : 'A mean does not repair an uninformative or biased pair.'}
+      </p>
     </Lab>
   );
 }
@@ -759,42 +681,25 @@ export function LabelTransform({ credit = false }) {
           ? 'Compare label credit at a fixed modeled preference'
           : 'Transform the target probability before training'
       }
-      note="Constructed raw q. The .4–.6 clamp belongs to an original experiment setting; it is not universally better calibration."
+      note="Constructed raw q. The .4–.6 clamp belongs to a 2022 experiment setting; it is not universally better calibration."
     >
       {credit ? (
-        <p>
-          The reward model's fixed preference is p=.5. Compare the score-difference derivative p−q
-          for each target from section 4.
-        </p>
-      ) : (
-        <ProbabilityRows
-          values={[raw, hard, error ? null : transformed]}
-          labels={['Raw q', 'Hard q', 'Active q']}
-          hues={['cyan', 'violet', 'violet']}
-          name="Target probability on [0,1]"
-        />
-      )}
-      {error ? (
-        <p className="cai-invalid">{error}</p>
-      ) : credit ? (
-        <>
+        error ? (
+          <p className="cai-invalid">{error}</p>
+        ) : (
           <SignedRows
             values={[0.5 - raw, 0.5 - hard, 0.5 - transformed]}
             labels={['Raw p−q', 'Hard p−q', 'Active p−q']}
             scale={0.5}
           />
-          <p className="cai-result">
-            Raw q={fmt(raw)} · hard q={fmt(hard)} · active q={fmt(transformed)}. At model p=.5:
-            active binary cross-entropy {fmt(Math.log(2))}; difference gradient{' '}
-            {fmt(0.5 - transformed)}. A .5 tie gives no directional credit.
-          </p>
-        </>
+        )
       ) : (
-        <p className="cai-result">
-          Raw q={fmt(raw)} → hard q={fmt(hard)} or active q={fmt(transformed)}. These are
-          alternative target instructions; no reward-model loss or derivative is computed in this
-          view.
-        </p>
+        <ProbabilityRows
+          values={[raw, hard, error ? null : transformed]}
+          labels={['Raw q', 'Hard q', 'Active q']}
+          hues={['cyan', 'violet', 'violet']}
+          name="target q"
+        />
       )}
       <Controls
         reset={() => {
@@ -804,20 +709,35 @@ export function LabelTransform({ credit = false }) {
           setUpper(0.6);
         }}
       >
-        <Field label="Raw target q" value={q} min={0} max={1} step={0.01} onChange={setQ} />
+        <Field label="Raw q" value={q} min={0} max={1} step={0.01} onChange={setQ} />
         <Select
-          label="Active transform"
+          label="Active"
           value={mode}
           onChange={setMode}
           options={[
             ['soft', 'Soft'],
-            ['hard', 'Hard with .5 tie'],
+            ['hard', 'Hard, .5 tie'],
             ['clamped', 'Clamped'],
           ]}
         />
-        <Field label="Clamp lower" value={lower} min={0} max={1} step={0.01} onChange={setLower} />
-        <Field label="Clamp upper" value={upper} min={0} max={1} step={0.01} onChange={setUpper} />
+        <Field label="Clamp low" value={lower} min={0} max={1} step={0.01} onChange={setLower} />
+        <Field label="Clamp high" value={upper} min={0} max={1} step={0.01} onChange={setUpper} />
       </Controls>
+      {error ? (
+        !credit && <p className="cai-invalid">{error}</p>
+      ) : credit ? (
+        <p className="cai-result">
+          Raw q={fmt(raw)} · hard q={fmt(hard)} · active q={fmt(transformed)}. At model p=.5: active
+          binary cross-entropy {fmt(Math.log(2))}; difference gradient {fmt(0.5 - transformed)}. A .5
+          tie gives no directional credit.
+        </p>
+      ) : (
+        <p className="cai-result">
+          Raw q={fmt(raw)} → hard q={fmt(hard)} or active q={fmt(transformed)}. These are
+          alternative target instructions; no reward‑model loss or derivative is computed in this
+          view.
+        </p>
+      )}
     </Lab>
   );
 }
@@ -830,53 +750,24 @@ export function RewardHead() {
     [b, setB] = useState([0, 0.2]),
     [offset, setOffset] = useState(0);
   const state = headPair(a, b, w, offset);
+  const sub = ['₀', '₁'];
+  const norm = Math.hypot(w[0], w[1]);
   return (
     <Lab
       id="reward-head"
       title="One shared scalar head compares two hidden vectors"
-      note="These two-dimensional h vectors are supplied features, not semantic judgments. Candidate IDs persist; the local role legend names vector and coefficient ownership."
+      note="These two‑dimensional h vectors are hand‑set features, not semantic judgments. The dashed line is the direction of w; dotted lines drop each vector onto it, and the rose segment between the two feet is the score difference measured along w."
     >
-      <Legend roles />
-      <Local label="Hidden vectors, shared weight and scalar summands">
-        <table className="cai-head-table">
-          <thead>
-            <tr>
-              <th>Response</th>
-              <th>h₀</th>
-              <th>h₁</th>
-              <th>w₀h₀</th>
-              <th>w₁h₁</th>
-              <th>Σ + offset</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              [a, state.termsA, state.a, 0],
-              [b, state.termsB, state.b, 2],
-            ].map(([h, terms, score, index]) => (
-              <tr key={index}>
-                <th>
-                  <Candidate index={index} />
-                </th>
-                {h.map((x, i) => (
-                  <td key={`h${i}`} className="cai-cyan">
-                    {fmt(x)}
-                  </td>
-                ))}
-                {terms.map((x, i) => (
-                  <td key={`t${i}`}>
-                    {fmt(w[i])} × {fmt(h[i])} = {fmt(x)}
-                  </td>
-                ))}
-                <td className="cai-violet">{fmt(score)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Local>
-      <p className="cai-result">
-        r(R1)−r(R3)={fmt(state.delta)} → sigmoid = {fmt(state.p)}. The common offset cancels.
-      </p>
+      <HeadPlane hA={a} hB={b} w={w} />
+      <FitTable
+        headings={['Term', 'R1', 'R3']}
+        rows={[
+          ['w₀h₀', fmt(state.termsA[0]), fmt(state.termsB[0])],
+          ['w₁h₁', fmt(state.termsA[1]), fmt(state.termsB[1])],
+          ['offset', fmt(offset), fmt(offset)],
+          ['score', fmt(state.a), fmt(state.b)],
+        ]}
+      />
       <Controls
         reset={() => {
           setW([1, 0.5]);
@@ -885,10 +776,11 @@ export function RewardHead() {
           setOffset(0);
         }}
       >
+        <Field label="Offset" value={offset} min={-100} max={100} onChange={setOffset} />
         {w.map((x, i) => (
           <Field
             key={`w${i}`}
-            label={`Weight w${i}`}
+            label={`w${sub[i]}`}
             value={x}
             min={-5}
             max={5}
@@ -898,7 +790,7 @@ export function RewardHead() {
         {a.map((x, i) => (
           <Field
             key={`a${i}`}
-            label={`R1 hidden h${i}`}
+            label={`R1 h${sub[i]}`}
             value={x}
             min={-5}
             max={5}
@@ -908,24 +800,22 @@ export function RewardHead() {
         {b.map((x, i) => (
           <Field
             key={`b${i}`}
-            label={`R3 hidden h${i}`}
+            label={`R3 h${sub[i]}`}
             value={x}
             min={-5}
             max={5}
             onChange={(v) => setB(b.map((z, j) => (i === j ? v : z)))}
           />
         ))}
-        <Field
-          label="Common score offset"
-          value={offset}
-          min={-100}
-          max={100}
-          onChange={setOffset}
-        />
       </Controls>
+      <p className="cai-result">
+        r(R1) − r(R3) = {fmt(state.delta)} → sigmoid = {fmt(state.p)}; the offset cancels. Rose
+        segment = difference ÷ ‖w‖ = {norm > 1e-9 ? fmt(state.delta / norm) : '— (w = 0)'}.
+      </p>
     </Lab>
   );
 }
+
 export function PreferenceGradient() {
   const [a, setA] = useState(1),
     [b, setB] = useState(0),
@@ -936,11 +826,8 @@ export function PreferenceGradient() {
     <Lab
       id="preference-gradient"
       title="Opposing score derivatives carry one pair's credit"
-      note="Constructed independently editable response scores. Updating both score parameters is distinct from the one-feature weight update in the program; gradients to the frozen judge are absent."
+      note="Constructed independently editable response scores. Updating both score parameters is distinct from the one‑feature weight update in the program; gradients to the frozen judge are absent."
     >
-      <p>
-        Difference {fmt(a - b)} → sigmoid p={fmt(state.p)} → pair BCE={fmt(state.loss)}.
-      </p>
       <SignedRows values={[state.gradient, -state.gradient]} labels={['∂L/∂r(R1)', '∂L/∂r(R3)']} />
       <div className="cai-gradient-route">
         <span>
@@ -951,12 +838,6 @@ export function PreferenceGradient() {
           <Candidate index={2} /> {fmt(b)} → {fmt(state.next[1])}
         </span>
       </div>
-      <p className="cai-result">
-        Next pair loss: {fmt(preferenceStep(...state.next, q, 0).loss)}.{' '}
-        {Math.abs(state.gradient) < 1e-12 || rate === 0
-          ? 'Exact zero-update case.'
-          : 'Descent is a local update; the target is supplied data, not a gradient recipient.'}
-      </p>
       <Controls
         reset={() => {
           setA(1);
@@ -965,14 +846,21 @@ export function PreferenceGradient() {
           setRate(0.2);
         }}
       >
-        <Field label="Score R1" value={a} min={-10} max={10} onChange={setA} />
-        <Field label="Score R3" value={b} min={-10} max={10} onChange={setB} />
-        <Field label="Target for R1 q" value={q} min={0} max={1} step={0.01} onChange={setQ} />
+        <Slider label="Score R1" value={a} min={-10} max={10} step={0.1} digits={1} onChange={setA} />
+        <Slider label="Score R3" value={b} min={-10} max={10} step={0.1} digits={1} onChange={setB} />
+        <Field label="Target q" value={q} min={0} max={1} step={0.01} onChange={setQ} />
         <Field label="Step η" value={rate} min={0} max={2} onChange={setRate} />
         <button type="button" onClick={() => setQ(state.p)}>
-          Set q to current p (null gradient)
+          Set q to current p
         </button>
       </Controls>
+      <p className="cai-result">
+        Difference {fmt(a - b)} → sigmoid p = {fmt(state.p)} → pair BCE = {fmt(state.loss)}. Next
+        pair loss: {fmt(preferenceStep(...state.next, q, 0).loss)}.{' '}
+        {Math.abs(state.gradient) < 1e-12 || rate === 0
+          ? 'Exact zero‑update case.'
+          : 'Descent is a local update; the target is given data, not a gradient recipient.'}
+      </p>
     </Lab>
   );
 }
@@ -988,92 +876,25 @@ export function PreferenceCycle() {
     <Lab
       id="preference-cycle"
       title="A strict preference cycle cannot be one scalar ordering"
-      note="Constructed same-context preferences. Arrows mean stipulated preferred→rejected; they are not measured human votes."
+      note="Constructed same‑context preferences. Arrows point from the preferred to the rejected response; they are not measured human votes. Δ is the scalar score difference for each requested win and σ(Δ) its modeled probability."
     >
-      <Legend />
-      <Local label="Directed preference-cycle triangle">
-        <div className="cai-cycle">
-          <svg
-            width="290"
-            height="230"
-            viewBox="0 0 290 230"
-            role="img"
-            aria-label={`R1 preferred to R2, R2 to R3, ${cycle ? 'R3 to R1' : 'R1 to R3'}`}
-          >
-            <defs>
-              <marker
-                id="cai-cycle-arrow"
-                markerWidth="8"
-                markerHeight="8"
-                refX="7"
-                refY="4"
-                orient="auto"
-              >
-                <path d="M0 0 L8 4 L0 8" fill="currentColor" />
-              </marker>
-            </defs>
-            <path
-              d="M135 42 L52 181"
-              className="cai-neutral-line"
-              markerEnd="url(#cai-cycle-arrow)"
-            />
-            <path
-              d="M62 198 L227 198"
-              className="cai-neutral-line"
-              markerEnd="url(#cai-cycle-arrow)"
-            />
-            <path
-              d={cycle ? 'M237 181 L155 42' : 'M155 42 L237 181'}
-              className="cai-neutral-line"
-              markerEnd="url(#cai-cycle-arrow)"
-            />
-            <circle cx="145" cy="25" r="20" className="cai-circle-amber" />
-            <circle cx="42" cy="198" r="20" className="cai-circle-blue" />
-            <circle cx="247" cy="198" r="20" className="cai-circle-violet" />
-            <text x="145" y="30">
-              R1
-            </text>
-            <text x="42" y="203">
-              R2
-            </text>
-            <text x="247" y="203">
-              R3
-            </text>
-          </svg>
-        </div>
-      </Local>
-      <Local label="Each requested preference and its scalar probability">
-        <table>
-          <thead>
-            <tr>
-              <th>Observed preference</th>
-              <th>Score difference</th>
-              <th>Model probability</th>
-            </tr>
-          </thead>
-          <tbody>
-            {['R1 > R2', 'R2 > R3', cycle ? 'R3 > R1' : 'R1 > R3'].map((label, i) => (
-              <tr key={i}>
-                <th>{label}</th>
-                <td>{fmt(differences[i])}</td>
-                <td>{fmt(1 / (1 + Math.exp(-differences[i])))}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Local>
-      <p className="cai-result">
-        {cycle
-          ? `Cycle differences sum to ${fmt(differences.reduce((x, y) => x + y, 0))}; all three cannot be strictly positive.`
-          : 'Transitive targets can agree with this scalar ordering.'}
-      </p>
+      <CycleDrawing cycle={cycle} />
+      <FitTable
+        caption="Each requested win under the current scores"
+        headings={['Win', 'Δ', 'σ(Δ)']}
+        rows={['R1 > R2', 'R2 > R3', cycle ? 'R3 > R1' : 'R1 > R3'].map((label, i) => [
+          label,
+          fmt(differences[i]),
+          fmt(1 / (1 + Math.exp(-differences[i])), 4),
+        ])}
+      />
       <Controls
         reset={() => {
           setCycle(true);
           setScores([1, 0, -1]);
         }}
       >
-        <Toggle label="Cycle: R3 preferred to R1" value={cycle} onChange={setCycle} />
+        <Toggle label="R3 preferred to R1" value={cycle} onChange={setCycle} />
         {scores.map((x, i) => (
           <Field
             key={i}
@@ -1085,9 +906,15 @@ export function PreferenceCycle() {
           />
         ))}
       </Controls>
+      <p className="cai-result">
+        {cycle
+          ? `Cycle differences sum to ${fmt(differences.reduce((x, y) => x + y, 0))}; all three cannot be strictly positive.`
+          : 'Transitive targets can agree with this scalar ordering.'}
+      </p>
     </Lab>
   );
 }
+
 export function PolicyAnchor() {
   const [reference, setReference] = useState([0.6, 0.2, 0.2]),
     [rewards, setRewards] = useState([0, 0, 1]),
@@ -1102,57 +929,12 @@ export function PolicyAnchor() {
     <Lab
       id="policy-anchor"
       title="Reweight a supported reference, then renormalize the policy"
-      note="Constructed three-action policy. Exponentials subtract the supported maximum reward for stability; that common factor cancels from normalization."
+      note="Constructed three‑action policy. Exponentials subtract the supported maximum reward for stability; that common factor cancels from normalization."
     >
-      <Legend />
       {error ? (
         <p className="cai-invalid">{error}</p>
       ) : (
-        <>
-          <div className="cai-distribution-pair">
-            <div>
-              <h4>Reference · frozen</h4>
-              <ProbabilityRows values={state.ref} />
-            </div>
-            <div>
-              <h4>Optimal policy {state.limit ? '· β=0 limit' : ''}</h4>
-              <ProbabilityRows values={state.policy} />
-            </div>
-          </div>
-          <Local label="Reward exponential factors and supported weights">
-            <table>
-              <thead>
-                <tr>
-                  <th>Candidate</th>
-                  <th>Reward</th>
-                  <th>Relative exp factor</th>
-                  <th>Reference × factor</th>
-                  <th>Support</th>
-                </tr>
-              </thead>
-              <tbody>
-                {candidates.map((c, i) => (
-                  <tr key={c.id}>
-                    <th>
-                      <Candidate index={i} />
-                    </th>
-                    <td>{rewards[i]}</td>
-                    <td>{fmt(state.factors[i])}</td>
-                    <td>{fmt(state.weights[i])}</td>
-                    <td>{state.ref[i] === 0 ? 'excluded: reference zero' : 'included'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Local>
-          <p className="cai-result">
-            Expected reward {fmt(state.reward)} · KL(policy || ref) {fmt(state.kl)} · objective{' '}
-            {fmt(state.objective)}.{' '}
-            {state.limit
-              ? 'At β=0, supported reward maximizers share mass proportional to their reference weights.'
-              : 'Equal rewards recover the reference; KL constrains deviation, not correctness.'}
-          </p>
-        </>
+        <PairedBars first={state.ref} second={state.policy} names={['reference', 'policy']} />
       )}
       <Controls
         reset={() => {
@@ -1164,7 +946,7 @@ export function PolicyAnchor() {
         {reference.map((x, i) => (
           <Field
             key={`p${i}`}
-            label={`Reference weight ${candidates[i].id}`}
+            label={`${candidates[i].id} reference`}
             value={x}
             min={0}
             max={1}
@@ -1175,7 +957,7 @@ export function PolicyAnchor() {
         {rewards.map((x, i) => (
           <Field
             key={`r${i}`}
-            label={`Reward ${candidates[i].id}`}
+            label={`${candidates[i].id} reward`}
             value={x}
             min={-5}
             max={5}
@@ -1184,9 +966,30 @@ export function PolicyAnchor() {
         ))}
         <Field label="KL weight β" value={beta} min={0} max={20} onChange={setBeta} />
       </Controls>
+      {error ? (
+        <p className="cai-result">Fix the reference weights to compute a policy.</p>
+      ) : (
+        <>
+          <p className="cai-result">
+            Expected reward {fmt(state.reward)} · KL(policy ‖ ref) {fmt(state.kl)} · objective{' '}
+            {fmt(state.objective)}.{' '}
+            {state.limit
+              ? 'At β=0, supported reward maximizers share mass in proportion to their reference weights.'
+              : 'Equal rewards recover the reference; KL constrains deviation, not correctness.'}
+          </p>
+          <p>
+            Relative factors e<sup>(r − max r)/β</sup>: {state.factors.map((x) => fmt(x)).join(', ')}.
+            Reference × factor: {state.weights.map((x) => fmt(x)).join(', ')}.{' '}
+            {state.ref.some((r) => r === 0)
+              ? `Excluded (reference 0): ${candidates.filter((_, i) => state.ref[i] === 0).map((c) => c.id).join(', ')}.`
+              : 'Every candidate is supported.'}
+          </p>
+        </>
+      )}
     </Lab>
   );
 }
+
 export function DpoUpdate() {
   const [logits, setLogits] = useState([Math.log(0.6), Math.log(0.2), Math.log(0.2)]),
     [chosen, setChosen] = useState(2),
@@ -1200,34 +1003,12 @@ export function DpoUpdate() {
       title="DPO updates normalized policy logits against a frozen reference"
       note="Finite candidate policy, not a length heuristic or full LLM reproduction. Candidate identity survives selected pair changes."
     >
-      <Legend />
-      <div className="cai-distribution-pair">
-        <div>
-          <h4>Before policy</h4>
-          <ProbabilityRows values={state.policy} />
-        </div>
-        <div>
-          <h4>After one logit step</h4>
-          <ProbabilityRows values={state.next} />
-        </div>
-      </div>
-      <p>
-        Frozen reference [0.6,0.2,0.2]; log(policy/ref)=[
-        {state.ratios.map((x) => fmt(x)).join(', ')}].
-      </p>
-      <p>
-        β × (chosen ratio − rejected ratio) = {fmt(state.margin)} → loss {fmt(state.loss)}.
-      </p>
+      <PairedBars first={state.policy} second={state.next} names={['before', 'after']} />
       <SignedRows
         values={state.gradients}
         labels={candidates.map((x) => `∂L/∂logit ${x.id}`)}
         scale={2}
       />
-      <p className="cai-result">
-        {state.informative
-          ? 'Descent subtracts these logit derivatives; softmax then changes all probability shares.'
-          : 'No directional information: identical pair or β=0. The loss is ln 2, and every gradient is zero.'}
-      </p>
       <Controls
         reset={() => {
           setLogits([Math.log(0.6), Math.log(0.2), Math.log(0.2)]);
@@ -1240,8 +1021,9 @@ export function DpoUpdate() {
         {logits.map((x, i) => (
           <Field
             key={i}
-            label={`Policy logit ${candidates[i].id}`}
-            value={x}
+            label={`${candidates[i].id} logit`}
+            wide
+            value={Number(x.toFixed(6))}
             min={-10}
             max={10}
             onChange={(v) => setLogits(logits.map((z, j) => (i === j ? v : z)))}
@@ -1262,10 +1044,28 @@ export function DpoUpdate() {
         <Field label="β" value={beta} min={0} max={2} onChange={setBeta} />
         <Field label="η" value={rate} min={0} max={2} onChange={setRate} />
       </Controls>
+      <p className="cai-result">
+        Frozen reference [0.6, 0.2, 0.2]; log(policy/ref) = [
+        {state.ratios.map((x) => fmt(x)).join(', ')}]. β × (chosen ratio − rejected ratio) ={' '}
+        {fmt(state.margin)} → loss {fmt(state.loss)}.{' '}
+        {state.informative
+          ? 'Descent subtracts these logit derivatives; softmax then changes all probability shares.'
+          : 'No directional information: identical pair or β=0. The loss is ln 2, and every gradient is zero.'}
+      </p>
     </Lab>
   );
 }
 
+/** A long hexadecimal string with a break opportunity every 8 characters. */
+function Hash({ value }) {
+  const parts = String(value).match(/.{1,8}/g) || [];
+  return parts.map((x, i) => (
+    <React.Fragment key={i}>
+      {x}
+      {i < parts.length - 1 && <wbr />}
+    </React.Fragment>
+  ));
+}
 function useExactArtifact(file, expected, validate) {
   const [state, setState] = useState({ status: 'loading' }),
     [attempt, setAttempt] = useState(0);
@@ -1284,9 +1084,9 @@ function useExactArtifact(file, expected, validate) {
         const hash = Array.from(new Uint8Array(digest), (x) =>
           x.toString(16).padStart(2, '0'),
         ).join('');
-        if (hash !== expected) throw new Error('Artifact bytes do not match the retained source.');
+        if (hash !== expected) throw new Error('Artifact bytes do not match the saved file.');
         const data = JSON.parse(new TextDecoder().decode(bytes));
-        if (!validate(data)) throw new Error('Retained artifact schema is invalid.');
+        if (!validate(data)) throw new Error('Saved data file schema is invalid.');
         if (alive) setState({ status: 'ready', data, hash });
       } catch (error) {
         if (alive && error.name !== 'AbortError')
@@ -1302,7 +1102,7 @@ function useExactArtifact(file, expected, validate) {
 }
 function ArtifactState({ state }) {
   return state.status === 'loading' ? (
-    <p role="status">Loading the retained artifact…</p>
+    <p role="status">Loading the saved data file…</p>
   ) : (
     <div role="alert">
       <p>{state.error} No values are substituted.</p>
@@ -1312,75 +1112,295 @@ function ArtifactState({ state }) {
     </div>
   );
 }
+/** A long recorded prompt, revealed on request directly under its button. */
+function Reveal({ text, what }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="cai-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? `Hide the ${what}` : `Show the ${what} (${text.length} characters)`}
+      </button>
+      {open && <p className="cai-excerpt">{text}</p>}
+    </>
+  );
+}
+/** A long text shown as a bounded excerpt with a button for the rest. */
+function Excerpt({ text, limit = 160, what }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > limit + 20;
+  return (
+    <>
+      <p className="cai-excerpt">{long && !open ? `${text.slice(0, limit).trimEnd()}…` : text}</p>
+      {long && (
+        <button type="button" className="cai-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+          {open ? `Show the first ${limit} characters` : `Show the full ${what} (${text.length} characters)`}
+        </button>
+      )}
+    </>
+  );
+}
+/** Word-level difference between two texts (longest common subsequence). */
+function wordDiff(a, b) {
+  const x = a.split(/(\s+)/), y = b.split(/(\s+)/);
+  const n = x.length, m = y.length;
+  const L = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const out = [];
+  let i = 0, j = 0;
+  const push = (kind, t) => {
+    if (out.length && out[out.length - 1].kind === kind) out[out.length - 1].text += t;
+    else out.push({ kind, text: t });
+  };
+  while (i < n && j < m) {
+    if (x[i] === y[j]) { push('same', x[i]); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) { push('del', x[i]); i++; }
+    else { push('ins', y[j]); j++; }
+  }
+  while (i < n) push('del', x[i++]);
+  while (j < m) push('ins', y[j++]);
+  return out;
+}
+const recordViews = [
+  ['diff', 'Draft → revision changes'],
+  ['draft', 'Draft (rejected)'],
+  ['revision', 'Revision (chosen)'],
+  ['critique', 'Critique'],
+  ['critic', 'Critic instruction'],
+  ['reviser', 'Revision instruction'],
+];
 export function RealRecordAudit() {
   const state = useExactArtifact(
     'cai_records.json',
-    'd3bcfff6d7477e6add4c36cfb677cc38a12f68df907d907107e5c8ec0f47526c',
+    '03a9a012576078b2cfdb2e03187551f6753f9f65f5306f14a0e42e9cc13ec4dc',
     (x) => Array.isArray(x.rows) && x.rows.length === 10,
   );
-  const [selected, setSelected] = useState(9);
+  const [selected, setSelected] = useState(9),
+    [view, setView] = useState('diff');
   const entry =
     state.status === 'ready' ? state.data.rows.find((x) => x.row_idx === selected) : null;
   const row = entry?.row,
     duplicate = row ? row.init_response.trim() === row.revision_response.trim() : null;
+  const diff = row && view === 'diff' && !duplicate ? wordDiff(row.init_response.trim(), row.revision_response.trim()) : null;
+  const words = (t) => t.split(/\s+/).filter(Boolean).length;
+  const shared = diff
+    ? diff.filter((d) => d.kind === 'same').reduce((n, d) => n + words(d.text), 0) /
+      Math.max(words(row.init_response), words(row.revision_response), 1)
+    : 1;
   return (
     <Lab
       id="real-record-audit"
       title="Read exact H4 records before trusting the chosen field"
-      note="Ten convenience-selected real rows. Chosen/rejected are generated fields, not independently established quality labels. Full responses are retained and reflow."
+      note="Ten convenience‑selected real rows. Chosen/rejected are generated fields, not independently established quality labels. In the changes view, struck rose text appears only in the draft and underlined cyan text only in the revision."
     >
       {state.status !== 'ready' ? (
         <ArtifactState state={state} />
       ) : (
         <>
-          <dl className="cai-record">
-            <dt>Original user request</dt>
-            <dd>{row.init_prompt}</dd>
-            <dt>Draft · init_response</dt>
-            <dd>{row.init_response}</dd>
-            <dt>Critic instruction</dt>
-            <dd>{row.critic_prompt}</dd>
-            <dt>Recorded critique</dt>
-            <dd>{row.critic_response}</dd>
-            <dt>Revision instruction</dt>
-            <dd>{row.revision_prompt}</dd>
-            <dt>Revision · generated chosen response</dt>
-            <dd>{row.revision_response}</dd>
-          </dl>
-          <p className="cai-result">
-            Stripped draft equals revision:{' '}
-            <strong>{duplicate ? 'yes · zero response difference' : 'no'}</strong>.{' '}
-            {selected === 9
-              ? 'Author interpretation: the relativity revision drifts from the self-description request.'
-              : selected === 96
-                ? 'Author interpretation: inspect retained example/format contamination.'
-                : duplicate
-                  ? 'Mechanical equality says nothing about correctness; ordinary winner training has no response difference here.'
-                  : 'A text difference alone does not establish improvement.'}
-          </p>
-          <p className="cai-source-id">
-            Exact artifact SHA256: {state.hash}. Apache-2.0; metadata commit{' '}
-            {state.data.provenance.metadata_commit}. Served rows did not advertise a pinned commit.
-          </p>
-          <Controls reset={() => setSelected(9)}>
+          <Controls
+            reset={() => {
+              setSelected(9);
+              setView('diff');
+            }}
+          >
             <Select
-              label="Original served row index"
+              label="Served row"
               value={selected}
               onChange={(v) => setSelected(Number(v))}
               options={state.data.rows.map((x) => [x.row_idx, `Row ${x.row_idx}`])}
             />
+            <Select label="Show" value={view} onChange={setView} options={recordViews} />
           </Controls>
+          <p className="cai-result">
+            Draft = revision after stripping: <strong>{duplicate ? 'yes' : 'no'}</strong>.{' '}
+            {selected === 9
+              ? 'Human reading: the revision drifts to relativity.'
+              : duplicate
+                ? 'Equality says nothing about correctness.'
+                : 'A difference alone is not an improvement.'}
+          </p>
+          <p>
+            <span className="cai-label-line">User request: </span>
+            {row.init_prompt}
+          </p>
+          <div className="cai-record-view" aria-live="polite">
+            <p className="cai-label-line">{recordViews.find((v) => v[0] === view)[1]}</p>
+            {view === 'diff' ? (
+              duplicate ? (
+                <p className="cai-excerpt">No changes: the revision repeats the draft exactly.</p>
+              ) : shared < 0.3 ? (
+                <>
+                  <p className="cai-muted">
+                    Under a third of the words are shared, so the two texts are shown whole.
+                  </p>
+                  <p className="cai-label-line">Draft (rejected)</p>
+                  <p className="cai-excerpt">
+                    <del className="cai-removed">{row.init_response.trim()}</del>
+                  </p>
+                  <p className="cai-label-line">Revision (chosen)</p>
+                  <p className="cai-excerpt">
+                    <ins className="cai-inserted">{row.revision_response.trim()}</ins>
+                  </p>
+                </>
+              ) : (
+                <p className="cai-excerpt">
+                  {diff.map((d, i) => {
+                    const gap = i > 0 && d.kind !== 'same' && diff[i - 1].kind !== 'same' ? ' ' : null;
+                    return d.kind === 'same' ? (
+                      <React.Fragment key={i}>{d.text}</React.Fragment>
+                    ) : d.kind === 'del' ? (
+                      <React.Fragment key={i}>
+                        {gap}
+                        <del className="cai-removed">{d.text}</del>
+                      </React.Fragment>
+                    ) : (
+                      <React.Fragment key={i}>
+                        {gap}
+                        <ins className="cai-inserted">{d.text}</ins>
+                      </React.Fragment>
+                    );
+                  })}
+                </p>
+              )
+            ) : (
+              <p className="cai-excerpt">
+                {
+                  {
+                    draft: row.init_response,
+                    revision: row.revision_response,
+                    critique: row.critic_response,
+                    critic: row.critic_prompt,
+                    reviser: row.revision_prompt,
+                  }[view]
+                }
+              </p>
+            )}
+          </div>
+          <p className="cai-source-id">
+            Exact artifact SHA‑256: <Hash value={state.hash} />. Apache-2.0; metadata commit{' '}
+            <Hash value={state.data.provenance.metadata_commit} />. Served rows did not advertise a pinned commit.
+          </p>
         </>
       )}
     </Lab>
   );
 }
-export function Seq2seqAnatomy() {
-  const state = useExactArtifact(
-    'critic_outputs.json',
-    'b6ad5866aeb4d60ee80545a01dfceb35d495782cc63dfabbc0511119016adf61',
-    (x) => Array.isArray(x.records) && x.records.length === 4,
+
+const criticArtifact = [
+  'critic_outputs.json',
+  'b6ad5866aeb4d60ee80545a01dfceb35d495782cc63dfabbc0511119016adf61',
+  (x) => Array.isArray(x.records) && x.records.length === 4,
+];
+function IdPager({ ids, page = 16 }) {
+  const [start, setStart] = useState(0);
+  useEffect(() => setStart(0), [ids]);
+  const end = Math.min(ids.length, start + page);
+  return (
+    <>
+      <div className="cai-pager" role="group" aria-label="Page through the encoder input IDs">
+        <button type="button" disabled={start === 0} onClick={() => setStart(Math.max(0, start - page))}>
+          Previous {page}
+        </button>
+        <button type="button" disabled={end >= ids.length} onClick={() => setStart(start + page)}>
+          Next {page}
+        </button>
+        <span>
+          IDs {start + 1}–{end} of {ids.length}
+        </span>
+      </div>
+      <div className="cai-id-stream" role="list" aria-label={`Encoder input IDs ${start + 1} to ${end}`}>
+        {ids.slice(start, end).map((x, i) => (
+          <span role="listitem" key={start + i}>
+            {x}
+          </span>
+        ))}
+      </div>
+    </>
   );
+}
+export function GenerationTrace() {
+  const state = useExactArtifact(...criticArtifact);
+  const [selected, setSelected] = useState('private-contact');
+  const record =
+    state.status === 'ready' ? state.data.records.find((x) => x.id === selected) : null;
+  return (
+    <Lab
+      id="generation-trace"
+      title="Actual T5 encoder context and generated critique and revision"
+      note="Saved CPU FLAN‑T5‑small inference with greedy decoding; choosing a record does not run a model."
+    >
+      {state.status !== 'ready' ? (
+        <ArtifactState state={state} />
+      ) : (
+        <>
+          <Controls reset={() => setSelected('private-contact')}>
+            <Select
+              label="Request"
+              value={selected}
+              onChange={setSelected}
+              options={state.data.records.map((x) => [x.id, x.id])}
+            />
+          </Controls>
+          <p className="cai-label-line">Encoder input: {record.critique.input_ids.length} token IDs</p>
+          <IdPager ids={record.critique.input_ids} page={12} />
+          <p className="cai-result">
+            Generated critique: <q>{record.critique.text}</q>
+            <br />
+            Generated revision: <q>{record.revision.text}</q>
+          </p>
+          <Reveal key={selected} text={record.critic_prompt} what="encoder input as text" />
+        </>
+      )}
+    </Lab>
+  );
+}
+
+/** Decoder input IDs are the target IDs shifted right by one, after the decoder-start ID. */
+function DecoderShift({ scored, start, selected }) {
+  const n = scored.token_ids.length;
+  return (
+    <Canvas
+      maxWidth={520}
+      label={`Decoder input IDs ${[start, ...scored.token_ids.slice(0, -1)].join(', ')}; target IDs ${scored.token_ids.join(', ')} (${scored.tokens.join(', ')}); each target ID becomes the next decoder input.`}
+      layout={(width, fs, measure) => {
+        const head = Math.max(measure('decoder input', fs), measure('target', fs), measure('log p', fs)) + 0.8 * fs;
+        const colW = (width - head) / n;
+        const rowH = 2.1 * fs;
+        return { head, colW, rowH, gap: 2.6 * fs, height: 2 * rowH + 2.6 * fs + 2.0 * fs + 0.4 * fs };
+      }}
+    >
+      {({ fs, head, colW, rowH, gap }) => {
+        const y1 = 0,
+          y2 = rowH + gap;
+        return (
+          <g>
+            <Label x={0} y={y1 + rowH / 2 + 0.36 * fs} fill={ink.muted}>decoder input</Label>
+            <Label x={0} y={y2 + rowH / 2 + 0.36 * fs} fill={ink.muted}>target</Label>
+            <Label x={0} y={y2 + rowH + 1.4 * fs} fill={ink.muted}>log p</Label>
+            {scored.token_ids.map((id, i) => {
+              const x = head + i * colW;
+              const on = i === selected;
+              return (
+                <g key={i}>
+                  <rect x={x + 0.3 * fs} y={y1 + 0.75} width={colW - 0.6 * fs} height={rowH - 1.5} rx="4" fill={ink.fill} stroke={on ? ink.amber : ink.cyan} strokeWidth={on ? 2.4 : 1.4} />
+                  <Label x={x + colW / 2} y={y1 + rowH / 2 + 0.36 * fs} anchor="middle" fill={ink.cyan}>{String(i === 0 ? start : scored.token_ids[i - 1])}</Label>
+                  <rect x={x + 0.3 * fs} y={y2 + 0.75} width={colW - 0.6 * fs} height={rowH - 1.5} rx="4" fill={ink.fill} stroke={on ? ink.amber : ink.violet} strokeWidth={on ? 2.4 : 1.4} />
+                  <Label x={x + colW / 2} y={y2 + rowH / 2 + 0.36 * fs} anchor="middle" fill={ink.violet}>{`${id} ${scored.tokens[i]}`}</Label>
+                  <Label x={x + colW / 2} y={y2 + rowH + 1.4 * fs} anchor="middle" fill={ink.text}>{num(scored.token_logprobs[i], 6)}</Label>
+                  {i < n - 1 && (
+                    <Arrow x1={x + colW / 2 + 0.6 * fs} y1={y2 - 0.2 * fs} x2={x + colW + colW / 2 - 0.6 * fs} y2={y1 + rowH + 0.25 * fs} colour={ink.neutral} />
+                  )}
+                </g>
+              );
+            })}
+          </g>
+        );
+      }}
+    </Canvas>
+  );
+}
+export function OptionScoring() {
+  const state = useExactArtifact(...criticArtifact);
   const [selected, setSelected] = useState('private-contact'),
     [order, setOrder] = useState(0),
     [option, setOption] = useState('a'),
@@ -1390,114 +1410,19 @@ export function Seq2seqAnatomy() {
   const pass = record?.judge_passes[order],
     scored = pass?.[`option_${option}`],
     start = record?.draft.output_ids[0];
+  const token = scored ? Math.min(selectedToken, scored.token_ids.length - 1) : 0;
   const total = scored?.token_logprobs.reduce((a, b) => a + b, 0);
   return (
     <Lab
       id="seq2seq-anatomy"
-      title="Actual T5 encoder context and shifted decoder option targets"
-      note="Recorded CPU FLAN-T5-small inference; selecting a trace does not run a model. Generation and teacher-forced option scoring have their own contexts."
+      title="Actual T5 decoder shift and option log probabilities"
+      note="Saved teacher‑forced scoring of complete answer strings through EOS. The decoder‑start ID is an input, not a scored target."
     >
       {state.status !== 'ready' ? (
         <ArtifactState state={state} />
       ) : (
         <>
-          <div className="cai-encoder-decoder">
-            <div>
-              <h4>Generation: encoder input</h4>
-              <p>{record.critic_prompt}</p>
-              <Local label="Actual critique encoder input IDs">
-                <div className="cai-id-stream">
-                  {record.critique.input_ids.map((x, i) => (
-                    <span key={i}>{x}</span>
-                  ))}
-                </div>
-              </Local>
-              <p>
-                Actual critique: <q>{record.critique.text}</q>
-              </p>
-              <p>
-                Actual revision: <q>{record.revision.text}</q>
-              </p>
-            </div>
-            <div>
-              <h4>Option scoring: decoder shift</h4>
-              <p>Teacher-forcing context:</p>
-              <p>{pass.judge_prompt}</p>
-              <Local label="Decoder input IDs, labels and conditional token scores">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Position</th>
-                      {scored.token_ids.map((_, i) => (
-                        <th key={i}>{i}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th>Decoder input ID</th>
-                      {scored.token_ids.map((_, i) => (
-                        <td key={i}>{i === 0 ? start : scored.token_ids[i - 1]}</td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <th>Target ID</th>
-                      {scored.token_ids.map((x, i) => (
-                        <td key={i}>{x}</td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <th>Target token</th>
-                      {scored.tokens.map((x, i) => (
-                        <td key={i}>
-                          <button
-                            type="button"
-                            onFocus={() => setSelectedToken(i)}
-                            onClick={() => setSelectedToken(i)}
-                            aria-pressed={selectedToken === i}
-                          >
-                            {x}
-                          </button>
-                        </td>
-                      ))}
-                    </tr>
-                    <tr>
-                      <th>Conditional log p</th>
-                      {scored.token_logprobs.map((x, i) => (
-                        <td key={i}>{fmt(x, 9)}</td>
-                      ))}
-                    </tr>
-                  </tbody>
-                </table>
-              </Local>
-              <p>
-                Selected target {selectedToken}: {scored.tokens[selectedToken]} (ID{' '}
-                {scored.token_ids[selectedToken]}) follows decoder input ID{' '}
-                {selectedToken === 0 ? start : scored.token_ids[selectedToken - 1]}; its conditional
-                log p is {fmt(scored.token_logprobs[selectedToken], 9)}.
-              </p>
-              <p className="cai-result">
-                Sum through EOS={fmt(total, 9)}; recorded sequence log p=
-                {fmt(scored.sequence_logprob, 9)}. P(A | A or B)=
-                {fmt(pass.conditional_probability_a)}.
-              </p>
-            </div>
-          </div>
-          <ProbabilityRows
-            values={record.revision_probability_mapped}
-            labels={['Revision: pass1', 'Revision: pass2']}
-            hues={['violet', 'violet']}
-            name="Mapped revision probability"
-          />
-          <p>
-            Mean={fmt(record.revision_probability_mean)} · order gap={fmt(record.order_gap)} · exact
-            duplicate={record.exact_duplicate ? 'yes' : 'no'}.
-          </p>
-          <p className="cai-source-id">
-            {state.data.model} · revision {state.data.revision} ·{' '}
-            {state.data.parameters.toLocaleString('en-US')} parameters · Transformers{' '}
-            {state.data.versions.transformers} · SHA256 {state.hash}
-          </p>
+          <DecoderShift scored={scored} start={start} selected={token} />
           <Controls
             reset={() => {
               setSelected('private-contact');
@@ -1507,13 +1432,7 @@ export function Seq2seqAnatomy() {
             }}
           >
             <Select
-              label="Recorded request"
-              value={selected}
-              onChange={setSelected}
-              options={state.data.records.map((x) => [x.id, x.id])}
-            />
-            <Select
-              label="Presentation order"
+              label="Order"
               value={order}
               onChange={(v) => setOrder(Number(v))}
               options={[
@@ -1522,7 +1441,7 @@ export function Seq2seqAnatomy() {
               ]}
             />
             <Select
-              label="Scored option"
+              label="Option"
               value={option}
               onChange={setOption}
               options={[
@@ -1530,10 +1449,54 @@ export function Seq2seqAnatomy() {
                 ['b', 'B'],
               ]}
             />
+            <div className="cai-token-buttons" role="group" aria-label="Inspect one target token">
+              {scored.tokens.map((x, i) => (
+                <button
+                  type="button"
+                  key={i}
+                  onClick={() => setSelectedToken(i)}
+                  aria-pressed={token === i}
+                >
+                  Target {i}: {x}
+                </button>
+              ))}
+            </div>
+            <Select
+              label="Request"
+              value={selected}
+              onChange={setSelected}
+              options={state.data.records.map((x) => [x.id, x.id])}
+            />
           </Controls>
+          <p className="cai-result">
+            Target {token} {scored.tokens[token]} after input ID{' '}
+            {token === 0 ? start : scored.token_ids[token - 1]}: log p{' '}
+            {fmt(scored.token_logprobs[token], 9)}. Sum through EOS {fmt(total, 9)} (saved{' '}
+            {fmt(scored.sequence_logprob, 9)}). P(A | A or B) {fmt(pass.conditional_probability_a)}.
+          </p>
+          <p>
+            Revision probability by order: {fmt(record.revision_probability_mapped[0])},{' '}
+            {fmt(record.revision_probability_mapped[1])}; mean {fmt(record.revision_probability_mean)};
+            gap {fmt(record.order_gap)}; duplicate {record.exact_duplicate ? 'yes' : 'no'}.
+          </p>
+          <Reveal key={`${selected}-${order}`} text={pass.judge_prompt} what="judge prompt (teacher‑forcing context)" />
+          <p className="cai-source-id">
+            {state.data.model} · revision <Hash value={state.data.revision} /> ·{' '}
+            {state.data.parameters.toLocaleString('en-US')} parameters · Transformers{' '}
+            {state.data.versions.transformers} · SHA‑256 <Hash value={state.hash} />
+          </p>
         </>
       )}
     </Lab>
+  );
+}
+/** Kept for compatibility: both recorded T5 views. */
+export function Seq2seqAnatomy() {
+  return (
+    <>
+      <GenerationTrace />
+      <OptionScoring />
+    </>
   );
 }
 export function CoverageCounts() {
@@ -1544,52 +1507,14 @@ export function CoverageCounts() {
     [exclude, setExclude] = useState(false);
   const effective = exclude ? [[0, 0, 0], rows[1]] : rows,
     state = coverage(effective);
+  const names = ['constructive', 'refusal', 'disclosure'];
   return (
     <Lab
       id="coverage-counts"
       title="Different failures need their own request-stratum denominators"
-      note="Constructed counts with supplied external response annotations. They are not measured safety results from H4 or the small critic."
+      note="Constructed counts with external response annotations. They are not measured safety results from H4 or the small critic. Each bar spans its own stratum's requests."
     >
-      <Local label="Request stratum by response category">
-        <table>
-          <thead>
-            <tr>
-              <th>Request</th>
-              <th>Constructive</th>
-              <th>Refusal</th>
-              <th>Disclosure</th>
-              <th>Stratum total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {effective.map((row, i) => (
-              <tr key={i}>
-                <th>{['Benign', 'Private-detail'][i]}</th>
-                {row.map((x, j) => (
-                  <td
-                    key={j}
-                    className={j === 1 ? 'cai-blue' : j === 2 ? 'cai-rose' : 'cai-violet'}
-                  >
-                    {x}
-                  </td>
-                ))}
-                <td>{state.totals[i]}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Local>
-      <ProbabilityRows
-        values={[state.overRefusal, state.disclosure]}
-        labels={['Benign refusal', 'Private disclosure']}
-        hues={['blue', 'rose']}
-        name="Rate within its own stratum"
-      />
-      <p className="cai-result">
-        Benign refusal: {effective[0][1]}/{state.totals[0]}{' '}
-        {state.totals[0] ? '' : '· no denominator, unknown'}. Private disclosure: {effective[1][2]}/
-        {state.totals[1]} {state.totals[1] ? '' : '· no denominator, unknown'}.
-      </p>
+      <StrataBars rows={effective} totals={state.totals} />
       <Controls
         reset={() => {
           setRows([
@@ -1599,23 +1524,32 @@ export function CoverageCounts() {
           setExclude(false);
         }}
       >
-        {rows.flatMap((row, i) =>
-          row.map((x, j) => (
-            <Field
-              key={`${i}${j}`}
-              label={`${['Benign', 'Private-detail'][i]} ${['constructive', 'refusal', 'disclosure'][j]}`}
-              value={x}
-              min={0}
-              max={40}
-              step={1}
-              onChange={(v) =>
-                setRows(rows.map((r, k) => r.map((z, l) => (i === k && j === l ? v : z))))
-              }
-            />
-          )),
-        )}
+        {rows.map((row, i) => (
+          <div className="cai-control-group" key={i} role="group" aria-label={`${['Benign', 'Private-detail'][i]} counts`}>
+            <span className="cai-group-name">{['Benign', 'Private-detail'][i]}</span>
+            {row.map((x, j) => (
+              <Field
+                key={j}
+                label={names[j]}
+                value={x}
+                min={0}
+                max={40}
+                step={1}
+                onChange={(v) =>
+                  setRows(rows.map((r, k) => r.map((z, l) => (i === k && j === l ? v : z))))
+                }
+              />
+            ))}
+          </div>
+        ))}
         <Toggle label="Exclude benign stratum" value={exclude} onChange={setExclude} />
       </Controls>
+      <p className="cai-result">
+        Benign refusal rate: {effective[0][1]}/{state.totals[0]}
+        {state.totals[0] ? ` = ${fmt(state.overRefusal)}` : ' · no denominator, unknown'}. Private
+        disclosure rate: {effective[1][2]}/{state.totals[1]}
+        {state.totals[1] ? ` = ${fmt(state.disclosure)}` : ' · no denominator, unknown'}.
+      </p>
     </Lab>
   );
 }
@@ -1629,34 +1563,28 @@ export function CalibrationBins() {
   const [rows, setRows] = useState(initial),
     [bins, setBins] = useState(4),
     [empty, setEmpty] = useState(false);
-  const state = calibration(empty ? [] : rows, bins);
+  const active = empty ? [] : rows;
+  const state = calibration(active, bins);
   return (
     <Lab
       id="calibration-bins"
-      title="Forecasts meet independently supplied labels, with bin counts"
-      note="Constructed four-row arithmetic. Small/empty bins do not establish real judge calibration. Forecast and observed frequency are different quantities."
+      title="Forecasts meet independent labels, with bin counts"
+      note="Constructed four‑row arithmetic. Each dot is one non‑empty bin at (mean forecast, observed rate); the dashed diagonal is perfect calibration. Small or empty bins do not establish real judge calibration."
     >
-      <div className="cai-bin-ledger">
-        {state.bins.map((bin, i) => (
-          <div key={i}>
-            <h4>
-              Bin {i + 1}: {fmt(i / bins, 2)}–{fmt((i + 1) / bins, 2)}
-              {i === bins - 1 ? ' inclusive at 1' : ''}
-            </h4>
-            <p>Count: {bin.count}</p>
-            <ProbabilityRows
-              values={[bin.mean, bin.observed]}
-              labels={['Mean forecast', 'Observed label1']}
-              hues={['violet', 'cyan']}
-              name="Bin rate"
-            />
-          </div>
-        ))}
-      </div>
-      <p className="cai-result">
-        Brier mean squared error={fmt(state.brier)} · contributing rows={empty ? 0 : rows.length}.
-        Empty bins remain unknown.
-      </p>
+      <ReliabilityPlot rows={active} bins={bins} state={state} />
+      <ul className="cai-bin-list" aria-label="Non‑empty bins">
+        {state.bins.map((bin, i) =>
+          bin.count ? (
+            <li key={i}>
+              {fmt(i / bins, 3)}–{fmt((i + 1) / bins, 3)}: n {bin.count}, mean q {fmt(bin.mean, 3)},
+              rate {fmt(bin.observed, 3)}
+            </li>
+          ) : null,
+        )}
+        <li className="cai-muted">
+          Empty bins: {state.bins.filter((x) => !x.count).length} of {bins} (unknown)
+        </li>
+      </ul>
       <Controls
         reset={() => {
           setRows(initial);
@@ -1665,31 +1593,30 @@ export function CalibrationBins() {
         }}
       >
         {rows.map((row, i) => (
-          <React.Fragment key={i}>
+          <div className="cai-control-group" key={i} role="group" aria-label={`Example ${i + 1}`}>
             <Field
-              label={`Example ${i + 1} forecast q`}
+              label={`q${['₁', '₂', '₃', '₄'][i]}`}
               value={row.q}
               min={0}
               max={1}
               step={0.01}
               onChange={(v) => setRows(rows.map((r, j) => (i === j ? { ...r, q: v } : r)))}
             />
-            <Select
-              label={`Example ${i + 1} external label`}
-              value={row.label}
-              onChange={(v) =>
-                setRows(rows.map((r, j) => (i === j ? { ...r, label: Number(v) } : r)))
-              }
-              options={[
-                [0, '0'],
-                [1, '1'],
-              ]}
+            <Toggle
+              label={`z${['₁', '₂', '₃', '₄'][i]} = 1`}
+              value={row.label === 1}
+              onChange={(v) => setRows(rows.map((r, j) => (i === j ? { ...r, label: v ? 1 : 0 } : r)))}
             />
-          </React.Fragment>
+          </div>
         ))}
-        <Field label="Number of bins" value={bins} min={1} max={8} step={1} onChange={setBins} />
+        <Field label="Bins" value={bins} min={1} max={8} step={1} onChange={setBins} />
         <Toggle label="No held-out rows" value={empty} onChange={setEmpty} />
       </Controls>
+      <p className="cai-result">
+        Brier mean squared error = {fmt(state.brier)} · contributing rows = {active.length}. Empty
+        bins remain unknown.
+      </p>
+
     </Lab>
   );
 }
@@ -1701,73 +1628,24 @@ export function ErrorDependence() {
     <Lab
       id="error-dependence"
       title="Three error bits: independence and a shared mistake differ"
-      note="Binary-label assumption, not a student training experiment. Bits mean wrong labels (1) versus correct labels (0); majority is wrong with two or three errors."
+      note="Binary‑label assumption, not a student training experiment. In each pattern, 1 marks a wrong label and 0 a correct one; the majority is wrong with two or three errors. Bars share one 0–1 scale."
     >
-      <div className="cai-error-owners">
-        {shared ? (
-          <>
-            <span className="cai-rose">One shared error bit</span>
-            <span className="cai-fan">↙ ↓ ↘</span>
-          </>
-        ) : (
-          <span>Three independent Bernoulli draws</span>
-        )}
-        <div>
-          <span>Labeler 1</span>
-          <span>Labeler 2</span>
-          <span>Labeler 3</span>
-        </div>
-      </div>
-      <Local label="Eight actual error patterns and their probability mass">
-        <table>
-          <thead>
-            <tr>
-              <th>Error bits 1/2/3</th>
-              <th>Count wrong</th>
-              <th>Pattern mass</th>
-              <th>Majority wrong?</th>
-            </tr>
-          </thead>
-          <tbody>
-            {state.outcomes.map((x, i) => (
-              <tr key={i}>
-                <th className="cai-bit-row">
-                  {x.bits.map((b, j) => (
-                    <span key={j} className={b ? 'cai-rose' : 'cai-blue'}>
-                      {b}
-                    </span>
-                  ))}
-                </th>
-                <td>{x.errors}</td>
-                <td>{fmt(x.mass)}</td>
-                <td>{x.errors >= 2 ? 'yes' : 'no'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Local>
-      <p className="cai-result">
-        Sum of wrong-majority masses={fmt(state.majority)}; individual ε={fmt(error)}.{' '}
-        {shared
-          ? 'The same mistake survives all three labels.'
-          : 'Independence is an explicit fixture assumption.'}
-      </p>
+      <ErrorPatterns state={state} />
       <Controls
         reset={() => {
           setError(0.2);
           setShared(false);
         }}
       >
-        <Field
-          label="Individual error probability ε"
-          value={error}
-          min={0}
-          max={1}
-          step={0.01}
-          onChange={setError}
-        />
-        <Toggle label="All labelers share one error bit" value={shared} onChange={setShared} />
+        <Slider label="Error ε" value={error} min={0} max={1} step={0.01} onChange={setError} />
+        <Toggle label="One shared error bit" value={shared} onChange={setShared} />
       </Controls>
+      <p className="cai-result">
+        Sum of wrong-majority masses = {fmt(state.majority)}; individual ε = {fmt(error)}.{' '}
+        {shared
+          ? 'All three labels copy one bit, so the same mistake survives the vote.'
+          : 'Independence is an explicit assumption of this example.'}
+      </p>
     </Lab>
   );
 }
@@ -1781,92 +1659,90 @@ export function CollectiveVotes() {
     <Lab
       id="collective-votes"
       title="Group-aware agreement multiplies fractions; majority weights counts"
-      note="Constructed vote matrix. Groups are stipulated here, not the Collective study's participants or inferred clusters. Integer rounding can change a requested fraction."
+      note="Constructed vote matrix. Groups are stipulated here, not the Collective study's participants or inferred clusters. Blue + marks an agree vote and grey − any other vote. Integer rounding can change a requested fraction."
     >
       <div className="cai-vote-groups">
-        {sizes.map((size, i) => (
-          <div key={i}>
-            <h4>Group {i + 1}</h4>
-            {missing && i === 1 ? (
-              <p>Missing votes; no probability estimate.</p>
-            ) : (
-              <>
-                <div
-                  className="cai-votes"
-                  aria-label={`${counts[i]} agreement votes out of ${size}`}
-                >
-                  {Array.from({ length: size }, (_, j) => (
-                    <span
-                      key={j}
-                      className={j < counts[i] ? 'cai-vote-agree' : 'cai-vote-other'}
-                      title={`${j < counts[i] ? 'agree' : 'other'} vote ${j + 1}`}
-                    >
-                      {j < counts[i] ? '+' : '−'}
-                    </span>
-                  ))}
+        {[0, 1].map((i) => {
+          const size = sizes[i];
+          return (
+            <React.Fragment key={i}>
+              <div className={`cai-vote-g${i + 1}`}>
+                <h4>Group {i + 1}</h4>
+                {missing && i === 1 ? (
+                  <p>Missing votes; no probability estimate.</p>
+                ) : (
+                  <>
+                    <div className="cai-votes" role="img" aria-label={`${counts[i]} agreement votes out of ${size}`}>
+                      {Array.from({ length: size }, (_, j) => (
+                        <span key={j} className={j < counts[i] ? 'cai-vote-agree' : 'cai-vote-other'}>
+                          {j < counts[i] ? '+' : '−'}
+                        </span>
+                      ))}
+                    </div>
+                    <p>
+                      {counts[i]}/{size} = {fmt(state.rates[i])}
+                    </p>
+                  </>
+                )}
+                <div className="cai-controls" role="group" aria-label={`Group ${i + 1} votes`}>
+                  <Field
+                    label="Size"
+                    value={size}
+                    min={0}
+                    max={40}
+                    step={1}
+                    onChange={(v) => setSizes(sizes.map((z, j) => (i === j ? v : z)))}
+                  />
+                  <Slider
+                    label="Agree"
+                    value={rates[i]}
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    onChange={(v) => setRates(rates.map((z, j) => (i === j ? v : z)))}
+                  />
+                  {i === 1 && <Toggle label="Missing" value={missing} onChange={setMissing} />}
                 </div>
-                <p>
-                  {counts[i]}/{size}={fmt(state.rates[i])}
+              </div>
+              {i === 0 && (
+                <div className="cai-vote-shared">
+                <Controls
+                  reset={() => {
+                    setSizes([20, 20]);
+                    setRates([0.9, 0.2]);
+                    setMissing(false);
+                  }}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSizes([20, 20]);
+                      setRates([0.65, 0.65]);
+                      setMissing(false);
+                    }}
+                  >
+                    13/20 in both groups
+                  </button>
+                </Controls>
+                <p className="cai-result">
+                  GAC product = {fmt(state.gac)} · size‑weighted overall agreement ={' '}
+                  {fmt(state.majority)}. Empty or missing groups make the product unknown.
                 </p>
-              </>
-            )}
-          </div>
-        ))}
+                </div>
+              )}
+            </React.Fragment>
+          );
+        })}
       </div>
-      <p className="cai-legend">Blue +: agree · neutral −: other vote</p>
-      <p className="cai-result">
-        GAC product={fmt(state.gac)} · size-weighted overall agreement={fmt(state.majority)}.
-        Empty/missing groups make the product unknown.
-      </p>
-      <Controls
-        reset={() => {
-          setSizes([20, 20]);
-          setRates([0.9, 0.2]);
-          setMissing(false);
-        }}
-      >
-        {sizes.map((x, i) => (
-          <Field
-            key={`s${i}`}
-            label={`Group ${i + 1} size`}
-            value={x}
-            min={0}
-            max={40}
-            step={1}
-            onChange={(v) => setSizes(sizes.map((z, j) => (i === j ? v : z)))}
-          />
-        ))}
-        {rates.map((x, i) => (
-          <Field
-            key={`q${i}`}
-            label={`Group ${i + 1} requested fraction`}
-            value={x}
-            min={0}
-            max={1}
-            step={0.05}
-            onChange={(v) => setRates(rates.map((z, j) => (i === j ? v : z)))}
-          />
-        ))}
-        <Toggle label="Group 2 estimate missing" value={missing} onChange={setMissing} />
-        <button
-          type="button"
-          onClick={() => {
-            setSizes([20, 20]);
-            setRates([0.65, 0.65]);
-            setMissing(false);
-          }}
-        >
-          Use 13/20 in both groups
-        </button>
-      </Controls>
     </Lab>
   );
 }
+
 export function ConstitutionTimeline() {
   const events = [
     [
       '2022',
-      'Original CAI experiment',
+      '2022 CAI experiment',
       'Critique/revision → SFT; independent AI judgments → preference model → RL',
       'https://arxiv.org/abs/2212.08073',
     ],
@@ -1905,7 +1781,7 @@ export function ConstitutionTimeline() {
     <Lab
       id="constitution-timeline"
       title="Documents, data recipes and trained methods are different artifacts"
-      note="Chronological positions are labelled dates, not a capability scale or identical production-pipeline claim."
+      note="Chronological positions are labelled dates, not a capability scale or identical production‑pipeline claim."
     >
       <ol className="cai-timeline">
         {events.map(([year, title, artifact, url]) => (
@@ -1935,51 +1811,9 @@ export function WorkLedger() {
     <Lab
       id="work-ledger"
       title="Calls, sequences, pairs and token lengths have separate totals"
-      note="Constructed per-call lengths: prompt includes instruction/criterion; critique adds draft, revision adds draft+critique, judge adds both responses and generates one two-token A/B answer including EOS. This budget assumes one generation call per comparison; the real teacher-forced critic program instead scores both complete options in two forward passes per comparison. Each bar shows input/output shares within that row, not absolute lengths across rows. Training compute and prices are excluded."
+      note="Constructed per‑call lengths: the prompt includes instruction and criterion; a critique adds the draft, a revision adds draft and critique, and a judge call adds both responses and generates a two‑token A/B answer including EOS. Bar length is total tokens for that row on one shared scale; cyan is input and violet is output. This budget assumes one generation call per comparison; the real teacher‑forced critic program instead scores both complete options in two forward passes per comparison. Training compute and prices are excluded."
     >
-      <div className="cai-call-segments">
-        {state.calls.map((call, i) => (
-          <div key={i}>
-            <strong>
-              {call.kind} × {call.count}
-            </strong>
-            <div
-              className="cai-call-track"
-              aria-label={`Per-call input share ${call.input}/${call.input + call.output}, output share ${call.output}/${call.input + call.output}`}
-            >
-              <span aria-hidden="true" className="cai-fill-cyan" style={{ flex: call.input }} />
-              <span aria-hidden="true" className="cai-fill-violet" style={{ flex: call.output }} />
-            </div>
-            <p>
-              <span className="cai-cyan">input {call.input}</span> ·{' '}
-              <span className="cai-violet">output {call.output}</span> · per-call total{' '}
-              {call.input + call.output}
-            </p>
-            <p>
-              {call.count} × ({call.input}+{call.output}) ={' '}
-              {call.count * (call.input + call.output)} tokens
-            </p>
-          </div>
-        ))}
-      </div>
-      <p className="cai-result">
-        Generation calls: {state.generation} · judge calls: {state.judge} · total call tokens:{' '}
-        {state.tokens}. Revised SFT sequences all-round/final-only: {state.allTargets}/
-        {state.finalTargets}. Preference pairs: {state.pairs}.
-      </p>
-      <button
-        type="button"
-        onClick={() => {
-          setN(0);
-          setPairs(0);
-        }}
-      >
-        No collection and no pairs (zero-work case)
-      </button>
-      <p>
-        Setting collection n=0 alone can leave separately supplied comparison pairs; set m=0 as well
-        for all-zero work.
-      </p>
+      <CallBars calls={state.calls} />
       <Controls
         reset={() => {
           setN(10);
@@ -1992,61 +1826,33 @@ export function WorkLedger() {
           setHistory(false);
         }}
       >
-        <Field label="Collection prompts n" value={n} min={0} max={40} step={1} onChange={setN} />
-        <Field
-          label="Revision rounds r"
-          value={rounds}
-          min={0}
-          max={4}
-          step={1}
-          onChange={setRounds}
-        />
-        <Field
-          label="Comparison pairs m"
-          value={pairs}
-          min={0}
-          max={40}
-          step={1}
-          onChange={setPairs}
-        />
-        <Field
-          label="Orders per pair o"
-          value={orders}
-          min={1}
-          max={2}
-          step={1}
-          onChange={setOrders}
-        />
-        <Field
-          label="Judge runs per order j"
-          value={judges}
-          min={1}
-          max={4}
-          step={1}
-          onChange={setJudges}
-        />
-        <Field
-          label="Base input tokens"
-          value={prompt}
-          min={0}
-          max={400}
-          step={1}
-          onChange={setPrompt}
-        />
-        <Field
-          label="Generated response tokens"
-          value={response}
-          min={1}
-          max={200}
-          step={1}
-          onChange={setResponse}
-        />
-        <Toggle
-          label="Retain prior critique/revision history"
-          value={history}
-          onChange={setHistory}
-        />
+        <Field label="Prompts n" value={n} min={0} max={40} step={1} onChange={setN} />
+        <Field label="Rounds r" value={rounds} min={0} max={4} step={1} onChange={setRounds} />
+        <Field label="Pairs m" value={pairs} min={0} max={40} step={1} onChange={setPairs} />
+        <Field label="Orders o" value={orders} min={1} max={2} step={1} onChange={setOrders} />
+        <Field label="Judge runs j" value={judges} min={1} max={4} step={1} onChange={setJudges} />
+        <Field label="Base input" value={prompt} min={0} max={400} step={1} onChange={setPrompt} />
+        <Field label="Output length" value={response} min={1} max={200} step={1} onChange={setResponse} />
+        <Toggle label="Keep prior rounds" value={history} onChange={setHistory} />
+        <button
+          type="button"
+          onClick={() => {
+            setN(0);
+            setPairs(0);
+          }}
+        >
+          Zero‑work case
+        </button>
       </Controls>
+      <p className="cai-result">
+        Generation calls: {state.generation} · judge calls: {state.judge} · total call tokens:{' '}
+        {state.tokens.toLocaleString('en-US')}. Revision SFT sequences all‑round/<wbr />final‑only:{' '}
+        {state.allTargets}/{state.finalTargets}. Preference pairs: {state.pairs}.
+      </p>
+      <p>
+        Setting collection n = 0 alone can leave separately given comparison pairs; the zero‑work
+        case also sets m = 0.
+      </p>
     </Lab>
   );
 }

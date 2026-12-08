@@ -1,8 +1,8 @@
 {
   "kind": "Prospective GRPO/RLOO/KTO estimator and interface study",
   "boundary": "Prepared tokenizer/data spans only; no model scoring, generation or optimizer execution.",
-  "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\study\\response-17\\selected",
-  "data": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\data",
+  "model": "scratch\\sft-research\\study\\response-17\\selected",
+  "data": "public\\learn-code\\grpo-rloo-kto\\data",
   "model_weights_sha256": "8ffe40fc676d22d608b58b35af11bf467c36981dbb3ccfe373a7d574bd8251cd",
   "versions": {
     "trl": "1.14.2",
@@ -11230,151 +11230,151 @@
   ],
   "inputs": [
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\group_checks.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\group_checks.py",
       "role": "program",
       "sha256": "7be18396a75bd7ac1543317211d6fa3502eeb1451b0133e6bbb24377a73d9bc8",
       "bytes": 7413
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\group_estimators.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\group_estimators.py",
       "role": "program",
       "sha256": "36039552c4495d974d77e441ef82621823e706dfb647525f1768cd589f93c109",
       "bytes": 6783
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\group_losses.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\group_losses.py",
       "role": "program",
       "sha256": "32e43eafc01ae95d59746c6e796f8546f0e42ffa32a35185aea250ad9f2f9fc2",
       "bytes": 6781
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\group_study.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\group_study.py",
       "role": "program",
       "sha256": "fa0cebed16e98819f42b7510d5071a62561837b9c69dee6d2b53ddb6aba5f125",
       "bytes": 12284
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\kto_loss.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\kto_loss.py",
       "role": "program",
       "sha256": "5abbe6699d7c9f10390f1295405372107d1b50ef9669833a4e304863660c029c",
       "bytes": 3283
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\online_preferences.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\online_preferences.py",
       "role": "program",
       "sha256": "092c143900df3c272c919d545426101159a6a7694485a7e061c8f22e42fe363a",
       "bytes": 10116
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\sft_data.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\sft_data.py",
       "role": "program",
       "sha256": "a3bbbb7ff6db8b7a48f1327dc7fc0bd1313d7fb07d19041a11f4b816e87aeaab",
       "bytes": 8834
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\sft_evaluate.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\sft_evaluate.py",
       "role": "program",
       "sha256": "ff392707272355cbda4bd0ca7fa24066416802e05274dc7e1880b0c29ed8216b",
       "bytes": 11517
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\trl_group_training.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\trl_group_training.py",
       "role": "program",
       "sha256": "82e9d098f5ec709f2689293d6763ba56d510affa88ccd72abe25772e59c84acf",
       "bytes": 12403
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\trl_kto.py",
+      "path": "public\\learn-code\\grpo-rloo-kto\\trl_kto.py",
       "role": "program",
       "sha256": "2f2d932eebe836995a7c9a54acf20dcadfcf3ab6bd67e3e8e562ed5b9ce95afe",
       "bytes": 9222
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\data\\train.tsv",
+      "path": "public\\learn-code\\grpo-rloo-kto\\data\\train.tsv",
       "role": "data",
       "sha256": "09503a850796736a8e63504ae2c8de983f57dceebc2342ea93a7f7ad06af56d0",
       "bytes": 40567
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\data\\dev.tsv",
+      "path": "public\\learn-code\\grpo-rloo-kto\\data\\dev.tsv",
       "role": "data",
       "sha256": "0770bd7b80e04c92da82e78f9f93ce35d38b334b4830fca2b9b4d7e174f152e5",
       "bytes": 4747
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\grpo-rloo-kto\\data\\test.tsv",
+      "path": "public\\learn-code\\grpo-rloo-kto\\data\\test.tsv",
       "role": "data",
       "sha256": "a406d87b62a6b7c9615468a8b66e69c027fa8f2f03a4f8f6c79df26c260de620",
       "bytes": 4556
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\study\\response-17\\selected\\model.safetensors",
+      "path": "scratch\\sft-research\\study\\response-17\\selected\\model.safetensors",
       "role": "model or tokenizer",
       "sha256": "8ffe40fc676d22d608b58b35af11bf467c36981dbb3ccfe373a7d574bd8251cd",
       "bytes": 56279344
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\study\\response-17\\selected\\config.json",
+      "path": "scratch\\sft-research\\study\\response-17\\selected\\config.json",
       "role": "model or tokenizer",
       "sha256": "dc35bd1b52048e689ce5f44cceb99a99d37981698f0c3291bbda1f90ba97a11e",
       "bytes": 813
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\study\\response-17\\selected\\generation_config.json",
+      "path": "scratch\\sft-research\\study\\response-17\\selected\\generation_config.json",
       "role": "model or tokenizer",
       "sha256": "9d7c2e5f0d4f2d40fa3b1b6f987b9bfd39f7ff59a0d1cabf2efa82235cc6ece9",
       "bytes": 139
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\study\\response-17\\selected\\tokenizer.json",
+      "path": "scratch\\sft-research\\study\\response-17\\selected\\tokenizer.json",
       "role": "model or tokenizer",
       "sha256": "0c285b82851d39be7333193b44c676298523a0cdb86719e4fbc390b48e518c8a",
       "bytes": 3564298
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\study\\response-17\\selected\\tokenizer_config.json",
+      "path": "scratch\\sft-research\\study\\response-17\\selected\\tokenizer_config.json",
       "role": "model or tokenizer",
       "sha256": "7af9858dc7123af22616d04f4947c4d551545281cbeb6ad4459f99339b39b300",
       "bytes": 422
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\rlhf-research\\site-packages\\trl\\trainer\\grpo_trainer.py",
+      "path": "scratch\\rlhf-research\\site-packages\\trl\\trainer\\grpo_trainer.py",
       "role": "pinned native implementation",
       "sha256": "6cf0284d48dcbed623937d6d71754b150b26fce33ef7b1d4bf9fa99a7902d644",
       "bytes": 202269
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\rlhf-research\\site-packages\\trl\\trainer\\grpo_config.py",
+      "path": "scratch\\rlhf-research\\site-packages\\trl\\trainer\\grpo_config.py",
       "role": "pinned native implementation",
       "sha256": "68a927fb50b742f5cc35d6e094392f54e262d33a16f5cdb2f0cd740bb51c09fe",
       "bytes": 69893
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\rlhf-research\\site-packages\\trl\\trainer\\rloo_trainer.py",
+      "path": "scratch\\rlhf-research\\site-packages\\trl\\trainer\\rloo_trainer.py",
       "role": "pinned native implementation",
       "sha256": "69ab23b1e5657b21089a961ac1e724f6a3622a7ae716ea2c1055120895912c5d",
       "bytes": 107511
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\rlhf-research\\site-packages\\trl\\trainer\\rloo_config.py",
+      "path": "scratch\\rlhf-research\\site-packages\\trl\\trainer\\rloo_config.py",
       "role": "pinned native implementation",
       "sha256": "9a2b82721027228adc26dbbbbc95aaf0044d179845752ca2b3c8a958b47c325b",
       "bytes": 36869
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\rlhf-research\\site-packages\\trl\\trainer\\kto_trainer.py",
+      "path": "scratch\\rlhf-research\\site-packages\\trl\\trainer\\kto_trainer.py",
       "role": "pinned native implementation",
       "sha256": "70f7474becdc07309ef54d62905b9304b6cabfa4bde5e4ce8abdf6f5dcc9399e",
       "bytes": 102281
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\rlhf-research\\site-packages\\trl\\trainer\\kto_config.py",
+      "path": "scratch\\rlhf-research\\site-packages\\trl\\trainer\\kto_config.py",
       "role": "pinned native implementation",
       "sha256": "1f9e514ea27201a8ee5179917bc67b8c1a5d833cdfcfafd4f24c7436b4e5c6e8",
       "bytes": 12791
     },
     {
-      "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\rlhf-research\\site-packages\\trl\\trainer\\utils.py",
+      "path": "scratch\\rlhf-research\\site-packages\\trl\\trainer\\utils.py",
       "role": "pinned native utilities",
       "sha256": "dcb769baf3cc4aae1bf3550e54c9d4f40ec0cae5b02d72e232a3f83dacf9e732",
       "bytes": 79779

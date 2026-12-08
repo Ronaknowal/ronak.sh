@@ -57,7 +57,7 @@ def baseline_enumeration(p=0.25, group_size=4):
         )
         loo = same * group_size / (group_size - 1)
         advantages, _ = group_advantages(outcomes, epsilon=0.0)
-        # Homogeneous groups have zero coefficients; avoid 0/0 in the exact fixture.
+        # Homogeneous groups have zero coefficients; avoid 0/0 in the exact example.
         if successes in [0, group_size]:
             standardized = 0.0
         else:
@@ -273,7 +273,7 @@ def run():
                 "mixed": 1 - (1 - p) ** g - p**g,
                 "all_success": p**g,
             }
-            for p, g in [(0.25, 4), (0.9, 4), (0.8, 5)]
+            for p, g in [(0.25, 4), (0.9, 4)]
         ],
         "finite_curriculum": [
             finite_curriculum_simulation(name)

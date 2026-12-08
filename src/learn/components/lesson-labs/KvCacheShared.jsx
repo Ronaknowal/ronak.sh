@@ -32,11 +32,12 @@ export function Check({ label, checked, onChange }) {
 }
 
 export function Select({ label, value, options, onChange, disabled = false }) {
-  const id = useId();
-  return <label htmlFor={id}><span>{label}</span><select id={id} value={value} disabled={disabled}
-    onChange={event => onChange(event.target.value)}>
-    {options.map(([key, title]) => <option key={key} value={key}>{title}</option>)}
-  </select></label>;
+  const name = useId();
+  return <fieldset className="kv-choice" disabled={disabled}><legend>{label}</legend>
+    <div>{options.map(([key, title]) => <label key={key} className={String(key) === String(value) ? 'kv-chosen' : ''}>
+      <input type="radio" name={name} value={key} checked={String(key) === String(value)}
+        onChange={event => onChange(event.target.value)} /><span>{title}</span></label>)}</div>
+  </fieldset>;
 }
 
 export function Scroll({ label, children }) {
@@ -55,27 +56,27 @@ export function Scroll({ label, children }) {
     {children}</div>{overflow && <p className="kv-scroll-hint">↔ Scroll sideways; focus this region to use the arrow keys.</p>}</div>;
 }
 
-export function Table({ label, caption, headers, rows }) {
-  return <div className="kv-table"><p>{label || caption}</p><Scroll label={label || caption || 'Cache data table'}>
+export function Table({ label, caption, headers, rows, cards = true }) {
+  return <div className={`kv-table${cards ? ' kv-cards' : ''}`}><p>{label || caption}</p><Scroll label={label || caption || 'Cache data table'}>
     <table><thead><tr>{headers.map((header, index) => <th scope="col" key={index}>{header}</th>)}</tr></thead>
       <tbody>{rows.map((row, index) => <tr key={index}>{row.map((value, column) => column === 0
-        ? <th scope="row" key={column}>{value}</th>
-        : <td key={column}><span className={typeof value === 'number' || /^[-+\d.]+(?:e[-+]?\d+)?$/i.test(String(value)) ? 'kv-number' : ''}>{fmt(value)}</span></td>)}</tr>)}</tbody>
+        ? <th scope="row" key={column} data-label={headers[0]}>{value}</th>
+        : <td key={column} data-label={headers[column]}><span className={typeof value === 'number' || /^[-+\d.]+(?:e[-+]?\d+)?$/i.test(String(value)) ? 'kv-number' : ''}>{fmt(value)}</span></td>)}</tr>)}</tbody>
     </table></Scroll></div>;
 }
 
-export function Matrix({ title, rows, rowLabels, columnLabels, selected = -1, identity = true, permitted }) {
-  return <div className="kv-matrix"><p>{title}</p><Scroll label={title}>
-    <table><thead><tr><th scope="col">row</th>{rows[0]?.map((_, column) => <th scope="col" key={column}>{columnLabels?.[column] ?? `c${column}`}</th>)}</tr></thead>
+export function Matrix({ title, rows, rowLabels, columnLabels, selected = -1, identity = true, permitted, compact = false, corner = 'row', digits = 4 }) {
+  return <div className={`kv-matrix${compact ? ' kv-compact' : ''}`}><p>{title}</p><Scroll label={title}>
+    <table><thead><tr><th scope="col">{corner}</th>{rows[0]?.map((_, column) => <th scope="col" key={column}>{columnLabels?.[column] ?? `c${column}`}</th>)}</tr></thead>
       <tbody>{rows.map((row, index) => <tr key={index} style={{ '--kv-identity': identity ? cacheColors[index % 5] : '#c9cbd2' }}>
         <th scope="row">{rowLabels?.[index] ?? index}</th>{row.map((value, column) => <td key={column}
           className={`${selected === index ? 'kv-selected' : ''} ${permitted && !permitted[index][column] ? 'kv-invalid' : ''}`}>
-          <span className="kv-number">{fmt(value)}</span></td>)}</tr>)}</tbody>
+          <span className="kv-number">{fmt(value, digits)}</span></td>)}</tr>)}</tbody>
     </table></Scroll></div>;
 }
 
-export function Pair({ children }) {
-  return <div className="kv-pair">{children}</div>;
+export function Pair({ children, keep = false }) {
+  return <div className={`kv-pair${keep ? ' kv-keep' : ''}`}>{children}</div>;
 }
 
 export function Arrow({ children }) {
@@ -160,5 +161,5 @@ export function useCacheObservations() {
 
 export function ObservationStatus({ error, retry }) {
   return error ? <p role="alert">Saved observations could not load. <button type="button" onClick={retry}>Retry</button></p>
-    : <p role="status">Loading recorded cache observations…</p>;
+    : <p role="status">Loading saved cache observations…</p>;
 }

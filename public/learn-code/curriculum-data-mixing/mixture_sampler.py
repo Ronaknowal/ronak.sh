@@ -87,20 +87,20 @@ class MixtureSampler:
         return obj
 
 
-def fixture():
+def toy_sources():
     return [[{"id": f"A{i}", "eligible_targets": 2} for i in range(2)],
             [{"id": f"B{i}", "eligible_targets": 8} for i in range(4)]]
 
 
 def main():
-    stream = MixtureSampler(fixture(), [.5, .5])
+    stream = MixtureSampler(toy_sources(), [.5, .5])
     prefix = [next(stream) for _ in range(5)]
     checkpoint = json.loads(json.dumps(stream.state_dict()))
     suffix = [next(stream) for _ in range(12)]
     restored = MixtureSampler.from_state(checkpoint)
     resumed = [next(restored) for _ in range(12)]
     assert resumed == suffix
-    once = list(MixtureSampler(fixture(), [.5, .5], policy="once"))
+    once = list(MixtureSampler(toy_sources(), [.5, .5], policy="once"))
     print(json.dumps({"prefix": prefix, "resume_matches": resumed == suffix,
                       "once_ids": [r["id"] for r in once],
                       "wrap_records": stream.records, "wrap_targets": stream.targets}, indent=2))

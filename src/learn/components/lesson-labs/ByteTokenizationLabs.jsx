@@ -498,7 +498,8 @@ export function BytePatchLab() {
         <FlowReadout>
           {result.patches.length} global{" "}
           {result.patches.length === 1 ? "position" : "positions"} ·{" "}
-          {result.patchPairs} allowed global pairs. Local processing still
+          {result.patchPairs} allowed global{" "}
+          {result.patchPairs === 1 ? "pair" : "pairs"}. Local processing still
           handles all eight bytes.
         </FlowReadout>
         <div className="flow-columns-2">

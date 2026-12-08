@@ -1,0 +1,2522 @@
+{
+ "width": 390,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "i": 0,
+   "fig": "Wait 1 s; TTFT 3; output gaps 0.4, 0.6; TPOT 0.5; E2E 4. No ",
+   "label": "Output countThree outputsTwo outputsOne outputZero",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 9,
+   "worst": {
+    "gap": 690,
+    "k": "svg.",
+    "own": true,
+    "txt": "Arrival, scheduling, output gaps and complete resp"
+   },
+   "far": [
+    {
+     "gap": 638,
+     "k": "svg.",
+     "own": true,
+     "txt": "Arrival, scheduling, output gaps and complete resp"
+    },
+    {
+     "gap": 690,
+     "k": "svg.",
+     "own": true,
+     "txt": "Arrival, scheduling, output gaps and complete resp"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "fig": "Wait 1 s; TTFT 3; output gaps 0.4, 0.6; TPOT 0.5; E2E 4. No ",
+   "label": "Output timestamps (seconds, comma separated)",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 326,
+    "k": "P.",
+    "own": true,
+    "txt": "Invalid clock sequence: Enter the selected number "
+   },
+   "far": []
+  },
+  {
+   "i": 2,
+   "fig": "Wait 1 s; TTFT 3; output gaps 0.4, 0.6; TPOT 0.5; E2E 4. No ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 3,
+   "fig": "Dot: arrival. Dashed line: waiting. Solid interval: service.",
+   "label": "A service: 3 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 16,
+   "worst": {
+    "gap": 1454,
+    "k": "svg.",
+    "own": true,
+    "txt": "FCFS arrivals, dashed waits and solid service inte"
+   },
+   "far": [
+    {
+     "gap": 1454,
+     "k": "svg.",
+     "own": true,
+     "txt": "FCFS arrivals, dashed waits and solid service inte"
+    },
+    {
+     "gap": 1454,
+     "k": "svg.",
+     "own": true,
+     "txt": "FCFS arrivals, dashed waits and solid service inte"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "fig": "Dot: arrival. Dashed line: waiting. Solid interval: service.",
+   "label": "D arrival: 6 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 1642,
+    "k": "svg.",
+    "own": true,
+    "txt": "FCFS arrivals, dashed waits and solid service inte"
+   },
+   "far": [
+    {
+     "gap": 1642,
+     "k": "svg.",
+     "own": true,
+     "txt": "FCFS arrivals, dashed waits and solid service inte"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "fig": "Dot: arrival. Dashed line: waiting. Solid interval: service.",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 6,
+   "fig": "Residents: arrival to departure. Sweep area 11; independent ",
+   "label": "PopulationN: all residentsQ: waiting only",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 1847,
+    "k": "svg.",
+    "own": true,
+    "txt": "Clipped request intervals and their exact populati"
+   },
+   "far": [
+    {
+     "gap": 1847,
+     "k": "svg.",
+     "own": true,
+     "txt": "Clipped request intervals and their exact populati"
+    },
+    {
+     "gap": 875,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Waiting: arrival to start. Sweep area 4; independe"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "fig": "Residents: arrival to departure. Sweep area 11; independent ",
+   "label": "Selected request contributionABCD",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 6,
+   "worst": {
+    "gap": 2124,
+    "k": "svg.",
+    "own": true,
+    "txt": "Clipped request intervals and their exact populati"
+   },
+   "far": [
+    {
+     "gap": 2124,
+     "k": "svg.",
+     "own": true,
+     "txt": "Clipped request intervals and their exact populati"
+    },
+    {
+     "gap": 1152,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Residents: arrival to departure. Sweep area 11; in"
+    },
+    {
+     "gap": 2124,
+     "k": "svg.",
+     "own": true,
+     "txt": "Clipped request intervals and their exact populati"
+    },
+    {
+     "gap": 1152,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Residents: arrival to departure. Sweep area 11; in"
+    },
+    {
+     "gap": 2072,
+     "k": "svg.",
+     "own": true,
+     "txt": "Clipped request intervals and their exact populati"
+    },
+    {
+     "gap": 1152,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Residents: arrival to departure. Sweep area 11; in"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "fig": "Residents: arrival to departure. Sweep area 11; independent ",
+   "label": "Boundary one: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 1862,
+    "k": "svg.",
+    "own": true,
+    "txt": "Clipped request intervals and their exact populati"
+   },
+   "far": [
+    {
+     "gap": 1862,
+     "k": "svg.",
+     "own": true,
+     "txt": "Clipped request intervals and their exact populati"
+    },
+    {
+     "gap": 890,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Residents: arrival to departure. Sweep area 0; ind"
+    },
+    {
+     "gap": 706,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Occupancy sweepInterval (s)PopulationArea (request"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "fig": "Residents: arrival to departure. Sweep area 11; independent ",
+   "label": "Boundary two: 7",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 15,
+   "worst": {
+    "gap": 2526,
+    "k": "svg.",
+    "own": true,
+    "txt": "Clipped request intervals and their exact populati"
+   },
+   "far": [
+    {
+     "gap": 2050,
+     "k": "svg.",
+     "own": true,
+     "txt": "Clipped request intervals and their exact populati"
+    },
+    {
+     "gap": 1078,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Residents: arrival to departure. Sweep area 0; ind"
+    },
+    {
+     "gap": 894,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Occupancy sweepInterval (s)PopulationArea (request"
+    },
+    {
+     "gap": 2526,
+     "k": "svg.",
+     "own": true,
+     "txt": "Clipped request intervals and their exact populati"
+    },
+    {
+     "gap": 1554,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Residents: arrival to departure. Sweep area 11; in"
+    },
+    {
+     "gap": 894,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Occupancy sweepInterval (s)PopulationArea (request"
+    },
+    {
+     "gap": 1292,
+     "k": "TR.",
+     "own": true,
+     "txt": "0–111"
+    },
+    {
+     "gap": 1212,
+     "k": "TR.",
+     "own": true,
+     "txt": "1–222"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "fig": "Residents: arrival to departure. Sweep area 11; independent ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 11,
+   "fig": "Gap mean 1 s; gap squared CV 0. Bin width 2 s; last bin's ac",
+   "label": "Offered timestampsRegular gapsBunched, same first/",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 743,
+    "k": "svg.",
+    "own": true,
+    "txt": "Actual arrival dots and count binsEach dot is an o"
+   },
+   "far": [
+    {
+     "gap": 743,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual arrival dots and count binsEach dot is an o"
+    },
+    {
+     "gap": 743,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual arrival dots and count binsEach dot is an o"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "fig": "Gap mean 1 s; gap squared CV 0. Bin width 2 s; last bin's ac",
+   "label": "Editable offered times (seconds)",
+   "tag": "INPUT:text",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 286,
+    "k": "P.",
+    "own": true,
+    "txt": "Invalid arrival timestamps: Use finite offered tim"
+   },
+   "far": []
+  },
+  {
+   "i": 13,
+   "fig": "Gap mean 1 s; gap squared CV 0. Bin width 2 s; last bin's ac",
+   "label": "Bin width: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1159,
+    "k": "svg.",
+    "own": true,
+    "txt": "Actual arrival dots and count binsEach dot is an o"
+   },
+   "far": [
+    {
+     "gap": 1159,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual arrival dots and count binsEach dot is an o"
+    },
+    {
+     "gap": 1159,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual arrival dots and count binsEach dot is an o"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "fig": "Gap mean 1 s; gap squared CV 0. Bin width 2 s; last bin's ac",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 15,
+   "fig": "Eight planned requests in each case. By observation time 4 s",
+   "label": "Service per request: 1 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 1116,
+    "k": "svg.",
+    "own": true,
+    "txt": "Fixed open arrivals compared with completion-paced"
+   },
+   "far": [
+    {
+     "gap": 1116,
+     "k": "svg.",
+     "own": true,
+     "txt": "Fixed open arrivals compared with completion-paced"
+    },
+    {
+     "gap": 1116,
+     "k": "svg.",
+     "own": true,
+     "txt": "Fixed open arrivals compared with completion-paced"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "fig": "Eight planned requests in each case. By observation time 4 s",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 17,
+   "fig": "Top arrows add residents at λ; bottom arrows remove one at μ",
+   "label": "Arrival rate λ: 0.8 /s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 905,
+    "k": "svg.",
+    "own": true,
+    "txt": "Infinite truncated birth-death states and rates01λ"
+   },
+   "far": [
+    {
+     "gap": 905,
+     "k": "svg.",
+     "own": true,
+     "txt": "Infinite truncated birth-death states and rates01λ"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "fig": "Top arrows add residents at λ; bottom arrows remove one at μ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 19,
+   "fig": "At ρ=0.8: residence 5 s, wait 4 s, isolated service 1 s.",
+   "label": "Load ρ: 0.8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 535,
+    "k": "svg.",
+    "own": true,
+    "txt": "Mean residence and wait on one load/time scaleSeco"
+   },
+   "far": []
+  },
+  {
+   "i": 20,
+   "fig": "At ρ=0.8: residence 5 s, wait 4 s, isolated service 1 s.",
+   "label": "Service rate μ: 1 /s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 776,
+    "k": "svg.",
+    "own": true,
+    "txt": "Mean residence and wait on one load/time scaleSeco"
+   },
+   "far": [
+    {
+     "gap": 723,
+     "k": "svg.",
+     "own": true,
+     "txt": "Mean residence and wait on one load/time scaleSeco"
+    },
+    {
+     "gap": 776,
+     "k": "svg.",
+     "own": true,
+     "txt": "Mean residence and wait on one load/time scaleSeco"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "fig": "At ρ=0.8: residence 5 s, wait 4 s, isolated service 1 s.",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 22,
+   "fig": "Quantile p=0.99: response 46.0517 s; wait 44.9981 s. The wai",
+   "label": "Load ρ: 0.9",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1697,
+    "k": "svg.",
+    "own": true,
+    "txt": "Response and waiting survival with the wait-at-zer"
+   },
+   "far": [
+    {
+     "gap": 1697,
+     "k": "svg.",
+     "own": true,
+     "txt": "Response and waiting survival with the wait-at-zer"
+    },
+    {
+     "gap": 1433,
+     "k": "svg.",
+     "own": true,
+     "txt": "Response and waiting survival with the wait-at-zer"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "fig": "Quantile p=0.99: response 46.0517 s; wait 44.9981 s. The wai",
+   "label": "Quantile p.05.5.991",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 6,
+   "worst": {
+    "gap": 1565,
+    "k": "svg.",
+    "own": true,
+    "txt": "Response and waiting survival with the wait-at-zer"
+   },
+   "far": [
+    {
+     "gap": 1565,
+     "k": "svg.",
+     "own": true,
+     "txt": "Response and waiting survival with the wait-at-zer"
+    },
+    {
+     "gap": 1565,
+     "k": "svg.",
+     "own": true,
+     "txt": "Response and waiting survival with the wait-at-zer"
+    },
+    {
+     "gap": 1512,
+     "k": "svg.",
+     "own": true,
+     "txt": "Response and waiting survival with the wait-at-zer"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "fig": "Quantile p=0.99: response 46.0517 s; wait 44.9981 s. The wai",
+   "label": "Deadline: 10 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1778,
+    "k": "svg.",
+    "own": true,
+    "txt": "Response and waiting survival with the wait-at-zer"
+   },
+   "far": [
+    {
+     "gap": 1726,
+     "k": "svg.",
+     "own": true,
+     "txt": "Response and waiting survival with the wait-at-zer"
+    },
+    {
+     "gap": 1778,
+     "k": "svg.",
+     "own": true,
+     "txt": "Response and waiting survival with the wait-at-zer"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "fig": "Quantile p=0.99: response 46.0517 s; wait 44.9981 s. The wai",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 26,
+   "fig": "The nine short jobs and one long job occupy different shares",
+   "label": "Service distributionNine .5 s, one 5.5 sTen 1 s jo",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 1060,
+    "k": "svg.",
+    "own": true,
+    "txt": "Service intervals and residual-work trianglesTen c"
+   },
+   "far": [
+    {
+     "gap": 1060,
+     "k": "svg.",
+     "own": true,
+     "txt": "Service intervals and residual-work trianglesTen c"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "fig": "The nine short jobs and one long job occupy different shares",
+   "label": "Time observation: 7 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1326,
+    "k": "svg.",
+    "own": true,
+    "txt": "Service intervals and residual-work trianglesTen c"
+   },
+   "far": [
+    {
+     "gap": 1326,
+     "k": "svg.",
+     "own": true,
+     "txt": "Service intervals and residual-work trianglesTen c"
+    },
+    {
+     "gap": 1326,
+     "k": "svg.",
+     "own": true,
+     "txt": "Service intervals and residual-work trianglesTen c"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "fig": "The nine short jobs and one long job occupy different shares",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 29,
+   "fig": "Mean service 1 s, second moment 3.25 s², service squared CV ",
+   "label": "Service lawConstantExponentialTwo-point mixture",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 690,
+    "k": "svg.",
+    "own": true,
+    "txt": "Selected service duration distributionp=101.22.43."
+   },
+   "far": [
+    {
+     "gap": 690,
+     "k": "svg.",
+     "own": true,
+     "txt": "Selected service duration distributionp=101.22.43."
+    },
+    {
+     "gap": 690,
+     "k": "svg.",
+     "own": true,
+     "txt": "Selected service duration distributionDensity e⁻ˢ;"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "fig": "Mean service 1 s, second moment 3.25 s², service squared CV ",
+   "label": "Arrival rate λ: 0.8 /s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 302,
+    "k": "FIGCAPTION.",
+    "own": true,
+    "txt": "Mean service 1 s, second moment 3.25 s², service s"
+   },
+   "far": []
+  },
+  {
+   "i": 31,
+   "fig": "Mean service 1 s, second moment 3.25 s², service squared CV ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 32,
+   "fig": "Variability factor 2.5 × load factor 4 × mean service 1 s → ",
+   "label": "Arrival squared CV Cₐ²: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 746,
+    "k": "svg.",
+    "own": true,
+    "txt": "Arrival and service variability plane at the selec"
+   },
+   "far": [
+    {
+     "gap": 746,
+     "k": "svg.",
+     "own": true,
+     "txt": "Arrival and service variability plane at the selec"
+    },
+    {
+     "gap": 746,
+     "k": "svg.",
+     "own": true,
+     "txt": "Arrival and service variability plane at the selec"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "fig": "Variability factor 2.5 × load factor 4 × mean service 1 s → ",
+   "label": "Service squared CV Cₛ²: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 974,
+    "k": "svg.",
+    "own": true,
+    "txt": "Arrival and service variability plane at the selec"
+   },
+   "far": [
+    {
+     "gap": 974,
+     "k": "svg.",
+     "own": true,
+     "txt": "Arrival and service variability plane at the selec"
+    },
+    {
+     "gap": 974,
+     "k": "svg.",
+     "own": true,
+     "txt": "Arrival and service variability plane at the selec"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "fig": "Variability factor 2.5 × load factor 4 × mean service 1 s → ",
+   "label": "Load ρ: 0.8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 560,
+    "k": "FIGCAPTION.",
+    "own": true,
+    "txt": "Variability factor 2.5 × load factor 0 × mean serv"
+   },
+   "far": []
+  },
+  {
+   "i": 35,
+   "fig": "Variability factor 2.5 × load factor 4 × mean service 1 s → ",
+   "label": "Mean service: 1 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 748,
+    "k": "FIGCAPTION.",
+    "own": true,
+    "txt": "Variability factor 2.5 × load factor 4 × mean serv"
+   },
+   "far": [
+    {
+     "gap": 748,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Variability factor 2.5 × load factor 4 × mean serv"
+    },
+    {
+     "gap": 748,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Variability factor 2.5 × load factor 4 × mean serv"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "fig": "Variability factor 2.5 × load factor 4 × mean service 1 s → ",
+   "label": "Arrival assumptionIndependent renewal gapsCorrelat",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 880,
+    "k": "FIGCAPTION.",
+    "own": true,
+    "txt": "Variability factor 2.5 × load factor 4 × mean serv"
+   },
+   "far": [
+    {
+     "gap": 880,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Variability factor 2.5 × load factor 4 × mean serv"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "fig": "Variability factor 2.5 × load factor 4 × mean service 1 s → ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 38,
+   "fig": "Total work 5 units; aggregate rate 1 unit/s. Slopes change a",
+   "label": "Aggregate capacity: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 9,
+   "worst": {
+    "gap": 1348,
+    "k": "svg.",
+    "own": true,
+    "txt": "Attained work slopes under equal processor sharing"
+   },
+   "far": [
+    {
+     "gap": 1348,
+     "k": "svg.",
+     "own": true,
+     "txt": "Attained work slopes under equal processor sharing"
+    },
+    {
+     "gap": 693,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Total work 5 units; aggregate rate 2 unit/s. Slope"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "fig": "Total work 5 units; aggregate rate 1 unit/s. Slopes change a",
+   "label": "B required work: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 1536,
+    "k": "svg.",
+    "own": true,
+    "txt": "Attained work slopes under equal processor sharing"
+   },
+   "far": [
+    {
+     "gap": 1536,
+     "k": "svg.",
+     "own": true,
+     "txt": "Attained work slopes under equal processor sharing"
+    },
+    {
+     "gap": 881,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Total work 4 units; aggregate rate 1 unit/s. Slope"
+    },
+    {
+     "gap": 1536,
+     "k": "svg.",
+     "own": true,
+     "txt": "Attained work slopes under equal processor sharing"
+    },
+    {
+     "gap": 881,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Total work 7 units; aggregate rate 1 unit/s. Slope"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "fig": "Total work 5 units; aggregate rate 1 unit/s. Slopes change a",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 41,
+   "fig": "One queue sends the next request to the first idle worker.",
+   "label": "ArchitectureTwo workers, pooled queueTwo workers, ",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 18,
+   "worst": {
+    "gap": 2079,
+    "k": "svg.",
+    "own": true,
+    "txt": "Service intervals assigned to actual worker lanesW"
+   },
+   "far": [
+    {
+     "gap": 2079,
+     "k": "svg.",
+     "own": true,
+     "txt": "Service intervals assigned to actual worker lanesW"
+    },
+    {
+     "gap": 1240,
+     "k": "svg.",
+     "own": true,
+     "txt": "The same requests: arrival dots, dashed queue wait"
+    },
+    {
+     "gap": 796,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "A/B/C are assigned to worker 0; worker 1 can be id"
+    },
+    {
+     "gap": 2079,
+     "k": "svg.",
+     "own": true,
+     "txt": "Service intervals assigned to actual worker lanesW"
+    },
+    {
+     "gap": 1240,
+     "k": "svg.",
+     "own": true,
+     "txt": "The same requests: arrival dots, dashed queue wait"
+    },
+    {
+     "gap": 796,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "One worker serves every individual request at twic"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "fig": "One queue sends the next request to the first idle worker.",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 43,
+   "fig": "Resident n has departure rate min(n,c)×2/s. Violet states n≥",
+   "label": "Arrival rate λ: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 958,
+    "k": "svg.",
+    "own": true,
+    "txt": "Infinite truncated birth-death states and rates01λ"
+   },
+   "far": [
+    {
+     "gap": 958,
+     "k": "svg.",
+     "own": true,
+     "txt": "Infinite truncated birth-death states and rates01λ"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "fig": "Resident n has departure rate min(n,c)×2/s. Violet states n≥",
+   "label": "Worker count c: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 1198,
+    "k": "svg.",
+    "own": true,
+    "txt": "Infinite truncated birth-death states and rates00."
+   },
+   "far": [
+    {
+     "gap": 1198,
+     "k": "svg.",
+     "own": true,
+     "txt": "Infinite truncated birth-death states and rates00."
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "fig": "Resident n has departure rate min(n,c)×2/s. Violet states n≥",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 46,
+   "fig": "State K=3 blocks new offers: probability 0.25. Finite reside",
+   "label": "Offered rate λ: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 1063,
+    "k": "svg.",
+    "own": true,
+    "txt": "Finite birth-death states and ratesBlocked λ 200.0"
+   },
+   "far": [
+    {
+     "gap": 1010,
+     "k": "svg.",
+     "own": true,
+     "txt": "Finite birth-death states and ratesBlocked λ 001λ "
+    },
+    {
+     "gap": 1063,
+     "k": "svg.",
+     "own": true,
+     "txt": "Finite birth-death states and ratesBlocked λ 200.0"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "fig": "State K=3 blocks new offers: probability 0.25. Finite reside",
+   "label": "Total resident bound K: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1238,
+    "k": "svg.",
+    "own": true,
+    "txt": "Finite birth-death states and ratesBlocked λ 100.5"
+   },
+   "far": [
+    {
+     "gap": 1238,
+     "k": "svg.",
+     "own": true,
+     "txt": "Finite birth-death states and ratesBlocked λ 100.5"
+    },
+    {
+     "gap": 1238,
+     "k": "svg.",
+     "own": true,
+     "txt": "Finite birth-death states and ratesBlocked λ 100.1"
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "fig": "State K=3 blocks new offers: probability 0.25. Finite reside",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 49,
+   "fig": "Iteration 1, after work and before release. Reserved 3, free",
+   "label": "Available KV blocks: 8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 22,
+   "worst": {
+    "gap": 1639,
+    "k": "svg.",
+    "own": true,
+    "txt": "CPU waiting IDs outside the reserved and committed"
+   },
+   "far": [
+    {
+     "gap": 1639,
+     "k": "svg.",
+     "own": true,
+     "txt": "CPU waiting IDs outside the reserved and committed"
+    },
+    {
+     "gap": 773,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Iteration 1, after work and before release. Reserv"
+    },
+    {
+     "gap": 1639,
+     "k": "svg.",
+     "own": true,
+     "txt": "CPU waiting IDs outside the reserved and committed"
+    },
+    {
+     "gap": 773,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Iteration 1, after work and before release. Reserv"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "fig": "Iteration 1, after work and before release. Reserved 3, free",
+   "label": "Iteration index (zero-based): 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 1867,
+    "k": "svg.",
+    "own": true,
+    "txt": "CPU waiting IDs outside the reserved and committed"
+   },
+   "far": [
+    {
+     "gap": 1867,
+     "k": "svg.",
+     "own": true,
+     "txt": "CPU waiting IDs outside the reserved and committed"
+    },
+    {
+     "gap": 1001,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Iteration 5, after work and before release. Reserv"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "fig": "Iteration 1, after work and before release. Reserved 3, free",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 52,
+   "fig": "Each column has 4 available input slots shared across rows. ",
+   "label": "Input-token budget: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 1533,
+    "k": "svg.",
+    "own": true,
+    "txt": "Request rows and actual input-token slabs per iter"
+   },
+   "far": [
+    {
+     "gap": 1533,
+     "k": "svg.",
+     "own": true,
+     "txt": "Request rows and actual input-token slabs per iter"
+    },
+    {
+     "gap": 773,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Each column has 16 available input slots shared ac"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "fig": "Each column has 4 available input slots shared across rows. ",
+   "label": "Prompt policyChunked prefillFull prefill only",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 1665,
+    "k": "svg.",
+    "own": true,
+    "txt": "Request rows and actual input-token slabs per iter"
+   },
+   "far": [
+    {
+     "gap": 1665,
+     "k": "svg.",
+     "own": true,
+     "txt": "Request rows and actual input-token slabs per iter"
+    },
+    {
+     "gap": 642,
+     "k": "TR.",
+     "own": true,
+     "txt": "A000rejected-unfit-full-prefill-budget"
+    },
+    {
+     "gap": 642,
+     "k": "TD.",
+     "own": true,
+     "txt": "rejected-unfit-full-prefill-budget"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "fig": "Each column has 4 available input slots shared across rows. ",
+   "label": "Output targetsA3, B2, C1All zero: constructed canc",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 1616,
+    "k": "P.",
+    "own": true,
+    "txt": "No model inputs are scheduled: all output targets "
+   },
+   "far": [
+    {
+     "gap": 1616,
+     "k": "P.",
+     "own": true,
+     "txt": "No model inputs are scheduled: all output targets "
+    },
+    {
+     "gap": 641,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Processed inputs and emitted outputsIDPrompt input"
+    },
+    {
+     "gap": 800,
+     "k": "TR.",
+     "own": true,
+     "txt": "A000zero-output-canceled"
+    },
+    {
+     "gap": 800,
+     "k": "TD.",
+     "own": true,
+     "txt": "zero-output-canceled"
+    },
+    {
+     "gap": 721,
+     "k": "TR.",
+     "own": true,
+     "txt": "B000zero-output-canceled"
+    },
+    {
+     "gap": 721,
+     "k": "TD.",
+     "own": true,
+     "txt": "zero-output-canceled"
+    },
+    {
+     "gap": 641,
+     "k": "TR.",
+     "own": true,
+     "txt": "C000zero-output-canceled"
+    },
+    {
+     "gap": 641,
+     "k": "TD.",
+     "own": true,
+     "txt": "zero-output-canceled"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "fig": "Each column has 4 available input slots shared across rows. ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 56,
+   "fig": "The top cost strip uses a local role encoding: blue overhead",
+   "label": "Input-token budget: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 14,
+   "worst": {
+    "gap": 1837,
+    "k": "svg.",
+    "own": true,
+    "txt": "Actual iteration duration split into fictional cos"
+   },
+   "far": [
+    {
+     "gap": 1837,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual iteration duration split into fictional cos"
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "fig": "The top cost strip uses a local role encoding: blue overhead",
+   "label": "Active-sequence limit: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 26,
+   "worst": {
+    "gap": 2025,
+    "k": "svg.",
+    "own": true,
+    "txt": "Actual iteration duration split into fictional cos"
+   },
+   "far": [
+    {
+     "gap": 2025,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual iteration duration split into fictional cos"
+    },
+    {
+     "gap": 698,
+     "k": "TR.",
+     "own": true,
+     "txt": "A0.120.03880.1976"
+    },
+    {
+     "gap": 698,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0388"
+    },
+    {
+     "gap": 698,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1976"
+    },
+    {
+     "gap": 1985,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual iteration duration split into fictional cos"
+    },
+    {
+     "gap": 698,
+     "k": "TR.",
+     "own": true,
+     "txt": "A0.120.04630.2126"
+    },
+    {
+     "gap": 698,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0463"
+    },
+    {
+     "gap": 698,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.2126"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "fig": "The top cost strip uses a local role encoding: blue overhead",
+   "label": "KV blocks: 8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 26,
+   "worst": {
+    "gap": 2173,
+    "k": "svg.",
+    "own": true,
+    "txt": "Actual iteration duration split into fictional cos"
+   },
+   "far": [
+    {
+     "gap": 2173,
+     "k": "svg.",
+     "own": true,
+     "txt": "Actual iteration duration split into fictional cos"
+    },
+    {
+     "gap": 727,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Derived request latency (toy seconds)IDTTFTTPOTE2E"
+    },
+    {
+     "gap": 886,
+     "k": "TR.",
+     "own": true,
+     "txt": "A0.1050.031050.1671"
+    },
+    {
+     "gap": 886,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.105"
+    },
+    {
+     "gap": 886,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.03105"
+    },
+    {
+     "gap": 886,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1671"
+    },
+    {
+     "gap": 807,
+     "k": "TR.",
+     "own": true,
+     "txt": "B0.19710.04550.2426"
+    },
+    {
+     "gap": 807,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1971"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "fig": "The top cost strip uses a local role encoding: blue overhead",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 60,
+   "fig": "Counts: 1 versus 2. Actual work: 8 versus 2. Selected worker",
+   "label": "Routing quantityShortest queue countExact remainin",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 902,
+    "k": "svg.",
+    "own": true,
+    "txt": "Unfinished jobs and the new request's actual chose"
+   },
+   "far": [
+    {
+     "gap": 796,
+     "k": "svg.",
+     "own": true,
+     "txt": "Unfinished jobs and the new request's actual chose"
+    },
+    {
+     "gap": 902,
+     "k": "svg.",
+     "own": true,
+     "txt": "Unfinished jobs and the new request's actual chose"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "fig": "Counts: 1 versus 2. Actual work: 8 versus 2. Selected worker",
+   "label": "Worker 0 unfinished work: 8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1050,
+    "k": "svg.",
+    "own": true,
+    "txt": "Unfinished jobs and the new request's actual chose"
+   },
+   "far": [
+    {
+     "gap": 1050,
+     "k": "svg.",
+     "own": true,
+     "txt": "Unfinished jobs and the new request's actual chose"
+    },
+    {
+     "gap": 1050,
+     "k": "svg.",
+     "own": true,
+     "txt": "Unfinished jobs and the new request's actual chose"
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "fig": "Counts: 1 versus 2. Actual work: 8 versus 2. Selected worker",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 63,
+   "fig": "Separate constructed estimate: elapsed 1 + estimated wait 2 ",
+   "label": "Estimated queue delay: 2 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 2755,
+    "k": "svg.",
+    "own": true,
+    "txt": "Estimated elapsed, queued and service time against"
+   },
+   "far": [
+    {
+     "gap": 2755,
+     "k": "svg.",
+     "own": true,
+     "txt": "Estimated elapsed, queued and service time against"
+    },
+    {
+     "gap": 2047,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Separate constructed estimate: elapsed 1 + estimat"
+    },
+    {
+     "gap": 2755,
+     "k": "svg.",
+     "own": true,
+     "txt": "Estimated elapsed, queued and service time against"
+    },
+    {
+     "gap": 2047,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Separate constructed estimate: elapsed 1 + estimat"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "fig": "Separate constructed estimate: elapsed 1 + estimated wait 2 ",
+   "label": "B absolute deadline: 2 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 10,
+   "worst": {
+    "gap": 1603,
+    "k": "svg.",
+    "own": true,
+    "txt": "Deadline-aware service work, including canceled wa"
+   },
+   "far": [
+    {
+     "gap": 1001,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "B's absolute deadline is 0.5 s. Policy: waiting ca"
+    },
+    {
+     "gap": 659,
+     "k": "TR.",
+     "own": true,
+     "txt": "B0.5undefined0.50canceled-before-start"
+    },
+    {
+     "gap": 1603,
+     "k": "svg.",
+     "own": true,
+     "txt": "Deadline-aware service work, including canceled wa"
+    },
+    {
+     "gap": 1001,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "B's absolute deadline is 6 s. Policy: waiting canc"
+    },
+    {
+     "gap": 659,
+     "k": "TR.",
+     "own": true,
+     "txt": "B6451completed-in-time"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "fig": "Separate constructed estimate: elapsed 1 + estimated wait 2 ",
+   "label": "Cancellation handlingCancel waiting workCancel wai",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 1788,
+    "k": "svg.",
+    "own": true,
+    "txt": "Deadline-aware service work, including canceled wa"
+   },
+   "far": [
+    {
+     "gap": 1788,
+     "k": "svg.",
+     "own": true,
+     "txt": "Deadline-aware service work, including canceled wa"
+    },
+    {
+     "gap": 1133,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "B's absolute deadline is 2 s. Policy: waiting and "
+    },
+    {
+     "gap": 711,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Deadline and worker outcomesIDDeadlineStartFinishW"
+    },
+    {
+     "gap": 712,
+     "k": "TR.",
+     "own": true,
+     "txt": "C5451canceled-in-service"
+    },
+    {
+     "gap": 712,
+     "k": "TD.",
+     "own": true,
+     "txt": "canceled-in-service"
+    },
+    {
+     "gap": 1735,
+     "k": "svg.",
+     "own": true,
+     "txt": "Deadline-aware service work, including canceled wa"
+    },
+    {
+     "gap": 1133,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "B's absolute deadline is 2 s. Policy: cancellation"
+    },
+    {
+     "gap": 711,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Deadline and worker outcomesIDDeadlineStartFinishW"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "fig": "Separate constructed estimate: elapsed 1 + estimated wait 2 ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 67,
+   "fig": "6 offered attempts for four logical requests; 3 logical succ",
+   "label": "Retry policyNo retriesSynchronized, cap2Retained j",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 11,
+   "worst": {
+    "gap": 1927,
+    "k": "svg.",
+    "own": true,
+    "txt": "Logical request rows, timed attempts and parent li"
+   },
+   "far": [
+    {
+     "gap": 1768,
+     "k": "svg.",
+     "own": true,
+     "txt": "Logical request rows, timed attempts and parent li"
+    },
+    {
+     "gap": 796,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "4 offered attempts for four logical requests; 2 lo"
+    },
+    {
+     "gap": 1927,
+     "k": "svg.",
+     "own": true,
+     "txt": "Logical request rows, timed attempts and parent li"
+    },
+    {
+     "gap": 955,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "6 offered attempts for four logical requests; 3 lo"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "fig": "6 offered attempts for four logical requests; 3 logical succ",
+   "label": "Resident capacityTwo residentsReject all: zero cap",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 10,
+   "worst": {
+    "gap": 2243,
+    "k": "svg.",
+    "own": true,
+    "txt": "Logical request rows, timed attempts and parent li"
+   },
+   "far": [
+    {
+     "gap": 2243,
+     "k": "svg.",
+     "own": true,
+     "txt": "Logical request rows, timed attempts and parent li"
+    },
+    {
+     "gap": 1271,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "8 offered attempts for four logical requests; 0 lo"
+    },
+    {
+     "gap": 1009,
+     "k": "TR.",
+     "own": true,
+     "txt": "A-attempt-1original0undefinedrejected"
+    },
+    {
+     "gap": 930,
+     "k": "TR.",
+     "own": true,
+     "txt": "B-attempt-1original0undefinedrejected"
+    },
+    {
+     "gap": 691,
+     "k": "TR.",
+     "own": true,
+     "txt": "A-attempt-2A-attempt-10.408794undefinedrejected"
+    },
+    {
+     "gap": 691,
+     "k": "TD.",
+     "own": true,
+     "txt": "A-attempt-1"
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "fig": "6 offered attempts for four logical requests; 3 logical succ",
+   "label": "Backoff scale: 0.4 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 20,
+   "worst": {
+    "gap": 2298,
+    "k": "svg.",
+    "own": true,
+    "txt": "Logical request rows, timed attempts and parent li"
+   },
+   "far": [
+    {
+     "gap": 2298,
+     "k": "svg.",
+     "own": true,
+     "txt": "Logical request rows, timed attempts and parent li"
+    },
+    {
+     "gap": 1326,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "6 offered attempts for four logical requests; 2 lo"
+    },
+    {
+     "gap": 666,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Attempt ancestry and actual outcomesAttemptParentO"
+    },
+    {
+     "gap": 746,
+     "k": "TR.",
+     "own": true,
+     "txt": "C-attempt-2C-attempt-10.102198undefinedrejected"
+    },
+    {
+     "gap": 746,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.102198"
+    },
+    {
+     "gap": 667,
+     "k": "TR.",
+     "own": true,
+     "txt": "D-attempt-2D-attempt-10.130669undefinedrejected"
+    },
+    {
+     "gap": 667,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.130669"
+    },
+    {
+     "gap": 2298,
+     "k": "svg.",
+     "own": true,
+     "txt": "Logical request rows, timed attempts and parent li"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "fig": "6 offered attempts for four logical requests; 3 logical succ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 71,
+   "fig": "Thirty unit-service jobs arrive at 3/s during the supplied b",
+   "label": "Supplied startup delay0 s5 s30 s",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 23,
+   "worst": {
+    "gap": 2547,
+    "k": "svg.",
+    "own": true,
+    "txt": "Pending readiness, installed workers and actual qu"
+   },
+   "far": [
+    {
+     "gap": 2547,
+     "k": "svg.",
+     "own": true,
+     "txt": "Pending readiness, installed workers and actual qu"
+    },
+    {
+     "gap": 1681,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Thirty unit-service jobs arrive at 3/s during the "
+    },
+    {
+     "gap": 942,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Separate supplied samples: ten-second low-queue ho"
+    },
+    {
+     "gap": 1339,
+     "k": "TR.",
+     "own": true,
+     "txt": "10523undefinedundefinedrequest scale-out; ready no"
+    },
+    {
+     "gap": 1339,
+     "k": "TD.",
+     "own": true,
+     "txt": "request scale-out; ready now"
+    },
+    {
+     "gap": 1260,
+     "k": "TR.",
+     "own": true,
+     "txt": "12623undefinedundefinedhold"
+    },
+    {
+     "gap": 1180,
+     "k": "TR.",
+     "own": true,
+     "txt": "15423undefinedundefinedhold"
+    },
+    {
+     "gap": 2547,
+     "k": "svg.",
+     "own": true,
+     "txt": "Pending readiness, installed workers and actual qu"
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "fig": "Thirty unit-service jobs arrive at 3/s during the supplied b",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 73,
+   "fig": "Colour groups consecutive128-row cohorts; white outlines the",
+   "label": "Source row: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 1327,
+    "k": "svg.",
+    "own": true,
+    "txt": "Observed arrival dots and input/output token scatt"
+   },
+   "far": [
+    {
+     "gap": 1327,
+     "k": "svg.",
+     "own": true,
+     "txt": "Observed arrival dots and input/output token scatt"
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "fig": "Colour groups consecutive128-row cohorts; white outlines the",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 75,
+   "fig": "Visible lanes are source rows 1–12; the summary uses all 512",
+   "label": "Arrival stretch.512",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 1113,
+    "k": "svg.",
+    "own": true,
+    "txt": "First twelve source requests under the explicitly "
+   },
+   "far": [
+    {
+     "gap": 1113,
+     "k": "svg.",
+     "own": true,
+     "txt": "First twelve source requests under the explicitly "
+    },
+    {
+     "gap": 1113,
+     "k": "svg.",
+     "own": true,
+     "txt": "First twelve source requests under the explicitly "
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "fig": "Visible lanes are source rows 1–12; the summary uses all 512",
+   "label": "α seconds per input token: 0.0002",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1366,
+    "k": "svg.",
+    "own": true,
+    "txt": "First twelve source requests under the explicitly "
+   },
+   "far": [
+    {
+     "gap": 1366,
+     "k": "svg.",
+     "own": true,
+     "txt": "First twelve source requests under the explicitly "
+    },
+    {
+     "gap": 1366,
+     "k": "svg.",
+     "own": true,
+     "txt": "First twelve source requests under the explicitly "
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "fig": "Visible lanes are source rows 1–12; the summary uses all 512",
+   "label": "β seconds per output token: 0.003",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1647,
+    "k": "svg.",
+    "own": true,
+    "txt": "First twelve source requests under the explicitly "
+   },
+   "far": [
+    {
+     "gap": 1594,
+     "k": "svg.",
+     "own": true,
+     "txt": "First twelve source requests under the explicitly "
+    },
+    {
+     "gap": 1647,
+     "k": "svg.",
+     "own": true,
+     "txt": "First twelve source requests under the explicitly "
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "fig": "Visible lanes are source rows 1–12; the summary uses all 512",
+   "label": "Completion observation windowDrain all offered wor",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 742,
+    "k": "FIGCAPTION.",
+    "own": true,
+    "txt": "Visible lanes are source rows 1–12; the summary us"
+   },
+   "far": [
+    {
+     "gap": 742,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Visible lanes are source rows 1–12; the summary us"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "fig": "Visible lanes are source rows 1–12; the summary uses all 512",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 80,
+   "fig": "Offered 5; admitted 4; completed 3; in-target 2. Goodput 1/s",
+   "label": "Window end: 2 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 25,
+   "worst": {
+    "gap": 1745,
+    "k": "svg.",
+    "own": true,
+    "txt": "All offered IDs, including rejection and cancellat"
+   },
+   "far": [
+    {
+     "gap": 1454,
+     "k": "svg.",
+     "own": true,
+     "txt": "All offered IDs, including rejection and cancellat"
+    },
+    {
+     "gap": 1745,
+     "k": "svg.",
+     "own": true,
+     "txt": "All offered IDs, including rejection and cancellat"
+    },
+    {
+     "gap": 931,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Offered 5; admitted 4; completed 3; in-target 2. G"
+    },
+    {
+     "gap": 669,
+     "k": "TR.",
+     "own": true,
+     "txt": "A0.20.20.4yes"
+    },
+    {
+     "gap": 669,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.2"
+    },
+    {
+     "gap": 669,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.2"
+    },
+    {
+     "gap": 669,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.4"
+    },
+    {
+     "gap": 669,
+     "k": "TD.",
+     "own": true,
+     "txt": "yes"
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "fig": "Offered 5; admitted 4; completed 3; in-target 2. Goodput 1/s",
+   "label": "TTFT target: 0.5 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 15,
+   "worst": {
+    "gap": 1933,
+    "k": "svg.",
+    "own": true,
+    "txt": "All offered IDs, including rejection and cancellat"
+   },
+   "far": [
+    {
+     "gap": 1933,
+     "k": "svg.",
+     "own": true,
+     "txt": "All offered IDs, including rejection and cancellat"
+    },
+    {
+     "gap": 1119,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Offered 5; admitted 4; completed 3; in-target 0. G"
+    },
+    {
+     "gap": 857,
+     "k": "TR.",
+     "own": true,
+     "txt": "A0.20.20.4no"
+    },
+    {
+     "gap": 778,
+     "k": "TR.",
+     "own": true,
+     "txt": "B0.2undefined0.2no"
+    },
+    {
+     "gap": 1933,
+     "k": "svg.",
+     "own": true,
+     "txt": "All offered IDs, including rejection and cancellat"
+    },
+    {
+     "gap": 1119,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Offered 5; admitted 4; completed 3; in-target 2. G"
+    },
+    {
+     "gap": 857,
+     "k": "TR.",
+     "own": true,
+     "txt": "A0.20.20.4yes"
+    },
+    {
+     "gap": 857,
+     "k": "TD.",
+     "own": true,
+     "txt": "yes"
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "fig": "Offered 5; admitted 4; completed 3; in-target 2. Goodput 1/s",
+   "label": "E2E target: 1 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 14,
+   "worst": {
+    "gap": 2121,
+    "k": "svg.",
+    "own": true,
+    "txt": "All offered IDs, including rejection and cancellat"
+   },
+   "far": [
+    {
+     "gap": 2121,
+     "k": "svg.",
+     "own": true,
+     "txt": "All offered IDs, including rejection and cancellat"
+    },
+    {
+     "gap": 1307,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Offered 5; admitted 4; completed 3; in-target 0. G"
+    },
+    {
+     "gap": 727,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Current observed clocks and target membershipIDTTF"
+    },
+    {
+     "gap": 1045,
+     "k": "TR.",
+     "own": true,
+     "txt": "A0.20.20.4no"
+    },
+    {
+     "gap": 966,
+     "k": "TR.",
+     "own": true,
+     "txt": "B0.2undefined0.2no"
+    },
+    {
+     "gap": 2121,
+     "k": "svg.",
+     "own": true,
+     "txt": "All offered IDs, including rejection and cancellat"
+    },
+    {
+     "gap": 1307,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Offered 5; admitted 4; completed 3; in-target 2. G"
+    },
+    {
+     "gap": 727,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Current observed clocks and target membershipIDTTF"
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "fig": "Offered 5; admitted 4; completed 3; in-target 2. Goodput 1/s",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 84,
+   "fig": "Merge counts first: bucket estimate 4.88 s. Raw type7 quanti",
+   "label": "Replica fixtureSame finite edgesB has 8 s: tail in",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 17,
+   "worst": {
+    "gap": 1689,
+    "k": "svg.",
+    "own": true,
+    "txt": "Raw replica samples, cumulative counts and bucket "
+   },
+   "far": [
+    {
+     "gap": 1636,
+     "k": "svg.",
+     "own": true,
+     "txt": "Raw replica samples, cumulative counts and bucket "
+    },
+    {
+     "gap": 875,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Merge counts first: bucket estimate undefined s. R"
+    },
+    {
+     "gap": 1689,
+     "k": "svg.",
+     "own": true,
+     "txt": "Raw replica samples, cumulative counts and bucket "
+    },
+    {
+     "gap": 875,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Replica B's actual edge set differs: refuse the me"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "fig": "Merge counts first: bucket estimate 4.88 s. Raw type7 quanti",
+   "label": "Quantile probability.5.9.99",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 2005,
+    "k": "svg.",
+    "own": true,
+    "txt": "Raw replica samples, cumulative counts and bucket "
+   },
+   "far": [
+    {
+     "gap": 2005,
+     "k": "svg.",
+     "own": true,
+     "txt": "Raw replica samples, cumulative counts and bucket "
+    },
+    {
+     "gap": 1033,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Merge counts first: bucket estimate 0.375 s. Raw t"
+    },
+    {
+     "gap": 1952,
+     "k": "svg.",
+     "own": true,
+     "txt": "Raw replica samples, cumulative counts and bucket "
+    },
+    {
+     "gap": 1033,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Merge counts first: bucket estimate 3.8 s. Raw typ"
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "fig": "Merge counts first: bucket estimate 4.88 s. Raw type7 quanti",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 87,
+   "fig": "Constructed client TTFT 3.1 s; frontend TTFT 2.9 s; core-ori",
+   "label": "Constructed requeue interval: 0 s",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 1209,
+    "k": "svg.",
+    "own": true,
+    "txt": "Constructed client, frontend and core event rulers"
+   },
+   "far": [
+    {
+     "gap": 1209,
+     "k": "svg.",
+     "own": true,
+     "txt": "Constructed client, frontend and core event rulers"
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "fig": "Constructed client TTFT 3.1 s; frontend TTFT 2.9 s; core-ori",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 89,
+   "fig": "Actual saved SimPy4.1.2 default trace; the independent scrat",
+   "label": "Event fixtureActual saved one-worker comparisonBro",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 1676,
+    "k": "svg.",
+    "own": true,
+    "txt": "Two-worker tied-event fixture reconstructed in the"
+   },
+   "far": [
+    {
+     "gap": 1676,
+     "k": "svg.",
+     "own": true,
+     "txt": "Two-worker tied-event fixture reconstructed in the"
+    },
+    {
+     "gap": 757,
+     "k": "FIGCAPTION.",
+     "own": true,
+     "txt": "Changed two-worker fixture is a browser model. Its"
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "fig": "Actual saved SimPy4.1.2 default trace; the independent scrat",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  }
+ ]
+}

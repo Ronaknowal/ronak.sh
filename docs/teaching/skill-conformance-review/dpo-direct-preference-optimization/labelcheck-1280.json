@@ -1,0 +1,229 @@
+{
+ "width": 1280,
+ "page": {
+  "svgs": 28,
+  "texts": 90,
+  "issues": []
+ },
+ "labs": [
+  {
+   "li": 0,
+   "label": "Change this example",
+   "states": 7,
+   "issues": [],
+   "lastText": "Name France's capital in one word.\n\nChange this example\nRequested form\nOne word\nA sentence\nUnspecified\nReset\n↙ same request ↘\nA\nParis\nB\nParis is the capital of France.\n\nSupplied format preference: A over B. Both answers contain the correct fact.",
+   "errors": []
+  },
+  {
+   "li": 1,
+   "label": "Learn a reward, then sample0prompt1A pre",
+   "states": 3,
+   "issues": [],
+   "lastText": "Learn a reward, then sample\n\n0\nprompt\n1\nA preferred\n2\nB\n↓ fit scalar score\nReward head + language representation\n3 × 4 schematic weights\nPolicy generates a continuation\n3 × 4 schematic weights\nFixed reference scores that continuation\n3 × 4 schematic weights · fixed\nsampled policy continuation → scor",
+   "errors": []
+  },
+  {
+   "li": 2,
+   "label": "prompt xA · chosen y⁺B · rejected y⁻poli",
+   "states": 3,
+   "issues": [],
+   "lastText": "prompt x\nA · chosen y⁺\nB · rejected y⁻\npolicy θ\ntrainable\nreceives gradient\nreference\nfrozen copy\nno gradient\ngain\nA\ns = −2\nf = −3\n1\nB\ns = −4\nf = −3.5\n−0.5\nm = 1 − (−0.5) = 1.5\nloss −log σ(βm)\ngradient reaches the policy only\nSolid amber and violet paths carry the two supplied responses, teacher-for",
+   "errors": []
+  },
+  {
+   "li": 3,
+   "label": "Change this example",
+   "states": 33,
+   "issues": [
+    "message after typed : These two response probabilities sum above one. Choose lower scores for a possible model distributio"
+   ],
+   "lastText": "Response log-probability, nats\n\nModel\tA\tB\nPolicy s\t−0.01\t−0.01\nReference f\t−0.01\t−0.01\nGain s − f\t0\t0\nA gain − B gain ↓\n\nRelative margin: 0 nats. Raw policy gap: 0 nats.\n\nThese two response probabilities sum above one. Choose lower scores for a possible model distribution.\n\nChange this example\nPolic",
+   "errors": []
+  },
+  {
+   "li": 4,
+   "label": "Change this example",
+   "states": 21,
+   "issues": [],
+   "lastText": "A gain\n1\nB gain\n1\n−2\ngain in nats\n2\n\nA − B = 0 nats\n\nChange this example\nA gain\nB gain\nReference scores\nA −3, B −3.5\nA −5, B −3\nEqual gains\nReset\n\nReference scores fixed at A -3 and B -3.5. Policy scores are −2 and −2.5; raw A − B = 0.5, so the raw ranking can differ from the sign of the relative ma",
+   "errors": []
+  },
+  {
+   "li": 5,
+   "label": "Change this example",
+   "states": 19,
+   "issues": [],
+   "lastText": "Pair loss, nats\n\n−4\n−2\n0\n2\n4\n0\n1\n2\n3\n4\n5\n\nRelative margin m, nats\n\n━ Calculated loss\n\nModeled comparison probability\n\n−4\n−2\n0\n2\n4\n0\n0.2\n0.4\n0.6\n0.8\n1\n\nRelative margin m, nats\n\n━ Probability of the A preference label\nChange this example\nRelative margin m\nBeta\nZero margin\nReset\n\nGradient magnitude |d ",
+   "errors": []
+  },
+  {
+   "li": 6,
+   "label": "Change this example",
+   "states": 7,
+   "issues": [],
+   "lastText": "0\nBOS\n1\nQ\n2\nParis\n3\nEOS\n4\nPAD\npredictor row t → target at t + 1\nChange this example\nPredictor row\nBOS predicts Q\nQ predicts Paris\nParis predicts EOS\nReset\n\nSelected row 1 sees BOS, Q. Its next target is Paris. Response sum = −0.9507 nats. This is a constructed four-symbol calculation, separate from ",
+   "errors": []
+  },
+  {
+   "li": 7,
+   "label": "Change this example",
+   "states": 7,
+   "issues": [],
+   "lastText": "Causal attention: a query row can use earlier genuine key positions (● may attend).\n\nquery ↓ key →\n0\n1\n2\n3\n4\n0 BOS\n●\n·\n·\n·\n·\n1 Q\n●\n●\n·\n·\n·\n2 Paris\n●\n●\n●\n·\n·\n3 EOS\n●\n●\n●\n●\n·\n4 PAD\n·\n·\n·\n·\n·\nChange this example\nToken convention\nDistinct PAD and EOS\nPAD shares EOS ID\nEmpty targets\nReset\n\nUnshifted toke",
+   "errors": []
+  },
+  {
+   "li": 8,
+   "label": "Change the boundary",
+   "states": 14,
+   "issues": [],
+   "lastText": "Separately tokenize\n\n0\na → ID 0\n1\nb → ID 1\njoin raw text, then tokenize ↓\n0\nab → ID 2\nChange the boundary\nBoundary example\nBPE merge\nStable delimiter\nReset\n\nActual BPE tokenizer example: the prompt token is no longer a prefix. Reject the assumed boundary.\n\nComplete target sequence\n\n0\nBOS\n1\nrequest\n2",
+   "errors": []
+  },
+  {
+   "li": 9,
+   "label": "Change this example",
+   "states": 26,
+   "issues": [],
+   "lastText": "Three complete response outcomes; weight = reference mass × exp(reward / β)\n\nResponse\tReference mass\tReward\tWeight\tNormalized mass\nA\t0.5\t2\t3.6945\t0.7844\nB\t0.3\t1\t0.8155\t0.1731\nC\t0.2\t0\t0.2\t0.0425\nChange this example\nA reward before shift\nBeta\nCommon reward shift\nEqual rewards\nReset\npool all weighted m",
+   "errors": []
+  },
+  {
+   "li": 10,
+   "label": "Change this example",
+   "states": 19,
+   "issues": [],
+   "lastText": "Two-response simplification: reference A/B = 0.6/0.4; rewards = 1/0.\n\nReward and regularized objective units\n\n0\n0.2\n0.4\n0.6\n0.8\n1\n−0.5\n0\n0.5\n1\n\nCandidate probability of A\n\n━ Expected reward\n┄ beta × KL\n━ Reward minus penalty\nChange this example\nCandidate A probability\nBeta\nMove to exact optimum\nRese",
+   "errors": []
+  },
+  {
+   "li": 11,
+   "label": "Change this example",
+   "states": 13,
+   "issues": [],
+   "lastText": "One prompt x supplies c(x) = 1 to both paths\n\nChange this example\nPrompt A constant\nPrompt identity\nSame prompt\nDifferent prompts\nReset\n↙ shared or separate constants ↘\nA reward\n0.4 × gain 1 + 1 = 1.4\nB reward\n0.4 × gain −0.5 + 1 = 0.8\nsubtract the two rewards ↓\n\nScore-derived difference 0.6 + c(x) ",
+   "errors": []
+  },
+  {
+   "li": 12,
+   "label": "Constructed rewards: A = 1, B = 0, C = −",
+   "states": 3,
+   "issues": [],
+   "lastText": "Constructed rewards: A = 1, B = 0, C = −1. Observed ranking: A, then B, then C.\n\nFirst: choose A among A, B, C\nexp(1) / [exp(1) + exp(0) + exp(−1)] = 0.6652\nA removed ↘\nThen: choose B among B, C\nexp(0) / [exp(0) + exp(−1)] = 0.7311\nB removed ↘\nFinally: only C remains\nProbability 1\n\nMultiply conditio",
+   "errors": []
+  },
+  {
+   "li": 13,
+   "label": "Change this example",
+   "states": 13,
+   "issues": [],
+   "lastText": "Same normalized policy under an additive reward constant\n\nResponse\tr\tr + shift\tReference mass\tTilted mass\nA\t1\t2\t0.5\t0.7844\nB\t0\t1\t0.3\t0.1731\nC\t-1\t0\t0.2\t0.0425\nChange this example\nCommon reward shift\nReference support\nFull support\nC: zero mass\nReset\n\nAdding the same constant to all rewards leaves ever",
+   "errors": []
+  },
+  {
+   "li": 14,
+   "label": "Change this example",
+   "states": 20,
+   "issues": [],
+   "lastText": "A response targets\n0\nParis\n1\nEOS\n\nEach selected log-probability receives direct coefficient −w.\n\nB response targets\n0\nParis\n1\nis\n2\ncapital\n3\nEOS\n\nEach selected log-probability receives direct coefficient +w.\n\ntoken Jacobians fan back into the same parameter matrix ↓\nOne shared θ receives the summed ",
+   "errors": []
+  },
+  {
+   "li": 15,
+   "label": "Change this example",
+   "states": 20,
+   "issues": [],
+   "lastText": "One parameter θ = 0.2 feeds all three logits\n\nA: 1 × θ = 0.2\nB: -1 × θ = −0.2\nC: 10 × θ = 2\n\nA\n0.1295\nB\n0.0868\nC\n0.7836\n0\nprobability before update\n1\nChange this example\nInitial theta\nStep size eta\nThird logit coupling\n10 × theta\nConstant zero\nReset\n\nRelative A/B margin 0.4 → 0.8816; derivative −0.8",
+   "errors": []
+  },
+  {
+   "li": 16,
+   "label": "Change this example",
+   "states": 18,
+   "issues": [],
+   "lastText": "Question 1: hold rewards [1, 0] and reference [0.5, 0.5] fixed\n\nA optimum\n0.7311\nB optimum\n0.2689\n0\nprobability\n1\n\nHigher beta makes this optimum closer to the reference.\n\nChange this example\nBeta in both questions\nCurrent relative margin\nReset\n\nQuestion 2: hold the current relative margin m = 1 fix",
+   "errors": []
+  },
+  {
+   "li": 17,
+   "label": "Change this example",
+   "states": 17,
+   "issues": [],
+   "lastText": "16 response paths × at most 10 positions\n\n0\nBOS\n1\ninstruction\n2\ncountry\n3\nresponse\n4\nEOS\n5\npadding\nIDs → embeddings; width 32 ↓\nTwo causal blocks; two heads each\n2 × 4 schematic weights\n16 × T × 13 vocabulary logits ↓\nGather 72 genuine response targets → 16 sequence sums\nSame frozen starting decoder",
+   "errors": []
+  },
+  {
+   "li": 18,
+   "label": "Change this example",
+   "states": 15,
+   "issues": [],
+   "lastText": "Exact request successes / 32 generated samples\n\n0\n10\n20\n30\n40\n0\n10\n20\n30\n\nContinuation update\n\n━ DPO\n┄ chosen-only\n\nDPO, step 40: pair loss 0.1623; relative margin 9.4644; exact request successes 30/32; mean length 4.5313 targets.\n\nChange this example\nContinuation\nDPO\nchosen-only\nSaved checkpoint\nSt",
+   "errors": []
+  },
+  {
+   "li": 19,
+   "label": "Change this example",
+   "states": 70,
+   "issues": [],
+   "lastText": "Training: 128 pairs from 117 families → fit tokenizer vocabulary\nHeld out: 64 pairs from 56 families → score only\n\nShared family identities across the two sets: 0. All 192 selected pairs fit the declared whole-pair context filter. Labels are released comparisons; the text may contain factual errors.",
+   "errors": []
+  },
+  {
+   "li": 20,
+   "label": "Change this example",
+   "states": 21,
+   "issues": [],
+   "lastText": "Same GPT2 weights, manual response scoring\n3 × 4 schematic weights\n\nGather → genuine response sum → four-score loss\n\nSame GPT2 weights, DPOTrainer\n3 × 4 schematic weights\n\nNative collator → concatenated forward → sigmoid DPO loss\n\nFull batch: 16 rows × 85 positions, drawn at the column's width. Gray",
+   "errors": []
+  },
+  {
+   "li": 21,
+   "label": "Change this example",
+   "states": 10,
+   "issues": [],
+   "lastText": "Frozen reference\n3 × 4 schematic weights · fixed\n\nTokenizer + rendered prompt + token IDs\n\nidentical causal shift and masks ↓\n0\nA sum\n1\nB sum\n\nContent-addressed cache row 0\n\nA score\n−7.5861\nB score\n−18.7714\n\nReference digest a301b94228c9…\nBatch digest 2a85e1ab05c6…\n\njoin by exact pair order → curren",
+   "errors": []
+  },
+  {
+   "li": 22,
+   "label": "Change this example",
+   "states": 70,
+   "issues": [],
+   "lastText": "−35\nChosen minus rejected length, targets\n35\n\nVertical: relative margin, nats, −17.1587 to 17.1587\n\nChange this example\nMeasured checkpoint\nBefore DPO\nAfter 40 updates\nHeld-out row\nRow 81\nRow 220\nRow 475\nRow 584\nRow 601\nRow 907\nRow 989\nRow 1706\nRow 1902\nRow 2094\nRow 2419\nRow 2757\nRow 2773\nRow 2985\nR",
+   "errors": []
+  },
+  {
+   "li": 23,
+   "label": "Change this example",
+   "states": 10,
+   "issues": [],
+   "lastText": "\n\nHuman: More trivia questions! Question One: What is a doe?\n\nAssistant: Well it’s a female deer, also called a fawn. The plural is “does” and the adjectives are “doelike” and “doeful”. The family “Canidae” also includes a variety of other animals like wolves, foxes, and jackals.\n\nHuman: Question Tw",
+   "errors": []
+  },
+  {
+   "li": 24,
+   "label": "Change this example",
+   "states": 26,
+   "issues": [],
+   "lastText": "Mean negative log-likelihood, nats\n\n−4\n−2\n0\n2\n4\n0\n1\n2\n3\n4\n5\n\nModeled preference logit z\n\n━ Repeated-label objective\nA preferred\n1 labels\nB preferred\n1 labels\nempirical fraction q = 0.5\nChange this example\nA-preferred labels\nB-preferred labels\nCurrent logit z\nAll labels prefer A\nReset\n\nAt z = 1, loss",
+   "errors": []
+  },
+  {
+   "li": 25,
+   "label": "Change the objective",
+   "states": 22,
+   "issues": [],
+   "lastText": "Logistic loss, nats\n\n−2\n0\n2\n4\n0\n1\n2\n3\n\nRelative gap under the selected reduction\n\n━ Logistic DPO, beta 1\nChange the objective\nObjective\nLogistic, β 1\nSmoothed, ε 0.2\nIPO, τ 0.4\nReset\n\nThe separable logistic target is unbounded.\n\nStipulated relative gains, same pair but different reduction\n\nResponse\t",
+   "errors": []
+  },
+  {
+   "li": 26,
+   "label": "Round 0: fixed comparisons D₀0prompt fam",
+   "states": 3,
+   "issues": [],
+   "lastText": "Round 0: fixed comparisons D₀\n\n0\nprompt family\n1\nA preferred\n2\nB\nfrozen reference φ₀ + trainable θ₀ ↓\nOffline DPO updates produce θ₁\n3 × 4 schematic weights\nThe loss can reuse D₀ without generating new pairs.\n\nOptional new collection round\n\nθ₁ generates new candidate paths\n3 × 4 schematic weights\nhu",
+   "errors": []
+  }
+ ],
+ "errors": []
+}

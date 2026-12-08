@@ -3,6 +3,7 @@ import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock as SharedMath } from '../../components/content/Math.jsx';
 import { NeuralTable } from '../../components/lesson-labs/NeuralLessonElements.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { FileName } from '../../components/content/FileName.jsx';
 import CurationFigure from '../../components/lesson-labs/CurationPipelineFlow.jsx';
 import '../../components/lesson-labs/lesson-flow.css';
 import '../../components/lesson-labs/curation-pipeline-flow.css';
@@ -65,21 +66,21 @@ export default {
 
       <Prose opening="exploration">
         {'Program files: '}
-        <code>{'curation_signals.py'}</code>
+        <code><FileName name={'curation_signals.py'} /></code>
         {', '}
-        <code>{'reference_selection.py'}</code>
+        <code><FileName name={'reference_selection.py'} /></code>
         {', '}
-        <code>{'linear_curator.py'}</code>
+        <code><FileName name={'linear_curator.py'} /></code>
         {', '}
-        <code>{'curation_libraries.py'}</code>
+        <code><FileName name={'curation_libraries.py'} /></code>
         {', '}
-        <code>{'prepare_annotations.py'}</code>
+        <code><FileName name={'prepare_annotations.py'} /></code>
         {', '}
-        <code>{'run_curator_study.py'}</code>
+        <code><FileName name={'run_curator_study.py'} /></code>
         {', '}
-        <code>{'neural_curator.py'}</code>
+        <code><FileName name={'neural_curator.py'} /></code>
         {', '}
-        <code>{'datatrove_quality_pipeline.py'}</code>
+        <code><FileName name={'datatrove_quality_pipeline.py'} /></code>
         {'. Download the '}
         <a href={'/learn-code/data-curation-pipelines/curation-pipelines.zip'}>
           {'complete program/data bundle'}
@@ -119,15 +120,15 @@ export default {
           {'ordinary extraction route'}
         </a>
         {
-          '. The small parser intentionally handles a supplied article structure. Arbitrary web extraction needs the ordinary extractor and inspection of its outputs. A successful HTTP request or valid JSON row does not establish successful content extraction.'
+          '. The small parser intentionally handles one known article structure. Arbitrary web extraction needs the ordinary extractor and inspection of its outputs. A successful HTTP request or valid JSON row does not establish successful content extraction.'
         }
       </Prose>
 
       <Prose>
-        {"Download that Python helper beside this lesson's authored "}
+        {"Download that Python helper beside this lesson's constructed "}
         <a href={'/learn-code/data-curation-pipelines/article.html'}>{'article.html'}</a>
         {
-          ", then run the following complete use of its parser. It prints the title and two explanatory lines, excluding navigation, script and footer. The helper's original main demonstrates a different Alice excerpt; here we reuse its class on the pendulum fixture explicitly."
+          ", then run the following complete use of its parser. It prints the title and two explanatory lines, excluding navigation, script and footer. Run on its own, the helper demonstrates a different excerpt; here we reuse its class on the pendulum page explicitly."
         }
       </Prose>
 
@@ -215,7 +216,7 @@ export default {
         {' records first and overlapping failures; '}
         <code>{'metrics'}</code>
         {
-          ' preserves undefined denominators. The main uses authored documents and supplied scores, not a trained semantic classifier. Measurement takes linear time in text size. Stable full ranking takes O(N log N); the retained list keeps its original IDs.'
+          ' keeps empty denominators explicit (no value, not zero). Its main block uses constructed documents and given scores, not a trained semantic classifier. Measurement takes linear time in text size. Stable full ranking takes O(N log N); the retained list keeps its original IDs.'
         }
       </Prose>
 
@@ -317,7 +318,7 @@ export default {
 
       <Prose>
         {
-          'We will first learn a binary proxy: y=1 when a released educational score is at least 3, otherwise y=0. This threshold applies to the supplied integer annotation. The separate released neural regressor in section 8 uses a different score/readout contract. Do not silently apply its rounding to our binary probability.'
+          'We will first learn a binary proxy: y=1 when a released educational score is at least 3, otherwise y=0. This threshold applies to the released integer annotation. The separate released neural regressor in section 8 uses a different score/readout contract. Do not silently apply its rounding to our binary probability.'
         }
       </Prose>
 
@@ -333,7 +334,7 @@ export default {
 
       <Prose>
         {
-          'Document frequency df(w) counts training documents containing w, regardless of how often it repeats inside one document. With n training documents, use idf(w)=log((1+n)/(1+df(w)))+1. A word in every training document has IDF 1. A word in fewer documents has a larger factor. Multiplying raw word counts by IDF and dividing the resulting vector by its Euclidean length gives the TF-IDF feature row x. “TF” means term frequency; here it is a raw count, not a logarithm. Zero vectors remain zero.'
+          'Document frequency df(w) counts training documents containing w, regardless of how often it repeats inside one document. With n training documents, use idf(w) = log((1 + n)/(1 + df(w))) + 1. A word in every training document has IDF 1. A word in fewer documents has a larger factor. Multiplying raw word counts by IDF and dividing the resulting vector by its Euclidean length gives the TF-IDF feature row x. “TF” means term frequency; here it is a raw count, not a logarithm. Zero vectors remain zero.'
         }
       </Prose>
 
@@ -359,7 +360,7 @@ export default {
 
       <Prose>
         {
-          'Use those two nonzero coordinates x=[.6,.8], supplied example weights w=[.4,−.2] and bias b=.1. These weights illustrate the readout; they are not the fitted study model. The products are .24 and −.16, and z=wᵀx+b=.18. The sigmoid p=1/(1+exp(−z)) gives about .544879. Positive weight raises the score when its feature increases; negative weight lowers it, holding other coordinates fixed. TF-IDF normalization couples coordinates, so changing a word in the original text may change several coordinates at once.'
+          'Use those two nonzero coordinates x=[.6,.8], chosen example weights w=[.4,−.2] and bias b=.1. These weights illustrate the readout; they are not the fitted study model. The products are .24 and −.16, and z=wᵀx+b=.18. The sigmoid p = 1/(1 + exp(−z)) gives about .544879. Positive weight raises the score when its feature increases; negative weight lowers it, holding other coordinates fixed. TF-IDF normalization couples coordinates, so changing a word in the source text may change several coordinates at once.'
         }
       </Prose>
 
@@ -373,7 +374,7 @@ export default {
 
       <Prose>
         {
-          'The supplied weights expose computation. Actual learning chooses weights that reduce disagreement with training labels. For one example, binary cross-entropy is −y log p−(1−y)log(1−p). It penalizes placing little probability on the observed label.'
+          'Chosen weights expose the computation. Actual learning chooses weights that reduce disagreement with training labels. For one example, binary cross-entropy is −y log p − (1−y) log(1−p). It penalizes placing little probability on the observed label.'
         }
       </Prose>
 
@@ -381,11 +382,11 @@ export default {
 
       <Prose>
         {
-          'Writing p=σ(z) gives the numerically stable equivalent softplus(z)−yz, where softplus(z)=log(1+exp z). The program uses '
+          'Writing p=σ(z) gives the numerically stable equivalent softplus(z)−yz, where softplus(z) = log(1 + exp z). The program uses '
         }
         <code>{'logaddexp(0,z)'}</code>
         {
-          ' so z=1000 does not overflow during exponentiation. Differentiate: dL/dp=−y/p+(1−y)/(1−p), and dp/dz=p(1−p). Multiplication cancels the denominators, leaving dL/dz=p−y. The weight gradient is (p−y)x and the bias gradient is p−y.'
+          ' so z=1000 does not overflow during exponentiation. Differentiate: dL/dp = −y/p + (1−y)/(1−p), and dp/dz = p(1−p). Multiplication cancels the denominators, leaving dL/dz=p−y. The weight gradient is (p−y)x and the bias gradient is p−y.'
         }
       </Prose>
 
@@ -471,7 +472,7 @@ export default {
 
       <Prose>
         {
-          'Compare each decision with the supplied binary label. TP means a kept positive; FP a kept negative; FN a rejected positive; TN a rejected negative. Precision=TP/(TP+FP) asks what share of the kept set is positive. Recall=TP/(TP+FN) asks what share of positives survives. F1=2TP/(2TP+FP+FN) combines them when its denominator exists. These definitions refer to the chosen label source, not all useful text in the world.'
+          'Compare each decision with the given binary label. TP means a kept positive; FP a kept negative; FN a rejected positive; TN a rejected negative. Precision = TP/(TP + FP) asks what share of the kept set is positive. Recall = TP/(TP + FN) asks what share of positives survives. F1 = 2TP/(2TP + FP + FN) combines them when its denominator exists. These definitions refer to the chosen label source, not all useful text in the world.'
         }
       </Prose>
 
@@ -483,7 +484,13 @@ export default {
 
       <Prose>
         {
-          'Higher thresholds reduce or preserve the kept set. They do not guarantee higher precision. Consider scores .9/.8/.7 with labels 1/0/1. Threshold .7 keeps all three, precision 2/3; threshold .8 keeps the first two, precision 1/2. The removed low-score positive makes precision worse.'
+          'Higher thresholds reduce or preserve the kept set. They do not guarantee higher precision. In the figure, A, B and C score .9/.8/.7 with labels 1/0/1, and D sits at .35 with label 0. Threshold .7 keeps A, B and C: precision 2/3. Threshold .8 keeps A and B: precision 1/2. Removing the low-score positive C made precision worse.'
+        }
+      </Prose>
+
+      <Prose>
+        {
+          'Ranking is one question; calibration is another. The next figure holds two scored records: change the bins, then transform the scores, and watch which bin each record lands in.'
         }
       </Prose>
 
@@ -513,13 +520,13 @@ export default {
         {' and '}
         <code>{'LogisticRegression'}</code>
         {
-          " into one pipeline. A supplied deterministic vocabulary, identical tokenizer, raw term counts, smoothed IDF and L2 norm match the scratch features. For the installed lbfgs implementation, C=1/(nλ) matches mean cross-entropy plus λ||w||²/2. This conversion depends on the library's objective convention; copying C=.01 would not match λ=.01. Both routes leave the bias unpenalized."
+          " into one pipeline. A fixed deterministic vocabulary, identical tokenizer, raw term counts, smoothed IDF and L2 norm match the scratch features. For the installed lbfgs implementation, C=1/(nλ) matches mean cross-entropy plus λ||w||²/2. This conversion depends on the library's objective convention; copying C=.01 would not match λ=.01. Both routes leave the bias unpenalized."
         }
       </Prose>
 
       <Prose>
         {
-          'The main checks the authored four-record fit and an exact save/reload. Load pickle only from a trusted producer; this format can execute code. For the fitted lesson model, the scratch route also offers a simple JSON vocabulary/IDF/weight representation. Matching the converged objective and predictions does not mean the two optimizers followed the same steps.'
+          'Its main block checks the constructed four-record fit and an exact save/reload. Load pickle only from a trusted producer; this format can execute code. For the fitted lesson model, the scratch route also offers a simple JSON vocabulary/IDF/weight representation. Matching the converged objective and predictions does not mean the two optimizers followed the same steps.'
         }
       </Prose>
 
@@ -529,7 +536,7 @@ export default {
 
       <Prose>
         {
-          'We now replace four authored records with released web-prefix annotations while preserving the same feature, label, score and decision meanings. The question is deliberately narrow: how well does this small classifier reproduce those teacher labels on held-out source/duplicate groups?'
+          'We now replace four constructed records with released web-prefix annotations while keeping the same feature, label, score and decision meanings. The question is deliberately narrow: how well does this small classifier reproduce those teacher labels on held-out source/duplicate groups?'
         }
       </Prose>
 
@@ -552,11 +559,11 @@ export default {
       <Prose>
         {'Download the exact '}
         <a href={'/learn-code/data-curation-deduplication/curation_records.py'}>
-          {'curation_records.py'}
+          <FileName name={'curation_records.py'} />
         </a>
         {' and '}
         <a href={'/learn-code/data-curation-deduplication/lexical_dedup.py'}>
-          {'lexical_dedup.py'}
+          <FileName name={'lexical_dedup.py'} />
         </a>
         {' helpers into the program folder, or supply their directory with '}
         <code>{'--dedup-directory'}</code>
@@ -583,7 +590,7 @@ export default {
           {'python -B -X utf8 run_curator_study.py --data ./annotations --output ./curator-run'}
         </code>
         {
-          " with a new output directory. The driver writes versions, source hashes and the full prospective protocol before fitting, trains both routes, reloads the JSON model, saves all grid points and records the fixed final assessment. It requires the companion files rather than leaving an undefined model in a snippet. The page's controls inspect these saved results; they do not silently refit when a threshold is moved."
+          " with a new output directory. The driver writes versions, source hashes and the full prospective protocol before fitting, trains both routes, reloads the JSON model, saves all grid points and records the fixed final assessment. It requires the companion files rather than leaving an undefined model in a snippet. The page's controls inspect these saved results; they do not silently refit when a threshold is moved. The figure below draws all 424 final scores against their teacher labels; move the threshold to see what it keeps."
         }
       </Prose>
 
@@ -591,7 +598,7 @@ export default {
 
       <Prose>
         {
-          'The scratch fit converged in 777 steps. Scratch and library feature entries differ by at most about 2.22×10⁻¹⁶; predicted probabilities by about 1.88×10⁻⁸. Both choose threshold .10 from tuning. On 424 final rows they keep 71: 16 teacher positives and 55 negatives. They reject 12 positives and 341 negatives. Precision is 16/71≈.225352, recall 16/28≈.571429, and F1=32/99≈.323232. Final Brier loss is about .061299.'
+          'The scratch fit converged in 777 steps. Scratch and library feature entries differ by at most about 2.22×10⁻¹⁶; predicted probabilities by about 1.88×10⁻⁸. Both choose threshold .10 from tuning. On 424 final rows they keep 71: 16 teacher positives and 55 negatives. They reject 12 positives and 341 negatives. Precision is 16/71 ≈ .225352, recall 16/28 ≈ .571429, and F1 = 32/99 ≈ .323232. Final Brier loss is about .061299. The histogram shows why: every final score lies between about .075 and .117, so the threshold .10 cuts through the middle of both label groups, and all 424 records fall in the lowest calibration bin.'
         }
       </Prose>
 
@@ -603,9 +610,25 @@ export default {
 
       <Prose>
         {
-          "The constant baseline predicts 110/1,184≈.092905. That lies below the grid's lowest threshold .10, so every grid option keeps nothing; the tie rule chooses .90. Its final precision is undefined, recall/F1 zero and Brier about .062399. This exposes the grid's boundary as well as the baseline's lack of ranking ability. For context, a policy keeping all final records would have precision 28/424, recall 1 and F1=56/452. That is a direct descriptive count comparison, not a newly tuned model. Do not retrospectively change the frozen threshold grid to obtain a prettier result."
+          'Calibration asks a different question of the same saved scores. Choose a classifier to see which of the five bins its final predictions occupy.'
         }
       </Prose>
+
+      <CurationFigure id="C13B" />
+
+      <Prose>
+        {
+          "The constant baseline predicts 110/1,184 ≈ .092905. That lies below the grid's lowest threshold .10, so every grid option keeps nothing; the tie rule chooses .90. Its final precision is undefined, recall/F1 zero and Brier about .062399. This exposes the grid's boundary as well as the baseline's lack of ranking ability. For context, a policy keeping all final records would have precision 28/424, recall 1 and F1=56/452. That is a direct descriptive count comparison, not a newly tuned model. Do not retrospectively change the frozen threshold grid to obtain a prettier result."
+        }
+      </Prose>
+
+      <Prose>
+        {
+          'Each final record keeps its identifiers and saved scores. Step through them to see what a single decision rests on.'
+        }
+      </Prose>
+
+      <CurationFigure id="C13C" />
 
       <Prose>
         {
@@ -631,7 +654,7 @@ export default {
 
       <Prose>
         {
-          'For final CLS vector h, the readout is u=tanh(Wpool h+bpool), then s=wheadᵀu+bhead. The actual CPU program reconstructs both operations and compares them with the loaded forward output. The generic phrase “sequence classifier” alone would not tell us this pooling rule. Another encoder could use mean pooling or a different terminal position.'
+          'For final CLS vector h, the readout is '}<InlineMath>{String.raw`u=\tanh(W_{\text{pool}}h+b_{\text{pool}})`}</InlineMath>{', then '}<InlineMath>{String.raw`s=w_{\text{head}}^{\top}u+b_{\text{head}}`}</InlineMath>{'. The actual CPU program reconstructs both operations and compares them with the loaded forward output. The generic phrase “sequence classifier” alone would not tell us this pooling rule. Another encoder could use mean pooling or a different terminal position.'
         }
       </Prose>
 
@@ -669,19 +692,19 @@ export default {
         {' reuses the cache; '}
         <code>{'--input-jsonl'}</code>
         {
-          ' scores supplied full texts. Each result records characters, valid model-token count, input IDs, raw score and policy output. The first 1,000-character teacher prefix in our annotation experiment is a separate input convention; 512 model tokens do not mean 512 characters.'
+          ' scores full texts you provide. Each result records characters, valid model-token count, input IDs, raw score and policy output. The first 1,000-character teacher prefix in our annotation experiment is a separate input convention; 512 model tokens do not mean 512 characters.'
         }
       </Prose>
 
       <Prose>
         {
-          'Observed CPU scores on the three authored paragraphs are approximately 2.992705 for the pendulum explanation, −.250806 for repeated navigation and 1.176444 for the conjugate-gradient paragraph. Their integer scores are 3,0,1; only the pendulum survives. These are actual predictions, not independently adjudicated quality measurements. The technical paragraph is a useful rejected example: the rubric/model may favor accessible explanations over terse specialist statements. Inspect that distinction against the intended training task before deciding it is the right exclusion.'
+          'Observed CPU scores on the three constructed paragraphs are approximately 2.992705 for the pendulum explanation, −.250806 for repeated navigation and 1.176444 for the conjugate-gradient paragraph. Their integer scores are 3,0,1; only the pendulum survives. These are actual predictions, not independently adjudicated quality measurements. The technical paragraph is a useful rejected example: the rubric/model may favor accessible explanations over terse specialist statements. Inspect that distinction against the intended training task before deciding it is the right exclusion.'
         }
       </Prose>
 
       <Prose>
         {
-          'A released model evaluated on annotations used to train it is not an independent accuracy test. Our three authored inputs are a behavior inspection, not enough for a reliable population estimate either. Freeze a separate task-relevant evaluation set if choosing between curators. Keep original scores so a later threshold change can be audited without recomputing the model.'
+          'A released model evaluated on annotations used to train it is not an independent accuracy test. Our three constructed inputs are a behavior inspection, not enough for a reliable population estimate either. Freeze a separate task-relevant evaluation set if choosing between curators. Keep the raw scores so a later threshold change can be audited without recomputing the model.'
         }
       </Prose>
 
@@ -698,7 +721,7 @@ export default {
 
       <Prose>
         {
-          'In the constructed quality pass, the supplied scores for A/B/C/D are .85/.35/.9/.7. The repeated navigation C fails the repeated-character threshold. The catalogue B fails the score threshold. A and D remain. Those scores are deliberately supplied for the plumbing example; they are not the neural results in section 8. Loading the saved fitted linear model is an explicit alternative. Keeping model identity beside scores prevents an attractive diagram from quietly mixing different experiments.'
+          'In the constructed quality pass, the chosen scores for A/B/C/D are .85/.35/.9/.7. The repeated navigation C fails the repeated-character threshold. The catalogue B fails the score threshold. A and D remain. Those scores are deliberately chosen for the plumbing example; they are not the neural results in section 8. Loading the saved fitted linear model is an explicit alternative. Keeping model identity beside scores prevents an attractive diagram from quietly mixing different experiments.'
         }
       </Prose>
 
@@ -772,7 +795,7 @@ export default {
         {', smoothed by one, gives probabilities .1/.1/.3/.4/.1 for '}
         <code>{'[the, home, pendulum, energy, UNK]'}</code>
         {
-          '. For each word, log ptarget−log pgeneral measures evidence favoring the target reference. Sum those terms for the independent-word sequence model:'
+          '. For each word, '}<InlineMath>{String.raw`\log p_{\text{target}}-\log p_{\text{general}}`}</InlineMath>{' measures evidence favoring the target reference. Sum those terms for the independent-word sequence model:'
         }
       </Prose>
 
@@ -788,7 +811,7 @@ export default {
         {'For '}
         <code>{'pendulum energy'}</code>
         {
-          ', the terms are log 3.6 and log 2.4, total≈2.156403. Exponentiation gives a sequence density ratio 8.64. The mean log ratio is≈1.078201; exponentiating that gives a different, length-normalized score≈2.939388. Repeating the phrase doubles the total log ratio but leaves the mean unchanged. Name which quantity drives selection, especially when candidates have unequal lengths.'
+          ', the terms are log 3.6 and log 2.4, total≈2.156403. Exponentiation gives a sequence density ratio 8.64. The mean log ratio is ≈1.078201; exponentiating that gives a different, length-normalized score≈2.939388. Repeating the phrase doubles the total log ratio but leaves the mean unchanged. Name which quantity drives selection, especially when candidates have unequal lengths.'
         }
       </Prose>
 
@@ -800,13 +823,13 @@ export default {
 
       <Prose>
         {
-          'Density-ratio weighting is motivated by an importance-sampling identity: where general distribution G has positive support for target distribution T, E_G[(T/G)f]=E_T[f]. This statement concerns a specified pair of distributions and their exact ratio. Estimated text models, finite samples, weight clipping and selecting without replacement alter that setting. It is a reason to investigate weighting, not a guarantee that a word-model ratio recreates a desired training distribution.'
+          'Density-ratio weighting is motivated by an importance-sampling identity: where general distribution G has positive support for target distribution T, '}<InlineMath>{String.raw`\mathbb{E}_G[(T/G)f]=\mathbb{E}_T[f]`}</InlineMath>{'. This statement concerns a specified pair of distributions and their exact ratio. Estimated text models, finite samples, weight clipping and selecting without replacement alter that setting. It is a reason to investigate weighting, not a guarantee that a word-model ratio recreates a desired training distribution.'
         }
       </Prose>
 
       <Prose>
         {''}
-        <code>{'reference_selection.py'}</code>
+        <code><FileName name={'reference_selection.py'} /></code>
         {
           ' implements a stable weighted-without-replacement selection. For each record with log weight a, draw independent uniform u in (0,1) and give it key a−log(−log u); retain the largest k keys. This Gumbel/exponential-race construction makes successive selections proportional to remaining weights. It avoids '
         }
@@ -844,7 +867,7 @@ export default {
         {' and '}
         <code>{'combine_curators'}</code>
         {' functions are in '}
-        <code>{'curation_signals.py'}</code>
+        <code><FileName name={'curation_signals.py'} /></code>
         {'.'}
       </Prose>
 
@@ -884,7 +907,7 @@ export default {
 
       <Prose>
         {
-          "Distilling a teacher into a smaller curator has a separate ledger. Labelling n records costs n Cteacher; scoring N records with the student costs N Cstudent, plus the student's training cost F. Direct teacher scoring costs N Cteacher. The student route saves work when F+n Cteacher+N Cstudent<N Cteacher, subject to its prediction quality being adequate. A positive crossover requires Cteacher>Cstudent. There is no compute saving from a cheaper proxy that removes the data the downstream model needs."
+          'Distilling a teacher into a smaller curator has a separate ledger. Labelling n records costs '}<InlineMath>{String.raw`nC_{\text{teacher}}`}</InlineMath>{'; scoring N records with the student costs '}<InlineMath>{String.raw`NC_{\text{student}}`}</InlineMath>{', plus the student\'s training cost F. Direct teacher scoring costs '}<InlineMath>{String.raw`NC_{\text{teacher}}`}</InlineMath>{'. The student route saves work when '}<InlineMath>{String.raw`F+nC_{\text{teacher}}+NC_{\text{student}}<NC_{\text{teacher}}`}</InlineMath>{', subject to its prediction quality being adequate. A positive crossover requires '}<InlineMath>{String.raw`C_{\text{teacher}}>C_{\text{student}}`}</InlineMath>{'. For example, with teacher cost 20 per record, student cost 2, 50 teacher labels and fitting cost 200, the student route costs 1,200 + 2N against 20N, so it is cheaper once N > 1,200/18 ≈ 66.7: from 67 records on. There is no compute saving from a cheaper proxy that removes the data the downstream model needs.'
         }
       </Prose>
 
@@ -921,7 +944,7 @@ export default {
 
       <Prose>
         {
-          'Now consider a constructed equal-budget example. A raw pool contains 1,000 unique training targets; filtering leaves 250. A 1,000-target training budget covers the retained pool four times if a loader cycles without replacement each pass. With uniform replacement, expected distinct retained targets are 250[1−(249/250)^1000], slightly below 250. The exposures differ even though the total processed-target count is the same. Revisit '
+          'Now consider a constructed equal-budget example. A raw pool contains 1,000 unique training targets; filtering leaves 250. A 1,000-target training budget covers the retained pool four times if a loader cycles without replacement each pass. With uniform replacement, expected distinct retained targets are '}<InlineMath>{String.raw`250[1-(249/250)^{1000}]\approx 245.5`}</InlineMath>{', slightly below 250. The exposures differ even though the total processed-target count is the same. Revisit '
         }
         <a
           href={
@@ -953,31 +976,19 @@ export default {
           <Prose>
             {''}
             <strong>{'Change the repeated line.'}</strong>
-            {' Normalize '}
-            <code>{'xx'}</code>
-            {', '}
-            <code>{'abcd'}</code>
-            {', '}
-            <code>{'xx'}</code>
-            {', '}
-            <code>{'xx'}</code>
             {
-              ' under our rule. Find duplicate-line incidence and duplicate-character share. What changes if every '
+              ' A four-line document holds two copies of one line L and two different lines of three characters each. The second copy of L has a doubled interior space and a trailing tab; after normalization L has a characters. Find the duplicate-line incidence and the duplicate-character share as a function of a. Can the share ever exceed .5?'
             }
-            <code>{'xx'}</code>
-            {' becomes '}
-            <code>{'zzzz'}</code>
-            {'?'}
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'exclude the first occurrence from the duplicate numerator.'}</Prose>
+            <Prose>{'normalize first; the first copy of L counts in the denominator but not in the numerator.'}</Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'two of four occurrences are additional, incidence 1/2. Their four characters are among ten total, share 2/5. Lengthening the repeated line gives eight duplicate characters among sixteen, share 1/2; incidence stays 1/2. A threshold comparing characters with lines would not be a fraction of either object.'
+                'normalization collapses the doubled space and drops the tab, so both copies are the same line. One of four occurrences is additional: incidence 1/4 for every a. The share is a/(2a + 6): 3/12 = 1/4 when a = 3 and 10/26 ≈ .385 when a = 10. Because the first copy always sits in the denominator, a/(2a + 6) stays below 1/2 however long L gets, so this document always passes the “at most .5” rule. A third copy changes that: 2a/(3a + 6) exceeds 1/2 once a > 6. A count ratio and a mass ratio still answer different questions.'
               }
             </Prose>
           </details>
@@ -1018,7 +1029,7 @@ export default {
             {', '}
             <code>{'b c'}</code>
             {
-              '. Find IDF for a. Separately, a supplied feature x=[1,0], w=[0,1], b=0, y=1 uses λ=.2 and η=.1. Update w and b.'
+              '. Find IDF for a. Separately, a feature x=[1,0], w=[0,1], b=0, y=1 uses λ=.2 and η=.1. Update w and b.'
             }
           </Prose>
           <details>
@@ -1033,7 +1044,7 @@ export default {
             <summary>Worked solution</summary>
             <Prose>
               {
-                "a occurs in two documents, so idf(a)=1+log(4/3). For the supplied feature, z=0 and p=.5. Data gradient is [−.5,0]; penalty adds [0,.2], giving [−.5,.2]. New w=[.05,.98] and b=.05. The second coordinate moves even though this example's second feature is zero because its weight is regularized. These supplied x values are a separate gradient fixture, not a claim about the preceding TF-IDF row."
+                "a occurs in two documents, so idf(a) = 1 + log(4/3). For this feature, z=0 and p=.5. Data gradient is [−.5,0]; penalty adds [0,.2], giving [−.5,.2]. New w=[.05,.98] and b=.05. The second coordinate moves even though this example's second feature is zero because its weight is regularized. These x values are a separate gradient example, not the preceding TF-IDF row."
               }
             </Prose>
           </details>
@@ -1044,18 +1055,18 @@ export default {
             {''}
             <strong>{'Resolve a score tie.'}</strong>
             {
-              ' Scores are Z:.6, A:.6, M:.4. Compare exact k=1 with threshold .6 under ID-ascending ties.'
+              ' Four forum threads score R:.7, K:.7, F:.7 and T:.9. Compare exact k=2 with threshold .7 under ID-ascending ties.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'an exact count can split a tied score group.'}</Prose>
+            <Prose>{'sort by score, then by ID, and see where the second slot falls.'}</Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'exact-k selects A only; threshold keeps A and Z. Sorting alone does not establish whether the difference is meaningful. A policy must declare how ties and the target count interact.'
+                'the ranked order is T, then the tied F, K, R in ID order. Exact k=2 keeps T and F; threshold .7 keeps all four. Both policies “keep the top scores”, yet they differ by two records. Sorting alone does not establish whether the difference is meaningful. A policy must declare how ties and the target count interact.'
               }
             </Prose>
           </details>
@@ -1066,18 +1077,18 @@ export default {
             {''}
             <strong>{'Raise a threshold and lose precision.'}</strong>
             {
-              ' Labels in score order are [1,1,0,1] with scores [.95,.8,.75,.7]. Compute precision/recall at thresholds .7 and .75.'
+              ' Five lecture transcripts, in score order, have scores [.93,.74,.68,.61,.52] and labels [0,1,0,1,1]. Compute precision and recall at thresholds .55 and .65.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{"identify the removed record's label."}</Prose>
+            <Prose>{'list the labels of the records each threshold removes.'}</Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'at .7, TP 3 / FP 1 / FN 0, precision 3/4 and recall 1. At .75, TP 2 / FP 1 / FN 1, precision 2/3 and recall 2/3. A higher cutoff removed a positive while retaining the negative. Set inclusion is monotone; precision need not be.'
+                'at .55 the first four are kept: TP 2 / FP 2 / FN 1, precision 1/2 and recall 2/3. At .65 the first three are kept: TP 1 / FP 2 / FN 2, precision 1/3 and recall 1/3. The higher cutoff removed a positive (.61) and kept both negatives above it. Set inclusion is monotone; precision need not be.'
               }
             </Prose>
           </details>
@@ -1110,18 +1121,18 @@ export default {
             {''}
             <strong>{'Keep ranking while changing calibration.'}</strong>
             {
-              ' Two records have probabilities [.8,.4] and labels [1,0]. Square the probabilities. Compare ordering and Brier loss.'
+              ' Three recipe pages have probabilities [.64,.25,.04] and labels [1,0,1]. Replace each probability by its square root. Compare ordering and Brier loss.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'Brier averages the squared error against the labels.'}</Prose>
+            <Prose>{'Brier averages the squared error against the labels; the square root is increasing on [0,1].'}</Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                "ordering is unchanged. Original Brier=(.2²+.4²)/2=.1. Squared scores [.64,.16] give (.36²+.16²)/2=.0776. The transform improves this two-record value but need not help another labelled set or preserve a threshold's retained set. It is not a universal calibration method."
+                "the square roots [.8,.5,.2] keep the same order. Before: (.36² + .25² + .96²)/3 = 1.1137/3 ≈ .371233. After: (.2² + .5² + .8²)/3 = .93/3 = .31. The transform improves this three-record value but need not help another labelled set or preserve a threshold's kept set. It is not a universal calibration method."
               }
             </Prose>
           </details>
@@ -1132,7 +1143,7 @@ export default {
             {''}
             <strong>{'Find the student-cost crossover.'}</strong>
             {
-              ' Teacher cost is 20 units per record, student cost 2, teacher labels 50 records and fitting costs 200 units. When does the student route cost less than direct scoring?'
+              ' Teacher cost is 15 units per record, student cost 3, the teacher labels 80 records and fitting costs 600 units. When does the student route cost less than direct teacher scoring?'
             }
           </Prose>
           <details>
@@ -1143,7 +1154,7 @@ export default {
             <summary>Worked solution</summary>
             <Prose>
               {
-                '1200+2N<20N, so N>1200/18≈66.667. For integer N, 67 is the first cheaper case under this accounting. If collection/fit costs or score quality differ, the decision changes; the arithmetic itself does not establish adequate predictions.'
+                '600 + 80 × 15 + 3N < 15N, so 1,800 + 3N < 15N and N > 150. At exactly 150 the two routes cost the same, so 151 is the first cheaper case under this accounting. If collection/fit costs or score quality differ, the decision changes; the arithmetic itself does not establish adequate predictions.'
               }
             </Prose>
           </details>
@@ -1161,7 +1172,7 @@ export default {
             <summary>Hint</summary>
             <Prose>
               {
-                'first count retained records, then sum their byte lengths; each numerator needs its own original total.'
+                'first count retained records, then sum their byte lengths; each numerator needs its own starting total.'
               }
             </Prose>
           </details>
@@ -1228,7 +1239,7 @@ export default {
             {''}
             <strong>{'Inspect a rejected specialist paragraph.'}</strong>
             {
-              ' The supplied neural curator gives the conjugate-gradient example integer 1. Propose an auditable response without relabelling that number as truth.'
+              ' The released neural curator gives the conjugate-gradient example integer 1. Propose an auditable response without relabelling that number as truth.'
             }
           </Prose>
           <details>

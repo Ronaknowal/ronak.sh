@@ -1,0 +1,3485 @@
+{
+ "width": 390,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "i": 0,
+   "fig": "Output head and prefix feedback",
+   "label": "Selected outputdoorwindow",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 133,
+    "k": "svg.",
+    "own": true,
+    "txt": "Prefix to model to hidden vector to vocabulary pro"
+   },
+   "far": []
+  },
+  {
+   "i": 1,
+   "fig": "Output head and prefix feedback",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 2,
+   "fig": "Probability mass and intervals",
+   "label": "DistributionRecurring rowPeakedFlatAll masked",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 14,
+   "worst": {
+    "gap": 1462,
+    "k": "DIV.decoding-bar-row",
+    "own": true,
+    "txt": "door0.9"
+   },
+   "far": [
+    {
+     "gap": 1462,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "door0.9"
+    },
+    {
+     "gap": 1110,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "door0.2"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "fig": "Probability mass and intervals",
+   "label": "Inspect candidate0: door1: window2: garden3: river",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 7,
+   "worst": {
+    "gap": 1062,
+    "k": "DIV.decoding-bar-row",
+    "own": true,
+    "txt": "garden0.125"
+   },
+   "far": [
+    {
+     "gap": 1062,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "garden0.125"
+    },
+    {
+     "gap": 956,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "river0.0625"
+    },
+    {
+     "gap": 851,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "EOS0.0625"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "fig": "Probability mass and intervals",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 5,
+   "fig": "Categorical draw",
+   "label": "Uniform draw: 0.72",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 766,
+    "k": "svg.",
+    "own": true,
+    "txt": "Probability intervals between zero and one"
+   },
+   "far": [
+    {
+     "gap": 766,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability intervals between zero and one"
+    },
+    {
+     "gap": 766,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability intervals between zero and one"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "fig": "Categorical draw",
+   "label": "Advance seeded draw",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 878,
+    "k": "svg.",
+    "own": true,
+    "txt": "Probability intervals between zero and one"
+   },
+   "far": [
+    {
+     "gap": 878,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability intervals between zero and one"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "fig": "Categorical draw",
+   "label": "Boundary 0.5",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1018,
+    "k": "svg.",
+    "own": true,
+    "txt": "Probability intervals between zero and one"
+   },
+   "far": [
+    {
+     "gap": 1018,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability intervals between zero and one"
+    },
+    {
+     "gap": 686,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "window0.25"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "fig": "Categorical draw",
+   "label": "EOS interval",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1130,
+    "k": "svg.",
+    "own": true,
+    "txt": "Probability intervals between zero and one"
+   },
+   "far": [
+    {
+     "gap": 1130,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability intervals between zero and one"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "fig": "Categorical draw",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1242,
+    "k": "svg.",
+    "own": true,
+    "txt": "Probability intervals between zero and one"
+   },
+   "far": [
+    {
+     "gap": 1242,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability intervals between zero and one"
+    },
+    {
+     "gap": 910,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "window0.25"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "fig": "Conditional prefix branch",
+   "label": "First tokendoorwindowEOS",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 438,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "Active prefix: Alice reached the window. Next call"
+   },
+   "far": []
+  },
+  {
+   "i": 11,
+   "fig": "Conditional prefix branch",
+   "label": "Second tokendoorwindowgardenriverEOS",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 12,
+   "fig": "Conditional prefix branch",
+   "label": "Emitted steps: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 459,
+    "k": "svg.",
+    "own": true,
+    "txt": "A branching prefix tree"
+   },
+   "far": []
+  },
+  {
+   "i": 13,
+   "fig": "Conditional prefix branch",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 14,
+   "fig": "Greedy and globally best paths",
+   "label": "Highlighted routeLocal greedyBest completed path",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 133,
+    "k": "svg.",
+    "own": true,
+    "txt": "Complete probability tree"
+   },
+   "far": []
+  },
+  {
+   "i": 15,
+   "fig": "Greedy and globally best paths",
+   "label": "Trace depth: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 296,
+    "k": "svg.",
+    "own": true,
+    "txt": "Complete probability tree"
+   },
+   "far": []
+  },
+  {
+   "i": 16,
+   "fig": "Greedy and globally best paths",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 17,
+   "fig": "Temperature and fixed candidate identities",
+   "label": "Temperature: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 47,
+   "worst": {
+    "gap": 646,
+    "k": "P.",
+    "own": true,
+    "txt": "Current T=0.1 · common axis 0–1"
+   },
+   "far": [
+    {
+     "gap": 646,
+     "k": "P.",
+     "own": true,
+     "txt": "Current T=0.1 · common axis 0–1"
+    },
+    {
+     "gap": 646,
+     "k": "P.",
+     "own": true,
+     "txt": "Current T=3 · common axis 0–1"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "fig": "Temperature and fixed candidate identities",
+   "label": "MaximumUniqueTwo tied maxima",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 81,
+   "worst": {
+    "gap": 2641,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "0.47761"
+   },
+   "far": [
+    {
+     "gap": 2594,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "door0.47761"
+    },
+    {
+     "gap": 2594,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2594,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2641,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.47761"
+    },
+    {
+     "gap": 2489,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "window0.47761"
+    },
+    {
+     "gap": 2489,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2489,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2535,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.47761"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "fig": "Temperature and fixed candidate identities",
+   "label": "DecisionSampleGreedy",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 972,
+    "k": "P.",
+    "own": true,
+    "txt": "Greedy decision q · common axis 0–1"
+   },
+   "far": [
+    {
+     "gap": 972,
+     "k": "P.",
+     "own": true,
+     "txt": "Greedy decision q · common axis 0–1"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "fig": "Temperature and fixed candidate identities",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 21,
+   "fig": "Entropy versus positive temperature",
+   "label": "Temperature: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 47,
+   "worst": {
+    "gap": 766,
+    "k": "svg.",
+    "own": true,
+    "txt": "entropy H, nats versus temperature T"
+   },
+   "far": [
+    {
+     "gap": 766,
+     "k": "svg.",
+     "own": true,
+     "txt": "entropy H, nats versus temperature T"
+    },
+    {
+     "gap": 766,
+     "k": "svg.",
+     "own": true,
+     "txt": "entropy H, nats versus temperature T"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "fig": "Entropy versus positive temperature",
+   "label": "MaximumUniqueTwo tied maxima",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 22,
+   "worst": {
+    "gap": 929,
+    "k": "svg.",
+    "own": true,
+    "txt": "entropy H, nats versus temperature T"
+   },
+   "far": [
+    {
+     "gap": 929,
+     "k": "svg.",
+     "own": true,
+     "txt": "entropy H, nats versus temperature T"
+    },
+    {
+     "gap": 704,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "door0.4"
+    },
+    {
+     "gap": 704,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 704,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 750,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.4"
+    },
+    {
+     "gap": 644,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.4"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "fig": "Entropy versus positive temperature",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 24,
+   "fig": "Rank threshold and ties",
+   "label": "Requested k: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 449,
+    "k": "svg.",
+    "own": true,
+    "txt": "Original IDs connect to sorted ranks, retained mas"
+   },
+   "far": []
+  },
+  {
+   "i": 25,
+   "fig": "Rank threshold and ties",
+   "label": "Rowbasepeakedflat",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 613,
+    "k": "svg.",
+    "own": true,
+    "txt": "Original IDs connect to sorted ranks, retained mas"
+   },
+   "far": []
+  },
+  {
+   "i": 26,
+   "fig": "Rank threshold and ties",
+   "label": "Tie policyKeep kth-score tiesExactly k, ID tie bre",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 27,
+   "fig": "Rank threshold and ties",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 28,
+   "fig": "Nucleus cumulative crossing",
+   "label": "Target mass: 0.8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 9,
+   "worst": {
+    "gap": 1089,
+    "k": "svg.",
+    "own": true,
+    "txt": "Original IDs connect to sorted ranks, retained mas"
+   },
+   "far": [
+    {
+     "gap": 1089,
+     "k": "svg.",
+     "own": true,
+     "txt": "Original IDs connect to sorted ranks, retained mas"
+    },
+    {
+     "gap": 757,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Retained mass 0.5; 1 survivors. Normalize only ret"
+    },
+    {
+     "gap": 1089,
+     "k": "svg.",
+     "own": true,
+     "txt": "Original IDs connect to sorted ranks, retained mas"
+    },
+    {
+     "gap": 757,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Retained mass 1; 5 survivors. Normalize only retai"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "fig": "Nucleus cumulative crossing",
+   "label": "0.5",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1201,
+    "k": "svg.",
+    "own": true,
+    "txt": "Original IDs connect to sorted ranks, retained mas"
+   },
+   "far": [
+    {
+     "gap": 1201,
+     "k": "svg.",
+     "own": true,
+     "txt": "Original IDs connect to sorted ranks, retained mas"
+    },
+    {
+     "gap": 869,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Retained mass 0.5; 1 survivors. Normalize only ret"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "fig": "Nucleus cumulative crossing",
+   "label": "0.75",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1253,
+    "k": "svg.",
+    "own": true,
+    "txt": "Original IDs connect to sorted ranks, retained mas"
+   },
+   "far": [
+    {
+     "gap": 1253,
+     "k": "svg.",
+     "own": true,
+     "txt": "Original IDs connect to sorted ranks, retained mas"
+    },
+    {
+     "gap": 869,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Retained mass 0.75; 2 survivors. Normalize only re"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "fig": "Nucleus cumulative crossing",
+   "label": "0.8",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 981,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "Retained mass 0.875; 3 survivors. Normalize only r"
+   },
+   "far": [
+    {
+     "gap": 981,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Retained mass 0.875; 3 survivors. Normalize only r"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "fig": "Nucleus cumulative crossing",
+   "label": "1",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 1312,
+    "k": "svg.",
+    "own": true,
+    "txt": "Original IDs connect to sorted ranks, retained mas"
+   },
+   "far": [
+    {
+     "gap": 1312,
+     "k": "svg.",
+     "own": true,
+     "txt": "Original IDs connect to sorted ranks, retained mas"
+    },
+    {
+     "gap": 981,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Retained mass 1; 5 survivors. Normalize only retai"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "fig": "Nucleus cumulative crossing",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 981,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "Retained mass 0.875; 3 survivors. Normalize only r"
+   },
+   "far": [
+    {
+     "gap": 981,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Retained mass 0.875; 3 survivors. Normalize only r"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "fig": "Adaptive nucleus size",
+   "label": "Shared target mass: 0.8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 10,
+   "worst": {
+    "gap": 2066,
+    "k": "P.",
+    "own": true,
+    "txt": "Peaked q: 5 survivors · common axis 0–1"
+   },
+   "far": [
+    {
+     "gap": 1579,
+     "k": "P.",
+     "own": true,
+     "txt": "Crossing mass 0.9 ≥ 0.05"
+    },
+    {
+     "gap": 792,
+     "k": "P.",
+     "own": true,
+     "txt": "Flat q: 1 survivors · common axis 0–1"
+    },
+    {
+     "gap": 2066,
+     "k": "P.",
+     "own": true,
+     "txt": "Peaked q: 5 survivors · common axis 0–1"
+    },
+    {
+     "gap": 1486,
+     "k": "P.",
+     "own": true,
+     "txt": "Crossing mass 1 ≥ 1"
+    },
+    {
+     "gap": 699,
+     "k": "P.",
+     "own": true,
+     "txt": "Flat q: 5 survivors · common axis 0–1"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "fig": "Adaptive nucleus size",
+   "label": "0.95",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 18,
+   "worst": {
+    "gap": 2271,
+    "k": "P.",
+    "own": true,
+    "txt": "Peaked q: 3 survivors · common axis 0–1"
+   },
+   "far": [
+    {
+     "gap": 2271,
+     "k": "P.",
+     "own": true,
+     "txt": "Peaked q: 3 survivors · common axis 0–1"
+    },
+    {
+     "gap": 2166,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "door0.92784"
+    },
+    {
+     "gap": 2166,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2166,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2212,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.92784"
+    },
+    {
+     "gap": 2060,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "window0.04124"
+    },
+    {
+     "gap": 2060,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2060,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "fig": "Adaptive nucleus size",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 13,
+   "worst": {
+    "gap": 2324,
+    "k": "P.",
+    "own": true,
+    "txt": "Peaked q: 1 survivors · common axis 0–1"
+   },
+   "far": [
+    {
+     "gap": 2324,
+     "k": "P.",
+     "own": true,
+     "txt": "Peaked q: 1 survivors · common axis 0–1"
+    },
+    {
+     "gap": 2218,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "door1"
+    },
+    {
+     "gap": 2218,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2218,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2265,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1"
+    },
+    {
+     "gap": 2113,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "window0"
+    },
+    {
+     "gap": 1691,
+     "k": "P.",
+     "own": true,
+     "txt": "Crossing mass 0.9 ≥ 0.8"
+    },
+    {
+     "gap": 904,
+     "k": "P.",
+     "own": true,
+     "txt": "Flat q: 4 survivors · common axis 0–1"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "fig": "Relative peak cutoff",
+   "label": "Peak fraction m: 0.25",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 1969,
+    "k": "P.",
+    "own": true,
+    "txt": "Original p; cutoff 0 = 0 × 0.5 · common axis 0–1"
+   },
+   "far": [
+    {
+     "gap": 1969,
+     "k": "P.",
+     "own": true,
+     "txt": "Original p; cutoff 0 = 0 × 0.5 · common axis 0–1"
+    },
+    {
+     "gap": 766,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability and relative threshold"
+    },
+    {
+     "gap": 1969,
+     "k": "P.",
+     "own": true,
+     "txt": "Original p; cutoff 0.5 = 1 × 0.5 · common axis 0–1"
+    },
+    {
+     "gap": 766,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability and relative threshold"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "fig": "Relative peak cutoff",
+   "label": "Rowbasepeakedflat",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 2132,
+    "k": "P.",
+    "own": true,
+    "txt": "Original p; cutoff 0.225 = 0.25 × 0.9 · common axi"
+   },
+   "far": [
+    {
+     "gap": 2132,
+     "k": "P.",
+     "own": true,
+     "txt": "Original p; cutoff 0.225 = 0.25 × 0.9 · common axi"
+    },
+    {
+     "gap": 929,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability and relative threshold"
+    },
+    {
+     "gap": 2132,
+     "k": "P.",
+     "own": true,
+     "txt": "Original p; cutoff 0.05 = 0.25 × 0.2 · common axis"
+    },
+    {
+     "gap": 929,
+     "k": "svg.",
+     "own": true,
+     "txt": "Probability and relative threshold"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "fig": "Relative peak cutoff",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 40,
+   "fig": "Noncommuting filter order",
+   "label": "ChainTemperature / min-p orderTop-k then top-p",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 6,
+   "worst": {
+    "gap": 1574,
+    "k": "SPAN.decoding-token",
+    "own": true,
+    "txt": "top-k 3"
+   },
+   "far": [
+    {
+     "gap": 1486,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "p→top-k 3→top-p 0.8"
+    },
+    {
+     "gap": 1574,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "top-k 3"
+    },
+    {
+     "gap": 1486,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "top-p 0.8"
+    },
+    {
+     "gap": 1380,
+     "k": "P.",
+     "own": true,
+     "txt": "Normalized after top-k · common axis 0–1"
+    },
+    {
+     "gap": 646,
+     "k": "P.",
+     "own": true,
+     "txt": "Then nucleus on current row · common axis 0–1"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "fig": "Noncommuting filter order",
+   "label": "Temperature: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 89,
+   "worst": {
+    "gap": 3112,
+    "k": "SPAN.decoding-token",
+    "own": true,
+    "txt": "T 0.1"
+   },
+   "far": [
+    {
+     "gap": 3024,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "p→T 0.1→min-p 0.3"
+    },
+    {
+     "gap": 3112,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "T 0.1"
+    },
+    {
+     "gap": 2813,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "door0.99902"
+    },
+    {
+     "gap": 2813,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2813,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2859,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.99902"
+    },
+    {
+     "gap": 2707,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "window0.00098"
+    },
+    {
+     "gap": 2707,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "fig": "Noncommuting filter order",
+   "label": "Peak fraction: 0.3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 14,
+   "worst": {
+    "gap": 3187,
+    "k": "DIV.decoding-token-row",
+    "own": true,
+    "txt": "p→T 2→min-p 0"
+   },
+   "far": [
+    {
+     "gap": 3187,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "p→T 2→min-p 0"
+    },
+    {
+     "gap": 3187,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "min-p 0"
+    },
+    {
+     "gap": 2448,
+     "k": "P.",
+     "own": true,
+     "txt": "Then cutoff 0 → q · common axis 0–1"
+    },
+    {
+     "gap": 1711,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "p→min-p 0→T 2"
+    },
+    {
+     "gap": 1800,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "min-p 0"
+    },
+    {
+     "gap": 1606,
+     "k": "P.",
+     "own": true,
+     "txt": "After cutoff 0 · common axis 0–1"
+    },
+    {
+     "gap": 3187,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "p→T 2→min-p 1"
+    },
+    {
+     "gap": 3187,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "min-p 1"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "fig": "Noncommuting filter order",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 44,
+   "fig": "Surprisal and alternative filters",
+   "label": "Ruletypicalepsiloneta",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 27,
+   "worst": {
+    "gap": 1179,
+    "k": "P.",
+    "own": true,
+    "txt": "epsilon cutoff 0.25 · common axis 0–1"
+   },
+   "far": [
+    {
+     "gap": 1179,
+     "k": "P.",
+     "own": true,
+     "txt": "epsilon cutoff 0.25 · common axis 0–1"
+    },
+    {
+     "gap": 1073,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "ID 00.4"
+    },
+    {
+     "gap": 1073,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1073,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1120,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.4"
+    },
+    {
+     "gap": 968,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "ID 10.3"
+    },
+    {
+     "gap": 862,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "ID 20.2"
+    },
+    {
+     "gap": 757,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "ID 30.1"
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "fig": "Surprisal and alternative filters",
+   "label": "Typical mass: 0.25",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 8,
+   "worst": {
+    "gap": 502,
+    "k": "TR.",
+    "own": true,
+    "txt": "00.40.916290.36356yes0.4"
+   },
+   "far": []
+  },
+  {
+   "i": 46,
+   "fig": "Surprisal and alternative filters",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 47,
+   "fig": "Signed repetition and additive bias",
+   "label": "Penalty r: 1.2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 39,
+   "worst": {
+    "gap": 1633,
+    "k": "TR.",
+    "own": true,
+    "txt": "02yes÷ 0.541.5"
+   },
+   "far": [
+    {
+     "gap": 1495,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "IDraw zseen?operationnew zbias path z02yes÷ 0.541."
+    },
+    {
+     "gap": 1633,
+     "k": "TR.",
+     "own": true,
+     "txt": "02yes÷ 0.541.5"
+    },
+    {
+     "gap": 1633,
+     "k": "TD.",
+     "own": true,
+     "txt": "÷ 0.5"
+    },
+    {
+     "gap": 1496,
+     "k": "TR.",
+     "own": true,
+     "txt": "2-1yes× 0.5-0.5-1"
+    },
+    {
+     "gap": 1496,
+     "k": "TD.",
+     "own": true,
+     "txt": "× 0.5"
+    },
+    {
+     "gap": 1496,
+     "k": "TD.",
+     "own": true,
+     "txt": "-0.5"
+    },
+    {
+     "gap": 800,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "ID 00.9426"
+    },
+    {
+     "gap": 800,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "fig": "Signed repetition and additive bias",
+   "label": "Common shift: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 47,
+   "worst": {
+    "gap": 1796,
+    "k": "TR.",
+    "own": true,
+    "txt": "0-1yes× 1.2-1.2-1.5"
+   },
+   "far": [
+    {
+     "gap": 1659,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "IDraw zseen?operationnew zbias path z0-1yes× 1.2-1"
+    },
+    {
+     "gap": 1796,
+     "k": "TR.",
+     "own": true,
+     "txt": "0-1yes× 1.2-1.2-1.5"
+    },
+    {
+     "gap": 1796,
+     "k": "TD.",
+     "own": true,
+     "txt": "-1.5"
+    },
+    {
+     "gap": 1728,
+     "k": "TR.",
+     "own": true,
+     "txt": "1-2nounchanged-2-2"
+    },
+    {
+     "gap": 1728,
+     "k": "TD.",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 1728,
+     "k": "TD.",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 1728,
+     "k": "TD.",
+     "own": true,
+     "txt": "-2"
+    },
+    {
+     "gap": 1659,
+     "k": "TR.",
+     "own": true,
+     "txt": "2-4yes× 1.2-4.8-4"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "fig": "Signed repetition and additive bias",
+   "label": "Seen IDs0 and 2AllNone",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 22,
+   "worst": {
+    "gap": 1960,
+    "k": "TR.",
+    "own": true,
+    "txt": "02nounchanged21.5"
+   },
+   "far": [
+    {
+     "gap": 1822,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "IDraw zseen?operationnew zbias path z02yes÷ 1.21.6"
+    },
+    {
+     "gap": 1891,
+     "k": "TR.",
+     "own": true,
+     "txt": "11yes÷ 1.20.833331"
+    },
+    {
+     "gap": 1891,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.83333"
+    },
+    {
+     "gap": 1126,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "ID 00.67047"
+    },
+    {
+     "gap": 1126,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1126,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1172,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.67047"
+    },
+    {
+     "gap": 1020,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "ID 10.29139"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "fig": "Signed repetition and additive bias",
+   "label": "Bias on ID 0: -0.5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 31,
+   "worst": {
+    "gap": 2123,
+    "k": "TR.",
+    "own": true,
+    "txt": "02yes÷ 1.21.66667-1"
+   },
+   "far": [
+    {
+     "gap": 1985,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "IDraw zseen?operationnew zbias path z02yes÷ 1.21.6"
+    },
+    {
+     "gap": 2123,
+     "k": "TR.",
+     "own": true,
+     "txt": "02yes÷ 1.21.66667-1"
+    },
+    {
+     "gap": 819,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "ID 00.10651"
+    },
+    {
+     "gap": 819,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 819,
+     "k": "SPAN.decoding-bar-fill",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 865,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.10651"
+    },
+    {
+     "gap": 713,
+     "k": "DIV.decoding-bar-row",
+     "own": true,
+     "txt": "ID 10.78699"
+    },
+    {
+     "gap": 713,
+     "k": "SPAN.decoding-bar-track",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "fig": "Signed repetition and additive bias",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 52,
+   "fig": "History suffix lookup",
+   "label": "History fixtureNew York NewEmpty historyUnmatched ",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 42,
+   "worst": {
+    "gap": 1548,
+    "k": "SPAN.decoding-token",
+    "own": true,
+    "txt": "New"
+   },
+   "far": [
+    {
+     "gap": 1391,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "empty history"
+    },
+    {
+     "gap": 1391,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "empty history"
+    },
+    {
+     "gap": 1009,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "Prefix keyPreviously observed next IDsnonenone"
+    },
+    {
+     "gap": 1009,
+     "k": "TR.",
+     "own": true,
+     "txt": "nonenone"
+    },
+    {
+     "gap": 1009,
+     "k": "TD.",
+     "own": true,
+     "txt": "none"
+    },
+    {
+     "gap": 1009,
+     "k": "TD.",
+     "own": true,
+     "txt": "none"
+    },
+    {
+     "gap": 922,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "current suffix: empty"
+    },
+    {
+     "gap": 760,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "lookup bans: none"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "fig": "History suffix lookup",
+   "label": "n-gram length: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 31,
+   "worst": {
+    "gap": 1230,
+    "k": "TABLE.decoding-table",
+    "own": true,
+    "txt": "Prefix keyPreviously observed next IDsempty prefix"
+   },
+   "far": [
+    {
+     "gap": 1230,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "Prefix keyPreviously observed next IDsempty prefix"
+    },
+    {
+     "gap": 1230,
+     "k": "TR.",
+     "own": true,
+     "txt": "empty prefixNew, York"
+    },
+    {
+     "gap": 1230,
+     "k": "TD.",
+     "own": true,
+     "txt": "empty prefix"
+    },
+    {
+     "gap": 1230,
+     "k": "TD.",
+     "own": true,
+     "txt": "New, York"
+    },
+    {
+     "gap": 704,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "current suffix: empty→lookup bans: New, York→norma"
+    },
+    {
+     "gap": 1143,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "current suffix: empty"
+    },
+    {
+     "gap": 923,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "lookup bans: New, York"
+    },
+    {
+     "gap": 704,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "normalize remaining mass 0.25"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "fig": "History suffix lookup",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 55,
+   "fig": "Token and character stopping boundary",
+   "label": "Fixtures | to | ppedOld stop | atGenuine EOSGenera",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 50,
+   "worst": {
+    "gap": 882,
+    "k": "DIV.decoding-token-row",
+    "own": true,
+    "txt": "stop→ at"
+   },
+   "far": [
+    {
+     "gap": 882,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "stop→ at"
+    },
+    {
+     "gap": 882,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "stop"
+    },
+    {
+     "gap": 882,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": " at"
+    },
+    {
+     "gap": 882,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "hello→EOS"
+    },
+    {
+     "gap": 882,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "hello"
+    },
+    {
+     "gap": 882,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "EOS"
+    },
+    {
+     "gap": 882,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "hello→ world"
+    },
+    {
+     "gap": 882,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": " world"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "fig": "Token and character stopping boundary",
+   "label": "Emitted tokens: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 28,
+   "worst": {
+    "gap": 1117,
+    "k": "DIV.decoding-token-row",
+    "own": true,
+    "txt": "s→to→pped"
+   },
+   "far": [
+    {
+     "gap": 1045,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "s"
+    },
+    {
+     "gap": 728,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "s 0"
+    },
+    {
+     "gap": 728,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "s 0"
+    },
+    {
+     "gap": 1117,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "s→to→pped"
+    },
+    {
+     "gap": 1117,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "to"
+    },
+    {
+     "gap": 1117,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "pped"
+    },
+    {
+     "gap": 800,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "s 0t 1o 2p 3p 4e 5d 6"
+    },
+    {
+     "gap": 800,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "s 0"
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "fig": "Token and character stopping boundary",
+   "label": "Trim display before stopYesNo",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 499,
+    "k": "TABLE.decoding-table",
+    "own": true,
+    "txt": "Returned textDisplayed textReasonOverhang\"stopped\""
+   },
+   "far": []
+  },
+  {
+   "i": 58,
+   "fig": "Token and character stopping boundary",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 59,
+   "fig": "Beam expansion and ancestry",
+   "label": "Beam width: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 17,
+   "worst": {
+    "gap": 912,
+    "k": "svg.",
+    "own": true,
+    "txt": "Beam parent rows connected to expanded candidate p"
+   },
+   "far": [
+    {
+     "gap": 738,
+     "k": "svg.",
+     "own": true,
+     "txt": "Beam parent rows connected to expanded candidate p"
+    },
+    {
+     "gap": 912,
+     "k": "svg.",
+     "own": true,
+     "txt": "Beam parent rows connected to expanded candidate p"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "fig": "Beam expansion and ancestry",
+   "label": "Expansion step: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 24,
+   "worst": {
+    "gap": 902,
+    "k": "svg.",
+    "own": true,
+    "txt": "Beam parent rows connected to expanded candidate p"
+   },
+   "far": [
+    {
+     "gap": 902,
+     "k": "svg.",
+     "own": true,
+     "txt": "Beam parent rows connected to expanded candidate p"
+    },
+    {
+     "gap": 869,
+     "k": "svg.",
+     "own": true,
+     "txt": "Beam parent rows connected to expanded candidate p"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "fig": "Beam expansion and ancestry",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 62,
+   "fig": "Live, finished and capped lanes",
+   "label": "FixtureOriginal treeEarly EOS savedNo EOS before h",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 438,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "Teaching convention: admit every EOS child, retain"
+   },
+   "far": []
+  },
+  {
+   "i": 63,
+   "fig": "Live, finished and capped lanes",
+   "label": "Width: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 296,
+    "k": "svg.",
+    "own": true,
+    "txt": "Distinct live, finished and capped storage"
+   },
+   "far": []
+  },
+  {
+   "i": 64,
+   "fig": "Live, finished and capped lanes",
+   "label": "Step: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 459,
+    "k": "svg.",
+    "own": true,
+    "txt": "Distinct live, finished and capped storage"
+   },
+   "far": []
+  },
+  {
+   "i": 65,
+   "fig": "Live, finished and capped lanes",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 66,
+   "fig": "Generated-length score",
+   "label": "Length exponent α: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 6,
+   "worst": {
+    "gap": 275,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "Path 1 wins this score. Generated length includes "
+   },
+   "far": []
+  },
+  {
+   "i": 67,
+   "fig": "Generated-length score",
+   "label": "Prompt length: 8",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 296,
+    "k": "svg.",
+    "own": true,
+    "txt": "Two generated paths and their score denominators"
+   },
+   "far": []
+  },
+  {
+   "i": 68,
+   "fig": "Generated-length score",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 69,
+   "fig": "Retained-frontier stopping certificate",
+   "label": "α: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 478,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "Continue: at least one retained prefix has an opti"
+   },
+   "far": []
+  },
+  {
+   "i": 70,
+   "fig": "Retained-frontier stopping certificate",
+   "label": "Maximum generated length: 6",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 275,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "May stop: the completed score is at least every su"
+   },
+   "far": []
+  },
+  {
+   "i": 71,
+   "fig": "Retained-frontier stopping certificate",
+   "label": "Completed candidateAvailableNone yet",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 2,
+   "worst": {
+    "gap": 499,
+    "k": "svg.",
+    "own": true,
+    "txt": "Completed score compared with live upper bounds"
+   },
+   "far": []
+  },
+  {
+   "i": 72,
+   "fig": "Retained-frontier stopping certificate",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 73,
+   "fig": "Fitted bigram counts",
+   "label": "Observed contextthe (ID 455)alice (ID 32)a (ID 22)",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 267,
+   "worst": {
+    "gap": 1885,
+    "k": "TR.",
+    "own": true,
+    "txt": "alicehad / 19555.10.06746"
+   },
+   "far": [
+    {
+     "gap": 1188,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "ContextNext token / IDObserved countSmoothed count"
+    },
+    {
+     "gap": 1885,
+     "k": "TR.",
+     "own": true,
+     "txt": "alicehad / 19555.10.06746"
+    },
+    {
+     "gap": 1885,
+     "k": "TD.",
+     "own": true,
+     "txt": "alice"
+    },
+    {
+     "gap": 1885,
+     "k": "TD.",
+     "own": true,
+     "txt": "had / 195"
+    },
+    {
+     "gap": 1885,
+     "k": "TD.",
+     "own": true,
+     "txt": "5.1"
+    },
+    {
+     "gap": 1885,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.06746"
+    },
+    {
+     "gap": 1781,
+     "k": "TR.",
+     "own": true,
+     "txt": "alicewas / 50633.10.04101"
+    },
+    {
+     "gap": 1781,
+     "k": "TD.",
+     "own": true,
+     "txt": "alice"
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "fig": "Fitted bigram counts",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 75,
+   "fig": "Actual count-model decoding trace",
+   "label": "Recorded token step: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 28,
+   "worst": {
+    "gap": 2327,
+    "k": "DIV.decoding-token-row",
+    "own": true,
+    "txt": "a→little→door→,→and→she→was→not→a→little→door→,→an"
+   },
+   "far": [
+    {
+     "gap": 2327,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "a→little→door→,→and→she→was→not→a→little→door→,→an"
+    },
+    {
+     "gap": 2327,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "not"
+    },
+    {
+     "gap": 1746,
+     "k": "P.",
+     "own": true,
+     "txt": "Current prefix IDs: 544, 512, 22, 0, 0, 2, 545, 39"
+    },
+    {
+     "gap": 1328,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "Selected tokenpqdraw uaccumulated log plog qsuppor"
+    },
+    {
+     "gap": 1329,
+     "k": "TR.",
+     "own": true,
+     "txt": "not0.05281undefined-96.6041301"
+    },
+    {
+     "gap": 1329,
+     "k": "TD.",
+     "own": true,
+     "txt": "not"
+    },
+    {
+     "gap": 1329,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0528"
+    },
+    {
+     "gap": 1329,
+     "k": "TD.",
+     "own": true,
+     "txt": "-96.60413"
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "fig": "Actual count-model decoding trace",
+   "label": "Promptheldout-line-2heldout-line-3heldout-line-4he",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 1,
+   "worst": {
+    "gap": 118,
+    "k": "P.",
+    "own": true,
+    "txt": "Saved evidence loads as this figure approaches."
+   },
+   "far": []
+  },
+  {
+   "i": 77,
+   "fig": "Actual count-model decoding trace",
+   "label": "Methodbeam2beam4greedymin_p005temperature07tempera",
+   "tag": "SELECT:select-one",
+   "actions": 8,
+   "changed": 1,
+   "worst": {
+    "gap": 281,
+    "k": "P.",
+    "own": true,
+    "txt": "Saved evidence loads as this figure approaches."
+   },
+   "far": []
+  },
+  {
+   "i": 78,
+   "fig": "Actual count-model decoding trace",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 79,
+   "fig": "Actual Pythia decoder architecture",
+   "label": "Inspect block: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 3,
+   "worst": {
+    "gap": 133,
+    "k": "svg.",
+    "own": true,
+    "txt": "Pythia six sequential GPTNeoX blocks and expanded "
+   },
+   "far": []
+  },
+  {
+   "i": 80,
+   "fig": "Actual Pythia decoder architecture",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 81,
+   "fig": "Actual native first-step pipeline",
+   "label": "Inspect token ID",
+   "tag": "INPUT:number",
+   "actions": 2,
+   "changed": 15,
+   "worst": {
+    "gap": 2056,
+    "k": "TR.",
+    "own": true,
+    "txt": "00.044422.02e-72.02e-7yes2.02e-7"
+   },
+   "far": [
+    {
+     "gap": 2055,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "IDraw logitmodel pafter Tkept?q43613.901250.210660"
+    },
+    {
+     "gap": 2056,
+     "k": "TR.",
+     "own": true,
+     "txt": "00.044422.02e-72.02e-7yes2.02e-7"
+    },
+    {
+     "gap": 2056,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.04442"
+    },
+    {
+     "gap": 2056,
+     "k": "TD.",
+     "own": true,
+     "txt": "2.02e-7"
+    },
+    {
+     "gap": 2056,
+     "k": "TD.",
+     "own": true,
+     "txt": "2.02e-7"
+    },
+    {
+     "gap": 2056,
+     "k": "TD.",
+     "own": true,
+     "txt": "2.02e-7"
+    },
+    {
+     "gap": 2055,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "IDraw logitmodel pafter Tkept?q43613.901250.210660"
+    },
+    {
+     "gap": 2056,
+     "k": "TR.",
+     "own": true,
+     "txt": "50303-2.546331.52e-81.52e-8yes1.52e-8"
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "fig": "Actual native first-step pipeline",
+   "label": "Saved prompt rowheldout-line-2heldout-line-3heldou",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 4,
+   "worst": {
+    "gap": 315,
+    "k": "P.",
+    "own": true,
+    "txt": "Full 50,304-score row · reconstructed in browser d"
+   },
+   "far": []
+  },
+  {
+   "i": 83,
+   "fig": "Actual native first-step pipeline",
+   "label": "Configured sampling strategytemperature07temperatu",
+   "tag": "SELECT:select-one",
+   "actions": 5,
+   "changed": 279,
+   "worst": {
+    "gap": 4188,
+    "k": "SPAN.decoding-token",
+    "own": true,
+    "txt": "temperature 0.7"
+   },
+   "far": [
+    {
+     "gap": 3835,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "50,304 logits→temperature 0.7→top-k disabled→top-p"
+    },
+    {
+     "gap": 4188,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "temperature 0.7"
+    },
+    {
+     "gap": 2972,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "IDraw logitmodel pafter Tkept?q43613.901250.210660"
+    },
+    {
+     "gap": 3453,
+     "k": "TR.",
+     "own": true,
+     "txt": "43613.901250.210660.42109yes0.42109"
+    },
+    {
+     "gap": 3453,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.42109"
+    },
+    {
+     "gap": 3453,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.42109"
+    },
+    {
+     "gap": 3385,
+     "k": "TR.",
+     "own": true,
+     "txt": "24713.416670.129750.21073yes0.21073"
+    },
+    {
+     "gap": 3385,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.21073"
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "fig": "Actual native first-step pipeline",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 85,
+   "fig": "Recorded native beam ancestry",
+   "label": "Inspect recorded step: 7",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1086,
+    "k": "svg.",
+    "own": true,
+    "txt": "Time columns following actual native parent beam i"
+   },
+   "far": [
+    {
+     "gap": 1086,
+     "k": "svg.",
+     "own": true,
+     "txt": "Time columns following actual native parent beam i"
+    },
+    {
+     "gap": 1086,
+     "k": "svg.",
+     "own": true,
+     "txt": "Time columns following actual native parent beam i"
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "fig": "Recorded native beam ancestry",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 87,
+   "fig": "Actual output comparison",
+   "label": "ModelCount modelPythia-14M",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 69,
+   "worst": {
+    "gap": 4377,
+    "k": "PRE.decoding-output",
+    "own": true,
+    "txt": " this.” “I’m going to be going to be going to be g"
+   },
+   "far": [
+    {
+     "gap": 4377,
+     "k": "PRE.decoding-output",
+     "own": true,
+     "txt": " this.” “I’m going to be going to be going to be g"
+    },
+    {
+     "gap": 2979,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "0: 4361: 14252: 1873: 1874: 16285: 426: 4577: 788:"
+    },
+    {
+     "gap": 4304,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "0: 436"
+    },
+    {
+     "gap": 4304,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "1: 1425"
+    },
+    {
+     "gap": 4216,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "2: 187"
+    },
+    {
+     "gap": 4216,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "3: 187"
+    },
+    {
+     "gap": 4127,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "4: 1628"
+    },
+    {
+     "gap": 4127,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "5: 42"
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "fig": "Actual output comparison",
+   "label": "Promptheldout-line-2heldout-line-3heldout-line-4he",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 105,
+   "worst": {
+    "gap": 3424,
+    "k": "P.",
+    "own": true,
+    "txt": "Prompt: And so it was indeed: she was now only ten"
+   },
+   "far": [
+    {
+     "gap": 3424,
+     "k": "P.",
+     "own": true,
+     "txt": "Prompt: And so it was indeed: she was now only ten"
+    },
+    {
+     "gap": 2974,
+     "k": "PRE.decoding-output",
+     "own": true,
+     "txt": "and she was not a little door , and she was not a "
+    },
+    {
+     "gap": 1576,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "0: 401: 4062: 5063: 3234: 225: 2726: 1257: 68: 409"
+    },
+    {
+     "gap": 2902,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "0: 40"
+    },
+    {
+     "gap": 2902,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "1: 406"
+    },
+    {
+     "gap": 2813,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "2: 506"
+    },
+    {
+     "gap": 2813,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "3: 323"
+    },
+    {
+     "gap": 2725,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "4: 22"
+    }
+   ]
+  },
+  {
+   "i": 89,
+   "fig": "Actual output comparison",
+   "label": "Methodbeam2beam4greedymin_p005temperature07tempera",
+   "tag": "SELECT:select-one",
+   "actions": 8,
+   "changed": 172,
+   "worst": {
+    "gap": 3588,
+    "k": "P.",
+    "own": true,
+    "txt": "temperature13 · seed 17 · cap · 32 generated token"
+   },
+   "far": [
+    {
+     "gap": 1983,
+     "k": "P.",
+     "own": true,
+     "txt": "beam2 · seed not used · eos · 1 generated tokens"
+    },
+    {
+     "gap": 3508,
+     "k": "P.",
+     "own": true,
+     "txt": "min_p005 · seed 17 · cap · 32 generated tokens"
+    },
+    {
+     "gap": 3137,
+     "k": "PRE.decoding-output",
+     "own": true,
+     "txt": "to be much her feet hedge i wish she began earnest"
+    },
+    {
+     "gap": 1739,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "0: 4741: 582: 3093: 2094: 1575: 2086: 2287: 5248: "
+    },
+    {
+     "gap": 3065,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "0: 474"
+    },
+    {
+     "gap": 3065,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "1: 58"
+    },
+    {
+     "gap": 2976,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "2: 309"
+    },
+    {
+     "gap": 2976,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "3: 209"
+    }
+   ]
+  },
+  {
+   "i": 90,
+   "fig": "Actual output comparison",
+   "label": "Compare methodbeam2beam4greedymin_p005temperature0",
+   "tag": "SELECT:select-one",
+   "actions": 8,
+   "changed": 172,
+   "worst": {
+    "gap": 2879,
+    "k": "P.",
+    "own": true,
+    "txt": "temperature13 · seed 17 · cap · 32 generated token"
+   },
+   "far": [
+    {
+     "gap": 1274,
+     "k": "P.",
+     "own": true,
+     "txt": "beam2 · seed not used · eos · 1 generated tokens"
+    },
+    {
+     "gap": 2799,
+     "k": "P.",
+     "own": true,
+     "txt": "min_p005 · seed 17 · cap · 32 generated tokens"
+    },
+    {
+     "gap": 2428,
+     "k": "PRE.decoding-output",
+     "own": true,
+     "txt": "to be much her feet hedge i wish she began earnest"
+    },
+    {
+     "gap": 1030,
+     "k": "DIV.decoding-token-row",
+     "own": true,
+     "txt": "0: 4741: 582: 3093: 2094: 1575: 2086: 2287: 5248: "
+    },
+    {
+     "gap": 2356,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "0: 474"
+    },
+    {
+     "gap": 2356,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "1: 58"
+    },
+    {
+     "gap": 2267,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "2: 309"
+    },
+    {
+     "gap": 2267,
+     "k": "SPAN.decoding-token",
+     "own": true,
+     "txt": "3: 209"
+    }
+   ]
+  },
+  {
+   "i": 91,
+   "fig": "Actual output comparison",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 92,
+   "fig": "All retained per-sequence measurements",
+   "label": "Model vocabularyCount modelPythia-14M",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 9,
+   "worst": {
+    "gap": 2829,
+    "k": "svg.",
+    "own": true,
+    "txt": "Per-output NLL and distinct bigram ratio"
+   },
+   "far": [
+    {
+     "gap": 2829,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-output NLL and distinct bigram ratio"
+    },
+    {
+     "gap": 2283,
+     "k": "P.",
+     "own": true,
+     "txt": "Undefined distinct-2 records: none."
+    },
+    {
+     "gap": 1348,
+     "k": "svg.",
+     "own": true,
+     "txt": "Mean local support versus mean local entropy"
+    }
+   ]
+  },
+  {
+   "i": 93,
+   "fig": "All retained per-sequence measurements",
+   "label": "Method filterAllbeam2beam4greedymin_p005temperatur",
+   "tag": "SELECT:select-one",
+   "actions": 9,
+   "changed": 72,
+   "worst": {
+    "gap": 3081,
+    "k": "svg.",
+    "own": true,
+    "txt": "Per-output NLL and distinct bigram ratio"
+   },
+   "far": [
+    {
+     "gap": 3081,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-output NLL and distinct bigram ratio"
+    },
+    {
+     "gap": 2166,
+     "k": "P.",
+     "own": true,
+     "txt": "Undefined distinct-2 records: heldout-line-2-beam2"
+    },
+    {
+     "gap": 1231,
+     "k": "svg.",
+     "own": true,
+     "txt": "Mean local support versus mean local entropy"
+    },
+    {
+     "gap": 967,
+     "k": "P.",
+     "own": true,
+     "txt": "4 beam records have no local categorical entropy a"
+    },
+    {
+     "gap": 642,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "4 actual records match these filters. Each model h"
+    },
+    {
+     "gap": 2166,
+     "k": "P.",
+     "own": true,
+     "txt": "Undefined distinct-2 records: heldout-line-2-beam4"
+    },
+    {
+     "gap": 2872,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-output NLL and distinct bigram ratio"
+    },
+    {
+     "gap": 2326,
+     "k": "P.",
+     "own": true,
+     "txt": "Undefined distinct-2 records: none."
+    }
+   ]
+  },
+  {
+   "i": 94,
+   "fig": "All retained per-sequence measurements",
+   "label": "Prompt filterAllheldout-line-2heldout-line-3heldou",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 26,
+   "worst": {
+    "gap": 3033,
+    "k": "svg.",
+    "own": true,
+    "txt": "Per-output NLL and distinct bigram ratio"
+   },
+   "far": [
+    {
+     "gap": 3033,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-output NLL and distinct bigram ratio"
+    },
+    {
+     "gap": 2329,
+     "k": "P.",
+     "own": true,
+     "txt": "Undefined distinct-2 records: heldout-line-2-beam2"
+    },
+    {
+     "gap": 1395,
+     "k": "svg.",
+     "own": true,
+     "txt": "Mean local support versus mean local entropy"
+    },
+    {
+     "gap": 1131,
+     "k": "P.",
+     "own": true,
+     "txt": "2 beam records have no local categorical entropy a"
+    },
+    {
+     "gap": 3033,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-output NLL and distinct bigram ratio"
+    },
+    {
+     "gap": 2329,
+     "k": "P.",
+     "own": true,
+     "txt": "Undefined distinct-2 records: heldout-line-3-beam2"
+    },
+    {
+     "gap": 1395,
+     "k": "svg.",
+     "own": true,
+     "txt": "Mean local support versus mean local entropy"
+    },
+    {
+     "gap": 3033,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-output NLL and distinct bigram ratio"
+    }
+   ]
+  },
+  {
+   "i": 95,
+   "fig": "All retained per-sequence measurements",
+   "label": "Inspect actual point: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 11,
+   "worst": {
+    "gap": 4190,
+    "k": "svg.",
+    "own": true,
+    "txt": "Per-output NLL and distinct bigram ratio"
+   },
+   "far": [
+    {
+     "gap": 4190,
+     "k": "svg.",
+     "own": true,
+     "txt": "Per-output NLL and distinct bigram ratio"
+    },
+    {
+     "gap": 1918,
+     "k": "svg.",
+     "own": true,
+     "txt": "Mean local support versus mean local entropy"
+    },
+    {
+     "gap": 1113,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "Selected recordNLLdistinct-2local entropysupporthe"
+    },
+    {
+     "gap": 1114,
+     "k": "TR.",
+     "own": true,
+     "txt": "heldout-line-5-top_p09-436.0518715.97136482.40625"
+    },
+    {
+     "gap": 1114,
+     "k": "TD.",
+     "own": true,
+     "txt": "heldout-line-5-top_p09-43"
+    },
+    {
+     "gap": 1114,
+     "k": "TD.",
+     "own": true,
+     "txt": "6.05187"
+    },
+    {
+     "gap": 1114,
+     "k": "TD.",
+     "own": true,
+     "txt": "5.97136"
+    },
+    {
+     "gap": 1114,
+     "k": "TD.",
+     "own": true,
+     "txt": "482.40625"
+    }
+   ]
+  },
+  {
+   "i": 96,
+   "fig": "All retained per-sequence measurements",
+   "label": "Data or definition edgeActual recordsConstructed e",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 2,
+   "worst": {
+    "gap": 811,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "Constructed empty content has zero bigram position"
+   },
+   "far": [
+    {
+     "gap": 811,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Constructed empty content has zero bigram position"
+    },
+    {
+     "gap": 811,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Constructed one-token content has zero bigram posi"
+    }
+   ]
+  },
+  {
+   "i": 97,
+   "fig": "All retained per-sequence measurements",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 98,
+   "fig": "Probability and assigned utility",
+   "label": "Utility 1: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 5,
+   "worst": {
+    "gap": 438,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "Sampling from p gives expected assigned utility 1."
+   },
+   "far": []
+  },
+  {
+   "i": 99,
+   "fig": "Probability and assigned utility",
+   "label": "Utility 2: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 9,
+   "worst": {
+    "gap": 401,
+    "k": "TR.",
+    "own": true,
+    "txt": "200"
+   },
+   "far": []
+  },
+  {
+   "i": 100,
+   "fig": "Probability and assigned utility",
+   "label": "Utility 3: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 9,
+   "worst": {
+    "gap": 459,
+    "k": "TABLE.decoding-table",
+    "own": true,
+    "txt": "Complete candidateAssigned utilityp × utilityDecis"
+   },
+   "far": []
+  },
+  {
+   "i": 101,
+   "fig": "Probability and assigned utility",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 102,
+   "fig": "Local masking and global conditioning",
+   "label": "A accepted-child probability: 0.6",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 19,
+   "worst": {
+    "gap": 890,
+    "k": "svg.",
+    "own": true,
+    "txt": "Two-step tree with accepted and rejected leaves"
+   },
+   "far": [
+    {
+     "gap": 890,
+     "k": "svg.",
+     "own": true,
+     "txt": "Two-step tree with accepted and rejected leaves"
+    },
+    {
+     "gap": 854,
+     "k": "svg.",
+     "own": true,
+     "txt": "Two-step tree with accepted and rejected leaves"
+    }
+   ]
+  },
+  {
+   "i": 103,
+   "fig": "Local masking and global conditioning",
+   "label": "B accepted-child probability: 0.9",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 18,
+   "worst": {
+    "gap": 1093,
+    "k": "svg.",
+    "own": true,
+    "txt": "Two-step tree with accepted and rejected leaves"
+   },
+   "far": [
+    {
+     "gap": 1093,
+     "k": "svg.",
+     "own": true,
+     "txt": "Two-step tree with accepted and rejected leaves"
+    },
+    {
+     "gap": 1057,
+     "k": "svg.",
+     "own": true,
+     "txt": "Two-step tree with accepted and rejected leaves"
+    }
+   ]
+  },
+  {
+   "i": 104,
+   "fig": "Local masking and global conditioning",
+   "label": "A dead end",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 1205,
+    "k": "svg.",
+    "own": true,
+    "txt": "Two-step tree with accepted and rejected leaves"
+   },
+   "far": [
+    {
+     "gap": 1205,
+     "k": "svg.",
+     "own": true,
+     "txt": "Two-step tree with accepted and rejected leaves"
+    }
+   ]
+  },
+  {
+   "i": 105,
+   "fig": "Local masking and global conditioning",
+   "label": "Both dead ends",
+   "tag": "BUTTON:submit",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 1245,
+    "k": "svg.",
+    "own": true,
+    "txt": "Two-step tree with accepted and rejected leaves"
+   },
+   "far": [
+    {
+     "gap": 1245,
+     "k": "svg.",
+     "own": true,
+     "txt": "Two-step tree with accepted and rejected leaves"
+    },
+    {
+     "gap": 741,
+     "k": "TR.",
+     "own": true,
+     "txt": "Local masked decoder00failure 1; child denominator"
+    },
+    {
+     "gap": 741,
+     "k": "TD.",
+     "own": true,
+     "txt": "failure 1; child denominators 0, 0"
+    }
+   ]
+  },
+  {
+   "i": 106,
+   "fig": "Local masking and global conditioning",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 14,
+   "worst": {
+    "gap": 1393,
+    "k": "svg.",
+    "own": true,
+    "txt": "Two-step tree with accepted and rejected leaves"
+   },
+   "far": [
+    {
+     "gap": 1393,
+     "k": "svg.",
+     "own": true,
+     "txt": "Two-step tree with accepted and rejected leaves"
+    },
+    {
+     "gap": 712,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "RouteA terminal massB terminal massFailure / denom"
+    },
+    {
+     "gap": 853,
+     "k": "TR.",
+     "own": true,
+     "txt": "Local masked decoder0.60.4failure 0; child denomin"
+    },
+    {
+     "gap": 853,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.6"
+    },
+    {
+     "gap": 853,
+     "k": "TD.",
+     "own": true,
+     "txt": "failure 0; child denominators 0.6, 0.9"
+    },
+    {
+     "gap": 712,
+     "k": "TR.",
+     "own": true,
+     "txt": "Global conditional0.50.5global accepted mass 0.72"
+    },
+    {
+     "gap": 712,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.5"
+    },
+    {
+     "gap": 712,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.5"
+    }
+   ]
+  },
+  {
+   "i": 107,
+   "fig": "Active prefix work grid",
+   "label": "Vocabulary size: 1000",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 22,
+   "worst": {
+    "gap": 765,
+    "k": "P.decoding-readout",
+    "own": true,
+    "txt": "Total 800 candidate cells = V × sum of active rows"
+   },
+   "far": [
+    {
+     "gap": 666,
+     "k": "svg.",
+     "own": true,
+     "txt": "Active prefix rows across generation steps"
+    },
+    {
+     "gap": 765,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Total 800 candidate cells = V × sum of active rows"
+    },
+    {
+     "gap": 666,
+     "k": "svg.",
+     "own": true,
+     "txt": "Active prefix rows across generation steps"
+    },
+    {
+     "gap": 765,
+     "k": "P.decoding-readout",
+     "own": true,
+     "txt": "Total 16000 candidate cells = V × sum of active ro"
+    }
+   ]
+  },
+  {
+   "i": 108,
+   "fig": "Active prefix work grid",
+   "label": "Initial prefixes: 4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 21,
+   "worst": {
+    "gap": 830,
+    "k": "svg.",
+    "own": true,
+    "txt": "Active prefix rows across generation steps"
+   },
+   "far": [
+    {
+     "gap": 830,
+     "k": "svg.",
+     "own": true,
+     "txt": "Active prefix rows across generation steps"
+    },
+    {
+     "gap": 830,
+     "k": "svg.",
+     "own": true,
+     "txt": "Active prefix rows across generation steps"
+    }
+   ]
+  },
+  {
+   "i": 109,
+   "fig": "Active prefix work grid",
+   "label": "Steps: 3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 18,
+   "worst": {
+    "gap": 1199,
+    "k": "svg.",
+    "own": true,
+    "txt": "Active prefix rows across generation steps"
+   },
+   "far": [
+    {
+     "gap": 855,
+     "k": "svg.",
+     "own": true,
+     "txt": "Active prefix rows across generation steps"
+    },
+    {
+     "gap": 1199,
+     "k": "svg.",
+     "own": true,
+     "txt": "Active prefix rows across generation steps"
+    },
+    {
+     "gap": 734,
+     "k": "TR.",
+     "own": true,
+     "txt": "222000"
+    },
+    {
+     "gap": 734,
+     "k": "TD.",
+     "own": true,
+     "txt": "2000"
+    },
+    {
+     "gap": 665,
+     "k": "TR.",
+     "own": true,
+     "txt": "322000"
+    },
+    {
+     "gap": 665,
+     "k": "TD.",
+     "own": true,
+     "txt": "2000"
+    }
+   ]
+  },
+  {
+   "i": 110,
+   "fig": "Active prefix work grid",
+   "label": "Finish after step 1: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 1156,
+    "k": "svg.",
+    "own": true,
+    "txt": "Active prefix rows across generation steps"
+   },
+   "far": [
+    {
+     "gap": 1156,
+     "k": "svg.",
+     "own": true,
+     "txt": "Active prefix rows across generation steps"
+    },
+    {
+     "gap": 691,
+     "k": "TR.",
+     "own": true,
+     "txt": "244000"
+    },
+    {
+     "gap": 1156,
+     "k": "svg.",
+     "own": true,
+     "txt": "Active prefix rows across generation steps"
+    },
+    {
+     "gap": 691,
+     "k": "TR.",
+     "own": true,
+     "txt": "200"
+    }
+   ]
+  },
+  {
+   "i": 111,
+   "fig": "Active prefix work grid",
+   "label": "FrontierNo replacementReplenish to initial width",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 5,
+   "worst": {
+    "gap": 1319,
+    "k": "svg.",
+    "own": true,
+    "txt": "Active prefix rows across generation steps"
+   },
+   "far": [
+    {
+     "gap": 1319,
+     "k": "svg.",
+     "own": true,
+     "txt": "Active prefix rows across generation steps"
+    },
+    {
+     "gap": 785,
+     "k": "TABLE.decoding-table",
+     "own": true,
+     "txt": "StepActive rowsCandidate cells144000244000344000"
+    },
+    {
+     "gap": 854,
+     "k": "TR.",
+     "own": true,
+     "txt": "244000"
+    },
+    {
+     "gap": 786,
+     "k": "TR.",
+     "own": true,
+     "txt": "344000"
+    }
+   ]
+  },
+  {
+   "i": 112,
+   "fig": "Active prefix work grid",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  }
+ ]
+}

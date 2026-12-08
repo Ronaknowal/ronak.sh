@@ -153,14 +153,11 @@ export function cohortMetrics(
 }
 
 export const requirementOptions = [
-  [
-    'route.windows_cpu_pythia14m_f16_observed',
-    'Exact recorded Windows CPU / Pythia-14m / F16 route',
-  ],
-  ['interface.http_streaming', 'Documented HTTP streaming'],
-  ['interface.offline_python', 'Documented offline Python interface'],
+  ['route.windows_cpu_pythia14m_f16_observed', 'Windows CPU route: Pythia-14m in F16'],
+  ['interface.http_streaming', 'HTTP streaming'],
+  ['interface.offline_python', 'Offline Python interface'],
   ['backend.tensorrt_available', 'TensorRT execution backend'],
-  ['model_family.gpt_neox_listed', 'GPTNeoX family explicitly listed'],
+  ['model_family.gpt_neox_listed', 'GPTNeoX family listed'],
   ['maintenance.accepts_new_major_features', 'Accepts new major features'],
 ];
 export function engineClaim(engine, proposition, observed) {
@@ -248,25 +245,25 @@ export const controlledFields = {
   model_sha256: '0'.repeat(64),
   tokenizer_sha256: '1'.repeat(64),
   precision: 'synthetic; no model',
-  sampler: 'supplied',
+  sampler: 'declared',
   cache_policy: 'cold',
   load_policy: 'fixed simultaneous arrivals',
-  quality_rule: 'supplied true',
+  quality_rule: 'declared pass',
   metric_semantics: 'local elapsed content and terminal',
-  stop_policy: 'supplied',
+  stop_policy: 'declared',
   workload: [
     {
       request_id: 'A',
-      prompt: 'supplied fixture',
-      prompt_sha256: 'd015f25f6b484fecde07facc2d528e1d915ac74a31fb56d6ded283f2787769aa',
+      prompt: 'teaching prompt',
+      prompt_sha256: 'fa8f8f07917c550f27b70383f6c36733e4e8288254f3f7577c6ccbc1855c3218',
       prompt_ids: [11, 12],
       cap: 2,
       arrival_offset_s: 0,
     },
     {
       request_id: 'B',
-      prompt: 'supplied fixture',
-      prompt_sha256: 'd015f25f6b484fecde07facc2d528e1d915ac74a31fb56d6ded283f2787769aa',
+      prompt: 'teaching prompt',
+      prompt_sha256: 'fa8f8f07917c550f27b70383f6c36733e4e8288254f3f7577c6ccbc1855c3218',
       prompt_ids: [11, 12],
       cap: 2,
       arrival_offset_s: 0,

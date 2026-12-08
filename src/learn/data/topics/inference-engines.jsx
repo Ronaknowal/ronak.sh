@@ -8,6 +8,7 @@ import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import {
   Local,
   Table,
+  Code,
 } from '../../components/lesson-labs/InferenceEngineElements.jsx';
 import { EngineFigure } from '../../components/lesson-labs/InferenceEngineFlow.jsx';
 import '../../components/lesson-labs/lesson-flow.css';
@@ -16,8 +17,12 @@ const MathBlock = ({ children }) => (
     <SharedMathBlock>{children}</SharedMathBlock>
   </Local>
 );
+const tableLabels = {
+  '9. Run one native CPU server': 'The four native requests: sizes and client clock times',
+  'Programs and further reading': 'Files in the examples archive',
+};
 const NeuralTable = ({ headers, rows, caption }) => (
-  <Table headers={headers} rows={rows} label={caption} />
+  <Table headers={headers} rows={rows} label={tableLabels[caption] ?? caption} />
 );
 const Program = ({ file }) => (
   <RemoteCodeBlock
@@ -32,7 +37,7 @@ function EngineLesson() {
     <div className="lesson-flow engine-flow">
       <Prose>
         {
-          'A model can predict the next token without knowing who requested it, how long that request has waited, or whether its client has disconnected. An inference engine supplies that missing organization. It owns unfinished requests, chooses work for the model, manages state between steps and delivers outputs through an interface.'
+          'A model can predict the next token without knowing who requested it, how long that request has waited, or whether its client has disconnected. An inference engine provides that missing organization. It owns unfinished requests, chooses work for the model, manages state between steps and delivers outputs through an interface.'
         }
       </Prose>
 
@@ -74,7 +79,7 @@ function EngineLesson() {
 
       <Prose>
         {
-          'For a first pass, follow sections 1–10, 12 and 14–16. Sections 11 and 13 are visible deeper branches about interacting features and fair comparisons; read them before practice tasks 11 and 13 respectively. All other tasks belong to the first pass. The code needs Python 3.12 or later. No GPU is required for the finite examples or the recorded native CPU route.'
+          'For a first pass, follow sections 1–10, 12 and 14–16. Sections 11 and 13 are visible deeper branches about interacting features and fair comparisons; read them before practice tasks 11 and 13 respectively. All other tasks belong to the first pass. The code needs Python 3.12 or later. No GPU is required for the finite examples or the native CPU route.'
         }
       </Prose>
 
@@ -87,6 +92,12 @@ function EngineLesson() {
       <Prose>
         {
           'Consider a client sending the text “The capital of France is”. There are three separate objects: model files on disk, a process capable of executing the model, and a connection carrying this request. Downloading the files does not start a process. Loading a model inside a Python program does not automatically create an HTTP endpoint.'
+        }
+      </Prose>
+
+      <Prose>
+        {
+          'In the drawing below, switch the highlighted path between a repeated request and the one-time weight load.'
         }
       </Prose>
 
@@ -112,15 +123,21 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>
+        {
+          'The table below shows the fields one saved native request sent and received; choose a request, then change the separate constructed cap to see that a cap only bounds output slots.'
+        }
+      </Prose>
+
       <EngineFigure id="D02" />
 
       <Prose>
         {'For the pinned native completion endpoint, '}
-        <code>{'prompt'}</code>
-        {' supplies text or token IDs, '}
-        <code>{'n_predict'}</code>
+        <Code>{'prompt'}</Code>
+        {' carries text or token IDs, '}
+        <Code>{'n_predict'}</Code>
         {' requests a maximum number of new tokens, and '}
-        <code>{'stream'}</code>
+        <Code>{'stream'}</Code>
         {
           ' chooses incremental delivery. Output records include content and stop information. These field names belong to that endpoint. An OpenAI-compatible chat endpoint has another schema, including messages and a chat-formatting step; compatibility at that interface does not make its scheduler or cache the same implementation.'
         }
@@ -140,15 +157,21 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>
+        {
+          "Compare the constructed IDs with the native tokenizer's IDs below, and insert a beginning token to see every later position shift."
+        }
+      </Prose>
+
       <EngineFigure id="D03" />
 
       <Prose>
         {'For our teaching request A, use prompt IDs '}
-        <code>{'[11, 12, 13]'}</code>
+        <Code>{'[11, 12, 13]'}</Code>
         {
           " and cap 3. These numbers are constructed, not Pythia's encoding of the example sentence. The runner will emit "
         }
-        <code>{'[21, 22, 0]'}</code>
+        <Code>{'[21, 22, 0]'}</Code>
         {
           ', with 0 declared as EOS, the end-of-sequence token. A real tokenizer may insert a beginning token, split an accented word into several pieces, or map a single ID to bytes that need neighboring bytes before they form visible text.'
         }
@@ -162,6 +185,12 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>
+        {
+          'Change the output cap below and watch which inputs are fed and which output stays outside the cache.'
+        }
+      </Prose>
+
       <EngineFigure id="D04" />
 
       <Prose>
@@ -171,16 +200,16 @@ function EngineLesson() {
       </Prose>
 
       <Prose>
-        {'With prompt length P and exactly G outputs, this convention materializes at most'}
+        {'With prompt length P ≥ 1 and exactly G ≥ 1 outputs, this convention materializes at most'}
       </Prose>
 
       <div className="neural-equation">
-        <MathBlock>{'L_{\\max}=P+G-1,\\qquad P\\ge1,\\ G\\ge1.'}</MathBlock>
+        <MathBlock>{'L_{\\max}=P+G-1.'}</MathBlock>
       </div>
 
       <Prose>
         {
-          'For P = 3 and G = 3, the bound is 5. For G = 1, the prompt alone produces the only output, so there is no decode forward. If EOS arrives after two outputs, the actual cached length is P + 1, even when the reservation was made for a larger cap. Live state and reserved future capacity must therefore be recorded separately.'
+          'For P = 3 and G = 3, the bound is 5. For G = 1, the prompt alone produces the only output, so there is no decode forward. If EOS arrives after two outputs, the actual cached length is P + 1, even when the reservation was made for a larger cap. Live state and reserved future capacity must therefore be tracked separately.'
         }
       </Prose>
 
@@ -190,11 +219,11 @@ function EngineLesson() {
           {'complete examples archive'}
         </a>
         {', extract it and read '}
-        <code>{'README.md'}</code>
+        <Code>{'README.md'}</Code>
         {'. Create a virtual environment, install '}
-        <code>{'numpy==2.3.5'}</code>
+        <Code>{'numpy==2.3.5'}</Code>
         {', then run '}
-        <code>{'python finite_study.py --output results/finite'}</code>
+        <Code>{'python finite_study.py --output results/finite'}</Code>
         {
           '. Use a new output path: the program refuses to overwrite a prior observation. Individual files and the full native setup are indexed at the end.'
         }
@@ -204,15 +233,15 @@ function EngineLesson() {
 
       <Prose>
         {''}
-        <code>{'Request'}</code>
+        <Code>{'Request'}</Code>
         {
           ' freezes the ID and token tuple. Its validation keeps nonfinite clocks and deadlines before arrival out of the state machine. '
         }
-        <code>{'requests_by_id'}</code>
+        <Code>{'requests_by_id'}</Code>
         {
-          ' rejects duplicate IDs before building an ownership table: otherwise two jobs could alias one state entry. The ordinary native counterpart is the recorded '
+          " rejects duplicate IDs before building an ownership table: otherwise two jobs could alias one state entry. The ordinary native counterpart is the server's "
         }
-        <code>{'/tokenize'}</code>
+        <Code>{'/tokenize'}</Code>
         {' response followed by a completion whose prompt is exactly those IDs.'}
       </Prose>
 
@@ -224,6 +253,8 @@ function EngineLesson() {
           'A request needs more than a string buffer. It needs a current phase, emitted IDs, cache length, reserved pages and a terminal reason. These fields tell the engine which operation is legal next.'
         }
       </Prose>
+
+      <Prose>{'Step A through the state graph below under each lifecycle case.'}</Prose>
 
       <EngineFigure id="D05" />
 
@@ -239,6 +270,10 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>
+        {'Choose an output commit below to compare the record just before and just after it.'}
+      </Prose>
+
       <EngineFigure id="D06" />
 
       <Prose>
@@ -249,11 +284,11 @@ function EngineLesson() {
 
       <Prose>
         {"The finite engine's "}
-        <code>{'finish'}</code>
+        <Code>{'finish'}</Code>
         {
           " checks whether a state is already terminal. Only the first terminal transition returns the logical reserved pages, clears the record's page/cache counters, removes active membership and records finalization. "
         }
-        <code>{'ScriptedRunner'}</code>
+        <Code>{'ScriptedRunner'}</Code>
         {
           ' keeps its declared token tables; it has no physical cache or separate release operation. A late cancellation after EOS is harmless. An error from the runner follows the same logical release path, preserving the event trace rather than leaving the reservation stranded.'
         }
@@ -263,11 +298,11 @@ function EngineLesson() {
 
       <Prose>
         {''}
-        <code>{'ScriptedRunner'}</code>
+        <Code>{'ScriptedRunner'}</Code>
         {
           ' verifies the inputs it is asked to consume and returns a declared next-token table. It is deliberately not a Transformer. '
         }
-        <code>{'Engine.step'}</code>
+        <Code>{'Engine.step'}</Code>
         {
           ' composes arrival, safe-point checks, admission, execution and commit. The deterministic outputs let us ask whether B progresses after A releases pages without confounding the answer with model quality or timing noise.'
         }
@@ -275,7 +310,7 @@ function EngineLesson() {
 
       <Prose>
         {
-          'Read the actual loops before assigning a complexity bound. Each tick scans the tracked states and waiting work as well as active requests; retaining terminal states means the cost can grow with total tracked requests. A useful accounting is O(total tracked requests + waiting requests + active work), plus the costs of emitted events and stored outputs. Using a deque for one queue does not make the whole engine O(active requests).'
+          'Read the actual loops before assigning a complexity bound. Each tick scans the tracked states and waiting work as well as active requests; keeping terminal states means the cost can grow with total tracked requests. A useful accounting is O(total tracked requests + waiting requests + active work), plus the costs of emitted events and stored outputs. Using a deque for one queue does not make the whole engine O(active requests).'
         }
       </Prose>
 
@@ -288,15 +323,19 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>
+        {'Swap the packing order below: the offsets move, but each request keeps its own last row.'}
+      </Prose>
+
       <EngineFigure id="D07" />
 
       <Prose>
         {
           "Pack A's three prompt IDs followed by B's four. The flat array has seven rows and offsets "
         }
-        <code>{'[0, 3, 7]'}</code>
+        <Code>{'[0, 3, 7]'}</Code>
         {'. Its local positions are '}
-        <code>{'[0, 1, 2, 0, 1, 2, 3]'}</code>
+        <Code>{'[0, 1, 2, 0, 1, 2, 3]'}</Code>
         {
           ". The final prompt rows are 2 for A and 6 for B. Those rows predict each request's first output. Row 0 is not a general “first-output row”: it conditions on only A's first prompt token."
         }
@@ -314,23 +353,25 @@ function EngineLesson() {
         {
           'The scratch builder exposes tokens, offsets, row owners, positions, last rows and mask. The NumPy route constructs the same objects independently. '
         }
-        <code>{'scatter_last'}</code>
+        <Code>{'scatter_last'}</Code>
         {
           " restores the association between sampled rows and request IDs. Reordering the packed requests changes offsets but should preserve each request's result after correct scattering. An incomplete prompt chunk cannot yet provide that request's prompt-end sample."
         }
       </Prose>
 
+      <Prose>{"Change B's arrival, its cap and the page pool below to see when B can join."}</Prose>
+
       <EngineFigure id="D08" />
 
       <Prose>
         {
-          'In the retained anchor trace, A arrives at logical tick 0 and B at tick 1. A emits at ticks 0, 1 and 2. With six reserved pages available, B emits at ticks 1 and 2. With five pages, it waits and emits at ticks 3 and 4. These are scheduling iterations, not milliseconds. They establish the order of work and release, not native throughput.'
+          "In the finite engine's anchor trace, A arrives at logical tick 0 and B at tick 1. A emits at ticks 0, 1 and 2. With six reserved pages available, B emits at ticks 1 and 2. With five pages, it waits and emits at ticks 3 and 4. These are scheduling iterations, not milliseconds. They establish the order of work and release, not native throughput."
         }
       </Prose>
 
       <Prose>
         {
-          "Iteration-level membership allows a newly admitted request to join continuing requests. That is the central continuous-batching idea developed in the earlier lesson and in Orca's iteration scheduling. A real runner may use packed tensors, kernels and worker processes very different from this finite model. Our trace makes the ownership boundary testable without claiming to reproduce those implementations."
+          "Iteration-level membership allows a newly admitted request to join continuing requests. That is the central continuous-batching idea developed in the continuous batching lesson and in Orca's iteration scheduling. A real runner may use packed tensors, kernels and worker processes very different from this finite model. Our trace makes the ownership boundary testable without claiming to reproduce those implementations."
         }
       </Prose>
 
@@ -342,6 +383,12 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>
+        {
+          'Step through the ticks below, and change the pool and page size, to see reserved, live and slack rows.'
+        }
+      </Prose>
+
       <EngineFigure id="D09" />
 
       <Prose>
@@ -350,15 +397,21 @@ function EngineLesson() {
         }
       </Prose>
 
-      <Prose>{'If pages hold b rows, the reservation is'}</Prose>
+      <Prose>{'If pages hold b rows, the reservation R(P, G, b), in pages, is'}</Prose>
 
       <div className="neural-equation">
-        <MathBlock>{'R(P,G,b)=\\left\\lceil\\frac{P+G-1}{b}\\right\\rceil.'}</MathBlock>
+        <MathBlock>{'R=\\left\\lceil\\frac{P+G-1}{b}\\right\\rceil.'}</MathBlock>
       </div>
 
       <Prose>
         {
           'The inequality used for admission is total reserved pages plus new demand no greater than the pool. It uses reservations, not just rows already written. A request that needs more pages than the entire pool is rejected under this policy; waiting cannot make it feasible.'
+        }
+      </Prose>
+
+      <Prose>
+        {
+          'Change the fixed occupants, element size and cached rows below to see when the budget becomes infeasible.'
         }
       </Prose>
 
@@ -368,7 +421,7 @@ function EngineLesson() {
         {
           'Logical pages acquire a byte meaning only after the model layout is specified. For ordinary dense K/V storage, bytes per cached token on one device are '
         }
-        <code>{'2 × layers × local KV heads × head dimension × bytes per element'}</code>
+        <Code>{'2 × layers × local KV heads × head dimension × bytes per element'}</Code>
         {
           ". The factor 2 counts keys and values. The heads resident on that device matter; a global model number can overcount or undercount a shard's local budget."
         }
@@ -384,11 +437,11 @@ function EngineLesson() {
 
       <Prose>
         {''}
-        <code>{'reservation'}</code>
+        <Code>{'reservation'}</Code>
         {' validates its positive integer inputs before rounding. '}
-        <code>{'device_budget'}</code>
+        <Code>{'device_budget'}</Code>
         {
-          " returns a device-local accounting result. The finite check uses 512 bytes per page and a residual budget of 4,096 bytes, giving eight pages. These small byte counts are supplied operands, not a measurement of Pythia's server memory. A setting such as memory utilization is an engine-specific budget input, not a universal percentage of free KV safety margin."
+          " returns a device-local accounting result. The finite check uses 512 bytes per page and a residual budget of 4,096 bytes, giving eight pages. These small byte counts are teaching operands, not a measurement of Pythia's server memory. A setting such as memory utilization is an engine-specific budget input, not a universal percentage of free KV safety margin."
         }
       </Prose>
 
@@ -400,25 +453,33 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>{'Move the read boundary below across the two bytes of “é”.'}</Prose>
+
       <EngineFigure id="D11" />
 
       <Prose>
         {'UTF-8 encodes “é” as the bytes '}
-        <code>{'C3 A9'}</code>
+        <Code>{'C3 A9'}</Code>
         {
-          '. If a read ends after C3, the incremental decoder retains that incomplete character. It cannot emit a valid “é” until A9 arrives. Decoding every read independently can fail even when the complete byte stream is valid.'
+          '. If a read ends after C3, the incremental decoder holds that incomplete character. It cannot emit a valid “é” until A9 arrives. Decoding every read independently can fail even when the complete byte stream is valid.'
         }
       </Prose>
 
       <Prose>
         {'Next comes SSE framing. Lines beginning with '}
-        <code>{'data:'}</code>
+        <Code>{'data:'}</Code>
         {
           ' contribute text to an event. A blank line dispatches the accumulated data, joining repeated data fields with a newline. Comments beginning with '
         }
-        <code>{':'}</code>
+        <Code>{':'}</Code>
         {
           ' do not become data. LF, CR and CRLF line endings need to work even when CR and LF arrive in separate reads.'
+        }
+      </Prose>
+
+      <Prose>
+        {
+          'Choose a byte stream and a read size below, then step through the reads; the second part shows a whole stream at once.'
         }
       </Prose>
 
@@ -428,15 +489,15 @@ function EngineLesson() {
         {
           'Only after an event is assembled do we parse its JSON. Our native adapter validates the types of '
         }
-        <code>{'stop'}</code>
+        <Code>{'stop'}</Code>
         {', '}
-        <code>{'content'}</code>
+        <Code>{'content'}</Code>
         {
-          ' and token IDs when those fields are supplied; the stream supervisor separately requires a terminal '
+          ' and token IDs when those fields are present; the stream supervisor separately requires a terminal '
         }
-        <code>{'stop:true'}</code>
+        <Code>{'stop:true'}</Code>
         {' event. The literal '}
-        <code>{'[DONE]'}</code>
+        <Code>{'[DONE]'}</Code>
         {
           ' used by some compatible interfaces is not native JSON and is refused by this adapter. An event with empty content can carry metadata without being first visible text.'
         }
@@ -446,7 +507,7 @@ function EngineLesson() {
 
       <Prose>
         {''}
-        <code>{'SSEDataParser'}</code>
+        <Code>{'SSEDataParser'}</Code>
         {
           ' uses an incremental UTF-8 decoder, handles one leading BOM, buffers line endings and dispatches data events at blank lines. It is a teaching subset: it does not implement reconnection or EventSource event-ID behavior. It deliberately refuses invalid UTF-8 rather than using the standard browser EventSource replacement-decoding policy. An unfinished final event at EOF is discarded, not silently promoted to a complete record.'
         }
@@ -454,7 +515,7 @@ function EngineLesson() {
 
       <Prose>
         {
-          'The finite driver checks every two-chunk split of three literal fixtures, including non-ASCII and CRLF boundaries. It also retains explicit malformed-input and partial-EOF cases. Passing those cases establishes the declared parser contract; it does not establish every browser EventSource feature.'
+          'The finite driver checks every two-chunk split of three literal byte streams, including non-ASCII and CRLF boundaries. It also checks explicit malformed-input and partial-EOF cases. Passing those cases establishes the declared parser contract; it does not establish every browser EventSource feature.'
         }
       </Prose>
 
@@ -480,6 +541,8 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>{'Move the safe point below and watch the residual interval change.'}</Prose>
+
       <EngineFigure id="D13" />
 
       <Prose>
@@ -490,7 +553,13 @@ function EngineLesson() {
 
       <Prose>
         {
-          'The finite engine checks cancellation before admission and execution at a tick. Its recorded cancellation case stops A at tick 1 and lets B use the released reservation at that same tick. Another case cancels A after it has finished; no second terminal event or release occurs. These checks concern local state transitions, not cancellation behavior of every native engine.'
+          'The finite engine checks cancellation before admission and execution at a tick. In its cancellation case, A is canceled at tick 1 and B uses the released reservation at that same tick. Another case cancels A after it has finished; no second terminal event or release occurs. These checks concern local state transitions, not cancellation behavior of every native engine.'
+        }
+      </Prose>
+
+      <Prose>
+        {
+          'Cancel or finish the requests below, and choose what happens to page P once nothing references it.'
         }
       </Prose>
 
@@ -534,6 +603,12 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>
+        {
+          'Add a delivery delay below, reduce the observation to one output, or lose the token correspondence.'
+        }
+      </Prose>
+
       <EngineFigure id="D15" />
 
       <Prose>
@@ -558,6 +633,8 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>{'Tighten or relax the first-content limit below, or remove every arrival.'}</Prose>
+
       <EngineFigure id="D16" />
 
       <Prose>
@@ -576,13 +653,13 @@ function EngineLesson() {
 
       <Prose>
         {''}
-        <code>{'RequestTrace'}</code>
+        <Code>{'RequestTrace'}</Code>
         {' validates ordered coherent timestamps and compatible outcomes. '}
-        <code>{'request_metrics'}</code>
+        <Code>{'request_metrics'}</Code>
         {' calculates only available quantities. '}
-        <code>{'cohort_metrics'}</code>
+        <Code>{'cohort_metrics'}</Code>
         {
-          ' selects arrivals in a half-open window and observes outcomes through a stated cutoff. It keeps all offers in the denominator and reports missingness. Its finite fixture uses the same two-second denominator as the drawing: 0.25 is the success fraction, while 0.5 has units of good requests per second.'
+          ' selects arrivals in a half-open window and observes outcomes through a stated cutoff. It keeps all offers in the denominator and reports missingness. Its finite example uses the same two-second denominator as the drawing: 0.25 is the success fraction, while 0.5 has units of good requests per second.'
         }
       </Prose>
 
@@ -592,15 +669,19 @@ function EngineLesson() {
         {
           'A native route starts with compatible artifacts, not an engine name. We use the existing EleutherAI Pythia-14m checkpoint at revision '
         }
-        <code>{'cf967c0a9a04383db6f7b1108d86b2962634b4ac'}</code>
+        <Code>{'cf967c0a'}</Code>
         {', the llama.cpp Windows CPU release '}
-        <code>{'b11429'}</code>
+        <Code>{'b11429'}</Code>
         {', and its matching source commit '}
-        <code>{'d81235049384534c167caea52b85a694f6103d14'}</code>
-        {
-          '. The six checkpoint files, executable and dependent libraries are hash-bound in the retained records.'
-        }
+        <Code>{'d8123504'}</Code>
+        {'; the README gives both full 40-character hashes. '}
+        <Code>{'model-source-report.json'}</Code>
+        {' lists a SHA-256 hash for each of the six checkpoint files, and '}
+        <Code>{'acquire_engine.py'}</Code>
+        {' checks the published digest of the CPU archive before unpacking it.'}
       </Prose>
+
+      <Prose>{'Highlight one toy head below to follow its rows through the permutation.'}</Prose>
 
       <EngineFigure id="D17" />
 
@@ -608,11 +689,11 @@ function EngineLesson() {
         {
           "Pythia's six GPTNeoX blocks have hidden width 128, four attention heads and MLP width 512. Each block adds parallel pre-normalized attention and MLP branches to its residual. The checkpoint stores attention projection rows grouped by head: each head contributes its Q, K and V channels. The converter reshapes weights to "
         }
-        <code>{'[4, 3, 32, 128]'}</code>
+        <Code>{'[4, 3, 32, 128]'}</Code>
         {
           ' and concatenates all Q rows, then all K rows, then all V rows. The corresponding bias permutation uses '
         }
-        <code>{'[4, 3, 32]'}</code>
+        <Code>{'[4, 3, 32]'}</Code>
         {
           ". Changing the order without changing the consumer's interpretation would mix the projections."
         }
@@ -628,15 +709,15 @@ function EngineLesson() {
         {
           'The actual file contains 26 F16 tensors and 50 F32 tensors, totaling 28,155,904 tensor bytes. Its '
         }
-        <code>{'general.file_type'}</code>
+        <Code>{'general.file_type'}</Code>
         {
           ' metadata key is absent. The native properties/models endpoints consequently report the literal string '
         }
-        <code>{'(guessed) all F32'}</code>
+        <Code>{'(guessed) all F32'}</Code>
         {
           ": the pinned loader guesses from the most frequent tensor type by tensor count, so the fifty smaller F32 tensors win that vote. This label is not an accurate description of every tensor's storage. The read-only GGUF inventory and converter tensor log establish the mixed storage; the requested "
         }
-        <code>{'--outtype f16'}</code>
+        <Code>{'--outtype f16'}</Code>
         {' flag alone would not have proved it.'}
       </Prose>
 
@@ -654,31 +735,43 @@ function EngineLesson() {
         {
           'Conversion verifies the existing checkpoint files and acquired Python source hashes, then invokes the matching complete converter with '
         }
-        <code>{'--outtype f16'}</code>
+        <Code>{'--outtype f16'}</Code>
         {' and offline flags. The converter depends on its neighboring '}
-        <code>{'conversion'}</code>
+        <Code>{'conversion'}</Code>
         {' and '}
-        <code>{'gguf-py'}</code>
+        <Code>{'gguf-py'}</Code>
         {
           " packages; copying only the entrypoint is insufficient. Read the dependency requirements before invoking it. Use an isolated environment rather than replacing an unrelated project's packages."
         }
       </Prose>
 
       <Prose>
-        {'Our first conversion failed at '}
-        <code>{'rotary_pct'}</code>
-        {'. The original config retained that field, but Transformers 5.19 moved it into '}
-        <code>{'rope_parameters.partial_rotary_factor'}</code>
-        {' when '}
-        <code>{'AutoConfig.to_dict()'}</code>
+        {"The configuration library matters as much as the checkpoint. Pythia's "}
+        <Code>{'config.json'}</Code>
+        {' has a top-level '}
+        <Code>{'rotary_pct'}</Code>
+        {' field. Transformers 5.19 normalizes the config in '}
+        <Code>{'AutoConfig.to_dict()'}</Code>
+        {' and moves that value into '}
+        <Code>{'rope_parameters'}</Code>
+        {' as '}
+        <Code>{'partial_rotary_factor'}</Code>
         {
-          ' normalized the config. The pinned converter expected the older top-level field. Tensor preparation had completed, but no valid GGUF was produced. Successful imports were therefore weaker evidence than end-to-end conversion. The failed command, complete stderr and environment record remain part of the observation.'
+          ', while this pinned converter reads the top-level field. Under Transformers 5.19 the converter therefore stops at '
+        }
+        <Code>{'rotary_pct'}</Code>
+        {
+          ' after tensor preparation, and no valid GGUF is written. An import that succeeds is weaker evidence than a conversion that completes.'
         }
       </Prose>
 
       <Prose>
         {
-          "The source recommends Transformers 4.57.6. The bounded correction used that version with tokenizers 0.22.2 and huggingface-hub 0.36.2 in a separate private target, preserving the converter and checkpoint bytes. A config-only probe confirmed the original architectural fields, and the single corrected conversion passed. It produced a 29,929,408-byte GGUF, whose full SHA256 is in the observation file. Torch 2.14 CPU and NumPy 2.3.5 were retained and explicitly differ from the converter's recommended full requirements. This successful route establishes compatibility for the recorded conversion; neither the version number nor the earlier import check alone established it."
+          'The converter source recommends Transformers 4.57.6. With that version, tokenizers 0.22.2 and huggingface-hub 0.36.2 in an isolated environment, the same converter and checkpoint bytes convert successfully, and the config keeps its architectural fields. The result is a 29,929,408-byte GGUF whose full SHA-256 is in '
+        }
+        <Code>{'observations.json'}</Code>
+        {
+          ". Torch 2.14 CPU and NumPy 2.3.5 differ from the converter's full recommended requirements. A completed conversion establishes compatibility for this route only; a version number or an import check alone does not."
         }
       </Prose>
 
@@ -686,17 +779,17 @@ function EngineLesson() {
 
       <Prose>
         {'The native supervisor starts only its own process on a free loopback port. '}
-        <code>{'-ngl 0'}</code>
+        <Code>{'-ngl 0'}</Code>
         {' keeps model layers on CPU; '}
-        <code>{'-c 512'}</code>
+        <Code>{'-c 512'}</Code>
         {' sets the context envelope; '}
-        <code>{'-np 1'}</code>
+        <Code>{'-np 1'}</Code>
         {' selects one slot; '}
-        <code>{'-t 2'}</code>
+        <Code>{'-t 2'}</Code>
         {' and '}
-        <code>{'-tb 2'}</code>
+        <Code>{'-tb 2'}</Code>
         {' select two generation and prompt-processing threads. '}
-        <code>{'--no-warmup'}</code>
+        <Code>{'--no-warmup'}</Code>
         {
           ' avoids an extra warmup run. These flags describe this experiment, not universally optimal settings. The supervisor records startup, waits for health, inspects properties/models, and tokenizes four fixed prompts before generation.'
         }
@@ -704,15 +797,19 @@ function EngineLesson() {
 
       <Prose>
         {
-          'It passes those exact token ID arrays to completion, including the recorded special-token policy. Each request asks for 16 new tokens, temperature 0, only the temperature sampler, seed 0, no prompt-cache reuse, raw IDs and streaming. In the pinned implementation, nonpositive temperature keeps the highest-logit candidate and suppresses the others; the sampler chain then selects from the resulting distribution. This does not promise cross-build output identity. The documented native cap can be exceeded to finish a multibyte character, so the raw result must be retained rather than cropped to make a count assertion pass.'
+          'It passes those exact token ID arrays to completion, including the special-token policy used for tokenization. Each request asks for 16 new tokens, temperature 0, only the temperature sampler, seed 0, no prompt-cache reuse, raw IDs and streaming. In the pinned implementation, nonpositive temperature keeps the highest-logit candidate and suppresses the others; the sampler chain then selects from the resulting distribution. This does not promise cross-build output identity. The documented native cap can be exceeded to finish a multibyte character, so the raw result must be kept rather than cropped to make a count assertion pass.'
         }
+      </Prose>
+
+      <Prose>
+        {'Choose a saved native request below and inspect any of its seventeen events.'}
       </Prose>
 
       <EngineFigure id="D18" />
 
       <Prose>
         {'All four native requests completed. The table reports client '}
-        <code>{'perf_counter'}</code>
+        <Code>{'perf_counter'}</Code>
         {
           " elapsed times in seconds; it does not mix them with the server's internal timing fields."
         }
@@ -773,7 +870,7 @@ function EngineLesson() {
         {
           'Each request had sixteen nonterminal events carrying one ID each, followed by one terminal event with empty content and an empty token array. Thus these particular records establish a one-ID-per-nonterminal-event correspondence; the parser never assumes it for arbitrary streams. There is no cumulative terminal array to count again. Every stop reason was '
         }
-        <code>{'limit'}</code>
+        <Code>{'limit'}</Code>
         {
           ', and each server timing record reported zero reused prompt-cache tokens. Cached input lengths were 20, 25, 25 and 19, respectively—prompt length plus fifteen previously emitted inputs. The requested special-token policy inserted no additional beginning token in these actual tokenizations.'
         }
@@ -781,25 +878,27 @@ function EngineLesson() {
 
       <Prose>
         {
-          'The complete saved output for A begins “ the United States.” B repeats “ blue,” eight times; C returns “ b.b.b.b.b.b.b.b.”; D continues with a list of restaurants. These are actual poor continuations, not a validated factual answer, a correct function or a measured quality score. The raw streams and full strings remain available in '
+          'The complete saved output for A begins “ the United States.” B repeats “ blue,” eight times; C returns “ b.b.b.b.b.b.b.b.”; D continues with a list of restaurants. These are actual poor continuations, not a validated factual answer, a correct function or a measured quality score. The parsed events and full strings remain available in '
         }
         <a href={'/learn/examples/inference-engines/evidence/observations.json'}>
           {'observations.json'}
         </a>
-        {'. Successful transport and token accounting do not imply useful model behavior.'}
-      </Prose>
-
-      <Prose>
         {
-          'After the fourth request, the supervisor terminated its owned Windows process and waited for exit. The recorded final exit code is 1 from that termination; the established fact is that the process exited, not that the engine performed an application-level graceful shutdown. No request or conversion was repeated to improve the displayed output.'
+          '; the response bytes beside it are as received, except that the local model path the server reported was shortened to a file name. Successful transport and token accounting do not imply useful model behavior.'
         }
       </Prose>
 
       <Prose>
         {
-          'The four source strings are a sentence completion, a colour list, a small Python function prefix and a sentence containing “café”. They are authored probes, not representative traffic or a quality benchmark. No conclusion about concurrency, native cancellation, GPU acceleration, prefix-hit rates or p99 latency follows from them. The server is terminated and waited for in '
+          "After the fourth request, the supervisor terminated its owned Windows process and waited for exit. The server's final exit code is 1 after that termination. It establishes that the process exited, not that the engine performed an application-level graceful shutdown. Each request ran once, so the displayed outputs were not chosen from several attempts."
         }
-        <code>{'finally'}</code>
+      </Prose>
+
+      <Prose>
+        {
+          'The four source strings are a sentence completion, a colour list, a small Python function prefix and a sentence containing “café”. They are hand-written probes, not representative traffic or a quality benchmark. No conclusion about concurrency, native cancellation, GPU acceleration, prefix-hit rates or p99 latency follows from them. The server is terminated and waited for in '
+        }
+        <Code>{'finally'}</Code>
         {'; closing a client alone would not prove process cleanup.'}
       </Prose>
 
@@ -812,13 +911,15 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>{'Outline one engine below; all six drawings stay visible.'}</Prose>
+
       <EngineFigure id="D19" />
 
       <Prose>
         {'The pinned '}
         <strong>{'vLLM'}</strong>
         {' architecture separates the offline '}
-        <code>{'LLM'}</code>
+        <Code>{'LLM'}</Code>
         {
           ' class from the serving entrypoint. Its V1 serving description distinguishes the API process, engine core and GPU workers. The API handles input/output, the core owns scheduling and KV management, and workers perform model execution. This separation explains why an HTTP symptom and a worker computation problem may require different instrumentation. '
         }
@@ -836,7 +937,7 @@ function EngineLesson() {
         {''}
         <strong>{'SGLang'}</strong>
         {' exposes chat-compatible requests and a native '}
-        <code>{'/generate'}</code>
+        <Code>{'/generate'}</Code>
         {
           ' route. In the pinned request tutorial, the native streaming example carries cumulative text. To recover each new suffix, the client tracks the previous length. Treating every cumulative record as a delta would repeat already delivered text. The same HTTP content type does not select the correct response adapter for you. '
         }
@@ -851,12 +952,20 @@ function EngineLesson() {
       </Prose>
 
       <Prose>
+        {
+          'The drawing below shows three cumulative records from such a stream and the two ways an adapter can read them.'
+        }
+      </Prose>
+
+      <EngineFigure id="D33" />
+
+      <Prose>
         {''}
         <strong>{'TensorRT-LLM'}</strong>
         {
-          ' illustrates why version-specific sources matter. At the inspected revision, its migration guide removes the TensorRT engine backend and identifies PyTorch as the sole execution backend. The current quick-start serves a checkpoint directly. An older architecture page or remembered '
+          ' illustrates why version-specific sources matter. At the pinned revision, its migration guide removes the TensorRT engine backend and identifies PyTorch as the sole execution backend. The current quick-start serves a checkpoint directly. An older architecture page or remembered '
         }
-        <code>{'trtllm-build'}</code>
+        <Code>{'trtllm-build'}</Code>
         {
           ' command must not override that explicit migration document. This is a dated source statement, not a claim about every release bearing the name. '
         }
@@ -898,9 +1007,9 @@ function EngineLesson() {
         {''}
         <strong>{'llama.cpp'}</strong>
         {
-          " supplies an ordinary local CPU route as well as other backends. GGUF packages tensors and metadata for its runtime. The server's native "
+          " provides an ordinary local CPU route as well as other backends. GGUF packages tensors and metadata for its runtime. The server's native "
         }
-        <code>{'/completion'}</code>
+        <Code>{'/completion'}</Code>
         {
           ' interface has explicit tokenizer, sampler and streaming controls. Our observation supports only the exact checkpoint, conversion, executable and settings in its record; a broad CPU feature statement would be weaker evidence. '
         }
@@ -930,13 +1039,19 @@ function EngineLesson() {
         {'.'}
       </Prose>
 
+      <Prose>
+        {
+          'Choose an evidence layer and a proposition below; each status applies to that proposition only.'
+        }
+      </Prose>
+
       <EngineFigure id="D20" />
 
       <Prose>
         {'Read '}
         <a href={'/learn/examples/inference-engines/engine-recipes.md'}>{'engine-recipes.md'}</a>
         {
-          ' for complete ordinary launch and client examples for all six. Those optional recipes are source-inspected and unexecuted here; only the separate controlled CPU route has local execution evidence. Each recipe explains the required environment and cleanup. GPU-oriented instructions are not silently presented as Windows CPU commands.'
+          ' for complete ordinary launch and client examples for all six. Those optional recipes follow the pinned documentation and have no local run; only the separate controlled CPU route has local execution evidence. Each recipe explains the required environment and cleanup. GPU-oriented instructions are not silently presented as Windows CPU commands.'
         }
       </Prose>
 
@@ -946,9 +1061,9 @@ function EngineLesson() {
         {
           'The evidence manifest attaches a precise proposition, source, scope and status to each claim. '
         }
-        <code>{'select_candidates'}</code>
+        <Code>{'select_candidates'}</Code>
         {
-          ' requires the conjunction of your requirements. A missing claim is unknown, while explicit incompatible evidence excludes a candidate. A source that documents streaming in general does not establish that your chosen model, precision and platform stream correctly together. The observed native result is a separate evidence layer; the original source-only manifest remains recoverable.'
+          ' requires the conjunction of your requirements. A missing claim is unknown, while explicit incompatible evidence excludes a candidate. A source that documents streaming in general does not establish that your chosen model, precision and platform stream correctly together. The local CPU run is a separate evidence layer; the source-only evidence stays available on its own.'
         }
       </Prose>
 
@@ -959,6 +1074,10 @@ function EngineLesson() {
         {
           'This deeper branch connects the preceding inference lessons. Each feature changes particular work and state. They cannot be combined safely by multiplying separate advertised speedups.'
         }
+      </Prose>
+
+      <Prose>
+        {'Change one earlier ID or the adapter below to see how much of the prefix stays reusable.'}
       </Prose>
 
       <EngineFigure id="D21" />
@@ -997,6 +1116,8 @@ function EngineLesson() {
         {' own those full algorithms.'}
       </Prose>
 
+      <Prose>{'Change how much prefill and decode work each feature keeps below.'}</Prose>
+
       <EngineFigure id="D23" />
 
       <Prose>
@@ -1020,6 +1141,8 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>{'Edit one interval below while the baseline stays fixed.'}</Prose>
+
       <EngineFigure id="D24" />
 
       <Prose>
@@ -1030,21 +1153,25 @@ function EngineLesson() {
 
       <Prose>
         {
-          'Repeated generated text may be a cumulative-stream adapter error, not a model repetition problem. A tokenizer mismatch changes inputs even when prompts look identical. A model load failure can come from incompatible tensor metadata. A request that never progresses may be infeasible under the admission policy rather than merely unlucky in a queue. Preserve the raw request and response before changing sampling settings.'
+          'Repeated generated text may be a cumulative-stream adapter error (section 10), not a model repetition problem. A tokenizer mismatch changes inputs even when prompts look identical. A model load failure can come from incompatible tensor metadata. A request that never progresses may be infeasible under the admission policy rather than merely unlucky in a queue. Preserve the raw request and response before changing sampling settings.'
         }
       </Prose>
+
+      <Prose>{'Change the pool or cancel A below, and compare the two counters.'}</Prose>
 
       <EngineFigure id="D25" />
 
       <Prose>
         {
-          'A cumulative output counter grows at each recorded output; its slope over an interval is an aggregate rate. Queue occupancy rises on arrival and falls on admission or removal. Neither is a per-request latency percentile. Scraped histogram buckets estimate distributions under their bucket scheme; raw individual completion times answer a different question. Label clock origin, interval and units before interpreting a curve.'
+          'A cumulative output counter grows at each emitted output; its slope over an interval is an aggregate rate. Queue occupancy rises on arrival and falls on admission or removal. Neither is a per-request latency percentile. Scraped histogram buckets estimate distributions under their bucket scheme; raw individual completion times answer a different question. Label clock origin, interval and units before interpreting a curve.'
         }
       </Prose>
 
       <Prose>
+        {''}
+        <Code>{'finite_study.py'}</Code>
         {
-          'The finite campaign passed 146 declared cases in one execution, covering request validation, admission and cleanup traces, packing, every selected SSE split, metrics, source-backed eligibility and matched comparisons. These are correctness cases, not 146 timed engine runs. The retained conversion failure demonstrates another boundary: valid checkpoint bytes and successful tensor preparation did not establish compatible configuration metadata.'
+          ' declares 146 cases covering request validation, admission and cleanup traces, packing, every selected SSE split, metrics, source-backed eligibility and matched comparisons; the saved run passes all of them. These are correctness cases, not 146 timed engine runs. The Transformers 5.19 conversion failure in section 9 shows another boundary: valid checkpoint bytes and successful tensor preparation did not establish compatible configuration metadata.'
         }
       </Prose>
 
@@ -1054,9 +1181,9 @@ function EngineLesson() {
         {
           "The driver writes each case's operands and returned result before checking its independent expected value. A failure preserves the started case and traceback and stops the sequence. Read "
         }
-        <code>{'result.json'}</code>
+        <Code>{'result.json'}</Code>
         {
-          ' alongside the journal to distinguish “the operation ran and disagreed” from “the operation never returned”. Repeating a test into the same output directory is refused, preventing an accidental overwrite of the original result.'
+          " alongside the journal to distinguish “the operation ran and disagreed” from “the operation never returned”. Repeating a test into the same output directory is refused, preventing an accidental overwrite of a previous run's result."
         }
       </Prose>
 
@@ -1066,6 +1193,10 @@ function EngineLesson() {
         {
           'This deeper branch starts with a ledger, not a bar chart. If two runs changed their prompts, output caps or cache state, a difference in elapsed time cannot be attributed solely to the engine setting named in the chart.'
         }
+      </Prose>
+
+      <Prose>
+        {'Change one control of the right-hand run below to see the comparison blocked.'}
       </Prose>
 
       <EngineFigure id="D26" />
@@ -1082,19 +1213,23 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>{"Move the observation cutoff below, or remove A's quality result."}</Prose>
+
       <EngineFigure id="D27" />
 
       <Prose>
         {
-          'Every offered request needs a receipt, including rejection, cancellation, error or censoring. “Completed in both” can be a useful paired subset, but it is conditional: it may omit exactly the jobs one configuration handles poorly. Keep its count and the all-offered result alongside it.'
+          'Every offered request needs an outcome row, including rejection, cancellation, error or censoring. “Completed in both” can be a useful paired subset, but it is conditional: it may omit exactly the jobs one configuration handles poorly. Keep its count and the all-offered result alongside it.'
         }
       </Prose>
+
+      <Prose>{'Choose one of the saved comparison cases below.'}</Prose>
 
       <EngineFigure id="D28" />
 
       <Prose>
         {
-          'For the finite matched fixture, both records use the same controls and request identities; the independently expected mean completion-latency difference is 0.10 seconds. Changing the cache mode produces a confound rather than a new performance conclusion. Removing an offered receipt blocks the aggregate. These supplied values test the comparator; they are not a measured two-engine benchmark.'
+          "In the finite matched example, both records use the same controls and request identities; the independently expected mean completion-latency difference is 0.10 seconds. Changing the cache mode produces a confound rather than a performance conclusion. Removing one offered request's outcome row blocks the aggregate. These declared test values check the comparator; they are not a measured two-engine benchmark."
         }
       </Prose>
 
@@ -1102,9 +1237,9 @@ function EngineLesson() {
 
       <Prose>
         {''}
-        <code>{'validate_run'}</code>
-        {' checks the manifest and receipts before '}
-        <code>{'compare_runs'}</code>
+        <Code>{'validate_run'}</Code>
+        {' checks the manifest and every outcome row before '}
+        <Code>{'compare_runs'}</Code>
         {
           ' calculates summaries. Identity hashes make changed controls visible; they cannot guarantee that an inaccurate manifest describes reality. Preserve raw outputs, exact commands and provenance so the ledger can be audited. Four sequential native requests can illustrate that audit, but cannot establish a stable tail percentile or rank six engines.'
         }
@@ -1118,16 +1253,22 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>{"Move B's deadline and the waiting limit below."}</Prose>
+
       <EngineFigure id="D29" />
 
       <Prose>
         {
           'Our finite engine checks deadlines at a safe point. A deadline equal to the current tick has expired: the comparison is '
         }
-        <code>{'deadline <= now'}</code>
+        <Code>{'deadline <= now'}</Code>
         {
           '. A queued expired request is removed before runner submission. Cancellation and expiry produce distinct reasons, even when both free the same reservation. The native four-request route does not test these finite policy choices.'
         }
+      </Prose>
+
+      <Prose>
+        {"Change A's output cap below so that its reservation fits or exceeds the pool."}
       </Prose>
 
       <EngineFigure id="D30" />
@@ -1153,11 +1294,13 @@ function EngineLesson() {
         }
       </Prose>
 
+      <Prose>{'Choose any number of hard requirements below, then the evidence available.'}</Prose>
+
       <EngineFigure id="D31" />
 
       <Prose>
         {
-          "The pinned llama.cpp CPU route is a candidate for the first question. It is not thereby fastest or cheapest. If another engine's inspected documents do not establish the exact joint route, mark it unknown rather than globally incompatible. Seek the missing compatibility evidence or conduct a bounded test in the appropriate environment."
+          "The pinned llama.cpp CPU route is a candidate for the first question. It is not thereby fastest or cheapest. If another engine's pinned documents do not establish the exact joint route, mark it unknown rather than globally incompatible. Seek the missing compatibility evidence or conduct a bounded test in the appropriate environment."
         }
       </Prose>
 
@@ -1178,9 +1321,11 @@ function EngineLesson() {
 
       <Prose>
         {
-          'Return to A. Its bytes became IDs, its validated job entered a queue, admission reserved state, scheduler iterations selected input rows, the runner supplied scores, token selection chose IDs and commits updated the record. Streaming delivered records while terminal handling released local ownership.'
+          'Return to A. Its bytes became IDs, its validated job entered a queue, admission reserved state, scheduler iterations selected input rows, the runner computed scores, token selection chose IDs and commits updated the record. Streaming delivered records while terminal handling released local ownership.'
         }
       </Prose>
+
+      <Prose>{'Follow one stage below; the whole path stays visible.'}</Prose>
 
       <EngineFigure id="D32" />
 
@@ -1225,7 +1370,7 @@ function EngineLesson() {
 
           <Prose>
             {'Your Python model produces text offline, but '}
-            <code>{'POST /v1/chat/completions'}</code>
+            <Code>{'POST /v1/chat/completions'}</Code>
             {
               ' returns HTTP 404. Name two facts the offline result establishes and two things it does not establish. What should you inspect next?'
             }
@@ -1244,9 +1389,9 @@ function EngineLesson() {
               {
                 'The offline result shows that this process loaded a usable artifact and completed that inference call. It does not show that a server is running at the requested address or that this path is registered. Inspect the actual listening process, base URL, health response and documented route. A native '
               }
-              <code>{'/completion'}</code>
+              <Code>{'/completion'}</Code>
               {' endpoint is not automatically '}
-              <code>{'/v1/chat/completions'}</code>
+              <Code>{'/v1/chat/completions'}</Code>
               {'. Changing the sampling temperature cannot repair a missing route.'}
             </Prose>
           </details>
@@ -1277,28 +1422,38 @@ function EngineLesson() {
         </section>
 
         <section className="lesson-exercise" data-lesson-exercise="3">
-          <H3>{'3. A cancellation arrives too late'}</H3>
+          <H3>{'3. Two late signals after a cap'}</H3>
 
           <Prose>
-            {'A terminal trace already contains '}
-            <code>{'emit EOS'}</code>
-            {', '}
-            <code>{'release A'}</code>
-            {', '}
-            <code>{'finish A:eos'}</code>
             {
-              '. A cancellation arrives afterward. A faulty handler appends another release and terminal event. Repair the transition rule and write the correct additional events.'
+              'A twelve-page pool has four free pages while request C holds three. C reaches its output cap, and the trace records '
+            }
+            <Code>{'emit 47'}</Code>
+            {', '}
+            <Code>{'release C (3 pages)'}</Code>
+            {', '}
+            <Code>{'finish C:limit'}</Code>
+            {
+              ". At the next safe point the engine sees both C's passed deadline and the client's cancellation. A faulty handler runs the full terminal path once for each late signal. How many free pages does the faulty pool report, how many should it report, and how many terminal events should C's trace contain?"
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'Check terminal status before changing ownership.'}</Prose>
+            <Prose>
+              {
+                'Count the pages each terminal path returns, and compare the total with the size of the pool.'
+              }
+            </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'If A is already terminal, the terminal transition returns without releasing or emitting again. There are no additional ownership or terminal events; a separate diagnostic may record that a late cancellation was ignored. The pool must not gain pages twice. This idempotent local transition does not prove exactly-once network delivery.'
+                "The correct release takes the pool from 4 to 4 + 3 = 7 free pages. The faulty handler returns C's three pages twice more, reporting 7 + 3 + 3 = 13 free pages in a twelve-page pool, which breaks page conservation. The trace should contain exactly one terminal event, "
+              }
+              <Code>{'finish C:limit'}</Code>
+              {
+                '; the late deadline and the cancellation change nothing, although a diagnostic may note that they were ignored. The fix is to check terminal status before changing ownership, so both late signals return without releasing or emitting. This idempotent local rule does not prove exactly-once network delivery.'
               }
             </Prose>
           </details>
@@ -1320,13 +1475,13 @@ function EngineLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {'A then B gives offsets '}
-              <code>{'[0, 2, 5]'}</code>
+              <Code>{'[0, 2, 5]'}</Code>
               {', positions '}
-              <code>{'[0, 1, 0, 1, 2]'}</code>
+              <Code>{'[0, 1, 0, 1, 2]'}</Code>
               {' and last rows 1 and 4. B then A gives offsets '}
-              <code>{'[0, 3, 5]'}</code>
+              <Code>{'[0, 3, 5]'}</Code>
               {', positions '}
-              <code>{'[0, 1, 2, 0, 1]'}</code>
+              <Code>{'[0, 1, 2, 0, 1]'}</Code>
               {
                 ' and last rows 2 for B and 4 for A. Scatter by request identity after the permutation. Row 0 conditions on only the first token of whichever request is first; it is not the complete-prompt output row for either request here.'
               }
@@ -1361,46 +1516,76 @@ function EngineLesson() {
 
           <Prose>
             {
-              'One read ends at the first byte of UTF-8 “é”. Another read contains the rest of that event plus an entire second SSE event. The client calls JSON parsing once per read. Give the correct processing stages and the EOF rule for a final event with no blank line.'
+              'A client decodes each network read as UTF-8 on its own, splits the result at newlines and parses each '
+            }
+            <Code>{'data:'}</Code>
+            {' line as JSON. The first read ends after the bytes '}
+            <Code>{'E2 82'}</Code>
+            {' of the three-byte euro sign “€” ('}
+            <Code>{'E2 82 AC'}</Code>
+            {'). The second read holds '}
+            <Code>{'AC'}</Code>
+            {", the rest of that event's JSON, the blank line, and a whole second event whose "}
+            <Code>{'data'}</Code>
+            {' is split over two '}
+            <Code>{'data:'}</Code>
+            {
+              ' lines. Which step fails first, what should each parser stage hold after the first read, and what happens at EOF if a third event never receives its blank line?'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
-              {'There are two independent boundaries before JSON: characters and events.'}
+              {'There are two independent boundaries before JSON: characters and events. Repeated '}
+              <Code>{'data'}</Code>
+              {' fields join before parsing.'}
             </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
+              {'Decoding the first read on its own fails first: '}
+              <Code>{'E2 82'}</Code>
               {
-                'Feed bytes into an incremental UTF-8 decoder; feed decoded characters into a line buffer; accumulate '
+                ' is an incomplete character. After the first read, a correct incremental decoder holds those two bytes and outputs nothing for them, the line buffer holds the unfinished '
               }
-              <code>{'data'}</code>
+              <Code>{'data:'}</Code>
               {
-                " fields until a blank line dispatches an event; then parse that event's data as native JSON. The split character waits for its second byte. The merged read may dispatch two events. Under this parser's contract, the unfinished final event is discarded at EOF. Neither “one read equals one event” nor “one event equals one token” is valid."
+                " line, and no event has been dispatched. The second read completes “€”, finishes the first event at its blank line and dispatches it; the second event's two "
+              }
+              <Code>{'data'}</Code>
+              {
+                ' fields are joined with a newline, and only then is the joined text parsed as one JSON value. Parsing each '
+              }
+              <Code>{'data:'}</Code>
+              {
+                " line separately would fail on half a JSON object. Under this parser's contract, the third event without a blank line is discarded at EOF rather than promoted to a record. Neither “one read equals one event” nor “one line equals one record” is valid."
               }
             </Prose>
           </details>
         </section>
 
         <section className="lesson-exercise" data-lesson-exercise="7">
-          <H3>{'7. Cancel one shared owner'}</H3>
+          <H3>{'7. Three requests, two shared pages'}</H3>
 
           <Prose>
             {
-              'A and B both reference prefix page P. A owns private tail X and B owns private tail Y. A disconnects and the engine acknowledges cancellation. List the active references afterward, then explain what may happen when B also finishes.'
+              'Requests D, E and F share prefix page P1. E and F also share the next page P2, while D continues on its own page U. After P2, E owns page V and F owns page W. Give the active reference count of P1 and P2. Then E is canceled and the engine acknowledges it; later F finishes. After each step, give both counts, the private pages that are freed and what a reusable-prefix cache may keep.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'Count references separately from reusable-cache residency.'}</Prose>
+            <Prose>
+              {
+                'A request references every page on its path. Count references separately from cache residency.'
+              }
+            </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'Remove A→P and A→X, freeing X. Keep B→P and B→Y; P still has one active owner. After B finishes, remove those references and free Y. P now has zero active references and can be evicted, but a reusable-prefix cache may retain it under its policy. Client disconnect alone is not proof that the engine has already performed these transitions.'
+                "Initially P1 has three active references (D, E, F) and P2 has two (E, F). After E's cancellation, P1 has two (D, F), P2 has one (F), and V is freed. After F finishes, P1 has one (D) and stays live for D; P2 has zero, and W is freed. P2 may now be evicted, but a reusable-prefix cache may keep it resident under its policy. U stays live until D ends. A client disconnect alone is not proof that the engine has already performed these transitions."
               }
             </Prose>
           </details>
@@ -1452,7 +1637,7 @@ function EngineLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'The model artifact matches. The runtime does not: kernels, numerical behavior or defaults may differ. Neither equal generated text nor equal latency follows from temperature 0. Record executable/dependency hashes, flags, effective sampler settings, prompt IDs and outputs. A bounded new comparison would be a separate recorded experiment, not permission to relabel an old result as a run of the new build.'
+                'The model artifact matches. The runtime does not: kernels, numerical behavior or defaults may differ. Neither equal generated text nor equal latency follows from temperature 0. Record executable and dependency hashes, flags, effective sampler settings, prompt IDs and outputs. A bounded comparison would be a separate experiment with its own saved results, not permission to relabel an old result as a run of the other build.'
               }
             </Prose>
           </details>
@@ -1476,7 +1661,7 @@ function EngineLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'No. The required proposition is this model family with this precision on this backend. Keep it unknown until a source or bounded observation establishes the combination. Explicit evidence that the combination is unsupported would exclude it; absence alone should not be converted into a global incompatibility claim. Retain both narrower sources because they explain which pieces are known.'
+                'No. The required proposition is this model family with this precision on this backend. Keep it unknown until a source or bounded observation establishes the combination. Explicit evidence that the combination is unsupported would exclude it; absence alone should not be converted into a global incompatibility claim. Keep both narrower sources because they explain which pieces are known.'
               }
             </Prose>
           </details>
@@ -1498,7 +1683,7 @@ function EngineLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'Prefix alone gives 10 + 90 = 100 ms. Decode alone gives 30 + 60 = 90 ms. Together they give 10 + 60 = 70 ms. Combined speedup is 120/70 ≈ 1.7143×. Multiplying 120/100 by 120/90 gives 1.6×, a different quantity. The separability was supplied for this exercise; actual caching, batching and speculation may interact, so their combined latency needs measurement.'
+                'Prefix alone gives 10 + 90 = 100 ms. Decode alone gives 30 + 60 = 90 ms. Together they give 10 + 60 = 70 ms. Combined speedup is 120/70 ≈ 1.7143×. Multiplying 120/100 by 120/90 gives 1.6×, a different quantity. The separability is an assumption of this exercise; actual caching, batching and speculation may interact, so their combined latency needs measurement.'
               }
             </Prose>
           </details>
@@ -1509,7 +1694,7 @@ function EngineLesson() {
 
           <Prose>
             {
-              'Server compute remains 200 ms, while client first-content latency increases by 400 ms. A dashboard labels the model “three times slower”. Explain the attribution error and propose measurements that could distinguish two other causes.'
+              'Server compute stays at 350 ms while client first-content latency rises from 420 ms to 670 ms. A dashboard divides the two latencies and labels the model “1.6 times slower”. Explain the attribution error and propose measurements that could distinguish two other causes.'
             }
           </Prose>
           <details>
@@ -1520,7 +1705,7 @@ function EngineLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'The unchanged compute interval does not support that model-slowdown claim. Measure admission/preprocessing/queue durations to test whether work waits longer before execution. Measure server emission and client receipt or local transport/proxy durations to test delayed delivery. Use synchronized clocks for cross-process differences or compare coherent local durations. More detailed kernel timing alone cannot locate time outside the kernel.'
+                'The 250 ms increase lies outside the 350 ms compute interval, which did not change, so it does not support a model-slowdown claim; 670/420 ≈ 1.6 describes the whole client path. Measure admission, preprocessing and queue durations to test whether work waits longer before execution. Measure server emission and client arrival times, or local transport and proxy durations, to test delayed delivery. Use synchronized clocks for cross-process differences or compare coherent local durations. More detailed kernel timing alone cannot locate time outside the kernel.'
               }
             </Prose>
           </details>
@@ -1553,28 +1738,30 @@ function EngineLesson() {
         </section>
 
         <section className="lesson-exercise" data-lesson-exercise="14">
-          <H3>{'14. An impossible head request'}</H3>
+          <H3>{'14. Three queued jobs and a deadline'}</H3>
 
           <Prose>
             {
-              'A waiting job requires seven pages but the entire pool has six. The next job requires two pages. The policy cannot preempt or spill state. Explain why waiting on the first job forever is wrong and describe a progressing policy. What happens at deadline equal to the current tick?'
+              "An eight-page pool has three pages reserved by a running request R. The queue holds J1 (needs nine pages), J2 (needs six) and J3 (needs four), in that order. The policy cannot preempt or spill state. What should one admission scan at this tick do with each job? R and J3 both release their pages before tick 7, and J2's deadline is tick 7. What happens to J2 at tick 7?"
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
-              {'Distinguish temporarily unavailable capacity from a request that can never fit.'}
+              {
+                'Distinguish a job that can never fit the pool from one that only waits for free pages, and remember when the deadline check runs.'
+              }
             </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'The seven-page request is permanently infeasible under this pool and reservation policy. Reject it explicitly, then consider the feasible job subject to the remaining reservations. Merely waiting for currently active work cannot enlarge the pool. At '
+                'Five pages are free. J1 needs more than the whole pool, so it can never fit: reject it explicitly instead of letting it block the queue. J2 fits the pool but not the five free pages, so it waits. J3 fits, so admit it, leaving one page free. At tick 7 all eight pages are free, but the deadline check runs before admission and '
               }
-              <code>{'deadline <= now'}</code>
+              <Code>{'deadline <= now'}</Code>
               {
-                ', expire the request before runner submission. This policy addresses this progress case without claiming a universal fairness guarantee.'
+                ' holds (7 ≤ 7), so J2 expires before runner submission. This progresses on these cases without claiming a universal fairness guarantee.'
               }
             </Prose>
           </details>
@@ -1585,40 +1772,36 @@ function EngineLesson() {
 
           <Prose>
             {
-              'You require offline Windows CPU use, a supported small model and inspectable streaming. Which lesson route is a candidate, what evidence is still needed for another checkpoint, and what ranking cannot follow?'
+              'Your hard requirements are R1, Linux GPU serving; R2, HTTP streaming; and R3, 4-bit weights on that backend. Hypothetical engine X documents R1 and R2 and says nothing about R3. Engine Y documents R1 and R2 and states that its backend cannot load 4-bit weights. Engine Z documents R1 and R3 and has no streaming statement. Classify each engine, give the eligible set, and say what to do next. What ranking cannot follow?'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>
-              {
-                'Use the exact native route as scoped evidence and keep changed artifacts outside that scope.'
-              }
-            </Prose>
+            <Prose>{'Missing evidence and explicit incompatibility lead to different sets.'}</Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {
-                'The pinned llama.cpp CPU route is a candidate. For another checkpoint, verify architecture, tokenizer, conversion metadata, executable compatibility and the intended endpoint, then retain an appropriately bounded observation. The existing small-model route cannot certify that new combination. It also cannot establish fastest, cheapest or best quality among six engines. Other source-only stacks remain unknown for an unverified joint route rather than universally unsuitable.'
+                "X is unknown because R3 has no evidence. Y is excluded because an explicit statement rules out R3. Z is unknown because R2 has no evidence. The eligible set is empty, and that empty set with its reasons is the correct result. Next, look for a pinned source on X's 4-bit support and Z's streaming, or run a bounded test of each missing proposition in the intended environment; or relax a requirement. Even if X or Z later becomes eligible, eligibility says nothing about which engine is fastest, cheapest or best in quality."
               }
             </Prose>
           </details>
         </section>
 
         <section className="lesson-exercise" data-lesson-exercise="16">
-          <H3>{'16. A replica fails after partial output'}</H3>
+          <H3>{'16. A replica fails before any output'}</H3>
 
           <Prose>
             {
-              "A server replica emits two chunks, then dies. A gateway automatically repeats the request on another replica and concatenates the new stream. Does the engine's exactly-once local cleanup guarantee justify this behavior? State the missing contract."
+              "A client sends a request with its own idempotency key K. The gateway forwards it to replica R1, which accepts it and then dies before sending a single chunk. The gateway resends the request with key K to replica R2. Is this retry safe for the client's visible text? What can key K let the gateway or R2 decide, and what does R1's local exactly-once cleanup rule tell you about R1's work?"
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
               {
-                'Ask who owns already delivered output and who decides whether a second generation is a duplicate.'
+                'Separate what the client has already seen from what R1 may have done before it died.'
               }
             </Prose>
           </details>
@@ -1626,7 +1809,7 @@ function EngineLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                "No. Local cleanup governs that process's reservations and terminal transitions. It does not define distributed retries, idempotency, whether generation can be reproduced, or how the client handles partial output. The gateway needs an explicit request identity and retry/partial-output policy; blindly concatenating a restarted answer can duplicate or contradict text. The next architecture lesson owns this cross-replica contract."
+                "No text reached the client, so a resend cannot duplicate visible output. Key K lets the gateway or R2 recognize the request as a retry: if a completed result for K was stored, it can be returned instead of generating again, and two concurrent attempts with K can be merged into one. R1's local cleanup rule tells you nothing here: R1's process died, so its terminal transitions never ran, and R1 may already have spent compute or billed tokens. The gateway needs an explicit contract for key K, covering how long results are stored, whether a retry may generate a different answer, and how the client learns that it received a retry. The next architecture lesson owns this cross-replica contract."
               }
             </Prose>
           </details>
@@ -1646,7 +1829,7 @@ function EngineLesson() {
             {'examples archive'}
           </a>
           {
-            ' contains the complete files below, setup instructions, pinned source inventories and retained observations. Model weights, native binaries and the full converter repository remain separate reproducible acquisitions. Program displays present complete source, and the raw links are useful for local execution and comparison.'
+            ' contains the complete files below, setup instructions, pinned source inventories and saved observations. Model weights, native binaries and the full converter repository remain separate reproducible acquisitions. Program displays present complete source, and the raw links are useful for local execution and comparison.'
           }
         </Prose>
 
@@ -1657,7 +1840,11 @@ function EngineLesson() {
             [
               <>
                 {''}
-                <a href={'/learn/examples/inference-engines/README.md'}>{'README.md'}</a>
+                <a href={'/learn/examples/inference-engines/README.md'}>
+                  {''}
+                  <Code>{'README.md'}</Code>
+                  {''}
+                </a>
                 {''}
               </>,
               <>{'Environment, exact commands, limitations and file map.'}</>,
@@ -1666,7 +1853,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/request_contract.py'}>
-                  {'request_contract.py'}
+                  {''}
+                  <Code>{'request_contract.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1676,7 +1865,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/engine_lifecycle.py'}>
-                  {'engine_lifecycle.py'}
+                  {''}
+                  <Code>{'engine_lifecycle.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1686,7 +1877,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/packed_requests.py'}>
-                  {'packed_requests.py'}
+                  {''}
+                  <Code>{'packed_requests.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1696,16 +1889,22 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/capacity_accounting.py'}>
-                  {'capacity_accounting.py'}
+                  {''}
+                  <Code>{'capacity_accounting.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
-              <>{'Count reserved rows/pages and device-local bytes.'}</>,
+              <>{'Count reserved rows, pages and device-local bytes.'}</>,
             ],
             [
               <>
                 {''}
-                <a href={'/learn/examples/inference-engines/sse_records.py'}>{'sse_records.py'}</a>
+                <a href={'/learn/examples/inference-engines/sse_records.py'}>
+                  {''}
+                  <Code>{'sse_records.py'}</Code>
+                  {''}
+                </a>
                 {''}
               </>,
               <>{'Assemble UTF-8 and native data events.'}</>,
@@ -1714,7 +1913,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/stream_client.py'}>
-                  {'stream_client.py'}
+                  {''}
+                  <Code>{'stream_client.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1724,17 +1925,21 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/request_metrics.py'}>
-                  {'request_metrics.py'}
+                  {''}
+                  <Code>{'request_metrics.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
-              <>{'Calculate observable request/cohort metrics.'}</>,
+              <>{'Calculate observable request and cohort metrics.'}</>,
             ],
             [
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/engine_requirements.py'}>
-                  {'engine_requirements.py'}
+                  {''}
+                  <Code>{'engine_requirements.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1744,17 +1949,21 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/compare_traces.py'}>
-                  {'compare_traces.py'}
+                  {''}
+                  <Code>{'compare_traces.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
-              <>{'Guard matched comparisons and retain offered outcomes.'}</>,
+              <>{'Guard matched comparisons and keep every offered outcome.'}</>,
             ],
             [
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/acquire_engine.py'}>
-                  {'acquire_engine.py'}
+                  {''}
+                  <Code>{'acquire_engine.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1764,7 +1973,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/convert_checkpoint.py'}>
-                  {'convert_checkpoint.py'}
+                  {''}
+                  <Code>{'convert_checkpoint.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1774,7 +1985,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/native_cpu_route.py'}>
-                  {'native_cpu_route.py'}
+                  {''}
+                  <Code>{'native_cpu_route.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1784,7 +1997,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/finite_study.py'}>
-                  {'finite_study.py'}
+                  {''}
+                  <Code>{'finite_study.py'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1794,7 +2009,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/engine-recipes.md'}>
-                  {'engine-recipes.md'}
+                  {''}
+                  <Code>{'engine-recipes.md'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1804,7 +2021,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/engine-evidence.json'}>
-                  {'engine-evidence.json'}
+                  {''}
+                  <Code>{'engine-evidence.json'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1814,7 +2033,9 @@ function EngineLesson() {
               <>
                 {''}
                 <a href={'/learn/examples/inference-engines/model-source-report.json'}>
-                  {'model-source-report.json'}
+                  {''}
+                  <Code>{'model-source-report.json'}</Code>
+                  {''}
                 </a>
                 {''}
               </>,
@@ -1831,7 +2052,7 @@ function EngineLesson() {
           {' develops iteration-level scheduling and selective batching. '}
           <a href={'https://arxiv.org/abs/2309.06180'}>{'PagedAttention'}</a>
           {
-            ' develops block-based KV management and sharing; its experiments do not supply universal modern-engine performance ratios. '
+            ' develops block-based KV management and sharing; its experiments do not provide universal modern-engine performance ratios. '
           }
           <a href={'https://arxiv.org/abs/2312.07104'}>{'SGLang'}</a>
           {
@@ -1849,7 +2070,7 @@ function EngineLesson() {
             {'WHATWG event-stream interpretation'}
           </a>
           {
-            " supplies the framing rules behind the parser's declared subset. Return to the local source and retained byte fixtures when changing an adapter: protocol correctness is easier to check with literal records than with a model-generated paragraph alone."
+            " defines the framing rules behind the parser's declared subset. Return to the local source and the saved byte streams when changing an adapter: protocol correctness is easier to check with literal records than with a model-generated paragraph alone."
           }
         </Prose>
 

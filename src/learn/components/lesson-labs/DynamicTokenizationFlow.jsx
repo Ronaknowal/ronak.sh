@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { FlowLab, FlowControls, FlowSlider, FlowChoice, FlowReadout, flowNumber } from './LessonFlow.jsx';
 import { PIECE_COLORS, HAND_RULES, DELETE_RULES, LATTICE_PIECES, LATTICE_WEIGHTS, INPUT_ROWS, OUTPUT_ROWS, OUTPUT_BIAS, HIDDEN, INCLUD_RULES, pieceColour, pieceLabel, byteString, rankedTrace, mergeCompetition, unigramLattice, seededSample, lossStatistics, adaptivePriority, residueDecision, entropyBits, bpeTrees, cleanupTrace, compactModel, prefixState, tokenMetrics, rowBudget } from '../../data/dynamic-tokenization-models.js';
 import './dynamic-tokenization-flow.css';
@@ -22,20 +22,52 @@ function Strip({pieces,label,selected,excluded=[],positions=false}) {
     return <Piece key={`${i}-${piece}`} piece={piece} selected={piece===selected} excluded={excluded.includes(piece)} note={positions?`${start}–${offset} bytes`:undefined}/>;
   }):<span className="dt-empty">∅ no ordinary pieces</span>}</div></div>;
 }
-function AlignedStrip({nodes,label,excluded=[],bytes}) {
-  return <div className="dt-aligned-strip"><p className="dt-label">{label}</p><div className="dt-byte-lane" style={{width:`${Math.max(1,bytes)*2.3}rem`}}>{nodes.length?nodes.map((node,i)=><div key={i} style={{width:`${node.piece.length*2.3}rem`}}><Piece piece={node.piece} excluded={excluded.includes(node.piece)} note={`${node.start}–${node.end}`}/></div>):<span>∅ empty path</span>}</div></div>;
+function useMeasuredWidth() {
+  const ref=useRef(null),[layout,setLayout]=useState(null);
+  useEffect(()=>{
+    const element=ref.current;if(!element||typeof ResizeObserver==='undefined')return undefined;
+    const measure=()=>setLayout({width:element.clientWidth,font:parseFloat(getComputedStyle(element).fontSize)||16});
+    measure();const observer=new ResizeObserver(measure);observer.observe(element);return()=>observer.disconnect();
+  },[]);
+  return [ref,layout];
+}
+// Bytes that do not decode on their own (non-ASCII parts of a character) are shown as two hex digits.
+const hexBytes=piece=>Array.from(piece,character=>character.charCodeAt(0).toString(16).padStart(2,'0')).join(' ');
+const hasHighByte=text=>Array.from(text).some(character=>character.charCodeAt(0)>127);
+const laneLabel=piece=>{const label=pieceLabel(piece);return hasHighByte(piece)&&label===Array.from(piece,character=>`\\x${character.charCodeAt(0).toString(16).padStart(2,'0')}`).join('')?hexBytes(piece):label;};
+const hexClass=piece=>laneLabel(piece)!==pieceLabel(piece)?'dt-hex':undefined;
+function AlignedStages({raw,stages}) {
+  // Every stage shares one byte grid. Narrow columns wrap all stages together at the same byte boundary.
+  const bytes=raw.length,[ref,layout]=useMeasuredWidth();
+  let perRow=Math.max(1,bytes),cell=null;
+  if(layout&&layout.width>0&&bytes){perRow=Math.max(1,Math.min(bytes,Math.floor(layout.width/(1.3*layout.font))));cell=Math.min(2.3*layout.font,layout.width/perRow);}
+  const chunks=bytes?Array.from({length:Math.ceil(bytes/perRow)},(_,i)=>[i*perRow,Math.min(bytes,(i+1)*perRow)]):[[0,0]];
+  const columns=count=>cell?`repeat(${count},${Math.floor(cell*100)/100}px)`:`repeat(${Math.max(1,count)},minmax(0,1fr))`;
+  return <div className="dt-aligned" ref={ref}>{hasHighByte(raw)&&<p className="dt-label">Non-ASCII bytes are shown as two hex digits, such as c3.</p>}{chunks.map(([c0,c1],chunk)=><div className="dt-aligned-block" key={c0}>
+    {chunks.length>1&&<p className="dt-label">Bytes {c0}–{c1-1}</p>}
+    <div className="dt-byte-lane is-ruler" style={{gridTemplateColumns:columns(c1-c0)}}>{bytes?Array.from(raw.slice(c0,c1),(byte,i)=><span key={i}><span className={hexClass(byte)}>{laneLabel(byte)}</span><small>{c0+i}</small></span>):<span>∅ no bytes</span>}</div>
+    {stages.map(stage=><Fragment key={stage.name}>
+      {stage.arrow&&<Arrow label={chunk===0?stage.arrow:undefined}/>}
+      <p className="dt-label">{stage.label}</p>
+      <div className="dt-byte-lane" data-stage={stage.name} style={{gridTemplateColumns:columns(c1-c0)}}>{stage.nodes.length?stage.nodes.filter(node=>node.start<c1&&node.end>c0).map(node=>{
+        const s=Math.max(node.start,c0),e=Math.min(node.end,c1),whole=s===node.start&&e===node.end;
+        return <span key={node.start} className={`dt-lane-piece${node.start<c0?' is-cut-left':''}${node.end>c1?' is-cut-right':''}${(stage.excluded||[]).includes(node.piece)?' is-excluded':''}`} style={{...style(node.piece),gridColumn:`${s-c0+1} / ${e-c0+1}`}} data-piece-raw={node.piece} title={`${pieceLabel(node.piece)}: bytes ${node.start}–${node.end-1}`}>
+          <span className={hexClass(whole?node.piece:node.piece.slice(s-node.start,e-node.start))}>{whole?laneLabel(node.piece):laneLabel(node.piece.slice(s-node.start,e-node.start))}</span>{whole&&e-s>=3&&<small>{node.start}–{node.end-1}</small>}
+        </span>;}):<span className="dt-empty">∅ empty path</span>}</div>
+    </Fragment>)}
+  </div>)}</div>;
 }
 function Groups({groups,label,selected}) {
   return <div>{label&&<p className="dt-label">{label}</p>}<div className="dt-groups">{groups.length?groups.map((group,i)=><div className="dt-group" key={i}><span className="dt-group-label">group {i+1}</span><Strip pieces={group} selected={selected}/></div>):<span>∅ no pretokens</span>}</div></div>;
 }
-function Matrix({rows,label,identities,selected,excluded=[]}) {
-  return <div className="dt-matrix-object"><p className="dt-label">{label}</p><div className="dt-matrix">{rows.map((row,i)=><div key={i} className={`dt-matrix-row${selected===i?' is-selected':''}${excluded.includes(i)?' is-excluded':''}`} data-row-id={i} style={style(identities?.[i]??String(i))}>
-    <span className="dt-row-address">{i}</span>{row.map((value,j)=><span key={j} className="dt-cell">{number(value)}</span>)}
+function Matrix({rows,label,identities,selected,excluded=[],named=false}) {
+  return <div className="dt-matrix-object"><p className="dt-label">{label}</p><div className={`dt-matrix${named?' is-named':''}`}>{rows.map((row,i)=><div key={i} className={`dt-matrix-row${selected===i?' is-selected':''}${excluded.includes(i)?' is-excluded':''}`} data-row-id={i} style={style(identities?.[i]??String(i))}>
+    {named&&<span className="dt-row-name">{pieceLabel(identities[i])}{excluded.includes(i)?' · excluded':''}</span>}<span className="dt-row-address">{i}</span>{row.map((value,j)=><span key={j} className="dt-cell">{number(value)}</span>)}
   </div>)}</div></div>;
 }
-function Bars({rows,label,unit='count',maximum}) {
+function Bars({rows,label,unit='count',maximum,compact=false}) {
   const max=maximum??Math.max(1,...rows.map(row=>row.value??0));
-  return <div className="dt-bars"><p className="dt-label">{label}</p>{rows.map((row,i)=><div className="dt-bar-row" key={i} style={style(row.identity??row.label)}>
+  return <div className={`dt-bars${compact==='wide'?' is-compact-wide':compact?' is-compact':''}`}><p className="dt-label">{label}</p>{rows.map((row,i)=><div className="dt-bar-row" key={i} style={style(row.identity??row.label)}>
     <span>{row.label}</span><div className="dt-bar-track"><span style={{width:`${100*(row.value??0)/max}%`}}/></div><span>{row.value===null?'n/a':`${number(row.value)} ${unit}`}</span>
   </div>)}</div>;
 }
@@ -68,7 +100,7 @@ export function AdaptationTimeline() {
     <div className="dt-timeline">
       <div className="dt-timeline-lane"><p>Boundless: tokenizer fitting</p><Strip pieces={[' of',' the']} label="complete pretokens"/><Arrow label="learn saved supermerge"/><Strip pieces={[' of the']} label="saved rule + dictionary"/><span className="dt-stage-dot">then downstream model training</span></div>
       <div className="dt-timeline-lane"><p>ADAT: before final training</p><Strip pieces={['a','b','ab','aba','abab']} label="candidate dictionary"/><div className="dt-probe-skeleton"><span>fresh probe</span><svg viewBox="0 0 150 70" aria-hidden="true"><path d="M15 15L70 25M15 35L70 25M15 55L70 45M15 35L70 45M70 25L135 15M70 25L135 35M70 45L135 35M70 45L135 55" stroke="#aaa" fill="none"/>{[[15,15],[15,35],[15,55],[70,25],[70,45],[135,15],[135,35],[135,55]].map(([x,y])=><circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill="#c084fc"/>)}</svg><span>measured losses → prune</span></div><Strip pieces={['a','b','ab']} label="selected dictionary"/><span className="dt-stage-dot">fresh next probe → final model</span></div>
-      <div className="dt-timeline-lane"><p>LiteToken: existing trained model</p><Matrix rows={[[1,0,0],[0,1,0],[0,0,1]]} identities={['cor','ruptions','corruption']} excluded={[1]} label="trained rows; exclude residue"/><Arrow label="gather retained rows"/><Matrix rows={[[1,0,0],[0,0,1]]} identities={['cor','corruption']} label="compacted existing rows"/><span className="dt-stage-dot">clean input + restrict output</span></div>
+      <div className="dt-timeline-lane"><p>LiteToken: existing trained model</p><Matrix named rows={[[1,0,0],[0,1,0],[0,0,1]]} identities={['cor','ruptions','corruption']} excluded={[1]} label="trained rows; exclude residue"/><Arrow label="gather retained rows"/><Matrix named rows={[[1,0,0],[0,0,1]]} identities={['cor','corruption']} label="compacted existing rows"/><span className="dt-stage-dot">clean input + restrict output</span></div>
     </div><figcaption>The row/piece specimens are constructed anatomy; this timeline is not a performance plot or an online vocabulary update.</figcaption>
   </Drawing>;
 }
@@ -79,27 +111,45 @@ export function SupermergeGroups() {
     <Drawing name="supermerge" label="Bytes nested inside pretoken brackets and complete merged groups">
       <Groups groups={trace.initial} label="Original bytes inside regex pretokens"/>
       <Arrow label="Saved regular merges collapse groups"/>
-      {superStep&&<><Groups groups={trace.history[trace.history.indexOf(superStep)-1].groups} selected=" of" label="Just before supermerge rank 5: both partner groups are complete"/><Arrow label="Rank 5: ␠of + ␠the → ␠of␠the"/></>}
+      {superStep&&<><Groups groups={trace.history[trace.history.indexOf(superStep)-1].groups} selected=" of" label="Just before supermerge rank 5: both partner groups are complete"/><Arrow label="Rank 5: ␣of + ␣the → ␣of␣the"/></>}
       <Groups groups={trace.groups} label="Final groups under the constructed saved rules"/>
     </Drawing>
     <FlowControls><TextInput label="Text to encode" value={text} onChange={setText}/><FlowChoice label="Changed case" options={[["Tip of the hat","Phrase"],["Tip 123 hat","Digits"],["Tip of, the hat","Punctuation"],["","Empty"]]} value={text} onChange={setText}/><Reset onClick={()=>setText('Tip of the hat')}/></FlowControls>
-    <FlowReadout data-model="supermerge">{trace.bytes} original UTF-8 bytes → {trace.pieces} pieces. {superStep?'Whole eligible ␠of/␠the groups join at saved rank 5.':'No applicable saved supermerge; boundaries remain.'}</FlowReadout>
+    <FlowReadout data-model="supermerge">{trace.bytes} original UTF-8 bytes → {trace.pieces} pieces. {superStep?'Whole eligible ␣of/␣the groups join at saved rank 5.':'No applicable saved supermerge; boundaries remain.'}</FlowReadout>
   </FlowLab>;
 }
 export function MergeCompetition() {
-  const [regular,setRegular]=useState(12),[superCount,setSuper]=useState(14),[pair,setPair]=useState(90),[tau,setTau]=useState(.9),[constituent,setConstituent]=useState('piece');
-  const kind=superCount>=regular?'super':'regular';
-  const result=mergeCompetition(regular,superCount,pair,100,120,tau,constituent==='byte',kind);
-  return <FlowLab id="dt-competition" label="Compare merge counts and constituent IoS">
-    <Drawing name="competition" label="Frequency bars and consumed portions of two constituent occurrence sets">
-      <Bars label="Legal candidate frequencies" rows={[{label:'regular pair',value:regular,identity:'ab'},{label:'superpair',value:superCount,identity:' of the'}]} unit="occurrences" maximum={30}/>
-      <div className="dt-winner">Selected kind: <strong>{result.winner??'none'}</strong>{result.tie?' — declared supermerge tie-break':''}</div>
-      <p className="dt-label">{result.winner===null?'Separate constituent-count specimen is inactive: no candidate selected':`Separate constituent-count specimen for the selected ${kind==='super'?'supermerge':'regular merge'} kind`}</p>
-      <div className="dt-columns-2"><Bars label="u: 100 total occurrences" rows={[{label:'consumed',value:pair,identity:'u'},{label:'remaining',value:100-pair,identity:'u'}]} maximum={120}/><Bars label="v: 120 total occurrences" rows={[{label:'consumed',value:pair,identity:'v'},{label:'remaining',value:120-pair,identity:'v'}]} maximum={120}/></div>
-      <div className="dt-decision-row"><Piece piece={constituent==='byte'?'u':'uv'} excluded={result.deleteLeft} note={result.deleteLeft?'delete to bytes':'retain'}/><span>IoS(u)={pair}/100={number(result.leftIoS)}</span><span>IoS(v)={pair}/120={number(result.rightIoS)}</span></div>
+  const [regular,setRegular]=useState(12),[superCount,setSuper]=useState(14);
+  const result=mergeCompetition(regular,superCount,0,100,120,1);
+  return <FlowLab id="dt-competition" label="Compare legal regular and superpair counts">
+    <Drawing name="competition" label="Counts of the best legal regular pair and the best legal superpair">
+      <div className="dt-candidate-pair"><div><p className="dt-label">Best regular pair inside one group</p><div className="dt-rule-line"><Piece piece="a"/><span>+</span><Piece piece="b"/><span>→</span><Piece piece="ab"/></div></div><div><p className="dt-label">Best superpair across two complete groups</p><div className="dt-rule-line"><Piece piece=" of"/><span>+</span><Piece piece=" the"/><span>→</span><Piece piece=" of the"/></div></div></div>
+      <Bars label="Legal candidate counts" rows={[{label:'regular a+b',value:regular,identity:'ab'},{label:'super ␣of+␣the',value:superCount,identity:' of the'}]} unit="occurrences" maximum={30}/>
+      <div className="dt-winner">Selected operation: <strong>{result.winner===null?'none':result.winner==='super'?'supermerge ␣of␣the':'regular merge ab'}</strong>{result.tie?' — equal counts, declared supermerge tie-break':''}</div>
     </Drawing>
-    <FlowControls><FlowSlider name="Regular pair count" value={regular} onChange={setRegular} min={0} max={30} step={1}/><FlowSlider name="Superpair count" value={superCount} onChange={setSuper} min={0} max={30} step={1}/><FlowSlider name="Consumed pair occurrences" value={pair} onChange={setPair} min={0} max={100} step={1}/><FlowSlider name="Strict deletion threshold τ" value={tau} onChange={setTau} min={0} max={1} step={.05}/><FlowChoice label="Constituent" options={[["piece","Non-base piece"],["byte","Base byte"]]} value={constituent} onChange={setConstituent}/><Reset onClick={()=>{setRegular(12);setSuper(14);setPair(90);setTau(.9);setConstituent('piece');}}/></FlowControls>
-    <FlowReadout data-model="competition">{result.winner===null?'No observed candidate: no merge or deletion occurs.':<>Count competition chooses {result.winner}. The separate constituent fixture {kind==='super'?'does not delete after a supermerge':constituent==='byte'?'protects the base byte':result.deleteLeft?'deletes u because its IoS strictly exceeds τ':'retains u because its IoS does not strictly exceed τ'}. Equality uses retention in this strict reference.</>}</FlowReadout>
+    <FlowControls><FlowSlider name="Regular pair count" value={regular} onChange={setRegular} min={0} max={30} step={1}/><FlowSlider name="Superpair count" value={superCount} onChange={setSuper} min={0} max={30} step={1}/><Reset onClick={()=>{setRegular(12);setSuper(14);}}/></FlowControls>
+    <FlowReadout data-model="competition">{result.winner===null?'No observed candidate: no merge occurs this round.':result.tie?`Both kinds have ${regular} occurrences; the declared tie-break selects the supermerge.`:`The ${result.winner==='super'?'superpair':'regular pair'} has the higher count (${Math.max(regular,superCount)} against ${Math.min(regular,superCount)}), so it is saved at the next rank.`}</FlowReadout>
+  </FlowLab>;
+}
+export function ConstituentDeletion() {
+  const [pair,setPair]=useState(95),[tau,setTau]=useState(.9),[constituent,setConstituent]=useState('piece');
+  const base=constituent==='byte',result=mergeCompetition(1,0,pair,100,120,tau,base,'regular');
+  const decision=(remove,ratio,isBase)=>isBase?'protected base byte: keep':remove?`IoS ${number(ratio)} > τ: delete`:`IoS ${number(ratio)} ≤ τ: keep`;
+  return <FlowLab id="dt-deletion" label="Decide whether a regular merge deletes its constituent">
+    <Drawing name="deletion" label="Occurrences of each constituent consumed by the selected regular merge, and the deletion decision">
+      <div className="dt-rule-line"><span>selected regular merge</span><Piece piece="u"/><span>+</span><Piece piece="v"/><span>→</span><Piece piece="uv" note={`${pair} occurrences`}/></div>
+      <p className="dt-equation">IoS(u) = {pair}/100 = {number(result.leftIoS)} · IoS(v) = {pair}/120 = {number(result.rightIoS)} · τ = {number(tau)}</p>
+    </Drawing>
+    <FlowControls><FlowSlider name="Deletion threshold τ" value={tau} onChange={setTau} min={0} max={1} step={.05}/><FlowChoice label="u is" options={[["piece","a non-base piece"],["byte","a single base byte"]]} value={constituent} onChange={setConstituent}/><FlowSlider name="Merged uv occurrences f(u,v)" value={pair} onChange={setPair} min={0} max={100} step={1}/><Reset onClick={()=>{setPair(95);setTau(.9);setConstituent('piece');}}/></FlowControls>
+    <FlowReadout data-model="deletion">{base?'u is a single byte, so it stays for coverage whatever its IoS. ':result.deleteLeft?`IoS(u) strictly exceeds τ, so u is deleted. `:`IoS(u) does not strictly exceed τ, so u stays. `}{result.deleteRight?'IoS(v) also exceeds τ, so v is deleted.':'v stays.'}</FlowReadout>
+    <Drawing name="deletion-decisions" label="Occurrences of u and v consumed by the merge, and each deletion decision" caption="A tie with τ keeps the piece in this strict reference.">
+      <div className="dt-deletion-decisions">
+        <div className="dt-decision-row"><Piece piece="u" excluded={result.deleteLeft} note={decision(result.deleteLeft,result.leftIoS,base)}/><Piece piece="v" excluded={result.deleteRight} note={decision(result.deleteRight,result.rightIoS,false)}/></div>
+        {result.deleteLeft&&<p className="dt-deletion-effect">{100-pair===0?'No lone u occurrences remain, so nothing is rewritten.':`The ${100-pair} lone u occurrences are rewritten as u's bytes.`}</p>}
+        {result.deleteRight&&<p className="dt-deletion-effect">The {120-pair} lone v occurrences are rewritten as v's bytes.</p>}
+      </div>
+      <Bars label="Before the merge: u 100, v 120 occurrences" rows={[{label:'u inside uv',value:pair,identity:'uv'},{label:'u still alone',value:100-pair,identity:'u'},{label:'v inside uv',value:pair,identity:'uv'},{label:'v still alone',value:120-pair,identity:'v'}]} maximum={120} compact="wide"/>
+    </Drawing>
   </FlowLab>;
 }
 export function RankedReplay() {
@@ -113,9 +163,51 @@ export function RankedReplay() {
       <Groups groups={active.groups} label={`State after ${active.rank<0?'byte initialization':`rank ${active.rank}`}`}/>
       <p className="dt-floor">Future search: ranks &gt; {active.rank}. Earlier ranks stay behind the floor.</p>
     </Drawing>
-    <FlowControls><FlowChoice label="Saved-rule fixture" options={[["phrase","Phrase"],["delete","Merge then delete"]]} value={fixture} onChange={changeFixture}/><TextInput label="Replay input" value={text} onChange={setText}/><FlowSlider name="Visible applied event" value={index} onChange={setStep} min={0} max={trace.history.length-1} step={1}/><Reset onClick={()=>changeFixture('phrase')}/></FlowControls>
+    <FlowControls><FlowChoice label="Saved rule set" options={[["phrase","Phrase"],["delete","Merge then delete"]]} value={fixture} onChange={changeFixture}/><TextInput label="Replay input" value={text} onChange={setText}/><FlowSlider name="Visible applied event" value={index} onChange={setStep} min={0} max={trace.history.length-1} step={1}/><Reset onClick={()=>changeFixture('phrase')}/></FlowControls>
     <FlowReadout data-model="ranked">{trace.history.length-1} applicable saved operations; final strip {trace.groups.flat().map(pieceLabel).join(' | ')||'∅'}. {fixture==='delete'?'Deleted ab returns to a|b; rank 0 is never reconsidered.':'All original bytes remain in order.'}</FlowReadout>
   </FlowLab>;
+}
+const short=(value,digits=3)=>number(value,digits).replace(/^(−?)0\./,'$1.');
+const edgeKey=edge=>`${edge.start}:${edge.end}:${edge.piece}`;
+function latticeLanes(edges) {
+  // One lane per piece length; overlapping edges of the same length get another lane.
+  const lanes=[],placed=new Map();
+  [...edges].sort((a,b)=>(a.end-a.start)-(b.end-b.start)||a.start-b.start).forEach(edge=>{
+    const length=edge.end-edge.start;let lane=lanes.findIndex(item=>item.length===length&&item.end<=edge.start);
+    if(lane<0){lanes.push({length,end:edge.end});lane=lanes.length-1;}else lanes[lane].end=edge.end;
+    placed.set(edgeKey(edge),lane);
+  });
+  return placed;
+}
+function LatticeGrid({lattice,selected,edgeNote}) {
+  const n=lattice.raw.length,edges=lattice.edges.flat(),lanes=latticeLanes(edges);
+  return <div className="dt-lattice" style={{'--dt-nodes':n+1,gridTemplateColumns:`repeat(${2*(n+1)},minmax(0,1fr))`}}>
+    {Array.from({length:n+1},(_,k)=><span key={`node-${k}`} className="dt-node" style={{gridColumn:`${2*k+1} / span 2`,gridRow:1}}><b>{k}</b></span>)}
+    {Array.from(lattice.raw,(byte,k)=><span key={`byte-${k}`} className="dt-lattice-byte" style={{gridColumn:`${2*k+2} / span 2`,gridRow:2}}>{pieceLabel(byte)}</span>)}
+    {edges.map(edge=>{const marked=selected.has(edgeKey(edge));return <span key={edgeKey(edge)} className={`dt-edge${marked?' is-marked':''}`} data-lattice-edge={`${edge.start}-${edge.end}-${edge.piece}`} style={{...style(edge.piece),gridColumn:`${2*edge.start+2} / ${2*edge.end+2}`,gridRow:lanes.get(edgeKey(edge))+3}}>
+      <span>{pieceLabel(edge.piece)}</span><small>{edgeNote(edge)}</small>
+    </span>;})}
+  </div>;
+}
+export function ForwardViterbiDrawing() {
+  const lattice=unigramLattice('abab'),n=lattice.raw.length,total=lattice.forward[n];
+  const use=edge=>Math.exp(lattice.forward[edge.start]+edge.log+lattice.backward[edge.end]-total);
+  const abEdges=lattice.edges.flat().filter(edge=>edge.piece==='ab');
+  return <Drawing name="dynamic-programme" label="Partial answers stored at each byte position of abab">
+    <p className="dt-label">Heavy boxes: the best path, recovered from position {n} by following back-pointers. Each box shows its posterior use.</p>
+    <LatticeGrid lattice={lattice} selected={new Set(lattice.best.map(edgeKey))} edgeNote={edge=>`use ${short(use(edge))}`}/>
+    <div className="dt-dp-cards">{Array.from({length:n+1},(_,k)=>{const parent=lattice.parents[k];return <div key={k} className="dt-dp-card">
+      <p className="dt-label">position {k}</p>
+      <span>D({k}) = {number(-lattice.viterbi[k])}<small>best product {short(Math.exp(lattice.viterbi[k]))}</small></span>
+      <span className="dt-backpointer">{parent?<>← <Piece piece={parent.piece}/> from {parent.start}</>:'start: no back-pointer'}</span>
+      <span>A({k}) = {number(lattice.forward[k])}<small>all paths 0→{k}: {short(Math.exp(lattice.forward[k]))}</small></span>
+      <span>B({k}) = {number(lattice.backward[k])}<small>all paths {k}→{n}: {short(Math.exp(lattice.backward[k]))}</small></span>
+    </div>;})}</div>
+    <div className="dt-em-sum"><p className="dt-label">Expected count of ab: add the posterior use of every ab edge</p>
+      {abEdges.map(edge=><p key={edgeKey(edge)} className="dt-equation">edge {edge.start}→{edge.end}: exp[A({edge.start}) + ln {short(edge.probability)} + B({edge.end}) − A({n})] = exp[{number(lattice.forward[edge.start])} + ({number(edge.log)}) + ({number(lattice.backward[edge.end])}) − ({number(total)})] = {number(use(edge))}</p>)}
+      <p className="dt-equation"><strong>expected ab count = {abEdges.map(edge=>number(use(edge))).join(' + ')} = {number(lattice.expected.ab)}</strong></p>
+    </div>
+  </Drawing>;
 }
 export function PathLattice() {
   const [text,setText]=useState('abab'),[abWeight,setAbWeight]=useState(.4),[objective,setObjective]=useState('best'),[alpha,setAlpha]=useState(1),[seed,setSeed]=useState(13),[coverage,setCoverage]=useState('complete');
@@ -123,21 +215,18 @@ export function PathLattice() {
   const lattice=unigramLattice(text,weights,coverage==='missing'?['a','ab','aba','abab']:[]);
   const sampled=seededSample(lattice.paths,alpha,seed),chosen=objective==='minimum'?lattice.minimum:objective==='sample'?sampled?.edges:lattice.best;
   const selected=new Set((chosen||[]).map(edge=>`${edge.start}:${edge.end}:${edge.piece}`));
-  const width=Math.max(340,(lattice.raw.length+1)*85),height=240;
   return <FlowLab id="dt-lattice" label="Inspect complete Unigram paths and their probabilities">
+    <FlowControls><Reset onClick={()=>{setText('abab');setAbWeight(.4);setObjective('best');setAlpha(1);setSeed(13);setCoverage('complete');}}/><div className="dt-sample-row"><FlowSlider name="Sampling α" value={alpha} onChange={setAlpha} min={.1} max={2} step={.1}/><FlowSlider name="Sample seed" value={seed} onChange={setSeed} min={1} max={40} step={1}/></div><FlowChoice label="Coverage" options={[["complete","Complete"],["missing","Remove all a-starting pieces"]]} value={coverage} onChange={setCoverage}/><FlowChoice label="Objective" options={[["best","Max product"],["minimum","Fewest"],["sample","Sample"]]} value={objective} onChange={setObjective}/></FlowControls>
     <Drawing name="lattice" label="Position nodes and labelled piece/probability edges">
-      <div className="dt-svg-scroll" tabIndex={0} aria-label="Segmentation lattice; horizontally scroll when needed"><svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Byte positions 0 to ${lattice.raw.length}; ${lattice.paths.length} complete paths`}>
-        <defs><marker id="dt-lattice-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#a3a3a3"/></marker></defs>
-        {lattice.edges.flat().map((edge,k)=>{const x1=30+edge.start*85,x2=30+edge.end*85,level=35+edge.piece.length*24,marked=selected.has(`${edge.start}:${edge.end}:${edge.piece}`);return <path key={k} data-lattice-edge={`${edge.start}-${edge.end}-${edge.piece}`} d={`M${x1} 195 Q${(x1+x2)/2} ${195-level*2} ${x2} 195`} fill="none" stroke={pieceColour(edge.piece)} strokeWidth={marked?3:1.4} opacity={marked?1:.7} markerEnd="url(#dt-lattice-arrow)"/>;})}
-        {lattice.edges.flat().map((edge,k)=>{const x1=30+edge.start*85,x2=30+edge.end*85,level=35+edge.piece.length*24;return <text className="dt-edge-label" key={k} x={(x1+x2)/2} y={187-level} textAnchor="middle" fill={pieceColour(edge.piece)}>{pieceLabel(edge.piece)} · {number(edge.probability,3)}</text>;})}
-        {Array.from({length:lattice.raw.length+1},(_,i)=><g key={i}><circle cx={30+i*85} cy="195" r="13" fill="#191919" stroke="#bbb"/><text x={30+i*85} y="200" textAnchor="middle" fill="#eee">{i}</text>{i<lattice.raw.length&&<text x={72+i*85} y="228" textAnchor="middle" fill="#ddd">{pieceLabel(lattice.raw[i])}</text>}</g>)}
-      </svg></div>
+      <LatticeGrid lattice={lattice} selected={selected} edgeNote={edge=>`p ${short(edge.probability)}`}/>
       <Strip pieces={(chosen||[]).map(edge=>edge.piece)} label={objective==='best'?'Maximum-product path':objective==='minimum'?'Minimum-count path':'Seeded posterior-weight sample'}/>
-      <div className="dt-path-list">{lattice.paths.map((path,i)=><div key={i}><Strip pieces={path.pieces}/><span>weight {number(path.weight,6)} · posterior {number(path.posterior,4)}</span></div>)}</div>
-      <p className="dt-exact">Total weight Z={number(lattice.marginal,6)}; expected ab count={number(lattice.covered?(lattice.expected.ab??0):null)}.</p>
     </Drawing>
-    <FlowControls><FlowChoice label="Input" options={[["abab","abab"],["aba","aba"],["ab","ab"],["","Empty"]]} value={text} onChange={setText}/><FlowSlider name="Unnormalized ab weight" value={abWeight} onChange={setAbWeight} min={.01} max={.8} step={.01}/><FlowChoice label="Objective" options={[["best","Maximum product"],["minimum","Fewest pieces"],["sample","Sample paths"]]} value={objective} onChange={setObjective}/><FlowSlider name="Sampling α" value={alpha} onChange={setAlpha} min={.1} max={2} step={.1}/><FlowSlider name="Sample seed" value={seed} onChange={setSeed} min={1} max={40} step={1}/><FlowChoice label="Coverage" options={[["complete","Complete"],["missing","Remove all a-starting pieces"]]} value={coverage} onChange={setCoverage}/><Reset onClick={()=>{setText('abab');setAbWeight(.4);setObjective('best');setAlpha(1);setSeed(13);setCoverage('complete');}}/></FlowControls>
-    <FlowReadout data-model="lattice">{lattice.covered?`${lattice.paths.length} complete paths; ${chosen?.length??0} selected pieces. All positive weights are normalized across the dictionary before paths are scored.`:'No complete segmentation: the initial a cannot be covered. No best path or posterior exists.'} {text===''?'The empty path has weight 1.':''}</FlowReadout>
+    <FlowReadout data-model="lattice">{lattice.covered?`${lattice.paths.length} complete ${lattice.paths.length===1?'path':'paths'}; ${chosen?.length??0} selected pieces.`:'No complete segmentation: the initial a cannot be covered. No best path or posterior exists.'} {text===''?'The empty path has weight 1.':''} Total weight Z = {number(lattice.marginal,6)}; expected ab count = {number(lattice.covered?(lattice.expected.ab??0):null)}.</FlowReadout>
+    <FlowControls><FlowChoice label="Input" options={[["abab","abab"],["aba","aba"],["ab","ab"],["","Empty"]]} value={text} onChange={setText}/><FlowSlider name="Unnormalized ab weight" value={abWeight} onChange={setAbWeight} min={.01} max={.8} step={.01}/></FlowControls>
+    <Drawing name="lattice-paths" label="Every complete path with its weight and posterior" caption="Paths for the current input, coverage and ab weight. All positive weights are normalized across the dictionary before paths are scored.">
+      <p className="dt-label">All complete paths</p>
+      <div className="dt-path-list">{lattice.paths.length===0&&<p>None: no complete path covers this input.</p>}{lattice.paths.map((path,i)=><div key={i}><Strip pieces={path.pieces}/><span>weight {number(path.weight,6)} · posterior {number(path.posterior,4)}</span></div>)}</div>
+    </Drawing>
   </FlowLab>;
 }
 export function ProbeLoss() {
@@ -157,31 +246,80 @@ export function AdaptivePriority() {
   const [count,setCount]=useState(4),[sum,setSum]=useState(8),[beta,setBeta]=useState(.5);const current=adaptivePriority(count,sum,4,beta),other=adaptivePriority(2,8,0,beta),study=useStudy();
   return <FlowLab id="dt-priority" label="Compare feedback priority, unnormalized momentum and measured rounds">
     <Drawing name="priority" label="Counts/losses select survivors and fresh measured probe rounds">
-      <div className="dt-priority-rows"><div style={style('A')}><Piece piece="A"/><span>count a={count}</span><span>sum b={sum}</span><span>mean {number(current.mean)}</span><span>score {number(current.score)}</span><span>m={number(beta)}×4+score={number(current.momentum)}</span></div><div style={style('B')}><Piece piece="B"/><span>count a=2</span><span>sum b=8</span><span>mean {number(other.mean)}</span><span>score {number(other.score)}</span><span>first-round m={number(other.momentum)}</span></div></div>
-      <Arrow label="Retain high-priority candidates; protect base bytes"/>
-      <Strip pieces={count===0||current.momentum<other.momentum?['B','a','b']:['A','a','b']} label="Constructed survivor specimen (a/b protected)"/>
-      <StudyStatus study={study}/>{study.data&&<div className="dt-measured-rounds">{study.data.adaptive.rounds.map(round=><div key={round.round}><span>fresh probe {round.round} · vocabulary {round.vocab_before}</span><div className="dt-row-count"><span style={{width:`${100*round.vocab_before/384}%`}}/></div><span>test {number(round.test.bits_per_byte)} bits/byte · {round.test.targets_including_eos} targets</span></div>)}</div>}
+      <div className="dt-priority-rows"><div style={style('B')}><Piece piece="B"/><span>count a=2</span><span>sum b=8</span><span>mean {number(other.mean)}</span><span>score {number(other.score)}</span><span>first observed this round: previous momentum 0</span><span className="dt-eq-span">m = {number(other.momentum)}</span></div><div style={style('A')}><Piece piece="A"/><span>count a={count}</span><span>sum b={sum}</span><span>mean {number(current.mean)}</span><span>score {number(current.score)}</span><span>previous-round momentum 4</span><span className="dt-eq-span">m = {number(beta)} × 4 + {number(current.score)} = {number(current.momentum)}</span></div></div>
     </Drawing>
     <FlowControls><FlowSlider name="Candidate A count" value={count} onChange={setCount} min={0} max={12} step={1}/><FlowSlider name="Candidate A loss sum" value={sum} onChange={setSum} min={0} max={24} step={.5}/><FlowSlider name="Previous-score coefficient β" value={beta} onChange={setBeta} min={0} max={.95} step={.05}/><Reset onClick={()=>{setCount(4);setSum(8);setBeta(.5);}}/></FlowControls>
     <FlowReadout data-model="priority">{count===0?'A is unobserved; its difficulty and current priority are unknown.':sum===0?'All observed A losses are zero; the stated frequency/log-loss priority has an infinite limit.':`A score ${number(current.score)}, prior-score contribution ${number(beta*4)}, momentum ${number(current.momentum)}. λ stays 1; any common positive rescaling cannot change ranking.`}</FlowReadout>
+    <Drawing name="priority-survivor" label="The candidate the rows above retain">
+      <p className="dt-label">Retain the higher-momentum candidate from the rows above; protect base bytes</p>
+      <Strip pieces={count===0||current.momentum<other.momentum?['B','a','b']:['A','a','b']} label="Constructed survivor specimen (a/b protected)"/>
+    </Drawing>
+    <Drawing name="priority-rounds" label="Measured fresh-probe rounds of the native study">
+      <p className="dt-label">Measured native study (fixed; the controls above do not change it)</p>
+      <StudyStatus study={study}/>{study.data&&<div className="dt-measured-rounds">{study.data.adaptive.rounds.map(round=><div key={round.round}><span>round {round.round+1} · fresh probe · vocabulary {round.vocab_before}</span><div className="dt-row-count"><span style={{width:`${100*round.vocab_before/384}%`}}/></div><span>test {number(round.test.bits_per_byte)} bits/byte · {round.test.targets_including_eos} targets</span></div>)}</div>}
+    </Drawing>
   </FlowLab>;
 }
 
-function TreeNode({node,selected,onSelect,excluded=[]}) {
-  return <div className="dt-tree-node" data-tree-piece={node.piece}><Piece piece={node.piece} selected={selected===node.piece} excluded={excluded.includes(node.piece)} onClick={onSelect?()=>onSelect(node.piece):undefined}/>
-    {node.left&&<div className="dt-tree-children"><TreeNode node={node.left} selected={selected} onSelect={onSelect} excluded={excluded}/><TreeNode node={node.right} selected={selected} onSelect={onSelect} excluded={excluded}/></div>}
-  </div>;
+const PROBE_STAGES=[
+  ['Candidate dictionary','Refit its Unigram probabilities with EM. Round 1 starts from 384 pieces; base bytes are protected.'],
+  ['Fresh probe','Initialize a new small model at random and train it on rows encoded with this dictionary.'],
+  ['Feedback statistics','On separate feedback rows, record each piece’s target count a and loss sum b.'],
+  ['Priority and momentum','s = a / [λ ln(1 + b)], then m = β × previous m + s.'],
+  ['Prune','Remove 32 unprotected pieces: unobserved ones first, then the lowest m.'],
+];
+export function ProbeCycle() {
+  return <Drawing name="probe-cycle" label="One ADAT pruning round, repeated with a fresh probe each time">
+    <ol className="dt-cycle">{PROBE_STAGES.map(([title,text],i)=><li key={title}><span className="dt-cycle-step">{i+1}</span><strong>{title}</strong><span>{text}</span></li>)}</ol>
+    <p className="dt-cycle-return">↺ Back to step 1 with the smaller dictionary and another fresh probe.</p>
+    <div className="dt-cycle-rounds">{[[1,384,'prune 32'],[2,352,'prune 32'],[3,320,'final dictionary: train and evaluate']].map(([round,size,action])=><div key={round}><span>round {round} · {size} pieces · {action}</span><div className="dt-row-count"><span style={{width:`${100*size/384}%`}}/></div></div>)}</div>
+  </Drawing>;
+}
+
+const TREE_UNIT=44,TREE_ROW=46,TREE_BOX=24,TREE_PAD=6;
+function layoutTree(root) {
+  // Leaves sit at their byte order; each parent is centred over its two children; the root is the top row.
+  const nodes=[];let leaf=0;
+  const visit=(node,depth)=>{
+    const item={node,depth,children:[]};
+    if(node.left){item.children=[visit(node.left,depth+1),visit(node.right,depth+1)];item.x=(item.children[0].x+item.children[1].x)/2;}
+    else item.x=leaf++;
+    nodes.push(item);return item;
+  };
+  visit(root,0);
+  const width=Math.max(1,leaf)*TREE_UNIT+2*TREE_PAD,depth=Math.max(...nodes.map(item=>item.depth));
+  nodes.forEach(item=>{
+    const label=pieceLabel(item.node.piece);item.label=label;item.w=Math.max(26,label.length*8.6+14);
+    item.cx=Math.min(width-TREE_PAD-item.w/2,Math.max(TREE_PAD+item.w/2,TREE_PAD+(item.x+.5)*TREE_UNIT));item.cy=TREE_PAD+TREE_BOX/2+item.depth*TREE_ROW;
+  });
+  return {nodes,width,height:2*TREE_PAD+TREE_BOX+depth*TREE_ROW};
+}
+function MergeTree({root,selected,onSelect,excluded=[]}) {
+  const tree=layoutTree(root);
+  const activate=(event,piece)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();onSelect(piece);}};
+  return <svg className="dt-tree-svg" viewBox={`0 0 ${tree.width} ${tree.height}`} style={{maxWidth:`${tree.width/16}em`}} role="group" aria-label={`Merge tree of ${pieceLabel(root.piece)}; root at the top, bytes at the leaves`}>
+    {tree.nodes.flatMap(item=>item.children.map(child=><line key={`${item.cx}-${item.cy}-${child.cx}-${child.cy}`} x1={item.cx} y1={item.cy+TREE_BOX/2} x2={child.cx} y2={child.cy-TREE_BOX/2} stroke="#9a9a9a" strokeWidth="1.2"/>))}
+    {tree.nodes.map(item=>{const piece=item.node.piece,isSelected=selected===piece,isExcluded=excluded.includes(piece),colour=pieceColour(piece);
+      return <g key={`${item.cx}-${item.cy}`} className="dt-tree-node" data-tree-piece={piece} role="button" tabIndex={0} aria-pressed={isSelected} aria-label={item.label} onClick={()=>onSelect(piece)} onKeyDown={event=>activate(event,piece)}>
+        <rect x={item.cx-item.w/2} y={item.cy-TREE_BOX/2} width={item.w} height={TREE_BOX} rx="2" fill="#121212" stroke={colour} strokeWidth={isSelected?2.4:1.2} strokeDasharray={isExcluded?'4 3':undefined}/>
+        {isSelected&&<rect x={item.cx-item.w/2-3} y={item.cy-TREE_BOX/2-3} width={item.w+6} height={TREE_BOX+6} rx="3" fill="none" stroke="#eee" strokeWidth="1.2"/>}
+        <text x={item.cx} y={item.cy+5} textAnchor="middle" fill={colour}>{item.label}</text>
+      </g>;})}
+  </svg>;
 }
 export function ResidueTree() {
   const [word,setWord]=useState('includes'),[selected,setSelected]=useState('includ'),[final,setFinal]=useState(2),[descendant,setDescendant]=useState(30),[protectedPiece,setProtected]=useState(false);
   const tree=bpeTrees(word,INCLUD_RULES)[0],result=residueDecision(final,descendant,[1,1],[2],.2,1.5,protectedPiece);
   return <FlowLab id="dt-residue-tree" label="Inspect actual merge descendants and final-use ratio">
     <Drawing name="residue-tree" label="Branching actual includ-family occurrence ancestry with final/descendant counts">
-      <div className="dt-tree-scroll" tabIndex={0} aria-label="Merge tree; scroll when needed"><TreeNode node={tree} selected={selected} onSelect={setSelected} excluded={result.excluded?['includ']:[]}/></div>
-      <div className="dt-columns-2"><Bars label="Constructed includ use counts" rows={[{label:'final F₁',value:final,identity:'includ'},{label:'descendant F₂',value:descendant,identity:'includ'}]} unit="occurrences"/><div><p className="dt-label">Larger final roots consume this piece</p><Strip pieces={['include','includes','including']}/><p>Native fixture: 12 + 8 + 10 consumed includ occurrences; two final includ occurrences.</p><span className="dt-equation">R={final}/({final}+{descendant})={number(result.ratio)}</span></div></div>
+      <div className="dt-tree-frame"><MergeTree root={tree} selected={selected} onSelect={setSelected} excluded={result.excluded?['includ']:[]}/></div>
     </Drawing>
-    <FlowControls><FlowChoice label="Actual occurrence tree" options={[["include","include"],["includes","includes"],["including","including"]]} value={word} onChange={value=>{setWord(value);setSelected('includ');}}/><FlowSlider name="Final includ occurrences F₁" value={final} onChange={setFinal} min={0} max={16} step={1}/><FlowSlider name="Consumed includ occurrences F₂" value={descendant} onChange={setDescendant} min={0} max={40} step={1}/><FlowChoice label="Protection" options={[[false,"Ordinary piece"],[true,"Treat as protected"]]} value={protectedPiece} onChange={setProtected}/><Reset onClick={()=>{setWord('includes');setSelected('includ');setFinal(2);setDescendant(30);setProtected(false);}}/></FlowControls>
     <FlowReadout data-model="residue-tree">Selected actual node {pieceLabel(selected)}. {result.ratio===null?'No final or consumed observations: ratio unknown.':`includ ratio ${number(result.ratio)}; contextual specimen has Hleft=1, Hright=0 bits. ${result.excluded?'Candidate excluded at .2/1.5.':protectedPiece?'Protected: retain.':'Ratio exceeds .2: retain.'}`}</FlowReadout>
+    <FlowControls><FlowChoice label="Actual occurrence tree" options={[["include","include"],["includes","includes"],["including","including"]]} value={word} onChange={value=>{setWord(value);setSelected('includ');}}/><FlowChoice label="Protection" options={[[false,"Ordinary piece"],[true,"Treat as protected"]]} value={protectedPiece} onChange={setProtected}/><FlowSlider name="Final includ occurrences F₁" value={final} onChange={setFinal} min={0} max={16} step={1}/><FlowSlider name="Consumed includ occurrences F₂" value={descendant} onChange={setDescendant} min={0} max={40} step={1}/><Reset onClick={()=>{setWord('includes');setSelected('includ');setFinal(2);setDescendant(30);setProtected(false);}}/></FlowControls>
+    <Drawing name="residue-counts" label="Final and consumed includ counts and the final-use ratio">
+      <p className="dt-equation">R = {final}/({final} + {descendant}) = {number(result.ratio)}</p>
+      <div className="dt-columns-2"><Bars label="Constructed includ use counts" rows={[{label:'final F₁',value:final,identity:'includ'},{label:'descendant F₂',value:descendant,identity:'includ'}]} unit="occurrences"/><div><p className="dt-label">Larger final roots consume this piece</p><Strip pieces={['include','includes','including']}/><p>Example counts: 12 + 8 + 10 consumed includ occurrences; two final includ occurrences.</p></div></div>
+    </Drawing>
   </FlowLab>;
 }
 export function NeighborEntropy() {
@@ -191,11 +329,14 @@ export function NeighborEntropy() {
   return <FlowLab id="dt-entropy" label="Compare both final-neighbor entropies before exclusion">
     <Drawing name="entropy" label="Actual counted neighbor distributions and minimum-side entropy">
       <div className="dt-neighbor-anatomy"><Strip pieces={['left','includ','right']} selected="includ" label="Only final emitted neighbors supply these counts"/></div>
-      <div className="dt-columns-2"><Bars label={`Left neighbors: H=${number(result.leftEntropy)} bits`} rows={counts[left].map((value,i)=>({label:['x','y','z','w'][i],value,identity:['x','y','z','w'][i]}))} maximum={4}/><Bars label={`Right neighbors: H=${number(result.rightEntropy)} bits`} rows={counts[right].map((value,i)=>({label:['?','!','.',';'][i],value,identity:['?','!','.',';'][i]}))} maximum={4}/></div>
-      <div className="dt-decision-row"><Piece piece="includ" excluded={result.excluded} note={result.excluded?'exclude':'retain'}/><span>R=.0625</span><span>S=min(HL,HR)={number(result.minimum)} bits</span><span>R≤{number(r)} AND S≤{number(s)}</span></div>
+      <div className="dt-columns-2"><Bars label={`Left neighbors: ${result.leftEntropy===null||result.leftEntropy===undefined?'H unknown':`H=${number(result.leftEntropy)} bits`}`} rows={counts[left].map((value,i)=>({label:['x','y','z','w'][i],value,identity:['x','y','z','w'][i]}))} maximum={4} compact/><Bars label={`Right neighbors: ${result.rightEntropy===null||result.rightEntropy===undefined?'H unknown':`H=${number(result.rightEntropy)} bits`}`} rows={counts[right].map((value,i)=>({label:['?','!','.',';'][i],value,identity:['?','!','.',';'][i]}))} maximum={4} compact/></div>
     </Drawing>
-    <FlowControls><FlowChoice label="Left counts" options={[["fixed","One neighbor"],["two","Two equal"],["diverse","Four equal"],["none","Unobserved"]]} value={left} onChange={setLeft}/><FlowChoice label="Right counts" options={[["fixed","One neighbor"],["two","Two equal"],["diverse","Four equal"],["none","Unobserved"]]} value={right} onChange={setRight}/><FlowSlider name="Final-use threshold r" value={r} onChange={setR} min={0} max={1} step={.025}/><FlowSlider name="Entropy threshold s (bits)" value={s} onChange={setS} min={0} max={2.5} step={.1}/><Reset onClick={()=>{setLeft('two');setRight('fixed');setR(.2);setS(1.5);}}/></FlowControls>
+    <FlowControls><FlowChoice label="Left counts" options={[["fixed","One neighbor"],["two","Two equal"],["diverse","Four equal"],["none","Unobserved"]]} value={left} onChange={setLeft}/><FlowChoice label="Right counts" options={[["fixed","One neighbor"],["two","Two equal"],["diverse","Four equal"],["none","Unobserved"]]} value={right} onChange={setRight}/></FlowControls>
     <FlowReadout data-model="entropy">{result.minimum===null?'Missing final-neighbor observations: entropy unknown, so retain under the declared policy.':result.excluded?`Both exclusion comparisons pass. The lower-entropy side controls S=${number(result.minimum)} bits.`:`Retain: ${result.ratio>r?'the final-use ratio exceeds r':'contextual diversity exceeds s'}. Low frequency alone is insufficient.`}</FlowReadout>
+    <Drawing name="entropy-decision" label="Exclusion decision from the final-use ratio and the lower entropy">
+      <div className="dt-decision-row"><Piece piece="includ" excluded={result.excluded} note={result.excluded?'exclude':'retain'}/><span>R = .0625</span><span className="dt-eq-span">S = min(HL, HR) = {result.minimum===null?'unknown':`${number(result.minimum)} bits`}</span><span>R ≤ {number(r)} AND S ≤ {number(s)}</span></div>
+    </Drawing>
+    <FlowControls><FlowSlider name="Final-use threshold r" value={r} onChange={setR} min={0} max={1} step={.025}/><FlowSlider name="Entropy threshold s (bits)" value={s} onChange={setS} min={0} max={2.5} step={.1}/><Reset onClick={()=>{setLeft('two');setRight('fixed');setR(.2);setS(1.5);}}/></FlowControls>
   </FlowLab>;
 }
 export function SplitAndRemerge() {
@@ -204,24 +345,26 @@ export function SplitAndRemerge() {
   const trace=cleanupTrace(text,removed);
   return <FlowLab id="dt-cleanup" label="Split actual excluded roots and re-merge exposed boundaries">
     <Drawing name="cleanup" label="Byte-position-aligned original, split-only and re-merged strips">
-      <div className="dt-aligned-scroll" tabIndex={0} aria-label="Byte-aligned cleanup strips; scroll all stages together">
-        <div className="dt-byte-ruler" style={{width:`${Math.max(1,trace.bytes)*2.3}rem`}}>{Array.from(byteString(text),(byte,i)=><span key={i}>{pieceLabel(byte)}<small>{i}</small></span>)}</div>
-        <AlignedStrip nodes={trace.original} label={`Original · ${trace.original.length} pieces`} excluded={removed} bytes={trace.bytes}/>
-        <Arrow label="Recursively split only emitted excluded roots"/>
-        <AlignedStrip nodes={trace.split} label={`Split-only · ${trace.split.length} pieces`} bytes={trace.bytes}/>
-        <Arrow label="Surviving rules re-merge across exposed boundaries"/>
-        <AlignedStrip nodes={trace.remerged} label={`Re-merged · ${trace.remerged.length} pieces`} bytes={trace.bytes}/>
-      </div>
-      <div className="dt-surviving-rules"><span>rank 9</span><Strip pieces={['cor','ru']}/><span>→</span><Piece piece="corru"/><span>rank 10</span><Strip pieces={['corru','ption']}/><span>→</span><Piece piece="corruption"/></div>
+      <AlignedStages raw={byteString(text)} stages={[
+        {name:'original',label:`Original · ${trace.original.length} pieces (dashed: excluded root)`,nodes:trace.original,excluded:removed},
+        {name:'split',label:`Split-only · ${trace.split.length} pieces`,nodes:trace.split,arrow:'Recursively split only emitted excluded roots'},
+        {name:'remerged',label:`Re-merged · ${trace.remerged.length} pieces`,nodes:trace.remerged,arrow:'Surviving rules re-merge across exposed boundaries'},
+      ]}/>
     </Drawing>
     <FlowControls><TextInput label="Cleanup text" value={text} onChange={setText} maxLength={24}/><FlowChoice label="Excluded pieces" options={[["both","ruptions + ruption"],["outer","Only ruptions"],["none","None"]]} value={exclusions} onChange={setExclusions}/><FlowChoice label="Text contrast" options={[["corruptions","corruptions"],["corruption","corruption"],["cor","cor"],["","Empty"]]} value={text} onChange={setText}/><Reset onClick={()=>{setText('corruptions');setExclusions('both');}}/></FlowControls>
     <FlowReadout data-model="cleanup">{trace.original.length} → {trace.split.length} → {trace.remerged.length} pieces over {trace.bytes} unchanged bytes. {exclusions==='none'?'No exclusions: all strips unchanged.':trace.remerged.length<trace.split.length?'Surviving ranks repair fragmentation at the exposed boundary.':'No additional surviving-rule repair is applicable.'}</FlowReadout>
+    <Drawing name="cleanup-rules" label="The two surviving saved rules used for re-merging">
+      <div className="dt-surviving-rules"><p className="dt-label">Surviving rules that can cross the exposed boundary</p>
+        <div className="dt-rule-line"><span>rank 9</span><Piece piece="cor"/><span>+</span><Piece piece="ru"/><span>→</span><Piece piece="corru"/></div>
+        <div className="dt-rule-line"><span>rank 10</span><Piece piece="corru"/><span>+</span><Piece piece="ption"/><span>→</span><Piece piece="corruption"/></div>
+      </div>
+    </Drawing>
   </FlowLab>;
 }
 export function RowCompaction() {
   const [retained,setRetained]=useState([0,2,4]),[tied,setTied]=useState(false),[error,setError]=useState('');
   const result=compactModel(retained,tied),removed=[0,1,2,3,4].filter(id=>!retained.includes(id));
-  const toggle=id=>{if(id===0){setError('ID 0 is protected in this fixture.');return;}const next=retained.includes(id)?retained.filter(value=>value!==id):[...retained,id].sort((a,b)=>a-b);setRetained(next);setError('');};
+  const toggle=id=>{if(id===0){setError('ID 0 is protected in this example.');return;}const next=retained.includes(id)?retained.filter(value=>value!==id):[...retained,id].sort((a,b)=>a-b);setRetained(next);setError('');};
   const output=tied?INPUT_ROWS:OUTPUT_ROWS;
   return <FlowLab id="dt-rows" label="Gather matching input/output rows and compare masked softmax">
     <Drawing name="rows" label="Original and compacted row matrices use one ordered ID map">
@@ -253,13 +396,25 @@ export function MetricsComparison() {
   const baseline=tokenMetrics(bytes,nll,2),changed=tokenMetrics(bytes,nll,targets);
   return <FlowLab id="dt-metrics" label="Compare token denominators with the same byte-normalized loss">
     <Drawing name="metrics" label="Same bytes/likelihood yield different token PPL at different target counts">
-      <p className="dt-label">Original byte event: {bytes} bytes</p><div className="dt-byte-ruler" data-byte-count={bytes}>{bytes?Array.from({length:bytes},(_,i)=><span key={i}>{String.fromCharCode(97+i)}<small>{i}</small></span>):<span>∅ no bytes</span>}</div>
-      <div className="dt-columns-2"><div><p className="dt-label">Constructed baseline: 2 scored targets</p><div className="dt-position-count"><span>1</span><span>2</span></div><p>L={number(nll)} nats · B={bytes} bytes</p><p>exp(L/2)={number(baseline.perplexity)}</p><p>bits/byte={number(baseline.bitsPerByte)}</p></div><div><div className="dt-position-count">{Array.from({length:targets},(_,i)=><span key={i}>{i+1}</span>)}</div><p>{targets} scored targets (count comparison)</p><p>exp(L/T)={number(changed.perplexity)}</p><p>bits/byte={number(changed.bitsPerByte)}</p></div></div>
+      <p className="dt-label">Scored target positions (constructed counts)</p><div className="dt-target-squares"><div><p className="dt-label">Baseline: 2</p><div className="dt-position-count"><span>1</span><span>2</span></div></div><div><p className="dt-label">Changed: {targets}</p><div className="dt-position-count">{targets?Array.from({length:targets},(_,i)=><span key={i}>{i+1}</span>):<em>none</em>}</div></div></div>
+      <div className="dt-metric-table" role="table" aria-label="Constructed baseline against the changed target count">
+        <span role="columnheader"></span><span role="columnheader">baseline</span><span role="columnheader">changed</span>
+        <span role="rowheader">scored targets T</span><span role="cell">2</span><span role="cell">{targets}</span>
+        <span role="rowheader">L (nats)</span><span role="cell">{number(nll)}</span><span role="cell">{number(nll)}</span>
+        <span role="rowheader">B (bytes)</span><span role="cell">{bytes}</span><span role="cell">{bytes}</span>
+        <span role="rowheader">PPL exp(L/T)</span><span role="cell">{number(baseline.perplexity)}</span><span role="cell">{number(changed.perplexity)}</span>
+        <span role="rowheader">bits per byte</span><span role="cell">{number(baseline.bitsPerByte)}</span><span role="cell">{number(changed.bitsPerByte)}</span>
+      </div>
+    </Drawing>
+    <FlowControls><FlowSlider name="Changed scored targets T" value={targets} onChange={setTargets} min={0} max={8} step={1}/><FlowSlider name="Total negative log-likelihood L (nats)" value={nll} onChange={setNll} min={0} max={8} step={.5}/><FlowSlider name="Original UTF-8 bytes B" value={bytes} onChange={setBytes} min={0} max={16} step={1}/><Reset onClick={()=>{setBytes(8);setNll(4);setTargets(4);}}/></FlowControls>
+    <FlowReadout data-model="metrics">Same L/B: {changed.bitsPerByte===null?'bits/byte is n/a at zero bytes':`${number(changed.bitsPerByte)} bits/byte in both comparisons`}. Changed token PPL {changed.perplexity===null?'is n/a at zero targets':`is ${number(changed.perplexity)}`}.</FlowReadout>
+    <Drawing name="metrics-bytes" label="The original bytes both comparisons share, and their token perplexities" caption="A changed token denominator alone does not establish better byte prediction.">
       <Bars label="Token perplexity changes with its denominator" rows={[{label:'T=2',value:baseline.perplexity,identity:'two'},{label:`T=${targets}`,value:changed.perplexity,identity:'changed'}]} unit="PPL"/>
+      <div className="dt-byte-event"><p className="dt-label">Original byte event: {bytes} bytes</p><div className="dt-byte-ruler" data-byte-count={bytes}>{bytes?Array.from({length:bytes},(_,i)=><span key={i}>{String.fromCharCode(97+i)}<small>{i}</small></span>):<span>∅ no bytes</span>}</div></div>
+    </Drawing>
+    <Drawing name="metrics-study" label="Measured piece counts of two ordinary library tokenizers">
       <StudyStatus study={study}/>{study.data&&<div className="dt-study-comparison"><p className="dt-label">Actual 4,996-byte held-out corpus; ordinary library pieces</p><Bars rows={[{label:'ByteLevel BPE',value:study.data.libraries.bytelevel_bpe.test.tokens,identity:'BPE'},{label:'SP Unigram',value:study.data.libraries.sentencepiece_unigram.test.tokens,identity:'Unigram'}]} label="Observed configuration-specific counts" unit="pieces"/></div>}
     </Drawing>
-    <FlowControls><FlowSlider name="Original UTF-8 bytes B" value={bytes} onChange={setBytes} min={0} max={16} step={1}/><FlowSlider name="Total negative log-likelihood L (nats)" value={nll} onChange={setNll} min={0} max={8} step={.5}/><FlowSlider name="Changed scored targets T" value={targets} onChange={setTargets} min={0} max={8} step={1}/><Reset onClick={()=>{setBytes(8);setNll(4);setTargets(4);}}/></FlowControls>
-    <FlowReadout data-model="metrics">Same L/B: {changed.bitsPerByte===null?'bits/byte is n/a at zero bytes':`${number(changed.bitsPerByte)} bits/byte in both comparisons`}. Changed token PPL {changed.perplexity===null?'is n/a at zero targets':`is ${number(changed.perplexity)}`}. A changed token denominator alone does not establish better byte prediction.</FlowReadout>
   </FlowLab>;
 }
 export function BudgetRows() {

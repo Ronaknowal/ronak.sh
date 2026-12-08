@@ -1,4 +1,4 @@
-"""Exact opportunity, binary majority, plurality and retained-pool pass@k.
+"""Exact opportunity, binary majority, plurality and saved-pool pass@k.
 
 python probability.py
 Finite enumeration is a reference calculation, not a scalable LLM simulator.

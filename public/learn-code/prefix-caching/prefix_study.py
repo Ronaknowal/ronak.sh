@@ -35,7 +35,6 @@ def finite(recorder):
         "radix_prefix",
         "prefix_routing",
         "prefix_cost",
-        "practice",
     ]
     results = {}
     for name in modules:

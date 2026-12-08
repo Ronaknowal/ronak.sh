@@ -1,4 +1,4 @@
-Retained excerpts from HuggingFaceH4/cai-conversation-harmless.
+Excerpts from HuggingFaceH4/cai-conversation-harmless.
 https://huggingface.co/datasets/HuggingFaceH4/cai-conversation-harmless
 Dataset card declares Apache-2.0. Served rows retrieved 7 October 2026.
 The offline file carries exact row IDs, provenance and selection limits.

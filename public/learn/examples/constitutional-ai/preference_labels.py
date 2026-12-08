@@ -1,7 +1,7 @@
 """Preference labels, calibration arithmetic and public-input aggregation.
 
 Run: python preference_labels.py
-All fixtures here are constructed. They do not measure an actual judge's quality.
+All examples here are constructed. They do not measure an actual judge's quality.
 """
 import json
 import math
@@ -59,7 +59,7 @@ def transform_label(q, mode="soft", lower=0.4, upper=0.6):
 
 
 def calibration(rows, bin_count=4):
-    """Rows contain probability q and an independently supplied binary label."""
+    """Rows contain probability q and an independently given binary label."""
     if bin_count < 1:
         raise ValueError("At least one bin is required.")
     bins = [[] for _ in range(bin_count)]
@@ -97,7 +97,7 @@ def main():
     rows = [{"q": .1, "label": 0}, {"q": .2, "label": 1},
             {"q": .6, "label": 1}, {"q": .8, "label": 1}]
     result = {
-        "origin": "constructed arithmetic fixtures, not model evaluation",
+        "origin": "constructed arithmetic examples, not model evaluation",
         "conditional_choice": option_probability(math.log(.3), math.log(.1)),
         "other_probability_excluded": .6,
         "extreme_logit_choice": option_probability(-10000, -10001),

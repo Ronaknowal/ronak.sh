@@ -2,8 +2,8 @@
   min-width: 0;
 }
 
-.moe-training-flow :is(p, li, figcaption) {
-  overflow-wrap: anywhere;
+.moe-training-flow :is(p, li, figcaption, dd, dt) {
+  overflow-wrap: break-word;
 }
 
 .moet-figure {
@@ -112,16 +112,41 @@
 
 .moet-matrix td {
   text-align: center;
-  min-width: 2.6rem;
-  padding: .45rem .55rem;
+  min-width: 2.6em;
+  padding: .45em .5em;
   border: 1px solid color-mix(in srgb, var(--expert) 45%, #333);
   background: color-mix(in srgb, var(--expert) 9%, transparent);
+}
+
+.moet-matrix td[data-numeric] {
   white-space: nowrap;
 }
 
-.moet-matrix td[data-selected] {
+.moet-matrix td[data-selected],
+.moet-vector li[data-selected] {
   outline: 2px solid #eee;
   outline-offset: -3px;
+}
+
+.moet-vector {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  gap: 1px;
+}
+
+.moet-vector li {
+  margin: 0;
+  min-width: 2.6em;
+  padding: .45em .5em;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--expert) 45%, #333);
+  background: color-mix(in srgb, var(--expert) 9%, transparent);
+  white-space: nowrap;
 }
 
 .moet-arrow {
@@ -256,19 +281,22 @@
 }
 
 .moet-controls {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
   align-items: end;
-  gap: .8rem 1.2rem;
-  margin: 1rem 0;
+  gap: .6rem .9rem;
+  margin: .9rem 0;
 }
 
 .moet-control {
   display: grid;
-  gap: .5rem;
-  flex: 1 1 12rem;
+  gap: .3rem;
   max-width: 100%;
   min-width: 0;
+}
+
+.moet-control:has(select) {
+  grid-column: 1 / -1;
 }
 
 .moet-control > span {
@@ -280,7 +308,7 @@
 .moet-controls button {
   min-width: 0;
   max-width: 100%;
-  min-height: 2.7rem;
+  min-height: 2.2rem;
   font: inherit;
   color: #e8b860;
   accent-color: #e8b860;
@@ -331,8 +359,74 @@
   vertical-align: top;
 }
 
-.moet-table td {
+.moet-table td[data-numeric] {
   white-space: nowrap;
+}
+
+.moet-table-fit {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.moet-table-object[data-cards] .moet-table,
+.moet-table-object[data-cards] .moet-table :is(tbody, tr, th, td) {
+  display: block;
+  min-width: 0;
+}
+
+.moet-table-object[data-cards] .moet-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.moet-table-object[data-cards] .moet-table tr {
+  border: 1px solid #505050;
+  border-radius: .2rem;
+  margin: 0 0 .8rem;
+  padding: .3rem .6rem;
+}
+
+.moet-table-object[data-cards] .moet-table :is(th, td) {
+  border-bottom: 1px solid #383838;
+  padding: .45rem 0;
+  white-space: normal;
+}
+
+.moet-table-object[data-cards] .moet-table tr > :last-child {
+  border-bottom: 0;
+}
+
+.moet-table-object[data-cards] .moet-table :is(th, td)::before {
+  content: attr(data-label);
+  display: block;
+  color: #b8bbc1;
+  font-size: .85em;
+  font-weight: 400;
+}
+
+.moet-decisions {
+  margin: 1.2rem 0 1.6rem;
+}
+
+.moet-decisions > div {
+  border-top: 1px solid #505050;
+  padding: .8rem 0;
+}
+
+.moet-decisions dt {
+  color: #e8b860;
+  font-weight: 600;
+  margin-bottom: .35rem;
+}
+
+.moet-decisions dd {
+  margin: 0;
+  color: #c8cad0;
+  line-height: 1.7;
 }
 
 .moet-queue {
@@ -445,18 +539,26 @@
 }
 
 .moet-area-bank {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   height: 8rem;
   width: 100%;
   margin: 1rem 0;
 }
 
+.moet-area-parent {
+  display: flex;
+  min-width: 0;
+}
+
 .moet-area-expert {
-  flex: 0 0 auto;
+  flex: 1 1 0;
+  min-width: 0;
   height: 100%;
   background: color-mix(in srgb, var(--expert) 25%, transparent);
   border-right: 1px solid var(--expert);
   position: relative;
+  overflow: hidden;
 }
 
 .moet-area-expert span {
@@ -578,7 +680,7 @@
   margin: .7rem 0;
 }
 
-@container (max-width: 37rem) {
+@container (max-width: 560px) {
   .moet-bank,
   .moet-branches {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -604,7 +706,7 @@
   }
 }
 
-@container (max-width: 24rem) {
+@container (max-width: 380px) {
   .moet-residual {
     grid-template-columns: 2.6rem minmax(0, 1fr);
     gap: .6rem;
@@ -628,11 +730,204 @@
   }
 
   .moet-area-bank {
-    min-width: 21rem;
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .moet-area-parent {
+    height: 2.4rem;
+  }
+
+  .moet-area-expert span {
+    writing-mode: horizontal-tb;
+    padding: .3rem .4rem;
+    white-space: nowrap;
   }
 
   .moet-signed-row {
     grid-template-columns: 1.7rem minmax(2rem, 1fr) 3rem;
     gap: .3rem;
+  }
+}
+
+@media (max-width: 40em) {
+  .moe-training-flow .moet-equation .katex-display > .katex {
+    font-size: 1.05em;
+  }
+}
+
+.moet-compact .moet-matrix-object {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .6rem;
+}
+
+.moet-compact .moet-matrix-label {
+  margin: .4rem 0 .2rem;
+}
+
+.moet-compact .moet-expert p {
+  margin: .4rem 0;
+}
+
+.moet-branches.moet-queues,
+.moet-figure .moet-branches.moet-queues {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .6rem;
+}
+
+.moet-figure .moet-fork.moet-fork-keep,
+.moet-figure .moet-ranks.moet-ranks-keep {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+}
+
+/* Too narrow for two vectors side by side: stack f above P so each stays on one row. */
+@container (max-width: 26em) {
+  .moet-figure .moet-fork.moet-fork-keep {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.moet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .5rem 0;
+}
+
+.moet-chips span {
+  color: var(--expert, #bfc3c9);
+  border: 1px solid var(--expert, #777);
+  padding: .15rem .45rem;
+  font-size: .85rem;
+}
+
+.moet-chips .moet-chip-empty {
+  color: #b8bbc1;
+  border-style: dashed;
+}
+
+.moet-strips {
+  display: grid;
+  gap: .45rem;
+  margin: .6rem 0;
+}
+
+.moet-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr);
+  gap: .6rem;
+  align-items: center;
+  font-size: .85rem;
+}
+
+.moet-strip > div {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.moet-strip i {
+  display: block;
+  height: 1.3em;
+  border: 1px solid #555;
+}
+
+@container (max-width: 380px) {
+  .moet-figure .moet-bank.moet-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .moet-strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .2rem;
+  }
+}
+
+.moet-figure .moet-branches.moet-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.moet-compact .moet-expert {
+  padding: .35rem .3rem;
+  font-size: .9rem;
+}
+
+.moet-compact .moet-vector {
+  font-size: .85rem;
+}
+
+.moet-compact .moet-vector li {
+  min-width: 0;
+  padding: .3em .35em;
+}
+
+.moet-compact .moet-denominator {
+  margin-top: .4rem;
+  padding-top: .4rem;
+}
+
+.moet-queues .moet-queue {
+  padding-left: .4rem;
+  font-size: .9rem;
+}
+
+.moet-requests > div {
+  font-size: .85rem;
+}
+
+.moet-figure .moet-fork.moet-fork-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.moet-fork-three .moet-matrix td {
+  min-width: 0;
+  padding: .3em .35em;
+}
+
+.moet-figure .moet-ranks.moet-ranks-keep {
+  align-items: end;
+}
+
+.moet-tight .moet-matrix {
+  font-size: .82rem;
+}
+
+.moet-tight .moet-matrix td {
+  min-width: 0;
+  padding: .3em .3em;
+}
+
+.moet-figure .moet-fork.moet-fork-end {
+  align-items: end;
+}
+
+@media (max-width: 15em) {
+  .moe-training-flow .moet-equation .katex-display > .katex {
+    font-size: .97em;
+  }
+}
+
+/* Long button labels take a whole control row instead of spilling out of a narrow track. */
+/* Dense controls let Reset fill the free cell beside a slider instead of adding a row. */
+.moet-controls.moet-controls-dense {
+  grid-auto-flow: row dense;
+}
+
+.moet-controls > button.moet-wide {
+  grid-column: 1 / -1;
+}
+
+.moet-expert strong {
+  overflow-wrap: break-word;
+}
+
+@container (max-width: 560px) {
+  .moet-controls > button:not(.moet-reset) {
+    grid-column: 1 / -1;
   }
 }

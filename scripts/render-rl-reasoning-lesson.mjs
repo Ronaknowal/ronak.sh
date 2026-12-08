@@ -8,7 +8,7 @@ import estree from '../scratch/lesson-format/plugins/estree.mjs';
 
 const directory = 'docs/teaching/llm-architecture-training/rl-for-reasoning-deepseek-r1-style';
 const manuscript = fs.readFileSync(`${directory}/lesson.md`, 'utf8');
-const expected = '7c0fd96469440fc5e5659c928216b133c637e80beefaf1d5dcdb4a2af49deb7b';
+const expected = 'a1df5a681028a598359381e2b8c20e7f31630672e261a7a4451893840f9aa0c0';
 const hash = (value) => crypto.createHash('sha256').update(value).digest('hex');
 if (hash(manuscript) !== expected) throw new Error('Frozen reasoning manuscript changed');
 if (!fs.existsSync(`${directory}/content-acceptance.json`))
@@ -116,6 +116,14 @@ body = body.replaceAll(
   '<code>{"README.md"}</code>',
   '<a href="/learn-code/rl-reasoning/README.md"><code>{"README.md"}</code></a>',
 );
+// Long inline code may wrap only after separators (_ = ( [ , / ≈), never inside a word or number.
+body = body.replace(/<code>\{("(?:[^"\\]|\\.)*")\}<\/code>/g, (whole, literal) => {
+  const text = JSON.parse(literal);
+  if (!text.split(/\s+/).some((run) => run.length > 12)) return whole;
+  const parts = text.split(/(?<=[_=([,/≈])/);
+  if (parts.length < 2) return whole;
+  return `<code>${parts.map((part) => `{${JSON.stringify(part)}}`).join('<wbr />')}</code>`;
+});
 
 const source = `// Deterministic projection of the frozen complete reasoning manuscript.
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
@@ -128,9 +136,10 @@ const Program = ({ file }) => <RemoteCodeBlock source={'/learn-code/rl-reasoning
 const Old = ({ ids }) => ids.map(id => <span key={id} id={id} aria-hidden="true" />);
 function FileIndex() {
   const files = ${JSON.stringify([...programs, 'README.md', 'requirements.txt', 'model-source-report.json', 'data/source.json', 'data/gsm8k-slice.json', 'data/GSM8K-LICENSE.txt', 'observations.json', 'download-manifest.json'])};
-  return <details className="reasoning-file-index"><summary>Complete program, data and recorded-result files</summary>
+  const breakable = (file) => file.split(/(?<=[_/-])/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
+  return <details className="reasoning-file-index"><summary>Complete programs, data and saved results</summary>
     <p><a href="/learn-code/rl-reasoning/rl-reasoning.zip" download>Download the complete bundle</a></p>
-    <ul>{files.map(file => <li key={file}><a href={'/learn-code/rl-reasoning/' + file}>{file}</a></li>)}</ul>
+    <ul>{files.map(file => <li key={file}><a href={'/learn-code/rl-reasoning/' + file}>{breakable(file)}</a></li>)}</ul>
   </details>;
 }
 function ReasoningLesson() { return <div className="lesson-flow reasoning-flow">${body}</div>; }
@@ -161,7 +170,7 @@ fs.writeFileSync(
       practice: tasks.length,
       aliases: Object.keys(aliases).length,
       normalization:
-        'No manuscript edits; marker projection, authored practice disclosures and links on existing setup labels.',
+        'Marker projection, authored practice disclosures, links on existing setup labels and break points after separators in long inline code.',
     },
     null,
     2,

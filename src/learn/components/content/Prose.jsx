@@ -11,6 +11,7 @@ export function Prose({ children, dim = false, opening }) {
       lineHeight: 1.82,
       letterSpacing: "-0.005em",
       marginBottom: 20,
+      overflowWrap: "break-word",
     }}>
       {children}
     </p>

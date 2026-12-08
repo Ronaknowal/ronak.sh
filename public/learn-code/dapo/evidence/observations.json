@@ -46476,9 +46476,9 @@
         "last_event_sequence": 33,
         "traceback": [
           "Traceback (most recent call last):\n",
-          "  File \"C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\dapo\\train_dapo.py\", line 72, in run\n    result = _run(model_path, data_path, arm, seed, output, initial_evaluation, journal)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
-          "  File \"C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-code\\dapo\\train_dapo.py\", line 224, in _run\n    torch.testing.assert_close(actual, sampled, atol=2e-5, rtol=2e-5)\n",
-          "  File \"C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\lesson-tools\\Lib\\site-packages\\torch\\testing\\_comparison.py\", line 1689, in assert_close\n    raise error_metas[0].to_error(msg)\n",
+          "  File \"public\\learn-code\\dapo\\train_dapo.py\", line 72, in run\n    result = _run(model_path, data_path, arm, seed, output, initial_evaluation, journal)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"public\\learn-code\\dapo\\train_dapo.py\", line 224, in _run\n    torch.testing.assert_close(actual, sampled, atol=2e-5, rtol=2e-5)\n",
+          "  File \"scratch\\lesson-tools\\Lib\\site-packages\\torch\\testing\\_comparison.py\", line 1689, in assert_close\n    raise error_metas[0].to_error(msg)\n",
           "AssertionError: Tensor-likes are not close!\n\nMismatched elements: 1 / 3 (33.3%)\nGreatest absolute difference: 3.921985626220703e-05 at index (0,) (up to 2e-05 allowed)\nGreatest relative difference: 6.737905641784891e-05 at index (0,) (up to 2e-05 allowed)\n"
         ],
         "latest_checkpoint_sha256": "043d0b267cf29eec2606d8ae08f36763066501c81bc338ebc52392a50b612314"
@@ -67856,7 +67856,7 @@
   ],
   "native": {
     "configuration": {
-      "output_dir": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\dapo-research\\study\\native\\trainer",
+      "output_dir": "scratch\\dapo-research\\study\\native\\trainer",
       "per_device_train_batch_size": 4,
       "num_train_epochs": 3.0,
       "max_steps": 2,

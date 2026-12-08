@@ -108,6 +108,7 @@
 .causal-language-flow .clm-mask-pick input { flex:none; }
 .causal-language-flow .clm-loss-summary { color:#ddd; }
 .causal-language-flow .clm-inputs label { flex-basis:4.6em; }
+@container (max-width:16em) { .causal-language-flow .clm-inputs label { flex-basis:100%; } }
 @container clm-residual (max-width:14em) {
   .causal-language-flow .clm-mlp-row { flex-direction:column; gap:.25em; }
   .causal-language-flow .clm-mlp-row > span { transform:rotate(90deg); line-height:1; }

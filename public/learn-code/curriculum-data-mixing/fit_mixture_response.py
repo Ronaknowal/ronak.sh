@@ -1,7 +1,7 @@
 """Fit tuning loss against training mixture, with a fixed simplex gauge.
 
 Requires NumPy and SciPy. Run `python fit_mixture_response.py` for an explicitly
-constructed exact-family fixture. The measured study imports these same routines.
+constructed exact-family example. The measured study imports these same routines.
 We fit c + exp(b + t1*r1 + t2*r2), with r3=1-r1-r2. No extra free amplitude.
 """
 import json
@@ -112,7 +112,7 @@ def main():
     observations = response(known, mixtures)
     scratch, scratch_error = coordinate_fit(mixtures, observations)
     library, library_error, success = library_fit(mixtures, observations)
-    print(json.dumps({"kind": "constructed exact-family fixture, not measured training",
+    print(json.dumps({"kind": "constructed exact-family example, not measured training",
                       "scratch_parameters": scratch.tolist(), "scratch_mse": scratch_error,
                       "library_parameters": library.tolist(), "library_mse": library_error,
                       "library_success": success}, indent=2))

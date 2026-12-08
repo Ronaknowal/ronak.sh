@@ -1,7 +1,7 @@
 """Explicitly acquire one pinned CPU engine and its matching converter source.
 
 No model is downloaded. This command never runs a downloaded executable.
-The new output directory retains partial downloads if any check fails.
+The new output directory keeps partial downloads if any check fails.
 """
 import argparse
 import hashlib

@@ -1,4 +1,4 @@
-"""Freeze a finite experiment before running it once; retain each completed arm.
+"""Fix a finite experiment before running it once; keep each completed arm.
 
 python native_study.py prepare --model model-cache --record protocol.json
 python native_study.py run --model model-cache --record protocol.json --output results.json

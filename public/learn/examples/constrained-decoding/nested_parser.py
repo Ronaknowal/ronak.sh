@@ -94,7 +94,7 @@ class NestedMatcher:
 
     def rollback(self, steps=1):
         if type(steps) is not int or not 0 <= steps <= len(self.history):
-            raise ValueError("Rollback exceeds retained token history")
+            raise ValueError("Rollback exceeds the stored token history")
         if steps:
             self.top, self.complete, self.terminated = self.history[-steps]
             del self.history[-steps:]

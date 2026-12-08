@@ -2,7 +2,7 @@
   "method": "rloo",
   "seed": 73,
   "steps": 2,
-  "initial_model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\study\\response-17\\selected",
+  "initial_model": "scratch\\sft-research\\study\\response-17\\selected",
   "initial_weights_sha256": "8ffe40fc676d22d608b58b35af11bf467c36981dbb3ccfe373a7d574bd8251cd",
   "source_ids": {
     "train_pool": [

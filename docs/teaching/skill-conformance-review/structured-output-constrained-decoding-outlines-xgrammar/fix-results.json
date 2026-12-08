@@ -1,0 +1,121 @@
+{
+ "date": "2026-12-07",
+ "server": "vite preview dist-fix-llm27 :7149, Edge, default font 32 px (16 px for the 1280/16 text check)",
+ "controlDistance": {
+  "390": {
+   "screen": 844,
+   "controls": 60,
+   "over": 0,
+   "worst": [
+    {
+     "figure": "D22",
+     "control": "Generation armUnconstrainedXGr",
+     "gap": 791,
+     "element": "DD. Expecting value: line 3 column"
+    },
+    {
+     "figure": "D17",
+     "control": "Token sequence42, EOS3, ., 2, ",
+     "gap": 766,
+     "element": "TD. \"3\""
+    },
+    {
+     "figure": "D17",
+     "control": "Reset",
+     "gap": 727,
+     "element": "TD. false"
+    }
+   ]
+  },
+  "768": {
+   "screen": 1024,
+   "controls": 60,
+   "over": 0,
+   "worst": [
+    {
+     "figure": "D07",
+     "control": "k: 1",
+     "gap": 680,
+     "element": "SPAN. T: top-5, then grammar"
+    },
+    {
+     "figure": "D14",
+     "control": "Reset",
+     "gap": 672,
+     "element": "SPAN.cd-byte cd-active ["
+    },
+    {
+     "figure": "D06",
+     "control": "Reset",
+     "gap": 540,
+     "element": "I. "
+    }
+   ]
+  },
+  "1280": {
+   "screen": 900,
+   "controls": 60,
+   "over": 0,
+   "worst": [
+    {
+     "figure": "D14",
+     "control": "Reset",
+     "gap": 707,
+     "element": "SPAN.cd-byte  ]"
+    },
+    {
+     "figure": "D07",
+     "control": "k: 1",
+     "gap": 636,
+     "element": "SPAN. T: top-5, then grammar"
+    },
+    {
+     "figure": "D17",
+     "control": "Token sequence42, EOS3, ., 2, ",
+     "gap": 607,
+     "element": "TD. \"3\""
+    }
+   ]
+  }
+ },
+ "pageWidth": {
+  "390": 390,
+  "768": 768,
+  "1280": 1280
+ },
+ "sidewaysScrollers": "none in drawings or tables; only shell/Python code blocks at 390",
+ "smallestDrawingLabelPx": {
+  "390": 12.6,
+  "768": 25,
+  "1280": 27.4
+ },
+ "labelCheck": "0 issues at 390, 768, 1280 (strokes, fills, overlaps, size, outside; every select option, slider ends, buttons, typed extremes)",
+ "selectsClipped": 0,
+ "midWordSplits": "none inside letters; remaining breaks at hyphens, dashes, brackets or commas",
+ "processWords": "none in rendered text; NaN/null/undefined appear only as subject terms in prose",
+ "consoleErrors": 0,
+ "round2": {
+  "date": "2026-12-07",
+  "controlDistance": {
+   "390": {
+    "controls": 60,
+    "over": 0,
+    "worst": 791
+   },
+   "768": {
+    "controls": 60,
+    "over": 0,
+    "worst": 680
+   },
+   "1280": {
+    "controls": 60,
+    "over": 0,
+    "worst": 707
+   }
+  },
+  "labelCheck": "0 issues at 390/768/1280",
+  "inlineCodeBreaks": "only after , : { [ ( / = |, non-decimal dots, and underscores in identifiers over 20 characters",
+  "textPastColumn": "none at 390/768/1280 (32 px) and 1280 (16 px)",
+  "evaluateRerun": "evaluation-exact.json differs only in the policy string"
+ }
+}

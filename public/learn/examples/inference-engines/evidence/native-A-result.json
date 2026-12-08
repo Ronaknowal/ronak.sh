@@ -236,7 +236,7 @@
         "tokens": [],
         "id_slot": 0,
         "stop": true,
-        "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+        "model": "converted-model/pythia-14m-f16.gguf",
         "tokens_predicted": 16,
         "tokens_evaluated": 5,
         "generation_settings": {
@@ -320,7 +320,7 @@
   "first_content_seconds": 0.06871580000733957,
   "terminal_seconds": 0.18993769999360666,
   "connection_end_seconds": 0.19069840002339333,
-  "raw_bytes": 3627,
+  "raw_bytes": 3526,
   "assembled_content": " the United States.\n\nThe city is the city of Paris, and the",
   "nonterminal_token_ids": [
     253,
@@ -346,7 +346,7 @@
     "tokens": [],
     "id_slot": 0,
     "stop": true,
-    "model": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+    "model": "converted-model/pythia-14m-f16.gguf",
     "tokens_predicted": 16,
     "tokens_evaluated": 5,
     "generation_settings": {

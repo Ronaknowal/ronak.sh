@@ -11,11 +11,16 @@ import {
   Arrow,
   Bars,
   Curves,
+  Canvas,
+  Label,
   curvePoints,
+  textWidth,
   colours,
+  ink,
   fmt,
   vector,
 } from './DapoElements.jsx';
+import { TensorUpdate } from './DapoTensor.jsx';
 import {
   clippedTerm,
   probabilityStep,
@@ -35,10 +40,15 @@ export function SignedClip() {
   return (
     <Figure id="D07" label="Signed clipping changes which side is flat">
       <Curves
-        label="Ratio → maximized surrogate"
+        label="Ratio r → maximized surrogate S"
         domain={[0.2, 1.8]}
         marker={ratio}
         vertical={[0.8, 1 + high]}
+        yTicks={[-1, 0, 1]}
+        knees={[
+          [1 + high, 1 + high],
+          [0.8, -0.8],
+        ]}
         series={[
           {
             name: 'positive A = +1',
@@ -56,17 +66,6 @@ export function SignedClip() {
           },
         ]}
       />
-      <p>
-        Selected A = {advantage}: raw rA = {fmt(ratio * advantage)}; clipped-ratio contribution ={' '}
-        {fmt(term.clipped * advantage)}; surrogate = {fmt(term.surrogate)}; loss = {fmt(term.loss)}.
-      </p>
-      <p>
-        {term.kink
-          ? 'This active signed knee has no unique mathematical derivative.'
-          : `Selected-logp loss derivative = ${fmt(term.derivative)}.`}{' '}
-        Positive A flattens only at the upper boundary; negative A flattens only below the lower
-        boundary; zero A is flat everywhere.
-      </p>
       <Controls
         reset={() => {
           setRatio(1.25);
@@ -83,7 +82,7 @@ export function SignedClip() {
           step={0.01}
         />
         <Select
-          label="Advantage sign"
+          label="Advantage"
           value={advantage}
           onChange={(v) => setAdvantage(Number(v))}
           options={[
@@ -102,6 +101,18 @@ export function SignedClip() {
           ]}
         />
       </Controls>
+      <p>
+        Selected A = {fmt(advantage)}: raw rA = {fmt(ratio * advantage)}; clipped-ratio
+        contribution = {fmt(term.clipped * advantage)}; surrogate = {fmt(term.surrogate)}; loss ={' '}
+        {fmt(term.loss)}.
+      </p>
+      <p>
+        {term.kink
+          ? 'This active signed knee has no unique mathematical derivative.'
+          : `Selected-logp loss derivative = ${fmt(term.derivative)}.`}{' '}
+        Positive A flattens only at the upper boundary; negative A flattens only below the lower
+        boundary; zero A is flat everywhere.
+      </p>
     </Figure>
   );
 }
@@ -110,48 +121,54 @@ export function ProbabilitySimplex() {
   const [rate, setRate] = useState(2);
   const result = probabilityStep([old, 1 - old], 0, 1, rate);
   const next = result.after[0];
-  const x = (p) => 50 + 500 * p;
+  const ceiling = old * 1.28;
+  const layout = (width, fs) => {
+    const m = textWidth('0.5', fs) / 2 + 0.6 * fs;
+    const x = (p) => m + p * (width - 2 * m);
+    return { x, lineY: 2.6 * fs, height: 5.2 * fs };
+  };
   return (
     <Figure id="D08" label="An optimizer step is not a hard clipping projection">
-      <Local
-        label="Two-outcome probability simplex with old, new and nominal ratio ceiling"
-        minWidth="35rem"
-      >
-        <svg
-          viewBox="0 0 610 190"
-          className="dapo-plot"
-          role="img"
-          aria-label={`Old selected probability ${old}; new ${next}; nominal1.28 times old ${1.28 * old}`}
-        >
-          <path d="M50 90H550" stroke="#aaa" strokeWidth="2" />
-          <text x="35" y="125" fill="#ddd">
-            0
-          </text>
-          <text x="545" y="125" fill="#ddd">
-            1
-          </text>
-          <path d={`M${x(old)} 90H${x(next)}`} stroke={colours[0]} strokeWidth="5" />
-          <circle cx={x(old)} cy="90" r="7" fill="none" stroke="#ddd" />
-          <circle cx={x(next)} cy="90" r="7" fill={colours[0]} />
-          {old * 1.28 <= 1 && (
-            <path d={`M${x(old * 1.28)} 45V140`} stroke={colours[1]} strokeDasharray="4 4" />
-          )}
-          <text x="50" y="30" fill="#ddd">
-            p(action 0) + p(action 1) = 1
-          </text>
-          <text x="50" y="170" fill={colours[1]}>
-            Dashed: nominal upper ratio boundary, when inside simplex
-          </text>
-        </svg>
-      </Local>
-      <p>
-        Old p = {fmt(old)}; after one logit SGD step p = {fmt(next)}; ratio ={' '}
-        <strong>{fmt(next / old)}</strong>. Other probability = {fmt(1 - next)}.{' '}
-        {next / old > 1.28
-          ? 'The step crosses the nominal threshold.'
-          : 'This step stays below the nominal threshold.'}{' '}
-        Its gradient was computed at ratio 1 before the step.
+      <p className="dapo-key">
+        <span>Line: p(action 0); p(action 1) = 1 − p(action 0)</span>
+        <span>○ old</span>
+        <span style={{ color: colours[0] }}>● after the step</span>
+        <span style={{ color: colours[1] }}>┆ nominal upper ratio boundary, when it lies inside [0, 1]</span>
       </p>
+      <Canvas
+        label={`Probability line from 0 to 1: old selected probability ${fmt(old)}, new ${fmt(next)}; dashed line at 1.28 times old (${fmt(ceiling)})`}
+        layout={layout}
+      >
+        {({ x, lineY, width, fs }) => {
+          const cx = x(ceiling);
+          const text = '1.28 × old';
+          const fits = cx + 6 + textWidth(text, fs) <= width;
+          return (
+            <g>
+              <path d={`M${x(0)} ${lineY}H${x(1)}`} stroke="#aaa" strokeWidth="2" />
+              {[0, 0.5, 1].map((p) => (
+                <g key={p}>
+                  <path d={`M${x(p)} ${lineY + 4}V${lineY + 10}`} stroke={ink.axis} />
+                  <Label x={x(p)} y={lineY + 1.9 * fs} anchor="middle">
+                    {fmt(p)}
+                  </Label>
+                </g>
+              ))}
+              <path d={`M${x(old)} ${lineY}H${x(next)}`} stroke={colours[0]} strokeWidth="5" />
+              <circle cx={x(old)} cy={lineY} r="7" fill="#141311" stroke="#ddd" strokeWidth="2" />
+              <circle cx={x(next)} cy={lineY} r="7" fill={colours[0]} />
+              {ceiling <= 1 && (
+                <g>
+                  <path d={`M${cx} ${0.4 * fs}V${lineY + 0.9 * fs}`} stroke={colours[1]} strokeDasharray="4 4" strokeWidth="1.8" />
+                  <Label x={fits ? cx + 6 : cx - 6} y={1.1 * fs} anchor={fits ? 'start' : 'end'} fill={colours[1]}>
+                    {text}
+                  </Label>
+                </g>
+              )}
+            </g>
+          );
+        }}
+      </Canvas>
       <Controls
         reset={() => {
           setOld(0.1);
@@ -168,7 +185,7 @@ export function ProbabilitySimplex() {
           ]}
         />
         <NumberField
-          label="Constructed logit step size"
+          label="Logit step size"
           value={rate}
           onChange={setRate}
           min={0}
@@ -176,6 +193,14 @@ export function ProbabilitySimplex() {
           step={0.25}
         />
       </Controls>
+      <p>
+        Old p = {fmt(old)}; after one logit SGD step p = {fmt(next)}; ratio ={' '}
+        <strong>{fmt(next / old)}</strong>. Other probability = {fmt(1 - next)}.{' '}
+        {next / old > 1.28
+          ? 'The step crosses the nominal threshold.'
+          : 'This step stays below the nominal threshold.'}{' '}
+        Its gradient was computed at ratio 1 before the step.
+      </p>
     </Figure>
   );
 }
@@ -192,27 +217,10 @@ export function EntropyChange() {
         rows={before.map((value, i) => ({ label: `Token ${i}`, value, colour: i }))}
       />
       <Bars
-        label="Token probability after one constructed logit step"
+        label="Token probability after one illustrative logit step"
         maximum={1}
         rows={result.after.map((value, i) => ({ label: `Token ${i}`, value, colour: i }))}
       />
-      <Table
-        label="The same token identities contribute to categorical entropy"
-        headers={['Token', 'Before −p log p', 'After −p log p']}
-        rows={before.map((p, i) => [
-          <Identity index={i}>{i}</Identity>,
-          fmt(-p * Math.log(p)),
-          fmt(-result.after[i] * Math.log(result.after[i])),
-        ])}
-      />
-      <p>
-        Entropy {fmt(entropy(before))} → {fmt(entropy(result.after))} nats. The scalar ratio 1.24
-        describes an already changed sampled score; the display shows an additional constructed
-        logit step with rate .7.{' '}
-        {high === 0.2
-          ? 'Its positive term is already flat; this term supplies no further step.'
-          : 'The wider upper boundary still allows a gradient.'}
-      </p>
       <Controls
         reset={() => {
           setSelected(0);
@@ -229,7 +237,7 @@ export function EntropyChange() {
           ]}
         />
         <Select
-          label="Clipping recipe"
+          label="Clipping"
           value={high}
           onChange={(v) => setHigh(Number(v))}
           options={[
@@ -238,6 +246,25 @@ export function EntropyChange() {
           ]}
         />
       </Controls>
+      <p>
+        Entropy <strong>{fmt(entropy(before))} → {fmt(entropy(result.after))}</strong> nats.{' '}
+        {high === 0.2
+          ? 'The positive term is already flat: no further step from it.'
+          : 'The wider upper boundary still allows a gradient.'}
+      </p>
+      <Table
+        label="Each token's contribution to categorical entropy"
+        headers={['Token', 'Before −p log p', 'After −p log p']}
+        rows={before.map((p, i) => [
+          <Identity index={i}>{i}</Identity>,
+          fmt(-p * Math.log(p)),
+          fmt(-result.after[i] * Math.log(result.after[i])),
+        ])}
+      />
+      <p>
+        The ratio 1.24 describes an already changed sampled score; the display adds one
+        illustrative logit step with rate .7.
+      </p>
     </Figure>
   );
 }
@@ -248,10 +275,11 @@ export function NegativeDualClip() {
   return (
     <Figure id="D10" label="Optional dual clipping caps a different negative-advantage branch">
       <Curves
-        label="Ratio → minimized loss for A = −2"
+        label="Ratio r → minimized loss for A = −2"
         domain={[0.2, 15]}
         marker={ratio}
         vertical={[0.8, 10]}
+        yTicks={[0, 10, 20, 30]}
         series={[
           {
             name: 'ordinary asymmetric loss',
@@ -270,14 +298,6 @@ export function NegativeDualClip() {
           },
         ]}
       />
-      <p>
-        Current loss {fmt(term.loss)};{' '}
-        {term.kink
-          ? 'at a nondifferentiable active knee'
-          : `logp derivative ${fmt(term.derivative)}`}
-        . The extra negative-advantage loss ceiling is −cA = 20. The primary local study disables
-        it.
-      </p>
       <Controls
         reset={() => {
           setRatio(12);
@@ -297,11 +317,19 @@ export function NegativeDualClip() {
           value={enabled}
           onChange={setEnabled}
           options={[
-            ['yes', 'Enabled c = 10'],
-            ['no', 'Disabled'],
+            ['yes', 'On, c = 10'],
+            ['no', 'Off'],
           ]}
         />
       </Controls>
+      <p>
+        Current loss {fmt(term.loss)};{' '}
+        {term.kink
+          ? 'at a nondifferentiable active knee'
+          : `logp derivative ${fmt(term.derivative)}`}
+        . The extra negative-advantage loss ceiling is −cA = 20. The primary local study leaves it
+        off.
+      </p>
     </Figure>
   );
 }
@@ -311,7 +339,7 @@ export function RaggedWeights() {
   const lengths = [2, long];
   return (
     <Figure id="D11" label="Response-equal versus token-equal coefficients on actual ragged cells">
-      <Local label="Ragged token-weight matrix" minWidth="32rem">
+      <Local label="Ragged token-weight rows">
         <div className="dapo-ragged">
           {lengths.map((length, row) => (
             <div key={row}>
@@ -332,13 +360,6 @@ export function RaggedWeights() {
           ))}
         </div>
       </Local>
-      <p>
-        Selected counts: 2 and {long}.{' '}
-        {reduction === 'response'
-          ? 'Each response receives total coefficient 1/2.'
-          : 'Each selected token receives the same coefficient; longer responses receive more total weight.'}{' '}
-        Prompt and positional padding are excluded.
-      </p>
       <Controls
         reset={() => {
           setLong(6);
@@ -354,15 +375,22 @@ export function RaggedWeights() {
           step={1}
         />
         <Select
-          label="Normalization"
+          label="Equal weight for"
           value={reduction}
           onChange={setReduction}
           options={[
-            ['response', 'Equal responses'],
-            ['token', 'Equal selected tokens'],
+            ['response', 'Responses'],
+            ['token', 'Tokens'],
           ]}
         />
       </Controls>
+      <p>
+        Selected counts: 2 and {long}.{' '}
+        {reduction === 'response'
+          ? 'Each response receives total coefficient 1/2.'
+          : 'Each selected token receives the same coefficient; longer responses receive more total weight.'}{' '}
+        Prompt and positional padding are excluded.
+      </p>
     </Figure>
   );
 }
@@ -378,7 +406,7 @@ export function LossMass() {
   const total = raggedLoss(rows);
   return (
     <Figure id="D12" label="Signed token terms feed one numerator and one selected count">
-      <Local label="Selected values remain at their ragged token addresses" minWidth="32rem">
+      <Local label="Selected values stay at their ragged token addresses">
         <div className="dapo-ragged">
           {rows.map((row, i) => (
             <div key={i}>
@@ -396,16 +424,6 @@ export function LossMass() {
           ))}
         </div>
       </Local>
-      <Arrow>
-        selected terms → numerator {fmt(sum(total.sums))}; selected cells → count {total.count}
-      </Arrow>
-      <p>
-        <strong>
-          {total.loss === null
-            ? 'Undefined: zero selected-token denominator. The scratch program rejects this input.'
-            : `Token mean = ${fmt(sum(total.sums))} / ${total.count} = ${fmt(total.loss)}`}
-        </strong>
-      </p>
       <Controls
         reset={() => {
           setValue(3);
@@ -421,20 +439,28 @@ export function LossMass() {
           max={5}
           step={0.5}
         />
-        {mask !== 'all' && (
-          <p>This token is excluded by the selected mask, so its loss control is disabled.</p>
-        )}
         <Select
           label="Selected mask"
           value={mask}
           onChange={setMask}
           options={[
-            ['all', 'All response tokens'],
-            ['drop', 'Exclude B first token'],
-            ['empty', 'Exclude every token'],
+            ['all', 'All tokens'],
+            ['drop', 'Drop B’s first'],
+            ['empty', 'Drop all'],
           ]}
         />
       </Controls>
+      {mask !== 'all' && (
+        <p>This mask excludes B’s first token, so its loss field is disabled.</p>
+      )}
+      <p>
+        selected terms → numerator {fmt(sum(total.sums))}; selected cells → count {total.count}.{' '}
+        <strong>
+          {total.loss === null
+            ? 'Undefined: zero selected-token denominator. The scratch program rejects this input.'
+            : `Token mean = ${fmt(sum(total.sums))} / ${total.count} = ${fmt(total.loss)}`}
+        </strong>
+      </p>
     </Figure>
   );
 }
@@ -454,7 +480,7 @@ export function TerminationMasks() {
   const stats = groupStatistics(rewards);
   return (
     <Figure id="D17" label="Reward changes, loss masks and EOS stopping are distinct">
-      <Local label="Three aligned response traces under a four-token cap" minWidth="34rem">
+      <Local label="Three aligned response traces under a four-token cap">
         <div className="dapo-ragged">
           {sequences.map((row, i) => (
             <div key={i}>
@@ -477,26 +503,6 @@ export function TerminationMasks() {
           ))}
         </div>
       </Local>
-      <p>
-        The last row’s EOS at the cap remains a genuine selected action.{' '}
-        {intervention === 'mask'
-          ? 'The middle row’s entire loss mask is removed; its reward can still enter sibling normalization.'
-          : intervention === 'soft'
-            ? 'A soft penalty changes the reward; token validity remains unchanged.'
-            : 'Assigning reward zero does not erase selected token terms.'}
-      </p>
-      <Strip
-        label="Reward normalization example including a fourth sibling"
-        values={rewards.map((r, i) => `${r} → A ${fmt(stats.advantages[i])}`)}
-      />
-      <p>
-        For the shown reward group, the middle response’s coefficient is {fmt(stats.advantages[1])}.
-        Soft penalties at lengths 3, 4, 4 with cap 4/buffer 2 are −.5, −1, −1; the fourth sibling
-        has no penalty.
-        {intervention === 'soft'
-          ? ' These penalties are included in the displayed rewards and coefficients.'
-          : ' These penalties are not added in this selected intervention.'}
-      </p>
       <Controls
         reset={() => {
           setIntervention('reward');
@@ -504,17 +510,17 @@ export function TerminationMasks() {
         }}
       >
         <Select
-          label="Intervention to inspect"
+          label="Intervention"
           value={intervention}
           onChange={setIntervention}
           options={[
-            ['reward', 'Set middle reward to zero'],
-            ['mask', 'Mask truncated response'],
-            ['soft', 'Inspect soft penalties'],
+            ['reward', 'Middle reward 0'],
+            ['mask', 'Mask middle row'],
+            ['soft', 'Soft penalties'],
           ]}
         />
         <Select
-          label="Third sibling correctness reward"
+          label="Third sibling reward"
           value={sibling}
           onChange={(v) => setSibling(Number(v))}
           options={[
@@ -523,6 +529,23 @@ export function TerminationMasks() {
           ]}
         />
       </Controls>
+      <p>
+        {intervention === 'mask'
+          ? 'The middle row’s whole loss mask is removed; its reward can still enter sibling normalization.'
+          : intervention === 'soft'
+            ? 'Soft penalties change the rewards; token validity stays unchanged.'
+            : 'Reward zero does not erase selected token terms.'}{' '}
+        Middle coefficient: <strong>{fmt(stats.advantages[1])}</strong>.
+      </p>
+      <Strip
+        label="Reward normalization including a fourth sibling"
+        values={rewards.map((r, i) => `${fmt(r)} → A ${fmt(stats.advantages[i])}`)}
+      />
+      <p>
+        The last row’s EOS at the cap is still a selected action. Soft penalties at lengths 3, 4, 4
+        with cap 4 and buffer 2 are −.5, −1, −1; the fourth sibling has no penalty. They enter the
+        rewards above only under “Soft penalties”.
+      </p>
     </Figure>
   );
 }
@@ -534,6 +557,7 @@ export function LengthBuffer() {
   const penalty = lengthPenalty(length, 8, buffer);
   const rewards = [1 + penalty, -1, 1, 1];
   const stats = groupStatistics(rewards);
+  const masked = hard === 'yes' && eos === 'no';
   return (
     <Figure id="D18" label="Length shaping changes a reward before group normalization">
       <Curves
@@ -541,6 +565,7 @@ export function LengthBuffer() {
         domain={[0, 10]}
         marker={length}
         yDomain={[-1.1, 0.1]}
+        yTicks={[-1, -0.5, 0]}
         vertical={[8 - buffer, 8]}
         series={[
           {
@@ -549,21 +574,6 @@ export function LengthBuffer() {
           },
         ]}
       />
-      <Strip
-        label="Correctness plus penalty becomes a group coefficient"
-        values={[
-          `A: +1 ${fmt(penalty)} = ${fmt(rewards[0])}`,
-          `mean ${fmt(stats.mean)}`,
-          `SD ${fmt(stats.sd)}`,
-          `A coefficient ${fmt(stats.advantages[0])}`,
-        ]}
-      />
-      <p>
-        Optional hard-mask selected count for A:{' '}
-        <strong>{hard === 'yes' && eos === 'no' ? 0 : length}</strong>. Penalty calculation is
-        independent of that selection. EOS at length 8 is terminated; “no EOS” means this is a
-        declared truncation fixture.
-      </p>
       <Controls
         reset={() => {
           setLength(6);
@@ -589,24 +599,42 @@ export function LengthBuffer() {
           step={1}
         />
         <Select
-          label="Termination"
+          label="How A stopped"
           value={eos}
           onChange={setEos}
           options={[
-            ['yes', 'EOS emitted'],
-            ['no', 'Stopped without EOS'],
+            ['yes', 'EOS'],
+            ['no', 'No EOS'],
           ]}
         />
         <Select
-          label="Hard loss masking"
+          label="Hard truncation mask"
           value={hard}
           onChange={setHard}
           options={[
-            ['no', 'Disabled'],
-            ['yes', 'Mask truncated'],
+            ['no', 'Off'],
+            ['yes', 'On'],
           ]}
         />
       </Controls>
+      <p>
+        A is {eos === 'yes' ? 'terminated (EOS)' : 'truncated (no EOS)'}; mask{' '}
+        {hard === 'yes' ? 'on' : 'off'}. A’s selected count: <strong>{masked ? 0 : length}</strong>.
+      </p>
+      <Strip
+        label="Correctness plus penalty becomes a group coefficient"
+        values={[
+          `A: +1 ${fmt(penalty)} = ${fmt(rewards[0])}`,
+          `mean ${fmt(stats.mean)}`,
+          `SD ${fmt(stats.sd)}`,
+          `A coefficient ${fmt(stats.advantages[0])}`,
+        ]}
+      />
+      <p>
+        The hard truncation mask removes a response only when it is truncated, so the two choices
+        act together; the penalty depends on neither. EOS at length 8 still counts as terminated.
+        “No EOS” marks A as truncated in this constructed example whatever its length.
+      </p>
     </Figure>
   );
 }
@@ -618,32 +646,10 @@ export function SoftmaxGradient() {
   return (
     <Figure id="D19" label="A selected log probability backpropagates to all logits">
       <Strip
-        label="One prefix's normalized vocabulary probabilities"
+        label="One prefix's normalized vocabulary probabilities; the outlined token is selected"
         values={probabilities.map((p, i) => `p${i} = ${p}`)}
         selected={[action]}
       />
-      <Arrow>
-        gather action {action} → ratio 1.1 → signed coefficient −rA = {fmt(-1.1 * advantage)}
-      </Arrow>
-      <Table
-        label="Softmax coupling expands the scalar derivative"
-        headers={['Logit coordinate', 'one-hot − probability', 'loss gradient, Z = 1']}
-        rows={probabilities.map((p, i) => [
-          <Identity index={i}>z{i}</Identity>,
-          fmt((i === action ? 1 : 0) - p),
-          fmt(result.gradient[i]),
-        ])}
-      />
-      <Bars
-        label="All-coordinate gradient"
-        signed
-        rows={result.gradient.map((value, i) => ({ label: `z${i}`, value, colour: i }))}
-      />
-      <p>
-        The coordinates sum to {fmt(sum(result.gradient))}; an additive shift to all logits cannot
-        change probabilities. For a selected-token batch denominator Z, divide each contribution by
-        Z before summing.
-      </p>
       <Controls
         reset={() => {
           setAction(0);
@@ -671,6 +677,24 @@ export function SoftmaxGradient() {
           ]}
         />
       </Controls>
+      <p>
+        gather action {action} → ratio 1.1 → −rA = <strong>{fmt(-1.1 * advantage)}</strong>;
+        coordinates sum to {fmt(sum(result.gradient))}.
+      </p>
+      <Bars
+        label="All-coordinate loss gradient (Z = 1), with each logit's 1[k = a] − p"
+        signed
+        rows={result.gradient.map((value, i) => ({
+          label: `z${i}: 1[k = a] − p = ${fmt((i === action ? 1 : 0) - probabilities[i])}`,
+          value,
+          colour: i,
+        }))}
+      />
+      <p>
+        An additive shift to all logits cannot change probabilities, so the coordinates sum to
+        zero. For a selected-token batch denominator Z, divide each contribution by Z before
+        summing.
+      </p>
     </Figure>
   );
 }
@@ -681,7 +705,7 @@ export function MicrobatchCount() {
   const wrong = sum(partitions.map((row) => sum(row) / row.length)) / 2;
   return (
     <Figure id="D20" label="Changing a microbatch partition must preserve the global denominator">
-      <Local label="The same eight loss cells partition into two microbatches" minWidth="32rem">
+      <Local label="The same eight loss cells split into two microbatches">
         <div className="dapo-ragged">
           {partitions.map((row, i) => (
             <div key={i}>
@@ -698,14 +722,9 @@ export function MicrobatchCount() {
           ))}
         </div>
       </Local>
-      <p>
-        Correct: {sum(partitions[0])}/8 + {sum(partitions[1])}/8 = <strong>2.5</strong>. Mean of
-        local means = <strong>{fmt(wrong)}</strong>. Only the incorrect estimator changes when the
-        partition moves.
-      </p>
       <Controls reset={() => setSplit(2)}>
         <NumberField
-          label="First microbatch token count"
+          label="Tokens in batch 1"
           value={split}
           onChange={setSplit}
           min={1}
@@ -713,35 +732,71 @@ export function MicrobatchCount() {
           step={1}
         />
       </Controls>
+      <p>
+        Correct: {sum(partitions[0])}/8 + {sum(partitions[1])}/8 = <strong>2.5</strong>. Mean of
+        local means = <strong>{fmt(wrong)}</strong>. Only the incorrect estimator changes when the
+        partition moves.
+      </p>
     </Figure>
   );
 }
 export function FullTrace() {
   const [reward, setReward] = useState(-1);
   const result = workedTrace(reward);
+  const rows = result.rows.map((row, i) => ({
+    id: i === 0 ? 'A' : 'B',
+    colour: i,
+    adv: fmt(result.stats.advantages[i], 3),
+    cells: row.map((cell) => ({
+      text: `r ${fmt(cell.ratio)}`,
+      kind: 'token',
+      flat: result.stats.advantages[i] !== 0 && cell.derivative === 0,
+    })),
+  }));
   return (
     <Figure
       id="D35"
       label="A complete two-response trace through coefficients, clipping and gradients"
     >
-      <Strip
-        label="Reward group statistics"
-        values={[
-          `rewards ${vector(result.rewards)}`,
-          `mean ${fmt(result.stats.mean)}`,
-          `SD ${fmt(result.stats.sd)}`,
-          `advantages ${vector(result.stats.advantages)}`,
-        ]}
+      <p className="dapo-key">
+        <span>Box left of each row: its advantage</span>
+        <span style={{ color: ink.flat }}>Dashed red: flat branch, zero derivative</span>
+      </p>
+      <TensorUpdate
+        label="Two responses: each coefficient broadcast along its token ratios; dashed red cells are on a flat clipping branch; the five selected terms are summed and divided by 5"
+        rows={rows}
+        sumLabel="Σ / 5"
       />
+      <Controls reset={() => setReward(-1)}>
+        <Select
+          label="A outcome reward"
+          value={reward}
+          onChange={(v) => setReward(Number(v))}
+          options={[
+            [-1, '−1 (mixed)'],
+            [1, '+1 (all equal)'],
+          ]}
+        />
+      </Controls>
+      <p>
+        Rewards {vector(result.rewards)}, SD {fmt(result.stats.sd)}; advantages{' '}
+        {vector(result.stats.advantages)}; pooled loss{' '}
+        <strong>{fmt(result.loss)}</strong>.{' '}
+        {reward === 1
+          ? 'Equal rewards: zero advantages and zero policy terms at β = 0.'
+          : 'B’s ratio 1.3 is on the flat branch.'}{' '}
+        B’s first action, p = (.2, .5, .3): logit gradient{' '}
+        {vector([0.8, -0.5, -0.3].map((value) => value * result.rows[1][0].derivative))}.
+      </p>
       <Table
-        label="Each selected token retains its identity and local derivative"
+        label="Each selected token keeps its identity and local derivative"
         headers={['Response: position', 'ratio', 'A', 'loss term', '∂loss / ∂logp, after /5']}
         rows={result.rows.flatMap((row, i) =>
           row.map((cell, j) => [
             <Identity index={i}>
               {i === 0 ? 'A' : 'B'}:{j}
             </Identity>,
-            cell.ratio,
+            fmt(cell.ratio),
             fmt(result.stats.advantages[i]),
             fmt(cell.loss),
             fmt(cell.derivative),
@@ -749,27 +804,9 @@ export function FullTrace() {
         )}
       />
       <p>
-        Pooled loss = <strong>{fmt(result.loss)}</strong>.{' '}
-        {reward === 1
-          ? 'Equal rewards give zero reward advantages and zero policy terms at β = 0.'
-          : 'B’s ratio 1.3 lies on the positive flat branch; A’s two negative terms remain active.'}
-      </p>
-      <p>
-        For B’s first action with p = (.2, .5, .3), its full logit-gradient contribution is{' '}
-        {vector([0.8, -0.5, -0.3].map((value) => value * result.rows[1][0].derivative))}. The
+        In the mixed group A’s two negative terms stay active. The
         selected-logp scalar reaches every coupled logit.
       </p>
-      <Controls reset={() => setReward(-1)}>
-        <Select
-          label="A outcome reward"
-          value={reward}
-          onChange={(v) => setReward(Number(v))}
-          options={[
-            [-1, '−1: mixed group'],
-            [1, '+1: homogeneous group'],
-          ]}
-        />
-      </Controls>
     </Figure>
   );
 }

@@ -12,7 +12,7 @@ const directory =
   'docs/teaching/llm-architecture-training/rlvr-reinforcement-learning-with-verifiable-rewards';
 const manuscript = fs.readFileSync(`${directory}/lesson.md`, 'utf8');
 const hash = (value) => crypto.createHash('sha256').update(value).digest('hex');
-const expected = '9fd18164440f0b422df6e86c6336714d162eff83d9f437c56a0bcc3fb3a5fd9c';
+const expected = '5fa24a56d0a2e117663cdcd6cf1ad8b24e92445e337ae5bd9d55690f3095729e';
 if (hash(manuscript) !== expected) throw new Error('Accepted manuscript changed');
 const core = [
   'FullTaskAndVerdict',
@@ -78,6 +78,7 @@ const replacements = [...core, ...study].map((name, i) => [
 ]);
 replacements.push(
   ...programs.map((file) => [`<!-- CODE ${file} -->`, `<Program file="${file}" />`]),
+  ['<!-- FIGURE RLVRLoop -->', '<RLVRLoop />'],
 );
 // Convert mathematical delimiters outside fenced programs only. The mathematical
 // bodies and code strings are conserved; shared renderer takes \(...\)/\[...\].
@@ -126,6 +127,25 @@ for (const exercise of exercises) {
 body += renderPreparedLesson('## Summary' + endings.replace(/\n {2}(\S[^\n]*)/g, ' $1'), {
   assetBase: '/learn/examples/rlvr/',
 }).jsx;
+// Long inline code gets break opportunities after _ / , = so it wraps between parts, never
+// inside one.
+body = body.replace(/<code>\{(["'])((?:\\.|(?!\1)[^\\])*)\1\}<\/code>/g, (match, quote, inner) => {
+  if (inner.length < 16) return match;
+  const parts = /^[0-9a-f]{40}$/.test(inner)
+    ? inner.match(/.{8}/g)
+    : inner.replace(/([_/,=])(?=[^\s_/,=])/g, '$1\u0000').split('\u0000');
+  return parts.length < 2
+    ? match
+    : `<code>${parts.map((part) => `{${quote}${part}${quote}}`).join('<wbr />')}</code>`;
+});
+// Prose slash compounds (numerator/denominator, .5/(.5 + .0001)) get a break opportunity
+// after each "/" so they wrap at the slash instead of running past a narrow column.
+body = body.replace(/(^|[>\s}])\{(["'])((?:\\.|(?!\2)[^\\])*)\2\}/g, (match, lead, quote, inner, offset, whole) => {
+  if (/<(InlineMath|MathBlock|Math)(\s[^<>]*)?>$/.test(whole.slice(Math.max(0, offset - 60), offset + lead.length))) return match;
+  if (!/[^\s/<]\/[^\s/>]/.test(inner) || /:\/\//.test(inner) || /^\//.test(inner)) return match;
+  const parts = inner.replace(/([^\s/<])\/(?=[^\s/>])/g, '$1/\u0000').split('\u0000');
+  return `${lead}${parts.map((part) => `{${quote}${part}${quote}}`).join('<wbr />')}`;
+});
 const aliases = [
   ['1. Decide', ['1-why-it-exists', '1-start-with-the-problem']],
   ['2. Parse', ['2-core-intuition', '2-build-the-intuition']],
@@ -166,7 +186,7 @@ import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../../../sr
 import RemoteCodeBlock from '../../../../src/learn/components/content/RemoteCodeBlock.jsx';
 import { useCodeDownload } from '../../../../src/learn/components/content/LessonCodeDownloads.jsx';
 import { RLVRScroll, RLVRTable as NeuralTable } from '../../../../src/learn/components/lesson-labs/RLVRFlow.jsx';
-import { ${core.join(', ')} } from '../../../../src/learn/components/lesson-labs/RLVRCoreFigures.jsx';
+import { RLVRLoop, ${core.join(', ')} } from '../../../../src/learn/components/lesson-labs/RLVRCoreFigures.jsx';
 import { ${study.join(', ')} } from '../../../../src/learn/components/lesson-labs/RLVRStudyFigures.jsx';
 import '../../../../src/learn/components/lesson-labs/lesson-flow.css';
 const MathBlock = ({children}) => <RLVRScroll className="rlvr-equation" label="Mathematical expression; scroll horizontally if needed"><SharedMathBlock>{children}</SharedMathBlock></RLVRScroll>;
@@ -196,7 +216,7 @@ fs.writeFileSync(
     {
       manuscript: expected,
       renderer: hash(source),
-      figures: 39,
+      figures: 40,
       programs: 13,
       practices: exercises.length,
       historicalAliases: aliases.flatMap(([, ids]) => ids),
@@ -208,7 +228,7 @@ fs.writeFileSync(
 console.log(
   JSON.stringify({
     renderer: hash(source),
-    figures: 39,
+    figures: 40,
     programs: 13,
     practices: exercises.length,
   }),

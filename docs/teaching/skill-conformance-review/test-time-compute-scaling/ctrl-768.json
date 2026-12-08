@@ -1,0 +1,278 @@
+{
+ "w": 768,
+ "res": [
+  {
+   "fig": "D02",
+   "ci": 0,
+   "label": "Workers: 3",
+   "tag": "range",
+   "changed": 6,
+   "worst": {
+    "gap": 85,
+    "k": "svg.ttc-drawing",
+    "txt": "Parallel worker lanes above a serial dependency path",
+    "value": "1"
+   }
+  },
+  {
+   "fig": "D04",
+   "ci": 0,
+   "label": "Single-attempt success probability: 0.3",
+   "tag": "range",
+   "changed": 197,
+   "worst": {
+    "gap": 348,
+    "k": "SPAN.ttc-token",
+    "txt": "1: 0.95",
+    "value": "0.05"
+   }
+  },
+  {
+   "fig": "D04",
+   "ci": 1,
+   "label": "Candidates N: 4",
+   "tag": "range",
+   "changed": 45,
+   "worst": {
+    "gap": 429,
+    "k": "SPAN.ttc-token",
+    "txt": "6: 0.7",
+    "value": "6"
+   }
+  },
+  {
+   "fig": "D05",
+   "ci": 0,
+   "label": "Candidate C score: 0.9",
+   "tag": "range",
+   "changed": 59,
+   "worst": {
+    "gap": 85,
+    "k": "svg.ttc-drawing",
+    "txt": "Candidate score bars with the highest eligible score outline",
+    "value": "0"
+   }
+  },
+  {
+   "fig": "D07",
+   "ci": 0,
+   "label": "Number of votes1357",
+   "tag": "select",
+   "changed": 9,
+   "worst": {
+    "gap": 229,
+    "k": "P.",
+    "txt": "p is each class's probability; chosen is the exact probabili",
+    "value": "1"
+   }
+  },
+  {
+   "fig": "D08",
+   "ci": 0,
+   "label": "LossAbsolute differenceExact-match error",
+   "tag": "select",
+   "changed": 2,
+   "worst": {
+    "gap": 85,
+    "k": "svg.ttc-drawing",
+    "txt": "Loss matrix: actions in rows, references in columns, expecte",
+    "value": "exact"
+   }
+  },
+  {
+   "fig": "D09",
+   "ci": 0,
+   "label": "Beam width: 1",
+   "tag": "range",
+   "changed": 3,
+   "worst": {
+    "gap": 120,
+    "k": "P.ttc-status",
+    "txt": "6 nodes scored. Completed selection: A1. Current terminal fr",
+    "value": "2"
+   }
+  },
+  {
+   "fig": "D09",
+   "ci": 1,
+   "label": "Expansion depth: 2",
+   "tag": "range",
+   "changed": 6,
+   "worst": {
+    "gap": 120,
+    "k": "P.ttc-status",
+    "txt": "0 nodes scored. Completed selection: none. Current frontier:",
+    "value": "0"
+   }
+  },
+  {
+   "fig": "D11",
+   "ci": 0,
+   "label": "Responses kept: 3",
+   "tag": "range",
+   "changed": 6,
+   "worst": {
+    "gap": 85,
+    "k": "svg.ttc-drawing",
+    "txt": "Dependent revisions connected to the pool of kept answers",
+    "value": "1"
+   }
+  },
+  {
+   "fig": "D12",
+   "ci": 0,
+   "label": "Breadth: 2",
+   "tag": "range",
+   "changed": 9,
+   "worst": {
+    "gap": 120,
+    "k": "P.ttc-status",
+    "txt": "3 calls · 30 generated tokens · 90 prompt positions · ideal ",
+    "value": "1"
+   }
+  },
+  {
+   "fig": "D12",
+   "ci": 1,
+   "label": "Depth: 3",
+   "tag": "range",
+   "changed": 9,
+   "worst": {
+    "gap": 120,
+    "k": "P.ttc-status",
+    "txt": "2 calls · 20 generated tokens · 40 prompt positions · ideal ",
+    "value": "1"
+   }
+  },
+  {
+   "fig": "D13",
+   "ci": 0,
+   "label": "Thinking cap: 4",
+   "tag": "range",
+   "changed": 19,
+   "worst": {
+    "gap": 266,
+    "k": "SPAN.ttc-token",
+    "txt": "boundary0 positions",
+    "value": "3"
+   }
+  },
+  {
+   "fig": "D13",
+   "ci": 1,
+   "label": "Available context positions: 5",
+   "tag": "range",
+   "changed": 29,
+   "worst": {
+    "gap": 266,
+    "k": "SPAN.ttc-token",
+    "txt": "boundary0 positions",
+    "value": "6"
+   }
+  },
+  {
+   "fig": "D14",
+   "ci": 0,
+   "label": "Question123456789101112",
+   "tag": "select",
+   "changed": 44,
+   "worst": {
+    "gap": 482,
+    "k": "svg.ttc-drawing",
+    "txt": "Candidates in the current pool",
+    "value": "0"
+   }
+  },
+  {
+   "fig": "D14",
+   "ci": 1,
+   "label": "Seed172943",
+   "tag": "select",
+   "changed": 5,
+   "worst": {
+    "gap": 442,
+    "k": "svg.ttc-drawing",
+    "txt": "Candidates in the current pool",
+    "value": "17"
+   }
+  },
+  {
+   "fig": "D14",
+   "ci": 2,
+   "label": "Candidates N148",
+   "tag": "select",
+   "changed": 4,
+   "worst": {
+    "gap": 248,
+    "k": "svg.ttc-drawing",
+    "txt": "Candidates in the current pool",
+    "value": "1"
+   }
+  },
+  {
+   "fig": "D16",
+   "ci": 0,
+   "label": "Observed cost axisGenerated tokensSerial",
+   "tag": "select",
+   "changed": 2,
+   "worst": {
+    "gap": 202,
+    "k": "svg.ttc-drawing",
+    "txt": "Observed policy means with question-bootstrap intervals",
+    "value": "cpu_seconds"
+   }
+  },
+  {
+   "fig": "D17",
+   "ci": 0,
+   "label": "Total work budget: 3",
+   "tag": "range",
+   "changed": 12,
+   "worst": {
+    "gap": 138,
+    "k": "svg.ttc-drawing",
+    "txt": "Expected correct answers across two requests against Additio",
+    "value": "0"
+   }
+  },
+  {
+   "fig": "D17",
+   "ci": 1,
+   "label": "Routing overhead: 0",
+   "tag": "range",
+   "changed": 12,
+   "worst": {
+    "gap": 138,
+    "k": "svg.ttc-drawing",
+    "txt": "Expected correct answers across two requests against Additio",
+    "value": "1"
+   }
+  },
+  {
+   "fig": "D19",
+   "ci": 0,
+   "label": "Baseline inference work Y: 10",
+   "tag": "range",
+   "changed": 36,
+   "worst": {
+    "gap": 125,
+    "k": "svg.ttc-drawing",
+    "txt": "Equal total work divided between larger-model training and s",
+    "value": "20"
+   }
+  },
+  {
+   "fig": "D19",
+   "ci": 1,
+   "label": "Larger-model work multiplier M: 2",
+   "tag": "range",
+   "changed": 21,
+   "worst": {
+    "gap": 125,
+    "k": "svg.ttc-drawing",
+    "txt": "Equal total work divided between larger-model training and s",
+    "value": "1"
+   }
+  }
+ ]
+}

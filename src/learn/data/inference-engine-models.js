@@ -47,6 +47,6 @@ export function composedCost(prefillRetained, decodeRetained) {
 
 export function nativeRequest(data, id) {
   const row = data.native.requests.find((request) => request.id === id);
-  if (!row) throw new Error(`No retained native request ${id}.`);
+  if (!row) throw new Error(`No saved native request ${id}.`);
   return row;
 }

@@ -16,8 +16,10 @@ export function mass(p0, q0) {
     q = distribution(q0);
   if (p.length !== q.length) throw Error('Vocabulary sizes must agree.');
   const common = p.map((x, i) => Math.min(x, q[i]));
-  const excess = q.map((x, i) => Math.max(0, x - p[i]));
-  const deficit = p.map((x, i) => Math.max(0, x - q[i]));
+  // Differences below 1e-12 are floating-point residue of equal probabilities, not mass.
+  const positive = (d) => (d > 1e-12 ? d : 0);
+  const excess = q.map((x, i) => positive(x - p[i]));
+  const deficit = p.map((x, i) => positive(x - q[i]));
   const rejected = deficit.reduce((a, b) => a + b, 0);
   return {
     p,

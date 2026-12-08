@@ -91,7 +91,7 @@ export default function TopicList({ isComplete }) {
       </div>
 
       <p className="catalogue-result-count" aria-live="polite">
-        {filtered.length.toLocaleString()} matching topic{filtered.length === 1 ? "" : "s"}
+        {filtered.length.toLocaleString('en-US')} matching topic{filtered.length === 1 ? "" : "s"}
         {filtered.length > visibleTopics.length ? ` · showing first ${visibleTopics.length}` : ""}
       </p>
 

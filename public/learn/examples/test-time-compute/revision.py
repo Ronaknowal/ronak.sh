@@ -1,4 +1,4 @@
-"""Compare last-response and retained-response selection on a supplied trace.
+"""Compare last-response and kept-response selection on a constructed trace.
 
 python revision.py
 These are constructed revisions, not calls to a trained revision model.

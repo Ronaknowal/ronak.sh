@@ -14,6 +14,7 @@ export function Callout({ children, accent = "gold", label, title, type }) {
       fontSize: "0.875rem", // 14px at the default 16px; follows text size
       color: "#bdbdbd",
       lineHeight: 1.7,
+      overflowWrap: "break-word",
     }}>
       <div style={{
         marginBottom: 6,

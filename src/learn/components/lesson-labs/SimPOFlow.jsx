@@ -29,23 +29,38 @@ function Controls({ children, reset }) {
   );
 }
 
-function Select({ label, value, onChange, options }) {
+function Select({ label, value, onChange, options, disabled = false, note }) {
   const id = useId();
   return (
     <label className="simpo-field" htmlFor={id}>
       <span>{label}</span>
-      <select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
+      <select
+        id={id}
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value)}
+      >
         {options.map(([key, title]) => (
           <option key={key} value={key}>
             {title}
           </option>
         ))}
       </select>
+      {note && <small className="simpo-field-note">{note}</small>}
     </label>
   );
 }
 
-function NumberField({ label, value, onChange, min = -2, max = 2, step = 'any' }) {
+function NumberField({
+  label,
+  value,
+  onChange,
+  min = -2,
+  max = 2,
+  step = 'any',
+  disabled = false,
+  note,
+}) {
   const id = useId();
   return (
     <label className="simpo-field" htmlFor={id}>
@@ -57,12 +72,14 @@ function NumberField({ label, value, onChange, min = -2, max = 2, step = 'any' }
         min={min}
         max={max}
         step={step}
+        disabled={disabled}
         onChange={(e) => {
           const next = Number(e.target.value);
           if (e.target.value !== '' && Number.isFinite(next))
             onChange(Math.min(max, Math.max(min, step === 1 ? Math.round(next) : next)));
         }}
       />
+      {note && <small className="simpo-field-note">{note}</small>}
     </label>
   );
 }
@@ -75,7 +92,7 @@ function Arrow({ children = '↓' }) {
   return <div className="simpo-arrow">{children}</div>;
 }
 
-function Local({ label, children, math = false, selectionKey }) {
+function Local({ label, children, math = false }) {
   const ref = useRef(null);
   const [overflow, setOverflow] = useState(false);
   useEffect(() => {
@@ -97,26 +114,6 @@ function Local({ label, children, math = false, selectionKey }) {
       document.fonts.removeEventListener('loadingdone', measure);
     };
   }, [children]);
-  useEffect(() => {
-    if (selectionKey === undefined) return undefined;
-    const node = ref.current;
-    const reveal = () => {
-      const target = node.querySelector('.simpo-cell-target');
-      if (!target) return;
-      const bounds = node.getBoundingClientRect();
-      const cell = target.getBoundingClientRect();
-      const headingWidth =
-        node.querySelector('.simpo-row-head')?.getBoundingClientRect().width ?? 0;
-      const left = bounds.left + headingWidth + 4;
-      const right = bounds.right - 4;
-      if (cell.left < left) node.scrollLeft += cell.left - left;
-      else if (cell.right > right) node.scrollLeft += cell.right - right;
-    };
-    reveal();
-    const observer = new ResizeObserver(reveal);
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [selectionKey]);
   return (
     <div className="simpo-local-wrap">
       {overflow && (
@@ -146,30 +143,61 @@ export function MathEquation({ children }) {
   );
 }
 
-function Table({ label, headers, rows }) {
+// Cells wrap; a narrow container turns each row into a labelled card, so no column is hidden.
+export function Table({ label, headers, rows, outline, fit = false, narrowRows, narrowNote }) {
+  const [all, setAll] = useState(false);
   return (
-    <div className="simpo-table">
+    <div
+      className={`simpo-table ${fit ? 'simpo-table-fit' : headers.length <= 4 ? 'simpo-table-narrow' : 'simpo-table-wide'}`}
+    >
       <p>{label}</p>
-      <Local label={label}>
-        <table>
-          <thead>
-            <tr>
-              {headers.map((h) => (
-                <th key={h}>{h}</th>
+      {narrowRows && (
+        <p className="simpo-narrow-only">
+          {all
+            ? 'All rows are shown. '
+            : `${narrowNote ?? 'Other rows are'} hidden at this width. `}
+          <button
+            type="button"
+            className="simpo-more"
+            aria-expanded={all}
+            onClick={() => setAll(!all)}
+          >
+            {all ? 'Show fewer rows' : 'Show all rows'}
+          </button>
+        </p>
+      )}
+      <table aria-label={label}>
+        <thead>
+          <tr>
+            {headers.map((h) => (
+              <th key={h} scope="col">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr
+              key={i}
+              className={
+                [
+                  outline === i ? 'simpo-row-outline' : '',
+                  narrowRows && !all && !narrowRows.includes(i) ? 'simpo-row-extra' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ') || undefined
+              }
+            >
+              {row.map((cell, j) => (
+                <td key={j} data-label={headers[j]}>
+                  {cell}
+                </td>
               ))}
             </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, i) => (
-              <tr key={i}>
-                {row.map((cell, j) => (
-                  <td key={j}>{cell}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Local>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -311,28 +339,9 @@ export function PairRequest() {
         ? "Name France's capital in a sentence."
         : "Name France's capital.";
   return (
-    <Figure id="D01" label="One request, two responses and a supplied preference">
+    <Figure id="D01" label="One request, two responses and a given preference">
       <p className="simpo-centre">
         <strong>{prompt}</strong>
-      </p>
-      <div className="simpo-fork" aria-hidden="true">
-        ↙　 ↘
-      </div>
-      <div className="simpo-branches">
-        <Branch title="A">
-          <p>Paris</p>
-        </Branch>
-        <Branch index={1} title="B">
-          <p>Paris is the capital of France.</p>
-        </Branch>
-      </div>
-      <p className="simpo-bracket">
-        Supplied format criterion →{' '}
-        {format === 'word'
-          ? 'A preferred'
-          : format === 'sentence'
-            ? 'B preferred'
-            : 'no preference established by this criterion'}
       </p>
       <Controls reset={() => setFormat('word')}>
         <Select
@@ -346,41 +355,198 @@ export function PairRequest() {
           ]}
         />
       </Controls>
+      <p className="simpo-bracket">
+        Format criterion →{' '}
+        {format === 'word'
+          ? 'A preferred'
+          : format === 'sentence'
+            ? 'B preferred'
+            : 'no preference established by this criterion'}
+      </p>
+      <div className="simpo-fork" aria-hidden="true">
+        ↙　 ↘
+      </div>
+      <div className="simpo-branches">
+        <Branch title="A">
+          <p>Paris</p>
+        </Branch>
+        <Branch index={1} title="B">
+          <p>Paris is the capital of France.</p>
+        </Branch>
+      </div>
     </Figure>
   );
 }
 
+function ArrowMarkers({ prefix }) {
+  return (
+    <defs>
+      {[
+        ['grey', '#bbbbbb'],
+        ['a', colours[0]],
+        ['b', colours[1]],
+      ].map(([name, fill]) => (
+        <marker
+          key={name}
+          id={`${prefix}-${name}`}
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          markerUnits="userSpaceOnUse"
+          orient="auto"
+        >
+          <path d="M0 0L10 5L0 10z" fill={fill} />
+        </marker>
+      ))}
+    </defs>
+  );
+}
+
+function Sub({ children }) {
+  return (
+    <tspan baselineShift="-25%">
+      {children}
+    </tspan>
+  );
+}
+
+function Sup({ children }) {
+  return (
+    <tspan baselineShift="35%">
+      {children}
+    </tspan>
+  );
+}
+
 export function ComputationRoles() {
+  const m = 'simpo-d02';
+  const squares = (x0, count, y, colour, opacity = 1) =>
+    Array.from({ length: count }, (_, i) => (
+      <rect
+        key={i}
+        x={x0 + i * 21}
+        y={y}
+        width="18"
+        height="18"
+        fill={colour}
+        fillOpacity={opacity}
+      />
+    ));
   return (
     <Figure
       id="D02"
       label="Both candidates share policy weights; DPO additionally scores a reference"
     >
-      <div className="simpo-branches">
-        <Branch title="Trainable policy">
-          <Tokens values={['A response', 'B response']} indices={[0, 1]} />
-          <Arrow />
-          <Matrix label="One θ, both responses" />
-          <Arrow />
-          <div className="simpo-branches">
-            <Identity>A policy score</Identity>
-            <Identity index={1}>B policy score</Identity>
-          </div>
-          <p>Sum/count reduction comes next.</p>
-        </Branch>
-        <Branch index={2} title="Additional DPO reference">
-          <Tokens values={['A response', 'B response']} indices={[0, 1]} />
-          <Arrow />
-          <Matrix label="One fixed reference" frozen />
-          <Arrow />
-          <p>Two fixed scores · no reference gradient</p>
-        </Branch>
+      <div className="simpo-svg-wrap">
+        <svg
+          viewBox="0 0 400 372"
+          role="img"
+          aria-label="Response A and response B pass through one trainable policy. Each path's token log probabilities are summed and divided by its own target count, giving u plus and u minus. Their difference d gives z equals beta d minus gamma, then the loss. A frozen reference block, used only by DPO, is crossed out."
+          className="simpo-svg"
+        >
+          <ArrowMarkers prefix={m} />
+          <text x="14" y="34" className="simpo-svg-label" fill={colours[0]}>
+            A
+          </text>
+          {squares(40, 2, 20, colours[0])}
+          <text x="88" y="34" className="simpo-svg-label" fill={colours[0]}>
+            L<Sub>+</Sub>
+          </text>
+          <text x="146" y="34" className="simpo-svg-label" fill={colours[1]}>
+            B
+          </text>
+          {squares(168, 5, 20, colours[1])}
+          <text x="274" y="34" className="simpo-svg-label" fill={colours[1]}>
+            L<Sub>−</Sub>
+          </text>
+          <path d="M60 40V67" stroke={colours[0]} strokeWidth="2" markerEnd={`url(#${m}-a)`} />
+          <path d="M210 40V67" stroke={colours[1]} strokeWidth="2" markerEnd={`url(#${m}-b)`} />
+          <rect x="30" y="68" width="232" height="54" fill="#232323" stroke="#dddddd" />
+          <text x="146" y="87" textAnchor="middle" className="simpo-svg-label">
+            policy π<Sub>θ</Sub>
+          </text>
+          <text x="146" y="115" textAnchor="middle" className="simpo-svg-small">
+            one set of trainable weights
+          </text>
+          <rect
+            x="292"
+            y="70"
+            width="98"
+            height="48"
+            fill="#1a1a1a"
+            stroke="#777777"
+            strokeDasharray="5 4"
+          />
+          <path d="M292 70L390 118M390 70L292 118" stroke="#777777" strokeWidth="1.5" />
+          <text x="341" y="138" textAnchor="middle" className="simpo-svg-small" fill="#aaaaaa">
+            reference π<Sub>ref</Sub>
+          </text>
+          <text x="341" y="162" textAnchor="middle" className="simpo-svg-small" fill="#aaaaaa">
+            DPO only:
+          </text>
+          <text x="341" y="180" textAnchor="middle" className="simpo-svg-small" fill="#aaaaaa">
+            not computed
+          </text>
+          <path d="M60 122V145" stroke={colours[0]} strokeWidth="2" markerEnd={`url(#${m}-a)`} />
+          <path d="M210 122V145" stroke={colours[1]} strokeWidth="2" markerEnd={`url(#${m}-b)`} />
+          <text x="2" y="163" className="simpo-svg-small">
+            log p
+          </text>
+          {squares(44, 2, 149, colours[0], 0.55)}
+          {squares(168, 5, 149, colours[1], 0.55)}
+          <path d="M44 172v6H83v-6M64 178v8" stroke={colours[0]} strokeWidth="2" fill="none" />
+          <path d="M168 172v6H270v-6M219 178v8" stroke={colours[1]} strokeWidth="2" fill="none" />
+          <text x="64" y="201" textAnchor="middle" className="simpo-svg-label" fill={colours[0]}>
+            Σ ÷ L<Sub>+</Sub>
+          </text>
+          <text x="219" y="201" textAnchor="middle" className="simpo-svg-label" fill={colours[1]}>
+            Σ ÷ L<Sub>−</Sub>
+          </text>
+          <path d="M64 213V225" stroke={colours[0]} strokeWidth="2" markerEnd={`url(#${m}-a)`} />
+          <path d="M219 213V225" stroke={colours[1]} strokeWidth="2" markerEnd={`url(#${m}-b)`} />
+          <rect x="30" y="228" width="68" height="28" fill="#232323" stroke={colours[0]} />
+          <text x="64" y="248" textAnchor="middle" className="simpo-svg-label" fill={colours[0]}>
+            u<Sup>+</Sup>
+          </text>
+          <rect x="185" y="228" width="68" height="28" fill="#232323" stroke={colours[1]} />
+          <text x="219" y="248" textAnchor="middle" className="simpo-svg-label" fill={colours[1]}>
+            u<Sup>−</Sup>
+          </text>
+          <path d="M80 256L122 283" stroke="#bbbbbb" strokeWidth="2" markerEnd={`url(#${m}-grey)`} />
+          <path
+            d="M203 256L170 283"
+            stroke="#bbbbbb"
+            strokeWidth="2"
+            markerEnd={`url(#${m}-grey)`}
+          />
+          <rect x="70" y="286" width="152" height="28" fill="#232323" stroke="#dddddd" />
+          <text x="146" y="306" textAnchor="middle" className="simpo-svg-label">
+            z = βd − γ
+          </text>
+          <text x="232" y="306" className="simpo-svg-small">
+            d = u<Sup>+</Sup> − u<Sup>−</Sup>
+          </text>
+          <path
+            d="M146 314V335"
+            stroke="#bbbbbb"
+            strokeWidth="2"
+            markerEnd={`url(#${m}-grey)`}
+          />
+          <rect x="62" y="338" width="168" height="28" fill="#232323" stroke="#dddddd" />
+          <text x="146" y="358" textAnchor="middle" className="simpo-svg-label">
+            loss softplus(−z)
+          </text>
+        </svg>
       </div>
-      <div className="simpo-bracket">
-        Policy scores → SimPO comparison
-        <br />
-        Policy and reference scores → DPO comparison
-      </div>
+      <p>
+        SimPO path: both responses run through the same trainable policy. Each path's token log
+        probabilities are summed and divided by that response's own target count, giving the means
+        u<sup>+</sup> and u<sup>−</sup>; their difference d enters z and the loss. DPO would also
+        run the frozen reference (crossed out) on both responses: two more scores per pair, with no
+        reference gradient.
+      </p>
     </Figure>
   );
 }
@@ -393,50 +559,13 @@ export function CausalGather() {
   return (
     <Figure id="D03" label="A causal logits tensor gathers the following token once">
       <p>
-        Exact program fixture: 2 batches × 5 positions × 13 vocabulary logits. Q expands to the
+        Exact program example: 2 batches × 5 positions × 13 vocabulary logits. Q expands to the
         prompt tokens “one France”.
       </p>
       <Tokens
         values={['BOS', 'one', 'France', 'Paris', 'EOS']}
         selected={Array.from({ length: position + 1 }, (_, i) => i)}
       />
-      <p>
-        Context ends at position {position}; its logits predict position {position + 1}, token ID{' '}
-        {row.target}.
-      </p>
-      <Local label="First batch logits matrix with selected predictor row" selectionKey={position}>
-        <div className="simpo-logits" style={{ gridTemplateColumns: '5rem repeat(13, 3.2rem)' }}>
-          <strong className="simpo-row-head">t / ID</strong>
-          {Array.from({ length: 13 }, (_, i) => (
-            <strong key={i}>{i}</strong>
-          ))}
-          {saved.fixture.logits[0].slice(0, 4).map((values, t) => (
-            <React.Fragment key={t}>
-              <strong className="simpo-row-head">t = {t}</strong>
-              {values.map((value, v) => (
-                <span
-                  key={v}
-                  className={
-                    t === position && v === row.target
-                      ? 'simpo-cell-target'
-                      : t === position
-                        ? 'simpo-cell-row'
-                        : ''
-                  }
-                >
-                  {fmt(value, 2)}
-                </span>
-              ))}
-            </React.Fragment>
-          ))}
-        </div>
-      </Local>
-      <Arrow>log softmax → gather ID {row.target}</Arrow>
-      <p>
-        p = {fmt(row.probabilities[row.target], 6)}; log p = {fmt(row.logp, 6)}; response target{' '}
-        {row.selected ? 'included' : 'excluded'}. Selected response sum = {fmt(fixture.sum, 6)} over{' '}
-        {fixture.count} targets.
-      </p>
       <Controls reset={() => setPosition(2)}>
         <Select
           label="Predictor position"
@@ -445,6 +574,49 @@ export function CausalGather() {
           options={ids.slice(0, -1).map((_, i) => [i, `Position ${i} predicts ${i + 1}`])}
         />
       </Controls>
+      <p>
+        Context ends at position {position}; its logits predict position {position + 1}, token ID{' '}
+        {row.target}.
+      </p>
+      <div
+        className="simpo-logit-blocks"
+        role="group"
+        aria-label="First batch logits, one block per predictor position"
+      >
+        {saved.fixture.logits[0].slice(0, 4).map((values, t) => (
+          <div
+            key={t}
+            className={`simpo-logit-block${t === position ? ' simpo-logit-active' : ''}`}
+          >
+            <strong>
+              t = {t}
+              {t === position ? ' · predictor' : ''}
+            </strong>
+            {values.map((value, v) => (
+              <span
+                key={v}
+                className={t === position && v === row.target ? 'simpo-cell-target' : undefined}
+              >
+                <small>{v}</small>
+                <span>{fmt(value, 2)}</span>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p>
+        Log softmax, then gather ID {row.target}: p = {fmt(row.probabilities[row.target], 6)}, log
+        p = {fmt(row.logp, 6)}; response target {row.selected ? 'included' : 'excluded'}.
+      </p>
+      <p>
+        Each column is one predictor position t; each line is one vocabulary ID (small number) and
+        its logit. The outlined value is the gathered target. The selected response sum is {fmt(fixture.sum, 6)} over{' '}
+        {fixture.count} targets.
+      </p>
+      <p className="simpo-logit-narrow-note">
+        On a narrow screen only the selected predictor column is shown; choose another position to
+        see its logits.
+      </p>
     </Figure>
   );
 }
@@ -460,56 +632,13 @@ export function TargetMasks() {
     >
       <p>
         Second row: response positions 1–3, with genuine EOS at position 3 and padding at position
-        4. The supplied response mask selects which targets contribute to the score.
+        4. The response mask selects which targets contribute to the score.
       </p>
       <Tokens
         values={['BOS', 'Rome', 'is', 'EOS', same === 'same' ? 'EOS / PAD' : 'PAD']}
         selected={malformed === 'empty' ? [] : [1, 2, 3]}
         index={1}
       />
-      <div
-        className="simpo-attention"
-        role="img"
-        aria-label="Allowed causal keys for real queries 0 through 3. Padded query 4 has an ignored output; its attention is not depicted."
-      >
-        <div>query ↓ / key →</div>
-        {Array.from({ length: 4 }, (_, t) => (
-          <div className="simpo-attention-row" key={t}>
-            <span>t {t}</span>
-            {Array.from({ length: 5 }, (_, k) => (
-              <i key={k} className={k <= t ? 'simpo-visible-key' : ''}>
-                {k}
-              </i>
-            ))}
-          </div>
-        ))}
-        <p>Query 4 (padding): output ignored; attention not depicted.</p>
-      </div>
-      <p>
-        Rows 0–3 show allowed causal keys for real queries. Implementations may compute the padded
-        query differently; a key-padding mask does not necessarily suppress its query. Its unused
-        output is discarded.
-      </p>
-      <Table
-        label="Position, visibility and supervision"
-        headers={['Position', 'Attention', 'Response label']}
-        rows={fixture.ids.map((_, i) => [
-          i,
-          Number(fixture.attention[i]),
-          malformed === 'empty'
-            ? 'ignored'
-            : fixture.targets[i]
-              ? i === 3
-                ? 'EOS'
-                : `ID ${fixture.ids[i]}`
-              : 'ignored',
-        ])}
-      />
-      <p role="status">
-        {malformed === 'empty'
-          ? 'Rejected: zero response targets. There is no mean score.'
-          : `Target count 3; score sum ${fmt(fixture.sum, 6)}. ${same === 'same' ? 'The shared EOS ID does not select padding.' : 'Renaming PAD does not change the positional mask.'}`}
-      </p>
       <Controls
         reset={() => {
           setSame('same');
@@ -535,6 +664,50 @@ export function TargetMasks() {
           ]}
         />
       </Controls>
+      <p role="status">
+        {malformed === 'empty'
+          ? 'Rejected: zero response targets. There is no mean score.'
+          : `Target count 3; score sum ${fmt(fixture.sum, 6)}. ${same === 'same' ? 'The shared EOS ID does not select padding.' : 'Renaming PAD does not change the positional mask.'}`}
+      </p>
+      <Table
+        label="Position, visibility and supervision"
+        fit
+        headers={['Position', 'Attention', 'Label']}
+        rows={fixture.ids.map((_, i) => [
+          i,
+          Number(fixture.attention[i]),
+          malformed === 'empty'
+            ? 'ignored'
+            : fixture.targets[i]
+              ? i === 3
+                ? 'EOS'
+                : `ID ${fixture.ids[i]}`
+              : 'ignored',
+        ])}
+      />
+      <div
+        className="simpo-attention"
+        role="img"
+        aria-label="Allowed causal keys for real queries 0 through 3. Padded query 4 has an ignored output; its attention is not depicted."
+      >
+        <div>query ↓ / key →</div>
+        {Array.from({ length: 4 }, (_, t) => (
+          <div className="simpo-attention-row" key={t}>
+            <span>t {t}</span>
+            {Array.from({ length: 5 }, (_, k) => (
+              <i key={k} className={k <= t ? 'simpo-visible-key' : ''}>
+                {k}
+              </i>
+            ))}
+          </div>
+        ))}
+        <p>Query 4 (padding): output ignored; attention not depicted.</p>
+      </div>
+      <p>
+        Rows 0–3 show allowed causal keys for real queries. Implementations may compute the padded
+        query differently; a key-padding mask does not necessarily suppress its query. Its unused
+        output is discarded.
+      </p>
     </Figure>
   );
 }
@@ -569,14 +742,9 @@ export function SumToMean() {
           </Branch>
         ))}
       </div>
-      <p>
-        Sum ranks {scores[0].sum > scores[1].sum ? 'A' : 'B'} higher; mean ranks{' '}
-        {scores[0].mean > scores[1].mean ? 'A' : scores[0].mean < scores[1].mean ? 'B' : 'a tie'}.
-        These are stipulated paths; other probability mass is unspecified.
-      </p>
       <Controls reset={() => setName('unequal')}>
         <Select
-          label="Token contribution fixture"
+          label="Token contributions"
           value={name}
           onChange={setName}
           options={[
@@ -586,82 +754,204 @@ export function SumToMean() {
           ]}
         />
       </Controls>
+      <p>
+        Sum ranks {scores[0].sum > scores[1].sum ? 'A' : 'B'} higher; mean ranks{' '}
+        {scores[0].mean > scores[1].mean ? 'A' : scores[0].mean < scores[1].mean ? 'B' : 'a tie'}.
+        These are stipulated paths; other probability mass is unspecified.
+      </p>
     </Figure>
   );
 }
 
-function TreeDrawing({ rank = 'sum', counts }) {
-  const leaves = model.probabilityTree();
-  const winner = [...leaves].sort((a, b) => b[rank] - a[rank])[0].name;
+const treeLeaves = model.probabilityTree();
+const leafX = { A: 50, B1: 150, B2: 250, C: 350 };
+const leafColour = { A: colours[0], B1: colours[1], B2: colours[1], C: colours[2] };
+const rankWinner = (rank) => [...treeLeaves].sort((a, b) => b[rank] - a[rank])[0].name;
+
+// Shorten a segment so that it starts and ends on node boundaries.
+function edge(from, to, startGap, endGap) {
+  const dx = to[0] - from[0];
+  const dy = to[1] - from[1];
+  const length = Math.hypot(dx, dy);
+  const ux = dx / length;
+  const uy = dy / length;
+  return `M${(from[0] + ux * startGap).toFixed(1)} ${(from[1] + uy * startGap).toFixed(1)}L${(
+    to[0] -
+    ux * endGap
+  ).toFixed(1)} ${(to[1] - uy * endGap).toFixed(1)}`;
+}
+
+function TreeSvg({ outlined, tags, counts }) {
+  const nodes = { A: [50, 96], B: [200, 96], C: [350, 96], B1: [150, 172], B2: [250, 172] };
+  const root = [200, 34];
+  const width = (p) => 2 + 6 * p;
+  const lines = counts ? 5 : 4;
+  const boxTop = 232;
+  const boxHeight = 12 + lines * 18;
+  const height = boxTop + boxHeight + 34;
+  const transitions = [
+    { from: root, to: nodes.A, p: 0.4, colour: colours[0], label: [100, 46] },
+    { from: root, to: nodes.B, p: 0.3, colour: colours[1], label: [210, 62] },
+    { from: root, to: nodes.C, p: 0.3, colour: colours[2], label: [282, 46] },
+    { from: nodes.B, to: nodes.B1, p: 0.9, colour: colours[1], label: [140, 130] },
+    { from: nodes.B, to: nodes.B2, p: 0.1, colour: colours[1], label: [240, 130] },
+  ];
+  const forced = [
+    { name: 'A', from: nodes.A, label: [62, 176] },
+    { name: 'B1', from: nodes.B1, label: [106, 214] },
+    { name: 'B2', from: nodes.B2, label: [262, 214] },
+    { name: 'C', from: nodes.C, label: [304, 176] },
+  ];
   return (
-    <>
-      <p className="simpo-centre">
-        <strong>Root: one next-token distribution</strong>
+    <div className="simpo-svg-wrap">
+      <svg
+        viewBox={`0 0 400 ${height}`}
+        role="img"
+        className="simpo-svg"
+        aria-label={`Probability tree. From the prompt, A has probability 0.4, B 0.3 and C 0.3. B continues to B1 with 0.9 or B2 with 0.1. Every branch ends with a forced EOS edge of probability 1. Leaf masses 0.4, 0.27, 0.03 and 0.3. Outlined: ${outlined}.`}
+      >
+        <rect x="160" y="4" width="80" height="30" fill="#232323" stroke="#dddddd" />
+        <text x="200" y="25" textAnchor="middle" className="simpo-svg-small">
+          prompt
+        </text>
+        {transitions.map((t, i) => (
+          <g key={i}>
+            <path
+              d={edge(t.from, t.to, t.from === root ? 0 : 15, 15)}
+              stroke={t.colour}
+              strokeWidth={width(t.p)}
+              fill="none"
+            />
+            <text x={t.label[0]} y={t.label[1]} className="simpo-svg-label" fill={t.colour}>
+              {fmt(t.p)}
+            </text>
+          </g>
+        ))}
+        {forced.map((f) => (
+          <g key={f.name}>
+            <path
+              d={`M${f.from[0]} ${f.from[1] + 15}V${boxTop}`}
+              stroke={leafColour[f.name]}
+              strokeWidth={width(1)}
+              strokeDasharray="7 5"
+              fill="none"
+            />
+            <text x={f.label[0]} y={f.label[1]} className="simpo-svg-small">
+              EOS
+            </text>
+          </g>
+        ))}
+        {Object.entries(nodes).map(([name, [x, y]]) => (
+          <g key={name}>
+            <circle
+              cx={x}
+              cy={y}
+              r="15"
+              fill="#181818"
+              stroke={name === 'A' ? colours[0] : name === 'C' ? colours[2] : colours[1]}
+              strokeWidth="2"
+            />
+            <text x={x} y={y + 5} textAnchor="middle" className="simpo-svg-small">
+              {name}
+            </text>
+          </g>
+        ))}
+        {treeLeaves.map((leaf) => {
+          const x = leafX[leaf.name];
+          const rows = [
+            `mass ${fmt(leaf.mass)}`,
+            `L = ${leaf.count}`,
+            `g = ${fmt(leaf.geometricMean)}`,
+            ...(counts ? [`draws ${counts[leaf.name]}`] : []),
+          ];
+          return (
+            <g key={leaf.name}>
+              <rect
+                x={x - 46}
+                y={boxTop}
+                width="92"
+                height={boxHeight}
+                fill="#1d1d1d"
+                stroke={leafColour[leaf.name]}
+              />
+              {leaf.name === outlined && (
+                <rect
+                  x={x - 50}
+                  y={boxTop - 4}
+                  width="100"
+                  height={boxHeight + 8}
+                  fill="none"
+                  stroke="#ffffff"
+                  strokeWidth="3"
+                />
+              )}
+              <text
+                x={x}
+                y={boxTop + 18}
+                textAnchor="middle"
+                className="simpo-svg-label"
+                fill={leafColour[leaf.name]}
+              >
+                {leaf.name}
+              </text>
+              {rows.map((row, i) => (
+                <text
+                  key={row}
+                  x={x}
+                  y={boxTop + 36 + i * 18}
+                  textAnchor="middle"
+                  className="simpo-svg-small"
+                >
+                  {row}
+                </text>
+              ))}
+              {tags[leaf.name] && (
+                <text
+                  x={x}
+                  y={boxTop + boxHeight + 24}
+                  textAnchor="middle"
+                  className="simpo-svg-small"
+                  fill={leaf.name === outlined ? '#ffffff' : '#c5c5c5'}
+                >
+                  {tags[leaf.name]}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+      <p className="simpo-svg-key">
+        Edge width follows the transition probability. Dashed edges are forced EOS transitions with
+        p = 1: they add zero log probability but still count as targets. In each leaf, L is the
+        target count and g = exp(mean log p), the geometric mean of its transition probabilities.
       </p>
-      <div className="simpo-tree">
-        <div className="simpo-tree-arm" style={{ '--entity': colours[0] }}>
-          <Identity>A · p = 0.4</Identity>
-          <Arrow>↓ EOS · p = 1</Arrow>
-          <p>Leaf A · 2 targets</p>
-        </div>
-        <div className="simpo-tree-arm" style={{ '--entity': colours[1] }}>
-          <Identity index={1}>B · p = 0.3</Identity>
-          <div className="simpo-tree-split">
-            {[
-              ['B1', 0.9],
-              ['B2', 0.1],
-            ].map(([name, p]) => (
-              <div key={name}>
-                <p>
-                  ↳ {name} · p = {p}
-                </p>
-                <Arrow>↓ EOS · p = 1</Arrow>
-                <p>3 targets</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="simpo-tree-arm" style={{ '--entity': colours[2] }}>
-          <Identity index={2}>C · p = 0.3</Identity>
-          <Arrow>↓ EOS · p = 1</Arrow>
-          <p>Leaf C · 2 targets</p>
-        </div>
-      </div>
-      <Table
-        label={`Full leaf distribution; ${rank} ranks ${winner} first`}
-        headers={[
-          'Leaf',
-          'Mass',
-          'L',
-          'Sum log p',
-          'Mean log p',
-          'exp(mean)',
-          ...(counts ? ['Sample count'] : []),
-        ]}
-        rows={leaves.map((leaf) => [
-          leaf.name,
-          fmt(leaf.mass),
-          leaf.count,
-          fmt(leaf.sum),
-          fmt(leaf.mean),
-          fmt(leaf.geometricMean),
-          ...(counts ? [counts[leaf.name]] : []),
-        ])}
-      />
-      <p>
-        Complete leaf mass = 1. Geometric means sum to{' '}
-        {fmt(model.sum(leaves.map((leaf) => leaf.geometricMean)))}; they are not a normalized
-        response distribution.
-      </p>
-    </>
+    </div>
+  );
+}
+
+function LeafTable() {
+  const quantities = [
+    ['Mass', (leaf) => fmt(leaf.mass)],
+    ['L', (leaf) => leaf.count],
+    ['Sum log p', (leaf) => fmt(leaf.sum)],
+    ['Mean log p', (leaf) => fmt(leaf.mean)],
+    ['exp(mean)', (leaf) => fmt(leaf.geometricMean)],
+  ];
+  return (
+    <Table
+      label="Full leaf distribution, one column per leaf"
+      headers={['Quantity', ...treeLeaves.map((leaf) => leaf.name)]}
+      rows={quantities.map(([name, value]) => [name, ...treeLeaves.map(value)])}
+    />
   );
 }
 
 export function ProbabilityTree() {
   const [rank, setRank] = useState('sum');
+  const winner = rankWinner(rank);
   return (
     <Figure id="D06" label="Complete probability tree with every forced EOS edge">
-      <TreeDrawing rank={rank} />
+      <TreeSvg outlined={winner} tags={{ [winner]: `1st by ${rank}` }} />
       <Controls reset={() => setRank('sum')}>
         <Select
           label="Rank complete leaves by"
@@ -673,6 +963,12 @@ export function ProbabilityTree() {
           ]}
         />
       </Controls>
+      <p>
+        The {rank} of log probabilities ranks {winner} first (outlined). Complete leaf mass = 1.
+        Geometric means sum to {fmt(model.sum(treeLeaves.map((leaf) => leaf.geometricMean)))}; they
+        are not a normalized response distribution.
+      </p>
+      <LeafTable />
     </Figure>
   );
 }
@@ -689,12 +985,19 @@ export function SegmentationAndEOS() {
       <Tokens values={values.map((v, i) => `piece ${i + 1}: ${fmt(v)}`)} />
       <Arrow />
       <Tokens values={[eos === 'include' ? 'EOS: −0.3 included' : 'EOS: not scored']} index={2} />
+      <SegmentationControls setLength={setLength} setEos={setEos} length={length} eos={eos} />
       <p>
         {eos === 'include' ? 'Complete-response convention' : 'Different prefix-scoring convention'}
         : sum {fmt(score.sum)} ÷ {score.count} = mean {fmt(score.mean)}. Alternate segmentation is a
         constructed comparison, not invariance of a trained tokenizer.
       </p>
-      <Controls
+    </Figure>
+  );
+}
+
+function SegmentationControls({ length, eos, setLength, setEos }) {
+  return (
+    <Controls
         reset={() => {
           setLength(2);
           setEos('include');
@@ -719,7 +1022,6 @@ export function SegmentationAndEOS() {
           ]}
         />
       </Controls>
-    </Figure>
   );
 }
 
@@ -755,10 +1057,6 @@ export function MarginPipeline() {
           {fmt(result.loss)}
         </span>
       </div>
-      <p>
-        Derivative ∂loss/∂d = {fmt(result.derivative)}. Raw score winner:{' '}
-        {gap > 0 ? 'A' : gap < 0 ? 'B' : 'tie'}. Desired gap = {fmt(result.threshold)}.
-      </p>
       <Controls
         reset={() => {
           setGap(0.3);
@@ -768,6 +1066,10 @@ export function MarginPipeline() {
         <NumberField label="Stipulated gap d" value={gap} onChange={setGap} min={-1} max={0.8} />
         <NumberField label="Absolute gamma" value={gamma} onChange={setGamma} min={0} max={2} />
       </Controls>
+      <p>
+        Derivative ∂loss/∂d = {fmt(result.derivative)}. Raw score winner:{' '}
+        {gap > 0 ? 'A' : gap < 0 ? 'B' : 'tie'}. Desired gap = {fmt(result.threshold)}.
+      </p>
     </Figure>
   );
 }
@@ -796,6 +1098,23 @@ export function SoftThreshold() {
         point={[0.3, result.loss]}
         threshold={result.threshold}
       />
+      <Controls
+        reset={() => {
+          setGamma(0.4);
+          setHinge('off');
+        }}
+      >
+        <NumberField label="Absolute gamma" value={gamma} onChange={setGamma} min={0} max={2} />
+        <Select
+          label="Comparison objective"
+          value={hinge}
+          onChange={setHinge}
+          options={[
+            ['off', 'Logistic only'],
+            ['on', 'Add distinct hinge loss'],
+          ]}
+        />
+      </Controls>
       <Chart
         lines={[
           {
@@ -816,23 +1135,6 @@ export function SoftThreshold() {
         {fmt(result.threshold)}: loss log 2, slope −1. The vertical dashed marker is the desired
         gap.
       </p>
-      <Controls
-        reset={() => {
-          setGamma(0.4);
-          setHinge('off');
-        }}
-      >
-        <NumberField label="Absolute gamma" value={gamma} onChange={setGamma} min={0} max={2} />
-        <Select
-          label="Comparison objective"
-          value={hinge}
-          onChange={setHinge}
-          options={[
-            ['off', 'Logistic only'],
-            ['on', 'Add distinct hinge loss'],
-          ]}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -857,28 +1159,30 @@ export function MarginUnits() {
           <output>{fmt(result.threshold)}</output>
         </div>
       </div>
-      <p>
-        β = {fmt(beta)}; fixed d = 0.3 → z {fmt(result.z)}, loss {fmt(result.loss)}, slope{' '}
-        {fmt(result.derivative)}. Official ratio δ maps to TRL's absolute simpo_gamma = {fmt(gamma)}
-        .
-      </p>
       <Controls
         reset={() => {
           setHold('gamma');
           setBeta(2);
         }}
       >
+        <NumberField label="Beta" value={beta} onChange={setBeta} min={0.25} max={4} step={0.25} />
         <Select
           label="Quantity held fixed"
           value={hold}
           onChange={setHold}
+          disabled={beta === 2}
+          note={beta === 2 ? 'At β = 2 both choices give γ = 0.4; change β first.' : undefined}
           options={[
             ['gamma', 'Hold gamma at 0.4'],
             ['delta', 'Hold ratio at 0.2'],
           ]}
         />
-        <NumberField label="Beta" value={beta} onChange={setBeta} min={0.25} max={4} step={0.25} />
       </Controls>
+      <p>
+        β = {fmt(beta)}; fixed d = 0.3 → z {fmt(result.z)}, loss {fmt(result.loss)}, slope{' '}
+        {fmt(result.derivative)}. The ratio δ = {fmt(result.threshold)} maps to TRL's absolute
+        simpo_gamma = {fmt(gamma)}.
+      </p>
     </Figure>
   );
 }
@@ -889,26 +1193,6 @@ export function TokenCredit() {
   const weight = -model.pair(0.3).derivative;
   return (
     <Figure id="D11" label="Pair coefficient distributes through two mean reductions">
-      <div className="simpo-branches">
-        {lengths.map((length, i) => (
-          <Branch key={i} index={i} title={i ? 'B rejected' : 'A chosen'}>
-            <Tokens
-              values={Array.from({ length }, () => fmt(((i ? 1 : -1) * weight) / length))}
-              index={i}
-            />
-            <p>
-              ∂loss/∂token log p = {i ? '+' : '−'}w/{length}
-            </p>
-            <div className="simpo-bracket">Coefficient sum = {fmt((i ? 1 : -1) * weight)}</div>
-          </Branch>
-        ))}
-      </div>
-      <Arrow>both branches → logit Jacobians → shared θ</Arrow>
-      <Matrix label="One causal model receives both paths" />
-      <p>
-        w = β sigmoid(γ − βd) = {fmt(weight)}. These are log-probability coordinates; parameter
-        gradients also require the shared model's Jacobian.
-      </p>
       <Controls reset={() => setCounts('unequal')}>
         <Select
           label="Response target counts"
@@ -920,6 +1204,26 @@ export function TokenCredit() {
           ]}
         />
       </Controls>
+      <div className="simpo-branches simpo-branches-keep">
+        {lengths.map((length, i) => (
+          <Branch key={i} index={i} title={i ? 'B rejected' : 'A chosen'}>
+            <Tokens
+              values={Array.from({ length }, () => fmt(((i ? 1 : -1) * weight) / length))}
+              index={i}
+            />
+            <p>
+              ∂loss/∂token log p = {i ? '+' : '−'}w/{length}
+            </p>
+            <div className="simpo-bracket">Sum = {fmt((i ? 1 : -1) * weight)}</div>
+          </Branch>
+        ))}
+      </div>
+      <Arrow>both branches → logit Jacobians → shared θ</Arrow>
+      <Matrix label="One causal model receives both paths" />
+      <p>
+        w = β sigmoid(γ − βd) = {fmt(weight)}. These are log-probability coordinates; parameter
+        gradients also require the shared model's Jacobian.
+      </p>
     </Figure>
   );
 }
@@ -1001,11 +1305,6 @@ export function ScratchLoop() {
           </div>
         ))}
       </div>
-      <p>
-        Selected saved update {step}: objective {fmt(checkpoint.objective, 6)}, common mean gap{' '}
-        {fmt(checkpoint.mean_gap, 6)}. All branches begin from the same SFT digest; each has its own
-        optimizer continuation.
-      </p>
       <Controls
         reset={() => {
           setIndex(0);
@@ -1025,6 +1324,11 @@ export function ScratchLoop() {
           options={method.checkpoints.map((row) => [row.step, String(row.step)])}
         />
       </Controls>
+      <p>
+        Selected saved update {step}: objective {fmt(checkpoint.objective, 6)}, common mean gap{' '}
+        {fmt(checkpoint.mean_gap, 6)}. All branches begin from the same SFT digest; each has its own
+        optimizer continuation.
+      </p>
     </Figure>
   );
 }
@@ -1045,12 +1349,20 @@ export function AblationOutcomes() {
   const [metric, setMetric] = useState('success');
   const [index, setIndex] = useState(0);
   const titles = {
-    success: 'Exact-format/capital successes of 32',
+    success: 'Successes of 32 (exact format and capital)',
     gap: 'Common mean-score gap',
     objective: 'Each arm’s own training objective',
     length: 'Mean generated target count',
     chosen: 'Mean chosen sum log p',
     rejected: 'Mean rejected sum log p',
+  };
+  const shortTitles = {
+    success: 'Successes',
+    gap: 'Gap',
+    objective: 'Objective',
+    length: 'Length',
+    chosen: 'Chosen sum',
+    rejected: 'Rejected sum',
   };
   const lines = saved.scratch.methods.map((method, i) => ({
     name: methodName(method),
@@ -1074,9 +1386,17 @@ export function AblationOutcomes() {
         yMin={low < 0 ? low - 0.05 * span : 0}
         yMax={high + 0.08 * span}
       />
+      <AblationControls
+        metric={metric}
+        index={index}
+        setMetric={setMetric}
+        setIndex={setIndex}
+      />
       <Table
         label={`${methodName(method)}: exact saved values`}
-        headers={['Update', titles[metric], 'EOS', 'Malformed']}
+        narrowRows={[method.checkpoints.length - 1]}
+        narrowNote="Updates 0 to 30 are"
+        headers={['Update', shortTitles[metric], 'EOS', 'Malformed']}
         rows={method.checkpoints.map((row) => [
           row.step,
           fmt(scratchMetric(row, metric), 6),
@@ -1085,13 +1405,16 @@ export function AblationOutcomes() {
         ])}
       />
       <p>
-        {metric === 'objective'
-          ? 'These objectives differ: their numeric heights are not a shared quality ranking.'
-          : 'One declared seed, full saved samples, no uncertainty estimate or universal ranking.'}{' '}
         <a href="/learn/examples/simpo/results/scratch-results.json">
           Read every saved response and pair score.
         </a>
       </p>
+    </Figure>
+  );
+}
+
+function AblationControls({ metric, index, setMetric, setIndex }) {
+  return (
       <Controls
         reset={() => {
           setMetric('success');
@@ -1102,6 +1425,11 @@ export function AblationOutcomes() {
           label="Measured quantity"
           value={metric}
           onChange={setMetric}
+          note={
+            metric === 'objective'
+              ? 'These objectives differ: their numeric heights are not a shared quality ranking.'
+              : 'One declared seed, full saved samples, no uncertainty estimate or universal ranking.'
+          }
           options={[
             ['success', 'Successes / 32'],
             ['gap', 'Mean-score gap'],
@@ -1118,9 +1446,48 @@ export function AblationOutcomes() {
           options={saved.scratch.methods.map((arm, i) => [i, methodName(arm)])}
         />
       </Controls>
-    </Figure>
   );
 }
+
+// Closed disclosures render nothing, so their content appears only when a reader opens them.
+function Disclosure({ summary, children }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details className="simpo-positions" onToggle={(e) => setOpen(e.currentTarget.open)}>
+      <summary>{summary}</summary>
+      {open && children}
+    </details>
+  );
+}
+
+// Long released strings show a short excerpt first; the button beside the text reveals the rest.
+function Record({ text: raw, limit = 100, quote = false }) {
+  const text = raw.trim();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [text]);
+  const long = text.length > limit + 20;
+  const space = text.lastIndexOf(' ', limit);
+  const excerpt = long ? `${text.slice(0, space > limit * 0.6 ? space : limit)} …` : text;
+  const Tag = quote ? 'blockquote' : 'p';
+  return (
+    <div className="simpo-record-block">
+      <Tag className="simpo-record">{open ? text : excerpt}</Tag>
+      {long && (
+        <button
+          type="button"
+          className="simpo-more"
+          aria-expanded={open}
+          aria-label={open ? 'Show the excerpt' : `Show all ${text.length} characters`}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? 'Show less' : 'Show all'}
+        </button>
+      )}
+    </div>
+  );
+}
+
+const shortDigest = (digest) => `${digest.slice(0, 8)}…${digest.slice(-4)}`;
 
 export function RecordAndSplit() {
   const [index, setIndex] = useState(0);
@@ -1132,24 +1499,22 @@ export function RecordAndSplit() {
   const retained = saved.selection.retained[row.split].find((r) => r.row_id === row.row_id);
   return (
     <Figure id="D19" label="A released comparison retains its prompt family through splitting">
+      <Controls reset={() => setIndex(0)}>
+        <Select
+          label="Actual record"
+          value={index}
+          onChange={(v) => setIndex(Number(v))}
+          options={examples.map((record, i) => [i, `Row ${record.row_id} · ${record.split}`])}
+        />
+      </Controls>
       <p>
-        HH comparison row {row.row_id} · {row.split}. Family{' '}
-        <code className="simpo-digest">{row.family_id}</code>
+        HH comparison row {row.row_id} · {row.split} · family{' '}
+        <code className="simpo-digest-short" title={row.family_id}>
+          {shortDigest(row.family_id)}
+        </code>
+        . Targets with EOS: chosen {retained.chosen_ids.length}, rejected{' '}
+        {retained.rejected_ids.length}.
       </p>
-      <blockquote className="simpo-record">{row.prompt}</blockquote>
-      <div className="simpo-fork" aria-hidden="true">
-        ↙　↘
-      </div>
-      <div className="simpo-branches">
-        <Branch title="Supplied chosen suffix">
-          <p className="simpo-record">{row.chosen}</p>
-          <p>{retained.chosen_ids.length} response targets, including EOS</p>
-        </Branch>
-        <Branch index={1} title="Supplied rejected suffix">
-          <p className="simpo-record">{row.rejected}</p>
-          <p>{retained.rejected_ids.length} response targets, including EOS</p>
-        </Branch>
-      </div>
       <div className="simpo-split-graph">
         <span>Prompt family</span>
         <b>→</b>
@@ -1159,18 +1524,19 @@ export function RecordAndSplit() {
         <b>↛</b>
         <span>{row.split === 'train' ? 'Held-out' : 'Vocabulary fitting'}</span>
       </div>
+      <Record text={row.prompt} quote limit={60} />
+      <div className="simpo-branches simpo-branches-keep">
+        <Branch title="Chosen">
+          <Record text={row.chosen} limit={70} />
+        </Branch>
+        <Branch index={1} title="Rejected">
+          <Record text={row.rejected} limit={70} />
+        </Branch>
+      </div>
       <p>
         128 training pairs in 117 families; 64 held-out pairs in 56 families; zero shared families.
-        Supplied preferences are labels, not factual guarantees.
+        Dataset preferences are labels, not factual guarantees.
       </p>
-      <Controls reset={() => setIndex(0)}>
-        <Select
-          label="Actual record"
-          value={index}
-          onChange={(v) => setIndex(Number(v))}
-          options={examples.map((record, i) => [i, `Row ${record.row_id} · ${record.split}`])}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -1198,46 +1564,40 @@ export function NativeBatch() {
       label="Actual CPO native labels and mask align with independent response scoring"
     >
       <p>
-        Saved native batch pair {index + 1}, {side}. One added BOS precedes the original prompt;
-        response includes genuine EOS.
+        Each square is one padded position of a saved native batch row. One added BOS precedes the
+        dataset prompt; the response includes its genuine EOS.
       </p>
-      <Local
-        label="Actual native token positions, attention and labels"
-        selectionKey={`${index}-${side}-${position}`}
+      <div
+        className="simpo-native-map"
+        role="img"
+        style={{ '--entity': colours[side === 'chosen' ? 0 : 1] }}
+        aria-label={`${ids.length} positions: ${positions[0]} prompt positions with label −100, ${positions.length} response targets, ${attention.filter((x) => !x).length} padding positions. Selected target at position ${position}.`}
       >
-        <div
-          className="simpo-native-grid"
-          style={{ gridTemplateColumns: `6rem repeat(${ids.length}, 3.3rem)` }}
-        >
-          {[
-            ['Position', ids.map((_, i) => i)],
-            ['Input ID', ids],
-            ['Attention', attention],
-            ['Label', labels.map((x) => (x === -100 ? '—' : x))],
-          ].map(([name, values]) => (
-            <React.Fragment key={name}>
-              <strong className="simpo-row-head">{name}</strong>
-              {values.map((value, i) => (
-                <span key={i} className={i === position ? 'simpo-cell-target' : ''}>
-                  {value}
-                </span>
-              ))}
-            </React.Fragment>
-          ))}
-        </div>
-      </Local>
-      <Arrow>
-        logits at {position - 1} → target ID {ids[position]} at {position}
-      </Arrow>
-      <p>
-        Selected response target {ordinal + 1}/{positions.length}. Gathered log p ={' '}
-        {fmt(logps[position - 1], 6)}. Recorded sum {fmt(parity.sums[flat], 6)} ÷{' '}
-        {parity.counts[flat]} = mean {fmt(parity.sums[flat] / parity.counts[flat], 6)}.
-      </p>
-      <p>
-        Pair gap {fmt(parity.gaps[index], 6)} → loss {fmt(parity.losses[index], 6)}. Native batch
-        loss {fmt(parity.native_loss, 8)}; independent loss {fmt(parity.manual_loss, 8)}; maximum
-        gradient difference {parity.max_gradient_difference.toExponential(3)}.
+        {ids.map((_, i) => (
+          <i
+            key={i}
+            className={[
+              attention[i] === 0
+                ? 'simpo-map-pad'
+                : labels[i] === -100
+                  ? 'simpo-map-prompt'
+                  : 'simpo-map-target',
+              i === position ? 'simpo-map-selected' : '',
+            ].join(' ')}
+          />
+        ))}
+      </div>
+      <p className="simpo-map-key">
+        <span>
+          <i className="simpo-map-prompt" /> prompt, label −100
+        </span>
+        <span style={{ '--entity': colours[side === 'chosen' ? 0 : 1] }}>
+          <i className="simpo-map-target" /> response target, label = input ID
+        </span>
+        <span>
+          <i className="simpo-map-pad" /> padding, attention 0
+        </span>
+        <span>Position 0 is top left; rows wrap.</span>
       </p>
       <Controls
         reset={() => {
@@ -1268,6 +1628,42 @@ export function NativeBatch() {
           options={positions.map((p, i) => [i, `Target ${i + 1} · position ${p}`])}
         />
       </Controls>
+      <p>
+        Pair {index + 1}, {side} ({ids.length} padded positions). Pair gap{' '}
+        {fmt(parity.gaps[index], 6)} → loss {fmt(parity.losses[index], 6)}. Batch loss:
+        native {fmt(parity.native_loss, 8)}, independent {fmt(parity.manual_loss, 8)}; largest
+        gradient difference {parity.max_gradient_difference.toExponential(3)}.
+      </p>
+      <p>
+        Target {ordinal + 1}/{positions.length}: logits at {position - 1} → ID {ids[position]} at{' '}
+        {position} (attention {attention[position]}, label {labels[position]}); log p ={' '}
+        {fmt(logps[position - 1], 6)}. Sum {fmt(parity.sums[flat], 6)} ÷ {parity.counts[flat]} =
+        mean {fmt(parity.sums[flat] / parity.counts[flat], 6)}.
+      </p>
+      <Disclosure summary={`${positions.length} response targets: position and input ID`}>
+        <p>Small number: position; large number: input ID, which is also the label.</p>
+        <div
+          className="simpo-tokens simpo-tokens-compact"
+          style={{ '--entity': colours[side === 'chosen' ? 0 : 1] }}
+        >
+          {positions.map((p) => (
+            <span key={p} className={p === position ? 'simpo-selected' : undefined}>
+              <small>{p}</small>
+              {ids[p]}
+            </span>
+          ))}
+        </div>
+      </Disclosure>
+      <Disclosure summary={`All ${ids.length} positions: input ID, attention and label`}>
+        <div className="simpo-position-cards">
+          {ids.map((id, i) => (
+            <span key={i} className={i === position ? 'simpo-selected' : undefined}>
+              <small>position {i}</small>
+              ID {id} · attn {attention[i]} · label {labels[i] === -100 ? '−100' : labels[i]}
+            </span>
+          ))}
+        </div>
+      </Disclosure>
     </Figure>
   );
 }
@@ -1278,6 +1674,25 @@ export function ConfigurationMap() {
   return (
     <Figure id="D21" label="Current CPOTrainer SimPO configuration maps to mathematical operations">
       <pre className="simpo-config">{`from trl.experimental.cpo import CPOConfig, CPOTrainer\n\nCPOConfig(\n    loss_type="simpo",\n    beta=${beta},\n    simpo_gamma=${Number((beta * ratio).toFixed(8))},\n    cpo_alpha=0.0,\n    alpha=0.0,\n    label_smoothing=0.0,\n)`}</pre>
+      <Controls
+        reset={() => {
+          setBeta(2);
+          setRatio(0.2);
+        }}
+      >
+        <NumberField label="Beta" value={beta} onChange={setBeta} min={0.25} max={4} step={0.25} />
+        <NumberField
+          label="Official gamma/beta ratio"
+          value={ratio}
+          onChange={setRatio}
+          min={0}
+          max={1}
+        />
+      </Controls>
+      <p>
+        An auxiliary-NLL variant explicitly changes cpo_alpha; it is a separate objective. The ratio
+        δ is {fmt(ratio)}, while TRL receives γ = βδ = {fmt(beta * ratio)}.
+      </p>
       <div className="simpo-pipeline">
         <span>
           response sums/counts
@@ -1298,28 +1713,17 @@ export function ConfigurationMap() {
         rows={[
           ['cpo_alpha', '0', 'Chosen-token NLL weight'],
           ['alpha', '0', 'Alternate AlphaPO reward shaping'],
-          ['label_smoothing', '0', 'Changes the link objective'],
+          [
+            <>
+              label_
+              <wbr />
+              smoothing
+            </>,
+            '0',
+            'Changes the link objective',
+          ],
         ]}
       />
-      <p>
-        An auxiliary-NLL variant explicitly changes cpo_alpha; it is a separate objective. The ratio
-        δ is {fmt(ratio)}, while TRL receives γ = βδ = {fmt(beta * ratio)}.
-      </p>
-      <Controls
-        reset={() => {
-          setBeta(2);
-          setRatio(0.2);
-        }}
-      >
-        <NumberField label="Beta" value={beta} onChange={setBeta} min={0.25} max={4} step={0.25} />
-        <NumberField
-          label="Official gamma/beta ratio"
-          value={ratio}
-          onChange={setRatio}
-          min={0}
-          max={1}
-        />
-      </Controls>
     </Figure>
   );
 }
@@ -1347,7 +1751,9 @@ export function MeasuredScoreAudit() {
     >
       <p>
         Held-out {state === 'before' ? 'SFT initializer' : 'after SimPO'}; {rows.length} of 64 fixed
-        labelled pairs displayed.
+        labelled pairs drawn. Whole 64-pair strict agreement {fmt(selected.metrics.agreement_strict)}, ties-half agreement{' '}
+        {fmt(selected.metrics.agreement_ties_half)}, desired gap fraction{' '}
+        {fmt(selected.metrics.desired_gap_fraction)}, mean loss {fmt(selected.metrics.surrogate)}.
       </p>
       <div className="simpo-scatter">
         <p>
@@ -1378,29 +1784,6 @@ export function MeasuredScoreAudit() {
           <span>{maxLength}</span>
         </div>
       </div>
-      <p>
-        Whole 64-pair strict agreement {fmt(selected.metrics.agreement_strict)}, ties-half agreement{' '}
-        {fmt(selected.metrics.agreement_ties_half)}, desired gap fraction{' '}
-        {fmt(selected.metrics.desired_gap_fraction)}, mean loss {fmt(selected.metrics.surrogate)}.
-      </p>
-      <Table
-        label={`Selected row ${row.row_id}; lengths chosen ${row.chosen_length}, rejected ${row.rejected_length}`}
-        headers={['Quantity', 'Chosen', 'Rejected']}
-        rows={[
-          ['Current sum', fmt(row.chosen_sum), fmt(row.rejected_sum)],
-          ['Current mean', fmt(row.chosen_mean), fmt(row.rejected_mean)],
-          ['After − before sum', fmt(changes.chosen_sum_change), fmt(changes.rejected_sum_change)],
-          [
-            'After − before mean',
-            fmt(changes.chosen_mean_change),
-            fmt(changes.rejected_mean_change),
-          ],
-        ]}
-      />
-      <p>
-        Selected gap {fmt(row.mean_gap)}. Fixed supplied-response length is not generated length.
-        The change rows always compare final to initial weights.
-      </p>
       <Controls
         reset={() => {
           setState('after');
@@ -1437,6 +1820,26 @@ export function MeasuredScoreAudit() {
           options={rows.map((r, i) => [i, `Row ${r.row_id}`])}
         />
       </Controls>
+      <Table
+        label={`Selected row ${row.row_id}: mean gap ${fmt(row.mean_gap)}; lengths chosen ${row.chosen_length}, rejected ${row.rejected_length}`}
+        narrowRows={[1, 3]}
+        narrowNote="The two sum rows are"
+        headers={['Quantity', 'Chosen', 'Rejected']}
+        rows={[
+          ['Current sum', fmt(row.chosen_sum), fmt(row.rejected_sum)],
+          ['Current mean', fmt(row.chosen_mean), fmt(row.rejected_mean)],
+          ['After − before sum', fmt(changes.chosen_sum_change), fmt(changes.rejected_sum_change)],
+          [
+            'After − before mean',
+            fmt(changes.chosen_mean_change),
+            fmt(changes.rejected_mean_change),
+          ],
+        ]}
+      />
+      <p>
+        Fixed dataset-response length is not generated length. The change rows always compare
+        final to initial weights.
+      </p>
     </Figure>
   );
 }
@@ -1450,30 +1853,6 @@ export function GeneratedOutputs() {
   const record = saved.records.records.find((row) => row.row_id === rowIds[index]);
   return (
     <Figure id="D23" label="Actual generated outputs differ from teacher-forced preference scores">
-      <blockquote className="simpo-record">{record.prompt}</blockquote>
-      <div className="simpo-branches">
-        <Branch title="Supplied chosen continuation">
-          <p className="simpo-record">{record.chosen}</p>
-        </Branch>
-        <Branch index={1} title="Supplied rejected continuation">
-          <p className="simpo-record">{record.rejected}</p>
-        </Branch>
-      </div>
-      <Arrow>same prompt → sample from selected saved model</Arrow>
-      {outputs.map((row) => (
-        <div className="simpo-generation" key={row.sample}>
-          <Identity index={2}>Generated sample {row.sample + 1}</Identity>
-          <p className="simpo-record">{row.response || '(empty response)'}</p>
-          <Tokens values={row.response_ids} index={2} />
-          <p>
-            {row.length} actions · stop: {row.stop} · malformed: {String(row.malformed)}
-          </p>
-        </div>
-      ))}
-      <p>
-        All 16 declared before/after samples are retained. These short native-fixture generations
-        are incoherent; no helpfulness score is assigned.
-      </p>
       <Controls
         reset={() => {
           setState('after');
@@ -1496,6 +1875,36 @@ export function GeneratedOutputs() {
           options={rowIds.map((id, i) => [i, `Row ${id}`])}
         />
       </Controls>
+      <Record text={record.prompt} quote limit={60} />
+      <Arrow>same prompt → sample from selected saved model</Arrow>
+      <div className="simpo-branches simpo-branches-keep">
+      {outputs.map((row) => (
+        <div className="simpo-generation" key={row.sample}>
+          <Identity index={2}>Generated sample {row.sample + 1}</Identity>
+          <Record text={row.response || '(empty response)'} limit={70} />
+          <p>
+            {row.length} actions · stop: {row.stop} · malformed: {String(row.malformed)}
+          </p>
+          <Disclosure summary={`${row.response_ids.length} token IDs`}>
+            <Tokens values={row.response_ids} index={2} />
+          </Disclosure>
+        </div>
+      ))}
+      </div>
+      <p>
+        The page keeps all 16 before/after samples. These short generations from a tiny model are
+        incoherent; no helpfulness score is assigned.
+      </p>
+      <Disclosure summary="Dataset chosen and rejected continuations for this prompt">
+        <div className="simpo-branches">
+          <Branch title="Dataset chosen continuation">
+            <Record text={record.chosen} />
+          </Branch>
+          <Branch index={1} title="Dataset rejected continuation">
+            <Record text={record.rejected} />
+          </Branch>
+        </div>
+      </Disclosure>
     </Figure>
   );
 }
@@ -1542,19 +1951,6 @@ export function CostRoles() {
           )}
         </Branch>
       </div>
-      <Table
-        label={`Arithmetic for ${saved.native.parameters.toLocaleString()} parameters; decimal bytes`}
-        headers={['Stored object', 'Bytes']}
-        rows={[
-          ['Policy weights', cost.policyWeights.toLocaleString()],
-          ['Reference weights', cost.referenceWeights.toLocaleString()],
-          ['Two float32 scores per pair', cost.referenceScores.toLocaleString()],
-        ]}
-      />
-      <p>
-        Excludes activations, optimizer moments, gradients, sharding and latency. Cached DPO pays
-        the reference forward when the cache is made.
-      </p>
       <Controls
         reset={() => {
           setReference('none');
@@ -1588,8 +1984,24 @@ export function CostRoles() {
           min={1}
           max={1000000}
           step={1}
+          disabled={reference !== 'cached'}
+          note={reference !== 'cached' ? 'Used only by cached-reference DPO.' : undefined}
         />
       </Controls>
+      <Table
+        label={`Arithmetic for ${saved.native.parameters.toLocaleString('en-US')} parameters; decimal bytes`}
+        fit
+        headers={['Stored object', 'Bytes']}
+        rows={[
+          ['Policy weights', cost.policyWeights.toLocaleString('en-US')],
+          ['Reference weights', cost.referenceWeights.toLocaleString('en-US')],
+          ['Two float32 scores per pair', cost.referenceScores.toLocaleString('en-US')],
+        ]}
+      />
+      <p>
+        Excludes activations, optimizer moments, gradients, sharding and latency. Cached DPO pays
+        the reference forward when the cache is made.
+      </p>
     </Figure>
   );
 }
@@ -1629,14 +2041,6 @@ export function ContradictoryLabels() {
           },
         ]}
       />
-      <p>
-        Opposite-label optimum d = {fmt(optimum, 6)}; smoothing optimum d = {fmt(smooth, 6)}.{' '}
-        {q === 0 || q === 1
-          ? 'The infimum requires an infinite signed gap; neither has a finite minimizer.'
-          : gamma === 0
-            ? 'At zero margin the objectives coincide.'
-            : 'Subtracting the same positive margin in both label orientations changes the optimum.'}
-      </p>
       <Controls
         reset={() => {
           setQ(0.75);
@@ -1653,6 +2057,14 @@ export function ContradictoryLabels() {
         />
         <NumberField label="Gamma" value={gamma} onChange={setGamma} min={0} max={2} />
       </Controls>
+      <p>
+        Opposite-label optimum d = {fmt(optimum, 6)}; smoothing optimum d = {fmt(smooth, 6)}.{' '}
+        {q === 0 || q === 1
+          ? 'The infimum requires an infinite signed gap; neither has a finite minimizer.'
+          : gamma === 0
+            ? 'At zero margin the objectives coincide.'
+            : 'Subtracting the same positive margin in both label orientations changes the optimum.'}
+      </p>
     </Figure>
   );
 }
@@ -1689,10 +2101,6 @@ export function ObjectiveCoordinates() {
         <b>→</b>
         <span>{rows[name][1]}</span>
       </div>
-      <p>
-        {rows[name][2]}. Coordinates and loss must both be specified; these rows do not compare
-        measured performance.
-      </p>
       <Controls reset={() => setName('simpo')}>
         <Select
           label="Objective view"
@@ -1706,6 +2114,10 @@ export function ObjectiveCoordinates() {
           ]}
         />
       </Controls>
+      <p>
+        {rows[name][2]}. Coordinates and loss must both be specified; these rows do not compare
+        measured performance.
+      </p>
     </Figure>
   );
 }
@@ -1714,7 +2126,7 @@ export function OfflineAndRefresh() {
   return (
     <Figure
       id="D27"
-      label="Offline updates reuse labels; refreshing data requires new generated and judged records"
+      label="Offline updates reuse labels; refreshing data requires freshly generated and judged records"
     >
       <div className="simpo-branches">
         <Branch title="Fixed offline comparisons">
@@ -1727,19 +2139,19 @@ export function OfflineAndRefresh() {
           <Arrow>read the same labels</Arrow>
           <Matrix label="Current policy" />
           <Arrow>score → pair loss → update → score again</Arrow>
-          <p>The supplied responses remain fixed as the weights change.</p>
+          <p>The dataset responses remain fixed as the weights change.</p>
         </Branch>
         <Branch index={2} title="Separate data refresh">
           <Matrix label="Current policy" />
           <Arrow>generate fresh responses</Arrow>
-          <Tokens values={['new y1', 'new y2']} index={2} />
+          <Tokens values={['fresh y1', 'fresh y2']} index={2} />
           <Arrow>judge under declared criterion</Arrow>
           <div className="simpo-record-stack">
-            <span>new label: not yet known</span>
+            <span>label: not yet known</span>
             <span>preserve prompt family boundary</span>
           </div>
-          <Arrow>new record → next training dataset</Arrow>
-          <p>New labels require a judge; they are not implied by the mean denominator.</p>
+          <Arrow>fresh record → next training dataset</Arrow>
+          <p>Fresh labels require a judge; they are not implied by the mean denominator.</p>
         </Branch>
       </div>
       <p>Online group credit is a further algorithmic choice explored in GRPO/RLOO.</p>
@@ -1750,15 +2162,14 @@ export function OfflineAndRefresh() {
 export function RankVersusSample() {
   const [seed, setSeed] = useState(7);
   const [mode, setMode] = useState('exact');
+  const counts = mode === 'samples' ? model.sampleTree(seed) : null;
   return (
     <Figure id="D13" label="Mean-score ranking differs from ancestral sample frequency">
-      <TreeDrawing rank="mean" counts={mode === 'samples' ? model.sampleTree(seed) : null} />
-      <p>
-        Mean-score winner B1 has mass 0.27; A has mass 0.4.{' '}
-        {mode === 'samples'
-          ? 'The 40 draws are a seeded finite simulation from exact leaf masses.'
-          : 'Sampling follows transition probabilities, without renormalizing the geometric means.'}
-      </p>
+      <TreeSvg
+        outlined="B1"
+        tags={{ B1: '1st by mean', A: 'largest mass' }}
+        counts={counts}
+      />
       <Controls
         reset={() => {
           setSeed(7);
@@ -1781,8 +2192,17 @@ export function RankVersusSample() {
           min={0}
           max={9999}
           step={1}
+          disabled={mode !== 'samples'}
+          note={mode !== 'samples' ? 'Used only with simulated draws.' : undefined}
         />
       </Controls>
+      <p>
+        Mean-score winner B1 (outlined) has mass 0.27; A has mass 0.4.{' '}
+        {mode === 'samples'
+          ? 'The 40 draws are a seeded finite simulation from exact leaf masses.'
+          : 'Sampling follows transition probabilities, without renormalizing the geometric means.'}
+      </p>
+      <LeafTable />
     </Figure>
   );
 }
@@ -1794,7 +2214,7 @@ export function OrientedLinks() {
   const reverse = model.sigmoid(-2 * gap - gamma);
   return (
     <Figure id="D14" label="Opposite margin links need not complement each other">
-      <div className="simpo-branches">
+      <div className="simpo-branches simpo-branches-keep">
         <Branch title="A preferred orientation">
           <p>2d − γ = {fmt(2 * gap - gamma)}</p>
           <Arrow />
@@ -1806,14 +2226,6 @@ export function OrientedLinks() {
           <p>sigmoid = {fmt(reverse)}</p>
         </Branch>
       </div>
-      <Bars labels={['A-oriented link', 'B-oriented link']} values={[forward, reverse]} />
-      <p>
-        Sum = {fmt(forward + reverse)}.{' '}
-        {gamma === 0
-          ? 'At zero margin these links complement each other.'
-          : 'The positive margin is subtracted in both orientations.'}{' '}
-        These are training links, not two measured human-choice probabilities.
-      </p>
       <Controls
         reset={() => {
           setGap(0.3);
@@ -1823,6 +2235,14 @@ export function OrientedLinks() {
         <NumberField label="Gap d" value={gap} onChange={setGap} min={-1} max={1} />
         <NumberField label="Gamma" value={gamma} onChange={setGamma} min={0} max={2} />
       </Controls>
+      <Bars labels={['A-oriented link', 'B-oriented link']} values={[forward, reverse]} />
+      <p>
+        Sum = {fmt(forward + reverse)}.{' '}
+        {gamma === 0
+          ? 'At zero margin these links complement each other.'
+          : 'The positive margin is subtracted in both orientations.'}{' '}
+        These are training links, not two measured human-choice probabilities.
+      </p>
     </Figure>
   );
 }
@@ -1836,7 +2256,7 @@ export function SharedMassDrift() {
       label="A shared parameter can improve the pair gap while both compared masses fall"
     >
       <p>Logits [θ, −θ, 10θ] for complete one-target outcomes A, B, C.</p>
-      <div className="simpo-branches">
+      <div className="simpo-branches simpo-branches-keep">
         <div>
           <p>Before: θ = 0</p>
           <Bars labels={['A', 'B', 'C']} values={result.before} />
@@ -1848,11 +2268,6 @@ export function SharedMassDrift() {
           <Bars labels={['A', 'B', 'C']} values={result.after} />
         </div>
       </div>
-      <p>
-        Derivative at zero {fmt(result.derivative, 6)}; step size {step === 'after' ? '0.1' : '0'}.
-        Gap = {fmt(result.gap, 6)}; exact KL(after || before) = {fmt(result.kl, 6)}. C participates
-        in normalization although the pair only names A and B.
-      </p>
       <Controls reset={() => setStep('after')}>
         <Select
           label="Parameter state"
@@ -1864,6 +2279,11 @@ export function SharedMassDrift() {
           ]}
         />
       </Controls>
+      <p>
+        Derivative at zero {fmt(result.derivative, 6)}; step size {step === 'after' ? '0.1' : '0'}.
+        Gap = {fmt(result.gap, 6)}; exact KL(after || before) = {fmt(result.kl, 6)}. C participates
+        in normalization although the pair only names A and B.
+      </p>
     </Figure>
   );
 }
@@ -1907,18 +2327,6 @@ export function AuxiliaryTerm() {
         </svg>
         <p>θ coordinate → · φ coordinate ↑; origin at axes intersection.</p>
       </div>
-      <Table
-        label="Exact gradient vectors"
-        headers={['Contribution', '∂/∂θ', '∂/∂φ']}
-        rows={arrows.map((arrow, i) => [
-          <Identity index={i}>{arrow.name}</Identity>,
-          ...arrow.value.map((x) => fmt(x, 6)),
-        ])}
-      />
-      <p>
-        Step −0.1 ∇ = {vector(row.step)}. Pair loss is pair-mean; auxiliary NLL pools chosen target
-        tokens. For lengths 2 and 6, each chosen token has denominator 8.
-      </p>
       <Controls reset={() => setWeight('0.1')}>
         <Select
           label="Chosen NLL weight λ"
@@ -1931,6 +2339,23 @@ export function AuxiliaryTerm() {
           ]}
         />
       </Controls>
+      <p>Step −0.1 ∇ = {vector(row.step)}.</p>
+      <Table
+        label="Exact gradient vectors"
+        narrowRows={[1, 2]}
+        narrowNote="The preference row, which λ does not change, is"
+        headers={['Vector', '∂/∂θ', '∂/∂φ']}
+        rows={arrows.map((arrow, i) => [
+          <Identity key={arrow.name} index={i}>
+            {arrow.name}
+          </Identity>,
+          ...arrow.value.map((x) => fmt(x, 6)),
+        ])}
+      />
+      <p>
+        Pair loss is pair-mean; auxiliary NLL pools chosen target tokens. For lengths 2 and 6, each
+        chosen token has denominator 8.
+      </p>
     </Figure>
   );
 }

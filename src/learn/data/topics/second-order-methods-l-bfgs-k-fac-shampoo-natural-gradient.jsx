@@ -11,7 +11,7 @@ export default {
  title: 'Second-Order Methods (L-BFGS, K-FAC, Shampoo, Natural Gradient)',
  readTime: '~110 min read + extended practice',
  hasIntegratedGuide: true,
- content: () => <div className="lesson-pilot second-order-methods-lesson second-order-reading-flow">
+ content: () => <div className="lesson-pilot second-order-methods-lesson second-order-reading-flow" style={{ overflowWrap: 'break-word' }}>
 <Prose opening="summary">{"A gradient tells you which small changes raise a loss. Choosing a useful move also requires knowing how directions differ. Follow one parameter change through curvature, remembered gradient changes, probability geometry and matrix statistics, then check what each method actually computed."}</Prose>
 
 <Prose opening="route">{"For a first reading, work through sections 1–3 and run the quadratic and decay-fit programmes. Continue through the two-outcome model and observed Iris fit in section 4. Sections 5–6 develop the matrix structure behind K-FAC and Shampoo; the visibly marked matrix-geometry branch adds Muon after those foundations. Section 7 connects the methods to computation and diagnosis. Attempt the section 8 tasks as their mechanisms become familiar. Keep derivations and complete programmes visible; hints and solutions are separate practice feedback."}</Prose>

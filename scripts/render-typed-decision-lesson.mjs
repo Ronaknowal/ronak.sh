@@ -5,7 +5,7 @@ import { renderPreparedLesson } from './lib/prepared-lesson-renderer.mjs';
 
 const directory = 'docs/teaching/llm-architecture-training/typed-decision-models-calibrated-neural-decision-systems';
 const manuscript = fs.readFileSync(`${directory}/lesson.md`, 'utf8');
-const expected = 'ae436e7bd0eab710c6b7a901454f121c9de1d8b5d06a1c802cb46ab441c1df76';
+const expected = '055fabdbda8902961b51fecdfcaeb44e4b48e68a46085a91530229cb83b2a149';
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 if (digest(manuscript) !== expected) throw new Error('Accepted manuscript changed');
 const groups = {

@@ -37,3 +37,4 @@ export {
   MethodObjects,
   ReportPolicy,
 } from './GroupedPreferenceEvidence.jsx';
+export { Table } from './GroupedPreferenceElements.jsx';

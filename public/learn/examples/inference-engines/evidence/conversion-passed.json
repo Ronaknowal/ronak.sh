@@ -1,12 +1,12 @@
 {
   "status": "passed",
   "command": [
-    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\lesson-tools\\Scripts\\python.exe",
+    "python",
     "-B",
-    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\artifacts\\source\\llama.cpp-d81235049384534c167caea52b85a694f6103d14\\convert_hf_to_gguf.py",
-    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\sft-research\\pythia-14m",
+    "engine-artifacts/source/llama.cpp-d81235049384534c167caea52b85a694f6103d14/convert_hf_to_gguf.py",
+    "pythia-14m",
     "--outfile",
-    "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+    "converted-model/pythia-14m-f16.gguf",
     "--outtype",
     "f16"
   ],
@@ -50,7 +50,7 @@
   "acquisition_sha256": "3ca50b64723c1f22bda15ae39f135b61415c9887e6726d78a126864e8003531e",
   "exit_code": 0,
   "gguf": {
-    "path": "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\inference-engines-research\\study\\conversion-hf457\\pythia-14m-f16.gguf",
+    "path": "converted-model/pythia-14m-f16.gguf",
     "bytes": 29929408,
     "sha256": "8977255964083cdf425026d13e1af3595c97e94e93ae123baa4412853bf682bf"
   }

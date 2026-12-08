@@ -30,3 +30,5 @@
 @container (min-width:58rem) { .hf-pair { grid-template-columns:1fr 1fr; } }
 @container (max-width:38rem) { .hf-pair { grid-template-columns:1fr; } .hf-readout { grid-template-columns:1fr; } }
 @media (max-width:500px) { .hf-controls label { min-width:100%; } }
+/* Narrow-viewport containment */
+.hypothesis-lesson p, .hypothesis-lesson li { overflow-wrap: break-word; }

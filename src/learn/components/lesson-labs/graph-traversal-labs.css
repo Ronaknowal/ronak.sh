@@ -14,6 +14,7 @@
 .graph-edge { fill: none; stroke: #8f8676; stroke-width: 1.8; }
 .graph-edge.is-tree { stroke: #b9ad96; stroke-width: 2.6; }
 .graph-edge.is-dashed { stroke: #8f8676; stroke-width: 1.4; stroke-dasharray: 6 5; }
+.graph-edge.is-later { stroke: #6a6356; stroke-width: 1.4; }
 .graph-edge.is-current { stroke: #efc469; stroke-width: 3; }
 .graph-edge.is-written, .graph-edge.is-dashed-move { stroke-dasharray: 7 4; }
 .graph-arrowhead { fill: #8f8676; }

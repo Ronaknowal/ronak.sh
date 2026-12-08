@@ -1,4 +1,4 @@
-import { FileName } from './FileName.jsx';
+import { FileName, addFileNameBreaks } from './FileName.jsx';
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { codeFilename, downloadText, localCodeAsset } from './code-downloads.js';
 
@@ -42,6 +42,7 @@ export function LessonCodeDownloads({ articleRef, content }) {
   useEffect(() => {
     const article = articleRef.current;
     if (!article || !content) return;
+    addFileNameBreaks(article);
     const found = new Map();
     for (const anchor of article.querySelectorAll('a[href]')) {
       if (anchor.closest('[data-code-downloads], .lesson-code')) continue;

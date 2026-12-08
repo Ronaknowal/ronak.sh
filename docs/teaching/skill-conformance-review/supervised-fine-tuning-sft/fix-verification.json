@@ -1,0 +1,3997 @@
+{
+ "build": "dist-fix-llm11, vite preview, Edge, 32 px default font unless noted",
+ "widths": {
+  "390-profile32": {
+   "rootFont": "32px",
+   "pageOverflow": 0,
+   "consoleErrors": [],
+   "bodyLeaks": [],
+   "figures": {
+    "S01": {
+     "statesSwept": 44,
+     "issues": [],
+     "leaks": []
+    },
+    "S02": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S03": {
+     "statesSwept": 5,
+     "issues": [],
+     "leaks": []
+    },
+    "S04": {
+     "statesSwept": 5,
+     "issues": [],
+     "leaks": []
+    },
+    "S05": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S06": {
+     "statesSwept": 77,
+     "issues": [],
+     "leaks": []
+    },
+    "S07": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    },
+    "S08": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S09": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S10": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S11": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    },
+    "S12": {
+     "statesSwept": 16,
+     "issues": [],
+     "leaks": []
+    },
+    "S13": {
+     "statesSwept": 38,
+     "issues": [],
+     "leaks": []
+    },
+    "S14": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S15": {
+     "statesSwept": 7,
+     "issues": [],
+     "leaks": []
+    },
+    "S21": {
+     "statesSwept": 18,
+     "issues": [],
+     "leaks": []
+    },
+    "S16": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S17": {
+     "statesSwept": 8,
+     "issues": [],
+     "leaks": []
+    },
+    "S18": {
+     "statesSwept": 7,
+     "issues": [],
+     "leaks": []
+    },
+    "S19": {
+     "statesSwept": 86,
+     "issues": [],
+     "leaks": []
+    },
+    "S20": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    }
+   },
+   "controls": [
+    {
+     "figure": "S01",
+     "control": "Demonstrated answeryesno",
+     "changedParts": 12,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       587
+      ],
+      [
+       "DIV.sft-bars",
+       251
+      ],
+      [
+       "P.sft-prompt",
+       27
+      ],
+      [
+       "P.",
+       534
+      ],
+      [
+       "DIV.sft-bars",
+       718
+      ],
+      [
+       "OUTPUT.",
+       718
+      ],
+      [
+       "OUTPUT.",
+       764
+      ],
+      [
+       "OUTPUT.",
+       810
+      ],
+      [
+       "OUTPUT.",
+       857
+      ],
+      [
+       "OUTPUT.",
+       903
+      ],
+      [
+       "OUTPUT.",
+       950
+      ],
+      [
+       "OUTPUT.",
+       996
+      ]
+     ]
+    },
+    {
+     "figure": "S01",
+     "control": "Illustrative SGD rate: 0.5",
+     "changedParts": 10,
+     "gapsToChangedParts": [
+      [
+       "OUTPUT.",
+       0
+      ],
+      [
+       "P.",
+       386
+      ],
+      [
+       "DIV.sft-bars",
+       570
+      ],
+      [
+       "OUTPUT.",
+       570
+      ],
+      [
+       "OUTPUT.",
+       617
+      ],
+      [
+       "OUTPUT.",
+       663
+      ],
+      [
+       "OUTPUT.",
+       710
+      ],
+      [
+       "OUTPUT.",
+       756
+      ],
+      [
+       "OUTPUT.",
+       802
+      ],
+      [
+       "OUTPUT.",
+       849
+      ]
+     ]
+    },
+    {
+     "figure": "S02",
+     "control": "Use a separate adapter branch",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-choice-map",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S03",
+     "control": "Annotationnegativeno impactpositive",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DL.",
+       188
+      ],
+      [
+       "DIV.sft-lanes-box",
+       752
+      ],
+      [
+       "TABLE.sft-lanes",
+       752
+      ]
+     ]
+    },
+    {
+     "figure": "S04",
+     "control": "Move A translation to development",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       158
+      ],
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S04",
+     "control": "Repair by assigning all A to development",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       485
+      ],
+      [
+       "P.",
+       142
+      ]
+     ]
+    },
+    {
+     "figure": "S05",
+     "control": "Use the longer answer: yes indeed",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       348
+      ],
+      [
+       "TABLE.sft-lanes",
+       348
+      ],
+      [
+       "svg.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "Answer probability: 0.5",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       398
+      ],
+      [
+       "P.",
+       190
+      ],
+      [
+       "OUTPUT.sft-result",
+       29
+      ],
+      [
+       "OUTPUT.",
+       0
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "EOS probability: 0.25",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       599
+      ],
+      [
+       "P.",
+       391
+      ],
+      [
+       "OUTPUT.sft-result",
+       176
+      ],
+      [
+       "OUTPUT.",
+       0
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "Target ownershipAnswer and EOSAnswer onl",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       692
+      ],
+      [
+       "P.",
+       484
+      ],
+      [
+       "P.",
+       406
+      ],
+      [
+       "OUTPUT.sft-result",
+       323
+      ]
+     ]
+    },
+    {
+     "figure": "S07",
+     "control": "User marker remains visible in later con",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       588
+      ],
+      [
+       "DIV.sft-lanes-box",
+       370
+      ],
+      [
+       "TABLE.sft-lanes",
+       370
+      ],
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S07",
+     "control": "Select full-sequence targets too",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       746
+      ],
+      [
+       "DIV.sft-lanes-box",
+       528
+      ],
+      [
+       "TABLE.sft-lanes",
+       528
+      ],
+      [
+       "P.",
+       186
+      ]
+     ]
+    },
+    {
+     "figure": "S08",
+     "control": "First emitted token in fixtureno: differ",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       27
+      ],
+      [
+       "DIV.sft-bars",
+       48
+      ],
+      [
+       "OUTPUT.",
+       141
+      ],
+      [
+       "OUTPUT.",
+       94
+      ],
+      [
+       "OUTPUT.",
+       48
+      ]
+     ]
+    },
+    {
+     "figure": "S09",
+     "control": "Assistant target policyAll assistant mes",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       32
+      ],
+      [
+       "DIV.sft-lanes-box",
+       322
+      ],
+      [
+       "TABLE.sft-lanes",
+       322
+      ],
+      [
+       "TABLE.sft-lanes",
+       583
+      ]
+     ]
+    },
+    {
+     "figure": "S10",
+     "control": "Tokenize both fragments jointly",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-bpe",
+       32
+      ]
+     ]
+    },
+    {
+     "figure": "S11",
+     "control": "Faulty rule: ignore every ID equal to pa",
+     "changedParts": 6,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       479
+      ],
+      [
+       "TABLE.sft-lanes",
+       723
+      ],
+      [
+       "TABLE.sft-lanes",
+       479
+      ],
+      [
+       "DIV.sft-lanes-box",
+       222
+      ],
+      [
+       "TABLE.sft-lanes",
+       222
+      ],
+      [
+       "OUTPUT.sft-result",
+       29
+      ]
+     ]
+    },
+    {
+     "figure": "S11",
+     "control": "Add a 65-token overlength record",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.sft-error",
+       186
+      ]
+     ]
+    },
+    {
+     "figure": "S12",
+     "control": "B target count: 4",
+     "changedParts": 7,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       27
+      ],
+      [
+       "P.sft-backward",
+       598
+      ],
+      [
+       "P.",
+       184
+      ],
+      [
+       "P.sft-backward",
+       53
+      ],
+      [
+       "OUTPUT.",
+       0
+      ],
+      [
+       "P.",
+       548
+      ],
+      [
+       "P.",
+       679
+      ]
+     ]
+    },
+    {
+     "figure": "S12",
+     "control": "Use naive equal microbatch weights",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       174
+      ],
+      [
+       "P.sft-backward",
+       669
+      ],
+      [
+       "P.sft-backward",
+       200
+      ],
+      [
+       "P.",
+       564
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 0",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       294
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 1",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       269
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 2",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       245
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 3",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       221
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 4",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       196
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 5",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       172
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 6",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       148
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 7",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       123
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 8",
+     "changedParts": 0,
+     "gapsToChangedParts": []
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 9",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       75
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 10",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       50
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 11",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Isolate record boundaries",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-attention",
+       606
+      ],
+      [
+       "P.",
+       317
+      ],
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query rowQuery 0Query 1Query 2Qu",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-attention",
+       669
+      ],
+      [
+       "P.",
+       485
+      ]
+     ]
+    },
+    {
+     "figure": "S14",
+     "control": "Reset positions at each record boundary",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       344
+      ],
+      [
+       "TABLE.sft-lanes",
+       562
+      ],
+      [
+       "TABLE.sft-lanes",
+       344
+      ],
+      [
+       "TABLE.sft-table sft-table-compa",
+       32
+      ]
+     ]
+    },
+    {
+     "figure": "S15",
+     "control": "Inspect pipeline stageSourceSerializatio",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "OL.sft-stage-map",
+       541
+      ],
+      [
+       "DL.sft-fields",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "B answer contains no then yes",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "P.sft-small",
+       501
+      ],
+      [
+       "P.",
+       264
+      ],
+      [
+       "P.sft-backward",
+       27
+      ],
+      [
+       "DIV.sft-lanes-box",
+       396
+      ],
+      [
+       "TABLE.sft-lanes",
+       396
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "Select genuine EOS targets",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       379
+      ],
+      [
+       "P.sft-backward",
+       142
+      ],
+      [
+       "DIV.sft-lanes-box",
+       281
+      ],
+      [
+       "TABLE.sft-lanes",
+       281
+      ],
+      [
+       "TABLE.sft-lanes",
+       595
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "ShowPadded recordsPacked rowAttention gr",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       138
+      ],
+      [
+       "TABLE.sft-lanes",
+       138
+      ],
+      [
+       "TABLE.sft-lanes",
+       339
+      ],
+      [
+       "TABLE.sft-lanes",
+       539
+      ]
+     ]
+    },
+    {
+     "figure": "S16",
+     "control": "Trainer data schemaPrompt / completion: ",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       228
+      ],
+      [
+       "TABLE.sft-lanes",
+       228
+      ],
+      [
+       "DIV.sft-lanes-box",
+       27
+      ],
+      [
+       "TABLE.sft-lanes",
+       27
+      ],
+      [
+       "P.",
+       32
+      ]
+     ]
+    },
+    {
+     "figure": "S17",
+     "control": "ObjectiveResponse onlyFull sequence",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       674
+      ],
+      [
+       "P.",
+       281
+      ]
+     ]
+    },
+    {
+     "figure": "S17",
+     "control": "Order seed172943",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       817
+      ],
+      [
+       "P.",
+       138
+      ]
+     ]
+    },
+    {
+     "figure": "S18",
+     "control": "Highlight recorded runresponse / seed 17",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       27
+      ],
+      [
+       "DIV.sft-lanes-box",
+       32
+      ],
+      [
+       "TABLE.sft-lanes",
+       32
+      ],
+      [
+       "TABLE.sft-lanes",
+       172
+      ],
+      [
+       "P.",
+       319
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Evaluation methodFree full-vocabulary ge",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       27
+      ],
+      [
+       "TABLE.sft-table sft-table-compa",
+       650
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Predeclared test exampleTest 0 — no impa",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-confusion",
+       671
+      ],
+      [
+       "P.",
+       170
+      ],
+      [
+       "P.sft-verse",
+       281
+      ],
+      [
+       "PRE.sft-text-view",
+       698
+      ],
+      [
+       "P.",
+       820
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Recorded modelBase checkpointresponse / ",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-confusion",
+       803
+      ],
+      [
+       "P.",
+       355
+      ],
+      [
+       "PRE.sft-text-view",
+       450
+      ],
+      [
+       "P.",
+       624
+      ]
+     ]
+    },
+    {
+     "figure": "S20",
+     "control": "Observed failureBoundary mismatchMissing",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-diagnostic-tree",
+       27
+      ]
+     ]
+    }
+   ]
+  },
+  "768-profile32": {
+   "rootFont": "32px",
+   "pageOverflow": 0,
+   "consoleErrors": [],
+   "bodyLeaks": [],
+   "figures": {
+    "S01": {
+     "statesSwept": 44,
+     "issues": [],
+     "leaks": []
+    },
+    "S02": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S03": {
+     "statesSwept": 5,
+     "issues": [],
+     "leaks": []
+    },
+    "S04": {
+     "statesSwept": 5,
+     "issues": [],
+     "leaks": []
+    },
+    "S05": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S06": {
+     "statesSwept": 77,
+     "issues": [],
+     "leaks": []
+    },
+    "S07": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    },
+    "S08": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S09": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S10": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S11": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    },
+    "S12": {
+     "statesSwept": 16,
+     "issues": [],
+     "leaks": []
+    },
+    "S13": {
+     "statesSwept": 38,
+     "issues": [],
+     "leaks": []
+    },
+    "S14": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S15": {
+     "statesSwept": 7,
+     "issues": [],
+     "leaks": []
+    },
+    "S21": {
+     "statesSwept": 18,
+     "issues": [],
+     "leaks": []
+    },
+    "S16": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S17": {
+     "statesSwept": 8,
+     "issues": [],
+     "leaks": []
+    },
+    "S18": {
+     "statesSwept": 7,
+     "issues": [],
+     "leaks": []
+    },
+    "S19": {
+     "statesSwept": 86,
+     "issues": [],
+     "leaks": []
+    },
+    "S20": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    }
+   },
+   "controls": [
+    {
+     "figure": "S01",
+     "control": "Demonstrated answeryesno",
+     "changedParts": 12,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       534
+      ],
+      [
+       "DIV.sft-bars",
+       198
+      ],
+      [
+       "P.sft-prompt",
+       27
+      ],
+      [
+       "P.",
+       476
+      ],
+      [
+       "DIV.sft-bars",
+       607
+      ],
+      [
+       "OUTPUT.",
+       607
+      ],
+      [
+       "OUTPUT.",
+       653
+      ],
+      [
+       "OUTPUT.",
+       700
+      ],
+      [
+       "OUTPUT.",
+       746
+      ],
+      [
+       "OUTPUT.",
+       792
+      ],
+      [
+       "OUTPUT.",
+       839
+      ],
+      [
+       "OUTPUT.",
+       885
+      ]
+     ]
+    },
+    {
+     "figure": "S01",
+     "control": "Illustrative SGD rate: 0.5",
+     "changedParts": 10,
+     "gapsToChangedParts": [
+      [
+       "OUTPUT.",
+       0
+      ],
+      [
+       "P.",
+       329
+      ],
+      [
+       "DIV.sft-bars",
+       460
+      ],
+      [
+       "OUTPUT.",
+       460
+      ],
+      [
+       "OUTPUT.",
+       506
+      ],
+      [
+       "OUTPUT.",
+       553
+      ],
+      [
+       "OUTPUT.",
+       599
+      ],
+      [
+       "OUTPUT.",
+       645
+      ],
+      [
+       "OUTPUT.",
+       692
+      ],
+      [
+       "OUTPUT.",
+       738
+      ]
+     ]
+    },
+    {
+     "figure": "S02",
+     "control": "Use a separate adapter branch",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-choice-map",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S03",
+     "control": "Annotationnegativeno impactpositive",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DL.",
+       220
+      ],
+      [
+       "DIV.sft-lanes-box",
+       493
+      ],
+      [
+       "TABLE.sft-lanes",
+       493
+      ]
+     ]
+    },
+    {
+     "figure": "S04",
+     "control": "Move A translation to development",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       106
+      ],
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S04",
+     "control": "Repair by assigning all A to development",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       326
+      ],
+      [
+       "P.",
+       142
+      ]
+     ]
+    },
+    {
+     "figure": "S05",
+     "control": "Use the longer answer: yes indeed",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       364
+      ],
+      [
+       "TABLE.sft-lanes",
+       364
+      ],
+      [
+       "svg.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "Answer probability: 0.5",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       345
+      ],
+      [
+       "P.",
+       190
+      ],
+      [
+       "OUTPUT.sft-result",
+       29
+      ],
+      [
+       "OUTPUT.",
+       0
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "EOS probability: 0.25",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       492
+      ],
+      [
+       "P.",
+       337
+      ],
+      [
+       "OUTPUT.sft-result",
+       176
+      ],
+      [
+       "OUTPUT.",
+       0
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "Target ownershipAnswer and EOSAnswer onl",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       639
+      ],
+      [
+       "P.",
+       484
+      ],
+      [
+       "P.",
+       406
+      ],
+      [
+       "OUTPUT.sft-result",
+       323
+      ]
+     ]
+    },
+    {
+     "figure": "S07",
+     "control": "User marker remains visible in later con",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       550
+      ],
+      [
+       "DIV.sft-lanes-box",
+       211
+      ],
+      [
+       "TABLE.sft-lanes",
+       211
+      ],
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S07",
+     "control": "Select full-sequence targets too",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       666
+      ],
+      [
+       "DIV.sft-lanes-box",
+       326
+      ],
+      [
+       "TABLE.sft-lanes",
+       326
+      ],
+      [
+       "P.",
+       142
+      ]
+     ]
+    },
+    {
+     "figure": "S08",
+     "control": "First emitted token in fixtureno: differ",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       27
+      ],
+      [
+       "DIV.sft-bars",
+       48
+      ],
+      [
+       "OUTPUT.",
+       141
+      ],
+      [
+       "OUTPUT.",
+       94
+      ],
+      [
+       "OUTPUT.",
+       48
+      ]
+     ]
+    },
+    {
+     "figure": "S09",
+     "control": "Assistant target policyAll assistant mes",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       32
+      ],
+      [
+       "DIV.sft-lanes-box",
+       216
+      ],
+      [
+       "TABLE.sft-lanes",
+       216
+      ],
+      [
+       "TABLE.sft-lanes",
+       581
+      ]
+     ]
+    },
+    {
+     "figure": "S10",
+     "control": "Tokenize both fragments jointly",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-bpe",
+       32
+      ]
+     ]
+    },
+    {
+     "figure": "S11",
+     "control": "Faulty rule: ignore every ID equal to pa",
+     "changedParts": 6,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       546
+      ],
+      [
+       "TABLE.sft-lanes",
+       843
+      ],
+      [
+       "TABLE.sft-lanes",
+       546
+      ],
+      [
+       "DIV.sft-lanes-box",
+       168
+      ],
+      [
+       "TABLE.sft-lanes",
+       168
+      ],
+      [
+       "OUTPUT.sft-result",
+       29
+      ]
+     ]
+    },
+    {
+     "figure": "S11",
+     "control": "Add a 65-token overlength record",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.sft-error",
+       142
+      ]
+     ]
+    },
+    {
+     "figure": "S12",
+     "control": "B target count: 4",
+     "changedParts": 7,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       27
+      ],
+      [
+       "P.sft-backward",
+       416
+      ],
+      [
+       "P.",
+       131
+      ],
+      [
+       "P.sft-backward",
+       53
+      ],
+      [
+       "OUTPUT.",
+       0
+      ],
+      [
+       "P.",
+       455
+      ],
+      [
+       "P.",
+       534
+      ]
+     ]
+    },
+    {
+     "figure": "S12",
+     "control": "Use naive equal microbatch weights",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       174
+      ],
+      [
+       "P.sft-backward",
+       563
+      ],
+      [
+       "P.sft-backward",
+       200
+      ],
+      [
+       "P.",
+       418
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 0",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       562
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 1",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       513
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 2",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       464
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 3",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       416
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 4",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       367
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 5",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       318
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 6",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       270
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 7",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       221
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 8",
+     "changedParts": 0,
+     "gapsToChangedParts": []
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 9",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       123
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 10",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       75
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 11",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Isolate record boundaries",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-attention",
+       395
+      ],
+      [
+       "P.",
+       211
+      ],
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query rowQuery 0Query 1Query 2Qu",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-attention",
+       458
+      ],
+      [
+       "P.",
+       326
+      ]
+     ]
+    },
+    {
+     "figure": "S14",
+     "control": "Reset positions at each record boundary",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       304
+      ],
+      [
+       "TABLE.sft-lanes",
+       643
+      ],
+      [
+       "TABLE.sft-lanes",
+       304
+      ],
+      [
+       "TABLE.sft-table sft-table-compa",
+       32
+      ]
+     ]
+    },
+    {
+     "figure": "S15",
+     "control": "Inspect pipeline stageSourceSerializatio",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "OL.sft-stage-map",
+       489
+      ],
+      [
+       "DL.sft-fields",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "B answer contains no then yes",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "P.sft-small",
+       290
+      ],
+      [
+       "P.",
+       158
+      ],
+      [
+       "P.sft-backward",
+       27
+      ],
+      [
+       "DIV.sft-lanes-box",
+       412
+      ],
+      [
+       "TABLE.sft-lanes",
+       412
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "Select genuine EOS targets",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       274
+      ],
+      [
+       "P.sft-backward",
+       142
+      ],
+      [
+       "DIV.sft-lanes-box",
+       297
+      ],
+      [
+       "TABLE.sft-lanes",
+       297
+      ],
+      [
+       "TABLE.sft-lanes",
+       749
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "ShowPadded recordsPacked rowAttention gr",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       138
+      ],
+      [
+       "TABLE.sft-lanes",
+       138
+      ],
+      [
+       "TABLE.sft-lanes",
+       443
+      ],
+      [
+       "TABLE.sft-lanes",
+       747
+      ]
+     ]
+    },
+    {
+     "figure": "S16",
+     "control": "Trainer data schemaPrompt / completion: ",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       331
+      ],
+      [
+       "TABLE.sft-lanes",
+       331
+      ],
+      [
+       "DIV.sft-lanes-box",
+       27
+      ],
+      [
+       "TABLE.sft-lanes",
+       27
+      ],
+      [
+       "P.",
+       32
+      ]
+     ]
+    },
+    {
+     "figure": "S17",
+     "control": "ObjectiveResponse onlyFull sequence",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       424
+      ],
+      [
+       "P.",
+       297
+      ]
+     ]
+    },
+    {
+     "figure": "S17",
+     "control": "Order seed172943",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       583
+      ],
+      [
+       "P.",
+       138
+      ]
+     ]
+    },
+    {
+     "figure": "S18",
+     "control": "Highlight recorded runresponse / seed 17",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       27
+      ],
+      [
+       "DIV.sft-lanes-box",
+       32
+      ],
+      [
+       "TABLE.sft-lanes",
+       32
+      ],
+      [
+       "TABLE.sft-lanes",
+       242
+      ],
+      [
+       "P.",
+       458
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Evaluation methodFree full-vocabulary ge",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       27
+      ],
+      [
+       "TABLE.sft-table sft-table-compa",
+       586
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Predeclared test exampleTest 0 — no impa",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-confusion",
+       488
+      ],
+      [
+       "P.",
+       186
+      ],
+      [
+       "P.sft-verse",
+       297
+      ],
+      [
+       "PRE.sft-text-view",
+       569
+      ],
+      [
+       "P.",
+       691
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Recorded modelBase checkpointresponse / ",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-confusion",
+       594
+      ],
+      [
+       "P.",
+       344
+      ],
+      [
+       "PRE.sft-text-view",
+       357
+      ],
+      [
+       "P.",
+       479
+      ]
+     ]
+    },
+    {
+     "figure": "S20",
+     "control": "Observed failureBoundary mismatchMissing",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-diagnostic-tree",
+       27
+      ]
+     ]
+    }
+   ]
+  },
+  "1280-profile32": {
+   "rootFont": "32px",
+   "pageOverflow": 0,
+   "consoleErrors": [],
+   "bodyLeaks": [],
+   "figures": {
+    "S01": {
+     "statesSwept": 44,
+     "issues": [],
+     "leaks": []
+    },
+    "S02": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S03": {
+     "statesSwept": 5,
+     "issues": [],
+     "leaks": []
+    },
+    "S04": {
+     "statesSwept": 5,
+     "issues": [],
+     "leaks": []
+    },
+    "S05": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S06": {
+     "statesSwept": 77,
+     "issues": [],
+     "leaks": []
+    },
+    "S07": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    },
+    "S08": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S09": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S10": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S11": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    },
+    "S12": {
+     "statesSwept": 16,
+     "issues": [],
+     "leaks": []
+    },
+    "S13": {
+     "statesSwept": 38,
+     "issues": [],
+     "leaks": []
+    },
+    "S14": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S15": {
+     "statesSwept": 7,
+     "issues": [],
+     "leaks": []
+    },
+    "S21": {
+     "statesSwept": 18,
+     "issues": [],
+     "leaks": []
+    },
+    "S16": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S17": {
+     "statesSwept": 8,
+     "issues": [],
+     "leaks": []
+    },
+    "S18": {
+     "statesSwept": 7,
+     "issues": [],
+     "leaks": []
+    },
+    "S19": {
+     "statesSwept": 86,
+     "issues": [],
+     "leaks": []
+    },
+    "S20": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    }
+   },
+   "controls": [
+    {
+     "figure": "S01",
+     "control": "Demonstrated answeryesno",
+     "changedParts": 12,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       548
+      ],
+      [
+       "DIV.sft-bars",
+       198
+      ],
+      [
+       "P.sft-prompt",
+       27
+      ],
+      [
+       "P.",
+       494
+      ],
+      [
+       "DIV.sft-bars",
+       625
+      ],
+      [
+       "OUTPUT.",
+       625
+      ],
+      [
+       "OUTPUT.",
+       673
+      ],
+      [
+       "OUTPUT.",
+       722
+      ],
+      [
+       "OUTPUT.",
+       770
+      ],
+      [
+       "OUTPUT.",
+       818
+      ],
+      [
+       "OUTPUT.",
+       867
+      ],
+      [
+       "OUTPUT.",
+       915
+      ]
+     ]
+    },
+    {
+     "figure": "S01",
+     "control": "Illustrative SGD rate: 0.5",
+     "changedParts": 10,
+     "gapsToChangedParts": [
+      [
+       "OUTPUT.",
+       0
+      ],
+      [
+       "P.",
+       346
+      ],
+      [
+       "DIV.sft-bars",
+       478
+      ],
+      [
+       "OUTPUT.",
+       478
+      ],
+      [
+       "OUTPUT.",
+       526
+      ],
+      [
+       "OUTPUT.",
+       574
+      ],
+      [
+       "OUTPUT.",
+       623
+      ],
+      [
+       "OUTPUT.",
+       671
+      ],
+      [
+       "OUTPUT.",
+       720
+      ],
+      [
+       "OUTPUT.",
+       768
+      ]
+     ]
+    },
+    {
+     "figure": "S02",
+     "control": "Use a separate adapter branch",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-choice-map",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S03",
+     "control": "Annotationnegativeno impactpositive",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DL.",
+       220
+      ],
+      [
+       "DIV.sft-lanes-box",
+       493
+      ],
+      [
+       "TABLE.sft-lanes",
+       493
+      ]
+     ]
+    },
+    {
+     "figure": "S04",
+     "control": "Move A translation to development",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       106
+      ],
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S04",
+     "control": "Repair by assigning all A to development",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       274
+      ],
+      [
+       "P.",
+       142
+      ]
+     ]
+    },
+    {
+     "figure": "S05",
+     "control": "Use the longer answer: yes indeed",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       364
+      ],
+      [
+       "TABLE.sft-lanes",
+       364
+      ],
+      [
+       "svg.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "Answer probability: 0.5",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       345
+      ],
+      [
+       "P.",
+       190
+      ],
+      [
+       "OUTPUT.sft-result",
+       29
+      ],
+      [
+       "OUTPUT.",
+       0
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "EOS probability: 0.25",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       492
+      ],
+      [
+       "P.",
+       337
+      ],
+      [
+       "OUTPUT.sft-result",
+       176
+      ],
+      [
+       "OUTPUT.",
+       0
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "Target ownershipAnswer and EOSAnswer onl",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       639
+      ],
+      [
+       "P.",
+       484
+      ],
+      [
+       "P.",
+       406
+      ],
+      [
+       "OUTPUT.sft-result",
+       323
+      ]
+     ]
+    },
+    {
+     "figure": "S07",
+     "control": "User marker remains visible in later con",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       561
+      ],
+      [
+       "DIV.sft-lanes-box",
+       211
+      ],
+      [
+       "TABLE.sft-lanes",
+       211
+      ],
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S07",
+     "control": "Select full-sequence targets too",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       677
+      ],
+      [
+       "DIV.sft-lanes-box",
+       326
+      ],
+      [
+       "TABLE.sft-lanes",
+       326
+      ],
+      [
+       "P.",
+       142
+      ]
+     ]
+    },
+    {
+     "figure": "S08",
+     "control": "First emitted token in fixtureno: differ",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       27
+      ],
+      [
+       "DIV.sft-bars",
+       48
+      ],
+      [
+       "OUTPUT.",
+       145
+      ],
+      [
+       "OUTPUT.",
+       96
+      ],
+      [
+       "OUTPUT.",
+       48
+      ]
+     ]
+    },
+    {
+     "figure": "S09",
+     "control": "Assistant target policyAll assistant mes",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       32
+      ],
+      [
+       "DIV.sft-lanes-box",
+       163
+      ],
+      [
+       "TABLE.sft-lanes",
+       163
+      ],
+      [
+       "TABLE.sft-lanes",
+       539
+      ]
+     ]
+    },
+    {
+     "figure": "S10",
+     "control": "Tokenize both fragments jointly",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-bpe",
+       32
+      ]
+     ]
+    },
+    {
+     "figure": "S11",
+     "control": "Faulty rule: ignore every ID equal to pa",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       431
+      ],
+      [
+       "TABLE.sft-lanes",
+       431
+      ],
+      [
+       "DIV.sft-lanes-box",
+       115
+      ],
+      [
+       "TABLE.sft-lanes",
+       115
+      ],
+      [
+       "OUTPUT.sft-result",
+       29
+      ]
+     ]
+    },
+    {
+     "figure": "S11",
+     "control": "Add a 65-token overlength record",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.sft-error",
+       142
+      ]
+     ]
+    },
+    {
+     "figure": "S12",
+     "control": "B target count: 4",
+     "changedParts": 7,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       27
+      ],
+      [
+       "P.sft-backward",
+       416
+      ],
+      [
+       "P.",
+       131
+      ],
+      [
+       "P.sft-backward",
+       53
+      ],
+      [
+       "OUTPUT.",
+       0
+      ],
+      [
+       "P.",
+       349
+      ],
+      [
+       "P.",
+       427
+      ]
+     ]
+    },
+    {
+     "figure": "S12",
+     "control": "Use naive equal microbatch weights",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       174
+      ],
+      [
+       "P.sft-backward",
+       563
+      ],
+      [
+       "P.sft-backward",
+       200
+      ],
+      [
+       "P.",
+       312
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 0",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       616
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 1",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       562
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 2",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       508
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 3",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       455
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 4",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       401
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 5",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       348
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 6",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       294
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 7",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       240
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 8",
+     "changedParts": 0,
+     "gapsToChangedParts": []
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 9",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       133
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 10",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       80
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 11",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Isolate record boundaries",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-attention",
+       290
+      ],
+      [
+       "P.",
+       158
+      ],
+      [
+       "P.",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query rowQuery 0Query 1Query 2Qu",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-attention",
+       458
+      ],
+      [
+       "P.",
+       326
+      ]
+     ]
+    },
+    {
+     "figure": "S14",
+     "control": "Reset positions at each record boundary",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       304
+      ],
+      [
+       "TABLE.sft-lanes",
+       654
+      ],
+      [
+       "TABLE.sft-lanes",
+       304
+      ],
+      [
+       "TABLE.sft-table sft-table-compa",
+       32
+      ]
+     ]
+    },
+    {
+     "figure": "S15",
+     "control": "Inspect pipeline stageSourceSerializatio",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "OL.sft-stage-map",
+       489
+      ],
+      [
+       "DL.sft-fields",
+       27
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "B answer contains no then yes",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "P.sft-small",
+       290
+      ],
+      [
+       "P.",
+       158
+      ],
+      [
+       "P.sft-backward",
+       27
+      ],
+      [
+       "DIV.sft-lanes-box",
+       412
+      ],
+      [
+       "TABLE.sft-lanes",
+       412
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "Select genuine EOS targets",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       274
+      ],
+      [
+       "P.sft-backward",
+       142
+      ],
+      [
+       "DIV.sft-lanes-box",
+       297
+      ],
+      [
+       "TABLE.sft-lanes",
+       297
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "ShowPadded recordsPacked rowAttention gr",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       138
+      ],
+      [
+       "TABLE.sft-lanes",
+       138
+      ],
+      [
+       "TABLE.sft-lanes",
+       452
+      ]
+     ]
+    },
+    {
+     "figure": "S16",
+     "control": "Trainer data schemaPrompt / completion: ",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       341
+      ],
+      [
+       "TABLE.sft-lanes",
+       341
+      ],
+      [
+       "DIV.sft-lanes-box",
+       27
+      ],
+      [
+       "TABLE.sft-lanes",
+       27
+      ],
+      [
+       "P.",
+       32
+      ]
+     ]
+    },
+    {
+     "figure": "S17",
+     "control": "ObjectiveResponse onlyFull sequence",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       424
+      ],
+      [
+       "P.",
+       297
+      ]
+     ]
+    },
+    {
+     "figure": "S17",
+     "control": "Order seed172943",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       583
+      ],
+      [
+       "P.",
+       138
+      ]
+     ]
+    },
+    {
+     "figure": "S18",
+     "control": "Highlight recorded runresponse / seed 17",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       27
+      ],
+      [
+       "DIV.sft-lanes-box",
+       32
+      ],
+      [
+       "TABLE.sft-lanes",
+       32
+      ],
+      [
+       "TABLE.sft-lanes",
+       248
+      ],
+      [
+       "P.",
+       471
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Evaluation methodFree full-vocabulary ge",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       27
+      ],
+      [
+       "TABLE.sft-table sft-table-compa",
+       533
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Predeclared test exampleTest 0 — no impa",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-confusion",
+       435
+      ],
+      [
+       "P.",
+       186
+      ],
+      [
+       "P.sft-verse",
+       297
+      ],
+      [
+       "PRE.sft-text-view",
+       516
+      ],
+      [
+       "P.",
+       638
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Recorded modelBase checkpointresponse / ",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-confusion",
+       594
+      ],
+      [
+       "P.",
+       344
+      ],
+      [
+       "PRE.sft-text-view",
+       305
+      ],
+      [
+       "P.",
+       427
+      ]
+     ]
+    },
+    {
+     "figure": "S20",
+     "control": "Observed failureBoundary mismatchMissing",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-diagnostic-tree",
+       27
+      ]
+     ]
+    }
+   ]
+  },
+  "1280-profile16": {
+   "rootFont": "16px",
+   "pageOverflow": 0,
+   "consoleErrors": [],
+   "bodyLeaks": [],
+   "figures": {
+    "S01": {
+     "statesSwept": 44,
+     "issues": [],
+     "leaks": []
+    },
+    "S02": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S03": {
+     "statesSwept": 5,
+     "issues": [],
+     "leaks": []
+    },
+    "S04": {
+     "statesSwept": 5,
+     "issues": [],
+     "leaks": []
+    },
+    "S05": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S06": {
+     "statesSwept": 77,
+     "issues": [],
+     "leaks": []
+    },
+    "S07": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    },
+    "S08": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S09": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S10": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S11": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    },
+    "S12": {
+     "statesSwept": 16,
+     "issues": [],
+     "leaks": []
+    },
+    "S13": {
+     "statesSwept": 38,
+     "issues": [],
+     "leaks": []
+    },
+    "S14": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S15": {
+     "statesSwept": 7,
+     "issues": [],
+     "leaks": []
+    },
+    "S21": {
+     "statesSwept": 18,
+     "issues": [],
+     "leaks": []
+    },
+    "S16": {
+     "statesSwept": 3,
+     "issues": [],
+     "leaks": []
+    },
+    "S17": {
+     "statesSwept": 8,
+     "issues": [],
+     "leaks": []
+    },
+    "S18": {
+     "statesSwept": 7,
+     "issues": [],
+     "leaks": []
+    },
+    "S19": {
+     "statesSwept": 86,
+     "issues": [],
+     "leaks": []
+    },
+    "S20": {
+     "statesSwept": 6,
+     "issues": [],
+     "leaks": []
+    }
+   },
+   "controls": [
+    {
+     "figure": "S01",
+     "control": "Demonstrated answeryesno",
+     "changedParts": 12,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       259
+      ],
+      [
+       "DIV.sft-bars",
+       84
+      ],
+      [
+       "P.sft-prompt",
+       14
+      ],
+      [
+       "P.",
+       277
+      ],
+      [
+       "DIV.sft-bars",
+       102
+      ],
+      [
+       "OUTPUT.",
+       247
+      ],
+      [
+       "OUTPUT.",
+       223
+      ],
+      [
+       "OUTPUT.",
+       199
+      ],
+      [
+       "OUTPUT.",
+       175
+      ],
+      [
+       "OUTPUT.",
+       151
+      ],
+      [
+       "OUTPUT.",
+       127
+      ],
+      [
+       "OUTPUT.",
+       102
+      ]
+     ]
+    },
+    {
+     "figure": "S01",
+     "control": "Illustrative SGD rate: 0.5",
+     "changedParts": 10,
+     "gapsToChangedParts": [
+      [
+       "OUTPUT.",
+       0
+      ],
+      [
+       "P.",
+       363
+      ],
+      [
+       "DIV.sft-bars",
+       188
+      ],
+      [
+       "OUTPUT.",
+       333
+      ],
+      [
+       "OUTPUT.",
+       309
+      ],
+      [
+       "OUTPUT.",
+       285
+      ],
+      [
+       "OUTPUT.",
+       261
+      ],
+      [
+       "OUTPUT.",
+       236
+      ],
+      [
+       "OUTPUT.",
+       212
+      ],
+      [
+       "OUTPUT.",
+       188
+      ]
+     ]
+    },
+    {
+     "figure": "S02",
+     "control": "Use a separate adapter branch",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-choice-map",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S03",
+     "control": "Annotationnegativeno impactpositive",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DL.",
+       111
+      ],
+      [
+       "DIV.sft-lanes-box",
+       226
+      ],
+      [
+       "TABLE.sft-lanes",
+       226
+      ]
+     ]
+    },
+    {
+     "figure": "S04",
+     "control": "Move A translation to development",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       54
+      ],
+      [
+       "P.",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S04",
+     "control": "Repair by assigning all A to development",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       53
+      ],
+      [
+       "P.",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S05",
+     "control": "Use the longer answer: yes indeed",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       104
+      ],
+      [
+       "TABLE.sft-lanes",
+       104
+      ],
+      [
+       "svg.",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "Answer probability: 0.5",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       172
+      ],
+      [
+       "P.",
+       95
+      ],
+      [
+       "OUTPUT.sft-result",
+       14
+      ],
+      [
+       "OUTPUT.",
+       0
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "EOS probability: 0.25",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       172
+      ],
+      [
+       "P.",
+       95
+      ],
+      [
+       "OUTPUT.sft-result",
+       14
+      ],
+      [
+       "OUTPUT.",
+       0
+      ]
+     ]
+    },
+    {
+     "figure": "S06",
+     "control": "Target ownershipAnswer and EOSAnswer onl",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-two-terms",
+       246
+      ],
+      [
+       "P.",
+       168
+      ],
+      [
+       "P.",
+       129
+      ],
+      [
+       "OUTPUT.sft-result",
+       88
+      ]
+     ]
+    },
+    {
+     "figure": "S07",
+     "control": "User marker remains visible in later con",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       256
+      ],
+      [
+       "DIV.sft-lanes-box",
+       80
+      ],
+      [
+       "TABLE.sft-lanes",
+       80
+      ],
+      [
+       "P.",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S07",
+     "control": "Select full-sequence targets too",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       256
+      ],
+      [
+       "DIV.sft-lanes-box",
+       80
+      ],
+      [
+       "TABLE.sft-lanes",
+       80
+      ],
+      [
+       "P.",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S08",
+     "control": "First emitted token in fixtureno: differ",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       14
+      ],
+      [
+       "DIV.sft-bars",
+       24
+      ],
+      [
+       "OUTPUT.",
+       72
+      ],
+      [
+       "OUTPUT.",
+       48
+      ],
+      [
+       "OUTPUT.",
+       24
+      ]
+     ]
+    },
+    {
+     "figure": "S09",
+     "control": "Assistant target policyAll assistant mes",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       16
+      ],
+      [
+       "DIV.sft-lanes-box",
+       55
+      ],
+      [
+       "TABLE.sft-lanes",
+       55
+      ]
+     ]
+    },
+    {
+     "figure": "S10",
+     "control": "Tokenize both fragments jointly",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-bpe",
+       16
+      ]
+     ]
+    },
+    {
+     "figure": "S11",
+     "control": "Faulty rule: ignore every ID equal to pa",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       219
+      ],
+      [
+       "TABLE.sft-lanes",
+       219
+      ],
+      [
+       "DIV.sft-lanes-box",
+       58
+      ],
+      [
+       "TABLE.sft-lanes",
+       58
+      ],
+      [
+       "OUTPUT.sft-result",
+       15
+      ]
+     ]
+    },
+    {
+     "figure": "S11",
+     "control": "Add a 65-token overlength record",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.sft-error",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S12",
+     "control": "B target count: 4",
+     "changedParts": 7,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       14
+      ],
+      [
+       "P.sft-backward",
+       26
+      ],
+      [
+       "P.",
+       66
+      ],
+      [
+       "P.sft-backward",
+       26
+      ],
+      [
+       "OUTPUT.",
+       0
+      ],
+      [
+       "P.",
+       94
+      ],
+      [
+       "P.",
+       133
+      ]
+     ]
+    },
+    {
+     "figure": "S12",
+     "control": "Use naive equal microbatch weights",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       30
+      ],
+      [
+       "P.sft-backward",
+       42
+      ],
+      [
+       "P.sft-backward",
+       42
+      ],
+      [
+       "P.",
+       133
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 0",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       418
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 1",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       381
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 2",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       344
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 3",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       308
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 4",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       271
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 5",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       234
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 6",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       197
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 7",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       160
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 8",
+     "changedParts": 0,
+     "gapsToChangedParts": []
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 9",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       87
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 10",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       50
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query 11",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Isolate record boundaries",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-attention",
+       92
+      ],
+      [
+       "P.",
+       53
+      ],
+      [
+       "P.",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S13",
+     "control": "Inspect query rowQuery 0Query 1Query 2Qu",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-attention",
+       176
+      ],
+      [
+       "P.",
+       137
+      ]
+     ]
+    },
+    {
+     "figure": "S14",
+     "control": "Reset positions at each record boundary",
+     "changedParts": 3,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       82
+      ],
+      [
+       "TABLE.sft-lanes",
+       82
+      ],
+      [
+       "TABLE.sft-table sft-table-compa",
+       16
+      ]
+     ]
+    },
+    {
+     "figure": "S15",
+     "control": "Inspect pipeline stageSourceSerializatio",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "OL.sft-stage-map",
+       122
+      ],
+      [
+       "DL.sft-fields",
+       14
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "B answer contains no then yes",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "P.sft-small",
+       92
+      ],
+      [
+       "P.",
+       53
+      ],
+      [
+       "P.sft-backward",
+       14
+      ],
+      [
+       "DIV.sft-lanes-box",
+       160
+      ],
+      [
+       "TABLE.sft-lanes",
+       160
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "Select genuine EOS targets",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       53
+      ],
+      [
+       "P.sft-backward",
+       14
+      ],
+      [
+       "DIV.sft-lanes-box",
+       160
+      ],
+      [
+       "TABLE.sft-lanes",
+       160
+      ]
+     ]
+    },
+    {
+     "figure": "S21",
+     "control": "ShowPadded recordsPacked rowAttention gr",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       74
+      ],
+      [
+       "TABLE.sft-lanes",
+       74
+      ]
+     ]
+    },
+    {
+     "figure": "S16",
+     "control": "Trainer data schemaPrompt / completion: ",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-lanes-box",
+       171
+      ],
+      [
+       "TABLE.sft-lanes",
+       171
+      ],
+      [
+       "DIV.sft-lanes-box",
+       14
+      ],
+      [
+       "TABLE.sft-lanes",
+       14
+      ],
+      [
+       "P.",
+       16
+      ]
+     ]
+    },
+    {
+     "figure": "S17",
+     "control": "ObjectiveResponse onlyFull sequence",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       212
+      ],
+      [
+       "P.",
+       160
+      ]
+     ]
+    },
+    {
+     "figure": "S17",
+     "control": "Order seed172943",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-comparison",
+       298
+      ],
+      [
+       "P.",
+       74
+      ]
+     ]
+    },
+    {
+     "figure": "S18",
+     "control": "Highlight recorded runresponse / seed 17",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "svg.",
+       14
+      ],
+      [
+       "DIV.sft-lanes-box",
+       16
+      ],
+      [
+       "TABLE.sft-lanes",
+       16
+      ],
+      [
+       "P.",
+       128
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Evaluation methodFree full-vocabulary ge",
+     "changedParts": 2,
+     "gapsToChangedParts": [
+      [
+       "P.",
+       14
+      ],
+      [
+       "TABLE.sft-table sft-table-compa",
+       285
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Predeclared test exampleTest 0 — no impa",
+     "changedParts": 5,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-confusion",
+       138
+      ],
+      [
+       "P.",
+       99
+      ],
+      [
+       "P.sft-verse",
+       160
+      ],
+      [
+       "PRE.sft-text-view",
+       244
+      ],
+      [
+       "P.",
+       305
+      ]
+     ]
+    },
+    {
+     "figure": "S19",
+     "control": "Recorded modelBase checkpointresponse / ",
+     "changedParts": 4,
+     "gapsToChangedParts": [
+      [
+       "TABLE.sft-confusion",
+       224
+      ],
+      [
+       "P.",
+       185
+      ],
+      [
+       "PRE.sft-text-view",
+       159
+      ],
+      [
+       "P.",
+       219
+      ]
+     ]
+    },
+    {
+     "figure": "S20",
+     "control": "Observed failureBoundary mismatchMissing",
+     "changedParts": 1,
+     "gapsToChangedParts": [
+      [
+       "DIV.sft-diagnostic-tree",
+       14
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

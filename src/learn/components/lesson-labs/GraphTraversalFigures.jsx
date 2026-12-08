@@ -23,22 +23,22 @@ export function BfsLayersFigure() {
   const gap = 2 * r + 24, y = [r + 8, r + 8 + gap, r + 8 + 2 * gap, r + 8 + 3 * gap];
   const at = { A: [cx, y[0]], B: [cx - dx, y[1]], C: [cx + dx, y[1]], D: [cx, y[2]], E: [cx, y[3]] };
   const role = { A: 'done', B: 'current', C: 'pending', D: 'pending' };
-  const edges = [['A', 'B', 'tree'], ['A', 'C', 'tree'], ['B', 'D', 'tree'], ['C', 'D', 'dashed'], ['D', 'E', 'tree']];
+  const edges = [['A', 'B', 'tree'], ['A', 'C', 'tree'], ['B', 'D', 'tree'], ['C', 'D', 'dashed'], ['D', 'E', 'later']];
   const slotW = Math.max(small * 0.62 * 7 + 14, key * 2.2), slotH = Math.round(key + small + 16);
   const tagY = y[3] + r + small + 22, slotY = tagY + 8, slotX = cx - slotW;
   const height = Math.round(slotY + slotH + 6);
   const queue = [['C', 1], ['D', 2]];
   return <figure className="graph-figure" ref={ref}>
-    <svg width="100%" height={height} viewBox={`0 0 ${W} ${height}`} style={{ '--graph-key': `${key}px`, '--graph-small': `${small}px` }} role="img" aria-label="BFS layers from A. Layer d = 0: A. Layer d = 1: B and C. Layer d = 2: D. Layer d = 3: E. Parent edges A–B, A–C, B–D and D–E are solid; C–D is a dashed non-tree edge. After B's list is scanned, A's list is finished, B is the vertex just scanned, and the queue holds C with d = 1 at the front, then D with d = 2. E is not discovered yet.">
+    <svg width="100%" height={height} viewBox={`0 0 ${W} ${height}`} style={{ '--graph-key': `${key}px`, '--graph-small': `${small}px` }} role="img" aria-label="BFS layers from A. Layer d = 0: A. Layer d = 1: B and C. Layer d = 2: D. Layer d = 3: E. Recorded parent edges A–B, A–C and B–D are solid; C–D is a dashed non-tree edge; D–E is a thin plain line because it is not recorded until D's list is scanned. After B's list is scanned, A's list is finished, B is the vertex just scanned, and the queue holds C with d = 1 at the front, then D with d = 2. E is not discovered yet.">
       <defs><marker id={marker} markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" className="graph-arrowhead is-plain" /></marker></defs>
       {y.map((rowY, index) => <text key={index} className="graph-vertex-state" x={0} y={rowY + small * 0.35}>d = {index}</text>)}
-      {edges.map(([from, to, kind]) => { const [x1, y1, x2, y2] = trim(at[from], at[to], r + 1, r + 1); return <line key={from + to} className={`graph-edge is-${kind === 'tree' ? 'tree' : 'dashed'}`} x1={x1} y1={y1} x2={x2} y2={y2} />; })}
+      {edges.map(([from, to, kind]) => { const [x1, y1, x2, y2] = trim(at[from], at[to], r + 1, r + 1); return <line key={from + to} className={`graph-edge is-${kind}`} x1={x1} y1={y1} x2={x2} y2={y2} />; })}
       {Object.entries(at).map(([vertex, [x, vy]]) => <g key={vertex} className={`graph-vertex${role[vertex] ? ' is-' + role[vertex] : ' is-later'}`}><circle cx={x} cy={vy} r={r} /><text className="graph-vertex-name" x={x} y={vy + key * 0.36} textAnchor="middle">{vertex}</text></g>)}
       <text className="graph-vertex-state is-strong" x={slotX + slotW / 2} y={tagY} textAnchor="middle">front</text>
       <text className="graph-vertex-state" x={slotX + slotW * 1.5} y={tagY} textAnchor="middle">back</text>
       {queue.map(([vertex, d], index) => <g key={vertex} className="graph-slot"><rect x={slotX + index * slotW} y={slotY} width={slotW} height={slotH} /><text className="graph-vertex-name" x={slotX + (index + 0.5) * slotW} y={slotY + key * 0.95 + 4} textAnchor="middle">{vertex}</text><text className="graph-vertex-state" x={slotX + (index + 0.5) * slotW} y={slotY + key + small + 7} textAnchor="middle">d = {d}</text></g>)}
     </svg>
-    <figcaption className="graph-caption">Rows are distance layers from A. Solid lines are the parent edges BFS records; the dashed C–D edge is inspected but never used, because D already has a parent. Amber: B, whose list was just scanned. Blue outline: C and D, waiting in the queue below. Dashed and dimmed: A, whose list is finished. E (unmarked) is discovered later, from D.</figcaption>
+    <figcaption className="graph-caption">Rows are distance layers from A. Solid lines are the parent edges BFS has recorded so far; the dashed C–D edge will be inspected but never used, because D already has a parent. Amber: B, whose list was just scanned. Blue outline: C and D, waiting in the queue below. Dashed and dimmed: A, whose list is finished. E (unmarked) is discovered later, from D; the thin D–E line becomes its parent edge only then.</figcaption>
   </figure>;
 }
 

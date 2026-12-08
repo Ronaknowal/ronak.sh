@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
+import { useTableFit } from './useTableFit.js';
 import './neural-lesson-elements.css';
 export const neuralColors = ['#e4b752', '#8fc9b5', '#83b4e8', '#c1a0dc'];
 export const formatNeural = (value, digits = 5) => !Number.isFinite(value) ? 'undefined' : Math.abs(value) > 0 && Math.abs(value) < 1e-4 ? value.toExponential(3) : Number(value.toFixed(digits)).toString();
@@ -7,7 +8,12 @@ export function NeuralTable({
   headers,
   rows
 }) {
-  return <div className="neural-table"><p className="neural-table-caption">{caption}</p><div className="neural-table-scroll" tabIndex={0} role="region" aria-label={caption}><table aria-label={caption} style={{minWidth: headers.length > 2 ? Math.max(360, headers.length * 100) : '100%'}}><thead><tr>{headers.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((v, j) => j === 0 ? <th scope="row" key={j}>{v}</th> : <td key={j}>{v}</td>)}</tr>)}</tbody></table></div></div>;
+  // The table keeps its columns while they fit; otherwise each row becomes a labelled block
+  // (useTableFit, neural-lesson-elements.css), so the page never scrolls sideways.
+  const wrap = useRef(null);
+  useTableFit(wrap, headers.length, rows);
+  const labels = headers.map(h => typeof h === 'string' || typeof h === 'number' ? String(h) : '');
+  return <div className="neural-table"><p className="neural-table-caption">{caption}</p><div ref={wrap} className="neural-table-scroll" data-long={rows.length > 12 ? "" : undefined} tabIndex={0} role="region" aria-label={caption}><table aria-label={caption}><thead><tr>{headers.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((v, j) => j === 0 ? <th scope="row" data-label={labels[j]} key={j}>{v}</th> : <td data-label={labels[j]} key={j}>{v}</td>)}</tr>)}</tbody></table></div></div>;
 }
 export function NeuralLab({
   title,

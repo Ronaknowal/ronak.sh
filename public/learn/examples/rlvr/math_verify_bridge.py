@@ -1,7 +1,7 @@
 """Actual Math-Verify extraction/grading and the TRL accuracy reward contract.
 
 python -B math_verify_bridge.py --output math-verify-results.json
-Direct parser/grader calls disable POSIX alarm timeouts for this finite fixture.
+Direct parser/grader calls disable POSIX alarm timeouts for these finite cases.
 TRL's own documented worker-thread route disables those timeouts internally.
 """
 

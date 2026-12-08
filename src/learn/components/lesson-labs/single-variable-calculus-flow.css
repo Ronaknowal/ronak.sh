@@ -71,3 +71,5 @@
 .single-calculus-flow .sc-scene.sc-chain-context{max-width:22.5rem}
 .single-calculus-flow .sc-label.sc-halo{paint-order:stroke;stroke:#0b0b0a;stroke-width:6px;stroke-linejoin:round}
 .single-calculus-flow>.sc-scene:not(.sc-chain-context){max-width:30rem;margin-inline:auto}
+/* Narrow-viewport containment */
+.single-calculus-lesson p, .single-calculus-lesson li { overflow-wrap: break-word; }

@@ -10,12 +10,14 @@
 .curation-scroll-shell, .curation-table-object { min-width: 0; max-width: 100%; }
 .curation-table-caption { font-size: .9rem; margin: 0 0 .6rem; }
 .curation-scroll-cue { font-size: .8rem; color: var(--text-secondary, #c6c6c6); margin: .45rem 0; }
-.curation-scroll table { border-collapse: collapse; width: 100%; min-width: 24rem; font-size: .9rem; }
+.curation-scroll table { border-collapse: collapse; width: 100%; font-size: .9rem; }
 .curation-scroll caption { text-align: left; font-size: .9rem; margin-bottom: .6rem; }
-.curation-scroll th, .curation-scroll td { padding: .65rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid #ffffff22; max-width: 20rem; overflow-wrap: normal; word-break: normal; }
+.curation-scroll th, .curation-scroll td { padding: .65rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid #ffffff22; overflow-wrap: break-word; word-break: normal; }
 .curation-scroll .curation-digest { display: inline-block; max-width: 18rem; overflow-wrap: anywhere; }
 .curation-scroll th { color: var(--text-primary, #eee); font-weight: 500; }
 .curation-figure .flow-controls { margin: 1rem 0 .6rem; gap: .8rem; }
+/* C13: compact buttons keep every control within one screen of the drawings and readout it changes. */
+.curation-figure[data-curation-figure="C13"] .flow-controls button { font-size: .8em; padding: .25em .55em; min-height: 0; }
 .curation-figure button, .curation-figure input, .curation-figure textarea { font: inherit; }
 .curation-figure button { white-space: normal; overflow-wrap: normal; height: auto; min-height: 2.5rem; }
 .curation-figure button[aria-pressed="true"] { outline: 1px solid currentColor; outline-offset: 2px; }
@@ -51,7 +53,7 @@
 .curation-lines > div > span { font-size: .88rem; }
 .curation-character-lane { display: flex; flex-wrap: wrap; gap: 2px; margin-top: .35rem; }
 .curation-character-lane > span { min-width: 1.5rem; text-align: center; color: var(--cur-blue); background: #75b7fa18; border-bottom: 2px solid var(--cur-blue); }
-.is-duplicate .curation-character-lane > span { color: var(--cur-violet); background: #bca0ed18; border-bottom-style: dashed; border-bottom-color: var(--cur-violet); }
+.is-duplicate .curation-character-lane > span { outline: 2px dashed var(--cur-blue); outline-offset: -2px; border-bottom-style: dashed; }
 .curation-fractions { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .curation-fractions p { display: flex; flex-direction: column; flex: 1 1 12rem; }
 .curation-fractions strong { font-size: 1.4rem; }
@@ -95,7 +97,7 @@
 .curation-collection-windows { display: grid; grid-template-columns: repeat(auto-fit,minmax(3rem,1fr)); gap: .3rem; }
 .curation-collection-windows > span { display: flex; flex-direction: column; font-size: .7rem; }
 .curation-collection-windows i { width: .7rem; height: 2rem; background: var(--cur-blue); }
-.curation-matrix-product { display: flex; align-items: center; gap: 1rem; overflow-x: auto; padding: 1rem 0; }
+.curation-matrix-product { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem 0; }
 .curation-matrix-product > * { flex-shrink: 0; }
 .curation-matrix-art { display: grid; grid-template-columns: repeat(8,.65rem); gap: .2rem; }
 .curation-matrix-art i, .curation-weight-art i, .curation-output-art i { height: .65rem; width: .65rem; background: var(--cur-blue); display: block; }
@@ -119,7 +121,8 @@
 .curation-stateful { display: flex; flex-wrap: wrap; gap: .8rem; border-bottom: 1px dashed var(--cur-violet); padding-bottom: .8rem; }
 .curation-ratio-terms { display: flex; flex-wrap: wrap; gap: 1rem; }
 .curation-ratio-terms > div { display: flex; flex-direction: column; color: var(--cur-violet); border-bottom: 2px solid currentColor; }
-.curation-ensemble > div > div { display: flex; gap: 1rem; flex-wrap: wrap; margin: .7rem 0; }
+.curation-figure .curation-ensemble { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.curation-ensemble > div > div { display: flex; gap: .3rem 1rem; flex-wrap: wrap; margin: .7rem 0; }
 .curation-work-stage { margin: .8rem 0; }
 .curation-work-stage > div { min-height: .6rem; background: var(--cur-amber); }
 .curation-fixed { padding: .6rem 0; margin-bottom: 1rem; border-left: .2rem solid var(--cur-violet); padding-left: 1rem; }
@@ -134,6 +137,32 @@
 .curation-lesson details { margin: .65rem 0; }
 .curation-lesson :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
 body:has(.curation-lesson) .lesson-compass code { white-space: normal; overflow-wrap: anywhere; }
+.curation-table-object { container-type: inline-size; }
+@container (max-width: 30em) {
+  .curation-scroll thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .curation-scroll table, .curation-scroll tbody, .curation-scroll tr, .curation-scroll th, .curation-scroll td { display: block; width: 100%; }
+  .curation-scroll tr { border-top: 1px solid #ffffff33; padding: .4rem 0 .6rem; }
+  .curation-scroll tbody th { border-bottom: 0; padding: .3rem 0; color: var(--text-primary, #eee); }
+  .curation-scroll td { display: grid; grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr); gap: .6rem; border-bottom: 0; padding: .2rem 0; }
+  .curation-scroll td::before { content: attr(data-label); color: var(--text-secondary, #aaa); overflow-wrap: normal; word-break: normal; }
+}
+.curation-canvas { width: 100%; max-width: 100%; margin: .6rem 0; }
+.curation-canvas svg { display: block; max-width: 100%; }
+.curation-canvas text { font-family: inherit; paint-order: stroke; stroke: #0b0b0b; stroke-width: 3px; stroke-linejoin: round; }
+.curation-canvas text:not([fill]) { fill: #ddd; }
+.curation-canvas text.curation-node-label { stroke: none; font-weight: 600; }
+.curation-route { display: flex; flex-direction: column; gap: .4rem; }
+.curation-route > strong { color: var(--text-primary, #eee); }
+.curation-teacher { align-self: flex-start; border: 1px solid var(--cur-amber); color: var(--cur-amber); padding: .35rem .7rem; border-radius: .25rem; }
+.curation-source-set { border: 1px solid var(--cur-blue); border-radius: .3rem; padding: .5rem .7rem; display: flex; flex-direction: column; gap: .4rem; }
+.curation-source-set.is-background { border-color: #ffffff55; border-style: dashed; }
+.curation-source-set > div { display: flex; flex-wrap: wrap; gap: .6rem; }
+.curation-merge { display: flex; justify-content: space-around; color: var(--cur-violet); margin: .4rem 0; flex-wrap: wrap; gap: .5rem; }
+.curation-classifier { display: flex; flex-direction: column; gap: .3rem; border: 1px solid var(--cur-violet); border-radius: .3rem; padding: .7rem .9rem; }
+.curation-partition-roles { margin: .4rem 0; padding-left: 1.2rem; }
+.curation-score-track > b.curation-bin-edge { background: #ffffff70; width: 1px; }
+.curation-bin-ruler .curation-bin-ticks { display: block; position: relative; height: 1.7em; margin: 0 .7rem; }
+.curation-bin-ticks > span { position: absolute; top: 0; transform: translateX(-50%); font-size: .85em; }
 @media (max-width: 46rem) {
   .curation-bar-row { grid-template-columns: minmax(0,1fr) 5rem; }
   .curation-bar-row > span { grid-column: 1 / -1; }

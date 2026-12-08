@@ -3,11 +3,23 @@
 These seven complete programs accompany Curriculum Learning & Data Mixing Strategies.
 Keep them together with `literary-domains.json`. No training program uses the network.
 
-Use Python3.12 or compatible. The measured study used Python3.12.14,
-NumPy2.3.5 and SciPy1.18.1. The same-state gradient comparison used
-PyTorch2.14.0+cpu. The separate loader example used Datasets5.1.0,
-PyArrow25.0.1, NumPy2.5.3 and PyTorch2.14.0+cpu in an isolated environment.
+Use Python 3.12 or compatible. The measured study used Python 3.12.14,
+NumPy 2.3.5 and SciPy 1.18.1. The same-state gradient comparison used
+PyTorch 2.14.0+cpu. The separate loader example used Datasets 5.1.0,
+PyArrow 25.0.1, NumPy 2.5.3 and PyTorch 2.14.0+cpu in an isolated environment.
 Different package versions can change random streams or numerical results.
+
+In `mixing_libraries.py`, the record and target totals (4, 9 and 6 records;
+20, 42 and 36 targets) come from the stopping strategies themselves, and
+Datasets 4.8.4 printed the same totals as Datasets 5.1.0. The exact draw at
+which `first_exhausted` stops, and the order of the interleaved records, follow
+the library's own convention and random stream, so they can change between
+versions.
+
+`run_mixture_study.py` writes a SHA-256 hash of every program and of the
+corpus beside its results, so each results file names the exact files that
+produced it. The study imports only `mixing_math.py`, `byte_mixture.py` and
+`fit_mixture_response.py`.
 
 ```bash
 python -m pip install numpy scipy torch datasets
@@ -25,18 +37,18 @@ python run_mixture_study.py --output my-study.json
 - `byte_mixture.py`: full NumPy byte-bigram training, DoReMi proxy loop, DoGE-style gradient step and matched Torch update.
 - `fit_mixture_response.py`: simplex response, fixed parameter gauge, scratch coordinate search and SciPy fit.
 - `run_mixture_study.py`: fixed-protocol real-text study, tuning selection, separate final test and search cost.
-- `prepare_corpus.py`: optional public source download/rebuild; required corpus is already supplied.
+- `prepare_corpus.py`: optional public source download/rebuild; the corpus it builds is already included as `literary-domains.json`.
 
 The dataset contains real literary text from Lewis Carroll, H. G. Wells and Charles
 Dickens, as preserved by Project Gutenberg. Original works are public domain in
 the USA. Exact catalogue/text URLs, source hashes, paragraph IDs, transformation
 and split are inside the JSON. Project Gutenberg's terms are linked there.
 The books define the experimental domains. Captions or plots must not relabel
-them as web, code or mathematics. A fixed256-byte alphabet is used; losses are
+them as web, code or mathematics. A fixed 256-byte alphabet is used; losses are
 nats per eligible next-byte target, with no transition across paragraph boundaries.
 
-The recorded small study does not show an advantage for the learned mixtures.
-All methods' main runs use the same120steps of768targets; search/reference/proxy
+This small study does not show an advantage for the learned mixtures.
+All methods' main runs use the same 120 steps of 768 targets; search/reference/proxy
 work is additional. A one-byte context and three short book excerpts are not a
 production LLM evaluation or an experiment on transfer between model scales.
 

@@ -103,6 +103,7 @@ export function Table({ headers, rows, caption, label, limit = 12, excerpt = 8 }
     if (typeof ResizeObserver === 'undefined') return undefined;
     const observer = new ResizeObserver(check);
     observer.observe(element);
+    observer.observe(table);
     return () => observer.disconnect();
   }, [headers, rows, all]);
   const head = <thead><tr>{headers.map((header, i) => <th key={i} scope="col">{header}</th>)}</tr></thead>;

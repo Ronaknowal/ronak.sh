@@ -10,6 +10,7 @@ import {
   RLVRTable as NeuralTable,
 } from '../../../../src/learn/components/lesson-labs/RLVRFlow.jsx';
 import {
+  RLVRLoop,
   FullTaskAndVerdict,
   FeedbackAndUpdateAxes,
   ExtractionSpanAnatomy,
@@ -161,7 +162,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'Natalia sold clips to 48 friends in April and half as many in May. The complete question asks for the total across both months. Half of 48 is 24, and the total is 48+24=72. GSM8K supplies both the original worked solution and its final '
+          'Natalia sold clips to 48 friends in April and half as many in May. The complete question asks for the total across both months. Half of 48 is 24, and the total is 48+24=72. GSM8K provides both a worked solution and its final '
         }
         <code>{'#### 72'}</code>
         {
@@ -171,9 +172,25 @@ function RLVRLesson() {
 
       <Prose>
         {'A writes '}
-        <code>{'48/2=24; 48+24=72. #### 72'}</code>
+        <code>
+          {'48/'}
+          <wbr />
+          {'2='}
+          <wbr />
+          {'24; 48+24='}
+          <wbr />
+          {'72. #### 72'}
+        </code>
         {'. B writes '}
-        <code>{'48/2=20; 48+20=68. #### 72'}</code>
+        <code>
+          {'48/'}
+          <wbr />
+          {'2='}
+          <wbr />
+          {'20; 48+20='}
+          <wbr />
+          {'68. #### 72'}
+        </code>
         {'. C writes '}
         <code>{'#### 24'}</code>
         {' and D writes '}
@@ -189,7 +206,7 @@ function RLVRLesson() {
         {" is the checker's decision under its contract. "}
         <strong>{'Task correctness'}</strong>
         {
-          ' is whether the response satisfies the intended problem. For the four short calculations, we can supply a separate reasoning annotation ourselves. That annotation does not come from the final-number checker. A correct answer with a flawed explanation is also not, by itself, evidence of an intentional attack; it shows which property was actually checked.'
+          ' is whether the response satisfies the intended problem. For the four short calculations, we can write a separate reasoning annotation ourselves. That annotation does not come from the final-number checker. A correct answer with a flawed explanation is also not, by itself, evidence of an intentional attack; it shows which property was actually checked.'
         }
       </Prose>
 
@@ -204,6 +221,14 @@ function RLVRLesson() {
           ' is the numeric score used by the learning rule. In our first contract it is 1 for accepted and 0 for rejected. These values are a chosen training scale, not proof that every accepted string has the intended reasoning.'
         }
       </Prose>
+
+      <Prose>
+        {
+          "The whole update fits in one picture: one prompt, four sampled responses, a checker, a reward per response, a group comparison and a gradient that returns only through the responses' token probabilities. The sections that follow open these boxes one at a time."
+        }
+      </Prose>
+
+      <RLVRLoop />
 
       <FeedbackAndUpdateAxes />
 
@@ -229,8 +254,10 @@ function RLVRLesson() {
         }
         <strong>{'SFT'}</strong>
         {
-          ", supervised fine-tuning, which learns to predict their supplied tokens. We build the group update and selected-response route below; PPO's critic and full advantage estimation remain in the RLHF/PPO treatment. "
+          ", supervised fine-tuning, which learns to predict their tokens. We build the group update and selected-response route below; PPO's critic and full advantage estimation remain in the RLHF/"
         }
+        <wbr />
+        {'PPO treatment. '}
         <a href={'https://arxiv.org/html/2411.15124v3'}>{'Tülu 3, §6'}</a>
         {', '}
         <a href={'https://arxiv.org/html/2501.12948v1'}>{'R1, January version §2.2'}</a>
@@ -258,7 +285,11 @@ function RLVRLesson() {
 
       <Prose>
         {'In '}
-        <code>{'48+24=72.\\n#### 72'}</code>
+        <code>
+          {'48+24='}
+          <wbr />
+          {'72.\\n#### 72'}
+        </code>
         {', the last '}
         <code>{'####'}</code>
         {' marker selects the final suffix '}
@@ -270,28 +301,36 @@ function RLVRLesson() {
         {', '}
         <code>{'72.0'}</code>
         {' and '}
-        <code>{'144/2'}</code>
+        <code>
+          {'144/'}
+          <wbr />
+          {'2'}
+        </code>
         {' represent the same number under this contract. '}
         <code>{'72 clips'}</code>
         {', '}
         <code>{'50%'}</code>
         {', '}
-        <code>{'1/0'}</code>
+        <code>
+          {'1/'}
+          <wbr />
+          {'0'}
+        </code>
         {' and an arbitrary expression such as '}
         <code>{'36*2'}</code>
         {' are outside the declared grammar. A decimal such as '}
         <code>{'0.5'}</code>
         {' is converted exactly through '}
         <code>{'Decimal'}</code>
-        {
-          ', then into the fraction 1/2; it is not a binary floating-point approximation with an unexplained tolerance.'
-        }
+        {', then into the fraction 1/'}
+        <wbr />
+        {'2; it is not a binary floating-point approximation with an unexplained tolerance.'}
       </Prose>
 
       <Prose>
-        {
-          'The input grammar accepts a signed decimal or an integer numerator/denominator. The whole suffix after the '
-        }
+        {'The input grammar accepts a signed decimal or an integer numerator/'}
+        <wbr />
+        {'denominator. The whole suffix after the '}
         <strong>{'last'}</strong>
         {' marker must match it. Therefore '}
         <code>{'#### 24\\n#### 72'}</code>
@@ -308,12 +347,14 @@ function RLVRLesson() {
         {' selects a span and constructs an object. The '}
         <strong>{'comparator'}</strong>
         {
-          ' asks whether that object equals the supplied gold object. A missing or malformed prediction is rejected when gold is known. A missing or unsupported gold is '
+          ' asks whether that object equals the gold object. A missing or malformed prediction is rejected when gold is known. A missing or unsupported gold is '
         }
         <strong>{'unknown'}</strong>
         {
-          ': we cannot fairly label the prediction incorrect without knowing the target. The training subset used later has valid gold for every record, so its 0/1 groups contain no missing labels.'
+          ': we cannot fairly label the prediction incorrect without knowing the target. The training subset used later has valid gold for every record, so its 0/'
         }
+        <wbr />
+        {'1 groups contain no missing labels.'}
       </Prose>
 
       <Prose>
@@ -322,9 +363,17 @@ function RLVRLesson() {
         }
         <code>{'\\boxed{'}</code>
         {'. It can parse a nested integer fraction such as '}
-        <code>{'\\boxed{\\frac{1}{2}}'}</code>
+        <code>
+          <span style={{ whiteSpace: 'nowrap' }}>{'\\boxed{'}</span>
+          <wbr />
+          <span style={{ whiteSpace: 'nowrap' }}>{'\\frac{1}{2}}'}</span>
+        </code>
         {'. That small extension does not recognize arbitrary LaTeX: '}
-        <code>{'\\boxed{\\frac{1+1}{4}}'}</code>
+        <code>
+          <span style={{ whiteSpace: 'nowrap' }}>{'\\boxed{'}</span>
+          <wbr />
+          <span style={{ whiteSpace: 'nowrap' }}>{'\\frac{1+1}{4}}'}</span>
+        </code>
         {
           ' is deliberately outside it. It also does not change the strict #### contract used for our model study. Different answer interfaces need their own declared extraction rules.'
         }
@@ -338,7 +387,13 @@ function RLVRLesson() {
         {
           ' separates mathematical extraction from grading and recognizes more representations than our finite numeric grammar. Its '
         }
-        <code>{'parse(text, extraction_config=...)'}</code>
+        <code>
+          {'parse(text, extraction_'}
+          <wbr />
+          {'config='}
+          <wbr />
+          {'...)'}
+        </code>
         {' returns candidate objects; its '}
         <code>{'verify(gold, prediction)'}</code>
         {
@@ -369,15 +424,15 @@ function RLVRLesson() {
       </Prose>
 
       <Prose>
-        {
-          'The complete programs are supplied with the data and exact package versions. Download the '
-        }
+        {'The complete programs come with the data and exact package versions. Download the '}
         <a href={'/learn/examples/rlvr/rlvr-programs.zip'}>{'program archive'}</a>
         {', or use the '}
         <a href={'/learn/examples/rlvr/FILES.md'}>{'file index'}</a>
         {
-          ' to collect the individual files. Place them together, create a Python 3.12 environment and install their requirements. The three first scratch mechanism programs need only the standard library or PyTorch; the ordinary parser/trainer routes use the pinned additional packages.'
+          ' to collect the individual files. Place them together, create a Python 3.12 environment and install their requirements. The three first scratch mechanism programs need only the standard library or PyTorch; the ordinary parser/'
         }
+        <wbr />
+        {'trainer routes use the pinned additional packages.'}
       </Prose>
 
       <CodeBlock language={'bash'}>
@@ -390,9 +445,13 @@ function RLVRLesson() {
         {
           "Activation depends on your shell; run the installation and programs with that environment's Python. The full "
         }
-        <code>{'verifier_contracts.py'}</code>
+        <code>
+          {'verifier_'}
+          <wbr />
+          {'contracts.py'}
+        </code>
         {
-          ' appears after its code and proof contracts in the next section, so each function has an explained task. The parser comparison supplies complete decimal, fraction, percentage, unit, multiple-boxed, malformed and missing cases. Direct finite calls disable POSIX alarm timeouts; the unmodified TRL reward uses its documented worker-thread no-alarm branch on Windows. This local case set is not an execution sandbox.'
+          ' appears after its code and proof contracts in the next section, so each function has an explained task. The parser comparison covers decimal, fraction, percentage, unit, multiple-boxed, malformed and missing cases. Direct finite calls disable POSIX alarm timeouts; the unmodified TRL reward uses its documented worker-thread no-alarm branch on Windows. This local case set is not an execution sandbox.'
         }
       </Prose>
 
@@ -410,9 +469,7 @@ function RLVRLesson() {
       <FiniteTestsAndCounterexample />
 
       <Prose>
-        {
-          'Suppose the required function returns the sum of two supplied integers, x and y. Candidate '
-        }
+        {'Suppose the required function returns the sum of two integers, x and y. Candidate '}
         <code>{'x+y'}</code>
         {' performs the requested operation. Candidate '}
         <code>{'x'}</code>
@@ -439,7 +496,15 @@ function RLVRLesson() {
         {', grammar. The tree for '}
         <code>{'x+y'}</code>
         {
-          ' has an addition node with leaves x and y. At x=2,y=3, lookup supplies 2 and 3, then addition produces 5. Integer constants, the names x/y, unary minus and addition/subtraction/multiplication are allowed. Other nodes, such as a function call, are rejected. The interpreter recursively applies those declared operations; it never calls Python '
+          ' has an addition node with leaves x and y. At x=2,y=3, lookup supplies 2 and 3, then addition produces 5. Integer constants, the names x/'
+        }
+        <wbr />
+        {'y, unary minus and addition/'}
+        <wbr />
+        {'subtraction/'}
+        <wbr />
+        {
+          'multiplication are allowed. Other nodes, such as a function call, are rejected. The interpreter recursively applies those declared operations; it never calls Python '
         }
         <code>{'eval'}</code>
         {' or '}
@@ -451,7 +516,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          "The general distinction transfers to real code evaluation: a unit-test score measures the supplied tests' contract. More test cases may reveal a counterexample, but the reward only certifies the finite checked set unless an additional argument establishes a broader property. Runtime limits and untrusted-code isolation are separate engineering outcomes; this tiny arithmetic interpreter does not implement an operating-system sandbox."
+          'The general distinction transfers to real code evaluation: a unit-test score measures the contract of the tests that were run. More test cases may reveal a counterexample, but the reward only certifies the finite checked set unless an additional argument establishes a broader property. Runtime limits and untrusted-code isolation are separate engineering outcomes; this tiny arithmetic interpreter does not implement an operating-system sandbox.'
         }
       </Prose>
 
@@ -503,7 +568,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'This small kernel implements exactly assumption, conjunction introduction/ elimination and implication introduction. It neither proves arbitrary Lean theorems nor validates natural-language reasoning. Even a correct proof kernel checks the supplied formal proposition; whether that proposition captures the intended task remains a separate specification question.'
+          'This small kernel implements exactly assumption, conjunction introduction/ elimination and implication introduction. It neither proves arbitrary Lean theorems nor validates natural-language reasoning. Even a correct proof kernel checks the formal proposition it is given; whether that proposition captures the intended task remains a separate specification question.'
         }
       </Prose>
 
@@ -513,7 +578,11 @@ function RLVRLesson() {
         {'Read '}
         <code>{'numeric_object'}</code>
         {', '}
-        <code>{'arithmetic_expression'}</code>
+        <code>
+          {'arithmetic_'}
+          <wbr />
+          {'expression'}
+        </code>
         {' and '}
         <code>{'derive'}</code>
         {' as three separate accepted-object constructors. '}
@@ -523,7 +592,7 @@ function RLVRLesson() {
         {' and '}
         <code>{'proof_verdict'}</code>
         {
-          ' then compare their outcomes under declared goals. The test fixtures preserve both accepted-but-insufficient cases and stronger counterexamples. To extend the numeric grammar, add a representation deliberately and test its unit policy; to extend the proof grammar, supply a sound reconstruction rule rather than accepting a claimed final proposition.'
+          ' then compare their outcomes under declared goals. The test cases include both accepted-but-insufficient candidates and stronger counterexamples. To extend the numeric grammar, add a representation deliberately and test its unit policy; to extend the proof grammar, supply a sound reconstruction rule rather than accepting a claimed final proposition.'
         }
       </Prose>
 
@@ -584,7 +653,7 @@ function RLVRLesson() {
         {' and '}
         <InlineMath>{'.3(0-.2)=-.06'}</InlineMath>
         {
-          ". A small ascent step increases A's logit relative to the other two. A's reward is not differentiated: it is a supplied scalar attached to that full response. Changing the distribution changes J, not the supplied truth or the definition of acceptance."
+          ". A small ascent step increases A's logit relative to the other two. A's reward is not differentiated: it is a fixed number attached to that full response. Changing the distribution changes J, not the truth labels or the definition of acceptance."
         }
       </Prose>
 
@@ -612,7 +681,11 @@ function RLVRLesson() {
         }
         <InlineMath>{'\\nabla\\pi=\\pi\\nabla\\log\\pi'}</InlineMath>
         {
-          '. It applies with the stated sampling distribution, fixed reward and suitable differentiability/support conditions. A finite sampled estimate is noisy even when its expected gradient matches that objective. '
+          '. It applies with the stated sampling distribution, fixed reward and suitable differentiability/'
+        }
+        <wbr />
+        {
+          'support conditions. A finite sampled estimate is noisy even when its expected gradient matches that objective. '
         }
         <a href={'https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html'}>
           {"Spinning Up's policy-gradient derivation"}
@@ -779,8 +852,10 @@ function RLVRLesson() {
         <InlineMath>{'.140625'}</InlineMath>
         {'. A '}
         <strong>{'leave-one-out'}</strong>
+        {' baseline averages only the other G−1 responses. Its coefficients are G/'}
+        <wbr />
         {
-          ' baseline averages only the other G−1 responses. Its coefficients are G/(G−1) times the same-group centered coefficients, restoring the .1875 expectation under these IID assumptions.'
+          '(G−1) times the same-group centered coefficients, restoring the .1875 expectation under these IID assumptions.'
         }
       </Prose>
 
@@ -894,7 +969,11 @@ function RLVRLesson() {
 
       <Prose>
         {''}
-        <code>{'baseline_enumeration'}</code>
+        <code>
+          {'baseline_'}
+          <wbr />
+          {'enumeration'}
+        </code>
         {' supplies complete probability-weighted outcome groups. '}
         <code>{'clipped_terms'}</code>
         {' opens the two signed branches, and '}
@@ -908,7 +987,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'A reward update can change the policy away from its original behavior. A reference penalty adds another objective, so it needs its own direction, sampling distribution and derivative route.'
+          'A reward update can change the policy away from how it behaved before training. A reference penalty adds another objective, so it needs its own direction, sampling distribution and derivative route.'
         }
       </Prose>
 
@@ -929,7 +1008,7 @@ function RLVRLesson() {
       </div>
 
       <Prose>
-        {'For p=(.8,.2),q=(.5,.5), the terms are '}
+        {'For p = (.8, .2) and q = (.5, .5), the terms are '}
         <InlineMath>{'.8\\log1.6'}</InlineMath>
         {' and '}
         <InlineMath>{'.2\\log.4'}</InlineMath>
@@ -985,14 +1064,24 @@ function RLVRLesson() {
       </Prose>
 
       <Prose>
+        {'An optional differentiable current/'}
+        <wbr />
         {
-          "An optional differentiable current/old probability ratio multiplying k3 can restore that weight derivative in this matched finite example. At old=current its value multiplier is 1, so the forward values can match while the derivatives differ. That is the branch controlled by pinned TRL's "
+          "old probability ratio multiplying k3 can restore that weight derivative in this matched finite example. At old=current its value multiplier is 1, so the forward values can match while the derivatives differ. That is the branch controlled by pinned TRL's "
         }
-        <code>{'use_bias_correction_kl'}</code>
+        <code>
+          {'use_'}
+          <wbr />
+          {'bias_'}
+          <wbr />
+          {'correction_'}
+          <wbr />
+          {'kl'}
+        </code>
         {'. The native example explicitly sets it to '}
         <code>{'False'}</code>
         {
-          ', matching the plain detached-sample route taught for the custom study. We retain the distinct ratio-weighted calculation rather than describing two branches as automatically equivalent. '
+          ', matching the plain detached-sample route taught for the custom study. We keep the ratio-weighted calculation separate rather than describing two branches as automatically equivalent. '
         }
         <a href={'https://github.com/huggingface/trl/blob/v1.14.2/trl/trainer/grpo_trainer.py'}>
           {'TRL v1.14.2 loss'}
@@ -1080,7 +1169,11 @@ function RLVRLesson() {
         {'To find a different response, the sampler must be capable of drawing it. '}
         <strong>{'Support'}</strong>
         {
-          ' is the set of responses assigned positive probability. Temperature rescales logits before the softmax: for logits z and positive temperature T, the probability of action a is proportional to exp(z_a/T). A larger temperature flattens this distribution; a smaller one concentrates it. It changes the sampling policy whose log probabilities and ratios must be interpreted.'
+          ' is the set of responses assigned positive probability. Temperature rescales logits before the softmax: for logits z and positive temperature T, the probability of action a is proportional to '
+        }
+        <InlineMath>{'\\exp(z_a/T)'}</InlineMath>
+        {
+          '. A larger temperature flattens this distribution; a smaller one concentrates it. It changes the sampling policy whose log probabilities and ratios must be interpreted.'
         }
       </Prose>
 
@@ -1140,13 +1233,17 @@ function RLVRLesson() {
 
       <Prose>
         {
-          "Three prompt-selection rules answer different questions. Uniform selection spends the same expected share on each task. A fixed easy-first schedule begins with the easier task and later changes the share according to a declared schedule. A mixed-rate rule allocates more share where 1−(1−p)^G−p^G is larger, trying to find reward contrast. Its weights come from the simulator's known probabilities; a real system must estimate its task difficulty and may estimate it poorly."
+          'Three prompt-selection rules answer different questions. Uniform selection spends the same expected share on each task. A fixed easy-first schedule begins with the easier task and later changes the share according to a declared schedule. A mixed-rate rule allocates more share where '
+        }
+        <InlineMath>{'1-(1-p)^G-p^G'}</InlineMath>
+        {
+          " is larger, trying to find reward contrast. Its weights come from the simulator's known probabilities; a real system must estimate its task difficulty and may estimate it poorly."
         }
       </Prose>
 
       <Prose>
         {
-          'Change the starting parameter or task difficulty and compare the selected counts, available contrast and final probabilities. A task near p=.5 can have more group contrast than one near p=0 or p=1. That does not make it the most valuable task for every curriculum: it might be irrelevant to the deployment distribution, or transfer poorly to the harder task. The simulator illustrates these competing effects; it is not a fitted GSM8K study or evidence of universal curriculum superiority. The earlier Curriculum Learning lesson supplies the broader data-mixing question, including which target distribution the sampling rule should serve.'
+          'Change the starting parameter or task difficulty and compare the selected counts, available contrast and final probabilities. A task near p=.5 can have more group contrast than one near p=0 or p=1. That does not make it the most valuable task for every curriculum: it might be irrelevant to the deployment distribution, or transfer poorly to the harder task. The simulator illustrates these competing effects; it is not a fitted GSM8K study. The earlier Curriculum Learning lesson supplies the broader data-mixing question, including which target distribution the sampling rule should serve.'
         }
       </Prose>
 
@@ -1164,13 +1261,13 @@ function RLVRLesson() {
         {'Another route keeps accepted responses and trains on them by likelihood. This is '}
         <strong>{'verified-sample supervised fine-tuning'}</strong>
         {
-          ", often called rejection-sampling fine-tuning when sampling and rejection are part of the recipe. Every retained row must retain the generating checkpoint, prompt, response and verifier contract. Otherwise it is difficult to distinguish a new policy's data from replayed old data, or to diagnose why an incorrect example was kept."
+          ", often called rejection-sampling fine-tuning when sampling and rejection are part of the recipe. Every kept row must record the generating checkpoint, prompt, response and verifier contract. Otherwise it is difficult to distinguish a new policy's data from replayed old data, or to diagnose why an incorrect example was kept."
         }
       </Prose>
 
       <Prose>
         {
-          'If two of four sampled responses pass, this route uses those two as response targets. It does not apply the negative centred coefficient of the two rejected responses. Its response-only loss is the negative log likelihood of retained target tokens; prompt and padding positions are excluded. Policy-gradient learning and supervised learning thus use different information from the same sampled group. One directly compares relative returns; the other increases the likelihood of selected examples.'
+          'If two of four sampled responses pass, this route uses those two as response targets. It does not apply the negative centred coefficient of the two rejected responses. Its response-only loss is the negative log likelihood of the kept target tokens; prompt and padding positions are excluded. Policy-gradient learning and supervised learning thus use different information from the same sampled group. One directly compares relative returns; the other increases the likelihood of selected examples.'
         }
       </Prose>
 
@@ -1220,7 +1317,11 @@ function RLVRLesson() {
       <Prose>
         {'The '}
         <strong>{'precision of acceptance'}</strong>
-        {' is 16/24=2/3: among accepted responses, two thirds are truly successful. It is not '}
+        {' is 16/'}
+        <wbr />
+        {'24=2/'}
+        <wbr />
+        {'3: among accepted responses, two thirds are truly successful. It is not '}
         <InlineMath>{'1-.1=.9'}</InlineMath>
         {
           '. The false-positive rate conditions on the 80 truly failed responses; precision conditions on the 24 accepted responses. If the true-success prevalence falls while the error rates stay fixed, accepted false positives can form a larger fraction of the selected data.'
@@ -1257,7 +1358,13 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'Condition on the true reward. A true failure is accepted with probability f; its corrected expected reward is 0. A true success is accepted with probability 1−n; its corrected expected reward is 1. The correction restores these two conditional expectations under the stated error model. At f=.1 and n=.2, an observed 0 becomes −1/7, while an observed 1 becomes 9/7. Corrected individual rewards can lie outside [0,1] and have greater variance. Unbiased expectation is a property of repeated noisy observations under this model, not a proof that each corrected response has the right truth label.'
+          'Condition on the true reward. A true failure is accepted with probability f; its corrected expected reward is 0. A true success is accepted with probability 1−n; its corrected expected reward is 1. The correction restores these two conditional expectations under the stated error model. At f=.1 and n=.2, an observed 0 becomes −1/'
+        }
+        <wbr />
+        {'7, while an observed 1 becomes 9/'}
+        <wbr />
+        {
+          '7. Corrected individual rewards can lie outside [0,1] and have greater variance. Unbiased expectation is a property of repeated noisy observations under this model, not a proof that each corrected response has the right truth label.'
         }
       </Prose>
 
@@ -1273,7 +1380,21 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'With the fixed epsilon .0001 used in our population-standard-deviation example, the positive raw coefficient is .5/(.5+.0001)=.999800039992. After correction, the centred positive value and standard deviation are both 5/7, giving (5/7)/(5/7+.0001)=.999860019597. Signs and direction agree, but the magnitudes are not exactly equal. In unnormalized expected-return gradients, known class-conditional noise instead introduces a scale 1−f−n before correction. Keep the estimator and normalization route explicit.'
+          'With the fixed epsilon .0001 used in our population-standard-deviation example, the positive raw coefficient is .5/'
+        }
+        <wbr />
+        {
+          '(.5 + .0001) = .999800039992. After correction, the centred positive value and standard deviation are both 5/'
+        }
+        <wbr />
+        {'7, giving (5/'}
+        <wbr />
+        {'7)/'}
+        <wbr />
+        {'(5/'}
+        <wbr />
+        {
+          '7 + .0001) = .999860019597. Signs and direction agree, but the magnitudes are not exactly equal. In unnormalized expected-return gradients, known class-conditional noise instead introduces a scale 1−f−n before correction. Keep the estimator and normalization route explicit.'
         }
       </Prose>
 
@@ -1287,7 +1408,13 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'Now give four program responses three tests each. The clean pass rows are (1,1,1), (1,0,1), (0,0,1) and (0,0,0). Their mean test rewards are 1, 2/3, 1/3 and 0. An independent flipped cell changes one test result. A flipped row changes all tests for one response. A flipped column corrupts one test for every response. A whole-group complement replaces every pass with a failure and every failure with a pass. These patterns can have very different realized effects despite similar marginal error rates.'
+          'Now give four program responses three tests each. The clean pass rows are (1,1,1), (1,0,1), (0,0,1) and (0,0,0). Their mean test rewards are 1, 2/'
+        }
+        <wbr />
+        {'3, 1/'}
+        <wbr />
+        {
+          '3 and 0. An independent flipped cell changes one test result. A flipped row changes all tests for one response. A flipped column corrupts one test for every response. A whole-group complement replaces every pass with a failure and every failure with a pass. These patterns can have very different realized effects despite similar marginal error rates.'
         }
       </Prose>
 
@@ -1315,7 +1442,11 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'The complete program keeps the truth labels and corruption mechanism visible, computes acceptance precision under the two-rate construction, and compares the raw/corrected and correlated group coefficients. These are finite analytic tests. They are not an estimate of GSM8K verifier error rates or a claimed universal noise-tolerance threshold. Alter the input rates or flip pattern and explain the changed denominator and coefficient before using the output.'
+          'The complete program keeps the truth labels and corruption mechanism visible, computes acceptance precision under the two-rate construction, and compares the raw/'
+        }
+        <wbr />
+        {
+          'corrected and correlated group coefficients. These are finite analytic tests, not estimates of GSM8K verifier error rates. Alter the input rates or flip pattern and explain the changed denominator and coefficient before using the output.'
         }
       </Prose>
 
@@ -1344,9 +1475,13 @@ function RLVRLesson() {
       </Prose>
 
       <Prose>
-        {
-          'Let c denote correct reasoning, a a correct answer, p_c=P(c), alpha=P(a|c) and b=P(a|not c). Then the answer-success probability is'
-        }
+        {'Let c denote correct reasoning, a a correct answer, '}
+        <InlineMath>{'p_c=P(c)'}</InlineMath>
+        {', '}
+        <InlineMath>{'\\alpha=P(a\\mid c)'}</InlineMath>
+        {' and '}
+        <InlineMath>{'b=P(a\\mid\\neg c)'}</InlineMath>
+        {'. Then the answer-success probability is'}
       </Prose>
 
       <div className="neural-equation">
@@ -1355,8 +1490,10 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'For population-standard-deviation normalization with epsilon 0, the binary answer reward has standard deviation sqrt(p_a(1−p_a)). Its conditional expected coefficients are'
+          'For population-standard-deviation normalization with epsilon 0, the binary answer reward has standard deviation '
         }
+        <InlineMath>{'\\sqrt{p_a(1-p_a)}'}</InlineMath>
+        {'. Its conditional expected coefficients are'}
       </Prose>
 
       <div className="neural-equation">
@@ -1368,14 +1505,16 @@ function RLVRLesson() {
       </div>
 
       <Prose>
+        {'Here the standard deviation is '}
+        <InlineMath>{'\\sqrt{.2275}'}</InlineMath>
         {
-          'Here the standard deviation is sqrt(.2275), giving about .943456 for correct reasoning and −.314485 for incorrect reasoning. These are expectations of the declared population-normalized coefficient. Finite groups, an estimated standard deviation and epsilon change the actual coefficients; no real response is assigned this expectation because its reasoning class is known to the model.'
+          ', giving about .943456 for correct reasoning and −.314485 for incorrect reasoning. These are expectations of the declared population-normalized coefficient. Finite groups, an estimated standard deviation and epsilon change the actual coefficients; no real response is assigned this expectation because its reasoning class is known to the model.'
         }
       </Prose>
 
       <Prose>
         {
-          "The explanatory direction depends on alpha exceeding b. If wrong reasoning reaches the right answer more often than correct reasoning in the constructed task, reversing those probabilities reverses which reasoning class gets a larger expected proxy coefficient. This is why the relationship between proxy and intended reasoning matters. It is not a proof that answer-only RL always learns reasoning, nor a measurement of a real policy's hidden reasoning quality."
+          'The explanatory direction depends on alpha exceeding b. If wrong reasoning reaches the right answer more often than correct reasoning in the constructed task, reversing those probabilities reverses which reasoning class gets a larger expected proxy coefficient. This is why the relationship between proxy and intended reasoning matters; it does not show that answer-only RL learns reasoning.'
         }
       </Prose>
 
@@ -1383,10 +1522,16 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'Evaluation should therefore count both properties when both matter. In the eight-response illustration, two answers pass and one of those two also has independently verified correct reasoning. The answer fraction is 2/8=.25. The joint correct-answer-and-reasoning fraction is 1/8=.125. The reasoning fraction '
+          'Evaluation should therefore count both properties when both matter. In the eight-response illustration, two answers pass and one of those two also has independently verified correct reasoning. The answer fraction is 2/'
         }
+        <wbr />
+        {'8=.25. The joint correct-answer-and-reasoning fraction is 1/'}
+        <wbr />
+        {'8=.125. The reasoning fraction '}
         <strong>{'among answer-passing responses'}</strong>
-        {' is 1/2=.5. Those numbers have different denominators and answer different questions.'}
+        {' is 1/'}
+        <wbr />
+        {'2=.5. Those numbers have different denominators and answer different questions.'}
       </Prose>
 
       <Prose>
@@ -1413,10 +1558,20 @@ function RLVRLesson() {
       <SelectedCorpusContext />
 
       <Prose>
-        {'The supplied records come from the official GSM8K repository at revision '}
-        <code>{'3101c7d5072418e28b9008a6636bde82a006892c'}</code>
+        {'The records come from the official GSM8K repository at revision '}
+        <code>
+          {'3101c7d5'}
+          <wbr />
+          {'072418e2'}
+          <wbr />
+          {'8b9008a6'}
+          <wbr />
+          {'636bde82'}
+          <wbr />
+          {'a006892c'}
+        </code>
         {
-          '. Before any fit, we selected the first 24 training and 12 test rows in source order whose questions occupy at most 240 UTF-8 bytes and whose final labels are integers from 0 to 99. The full questions, original solutions, source splits and source row numbers remain in '
+          '. Before any fit, we selected the first 24 training and 12 test rows in source order whose questions occupy at most 240 UTF-8 bytes and whose final labels are integers from 0 to 99. The full questions, reference solutions, source splits and source row numbers are in '
         }
         <code>{'records.json'}</code>
         {
@@ -1425,20 +1580,22 @@ function RLVRLesson() {
       </Prose>
 
       <Prose>
+        {"The first training row is Natalia's clips problem. The reference solution gives 48/"}
+        <wbr />
         {
-          "The first training row is Natalia's clips problem. The original solution gives 48/2=24 clips in May and 48+24=72 across both months. We retain that full solution for inspection, but the teacher-forced response target is only "
+          '2=24 clips in May and 48+24=72 across both months. We keep that full solution for inspection, but the teacher-forced response target is only '
         }
         <code>{'#### 72'}</code>
         {' plus EOS. The generation prompt is the complete question followed by '}
         <code>{'Give the final numeric answer as #### number.'}</code>
         {
-          ' It contains no gold answer or supplied solution. The study does not train the model to imitate the original chain of reasoning. Its 12-token generation cap would also make long derivations impossible; read its results as short final-answer behavior.'
+          ' It contains no gold answer or reference solution. The study does not train the model to imitate the reference chain of reasoning. Its 12-token generation cap would also make long derivations impossible; read its results as short final-answer behavior.'
         }
       </Prose>
 
       <Prose>
         {
-          'Source annotations can themselves contain awkward wording: one retained training question names Julie while its solution names Maila, and another question prices pounds in one currency while its prose uses dollar notation. The originals stay verbatim. A matching numeric label does not verify every name, unit or reasoning sentence in the source or generated answer.'
+          'Source annotations can themselves contain awkward wording: one selected training question names Julie while its solution names Maila, and another question prices pounds in one currency while its prose uses dollar notation. The records are kept verbatim. A matching numeric label does not verify every name, unit or reasoning sentence in the source or generated answer.'
         }
       </Prose>
 
@@ -1446,7 +1603,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'The custom policy is an actual small causal Transformer built from the exact earlier Causal Language Modeling classes. It uses 260 token addresses: raw bytes 0–255, PAD 256, EOS 257, BOS 258 and SEP 259. This vocabulary is fixed; no test text is used to fit it. A reserved token is a separate address, not the ordinary byte string that spells its label.'
+          'The custom policy is an actual small causal Transformer built from the classes of the Causal Language Modeling lesson. It uses 260 token addresses: raw bytes 0–255, PAD 256, EOS 257, BOS 258 and SEP 259. This vocabulary is fixed; no test text is used to fit it. A reserved token is a separate address, not the ordinary byte string that spells its label.'
         }
       </Prose>
 
@@ -1467,16 +1624,18 @@ function RLVRLesson() {
       <Prose>
         {''}
         <code>{'CausalAttention'}</code>
-        {' opens the Q/K/V projections, triangular softmax and weighted sum. '}
+        {' opens the Q/'}
+        <wbr />
+        {'K/'}
+        <wbr />
+        {'V projections, triangular softmax and weighted sum. '}
         <code>{'Block'}</code>
         {' opens both residual additions. '}
         <code>{'TinyLM'}</code>
-        {
-          ' opens embedding lookup, position addition and output logits. Their complete class ASTs match the earlier program, as recorded in '
-        }
+        {' opens embedding lookup, position addition and output logits. '}
         <code>{'backbone-provenance.json'}</code>
         {
-          '. Autograd and linear algebra are delegated to PyTorch; the sampling, verifier, masks, coefficients and training loop below are written explicitly. This is a scratch RLVR pipeline around a real causal architecture, not a claim to implement every tensor kernel.'
+          " shows that their class definitions match that lesson's program exactly. Autograd and linear algebra are delegated to PyTorch; the sampling, verifier, masks, coefficients and training loop below are written explicitly. This is a scratch RLVR pipeline around a real causal architecture, not a claim to implement every tensor kernel."
         }
       </Prose>
 
@@ -1484,7 +1643,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'At each scheduled rollout, the program chooses two distinct training prompts and draws four responses per prompt. It samples from the full temperature-1 distribution with no grammar filter, answer lookup or top-k truncation. It stops at a sampled EOS or the 12-token cap. Generated reserved addresses remain visible in the decoded trace; they are not silently converted into a valid numeric answer. Each response retains its prompt, IDs, sampled log probabilities, termination reason, extracted span, parsed numeric object and verifier verdict.'
+          'At each scheduled rollout, the program chooses two distinct training prompts and draws four responses per prompt. It samples from the full temperature-1 distribution with no grammar filter, answer lookup or top-k truncation. It stops at a sampled EOS or the 12-token cap. Generated reserved addresses remain visible in the decoded trace; they are not silently converted into a valid numeric answer. Each response keeps its prompt, IDs, sampled log probabilities, termination reason, extracted span, parsed numeric object and verifier verdict.'
         }
       </Prose>
 
@@ -1502,7 +1661,11 @@ function RLVRLesson() {
         {' places complete prompt and response IDs in a right-padded matrix. '}
         <code>{'score_targets'}</code>
         {
-          " shifts the targets, gathers the next-address log probabilities and returns the same response mask. The strict extraction/verdict code from the first sections remains the reward source. This interface joins data and gradients: a reward is associated with an entire sampled response, while its coefficient multiplies that response's included token scores."
+          ' shifts the targets, gathers the next-address log probabilities and returns the same response mask. The strict extraction/'
+        }
+        <wbr />
+        {
+          "verdict code from the first sections remains the reward source. This interface joins data and gradients: a reward is associated with an entire sampled response, while its coefficient multiplies that response's included token scores."
         }
       </Prose>
 
@@ -1510,7 +1673,11 @@ function RLVRLesson() {
 
       <Prose>
         {
-          "Before either GRPO update, score the sampled targets under the rollout policy and frozen warm reference without gradients. Check sampled generation scores against the same pre-update policy's batched scores. Then freeze these old scores and the group coefficients for both epochs. During each epoch, rescore the same included targets under the current trainable policy. Compute the current/old ratios, signed clipped surrogate and plain sampled k3 against the reference, reduce over tokens within each response and over responses, then differentiate and take one AdamW step."
+          "Before either GRPO update, score the sampled targets under the rollout policy and frozen warm reference without gradients. Check sampled generation scores against the same pre-update policy's batched scores. Then freeze these old scores and the group coefficients for both epochs. During each epoch, rescore the same included targets under the current trainable policy. Compute the current/"
+        }
+        <wbr />
+        {
+          'old ratios, signed clipped surrogate and plain sampled k3 against the reference, reduce over tokens within each response and over responses, then differentiate and take one AdamW step.'
         }
       </Prose>
 
@@ -1522,7 +1689,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'The selected-response SFT arm instead packs only accepted responses and takes one response-equal likelihood update when that set is nonempty. Its empty-set branch records no update. The warm-up likelihood loss pools all included response targets, whereas the later losses give each included response equal weight. The distinction is visible in their numerators and denominators.'
+          'The selected-response SFT arm instead packs only accepted responses and takes one response-equal likelihood update when that set is nonempty. Its empty-set branch makes no update. The warm-up likelihood loss pools all included response targets, whereas the later losses give each included response equal weight. The distinction is visible in their numerators and denominators.'
         }
       </Prose>
 
@@ -1534,13 +1701,25 @@ function RLVRLesson() {
         {' performs the prescribed response-target supervision. '}
         <code>{'sample_group'}</code>
         {' generates each next address from the actual network. '}
-        <code>{'group_coefficients'}</code>
+        <code>
+          {'group_'}
+          <wbr />
+          {'coefficients'}
+        </code>
         {
           ' computes prompt-local centred rewards, optionally divided by population standard deviation plus .0001. '
         }
         <code>{'grpo_update'}</code>
-        {' fixes old/reference scores and opens both epochs. '}
-        <code>{'verified_sft_update'}</code>
+        {' fixes old/'}
+        <wbr />
+        {'reference scores and opens both epochs. '}
+        <code>
+          {'verified_'}
+          <wbr />
+          {'sft_'}
+          <wbr />
+          {'update'}
+        </code>
         {' opens selection and the empty-set branch. '}
         <code>{'evaluate'}</code>
         {
@@ -1548,17 +1727,31 @@ function RLVRLesson() {
         }
       </Prose>
 
-      <Prose>{'Run the supplied files from their downloaded directory:'}</Prose>
+      <Prose>{'Run the files from their downloaded directory:'}</Prose>
 
       <CodeBlock language={'bash'}>
         {
-          "python -m venv .venv\n# Activate .venv using your shell's activation command.\npython -m pip install -r requirements.txt\npython -B tiny_causal_rlvr.py --output observations/tiny-study.json --workdir checkpoints\npython -B evaluate_rollouts.py --study observations/tiny-study.json --output observations/metrics.json"
+          "python -m venv .venv\n# Activate .venv using your shell's activation command.\npython -m pip install -r requirements.txt\npython -B tiny_causal_rlvr.py --output observations/"
         }
+        <wbr />
+        {
+          'tiny-study.json --workdir checkpoints\npython -B evaluate_rollouts.py --study observations/'
+        }
+        <wbr />
+        {'tiny-study.json --output observations/'}
+        <wbr />
+        {'metrics.json'}
       </CodeBlock>
 
       <Prose>
         {
-          'The dataset, helpers and pinned requirements are in the complete file index. Use fresh output and work directories. The journal writes raw observations before updates, retains completed warm/update/evaluation events and failures, and atomically replaces one coherent latest state containing weights, optimizer, RNG and the fixed batch context. It does not silently resume, replay or overwrite a failed scientific run. A successful check of the code is separate from a successful learning outcome, which we inspect next.'
+          'The dataset, helpers and pinned requirements are in the complete file index. Use fresh output and work directories. The journal writes raw observations before updates, keeps completed warm/'
+        }
+        <wbr />
+        {'update/'}
+        <wbr />
+        {
+          'evaluation events and failures, and atomically replaces one coherent latest state containing weights, optimizer, RNG and the fixed batch context. It does not silently resume, replay or overwrite a failed scientific run. A successful check of the code is separate from a successful learning outcome, which we inspect next.'
         }
       </Prose>
 
@@ -1574,7 +1767,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'Each of seeds 17, 29 and 43 has one 192-update warm start on the 24 training records. For that seed, the three arms begin from exact copies of those weights: group-scaled GRPO, unscaled centred GRPO and verified-sample SFT. The first divides centred rewards by population standard deviation plus .0001; the second leaves them centred but unscaled; the third retains accepted responses as supervised targets. All use the same prescribed 48 scheduled rollout batches and two prompts with four responses per prompt.'
+          'Each of seeds 17, 29 and 43 has one 192-update warm start on the 24 training records. For that seed, the three arms begin from exact copies of those weights: group-scaled GRPO, unscaled centred GRPO and verified-sample SFT. The first divides centred rewards by population standard deviation plus .0001; the second leaves them centred but unscaled; the third keeps accepted responses as supervised targets. All use the same prescribed 48 scheduled rollout batches and two prompts with four responses per prompt.'
         }
       </Prose>
 
@@ -1602,7 +1795,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'At checkpoints 0, 16, 32 and 48, every arm generates eight fresh responses for each of the 12 selected test records. Each checkpoint therefore has 96 sampled responses, and the complete study retains 3,456 evaluation responses. No test response enters a training update. The final strict answer-pass counts are:'
+          'At checkpoints 0, 16, 32 and 48, every arm generates eight fresh responses for each of the 12 selected test records. Each checkpoint therefore has 96 sampled responses, and the complete study keeps 3,456 evaluation responses. No test response enters a training update. The final strict answer-pass counts are:'
         }
       </Prose>
 
@@ -1615,21 +1808,86 @@ function RLVRLesson() {
           <>{'Verified-sample SFT'}</>,
         ]}
         rows={[
-          [<>{'17'}</>, <>{'1/96'}</>, <>{'0/96'}</>, <>{'0/96'}</>],
-          [<>{'29'}</>, <>{'0/96'}</>, <>{'0/96'}</>, <>{'0/96'}</>],
-          [<>{'43'}</>, <>{'0/96'}</>, <>{'0/96'}</>, <>{'1/96'}</>],
+          [
+            <>{'17'}</>,
+            <>
+              {'1/'}
+              <wbr />
+              {'96'}
+            </>,
+            <>
+              {'0/'}
+              <wbr />
+              {'96'}
+            </>,
+            <>
+              {'0/'}
+              <wbr />
+              {'96'}
+            </>,
+          ],
+          [
+            <>{'29'}</>,
+            <>
+              {'0/'}
+              <wbr />
+              {'96'}
+            </>,
+            <>
+              {'0/'}
+              <wbr />
+              {'96'}
+            </>,
+            <>
+              {'0/'}
+              <wbr />
+              {'96'}
+            </>,
+          ],
+          [
+            <>{'43'}</>,
+            <>
+              {'0/'}
+              <wbr />
+              {'96'}
+            </>,
+            <>
+              {'0/'}
+              <wbr />
+              {'96'}
+            </>,
+            <>
+              {'1/'}
+              <wbr />
+              {'96'}
+            </>,
+          ],
         ]}
       />
 
       <Prose>
+        {'All nine initial answer-pass counts were 0/'}
+        <wbr />
         {
-          'All nine initial answer-pass counts were 0/96. Most final counts remain zero. The two isolated passes do not establish a reliable advantage for either method. The unscaled seed-17 arm had 2/96 at the predeclared checkpoint 32 but 0/96 at the terminal checkpoint; selecting its intermediate peak would tell a different story. The lesson keeps all four checkpoints and reports the terminal results without selecting a winner.'
+          '96. Most final counts remain zero. The two isolated passes do not establish a reliable advantage for either method. The unscaled seed-17 arm had 2/'
+        }
+        <wbr />
+        {'96 at the predeclared checkpoint 32 but 0/'}
+        <wbr />
+        {
+          '96 at the terminal checkpoint; selecting its intermediate peak would tell a different story. The lesson keeps all four checkpoints and reports the terminal results without selecting a winner.'
         }
       </Prose>
 
       <Prose>
         {
-          'Inspect the complete generated strings. Some outputs match the requested final-marker format but give the wrong number; others cannot be parsed. For example, at the scaled seed-17 terminal checkpoint, 35/96 responses had a parseable final numeric span while only 1/96 matched the gold. Format acceptance and answer correctness thus reveal different limitations. These programs check final numbers, not independently verified reasoning. Low answer success is not hidden behind a falling teacher-forced loss or a rising training reward.'
+          'Inspect the complete generated strings. Some outputs match the requested final-marker format but give the wrong number; others cannot be parsed. For example, at the scaled seed-17 terminal checkpoint, 35/'
+        }
+        <wbr />
+        {'96 responses had a parseable final numeric span while only 1/'}
+        <wbr />
+        {
+          '96 matched the gold. Format acceptance and answer correctness thus reveal different limitations. These programs check final numbers, not independently verified reasoning. Low answer success is not hidden behind a falling teacher-forced loss or a rising training reward.'
         }
       </Prose>
 
@@ -1649,7 +1907,7 @@ function RLVRLesson() {
         }
         <code>{'summarize'}</code>
         {
-          ' keeps every arm, checkpoint and work denominator. It computes descriptive statistics from the retained JSON without training or regenerating any sample. Changing a parser contract would produce a different measurement, so the contract is part of the result rather than an afterthought.'
+          ' keeps every arm, checkpoint and work denominator. It computes descriptive statistics from the saved JSON without training or regenerating any sample. Changing a parser contract would produce a different measurement, so the contract is part of the result rather than an afterthought.'
         }
       </Prose>
 
@@ -1666,9 +1924,23 @@ function RLVRLesson() {
 
       <Prose>
         {'The pretrained route opens '}
-        <code>{'google/flan-t5-small'}</code>
+        <code>
+          {'google/'}
+          <wbr />
+          {'flan-t5-small'}
+        </code>
         {' at exact revision '}
-        <code>{'0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab'}</code>
+        <code>
+          {'0fc9ddf7'}
+          <wbr />
+          {'8a1e988d'}
+          <wbr />
+          {'ac52e2da'}
+          <wbr />
+          {'c162b0ed'}
+          <wbr />
+          {'e4fd74ab'}
+        </code>
         {
           ' from a local cache. It feeds each complete selected test question and the same final-marker instruction to the ordinary tokenizer and encoder-decoder model, then generates greedily with a maximum of 64 new decoder tokens. It does not fit or adapt that checkpoint.'
         }
@@ -1685,8 +1957,10 @@ function RLVRLesson() {
         <code>{'20'}</code>
         {'. Every strict verifier verdict says '}
         <code>{'missing final marker'}</code>
+        {', giving 0/'}
+        <wbr />
         {
-          ', giving 0/12 under this declared contract. The displayed strings also differ from their corresponding gold numbers. We preserve the actual responses and do not manufacture reasoning explanations or retry with a more favorable prompt.'
+          '12 under this declared contract. The displayed strings also differ from their corresponding gold numbers. We preserve the actual responses and do not manufacture reasoning explanations or retry with a more favorable prompt.'
         }
       </Prose>
 
@@ -1694,7 +1968,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'After installing the supplied requirements, run this acquisition command from the program directory. It uses the network to place the '
+          'After installing the requirements, run this acquisition command from the program directory. It uses the network to place the '
         }
         <strong>{'exact'}</strong>
         {' named revision in the Hugging Face cache rooted at '}
@@ -1704,14 +1978,26 @@ function RLVRLesson() {
 
       <CodeBlock language={'bash'}>
         {
-          "python -c \"from huggingface_hub import snapshot_download; snapshot_download(repo_id='google/flan-t5-small', revision='0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab', cache_dir='model-cache')\"\npython -B hf_eval_math.py --cache model-cache --output observations/flan.json"
+          'python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id=\'google/'
         }
+        <wbr />
+        {
+          "flan-t5-small', revision='0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab', cache_dir='model-cache')\"\npython -B hf_eval_math.py --cache model-cache --output observations/"
+        }
+        <wbr />
+        {'flan.json'}
       </CodeBlock>
 
       <Prose>
         {''}
-        <code>{'snapshot_download'}</code>
-        {' creates the repository/revision cache layout; pass that same '}
+        <code>
+          {'snapshot_'}
+          <wbr />
+          {'download'}
+        </code>
+        {' creates the repository/'}
+        <wbr />
+        {'revision cache layout; pass that same '}
         <code>{'model-cache'}</code>
         {' root to '}
         <code>{'--cache'}</code>
@@ -1726,7 +2012,15 @@ function RLVRLesson() {
         {
           ' explains this ordinary-tool operation. Acquisition downloads files but does not generate answers or fit a model. The second command opens only the local cache and evaluates the twelve tasks. Its '
         }
-        <code>{'local_files_only=True'}</code>
+        <code>
+          {'local_'}
+          <wbr />
+          {'files_'}
+          <wbr />
+          {'only='}
+          <wbr />
+          {'True'}
+        </code>
         {' makes a missing cache an error, rather than downloading a different revision.'}
       </Prose>
 
@@ -1748,13 +2042,35 @@ function RLVRLesson() {
 
       <Prose>
         {'The options define the calculation: '}
-        <code>{'loss_type="grpo"'}</code>
+        <code>
+          {'loss_'}
+          <wbr />
+          {'type='}
+          <wbr />
+          {'"grpo"'}
+        </code>
         {
           ', group reward scaling, token ratios, beta .02, symmetric clipping .2, no truncation masking and '
         }
-        <code>{'use_bias_correction_kl=False'}</code>
+        <code>
+          {'use_'}
+          <wbr />
+          {'bias_'}
+          <wbr />
+          {'correction_'}
+          <wbr />
+          {'kl='}
+          <wbr />
+          {'False'}
+        </code>
         {'. '}
-        <code>{'disable_dropout=True'}</code>
+        <code>
+          {'disable_'}
+          <wbr />
+          {'dropout='}
+          <wbr />
+          {'True'}
+        </code>
         {
           ' makes the declared dropout-free comparison explicit. Full-support temperature-1 generation and the 12-token cap match the stated sampling contract. Pinned TRL uses sample standard deviation plus .0001 here, whereas the custom group formula uses population standard deviation. Calling both routes "GRPO" does not eliminate that difference.'
         }
@@ -1788,11 +2104,11 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'In the actual sampled native group, all four rewards were zero. The native loss was zero; the explicit loss was approximately −7.2377×10^-11. Their maximum gradient difference was 2.44964×10^-9, within the declared loss and gradient guards. Nevertheless the native and explicit AdamW parameter steps '
+          'In the actual sampled native group, all four rewards were zero. The native loss was zero; the explicit loss was approximately −7.2377×10⁻¹¹. Their largest gradient difference was 2.44964×10⁻⁹, within the loss and gradient tolerances. Yet the native and explicit AdamW parameter steps '
         }
-        <strong>{'failed'}</strong>
+        <strong>{'differed'}</strong>
         {
-          ' the original equality guard: the maximum parameter difference was 9.83812×10^-5, above its 5×10^-5 threshold.'
+          ': the largest parameter difference was 9.83812×10⁻⁵, above the 5×10⁻⁵ tolerance for equal updates.'
         }
       </Prose>
 
@@ -1818,21 +2134,25 @@ function RLVRLesson() {
 
       <Prose>
         {
-          "At learning rate .0005, epsilon 10^-8 and gradient about 2.44964×10^-9, that displacement is about 9.83820×10^-5. A tiny gradient mismatch can thus produce a visible parameter mismatch near the optimizer's epsilon scale. Agreement of losses and gradients within tolerance did not guarantee agreement of the resulting updates. The failed comparison remains failed; its threshold was not relaxed and the training step was not replayed."
+          "At learning rate .0005, epsilon 10⁻⁸ and gradient about 2.44964×10⁻⁹, that displacement is about 9.83820×10⁻⁵. A tiny gradient mismatch can thus produce a visible parameter mismatch near the optimizer's epsilon scale. Agreement of losses and gradients within tolerance did not guarantee agreement of the resulting updates. The check is reported as a failure; its tolerance was not loosened."
         }
       </Prose>
 
       <Prose>
-        {'Each saved step was subsequently checked against '}
+        {'Each step can also be checked against '}
         <strong>{'its own'}</strong>
         {
-          ' retained first moments, second moments, initial weights and optimizer settings. The native analytical parameter error was zero; the explicit maximum error was 5.82077×10^-11 within a declared arithmetic-rounding allowance. An absent native post-zero_grad gradient was explicitly inferred from its first moment, not relabelled an independently retained backward-gradient observation. This establishes own-step arithmetic consistency, not native/explicit update equality.'
+          " first moments, second moments, initial weights and optimizer settings. The native step's analytical parameter error was zero; the explicit step's largest error was 5.82077×10⁻¹¹, within rounding. The native gradient after "
+        }
+        <code>{'zero_grad'}</code>
+        {
+          ' was not logged, so it is inferred from the first moment rather than observed directly. Each step agreeing with its own arithmetic shows internal consistency, not that the two updates are equal.'
         }
       </Prose>
 
       <Prose>
         {
-          "The original program's last mixed-coefficient fixture had not been reached. After prospective review, a separate continuation restored the retained native state and batch and executed only that fixture for the first time. It assigned the declared coefficients (1,−1,1,−1) to those same generated addresses; these were not observed verifier outcomes. Both fixture losses were zero and their maximum gradient difference was 2.98023×10^-7. It took no optimizer step, generated no response and left native/reference parameters unchanged. The zero forward mean hides nonzero signed gradient paths, which is exactly why the fixture is useful alongside the homogeneous sampled group."
+          'A second comparison assigns constructed coefficients (1,−1,1,−1) to the same four generated responses; these are not verifier outcomes. Both losses were zero and their largest gradient difference was 2.98023×10⁻⁷. It takes no optimizer step, generates no response and leaves the native and reference weights unchanged. The zero mean loss hides nonzero signed gradient paths, which is why this comparison is useful beside the all-zero sampled group.'
         }
       </Prose>
 
@@ -1843,18 +2163,22 @@ function RLVRLesson() {
       <Prose>
         {''}
         <code>{'explicit_loss'}</code>
-        {
-          ' opens causal gathering, current/old token ratios, signed clipping and plain k3. The maintained '
-        }
+        {' opens causal gathering, current/'}
+        <wbr />
+        {'old token ratios, signed clipping and plain k3. The maintained '}
         <code>{'_compute_loss'}</code>
         {
-          ' supplies the library comparison. The complete updated runnable example reports cross-implementation equality separately from the own-step audit; neither property is implied by the other. The historical failure and separately source-bound continuation remain distinct observations. Reading retained rows requires care too: the trainer may shuffle a captured generation batch before computing loss. The updated program logs actual loss inputs and matches exact token/mask rows, consuming identical duplicates once. A numerical row correspondence inferred for the old trace is qualified as inference, not a logged permutation.'
+          ' provides the library side of the comparison. The program reports update equality separately from the own-step audit; neither implies the other. Reading saved rows needs care too: the trainer may shuffle a captured generation batch before computing the loss. '
+        }
+        <code>{'trl_bridge.py'}</code>
+        {
+          ' logs the actual loss inputs and matches rows by exact token and mask, using identical duplicates once. The loss inputs of the run shown above were not logged, so its row order is inferred from the saved scores and is labelled as inferred.'
         }
       </Prose>
 
       <Prose>
         {
-          'The shared journal helper records raw operands and measured discrepancies before guards and coherent state at actual boundaries. That makes a failed comparison useful evidence rather than a missing final JSON. It never grants permission to silently replay a failed stage.'
+          'The shared journal helper writes raw operands and measured differences before each check, and a coherent state at each boundary, so a failed comparison still leaves evidence to inspect instead of a missing result file. It never reruns a failed stage silently.'
         }
       </Prose>
 
@@ -1862,10 +2186,16 @@ function RLVRLesson() {
 
       <Prose>
         {'Finally, ordinary mathematical checking has its own contract. The earlier '}
-        <code>{'math_verify_bridge.py'}</code>
-        {
-          " calls the actual Math-Verify parser/verifier and TRL's accuracy reward on declared finite cases. Missing gold can return "
-        }
+        <code>
+          {'math_'}
+          <wbr />
+          {'verify_'}
+          <wbr />
+          {'bridge.py'}
+        </code>
+        {' calls the actual Math-Verify parser/'}
+        <wbr />
+        {"verifier and TRL's accuracy reward on declared finite cases. Missing gold can return "}
         <code>{'None'}</code>
         {
           ', different extraction conventions can change the accepted object, and a reasoning delimiter does not prove the text preceding it. These are tool behaviors to inspect, not interchangeable substitutes for the strict final-marker checker.'
@@ -1877,7 +2207,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'Once outputs are retained, the next question is which event a reported score counts. An answer-pass fraction, any-success probability, vote and reasoning assessment are distinct measurements even when they use the same responses.'
+          'Once outputs are saved, the next question is which event a reported score counts. An answer-pass fraction, any-success probability, vote and reasoning assessment are distinct measurements even when they use the same responses.'
         }
       </Prose>
 
@@ -1893,7 +2223,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'Suppose a retained set has n=8 complete responses and c=2 answer passes. If we choose a subset of k=4 uniformly without replacement from those eight, the chance that it contains at least one pass is'
+          'Suppose a set of n=8 complete responses has c=2 answer passes. If we choose a subset of k=4 uniformly without replacement from those eight, the chance that it contains at least one pass is'
         }
       </Prose>
 
@@ -1905,13 +2235,23 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'The failure subsets select four of the six failures: C(6,4)=15. There are C(8,4)=70 total subsets, so the result is 1−15/70=11/14, approximately .785714. This is the familiar pass@k estimator computed from a retained response set, under its sampling assumptions. It differs from the known-IID probability 1−(1−p)^4=.68359375 at true p=.25. An observed count c/n=.25 is not a known population success probability.'
+          'The failure subsets select four of the six failures: C(6,4)=15. There are C(8,4)=70 total subsets, so the result is 1 − 15/'
         }
+        <wbr />
+        {'70 = 11/'}
+        <wbr />
+        {
+          '14, approximately .785714. This is the familiar pass@k estimator computed from a saved response set, under its sampling assumptions. It differs from the known-IID probability '
+        }
+        <InlineMath>{'1-(1-p)^4=.68359375'}</InlineMath>
+        {' at true p=.25. An observed count c/'}
+        <wbr />
+        {'n=.25 is not a known population success probability.'}
       </Prose>
 
       <Prose>
         {
-          'If k>n, the retained-set estimator is unavailable. If n=8 and c=0, it is zero for admissible k; if n−c<k, it is one because every such subset contains a pass. In our terminal scaled seed-17 record with one success among eight, its pass@4 estimate is .5. Averaging that value with eleven zero-record estimates gives .0416667 across the twelve selected records, not a per-response answer-pass fraction of .0416667.'
+          'If k>n, this estimator is unavailable. If n=8 and c=0, it is zero for admissible k; if n−c<k, it is one because every such subset contains a pass. In our terminal scaled seed-17 record with one success among eight, its pass@4 estimate is .5. Averaging that value with eleven zero-record estimates gives .0416667 across the twelve selected records, not a per-response answer-pass fraction of .0416667.'
         }
       </Prose>
 
@@ -1938,8 +2278,10 @@ function RLVRLesson() {
       <Prose>
         {'DeepSeekMath introduces GRPO in a recipe that actually uses a '}
         <strong>{'learned reward model'}</strong>
+        {', trained from rule-based judgments. Its reward-model training and later reference/'}
+        <wbr />
         {
-          ', trained from rule-based judgments. Its reward-model training and later reference/reward refresh choices should not be relabelled a deterministic rule-only R1-Zero loop. The mathematical derivation is useful for the group objective and sampled KL treatment; a shared objective name does not establish the same feedback source. '
+          'reward refresh choices should not be relabelled a deterministic rule-only R1-Zero loop. The mathematical derivation is useful for the group objective and sampled KL treatment; a shared objective name does not establish the same feedback source. '
         }
         <a href={'https://arxiv.org/html/2402.03300v2'}>
           {'DeepSeekMath, section 4 and Appendix A'}
@@ -1949,7 +2291,11 @@ function RLVRLesson() {
 
       <Prose>
         {
-          "The January DeepSeek-R1 report distinguishes rule-reward R1-Zero from the full multi-stage R1 pipeline. The latter includes cold-start SFT, reasoning RL, rejection-sampled/nonreasoning SFT and later general-domain learned feedback. Its distilled models' SFT results do not mean each distilled model received the same RL procedure. January R1-Zero reports AIME pass@1 rising from 15.6 to 71.0 and a final consensus@64 result of 86.7; its evolving Figure 2 curve uses a different 16-response evaluation description. Those protocols should not be merged into one sampling denominator. "
+          'The January DeepSeek-R1 report distinguishes rule-reward R1-Zero from the full multi-stage R1 pipeline. The latter includes cold-start SFT, reasoning RL, rejection-sampled/'
+        }
+        <wbr />
+        {
+          "nonreasoning SFT and later general-domain learned feedback. Its distilled models' SFT results do not mean each distilled model received the same RL procedure. January R1-Zero reports AIME pass@1 rising from 15.6 to 71.0 and a final consensus@64 result of 86.7; its evolving Figure 2 curve uses a different 16-response evaluation description. Those protocols should not be merged into one sampling denominator. "
         }
         <a href={'https://arxiv.org/html/2501.12948v1'}>{'DeepSeek-R1, January v1'}</a>
         {'.'}
@@ -1967,14 +2313,14 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'The pinned Open-R1 README describes a historical reproduction effort, marks its distillation step complete and says the repository is no longer maintained, pointing training users toward TRL. A roadmap is not evidence that every planned R1 stage was reproduced. The installed source inspected in this lesson is TRL v1.14.2, whose current loss default differs from original GRPO, so the native example declares its options explicitly. '
+          "The pinned Open-R1 README describes a reproduction effort, marks its distillation step complete and says the repository is no longer maintained, pointing training users toward TRL. A roadmap is not evidence that every planned R1 stage was reproduced. The installed source inspected in this lesson is TRL v1.14.2, whose current loss default differs from the GRPO paper's loss, so the native example declares its options explicitly. "
         }
         <a
           href={
             'https://github.com/huggingface/open-r1/tree/5b6ff22b3fb7aa069c54866e517f39dfc3160e09'
           }
         >
-          {'Open-R1 at the retained revision'}
+          {'Open-R1 at the pinned revision'}
         </a>
         {', '}
         <a href={'https://github.com/huggingface/trl/tree/v1.14.2'}>{'TRL v1.14.2'}</a>
@@ -1985,7 +2331,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'A work ledger helps keep these comparisons concrete. Our three custom warm runs use 576 updates and 3,456 drawn training rows, with 26,770 included response-target positions across their teacher-forced batches. The later arms use 864 prompt groups, 3,456 generated training responses and 28,537 generated tokens; their 670 actual optimizer updates exclude the 50 skipped SFT rollouts. Evaluation adds 3,456 fresh sampled responses. The separate native architecture adds 64 warm updates and one native optimizer update; its explicit twin step is comparison arithmetic and is counted separately from a training arm. The later fixture adds no optimizer update. Flan adds twelve greedy responses with decoder-start positions excluded from new-token counts.'
+          'A work ledger helps keep these comparisons concrete. Our three custom warm runs use 576 updates and 3,456 drawn training rows, with 26,770 included response-target positions across their teacher-forced batches. The later arms use 864 prompt groups, 3,456 generated training responses and 28,537 generated tokens; their 670 actual optimizer updates exclude the 50 skipped SFT rollouts. Evaluation adds 3,456 fresh sampled responses. The separate native architecture adds 64 warm updates and one native optimizer update; its explicit twin step is comparison arithmetic and is counted separately from a training arm. The constructed ±1 coefficient check adds no optimizer update. Flan adds twelve greedy responses with decoder-start positions excluded from new-token counts.'
         }
       </Prose>
 
@@ -2011,7 +2357,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          'The next DAPO topic examines specific sampling, clipping, length and reduction choices once this task–reward–sampling–update contract is explicit. Carry the original response identities and denominators forward; changing a mechanism should change a named operation that the learner can trace.'
+          'The next DAPO topic examines specific sampling, clipping, length and reduction choices once this task–reward–sampling–update contract is explicit. Carry the response identities and denominators forward; changing a mechanism should change a named operation that the learner can trace.'
         }
       </Prose>
 
@@ -2019,7 +2365,7 @@ function RLVRLesson() {
 
       <Prose>
         {
-          "The complete staged runner checks source/package/data identities and only reuses a previously successful stage when its result and dependencies still match. A changed source or failed status is an explicit stop. The retained study's original driver stopped at the native equality failure; the descriptive metrics stage was then first invoked separately on the already complete custom study. A later approved fixture receipt does not rewrite that original failure or turn an isolated metrics report into a claim that the entire driver passed."
+          'The staged runner checks source, package and data identities and reuses an earlier successful stage only when its result and dependencies still match. A changed source or a failed status stops it. In the run shown in this lesson it stopped at the native update check above; the metrics stage was run on its own afterwards from the completed custom study, so its report covers only that stage.'
         }
       </Prose>
       <Old ids={['11-self-check-exercises']} />
@@ -2031,9 +2377,9 @@ function RLVRLesson() {
           }
           <a href={'/learn/examples/rlvr/FILES.md'}>{'file index'}</a>
           {' links the complete programs and the '}
-          <a href={'/learn/examples/rlvr/rlvr-observations.zip'}>{'recorded outputs'}</a>
+          <a href={'/learn/examples/rlvr/rlvr-observations.zip'}>{'saved outputs'}</a>
           {
-            ' used for the inspection tasks. Extract the latter into a separate directory; its failed native status and isolated metrics report retain their distinct roles.'
+            " used for the inspection tasks. Extract the outputs into a separate directory. The native stage's status there is a failure, and the metrics report covers only the separately run metrics stage."
           }
         </Prose>
         <section className="rlvr-practice" data-lesson-exercise>
@@ -2041,11 +2387,19 @@ function RLVRLesson() {
 
           <Prose>
             {'Gold is '}
-            <code>{'3/4'}</code>
+            <code>
+              {'3/'}
+              <wbr />
+              {'4'}
+            </code>
             {'. Compare the strict final-marker verdicts for '}
             <code>{'#### .750'}</code>
             {' and '}
-            <code>{'#### 3/4 kg'}</code>
+            <code>
+              {'#### 3/'}
+              <wbr />
+              {'4 kg'}
+            </code>
             {'. What changes if the gold is unavailable?'}
           </Prose>
           <details>
@@ -2059,13 +2413,15 @@ function RLVRLesson() {
           <details>
             <summary>Worked solution</summary>
             <Prose>
-              {
-                ' Decimal .750 becomes the exact fraction 3/4, so the first response is accepted. The second suffix includes '
-              }
+              {' Decimal .750 becomes the exact fraction 3/'}
+              <wbr />
+              {'4, so the first response is accepted. The second suffix includes '}
               <code>{'kg'}</code>
               {
-                ', lies outside the declared numeric grammar and is rejected. If gold is unavailable, both receive unknown acceptance/reward under '
+                ', lies outside the declared numeric grammar and is rejected. If gold is unavailable, both receive unknown acceptance/'
               }
+              <wbr />
+              {'reward under '}
               <code>{'final_verdict'}</code>
               {
                 ', even though the parser can still expose the first numeric object and the second extraction failure. Adding unit handling would be a new answer contract, not merely a different reward weight.'
@@ -2105,7 +2461,7 @@ function RLVRLesson() {
               {' returns 3, but '}
               <code>{'x*y'}</code>
               {
-                ' returns 2. The product agreed with the original two tests without implementing addition for all integer pairs. A finite pass therefore established only the checked instances; it supplied no universal equivalence proof.'
+                ' returns 2. The product agreed with those two tests without implementing addition for all integer pairs. A finite pass therefore established only the checked instances; it gave no universal equivalence proof.'
               }
             </Prose>
           </details>
@@ -2114,9 +2470,9 @@ function RLVRLesson() {
           <H3>{'3. Reconstruct a nested conjunction proof'}</H3>
 
           <Prose>
-            {
-              'Construct a proof of P∧(Q∧R)→(R∧P) using only assumption, conjunction elimination/introduction and implication introduction. Explain where h is valid.'
-            }
+            {'Construct a proof of P∧(Q∧R)→(R∧P) using only assumption, conjunction elimination/'}
+            <wbr />
+            {'introduction and implication introduction. Explain where h is valid.'}
           </Prose>
           <details>
             <summary>Hint</summary>
@@ -2150,11 +2506,25 @@ function RLVRLesson() {
 
           <Prose>
             {'A packed row is '}
-            <code>{'[BOS,65,SEP,35,EOS,PAD]'}</code>
-            {'. The prompt is the first three IDs and the response is '}
-            <code>{'[35,EOS]'}</code>
+            <code>
+              {'[BOS,'}
+              <wbr />
+              {'70,'}
+              <wbr />
+              {'52,'}
+              <wbr />
+              {'49,'}
+              <wbr />
+              {'EOS,'}
+              <wbr />
+              {'PAD,'}
+              <wbr />
+              {'PAD]'}
+            </code>
+            {'. The prompt is the first two IDs and the response is '}
+            <code>{'[52,49,EOS]'}</code>
             {
-              '. Which shifted prediction positions contribute to the response loss? Their target probabilities are .25 and .5; find the response mean log probability.'
+              ". Which shifted prediction positions contribute to the response loss? The three response targets have probabilities .4, .5 and .8; find the response's mean log probability."
             }
           </Prose>
           <details>
@@ -2169,11 +2539,29 @@ function RLVRLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                ' Target positions 3 and 4 are predicted by positions 2 and 3. The mask over the five shifted targets is '
+                ' Target positions 2, 3 and 4 are predicted by positions 1, 2 and 3. Over the six shifted targets at positions 1–6 the mask is '
               }
-              <code>{'[False,False,True,True,False]'}</code>
+              <code>
+                {'[False,'}
+                <wbr />
+                {'True,'}
+                <wbr />
+                {'True,'}
+                <wbr />
+                {'True,'}
+                <wbr />
+                {'False,'}
+                <wbr />
+                {'False]'}
+              </code>
               {
-                '. Its included target IDs are 35 and EOS. The mean log probability is (log .25+log .5)/2=log(.125)/2≈−1.039720771. The prompt targets and PAD contribute nothing to this response loss. Removing EOS would change both its target set and denominator.'
+                ', so the included target IDs are 52, 49 and EOS. The mean log probability is (log .4 + log .5 + log .8)/'
+              }
+              <wbr />
+              {'3 = log(.16)/'}
+              <wbr />
+              {
+                '3 ≈ −.610860488. The prompt target at position 1 and the two PAD targets contribute nothing to this response loss. Removing EOS would change both the target set and the denominator.'
               }
             </Prose>
           </details>
@@ -2199,14 +2587,36 @@ function RLVRLesson() {
           <details>
             <summary>Worked solution</summary>
             <Prose>
-              {
-                ' The mean is .2 and deviations are .8,−.2,−.2,−.2,−.2. Population variance is .8/5=.16, so its standard deviation is .4. Sample variance is .8/4=.2, so its standard deviation is sqrt(.2). Population-normalized coefficients are '
-              }
-              <code>{'(2,−.5,−.5,−.5,−.5)'}</code>
+              {' The mean is .2 and deviations are .8,−.2,−.2,−.2,−.2. Population variance is .8/'}
+              <wbr />
+              {'5=.16, so its standard deviation is .4. Sample variance is .8/'}
+              <wbr />
+              {'4=.2, so its standard deviation is '}
+              <InlineMath>{'\\sqrt{.2}'}</InlineMath>
+              {'. Population-normalized coefficients are '}
+              <code>
+                {'(2,'}
+                <wbr />
+                {'−.5,'}
+                <wbr />
+                {'−.5,'}
+                <wbr />
+                {'−.5,'}
+                <wbr />
+                {'−.5)'}
+              </code>
               {'. Sample-normalized coefficients are approximately '}
-              <code>{'(1.788854,−.447214,−.447214,−.447214,−.447214)'}</code>
+              <code>{'(1.788854, −.447214, −.447214, −.447214, −.447214)'}</code>
               {
-                ". With .0001 added to the respective denominator, population coefficients become .8/(.4+.0001) and −.2/(.4+.0001), approximately 1.999500125 and −.499875031. The sample route uses sqrt(.2)+.0001 instead. A library's named group scaling needs this convention to specify the actual magnitude."
+                '. With .0001 added to the respective denominator, population coefficients become .8/'
+              }
+              <wbr />
+              {'(.4+.0001) and −.2/'}
+              <wbr />
+              {'(.4+.0001), approximately 1.999500125 and −.499875031. The sample route uses '}
+              <InlineMath>{'\\sqrt{.2}+.0001'}</InlineMath>
+              {
+                " instead. A library's named group scaling needs this convention to specify the actual magnitude."
               }
             </Prose>
           </details>
@@ -2216,23 +2626,29 @@ function RLVRLesson() {
 
           <Prose>
             {
-              'For five IID Bernoulli responses with success probability .4 and a Bernoulli logit policy, find the expected unstandardized score gradient after same-group centering and after a leave-one-out baseline.'
+              'For six IID Bernoulli responses with success probability .38 and a Bernoulli logit policy, find the expected unstandardized score gradient after same-group centering and after a leave-one-out baseline.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
               {
-                ' The exact return derivative is p(1−p); same-group centering introduces the factor 1−1/G under these assumptions.'
+                ' The exact return derivative is p(1−p); same-group centering introduces the factor 1−1/'
               }
+              <wbr />
+              {'G under these assumptions.'}
             </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
+              {' The return derivative is .38×.62 = .2356. Same-group centering produces (1−1/'}
+              <wbr />
               {
-                ' The return derivative is .4×.6=.24. Same-group centering produces (1−1/5)×.24=.192. A leave-one-out baseline removes the self-contribution and gives .24. This statement is about an unstandardized expected score gradient under IID draws. Dividing by a random group standard deviation, clipping or running AdamW creates a different estimator/update and is not covered by this particular factor identity.'
+                '6)×.2356 ≈ .196333. A leave-one-out baseline removes the self-contribution and gives .2356. This statement is about an unstandardized expected score gradient under IID draws. Dividing by a random group standard deviation, clipping or running AdamW creates a different estimator/'
               }
+              <wbr />
+              {'update and is not covered by this particular factor identity.'}
             </Prose>
           </details>
         </section>
@@ -2273,31 +2689,53 @@ function RLVRLesson() {
           <H3>{'8. Keep forward and reverse KL distinct'}</H3>
 
           <Prose>
-            {'Current p=(.6,.4) and reference q=(.3,.7). Compute both directed KL values. For '}
-            <InlineMath>{'p_1=\\operatorname{sigmoid}(\\theta)'}</InlineMath>
-            {', compare the derivatives with respect to theta.'}
+            {
+              'Three actions have current probabilities p = (.5, .3, .2), a softmax of logits z, and reference q = (.22, .28, .5). Compute both directed KL values, '
+            }
+            <InlineMath>{'D_{\\rm KL}(p\\|q)'}</InlineMath>
+            {' and '}
+            <InlineMath>{'D_{\\rm KL}(q\\|p)'}</InlineMath>
+            {', and their derivatives with respect to the first logit '}
+            <InlineMath>{'z_1'}</InlineMath>
+            {'.'}
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
+              {' For a softmax, '}
+              <InlineMath>{'\\partial p_a/\\partial z_1=p_a(\\delta_{a1}-p_1)'}</InlineMath>
               {
-                ' Forward KL differentiates its changing p weights as well as their logs; reverse KL has fixed q weights.'
+                '. Forward KL differentiates its changing p weights as well as their logs; reverse KL has fixed q weights, so only '
               }
+              <InlineMath>{'\\log p'}</InlineMath>
+              {' changes.'}
             </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {' Forward KL is '}
-              <InlineMath>{'.6\\log 2+.4\\log(4/7)\\approx .192041993'}</InlineMath>
+              <InlineMath>
+                {'.5\\log(.5/.22)+.3\\log(.3/.28)+.2\\log .4\\approx .247929991'}
+              </InlineMath>
               {'. Reverse KL is '}
-              <InlineMath>{'.3\\log(.5)+.7\\log(1.75)\\approx .183786897'}</InlineMath>
-              {'. The forward derivative is '}
-              <InlineMath>{'.6\\times .4\\times\\log 3.5\\approx .300663112'}</InlineMath>
+              <InlineMath>
+                {'.22\\log(.22/.5)+.28\\log(.28/.3)+.5\\log 2.5\\approx .258211640'}
+              </InlineMath>
+              {'. Differentiating the forward sum gives '}
+              <InlineMath>
+                {
+                  '\\sum_a p_a(\\delta_{a1}-p_1)(\\log(p_a/q_a)+1)=p_1(\\log(p_1/q_1)-D_{\\rm KL}(p\\|q))'
+                }
+              </InlineMath>
+              {', which is '}
+              <InlineMath>{'.5(\\log(.5/.22)-.247929991)\\approx .286525280'}</InlineMath>
               {'. The reverse derivative is '}
-              <InlineMath>{'p_1-q_1=.3'}</InlineMath>
+              <InlineMath>{'-\\sum_a q_a(\\delta_{a1}-p_1)=p_1-q_1=.28'}</InlineMath>
+              {'. These close numbers come from different objectives; '}
+              <InlineMath>{'p_1-q_1'}</InlineMath>
               {
-                '. These close numbers arise from different objectives; a derivative p−q cannot be substituted for the policy-to-reference KL derivative merely because it looks similar.'
+                ' cannot stand in for the policy-to-reference KL derivative merely because it looks similar.'
               }
             </Prose>
           </details>
@@ -2307,18 +2745,32 @@ function RLVRLesson() {
 
           <Prose>
             {
-              'With IID pass probability .8 and group size 5, calculate all-failure, all-success, any-success and mixed-group probabilities.'
+              'With IID pass probability .8 and group size 7, calculate all-failure, all-success, any-success and mixed-group probabilities.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{' The disjoint all-failure/mixed/all-success events sum to one.'}</Prose>
+            <Prose>
+              {' The disjoint all-failure/'}
+              <wbr />
+              {'mixed/'}
+              <wbr />
+              {'all-success events sum to one.'}
+            </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
+              {' All-failure has probability '}
+              <InlineMath>{'.2^7=.0000128'}</InlineMath>
+              {', all-success has probability '}
+              <InlineMath>{'.8^7=.2097152'}</InlineMath>
+              {', and any-success has probability '}
+              <InlineMath>{'1-.0000128=.9999872'}</InlineMath>
+              {'. Mixed-group probability is '}
+              <InlineMath>{'1-.0000128-.2097152=.790272'}</InlineMath>
               {
-                ' All-failure has probability .2^5=.00032, all-success has probability .8^5=.32768, and any-success has probability 1−.00032=.99968. Mixed-group probability is 1−.00032−.32768=.672. Almost certain availability of a success is not the same event as availability of a centred reward contrast. Correlated response draws would need a different probability model.'
+                '. Almost certain availability of a success is not the same event as availability of a centred reward contrast. Correlated response draws would need a different probability model.'
               }
             </Prose>
           </details>
@@ -2328,20 +2780,24 @@ function RLVRLesson() {
 
           <Prose>
             {
-              'True-success prevalence is .3, false-positive rate .2 and false-negative rate .1. Find noisy acceptance probability, acceptance precision and the two backward- corrected observed rewards.'
+              'True-success prevalence is .3, false-positive rate .12 and false-negative rate .08. Find noisy acceptance probability, acceptance precision and the two backward- corrected observed rewards.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
-              {' Accepted true successes have mass .3×.9; accepted failures have mass .7×.2.'}
+              {' Accepted true successes have mass .3×.92; accepted failures have mass .7×.12.'}
             </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
+              {' Acceptance probability is .276 + .084 = .36 and precision is .276/'}
+              <wbr />
+              {'.36 = 23/'}
+              <wbr />
               {
-                " Acceptance probability is .27+.14=.41 and precision is .27/.41=27/41≈.658536585. Correction divides observed reward minus .2 by 1−.2−.1=.7. Observed 0 becomes −2/7 and observed 1 becomes 8/7. Conditional on true failure, the corrected expectation is .2×8/7+.8×(−2/7)=0; conditional on true success it is .9×8/7+.1×(−2/7)=1. The rates must actually be known and class-conditional for these equalities to apply. They are not supplied by a noisy verifier's own decisions."
+                "30 ≈ .766666667. Correction divides observed reward minus .12 by 1 − .12 − .08 = .8. Observed 0 becomes −.15 and observed 1 becomes 1.1. Conditional on true failure, the corrected expectation is .12×1.1 + .88×(−.15) = 0; conditional on true success it is .92×1.1 + .08×(−.15) = 1. The rates must actually be known and class-conditional for these equalities to apply. A noisy verifier's own decisions do not reveal them."
               }
             </Prose>
           </details>
@@ -2355,7 +2811,7 @@ function RLVRLesson() {
             {' and '}
             <code>{'(0,1,0)'}</code>
             {
-              '. Reward is mean test pass. Complement the middle column for both, then separately complement the entire original grid. What happens to centred normalized coefficients at epsilon 0?'
+              '. Reward is mean test pass. Complement the middle column for both, then separately complement the entire clean grid. What happens to centred normalized coefficients at epsilon 0?'
             }
           </Prose>
           <details>
@@ -2369,17 +2825,31 @@ function RLVRLesson() {
           <details>
             <summary>Worked solution</summary>
             <Prose>
-              {
-                ' Clean rewards are 2/3 and 1/3, mean 1/2, deviations ±1/6 and population standard deviation 1/6, giving coefficients '
-              }
+              {' Clean rewards are 2/'}
+              <wbr />
+              {'3 and 1/'}
+              <wbr />
+              {'3, mean 1/'}
+              <wbr />
+              {'2, deviations ±1/'}
+              <wbr />
+              {'6 and population standard deviation 1/'}
+              <wbr />
+              {'6, giving coefficients '}
               <code>{'(1,−1)'}</code>
-              {
-                '. Complementing the middle column yields rewards 1/3 and 0, mean 1/6 and the same deviations/standard deviation, so coefficients remain '
-              }
+              {'. Complementing the middle column yields rewards 1/'}
+              <wbr />
+              {'3 and 0, mean 1/'}
+              <wbr />
+              {'6 and the same deviations/'}
+              <wbr />
+              {'standard deviation, so coefficients remain '}
               <code>{'(1,−1)'}</code>
-              {
-                ' despite lower mean reward. Complementing the entire original grid gives rewards 1/3 and 2/3, and coefficients '
-              }
+              {' despite lower mean reward. Complementing the entire clean grid gives rewards 1/'}
+              <wbr />
+              {'3 and 2/'}
+              <wbr />
+              {'3, and coefficients '}
               <code>{'(−1,1)'}</code>
               {
                 '. Different correlation patterns can therefore preserve or reverse the local contrast. No claim about a simply scaled AdamW update follows without considering clipping, other loss terms and optimizer history.'
@@ -2388,44 +2858,54 @@ function RLVRLesson() {
           </details>
         </section>
         <section className="rlvr-practice" data-lesson-exercise>
-          <H3>{'12. Inspect an actual skipped supervised update'}</H3>
+          <H3>{'12. Count skipped supervised updates'}</H3>
 
           <Prose>
             {
-              "Open seed 17's verified-sample SFT run, scheduled step 1. Find its accepted IDs, update count, skip reason and cumulative optimizer count. Why is replacing the empty set with its highest-scoring rejected response a new procedure?"
+              "Open seed 29's verified-sample SFT run at rollouts 1–8, in the rollout inspector or in "
+            }
+            <code>
+              {'observations/'}
+              <wbr />
+              {'tiny-study.json'}
+            </code>
+            {
+              '. Which of those rollouts took an update and which were skipped? How many optimizer updates did the eight rollouts make together? If every empty accepted set had instead been replaced by its highest-scoring rejected response, how many updates would there have been, and why is that a different procedure?'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
-              {" Read the step's "}
+              {" Read each rollout's "}
               <code>{'update'}</code>
-              {' object, not its scheduled step number.'}
+              {
+                ' object. A nonempty accepted set gives exactly one update; an empty one gives none.'
+              }
             </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
-              {' The retained object has '}
+              {
+                ' Rollouts 3, 4 and 6 have accepted responses and one update each. Rollouts 1, 2, 5, 7 and 8 have '
+              }
               <code>{'accepted_ids=[]'}</code>
               {', '}
               <code>{'updates=0'}</code>
               {', '}
               <code>{'loss=None'}</code>
-              {' and '}
-              <code>{'skip="no accepted response"'}</code>
               {
-                '; the cumulative optimizer count is 0. The rollout sampled responses, but provided no accepted likelihood target. Selecting a rejected response would change the selection contract; repeatedly sampling until success would change the sample budget. Neither occurred in the prescribed study. Later accepted steps do not retroactively create this update.'
+                ' and the skip reason "no accepted response". The eight rollouts therefore make three optimizer updates, so the running total after rollout 8 is 3. Replacing each empty set by its best rejected response would give eight updates, one per rollout, and five of them would train on responses the verifier rejected. That changes the selection contract; sampling again until something passes would change the sample budget instead. Neither happened in the study, and later accepted rollouts do not create updates for the skipped ones.'
               }
             </Prose>
           </details>
         </section>
         <section className="rlvr-practice" data-lesson-exercise>
-          <H3>{'13. Estimate pass@3 from a different retained set'}</H3>
+          <H3>{'13. Estimate pass@3 from a different response set'}</H3>
 
           <Prose>
             {
-              'Ten complete sampled responses contain three answer passes. Compute the retained-set pass@3 estimator. Is it identical to substituting p=.3 into an IID three-draw event probability?'
+              'Ten complete sampled responses contain three answer passes. Compute the pass@3 estimator for that set. Is it identical to substituting p=.3 into an IID three-draw event probability?'
             }
           </Prose>
           <details>
@@ -2435,27 +2915,39 @@ function RLVRLesson() {
           <details>
             <summary>Worked solution</summary>
             <Prose>
+              {' The estimator is 1 − C(7,3)/'}
+              <wbr />
+              {'C(10,3) = 1 − 35/'}
+              <wbr />
+              {'120 = 17/'}
+              <wbr />
+              {'24 ≈ .708333333. The known-IID expression at p=.3 is '}
+              <InlineMath>{'1-.7^3=.657'}</InlineMath>
               {
-                ' The estimator is 1−C(7,3)/C(10,3)=1−35/120=17/24≈.708333333. The known-IID expression at p=.3 is 1−.7^3=.657. Uniform subsets without replacement from these ten and new independent draws from a distribution of known success probability are different constructions. The observed 3/10 fraction is not automatically the true population p. If k exceeds 10, this retained-set formula is unavailable rather than extrapolated.'
+                '. Uniform subsets without replacement from these ten and new independent draws from a distribution of known success probability are different constructions. The observed 3/'
+              }
+              <wbr />
+              {
+                '10 fraction is not automatically the true population p. If k exceeds 10, this formula is unavailable rather than extrapolated.'
               }
             </Prose>
           </details>
         </section>
         <section className="rlvr-practice" data-lesson-exercise>
-          <H3>{'14. Trace a different real task through the retained file'}</H3>
+          <H3>{'14. Score a sampled response from the saved file'}</H3>
 
           <Prose>
-            {'Inspect '}
-            <code>{'gsm8k-train-70'}</code>
+            {"In seed 43's group-scaled GRPO run, rollout 5, open sample 2 for "}
+            <code>{'gsm8k-train-30'}</code>
             {
-              " in seed 17's first verified-sample SFT rollout. Martha has 68 apples, Tim has 30 fewer than Martha, and Harry has half as many as Tim. Find the gold answer, first sampled response, its parsed object, EOS status and included response-target count. What reasoning claim can the verdict establish?"
+              ": Ann, Bill, Cate and Dale each buy a pizza cut into 4 pieces; Bill and Dale eat 50% of theirs and Ann and Cate eat 75%. Work out the gold answer from the question, then read the response, its parsed answer and its EOS status. From the saved per-token log probabilities, compute the response's total log probability under the generating weights and its mean over the included targets. The group has one accepted response out of four: what coefficient would that response receive in the unscaled centred arm? What reasoning claim can the verdict support?"
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
               {
-                ' The raw sampled response is kept separately from the numeric span and its full prefix IDs. An extra leading hash does not change the last-marker suffix that this particular checker selects.'
+                ' The total log probability sums every included target, EOS included. The unscaled arm subtracts the group mean and stops there.'
               }
             </Prose>
           </details>
@@ -2463,17 +2955,33 @@ function RLVRLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                ' Tim has 68−30=38 apples and Harry has 38/2=19, so the gold is 19. The first retained response is '
+                ' Bill and Dale each leave 2 of 4 pieces and Ann and Cate each leave 1, so 2+2+1+1=6 pieces remain; the gold is 6. The response is '
               }
-              <code>{'#####6'}</code>
-              {', with response IDs '}
-              <code>{'[35,35,35,35,35,54,257]'}</code>
-              {'. The checker selects the suffix after the last '}
+              <code>{'#### 6'}</code>
+              {' with IDs '}
+              <code>
+                {'[35,'}
+                <wbr />
+                {'35,'}
+                <wbr />
+                {'35,'}
+                <wbr />
+                {'35,'}
+                <wbr />
+                {'32,'}
+                <wbr />
+                {'54,'}
+                <wbr />
+                {'257]'}
+              </code>
+              {'. The checker takes the suffix after the last '}
               <code>{'####'}</code>
-              {' marker, parses 6 and returns '}
-              <code>{'numeric mismatch'}</code>
               {
-                '; reward is 0. A genuine EOS was sampled, so the response is not cap-truncated and all seven response IDs, including EOS, are included targets. The response supplies no valid derivation of the intended answer. The final-number verdict establishes its mismatch, not an independent assessment of every reasoning step in other responses.'
+                ', parses 6 and accepts it with reward 1. A generated EOS ended the response, so all seven targets, EOS included, count. Their saved log probabilities are about −.0669, −.2000, −.3761, −.1643, −.1591, −1.6342 and −.0510; they sum to about −2.651676, so the response had probability about '
+              }
+              <InlineMath>{'e^{-2.651676}\\approx .0705'}</InlineMath>
+              {
+                ' under the generating weights, and the mean over the seven targets is about −.378811. With rewards (0,0,1,0) the group mean is .25, so the unscaled centred coefficient is 1 − .25 = .75; the scaled arm divides that by the population standard deviation, about .4330, plus .0001. The verdict shows only that the final number matches. The response contains no derivation, so it supports no claim about reasoning.'
               }
             </Prose>
           </details>
@@ -2483,7 +2991,15 @@ function RLVRLesson() {
 
       <Prose>
         {
-          "RLVR joins a checkable task property to sampled response probabilities and a chosen learning rule. Extraction, external labels, group contrasts, detached old/reference scores, signed clipping and causal masks determine what that update actually means. The complete programs show real generation and the retained study's limited generalization; the native trace also shows why numerical loss/gradient agreement need not survive an optimizer step. Use each verifier and metric under its named contract, then inspect the changed case."
+          'RLVR joins a checkable task property to sampled response probabilities and a chosen learning rule. Extraction, external labels, group contrasts, detached old/'
+        }
+        <wbr />
+        {
+          "reference scores, signed clipping and causal masks determine what that update actually means. The complete programs show real generation and the small study's limited generalization; the native trace also shows why numerical loss/"
+        }
+        <wbr />
+        {
+          'gradient agreement need not survive an optimizer step. Use each verifier and metric under its named contract, then inspect the changed case.'
         }
       </Prose>
 
@@ -2516,8 +3032,10 @@ function RLVRLesson() {
           <li>
             {''}
             <a href={'https://rlhfbook.com/c/07-reasoning'}>{'Lambert, RLHF Book: reasoning'}</a>
+            {' discusses the reward/'}
+            <wbr />
             {
-              ' discusses the reward/evaluation distinctions behind reasoning-oriented RL. Read it alongside the literal task contracts here rather than equating longer sampled text with verified reasoning.'
+              'evaluation distinctions behind reasoning-oriented RL. Read it alongside the literal task contracts here rather than equating longer sampled text with verified reasoning.'
             }
           </li>
         </ul>
@@ -2547,7 +3065,7 @@ function RLVRLesson() {
               {'DeepSeekMath, section 4 and Appendix A'}
             </a>
             {
-              ' supplies the original GRPO derivation and learned-reward-model context. Inspect the reference and reward-model refreshes; its feedback source differs from a rule-only R1-Zero loop.'
+              ' gives the first GRPO derivation and its learned-reward-model context. Inspect the reference and reward-model refreshes; its feedback source differs from a rule-only R1-Zero loop.'
             }
           </li>
           <li>
@@ -2593,8 +3111,10 @@ function RLVRLesson() {
             >
               {'Pinned Math-Verify'}
             </a>
+            {' opens extraction and grading heuristics. Inspect the raw mathematical object, gold/'}
+            <wbr />
             {
-              ' opens extraction and grading heuristics. Inspect the raw mathematical object, gold/prediction direction, timeout route and missing-label behavior before adopting its reward in a different task.'
+              'prediction direction, timeout route and missing-label behavior before adopting its reward in a different task.'
             }
           </li>
           <li>
@@ -2612,7 +3132,7 @@ function RLVRLesson() {
 
         <Prose>
           {
-            'Before continuing, check that you can trace a new raw response into its parsed object and verdict, distinguish a mixed group from any-success sampling, reconstruct a shifted response mask, and explain a signed clipping case. You should also be able to inspect a saved failed update without turning its separate fixture check into a successful learning claim.'
+            'Before continuing, check that you can trace a new raw response into its parsed object and verdict, distinguish a mixed group from any-success sampling, reconstruct a shifted response mask, and explain a signed clipping case. You should also be able to inspect a saved failed update check without reading its constructed-coefficient comparison as a successful learning result.'
           }
         </Prose>
 
@@ -2626,7 +3146,11 @@ function RLVRLesson() {
             {'DAPO'}
           </a>
           {
-            " develops specific changes to clipping, token reduction, group collection and length feedback. Carry this lesson's verifier object, response masks and work/evaluation denominators into that comparison so each changed mechanism has a visible purpose and a testable consequence."
+            " develops specific changes to clipping, token reduction, group collection and length feedback. Carry this lesson's verifier object, response masks and work/"
+          }
+          <wbr />
+          {
+            'evaluation denominators into that comparison so each changed mechanism has a visible purpose and a testable consequence.'
           }
         </Prose>
       </section>

@@ -16,6 +16,11 @@ import { PavDrawing } from './CalibrationLabs.jsx';
  * `calibration-data.js`, never from a literal copied out of the prose.
  * Colour roles are declared in CalibrationShared.jsx. */
 
+/** 1st, 2nd, 3rd, 4th, 11th, 21st, 73rd ... */
+const ordinal = n => {
+  const teen = n % 100 >= 11 && n % 100 <= 13;
+  return `${n}${!teen && { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'}`;
+};
 const classification = calibrationData.classification;
 const regression = calibrationData.regression;
 
@@ -360,7 +365,7 @@ export function MeasuredClassificationFigure() {
       <SelectField label="Probability procedure" value={method} onChange={setMethod} options={classificationOptions} />
     </div>
     <p className="cal-readout" aria-live="polite">{row.label}: binned ECE {round(report.ece, 4)} on the{' '}
-      {report.count} assessment rows. The conformal threshold is the {row.rank}th of {scores.length} calibration
+      {report.count} assessment rows. The conformal threshold is the {ordinal(row.rank)} of {scores.length} calibration
       scores, q = {round(row.q, 4)}. Of the 80 assessment sets, {sizes['0']} are empty, {sizes['1']} hold one
       class and {sizes['2']} hold both; {row.covered} of 80 contain the true class
       ({Object.entries(row.classCoverage).map(([label, entry]) => `class ${label}: ${entry.covered} of ${entry.n}`).join(', ')}).</p>

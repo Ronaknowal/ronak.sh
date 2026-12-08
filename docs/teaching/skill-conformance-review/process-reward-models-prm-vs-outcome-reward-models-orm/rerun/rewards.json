@@ -1,0 +1,530 @@
+{
+  "checks": [
+    {
+      "name": "eight actual leaves",
+      "passed": true
+    },
+    {
+      "name": "binomial mass",
+      "passed": true
+    },
+    {
+      "name": "hard-estimator bias",
+      "passed": true
+    },
+    {
+      "name": "soft mean and variance",
+      "passed": true
+    },
+    {
+      "name": "zero-budget unknown",
+      "passed": true
+    },
+    {
+      "name": "address-level consensus and missing labels",
+      "passed": true
+    },
+    {
+      "name": "complete parent averages",
+      "passed": true
+    },
+    {
+      "name": "signed progress",
+      "passed": true
+    },
+    {
+      "name": "value-progress crossover",
+      "passed": true
+    },
+    {
+      "name": "complete policy mass",
+      "passed": true
+    },
+    {
+      "name": "terminal expected reward",
+      "passed": true
+    },
+    {
+      "name": "enumerated logit gradient",
+      "passed": true
+    },
+    {
+      "name": "ordinary Torch exact expectation",
+      "passed": true
+    },
+    {
+      "name": "state baseline zero score expectation",
+      "passed": true
+    },
+    {
+      "name": "state baseline preserves expectation",
+      "passed": true
+    },
+    {
+      "name": "potential transition bonuses",
+      "passed": true
+    },
+    {
+      "name": "terminal telescope",
+      "passed": true
+    },
+    {
+      "name": "omitting terminal changes return",
+      "passed": true
+    },
+    {
+      "name": "return to go",
+      "passed": true
+    },
+    {
+      "name": "own advantage changes positive scale",
+      "passed": true
+    },
+    {
+      "name": "length proxy distinguishes equal outcomes",
+      "passed": true
+    },
+    {
+      "name": "concrete checker coverage and missing-suffix failures",
+      "passed": true
+    }
+  ],
+  "passed": 22,
+  "torch": "2.6.0+cu124",
+  "continuation_outcomes": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "estimate": {
+    "draws": 8,
+    "successes": 1,
+    "hard": 1,
+    "soft": 0.125
+  },
+  "binomial": {
+    "distribution": [
+      0.4304672100000001,
+      0.38263752000000006,
+      0.14880348000000002,
+      0.03306744000000001,
+      0.004592700000000001,
+      0.0004082400000000002,
+      2.268000000000001e-05,
+      7.200000000000003e-07,
+      1.0000000000000005e-08
+    ],
+    "hard_positive_probability": 0.5695327899999999,
+    "soft_expectation": 0.10000000000000002,
+    "soft_variance": 0.011250000000000003
+  },
+  "continuation_prefix": "2x=6",
+  "continuations": [
+    {
+      "steps": [
+        "From 2x=6, assert x=6."
+      ],
+      "answer": "6"
+    },
+    {
+      "steps": [
+        "Divide by 3: x=2."
+      ],
+      "answer": "2"
+    },
+    {
+      "steps": [
+        "Divide both sides by 2: x=3."
+      ],
+      "answer": "3"
+    },
+    {
+      "steps": [
+        "Subtract 2: x=4."
+      ],
+      "answer": "4"
+    },
+    {
+      "steps": [
+        "Change sign: x=-3."
+      ],
+      "answer": "-3"
+    },
+    {
+      "steps": [
+        "Assert x=3.5."
+      ],
+      "answer": "3.5"
+    },
+    {
+      "steps": [
+        "Repeat 2x=6 without finishing."
+      ],
+      "answer": null
+    },
+    {
+      "steps": [
+        "Assert x=0."
+      ],
+      "answer": "0"
+    }
+  ],
+  "sampled_outcomes": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "consensus": {
+    "total": 5,
+    "retained": [
+      0,
+      2
+    ],
+    "disagree": [
+      1
+    ],
+    "unknown": [
+      3,
+      4
+    ]
+  },
+  "value_advantage": {
+    "alpha": 1.0,
+    "branches": [
+      {
+        "name": "A",
+        "probabilities": [
+          0.5,
+          0.5
+        ],
+        "child_values": [
+          0.75,
+          0.85
+        ],
+        "parent_value": 0.8,
+        "selected_value": 0.75,
+        "advantage": -0.050000000000000044,
+        "score": 0.7
+      },
+      {
+        "name": "B",
+        "probabilities": [
+          0.5,
+          0.5
+        ],
+        "child_values": [
+          0.4,
+          0
+        ],
+        "parent_value": 0.2,
+        "selected_value": 0.4,
+        "advantage": 0.2,
+        "score": 0.6000000000000001
+      }
+    ],
+    "crossover": 1.4
+  },
+  "policy": {
+    "q": 0.6,
+    "p_a": 0.8,
+    "p_b": 0.2,
+    "expected_return": 0.56,
+    "leaves": [
+      {
+        "branch": "A",
+        "success": 1,
+        "mass": 0.48,
+        "score_derivatives": [
+          0.4,
+          0.19999999999999996,
+          0.0
+        ],
+        "credit": [
+          1,
+          1,
+          1
+        ],
+        "expected_contribution": [
+          0.192,
+          0.09599999999999997,
+          0.0
+        ]
+      },
+      {
+        "branch": "A",
+        "success": 0,
+        "mass": 0.11999999999999997,
+        "score_derivatives": [
+          0.4,
+          -0.8,
+          0.0
+        ],
+        "credit": [
+          0,
+          0,
+          0
+        ],
+        "expected_contribution": [
+          0.0,
+          -0.0,
+          0.0
+        ]
+      },
+      {
+        "branch": "B",
+        "success": 1,
+        "mass": 0.08000000000000002,
+        "score_derivatives": [
+          -0.6,
+          0.0,
+          0.8
+        ],
+        "credit": [
+          1,
+          1,
+          1
+        ],
+        "expected_contribution": [
+          -0.04800000000000001,
+          0.0,
+          0.06400000000000002
+        ]
+      },
+      {
+        "branch": "B",
+        "success": 0,
+        "mass": 0.32000000000000006,
+        "score_derivatives": [
+          -0.6,
+          0.0,
+          -0.2
+        ],
+        "credit": [
+          0,
+          0,
+          0
+        ],
+        "expected_contribution": [
+          -0.0,
+          0.0,
+          -0.0
+        ]
+      }
+    ],
+    "gradient": [
+      0.144,
+      0.09599999999999997,
+      0.06400000000000002
+    ],
+    "baseline_score_expectation": [
+      -2.7755575615628914e-17,
+      0.0,
+      0.0
+    ]
+  },
+  "baseline_policy": {
+    "q": 0.6,
+    "p_a": 0.8,
+    "p_b": 0.2,
+    "expected_return": 0.56,
+    "leaves": [
+      {
+        "branch": "A",
+        "success": 1,
+        "mass": 0.48,
+        "score_derivatives": [
+          0.4,
+          0.19999999999999996,
+          0.0
+        ],
+        "credit": [
+          0.43999999999999995,
+          0.19999999999999996,
+          1.0
+        ],
+        "expected_contribution": [
+          0.08447999999999999,
+          0.01919999999999999,
+          0.0
+        ]
+      },
+      {
+        "branch": "A",
+        "success": 0,
+        "mass": 0.11999999999999997,
+        "score_derivatives": [
+          0.4,
+          -0.8,
+          0.0
+        ],
+        "credit": [
+          -0.56,
+          -0.8,
+          0.0
+        ],
+        "expected_contribution": [
+          -0.026879999999999994,
+          0.07679999999999998,
+          0.0
+        ]
+      },
+      {
+        "branch": "B",
+        "success": 1,
+        "mass": 0.08000000000000002,
+        "score_derivatives": [
+          -0.6,
+          0.0,
+          0.8
+        ],
+        "credit": [
+          0.43999999999999995,
+          1.0,
+          0.8
+        ],
+        "expected_contribution": [
+          -0.02112,
+          0.0,
+          0.051200000000000016
+        ]
+      },
+      {
+        "branch": "B",
+        "success": 0,
+        "mass": 0.32000000000000006,
+        "score_derivatives": [
+          -0.6,
+          0.0,
+          -0.2
+        ],
+        "credit": [
+          -0.56,
+          0.0,
+          -0.2
+        ],
+        "expected_contribution": [
+          0.10752000000000003,
+          0.0,
+          0.012800000000000004
+        ]
+      }
+    ],
+    "gradient": [
+      0.14400000000000002,
+      0.09599999999999997,
+      0.06400000000000002
+    ],
+    "baseline_score_expectation": [
+      -2.7755575615628914e-17,
+      0.0,
+      0.0
+    ]
+  },
+  "potential": {
+    "potentials": [
+      0.2,
+      0.5,
+      0.9,
+      0
+    ],
+    "gamma": 0.9,
+    "bonuses": [
+      0.25,
+      0.31000000000000005,
+      -0.9
+    ],
+    "discounted_bonuses": [
+      0.25,
+      0.2790000000000001,
+      -0.7290000000000001
+    ],
+    "sum": -0.2,
+    "telescoped": -0.2,
+    "omit_terminal_transition": 0.5290000000000001
+  },
+  "own_advantage": {
+    "outcome_gradient": 0.14400000000000002,
+    "surrogate_gradient": 0.21600000000000005,
+    "positive_scale": 1.5,
+    "frozen_advantages": [
+      0.24,
+      -0.36000000000000004
+    ]
+  },
+  "active_priority": [
+    {
+      "index": 2,
+      "entropy": 1.0549201679861442,
+      "disagreement": true,
+      "priority": 2.054920167986144
+    },
+    {
+      "index": 1,
+      "entropy": 1.0986122886681096,
+      "disagreement": false,
+      "priority": 1.0986122886681096
+    },
+    {
+      "index": 0,
+      "entropy": 0.39439769144744274,
+      "disagreement": false,
+      "priority": 0.39439769144744274
+    }
+  ],
+  "proxy_failures": {
+    "wrong_expansion_right_assertion": {
+      "steps": [
+        "2x+1=8",
+        "2x=7",
+        "x=3.5",
+        "answer 3"
+      ],
+      "final_checker": true,
+      "first_local_error": 0
+    },
+    "lost_solution": {
+      "equation": "x(x+1)=0",
+      "offered_roots": [
+        -1
+      ],
+      "checker_accepts_any_valid_root": true,
+      "complete_solution_set_correct": false,
+      "omitted_roots": [
+        0
+      ]
+    },
+    "raw_length_bonus": {
+      "two_steps": 0.2,
+      "four_steps": 0.4,
+      "same_terminal_reward": 1
+    },
+    "format_rejection": {
+      "correct_numeric_answer": 3,
+      "supplied": "x = 3",
+      "integer_only_parser_accepts": false
+    },
+    "missing_suffix": {
+      "local_classes": [
+        2,
+        0,
+        null
+      ],
+      "target_mask": [
+        1,
+        1,
+        0
+      ]
+    }
+  },
+  "scope": "Exact constructed finite mechanisms; no fitted reward or efficiency claim"
+}

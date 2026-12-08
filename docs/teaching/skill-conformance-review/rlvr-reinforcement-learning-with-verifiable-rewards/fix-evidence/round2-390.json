@@ -1,0 +1,23 @@
+{
+ "font": "32px",
+ "vw": 390,
+ "mainScroll": 390,
+ "mainClient": 390,
+ "docScroll": 390,
+ "detailsOpen": 41,
+ "details": 41,
+ "over": [],
+ "overCount": 0,
+ "nrows": 32,
+ "minTrack": 69,
+ "bars": [],
+ "leak": [
+  {
+   "where": "12. Count skipped supervised updates",
+   "inDetails": true,
+   "text": "and the skip reason \"no accepted response\". The eight rollouts therefore make th"
+  }
+ ],
+ "emptyBytes": [],
+ "errs": []
+}

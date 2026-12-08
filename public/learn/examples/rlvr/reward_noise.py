@@ -1,7 +1,7 @@
 """Constructed verifier errors, oracle correction and correlated test masks.
 
 python -B reward_noise.py --output noise-results.json
-No fitted model. Truth labels and error rates are supplied fixture annotations.
+No fitted model. Truth labels and error rates are constructed for the example.
 """
 
 import argparse

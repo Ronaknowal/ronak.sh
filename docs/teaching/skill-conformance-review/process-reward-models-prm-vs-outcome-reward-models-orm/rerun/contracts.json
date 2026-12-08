@@ -1,0 +1,189 @@
+{
+  "checks": [
+    {
+      "name": "stable BCE",
+      "passed": true
+    },
+    {
+      "name": "BCE logit derivative",
+      "passed": true
+    },
+    {
+      "name": "finite derivative 1",
+      "passed": true
+    },
+    {
+      "name": "finite derivative 2",
+      "passed": true
+    },
+    {
+      "name": "finite derivative 3",
+      "passed": true
+    },
+    {
+      "name": "three-class CE",
+      "passed": true
+    },
+    {
+      "name": "three-class derivative",
+      "passed": true
+    },
+    {
+      "name": "current-boundary positions",
+      "passed": true
+    },
+    {
+      "name": "position2 visibility",
+      "passed": true
+    },
+    {
+      "name": "different reduction denominators",
+      "passed": true
+    },
+    {
+      "name": "all-masked mean unknown",
+      "passed": true
+    },
+    {
+      "name": "worked invalid BCE",
+      "passed": true
+    },
+    {
+      "name": "worked BCE derivative",
+      "passed": true
+    },
+    {
+      "name": "constructed hidden map",
+      "passed": true
+    },
+    {
+      "name": "head weight gradient",
+      "passed": true
+    },
+    {
+      "name": "head bias gradient",
+      "passed": true
+    },
+    {
+      "name": "hidden gradient route",
+      "passed": true
+    },
+    {
+      "name": "earlier contextual input gradient",
+      "passed": true
+    },
+    {
+      "name": "current contextual input gradient",
+      "passed": true
+    },
+    {
+      "name": "published metric convention example",
+      "passed": true
+    },
+    {
+      "name": "unknown/empty/exact-zero contracts",
+      "passed": true
+    }
+  ],
+  "passed": 21,
+  "torch": "2.6.0+cu124",
+  "tokens": [
+    "Q",
+    "a",
+    "SEP",
+    "b",
+    "SEP",
+    "PAD"
+  ],
+  "labels": [
+    -100,
+    -100,
+    2,
+    -100,
+    0,
+    -100
+  ],
+  "visibility": [
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+    ]
+  ],
+  "contextual_fixture": {
+    "question_embedding": [
+      0,
+      2
+    ],
+    "current_embedding": [
+      2,
+      2
+    ],
+    "hidden": [
+      1,
+      2
+    ],
+    "head": [
+      0.4,
+      0.3
+    ],
+    "bias": 0.3862943611198906,
+    "logit": 1.3862943611198906,
+    "head_gradient": [
+      0.8,
+      1.6
+    ],
+    "hidden_gradient": [
+      0.32000000000000006,
+      0.24
+    ],
+    "question_gradient": [
+      0.16000000000000003,
+      0.12
+    ]
+  },
+  "scope": "Constructed contract checks; no training or benchmark"
+}

@@ -228,7 +228,7 @@ def run_stage(name, args):
         {"stage": name, "status": status["status"], "exit_code": completed.returncode}
     )
     if status["status"] != "passed":
-        raise RuntimeError("Stage failed; see retained stdout/stderr: " + name)
+        raise RuntimeError("Stage failed; see saved stdout/stderr: " + name)
     return status
 
 

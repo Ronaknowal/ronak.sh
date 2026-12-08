@@ -99,6 +99,13 @@
 .wg-details { margin: .6em 0; }
 .wg-details > summary { cursor: pointer; color: #e2bd6e; min-height: 44px; padding: .5em 0; }
 .wg-details p { margin: .4em 0; }
+/* A window narrower than 16em (390 px at a reader size above about 24 px): the exact-value tables
+   wrap their headers and tighten so they fit instead of scrolling sideways. */
+@media (max-width: 16em) {
+  .wg-details .wg-table { font-size: .76em; }
+  .wg-details .wg-table th, .wg-details .wg-table td { white-space: normal; padding: .3em .2em; }
+  .wg-details .wg-table tr > :first-child { padding-left: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .wg-lab * { scroll-behavior: auto; }

@@ -9,20 +9,45 @@ import './moe-training-flow.css';
 
 const number = (value, digits = 4) => Number.isInteger(value)
   ? String(value) : value.toFixed(digits).replace(/0+$/, '').replace(/\.$/, '');
-const vector = values => `[${values.map(value => number(value)).join(', ')}]`;
+const short = value => number(value, 2).replace(/^(-?)0\./, '$1.');
+const vector = values => `[${values.map(value => number(value).replace(/^-/, '−')).join(', ')}]`;
 const colour = id => expertColours[id % expertColours.length];
 
+const figureNames = {
+  M01: 'Anatomy of a sparse FFN block: residual path, router and four expert networks',
+  M02: 'Router scores, top-k selection, gates and weighted expert returns',
+  M03: 'SwiGLU expert cutaway with gate and value branches',
+  M04: 'Backward graph through a fixed selected set, with rejected branches',
+  M05: 'Expert request queues with capacity, rejections and return addresses',
+  M06: 'Binomial load of one expert against its capacity',
+  M07: 'Hard request fractions and soft probability means for the balance loss',
+  M08: 'Task, balance and z-loss logit derivatives as signed lanes',
+  M09: 'Stable log-sum-exp circuit under a common score shift',
+  M10: 'Local versus pooled balance scope across groups and layers',
+  M11: 'Replica-scaled balance gradients versus the full-group gradient',
+  M12: 'Bias controller replay: selection scores, gates and feedback',
+  M13: 'Expert choice versus token choice for a causal prefix',
+  M14: 'Fine-grained and shared experts under an equal-area budget',
+  M15: 'Saved language model inspector with expert ablation',
+  M16: 'Scratch model and Mixtral shapes and mask denominators',
+  M17: 'Final held-out NLL against peak load for one seed',
+  M18: 'Recorded expert counts across training checkpoints',
+  M19: 'Expert placement on two ranks with dispatch and return',
+  M20: 'Padded, ragged and block-aligned expert row allocation',
+  M21: 'Per-rank serial work and the separate cost accounts',
+};
+
 function Figure({ id, children, caption }) {
-  return <figure className="moet-figure" data-moe-figure={id}>
+  return <figure className="moet-figure" data-moe-figure={id} aria-label={figureNames[id]}>
     {children}
     <figcaption>{caption}</figcaption>
   </figure>;
 }
 
-function Controls({ children, reset }) {
-  return <div className="moet-controls">
+function Controls({ children, reset, dense = false }) {
+  return <div className={`moet-controls${dense ? ' moet-controls-dense' : ''}`}>
     {children}
-    {reset && <button type="button" onClick={reset}>Reset</button>}
+    {reset && <button type="button" className="moet-reset" onClick={reset}>Reset</button>}
   </div>;
 }
 
@@ -45,6 +70,31 @@ function Select({ label, value, options, onChange }) {
   </label>;
 }
 
+// Wide content first wraps; if it still does not fit, the caller's fallback
+// (cards for tables, a horizontal scroll region only as a last resort) applies.
+function useFits() {
+  const ref = useRef(null);
+  const needed = useRef(0);
+  const [fits, setFits] = useState(true);
+  useEffect(() => {
+    const element = ref.current;
+    const update = () => {
+      setFits(current => {
+        if (current) {
+          if (element.scrollWidth > element.clientWidth + 1) { needed.current = element.scrollWidth; return false; }
+          return true;
+        }
+        return element.clientWidth >= needed.current;
+      });
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    update();
+    return () => observer.disconnect();
+  }, []);
+  return [ref, fits];
+}
+
 function Scroll({ label, children }) {
   const ref = useRef(null);
   const [overflow, setOverflow] = useState(false);
@@ -58,39 +108,54 @@ function Scroll({ label, children }) {
     return () => observer.disconnect();
   }, []);
   return <div className="moet-scroll-shell">
-    <div ref={ref} className="moet-scroll" role="region" tabIndex={0}
-      aria-label={`${label}${overflow ? '; scroll horizontally with arrow keys' : ''}`}>
+    <div ref={ref} className="moet-scroll" role={overflow ? 'region' : undefined} tabIndex={overflow ? 0 : undefined}
+      aria-label={overflow ? `${label}; scroll horizontally with arrow keys` : undefined}>
       {children}
     </div>
     {overflow && <p className="moet-scroll-cue">↔ More columns: scroll sideways, or focus here and use arrow keys.</p>}
   </div>;
 }
 
-function Matrix({ name, rows, expert, selected, annotation }) {
-  return <div className="moet-matrix-object" style={{ '--expert': expert == null ? '#bfc3c9' : colour(expert) }}>
+const isNumeric = value => typeof value === 'number' || (typeof value === 'string' && /^[−\-+]?[\d.,]+$/.test(value));
+
+function Matrix({ name, rows, expert, selected, annotation, digits = 4, tight = false }) {
+  const show = value => typeof value === 'number' ? number(value, digits) : value;
+  const single = rows.length === 1;
+  return <div className={`moet-matrix-object${tight ? ' moet-tight' : ''}`} style={{ '--expert': expert == null ? '#bfc3c9' : colour(expert) }}>
     <div className="moet-matrix-label"><strong>{name}</strong>{annotation && <span>{annotation}</span>}</div>
-    <Scroll label={name}>
-      <table className="moet-matrix"><tbody>{rows.map((row, rowIndex) =>
-        <tr key={rowIndex}>{row.map((value, column) =>
-          <td key={column} data-selected={selected?.(rowIndex, column) || undefined}>
-            {typeof value === 'number' ? number(value) : value}
-          </td>)}</tr>)}</tbody></table>
-    </Scroll>
+    {single
+      ? <ol className="moet-vector" aria-label={`${name}: ${rows[0].length} entries`}>{rows[0].map((value, column) =>
+        <li key={column} data-selected={selected?.(0, column) || undefined}
+          data-numeric={isNumeric(value) || undefined}>{show(value)}</li>)}</ol>
+      : <Scroll label={name}>
+        <table className="moet-matrix"><tbody>{rows.map((row, rowIndex) =>
+          <tr key={rowIndex}>{row.map((value, column) =>
+            <td key={column} data-selected={selected?.(rowIndex, column) || undefined}
+              data-numeric={isNumeric(value) || undefined}>{show(value)}</td>)}</tr>)}</tbody></table>
+      </Scroll>}
   </div>;
 }
 
+const textOf = node => node == null || typeof node === 'boolean' ? ''
+  : typeof node === 'string' || typeof node === 'number' ? String(node)
+    : Array.isArray(node) ? node.map(textOf).join('') : textOf(node.props?.children);
+
 export function MoeTrainingTable({ label, caption, headers, rows }) {
   const title = label || caption;
-  return <div className="moet-table-object">
+  const [ref, fits] = useFits();
+  const names = headers.map(textOf);
+  return <div className="moet-table-object" data-cards={!fits || undefined}>
     <p className="moet-table-caption">{title}</p>
-    <Scroll label={title}>
+    <div ref={ref} className="moet-table-fit">
     <table className="moet-table" aria-label={title}>
       <thead><tr>{headers.map((header, index) => <th key={index} scope="col">{header}</th>)}</tr></thead>
       <tbody>{rows.map((row, index) => <tr key={index}>{row.map((value, column) =>
-        column === 0 ? <th key={column} scope="row">{value}</th> : <td key={column}>{value}</td>
+        column === 0
+          ? <th key={column} scope="row" data-label={names[column]}>{value}</th>
+          : <td key={column} data-label={names[column]} data-numeric={isNumeric(value) || undefined}>{value}</td>
       )}</tr>)}</tbody>
     </table>
-    </Scroll>
+    </div>
   </div>;
 }
 
@@ -126,10 +191,10 @@ function MapDrawing({ expert = 0, width = 3, hidden = 6, selected = true, linear
 }
 
 export function MoeTrainingAnatomy() {
-  return <Figure id="M01" caption="Coordinate circles and connecting maps show width, not numerical weight magnitude. Expert colours retain their identities through later figures.">
+  return <Figure id="M01" caption="Coordinate circles and connecting maps show width, not numerical weight magnitude. Each expert E0…E3 has its own separate matrices. Expert colours retain their identities through later figures.">
     <div className="moet-context">
-      <Matrix name="Permitted prefix: separate token positions" rows={[
-        ['position 0', 'position 1', 'position t'], ['Alice', 'was', '…'],
+      <Matrix name="Permitted prefix: token positions 0, 1, …, t" rows={[
+        ['0', '1', 't'], ['Alice', 'was', '…'],
       ]} annotation="Causal attention produces one contextual row per position." />
       <Arrow>Select the contextual row at position t</Arrow>
       <Matrix name="One row x: coordinates within that position" rows={[
@@ -140,9 +205,11 @@ export function MoeTrainingAnatomy() {
         <div className="moet-saved"><span>Saved row x</span><div className="moet-bypass" /><span>+ x</span></div>
         <div className="moet-transform">
           <p>Normalize → router → two selected FFNs</p>
+          <Matrix name="Router [E × d] times normalized x: one score per expert" rows={[['z₀', 'z₁', 'z₂', 'z₃']]}
+            selected={(_, column) => column < 2} annotation="Outline = top-2 selection: E0, E1" />
           <div className="moet-bank">{expertColours.map((_, id) => <div key={id}
             className="moet-expert" data-selected={id < 2 || undefined} style={{ '--expert': colour(id) }}>
-            <strong>E{id}: separate matrices</strong><MapDrawing expert={id} selected={id < 2} />
+            <strong>E{id}</strong><MapDrawing expert={id} selected={id < 2} />
             <span>d → m → d</span>
           </div>)}</div>
           <Arrow>Weighted sum of returned d-coordinate rows</Arrow>
@@ -159,29 +226,27 @@ export function MoeTrainingRouting() {
   const [k, setK] = useState(2);
   const [third, setThird] = useState(0);
   const trace = mixtureTrace({ logits: [Math.log(4), Math.log(2), third], k, convention });
-  return <Figure id="M02" caption="IDs are selected before returned vectors are weighted. A white outline marks requests; the expert's identity colour stays fixed when selection changes. Lower ID breaks an exact tie.">
+  return <Figure id="M02" caption="IDs are selected before returned vectors are weighted. A white outline marks requests; the expert's identity colour stays fixed when selection changes. Lower ID breaks an exact tie. In each card, p is the softmax probability and g the applied gate; card values are rounded to three decimals.">
     <div className="moet-row">
       <Matrix name="Router W" rows={[["w₀₀", "w₀₁"], ["w₁₀", "w₁₁"], ["w₂₀", "w₂₁"]]} annotation="E × d" />
       <Arrow>×</Arrow><Matrix name="Context x" rows={[["x₀"], ["x₁"]]} annotation="d × 1" />
       <Arrow>=</Arrow><Matrix name="Logits z" rows={trace.logits.map(value => [value])} annotation="E × 1" />
     </div>
-    <div className="moet-branches">{trace.affinity.map((p, id) => <div key={id} className="moet-expert"
-      style={{ '--expert': colour(id) }} data-selected={trace.ids.includes(id) || undefined}>
-      <strong>E{id}</strong><p>p = {number(p)}</p>
-      <MapDrawing expert={id} width={2} selected={trace.ids.includes(id)} />
-      <Matrix name={`F${id}(x)`} rows={[trace.returns[id]]} expert={id} />
-      <p>× gate {number(trace.gates[id])}</p>
-      <Matrix name={`E${id} contribution`} rows={[trace.contributions[id]]} expert={id} />
-    </div>)}</div>
     <div className="moet-sum">Σ contributions → Y = {vector(trace.output)}</div>
+    <p>Requested IDs {vector(trace.ids)}; applied denominator {number(trace.denominator)};
+      applied gate sum {number(sum(trace.gates))}. Add Y to the saved row after this sum.</p>
     <Controls reset={() => { setConvention('selected'); setK(2); setThird(0); }}>
       <Select label="Gate convention" value={convention} onChange={setConvention}
         options={[["selected", "Selected gates"], ["full", "Full softmax"]]} />
       <Range label="Requested experts k" value={k} min={1} max={3} onChange={setK} />
       <Range label="E2 logit" value={third} min={-2} max={2} step={.25} onChange={setThird} />
     </Controls>
-    <p>Requested IDs {vector(trace.ids)}; applied denominator {number(trace.denominator)};
-      applied gate sum {number(sum(trace.gates))}. Add Y to the saved row after this sum.</p>
+    <div className="moet-branches moet-compact">{trace.affinity.map((p, id) => <div key={id} className="moet-expert"
+      style={{ '--expert': colour(id) }} data-selected={trace.ids.includes(id) || undefined}>
+      <strong>E{id}</strong><p>p {number(p, 3)}<br />g {number(trace.gates[id], 3)}</p>
+      <Matrix name={`F${id}(x)`} rows={[trace.returns[id]]} expert={id} digits={3} />
+      <Matrix name="× g" rows={[trace.contributions[id]]} expert={id} digits={3} />
+    </div>)}</div>
   </Figure>;
 }
 
@@ -189,18 +254,18 @@ export function MoeTrainingSwiGLU() {
   const [value, setValue] = useState(2);
   const x = [1, value], identity = [[1, 0], [0, 1]];
   const trace = swiglu(x, identity, identity, identity);
-  return <Figure id="M03" caption="This two-coordinate cutaway uses identity matrices to expose SiLU and elementwise multiplication. A learned dense map usually mixes coordinates.">
+  return <Figure id="M03" caption="This two-coordinate cutaway uses identity matrices G = U = D = I to expose SiLU(a) = a σ(a) and elementwise multiplication; values are rounded to three decimals. A learned dense map usually mixes coordinates.">
     <Matrix name="Input x" rows={[x]} />
-    <div className="moet-fork">
-      <div><Arrow>Gx, G = identity</Arrow><Matrix name="Gate preactivation a" rows={[trace.a]} />
-        <Arrow>a × sigmoid(a)</Arrow><Matrix name="SiLU(a)" rows={[trace.activation]} /></div>
-      <div><Arrow>Ux, U = identity</Arrow><Matrix name="Value branch b" rows={[trace.b]} />
+    <div className="moet-fork moet-fork-keep">
+      <div><Arrow>a = Gx</Arrow><Matrix name="Gate a" rows={[trace.a]} digits={3} />
+        <Arrow>a σ(a)</Arrow><Matrix name="SiLU(a)" rows={[trace.activation]} digits={3} /></div>
+      <div><Arrow>b = Ux</Arrow><Matrix name="Value b" rows={[trace.b]} digits={3} />
         <div className="moet-long-wire" aria-hidden="true" /></div>
     </div>
-    <Arrow>Corresponding coordinates multiply ⊙</Arrow>
-    <Matrix name="Intermediate h" rows={[trace.product]} />
-    <Arrow>Dh, D = identity</Arrow><Matrix name="Expert return F(x)" rows={[trace.output]} />
     <Controls reset={() => setValue(2)}><Range label="Second input coordinate" value={value} min={-3} max={3} step={.5} onChange={setValue} /></Controls>
+    <Arrow>Corresponding coordinates multiply ⊙</Arrow>
+    <Matrix name="Intermediate h" rows={[trace.product]} digits={3} />
+    <Arrow>Dh, D = identity</Arrow><Matrix name="Expert return F(x)" rows={[trace.output]} digits={3} />
     <p>Setting the second input to zero makes that branch product zero. This gate acts inside one FFN; it is separate from the router's weight for the whole returned row.</p>
   </Figure>;
 }
@@ -212,29 +277,25 @@ export function MoeTrainingBackward() {
   const returns = fixture === 'equal' ? [[2, 0], [2, 0], [2, 0]] : [[2, 0], [0, 3], [1, 1]];
   const accepted = fixture === 'partial' ? [false, true, true] : fixture === 'dropped' ? [false, false, false] : [true, true, true];
   const trace = mixtureTrace({ k, convention: mode, returns, accepted });
-  return <Figure id="M04" caption="Backward arrows hold requested IDs and capacity decisions fixed. The diagnostic L = [1,1]·Y is a local directional loss, not the language-model objective.">
+  return <Figure id="M04" caption="Backward arrows hold requested IDs and capacity decisions fixed; × after an expert ID marks a rejected branch. Weight rule “Full softmax” keeps the retained full-softmax weights. The diagnostic L = [1,1]·Y is a local directional loss, not the language-model objective. In each expert card the return gradient is g × r × accepted (g is the applied gate), and the last line is that expert's router-logit gradient through the shared denominator. Card values are rounded to three decimals. For the parameter row Wᵢ, multiply a logit gradient by the input xᵀ; the input also receives the router path and accepted expert-map paths, and the saved residual carries its own upstream gradient.">
     <Matrix name="Upstream r = ∂L/∂Y" rows={[[1, 1]]} />
     <Arrow backward>↑ sum Y = {vector(trace.output)}; r·Y = {number(trace.objective)}</Arrow>
-    <div className="moet-branches">{trace.returns.map((row, id) => <div key={id}
-      className="moet-expert" style={{ '--expert': colour(id) }} data-selected={trace.ids.includes(id) || undefined}>
-      <strong>E{id}{!accepted[id] ? ' · rejected' : ''}</strong>
-      <Matrix name="Return" rows={[row]} expert={id} />
-      <Arrow backward>↑ g × r × accepted</Arrow>
-      <Matrix name="Expert-return gradient" rows={[trace.returnGradient[id]]} expert={id} />
-      <p>Applied gate {number(trace.gates[id])}; selected {trace.ids.includes(id) ? 'yes' : 'no'}</p>
-      <div className="moet-denominator">Shared denominator → logit credit {number(trace.logitGradient[id])}</div>
-    </div>)}</div>
+    <p>Router-logit gradient {vector(trace.logitGradient)}.</p>
     <Controls reset={() => { setMode('selected'); setK(2); setFixture('ordinary'); }}>
-      <Select label="Weight rule" value={mode} onChange={setMode} options={[["selected", "Selected softmax"], ["full", "Retained full softmax"]]} />
-      <Range label="Requested k" value={k} min={1} max={3} onChange={setK} />
+      <Select label="Weight rule" value={mode} onChange={setMode} options={[["selected", "Selected"], ["full", "Full softmax"]]} />
       <Select label="Changed graph" value={fixture} onChange={setFixture} options={[
         ['ordinary', 'Distinct returns'], ['equal', 'Equal returns'],
-        ['partial', 'Reject E0 only'], ['dropped', 'Reject every branch'],
+        ['partial', 'Reject E0 only'], ['dropped', 'Reject all'],
       ]} />
+      <Range label="Requested k" value={k} min={1} max={3} onChange={setK} />
     </Controls>
-    <p>Router-logit gradient {vector(trace.logitGradient)}. For the parameter row Wᵢ,
-      multiply this scalar by input xᵀ. The input also receives the router path and accepted expert-map paths;
-      the saved residual carries its own upstream gradient.</p>
+    <div className="moet-branches moet-compact">{trace.returns.map((row, id) => <div key={id}
+      className="moet-expert" style={{ '--expert': colour(id) }} data-selected={trace.ids.includes(id) || undefined}>
+      <strong>E{id}{!accepted[id] && <> ×<span className="sr-only"> rejected</span></>}</strong>
+      <Matrix name="Return" rows={[row]} expert={id} digits={3} />
+      <Matrix name="↑ grad" rows={[trace.returnGradient[id]]} expert={id} digits={3} />
+      <div className="moet-denominator">logit {number(trace.logitGradient[id], 3)}</div>
+    </div>)}</div>
   </Figure>;
 }
 
@@ -245,28 +306,27 @@ export function MoeTrainingCapacity() {
   const routes = [[0, 1], [0, 1], [0, 2], changed ? [1, 2] : [0, 2]];
   const trace = capacityTrace(routes, capacity, priority);
   const full = capacityTrace(routes, 4, priority);
-  return <Figure id="M05" caption="Each request retains its token and slot address. Rejected entries are crossed; accepted returns scatter back to their original token. Gates remain 1/2, even when the other request is rejected.">
-    <Matrix name="Requested addresses: token rows × two slots" rows={routes.map((row, token) => row.map((id, slot) => `t${token}/s${slot} → E${id}`))} />
-    <Arrow>Stable grouping by expert; chosen token first, then original order</Arrow>
-    <div className="moet-branches">{trace.queues.map((queue, id) => <div key={id}
-      className="moet-queue" style={{ '--expert': colour(id) }}>
-      <strong>E{id} queue · {queue.length} requests</strong>
-      {queue.map(item => <div key={`${item.token}-${item.slot}`} data-rejected={!item.accepted || undefined}>
-        t{item.token}/s{item.slot} {item.accepted ? '✓ run' : '× reject'}
-      </div>)}
-      <p>Return scalar {id + 1}; capacity {capacity}</p>
-    </div>)}</div>
-    <Arrow>Return by token/slot, multiply by 1/2 and add</Arrow>
-    <Table label="Same requests, changed acceptance" headers={['Token', 'Dropless Y', 'Capped Y', '10 + capped Y']}
-      rows={trace.updates.map((value, token) => [`t${token}`, full.updates[token], value, 10 + value])} />
+  return <Figure id="M05" caption="Each request retains its token and slot address. Rejected entries are crossed; accepted returns scatter back to their original token. Gates remain 1/2, even when the other request is rejected. Expert i returns the scalar i + 1. A full drop preserves the residual 10; the assignment and token denominators count different things.">
+    <Matrix name="Requested experts per token (slot 0 / slot 1)" rows={[routes.map((row, token) => `t${token} → E${row[0]}/E${row[1]}`)]} />
+    <p>{trace.rejected}/8 assignments rejected; {trace.dropped}/4 complete tokens lose both branches.</p>
     <Controls reset={() => { setCapacity(2); setPriority(0); setChanged(false); }}>
-      <Range label="Slots per expert C" value={capacity} min={0} max={4} onChange={setCapacity} />
       <Select label="First-priority token" value={priority} onChange={value => setPriority(Number(value))}
         options={[0, 1, 2, 3].map(token => [token, `t${token}`])} />
       <button type="button" aria-pressed={changed} onClick={() => setChanged(value => !value)}>t3 requests {changed ? 'E1/E2' : 'E0/E2'}</button>
+      <Range label="Slots per expert C" value={capacity} min={0} max={4} onChange={setCapacity} />
     </Controls>
-    <p>{trace.rejected}/8 assignments rejected; {trace.dropped}/4 complete tokens lose both branches.
-      A full drop preserves residual 10. The denominators count different things.</p>
+    <Matrix name="Expert update Y by token: no cap, capped, capped + residual 10" tight rows={[
+      ['', 'no cap', 'capped', '+ 10'],
+      ...trace.updates.map((value, token) => [`t${token}`, full.updates[token], value, 10 + value]),
+    ]} />
+    <div className="moet-branches moet-queues">{trace.queues.map((queue, id) => <div key={id}
+      className="moet-queue" style={{ '--expert': colour(id) }}>
+      <strong>E{id}: {queue.length} asked</strong>
+      {queue.map(item => <div key={`${item.token}-${item.slot}`} data-rejected={!item.accepted || undefined}>
+        t{item.token}/s{item.slot} {item.accepted ? '✓' : '×'}
+      </div>)}
+    </div>)}</div>
+    <p className="moet-small">Queues group requests by expert, chosen token first and then original order; ✓ runs, × is rejected. Returns go back by token/slot, are multiplied by 1/2 and added.</p>
   </Figure>;
 }
 
@@ -277,7 +337,7 @@ export function MoeTrainingRandomLoad() {
   const high = Math.min(tokens, Math.ceil(Math.max(trace.mean + 4 * Math.sqrt(trace.variance), trace.capacity + 2)));
   const maximum = Math.max(...trace.pmf);
   const width = 560, height = 140;
-  return <Figure id="M06" caption="Exact binomial masses; display zooms around the mean. All 0…T outcomes enter both reported sums. Amber marks N > C, with excess slots encoded by the lower bars.">
+  return <Figure id="M06" caption="Exact binomial masses; display zooms around the mean. All 0…T outcomes enter both reported sums. Amber marks N > C, with excess slots encoded by the lower bars. The two vertical scales differ.">
     <div className="moet-chart-label">P(N = n) for one expert · E = 8 · uniform independent top-k subsets</div>
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Binomial probability bars with overload tail">
       {trace.pmf.slice(low, high + 1).map((mass, index) => {
@@ -288,6 +348,11 @@ export function MoeTrainingRandomLoad() {
       <path d={`M${(trace.capacity - low + .5) * width / (high - low + 1)} 0 V125`} stroke="#fff" strokeDasharray="3 3" />
     </svg>
     <div className="moet-axis"><span>n = {low}</span><span>capacity C = {trace.capacity}</span><span>n = {high}</span></div>
+    <Controls reset={() => { setTokens(512); setK(2); setFactor(1); }}>
+      <Select label="Routed rows T" value={tokens} onChange={value => setTokens(Number(value))} options={[[32, '32'], [128, '128'], [512, '512']]} />
+      <Range label="Selected k" value={k} min={1} max={4} onChange={setK} />
+      <Range label="Capacity factor c" value={factor} min={.5} max={1.5} step={.05} onChange={setFactor} />
+    </Controls>
     <div className="moet-chart-label">Expected excess contribution (n − C)₊ P(N = n)</div>
     <svg viewBox={`0 0 ${width} 65`} role="img" aria-label="Expected excess-slot contributions">
       {trace.pmf.slice(low, high + 1).map((mass, index) => {
@@ -297,15 +362,9 @@ export function MoeTrainingRandomLoad() {
           width={width / (high - low + 1) * .82} height={55 * excess / scale} fill="#f093b7" />;
       })}
     </svg>
-    <p className="moet-small">The two vertical scales differ. Upper peak mass: {number(maximum, 6)};
-      lower peak contribution: {number(Math.max(...trace.pmf.map((mass, n) => Math.max(0, n - trace.capacity) * mass)), 6)} expected slots.</p>
-    <Controls reset={() => { setTokens(512); setK(2); setFactor(1); }}>
-      <Select label="Routed rows T" value={tokens} onChange={value => setTokens(Number(value))} options={[[32, '32'], [128, '128'], [512, '512']]} />
-      <Range label="Selected k" value={k} min={1} max={4} onChange={setK} />
-      <Range label="Capacity factor c" value={factor} min={.5} max={1.5} step={.05} onChange={setFactor} />
-    </Controls>
     <p>Mean {number(trace.mean)}; variance {number(trace.variance)}; C = ceil(cTk/E) = {trace.capacity}.
-      Overload-event probability {number(trace.tail, 6)}; expected rejected-assignment fraction {number(trace.rejectedShare, 6)}.</p>
+      Overload-event probability {number(trace.tail, 6)}; expected rejected-assignment fraction {number(trace.rejectedShare, 6)}.
+      Upper peak mass {number(maximum, 6)}; lower peak contribution {number(Math.max(...trace.pmf.map((mass, n) => Math.max(0, n - trace.capacity) * mass)), 6)} expected slots.</p>
   </Figure>;
 }
 
@@ -317,22 +376,27 @@ export function MoeTrainingBalance() {
   const rows = initial.map((row, index) => index === 0
     ? softmax(row.map((value, id) => Math.log(value) + (id === 0 ? logit : 0))) : row);
   const trace = balance(rows);
-  return <Figure id="M07" caption="The same probability matrix forks into hard requested counts and differentiable column means. Counts are held constant for the local derivative; moving across a tie changes that discrete branch.">
-    <Matrix name={`Rows pₜ · columns ${trace.counts.map((_, id) => `E${id}`).join(', ')}`} rows={rows} selected={(row, column) => trace.ids[row].includes(column)} />
-    <div className="moet-fork">
-      <div><Arrow>top-1 → count → divide by Tk = 4</Arrow><Matrix name="f (stop gradient)" rows={[trace.hard]} /></div>
-      <div><Arrow>column sum → divide by T = 4</Arrow><Matrix name="P (differentiable)" rows={[trace.soft]} /></div>
-    </div>
+  const ids = trace.counts.map((_, id) => `E${id}`);
+  return <Figure id="M07" caption="The same probability matrix forks into hard requested counts and differentiable column means. Counts are held constant for the local derivative; moving across a tie changes that discrete branch. “Below one” is the counterexample whose value is under one. The balance surrogate is neither a percentage nor a guaranteed distance above one.">
+    <Matrix name={`Rows pₜ · columns ${ids.join(', ')}`} tight
+      rows={rows.map(row => row.map(value => number(value).replace(/^(-?)0\./, '$1.')))}
+      selected={(row, column) => trace.ids[row].includes(column)} />
     <div className="moet-sum">{trace.counts.length} × Σ fᵢPᵢ = {number(trace.loss, 6)}</div>
-    <Controls reset={() => { setFixture('worked'); setLogit(0); }}>
-      <Select label="Probability fixture" value={fixture} onChange={setFixture}
-        options={[["worked", "Worked example"], ["counterexample", "Counterexample"], ["ties", "Equal rows"]]} />
-      <Range label="First-row E0 logit change" value={logit} min={-1} max={1} step={.05} onChange={setLogit} />
-    </Controls>
-    <Table label="Corresponding expert columns" headers={['Expert', 'Requested count', 'f', 'P', 'f × P']}
-      rows={trace.counts.map((count, id) => [`E${id}`, count, number(trace.hard[id]), number(trace.soft[id]), number(trace.hard[id] * trace.soft[id])])} />
     <p>Count CV² = {number(trace.cvSquared)}; maximum/mean load = {number(trace.peak)}.
-      First-row logit derivative {vector(trace.gradient[0])}. The balance surrogate is neither a percentage nor a guaranteed distance above one.</p>
+      First-row logit derivative {vector(trace.gradient[0])}.</p>
+    <Controls dense reset={() => { setFixture('worked'); setLogit(0); }}>
+      <Range label="First-row E0 logit change" value={logit} min={-1} max={1} step={.05} onChange={setLogit} />
+      <Select label="Probability rows" value={fixture} onChange={setFixture}
+        options={[["worked", "Worked rows"], ["counterexample", "Below one"], ["ties", "Equal rows"]]} />
+    </Controls>
+    <div className="moet-fork moet-fork-keep">
+      <div><Arrow>count ÷ Tk</Arrow><Matrix name="f (stop gradient)" rows={[trace.hard]} /></div>
+      <div><Arrow>column mean</Arrow><Matrix name="P (has gradient)" rows={[trace.soft]} /></div>
+    </div>
+    <Matrix name="Expert columns: count n, f, P and f × P" tight digits={3} rows={[
+      ['', ...ids], ['n', ...trace.counts], ['f', ...trace.hard], ['P', ...trace.soft],
+      ['fP', ...trace.hard.map((value, id) => value * trace.soft[id])],
+    ]} />
   </Figure>;
 }
 
@@ -355,7 +419,7 @@ export function MoeTrainingGradient() {
       <Range label="Balance coefficient α" value={alpha} min={0} max={1} step={.05} onChange={setAlpha} />
       <Range label="z coefficient β" value={beta} min={0} max={.2} step={.01} onChange={setBeta} />
     </Controls>
-    <p>Task/auxiliary cosine: {trace.cosine == null ? 'undefined (zero auxiliary vector)' : number(trace.cosine)}.
+    <p>Task/auxiliary cosine: {trace.cosine == null ? '— (zero auxiliary vector)' : number(trace.cosine)}.
       Old logits {vector(trace.logits)} → old − 0.1 × sum → {vector(trace.updated)}.
       At α = .5 and β = 0 the opposing derivatives cancel in this example.</p>
   </Figure>;
@@ -369,36 +433,34 @@ export function MoeTrainingZLoss() {
   const normalizer = logsumexp(logits);
   return <Figure id="M09" caption="The stable circuit subtracts the maximum for exponentiation and adds it back after the logarithm. A common shift cancels in softmax but survives in log-sum-exp.">
     <Matrix name="Shifted logits" rows={[logits]} />
-    <Arrow>subtract max {number(maximum)} → exp</Arrow>
-    <Matrix name="Safe exponential masses" rows={[exps]} />
-    <div className="moet-fork">
-      <div><Arrow>divide by sum {number(sum(exps))}</Arrow><Matrix name="Unchanged probabilities" rows={[softmax(logits)]} /></div>
-      <div><Arrow>log(sum) + max → square</Arrow><Matrix name="Normalizer ℓ and ℓ²" rows={[[normalizer, normalizer * normalizer]]} /></div>
-    </div>
-    <Controls reset={() => setOffset(0)}><Range label="Common score shift" value={offset} min={-4} max={4} step={.25} onChange={setOffset} /></Controls>
     <p>E0 still wins with probability .99. Squared z-loss = {number(normalizer * normalizer)}.
       Zero z-loss at offset zero coexists with concentrated routing.</p>
+    <Controls reset={() => setOffset(0)}><Range label="Common score shift" value={offset} min={-4} max={4} step={.25} onChange={setOffset} /></Controls>
+    <Arrow>subtract max {number(maximum)} → exp</Arrow>
+    <Matrix name="Safe exponential masses" rows={[exps]} />
+    <div className="moet-fork moet-fork-keep">
+      <div><Arrow>÷ sum {number(sum(exps))}</Arrow><Matrix name="Unchanged probabilities" rows={[softmax(logits)]} /></div>
+      <div><Arrow>log(sum) + max → square</Arrow><Matrix name="Normalizer ℓ and ℓ²" rows={[[normalizer, normalizer * normalizer]]} /></div>
+    </div>
   </Figure>;
 }
 
 export function MoeTrainingScope() {
   const [equal, setEqual] = useState(false), [moved, setMoved] = useState(false);
   const trace = scopeTrace(equal, moved);
-  return <Figure id="M10" caption="Moving the middle row changes group membership but preserves the pooled dataset. Each group first forms its own hard/soft product; pooling multiplies different means.">
-    <div className="moet-fork">{trace.groups.map((rows, index) => <div key={index}>
+  return <Figure id="M10" caption="Moving the middle row changes group membership but preserves the pooled dataset. Each group first forms its own hard/soft product (count fraction × mean probability × 2); pooling multiplies different means.">
+    <div className="moet-fork moet-fork-keep">{trace.groups.map((rows, index) => <div key={index}>
       <Matrix name={`Group ${index === 0 ? 'A' : 'B'}: ${rows.length} rows`} rows={rows} />
-      <Arrow>count fraction × mean probability × 2</Arrow>
-      <p>f = {vector(trace.local[index].hard)}, P = {vector(trace.local[index].soft)}</p>
-      <p>Local loss {number(trace.local[index].loss)}</p>
+      <p>f = {vector(trace.local[index].hard)}, P = {vector(trace.local[index].soft)}; local loss {number(trace.local[index].loss)}</p>
     </div>)}</div>
+    <Controls reset={() => { setEqual(false); setMoved(false); }}>
+      <button type="button" aria-pressed={moved} onClick={() => setMoved(value => !value)}>Middle row in {moved ? 'B' : 'A'}</button>
+      <button type="button" aria-pressed={equal} onClick={() => setEqual(value => !value)}>{equal ? 'Rows identical' : 'Rows differ'}</button>
+    </Controls>
     <div className="moet-fork">
       <div className="moet-sum">Token-weighted local losses<br />{number(trace.weightedLocal, 6)}</div>
       <div className="moet-sum">Pooled f = {vector(trace.global.hard)}<br />Pooled P = {vector(trace.global.soft)}<br />Pooled loss {number(trace.global.loss, 6)}</div>
     </div>
-    <Controls reset={() => { setEqual(false); setMoved(false); }}>
-      <button type="button" aria-pressed={moved} onClick={() => setMoved(value => !value)}>Middle row in {moved ? 'B' : 'A'}</button>
-      <button type="button" aria-pressed={equal} onClick={() => setEqual(value => !value)}>{equal ? 'Identical rows' : 'Contrasting rows'}</button>
-    </Controls>
     <p>Pooling is unchanged by the move. Identical rows make the two objectives agree.</p>
     <div className="moet-layer-panels">
       <div><strong>Layer 1, its own matrices</strong><Matrix name="Requested fractions" rows={[[1, 0]]} /><MapDrawing expert={0} /></div>
@@ -439,29 +501,27 @@ export function MoeTrainingBias() {
   const replay = biasReplay(speed, affinity);
   const current = replay.history[step];
   const first = current.routes[0];
-  return <Figure id="M12" caption="A deterministic replay of twelve repeated synthetic batches, not a fitted-model training curve. Original sigmoid affinities determine the weights; the bias only changes which IDs are requested.">
-    <Matrix name="Original affinities s, first row" rows={[replay.affinities[0]]} />
-    <div className="moet-fork">
-      <div><Arrow>add old bias, then top-2</Arrow>
-        <Matrix name="Selection scores s + b" rows={[replay.affinities[0].map((value, id) => value + current.bias[id])]} />
-        <p>IDs {vector(first.ids)}</p></div>
-      <div><Arrow>Gather original s at those IDs → normalize</Arrow>
+  return <Figure id="M12" caption="A deterministic replay of twelve repeated synthetic batches, not a fitted-model training curve. Original sigmoid affinities determine the weights; the bias only changes which IDs are requested. Expert i returns the scalar i + 1; the displayed batch is outlined in the replay counts.">
+    <div className="moet-fork moet-fork-keep moet-fork-end">
+      <div><Matrix name="First row: s (left), s + b (right); rows E0, E1, E2" tight
+          rows={replay.affinities[0].map((value, id) => [short(value), short(value + current.bias[id])])}
+          selected={(row, column) => column === 1 && first.ids.includes(row)} />
+        <p>Top-2 of s + b selects IDs {vector(first.ids)}.</p></div>
+      <div><Arrow>normalize original s</Arrow>
         <Matrix name="Applied gates (same ID order)" rows={[first.gates]} />
-        <p>Weighted scalar return, Fᵢ = i + 1: {number(sum(first.ids.map((id, index) => (id + 1) * first.gates[index])))}</p></div>
-    </div>
-    <div className="moet-feedback">
-      <Matrix name={`Batch ${step} requested counts`} rows={[current.counts]} />
-      <Arrow>target 8/3 − count → sign × u</Arrow>
-      <Matrix name={`Bias for batch ${step + 1}`} rows={[current.nextBias]} />
-      <p>Feedback enters the next batch; the current batch used {vector(current.bias)}.</p>
+        <p>Return Σ g(i + 1) = {number(sum(first.ids.map((id, index) => (id + 1) * first.gates[index])))}</p></div>
     </div>
     <Controls reset={() => { setSpeed(.02); setAffinity(.8); setStep(0); }}>
-      <Range label="Bias update speed u" value={speed} min={0} max={.2} step={.01} onChange={setSpeed} />
       <Range label="First-row E0 affinity" value={affinity} min={.1} max={.9} step={.05} onChange={setAffinity} />
+      <Range label="Bias update speed u" value={speed} min={0} max={.2} step={.01} onChange={setSpeed} />
       <Range label="Displayed batch" value={step} min={0} max={11} onChange={setStep} />
     </Controls>
-    <Table label="All twelve replay counts" headers={['Batch', 'E0', 'E1', 'E2']}
-      rows={replay.history.map(item => [item.step, ...item.counts])} />
+    <div className="moet-feedback">
+      <Matrix name={`Batch ${step} counts, then bias for batch ${step + 1} (target 8/3 − count → sign × u)`} rows={[current.counts, current.nextBias]} />
+      <p>The current batch used bias {vector(current.bias)}.</p>
+    </div>
+    <Matrix name="All twelve replay counts, batch: E0 · E1 · E2" rows={[replay.history.map(item => `${item.step}: ${item.counts.join(' · ')}`)]}
+      selected={(_, column) => column === step} />
     <p>At u = 0 all feedback vanishes. Larger updates can alternate the overloaded expert; they do not guarantee that identical rows split within a batch.</p>
   </Figure>;
 }
@@ -474,6 +534,7 @@ export function MoeTrainingCausality() {
       <div><strong>Permitted prefix</strong><Matrix name="Current row score" rows={[[.7]]} expert={0} /><span>prediction boundary</span></div>
       <div className="moet-future"><strong>Future suffix</strong><Matrix name="Competing row score" rows={[[future]]} expert={0} /><span>not permitted context</span></div>
     </div>
+    <Controls reset={() => setFuture(.6)}><Range label="Future competitor score" value={future} min={.1} max={.9} step={.1} onChange={setFuture} /></Controls>
     <div className="moet-fork">
       <div><Arrow>Expert choice: compare both rows</Arrow><div className="moet-queue" style={{ '--expert': colour(0) }}>
         <strong>One slot</strong><div>{currentSelected ? 'Current row' : 'Future row'}</div>
@@ -482,7 +543,6 @@ export function MoeTrainingCausality() {
         <strong>Current scores [.7,.4], bias [0,0]</strong><div>Current row → E0</div>
       </div><p>Future score has no edge into this decision.</p></div>
     </div>
-    <Controls reset={() => setFuture(.6)}><Range label="Future competitor score" value={future} min={.1} max={.9} step={.1} onChange={setFuture} /></Controls>
   </Figure>;
 }
 
@@ -491,11 +551,17 @@ export function MoeTrainingGranularity() {
   const budget = expertBudget(refinement, shared);
   const parentColours = [...expertColours, '#73c6dd', '#e79268'];
   return <Figure id="M14" caption="Rectangle area encodes expert hidden width at fixed d = 24. In this separate six-parent budget example, colour tracks the original parent map, and P0.1 means child 1 of parent 0. Refinement preserves total expert-map area and selected work; the separate router grows with the routed candidate count.">
-    <Scroll label="Equal-area expert map budget"><div className="moet-area-bank">{Array.from({ length: budget.experts }, (_, id) =>
-      <div key={id} className="moet-area-expert" style={{ '--expert': parentColours[Math.floor(id / refinement)], width: `${100 / budget.experts}%` }}
-        data-active={id < budget.active || undefined} data-shared={id < shared || undefined}>
-        <span>P{Math.floor(id / refinement)}.{id % refinement}{id < shared ? ' S' : ''}</span>
-      </div>)}</div></Scroll>
+    <div className="moet-area-bank" role="img" aria-label={`${budget.experts} experts of hidden width ${budget.hidden}; ${budget.active} active per row, ${shared} of them shared`}>
+      {Array.from({ length: 6 }, (_, parent) => <div key={parent} className="moet-area-parent">
+        {Array.from({ length: refinement }, (_, child) => {
+          const id = parent * refinement + child;
+          return <div key={id} className="moet-area-expert" style={{ '--expert': parentColours[parent] }}
+            data-active={id < budget.active || undefined} data-shared={id < shared || undefined}>
+            <span>P{parent}.{child}{id < shared ? ' S' : ''}</span>
+          </div>;
+        })}
+      </div>)}
+    </div>
     <div className="moet-key"><span>Outline = active for one row</span><span>Hatching = always-on shared</span></div>
     <Matrix name="Router map shape (stored separately)" rows={[[budget.routed, '×', budget.width]]} />
     <Controls reset={() => { setRefinement(1); setShared(0); setPerturb(false); }}>
@@ -524,6 +590,21 @@ export function MoeTrainingGranularity() {
 const byteName = value => value === 256 ? 'BOS (input only)' : value === 32 ? 'space · 32'
   : value >= 33 && value <= 126 ? `${String.fromCharCode(value)} · ${value}` : `byte ${value}`;
 
+function EmbeddingStrips({ context, x }) {
+  const scale = Math.max(1e-9, ...x.map(Math.abs));
+  return <div className="moet-strips" role="img"
+    aria-label={`Four looked-up embedding rows of eight values each, largest magnitude ${number(scale, 3)}`}>
+    {context.map((id, position) => <div key={position} className="moet-strip">
+      <span>{byteName(id)}</span>
+      <div>{x.slice(position * 8, position * 8 + 8).map((value, column) => <i key={column}
+        title={number(value, 3)} style={{
+          background: value >= 0 ? '#e8b860' : '#9aa7ba',
+          opacity: .15 + .85 * Math.abs(value) / scale,
+        }} />)}</div>
+    </div>)}
+  </div>;
+}
+
 export function MoeTrainingSavedModel() {
   const [model, setModel] = useState(null), [failed, setFailed] = useState(false), [attempt, setAttempt] = useState(0);
   const [index, setIndex] = useState(100), [disabled, setDisabled] = useState(-1);
@@ -544,43 +625,35 @@ export function MoeTrainingSavedModel() {
   const trace = disabled < 0 ? baseline : savedPrediction(model, index, disabled);
   const location = model.heldout_locations[index];
   const maximum = Math.max(...trace.probabilities);
-  return <Figure id="M15" caption="Actual saved NumPy parameters, evaluated here without fitting. Ablation sets one expert's contribution to zero and preserves the original selected denominator. The fixed model is auxiliary policy, seed 17, step 400.">
-    <p>Held-out paragraph {location[0]}, byte position {location[1]}; target {byteName(trace.target)}.</p>
-    <Matrix name="Four strictly preceding byte IDs" rows={[trace.context.map(byteName)]} />
-    <Arrow>Look up four rows of embedding [257 × 8], concatenate → width 32</Arrow>
-    <div className="moet-embedding">{trace.context.map((id, position) =>
-      <Matrix key={position} name={`Position ${position}: ${byteName(id)}`}
-        rows={[trace.x.slice(position * 8, position * 8 + 8)]} />)}</div>
-    <Arrow>Router [4 × 32] → sigmoid affinities → top-2</Arrow>
-    <div className="moet-bank">{expertColours.map((_, id) => <div key={id} className="moet-expert"
+  return <Figure id="M15" caption="Actual saved NumPy parameters, evaluated here without fitting. Each strip is one looked-up embedding row of the four strictly preceding bytes: amber cells are positive, grey-blue negative, and stronger colour means larger magnitude. The router turns x into four sigmoid affinities and keeps the top two; each card shows affinity → applied gate, and each expert is a 32 → 16 → 32 SwiGLU. The expert sum plus the saved x enters the head [256 × 32] plus bias; bar heights share one linear scale. Ablation sets one expert's contribution to zero and preserves the original selected denominator. The fixed model is auxiliary policy, seed 17, step 400.">
+    <Arrow>Embedding rows [257 × 8] of the four preceding bytes → x, width 32</Arrow>
+    <EmbeddingStrips context={trace.context} x={trace.x} />
+    <div className="moet-bank moet-compact">{expertColours.map((_, id) => <div key={id} className="moet-expert"
       style={{ '--expert': colour(id) }} data-selected={trace.routing.ids.includes(id) || undefined}>
-      <strong>E{id}{disabled === id ? ' · zeroed' : ''}</strong>
-      <MapDrawing expert={id} width={4} hidden={2} selected={trace.routing.ids.includes(id)} />
-      <span>32 → 16 → 32 SwiGLU<br />(4 → 2 → 4 coordinates drawn)</span><p>affinity {number(trace.routing.affinity[id])}<br />gate {number(trace.routing.gates[id])}</p>
+      <strong>E{id}{disabled === id ? ' zeroed' : ''}</strong>
+      <p>{number(trace.routing.affinity[id], 3)} → {number(trace.routing.gates[id], 3)}</p>
     </div>)}</div>
-    <Arrow>Expert sum + saved x → head [256 × 32] + bias → softmax</Arrow>
-    <div className="moet-chart-label">All 256 next-byte probabilities; height uses a common linear scale</div>
+    <Controls reset={() => { setIndex(100); setDisabled(-1); }}>
+      <Select label="Zero one expert contribution" value={disabled} onChange={value => setDisabled(Number(value))}
+        options={[[-1, 'No ablation'], ...[0, 1, 2, 3].map(id => [id, `E${id}`])]} />
+      <Range label="Held-out target index" value={index} min={0} max={model.heldout_targets.length - 1} onChange={setIndex} />
+    </Controls>
+    <div className="moet-chart-label">Head softmax over all 256 bytes</div>
     <svg viewBox="0 0 512 120" role="img" aria-label="Full next-byte distribution, target highlighted">
       {trace.probabilities.map((p, id) => <rect key={id} x={id * 2} y={110 - p / maximum * 100}
         width="1.5" height={p / maximum * 100} fill={id === trace.target ? '#e8b860' : '#82b4ff'} />)}
     </svg>
     <div className="moet-axis"><span>byte 0</span><span>target in amber</span><span>byte 255</span></div>
-    <Controls reset={() => { setIndex(100); setDisabled(-1); }}>
-      <Range label="Held-out target index" value={index} min={0} max={model.heldout_targets.length - 1} onChange={setIndex} />
-      <Select label="Zero one expert contribution" value={disabled} onChange={value => setDisabled(Number(value))}
-        options={[[-1, 'No ablation'], ...[0, 1, 2, 3].map(id => [id, `E${id}`])]} />
-    </Controls>
-    <p>Target probability {number(trace.probabilities[trace.target], 8)}; baseline NLL {number(baseline.nll, 6)};
-      current NLL {number(trace.nll, 6)}; change {number(trace.nll - baseline.nll, 6)} nats.
-      {disabled >= 0 && !trace.routing.ids.includes(disabled) ? ' This expert was unused, so its ablation is a null intervention.' : ''}</p>
-    <Table label="Highest-probability bytes (full distribution above)" headers={['Byte', 'Probability']}
-      rows={trace.top.map(id => [byteName(id), number(trace.probabilities[id], 8)])} />
+    <p>Paragraph {location[0]}, byte {location[1]}; target {byteName(trace.target)}, probability {number(trace.probabilities[trace.target], 6)}.
+      NLL {number(baseline.nll, 6)} → {number(trace.nll, 6)} (change {number(trace.nll - baseline.nll, 6)} nats).
+      {disabled >= 0 && !trace.routing.ids.includes(disabled) ? ' This expert was not selected for this row, so zeroing it changes nothing.' : ''}
+      {' '}Most likely: {trace.top.slice(0, 3).map(id => `${byteName(id)} (${number(trace.probabilities[id], 4)})`).join(', ')}.</p>
   </Figure>;
 }
 
 export function MoeTrainingNativeMap() {
   const [routingMask, setRoutingMask] = useState(true);
-  return <Figure id="M16" caption="The ordinary Mixtral example is a separate two-layer random causal decoder, not the trained four-byte model. These shapes and counts come from the recorded native CPU run.">
+  return <Figure id="M16" caption={<>The ordinary Mixtral example is a separate two-layer random causal decoder, not the trained four-byte model. These shapes and counts are the output of <code>moe_<wbr />transformers.py</code>, run on a CPU.</>}>
     <div className="moet-fork">
       <div><strong>Saved scratch model</strong>
         <Matrix name="Context IDs" rows={[["t−4", "t−3", "t−2", "t−1"]]} />
@@ -592,13 +665,14 @@ export function MoeTrainingNativeMap() {
         <Matrix name="Each layer's router rows" rows={[[74, '×', 4]]} />
         <Arrow>Final head</Arrow><Matrix name="Logits" rows={[[2, '×', 37, '×', 257]]} /></div>
     </div>
-    <Matrix name="Different mask purposes" rows={[
-      ['first input', 'real input', 'padding'],
-      ['route: yes', 'route: yes', 'route: no'],
-      ['target: depends on shift', 'target: if labelled', 'target: ignored'],
-    ]} />
+    <Table label="Different mask purposes" headers={['Row kind', 'Routed?', 'Scored as a target?']}
+      rows={[
+        ['First input', 'yes', 'depends on the shift'],
+        ['Real input', 'yes', 'if labelled'],
+        ['Padding', 'no', 'ignored'],
+      ]} />
     <Controls reset={() => setRoutingMask(true)}>
-      <button type="button" aria-pressed={routingMask} onClick={() => setRoutingMask(value => !value)}>
+      <button type="button" className="moet-wide" aria-pressed={routingMask} onClick={() => setRoutingMask(value => !value)}>
         Router accounting: {routingMask ? 'valid inputs only' : 'all padded storage rows'}
       </button>
     </Controls>
@@ -673,39 +747,34 @@ export function MoeTrainingDevices() {
   const [moved, setMoved] = useState(false), [changed, setChanged] = useState(false), [local, setLocal] = useState(false);
   const placement = local ? [0, 0, 0, 0] : moved ? [1, 0, 1, 1] : [0, 0, 1, 1];
   const trace = systemsTrace(placement, changed, 4, local);
-  return <Figure id="M19" caption="Two CPU-simulated rank partitions; this is an address and payload model, not an all-to-all timing measurement. The all-local fixture puts every token and expert on rank 0. Gates stay fixed while placement or one requested ID changes.">
-    <Matrix name="Source token rows: t0, t1, t2, t3" rows={trace.inputs} />
-    <div className="moet-ranks">{[0, 1].map(rank => <div className="moet-rank" key={rank}>
-      <strong>Rank {rank}: expert weights</strong>
-      <div className="moet-bank">{placement.map((owner, id) => owner === rank && <div className="moet-expert" key={id} style={{ '--expert': colour(id) }}>
-        <strong>E{id}: {id + 1} × identity</strong><MapDrawing expert={id} width={2} linear />
-        <Matrix name={`E${id} matrix`} rows={[[id + 1, 0], [0, id + 1]]} expert={id} />
-      </div>)}</div>
-      <div className="moet-queue" style={{ '--expert': '#bfc3c9' }}>
+  return <Figure id="M19" caption="Two CPU-simulated rank partitions; this is an address and payload model, not an all-to-all timing measurement. Token inputs are t0 = [1, 2], t1 = [3, 4], t2 = [5, 6], t3 = [7, 8]; expert i multiplies its two-coordinate input by i + 1 (a scaled identity map). Forward dispatches input rows and returns weighted expert outputs; backward dispatches return gradients and adds input gradients by token. The all-local fixture puts every token and expert on rank 0. Gates stay fixed while placement or one requested ID changes. Forward payload = remote assignments × 2 directions × d = 2 values × 4 bytes.">
+    <div className="moet-ranks moet-ranks-keep">{[0, 1].map(rank => <div className="moet-rank" key={rank}>
+      <strong>Rank {rank}</strong>
+      <div className="moet-queue moet-requests" style={{ '--expert': '#bfc3c9' }}>
         {trace.requests.filter(item => item.destination === rank).map(item => <div key={`${item.token}-${item.slot}`}>
           <span style={{ color: colour(item.expert) }}>E{item.expert}</span> ← t{item.token}/s{item.slot}
-          {' '}{item.source !== rank ? `↗ from rank ${item.source}` : 'local'}
-          <br />Return {vector(item.returned)} × {number(item.gate)}
+          {' '}{item.source !== rank ? '↗ remote' : 'local'}
+          <br />{vector(item.returned)} × {number(item.gate)}
         </div>)}
       </div>
-      <Arrow>Grouped matrix products → preserve t/slot return address</Arrow>
+      <div className="moet-chips">{placement.map((owner, id) => owner === rank && <span key={id}
+        style={{ '--expert': colour(id) }}>E{id} × {id + 1}</span>)}
+        {!placement.includes(rank) && <span className="moet-chip-empty">no experts</span>}</div>
     </div>)}</div>
-    <div className="moet-data-path"><span>Forward: dispatch input rows →</span><span>← weighted expert returns</span></div>
-    <div className="moet-data-path moet-backward"><span>Backward: dispatch return gradients →</span><span>← input gradients, add by token</span></div>
-    <div className="moet-fork">
-      <Matrix name="Addressed sums, t0…t3" rows={trace.output} />
-      <Matrix name="Input gradients for L = sum(Y)" rows={trace.inputGradient} />
-    </div>
     <Controls reset={() => { setMoved(false); setChanged(false); setLocal(false); }}>
       <button type="button" aria-pressed={!local && moved} disabled={local}
         onClick={() => setMoved(value => !value)}>
         E0 on rank {placement[0]}{local ? ' (all local)' : ''}
       </button>
       <button type="button" aria-pressed={changed} onClick={() => setChanged(value => !value)}>t2 requests {changed ? 'E0/E3' : 'E1/E3'}</button>
-      <button type="button" aria-pressed={local} onClick={() => setLocal(value => !value)}>All-local comparison: {local ? 'on' : 'off'}</button>
+      <button type="button" aria-pressed={local} onClick={() => setLocal(value => !value)}>All local: {local ? 'on' : 'off'}</button>
     </Controls>
-    <p>Remote assignments {trace.remote}; forward input-plus-return payload {trace.bytes} bytes = remote × 2 directions × d2 × 4 bytes.
-      Rank row work {vector(trace.rankRows)}. Replica parameter-gradient reduction is a separate operation from these activation transfers.</p>
+    <p>Remote {trace.remote}; payload {trace.bytes} bytes; rank rows {vector(trace.rankRows)}.</p>
+    <div className="moet-fork moet-fork-keep">
+      <Matrix name="Y, t0…t3" tight rows={trace.output} />
+      <Matrix name="∂(ΣY)/∂x" tight rows={trace.inputGradient} />
+    </div>
+    <p className="moet-small">Replica parameter-gradient reduction is a separate operation from these activation transfers.</p>
   </Figure>;
 }
 

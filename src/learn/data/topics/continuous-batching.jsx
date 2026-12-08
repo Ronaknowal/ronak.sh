@@ -1,4 +1,4 @@
-// Generated from accepted immutable content by scripts/render-continuous-batching-lesson.mjs.
+// Generated from the manuscript by scripts/render-continuous-batching-lesson.mjs.
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
@@ -32,10 +32,10 @@ function ContinuousBatchingLesson() {
       "read. Correctness requires their identities, positions and lifetimes to agree."
     }</Prose>
     
-    <Prose opening="prerequisites">{"The "}<a href={"/learn/path/full-curriculum/kv-cache-memory-management?module=large-language-models"}>{"KV-cache lesson"}</a>{" explains the per-layer keys and values we retain. The "}<a href={
+    <Prose opening="prerequisites">{"The "}<a href={"/learn/path/full-curriculum/kv-cache-memory-management?module=large-language-models"}>{"KV-cache lesson"}</a>{" explains the per-layer keys and values we store. The "}<a href={
       "/learn/path/full-curriculum/causal-language-modeling-next-token-prediction?module=large-language-models"
     }>{"causal decoder"}</a>{
-      " supplies the complete PyTorch network used here. We refresh both contracts before extending " +
+      " provides the complete PyTorch network used here. We refresh both contracts before extending " +
       "them. No operating-systems paging or queueing-theory prerequisite is assumed."
     }</Prose>
     
@@ -44,7 +44,7 @@ function ContinuousBatchingLesson() {
       "online-softmax derivation in section 9 and the multi-worker discussion in section 14 are " +
       "visible deeper branches. The concrete normalization rule and the local request lifecycle are " +
       "part of the first pass. The Python programs run locally; the interactive drawings operate " +
-      "finite models and recorded observations."
+      "finite models and saved observations."
     }</Prose>
     
     <span id="1-why-it-exists" aria-hidden="true" />
@@ -73,7 +73,7 @@ function ContinuousBatchingLesson() {
       "A request record therefore needs its identity, prompt IDs, generated IDs, computed length, " +
       "arrival time, output cap and state. The "
     }<strong>{"cap"}</strong>{
-      " is an upper bound supplied before execution. The actual stopping point may be earlier and " +
+      " is an upper bound declared before execution. The actual stopping point may be earlier and " +
       "is not known to the scheduler. Two requests with identical lengths still need distinct " +
       "identities."
     }</Prose>
@@ -117,9 +117,9 @@ function ContinuousBatchingLesson() {
     <H2>{"3. Refill the empty slot"}</H2>
     
     <Prose>{"Consider eight requests A–H arriving together, four slots, and completion lengths "}<code>{"[30, 500, 25, 480, 40, 450, 20, 510]"}</code>{
-      " work units. These lengths belong to a supplied workload oracle. Admission uses arrival " +
-      "order, not foreknowledge of which response will finish soonest. For this first comparison " +
-      "every nonempty iteration lasts one unit."
+      " work units. These completion lengths describe the workload; the scheduler never reads them. " +
+      "Admission uses arrival order, not foreknowledge of which response will finish soonest. For " +
+      "this first comparison every nonempty iteration lasts one unit."
     }</Prose>
     
     <CbSchedules />
@@ -143,21 +143,21 @@ function ContinuousBatchingLesson() {
     
     <Prose>{
       "Both schedules perform 2055 request-work units. Continuous batching removes idle slot " +
-      "intervals; it does not shorten an individual request's prescribed work. The ratio 1010/595, " +
-      "about 1.697, is a ratio under the equal-iteration-time model. Real iteration time changes " +
-      "with token count, history length, kernels and memory traffic. This drawing is not a hardware " +
-      "speed measurement."
+      "intervals; it does not shorten any request's own work. The ratio 1010/595, about 1.697, is a " +
+      "ratio under the equal-iteration-time model. Real iteration time changes with token count, " +
+      "history length, kernels and memory traffic. This drawing is not a hardware speed " +
+      "measurement."
     }</Prose>
     
     <Prose>{
       "To run the complete examples, extract the lesson's file bundle into one directory. Use " +
-      "Python 3.11 or later; the recorded environment used NumPy 2.3.5 and CPU PyTorch 2.14.0. A " +
+      "Python 3.11 or later; the saved results came from NumPy 2.3.5 and CPU PyTorch 2.14.0. A " +
       "separate virtual environment keeps these dependencies local. The ordinary Transformers route " +
       "in section 12 has additional pinned packages and a separately downloaded model. Start with " +
       "the standard-library scheduler:"
     }</Prose>
     
-    <CodeBlock language={"bash"}>{
+    <CodeBlock language={"bash"} filename={"setup_environment.sh"} title={"setup_environment.sh"}>{
       "python -m venv .venv\n" +
       "# Activate .venv using your shell's activation command.\n" +
       "python -m pip install numpy==2.3.5 torch==2.14.0\n" +
@@ -167,7 +167,7 @@ function ContinuousBatchingLesson() {
     <Prose>{"The "}<code>{"README.md"}</code>{
       " gives Windows and POSIX activation commands, every program's inputs, and the model " +
       "acquisition step. "
-    }<code>{"iteration_scheduler.py"}</code>{" prints JSON with both schedules, every interval and the changed-input checks. Its top-level "}<code>{"schedule"}</code>{" function is useful independently of the verification fixtures."}</Prose>
+    }<code>{"iteration_"}<wbr />{"scheduler."}<wbr />{"py"}</code>{" prints JSON with both schedules, every interval and a cancellation check. Its top-level "}<code>{"schedule"}</code>{" function is also useful on its own, apart from those checks."}</Prose>
     
     <Prose>
     <a href="/learn-code/continuous-batching/continuous-batching-programs.zip" download>Download the complete program bundle</a>{' · '}<a href="/learn-code/continuous-batching/README.md">Setup and file guide</a>
@@ -229,7 +229,7 @@ function ContinuousBatchingLesson() {
       "lacks a completed-response elapsed time under this definition."
     }</Prose>
     
-    <Prose>{"For supplied times a = 2, emissions "}<code>{"[5, 6.5, 8]"}</code>{", TTFT is 3, gaps are "}<code>{"[1.5, 1.5]"}</code>{
+    <Prose>{"For declared times a = 2, emissions "}<code>{"[5, 6.5, 8]"}</code>{", TTFT is 3, gaps are "}<code>{"[1.5, 1.5]"}</code>{
       " and response elapsed is 6. These are arithmetic over declared clocks. Later we will inspect " +
       "actual framework timestamps without inventing event times the API did not record."
     }</Prose>
@@ -275,16 +275,17 @@ function ContinuousBatchingLesson() {
     <CbScatter />
     
     <Prose>{
-      "After the forward, scatter rows back using the recorded segment-to-request mapping. A " +
-      "request's ID persists when its row number changes. Comparing only the multiset of output IDs " +
-      "would miss a swap between A and B."
+      "After the forward, scatter rows back using the saved segment-to-request mapping. A request's " +
+      "ID persists when its row number changes. Comparing only the multiset of output IDs would " +
+      "miss a swap between A and B."
     }</Prose>
     
-    <Prose>{"The complete "}<code>{"packed_decoder.py"}</code>{" reuses the actual "}<code>{"TinyLM"}</code>{
+    <Prose>{"The complete "}<code>{"packed_"}<wbr />{"decoder."}<wbr />{"py"}</code>{" reuses the actual "}<code>{"TinyLM"}</code>{
       " class from the causal lesson. It has learned absolute position embeddings, explicit " +
-      "attention layers and a feed-forward network. Here a three-layer, width-16, four-head random " +
-      "fixture supplies fixed weights. This is an architecture comparison, not trained language " +
-      "quality. The Pythia network later uses a different position mechanism and tokenizer."
+      "attention layers and a feed-forward network. Here a three-layer, width-16, four-head model " +
+      "with fixed random weights stands in. This is an architecture comparison, not trained " +
+      "language quality. The Pythia network later uses a different position mechanism and " +
+      "tokenizer."
     }</Prose>
     
     <Program file="packed_decoder.py" />
@@ -298,10 +299,10 @@ function ContinuousBatchingLesson() {
       "assembled all layers."
     }</Prose>
     
-    <Prose>{"Its manual attention and PyTorch's "}<code>{"scaled_dot_product_attention"}</code>{
-      " use matching scale and masks. FP64 comparisons check mixed prefill/decode chunks and " +
+    <Prose>{"Its manual attention and PyTorch's "}<code>{"scaled_"}<wbr />{"dot_"}<wbr />{"product_"}<wbr />{"attention"}</code>{
+      " use matching scale and masks. FP64 comparisons check mixed prefill/​decode chunks and " +
       "reordered requests against independent full-prefix TinyLM calls at absolute and relative " +
-      "tolerance 10⁻¹². An A-only perturbation leaves B exactly unchanged in the tested fixture. A " +
+      "tolerance 10⁻¹². An A-only perturbation leaves B exactly unchanged in the tested model. A " +
       "partial fork followed by a child append also matches the independently recomputed child " +
       "prefix; its maximum absolute discrepancy was about 4.44 × 10⁻¹⁶. These checks establish the " +
       "tested operator correspondence, not universal bitwise equality across devices."
@@ -315,11 +316,12 @@ function ContinuousBatchingLesson() {
       "not implement a fused GPU segmented-attention kernel."
     }</Prose>
     
-    <Prose>{"The complete inherited "}<code>{"tiny_causal_lm.py"}</code>{
-      " is included for the packed decoder's architecture import. Its training entry point belongs " +
-      "to the causal-modeling lesson and is not executed by this workflow. The bundled Alice " +
-      "train/heldout files and provenance preserve that helper's complete inputs; this lesson's " +
-      "native campaign uses only the declared train-text prefixes and trains no model."
+    <Prose>{"The complete "}<code>{"tiny_"}<wbr />{"causal_"}<wbr />{"lm."}<wbr />{"py"}</code>{
+      " from the causal-decoder lesson is included for the packed decoder's architecture import. " +
+      "Its training entry point belongs to the causal-modeling lesson and is not executed by this " +
+      "workflow. The bundled Alice train/​heldout files and their source record provide that " +
+      "helper's complete inputs; this lesson's native campaign uses only the declared train-text " +
+      "prefixes and trains no model."
     }</Prose>
     
     <Program file="tiny_causal_lm.py" />
@@ -345,7 +347,7 @@ function ContinuousBatchingLesson() {
       "For logical position t, compute block b = floor(t/C), offset o = t mod C, and physical page " +
       "p = table[b]. Then read the K/V cell at p, o. Layer, head and feature coordinate remain " +
       "additional axes. Our actual arrays have shape "
-    }<code>{"[layer, head, physical_page, offset, coordinate]"}</code>{
+    }<code>{"[layer, head, physical_"}<wbr />{"page, offset, coordinate]"}</code>{
       "; the drawing simplifies those axes explicitly instead of turning a token position into a " +
       "feature coordinate."
     }</Prose>
@@ -395,16 +397,17 @@ function ContinuousBatchingLesson() {
     }</Prose>
     
     <Prose>{
-      "The complete shared pool supplies actual NumPy K/V arrays rather than page-number " +
-      "bookkeeping alone. It also supplies a dense logical read so that each operation can be " +
-      "compared with an independent expected history."
+      "The complete shared pool stores actual NumPy K/V arrays rather than page-number bookkeeping " +
+      "alone. It also provides a dense logical read so that each operation can be compared with an " +
+      "independent expected history."
     }</Prose>
     
     <Program file="shared_pool.py" />
     
     <Prose>{""}<code>{"create"}</code>{" installs an empty identity. "}<code>{"append"}</code>{
-      " validates the incoming layer/head/row/coordinate shape, computes new-page and private-tail " +
-      "requirements, stages the touched arrays, and commits only after all requirements fit. "
+      " validates the incoming layer/​head/​row/​coordinate shape, computes new-page and " +
+      "private-tail requirements, stages the touched arrays, and commits only after all " +
+      "requirements fit. "
     }<code>{"dense"}</code>{" follows the table and truncates at valid length. "}<code>{"snapshot"}</code>{
       " records all metadata and whole-array hashes, making a failed append's unchanged-state claim " +
       "testable. A scheduler may choose a smaller chunk before calling "
@@ -423,7 +426,7 @@ function ContinuousBatchingLesson() {
       "Releasing a request traverses its table, so its cost grows with the number of references " +
       "released. Appending costs the new-row writes plus any necessary tail copy. Dense gathering " +
       "deliberately materializes a logical view for verification; the addressed attention operator " +
-      "in section 9 can instead consume one page at a time. The tests cover multiple fork/release " +
+      "in section 9 can instead consume one page at a time. The tests cover multiple fork/​release " +
       "orders, actual value conservation, physical reuse and whole-state equality after an " +
       "out-of-memory refusal."
     }</Prose>
@@ -468,14 +471,14 @@ function ContinuousBatchingLesson() {
       "just a percentage of matching text."
     }</Prose>
     
-    <Prose>{""}<code>{"SharedPool.fork"}</code>{
+    <Prose>{""}<code>{"SharedPool."}<wbr />{"fork"}</code>{
       " increments one reference per table entry. Reference counts count ownership paths, not token " +
       "counts. "
     }<code>{"append"}</code>{
       " includes a partial shared tail in its reservation requirement, so insufficient space fails " +
-      "atomically before either request changes. The supplied tests compare child and parent dense " +
-      "arrays after append and after both release orders. This makes a stale reference, leaked page " +
-      "or corrupted parent visible as a concrete value or ownership discrepancy."
+      "atomically before either request changes. Its tests compare child and parent dense arrays " +
+      "after append and after both release orders. This makes a stale reference, leaked page or " +
+      "corrupted parent visible as a concrete value or ownership discrepancy."
     }</Prose>
     
     <H2>{"9. Normalize attention across the whole permitted history"}</H2>
@@ -487,7 +490,7 @@ function ContinuousBatchingLesson() {
     
     <CbPageNormalization />
     
-    <Prose>{"Exponentiating the scores gives masses "}<code>{"[1, 2, 3, 4]"}</code>{". Their total is 10, so probabilities are "}<code>{"[.1, .2, .3, .4]"}</code>{
+    <Prose>{"Exponentiating the scores gives masses "}<code>{"[1, 2, 3, 4]"}</code>{". Their total is 10, so probabilities are "}<code>{"[."}<wbr />{"1, ."}<wbr />{"2, ."}<wbr />{"3, ."}<wbr />{"4]"}</code>{
       ". The output is .1×2 + .2×0 + .3×4 + .4×1 = 1.8. Normalizing the first page alone gives " +
       "output 2/3; normalizing the second alone gives 16/7. Averaging those outputs gives 31/21 ≈ " +
       "1.47619. The second page had more probability mass and should have received more weight."
@@ -495,7 +498,7 @@ function ContinuousBatchingLesson() {
     
     <Prose>{
       "For scores sⱼ and value vectors vⱼ, ordinary attention is Σⱼ exp(sⱼ)vⱼ / Σⱼ exp(sⱼ), after " +
-      "excluding masked positions and applying the usual query/key scale. Reordering page visits " +
+      "excluding masked positions and applying the usual query/​key scale. Reordering page visits " +
       "does not change the real-number expression. Equal total mass on each page is a special case " +
       "where equally averaging page outputs happens to work; it does not justify the shortcut " +
       "generally."
@@ -511,11 +514,11 @@ function ContinuousBatchingLesson() {
     
     <Prose>{""}<code>{"attend"}</code>{
       " maps logical blocks through the table. For each block it forms scaled scores and the " +
-      "matching valid mask, then passes only permitted score/value pairs to "
-    }<code>{"online_reduce"}</code>{
+      "matching valid mask, then passes only permitted score/​value pairs to "
+    }<code>{"online_"}<wbr />{"reduce"}</code>{
       ". A fully masked row returns an explicit invalid status rather than silently returning a " +
-      "plausible zero vector. The recorded twelve changed query/mask cases include large positive " +
-      "and negative scores, a skipped masked block, physical relocation and an all-invalid row. The " +
+      "plausible zero vector. The program's twelve query/​mask cases include large positive and " +
+      "negative scores, a skipped masked block, physical relocation and an all-invalid row. The " +
       "valid float64 outputs match dense and SDPA references at tolerance 10⁻¹²."
     }</Prose>
     
@@ -595,7 +598,7 @@ function ContinuousBatchingLesson() {
     <Prose>{
       "A progress policy matters as much as an allocation policy. If the next row of one request " +
       "would require more pages than the whole pool can hold, the simulator reports "
-    }<code>{"infeasible-next-row"}</code>{
+    }<code>{"infeasible-"}<wbr />{"next-"}<wbr />{"row"}</code>{
       ". Repeatedly evicting everyone else would not help. If it fits alone, protecting one request " +
       "prevents a cycle in which every request is repeatedly evicted before anyone advances. " +
       "Swapping state to another memory tier is another possible response, but its transfers, " +
@@ -632,7 +635,7 @@ function ContinuousBatchingLesson() {
     }</Prose>
     
     <Prose>{
-      "Smaller chunks do not reduce the total required causal query/key pairs for an unchanged " +
+      "Smaller chunks do not reduce the total required causal query/​key pairs for an unchanged " +
       "prompt. They change when those pairs are processed, how often fixed per-iteration overhead " +
       "is paid, and how often old K/V data must be brought back for later chunks. The complete " +
       "causal pair count for 12 prompt rows is 12×13/2 = 78. The three chunks contribute 10, 26 and " +
@@ -642,7 +645,7 @@ function ContinuousBatchingLesson() {
     
     <CbModeledTime />
     
-    <Prose>{"The finite simulator charges each iteration "}<code>{"fixed + linear × query_rows + attention × valid_pairs"}</code>{
+    <Prose>{"The finite simulator charges each iteration "}<code>{"fixed + linear × query_"}<wbr />{"rows + attention × valid_"}<wbr />{"pairs"}</code>{
       ". Its default coefficients are .2, .05 and .001 in arbitrary modeled time units. These " +
       "numbers are a declared sensitivity model, not a fit to a GPU. Even within that model, equal " +
       "query budgets need not give equal iteration times because the history lengths change the " +
@@ -653,15 +656,15 @@ function ContinuousBatchingLesson() {
     
     <Prose>{""}<code>{"simulate"}</code>{
       " combines arrivals, request slots, query budgets, the real shared pool and boundary " +
-      "cancellation. Deterministic numeric storage fixtures give each logical position the same K/V " +
+      "cancellation. Deterministic stand-in K/V numbers give each logical position the same K/V " +
       "values when rebuilt; they do not predict language-model tokens. The event stream separates " +
       "arrivals, admission, preemption, emission and termination. Every iteration records its " +
-      "actual row assignments, attention-pair count, modeled start/end and page state."
+      "actual row assignments, attention-pair count, modeled start/​end and page state."
     }</Prose>
     
     <Prose>{
-      "The supplied A/B/long workload uses prompts 3/3/12, caps 8/8/3 and arrivals 0/0/.6. With ten " +
-      "pages, chunk 4 and budget 6, it performs no preemption. A and B finish at modeled time " +
+      "The program's A/B/long workload uses prompts 3/3/12, caps 8/8/3 and arrivals 0/0/.6. With " +
+      "ten pages, chunk 4 and budget 6, it performs no preemption. A and B finish at modeled time " +
       "3.515; the long request finishes at 3.195. With five pages, the long request is preempted " +
       "before its first output and repeats four positions. With eight pages, it is preempted after " +
       "outputs have already begun and repeats thirteen positions. These deliberately different " +
@@ -699,13 +702,13 @@ function ContinuousBatchingLesson() {
     <Prose>{
       "Install the pinned additions in the same environment, then acquire the six pinned Pythia " +
       "files into a separate cache. "
-    }<code>{"acquire_model.py"}</code>{
+    }<code>{"acquire_"}<wbr />{"model."}<wbr />{"py"}</code>{
       " checks their exact hashes; inference afterwards uses local files only. Downloading model " +
       "weights needs network access and disk space. The lesson's file bundle includes the source " +
       "report and Alice text, not the model weights."
     }</Prose>
     
-    <CodeBlock language={"bash"}>{
+    <CodeBlock language={"bash"} filename={"install_transformers.sh"} title={"install_transformers.sh"}>{
       "python -m pip install transformers==5.19.0 tokenizers==0.23.2 huggingface-hub==1.33.0 " +
       "safetensors==0.8.0\n" +
       "python acquire_model.py --output model-cache\n" +
@@ -715,11 +718,11 @@ function ContinuousBatchingLesson() {
     <Program file="acquire_model.py" />
     
     <Prose>{
-      "The acquirer refuses an existing file with different bytes and retains a failed partial " +
-      "download for inspection. That avoids silently mixing model revisions. It is the exact " +
-      "maintained helper reused from KV-cache work. The native runner verifies the same files " +
-      "before loading the model in evaluation mode. Its "
-    }<code>{"torch.inference_mode"}</code>{" reference call disables gradient tracking; "}<code>{"torch.set_num_threads(1)"}</code>{" bounds CPU work in the executable example."}</Prose>
+      "The acquirer refuses an existing file with different bytes and keeps a failed partial " +
+      "download for inspection. That avoids silently mixing model revisions. It is the same helper " +
+      "the KV-cache lesson uses. The native runner verifies the same files before loading the model " +
+      "in evaluation mode. Its "
+    }<code>{"torch."}<wbr />{"inference_"}<wbr />{"mode"}</code>{" reference call disables gradient tracking; "}<code>{"torch."}<wbr />{"set_"}<wbr />{"num_"}<wbr />{"threads("}<wbr />{"1)"}</code>{" bounds CPU work in the executable example."}</Prose>
     
     <CbManager />
     
@@ -731,14 +734,14 @@ function ContinuousBatchingLesson() {
     
     <Program file="native_batching.py" />
     
-    <Prose>{""}<code>{"page_size=8"}</code>{" and "}<code>{"num_blocks=128"}</code>{" configure physical storage. "}<code>{"max_batch_tokens"}</code>{" is the scheduled query-row budget; "}<code>{"max_requests_per_batch=3"}</code>{" is a request limit. "}<code>{"max_blocks_per_request=0"}</code>{
+    <Prose>{""}<code>{"page_size=8"}</code>{" and "}<code>{"num_"}<wbr />{"blocks="}<wbr />{"128"}</code>{" configure physical storage. "}<code>{"max_"}<wbr />{"batch_"}<wbr />{"tokens"}</code>{" is the scheduled query-row budget; "}<code>{"max_"}<wbr />{"requests_"}<wbr />{"per_"}<wbr />{"batch="}<wbr />{"3"}</code>{" is a request limit. "}<code>{"max_"}<wbr />{"blocks_"}<wbr />{"per_"}<wbr />{"request="}<wbr />{"0"}</code>{
       " delegates that sizing choice to the library. This route disables sharing, async batching, " +
       "CUDA graphs, compilation and automatic Flash attention switching. The scratch COW exercise " +
       "and the native campaign consequently test different capabilities; a successful native run " +
       "does not certify the library's sharing path."
     }</Prose>
     
-    <Prose>{"The dataclass uses "}<code>{"dataclasses.asdict"}</code>{" for inspection. Older guide spellings such as "}<code>{"block_size"}</code>{" and "}<code>{"use_default_compile_configs"}</code>{" do not replace the pinned source's "}<code>{"page_size"}</code>{" and "}<code>{"default_compile_level"}</code>{
+    <Prose>{"The dataclass uses "}<code>{"dataclasses."}<wbr />{"asdict"}</code>{" for inspection. Older guide spellings such as "}<code>{"block_size"}</code>{" and "}<code>{"use_"}<wbr />{"default_"}<wbr />{"compile_"}<wbr />{"configs"}</code>{" do not replace the pinned source's "}<code>{"page_size"}</code>{" and "}<code>{"default_"}<wbr />{"compile_"}<wbr />{"level"}</code>{
       ". Resolved padding settings are also separate from logical budgets: this run resolved query " +
       "padding to 64 and K/V padding to 16384. Those padded dimensions do not mean the scheduler " +
       "was allowed to ignore its chosen 16/32/64 row budget."
@@ -746,7 +749,7 @@ function ContinuousBatchingLesson() {
     
     <CbLifecycle />
     
-    <Prose>{"The runner initializes a manager, submits all finite requests before "}<code>{"start"}</code>{", drains results with a deadline and stops the manager in "}<code>{"finally"}</code>{". It explicitly does not call "}<code>{"warmup"}</code>{". "}<code>{"stop(block=True, ...)"}</code>{" waits for the background thread; "}<code>{"destroy()"}</code>{
+    <Prose>{"The runner initializes a manager, submits all finite requests before "}<code>{"start"}</code>{", drains results with a deadline and stops the manager in "}<code>{"finally"}</code>{". It explicitly does not call "}<code>{"warmup"}</code>{". "}<code>{"stop("}<wbr />{"block="}<wbr />{"True, ."}<wbr />{"."}<wbr />{"."}<wbr />{")"}</code>{" waits for the background thread; "}<code>{"destroy()"}</code>{
       " clears remaining resources after the thread stops. A failure to stop is surfaced rather " +
       "than labeled successful cleanup."
     }</Prose>
@@ -767,9 +770,9 @@ function ContinuousBatchingLesson() {
     <Prose>{
       "The finite drawings isolate mechanisms; a real tokenizer and model can expose mismatches " +
       "they miss. We use the existing public-domain Alice text as natural token history, with " +
-      "EleutherAI Pythia14M revision "
-    }<code>{"cf967c0a9a04383db6f7b1108d86b2962634b4ac"}</code>{
-      ". Literary text supplies varied prefix lengths, not a sample of production traffic or a " +
+      "EleutherAI Pythia-14M at revision "
+    }<code>{"cf967c0a"}</code>{" (the full hash is in "}<code>{"model-"}<wbr />{"source-"}<wbr />{"report."}<wbr />{"json"}</code>{
+      "). Literary text supplies varied prefix lengths, not a sample of production traffic or a " +
       "quality benchmark."
     }</Prose>
     
@@ -777,7 +780,7 @@ function ContinuousBatchingLesson() {
       "The campaign fixed six prompts—the first 8, 12, 20, 32, 48 and 64 tokenizer IDs without " +
       "added special tokens—and six greedy outputs per prompt. EOS stopping was disabled for this " +
       "bounded comparison. The same CPU FP32 model, SDPA, one Torch thread and evaluation mode " +
-      "supplied six independent full-prefix references, then three manager arms with query budgets " +
+      "produced six independent full-prefix references, then three manager arms with query budgets " +
       "16, 32 and 64. Page size 8, 128 pages and request limit 3 stayed fixed. There was no " +
       "training, warmup, tuning or repeated timing loop."
     }</Prose>
@@ -802,43 +805,42 @@ function ContinuousBatchingLesson() {
     
     <Prose>{
       "Inclusive manager elapsed times were .745033 seconds for budget 16, .517740 seconds for 32 " +
-      "and .494733 seconds for 64, on the recorded Windows CPU host. Each includes manager " +
-      "initialization, submission, execution, collection and cleanup as measured by the runner. The " +
-      "three are single observations, not repeated estimates with confidence intervals, and their " +
-      "order is not a justified performance ranking. All managers stopped and cleared their " +
-      "processors."
+      "and .494733 seconds for 64, on one Windows CPU host. Each includes manager initialization, " +
+      "submission, execution, collection and cleanup as measured by the runner. The three are " +
+      "single observations, not repeated estimates with confidence intervals, and their order is " +
+      "not a justified performance ranking. All managers stopped and cleared their processors."
     }</Prose>
     
     <Prose>{
-      "The saved record retains creation time, available lifespan events and output timestamp " +
-      "arrays relative to each arm's own origin. Read each field according to the pinned API: a " +
-      "framework creation timestamp is not an externally measured network arrival. Missing lifespan " +
-      "entries stay unavailable. The trace does not fill gaps with inferred GPU activity or divide " +
-      "an inclusive duration into invented prefill/decode measurements."
+      "The saved record keeps creation time, available lifespan events and output timestamp arrays " +
+      "relative to each arm's own origin. Read each field according to the pinned API: a framework " +
+      "creation timestamp is not an externally measured network arrival. Missing lifespan entries " +
+      "stay unavailable. The trace does not fill gaps with inferred GPU activity or divide an " +
+      "inclusive duration into invented prefill/​decode measurements."
     }</Prose>
     
     <Prose>{
-      "The complete study program freezes exact model/data/source identities and settings before " +
+      "The complete study program fixes exact model/​data/​source identities and settings before " +
       "running. Its exclusive output journal prevents accidentally overwriting an earlier campaign. " +
-      "A failed arm would retain partial results and stop instead of silently rerunning for a " +
-      "favorable outcome."
+      "A failed arm would keep its partial results in the journal and stop instead of silently " +
+      "rerunning for a favorable outcome."
     }</Prose>
     
     <Program file="native_study.py" />
     
-    <Prose>{"To make a new independent campaign, choose fresh record/output paths and run "}<code>{"prepare"}</code>{" before "}<code>{"run"}</code>{
-      ". Inspect the prepared protocol before executing it. The supplied observations are already " +
+    <Prose>{"To make a new independent campaign, choose fresh record/​output paths and run "}<code>{"prepare"}</code>{" before "}<code>{"run"}</code>{
+      ". Inspect the prepared protocol before executing it. The saved observations are already " +
       "complete; reading them does not require repeating inference."
     }</Prose>
     
-    <CodeBlock language={"bash"}>{
+    <CodeBlock language={"bash"} filename={"run_campaign.sh"} title={"run_campaign.sh"}>{
       "python native_study.py prepare --model model-cache --record my-protocol.json\n" +
       "python native_study.py run --model model-cache --record my-protocol.json --output " +
       "my-results.json"
     }</CodeBlock>
     
     <Prose>{""}<code>{"prepare"}</code>{" checks bytes and tokenization without model inference; "}<code>{"run"}</code>{
-      " checks the frozen inputs before loading the model. Each reference and arm is appended to a " +
+      " checks the fixed inputs before loading the model. Each reference and arm is appended to a " +
       "journal as it completes. The source's comparison indexes by request ID, records first " +
       "divergence when present, and treats generated-token equality and terminal status as separate " +
       "fields. Changing a scheduler setting creates a new experiment; it does not retroactively " +
@@ -877,7 +879,7 @@ function ContinuousBatchingLesson() {
       "microbatch. With two microbatches, stage 1 runs M1 during 0–2 and M2 during 2–4. Stage 2 " +
       "runs M1 during 2–5, then M2 during 5–8. M2 cannot enter stage 2 at 4 because that stage is " +
       "occupied. The schedule finishes at 8; simply adding stage durations per microbatch would " +
-      "give 10 and miss overlap. Three such microbatches finish at 11. These are supplied " +
+      "give 10 and miss overlap. Three such microbatches finish at 11. These are constructed " +
       "dependency schedules, not observed engine benchmarks."
     }</Prose>
     
@@ -887,7 +889,7 @@ function ContinuousBatchingLesson() {
       "K/V transfer boundary and separate capacity requirements. Current engine configuration " +
       "therefore involves more than selecting the largest batch. The dated vLLM V1 documentation " +
       "discusses decode-prioritized chunked prefill and distinct "
-    }<code>{"max_num_batched_tokens"}</code>{" and "}<code>{"max_num_seqs"}</code>{
+    }<code>{"max_"}<wbr />{"num_"}<wbr />{"batched_"}<wbr />{"tokens"}</code>{" and "}<code>{"max_num_seqs"}</code>{
       "; those GPU-oriented settings were source-read, not executed in this CPU lesson. Inference " +
       "Engines & Serving develops the broader deployment choices."
     }</Prose>
@@ -921,7 +923,7 @@ function ContinuousBatchingLesson() {
     
     <Prose>{
       "For performance, first identify the binding constraint. Empty request slots with no free " +
-      "pages suggest residence/admission pressure. Free pages with a full query-row budget suggest " +
+      "pages suggest residence/​admission pressure. Free pages with a full query-row budget suggest " +
       "work scheduling. An idle device with no arrived work is neither failure. Changing a " +
       "nonbinding limit may do nothing, which is a useful null result when the drawing makes the " +
       "reason visible."
@@ -933,7 +935,7 @@ function ContinuousBatchingLesson() {
       "identity, address valid K/V through tables, transact mutations and account for repeated " +
       "work. The next lesson, "
     }<a href={"/learn/path/full-curriculum/queueing-theory-for-llm-serving?module=large-language-models"}>{"Queueing Theory for LLM Serving"}</a>{
-      ", asks how traffic and service variability change the latency/throughput tradeoff. Prefix " +
+      ", asks how traffic and service variability change the latency/​throughput tradeoff. Prefix " +
       "caching later extends our trusted fork into reusable-prefix lookup; engine design extends " +
       "the local lifecycle into deployment."
     }</Prose>
@@ -944,22 +946,28 @@ function ContinuousBatchingLesson() {
     <section className="cb-practice" data-lesson-exercise>
     <H3>{"1. Separate arrival wait from a static-batch barrier"}</H3>
     
-    <Prose>{"Two slots receive A, B, C, D with arrivals "}<code>{"[0,0,1,5]"}</code>{" and work lengths "}<code>{"[3,7,2,1]"}</code>{
-      ". Find continuous and static start/finish times, using the boundary convention from section " +
+    <Prose>{"Two slots receive A, B, C, D with arrivals "}<code>{"[0, 1, 2, 6]"}</code>{" and work lengths "}<code>{"[4, 6, 3, 2]"}</code>{
+      ". Find continuous and static start/​finish times, using the boundary convention from section " +
       "3. Which waits could a larger slot count remove?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" At boundary 3 only A's slot is free; at boundary 5 C completes just as D arrives."}</Prose>
+    <Prose>{
+      " Under the static policy, a group admits new work only when every slot is empty; B arrives " +
+      "after the first group has already started."
+    }</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Continuous intervals are A 0–3, B 0–7, C 3–5 and D 5–6, finishing at 7. Static admits A/B " +
-      "at 0, then waits for B: C 7–9 and D 7–8, finishing at 9. C waits 2 units continuously versus " +
-      "6 statically; D waits 0 versus 2. Before its arrival, neither C nor D is eligible. Extra " +
-      "slots can remove capacity/barrier waits after arrival, but cannot move arrival earlier. Both " +
-      "execute 13 work units. Run these changed inputs through "
+      " Continuous intervals are A 0–4, B 1–7, C 4–7 and D 7–9, finishing at 9. Static admits only " +
+      "A at 0, because B has not arrived yet. B and C then wait for that group to end: B 4–10 and C " +
+      "4–7. D waits for the next empty group: D 10–12, finishing at 12. Waits after arrival are B 0 " +
+      "continuously versus 3 statically, C 2 versus 2, and D 1 versus 4. Before its arrival no " +
+      "request is eligible; extra slots can remove capacity waits after arrival but cannot move an " +
+      "arrival earlier. A third continuous slot would start C at 2 and D at 6, finishing at 8, but " +
+      "static batching would still finish at 12: its barrier, not its slot count, delays B and D. " +
+      "Both policies execute 15 work units. Run these inputs through "
     }<code>{"schedule"}</code>{
       ", then reconstruct active counts from the half-open intervals rather than trusting only the " +
       "final makespan."
@@ -980,9 +988,9 @@ function ContinuousBatchingLesson() {
     </details>
     <details>
     <summary>Worked solution</summary>
-    <Prose>{" Offsets are "}<code>{"[0,1,4,6]"}</code>{"; packed absolute positions are "}<code>{"[4,0,1,2,7,8]"}</code>{
+    <Prose>{" Offsets are "}<code>{"[0,1,4,6]"}</code>{"; packed absolute positions are "}<code>{"[4,"}<wbr />{"0,"}<wbr />{"1,"}<wbr />{"2,"}<wbr />{"7,"}<wbr />{"8]"}</code>{
       ". Row 4 belongs to C at position 7. A global triangle wrongly permits C to see all earlier " +
-      "A/B rows. Perturb only B's tokens or cached values and compare C's outputs before/after " +
+      "A/B rows. Perturb only B's tokens or cached values and compare C's outputs before/​after " +
       "under the correct mask: C must remain unchanged, with matching model state and deterministic " +
       "evaluation. Reorder segments to C, A, B and rebuild offsets; scatter outputs by ID so that " +
       "the per-request comparison still matches."
@@ -1014,8 +1022,8 @@ function ContinuousBatchingLesson() {
     
     <Prose>{
       "For lengths 9, 17, 24 and page size 8, compute useful, allocated and unused slots. Compare " +
-      "with 32 reserved slots per request and report both allocation/reservation and tail/allocated " +
-      "fractions."
+      "with 32 reserved slots per request and report both allocation/​reservation and " +
+      "tail/​allocated fractions."
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1024,11 +1032,11 @@ function ContinuousBatchingLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Useful=50. Page counts 2, 3, 3 allocate 64 slots; 14 are unused. Three maximum reservations " +
-      "allocate 96. Thus allocation/reservation=64/96=2/3, while tail/allocated=14/64=21.875%. " +
-      "Tail/useful would be 28%, a different quantity. Metadata is additional to these token-slot " +
-      "counts. Dividing total 50 by 8 and rounding once would allocate 56 slots and incorrectly " +
-      "assume unrelated tails can share a page without a different layout."
+      " Useful = 50. Page counts 2, 3, 3 allocate 64 slots; 14 are unused. Three maximum " +
+      "reservations allocate 96. Thus allocation/​reservation = 64/96 = 2/3, while tail/​allocated " +
+      "= 14/64 = 21.875%. Tail/​useful would be 28%, a different quantity. Metadata is additional " +
+      "to these token-slot counts. Dividing total 50 by 8 and rounding once would allocate 56 slots " +
+      "and incorrectly assume unrelated tails can share a page without a different layout."
     }</Prose>
     </details>
     </section>
@@ -1046,12 +1054,12 @@ function ContinuousBatchingLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Save the full table/length/refcount/free-list state and hashes of both K/V arrays. After " +
+      " Save the full table/​length/​refcount/​free-list state and hashes of both K/V arrays. After " +
       "refusal all must equal the snapshot; no partial row or reserved page may escape. Releasing " +
       "the other request makes two pages available, assuming its released reference was the last " +
-      "one. Retry the original whole chunk exactly once; it either commits all rows with the " +
-      "expected dense result or fails atomically again. If the released page is still shared, it " +
-      "does not become free, so the same retry still fails. The supplied allocator implements this " +
+      "one. Retry the same whole chunk exactly once; it either commits all rows with the expected " +
+      "dense result or fails atomically again. If the released page is still shared, it does not " +
+      "become free, so the same retry still fails. The lesson's allocator implements this " +
       "transaction rather than requiring callers to roll back partial writes."
     }</Prose>
     </details>
@@ -1060,8 +1068,8 @@ function ContinuousBatchingLesson() {
     <H3>{"6. Fork a different partial tail"}</H3>
     
     <Prose>{
-      "Parent length 7, page size 4, child prefix 5. Describe the shared references, the child's " +
-      "append at position 5, and the parent's state. Compare a parent 8/child 8 fork."
+      "Parent length 11, page size 4, child prefix 6. Describe the shared references, the child's " +
+      "append at position 6, and the parent's state. Compare a parent 12/child 12 fork."
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1070,21 +1078,23 @@ function ContinuousBatchingLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Both tables initially reference two pages; each count becomes 2. The child's valid tail has " +
-      "only offset 0, while the parent's tail has offsets 0–2. For a child append, allocate a " +
-      "private tail, copy only offset 0 and write offset 1. The old tail count falls to 1, the " +
-      "private tail count is 1, and the first shared page remains count 2. The parent's seven " +
-      "logical values stay exact. For parent 8/child 8, both pages are full; appending position 8 " +
-      "allocates a new page without copying either old page. With no free page, both append " +
-      "variants refuse without mutation, for different structural reasons: private-tail allocation " +
-      "versus new-block allocation."
+      " Both tables initially reference the parent's first two pages; each of those counts becomes " +
+      "2, while the parent's third page (positions 8–10) stays private with count 1. On the shared " +
+      "second page the child's valid tail has offsets 0–1, while the parent's has offsets 0–3. For " +
+      "the child append, allocate a private tail, copy only offsets 0–1 and write offset 2. The old " +
+      "tail count falls to 1, the private tail count is 1, and the first shared page remains count " +
+      "2. The parent's eleven logical values stay exact. For parent 12/child 12, all three shared " +
+      "pages are full, each with count 2; appending position 12 allocates a fourth page for the " +
+      "child without copying any old page. With no free page, both append variants refuse without " +
+      "mutation, for different structural reasons: private-tail allocation versus new-block " +
+      "allocation."
     }</Prose>
     </details>
     </section>
     <section className="cb-practice" data-lesson-exercise>
     <H3>{"7. Do not average page answers"}</H3>
     
-    <Prose>{"Scores are "}<code>{"[log2,log5,log1]"}</code>{", values "}<code>{"[1,3,−2]"}</code>{
+    <Prose>{"Scores are "}<code>{"[log2,"}<wbr />{"log5,"}<wbr />{"log1]"}</code>{", values "}<code>{"[1,3,−2]"}</code>{
       ", page size 2. Compute the correct output and the equally averaged page-output shortcut. " +
       "What happens under physical relocation?"
     }</Prose>
@@ -1095,35 +1105,43 @@ function ContinuousBatchingLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " The global numerator is 2×1+5×3+1×(−2)=15, giving 15/8=1.875. Page outputs are 17/7 and −2, " +
-      "whose equal average is 3/14≈.214286. Correct mass-weighted combination is " +
-      "(7/8)(17/7)+(1/8)(−2)=15/8. Relocating the same values and updating tables leaves this " +
+      " The global numerator is 2×1 + 5×3 + 1×(−2) = 15, giving 15/8 = 1.875. Page outputs are 17/7 " +
+      "and −2, whose equal average is 3/14 ≈ .214286. Correct mass-weighted combination is " +
+      "(7/8)⁠(17/7) + (1/8)⁠(−2) = 15/8. Relocating the same values and updating tables leaves this " +
       "expression unchanged. The shortcut's error is a denominator error, not a storage-address " +
       "error."
     }</Prose>
     </details>
     </section>
     <section className="cb-practice" data-lesson-exercise>
-    <H3>{"8. Shift every score by 1000"}</H3>
+    <H3>{"8. Trace the running maximum"}</H3>
     
     <Prose>{
-      "Add 1000 to the scores in task 7. Explain the stable online calculation when a fully masked " +
-      "block is inserted before the first valid block, and the result when every block is masked."
+      "Subtract 1000 from every score in task 7, so the scores are log 2 − 1000, log 5 − 1000 and " +
+      "log 1 − 1000 with the same values. Use pages of one key each and visit them in the order key " +
+      "2, key 0, key 1. Give m, ℓ and u after each page and the final output. Then mask key 1 and " +
+      "give the output. Why does exponentiating the shifted scores directly fail in float64?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" A common exponential scale cancels only if you avoid overflowing while forming it."}</Prose>
+    <Prose>{
+      " Whenever the maximum rises, multiply the old ℓ and u by exp(old m − new m) before adding " +
+      "the new page."
+    }</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " The correct output remains 15/8 because the factor exp(1000) would multiply numerator and " +
-      "denominator equally. Do not form that factor. Skip the initial empty block, initialize from " +
-      "the first valid maximum and exponentiate only differences from the running maximum. Rescale " +
-      "old mass and weighted sum together whenever that maximum rises. If all blocks are masked, no " +
-      "denominator exists; return the explicit invalid state rather than dividing 0/0 or " +
-      "manufacturing probabilities. A masked block is not a zero-valued observation with positive " +
-      "mass."
+      " After key 2: m = −1000, ℓ = 1 and u = −2. After key 0: m = log 2 − 1000; the old registers " +
+      "are scaled by exp(−log 2) = 1/2, so ℓ = 1/2 + 1 = 3/2 and u = −1 + 1 = 0. After key 1: m = " +
+      "log 5 − 1000; the scale is exp(log 2 − log 5) = 2/5, so ℓ = 3/5 + 1 = 8/5 and u = 0 + 3 = 3. " +
+      "The output u/ℓ = 15/8, the same as task 7: the visit order and the common shift change the " +
+      "registers, not the ratio. With key 1 masked, its page is skipped; the registers stop at ℓ = " +
+      "3/2 and u = 0, giving output 0, which equals (2×1 + 1×(−2))/3. Directly, exp(log 5 − 1000) ≈ " +
+      "exp(−998.4) underflows to 0 in float64, as do the other two terms, so both sums are 0 and " +
+      "0/0 is undefined. Subtracting the running maximum keeps every exponent at or below 0, and " +
+      "the newest maximum contributes exactly 1. A masked page contributes no mass; it is not a " +
+      "zero-valued observation."
     }</Prose>
     </details>
     </section>
@@ -1131,10 +1149,11 @@ function ContinuousBatchingLesson() {
     <H3>{"9. Explain a preemption and an infeasible request"}</H3>
     
     <Prose>{
-      "Page size 4, pool 5 pages: active A has prompt 3/cap 8 and B prompt 3/cap 8. Their current " +
-      "cache lengths are 8 and 8, so each occupies 2 pages. A's next row needs another page; " +
-      "afterwards B also asks for its next row. Under the protected-oldest policy, what happens? " +
-      "Separately consider one request already at length 20 asking to append one row."
+      "Page size 8, pool 10 pages: active A and B each have prompt 12 and cap 30. Their current " +
+      "cache lengths are 40 and 32, so A occupies 5 pages and B occupies 4. A's next row needs " +
+      "another page; afterwards B also asks for its next row. Under the protected-oldest policy, " +
+      "what happens? Would full cap reservation have admitted both? Separately consider one request " +
+      "already at length 80 asking to append one row."
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1143,15 +1162,17 @@ function ContinuousBatchingLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " A's append consumes the fifth page; B cannot grow then. A remains protected and can " +
-      "continue within its third page, eventually finish and release it. B can wait, or be " +
-      "preempted if a later protected append needs its pages; preemption is not automatically " +
-      "required merely because B's immediate append is blocked. Full cap reservation would have " +
-      "needed 3+3=6 pages and would not admit both initially. The length 20 request needs 6 pages " +
-      "for 21 positions, more than the entire 5-page pool. It is explicitly infeasible; evicting " +
-      "other requests cannot solve it. A recomputation trace must preserve already generated IDs, " +
-      "count rebuilt positions as repeated and resume from the pending token rather than emit old " +
-      "outputs again."
+      " A's position 40 starts its sixth page and takes the last free page; B's position 32 would " +
+      "start a fifth page, so B cannot grow now. A remains protected. Its length 40 means 29 " +
+      "outputs (12 + 29 − 1 = 40), so processing position 40 selects its thirtieth and final " +
+      "output; A then finishes, releases its six pages and B continues. Meanwhile B waits; it would " +
+      "be preempted only if a later protected append needed its pages, not merely because its own " +
+      "append is blocked. Full cap reservation needs ceil((12 + 30 − 1)/8) = 6 pages per request, " +
+      "and 6 + 6 = 12 > 10, so it would not have admitted both. The length-80 request needs " +
+      "ceil(81/8) = 11 pages for 81 positions, more than the entire 10-page pool. It is explicitly " +
+      "infeasible; evicting other requests cannot solve it. A recomputation trace must preserve " +
+      "already generated IDs, count rebuilt positions as repeated and resume from the pending token " +
+      "rather than emit old outputs again."
     }</Prose>
     </details>
     </section>
@@ -1172,9 +1193,9 @@ function ContinuousBatchingLesson() {
     <Prose>{
       " First allocate 3 decode rows and 4 prefill rows. Next only 2 decodes remain, leaving 5 " +
       "budget rows, but chunk 4 still limits prefill to 4. The final chunk has 2 rows. Prefill " +
-      "absolute ranges are 0–3, 4–7, 8–9, with pair counts 10, 26 and 19, totaling 55=10×11/2. The " +
-      "last chunk's 19 pairs are 16 old-prefix pairs plus 3 local-triangle pairs. Raising the chunk " +
-      "limit to 5 after the first boundary would permit a 5-row second chunk and a 1-row last " +
+      "absolute ranges are 0–3, 4–7, 8–9, with pair counts 10, 26 and 19, totaling 55 = 10×11/2. " +
+      "The last chunk's 19 pairs are 16 old-prefix pairs plus 3 local-triangle pairs. Raising the " +
+      "chunk limit to 5 after the first boundary would permit a 5-row second chunk and a 1-row last " +
       "chunk, still totaling 55 causal pairs but changing iteration packing and modeled overhead."
     }</Prose>
     </details>
@@ -1226,7 +1247,7 @@ function ContinuousBatchingLesson() {
     <section className="cb-practice" data-lesson-exercise>
     <H3>{"13. Repair the pinned API boundary"}</H3>
     
-    <Prose>{"A script calls "}<code>{"config.to_dict()"}</code>{", uses "}<code>{"block_size"}</code>{
+    <Prose>{"A script calls "}<code>{"config."}<wbr />{"to_"}<wbr />{"dict("}<wbr />{")"}</code>{", uses "}<code>{"block_size"}</code>{
       ", cancels pending request C, waits for three terminal outputs from A/B/C, and exits without " +
       "stopping the manager. Repair its contract for the exercised 5.19 route."
     }</Prose>
@@ -1236,7 +1257,7 @@ function ContinuousBatchingLesson() {
     </details>
     <details>
     <summary>Worked solution</summary>
-    <Prose>{" Use "}<code>{"dataclasses.asdict(config)"}</code>{" and the pinned "}<code>{"page_size"}</code>{
+    <Prose>{" Use "}<code>{"dataclasses."}<wbr />{"asdict("}<wbr />{"config)"}</code>{" and the pinned "}<code>{"page_size"}</code>{
       " field; inspect actual resolved settings rather than assuming guide aliases. Record C's " +
       "cancellation locally and do not await a terminal "
     }<code>{"GenerationOutput"}</code>{
@@ -1251,15 +1272,14 @@ function ContinuousBatchingLesson() {
     </details>
     </section>
     <section className="cb-practice" data-lesson-exercise>
-    <H3>{"14. Assemble a new finite serving check"}</H3>
+    <H3>{"14. Assemble a finite serving check"}</H3>
     
     <Prose>{
-      "Use the supplied capstone solution as a reference only after trying the task. Create three " +
-      "requests with prompts of lengths 2, 4, 3 and small supplied continuations. Mix their chunks " +
-      "and change insertion order. Back the decoder with real shared pages; compare every new logit " +
-      "row with the corresponding independent full-prefix decoder. Then fork a partial prefix, " +
-      "force an atomic allocation refusal and verify that an infeasible schedule terminates " +
-      "explicitly."
+      "Create three requests with prompts of lengths 2, 4, 3 and short fixed continuations. Mix " +
+      "their chunks and change insertion order. Back the decoder with real shared pages; compare " +
+      "every new logit row with the corresponding independent full-prefix decoder. Then fork a " +
+      "partial prefix, force an atomic allocation refusal and verify that an infeasible schedule " +
+      "terminates explicitly."
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1270,18 +1290,21 @@ function ContinuousBatchingLesson() {
     </details>
     <details>
     <summary>Worked solution</summary>
-    <Prose>{" "}<code>{"serving_capstone.py"}</code>{
-      " implements the complete changed fixture with fixed random weights, segment-by-segment " +
-      "reference slices, a partial COW append, parent conservation and an unchanged whole-pool " +
-      "snapshot after refusal. It also runs new finite arrival/cap schedules, checks page/query " +
-      "capacities and requires every request to finish, cancel or report infeasibility. The " +
-      "assertions state the success criteria rather than merely comparing final strings. Extend it " +
-      "with a new request order and a zero-length new segment; preserve existing IDs, position " +
-      "origins and checks. Do not weaken a tolerance to conceal a wrong mask or relabel repeated " +
-      "rows as useful."
+    <Prose>{
+      " Build the TinyLM with fixed random weights and pack each iteration's segments with their " +
+      "own absolute positions. For every segment, compare its logits with the matching rows of an " +
+      "independent full-prefix call at a tight float64 tolerance. For storage, fork a partial " +
+      "prefix, append to the child and check that copy-on-write copied only the child's valid tail " +
+      "while the parent's dense history stays equal to its value before the fork. Then exhaust the " +
+      "pool and check that a refused append leaves the whole snapshot—tables, lengths, reference " +
+      "counts, free list and K/V hashes—equal to the snapshot taken before it. Run the modeled " +
+      "schedule with your own arrivals and caps, check page and query capacities at every " +
+      "iteration, and require every request to finish, cancel or report infeasibility. Write " +
+      "assertions that state these success criteria rather than comparing final strings. Then " +
+      "change the request order and add a zero-length segment; keep the IDs, position origins and " +
+      "checks. Do not weaken a tolerance to conceal a wrong mask or relabel repeated rows as " +
+      "useful."
     }</Prose>
-    
-    <Program file="serving_capstone.py" />
     </details>
     </section>
     </section>
@@ -1310,12 +1333,12 @@ function ContinuousBatchingLesson() {
     <ul>
     <li>{""}<a href={"https://www.usenix.org/system/files/osdi22-yu.pdf"}>{"Orca, OSDI 2022"}</a>{
       ", especially §§3–4: iteration-level scheduling, selective batching, reservations and the " +
-      "control/data distinction. Its complete-system benchmark is not the source of our finite " +
+      "control/​data distinction. Its complete-system benchmark is not the source of our finite " +
       "1010/595 comparison."
     }</li>
-    <li>{""}<a href={"https://arxiv.org/html/2309.06180v1"}>{"PagedAttention/vLLM, original v1"}</a>{
-      ", §§2–4: noncontiguous K/V blocks, logical tables, sharing, COW and eviction/recomputation. " +
-      "Our allocator/attention references expose those invariants without claiming GPU-kernel " +
+    <li>{""}<a href={"https://arxiv.org/html/2309.06180v1"}>{"PagedAttention/​vLLM, arXiv v1"}</a>{
+      ", §§2–4: noncontiguous K/V blocks, logical tables, sharing, COW, eviction and recomputation. " +
+      "Our allocator/​attention references expose those invariants without claiming GPU-kernel " +
       "performance."
     }</li>
     <li>{""}<a href={"https://arxiv.org/html/2403.02310v2"}>{"Sarathi-Serve v2"}</a>{
@@ -1323,12 +1346,12 @@ function ContinuousBatchingLesson() {
       "require its stated evaluation conditions."
     }</li>
     <li>{""}<a href={"https://huggingface.co/docs/transformers/v5.19.0/continuous_batching"}>{"Transformers 5.19 continuous batching"}</a>{
-      ": the ordinary API route. The complete runnable source pins the inspected dataclass fields " +
-      "and actual lifecycle behavior; current online documentation may evolve."
+      ": the ordinary API route. The complete runnable source pins the dataclass fields it reads " +
+      "and the actual lifecycle behavior; current online documentation may evolve."
     }</li>
     <li>{""}<a href={"https://docs.vllm.ai/en/latest/configuration/optimization/"}>{"vLLM optimization guidance"}</a>{
-      ", read 8 October 2026: current V1 preemption/chunking and separate work/request limits. GPU " +
-      "execution of that engine is outside these recorded CPU examples."
+      ", read 8 October 2026: current V1 preemption/​chunking and separate work/​request limits. " +
+      "GPU execution of that engine is outside these CPU examples."
     }</li>
     </ul>
     

@@ -1,0 +1,6 @@
+/* Shared MathBlock (Math.jsx): a display equation wider than its column scrolls inside this box, so
+   it is never clipped and never widens the page. A box that scrolls is focusable (tabIndex set by
+   Math.jsx) and shows a visible focus ring. position: relative keeps KaTeX's visually hidden MathML,
+   which is absolutely positioned, inside the box so it cannot widen the page either. */
+.lesson-math-display { position: relative; max-width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; padding-block: 0.15em; }
+.lesson-math-display:focus-visible { outline: 2px solid #e2b55a; outline-offset: 2px; }

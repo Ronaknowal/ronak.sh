@@ -1,10 +1,9 @@
 {
   "topic": "grpo-rloo-kto-advanced-preference-methods",
   "boundary": "One finite score/enumeration stage; two scratch routes and three native routes with two updates each. Constructed parity and diagnosis are separate. No scientific stage replay.",
-  "original_protocol_sha256": "213b92c05ce8791d2867e19def786e5fb0b089b3e1584fd8cb7c8ff8dfca8375",
+  "protocol_sha256": "213b92c05ce8791d2867e19def786e5fb0b089b3e1584fd8cb7c8ff8dfca8375",
   "native_continuation_inputs_sha256": "21bdb996d190fab71bf95af25bacfecde2b1d903174e60d261f2d645039fe407",
   "rotation_convention": "A +1 positional roll assigns preceding completion y_(i-1) to prompt x_i, with wraparound. The executed code and prepared rows agree.",
-  "source_prose_erratum": "Frozen program-protocol.md said 32 inputs; authoritative prospective JSON has 25, outer original program packet 31.",
   "data": {
     "repository": "https://github.com/google-research-datasets/poem-sentiment",
     "revision": "612e9a1f86799126c68f0c5d9c3f1fc28f88068f",
@@ -36,8 +35,8 @@
       "source": "scratch/grpo-research/study/scratch-grpo/report.json",
       "source_sha256": "e1d31750a7585fa21cf6a96cfe33efd1d23338912c64caaa0e002f61b4f225dc",
       "public": "evidence/scratch-grpo/report.json",
-      "public_sha256": "e1d31750a7585fa21cf6a96cfe33efd1d23338912c64caaa0e002f61b4f225dc",
-      "projection": "byte-exact"
+      "public_sha256": "3398db245482443f545c8a4ee8b910e6643e5e954f57151ab1518c37f48dd140",
+      "projection": "local paths shortened to relative paths; values unchanged"
     },
     {
       "source": "scratch/grpo-research/study/scratch-grpo-terminal.json",
@@ -50,8 +49,8 @@
       "source": "scratch/grpo-research/study/scratch-rloo/report.json",
       "source_sha256": "f88330ccc0ca36d503183698dc58941c834be0f6eca79d77e02e2699a5e34025",
       "public": "evidence/scratch-rloo/report.json",
-      "public_sha256": "f88330ccc0ca36d503183698dc58941c834be0f6eca79d77e02e2699a5e34025",
-      "projection": "byte-exact"
+      "public_sha256": "ba6a0d1fedfcba75235981fd566f2ba269cb2d1d3548e8a76dca0e72e609f425",
+      "projection": "local paths shortened to relative paths; values unchanged"
     },
     {
       "source": "scratch/grpo-research/study/scratch-rloo-terminal.json",
@@ -106,8 +105,8 @@
       "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/prospective-protocol.json",
       "source_sha256": "213b92c05ce8791d2867e19def786e5fb0b089b3e1584fd8cb7c8ff8dfca8375",
       "public": "evidence/prospective-protocol.json",
-      "public_sha256": "213b92c05ce8791d2867e19def786e5fb0b089b3e1584fd8cb7c8ff8dfca8375",
-      "projection": "byte-exact"
+      "public_sha256": "67bdfaeda2e45bdee3717bf2e253c17b7a3c88dd15394a205df95909193fd9f8",
+      "projection": "local paths shortened to relative paths; values unchanged"
     },
     {
       "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/program-inputs.json",
@@ -310,13 +309,6 @@
       "source_sha256": "1d1748b86d8a78d2c8e4e4d8685502c0e2d4ee4e5b7f69a319a1498be8735304",
       "public": "evidence/gradient-diagnosis/summary.json",
       "public_sha256": "1d1748b86d8a78d2c8e4e4d8685502c0e2d4ee4e5b7f69a319a1498be8735304",
-      "projection": "byte-exact"
-    },
-    {
-      "source": "scratch/grpo-research/practice-answers.json",
-      "source_sha256": "7edf3213ca8b13adec0f53d4bee40cf9ed9dae83393a2a314b7c054c469e79f0",
-      "public": "evidence/practice-answers.json",
-      "public_sha256": "7edf3213ca8b13adec0f53d4bee40cf9ed9dae83393a2a314b7c054c469e79f0",
       "projection": "byte-exact"
     }
   ]

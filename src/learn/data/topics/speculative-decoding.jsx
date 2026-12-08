@@ -100,7 +100,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'For a first pass, follow sections 1–10 and 13–18, doing practice tasks 1–12 and 17–18. Sections 11–12 extend the mechanism to trees and learned proposers; return to them before practice tasks 13–16. Their explanations remain visible. The exact stochastic tree calculation is a deeper branch within section 11. The Python files are complete local programs. The drawings use explicitly constructed examples or identified retained observations.'
+          'For a first pass, follow sections 1–10 and 13–18, doing practice tasks 1–12 and 17–18. Sections 11–12 extend the mechanism to trees and learned proposers; return to them before practice tasks 13–16. Their explanations remain visible. The exact stochastic tree calculation is a deeper branch within section 11. The Python files are complete local programs. The drawings use explicitly constructed examples or saved observations from the programs.'
         }
       </Prose>
 
@@ -122,7 +122,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'The example library route uses a six-block Pythia decoder and an independent copy retaining its first three blocks. Each block has width 128, four attention heads and an MLP intermediate width of 512. In this checkpoint, normalized attention and normalized MLP branches run in parallel and add to the residual. The output head maps the final hidden vector to vocabulary scores. Keeping fewer blocks changes that vector and its probabilities. Shared vocabulary and copied initial weights do not make the draft an equivalent decoder.'
+          'The example library route uses a six-block Pythia decoder and an independent copy keeping its first three blocks. Each block has width 128, four attention heads and an MLP intermediate width of 512. In this checkpoint, normalized attention and normalized MLP branches run in parallel and add to the residual. The output head maps the final hidden vector to vocabulary scores. Keeping fewer blocks changes that vector and its probabilities. Shared vocabulary and copied initial weights do not make the draft an equivalent decoder.'
         }
       </Prose>
 
@@ -235,7 +235,11 @@ function SpeculativeLesson() {
         {
           'Our scratch loop reserves one remaining output for repair or bonus, so it drafts at most '
         }
-        <code>{'min(K, remaining − 1)'}</code>
+        <code>
+          {'min('}
+          <wbr />
+          {'K, remaining − 1)'}
+        </code>
         {
           ' IDs. With only one output left it drafts none and takes one target step. This is a simple valid budget convention; a maintained implementation may propose a longer path and crop accepted outputs at its stop boundary. Count proposed, accepted, emitted and scored IDs explicitly before comparing the two.'
         }
@@ -266,7 +270,11 @@ function SpeculativeLesson() {
       <Prose>{'The general threshold is the target-to-proposal ratio capped at one:'}</Prose>
 
       <div className="neural-equation">
-        <MathBlock>{'a(x)=\\min\\left(1,\\frac{p(x)}{q(x)}\\right),\\qquad u<a(x).'}</MathBlock>
+        <MathBlock>
+          {
+            '\\begin{gathered}a(x)=\\min\\bigl(1,\\;p(x)/q(x)\\bigr),\\\\ \\text{accept if }u<a(x).\\end{gathered}'
+          }
+        </MathBlock>
       </div>
 
       <Prose>
@@ -285,7 +293,13 @@ function SpeculativeLesson() {
 
       <Prose>
         {'Let '}
-        <code>{'[z]₊ = max(z, 0)'}</code>
+        <code>
+          {'[z]₊ ='}
+          <wbr />
+          {' max('}
+          <wbr />
+          {'z, 0)'}
+        </code>
         {'. The repair distribution is'}
       </Prose>
 
@@ -308,7 +322,11 @@ function SpeculativeLesson() {
       </Prose>
 
       <div className="neural-equation">
-        <MathBlock>{'\\Pr(\\text{output}=x)=\\min(p(x),q(x))+[p(x)-q(x)]_+=p(x).'}</MathBlock>
+        <MathBlock>
+          {
+            '\\begin{aligned}&\\Pr(\\text{output}=x)\\\\&\\quad=\\min(p(x),q(x))\\\\&\\qquad+[p(x)-q(x)]_+\\\\&\\quad=p(x).\\end{aligned}'
+          }
+        </MathBlock>
       </div>
 
       <Prose>
@@ -375,7 +393,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          "Induct on the committed sequence. At its current prefix h, the mass balance gives exactly p(· | h) for the next emitted token. If a proposal is accepted, its prefix is still the actual prefix and the next test remains valid. If it is rejected, emit the corrected token and start a fresh round from the new prefix. Repeating this reasoning yields the target's conditional sequence law, with the same EOS and output-budget conventions."
+          "Induct on the committed sequence. At its current prefix h, the mass balance gives exactly p(· | h) for the next emitted token. If a proposal is accepted, its prefix is still the actual prefix and the next test remains valid. If it is rejected, emit the replacement token and start a fresh round from the new prefix. Repeating this reasoning yields the target's conditional sequence law, with the same EOS and output-budget conventions."
         }
       </Prose>
 
@@ -397,9 +415,17 @@ function SpeculativeLesson() {
 
       <Prose>
         {'For example, immediate EOS has mass 1/5. The path A then EOS has mass '}
-        <code>{'(1/2)(3/10) = 3/20'}</code>
+        <code>
+          {'(1/2) × (3/10) ='}
+          <wbr />
+          {' 3/20'}
+        </code>
         {'. A, B, EOS has mass '}
-        <code>{'(1/2)(1/2)(1/2) = 1/8'}</code>
+        <code>
+          {'(1/2) × (1/2) × (1/2) ='}
+          <wbr />
+          {' 1/8'}
+        </code>
         {
           '. The last multiplication uses the row after B, not the row after A. Correct speculative rounds redistribute how those paths are reached while preserving each terminal mass.'
         }
@@ -428,7 +454,7 @@ function SpeculativeLesson() {
         <code>{'(0.10, 0.25, 0.15)'}</code>
         {'; stale target scores change them to '}
         <code>{'(0.16, 0.13, 0.21)'}</code>
-        {'. A weaker counterexample can accidentally hide the bug: in this fixture the old '}
+        {'. A weaker counterexample can accidentally hide the bug: in this example the old '}
         <strong>{'draft'}</strong>
         {' row after B happens to equal the correct '}
         <strong>{'target'}</strong>
@@ -469,7 +495,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          "Greedy decoding is a separate selection convention: select the largest score, resolving ties by the lowest token ID in our scratch implementation. It can be viewed here as a point-mass target law. A proposed ID either equals that selected ID or does not. The repair is the target's chosen ID. This preserves greedy choices; it does not turn greedy decoding into ancestral sampling from the original softmax."
+          "Greedy decoding is a separate selection convention: select the largest score, resolving ties by the lowest token ID in our scratch implementation. It can be viewed here as a point-mass target law. A proposed ID either equals that selected ID or does not. The repair is the target's chosen ID. This preserves greedy choices; it does not turn greedy decoding into ancestral sampling from the full softmax."
         }
       </Prose>
 
@@ -521,7 +547,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          "Absolute position is independent of physical address. A moved K/V record still represents its original token position. Learned positional embeddings and rotary encodings make a different logical index a different computation. Reusing physical slots after truncation must supply the new token's correct absolute position."
+          "Absolute position is independent of physical address. A moved K/V record still represents its own token position. Learned positional embeddings and rotary encodings make a different logical index a different computation. Reusing physical slots after truncation must supply the new token's correct absolute position."
         }
       </Prose>
 
@@ -560,7 +586,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'The complete architecture retains its standalone training entry point for reuse, but this lesson does not invoke that training command. '
+          'The complete architecture keeps its standalone training entry point for reuse, but this lesson does not invoke that training command. '
         }
         <code>{'forward'}</code>
         {
@@ -592,17 +618,17 @@ function SpeculativeLesson() {
         {' changes only the logical length and provides the poison operation. '}
         <code>{'generate'}</code>
         {
-          ' preserves the saved score before drafting, evaluates the candidate chunk, tests proposals at the correctly shifted rows, commits outputs, crops both caches and appends the pending ID when needed. After each continuing round it compares the next score with an independent full-prefix forward. Dedicated fixtures retain zero or two candidate rows before a replacement, and a capacity fixture checks refusal without mutation.'
+          ' preserves the saved score before drafting, evaluates the candidate chunk, tests proposals at the correctly shifted rows, commits outputs, crops both caches and appends the pending ID when needed. After each continuing round it compares the next score with an independent full-prefix forward. Two dedicated rollback cases keep zero or two candidate rows before a replacement, and a capacity case checks refusal without mutation.'
         }
       </Prose>
 
       <Prose>
         {
-          'In the retained run, all six greedy routes—K = 0, 1 and 3, each with clean or poisoned unused storage—returned '
+          'In the saved run, all six greedy routes—K = 0, 1 and 3, each with clean or poisoned unused storage—returned '
         }
         <code>{'[8, 13, 13, 2, 16, 2]'}</code>
         {
-          ', matching the independent target continuation. Both final caches contained eight computed positions after a three-ID prompt and six outputs. The explicit zero-accepted rollback had maximum logit difference about 2.22 × 10⁻¹⁶; the two-accepted rollback differed by about 3.33 × 10⁻¹⁶. The capacity refusal preserved its bytes and length. These are mechanical observations on fixed random weights, not evidence of fluent generation or measured speedup.'
+          ', matching the independent target continuation. Both final caches contained eight computed positions after a three-ID prompt and six outputs. The explicit zero-accepted rollback had maximum logit difference about 2.22 × 10⁻¹⁶; the two-accepted rollback differed by about 3.33 × 10⁻¹⁶. The capacity refusal left its bytes and length unchanged. These are mechanical observations on fixed random weights, not evidence of fluent generation or measured speedup.'
         }
       </Prose>
 
@@ -611,7 +637,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'At a fixed prefix, total acceptance is the shared probability mass. For the original three-token example it is 0.7.'
+          'At a fixed prefix, total acceptance is the shared probability mass. For the three-token example of section 1 it is 0.7.'
         }
       </Prose>
 
@@ -632,14 +658,18 @@ function SpeculativeLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            '\\mathbb E[L_{\\rm accepted}]=\\sum_{j=1}^{K}\\alpha^j,\n\\qquad\n\\mathbb E[L_{\\rm emitted}]=\\sum_{j=0}^{K}\\alpha^j.'
+            '\\begin{aligned}\\mathbb E[L_{\\rm accepted}]&=\\sum_{j=1}^{K}\\alpha^j,\\\\\n\\mathbb E[L_{\\rm emitted}]&=\\sum_{j=0}^{K}\\alpha^j.\\end{aligned}'
           }
         </MathBlock>
       </div>
 
       <Prose>
         {'With α = 0.7 and K = 4, emitted expectation is '}
-        <code>{'1 + .7 + .49 + .343 + .2401 = 2.7731'}</code>
+        <code>
+          {'1 + .7 + .49 + .343 + .2401 ='}
+          <wbr />
+          {' 2.7731'}
+        </code>
         {
           '. With α = 0 it is one, and with α = 1 it is K + 1. The finite sum also handles K = 0 without a division-by-zero special formula. Real prefix-dependent acceptance and stop rules need their own accounting.'
         }
@@ -647,7 +677,13 @@ function SpeculativeLesson() {
 
       <Prose>
         {'At one prefix, α = Σ min(p, q). Total variation distance is '}
-        <code>{'TV(p, q) = ½ Σ |p − q|'}</code>
+        <code>
+          {'TV('}
+          <wbr />
+          {'p, q) ='}
+          <wbr />
+          {' ½ Σ |p − q|'}
+        </code>
         {
           ', so α = 1 − TV. Equal overlap means equal one-step rejection probability. It does not imply equal draft cost, visited contexts or whole-response latency.'
         }
@@ -789,7 +825,11 @@ function SpeculativeLesson() {
         {
           '. It proposes A with probability 0.4 and accepts it; it proposes B with probability 0.6 and rejects it, after which final repair still produces A. The second proposal changes work but not the output law: A receives '
         }
-        <code>{'0.4 + 0.3(0.4 + 0.6) = 0.7'}</code>
+        <code>
+          {'0.4 + 0.3(0.4 + 0.6) ='}
+          <wbr />
+          {' 0.7'}
+        </code>
         {
           ', and B receives 0.3. At every rejection, update the active desired distribution before testing another proposal.'
         }
@@ -797,7 +837,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'A tempting alternative tests both proposals independently against the original p, then prefers whichever accepted ID is smaller or whichever branch is longer. That preference changes mass allocation. A mask that correctly computes every score cannot repair this selection bias. General stochastic tree algorithms must specify proposal order, dependence and residual updates; a slogan such as “keep the longest accepted branch” is not a correctness proof.'
+          'A tempting alternative tests both proposals independently against p itself, then prefers whichever accepted ID is smaller or whichever branch is longer. That preference changes mass allocation. A mask that correctly computes every score cannot repair this selection bias. General stochastic tree algorithms must specify proposal order, dependence and residual updates; a slogan such as “keep the longest accepted branch” is not a correctness proof.'
         }
       </Prose>
 
@@ -811,9 +851,19 @@ function SpeculativeLesson() {
         {
           ' performs the real embedding, attention, residual and MLP operations using that mask. The independent-path comparison checks every node. Separately, '
         }
-        <code>{'two_proposal_law'}</code>
+        <code>
+          {'two_'}
+          <wbr />
+          {'proposal_'}
+          <wbr />
+          {'law'}
+        </code>
         {' enumerates the finite sequential correction with exact fractions, while '}
-        <code>{'biased_preferred'}</code>
+        <code>
+          {'biased_'}
+          <wbr />
+          {'preferred'}
+        </code>
         {
           ' supplies a normalized but wrong counterexample. The packed neural example and the probability example have different jobs and are not presented as a full SpecInfer engine.'
         }
@@ -821,7 +871,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'The retained four-node FP64 comparison had maximum absolute logit differences from zero to 4.44 × 10⁻¹⁶ across the independent paths. The separate binary preference bug returned '
+          'The saved four-node FP64 comparison had maximum absolute logit differences from zero to 4.44 × 10⁻¹⁶ across the independent paths. The separate binary preference bug returned '
         }
         <code>{'(0.703, 0.297)'}</code>
         {' instead of '}
@@ -843,7 +893,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'In a residual proposal head, transform the current hidden vector, apply a nonlinearity, add the original vector and project to vocabulary logits. Several heads branch from the same state. One can learn a nearby future token and another a farther future token. Each needs the corresponding shifted training label, not a copy of the current token label.'
+          'In a residual proposal head, transform the current hidden vector, apply a nonlinearity, add the input vector and project to vocabulary logits. Several heads branch from the same state. One can learn a nearby future token and another a farther future token. Each needs the corresponding shifted training label, not a copy of the current token label.'
         }
       </Prose>
 
@@ -869,7 +919,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'Both retained modes began with total loss 5.8699800466, the sum of three mean losses over 8, 6 and 4 valid targets. In frozen mode the embedding and backbone gradients were absent and those parameters stayed unchanged; all three heads updated. Joint mode produced backbone/embedding gradients and changed those parameters too. Identical initial forward losses do not imply identical update ownership. Exactly one update per mode was performed, with no text-quality evaluation.'
+          'Both modes began with total loss 5.8699800466, the sum of three mean losses over 8, 6 and 4 valid targets. In frozen mode the embedding and backbone gradients were absent and those parameters stayed unchanged; all three heads updated. Joint mode produced backbone/embedding gradients and changed those parameters too. Identical initial forward losses do not imply identical update ownership. Exactly one update per mode was performed, with no text-quality evaluation.'
         }
       </Prose>
 
@@ -923,8 +973,10 @@ function SpeculativeLesson() {
       <NativeCall />
 
       <Prose>
-        {'Our route uses Transformers 5.19.0 and the pinned Pythia-14M revision '}
-        <code>{'cf967c0a9a04383db6f7b1108d86b2962634b4ac'}</code>
+        {'Our route uses Transformers 5.19.0 and Pythia-14M pinned at revision '}
+        <code>{'cf967c0a9a04'}</code>
+        {'; the full 40-character revision hash is in '}
+        <code>{'model-source-report.json'}</code>
         {'. The six model/tokenizer files have byte counts and SHA-256 identities in '}
         <code>{'model-source-report.json'}</code>
         {'. Downloading them is separate from generation:'}
@@ -940,21 +992,45 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'The acquisition helper retains a partial or mismatching file for inspection rather than treating it as the requested checkpoint. Model loading then uses local-only paths after verification. The draft is an independent copy with its first three blocks retained, its declared layer count updated and its attention cache layer indices made contiguous. Both models use evaluation mode and the same tokenizer.'
+          'The acquisition helper keeps a partial or mismatching file for inspection rather than treating it as the requested checkpoint. Model loading then uses local-only paths after verification. The draft is an independent copy that keeps its first three blocks, with its declared layer count updated and its attention cache layer indices made contiguous. Both models use evaluation mode and the same tokenizer.'
         }
       </Prose>
 
       <Prose>
         {'The ordinary call is '}
-        <code>{'target.generate(..., assistant_model=draft)'}</code>
+        <code>
+          {'target.generate('}
+          <wbr />
+          {'..., assistant_'}
+          <wbr />
+          {'model='}
+          <wbr />
+          {'draft)'}
+        </code>
         {'. Set the draft schedule to '}
         <code>{'"constant"'}</code>
         {' and its confidence threshold to zero when studying fixed lookahead. Setting only '}
-        <code>{'num_assistant_tokens=5'}</code>
+        <code>
+          {'num_'}
+          <wbr />
+          {'assistant_'}
+          <wbr />
+          {'tokens='}
+          <wbr />
+          {'5'}
+        </code>
         {
           ' does not establish five proposals: a confidence stop, EOS or the remaining output budget may shorten the candidate path. Keep '
         }
-        <code>{'assistant_ensemble_weight=None'}</code>
+        <code>
+          {'assistant_'}
+          <wbr />
+          {'ensemble_'}
+          <wbr />
+          {'weight='}
+          <wbr />
+          {'None'}
+        </code>
         {' when preserving the target policy rather than an ensemble policy.'}
       </Prose>
 
@@ -966,14 +1042,34 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'There is a further API distinction between choosing storage and passing an existing storage object. In the first retained diagnostic attempt, an explicit '
+          'There is a further API distinction between choosing storage and passing an existing storage object. With an explicit '
         }
-        <code>{'cache_implementation="dynamic"'}</code>
-        {" initialized the first round successfully, but conflicted with the assistant's carried "}
-        <code>{'past_key_values'}</code>
-        {' on round two. The corrected caller sets '}
-        <code>{'cache_implementation=None'}</code>
-        {': this pinned decoder-only default creates a '}
+        <code>
+          {'cache_'}
+          <wbr />
+          {'implementation='}
+          <wbr />
+          {'"dynamic"'}
+        </code>
+        {', the first round runs. At the start of round two the assistant passes its carried '}
+        <code>
+          {'past_'}
+          <wbr />
+          {'key_'}
+          <wbr />
+          {'values'}
+        </code>
+        {
+          ' cache object while that setting still asks generation to build a cache, and the pinned version refuses the combination. Setting '
+        }
+        <code>
+          {'cache_'}
+          <wbr />
+          {'implementation='}
+          <wbr />
+          {'None'}
+        </code>
+        {' avoids the conflict: this pinned decoder-only default creates a '}
         <code>{'DynamicCache'}</code>
         {
           " when absent and reuses the provided object when present. The candidate generator copies the target's generation configuration, so changing only the draft's configuration would miss the conflicting setting."
@@ -982,25 +1078,31 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'The failed greedy attempt is retained rather than presented as a completed continuation. Its first round proposed IDs '
+          'The saved greedy diagnostic used the explicit setting, so it shows this boundary directly. Its first round proposed IDs '
         }
         <code>{'[281, 48056, 25013]'}</code>
         {', the target selected ID '}
         <code>{'13'}</code>
         {
-          ' at the first mismatch, and the target cache was cropped to four computed positions. The next candidate start failed before another model forward. At that point the observed work was one target forward over seven input rows and three draft forwards over six rows. Those partial observations establish what happened before the API error; they are not a valid completed-response timing or a speedup measurement.'
+          ' at the first mismatch, and the target cache was cropped to four computed positions. The next candidate start raised the error before another model forward. At that point the observed work was one target forward over seven input rows and three draft forwards over six rows. A partial trace shows what happened before the error; it is not a completed response, so it gives no response timing or speedup.'
         }
       </Prose>
 
       <Prose>
-        {
-          'The remaining sampled diagnostic completed under the corrected configuration. With seed 409 and an eight-output cap it returned '
-        }
+        {'The sampled diagnostic, run with '}
+        <code>
+          {'cache_'}
+          <wbr />
+          {'implementation='}
+          <wbr />
+          {'None'}
+        </code>
+        {', completed. With seed 409 and an eight-output cap it returned '}
         <code>{'[313, 395, 253, 2644, 273, 776, 1533, 10]'}</code>
         {'. Its first round proposed '}
         <code>{'[313, 436, 310]'}</code>
         {
-          ', kept the first ID and emitted replacement 395; the cache then contained five computed positions. Across the complete continuation it used seven target forwards over 25 input rows and 15 draft forwards over 23 rows. This is an actual example of rejecting most draft work, while retaining a valid next context for another round. Its rich observation hooks distinguish it from the minimally instrumented timing workload below.'
+          ', kept the first ID and emitted replacement 395; the cache then contained five computed positions. Across the complete continuation it used seven target forwards over 25 input rows and 15 draft forwards over 23 rows. This is an actual example of rejecting most draft work while keeping a valid next context for another round. Its rich observation hooks distinguish it from the minimally instrumented timing workload below.'
         }
       </Prose>
 
@@ -1010,9 +1112,13 @@ function SpeculativeLesson() {
         }
         <code>{'n_matches'}</code>
         {' to '}
-        <code>{'emitted_count − 1'}</code>
+        <code>
+          {'emitted_'}
+          <wbr />
+          {'count − 1'}
+        </code>
         {
-          '. That variable is therefore not always the literal number of accepted draft tokens. The diagnostic retains explicit proposed and emitted IDs, score shapes and the post-crop cache length instead of renaming that internal counter.'
+          '. That variable is therefore not always the literal number of accepted draft tokens. The diagnostic saves explicit proposed and emitted IDs, score shapes and the post-crop cache length instead of renaming that internal counter.'
         }
       </Prose>
 
@@ -1020,7 +1126,7 @@ function SpeculativeLesson() {
         {'The installed sampling helper uses '}
         <code>{'<='}</code>
         {
-          ' in its finite random comparison. Our strict reference rejects p = 0, q > 0 even at uniform zero. A constructed helper probe isolates that endpoint; it is distinct from the ideal continuous proof, where a boundary has zero mass. This distinction is recorded openly rather than changing the installed sampler inside the study.'
+          ' in its finite random comparison. Our strict reference rejects p = 0, q > 0 even at uniform zero. A constructed helper probe isolates that endpoint; it is distinct from the ideal continuous proof, where a boundary has zero mass. The study leaves the installed sampler unchanged and reports this endpoint separately.'
         }
       </Prose>
 
@@ -1032,7 +1138,7 @@ function SpeculativeLesson() {
         }
         <code>{'finally'}</code>
         {
-          '. Its two declared attempts are separate from timing measurements; the retained greedy attempt failed partway through, so its partial trace is not a completed continuation. The measured path retains only equal call/input-row counters for every arm. Full output IDs are essential: fewer calls alone do not show that an output obeyed the cap or stopped at the first EOS.'
+          '. Its two diagnostic calls are separate from timing measurements; the greedy call stops at the cache error described above, so its partial trace is not a completed continuation. The measured path keeps only equal call/input-row counters for every arm. Full output IDs are essential: fewer calls alone do not show that an output obeyed the cap or stopped at the first EOS.'
         }
       </Prose>
 
@@ -1060,9 +1166,21 @@ function SpeculativeLesson() {
 
       <Prose>
         {''}
-        <code>{'generate(prompt_lookup_num_tokens=2)'}</code>
+        <code>
+          {'generate('}
+          <wbr />
+          {'prompt_'}
+          <wbr />
+          {'lookup_'}
+          <wbr />
+          {'num_'}
+          <wbr />
+          {'tokens='}
+          <wbr />
+          {'2)'}
+        </code>
         {
-          ' selects the ordinary route. The candidate generator searches suffix sizes and eligible earlier matches, with versioned EOS/forbidden-token cropping. It returns candidate IDs without a learned q-logit tensor. The native no-logit branch compares greedy target choices, or independently sampled target choices at the verified positions, with the copied IDs. It does not invent a learned probability row for the copied continuation. These optional calls are supplied as functions in the full native program; the Pythia timing campaign does not execute them.'
+          ' selects the ordinary route. The candidate generator searches suffix sizes and eligible earlier matches, with versioned EOS/forbidden-token cropping. It returns candidate IDs without a learned q-logit tensor. The native no-logit branch compares greedy target choices, or independently sampled target choices at the verified positions, with the copied IDs. It does not invent a learned probability row for the copied continuation. These optional calls are defined as functions in the full native program; the Pythia timing study does not execute them.'
         }
       </Prose>
 
@@ -1084,9 +1202,19 @@ function SpeculativeLesson() {
 
       <Prose>
         {'The ordinary call '}
-        <code>{'generate(assistant_early_exit=4)'}</code>
+        <code>
+          {'generate('}
+          <wbr />
+          {'assistant_'}
+          <wbr />
+          {'early_'}
+          <wbr />
+          {'exit='}
+          <wbr />
+          {'4)'}
+        </code>
         {
-          " requires such a trained checkpoint, for example an appropriate LayerSkip checkpoint. In the inspected implementation, candidate generation temporarily restricts the same model's active depth, then restores it for verification and manages its cache state. Sharing a model's weights is distinct from proving that every activation and cache byte is reused without recomputation. This is also distinct from our independently copied, pruned Pythia draft. The optional helper requires explicit confirmation of the checkpoint's training condition and performs no acquisition or call by default."
+          " requires such a trained checkpoint, for example an appropriate LayerSkip checkpoint. In the pinned implementation, candidate generation temporarily restricts the same model's active depth, then restores it for verification and manages its cache state. Sharing a model's weights is distinct from proving that every activation and cache byte is reused without recomputation. This is also distinct from our independently copied, pruned Pythia draft. The optional helper requires explicit confirmation of the checkpoint's training condition and performs no acquisition or call by default."
         }
       </Prose>
 
@@ -1108,15 +1236,31 @@ function SpeculativeLesson() {
 
       <Prose>
         {'Current '}
-        <code>{'generate(use_mtp=True)'}</code>
+        <code>
+          {'generate('}
+          <wbr />
+          {'use_'}
+          <wbr />
+          {'mtp='}
+          <wbr />
+          {'True)'}
+        </code>
         {
           ' requires an architecture and checkpoint containing supported trained MTP weights. Applicable configurations expose '
         }
         <code>{'num_mtp_layers'}</code>
         {', sometimes serialized through the '}
-        <code>{'num_nextn_predict_layers'}</code>
+        <code>
+          {'num_'}
+          <wbr />
+          {'nextn_'}
+          <wbr />
+          {'predict_'}
+          <wbr />
+          {'layers'}
+        </code>
         {
-          ' alias. A positive configuration field is a necessary check, not proof that the weights exist; the native loader checks supported weight patterns. Supported DeepSeek-V3 or GLM-4.5 checkpoints are examples. The layer count governs candidate count and the inspected route remains batch one. This lesson neither downloads those large checkpoints nor substitutes fresh random heads for their trained modules.'
+          ' alias. A positive configuration field is a necessary check, not proof that the weights exist; the native loader checks supported weight patterns. Supported DeepSeek-V3 or GLM-4.5 checkpoints are examples. The layer count governs candidate count and the pinned route remains batch one. This lesson neither downloads those large checkpoints nor substitutes fresh random heads for their trained modules.'
         }
       </Prose>
 
@@ -1132,7 +1276,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'The declared workload takes the four prose lines of the distributed public-domain Alice excerpt, in file order. It retains at most their first 32 Pythia IDs: the resulting lengths are 19, 32, 32 and 32. Each prefix is continued in greedy mode and in sampled mode with temperature 0.8, top-k disabled and top-p one. The arms are target-only and fixed lookahead 1, 3 and 5. Every call permits at most 24 new IDs.'
+          'The declared workload takes the four prose lines of the distributed public-domain Alice excerpt, in file order. It keeps at most their first 32 Pythia IDs: the resulting lengths are 19, 32, 32 and 32. Each prefix is continued in greedy mode and in sampled mode with temperature 0.8, top-k disabled and top-p one. The arms are target-only and fixed lookahead 1, 3 and 5. Every call permits at most 24 new IDs.'
         }
       </Prose>
 
@@ -1150,7 +1294,7 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'All 32 warmups and 96 measurements completed in the retained CPU run. Every call emitted the full 24-ID cap, giving 3072 outputs including warmups. Model-weight hashes were unchanged before and after inference. All 36 measured greedy speculative/baseline pairs returned the same IDs. Sampled strings were not required to match.'
+          'All 32 warmups and 96 measurements completed in the saved CPU run. Every call emitted the full 24-ID cap, giving 3072 outputs including warmups. Model-weight hashes were unchanged before and after inference. All 36 measured greedy speculative/baseline pairs returned the same IDs. Sampled strings were not required to match.'
         }
       </Prose>
 
@@ -1248,13 +1392,13 @@ function SpeculativeLesson() {
 
       <Prose>
         {
-          'Across the 12 measured greedy calls, target-only used 288 target forwards and 621 target input rows. K = 3 reduced the target count to 246, but processed 1242 target rows and added 663 draft forwards over 1224 draft rows. Increasing to K = 5 still used 246 target forwards while increasing draft forwards to 1017. The extra proposal work did not buy more target-call savings in this fixture. That explains the direction of the observed slowdown without pretending call counts alone predict milliseconds.'
+          'Across the 12 measured greedy calls, target-only used 288 target forwards and 621 target input rows. K = 3 reduced the target count to 246, but processed 1242 target rows and added 663 draft forwards over 1224 draft rows. Increasing to K = 5 still used 246 target forwards while increasing draft forwards to 1017. The extra proposal work did not buy more target-call savings in this workload. That explains the direction of the observed slowdown without pretending call counts alone predict milliseconds.'
         }
       </Prose>
 
       <Prose>
         {
-          'The source-bound runner preserves all warmups, measured rows, outliers and failures. Exclusive start files prevent silently replacing a failed or completed stage. A new intended experiment needs new paths and a new protocol. Same-seed sampled outputs need not match because the algorithms consume random draws differently. Greedy comparisons are checked separately and any mismatch is retained, including possible floating-point shape effects.'
+          'The source-bound runner saves all warmups, measured rows, outliers and failures. Exclusive start files prevent silently replacing a failed or completed stage. A new intended experiment needs new paths and a new protocol. Same-seed sampled outputs need not match because the algorithms consume random draws differently. Greedy comparisons are checked separately and any mismatch is kept in the results, including possible floating-point shape effects.'
         }
       </Prose>
 
@@ -1269,12 +1413,6 @@ function SpeculativeLesson() {
         <code>{'run'}</code>
         {
           ' guards the prepared source and dependencies, then performs one named stage. Mechanical checks precede native diagnostics, and the fixed timing workload follows successful earlier stages. The JSONL journal records completed calls immediately. Its small CPU workload supports conclusions about those observed calls; it is not a language-quality benchmark or a forecast of accelerator throughput.'
-        }
-      </Prose>
-
-      <Prose>
-        {
-          "The saved record also includes two failures encountered before the timing workload. First, the deliberately wrong finite example accidentally used a stale proposal row equal to the correct target row, so its expected inequality failed. The corrected witness in section 5 uses a genuinely different stale target row. The earlier mass and finite-loop checks had returned before that exception, but their combined raw return was not saved; the archive records that limitation instead of reconstructing results. The corrected sequence check, practice calculations, cache comparisons, tree comparisons and two head updates subsequently completed. Second, the native greedy diagnostic encountered the cache-ownership conflict described in section 13. Its failed attempt remains separate from the corrected configuration's remaining work. Neither failure was removed or silently rerun."
         }
       </Prose>
 
@@ -1415,7 +1553,9 @@ function SpeculativeLesson() {
             <>
               {''}
               <a href={'/learn-code/speculative-decoding/speculative_math.py'}>
-                {'speculative_math.py'}
+                {'speculative_'}
+                <wbr />
+                {'math.py'}
               </a>
               {''}
             </>,
@@ -1425,7 +1565,9 @@ function SpeculativeLesson() {
             <>
               {''}
               <a href={'/learn-code/speculative-decoding/speculative_decode.py'}>
-                {'speculative_decode.py'}
+                {'speculative_'}
+                <wbr />
+                {'decode.py'}
               </a>
               {''}
             </>,
@@ -1434,16 +1576,22 @@ function SpeculativeLesson() {
           [
             <>
               {''}
-              <a href={'/learn-code/speculative-decoding/sequence_law.py'}>{'sequence_law.py'}</a>
+              <a href={'/learn-code/speculative-decoding/sequence_law.py'}>
+                {'sequence_'}
+                <wbr />
+                {'law.py'}
+              </a>
               {''}
             </>,
-            <>{'Every terminal rational mass and the wrong-history witness'}</>,
+            <>{'Every terminal rational mass and the wrong-history counterexample'}</>,
           ],
           [
             <>
               {''}
               <a href={'/learn-code/speculative-decoding/speculative_cache.py'}>
-                {'speculative_cache.py'}
+                {'speculative_'}
+                <wbr />
+                {'cache.py'}
               </a>
               {''}
             </>,
@@ -1453,7 +1601,9 @@ function SpeculativeLesson() {
             <>
               {''}
               <a href={'/learn-code/speculative-decoding/tree_verification.py'}>
-                {'tree_verification.py'}
+                {'tree_'}
+                <wbr />
+                {'verification.py'}
               </a>
               {''}
             </>,
@@ -1463,7 +1613,9 @@ function SpeculativeLesson() {
             <>
               {''}
               <a href={'/learn-code/speculative-decoding/proposal_heads.py'}>
-                {'proposal_heads.py'}
+                {'proposal_'}
+                <wbr />
+                {'heads.py'}
               </a>
               {''}
             </>,
@@ -1473,7 +1625,9 @@ function SpeculativeLesson() {
             <>
               {''}
               <a href={'/learn-code/speculative-decoding/native_speculation.py'}>
-                {'native_speculation.py'}
+                {'native_'}
+                <wbr />
+                {'speculation.py'}
               </a>
               {''}
             </>,
@@ -1483,7 +1637,9 @@ function SpeculativeLesson() {
             <>
               {''}
               <a href={'/learn-code/speculative-decoding/speculation_study.py'}>
-                {'speculation_study.py'}
+                {'speculation_'}
+                <wbr />
+                {'study.py'}
               </a>
               {''}
             </>,
@@ -1492,18 +1648,12 @@ function SpeculativeLesson() {
           [
             <>
               {''}
-              <a href={'/learn-code/speculative-decoding/practice_answers.py'}>
-                {'practice_answers.py'}
-              </a>
-              {''}
-            </>,
-            <>{'Complete changed-input answers'}</>,
-          ],
-          [
-            <>
-              {''}
               <a href={'/learn-code/speculative-decoding/tiny_causal_lm.py'}>
-                {'tiny_causal_lm.py'}
+                {'tiny_'}
+                <wbr />
+                {'causal_'}
+                <wbr />
+                {'lm.py'}
               </a>
               {''}
             </>,
@@ -1513,7 +1663,9 @@ function SpeculativeLesson() {
             <>
               {''}
               <a href={'/learn-code/speculative-decoding/cached_decoder.py'}>
-                {'cached_decoder.py'}
+                {'cached_'}
+                <wbr />
+                {'decoder.py'}
               </a>
               {''}
             </>,
@@ -1522,7 +1674,11 @@ function SpeculativeLesson() {
           [
             <>
               {''}
-              <a href={'/learn-code/speculative-decoding/acquire_model.py'}>{'acquire_model.py'}</a>
+              <a href={'/learn-code/speculative-decoding/acquire_model.py'}>
+                {'acquire_'}
+                <wbr />
+                {'model.py'}
+              </a>
               {''}
             </>,
             <>{'Pinned public model acquisition and exact byte checks'}</>,
@@ -1536,13 +1692,7 @@ function SpeculativeLesson() {
 
         <Prose>
           {
-            'Use the changed inputs below before opening each solution. On a first pass, do tasks 1–12 and 17–18; tasks 13–16 return to the deeper tree and learned-proposer sections as linked below. The '
-          }
-          <a href={'/learn-code/speculative-decoding/practice_answers.py'}>
-            {'complete answer program'}
-          </a>
-          {
-            ' recomputes the numerical cases. Explanation matters: identify the conditional distribution, context or cost that makes the result valid.'
+            'Use the changed inputs below before opening each solution. On a first pass, do tasks 1–12 and 17–18; tasks 13–16 return to the deeper tree and learned-proposer sections as linked below. Explanation matters: identify the conditional distribution, context or cost that makes the result valid.'
           }
         </Prose>
 
@@ -1583,9 +1733,9 @@ function SpeculativeLesson() {
 
           <Prose>
             {'Let q = '}
-            <code>{'(0, 0.6, 0.4)'}</code>
+            <code>{'(0, 0.55, 0.45)'}</code>
             {' and p = '}
-            <code>{'(0.3, 0.2, 0.5)'}</code>
+            <code>{'(0.15, 0.25, 0.6)'}</code>
             {'. How can output A have positive probability when the draft never proposes it?'}
           </Prose>
           <details>
@@ -1596,13 +1746,19 @@ function SpeculativeLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {'Accepted mass is '}
-              <code>{'(0, 0.2, 0.4)'}</code>
-              {'. B supplies rejected mass 0.4. Deficits are '}
-              <code>{'(0.3, 0, 0.1)'}</code>
+              <code>{'(0, 0.25, 0.45)'}</code>
+              {
+                ', totaling 0.7. Only B is overproposed, so B supplies the rejected mass 0.3. Deficits are '
+              }
+              <code>{'(0.15, 0, 0.15)'}</code>
               {', so repair is '}
-              <code>{'(0.75, 0, 0.25)'}</code>
+              <code>{'(0.5, 0, 0.5)'}</code>
               {'. A gets unconditional output mass '}
-              <code>{'0.4 × 0.75 = 0.3'}</code>
+              <code>
+                {'0.3 × 0.5 ='}
+                <wbr />
+                {' 0.15'}
+              </code>
               {' through repair. Dividing p(A) by q(A) is unnecessary because A is never proposed.'}
             </Prose>
           </details>
@@ -1613,14 +1769,14 @@ function SpeculativeLesson() {
 
           <Prose>
             {
-              'A proposed token has p = 0.12 and q = 0.3. Under strict comparison, what happens at uniforms 0.399, 0.4 and 0.401? Why discuss equality at all?'
+              'A proposed token has p = 0.09 and q = 0.25. Under strict comparison, what happens at uniforms 0.359, 0.36 and 0.361? Why discuss equality at all?'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
               {
-                'The threshold is 0.4; distinguish an ideal continuous draw from a finite generator.'
+                'The threshold is 0.36; distinguish an ideal continuous draw from a finite generator.'
               }
             </Prose>
           </details>
@@ -1639,7 +1795,7 @@ function SpeculativeLesson() {
 
           <Prose>
             {
-              'With K = 2, trace first acceptance followed by second rejection; then trace all acceptance. What changes if the repair is EOS?'
+              'With K = 4, trace a round in which the first two proposals pass and the third is rejected; then trace all acceptance. What changes if the third proposal is EOS and it is accepted?'
             }
           </Prose>
           <details>
@@ -1654,12 +1810,12 @@ function SpeculativeLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {'The first case emits '}
-              <code>{'[accepted first, repair]'}</code>
+              <code>{'[first, second, repair]'}</code>
               {
-                ', two outputs. All acceptance emits the two candidates plus one target-only bonus, three outputs when budget and EOS permit. A repair EOS ends after '
+                ', three outputs; the third and fourth candidates are discarded. All acceptance emits the four candidates plus one target-only bonus, five outputs when budget and EOS permit. An accepted EOS in third place ends the round after '
               }
-              <code>{'[accepted first, EOS]'}</code>
-              {'; no later candidate or bonus is emitted.'}
+              <code>{'[first, second, EOS]'}</code>
+              {'; the fourth candidate is discarded and no bonus is drawn.'}
             </Prose>
           </details>
         </section>
@@ -1696,9 +1852,17 @@ function SpeculativeLesson() {
               {'The correct law is '}
               <code>{'(0.54, 0.06, 0.08, 0.32)'}</code>
               {'. The buggy law gives AA '}
-              <code>{'0.3×0.9 + 0.3×0.1 = 0.30'}</code>
+              <code>
+                {'0.3×0.9 + 0.3×0.1 ='}
+                <wbr />
+                {' 0.30'}
+              </code>
               {', AB '}
-              <code>{'0.3×0.1 + 0.3×0.9 = 0.30'}</code>
+              <code>
+                {'0.3×0.1 + 0.3×0.9 ='}
+                <wbr />
+                {' 0.30'}
+              </code>
               {', and unchanged BA/BB '}
               <code>{'(0.08, 0.32)'}</code>
               {
@@ -1739,24 +1903,32 @@ function SpeculativeLesson() {
 
           <Prose>
             {'Target logits are '}
-            <code>{'log(6), log(3), log(1)'}</code>
+            <code>
+              {'log('}
+              <wbr />
+              {'5), log('}
+              <wbr />
+              {'4), log('}
+              <wbr />
+              {'1)'}
+            </code>
             {'. Apply temperature one and top-two filtering. With draft q = '}
-            <code>{'(0.2, 0.3, 0.5)'}</code>
+            <code>{'(0.3, 0.2, 0.5)'}</code>
             {', find target probabilities and repair.'}
           </Prose>
           <details>
             <summary>Hint</summary>
-            <Prose>{'Normalize retained weights 6 and 3 before subtracting q.'}</Prose>
+            <Prose>{'Normalize the kept weights 5 and 4 before subtracting q.'}</Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
               {'The target is '}
-              <code>{'(2/3, 1/3, 0)'}</code>
+              <code>{'(5/9, 4/9, 0)'}</code>
               {'. Deficits are '}
-              <code>{'(7/15, 1/30, 0)'}</code>
+              <code>{'(23/90, 22/90, 0)'}</code>
               {', totaling 1/2; repair is '}
-              <code>{'(14/15, 1/15, 0)'}</code>
+              <code>{'(23/45, 22/45, 0)'}</code>
               {
                 '. Every C proposal rejects. Raw logits or unnormalized weights cannot be substituted in this probability ratio.'
               }
@@ -1765,11 +1937,11 @@ function SpeculativeLesson() {
         </section>
 
         <section className="lesson-exercise" data-lesson-exercise="8">
-          <H3>{'8. Name every retained position'}</H3>
+          <H3>{'8. Name every kept position'}</H3>
 
           <Prose>
             {
-              'Five positions are already computed. Four candidates are processed; two pass before a rejection. Under our pending-token convention, which positions remain computed, and what is the next append?'
+              'Seven positions are already computed. Five candidates are processed; three pass before a rejection. Under our pending-token convention, which positions remain computed, and what is the next append?'
             }
           </Prose>
           <details>
@@ -1784,7 +1956,7 @@ function SpeculativeLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'Initial positions are 0–4; candidates occupy 5–8. Retain computed positions 0–6. Discard logical visibility of candidate positions 7–8. The replacement is committed at position 7 but pending. Append precisely that replacement next, creating its K/V and moving computed length to 8. Reading stale position 7 would condition on the rejected candidate.'
+                'Initial positions are 0–6; candidates occupy 7–11. Keep computed positions 0–9. Discard logical visibility of candidate positions 10–11. The replacement is committed at position 10 but pending. Append precisely that replacement next, creating its K/V and moving computed length to 11. Reading stale position 10 would condition on the rejected candidate.'
               }
             </Prose>
           </details>
@@ -1810,7 +1982,7 @@ function SpeculativeLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                "The manager should update the address mapping while preserving the record's logical position. Learned-position computation used the original position embedding; changing the label does not recompute that state correctly. A rotary key already encodes its logical position and should not be rotated again merely because its storage address changed. The exact cache representation determines what metadata must move, but physical relocation is not a new token time."
+                "The manager should update the address mapping while preserving the record's logical position. Learned-position computation used the embedding for the token's own position; changing the label does not recompute that state correctly. A rotary key already encodes its logical position and should not be rotated again merely because its storage address changed. The exact cache representation determines what metadata must move, but physical relocation is not a new token time."
               }
             </Prose>
           </details>
@@ -1821,20 +1993,34 @@ function SpeculativeLesson() {
 
           <Prose>
             {
-              'Under independent common acceptance α = 0.6 and K = 3, compute expected accepted and emitted counts. Check α = 0 and α = 1.'
+              'With K = 3, suppose the first proposal passes with probability 0.8, the second passes with probability 0.5 given that the first passed, and the third passes with probability 0.25 given that the first two passed. Ignore EOS and the output budget. Compute expected accepted and emitted counts, and explain why the tail sum still applies when the pass probabilities differ by position.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
-              {'List the probabilities of accepting at least one, two and three proposals.'}
+              {
+                'List the probabilities of accepting at least one, two and three proposals; each is a product of conditional pass probabilities.'
+              }
             </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
+              {'They are 0.8, '}
+              <code>
+                {'0.8 × 0.5 ='}
+                <wbr />
+                {' 0.4'}
+              </code>
+              {' and '}
+              <code>
+                {'0.4 × 0.25 ='}
+                <wbr />
+                {' 0.1'}
+              </code>
               {
-                'They are 0.6, 0.36 and 0.216. Accepted expectation is 1.176; adding the repair/bonus gives 2.176 emitted. At α = 0, accepted is zero and emitted one. At α = 1, accepted is three and emitted four. EOS or an insufficient budget would invalidate this unrestricted model.'
+                '. Accepted expectation is 1.3; adding the repair/bonus gives 2.3 emitted. For a count L, E[L] = Σⱼ Pr(L ≥ j) holds for any distribution of L, so the tail sum does not need a common α; a common α only turns each tail into αʲ. EOS or an insufficient budget would invalidate this unrestricted model.'
               }
             </Prose>
           </details>
@@ -1845,40 +2031,44 @@ function SpeculativeLesson() {
 
           <Prose>
             {
-              'Use the previous expectation with target cost 10 ms, draft cost 2 ms per proposal, chunk verification 14 ms, overhead 1 ms and K = 3. What happens if overhead increases to 3 ms?'
+              'Use the previous expectation of 2.3 emitted outputs with target cost 10 ms, draft cost 2 ms per proposal, chunk verification 14 ms, overhead 1 ms and K = 3. What happens if overhead increases to 4 ms?'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
-              {'Compare expected baseline cost for 2.176 outputs with the whole speculative round.'}
+              {'Compare expected baseline cost for 2.3 outputs with the whole speculative round.'}
             </Prose>
           </details>
           <details>
             <summary>Worked solution</summary>
             <Prose>
-              {'Expected baseline cost is 21.76 ms. Original round cost is '}
-              <code>{'3×2 + 14 + 1 = 21'}</code>
+              {'Expected baseline cost is 23 ms. With 1 ms overhead the round costs '}
+              <code>
+                {'3 × 2 + 14 + 1 ='}
+                <wbr />
+                {' 21'}
+              </code>
               {
-                ' ms, giving speedup about 1.03619. Raising overhead gives 23 ms and speedup about 0.94609, a slowdown. Acceptance did not change; the cost of realizing those outputs did.'
+                ' ms, giving speedup about 1.09524. Raising overhead to 4 ms gives a 24 ms round and speedup about 0.95833, a slowdown. Acceptance did not change; the cost of realizing those outputs did.'
               }
             </Prose>
           </details>
         </section>
 
         <section className="lesson-exercise" data-lesson-exercise="12">
-          <H3>{'12. Same overlap, different latency'}</H3>
+          <H3>{'12. Same acceptance, different latency'}</H3>
 
           <Prose>
             {
-              'Construct two contexts with α = 0.7 and K = 2 but different elapsed costs. Explain what additional information is needed for a whole-workload expectation.'
+              'Construct two contexts with K = 2 that both pass the first proposal with probability 0.9 and the second, given the first passed, with probability 0.75, but that have different elapsed costs. Explain what additional information is needed for a whole-workload expectation.'
             }
           </Prose>
           <details>
             <summary>Hint</summary>
             <Prose>
               {
-                'The emitted expectation is fixed by this simplified α/K pair; the round cost need not be.'
+                'The emitted expectation is fixed by these pass probabilities and K; the round cost need not be.'
               }
             </Prose>
           </details>
@@ -1886,9 +2076,13 @@ function SpeculativeLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {'Both contexts have expected emitted count '}
-              <code>{'1 + .7 + .49 = 2.19'}</code>
+              <code>
+                {'1 + 0.9 + 0.9 × 0.75 ='}
+                <wbr />
+                {' 2.575'}
+              </code>
               {
-                '. Suppose their total round costs are 10 and 30 ms because their history lengths or draft costs differ. They have the same one-step overlap and different cost per expected output. A workload expectation also needs how often each context is visited, including the conditional paths and stop rules. Many other concrete cost constructions are valid if their units and assumptions are explicit.'
+                '. Suppose their total round costs are 10 and 30 ms because their history lengths or draft costs differ. They have the same acceptance profile but cost about 3.88 and 11.65 ms per expected output. A workload expectation also needs how often each context is visited, including the conditional paths and stop rules. Many other concrete cost constructions are valid if their units and assumptions are explicit.'
               }
             </Prose>
           </details>
@@ -1976,9 +2170,17 @@ function SpeculativeLesson() {
               {' and rejects with probability 0.6; the final repair is '}
               <code>{'(7/9, 2/9, 0)'}</code>
               {'. Final A mass is '}
-              <code>{'0.2 + 0.45(0.2 + 0.6×7/9) = 0.5'}</code>
+              <code>
+                {'0.2 + 0.45(0.2 + 0.6×7/9) ='}
+                <wbr />
+                {' 0.5'}
+              </code>
               {'; B is '}
-              <code>{'0.2 + 0.45(0.2 + 0.6×2/9) = 0.35'}</code>
+              <code>
+                {'0.2 + 0.45(0.2 + 0.6×2/9) ='}
+                <wbr />
+                {' 0.35'}
+              </code>
               {
                 '; C remains 0.15. Each rejection changes the active desired row, including the second one.'
               }
@@ -2043,7 +2245,7 @@ function SpeculativeLesson() {
 
           <Prose>
             {
-              'An experiment requests K = 5 but leaves confidence threshold 0.4 and ensemble weight 0.2. Can it claim fixed five-candidate rounds preserving the original target distribution?'
+              'An experiment requests K = 5 but leaves confidence threshold 0.4 and ensemble weight 0.2. Can it claim fixed five-candidate rounds preserving the target distribution?'
             }
           </Prose>
           <details>
@@ -2058,13 +2260,47 @@ function SpeculativeLesson() {
               {
                 'No. Confidence may stop before five candidates, and a non-null ensemble changes the verified distribution. For our fixed-cap target-preserving comparison, set '
               }
-              <code>{'num_assistant_tokens=5'}</code>
+              <code>
+                {'num_'}
+                <wbr />
+                {'assistant_'}
+                <wbr />
+                {'tokens='}
+                <wbr />
+                {'5'}
+              </code>
               {', '}
-              <code>{'num_assistant_tokens_schedule="constant"'}</code>
+              <code>
+                {'num_'}
+                <wbr />
+                {'assistant_'}
+                <wbr />
+                {'tokens_'}
+                <wbr />
+                {'schedule='}
+                <wbr />
+                {'"constant"'}
+              </code>
               {', '}
-              <code>{'assistant_confidence_threshold=0.0'}</code>
+              <code>
+                {'assistant_'}
+                <wbr />
+                {'confidence_'}
+                <wbr />
+                {'threshold='}
+                <wbr />
+                {'0.0'}
+              </code>
               {' and '}
-              <code>{'assistant_ensemble_weight=None'}</code>
+              <code>
+                {'assistant_'}
+                <wbr />
+                {'ensemble_'}
+                <wbr />
+                {'weight='}
+                <wbr />
+                {'None'}
+              </code>
               {
                 '. EOS and the remaining output budget can still shorten a round, so five is a maximum rather than an unconditional realized count.'
               }
@@ -2088,13 +2324,11 @@ function SpeculativeLesson() {
             <summary>Worked solution</summary>
             <Prose>
               {
-                'X has speedup 1.25 and 10 versus 8 ms/token. Y has speedup about 0.8333 and 10 versus 12 ms/token. One pair improves and one slows down. One repetition gives no reliable variability estimate or general ranking. A valid follow-up freezes prompt selection, processing policies, seeds, arms, warmups, order, output limits, instrumentation and failure handling before collecting repetitions, then retains all results. Equal-seed sampled strings need not match.'
+                'X has speedup 1.25 and 10 versus 8 ms/token. Y has speedup about 0.8333 and 10 versus 12 ms/token. One pair improves and one slows down. One repetition gives no reliable variability estimate or general ranking. A valid follow-up freezes prompt selection, processing policies, seeds, arms, warmups, order, output limits, instrumentation and failure handling before collecting repetitions, then saves all results. Equal-seed sampled strings need not match.'
               }
             </Prose>
           </details>
         </section>
-
-        <Program file="practice_answers.py" />
       </section>
 
       <section
@@ -2110,13 +2344,13 @@ function SpeculativeLesson() {
             {"Hugging Face's Assisted Generation article"}
           </a>
           {
-            '. Its call/score walkthrough is accessible after sections 2–4; its 2023 API restrictions are historical, so use the pinned current program for execution. '
+            '. Its call/score walkthrough is accessible after sections 2–4; its 2023 API restrictions are out of date, so use the pinned current program for execution. '
           }
           <a href={'https://github.com/stanford-cs336/lectures/blob/main/lecture_10.py'}>
             {'Stanford CS336 Lecture 10 companion source'}
           </a>
           {
-            ' gives an intermediate systems treatment connecting memory traffic and speculative verification. The companion notes were the reviewed teaching resource; no video viewing is required to follow this lesson. The '
+            ' gives an intermediate systems treatment connecting memory traffic and speculative verification. The companion notes are sufficient; no video viewing is required to follow this lesson. The '
           }
           <a href={'https://huggingface.co/blog/dynamic_speculation_lookahead'}>
             {'dynamic-lookahead article'}
@@ -2156,7 +2390,7 @@ function SpeculativeLesson() {
             {'current Transformers assisted-decoding guide'}
           </a>
           {
-            ' describes ordinary extension routes and tokenizer conditions. It is a moving guide; the executable behavior here is pinned to 5.19.0 and its inspected implementation. '
+            ' describes ordinary extension routes and tokenizer conditions. It is a moving guide; the executable behavior here is pinned to 5.19.0 and its implementation at that version. '
           }
           <a href={'https://docs.vllm.ai/en/stable/features/speculative_decoding/'}>
             {"vLLM's speculative-decoding documentation"}

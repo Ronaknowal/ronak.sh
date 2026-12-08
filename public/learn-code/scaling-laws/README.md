@@ -38,9 +38,9 @@ are explicit. Its 2NI serving formula is an arithmetic approximation.
 
 `metric_sensitivity.py` computes independent-token p^k, a thresholded metric,
 and a finite-test binomial distribution. These are constructed examples, not
-measurements of abrupt LLM abilities. The bounded recurrence is used for100
-trials and compared with SciPy's binomial probabilities. The source-bound native
-verification used Python 3.12.14, NumPy 2.3.5 and SciPy 1.18.1; requirements.txt
+measurements of abrupt LLM abilities. The bounded recurrence is used for 100
+trials and compared with SciPy's binomial probabilities. The programs were checked
+with Python 3.12.14, NumPy 2.3.5 and SciPy 1.18.1; requirements.txt
 pins those tested numerical dependencies.
 
 `data-provenance.json` binds the seven actual validation losses to the authors'

@@ -337,7 +337,7 @@ export function ResidualEvidenceLab() {
       <FlowChoice label="Blocks" value={depth} onChange={setDepth} options={[2, 6, 12].map(value => [value, String(value)])} />
       <FlowChoice label="Seed" value={seed} onChange={setSeed} options={[1, 2, 3].map(value => [value, `seed ${value}`])} />
     </FlowControls>
-    <FlowReadout>{modeLabel[mode]}, {depth} blocks, seed {seed}: <strong>{final.validation.correct}/120</strong> validation digits correct, validation CE {fmt(final.validation.ce)}, training CE {fmt(final.training.ce)}, {fit.trainable_count.toLocaleString()} parameters. The same seed’s stem-only model, the dotted line: {baselineFinal.validation.correct}/120, CE {fmt(baselineFinal.validation.ce)}. Points are the measurements at updates 0, 1, 25, 100 and 250; lines only connect them.</FlowReadout>
+    <FlowReadout>{modeLabel[mode]}, {depth} blocks, seed {seed}: <strong>{final.validation.correct}/120</strong> validation digits correct, validation CE {fmt(final.validation.ce)}, training CE {fmt(final.training.ce)}, {fit.trainable_count.toLocaleString('en-US')} parameters. The same seed’s stem-only model, the dotted line: {baselineFinal.validation.correct}/120, CE {fmt(baselineFinal.validation.ce)}. Points are the measurements at updates 0, 1, 25, 100 and 250; lines only connect them.</FlowReadout>
   </FlowLab>;
 }
 

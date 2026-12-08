@@ -2,7 +2,7 @@
 
 python prm_classifier.py --data data --out study
 NumPy is the only framework dependency. This lexical model is not a pretrained
-reasoner. Its frozen feature contract loses order and allows hash collisions.
+reasoner. Its fixed feature map loses order and allows hash collisions.
 """
 
 import argparse
@@ -101,7 +101,7 @@ def fit(directory, output):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     if (output / "results.json").exists():
-        raise FileExistsError("Study result exists; use its receipt rather than refitting")
+        raise FileExistsError("Study result exists; read it rather than refitting")
     examples, matrices = load_splits(directory)
     rng = np.random.default_rng(23)
     weights = rng.normal(0, 0.01, (1024, 3))

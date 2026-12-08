@@ -5,16 +5,34 @@ export const tokenColours = ['#83d9dc', '#c5a3ed', '#f29f91'];
 export const targetColour = '#86c9f1',
   draftColour = '#efb66b';
 export const tokenNames = ['A', 'B', 'C'];
+const superscript = (text) =>
+  [...text].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c] ?? (c === '-' ? '⁻' : c === '+' ? '' : c)).join('');
 export const fmt = (n, digits = 5) =>
   n === null || n === undefined
-    ? 'undefined'
+    ? '—'
     : Number.isFinite(n)
       ? n !== 0 && Math.abs(n) < 0.00001
-        ? n.toExponential(2)
+        ? (([mantissa, exponent]) => `${mantissa} × 10${superscript(exponent)}`)(
+            n.toExponential(2).split('e'),
+          )
         : Number(n.toFixed(digits)).toString()
-      : String(n);
+      : '—';
 export const vector = (values) =>
   values ? `(${values.map((x) => fmt(x)).join(', ')})` : 'unreachable';
+/** Line-break opportunities after underscores and equals signs in an identifier. */
+export function Code({ children }) {
+  const parts = String(children).split(/(?<=[_=])(?=.)/);
+  return (
+    <code>
+      {parts.map((part, i) => (
+        <React.Fragment key={i}>
+          {i > 0 && <wbr />}
+          {part}
+        </React.Fragment>
+      ))}
+    </code>
+  );
+}
 export function Figure({ id, label, children }) {
   return (
     <figure
@@ -42,7 +60,7 @@ export function Select({ label, value, onChange, options, disabled = false }) {
   const id = useId();
   return (
     <label htmlFor={id}>
-      {label}
+      <span>{label}</span>
       <select id={id} value={value} disabled={disabled} onChange={(e) => onChange(e.target.value)}>
         {options.map(([v, t]) => (
           <option key={v} value={v}>
@@ -88,72 +106,91 @@ export function Readout({ children, role }) {
     </p>
   );
 }
+/** A plain region for one formula or drawing; nothing inside scrolls sideways. */
 export function Local({ children, label }) {
-  const ref = useRef(null),
-    [overflow, setOverflow] = useState(false);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    for (const svg of el.querySelectorAll('svg[viewBox]'))
-      svg.style.minWidth = `${svg.viewBox.baseVal.width / 16}rem`;
-    const update = () => setOverflow(el.scrollWidth > el.clientWidth + 1);
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    for (const child of el.children) observer.observe(child);
-    return () => observer.disconnect();
-  }, [children]);
   return (
-    <div className="speculative-local-wrap">
-      <p className="speculative-pan">
-        {overflow
-          ? 'Scroll to inspect the complete drawing or table. Focus below and use arrow keys for keyboard panning.'
-          : label}
-      </p>
-      <div className="speculative-local" ref={ref} role="region" tabIndex={0} aria-label={label}>
-        {children}
-      </div>
+    <div className="speculative-local" role="group" aria-label={label}>
+      {children}
     </div>
   );
 }
-export function Table({ headers, rows, label = 'Aligned values' }) {
+/**
+ * A table that wraps its cells, then uses smaller type, then becomes one labelled card per row,
+ * whichever first fits the column. Tables longer than `limit` rows show an excerpt first.
+ */
+export function Table({ headers, rows, label = 'Aligned values', caption = false, limit = 12 }) {
+  const ref = useRef(null),
+    [mode, setMode] = useState('normal'),
+    [all, setAll] = useState(false);
+  const shown = all || rows.length <= limit ? rows : rows.slice(0, 8);
+  const check = () => {
+    const wrap = ref.current,
+      table = wrap?.querySelector('table');
+    if (!table) return;
+    const over = table.scrollWidth > wrap.clientWidth + 1;
+    setMode((m) => (over && m === 'normal' ? 'small' : over && m === 'small' ? 'cards' : m));
+  };
+  useLayoutEffect(check);
+  useLayoutEffect(() => setMode('normal'), [rows.length, headers.length]);
+  useLayoutEffect(() => {
+    const wrap = ref.current;
+    if (!wrap) return undefined;
+    let last = wrap.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (wrap.clientWidth !== last) {
+        last = wrap.clientWidth;
+        setMode('normal');
+      } else check();
+    });
+    observer.observe(wrap);
+    if (document.fonts?.ready) document.fonts.ready.then(check);
+    return () => observer.disconnect();
+  }, []);
+  const cards = mode === 'cards';
   return (
-    <Local label={label}>
-      <table className="speculative-table">
-        <thead>
-          <tr>
-            {headers.map((h, i) => (
-              <th key={i}>{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, i) => (
-            <tr key={i}>
-              {row.map((v, j) => (
-                <td key={j}>{v}</td>
+    <div className="speculative-table-wrap" ref={ref} role="group" aria-label={label}>
+      {caption && <p className="speculative-caption">{label}</p>}
+      <div className={cards ? 'speculative-measure' : undefined} aria-hidden={cards || undefined}>
+        <table
+          className={`speculative-table${mode === 'normal' ? '' : ' speculative-table--small'}`}
+        >
+          <thead>
+            <tr>
+              {headers.map((h, i) => (
+                <th key={i}>{h}</th>
               ))}
             </tr>
+          </thead>
+          <tbody>
+            {shown.map((row, i) => (
+              <tr key={i}>
+                {row.map((v, j) => (
+                  <td key={j}>{v}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {cards && (
+        <div className="speculative-cards">
+          {shown.map((row, i) => (
+            <p className="speculative-card" key={i}>
+              {row.map((v, j) => (
+                <React.Fragment key={j}>
+                  {j > 0 && ' · '}
+                  <span className="speculative-card-key">{headers[j]}</span> {v}
+                </React.Fragment>
+              ))}
+            </p>
           ))}
-        </tbody>
-      </table>
-    </Local>
-  );
-}
-export function Bars({ values, label, names = tokenNames, maximum = 1 }) {
-  return (
-    <div className="speculative-bars">
-      <p>
-        {label} · axis 0–{fmt(maximum)}
-      </p>
-      {values.map((v, i) => (
-        <div className="speculative-bar" key={i} style={{ '--entity': tokenColours[i % 3] }}>
-          <span>{names[i]}</span>
-          <span>{fmt(v)}</span>
-          <span className="speculative-track">
-            <span style={{ width: `${(100 * v) / maximum}%` }} />
-          </span>
         </div>
-      ))}
+      )}
+      {rows.length > limit && (
+        <button type="button" className="speculative-more" onClick={() => setAll(!all)}>
+          {all ? `Show the first 8 of ${rows.length} rows` : `Show all ${rows.length} rows`}
+        </button>
+      )}
     </div>
   );
 }
@@ -177,37 +214,64 @@ export function Tokens({ ids, names = tokenNames, states = [] }) {
     </div>
   );
 }
-export function Drawing({ width = 760, height = 320, label, children }) {
+/**
+ * One drawing composed about 360 units wide and scaled to the column. Labels are at least 14
+ * units, so they stay at 12 CSS px or larger in a 310 px column; the drawing never scrolls.
+ */
+export function Drawing({ width = 360, height = 320, label, children }) {
   return (
-    <Local label={label}>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
+    <div className="speculative-local speculative-drawing">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label={label}
+        style={{ maxWidth: `${Math.round(width * 1.6)}px` }}
+      >
         {children}
       </svg>
-    </Local>
+    </div>
   );
 }
-export function Wire({ x1, y1, x2, y2, colour = '#bbb', dashed = false }) {
-  const id = useId().replaceAll(':', '');
+/** A text label with a dark halo. */
+export function T({ x, y, children, size = 14, anchor = 'start', fill, weight }) {
   return (
-    <>
-      <defs>
-        <marker id={id} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-          <path d="M0 0L7 3.5L0 7Z" fill={colour} />
-        </marker>
-      </defs>
+    <text
+      x={x}
+      y={y}
+      fontSize={size}
+      textAnchor={anchor}
+      style={{ fill, fontWeight: weight }}
+      className="speculative-label"
+    >
+      {children}
+    </text>
+  );
+}
+/** A straight arrow whose filled head ends at (x2, y2). */
+export function Wire({ x1, y1, x2, y2, colour = '#bbb', dashed = false, head = 7 }) {
+  const a = Math.atan2(y2 - y1, x2 - x1),
+    s = head * 0.55;
+  const bx = x2 - head * Math.cos(a),
+    by = y2 - head * Math.sin(a);
+  return (
+    <g>
       <line
         x1={x1}
         y1={y1}
-        x2={x2}
-        y2={y2}
+        x2={x2 - (head - 1) * Math.cos(a)}
+        y2={y2 - (head - 1) * Math.sin(a)}
         stroke={colour}
         strokeWidth="1.6"
         strokeDasharray={dashed ? '5 4' : undefined}
-        markerEnd={`url(#${id})`}
       />
-    </>
+      <path
+        d={`M${x2} ${y2}L${bx - s * Math.sin(a)} ${by + s * Math.cos(a)}L${bx + s * Math.sin(a)} ${by - s * Math.cos(a)}Z`}
+        fill={colour}
+      />
+    </g>
   );
 }
+/** A labelled box; an array label is drawn as centred lines. */
 export function Box({
   x,
   y,
@@ -217,7 +281,10 @@ export function Box({
   colour = '#ccc',
   selected = false,
   dashed = false,
+  size = 15,
 }) {
+  const lines = Array.isArray(label) ? label : [label];
+  const first = y + h / 2 + size * 0.35 - ((lines.length - 1) * size * 1.2) / 2;
   return (
     <g>
       <rect
@@ -231,16 +298,65 @@ export function Box({
         strokeWidth={selected ? 3 : 1.5}
         strokeDasharray={dashed ? '5 4' : undefined}
       />
-      <text
-        x={x + w / 2}
-        y={y + h / 2 + 5}
-        textAnchor="middle"
-        fontSize="15"
-        style={{ fill: colour }}
-      >
-        {label}
+      <text x={x + w / 2} y={first} textAnchor="middle" fontSize={size} style={{ fill: colour }}>
+        {lines.map((line, i) => (
+          <tspan key={i} x={x + w / 2} dy={i ? size * 1.2 : 0}>
+            {line}
+          </tspan>
+        ))}
       </text>
     </g>
+  );
+}
+/** Horizontal bars for several aligned series over the same identities. */
+export function SeriesBars({ series, names = tokenNames, label, maximum = 1, width = 360 }) {
+  const rowH = 22,
+    groupGap = 16,
+    left = 70,
+    barMax = width - left - 64;
+  const groupH = series.length * rowH;
+  const height = names.length * (groupH + groupGap) + 34;
+  return (
+    <Drawing width={width} height={height} label={label}>
+      {names.map((name, i) => {
+        const top = 8 + i * (groupH + groupGap);
+        return (
+          <g key={i}>
+            <T x={4} y={top + groupH / 2 + 5} size={16} fill={tokenColours[i % 3]}>
+              {name}
+            </T>
+            {series.map((s, j) => {
+              const v = s.values[i],
+                by = top + j * rowH;
+              return (
+                <g key={j}>
+                  <T x={left - 6} y={by + 15} anchor="end" size={14} fill="#c8c8c8">
+                    {s.tag}
+                  </T>
+                  <rect
+                    x={left}
+                    y={by + 3}
+                    width={Math.max(0, (barMax * v) / maximum)}
+                    height={rowH - 7}
+                    fill={tokenColours[i % 3]}
+                    fillOpacity={s.opacity ?? 0.7}
+                  />
+                  <T x={left + (barMax * v) / maximum + 6} y={by + 15} size={14}>
+                    {fmt(v)}
+                  </T>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+      <line x1={left} y1={height - 28} x2={left + barMax} y2={height - 28} stroke="#777" />
+      {[0, 0.5, 1].map((t) => (
+        <T key={t} x={left + barMax * t} y={height - 8} anchor="middle" size={14}>
+          {fmt(t * maximum)}
+        </T>
+      ))}
+    </Drawing>
   );
 }
 
@@ -260,12 +376,12 @@ export async function loadSpeculativeEvidence() {
       const response = await fetch('/learn-assets/speculative-decoding/observations.json');
       if (!response.ok) throw Error(`Evidence request returned ${response.status}.`);
       const bytes = await response.arrayBuffer();
-      if (bytes.byteLength !== 804283) throw Error('Evidence payload has an unexpected size.');
+      if (bytes.byteLength !== 784381) throw Error('Evidence payload has an unexpected size.');
       const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
         .map((x) => x.toString(16).padStart(2, '0'))
         .join('');
-      if (hash !== 'd741f79ae7a309344a297ba4ae2dee092bb02cc11ab73654464e429832a8bb00')
-        throw Error('Evidence identity differs from the retained observations.');
+      if (hash !== '9676698f5468153d9b8f78fd8f26f6f2e87ba671d0eb71a997d512e8c5640761')
+        throw Error('Evidence identity differs from the saved observations.');
       const data = JSON.parse(new TextDecoder().decode(bytes));
       if (!data.stages || !Array.isArray(data.summary))
         throw Error('Evidence shape is incomplete.');
@@ -317,8 +433,8 @@ export function Evidence({ children }) {
       ) : (
         <p role="status">
           {result.status === 'idle'
-            ? 'Recorded observations load when this example approaches the viewport.'
-            : 'Loading retained observations…'}
+            ? 'Saved observations load when this example approaches the viewport.'
+            : 'Loading saved observations…'}
         </p>
       )}
     </div>

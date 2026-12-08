@@ -1,0 +1,311 @@
+## probe
+=== width 1280 root 32 page overflow 0 0 errors 0 []
+ scrollers: PRE. 1950/758 | PRE. 1092/758 | PRE. 1155/758 | PRE. 827/758 | PRE. 1202/758 | PRE. 827/758
+ drawings:
+   D01 wide w=760/760 min=16.9
+   D02 wide w=760/760 min=16.6
+   D04 wide w=760/760 min=16.6
+   D05 wide w=760/760 min=19.0
+   D06 wide w=760/760 min=20.6
+   D08 wide w=760/760 min=18.0
+   D09 wide w=760/760 min=16.6
+   D10 wide w=760/760 min=16.6
+   D13 wide w=760/760 min=17.7
+   D15 wide w=760/760 min=16.6
+   D19 wide w=760/760 min=14.8
+   D20 wide w=760/760 min=17.6
+   D22 wide w=760/760 min=14.2
+   D23 wide w=760/760 min=14.2
+   D24 wide w=600/760 min=28.0
+   D24 wide w=600/760 min=28.0
+   D26 wide w=760/760 min=16.6
+   D27 wide w=760/760 min=16.9
+ tables: D03:cards D03:table D11:table prose:cards D12:table D13:table D13:table prose:table prose:table D16:table D17:table prose:table D21:table D23:table D26:table D28:table D29:cards
+ maths: 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em
+=== width 768 root 32 page overflow 0 0 errors 0 []
+ scrollers: PRE. 1946/689 | PRE. 1088/689 | PRE. 1151/689 | PRE. 745/689 | PRE. 823/689 | PRE. 1198/689 | PRE. 823/689
+ drawings:
+   D01 wide w=691/691 min=15.4
+   D02 wide w=691/691 min=15.1
+   D04 wide w=691/691 min=15.1
+   D05 wide w=691/691 min=17.3
+   D06 wide w=691/691 min=18.7
+   D08 wide w=691/691 min=16.3
+   D09 wide w=691/691 min=15.1
+   D10 wide w=691/691 min=15.1
+   D13 wide w=691/691 min=16.1
+   D15 wide w=691/691 min=15.1
+   D19 wide w=691/691 min=13.4
+   D20 wide w=691/691 min=16.0
+   D22 wide w=691/691 min=12.9
+   D23 wide w=691/691 min=12.9
+   D24 wide w=600/691 min=28.0
+   D24 wide w=600/691 min=28.0
+   D26 wide w=691/691 min=15.1
+   D27 wide w=691/691 min=15.4
+ tables: D03:cards D03:table D11:cards prose:cards D12:cards D13:table D13:table prose:table prose:table D16:table D17:cards prose:table D21:cards D23:table D26:table D28:table D29:cards
+ maths: 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em 1em
+=== width 390 root 32 page overflow 0 0 errors 0 []
+ scrollers: PRE. 652/348 | PRE. 1946/348 | PRE. 1088/348 | PRE. 1151/348 | PRE. 745/348 | PRE. 823/348 | PRE. 1198/348 | PRE. 652/348 | PRE. 823/348
+ drawings:
+   D01 narrow w=350/350 min=14.6
+   D02 narrow w=350/350 min=14.4
+   D04 narrow w=350/350 min=14.4
+   D05 narrow w=350/350 min=14.4
+   D06 narrow w=350/350 min=14.6
+   D08 narrow w=350/350 min=14.3
+   D09 narrow w=350/350 min=14.4
+   D10 narrow w=350/350 min=14.4
+   D13 narrow w=350/350 min=14.4
+   D15 narrow w=350/350 min=14.4
+   D19 narrow w=350/350 min=14.4
+   D20 narrow w=350/350 min=14.4
+   D22 narrow w=350/350 min=14.4
+   D23 narrow w=350/350 min=14.4
+   D24 wide w=350/350 min=16.3
+   D24 wide w=350/350 min=16.3
+   D26 narrow w=350/350 min=14.4
+   D27 narrow w=350/350 min=14.4
+ tables: D03:cards D03:cards D11:cards prose:cards D12:cards D13:cards D13:cards prose:cards prose:cards D16:table D17:cards prose:table D21:cards D23:cards D26:cards D28:cards D29:cards
+ maths: 0.903394em 0.687873em 0.806527em 0.725367em 0.852217em 1em 0.825776em 0.733051em 0.757112em 0.731501em 0.558966em 0.714876em 0.622302em 0.682446em 0.645522em
+## labelcheck 1280
+1280 page svgs 22 texts 403 issues 0
+1280 lab 0 step 0step 1step 2checkerpath A2x + 2 =  states 6 issues 0
+1280 lab 1 Scorer: supplied IDs → row lookup → caus states 5 issues 0
+1280 lab 2 step 02x+1=8invalidstep 12x=7valid under states 6 issues 0
+1280 lab 3 upstream train: record 0, step 12Shared  states 5 issues 0
+1280 lab 4 positiontoken / IDlookup E[id]causal hᵢc states 5 issues 0
+1280 lab 5 0Q1a2SEP3b4SEP5EOS6PAD0 Q10000001 a11000 states 5 issues 0
+1280 lab 6 trajectory A4includedtrajectory B1includ states 9 issues 0
+1280 lab 7 −4−202401234loss (nats)logit zProgress p states 8 issues 0
+1280 lab 8 question embeddinge = [0, 2]gradient [.1 states 3 issues 0
+1280 lab 9 invalid (1, 0, 0)neutral (0, 1, 0)progre states 7 issues 0
+1280 lab 10 Problem hash 00e9b3a4aa5168ac…Source tra states 6 issues 0
+1280 lab 11 ISHA256 a83dd0ccbffe39d071…bucket 464; s states 5 issues 0
+1280 lab 12 cross-entropy (nats per eligible alterna states 6 issues 0
+1280 lab 13 upstream test: record 0, step 0, alterna states 18 issues 0
+1280 lab 14 path A: 2 steps1000.910.9step0.9min0.9me states 7 issues 0
+1280 lab 15 C: rank 12x=8assigned p=0.99x=4assigned  states 9 issues 0
+1280 lab 16 Seven constructed earliest-error cases;  states 8 issues 0
+1280 lab 17 case 00.95✓ passesacceptedcase 10.8× fai states 5 issues 0
+1280 lab 18 Original question: solve 2(x+1)=8. Check states 8 issues 0
+1280 lab 19 00.51Pr(success count = k)success count  states 9 issues 0
+1280 lab 20 −1 means no first error; unknown stays u states 6 issues 0
+1280 lab 21 root: 2(x+1)=8p=1; V=0.5supplied prefixA states 9 issues 0
+1280 lab 22 root: 2(x+1)=8n=8, W=5expandedA2x=6n=5,  states 7 issues 0
+1280 lab 23 branch Aparent V=0.8μ=.5Q=0.75selected c states 5 issues 0
+1280 lab 24 prefix Aper-draw failure0.25per-draw suc states 9 issues 0
+1280 lab 25 π(A) = 0.6π(B) = 0.4conditional p = 0.8A states 13 issues 0
+1280 lab 26 Φ=0.2state 0F=0.25γ⁰F=0.25Φ=0.5state 1F= states 7 issues 0
+1280 lab 27 Q: 2(x+1)=8 2x=6081Q158:232 3502440(5120 states 5 issues 0
+1280 lab 28 2x+1=8 → 2x=7 → x=3.5 → assert answer 3✓ states 10 issues 0
+errors 0
+## labelcheck 768
+768 page svgs 22 texts 373 issues 0
+768 lab 0 step 0step 1step 2checkerpath A2x+2=82x= states 6 issues 0
+768 lab 1 Scorer: supplied IDs → row lookup→ causa states 5 issues 0
+768 lab 2 step 02x+1=8invalidstep 12x=7valid under states 6 issues 0
+768 lab 3 upstream train: record 0, step 12Shared  states 5 issues 0
+768 lab 4 postoken (ID)hᵢclass targetLM next0Q (1) states 5 issues 0
+768 lab 5 0Q1a2SEP3b4SEP5EOS6PAD0 Q10000001 a11000 states 5 issues 0
+768 lab 6 trajectory A4includedtrajectory B1includ states 9 issues 0
+768 lab 7 −4−202401234loss (nats)logit zProgress p states 8 issues 0
+768 lab 8 questione = [0, 2]gradient [.16, .12]cur states 3 issues 0
+768 lab 9 invalid (1, 0, 0)neutral (0, 1, 0)progre states 7 issues 0
+768 lab 10 Problem hash 00e9b3a4aa5168ac…Source tra states 6 issues 0
+768 lab 11 ISHA256 a83dd0ccbffe39d071…bucket 464; s states 5 issues 0
+768 lab 12 cross-entropy, natsmeasured modelfixed p states 6 issues 0
+768 lab 13 upstream test: record 0, step 0, alterna states 18 issues 0
+768 lab 14 path A: 2 steps1001p = 0.9step0.9min0.9m states 7 issues 0
+768 lab 15 C: rank 12x=8assigned p=0.99x=4assigned  states 9 issues 0
+768 lab 16 Seven constructed earliest-error cases;  states 8 issues 0
+768 lab 17 case 00.95✓ passesacceptedcase 10.8× fai states 5 issues 0
+768 lab 18 Original question: solve 2(x+1)=8. Check states 8 issues 0
+768 lab 19 00.51Pr(success count = k)success count  states 9 issues 0
+768 lab 20 −1 means no first error; unknown stays u states 6 issues 0
+768 lab 21 root: 2(x+1)=8p=1; V=0.5supplied prefixA states 9 issues 0
+768 lab 22 root: 2(x+1)=8n=8, W=5expandedA2x=6n=5,  states 7 issues 0
+768 lab 23 branch Aparent V=0.8μ=.5Q=0.75selected c states 5 issues 0
+768 lab 24 prefix Aper-draw failure0.25per-draw suc states 9 issues 0
+768 lab 25 first actionπ(A) = 0.6A ✓: R = 1; p = 0. states 13 issues 0
+768 lab 26 Φ=0.2state 0F=0.25γ⁰F=0.25Φ=0.5state 1F= states 7 issues 0
+768 lab 27 Q: 2(x+1)=8 2x=6081Q158:232 3502440(5120 states 5 issues 0
+768 lab 28 2x+1=8 → 2x=7 → x=3.5 → assert answer 3✓ states 10 issues 0
+errors 0
+## labelcheck 390
+390 page svgs 22 texts 373 issues 0
+390 lab 0 step 0step 1step 2checkerpath A2x+2=82x= states 6 issues 0
+390 lab 1 Scorer: supplied IDs → row lookup→ causa states 5 issues 0
+390 lab 2 step 02x+1=8invalidstep 12x=7valid under states 6 issues 0
+390 lab 3 upstream train: record 0, step 12Shared  states 5 issues 0
+390 lab 4 postoken (ID)hᵢclass targetLM next0Q (1) states 5 issues 0
+390 lab 5 0Q1a2SEP3b4SEP5EOS6PAD0 Q10000001 a11000 states 5 issues 0
+390 lab 6 trajectory A4includedtrajectory B1includ states 9 issues 0
+390 lab 7 −4−202401234loss (nats)logit zProgress p states 8 issues 0
+390 lab 8 questione = [0, 2]gradient [.16, .12]cur states 3 issues 0
+390 lab 9 invalid (1, 0, 0)neutral (0, 1, 0)progre states 7 issues 0
+390 lab 10 Problem hash 00e9b3a4aa5168ac…Source tra states 6 issues 0
+390 lab 11 ISHA256 a83dd0ccbffe39d071…bucket 464; s states 5 issues 0
+390 lab 12 cross-entropy, natsmeasured modelfixed p states 6 issues 0
+390 lab 13 upstream test: record 0, step 0, alterna states 18 issues 0
+390 lab 14 path A: 2 steps1001p = 0.9step0.9min0.9m states 7 issues 0
+390 lab 15 C: rank 12x=8assigned p=0.99x=4assigned  states 9 issues 0
+390 lab 16 Seven constructed earliest-error cases;  states 8 issues 0
+390 lab 17 case 00.95✓ passesacceptedcase 10.8× fai states 5 issues 0
+390 lab 18 Original question: solve 2(x+1)=8. Check states 8 issues 0
+390 lab 19 00.51Pr(success count = k)success count  states 9 issues 0
+390 lab 20 −1 means no first error; unknown stays u states 6 issues 0
+390 lab 21 root: 2(x+1)=8p=1; V=0.5supplied prefixA states 9 issues 0
+390 lab 22 root: 2(x+1)=8n=8, W=5expandedA2x=6n=5,  states 7 issues 0
+390 lab 23 branch Aparent V=0.8μ=.5Q=0.75selected c states 5 issues 0
+390 lab 24 prefix Aper-draw failure0.25per-draw suc states 9 issues 0
+390 lab 25 first actionπ(A) = 0.6A ✓: R = 1; p = 0. states 13 issues 0
+390 lab 26 Φ=0.2state 0F=0.25γ⁰F=0.25Φ=0.5state 1F= states 7 issues 0
+390 lab 27 Q: 2(x+1)=8 2x=6081Q158:232 3502440(5120 states 5 issues 0
+390 lab 28 2x+1=8 → 2x=7 → x=3.5 → assert answer 3✓ states 10 issues 0
+errors 0
+## labelfill 1280
+1280 page svgs 22 texts 403 issues 0
+1280 lab 0 step 0step 1step 2checkerpath A2x + 2 =  states 6 issues 0
+1280 lab 1 Scorer: supplied IDs → row lookup → caus states 5 issues 0
+1280 lab 2 step 02x+1=8invalidstep 12x=7valid under states 6 issues 0
+1280 lab 3 upstream train: record 0, step 12Shared  states 5 issues 0
+1280 lab 4 positiontoken / IDlookup E[id]causal hᵢc states 5 issues 0
+1280 lab 5 0Q1a2SEP3b4SEP5EOS6PAD0 Q10000001 a11000 states 5 issues 0
+1280 lab 6 trajectory A4includedtrajectory B1includ states 9 issues 0
+1280 lab 7 −4−202401234loss (nats)logit zProgress p states 8 issues 0
+1280 lab 8 question embeddinge = [0, 2]gradient [.1 states 3 issues 0
+1280 lab 9 invalid (1, 0, 0)neutral (0, 1, 0)progre states 7 issues 0
+1280 lab 10 Problem hash 00e9b3a4aa5168ac…Source tra states 6 issues 0
+1280 lab 11 ISHA256 a83dd0ccbffe39d071…bucket 464; s states 5 issues 0
+1280 lab 12 cross-entropy (nats per eligible alterna states 6 issues 0
+1280 lab 13 upstream test: record 0, step 0, alterna states 18 issues 0
+1280 lab 14 path A: 2 steps1000.910.9step0.9min0.9me states 7 issues 0
+1280 lab 15 C: rank 12x=8assigned p=0.99x=4assigned  states 9 issues 0
+1280 lab 16 Seven constructed earliest-error cases;  states 8 issues 0
+1280 lab 17 case 00.95✓ passesacceptedcase 10.8× fai states 5 issues 0
+1280 lab 18 Original question: solve 2(x+1)=8. Check states 8 issues 0
+1280 lab 19 00.51Pr(success count = k)success count  states 9 issues 0
+1280 lab 20 −1 means no first error; unknown stays u states 6 issues 0
+1280 lab 21 root: 2(x+1)=8p=1; V=0.5supplied prefixA states 9 issues 0
+1280 lab 22 root: 2(x+1)=8n=8, W=5expandedA2x=6n=5,  states 7 issues 0
+1280 lab 23 branch Aparent V=0.8μ=.5Q=0.75selected c states 5 issues 0
+1280 lab 24 prefix Aper-draw failure0.25per-draw suc states 9 issues 0
+1280 lab 25 π(A) = 0.6π(B) = 0.4conditional p = 0.8A states 13 issues 0
+1280 lab 26 Φ=0.2state 0F=0.25γ⁰F=0.25Φ=0.5state 1F= states 7 issues 0
+1280 lab 27 Q: 2(x+1)=8 2x=6081Q158:232 3502440(5120 states 5 issues 0
+1280 lab 28 2x+1=8 → 2x=7 → x=3.5 → assert answer 3✓ states 10 issues 0
+errors 0
+## labelfill 390
+390 page svgs 22 texts 373 issues 0
+390 lab 0 step 0step 1step 2checkerpath A2x+2=82x= states 6 issues 0
+390 lab 1 Scorer: supplied IDs → row lookup→ causa states 5 issues 0
+390 lab 2 step 02x+1=8invalidstep 12x=7valid under states 6 issues 0
+390 lab 3 upstream train: record 0, step 12Shared  states 5 issues 0
+390 lab 4 postoken (ID)hᵢclass targetLM next0Q (1) states 5 issues 0
+390 lab 5 0Q1a2SEP3b4SEP5EOS6PAD0 Q10000001 a11000 states 5 issues 0
+390 lab 6 trajectory A4includedtrajectory B1includ states 9 issues 0
+390 lab 7 −4−202401234loss (nats)logit zProgress p states 8 issues 0
+390 lab 8 questione = [0, 2]gradient [.16, .12]cur states 3 issues 0
+390 lab 9 invalid (1, 0, 0)neutral (0, 1, 0)progre states 7 issues 0
+390 lab 10 Problem hash 00e9b3a4aa5168ac…Source tra states 6 issues 0
+390 lab 11 ISHA256 a83dd0ccbffe39d071…bucket 464; s states 5 issues 0
+390 lab 12 cross-entropy, natsmeasured modelfixed p states 6 issues 0
+390 lab 13 upstream test: record 0, step 0, alterna states 18 issues 0
+390 lab 14 path A: 2 steps1001p = 0.9step0.9min0.9m states 7 issues 0
+390 lab 15 C: rank 12x=8assigned p=0.99x=4assigned  states 9 issues 0
+390 lab 16 Seven constructed earliest-error cases;  states 8 issues 0
+390 lab 17 case 00.95✓ passesacceptedcase 10.8× fai states 5 issues 0
+390 lab 18 Original question: solve 2(x+1)=8. Check states 8 issues 0
+390 lab 19 00.51Pr(success count = k)success count  states 9 issues 0
+390 lab 20 −1 means no first error; unknown stays u states 6 issues 0
+390 lab 21 root: 2(x+1)=8p=1; V=0.5supplied prefixA states 9 issues 0
+390 lab 22 root: 2(x+1)=8n=8, W=5expandedA2x=6n=5,  states 7 issues 0
+390 lab 23 branch Aparent V=0.8μ=.5Q=0.75selected c states 5 issues 0
+390 lab 24 prefix Aper-draw failure0.25per-draw suc states 9 issues 0
+390 lab 25 first actionπ(A) = 0.6A ✓: R = 1; p = 0. states 13 issues 0
+390 lab 26 Φ=0.2state 0F=0.25γ⁰F=0.25Φ=0.5state 1F= states 7 issues 0
+390 lab 27 Q: 2(x+1)=8 2x=6081Q158:232 3502440(5120 states 5 issues 0
+390 lab 28 2x+1=8 → 2x=7 → x=3.5 → assert answer 3✓ states 10 issues 0
+errors 0
+## ctrl 1280
+width 1280 screen 900 controls 69 over one screen 0 changed no drawing 3 errors 0
+  NONE Choose which objects receive equal weight | Mask every target 
+  NONE Choose which objects receive equal weight | Reset losses could not operate: Error: elementHandle.evaluate: TypeError: Illegal invocation
+  NONE Inspect a true held-out success and failure with t | Reset original text 
+  top A continuation checker estimates what this complet | Declared fixturevalid prefix, one succes | 276 DIV.prm-completion-prefi
+  top A shared terminal return multiplies distinct actio | Use state baselines | 114 DIV.prm-table-shell
+  top A shared terminal return multiplies distinct actio | Sample leaf to traceA successA failureB  | 111 DIV.prm-table-shell
+  top A separator class target uses its current contextu | Add c before the second separator | 91 DIV.prm-drawing
+  top Count different kinds of work in their own units | Reuse a causal prefix cache | 79 DIV.prm-table-shell
+  top The same written path supports different label con | Annotation conventionlocal operationcumu | 63 DIV.prm-expression-row
+  top Improvement on training data does not establish he | Measured splittrainvalidationtest | 63 DIV.prm-drawing
+  top Rank paths and add answer masses as separate decis | Ranking coordinateminimummeanproductsum  | 63 DIV.prm-candidate-forest
+## ctrl 768
+width 768 screen 1024 controls 69 over one screen 0 changed no drawing 3 errors 0
+  NONE Choose which objects receive equal weight | Mask every target 
+  NONE Choose which objects receive equal weight | Reset losses could not operate: Error: elementHandle.evaluate: TypeError: Illegal invocation
+  NONE Inspect a true held-out success and failure with t | Reset original text 
+  top A continuation checker estimates what this complet | Declared fixturevalid prefix, one succes | 404 DIV.prm-completion-prefi
+  top A shared terminal return multiplies distinct actio | Use state baselines | 252 DIV.prm-table-shell
+  top A shared terminal return multiplies distinct actio | Sample leaf to traceA successA failureB  | 164 DIV.prm-table-shell
+  top Inspect the exact proxy operation before trusting  | Operation being judgedoutcome checkerpro | 148 DIV.prm-failure-object
+  top Count different kinds of work in their own units | Reuse a causal prefix cache | 113 DIV.prm-table-shell
+  top Rank paths and add answer masses as separate decis | Ranking coordinateminimummeanproductsum  | 111 DIV.prm-table-shell
+  top A wrong confident label creates a large corrective | Target class01 | 110 DIV.prm-output
+  top The reduction changes what length and weak steps m | Repeat one B step | 87 DIV.prm-output
+## ctrl 390
+width 390 screen 844 controls 69 over one screen 0 changed no drawing 3 errors 0
+  NONE Choose which objects receive equal weight | Mask every target 
+  NONE Choose which objects receive equal weight | Reset losses could not operate: Error: elementHandle.evaluate: TypeError: Illegal invocation
+  NONE Inspect a true held-out success and failure with t | Reset original text 
+  top A continuation checker estimates what this complet | Declared fixturevalid prefix, one succes | 404 DIV.prm-completion-prefi
+  top A shared terminal return multiplies distinct actio | Use state baselines | 278 DIV.prm-table-shell
+  top A shared terminal return multiplies distinct actio | Sample leaf to traceA successA failureB  | 190 DIV.prm-table-shell
+  top Inspect the exact proxy operation before trusting  | Operation being judgedoutcome checkerpro | 148 DIV.prm-failure-object
+  top Count different kinds of work in their own units | Reuse a causal prefix cache | 113 DIV.prm-table-shell
+  top Rank paths and add answer masses as separate decis | Ranking coordinateminimummeanproductsum  | 111 DIV.prm-table-shell
+  top A wrong confident label creates a large corrective | Target class01 | 110 DIV.prm-output
+  top The reduction changes what length and weak steps m | Repeat one B step | 87 DIV.prm-output
+## minfont
+390 prose 23.04
+   0 Judge the transformation and the assertion separat | min 14.6 (step 0) median 14.6 | <12px: 0/37
+   1 A scorer reads supplied text; a generator proposes | min 14.4 (Scorer: supplied IDs → r) median 14.4 | <12px: 0/27
+   2 The same written path supports different label con | min 28.8 (2x+1=8) median 32.0 | <12px: 0/71
+   3 Read the actual annotation branch before extractin | min 14.4 (parent (0, 12)) median 38.7 | <12px: 0/268
+   4 A separator class target uses its current contextu | min 14.4 (pos) median 14.4 | <12px: 0/37
+   5 Visibility and eligibility are two independent mas | min 14.6 (0) median 14.6 | <12px: 0/81
+   6 Choose which objects receive equal weight | min 26.7 (each included loss weigh) median 32.0 | <12px: 0/12
+   7 A wrong confident label creates a large corrective | min 14.3 (−4) median 14.3 | <12px: 0/17
+   8 One later label can update earlier visible embeddi | min 14.4 (question) median 14.4 | <12px: 0/14
+   9 Neutral keeps its own mass and target | min 14.4 (invalid (1, 0, 0)) median 32.0 | <12px: 0/11
+   10 Split by problem identity, not by alternative | min 32.0 (Problem hash 00e9b3a4aa5) median 32.0 | <12px: 0/33
+   11 All 1,024 coordinates contribute; the drawn subset | min 28.8 (I) median 32.0 | <12px: 0/97
+   12 Improvement on training data does not establish he | min 14.4 (cross-entropy, nats) median 32.0 | <12px: 0/57
+   13 Inspect a true held-out success and failure with t | min 32.0 (upstream test: record 0,) median 32.0 | <12px: 0/12
+   14 The reduction changes what length and weak steps m | min 14.4 (path A: 2 steps) median 14.4 | <12px: 0/31
+   15 Rank paths and add answer masses as separate decis | min 26.7 (assigned p=0.99) median 28.8 | <12px: 0/58
+   16 Trace each denominator back to its cases | min 32.0 (Seven constructed earlie) median 32.0 | <12px: 0/76
+   17 Rejecting every case makes conditional accuracy un | min 26.7 (accepted) median 32.0 | <12px: 0/22
+   18 A continuation checker estimates what this complet | min 14.4 (leaf 0: x=2 · × R=0) median 14.4 | <12px: 0/13
+   19 Hard and soft estimators have different sampling b | min 14.4 (0) median 14.4 | <12px: 0/16
+   20 Agreement filters exact trajectory addresses, not  | min 32.0 (−1 means no first error;) median 32.0 | <12px: 0/42
+   21 Pruning a parent removes access to its descendants | min 14.4 (root: 2(x+1)=8) median 14.4 | <12px: 0/29
+   22 Selection, rollout-only edges and backup are diffe | min 14.4 (root: 2(x+1)=8) median 32.0 | <12px: 0/81
+   23 A high absolute value can coexist with negative pr | min 16.3 (parent V=0.8) median 16.3 | <12px: 0/26
+   24 Oracle best-of-K improves values while changing th | min 25.6 (draw 1) median 32.0 | <12px: 0/24
+   25 A shared terminal return multiplies distinct actio | min 14.4 (first action) median 32.0 | <12px: 0/45
+   26 Keep the discounted transition into the terminal s | min 14.4 (Φ=0.2) median 14.4 | <12px: 0/20
+   27 Count different kinds of work in their own units | min 25.6 (0) median 32.0 | <12px: 0/104
+   28 Inspect the exact proxy operation before trusting  | min 28.8 (2x+1=8 → 2x=7 → x=3.5 → ) median 32.0 | <12px: 0/34
+## textclip
+## leak
+practice 4: ".125" found in page, programs, lab data
+practice 4: "0.875" found in page, lab data
+practice 4: ".3125" found in page
+practice 5: "0.88" found in page
+practice 7: "0.0114" found in page
+practice 11: ".0956" found in page
+practice 11: ".02112" found in lab data
+states captured 1051; leak hits 7
+ALLDONE

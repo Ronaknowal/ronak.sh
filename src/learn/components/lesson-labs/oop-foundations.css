@@ -29,3 +29,5 @@
 
 /* Keep == and != as separate characters in a lesson that contrasts = with ==. */
 .oop-lesson code, .oopd__grid, .oopd__grid code { font-variant-ligatures: none; }
+/* Narrow-viewport containment */
+.oop-lesson p, .oop-lesson li { overflow-wrap: break-word; }

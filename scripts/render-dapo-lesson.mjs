@@ -10,7 +10,7 @@ const directory =
   'docs/teaching/llm-architecture-training/dapo-dynamic-adaptive-policy-optimization';
 const manuscript = fs.readFileSync(`${directory}/lesson.md`, 'utf8');
 const hash = (value) => crypto.createHash('sha256').update(value).digest('hex');
-const expected = '3dc6e04172979aa56cd1fb25395c39a7807c08306c7c71331c50854aee570e6c';
+const expected = '246fe4c9ec951eaa9c0a18bdbdc4685d02032e73b3d8a224cc09b138f06a47ec';
 if (hash(manuscript) !== expected) throw new Error('Frozen DAPO manuscript changed');
 if (!fs.existsSync(`${directory}/content-acceptance.json`))
   throw new Error('Root content acceptance required');
@@ -54,7 +54,7 @@ const names = [
 ];
 const markers = [...manuscript.matchAll(/<!-- D(\d\d):[\s\S]*?-->/g)];
 const programs = [...manuscript.matchAll(/<!-- PROGRAM ([^ ]+) -->/g)].map((match) => match[1]);
-if (markers.length !== 36 || programs.length !== 12)
+if (markers.length !== 36 || programs.length !== 11)
   throw new Error('Incomplete diagram/program projection');
 const replacements = markers.map((match) => [match[0], `<${names[Number(match[1]) - 1]} />`]);
 replacements.push(
@@ -86,9 +86,10 @@ const compatible = manuscript
 if (display || fence) throw new Error('Unclosed manuscript delimiter');
 const [main, rest] = compatible.split('## Independent practice');
 const [practice, ending] = rest.split('## What to carry forward');
-const [tasksBody, practiceProgram] = practice.split('<!-- PROGRAM practice_answers.py -->');
-if (!practiceProgram?.trim() && practiceProgram === undefined)
-  throw new Error('Missing practice program');
+// Practice answers live only inside each task's collapsible solution; no program on the page
+// or in the download computes them.
+if (practice.includes('practice_answers.py')) throw new Error('Practice answer program must stay off the page');
+const tasksBody = practice;
 let body = renderPreparedLesson(main, {
   replacements: replacements.filter(([marker]) => main.includes(marker)),
   assetBase: '/learn-code/dapo/',
@@ -104,7 +105,7 @@ for (const task of tasks) {
   if (!hint || !solution) throw new Error('Every practice needs hint and solution');
   body += `<section className="dapo-practice lesson-exercise" data-lesson-exercise>${renderPreparedLesson(question).jsx}<details><summary>Hint</summary>${renderPreparedLesson(hint).jsx}</details><details><summary>Worked solution</summary>${renderPreparedLesson(solution).jsx}</details></section>`;
 }
-body += '<Program file="practice_answers.py" /></section>';
+body += '</section>';
 body += renderPreparedLesson(`## What to carry forward${ending}`, {
   replacements: replacements.filter(([marker]) => ending.includes(marker)),
   assetBase: '/learn-code/dapo/',
@@ -115,6 +116,11 @@ body += renderPreparedLesson(`## What to carry forward${ending}`, {
     { title: 'Ready to explain and extend', level: 'H2', kind: 'next' },
   ],
 }).jsx;
+// Inline code: allow line breaks only after separators, never inside a word.
+body = body.replace(
+  /<code>\{("(?:[^"\\]|\\.)*")\}<\/code>/g,
+  (_, literal) => `<InlineCode text={${literal}} />`,
+);
 const aliases = JSON.parse(
   fs.readFileSync(`${directory}/heading-compatibility.json`, 'utf8'),
 ).aliases;
@@ -127,10 +133,11 @@ const source = `// Deterministic projection of the accepted DAPO manuscript.
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
-import { Local, Table as DapoTable } from '../../components/lesson-labs/DapoElements.jsx';
+import { FitMath, Table as DapoTable } from '../../components/lesson-labs/DapoElements.jsx';
 import { DapoEvidenceProvider, ${names.join(', ')} } from '../../components/lesson-labs/DapoFlow.jsx';
 import '../../components/lesson-labs/lesson-flow.css';
-const MathBlock=({children})=><Local label="Mathematical relationship"><SharedMathBlock>{children}</SharedMathBlock></Local>;
+const MathBlock=({children})=><FitMath><SharedMathBlock>{children}</SharedMathBlock></FitMath>;
+const InlineCode=({text})=><code className="dapo-code">{text.split(/(?<=[_=.,/\\\\(-])(?=.)/).flatMap((part,index)=>index?[<wbr key={index} />,part]:[part])}</code>;
 const NeuralTable=({headers,rows,...props})=><DapoTable headers={headers} rows={rows} label={props.caption??'Comparison'} />;
 const Program=({file})=><RemoteCodeBlock source={'/learn-code/dapo/'+file} filename={file} title={file} language="python" />;
 function DapoLesson(){return <DapoEvidenceProvider><div className="lesson-flow dapo-flow">${body}</div></DapoEvidenceProvider>;}
@@ -156,7 +163,7 @@ fs.writeFileSync(
       practice: tasks.length,
       aliases: Object.keys(aliases).length,
       boundary:
-        'Projection only; manuscript unchanged; complete source readers and solved practice preserved.',
+        'Projection only; manuscript unchanged; complete source readers and practice solutions included; no practice answer program.',
     },
     null,
     2,

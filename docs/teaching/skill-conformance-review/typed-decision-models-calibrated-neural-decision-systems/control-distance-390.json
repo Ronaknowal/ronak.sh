@@ -1,0 +1,3019 @@
+{
+ "width": 390,
+ "font": "32px",
+ "errors": [],
+ "res": [
+  {
+   "i": 0,
+   "fig": "Three different ways to add an event. These shapes show inte",
+   "label": "Add fourth candidate D",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 9,
+   "worst": {
+    "gap": 2124,
+    "k": "P.",
+    "own": true,
+    "txt": "Fixed classifier weights 32 × 4"
+   },
+   "far": [
+    {
+     "gap": 2124,
+     "k": "P.",
+     "own": true,
+     "txt": "Fixed classifier weights 32 × 4"
+    },
+    {
+     "gap": 1987,
+     "k": "DIV.typed-tensor-grid",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1768,
+     "k": "P.",
+     "own": true,
+     "txt": "Class logits 1 × 4"
+    },
+    {
+     "gap": 1730,
+     "k": "DIV.typed-tensor-grid",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1603,
+     "k": "P.",
+     "own": true,
+     "txt": "Contextual option-marker rows 4 × 32"
+    },
+    {
+     "gap": 1506,
+     "k": "DIV.typed-tensor-grid",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 971,
+     "k": "P.",
+     "own": true,
+     "txt": "Option logits 4 × 1"
+    },
+    {
+     "gap": 874,
+     "k": "DIV.typed-tensor-grid",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "fig": "Three different ways to add an event. These shapes show inte",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 2,
+   "fig": "Exact lowercase-word serialization of the displayed miniatur",
+   "label": "Inspect candidate markerA arrivalB estimateC lost",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 1432,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "position 4<option>"
+   },
+   "far": [
+    {
+     "gap": 1432,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "position 4<option>"
+    },
+    {
+     "gap": 1211,
+     "k": "SPAN.typed-selected",
+     "own": true,
+     "txt": "position 8<option>"
+    },
+    {
+     "gap": 1171,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "position 8<option>"
+    },
+    {
+     "gap": 950,
+     "k": "SPAN.typed-selected",
+     "own": true,
+     "txt": "position 12<option>"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "fig": "Exact lowercase-word serialization of the displayed miniatur",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 4,
+   "fig": "Token validity protects attention keys; candidate validity p",
+   "label": "Omit candidate padding mask",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 7,
+   "worst": {
+    "gap": 1193,
+    "k": "DIV.typed-matrix",
+    "own": true,
+    "txt": "ABC3 options1112 options111"
+   },
+   "far": [
+    {
+     "gap": 1193,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "ABC3 options1112 options111"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "fig": "Token validity protects attention keys; candidate validity p",
+   "label": "All candidates invalid",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 1033,
+    "k": "DIV.typed-matrix",
+    "own": true,
+    "txt": "ABC3 options1112 options000"
+   },
+   "far": [
+    {
+     "gap": 1033,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "ABC3 options1112 options000"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "fig": "Token validity protects attention keys; candidate validity p",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 7,
+   "fig": "Recorded seed-211 random initialization, block 1, head 0, qu",
+   "label": "Inspect key position: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 24,
+   "worst": {
+    "gap": 2827,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "key 0 · ID 20.03282"
+   },
+   "far": [
+    {
+     "gap": 841,
+     "k": "DIV.typed-token-sequence",
+     "own": true,
+     "txt": "key 0 · ID 20.03282key 1 · ID 410.02563key 2 · ID "
+    },
+    {
+     "gap": 2827,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "key 0 · ID 20.03282"
+    },
+    {
+     "gap": 841,
+     "k": "SPAN.typed-selected",
+     "own": true,
+     "txt": "key 36 · ID 00"
+    },
+    {
+     "gap": 700,
+     "k": "P.",
+     "own": true,
+     "txt": "Key 36: value vector, weight 0 times value, and al"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "fig": "Recorded seed-211 random initialization, block 1, head 0, qu",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 9,
+   "fig": "Live exact arithmetic. The shared shift changes the displaye",
+   "label": "A logit before shift: 2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 41,
+   "worst": {
+    "gap": 887,
+    "k": "TR.",
+    "own": true,
+    "txt": "A-8-90.00010.0001"
+   },
+   "far": [
+    {
+     "gap": 741,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Normalize across valid eventsEventzz − maxexpproba"
+    },
+    {
+     "gap": 887,
+     "k": "TR.",
+     "own": true,
+     "txt": "A-8-90.00010.0001"
+    },
+    {
+     "gap": 887,
+     "k": "TD.",
+     "own": true,
+     "txt": "-8"
+    },
+    {
+     "gap": 887,
+     "k": "TD.",
+     "own": true,
+     "txt": "-9"
+    },
+    {
+     "gap": 887,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0001"
+    },
+    {
+     "gap": 887,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0001"
+    },
+    {
+     "gap": 814,
+     "k": "TR.",
+     "own": true,
+     "txt": "B1010.731"
+    },
+    {
+     "gap": 814,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.731"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "fig": "Live exact arithmetic. The shared shift changes the displaye",
+   "label": "B logit before shift: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 39,
+   "worst": {
+    "gap": 1008,
+    "k": "TR.",
+    "own": true,
+    "txt": "A2010.8808"
+   },
+   "far": [
+    {
+     "gap": 861,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Normalize across valid eventsEventzz − maxexpproba"
+    },
+    {
+     "gap": 1008,
+     "k": "TR.",
+     "own": true,
+     "txt": "A2010.8808"
+    },
+    {
+     "gap": 1008,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.8808"
+    },
+    {
+     "gap": 935,
+     "k": "TR.",
+     "own": true,
+     "txt": "B-8-1000"
+    },
+    {
+     "gap": 935,
+     "k": "TD.",
+     "own": true,
+     "txt": "-8"
+    },
+    {
+     "gap": 935,
+     "k": "TD.",
+     "own": true,
+     "txt": "-10"
+    },
+    {
+     "gap": 862,
+     "k": "TR.",
+     "own": true,
+     "txt": "C0-20.13530.1192"
+    },
+    {
+     "gap": 862,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1192"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "fig": "Live exact arithmetic. The shared shift changes the displaye",
+   "label": "Common shift: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 22,
+   "worst": {
+    "gap": 1129,
+    "k": "TR.",
+    "own": true,
+    "txt": "A-998010.6652"
+   },
+   "far": [
+    {
+     "gap": 982,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Normalize across valid eventsEventzz − maxexpproba"
+    },
+    {
+     "gap": 1129,
+     "k": "TR.",
+     "own": true,
+     "txt": "A-998010.6652"
+    },
+    {
+     "gap": 1129,
+     "k": "TD.",
+     "own": true,
+     "txt": "-998"
+    },
+    {
+     "gap": 1056,
+     "k": "TR.",
+     "own": true,
+     "txt": "B-999-10.36790.2447"
+    },
+    {
+     "gap": 1056,
+     "k": "TD.",
+     "own": true,
+     "txt": "-999"
+    },
+    {
+     "gap": 983,
+     "k": "TR.",
+     "own": true,
+     "txt": "C-1000-20.13530.09"
+    },
+    {
+     "gap": 983,
+     "k": "TD.",
+     "own": true,
+     "txt": "-1000"
+    },
+    {
+     "gap": 731,
+     "k": "P.",
+     "own": true,
+     "txt": "Valid maximum = -998; denominator = 1.5032."
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "fig": "Live exact arithmetic. The shared shift changes the displaye",
+   "label": "C is invalid",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 13,
+   "worst": {
+    "gap": 1202,
+    "k": "TR.",
+    "own": true,
+    "txt": "A2010.7311"
+   },
+   "far": [
+    {
+     "gap": 1056,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Normalize across valid eventsEventzz − maxexpproba"
+    },
+    {
+     "gap": 1202,
+     "k": "TR.",
+     "own": true,
+     "txt": "A2010.7311"
+    },
+    {
+     "gap": 1202,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.7311"
+    },
+    {
+     "gap": 1129,
+     "k": "TR.",
+     "own": true,
+     "txt": "B1-10.36790.2689"
+    },
+    {
+     "gap": 1129,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.2689"
+    },
+    {
+     "gap": 1056,
+     "k": "TR.",
+     "own": true,
+     "txt": "C0masked00"
+    },
+    {
+     "gap": 1056,
+     "k": "TD.",
+     "own": true,
+     "txt": "masked"
+    },
+    {
+     "gap": 805,
+     "k": "P.",
+     "own": true,
+     "txt": "Valid maximum = 2; denominator = 1.3679."
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "fig": "Live exact arithmetic. The shared shift changes the displaye",
+   "label": "All invalid",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 9,
+   "worst": {
+    "gap": 902,
+    "k": "TR.",
+    "own": true,
+    "txt": "A2maskedundefinedundefined"
+   },
+   "far": [
+    {
+     "gap": 755,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Normalize across valid eventsEventzz − maxexpproba"
+    },
+    {
+     "gap": 902,
+     "k": "TR.",
+     "own": true,
+     "txt": "A2maskedundefinedundefined"
+    },
+    {
+     "gap": 902,
+     "k": "TD.",
+     "own": true,
+     "txt": "masked"
+    },
+    {
+     "gap": 829,
+     "k": "TR.",
+     "own": true,
+     "txt": "B1maskedundefinedundefined"
+    },
+    {
+     "gap": 829,
+     "k": "TD.",
+     "own": true,
+     "txt": "masked"
+    },
+    {
+     "gap": 756,
+     "k": "TR.",
+     "own": true,
+     "txt": "C0maskedundefinedundefined"
+    },
+    {
+     "gap": 756,
+     "k": "TD.",
+     "own": true,
+     "txt": "masked"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "fig": "Live exact arithmetic. The shared shift changes the displaye",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 15,
+   "fig": "Every point represents three nonnegative masses summing to o",
+   "label": "Mass on A: 0.6",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 18,
+   "worst": {
+    "gap": 824,
+    "k": "svg.typed-simplex",
+    "own": true,
+    "txt": "Probability simplex, current [0, 0.75, 0.25]"
+   },
+   "far": [
+    {
+     "gap": 824,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0, 0.75, 0.25]"
+    },
+    {
+     "gap": 824,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [1, 0, 0]"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "fig": "Every point represents three nonnegative masses summing to o",
+   "label": "B share of remaining mass: 0.75",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 13,
+   "worst": {
+    "gap": 985,
+    "k": "svg.typed-simplex",
+    "own": true,
+    "txt": "Probability simplex, current [0.6, 0, 0.4]"
+   },
+   "far": [
+    {
+     "gap": 985,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.6, 0, 0.4]"
+    },
+    {
+     "gap": 985,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.6, 0.4, 0]"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "fig": "Every point represents three nonnegative masses summing to o",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 18,
+   "fig": "Ordered levels have cumulative thresholds. Numerical spacing",
+   "label": "Move middle mass equally to endpoints: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 19,
+   "worst": {
+    "gap": 947,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "0 no deadline: 0"
+   },
+   "far": [
+    {
+     "gap": 947,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0 no deadline: 0"
+    },
+    {
+     "gap": 915,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 845,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1 soon: 1"
+    },
+    {
+     "gap": 813,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 742,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "2 immediate: 0"
+    },
+    {
+     "gap": 947,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0 no deadline: 0.5"
+    },
+    {
+     "gap": 845,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1 soon: 0"
+    },
+    {
+     "gap": 813,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "fig": "Ordered levels have cumulative thresholds. Numerical spacing",
+   "label": "Use rubric 0, 1, 10",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 1,
+   "worst": {
+    "gap": 237,
+    "k": "P.",
+    "own": true,
+    "txt": "Ordinal index mean = 1 at every spread setting. Ru"
+   },
+   "far": []
+  },
+  {
+   "i": 20,
+   "fig": "Ordered levels have cumulative thresholds. Numerical spacing",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 21,
+   "fig": "Constructed truth report. Negating the predicate exchanges i",
+   "label": "Original predicate probability: 0.7",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 11,
+   "worst": {
+    "gap": 258,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "false: 1"
+   },
+   "far": []
+  },
+  {
+   "i": 22,
+   "fig": "Constructed truth report. Negating the predicate exchanges i",
+   "label": "Negate predicate",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 501,
+    "k": "P.",
+    "own": true,
+    "txt": "Predicate: the customer does not explicitly reques"
+   },
+   "far": []
+  },
+  {
+   "i": 23,
+   "fig": "Constructed truth report. Negating the predicate exchanges i",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 24,
+   "fig": "Constructed logit-space SGD step. Signed gradient p−t flows ",
+   "label": "Use supplied soft target",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 20,
+   "worst": {
+    "gap": 1621,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "0.665"
+   },
+   "far": [
+    {
+     "gap": 1413,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "ABCp0.6650.2450.09target t0.20.50.3−t log p0.0820."
+    },
+    {
+     "gap": 1621,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.665"
+    },
+    {
+     "gap": 1621,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.245"
+    },
+    {
+     "gap": 1621,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.09"
+    },
+    {
+     "gap": 1552,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.2"
+    },
+    {
+     "gap": 1552,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.5"
+    },
+    {
+     "gap": 1552,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.3"
+    },
+    {
+     "gap": 1482,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.082"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "fig": "Constructed logit-space SGD step. Signed gradient p−t flows ",
+   "label": "Step size: 0.2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 589,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "A: 0.3619"
+   },
+   "far": []
+  },
+  {
+   "i": 26,
+   "fig": "Constructed logit-space SGD step. Signed gradient p−t flows ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 27,
+   "fig": "Recorded seed-211 fixture, two examples, SGD rate 0.05. Ever",
+   "label": "Recorded target caseObserved hard targetSupplied s",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 9,
+   "worst": {
+    "gap": 1091,
+    "k": "P.",
+    "own": true,
+    "txt": "w[0]: 0.0642174 − 0.05 × (0.0735454) = 0.0605401"
+   },
+   "far": [
+    {
+     "gap": 1091,
+     "k": "P.",
+     "own": true,
+     "txt": "w[0]: 0.0642174 − 0.05 × (0.0735454) = 0.0605401"
+    },
+    {
+     "gap": 655,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.046"
+    },
+    {
+     "gap": 655,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-0.848"
+    },
+    {
+     "gap": 655,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-0.329"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "fig": "Recorded seed-211 fixture, two examples, SGD rate 0.05. Ever",
+   "label": "Weight coordinate: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 1237,
+    "k": "P.",
+    "own": true,
+    "txt": "w[31]: -0.0663152 − 0.05 × (-0.0855234) = -0.06203"
+   },
+   "far": [
+    {
+     "gap": 1237,
+     "k": "P.",
+     "own": true,
+     "txt": "w[31]: -0.0663152 − 0.05 × (-0.0855234) = -0.06203"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "fig": "Recorded seed-211 fixture, two examples, SGD rate 0.05. Ever",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 30,
+   "fig": "True population p stays fixed. White filled point = p; hollo",
+   "label": "Report mass on A: 0.2",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 19,
+   "worst": {
+    "gap": 986,
+    "k": "svg.typed-simplex",
+    "own": true,
+    "txt": "Probability simplex, current [0, 0.375, 0.625]"
+   },
+   "far": [
+    {
+     "gap": 986,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0, 0.375, 0.625]"
+    },
+    {
+     "gap": 646,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "A: 0"
+    },
+    {
+     "gap": 986,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [1, 0, 0]"
+    },
+    {
+     "gap": 646,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "A: 1"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "fig": "True population p stays fixed. White filled point = p; hollo",
+   "label": "B share of remaining report: 0.375",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 15,
+   "worst": {
+    "gap": 1147,
+    "k": "svg.typed-simplex",
+    "own": true,
+    "txt": "Probability simplex, current [0.2, 0, 0.8]"
+   },
+   "far": [
+    {
+     "gap": 1147,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.2, 0, 0.8]"
+    },
+    {
+     "gap": 704,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "B: 0"
+    },
+    {
+     "gap": 1147,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.2, 0.8, 0]"
+    },
+    {
+     "gap": 704,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "B: 0.8"
+    },
+    {
+     "gap": 672,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "fig": "True population p stays fixed. White filled point = p; hollo",
+   "label": "Report the true p",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 1337,
+    "k": "svg.typed-simplex",
+    "own": true,
+    "txt": "Probability simplex, current [0.6, 0.3, 0.1]"
+   },
+   "far": [
+    {
+     "gap": 1337,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.6, 0.3, 0.1]"
+    },
+    {
+     "gap": 996,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "A: 0.6"
+    },
+    {
+     "gap": 791,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "C: 0.1"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "fig": "True population p stays fixed. White filled point = p; hollo",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 10,
+   "worst": {
+    "gap": 1310,
+    "k": "svg.typed-simplex",
+    "own": true,
+    "txt": "Probability simplex, current [0.2, 0.3, 0.5]"
+   },
+   "far": [
+    {
+     "gap": 1310,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.2, 0.3, 0.5]"
+    },
+    {
+     "gap": 969,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "A: 0.2"
+    },
+    {
+     "gap": 937,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 765,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "C: 0.5"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "fig": "Three rewards share the report coordinate, but each panel ha",
+   "label": "True probability: 0.7",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 14,
+   "worst": {
+    "gap": 2455,
+    "k": "svg.",
+    "own": true,
+    "txt": "Expected log reward against reported probability o"
+   },
+   "far": [
+    {
+     "gap": 2455,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected log reward against reported probability o"
+    },
+    {
+     "gap": 1526,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected brier reward against reported probability"
+    },
+    {
+     "gap": 2455,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected log reward against reported probability o"
+    },
+    {
+     "gap": 1526,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected brier reward against reported probability"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "fig": "Three rewards share the report coordinate, but each panel ha",
+   "label": "Inspect reported probability: 0.4",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 14,
+   "worst": {
+    "gap": 2616,
+    "k": "svg.",
+    "own": true,
+    "txt": "Expected log reward against reported probability o"
+   },
+   "far": [
+    {
+     "gap": 2616,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected log reward against reported probability o"
+    },
+    {
+     "gap": 1687,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected brier reward against reported probability"
+    },
+    {
+     "gap": 718,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected spherical reward against reported probabi"
+    },
+    {
+     "gap": 2616,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected log reward against reported probability o"
+    },
+    {
+     "gap": 1687,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected brier reward against reported probability"
+    },
+    {
+     "gap": 718,
+     "k": "svg.",
+     "own": true,
+     "txt": "Expected spherical reward against reported probabi"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "fig": "Three rewards share the report coordinate, but each panel ha",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 37,
+   "fig": "Each ordered boundary creates a binary event. Squares below ",
+   "label": "Observed original levellevel 0level 1level 2level ",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 18,
+   "worst": {
+    "gap": 930,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "0.1"
+   },
+   "far": [
+    {
+     "gap": 791,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "k0k1k2forecast F0.10.30.6observed 1[y≤k]111squared"
+    },
+    {
+     "gap": 791,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.81"
+    },
+    {
+     "gap": 791,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "k0k1k2forecast F0.10.30.6observed 1[y≤k]001squared"
+    },
+    {
+     "gap": 791,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.01"
+    },
+    {
+     "gap": 791,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.09"
+    },
+    {
+     "gap": 791,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "k0k1k2forecast F0.10.30.6observed 1[y≤k]000squared"
+    },
+    {
+     "gap": 930,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.1"
+    },
+    {
+     "gap": 930,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.3"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "fig": "Each ordered boundary creates a binary event. Squares below ",
+   "label": "Swap middle category meanings",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 1050,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "0.4"
+   },
+   "far": [
+    {
+     "gap": 910,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "k0k1k2forecast F0.10.40.6observed 1[y≤k]001squared"
+    },
+    {
+     "gap": 1050,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.4"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "fig": "Each ordered boundary creates a binary event. Squares below ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 40,
+   "fig": "Five fixed constructed centered-noise witnesses trace the op",
+   "label": "Noise scale σ: 0.3",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 37,
+   "worst": {
+    "gap": 2215,
+    "k": "svg.",
+    "own": true,
+    "txt": "Noise perturbs centered logits before softmax"
+   },
+   "far": [
+    {
+     "gap": 2215,
+     "k": "svg.",
+     "own": true,
+     "txt": "Noise perturbs centered logits before softmax"
+    },
+    {
+     "gap": 1285,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.4903, 0.2815, 0.22"
+    },
+    {
+     "gap": 834,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.8"
+    },
+    {
+     "gap": 834,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-0.3"
+    },
+    {
+     "gap": 834,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-0.5"
+    },
+    {
+     "gap": 765,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.44"
+    },
+    {
+     "gap": 765,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-0.115"
+    },
+    {
+     "gap": 765,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-0.325"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "fig": "Five fixed constructed centered-noise witnesses trace the op",
+   "label": "Noise witnessvector 1vector 2vector 3vector 4vecto",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 62,
+   "worst": {
+    "gap": 2336,
+    "k": "svg.",
+    "own": true,
+    "txt": "Noise perturbs centered logits before softmax"
+   },
+   "far": [
+    {
+     "gap": 2336,
+     "k": "svg.",
+     "own": true,
+     "txt": "Noise perturbs centered logits before softmax"
+    },
+    {
+     "gap": 1405,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.4158, 0.3955, 0.18"
+    },
+    {
+     "gap": 746,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "ABCcentered ε-0.41.1-0.7θ + σε0.280.23-0.51softmax"
+    },
+    {
+     "gap": 955,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-0.4"
+    },
+    {
+     "gap": 955,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1.1"
+    },
+    {
+     "gap": 955,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "-0.7"
+    },
+    {
+     "gap": 886,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.28"
+    },
+    {
+     "gap": 886,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.23"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "fig": "Five fixed constructed centered-noise witnesses trace the op",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 43,
+   "fig": "Actual finite study: 4,096 computed group estimates, aggrega",
+   "label": "Recorded group sizeG = 2G = 4G = 8G = 16",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 69,
+   "worst": {
+    "gap": 1380,
+    "k": "svg.",
+    "own": true,
+    "txt": "gradient coordinate 0 against stored group estimat"
+   },
+   "far": [
+    {
+     "gap": 1380,
+     "k": "svg.",
+     "own": true,
+     "txt": "gradient coordinate 0 against stored group estimat"
+    },
+    {
+     "gap": 675,
+     "k": "TR.",
+     "own": true,
+     "txt": "independent0.17030.16630.00264096"
+    },
+    {
+     "gap": 675,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1703"
+    },
+    {
+     "gap": 675,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1663"
+    },
+    {
+     "gap": 675,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0026"
+    },
+    {
+     "gap": 1380,
+     "k": "svg.",
+     "own": true,
+     "txt": "gradient coordinate 0 against stored group estimat"
+    },
+    {
+     "gap": 675,
+     "k": "TR.",
+     "own": true,
+     "txt": "independent0.16850.1110.00174096"
+    },
+    {
+     "gap": 675,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1685"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "fig": "Actual finite study: 4,096 computed group estimates, aggrega",
+   "label": "Estimatorindependentleave_one_outself_meanself_mea",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 12,
+   "worst": {
+    "gap": 1527,
+    "k": "svg.",
+    "own": true,
+    "txt": "gradient coordinate 0 against stored group estimat"
+   },
+   "far": [
+    {
+     "gap": 1487,
+     "k": "svg.",
+     "own": true,
+     "txt": "gradient coordinate 0 against stored group estimat"
+    },
+    {
+     "gap": 1292,
+     "k": "DIV.typed-key",
+     "own": true,
+     "txt": "● independent, first12"
+    },
+    {
+     "gap": 1292,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "● independent, first12"
+    },
+    {
+     "gap": 1487,
+     "k": "svg.",
+     "own": true,
+     "txt": "gradient coordinate 0 against stored group estimat"
+    },
+    {
+     "gap": 1292,
+     "k": "DIV.typed-key",
+     "own": true,
+     "txt": "● self_mean, first12"
+    },
+    {
+     "gap": 1292,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "● self_mean, first12"
+    },
+    {
+     "gap": 1527,
+     "k": "svg.",
+     "own": true,
+     "txt": "gradient coordinate 0 against stored group estimat"
+    },
+    {
+     "gap": 1292,
+     "k": "DIV.typed-key",
+     "own": true,
+     "txt": "● self_mean_std, first12"
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "fig": "Actual finite study: 4,096 computed group estimates, aggrega",
+   "label": "Gradient coordinate012",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 47,
+   "worst": {
+    "gap": 2289,
+    "k": "P.",
+    "own": true,
+    "txt": "gradient coordinate 1"
+   },
+   "far": [
+    {
+     "gap": 2289,
+     "k": "P.",
+     "own": true,
+     "txt": "gradient coordinate 1"
+    },
+    {
+     "gap": 1673,
+     "k": "svg.",
+     "own": true,
+     "txt": "gradient coordinate 1 against stored group estimat"
+    },
+    {
+     "gap": 1216,
+     "k": "P.",
+     "own": true,
+     "txt": "Dashed smoothed reference = 0.004703; deterministi"
+    },
+    {
+     "gap": 675,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "All computed estimates: aggregate uncertaintyEstim"
+    },
+    {
+     "gap": 968,
+     "k": "TR.",
+     "own": true,
+     "txt": "independent0.00370.18080.00284096"
+    },
+    {
+     "gap": 968,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0037"
+    },
+    {
+     "gap": 968,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1808"
+    },
+    {
+     "gap": 968,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.0028"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "fig": "Actual finite study: 4,096 computed group estimates, aggrega",
+   "label": "Constructed constant-reward LOO null",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 6,
+   "worst": {
+    "gap": 1748,
+    "k": "P.",
+    "own": true,
+    "txt": "LOO gradient coordinate"
+   },
+   "far": [
+    {
+     "gap": 1748,
+     "k": "P.",
+     "own": true,
+     "txt": "LOO gradient coordinate"
+    },
+    {
+     "gap": 1133,
+     "k": "svg.",
+     "own": true,
+     "txt": "LOO gradient coordinate against constructed group "
+    },
+    {
+     "gap": 898,
+     "k": "DIV.typed-key",
+     "own": true,
+     "txt": "● constant reward: LOO = 0"
+    },
+    {
+     "gap": 898,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "● constant reward: LOO = 0"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "fig": "Actual finite study: 4,096 computed group estimates, aggrega",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 48,
+   "fig": "Double-precision constructed rare-event witness. Horizontal ",
+   "label": "Reported rare mass, millionths: 0.5",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 123,
+    "k": "P.",
+    "own": true,
+    "txt": "True rare mass = 0.000001; report = 1.00e-8. Clipp"
+   },
+   "far": []
+  },
+  {
+   "i": 49,
+   "fig": "Double-precision constructed rare-event witness. Horizontal ",
+   "label": "Spherical coefficient0.5 function default0.75 note",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 3,
+   "worst": {
+    "gap": 838,
+    "k": "svg.",
+    "own": true,
+    "txt": "reward(q) − reward(truth), ×10⁶ against reported r"
+   },
+   "far": [
+    {
+     "gap": 838,
+     "k": "svg.",
+     "own": true,
+     "txt": "reward(q) − reward(truth), ×10⁶ against reported r"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "fig": "Double-precision constructed rare-event witness. Horizontal ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 51,
+   "fig": "Recorded evaluations every 40 updates. Dots are observations",
+   "label": "Recorded seed172943",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 677,
+    "k": "svg.",
+    "own": true,
+    "txt": "NLL (nats) against optimizer update"
+   },
+   "far": [
+    {
+     "gap": 677,
+     "k": "svg.",
+     "own": true,
+     "txt": "NLL (nats) against optimizer update"
+    },
+    {
+     "gap": 677,
+     "k": "svg.",
+     "own": true,
+     "txt": "NLL (nats) against optimizer update"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "fig": "Recorded evaluations every 40 updates. Dots are observations",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 53,
+   "fig": "Saved test observations, N=120. Matrix rows are true intents",
+   "label": "Saved predictorseed-17seed-29seed-43lexicallaya",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 121,
+   "worst": {
+    "gap": 1999,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "20"
+   },
+   "far": [
+    {
+     "gap": 1651,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "ABCDEFA0002000B0002000C0002000D0002000E0002000F000"
+    },
+    {
+     "gap": 1999,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 1930,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 1860,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 1790,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 1721,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 1651,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "20"
+    },
+    {
+     "gap": 893,
+     "k": "P.",
+     "own": true,
+     "txt": "True A; predicted D · wrong."
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "fig": "Saved test observations, N=120. Matrix rows are true intents",
+   "label": "Test record index: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 17,
+   "worst": {
+    "gap": 1140,
+    "k": "P.",
+    "own": true,
+    "txt": "test:1119: In my statement there is a payment that"
+   },
+   "far": [
+    {
+     "gap": 1140,
+     "k": "P.",
+     "own": true,
+     "txt": "test:1119: In my statement there is a payment that"
+    },
+    {
+     "gap": 1039,
+     "k": "P.",
+     "own": true,
+     "txt": "True F; predicted E · wrong."
+    },
+    {
+     "gap": 869,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "A arrival: 0.1523"
+    },
+    {
+     "gap": 837,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 719,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "B delivery estimate: 0.1759"
+    },
+    {
+     "gap": 687,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "fig": "Saved test observations, N=120. Matrix rows are true intents",
+   "label": "Inspect first error",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 56,
+   "fig": "Saved test observations, N=120. Matrix rows are true intents",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 57,
+   "fig": "One actual cached seed-17 test row, with a separate construc",
+   "label": "Positive external temperature: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 60,
+   "worst": {
+    "gap": 2085,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "1.002"
+   },
+   "far": [
+    {
+     "gap": 2016,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "ABCDEFz locked1.0021.2531.2171.0931.2050.817z / T2"
+    },
+    {
+     "gap": 2085,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1.002"
+    },
+    {
+     "gap": 2085,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1.253"
+    },
+    {
+     "gap": 2085,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1.217"
+    },
+    {
+     "gap": 2085,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1.093"
+    },
+    {
+     "gap": 2085,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1.205"
+    },
+    {
+     "gap": 2085,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "0.817"
+    },
+    {
+     "gap": 2016,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "20.049"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "fig": "One actual cached seed-17 test row, with a separate construc",
+   "label": "Constructed equal-logit null",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 26,
+   "worst": {
+    "gap": 2189,
+    "k": "DIV.typed-matrix",
+    "own": true,
+    "txt": "ABCDEFz locked111111z / T111111"
+   },
+   "far": [
+    {
+     "gap": 2189,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "ABCDEFz locked111111z / T111111"
+    },
+    {
+     "gap": 1757,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "A: 0.1667"
+    },
+    {
+     "gap": 1725,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1655,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "B: 0.1667"
+    },
+    {
+     "gap": 1623,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1553,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "C: 0.1667"
+    },
+    {
+     "gap": 1521,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 1450,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "D: 0.1667"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "fig": "One actual cached seed-17 test row, with a separate construc",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 60,
+   "fig": "The calibration objective uses calibration labels; reliabili",
+   "label": "Recorded predictorseed-17seed-29seed-43lexicallaya",
+   "tag": "SELECT:select-one",
+   "actions": 4,
+   "changed": 72,
+   "worst": {
+    "gap": 2108,
+    "k": "svg.",
+    "own": true,
+    "txt": "calibration NLL (nats) against inverse temperature"
+   },
+   "far": [
+    {
+     "gap": 2108,
+     "k": "svg.",
+     "own": true,
+     "txt": "calibration NLL (nats) against inverse temperature"
+    },
+    {
+     "gap": 1690,
+     "k": "P.",
+     "own": true,
+     "txt": "Recorded optimum β=0.469216, T=2.131217; interior "
+    },
+    {
+     "gap": 1014,
+     "k": "svg.",
+     "own": true,
+     "txt": "observed accuracy against mean maximum probability"
+    },
+    {
+     "gap": 2108,
+     "k": "svg.",
+     "own": true,
+     "txt": "calibration NLL (nats) against inverse temperature"
+    },
+    {
+     "gap": 1690,
+     "k": "P.",
+     "own": true,
+     "txt": "Recorded optimum β=1.125483, T=0.888508; interior "
+    },
+    {
+     "gap": 1014,
+     "k": "svg.",
+     "own": true,
+     "txt": "observed accuracy against mean maximum probability"
+    },
+    {
+     "gap": 2108,
+     "k": "svg.",
+     "own": true,
+     "txt": "calibration NLL (nats) against inverse temperature"
+    },
+    {
+     "gap": 1690,
+     "k": "P.",
+     "own": true,
+     "txt": "Recorded optimum β=0.980496, T=1.019892; interior "
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "fig": "The calibration objective uses calibration labels; reliabili",
+   "label": "Display bins5 primary bins10 diagnostic bins",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 18,
+   "worst": {
+    "gap": 1525,
+    "k": "svg.",
+    "own": true,
+    "txt": "observed accuracy against mean maximum probability"
+   },
+   "far": [
+    {
+     "gap": 1525,
+     "k": "svg.",
+     "own": true,
+     "txt": "observed accuracy against mean maximum probability"
+    },
+    {
+     "gap": 1026,
+     "k": "TR.",
+     "own": true,
+     "txt": "0–0.10undefinedundefined"
+    },
+    {
+     "gap": 953,
+     "k": "TR.",
+     "own": true,
+     "txt": "0.1–0.230.19810.3333"
+    },
+    {
+     "gap": 880,
+     "k": "TR.",
+     "own": true,
+     "txt": "0.2–0.31100.21970.1818"
+    },
+    {
+     "gap": 880,
+     "k": "TD.",
+     "own": true,
+     "txt": "110"
+    },
+    {
+     "gap": 880,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.2197"
+    },
+    {
+     "gap": 880,
+     "k": "TD.",
+     "own": true,
+     "txt": "0.1818"
+    },
+    {
+     "gap": 807,
+     "k": "TR.",
+     "own": true,
+     "txt": "0.3–0.410.31850"
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "fig": "The calibration objective uses calibration labels; reliabili",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 63,
+   "fig": "Constructed costs. Rows are true outcomes A/B/C; columns are",
+   "label": "Cost of action A when truth is C: 12",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 26,
+   "worst": {
+    "gap": 1610,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "3"
+   },
+   "far": [
+    {
+     "gap": 1471,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "action Aaction Baction CA p=.6038B p=.3205C p=.104"
+    },
+    {
+     "gap": 1610,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "3"
+    },
+    {
+     "gap": 1610,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "8"
+    },
+    {
+     "gap": 1541,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "2"
+    },
+    {
+     "gap": 1541,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "5"
+    },
+    {
+     "gap": 1471,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "4"
+    },
+    {
+     "gap": 864,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "action Aaction Baction Ctrue A01.84.8true B0.601.5"
+    },
+    {
+     "gap": 1471,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "action Aaction Baction CA p=.6038B p=.3205C p=.120"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "fig": "Constructed costs. Rows are true outcomes A/B/C; columns are",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 65,
+   "fig": "Exact half-plane intersections for the same constructed cost",
+   "label": "Perfect review cost: 1",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 12,
+   "worst": {
+    "gap": 1142,
+    "k": "svg.typed-simplex",
+    "own": true,
+    "txt": "Probability simplex, current [0.6, 0.3, 0.1]"
+   },
+   "far": [
+    {
+     "gap": 1102,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.6, 0.3, 0.1]"
+    },
+    {
+     "gap": 1142,
+     "k": "svg.typed-simplex",
+     "own": true,
+     "txt": "Probability simplex, current [0.6, 0.3, 0.1]"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "fig": "Exact half-plane intersections for the same constructed cost",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 67,
+   "fig": "Every item pays for the cheap call (cost baseline 0 here). F",
+   "label": "Explore diagnostic threshold",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 8,
+   "worst": {
+    "gap": 1326,
+    "k": "P.",
+    "own": true,
+    "txt": "120 saved test IDs → act cheaply iff pmax > 0.6. E"
+   },
+   "far": [
+    {
+     "gap": 1326,
+     "k": "P.",
+     "own": true,
+     "txt": "120 saved test IDs → act cheaply iff pmax > 0.6. E"
+    },
+    {
+     "gap": 992,
+     "k": "DIV.typed-micro-grid",
+     "own": true,
+     "txt": "·········×···×·······××××××·×××××××××······××···×·"
+    },
+    {
+     "gap": 1024,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "·"
+    },
+    {
+     "gap": 717,
+     "k": "P.typed-arrow",
+     "own": true,
+     "txt": "6 cheap"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "fig": "Every item pays for the cheap call (cost baseline 0 here). F",
+   "label": "Inspect paired test row: 0",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 7,
+   "worst": {
+    "gap": 1453,
+    "k": "SPAN.",
+    "own": true,
+    "txt": "·"
+   },
+   "far": [
+    {
+     "gap": 1165,
+     "k": "DIV.typed-micro-grid",
+     "own": true,
+     "txt": "·········×···×·······××××××·×××××××××······××···×·"
+    },
+    {
+     "gap": 1453,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "·"
+    },
+    {
+     "gap": 1165,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "·"
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "fig": "Every item pays for the cheap call (cost baseline 0 here). F",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 70,
+   "fig": "All plotted threshold points are saved diagnostic evaluation",
+   "label": "Recorded cheap predictorseed-17seed-29seed-43lexic",
+   "tag": "SELECT:select-one",
+   "actions": 3,
+   "changed": 49,
+   "worst": {
+    "gap": 1511,
+    "k": "svg.",
+    "own": true,
+    "txt": "actual mean decision cost against fraction handled"
+   },
+   "far": [
+    {
+     "gap": 1431,
+     "k": "svg.",
+     "own": true,
+     "txt": "actual mean decision cost against fraction handled"
+    },
+    {
+     "gap": 715,
+     "k": "TR.",
+     "own": true,
+     "txt": "rawall cheap1201008.33337.5833 to 9"
+    },
+    {
+     "gap": 715,
+     "k": "TD.",
+     "own": true,
+     "txt": "100"
+    },
+    {
+     "gap": 715,
+     "k": "TD.",
+     "own": true,
+     "txt": "8.3333"
+    },
+    {
+     "gap": 715,
+     "k": "TD.",
+     "own": true,
+     "txt": "7.5833 to 9"
+    },
+    {
+     "gap": 1511,
+     "k": "svg.",
+     "own": true,
+     "txt": "actual mean decision cost against fraction handled"
+    },
+    {
+     "gap": 868,
+     "k": "TR.",
+     "own": true,
+     "txt": "rawprimary rule6353.39172.6292 to 4.2333"
+    },
+    {
+     "gap": 868,
+     "k": "TD.",
+     "own": true,
+     "txt": "35"
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "fig": "All plotted threshold points are saved diagnostic evaluation",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 72,
+   "fig": "Pinned English Laya, ModernBERT width 1024 plus two head Tra",
+   "label": "Recorded question typeintenturgencyrefund",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 28,
+   "worst": {
+    "gap": 3565,
+    "k": "P.",
+    "own": true,
+    "txt": "Question: How urgent is this request?"
+   },
+   "far": [
+    {
+     "gap": 3565,
+     "k": "P.",
+     "own": true,
+     "txt": "Question: How urgent is this request?"
+    },
+    {
+     "gap": 2414,
+     "k": "P.",
+     "own": true,
+     "txt": "Gather candidate marker states 3 × 1024"
+    },
+    {
+     "gap": 1943,
+     "k": "P.typed-arrow",
+     "own": true,
+     "txt": "Shared scoring network → 3 raw logits"
+    },
+    {
+     "gap": 1686,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "012urgency1.1472.3872.222"
+    },
+    {
+     "gap": 1686,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "1.147"
+    },
+    {
+     "gap": 1686,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "2.387"
+    },
+    {
+     "gap": 1686,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "2.222"
+    },
+    {
+     "gap": 1248,
+     "k": "P.typed-arrow",
+     "own": true,
+     "txt": "native bucket T = 1.25143 → rounding"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "fig": "Pinned English Laya, ModernBERT width 1024 plus two head Tra",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 74,
+   "fig": "Two input states × three questions become six encoder rows i",
+   "label": "Inspect restored answerstate 0 / intentstate 0 / u",
+   "tag": "SELECT:select-one",
+   "actions": 5,
+   "changed": 81,
+   "worst": {
+    "gap": 1800,
+    "k": "SPAN.typed-cell-selected",
+    "own": true,
+    "txt": "1"
+   },
+   "far": [
+    {
+     "gap": 1161,
+     "k": "DIV.typed-matrix",
+     "own": true,
+     "txt": "slot0slot1slot2slot3slot4slot5state0 / intent11111"
+    },
+    {
+     "gap": 1440,
+     "k": "SPAN.typed-cell-selected",
+     "own": true,
+     "txt": "1"
+    },
+    {
+     "gap": 1440,
+     "k": "SPAN.typed-cell-selected",
+     "own": true,
+     "txt": "1"
+    },
+    {
+     "gap": 1440,
+     "k": "SPAN.typed-cell-selected",
+     "own": true,
+     "txt": "1"
+    },
+    {
+     "gap": 1440,
+     "k": "SPAN.typed-cell-selected",
+     "own": true,
+     "txt": "0"
+    },
+    {
+     "gap": 1440,
+     "k": "SPAN.typed-cell-selected",
+     "own": true,
+     "txt": "0"
+    },
+    {
+     "gap": 1440,
+     "k": "SPAN.typed-cell-selected",
+     "own": true,
+     "txt": "0"
+    },
+    {
+     "gap": 893,
+     "k": "P.typed-arrow",
+     "own": true,
+     "txt": "row 1 → state 0 → question urgency"
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "fig": "Two input states × three questions become six encoder rows i",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 76,
+   "fig": "Actual local end-to-end calls on the shared CPU host. Downlo",
+   "label": "Warm call workloadone example per callfour example",
+   "tag": "SELECT:select-one",
+   "actions": 1,
+   "changed": 4,
+   "worst": {
+    "gap": 1253,
+    "k": "svg.",
+    "own": true,
+    "txt": "end-to-end seconds against recorded call"
+   },
+   "far": [
+    {
+     "gap": 1253,
+     "k": "svg.",
+     "own": true,
+     "txt": "end-to-end seconds against recorded call"
+    },
+    {
+     "gap": 1058,
+     "k": "DIV.typed-key",
+     "own": true,
+     "txt": "● warm batch 4"
+    },
+    {
+     "gap": 1058,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "● warm batch 4"
+    },
+    {
+     "gap": 916,
+     "k": "P.",
+     "own": true,
+     "txt": "N=5; median 4.6557s; p95 8.1708s; 0.6924 examples/"
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "fig": "Actual local end-to-end calls on the shared CPU host. Downlo",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 78,
+   "fig": "Rows are real saved model outputs, aligned back to original ",
+   "label": "Recorded schema interventiontest:9/reversetest:9/p",
+   "tag": "SELECT:select-one",
+   "actions": 9,
+   "changed": 247,
+   "worst": {
+    "gap": 3678,
+    "k": "P.",
+    "own": true,
+    "txt": "test:444/rename-ids: scratch seed-17 · rename-ids"
+   },
+   "far": [
+    {
+     "gap": 3438,
+     "k": "P.",
+     "own": true,
+     "txt": "test:9/paraphrase: scratch seed-17 · paraphrase"
+    },
+    {
+     "gap": 2785,
+     "k": "TABLE.",
+     "own": true,
+     "txt": "Identity correspondence through the changeOriginal"
+    },
+    {
+     "gap": 3150,
+     "k": "TR.",
+     "own": true,
+     "txt": "card_arrival0card_arrival"
+    },
+    {
+     "gap": 3077,
+     "k": "TR.",
+     "own": true,
+     "txt": "card_delivery_estimate1card_delivery_estimate"
+    },
+    {
+     "gap": 3004,
+     "k": "TR.",
+     "own": true,
+     "txt": "card_linking2card_linking"
+    },
+    {
+     "gap": 2931,
+     "k": "TR.",
+     "own": true,
+     "txt": "card_not_working3card_not_working"
+    },
+    {
+     "gap": 2858,
+     "k": "TR.",
+     "own": true,
+     "txt": "lost_or_stolen_card4lost_or_stolen_card"
+    },
+    {
+     "gap": 2785,
+     "k": "TR.",
+     "own": true,
+     "txt": "card_payment_not_recognised5card_payment_not_recog"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "fig": "Rows are real saved model outputs, aligned back to original ",
+   "label": "Inspect native checkpoint instead",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 26,
+   "worst": {
+    "gap": 3557,
+    "k": "P.",
+    "own": true,
+    "txt": "test:9/reverse: native Laya · reverse"
+   },
+   "far": [
+    {
+     "gap": 3557,
+     "k": "P.",
+     "own": true,
+     "txt": "test:9/reverse: native Laya · reverse"
+    },
+    {
+     "gap": 2563,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "arrival: 0.3672"
+    },
+    {
+     "gap": 2531,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2413,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "delivery estimate: 0.3528"
+    },
+    {
+     "gap": 2381,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2310,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "linking: 0.0238"
+    },
+    {
+     "gap": 2278,
+     "k": "DIV.typed-bar-track",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 2208,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "not working: 0.0752"
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "fig": "Rows are real saved model outputs, aligned back to original ",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 81,
+   "fig": "The actual native record uses a 512-token input cap. The low",
+   "label": "Put actual clue at the end",
+   "tag": "INPUT:checkbox",
+   "actions": 1,
+   "changed": 6,
+   "worst": {
+    "gap": 1477,
+    "k": "P.",
+    "own": true,
+    "txt": "long-clue-end. Actual state tokens 1016; kept 397;"
+   },
+   "far": [
+    {
+     "gap": 1477,
+     "k": "P.",
+     "own": true,
+     "txt": "long-clue-end. Actual state tokens 1016; kept 397;"
+    },
+    {
+     "gap": 1410,
+     "k": "DIV.typed-budget",
+     "own": true,
+     "txt": ""
+    },
+    {
+     "gap": 946,
+     "k": "P.",
+     "own": true,
+     "txt": "Beginning: “This sentence provides no information "
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "fig": "The actual native record uses a 512-token input cap. The low",
+   "label": "Constructed total budget: 512",
+   "tag": "INPUT:range",
+   "actions": 2,
+   "changed": 10,
+   "worst": {
+    "gap": 296,
+    "k": "P.",
+    "own": true,
+    "txt": "Constructed total budget 128: 13 state tokens reta"
+   },
+   "far": []
+  },
+  {
+   "i": 83,
+   "fig": "The actual native record uses a 512-token input cap. The low",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 84,
+   "fig": "All 24 prespecified interventions remain inspectable. Colour",
+   "label": "Prespecified intervention0: test:9/reverse1: test:",
+   "tag": "SELECT:select-one",
+   "actions": 23,
+   "changed": 585,
+   "worst": {
+    "gap": 2825,
+    "k": "P.",
+    "own": true,
+    "txt": "test:1117/eight-candidates: There is a fraudulent "
+   },
+   "far": [
+    {
+     "gap": 2360,
+     "k": "P.",
+     "own": true,
+     "txt": "test:9/reverse: Is it normal to have to wait over "
+    },
+    {
+     "gap": 2259,
+     "k": "P.",
+     "own": true,
+     "txt": "Correct candidate slot: 5."
+    },
+    {
+     "gap": 2137,
+     "k": "P.",
+     "own": true,
+     "txt": "seed-17 recorded probabilities 0–1"
+    },
+    {
+     "gap": 2020,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "card_payment_not_recognised: 0.1503"
+    },
+    {
+     "gap": 1870,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "lost_or_stolen_card: 0.2053"
+    },
+    {
+     "gap": 1720,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "card_not_working: 0.1489"
+    },
+    {
+     "gap": 1617,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "card_linking: 0.1579"
+    },
+    {
+     "gap": 1467,
+     "k": "SPAN.",
+     "own": true,
+     "txt": "card_delivery_estimate: 0.1795"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "fig": "All 24 prespecified interventions remain inspectable. Colour",
+   "label": "Scratch seedseed-17seed-29seed-43",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 86,
+   "fig": "All 24 prespecified interventions remain inspectable. Colour",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  },
+  {
+   "i": 87,
+   "fig": "The package binds the pipeline's dependencies, not just weig",
+   "label": "Inspect dependency changeunchanged artifactcandida",
+   "tag": "SELECT:select-one",
+   "actions": 2,
+   "changed": 4,
+   "worst": {
+    "gap": 5048,
+    "k": "svg.",
+    "own": true,
+    "txt": "Model and schema feed cached logits, then external"
+   },
+   "far": [
+    {
+     "gap": 5048,
+     "k": "svg.",
+     "own": true,
+     "txt": "Model and schema feed cached logits, then external"
+    },
+    {
+     "gap": 4526,
+     "k": "P.",
+     "own": true,
+     "txt": "Changed description: the loader rejects mismatched"
+    },
+    {
+     "gap": 4968,
+     "k": "svg.",
+     "own": true,
+     "txt": "Model and schema feed cached logits, then external"
+    },
+    {
+     "gap": 4526,
+     "k": "P.",
+     "own": true,
+     "txt": "Changed cost: preserve learned weights and probabi"
+    }
+   ]
+  },
+  {
+   "i": 88,
+   "fig": "The package binds the pipeline's dependencies, not just weig",
+   "label": "Reset",
+   "tag": "BUTTON:button",
+   "actions": 1,
+   "changed": 0,
+   "worst": {
+    "gap": 0
+   },
+   "far": []
+  }
+ ]
+}

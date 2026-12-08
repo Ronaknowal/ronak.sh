@@ -400,7 +400,7 @@
   "results": {
     "public/learn/examples/typed-decision-systems/results/calibration.json": "2b4e08467e2c3d1ffd431315399ca380c36f9e125d634ca74ee1fb93011e209c",
     "public/learn/examples/typed-decision-systems/results/finite.json": "f4a42c14dae490419efebdbdc9f2247739a0cbabf4cc3a18b58e49493642cfcd",
-    "public/learn/examples/typed-decision-systems/results/math-results.json": "335b7f56a1981961c7a175873f9606b6c2d079d9b10b780c3d3207c408edee2a",
+    "public/learn/examples/typed-decision-systems/results/math-results.json": "6b8d583b0b45002ede1bb9aef2b9adfd9eb649496867ca7b0928e228262d9402",
     "public/learn/examples/typed-decision-systems/results/replay.json": "5b472b02d29f2df22b398aac695b8b3988633acd8336b2603548b31b0878dd18",
     "public/learn/examples/typed-decision-systems/results/report-policy.json": "af6982d0ebe5bfd92ccfdc96853ab792e9182c8742501559d9093bd1dbd360c4",
     "public/learn/examples/typed-decision-systems/results/routing.json": "ab70ee8a159c11fd3e8b5b483c0c6941906afa4aca5c9c892be40456620010f1",
@@ -433,5 +433,6 @@
     "public/learn/examples/typed-decision-systems/results/scratch/seed-43/initial.pt": "ea7fa44edee552ea3362bc80d74a0bf2b4db311ee4eb7530b45add21553b66da",
     "public/learn/examples/typed-decision-systems/results/scratch/seed-43/selected.pt": "92f4cdd59e88ee6a53c680593d93614c3725a78708419179a11f252142b239a4",
     "public/learn/examples/typed-decision-systems/results/scratch/seed-43/terminal.pt": "4ecf9dfceb03dd01d71e0f8e5b39937e585de693900c486f9888f51543f5610e"
-  }
+  },
+  "math_results_environment": "results/math-results.json comes from the current decision_math.py, run with Python 3.12.8, NumPy 2.4.4 and PyTorch 2.6.0+cu124 (CPU tensors) on Windows 11; it stores no rare-event reward values. Every other result comes from the environment in environment.json."
 }

@@ -7,7 +7,7 @@
 .mix-stage-label { display:block; color:#ddd; font-size:.9rem; margin-bottom:.65rem; }
 .mix-cells { display:flex; flex-wrap:wrap; gap:.25rem; align-content:start; }
 .mix-cell { display:inline-flex; align-items:center; justify-content:center; min-width:1.7rem; height:1.8rem; padding:0 .2rem; border:1px solid currentColor; background:color-mix(in srgb,currentColor 11%,transparent); font-size:.77rem; font-variant-numeric:tabular-nums; }
-.mix-sheet { border-left:2px solid currentColor; padding:.55rem .7rem; margin:.6rem 0; background:color-mix(in srgb,currentColor 5%,transparent); }
+.mix-sheet { margin:.6rem 0 .9rem; }
 .mix-sheet b { display:block; font-size:.9rem; margin-bottom:.5rem; }
 .mix-ribbon { display:flex; width:100%; height:1.4rem; overflow:hidden; }
 .mix-ribbon > span { display:block; height:100%; }
@@ -16,10 +16,33 @@
 .mix-table { width:100%; border-collapse:collapse; font-size:.85rem; font-variant-numeric:tabular-nums; }
 .mix-table th,.mix-table td { text-align:left; padding:.5rem .6rem; border-bottom:1px solid #343434; vertical-align:top; }
 .mix-table caption { text-align:left; margin-bottom:.6rem; color:#bbb; }
-.mix-scroll { overflow-x:auto; max-width:100%; padding:.15rem 0 .5rem; }
+.mix-scroll { overflow-x:auto; max-width:100%; padding:.15rem 0 .5rem; container-type:inline-size; }
 .mix-scroll:focus-visible { outline:2px solid #efbc68; outline-offset:3px; }
+/* Narrow columns (phones): every table row (except two-column quantity/value tables) becomes a labelled card, so no column is ever hidden. Wider columns keep ordinary tables. */
+@container (max-width: 20em) or (max-width: 480px) {
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table,
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table caption,
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table tbody,
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table tr,
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table th,
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table td { display:block; width:auto; }
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table tr { padding:.45rem 0 .55rem; border-bottom:1px solid #343434; }
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table th,
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table td { border:0; padding:.12rem 0; }
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table tbody th { font-weight:700; }
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table td { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 .8em; }
+  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table td::before { content:attr(data-label); color:#9a9a9a; }
+}
+/* The wide per-seed exposure table keeps every column on a 768 px or wider column at a 32 px font. */
+.mix-scroll.is-compact .mix-table th,.mix-scroll.is-compact .mix-table td { padding:.5rem .25rem; }
+/* The pacing matrix keeps its rows-by-columns geometry; its cells shrink instead. */
+.mix-scroll.is-matrix .mix-table { font-size:max(12px,min(.75rem,4.2cqi)); }
+.mix-scroll.is-matrix .mix-table th,.mix-scroll.is-matrix .mix-table td { padding:.35em .2em; }
+.mix-scroll.is-matrix .mix-cell { min-width:2.4em; height:1.9em; font-size:1em; padding:0 .15em; }
 .mix-plot { width:100%; display:block; }
 .mix-plot text { font:var(--mix-svg-font,15px) ui-sans-serif,system-ui,sans-serif; fill:#ccc; }
+.mix-plot .mix-tip { paint-order:stroke; stroke:#111; stroke-width:4px; stroke-linejoin:round; font-weight:600; }
 .mix-responsive-plot { min-width:0; }
 .mix-axis-label { text-align:center; margin:0 0 .8rem; font-size:.9rem; }
 .mix-plot .mix-small { font-size:13px; }
@@ -40,4 +63,19 @@
 .mix-number-input { display:flex; justify-content:space-between; align-items:center; gap:.7rem; padding:.3rem 0; }
 .mix-number-input input { width:5rem; border:1px solid #666; background:#151515; color:#eee; padding:.35rem; font:inherit; }
 .mixing-math { overflow-x:auto; max-width:100%; }
+/* Pipeline trace: one twelve-position row shared by tokenizer, packer and loss mask. */
+.mix-pipeline { list-style:none; margin:0; padding:0; container-type:inline-size; }
+.mix-pipeline > li { margin:0; padding:0; }
+.mix-pipe-unit { color:#bbb; font-size:.85rem; margin:.45rem 0 0; }
+.mix-pipe-unit b { color:#eee; }
+.mix-pipe-shards { display:grid; gap:.4rem; }
+.mix-pipe-shard { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .5rem; font-size:.85rem; }
+.mix-pipe-chip { display:inline-flex; align-items:center; padding:.1rem .45rem; border:1px solid currentColor; background:color-mix(in srgb,currentColor 14%,transparent); font-variant-numeric:tabular-nums; }
+.mix-pipe-chip.is-idle { border-style:dashed; background:transparent; opacity:.55; }
+.mix-pipe-row { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:2px; margin:.25rem 0; }
+.mix-pipe-row > span { display:flex; align-items:center; justify-content:center; min-width:0; height:1.9em; font-size:max(12px,min(.75rem,3.1cqi)); border:1px solid currentColor; background:color-mix(in srgb,currentColor 16%,transparent); font-variant-numeric:tabular-nums; overflow:hidden; }
+.mix-pipe-row > span.is-boundary { box-shadow:-3px 0 0 #fff; }
+.mix-pipe-row > span.is-masked { color:#8a8a8a; border-style:dashed; background:transparent; }
+.mix-pipe-row > span.is-gap { visibility:hidden; }
+.mix-pipe-key { display:flex; flex-wrap:wrap; gap:.3rem 1.2rem; font-size:.82rem; color:#bbb; margin-top:.5rem; }
 @media(max-width:600px){ .mix-grid{grid-template-columns:minmax(0,1fr)} .mix-table th,.mix-table td{padding:.5rem .3rem} .mix-bar{grid-template-columns:5rem 1fr 3.4rem} }

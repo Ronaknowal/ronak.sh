@@ -1,7 +1,7 @@
-"""Evaluate retained outputs after selection; no model calls or parameter tuning.
+"""Evaluate saved outputs after selection; no model calls or parameter tuning.
 
 python evaluate.py --data data --observations observations --output summary.json
-All-question accuracy retains invalids. Bootstrap resamples whole paired questions.
+All-question accuracy keeps invalids in the denominator. Bootstrap resamples whole paired questions.
 """
 from pathlib import Path
 from collections import defaultdict

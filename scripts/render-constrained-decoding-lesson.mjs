@@ -11,7 +11,13 @@ assert.equal(sha(`${b}/lesson.md`),accepted.files[`${b}/lesson.md`]);
 const groups={Foundations:['RecordAnatomy','ThreeChecks','PrefixLanguage','DecimalMachine','WholeToken','MaskedMass','FilterOrder','RegularCompiler','VocabularyTrie','StateTokenIndex','Utf8Bytes','CrossFieldToken'],State:['NestedTree','ParserStack','ForkRollback','GenerationLoop','StopStates','FutureMass','LibraryOwnership','RequestState'],Evidence:['NativeMaskTrace','ExtractionRecord','PairedOutcomes','AdaptiveMask','OverlapTimeline','CompileAmortization','ContractDecision']};
 const programs=[...manuscript.matchAll(/<!-- CODE ([a-z_]+\.py) -->/g)].map(m=>m[1]);
 const replacements=[...manuscript.matchAll(/<!-- (D\d+) (\w+) -->/g)].map(m=>[m[0],`<${m[2]}/>`]).concat(programs.map(p=>[`<!-- CODE ${p} -->`,`<Program file="${p}"/>`]));
-const render=(s,options={})=>renderPreparedLesson(s.replaceAll('\r\n','\n'),{assetBase:'/learn/examples/constrained-decoding/',...options,replacements:replacements.filter(([key])=>s.includes(key))}).jsx;
+// Inline code breaks only at chosen punctuation: <wbr/> after , : { [ ( / = |, after . unless it sits between digits,
+// and after _ only inside identifiers longer than 20 characters. Each piece is unbreakable (.cd-nb), so no break inside a word,
+// a number or after a hyphen.
+const identLen=(v,i)=>{let a=i,b=i;while(a>0&&/\w/.test(v[a-1]))a--;while(b<v.length-1&&/\w/.test(v[b+1]))b++;return b-a+1;};
+const codePieces=v=>{const out=[];let cur='';for(let i=0;i<v.length;i++){const c=v[i];cur+=c;const digits=/\d/.test(v[i-1]||'')&&/\d/.test(v[i+1]||'');if(i<v.length-1&&(',:{[(/=|'.includes(c)||(c==='.'&&!digits)||(c==='_'&&identLen(v,i)>20))){out.push(cur);cur='';}}if(cur)out.push(cur);return out;};
+const breakCode=jsx=>jsx.replace(/<code>\{("(?:[^"\\]|\\.)*")\}<\/code>/g,(m,lit)=>{const v=JSON.parse(lit);const parts=v.length<=12?[v]:codePieces(v);return '<code>'+parts.map(part=>`<span className="cd-nb">{${JSON.stringify(part)}}</span>`).join('<wbr/>')+'</code>';});
+const render=(s,options={})=>breakCode(renderPreparedLesson(s.replaceAll('\r\n','\n'),{assetBase:'/learn/examples/constrained-decoding/',...options,replacements:replacements.filter(([key])=>s.includes(key))}).jsx);
 const [main,tail]=manuscript.split('## Practice'),[practice,end]=tail.split('## Summary');
 const exercises=practice.split(/(?=^### \d+\. )/m);
 let body='<section>'+render(main,{opening:[['**Useful prerequisites:**','prerequisites'],['**First pass:**','route']]})+'</section><section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>{"Practice"}</H2>'+render(exercises.shift());

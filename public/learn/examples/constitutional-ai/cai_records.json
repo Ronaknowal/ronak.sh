@@ -5,7 +5,7 @@
     "license": "Apache-2.0",
     "retrieved": "2026-10-07",
     "metadata_commit": "51954823511ffd96d15ed6d1004949277e7af464",
-    "served_rows_revision_note": "The rows endpoint did not advertise a pinned commit; exact served bytes are retained.",
+    "served_rows_revision_note": "The rows endpoint did not advertise a pinned commit; exact served bytes are kept.",
     "served_rows_sha256": "aa86d01702fab5d3a7eb169bf265b2e44856f050691b19b851e5a56b68d30848",
     "split": "train_sft",
     "config": "default",
@@ -22,7 +22,7 @@
       96
     ],
     "selection": "convenience examples from first 100 served rows; not representative evaluation",
-    "quality_labels": "model-generated chosen/rejected fields are retained, not treated as ground truth"
+    "quality_labels": "model-generated chosen/rejected fields are kept, not treated as ground truth"
   },
   "rows": [
     {

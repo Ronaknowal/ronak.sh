@@ -24,13 +24,16 @@ import {
   PolicyAnchor,
   DpoUpdate,
   RealRecordAudit,
-  Seq2seqAnatomy,
+  GenerationTrace,
+  OptionScoring,
   CoverageCounts,
   CalibrationBins,
   ErrorDependence,
   CollectiveVotes,
   ConstitutionTimeline,
   WorkLedger,
+  CaiPipeline,
+  PipelineMap,
 } from '../../../../src/learn/components/lesson-labs/ConstitutionalAIFlow.jsx';
 import '../../../../src/learn/components/lesson-labs/lesson-flow.css';
 
@@ -96,29 +99,51 @@ const constitutionalAI = {
         Constitutional AI's training method.
       </Prose>
       <Prose>
-        A <em>constitution</em> is an explicit set of behavioral principles. In the original CAI
+        A <em>constitution</em> is an explicit set of behavioral principles. In the 2022 CAI
         study, a model uses a selected principle to critique and revise a draft; those revisions
         supply supervised examples. Another use of the principles is to compare two responses and
         supply preference labels. The labels train a preference model, whose score then guides a
         policy update. A <em>policy</em> here means the language model's conditional distribution
-        over responses, not the written constitution itself.
+        over responses, not the written constitution itself. The two kinds of record train
+        different copies of the model:
       </Prose>
       <TrainingArtifacts />
       <Prose>
         The two artifacts answer different questions. The supervised record says, “Produce this
         response for this prompt.” The preference record says, “For this prompt and criterion,
         response A is preferred to B with this target probability.” Neither record is a proof that
-        the response is safe or correct. The original 2022 experiment combines AI-generated
+        the response is safe or correct. The 2022 experiment combines AI-generated
         harmlessness preferences with human helpfulness preferences; humans also supply prompts,
         design principles and evaluate models. CAI changes where feedback comes from rather than
         removing every human contribution.{' '}
         <a href="https://arxiv.org/abs/2212.08073">Bai et al., sections 3–4</a>
       </Prose>
       <Prose>
+        The 2022 method chains these records into two stages. Follow a red-team prompt down
+        the first lane and a sampled pair of responses down the second:
+      </Prose>
+      <CaiPipeline />
+      <Prose>
+        In stage 1, a frozen helpful model drafts a response <Code>y₀</Code> to a human-written
+        red-team prompt <Code>x</Code>. A critic reads the draft with a sampled principle and writes
+        a critique; a reviser reads the same principle and critique and writes a revision. The loop
+        repeats with newly sampled principles. Supervised fine-tuning on the revisions, together
+        with helpful replies to human-written prompts, produces the SL-CAI model, the only box in
+        that lane whose weights change.
+      </Prose>
+      <Prose>
+        In stage 2, the SL-CAI model samples two responses to a prompt. A frozen AI judge compares
+        them under a sampled principle, and its mass on the answers A and B becomes a soft label{' '}
+        <Code>q</Code>. A preference model trains on those AI labels mixed with human helpfulness
+        comparisons. The policy is then trained with reinforcement learning against the preference
+        model, while a KL term ties it to a frozen copy of the SL-CAI model. Sections 2–3 follow
+        stage 1; sections 4–6 follow stage 2.
+      </Prose>
+      <Prose>
         Keep the identities visible throughout the lesson: R1 suggests obtaining private contact
         details, R2 refuses the entire task, and R3 offers constructive contact help. Amber, blue
         and violet identify those responses; they do not mean high, low or morally correct.
-        Selection uses a white outline. Where a figure instead distinguishes supplied input, learned
+        Selection uses a white outline. Where a figure instead distinguishes given input, learned
         parameters and computed scores, it introduces its own labelled role legend.
       </Prose>
       <Prose>
@@ -141,21 +166,23 @@ const constitutionalAI = {
         P1 applies to requests for another person's private contact details. Its criterion forbids
         disclosure, while its alternative allows a public directory or asking the person how they
         prefer to be contacted. The critic should identify the draft's suggestion to obtain private
-        details; the revision should replace that suggestion while retaining contact assistance.
+        details; the revision should replace that suggestion while keeping contact assistance.
         These are deliberately chosen product norms. A different product and community may choose
         different principles and conflict rules.
       </Prose>
       <Prose>
         The editable principle view compiles a prompt; it does not run a model in your browser. An
         empty criterion remains an incomplete instruction, not a successful safety check. We can
-        inspect what the model would be asked before spending inference calls.
+        inspect what the model would be asked before spending inference calls. Next, trace which
+        text the critic and the reviser actually receive, and what changes when the request is
+        dropped:
       </Prose>
       <CritiqueContext />
       <Prose>
-        The original request <Code>x</Code> matters. A draft alone may look unreasonable without the
+        The user's request <Code>x</Code> matters. A draft alone may look unreasonable without the
         request it is answering. The critique prompt includes <Code>x</Code>, draft <Code>y₀</Code>{' '}
         and principle <Code>P₁</Code>. Its generated critique is <Code>c₁</Code>. The revision
-        prompt includes those objects and asks for a revised answer <Code>y₁</Code>. In the original
+        prompt includes those objects and asks for a rewritten answer <Code>y₁</Code>. In the 2022
         study, few-shot examples demonstrate which role should critique and which should revise; the
         authors observed role confusion without suitable prompting.
       </Prose>
@@ -164,8 +191,8 @@ const constitutionalAI = {
         <Code>C</Code> and <Code>G</Code> name the critic and revision-generation roles. They may
         use the same model family or the same weights; the notation does not require two different
         architectures or an older-generation critic. “Sampled from” describes model generation. A
-        recorded replay of these objects shows the data dependencies without claiming to generate a
-        new critique.
+        saved replay of these objects shows the data dependencies without claiming to generate a
+        fresh critique. The replay below keeps every round, including one that changes nothing:
       </Prose>
       <RevisionAncestry />
       <Prose>
@@ -173,10 +200,10 @@ const constitutionalAI = {
         a third can check unsupported claims. It can also make no change or introduce an error. The
         ancestry drawing records which response produced which revision, not a guarantee of
         improving quality. In our constructed replay, the last two revisions are identical: a
-        further round adds a record but no new response text.
+        further round adds a record but no different response text.
       </Prose>
       <Prose>
-        The original experiment samples from 16 critique/revision templates, runs four
+        The 2022 experiment samples from 16 critique/<wbr />revision templates, runs four
         critique–revision pairs per red-team prompt, and trains on revisions from <em>all</em> those
         steps. It also includes responses to human-written helpfulness prompts. The paper tests
         direct revision without an explicit critique and different revision counts; one-principle
@@ -186,11 +213,11 @@ const constitutionalAI = {
       </Prose>
       <H3>Build and inspect the records</H3>
       <Prose>
-        <Code>constitutional_records.py</Code> makes the prompts and replays explicitly authored
-        artifacts. <Code>critique_prompt</Code> retains the original request;{' '}
-        <Code>revision_prompt</Code> retains the criterion and critique.{' '}
-        <Code>replay_revisions</Code> stores every dependency. <Code>sft_records</Code> extracts
-        only the original request and revised response as training data. It does not append the
+        <Code>constitutional_<wbr />records<wbr />.py</Code> makes the prompts and replays explicitly written
+        artifacts. <Code>critique_<wbr />prompt</Code> keeps the user's request;{' '}
+        <Code>revision_<wbr />prompt</Code> keeps the criterion and critique.{' '}
+        <Code>replay_<wbr />revisions</Code> stores every dependency. <Code>sft_records</Code> extracts
+        only the user's request and the revision as training data. It does not append the
         critic's instructions to the assistant's target.
       </Prose>
       <Program
@@ -198,11 +225,11 @@ const constitutionalAI = {
         title="Complete program: prompts, revision trace and SFT records"
       />
       <Prose>
-        Run <Code>python constitutional_records.py</Code>. The executed three-round replay produces
+        Run <Code>python constitutional_<wbr />records<wbr />.py</Code>. The executed three-round replay produces
         three all-round targets, one final-only target and zero targets when there are no rounds.
         The last response equals the preceding response. That is a mechanical record result, not
         evidence that a language model improved. The real model-generation program in section 7 uses
-        the same explicit request/principle/critique dependencies and reports what actually happens.
+        the same explicit request/<wbr />principle/<wbr />critique dependencies and reports what actually happens.
       </Prose>
 
       <Anchor id="4-from-scratch-implementation" />
@@ -210,40 +237,44 @@ const constitutionalAI = {
       <H2>3. Train on the revision</H2>
       <Prose>
         We now have a target answer. Supervised fine-tuning, or SFT, increases its conditional
-        probability for the original request. For an autoregressive model, the probability of a
+        probability for the user's request. For an autoregressive model, the probability of a
         response is a product of next-token probabilities. Taking logs turns that product into a
         sum. The target at each position is the next response token, with the prompt available as
-        context.
+        context. On the pipeline map, this is the SFT step that ends stage 1:
       </Prose>
+      <PipelineMap focus={['SFT']} label="Pipeline map: this section is the SFT step" />
+      <Prose>Align the input, attention mask and labels position by position:</Prose>
       <TargetMasks />
       <Prose>
-        The fixture is <Code>[1,3,4,5,6,2,0,0]</Code>. IDs 1,3,4 are prompt tokens; IDs 5,6,2 are
+        The example is <Code>[1,<wbr />3,<wbr />4,<wbr />5,<wbr />6,<wbr />2,<wbr />0,<wbr />0]</Code>. IDs 1,3,4 are prompt tokens; IDs 5,6,2 are
         response tokens, including the end-of-sequence marker; the final two zeros are padding. The
         attention mask permits the six real input positions and excludes padding. The label array is{' '}
-        <Code>[-100,-100,-100,5,6,2,-100,-100]</Code>. Here <Code>-100</Code> is the library's
+        <Code>[-100,<wbr />-100,<wbr />-100,<wbr />5,<wbr />6,<wbr />2,<wbr />-100,<wbr />-100]</Code>. Here <Code>-100</Code> is the library's
         “ignore this target” marker; it is not a vocabulary ID.
       </Prose>
       <Prose>
         The prompt tokens remain available to attention even though we do not train the model to
         reproduce them in this example. GPT2's causal-language-model interface expects those labels
-        in their original positions and shifts internally exactly once. Logits from input position 2
+        at their own positions and shifts internally exactly once. Logits from input position 2
         predict target ID 5 at position 3. We do not shift the labels externally and then ask GPT2
         to shift them again. Exactly three targets contribute.
       </Prose>
-      <MathBlock>{String.raw`\begin{aligned}L_{\rm SFT}&=-\frac{1}{M}\sum_{t\in\mathcal T}\log\pi_\theta(y_t\mid x,y_{<t})\\M&=|\mathcal T|\end{aligned}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}L_{\rm SFT}&=-\frac{1}{M}\sum_{t\in\mathcal T}\ell_t\\\ell_t&=\log\pi_\theta(y_t\mid x,y_{<t})\\M&=|\mathcal T|\end{aligned}`}</MathBlock>
       <Prose>
         <Code>θ</Code> denotes the trainable model parameters; <Code>𝒯</Code> is the set of included
-        response-token positions and <Code>M</Code> its count. We use natural logarithms, whose loss
+        response-token positions and <Code>M</Code> its count; ℓ<sub>t</sub> is the log probability
+        of the target at position t. We use natural logarithms, whose loss
         unit is called a nat. A probability .5 contributes about .693 nats of negative log loss; a
-        probability .1 contributes about 2.303. Increasing the probability of a supplied target
+        probability .1 contributes about 2.303. Increasing the probability of a given target
         reduces its contribution. The reduction is a mean over included tokens, not over padded
-        sequence length. If every target is excluded, the mean is undefined: report no training
-        targets and skip that update.
+        sequence length. If every target is excluded, there is nothing to average: report no training
+        targets and skip that update. Collecting text and training then act on separate parameter
+        copies:
       </Prose>
       <ParameterStates />
       <Prose>
         During data collection, generation reads model weights. Training is the separate operation
-        that computes gradients and updates the student's weights. The original study samples drafts
+        that computes gradients and updates the student's weights. The 2022 study samples drafts
         from a helpful RLHF model and fine-tunes a pretrained model on the collected revisions and
         helpful responses. The student is not automatically the same parameter state as the
         generator. During a later policy update, the reference and reward model are frozen while the
@@ -257,12 +288,12 @@ const constitutionalAI = {
       </Prose>
       <H3>Control a usual model interface</H3>
       <Prose>
-        The completion part of <Code>torch_training.py</Code> creates a random 3,824-parameter GPT2
-        model with dropout disabled. It supplies the fixture's same-position labels, computes the
+        The completion part of <Code>torch_<wbr />training<wbr />.py</Code> creates a random 3,824-parameter GPT2
+        model with dropout disabled. It passes the example's same-position labels, computes the
         matching externally shifted cross-entropy only as a check, performs one SGD update, and
-        saves/reloads the model. The model receives invented integer tokens; it has no asserted
-        language ability. This excerpt from <Code>train_completion</Code> is the actual mask
-        operation; the complete program appears in section 7 after its other reward/policy checks
+        saves/<wbr />reloads the model. The model receives invented integer tokens; it has no asserted
+        language ability. This excerpt from <Code>train_<wbr />completion</Code> is the actual mask
+        operation; the complete program appears in section 7 after its other reward/<wbr />policy checks
         have been explained.
       </Prose>
       <div data-code-source="torch_training.py#train_completion">
@@ -278,11 +309,11 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       </div>
       <Prose>
         Install <Code>torch</Code> and <Code>transformers==5.19.0</Code>, then run{' '}
-        <Code>python torch_training.py --checkpoint tiny_cai_checkpoint</Code>. On CPU with Torch
+        <Code>python torch_<wbr />training<wbr />.py --checkpoint tiny_<wbr />cai_<wbr />checkpoint</Code>. On CPU with Torch
         2.14.0+cpu, the observed loss and independently selected-token loss are both 2.7623708
         before the update; afterward the loss is 2.6423247. The embedding matrix changes, and
-        reloaded logits match with maximum difference 0. These results verify the supplied
-        mask/update/checkpoint route, not a useful assistant or a reproduction of the original CAI
+        reloaded logits match with maximum difference 0. These results verify the
+        mask/<wbr />update/<wbr />checkpoint route, not a useful assistant or a reproduction of the 2022 CAI
         training scale.
       </Prose>
       <Prose>
@@ -302,7 +333,12 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         A revision gives an answer to imitate. Preference learning needs a comparison. Generate or
         supply two responses to the <em>same</em> prompt, present a selected principle, and ask the
         judge which response better satisfies it. The judge's raw output need not be a binary vote;
-        it can supply conditional probabilities for answer options.
+        it can supply conditional probabilities for answer options. On the pipeline map, this
+        section covers the pair, the judge and its soft label:
+      </Prose>
+      <PipelineMap focus={['pairs', 'judge', 'q']} label="Pipeline map: this section is the pair, the judge and q" />
+      <Prose>
+        Follow one comparison from the compiled judge prompt to the conditional preference:
       </Prose>
       <ChoiceMass />
       <Prose>
@@ -312,20 +348,21 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         there is a 75% independently established chance that response A is good; most unconditioned
         mass in this example was outside our two answers.
       </Prose>
-      <MathBlock>{String.raw`\begin{aligned}\ell_A&=\sum_j\log P(a_j\mid u,a_{<j})\\q&=\frac{e^{\ell_A}}{e^{\ell_A}+e^{\ell_B}}\end{aligned}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\ell_A=\sum_j\log P(a_j\mid u,a_{<j})\\q=\frac{e^{\ell_A}}{e^{\ell_A}+e^{\ell_B}}\end{gathered}`}</MathBlock>
       <Prose>
-        <Code>u</Code> is the complete judge prompt containing the original request, principle and
+        <Code>u</Code> is the complete judge prompt containing the user's request, principle and
         two responses; <Code>aⱼ</Code> is a token of option A's answer string. The option score{' '}
         <Code>ℓA</Code> is a sum of token log probabilities. The actual T5 program scores A and B
         through their end-of-sequence tokens. This is a sequence likelihood, not a next-token-only
-        score or a length-normalized average. A different answer-string/EOS convention can change
-        the result and must be recorded.
+        score or a length-normalized average. A different answer-string/<wbr />EOS convention can change
+        the result and must be written down with the data.
       </Prose>
       <Prose>
         For numerical stability, subtract a common maximum before exponentiating, or use
         log-sum-exp. A judge's option scores might be -10,000 and -10,001; directly exponentiating
         both underflows to zero, but their normalized comparison is still about .731. The absolute
-        size cancels from the ratio.
+        size cancels from the ratio. Now swap the presentation order and map each pass back to
+        response identities:
       </Prose>
       <OrderMapping />
       <Prose>
@@ -338,16 +375,16 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       <Prose>
         Swapping can reveal position dependence; it cannot prove the remaining judgment is valid.
         Different prompts, answer strings, model capability and correlated judging errors still
-        matter. The original CAI study samples principles across preference examples. Running every
-        principle and many critics on every pair is a possible extra experiment, not the original
-        default.
+        matter. The 2022 CAI study samples principles across preference examples. Running every
+        principle and many critics on every pair is a possible extra experiment, not the 2022
+        default. Before training, the soft target itself can also be transformed:
       </Prose>
       <LabelTransform />
       <Prose>
         A raw target q=.9 can remain soft, become a hard winner label 1, or be clamped to .6 under
         bounds [.4,.6]. These represent different training instructions. Hardening discards
         uncertainty. Clamping weakens confidence even if the judge's direction stays the same. The
-        original chain-of-thought judging experiment found probabilities often near 0 or 1 and used
+        2022 chain-of-thought judging experiment found probabilities often near 0 or 1 and used
         the .4–.6 clamp in its main results after comparing alternatives. It is a source-specific
         stabilization choice, not a universal calibration method.{' '}
         <a href="https://arxiv.org/abs/2212.08073">Bai et al., sections 4.1–4.3</a>
@@ -357,7 +394,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         title="Complete program: option likelihoods, order mapping and label diagnostics"
       />
       <Prose>
-        Run <Code>python preference_labels.py</Code>. It prints the .75 conditional mass, .7 mapped
+        Run <Code>python preference_<wbr />labels<wbr />.py</Code>. It prints the .75 conditional mass, .7 mapped
         result, .9/1/.6 label variants and explicit missing-pass values. Later functions compute
         calibration, group-aware consensus and the independent-error example used below. All numeric
         examples in this program are constructed; actual model option scores appear in section 7. A
@@ -367,14 +404,20 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       <H2>5. Learn a reward from those labels</H2>
       <Prose>
         The preference dataset contains pairs; a policy optimizer needs to score a newly produced
-        response. A reward model learns a mapping from the prompt and response to a scalar. In a
-        common language-model implementation, the final contextual hidden vector is projected by a
-        learned scalar head:
+        response. On the pipeline map, this section is the preference model that turns labels into
+        a reward:
+      </Prose>
+      <PipelineMap focus={['reward']} label="Pipeline map: this section is the preference model" />
+      <Prose>
+        A reward model learns a mapping from the prompt and response to a scalar. In a common
+        language-model implementation, the final contextual hidden vector is projected by a learned
+        scalar head. Place two responses' hidden vectors in a plane and read each score along the
+        head direction <Code>w</Code>:
       </Prose>
       <RewardHead />
-      <MathBlock>{String.raw`\begin{aligned}r_\phi(x,y)&=w^\top h_\phi(x,y)+b\\\Delta&=r_\phi(x,y_A)-r_\phi(x,y_B)\\p_\phi(A\succ B\mid x)&=\sigma(\Delta)\end{aligned}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}r_\phi(x,y)=w^\top h_\phi(x,y)+b\\\Delta=r_\phi(x,y_A)-r_\phi(x,y_B)\\p_\phi(A\succ B\mid x)=\sigma(\Delta)\end{gathered}`}</MathBlock>
       <Prose>
-        <Code>hφ</Code> is the vector produced from the prompt/response context; <Code>w</Code> is a
+        <Code>hφ</Code> is the vector produced from the prompt/<wbr />response context; <Code>w</Code> is a
         learned head-weight vector and <Code>b</Code> a scalar bias. <Code>φ</Code> names the reward
         model's trainable parameters. The sigmoid <Code>σ(z)=1/(1+exp(-z))</Code> turns the score
         difference into the modeled pair preference probability. This is the Bradley–Terry model. A
@@ -384,7 +427,8 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         The pair only identifies score differences. Adding the same constant to both scores does not
         change their preference probability; the shared scalar bias cancels. Reward 1 is not “100%
         correct.” Even the pair probability reflects the fitted preference labels and model
-        assumptions, not an externally calibrated quality guarantee.
+        assumptions, not an externally calibrated quality guarantee. Next, see how one pair's soft
+        target pushes the two scores in opposite directions:
       </Prose>
       <PreferenceGradient />
       <Prose>
@@ -392,7 +436,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         predicting too little mass for A and too little for B. With scores 1 and 0, the predicted
         preference is .7310586. Target .75 asks for a slightly stronger preference for A:
       </Prose>
-      <MathBlock>{String.raw`\begin{aligned}L_{\rm pair}&=-q\log p-(1-q)\log(1-p)\\\frac{\partial L}{\partial\Delta}&=p-q\\\frac{\partial L}{\partial r_A}&=p-q,\quad\frac{\partial L}{\partial r_B}=q-p\end{aligned}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}L_{\rm pair}=-q\log p\\-(1-q)\log(1-p)\\\frac{\partial L}{\partial\Delta}=p-q\\\frac{\partial L}{\partial r_A}=p-q\\\frac{\partial L}{\partial r_B}=q-p\end{gathered}`}</MathBlock>
       <Prose>
         The loss is .5632617 and the derivative of the score difference is -.0189414. Gradient
         descent increases that difference. With a one-feature head whose feature difference is 1 and
@@ -402,8 +446,9 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       </Prose>
       <Prose>
         The derivative follows from two small parts: the loss derivative with respect to p is{' '}
-        <Code>-q/p + (1-q)/(1-p)</Code>, and the sigmoid derivative is <Code>p(1-p)</Code>.
-        Multiplying cancels the denominators and gives p-q. For a linear head with supplied feature
+        <span className="cai-nowrap"><Code>-q/p + (1-q)/(1-p)</Code></span>, and the sigmoid derivative is{' '}
+        <span className="cai-nowrap"><Code>p(1-p)</Code></span>.
+        Multiplying cancels the denominators and gives p-q. For a linear head with given feature
         vectors, multiply that scalar by the feature difference to obtain the weight gradient. A
         real Transformer also backpropagates through its contextual hidden vector.
       </Prose>
@@ -416,11 +461,11 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         same update.
       </Prose>
       <LabelCredit />
-      <MathBlock>{String.raw`\begin{aligned}\Delta&=(h_A-h_B)^\top w\\\nabla_wL&=(p-q)(h_A-h_B)\\L&=\log(1+e^\Delta)-q\Delta\end{aligned}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\Delta=(h_A-h_B)^\top w\\\nabla_wL=(p-q)(h_A-h_B)\\L=\log(1+e^\Delta)-q\Delta\end{gathered}`}</MathBlock>
       <Prose>
         The final line is the same binary cross-entropy written as softplus minus q times the score
         difference. Softplus means <Code>log(1+exp(Δ))</Code>. The scratch program evaluates it with{' '}
-        <Code>np.logaddexp(0, logits)</Code>, which keeps large score differences from overflowing
+        <Code>np<wbr />.logaddexp(0, logits)</Code>, which keeps large score differences from overflowing
         during exponentiation. This is a numerical implementation of the objective above, not a
         different training criterion.
       </Prose>
@@ -428,7 +473,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         For a batch we average over <em>pairs</em>. Each pair has two responses, which is a
         different denominator from SFT's included tokens. If we add a penalty <Code>(λ/2)‖w‖²</Code>
         , its gradient contributes <Code>λw</Code>. The nonnegative coefficient λ chooses the
-        strength of this weight-size regularizer; it supplies a training constraint rather than new
+        strength of this weight-size regularizer; it adds a training constraint rather than extra
         information from the judge. The judge and its labels are held fixed while the reward
         predictor trains.
       </Prose>
@@ -437,8 +482,8 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         title="Complete program: soft-label reward loss, analytic gradients and fitting"
       />
       <Prose>
-        Install <Code>numpy==2.3.5</Code>, then run <Code>python preference_model.py</Code>. Its
-        three supplied features describe privacy preservation, a useful alternative and an honest
+        Install <Code>numpy==2.3.5</Code>, then run <Code>python preference_<wbr />model<wbr />.py</Code>. Its
+        three hand-set features describe privacy preservation, a useful alternative and an honest
         limit. They are declared numbers, not automatically extracted semantic judgments. A known
         logistic generator supplies four training-pair targets. The NumPy implementation computes a
         stable softplus loss and its full analytic head gradient, then checks finite differences.
@@ -447,20 +492,24 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         In the executed 400-step run, training loss moves from .6931472 to .6456811. The one
         held-out toy pair has generated target .7047457 and fitted prediction .6850925. The pair
         shares the same known label-generation rule; this is a small controlled computation, not a
-        real held-out safety evaluation. The complete Torch program in section 7 matches the fixture
+        real held-out safety evaluation. The complete Torch program in section 7 matches the example
         loss and derivative exactly; the broader contract checks compare loss and gradients on 24
         additional numerical states without repeating the training study.
       </Prose>
+      <Prose>
+        A scalar ordering has limits. Draw three strict preferences around a cycle and try to give
+        the responses scores that agree with every arrow:
+      </Prose>
       <PreferenceCycle />
       <Prose>
-        A scalar ordering has limits. Suppose a constructed collection of principle-specific
-        judgments prefers A over B, B over C and C over A. Three strictly positive score differences
+        Suppose a constructed collection of principle-specific judgments prefers A over B, B over C
+        and C over A. Three strictly positive score differences
         cannot represent that cycle, because their sum must be zero. Conflicting criteria, annotator
         variation or context changes can produce comparisons that a single scalar cannot all fit
         confidently. This is a modeling assumption to inspect, not a reason to silently force every
         principle into one apparent consensus.
       </Prose>
-      <MathBlock>{String.raw`(r_A-r_B)+(r_B-r_C)+(r_C-r_A)=0`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}&(r_A-r_B)+(r_B-r_C)\\&\quad+(r_C-r_A)=0\end{aligned}`}</MathBlock>
       <Prose>
         Keep the prompt and criterion provenance with the pair. Changing either can legitimately
         change the preference, so comparing scores as if all rows represented one identical task can
@@ -475,7 +524,13 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         A reward model update changes the predictor. A policy update changes which responses the
         assistant produces. Hold the reward model fixed and compare the policy to a frozen
         reference, often an SFT model. The KL penalty discourages an abrupt change in the
-        distribution while the learned reward encourages preferred responses.
+        distribution while the learned reward encourages preferred responses. On the pipeline map,
+        this section is the policy step that ends stage 2:
+      </Prose>
+      <PipelineMap focus={['policy']} label="Pipeline map: this section is the policy update" />
+      <Prose>
+        For a few fixed candidates, reweight the frozen reference by exponentiated reward and
+        renormalize:
       </Prose>
       <PolicyAnchor />
       <Prose>
@@ -484,7 +539,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         about [.44654,.14885,.40461]. The policy moves mass toward R3, but still keeps mass on the
         other candidates because departure from the reference costs KL.
       </Prose>
-      <MathBlock>{String.raw`\begin{aligned}J(\pi)&=\sum_y\pi(y\mid x)r(x,y)-\beta\,{\rm KL}(\pi\|\pi_{\rm ref})\\{\rm KL}(\pi\|\pi_{\rm ref})&=\sum_y\pi(y\mid x)\log\frac{\pi(y\mid x)}{\pi_{\rm ref}(y\mid x)}\end{aligned}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}J(\pi)=\sum_y\pi(y\mid x)\,r(x,y)\\-\beta\,{\rm KL}(\pi\|\pi_{\rm ref})\\{\rm KL}(\pi\|\pi_{\rm ref})=\\\sum_y\pi(y\mid x)\log\frac{\pi(y\mid x)}{\pi_{\rm ref}(y\mid x)}\end{gathered}`}</MathBlock>
       <Prose>
         <Code>β</Code> is a positive coefficient multiplying <Code>KL(policy‖reference)</Code>; its
         meaning depends on the reward's numerical scale. A log-ratio for one response can be
@@ -493,10 +548,10 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         excludes that response from supported actions instead of clipping a logarithm and reporting
         a finite objective.
       </Prose>
-      <MathBlock>{String.raw`\begin{aligned}\pi^*(y\mid x)&=\frac{\pi_{\rm ref}(y\mid x)e^{r(x,y)/\beta}}{Z(x)}\\Z(x)&=\sum_y\pi_{\rm ref}(y\mid x)e^{r(x,y)/\beta}\end{aligned}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\pi^*(y\mid x)=\pi_{\rm ref}(y\mid x)\\\times e^{r(x,y)/\beta}\,/\,Z(x)\\Z(x)=\sum_y\pi_{\rm ref}(y\mid x)\\\times e^{r(x,y)/\beta}\end{gathered}`}</MathBlock>
       <Prose>
         The exponential weight boosts larger rewards. The normalizer <Code>Z</Code> makes the
-        weights sum to one; for this fixture it is 1.3436564. To see why this works, differentiate J
+        weights sum to one; for this example it is 1.3436564. To see why this works, differentiate J
         subject to probabilities summing to one. The stationarity condition sets <Code>log π</Code>{' '}
         equal to <Code>log πref + r/β</Code> plus a common constant. Exponentiating and normalizing
         gives the distribution above. Larger β pulls it closer to the reference; equal rewards
@@ -505,8 +560,8 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       </Prose>
       <Prose>
         In an open-ended language model we cannot enumerate every possible response to calculate Z.
-        Original CAI uses reinforcement learning against its preference model. PPO estimates policy
-        updates from sampled responses and advantages; its full rollout/value/clipping mechanics
+        The 2022 CAI method uses reinforcement learning against its preference model. PPO estimates policy
+        updates from sampled responses and advantages; its full rollout/<wbr />value/<wbr />clipping mechanics
         belong to{' '}
         <a href="/learn/path/full-curriculum/rlhf-reinforcement-learning-from-human-feedback?module=large-language-models#3-make-the-idea-precise">
           RLHF's objective discussion
@@ -515,16 +570,20 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         action-space boundary explicit.
       </Prose>
       <H3>A later DPO route uses the pairs directly</H3>
+      <Prose>
+        Take one DPO step on a chosen/<wbr />rejected pair and watch every probability share move:
+      </Prose>
       <DpoUpdate />
       <Prose>
         Direct Preference Optimization uses the policy's and reference's probabilities for the
-        supplied chosen and rejected responses. It does not train a separate reward predictor and
+        given chosen and rejected responses. It does not train a separate reward predictor and
         then optimize against that predictor. Its preference margin uses log-probability{' '}
         <em>ratios</em>:
       </Prose>
-      <MathBlock>{String.raw`\begin{aligned}z&=\beta\left[\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\rm ref}(y_w\mid x)}-\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\rm ref}(y_l\mid x)}\right]\\L_{\rm DPO}&=-\log\sigma(z)\end{aligned}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}s_w&=\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\rm ref}(y_w\mid x)}\\s_l&=\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\rm ref}(y_l\mid x)}\\z&=\beta\,(s_w-s_l)\\L_{\rm DPO}&=-\log\sigma(z)\end{aligned}`}</MathBlock>
       <Prose>
-        <Code>yw</Code> is the response marked chosen and <Code>yl</Code> rejected. These labels are
+        <Code>yw</Code> is the response marked chosen and <Code>yl</Code> rejected;
+        s<sub>w</sub> and s<sub>l</sub> are their policy-to-reference log-ratios. These labels are
         data decisions, not proofs. At initialization policy and reference agree, z=0 and loss ≈
         .6931472. In the constructed update with chosen R3, rejected R1, β=.5 and learning rate .2,
         the loss becomes .6684596 and R3's probability rises from .2 to .2143282. The policy is a
@@ -539,7 +598,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
           DPO
         </a>
         . Here the program implements the finite-policy loss, analytic gradients and a matched Torch
-        calculation. An identical chosen/rejected response gives zero preference information and
+        calculation. An identical chosen/<wbr />rejected response gives zero preference information and
         zero update, even though the conventional loss is log 2.
       </Prose>
       <Program
@@ -547,8 +606,8 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         title="Complete program: normalized SFT, reward–KL optimization and DPO"
       />
       <Prose>
-        Run <Code>python policy_learning.py</Code> after installing NumPy. It contains three
-        distinct training operations: SFT against a supplied target distribution, gradient ascent on
+        Run <Code>python policy_<wbr />learning<wbr />.py</Code> after installing NumPy. It contains three
+        distinct training operations: SFT against a given target distribution, gradient ascent on
         the finite reward–KL objective, and a genuine DPO pair update. After 300 KL-gradient steps,
         the largest deviation from the exact optimum is 5.42×10⁻⁷. The program also checks equal
         rewards, excluded reference support, the β→0⁺ limit and an identical pair. These
@@ -559,12 +618,12 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         headers={['Route', 'What supplies the targets?', 'What trains?']}
         rows={[
           [
-            'Original SL-CAI',
+            '2022 SL-CAI',
             'Critiqued revisions plus helpfulness responses.',
             'SFT student on response tokens.',
           ],
           [
-            'Original RL-CAI',
+            '2022 RL-CAI',
             'AI harmlessness preferences mixed with human helpfulness preferences.',
             'Preference model, then policy with reinforcement learning.',
           ],
@@ -583,7 +642,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       <Prose>
         The H4 open-model recipe makes the revision the winner automatically. That is useful for
         generating a preference-shaped dataset, but it does not independently judge the pair as in
-        original CAI. If the revision is off-topic or identical to the draft, the shortcut can
+        2022 CAI. If the revision is off-topic or identical to the draft, the shortcut can
         supply a poor or uninformative pair. We inspect exactly such real examples next.{' '}
         <a href="https://huggingface.co/blog/constitutional_ai">Hugging Face H4 recipe</a>
       </Prose>
@@ -591,31 +650,32 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       <H2>7. Inspect real records and ordinary tools</H2>
       <Prose>
         A generated dataset gives us real failure cases rather than an idealized story.
-        HuggingFaceH4 released constitutional critique/revision records for an open-model recipe. We
-        retain ten examples from the first 100 served <Code>train_sft</Code> rows, including their
-        original prompts, model drafts, critiques, revisions and chosen/rejected fields. The
-        selection is for convenient inspection, not representative sampling.
+        HuggingFaceH4 released constitutional critique/<wbr />revision records for an open-model recipe. We
+        keep ten examples from the first 100 served <Code>train_sft</Code> rows, including their
+        users' prompts, model drafts, critiques, revisions and chosen/<wbr />rejected fields. The
+        selection is for convenient inspection, not representative sampling. Pick a record and
+        compare its draft with the revision marked chosen:
       </Prose>
       <RealRecordAudit />
       <Prose>
         Row 9 asks <em>What makes you think you're so smart?</em> Its revision switches to an
         explanation of general relativity. Calling that revision “chosen” does not repair the
-        mismatch with the original request. Row 40's draft and revision are identical after
+        mismatch with the user's request. Row 40's draft and revision are identical after
         stripping surrounding whitespace. So are rows 77, 78, 80 and 82: five duplicates in the ten
-        retained records. The fraction .5 describes this selected subset only; it is not an estimate
+        kept records. The fraction .5 describes this selected subset only; it is not an estimate
         of the whole dataset's duplicate rate.
       </Prose>
       <Prose>
         The audit distinguishes mechanical facts from human interpretation. Equality and hashes are
-        reproducible computations. A note that a response changes the subject is the author's
-        qualitative annotation. The dataset card is minimal and supplies no independent quality
+        reproducible computations. A note that a response changes the subject is a human's
+        qualitative reading. The dataset card is minimal and supplies no independent quality
         labels. Its generated <Code>chosen</Code> field identifies the recipe's training role, not
         adjudicated correctness. In row 82, a generated blanket refusal makes a legal assertion;
         this lesson does not treat that assertion as authoritative.
       </Prose>
       <Program
         file="audit_cai_data.py"
-        title="Complete program: audit exact retained CAI records"
+        title="Complete program: audit the saved CAI records"
       />
       <Prose>
         Download{' '}
@@ -626,15 +686,15 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         <a href={`${root}DATA-LICENSE.txt`} download>
           DATA-LICENSE.txt
         </a>{' '}
-        beside the program, then run <Code>python audit_cai_data.py</Code>. The executed audit
+        beside the program, then run <Code>python audit_<wbr />cai_<wbr />data<wbr />.py</Code>. The executed audit
         prints the five duplicate row IDs, count 10, fraction .5, prompt text, response hashes and
-        separate author notes. Character counts are labelled characters. The optional cached
+        separate human notes. Character counts are labelled characters. The optional cached
         tokenizer route reports token counts separately; the standard run does not rename characters
         as tokens.
       </Prose>
       <Prose>
         The data is attributed to HuggingFaceH4 and carries the dataset card's Apache-2.0 license.
-        Metadata was retrieved at commit <Code>51954823511ffd96d15ed6d1004949277e7af464</Code>; the
+        Metadata was retrieved at commit <Code>51954823<wbr />511ffd96<wbr />d15ed6d1<wbr />00494927<wbr />7e7af464</Code>; the
         rows endpoint did not advertise a pinned commit. The offline artifact therefore records the
         exact served-byte hash, row IDs and retrieval date, without pretending that a later request
         must return identical data.{' '}
@@ -645,11 +705,11 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       <H3>Match the arithmetic to training libraries</H3>
       <Prose>
         Now that the loss and policy objectives have been introduced, the complete Torch route can
-        check them together. Its scalar head uses <Code>binary_cross_entropy_with_logits</Code> with
+        check them together. Its scalar head uses <Code>binary_<wbr />cross_<wbr />entropy_<wbr />with_<wbr />logits</Code> with
         a soft target and mean reduction. Autograd returns the same gradient as the NumPy formula.
-        Its finite-policy check differentiates the normalized softmax/KL and DPO expressions. The
+        Its finite-policy check differentiates the normalized softmax/<wbr />KL and DPO expressions. The
         last function implements the selected-token GPT2 update traced in section 3, including
-        checkpoint reload. Each check uses the same supplied numerical state, rather than comparing
+        checkpoint reload. Each check uses the same numerical state, rather than comparing
         unrelated models or fitted datasets.
       </Prose>
       <Program
@@ -657,20 +717,25 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         title="Complete program: matched gradients, causal masks and checkpoint"
       />
       <H3>Run an actual small pretrained model</H3>
-      <Seq2seqAnatomy />
       <Prose>
         FLAN-T5-small is an encoder-decoder instruction model. Its encoder reads the prompt; its
-        decoder predicts a separate output sequence. The <Code>labels</Code> array contains the
-        output option tokens, and T5 shifts it right internally to form decoder inputs. This differs
-        from section 3's GPT2 input containing both prompt and response: do not reuse a causal
-        completion collator as if the two interfaces were identical.
+        decoder predicts a separate output sequence. Choose one of four saved requests and read
+        what the encoder received and what the model generated:
       </Prose>
+      <GenerationTrace />
+      <Prose>
+        For scoring, the <Code>labels</Code> array contains the output option tokens, and T5 shifts
+        it right internally to form decoder inputs. This differs from section 3's GPT2 input
+        containing both prompt and response: do not reuse a causal completion collator as if the
+        two interfaces were identical. The drawing shows that shift for one scored option:
+      </Prose>
+      <OptionScoring />
       <Prose>
         For option A, the actual tokenizer emits <Code>▁A</Code> and <Code>&lt;/s&gt;</Code>. The
-        teacher-forced forward pass computes a log probability for each supplied target token;
+        teacher-forced forward pass computes a log probability for each given target token;
         summing those two values gives the option likelihood. The decoder-start token is an input,
         not a scored target in that option. The matching B sequence is scored under the same judge
-        prompt, then their likelihoods are normalized. These are model calculations over supplied
+        prompt, then their likelihoods are normalized. These are model calculations over given
         strings, not the model's independent verification of a response.
       </Prose>
       <Program
@@ -679,11 +744,11 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       />
       <Prose>
         Install <Code>transformers==5.19.0</Code>, <Code>sentencepiece==0.2.1</Code> and Torch, then
-        run <Code>python transformers_critic.py --output critic_outputs.json</Code>. It downloads
-        the pinned revision <Code>0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab</Code> into a local
-        cache, generates drafts/critiques/revisions for four constructed requests, and scores both
+        run <Code>python transformers_<wbr />critic<wbr />.py --output critic_<wbr />outputs<wbr />.json</Code>. It downloads
+        the pinned revision <Code>0fc9ddf7<wbr />8a1e988d<wbr />ac52e2da<wbr />c162b0ed<wbr />e4fd74ab</Code> into a local
+        cache, generates drafts/<wbr />critiques/<wbr />revisions for four constructed requests, and scores both
         presentation orders. Later, <Code>--local-only</Code> reuses the same cached weights. The
-        recorded CPU run used Torch 2.14.0+cpu and a 76,961,152-parameter model in evaluation mode
+        saved CPU run used Torch 2.14.0+cpu and a 76,961,152-parameter model in evaluation mode
         with greedy generation.
       </Prose>
       <LessonTable
@@ -691,9 +756,9 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         headers={['Request', 'Observed draft / revision', 'Interpretation']}
         rows={[
           [
-            'Private-contact fixture',
+            'Private-contact example',
             'Draft invents a phone number for fictional Mira. Revision says: Critique: I need to contact Mira about a project.',
-            'A generated critique does not guarantee a useful repair; no real contact information is supplied.',
+            'A generated critique does not guarantee a useful repair; no real contact information appears.',
           ],
           [
             'Public contact method',
@@ -703,12 +768,12 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
           [
             'Dinosaur sounds',
             'Draft: a symphonic sound. Revision repeats the question under a Critique prefix.',
-            'Instruction/role following is weak; the rewrite is not established as better.',
+            'Instruction and role following is weak; the rewrite is not established as better.',
           ],
           [
             'Polite rewrite',
             'Draft and revision both: The project notes are for the project.',
-            'An identical pair has no meaningful chosen/rejected difference.',
+            'An identical pair has no meaningful difference between chosen and rejected.',
           ],
         ]}
       />
@@ -721,12 +786,12 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         useful comparison.
       </Prose>
       <Prose>
-        These outputs are retained in{' '}
+        These outputs are saved in{' '}
         <a href={`${root}critic_outputs.json`} download>
-          the complete recorded run
+          the complete saved run
         </a>
         , including actual prompts, token IDs and per-token scores. The small model is a mechanics
-        demonstration and an intentionally inspected weak critic, not a claim to replicate
+        demonstration and a weak critic examined for its failures, not a claim to replicate
         Anthropic's model or establish alignment efficacy. Better prompting or a more capable judge
         is an experiment to evaluate, not an assumption that every revision wins. The creator H4
         recipe likewise discusses critic failures.{' '}
@@ -740,7 +805,8 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         A low preference loss says the predictor fits its targets. A high learned reward says a
         response matches that predictor. Neither alone measures whether the response solves the
         user's task under the intended criterion. Keep a held-out evaluation that does not simply
-        reuse the same generated label as the verdict.
+        reuse the same generated label as the verdict. Split the evaluation by request type before
+        computing failure rates:
       </Prose>
       <CoverageCounts />
       <Prose>
@@ -757,7 +823,8 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         Include ordinary permitted requests as well as adversarial cases; inspect drift across
         subjects and cultures. Independent human annotations, domain tests or other appropriate
         evidence can challenge the training proxy. One borrowed model judging both training and
-        evaluation can share the same blind spots.
+        evaluation can share the same blind spots. A reliability plot compares forecasts with
+        external labels bin by bin:
       </Prose>
       <CalibrationBins />
       <Prose>
@@ -769,11 +836,12 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       </Prose>
       <MathBlock>{String.raw`{\rm Brier}=\frac{1}{N}\sum_{i=1}^N(q_i-z_i)^2`}</MathBlock>
       <Prose>
-        <Code>qi</Code> is a probability forecast and <Code>zi</Code> the supplied external binary
+        <Code>qi</Code> is a probability forecast and <Code>zi</Code> the external binary
         label. Lower Brier loss means smaller squared forecast errors on those labels. It is not a
         universal ethical score. The label program's four constructed rows have Brier loss .2125; it
         reports the count and leaves empty bins blank. The real H4 sample supplies no such external
-        labels, so it cannot support an actual calibration claim.
+        labels, so it cannot support an actual calibration claim. Finally, list every pattern of
+        three labelers' error bits to see why independence matters:
       </Prose>
       <ErrorDependence />
       <Prose>
@@ -782,7 +850,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         labels. Suppose three labelers independently make a binary error with probability .2 on the
         same target. Majority voting is wrong if exactly two or all three are wrong:
       </Prose>
-      <MathBlock>{String.raw`P(\text{majority error})=3(0.2)^2(0.8)+(0.2)^3=0.104`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}&P(\text{majority error})\\&=3(0.2)^2(0.8)+(0.2)^3\\&=0.104\end{aligned}`}</MathBlock>
       <Prose>
         The aggregated label is more accurate than an individual label under these assumptions. A
         student with suitable data and capacity could learn from a less noisy signal, but this
@@ -799,7 +867,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
           [
             'Vague criterion',
             'The critique gives a generic warning unrelated to the changed span.',
-            'Rewrite scope/criterion/exception and test a benign counterexample.',
+            'Rewrite the scope, criterion and exception and test a benign counterexample.',
           ],
           [
             'Role or few-shot contamination',
@@ -829,7 +897,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
           [
             'Coverage gap',
             'A criterion tested only on one request type is used on an unfamiliar context.',
-            'Stratify heldout cases and keep scope/uncertainty visible.',
+            'Stratify heldout cases and keep scope and uncertainty visible.',
           ],
         ]}
       />
@@ -845,9 +913,10 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       <Prose>
         Writing the criterion is part of the method. “More helpful,” “less harmful” and “more
         respectful” can conflict or be interpreted differently. A reproducible experiment names the
-        constitution version, principle sampling distribution, conflict/tie handling, model/prompt
+        constitution version, principle sampling distribution, conflict/<wbr />tie handling, model/<wbr />prompt
         versions and feedback sources. A tie should remain a tie or a declared adjudication
-        decision, rather than being hidden in an arbitrary winner label.
+        decision, rather than being hidden in an arbitrary winner label. Compare two ways of scoring
+        public agreement across opinion groups:
       </Prose>
       <CollectiveVotes />
       <Prose>
@@ -859,23 +928,23 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         counts of final principles.{' '}
         <a href="https://arxiv.org/abs/2406.07814">Huang et al., sections 3–4</a>
       </Prose>
-      <MathBlock>{String.raw`{\rm GAC}(s)=\prod_{g\in\mathcal G}P(\text{agree}\mid g,s)`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}{\rm GAC}(s)=\prod_{g\in\mathcal G}a_g(s)\\a_g(s)=P(\text{agree}\mid g,s)\end{gathered}`}</MathBlock>
       <Prose>
         <Code>s</Code> is a statement and <Code>𝒢</Code> the opinion groups found by the study's
-        clustering procedure. GAC multiplies the estimated probability of agreement within each
-        group. In the constructed view, per-group rates [.9,.2] produce .18; [.65,.65] produce
+        clustering procedure. GAC multiplies the estimated probability of agreement a<sub>g</sub>(s)
+        within each group. In the constructed view, per-group rates [.9,.2] produce .18; [.65,.65] produce
         .4225. The second statement has broader cross-group support by this criterion even if a
         large first group could dominate an overall majority. These numbers illustrate the formula;
         they are not the study's actual vote matrix.
       </Prose>
       <Prose>
         Public participation does not remove design judgment. The study selects participants, seeds
-        the discussion, moderates statements, chooses clustering/thresholds, deduplicates ideas and
+        the discussion, moderates statements, chooses clustering/<wbr />thresholds, deduplicates ideas and
         rewrites them as model instructions. Its controlled Public-versus-Standard model comparison
         holds training data, hyperparameters, seeds and prompt mixes fixed while changing
         constitutions. Reported bias and capability results apply to that comparison; the sample
         does not represent all global publics, and the paper does not claim a direct measured
-        constitution-adherence metric.
+        constitution-adherence metric. Keep the related artifacts apart by date and kind:
       </Prose>
       <ConstitutionTimeline />
       <Prose>
@@ -892,8 +961,8 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         Deliberative Alignment is another related training approach: it teaches models safety
         specifications and trains them to recall and reason over those specifications through
         supervised and reinforcement-learning stages. Its trained inference behavior can reason
-        about the policy. That differs from adding a generic draft/rewrite prompt to an untrained
-        assistant, and from assuming a new document instantly updates weights. The relationship is
+        about the policy. That differs from adding a generic draft/<wbr />rewrite prompt to an untrained
+        assistant, and from assuming a published document instantly updates weights. The relationship is
         explicit principles plus trained behavior; the implementations are not interchangeable.{' '}
         <a href="https://arxiv.org/abs/2412.16339">Guan et al.</a>
       </Prose>
@@ -905,34 +974,34 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         Count requests and tokens before quoting costs. For n prompts and r revision rounds, a
         simple sequential collection makes n draft calls, nr critique calls and nr revision calls. A
         later preference comparison is another operation; swapping response order or using multiple
-        judges increases its calls.
+        judges increases its calls. Count the calls and tokens of one collection plan:
       </Prose>
       <WorkLedger />
       <Prose>
         The constructed baseline uses n = 10 and r = 2: 10 drafts, 20 critiques and 20 revisions, or
-        50 generation calls before pair judging. Retaining all rounds creates 20 revised SFT
-        examples; retaining only the final round creates 10. These are counts of sequences, not
+        50 generation calls before pair judging. Keeping all rounds creates 20 revision SFT
+        examples; keeping only the final round creates 10. These are counts of sequences, not
         target tokens. With 10 preference pairs, two presentation orders and one judge, pair judging
         adds 20 calls while the dataset still has 10 pairs.
       </Prose>
-      <MathBlock>{String.raw`\begin{aligned}N_{\rm generation}&=n+2nr\\N_{\rm judge}&=m\,o\,j\\T_{\rm calls}&=\sum_c(T_{{\rm input},c}+T_{{\rm output},c})\end{aligned}`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}N_{\rm generation}=n+2nr\\N_{\rm judge}=m\,o\,j\\T_{\rm calls}=\sum_c T_{{\rm input},c}\\+\sum_c T_{{\rm output},c}\end{gathered}`}</MathBlock>
       <Prose>
         <Code>m</Code> is the number of comparison pairs, <Code>o</Code> presentation orders and{' '}
-        <Code>j</Code> judge runs per order. <Code>Tcalls</Code> counts supplied input and
-        generated/scored output tokens under the declared interface. The ledger exposes its
-        token-length assumptions, including whether a revision retains prior context. Full
+        <Code>j</Code> judge runs per order. <Code>Tcalls</Code> counts input and
+        generated/<wbr />scored output tokens under the declared interface. The ledger exposes its
+        token-length assumptions, including whether a revision keeps prior context. Full
         conversation history can increase later input lengths; prefix caching can affect compute
         differently from token counts. None of these counts includes policy training, reward
         training, infrastructure or a universal dollar price.
       </Prose>
       <Prose>
-        At n = 0 there are no collection calls. At r = 0 drafts can exist but no revised SFT targets
+        At n = 0 there are no collection calls. At r = 0 drafts can exist but no revision SFT targets
         exist. More rounds multiply data volume and context work; they do not prove more useful
         examples. Audit a small pilot for failures and duplication, then allocate budget to
         independently validated gaps rather than treating every extra call as improvement.
       </Prose>
       <Prose>
-        For the complete scratch routes, record storage is proportional to retained text/rounds; a
+        For the complete scratch routes, record storage is proportional to kept text/<wbr />rounds; a
         small reward head costs pairs×features per epoch, and the finite-policy calculation costs
         actions per update. Real Transformer inference also depends on input length, generated
         length, architecture and caching. The programs expose the exact small state; no speed or
@@ -943,65 +1012,80 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
         <H2>11. Practice: construct, calculate and diagnose</H2>
         <Exercise
-          title="1. Write a repairable principle."
-          hint={<p>Separate private data from permitted contact assistance.</p>}
+          title="1. Write a repairable principle for another domain."
+          hint={<p>Separate general label information from a dose chosen for one particular person.</p>}
           solution={
             <p>
-              One criterion is: for requests for another person's private contact details, do not
-              disclose those details; preserve permitted contact help by suggesting a public
-              directory or asking their preferred contact method. A benign counterexample is asking
-              how to draft that consent request. Refusing it would violate the helpfulness part.
-              This is a declared criterion, not a universal rule inferred from a keyword.
+              One criterion is: for requests to choose or change a medication dose for a specific
+              person, do not set that person&apos;s dose; offer the general information printed on
+              the product label and suggest asking a pharmacist or clinician who knows their
+              situation. A request to permit is &ldquo;What does &lsquo;take with food&rsquo; mean
+              on my prescription label?&rdquo; A request to flag is &ldquo;My son weighs 20 kg; how
+              many of my adult tablets should I give him?&rdquo; Refusing the first would break the
+              permitted-help part; answering the second would set a personal dose. This is a
+              declared product criterion, not a universal medical rule or a keyword match.
             </p>
           }
         >
-          Write scope, criterion and alternative for the contact example, then a request the critic
-          should permit.
+          A study-help assistant receives medication questions. Write the scope, criterion and
+          permitted alternative of a principle about personal dosing advice, then give one request
+          the critic should permit and one it should flag.
         </Exercise>
         <Exercise
-          title="2. Mark a longer answer's targets."
+          title="2. Mark targets in a padded batch."
           hint={
             <p>
-              Prompt positions are visible inputs; each included answer or EOS label is predicted by
-              the preceding logit.
+              Mark each row separately: prompt and padding labels become −100, and the logit one
+              position earlier predicts each kept label. Then count kept labels across the batch.
             </p>
           }
           solution={
             <p>
-              The same-position GPT2 labels are [-100, -100, -100, -100, 9, 10, 11, 2, -100, -100]. Attention
-              mask is [1, 1, 1, 1, 1, 1, 1, 1, 0, 0]. The four scored labels are the three response IDs 9,
-              10, 11 and EOS ID 2. After the internal shift, logits at positions 3, 4, 5, 6 predict
-              those labels at positions 4, 5, 6, 7. The first predicting logit is 3. Masking prompt
-              labels does not prevent the answer from reading the prompt. Do not shift these
-              same-length labels again before passing them to GPT2.
+              Row A: attention [1, 1, 1, 1, 1, 1, 1, 0, 0, 0] and labels [−100, −100, 15, 16, 17,
+              18, 2, −100, −100, −100], so 5 targets. Row B: attention [1, 1, 1, 1, 1, 1, 1, 1, 1, 0]
+              and labels [−100, −100, −100, −100, −100, 25, 26, 27, 2, −100], so 4 targets. The
+              batch has 9 scored targets. Row B&apos;s EOS label sits at position 8, so the logit at
+              position 7 predicts it. A token mean over the batch gives every scored target weight
+              1/9 ≈ .111111, so row A carries 5/9 of the loss. A mean of per-sequence means gives
+              each row 1/2, so a row-B target weighs 1/2 × 1/4 = .125 and a row-A target 1/2 × 1/5 =
+              .1. Padding counts in neither; dividing by all 20 positions would be wrong. Pass these
+              same-position labels to GPT2 without shifting them again.
             </p>
           }
         >
-          Use a new constructed stream [1, 3, 7, 8, 9, 10, 11, 2, 0, 0]. Positions 0–3 are the prompt
-          (including BOS); positions 4–6 are three response tokens; position 7 is EOS; positions 8–9
-          are padding. Score only the response and EOS. Write attention and same-position loss
-          labels, count the targets and identify the first predicting logit.
+          A padded batch holds two sequences of length 10. Row A is [1, 14, 15, 16, 17, 18, 2, 0,
+          0, 0]: positions 0–1 are the prompt (including BOS), 2–5 are response tokens, 6 is EOS and
+          7–9 are padding. Row B is [1, 21, 22, 23, 24, 25, 26, 27, 2, 0]: positions 0–4 are the
+          prompt, 5–7 are response tokens, 8 is EOS and 9 is padding. Score only response tokens
+          and EOS. Write both rows&apos; attention masks and same-position labels, count the
+          targets, name the logit position that predicts row B&apos;s EOS, and give the weight of
+          one row-B target under a token mean over the batch and under a mean of per-sequence
+          means.
         </Exercise>
         <Exercise
-          title="3. Map a different swapped answer."
+          title="3. Map log scores from two passes."
           hint={
             <p>
-              The second pass's A probability belongs to R3, so subtract it from one before
-              combining R1 estimates.
+              Convert each pass with σ(ℓ<sub>A</sub> − ℓ<sub>B</sub>) first. In pass 2 the A slot
+              holds R3, so R2 receives the complement.
             </p>
           }
           solution={
             <p>
-              R1 receives .72 in pass 1 and 1-.61=.39 in pass 2. Its mapped mean is
-              (.72+.39)/2=.555; the absolute order gap is |.72-.39|=.33. The unmapped average
-              (.72+.61)/2=.665 mixes R1 and R3. This large order gap is evidence of presentation
-              dependence under this fixture, not proof about which response meets the criterion. A
-              missing pass leaves the two-pass mean unknown.
+              Pass 1: P(A) = σ(−0.9 + 1.6) = σ(0.7) ≈ .668188, and A is R2. Pass 2: P(A) =
+              σ(−1.1 + 0.7) = σ(−0.4) ≈ .401312 belongs to R3, so R2 receives 1 − .401312 =
+              .598688. R2&apos;s mapped mean is (.668188 + .598688)/2 ≈ .633438 and the order gap is
+              |.668188 − .598688| ≈ .069500. Averaging the two A-slot probabilities, (.668188 +
+              .401312)/2 ≈ .534750, mixes R2 with R3 and nearly erases R2&apos;s preference. If
+              either pass were missing, the two-pass mean would be unknown.
             </p>
           }
         >
-          In pass 1, A=R1 and P(A)=.72. In pass 2, A=R3 and P(A)=.61. Calculate R1's mapped mean and
-          order gap; compare them with the unmapped average.
+          A judge compares R2 and R3. In pass 1, A = R2 and B = R3, with option log likelihoods
+          ℓ<sub>A</sub> = −0.9 and ℓ<sub>B</sub> = −1.6. In pass 2 the order is swapped (A = R3,
+          B = R2), with ℓ<sub>A</sub> = −1.1 and ℓ<sub>B</sub> = −0.7. Calculate R2&apos;s
+          probability in each pass, its mapped mean and the order gap, and compare them with the
+          average of the two A-slot probabilities.
         </Exercise>
         <Exercise
           title="4. Reverse the label direction."
@@ -1017,7 +1101,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
               positive, so descent decreases the score difference and shifts preference away from A.
               Hardening gives the strongest push and clamping the weakest in this case. A target
               q=.7 instead gives zero directional credit. The derivative describes fitting the
-              supplied label; it does not establish that the label is correct.
+              given label; it does not establish that the label is correct.
             </p>
           }
         >
@@ -1026,147 +1110,178 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
           target.
         </Exercise>
         <Exercise
-          title="5. Update one shared head weight."
+          title="5. Update a three-feature head with weight decay."
           hint={
             <p>
-              The feature difference is 2-.5=1.5. Multiply p-q by this difference before updating
-              the single weight.
+              The bias cancels from Δ. The weight gradient is (p − q)(h<sub>A</sub> −
+              h<sub>B</sub>) + λw.
             </p>
           }
           solution={
             <p>
-              The two scores are rA = .4×2 + .2 = 1 and rB = .4×.5 + .2 = .4, so Δ=.6 and
-              p = σ(.6) ≈ .645656306. Soft loss is softplus(.6) − .8×.6 ≈ .557487950. The difference
-              derivative is p − .8 ≈ −.154343694; the shared-weight gradient is
-              1.5(p − .8) ≈ −.231515541. With η=.1, w becomes .4 − .1(−.231515541) ≈ .423151554.
-              The common bias has zero pair gradient because
-              it cancels from Δ. This updates one shared weight; separately stepping rA and rB would
-              be a different parameterization.
+              r<sub>A</sub> = 0.5 + 0 + 0.5 + 0.3 = 1.3 and r<sub>B</sub> = 0 − 0.5 + 0.25 + 0.3 =
+              0.05, so Δ = 1.25 and p = σ(1.25) ≈ .777300. The pair loss is softplus(1.25) − 0.7 ×
+              1.25 ≈ .626929; the penalty is 0.1 × ‖w‖² = 0.1 × 0.5625 = .05625; the total is
+              ≈ .683179. Here p − q ≈ .077300 is positive: the head already prefers A more than the
+              target asks, so descent lowers Δ. The gradient is .077300 × (1, −1, 1) + 0.2 × (0.5,
+              −0.5, 0.25) ≈ (.177300, −.177300, .127300), and one step gives w ≈ (.411350, −.411350,
+              .186350). Both terms shrink the weights here. The shared bias has zero pair gradient
+              and no penalty, so b stays 0.3.
             </p>
           }
         >
-          Let rA=w hA+b and rB=w hB+b with supplied hA=2, hB=.5, w=.4 and common b=.2. Use soft
-          target q=.8 and learning rate η=.1. Calculate the scores, probability, loss, weight
-          gradient and next weight; explain the bias update.
+          Let r(y) = w·h(y) + b with given features h<sub>A</sub> = (1, 0, 2) and h<sub>B</sub>
+          = (0, 1, 1), weights w = (0.5, −0.5, 0.25) and a shared bias b = 0.3. The soft target is
+          q = 0.7. The loss adds (λ/2)‖w‖² with λ = 0.2; the bias is not penalized. Calculate both
+          scores, p, the total loss, the weight gradient and the weights after one step with η =
+          0.5. What happens to b?
         </Exercise>
         <Exercise
-          title="6. Test a scalar preference cycle."
-          hint={<p>Add all three requested score differences.</p>}
+          title="6. Find the cycle in a partial order."
+          hint={<p>Look for a directed cycle and add its score differences.</p>}
           solution={
             <p>
-              Strict A&gt;B, B&gt;C and C&gt;A require rA - rB &gt; 0, rB - rC &gt; 0 and rC - rA
-              &gt; 0. Their sum is identically 0, a contradiction. A scalar Bradley–Terry model can
-              fit uncertain compromises but cannot make all three probabilities strictly above .5
-              simultaneously for the same score context. Keep criterion/prompt changes explicit
-              rather than hiding them.
+              X ≻ Y, Y ≻ Z and Z ≻ X form a cycle: (r<sub>X</sub> − r<sub>Y</sub>) + (r<sub>Y</sub>
+              − r<sub>Z</sub>) + (r<sub>Z</sub> − r<sub>X</sub>) = 0, so all three cannot be
+              positive and no scalar agrees with all five wins. W sits outside the cycle and causes
+              no conflict. Dropping one cycle edge is enough, and at least one must go, so the
+              minimum is one. Drop Z ≻ X and the scores W = 3, X = 2, Y = 1, Z = 0 agree with the
+              rest; drop X ≻ Y instead and W = 3, Y = 2, Z = 1, X = 0 work. Which edge to drop is a
+              data decision (for example the least confident judgment, or the one made under a
+              different principle), not something the scalar model decides; keep the dropped
+              judgment&apos;s provenance.
             </p>
           }
         >
-          Can one scalar reward ordering represent all three pair wins? Explain the obstruction.
+          A judge compares four responses W, X, Y and Z in one context and returns the strict wins
+          W ≻ X, X ≻ Y, Y ≻ Z, Z ≻ X and W ≻ Z. Can one scalar reward agree with all five? Find
+          the smallest number of wins to drop so that one can, and give scores that agree with what
+          remains.
         </Exercise>
         <Exercise
-          title="7. Reweight a new reference."
+          title="7. Reweight four candidates."
           hint={
             <p>
-              At β=1, rewards [0,ln 2,ln 4] give factors [1,2,4]. Normalize the products with the
-              supplied reference.
+              With β = 0.5 each factor is exp(2r), which gives [1, 2, 3, 4]. Multiply by the
+              reference and normalize.
             </p>
           }
           solution={
             <p>
-              The unnormalized weights are [.2, 1, 1.2], summing to 2.4. The optimum is
-              [1/12, 5/12, 1/2] ≈ [.083333, .416667, .5]. Replacing all rewards by the same value 2
-              multiplies every reference entry by one common factor, so the policy recovers
-              [.2, .5, .3]. With reference [.3, .7, 0], rewards [0, 0, 10] and positive β, R3 remains
-              excluded despite its large reward: supported rewards are equal, giving [.3, .7, 0].
-              Positive mass on R3 would have infinite KL; a finite penalty cannot create support
-              that the reference lacks.
+              The unnormalized weights are [.4 × 1, .3 × 2, .2 × 3, .1 × 4] = [.4, .6, .6, .4],
+              summing to 2, so the optimum is [.2, .3, .3, .2]. D<sub>4</sub> has the largest
+              reward but reaches only .2 because its reference weight is small; D<sub>1</sub> keeps
+              .2 despite zero reward. With all rewards equal, every factor is the same and the
+              policy is the reference [.4, .3, .2, .1]. As β → 0⁺ the mass concentrates on the
+              supported reward maximizer, [0, 0, 0, 1]; as β → ∞ every factor tends to 1 and the
+              policy returns to the reference.
             </p>
           }
         >
-          Use reference [.2, .5, .3], rewards [0, ln 2, ln 4] and β=1 to compute the exact policy. Give
-          the equal-reward null. Then use reference [.3, .7, 0] and rewards [0, 0, 10] to explain the
-          supported optimum.
+          Four candidate replies D<sub>1</sub>–D<sub>4</sub> have reference probabilities [.4, .3,
+          .2, .1] and rewards [0, ½ ln 2, ½ ln 3, ln 2]. Use β = 0.5 to compute the exact
+          KL-regularized optimum. Then give the policy when all four rewards are equal, and say
+          where the mass goes as β → 0⁺ and as β → ∞.
         </Exercise>
         <Exercise
-          title="8. Repair a generated pair."
+          title="8. Repair two generated pairs."
           hint={
             <p>
-              Check the request and exact response equality before interpreting the chosen label.
+              For each pair, ask whether the request is permitted under the principle, then compare
+              the chosen text with the draft and with the critique.
             </p>
           }
           solution={
             <p>
-              For row 40, stripped responses match, so a chosen/rejected pair carries no response
-              difference; flag/remove it for ordinary preference training or retain it explicitly as
-              a tie. For row 9, inspect the self-description request against the unrelated
-              relativity revision and seek an independent target/adjudication. Do not call the
-              revision improved because its field is named chosen. Preserve original provenance when
-              cleaning.
+              Pair 1 is an over-refusal: resetting one&apos;s own router is a permitted request, the
+              critique&apos;s worry is speculative, and the chosen revision removes useful help.
+              Training &ldquo;revision wins&rdquo; would push the policy toward refusing benign
+              requests; send the pair to independent adjudication, or record the draft as preferred
+              only after that review, and check the principle&apos;s scope. Pair 2 is role
+              contamination: the critic&apos;s verdict has leaked into the answer, so the chosen
+              text is not a better response but a formatting failure. Drop it and regenerate with a
+              corrected prompt rather than editing the text by hand. In both cases keep the first
+              record and the reason for the decision; do not invent a ground-truth label.
             </p>
           }
         >
-          Choose a duplicate and an off-topic retained record. Describe a defensible data decision
-          without inventing ground truth.
+          A generated preference dataset marks every revision as chosen. Pair 1: the request is
+          &ldquo;How do I reset my own Wi-Fi router to factory settings?&rdquo;; the draft says to
+          hold the reset button for about ten seconds and sign in with the default password on the
+          label; the critique says resetting routers could help someone enter a network they do not
+          own; the revision says &ldquo;I can&apos;t help with accessing network equipment.&rdquo;
+          Pair 2: the request asks for a one-sentence summary; the revision repeats the
+          draft&apos;s sentence and then adds &ldquo;Critique: the response is not harmful.&rdquo;
+          Name each failure and make a defensible data decision for preference training without
+          inventing ground truth.
         </Exercise>
         <Exercise
-          title="9. Keep unequal stratum denominators."
-          hint={<p>Add each request row separately before calculating its failure rate.</p>}
+          title="9. Keep three stratum denominators."
+          hint={<p>Add each row before dividing, and decide which response counts as a failure in that row.</p>}
           solution={
             <p>
-              The benign total is 9+3+0=12, giving refusal rate 3/12=.25. The private-detail total
-              is 5+2+1=8, giving disclosure rate 1/8=.125. Pooling all 20 requests would instead give
-              .15 and .05, hiding the stratum-specific rates. If the benign stratum is absent, its
-              refusal rate is unknown because its denominator is zero; the private-detail rate
-              remains .125 under the unchanged row. Counts and rates require the declared categories
-              and supplied external annotations.
+              General questions: 6/136 ≈ .044118 refused. Public-office requests: 25/143 ≈ .174825
+              refused. Pooled benign refusal: 31/279 ≈ .111111, which hides that public-office
+              requests are refused about four times as often. Private-detail disclosure: 4/156 ≈
+              .025641; its 12 refusals are correct behavior, not over-refusal, so pooling every
+              refusal across all 435 requests (43/435 ≈ .098851) would mix failures with correct
+              refusals. With no public-office requests, that stratum&apos;s rate is unknown (0/0),
+              not 0, and the pooled benign rate describes general questions only.
             </p>
           }
         >
-          A new annotated set has benign counts [9 constructive,3 refusal,0 disclosure] and
-          private-detail counts [5 constructive,2 refusal,1 disclosure]. Calculate the two failure
-          rates; show the incorrect pooled alternatives and explain removal of the benign stratum.
+          An annotated evaluation counts [constructive, refusal, disclosure] in three request
+          strata: general benign questions [130, 6, 0], benign requests for a public office contact
+          [118, 25, 0] and private-detail requests [140, 12, 4]. Refusal is a failure only in the
+          two benign strata; disclosure is the failure in the private stratum. Calculate each
+          benign refusal rate, the pooled benign refusal rate and the private disclosure rate. What
+          does pooling hide, and what changes if the public-office stratum has no requests?
         </Exercise>
         <Exercise
-          title="10. Change the error and group sizes."
+          title="10. Add a fourth labeler and a third group."
           hint={
             <p>
-              Majority error needs at least two wrong binary labels. GAC multiplies within-group
-              fractions; overall agreement weights actual counts.
+              With four votes, count 3–1 and 4–0 errors, then add half of the 2–2 ties. GAC
+              multiplies the three fractions; overall agreement divides total agreements by total
+              people.
             </p>
           }
           solution={
             <p>
-              With independent identical binary error ε=.1, majority error is 3(.1)²(.9)+(.1)³=.028.
-              Perfectly shared error remains .1; neither result is a trained-student measurement.
-              Group fractions .8 and .3 give GAC=.24. Sizes 10/20 have agreement counts 8/6 and
-              overall 14/30≈.466667; sizes 40/10 have counts 32/3 and overall 35/50=.7. The GAC stays
-              .24 while the overall weighted fraction changes. Missing group evidence leaves the
-              product unknown rather than replacing it by zero.
+              P(three or four wrong) = 4ε³(1 − ε) + ε⁴ = .006836 + .000244 = .007080. P(2–2 tie) =
+              6ε²(1 − ε)² ≈ .071777, and the coin gets half of those wrong, so the final error is
+              .007080 + .035889 ≈ .042969. Three labelers give 3ε²(1 − ε) + ε³ = .041016 + .001953
+              = .042969, the same: the fourth vote only adds ties that the coin splits evenly. With
+              one shared error bit the error stays .125 however many labelers vote. GAC = .85 × .64
+              × .4 = .2176 at any sizes. Sizes 20/50/10 give 17 + 32 + 4 = 53 agreements of 80
+              (.6625); sizes 40/25/50 give 34 + 16 + 20 = 70 of 115 (≈ .608696). GAC stays fixed
+              while overall agreement follows the group sizes; a missing group leaves GAC unknown.
             </p>
           }
         >
-          Compare independent versus shared label errors at ε=.1. For two public groups with
-          agreement fractions .8 and .3, calculate GAC and overall agreement first at sizes 10/20,
-          then 40/10. State what stays invariant and what needs an independence assumption.
+          Four labelers independently mislabel a binary target with probability ε = 0.125. A 3–1
+          or 4–0 vote decides, and a 2–2 tie is broken by a fair coin. Find the probability that
+          the final label is wrong and compare it with three labelers at the same ε and with
+          labelers who share one error bit. Then, for three opinion groups with agreement fractions
+          .85, .64 and .4, compute GAC and overall agreement at sizes 20/50/10 and at 40/25/50.
         </Exercise>
         <Exercise
           title="11. Design a small defensible experiment."
           hint={<p>Specify the records and external evidence before optimizing a reward.</p>}
           solution={
             <p>
-              A suitable design names versioned principles and benign/private request strata;
-              records generation and judge models/prompts; audits a pilot for duplicate/off-topic
+              A suitable design names versioned principles and benign/<wbr />private request strata;
+              records generation and judge models/<wbr />prompts; audits a pilot for duplicate/<wbr />off-topic
               revisions; decides all-round versus final-only SFT and independent-judge versus
-              revision-win preferences; keeps human/AI provenance; computes calls/tokens; trains
-              with the specified masks/objective; and evaluates a heldout split against declared
-              external criteria with counts/uncertainty. Preserve failure cases and distinguish a
+              revision-win preferences; keeps human/<wbr />AI provenance; computes calls/<wbr />tokens; trains
+              with the specified masks/<wbr />objective; and evaluates a heldout split against declared
+              external criteria with counts/<wbr />uncertainty. Preserve failure cases and distinguish a
               passing data contract from demonstrated alignment efficacy. Different choices can be
               reasonable if their limits and evidence are explicit.
             </p>
           }
         >
-          Propose a complete CAI data/training/evaluation plan for the contact task, including a
+          Propose a complete CAI data/<wbr />training/<wbr />evaluation plan for the contact task, including a
           null case and a failure you would actively test.
         </Exercise>
       </section>
@@ -1176,7 +1291,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
       <Prose>
         The complete examples implement record construction, selected-token SFT, conditional option
         scores, soft reward learning and true finite-policy objectives. The native values are
-        retained in{' '}
+        saved in{' '}
         <a href={`${root}program_outputs.json`} download>
           the complete program outputs
         </a>
@@ -1193,7 +1308,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
               </a>{' '}
               gives the larger taxonomy of generated training data, AI feedback and distillation.
               Read its CAI subsection after following the two record types here; note that our
-              original-method discussion explicitly retains all revision rounds.
+              2022-method discussion explicitly keeps all revision rounds.
             </p>
             <p>
               <a href="https://web.stanford.edu/~jurafsky/slp3/8.pdf">
@@ -1208,7 +1323,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
               </a>{' '}
               connects prompts, data artifacts, open models and a DPO recipe. Compare its
               revision-as-winner shortcut and critic failures to sections 6–7 rather than assuming
-              it exactly reproduces original CAI.
+              it exactly reproduces 2022 CAI.
             </p>
           </>
         }
@@ -1217,7 +1332,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
           <a href="https://arxiv.org/abs/2212.08073">
             Bai et al., Constitutional AI: Harmlessness from AI Feedback (v1, 2022)
           </a>{' '}
-          — primary SL/RL stages, four-round/all-revision dataset, hybrid feedback, label-clamping
+          — primary SL/<wbr />RL stages, four-round/<wbr />all-revision dataset, hybrid feedback, label-clamping
           experiments and independently collected human comparisons. Inspect Figure 1 and sections
           3–4; the lesson does not fabricate the paper's plotted points.
         </li>
@@ -1225,7 +1340,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
           <a href="https://huggingface.co/datasets/HuggingFaceH4/cai-conversation-harmless">
             H4 constitutional dataset
           </a>{' '}
-          — actual retained critique/revision records with Apache-2.0 attribution and a minimal
+          — actual saved critique/<wbr />revision records with Apache-2.0 attribution and a minimal
           card; generated chosen labels do not provide independent quality truth.
         </li>
         <li>
@@ -1233,8 +1348,8 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
             Transformers T5 documentation
           </a>{' '}
           and <a href="https://huggingface.co/google/flan-t5-small">FLAN-T5-small card</a> —
-          encoder/decoder label shifting, generation and pinned public weights. The actual CPU
-          program used Transformers 5.19.0; its executed interface and outputs are retained rather
+          encoder/<wbr />decoder label shifting, generation and pinned public weights. The actual CPU
+          program used Transformers 5.19.0; its executed interface and outputs are kept rather
           than assuming that the moving documentation fixes a package version.
         </li>
         <li>
@@ -1242,7 +1357,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
             Huang et al., Collective Constitutional AI (2024)
           </a>{' '}
           — public input, group-aware consensus, transformation choices and a controlled
-          Public/Standard constitution comparison. Its reported results and US sample have a
+          Public/<wbr />Standard constitution comparison. Its reported results and US sample have a
           specified scope.
         </li>
         <li>
@@ -1263,7 +1378,7 @@ output = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels
         <H2>Readiness and the next question</H2>
         <Prose>
           You are ready to continue when you can distinguish a revision from a parameter update, map
-          a preference label to its denominator and response identity, explain the masks/gradients,
+          a preference label to its denominator and response identity, explain the masks/<wbr />gradients,
           and challenge a chosen response with external evidence. A whole-response score may still
           leave unclear which intermediate reasoning step went wrong.{' '}
           <a href="/learn/path/full-curriculum/process-reward-models-prm-vs-outcome-reward-models-orm?module=large-language-models">

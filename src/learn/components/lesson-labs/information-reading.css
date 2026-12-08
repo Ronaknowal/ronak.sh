@@ -56,3 +56,5 @@
 
 
 .ir-swatch-dashed{border-width:2px}
+/* Narrow-viewport containment */
+.ir-input-grid { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; grid-template-columns: auto repeat(2, minmax(max-content, 1fr)); }

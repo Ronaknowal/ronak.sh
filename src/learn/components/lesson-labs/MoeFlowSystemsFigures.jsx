@@ -239,8 +239,8 @@ export function MoeStoredActiveDrawing({ budget = { d: 64, m: 128, n: 8, k: 2, t
       <MoeText x={18 + e * 60} y={227}>E{e}</MoeText>
       {e < budget.k && <MoeText x={18 + e * 60} y={259}>✓</MoeText>}
     </g>)}
-    <MoeText x={18} y={305}>Stored expert maps: {count.stored.toLocaleString()} parameters.</MoeText>
-    <MoeText x={18} y={336}>Active expert work: {count.active.toLocaleString()} MACs per token.</MoeText>
-    <MoeText x={18} y={369}>Router: {count.router.toLocaleString()} entries; shared experts: {budget.shared}.</MoeText>
+    <MoeText x={18} y={305}>Stored expert maps: {count.stored.toLocaleString('en-US')} parameters.</MoeText>
+    <MoeText x={18} y={336}>Active expert work: {count.active.toLocaleString('en-US')} MACs per token.</MoeText>
+    <MoeText x={18} y={369}>Router: {count.router.toLocaleString('en-US')} entries; shared experts: {budget.shared}.</MoeText>
   </MoeScene>;
 }

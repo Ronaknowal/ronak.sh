@@ -7,7 +7,7 @@ import {
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import {
   PRMTable as NeuralTable,
-  PRMScroll,
+  PRMMath,
   PRMAlgebraTrajectories,
   PRMTaskGeometry,
   PRMLabelSemantics,
@@ -41,9 +41,9 @@ import {
 import '../../components/lesson-labs/lesson-flow.css';
 
 const MathBlock = ({ children }) => (
-  <PRMScroll label="Mathematical expression; scroll horizontally if needed">
+  <PRMMath>
     <SharedMathBlock>{children}</SharedMathBlock>
-  </PRMScroll>
+  </PRMMath>
 );
 const Program = ({ file }) => (
   <RemoteCodeBlock
@@ -82,11 +82,18 @@ function FileIndex() {
   ];
   return (
     <details className="prm-file-index">
-      <summary>Program, data and retained-result file index</summary>
+      <summary>Program, data and saved-result file index</summary>
       <ul>
         {files.map((file) => (
           <li key={file}>
-            <a href={'/learn-code/process-reward-models/' + file}>{file}</a>
+            <a href={'/learn-code/process-reward-models/' + file}>
+              {file.split(/(?<=[_/.])/).map((part, i) => (
+                <span key={i}>
+                  {i ? <wbr /> : null}
+                  {part}
+                </span>
+              ))}
+            </a>
           </li>
         ))}
       </ul>
@@ -143,15 +150,15 @@ function PRMLesson() {
 
       <Prose>
         {'Solve '}
-        <code>{'2(x+1)=8'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'2(x+1)=8'}</code>
         {'. Multiplying through gives '}
-        <code>{'2x+2=8'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'2x+2=8'}</code>
         {'; subtracting 2 gives '}
-        <code>{'2x=6'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'2x=6'}</code>
         {'; dividing by 2 gives '}
-        <code>{'x=3'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'x=3'}</code>
         {'. Substitution checks the final answer: '}
-        <code>{'2(3+1)=8'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'2(3+1)=8'}</code>
         {'. This path has both valid transformations and a correct result.'}
       </Prose>
 
@@ -161,23 +168,13 @@ function PRMLesson() {
         {
           "Read A's blue path one expression at a time. Each line preserves the same solution set. B's violet path starts with "
         }
-        <code>{'2x+1=8'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'2x+1=8'}</code>
         {', so it already lost that property: the constant should be 2. Its later '}
-        <code>{'2x=7'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'2x=7'}</code>
         {' and '}
-        <code>{'x=3.5'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'x=3.5'}</code>
         {
-          ' are consistent with that wrong equation. If B then writes “answer 3”, the final substitution checker accepts that assertion while its first reasoning error remains at step'
-        }
-      </Prose>
-
-      <ol start={0}>
-        <li>{"C's amber path begins correctly but asserts answer 4; its final answer and"}</li>
-      </ol>
-
-      <Prose>
-        {
-          'last step both fail. These are constructed examples that separate the questions; they are not predictions from a trained model.'
+          " are consistent with that wrong equation. If B then writes “answer 3”, the final substitution checker accepts that assertion while its first reasoning error remains at step 0 (steps are numbered from 0, as in the drawing). C's amber path begins correctly but asserts answer 4 at step 2; its final answer and last step both fail. The three rows under B read the same path under three label conventions, which the next section compares. These are constructed examples that separate the questions; they are not predictions from a trained model."
         }
       </Prose>
 
@@ -191,7 +188,7 @@ function PRMLesson() {
         {
           ' judges an intermediate step or prefix under a stated rubric. The two can disagree. A checker that accepts one correct root of '
         }
-        <code>{'x(x+1)=0'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'x(x+1)=0'}</code>
         {
           " also needs to ask whether the response omitted the other root. “Correct answer” is always relative to that checker's coverage."
         }
@@ -224,7 +221,7 @@ function PRMLesson() {
 
       <Prose>
         {'A step can be locally valid yet add nothing. Repeating “we have '}
-        <code>{'2x=6'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'2x=6'}</code>
         {
           '” after already deriving it preserves truth but makes no progress. It can also be locally consistent with a wrong earlier equation. Labeling this case requires deciding whether the target means validity given the visible premise, validity of the entire prefix, or useful progress toward the original problem.'
         }
@@ -254,7 +251,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          "The annotation interface can contain several alternatives at one step. They are siblings, not a longer solution. Each alternative is judged against the earlier chosen steps. Only the selected completion supplies the next step's prefix. In retained training record 0, the final annotated step has five alternatives after the same previous path. Its first alternative is negative; several alternatives are neutral. Concatenating all five would invent a trace that no annotator saw. The displayed source address tells you which record, step and alternative supplied each label."
+          "The annotation interface can contain several alternatives at one step. They are siblings, not a longer solution. Each alternative is judged against the earlier chosen steps. Only the selected completion supplies the next step's prefix. In bundled training record 0, the final annotated step has five alternatives after the same previous path. Its first alternative is negative; several alternatives are neutral. Concatenating all five would invent a trace that no annotator saw. The displayed source address tells you which record, step and alternative supplied each label."
         }
       </Prose>
 
@@ -262,9 +259,9 @@ function PRMLesson() {
         {
           'The extractor below keeps current unflagged labels only when their earlier chosen prefix is known and nonnegative. It excludes records used for quality control or initial screening and keeps finishes marked '
         }
-        <code>{'solution'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'solution'}</code>
         {' or '}
-        <code>{'found_error'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'found_error'}</code>
         {
           ". It does not fill a missing prefix from a generated future step or the dataset's ground-truth solution. Those fields are useful for auditing, but including them in features would change the learning problem."
         }
@@ -272,7 +269,7 @@ function PRMLesson() {
 
       <Prose>
         {'After the eligibility checks, this actual excerpt from '}
-        <code>{'extract'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'extract'}</code>
         {' records the prefix, current step, mapped label and complete source address:'}
       </Prose>
 
@@ -286,11 +283,11 @@ function PRMLesson() {
         {
           'The complete program defines that surrounding loop, its filtering counters, deduplication and split logic. Follow '
         }
-        <code>{'extract'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'extract'}</code>
         {
           ': it gathers examples with source addresses, extends the chosen prefix after judging siblings, then deduplicates exact tuples before capping each problem. '
         }
-        <code>{'select'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'select'}</code>
         {
           ' uses problem identities to construct disjoint groups. IDs track membership and never become model features.'
         }
@@ -305,9 +302,13 @@ function PRMLesson() {
           <strong>{'prm-programs-data.zip'}</strong>
         </a>
         {
-          ', then open a terminal in its extracted directory. Create a Python virtual environment and install the supplied versions with '
+          ', then open a terminal in its extracted directory. Create a Python virtual environment and install the listed versions with '
         }
-        <code>{'python -m pip install -r requirements.txt'}</code>
+        <code>
+          {'python -m pip install -r requirements.'}
+          <wbr />
+          {'txt'}
+        </code>
         {
           '. NumPy supports the lexical study; PyTorch and Transformers support the later ordinary-tool examples. The small random model runs offline once these dependencies are installed and needs no GPU.'
         }
@@ -315,20 +316,26 @@ function PRMLesson() {
 
       <Prose>
         {'The seven '}
-        <code>{'.py'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'.py'}</code>
         {' files are the complete programs. '}
-        <code>{'sources/'}</code>
-        {' contains the two retained raw prefixes and their provenance; '}
-        <code>{'data/'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'sources/'}</code>
+        {' contains the two raw prefixes and their provenance; '}
+        <code style={{ whiteSpace: 'nowrap' }}>{'data/'}</code>
         {' contains the selected train/validation/test examples; '}
-        <code>{'study/'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'study/'}</code>
         {" contains the actual fixed fit's weights, predictions and results. "}
         <a href="/learn-code/process-reward-models/README.md">
-          <code>{'README.md'}</code>
+          <code style={{ whiteSpace: 'nowrap' }}>{'README.md'}</code>
         </a>
         {' gives each command, and '}
         <a href="/learn-code/process-reward-models/PRM800K-LICENSE.txt">
-          <code>{'PRM800K-LICENSE.txt'}</code>
+          <code>
+            {'PRM800'}
+            <wbr />
+            {'K-LICENSE.'}
+            <wbr />
+            {'txt'}
+          </code>
         </a>
         {
           ' supplies the actual data notice. The lesson shows every complete program directly as well as providing that archive.'
@@ -337,9 +344,9 @@ function PRMLesson() {
 
       <Prose>
         {
-          'Run extraction into a new directory with the two supplied complete-record prefixes, preserving the selected examples already present under '
+          'Run extraction into a new directory with the two bundled complete-record prefixes, preserving the selected examples already present under '
         }
-        <code>{'data/'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'data/'}</code>
         {':'}
       </Prose>
 
@@ -372,7 +379,7 @@ function PRMLesson() {
         {
           ' using zero-based positions. The first separator is at position 2; its hidden vector can read positions 0, 1 and 2. The next is at position 4 and can read through position 4. We attach labels at 2 and 4. The class for step '
         }
-        <code>{'a'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'a'}</code>
         {
           ' belongs to its own boundary, not the next token. Token IDs first select embedding rows; causal transformations produce contextual hidden rows; a shared class head maps each selected row to three logits. The same head parameters are used at both boundaries.'
         }
@@ -392,7 +399,7 @@ function PRMLesson() {
 
       <Prose>
         {'Changing '}
-        <code>{'b'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'b'}</code>
         {
           " must not change the earlier boundary's logits when the model is causal and dropout is disabled. The later boundary can change. This is an information-flow check, independent of whether either prediction is useful. Our actual random Transformers model passes that exact null test. Editing visible text in the later lexical baseline is a different operation and need not be null."
         }
@@ -406,7 +413,7 @@ function PRMLesson() {
 
       <MathBlock>
         {
-          'z_i = W^\\top h_\\phi(x,s_{\\le i}) + b,\\qquad\np_{i,c} = \\frac{\\exp(z_{i,c})}{\\sum_{k=0}^{C-1}\\exp(z_{i,k})}.'
+          '\\begin{gathered}\nz_i = W^\\top h_\\phi(x,s_{\\le i}) + b,\\\\\np_{i,c} = \\frac{\\exp(z_{i,c})}{\\sum_{k=0}^{C-1}\\exp(z_{i,k})}.\n\\end{gathered}'
         }
       </MathBlock>
 
@@ -422,9 +429,17 @@ function PRMLesson() {
         {
           'A batch also needs a reduction rule. One trajectory has a single included boundary with loss 4. Another has three included boundaries, each with loss 1. The global boundary mean is '
         }
-        <code>{'(4+1+1+1)/4=1.75'}</code>
+        <code>
+          {'('}
+          <wbr />
+          {'4+1+1+1)/'}
+          <wbr />
+          {'4=1.'}
+          <wbr />
+          {'75'}
+        </code>
         {'. Averaging within each trajectory and then across trajectories gives '}
-        <code>{'(4+1)/2=2.5'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'(4+1)/2=2.5'}</code>
         {
           '. The first weights boundaries equally; the second weights nonempty trajectories equally. Neither is merely a cosmetic display change: their gradient weights differ.'
         }
@@ -454,17 +469,31 @@ function PRMLesson() {
         {' and its visible '}
         <a href={'/learn-code/causal-language-modeling/tiny_causal_lm.py'}>{'tiny_causal_lm.py'}</a>
         {'. Its '}
-        <code>{'CausalAttention'}</code>
+        <code>
+          {'Causal'}
+          <wbr />
+          {'Attention'}
+        </code>
         {' opens Q/K/V projections, scaled scores, the causal triangle, softmax and weighted sum; '}
-        <code>{'Block'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'Block'}</code>
         {
           ' opens the residual and feed-forward paths. Here the new contributions are the class head, same-boundary targets and their loss eligibility. Reuse that backbone rather than interpreting the library import below as a from-scratch explanation of attention.'
         }
       </Prose>
 
       <Prose>
+        {'The ordinary Transformers program uses UTF-8 byte IDs for a tiny random '}
+        <code>
+          {'GPT2'}
+          <wbr />
+          {'For'}
+          <wbr />
+          {'Token'}
+          <wbr />
+          {'Classification'}
+        </code>
         {
-          "The ordinary Transformers program uses UTF-8 byte IDs for a tiny random GPT2ForTokenClassification: byte IDs 0–255, SEP 256, EOS 257 and PAD 258. This is an explicit architecture test, not a claim to use Qwen's vocabulary. It builds labels with −100 at excluded positions and actual class IDs at current separators. The library's token-classification cross-entropy (CE) uses those same positions; it measures the negative log probability assigned to the true class. The causal language-model loss instead shifts next-token targets. The next section derives the classification loss and its derivative."
+          ": byte IDs 0–255, SEP 256, EOS 257 and PAD 258. This is an explicit architecture test, not a claim to use Qwen's vocabulary. It builds labels with −100 at excluded positions and actual class IDs at current separators. The library's token-classification cross-entropy (CE) uses those same positions; it measures the negative log probability assigned to the true class. The causal language-model loss instead shifts next-token targets. The next section derives the classification loss and its derivative."
         }
       </Prose>
 
@@ -476,7 +505,7 @@ function PRMLesson() {
 
       <Prose>
         {'Read '}
-        <code>{'verify'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'verify'}</code>
         {
           ' from encoding through the two-row batch, explicit loss, future edit, padding edit, contextual gradient, null-batch guard and save/reload. The program checks the full mechanism using ordinary model APIs. Its loss is a random-model contract result, not a reward quality metric.'
         }
@@ -498,7 +527,7 @@ function PRMLesson() {
         {
           "The optional pretrained route requires an immutable commit argument and uses the official Qwen PRM's chat template and atomic "
         }
-        <code>{'<extra_0>'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'<extra_0>'}</code>
         {
           ' separator. It verifies a two-class head and selects its positive probability at exactly those positions. It has separate model licensing and substantial memory and download requirements. We did not execute that route or report its model-card example as our result. The tiny offline route is the executed one.'
         }
@@ -511,7 +540,7 @@ function PRMLesson() {
         {
           'Consider a binary classifier for “acceptable” versus “invalid”. Suppose it assigns acceptable probability .8 to the wrong expansion '
         }
-        <code>{'2x+1=8'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'2x+1=8'}</code>
         {
           ". The label is 0, so training should reduce that probability. It should not reward the model for confidently recognizing the expression's familiar style."
         }
@@ -521,13 +550,13 @@ function PRMLesson() {
 
       <Prose>
         {
-          'The binary head computes z=wᵀh+b, then p=σ(z)=1/(1+exp(−z)). At z=ln4, p=.8. For target c=0, the loss is −ln(1−.8)=ln5≈1.609438. Its derivative with respect to z is +.8. A gradient-descent update subtracts a multiple of that positive derivative, lowering z and p. If the target were 1, the derivative would be −.2 instead. The same prediction receives opposite pressure under different declared targets.'
+          'The binary head computes z=wᵀh+b, then p=σ(z)=1/(1+exp(−z)). At z=ln4, p=.8. For target c=0, the loss is −ln(1−.8) = ln 5 ≈ 1.609438. Its derivative with respect to z is +.8. A gradient-descent update subtracts a multiple of that positive derivative, lowering z and p. If the target were 1, the derivative would be −.2 instead. The same prediction receives opposite pressure under different declared targets.'
         }
       </Prose>
 
       <MathBlock>
         {
-          '\\ell(z,c)=\\operatorname{softplus}(z)-cz,\n\\qquad \\frac{\\partial\\ell}{\\partial z}=\\sigma(z)-c.'
+          '\\begin{gathered}\n\\ell(z,c)=\\operatorname{softplus}(z)-cz,\n\\\\\n\\frac{\\partial\\ell}{\\partial z}=\\sigma(z)-c.\n\\end{gathered}'
         }
       </MathBlock>
 
@@ -535,7 +564,11 @@ function PRMLesson() {
         {
           'All displayed loss logarithms are natural logs, so cross-entropy is measured in nats. Softplus is log(1+exp(z)). A stable implementation uses '
         }
-        <code>{'logaddexp(0,z)'}</code>
+        <code>
+          {'logaddexp('}
+          <wbr />
+          {'0,z)'}
+        </code>
         {
           ' rather than forming exp(z) for a huge positive logit. The derivative is with respect to the logit, not the raw probability. Clipping probabilities before differentiating would create a different function.'
         }
@@ -573,13 +606,13 @@ function PRMLesson() {
 
       <MathBlock>
         {
-          '\\ell(z,y)=\\operatorname{logsumexp}(z)-z_y,\n\\qquad \\frac{\\partial\\ell}{\\partial z_c}=p_c-\\mathbf1[c=y].'
+          '\\begin{gathered}\n\\ell(z,y)=\\operatorname{logsumexp}(z)-z_y,\n\\\\\n\\frac{\\partial\\ell}{\\partial z_c}=p_c-\\mathbf1[c=y].\n\\end{gathered}'
         }
       </MathBlock>
 
       <Prose>
         {
-          'At the neutral target, (.1,.6,.3) gives derivative (.1,−.4,.3): raise the neutral logit and lower the other two under gradient descent. The program compares both loss families and gradients with PyTorch, checks finite differences, boundary alignment, reductions, missing targets and changed practice values.'
+          'At the neutral target, (.1,.6,.3) gives derivative (.1,−.4,.3): raise the neutral logit and lower the other two under gradient descent. The program compares both loss families and gradients with PyTorch, checks finite differences, boundary alignment, reductions, missing targets and a few changed input values.'
         }
       </Prose>
 
@@ -598,7 +631,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          'We now fit a complete small classifier on the actual retained records. It sees the question, earlier chosen steps and current alternative text. It does not see the future solution, answer key, verifier score, target or unique ID. The experiment is fixed before fitting, so a weak result remains visible.'
+          'We now fit a complete small classifier on the actual labelled records. It sees the question, earlier chosen steps and current alternative text. It does not see the future solution, answer key, verifier score, target or unique ID. The experiment is fixed before fitting, so a weak result remains visible.'
         }
       </Prose>
 
@@ -606,12 +639,12 @@ function PRMLesson() {
 
       <Prose>
         {
-          'Sort exact UTF-8 problem hashes. From the upstream training prefix, use the first 96 eligible problems for training and the next 32 for validation. Use the first 48 eligible upstream-test problems for testing. Deduplicate exact problem/prefix/current-step/rating tuples, then keep the first 12 eligible examples per problem in source order. The resulting splits contain 918, 290 and 524 labelled examples. Their problem identities have no overlap.'
+          'Sort exact UTF-8 problem hashes. From the upstream training prefix, use the first 96 eligible problems for training and the next 32 for validation. Use the first 48 eligible upstream-test problems for testing. Deduplicate exact problem/​prefix/​current-step/​rating tuples, then keep the first 12 eligible examples per problem in source order. The resulting splits contain 918, 290 and 524 labelled examples. Their problem identities have no overlap.'
         }
       </Prose>
 
       <NeuralTable
-        caption={'5. Fit and inspect actual labelled records'}
+        caption={'Selected labelled examples per split and class'}
         headers={[
           <>{'Split'}</>,
           <>{'Problems'}</>,
@@ -629,7 +662,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          'The counts are examples, not independent problems. Siblings and steps within a problem share text and annotation context. Holding problems apart reduces one important form of leakage; it does not make these bounded prefixes representative of the full corpus. The cap favours earlier annotated steps. The original bytes, license, rejection counts, selected files and prospective protocol accompany the runnable study.'
+          'The counts are examples, not independent problems. Siblings and steps within a problem share text and annotation context. Holding problems apart reduces one important form of leakage; it does not make these bounded prefixes representative of the full corpus. The cap favours earlier annotated steps. The source bytes, license, rejection counts, selected files and prospective protocol accompany the runnable study.'
         }
       </Prose>
 
@@ -657,7 +690,7 @@ function PRMLesson() {
 
       <MathBlock>
         {
-          'L=\\frac1n\\sum_j\\ell_j+\\frac\\lambda2\\|W\\|_F^2,\n\\qquad \\nabla_WL=X^\\top\\Delta+\\lambda W,\n\\qquad \\nabla_bL=\\sum_j\\Delta_j.'
+          '\\begin{gathered}\nL=\\frac1n\\sum_j\\ell_j+\\frac\\lambda2\\|W\\|_F^2,\n\\\\\n\\nabla_WL=X^\\top\\Delta+\\lambda W,\n\\\\\n\\nabla_bL=\\sum_j\\Delta_j.\n\\end{gathered}'
         }
       </MathBlock>
 
@@ -676,7 +709,7 @@ function PRMLesson() {
       </Prose>
 
       <NeuralTable
-        caption={'5. Fit and inspect actual labelled records'}
+        caption={'Test metrics on the same 524 examples'}
         headers={[
           <>{'Model'}</>,
           <>{'Accuracy'}</>,
@@ -703,7 +736,7 @@ function PRMLesson() {
       </Prose>
 
       <NeuralTable
-        caption={'5. Fit and inspect actual labelled records'}
+        caption={'Final test confusion matrix: true rows, predicted columns'}
         headers={[<>{'True / predicted'}</>, <>{'Invalid'}</>, <>{'Neutral'}</>, <>{'Progress'}</>]}
         rows={[
           [<>{'Invalid'}</>, <>{'15'}</>, <>{'0'}</>, <>{'115'}</>],
@@ -722,21 +755,29 @@ function PRMLesson() {
 
       <Prose>
         {
-          'The first stable correct test case is upstream-test record 0, step 0, alternative 0. Its true class is progress; the model assigns (.200045,.210701,.589254). The next annotated step in that same record is neutral, but the model assigns (.213869,.208326,.577805) and predicts progress. Read the actual problem and both step texts, not just the scores. Editing the text reruns the exact saved feature map and final weights. The model is not retrained in the browser, and a changed probability is not a new ground-truth label. An empty edited step still has the question/prefix half; show that scope explicitly rather than claiming there is no input at all.'
+          'The first stable correct test case is upstream-test record 0, step 0, alternative 0. Its true class is progress; the model assigns (.200045, .210701, .589254). The next annotated step in that same record is neutral, but the model assigns (.213869, .208326, .577805) and predicts progress. Read the actual problem and both step texts, not just the scores. Editing the text reruns the exact saved feature map and final weights. The model is not retrained in the browser, and a changed probability is not a new ground-truth label. An empty edited step still has the question/prefix half; show that scope explicitly rather than claiming there is no input at all.'
         }
       </Prose>
 
       <Prose>
         {'Read the complete scratch program in four passes: '}
-        <code>{'signed_features'}</code>
+        <code>
+          {'signed_'}
+          <wbr />
+          {'features'}
+        </code>
         {' and '}
-        <code>{'features'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'features'}</code>
         {' define inputs; '}
-        <code>{'objective_gradient'}</code>
+        <code>
+          {'objective_'}
+          <wbr />
+          {'gradient'}
+        </code>
         {' defines the trained function; '}
-        <code>{'fit'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'fit'}</code>
         {' applies the fixed update schedule; '}
-        <code>{'metrics'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'metrics'}</code>
         {
           " and the exported predictions define the reported units. The results file includes source hashes and every split's checkpoints. The model file retains initialization, fitted weights and the selected correct/failure examples."
         }
@@ -750,15 +791,23 @@ function PRMLesson() {
 
       <Prose>
         {'The program refuses to overwrite an existing '}
-        <code>{'results.json'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'results.json'}</code>
+        {'. To inspect the saved experiment, read its files in '}
+        <code style={{ whiteSpace: 'nowrap' }}>{'study/'}</code>
         {
-          '. To inspect the retained experiment, read its saved files; running a new output directory is an explicitly separate fit. Change a protocol only as a new declared study, not by silently replacing these measurements.'
+          '; writing to another output directory is an explicitly separate fit. Change a protocol only as a separately declared study, not by silently replacing these measurements.'
         }
       </Prose>
 
       <Prose>
         {'The ordinary-tool implementation uses '}
-        <code>{'nn.Linear(1024,3)'}</code>
+        <code>
+          {'nn.'}
+          <wbr />
+          {'Linear('}
+          <wbr />
+          {'1024,3)'}
+        </code>
         {
           ', CE and SGD. PyTorch stores its weight as 3×1024, so copy the scratch W transposed. Match the same batch, initialization, regularization and mean reduction before comparing gradients and updates. A different reduction or regularized bias would be a different experiment.'
         }
@@ -772,9 +821,9 @@ function PRMLesson() {
 
       <Prose>
         {
-          'The executed default checks a matched gradient/update, all-masked preservation and the retained fitted probabilities on all splits. It performs no second scientific fit. '
+          'The executed default checks a matched gradient/update, all-masked preservation and the saved fitted probabilities on all splits. It performs no second scientific fit. '
         }
-        <code>{'--fit-out'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'--fit-out'}</code>
         {
           ' supplies a complete ordinary-tool training route for a separately requested run. Neither implementation proves semantic reasoning ability merely by agreeing numerically.'
         }
@@ -801,7 +850,7 @@ function PRMLesson() {
 
       <MathBlock>
         {
-          'S_{\\min}=\\min_i p_i,\\qquad S_{\\text{mean}}=\\frac1T\\sum_i p_i,\n\\qquad S_{\\text{product}}=\\prod_i p_i,\n\\qquad S_{\\log}=\\sum_i\\log p_i.'
+          '\\begin{gathered}\nS_{\\min}=\\min_i p_i,\\\\\nS_{\\text{mean}}=\\frac1T\\sum_i p_i,\n\\\\\nS_{\\text{product}}=\\prod_i p_i,\n\\\\\nS_{\\log}=\\sum_i\\log p_i.\n\\end{gathered}'
         }
       </MathBlock>
 
@@ -818,7 +867,9 @@ function PRMLesson() {
       </Prose>
 
       <MathBlock>
-        {'P(C_1,\\ldots,C_T\\mid x,s_{1:T})\n=\\prod_i P(C_i\\mid C_{<i},x,s_{1:T}).'}
+        {
+          '\\begin{gathered}\nP(C_1,\\ldots,C_T\\mid x,s_{1:T})\\\\\n=\\prod_i P(C_i\\mid C_{<i},x,s_{1:T}).\n\\end{gathered}'
+        }
       </MathBlock>
 
       <Prose>
@@ -831,9 +882,15 @@ function PRMLesson() {
         {
           "Lightman's PRM uses product ranking; Math-Shepherd uses minimum. These are source-specific choices, not two spellings of the same probability. Select a reduction on validation data under the intended downstream metric and report its length and neutral-label policy. The complete "
         }
-        <code>{'aggregate'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'aggregate'}</code>
         {' function in '}
-        <code>{'prm_contracts.py'}</code>
+        <code>
+          {'prm_'}
+          <wbr />
+          {'contracts.'}
+          <wbr />
+          {'py'}
+        </code>
         {' exposes all four routes and their edge cases.'}
       </Prose>
 
@@ -850,7 +907,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          "In our finite fixture, product ranking puts C first even though its answer 4 is wrong: its two scores .99 and .98 multiply to .9702. A's product is .81; B's is .87514. Summing product weights for repeated answers instead selects answer 3, which receives A, B and F's combined support. These scores are constructed to show differing decisions, not produced by our weak lexical model. Candidate identities remain coloured; a selected outline is distinct from the terminal checker's correct/incorrect mark."
+          "In our constructed pool, product ranking puts C first even though its answer 4 is wrong: its two scores .99 and .98 multiply to .9702. A's product is .81; B's is .87514. Summing product weights for repeated answers instead selects answer 3, which receives A, B and F's combined support. These scores are constructed to show differing decisions, not produced by our weak lexical model. Candidate identities remain coloured; a selected outline is distinct from the terminal checker's correct/incorrect mark."
         }
       </Prose>
 
@@ -864,7 +921,7 @@ function PRMLesson() {
         }
         <strong>{'Oracle pool success'}</strong>
         {
-          ' asks whether any candidate has a correct answer. It measures available opportunity, not how often the scorer realizes it. Our N control reveals the first N entries of a fixed pool; it performs no new generation. Exact score ties keep the lower original index.'
+          ' asks whether any candidate has a correct answer. It measures available opportunity, not how often the scorer realizes it. Our N control reveals the first N entries of a fixed pool; it performs no new generation. Exact score ties keep the lower pool index.'
         }
       </Prose>
 
@@ -874,7 +931,7 @@ function PRMLesson() {
         }
         <strong>{'adding those negative logs does not preserve the answer vote'}</strong>
         {'. For log-product input, '}
-        <code>{'vote_masses'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'vote_masses'}</code>
         {
           ' subtracts the largest finite log score from every log score, then exponentiates. These nonnegative relative masses share one common scaling factor, so adding them selects the same answer as adding the original product masses without underflowing all long paths to zero. A path with log score −∞ receives zero mass. With an empty pool or only zero masses, the vote is unknown.'
         }
@@ -884,7 +941,13 @@ function PRMLesson() {
         {
           'For this pool, product voting assigns answer 3 mass 2.49514 and answer 4 mass 1.7202. Log-product ranking still selects C, and equivalent relative-mass voting still selects 3. The output explicitly labels those weights '
         }
-        <code>{'relative_product_mass'}</code>
+        <code>
+          {'relative_'}
+          <wbr />
+          {'product_'}
+          <wbr />
+          {'mass'}
+        </code>
         {
           '; they are proportional weights, not the unscaled product probabilities. Minimum and mean voting use their own nonnegative heuristic scores directly.'
         }
@@ -900,17 +963,19 @@ function PRMLesson() {
 
       <Prose>
         {
-          'ProcessBench reports the harmonic mean of two group accuracies: exact first- error localization on erroneous solutions and all-correct detection on correct solutions. For 3/4 and 2/3, the value is'
+          'ProcessBench reports the harmonic mean of two group accuracies: exact first-error localization on erroneous solutions and all-correct detection on correct solutions. For 3/4 and 2/3, the value is'
         }
       </Prose>
 
       <MathBlock>
-        {'H=\\frac{2ab}{a+b}=\\frac{12}{17}\\approx .705882,\n\\quad a=\\frac34,\\quad b=\\frac23.'}
+        {
+          '\\begin{gathered}\nH=\\frac{2ab}{a+b}=\\frac{12}{17}\\approx .705882,\\\\\na=\\frac34,\\quad b=\\frac23.\n\\end{gathered}'
+        }
       </MathBlock>
 
       <Prose>
         {
-          'The paper calls this F1, but it is not the usual confusion-matrix precision/ recall F1. A model can select correct final answers while locating errors poorly. Boundary CE, probability calibration, answer-selection success and error localization must remain separate. If either group is absent, this two-group harmonic metric is undefined. If both groups exist and both accuracies are zero, our declared convention returns zero.'
+          'The paper calls this F1, but it is not the usual confusion-matrix precision/recall F1. A model can select correct final answers while locating errors poorly. Boundary CE, probability calibration, answer-selection success and error localization must remain separate. If either group is absent, this two-group harmonic metric is undefined. If both groups exist and both accuracies are zero, our declared convention returns zero.'
         }
       </Prose>
 
@@ -926,9 +991,9 @@ function PRMLesson() {
         {
           'The full search program implements fixed-pool ranking/voting/oracle coverage, localization and abstention as well as the complete trees in section 9. Read '
         }
-        <code>{'rank_pool'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'rank_pool'}</code>
         {
-          ' first: it scores the supplied entries, sorts with a stable tie rule, groups answer weights and reports separate oracle coverage. These operations do not update neural parameters or invent additional candidates.'
+          ' first: it scores the given entries, sorts with a stable tie rule, groups answer weights and reports separate oracle coverage. These operations do not update neural parameters or invent additional candidates.'
         }
       </Prose>
 
@@ -943,7 +1008,7 @@ function PRMLesson() {
       </Prose>
 
       <NeuralTable
-        caption={'7. Rank a fixed candidate pool'}
+        caption={'Published final-answer selection rates (Lightman et al.)'}
         headers={[<>{'Selection method'}</>, <>{'Solved'}</>]}
         rows={[
           [<>{'ORM best-of-1,860'}</>, <>{'72.4%'}</>],
@@ -954,7 +1019,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          "These are published results, not our experiment. The generator stays fixed; this is reranking rather than generator RL. Their large-scale training sets differ in size and collection strategy, so the table is not an isolated supervision-only causal comparison. The paper's small-scale experiments address those confounds more directly. Our lexical classifier and six-path fixture cannot reproduce that benchmark or justify a universal PRM advantage. "
+          "These are published results, not our experiment. The generator stays fixed; this is reranking rather than generator RL. Their large-scale training sets differ in size and collection strategy, so the table is not an isolated supervision-only causal comparison. The paper's small-scale experiments address those confounds more directly. Our lexical classifier and six-path example cannot reproduce that benchmark or justify a universal PRM advantage. "
         }
         <a href={'https://arxiv.org/html/2305.20050v1'}>{'Lightman methods and comparison'}</a>
         {'.'}
@@ -976,7 +1041,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          'Trace the eight branches in the drawing. Exactly one reaches a checker-success leaf. The hard estimate, “did any succeed?”, is 1. The soft estimate, “what fraction succeeded?”, is 1/8=.125. Neither says every earlier step was valid. A completer may repair an erroneous prefix, or fail despite a valid prefix. Changing the completer can change the estimate while the original text stays the same.'
+          'Trace the eight branches in the drawing. Exactly one reaches a checker-success leaf. The hard estimate, “did any succeed?”, is 1. The soft estimate, “what fraction succeeded?”, is 1/8=.125. Neither says every earlier step was valid. A completer may repair an erroneous prefix, or fail despite a valid prefix. Changing the completer can change the estimate while the prefix text stays the same.'
         }
       </Prose>
 
@@ -987,7 +1052,9 @@ function PRMLesson() {
       </Prose>
 
       <MathBlock>
-        {'\\widehat V=\\frac{k}{K},\\qquad \\mathrm{HE}=\\mathbf1[k>0],\\qquad K>0.'}
+        {
+          '\\begin{gathered}\n\\widehat V=\\frac{k}{K},\\\\\n\\mathrm{HE}=\\mathbf1[k>0],\\qquad K>0.\n\\end{gathered}'
+        }
       </MathBlock>
 
       <Prose>
@@ -1002,11 +1069,27 @@ function PRMLesson() {
         {
           'If the true success probability is .1 and K=8 independent draws, the probability of at least one success is '
         }
-        <code>{'1−.9⁸=.56953279'}</code>
+        <code>
+          {'1−.'}
+          <wbr />
+          {'9⁸=.'}
+          <wbr />
+          {'56953279'}
+        </code>
         {
           '. A hard label therefore becomes positive much more often than the underlying success probability .1. The soft estimate has expectation .1 and variance '
         }
-        <code>{'.1×.9/8=.01125'}</code>
+        <code>
+          {'.'}
+          <wbr />
+          {'1×.'}
+          <wbr />
+          {'9/'}
+          <wbr />
+          {'8=.'}
+          <wbr />
+          {'01125'}
+        </code>
         {
           '. More draws reduce its sampling variance under these assumptions; they also cost more generation and checking.'
         }
@@ -1014,7 +1097,7 @@ function PRMLesson() {
 
       <MathBlock>
         {
-          'P(\\mathrm{HE}=1)=1-(1-V)^K,\n\\qquad \\mathbb E[\\widehat V]=V,\n\\qquad \\operatorname{Var}(\\widehat V)=\\frac{V(1-V)}{K}.'
+          '\\begin{gathered}\nP(\\mathrm{HE}=1)=1-(1-V)^K,\n\\\\\n\\mathbb E[\\widehat V]=V,\n\\\\\n\\operatorname{Var}(\\widehat V)=\\frac{V(1-V)}{K}.\n\\end{gathered}'
         }
       </MathBlock>
 
@@ -1028,19 +1111,23 @@ function PRMLesson() {
 
       <Prose>
         {
-          "A second judge can provide a complementary first-error estimate for the same full trajectory. In our fixture, two of five addresses agree, one disagrees and two have missing judgments. Retain the two agreements only if that is the declared filtering rule; report all five counts. The judge and rollout must address the same trajectory and indexing convention. Agreement on different prefixes or shifted indices has no useful interpretation. Consensus can filter disagreement while retaining shared errors and changing the selected distribution. Qwen's PRM work studies this correctness/value distinction and consensus route; agreement is not a proof of truth."
+          "A second judge can provide a complementary first-error estimate for the same full trajectory. In our constructed example, two of five addresses agree, one disagrees and two have missing judgments. Retain the two agreements only if that is the declared filtering rule; report all five counts. The judge and rollout must address the same trajectory and indexing convention. Agreement on different prefixes or shifted indices has no useful interpretation. Consensus can filter disagreement while retaining shared errors and changing the selected distribution. Qwen's PRM work studies this correctness/value distinction and consensus route; agreement is not a proof of truth."
         }
       </Prose>
 
       <Prose>
         {'Read '}
-        <code>{'estimates'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'estimates'}</code>
         {', '}
-        <code>{'binomial'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'binomial'}</code>
         {', '}
-        <code>{'sampled_completions'}</code>
+        <code>
+          {'sampled_'}
+          <wbr />
+          {'completions'}
+        </code>
         {' and '}
-        <code>{'consensus'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'consensus'}</code>
         {
           ' in the complete program. The exact binomial calculation enumerates possible success counts; the seeded sampler supplies a concrete finite draw. The later functions use the same state/action vocabulary for reward credit and shaping.'
         }
@@ -1070,7 +1157,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          "Width 2 keeps both parents, scores six nodes in total and can select A1, product .57. This constructed improvement comes from preserving a correct branch whose initial score was weak; wider search is not guaranteed to improve a flawed scorer on every tree. Using our supplied continuation-value scores instead of local product scores makes a different decision even at width 1. Those supplied value scores are constructed estimates, not exact averages over this finite tree: B's estimate .2 is wrong because both shown leaves fail. A changed scoring target is not a guarantee of an accurate predictor. The drawing follows literal parent-child edges and labels pruned branches; an unreachable leaf cannot be counted as a generated candidate."
+          "Width 2 keeps both parents, scores six nodes in total and can select A1, product .57. This constructed improvement comes from preserving a correct branch whose initial score was weak; wider search is not guaranteed to improve a flawed scorer on every tree. Using our declared continuation-value scores instead of local product scores makes a different decision even at width 1. Those declared value scores are constructed estimates, not exact averages over this finite tree: B's estimate .2 is wrong because both shown leaves fail. A changed scoring target is not a guarantee of an accurate predictor. The drawing follows literal parent-child edges and labels pruned branches; an unreachable leaf cannot be counted as a generated candidate."
         }
       </Prose>
 
@@ -1078,9 +1165,9 @@ function PRMLesson() {
         {
           'A beam retains up to B partial paths per depth. It expands their children, scores them and keeps the best B under the declared tie rule. Store complete terminal paths separately so a finished solution is not expanded again. Depth zero produces no completed answer. In '
         }
-        <code>{'beam'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'beam'}</code>
         {
-          ', every layer records its scored nodes, kept names and pruned names; the receipt counts actual work.'
+          ', every layer records its scored nodes, kept names and pruned names; the returned record counts actual work.'
         }
       </Prose>
 
@@ -1101,7 +1188,9 @@ function PRMLesson() {
       <Prose>{'For child j with visits nⱼ, return sum Sⱼ and parent visits N:'}</Prose>
 
       <MathBlock>
-        {'\\operatorname{UCT}_j=\\frac{S_j}{n_j}\n+c\\sqrt{\\frac{\\log N}{n_j}},\\qquad n_j>0.'}
+        {
+          '\\begin{gathered}\n\\operatorname{UCT}_j=\\frac{S_j}{n_j}\n+c\\sqrt{\\frac{\\log N}{n_j}},\\qquad n_j>0.\n\\end{gathered}'
+        }
       </MathBlock>
 
       <Prose>
@@ -1134,7 +1223,7 @@ function PRMLesson() {
         }
         <strong>{'advantage'}</strong>
         {
-          " Aμ(s,a)=Qμ(s,a)−Vμ(s) measures the change relative to the completer's expected baseline at that state."
+          " Aμ(s,a) = Qμ(s,a) − Vμ(s) measures the change relative to the completer's expected baseline at that state."
         }
       </Prose>
 
@@ -1153,12 +1242,14 @@ function PRMLesson() {
       </Prose>
 
       <MathBlock>
-        {'V^\\mu(s)=\\sum_a\\mu(a\\mid s)Q^\\mu(s,a),\n\\qquad A^\\mu(s,a)=Q^\\mu(s,a)-V^\\mu(s).'}
+        {
+          '\\begin{gathered}\nV^\\mu(s)=\\sum_a\\mu(a\\mid s)Q^\\mu(s,a),\n\\\\\nA^\\mu(s,a)=Q^\\mu(s,a)-V^\\mu(s).\n\\end{gathered}'
+        }
       </MathBlock>
 
       <Prose>
         {
-          'The parent values are actual probability-weighted averages in this fixture, not independently assigned bars. Changing μ changes those averages. Missing continuations must not be treated as known zero-value actions unless that failure outcome is explicitly part of the environment.'
+          'The parent values are actual probability-weighted averages in this example, not independently assigned bars. Changing μ changes those averages. Missing continuations must not be treated as known zero-value actions unless that failure outcome is explicitly part of the environment.'
         }
       </Prose>
 
@@ -1168,7 +1259,7 @@ function PRMLesson() {
         {
           'A prover can also be stronger through search. An oracle best-of-K completer with independent per-draw success q succeeds with probability '
         }
-        <code>{'1−(1−q)^K'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'1−(1−q)^K'}</code>
         {
           '. This transformation saturates near 1: prefixes whose single-draw values .9 and .95 differ visibly can both become almost certain under a large oracle budget. It changes progress contrasts, costs and which errors the prover distinguishes. A useful prover must supply complementary information; “make it strongest” is not a complete recipe. The oracle assumption itself is unrealistic when a learned selector can misrank successes.'
         }
@@ -1218,7 +1309,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          'Keep the time discount when the objective is a discounted episode return. With action indices starting at 0, Jγ=E[Σⱼγʲrⱼ] gives ∇Jγ=E[Σᵢγⁱ∇logπ(aᵢ|sᵢ)Gᵢ]. The leading γⁱ accounts for when action i occurred; it is not removed merely by rewriting future rewards relative to that action. Our four-leaf terminal example is undiscounted (γ=1), so that factor is 1.'
+          'Keep the time discount when the objective is a discounted episode return. With action indices starting at 0, Jγ=E[Σⱼγʲrⱼ] gives ∇Jγ = E[Σᵢ γⁱ ∇log π(aᵢ|sᵢ) Gᵢ]. The leading γⁱ accounts for when action i occurred; it is not removed merely by rewriting future rewards relative to that action. Our four-leaf terminal example is undiscounted (γ=1), so that factor is 1.'
         }
       </Prose>
 
@@ -1236,13 +1327,13 @@ function PRMLesson() {
         }
         <strong>{'potential-shaped bonus'}</strong>
         {
-          ' is γΦ(next)−Φ(current). With γ=.9, its bonuses are .25, .31 and −.9. Discounting gives .25+.279−.729=−.2. The last negative bonus is essential: omit it and the sum becomes .529.'
+          ' is γΦ(next) − Φ(current). With γ=.9, its bonuses are .25, .31 and −.9. Discounting gives .25+.279−.729=−.2. The last negative bonus is essential: omit it and the sum becomes .529.'
         }
       </Prose>
 
       <MathBlock>
         {
-          'F_i=\\gamma\\Phi(s_{i+1})-\\Phi(s_i),\n\\qquad\\sum_{i=0}^{T-1}\\gamma^iF_i=-\\Phi(s_0)+\\gamma^T\\Phi(s_T).'
+          '\\begin{gathered}\nF_i=\\gamma\\Phi(s_{i+1})-\\Phi(s_i),\n\\\\\n\\sum_{i=0}^{T-1}\\gamma^iF_i=-\\Phi(s_0)+\\gamma^T\\Phi(s_T).\n\\end{gathered}'
         }
       </MathBlock>
 
@@ -1254,13 +1345,13 @@ function PRMLesson() {
 
       <Prose>
         {
-          'The PAV surrogate is a different construction. At a matching current iterate, freeze the old state visitation and prover advantages, then add an action- choice term to the outcome objective:'
+          'The PAV surrogate is a different construction. At a matching current iterate, freeze the old state visitation and prover advantages, then add an action-choice term to the outcome objective:'
         }
       </Prose>
 
       <MathBlock>
         {
-          'J_{\\text{sur}}(\\pi)=J(\\pi)\n+\\alpha\\sum_t\\mathbb E_{s\\sim d_t^{\\pi_{old}}}\n\\mathbb E_{a\\sim\\pi(\\cdot\\mid s)}[A^\\mu(s,a)].'
+          '\\begin{gathered}\nJ_{\\text{sur}}(\\pi)=J(\\pi)\\\\\n+\\alpha\\sum_t\\mathbb E_{s\\sim d_t^{\\pi_{old}}}\n\\mathbb E_{a\\sim\\pi(\\cdot\\mid s)}[A^\\mu(s,a)].\n\\end{gathered}'
         }
       </MathBlock>
 
@@ -1278,7 +1369,15 @@ function PRMLesson() {
 
       <Prose>
         {'The complete '}
-        <code>{'prm_rollouts_rewards.py'}</code>
+        <code>
+          {'prm_'}
+          <wbr />
+          {'rollouts_'}
+          <wbr />
+          {'rewards.'}
+          <wbr />
+          {'py'}
+        </code>
         {
           ' enumerates leaf masses and gradient contributions, checks a state baseline, computes the potential telescope and compares the local own-advantage surrogate with autograd. It does not fit a generator or claim a measured policy improvement.'
         }
@@ -1303,7 +1402,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          'For M boundaries, hidden width d and C classes, head projection costs O(MdC). Trajectory reductions cost O(T) for T steps. Generator decoding, scorer backbone work, checker calls, annotation and search statistics require separate counters. Increasing a rollout budget K increases continuations and checks; it does not create more original prefixes. Shared causal-prefix KV reuse can reduce repeated prefill while retaining corresponding cache memory. Truncation can save computation while removing evidence or targets; report that loss. Use the declared tokenizer for token counts, not a word-count guess.'
+          'For M boundaries, hidden width d and C classes, head projection costs O(MdC). Trajectory reductions cost O(T) for T steps. Generator decoding, scorer backbone work, checker calls, annotation and search statistics require separate counters. Increasing a rollout budget K increases continuations and checks; it does not create more starting prefixes. Shared causal-prefix KV reuse can reduce repeated prefill while retaining corresponding cache memory. Truncation can save computation while removing evidence or targets; report that loss. Use the declared tokenizer for token counts, not a word-count guess.'
         }
       </Prose>
 
@@ -1313,7 +1412,7 @@ function PRMLesson() {
         {
           'Try five concrete failure probes. First, assert the correct final answer after a wrong expansion: the outcome check can pass while the process fails. Second, divide '
         }
-        <code>{'x(x+1)=0'}</code>
+        <code style={{ whiteSpace: 'nowrap' }}>{'x(x+1)=0'}</code>
         {
           ' by x: a response returning only −1 loses solution 0. Third, repeat a valid equation: local validity may remain high while progress vanishes, and a raw dense reward may favour the extra length. Fourth, give a correct answer in a format the parser rejects: a checker failure need not imply a reasoning failure. Fifth, stop annotations after the first error: missing suffix labels must remain unknown rather than invented negatives or positives.'
         }
@@ -1327,7 +1426,7 @@ function PRMLesson() {
 
       <Prose>
         {
-          'Active annotation can prioritize uncertain or disputed examples. The provided priority fixture computes class entropy and adds a declared disagreement bonus, then sorts with a stable index tie-break. It requests labels; it does not convert uncertainty into truth. Selection changes the dataset distribution and deserves its own retained counts and held-out evaluation.'
+          'Active annotation can prioritize uncertain or disputed examples. The provided priority example computes class entropy and adds a declared disagreement bonus, then sorts with a stable index tie-break. It requests labels; it does not convert uncertainty into truth. Selection changes the dataset distribution and deserves its own saved counts and held-out evaluation.'
         }
       </Prose>
 
@@ -1335,9 +1434,13 @@ function PRMLesson() {
         {
           'For the constructed masses (.9,.05,.05), (1/3,1/3,1/3) and (.2,.4,.4), entropy −Σp ln p is about .394, 1.099 and 1.055. Adding a disagreement bonus 1 to only the third case makes it first priority at 2.055. The ranking is a declared annotation heuristic, not a new target. '
         }
-        <code>{'proxy_failures'}</code>
+        <code>
+          {'proxy_'}
+          <wbr />
+          {'failures'}
+        </code>
         {
-          ' separately computes the omitted-root, length-bonus, parser and missing-mask fixtures so the failure objects can be inspected directly.'
+          ' separately computes the omitted-root, length-bonus, parser and missing-mask examples so the failure objects can be inspected directly.'
         }
       </Prose>
 
@@ -1354,26 +1457,36 @@ function PRMLesson() {
         }
       </Prose>
       <section className="prm-practice" data-lesson-exercise>
-        <H3>{'1. Repair a lost solution'}</H3>
+        <H3>{'1. Catch an extraneous root'}</H3>
 
         <Prose>
           {''}
           <strong>{'Task.'}</strong>
           {' A candidate solves '}
-          <code>{'x(x−2)=0'}</code>
+          <code style={{ whiteSpace: 'nowrap' }}>{'√x = x − 2'}</code>
+          {' by squaring both sides, reaches '}
+          <code>{'x² − 5x + 4 = 0'}</code>
           {
-            ' by dividing by x and reports only 2. Where is the error and what can a final-answer checker miss?'
+            ' and reports both of its roots, 1 and 4. Which step needs a check, and what can a final-answer checker miss?'
           }
         </Prose>
         <details>
           <summary>Hint</summary>
-          <Prose>{' Check whether the divisor can be zero.'}</Prose>
+          <Prose>
+            {' Substitute each reported root into the original equation, not into the squared one.'}
+          </Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
+            {' Squaring is a one-way implication: every solution of '}
+            <code style={{ whiteSpace: 'nowrap' }}>{'√x = x − 2'}</code>
             {
-              ' Dividing by x excludes x=0 without justification. The solution set is {0,2}; both satisfy the original equation. A checker accepting one valid root may accept 2 while missing the incomplete set. Label the division under the step rubric and evaluate the completed answer under a set-completeness criterion. These are different checks.'
+              ' also solves the squared equation, but the squared equation also admits solutions of '
+            }
+            <code style={{ whiteSpace: 'nowrap' }}>{'√x = −(x − 2)'}</code>
+            {
+              '. Substitution keeps 4, because √4 = 2 = 4 − 2, and rejects 1, because √1 = 1 while 1 − 2 = −1. The squaring and factoring steps are valid as implications; the invalid step is the conclusion that reports both roots without that check. A checker that accepts any response containing a valid root passes the reported pair; a checker that requires the exact solution set, which is only 4, rejects it. Label the unchecked conclusion under the step rubric and grade the completed answer under a declared set criterion. These are different checks.'
             }
           </Prose>
         </details>
@@ -1402,67 +1515,75 @@ function PRMLesson() {
 
           <Prose>
             {
-              "The statement “all steps so far are valid” is already false after the known invalid third step, regardless of the fourth step's local status. A later repaired answer does not make the historical prefix valid."
+              "The statement “all steps so far are valid” is already false after the known invalid third step, regardless of the fourth step's local status. A later repaired answer does not make the earlier prefix valid."
             }
           </Prose>
         </details>
       </section>
       <section className="prm-practice" data-lesson-exercise>
-        <H3>{'3. Align a longer sequence'}</H3>
+        <H3>{'3. Align three boundaries'}</H3>
 
         <Prose>
           {''}
           <strong>{'Task.'}</strong>
           {' For '}
-          <code>{'Q a SEP b c SEP PAD'}</code>
+          <code>{'Q a SEP b c SEP d SEP EOS PAD'}</code>
           {
-            ', locate class targets and visible prefixes. How would causal LM target alignment differ?'
+            ', locate the class targets and the positions each one can read. Is EOS a boundary? How would causal LM target alignment differ?'
           }
         </Prose>
         <details>
           <summary>Hint</summary>
-          <Prose>{' Count positions from zero and attach the class after its current step.'}</Prose>
+          <Prose>
+            {
+              ' Count positions from zero; a class target sits at the separator that closes its own step.'
+            }
+          </Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
             {
-              ' Separators are at 2 and 5, so there are two eligible class targets. Boundary 2 sees positions 0–2; boundary 5 sees 0–5. PAD at 6 is excluded. Classification labels use logits at positions 2 and 5. A causal LM predicts the next token from each earlier position, pairing logits at t with token target at t+1. Applying that shift to these class labels would misalign the task.'
+              " The positions are Q 0, a 1, SEP 2, b 3, c 4, SEP 5, d 6, SEP 7, EOS 8 and PAD 9. The separators at 2, 5 and 7 carry three class targets: boundary 2 reads positions 0–2, boundary 5 reads 0–5 and boundary 7 reads 0–7. EOS at 8 is a visible token but closes no step, so it gets no class target. PAD at 9 is excluded from attention and from the loss. Classification reads the logits at 2, 5 and 7 with no shift. A causal LM pairs the logit at t with the token at t+1, so position 7 predicts EOS and position 8 would predict PAD, which is masked. Shifting the class labels that way would read them from positions 1, 4 and 6, before each step's separator has been read."
             }
           </Prose>
         </details>
       </section>
       <section className="prm-practice" data-lesson-exercise>
-        <H3>{'4. Reverse the binary gradient'}</H3>
+        <H3>{'4. Reverse a three-class gradient'}</H3>
 
         <Prose>
           {''}
           <strong>{'Task.'}</strong>
           {
-            ' With acceptable probability .25 and target 1, derive the loss and logit derivative. Explain a two-boundary mean and an all-masked update.'
+            " A three-class head assigns (.125,.375,.5), ordered invalid/​neutral/​progress, at a boundary whose target is invalid. Derive the loss and the logit gradient. A second eligible boundary in the same batch has the same masses but a neutral target. Give the two-boundary mean loss and each boundary's gradient after averaging. What happens if both targets are masked?"
           }
         </Prose>
         <details>
           <summary>Hint</summary>
-          <Prose>{' Use −ln p and p−c.'}</Prose>
+          <Prose>
+            {
+              " The loss is −ln of the target class's mass; the gradient is the probability row minus the one-hot target row. A mean over two boundaries divides each boundary's gradient by 2."
+            }
+          </Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
             {
-              ' Loss is ln4≈1.386294; derivative is .25−1=−.75. Descent raises the logit. If two eligible boundary losses are averaged, each logit derivative is divided by 2 before routing through its parameters. If neither boundary is eligible, the denominator is zero and the update is skipped. Do not call that undefined mean a zero loss.'
+              ' With the invalid target, the loss is −ln .125 = ln 8 ≈ 2.079442 and the gradient is (.125−1,.375,.5)=(−.875,.375,.5). Descent raises the invalid logit and lowers the other two. With the neutral target, the loss is −ln .375 ≈ .980829 and the gradient is (.125,−.625,.5). The mean loss is (2.079442+.980829)/2 ≈ 1.530135, and averaging halves each gradient: (−.4375,.1875,.25) and (.0625,−.3125,.25). Each row still sums to zero. If both targets are masked, the denominator is zero and the update is skipped. Do not call that undefined mean a zero loss.'
             }
           </Prose>
         </details>
       </section>
       <section className="prm-practice" data-lesson-exercise>
-        <H3>{'5. Read the neutral simplex'}</H3>
+        <H3>{'5. Read a progress target on the simplex'}</H3>
 
         <Prose>
           {''}
           <strong>{'Task.'}</strong>
           {
-            ' Masses are (.1,.6,.3), ordered invalid/neutral/progress. Compute acceptable and strict-progress scores, then the neutral-target logit gradient.'
+            ' Masses are (.12,.28,.6), ordered invalid/​neutral/​progress, and the target is progress. Compute the acceptable and strict-progress scores, the loss and the logit gradient. Why does this target lower the neutral logit even though the acceptable merge counts neutral mass?'
           }
         </Prose>
         <details>
@@ -1473,7 +1594,7 @@ function PRMLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {
-              ' Acceptable is .6+.3=.9; strict progress is .3. CE gradient is (.1,.6−1,.3)=(.1,−.4,.3). Its components sum to zero. The target raises neutral relative to the other logits without declaring neutral useful progress.'
+              ' Acceptable is .28+.6=.88; strict progress is .6. The loss is −ln .6 ≈ .510826. The CE gradient is (.12,.28,.6−1)=(.12,.28,−.4), and its components sum to zero. Descent raises the progress logit relative to both others, so neutral falls too. Under a three-class target, neutral is its own class; the acceptable merge is a later reading of the probabilities, not part of this loss.'
             }
           </Prose>
         </details>
@@ -1484,7 +1605,7 @@ function PRMLesson() {
         <Prose>
           {''}
           <strong>{'Task.'}</strong>
-          {' Compare A=(.8,.8) with B=(.9,.9,.9,.9). Add one .9 step to B.'}
+          {' Compare A=(.7,.7) with B=(.8,.8,.8). Add one .8 step to B.'}
         </Prose>
         <details>
           <summary>Hint</summary>
@@ -1494,30 +1615,34 @@ function PRMLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {
-              " A's product is .64; B's four-step product is .6561, so B initially wins. Five steps give .59049, so A wins. Minimum/mean remain .8 versus .9 and still prefer B. Log-product has the product ordering. The reversal reflects the reduction's length sensitivity, not a newly observed invalid step."
+              " A's product is .49; B's three-step product is .512, so B initially wins. Four steps give .4096, so A wins. Minimum/mean remain .7 versus .8 and still prefer B. Log-product has the product ordering. The reversal reflects the reduction's length sensitivity, not a newly observed invalid step."
             }
           </Prose>
         </details>
       </section>
       <section className="prm-practice" data-lesson-exercise>
-        <H3>{'7. Interpret two successes'}</H3>
+        <H3>{'7. Interpret seven successes'}</H3>
 
         <Prose>
           {''}
           <strong>{'Task.'}</strong>
           {
-            ' Two of six completer draws succeed. Give HE and SE. What does a zero budget mean, and can a wrong prefix still get a positive estimate?'
+            ' A completer runs 20 draws from one prefix, and 7 succeed. Give HE, SE and the plug-in variance of SE. What would HE and SE have been if only the first five draws, all failures, had been run? What does a zero budget mean? The 20 draws come from four decoding streams that share early tokens: does the variance formula still hold? Can a wrong prefix still get a positive estimate?'
           }
         </Prose>
         <details>
           <summary>Hint</summary>
-          <Prose>{' The checker grades the continued answer, not every prior step.'}</Prose>
+          <Prose>
+            {
+              ' The checker grades the continued answer, not every prior step. The binomial variance assumes independent draws.'
+            }
+          </Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
             {
-              ' HE=1 and SE=2/6=1/3. At K=0 both are unknown. A completer may repair the prefix and then pass the checker, so positive future-success evidence does not prove earlier local validity. Under independent draws with true value V, the soft variance is V(1−V)/6; substituting 1/3 is only a plug-in estimate, not knowledge of V.'
+              ' With K=20 and k=7, HE=1 and SE=7/20=.35. The plug-in variance .35×.65/20=.011375 substitutes the estimate for the unknown V; it is not knowledge of V. With K=5 and k=0, HE=0 and SE=0, so the hard label changes with the budget alone. At K=0 both are unknown. Draws that share early tokens are correlated, so V(1−V)/K understates the sampling variance: there are effectively fewer than 20 independent draws. A completer may repair a wrong prefix and then pass the checker, so positive future-success evidence does not prove earlier local validity.'
             }
           </Prose>
         </details>
@@ -1529,7 +1654,7 @@ function PRMLesson() {
           {''}
           <strong>{'Task.'}</strong>
           {
-            ' Error localization is 2/5; all-correct detection is 3/4. Compute the ProcessBench-style harmonic metric and handle an absent group.'
+            ' Error localization is 3/7; all-correct detection is 5/6. Compute the ProcessBench-style harmonic metric and handle an absent group.'
           }
         </Prose>
         <details>
@@ -1540,7 +1665,7 @@ function PRMLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {
-              ' H=2×(2/5)×(3/4)/((2/5)+(3/4))=12/23≈.521739. This combines two group accuracies, not standard binary precision and recall. If either group has zero cases, its accuracy and H are undefined. Report counts rather than borrowing a score from final-answer selection.'
+              ' H = 2×(3/7)×(5/6) / ((3/7) + (5/6)) = 30/53 ≈ .566038. This combines two group accuracies, not standard binary precision and recall. If either group has zero cases, its accuracy and H are undefined. Report counts rather than borrowing a score from final-answer selection.'
             }
           </Prose>
         </details>
@@ -1592,57 +1717,65 @@ function PRMLesson() {
         </details>
       </section>
       <section className="prm-practice" data-lesson-exercise>
-        <H3>{'11. Enumerate new policy credit'}</H3>
-
-        <Prose>
-          {''}
-          <strong>{'Task.'}</strong>
-          {' Use q=.5,pA=.9,pB=.1. Derive expected return and three logit gradients.'}
-        </Prose>
-        <details>
-          <summary>Hint</summary>
-          <Prose>{' Differentiate probabilities through their own sigmoid logits.'}</Prose>
-        </details>
-        <details>
-          <summary>Worked solution</summary>
-          <Prose>
-            {
-              ' Leaf masses are .45,.05,.05,.45; successful mass is .5. The q-logit derivative is q(1−q)(pA−pB)=.25×.8=.2. The pA-logit derivative is q pA(1−pA)=.5×.9×.1=.045; the pB derivative is (1−q)pB(1−pB)=.045. A state-only baseline contributes zero expected action score. A common terminal return supplies distinct action derivatives, not identical updates.'
-            }
-          </Prose>
-        </details>
-      </section>
-      <section className="prm-practice" data-lesson-exercise>
-        <H3>{'12. Keep the terminal shaping term'}</H3>
+        <H3>{'11. Enumerate credit with three first actions'}</H3>
 
         <Prose>
           {''}
           <strong>{'Task.'}</strong>
           {
-            ' Potentials are (.4,.6,0), γ=1. Derive the bonuses and compare raw +.1 rewards on two-step and four-step equally correct paths.'
+            ' The first action chooses A, B or C with softmax probabilities (.5,.3,.2) from three root logits. Success after each has its own sigmoid logit, with success probabilities pA=.92, pB=.38 and pC=.12. Derive the six leaf masses, the expected return, the three root-logit gradients and the three success-logit gradients.'
           }
         </Prose>
         <details>
           <summary>Hint</summary>
-          <Prose>{' Include the transition into the terminal state.'}</Prose>
+          <Prose>
+            {
+              ' The derivative of π(Y) with respect to root logit X is π(Y)·(1[X=Y] − π(X)). A sigmoid probability p has logit derivative p(1−p).'
+            }
+          </Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
             {
-              ' Potential bonuses are +.2 and −.6, totaling −.4. Omitting the last gives +.2 and changes the objective. With fixed initial state and zero terminal potential, the full total is an action-independent constant. Raw local rewards instead add .2 versus .4, favouring the longer path. That raw length incentive is outside the potential guarantee.'
+              ' The leaf masses are .46 and .04 after A, .114 and .186 after B, and .024 and .176 after C (success, then failure). The expected return is J=.46+.114+.024=.598. Summing pY π(Y)·(1[X=Y] − π(X)) over Y gives the root-logit gradient π(X)⁠(pX⁠−⁠J): .5×.322=.161 for A, .3×(−.218)=−.0654 for B and .2×(−.478)=−.0956 for C. They sum to zero, because adding one constant to all three root logits changes no probability. The success-logit gradients are π(X)pX(1−pX): .5×.92×.08=.0368, .3×.38×.62=.07068 and .2×.12×.88=.02112. A state-only baseline contributes zero expected action score. A common terminal return supplies distinct action derivatives, not identical updates.'
             }
           </Prose>
         </details>
       </section>
       <section className="prm-practice" data-lesson-exercise>
-        <H3>{'13. Extract a new sibling safely'}</H3>
+        <H3>{'12. Keep the terminal shaping term over four actions'}</H3>
 
         <Prose>
           {''}
           <strong>{'Task.'}</strong>
           {
-            " Choose a retained record other than record 0. Print one sibling step's source addresses and prefixes, then test the continuation and split invariants."
+            ' Potentials along a four-action episode are (.3,.5,.8,.4,0), with γ=.8 and zero terminal potential. Derive the four bonuses, their discounted sum and the sum when the last transition is omitted. Then compare raw +.05 rewards per valid step, discounted with the same γ, on equally correct three-step and six-step paths.'
+          }
+        </Prose>
+        <details>
+          <summary>Hint</summary>
+          <Prose>
+            {' Include the transition into the terminal state. The telescope gives −Φ(s₀)+γ⁴Φ(s₄).'}
+          </Prose>
+        </details>
+        <details>
+          <summary>Worked solution</summary>
+          <Prose>
+            {
+              ' The bonuses γΦ(next) − Φ(current) are .1, .14, −.48 and −.4. Discounting gives .1 + .112 − .3072 − .2048 = −.3, which equals −Φ(s₀) + γ⁴×0 = −.3. Omitting the last term leaves −.0952 and changes the objective. With a fixed initial state and zero terminal potential, the full total is an action-independent constant. The raw rewards give .05 × (1 + .8 + .64) = .122 for three steps and .05 × (1 + .8 + .64 + .512 + .4096 + .32768) = .184464 for six, so the longer path still collects more. Discounting shrinks that length incentive but does not remove it, and it lies outside the potential guarantee.'
+            }
+          </Prose>
+        </details>
+      </section>
+      <section className="prm-practice" data-lesson-exercise>
+        <H3>{'13. Extract another sibling safely'}</H3>
+
+        <Prose>
+          {''}
+          <strong>{'Task.'}</strong>
+          {
+            " Choose a bundled record other than records 0 and 156, which the drawing in section 2 shows. Print one sibling step's source addresses and prefixes, then test the continuation and split invariants."
           }
         </Prose>
         <details>
@@ -1653,13 +1786,19 @@ function PRMLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {' Run '}
-            <code>{'prm_records.py'}</code>
-            {' on the supplied files and inspect examples sharing source record/step. Their '}
-            <code>{'prefix_steps'}</code>
+            <code>
+              {'prm_'}
+              <wbr />
+              {'records.'}
+              <wbr />
+              {'py'}
+            </code>
+            {' on the bundled files and inspect examples sharing source record/step. Their '}
+            <code style={{ whiteSpace: 'nowrap' }}>{'prefix_steps'}</code>
             {
               ' arrays must be identical; their current text and alternative index can differ. For a subsequent step, the appended text must equal the preceding chosen completion, not the full alternative list. Compare the three selected '
             }
-            <code>{'problem_id'}</code>
+            <code style={{ whiteSpace: 'nowrap' }}>{'problem_id'}</code>
             {
               ' sets: all pairwise intersections must be empty. The program retains the exact tuples, source addresses and hashes needed to assert these properties. A first-error suffix or missing continuation must not acquire an invented label.'
             }
@@ -1667,11 +1806,23 @@ function PRMLesson() {
 
           <Prose>
             {
-              'As a concrete new record, upstream-test record 156, step 5 has four retained sibling alternatives (indices 0–3). Each has the same five earlier chosen steps and each has upstream rating −1, mapped to class 0. One writes '
+              'As a concrete record that the section 2 drawing does not show, upstream-test record 106, step 3 has five sibling alternatives (indices 0–4). Each shares the same three earlier chosen steps, ending with '
             }
-            <code>{'a⁴+b⁸=(a⁴+a⁴+b⁸+b⁸)/4'}</code>
+            <code style={{ whiteSpace: 'nowrap' }}>{'kx=(x+2)²'}</code>
             {
-              ', which halves the claimed sum. The other alternatives do not become its continuation. Their source addresses and shared prefix provide a direct test case; the absence of a subsequent chosen continuation must not be repaired by guessing from those siblings.'
+              '. Their upstream ratings are −1, 0, 0, −1 and +1, mapped to classes 0, 1, 1, 0 and 2. Alternative 0 writes '
+            }
+            <code>
+              {'x²+('}
+              <wbr />
+              {'4−2k)x+4=0'}
+            </code>
+            {', but expanding gives '}
+            <code style={{ whiteSpace: 'nowrap' }}>{'x²+(4−k)x+4=0'}</code>
+            {', so its coefficient is wrong; alternative 1 rearranges to '}
+            <code style={{ whiteSpace: 'nowrap' }}>{'kx−x²−4x−4=0'}</code>
+            {
+              ', which is correct, and is rated neutral. No later step of this record is among the selected examples, so it offers no chosen continuation to test: the siblings must not be concatenated, and the missing continuation must not be repaired by guessing from them.'
             }
           </Prose>
         </details>
@@ -1696,7 +1847,7 @@ function PRMLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {
-              " Keep one fixed candidate pool per new problem and record the selected answer's checker result and oracle pool coverage. Separately evaluate fully labelled erroneous/all-correct traces with a validation-fixed threshold and report exact first-error accuracy, all-correct accuracy and their harmonic mean. Report boundary CE/Brier and accepted-case coverage when abstaining. Include wrong-process/right-answer, valid-then-failed, unusual-length and new-generator cases. Compare declared reductions and an outcome scorer under the same generator/candidate/checker budgets. Count scorer tokens, boundary targets and checker calls separately. Good answer selection may rely on a different signal from accurate process localization; the results need not agree."
+              " Keep one fixed candidate pool per new problem and record the selected answer's checker result and oracle pool coverage. Separately evaluate fully labelled erroneous/all-correct traces with a validation-fixed threshold and report exact first-error accuracy, all-correct accuracy and their harmonic mean. Report boundary CE/Brier and accepted-case coverage when abstaining. Include wrong-process/right-answer, valid-then-failed, unusual-length and new-generator cases. Compare declared reductions and an outcome scorer under the same generator/​candidate/​checker budgets. Count scorer tokens, boundary targets and checker calls separately. Good answer selection may rely on a different signal from accurate process localization; the results need not agree."
             }
           </Prose>
         </details>

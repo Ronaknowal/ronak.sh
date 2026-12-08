@@ -1,4 +1,4 @@
-"""Analyze retained decoding outputs without a model or a new generation.
+"""Analyze saved decoding outputs without loading a model or generating text.
 
 python analyze_outputs.py --count study-count --native study-native --output observations.json
 Metrics concern each model's own tokenization; NLL is never compared across vocabularies.
@@ -42,7 +42,7 @@ def load_completed(directory, eos_id):
     for filename, expected in completion["records"].items():
         path = directory / filename
         if file_hash(path) != expected:
-            raise ValueError(f"Retained row changed: {filename}")
+            raise ValueError(f"Saved row changed: {filename}")
         records.append(summarize(json.loads(path.read_text(encoding="utf-8")), eos_id))
     return records
 

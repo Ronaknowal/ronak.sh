@@ -1,0 +1,75 @@
+{
+ "results": {
+  "p1_iid": 0.92673,
+  "p1 unreachable in D04": true,
+  "p1 answer not in body": true,
+  "p3_keys": [
+   "3/2",
+   "3/2",
+   "3/2",
+   "3/2",
+   null,
+   null,
+   "7/2"
+  ],
+  "p3 groups": true,
+  "p3 plurality 3/2": true,
+  "p5": {
+   "best": "9",
+   "weighted": "12",
+   "mean": "9"
+  },
+  "p5 answers": true,
+  "p7": {
+   "depth1_scored": 3,
+   "depth2_scored": 7,
+   "selected": "R1",
+   "product": 0.42
+  },
+  "p7 selection": true,
+  "p7 not in body": true,
+  "p13": [
+   [
+    1.15,
+    [
+     1,
+     1
+    ]
+   ],
+   [
+    1.0,
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    1.25,
+    [
+     0,
+     2
+    ]
+   ]
+  ],
+  "p13 answers": true,
+  "p13 answers unreachable in D17": true,
+  "p15 not in body": true,
+  "p10": "17/24",
+  "p10 value": true,
+  "program outputs omit 0.92673": true,
+  "program outputs omit \"3/2\"": true,
+  "program outputs omit \"7/2\"": true,
+  "program outputs omit 1.15": true,
+  "program outputs omit 1.25": true,
+  "program outputs omit 240": true,
+  "program outputs omit 190": true,
+  "program outputs omit 17/24": true,
+  "program outputs omit 0.70833": true,
+  "verify_finite.py omits 6/4": true,
+  "verify_finite.py omits 3/2": true,
+  "verify_finite.py omits 7/2": true,
+  "verify_finite.py omits \"12\"": true,
+  "verify_finite.py omits .45": true
+ },
+ "failures": []
+}

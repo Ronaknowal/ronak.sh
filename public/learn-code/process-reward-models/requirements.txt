@@ -1,4 +1,6 @@
-# Actual tested CPU framework versions. No pretrained model download is required.
+# CPU versions used for the study, Torch and Transformers runs. prm_contracts.py and
+# prm_rollouts_rewards.py were last run with numpy 2.4.4 and torch 2.6.0.
+# No pretrained model download is required.
 numpy==2.3.5
 torch==2.14.0
 transformers==5.17.0

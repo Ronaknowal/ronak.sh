@@ -37,7 +37,7 @@ def allocation(lengths, layers, element_bytes=2, capacity=None, block_size=4):
 def per_device(layers, head_ownership, element_bytes, total_tokens):
     """head_ownership[device][layer] is an explicit integer head count.
 
-    Counts can sum to more than the original KV heads when deployment replicates
+    Counts can sum to more than the model's KV heads when deployment replicates
     a shared head. There is deliberately no automatic division by GPU count.
     """
     if total_tokens < 0 or any(len(row) != len(layers) for row in head_ownership):
@@ -74,11 +74,9 @@ def examples():
     assert sum(two_devices) == global_bytes
     mqa = [(1, 128, 128)] * 80
     replicated = per_device(mqa, [[1]*80, [1]*80], 2, 8192)
-    practice = allocation([5, 9], [(2, 8, 8)] * 4, 2, block_size=4)
-    assert practice["live_bytes"] == 3584 and practice["paged_bytes"] == 5120
     return {"array_payload_bytes": actual,
             "ragged_example": allocation([3, 5, 8], [(2, 8, 8)] * 4),
-            "practice": practice, "global_bytes": global_bytes,
+            "global_bytes": global_bytes,
             "global_decimal_GB": global_bytes / 10**9, "global_GiB": global_bytes / 2**30,
             "two_device_shards": two_devices, "mqa_replicated_each_device": replicated,
             "constructed_budget": request_capacity(24*2**30, 14*2**30, 2*2**30, 2**30, global_bytes)}

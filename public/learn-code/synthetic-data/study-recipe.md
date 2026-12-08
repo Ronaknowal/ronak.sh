@@ -1,10 +1,10 @@
 # Fixed generation and student recipe
 
 The recipe was fixed before generation and fitting. Generation, rejected text,
-weak outputs and all final seed results are retained. No output was regenerated
-because it was unattractive.
+weak outputs and all final seed results are kept. Every output stands as it
+was first generated.
 
-Use the supplied Alice files. Exclude only whitespace/asterisk-only source rows,
+Use the included Alice files. Exclude only whitespace/asterisk-only source rows,
 retaining their IDs in the exclusion ledger: 17 training prose records and four
 held-out prose records remain. Held-out records never supply teacher prompts.
 Each training record receives one plain rewrite prompt and one question/answer

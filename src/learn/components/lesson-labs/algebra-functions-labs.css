@@ -636,3 +636,5 @@
     font-size: .85em;
   }
 }
+/* Narrow-viewport containment */
+.algebra-lesson p, .algebra-lesson li { overflow-wrap: break-word; }

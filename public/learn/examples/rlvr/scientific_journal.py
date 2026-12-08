@@ -1,7 +1,7 @@
 """Durable append-only observations and one coherent latest private checkpoint.
 
 The log never replaces an observed event. The latest checkpoint is a rolling
-state file for a separately reviewed continuation; it does not replay a stage.
+state file for inspecting or continuing a run; it does not replay a stage.
 """
 
 import hashlib

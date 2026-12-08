@@ -1,20 +1,42 @@
 // Generated from the accepted complete manuscript by scripts/render-synthetic-data.mjs.
 import { Prose, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock as SharedMath } from '../../components/content/Math.jsx';
-import { NeuralTable } from '../../components/lesson-labs/NeuralLessonElements.jsx';
+import { useLayoutEffect, useRef } from 'react';
+// Imported for its stylesheet: .neural-equation keeps its spacing and overflow rule.
+import '../../components/lesson-labs/NeuralLessonElements.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
-import SyntheticFigure from '../../components/lesson-labs/SyntheticDataFlow.jsx';
+import SyntheticFigure, { SyntheticTable } from '../../components/lesson-labs/SyntheticDataFlow.jsx';
 import '../../components/lesson-labs/lesson-flow.css';
-const MathBlock = ({ children }) => (
-  <div
-    className="synthetic-equation"
-    role="region"
-    tabIndex={0}
-    aria-label="Synthetic data relationship"
-  >
-    <SharedMath>{children}</SharedMath>
-  </div>
-);
+// A display equation scales down to the column width instead of scrolling sideways.
+function MathBlock({ children }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element || typeof ResizeObserver === 'undefined') return undefined;
+    const fit = () => {
+      element.style.setProperty('--synthetic-fit', '1');
+      const need = element.scrollWidth,
+        have = element.clientWidth;
+      const scale = need > have + 1 ? Math.max(0.45, Math.floor((have / need) * 100) / 100) : 1;
+      element.style.setProperty('--synthetic-fit', String(scale));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      className="synthetic-equation"
+      role="region"
+      tabIndex={0}
+      aria-label="Synthetic data relationship"
+    >
+      <SharedMath>{children}</SharedMath>
+    </div>
+  );
+}
 const Program = ({ file }) => (
   <RemoteCodeBlock source={`/learn-code/synthetic-data/${file}`} filename={file} />
 );
@@ -217,7 +239,7 @@ export default {
 
       <div className="neural-equation">
         <MathBlock>
-          {'p_T(i)=\\frac{\\exp((z_i-m)/T)}{\\sum_j\\exp((z_j-m)/T)},\\qquad m=\\max_j z_j.'}
+          {'\\begin{gathered}p_T(i)=\\frac{\\exp((z_i-m)/T)}{\\sum_j\\exp((z_j-m)/T)},\\\\ m=\\max_j z_j.\\end{gathered}'}
         </MathBlock>
       </div>
 
@@ -251,9 +273,9 @@ export default {
 
       <Prose>
         {
-          'Draw u uniformly from [0, 1). Token i owns the interval between the preceding cumulative mass and its own cumulative mass. With[.6875, .3125, 0, 0], u=.5 selects ID 0 and u=.8 selects ID 1. A zero-mass token owns no interval. Using '
+          'Draw u uniformly from [0, 1). Token i owns the interval between the preceding cumulative mass and its own cumulative mass. With [.6875, .3125, 0, 0], u=.5 selects ID 0 and u=.8 selects ID 1. A zero-mass token owns no interval. Using '
         }
-        <code>{'searchsorted(..., side="right")'}</code>
+        <code>{'searchsorted('}<wbr />{'..., side="right")'}</code>
         {' makes an exact boundary belong to the next nonempty interval.'}
       </Prose>
 
@@ -281,7 +303,7 @@ export default {
 
       <Prose>
         {'Download '}
-        <a href={'/learn-code/synthetic-data/synthetic_sampling.py'}>{'synthetic_sampling.py'}</a>
+        <a href={'/learn-code/synthetic-data/synthetic_sampling.py'}>{'synthetic_'}<wbr />{'sampling.py'}</a>
         {'.'}
       </Prose>
 
@@ -299,7 +321,7 @@ export default {
         {' supplies the small lookup generator. Run '}
         <code>{'python synthetic_sampling.py'}</code>
         {
-          ' with NumPy installed. Its first nucleus is [.6875, .3125, 0, 0] and the trace terminates at EOS after IDs[1, 3].'
+          ' with NumPy installed. Its first nucleus is [.6875, .3125, 0, 0] and the trace terminates at EOS after IDs [1, 3].'
         }
       </Prose>
 
@@ -334,7 +356,7 @@ export default {
       <Prose>
         {'Download '}
         <a href={'/learn-code/synthetic-data/synthetic_verification.py'}>
-          {'synthetic_verification.py'}
+          {'synthetic_'}<wbr />{'verification.py'}
         </a>
         {'.'}
       </Prose>
@@ -422,7 +444,7 @@ export default {
 
       <div className="neural-equation">
         <MathBlock>
-          {'Z=cr+(1-c)f,\\qquad\nP(\\mathrm{correct}\\mid\\mathrm{keep})=\\frac{cr}{Z}\\quad(Z>0).'}
+          {'\\begin{gathered}Z=cr+(1-c)f,\\\\\nP(\\mathrm{correct}\\mid\\mathrm{keep})=\\frac{cr}{Z}\\quad(Z>0).\\end{gathered}'}
         </MathBlock>
       </div>
 
@@ -450,13 +472,13 @@ export default {
 
       <div className="neural-equation">
         <MathBlock>
-          {"q_{\\mathrm{keep}}(y)=\\frac{q(y)a(y)}{\\sum_{y'}q(y')a(y')},\\qquad Z>0."}
+          {"\\begin{gathered}q_{\\mathrm{keep}}(y)=\\frac{q(y)a(y)}{\\sum_{y'}q(y')a(y')},\\\\ Z>0.\\end{gathered}"}
         </MathBlock>
       </div>
 
       <Prose>
         {
-          'For categories with q=[.6, .3, .1] and a=[1, .5, 0], products are [.6, .15, 0], Z=.75 and the retained distribution is [.8, .2, 0]. The third category has disappeared. This may be desirable if it represents invalid records, or harmful if it represents a valid minority style the checker dislikes. High aggregate precision alone cannot distinguish those cases.'
+          'For categories with q = [.6, .3, .1] and a = [1, .5, 0], products are [.6, .15, 0], Z = .75 and the retained distribution is [.8, .2, 0]. The third category has disappeared. This may be desirable if it represents invalid records, or harmful if it represents a valid minority style the checker dislikes. High aggregate precision alone cannot distinguish those cases.'
         }
       </Prose>
 
@@ -538,8 +560,12 @@ export default {
           "If records are equally weighted, family A's three rewrites receive weight .75 and family B's one rewrite receives .25. An "
         }
         <strong>{'effective family count'}</strong>
+        {' is '}
+        <InlineMath>{'1/\\sum_f w_f^2'}</InlineMath>
+        {', where '}
+        <InlineMath>{'w_f'}</InlineMath>
         {
-          ' is 1/Σ_f w_f². It equals 1/(.75²+.25²)=1.6 here. With equal family weights it would be 2. It summarizes concentration over defined families, not semantic diversity or a number of independent scientific observations.'
+          ' is the weight of family f. It equals 1/(.75²+.25²)=1.6 here. With equal family weights it would be 2. It summarizes concentration over defined families, not semantic diversity or a number of independent scientific observations.'
         }
       </Prose>
 
@@ -551,7 +577,7 @@ export default {
 
       <Prose>
         {'Download '}
-        <a href={'/learn-code/synthetic-data/synthetic_corpus.py'}>{'synthetic_corpus.py'}</a>
+        <a href={'/learn-code/synthetic-data/synthetic_corpus.py'}>{'synthetic_'}<wbr />{'corpus.py'}</a>
         {'.'}
       </Prose>
 
@@ -634,7 +660,7 @@ export default {
       <div className="neural-equation">
         <MathBlock>
           {
-            'L(\\theta)=-\\frac{1}{BC}\\sum_{n=1}^{B}\\sum_{t=1}^{C}\n\\log p_\\theta(b_{n,t+1}\\mid b_{n,1:t}),\\qquad B=16,\\ C=32.'
+            '\\begin{gathered}L(\\theta)=-\\frac{1}{BC}\\sum_{n=1}^{B}\\sum_{t=1}^{C}\n\\log p_\\theta(b_{n,t+1}\\mid b_{n,1:t}),\\\\ B=16,\\ C=32.\\end{gathered}'
           }
         </MathBlock>
       </div>
@@ -661,7 +687,7 @@ export default {
         {"PyTorch's "}
         <code>{'cross_entropy'}</code>
         {
-          ' receives logits shaped (512,256) and target IDs shaped (512). The default mean reduction divides by 512, matching the equation. Equivalently, apply '
+          ' receives logits shaped (512, 256) and target IDs shaped (512). The default mean reduction divides by 512, matching the equation. Equivalently, apply '
         }
         <code>{'log_softmax'}</code>
         {
@@ -671,7 +697,7 @@ export default {
 
       <Prose>
         {'Download '}
-        <a href={'/learn-code/synthetic-data/synthetic_library.py'}>{'synthetic_library.py'}</a>
+        <a href={'/learn-code/synthetic-data/synthetic_library.py'}>{'synthetic_'}<wbr />{'library.py'}</a>
         {'.'}
       </Prose>
 
@@ -679,9 +705,9 @@ export default {
 
       <Prose>
         {"It compares scratch temperature/top-p with Transformers' actual "}
-        <code>{'TemperatureLogitsWarper'}</code>
+        <code>{'Temperature'}<wbr />{'Logits'}<wbr />{'Warper'}</code>
         {' and '}
-        <code>{'TopPLogitsWarper'}</code>
+        <code>{'TopP'}<wbr />{'Logits'}<wbr />{'Warper'}</code>
         {
           ', then compares the explicit loss with PyTorch. The inputs and conventions are matched. Separate random number generators are not expected to produce identical token sequences merely because they sample the same distribution.'
         }
@@ -695,7 +721,7 @@ export default {
         }
         <code>{'python synthetic_library.py'}</code>
         {
-          ' with the pinned requirements supplied in the file index. Later experiments use this same ordinary library route for the actual student update.'
+          ' with the pinned requirements listed in the file index. Later experiments use this same ordinary library route for the actual student update.'
         }
       </Prose>
 
@@ -712,13 +738,13 @@ export default {
         {"Our source is Lewis Carroll's public-domain "}
         <strong>{"Alice's Adventures in Wonderland"}</strong>
         {
-          '. We reuse the actual text files supplied in Causal Language Modeling, so the new operation is corpus generation rather than an unrelated dataset change. These are literary paragraphs with long sentences and narrative details; a small generator may struggle to preserve them.'
+          '. We reuse the actual text files used in Causal Language Modeling, so the new operation is corpus generation rather than an unrelated dataset change. These are literary paragraphs with long sentences and narrative details; a small generator may struggle to preserve them.'
         }
       </Prose>
 
       <Prose>
         {
-          'The supplied training and held-out files contain 18 and 6 rows respectively. Three rows are decorative asterisms, including one exact cross-split duplicate. The rule fixed before generation excludes whitespace/asterisk-only rows and retains them in an exclusion ledger. This leaves 17 training prose records and 4 later held-out prose records. No held-out paragraph supplies a generation prompt. The paragraphs still share a book, author and characters, and the teacher could have encountered the book in its original training.'
+          'The included training and held-out files contain 18 and 6 rows respectively. Three rows are decorative asterisms, including one exact cross-split duplicate. The rule fixed before generation excludes whitespace/asterisk-only rows and retains them in an exclusion ledger. This leaves 17 training prose records and 4 later held-out prose records. No held-out paragraph supplies a generation prompt. The paragraphs still share a book, author and characters, and the teacher could have encountered the book in its original training.'
         }
       </Prose>
 
@@ -729,7 +755,7 @@ export default {
         <code>{'google/flan-t5-small'}</code>
         {' at revision '}
         <code>{'0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab'}</code>
-        {', with 76,961, 152 loaded parameters. It is an '}
+        {', with 76,961,152 loaded parameters. It is an '}
         <strong>{'encoder-decoder'}</strong>
         {
           ' model: the encoder reads the prompt, and the decoder predicts its output while attending to the encoded prompt and its own earlier output. This differs from simply appending a prompt to a decoder-only model. We use the existing pretrained checkpoint in evaluation/inference mode; no teacher weight is updated.'
@@ -754,7 +780,7 @@ export default {
 
       <Prose>
         {'Download '}
-        <a href={'/learn-code/synthetic-data/synthetic_generate.py'}>{'synthetic_generate.py'}</a>
+        <a href={'/learn-code/synthetic-data/synthetic_generate.py'}>{'synthetic_'}<wbr />{'generate.py'}</a>
         {'.'}
       </Prose>
 
@@ -784,14 +810,14 @@ export default {
         }
         <a href={'/learn-code/synthetic-data/requirements.txt'}>{'requirements.txt'}</a>
         {
-          '. The tested snapshot uses NumPy 2.5.3, PyTorch 2.14, Transformers 5.17, Tokenizers .23.2 and SentencePiece .2.1. A suitable CPU PyTorch wheel is enough. Read '
+          '. The tested snapshot uses NumPy 2.5.3, PyTorch 2.14, Transformers 5.17, Tokenizers 0.23.2 (installed with Transformers) and SentencePiece 0.2.1. A suitable CPU PyTorch wheel is enough. Read '
         }
         <a href={'/learn-code/synthetic-data/README.md'}>{'README.md'}</a>
         {' for the complete commands.'}
       </Prose>
 
       <Prose>
-        {'To inspect the retained run, use '}
+        {'To inspect the saved run, use '}
         <code>{'candidates.json'}</code>
         {'; no generation is needed. To execute a separate run, choose a new filename:'}
       </Prose>
@@ -804,7 +830,7 @@ export default {
         {'The first invocation may acquire the pinned model. '}
         <code>{'--local-only'}</code>
         {
-          ' reuses a populated cache and fails if required files are missing. The model has its own Apache-2.0 license; the source-text provenance travels with the text. Exclusive output creation prevents overwriting the supplied candidate file. A failed execution is a failed execution, not permission to silently regenerate a nicer candidate.'
+          ' reuses a populated cache and fails if required files are missing. The model has its own Apache-2.0 license; the source-text provenance travels with the text. Exclusive output creation prevents overwriting the included candidate file. A failed execution is a failed execution, not permission to silently regenerate a nicer candidate.'
         }
       </Prose>
 
@@ -883,13 +909,13 @@ export default {
 
       <Prose>
         {
-          'Every run makes 300 updates of 16 windows, with AdamW learning rate .003, weight decay .01 and gradient-norm cap 1. Dropout is zero. Seeds are 17, 29 and 43, paired across conditions. Evaluations at updates 0,100 and 200 are diagnostics; update 300 was selected as the comparison point before any results existed. Each evaluation sums 1,862 held-out next-byte targets.'
+          'Every run makes 300 updates of 16 windows, with AdamW learning rate .003, weight decay .01 and gradient-norm cap 1. Dropout is zero. Seeds are 17, 29 and 43, paired across conditions. Evaluations at updates 0, 100 and 200 are diagnostics; update 300 was selected as the comparison point before any results existed. Each evaluation sums 1,862 held-out next-byte targets.'
         }
       </Prose>
 
       <Prose>
         {'Download '}
-        <a href={'/learn-code/synthetic-data/synthetic_student.py'}>{'synthetic_student.py'}</a>
+        <a href={'/learn-code/synthetic-data/synthetic_student.py'}>{'synthetic_'}<wbr />{'student.py'}</a>
         {'.'}
       </Prose>
 
@@ -917,7 +943,7 @@ export default {
         {'Run '}
         <code>{'python synthetic_student.py --candidates candidates.json --output my-study'}</code>
         {
-          ' to execute a new, separately named study. The output directory must not already exist. To inspect our results, open the supplied '
+          ' to execute a new, separately named study. The output directory must not already exist. To inspect our results, open the included '
         }
         <code>{'study.json'}</code>
         {
@@ -931,9 +957,9 @@ export default {
         {'Lower byte NLL is better for this prediction task. The final measured results are:'}
       </Prose>
 
-      <NeuralTable
-        caption={'9. Measure the resulting student'}
-        headers={[
+      <SyntheticTable
+        label="Final held-out byte NLL for each paired seed"
+        heads={[
           <>{'Seed'}</>,
           <>{'Raw and exact-copy byte NLL'}</>,
           <>{'Generated-mixture byte NLL'}</>,
@@ -974,7 +1000,7 @@ export default {
 
       <Prose>
         {
-          'Generation also cost work: the 34 recorded calls took about 48.4 seconds in total on this CPU, excluding model loading. Student timings in the retained results include diagnostic evaluation, and these small timings are sensitive to other work on the machine. They are provenance, not a claimed hardware speedup. Any efficiency study must account for source preparation, generation, selection, training and evaluation together.'
+          'Generation also cost work: the 34 recorded calls took about 48.4 seconds in total on this CPU, excluding model loading. Student timings in the saved results include diagnostic evaluation, and these small timings are sensitive to other work on the machine. They are provenance, not a claimed hardware speedup. Any efficiency study must account for source preparation, generation, selection, training and evaluation together.'
         }
       </Prose>
 
@@ -1022,7 +1048,7 @@ export default {
       <div className="neural-equation">
         <MathBlock>
           {
-            "\\mathbb E[q_i'\\mid q]=q_i,\\qquad\n\\operatorname{Var}(q_i'\\mid q)=\\frac{q_i(1-q_i)}{N}."
+            "\\begin{gathered}\\mathbb E[q_i'\\mid q]=q_i,\\\\\n\\operatorname{Var}(q_i'\\mid q)=\\frac{q_i(1-q_i)}{N}.\\end{gathered}"
           }
         </MathBlock>
       </div>
@@ -1034,9 +1060,13 @@ export default {
       </Prose>
 
       <Prose>
+        {'Define '}
+        <InlineMath>{'H(q)=1-\\sum_i q_i^2'}</InlineMath>
         {
-          'Define H(q)=1−Σᵢqᵢ². It is the probability that two independent draws from q belong to different categories. Initially H=.54. Use E[qᵢ′²|q]=Var(qᵢ′|q)+E[qᵢ′|q]², add over i, and subtract from 1:'
+          '. It is the probability that two independent draws from q belong to different categories. Initially H=.54. Use '
         }
+        <InlineMath>{"\\mathbb E[q_i'^2\\mid q]=\\operatorname{Var}(q_i'\\mid q)+\\mathbb E[q_i'\\mid q]^2"}</InlineMath>
+        {', add over i, and subtract from 1:'}
       </Prose>
 
       <div className="neural-equation">
@@ -1049,7 +1079,11 @@ export default {
 
       <Prose>
         {
-          'At N=10, expected H after one replacement is .9×.54=.486. Repeating the conditional expectation gives E[H(q_g)]=.54(1−1/N)^g. The expected probability vector can remain unchanged while the expected within-population diversity falls, because H is nonlinear. This is the useful distinction the live paths make visible.'
+          'At N=10, expected H after one replacement is .9×.54=.486. Repeating the conditional expectation gives '
+        }
+        <InlineMath>{'\\mathbb E[H(q_g)]=.54(1-1/N)^g'}</InlineMath>
+        {
+          ' after g generations. The expected probability vector can remain unchanged while the expected within-population diversity falls, because H is nonlinear. This is the useful distinction the live paths make visible.'
         }
       </Prose>
 
@@ -1064,7 +1098,7 @@ export default {
       <div className="neural-equation">
         <MathBlock>
           {
-            "q'=(1-\\alpha)q_0+\\alpha\\widehat q,\\qquad\n\\widehat q\\sim\\operatorname{Multinomial}(N,q)/N."
+            "\\begin{gathered}q'=(1-\\alpha)q_0+\\alpha\\widehat q,\\\\\n\\widehat q\\sim\\operatorname{Multinomial}(N,q)/N.\\end{gathered}"
           }
         </MathBlock>
       </div>
@@ -1099,7 +1133,7 @@ export default {
         {''}
         <strong>{'Fresh observations'}</strong>
         {
-          ' draw again from an external source distribution. In our fixture that source is q₀. A category missing from the current population can reappear because the external distribution still gives it mass. That is a different transition from sampling only the current population or rereading a fixed stored anchor. Our three-category fixture cannot discover a category that the declared external distribution itself assigns zero probability.'
+          ' draw again from an external source distribution. In our example that source is q₀. A category missing from the current population can reappear because the external distribution still gives it mass. That is a different transition from sampling only the current population or rereading a fixed stored anchor. Our three-category example cannot discover a category that the declared external distribution itself assigns zero probability.'
         }
       </Prose>
 
@@ -1107,7 +1141,7 @@ export default {
 
       <Prose>
         {'Download '}
-        <a href={'/learn-code/synthetic-data/synthetic_recursive.py'}>{'synthetic_recursive.py'}</a>
+        <a href={'/learn-code/synthetic-data/synthetic_recursive.py'}>{'synthetic_'}<wbr />{'recursive.py'}</a>
         {'.'}
       </Prose>
 
@@ -1149,9 +1183,9 @@ export default {
         }
       </Prose>
 
-      <NeuralTable
-        caption={'11. Read research without erasing the conditions'}
-        headers={[
+      <SyntheticTable
+        label="Primary studies and the conditions to carry forward"
+        heads={[
           <>{'Primary study or release'}</>,
           <>{'What it helps explain'}</>,
           <>{'Conditions to carry forward'}</>,
@@ -1265,7 +1299,7 @@ export default {
               {
                 'Retain IDs 0 and 1 with total .75, yielding [8/15, 7/15, 0, 0]. At p=1 all four probabilities remain. An implementation that retains only candidates whose cumulative mass is at most .6 would keep only the first token and violate the rule. Test your function against '
               }
-              <code>{'distribution(np.log([.4,.35,.2,.05]), top_p=.6)'}</code>
+              <code>{'distribution('}<wbr />{'np.log('}<wbr />{'[.4,'}<wbr />{'.35,'}<wbr />{'.2,'}<wbr />{'.05]), top_p=.6)'}</code>
               {' and the p=1 null. Also test an exact tie using a declared tie order.'}
             </Prose>
           </details>
@@ -1276,7 +1310,7 @@ export default {
 
           <Prose>
             {'A sampler uses '}
-            <code>{'searchsorted(cumulative,u,side="left")'}</code>
+            <code>{'searchsorted('}<wbr />{'cumulative,'}<wbr />{'u,'}<wbr />{'side="left")'}</code>
             {
               ' on [0, .2, .8, 0]. Explain its outputs at u=0 and u=.2, then implement the interval convention used here.'
             }
@@ -1312,7 +1346,7 @@ export default {
 
           <Prose>
             {
-              'For(3+4)×2, a candidate writes “3+4=8;8×2=14” and concludes 14. Write separate checks for its final answer and its equalities. What remains unproved even if all written equalities are true?'
+              'For (3+4)×2, a candidate writes “3+4=8;8×2=14” and concludes 14. Write separate checks for its final answer and its equalities. What remains unproved even if all written equalities are true?'
             }
           </Prose>
 
@@ -1344,7 +1378,7 @@ export default {
 
           <Prose>
             {
-              'A generator is correct with probability .2. A verifier accepts 90% of correct candidates and 10% of incorrect ones. Compute acceptance, accepted precision, and expected cost per keep when each attempt costs .06 units.'
+              'A generator is correct with probability .35. A verifier accepts 85% of correct candidates and 15% of incorrect ones. Generating one attempt costs .075 units and checking it costs .03 units. Compute the acceptance probability, the accepted precision, the expected number of attempts per keep and the expected cost per keep.'
             }
           </Prose>
 
@@ -1359,7 +1393,7 @@ export default {
 
             <Prose>
               {
-                'Accepted correct mass is .18, wrong mass .08, total Z=.26. Precision is .18/.26=9/13≈.692308. Expected cost is .06/.26=3/13≈.230769 units under independent stationary attempts. The true-positive rate remains .9; it is not the accepted precision. With Z=0, report no accepted population and no finite expected cost per keep.'
+                'Accepted correct mass is .35 × .85 = .2975 and accepted wrong mass is .65 × .15 = .0975, so Z = .395. Precision is .2975 / .395 = 119/158 ≈ .753165. Expected attempts per keep are 1 / .395 ≈ 2.531646. Each attempt costs .075 + .03 = .105 units, so the expected cost per keep is .105 / .395 = 21/79 ≈ .265823 units under independent stationary attempts. The true-positive rate remains .85; it is not the accepted precision. With Z=0, report no accepted population and no finite expected cost per keep.'
               }
             </Prose>
           </details>
@@ -1396,7 +1430,7 @@ export default {
 
           <Prose>
             {
-              'Sources A and B initially belong to training and testing. Rewrite A2 is placed in testing, and a duplicate relation later connects B to another A descendant. Which grouping rule prevents evaluating on related training evidence?'
+              'Sources P, Q and R produce rewrites P1 and P2, Q1, and R1 and R2. An exact-duplicate check then finds that P2 and Q1 are the same normalized text. List the connected groups of these eight records. You must hold out at least three records: which records can be held out, and why is holding out only Q and Q1 a leak?'
             }
           </Prose>
 
@@ -1413,7 +1447,7 @@ export default {
 
             <Prose>
               {
-                "A2 inherits A's group, so it cannot be held out independently from A. The duplicate relation joins A's and B's connected groups under this leakage definition. Assign the resulting component wholly to one split, then rebuild the other split from independent components. Do not merely rename A2 or delete its parent ID. If the relation is a noisy similarity match, inspect and record the grouping decision rather than calling all similarity proven duplication."
+                "Parent edges give the families {P, P1, P2}, {Q, Q1} and {R, R1, R2}. The duplicate edge P2–Q1 joins the first two, so the connected groups are {P, P1, P2, Q, Q1} with five records and {R, R1, R2} with three. Hold out the whole R group and train on the five-record group. Holding out only Q and Q1 leaves P2, the same text as Q1, in training, so the test would score a sentence the student has already seen. Assign each connected group wholly to one split; do not merely rename a record or delete its parent ID. If a relation is a noisy similarity match, inspect and record the grouping decision rather than calling all similarity proven duplication."
               }
             </Prose>
           </details>
@@ -1478,18 +1512,18 @@ export default {
         </div>
 
         <div className="lesson-exercise" data-lesson-exercise="">
-          <H3>{'I. Prove and break the copy null'}</H3>
+          <H3>{'I. Find where equal batches stop giving equal weights'}</H3>
 
           <Prose>
             {
-              'Two runs start with equal weights and optimizer states. They receive identical batches and use deterministic operations with dropout disabled. Why should their updates match? Give one duplication policy that breaks the premise.'
+              "Students P and Q start from identical weights and receive identical batches in the same order, with deterministic kernels and dropout disabled. P's AdamW moment buffers start at zero; Q's were loaded from an earlier warm-up run. After the first batch, which of these must match: logits, loss, gradients, updated weights? What follows for the second update? Then give the argument for exact equality when the optimizer states also match, and name one setting other than the batches that would still separate the two runs."
             }
           </Prose>
 
           <details>
             <summary>Hint</summary>
 
-            <Prose>{'Argue one update at a time, including optimizer state.'}</Prose>
+            <Prose>{'List what each operation reads. The forward and backward passes read weights and the batch; the optimizer step also reads its own state.'}</Prose>
           </details>
 
           <details>
@@ -1497,20 +1531,18 @@ export default {
 
             <Prose>
               {
-                'Equal inputs and parameters give equal logits, losses and gradients. Equal optimizer states and settings then give equal updated parameters and states. Induction repeats the argument for every step. Duplicating only family A under uniform document sampling changes its exposure probability, so batches need not match. Training for additional epochs also changes update count. Our control fixes both; its exact equality does not forbid those other effects.'
+                "At the first batch, equal weights and inputs give equal logits, loss and gradients, because the optimizer state is not read by the forward or backward pass. The updated weights generally differ: AdamW forms its step from moment estimates, and Q's first moment β₁m₀ + (1−β₁)g and second moment start from different buffers than P's. From the second update on the weights differ, so the logits, losses and gradients may differ too. With equal weights, equal optimizer states and the same settings, one step gives equal gradients, then equal new weights and states; induction repeats this for every update, which is the argument behind an exact-copy control. Dropout enabled with separately seeded random streams draws different masks and breaks the equality, as do non-deterministic reduction kernels whose floating-point summation order varies between runs."
               }
             </Prose>
           </details>
         </div>
 
         <div className="lesson-exercise" data-lesson-exercise="">
-          <H3>{'J. Audit a real weak rewrite'}</H3>
+          <H3>{'J. Audit a weak rewrite'}</H3>
 
           <Prose>
-            {'Inspect '}
-            <code>{'train-15-plain'}</code>
             {
-              " with its source. Identify one unsupported interpretation and one omitted source commitment. Would the study's mechanical filter reject it? Design a separate audit field without changing the frozen corpus."
+              'A constructed source reads: “After three days of rain the river rose over its bank, so the ferry stopped running until Friday.” A generated rewrite reads “The bank shut its doors in the rain.”, and its raw text has two spaces after “shut” and two after “doors”. Identify one unsupported interpretation and one omitted source commitment. Would the usable-format filter from section 8 keep this candidate? Count its bytes after normalization. Design a separate audit record without changing the selected corpus.'
             }
           </Prose>
 
@@ -1525,7 +1557,7 @@ export default {
 
             <Prose>
               {
-                "The source warns that a red-hot poker burns when held; the output mentions becoming a poker player, changing the meaning. It also omits Alice's decision to check for a poison label before drinking. It is long enough and not an exact copy, so the declared filter keeps it. Add an audit record with source ID, output ID, the relevant source span, the unsupported interpretation and the omitted commitment. Keep that annotation separate from selection; adopting it as a new filtering rule requires a new experiment, not editing this result."
+                "The source's bank is a riverbank; the rewrite reads it as a financial bank that shut its doors, an interpretation the source does not support. It also omits the ferry stopping until Friday, and the three days of rain that raised the river. NFKC normalization and whitespace collapse remove the two extra spaces: the raw 38 bytes become “The bank shut its doors in the rain.”, which is 36 UTF-8 bytes, at least the 33-byte minimum. It is not a copy of its parent, so the filter keeps it. Add an audit record with source ID, output ID, the relevant source span, the unsupported interpretation and the omitted commitment. Keep that annotation separate from selection; adopting it as a new filtering rule requires a new experiment, not editing this result."
               }
             </Prose>
           </details>

@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-12-06",
+  "updatedOn": "2026-12-08",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -382,7 +382,9 @@
     "dynamic-tokenization-adat-boundlessbpe-litetoken": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/dynamic-tokenization-adat-boundlessbpe-litetoken/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/dynamic-tokenization-adat-boundlessbpe-litetoken/review.md"
     },
     "causal-language-modeling-next-token-prediction": {
       "basis": "deep-dive coverage map",
@@ -408,7 +410,9 @@
     "scaling-laws-kaplan-chinchilla-beyond": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/scaling-laws-kaplan-chinchilla-beyond/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/scaling-laws-kaplan-chinchilla-beyond/review.md"
     },
     "hypothesis-testing-confidence-intervals": {
       "basis": "Canonical/primary inference treatments, full independently reviewed manuscript, all16 complete executed scratch/library programmes, source-bound observed data/licensing, independently accepted complete mathematical runtime and actual mechanism diagrams/native changed cases plus current normal production/programme/loading integration.",
@@ -482,12 +486,16 @@
     "curriculum-learning-data-mixing-strategies": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/curriculum-learning-data-mixing-strategies/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/curriculum-learning-data-mixing-strategies/review.md"
     },
     "fp8-training-low-precision-pre-training": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/fp8-training-low-precision-pre-training/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/fp8-training-low-precision-pre-training/review.md"
     },
     "sampling-measurement-experimental-design": {
       "basis": "Canonical sampling, measurement and experiment sources; independently accepted complete59-mechanism manuscript,15 fully executed programs and13 solved tasks; composed different whole-source and actual-paint acceptance with current normal production, OS-program, asset and loading checks.",
@@ -498,12 +506,16 @@
     "multimodal-pre-training-vision-encoders-cross-modal-alignment": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/multimodal-pre-training-vision-encoders-cross-modal-alignment/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/multimodal-pre-training-vision-encoders-cross-modal-alignment/review.md"
     },
     "constitutional-ai-cai": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/constitutional-ai-cai/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/constitutional-ai-cai/review.md"
     },
     "randomized-linear-algebra": {
       "basis": "Canonical randomized range/sketch/trace/preconditioning sources, entire56-mechanism accepted manuscript and16whole programs; different entire source/math and actual-paint acceptance, corrected true origin/undefined semantics, complete native bottom windows and current normal OS/asset/loading gates.",
@@ -529,12 +541,16 @@
     "moe-training-expert-load-balancing": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/moe-training-expert-load-balancing/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/moe-training-expert-load-balancing/review.md"
     },
     "data-curation-pipelines-curator-models-quality-filtering": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/data-curation-pipelines-curator-models-quality-filtering/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/data-curation-pipelines-curator-models-quality-filtering/review.md"
     },
     "multivariate-calculus-gradients": {
       "basis": "Full multivariate differentiability/gradient/curvature/constraint/forward-AD research and accepted49-mechanism nine-section manuscript, eleven full local programs plus exact maintained bridge, separate entire source and actual-paint acceptance with current normal delivery.",
@@ -551,7 +567,9 @@
     "rlhf-reinforcement-learning-from-human-feedback": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/rlhf-reinforcement-learning-from-human-feedback/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/rlhf-reinforcement-learning-from-human-feedback/review.md"
     },
     "convex-optimization": {
       "basis": "Complete canonical convex geometry/certificates/smooth and nonsmooth optimization research, accepted53-mechanism continuous manuscript, six focused labs, twelve complete programmes, independent entire source/current actual-paint closure and normal production delivery.",
@@ -562,12 +580,16 @@
     "supervised-fine-tuning-sft": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/supervised-fine-tuning-sft/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/supervised-fine-tuning-sft/review.md"
     },
     "synthetic-data-generation-for-pre-training": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/synthetic-data-generation-for-pre-training/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/synthetic-data-generation-for-pre-training/review.md"
     },
     "pca-dimensionality-reduction": {
       "basis": "Completed canonical treatments/original papers/official documentation, whole coverage/content/runtime review and current normal Reader integration",
@@ -578,22 +600,30 @@
     "dpo-direct-preference-optimization": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/dpo-direct-preference-optimization/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/dpo-direct-preference-optimization/review.md"
     },
     "process-reward-models-prm-vs-outcome-reward-models-orm": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/process-reward-models-prm-vs-outcome-reward-models-orm/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/process-reward-models-prm-vs-outcome-reward-models-orm/review.md"
     },
     "simpo-simple-preference-optimization": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/simpo-simple-preference-optimization/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/simpo-simple-preference-optimization/review.md"
     },
     "p-tuning-soft-prompt-methods": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/p-tuning-soft-prompt-methods/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/p-tuning-soft-prompt-methods/review.md"
     },
     "monte-carlo-methods-mcmc-metropolis-hastings-hmc-nuts": {
       "basis": "Complete researched reading-flow revision with different entire source and actual-paint acceptance and current normal delivery",
@@ -604,7 +634,9 @@
     "rl-for-reasoning-deepseek-r1-style": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/rl-for-reasoning-deepseek-r1-style/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/rl-for-reasoning-deepseek-r1-style/review.md"
     },
     "multi-label-multi-output-learning": {
       "basis": "Complete canonical/original-paper/official-documentation research, whole different content/runtime review and SAME closures, followed by actual normal Reader/source/native/loading integration.",
@@ -636,12 +668,16 @@
     "rlaif-ipo-orpo-emerging-alignment-methods": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/rlaif-ipo-orpo-emerging-alignment-methods/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/rlaif-ipo-orpo-emerging-alignment-methods/review.md"
     },
     "knowledge-distillation-for-llms-deepseek-r1-distill-cot-distillation": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/knowledge-distillation-for-llms-deepseek-r1-distill-cot-distillation/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/knowledge-distillation-for-llms-deepseek-r1-distill-cot-distillation/review.md"
     },
     "recommender-systems-collaborative-filtering-matrix-factorization": {
       "basis": "Complete canonical/original-paper/official-documentation research, different entire content/runtime review and SAME corrections, followed by actual normal Reader/source/native/loading integration.",
@@ -655,22 +691,30 @@
     "grpo-rloo-kto-advanced-preference-methods": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/grpo-rloo-kto-advanced-preference-methods/review.md"
     },
     "typed-decision-models-calibrated-neural-decision-systems": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/typed-decision-models-calibrated-neural-decision-systems/design.md",
-      "completedOn": "2026-10-07"
+      "completedOn": "2026-10-07",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/typed-decision-models-calibrated-neural-decision-systems/review.md"
     },
     "dapo-dynamic-adaptive-policy-optimization": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/dapo-dynamic-adaptive-policy-optimization/design.md",
-      "completedOn": "2026-10-08"
+      "completedOn": "2026-10-08",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/dapo-dynamic-adaptive-policy-optimization/review.md"
     },
     "rlvr-reinforcement-learning-with-verifiable-rewards": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/rlvr-reinforcement-learning-with-verifiable-rewards/design.md",
-      "completedOn": "2026-10-08"
+      "completedOn": "2026-10-08",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/rlvr-reinforcement-learning-with-verifiable-rewards/review.md"
     },
     "survival-analysis-cox-regression-kaplan-meier-hazard-models": {
       "basis": "Complete canonical/original-paper/official-documentation research and whole independent content/private runtime review with SAME corrections and normal Reader integration.",
@@ -728,12 +772,16 @@
     "decoding-strategies-greedy-beam-top-k-top-p-temperature": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/decoding-strategies-greedy-beam-top-k-top-p-temperature/design.md",
-      "completedOn": "2026-10-08"
+      "completedOn": "2026-10-08",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/decoding-strategies-greedy-beam-top-k-top-p-temperature/review.md"
     },
     "test-time-compute-scaling": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/test-time-compute-scaling/design.md",
-      "completedOn": "2026-10-08"
+      "completedOn": "2026-10-08",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/test-time-compute-scaling/review.md"
     },
     "numerical-pdes-grids-finite-elements-stability": {
       "basis": "Complete deep research/content, different entire runtime review, SAME corrections and Root current normal acceptance",
@@ -745,12 +793,16 @@
     "kv-cache-memory-management": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/kv-cache-memory-management/design.md",
-      "completedOn": "2026-10-08"
+      "completedOn": "2026-10-08",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/kv-cache-memory-management/review.md"
     },
     "queueing-theory-for-llm-serving": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/queueing-theory-for-llm-serving/design.md",
-      "completedOn": "2026-10-08"
+      "completedOn": "2026-10-08",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/queueing-theory-for-llm-serving/review.md"
     },
     "measure-theory-probability-spaces": {
       "basis": "Complete deep research/content, DIFFERENT whole runtime review, SAME R1/R2 closure and Root current normal acceptance",
@@ -762,12 +814,16 @@
     "continuous-batching-pagedattention": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/design.md",
-      "completedOn": "2026-10-08"
+      "completedOn": "2026-10-08",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/continuous-batching-pagedattention/review.md"
     },
     "structured-output-constrained-decoding-outlines-xgrammar": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/structured-output-constrained-decoding-outlines-xgrammar/design.md",
-      "completedOn": "2026-10-08"
+      "completedOn": "2026-10-08",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/structured-output-constrained-decoding-outlines-xgrammar/review.md"
     },
     "convex-duality-lagrangian-methods-kkt-conditions": {
       "basis": "Complete researched reading-flow revision3 with independent entire content and runtime acceptance",
@@ -779,12 +835,16 @@
     "speculative-decoding": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/speculative-decoding/design.md",
-      "completedOn": "2026-10-09"
+      "completedOn": "2026-10-09",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/speculative-decoding/review.md"
     },
     "prefix-caching-prompt-caching": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/prefix-caching-prompt-caching/design.md",
-      "completedOn": "2026-10-09"
+      "completedOn": "2026-10-09",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/prefix-caching-prompt-caching/review.md"
     },
     "second-order-methods-l-bfgs-k-fac-shampoo-natural-gradient": {
       "basis": "Complete researched reading-flow revision4 with entire independent content and runtime acceptance",
@@ -796,12 +856,16 @@
     "inference-cost-economics-compute-scaling": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/inference-cost-economics-compute-scaling/design.md",
-      "completedOn": "2026-10-09"
+      "completedOn": "2026-10-09",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/inference-cost-economics-compute-scaling/review.md"
     },
     "inference-engines-serving": {
       "basis": "deep-dive coverage map",
       "record": "docs/teaching/llm-architecture-training/inference-engines-serving/design.md",
-      "completedOn": "2026-10-09"
+      "completedOn": "2026-10-09",
+      "conformanceBasis": "Skill-conformance revision (November 2026): independent conformance review, corrections and reviewer closure; CI sequence and production Reader (every figure renders) passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/inference-engines-serving/review.md"
     },
     "causal-inference-do-calculus": {
       "basis": "Completed full source-bound deep research and whole reading-flow revision",

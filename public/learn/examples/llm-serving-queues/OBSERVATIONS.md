@@ -1,43 +1,41 @@
 # Observation archive guide
 
 All clocks are simulated seconds. Arrival and service NPZ arrays are the realized
-inputs, not new production observations. All raw per-request outcome arrays are
-retained losslessly. NumPy loads them without additional dependencies:
+simulation inputs, not production observations. Every per-request outcome array is
+stored losslessly. NumPy loads them without additional dependencies:
 
 ```python
 import numpy as np
-with np.load("original/seed-17-constant-rho-0.8.inputs.npz") as arrays:
+with np.load("inputs/seed-17-constant-rho-0.8.inputs.npz") as arrays:
     arrivals = arrays["arrival"]
     service = arrays["service"]
     print(len(arrivals), arrivals[:3], service[:3])
 ```
 
-`original/` contains nine complete original program outputs/statuses, fifteen FCFS
-input/outcome/summary groups, all remaining input arrays and the original failure
-record. The historical processor-sharing small main used the preserved old source;
-it is not attributed to the later corrected source. Exponential FCFS rho.8 outcomes
-are reused in M/G/1 comparison rows instead of simulating identical cases twice.
+The archive is organized by what each file holds:
 
-`continuation/` contains nine completed PS cases from those same saved inputs, the
-two original unreached trace stretches, 33 boundary checks and their terminal report.
-They use the corrected relative-event-work implementation. The original failed
-seed17 PS attempt has no completed outcome and remains a failure in `original/`.
-The continuation neither resampled inputs nor replayed completed stages.
+- `inputs/`: the arrival and service arrays for every seed, distribution and load,
+  with a small JSON description of each.
+- `fcfs/`: fifteen FCFS outcome arrays and their summaries. Exponential FCFS at
+  rho .8 also serves as the M/G/1 exponential comparison, so it is not simulated twice.
+- `processor-sharing/`: nine processor-sharing outcome arrays and summaries, run on
+  the same saved inputs with the relative-event-coordinate loop described in the lesson.
+  Each summary reports submitted, nominal and attained work and any completion roundoff.
+- `trace-replay/`: replays of the 512 licensed requests with arrival stretches .5 and 2
+  (stretch 1 is in the `trace_replay.py` program output).
+- `program-outputs/`: the standard output of the small example programs, as JSON.
+- `boundary-checks.json`: 33 deterministic boundary cases and their expected values.
 
-`implementation/` supplies original and current PS source, the stopped diagnostic,
-supplied-state repair checks, prospective continuation protocol and acceptance.
-Original/current campaign drivers are retained for source attribution. These
-repository-bound guarded drivers are evidence of the exact execution protocol;
-ordinary standalone reproduction of mechanisms uses the program archive/README.
+Each summary names the SHA-256 of its outcome array, so you can confirm that the array
+you load is the one the summary describes.
 
-Stationary cases have N30,000 and first5,000 arrival warmup exclusion, seeds17/29/43,
-mean isolated service1 second. This warmup is a heuristic; empirical tails can differ
-from a stationary reference. Summaries distinguish the drained arrival cohort from
-an independently clipped time window; no equality is forced between unlike samples.
-The real512-row replays use fictional alpha.0002/beta.003 seconds per token. They do
-not measure Azure service, TTFT or GPU speed. Raw source timestamps/fields and
-CC-BY4.0 attribution are supplied separately in the program archive.
+Stationary cases use N = 30,000 arrivals, exclude the first 5,000 arrivals as warmup,
+use seeds 17, 29 and 43, and have mean isolated service 1 second. This warmup is a
+heuristic; empirical tails can differ from a stationary reference. Summaries distinguish
+the drained arrival cohort from a separately clipped time window; no equality is forced
+between unlike samples. The 512-row replays use fictional alpha .0002 and beta .003
+seconds per token. They do not measure Azure service, TTFT or GPU speed. Raw source
+timestamps and fields, with their CC-BY 4.0 attribution, are in the program archive.
 
-Original failure and corrected outcomes must remain distinct when reporting these
-results. The compact `observations-summary.json` removes only detailed time-segment
-lists and unfinished ID lists from replay measurements; this archive conserves them.
+The compact `observations-summary.json` omits only detailed time-segment lists and
+unfinished ID lists from the replay measurements; this archive keeps them.

@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-06",
+ "font": "32px default",
+ "controlGapMax": {
+  "390": {
+   "screen": 844,
+   "max": 820,
+   "controls": 81
+  },
+  "768": {
+   "screen": 1024,
+   "max": 539,
+   "controls": 81
+  },
+  "1280": {
+   "screen": 900,
+   "max": 510,
+   "controls": 81
+  }
+ },
+ "overflow": {
+  "390": 0,
+  "768": 0,
+  "1280": 0
+ },
+ "literals": "none in 23 figures",
+ "svgSweep": "C09 4 states + C13 51 states, no label collisions; min label 14.6px (390), 22.8px (768/1280)",
+ "verifiers": {
+  "programs": "7 groups passed",
+  "runtime": "72 conditions passed"
+ }
+}

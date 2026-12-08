@@ -1,8 +1,8 @@
 """Finite request scheduling, real allocation and explicitly modeled clocks.
 
 Run: python serving_simulation.py
-No language model is executed here. Cache coordinates are deterministic storage
-fixtures; emissions are supplied completion events. Costs are illustrative,
+No language model is executed here. Cache coordinates are deterministic stand-in
+numbers; emissions are declared completion events. Costs are illustrative,
 not measured GPU times. PackedDecoder supplies the separate model comparison.
 """
 
@@ -113,7 +113,7 @@ def simulate(
         guard += 1
         if guard > 10000:
             raise RuntimeError(
-                "Progress invariant failed; retained a bounded guard, not a silent spin."
+                "Progress invariant failed; kept a bounded guard, not a silent spin."
             )
         if not active and not waiting and future and future[0].arrival > now:
             now = future[0].arrival
@@ -190,7 +190,7 @@ def simulate(
                     preempt(victims[0])
             if need > len(pool.free):
                 continue
-            # Storage fixtures preserve the same value for every logical position
+            # Stand-in K/V numbers give every logical position the same value
             # across recomputation. They do not claim to predict model tokens.
             base = requests.index(r) * 1000
             keys = (base + np.arange(old, old + rows)).reshape(1, 1, rows, 1).astype(float)
@@ -264,7 +264,7 @@ def simulate(
             ),
         )
     return {
-        "scope": "Deterministic storage fixtures and supplied cost model; no language model or hardware benchmark.",
+        "scope": "Deterministic stand-in K/V numbers and a declared cost model; no language model or hardware benchmark.",
         "settings": {
             "budget": budget,
             "pages": pages,

@@ -5,7 +5,7 @@ import { renderPreparedLesson } from './lib/prepared-lesson-renderer.mjs';
 
 const directory = 'docs/teaching/llm-architecture-training/knowledge-distillation-for-llms-deepseek-r1-distill-cot-distillation';
 const manuscript = fs.readFileSync(`${directory}/lesson.md`, 'utf8');
-const expected = '9c11af08303aa8d8c4b485967195ad78f7585f4419326f6f9fd88b53a40b6db9';
+const expected = '2c247fabb80905837fd9a9b60a2af8aea16c5e21c9cb4ba5a14fd427d2ec65a9';
 const digest = value => crypto.createHash('sha256').update(value).digest('hex');
 if (digest(manuscript) !== expected) throw new Error('Accepted manuscript changed');
 const names = ['Networks', 'Deployment', 'Signals', 'Completion', 'Divergence', 'Vocabulary', 'Temperature',
@@ -66,6 +66,13 @@ body = body.replace(/<H2>\{("(?:[^"\\]|\\.)*")}<\/H2>/g, (heading, literal) => {
   return targets.map(([alias]) => `<span id="${alias}" aria-hidden="true" />\n`).join('') + heading;
 });
 if (matched !== 11) throw new Error(`Only ${matched} legacy anchors mapped`);
+// Long inline code may break only after separators, never inside a word.
+body = body.replace(/<code>\{("(?:[^"\\]|\\.)*")\}<\/code>/g, (match, literal) => {
+  const value = JSON.parse(literal);
+  if (value.length < 14 || /\s/.test(value)) return match;
+  const parts = value.split(/(?<=[\\/_,=])(?=.)/);
+  return parts.length < 2 ? match : `<code>${parts.map(part => `{${JSON.stringify(part)}}`).join('<wbr />')}</code>`;
+});
 body = body.replace(/\{("(?:[^"\\]|\\.)*")\}/g, (match, literal) => {
   const value = JSON.parse(literal);
   if (value.length < 100) return match;

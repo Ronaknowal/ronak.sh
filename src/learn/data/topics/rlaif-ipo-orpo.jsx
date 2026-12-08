@@ -7,7 +7,7 @@ import {
 import RemoteCodeBlock from '../../../../src/learn/components/content/RemoteCodeBlock.jsx';
 import { useCodeDownload } from '../../../../src/learn/components/content/LessonCodeDownloads.jsx';
 import {
-  RLAIFScroll,
+  RLAIFFitMath,
   RLAIFTable as NeuralTable,
   FeedbackObjectiveAxes,
   FullComparisonRecord,
@@ -47,9 +47,9 @@ import {
 } from '../../../../src/learn/components/lesson-labs/RLAIFMethodsFlow.jsx';
 import '../../../../src/learn/components/lesson-labs/lesson-flow.css';
 const MathBlock = ({ children }) => (
-  <RLAIFScroll className="rf-math" label="Mathematical expression; scroll horizontally if needed">
+  <RLAIFFitMath>
     <SharedMathBlock>{children}</SharedMathBlock>
-  </RLAIFScroll>
+  </RLAIFFitMath>
 );
 const Program = ({ file }) => (
   <RemoteCodeBlock
@@ -98,7 +98,7 @@ function RLAIFLesson() {
       ))}
       <Prose opening="summary">
         {
-          'A comparison can change training in two different places: who supplies the feedback, and what objective turns that feedback into a parameter update. Follow one pair through an AI judge, a learned reward, a policy update and two alternative preference objectives. You will see the intermediate probabilities and gradients, then run complete scratch and current-library programs on retained real records.'
+          'A comparison can change training in two different places: who supplies the feedback, and what objective turns that feedback into a parameter update. Follow one pair through an AI judge, a learned reward, a policy update and two alternative preference objectives. You will see the intermediate probabilities and gradients, then run complete scratch and current-library programs on saved real records.'
         }
       </Prose>
 
@@ -172,7 +172,7 @@ function RLAIFLesson() {
           ', Odds Ratio Preference Optimization, combines chosen-response imitation with an odds contrast without a reference model. These names describe different mechanisms, so they are not mutually exclusive answers to one question. Chosen-response imitation is supervised fine-tuning, abbreviated '
         }
         <strong>{'SFT'}</strong>
-        {': the model learns to predict the supplied chosen target tokens. '}
+        {': the model learns to predict the chosen target tokens. '}
         <a href={'https://arxiv.org/html/2309.00267v2'}>{'Lee et al., §§2.1–2.3'}</a>
         {', '}
         <a href={'https://proceedings.mlr.press/v238/gheshlaghi-azar24a.html'}>
@@ -199,7 +199,7 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          'This is a teaching example whose facts we can inspect. Later released records have historical AI scores. We retain those original labels without presenting our own judgment or a new small-model score as their replacement. The task, criterion and data unit come before the training rule.'
+          'This is a teaching example whose facts we can inspect. Later released records have AI scores assigned when the dataset was built. We keep those labels as released, without presenting our own judgment or another small-model score as their replacement. The task, criterion and data unit come before the training rule.'
         }
       </Prose>
 
@@ -226,11 +226,15 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          'Suppose the judge assigns mass .3 to option A, .1 to option B and .6 to all other outputs. Restricting attention to A and B gives '
+          'Suppose the judge assigns mass .35 to option A, .15 to option B and .5 to all other outputs. Restricting attention to A and B gives '
         }
-        <code>{'.3 / (.3 + .1) = .75'}</code>
+        <code>
+          {'.35 /'}
+          <wbr />
+          {' (.35 + .15) = .7'}
+        </code>
         {
-          '. The .6 has not disappeared from the underlying distribution; we excluded it when defining the conditional comparison. A high conditional preference can coexist with low unrestricted mass on either valid answer. It is not automatically a calibrated 75% human preference probability.'
+          '. The .5 has not disappeared from the underlying distribution; we excluded it when defining the conditional comparison. A high conditional preference can coexist with low unrestricted mass on either valid answer. It is not automatically a calibrated 70% human preference probability.'
         }
       </Prose>
 
@@ -247,7 +251,7 @@ function RLAIFLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            'q_1=\\frac{e^{s_1}}{e^{s_1}+e^{s_2}}\n=\\sigma(s_1-s_2),\\qquad \\sigma(z)=\\frac{1}{1+e^{-z}}.'
+            '\\begin{aligned}\nq_1&=\\frac{e^{s_1}}{e^{s_1}+e^{s_2}}=\\sigma(s_1-s_2),\\\\\n\\sigma(z)&=\\frac{1}{1+e^{-z}}.\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -268,17 +272,21 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          "Now swap the responses. If A was first and received probability .8, then A is second in the swapped prompt. Suppose the judge gives the new first option B probability .4. A's mapped probability is therefore "
+          "Now swap the responses. If A was first and received probability .75, then A is second in the swapped prompt. Suppose the judge gives the first option, now B, probability .35. A's mapped probability is therefore "
         }
-        <code>{'1 − .4 = .6'}</code>
+        <code>{'1 − .35 = .65'}</code>
         {'. Average the two probabilities for '}
         <strong>{"A's identity"}</strong>
         {': '}
-        <code>{'(.8 + .6) / 2 = .7'}</code>
+        <code>
+          {'(.75 + .65) /'}
+          <wbr />
+          {' 2 = .7'}
+        </code>
         {
-          '. Averaging the two first-position scores directly would give .6 and answer the wrong question. The order gap is '
+          '. Averaging the two first-position scores directly would give .55 and answer the wrong question. The order gap is '
         }
-        <code>{'|.8 − .6| = .2'}</code>
+        <code>{'|.75 − .65| = .1'}</code>
         {'.'}
       </Prose>
 
@@ -312,7 +320,7 @@ function RLAIFLesson() {
         {' normalizes only the declared options. '}
         <code>{'run'}</code>
         {
-          " maps the swapped second option back to the chosen response before averaging. The single-answer rating route is explained in section 4. Its values remain a separate observation from the released record's historical source score."
+          " maps the swapped second option back to the chosen response before averaging. The single-answer rating route is explained in section 4. Its values remain a separate observation from the released record's source score."
         }
       </Prose>
 
@@ -325,7 +333,7 @@ function RLAIFLesson() {
         {'The mapped '}
         <code>{'.7'}</code>
         {
-          ' target says the supplied comparison favors A while retaining probability .3 for B. A hard target turns that into “A wins” with probability 1. Multiplying a hard-A loss by .7 is yet another operation. It reduces the strength of an A-only update, but it omits the B outcome. The distinction matters when feedback is uncertain or contradictory.'
+          ' target says the labelled comparison favors A while keeping probability .3 for B. A hard target turns that into “A wins” with probability 1. Multiplying a hard-A loss by .7 is yet another operation. It reduces the strength of an A-only update, but it omits the B outcome. The distinction matters when feedback is uncertain or contradictory.'
         }
       </Prose>
 
@@ -360,7 +368,7 @@ function RLAIFLesson() {
       <Prose>
         {''}
         <strong>{'Binary cross-entropy'}</strong>
-        {' compares the supplied target '}
+        {' compares the target '}
         <code>{'q'}</code>
         {" with the reward head's preference "}
         <code>{'p'}</code>
@@ -368,7 +376,11 @@ function RLAIFLesson() {
       </Prose>
 
       <div className="neural-equation">
-        <MathBlock>{'L(g;q)=-q\\log\\sigma(g)-(1-q)\\log\\sigma(-g).'}</MathBlock>
+        <MathBlock>
+          {
+            '\\begin{aligned}\nL(g;q)={}&-q\\log\\sigma(g)\\\\\n&-(1-q)\\log\\sigma(-g).\n\\end{aligned}'
+          }
+        </MathBlock>
       </div>
 
       <Prose>
@@ -467,7 +479,7 @@ function RLAIFLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            '\\bar s=\\sum_{k=1}^{10}k\\,P(k\\mid x,y),\\qquad\nr_{\\rm direct}=2\\frac{\\bar s-1}{9}-1.'
+            '\\begin{aligned}\n\\bar s&=\\sum_{k=1}^{10}k\\,P(k\\mid x,y),\\\\\nr_{\\rm direct}&=2\\frac{\\bar s-1}{9}-1.\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -487,7 +499,7 @@ function RLAIFLesson() {
       <Prose>
         {'Our finite policy chooses between two fixed responses. Let its probabilities be '}
         <code>{'π'}</code>
-        {', its supplied rewards be '}
+        {', its given rewards be '}
         <code>{'r'}</code>
         {', and its fixed reference be '}
         <code>{'π₀'}</code>
@@ -506,7 +518,7 @@ function RLAIFLesson() {
         {
           '. This expression requires positive reference support wherever the policy has positive probability; assigning policy mass to a zero-reference action makes this KL infinite. Our two-action trace uses reference '
         }
-        <code>{'[.5,.5]'}</code>
+        <code>{'[.5, .5]'}</code>
         {', so both actions have support. '}
         <code>{'β'}</code>
         {
@@ -537,7 +549,7 @@ function RLAIFLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            '\\frac{\\partial J}{\\partial z_j}\n=\\pi_j\\left[u_j-\\sum_i\\pi_i u_i\\right],\\qquad\nu_i=r_i-\\beta\\log\\frac{\\pi_i}{\\pi_{0i}}.'
+            '\\begin{aligned}\n\\frac{\\partial J}{\\partial z_j}&=\\pi_j\\left[u_j-\\sum_i\\pi_i u_i\\right],\\\\\nu_i&=r_i-\\beta\\log\\frac{\\pi_i}{\\pi_{0i}}.\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -578,7 +590,7 @@ function RLAIFLesson() {
         {
           ' samples an action using a fixed generator, computes a detached baseline from the current expected reward, then differentiates the sampled negative-reward loss plus exact KL. It performs the declared 64 updates for each route and saves every action, probability and gradient. Distilled rewards are the actual frozen head outputs; direct rewards are the constructed rating values '
         }
-        <code>{'[.577778,0]'}</code>
+        <code>{'[.577778, 0]'}</code>
         {
           '. Their scales differ, so faster movement in one trace would not show that its feedback source is better.'
         }
@@ -593,11 +605,11 @@ function RLAIFLesson() {
         {
           'Before changing a preference objective, make its response score correct. The three prediction rows contain token probabilities '
         }
-        <code>{'[.1,.2,.6,.1]'}</code>
+        <code>{'[.1, .2, .6, .1]'}</code>
         {', '}
-        <code>{'[.1,.7,.1,.1]'}</code>
+        <code>{'[.1, .7, .1, .1]'}</code>
         {' and '}
-        <code>{'[.1,.2,.2,.5]'}</code>
+        <code>{'[.1, .2, .2, .5]'}</code>
         {'. Their actual target IDs are 2, 1 and 3. Select '}
         <code>{'.6'}</code>
         {' from row 0, '}
@@ -615,7 +627,11 @@ function RLAIFLesson() {
         {
           'Selecting every target ID from every time row instead yields nine values. That Cartesian square includes scores for targets at positions where they did not occur. The correct operation gathers one vocabulary coordinate for each prediction row: '
         }
-        <code>{'logps.gather(-1, target_ids[..., None])'}</code>
+        <code>
+          {'logps.'}
+          <wbr />
+          {'gather(-1, target_ids[..., None])'}
+        </code>
         {
           '. A convenient-looking tensor expression does not establish alignment; inspect the selected cells and shapes.'
         }
@@ -632,7 +648,7 @@ function RLAIFLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            '\\ell(y\\mid x)=\\sum_{t=1}^{T}\\log\\pi(y_t\\mid x,y_{<t}),\\qquad\n\\bar\\ell(y\\mid x)=\\frac{\\ell(y\\mid x)}{T}.'
+            '\\begin{aligned}\n\\ell(y\\mid x)&=\\sum_{t=1}^{T}\\log\\pi(y_t\\mid x,y_{<t}),\\\\\n\\bar\\ell(y\\mid x)&=\\frac{\\ell(y\\mid x)}{T}.\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -670,18 +686,18 @@ function RLAIFLesson() {
       <Prose>
         {''}
         <code>{'load_records'}</code>
-        {' retains full released rows and their original source scores. '}
+        {' keeps full released rows and their source scores. '}
         <code>{'vocabulary_for'}</code>
         {' reads only training text. '}
         <code>{'prepare'}</code>
         {' constructs whole token sequences without truncation. '}
         <code>{'rows_batch'}</code>
         {
-          ' puts all chosen responses before all rejected responses, an order used by the later losses. The unmodified inspected '
+          ' puts all chosen responses before all rejected responses, an order used by the later losses. The unmodified '
         }
         <code>{'response_scores.py'}</code>
         {
-          ' dependency shifts masks with targets, applies log-softmax, gathers aligned cells and returns both sums and counts. The constructed checks compare explicit selected targets with PyTorch cross-entropy and verify PAD=EOS does not erase genuine EOS. The reused causal model and scoring files are supplied in the '
+          ' dependency shifts masks with targets, applies log-softmax, gathers aligned cells and returns both sums and counts. The constructed checks compare explicit selected targets with PyTorch cross-entropy and verify PAD=EOS does not erase genuine EOS. The reused causal model and scoring files are listed in the '
         }
         <a href={'/learn/examples/rlaif-methods/FILES.md'}>{'file index'}</a>
         {'.'}
@@ -702,7 +718,7 @@ function RLAIFLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            'h=(\\bar\\ell_\\theta(y_A\\mid x)-\\bar\\ell_0(y_A\\mid x))\n -(\\bar\\ell_\\theta(y_B\\mid x)-\\bar\\ell_0(y_B\\mid x)).'
+            '\\begin{aligned}\nh={}&(\\bar\\ell_\\theta(y_A\\mid x)-\\bar\\ell_0(y_A\\mid x))\\\\\n&-(\\bar\\ell_\\theta(y_B\\mid x)-\\bar\\ell_0(y_B\\mid x)).\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -732,7 +748,7 @@ function RLAIFLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            'c=\\frac{1}{2\\tau},\\qquad L_{\\rm IPO}=(h-c)^2,\n\\qquad \\frac{\\partial L_{\\rm IPO}}{\\partial h}=2(h-c).'
+            '\\begin{aligned}\nc&=\\frac{1}{2\\tau},\\qquad L_{\\rm IPO}=(h-c)^2,\\\\\n\\frac{\\partial L_{\\rm IPO}}{\\partial h}&=2(h-c).\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -743,11 +759,11 @@ function RLAIFLesson() {
         {', the target is '}
         <code>{'c = 1'}</code>
         {'. Margins '}
-        <code>{'−1,0,1,2'}</code>
+        <code>{'−1, 0, 1, 2'}</code>
         {' give losses '}
-        <code>{'4,1,0,1'}</code>
+        <code>{'4, 1, 0, 1'}</code>
         {' and derivatives '}
-        <code>{'−4,−2,0,2'}</code>
+        <code>{'−4, −2, 0, 2'}</code>
         {
           '. Below the target, descent increases the margin; above it, descent decreases the margin. That reversal is the local finite-target mechanism. It does not guarantee every model parameter or absolute response probability stays near its reference value.'
         }
@@ -755,7 +771,7 @@ function RLAIFLesson() {
 
       <Prose>
         {'For comparison, a sigmoid DPO loss on the '}
-        <strong>{'same supplied margin coordinate'}</strong>
+        <strong>{'same margin coordinate'}</strong>
         {' is '}
         <code>{'softplus(−βh)'}</code>
         {', with derivative '}
@@ -869,7 +885,7 @@ function RLAIFLesson() {
         {'The broader paper studies a transformation '}
         <code>{'Ψ'}</code>
         {' applied to each pairwise preference probability before averaging. Identity uses '}
-        <code>{'Ψ(p)=p'}</code>
+        <code>{'Ψ(p) = p'}</code>
         {'; logit uses '}
         <code>{'log(p/(1−p))'}</code>
         {
@@ -897,7 +913,7 @@ function RLAIFLesson() {
         }
         <code>{'τ = .1'}</code>
         {', the published identity matrix yields approximately '}
-        <code>{'[.117152,.035286,.064295,.783268]'}</code>
+        <code>{'[.117152, .035286, .064295, .783268]'}</code>
         {'. D has the largest mass. Adding the same constant to every '}
         <code>{'sᵢ'}</code>
         {
@@ -911,9 +927,13 @@ function RLAIFLesson() {
 
       <Prose>
         {'The derivation introduces a normalization multiplier for '}
-        <code>{'Σᵢ πᵢ=1'}</code>
+        <code>{'Σᵢ πᵢ = 1'}</code>
         {'. Differentiating with respect to a supported action gives '}
-        <code>{'sᵢ − τ(log(πᵢ/π₀ᵢ)+1) + constant = 0'}</code>
+        <code>
+          {'sᵢ − τ(log(πᵢ/'}
+          <wbr />
+          {'π₀ᵢ)+1) + constant = 0'}
+        </code>
         {'; solving for '}
         <code>{'πᵢ'}</code>
         {
@@ -923,11 +943,11 @@ function RLAIFLesson() {
 
       <Prose>
         {'For the repeated two-action labels in section 6, use reference '}
-        <code>{'[.4,.6]'}</code>
+        <code>{'[.4, .6]'}</code>
         {', '}
-        <code>{'q=.7'}</code>
+        <code>{'q = .7'}</code>
         {' and '}
-        <code>{'τ=.5'}</code>
+        <code>{'τ = .5'}</code>
         {'. The IPO margin '}
         <code>{'.4'}</code>
         {' means the policy odds relative to the reference odds are multiplied by '}
@@ -935,7 +955,7 @@ function RLAIFLesson() {
         {'. Normalize to obtain A mass approximately '}
         <code>{'.498634'}</code>
         {'. The comparable sigmoid DPO finite-action optimum at '}
-        <code>{'β=.5'}</code>
+        <code>{'β = .5'}</code>
         {' gives A mass '}
         <code>{'.784'}</code>
         {
@@ -975,7 +995,15 @@ function RLAIFLesson() {
         {' and '}
         <code>{'π_A/π_C=e'}</code>
         {' then hold. Normalization uniquely gives '}
-        <code>{'[e/(e+2),1/(e+2),1/(e+2)]'}</code>
+        <code>
+          {'[e/'}
+          <wbr />
+          {'(e+2), 1/'}
+          <wbr />
+          {'(e+2), 1/'}
+          <wbr />
+          {'(e+2)]'}
+        </code>
         {
           ". This small connected constraint system illustrates what additional coverage supplies; it is not a replacement for the paper's distributional assumptions and support proof. Missing behavior support is an explicit nonuniqueness case in Appendix A.2."
         }
@@ -1005,7 +1033,7 @@ function RLAIFLesson() {
         }
         <code>{'q_y = exp(mean token log probability)'}</code>
         {', a geometric mean token score. For A with token probabilities '}
-        <code>{'.8,.5'}</code>
+        <code>{'.8, .5'}</code>
         {', the sequence product is .4 and the geometric score is '}
         <code>{'sqrt(.4) ≈ .632456'}</code>
         {
@@ -1040,7 +1068,7 @@ function RLAIFLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            'o(a)=a-\\log(1-e^a),\\qquad m=o(a)-o(b),\n\\qquad L_{\\rm contrast}=\\operatorname{softplus}(-m).'
+            '\\begin{aligned}\no(a)&=a-\\log(1-e^a),\\\\\nm&=o(a)-o(b),\\\\\nL_{\\rm contrast}&=\\operatorname{softplus}(-m).\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -1051,9 +1079,9 @@ function RLAIFLesson() {
         {' and contrast loss '}
         <code>{'.458145'}</code>
         {'. The imitation loss is '}
-        <code>{'−a=.458145'}</code>
+        <code>{'−a = .458145'}</code>
         {'; at '}
-        <code>{'λ=.1'}</code>
+        <code>{'λ = .1'}</code>
         {' the combined response-only loss is '}
         <code>{'.503960'}</code>
         {
@@ -1066,7 +1094,7 @@ function RLAIFLesson() {
       <div className="neural-equation">
         <MathBlock>
           {
-            '\\frac{\\partial L_{\\rm contrast}}{\\partial a}\n=-\\frac{\\sigma(-m)}{1-e^a},\\qquad\n\\frac{\\partial L_{\\rm contrast}}{\\partial b}\n=\\frac{\\sigma(-m)}{1-e^b}.'
+            '\\begin{aligned}\n\\frac{\\partial L_{\\rm contrast}}{\\partial a}&=-\\frac{\\sigma(-m)}{1-e^a},\\\\\n\\frac{\\partial L_{\\rm contrast}}{\\partial b}&=\\frac{\\sigma(-m)}{1-e^b}.\n\\end{aligned}'
           }
         </MathBlock>
       </div>
@@ -1111,7 +1139,7 @@ function RLAIFLesson() {
         {' and '}
         <code>{'θx_B'}</code>
         {'. With '}
-        <code>{'θ=0'}</code>
+        <code>{'θ = 0'}</code>
         {', '}
         <code>{'x_A=1'}</code>
         {' and '}
@@ -1129,15 +1157,15 @@ function RLAIFLesson() {
 
       <Prose>
         {'At '}
-        <code>{'λ=.1'}</code>
+        <code>{'λ = .1'}</code>
         {', descent with learning rate .01 changes '}
         <code>{'θ'}</code>
         {' to '}
         <code>{'.004'}</code>
         {'. At '}
-        <code>{'λ=.5'}</code>
+        <code>{'λ = .5'}</code>
         {', the two derivatives cancel. At '}
-        <code>{'λ=1'}</code>
+        <code>{'λ = 1'}</code>
         {', the parameter moves to '}
         <code>{'−.005'}</code>
         {
@@ -1151,13 +1179,13 @@ function RLAIFLesson() {
         {' to '}
         <code>{'.006'}</code>
         {' at '}
-        <code>{'λ=.1'}</code>
+        <code>{'λ = .1'}</code>
         {'. Draw the paths before treating the two loss terms as independent knobs.'}
       </Prose>
 
       <Prose>
         {
-          'SFT cross-entropy also has derivatives for non-target vocabulary logits. What plain chosen-response SFT lacks is an explicit contrast against the supplied rejected '
+          'SFT cross-entropy also has derivatives for non-target vocabulary logits. What plain chosen-response SFT lacks is an explicit contrast against the labelled rejected '
         }
         <strong>{'response'}</strong>
         {", not all gradients on non-target tokens. ORPO's joint parameter paths and "}
@@ -1188,7 +1216,7 @@ function RLAIFLesson() {
       <TinyCausalArchitecture />
 
       <Prose>
-        {'The scratch study reuses the complete inspected TinyLM causal classes from '}
+        {'The scratch study reuses the complete TinyLM causal classes from '}
         <a
           href={
             '/learn/path/full-curriculum/causal-language-modeling-next-token-prediction?module=large-language-models#7-build-the-complete-causal-decoder'
@@ -1197,13 +1225,13 @@ function RLAIFLesson() {
           {'Causal Language Modeling'}
         </a>
         {
-          ', via the exact supplied DPO dependency. Here B is the batch size, T is the padded sequence length and V is the vocabulary size. IDs '
+          ', via the exact DPO dependency file. Here B is the batch size, T is the padded sequence length and V is the vocabulary size. IDs '
         }
-        <code>{'[B,T]'}</code>
+        <code>{'[B, T]'}</code>
         {
           ' select token embeddings of width 24; learned position vectors are added. One block applies a normalized causal attention path and a residual feed-forward path. Final normalization and a learned vocabulary head produce logits '
         }
-        <code>{'[B,T,V]'}</code>
+        <code>{'[B, T, V]'}</code>
         {
           ". The next-target masks from section 5 turn those logits into each response's sum and count."
         }
@@ -1211,7 +1239,7 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          'The causal triangular mask lets a response predictor use its full prompt and previous response tokens, but not future targets. Right padding occurs after real tokens and cannot change earlier causal values. The attention model and target mask answer different questions: what context a position may use, and which predictions belong in the objective. We retain the unmodified architecture instead of disguising Bernoulli success draws as language-model training.'
+          'The causal triangular mask lets a response predictor use its full prompt and previous response tokens, but not future targets. Right padding occurs after real tokens and cannot change earlier causal values. The attention model and target mask answer different questions: what context a position may use, and which predictions belong in the objective. We keep the unmodified architecture instead of disguising Bernoulli success draws as language-model training.'
         }
       </Prose>
 
@@ -1233,7 +1261,7 @@ function RLAIFLesson() {
         {
           'The protocol fixes seeds 17, 29 and 43, 64 warm-start updates and 80 continuation updates per arm. That is 15 real-data fits, not a sweep selecting three good runs. AdamW uses learning rate .001, betas '
         }
-        <code>{'.9,.999'}</code>
+        <code>{'.9, .999'}</code>
         {', epsilon '}
         <code>{'1e−8'}</code>
         {
@@ -1296,7 +1324,7 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          'The ordinary-tool route builds a tiny GPT-2 from configuration and a fast WordLevel tokenizer. It uses the same lexical/punctuation representation, explicit BOS/SEP context and EOS completion, with dropout zero. The original source strings remain in '
+          'The ordinary-tool route builds a tiny GPT-2 from configuration and a fast WordLevel tokenizer. It uses the same lexical/punctuation representation, explicit BOS/SEP context and EOS completion, with dropout zero. The unaltered source strings remain in '
         }
         <code>{'records.json'}</code>
         {
@@ -1328,7 +1356,13 @@ function RLAIFLesson() {
 
       <Prose>
         {'ORPO is imported from '}
-        <code>{'trl.experimental.orpo'}</code>
+        <code>
+          {'trl.'}
+          <wbr />
+          {'experimental.'}
+          <wbr />
+          {'orpo'}
+        </code>
         {'. Experimental means its API can change; pin the version and inspect its contract. Its '}
         <code>{'beta'}</code>
         {' field weights the contrast and corresponds to '}
@@ -1360,7 +1394,7 @@ function RLAIFLesson() {
         {'The matched comparison is between explicit and native code on '}
         <strong>{'the same GPT-2 model'}</strong>
         {
-          ', not between GPT-2 and the scratch TinyLM architecture. Copy one initial model, conserve tokenization and batch order, compute each loss, then compare every parameter gradient. Apply one SGD update with learning rate .01 and compare resulting parameters. A matching scalar loss alone would miss a detached gradient, different denominator or mismatched mask.'
+          ', not between GPT-2 and the scratch TinyLM architecture. Copy one initial model, keep tokenization and batch order fixed, compute each loss, then compare every parameter gradient. Apply one SGD update with learning rate .01 and compare resulting parameters. A matching scalar loss alone would miss a detached gradient, different denominator or mismatched mask.'
         }
       </Prose>
 
@@ -1400,7 +1434,7 @@ function RLAIFLesson() {
         {' and its one-update parameter difference is '}
         <code>{'3.73×10⁻⁹'}</code>
         {
-          '. Float32 reduction order permits small rounding differences; the retained contract checks use explicit tolerances, not equality after rounding a display.'
+          '. Float32 reduction order permits small rounding differences; the contract checks use explicit tolerances, not equality after rounding a display.'
         }
       </Prose>
 
@@ -1416,9 +1450,9 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          'The supplied labels come from UltraFeedback Binarized, released by HuggingFaceH4. They are historical AI feedback, not an independent human evaluation of our model. We retained complete API responses, the dataset processing source and MIT attribution. The observed repository revision is '
+          'The labels come from UltraFeedback Binarized, released by HuggingFaceH4. They are AI feedback collected for that dataset, not an independent human evaluation of our model. We saved the complete API responses, the dataset processing source and MIT attribution. The observed repository revision is '
         }
-        <code>{'3949bf5f8c17c394422ccfab0c31ea9c20bdeb85'}</code>
+        <code className="rf-value">{'3949bf5f8c17c394422ccfab0c31ea9c20bdeb85'}</code>
         {
           '. The saved API bytes fix the actual input used here; we have not separately proved that they are byte-identical to a parquet file at that revision.'
         }
@@ -1428,21 +1462,7 @@ function RLAIFLesson() {
         {'Here is the first selected training pair, '}
         <code>{'train_prefs:3'}</code>
         {
-          '. Its question is “Which animal has two hands, a hyrax or a dog?” The released chosen response, with source score 9, is:'
-        }
-      </Prose>
-
-      <Prose>
-        {
-          '> Neither a hyrax nor a dog has hands. Hyraxes have four legs with feet that are > adapted for climbing and gripping. Similarly, dogs also have four legs with > paws. The term "hands" is usually reserved for primates, such as humans, which > have opposable thumbs and fingers.'
-        }
-      </Prose>
-
-      <Prose>{'The released rejected response, with source score 8, is:'}</Prose>
-
-      <Prose>
-        {
-          '> Thank you for your question. I\'m happy to help you with that! However, I must > point out that the question itself may not be factually coherent. A hyrax is > a small, terrestrial mammal that belongs to the family Procaviidae, while a > dog is a domesticated carnivorous mammal that belongs to the family Canidae. > Neither of these animals have two hands. > > Instead, I suggest rephrasing the question to ensure it is factually accurate. > For example, "Which animal has four legs, a hyrax or a dog?" would be a more > appropriate and factual question. > > Please let me know if there\'s anything else I can assist you with!'
+          ', shown in full in the record view above. Its question is “Which animal has two hands, a hyrax or a dog?” The released chosen response, with source score 9, says in four sentences that neither animal has hands: hyraxes have climbing feet, dogs have paws, and “hands” usually describes primates with opposable thumbs. The released rejected response, with source score 8, also says neither animal has two hands, but wraps that in a courtesy opening, a warning that the question may not be factually coherent, the family name of each animal and a suggested rephrasing.'
         }
       </Prose>
 
@@ -1458,7 +1478,7 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          'The deterministic selection takes ascending source indices with unique prompts, at most 64 regex prompt tokens and 128 tokens per response, nonempty distinct responses and strictly higher chosen source scores. It selects the first 24 training and 12 held-out pairs meeting those rules. The audit records 272 training length exclusions and 4 tied/inverted-score exclusions; its held-out audit records 182 and 3 respectively. These are recorded filtering decisions in the received batches, not a sample of the entire dataset. Length selection deliberately biases what examples survive. No held-out result was used to select a row or replace an unfavorable outcome.'
+          'The deterministic selection takes ascending source indices with unique prompts, at most 64 regex prompt tokens and 128 tokens per response, nonempty distinct responses and strictly higher chosen source scores. It selects the first 24 training and 12 held-out pairs meeting those rules. The audit records 272 training length exclusions and 4 tied/inverted-score exclusions; its held-out audit records 182 and 3 respectively. These are filtering decisions in the received batches, not a sample of the entire dataset. Length selection deliberately biases what examples survive. No held-out result was used to select a row or replace an unfavorable outcome.'
         }
       </Prose>
 
@@ -1471,9 +1491,9 @@ function RLAIFLesson() {
       </Prose>
 
       <NeuralTable
-        caption={'11. Read the observations without changing their meaning'}
+        caption={'Flan judge: chosen-response probabilities in both orders for four training pairs'}
         headers={[
-          <>{'Original row'}</>,
+          <>{'Source row'}</>,
           <>{'Chosen probability, first order'}</>,
           <>{'Chosen probability, reversed order'}</>,
           <>{'Mapped mean'}</>,
@@ -1489,7 +1509,7 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          "Row 3's large order gap survives the identity correction. Averaging does not erase the fact that this observer changes its judgment. Only 2 of the 4 mapped averages prefer the supplied chosen response; that is tiny-sample agreement with another AI label source, not a human error rate. Complete compiled prompts, encoder IDs, decoder option IDs and token scores are saved in the "
+          "Row 3's large order gap survives the identity correction. Averaging does not erase the fact that this observer changes its judgment. Only 2 of the 4 mapped averages prefer the released chosen response; that is tiny-sample agreement with another AI label source, not a human error rate. Complete compiled prompts, encoder IDs, decoder option IDs and token scores are saved in the "
         }
         <a href={'/learn/examples/rlaif-methods/observations/judge-results.json'}>
           {'judge observations'}
@@ -1507,11 +1527,15 @@ function RLAIFLesson() {
         {
           'The constructed reward-head fit likewise has a declared stopping point. After 64 steps its gap is .650983 and predicted preference .657232 for target .7. The optimal unconstrained gap is '
         }
-        <code>{'log(.7/.3)≈.847298'}</code>
+        <code>
+          {'log(.7/'}
+          <wbr />
+          {'.3) ≈ .847298'}
+        </code>
         {
           ', so the fixed run has not reached that optimum. Its final soft BCE is .615013. The two separate finite-action policy traces end at '
         }
-        <code>{'p(A)=.708904'}</code>
+        <code>{'p(A) = .708904'}</code>
         {' for the distilled route and '}
         <code>{'.688022'}</code>
         {
@@ -1523,7 +1547,7 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          "Now inspect actual language-model fitting. The vocabulary has 1,022 entries, created only from training text. Of 594 held-out chosen targets including EOS, 166 are UNK: about 27.95%. A probability for UNK merges many unfamiliar words. The reported NLL therefore describes this representation, not the original unrestricted strings or a modern assistant's language competence."
+          "Now inspect actual language-model fitting. The vocabulary has 1,022 entries, created only from training text. Of 594 held-out chosen targets including EOS, 166 are UNK: about 27.95%. A probability for UNK merges many unfamiliar words. The reported NLL therefore describes this representation, not the unrestricted strings or a modern assistant's language competence."
         }
       </Prose>
 
@@ -1535,7 +1559,7 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          'For seed 17, terminal training objective values are 4.889349 for SFT, .011035 for DPO, .033690 for IPO and 4.919193 for the local ORPO variant. A smaller number on this list does not mean a better model. DPO can satisfy observed relative preferences while decreasing the absolute probability of both responses. Its held-out chosen-token NLL here rises from 6.589023 to 6.668081; IPO rises to 6.818608. SFT and the local ORPO variant decrease it to 6.339573 and 6.350557. The small training objectives and worsening held-out NLL are both retained, not corrected by another seed, coefficient or stopping point.'
+          'For seed 17, terminal training objective values are 4.889349 for SFT, .011035 for DPO, .033690 for IPO and 4.919193 for the local ORPO variant. A smaller number on this list does not mean a better model. DPO can satisfy observed relative preferences while decreasing the absolute probability of both responses. Its held-out chosen-token NLL here rises from 6.589023 to 6.668081; IPO rises to 6.818608. SFT and the local ORPO variant decrease it to 6.339573 and 6.350557. The small training objectives and worsening held-out NLL are both reported, not corrected by another seed, coefficient or stopping point.'
         }
       </Prose>
 
@@ -1544,7 +1568,7 @@ function RLAIFLesson() {
       <Prose>{'The terminal token-weighted chosen NLL and its perplexity are:'}</Prose>
 
       <NeuralTable
-        caption={'11. Read the observations without changing their meaning'}
+        caption={'Terminal held-out chosen-token NLL and perplexity, by seed and arm'}
         headers={[
           <>{'Seed'}</>,
           <>{'Warm NLL'}</>,
@@ -1583,7 +1607,7 @@ function RLAIFLesson() {
 
       <Prose>
         {''}
-        <code>{'PPL=exp(NLL)'}</code>
+        <code>{'PPL = exp(NLL)'}</code>
         {
           " uses natural-log NLL and this lexical target vocabulary. It is not comparable to a different tokenizer's perplexity. Every arm has all 12 held-out pairs, and every seed is shown. Three seed outcomes provide a descriptive range under this setup, not a dependable confidence interval or a population ranking of algorithms."
         }
@@ -1600,7 +1624,7 @@ function RLAIFLesson() {
       </Prose>
 
       <NeuralTable
-        caption={'11. Read the observations without changing their meaning'}
+        caption={'Held-out mean-score and reference-gain wins out of 12, by seed and arm'}
         headers={[
           <>{'Seed'}</>,
           <>{'SFT mean / gain wins'}</>,
@@ -1619,13 +1643,13 @@ function RLAIFLesson() {
         {'Each numerator is out of 12 and there are no terminal ties. By '}
         <strong>{'summed'}</strong>
         {
-          ' log probability every arm and seed has 5 wins out of 12. Shorter strings often have less negative sums; means answer a different ranking question. None of these counts measures generated answer quality. We scored supplied responses; we did not collect generations or independent human preferences.'
+          ' log probability every arm and seed has 5 wins out of 12. Shorter strings often have less negative sums; means answer a different ranking question. None of these counts measures generated answer quality. We scored the released responses; we did not collect generations or independent human preferences.'
         }
       </Prose>
 
       <Prose>
         {
-          'The per-record view shows these differences on the same prompt and pair. An aggregate can hide whether a method changed the same records or different ones. Choose a record, retain its full context, and compare the score unit before interpreting a win. The experiment uses common hyperparameters, not equally optimized configurations. The ORPO arm is warm-started and response- only, the vocabulary is small and unfamiliar held-out text is heavily merged. Those conditions belong beside the observations, not in a remote footnote.'
+          'The per-record view shows these differences on the same prompt and pair. An aggregate can hide whether a method changed the same records or different ones. Choose a record, retain its full context, and compare the score unit before interpreting a win. The experiment uses common hyperparameters, not equally optimized configurations. The ORPO arm is warm-started and response-only, the vocabulary is small and unfamiliar held-out text is heavily merged. Those conditions belong beside the observations, not in a remote footnote.'
         }
       </Prose>
 
@@ -1643,7 +1667,7 @@ function RLAIFLesson() {
       </Prose>
 
       <NeuralTable
-        caption={'12. Choose an evaluator and count the work it needs'}
+        caption={'Each observation, its unit and denominator, and what it can support'}
         headers={[
           <>{'Observation'}</>,
           <>{'Unit and denominator'}</>,
@@ -1658,7 +1682,7 @@ function RLAIFLesson() {
           [
             <>{'Mapped judge agreement'}</>,
             <>{'4 preselected pairs, 2 mapped means above .5'}</>,
-            <>{'Agreement with supplied AI order on this tiny observer sample'}</>,
+            <>{'Agreement with the released AI order on this tiny observer sample'}</>,
           ],
           [
             <>{'Reward-head fit'}</>,
@@ -1667,7 +1691,7 @@ function RLAIFLesson() {
           ],
           [
             <>{'Policy ranking'}</>,
-            <>{'12 supplied held-out pairs per seed/method'}</>,
+            <>{'12 released held-out pairs per seed/method'}</>,
             <>{'Score ordering under a stated sum/mean/gain convention'}</>,
           ],
           [
@@ -1690,7 +1714,7 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          'Lee and colleagues separately measure AI-label agreement, trained reward models and human comparisons of resulting policies. Their summary of similar RLAIF/RLHF performance is bound to the evaluated tasks, annotators and models. A nonsignificant difference is not proof that any two procedures are equivalent. Their harmlessness assessment is also a different criterion from our lexical prediction or supplied pair ranking. '
+          'Lee and colleagues separately measure AI-label agreement, trained reward models and human comparisons of resulting policies. Their summary of similar RLAIF/RLHF performance is bound to the evaluated tasks, annotators and models. A nonsignificant difference is not proof that any two procedures are equivalent. Their harmlessness assessment is also a different criterion from our lexical prediction or released-pair ranking. '
         }
         <a href={'https://arxiv.org/html/2309.00267v2'}>
           {'RLAIF study, evaluation and limitations'}
@@ -1713,7 +1737,7 @@ function RLAIFLesson() {
       </Prose>
 
       <NeuralTable
-        caption={'12. Choose an evaluator and count the work it needs'}
+        caption={'Continuation training work per arm'}
         headers={[
           <>{'Continuation training work'}</>,
           <>{'SFT'}</>,
@@ -1745,7 +1769,7 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          "The real-data training program's measured wall time is about 99.28 seconds on this CPU execution, including its warm starts, continuations, cache and evaluation. The separate judge and native-contract stages are not included in that number. Token counters expose a workload; wall time additionally depends on architecture, kernels, hardware, threading and overhead. A CPU count cannot promise the paper's GPU speedup or half of another method's memory. Historical API-labeling prices also do not establish current costs."
+          "The real-data training program's measured wall time is about 99.28 seconds on this CPU execution, including its warm starts, continuations, cache and evaluation. The separate judge and native-contract stages are not included in that number. Token counters expose a workload; wall time additionally depends on architecture, kernels, hardware, threading and overhead. A CPU count cannot promise the paper's GPU speedup or half of another method's memory. Past API-labeling prices also do not establish current costs."
         }
       </Prose>
 
@@ -1771,7 +1795,7 @@ function RLAIFLesson() {
         {''}
         <code>{'run_all.py'}</code>
         {
-          ' prepares the vocabulary, schedules and exact judge prompts before fitting. It writes a prospective freeze of program/data/tokenizer/environment and model-cache identities. Stage receipts bind their inputs, dependency receipts, result bytes and actual exit status. A retained result is reused only when those transitive bindings match. It is not replayed because the current display would look better after another fit.'
+          ' prepares the vocabulary, schedules and exact judge prompts before fitting. Before any fit it writes the hashes of the programs, data, tokenizer, environment and model cache. Each stage then writes a record of its inputs, the records of the stages it depends on, its result bytes and its exit status. A saved result is reused only when all of those match. It is not replayed because the current display would look better after another fit.'
         }
       </Prose>
 
@@ -1782,7 +1806,7 @@ function RLAIFLesson() {
         </a>
         {' and read the '}
         <a href={'/learn/examples/rlaif-methods/README.md'}>{'setup README'}</a>
-        {'. Use Python 3.12 in a local environment with the supplied '}
+        {'. Use Python 3.12 in a local environment with the included '}
         <a href="/learn/examples/rlaif-methods/requirements.txt">
           <code>{'requirements.txt'}</code>
         </a>
@@ -1797,17 +1821,25 @@ function RLAIFLesson() {
 
       <Prose>
         {
-          'Preparation may download the declared public Flan checkpoint to your local cache. The actual saved study was frozen before any new inference or fit. '
+          "Preparation may download the declared public Flan checkpoint to your local cache. The saved study's inputs were fixed before any inference or fit. "
         }
-        <code>{'feedback_learning.py'}</code>
+        <code>
+          {'feedback_learning.'}
+          <wbr />
+          {'py'}
+        </code>
         {', '}
         <code>{'rlaif_loop.py'}</code>
         {', '}
-        <code>{'compare_training.py'}</code>
+        <code>
+          {'compare_training.'}
+          <wbr />
+          {'py'}
+        </code>
         {' and '}
         <code>{'trl_methods.py'}</code>
         {
-          " perform declared updates; judge scoring performs pretrained inference. Keep their output directories, environments and model weights outside deployed assets. The lesson's examples are code and retained results, not browser inference or browser model training."
+          " perform declared updates; judge scoring performs pretrained inference. Keep their output directories, environments and model weights outside deployed assets. The lesson's examples are code and saved results, not browser inference or browser model training."
         }
       </Prose>
 
@@ -1820,7 +1852,7 @@ function RLAIFLesson() {
         <code>{'causal_backbone.py'}</code>
         {' and '}
         <code>{'response_scores.py'}</code>
-        {' are supplied exact prerequisite dependencies; '}
+        {' are the exact prerequisite dependencies, included in the download; '}
         <code>{'records.json'}</code>
         {
           ' preserves source text rather than an invented replacement. The archive and individual files contain the same bytes listed in the manifest. If the archive download fails, use the file index to download the individual programs, dependencies and data files.'
@@ -1838,26 +1870,42 @@ function RLAIFLesson() {
 
         <Prose>
           {
-            "A judge assigns slot 1 probability .65 when A is first and .20 when B is first. Both passes are valid two-option distributions. Find A's soft target and order gap. A colleague reports "
+            "A judge scores two complete options in each order and reports log scores, not probabilities. With A first, option 1 has log score −0.9 and option 2 has −2.1. With B first, option 1 has −1.2 and option 2 has −0.6. Find A's conditional probability in each pass, its mapped soft target and the order gap. A colleague averages the two option-1 probabilities: what number do they get, and what is wrong with it?"
           }
-          <code>{'(.65+.20)/2=.425'}</code>
-          {': identify the mistake.'}
         </Prose>
         <details>
           <summary>Hint</summary>
-          <Prose>{' The second slot-1 probability belongs to B.'}</Prose>
+          <Prose>
+            {
+              ' Conditional normalization over two options is the sigmoid of the log-score difference. In the second pass option 1 is B.'
+            }
+          </Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
-            {' In the second pass A has probability '}
-            <code>{'1−.20=.80'}</code>
-            {'. Its mapped target is '}
-            <code>{'(.65+.80)/2=.725'}</code>
+            {' First pass: '}
+            <code>{'P(option 1) = σ(−0.9−(−2.1)) = σ(1.2) ≈ .768525'}</code>
+            {', and option 1 is A. Second pass: '}
+            <code>{'P(option 1) = σ(−1.2−(−0.6)) = σ(−0.6) ≈ .354344'}</code>
+            {", but option 1 is B, so A's probability is "}
+            <code>{'1−.354344 = .645656'}</code>
+            {'. The mapped target is '}
+            <code>
+              {'(.768525+.645656)/'}
+              <wbr />
+              {'2 ≈ .707091'}
+            </code>
             {', with order gap '}
-            <code>{'|.65−.80|=.15'}</code>
+            <code>{'|.768525−.645656| ≈ .122868'}</code>
+            {". The colleague's "}
+            <code>
+              {'(.768525+.354344)/'}
+              <wbr />
+              {'2 ≈ .561434'}
+            </code>
             {
-              '. The colleague averaged two different response identities. The corrected number is still conditional judge confidence, not a .725 probability of human correctness.'
+              ' averages two different response identities. Even the corrected number is conditional judge confidence over two options, not a probability of human correctness, and the mass on all other outputs never entered it.'
             }
           </Prose>
         </details>
@@ -1867,32 +1915,46 @@ function RLAIFLesson() {
 
         <Prose>
           {
-            'Let the supplied A target be q=.6 and the reward model predict p=.25. Calculate full soft BCE and its score-gap derivative. Compare a hard A label weighted by .6. Find the optimum gap for each objective.'
+            'A reward head scores response A at 0.35 and response B at 1.3. The soft target for A is q=.62. Calculate the predicted preference p, full soft BCE and its score-gap derivative. Compare a hard A label weighted by .62. Find the optimum gap for each objective.'
           }
         </Prose>
         <details>
           <summary>Hint</summary>
           <Prose>
-            {' The B term remains in soft BCE; '}
-            <code>{'dp/dg=p(1−p)'}</code>
+            {' The gap is '}
+            <code>{'rA−rB'}</code>
+            {'; '}
+            <code>{'p = σ(gap)'}</code>
+            {'. The B term remains in soft BCE, and '}
+            <code>{'dp/dg = p(1−p)'}</code>
             {'.'}
           </Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
-            {' Full loss is '}
-            <code>{'−.6 log(.25)−.4 log(.75)≈.946849'}</code>
+            {' The gap is −0.95, so '}
+            <code>{'p = σ(−0.95) ≈ .278885'}</code>
+            {'. Full loss is '}
+            <code>{'−.62 log(.278885)−.38 log(.721115) ≈ .915956'}</code>
             {', and '}
-            <code>{'dL/dg=p−q=−.35'}</code>
+            <code>
+              {'dL/'}
+              <wbr />
+              {'dg = p−q ≈ −.341115'}
+            </code>
             {'. The weighted hard loss is '}
-            <code>{'−.6 log(.25)≈.831777'}</code>
+            <code>{'−.62 log(.278885) ≈ .791713'}</code>
             {', with derivative '}
-            <code>{'.6(p−1)=−.45'}</code>
-            {'. Soft BCE reaches its unique finite probability optimum at p=.6, gap '}
-            <code>{'log(.6/.4)≈.405465'}</code>
+            <code>{'.62(p−1) ≈ −.447091'}</code>
+            {'. Soft BCE reaches its unique finite optimum at p=.62, gap '}
+            <code>
+              {'log(.62/'}
+              <wbr />
+              {'.38) ≈ .489548'}
+            </code>
             {
-              '. The weighted hard objective continues favoring p→1 and gap→∞; multiplying it by .6 does not create the missing uncertainty term. Adding the same constant to both reward scores does not alter either gap calculation.'
+              '. The weighted hard objective continues favoring p→1 and gap→∞; multiplying it by .62 does not create the missing uncertainty term. Adding the same constant to both reward scores does not alter either gap calculation.'
             }
           </Prose>
         </details>
@@ -1902,15 +1964,15 @@ function RLAIFLesson() {
 
         <Prose>
           {'Four predictive rows have probabilities '}
-          <code>{'[.1,.3,.4,.2]'}</code>
+          <code>{'[.1, .3, .4, .2]'}</code>
           {', '}
-          <code>{'[.6,.1,.1,.2]'}</code>
+          <code>{'[.6, .1, .1, .2]'}</code>
           {', '}
-          <code>{'[.2,.5,.2,.1]'}</code>
+          <code>{'[.2, .5, .2, .1]'}</code>
           {' and '}
-          <code>{'[.25,.25,.25,.25]'}</code>
+          <code>{'[.25, .25, .25, .25]'}</code>
           {'. The aligned target IDs are '}
-          <code>{'[3,0,1,2]'}</code>
+          <code>{'[3, 0, 1, 2]'}</code>
           {
             '. A buggy expression selects all target columns from all rows. What values should the correct gather return? The fourth target is real EOS ID 2 and a fifth appended pad also has ID 2: which target mask is required?'
           }
@@ -1927,13 +1989,21 @@ function RLAIFLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {' Select '}
-            <code>{'.2,.6,.5,.25'}</code>
+            <code>{'.2, .6, .5, .25'}</code>
             {', four values rather than a 4×4 matrix. In code use '}
-            <code>{'logps.gather(-1, targets.unsqueeze(-1)).squeeze(-1)'}</code>
+            <code>
+              {'logps.'}
+              <wbr />
+              {'gather(-1, targets.'}
+              <wbr />
+              {'unsqueeze(-1)).'}
+              <wbr />
+              {'squeeze(-1)'}
+            </code>
             {' with aligned dimensions. Their log sum is '}
-            <code>{'log(.015)≈−4.199705'}</code>
+            <code>{'log(.015) ≈ −4.199705'}</code>
             {'; own-target mean is that sum divided by 4. The visibility/completion mask is '}
-            <code>{'[1,1,1,1,0]'}</code>
+            <code>{'[1, 1, 1, 1, 0]'}</code>
             {' for the four real targets and appended pad. A rule '}
             <code>{'target_id != 2'}</code>
             {
@@ -1960,11 +2030,11 @@ function RLAIFLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {' Gains are 1 and .5, so h=.5. Target '}
-            <code>{'c=1/(2τ)=2'}</code>
+            <code>{'c = 1/(2τ) = 2'}</code>
             {' gives '}
-            <code>{'(h−c)²=2.25'}</code>
+            <code>{'(h−c)² = 2.25'}</code>
             {' and '}
-            <code>{'2(h−c)=−3'}</code>
+            <code>{'2(h−c) = −3'}</code>
             {
               '. The scaled comparison coordinate τh is .125, whose desired value is .5. The published τ-prefactored square has derivative −.75 in raw-h coordinates. A fixed-τ optimum is unchanged by that positive prefactor, but an optimizer with unchanged learning rate does not receive the same gradient magnitude. Score reduction must match across the four scores before any of these numbers is meaningful.'
             }
@@ -1993,7 +2063,7 @@ function RLAIFLesson() {
             {' Its derivative is '}
             <code>{'2[h−2(.6−.4)]'}</code>
             {', so h*=.4. The minimum is '}
-            <code>{'.6(−1.6)²+.4(2.4)²=3.84'}</code>
+            <code>{'.6(−1.6)²+.4(2.4)² = 3.84'}</code>
             {', equivalently '}
             <code>{'4c²q(1−q)'}</code>
             {
@@ -2006,27 +2076,41 @@ function RLAIFLesson() {
         <H3>{'6. Expose what an observed pair cannot identify'}</H3>
 
         <Prose>
-          {'Use a uniform reference over A/B/C and target '}
-          <code>{'c=log(3)'}</code>
           {
-            '. Construct two normalized policies with A/B ratio 3 but different probability for C. Evaluate observed A>B IPO loss and state what is unidentified.'
+            'Four actions A, B, C, D have a uniform reference. The only observations are A>B and C>D, each with IPO target '
+          }
+          <code>{'c = log(4)'}</code>
+          {
+            '. Construct two normalized policies that give both observed squares zero loss but put different total mass on {A, B}. Which quantity is unidentified, and what single further observation would pin the policy down?'
           }
         </Prose>
         <details>
           <summary>Hint</summary>
-          <Prose>{' Allocate a different total mass to the observed A/B pair.'}</Prose>
+          <Prose>{' Zero loss on one pair fixes only the ratio inside that pair.'}</Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
-            {' Policies '}
-            <code>{'[.30,.10,.60]'}</code>
+            {' With a uniform reference, zero loss needs '}
+            <code>{'πA/πB = 4'}</code>
             {' and '}
-            <code>{'[.60,.20,.20]'}</code>
-            {' both sum to 1 and have A/B ratio 3. The uniform-reference terms cancel, giving '}
-            <code>{'h=log(πA/πB)=log(3)=c'}</code>
+            <code>{'πC/πD = 4'}</code>
+            {'. Policies '}
+            <code>{'[.4, .1, .4, .1]'}</code>
+            {' and '}
+            <code>{'[.16, .04, .64, .16]'}</code>
+            {' both sum to 1 and meet both ratios, so '}
+            <code>{'h = log 4 = c'}</code>
             {
-              " in both, hence observed square zero. C changes from .60 to .20 without changing that loss. Only the A/B ratio is identified by this pair; its total mass and C's probability remain free. An additional observed relation involving C or assumptions with sufficient support are needed. Zero observed loss is not a universal bound on unseen behavior."
+              ' for each pair and both squares are zero. The split of mass between the two observed pairs is free: A+B is .5 in the first policy and .2 in the second, so '
+            }
+            <code>{'πA/πC'}</code>
+            {
+              ' changes from 1 to .25 with no change in loss. One observed comparison linking the pairs, such as B against C with a declared target, fixes '
+            }
+            <code>{'πB/πC'}</code>
+            {
+              '; with the two within-pair ratios and normalization, all four probabilities are then determined. Zero observed loss says nothing about the relation between pairs that were never compared.'
             }
           </Prose>
         </details>
@@ -2047,15 +2131,15 @@ function RLAIFLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {' The matrix rows are '}
-            <code>{'[.5,1,0]'}</code>
+            <code>{'[.5, 1, 0]'}</code>
             {', '}
-            <code>{'[0,.5,1]'}</code>
+            <code>{'[0, .5, 1]'}</code>
             {', '}
-            <code>{'[1,0,.5]'}</code>
+            <code>{'[1, 0, .5]'}</code>
             {'. Each mean is .5. Multiplying the uniform reference by '}
             <code>{'exp(.5/τ)'}</code>
             {' and normalizing gives '}
-            <code>{'[1/3,1/3,1/3]'}</code>
+            <code>{'[1/3, 1/3, 1/3]'}</code>
             {
               '. If scalar scores had A>B and B>C, transitivity would require A>C, contradicting C>A. The preference relation is not defective merely because a transitive scalar cannot represent it. The symmetric identity optimum describes expected wins against the declared behavior, not a claim that each deterministic edge is satisfied.'
             }
@@ -2067,32 +2151,70 @@ function RLAIFLesson() {
 
         <Prose>
           {
-            'A has three target probabilities all .4; B has two all .5. Calculate products, mean logs and geometric scores, then ORPO odds margin and contrast loss. Would summing instead of averaging preserve the numeric odds objective?'
+            'Chosen response A has target probabilities .5, .2 and .4; rejected response B has .6 and .3. Calculate each product, mean log probability and geometric score, then the ORPO log-odds margin and contrast loss. With λ = .25 and the response-only imitation term −a, find the combined loss and its derivative with respect to a. Would summing instead of averaging give the same margin?'
           }
         </Prose>
         <details>
           <summary>Hint</summary>
-          <Prose>{' Exponentiating a mean log is an own-length root of the product.'}</Prose>
+          <Prose>
+            {
+              ' Exponentiating a mean log is an own-length root of the product. The contrast derivative with respect to a is −σ(−m)/(1 − exp(a)).'
+            }
+          </Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
             {' Products are '}
-            <code>{'.4³=.064'}</code>
+            <code>{'.5 · .2 · .4 = .04'}</code>
             {' and '}
-            <code>{'.5²=.25'}</code>
+            <code>{'.6 · .3 = .18'}</code>
             {'. Mean logs are '}
-            <code>{'log(.4)≈−.916291'}</code>
+            <code>
+              {'a = log(.04)/'}
+              <wbr />
+              {'3 ≈ −1.072959'}
+            </code>
             {' and '}
-            <code>{'log(.5)≈−.693147'}</code>
-            {', so qA=.4,qB=.5. Odds are 2/3 and 1; margin '}
-            <code>{'log(2/3)≈−.405465'}</code>
-            {'. Comparison probability '}
-            <code>{'sigmoid(m)=.4'}</code>
-            {', so contrast loss '}
-            <code>{'−log(.4)≈.916291'}</code>
+            <code>
+              {'b = log(.18)/'}
+              <wbr />
+              {'2 ≈ −.857399'}
+            </code>
+            {', so the geometric scores are '}
+            <code>{'qA ≈ .341995'}</code>
+            {' and '}
+            <code>{'qB ≈ .424264'}</code>
+            {'. Odds are '}
+            <code>{'≈ .519746'}</code>
+            {' and '}
+            <code>{'≈ .736907'}</code>
+            {'; the margin is '}
+            <code>
+              {'m = log(.519746/'}
+              <wbr />
+              {'.736907) ≈ −.349123'}
+            </code>
+            {', the comparison probability '}
+            <code>{'σ(m) ≈ .413595'}</code>
+            {' and the contrast loss '}
+            <code>{'softplus(−m) ≈ .882868'}</code>
+            {'. The combined loss is '}
+            <code>{'1.072959 + .25 · .882868 ≈ 1.293675'}</code>
+            {'. The contrast derivative is '}
+            <code>
+              {'−σ(−m)/'}
+              <wbr />
+              {'(1 − exp(a)) = −.586405/'}
+              <wbr />
+              {'.658005 ≈ −.891186'}
+            </code>
+            {', so the combined derivative is '}
+            <code>{'−1 + .25 · (−.891186) ≈ −1.222797'}</code>
+            {'. With sums, the scores become log .04 and log .18, and the margin is '}
+            <code>{'≈ −1.661706'}</code>
             {
-              '. Both conventions rank B above A here, but replacing means with sums would instead use .064 and .25 as the scores, producing a different margin and gradient. Agreement on one ranking does not establish computational equivalence. Neither pair of scores is a normalized distribution over all possible responses.'
+              ', not −.349123: both rank B above A here, but the objective and its gradient differ. Agreement on one ranking does not establish computational equivalence. Neither pair of scores is a normalized distribution over all possible responses.'
             }
           </Prose>
         </details>
@@ -2101,27 +2223,39 @@ function RLAIFLesson() {
         <H3>{'9. Follow opposing gradients into a shared weight'}</H3>
 
         <Prose>
-          {'At θ=0 use target probabilities '}
-          <code>{'sigmoid(θ)'}</code>
-          {' for A and '}
-          <code>{'sigmoid(3θ)'}</code>
           {
-            ' for B. Compute the response-only imitation derivative, odds-contrast derivative and total at λ=.2 and λ=.8. Apply one descent step with learning rate .05. Where does the total derivative cancel?'
+            'A single scale parameter w multiplies a chosen-token feature 2 and a rejected-token feature 7, so the target probabilities are '
+          }
+          <code>{'sigmoid(2w)'}</code>
+          {' for A and '}
+          <code>{'sigmoid(7w)'}</code>
+          {
+            ' for B. At w=0 compute the response-only imitation derivative, odds-contrast derivative and total at λ=.2 and λ=.6. Apply one descent step with learning rate .04. At which λ does the total derivative cancel?'
           }
         </Prose>
         <details>
           <summary>Hint</summary>
-          <Prose>{" At zero, ORPO's comparison sigmoid is .5; odds logits equal θ and 3θ."}</Prose>
+          <Prose>{' At zero, every sigmoid is .5; the odds logits equal 2w and 7w.'}</Prose>
         </details>
         <details>
           <summary>Worked solution</summary>
           <Prose>
-            {' Imitation derivative is −.5. Margin is θ−3θ=−2θ, so contrast derivative is '}
-            <code>{'−sigmoid(−m)·(−2)=+1'}</code>
-            {' at zero. Total is '}
-            <code>{'−.5+λ'}</code>
+            {' Imitation '}
+            <code>{'−log sigmoid(2w)'}</code>
+            {' has derivative '}
+            <code>{'−2(1−.5) = −1'}</code>
+            {'. The margin is '}
+            <code>{'2w−7w = −5w'}</code>
+            {', so the contrast derivative is '}
+            <code>{'−sigmoid(−m)·(−5) = +2.5'}</code>
+            {' at zero. The total is '}
+            <code>{'−1+2.5λ'}</code>
+            {': −.5 at λ=.2 and +.5 at λ=.6. Descent sends w to '}
+            <code>{'0−.04(−.5) = +.02'}</code>
+            {' or '}
+            <code>{'0−.04(.5) = −.02'}</code>
             {
-              ", hence −.3 at λ=.2 and +.3 at λ=.8. Descent sends θ to +.015 or −.015 respectively. Cancellation is λ=.5 at this state. The contrast favors A relative to B, but decreasing θ reduces B's target probability faster; it can reduce A's absolute probability too. Shared-parameter effects explain the opposition. This is a local derivative example, not a fitted quality-versus-λ curve."
+              ". Cancellation is at λ=.4 for this state. The contrast favors A relative to B, but lowering w lowers B's target probability faster than A's, so it can also reduce A's absolute probability. This is a local derivative example, not a fitted quality-versus-λ curve."
             }
           </Prose>
         </details>
@@ -2131,7 +2265,7 @@ function RLAIFLesson() {
 
         <Prose>
           {
-            'A single-response judge puts mass .2 at rating 2, .3 at 6 and .5 at 9. Find its expected rating and reward mapped from [1,10] to [−1,1]. A report calls the reward “the probability A beats B.” Repair that interpretation.'
+            'A judge rates response A alone on a 1–5 scale. It puts mass .1 on 1, .2 on 3, .3 on 4 and .4 on 5. Find the expected rating, the reward mapped from [1,5] to [0,1], and the same reward mapped to [−1,1]. A report calls the [0,1] value “the probability A beats B.” Repair that interpretation.'
           }
         </Prose>
         <details>
@@ -2142,15 +2276,13 @@ function RLAIFLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {' Expectation is '}
-            <code>{'.2·2+.3·6+.5·9=6.7'}</code>
-            {'. Mapped reward is '}
-            <code>{'2(6.7−1)/9−1≈.266667'}</code>
+            <code>{'.1·1+.2·3+.3·4+.4·5 = 3.9'}</code>
+            {'. Mapped to [0,1] the reward is '}
+            <code>{'(3.9−1)/4 = .725'}</code>
+            {'; mapped to [−1,1] it is '}
+            <code>{'2(.725)−1 = .45'}</code>
             {
-              '. It is a signed value, not a probability. The conditional distribution concerns ordinal rating options for A alone; neither a B comparison nor calibration of rating distances has been measured. Even '
-            }
-            <code>{'.633333'}</code>
-            {
-              ', the reward remapped to [0,1], would not become a pairwise probability merely by changing its numerical range.'
+              '. Both are affine rescalings of one expected rating, so neither is a probability of anything. The conditional distribution concerns ordinal rating options for A alone; no B comparison was made and no calibration of rating distances was measured. Landing in [0,1] does not turn a rescaled rating into a pairwise preference probability.'
             }
           </Prose>
         </details>
@@ -2160,11 +2292,11 @@ function RLAIFLesson() {
 
         <Prose>
           {'Two chosen sequences have shifted prompt log probabilities '}
-          <code>{'[−2,−6]'}</code>
+          <code>{'[−2, −6]'}</code>
           {' and '}
           <code>{'[−2]'}</code>
           {', followed by response logs '}
-          <code>{'[−1,−3]'}</code>
+          <code>{'[−1, −3]'}</code>
           {' and '}
           <code>{'[−5]'}</code>
           {
@@ -2181,11 +2313,11 @@ function RLAIFLesson() {
             {
               ' Full negative log sums are 12 and 7, counts 4 and 2. The full-prompt token-weighted NLL is '
             }
-            <code>{'19/6≈3.166667'}</code>
+            <code>{'19/6 ≈ 3.166667'}</code>
             {'. Response sums are 4 and 5, counts 2 and 1, giving token-weighted '}
-            <code>{'9/3=3'}</code>
+            <code>{'9/3 = 3'}</code>
             {'. Equal-response mean NLL is '}
-            <code>{'(4/2+5/1)/2=3.5'}</code>
+            <code>{'(4/2+5/1)/2 = 3.5'}</code>
             {
               ". The pinned native ORPO bridge needs 19/6 for imitation, while its odds still use each response's own mean log probability. Altering only a mask without matching the denominator does not prove parity. Real EOS belongs among response targets; pads and the unpredicted initial token do not belong in any shifted target numerator."
             }
@@ -2197,7 +2329,7 @@ function RLAIFLesson() {
 
         <Prose>
           {
-            'Method X reports 9 of 12 mean-score wins; method Y reports 18 of 20 summed- score wins on different prompts. A colleague declares Y better and proposes selecting its best test checkpoint. Design a comparison that supports a stated conclusion without changing training from the held-out outcome.'
+            'Method X reports 9 of 12 mean-score wins; method Y reports 18 of 20 summed-score wins on different prompts. A colleague declares Y better and proposes selecting its best test checkpoint. Design a comparison that supports a stated conclusion without changing training from the held-out outcome.'
           }
         </Prose>
         <details>
@@ -2212,7 +2344,7 @@ function RLAIFLesson() {
             {
               ' These fractions concern different populations and score units, so they cannot establish the proposed ranking. Score both methods on the same prespecified held-out records, with identical tokenizer, masks, tie rule and normalization. Preserve record-level paired results and every declared seed. Use a fixed terminal rule or a separate validation set for checkpoint selection; choosing the best test checkpoint leaks evaluation into model selection. This repaired study supports comparative '
             }
-            <strong>{'supplied- pair score agreement'}</strong>
+            <strong>{'released-pair score agreement'}</strong>
             {
               ' under those conditions. For generated-answer quality, add actual matched generations and an independent criterion-grounded evaluation rather than renaming the ranking metric.'
             }
@@ -2224,7 +2356,7 @@ function RLAIFLesson() {
 
         <Prose>
           {
-            "Three supplied comparisons are planned with both orders. A judge always chooses slot 1 when a pass is valid; one pair's second pass is missing after a parse failure. What mapped targets exist? A colleague reports all three as neutral .5. Give an independent validation plan."
+            "Three labelled comparisons are planned with both orders. A judge always chooses slot 1 when a pass is valid; one pair's second pass is missing after a parse failure. What mapped targets exist? A colleague reports all three as neutral .5. Give an independent validation plan."
           }
         </Prose>
         <details>
@@ -2245,14 +2377,14 @@ function RLAIFLesson() {
 
         <Prose>
           {
-            'You want to change the local ORPO imitation mask to match the pinned native trainer. Describe one complete implementation/evaluation plan using the supplied programs. Include a no-target case, a same-state gradient/update check and a limit on the resulting conclusion.'
+            'You want to change the local ORPO imitation mask to match the pinned native trainer. Describe one complete implementation and evaluation plan using the downloadable programs. Include a no-target case, a same-state gradient/update check and a limit on the resulting conclusion.'
           }
         </Prose>
         <details>
           <summary>Hint</summary>
           <Prose>
             {
-              ' A legitimate new experiment has its own prospective identity; it does not overwrite the original frozen observations.'
+              ' A legitimate variant experiment has its own declared identity; it does not overwrite the saved observations.'
             }
           </Prose>
         </details>
@@ -2260,7 +2392,7 @@ function RLAIFLesson() {
           <summary>Worked solution</summary>
           <Prose>
             {
-              " Preserve the original program, protocol, receipts and results. Create a named variant with full visible prompt-plus-response imitation targets and the token-weighted batch denominator. Retain response-only own means for odds, exact source data, train-only vocabulary, splits, schedules and starting state. Before fitting, freeze that variant's sources and explicitly declare whether the native-compatible mask changes the intended study question. Check manual target sums/counts on practice 11's rows and reject a batch with no valid predicted targets rather than dividing by zero. On the same tiny GPT-2 state, compare loss components, every parameter gradient and one actual SGD update to the pinned library; conserve the frozen reference for an IPO control. If doing new fits, declare their budget, coefficients and terminal rule first, execute once, and report all paired outcomes plus unknowns and mask/work differences. A matched update proves local computational agreement. Held-out score/NLL changes remain proxy measurements, not evidence that human answer quality improved. Multiple implementations are acceptable if these invariants are explicit and checked."
+              " Keep the existing program, protocol, stage records and results unchanged. Create a named variant with full visible prompt-plus-response imitation targets and the token-weighted batch denominator. Retain response-only own means for odds, exact source data, train-only vocabulary, splits, schedules and starting state. Before fitting, fix and hash that variant's sources and explicitly declare whether the native-compatible mask changes the intended study question. Check manual target sums/counts on practice 11's rows and reject a batch with no valid predicted targets rather than dividing by zero. On the same tiny GPT-2 state, compare loss components, every parameter gradient and one actual SGD update to the pinned library; keep the frozen reference for an IPO control. If running further fits, declare their budget, coefficients and terminal rule first, execute once, and report all paired outcomes plus unknowns and mask/work differences. A matched update proves local computational agreement. Held-out score/NLL changes remain proxy measurements, not evidence that human answer quality improved. Multiple implementations are acceptable if these invariants are explicit and checked."
             }
           </Prose>
         </details>
@@ -2272,7 +2404,7 @@ function RLAIFLesson() {
         {"For another presentation of preference objectives, read Hugging Face's "}
         <a href={'https://huggingface.co/blog/pref-tuning'}>{'preference-tuning walkthrough'}</a>
         {
-          '. Its diagrams and code explain DPO versus IPO and the sum/mean correction. This is a historical 2024 maintainer article: its original experimental comparisons are not a ranking of current methods, and its old API snippets do not replace the pinned executable contract above. Reading an alternate explanation should help you reconstruct the four scores and reductions, not memorize a slogan about stability.'
+          '. Its diagrams and code explain DPO versus IPO and the sum/mean correction. This is a 2024 maintainer article: its experimental comparisons are not a ranking of current methods, and its old API snippets do not replace the pinned executable contract above. Reading an alternate explanation should help you reconstruct the four scores and reductions, not memorize a slogan about stability.'
         }
       </Prose>
 
@@ -2298,7 +2430,7 @@ function RLAIFLesson() {
             }
           </a>
           {
-            '. The published AISTATS 2024 treatment develops ΨPO, identity IPO, cycles, support assumptions and the finite-target objective. Its positive τ prefactor is retained as a scale distinction from the local/TRL loss. The exact published main text and appendices underpin section 7.'
+            '. The published AISTATS 2024 treatment develops ΨPO, identity IPO, cycles, support assumptions and the finite-target objective. Its positive τ prefactor is kept as a scale distinction from the local/TRL loss. The exact published main text and appendices underpin section 7.'
           }
         </li>
         <li>
@@ -2337,7 +2469,7 @@ function RLAIFLesson() {
             {'UltraFeedback Binarized data and processing source'}
           </a>
           {
-            '. The released scores, pair construction and license explain the source of our labels. The supplied provenance distinguishes the observed repository revision from the actual retained API bytes and deterministic subset.'
+            '. The released scores, pair construction and license explain the source of our labels. The provenance file distinguishes the observed repository revision from the saved API bytes and deterministic subset.'
           }
         </li>
       </ul>

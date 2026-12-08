@@ -47,29 +47,29 @@ def terminal_count(result, name):
     return sum(row["request"] == name and row["event"] == "terminal" for row in result["events"])
 
 
-def comparison_fixture():
+def comparison_example():
     import hashlib
-    prompt = "supplied fixture"
+    prompt = "example prompt"
     workload = [{"request_id": key, "prompt": prompt,
                  "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
                  "prompt_ids": [11, 12], "cap": 2, "arrival_offset_s": 0.0} for key in ["A", "B"]]
     common = {"model_sha256": "0" * 64, "tokenizer_sha256": "1" * 64,
-              "precision": "synthetic; no model", "sampler": "supplied",
+              "precision": "synthetic; no model", "sampler": "given",
               "cache_policy": "cold", "load_policy": "fixed simultaneous arrivals",
-              "quality_rule": "supplied true", "metric_semantics": "local elapsed content and terminal",
-              "stop_policy": "supplied", "workload": workload}
+              "quality_rule": "given true", "metric_semantics": "local elapsed content and terminal",
+              "stop_policy": "given", "workload": workload}
     return {"manifest": common, "treatment": {"name": "left", "runtime_sha256": "2" * 64, "configuration": {}},
             "window": {"start": 0, "end": 2, "cutoff": 2},
             "slo": {"first_output_s": .5, "terminal_s": 1},
-            "traces": [asdict(RequestTrace("A", "fixture", 0, 0, 0, (.2, .4), None, .5, "completed", True)),
-                       asdict(RequestTrace("B", "fixture", 0, terminal=0, outcome="rejected"))]}
+            "traces": [asdict(RequestTrace("A", "example", 0, 0, 0, (.2, .4), None, .5, "completed", True)),
+                       asdict(RequestTrace("B", "example", 0, terminal=0, outcome="rejected"))]}
 
 
 def run(output, source_root=None):
     directory = Path(output)
     directory.mkdir(parents=True, exist_ok=False)
     results = []
-    report = {"status": "started", "scope": "deterministic finite algorithms and supplied records; no native/model calls", "cases": results}
+    report = {"status": "started", "scope": "deterministic finite algorithms and given records; no native/model calls", "cases": results}
     with (directory / "events.jsonl").open("x", encoding="utf8") as log:
         def journal(value):
             log.write(json.dumps(value, ensure_ascii=False, allow_nan=False) + "\n")
@@ -109,22 +109,22 @@ def run(output, source_root=None):
                         "scatter": scatter_last(actual, [[i, -i] for i in range(7)]),
                         "permuted": pack(jobs[::-1])}
             observe("packed-boundaries", {"lengths": [3, 4]}, packed_case, lambda row: row["actual"]["offsets"] == [0, 3, 7] and all(row["actual"][key] == value for key, value in row["reference"].items()) and row["scatter"] == {"A": [2, -2], "B": [6, -6]} and row["permuted"]["last_rows"] == {"B": 3, "A": 6})
-            fixtures = [
+            wire_examples = [
                 (b'\xef\xbb\xbf:comment\r\ndata: {"content":"\xc3\xa9"}\r\n\r\ndata: {"stop":true}\n\n', ['{"content":"é"}', '{"stop":true}']),
                 (b'data: first\rdata: second\r\r', ['first\nsecond']),
                 (b'data:\n\n:comment\n\ndata: x\n\n', ['', 'x']),
             ]
-            for index, (wire, expected) in enumerate(fixtures):
+            for index, (wire, expected) in enumerate(wire_examples):
                 for split in range(len(wire) + 1):
                     observe(f"SSE-{index}-split-{split}", {"wire_hex": wire.hex(), "split": split}, lambda wire=wire, split=split: parse_chunks([wire[:split], wire[split:]]), lambda row, expected=expected: row == (expected, False))
             observe("SSE-partial-EOF", {}, lambda: parse_chunks([b'data: {"stop":true}']), lambda row: row == ([], True))
             observe("SSE-invalid-UTF8", {}, lambda: refused(lambda: parse_chunks([b'data: \xff\n\n'])), lambda row: row["refused"])
             observe("SSE-incomplete-UTF8", {}, lambda: refused(lambda: parse_chunks([b'data: \xc3'])), lambda row: row["refused"])
             observe("native-malformed-JSON", {}, lambda: refused(lambda: native_record('[DONE]')), lambda row: row["refused"])
-            a = RequestTrace("A", "fixture", 0, .05, .1, (.3, .5, .7), (.3, .5, .7), .8, "completed", True)
-            b = RequestTrace("B", "fixture", .1, .15, .2, (.9,), None, 1, "completed", True)
-            c = RequestTrace("C", "fixture", .2, terminal=.2, outcome="rejected")
-            d = RequestTrace("D", "fixture", .3, .31, .35, terminal=.45, outcome="canceled")
+            a = RequestTrace("A", "example", 0, .05, .1, (.3, .5, .7), (.3, .5, .7), .8, "completed", True)
+            b = RequestTrace("B", "example", .1, .15, .2, (.9,), None, 1, "completed", True)
+            c = RequestTrace("C", "example", .2, terminal=.2, outcome="rejected")
+            d = RequestTrace("D", "example", .3, .31, .35, terminal=.45, outcome="canceled")
             observe("clock-endpoints", asdict(a), lambda: request_metrics(a), lambda row: math.isclose(row["token_ttft_s"], .3) and math.isclose(row["token_tpot_s"], .2) and math.isclose(row["terminal_latency_s"], .8))
             observe("all-offered-denominator", {}, lambda: cohort_metrics([a, b, c, d], 0, 2, 2, SLO(.5, 1)), lambda row: (row["offered"], row["completed"], row["good"]) == (4, 2, 1) and row["offered_success_fraction"] == .25 and row["arrival_cohort_goodput_requests_per_s"] == .5)
             observe("cutoff-censoring", {"cutoff": .4}, lambda: request_metrics(a, .4), lambda row: row["observed_outcome"] == "censored" and row["terminal_latency_s"] is None and row["tokens_observed"] == 1 and row["token_tpot_s"] is None)
@@ -134,7 +134,7 @@ def run(output, source_root=None):
             observe("evidence-identity", {}, lambda: validate_manifest(manifest, source_root), lambda row: row["verification"] == ("local bytes checked" if source_root is not None else "pin metadata only"))
             observe("joint-route-unknown", {}, lambda: select_candidates(manifest, {"route.windows_cpu_pythia14m_f16_observed": True}), lambda row: row["eligible"] == [] and len(row["unknown"]) == 6)
             observe("documented-removal", {}, lambda: select_candidates(manifest, {"backend.tensorrt_available": True}), lambda row: "tensorrt-llm" in row["excluded"] and "vllm" in row["unknown"])
-            left = comparison_fixture()
+            left = comparison_example()
             right = copy.deepcopy(left)
             right["treatment"]["name"] = "right"
             right["traces"][0]["terminal"] = .6
@@ -144,7 +144,7 @@ def run(output, source_root=None):
             observe("cache-confound", {}, lambda: compare_runs(left, changed), lambda row: not row["comparable"] and "cache_policy" in row["audit"]["held_fields_differ"])
             missing = copy.deepcopy(right)
             missing["traces"].pop()
-            observe("missing-offered-receipt", {}, lambda: compare_runs(left, missing), lambda row: not row["comparable"] and row["audit"]["missing_receipts"]["right"] == ["B"])
+            observe("missing-offered-trace", {}, lambda: compare_runs(left, missing), lambda row: not row["comparable"] and row["audit"]["missing_traces"]["right"] == ["B"])
             report["status"] = "passed"
         except Exception as error:
             report["status"] = "failed"

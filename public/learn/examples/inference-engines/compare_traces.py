@@ -2,8 +2,8 @@
 
 The common manifest describes controls held equal. Runtime/configuration under
 comparison belongs in treatment and remains visible. Every offered request must
-have a receipt, including explicit pending/error/rejected/canceled outcomes.
-Missing receipts block aggregate comparison instead of disappearing from counts.
+have a trace record, including explicit pending/error/rejected/canceled outcomes.
+Missing trace records block aggregate comparison instead of disappearing from counts.
 """
 import argparse
 import copy
@@ -71,7 +71,7 @@ def validate_run(run):
             raise ValueError('exact nonempty prompt IDs required')
         cap = row.get('cap')
         if type(cap) is not int or cap < 1:
-            raise ValueError('comparison fixture requires a positive output cap')
+            raise ValueError('comparison example requires a positive output cap')
         arrival = row.get('arrival_offset_s')
         if isinstance(arrival, bool) or not isinstance(arrival, (int,float)) or not math.isfinite(arrival) or arrival < 0:
             raise ValueError('declare finite offered arrival offset')
@@ -80,7 +80,7 @@ def validate_run(run):
         raise ValueError('explicit treatment name required')
     identity_hash(treatment.get('runtime_sha256'), 'treatment runtime_sha256')
     if not isinstance(treatment.get('configuration'), dict):
-        raise ValueError('retain the complete treatment configuration object')
+        raise ValueError('include the complete treatment configuration object')
     canonical(treatment)
     records = run.get('traces')
     if not isinstance(records, list):
@@ -88,7 +88,7 @@ def validate_run(run):
     traces = [from_dict(row) for row in records]
     got = [row.request_id for row in traces]
     if len(got) != len(set(got)) or set(got)-ids:
-        raise ValueError('duplicate or undeclared request receipt')
+        raise ValueError('duplicate or undeclared request trace')
     window = run.get('window')
     if not isinstance(window, dict) or set(window) != {'start','end','cutoff'}:
         raise ValueError('window needs exactly start, end and cutoff')
@@ -100,7 +100,7 @@ def validate_run(run):
             raise ValueError('actual offered arrival differs from controlled workload')
         if not window['start'] <= trace.arrival < window['end']:
             raise ValueError('all declared offered requests must be in the cohort window')
-    # Validate clock/window semantics even when receipts are missing.
+    # Validate clock/window semantics even when trace records are missing.
     summary = cohort_metrics(traces, window['start'], window['end'], window['cutoff'], slo)
     missing = sorted(ids-set(got))
     return traces, summary, missing
@@ -120,7 +120,7 @@ def compare_runs(left, right):
         'left_manifest_sha256':digest(left['manifest']),
         'right_manifest_sha256':digest(right['manifest']),
         'held_fields_differ':differences,
-        'missing_receipts':{'left':left_missing, 'right':right_missing},
+        'missing_traces':{'left':left_missing, 'right':right_missing},
         'treatments':{'left':left['treatment'], 'right':right['treatment']},
     }
     if differences or left_missing or right_missing:
@@ -149,29 +149,29 @@ def compare_runs(left, right):
 
 
 def example():
-    """Literal calculation fixture; not acquired native benchmark data."""
+    """Small hand-written calculation example; not measured native benchmark data."""
     prompt = 'illustrative'
     workload = [{'request_id':rid,'prompt':prompt,
                  'prompt_sha256':hashlib.sha256(prompt.encode()).hexdigest(),
                  'prompt_ids':[11,12], 'cap':2, 'arrival_offset_s':0.0}
                 for rid in ['A','B','C']]
     manifest = {'model_sha256':'0'*64, 'tokenizer_sha256':'1'*64,
-                'precision':'synthetic:no model', 'sampler':{'name':'supplied'},
-                'cache_policy':'cold', 'load_policy':'open simultaneous supplied arrivals',
-                'quality_rule':'supplied boolean fixture', 'metric_semantics':'local content receive and terminal elapsed seconds',
-                'stop_policy':{'cap':2,'rule':'supplied fixture'}, 'workload':workload}
+                'precision':'synthetic:no model', 'sampler':{'name':'given'},
+                'cache_policy':'cold', 'load_policy':'open simultaneous arrivals',
+                'quality_rule':'given boolean', 'metric_semantics':'local content receive and terminal elapsed seconds',
+                'stop_policy':{'cap':2,'rule':'fixed cap'}, 'workload':workload}
     traces = [
-        {'request_id':'A','clock_domain':'fixture','arrival':0.0,'admitted':0.0,
+        {'request_id':'A','clock_domain':'example','arrival':0.0,'admitted':0.0,
          'content_event_times':[.2,.4],'terminal':.5,'outcome':'completed','quality_pass':True},
-        {'request_id':'B','clock_domain':'fixture','arrival':0.0,'admitted':0.0,
+        {'request_id':'B','clock_domain':'example','arrival':0.0,'admitted':0.0,
          'content_event_times':[.3,.6],'terminal':.8,'outcome':'completed','quality_pass':True},
-        {'request_id':'C','clock_domain':'fixture','arrival':0.0,'terminal':0.0,'outcome':'rejected'},
+        {'request_id':'C','clock_domain':'example','arrival':0.0,'terminal':0.0,'outcome':'rejected'},
     ]
-    left = {'manifest':manifest, 'treatment':{'name':'supplied-left','runtime_sha256':'2'*64,'configuration':{}},
+    left = {'manifest':manifest, 'treatment':{'name':'example-left','runtime_sha256':'2'*64,'configuration':{}},
             'traces':traces, 'window':{'start':0,'end':2,'cutoff':2},
             'slo':{'first_output_s':.25,'terminal_s':1,'first_output_clock':'content_event'}}
     right = copy.deepcopy(left)
-    right['treatment']['name'] = 'supplied-right'
+    right['treatment']['name'] = 'example-right'
     right['traces'][0]['terminal'] = .6
     result = compare_runs(left,right)
     assert result['comparable']
@@ -184,7 +184,7 @@ def example():
     assert not compare_runs(left,confounded)['comparable']
     missing = copy.deepcopy(right)
     missing['traces'].pop()
-    assert compare_runs(left,missing)['audit']['missing_receipts']['right'] == ['C']
+    assert compare_runs(left,missing)['audit']['missing_traces']['right'] == ['C']
     return result
 
 

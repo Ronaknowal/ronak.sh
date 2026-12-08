@@ -1,7 +1,7 @@
 """Reuse the PRM lesson's exact beam/UCT and expose its work boundary.
 
 python search_budget.py --prm-dir prerequisite
-Both prerequisite files are supplied unchanged. No neural generation or fitting.
+Both prerequisite files are copies of the PRM lesson's programs. No neural generation or fitting.
 """
 from pathlib import Path
 import argparse

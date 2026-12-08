@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-07",
+  "build": "fresh production build, Edge with a real 32 px default font",
+  "pageOverflow": {"390": 0, "768": 0, "1280": 0},
+  "sidewaysScrollersOtherThanCodeBlocks": {"390": 0, "768": 0, "1280": 0},
+  "controlGapMaxPx": {"390": 824, "768": 612, "1280": 645, "limits": {"390": 844, "768": 1024, "1280": 900}, "note": "nearest edge of each changed block (table, drawing, bar group, paragraph) after operating each of 204 controls"},
+  "clippedTextAt390": 0,
+  "labelSweep": {"statesPerWidth": 940, "widths": [390, 1280], "issues": 0, "checks": "labels >= 12 px, stroke/fill through label, label overlap, label outside drawing, literal undefined/NaN/null/Infinity"},
+  "practiceLeakCheck": "practice-leak-check.mjs: 14,143 enumerated lab states; no practice setup reproducible; remaining value coincidences are unrelated quantities",
+  "generator": "scripts/render-dapo-lesson.mjs reproduced the committed topic byte for byte before editing; manuscript pin updated and topic regenerated (lesson.jsx == src/learn/data/topics/dapo.jsx)"
+}

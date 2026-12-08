@@ -192,10 +192,10 @@ const text = {
           "sha256": "dda2c62041b224212ddd5de82c23efd49c34bbb7a71bc70a21a6941036d88fe9"
         },
         "command": [
-          "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\lesson-tools\\Scripts\\python.exe",
+          "scratch\\lesson-tools\\Scripts\\python.exe",
           "-X",
           "utf8",
-          "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\math-foundations-reading-flow\\exponential-families-sufficient-statistics\\content-prepared-r1\\programmes\\rao_blackwell_bernoulli.py"
+          "docs\\teaching\\math-foundations-reading-flow\\exponential-families-sufficient-statistics\\content-prepared-r1\\programmes\\rao_blackwell_bernoulli.py"
         ],
         "stdout": {
           "path": "docs/teaching/math-foundations-reading-flow/exponential-families-sufficient-statistics/content-native-programmes-r1/rao_blackwell_bernoulli.py.stdout.txt",
@@ -231,10 +231,10 @@ const text = {
           "sha256": "f610b713b6a1066db7c1e4da61b9a0ee336d89bf28b4b3e9833c3fc0f666fe9f"
         },
         "command": [
-          "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\lesson-tools\\Scripts\\python.exe",
+          "scratch\\lesson-tools\\Scripts\\python.exe",
           "-X",
           "utf8",
-          "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\math-foundations-reading-flow\\exponential-families-sufficient-statistics\\content-prepared-r1\\programmes\\exponential_family_library.py"
+          "docs\\teaching\\math-foundations-reading-flow\\exponential-families-sufficient-statistics\\content-prepared-r1\\programmes\\exponential_family_library.py"
         ],
         "stdout": {
           "path": "docs/teaching/math-foundations-reading-flow/exponential-families-sufficient-statistics/content-native-programmes-r1/exponential_family_library.py.stdout.txt",
@@ -270,12 +270,12 @@ const text = {
           "sha256": "51dddc366e3d2467e3d9f1af17aa81b964f37f5f862922fd1a4c451322afa9c6"
         },
         "command": [
-          "C:\\Personal Projects and files\\Portfolio\\Portfolio\\scratch\\lesson-tools\\Scripts\\python.exe",
+          "scratch\\lesson-tools\\Scripts\\python.exe",
           "-X",
           "utf8",
-          "C:\\Personal Projects and files\\Portfolio\\Portfolio\\docs\\teaching\\math-foundations-reading-flow\\exponential-families-sufficient-statistics\\content-prepared-r1\\programmes\\paired_gaussian_summaries.py",
+          "docs\\teaching\\math-foundations-reading-flow\\exponential-families-sufficient-statistics\\content-prepared-r1\\programmes\\paired_gaussian_summaries.py",
           "--data",
-          "C:\\Personal Projects and files\\Portfolio\\Portfolio\\public\\learn-assets\\monte-carlo-mcmc\\sleep-pairs.csv"
+          "public\\learn-assets\\monte-carlo-mcmc\\sleep-pairs.csv"
         ],
         "stdout": {
           "path": "docs/teaching/math-foundations-reading-flow/exponential-families-sufficient-statistics/content-native-programmes-r1/paired_gaussian_summaries.py.stdout.txt",

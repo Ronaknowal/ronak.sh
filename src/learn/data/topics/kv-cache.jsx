@@ -36,10 +36,10 @@ function KvCacheLesson() {
     
     <Prose opening="prerequisites">{"The "}<a href={
       "/learn/path/full-curriculum/causal-language-modeling-next-token-prediction?module=large-language-models"
-    }>{"causal language-modeling lesson"}</a>{" supplies the decoder we extend. The "}<a href={
+    }>{"causal language-modeling lesson"}</a>{" provides the decoder we extend. The "}<a href={
       "/learn/path/full-curriculum/grouped-query-attention-gqa-multi-query-attention-mqa?module=large-language-models"
     }>{"grouped-query attention lesson"}</a>{
-      " supplies the projected attention operator and its preallocated cache. We refresh their " +
+      " provides the projected attention operator and its preallocated cache. We refresh their " +
       "inputs before using them. For a first pass, read sections 1–10, then 14 and the core " +
       "practices. Sections 11–13 are visible deeper branches on paging, precision and latent state; " +
       "the core path already explains logical positions, physical storage and validity."
@@ -136,9 +136,9 @@ function KvCacheLesson() {
     
     <div className="neural-equation">
     <MathBlock>{
-      "q=\\sqrt2[\\ln2,0],\\quad\n" +
+      "\\begin{gathered}q=\\sqrt2[\\ln2,0],\\\\\n" +
       "K=\\begin{bmatrix}1&0\\\\0&1\\\\1&1\\end{bmatrix},\\quad\n" +
-      "V=\\begin{bmatrix}2&0\\\\0&2\\\\1&1\\end{bmatrix}."
+      "V=\\begin{bmatrix}2&0\\\\0&2\\\\1&1\\end{bmatrix}.\\end{gathered}"
     }</MathBlock>
     </div>
     
@@ -147,7 +147,7 @@ function KvCacheLesson() {
     <Prose>{"Scaled dot-product attention first computes one score for each key:"}</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"s=\\frac{qK^\\mathsf T}{\\sqrt{d_k}}=[\\ln2,0,\\ln2],\\qquad d_k=2."}</MathBlock>
+    <MathBlock>{"\\begin{gathered}s=\\frac{qK^\\mathsf T}{\\sqrt{d_k}}=[\\ln2,0,\\ln2],\\\\\nd_k=2.\\end{gathered}"}</MathBlock>
     </div>
     
     <Prose>{
@@ -157,7 +157,11 @@ function KvCacheLesson() {
     }<strong>{"value rows"}</strong>{", not a sum of keys:"}</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"o=\\tfrac25[2,0]+\\tfrac15[0,2]+\\tfrac25[1,1]\n=[\\tfrac65,\\tfrac45]."}</MathBlock>
+    <MathBlock>{
+      "\\begin{aligned}o&=\\tfrac25[2,0]+\\tfrac15[0,2]\\\\\n" +
+      "&\\quad+\\tfrac25[1,1]\\\\\n" +
+      "&=[\\tfrac65,\\tfrac45].\\end{aligned}"
+    }</MathBlock>
     </div>
     
     <Prose>{
@@ -174,7 +178,11 @@ function KvCacheLesson() {
     }</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"o'=\\tfrac4{11}[2,0]+\\tfrac2{11}[0,2]\n+\\tfrac4{11}[1,1]+\\tfrac1{11}[-1,1]\n=[1,\\tfrac9{11}]."}</MathBlock>
+    <MathBlock>{
+      "\\begin{aligned}o'&=\\tfrac4{11}[2,0]+\\tfrac2{11}[0,2]\\\\\n" +
+      "&\\quad+\\tfrac4{11}[1,1]+\\tfrac1{11}[-1,1]\\\\\n" +
+      "&=[1,\\tfrac9{11}].\\end{aligned}"
+    }</MathBlock>
     </div>
     
     <Prose>{"The old key and value "}<strong>{"coordinates"}</strong>{" stayed fixed. Their "}<strong>{"attention weights"}</strong>{
@@ -214,7 +222,10 @@ function KvCacheLesson() {
     }</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"M_{ij}=\\text{valid}_j\\;\\land\\;(p^{\\text{key}}_j\\le p^{\\text{query}}_i)."}</MathBlock>
+    <MathBlock>{
+      "\\begin{aligned}M_{ij}&=\\text{valid}_j\\\\\n" +
+      "&\\quad\\land\\;(p^{\\text{key}}_j\\le p^{\\text{query}}_i).\\end{aligned}"
+    }</MathBlock>
     </div>
     
     <Prose>{
@@ -222,7 +233,7 @@ function KvCacheLesson() {
       "positions p need not equal those array indices."
     }</Prose>
     
-    <Prose>{"PyTorch 2.14's "}<code>{"scaled_dot_product_attention"}</code>{" treats a Boolean "}<code>{"attn_mask=True"}</code>{" cell as permitted. Its non-square "}<code>{"is_causal=True"}</code>{
+    <Prose>{"PyTorch 2.14's "}<code>{"scaled_"}<wbr />{"dot_"}<wbr />{"product_"}<wbr />{"attention"}</code>{" treats a Boolean "}<code>{"attn_"}<wbr />{"mask="}<wbr />{"True"}</code>{" cell as permitted. Its non-square "}<code>{"is_"}<wbr />{"causal="}<wbr />{"True"}</code>{
       " mask uses an upper-left alignment. With one query and four keys, that particular alignment " +
       "permits only the first key. It would return [2, 0] in our four-record example, instead of " +
       "[1, 9/11]. Supplying the explicit position mask makes the intended operation unambiguous. Do " +
@@ -261,16 +272,16 @@ function KvCacheLesson() {
     
     <CodeBlock language={"sh"}>{"python -m venv .venv"}</CodeBlock>
     
-    <Prose>{"Activate it with "}<code>{".venv\\Scripts\\Activate.ps1"}</code>{" in PowerShell, or "}<code>{"source .venv/bin/activate"}</code>{" in a POSIX shell, then install and run:"}</Prose>
+    <Prose>{"Activate it with "}<code>{".venv\\"}<wbr />{"Scripts\\"}<wbr />{"Activate."}<wbr />{"ps1"}</code>{" in PowerShell, or "}<code>{"source ."}<wbr />{"venv/"}<wbr />{"bin/"}<wbr />{"activate"}</code>{" in a POSIX shell, then install and run:"}</Prose>
     
     <CodeBlock language={"sh"}>{"python -m pip install numpy==2.3.5 torch==2.14.0\npython cache_trace.py\npython cached_decoder.py"}</CodeBlock>
     
     <Prose>{
       "The README lists each file, the native model setup and separate commands. These two commands " +
-      "do not download data or train a model. Keep the supplied "
-    }<code>{"grouped_attention_cache.py"}</code>{" and "}<code>{"tiny_causal_lm.py"}</code>{
-      " beside the new programs so their imports resolve. The latter contains the prerequisite's " +
-      "training entry point, but this lesson imports its "
+      "do not download data or train a model. Keep "
+    }<code>{"grouped_"}<wbr />{"attention_"}<wbr />{"cache.py"}</code>{" and "}<code>{"tiny_"}<wbr />{"causal_"}<wbr />{"lm.py"}</code>{
+      " from the bundle beside the other programs so their imports resolve. The latter contains the " +
+      "prerequisite's training entry point, but this lesson imports its "
     }<code>{"TinyLM"}</code>{" class and does not run that entry point."}</Prose>
     
     <Prose>
@@ -278,7 +289,7 @@ function KvCacheLesson() {
     </Prose>
     <Program file="cache_trace.py" />
     
-    <Prose>{""}<code>{"cache_trace.py"}</code>{" makes the projections concrete. Each hidden row has six constructed coordinates, "}<code>{"[qx, qy, kx, ky, vx, vy]"}</code>{
+    <Prose>{""}<code>{"cache_"}<wbr />{"trace.py"}</code>{" makes the projections concrete. Each hidden row has six constructed coordinates, "}<code>{"[qx, qy, kx, ky, vx, vy]"}</code>{
       ". Three six-by-two selection matrices extract the three roles. This deliberately simple " +
       "projection lets us inspect the whole path without pretending that hand-chosen vectors are " +
       "learned embeddings. It appends the first three K/V rows, reads them, appends the fourth, and " +
@@ -296,7 +307,7 @@ function KvCacheLesson() {
     <Prose>{"This full prerequisite program owns the vectorized attention operation. Its query shape is "}<code>{"[B, Hq, T, dk]"}</code>{": batch, query heads, new rows and key coordinates. Keys have "}<code>{"[B, Hkv, S, dk]"}</code>{"; values have "}<code>{"[B, Hkv, S, dv]"}</code>{
       ", where dv is the value width. The grouped layout maps multiple query heads to each compact " +
       "K/V head without requiring a full repeated K/V copy for the NumPy calculation. "
-    }<code>{"ProjectedKVCache.append"}</code>{" validates capacity before a write; "}<code>{"read"}</code>{
+    }<code>{"ProjectedKVCache."}<wbr />{"append"}</code>{" validates capacity before a write; "}<code>{"read"}</code>{
       " applies logical positions and key validity. The trace uses one batch and one head to keep " +
       "the arithmetic visible."
     }</Prose>
@@ -325,7 +336,7 @@ function KvCacheLesson() {
     <Prose>{"Suppose the cache already holds P rows. The new chunk's input is"}</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"X_0=E_{\\text{token}}[\\text{ids}]+E_{\\text{position}}[P:P+T]."}</MathBlock>
+    <MathBlock>{"\\begin{aligned}X_0&=E_{\\text{token}}[\\text{ids}]\\\\\n&\\quad+E_{\\text{position}}[P:P+T].\\end{aligned}"}</MathBlock>
     </div>
     
     <Prose>{
@@ -356,7 +367,7 @@ function KvCacheLesson() {
     
     <Program file="cached_decoder.py" />
     
-    <Prose>{""}<code>{"CachedDecoder.__call__"}</code>{" validates the incoming IDs and capacity before touching any layer. "}<code>{"begin"}</code>{" is the old occupied length; "}<code>{"end = begin + chunk_length"}</code>{". Every layer writes "}<code>{"[begin:end]"}</code>{" into its own key/value store. The attention score matrix has T query rows and "}<code>{"end"}</code>{
+    <Prose>{""}<code>{"CachedDecoder.__"}<wbr />{"call__"}</code>{" validates the incoming IDs and capacity before touching any layer. "}<code>{"begin"}</code>{" is the old occupied length; "}<code>{"end = begin + chunk_"}<wbr />{"length"}</code>{". Every layer writes "}<code>{"[begin:end]"}</code>{" into its own key/value store. The attention score matrix has T query rows and "}<code>{"end"}</code>{
       " key columns. Broadcasting the same position mask across batch and heads does not merge " +
       "their numerical data."
     }</Prose>
@@ -383,7 +394,7 @@ function KvCacheLesson() {
       "and all cache tensors are unchanged. Finally it resets, edits an earlier token, and checks " +
       "the new full-prefix result. A valid cache belongs to one specific history; resetting is the " +
       "simple correct answer when that history changes. Later we will identify which prefix can be " +
-      "retained safely."
+      "kept safely."
     }</Prose>
     
     <Prose>{
@@ -407,8 +418,8 @@ function KvCacheLesson() {
     <KvNativeCache />
     
     <Prose>{
-      "The text is the supplied public-domain Alice passage already used in the " +
-      "causal-language-modeling example. Its provenance file records the source and text hash. Here " +
+      "The text is the public-domain Alice passage from the bundle, already used in the " +
+      "causal-language-modeling example. Its provenance file lists the source and text hash. Here " +
       "it is only an inference workload. We do not fit Pythia, estimate held-out quality, or assume " +
       "the passage was absent from its pretraining data. Tokenization uses no added special tokens " +
       "and saves the first 104 IDs before the comparison. Prompt lengths 8, 32 and 96 leave eight " +
@@ -426,25 +437,29 @@ function KvCacheLesson() {
     
     <Program file="acquire_model.py" />
     
-    <Prose>{"The acquisition program reads "}<code>{"model-source-report.json"}</code>{", which names revision "}<code>{"cf967c0a9a04383db6f7b1108d86b2962634b4ac"}</code>{
-      " and the exact hashes of six files. It verifies existing files and downloads missing ones " +
-      "explicitly. The forward program loads from that directory with "
-    }<code>{"local_files_only=True"}</code>{
+    <Prose>{"The acquisition program reads "}<code>{"model-source-report."}<wbr />{"json"}</code>{", which names the model revision below and the exact hashes of six files:"}</Prose>
+    
+    <CodeBlock language={"text"}>{"cf967c0a9a04383db6f7b1108d86b2962634b4ac"}</CodeBlock>
+    
+    <Prose>{
+      "It verifies existing files and downloads missing ones explicitly. The forward program loads " +
+      "from that directory with "
+    }<code>{"local_"}<wbr />{"files_"}<wbr />{"only="}<wbr />{"True"}</code>{
       "; it does not silently substitute another checkpoint when a file is missing. The weights " +
       "remain separate from the small lesson bundle."
     }</Prose>
     
     <Program file="native_cache.py" />
     
-    <Prose>{"The "}<code>{"forward"}</code>{" helper keeps the important arguments visible. With no cache, "}<code>{"ids"}</code>{" contains the whole prefix and "}<code>{"use_cache=False"}</code>{". With a cache, "}<code>{"ids"}</code>{" contains only new rows, "}<code>{"begin"}</code>{" is their starting offset, and "}<code>{"past_key_values"}</code>{" is the mutable cache object. "}<code>{"position_ids"}</code>{
+    <Prose>{"The "}<code>{"forward"}</code>{" helper keeps the important arguments visible. With no cache, "}<code>{"ids"}</code>{" contains the whole prefix and "}<code>{"use_"}<wbr />{"cache="}<wbr />{"False"}</code>{". With a cache, "}<code>{"ids"}</code>{" contains only new rows, "}<code>{"begin"}</code>{" is their starting offset, and "}<code>{"past_"}<wbr />{"key_"}<wbr />{"values"}</code>{" is the mutable cache object. "}<code>{"position_ids"}</code>{
       " describes the new rows. The attention mask spans the entire key history, including earlier " +
       "rows that are absent from the current "
-    }<code>{"ids"}</code>{" tensor. "}<code>{"logits_to_keep=1"}</code>{
+    }<code>{"ids"}</code>{" tensor. "}<code>{"logits_"}<wbr />{"to_"}<wbr />{"keep=1"}</code>{
       " returns only the last vocabulary-score row for ordinary next-token calls; the finite chunk " +
       "check requests every new row so it can compare all of them."
     }</Prose>
     
-    <Prose>{""}<code>{"DynamicCache(config=model.config)"}</code>{" grows its tensors as rows arrive. "}<code>{"StaticCache(config=model.config, max_cache_len=capacity)"}</code>{
+    <Prose>{""}<code>{"DynamicCache("}<wbr />{"config="}<wbr />{"model."}<wbr />{"config)"}</code>{" grows its tensors as rows arrive. "}<code>{"StaticCache("}<wbr />{"config="}<wbr />{"model."}<wbr />{"config, max_"}<wbr />{"cache_"}<wbr />{"len="}<wbr />{"capacity)"}</code>{
       " reserves a fixed sequence capacity, with tensor allocation initialized when needed. Static " +
       "storage still changes on every append. Its stable capacity can help shape- sensitive " +
       "execution strategies, but the eager CPU example neither compiles the model nor claims a " +
@@ -467,53 +482,57 @@ function KvCacheLesson() {
     <H3>{"Interpret the numerical result honestly"}</H3>
     
     <Prose>{
-      "The first native chunk comparison, [4, 3, 5] versus one twelve-ID forward, failed the " +
-      "predeclared FP32 criterion"
+      "Compare the chunk schedule [4, 3, 5] with one twelve-ID forward under a fixed FP32 " +
+      "criterion, chosen before looking at the result:"
     }</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"|z_{\\text{cache}}-z_{\\text{full}}|\n\\le 2\\times10^{-4}+2\\times10^{-4}|z_{\\text{full}}|."}</MathBlock>
+    <MathBlock>{
+      "\\begin{aligned}|z_{\\text{cache}}-z_{\\text{full}}|\n" +
+      "&\\le 2\\times10^{-4}\\\\\n" +
+      "&\\quad+2\\times10^{-4}|z_{\\text{full}}|.\\end{aligned}"
+    }</MathBlock>
     </div>
     
     <Prose>{
-      "The dynamic maximum absolute difference was 0.002812, with 21,589 of 603,648 logit elements " +
-      "outside that criterion. Static's maximum was 0.002238, with 17,206 outside. The tolerance " +
-      "was not increased to convert those failures into a pass. The initial attempt stopped before " +
-      "timing; the continuation records the original criterion's pass/fail counts explicitly."
+      "Both cached routes fail it. The dynamic maximum absolute difference is 0.002812, with 21,589 " +
+      "of 603,648 logit elements outside the criterion. Static's maximum is 0.002238, with 17,206 " +
+      "outside. A failed criterion stays a failure: widening the tolerance until the arrays pass " +
+      "would hide the disagreement instead of explaining it."
     }</Prose>
     
     <Prose>{
-      "A bounded diagnostic repeated the same full FP32 call exactly, then promoted the same loaded " +
-      "weights to FP64. Full-call replay was identical. In FP64, dynamic and static chunk " +
-      "differences fell to approximately 3.82 × 10⁻¹⁴ and 3.91 × 10⁻¹⁴. This supports a " +
+      "A bounded diagnostic repeats the same full FP32 call exactly, then promotes the same loaded " +
+      "weights to FP64. The repeated full call is identical. In FP64, dynamic and static chunk " +
+      "differences fall to approximately 3.82 × 10⁻¹⁴ and 3.91 × 10⁻¹⁴. This supports a " +
       "floating-point explanation for this tested prefix, rather than an offset or causal-mask " +
       "error. It does not prove that every later cache case is correct or that FP32 met the failed " +
       "criterion."
     }</Prose>
     
     <Prose>{
-      "For the three study prefixes, all six cached teacher-forced comparisons also failed that " +
-      "same tolerance. Their maximum absolute errors ranged from 0.001513 to 0.004725. " +
-      "Nevertheless, each tested highest-scoring next-token ID (argmax) matched the full reference, " +
-      "and every separately generated eight-ID greedy continuation matched its reference. At prompt " +
-      "length 32, all three routes selected "
+      "For the three study prefixes, all six cached teacher-forced comparisons also fail that same " +
+      "tolerance. Their maximum absolute errors range from 0.001513 to 0.004725. Nevertheless, each " +
+      "tested highest-scoring next-token ID (argmax) matches the full reference, and every " +
+      "separately generated eight-ID greedy continuation matches its reference. At prompt length " +
+      "32, all three routes selected "
     }<code>{"[562, 13, 703, 369, 1335, 275, 253, 4766]"}</code>{", decoded as "}<code>{" out, she was still in the middle"}</code>{"."}</Prose>
     
     <Prose>{
       "Equal selected IDs are a weaker observation than equal logit arrays. The highest and " +
       "second-highest scores can be separated by a margin larger than the numerical perturbation. " +
-      "If a future pair is nearly tied, that protection can disappear. The saved results retain the " +
-      "top-two margins as well as the IDs; the minimum observed greedy margin across these routes " +
-      "was about 0.01189. No general guarantee follows from one set of continuations."
+      "If a future pair is nearly tied, that protection can disappear. The saved results include " +
+      "the top-two margins as well as the IDs; the smallest greedy margin across these routes is " +
+      "about 0.01189. No general guarantee follows from one set of continuations."
     }</Prose>
     
     <Prose>{
       "The native checks also reset the cache and append left-padded inputs. The two padding slots " +
       "are masked and real-token position IDs begin at zero. All tested top choices still agree, " +
-      "but the padded FP32 comparisons fail the original logit tolerance too: maximum errors are " +
-      "about 0.003287 and 0.003402. These outcomes stay visible alongside the shape and length " +
-      "checks. A useful diagnostic distinguishes “the intended state was constructed,” “a specified " +
-      "numerical tolerance passed,” and “the observed decoding decisions matched.”"
+      "but the padded FP32 comparisons fail the same logit tolerance too: maximum errors are about " +
+      "0.003287 and 0.003402. These outcomes are reported alongside the shape and length checks. A " +
+      "useful diagnostic distinguishes “the intended state was constructed,” “a specified numerical " +
+      "tolerance passed,” and “the observed decoding decisions matched.”"
     }</Prose>
     
     <span id="8-what-scales-and-what-doesn-t" aria-hidden="true" />
@@ -535,7 +554,11 @@ function KvCacheLesson() {
     }</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"R_{\\text{full}}=\\sum_{i=0}^{G-1}(P+i)\n=GP+\\frac{G(G-1)}2,\\qquad R_{\\text{cache}}=P+G-1."}</MathBlock>
+    <MathBlock>{
+      "\\begin{aligned}R_{\\text{full}}&=\\sum_{i=0}^{G-1}(P+i)\\\\\n" +
+      "&=GP+\\frac{G(G-1)}2,\\\\\n" +
+      "R_{\\text{cache}}&=P+G-1.\\end{aligned}"
+    }</MathBlock>
     </div>
     
     <Prose>{
@@ -548,9 +571,9 @@ function KvCacheLesson() {
     
     <div className="neural-equation">
     <MathBlock>{
-      "A_{\\text{full}}=\\sum_{i=0}^{G-1}\\frac{(P+i)(P+i+1)}2,\n" +
-      "\\qquad A_{\\text{cache}}=\\frac{P(P+1)}2+\n" +
-      "\\sum_{i=1}^{G-1}(P+i)."
+      "\\begin{aligned}A_{\\text{full}}&=\\sum_{i=0}^{G-1}\\frac{(P+i)(P+i+1)}2,\\\\\n" +
+      "A_{\\text{cache}}&=\\frac{P(P+1)}2\\\\\n" +
+      "&\\quad+\\sum_{i=1}^{G-1}(P+i).\\end{aligned}"
     }</MathBlock>
     </div>
     
@@ -583,7 +606,7 @@ function KvCacheLesson() {
       "The program first saves a prospective record with source hashes and exact IDs. The run " +
       "checks those identities before loading one FP32 CPU model in evaluation mode, with eager " +
       "attention and two Torch threads. Each arm uses "
-    }<code>{"logits_to_keep=1"}</code>{
+    }<code>{"logits_"}<wbr />{"to_"}<wbr />{"keep=1"}</code>{
       ", so the vocabulary head computes one output row per call in all arms. Giving the " +
       "full-prefix arm an unnecessary vocabulary projection for every old row would make the " +
       "comparison unfair."
@@ -599,24 +622,23 @@ function KvCacheLesson() {
       "ratios."
     }</Prose>
     
-    <Prose>{"These are the recorded CPU end-to-end medians and ranges, in milliseconds:"}</Prose>
+    <Prose>{"These are the measured CPU end-to-end medians and ranges, in milliseconds:"}</Prose>
     
     <NeuralTable caption={"7. Count saved work, then measure the actual calls"} headers={[<>{"Prompt IDs"}</>,<>{"Full recomputation"}</>,<>{"Dynamic cache"}</>,<>{"Static cache"}</>]} rows={[[<>{"8"}</>,<>{"62.248 [49.009, 185.085]"}</>,<>{"49.329 [42.260, 85.987]"}</>,<>{"54.886 [50.384, 71.701]"}</>],[<>{"32"}</>,<>{"56.172 [52.811, 61.486]"}</>,<>{"42.649 [40.483, 50.866]"}</>,<>{"44.626 [42.516, 53.633]"}</>],[<>{"96"}</>,<>{"79.758 [71.136, 90.611]"}</>,<>{"46.642 [44.434, 52.105]"}</>,<>{"48.997 [43.238, 51.431]"}</>]]} />
     
     <Prose>{
       "The machine identified itself as Intel64 Family 6 Model 165 Stepping 2. At length 96 the " +
       "full/dynamic median ratio was 1.710; full/static was 1.628. Both cached medians were lower " +
-      "for all three lengths. The broad length-eight range, including a 185.085 ms full call, " +
-      "remains in the record. Five repetitions on a shared CPU are not a precise estimate of a " +
+      "for all three lengths. The broad length-eight range, including a 185.085 ms full call, is " +
+      "part of the result. Five repetitions on a shared CPU are not a precise estimate of a " +
       "universal speedup. In particular, the full length-32 median being lower than length eight " +
       "does not establish that longer inputs are intrinsically cheaper."
     }</Prose>
     
     <Prose>{
-      "All 45 observations came from one timing campaign after the recorded pre-timing numerical " +
-      "failure and its reporting correction. No repeat was discarded to produce the table. The " +
-      "result measures this eager CPU setup; it does not estimate GPU serving throughput, compiled " +
-      "static-cache behavior, or the performance of a fused attention kernel."
+      "All 45 observations come from one timing run, and every measured repeat is in the table and " +
+      "the plot. The result measures this eager CPU setup; it does not estimate GPU serving " +
+      "throughput, compiled static-cache behavior, or the performance of a fused attention kernel."
     }</Prose>
     
     <H2>{"8. Count occupied records and reserved space separately"}</H2>
@@ -633,7 +655,7 @@ function KvCacheLesson() {
     <Prose>{"For identical layers and B equal-length requests with S positions each,"}</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"M_{\\text{KV}}=B\\,S\\,L\\,H_{\\text{kv}}\\,(d_k+d_v)\\,b."}</MathBlock>
+    <MathBlock>{"\\begin{aligned}M_{\\text{KV}}&=B\\,S\\,L\\,H_{\\text{kv}}\\\\\n&\\quad\\times(d_k+d_v)\\,b.\\end{aligned}"}</MathBlock>
     </div>
     
     <Prose>{
@@ -678,7 +700,7 @@ function KvCacheLesson() {
       "Multiply it by bytes per position to obtain block payload. Block tables, reference counts, " +
       "allocator bookkeeping and alignment are additional storage. A dynamically grown tensor may " +
       "also incur temporary copies during append; its final "
-    }<code>{"numel × element_size"}</code>{
+    }<code>{"numel × element_"}<wbr />{"size"}</code>{
       " does not measure its peak allocation. These distinctions explain why payload accounting and " +
       "process-memory measurement answer different questions."
     }</Prose>
@@ -721,18 +743,13 @@ function KvCacheLesson() {
     }</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{
-      "B_{\\max}=\\left\\lfloor\n" +
-      "\\frac{M_{\\text{device}}-M_{\\text{weights}}-M_{\\text{workspace}}-M_{\\text{reserve}}}\n" +
-      "{M_{\\text{KV per request on device}}}\\right\\rfloor,"
-    }</MathBlock>
+    <MathBlock>{"\\begin{aligned}B_{\\max}&=\\left\\lfloor\\frac{M_{\\text{free}}}{M_{\\text{request}}}\\right\\rfloor,\\\\\nM_{\\text{free}}&=M_{\\text{device}}-M_{\\text{weights}}\\\\\n&\\quad-M_{\\text{workspace}}-M_{\\text{reserve}},\\end{aligned}"}</MathBlock>
     </div>
     
-    <Prose>{
-      "provided the numerator is nonnegative. A negative remainder means the proposed non-cache " +
-      "allocations already exceed the budget. Workspace may change with batch and sequence shape, " +
-      "so a fixed-workspace calculation is a stated model, not a guarantee that the resulting batch " +
-      "fits at runtime."
+    <Prose>{"where "}<InlineMath>{"M_{\\text{request}}"}</InlineMath>{" is one request's K/V payload on that device, provided "}<InlineMath>{"M_{\\text{free}}"}</InlineMath>{" is nonnegative. A negative "}<InlineMath>{"M_{\\text{free}}"}</InlineMath>{
+      " means the proposed non-cache allocations already exceed the budget. Workspace may change " +
+      "with batch and sequence shape, so a fixed-workspace calculation is a stated model, not a " +
+      "guarantee that the resulting batch fits at runtime."
     }</Prose>
     
     <KvGroupedHeads />
@@ -748,10 +765,10 @@ function KvCacheLesson() {
     
     <Prose>{
       "The GQA paper studies conversion by pooling K/V parameters and further training. That is an " +
-      "architecture/adaptation decision with measured quality tradeoffs, not a cache allocator " +
+      "architecture and adaptation decision with measured quality tradeoffs, not a cache allocator " +
       "option that can be switched freely on an unchanged trained MHA model. Conversely, exact " +
       "storage reuse of a model's existing K/V does not itself intentionally change its attention " +
-      "architecture. The prerequisite grouped-attention program supplies the compact numerical " +
+      "architecture. The prerequisite grouped-attention program provides the compact numerical " +
       "operator; here the ownership counts show why that choice affects serving memory."
     }</Prose>
     
@@ -770,7 +787,7 @@ function KvCacheLesson() {
       "suffix may change, including later tokens whose IDs happen to be unchanged. At a later " +
       "layer, a repeated token's hidden state includes attention to the edited history. “Same token " +
       "spelling” is therefore not a sufficient cache key. The conservative simple implementation " +
-      "resets everything; an implementation that retains the prefix must truncate every layer " +
+      "resets everything; an implementation that keeps the prefix must truncate every layer " +
       "consistently at j and recompute from there."
     }</Prose>
     
@@ -839,7 +856,10 @@ function KvCacheLesson() {
     <Prose>{"For logical position p,"}</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"\\text{logical block}=\\lfloor p/C_b\\rfloor,\n\\qquad \\text{offset}=p\\bmod C_b."}</MathBlock>
+    <MathBlock>{
+      "\\begin{gathered}\\text{logical block}=\\lfloor p/C_b\\rfloor,\\\\\n" +
+      "\\text{offset}=p\\bmod C_b.\\end{gathered}"
+    }</MathBlock>
     </div>
     
     <Prose>{
@@ -881,8 +901,8 @@ function KvCacheLesson() {
       "Gathering materializes a new contiguous array and therefore costs a copy. PagedAttention's " +
       "systems contribution includes attention kernels that follow the block organization during " +
       "attention, rather than requiring this teaching gather on every read. The later " +
-      "continuous-batching/PagedAttention lesson develops those request and execution concerns. A " +
-      "finite allocator demonstrates addressing and lifetime; it does not establish GPU kernel " +
+      "continuous-batching and PagedAttention lesson develops those request and execution concerns. " +
+      "A finite allocator demonstrates addressing and lifetime; it does not establish GPU kernel " +
       "throughput."
     }</Prose>
     
@@ -914,9 +934,10 @@ function KvCacheLesson() {
     
     <div className="neural-equation">
     <MathBlock>{
-      "s=\\frac{M-m}{2^{b_q}-1},\\quad\n" +
-      "c_i=\\operatorname{clip}\\left(\\operatorname{round}\\frac{x_i-m}{s},0,2^{b_q}-1\\right),\n" +
-      "\\quad \\widehat x_i=m+s c_i."
+      "\\begin{aligned}s&=\\frac{M-m}{2^{b_q}-1},\\\\\n" +
+      "r_i&=\\operatorname{round}\\frac{x_i-m}{s},\\\\\n" +
+      "c_i&=\\operatorname{clip}\\left(r_i,\\,0,\\,2^{b_q}-1\\right),\\\\\n" +
+      "\\widehat x_i&=m+s\\,c_i.\\end{aligned}"
     }</MathBlock>
     </div>
     
@@ -940,14 +961,14 @@ function KvCacheLesson() {
       "Thus codes [0, 15, 7, 8, 3] become uint8 bytes [240, 135, 3], where each uint8 element is " +
       "one unsigned eight-bit integer. Five codes occupy three bytes because the final high nibble " +
       "is unused. One FP32 scale and one FP32 offset add eight bytes, bringing this tiny group's " +
-      "total to eleven. The original five FP16 values would occupy ten. Low code precision alone " +
-      "did not save space here; group size and metadata matter."
+      "total to eleven. The same five values in FP16 would occupy ten. Low code precision alone did " +
+      "not save space here; group size and metadata matter."
     }</Prose>
     
     <Program file="cache_precision.py" />
     
-    <Prose>{""}<code>{"quantize_group"}</code>{" treats each supplied array as one flattened group and preserves its shape for reconstruction. "}<code>{"pack_codes"}</code>{" and "}<code>{"unpack_codes"}</code>{
-      " operate on actual uint8 buffers. The supplied checks cover every four-bit and eight-bit " +
+    <Prose>{""}<code>{"quantize_"}<wbr />{"group"}</code>{" treats each input array as one flattened group and keeps its shape for reconstruction. "}<code>{"pack_codes"}</code>{" and "}<code>{"unpack_codes"}</code>{
+      " operate on actual uint8 buffers. The program's checks cover every four-bit and eight-bit " +
       "code, odd lengths, constants and changed groups. The ordinary NumPy bitwise operations are " +
       "the implementation of packing, rather than a library call that only pretends to store a " +
       "smaller dtype."
@@ -969,11 +990,11 @@ function KvCacheLesson() {
     <Prose>{
       "Quantizing K and V affects different parts of the read. K error changes qKᵀ, which changes " +
       "softmax weights. V error changes the vectors those weights mix. For fixed q = [0.7, −0.4] " +
-      "and the program's three two-coordinate rows, the original output is approximately [0.010215, " +
-      "0.501301]. Quantizing only K gives [0.007990, 0.501776]; only V gives [0.026956, 0.507035]; " +
-      "both give [0.024619, 0.507590]. The combined error need not equal the sum of the two " +
-      "individual absolute errors because the weighted computation changes jointly. PyTorch SDPA on " +
-      "the same reconstructed arrays checks this NumPy attention path."
+      "and the program's three two-coordinate rows, the unquantized output is approximately " +
+      "[0.010215, 0.501301]. Quantizing only K gives [0.007990, 0.501776]; only V gives [0.026956, " +
+      "0.507035]; both give [0.024619, 0.507590]. The combined error need not equal the sum of the " +
+      "two individual absolute errors because the weighted computation changes jointly. PyTorch " +
+      "SDPA on the same reconstructed arrays checks this NumPy attention path."
     }</Prose>
     
     <Prose>{
@@ -983,9 +1004,9 @@ function KvCacheLesson() {
       "choice. The constructed group [0, 0.49, 1] reconstructs to approximately [0, 0.466667, 1] at " +
       "four bits. Root-mean-square error (RMSE) averages the squared coordinate errors and then " +
       "takes the square root. Here it is only 0.01347, yet a threshold of 0.48 changes the middle " +
-      "coordinate's decision. This is a sensitivity witness, not a measured language-model quality " +
-      "result. Task quality requires an appropriate task evaluation, not just reconstruction error " +
-      "or cache compression ratio."
+      "coordinate's decision. This is a constructed sensitivity example, not a measured " +
+      "language-model quality result. Task quality requires an appropriate task evaluation, not " +
+      "just reconstruction error or cache compression ratio."
     }</Prose>
     
     <KvOffload />
@@ -1032,7 +1053,7 @@ function KvCacheLesson() {
     }</Prose>
     
     <div className="neural-equation">
-    <MathBlock>{"qK^\\mathsf T=q(CU_K)^\\mathsf T\n=(qU_K^\\mathsf T)C^\\mathsf T."}</MathBlock>
+    <MathBlock>{"\\begin{aligned}qK^\\mathsf T&=q(CU_K)^\\mathsf T\\\\\n&=(qU_K^\\mathsf T)C^\\mathsf T.\\end{aligned}"}</MathBlock>
     </div>
     
     <Prose>{"The "}<strong>{"absorbed query"}</strong>{
@@ -1073,7 +1094,7 @@ function KvCacheLesson() {
     <Prose>{
       "DeepSeek-V2's multi-head latent attention, MLA, separates a content compression path from a " +
       "rotary positional-key branch. Its cache accounting includes both latent coordinates and the " +
-      "retained rotary-key coordinates. For the paper's example d꜀ = 512 and dᴿ = 64, that is 576 " +
+      "cached rotary-key coordinates. For the paper's example d꜀ = 512 and dᴿ = 64, that is 576 " +
       "elements per token per layer, not just 512. Across L layers at b bytes per element the " +
       "corresponding term is L(d꜀ + dᴿ)b per token. These are architecture-specific state " +
       "dimensions; our small program verifies the algebra and the need to treat position " +
@@ -1100,7 +1121,7 @@ function KvCacheLesson() {
       "prefix. A numerical disagreement under a fixed tolerance is evidence to investigate, not a " +
       "reason to redefine the tolerance until it passes. Our Pythia case shows why both " +
       "higher-precision diagnosis and discrete decoding results can help explain that evidence " +
-      "while leaving the original failure intact."
+      "without turning the failed criterion into a pass."
     }</Prose>
     
     <Prose>{
@@ -1128,9 +1149,9 @@ function KvCacheLesson() {
     <H3>{"A. Count selected IDs and processed IDs"}</H3>
     
     <Prose>{
-      "A prompt has four IDs. You select three more, stopping immediately after the third " +
-      "selection. List the input lengths of the emitting calls and the final cache length. Does the " +
-      "final selected ID have a K/V row?"
+      "A prompt has twelve IDs. You select three more, stopping immediately after the third " +
+      "selection. List the input lengths of the emitting calls with and without a cache, and the " +
+      "final cache length. Does the final selected ID have a K/V row?"
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1142,11 +1163,11 @@ function KvCacheLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " The logical prefix lengths are 4, 5 and 6. Full recomputation would feed those whole " +
-      "prefixes; cached execution feeds chunks of 4, 1 and 1. The final cache has six processed " +
-      "positions, 0 through 5. The output sequence contains seven IDs, but its last ID at position " +
-      "6 has not been fed. Counting all seven as cached would include an intermediate state that " +
-      "does not exist."
+      " The logical prefix lengths are 12, 13 and 14. Full recomputation would feed those whole " +
+      "prefixes; cached execution feeds chunks of 12, 1 and 1. The final cache has fourteen " +
+      "processed positions, 0 through 13. The output sequence contains fifteen IDs, but its last ID " +
+      "at position 14 has not been fed. Counting all fifteen as cached would include an " +
+      "intermediate state that does not exist."
     }</Prose>
     </details>
     </section>
@@ -1154,9 +1175,10 @@ function KvCacheLesson() {
     <H3>{"B. Keep only a causally valid prefix"}</H3>
     
     <Prose>{
-      "A two-layer decoder has cached five IDs. Change the ID at position 1 while leaving positions " +
-      "0, 2, 3 and 4 unchanged. Which cached positions can remain? Why is an identical ID at " +
-      "position 4 insufficient to reuse its old state?"
+      "A three-layer decoder has cached eight IDs. Change the ID at position 5 and leave every " +
+      "other ID as it was. Which cached positions can remain, and how many K rows and V rows must " +
+      "be rewritten across all layers? Position 7 still holds its old ID; why is that not enough to " +
+      "reuse its old state?"
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1165,12 +1187,13 @@ function KvCacheLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Position 0 remains valid in every layer. Recompute positions 1 through 4. The changed " +
-      "position affects its own projections and can affect later attention reads. At later layers, " +
-      "position 4's input state contains information from the changed earlier context even though " +
-      "its token ID is unchanged. Truncate all layer caches consistently at length one, or use the " +
-      "simpler reset-and-recompute route. Keeping layer 1 truncated while leaving layer 2's stale " +
-      "suffix available would not implement that correction."
+      " Positions 0 through 4 remain valid in every layer. Recompute positions 5, 6 and 7: three " +
+      "positions in each of three layers, so nine K rows and nine V rows are rewritten. The changed " +
+      "position affects its own projections and can affect later attention reads. From layer 2 on, " +
+      "position 7's input state contains information from position 5, so the same token ID does not " +
+      "mean the same state. Truncate all three layer caches consistently at length five, or use the " +
+      "simpler reset-and-recompute route. Truncating one layer while another keeps its stale suffix " +
+      "would not implement that correction."
     }</Prose>
     </details>
     </section>
@@ -1178,27 +1201,24 @@ function KvCacheLesson() {
     <H3>{"C. Repair a chunk mask"}</H3>
     
     <Prose>{
-      "There are P = 2 old positions, T = 3 new rows and capacity C = 7. Write the three-by-seven " +
+      "There are P = 6 old positions, T = 2 new rows and capacity C = 11. Write the two-by-eleven " +
       "permission grid and explain what an upper-left triangle gets wrong."
     }</Prose>
     <details>
     <summary>Hint</summary>
     <Prose>{
-      " The new query positions are 2, 3 and 4. Two capacity columns remain unoccupied even after " +
+      " The new query positions are 6 and 7. Three capacity columns remain unoccupied even after " +
       "the append."
     }</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
-    <CodeBlock language={"text"}>{"       key 0 1 2 3 4 5 6\nquery 2    1 1 1 0 0 0 0\nquery 3    1 1 1 1 0 0 0\nquery 4    1 1 1 1 1 0 0"}</CodeBlock>
+    <CodeBlock language={"text"}>{"key        0 1 2 3 4 5 6 7 8 9 10\nquery 6    1 1 1 1 1 1 1 0 0 0 0\nquery 7    1 1 1 1 1 1 1 1 0 0 0"}</CodeBlock>
     
-    <Prose>{
-      "The upper-left triangle would allow one, two and three keys rather than three, four and " +
-      "five. Construct "
-    }<code>{"key_positions <= query_positions[:, None]"}</code>{
-      ", then combine it with occupied/padding validity. For these contiguous positions, the causal " +
-      "comparison already excludes slots 5 and 6, but explicit validity is still needed when " +
-      "physical slots and logical IDs differ or padding occurs."
+    <Prose>{"The upper-left triangle would allow one and two keys rather than seven and eight. Construct "}<code>{"key_"}<wbr />{"positions <= query_"}<wbr />{"positions[:, None]"}</code>{
+      ", then combine it with occupied and padding validity. For these contiguous positions, the " +
+      "causal comparison already excludes slots 8, 9 and 10, but explicit validity is still needed " +
+      "when physical slots and logical IDs differ or padding occurs."
     }</Prose>
     </details>
     </section>
@@ -1206,23 +1226,29 @@ function KvCacheLesson() {
     <H3>{"D. Reject an append before mutation"}</H3>
     
     <Prose>{
-      "A decoder cache has capacity six and length five. Append a two-row chunk. Implement the " +
-      "expected error and show what must remain unchanged. Then reset and reuse the same allocation " +
-      "for a two-row prompt."
+      "A four-layer decoder cache has capacity nine and length seven. A three-row chunk arrives. " +
+      "Which slices would the append need in each layer, and why must it be rejected before the " +
+      "first layer runs? Which values would you save to show that the rejection changed nothing? " +
+      "Then reset and reuse the same allocation for a two-row prompt: which slices and positions " +
+      "does it use, and which backing slots hold stale bytes?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" Capacity validation belongs before the first layer write."}</Prose>
+    <Prose>{
+      " A layer that writes the rows that fit and then fails leaves the layers disagreeing about " +
+      "the history."
+    }</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
-    <Prose>{" Compute "}<code>{"end = 5 + 2"}</code>{". Because seven exceeds six, raise before writing "}<code>{"[5:7]"}</code>{
-      " in any layer or updating the occupied length. Save each K/V tensor and length before the " +
-      "call and compare them after the caught error. "
-    }<code>{"CachedDecoder.__call__"}</code>{" contains this ordering. "}<code>{"reset()"}</code>{" sets length zero; the next two-row call writes "}<code>{"[0:2]"}</code>{
-      ", uses positions [0, 1], and reads only those two rows. Stale bytes in slots 2–5 are " +
-      "excluded. The supplied verification uses the analogous changed case length eight, capacity " +
-      "ten, append three."
+    <Prose>{" The chunk would end at 7 + 3 = 10, so every layer would need slices "}<code>{"[7:10]"}</code>{
+      " of its K and V tensors, but slot 9 does not exist. If layer 1 wrote and layer 2 then " +
+      "failed, the layers would hold different histories, so the capacity check comes before any " +
+      "layer runs and before the occupied length changes. Save the length and all eight tensors (K " +
+      "and V in each of four layers), catch the error, and compare them afterwards. After "
+    }<code>{"reset()"}</code>{" the length is zero; the two-row prompt writes "}<code>{"[0:2]"}</code>{
+      " in every layer, uses positions [0, 1] and reads only those two rows. Slots 2–8 still hold " +
+      "stale bytes, and the occupied length excludes them."
     }</Prose>
     </details>
     </section>
@@ -1236,7 +1262,7 @@ function KvCacheLesson() {
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" A cached call receives only its new IDs, but its key mask includes the whole occupied prefix. Use "}<code>{"last_only=False"}</code>{" for the row comparison."}</Prose>
+    <Prose>{" A cached call receives only its new IDs, but its key mask includes the whole occupied prefix. Use "}<code>{"last_"}<wbr />{"only="}<wbr />{"False"}</code>{" for the row comparison."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
@@ -1244,18 +1270,17 @@ function KvCacheLesson() {
       " The successive query positions are 0–3, 4–6, 7–11 and 12; the key-mask lengths are 4, 7, 12 " +
       "and 13. Dynamic layer K and V shapes after the final append are "
     }<code>{"[1, 4, 13, 32]"}</code>{". Static capacity sixteen keeps "}<code>{"[1, 4, 16, 32]"}</code>{
-      " backing shapes while its occupied length is thirteen. The following complete script " +
-      "composes the supplied native helper:"
+      " backing shapes while its occupied length is thirteen. The following complete script uses " +
+      "the native helper from the bundle:"
     }</Prose>
     
     <CodeBlock language={"python"}>{"import torch\nfrom native_cache import load_model, make_cache, forward, compare_logits, HERE\n\ntorch.set_num_threads(2)\nmodel, tokenizer = load_model(\"model-cache\")\ntext = (HERE / \"alice-train.txt\").read_text(encoding=\"utf-8\")\nids = tokenizer(text, add_special_tokens=False, return_tensors=\"pt\").input_ids[:, :13]\nreference = forward(model, ids, last_only=False)\nfor kind in (\"dynamic\", \"static\"):\n    cache = make_cache(model, kind, 16)\n    pieces, begin = [], 0\n    for end in (4, 7, 12, 13):\n        pieces.append(forward(model, ids[:, begin:end], begin, cache, last_only=False))\n        begin = end\n    result = torch.cat(pieces, dim=1)\n    print(kind, compare_logits(result, reference), int(cache.get_seq_length()))"}</CodeBlock>
     
     <Prose>{
-      "Do not substitute an asserted pass for the printed comparison: this new thirteen-ID " +
-      "extension is an independent exercise, not an executed row in the supplied twelve-ID " +
-      "diagnostic. Use the unchanged criterion and record its actual result on your machine. " +
-      "Shape/position agreement and unchanged argmax are separate checks; neither automatically " +
-      "passes a failed logit tolerance."
+      "Do not substitute an asserted pass for the printed comparison: this thirteen-ID extension " +
+      "goes beyond the bundled twelve-ID diagnostic. Use the same criterion and note its actual " +
+      "result on your machine. Shape/position agreement and unchanged argmax are separate checks; " +
+      "neither automatically passes a failed logit tolerance."
     }</Prose>
     </details>
     </section>
@@ -1263,23 +1288,23 @@ function KvCacheLesson() {
     <H3>{"F. Distinguish row work from attention reads"}</H3>
     
     <Prose>{
-      "For P = 4 and G = 3, derive full and cached projection-row counts and legal query–key pair " +
+      "For P = 10 and G = 4, derive full and cached projection-row counts and legal query–key pair " +
       "counts. What happens when the same prompt yields only G = 1?"
     }</Prose>
     <details>
     <summary>Hint</summary>
     <Prose>{
-      " The first output is selected from prefill. Later calls process prefixes of lengths five and " +
-      "six, or only their new row with a cache."
+      " The first output is selected from prefill. Later calls process prefixes of lengths 11, 12 " +
+      "and 13, or only their new row with a cache."
     }</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Full rows are 4 + 5 + 6 = 15; cached rows are 4 + 1 + 1 = 6. Full legal pairs are 10 + 15 + " +
-      "21 = 46; cached pairs are 10 + 5 + 6 = 21. For G = 1 both routes compute four rows and ten " +
-      "legal pairs. No later computation can yet be reused. Cache allocation can still cost " +
-      "something, so these work counts alone do not predict elapsed time."
+      " Full rows are 10 + 11 + 12 + 13 = 46; cached rows are 10 + 1 + 1 + 1 = 13. Full legal pairs " +
+      "are 55 + 66 + 78 + 91 = 290; cached pairs are 55 + 11 + 12 + 13 = 91. For G = 1 both routes " +
+      "compute ten rows and 55 legal pairs. No later computation can yet be reused. Cache " +
+      "allocation can still cost something, so these work counts alone do not predict elapsed time."
     }</Prose>
     </details>
     </section>
@@ -1287,23 +1312,27 @@ function KvCacheLesson() {
     <H3>{"G. Count ragged payload and device ownership"}</H3>
     
     <Prose>{
-      "Use four layers, two K/V heads, key and value widths eight, two-byte elements, request " +
-      "lengths [5, 9] and blocks of four. Compute live and paged payload. Compare two-way head " +
+      "Use three layers, four K/V heads, key width 16, value width 8, one-byte elements, request " +
+      "lengths [13, 6] and blocks of four. Compute live and paged payload. Compare two-way head " +
       "sharding with full replication on two devices."
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" First count bytes per occupied token across all layers."}</Prose>
+    <Prose>{
+      " First count bytes per occupied token across all layers. The key and value widths differ, so " +
+      "write dₖ + dᵥ rather than a factor two."
+    }</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Each token uses 4 × 2 × (8 + 8) × 2 = 256 bytes. Fourteen live tokens use 3,584 bytes. The " +
-      "two requests reserve 8 and 12 block slots, so paged payload is 20 × 256 = 5,120 bytes, " +
-      "including 1,536 bytes of slack. With one of the two heads owned on each device, each stores " +
-      "1,792 live bytes and 2,560 paged bytes. With both heads replicated on each device, each " +
-      "stores the full 3,584/5,120 bytes and the physical sum across devices doubles. Metadata and " +
-      "other model/workspace allocations are additional."
+      " Each token uses 3 × 4 × (16 + 8) × 1 = 288 bytes. Nineteen live tokens use 5,472 bytes. The " +
+      "two requests take 16 and 8 block slots, so paged payload is 24 × 288 = 6,912 bytes, " +
+      "including 5 × 288 = 1,440 bytes of slack. With two of the four heads owned on each device, " +
+      "each device stores 144 bytes per token: 2,736 live bytes and 3,456 paged bytes. With all " +
+      "four heads replicated on each device, each stores the full 5,472/6,912 bytes and the " +
+      "physical sum across devices doubles to 10,944/13,824. Metadata and other model/workspace " +
+      "allocations are additional."
     }</Prose>
     </details>
     </section>
@@ -1352,19 +1381,19 @@ function KvCacheLesson() {
     <Prose>{
       " A's table is [0, 1], B's [2] and C's [3]. A's two new records fill block 1, reaching six " +
       "occupied records. The seventh needs another block; the free list is empty, so append fails " +
-      "with A's length/table/data unchanged. Releasing B makes block 2 free. The retry extends A to " +
-      "[0, 1, 2] and writes at physical (2, 0). A occupies seven of its nine allocated slots. C's " +
-      "table [3] and three stored records stay intact. This is a changed input for "
-    }<code>{"PagedStorage"}</code>{"; the program's original "}<code>{"demonstrate()"}</code>{" uses different lengths."}</Prose>
+      "with A's length, table and data unchanged. Releasing B makes block 2 free. The retry extends " +
+      "A to [0, 1, 2] and writes at physical (2, 0). A occupies seven of its nine allocated slots. " +
+      "C's table [3] and three stored records stay intact. "
+    }<code>{"PagedStorage"}</code>{" can run this trace; its own "}<code>{"demonstrate()"}</code>{" uses different lengths."}</Prose>
     </details>
     </section>
     <section className="kv-practice" data-lesson-exercise>
     <H3>{"J. Check whether four-bit storage actually saves bytes"}</H3>
     
     <Prose>{
-      "Pack codes [2, 12, 5, 9, 1, 14, 6] with the low-nibble-first convention. Include one FP32 " +
-      "scale and offset. Compare with seven FP16 values, then explain what removing the final code " +
-      "changes."
+      "Pack the eleven codes [2, 12, 5, 9, 1, 14, 6, 11, 3, 7, 10] with the low-nibble-first " +
+      "convention. Include one FP32 scale and offset. Compare with eleven FP16 values, then explain " +
+      "what removing the final code changes."
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1373,11 +1402,12 @@ function KvCacheLesson() {
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " The bytes are 2 + 16 × 12 = 194, 5 + 16 × 9 = 149, 1 + 16 × 14 = 225, and 6. Four payload " +
-      "bytes plus eight metadata bytes total twelve, versus fourteen for seven FP16 values: two " +
-      "bytes saved before other metadata. Removing the last code leaves three packed bytes and " +
-      "eleven total, versus twelve FP16 bytes, saving one. Group size changes metadata amortization " +
-      "as well as which values share a quantization scale."
+      " The bytes are 2 + 16 × 12 = 194, 5 + 16 × 9 = 149, 1 + 16 × 14 = 225, 6 + 16 × 11 = 182, 3 " +
+      "+ 16 × 7 = 115, and 10. Six payload bytes plus eight metadata bytes total fourteen, versus " +
+      "twenty-two for eleven FP16 values: eight bytes saved before other metadata. Removing the " +
+      "last code removes the byte it occupied alone, leaving five packed bytes and thirteen in " +
+      "total, versus twenty FP16 bytes, saving seven. Group size changes metadata amortization as " +
+      "well as which values share a quantization scale."
     }</Prose>
     </details>
     </section>
@@ -1385,24 +1415,29 @@ function KvCacheLesson() {
     <H3>{"K. Construct a small-error decision change"}</H3>
     
     <Prose>{
-      "Quantize [-1, -0.26, 1] as one four-bit affine group. A downstream rule chooses A when the " +
-      "middle coordinate exceeds -0.23. Does small RMSE preserve the choice? In a separate " +
-      "attention case every V row is [2, -1]; can changing K alone alter the output?"
+      "Quantize [−1, −0.26, 1] as one three-bit affine group. A downstream rule chooses A when the " +
+      "middle coordinate exceeds −0.2. Does a small RMSE preserve the choice? In a separate " +
+      "attention read, the two V rows are [2, −1] and [2, 3], and quantizing K moves the weights " +
+      "from [0.5, 0.5] to [0.6, 0.4]. Which output coordinate changes, and by how much?"
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{" The offset is -1, scale 2/15, and the middle code rounds from 5.55."}</Prose>
+    <Prose>{
+      " Three bits give codes 0 to 7, so the scale is 2/7. The middle value sits 2.59 steps above " +
+      "the offset. Write each output coordinate as a weighted average of that coordinate in the V " +
+      "rows."
+    }</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
     <Prose>{
-      " Codes are [0, 6, 15], giving reconstructed values [-1, -0.2, 1] up to floating-point " +
-      "rounding. The middle error is +0.06, and RMSE across three coordinates is 0.06/√3 ≈ " +
-      "0.034641. The original middle value fails the threshold while the reconstructed value " +
-      "passes, so the decision changes. Small average error alone cannot protect a close boundary. " +
-      "In the separate attention case, normalized weights sum to one, so the output remains [2, -1] " +
-      "for every permitted weight distribution. Neither witness measures language quality; they " +
-      "demonstrate two different sensitivity conditions."
+      " Codes are [0, 3, 7], giving reconstructed values [−1, −1/7, 1] ≈ [−1, −0.142857, 1]. The " +
+      "middle error is about +0.117143, and RMSE across three coordinates is 0.117143 / √3 ≈ " +
+      "0.067632. The unquantized middle value fails the threshold while the reconstructed value " +
+      "passes, so the decision changes. A small average error cannot protect a close boundary. In " +
+      "the attention read the output moves from [2, 1] to [2, 0.6]: the first coordinate cannot " +
+      "change because both V rows agree there, while the second drops by 0.4. Neither case measures " +
+      "language quality; they show two different sensitivity conditions."
     }</Prose>
     </details>
     </section>
@@ -1411,10 +1446,10 @@ function KvCacheLesson() {
     
     <Prose>{
       "Use C = [[2, -1], [0, 3]], Uₖ = [[1, 0, 2], [0, 1, -1]], Uᵥ = [[1, 2], [3, -1]] and q = [1, " +
-      "2, -0.5]. Compute content scores directly and through the absorbed query. For supplied " +
+      "2, -0.5]. Compute content scores directly and through the absorbed query. For the given " +
       "attention weights a = [1/4, 3/4], compute aV and (aC)Uᵥ. Separately, take row x = [1, 1], " +
       "projection P = [[2, 0], [0, 1]] and a 90-degree counterclockwise rotation R. Compare (xP)Rᵀ " +
-      "with (xRᵀ)P. Do not treat the supplied a as softmax of these scores."
+      "with (xRᵀ)P. Do not treat the given a as softmax of these scores."
     }</Prose>
     <details>
     <summary>Hint</summary>
@@ -1431,47 +1466,46 @@ function KvCacheLesson() {
       "[[-1, 5], [9, -3]], so aV = [6.5, -1]. Also aC = [0.5, 2], whose product with Uᵥ is [6.5, " +
       "-1]. For the separate rotation, xP = [2, 1] becomes [-1, 2], whereas xRᵀ = [-1, 1] then " +
       "projects to [-2, 1]. The unequal results show why projection and rotation cannot generally " +
-      "commute. An identity rotation would agree but cannot prove the general claim. These changed " +
-      "matrices are an algebra exercise, not a rerun of "
-    }<code>{"latent_cache.py"}</code>{"'s original fixture."}</Prose>
+      "commute. An identity rotation would agree but cannot prove the general claim. These matrices " +
+      "are an algebra exercise; "
+    }<code>{"latent_"}<wbr />{"cache.py"}</code>{" uses different ones."}</Prose>
     </details>
     </section>
     <section className="kv-practice" data-lesson-exercise>
-    <H3>{"M. Build a cached-generation diagnostic"}</H3>
+    <H3>{"M. Keep a valid prefix instead of resetting"}</H3>
     
-    <Prose>{
-      "Using fixed TinyLM weights, generate five IDs after a four-ID prompt with prefill schedules " +
-      "[4], [1, 1, 1, 1] and [1, 3]. Compare with full-prefix greedy generation. Include an " +
-      "edited-prefix reset, an over-capacity append, payload accounting and a clearly scoped CPU " +
-      "timer. Do not train another model."
+    <Prose>{""}<code>{"CachedDecoder"}</code>{" can only reset after an edit. Add a "}<code>{"truncate("}<wbr />{"length)"}</code>{" operation that keeps the first "}<code>{"length"}</code>{
+      " cached positions in every layer. Then check it with fixed random TinyLM weights (three " +
+      "layers, context twelve): cache an eight-ID prompt, change the ID at position 5, keep the " +
+      "valid prefix and feed only the changed suffix. Compare the suffix logits with a full forward " +
+      "of the edited prompt, show that keeping one position too many fails, and report the occupied " +
+      "and reserved bytes before and after truncation. Do not train another model."
     }</Prose>
     <details>
     <summary>Hint</summary>
-    <Prose>{
-      " Every prefill chunk except the final one creates logits you do not need for selection. " +
-      "After selecting the fifth output, stop before feeding it."
-    }</Prose>
+    <Prose>{" Every layer reads "}<code>{"[:length]"}</code>{
+      " of its own store, and the decoder keeps one occupied length for all layers. Nothing has to " +
+      "be cleared: later bytes become stale, exactly as after "
+    }<code>{"reset()"}</code>{"."}</Prose>
     </details>
     <details>
     <summary>Worked solution</summary>
-    <Prose>{" "}<code>{"generate_cached"}</code>{" in the supplied "}<code>{"cached_decoder.py"}</code>{
-      " is a complete implementation. It verifies that the chunk lengths cover the prompt, " +
-      "processes them in order, and keeps the final chunk's logits. Each iteration selects the last " +
-      "row's argmax, appends that ID to the returned history, and feeds it only when another " +
-      "selection remains. It returns generated IDs plus occupied length, payload bytes and a local " +
-      "elapsed time. The processed length is eight, while the returned history has nine IDs."
+    <Prose>{
+      " Because the layers share one occupied length, setting it is a consistent truncation of all " +
+      "of them. Refuse lengths that are not already cached:"
     }</Prose>
     
-    <Prose>{"The accompanying "}<code>{"verify()"}</code>{
-      " builds one fixed random model, computes the full greedy reference and checks all three " +
-      "schedules against it. Its earlier checks also exercise the changed prefix after reset, " +
-      "poisoned storage and atomic capacity rejection. Calling "
-    }<code>{"python cached_decoder.py"}</code>{
-      " runs the complete solution. For a larger capacity, reserved bytes can grow while the " +
-      "generated IDs remain unchanged: unused storage is not extra context. The small timer " +
-      "includes cache construction and calls on this CPU; use the separately frozen repeated study " +
-      "when drawing a timing comparison. No text-quality conclusion follows from a random-weight " +
-      "generation check."
+    <CodeBlock language={"python"}>{"import torch\nfrom cached_decoder import CachedDecoder\nfrom tiny_causal_lm import TinyLM\n\n\ndef truncate(decoder, length):\n    \"\"\"Keep the first `length` cached positions in every layer.\"\"\"\n    if not 0 <= length <= decoder.length:\n        raise ValueError(\"can only keep a prefix that is already cached\")\n    decoder.length = length  # every layer reads [:length]; later bytes are stale\n\n\ntorch.manual_seed(5)\nmodel = TinyLM(23, context=12, width=16, heads=4, layers=3).double().eval()\nids = torch.tensor([[3, 9, 14, 1, 20, 7, 2, 11]])\nedited = ids.clone()\nedited[0, 5] = 16\nwith torch.inference_mode():\n    reference = model(edited)\n\ndecoder = CachedDecoder(model)\ndecoder(ids)\nbefore = (decoder.occupied_payload_bytes, decoder.reserved_payload_bytes)\ntruncate(decoder, 5)\nafter = (decoder.occupied_payload_bytes, decoder.reserved_payload_bytes)\nsuffix = decoder(edited[:, 5:])\ntorch.testing.assert_close(suffix, reference[:, 5:], atol=1e-12, rtol=1e-12)\n\nwrong = CachedDecoder(model)\nwrong(ids)\ntruncate(wrong, 6)  # keeps the stale record at position 5\nstale = wrong(edited[:, 6:])\ngap = float((stale - reference[:, 6:]).abs().max())\nassert gap > 1e-6\nprint({\"bytes_before\": before, \"bytes_after_truncate\": after, \"stale_gap\": gap,\n       \"final_length\": decoder.length})"}</CodeBlock>
+    
+    <Prose>{
+      "The suffix rows 5–7 match the full edited forward to within 10⁻¹², because positions 0–4 " +
+      "have the same causal inputs in both histories. Keeping six positions leaves the record for " +
+      "the old ID at position 5 in every layer, and rows 6 and 7 then read it, so their logits " +
+      "differ. The capacity is the twelve-position context: 3 layers × (K and V) × 4 heads × 12 " +
+      "slots × 4 coordinates × 8 bytes = 9,216 reserved bytes throughout. Occupied payload is 6,144 " +
+      "bytes for eight positions, 3,840 after truncating to five, and 6,144 again once the three " +
+      "changed rows are appended. Reserved bytes never change; truncation only moves the boundary " +
+      "of the occupied prefix. No text-quality conclusion follows from a random-weight check."
     }</Prose>
     </details>
     </section>
@@ -1507,7 +1541,7 @@ function KvCacheLesson() {
       "motivates the stored-head factor in the byte count."
     }</li>
     <li>{""}<a href={"https://arxiv.org/abs/2305.13245"}>{"GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"}</a>{
-      " describes grouped-query attention and checkpoint conversion/uptraining; its reported " +
+      " describes grouped-query attention and checkpoint conversion and uptraining; its reported " +
       "quality tradeoffs are empirical, not guarantees for arbitrary models."
     }</li>
     <li>{""}<a href={"https://arxiv.org/abs/2309.06180"}>{"Efficient Memory Management for Large Language Model Serving with PagedAttention"}</a>{

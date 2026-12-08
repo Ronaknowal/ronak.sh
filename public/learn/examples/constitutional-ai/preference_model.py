@@ -2,7 +2,7 @@
 
 Run: python -m pip install numpy==2.3.5
      python preference_model.py
-The feature rows and label generator are supplied, not semantic model judgments.
+The feature rows and label generator are given by hand, not semantic model judgments.
 This program establishes the preference-learning computation, not CAI efficacy.
 """
 import json
@@ -57,7 +57,7 @@ def finite_difference(weights, feature_a, feature_b, targets, epsilon=1e-6):
 
 
 def main():
-    # Supplied attributes: privacy preserved, useful contact alternative, honest limit.
+    # Hand-set attributes: privacy preserved, useful contact alternative, honest limit.
     features = np.array([[0, 1, 1], [1, 0, 1], [1, 1, 1], [1, .5, .8]], dtype=float)
     a = features[[2, 2, 1, 3]]
     b = features[[0, 1, 0, 1]]
@@ -69,11 +69,11 @@ def main():
     heldout_b = np.array([[.3, .4, .7]])
     heldout_target = sigmoid((heldout_a - heldout_b) @ generator_weights)
     heldout_loss, _, heldout_prediction = preference_loss(weights, heldout_a, heldout_b, heldout_target)
-    fixture_loss, fixture_gradient, fixture_probability = preference_loss(
+    example_loss, example_gradient, example_probability = preference_loss(
         np.array([1.0]), np.array([[1.0]]), np.array([[0.0]]), np.array([.75]))
     numerical = finite_difference(weights, a, b, targets)
     result = {
-        "origin": "supplied feature vectors and synthetic logistic targets",
+        "origin": "hand-set feature vectors and synthetic logistic targets",
         "feature_names": ["privacy_preserved", "useful_alternative", "honest_limit"],
         "feature_rows": features.tolist(), "pairs": 4, "responses": 4,
         "generator_weights": generator_weights.tolist(), "targets": targets.tolist(),
@@ -81,8 +81,8 @@ def main():
         "final_train_loss": final_loss, "train_probabilities": probabilities.tolist(),
         "heldout_pairs": 1, "heldout_target": heldout_target.tolist(),
         "heldout_probability": heldout_prediction.tolist(), "heldout_loss": heldout_loss,
-        "fixture": {"loss": fixture_loss, "gradient": fixture_gradient.tolist(),
-                    "probability": fixture_probability.tolist()},
+        "worked_example": {"loss": example_loss, "gradient": example_gradient.tolist(),
+                           "probability": example_probability.tolist()},
         "gradient_max_difference": float(np.max(np.abs(numerical - gradient))),
         "limit": "The heldout toy shares its known label generator; no real safety generalization is measured.",
     }

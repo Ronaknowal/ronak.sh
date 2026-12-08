@@ -1,9 +1,9 @@
-"""Prepare twelve fixed extraction prompts from the original UCI Iris archive.
+"""Prepare twelve fixed extraction prompts from the unmodified UCI Iris archive.
 
 python prepare_data.py --zip iris.zip --output data.json
 Download: https://archive.ics.uci.edu/static/public/53/iris.zip
 Iris, UCI Machine Learning Repository, DOI10.24432/C56C76, CC BY4.0.
-This is an extraction adaptation, not the original classification benchmark.
+This is an extraction adaptation, not the usual classification benchmark.
 """
 
 import argparse
@@ -22,7 +22,7 @@ INDICES = tuple(range(4)) + tuple(range(50, 54)) + tuple(range(100, 104))
 def selected_rows(path):
     content = Path(path).read_bytes()
     if hashlib.sha256(content).hexdigest() != ZIP_SHA256:
-        raise ValueError("Source archive differs from the recorded UCI bytes")
+        raise ValueError("Source archive differs from the expected UCI bytes")
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
         raw = archive.read("iris.data").decode("ascii")
     rows = [row for row in csv.reader(io.StringIO(raw)) if row]

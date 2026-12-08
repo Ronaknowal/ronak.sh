@@ -1,7 +1,7 @@
 Tied score objects: rank loss / LRAP / coverage: {'ranking_loss': 0.5, 'lrap': 0.5833333333333333, 'coverage': 3.0} [{'ranking_loss': 0.5, 'lrap': 0.5833333333333333, 'coverage': 3, 'wrong_pairs': 2, 'pairs': 4}]
 Empty or all-positive row: {'ranking_loss': 0.0, 'lrap': 1.0, 'coverage': 0.0}
 Empty or all-positive row: {'ranking_loss': 0.0, 'lrap': 1.0, 'coverage': 4.0}
-C:\Personal Projects and files\Portfolio\Portfolio\scratch\lesson-tools\Lib\site-packages\sklearn\metrics\_ranking.py:1192: UserWarning: No positive class found in y_true, recall is set to one for all thresholds.
+scratch\lesson-tools\Lib\site-packages\sklearn\metrics\_ranking.py:1192: UserWarning: No positive class found in y_true, recall is set to one for all thresholds.
   warnings.warn(
 AP across observation/output axes: {'per_label': [0.5833333333333333, 0.8333333333333333], 'macro': 0.7083333333333333, 'micro': 0.7708333333333333, 'samples': 0.75}
 One-output tied-threshold AP trace: (0.5833333333333333, [{'threshold': 0.8, 'true_positive': 1, 'retrieved': 2, 'precision': 0.5, 'recall_increment': 0.5}, {'threshold': 0.3, 'true_positive': 2, 'retrieved': 3, 'precision': 0.6666666666666666, 'recall_increment': 0.5}, {'threshold': 0.1, 'true_positive': 2, 'retrieved': 4, 'precision': 0.5, 'recall_increment': 0.0}])

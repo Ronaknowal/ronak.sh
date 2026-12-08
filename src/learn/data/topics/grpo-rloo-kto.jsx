@@ -1,9 +1,9 @@
-import { Prose, H2 } from '../../../../src/learn/components/content';
+import { useLayoutEffect, useRef } from 'react';
+import { Prose, H2, CodeBlock } from '../../../../src/learn/components/content';
 import { MathBlock as SharedMathBlock } from '../../../../src/learn/components/content/Math.jsx';
 import RemoteCodeBlock from '../../../../src/learn/components/content/RemoteCodeBlock.jsx';
 import {
   LessonIntro,
-  LessonTable,
   Sources,
 } from '../../../../src/learn/components/lesson-labs/LessonElements.jsx';
 import {
@@ -38,6 +38,7 @@ import {
   RecordedUpdates,
   MethodObjects,
   ReportPolicy,
+  Table,
 } from '../../../../src/learn/components/lesson-labs/GroupedPreferenceFlow.jsx';
 import '../../../../src/learn/components/lesson-labs/lesson-flow.css';
 
@@ -45,16 +46,54 @@ const root = '/learn-code/grpo-rloo-kto/';
 const Program = ({ file, title }) => (
   <RemoteCodeBlock source={root + file} filename={file} title={title} />
 );
-const MathBlock = ({ children }) => (
-  <div
-    className="grouped-preference-math"
-    role="region"
-    tabIndex={0}
-    aria-label="Mathematical relationship"
-  >
-    <SharedMathBlock>{children}</SharedMathBlock>
-  </div>
-);
+/* Display equations are broken into short lines; if a line is still wider than the
+   column, the block's type is scaled down to fit rather than scrolling sideways. */
+const MathBlock = ({ children }) => {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const box = ref.current;
+    let lastWidth = -1;
+    const fit = (force) => {
+      const width = box.clientWidth;
+      if (width === lastWidth && !force) return;
+      lastWidth = width;
+      box.style.fontSize = '';
+      const base = parseFloat(getComputedStyle(box).fontSize);
+      let size = base;
+      for (let step = 0; step < 4; step += 1) {
+        let low = Infinity;
+        let high = -Infinity;
+        box.querySelectorAll('.katex-html span').forEach((element) => {
+          if (element.children.length || !element.textContent.trim()) return;
+          const rect = element.getBoundingClientRect();
+          if (rect.width > 0) {
+            low = Math.min(low, rect.left);
+            high = Math.max(high, rect.right);
+          }
+        });
+        const need = high > low ? high - low : 0;
+        if (need <= width - 2) break;
+        size = Math.max(10, (size * (width - 6)) / need);
+        box.style.fontSize = `${size}px`;
+      }
+    };
+    fit(true);
+    const observer = new ResizeObserver(() => fit(false));
+    observer.observe(box);
+    const refit = () => fit(true);
+    document.fonts?.ready.then(refit);
+    document.fonts?.addEventListener('loadingdone', refit);
+    return () => {
+      observer.disconnect();
+      document.fonts?.removeEventListener('loadingdone', refit);
+    };
+  }, [children]);
+  return (
+    <div className="grouped-preference-math" ref={ref} aria-label="Mathematical relationship">
+      <SharedMathBlock>{children}</SharedMathBlock>
+    </div>
+  );
+};
 const Anchor = ({ id }) => <span id={id} aria-hidden="true" />;
 const Exercise = ({ title, children, hint, solution }) => (
   <div
@@ -89,7 +128,7 @@ const lesson = {
         desirable and undesirable records through KTO. The first pass follows every section; the
         covariance expansion and the optional weighted-KL derivative are deeper branches. Actual
         poem scores connect the finite calculations to a causal model. Two-update demonstrations
-        establish how the implementations behave, with every outcome retained.
+        establish how the implementations behave, with every outcome kept.
       </LessonIntro>
 
       <Anchor id="1-why-it-exists" />
@@ -100,7 +139,7 @@ const lesson = {
         “positive”, and it can also produce text outside those labels. A reward function gives a
         completed response a number. In our real-data example it returns 1 when the strict parsed
         label matches the dataset annotation and 0 otherwise. The annotation is a human judgment
-        recorded by that dataset; correctness here is relative to that judgment.
+        made by that dataset; correctness here is relative to that judgment.
       </Prose>
       <BaselineAnatomy />
       <Prose>
@@ -150,8 +189,8 @@ const lesson = {
         target mask distinguishes the genuine stopping action from storage added to align rows. A
         longer answer adds selected actions rather than silently averaging them away.
       </Prose>
-      <MathBlock>{String.raw`\ell_\theta(y\mid x)=\sum_{t=1}^{L}\log\pi_\theta(y_t\mid x,y_{<t}),\qquad
-        s_\theta(y\mid x)=\nabla_\theta\ell_\theta(y\mid x).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\ell_\theta(y\mid x)=\sum_{t=1}^{L}\log\pi_\theta(y_t\mid x,y_{<t}),\\
+        s_\theta(y\mid x)=\nabla_\theta\ell_\theta(y\mid x).\end{gathered}`}</MathBlock>
       <Prose>
         Here x is the prompt, y the response, L its selected length, θ the policy parameters, and s
         the score vector. “Score” in this equation means a derivative of log probability; it is
@@ -166,9 +205,9 @@ const lesson = {
         Increasing C's logit raises its probability while normalization reduces the others. Weight
         all three possible score vectors by their probabilities and they sum to zero.
       </Prose>
-      <MathBlock>{String.raw`p_j=\frac{e^{z_j}}{\sum_k e^{z_k}},\qquad
-        s_j(y)=\mathbf 1[y=j]-p_j,\qquad J=\sum_y p_y r_y,\qquad
-        \frac{\partial J}{\partial z_j}=p_j(r_j-J).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}p_j=\frac{e^{z_j}}{\sum_k e^{z_k}},\qquad
+        s_j(y)=\mathbf 1[y=j]-p_j,\\ J=\sum_y p_y r_y,\qquad
+        \frac{\partial J}{\partial z_j}=p_j(r_j-J).\end{gathered}`}</MathBlock>
       <Prose>
         The exact gradient is (−0.26, −0.09, 0.35). A small gradient-ascent step raises the expected
         reward locally. It does not raise every positive-reward answer: B's reward 1 is below the
@@ -183,9 +222,9 @@ const lesson = {
         through θ. For a fixed prompt and an on-policy draw, the score-function identity gives the
         following estimator, averaging G independent draws for that prompt.
       </Prose>
-      <MathBlock>{String.raw`\nabla_\theta J(x)=\mathbb E_{y\sim\pi_\theta(\cdot\mid x)}
-        [r(x,y)\nabla_\theta\log\pi_\theta(y\mid x)],\qquad
-        \widehat g=\frac1G\sum_{i=1}^{G}r_i s_i.`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}\nabla_\theta J(x)&=\mathbb E_{y\sim\pi_\theta(\cdot\mid x)}
+        \big[r(x,y)\,\nabla_\theta\log\pi_\theta(y\mid x)\big],\\
+        \widehat g&=\frac1G\sum_{i=1}^{G}r_i s_i.\end{aligned}`}</MathBlock>
       <Prose>
         Sampling makes this estimate vary across groups. Its expected value can be correct while an
         individual update points in an unhelpful direction. Baselines aim to change that sampling
@@ -196,7 +235,7 @@ const lesson = {
         title="1. Trace a different response mask."
         hint={
           <Prose>
-            Write original input positions first, then move each selected target one row left to
+            Write the input positions first, then move each selected target one row left to
             locate its predicting logit.
           </Prose>
         }
@@ -214,7 +253,7 @@ const lesson = {
         that stores EOS. Which predicting rows contribute? Can the prompt still receive gradient?
       </Exercise>
       <Exercise
-        title="2. Compute a new exact gradient."
+        title="2. Compute another exact gradient."
         hint={
           <Prose>
             First find the scalar expected reward. For each answer, subtract p from its one-hot
@@ -242,14 +281,14 @@ const lesson = {
       <Prose>
         A constant baseline b = 1 subtracts the same number whichever answer was drawn. Its expected
         extra term is −b times the expected score, which is zero. It can change the estimate's
-        spread while preserving its mean. Now draw a new edge from the response's own reward into
+        spread while preserving its mean. Now draw an edge from the response's own reward into
         its baseline, and set that baseline to the same reward. Every advantage becomes zero, so
         every estimate becomes zero, even for our nonzero true gradient. A baseline cannot be
         justified merely by calling it “a comparison”.
       </Prose>
-      <MathBlock>{String.raw`\mathbb E[s]=\sum_y\pi_\theta(y)\nabla_\theta\log\pi_\theta(y)
-        =\nabla_\theta\sum_y\pi_\theta(y)=0,\qquad
-        \mathbb E[(r-b)s]=\nabla_\theta J\quad\text{for a baseline independent of the draw}.`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\mathbb E[s]=\sum_y\pi_\theta(y)\nabla_\theta\log\pi_\theta(y)\\
+        =\nabla_\theta\sum_y\pi_\theta(y)=0,\\
+        \mathbb E[(r-b)s]=\nabla_\theta J\ \text{ for } b \text{ independent of the draw}.\end{gathered}`}</MathBlock>
       <Prose>
         The baseline may depend on the prompt. We condition on that prompt throughout this argument.
         It must not acquire dependence on the particular sampled response in a way that invalidates
@@ -261,16 +300,16 @@ const lesson = {
       <Prose>
         A group mean looks like a convenient baseline, but the influence matrix exposes an important
         diagonal. Each response contributes 1/G of its own reward to its own mean. With four draws,
-        self-centering retains only three quarters of the original expected gradient. The other
+        self-centering retains only three quarters of the true expected gradient. The other
         group members contribute independent baselines; the diagonal subtracts one quarter of the
         reward signal itself. Increasing G reduces this effect but does not remove it at a finite
         group size.
       </Prose>
-      <MathBlock>{String.raw`\bar r=\frac1G\sum_j r_j,\qquad
+      <MathBlock>{String.raw`\begin{aligned}\bar r&=\frac1G\sum_j r_j,\\
         \mathbb E[(r_i-\bar r)s_i]
-        =\mathbb E[r_i s_i]-\frac1G\mathbb E[r_i s_i]
-        -\frac1G\sum_{j\ne i}\mathbb E[r_j]\mathbb E[s_i]
-        =\left(1-\frac1G\right)\nabla J.`}</MathBlock>
+        &=\mathbb E[r_i s_i]-\frac1G\mathbb E[r_i s_i]\\
+        &\quad-\frac1G\sum_{j\ne i}\mathbb E[r_j]\,\mathbb E[s_i]\\
+        &=\left(1-\frac1G\right)\nabla J.\end{aligned}`}</MathBlock>
       <Prose>
         This is the expectation of raw mean subtraction under independent same-prompt draws.
         Dividing by a random standard deviation, clipping a probability ratio or reusing correlated
@@ -288,7 +327,7 @@ const lesson = {
         lineage and commands. Create a virtual environment with <code>python -m venv .venv</code>,
         activate it, then install <code>python -m pip install -r requirements.txt</code>. NumPy
         performs the exact enumeration; the neural routes additionally use PyTorch, Transformers and
-        TRL. Start with <code>python group_estimators.py --group-size 4 --output finite.json</code>.
+        TRL. Start with <code>python group_<wbr />estimators.py --group-size 4 --output finite.json</code>.
         This constructs the declared three-answer example and requires no model download.
       </Prose>
       <Program
@@ -313,10 +352,10 @@ const lesson = {
         0, 0, 4/3). The raw centered values were (−1, 0, 0, 1), so every value is multiplied by 4/3.
         This is an algebraic identity for any fixed reward group of size greater than one.
       </Prose>
-      <MathBlock>{String.raw`b_{-i}=\frac{\sum_{j\ne i}r_j}{G-1},\qquad
+      <MathBlock>{String.raw`\begin{gathered}b_{-i}=\frac{\sum_{j\ne i}r_j}{G-1},\\
         A_i^{\mathrm{LOO}}=r_i-b_{-i}
-        =\frac{G}{G-1}(r_i-\bar r),\qquad
-        \widehat g_{\mathrm{LOO}}=\frac1G\sum_i A_i^{\mathrm{LOO}}s_i.`}</MathBlock>
+        =\frac{G}{G-1}(r_i-\bar r),\\
+        \widehat g_{\mathrm{LOO}}=\frac1G\sum_i A_i^{\mathrm{LOO}}s_i.\end{gathered}`}</MathBlock>
       <Prose>
         Sum the rewards once, subtract each response's reward, and divide by G−1. Computing all G
         baselines then takes O(G) work, rather than recomputing G separate sums. The matrix is an
@@ -333,9 +372,9 @@ const lesson = {
         assumptions; it is not a claim about every clipped, standardized or stale-data update called
         RLOO.
       </Prose>
-      <MathBlock>{String.raw`\mathbb E[b_{-i}s_i\mid x]
-        =\mathbb E[b_{-i}\mid x]\,\mathbb E[s_i\mid x]=0,\qquad
-        \mathbb E[\widehat g_{\mathrm{LOO}}\mid x]=\nabla J(x).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\mathbb E[b_{-i}s_i\mid x]
+        =\mathbb E[b_{-i}\mid x]\,\mathbb E[s_i\mid x]=0,\\
+        \mathbb E[\widehat g_{\mathrm{LOO}}\mid x]=\nabla J(x).\end{gathered}`}</MathBlock>
       <Prose>
         Independence is about sampling, not different text. Two independent draws can produce the
         same response. Conversely, copying one sampled response four times creates perfect
@@ -345,45 +384,54 @@ const lesson = {
       </Prose>
 
       <Exercise
-        title="3. Exclude one of three rewards."
+        title="3. Exclude one of five rewards."
         hint={
           <Prose>
-            The total is 6. For each record subtract its reward from that total and divide by two.
+            Sum the five scores once. Each excluded mean is that total minus the response's own
+            score, divided by four.
           </Prose>
         }
         solution={
           <Prose>
-            The mean is 2. Raw deviations are (0, −3, 3). Excluded means are (2, 3.5, 0.5), giving
-            LOO advantages (0, −4.5, 4.5). They are 3/2 times the raw deviations. Under independent
-            same-prompt sampling, the raw-centered expected gradient has factor 2/3, while the raw
-            LOO expectation equals the target.
+            The total is 15 and the mean is 3, so the raw centered values are (3, −5, −2.5, 0, 4.5).
+            The excluded means are (2.25, 4.25, 3.625, 3, 1.875), giving leave-one-out advantages
+            (3.75, −6.25, −3.125, 0, 5.625). Each is 5/4 times its raw centered value. Under
+            independent same-prompt sampling the raw-centered expected gradient carries factor 4/5,
+            while the raw LOO expectation equals the target.
           </Prose>
         }
       >
-        Compute raw centered and leave-one-out advantages for rewards (2, −1, 5). State the
-        finite-group expectation factor.
+        A unit-test verifier scores five sampled programs for one coding prompt: (6, −2, 0.5, 3,
+        7.5). Compute raw centered and leave-one-out advantages and state the finite-group
+        expectation factor of raw centering.
       </Exercise>
       <Exercise
         title="4. Break the independence proof."
         hint={
           <Prose>
-            Preserve the marginal distribution of one draw while making the group members depend on
-            one another.
+            List the two possible groups and their probabilities. Then compute E[r<sub>j</sub> s
+            <sub>i</sub>] directly instead of factoring it.
           </Prose>
         }
         solution={
           <Prose>
-            For independent draws, cross terms E[r_j s_i] with j ≠ i factor into E[r_j]E[s_i] = 0.
-            The self term leaves factor (G−1)/G for raw centering. Instead sample one answer and
-            copy it to every group position. Each position retains the correct one-draw marginal,
-            but every reward equals its excluded mean, so LOO is identically zero. On the preceding
-            nonconstant-reward example the true gradient is nonzero. The missing ingredient is joint
-            independence, not group size or different strings.
+            For independent draws the cross term E[r<sub>j</sub> s<sub>i</sub>] with j ≠ i factors
+            into E[r<sub>j</sub>] E[s<sub>i</sub>] = 0, and only the self term remains. Here the
+            groups are (A, B) and (B, A), each with probability 0.5, so each position still has
+            marginal (0.5, 0.5). The scores are s<sub>A</sub> = (0.5, −0.5) and s<sub>B</sub> =
+            (−0.5, 0.5). Leave-one-out advantages are (4, −4) or (−4, 4), and both groups give the
+            same estimate ½[4(0.5, −0.5) − 4(−0.5, 0.5)] = (2, −2). The target is p(r − J) with J =
+            1, namely (1, −1). The estimator has zero variance but bias (1, −1): it doubles the
+            target. The broken step is the factorization: because r<sub>j</sub> is decided by y
+            <sub>i</sub>, E[r<sub>j</sub> s<sub>i</sub>] = (−1, 1) rather than 0, so subtracting
+            the baseline adds (1, −1) instead of nothing.
           </Prose>
         }
       >
-        Explain the cross-term argument, then construct correlated draws that make LOO fail despite
-        correct one-draw marginals.
+        Explain the cross-term argument. Then take two answers A and B with probabilities 0.5 and
+        0.5 and rewards 3 and −1, and a sampler that draws G = 2 but forces the second answer to
+        differ from the first. Compute the leave-one-out estimate for each possible group, its
+        expectation and its bias, and name the step of the proof that fails.
       </Exercise>
       <Exercise
         title="5. Handle missing feedback in linear time."
@@ -393,15 +441,39 @@ const lesson = {
           </Prose>
         }
         solution={
+          <>
           <Prose>
             The valid rewards are 3, −1 and 7, with count 3 and total 9. Excluded means are 3, 5 and
             1, giving advantages 0, −6 and 6. The missing position gets the declared zero-advantage
             fallback, so the stored vector is (0, 0, −6, 6) with valid count 3. For fewer than two
             observations return zero reward advantages with the count, without claiming a baseline
             exists. This requires O(G) work. The first observed reward's numerical zero advantage
-            and the second entry's missing-feedback fallback have different meanings; retain the
-            mask.
+            and the second entry's missing-feedback fallback have different meanings; keep the
+            mask. A short check of the operation:
           </Prose>
+          <CodeBlock language="python" filename="masked_loo_check.py">
+            {`import numpy as np
+
+
+def masked_loo(rewards):
+    values = np.asarray(rewards, dtype=float)
+    valid = np.isfinite(values)
+    count = int(valid.sum())
+    advantages = np.zeros_like(values)
+    if count > 1:
+        total = values[valid].sum()
+        advantages[valid] = values[valid] - (total - values[valid]) / (count - 1)
+    return advantages, valid, count
+
+
+print(masked_loo([3, np.nan, -1, 7]))
+print(masked_loo([3, np.nan]))`}
+          </CodeBlock>
+          <Prose>
+            It prints advantages (0, 0, −6, 6) with mask (True, False, True, True) and count 3, then
+            zeros with count 1 for the group that has a single observed reward.
+          </Prose>
+        </>
         }
       >
         Implement the masked LOO operation for (3, missing, −1, 7). Specify what happens with one
@@ -425,9 +497,9 @@ const lesson = {
         reward that shrinkage. Corrected self-centering and leave-one-out coincide group by group
         before any other transformation, so their clouds coincide.
       </Prose>
-      <MathBlock>{String.raw`\mu=\mathbb E[\widehat g],\quad b=\mu-g,\quad
-        \operatorname{Cov}(\widehat g)=\mathbb E[(\widehat g-\mu)(\widehat g-\mu)^\top],\qquad
-        \mathbb E\|\widehat g-g\|^2=\operatorname{tr}\operatorname{Cov}(\widehat g)+\|b\|^2.`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\mu=\mathbb E[\widehat g],\qquad b=\mu-g,\\
+        \operatorname{Cov}(\widehat g)=\mathbb E[(\widehat g-\mu)(\widehat g-\mu)^\top],\\
+        \mathbb E\|\widehat g-g\|^2=\operatorname{tr}\operatorname{Cov}(\widehat g)+\|b\|^2.\end{gathered}`}</MathBlock>
       <Prose>
         The covariance trace adds the variances of the displayed gradient coordinates and the
         remaining coordinate. All quantities here refer to the three answer logits. A neural
@@ -452,9 +524,8 @@ const lesson = {
         applies exactly that calculation at a fixed policy. It does not train between groups or
         predict a model's eventual benchmark quality.
       </Prose>
-      <MathBlock>{String.raw`n=\frac{B}{G},\qquad
-        \operatorname{MSE}_B=\frac{\operatorname{tr}\operatorname{Cov}(\widehat g_G)}{n}+\|b_G\|^2,
-        \quad B\text{ a positive multiple of }G.`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}n=\frac{B}{G}\ \text{ for } B \text{ a positive multiple of } G,\\
+        \operatorname{MSE}_B=\frac{\operatorname{tr}\operatorname{Cov}(\widehat g_G)}{n}+\|b_G\|^2.\end{gathered}`}</MathBlock>
       <Prose>
         This comparison assumes equal-cost reward calls and independent groups. Real response
         lengths, expensive verifiers, model memory and generation batching can change wall time.
@@ -494,14 +565,14 @@ const lesson = {
         (−1.224595, 0, 0, 1.224595). The denominator is recomputed from each observed group, so it
         can depend on the very response whose score it multiplies.
       </Prose>
-      <MathBlock>{String.raw`\sigma_G=\sqrt{\frac1{G-1}\sum_i(r_i-\bar r)^2},\qquad
-        A_i^{\mathrm{std}}=\frac{r_i-\bar r}{\sigma_G+\epsilon}.`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\sigma_G=\sqrt{\frac1{G-1}\sum_i(r_i-\bar r)^2},\\
+        A_i^{\mathrm{std}}=\frac{r_i-\bar r}{\sigma_G+\epsilon}.\end{gathered}`}</MathBlock>
       <Prose>
         Adding the same constant to every finite reward leaves both deviations and spread unchanged.
         Multiplying rewards by a positive number scales the deviations and spread together, but a
         fixed epsilon prevents exact scale invariance. Sample and population standard deviations
         also differ by a group-size factor. These choices belong in the definition of the
-        implemented objective, not in an unrecorded library default.
+        implemented objective, not in an unstated library default.
       </Prose>
       <Prose>
         Four equal rewards give zero deviations. A missing reward is a different observation: the
@@ -520,8 +591,8 @@ const lesson = {
         are rescaled according to how many successes they contain. Enumerating the binary groups
         exposes how this changes their expected contributions.
       </Prose>
-      <MathBlock>{String.raw`J=q,\qquad \frac{dJ}{dz}=q(1-q),\qquad
-        P(\text{mixed group})=1-q^G-(1-q)^G,\quad q=\operatorname{sigmoid}(z).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}q=\operatorname{sigmoid}(z),\qquad J=q,\qquad \frac{dJ}{dz}=q(1-q),\\
+        P(\text{mixed group})=1-q^G-(1-q)^G.\end{gathered}`}</MathBlock>
       <Prose>
         The raw target gradients are 0.09 and 0.21 in these binary logit coordinates. Raw mean
         subtraction multiplies each by (G−1)/G; raw leave-one-out retains each target. Division by a
@@ -577,9 +648,9 @@ const lesson = {
         The multiplication tree, summed log changes and averaged log changes produce these three
         quantities from the same inputs.
       </Prose>
-      <MathBlock>{String.raw`\rho_t=\exp(\ell_{\theta,t}-\ell_{\mathrm{old},t}),\quad
-        \rho_{\mathrm{seq}}=\exp\!\left(\sum_{t=1}^{L}(\ell_{\theta,t}-\ell_{\mathrm{old},t})\right),\quad
-        \rho_{\mathrm{geom}}=\exp\!\left(\frac1L\sum_{t=1}^{L}(\ell_{\theta,t}-\ell_{\mathrm{old},t})\right).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\rho_t=\exp(\ell_{\theta,t}-\ell_{\mathrm{old},t}),\\
+        \rho_{\mathrm{seq}}=\exp\!\left(\sum_{t=1}^{L}(\ell_{\theta,t}-\ell_{\mathrm{old},t})\right),\\
+        \rho_{\mathrm{geom}}=\exp\!\left(\frac1L\sum_{t=1}^{L}(\ell_{\theta,t}-\ell_{\mathrm{old},t})\right).\end{gathered}`}</MathBlock>
       <Prose>
         Ordinary importance weighting of a complete response uses the sequence ratio when the
         sampling distribution has support wherever the target distribution contributes. A geometric
@@ -601,8 +672,8 @@ const lesson = {
         1.5, positive advantage 1 yields the clipped surrogate 1.2, while negative advantage −1
         yields −1.5 and remains active.
       </Prose>
-      <MathBlock>{String.raw`S(\rho,A)=\min\{\rho A,\operatorname{clip}(\rho,1-\epsilon,1+\epsilon)A\},\qquad
-        L_{\mathrm{policy}}=-S(\rho,A).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}S(\rho,A)=\min\{\rho A,\ \operatorname{clip}(\rho,1-\epsilon,1+\epsilon)A\},\\
+        L_{\mathrm{policy}}=-S(\rho,A).\end{gathered}`}</MathBlock>
       <Prose>
         The optimizer minimizes the negative surrogate. Clipping one sampled term does not constrain
         all model probabilities to that interval: shared parameters also respond to other samples
@@ -619,9 +690,9 @@ const lesson = {
         gives 14/6 = 7/3. Dividing their sum by two responses times a fixed cap of four gives 14/8 =
         7/4.
       </Prose>
-      <MathBlock>{String.raw`L_{\mathrm{response}}=\frac1G\sum_i\frac1{L_i}\sum_t m_{i,t}l_{i,t},\quad
-        L_{\mathrm{token}}=\frac{\sum_{i,t}m_{i,t}l_{i,t}}{\sum_i L_i},\quad
-        L_{\mathrm{fixed}}=\frac{\sum_{i,t}m_{i,t}l_{i,t}}{G L_{\max}}.`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}L_{\mathrm{response}}=\frac1G\sum_i\frac1{L_i}\sum_t m_{i,t}l_{i,t},\\
+        L_{\mathrm{token}}=\frac{\sum_{i,t}m_{i,t}l_{i,t}}{\sum_i L_i},\qquad
+        L_{\mathrm{fixed}}=\frac{\sum_{i,t}m_{i,t}l_{i,t}}{G L_{\max}}.\end{gathered}`}</MathBlock>
       <Prose>
         The mask m selects actual response tokens and L is its row sum. In response averaging, each
         short-response cell above has weight 1/4 and each long-response cell weight 1/8. Pooled
@@ -630,7 +701,7 @@ const lesson = {
         Appending masked padding changes none of the selected sums or lengths.
       </Prose>
       <Prose>
-        Original-style GRPO combines group-standardized advantages, token clipping and per-response
+        DeepSeekMath-style GRPO combines group-standardized advantages, token clipping and per-response
         averaging. A pooled reduction is one part of DAPO, whose full recipe also changes clipping
         and sampling choices. A fixed-cap reduction is one part of Dr.GRPO, whose analysis also
         removes group standard-deviation scaling. Selecting a similarly named loss reduction in TRL
@@ -642,22 +713,27 @@ const lesson = {
         title="8. Follow all three ratios."
         hint={
           <Prose>
-            Multiply ratios for the sequence value, and take its cube root for the geometric mean.
-            Apply the minimum after multiplying by the advantage.
+            Multiply the five ratios for the sequence value and take its fifth root for the
+            geometric mean. For positive A the minimum uses the smaller of ρ and clip(ρ); for
+            negative A it uses the larger.
           </Prose>
         }
         solution={
           <Prose>
-            The token ratios are (1.4, 0.7, 1.1); the full sequence ratio is 1.078 and the geometric
-            ratio is the cube root of 1.078. With ε = 0.2 and A = 1, token surrogates are (1.2, 0.7,
-            1.1): only the first is on its upper plateau. With A = −1 they are (−1.4, −0.8, −1.1):
-            only the second is on its lower plateau. The sequence ratio is inside the interval.
-            Replacing the token ratios by it changes the loss and gradient structure.
+            The sequence ratio is 1.6 × 1.5 × 0.9 × 1.1 × 0.75 = 1.782, and the geometric ratio is
+            1.782<sup>1/5</sup> ≈ 1.122488. With ε = 0.2 the bounds are 0.8 and 1.2. For A = 1.5
+            the token surrogates are (1.8, 1.8, 1.35, 1.65, 1.125): tokens 1 and 2 sit on the upper
+            plateau. For A = −0.5 they are (−0.8, −0.75, −0.45, −0.55, −0.4): only token 5, below
+            0.8, sits on the lower plateau. Clipping the sequence ratio instead gives 1.8 for A =
+            1.5 (plateau) and −0.891 for A = −0.5 (active); clipping the geometric ratio gives about
+            1.683731 and −0.561244, both active. One number per response replaces five per-token
+            decisions, so the loss and gradient structure change.
           </Prose>
         }
       >
-        Use token ratios (1.4, 0.7, 1.1) and ε = 0.2. Compute token, sequence and geometric values
-        and both signed clipped surrogates.
+        A five-token response has token ratios (1.6, 1.5, 0.9, 1.1, 0.75) and ε = 0.2. Compute the
+        sequence and geometric ratios, then the clipped surrogates per token and for each
+        whole-response ratio, for advantages A = 1.5 and A = −0.5.
       </Exercise>
       <Exercise
         title="9. Change the reduction weights."
@@ -669,7 +745,7 @@ const lesson = {
             For losses (4) and (1, 1, 1), the response mean is (4+1)/2 = 2.5, with cell derivatives
             (1/2; 1/6, 1/6, 1/6). The pooled mean is 7/4 = 1.75 with derivative 1/4 for each
             selected cell. With fixed cap 3, the reduction is 7/6 and each selected derivative is
-            1/6. Append two masked storage cells: each result and every original derivative stays
+            1/6. Append two masked storage cells: each result and every derivative of a real cell stays
             the same, while the added cells have zero derivatives.
           </Prose>
         }
@@ -685,10 +761,10 @@ const lesson = {
         0.4, 0.2). For answer A, log(p/q) = log(1/2), a negative number. The probability-weighted
         sum over all answers is nevertheless nonnegative: that sum is KL(p || q). A signed sampled
         log ratio is not a nonnegative KL value on every draw. The alternative per-draw expression
-        in the next column is nonnegative.
+        below is nonnegative.
       </Prose>
-      <MathBlock>{String.raw`k_3(y)=\frac{q_y}{p_y}-\log\frac{q_y}{p_y}-1,\qquad
-        \mathbb E_{y\sim p}[k_3(y)]=\sum_y p_y\log\frac{p_y}{q_y}=\operatorname{KL}(p\Vert q).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}k_3(y)=\frac{q_y}{p_y}-\log\frac{q_y}{p_y}-1,\\
+        \mathbb E_{y\sim p}[k_3(y)]=\sum_y p_y\log\frac{p_y}{q_y}=\operatorname{KL}(p\Vert q).\end{gathered}`}</MathBlock>
       <Prose>
         For positive v, the inequality v − log v − 1 ≥ 0 proves each k₃ term is nonnegative. Under
         current-policy sampling, the expectation of q/p is the sum of q, which is 1, and cancels the
@@ -698,21 +774,21 @@ const lesson = {
       </Prose>
       <RegularizationPaths />
       <Prose>
-        Follow the two implementations separately. In our original-style GRPO route, current token
+        Follow the two implementations separately. In our DeepSeekMath-style GRPO route, current token
         log probabilities feed a differentiable k₃ term added to the loss. Reference scores remain
         fixed. In the current RLOO route, the sampled old/reference sequence log ratio first
         subtracts a penalty from the reward; leave-one-out then centers those shaped rewards. These
         detached scalar advantages multiply the current sequence-ratio surrogate. Moving a number
         between reward and loss without tracing its derivative can change the update.
       </Prose>
-      <MathBlock>{String.raw`L_{\mathrm{GRPO}}=\frac1G\sum_i\frac1{L_i}\sum_t m_{i,t}
-        [-S(\rho_{i,t},A_i)+\beta k_{3,i,t}],\qquad
-        \widetilde r_i=r_i-\beta\sum_t m_{i,t}(\ell_{\mathrm{old},i,t}-\ell_{\mathrm{ref},i,t}).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{aligned}L_{\mathrm{GRPO}}&=\frac1G\sum_i\frac1{L_i}\sum_t m_{i,t}
+        \big[-S(\rho_{i,t},A_i)\\&\qquad+\beta k_{3,i,t}\big],\\
+        \widetilde r_i&=r_i-\beta\sum_t m_{i,t}\\&\qquad\times(\ell_{\mathrm{old},i,t}-\ell_{\mathrm{ref},i,t}).\end{aligned}`}</MathBlock>
       <Prose>
         These are the declared teaching configurations. Current TRL 1.14.2 also offers a
         bias-correction switch that multiplies the GRPO k₃ term by the differentiable current/old
-        ratio. Its default is true. Our original-style demonstration explicitly sets{' '}
-        <code>use_bias_correction_kl=False</code>, and checks the optional true branch separately.
+        ratio. Its default is true. Our DeepSeekMath-style demonstration explicitly sets{' '}
+        <code>use_<wbr />bias_<wbr />correction_<wbr />kl=False</code>, and checks the optional true branch separately.
         Coefficient value one does not mean that coefficient has derivative zero.
       </Prose>
       <Prose>
@@ -725,7 +801,7 @@ const lesson = {
         =e^{l-o}[k_3+1-e^{h-l}].`}</MathBlock>
       <Prose>
         Even when l = o, that extra term remains if current and reference differ. A useful parity
-        fixture must therefore include old = current ≠ reference and old ≠ current, not only
+        test case must therefore include old = current ≠ reference and old ≠ current, not only
         equality of all three policies. Neither per-token weighting nor a k₃ value identity alone
         corrects a different distribution of prefix states. Adding a wholly detached penalty to a
         loss is another distinct operation: it changes the displayed loss value but supplies no
@@ -736,22 +812,24 @@ const lesson = {
         title="10. Separate signed samples from expected KL."
         hint={
           <Prose>
-            Choose two unequal distributions and examine the event whose current probability is
-            lower than reference.
+            Find the answer whose current probability is below its reference probability. Then
+            weight the same three k₃ values twice: once by p, once by the old policy.
           </Prose>
         }
         solution={
           <Prose>
-            Let p = (0.25, 0.75) and q = (0.5, 0.5). The first signed log ratio is log(1/2),
-            negative. Exact KL is 0.25 log(1/2) + 0.75 log(3/2), positive (about 0.130812).
-            Weighting k₃ by current p gives that KL because the q/p expectation is 1. Weighting by
-            an unrelated old distribution does not supply that cancellation; value nonnegativity
-            remains but the expectation generally differs.
+            Answer 3 has log(p/q) = log(0.2/0.5) ≈ −0.916291, a negative sampled log ratio. Exact
+            KL(p || q) = 0.5 log 2 + 0.3 log 1.2 + 0.2 log 0.4 ≈ 0.218012, positive. The k₃ values
+            are about (0.193147, 0.015655, 0.583709), each nonnegative. Weighting them by the
+            current p gives 0.218012, the KL, because the p-expectation of q/p is 1. Weighting them
+            by the old policy gives about 0.296124: still nonnegative, but not the current-policy
+            KL, because the old-policy expectation of q/p is not 1.
           </Prose>
         }
       >
-        Construct a negative sampled log ratio with positive expected KL. Explain which weighting
-        makes the k₃ value identity hold.
+        A three-answer current policy is p = (0.5, 0.3, 0.2), the reference is q = (0.25, 0.25,
+        0.5) and the rollout came from an old policy (0.3, 0.3, 0.4). Find a negative sampled log
+        ratio, the exact KL(p || q), and the expectation of k₃ under p and under the old policy.
       </Exercise>
       <Exercise
         title="11. Repair a missing gradient path."
@@ -790,16 +868,16 @@ const lesson = {
         ratios, reductions and updates. Sampling uses temperature 1 over the full model vocabulary
         without top-k or nucleus filtering. A generated EOS stops that response; reaching the
         eight-token cap does not manufacture a final EOS. IDs outside the tokenizer's mapped
-        vocabulary are retained and marked invalid.
+        vocabulary are kept and marked invalid.
       </Prose>
       <Program file="group_losses.py" title="Selected causal scores and explicit grouped losses" />
       <Prose>
-        <code>response_logps</code> shifts logits and targets exactly once and returns an explicit
-        positional mask. <code>group_advantages</code> groups consecutive rewards from the same
-        prompt and returns valid counts. <code>reduce_token_loss</code> makes every denominator
-        visible. <code>grpo_loss</code> differentiates the declared KL branch;{' '}
-        <code>rloo_reward</code> shapes fixed rewards before the sequence surrogate. Run{' '}
-        <code>python group_losses.py --output losses.json</code> to inspect a constructed
+        <code>response_<wbr />logps</code> shifts logits and targets exactly once and returns an explicit
+        positional mask. <code>group_<wbr />advantages</code> groups consecutive rewards from the same
+        prompt and returns valid counts. <code>reduce_<wbr />token_<wbr />loss</code> makes every denominator
+        visible. <code>grpo_<wbr />loss</code> differentiates the declared KL branch;{' '}
+        <code>rloo_<wbr />reward</code> shapes fixed rewards before the sequence surrogate. Run{' '}
+        <code>python group_<wbr />losses.py --output losses.json</code> to inspect a constructed
         unequal-length tensor example with nonzero derivatives. Those numbers are separate from the
         observed poem generations.
       </Prose>
@@ -818,11 +896,11 @@ const lesson = {
       <Prose>
         With a local SFT response-17 checkpoint, run{' '}
         <code>
-          python online_preferences.py --model response-17/selected --data data --method grpo
+          python online_<wbr />preferences.py --model response-17/<wbr />selected --data data --method grpo
           --output my-grpo
         </code>
         . Replacing the method argument with <code>rloo</code> chooses its explicit raw
-        leave-one-out sequence objective. Each command starts a new two-update demonstration. The
+        leave-one-out sequence objective. Each command starts another two-update demonstration. The
         guarded study driver later ties these operations to exact files and a fixed protocol.
         Removing a critic does not remove the cost of G response generations, their reward
         evaluations, reference scoring or the current model's activations.
@@ -830,7 +908,7 @@ const lesson = {
       <NativeConfigurations />
       <Prose>
         Our pinned ordinary route uses TRL 1.14.2, Transformers 5.19.0 and Torch 2.14 on CPU.
-        Explicitly selecting <code>loss_type='grpo'</code>, token importance, group scaling, β =
+        Explicitly selecting <code>loss_<wbr />type='grpo'</code>, token importance, group scaling, β =
         0.01 and an unweighted KL branch differs from current GRPO defaults, including their
         DAPO-style reduction and β = 0. Both online configurations disable dropout, use actual batch
         size 4, group size 4, one rollout iteration, two SGD updates at 10⁻⁵ and no gradient
@@ -856,36 +934,40 @@ const lesson = {
       </Prose>
 
       <Exercise
-        title="16. Audit an original-GRPO claim."
+        title="12. Audit a DeepSeekMath-GRPO claim."
         hint={
           <Prose>
-            Read the resolved reduction, reference coefficient, importance axis, group scaling and
-            KL correction fields.
+            Compare each field with the DeepSeekMath recipe, then ask which unlisted fields keep their
+            defaults and what those defaults do.
           </Prose>
         }
         solution={
           <Prose>
-            Current defaults can select DAPO-style token pooling and β = 0, removing the separate
-            reference penalty. Sequence importance can use a geometric mean rather than original
-            token ratios. The default bias-correction KL switch also adds a differentiable ratio
-            factor when β is nonzero. State the actual variant or explicitly select response-mean
-            grpo, token importance, the intended group spread, nonzero declared beta and the chosen
-            KL branch. Those fields alone still do not reproduce a paper's model, data, reward,
-            sampling or reference-refresh schedule.
+            The listed fields restore the response-mean reduction and a nonzero reference
+            coefficient, and the default group scaling matches the paper’s group standardization.
+            Two departures remain. Sequence-level importance replaces the paper’s per-token
+            ratios with one geometric-mean ratio per response. Because β is nonzero and{' '}
+            <code>use_<wbr />bias_<wbr />correction_<wbr />kl</code> is not set, its default true multiplies each k₃ term
+            by the differentiable current/old ratio, which the paper’s plain k₃ penalty does not
+            do. To match, set <code>importance_<wbr />sampling_<wbr />level='token'</code> and{' '}
+            <code>use_<wbr />bias_<wbr />correction_<wbr />kl=False</code>. Even then the configuration does not supply
+            the paper's model, data, reward, sampling budget or reference-refresh schedule.
           </Prose>
         }
       >
-        A trainer uses defaults and claims to reproduce original GRPO. Identify the configuration
-        and experimental assumptions you must inspect.
+        A run report states “GRPO as in DeepSeekMath” and prints{' '}
+        <code>GRPOConfig(loss_<wbr />type='grpo', beta=0.04, importance_<wbr />sampling_<wbr />level='sequence')</code>,
+        with every other field at its TRL 1.14.2 default. Which properties of the DeepSeekMath recipe does this
+        run lack, and what else must you inspect before accepting the claim?
       </Exercise>
 
-      <H2>11. A binary label is a new kind of evidence</H2>
+      <H2>11. A binary label is a different kind of evidence</H2>
       <PairAndBinaryLabels />
       <Prose>
         A comparison says one response is preferred to another for a prompt. It does not say the
         winner is good in an absolute sense. If two answers are both poor, their ordering can still
         be clear. Raise or lower the quality threshold in the drawing: the pair's ordering stays the
-        same while the individual acceptable/unacceptable labels change. The illustrative quality
+        same while the individual acceptable/<wbr />unacceptable labels change. The illustrative quality
         values explain this distinction; they are not measured human scores.
       </Prose>
       <Prose>
@@ -893,13 +975,13 @@ const lesson = {
         undesirable labels. A Boolean label does not require another response in the same record.
         Converting a comparison into a desirable winner and undesirable loser is a modelling
         assumption, not lossless format conversion. For our poem task we declare the exact
-        criterion: a candidate sentiment label is desirable when it equals the retained dataset
+        criterion: a candidate sentiment label is desirable when it equals the dataset
         annotation. Each prompt therefore supplies one desirable and two undesirable candidates. A
         different application needs its own meaningful criterion.
       </Prose>
 
       <Exercise
-        title="12. Give a Boolean label an actual meaning."
+        title="13. Give a Boolean label an actual meaning."
         hint={
           <Prose>
             Relative preference identifies an ordering. Supply a separate acceptance rule before
@@ -931,9 +1013,9 @@ const lesson = {
         positive weights determine each class's contribution. At d = k and equal weights, both
         labels have loss one half.
       </Prose>
-      <MathBlock>{String.raw`d=\log\pi_\theta(y\mid x)-\log\pi_{\mathrm{ref}}(y\mid x),\qquad
-        u=\beta(d-\operatorname{stopgrad}(k)),\qquad
-        L_D=\lambda_D\sigma(-u),\quad L_U=\lambda_U\sigma(u).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}d=\log\pi_\theta(y\mid x)-\log\pi_{\mathrm{ref}}(y\mid x),\\
+        u=\beta(d-\operatorname{stopgrad}(k)),\\
+        L_D=\lambda_D\sigma(-u),\qquad L_U=\lambda_U\sigma(u).\end{gathered}`}</MathBlock>
       <Prose>
         The sigmoid σ(u) = 1/(1+exp(−u)) approaches 1 as u grows and 0 as u shrinks. Both losses
         saturate. A desirable response with a very negative u has a high loss but a small
@@ -947,17 +1029,17 @@ const lesson = {
         The theoretical reference point involves a current-policy KL expectation. The practical
         batch procedure uses a different object. Rotate completion strings among prompts within a
         microbatch, score these mismatched pairs under current and reference policies, average their
-        log ratios and clamp the average below at zero. Here each prompt receives the preceding
+        log ratios into a mean m̄ and clamp it below at zero. Here each prompt receives the preceding
         completion, wrapping the final completion into the first row: four records become (x₁, y₄),
         (x₂, y₁), (x₃, y₂), (x₄, y₃). The resulting scalar is detached. It is a practical reference
         estimate, not an unbiased observation of the theoretical current-policy KL.
       </Prose>
-      <MathBlock>{String.raw`\widehat k=\operatorname{stopgrad}\!\left[
-        \max\!\left(0,\frac1B\sum_{i=1}^{B}
-        \log\frac{\pi_\theta(y_{i-1}\mid x_i)}{\pi_{\mathrm{ref}}(y_{i-1}\mid x_i)}\right)\right],`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\bar m=\frac1B\sum_{i=1}^{B}
+        \log\frac{\pi_\theta(y_{i-1}\mid x_i)}{\pi_{\mathrm{ref}}(y_{i-1}\mid x_i)},\\
+        \widehat k=\operatorname{stopgrad}\big[\max(0,\bar m)\big].\end{gathered}`}</MathBlock>
       <Prose>
         Indices wrap around the microbatch. Changing its partition changes the pairings and can
-        change k even if the set of original records is unchanged. A negative pre-clamp average
+        change k even if the set of labelled records stays the same. A negative pre-clamp average
         produces k = 0; it is not evidence that the policy equals the reference. The actual
         sequential candidate ordering can also place several records from one prompt in a
         microbatch, so rotation does not guarantee a different prompt every time. Retain the actual
@@ -965,24 +1047,25 @@ const lesson = {
       </Prose>
 
       <Exercise
-        title="13. Compute KTO terms at a changed distance."
+        title="14. Compute KTO terms at a changed distance."
         hint={
           <Prose>
-            Compute u once; the two derivatives share βσ(u)(1−σ(u)) before class weights and signs.
+            Compute u once; the two derivatives share <span className="grouped-nowrap">βσ(u)(1−σ(u))</span> before class weights and signs.
           </Prose>
         }
         solution={
           <Prose>
-            u = 0.4(0.7−0.1) = 0.24. The desirable loss is 2σ(−0.24), about 0.880573; its derivative
-            is −0.8σ(0.24)(1−σ(0.24)). The undesirable loss is σ(0.24), about 0.559714; its
-            derivative is +0.4σ(0.24)(1−σ(0.24)). Setting both weights to one restores equal
-            derivative magnitude at matched signed distance. Sending a desirable record's u far
-            negative drives its loss toward its weight while its gradient approaches zero.
+            u = 2.5(0.3 − 0.1) = 0.5 and σ(0.5) ≈ 0.622459. The desirable loss is 4σ(−0.5) ≈
+            1.510163, with derivative −4 × 2.5 × <span className="grouped-nowrap">σ(0.5)(1 − σ(0.5))</span> ≈ −2.350037. The undesirable
+            loss is σ(0.5) ≈ 0.622459, with derivative +2.5 × <span className="grouped-nowrap">σ(0.5)(1 − σ(0.5))</span> ≈ 0.587509. Equal
+            weights would restore equal derivative magnitudes at matched signed distance. If a
+            desirable reply's u is driven far negative, its loss approaches its weight 4 while its
+            gradient approaches zero: a confidently wrong record barely corrects itself.
           </Prose>
         }
       >
-        Use d = 0.7, k = 0.1, β = 0.4 and weights 2/1. Compute both losses and derivatives; then
-        diagnose confidently wrong saturation.
+        A support-reply model has d = 0.3, k = 0.1, β = 2.5, desirable weight 4 and undesirable
+        weight 1. Compute both losses and derivatives; then diagnose confidently wrong saturation.
       </Exercise>
 
       <H2>13. Class balance and a detached reference change the gradient</H2>
@@ -994,12 +1077,14 @@ const lesson = {
         weighted terms over the total number of examples; it does not divide by the sum of weights
         or average the two class means separately.
       </Prose>
-      <MathBlock>{String.raw`L=\frac1N\left(\sum_{i\in D}\lambda_D\sigma(-u_i)
-        +\sum_{i\in U}\lambda_U\sigma(u_i)\right),\qquad
-        \frac{\text{matched desirable contribution}}{\text{matched undesirable contribution}}
-        =\frac{n_D\lambda_D}{n_U\lambda_U}.`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}L=\frac1N\Big(\sum_{i\in D}\lambda_D\sigma(-u_i)
+        +\sum_{i\in U}\lambda_U\sigma(u_i)\Big),\\
+        \frac{C_D}{C_U}
+        =\frac{n_D\lambda_D}{n_U\lambda_U}.\end{gathered}`}</MathBlock>
       <Prose>
-        The contribution ratio assumes matched per-record utility values; unequal distances also
+        Here C<sub>D</sub> and C<sub>U</sub> are the two classes' total contributions to the
+        weighted sum. The contribution ratio assumes matched per-record utility values; unequal
+        distances also
         change each term. If a desired weighted-frequency ratio lies between a and b, solve a ≤ n_D
         λ_D/(n_U λ_U) ≤ b for the class weight rather than quoting a universal number. Class
         frequency is one consideration, alongside label quality and the behavior to learn. A class
@@ -1013,8 +1098,8 @@ const lesson = {
         check of the intended convention must hold k fixed. Recomputing k at every perturbation
         tests a different derivative.
       </Prose>
-      <MathBlock>{String.raw`\frac{\partial L_D}{\partial d}=-\lambda_D\beta\sigma(u)[1-\sigma(u)],\qquad
-        \frac{\partial L_U}{\partial d}=\lambda_U\beta\sigma(u)[1-\sigma(u)].`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}\frac{\partial L_D}{\partial d}=-\lambda_D\beta\sigma(u)[1-\sigma(u)],\\
+        \frac{\partial L_U}{\partial d}=\lambda_U\beta\sigma(u)[1-\sigma(u)].\end{gathered}`}</MathBlock>
       <Prose>
         These signs push a desirable response's log ratio upward and an undesirable one's downward
         under gradient descent. The shared model can change other responses at the same time. Large
@@ -1031,7 +1116,7 @@ const lesson = {
         saturation. The reference scores and practical reference point are detached, while labelled
         policy scores remain differentiable. Its four-score SGD example is a constructed coordinate
         update, not a fitted language model. Run{' '}
-        <code>python kto_loss.py --output utility.json</code> to inspect every weighted term,
+        <code>python kto_<wbr />loss.py --output utility.json</code> to inspect every weighted term,
         derivative and updated score before moving to the ordinary trainer.
       </Prose>
 
@@ -1089,33 +1174,36 @@ const lesson = {
         saved weights and fixed evaluation outputs.
       </Prose>
       <Exercise
-        title="14. Form the actual mismatch batch."
+        title="16. Form the actual mismatch batch."
         hint={
           <Prose>
-            Wrap the final completion to the first prompt, then average all four observed log ratios
-            before clamping.
+            Record i receives the completion two places before it, wrapping inside its own
+            microbatch. Average the five mismatched log ratios before clamping.
           </Prose>
         }
         solution={
           <Prose>
-            For records (x₁,y₁) through (x₄,y₄), the previous-completion rotation pairs (x₁, y₄),
-            (x₂, y₁), (x₃, y₂), (x₄, y₃). Ratios in log units (−0.8, 0.2, 0.1, −0.3) have mean −0.2,
-            so the practical reference is detached zero. That does not show equal distributions. A
-            one-record microbatch rotates its completion back to itself; accumulating gradients from
-            several such batches does not retroactively create these four mismatches.
+            In one batch of five, the pairs are (x₁, y₄), (x₂, y₅), (x₃, y₁), (x₄, y₂), (x₅, y₃).
+            The mean of (0.3, −0.1, 0.4, 0.2, −0.5) is 0.06, which is positive, so the clamp leaves
+            it and the detached reference point is k = 0.06. Split as 3 + 2, the first microbatch
+            pairs (x₁, y₂), (x₂, y₃), (x₃, y₁). In the second, shifting by two inside a pair of
+            records returns each record to its own completion: (x₄, y₄) and (x₅, y₅). That
+            microbatch has no mismatched pair at all, so its reference estimate measures the
+            labelled records themselves; the partition changes the estimator.
           </Prose>
         }
       >
-        Construct a four-record cyclic mismatch and use log-ratio values (−0.8, 0.2, 0.1, −0.3).
-        What reference point results, and why is gradient accumulation not a substitute for the
-        actual batch?
+        A KTO variant shifts completions by two positions inside each microbatch. Five records (x₁,
+        y₁) … (x₅, y₅) form one microbatch, and the mismatched pairs have log ratios (0.3, −0.1,
+        0.4, 0.2, −0.5) in record order. List the pairs and the reference point. Then list the
+        pairs when the same records are split into microbatches of 3 and 2.
       </Exercise>
 
       <Anchor id="6-visual-walkthrough" />
       <H2>15. Measure the estimators on actual model probabilities</H2>
       <MeasuredCandidates />
       <Prose>
-        The first fixed evaluation verse is “my canoe to make more steady,” with the retained
+        The first fixed evaluation verse is “my canoe to make more steady,” with the
         dataset label “no impact”. The selected SFT model scores all three complete candidate
         labels, including EOS. In order negative, no impact, positive, their sequence log
         probabilities are approximately −6.201137, −2.871139 and −0.064857. Exponentiating and
@@ -1123,16 +1211,17 @@ const lesson = {
         0.941095).
       </Prose>
       <Prose>
-        This new three-action policy is conditional on the response being one of the three
-        enumerated candidates. Other possible response strings are outside that action space. Its
+        Write c<sub>j</sub> for candidate j and c<sup>⋆</sup> for the dataset's annotated label;
+        candidate j earns reward 1 exactly when they match. This three-action policy is
+        conditional on the response being one of the three enumerated candidates. Other possible response strings are outside that action space. Its
         0.056870 probability on the annotated label is not the full model's probability of being
         correct under every possible generation and parser outcome. Restriction makes exact
         enumeration possible; the separate free-generation evaluation measures the unrestricted
         decoder's behavior under its declared stopping rule.
       </Prose>
-      <MathBlock>{String.raw`p_j^{\mathrm{restricted}}=\frac{\exp\ell_j}{\sum_{k=1}^{3}\exp\ell_k},\qquad
-        r_j=\mathbf1[\text{candidate}_j=\text{retained label}],\qquad
-        g_j=p_j^{\mathrm{restricted}}(r_j-J).`}</MathBlock>
+      <MathBlock>{String.raw`\begin{gathered}p_j^{\mathrm{restricted}}=\frac{\exp\ell_j}{\sum_{k=1}^{3}\exp\ell_k},\\
+        r_j=\mathbf1[c_j=c^\star],\qquad
+        g_j=p_j^{\mathrm{restricted}}(r_j-J).\end{gathered}`}</MathBlock>
       <MeasuredEstimators />
       <Prose>
         The exact restricted-policy target for that first verse is approximately (−0.000116,
@@ -1145,7 +1234,7 @@ const lesson = {
       <Prose>
         Leave-one-out is not uniformly the minimum-variance choice. On this first verse, G = 2 gives
         covariance trace about 0.047894 for LOO, compared with 0.011017 for the fixed baseline 0.5.
-        Both have the correct expectation. The recorded explorer retains all 32 fixed verses, both
+        Both have the correct expectation. The saved-results explorer keeps all 32 fixed verses, both
         group sizes, six methods and four reward budgets, so the example is inspectable alongside
         every other outcome. Choosing a displayed row reads saved measurements; it does not rerun a
         model or change those measurements.
@@ -1155,7 +1244,7 @@ const lesson = {
         title="Exact SFT data serialization and positional response masks"
       />
       <Prose>
-        This is the unchanged SFT data helper. It owns the literal sentiment prompt, retained-label
+        This is the same data helper as in the SFT lesson. It owns the literal sentiment prompt, annotated-label
         mapping, true EOS and response-target span. The same source TSVs and serialization make the
         model lineage explicit. Reusing this helper avoids changing the tokenization while claiming
         that only a preference method changed.
@@ -1165,10 +1254,10 @@ const lesson = {
         title="Exact SFT response likelihood, strict generation and candidate evaluation"
       />
       <Prose>
-        This unchanged helper keeps three measurements separate: pooled response-target negative
+        This evaluation helper, also shared with the SFT lesson, keeps three measurements separate: pooled response-target negative
         log-likelihood (NLL), strict free-generation label accuracy and the highest-scoring
         enumerated candidate. A valid label and an EOS stop are separate observations. Unmapped
-        model vocabulary IDs are retained as invalid outputs. The official test verses have already
+        model vocabulary IDs are kept as invalid outputs. The official test verses have already
         appeared in the SFT lesson; these are fixed evaluation examples rather than a newly secret
         benchmark.
       </Prose>
@@ -1182,8 +1271,8 @@ const lesson = {
         configurations. Execution checks these identities before each stage. A completed stage is
         reused only with its matching protocol and report; a partial stage stops. After a source
         correction, successful earlier science remains bound to the source that actually ran, rather
-        than being relabelled as a new execution. The README separates reproduction of that exact
-        SFT checkpoint from a new experiment using a different local checkpoint.
+        than being relabelled as another execution. The README separates reproduction of that exact
+        SFT checkpoint from a separate experiment using a different local checkpoint.
       </Prose>
       <RecordedUpdates />
       <Prose>
@@ -1204,13 +1293,13 @@ const lesson = {
       <Prose>
         The native GRPO and RLOO runs each observed rewards (1, 1, 1, 1), then (1, 1, 0, 1). The
         first group produced zero reward advantages; the initial current and reference policies also
-        agreed, so that particular update had zero gradient. The second group supplied a contrast.
+        agreed, so that particular update had zero gradient. The second group gave a contrast.
         Its mean surrogate loss was nearly zero even though its gradient was nonzero: averaging
         centered advantages can cancel loss values without cancelling their differently directed
         derivatives.
       </Prose>
-      <LessonTable
-        caption="Fixed 32-verse evaluation after exactly two updates"
+      <Table
+        label="Fixed 32-verse evaluation after exactly two updates"
         headers={['Route', 'Response NLL', 'Correct greedy labels', 'Parameter-change L2']}
         rows={[
           ['Initial checkpoint', '0.351335', '20 / 32', '0'],
@@ -1227,11 +1316,11 @@ const lesson = {
         rows and prediction columns ordered negative, no impact, positive, is ((5, 2, 0), (1, 13,
         6), (0, 3, 2)); the invalid column is zero. Each save/reload check matched exactly. These
         overlapping demonstrations use different sampling seeds and, for KTO, a different data
-        object. The table cannot rank algorithms or establish generalization beyond these inspected
+        object. The table cannot rank algorithms or establish generalization beyond these
         records.
       </Prose>
       <Prose>
-        Native KTO retained all 48 prepared records. Its first actual batch had labels (undesirable,
+        Native KTO kept all 48 prepared records. Its first actual batch had labels (undesirable,
         undesirable, desirable, undesirable), giving weighted terms (0.5, 0.5, 1, 0.5) at the
         initial policy and mean loss 0.625. The second actual batch loss was about 0.750028. Both
         practical reference points clamped to zero; neither fact implies that the second current
@@ -1246,8 +1335,8 @@ const lesson = {
         formulas from float32 cancellation; the code restores every initial parameter exactly to
         float32 before training. Across those online constructed cases, the largest gradient
         difference was below 3 × 10⁻¹². Actual training-batch parity stays in float32: maximum
-        differences were below 5 × 10⁻⁷ for the online routes and zero for KTO. Earlier failing
-        checks and their corrections remain in the downloadable provenance; they are not counted as
+        differences were below 5 × 10⁻⁷ for the online routes and zero for KTO. Failed checks and
+        their corrections are kept in the downloadable provenance; they are not counted as
         successful scientific updates.
       </Prose>
       <Program
@@ -1271,7 +1360,7 @@ const lesson = {
       <Prose>
         Begin with the evidence available. A callable reward and the ability to generate several
         responses support an online group estimator. Individual labelled responses support KTO when
-        their desirable/undesirable meaning is defensible. Paired records support DPO or SimPO under
+        their desirable/<wbr />undesirable meaning is defensible. Paired records support DPO or SimPO under
         their own assumptions. These are possible routes, not mutually exclusive laws. Ask how
         rewards are obtained, how often groups contain a useful contrast, which reference
         computations are required and what the labels mean.
@@ -1336,23 +1425,23 @@ const lesson = {
         The changed-example tasks beside each mechanism test the assumptions, intermediate
         calculations and implementation boundaries. Revisit the response-mask task in section 2,
         baseline tasks in sections 4–6, loss tasks in sections 8–10, KTO tasks in sections 11–14 and
-        report-policy task in section 16. The accompanying answer program checks the numerical and
-        tensor cases without fitting another model.
+        report-policy task in section 16. Each worked solution shows its intermediate values so you
+        can check your own calculation step by step.
       </Prose>
       <Exercise
         title="18. Prespecify a falsifiable extension."
         hint={
           <Prose>
             Separate a reward's usefulness from format compliance. Fix selection and evaluation
-            before reading the new outcomes.
+            before reading the outcomes.
           </Prose>
         }
         solution={
           <Prose>
             One bounded extension fixes the same initial checkpoint and first 16 training IDs, then
             changes reward to 0.25 for any strictly valid sentiment label plus 0.75 for matching the
-            retained annotation. Keep the same sampling and two-step budget, a new predeclared seed
-            and separate fresh output directory. Freeze all files/configurations first; do not
+            dataset annotation. Keep the same sampling and two-step budget, a different predeclared seed
+            and separate fresh output directory. Fix all files/<wbr />configurations first; do not
             select between seeds afterward. Record valid-label rate, correctness, reward
             distributions, mixed-group fraction and fixed evaluation NLL/accuracy. A rise in
             validity with no improvement in correctness would reject a claim that this small
@@ -1363,23 +1452,10 @@ const lesson = {
           </Prose>
         }
       >
-        Design a bounded alternative reward experiment using retained training data. Specify roles,
+        Design a bounded alternative reward experiment using the training data. Specify roles,
         budget, diagnostics and an outcome that would contradict your usefulness claim.
       </Exercise>
 
-      <Program
-        file="practice_answers.py"
-        title="Complete changed-example answers and capstone diagnostics"
-      />
-      <Prose>
-        Run <code>python practice_answers.py --output practice-answers.json</code> from the
-        extracted archive. The program enumerates the changed variance counterexample, computes
-        reduction gradients before and after padding, checks the retained KL derivative and solves
-        the changed KTO and report-policy calculations. Its linear-time masked LOO function returns
-        both an observation mask and valid count. The capstone helper only summarizes supplied
-        records; its example is explicitly constructed and launches no training run. Pair the
-        computed answers with each nearby worked explanation.
-      </Prose>
 
       <H2>18. Keep the implementation and its evidence together</H2>
       <Prose>
@@ -1389,78 +1465,72 @@ const lesson = {
         </a>{' '}
         and start with its <a href={root + 'README.md'}>README</a>. The{' '}
         <a href={root + 'requirements.txt'}>pinned requirements</a> describe the observed stack;{' '}
-        <a href={root + 'provenance.json'}>provenance</a> connects source, original successful
+        <a href={root + 'provenance.json'}>provenance</a> connects source, first successful
         stages and bounded native continuations. Saved data and output JSON make it possible to
         inspect a claim without fitting another model. Adapted model weights are not bundled: the
         README links the exact SFT lineage and a separate base-model route.
       </Prose>
-      <LessonTable
-        caption="Program index: choose the object you want to inspect"
+      <Table
+        label="Program index: choose the object you want to inspect"
         headers={['Full file', 'Use it for']}
         rows={[
           [
             <a href={root + 'group_estimators.py'} download>
-              group_estimators.py
+              group_<wbr />estimators.py
             </a>,
             'Exact finite distributions, covariance, bias and reward budgets',
           ],
           [
             <a href={root + 'group_losses.py'} download>
-              group_losses.py
+              group_<wbr />losses.py
             </a>,
             'Causal scores, grouped advantages, clipping and reductions',
           ],
           [
             <a href={root + 'kto_loss.py'} download>
-              kto_loss.py
+              kto_<wbr />loss.py
             </a>,
             'Weighted binary utility and detached practical reference',
           ],
           [
             <a href={root + 'online_preferences.py'} download>
-              online_preferences.py
+              online_<wbr />preferences.py
             </a>,
             'Complete scratch sampling, updates, evaluation and persistence',
           ],
           [
             <a href={root + 'trl_group_training.py'} download>
-              trl_group_training.py
+              trl_<wbr />group_<wbr />training.py
             </a>,
             'Ordinary native GRPO/RLOO, exact batches and numerical comparisons',
           ],
           [
             <a href={root + 'trl_kto.py'} download>
-              trl_kto.py
+              trl_<wbr />kto.py
             </a>,
             'Ordinary native KTO and its actual prepared records',
           ],
           [
             <a href={root + 'group_study.py'} download>
-              group_study.py
+              group_<wbr />study.py
             </a>,
             'Prospective identities and guarded six-stage execution',
           ],
           [
             <a href={root + 'group_checks.py'} download>
-              group_checks.py
+              group_<wbr />checks.py
             </a>,
             'Finite and tensor mechanism checks',
           ],
           [
-            <a href={root + 'practice_answers.py'} download>
-              practice_answers.py
-            </a>,
-            'Changed numerical answers and a no-fit capstone diagnostic',
-          ],
-          [
             <a href={root + 'sft_data.py'} download>
-              sft_data.py
+              sft_<wbr />data.py
             </a>,
             'Exact reused data serialization and selected positions',
           ],
           [
             <a href={root + 'sft_evaluate.py'} download>
-              sft_evaluate.py
+              sft_<wbr />evaluate.py
             </a>,
             'Exact reused likelihood, strict generation and candidate decisions',
           ],
@@ -1504,7 +1574,7 @@ const lesson = {
         <li>
           <a href="https://arxiv.org/html/2402.03300v3">DeepSeekMath, sections 4.1–4.2</a>{' '}
           introduces GRPO's group statistics, token ratios and critic-free recipe. It is the source
-          for the original construction, not a claim that our two-step run reproduces it.
+          for the paper’s construction, not a claim that our two-step run reproduces it.
         </li>
         <li>
           <a href="https://arxiv.org/html/2402.14740v2">

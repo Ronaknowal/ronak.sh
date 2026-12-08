@@ -11,7 +11,10 @@ export const physicalColors = {
 export const identityColors = ['#5da9ff', '#ffc04d', '#b595ff', '#ff83ad', '#59d9ed'];
 export const rateTenths = [20, 25, 40, 1, 100];
 function finite(value, name, min = 0, max = Infinity) {
-  if (!Number.isFinite(value) || value < min || value > max) throw new RangeError(`${name} must be between ${min} and ${max}.`);
+  if (!Number.isFinite(value) || value < min || value > max) {
+    const lower = min === Number.MIN_VALUE ? 'greater than 0' : `at least ${min.toLocaleString('en-US')}`;
+    throw new RangeError(max === Infinity ? `${name} must be ${lower}.` : `${name} must be ${lower} and at most ${max.toLocaleString('en-US')}.`);
+  }
   return value;
 }
 function integer(value, name, min = 0, max = Number.MAX_SAFE_INTEGER) {
@@ -122,8 +125,8 @@ export function projection(batch = 2) {
   };
 }
 export function roofline(batch = false, arithmetic = 100, bandwidth = 1) {
-  finite(arithmetic, 'Usable TFLOP/s', Number.MIN_VALUE);
-  finite(bandwidth, 'TB/s', Number.MIN_VALUE);
+  finite(arithmetic, 'Usable TFLOP/s', Number.MIN_VALUE, 10000);
+  finite(bandwidth, 'Usable TB/s', Number.MIN_VALUE, 100);
   const operations = batch ? 3.2e12 : 400e9;
   const bytes = batch ? 22e9 : 20e9;
   const mathMs = operations / (arithmetic * 1e12) * 1000;
@@ -141,7 +144,7 @@ export function roofline(batch = false, arithmetic = 100, bandwidth = 1) {
 }
 export function hardwareCost(fraction = .25, rate = 200, devices = 2) {
   finite(fraction, 'Delivered fraction', 0, 1);
-  finite(rate, 'Aggregate output rate');
+  finite(rate, 'Aggregate output tokens/s', 0, 100000);
   const charge = rental(80, devices).charge;
   const tokens = devices === 0 ? 0 : rate * fraction * 720 * 3600;
   return {
@@ -185,7 +188,7 @@ export function fleet(volume = 160000, capacity = 180000, fixed = 1200, variable
   };
 }
 export function surviving(demand = 150000, fraction = .7, replicas = 4, failed = 0) {
-  finite(demand, 'Demand');
+  finite(demand, 'Demand', 0, 1000000);
   finite(fraction, 'Usable fraction', 0, 1);
   integer(replicas, 'Replicas', 1, 8);
   integer(failed, 'Failed replica', 0, replicas - 1);
@@ -203,7 +206,7 @@ export function crossovers(capacity = 180000, fixed = 1200, variable = .002, alt
   integer(capacity, 'Capacity', 1);
   finite(fixed, 'Fixed expense');
   finite(variable, 'Variable expense');
-  finite(alternative, 'Alternative expense');
+  finite(alternative, 'Metered USD per task', 0, .05);
   integer(count, 'Regions', 1, 32);
   if (alternative <= variable) return [];
   return Array.from({

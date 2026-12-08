@@ -2095,5 +2095,5 @@
       "capped": 12
     }
   ],
-  "policy": "Strict JSON syntax and duplicate-key rejection; exact Decimal numeric values for full schema and copied-field checks. float_schema separately reproduces the original float-parser check. Errors remain in denominators. Replay flags describe the manual XGrammar schema recognizer for every arm, not native backend completion; status is the recorded EOS/cap/error outcome."
+  "policy": "Strict JSON syntax and duplicate-key rejection; exact Decimal numeric values for full schema and copied-field checks. float_schema also applies a binary-float parser check. Errors remain in denominators. Replay flags describe the manual XGrammar schema recognizer for every arm, not native backend completion; status is the saved EOS/cap/error outcome."
 }

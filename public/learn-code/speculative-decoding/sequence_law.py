@@ -2,7 +2,7 @@
 
 python sequence_law.py
 Standard library only. Exhaustive enumeration is deliberately limited to the
-tiny conditional A/B/EOS fixture; it is a proof check, not a neural benchmark.
+tiny conditional A/B/EOS example; it is a proof check, not a neural benchmark.
 """
 
 from collections import defaultdict
@@ -95,7 +95,7 @@ def terminal_law(horizon=3, lookahead=None):
 
 
 def wrong_keep_suffix():
-    """Two-output witness: after repair, reuse the rejected-history target row.
+    """Two-output counterexample: after repair, reuse the rejected-history target row.
 
     The accepted-first branch takes its second token directly from the target,
     isolating the rejected-prefix error. EOS stops either branch immediately.
@@ -119,7 +119,7 @@ def wrong_keep_suffix():
                     output[(EOS,)] += mass
                 else:
                     # Deliberately WRONG: scores conditioned on the rejected ID.
-                    # Reusing the old q row in this particular fixture would be
+                    # Reusing the old q row in this particular example would be
                     # accidentally harmless: q(.|B) equals p(.|repaired A).
                     for second,probability in enumerate(policy((proposed,))):
                         output[(replacement,second)] += mass*probability

@@ -34,7 +34,7 @@ def solve_allocations(costs, capacities, demand, max_slots, integer=True):
     decision = result.x
     residuals = matrix @ decision
     if residuals[0] < demand - 1e-8 or residuals[1] > max_slots + 1e-8:
-        raise AssertionError("Returned solution violates the supplied constraints")
+        raise AssertionError("Returned solution violates the stated constraints")
     if integer and np.max(np.abs(decision - np.rint(decision))) > 1e-8:
         raise AssertionError("Returned solution is not integral")
     row.update(decision=decision.tolist(), cost=float(np.dot(costs, decision)),

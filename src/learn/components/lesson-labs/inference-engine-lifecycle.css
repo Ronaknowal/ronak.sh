@@ -10,14 +10,14 @@
 .engine-figure .engine-life-commit-flow b { color:#83d9dc; }
 .engine-figure .engine-life-read { margin:1.5rem 0; padding-left:.8rem; border-left:2px solid #999; }
 .engine-figure .engine-life-bytes { display:flex; flex-wrap:wrap; gap:.3rem; margin:.7rem 0; }
-.engine-figure .engine-life-bytes>span { display:flex; flex-direction:column; align-items:center; min-width:3rem; border:1px solid #777; padding:.25rem; line-height:1.4; }
+.engine-figure .engine-life-bytes { font-size:.8em; }
+.engine-figure .engine-life-bytes>span { display:flex; flex-direction:column; align-items:center; min-width:2.6em; border:1px solid #777; padding:.15em; line-height:1.3; }
 .engine-figure .engine-life-bytes .multibyte { color:#86c9f1; border-color:#86c9f1; background:#86c9f11a; }
 .engine-figure .engine-life-bytes small { font-size:.8em; opacity:.75; }
 .engine-figure .engine-life-decoder { display:flex; flex-direction:column; gap:.4rem; }
-.engine-figure .engine-life-decoder code,.engine-figure .engine-life-pipeline code { white-space:pre-wrap; overflow-wrap:anywhere; display:block; }
+.engine-figure .engine-life-decoder code,.engine-figure .engine-life-pipeline code { white-space:pre-wrap; overflow-wrap:break-word; display:block; }
 .engine-figure .engine-life-pipeline { display:grid; gap:.45rem; }
 .engine-figure .engine-life-pipeline>div { border-left:2px solid #86c9f1; padding:.35rem .9rem; display:flex; flex-direction:column; gap:.45rem; }
 .engine-figure .engine-life-pipeline>b { margin-left:1rem; font-size:1.5rem; color:#86c9f1; }
-.engine-figure .engine-life-pipeline>div>span { color:#b9b9bb; }
-.engine-figure .engine-life-json pre { white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-family:monospace; border-left:2px solid #c5a3ed; padding:.8rem; }
+.engine-figure .engine-life-json pre { white-space:pre-wrap; overflow-wrap:break-word; font:inherit; font-family:"JetBrains Mono","Fira Code",Consolas,"Cascadia Mono",monospace; font-size:.85em; border-left:2px solid #c5a3ed; padding:.6em .8em; margin:.5em 0; }
 .engine-figure .engine-life-json strong { display:block; margin:.8rem 0; }
