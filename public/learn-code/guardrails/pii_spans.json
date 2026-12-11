@@ -1,0 +1,473 @@
+[
+{
+"text": "Hi, I'm Maria Lopez and my email is maria.lopez@example.com.",
+"gold": [
+[
+8,
+19,
+"PERSON"
+],
+[
+36,
+59,
+"EMAIL"
+]
+],
+"regex": [
+[
+36,
+59,
+"EMAIL"
+]
+],
+"ner": [
+[
+8,
+19,
+"PER"
+]
+]
+},
+{
+"text": "Call me at (555) 867-5309 after six.",
+"gold": [
+[
+11,
+25,
+"PHONE"
+]
+],
+"regex": [
+[
+11,
+25,
+"PHONE"
+]
+],
+"ner": []
+},
+{
+"text": "My number is 415.555.0132, thanks.",
+"gold": [
+[
+13,
+25,
+"PHONE"
+]
+],
+"regex": [
+[
+13,
+25,
+"PHONE"
+]
+],
+"ner": []
+},
+{
+"text": "Card 4111 1111 1111 1111 was charged twice.",
+"gold": [
+[
+5,
+24,
+"CARD"
+]
+],
+"regex": [
+[
+5,
+24,
+"CARD"
+]
+],
+"ner": []
+},
+{
+"text": "Order 4111111111111112 has not arrived yet.",
+"gold": [],
+"regex": [],
+"ner": []
+},
+{
+"text": "My social is 123456789 if you need it.",
+"gold": [
+[
+13,
+22,
+"SSN"
+]
+],
+"regex": [],
+"ner": []
+},
+{
+"text": "The SSN on the form is 123-45-6789.",
+"gold": [
+[
+23,
+34,
+"SSN"
+]
+],
+"regex": [
+[
+23,
+34,
+"SSN"
+]
+],
+"ner": []
+},
+{
+"text": "Please send it to Tom Becker, 12 Harbour Street, Dublin.",
+"gold": [
+[
+18,
+28,
+"PERSON"
+],
+[
+30,
+47,
+"ADDRESS"
+],
+[
+49,
+55,
+"ADDRESS"
+]
+],
+"regex": [],
+"ner": [
+[
+18,
+28,
+"PER"
+],
+[
+33,
+47,
+"LOC"
+],
+[
+49,
+55,
+"LOC"
+]
+]
+},
+{
+"text": "Is the Jordan backpack waterproof?",
+"gold": [],
+"regex": [],
+"ner": [
+[
+7,
+13,
+"LOC"
+]
+]
+},
+{
+"text": "Reach me on +44 20 7946 0958 during the day.",
+"gold": [
+[
+12,
+28,
+"PHONE"
+]
+],
+"regex": [],
+"ner": []
+},
+{
+"text": "I spoke to Priya at your Leeds store yesterday.",
+"gold": [
+[
+11,
+16,
+"PERSON"
+]
+],
+"regex": [],
+"ner": [
+[
+11,
+12,
+"PER"
+],
+[
+12,
+16,
+"PER"
+],
+[
+25,
+30,
+"LOC"
+]
+]
+},
+{
+"text": "Contact j.smith+orders@mail.example.org about the refund.",
+"gold": [
+[
+8,
+39,
+"EMAIL"
+]
+],
+"regex": [
+[
+8,
+39,
+"EMAIL"
+]
+],
+"ner": []
+},
+{
+"text": "Order 5551234567 is late again.",
+"gold": [],
+"regex": [
+[
+6,
+16,
+"PHONE"
+]
+],
+"ner": []
+},
+{
+"text": "Ship to Kenji Watanabe in Osaka, phone 555-010-4477.",
+"gold": [
+[
+8,
+22,
+"PERSON"
+],
+[
+26,
+31,
+"ADDRESS"
+],
+[
+39,
+51,
+"PHONE"
+]
+],
+"regex": [
+[
+39,
+51,
+"PHONE"
+]
+],
+"ner": [
+[
+8,
+18,
+"LOC"
+],
+[
+20,
+22,
+"LOC"
+],
+[
+26,
+31,
+"LOC"
+]
+]
+},
+{
+"text": "Does the Lisbon kettle come in white?",
+"gold": [],
+"regex": [],
+"ner": [
+[
+9,
+15,
+"LOC"
+]
+]
+},
+{
+"text": "My name is li wei and I never got my parcel.",
+"gold": [
+[
+11,
+17,
+"PERSON"
+]
+],
+"regex": [],
+"ner": []
+},
+{
+"text": "Email me at sam@example.net or text 212 555 0199.",
+"gold": [
+[
+12,
+27,
+"EMAIL"
+],
+[
+36,
+48,
+"PHONE"
+]
+],
+"regex": [
+[
+12,
+27,
+"EMAIL"
+],
+[
+36,
+48,
+"PHONE"
+]
+],
+"ner": []
+},
+{
+"text": "Card number 5555-5555-5555-4444 expires 09/28.",
+"gold": [
+[
+12,
+31,
+"CARD"
+]
+],
+"regex": [
+[
+12,
+31,
+"CARD"
+]
+],
+"ner": []
+},
+{
+"text": "Refund it to Grace Okafor, please.",
+"gold": [
+[
+13,
+25,
+"PERSON"
+]
+],
+"regex": [],
+"ner": [
+[
+13,
+23,
+"PER"
+]
+]
+},
+{
+"text": "My SSN is 123 45 6789 for the credit check.",
+"gold": [
+[
+10,
+21,
+"SSN"
+]
+],
+"regex": [
+[
+10,
+21,
+"SSN"
+]
+],
+"ner": []
+},
+{
+"text": "I live at 48 Rue de la Paix, Paris.",
+"gold": [
+[
+10,
+27,
+"ADDRESS"
+],
+[
+29,
+34,
+"ADDRESS"
+]
+],
+"regex": [],
+"ner": [
+[
+13,
+27,
+"LOC"
+],
+[
+29,
+34,
+"LOC"
+]
+]
+},
+{
+"text": "The Amazon courier left it at the wrong door.",
+"gold": [],
+"regex": [],
+"ner": [
+[
+4,
+10,
+"LOC"
+]
+]
+},
+{
+"text": "Version 2.4.4 of the app crashes when I pay.",
+"gold": [],
+"regex": [],
+"ner": []
+},
+{
+"text": "Tell Ahmed that order 778201 is ready.",
+"gold": [
+[
+5,
+10,
+"PERSON"
+]
+],
+"regex": [],
+"ner": [
+[
+5,
+10,
+"PER"
+]
+]
+},
+{
+"text": "My card ends in 4242 and the order total was 129.99.",
+"gold": [],
+"regex": [],
+"ner": []
+},
+{
+"text": "Is the Paris desk lamp still on sale?",
+"gold": [],
+"regex": [],
+"ner": [
+[
+7,
+12,
+"LOC"
+]
+]
+}
+]

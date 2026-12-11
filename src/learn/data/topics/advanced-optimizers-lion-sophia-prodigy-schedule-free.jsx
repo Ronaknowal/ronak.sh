@@ -491,7 +491,7 @@ export default {title:'Advanced Optimizers: Lion, Sophia, Prodigy and Schedule-F
 
 <OptimizerWorkedStudyFlow view="image"/>
 
-<Prose>{"Each example is an 8×8 grid of block-count intensities from the UCI Optical Digits data distributed through scikit-learn. These are not MNIST images. The raw values range from 0 to 16; darker and lighter cells show those intensities, with row and column labels and each cell's raw value printed directly. The extract used here contains 400 images, forty per digit. A source identifier connects an image to its role and saved state. The recorded class of an image is separate from any temporary diagnostic target used later."}</Prose>
+<Prose>{"Each example is an 8×8 grid of block-count intensities from the UCI Optical Digits data distributed through scikit-learn. These are not MNIST images. The raw values range from 0 to 16; darker and lighter cells show those intensities, with row and column labels and each cell's raw value printed directly. The extract used here contains 400 images, forty per digit. A source identifier connects an image to its role and saved state. The labelled class of an image is separate from any temporary diagnostic target used later."}</Prose>
 
 <H3>{"How does the image enter all ten score columns?"}</H3>
 
@@ -559,7 +559,7 @@ export default {title:'Advanced Optimizers: Lion, Sophia, Prodigy and Schedule-F
 
 <H3>{"What happens when one input changes?"}</H3>
 
-<Prose>{"Can the saved model expose a learning decision without another fit? The lab starts with source 312, its pixel 28 changed from the recorded raw 0 to 16, the saved AdamW state of seed 11 and the diagnostic target class 0; all other pixels keep their recorded values. The image and the gradient row of the selected pixel come first; all fields sit under the gradient row, and the probabilities follow."}</Prose>
+<Prose>{"Can the saved model expose a learning decision without another fit? The lab starts with source 312, its pixel 28 changed from its dataset value, raw 0, to 16, the saved AdamW state of seed 11 and the diagnostic target class 0; all other pixels keep their dataset values. The pixel field sits between the image and the gradient row of the selected pixel; the intensity, saved-state and target fields sit under that gradient row, and the probabilities follow. Pin keeps the current class-0 result for comparison under the probabilities."}</Prose>
 
 <OptimizerDigitFlowLab/>
 
@@ -567,7 +567,7 @@ export default {title:'Advanced Optimizers: Lion, Sophia, Prodigy and Schedule-F
 
 <H3>{"The diagnostic target changes the objective, not the recorded class"}</H3>
 
-<Prose>{"What changes if we learn toward another class? Change only the target field in the lab: the probabilities before the update stay fixed because the forward route does not read the target. The ten residuals in the gradient row change, and the optimizer's stored history can affect which probabilities rise or fall after the update. No rule forces the target probability to increase for every saved state and rate. The source's recorded class stays separate; a temporary diagnostic target is not a relabelled dataset or another reported fit."}</Prose>
+<Prose>{"What changes if we learn toward another class? Change only the target field in the lab: the probabilities before the update stay fixed because the forward route does not read the target. The ten residuals in the gradient row change, and the optimizer's stored history can affect which probabilities rise or fall after the update. No rule forces the target probability to increase for every saved state and rate. The source's labelled class stays separate; a temporary diagnostic target is not a relabelled dataset or another reported fit."}</Prose>
 
 <Prose>{"For Schedule-Free, the gradient is evaluated at "}<M>{tex`y`}</M>{", and the lab's extra field chooses whether the probabilities shown are read at "}<M>{tex`x`}</M>{" or at "}<M>{tex`y`}</M>{". Changing what is displayed must not silently change the method's gradient route. Cosine AdamW has reached its horizon at 400, so its next rate is zero: at update 401 the parameters and predictions stay the same even though internal moments can still update. That null is informative; restarting the schedule to make something move would hide it."}</Prose>
 

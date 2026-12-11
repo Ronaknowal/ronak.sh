@@ -70,8 +70,8 @@
       "source": "scratch/grpo-research/native-precision-continuation/native-grpo-terminal.json",
       "source_sha256": "e7ef6498a6d2edd9f49b657a1ad605abd40bf81af65e041038b920cec9d499fa",
       "public": "evidence/native-grpo-terminal.json",
-      "public_sha256": "e7ef6498a6d2edd9f49b657a1ad605abd40bf81af65e041038b920cec9d499fa",
-      "projection": "byte-exact"
+      "public_sha256": "4ed93c9fa4089f4a32c0d134436b9af81a931627c68129b1185b562528d6971a",
+      "projection": "program hashes point to the comment-edited programs in this folder; other values unchanged"
     },
     {
       "source": "scratch/grpo-research/native-precision-continuation/native-rloo/report.json",
@@ -84,8 +84,8 @@
       "source": "scratch/grpo-research/native-precision-continuation/native-rloo-terminal.json",
       "source_sha256": "7fdbfe054ae36710060c083484c86973a32f612fad2f5f510268d4adbc931321",
       "public": "evidence/native-rloo-terminal.json",
-      "public_sha256": "7fdbfe054ae36710060c083484c86973a32f612fad2f5f510268d4adbc931321",
-      "projection": "byte-exact"
+      "public_sha256": "7524bc3e773f47574a9e21ce24c6ab56892a9cf5cbad8d47b2d572b64f992b0a",
+      "projection": "program hashes point to the comment-edited programs in this folder; other values unchanged"
     },
     {
       "source": "scratch/grpo-research/native-precision-continuation/native-kto/report.json",
@@ -98,116 +98,109 @@
       "source": "scratch/grpo-research/native-precision-continuation/native-kto-terminal.json",
       "source_sha256": "8491c5b29e99588be1a10af36bc387afa0a5d9df073099fd833fec1f88f2405b",
       "public": "evidence/native-kto-terminal.json",
-      "public_sha256": "8491c5b29e99588be1a10af36bc387afa0a5d9df073099fd833fec1f88f2405b",
-      "projection": "byte-exact"
+      "public_sha256": "9c46fe3c5c45608939a98fa103dcef16407289e278e0fab10fd52e89c55c4021",
+      "projection": "program hashes point to the comment-edited programs in this folder; other values unchanged"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/prospective-protocol.json",
+      "source": "lesson-workspace/prospective-protocol.json",
       "source_sha256": "213b92c05ce8791d2867e19def786e5fb0b089b3e1584fd8cb7c8ff8dfca8375",
       "public": "evidence/prospective-protocol.json",
-      "public_sha256": "67bdfaeda2e45bdee3717bf2e253c17b7a3c88dd15394a205df95909193fd9f8",
-      "projection": "local paths shortened to relative paths; values unchanged"
+      "public_sha256": "d4f09daddab7d656e4e76d92b50ded45f013cb51d6653649ee0718be50fb4ea0",
+      "projection": "local paths shortened to relative paths; values unchanged; program hashes point to the comment-edited programs in this folder"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/program-inputs.json",
+      "source": "lesson-workspace/program-inputs.json",
       "source_sha256": "9ccf578d7e0561f2e36ec1e87883377b68c6d6c769cd50dcc8cda7ee39e8674d",
       "public": "evidence/program-inputs.json",
-      "public_sha256": "9ccf578d7e0561f2e36ec1e87883377b68c6d6c769cd50dcc8cda7ee39e8674d",
-      "projection": "byte-exact"
+      "public_sha256": "2fa39f895646f07f70b9d1e250a32c454cc258bf1d918b6b6ecc9f0646c20643",
+      "projection": "program hashes point to the comment-edited programs in this folder; other values unchanged; lesson workspace paths written as lesson-workspace/"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/program-review-acceptance.json",
+      "source": "lesson-workspace/program-review-acceptance.json",
       "source_sha256": "23c3442e74835629f32dcb4ffb7fbc2dd5b2102528f307716a50d49820c29018",
       "public": "evidence/program-review-acceptance.json",
-      "public_sha256": "23c3442e74835629f32dcb4ffb7fbc2dd5b2102528f307716a50d49820c29018",
-      "projection": "byte-exact"
+      "public_sha256": "34e698ef4e69abf8e575b5a8dbad7d820d584e88c4cca1e0f9426714a696e066",
+      "projection": "program hashes point to the comment-edited programs in this folder; other values unchanged; lesson workspace paths written as lesson-workspace/"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/mechanism-checks.json",
+      "source": "lesson-workspace/mechanism-checks.json",
       "source_sha256": "43a8a42091c4da36ab2bcc7586ea965ae71271134a7eb9ae1e328365918f0c8d",
       "public": "evidence/mechanism-checks.json",
       "public_sha256": "43a8a42091c4da36ab2bcc7586ea965ae71271134a7eb9ae1e328365918f0c8d",
       "projection": "byte-exact"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-score-continuation/continue_native.py",
+      "source": "lesson-workspace/native-score-continuation/continue_native.py",
       "source_sha256": "1ba2d721409c91e02424235141dd46982564e976b920ff5a4a1975dfcb8c8afb",
       "public": "evidence/native-score-continuation/continue_native.py",
       "public_sha256": "1ba2d721409c91e02424235141dd46982564e976b920ff5a4a1975dfcb8c8afb",
       "projection": "byte-exact"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-score-continuation/diagnose_gradients.py",
+      "source": "lesson-workspace/native-score-continuation/diagnose_gradients.py",
       "source_sha256": "09413a8e8ed9c91ddb25fa29fc95c128792c26bb070504bcf6d1f1a0e482d9a9",
       "public": "evidence/native-score-continuation/diagnose_gradients.py",
       "public_sha256": "09413a8e8ed9c91ddb25fa29fc95c128792c26bb070504bcf6d1f1a0e482d9a9",
       "projection": "byte-exact"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-score-continuation/initial-failure.json",
+      "source": "lesson-workspace/native-score-continuation/initial-failure.json",
       "source_sha256": "0dfef0033946bb3d33a1064fda69f7227b93129868a57053edae1bcdcb7ae4c1",
       "public": "evidence/native-score-continuation/initial-failure.json",
       "public_sha256": "0dfef0033946bb3d33a1064fda69f7227b93129868a57053edae1bcdcb7ae4c1",
       "projection": "byte-exact"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-score-continuation/inputs.json",
+      "source": "lesson-workspace/native-score-continuation/inputs.json",
       "source_sha256": "51d489e67d57974c7a2a16988d2b5bb3c0199dc9d228c703a95dc657bd5a3159",
       "public": "evidence/native-score-continuation/inputs.json",
-      "public_sha256": "51d489e67d57974c7a2a16988d2b5bb3c0199dc9d228c703a95dc657bd5a3159",
-      "projection": "byte-exact"
+      "public_sha256": "f7a27ef8731e642bece3ff4dd39e03e9dd6cb886b977aeed5ba1aeb6e6757a8b",
+      "projection": "program hashes point to the comment-edited programs in this folder; other values unchanged; lesson workspace paths written as lesson-workspace/"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-score-continuation/README.md",
+      "source": "lesson-workspace/native-score-continuation/README.md",
       "source_sha256": "a1016ef14a94e959e7bdb279ce2324733cfd9c1d54f462d55a03a8a7291e8b13",
       "public": "evidence/native-score-continuation/README.md",
       "public_sha256": "a1016ef14a94e959e7bdb279ce2324733cfd9c1d54f462d55a03a8a7291e8b13",
       "projection": "byte-exact"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-score-continuation/root-acceptance.json",
+      "source": "lesson-workspace/native-score-continuation/root-acceptance.json",
       "source_sha256": "4170dc7473ac1a10ead6e82ce697bc395d314f44300bba71af3d83b4296e1777",
       "public": "evidence/native-score-continuation/root-acceptance.json",
-      "public_sha256": "4170dc7473ac1a10ead6e82ce697bc395d314f44300bba71af3d83b4296e1777",
-      "projection": "byte-exact"
+      "public_sha256": "80773eaa95b2eb532470c592d97fa2a326351fd7343306badcea63c11e21b1a2",
+      "projection": "program hashes point to the comment-edited programs in this folder; other values unchanged"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-score-continuation/trl_group_training.before-mask-comparison.py",
+      "source": "lesson-workspace/native-score-continuation/trl_group_training.before-mask-comparison.py",
       "source_sha256": "82e9d098f5ec709f2689293d6763ba56d510affa88ccd72abe25772e59c84acf",
       "public": "evidence/native-score-continuation/trl_group_training.before-mask-comparison.py",
       "public_sha256": "82e9d098f5ec709f2689293d6763ba56d510affa88ccd72abe25772e59c84acf",
       "projection": "byte-exact"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-precision-continuation/continue_native.py",
+      "source": "lesson-workspace/native-precision-continuation/continue_native.py",
       "source_sha256": "124d1a69a0376d58961794cc2f9f1527972d43538c5de6ec68eaa402f64bbd6a",
       "public": "evidence/native-precision-continuation/continue_native.py",
       "public_sha256": "124d1a69a0376d58961794cc2f9f1527972d43538c5de6ec68eaa402f64bbd6a",
       "projection": "byte-exact"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-precision-continuation/inputs.json",
+      "source": "lesson-workspace/native-precision-continuation/inputs.json",
       "source_sha256": "21bdb996d190fab71bf95af25bacfecde2b1d903174e60d261f2d645039fe407",
       "public": "evidence/native-precision-continuation/inputs.json",
-      "public_sha256": "21bdb996d190fab71bf95af25bacfecde2b1d903174e60d261f2d645039fe407",
-      "projection": "byte-exact"
+      "public_sha256": "b4c255eb743aa79641cfdb3f500abd043e2c564ee3251ee16426e9680f3c8b45",
+      "projection": "program hashes point to the comment-edited programs in this folder; other values unchanged; lesson workspace paths written as lesson-workspace/"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-precision-continuation/README.md",
+      "source": "lesson-workspace/native-precision-continuation/README.md",
       "source_sha256": "bc54ab9a93ed5b25a6bb766afaf942a31ad3d9466bb8bc1ee032f5a7d5edf105",
       "public": "evidence/native-precision-continuation/README.md",
       "public_sha256": "bc54ab9a93ed5b25a6bb766afaf942a31ad3d9466bb8bc1ee032f5a7d5edf105",
       "projection": "byte-exact"
     },
     {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-precision-continuation/root-acceptance.json",
-      "source_sha256": "f9582a987bb1699bb0b431aa4ffba6ae9b90ac428b8a23e93926f1d4c46a517a",
-      "public": "evidence/native-precision-continuation/root-acceptance.json",
-      "public_sha256": "f9582a987bb1699bb0b431aa4ffba6ae9b90ac428b8a23e93926f1d4c46a517a",
-      "projection": "byte-exact"
-    },
-    {
-      "source": "docs/teaching/llm-architecture-training/grpo-rloo-kto-advanced-preference-methods/native-precision-continuation/trl_group_training.before-fp64-preflight.py",
+      "source": "lesson-workspace/native-precision-continuation/trl_group_training.before-fp64-preflight.py",
       "source_sha256": "fcb46a2d9c14b1e524f9104c22556257b6b1001852c779f233874f38b491c5d3",
       "public": "evidence/native-precision-continuation/trl_group_training.before-fp64-preflight.py",
       "public_sha256": "fcb46a2d9c14b1e524f9104c22556257b6b1001852c779f233874f38b491c5d3",
@@ -217,8 +210,8 @@
       "source": "scratch/grpo-research/native-continuation/native-grpo-failure.json",
       "source_sha256": "010236fb973bebce51cc0337f9ea62e82f16395f6e9ea772b542559ad0a23710",
       "public": "evidence/native-grpo-fp32-gradient-failure.json",
-      "public_sha256": "010236fb973bebce51cc0337f9ea62e82f16395f6e9ea772b542559ad0a23710",
-      "projection": "byte-exact"
+      "public_sha256": "edeb49379e7d77e59ef49792f84cbec95d40e0fb678d3d24c1ddb67195ee1293",
+      "projection": "program hashes point to the comment-edited programs in this folder; other values unchanged"
     },
     {
       "source": "scratch/grpo-research/gradient-diagnosis/case-1.json",

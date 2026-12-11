@@ -1,0 +1,11 @@
+base model: 8B parameters x 2 bytes = 16.0 GB
+LoRA rank  8 on q, k, v, o:   6.82 M parameters =   13.6 MB (0.085% of the base)
+LoRA rank 16 on q, k, v, o:  13.63 M parameters =   27.3 MB (0.170% of the base)
+LoRA rank 64 on q, k, v, o:  54.53 M parameters =  109.1 MB (0.682% of the base)
+
+10 fine-tuned variants as full copies: 160 GB of weights
+10 variants as rank-16 adapters on one base: 16.27 GB of weights
+
+with 40 GB of an 80 GB GPU for weights:
+  full copies that fit: 2
+  rank-16 adapters that fit beside one base: 880

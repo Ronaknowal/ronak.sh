@@ -1,0 +1,42 @@
+{
+  "topicId": "request-routing-load-balancing",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/request-routing-load-balancing/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-08T16:03:21.348661+00:00",
+      "manuscript": "src/learn/data/topics/request-routing-load-balancing.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/RequestRoutingDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/request-routing-load-balancing.jsx": "95f4dfe0af6abd6d89bc8755eb23adeca5618415bb87e659f7d9229bcb4e14fd",
+        "src/learn/components/lesson-labs/RequestRoutingShared.jsx": "06aeaf348a3529e6ec3efebce21a977f0d2c770505b1ff3c343504a6589ee3cf",
+        "src/learn/components/lesson-labs/RequestRoutingDrawings.jsx": "907ed477bae0bceeee51cfef9e22969fc314e7b7adc6f87f3bc0efb7af462c74",
+        "src/learn/components/lesson-labs/RequestRoutingLabs.jsx": "1ac2a0fbe7a1b31d508d0a2bc4826989d564a50646074c7397ae6efef1c5f722",
+        "src/learn/components/lesson-labs/request-routing.css": "e54116160fd40601c77c1a090b6618907b1c1ed2ef1f11bb1bd181f8a76a5433",
+        "src/learn/data/request-routing-models.js": "c4e74b56986cbf7d5213f22aebb451ffea54eda0714638f3015a1d425b86078f",
+        "public/learn-code/request-routing/README.md": "7eaa8de8b5cb79958c411b899e4ffec6c44db920c1b63cd92898ba90e999f62a",
+        "public/learn-code/request-routing/choices_sim.py": "20342bb2e6f63c0bebd337a9ba950be9db111bdde0bcb507fe7f24d421fec50f",
+        "public/learn-code/request-routing/choices_sim.py.stdout.txt": "c74f7c85ab6b013dae9afd207868bac1cf698fee1db343d67da2e44c5532c6f1",
+        "public/learn-code/request-routing/data-provenance.md": "1085962744441627a7e79cd5bf508464e331aaaaf95c0672114a3bb4c34d1b76",
+        "public/learn-code/request-routing/hash_ring.py": "10f4ead7e5188ff6dd16629116865d3558a9972457d0969e0fc75d1597df1e2a",
+        "public/learn-code/request-routing/hash_ring.py.stdout.txt": "d377e91b813eeb7654c1db14f20cfac867828ae548e52f13c974aeccddfddc43",
+        "public/learn-code/request-routing/ketama_bridge.py": "37ff73c39c5f5ca1855ec6901e8dcb145502c4d3c3b9f290281eae5f19b6f851",
+        "public/learn-code/request-routing/ketama_bridge.py.stdout.txt": "f53d2dab4faa27ff3538ea91480dae84601ad41c64f1b53d3904ed6fc517dd68",
+        "public/learn-code/request-routing/routing_basics.py": "f36f588a3354f176c3b78db22b4fc0645fc2bf92c9e890fd6dd9f27c33dfac85",
+        "public/learn-code/request-routing/routing_basics.py.stdout.txt": "36379172d1d4f6638365f5f6f8e952a4b934be209c50423b282e7b8308f307c2",
+        "public/learn-code/request-routing/routing_common.py": "f4e0ce7b3735c5a423f7f934076d40a9babe2887ac45ba599d4dcfed248e152a",
+        "public/learn-code/request-routing/routing_sim.py": "385fd90ce32b2d6c983fe5bc66e1ce61bd8ceac365c3d4d483b07076aa6d2fe3",
+        "public/learn-code/request-routing/routing_sim.py.stdout.txt": "005d2e3f62fc2c74aa985b21a9dac40b6867a7304851ac18aded14746121dd92",
+        "public/learn-code/request-routing/configs/envoy-ring-hash.yaml": "83773952e6d39ddb7cfd79ec601797725de1e931273d2c53c2f378abe027824e",
+        "public/learn-code/request-routing/configs/haproxy-bounded-hash.cfg": "6b14759dc3accc398a0f9ff3848f3e2495eed88475d6d184c5e78f0eb878a342",
+        "public/learn-code/request-routing/configs/nginx-prefix-hash.conf": "c55d8c5086c30ea544199ea47bd88147c626e34427e6ae329b07395c4b22fc23"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+  }
+}

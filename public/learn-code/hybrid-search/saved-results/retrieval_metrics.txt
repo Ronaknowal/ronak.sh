@@ -1,0 +1,4 @@
+recall@5 = 0.6667
+RR       = 0.5
+nDCG@5   = 0.5406
+scikit-learn ndcg_score(k=5) = 0.5406

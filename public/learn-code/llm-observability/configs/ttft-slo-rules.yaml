@@ -1,0 +1,30 @@
+# Prometheus rules for the TTFT SLO: 99% of requests answered with a first token within 1 s.
+# A request is bad if it failed or its TTFT was above 1 s. The good count comes from the
+# histogram bucket le="1.0", so the histogram must have a boundary at exactly 1 s.
+# Metric names are those of prometheus_bridge.py. Budget = 1 - 0.99 = 0.01.
+groups:
+  - name: ttft-slo
+    rules:
+      - record: slo:ttft_bad_ratio:rate5m
+        expr: 1 - sum(rate(llm_time_to_first_token_seconds_bucket{le="1.0"}[5m])) / sum(rate(llm_requests_finished_total[5m]))
+      - record: slo:ttft_bad_ratio:rate30m
+        expr: 1 - sum(rate(llm_time_to_first_token_seconds_bucket{le="1.0"}[30m])) / sum(rate(llm_requests_finished_total[30m]))
+      - record: slo:ttft_bad_ratio:rate1h
+        expr: 1 - sum(rate(llm_time_to_first_token_seconds_bucket{le="1.0"}[1h])) / sum(rate(llm_requests_finished_total[1h]))
+      - record: slo:ttft_bad_ratio:rate6h
+        expr: 1 - sum(rate(llm_time_to_first_token_seconds_bucket{le="1.0"}[6h])) / sum(rate(llm_requests_finished_total[6h]))
+      - record: slo:ttft_bad_ratio:rate3d
+        expr: 1 - sum(rate(llm_time_to_first_token_seconds_bucket{le="1.0"}[3d])) / sum(rate(llm_requests_finished_total[3d]))
+
+      - alert: TTFTBudgetBurnFast
+        expr: slo:ttft_bad_ratio:rate1h > (14.4 * 0.01) and slo:ttft_bad_ratio:rate5m > (14.4 * 0.01)
+        labels: { severity: page }
+        annotations: { summary: "TTFT SLO: 2% of the 30-day budget used in the last hour" }
+      - alert: TTFTBudgetBurnMedium
+        expr: slo:ttft_bad_ratio:rate6h > (6 * 0.01) and slo:ttft_bad_ratio:rate30m > (6 * 0.01)
+        labels: { severity: page }
+        annotations: { summary: "TTFT SLO: 5% of the 30-day budget used in the last six hours" }
+      - alert: TTFTBudgetBurnSlow
+        expr: slo:ttft_bad_ratio:rate3d > (1 * 0.01) and slo:ttft_bad_ratio:rate6h > (1 * 0.01)
+        labels: { severity: ticket }
+        annotations: { summary: "TTFT SLO: 10% of the 30-day budget used in the last three days" }

@@ -1,7 +1,7 @@
 """Stable teacher/student divergences, manual gradients, and Torch parity.
 
 python distillation_loss.py --output loss-results.json
-Requires NumPy and PyTorch. The fixtures are constructed, not model benchmarks.
+Requires NumPy and PyTorch. The examples are constructed, not model benchmarks.
 The last axis names the same vocabulary events in teacher and student.
 """
 import argparse

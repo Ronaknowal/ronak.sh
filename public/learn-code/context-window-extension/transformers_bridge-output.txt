@@ -1,0 +1,17 @@
+transformers 5.5.4 | torch 2.6.0
+rotary width 32, base 10000, trained length 4096, factor 8
+
+linear  (PI)             largest relative difference 6.7e-08   attention factor 1.000000
+dynamic at  4096         largest relative difference 6.7e-08   attention factor 1.000000
+dynamic at  8192         largest relative difference 8.6e-08   attention factor 1.000000
+dynamic at 32768         largest relative difference 6.6e-08   attention factor 1.000000
+yarn                     largest relative difference 6.7e-08   attention factor 1.207944
+  paper ramp in turns vs library ramp in pair index: largest gap 0.3442 of the trained frequency, at pair 8
+  yarn with "attention_factor": 1.0 -> attention factor 1.000000 (temperature switched off)
+llama3                   largest relative difference 1.3e-07   attention factor 1.000000
+longrope at 4096         largest relative difference 6.7e-08   attention factor 1.118034
+longrope at 4097         largest relative difference 8.6e-08   attention factor 1.118034
+  longrope default attention factor sqrt(1 + ln s / ln L) = 1.118034
+
+rotary module, yarn: cos at position 0 = 1.207944; cos^2 + sin^2 at position 2 = 1.459129
+so a query-key dot product is multiplied by the square of the attention factor

@@ -35,4 +35,4 @@ target count of zero.
 These CPU examples expose the objective and its implementation. They do not
 reproduce large-scale BERT pretraining or establish downstream, retrieval or
 generation quality. See `provenance.md` for the source text and the scope of the
-recorded study.
+saved study.

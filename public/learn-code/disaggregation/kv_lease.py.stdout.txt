@@ -1,0 +1,35 @@
+1. Normal hand-off: queued at 0.5 s, read at 2 s taking 0.5 s
+      0.0 s  held on P    lease until 30.0 s
+      0.5 s  claimed by D heartbeat (queued), lease until 30.5 s
+      2.5 s  owned by D   decode side has a full copy
+      2.5 s  freed        P releases 1.31 GB
+   outcome: decode side starts generating
+
+2. Busy decode replica: queued at 0.5 s, read only at 40 s
+      0.0 s  held on P    lease until 30.0 s
+      0.5 s  claimed by D heartbeat (queued), lease until 30.5 s
+      5.5 s  claimed by D heartbeat (queued), lease until 35.5 s
+     10.5 s  claimed by D heartbeat (queued), lease until 40.5 s
+     15.5 s  claimed by D heartbeat (queued), lease until 45.5 s
+     20.5 s  claimed by D heartbeat (queued), lease until 50.5 s
+     25.5 s  claimed by D heartbeat (queued), lease until 55.5 s
+     30.5 s  claimed by D heartbeat (queued), lease until 60.5 s
+     35.5 s  claimed by D heartbeat (queued), lease until 65.5 s
+     40.5 s  owned by D   decode side has a full copy
+     40.5 s  freed        P releases 1.31 GB
+   outcome: decode side starts generating
+
+3. Decode replica crashes at 12 s, during a read from 2 s to 22 s
+      0.0 s  held on P    lease until 30.0 s
+      0.5 s  claimed by D heartbeat (queued), lease until 30.5 s
+      5.5 s  claimed by D heartbeat (reading), lease until 35.5 s
+     10.5 s  claimed by D heartbeat (reading), lease until 40.5 s
+     40.5 s  freed        lease expired; P reclaims 1.31 GB
+   outcome: decode replica lost; the request must be prefilled again
+
+4. No decode replica takes the request; a late read arrives at 40 s
+      0.0 s  held on P    lease until 30.0 s
+     30.0 s  freed        lease expired; P reclaims 1.31 GB
+     40.5 s               late read report refused: blocks already reused
+   outcome: decode side must recompute the prefill or fail
+

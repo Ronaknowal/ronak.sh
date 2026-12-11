@@ -8,13 +8,6 @@ Jezewski J, Matonia A, Kupka T, Roj D, Czabanski R. *Determination of the fetal 
 
 Dataset version DOI: [10.13026/C2RP4B](https://doi.org/10.13026/C2RP4B). PhysioNet's dataset page also requests its current platform citation: Pollard T and colleagues, *PhysioNet as a global platform for biomedical research*, Nature Health (2026), [DOI:10.1038/s44360-026-00096-z](https://doi.org/10.1038/s44360-026-00096-z). The author read the dataset's citation and acquisition metadata; no clinical claim is inferred from the platform citation.
 
-> **Served copy.** This is the packet's provenance document with two corrections applied for publication:
-> the retained line-ending claim (LF) was corrected to the file's actual CRLF endings, and two
-> repository-relative links were replaced by repository paths, because they do not resolve when this
-> document is served. Nothing about the source, licence, attribution, calibration or hashes was changed.
-> The uncorrected original is retained at
-> `docs/teaching/drafts/independent-component-analysis-ica/data-provenance.md`.
-
 ## What was collected
 
 The database contains five-minute recordings from five women in labor, acquired at the Medical University of Silesia using the KOMPOREL system. Each record has four differential abdominal signals and a simultaneous direct fetal ECG reference. The research question concerned heartbeat measurement from abdominal recordings compared with that direct reference. The lesson uses only record r01, chosen before running the comparison, and makes no patient-level or clinical performance estimate.
@@ -50,7 +43,7 @@ $$
 
 The small offset follows the recorded endpoint calibration; replacing it with an assumed exact 0.1 µV/count is not the specified conversion. Pearson correlation is invariant to these positive affine calibrations, but trace units and reconstruction still use the actual header.
 
-The retained `docs/teaching/drafts/independent-component-analysis-ica/author-calculations.py` in the lesson repository reconstructs the CSV with its --extract option from a hash-checked EDF at scratch/ica-content/r01.edf. That optional source file can be downloaded from the exact URL above if regeneration is needed; the lesson and author probes normally read the provided CSV and work offline. Data extraction uses NumPy little-endian signed 16-bit reading, record/channel/sample reshaping, no specialist EDF dependency. The source EDF was downloaded and its header inspected; the published hash was independently compared before extraction.
+The CSV was extracted from a hash-checked copy of the EDF file linked above, which can be downloaded again if you want to regenerate it; the lesson and its programs read the provided CSV and work offline. Data extraction uses NumPy little-endian signed 16-bit reading, record/channel/sample reshaping, no specialist EDF dependency. The source EDF was downloaded and its header inspected; the published hash was independently compared before extraction.
 
 ## Fixed comparison protocol and interpretation
 
@@ -60,8 +53,8 @@ ICA: 4 components, parallel algorithm, logcosh, unit-variance whitening, SVD whi
 
 The test diagnostic is absolute Pearson correlation to a direct waveform, not physiological-source recovery, beat-detection accuracy or a clinical endpoint. The finite 4-second interval and shared participant permit a narrow within-recording comparison. The provider's preprocessing is offline; this is not a demonstrated real-time causal signal-processing pipeline. Temporal autocorrelation, source dependence, reference morphology and nonstationarity are relevant limits.
 
-Author calculation snapshot: Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1, scikit-learn 1.9.1. Development/test absolute correlation: raw channel 3 = .201203/.119806; PCA coordinate 4 = .184580/.450178; ICA coordinate 2 = .169804/.343966; ICA 14 iterations. Exact details and phase boundaries are in the lesson repository's `docs/teaching/ICA-LESSON-DESIGN.md`.
+Reference calculation environment: Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1, scikit-learn 1.9.1. Development/test absolute correlation: raw channel 3 = .201203/.119806; PCA coordinate 4 = .184580/.450178; ICA coordinate 2 = .169804/.343966; ICA 14 iterations.
 
-## Publication handoff
+## Reuse
 
-During phase two, offer the CSV with this attribution/calibration alongside it. Preserve the source URL, dataset version, license link, authors and modification statement. If embedding a compact data module, derive it from this same CSV and verify byte/numeric agreement; do not hand-copy a selected subset to make a favorable plot. No production data/module/download location has been written by this content-only task.
+If you reuse the CSV, keep this attribution and calibration with it: the source URL, dataset version, licence link, authors and the statement that this file is a modified extract.

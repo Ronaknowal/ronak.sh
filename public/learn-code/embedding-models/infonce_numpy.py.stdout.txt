@@ -1,0 +1,21 @@
+batch: 4 queries, 5 passages (4 positives + 1 hard negative) from ipaddress.py
+  q1: Represent an address as 4 packed bytes in network (big-endian) order.
+  q2: Summarize a network range given the first and last IP addresses.
+  q3: Collapse a list of IP objects.
+  q4: Test if this network belongs to a private range.
+  hard negative: Args: address: An integer representation of an IPv6 IP address. Return...
+
+cosine similarities (rows: queries, columns: p1..p4, hard):
+  q1   0.637   0.457   0.360   0.270   0.644
+  q2   0.444   0.695   0.365   0.312   0.404
+  q3   0.398   0.580   0.637   0.347   0.348
+  q4   0.313   0.376   0.295   0.548   0.230
+
+tau=1.0   loss 1.422   softmax on the right passage: 0.233 0.255 0.236 0.242
+tau=0.1   loss 0.482   softmax on the right passage: 0.429 0.837 0.565 0.717
+tau=0.05  loss 0.283   softmax on the right passage: 0.456 0.989 0.749 0.953
+
+gradient check at tau=0.05: largest |analytic - numeric| over 20 entries = 8.0e-08
+random batch of   8:   7 negatives per query, loss 0.789, chance level log(B) = 2.079
+random batch of  32:  31 negatives per query, loss 0.774, chance level log(B) = 3.466
+random batch of 128: 127 negatives per query, loss 1.460, chance level log(B) = 4.852

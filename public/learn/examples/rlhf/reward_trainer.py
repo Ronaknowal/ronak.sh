@@ -1,4 +1,4 @@
-"""Current TRL RewardTrainer on frozen real human comparisons, from config.
+"""Current TRL RewardTrainer on saved real human comparisons, from config.
 
 python reward_trainer.py --output reward-trainer-results.json --workdir trainer-output
 Requires torch, transformers==5.19.0, trl==1.14.2, datasets and tokenizers.

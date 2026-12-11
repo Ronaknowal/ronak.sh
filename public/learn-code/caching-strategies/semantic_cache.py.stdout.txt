@@ -1,0 +1,22 @@
+12 stored questions, 26 queries, 14 of them have a correct stored answer
+
+nearest stored question for six queries:
+  How do I return a product?                 -> return     0.479  same answer
+  What's your refund policy?                 -> return     0.775  same answer
+  What is the capital of French Polynesia?   -> france     0.728  different answer
+  Is the store closed on Sunday?             -> sunday     0.945  different answer
+  Are you open on Sundays?                   -> sunday     0.843  same answer
+  Write a haiku about autumn.                -> giftwrap   0.129  different answer
+
+threshold  hits  right  wrong  precision
+     0.50    21     11     10       0.52
+     0.60    21     11     10       0.52
+     0.70    19     11      8       0.58
+     0.75    14     10      4       0.71
+     0.80    13      9      4       0.69
+     0.85     9      7      2       0.78
+     0.90     6      4      2       0.67
+     0.93     5      3      2       0.60
+     0.95     1      1      0       1.00
+
+same query under tenant globex: answer=None, nearest=None

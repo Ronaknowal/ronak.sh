@@ -1,0 +1,41 @@
+{
+  "topicId": "multi-region-global-inference-infrastructure",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/multi-region-global-inference-infrastructure/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-09T23:41:47.117319+00:00",
+      "manuscript": "src/learn/data/topics/multi-region-global.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/MultiRegionDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/multi-region-global.jsx": "2cebcf54af18a40b0bdad479e4a3bfad3bfc64762feb9d82ef10c672ab86aff1",
+        "src/learn/components/lesson-labs/MultiRegionShared.jsx": "f0fdde4eb097945c4a7ea7dbac7849cd816a40111d74c524909f8f1b52718e05",
+        "src/learn/components/lesson-labs/MultiRegionDrawings.jsx": "ebbc847b84abc9ac2f259ff1719b72db6d30ff3ebc17d972a02363297cdf3d3f",
+        "src/learn/components/lesson-labs/MultiRegionLabs.jsx": "db9a7b65a08cfa395fbb69cd0b49b0bc96f1f0c5850ccbc7ff951169c4fd2296",
+        "src/learn/components/lesson-labs/multi-region.css": "0710f2623c2f2bc960d3433d5bbf152533b1c0048234fc40df3aeeaa3968150b",
+        "src/learn/data/multi-region-models.js": "a7b15f5d50f47ab7055138e1659406ed2eaf0b5b7fc800df7e4957503916d3c2",
+        "public/learn-code/multi-region/README.md": "d6efc62281d12fac56363df575e06456d14f7f1af303053733fed3f22d83a112",
+        "public/learn-code/multi-region/capacity.py": "94ad29e321516652dfffd4404228f504316be6798c27169f5f67c2368fd37801",
+        "public/learn-code/multi-region/capacity.py.stdout.txt": "665e565fc9dc1fbeb6eb2a5ace11f9994a16750c88e4e0d915265785deef37ca",
+        "public/learn-code/multi-region/data-provenance.md": "813b79ed85cd002b1ead3b7f04d60f6359700c0f4ec53a09583137c4630f9110",
+        "public/learn-code/multi-region/egress.py": "ae360a0dc10a8446f65ab52d1b1368bcf82357705db7ef2cd33006f190cae468",
+        "public/learn-code/multi-region/egress.py.stdout.txt": "88513a3f8e33ef5afe404a608a178f4c8395aca86fccfa2d388f15fa5a5e8673",
+        "public/learn-code/multi-region/failover_sim.py": "eade856c468ed4eb7aeadf8a4ffe7e0e074a3af76d9df214c2493b74320566b1",
+        "public/learn-code/multi-region/failover_sim.py.stdout.txt": "9918ab773aff7368075b3eadc9364a336b9ed2ca2c198abbc3d22d87dc97c04b",
+        "public/learn-code/multi-region/latency_floor.py": "f8c3735d39a74195ab2c9edc0b1d89353e05105e17f33e67af847891d0db8778",
+        "public/learn-code/multi-region/latency_floor.py.stdout.txt": "d4402a49241ee9cf8bdc1fe6add39743213a5fddaf1f631c285b68d9dcd06cdb",
+        "public/learn-code/multi-region/mr_common.py": "6d8dcd0c25796bc4795e55831f177e64da8f3303c4a623b201300c3f0bb06c7e",
+        "public/learn-code/multi-region/residency_router.py": "dbd997edeb7b7bbfa7de075a8a81d2725a665da2cfe1ccbbca0f2973811ab784",
+        "public/learn-code/multi-region/residency_router.py.stdout.txt": "3b75a87af51c56ce832d0d0b6a96bd64f71245a2b80130e45dcda740a6354727",
+        "public/learn-code/multi-region/route53_records.py": "55a416efdc4b38264f2ec493f9c689335c4382723c802a93c40ddfaafb05ab18",
+        "public/learn-code/multi-region/route53_records.py.stdout.txt": "d2d9395131e0e3dc24f53d33b7d1c3b3e1fea20858202ef852525acef5d34b76"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections and research.md; then close implementation."
+  }
+}

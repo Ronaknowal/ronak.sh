@@ -28,6 +28,8 @@ export function RecordedTextInventoryFigure() {
       title="Sixteen two-message groups with fixed 16/8/8 row membership and a three-family by five-threshold recipe inventory, one recorded selected validation outcome"
     >
       <text x={16} y={30}>32 constructed messages · 16 cases, 2 paraphrases each · fixed train 16 / validation 8 / test 8</text>
+      {/* Inventory cells use the same 140-unit pitch as the group columns, so the empty columns between
+          groups continue through the inventory and a narrow column can cut the drawing there. */}
       {saved.groups.map((group, i) => {
         const x = 16 + i % 8 * 140,
           y = 105 + Math.floor(i / 8) * 155;
@@ -61,7 +63,7 @@ export function RecordedTextInventoryFigure() {
         </g>;
       })}
       <text x={16} y={448}>Declared choices: complete recipe inventory, not a recovered score table</text>
-      {saved.thresholds.map((cutoff, j) => <text key={cutoff} x={416 + j * 146} y={513} textAnchor="middle">cutoff {cutoff}</text>)}
+      {saved.thresholds.map((cutoff, j) => <text key={cutoff} x={353 + j * 140} y={513} textAnchor="middle">cutoff {cutoff}</text>)}
       {saved.families.map((candidate, i) => <g key={candidate}>
         <text x={16} y={580 + i * 146}>
           {candidate}
@@ -71,20 +73,20 @@ export function RecordedTextInventoryFigure() {
           const selected = candidate === family && cutoff === threshold;
           return <g key={cutoff}>
             <rect
-              x={347 + j * 146}
+              x={293 + j * 140}
               y={535 + i * 146}
-              width={138}
+              width={120}
               height={104}
               fill="#111114"
               stroke={selected ? '#fff' : recorded ? '#f0b45b' : '#655f6c'}
               strokeWidth={selected ? 3 : 1}
             />
             {recorded ? <>
-              <text x={416 + j * 146} y={568 + i * 146} textAnchor="middle">selected</text>
-              <text x={416 + j * 146} y={600 + i * 146} textAnchor="middle">10/11</text>
+              <text x={353 + j * 140} y={568 + i * 146} textAnchor="middle">selected</text>
+              <text x={353 + j * 140} y={600 + i * 146} textAnchor="middle">10/11</text>
             </> : <>
-              <text x={416 + j * 146} y={572 + i * 146} textAnchor="middle">score not</text>
-              <text x={416 + j * 146} y={604 + i * 146} textAnchor="middle">recorded</text>
+              <text x={353 + j * 140} y={572 + i * 146} textAnchor="middle">score not</text>
+              <text x={353 + j * 140} y={604 + i * 146} textAnchor="middle">recorded</text>
             </>}
           </g>;
         })}

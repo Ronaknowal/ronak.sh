@@ -15,27 +15,27 @@
     },
     {
       "target": "records.json",
-      "source": "docs/teaching/llm-architecture-training/rlaif-ipo-orpo-emerging-alignment-methods/research/dataset/selected-data.json",
+      "source": "selected rows saved by the dataset selection step (selected-data.json)",
       "sha256": "e0b29d9055b9308473826238ca5f01272d0add6563057af0377ead35f5a44877",
       "bytes": 82037
     },
     {
       "target": "selection.json",
-      "source": "docs/teaching/llm-architecture-training/rlaif-ipo-orpo-emerging-alignment-methods/research/dataset/selection.json",
+      "source": "selection audit saved by the dataset selection step",
       "sha256": "575f12de57686644c9a7d9ce427b8d7ef5a65dcc6afd8254a7017e710f856e26",
       "bytes": 85589
     },
     {
       "target": "UltraFeedback-LICENSE.txt",
-      "source": "docs/teaching/llm-architecture-training/rlaif-ipo-orpo-emerging-alignment-methods/research/dataset/UltraFeedback-LICENSE.txt",
+      "source": "licence file of HuggingFaceH4/ultrafeedback_binarized",
       "sha256": "97455af89ae4ef9d0887bbd652579f3837913b646be4c8b61cb3ca4d7a8d4849",
       "bytes": 1063
     },
     {
       "target": "study-protocol.md",
-      "source": "docs/teaching/llm-architecture-training/rlaif-ipo-orpo-emerging-alignment-methods/study-protocol.md",
-      "sha256": "51d6ea4c5c681ab5da2b9ba4ae4ac28973c9f5b870cb3c28fa82936756b540f4",
-      "bytes": 9579
+      "source": "study-protocol.md in this bundle",
+      "sha256": "56d09b9c979295641d97818c1382413550952a673fbb93934ab95dc33cb9a33d",
+      "bytes": 10111
     }
   ],
   "backbone": "Unmodified TinyLM causal classes, initially taught in Causal Language Modeling and reused in DPO.",

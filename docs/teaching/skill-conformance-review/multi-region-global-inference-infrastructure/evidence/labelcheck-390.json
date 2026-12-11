@@ -1,0 +1,43 @@
+{
+ "width": 390,
+ "page": {
+  "svgs": 9,
+  "texts": 136,
+  "issues": []
+ },
+ "labs": [
+  {
+   "li": 0,
+   "label": "Time to first token for users near Sydne",
+   "states": 11,
+   "issues": [],
+   "lastText": "0\n400\n800\n1,200 ms\nnew connection, direct: 622 ms\nnew connection, via edge: 414 ms\nconnection already open: 374 ms\n\nTCP handshake\nTLS handshake\nrequest out, first token back\nqueue and prefill (250 ms)\n\nusers near\nFrankfurt\nVirginia\nTokyo\nSydney\nserved from\nFrankfurt\nAmsterdam\nVirginia\nTokyo\n\nOne rou",
+   "errors": []
+  },
+  {
+   "li": 1,
+   "label": "Thirty clients after Frankfurt fails. De",
+   "states": 9,
+   "issues": [],
+   "lastText": "GeoDNS\nanycast front door\nmarked down at 15 s\n0\n15\n30\n45\n60 s\nseconds after Frankfurt fails\n\nrequests fail: address still points at Frankfurt\nserved by Amsterdam\nclient whose resolver keeps answers 600 s\n\nDNS TTL (s)\n0\nhealth-check interval (s)\n5\nresolvers ignoring the TTL\n0%\n\nBehind GeoDNS a client",
+   "errors": []
+  },
+  {
+   "li": 2,
+   "label": "Downtime per year on a logarithmic axis ",
+   "states": 11,
+   "issues": [],
+   "lastText": "1 ms\n1 s\n1,000 s\n10⁶ s\n1\n2\n3\n4\n5\nregions N\n\ntotal downtime per year\nall regions down at once by chance\ncorrelated events (1 h each)\ntriangle at the bottom: below 1 ms\n\neach region up\n99%\n99.5%\n99.9%\n99.99%\ncorrelated events per year\n0.0\nregions N\n1\n\nWith 1 region, chance alone takes everything down ",
+   "errors": []
+  },
+  {
+   "li": 3,
+   "label": "3 equal regions at 70% utilisation; 1 fa",
+   "states": 9,
+   "issues": [],
+   "lastText": "0%\n50%\n100%\n150%\n200%\n60%\ndown\n\nown load\nload taken from failed regions\nhighest safe utilisation, (N − k)/N\n\nregions N\n2\nutilisation before the failure\n30%\nregions lost\none\ntwo\n\nWith two regions, losing both leaves nothing; showing one. Each survivor now carries 60% of its capacity. Running at or be",
+   "errors": []
+  }
+ ],
+ "errors": []
+}

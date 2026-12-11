@@ -1,0 +1,164 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → el\nsupport-8b@2026-11-02\nsystem_version\nsys-v7\ntools\ntrack_o",
+   "runon? d7bf | dDi | yEr | mPy | vCa | xFl | dAt | bFu | rXi | xAt"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "minFont": [
+   [
+    "Request path through exact cache, semant",
+    13.611,
+    "true"
+   ],
+   [
+    "Request fields hashed into a cache key, ",
+    13.611,
+    "true"
+   ],
+   [
+    "Hit rate against cache size for LRU, LFU",
+    13.611,
+    "true"
+   ],
+   [
+    "Stored question and four queries at thei",
+    14,
+    "true"
+   ],
+   [
+    "Stored question and four queries at thei",
+    14,
+    "true"
+   ],
+   [
+    "Similarity of the four nearest stored qu",
+    13.611,
+    "true"
+   ],
+   [
+    "Hits, right hits and wrong hits over 26 ",
+    13.611,
+    "true"
+   ],
+   [
+    "Two requests pointing at shared physical",
+    12.638,
+    "true"
+   ],
+   [
+    "Where a hot prefix's KV cache lives unde",
+    13.611,
+    "true"
+   ],
+   [
+    "Recompute 0.26 s against fetch 0.17 s fo",
+    13.611,
+    "true"
+   ],
+   [
+    "Tenant isolation with and without a name",
+    13.611,
+    "true"
+   ],
+   [
+    "Timeline of a cache stampede, request co",
+    13.611,
+    "true"
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 434,
+  "noEffect": [],
+  "selects": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "1280": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → el\nsupport-8b@2026-11-02\nsystem_version\nsys-v7\ntools\ntrack_o",
+   "runon? d7bf | dDi | yEr | mPy | vCa | xFl | dAt | bFu | rXi | xAt"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "minFont": [
+   [
+    "Request path through exact cache, semant",
+    14,
+    ""
+   ],
+   [
+    "Request fields hashed into a cache key, ",
+    14,
+    ""
+   ],
+   [
+    "Hit rate against cache size for LRU, LFU",
+    14,
+    ""
+   ],
+   [
+    "Stored question and four queries at thei",
+    12.333,
+    ""
+   ],
+   [
+    "Stored question and four queries at thei",
+    12.333,
+    ""
+   ],
+   [
+    "Similarity of the four nearest stored qu",
+    14,
+    ""
+   ],
+   [
+    "Hits, right hits and wrong hits over 26 ",
+    14,
+    ""
+   ],
+   [
+    "Two requests pointing at shared physical",
+    14,
+    ""
+   ],
+   [
+    "Where a hot prefix's KV cache lives unde",
+    14,
+    ""
+   ],
+   [
+    "Recompute 0.26 s against fetch 0.17 s fo",
+    14,
+    ""
+   ],
+   [
+    "Tenant isolation with and without a name",
+    14,
+    ""
+   ],
+   [
+    "Timeline of a cache stampede, request co",
+    14,
+    ""
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 419,
+  "noEffect": [],
+  "selects": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ }
+}

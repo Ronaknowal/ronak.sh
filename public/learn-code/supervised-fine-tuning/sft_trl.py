@@ -2,8 +2,8 @@
 
 Run: python sft_trl.py --output-dir ./native-sft
 Requires TRL 1.14.2, Transformers 5.19, datasets 5.1, accelerate 1.15 and Torch.
-Creates a tiny random GPT-2 fixture locally; downloads no model or dataset.
-This mechanism fixture is separate from the six pretrained Pythia fits.
+Creates a tiny random GPT-2 model locally; downloads no model or dataset.
+This mechanism check is separate from the six pretrained Pythia fits.
 """
 import argparse
 import copy

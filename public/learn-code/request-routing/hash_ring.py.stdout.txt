@@ -1,0 +1,12 @@
+10000 prefix keys; instance E joins A-D
+modulo hashing: 80.4% of keys move
+
+vnodes  moved  E's share  peak/mean (4 instances)
+     1   7.5%       7.5%      2.129
+     4  18.1%      18.1%      1.496
+    16  16.7%      16.7%      1.179
+    64  19.7%      19.7%      1.174
+   256  22.2%      22.2%      1.046
+
+bounded loads, 16 vnodes, c = 1.25
+peak/mean before 1.179, after 1.250; 20.7% of keys move

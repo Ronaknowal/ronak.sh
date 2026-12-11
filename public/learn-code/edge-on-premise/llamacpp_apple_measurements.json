@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/ggml-org/llama.cpp/discussions/4167",
+  "read_on": "2026-12-09",
+  "model": "Llama 2 7B (LLaMA 7B v2) in GGUF: F16, Q8_0, Q4_0",
+  "model_shape": {"params": 6738415616, "embedding_params": 131072000, "tied_output": false, "layers": 32, "kv_heads": 32, "head_dim": 128},
+  "test": "llama-bench: pp512 = prompt processing of 512 tokens, tg128 = generating 128 tokens one at a time; tokens per second",
+  "bits_per_weight": {"F16": 16.0, "Q8_0": 8.5, "Q4_0": 4.5},
+  "chips": [
+    {"chip": "M1 (7 GPU cores)", "bandwidth_gb_s": 68, "pp512": {"F16": null, "Q8_0": 108.21, "Q4_0": 107.81}, "tg128": {"F16": null, "Q8_0": 7.92, "Q4_0": 14.19}},
+    {"chip": "M2 Pro (16 GPU cores)", "bandwidth_gb_s": 200, "pp512": {"F16": 312.65, "Q8_0": 288.46, "Q4_0": 294.24}, "tg128": {"F16": 12.47, "Q8_0": 22.70, "Q4_0": 37.87}},
+    {"chip": "M4 Pro (20 GPU cores)", "bandwidth_gb_s": 273, "pp512": {"F16": 464.48, "Q8_0": 449.62, "Q4_0": 439.78}, "tg128": {"F16": 17.18, "Q8_0": 30.69, "Q4_0": 50.74}},
+    {"chip": "M3 Max (40 GPU cores)", "bandwidth_gb_s": 400, "pp512": {"F16": 779.17, "Q8_0": 757.64, "Q4_0": 759.70}, "tg128": {"F16": 25.09, "Q8_0": 42.75, "Q4_0": 66.31}},
+    {"chip": "M2 Ultra (76 GPU cores)", "bandwidth_gb_s": 800, "pp512": {"F16": 1401.85, "Q8_0": 1248.59, "Q4_0": 1238.48}, "tg128": {"F16": 41.02, "Q8_0": 66.64, "Q4_0": 94.27}}
+  ]
+}

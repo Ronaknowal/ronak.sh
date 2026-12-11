@@ -19,7 +19,7 @@ function CornerGeometry({
   >
     <path d="M90,24 V299 H383" stroke="#eee8f1" fill="none" />
     {[0, 1].map(value => <g key={value}>
-      <text x={x(value)} y={330} textAnchor="middle">
+      <text x={x(value)} y={340} textAnchor="middle">
         {value}
       </text>
       <text x={57} y={y(value) + 6}>
@@ -34,8 +34,8 @@ function CornerGeometry({
       }}
     >{transformed ? 'pred. OR' : 'a'} →</text>
     <text
-      x={100}
-      y={30}
+      x={transformed ? 100 : 40}
+      y={transformed ? 30 : 24}
       style={{
         color: transformed ? roles.AND : '#eee8f1'
       }}
@@ -43,7 +43,7 @@ function CornerGeometry({
       {transformed ? 'pred. AND' : 'b'}
     </text>
     {transformed ? <>
-      <path d={`M${x(.5)},${y(0)} L${x(1)},${y(.5)}`} stroke="#eee8f1" strokeDasharray="6 4" />
+      <path d={`M${x(.5)},${y(0)} L${x(1)},${y(.5)}`} stroke="#eee8f1" strokeDasharray="6 4" fill="none" />
       <text x={194} y={196}>pred. XOR 0</text>
       <text x={274} y={272}>pred. XOR 1</text>
       <text x={119} y={399}>boundary pred. OR − pred. AND = .5</text>
@@ -52,6 +52,7 @@ function CornerGeometry({
         d={`M${x(0)},${y(0)} L${x(1)},${y(1)} M${x(0)},${y(1)} L${x(1)},${y(0)}`}
         stroke={roles.XOR}
         strokeDasharray="6 4"
+        fill="none"
       />
       <circle cx={x(.5)} cy={y(.5)} r={5} fill="#eee8f1" />
       <text x={113} y={399}>Both convex hulls contain (.5,.5).</text>
@@ -65,7 +66,7 @@ function CornerGeometry({
         <circle cx={px} cy={py} r={11} stroke={roles.XOR} fill={row.truth ? roles.XOR : '#111114'} />
         {transformed && corner === 1 && <circle cx={px} cy={py} r={16} stroke={roles.XOR} fill="none" />}
         {selected && <circle cx={px} cy={py} r={21} stroke="#fff" strokeWidth={2} fill="none" />}
-        <text x={px + (corner === 1 || corner === 0 ? 27 : 24)} y={py + (py >= y(0) - .5 ? -14 : 5)}>
+        <text x={px + (corner === 1 || corner === 0 ? 27 : 24)} y={py + (py >= y(0) - .5 ? -6 : 5)}>
           {transformed && corner === 1 ? '01,10 · y=1' : `${row.a}${row.b} · y=${row.truth}`}
         </text>
       </g>;
@@ -178,7 +179,7 @@ function PrefixRow({
     </g>)}
     <circle cx={738} cy={85} r={29} stroke={roles.XOR} fill="#111114" />
     <text x={738} y={91} textAnchor="middle">Σ</text>
-    <text x={777} y={62}>bias −.5</text>
+    <text x={768} y={62}>bias −.5</text>
     <path d="M767,85 H842" stroke={roles.XOR} />
     <circle cx={865} cy={85} r={23} fill="#111114" stroke={roles.XOR} />
     <text x={865} y={91} textAnchor="middle">q</text>

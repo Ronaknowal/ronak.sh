@@ -1,0 +1,15 @@
+FAISS HNSW, M=16, 20,000 vectors: 144.2 bytes per vector besides the vector itself
+  formula 4(2M + M/(M-1)) = 132.3 bytes of links; the rest is per-vector bookkeeping (level and offsets)
+
+100,000,000 vectors of dimension 768:
+  float32 vectors                 307.2 GB
+  float16 vectors                 153.6 GB
+  int8 (scalar quantised)          76.8 GB
+  PQ codes, 96 bytes                9.6 GB
+  binary, 1 bit per dimension       9.6 GB
+  HNSW links, M=16                 13.2 GB
+  IVF list ids, 8 bytes             0.8 GB
+  float32 + HNSW links           320.4 GB
+  PQ codes + IVF ids              10.4 GB (full vectors kept on disk for rescoring)
+
+embedding 100,000,000 chunks of 500 tokens = 5.0e+10 tokens; at $0.02 per million tokens: $1,000

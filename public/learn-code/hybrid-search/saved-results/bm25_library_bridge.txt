@@ -1,0 +1,10 @@
+mini corpus: query ['fuse', 'trips', 'the', 'controller']
+  library IDF : {'fuse': 0.142, 'trips': 0.0, 'the': 0.142, 'controller': 0.0}
+  largest score difference with the same IDF values: 0.00e+00
+  top 4 with BM25Okapi (floored RSJ IDF): ['m2', 'm1', 'm4', 'm3']
+  top 4 with Lucene IDF                  : ['m1', 'm2', 'm4', 'm3']
+knowledge base: query ['who', 'can', 'take', 'off', 'another', 'person', 's', 'padlock']
+  library IDF : {'who': 3.864, 'can': 2.723, 'person': 3.864, 's': 2.027}
+  largest score difference with the same IDF values: 0.00e+00
+  top 4 with BM25Okapi (floored RSJ IDF): ['D29', 'D56', 'D36', 'D35']
+  top 4 with Lucene IDF                  : ['D29', 'D56', 'D36', 'D35']

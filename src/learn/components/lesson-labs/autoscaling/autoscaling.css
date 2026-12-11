@@ -1,0 +1,45 @@
+/* Autoscaling & GPU Resource Management: drawings sit on the page background. */
+.as-lesson .as-figure { margin: 1.6rem 0; min-width: 0; max-width: 100%; }
+.as-lesson .as-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+  font-size: 16px;
+}
+.as-lesson .as-svg text {
+  paint-order: stroke fill;
+  stroke: #0e0e0e;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.as-lesson .as-svg text.as-on-fill { stroke: none; }
+.as-lesson .as-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: #d6d1c6;
+}
+.as-lesson .as-key li { display: inline-flex; align-items: center; gap: 0.45rem; }
+.as-lesson .as-swatch { display: inline-block; width: 1.6em; height: 0.35em; border-radius: 2px; flex: none; }
+.as-lesson .as-swatch--dash { height: 0; border-top: 0.2em dashed currentColor; background: none !important; }
+.as-lesson .as-swatch--area { height: 0.8em; opacity: 0.6; }
+.as-lesson .as-swatch--dot { height: 0; border-top: 0.2em dotted currentColor; background: none !important; }
+.as-lesson .as-swatch--hatch { opacity: 1; background: repeating-linear-gradient(45deg, #f08a9c 0 0.15em, transparent 0.15em 0.4em); }
+.as-lesson .as-readout-list { margin: 0.5rem 0 0; padding-left: 1.2rem; line-height: 1.7; }
+.as-lesson .as-readout-list strong { color: #f3d48f; }
+.as-lesson .flow-slider > span { overflow-wrap: normal; }
+.as-lesson .as-table-wrap { margin: 1.4rem 0; }
+.as-lesson .as-nowrap { white-space: nowrap; }
+.as-lesson code { overflow-wrap: normal; word-break: normal; }
+.as-lesson .as-break { overflow-wrap: anywhere; }
+.as-lesson .as-delay-key { margin: 0.2rem 0 1.6rem; padding-left: 1.6rem; line-height: 1.65; color: #d6d1c6; font-size: 0.97rem; }
+.as-lesson .as-delay-key li { margin: 0.2rem 0; }
+.as-lesson .as-delay-key li::marker { color: #e4b752; font-weight: 600; }
+.as-lesson .as-math { overflow-x: auto; max-width: 100%; }
+.as-lesson .as-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }

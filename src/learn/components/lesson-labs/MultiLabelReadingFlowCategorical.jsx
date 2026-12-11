@@ -20,9 +20,14 @@ function AnswerCube({
       const other = state.states[otherBits[0] * 4 + otherBits[1] * 2 + otherBits[2]];
       const a = coordinate(row.bits),
         b = coordinate(other.bits);
+      // Edges stop at the vertex circles (r 25) so no edge runs under a vertex's bits.
+      const length = Math.hypot(b.x - a.x, b.y - a.y),
+        ux = (b.x - a.x) / length,
+        uy = (b.y - a.y) / length;
       return <path
         key={row.key + '-' + column}
-        d={'M' + a.x + ',' + a.y + ' L' + b.x + ',' + b.y}
+        d={'M' + (a.x + ux * 25) + ',' + (a.y + uy * 25) + ' L' + (b.x - ux * 25) + ',' + (b.y - uy * 25)}
+        fill="none"
         stroke={row.legal && other.legal ? colors[column] : '#635561'}
         strokeDasharray={row.legal && other.legal ? undefined : '5 6'}
       />;
@@ -52,11 +57,11 @@ function AnswerCube({
         >
           {bit}
         </text>)}
-        {!row.legal && <path d={'M' + (x - 28) + ',' + (y - 28) + ' L' + (x + 28) + ',' + (y + 28)} stroke="#ef8ca4" />}
+        {!row.legal && <path d={'M' + (x - 34) + ',' + (y - 34) + ' L' + (x - 19) + ',' + (y - 19) + ' M' + (x + 19) + ',' + (y + 19) + ' L' + (x + 31) + ',' + (y + 31)} fill="none" stroke="#ef8ca4" strokeWidth={2} />}
         <text
-          x={x}
-          y={y + 50}
-          textAnchor="middle"
+          x={x + 34}
+          y={y + 46}
+          textAnchor="start"
           style={{
             paintOrder: 'stroke',
             stroke: '#050505',

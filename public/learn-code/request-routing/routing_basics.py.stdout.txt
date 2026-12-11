@@ -1,0 +1,6 @@
+mix 30% x 10 s, 70% x 0.5 s: mean 3.35 s, C_s 1.300, factor 1.344
+mean wait at utilisation 0.8: 18.01 s (exponential service with the same mean: 13.40 s)
+count picks A, work picks B; new request finishes at A 12.2 s, B 3.8 s
+failure 10%, 3 retries: 1.111 attempts per request
+failure 50%, 3 retries: 1.875 attempts per request
+failure 90%, 3 retries: 3.439 attempts per request

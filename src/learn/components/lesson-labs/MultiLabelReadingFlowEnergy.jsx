@@ -220,7 +220,18 @@ function ErrorBars({
       {normalized ? 'RMSE / own output training σ · common dimensionless scale' : `${metric.toUpperCase()} · supplied load units · common scale`}
     </text>
     {[0, .25, .5, .75, 1].map(fraction => <g key={fraction}>
-      <path d={`M${202 + fraction * 580},65 V${height - 72}`} fill="none" stroke="#443e4b" />
+      {/* Grid lines break around each row's role label (about 11 units per character) so no line runs through it. */}
+      <path d={(() => {
+        const gx = 202 + fraction * 580;
+        let d = `M${gx},65`;
+        outcomes.forEach((row, i) => {
+          const role = lockedEnergyRole(saved, row.id) || '';
+          if (!role || 206 + role.length * 11 < gx - 4) return;
+          const y = 98 + i * 83;
+          d += ` V${y + 46} M${gx},${y + 74}`;
+        });
+        return `${d} V${height - 72}`;
+      })()} fill="none" stroke="#443e4b" />
       <text x={202 + fraction * 580} y={60} textAnchor="middle">
         {number(fraction * maximum)}
       </text>

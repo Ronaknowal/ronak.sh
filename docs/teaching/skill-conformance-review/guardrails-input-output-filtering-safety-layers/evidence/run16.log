@@ -1,0 +1,10 @@
+== 390px font 16 (root 16px): docOverflow 0, wide 2, labels 0, fill 0, text 2, process 3, clipped 0, gaps 0 (max 463), noEffect 0, errors 0, sweep 0
+  minFont Context window built f:13.611n | Request path: input ch:13.611n | Signature check of one:13.611n | Classifier scores of 9:13.611n | Confusion matrix at th:14n | Missed-attack rate aga:13.611n | Expected cost per 1,00:13.611n | Guard model prompt wit:13.611n | Tool calls passing thr:13.611n  html [14.4,"gr-pii-method regex"]
+  wide: ["path.[object SVGAnimatedString] 6368","path.[object SVGAnimatedString] 6438"]
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ →  Spans are those printed by pii_eval.py.\n\nTake the rows in o","runon? cCh | mDe | eMo | aMe | tDo | vBe | rXi"]
+  process: ["owner: In the first story the assistant searched the help centre and received the page with the p","owner: A travel agency's assistant has the tools , , and . Write , where is a list of (tool, args","owner: Rebuff repository: four layers (heuristics, LLM detection, vector store, canary tokens); a"]
+== 1280px font 16 (root 16px): docOverflow 0, wide 2, labels 0, fill 0, text 2, process 3, clipped 0, gaps 0 (max 397), noEffect 0, errors 0, sweep 0
+  minFont Context window built f:14 | Request path: input ch:14 | Signature check of one:14 | Classifier scores of 9:14 | Confusion matrix at th:14 | Missed-attack rate aga:14 | Expected cost per 1,00:14 | Guard model prompt wit:14 | Tool calls passing thr:14  html [14.4,"gr-pii-method regex"]
+  wide: ["path.[object SVGAnimatedString] 6946","path.[object SVGAnimatedString] 7016"]
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ →  Spans are those printed by pii_eval.py.\n\nTake the rows in o","runon? yDo | cCh | mDe | eMo | aMe | tDo | vBe | rXi"]
+  process: ["owner: In the first story the assistant searched the help centre and received the page with the p","owner: A travel agency's assistant has the tools , , and . Write , where is a list of (tool, args","owner: Rebuff repository: four layers (heuristics, LLM detection, vector store, canary tokens); a"]

@@ -1,0 +1,26 @@
+Default trace: 1,500 requests at 14/s, prompts around 3,000 tokens,
+outputs around 200 tokens, first 150 not measured. 8 replicas each.
+
+1. Three arrangements
+   colocated                   TTFT p50      119  p99      251 ms   gap p50   10.8  p99  121.2 ms
+   chunked (512-token chunks)  TTFT p50      126  p99      280 ms   gap p50   10.7  p99   19.1 ms
+   disaggregated 3P+5D 400G    TTFT p50      136  p99      271 ms   gap p50   10.9  p99   11.1 ms
+
+2. Disaggregated: how many replicas prefill (400 Gb/s)
+   1P+7D  P busy  94%, D batch  2.8 TTFT p50    35296  p99    62399 ms   gap p50   10.6  p99   10.7 ms
+   2P+6D  P busy  74%, D batch  5.3 TTFT p50      203  p99      814 ms   gap p50   10.8  p99   11.0 ms
+   3P+5D  P busy  49%, D batch  6.4 TTFT p50      136  p99      271 ms   gap p50   10.9  p99   11.1 ms
+   4P+4D  P busy  37%, D batch  8.0 TTFT p50      128  p99      206 ms   gap p50   11.0  p99   11.3 ms
+   5P+3D  P busy  30%, D batch 10.9 TTFT p50      126  p99      184 ms   gap p50   11.3  p99   11.6 ms
+   6P+2D  P busy  25%, D batch 16.5 TTFT p50      126  p99      184 ms   gap p50   11.8  p99   12.4 ms
+
+3. Disaggregated 3P+5D: link speed
+     25 Gb/s  exposed 37048.2 ms TTFT p50    32337  p99    95172 ms   gap p50   10.7  p99   11.2 ms
+    100 Gb/s  exposed    1.0 ms TTFT p50      137  p99      269 ms   gap p50   10.9  p99   11.1 ms
+    400 Gb/s  exposed    0.2 ms TTFT p50      136  p99      271 ms   gap p50   10.9  p99   11.1 ms
+   1600 Gb/s  exposed    0.1 ms TTFT p50      136  p99      268 ms   gap p50   10.9  p99   11.1 ms
+
+4. Short prompts (around 500 tokens) at 30/s
+   colocated                   TTFT p50       23  p99       38 ms   gap p50   10.5  p99   32.8 ms
+   chunked                     TTFT p50       28  p99       51 ms   gap p50   10.5  p99   18.4 ms
+   disaggregated 1P+7D 400G    TTFT p50       41  p99      112 ms   gap p50   10.5  p99   10.6 ms

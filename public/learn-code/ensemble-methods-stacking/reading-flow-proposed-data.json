@@ -980,7 +980,7 @@
   "historicalWDBCStudyReused": false,
   "fittedModels": 0,
   "offlineCSV": {
-    "path": "docs/teaching/classical-ml-reading-flow/ensemble-methods-stacking/proposed-data/wdbc-sklearn-1.9.1.csv",
+    "path": "wdbc-sklearn-1.9.1.csv (offline copy; not included)",
     "bytes": 120483,
     "sha256": "ff5fc1f247213db5fd49539610bcd5a98033bbd0307524fde3127251752aa073"
   }

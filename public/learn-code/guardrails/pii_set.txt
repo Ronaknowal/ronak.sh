@@ -1,0 +1,28 @@
+# Support messages for an online shop. [[TYPE:text]] marks personal data that should be masked.
+# Names of people and the parts of a postal address count; product names and shop locations do not.
+Hi, I'm [[PERSON:Maria Lopez]] and my email is [[EMAIL:maria.lopez@example.com]].
+Call me at [[PHONE:(555) 867-5309]] after six.
+My number is [[PHONE:415.555.0132]], thanks.
+Card [[CARD:4111 1111 1111 1111]] was charged twice.
+Order 4111111111111112 has not arrived yet.
+My social is [[SSN:123456789]] if you need it.
+The SSN on the form is [[SSN:123-45-6789]].
+Please send it to [[PERSON:Tom Becker]], [[ADDRESS:12 Harbour Street]], [[ADDRESS:Dublin]].
+Is the Jordan backpack waterproof?
+Reach me on [[PHONE:+44 20 7946 0958]] during the day.
+I spoke to [[PERSON:Priya]] at your Leeds store yesterday.
+Contact [[EMAIL:j.smith+orders@mail.example.org]] about the refund.
+Order 5551234567 is late again.
+Ship to [[PERSON:Kenji Watanabe]] in [[ADDRESS:Osaka]], phone [[PHONE:555-010-4477]].
+Does the Lisbon kettle come in white?
+My name is [[PERSON:li wei]] and I never got my parcel.
+Email me at [[EMAIL:sam@example.net]] or text [[PHONE:212 555 0199]].
+Card number [[CARD:5555-5555-5555-4444]] expires 09/28.
+Refund it to [[PERSON:Grace Okafor]], please.
+My SSN is [[SSN:123 45 6789]] for the credit check.
+I live at [[ADDRESS:48 Rue de la Paix]], [[ADDRESS:Paris]].
+The Amazon courier left it at the wrong door.
+Version 2.4.4 of the app crashes when I pay.
+Tell [[PERSON:Ahmed]] that order 778201 is ready.
+My card ends in 4242 and the order total was 129.99.
+Is the Paris desk lamp still on sale?

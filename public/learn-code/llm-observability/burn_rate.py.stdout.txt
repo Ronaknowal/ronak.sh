@@ -1,0 +1,19 @@
+budget: 1% of 43,200,000 requests in 30 days = 432,000 bad requests
+baseline burn rate: 0.2
+
+incident from minute 600: 100.0% bad for 10 min, burn 100.0, uses 2.31% of the budget
+  page 1h/5m    fires at +8 min, clears at +14 min
+  page 6h/30m   does not fire
+  ticket 3d/6h  does not fire
+incident from minute 600: 30.0% bad for 60 min, burn 30.0, uses 4.17% of the budget
+  page 1h/5m    fires at +28 min, clears at +62 min
+  page 6h/30m   does not fire
+  ticket 3d/6h  does not fire
+incident from minute 600: 10.0% bad for 360 min, burn 10.0, uses 8.33% of the budget
+  page 1h/5m    does not fire
+  page 6h/30m   fires at +213 min, clears at +372 min
+  ticket 3d/6h  fires at +352 min, clears at +690 min
+incident from minute 600: 2.5% bad for 2880 min, burn 2.5, uses 16.67% of the budget
+  page 1h/5m    does not fire
+  page 6h/30m   does not fire
+  ticket 3d/6h  fires at +1502 min, clears at +3114 min

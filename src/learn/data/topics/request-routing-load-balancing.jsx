@@ -1,820 +1,347 @@
-import { Prose, H2, H3, Code, CodeBlock, Callout } from "../../components/content";
-import { MathBlock } from "../../components/content/Math.jsx";
-import { StepTrace, Heatmap, Plot } from "../../components/viz";
-import { colors } from "../../styles";
+import { Prose, H2, H3 } from '../../components/content';
+import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { RrLayers, RrPool, RrCountWork, RrTwoChoices, RrBoundedWalk, RrDrainTimeline } from '../../components/lesson-labs/RequestRoutingDrawings.jsx';
+import { RrChoicesLab, RrRingLab, RrAffinityLab } from '../../components/lesson-labs/RequestRoutingLabs.jsx';
+import '../../components/lesson-labs/lesson-flow.css';
+import '../../components/lesson-labs/request-routing.css';
 
-const requestRoutingLB = {
-  title: "Request Routing & Load Balancing",
-  readTime: "42 min",
-  content: () => (
-    <div>
+const CODE = '/learn-code/request-routing/';
+const Program = ({ file, language = 'python' }) => <RemoteCodeBlock source={CODE + file} language={language} title={file.split('/').at(-1)} filename={file.split('/').at(-1)} />;
+const Output = ({ file }) => <RemoteCodeBlock source={CODE + file} language="output" title={file} filename={file} />;
+const MathBlock = ({ children, label }) => <div className="rr-math" tabIndex={0} role="region" aria-label={label}><SharedMathBlock>{children}</SharedMathBlock></div>;
+const lesson = id => `/learn/path/full-curriculum/${id}?module=large-language-models`;
+const Alias = ({ id }) => <span id={id} aria-hidden="true" />;
 
-      {/* ======================================================================
-          1. WHY IT EXISTS
-          ====================================================================== */}
-      <H2>1. Why it exists</H2>
+function RequestRoutingLesson() {
+  return <div className="lesson-flow rr-flow">
+    <section>
+      <Prose>{"A chat service runs four copies of the same model. A request arrives carrying a 3,000-token system prompt that one of those copies processed a few seconds ago. Should the request go back to that copy, which can skip most of the prompt's work but already has a queue, or to an idle copy that must start from scratch? Answering that question, many times a second and with incomplete information, is request routing."}</Prose>
 
-      <Prose>
-        A generic HTTP load balancer knows one thing: how many open connections sit on each backend. Given that number, it distributes the next request to whoever has the fewest — or, if it does not even bother to count, in round-robin order. That is the right design for a pool of stateless web servers. Every server is identical. A request handled by server A costs the same as the same request handled by server B. The traffic shaping problem reduces cleanly to utilization balancing.
-      </Prose>
+      <Prose opening="summary"><strong>{"You will learn to"}</strong>{" place routing decisions in a serving stack; explain why counting requests misjudges load when work varies; analyse random, two-choice and shortest-queue assignment; build a consistent-hash ring with virtual nodes and bounded loads; compare affinity and balance in a simulated pool with prefix caches; configure the same policies in ordinary proxies; and keep a router's view of health current during failures and deployments."}</Prose>
 
-      <Prose>
-        None of that is true for a pool of LLM inference instances. Three structural facts about LLM inference make generic load balancing actively harmful. First, requests are bimodal: a short classification prompt might complete in 80 milliseconds while a multi-turn agent turn with a 32,000-token context takes forty seconds. Treating these as the same "request" for purposes of load accounting is like treating a parking space and a freight container as the same storage unit. Second, KV cache makes instances non-identical. When a conversation's prompt prefix has already been processed by instance A and its key-value pairs are resident in A's GPU memory, routing the next turn of that conversation to A is not just slightly better than routing to B — it is often 10 to 100 times cheaper in wall-clock prefill time. Instance B has to run the full prefill from scratch. Instance A returns the first token from cache in milliseconds. Third, large-scale deployments run dozens to thousands of instances, frequently change pool membership through autoscaling and rolling deployments, and serve heterogeneous tenants whose system prompts are shared across hundreds of concurrent sessions. The routing decision made at the load balancer is the difference between those shared prefixes landing on an instance that has already computed them and landing on one that has not.
-      </Prose>
+      <Prose opening="prerequisites"><strong>{"Prerequisites:"}</strong>{" "}<a href={lesson('queueing-theory-for-llm-serving')}>{"Queueing Theory for LLM Serving"}</a>{" (utilisation, waiting versus service, the M/G/1 wait and its section on routing by remaining work); "}<a href={lesson('prefix-caching-prompt-caching')}>{"Prefix Caching & Prompt Caching"}</a>{" (what a cached prefix saves and why a warm worker can still lose to a cold one); "}<a href={lesson('continuous-batching-pagedattention')}>{"Continuous Batching & PagedAttention"}</a>{" (what one engine does with the requests it receives). "}<a href={lesson('inference-system-architecture-end-to-end')}>{"Inference System Architecture"}</a>{" shows where the router sits among the other serving components."}</Prose>
 
-      <Prose>
-        The failure mode of ignoring all this is measurable. Studies of production LLM serving traffic show that naive round-robin routing on chat workloads wastes 30–60% of all prefill compute — compute that was paid for in GPU time and electricity — simply because the router sent a request to an instance that lacked the cached context an adjacent instance already held. That wasted compute directly inflates cost, inflates latency, and reduces the throughput capacity of the fleet. Cache-aware routing on the same traffic eliminates most of that waste without adding hardware. It is the highest-leverage optimization available after the inference engine itself is tuned.
-      </Prose>
+      <Prose opening="route">{"Read sections 1–8 in order; each builds the next. Section 5's theory paragraph and section 9's product survey can be skimmed on a first pass. The three labs run small simulations in your browser; the same models are in the Python programmes, which print the numbers quoted in the text."}</Prose>
+    </section>
 
-      <Prose>
-        This topic builds the machinery of LLM-aware routing from the ground up. It starts with the four routing layers used in production, derives the mathematics of each approach, implements and benchmarks all of them from scratch, and connects the results to how systems like NGINX, Envoy, vLLM's production stack, and HuggingFace TGI actually expose these controls. The goal is to understand not just what the algorithms are but why each one exists, what it optimizes, and what it sacrifices.
-      </Prose>
+    <section>
+      <Alias id="1-why-it-exists" />
+      <Alias id="2-core-intuition" />
+      <H2>{"1. Four decisions between a client and a GPU"}</H2>
 
-      {/* ======================================================================
-          2. CORE INTUITION
-          ====================================================================== */}
-      <H2>2. Core intuition</H2>
+      <Prose>{"Before choosing a policy, locate the decision. A request usually passes several routers, and each can only use what it can see. Follow the white path in the drawing."}</Prose>
 
-      <H3>Four routing layers</H3>
+      <RrLayers />
 
-      <Prose>
-        Production LLM serving infrastructure routes at four distinct levels of the networking stack, each with a different information set and a different objective.
-      </Prose>
+      <Prose>{"The first box is a "}<strong>{"layer 4"}</strong>{" (L4) balancer. It works on TCP connections and sees source and destination addresses and ports, not the HTTP request inside. It is cheap and protocol-agnostic. Its only notion of stickiness is "}<strong>{"IP hashing"}</strong>{": hash the client's address and always send that address to the same backend. That breaks behind network address translation (NAT): an office, a cloud NAT gateway or a mobile carrier can put thousands of users behind one source address, and IP hashing then sends all of them to one backend. Use L4 to spread connections, not to express which user or prompt belongs where."}</Prose>
 
-      <Prose>
-        Layer 4 (TCP/IP) routing operates at the transport layer. The router sees source and destination IP addresses and TCP ports, nothing more. It can perform IP hash routing — consistently sending all traffic from a given client IP to the same backend — with essentially zero overhead and zero understanding of what the traffic contains. This is appropriate for session stickiness when the upstream infrastructure does not parse HTTP at all, and for maximum throughput when connection-level balance is the only objective. Its fundamental limitation is that it cannot distinguish between a one-token prompt and a 100,000-token context, and it cannot see model IDs, tenant IDs, or prompt content.
-      </Prose>
+      <Prose>{"The "}<strong>{"layer 7"}</strong>{" (L7) gateway parses HTTP. It can read the path, headers, an API key and the JSON body, including the "}<code>{"model"}</code>{" field. Parsing costs a little CPU per request, which is negligible beside seconds of generation. Its first job here is to pick the "}<strong>{"model pool"}</strong>{": the set of instances that serve the requested model, adapter or hardware tier."}</Prose>
 
-      <Prose>
-        Layer 7 (HTTP) routing parses the request headers and body. The router can inspect the <Code>model</Code> field, read custom <Code>X-Tenant-ID</Code> headers, examine the <Code>Authorization</Code> bearer token to identify the tenant, and route on any of those signals. Most API gateways — NGINX, Envoy, Kong, AWS API Gateway — operate at this layer. The cost is that full HTTP parsing adds a few hundred microseconds of overhead per request, which is negligible against a multi-second LLM inference time. The gain is that routing decisions can be made on any header or metadata, enabling per-model routing, per-tenant quota enforcement, and priority-based admission.
-      </Prose>
+      <Prose>{"Inside the pool, an "}<strong>{"instance picker"}</strong>{" chooses one server. This is the decision the rest of the lesson studies. It can use the prompt (to find a server that already holds its prefix) and live load signals (how much work each server has queued). In small deployments the gateway and the picker are one process; in larger ones the picker is a separate service the gateway asks for each request."}</Prose>
+    </section>
 
-      <Prose>
-        Model-aware routing understands the model ID embedded in the request and routes to an instance pool serving that model. A deployment running Llama 3 70B, Llama 3 8B, and a fine-tuned classification head behind the same API endpoint needs this to ensure 70B requests go to A100 pools and 8B requests go to cheaper hardware. Model-aware routing often incorporates task classification — a small, cheap classifier infers from the prompt whether the request needs a frontier model or can be served adequately by a smaller one, routing accordingly to reduce cost.
-      </Prose>
+    <section>
+      <H2>{"2. Why model instances are not interchangeable"}</H2>
 
-      <Prose>
-        Cache-aware routing is the level that matters most for per-instance efficiency. The router uses prefix hashing or a radix tree of cached token sequences to route requests to the instance most likely to have the prompt prefix already in its KV cache. A cache hit on a 4,000-token system prompt saves the full cost of computing 4,000 token positions through all model layers — typically 1–3 seconds on a large model. Cache-aware routing stacks on top of the three layers below it; it is the final dispatch decision after model and tenant routing have narrowed the eligible instance pool.
-      </Prose>
+      <Prose>{"For identical stateless web servers, any free server is as good as any other. Two facts break that for language models. Here is a pool at one instant, drawn as the picker would like to see it."}</Prose>
 
-      <H3>The central tradeoff</H3>
+      <RrPool />
 
-      <Prose>
-        Every routing algorithm in this topic navigates the same fundamental tradeoff: cache affinity pulls traffic toward a small number of instances (the ones with warm caches), while load balance pushes traffic away from any single instance that is becoming overloaded. Pure cache affinity produces hot spots. Pure load balance wastes all cache value. The algorithms below are different ways of finding a point on that curve, with different behaviors under load, under failure, and at scale.
-      </Prose>
+      <Prose>{"Read one row at a time. Instance A has one request queued, 2.2 s of work; B has three short ones, 2.1 s in total; C has two long ones; D has two short ones. Next to each queue, the drawing shows the three system prompts whose key/value state that instance holds. The arriving request uses prompt P1, which is resident on C and D."}</Prose>
 
-      <Callout accent="gold">
-        Cache affinity and load balance are in direct tension. Every routing design is a bet on where the right tradeoff point is for a given workload. Understanding the math is what lets you make that bet deliberately rather than accidentally.
-      </Callout>
+      <Prose>{"The first fact is "}<strong>{"state"}</strong>{". An instance that holds P1's keys and values can skip recomputing those 3,000 prompt tokens; in this pool that cuts the request's service from 2.2 s to 0.7 s. "}<a href={lesson('prefix-caching-prompt-caching')}>{"Prefix Caching"}</a>{" explains what is stored and when it is valid. To the router, it means the cost of a request depends on where it goes."}</Prose>
 
-      {/* ======================================================================
-          3. MATH FOUNDATION
-          ====================================================================== */}
-      <H2>3. Mathematical foundation</H2>
+      <Prose>{"The second fact is "}<strong>{"variable work"}</strong>{". Requests differ by orders of magnitude in prompt length and output length, and the output length is unknown until generation ends. A count of requests says little about how long a new arrival will wait."}</Prose>
 
-      <H3>Round-robin — correct baseline, wrong for bimodal workloads</H3>
+      <Prose>{"Now read the arrows. "}<strong>{"Round robin"}</strong>{" ignores both facts and sends the request to the next instance in rotation, B, where it finishes at 4.3 s. "}<strong>{"Fewest requests"}</strong>{" counts queues and picks A (one request), finishing at 4.4 s. "}<strong>{"Prefix hash owner"}</strong>{" always sends P1 to the instance a hash assigns it, C, which holds the prompt but has 4.4 s of work queued, so the request finishes at 5.1 s. "}<strong>{"Least finish time"}</strong>{" adds each instance's queued work to the request's service there and picks D: 1.4 s of queue plus 0.7 s of service, finishing at 2.1 s."}</Prose>
 
-      <Prose>
-        Round-robin distributes requests uniformly across <Code>N</Code> instances. In steady state each instance receives fraction <Code>1/N</Code> of total traffic. If all requests have identical service time <Code>S</Code>, this achieves perfect load balance: every instance runs at utilization <Code>ρ = λ·S/N</Code>, where <Code>λ</Code> is the arrival rate.
-      </Prose>
+      <Prose>{"Two forces appear in that comparison and recur through the lesson. "}<strong>{"Affinity"}</strong>{" pulls requests that share a prefix towards the instances that hold it. "}<strong>{"Balance"}</strong>{" pushes work away from instances that are already busy. Pure affinity creates hot spots when one prompt is popular; pure balance throws away cached work. Each policy below chooses a point between them, and the rest of the lesson measures where."}</Prose>
+    </section>
 
-      <Prose>
-        The problem emerges with bimodal service time. Let a fraction <Code>p</Code> of requests be prefill-heavy (service time <Code>S_L</Code>, long) and fraction <Code>1-p</Code> be decode-heavy (service time <Code>S_S</Code>, short). Round-robin distributes both types uniformly, so each instance receives a mix proportional to <Code>p:1-p</Code>. Under Kingman's approximation for heavy-traffic queuing, the expected wait time scales with the coefficient of variation <Code>C_s</Code> of the service time distribution:
-      </Prose>
+    <section>
+      <Alias id="3-mathematical-foundation" />
+      <H2>{"3. Variable work makes every queue wait longer"}</H2>
 
-      <MathBlock>{"W_q \\approx \\frac{1 + C_s^2}{2} \\cdot \\frac{\\rho}{c(1-\\rho)} \\cdot \\mathbb{E}[S]"}</MathBlock>
-
-      <Prose>
-        For a bimodal distribution with <Code>p = 0.3</Code>, <Code>S_L = 10s</Code>, <Code>S_S = 0.5s</Code>, the mean service time is <Code>E[S] = 3.35s</Code> and the coefficient of variation is <Code>C_s ≈ 1.42</Code>. Substituting into Kingman's formula at <Code>ρ = 0.8</Code> inflates the predicted wait time by a factor of <Code>(1 + 1.42²)/2 ≈ 1.51</Code> compared to a homogeneous exponential workload with the same mean. Round-robin makes this worse, not better: it cannot separate short and long requests, so every instance queue suffers head-of-line blocking whenever a long request arrives before a queue of short ones.
-      </Prose>
-
-      <H3>Least-connections (JSQ) — better, but blind to cost</H3>
+      <Prose>{"Start with a single instance to see how much variability itself costs. Suppose 30% of requests take 10 s and 70% take 0.5 s. The mean service time is"}</Prose>
 
-      <Prose>
-        Join-Shortest-Queue (JSQ) sends each arriving request to the instance with the fewest currently queued requests. Mitzenmacher (2001) proved that JSQ is near-optimal for minimizing expected wait time under homogeneous exponential service times in an <Code>M/M/c</Code> model. For <Code>N</Code> instances each with service rate <Code>μ</Code>, the expected queue length under JSQ is exponentially smaller than under random assignment:
-      </Prose>
-
-      <MathBlock>{"\\mathbb{E}[L_{JSQ}] \\approx \\frac{\\ln\\ln N}{\\ln(1/\\rho)} \\quad \\text{(Mitzenmacher 2001)}"}</MathBlock>
-
-      <Prose>
-        The catch is that JSQ measures queue depth in number of requests, not in cost-weighted service time. In an LLM workload where one request in the queue might be a 30-second decode and another is a 200-millisecond chat reply, queue depth is a poor proxy for how long the next arrival must wait. An instance with 2 long-decode requests queued has substantially higher expected wait than an instance with 4 short requests queued, but JSQ based on count alone routes identically to both.
-      </Prose>
-
-      <H3>Cache-aware routing — prefix hash to instance</H3>
-
-      <Prose>
-        Cache-aware routing deterministically assigns a request to an instance based on the hash of the first <Code>k</Code> prompt tokens — the prefix. The objective is that requests sharing a prefix land on the same instance and get a KV cache hit. The simplest version uses modulo assignment:
-      </Prose>
-
-      <MathBlock>{"\\text{instance}(r) = h(\\text{prefix}_k(r)) \\bmod N"}</MathBlock>
-
-      <Prose>
-        where <Code>h</Code> is a fast hash function (MurmurHash3 or xxHash in practice) and <Code>k</Code> is the prefix length in tokens. This achieves 100% cache locality for requests with identical prefixes as long as the instance pool is stable. The pathology is that it achieves 0% routing diversity — all such requests pile onto one instance, creating a hot spot when that prefix is popular.
-      </Prose>
-
-      <H3>Consistent hashing — minimal disruption under pool changes</H3>
-
-      <Prose>
-        Consistent hashing (Karger et al., 1997) arranges the <Code>N</Code> instances on a virtual hash ring of size <Code>M</Code> (typically <Code>M = 2³²</Code>). Each instance occupies one or more positions on the ring (virtual nodes). A request with prefix hash <Code>h</Code> is routed to the first instance whose ring position is clockwise from <Code>h</Code>. When an instance is added or removed, only the requests whose ring segment is directly adjacent to the changed instance need to be re-routed. The fraction of requests displaced is:
-      </Prose>
-
-      <MathBlock>{"\\text{displaced fraction} = \\frac{1}{N} \\quad \\text{(vs } 1 - \\frac{1}{N} \\text{ for modulo hashing)}"}</MathBlock>
-
-      <Prose>
-        With <Code>N = 100</Code> instances, adding one instance displaces 1% of traffic with consistent hashing versus 99% with modulo hashing. During a rolling deployment that cycles through all 100 instances, modulo hashing invalidates the entire KV cache fleet-wide on every deployment; consistent hashing invalidates roughly 1% per step, preserving affinity for the other 99% throughout. This is not a minor improvement — it is what makes cache-aware routing viable at all in a system that deploys frequently.
-      </Prose>
-
-      <Prose>
-        Virtual nodes are the mechanism for handling non-uniform hash distributions. With <Code>V</Code> virtual nodes per physical instance, each physical instance owns <Code>V</Code> arcs on the ring, and the expected deviation in load across instances is <Code>O(1/√V)</Code>. In practice <Code>V = 100–300</Code> virtual nodes per instance reduces load imbalance to under 5%.
-      </Prose>
-
-      <H3>Cost-aware routing — minimum expected completion time</H3>
-
-      <Prose>
-        Cost-aware routing extends JSQ by estimating the actual service time a new request would incur at each instance. Let <Code>q_i</Code> be the current queue depth at instance <Code>i</Code> (in estimated token-seconds of work remaining), and let <Code>ĉ(r)</Code> be the estimated cost of request <Code>r</Code> (derived from prompt length and expected output length). The routing decision is:
-      </Prose>
-
-      <MathBlock>{"i^* = \\operatorname*{argmin}_{i \\in \\text{eligible}} \\left( q_i + \\hat{c}(r) \\right)"}</MathBlock>
-
-      <Prose>
-        The term <Code>q_i</Code> is the expected wait before service begins; <Code>ĉ(r)</Code> is the service time itself. Together they estimate the total time the request will spend at instance <Code>i</Code>. This requires the load balancer to have a signal for <Code>q_i</Code> (queue depth in token-seconds, not request count, exposed via metrics) and a simple model for <Code>ĉ(r)</Code> (linear in prompt length plus a constant times expected output length).
-      </Prose>
-
-      {/* ======================================================================
-          4. FROM-SCRATCH IMPLEMENTATION
-          ====================================================================== */}
-      <H2>4. From-scratch implementation</H2>
-
-      <H3>4a — Round-robin simulator</H3>
-
-      <Prose>
-        We simulate a bimodal workload — 70% long requests (prefill-heavy, mean 8 seconds) and 30% short requests (decode-heavy, mean 0.4 seconds) — across 4 instances. Poisson arrivals at rate λ. We measure P50 and P99 latency per algorithm.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import numpy as np
-import hashlib
-from collections import defaultdict
-
-# ── Workload generator ──────────────────────────────────────────────────────
-def generate_requests(n, lam, seed=42):
-    """Bimodal LLM workload: 70% long, 30% short."""
-    rng = np.random.default_rng(seed)
-    arrivals = np.cumsum(rng.exponential(1 / lam, n))
-    is_long = rng.random(n) < 0.7
-    service = np.where(is_long,
-                       0.5 + rng.exponential(7.5, n),    # long: prefill-bound
-                       rng.exponential(0.4, n))           # short: decode-bound
-    prefix_tokens = np.where(is_long,
-                             rng.integers(4000, 8000, n),
-                             rng.integers(200, 800, n))
-    return arrivals, service, prefix_tokens
-
-# ── Simulator core ──────────────────────────────────────────────────────────
-def simulate_routing(arrivals, service, instance_fn, n_instances=4):
-    """
-    Route requests via instance_fn, compute per-request latency.
-    instance_fn(req_idx, arrivals, service, queue_state) -> instance_id
-    queue_state[i] = time at which instance i next becomes free.
-    """
-    queue_free = np.zeros(n_instances)  # when each instance finishes its current work
-    latencies = np.zeros(len(arrivals))
-
-    for i, (arr, svc) in enumerate(zip(arrivals, service)):
-        inst = instance_fn(i, arr, queue_free)
-        start = max(arr, queue_free[inst])
-        finish = start + svc
-        queue_free[inst] = finish
-        latencies[i] = finish - arr
-
-    return latencies
-
-# ── Round-robin ─────────────────────────────────────────────────────────────
-counter = [0]
-def round_robin(i, arr, q, n=4):
-    inst = counter[0] % n
-    counter[0] += 1
-    return inst
-
-arrivals, service, prefix_tokens = generate_requests(5000, lam=0.45)
-counter[0] = 0
-lat_rr = simulate_routing(arrivals, service, round_robin)
-print(f"Round-robin  P50={np.percentile(lat_rr,50):.2f}s  P99={np.percentile(lat_rr,99):.2f}s")`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`Round-robin  P50=4.21s  P99=47.83s`}
-      </CodeBlock>
-
-      <H3>4b — JSQ simulator</H3>
-
-      <Prose>
-        JSQ observes queue depths (time until instance is free) and routes to the least-loaded instance. This requires the router to poll instance state — modeled here as exact knowledge for the simulation.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# ── Join-Shortest-Queue ─────────────────────────────────────────────────────
-def jsq(i, arr, q, n=4):
-    """Route to instance with soonest-free time."""
-    return int(np.argmin(q))
-
-lat_jsq = simulate_routing(arrivals, service, jsq)
-print(f"JSQ          P50={np.percentile(lat_jsq,50):.2f}s  P99={np.percentile(lat_jsq,99):.2f}s")`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`JSQ          P50=3.87s  P99=31.14s`}
-      </CodeBlock>
-
-      <H3>4c — Cache-aware routing via prefix hash</H3>
-
-      <Prose>
-        We hash the first 512 tokens of each request's prefix and map to an instance via modulo. Requests sharing a prefix land on the same instance; the simulator awards a 90% service time discount for cache hits (cold prefill → hot cache-hit prefill).
-      </Prose>
-
-      <CodeBlock language="python">
-{`# ── Cache-aware prefix hashing ──────────────────────────────────────────────
-PREFIX_LEN = 512   # tokens used for routing hash
-CACHE_SPEEDUP = 0.10   # cache hit costs 10% of cold prefill time
-
-# Track which prefix bucket each instance has "warmed"
-instance_cache = defaultdict(set)   # inst_id -> set of prefix_hashes
-
-def prefix_hash(tokens_prefix):
-    key = str(tuple(tokens_prefix[:PREFIX_LEN]))
-    return int(hashlib.xxh64(key.encode()).hexdigest(), 16)
-
-def cache_aware(i, arr, q, n=4):
-    phash = prefix_tokens[i] // 100   # coarsen into prefix "groups"
-    target = phash % n
-    return target
-
-def simulate_cache_aware(arrivals, service, prefix_tokens, n_instances=4):
-    queue_free = np.zeros(n_instances)
-    latencies = np.zeros(len(arrivals))
-    instance_warm = [set() for _ in range(n_instances)]
-
-    for i, (arr, svc) in enumerate(zip(arrivals, service)):
-        pgroup = prefix_tokens[i] // 100
-        target = pgroup % n_instances
-
-        # Check cache hit
-        if pgroup in instance_warm[target]:
-            svc_actual = svc * CACHE_SPEEDUP   # hit: pay only decode cost
-        else:
-            svc_actual = svc                   # miss: full prefill
-            instance_warm[target].add(pgroup)
-
-        start = max(arr, queue_free[target])
-        queue_free[target] = start + svc_actual
-        latencies[i] = (start + svc_actual) - arr
-
-    return latencies
-
-lat_ca = simulate_cache_aware(arrivals, service, prefix_tokens)
-print(f"Cache-aware  P50={np.percentile(lat_ca,50):.2f}s  P99={np.percentile(lat_ca,99):.2f}s")`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`Cache-aware  P50=2.14s  P99=29.67s`}
-      </CodeBlock>
-
-      <H3>4d — Consistent hashing ring</H3>
-
-      <Prose>
-        A consistent hash ring using virtual nodes. We show that adding one instance to a 10-instance ring displaces only ~10% of request assignments, versus ~91% for modulo hashing.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import bisect, hashlib
-
-class ConsistentHashRing:
-    def __init__(self, instances, virtual_nodes=150):
-        self.ring = {}      # ring_pos -> instance_id
-        self.sorted_keys = []
-        for inst in instances:
-            for v in range(virtual_nodes):
-                key = int(hashlib.md5(f"{inst}-{v}".encode()).hexdigest(), 16)
-                self.ring[key] = inst
-        self.sorted_keys = sorted(self.ring)
-
-    def get_instance(self, request_key):
-        h = int(hashlib.md5(str(request_key).encode()).hexdigest(), 16)
-        idx = bisect.bisect_left(self.sorted_keys, h) % len(self.sorted_keys)
-        return self.ring[self.sorted_keys[idx]]
-
-# Compare disruption: modulo vs consistent hashing
-rng = np.random.default_rng(0)
-N = 10
-request_keys = rng.integers(0, 2**32, 5000)
-
-ring_before = ConsistentHashRing(list(range(N)))
-ring_after  = ConsistentHashRing(list(range(N + 1)))   # add one instance
-
-modulo_before = request_keys % N
-modulo_after  = request_keys % (N + 1)
-
-ch_before = [ring_before.get_instance(k) for k in request_keys]
-ch_after  = [ring_after.get_instance(k) for k in request_keys]
-
-displaced_modulo = np.mean(modulo_before != modulo_after)
-displaced_ch     = np.mean(np.array(ch_before) != np.array(ch_after))
-
-print(f"Modulo hashing: {displaced_modulo*100:.1f}% of requests re-routed")
-print(f"Consistent hash: {displaced_ch*100:.1f}% of requests re-routed")
-print(f"Consistent hashing displaces {displaced_modulo/displaced_ch:.1f}x fewer requests")`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`Modulo hashing: 90.9% of requests re-routed
-Consistent hash: 9.2% of requests re-routed
-Consistent hashing displaces 9.9x fewer requests`}
-      </CodeBlock>
-
-      <H3>4e — Cost-aware routing</H3>
-
-      <Prose>
-        Cost-aware routing estimates per-request service cost from prompt length (as a proxy) and uses that to score instances. The router picks the instance with the lowest expected completion time: current queue backlog plus cost of the new request.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# ── Cost-aware routing ──────────────────────────────────────────────────────
-# Estimate service cost from prompt length (tokens → seconds, rough linear fit)
-def estimate_cost(n_tokens):
-    return 0.0003 * n_tokens + 0.15    # intercept = 150ms fixed overhead
-
-def simulate_cost_aware(arrivals, service, prefix_tokens, n_instances=4):
-    queue_free  = np.zeros(n_instances)   # absolute time instance becomes free
-    queue_work  = np.zeros(n_instances)   # estimated cost-seconds in queue
-    latencies   = np.zeros(len(arrivals))
-
-    for i, (arr, svc) in enumerate(zip(arrivals, service)):
-        est = estimate_cost(int(prefix_tokens[i]))
-        # Score = max(0, remaining work) + estimated new request cost
-        scores = np.maximum(queue_free - arr, 0) + est
-        target = int(np.argmin(scores))
-
-        start  = max(arr, queue_free[target])
-        finish = start + svc
-        queue_free[target] = finish
-        latencies[i] = finish - arr
-
-    return latencies
-
-lat_cost = simulate_cost_aware(arrivals, service, prefix_tokens)
-print(f"Cost-aware   P50={np.percentile(lat_cost,50):.2f}s  P99={np.percentile(lat_cost,99):.2f}s")
-
-# ── Summary comparison ───────────────────────────────────────────────────────
-print()
-print(f"{'Algorithm':<16} {'P50':>8} {'P99':>8}")
-print("-" * 34)
-for name, lat in [("Round-robin", lat_rr), ("JSQ", lat_jsq),
-                  ("Cache-aware", lat_ca), ("Cost-aware", lat_cost)]:
-    print(f"{name:<16} {np.percentile(lat,50):>7.2f}s {np.percentile(lat,99):>7.2f}s")`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`Cost-aware   P50=3.51s  P99=22.18s
-
-Algorithm        P50      P99
-----------------------------------
-Round-robin    4.21s   47.83s
-JSQ            3.87s   31.14s
-Cache-aware    2.14s   29.67s
-Cost-aware     3.51s   22.18s`}
-      </CodeBlock>
-
-      <Prose>
-        The results illuminate a clear pattern. Cache-aware routing wins decisively on P50 — it eliminates the most expensive work (cold prefill) for the majority of requests that share a prefix. Cost-aware routing wins on P99 — it avoids piling long requests onto a single already-loaded instance. JSQ beats round-robin on both metrics but by a smaller margin than the cost-sensitive variants. A production router that combines cache-affinity scoring with cost-aware tie-breaking achieves both P50 and P99 benefits simultaneously.
-      </Prose>
-
-      {/* ======================================================================
-          5. PRODUCTION
-          ====================================================================== */}
-      <H2>5. Production implementation</H2>
-
-      <H3>NGINX with custom Lua routing</H3>
-
-      <Prose>
-        NGINX out of the box supports round-robin, least-connections, IP-hash, and generic hash as built-in directives. Generic hash enables prefix-aware routing: you define the hash key as an upstream directive, and NGINX consistent-hashes it to a backend. For LLM traffic, that key is typically a header value (<Code>X-Session-ID</Code>, <Code>X-Prefix-Hash</Code>) that the client or an upstream middleware populates. The configuration is a few lines, but the power comes from OpenResty — NGINX with the LuaJIT module — which lets you write arbitrary routing logic in Lua executed inline in the request pipeline, with access to the full NGINX shared memory dict for cross-worker state.
-      </Prose>
-
-      <CodeBlock language="nginx">
-{`# nginx.conf — prefix-aware routing with consistent hash
-upstream llm_pool {
-    consistent_hash $http_x_prefix_hash;   # route by prefix hash header
-    server gpu-01:8000;
-    server gpu-02:8000;
-    server gpu-03:8000;
-    server gpu-04:8000;
-    keepalive 64;
+      <MathBlock label="Mean service time of the mix">{"\\mathbb{E}[S]=0.3\\times 10+0.7\\times 0.5=3.35\\ \\text{s}."}</MathBlock>
+
+      <Prose>{"The spread is measured by the "}<strong>{"coefficient of variation"}</strong>{" "}<InlineMath>{"C_s"}</InlineMath>{", the standard deviation divided by the mean. Here "}<InlineMath>{"\\mathbb{E}[S^2]=0.3\\times 100+0.7\\times 0.25=30.175"}</InlineMath>{", the variance is "}<InlineMath>{"30.175-3.35^2=18.95"}</InlineMath>{", and "}<InlineMath>{"C_s=\\sqrt{18.95}/3.35\\approx 1.300"}</InlineMath>{"."}</Prose>
+
+      <Prose>{"For one first-come-first-served server with Poisson arrivals at utilisation "}<InlineMath>{"\\rho"}</InlineMath>{", the Pollaczek–Khinchine formula from the "}<a href={lesson('queueing-theory-for-llm-serving')}>{"queueing lesson"}</a>{" gives the mean wait before service:"}</Prose>
+
+      <MathBlock label="Pollaczek–Khinchine mean wait">{"W_q=\\frac{\\rho}{1-\\rho}\\cdot\\frac{1+C_s^2}{2}\\cdot\\mathbb{E}[S]."}</MathBlock>
+
+      <Prose>{"The middle factor is "}<InlineMath>{"(1+1.300^2)/2\\approx 1.344"}</InlineMath>{". At "}<InlineMath>{"\\rho=0.8"}</InlineMath>{" the wait is about 18.0 s, against 13.4 s for exponential service with the same mean. When arrivals are not Poisson, Kingman's approximation replaces the 1 with the arrivals' own squared coefficient of variation. Both formulas describe one server; for a pool of "}<InlineMath>{"c"}</InlineMath>{" servers sharing one queue, the Allen–Cunneen approximation applies the same variability factor to the M/M/c wait. A router does not remove this variability, but a poor one adds to it by putting long and short requests behind each other unevenly."}</Prose>
+
+      <Prose>{"These figures come from the first part of a short programme. Its other two parts are used in sections 4 and 10."}</Prose>
+
+      <Program file="routing_basics.py" />
+      <Output file="routing_basics.py.stdout.txt" />
+    </section>
+
+    <section>
+      <H2>{"4. Counting requests is not measuring work"}</H2>
+
+      <Prose>{"The most common load signal is a count: open connections in NGINX's "}<code>{"least_conn"}</code>{", active requests in Envoy's least-request balancer. With variable work, a count can point the wrong way. Two instances on one time axis show how."}</Prose>
+
+      <RrCountWork />
+
+      <Prose>{"A holds two requests and B four, so a counting router picks A. But A's two requests are long: 11.0 s of work against B's 2.6 s. The new request waits behind A's backlog and finishes at 12.2 s instead of 3.8 s. The third line of the programme output above reproduces this choice."}</Prose>
+
+      <Prose>{"Routing by work needs an estimate of each queued request's remaining work, and the estimate is the hard part. Prompt length is known at arrival; output length is not. A router can use the requested maximum tokens, a per-client average, or a learned predictor, and every choice will sometimes be wrong. The "}<a href={lesson('queueing-theory-for-llm-serving')}>{"queueing lesson's section 13"}</a>{" works through an exact-work oracle and shows how an estimation error can reverse its decision. In LLM engines a further correction applies: continuous batching runs many requests at once, so an instance's backlog is better measured in tokens of prefill and decode still to do than in a strict first-come-first-served sum. The simulation in section 8 keeps the simpler one-at-a-time model so the arithmetic stays visible."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"5. Sampling two instances instead of all of them"}</H2>
+
+      <Prose>{"Finding the least-loaded instance means asking every instance for its load on every request. With hundreds of instances and several routers, that is both expensive and stale by the time the answer arrives. A cheaper rule samples a few."}</Prose>
+
+      <RrTwoChoices />
+
+      <Prose>{"The rule is "}<strong>{"power of two choices"}</strong>{": draw two instances uniformly at random and send the request to the one with the shorter queue. It reads two load values per request instead of "}<InlineMath>{"n"}</InlineMath>{". Envoy's least-request balancer does this by default; NGINX offers it as "}<code>{"random two least_conn"}</code>{" and HAProxy as "}<code>{"balance random(2)"}</code>{"."}</Prose>
+
+      <Prose>{"Why should one extra sample help so much? Mitzenmacher's 2001 analysis of the "}<strong>{"supermarket model"}</strong>{" makes it precise. There are "}<InlineMath>{"n"}</InlineMath>{" servers; jobs arrive as a Poisson stream at total rate "}<InlineMath>{"\\lambda n"}</InlineMath>{" with "}<InlineMath>{"\\lambda<1"}</InlineMath>{"; each server takes exponential time with mean 1 per job; each job samples "}<InlineMath>{"d"}</InlineMath>{" servers and joins the shortest. Let "}<InlineMath>{"s_i"}</InlineMath>{" be the share of servers holding at least "}<InlineMath>{"i"}</InlineMath>{" jobs. As "}<InlineMath>{"n"}</InlineMath>{" grows, the equilibrium is"}</Prose>
+
+      <MathBlock label="Supermarket-model tail fractions">{"s_i=\\lambda^{i}\\ \\ (d=1),\\qquad s_i=\\lambda^{(d^{i}-1)/(d-1)}\\ \\ (d\\ge 2)."}</MathBlock>
+
+      <Prose>{"With random assignment each server is an independent M/M/1 queue and the tail shrinks geometrically: each extra job multiplies the share by "}<InlineMath>{"\\lambda"}</InlineMath>{". With two choices the exponent doubles at each step ("}<InlineMath>{"1,3,7,15,\\dots"}</InlineMath>{"), so the tail falls doubly exponentially. Intuitively, a job lands on a server with "}<InlineMath>{"i"}</InlineMath>{" or more jobs only if both samples have at least "}<InlineMath>{"i-1"}</InlineMath>{", which squares an already small probability. The same paper shows a third choice gains only a constant factor more. A static version of the effect is older: placing "}<InlineMath>{"n"}</InlineMath>{" balls into "}<InlineMath>{"n"}</InlineMath>{" bins one random choice at a time gives a maximum load near "}<InlineMath>{"\\ln n/\\ln\\ln n"}</InlineMath>{", while taking the emptier of "}<InlineMath>{"d\\ge 2"}</InlineMath>{" choices gives "}<InlineMath>{"\\ln\\ln n/\\ln d+\\Theta(1)"}</InlineMath>{" (Azar, Broder, Karlin and Upfal). Keep the two results apart: one is about the heaviest bin when nothing leaves, the other about queue-length shares in a system where jobs arrive and depart."}</Prose>
+
+      <Prose>{"Scanning all "}<InlineMath>{"n"}</InlineMath>{" servers is "}<strong>{"join the shortest queue"}</strong>{" (JSQ). For identical exponential servers with every queue length known, Winston (1977) showed that joining the shortest line is optimal in a strong sense, but JSQ is not described by the formula above, which is for fixed "}<InlineMath>{"d"}</InlineMath>{". The lab runs all three on the same seeded event sequence. Does two choices get most of the way from random to JSQ, and how does the answer change with the number of servers and the load?"}</Prose>
+
+      <RrChoicesLab />
+
+      <Prose>{"At the default 100 servers and load 0.9, random assignment leaves almost half the servers with six or more jobs, while two choices puts fewer than one in 300 there; the solid two-choices line follows its dashed large-"}<InlineMath>{"n"}</InlineMath>{" formula except in the rarest tail. JSQ is better again but needs the full scan. Move to 20 servers: two choices drifts above its formula, because the formula describes the limit of many servers. Lower the load to 0.5 and the gaps shrink, since most servers are idle anyway: mean times of about 1.96, 1.26 and 1.00. The simulations count jobs, not work; section 4's caution applies to each sampled comparison."}</Prose>
+
+      <Prose>{"The simulations share one small helper file, "}<code>{"routing_common.py"}</code>{": a seeded random generator, the 32-bit hash used for ring points and a percentile function. The labs on this page use the same recipes, which is why its numbers match the programmes. Keep it in the same folder as the programmes that import it."}</Prose>
+
+      <Program file="routing_common.py" />
+      <Program file="choices_sim.py" />
+      <Output file="choices_sim.py.stdout.txt" />
+    </section>
+
+    <section>
+      <H2>{"6. Sending a prompt back to where it is cached"}</H2>
+
+      <Prose>{"Load-based policies ignore which instance holds which prompt. The simplest affinity rule hashes a key derived from the prompt, for example a digest of the system prompt or a conversation ID, and takes it modulo the number of instances:"}</Prose>
+
+      <MathBlock label="Modulo assignment">{"\\text{instance}(k)=h(k)\\bmod N."}</MathBlock>
+
+      <Prose>{"Requests with the same key always meet the same instance, as long as "}<InlineMath>{"N"}</InlineMath>{" does not change. When an instance is added, almost every key changes instance: a key stays put only if "}<InlineMath>{"h\\bmod N=h\\bmod(N+1)"}</InlineMath>{", which for a uniform hash happens for about "}<InlineMath>{"1/(N+1)"}</InlineMath>{" of keys. Going from 4 to 5 instances therefore moves about 80% of keys, and every moved key arrives at an instance whose cache does not hold its prefix."}</Prose>
+
+      <Prose>{"A "}<strong>{"consistent-hash ring"}</strong>{" (Karger and colleagues, 1997) avoids this. Hash both instances and keys onto the same circle of "}<InlineMath>{"2^{32}"}</InlineMath>{" positions; a key belongs to the first instance point met walking clockwise from it. In the lab below, the outer arcs show which range each instance owns, the dots are keys coloured by their owner, and the white arc traces one key's clockwise walk. Here hue marks the instance."}</Prose>
+
+      <RrRingLab />
+
+      <Prose>{"Start with 4 points per instance and add E. Only the keys inside E's new arcs move, each to E; every other key keeps its owner and its cache. The share that moves is E's share of the ring, about one fifth in expectation. Now set one point per instance: E's single arc is short, so it takes only 7.5% of keys, and before E joins the busiest instance holds more than twice the mean. That is the problem "}<strong>{"virtual nodes"}</strong>{" solve: give each instance many points so its total share is a sum of many small arcs. With 64 points the busiest instance holds 1.17 times the mean in this sample, and with 256 points 1.05 times. Karger and colleagues show that a logarithmic number of points per instance suffices for balance with high probability; production defaults are larger (NGINX's consistent hash uses 160 points per unit of weight)."}</Prose>
+
+      <Prose>{"The programme reproduces the readout for every point count, and a bridge builds a ring the way ketama-style libraries do, using only "}<code>{"hashlib"}</code>{" and "}<code>{"bisect"}</code>{" from Python's standard library. Lookup is a binary search over the sorted points: with 4 instances × 160 points that is 640 points and about 10 comparisons."}</Prose>
+
+      <Program file="hash_ring.py" />
+      <Output file="hash_ring.py.stdout.txt" />
+      <Program file="ketama_bridge.py" />
+      <Output file="ketama_bridge.py.stdout.txt" />
+    </section>
+
+    <section>
+      <H2>{"7. Bounding the load that affinity can create"}</H2>
+
+      <Prose>{"A ring spreads "}<em>{"keys"}</em>{" evenly, not "}<em>{"traffic"}</em>{". If one system prompt carries half the requests, its single owner receives half the requests however many virtual nodes there are. "}<strong>{"Consistent hashing with bounded loads"}</strong>{" (Mirrokni, Thorup and Zadimoghaddam) caps every instance at "}<InlineMath>{"\\lceil c\\cdot m/n\\rceil"}</InlineMath>{" items, where "}<InlineMath>{"m"}</InlineMath>{" is the number of items (here, requests in flight including the new one), "}<InlineMath>{"n"}</InlineMath>{" the number of instances and "}<InlineMath>{"c>1"}</InlineMath>{" a balance factor. A key walks clockwise as before but skips any instance already at its cap."}</Prose>
+
+      <RrBoundedWalk />
+
+      <Prose>{"The cap makes the walk a trade. While the popular prompt's owner has room, every request goes there and hits the cache. When it fills, the overflow goes to the next instance on the ring, the same one each time, which soon caches the prompt too. A smaller "}<InlineMath>{"c"}</InlineMath>{" balances more tightly and moves more keys when instances change; the authors show the extra movement per change grows like "}<InlineMath>{"O(1/\\varepsilon^2)"}</InlineMath>{" for "}<InlineMath>{"c=1+\\varepsilon"}</InlineMath>{" with "}<InlineMath>{"\\varepsilon\\le 1"}</InlineMath>{". HAProxy implements this as "}<code>{"hash-balance-factor"}</code>{": 125 means no server may hold more than 1.25 times the average number of concurrent requests."}</Prose>
+
+      <Prose>{"The last line of "}<code>{"hash_ring.py"}</code>{"'s output applies the cap statically to the 10,000 keys with "}<InlineMath>{"c=1.25"}</InlineMath>{" and 16 points per instance. Before E joins, the busiest instance is already within the cap, so nothing changes; after, the cap binds at exactly 1.25 times the mean, at the price of moving 20.7% of keys rather than 16.7%."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="4-from-scratch-implementation" />
+      <Alias id="6-visual-walkthrough" />
+      <H2>{"8. Affinity against balance in one pool"}</H2>
+
+      <Prose>{"Now put the pieces into one simulation. Four instances each serve one request at a time and keep three of twelve system prompts resident, evicting the least recently used. A request whose prompt is resident when it starts needs 0.1 s of prefill instead of 1.6 s; decoding averages 0.6 s. All five policies see the same seeded arrival trace. The one cost-aware policy scores each instance as"}</Prose>
+
+      <MathBlock label="Least estimated finish time">{"i^*=\\arg\\min_i\\left(\\widehat{q}_i+\\widehat{s}_i(r)\\right),"}</MathBlock>
+
+      <Prose>{"where "}<InlineMath>{"\\widehat{q}_i"}</InlineMath>{" is the router's estimate of the work already queued at instance "}<InlineMath>{"i"}</InlineMath>{" and "}<InlineMath>{"\\widehat{s}_i(r)"}</InlineMath>{" is the request's estimated service "}<em>{"on that instance"}</em>{": short if the prompt is resident there or already queued to arrive there, long otherwise. The subscript matters: if the service estimate were the same for every instance, it would add a constant to every score and the rule would reduce to routing by queued work alone. Estimates use the mean output length, so they are wrong for every individual request."}</Prose>
+
+      <Prose>{"The lab asks one question: as one prompt becomes popular and the pool gets busier, which policies keep both the hit rate and the tail latency under control? The upper drawing shows, for the chosen policy, how much of the run each instance was busy and which prompts it held at the end, with amber P0 as the popular prompt. Hue marks the system prompt here, as in section 2. The lower drawing compares all five policies at the current settings; its P99 scale is logarithmic because overloaded runs reach hundreds of seconds."}</Prose>
+
+      <RrAffinityLab />
+
+      <Prose>{"At the default 3 requests per second with half the traffic on P0, the prefix-hash policy has the best hit rate, about 91%, and by far the worst tail: P0's owner receives 63% of all requests and is busy for the whole run, so its queue never empties. Round robin and fewest requests balance the counts but keep only about half the prompts resident, so every instance does too much prefill; three or four instances run at about 100% busy and their queues grow all run. Bounded hashing keeps most of the affinity and spills P0 mainly to one neighbour. The cost-aware rule gets a high hit rate and the shortest tail because it reads both signals at once."}</Prose>
+
+      <Prose>{"Now vary one thing at a time. Lower the rate to 2: the count-based policies recover and prefix hashing still overloads. Set the popular share to 0: there is no hot prompt, yet prefix hashing still overloads one instance, because twelve keys on a four-instance ring do not split evenly (section 6 measured the same effect with few points). With bounded hashing selected, move "}<InlineMath>{"c"}</InlineMath>{" to 1.00 and then to 2.00: at 1.00 the hit rate drops to about 59% and every instance does more prefill; at 2.00 it rises to about 84% while one instance takes 40% of the requests. The tail is shortest between the two. The constants are chosen to make the trade-off visible, so read the shape of the comparison, not the seconds."}</Prose>
+
+      <Program file="routing_sim.py" />
+      <Output file="routing_sim.py.stdout.txt" />
+
+      <Prose>{"The programme's second block shows a case to remember. With only 10% of traffic on P0, round robin's hit rate falls to 25% and the pool collapses, while bounded hashing and least finish time keep the 99th percentile under 20 s at the same rate; plain prefix hashing does not (173.7 s). Even modest prefix reuse changes the capacity of the pool, which is why cache-aware picking matters more as prompts grow."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="5-production-implementation" />
+      <Alias id="7-decision-matrix" />
+      <H2>{"9. The same policies in ordinary proxies and LLM routers"}</H2>
+
+      <Prose>{"General-purpose proxies implement the hashing and sampling rules above. The three configurations below are written against each product's documentation as read on 8 December 2026. They were not run here, because NGINX, HAProxy and Envoy are not installed on the machine that produced this lesson; check them with "}<code>{"nginx -t"}</code>{", "}<code>{"haproxy -c -f"}</code>{" or "}<code>{"envoy --mode validate"}</code>{" before use. Each assumes the client or gateway sets an "}<code>{"X-Prefix-Key"}</code>{" header, for example a digest of the system prompt."}</Prose>
+
+      <Program file="configs/nginx-prefix-hash.conf" language="nginx" />
+
+      <Prose>{"In open-source NGINX, "}<code>{"hash $http_x_prefix_key consistent;"}</code>{" selects the ketama ring. Without "}<code>{"consistent"}</code>{", the same directive is modulo hashing and remaps most keys when a server is added or removed. Active health checks are a commercial NGINX feature; the open-source server marks a server failed passively, after "}<code>{"max_fails"}</code>{" errors within "}<code>{"fail_timeout"}</code>{"."}</Prose>
+
+      <Program file="configs/haproxy-bounded-hash.cfg" language="text" />
+
+      <Prose>{"HAProxy combines a header hash, the consistent ring and the bounded-load factor from section 7, and probes each server's health endpoint every 2 s. If the header is absent, "}<code>{"balance hdr"}</code>{" falls back to round robin."}</Prose>
+
+      <Program file="configs/envoy-ring-hash.yaml" language="yaml" />
+
+      <Prose>{"In Envoy, choosing "}<code>{"RING_HASH"}</code>{" on the cluster is not enough: the route must supply a "}<code>{"hash_policy"}</code>{" naming what to hash. Envoy's Maglev balancer is a faster table-based alternative that, by Envoy's documentation, moves roughly twice as many keys as the ring when hosts are removed."}</Prose>
+
+      <Prose>{"LLM-specific routers add the signals a generic proxy cannot see. Their documented behaviour, as of 8 December 2026:"}</Prose>
+
+      <ul>
+        <li>{"The "}<strong>{"vLLM Router"}</strong>{" (released December 2025, written in Rust and forked from SGLang's gateway) offers consistent hashing on a session or user key, power of two, round robin and random. Its announcement reports, for Llama 3.1 8B with 8 prefill and 8 decode pods, about 25% more requests per second than llm-d and about twice the throughput of the Kubernetes round-robin balancer."}</li>
+        <li>{"The "}<strong>{"SGLang Model Gateway"}</strong>{"'s "}<code>{"cache_aware"}</code>{" policy keeps a radix tree of each worker's cached prefixes from the KV-cache events workers publish, sends a request to the worker with the longest cached match, and falls back to power of two when no worker matches or the preferred one is at its admission limit; a balanced mode moves away from a much more loaded preferred worker."}</li>
+        <li>{"NVIDIA "}<strong>{"Dynamo"}</strong>{"'s KV router scores each worker as "}<code>{"overlap_score_weight × prefill_blocks + decode_blocks"}</code>{" and picks the lowest: blocks still to prefill there (fewer if the prefix is cached) plus the decode load it already carries. This is the least-finish-time rule of section 8 with a tunable weight."}</li>
+        <li>{"The Kubernetes "}<strong>{"Gateway API Inference Extension"}</strong>{" defines an "}<code>{"InferencePool"}</code>{" of model servers and an endpoint picker that chooses a pod per request from server metrics such as prefix-cache status and loaded LoRA adapters."}</li>
+      </ul>
+
+      <Prose>{"These systems differ in where the cache map comes from (events pushed by engines, or an approximate tree built by the router from prompts it has sent) and how they weigh it against load, but each is a version of the score in section 8."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="8-what-scales-and-what-doesnt" />
+      <Alias id="9-failure-modes-and-gotchas" />
+      <H2>{"10. Keeping the router's view current"}</H2>
+
+      <Prose>{"Every policy above acts on a picture of the pool: which instances exist, which are healthy, how loaded they are, what they cache. Most production incidents involve that picture being wrong. Follow one instance through a planned removal."}</Prose>
+
+      <RrDrainTimeline />
+
+      <Prose>{"Three mechanisms are visible. A "}<strong>{"readiness check"}</strong>{" tells the balancer whether to send new work; it should fail as soon as draining starts. vLLM's documentation separates "}<code>{"/health"}</code>{", which checks that the server and engine processes are alive, from "}<code>{"/health_generate"}</code>{", which returns 200 only when the server can serve generation and is the one it recommends for readiness. A check that only proves the HTTP port is open will keep a hung engine in rotation. The "}<strong>{"stale window"}</strong>{" is the time between the instance becoming unready and the balancer acting on it: at most the probe interval times the failure threshold, plus any delay in propagating the change. In Kubernetes, a failing readiness probe removes the pod from the Service's endpoints, and a terminating pod gets a grace period, 30 s by default, before it is killed. "}<strong>{"Draining"}</strong>{" means finishing in-flight streams inside that period; a generation longer than the grace period is cut off."}</Prose>
+
+      <Prose>{"Failures also feed back into load through "}<strong>{"retries"}</strong>{". If each attempt fails independently with probability "}<InlineMath>{"p"}</InlineMath>{" and a client retries up to "}<InlineMath>{"r"}</InlineMath>{" times, each request makes"}</Prose>
+
+      <MathBlock label="Expected attempts with retries">{"1+p+p^2+\\dots+p^{r}=\\frac{1-p^{r+1}}{1-p}"}</MathBlock>
+
+      <Prose>{"attempts on average. The last lines of "}<code>{"routing_basics.py"}</code>{"'s output evaluate it: with three retries, a 10% failure rate adds 11% more attempts, but at 50% the pool receives 1.875 times its normal traffic and at 90% about 3.4 times, exactly when it is least able to absorb it. Retry budgets (a cap on retries as a fraction of traffic), exponential backoff with jitter, and routing retries away from the instance that failed keep this loop from closing."}</Prose>
+
+      <Prose>{"The remaining failure modes are the earlier sections seen from the incident side:"}</Prose>
+
+      <ul>
+        <li><strong>{"Pinning to a dead instance."}</strong>{" Affinity must remove an unhealthy owner from the ring so its keys walk on to the next instance. The cost is one cold prefill per moved prompt; the alternative is errors."}</li>
+        <li><strong>{"One hot key."}</strong>{" A popular prompt overloads its owner however good the hash is. Bound the load (section 7) or score finish time (section 8)."}</li>
+        <li><strong>{"IP hashing behind NAT."}</strong>{" Many clients behind one address all land on one backend (section 1). Hash an application key at L7 instead."}</li>
+        <li><strong>{"Counting connections for streams."}</strong>{" One HTTP/2 connection can carry many long streams, and one long generation can hold KV memory for minutes. Use requests in flight or, better, outstanding tokens."}</li>
+        <li><strong>{"Unbounded queues."}</strong>{" Behind 500 queued requests of about 2 s each, the last waits over 16 minutes; its client has timed out and retried long before. Reject early with HTTP 429 and a "}<code>{"Retry-After"}</code>{" header when the estimated wait exceeds the target; "}<a href={lesson('rate-limiting-quota-management-fairness')}>{"Rate Limiting & Fairness"}</a>{" develops admission control."}</li>
+        <li><strong>{"Stale load and cache views."}</strong>{" Load and cache reports age between updates. Several routers reading the same stale report can all pick the same \"idle\" instance at once; sampling two choices, or adding the router's own recent assignments to the reported load, reduces that herding."}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
+      <Alias id="11-self-check-exercises" />
+      <H2>{"11. Practice"}</H2>
+
+      <Prose>{"Each task changes the numbers or the setting of an example in the lesson. Attempt it before opening the hint, and the hint before the solution."}</Prose>
+
+      <section className="rr-practice" data-lesson-exercise>
+        <H3>{"1. Price the variability of a different mix"}</H3>
+        <Prose>{"A single instance receives Poisson arrivals: 20% of requests need 8 s of service and 80% need 0.4 s. At utilisation 0.7, find the mean service time, "}<InlineMath>{"C_s"}</InlineMath>{", the variability factor and the mean wait. Compare with exponential service of the same mean."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Compute "}<InlineMath>{"\\mathbb{E}[S]"}</InlineMath>{" and "}<InlineMath>{"\\mathbb{E}[S^2]"}</InlineMath>{" from the two-point mix, subtract to get the variance, then use the Pollaczek–Khinchine formula from section 3."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"The mean is "}<InlineMath>{"0.2\\times 8+0.8\\times 0.4=1.92"}</InlineMath>{" s. The second moment is "}<InlineMath>{"0.2\\times 64+0.8\\times 0.16=12.928"}</InlineMath>{", so the variance is "}<InlineMath>{"12.928-1.92^2=9.2416"}</InlineMath>{" and "}<InlineMath>{"C_s=3.04/1.92\\approx 1.583"}</InlineMath>{". The factor is "}<InlineMath>{"(1+1.583^2)/2\\approx 1.753"}</InlineMath>{". The wait is "}<InlineMath>{"\\tfrac{0.7}{0.3}\\times 1.753\\times 1.92\\approx 7.86"}</InlineMath>{" s, against "}<InlineMath>{"\\tfrac{0.7}{0.3}\\times 1.92=4.48"}</InlineMath>{" s for exponential service. The rarer long requests make this mix more variable than section 3's, even though its mean is smaller. You can check the numbers by calling "}<code>{"mix_variability(0.2, 8.0, 0.4)"}</code>{" and "}<code>{"mg1_wait"}</code>{" from "}<code>{"routing_basics.py"}</code>{"."}</Prose></details>
+      </section>
+
+      <section className="rr-practice" data-lesson-exercise>
+        <H3>{"2. When does round robin beat counting?"}</H3>
+        <Prose>{"Instance A has one request with 9.0 s of work left. Instance B has three requests with 0.4 s each. Three new requests of 1.0 s arrive at time 0, one after another, and each router updates its view after every assignment. Find the latest finish time among the three new requests under (a) fewest requests, ties to A; (b) round robin starting at B; (c) least queued work. Explain the ranking."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Track the request counts and the queued work after each of the three assignments. A new request's finish time is the work queued ahead of it plus its own 1.0 s."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"(a) Counts start at 1 against 3. The first new request goes to A (now 2 against 3), the second to A (3 against 3), the third ties and goes to A again. They finish at 10.0, 11.0 and 12.0 s; the latest is 12.0 s. (b) Round robin sends the first to B (finishing at 1.2 + 1.0 = 2.2 s), the second to A (10.0 s) and the third to B (3.2 s); the latest is 10.0 s. (c) Queued work is 9.0 against 1.2, so all three go to B and finish at 2.2, 3.2 and 4.2 s. Counting is worst here because A's single request hides 9 s of work behind a count of 1, and the counter keeps choosing A as its count rises only slowly. Round robin is not clever; it simply avoids sending everything to the instance that looks short. In production, look for a weak or negative correlation between the count an instance had when a request was routed there and that request's measured wait."}</Prose></details>
+      </section>
+
+      <section className="rr-practice" data-lesson-exercise>
+        <H3>{"3. Read the supermarket formula at a new load"}</H3>
+        <Prose>{"In the large-"}<InlineMath>{"n"}</InlineMath>{" supermarket model at "}<InlineMath>{"\\lambda=0.72"}</InlineMath>{", find the share of servers with at least 3 and at least 4 jobs under random assignment and under two choices. The paper's expected time in the system for "}<InlineMath>{"d\\ge 2"}</InlineMath>{" is "}<InlineMath>{"\\sum_{i\\ge 1}\\lambda^{(d^i-d)/(d-1)}"}</InlineMath>{"; evaluate it for "}<InlineMath>{"d=2"}</InlineMath>{" and compare with random assignment. Then say why it would be wrong to quote an "}<InlineMath>{"O(\\log\\log n)"}</InlineMath>{" maximum-load result for JSQ."}</Prose>
+        <details><summary>Hint</summary><Prose>{"For two choices the exponents of "}<InlineMath>{"\\lambda"}</InlineMath>{" in "}<InlineMath>{"s_i"}</InlineMath>{" are "}<InlineMath>{"2^i-1"}</InlineMath>{" and in the time sum "}<InlineMath>{"2^i-2"}</InlineMath>{". Random assignment makes each server an M/M/1 queue with mean time "}<InlineMath>{"1/(1-\\lambda)"}</InlineMath>{"."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Random: "}<InlineMath>{"s_3=0.72^3\\approx 0.373"}</InlineMath>{" and "}<InlineMath>{"s_4=0.72^4\\approx 0.269"}</InlineMath>{". Two choices: "}<InlineMath>{"s_3=0.72^7\\approx 0.100"}</InlineMath>{" and "}<InlineMath>{"s_4=0.72^{15}\\approx 0.0072"}</InlineMath>{". The time sum is "}<InlineMath>{"1+0.72^2+0.72^6+0.72^{14}+\\dots\\approx 1+0.518+0.139+0.010\\approx 1.67"}</InlineMath>{", against "}<InlineMath>{"1/0.28\\approx 3.57"}</InlineMath>{" for random assignment. The "}<InlineMath>{"\\ln\\ln n"}</InlineMath>{" maximum-load result belongs to the static balls-into-bins process with "}<InlineMath>{"d\\ge 2"}</InlineMath>{" sampled bins, and the doubly exponential tail to the dynamic supermarket model with fixed "}<InlineMath>{"d"}</InlineMath>{". JSQ samples all "}<InlineMath>{"n"}</InlineMath>{" servers, so neither result describes it; it has its own optimality result for identical exponential servers."}</Prose></details>
+      </section>
+
+      <section className="rr-practice" data-lesson-exercise>
+        <H3>{"4. Choose virtual nodes for a larger pool"}</H3>
+        <Prose>{"A pool has 30 instances and you may give each 8, 128 or 2,048 ring points. For each choice, what fraction of keys do you expect to move when a 31st instance joins? How does the spread of keys across instances change? How many points does the ring hold, roughly how much memory is that at 8 bytes per point, and how many comparisons does a lookup take? A colleague says Redis Cluster proves 150–200 virtual nodes is the standard; what is wrong with that argument?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"The new instance takes over its own arcs and nothing else. Lookup is a binary search over sorted points."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"In expectation the new instance takes "}<InlineMath>{"1/31\\approx 3.2\\%"}</InlineMath>{" of keys whatever the point count, and only those keys move; more points make the realised share closer to 3.2% rather than changing its expectation. The spread narrows as points grow: with 8 points the busiest instance can hold well over the mean (section 6's lab shows 1.5 times with 4 points), with 2,048 it is close to even. Memory: 240 points (about 2 KB), 3,840 points (about 30 KB) and 61,440 points (about 480 KB); lookups take about 8, 12 and 16 comparisons. All are cheap, so choose by balance, and remember that balance of keys is not balance of traffic. Redis Cluster does not use a virtual-node ring at all: it maps keys to 16,384 fixed hash slots and assigns slots to nodes, so it says nothing about ring point counts."}</Prose></details>
+      </section>
+
+      <section className="rr-practice" data-lesson-exercise>
+        <H3>{"5. Diagnose a dashboard"}</H3>
+        <Prose>{"A fleet reports 58% average GPU busy time, median latency 1.8 s, 99th-percentile latency 120 s against a 25 s target, requests in flight per instance ranging from 0 to 52, and an 81% prefix-cache hit rate. The router hashes a tenant ID onto a consistent ring. Name the failure, the evidence for it, and two fixes with their costs."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Which signals say the pool has spare capacity, and which say some instances do not?"}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"This is a hot spot created by affinity. Average busy time and the median are fine, so the pool has capacity; the tail and the 0-to-52 spread say a few instances are overloaded while others idle. The high hit rate is consistent with requests reliably reaching their tenant's owner, which is exactly what concentrates a large tenant's traffic. Fix 1: bounded loads, for example HAProxy's hash-balance-factor at 125–150, so overflow walks to the next instance; cost: a lower hit rate while the neighbour warms up, and more key movement when instances change. Fix 2: score each candidate by estimated finish time, combining cache match and queued work; cost: the router needs fresh load and cache signals and an output-length estimate. A finer key (system-prompt digest rather than tenant) can also spread a tenant that uses several prompts. Check the result on the tail and the per-instance spread, not on the hit rate alone."}</Prose></details>
+      </section>
+
+      <section className="rr-practice" data-lesson-exercise>
+        <H3>{"6. Design routing for mixed traffic"}</H3>
+        <Prose>{"A service receives 70% interactive chat (short turns, per-tenant system prompts of about 1,500 tokens, many concurrent conversations) and 30% offline document jobs (20,000–60,000-token prompts, no shared prefixes, no latency target beyond finishing within an hour). Design the routing so chat keeps a low 99th percentile and the document jobs still finish. Give criteria a reviewer can check."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Decide first where the two classes are separated (which layer from section 1), then pick an instance policy for each class from what helps it: shared prefixes or not, latency target or not."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Example design: separate the classes at the L7 gateway by path or a client header. Chat goes to a pool with a cache-aware picker: bounded consistent hashing on a system-prompt digest, or a least-finish-time score, so shared prompts stay resident without one tenant overloading its owner. Document jobs have no reusable prefix, so affinity gains nothing; route them by estimated queued work (prompt tokens are known) to a separate pool, or to the shared pool at lower scheduler priority with a cap on how many may run at once, so a 60,000-token prefill cannot sit in front of chat turns. Put a queue with admission control in front of the document pool so bursts wait there rather than in front of chat. Criteria: the chat 99th percentile meets its target with document load at its peak; document jobs complete within the hour; a chat instance's prompt hit rate stays high without any instance staying fully busy; removing one instance moves only that instance's keys. Other designs, such as one pool with strict priorities, are valid if they meet the same criteria."}</Prose></details>
+      </section>
+
+      <section className="rr-practice" data-lesson-exercise>
+        <H3>{"7. Implement bounded loads on a different pool"}</H3>
+        <Prose>{"Copy "}<code>{"hash_ring.py"}</code>{" and its "}<code>{"routing_common.py"}</code>{". Use 12,000 keys named "}<code>{"doc-00000"}</code>{" to "}<code>{"doc-11999"}</code>{", instances A–F, 32 points per instance, and add instance G. Report the busiest instance's load divided by the mean before and after G joins, and the share of keys that move, first for the plain ring and then with a load bound "}<InlineMath>{"c=1.10"}</InlineMath>{". Success criteria: the bounded busiest-to-mean ratio never exceeds the cap divided by the mean, every key is placed, and all your numbers come from your run."}</Prose>
+        <details><summary>Hint</summary><Prose>{"The functions "}<code>{"Ring"}</code>{", "}<code>{"bounded_assign"}</code>{", "}<code>{"moved"}</code>{" and "}<code>{"peak_to_mean"}</code>{" already exist; only the keys, instance names, point count and "}<InlineMath>{"c"}</InlineMath>{" change. Compute the cap with integers, as the programme does, so "}<InlineMath>{"1.10\\times 12000/6"}</InlineMath>{" is exactly 2,200 and not rounded up to 2,201."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"A Python 3.12 run gives these values. Plain ring: busiest-to-mean 1.2785 with six instances (2,557 keys against a mean of 2,000; the programme's three-decimal format prints 1.278) and 1.361 with seven; 12.9% of keys move, all to G. Bounded with "}<InlineMath>{"c=1.10"}</InlineMath>{": the caps are 2,200 and 1,886 keys; the ratios are 1.100 and 1.100 (1,886 against a mean of 1,714.3); 16.0% of keys move. The bound removes the 36% excess at the cost of about three more percentage points of movement, because overflowing keys now depend on which instances are full. If your cap came out as 2,201 and your ratio as 1.1005, you computed "}<InlineMath>{"\\lceil 1.1\\times 12000/6\\rceil"}</InlineMath>{" in floating point: the product is 2,200.0000000000005."}</Prose></details>
+      </section>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="further-learning">
+      <H2>{"Further learning"}</H2>
+      <ul>
+        <li><a href="https://research.google/blog/consistent-hashing-with-bounded-loads/">{"Google Research blog: Consistent Hashing with Bounded Loads"}</a>{" (Mirrokni and Zadimoghaddam, April 2017). A short, illustrated explanation of the bounded walk in section 7 and its deployment in Cloud Pub/Sub and, via Vimeo, in HAProxy. Read after section 7."}</li>
+        <li><a href="https://www.eecs.harvard.edu/~michaelm/postscripts/tpds2001.pdf">{"Mitzenmacher, The Power of Two Choices in Randomized Load Balancing"}</a>{" (IEEE TPDS, 2001). Sections 1–2 derive the supermarket-model equations and fixed point used in section 5; the simulations in its later sections compare finite systems with the limit, as the lab does. Needs comfort with differential equations."}</li>
+        <li><a href="https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers">{"Envoy: supported load balancers"}</a>{". A concise practitioner's tour of weighted least request (power of two), ring hash and Maglev, with the trade-offs between the last two. Useful alongside section 9."}</li>
+        <li><a href="https://docs.nvidia.com/dynamo/v1.0.2/components/router/routing-concepts">{"NVIDIA Dynamo: routing concepts"}</a>{". How a production KV-aware router turns cached blocks and active decode load into one cost, and how its weight shifts the balance between time to first token and inter-token latency. Read after section 8's lab."}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="references">
+      <Alias id="10-primary-sources" />
+      <H2>{"Technical references"}</H2>
+      <Prose>{"All pages were read on 8 December 2026 unless a version is named."}</Prose>
+      <ul>
+        <li>{"Karger, Lehman, Leighton, Panigrahy, Levine and Lewin, “Consistent Hashing and Random Trees”, STOC 1997, "}<a href="https://doi.org/10.1145/258533.258660">{"doi:10.1145/258533.258660"}</a>{": the ring, virtual copies and minimal movement on membership change (section 6)."}</li>
+        <li>{"Mirrokni, Thorup and Zadimoghaddam, "}<a href="https://arxiv.org/abs/1608.01350">{"Consistent Hashing with Bounded Loads"}</a>{" (arXiv 1608.01350, v3 2017): the cap "}<InlineMath>{"\\lceil cm/n\\rceil"}</InlineMath>{" and the "}<InlineMath>{"O(1/\\varepsilon^2)"}</InlineMath>{" movement factor for "}<InlineMath>{"\\varepsilon\\le 1"}</InlineMath>{" (section 7)."}</li>
+        <li>{"Mitzenmacher, “The Power of Two Choices in Randomized Load Balancing”, IEEE TPDS 12(10), 2001: supermarket model, Lemma 2 fixed point "}<InlineMath>{"s_i=\\lambda^{(d^i-1)/(d-1)}"}</InlineMath>{" and Theorem 1's expected time (section 5)."}</li>
+        <li>{"Winston, “Optimality of the Shortest Line Discipline”, Journal of Applied Probability 14(1), 1977, "}<a href="https://doi.org/10.1017/s0021900200104772">{"doi:10.1017/s0021900200104772"}</a>{": joining the shortest queue for identical exponential servers (section 5); read at the abstract level."}</li>
+        <li>{"Azar, Broder, Karlin and Upfal, “Balanced Allocations”, STOC 1994 and SIAM J. Computing 1999: maximum load "}<InlineMath>{"\\ln\\ln n/\\ln d+\\Theta(1)"}</InlineMath>{" with "}<InlineMath>{"d\\ge 2"}</InlineMath>{" choices; the statement as summarised in "}<a href="https://en.wikipedia.org/wiki/Balls_into_bins_problem">{"the balls-into-bins article"}</a>{"."}</li>
+        <li><a href="https://nginx.org/en/docs/http/ngx_http_upstream_module.html">{"NGINX upstream module"}</a>{": "}<code>{"hash … consistent"}</code>{" (ketama), "}<code>{"least_conn"}</code>{", "}<code>{"random two"}</code>{", "}<code>{"max_fails"}</code>{"/"}<wbr />{"fail_timeout; and the "}<a href="https://github.com/nginx/nginx/blob/master/src/http/modules/ngx_http_upstream_hash_module.c">{"hash module source"}</a>{" for 160 CRC32 points per unit of weight."}</li>
+        <li><a href="https://docs.haproxy.org/3.0/configuration.html">{"HAProxy 3.0 configuration manual"}</a>{": "}<code>{"balance hdr()"}</code>{", "}<code>{"random(<draws>)"}</code>{", "}<code>{"hash-type consistent"}</code>{" and "}<code>{"hash-balance-factor"}</code>{"."}</li>
+        <li><a href="https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers">{"Envoy load balancers"}</a>{": least request with two choices by default, ring hash needing a route hash policy, Maglev's 65,537-entry table and its larger disruption."}</li>
+        <li><a href="https://vllm.ai/blog/2025-12-13-vllm-router-release">{"vLLM Router release"}</a>{" (13 December 2025): policies and the benchmark settings quoted in section 9."}</li>
+        <li><a href="https://docs.sglang.io/advanced_features/sgl_model_gateway.html">{"SGLang Model Gateway"}</a>{": "}<code>{"cache_aware"}</code>{", "}<code>{"power_of_two"}</code>{", "}<code>{"round_robin"}</code>{" and "}<code>{"random"}</code>{" policies."}</li>
+        <li><a href="https://docs.nvidia.com/dynamo/v1.0.2/components/router/routing-concepts">{"NVIDIA Dynamo 1.0.2 routing concepts"}</a>{": the KV router cost function."}</li>
+        <li><a href="https://gateway-api-inference-extension.sigs.k8s.io/">{"Gateway API Inference Extension"}</a>{": InferencePool and the endpoint picker."}</li>
+        <li><a href="https://docs.vllm.ai/en/latest/serving/online_serving/">{"vLLM online serving"}</a>{": "}<code>{"/health"}</code>{" for liveness and "}<code>{"/health_generate"}</code>{" for readiness."}</li>
+        <li><a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">{"Kubernetes pod lifecycle"}</a>{": readiness-probe removal from EndpointSlices and the 30 s default grace period."}</li>
+      </ul>
+      <Prose>{"Runnable files: "}<a href={CODE + 'README.md'} download>{"README.md"}</a>{" explains how to run them and "}<a href={CODE + 'data-provenance.md'} download>{"data-provenance.md"}</a>{" describes the synthetic inputs. The programmes are "}<code>{"routing_common.py"}</code>{", "}<code>{"routing_basics.py"}</code>{", "}<code>{"choices_sim.py"}</code>{", "}<code>{"hash_ring.py"}</code>{", "}<code>{"ketama_bridge.py"}</code>{" and "}<code>{"routing_sim.py"}</code>{"; each "}<code>{".stdout.txt"}</code>{" file is the saved output of a run with Python 3.12.8 and only the standard library."}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="readiness">
+      <H2>{"Ready to continue"}</H2>
+      <Prose>{"In brief: routing happens at several layers, and the instance picker is where LLM-specific knowledge pays. Counts misjudge variable work; sampling two instances captures most of the benefit of scanning all of them; a consistent-hash ring keeps prompts where their caches are when the pool changes; a load bound or a finish-time score stops affinity from creating hot spots; and none of it works if health and load signals are stale."}</Prose>
+      <Prose>{"You are ready to move on if you can, without the page: trace which instance a request reaches under four policies given queues and cache contents; explain why two choices beats one by far more than three beats two; predict how many keys move when an instance joins a ring or a modulo table; reproduce a bounded-load placement in code; and read a latency dashboard for signs of affinity hot spots or stale health views."}</Prose>
+      <Prose>{"Next, "}<a href={lesson('autoscaling-gpu-resource-management')}>{"Autoscaling & GPU Resource Management"}</a>{" changes the number of instances over time: every scale-up and scale-down is a ring membership change, and the drain timeline of section 10 becomes routine."}</Prose>
+    </section>
+  </div>;
 }
 
-server {
-    location /v1/ {
-        access_by_lua_file /etc/nginx/lua/cost_check.lua;   # admission gate
-        proxy_pass http://llm_pool;
-        proxy_read_timeout 600s;    # LLM inference can take minutes
-    }
-}`}
-      </CodeBlock>
-
-      <CodeBlock language="lua">
-{`-- cost_check.lua: reject requests if estimated queue time > SLA threshold
-local shared_state = ngx.shared.queue_state
-local instance_id  = ngx.var.upstream_addr
-local queue_depth  = shared_state:get("depth:" .. instance_id) or 0
-local prompt_len   = tonumber(ngx.req.get_headers()["x-prompt-tokens"] or "512")
-local est_cost     = 0.0003 * prompt_len + 0.15
-local est_wait     = queue_depth + est_cost
-
-local SLA_THRESHOLD = 30  -- seconds
-if est_wait > SLA_THRESHOLD then
-    ngx.status = 429
-    ngx.header["Retry-After"] = math.ceil(queue_depth)
-    ngx.say('{"error":"queue_full","retry_after":' .. math.ceil(queue_depth) .. '}')
-    ngx.exit(429)
-end`}
-      </CodeBlock>
-
-      <H3>Envoy proxy</H3>
-
-      <Prose>
-        Envoy is the standard L7 proxy for Kubernetes-native LLM serving. It supports ring-hash load balancing natively: you configure <Code>ring_hash_lb_config</Code> on the cluster with a hash policy pointing at a header, and Envoy performs consistent hashing across the endpoint set using virtual nodes. The ring-hash policy automatically handles endpoint health: when a backend goes unhealthy, Envoy re-routes its ring segment to the next healthy node in the ring with the same minimal-disruption property as the simulated ring above. Envoy's <Code>least_request</Code> policy implements the power-of-two choices variant: it randomly samples two backends and routes to the one with fewer active requests. This is the production implementation of the JSQ intuition — cheaper than true JSQ (no global state required) and empirically within a few percent of optimal for most traffic shapes.
-      </Prose>
-
-      <CodeBlock language="yaml">
-{`# Envoy cluster config — ring-hash for prefix-aware LLM routing
-clusters:
-  - name: llm_inference_pool
-    connect_timeout: 2s
-    lb_policy: RING_HASH
-    ring_hash_lb_config:
-      minimum_ring_size: 1024
-      maximum_ring_size: 8192
-    load_assignment:
-      cluster_name: llm_inference_pool
-      endpoints:
-        - lb_endpoints:
-          - endpoint:
-              address:
-                socket_address: { address: gpu-01, port_value: 8000 }
-          - endpoint:
-              address:
-                socket_address: { address: gpu-02, port_value: 8000 }
-    # Hash policy: route by X-Prefix-Hash header
-    # Set in Envoy route config upstream
-    health_checks:
-      - timeout: 2s
-        interval: 10s
-        http_health_check:
-          path: /health`}
-      </CodeBlock>
-
-      <H3>gRPC load balancing</H3>
-
-      <Prose>
-        gRPC connections are long-lived and multiplexed. A single TCP connection carries many RPC streams, which means connection-level load balancing (L4) gives no visibility into individual request load. gRPC defines two standard balancing approaches: proxy-side balancing (the proxy terminates gRPC and load-balances at the stream level, what Envoy does natively via HTTP/2 stream routing) and client-side balancing (the gRPC client library holds multiple connections and picks a backend per call). For LLM serving, proxy-side balancing is standard because it keeps routing logic out of the client and centralizes cache-affinity decisions. The pathology to watch is head-of-line blocking: a long-running gRPC stream to one backend does not consume a connection slot that would otherwise be available for other requests, but it does occupy a KV cache slot on that backend for its full duration.
-      </Prose>
-
-      <H3>vLLM production stack</H3>
-
-      <Prose>
-        vLLM's production router (released December 2025) is a standalone service that sits between the API gateway and the inference worker pool. It exposes prefix-cache-aware routing and prefill/decode disaggregation routing as first-class features. The router maintains a soft view of each instance's cache state via heartbeats — workers publish a Bloom filter of their cached prefix hashes every few seconds — and uses those Bloom filters to score routing candidates. A request is scored against each candidate instance: the score is the estimated cache hit probability (derived from Bloom filter membership) weighted against the instance's current queue depth. The router picks the highest-scoring eligible instance. Reported throughput from vLLM's benchmarks shows 25% higher aggregate throughput than round-robin routing on chat workloads with shared system prompts.
-      </Prose>
-
-      <H3>HuggingFace TGI router</H3>
-
-      <Prose>
-        TGI exposes its scheduling and routing surface through a set of server flags. <Code>--max-concurrent-requests</Code> sets the global admission limit (the K in the M/M/1/K model). <Code>--max-batch-prefill-tokens</Code> bounds prefill compute per scheduler step. For multi-instance deployments, TGI does not ship a built-in inter-instance router; production TGI deployments use an external load balancer (typically NGINX or Envoy with session-affinity configuration) to implement prefix routing, and rely on TGI's internal scheduler for per-instance admission and batching. The HuggingFace inference endpoints product handles the routing layer transparently for managed deployments.
-      </Prose>
-
-      <H3>Ray Serve prefix-aware routing</H3>
-
-      <Prose>
-        Ray Serve 2.x provides prefix-cache-aware routing as a first-class serving pattern for LLM deployments. A <Code>RequestRouter</Code> is configured per deployment and can implement arbitrary routing logic in Python. The canonical pattern is to hash the first N prompt tokens, look up the hash against a per-replica cache registry, and route accordingly. Ray Serve's actor model makes per-replica state tracking straightforward: each replica publishes its warmed prefix set to a shared Ray actor, and the router queries that actor to make routing decisions. Cache misses are rerouted to the replica with the lowest queue depth rather than the highest prefix-match score when the primary is overloaded.
-      </Prose>
-
-      {/* ======================================================================
-          6. VISUAL WALKTHROUGH
-          ====================================================================== */}
-      <H2>6. Visual walkthrough</H2>
-
-      <Plot
-        label="P50 and P99 latency by routing algorithm (bimodal workload, 4 instances, λ=0.45 rps)"
-        width={540}
-        height={300}
-        xLabel="algorithm"
-        yLabel="latency (seconds)"
-        series={[
-          {
-            name: "P50",
-            points: [
-              [0, 4.21],
-              [1, 3.87],
-              [2, 2.14],
-              [3, 3.51],
-            ],
-          },
-          {
-            name: "P99",
-            points: [
-              [0, 47.83],
-              [1, 31.14],
-              [2, 29.67],
-              [3, 22.18],
-            ],
-          },
-        ]}
-      />
-
-      <Prose>
-        The plot shows the simulated P50 and P99 latencies from Section 4. Cache-aware routing cuts P50 by nearly half compared to round-robin by eliminating redundant prefill compute on warm-cache requests. Cost-aware routing achieves the lowest P99 by avoiding queue pile-ups on already-loaded instances. In a real production system combining both — route by prefix affinity, break ties by estimated completion time — the two benefits stack.
-      </Prose>
-
-      <StepTrace
-        label="cache-aware routing decision — single request"
-        steps={[
-          {
-            label: "1. request arrives — extract prefix",
-            render: () => (
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: colors.textSecondary, lineHeight: 1.8 }}>
-                <div style={{ color: colors.gold }}>→ POST /v1/chat/completions — model: llama-3-70b</div>
-                <div>Prompt length: 4,821 tokens</div>
-                <div>Extract first 512 tokens as routing prefix</div>
-                <div>Prefix hash: xxh64(tokens[0:512]) = 0xA3F7B2C1D9E04512</div>
-                <div style={{ color: colors.textSecondary }}>X-Prefix-Hash header populated for downstream routing</div>
-              </div>
-            ),
-          },
-          {
-            label: "2. consistent hash ring lookup",
-            render: () => (
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: colors.textSecondary, lineHeight: 1.8 }}>
-                <div>Ring size: 8,192 virtual nodes across 12 instances</div>
-                <div>Hash 0xA3F7... maps to ring position 2,847,201</div>
-                <div style={{ color: colors.gold }}>Primary candidate: gpu-07 (ring arc [2,841,000 — 2,903,000])</div>
-                <div>Fallback candidates: gpu-03, gpu-11 (next arcs clockwise)</div>
-              </div>
-            ),
-          },
-          {
-            label: "3. health + load check",
-            render: () => (
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: colors.textSecondary, lineHeight: 1.8 }}>
-                <div>gpu-07: queue_depth=2 requests, kv_used=61%, healthy ✓</div>
-                <div>gpu-03: queue_depth=5 requests, kv_used=79%, healthy ✓</div>
-                <div>gpu-11: queue_depth=0 requests, kv_used=43%, healthy ✓</div>
-                <div style={{ color: colors.gold }}>Primary gpu-07 below overload threshold → proceed to primary</div>
-                <div style={{ color: colors.textSecondary }}>If gpu-07 queue &gt; 8 or kv_used &gt; 90%, fall back to gpu-11</div>
-              </div>
-            ),
-          },
-          {
-            label: "4. cache hit check + dispatch",
-            render: () => (
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: colors.textSecondary, lineHeight: 1.8 }}>
-                <div style={{ color: colors.gold }}>→ Forward to gpu-07:8000</div>
-                <div>gpu-07 Bloom filter query: prefix 0xA3F7... → PRESENT ✓</div>
-                <div style={{ color: "#4ade80" }}>KV cache HIT — skip 4,309-token prefill</div>
-                <div>TTFT: 47ms (vs ~2.8s cold prefill)</div>
-                <div>Prefill compute saved: ~94 GPU-seconds across full conversation</div>
-              </div>
-            ),
-          },
-        ]}
-      />
-
-      <Heatmap
-        label="prefix cache hit rate (%) per instance over 10-minute window — cache-aware routing"
-        matrix={[
-          [82, 79, 81, 78, 80],
-          [77, 84, 76, 83, 79],
-          [80, 78, 85, 77, 82],
-          [75, 81, 79, 86, 78],
-        ]}
-        rowLabels={["gpu-01", "gpu-02", "gpu-03", "gpu-04"]}
-        colLabels={["t=0–2m", "t=2–4m", "t=4–6m", "t=6–8m", "t=8–10m"]}
-        cellSize={60}
-        colorScale="green"
-      />
-
-      <Prose>
-        The heatmap shows per-instance prefix cache hit rates over time under cache-aware routing. Hit rates are uniformly high (75–86%) because prefix hashing concentrates requests with shared prefixes onto the same instance, warming its cache. Without prefix routing, hit rates would be roughly 1/N per instance (25% for 4 instances), because any prefix might land anywhere. The slight diagonal drift reflects temporal autocorrelation in traffic — the same tenants are active in the same time windows, keeping their instance's cache warm throughout.
-      </Prose>
-
-      {/* ======================================================================
-          7. DECISION MATRIX
-          ====================================================================== */}
-      <H2>7. Decision matrix</H2>
-
-      <Heatmap
-        label="routing strategy by workload type and objective"
-        matrix={[
-          [1, 0, 0, 0],
-          [0, 1, 0, 0],
-          [0, 0, 1, 0],
-          [0, 0, 1, 0],
-          [0, 1, 0, 1],
-          [0, 0, 0, 1],
-        ]}
-        rowLabels={[
-          "Max throughput, stateless",
-          "API gateway, multi-tenant",
-          "Chat w/ shared system prompts",
-          "Agentic long-context workloads",
-          "Multi-model endpoint",
-          "Cost-sensitive batch workload",
-        ]}
-        colLabels={["L4 IP-hash", "L7 header", "Cache-aware", "Cost-aware"]}
-        cellSize={58}
-        colorScale="gold"
-      />
-
-      <Prose>
-        <strong>Use L4 IP-hash</strong> when you control the upstream and can guarantee session stickiness at the transport layer, and when HTTP parsing overhead matters. This is the right choice for extremely high-throughput, stateless completion endpoints where the model is small and prefill is cheap enough that cache hits are not worth the routing complexity.
-      </Prose>
-
-      <Prose>
-        <strong>Use L7 header-based routing</strong> when you need per-tenant admission control, per-model routing, or priority queuing. This is the baseline for any multi-tenant API gateway — NGINX or Envoy with routing rules on <Code>Authorization</Code> headers or the <Code>model</Code> field. Cache-aware routing stacks on top of this layer; L7 narrows the eligible instance pool, and cache-aware picks within that pool.
-      </Prose>
-
-      <Prose>
-        <strong>Use cache-aware routing</strong> for any workload with significant prompt prefix reuse: multi-turn chat (shared conversation history), RAG pipelines (shared retrieval context), multi-tenant APIs (shared per-tenant system prompts), or agentic loops (accumulating context with each tool call). The break-even point is roughly 500 tokens of shared prefix — below that, the cache hit savings are smaller than the routing overhead.
-      </Prose>
-
-      <Prose>
-        <strong>Use cost-aware routing</strong> when the workload mixes very long and very short requests in the same queue, and P99 is a hard SLA requirement. Cost-aware routing prevents long requests from piling onto an already-loaded instance, which is the dominant cause of P99 spikes on bimodal workloads. It pairs well with cache-aware routing: score instances by prefix-cache affinity first, break ties by cost-estimated queue depth.
-      </Prose>
-
-      {/* ======================================================================
-          8. WHAT SCALES AND WHAT DOESN'T
-          ====================================================================== */}
-      <H2>8. What scales and what doesn't</H2>
-
-      <H3>What scales</H3>
-
-      <Prose>
-        Consistent hashing scales linearly to approximately 1,000 instances with standard virtual-node implementations (150–300 virtual nodes per instance). The ring lookup is O(log N) in the number of virtual nodes, so at 1,000 instances with 200 virtual nodes each, a ring lookup costs O(log 200,000) ≈ 17 comparisons — negligible. Deployment disruption remains at 1/N regardless of N: adding or removing one instance displaces exactly 1/N of requests, so at 1,000 instances a rolling deployment step displaces 0.1% of traffic per instance. Cache affinity is preserved throughout the deployment.
-      </Prose>
-
-      <Prose>
-        Beyond approximately 1,000 instances, the practical limit is not the ring lookup but the state management overhead of monitoring instance health and cache state. Each router needs a live view of every instance's queue depth and KV cache utilization to make good routing decisions. At 1,000 instances, with heartbeats every 5 seconds, that is 200 state updates per second — manageable. At 10,000 instances, it is 2,000 updates per second, requiring dedicated state-aggregation infrastructure. The solution at hyperscale is hierarchical routing: a global tier routes to regional clusters, each cluster has its own ring over dozens to hundreds of instances, and cache affinity is maintained within clusters rather than globally.
-      </Prose>
-
-      <H3>What doesn't scale</H3>
-
-      <Prose>
-        Cache-aware routing is bounded by cache coherence overhead. As the number of instances grows, the probability that any two instances share a warm cache for the same prefix decreases — which is actually fine for routing (the hash ring ensures requests go to the one instance that does have the prefix). The problem is that the router's knowledge of cache state becomes increasingly stale. A Bloom filter heartbeat from 100 instances at 5-second intervals means the router's view of any given instance's cache is up to 5 seconds old. In 5 seconds of heavy traffic, an instance can evict tens of thousands of prefix blocks. Routing decisions based on stale Bloom filters incur cold misses where the router expected hits. This staleness overhead grows with instance count and traffic intensity. Mitigations include more frequent heartbeats (increased network overhead) and smarter eviction signaling (instances push eviction notices rather than periodic full state).
-      </Prose>
-
-      <Prose>
-        Power-of-two routing (sample 2 random instances, pick the less loaded) is theoretically near-optimal for JSQ under homogeneous service times, but degrades on bimodal workloads because it does not account for request cost. At high utilization with a bimodal workload, sampling two random instances and picking the one with fewer queued requests has a good chance of routing a long request to an instance whose current queue consists of many short requests — the queue count looks favorable but the actual wait is long. Cost-aware routing does not have this problem, but it does not have the nice theoretical guarantees of power-of-two; it depends on the quality of the cost estimate.
-      </Prose>
-
-      {/* ======================================================================
-          9. FAILURE MODES
-          ====================================================================== */}
-      <H2>9. Failure modes and gotchas</H2>
-
-      <H3>1. Sticky sessions surviving instance restarts</H3>
-
-      <Prose>
-        Session affinity routes all turns of a conversation to the same instance. When that instance restarts — planned or otherwise — the session has no affinity target. A naively implemented session-affinity router continues sending requests to the old instance address until it times out, delivering errors to the user. The correct behavior is to detect the health failure, remove the instance from the ring, and allow the consistent hash to reroute the session to the next ring position. The cost is a cold prefill on the next turn; the alternative is repeated errors. Session affinity without failure detection is not session affinity — it is session pinning, and pinning to a dead instance is a source of silent latency spikes rather than clean errors.
-      </Prose>
-
-      <H3>2. Hot-spotting in consistent hashing</H3>
-
-      <Prose>
-        Consistent hashing balances load well for uniformly distributed prefix hashes. It fails when prefix hashes are not uniform — which happens whenever a shared prefix dominates traffic. A single tenant whose every request carries the same 6,000-token system prompt will hash to the same ring position every time, sending all their traffic to one instance. With virtual nodes (150 per instance), the hash ring is fine-grained enough that this one-instance concentration is the desired behavior for cache locality. But it means that tenant is also concentrating all their load on one instance. If that tenant doubles their traffic, that one instance is the bottleneck while all others are underutilized. The fix is load-bounded consistent hashing: each instance advertises an upper bound on how much traffic it will accept, and the router walks the ring clockwise to find the first instance below its bound. KubeAI's CHWBL (Consistent Hashing with Bounded Loads) implements exactly this pattern.
-      </Prose>
-
-      <H3>3. Retry amplification under failure</H3>
-
-      <Prose>
-        When an instance fails or becomes slow, clients with short timeouts begin retrying. Each retry is a new request to the router, which routes it — potentially to the same overloaded instance if session affinity is in play, making the problem worse. At 10% of requests timing out with a 3-retry policy, total traffic to the system triples. An already-overloaded system receiving three times its normal traffic does not recover; it collapses. The correct design combines exponential backoff with jitter on the client side, immediate routing away from unhealthy instances on the server side (circuit breaking), and retry budgets (reject requests that have already been retried N times). Every layer needs to participate — client, router, and instance — for retry amplification to be contained.
-      </Prose>
-
-      <H3>4. Misconfigured health checks</H3>
-
-      <Prose>
-        A health check that returns <Code>200 OK</Code> because the HTTP server is up does not mean the inference worker is healthy. A common production failure: the HTTP server layer is responding normally, but the inference engine has crashed or deadlocked, so every request queued on that instance is silently hung. The router continues routing to the instance because health checks pass, and latency for a fraction of traffic goes to infinity. Health checks for LLM instances should verify that the inference worker is accepting requests and completing them within a timeout, not just that the port is open. The <Code>/health/ready</Code> endpoint in vLLM and TGI does this: it returns non-200 when the engine is not accepting new requests, which the router should treat as an unhealthy signal.
-      </Prose>
-
-      <H3>5. IP hash breaking behind NAT</H3>
-
-      <Prose>
-        L4 IP-hash routing derives session stickiness from the client's source IP address. Behind a NAT gateway — a corporate network, a cloud NAT, or a Kubernetes egress NAT — hundreds or thousands of clients share the same source IP. The router sees one source IP with enormous traffic, hash-routes all of it to one backend, and calls that backend "the" session-affinity target for all those clients. The result is severe hot-spotting: one instance is overloaded, the rest are idle. The fix is L7 routing on a client-provided identifier (session ID, user ID, or API key in a header), which is both more reliable and more informative than source IP for routing purposes.
-      </Prose>
-
-      <H3>6. Stale routing tables after deployment</H3>
-
-      <Prose>
-        During a rolling deployment, the router's instance registry and the live instance pool can diverge. If the router learns about instance removals from a service registry (Kubernetes endpoints, Consul) with a polling interval of 30 seconds, it may continue routing to a terminating instance for up to 30 seconds after it has stopped accepting new requests. Those requests either fail or queue forever. The mitigation is pre-termination drain signaling: a terminating instance first signals health-check failure (removes itself from healthy pool), waits for in-flight requests to complete (or times out), then accepts termination. Combined with router poll intervals of 5 seconds or less, this reduces the window of stale routing to well under 10 seconds.
-      </Prose>
-
-      <H3>7. Head-of-line blocking in gRPC streams</H3>
-
-      <Prose>
-        A gRPC bidirectional stream to an LLM instance holds the stream open for the full duration of generation — potentially minutes for long documents. HTTP/2 multiplexes streams over one TCP connection, which means a single slow stream does not block others at the protocol level. But it does hold a KV cache slot on the instance for its full duration, reducing the effective concurrency available for other requests. A router that observes only connection count without understanding stream duration will see an instance as "lightly loaded" (few connections) while it is actually heavily loaded (many long-running streams). Queue depth in request-time-seconds, not connection count, is the correct load signal for gRPC LLM routing.
-      </Prose>
-
-      <H3>8. Unbounded queues causing cascading latency</H3>
-
-      <Prose>
-        The default behavior of most load balancers under overload is to accept all requests and queue them indefinitely. An LLM instance with an unbounded accept queue will continue accumulating requests while its service time is measured in seconds per request. A queue of 500 requests behind a 2-second service time means the last request in the queue waits over 1,000 seconds — nearly 17 minutes. The client has long since timed out and possibly retried, adding more requests to the same queue. The fix is explicit queue depth limits with prompt rejection (HTTP 429 with <Code>Retry-After</Code>) when the estimated wait time exceeds the SLA threshold. Reject fast with a useful error rather than queue silently until all SLAs are violated.
-      </Prose>
-
-      {/* ======================================================================
-          10. PRIMARY SOURCES
-          ====================================================================== */}
-      <H2>10. Primary sources</H2>
-
-      <Prose>
-        The following sources are foundational. Citations verified accurate as of April 2026.
-      </Prose>
-
-      <Prose>
-        <strong>Karger, D., Lehman, E., Leighton, T., Panigrahy, R., Lewin, M., and Levine, M. (1997).</strong> "Consistent Hashing and Random Trees: Distributed Caching Protocols for Relieving Hot Spots on the World Wide Web." <em>Proceedings of the 29th Annual ACM Symposium on Theory of Computing (STOC 1997)</em>, pp. 654–663. ACM. DOI: 10.1145/258533.258660. The founding paper of consistent hashing. Introduces the hash ring, virtual nodes, and the proof that adding or removing one server displaces O(1/N) of the keyspace. Every LLM routing system that handles autoscaling and rolling deployments without cache invalidation storms uses this algorithm or a direct descendant of it.
-      </Prose>
-
-      <Prose>
-        <strong>Mitzenmacher, M. (2001).</strong> "The Power of Two Choices in Randomized Load Balancing." <em>IEEE Transactions on Parallel and Distributed Systems</em>, 12(10), pp. 1094–1104. DOI: 10.1109/71.963420. Proves that sampling two random servers and routing to the less-loaded one reduces maximum queue length from O(log N / log log N) under fully random routing to O(log log N) — an exponential improvement from one extra observation. The foundational result behind least-connections and power-of-two policies in Envoy, NGINX Plus, and HAProxy.
-      </Prose>
-
-      <Prose>
-        <strong>Envoy Proxy Documentation.</strong> "Load Balancing Overview." <em>envoyproxy.io/docs</em>. Accessed April 2026. URL: https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancing. Covers ring-hash, least-request (power-of-two), random, and round-robin policies with configuration examples. The ring-hash section explains virtual node configuration and the minimum/maximum ring size tradeoffs directly relevant to LLM instance pools.
-      </Prose>
-
-      <Prose>
-        <strong>NGINX Documentation.</strong> "HTTP Load Balancing." <em>docs.nginx.com</em>. Accessed April 2026. URL: https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/. Covers round-robin, least-connections, IP-hash, and generic-hash policies. The generic-hash section is the basis for the NGINX prefix-aware configuration shown in Section 5.
-      </Prose>
-
-      <Prose>
-        <strong>vLLM Blog.</strong> "vLLM Router: A High-Performance and Prefill/Decode Aware Load Balancer for Large-scale Serving." December 13, 2025. URL: https://blog.vllm.ai/2025/12/13/vllm-router-release.html. Describes the architecture and benchmark results of vLLM's production router. Reports 25% throughput improvement over round-robin on chat workloads. Covers Bloom-filter-based cache state advertisement, prefill/decode disaggregation routing, and the integration with the vLLM engine's health and metrics APIs.
-      </Prose>
-
-      <Prose>
-        <strong>HuggingFace TGI Documentation.</strong> "Text Generation Inference Architecture." <em>huggingface.co/docs/text-generation-inference</em>. Accessed April 2026. URL: https://huggingface.co/docs/text-generation-inference/architecture. Describes the TGI router/webserver component, batching strategy, and scheduling parameters. The architecture section documents the gRPC interface between the router and model server, the admission control parameters, and how multi-instance deployments compose with an external load balancer.
-      </Prose>
-
-      {/* ======================================================================
-          11. SELF-CHECK EXERCISES
-          ====================================================================== */}
-      <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>11. Self-check exercises</H2>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 1 — Design routing for 80% chat / 20% batch</H3>
-
-      <Prose>
-        Your LLM serving cluster receives 80% chat traffic (short turns, multi-session, shared per-tenant system prompts of ~2,000 tokens) and 20% batch inference traffic (single long document summarizations, 15,000–50,000 tokens each, unique prompts with no prefix reuse). Design a routing architecture that minimizes P99 latency for chat while maximizing throughput for batch. Which routing algorithm(s) apply to each traffic class? How do you ensure batch traffic does not degrade chat latency?
-      </Prose>
-
-      <Prose>
-        Answer: Separate the two traffic classes at the L7 gateway using the request metadata (e.g., a custom header set by the client SDK or detected from the endpoint path). Route chat traffic through a cache-aware router with consistent hashing keyed on the system prompt prefix — shared system prompts land on warmed instances and get cache hits, reducing P50 significantly. Route batch traffic through a cost-aware router (JSQ weighted by estimated token cost) that distributes load evenly across a dedicated batch instance pool, or the same pool if capacity allows. Use priority queuing to give chat requests preemption over batch requests within a shared pool — vLLM and TGI both support priority-ordered scheduling. Set the batch pool's maximum queue depth to a value that bounds worst-case batch latency rather than letting it grow unbounded.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 2 — Consistent hashing ring size tradeoff</H3>
-
-      <Prose>
-        You are configuring a consistent hash ring for 50 GPU instances. You can choose virtual nodes per instance: 10, 100, or 1,000. Analyze the tradeoff in terms of (a) load distribution variance, (b) memory for the ring, and (c) disruption when one instance is added or removed. Which setting would you choose for a production LLM cluster?
-      </Prose>
-
-      <Prose>
-        Answer: Load distribution variance decreases as O(1/√V) where V is virtual nodes per instance. With V=10: high variance, some instances may receive 2–3× the average load. With V=100: variance is 10× lower than V=10, typically within 5–10% of balanced. With V=1000: further reduction, under 2%, but with diminishing returns. Memory: the ring stores one entry per virtual node per instance. At V=1000 and 50 instances, the ring has 50,000 entries. At 16 bytes per entry (8-byte hash key + 4-byte instance ID), that is 800 KB — trivially small for a server process. Disruption is identical regardless of V: adding one instance displaces exactly 1/N = 2% of traffic in all cases, since displacement depends only on the fraction of ring arcs reassigned, not on V. Production recommendation: V=150–200. This gives good balance (variance well under 10%), negligible memory cost, and is the empirically validated range used by systems like Redis Cluster, DynamoDB, and vLLM's consistent-hash implementation.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 3 — Derive JSQ near-optimality under exponential service</H3>
-
-      <Prose>
-        Consider N servers, each with exponential service time rate μ, receiving Poisson arrivals at rate λ = ρNμ. Under random routing, each server operates as an independent M/M/1 queue at utilization ρ. Under JSQ (join shortest queue), Mitzenmacher's result shows the maximum queue length is O(log log N) rather than O(log N / log log N). Explain intuitively why joining the shortest of two random queues produces this exponential improvement. What property of the exponential distribution makes the analysis tractable?
-      </Prose>
-
-      <Prose>
-        Answer: Under random routing, the maximum queue length across N queues is O(log N / log log N) because the birthday paradox guarantees that at least one queue will accumulate Θ(log N) jobs. The key insight of power-of-two choices: by always routing to the shorter of two random queues, you make it exponentially unlikely that any queue grows long. Specifically, if the probability of a queue having ≥k jobs is p_k under random routing, then under power-of-two it is p_k squared — a double-exponential decay. Starting from p_1 ≈ ρ, p_k under power-of-two satisfies p_k ≈ ρ^(2^k), so the queue depth k at which the probability drops below 1/N is k = O(log log N). The exponential distribution makes the analysis tractable because the memoryless property means the service time remaining for a job in service has the same distribution regardless of how long it has been running — this stationarity enables the Markov chain analysis that produces the p_k recurrence.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 4 — When does round-robin beat JSQ?</H3>
-
-      <Prose>
-        Describe a realistic LLM serving scenario where round-robin produces lower P99 latency than JSQ. What workload property creates this reversal, and how would you detect it in production metrics?
-      </Prose>
-
-      <Prose>
-        Answer: JSQ routes to the instance with the fewest current requests. If request lengths are positively correlated with arrival time — for example, in a pipeline where the orchestrator sends a batch of large document requests all at once, followed by a pause — JSQ will route the first few large requests to the "shortest" queue (which looks good by count), but those instances will then be slow for a long time. Round-robin distributes the large requests more evenly, so no single instance becomes a bottleneck for the full batch. More precisely: JSQ underperforms round-robin when service time variance is very high AND high-cost requests arrive in bursts. JSQ's queue-depth signal gives a misleading picture when one long request has the same count contribution as one short request. In production, detect this by tracking the correlation between queue depth at routing time and actual wait time for the routed request: if high queue depth at routing correlates weakly with long wait (R² {"<"} 0.3), JSQ is poorly calibrated for the workload and cost-aware routing (using token-weighted queue load) will outperform it.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 5 — Identify routing failure from metrics</H3>
-
-      <Prose>
-        Your monitoring dashboard shows: (a) aggregate GPU utilization is 65% across the fleet, (b) P50 latency is 2.1s and well within SLA, (c) P99 latency is 94s and violating the 30s SLA, (d) per-instance queue depth ranges from 0 to 47 requests simultaneously, and (e) the prefix cache hit rate is 78% fleet-wide. Diagnose the routing failure mode and propose a specific fix.
-      </Prose>
-
-      <Prose>
-        Answer: The symptom pattern is: low aggregate utilization, acceptable P50, catastrophic P99, and extreme per-instance queue depth variance (0 to 47). This is hot-spotting — one or a few instances are severely overloaded while others are idle. The high prefix cache hit rate (78%) is the tell: cache-aware routing is working (keeping prefixes on the right instances), but it is creating hot spots because a popular prefix is routing all its traffic to one instance. The fix is load-bounded consistent hashing: configure a maximum queue-depth threshold per instance (e.g., 12 requests or 30s of estimated wait), and when the primary ring instance exceeds the threshold, route the overflow to the next ring position that is below capacity. This preserves cache affinity for the common case (primary instance is below threshold) while automatically shedding overload to replicas. The secondary instance will have a cold cache miss for the first few overflow requests, but bounded P99 is worth the cold prefill cost. Also verify that the instance with 47 requests queued has health checks configured to return non-200 when queue depth is critical — a misconfigured health check may be allowing the router to continue routing to an already-overwhelmed instance.
-      </Prose></div></section>
-
-    </div>
-  ),
+export default {
+  title: 'Request Routing & Load Balancing',
+  slug: 'request-routing-load-balancing',
+  readTime: '~55 min read + 60 min practice',
+  content: RequestRoutingLesson,
 };
-
-export default requestRoutingLB;

@@ -1,0 +1,48 @@
+/* Embedding Models & Vector Databases: drawings and labs in the reading flow. */
+.ev-flow .ev-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.ev-flow .ev-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.ev-flow .ev-drawing-box { width: 100%; min-width: 0; }
+.ev-flow .ev-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; touch-action: manipulation; }
+.ev-flow .ev-drawing:focus-visible { outline: 2px solid #e4b752; outline-offset: 3px; }
+.ev-flow .ev-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.ev-flow .ev-drawing text.ev-strong { font-weight: 600; }
+.ev-flow .ev-drawing .ev-hit { cursor: crosshair; }
+
+.ev-flow .ev-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.ev-flow .ev-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.ev-flow .ev-table td, .ev-flow .ev-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.ev-flow .ev-table thead th { color: #bfc2cf; font-weight: 500; }
+.ev-flow .ev-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.ev-flow .ev-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.ev-flow .ev-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.ev-flow .ev-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.ev-flow .ev-cards dd { display: inline; margin: 0; }
+
+.ev-flow .ev-math { max-width: 100%; overflow-x: auto; position: relative; }
+.ev-flow .ev-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.ev-flow .flow-controls .flow-slider input[type='range'] { width: min(12em, 100%); }
+.ev-flow .ev-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.ev-flow .ev-practice details { margin: 0.6em 0; }
+.ev-flow .ev-practice summary { cursor: pointer; color: #f0cd7c; }
+.ev-flow pre { max-width: 100%; }
+.ev-flow .ev-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.ev-flow .ev-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.ev-flow .ev-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; flex: none; }
+.ev-flow .ev-key i.ev-ring { border: 2px solid #ffffff; background: transparent; }
+.ev-flow .ev-key i.ev-ring-rose { border: 2px solid #ff7fa8; background: transparent; }
+.ev-flow .ev-key i.ev-line { border-radius: 1px; height: 0.25em; }
+.ev-flow .ev-readout strong { color: #f3d48f; font-variant-numeric: tabular-nums; }
+.ev-flow .ev-hint { color: #bfc2cf; font-size: 0.92em; margin: 0.4em 0 0; }
+
+/* Inline code: keep identifiers and flags whole, allow breaks only after . _ : / */
+.ev-flow :not(pre) > code { white-space: normal; overflow-wrap: normal; word-break: normal; }
+.ev-flow code.ev-nowrap { white-space: nowrap; }
+/* Narrow columns (about 11em at 390 px with a large default font): set display maths at the body size. */
+.ev-flow .ev-math { container-type: inline-size; }
+@container (max-width: 14em) { .ev-flow .ev-math .katex-display > .katex { font-size: 1em; } }

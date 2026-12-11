@@ -4,8 +4,8 @@
     "bytes": 1989
   },
   "alice-provenance.json": {
-    "sha256": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741",
-    "bytes": 979
+    "sha256": "73f0d462a50fac4ca1da4ac944a43c636142572070526748dd6cbdbe7755bd09",
+    "bytes": 942
   },
   "alice-train.txt": {
     "sha256": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed",
@@ -88,16 +88,16 @@
     "bytes": 1273
   },
   "source-manifest.json": {
-    "sha256": "fd53d63b03981d7ccb7fce14aa24fc4c09bf3ff90494247c85247643fcdb6183",
+    "sha256": "0da1b0e62061ed54996efd06a5535464d2017dd2df514fc8fdeaf514e9804ed5",
     "bytes": 3637
   },
   "study-protocol.json": {
-    "sha256": "d12b65c52b4c30fe7e432b212a8e8237cd5e1c8a5726442629a1cf5339af0707",
+    "sha256": "bb05a7350cba3f2f3a5448d6338a942fc0475a291dd91d4e0dd8249d9c47680b",
     "bytes": 5863
   },
   "tiny_causal_lm.py": {
-    "sha256": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103",
-    "bytes": 7626
+    "sha256": "5bdd75897af6b072a5fe439780416a8f8c28b76e1c3afcf011ca0f048c7eaeba",
+    "bytes": 7617
   },
   "saved-results/allocator/events.jsonl": {
     "sha256": "7a876d365e04757e43d227f52c9a7a6fc30c0129beb51f815510dba3368b76c2",
@@ -108,11 +108,11 @@
     "bytes": 3515
   },
   "saved-results/finite/events.jsonl": {
-    "sha256": "8ffab5d063e41da4bf23ae58616ff07e2061d6631c987994e7b39075bbdb03a3",
+    "sha256": "da959a547864c21de8dded11d8b470c3bc5f293f58a0783bace418b24c1cebc7",
     "bytes": 134001
   },
   "saved-results/finite/result.json": {
-    "sha256": "9c849cec8f83399d19473f2c3d242de34f5b975dd79a19560b0cf04fcd2dbb4f",
+    "sha256": "72f63b34bb4e216aacd1702ba6026dc1a364b1d622fc828c010421b477a31972",
     "bytes": 352766
   },
   "saved-results/native/events.jsonl": {

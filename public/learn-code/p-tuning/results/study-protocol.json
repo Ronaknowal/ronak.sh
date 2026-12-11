@@ -2,19 +2,19 @@
   "frozen_at": "2026-10-07T21:36:22.506463+00:00",
   "contract": {
     "programs": {
-      "soft_attention.py": "be2a5c02c86102153c709597c6d4c2b33674120d85840e65a71c4e002fc426af",
-      "soft_decoder.py": "ac98d1e25a4c0e10bcc06ba9da8a73de44dae438b980087590b18fe7e6cf2077",
-      "soft_encoders.py": "4a90223875ee7eb8a11293cd564975e510147c12849c5505d0c37db1df94202f",
-      "soft_token_head.py": "9eefb7db359a1db27c954509b03ebb019460238879849afd14db9bf8de11a97d",
-      "soft_peft.py": "5c52f9137605fe59fe77cad6e677d0d88ef0ac404314fbafbe85cecb1e3f26cf",
+      "soft_attention.py": "53835f6ccda526d2e3c5889d3d2922e9f74526d80d3c43c0d8fe917545d80dc2",
+      "soft_decoder.py": "d766b4b09c78d334969ed05aa1e24508a8050b892c856b5a984b74111ceb627d",
+      "soft_encoders.py": "47e313db9173042ad43f2f8db2a67d1da70b9c396d2ed89cff7b6a84a6ec3e46",
+      "soft_token_head.py": "d30f606f93e879993565336ff668999bd6c6069131fe45135e0ae4121e48e819",
+      "soft_peft.py": "a2022c5d918cd05d9dd04ab0b24b36784870f727f40ab996efc988592c890146",
       "soft_evaluate.py": "791e61c2608d75972bc8ae65de94d94cb819c0406ee68fc36c4a8ce33e32c080",
       "soft_study.py": "1955f2614c3ec74d2d9346a6f0f96cd3aaf7f82c9006b123c45902327068e8c4",
       "sft_data.py": "a3bbbb7ff6db8b7a48f1327dc7fc0bd1313d7fb07d19041a11f4b816e87aeaab",
-      "sft_evaluate.py": "ff392707272355cbda4bd0ca7fa24066416802e05274dc7e1880b0c29ed8216b",
-      "tiny_causal_lm.py": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103",
+      "sft_evaluate.py": "4b3cdedbbe36996988acfc7d85c17e297c146bbd1b5c312ac1a0471a3e01c93b",
+      "tiny_causal_lm.py": "5bdd75897af6b072a5fe439780416a8f8c28b76e1c3afcf011ca0f048c7eaeba",
       "acquire_model.py": "e192f6fcb1814113c4c110346efa7ecc141e73b88961e826082118a60052da79",
       "model-source-report.json": "e13a9a5010fac493941bd918af38ee9186e7618544888d7be0e0afac196f0819",
-      "README.md": "65bacc93bfc7b2ca85e00907b2cfc3ba2eb7a302e36b2f21101261f190d577de"
+      "README.md": "34bfc9ad431d88a9696c6809620414d863aec859529b90f791a92cecc3ba9966"
     },
     "data": {
       "train": "09503a850796736a8e63504ae2c8de983f57dceebc2342ea93a7f7ad06af56d0",

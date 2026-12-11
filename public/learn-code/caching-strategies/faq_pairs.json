@@ -1,0 +1,170 @@
+{
+ "stored": [
+  {
+   "id": "return",
+   "question": "What is your return policy?",
+   "answer": "Unused items can be returned within 30 days for a full refund."
+  },
+  {
+   "id": "cancel",
+   "question": "How do I cancel my order?",
+   "answer": "Open Orders, choose the order and press Cancel before it ships."
+  },
+  {
+   "id": "france",
+   "question": "What is the capital of France?",
+   "answer": "Paris."
+  },
+  {
+   "id": "sunday",
+   "question": "Is the store open on Sunday?",
+   "answer": "Yes, from 10:00 to 16:00."
+  },
+  {
+   "id": "ship-time",
+   "question": "How long does standard shipping take?",
+   "answer": "Standard shipping takes 3 to 5 working days."
+  },
+  {
+   "id": "canada",
+   "question": "Do you ship to Canada?",
+   "answer": "Yes, we ship to Canada."
+  },
+  {
+   "id": "password",
+   "question": "How do I reset my password?",
+   "answer": "Use Forgot password on the sign-in page; a reset link is emailed."
+  },
+  {
+   "id": "paypal",
+   "question": "Can I pay with PayPal?",
+   "answer": "Yes, PayPal is accepted at checkout."
+  },
+  {
+   "id": "australia",
+   "question": "What is the capital of Australia?",
+   "answer": "Canberra."
+  },
+  {
+   "id": "express-cost",
+   "question": "How much does express shipping cost?",
+   "answer": "Express shipping costs 12 euros."
+  },
+  {
+   "id": "tracking",
+   "question": "Where is my order?",
+   "answer": "The tracking link is in your confirmation email and under Orders."
+  },
+  {
+   "id": "giftwrap",
+   "question": "Do you offer gift wrapping?",
+   "answer": "Yes, gift wrapping is 3 euros per item."
+  }
+ ],
+ "queries": [
+  {
+   "question": "How do I return a product?",
+   "same_answer_as": "return"
+  },
+  {
+   "question": "Can I send back something I bought?",
+   "same_answer_as": "return"
+  },
+  {
+   "question": "What's your refund policy?",
+   "same_answer_as": "return"
+  },
+  {
+   "question": "How can I cancel an order I just placed?",
+   "same_answer_as": "cancel"
+  },
+  {
+   "question": "What is the capital of French Polynesia?",
+   "same_answer_as": null
+  },
+  {
+   "question": "What's France's capital city?",
+   "same_answer_as": "france"
+  },
+  {
+   "question": "Is the store closed on Sunday?",
+   "same_answer_as": null
+  },
+  {
+   "question": "Are you open on Sundays?",
+   "same_answer_as": "sunday"
+  },
+  {
+   "question": "Is the store open on Saturday?",
+   "same_answer_as": null
+  },
+  {
+   "question": "How long does express shipping take?",
+   "same_answer_as": null
+  },
+  {
+   "question": "How many days does regular delivery take?",
+   "same_answer_as": "ship-time"
+  },
+  {
+   "question": "Do you deliver to Canada?",
+   "same_answer_as": "canada"
+  },
+  {
+   "question": "Do you ship to Mexico?",
+   "same_answer_as": null
+  },
+  {
+   "question": "I forgot my password, how do I change it?",
+   "same_answer_as": "password"
+  },
+  {
+   "question": "How do I reset my PIN?",
+   "same_answer_as": null
+  },
+  {
+   "question": "Do you accept PayPal?",
+   "same_answer_as": "paypal"
+  },
+  {
+   "question": "Can I pay with Apple Pay?",
+   "same_answer_as": null
+  },
+  {
+   "question": "What is Australia's capital?",
+   "same_answer_as": "australia"
+  },
+  {
+   "question": "What is the capital of Austria?",
+   "same_answer_as": null
+  },
+  {
+   "question": "What does express delivery cost?",
+   "same_answer_as": "express-cost"
+  },
+  {
+   "question": "How much does standard shipping cost?",
+   "same_answer_as": null
+  },
+  {
+   "question": "Can you track my package?",
+   "same_answer_as": "tracking"
+  },
+  {
+   "question": "Do you gift wrap orders?",
+   "same_answer_as": "giftwrap"
+  },
+  {
+   "question": "Do you offer gift cards?",
+   "same_answer_as": null
+  },
+  {
+   "question": "Write a haiku about autumn.",
+   "same_answer_as": null
+  },
+  {
+   "question": "Explain quantum entanglement.",
+   "same_answer_as": null
+  }
+ ]
+}

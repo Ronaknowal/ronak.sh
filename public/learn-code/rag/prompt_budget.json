@@ -1,0 +1,57 @@
+{
+ "window": 1024,
+ "reserve": 48,
+ "parts": [
+  [
+   "instructions",
+   39
+  ],
+  [
+   "worked example",
+   92
+  ],
+  [
+   "source [1] refunds",
+   78
+  ],
+  [
+   "source [2] basecamp-rewards",
+   46
+  ],
+  [
+   "source [3] basecamp-rewards",
+   37
+  ],
+  [
+   "question",
+   32
+  ]
+ ],
+ "total": 333,
+ "twenty": {
+  "kept": 13,
+  "needed": 1332,
+  "sizes": [
+   78,
+   46,
+   37,
+   33,
+   71,
+   43,
+   83,
+   86,
+   49,
+   80,
+   53,
+   65,
+   43,
+   51,
+   40,
+   67,
+   53,
+   48,
+   47,
+   70
+  ]
+ }
+}

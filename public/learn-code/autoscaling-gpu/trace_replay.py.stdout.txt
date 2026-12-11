@@ -1,0 +1,13 @@
+start 2023-11-16 18:15:46.680590, 58 full minutes
+demand k tok/s: mean 7.59, min 3.60, max 13.35
+largest 5-minute rise: 3.98 k tok/s (minute 17 -> 22, 6.39 -> 10.38)
+replicas needed at mean demand 7, at the busiest minute 12
+
+reactive replay from minute 1 (capacity 1.5 k tok/s per replica, start 4)
+load min  window   GPU-h  unserved M tok  short min  starts
+       1       0    6.93           0.101          2      19
+       1      10    8.68           0.101          2       8
+       5       0    6.93           0.585          8      19
+       5      10    8.68           0.416          6       8
+      10       0    6.93           1.916         20      19
+      10      10    8.68           1.002         14       8

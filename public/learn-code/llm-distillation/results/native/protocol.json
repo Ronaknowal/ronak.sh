@@ -5,7 +5,7 @@
     "programs": {
       "distillation_native.py": "3e40baab57ced79514b61d8860acccec510cffab1cc486e310087b0881367707",
       "sft_data.py": "a3bbbb7ff6db8b7a48f1327dc7fc0bd1313d7fb07d19041a11f4b816e87aeaab",
-      "sft_evaluate.py": "ff392707272355cbda4bd0ca7fa24066416802e05274dc7e1880b0c29ed8216b"
+      "sft_evaluate.py": "4b3cdedbbe36996988acfc7d85c17e297c146bbd1b5c312ac1a0471a3e01c93b"
     },
     "base": {
       "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",

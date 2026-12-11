@@ -1,0 +1,10 @@
+demand 9.0 k tok/s -> 8 replicas, utilisation 0.75
+at 5.94 k tok/s: 6 replicas, headroom 3.06 k tok/s, used up after 5.2 min of the ramp
+140 GB at 0.8 GB/s: 175 s
+140 GB at 2.0 GB/s: 70 s
+140 GB at 10.0 GB/s: 14 s
+load 3 min, serve 10 min: overhead 23.1%
+load 3 min, serve 30 min: overhead 9.1%
+load 3 min, serve 60 min: overhead 4.8%
+overhead <= 10% needs serve >= 27 min
+8 on-demand $48.00/h; 4 + 4 spot $34.00/h + $0.05/h expected reload = $34.05/h

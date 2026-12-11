@@ -1,0 +1,24 @@
+key-a prompt=300 max_tokens=4 -> 200 text/event-stream; charset=utf-8
+    data: {"token": "t0"}
+    data: {"token": "t1"}
+    data: {"token": "t2"}
+    data: {"token": "t3"}
+    data: [DONE]
+key-x prompt=300 max_tokens=4 -> 401 application/json
+    unknown API key
+key-a prompt=5000 max_tokens=4 -> 400 application/json
+    prompt_tokens and max_tokens must be positive and fit the context
+key-a prompt=600 max_tokens=4 -> 200 text/event-stream; charset=utf-8
+    data: {"token": "t0"}
+    data: {"token": "t1"}
+    data: {"token": "t2"}
+    data: {"token": "t3"}
+    data: [DONE]
+key-a prompt=200 max_tokens=4 -> 429 application/json
+    token quota exhausted; Retry-After: 1
+key-a prompt=1 max_tokens=2000 -> 400 application/json
+    larger than the tenant's burst allowance
+accepted 2
+rejected_400 2
+rejected_401 1
+rejected_429 1

@@ -1,0 +1,39 @@
+# LiteLLM proxy: a rule-based tier router in front of a small and a large model,
+# with a fallback from small to large when the small deployment fails.
+# Written from LiteLLM's "Auto Router" and "Reliability" documentation, read 8 December 2026.
+# Not run here (LiteLLM is not installed). Check it with your LiteLLM version before use:
+#   litellm --config litellm-router.yaml
+# "small-model" and "large-model" are your own OpenAI-compatible servers (for example vLLM);
+# replace the model names and api_base addresses with yours.
+
+model_list:
+  - model_name: small-model
+    litellm_params:
+      model: openai/small-model
+      api_base: http://small-pool:8000/v1
+  - model_name: large-model
+    litellm_params:
+      model: openai/large-model
+      api_base: http://large-pool:8000/v1
+
+  # Clients send "model": "auto". The complexity router scores the prompt with fixed
+  # heuristics (length, code, reasoning phrases, multi-step patterns, questions) and
+  # sends each tier to the model named here. No model call is made to decide.
+  - model_name: auto
+    litellm_params:
+      model: auto_router/complexity_router
+      complexity_router_config:
+        tiers:
+          SIMPLE: small-model
+          MEDIUM: small-model
+          COMPLEX: large-model
+          REASONING: large-model
+      complexity_router_default_model: large-model
+
+router_settings:
+  fallbacks: [{"small-model": ["large-model"]}]
+  allowed_fails: 3          # failures before a deployment is put in cooldown
+  cooldown_time: 30         # seconds
+
+litellm_settings:
+  num_retries: 2            # retries on the same model before falling back

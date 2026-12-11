@@ -1,0 +1,53 @@
+{
+  "topicId": "edge-on-premise-deployment-architectures",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/edge-on-premise-deployment-architectures/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-09T23:04:06.852019+00:00",
+      "manuscript": "src/learn/data/topics/edge-on-premise.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/EdgeOnPremDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/edge-on-premise.jsx": "8101d838655d042db3cd2e33bfef42c9a19bb8f1c4c99d5a9715b6e112c69eea",
+        "src/learn/components/lesson-labs/EdgeOnPremShared.jsx": "9da467ad8ebce993dac9a296ad98e45dcf42dcd47fa02e57eac4ce73dfb2f1b7",
+        "src/learn/components/lesson-labs/EdgeOnPremDrawings.jsx": "25fdae568f031040eb48b440eb46d421e73ab7b12b03a3441ed5e545481cef0a",
+        "src/learn/components/lesson-labs/EdgeOnPremLabs.jsx": "5c8bd2e8097ee4c28ca41063dffd4ff3bc8c7c751302fc05fac2afa584b8292b",
+        "src/learn/components/lesson-labs/edge-on-premise.css": "3b5f6904d3d6de2c81e13b33d43530db630129b914d71a5004d45fd813f5eda2",
+        "src/learn/data/edge-on-premise-models.js": "8f70134e4881bf286b2380aec2a6da2835771f475d9f9a0730dfbf7019ebddc1",
+        "src/learn/data/edge-on-premise-data.js": "fb171a48056da827915995b236e348edcebb43638f06c56d455603af435fa270",
+        "public/learn-code/edge-on-premise/README.md": "fc2a8c708b44be3dbe39dd00720f269d552d79ab766e197561b0119f6c87c2f1",
+        "public/learn-code/edge-on-premise/air_gap_bundle.py": "8159bd87a7c6bfc9b1a717ef7e4763014b644c815ebe9e8e1ae27cdfcddcfa8a",
+        "public/learn-code/edge-on-premise/air_gap_bundle.py.stdout.txt": "3ecf584f3639a2cf2f4970861aedf8ccdc816fe5dd21b6a120fcc02725bbc50b",
+        "public/learn-code/edge-on-premise/alice-chapter1.txt": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed",
+        "public/learn-code/edge-on-premise/block_quant.py": "b90a5a8110c187b3eab1ded5c902de66f2e5a70f90cd65d60f8832b0bf73a69b",
+        "public/learn-code/edge-on-premise/block_quant.py.stdout.txt": "c953a48751543822581f5edb2e78f630cc875fdba5a3424f08b3e3c2136bda81",
+        "public/learn-code/edge-on-premise/data-provenance.md": "c1b6cd47cd58b9dd2d9841415149f0bce921b53a24a88b5db48779b210f37fb1",
+        "public/learn-code/edge-on-premise/fleet_rollout.json": "7d39a7da5796d5e5ec6816c47d38d232235ee928ddf9e2810aa8e5db2bcfbc4b",
+        "public/learn-code/edge-on-premise/fleet_rollout.py": "18cf6ca56215a01696b92fde73665ebd2562738a08c6ea5de6a72fcac92a7aed",
+        "public/learn-code/edge-on-premise/fleet_rollout.py.stdout.txt": "f230ed25f3ab63d3e9a0ee08c8a3e3738c8ca537c2a416eb01fd2a53349f1a2e",
+        "public/learn-code/edge-on-premise/latency_budget.py": "fc37a4c6425345836dddc99af7c1a2e5820e6edb9c334c57fe6ce2699ba7fe98",
+        "public/learn-code/edge-on-premise/latency_budget.py.stdout.txt": "28103ee49dfc523e8b9f3c61501a37386ac9ffb01a65311ed975433c4d10347f",
+        "public/learn-code/edge-on-premise/llama_cpp_route.sh": "c657fb59a49b54aff48eb0d51f4e6a68b885bf64666e0f099325ae3d81b1c17c",
+        "public/learn-code/edge-on-premise/llamacpp_apple_measurements.json": "6c29b4180185153b6d0d838ae5b9416978f0021143b3b3d7fdc6a3edf13bc57c",
+        "public/learn-code/edge-on-premise/memory_budget.py": "4e03a14ced608b77802b096b82bdcbdab81334c5b135b833ce3dba2c841a7c5c",
+        "public/learn-code/edge-on-premise/memory_budget.py.stdout.txt": "43e9e6cbc286a412e462e0bb489d0e1fda22787cd104b34b385cc11510c108a0",
+        "public/learn-code/edge-on-premise/offline_buffer.json": "170c4a6eb96e73d0673006b4a851821c4761d3780c9641f1e05a8a3c532f7bf0",
+        "public/learn-code/edge-on-premise/offline_buffer.py": "874f38749d7345df792dbff55c549a7c61eda1b68b9baab352e4c13fa655c87f",
+        "public/learn-code/edge-on-premise/offline_buffer.py.stdout.txt": "03430ab7f1551da3a3fcb893911068023175ec9a255be047ed1bafa20c3b3d21",
+        "public/learn-code/edge-on-premise/onnx_runtime_bridge.py": "dd0edfc6e53da19ec94e131094943717127854e6d94760057a71771a442d02e1",
+        "public/learn-code/edge-on-premise/onnx_runtime_bridge.py.stdout.txt": "7a67d537198bf77d7f66f438f52a9080f3b0004eed9b59cc4cf86f96c4011d93",
+        "public/learn-code/edge-on-premise/quant_blocks.json": "720f48a194556bd208d10337a80b14c85cdc4c16a7768a19b18e21a2f8cc8d20",
+        "public/learn-code/edge-on-premise/router.py": "2c5729b0d5b979254d90ed68f904802f08266cf277f5bc5f07c6daad4ac3cbad",
+        "public/learn-code/edge-on-premise/router.py.stdout.txt": "6621d386a360cba5d521f9dbb42860a08bd68a0273a40106e1d4dedea788274d",
+        "public/learn-code/edge-on-premise/router_trace.json": "100324fe5d124112f13197081ee6e75e0ec2c3cb375d1e74007a84527114d5a0",
+        "public/learn-code/edge-on-premise/specs.json": "47ff10ebb5f9851bb7ad8d321dd8f8d5cf7908c7b4618e591c1bef1697bd244e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+  }
+}

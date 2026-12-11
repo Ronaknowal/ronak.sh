@@ -1,0 +1,160 @@
+{
+ "W": 390,
+ "prof": "p16",
+ "rootFont": "16px",
+ "overflow": 0,
+ "scrollers": [],
+ "math": [],
+ "codeBreaks": [],
+ "bad": [],
+ "raw": [
+  "he cosine printed by embed_corpus.py; angles between ",
+  "ed model is 0.779 in embed_corpus.py, and recall@1 mo",
+  " to 100,000 vectors (faiss_bench.py). Exact search sc",
+  "r query, measured by faiss_bench.py on 100,000 synthe",
+  "embed_corpus.py",
+  "Download embed_corpus.py",
+  "embed_corpus.py.stdout.txt",
+  "Download embed_corpus.py.stdout.txt",
+  "infonce_numpy.py",
+  "Download infonce_numpy.py",
+  "infonce_numpy.py.stdout.txt",
+  "Download infonce_numpy.py.stdout.txt",
+  "build_corpus.py",
+  "Download build_corpus.py",
+  "build_corpus.py.stdout.txt",
+  "Download build_corpus.py.stdout.txt",
+  "finetune_mrl.py",
+  "Download finetune_mrl.py",
+  "finetune_mrl.py.stdout.txt",
+  "Download finetune_mrl.py.stdout.txt",
+  "ann_scratch.py",
+  "Download ann_scratch.py",
+  "ann_scratch.py.stdout.txt",
+  "Download ann_scratch.py.stdout.txt",
+  "faiss_bench.py",
+  "Download faiss_bench.py",
+  "faiss_bench.py.stdout.txt",
+  "Download faiss_bench.py.stdout.txt",
+  "filtered_search.py",
+  "Download filtered_search.py",
+  "filtered_search.py.stdout.txt",
+  "Download filtered_search.py.stdout.txt",
+  "updates_deletes.py",
+  "Download updates_deletes.py",
+  "updates_deletes.py.stdout.txt",
+  "Download updates_deletes.py.stdout.txt",
+  "memory_sizing.py",
+  "Download memory_sizing.py",
+  "memory_sizing.py.stdout.txt",
+  "Download memory_sizing.py.stdout.txt"
+ ],
+ "unk": [],
+ "process": [],
+ "tables": [
+  {
+   "cards": false,
+   "sw": 350,
+   "cw": 350
+  },
+  {
+   "cards": false,
+   "sw": 350,
+   "cw": 350
+  }
+ ],
+ "svg": [
+  {
+   "mech": "embedding-anatomy",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "bi-cross-encoder",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "similarity-metrics",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "infonce-matrix",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "truncation",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "scaling",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "ivf-cells",
+   "kind": "minfont",
+   "v": 99,
+   "narrow": false,
+   "w": 350
+  },
+  {
+   "mech": "pq-adc",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "hnsw-layers",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "recall-latency",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "filtered-search",
+   "kind": "minfont",
+   "v": 99,
+   "narrow": false,
+   "w": 350
+  },
+  {
+   "mech": "shards",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  },
+  {
+   "mech": "memory-bars",
+   "kind": "minfont",
+   "v": 13.61,
+   "narrow": true,
+   "w": 350
+  }
+ ],
+ "errs": []
+}

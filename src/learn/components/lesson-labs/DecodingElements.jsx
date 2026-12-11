@@ -93,37 +93,46 @@ export function Local({ children, label }) {
     </div>
   );
 }
-/** The rendered width of an element in CSS pixels, kept current on resize. */
+/** The rendered width of an element in CSS pixels, kept current on resize, and the reader's
+ * text scale (root font size ÷ 16). */
 export function useWidth(fallback = 640) {
   const ref = useRef(null),
-    [width, setWidth] = useState(fallback);
+    [width, setWidth] = useState(fallback),
+    [scale, setScale] = useState(1);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     const measure = () => {
       const next = Math.round(el.clientWidth);
       if (next > 0) setWidth((previous) => (previous === next ? previous : next));
+      const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      const k = Math.max(1, root / 16);
+      setScale((previous) => (previous === k ? previous : k));
     };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-  return [ref, width];
+  return [ref, width, scale];
 }
 /**
- * A drawing at the measured column width, one SVG unit per CSS pixel. `render(width)` returns
- * `{height, body}`; label sizes are therefore exact pixel sizes at every width.
+ * A drawing laid out for the column. `render(width)` returns `{height, body}` in SVG units, and
+ * label sizes are given in units. With the default 16 px text one unit is one CSS pixel. When the
+ * reader enlarges text by a factor k, the composition is laid out for a column k times narrower
+ * (never below 350 units, or the column itself when narrower) and drawn k times larger, so its labels grow with the text like em sizes
+ * and never fall below their 16 px size.
  */
 export function Canvas({ label, render, max = 760, className = '' }) {
-  const [ref, measured] = useWidth();
-  const width = Math.max(280, Math.min(max, measured));
+  const [ref, measured, reader] = useWidth();
+  const width = Math.max(280, Math.min(max, Math.max(Math.min(350, measured), measured / reader)));
+  const zoom = Math.max(1, Math.min(reader, measured / width));
   const { height, body } = render(width);
   return (
     <div ref={ref} className={`decoding-local decoding-canvas ${className}`}>
       <svg
-        width={width}
-        height={Math.ceil(height)}
+        width={Math.round(width * zoom)}
+        height={Math.ceil(height * zoom)}
         viewBox={`0 0 ${width} ${Math.ceil(height)}`}
         role="img"
         aria-label={label}
@@ -138,8 +147,10 @@ export function Canvas({ label, render, max = 760, className = '' }) {
  * label below 12 px, the narrow composition (designed about 340 units wide) is used instead.
  */
 export function Drawing({ label, wide, narrow, minFont = 14 }) {
-  const [ref, measured] = useWidth();
-  const useWide = !narrow || (measured * minFont) / wide.width >= 12.2;
+  const [ref, measured, reader] = useWidth();
+  // Labels keep at least their 16 px size times the reader's text scale (em-like), when the wide
+  // composition allows it; otherwise the narrow composition is drawn up to 1.6 × that scale.
+  const useWide = !narrow || (measured * minFont) / wide.width >= Math.max(12.2, minFont * Math.min(reader, 1.5));
   const d = useWide ? wide : narrow;
   return (
     <div ref={ref} className="decoding-local decoding-drawing">
@@ -147,7 +158,7 @@ export function Drawing({ label, wide, narrow, minFont = 14 }) {
         viewBox={`0 0 ${d.width} ${d.height}`}
         role="img"
         aria-label={label}
-        style={useWide ? undefined : { maxWidth: `${Math.round(d.width * 1.6)}px` }}
+        style={useWide ? undefined : { maxWidth: `${Math.round(d.width * 1.6 * reader)}px` }}
       >
         {d.body}
       </svg>

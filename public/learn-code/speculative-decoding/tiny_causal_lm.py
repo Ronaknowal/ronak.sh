@@ -1,4 +1,4 @@
-"""Train a small character decoder on the supplied public-domain Alice split.
+"""Train a small character decoder on the public-domain Alice split.
 Run: python tiny_causal_lm.py --steps 300 --output study.json
 Requires PyTorch; CPU, dropout=0, no downloaded model or dataset.
 """

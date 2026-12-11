@@ -1,0 +1,10 @@
+outage of 10 s starting at t=10 s, 4 attempts per request
+  at once peak offered  320/s  attempts 10320  gave up  160  offered <= capacity again at t=31 s
+  jitter  peak offered  306/s  attempts 10905  gave up   53  offered <= capacity again at t=37 s
+  budget  peak offered   88/s  attempts  7280  gave up  392  offered <= capacity again at t=20 s
+outage of 20 s starting at t=10 s, 4 attempts per request
+  at once peak offered  320/s  attempts 12720  gave up  560  offered <= capacity again at t=41 s
+  jitter  peak offered  329/s  attempts 13504  gave up  431  offered <= capacity again at t=48 s
+  budget  peak offered   88/s  attempts  7360  gave up  792  offered <= capacity again at t=30 s
+jitter, 10 s outage, offered load by second 8-27:
+  80 80 80 120 160 181 211 228 256 253 277 292 298 306 297 275 274 260 259 247

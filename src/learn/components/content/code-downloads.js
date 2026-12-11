@@ -26,3 +26,20 @@ export function localCodeAsset(href, base) {
     return url.pathname + url.search;
   } catch { return null; }
 }
+
+/** A code title with the file name taken out, so a header or file list shows the name once.
+ * `rope_extension.py: the extension rules` and `retrieval.py (TF-IDF vectors)` keep only their
+ * description; a title that is just the file name gives null. Other titles are returned unchanged,
+ * and a title that is not a string (markup) passes through. */
+export function titleWithoutFile(title, file) {
+  if (typeof title !== 'string') return title ?? null;
+  const text = title.trim();
+  if (!text || !file || text === file) return text && text !== file ? text : null;
+  if (!text.startsWith(file)) return text;
+  const separator = text.slice(file.length).match(/^\s*(?::|[-\u2013\u2014]|\()\s*/);
+  if (!separator) return text;
+  let rest = text.slice(file.length + separator[0].length);
+  if (separator[0].includes('(') && rest.endsWith(')')) rest = rest.slice(0, -1);
+  rest = rest.trim();
+  return rest || null;
+}

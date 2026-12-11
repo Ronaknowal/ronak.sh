@@ -1,0 +1,49 @@
+{
+ "topicId": "observability-llm-monitoring",
+ "row": {
+  "revision": 1,
+  "deliveryMode": "full",
+  "record": "docs/teaching/skill-conformance-review/observability-llm-monitoring/review.md",
+  "content": {
+   "status": "complete",
+   "completedAt": "2026-12-09T22:18:29.701879+00:00",
+   "manuscript": "src/learn/data/topics/observability-llm.jsx",
+   "visualSpecifications": "src/learn/components/lesson-labs/ObservabilityDrawings.jsx",
+   "files": {
+    "src/learn/data/topics/observability-llm.jsx": "176e71c9fe94f8c63a105fd98000d20f78f4f516b72a1e5d46f45d3537ba9eb0",
+    "src/learn/components/lesson-labs/ObservabilityShared.jsx": "d0a5b2f37d2d9a76884fab2cc2748d669a8747bcc95030206861c08c7b3b40b4",
+    "src/learn/components/lesson-labs/ObservabilityDrawings.jsx": "4a1d2509957dd62f3988448bd875ae07d17e1a3f92514afc0e5edcc61ba7637d",
+    "src/learn/components/lesson-labs/ObservabilityLabs.jsx": "86da41d9a48b4643645338a1844578e6294c1853ffef452dc5ebdf8dd5f9914f",
+    "src/learn/components/lesson-labs/observability.css": "2739bac7a14a472ba5c1a644b193a600037e3c0d5804c41ff4efbf4bdb397dd4",
+    "src/learn/data/llm-observability-models.js": "3de815f6a0452fac25f7432151131a27a09c9282156fbcf48dff9c7de65ea167",
+    "src/learn/data/llm-observability-data.js": "9feb28760b09f0aafadeb7017e733897490441de0a0bb3d6a5c528e7cd69f590",
+    "public/learn-code/llm-observability/README.md": "dacf10eada4e0b979a38a251e4b0e66566181b2426678fea65a6375a940e5e0a",
+    "public/learn-code/llm-observability/burn_rate.py": "b4c28ef40352e816825cb34d71a3d2450ce59e3f17524033d320ba0d7f1fca5e",
+    "public/learn-code/llm-observability/burn_rate.py.stdout.txt": "c5dae8a454a92c8c5adf192bf51cfb07ab97269c4cec68a653f244b09e4c22a8",
+    "public/learn-code/llm-observability/data-provenance.md": "0cf4c164c8b1b74c6a576ecd9f7c07cc755c9e4f3aed00b3e42c1444bd68a3e4",
+    "public/learn-code/llm-observability/drift.py": "452fc6421c326bd883a5d95c303e298aa320968f708abb04e93a3013fe5fcf42",
+    "public/learn-code/llm-observability/drift.py.stdout.txt": "7d05d654e8739284bc2abeeddb3c343f2864d41b2c161135ffe1e2fe540226f3",
+    "public/learn-code/llm-observability/eval_uncertainty.py": "1a8775c61fefa8a7ff0314fe00bb8a7411a40fd7ff87ea8b9f37f67943eb6359",
+    "public/learn-code/llm-observability/eval_uncertainty.py.stdout.txt": "0ff92d43b87fe37a4de68fa244ac30d8b69e0a2761dc3fedfc3bd774952a4459",
+    "public/learn-code/llm-observability/latency_histogram.py": "812879146972dbd9b217937e559cb71f8d5ec8bb21a8fd0504641c977a654d8e",
+    "public/learn-code/llm-observability/latency_histogram.py.stdout.txt": "02a7b5e30a5d83652b28ee6a50f7617871531fc9c565c26426be217b27e24255",
+    "public/learn-code/llm-observability/otel_bridge.py": "3b52700c88c935a130651b6d927f6f583ea314b06ac1f8646e65c64d95a443aa",
+    "public/learn-code/llm-observability/prometheus_bridge.py": "06750e07e7938d8b700ca50a91e236f2372817b1d0612ff906343f76422f04cd",
+    "public/learn-code/llm-observability/safe_logging.py": "ba17d9d5282ce346c818b492a13f37845f8f4617e532c2f7affc32346eddb3da",
+    "public/learn-code/llm-observability/safe_logging.py.stdout.txt": "a242440cbeb7187038733a596f7718255450f420a3cfd22793cf0d9af7eb5585",
+    "public/learn-code/llm-observability/sampling.py": "e3d548d4247416d4c873253709fc3ac32c38281a5185d2650e5ee88d9f7aaac7",
+    "public/learn-code/llm-observability/sampling.py.stdout.txt": "effd3a2ca552d42a8295dd21e3aaa72131b7f53c4d9cb563f5a4f016c8d92b1a",
+    "public/learn-code/llm-observability/serving_metrics.py": "f3c29fb127e678b0b3aef9303bac59d4a6a8d03696920d7622a3e680813f1473",
+    "public/learn-code/llm-observability/serving_metrics.py.stdout.txt": "19e6cb6dea4fb8244c40b8d58506eb62e3e04fdc71db1a548dc4272f9a2a0d80",
+    "public/learn-code/llm-observability/trace_request.py": "266cbdceee86a6c7656d0df033c15b9f478ebbeab89eb8c33cbb09a153782fc1",
+    "public/learn-code/llm-observability/trace_request.py.stdout.txt": "b873e5bdcb2bbc8286a91d92aa741324c6001acf7a44090f78acb51d511e95d0",
+    "public/learn-code/llm-observability/configs/collector-tail-sampling.yaml": "487c7e96ff0141d9f151d46df88664fb5427912117e1168d1a35d3b027c48a24",
+    "public/learn-code/llm-observability/configs/ttft-slo-rules.yaml": "ac8e066a02e4eab41347bb3e3ad49ac2fd77fe31aff54e864b97cb566a8c68c9"
+   }
+  },
+  "implementation": {
+   "status": "in-progress"
+  },
+  "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+ }
+}

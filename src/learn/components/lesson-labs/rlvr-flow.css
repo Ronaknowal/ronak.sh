@@ -88,3 +88,9 @@
 .rlvr-subsets { display:flex; flex-wrap:wrap; gap:.2rem .4rem; }
 .rlvr-subsets span { font-size:.7rem; line-height:1.3; border-bottom:2px solid; padding:.1rem .25rem; white-space:nowrap; }
 .rlvr-card .rlvr-raw, .rlvr-table td .rlvr-raw { white-space:pre; display:inline; }
+/* D11: four estimators by two moments; fixed columns so it stays a table at phone widths. */
+.rlvr-table.rlvr-moments { table-layout: fixed; width: 100%; font-size: max(12px, .72em); margin: .3em 0 .8em; }
+.rlvr-table.rlvr-moments :is(th, td) { padding: .3em .25em; line-height: 1.3; }
+.rlvr-table.rlvr-moments th { overflow-wrap: break-word; hyphens: auto; }
+.rlvr-table.rlvr-moments td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rlvr-table.rlvr-moments tbody th { font-weight: 600; text-align: left; }

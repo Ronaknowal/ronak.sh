@@ -1,8 +1,8 @@
-"""Freeze exact human comparison strings; no model sees selection or splitting.
+"""Save exact human comparison strings; no model sees selection or splitting.
 
 python pair_records.py --source helpful-base-data.jsonl.gz --output records.json
-Without --source, audit the supplied offline records.json. Standard library only.
-The original RLHF grouping seed is retained deliberately for cross-lesson continuity.
+Without --source, audit the included offline records.json. Standard library only.
+It keeps the RLHF lesson's grouping seed so both lessons share one split.
 """
 import argparse
 from collections import Counter, defaultdict

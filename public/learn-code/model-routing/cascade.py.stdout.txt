@@ -1,0 +1,17 @@
+one request, 500 tokens in and 300 out
+  small c_s = $0.0020   large c_l = $0.0100   ratio r = c_s/c_l = 0.200
+  cascade cost = c_s + (1 - h) c_l; cheaper than always-large when h > r = 0.200
+  h = 0.10: cascade $0.0110 per request = 1.10 x always-large
+  h = 0.20: cascade $0.0100 per request = 1.00 x always-large
+  h = 0.50: cascade $0.0070 per request = 0.70 x always-large
+  h = 0.80: cascade $0.0040 per request = 0.40 x always-large
+
+600 test requests: always-small quality 0.672 at cost 0.20; always-large 0.897 at cost 1.00
+ tau     kept h  escalated  quality  cost  wrong answers kept  latency direct / escalated (mean, p95, s)
+ -0.5      0.212      0.788    0.898  0.99                   1  1.65, 3.57 / 8.07, 18.43
+ -1.0      0.370      0.630    0.898  0.83                   2  1.65, 3.57 / 8.43, 19.34
+ -1.5      0.512      0.488    0.897  0.69                   6  1.74, 4.01 / 8.56, 19.37
+ -2.0      0.638      0.362    0.877  0.56                  23  1.75, 4.01 / 9.03, 19.83
+ -2.5      0.730      0.270    0.840  0.47                  53  1.80, 4.09 / 9.22, 19.34
+ -3.0      0.823      0.177    0.785  0.38                  97  1.81, 4.09 / 9.98, 19.34
+ -4.0      0.952      0.048    0.698  0.25                 168  1.90, 4.42 / 9.75, 16.06

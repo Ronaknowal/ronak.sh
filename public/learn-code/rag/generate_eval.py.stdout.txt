@@ -1,0 +1,40 @@
+GPT-2 on 20 questions whose answer is a value (greedy decoding)
+
+closed book    correct  0 of 20
+retrieved      correct  5 of 20
+evidence only  correct  4 of 20
+
+Where each retrieved-context answer went wrong:
+  correct          5  q01 q11 q12 q27 q50
+  retrieval miss   0  
+  distracted       0  
+  reader failure  15  q02 q04 q14 q16 q17 q18 q25 q26 q28 q32 q42 q43 q46 q49 q53
+
+Number check on the retrieved-context answers (every number in the answer is in the sources):
+  correct and grounded      5
+  wrong but grounded        7
+  wrong, invented number    2
+  no number in the answer   6
+
+Some answers (retrieved context):
+  q11 How much does express delivery cost?
+      -> Express shipping takes 1 to 2 business days and costs $14. Orders placed before 2 pm Eastern time on a business day  [gold 14; correct; grounded True]
+  q12 What is the minimum order for free standard shipping?
+      -> The minimum order is $75.  [gold 75; correct; grounded True]
+  q14 How long does delivery to Hawaii take?
+      -> Within 24 hours. [1]  [gold 5 to 10; wrong; grounded True]
+  q17 I ordered the wrong colour twenty minutes ago. Can I still cancel?
+      -> You can cancel an order within 30 minutes of placing it from the order confirmation page or from Orders. After 30 minutes the  [gold 60; wrong; grounded False]
+  q43 How much does the Summit 3L weigh?
+      -> The Summit 3L weighs about 1.5 kg.  [gold 365; wrong; grounded False]
+  q53 What is the waterproof rating of the RL-204?
+      -> The waterproof rating is based on the number of days it has been in use. The waterproof rating is based on the number  [gold 20,000; wrong; grounded None]
+
+Evidence position among 5 sources (the other four: the most similar sections without the evidence):
+  position 1: correct 2 of 20
+  position 2: correct 2 of 20
+  position 3: correct 3 of 20
+  position 4: correct 5 of 20
+  position 5: correct 4 of 20
+
+saved answers.json

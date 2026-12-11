@@ -1,7 +1,7 @@
 """Complete tiny autoregressive RLHF: SFT, pair reward, sampling, GAE, PPO.
 
 python token_ppo.py --output token-ppo-results.json
-Requires torch and the supplied causal_backbone.py/token_credit.py helpers.
+Requires torch and the included causal_backbone.py/token_credit.py helpers.
 All comparisons here are constructed; real human data has a separate program.
 """
 import argparse

@@ -1,0 +1,51 @@
+/* Retrieval-Augmented Generation: drawings and labs in the reading flow. */
+.rag-flow .rag-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.rag-flow .rag-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.rag-flow .rag-drawing-box { width: 100%; min-width: 0; }
+.rag-flow .rag-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.rag-flow .rag-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.rag-flow .rag-drawing text.rag-strong { font-weight: 600; }
+.rag-flow .rag-drawing text.rag-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+
+.rag-flow .rag-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.rag-flow .rag-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.rag-flow .rag-table td, .rag-flow .rag-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.rag-flow .rag-table thead th { color: #bfc2cf; font-weight: 500; }
+.rag-flow .rag-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.rag-flow .rag-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.rag-flow .rag-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.rag-flow .rag-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.rag-flow .rag-cards dd { display: inline; margin: 0; }
+
+.rag-flow .rag-math { overflow-x: auto; max-width: 100%; }
+.rag-flow .rag-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.rag-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.rag-flow .rag-select { display: grid; gap: 0.3rem; flex: 1 1 100%; color: #b9b9b9; font-size: 0.9rem; }
+.rag-flow .rag-select select { width: min(22em, 100%); }
+.rag-flow .rag-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.rag-flow .rag-practice details { margin: 0.6em 0; }
+.rag-flow .rag-practice summary { cursor: pointer; color: #f0cd7c; }
+.rag-flow pre { max-width: 100%; }
+.rag-flow .rag-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.rag-flow .rag-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.rag-flow .rag-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; flex: none; }
+.rag-flow .rag-key i.rag-key-bar { border-radius: 1px; height: 0.35em; width: 1.2em; }
+.rag-flow .rag-key i.rag-key-ring { border: 2px solid #ffffff; background: transparent; }
+
+/* Inline code identifiers break only after . _ : / - */
+.rag-flow code { overflow-wrap: normal; word-break: normal; }
+.rag-flow .rag-quote { border-left: 2px solid #5d6170; padding: 0.1em 0 0.1em 0.9em; margin: 0.8em 0; color: #d6d8e0; }
+.rag-flow .rag-prompt { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-size: 0.86em; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word; color: #d6d8e0; margin: 0; }
+.rag-flow .rag-prompt mark { background: transparent; color: #ff9fbd; }
+.rag-flow .rag-prompt .rag-source { color: #bcd8ff; }
+.rag-flow .rag-prompt .rag-q { color: #f3d48f; }
+.rag-flow .rag-panel-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17em), 1fr)); gap: 1.25em 2em; align-items: start; }
+.rag-flow .rag-panel-pair h4 { margin: 0 0 0.4em; font-size: 0.95em; font-weight: 600; color: #e4e7ef; }
+.rag-flow .rag-answer { margin: 0.5em 0 0; color: #e4e7ef; }
+.rag-flow .rag-answer strong { color: #f3d48f; font-weight: 500; }

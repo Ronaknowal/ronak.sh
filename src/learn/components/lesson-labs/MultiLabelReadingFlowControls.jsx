@@ -386,10 +386,12 @@ export function MultiLabelQuantity({ label, value, onChange, min, max, step = .1
         const next = event.key === 'Home' ? min : event.key === 'End' ? max : Math.min(max, Math.max(min, value + direction * step));
         change(Number(next.toFixed(10)));
       }} />
-    <label htmlFor={id}>Exact value</label>
-    <input id={id} type="text" inputMode="decimal" value={draft} aria-label={`${spoken}: exact value`}
-      aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined}
-      onChange={event => edit(event.target.value)} />
+    <div className="mlf-exact">
+      <label htmlFor={id}>Exact value</label>
+      <input id={id} type="text" inputMode="decimal" value={draft} aria-label={`${spoken}: exact value`}
+        aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : undefined}
+        onChange={event => edit(event.target.value)} />
+    </div>
     {error && <span className="mlf-error" id={`${id}-error`} role="alert">{error}</span>}
   </fieldset>;
 }
@@ -479,23 +481,29 @@ export function useFittedTable(box) {
   }, [box]);
 }
 
-export function MultiLabelTable({ caption, children }) {
+// A live caption announces changes, for tables whose caption carries the lab's readout.
+// A long table's excerpt also keeps the row marked aria-current (the inspected row).
+export function MultiLabelTable({ caption, live = false, children }) {
   const box = useRef(null);
   const [rowCount, setRowCount] = useState(0);
+  const [currentRow, setCurrentRow] = useState(-1);
   const [expanded, setExpanded] = useState(false);
   useFittedTable(box);
   useLayoutEffect(() => {
-    const count = box.current?.querySelectorAll('table > tbody > tr').length || 0;
-    if (count !== rowCount) setRowCount(count);
+    const rows = [...(box.current?.querySelectorAll('table > tbody > tr') || [])];
+    if (rows.length !== rowCount) setRowCount(rows.length);
+    const current = rows.findIndex(row => row.getAttribute('aria-current') === 'true');
+    if (current !== currentRow) setCurrentRow(current);
   });
   const long = rowCount > LONG_TABLE_ROWS;
   const excerpt = long && !expanded;
+  const extra = excerpt && currentRow >= EXCERPT_ROWS;
   return <div className="mlf-table-object">
     <div ref={box} className={`mlf-table-fit${excerpt ? ' is-excerpt' : ''}`}>
-      <table><caption>{notateTree(caption)}</caption>{notateTree(children)}</table>
+      <table><caption aria-live={live ? 'polite' : undefined}>{notateTree(caption)}</caption>{notateTree(children)}</table>
     </div>
     {long && <p className="mlf-table-count">
-      {excerpt ? `Showing the first ${EXCERPT_ROWS} of ${rowCount} rows. ` : `Showing all ${rowCount} rows. `}
+      {excerpt ? `Showing the first ${EXCERPT_ROWS} of ${rowCount} rows${extra ? ' and the inspected row' : ''}. ` : `Showing all ${rowCount} rows. `}
       <button type="button" className="mlf-table-toggle" aria-expanded={!excerpt} onClick={() => setExpanded(value => !value)}>
         {excerpt ? `Show all ${rowCount} rows` : `Show only the first ${EXCERPT_ROWS} rows`}
       </button>

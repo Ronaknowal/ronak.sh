@@ -890,6 +890,50 @@ export function StandardizationRows() {
   );
 }
 
+// One row per estimator with both questions' bars side by side on a common axis, so the
+// eight values form a short chart that stays next to the controls.
+function QuestionBars({ rows, maximum }) {
+  const names = ['exact q(1−q)', 'self mean', 'LOO', 'standardized'];
+  const heading = React.useId();
+  // The visible heading names the table; the table holds only rows.
+  return (
+    <div className="grouped-qbars">
+      <p id={heading}>Expected success-logit gradient · common axis 0 to {fmt(maximum)}</p>
+      <div role="table" aria-labelledby={heading}>
+      <div className="grouped-qbars-row grouped-qbars-head" role="row">
+        <span role="columnheader">Estimator</span>
+        {rows.map((_, index) => (
+          <span key={index} role="columnheader" style={{ color: colours[index] }}>
+            Question {index + 1}
+          </span>
+        ))}
+      </div>
+      {names.map((name, k) => (
+        <div className="grouped-qbars-row" role="row" key={name}>
+          <span role="rowheader">{name}</span>
+          {rows.map((row, index) => {
+            const value = k === 0 ? row.target : row.estimates[k - 1];
+            return (
+              <span className="grouped-qbars-cell" role="cell" key={index}>
+                <span className="grouped-bar-axis" aria-hidden="true">
+                  <i
+                    style={{
+                      background: colours[index],
+                      width: `${(Math.min(Math.abs(value), maximum) / maximum) * 100}%`,
+                    }}
+                  />
+                </span>
+                <output>{fmt(value)}</output>
+              </span>
+            );
+          })}
+        </div>
+      ))}
+      </div>
+    </div>
+  );
+}
+
 export function QuestionWeighting() {
   const [q, setQ] = useState([0.1, 0.7]);
   const rows = q.map((probability) => ({
@@ -916,35 +960,26 @@ export function QuestionWeighting() {
         ))}
       </Branches>
       <Controls>
+        <div className="grouped-qfields">
+          {q.map((value, index) => (
+            <NumberField
+              key={index}
+              label={`Question ${index + 1} success probability`}
+              value={value}
+              min={0}
+              max={1}
+              onChange={(next) => setQ(q.map((old, i) => (i === index ? next : old)))}
+            />
+          ))}
+        </div>
         <button type="button" onClick={() => setQ([0.5, 0.5])}>
           Equal questions
         </button>
         <button type="button" onClick={() => setQ([0.1, 0.7])}>
           Reset
         </button>
-        {q.map((value, index) => (
-          <NumberField
-            key={index}
-            label={`Question ${index + 1} success probability`}
-            value={value}
-            min={0}
-            max={1}
-            onChange={(next) => setQ(q.map((old, i) => (i === index ? next : old)))}
-          />
-        ))}
       </Controls>
-      <Bars
-        label="Expected success-logit gradient"
-        maximum={Math.max(0.3, ...rows.flatMap((row) => row.estimates))}
-        rows={rows.flatMap((row, index) => [
-          { label: `Q${index + 1} exact q(1−q)`, value: row.target, colour: index },
-          ...row.estimates.map((value, i) => ({
-            label: `Q${index + 1} ${['self mean', 'LOO', 'standardized'][i]}`,
-            value,
-            colour: index,
-          })),
-        ])}
-      />
+      <QuestionBars rows={rows} maximum={Math.max(0.3, ...rows.flatMap((row) => row.estimates))} />
       <p>
         The expectation sums over 16 possible binary groups per question; zero-probability groups
         contribute zero and are omitted from enumeration. The coordinates belong to these separate

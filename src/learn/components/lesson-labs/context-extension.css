@@ -1,0 +1,50 @@
+/* Context-extension lesson: drawings, labs and tables in the reading flow.
+   Colour meanings are declared in ContextExtensionShared.jsx; every colour also has a printed label. */
+
+.cwe-lesson .cwe-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
+.cwe-lesson .cwe-canvas svg { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; overflow: visible; }
+.cwe-lesson .cwe-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; fill: #cfc9bd; }
+.cwe-lesson .cwe-label { paint-order: stroke; stroke: #0a0a0a; stroke-width: 4px; stroke-linejoin: round; }
+
+.cwe-lesson .cwe-figure { margin: 1.8rem 0 1.4rem; padding: 0; border: 0; min-width: 0; max-width: 100%; color: #dedbd3; }
+.cwe-lesson .cwe-figure figcaption { margin: .6rem 0 1rem; line-height: 1.7; color: #cfc9bd; }
+
+.cwe-lesson .cwe-key { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; margin: .3rem 0 .6rem; font-size: .9rem; line-height: 1.6; color: #cfc9bd; }
+.cwe-lesson .cwe-key > span { display: inline-flex; align-items: center; gap: .4rem; }
+.cwe-lesson .cwe-key svg { flex: none; width: 30px; height: 14px; max-width: none; margin: 0; display: inline-block; }
+
+/* Tables: cells wrap; a table that still does not fit becomes one labelled card per row. */
+.cwe-lesson .cwe-table-wrap { max-width: 100%; min-width: 0; margin: 1rem 0 1.4rem; }
+.cwe-lesson .cwe-table { border-collapse: collapse; width: 100%; line-height: 1.55; }
+.cwe-lesson .cwe-table caption, .cwe-lesson .cwe-table-caption { text-align: left; font-weight: 500; padding: .4rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.cwe-lesson .cwe-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .6rem; text-align: left; vertical-align: top; white-space: normal; overflow-wrap: normal; word-break: normal; }
+.cwe-lesson .cwe-table th { font-weight: 500; }
+.cwe-lesson .cwe-table thead th { color: #cfc9bd; }
+.cwe-lesson .cwe-cards ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .7rem; }
+.cwe-lesson .cwe-cards li { border-left: 2px solid #4a4640; padding: .3rem 0 .3rem .8rem; margin: 0; min-width: 0; }
+.cwe-lesson .cwe-cards dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; min-width: 0; }
+.cwe-lesson .cwe-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.cwe-lesson .cwe-cards dt { color: #b3ada2; }
+.cwe-lesson .cwe-cards dt::after { content: ':'; }
+.cwe-lesson .cwe-cards dd { margin: 0; overflow-wrap: break-word; min-width: 0; max-width: 100%; }
+
+/* Equations keep their own line; long ones are split into several displays in the source. */
+.cwe-lesson .lesson-math-display { max-width: 100%; }
+.cwe-lesson .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; text-align: left; padding-block: .2rem; }
+.cwe-lesson .katex-display > .katex { text-align: left; }
+
+/* Inline formulas at the prose size, so their subscripts stay at 12 px or more with a 16 px default font. */
+.cwe-lesson .lesson-inline-math { font-size: 0.95em !important; }
+
+/* Inline code identifiers break only after . _ : / - (marked with <wbr> in the source). */
+.cwe-lesson :is(p, li, td, th, dd, figcaption) code { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.cwe-lesson :is(p, li) { overflow-wrap: break-word; }
+.cwe-lesson :is(li) { margin: .5rem 0; line-height: 1.75; }
+
+/* Lab text: words never split mid-word. */
+.cwe-lesson .flow-slider > span, .cwe-lesson .flow-readout { overflow-wrap: break-word; }
+.cwe-lesson .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+
+/* Practice */
+.cwe-lesson .cwe-practice { margin: 1.6rem 0; }
+.cwe-lesson .cwe-practice details { margin: .6rem 0; }

@@ -173,7 +173,7 @@ function MemberBranch({
       />
       <text x={130 + position * 155} y={y + 41} textAnchor="middle">σ</text>
       <text
-        x={96 + position * 155}
+        x={91 + position * 155}
         y={y + 14}
         style={{
           fill: labels[stage.column].color
@@ -264,7 +264,7 @@ export function RecordedChainEnsembleFigure() {
         width={760}
         height={820}
         cuts={[512]}
-        title={`Recorded query ${queryIndex + 1} [${query.join(', ')}]: complete trained member branches restore A/B/C before pooling`}
+        title={`Saved query ${queryIndex + 1} [${query.join(', ')}]: complete trained member branches restore A/B/C before pooling`}
       >
         {saved.members.map((row, index) => <MemberBranch key={index} member={row} index={index} selected={selected === index} query={query} />)}
         <path
@@ -291,14 +291,14 @@ export function RecordedChainEnsembleFigure() {
     </div>)}
     <FlowControls>
       <label>Inspect recorded member<select
-        aria-label="Recorded chain member"
+        aria-label="Saved chain member"
         value={selected}
         onChange={event => setSelected(Number(event.target.value))}
       >
         {saved.members.map((row, index) => <option key={index} value={index}>Member {index + 1} · {orderName(row.state.order)}</option>)}
       </select></label>
       <label>Aggregation object<select
-        aria-label="Recorded chain aggregation"
+        aria-label="Saved chain aggregation"
         value={aggregation}
         onChange={event => setAggregation(event.target.value)}
       >

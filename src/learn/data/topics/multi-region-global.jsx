@@ -1,1561 +1,415 @@
-import { Prose, H2, H3, Code, CodeBlock, Callout } from "../../components/content";
-import { MathBlock } from "../../components/content/Math.jsx";
-import { TokenStream, StepTrace, Heatmap, Plot } from "../../components/viz";
-import { colors } from "../../styles";
+import { Prose, H2, H3 } from '../../components/content';
+import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { MrgGlobalMap, MrgFloorBars, MrgSteering, MrgResidencyMatrix, MrgRollout } from '../../components/lesson-labs/MultiRegionDrawings.jsx';
+import { MrgTtftLab, MrgFailoverLab, MrgAvailabilityLab, MrgHeadroomLab } from '../../components/lesson-labs/MultiRegionLabs.jsx';
+import { Table } from '../../components/lesson-labs/MultiRegionShared.jsx';
+import '../../components/lesson-labs/lesson-flow.css';
+import '../../components/lesson-labs/multi-region.css';
 
-const multiRegionGlobal = {
-  title: "Multi-Region & Global Inference Infrastructure",
-  slug: "multi-region-global-inference-infrastructure",
-  readTime: "62 min",
-  content: () => (
-    <div>
+const CODE = '/learn-code/multi-region/';
+const Program = ({ file, language = 'python' }) => <RemoteCodeBlock source={CODE + file} language={language} title={file} filename={file} />;
+const Output = ({ file }) => <RemoteCodeBlock source={CODE + file} language="output" title={file} filename={file} />;
+const MathBlock = ({ children, label }) => <div className="mrg-math" tabIndex={0} role="region" aria-label={label}><SharedMathBlock>{children}</SharedMathBlock></div>;
+const lesson = (id, anchor = '') => `/learn/path/full-curriculum/${id}?module=large-language-models${anchor ? '#' + anchor : ''}`;
+const Alias = ({ id }) => <span id={id} aria-hidden="true" />;
 
-      {/* ======================================================================
-          1. WHY IT EXISTS
-          ====================================================================== */}
-      <H2>1. Why it exists</H2>
+function MultiRegionLesson() {
+  return <div className="lesson-flow mrg-flow">
+    <section>
+      <Prose>{"A chat assistant runs from one cloud region in Virginia. Its users in Germany wait a little longer than its users in New York for the first word of an answer; its users in Sydney wait noticeably longer, and nothing in the serving code can fix that, because the delay is the distance. Then a German bank signs up, and its contract says that its employees' prompts may be processed only inside the EU. Then, one evening, the Virginia region loses its GPU pool for two hours and every user everywhere sees errors. Each of these is a reason to run in more than one region, and each changes what the system has to do."}</Prose>
 
-      <Prose>
-        A single-region LLM deployment is a product with a geographic blind spot. It works well
-        for users who happen to be nearby; it works tolerably for everyone else; and it fails
-        catastrophically — legally, commercially, operationally — the moment any of four
-        structural forces materialize. Those forces are latency, data sovereignty, availability,
-        and raw GPU capacity. None of them is hypothetical. All four arrive together at every
-        organization that grows beyond a domestic user base.
-      </Prose>
+      <Prose opening="summary"><strong>{"You will learn to"}</strong>{" compute the latency floor that distance puts under time to first token and see which round trips an edge can remove; steer users to regions with GeoDNS or anycast and say how each behaves when a region fails; work out availability with several regions when failures are not independent; size the spare capacity that failover and spill-over need; route requests under data-residency rules that are kept even during a failure; decide which state can follow a request to another region; roll out model weights and versions region by region; and price traffic that crosses a region boundary."}</Prose>
 
-      <Prose>
-        Latency is the most visceral. A round-trip from Sydney to us-east-1 adds approximately
-        200 ms of pure network delay before a single inference FLOP is spent. For streaming
-        chat, that 200 ms appears as the gap between a user pressing send and the first token
-        appearing on screen — a gap that users perceive as "the product is slow" and attribute
-        to model quality rather than network geography. The correct mental model is that latency
-        is a wall built from the speed of light in fiber, and it is built before you write a
-        single line of serving code. The only way over the wall is to put compute closer to
-        the user.
-      </Prose>
+      <Prose opening="prerequisites"><strong>{"Prerequisites:"}</strong>{" "}<a href={lesson('inference-system-architecture-end-to-end')}>{"Inference System Architecture"}</a>{" (the gateway, router and workers; TTFT; availability along a path); "}<a href={lesson('request-routing-load-balancing')}>{"Request Routing & Load Balancing"}</a>{" (choosing an instance inside one pool); "}<a href={lesson('autoscaling-gpu-resource-management')}>{"Autoscaling & GPU Resource Management"}</a>{" (capacity in tokens, headroom, slow replica start-up); "}<a href={lesson('caching-strategies-semantic-exact-kv-cache-sharing')}>{"Caching Strategies"}</a>{" and "}<a href={lesson('rate-limiting-quota-management-fairness')}>{"Rate Limiting"}</a>{" (state that lives beside the workers)."}</Prose>
 
-      <Prose>
-        Data sovereignty is more absolute. The EU General Data Protection Regulation requires
-        that personal data concerning EU residents be processed within the European Economic
-        Area or transferred under adequacy frameworks that impose equivalent protections.
-        Healthcare data in Canada, defense data in the US, financial data in Singapore — each
-        jurisdiction adds its own layer. The practical effect is not a preference but a hard
-        constraint on the routing decision: an EU user's prompt, the model's response to it,
-        any KV cache state derived from it, and any log record containing that content must
-        stay within the EU region. No latency saving, cost reduction, or capacity argument
-        overrides a legal prohibition. Residency constraints are the first filter applied to
-        every routing decision, not a tiebreaker at the end.
-      </Prose>
+      <Prose opening="route">{"Sections 1–2 draw the system and the time distance adds; sections 3–6 cover steering, failover, availability and spare capacity; sections 7–10 cover residency, state, model versions and the cost of crossing regions; section 11 brings the choices together. Each lab runs a small model in your browser; the same models are Python programmes on this page, which print the numbers quoted in the text."}</Prose>
+    </section>
 
-      <Prose>
-        Availability math makes the case for geographic redundancy arithmetically. A single
-        region at 99.9% availability produces about 8.76 hours of downtime per year. With two
-        independent regions: <Code>1 - (1-0.999)^2 = 0.999999</Code> — about 32 seconds of
-        expected downtime annually, assuming failures are independent. With three regions the
-        expected annual downtime is roughly 30 milliseconds. For a product whose customers are
-        paying for inference access, a regional outage that is visible for hours rather than
-        seconds is a contract-level event. Multi-region deployment is how frontier labs maintain
-        four-nines availability despite hardware failures, datacenter incidents, and the
-        occasional BGP misfire.
-      </Prose>
+    <section>
+      <Alias id="1-start-with-the-problem" />
+      <Alias id="2-build-the-intuition" />
+      <H2>{"1. One service, four regions, two planes"}</H2>
 
-      <Prose>
-        GPU supply is the fourth driver and the least intuitive. A single region caps at
-        roughly 10,000–25,000 H100-class GPUs under current hyperscaler buildout rates. That
-        ceiling is real and has been hit. A frontier lab running a 405B parameter model at
-        commercial scale across millions of daily users needs more capacity than any single
-        datacenter can provision in a reasonable timeframe. Multi-region is not only a
-        reliability choice — it is a capacity choice, distributing the aggregate load across
-        regional fleets that together exceed what any single site can hold.
-      </Prose>
+      <Prose>{"Four forces push a service out of one region. "}<strong>{"Latency"}</strong>{": users far from the region wait for the distance on every round trip. "}<strong>{"Residency"}</strong>{": some customers require their data to be processed in a named jurisdiction. "}<strong>{"Availability"}</strong>{": a whole region can fail, and a service in one region fails with it. "}<strong>{"Capacity"}</strong>{": one region may not have, or may not be able to get, as many GPUs as the service needs. What does a service built for all four look like? The drawing shows the one this lesson follows."}</Prose>
 
-      <Callout accent="purple">
-        Multi-region infrastructure answers four simultaneous imperatives: bring compute within
-        40 ms of every user, keep regulated data within its jurisdiction, ensure regional
-        outages do not kill global service, and aggregate GPU capacity beyond any single
-        datacenter's ceiling.
-      </Callout>
+      <MrgGlobalMap />
 
-      {/* ======================================================================
-          2. CORE INTUITION
-          ====================================================================== */}
-      <H2>2. Core intuition</H2>
+      <ol className="mrg-steps">
+        <li>{"The user's request reaches an edge location near Sydney, chosen by DNS or by anycast routing (section 3)."}</li>
+        <li>{"The edge's router applies the tenant's residency rule: which regions may process this request at all (section 7)."}</li>
+        <li>{"Among the allowed regions it drops those that are unhealthy or have no spare capacity (sections 4–6)."}</li>
+        <li>{"It ranks the rest by measured round trip from the user's side and picks the nearest: Tokyo (section 2)."}</li>
+        <li>{"Inside Tokyo the gateway admits the request and the router picks one worker, as in "}<a href={lesson('request-routing-load-balancing', '1-four-decisions-between-a-client-and-a-gpu')}>{"Request Routing"}</a>{"."}</li>
+      </ol>
 
-      <H3>Active-active vs active-passive</H3>
+      <Prose>{"Read the drawing from the top. Users connect to "}<strong>{"edge locations"}</strong>{" close to them; an edge can end the user's TCP and TLS connections nearby and forward requests over the provider's network. Below them are four "}<strong>{"regions"}</strong>{", each a complete copy of the serving stack: a gateway, a pool of GPU workers and the KV caches those workers hold. Frankfurt and Amsterdam sit inside the dashed "}<strong>{"EU residency boundary"}</strong>{": requests from tenants whose contracts require EU processing may go to those two regions and nowhere else. Each region keeps its own colour in every drawing and lab that follows."}</Prose>
 
-      <Prose>
-        The two canonical patterns for multi-region serving differ in how they distribute
-        operational load. In an active-active topology, every region simultaneously serves
-        real user traffic. Users are routed to whichever eligible region is nearest and
-        healthiest. All regions carry full capacity. When a region fails, the traffic it was
-        serving re-routes to the remaining active regions, which absorb the load. Active-active
-        maximizes hardware utilization and provides the lowest typical latency, because the
-        nearest region is always serving. Its cost is that every region must be provisioned to
-        handle its share of a peak that can include redistributed traffic from a failed peer.
-        A three-region active-active fleet designed for a 10,000-request-per-second peak must
-        be provisioned such that any two regions can absorb the full 10,000 RPS — not the
-        usual 3,333 each.
-      </Prose>
+      <Prose>{"At the bottom is the "}<strong>{"control plane"}</strong>{": the systems that decide routing policy, track health, hold quotas and say which model version each region should serve. It sends configuration down to the regions; requests never pass through it. Everything that carries requests, from the edges to the workers, is the "}<strong>{"data plane"}</strong>{". AWS describes the same split for its own services: control planes are complex workflows with many dependencies, while data planes are kept simpler so that they fail less often. The practical rule is "}<strong>{"static stability"}</strong>{": a region should keep serving with the configuration it already has if the control plane disappears, and recovering from a failure should not depend on calling a control plane that may itself be impaired."}</Prose>
 
-      <Prose>
-        In an active-passive topology, one primary region handles all production traffic while
-        one or more secondary regions sit on standby, receiving no user traffic until a
-        failover event. Active-passive simplifies the operational model and eliminates the
-        over-provisioning requirement, because the standby capacity is not consuming GPU time
-        on idle inference workers. Its cost is a cold-start problem: when the primary fails,
-        the secondary takes minutes to reach full readiness if it was truly cold. In practice,
-        active-passive deployments keep the secondary at low readiness — a warm standby that
-        has the weights loaded and the serving stack running but is not scheduled for user
-        traffic — to reduce failover time to under a minute. The GPU cost of this warm standby
-        is the premium paid for simpler operations.
-      </Prose>
+      <Prose>{"The five numbered steps are the order of decisions this lesson builds. The order matters: residency comes first because no amount of latency or capacity can make a forbidden region acceptable, and the choice inside a region comes last because it only makes sense once the region is fixed."}</Prose>
+    </section>
 
-      <H3>Data plane and control plane split</H3>
+    <section>
+      <Alias id="3-make-the-idea-precise" />
+      <H2>{"2. Distance puts a floor under time to first token"}</H2>
 
-      <Prose>
-        The cleanest architectural principle in multi-region serving is the split between
-        what can travel freely across regions and what cannot. Model weights are globally
-        replicated: they are immutable artifacts with no personal data, and replicating them
-        to every serving region is both safe and necessary. Safety classifiers, tokenizers,
-        routing logic, and system configuration follow the same rule — they are infrastructure,
-        not user content, and can and should be consistent globally.
-      </Prose>
+      <Prose>{"How much time does distance itself cost? Light in optical fibre travels at about 200,000 km/s, two thirds of its speed in vacuum, because glass slows it. A request and its answer must cover the distance there and back, so for two places a great-circle distance "}<InlineMath>{"d"}</InlineMath>{" apart no network can do better than"}</Prose>
 
-      <Prose>
-        User data is region-pinned. This includes the prompt and every derivative of it:
-        the model's response, the KV cache state computed from the prompt, request logs, per-
-        user metrics, and any cached output stored for retrieval. All of these are downstream
-        of a user's input and inherit its residency constraint. The architectural expression
-        of this principle is a data plane — the serving infrastructure that handles actual
-        token generation — that is strictly regional, operating independently per region and
-        never moving user-derived content across a region boundary.
-      </Prose>
+      <MathBlock label="Round-trip floor in fibre">{"t_{\\min}=\\frac{2d}{v},"}</MathBlock>
 
-      <Prose>
-        The control plane, by contrast, can be either centralized or federated. Centralized
-        control planes maintain a global view of regional health, capacity, and routing
-        policy, making routing decisions in a single authoritative location. Federated control
-        planes distribute routing logic to each region, with each region maintaining its own
-        view of global state via gossip or consensus protocols. Centralized control planes are
-        simpler to reason about but create a single point of failure; federated ones are more
-        resilient but harder to keep consistent. Most mature deployments federate the data
-        path (each region routes independently) while maintaining a centralized policy layer
-        (a single authoritative source for residency rules, model availability, and capacity
-        targets).
-      </Prose>
+      <Prose>{"where v, the speed of light in glass, is about 200,000 km/s. That is 1 ms of round trip for every 100 km of distance. Real paths are longer than the great circle, because cables follow coasts and seabeds and pass through exchange points, and each router adds a little queueing. Microsoft publishes the measured median round trips between its regions; the drawing sets seven of them against the floor."}</Prose>
 
-      <H3>The routing decision tree</H3>
+      <MrgFloorBars />
 
-      <StepTrace
-        label="global request routing — from DNS resolution to worker dispatch"
-        steps={[
-          {
-            label: "1. DNS / anycast",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "user IP → GeoIP lookup", color: colors.purple },
-                { label: "→", color: "#6b7280" },
-                { label: "nearest edge PoP", color: colors.purple },
-              ]} />
-            ),
-          },
-          {
-            label: "2. residency filter (hard constraint)",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "user_region → allowed_regions[]", color: "#f87171" },
-                { label: "→", color: "#6b7280" },
-                { label: "violating regions pruned", color: "#f87171" },
-              ]} />
-            ),
-          },
-          {
-            label: "3. capacity + latency sort (soft optimization)",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "rank by: latency + load + cost", color: "#f59e0b" },
-                { label: "→", color: "#6b7280" },
-                { label: "target region selected", color: "#f59e0b" },
-              ]} />
-            ),
-          },
-          {
-            label: "4. health check",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "region health probe", color: "#60a5fa" },
-                { label: "→", color: "#6b7280" },
-                { label: "PASS → dispatch", color: "#4ade80" },
-                { label: "FAIL → next candidate", color: "#f87171" },
-              ]} />
-            ),
-          },
-          {
-            label: "5. intra-region dispatch",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "prefix-hash LB", color: colors.gold },
-                { label: "→", color: "#6b7280" },
-                { label: "worker pool", color: colors.gold },
-                { label: "→", color: "#6b7280" },
-                { label: "inference", color: colors.gold },
-              ]} />
-            ),
-          },
-        ]}
-      />
+      <Prose>{"Frankfurt to Virginia is 6,785 km, so the floor is 67.9 ms; the measured median is 94 ms, 1.39 times the floor. Most long pairs are 1.3 to 1.6 times their floor. Two stand out. Frankfurt–Amsterdam is close to 3 times its floor, because at 368 km the fixed costs of routers and data-centre networks matter more than the distance. Frankfurt–Tokyo is 2.5 times its floor: the great circle runs over Russia, while the traffic in this measurement takes a much longer route. The lesson's numbers use these measurements (the 30 days ending 30 July 2026) and city coordinates for the floor."}</Prose>
 
-      {/* ======================================================================
-          3. MATHEMATICAL FOUNDATION
-          ====================================================================== */}
-      <H2>3. Mathematical foundation</H2>
+      <Prose>{"Time to first token is where users feel this. The "}<a href={lesson('inference-system-architecture-end-to-end', '2-time-one-request-ttft-and-tpot')}>{"architecture lesson"}</a>{" split TTFT into network, queueing and prefill time. The network part is a count of round trips, and the count depends on the connection. A client that opens a fresh connection first spends one round trip on the TCP handshake and one on the TLS 1.3 handshake, and then a third carrying the request out and the first token back. With a user's access round trip "}<InlineMath>{"a"}</InlineMath>{", a backbone round trip "}<InlineMath>{"b"}</InlineMath>{" to the serving region and server time "}<InlineMath>{"S"}</InlineMath>{" for queueing and prefill:"}</Prose>
 
-      <H3>Network round-trip and TTFT contribution</H3>
+      <MathBlock label="TTFT on a new direct connection">{"\\begin{aligned}&\\text{TTFT}_{\\text{direct}}\\\\&\\quad\\approx 3\\,(a+b)+S\\end{aligned}"}</MathBlock>
 
-      <Prose>
-        The network round-trip time (RTT) from a client to a region is bounded below by the
-        speed of light in fiber, roughly 200,000 km/s after accounting for refractive index.
-        For a Sydney-to-Virginia path of approximately 16,000 km in cable distance, the
-        one-way propagation delay is about 80 ms, giving a minimum RTT of 160 ms. Measured
-        RTT is typically 200–220 ms due to routing hops, queuing at intermediate nodes, and
-        the non-great-circle routing of undersea cables.
-      </Prose>
+      <Prose>{"An edge near the user changes only the handshakes. The client's TCP and TLS connections end at the edge, one short access round trip away, and the edge already holds an open connection to the region. The request still has to travel to the region and the token back:"}</Prose>
 
-      <MathBlock>
-        {"\\text{RTT}_{\\min} = \\frac{2 \\times d_{\\text{cable}}}{c_{\\text{fiber}}} \\approx \\frac{2 \\times 16{,}000 \\text{ km}}{200{,}000 \\text{ km/s}} = 160 \\text{ ms}"}
-      </MathBlock>
+      <MathBlock label="TTFT through a nearby edge">{"\\begin{aligned}&\\text{TTFT}_{\\text{edge}}\\\\&\\quad\\approx 2a+(a+b)\\\\&\\qquad+S\\end{aligned}"}</MathBlock>
 
-      <Prose>
-        This RTT adds directly to TTFT. A user in Sydney hitting a Virginia inference endpoint
-        cannot receive a first token faster than their RTT allows, regardless of how fast the
-        GPU prefills. A regional deployment in Sydney reduces RTT to 5–15 ms for local users,
-        reclaiming 140–190 ms of TTFT that was previously spent on speed-of-light overhead.
-        For interactive chat, that is the difference between a product that feels instant and
-        one that feels sluggish.
-      </Prose>
+      <Prose>{"And a client that already has an open connection pays one round trip: "}<InlineMath>{"(a+b)+S"}</InlineMath>{". No edge, protocol or private backbone removes the "}<InlineMath>{"b"}</InlineMath>{" in that last term. A provider's backbone can carry the traffic with less loss and jitter than the public internet, and over a better route than the internet would choose, but it cannot carry it faster than light in glass. Only serving from a nearer region shrinks "}<InlineMath>{"b"}</InlineMath>{"."}</Prose>
 
-      <H3>Availability under regional redundancy</H3>
+      <Prose>{"How do those terms compare for real places? In the lab, users near one city are served from one of the four regions. The access round trip is 20 ms and the server time 250 ms, both assumptions held fixed; the backbone round trip is the measured median."}</Prose>
 
-      <Prose>
-        If each region has independent availability <Code>A</Code>, the probability that all
-        <Code>N</Code> regions fail simultaneously is <Code>(1-A)^N</Code>. The composite
-        system availability is:
-      </Prose>
+      <MrgTtftLab />
 
-      <MathBlock>
-        {"A_{\\text{composite}} = 1 - (1 - A)^N"}
-      </MathBlock>
+      <Prose>{"At the default, users near Sydney served from Virginia wait 916 ms on a fresh connection, of which 666 ms is network: three round trips of 222 ms. Through an edge it is 512 ms, and on an open connection 472 ms. Choose Tokyo instead and all three fall, to 622, 414 and 374 ms, because the backbone round trip drops from 202 to 104 ms. Now choose users near Frankfurt and serve them from Frankfurt, then from Amsterdam: an 11 ms neighbour costs almost nothing, which is why a second region in the same area is a cheap place to fail over to. The other extreme is users near Tokyo served from Frankfurt or Amsterdam: over a second on a fresh connection."}</Prose>
 
-      <Prose>
-        For <Code>A = 0.999</Code> (99.9%, one region), <Code>A_composite = 0.999</Code>.
-        With two regions: <Code>1 - 0.001^2 = 0.999999</Code>. With three:
-        <Code>1 - 0.001^3 ≈ 0.999999999</Code>. The curve flattens quickly — two regions
-        already achieves six-nines for independent failures, and the marginal gain from a
-        fourth region is negligible unless correlated failures (shared infrastructure,
-        software bugs, cloud provider incidents) dominate. In practice, failures are not
-        independent — they cluster around software releases, cloud provider events, and
-        network incidents — so the benefit of the third and fourth region is primarily
-        protection against correlated events, not independent failures.
-      </Prose>
+      <Prose>{"Two caveats keep these numbers honest. TLS 1.3 can resume a session and send data in its first flight (0-RTT), and QUIC combines the transport and TLS handshakes, so a client may pay fewer than three round trips; the lab's three are the cost of a fresh TCP and TLS connection. And the server time is a stand-in: under load, queueing can dwarf every network term, as the "}<a href={lesson('inference-system-architecture-end-to-end', '3-load-turns-waiting-into-the-largest-term')}>{"architecture lesson's section 3"}</a>{" showed. The programme prints both parts of this section."}</Prose>
 
-      <H3>Replication cost</H3>
+      <Program file="mr_common.py" />
+      <Program file="latency_floor.py" />
+      <Output file="latency_floor.py.stdout.txt" />
+    </section>
 
-      <Prose>
-        Replicating model weights across regions has a direct storage cost. For a model with
-        parameters <Code>P</Code> in BF16 precision (2 bytes per parameter), across
-        <Code>R</Code> regions each holding <Code>K</Code> replicas:
-      </Prose>
+    <section>
+      <H2>{"3. Steering users to a region: GeoDNS and anycast"}</H2>
 
-      <MathBlock>
-        {"\\text{storage\\_cost} = P \\times 2 \\; \\text{bytes} \\times R \\times K \\times \\$_{\\text{storage\\_per\\_byte}}"}
-      </MathBlock>
+      <Prose>{"The user types one name, and the system must decide which region answers. There are two common mechanisms, and they put that decision in different places."}</Prose>
 
-      <Prose>
-        A 70B parameter model at BF16 occupies 140 GB. Across five regions with two replicas
-        each at $0.023/GB/month (S3 standard): <Code>140 × 5 × 2 × 0.023 ≈ $32/month</Code>.
-        Storage cost for weights is negligible. The expensive replication item is cross-region
-        data egress for the initial transfer: at $0.02–$0.08/GB for inter-region transfer,
-        pushing a 140 GB model to a new region costs $3–$11 per transfer event, which becomes
-        material during frequent model version rollouts across many regions.
-      </Prose>
+      <MrgSteering />
 
-      <H3>Cross-region egress cost model</H3>
+      <Prose>{"With "}<strong>{"GeoDNS"}</strong>{" (upper panel) the decision is made when the name is looked up. The client asks a recursive resolver, usually its ISP's or a public one; if the resolver has no fresh answer cached, it asks the service's authoritative DNS, which picks a region and returns that region's own address. The client then connects straight to the region. Amazon Route 53 offers several such policies. "}<strong>{"Latency-based"}</strong>{" records return the region with the lowest latency, using data AWS gathers over time between user networks and its regions, so the answer for one place can change from week to week. "}<strong>{"Geolocation"}</strong>{" records map the asker's location to a region by rule. "}<strong>{"Weighted"}</strong>{" records split answers by ratio, which is how traffic is shifted gradually. In each case the DNS server sees the resolver's address, not the user's, unless the resolver passes on part of the user's address in the EDNS client-subnet option; a user of a distant public resolver can be sent to a region that suits the resolver."}</Prose>
 
-      <Prose>
-        Cross-region egress — data transferred between regions — is billed by major cloud
-        providers at $0.01–$0.10/GB depending on source and destination. For LLM inference,
-        the cross-region traffic consists primarily of: KV cache transfers (for disaggregated
-        prefill-decode across region boundaries, which is rare but occurs in some capacity-
-        pooling configurations), model weight replication during rollouts, and control-plane
-        health and telemetry data. Chat response payloads are small (a 500-token response
-        serializes to roughly 2–3 KB) and their egress cost is negligible. The expensive item
-        is model replication and, if attempted, KV cache migration for long sessions. The
-        general principle: do not move user-derived state cross-region if it can be avoided;
-        the egress cost is a secondary reason behind the residency constraint.
-      </Prose>
+      <Prose>{"With "}<strong>{"anycast"}</strong>{" (lower panel) many edge locations announce the same IP address, and internet routing (BGP) delivers each client to one of them, normally a nearby one. The client always uses that one address. The decision about regions is made later, at the edge, request by request: the edge forwards to a healthy region and can change its choice at any moment. AWS Global Accelerator works this way: it gives an accelerator two static IPv4 addresses (four, two IPv4 and two IPv6, for dual-stack), anycast from its edge network; it ends TCP connections at the edge and opens new ones to the regional endpoints. Its "}<strong>{"traffic dials"}</strong>{" and endpoint weights shift a share of traffic between regions."}</Prose>
 
-      <H3>GeoDNS and anycast comparison</H3>
+      <Prose>{"Neither mechanism knows about GPUs. Latency data says nothing about a region whose GPU pool is full, so a global router needs a "}<strong>{"capacity signal"}</strong>{" as well: each region reports spare capacity in tokens per second, the measure the "}<a href={lesson('autoscaling-gpu-resource-management', '2-count-capacity-in-tokens-and-keep-headroom')}>{"autoscaling lesson"}</a>{" uses, and the router stops sending other regions' users to a region near its limit. Weighted records, traffic dials or a router at the edge carry out that decision. Steering by latency alone fills the nearest region and leaves the next one idle; steering by capacity alone sends users far away when a nearby region would do. Real policies use latency to rank and capacity to cap."}</Prose>
 
-      <Prose>
-        GeoDNS resolves a domain name to different IP addresses based on the geographic
-        origin of the DNS query. A DNS resolver in Germany querying <Code>api.example.com</Code>
-        receives the EU-west endpoint IP; a resolver in Tokyo receives the APAC-east IP. The
-        routing decision is made at the DNS layer, before any TCP connection is established.
-        Its weakness: DNS TTLs (typically 30–300 seconds) create a staleness window during
-        failovers, and the resolver's location may not match the user's location (VPN users,
-        corporate DNS proxies, CDN DNS resolvers).
-      </Prose>
+      <Prose>{"What does GeoDNS look like as configuration? The programme below writes the request body that creates four latency records in Route 53, one per region, each tied to a health check so that a failing region is left out of answers. It only prints the body; sending it needs an AWS account and a hosted zone, as its docstring shows. Amazon's region codes stand in for the four regions, with Ireland in place of Amsterdam."}</Prose>
 
-      <Prose>
-        Anycast advertises the same IP address from multiple regions simultaneously via BGP.
-        The network's routing layer selects the topologically nearest announcement. There is
-        no application-level routing decision — the network handles it transparently and
-        instantaneously. Failover is driven by BGP route withdrawal, which propagates in
-        seconds rather than DNS TTL windows. Its weakness: BGP routes on network topology,
-        not on application-level health; a region that is reachable but serving degraded
-        responses is not automatically withdrawn from BGP. Application-level health checks
-        must feed back into BGP route management to close this gap.
-      </Prose>
+      <Program file="route53_records.py" />
+      <Output file="route53_records.py.stdout.txt" />
 
-      {/* ======================================================================
-          4. FROM-SCRATCH IMPLEMENTATION
-          ====================================================================== */}
-      <H2>4. From-scratch implementation</H2>
+      <Prose>{"The TTL of 60 s follows Route 53's recommendation for records with health checks: 60 s or less, so that clients notice health changes quickly. Why that matters is the subject of the next section."}</Prose>
+    </section>
 
-      <Prose>
-        Every code block below was validated against Python 3.11. No external dependencies.
-        The implementations are intentionally minimal — the goal is to make the routing logic
-        and failure behaviors concrete and reproducible, not to build production systems.
-      </Prose>
+    <section>
+      <Alias id="4-from-scratch-implementation" />
+      <H2>{"4. When a region fails"}</H2>
 
-      <H3>4a. GeoDNS simulator</H3>
+      <Prose>{"Frankfurt fails at "}<InlineMath>{"t=0"}</InlineMath>{". Nothing changes for clients until something notices. A health checker probes each region every few seconds and marks it down after a number of consecutive misses; Route 53 probes every 10 or 30 seconds and marks an endpoint down after 3 misses by default. So detection takes about"}</Prose>
 
-      <Prose>
-        A GeoDNS resolver maps a client's country code to the nearest eligible region. The
-        implementation below shows the full decision path: country-to-region proximity
-        lookup, then hard residency filtering that may override the nearest-region selection.
-      </Prose>
+      <MathBlock label="Detection time">{"\\begin{aligned}D&=\\text{interval}\\\\&\\quad\\times\\text{threshold}.\\end{aligned}"}</MathBlock>
 
-      <CodeBlock language="python">
-{`# GeoDNS simulator: country → nearest region, with residency enforcement
+      <Prose>{"From "}<InlineMath>{"D"}</InlineMath>{" on, the DNS service hands out Amsterdam. But clients do not ask it again until their cached answer expires. A client whose answer was fetched just before the failure keeps using Frankfurt for almost a whole TTL; one whose answer was about to expire asks again at once. If the expiry moments are spread evenly, a client fails until the first expiry after "}<InlineMath>{"D"}</InlineMath>{", which on average is"}</Prose>
 
-REGIONS = {
-    "us-east-1":   {"lat": 38.9, "lon": -77.0, "jurisdiction": "US"},
-    "eu-west-1":   {"lat": 53.3, "lon": -6.3,  "jurisdiction": "EU"},
-    "eu-central-1":{"lat": 50.1, "lon":  8.7,  "jurisdiction": "EU"},
-    "ap-east-1":   {"lat": 22.3, "lon": 114.2, "jurisdiction": "APAC"},
-    "ap-south-1":  {"lat": 19.1, "lon":  72.9, "jurisdiction": "APAC"},
-}
+      <MathBlock label="Mean failure time behind GeoDNS">{"\\begin{aligned}&\\bar t_{\\text{GeoDNS}}\\\\&\\quad=D+\\tfrac{1}{2}\\,\\text{TTL},\\end{aligned}"}</MathBlock>
 
-# Countries → required data jurisdiction (None = unrestricted)
-COUNTRY_JURISDICTION = {
-    "DE": "EU", "FR": "EU", "IT": "EU", "ES": "EU", "NL": "EU",
-    "CA": "CA",   # Canada — special case, no eligible region in this example
-    "US": None, "AU": None, "SG": None, "JP": None,
-}
+      <Prose>{"and in the worst case "}<InlineMath>{"D+\\text{TTL}"}</InlineMath>{". Some resolvers and client libraries keep answers longer than the TTL says, and those clients fail for longer still. Behind an anycast front door the client's address does not change; the edge runs its own health checks and sends new connections elsewhere once it notices, so every client fails for about "}<InlineMath>{"D"}</InlineMath>{". How large is the difference? In the lab, 30 clients, one per row, each held a cached answer from before the failure; the GeoDNS rows are sorted by when they recover. Each row is dashed in Frankfurt's colour while that client's requests fail and solid in Amsterdam's once they are served."}</Prose>
 
-# Approximate client coordinates (for distance calculation)
-CLIENT_COORDS = {
-    "DE": (52.5, 13.4), "FR": (48.9,  2.3), "US": (37.8, -122.4),
-    "AU": (-33.9, 151.2), "SG": (1.4, 103.8), "JP": (35.7, 139.7),
-    "CA": (45.4, -75.7),
-}
+      <MrgFailoverLab />
 
-import math
+      <Prose>{"At the default, a TTL of 60 s and checks every 10 s, detection takes 30 s. Behind anycast every client recovers at 30 s. Behind GeoDNS the clients recover one by one as their caches expire, between 30 and 90 s, except for the four marked clients whose resolvers keep answers for 600 s: they fail for 151 to 441 s and pull the average up to 92 s. Set the TTL-ignoring share to zero and the mean is 59.7 s, close to "}<InlineMath>{"D+\\text{TTL}/2=60"}</InlineMath>{". With the share still at zero, set the TTL to 0 and GeoDNS matches anycast, at the cost of a DNS lookup before every connection. Slow the checks to every 60 s and both mechanisms wait 180 s before anything happens: detection is the part of failover that no front door removes. Checking very often has its own cost, since a check that marks a healthy region down on one slow response moves traffic for nothing."}</Prose>
 
-def haversine_km(lat1, lon1, lat2, lon2):
-    """Great-circle distance between two points in kilometres."""
-    R = 6371
-    phi1, phi2 = math.radians(lat1), math.radians(lat2)
-    dphi = math.radians(lat2 - lat1)
-    dlam = math.radians(lon2 - lon1)
-    a = math.sin(dphi/2)**2 + math.cos(phi1)*math.cos(phi2)*math.sin(dlam/2)**2
-    return 2 * R * math.asin(math.sqrt(a))
+      <Prose>{"Two details of real front doors affect these numbers. Global Accelerator keeps sending an established connection to its endpoint, even one marked unhealthy, until the connection has been idle for its timeout (340 s for TCP); only new connections move at once. That matters when a region is still reachable but serving badly, rather than gone. And both systems fail open: if every record in a Route 53 group is unhealthy, Route 53 treats them all as healthy, and if a Global Accelerator has no healthy endpoint, it sends traffic to all of them. Section 7 returns to why that matters for residency."}</Prose>
 
-def geodns_resolve(country_code: str) -> str | None:
-    """
-    Returns the region endpoint for this country, or None if no eligible region exists.
-    Hard residency constraint applied before proximity optimization.
-    """
-    required_juris = COUNTRY_JURISDICTION.get(country_code)
-    client_lat, client_lon = CLIENT_COORDS.get(country_code, (0, 0))
+      <Prose>{"The programme simulates the same clients, with their caches filled before the failure, for several settings, and then 10,000 clients to show the mean converge on "}<InlineMath>{"D+\\text{TTL}/2"}</InlineMath>{"."}</Prose>
 
-    eligible = [
-        (name, data) for name, data in REGIONS.items()
-        if required_juris is None or data["jurisdiction"] == required_juris
-    ]
+      <Program file="failover_sim.py" />
+      <Output file="failover_sim.py.stdout.txt" />
 
+      <Prose>{"Requests that fail during failover should not simply be lost. A request that failed before any token was sent can be retried in another region; a stream that broke half-way cannot continue there, because the KV cache that held its state is gone with the region (section 8). Clients should retry with back-off and jitter, and within a "}<a href={lesson('inference-system-architecture-end-to-end', '7-overload-feeds-itself')}>{"retry budget"}</a>{", so that a failover does not become a retry storm against the surviving region."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"5. More regions, and the failures they share"}</H2>
+
+      <Prose>{"How much does each extra region buy? Suppose each region is up a fraction "}<InlineMath>{"A"}</InlineMath>{" of the time, failures are independent, and the service is down only when every region is down at once. With "}<InlineMath>{"N"}</InlineMath>{" regions the unavailable fraction is"}</Prose>
+
+      <MathBlock label="Unavailability with independent regions">{"U_{\\text{ind}}=(1-A)^N."}</MathBlock>
+
+      <Prose>{"At "}<InlineMath>{"A=99.9\\%"}</InlineMath>{", one region is down 8.76 hours a year, two regions together 31.5 seconds, three 32 milliseconds: three more nines per region. That multiplication rests entirely on independence, and real regions share things: the same software release, the same configuration pushed everywhere at once, the same DNS provider, the same identity service, the same model weights with the same bug. AWS's guidance on fault isolation names one such dependency: several of its global services, Route 53 among them, have their control plane in a single region while their data plane is spread worldwide, so a recovery plan that needs to change DNS records depends on that one region. Write the shared failures as events that take every region down together, "}<InlineMath>{"\\lambda"}</InlineMath>{" times a year for "}<InlineMath>{"h"}</InlineMath>{" hours each. The service is up only when neither kind of failure is happening:"}</Prose>
+
+      <MathBlock label="Unavailability with correlated events">{"\\begin{aligned}U=1&-\\bigl(1-U_{\\text{ind}}\\bigr)\\\\&\\times\\Bigl(1-\\frac{\\lambda h}{T}\\Bigr),\\\\T&=8760\\ \\text{h}\\end{aligned}"}</MathBlock>
+
+      <Prose>{"Availability is often stated in "}<strong>{"nines"}</strong>{", "}<InlineMath>{"-\\log_{10}U"}</InlineMath>{": 99.9% is three nines. What happens to the total as regions are added when correlated events exist? In the lab the dashed grey line is chance alone, the dashed amber line the correlated events (one hour each), and the white line their combination; the vertical axis is logarithmic, each grid line ten times the one below, and a triangle on the bottom edge marks a value under 1 ms."}</Prose>
+
+      <MrgAvailabilityLab />
+
+      <Prose>{"With one correlated event a year the white line flattens at 3,600 seconds from two regions on: three regions give 3.94 nines, the same as two, and so do four and five. Chance has stopped mattering; the shared failure is everything. Set the correlated events to zero and the line falls straight through the bottom of the axis, three decades per region. This is why serious multi-region designs spend effort on independence rather than on region count: releasing a new model or configuration to one region at a time (section 9), keeping each region able to serve without the control plane, and making sure the failover path itself has no single dependency."}</Prose>
+
+      <Prose>{"The formula also assumes that whenever any region is up, the service is up. That needs two things this lesson has not yet shown: clients must reach a healthy region quickly (section 4 measured how quickly), and that region must have room for everyone else's traffic. The second is often the one that fails."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"6. Failover needs spare capacity"}</H2>
+
+      <Prose>{"Take "}<InlineMath>{"N"}</InlineMath>{" equal regions, each running at utilisation "}<InlineMath>{"u"}</InlineMath>{" of its capacity. When "}<InlineMath>{"k"}</InlineMath>{" of them fail, the same total demand "}<InlineMath>{"uN"}</InlineMath>{" lands on "}<InlineMath>{"N-k"}</InlineMath>{" survivors. Each survivor stays within its capacity only if"}</Prose>
+
+      <MathBlock label="Survivor load">{"u'=\\frac{uN}{N-k}\\le 1"}</MathBlock>
+      <MathBlock label="Highest safe utilisation">{"\\iff\\ u\\le\\frac{N-k}{N}."}</MathBlock>
+
+      <Prose>{"To survive one regional failure ("}<strong>{"N+1"}</strong>{" provisioning: enough regions to carry the load with one missing), two regions may each run at most half full, three at most two thirds, four at three quarters. A single rule such as \u201cnever exceed 70%\u201d is wrong for small "}<InlineMath>{"N"}</InlineMath>{": with three regions at 70%, a survivor receives 105% of its capacity. What does that look like, and how does it change with the number of regions?"}</Prose>
+
+      <MrgHeadroomLab />
+
+      <Prose>{"At the default, three regions at 70%, the two survivors run at 105%: the dashed amber line at 66.7% shows where they had to be. Raise the count to four and the same 70% is safe (survivors at 93%). Ask for two regions lost and four regions must run at 50% or less. The wider the fleet, the smaller the share of capacity kept idle for failure, which is one reason large providers run many regions. What counts as \u201ccapacity\u201d also matters: utilisation here means the load at which latency targets still hold, not the most tokens a GPU can produce, so a survivor at 100% is already at the edge of its latency targets."}</Prose>
+
+      <Prose>{"The spare capacity cannot be created during the failure. New replicas take minutes to start and to load weights (the "}<a href={lesson('autoscaling-gpu-resource-management', '6-headroom-has-to-cover-the-ramp-during-the-lag')}>{"autoscaling lesson"}</a>{" measures that lag), and GPUs in the surviving region may not be available to rent at all while everyone else's traffic moves there too. Until capacity catches up, the survivors must protect themselves with admission control and shed or queue what they cannot serve, as in "}<a href={lesson('rate-limiting-quota-management-fairness')}>{"Rate Limiting"}</a>{"."}</Prose>
+
+      <Prose>{"The same headroom serves a second purpose: "}<strong>{"spill-over"}</strong>{". When a region is not down but full, the router can send some of its users to the next-nearest region with room, at the price of that region's longer round trip. Hosted model services do this for their customers. Amazon Bedrock's cross-region inference picks a region within a geography (US, EU or APAC profiles) or worldwide (global profiles) to process each request, with no extra routing charge; Azure's Global and Data Zone deployment types likewise route requests to whichever data centre has capacity, worldwide or within a data zone. Spill-over and residency meet here: a spill-over pool must stay inside the boundary the request is allowed to cross."}</Prose>
+
+      <Prose>{"Real regions are not equal, and residency limits who may absorb whom. The programme's part 3 has four regions of different sizes and EU traffic that may only use the two EU regions. Globally there is plenty of spare capacity, more than the largest region; yet when Frankfurt fails, Amsterdam alone cannot hold the EU traffic, and 6 units of it go unserved while Virginia sits with 15 free."}</Prose>
+
+      <Program file="capacity.py" />
+      <Output file="capacity.py.stdout.txt" />
+
+      <Prose>{"The rule therefore applies inside every boundary separately: each residency zone needs its own N+1 within the zone. For the EU here, Amsterdam would need room for all 36 units of EU traffic, or the EU would need a third region."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="5-production-implementations" />
+      <H2>{"7. Data residency: which regions a request may use"}</H2>
+
+      <Prose>{"Residency rules are often described loosely, so first separate two things. "}<strong>{"Law on transfers"}</strong>{": Chapter V of the EU's General Data Protection Regulation (Articles 44 to 50) governs transfers of personal data to countries outside the EU. It does not forbid them. A transfer may rest on an adequacy decision for the destination (Article 45), such as the one the European Commission adopted on 10 July 2023 for the EU–US Data Privacy Framework, which covers US companies that participate in the framework; on appropriate safeguards such as standard data protection clauses adopted by the Commission or binding corporate rules (Articles 46 and 47); or on derogations for specific situations (Article 49). "}<strong>{"Residency commitments"}</strong>{": many requirements to process data only in a named region come instead from contracts, sector regulators, public-sector procurement or a customer's own policy. Whatever their source, the router enforces a list of allowed jurisdictions per tenant. This lesson treats that list as given; deciding what a contract or law requires is a legal question, not an engineering one."}</Prose>
+
+      <Prose>{"Providers sell the same idea as products, which shows what a residency promise usually covers. OpenAI's European data residency (announced 5 February 2025) applies to API projects created with Europe as their region: their requests are handled in Europe with zero data retention, and an existing project cannot be switched afterwards. Microsoft's Foundry deployment types (documentation updated 12 August 2026) keep data at rest in the customer's chosen geography for every type, but differ in where prompts are processed: any Azure region for Global types, only inside the EU, US or Asia-Pacific data zone for Data Zone types, and inside the chosen geography for Standard and Regional Provisioned types. Amazon Bedrock's geographic cross-region profiles keep processing within US, EU or APAC regions, and its global profiles do not. Processing location and storage location are separate promises, and a customer's contract may need both."}</Prose>
+
+      <Prose>{"The router applies the allowed list before anything else and never relaxes it: if no allowed region is healthy and has room, the request is refused with a 503 and a reason. The matrix shows five requests against the four regions."}</Prose>
+
+      <MrgResidencyMatrix />
+
+      <Prose>{"Each row is a request: the contract's allowed jurisdictions and where the user is. The outlined cells are the regions the contract allows. An EU-only user near Frankfurt is served in Frankfurt (filled dot) and, while Frankfurt is down, in Amsterdam (ring). An EU-only user travelling in Sydney still goes to Europe: Amsterdam, 264 ms away, because Tokyo at 104 ms is not allowed. A US-only contract sends a user in Frankfurt across the Atlantic. An unrestricted user near Sydney goes to Tokyo. And a Canada-only contract has no allowed region at all in this fleet: the right answer is a clear refusal and a business decision (open a Canadian region or renegotiate), not a quiet route to the nearest region."}</Prose>
+
+      <Program file="residency_router.py" />
+      <Output file="residency_router.py.stdout.txt" />
+
+      <Prose>{"The last block shows the residency rule outranking availability. With Frankfurt down and Amsterdam too busy, EU-only requests are refused while unrestricted users near Frankfurt move to Virginia. A router that \u201cfails over to anywhere\u201d would have kept the EU users served and broken their contracts. Front doors can do exactly that on their own: as section 4 noted, Route 53 treats every record as healthy when all are unhealthy, and Global Accelerator sends traffic to all endpoints when none is healthy. If residency is enforced only by which regions appear in a DNS answer, those fail-open rules can send EU traffic to Virginia during an EU-wide outage. Enforce the allowed list in the router or gateway that sees the tenant's identity, where no health fallback can override it."}</Prose>
+
+      <Prose>{"Residency also covers more than the request in flight. The prompt, the answer, the KV cache built from them, any cached responses or prefixes, logs, traces and evaluation samples, backups and the queues that hold work all contain the tenant's data, and each must stay inside the boundary. The quiet leaks are usually here: a central log pipeline in another region, a global trace store, an analytics job that copies samples out, or a semantic cache shared across regions. Observability data in particular should be scrubbed or kept in-region, as "}<a href={lesson('observability-llm-monitoring', '7-logging-prompts-and-answers-safely')}>{"Observability"}</a>{" discusses for prompts and answers."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="8-what-scales-and-what-doesn-t" />
+      <H2>{"8. What state can follow a request"}</H2>
+
+      <Prose>{"When a user's next request lands in a different region, because of failover, spill-over or a trip abroad, which of the state built up for them is still there? Each kind of state has a different answer, decided by its size and by where it is kept."}</Prose>
+
+      <Table label="State a request depends on, and what happens to it in another region" headers={['state', 'size', 'in another region']} rows={[
+        ['conversation history', 'kilobytes of text', 'follows: the client resends it each turn (chat APIs are stateless), or a store in the allowed jurisdiction replicates it'],
+        ['KV cache of the conversation', 'gigabytes', 'rebuilt: the next request runs prefill over the history in the new region'],
+        ['prefix and prompt caches', 'gigabytes per prefix set', 'cold: the first requests pay full prefill until the cache refills'],
+        ['exact and semantic answer caches', 'small entries, many of them', 'regional unless replicated; residency applies to cached answers too'],
+        ['rate-limit and quota counters', 'a few numbers per tenant', 'a global limit needs a shared store or a budget split between regions'],
+        ['an open response stream', 'a connection', 'lost: the client reconnects; resuming needs the event log, which stayed behind'],
+      ]} />
+
+      <Prose>{"The KV cache is the important case, because it looks like something worth moving. The "}<a href={lesson('kv-cache-memory-management')}>{"KV-cache lesson"}</a>{" counted its size: for every token, every layer stores a key and a value for every key/value head. A model shaped like Llama 3 70B (80 layers, 8 key/value heads of 128 numbers, 16-bit values) stores"}</Prose>
+
+      <MathBlock label="KV bytes per token, Llama 3 70B shape">{"\\begin{aligned}&2\\times 80\\times 8\\\\&\\quad\\times 128\\times 2\\ \\text{B}\\\\&=327{,}680\\ \\text{B},\\end{aligned}"}</MathBlock>
+
+      <Prose>{"so an 8,000-token conversation holds 2.62 GB of KV cache. Moving it to another region over a 1 Gbit/s share of an inter-region link takes 21 s; even at 10 Gbit/s it takes 2.1 s. Recomputing it by prefill in the new region from the conversation's text, a few tens of kilobytes, takes 1.6 s at 5,000 prefill tokens per second and 0.4 s at 20,000 (both rates assumptions; the "}<a href={lesson('disaggregated-prefill-decode', '5-price-the-move-cache-size-and-the-link')}>{"disaggregation lesson"}</a>{" makes the same comparison inside one data centre, where links are far faster). Across regions, resending the text and running prefill again wins, which is why failover re-prefills rather than migrating KV caches. Section 10's programme prints these numbers with their prices."}</Prose>
+
+      <Prose>{"Prefix caches deserve a warning for capacity planning. In steady state a region with a warm prefix cache serves repeated system prompts cheaply (see "}<a href={lesson('prefix-caching-prompt-caching')}>{"Prefix Caching"}</a>{"); right after a failover the surviving region receives traffic whose prefixes it has never seen, so every request pays full prefill at the moment load is highest. Headroom computed from warm-cache throughput is too small for the first minutes of a failover. Within one region, "}<a href={lesson('request-routing-load-balancing', '6-sending-a-prompt-back-to-where-it-is-cached')}>{"cache-aware routing"}</a>{" restores locality; across regions there is nothing to route back to."}</Prose>
+
+      <Prose>{"Counters are the opposite case: tiny, but they must agree. A tenant with a global limit of 1,000,000 tokens per minute who reaches two regions can use twice that if each region keeps its own bucket. The options are those of the "}<a href={lesson('rate-limiting-quota-management-fairness', '10-one-limit-many-gateways')}>{"rate-limiting lesson's section 10"}</a>{", with a longer round trip: a shared store (now a cross-region call on every decision), or a budget split between regions and rebalanced every few seconds, which tolerates a region failing at the cost of a small error. Streams are simplest to describe: the connection ends with the region, and a client that "}<a href={lesson('streaming-server-sent-events-sse', '11-reconnect-and-resume')}>{"reconnects with its last event id"}</a>{" finds no log to resume from in the new region, so the answer is generated again."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"9. Model weights and versions across regions"}</H2>
+
+      <Prose>{"Every region needs its own copy of the weights before it can serve. A 70-billion-parameter model at 2 bytes per parameter is about 140 GB. One copy over a 1 Gbit/s share of a link takes 18.7 minutes, over 10 Gbit/s 1.9 minutes; a release to four regions moves three cross-region copies. Copies are therefore staged into each region's own object storage ahead of a release, and replicas load from storage in their region, never across the ocean at start-up, where the transfer would add to the "}<a href={lesson('autoscaling-gpu-resource-management', '5-from-a-signal-to-a-replica-count-and-a-replica-s-first-minutes')}>{"start-up time"}</a>{" just when capacity is needed. A region that has not finished staging a version cannot take traffic for it, so failover targets must stage every version that may be routed to them."}</Prose>
+
+      <Prose>{"The release itself is where correlated failure (section 5) is most often born, so releases go one region at a time with a gate between stages. Here is one such rollout across the four regions."}</Prose>
+
+      <MrgRollout />
+
+      <Prose>{"Tokyo first sends 5% of its traffic to version 2, a canary; the "}<a href={lesson('multi-model-serving-model-routing', '7-trying-a-challenger-model')}>{"multi-model lesson"}</a>{" covers how such a challenger is judged. If error rates, latency and quality hold, the gate opens and Tokyo moves entirely; then Virginia, Amsterdam and Frankfurt follow, each after a gate. A bad version is caught while it affects one region, and rolling back means routing that region's traffic to version 1 again, which is only possible if version 1 is still staged and running somewhere."}</Prose>
+
+      <Prose>{"The white line is one conversation. It starts in Frankfurt on version 1; at stage 4 Frankfurt fails and the conversation moves to Amsterdam, which already runs version 2. The user's next answer comes from a different model, which may answer in a different style, follow instructions differently or tokenize the history differently. For many products that is acceptable; for others, such as an agent following a plan or a tenant that has validated a specific version, it is not. The fix is to treat the model version as part of the route: the request carries the version it started with, the router only considers regions serving that version, and each region keeps the previous version running until the conversations pinned to it have ended. Recording the version that served each answer in the logs makes such changes visible."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"10. What crossing a region boundary costs"}</H2>
+
+      <Prose>{"Cloud providers charge for bytes that leave a region. AWS's list prices, from its price list published 19 November 2026, are a useful example: data sent from US East (N. Virginia) to the internet costs $0.09 per GB for the first 10 TB a month beyond a free 100 GB a month shared across AWS services; data sent from US East to another AWS region costs $0.02 per GB (from Tokyo or Sydney to Virginia it is $0.09 and $0.098); data coming into a region is free. Other providers and negotiated rates differ, but the shape is common: leaving costs, arriving does not, and some routes cost more than others."}</Prose>
+
+      <Prose>{"How many bytes does an answer take? A streamed event is far bigger than its text. One content event, exactly as Anthropic's streaming documentation shows it, is 131 bytes, of which 10 are text; the rest is the event name, JSON keys and framing. The programme counts it and prices the traffic around a request."}</Prose>
+
+      <Program file="egress.py" />
+      <Output file="egress.py.stdout.txt" />
+
+      <Prose>{"A million answers of 500 events each are 65.5 GB, $5.89 to send to users and $1.31 more if every byte is forwarded once between regions. Against GPU time those are small numbers: streamed tokens rarely make egress expensive. What does is moving large state. One KV cache moved between regions costs $0.05 on top of its 21 s, and a busy service that moved one for every conversation would pay that millions of times; one 140 GB release to four regions costs $8.40 in transfer. The expensive surprises are the background flows: logs, traces and evaluation samples copied to a central region, caches replicated everywhere, embeddings or documents fetched from a store on another continent on every request. The "}<a href={lesson('cost-optimization-tco-analysis')}>{"Cost Optimization & TCO"}</a>{" lesson puts these items into a full cost model, and "}<a href={lesson('inference-cost-economics-compute-scaling', '2-follow-the-bill-to-the-work')}>{"Inference Cost Economics"}</a>{" shows how to follow a bill back to the work that caused it."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="6-visual-walkthrough" />
+      <Alias id="7-decision-matrix" />
+      <Alias id="9-failure-modes-and-gotchas" />
+      <H2>{"11. Choosing a layout, and how it fails"}</H2>
+
+      <Prose>{"Two basic layouts cover most services. "}<strong>{"Active-passive"}</strong>{": one region serves and a second stands by, with weights staged and perhaps a few warm replicas, ready to scale up when the first fails. It is cheaper, but failover takes as long as scaling the standby to full size, and the standby's readiness is only known when it is used. "}<strong>{"Active-active"}</strong>{": every region serves its nearby users all the time, with the headroom of section 6. Failover is a routing change, and every region's readiness is tested by real traffic every day; the price is the spare capacity, and the need to keep versions and configuration consistent everywhere. Most LLM services with users on several continents are active-active, because the regions are needed for latency anyway."}</Prose>
+
+      <Table label="Which question each part of the design answers" headers={['question', 'mechanism', 'what it costs']} rows={[
+        ['How long do far users wait?', 'regions nearer to them; edges for the handshakes', '3(a + b) + S on a new connection; only a nearer region shrinks b'],
+        ['How do users find a region?', 'GeoDNS (latency, geolocation, weights) or anycast to edges', 'DNS caches delay failover by about TTL/2; anycast needs an edge network'],
+        ['How fast is failover?', 'health checks; anycast or a short TTL', 'detection D = interval × threshold, plus caching'],
+        ['How many regions for availability?', 'N regions, released one at a time', 'correlated failures cap the gain'],
+        ['Can survivors take the load?', 'run at u ≤ (N − k)/N, per residency zone', 'idle capacity; admission control while it catches up'],
+        ['Where may this request go?', 'allowed jurisdictions per tenant, checked first', 'refusals (503) instead of violations; extra regions'],
+        ['What follows a request?', 'resend history; re-prefill; reconnect', 'cold caches and full prefill right after failover'],
+        ['Which model answers?', 'staged weights; gated rollout; version pinning', 'old versions kept running; storage per region'],
+      ]} />
+
+      <Prose>{"Most multi-region incidents are one of a few failures, each of which an earlier section explains:"}</Prose>
+
+      <ul>
+        <li><strong>{"Failover that overloads the survivor."}</strong>{" The regions ran above "}<InlineMath>{"(N-1)/N"}</InlineMath>{", or the survivor's prefix caches were cold, and the failover turned one region's outage into two (section 6)."}</li>
+        <li><strong>{"Clients stuck on the failed region."}</strong>{" Long TTLs, resolvers or client libraries that ignore them, or connections kept open to a region that still accepts them (section 4)."}</li>
+        <li><strong>{"Residency broken by a fallback."}</strong>{" A fail-open health rule, a front door's own fallback or a \u201cnearest healthy region\u201d router sends restricted traffic out of its boundary during an outage (section 7)."}</li>
+        <li><strong>{"Data leaving by a side door."}</strong>{" Logs, traces, caches or evaluation samples copied to another region (section 7)."}</li>
+        <li><strong>{"One release, every region."}</strong>{" A configuration or model pushed everywhere at once turns independent regions into one failure (sections 5 and 9)."}</li>
+        <li><strong>{"A recovery that depends on what failed."}</strong>{" The failover procedure calls a control plane, DNS change or console that is impaired by the same event (sections 1 and 5)."}</li>
+        <li><strong>{"Versions that differ mid-conversation."}</strong>{" A conversation crosses regions during a rollout and changes model (section 9)."}</li>
+        <li><strong>{"Egress nobody planned."}</strong>{" Background copies of state and telemetry across regions, priced per GB (section 10)."}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
+      <Alias id="11-self-check-exercises" />
+      <H2>{"Practice"}</H2>
+
+      <Prose>{"Each task changes the places, numbers or setting of an example in the lesson. Try it before opening the hint, and the hint before the solution."}</Prose>
+
+      <section className="mrg-practice" data-lesson-exercise>
+        <H3>{"1. Serving São Paulo"}</H3>
+        <Prose>{"A service with regions in Virginia and Frankfurt gains users near São Paulo (23.6° S, 46.6° W). Measured median round trips from the São Paulo cloud region are 118 ms to Virginia and 198 ms to Frankfurt. Use 36.7° N, 78.4° W for Virginia and 50.1° N, 8.7° E for Frankfurt, an access round trip of 25 ms and a server time of 300 ms. (a) What is the fibre floor for each route, and how many times the floor is each measurement? (b) What is the TTFT on a fresh direct connection, through a nearby edge, and on an open connection, for each region? (c) Which single change would help these users most?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"Use the haversine distance and 2d/v with v = 200,000 km/s. For (b), one round trip is the access hop plus the backbone round trip; count three of them for a fresh direct connection."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"(a) São Paulo–Virginia is about 7,488 km, so the floor is 74.9 ms and 118 ms is 1.58 times it; São Paulo–Frankfurt is about 9,832 km, a floor of 98.3 ms, and 198 ms is 2.01 times it. (b) For Virginia one round trip is 25 + 118 = 143 ms: direct 3 × 143 + 300 = 729 ms; through an edge 2 × 25 + 143 + 300 = 493 ms; open connection 443 ms. For Frankfurt one round trip is 223 ms: 969, 573 and 523 ms. (c) Serving them from Virginia rather than Frankfurt saves 80 ms per round trip; an edge saves two round trips on fresh connections; but the largest change is a region in South America, which would cut the backbone term to a few milliseconds. Which is worth it depends on how many users are there and how often they open fresh connections."}</Prose></details>
+      </section>
+
+      <section className="mrg-practice" data-lesson-exercise>
+        <H3>{"2. A failover budget"}</H3>
+        <Prose>{"A GeoDNS set-up uses a TTL of 35 s and health checks every 8 s that mark a region down after 4 misses. (a) If every client honours the TTL, what is the mean and the longest time a client keeps failing after a region dies, and what would an anycast front door with the same checks give? (b) At 2,000 requests per second, about how many requests fail in each case? (c) Now 20% of clients sit behind resolvers that keep answers for 900 s. What is the new mean? (d) Which one setting would you change first, and why not the others?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"Detection is interval × threshold. A client switches at its first cache expiry after detection; for evenly spread expiries with period P (at least as long as the detection time) the mean of that moment is D + P/2."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"(a) D = 8 × 4 = 32 s. GeoDNS: mean 32 + 35/2 = 49.5 s, longest 32 + 35 = 67 s. Anycast: 32 s for every client. (b) 2,000 × 49.5 = 99,000 failed requests against 2,000 × 32 = 64,000. (c) The 80% who honour the TTL average 49.5 s; the 20% average 32 + 900/2 = 482 s; the mean is 0.8 × 49.5 + 0.2 × 482 = 136 s, almost tripled by one fifth of the clients. (d) The TTL-ignoring clients dominate, and lowering the TTL does nothing for them; an anycast front door (or clients that connect through an address that never changes) removes the caching term for everyone. Faster checks shrink D for both mechanisms but raise the risk of marking a healthy region down on a short blip."}</Prose></details>
+      </section>
+
+      <section className="mrg-practice" data-lesson-exercise>
+        <H3>{"3. Nines that stop adding up"}</H3>
+        <Prose>{"Each of three regions is up 99.8% of the time, independently. (a) How many seconds a year are all three down together by chance? (b) Shared releases also cause about two all-region outages every five years, each lasting 6.5 hours. What is the total availability in nines? (c) Does a fourth region help? (d) A colleague says \u201ca 0.1% chance each month that a bad release takes down every region\u201d and multiplies the three-region availability by 0.999. What is wrong with that calculation, and what extra number would you ask for?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"Unavailability by chance is (1 − A)³ times the seconds in a year (31,536,000). A correlated event contributes its rate times its duration as a fraction of the year."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"(a) 0.002³ = 8 × 10⁻⁹, times 31,536,000 s ≈ 0.25 s a year. (b) 0.4 events × 6.5 h = 2.6 h = 9,360 s a year, a fraction of 2.6/8,760 ≈ 2.97 × 10⁻⁴. Combined, U ≈ 2.968 × 10⁻⁴ and availability is about 3.53 nines: chance contributes almost nothing. (c) A fourth region cuts the chance term to 0.0005 s, and the total stays at 3.53 nines; only fewer or shorter shared outages help. (d) A probability that an event happens in a month is not a fraction of time down: the event's cost depends on how long it lasts. Multiplying an availability by an event probability mixes the two. Ask how long such an outage lasts; then unavailability from it is about 12 × 0.001 × duration / 8,760 h a year (for example 0.012 events a year of 4 h is about 5.5 × 10⁻⁶)."}</Prose></details>
+      </section>
+
+      <section className="mrg-practice" data-lesson-exercise>
+        <H3>{"4. Unequal regions and a boundary"}</H3>
+        <Prose>{"Three regions have capacities of 55, 30 and 15 units and run at 62% each (loads 34.1, 18.6 and 9.3). (a) Which single failure cannot be absorbed, and what share of all demand is then unserved? (b) What common utilisation would let the fleet survive losing any one region? Write the rule for unequal regions. (c) The 30- and 15-unit regions are the only two inside a residency boundary, and 20 units of demand may only be served there. Which failure breaks that, even at the utilisation from (b), and what is the smallest capacity the 15-unit region would need?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"Survivors can absorb a failure only if their total capacity is at least the total demand. The worst failure is the largest region. Apply the same test inside the boundary using only the boundary's own regions and demand."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"(a) Total demand is 0.62 × 100 = 62 units. Losing the 55-unit region leaves 45 units for 62: 17 units, about 27.4% of demand, unserved. Losing the 30 leaves 70 and losing the 15 leaves 85, both enough. (b) The fleet survives any single loss if u × 100 ≤ 100 − 55, so u ≤ 45%. For unequal regions with one common utilisation, "}<InlineMath>{"u\\le 1-C_{\\max}/\\textstyle\\sum C"}</InlineMath>{". (c) If the 30-unit region fails, the boundary's 20 units must fit in the 15-unit region: 5 units go unserved however idle the 55-unit region is. The 15-unit region needs at least 20 units (the 30-unit region already has more than 20, so losing the smaller one is fine)."}</Prose></details>
+      </section>
+
+      <section className="mrg-practice" data-lesson-exercise>
+        <H3>{"5. Implement: a router that spills over"}</H3>
+        <Prose>{"Copy "}<code>{"residency_router.py"}</code>{" and "}<code>{"mr_common.py"}</code>{". Replace the utilisation threshold with explicit capacity: Frankfurt 3, Amsterdam 2, Virginia 3, Tokyo 2 concurrent requests, each request using one. A request goes to the nearest allowed healthy region with a free slot and spills to the next-nearest when that one is full; it is refused only when every allowed healthy region is full. Keep the 503 reasons. Run, in this order: four EU-only requests from users near Frankfurt, two unrestricted requests from near Frankfurt, three unrestricted requests from near Sydney and one Canada-only request from near Virginia, first with all regions healthy and then with Frankfurt down (starting each run with empty regions). Report where each request goes, then explain what the order of requests did to the EU-only users in the second run and propose a fix."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Keep a dictionary of slots used per region. Sort the allowed healthy regions by round trip from the user's site and take the first with a free slot."}</Prose></details>
+        <details><summary>Worked solution</summary>
+          <Prose>{"One implementation of the routing function:"}</Prose>
+          <pre tabIndex={0} aria-label="Solution code"><code>{`CAPACITY = {"Frankfurt": 3, "Amsterdam": 2, "Virginia": 3, "Tokyo": 2}
+
+def route(policy, site, healthy, used):
+    eligible = [r for r in REGIONS if JURISDICTION[r] in ALLOWED[policy]]
     if not eligible:
-        return None  # No compliant region exists; must reject or degrade
-
-    # Among eligible regions, pick the one geographically closest to client
-    best = min(eligible, key=lambda x: haversine_km(
-        client_lat, client_lon, x[1]["lat"], x[1]["lon"]
-    ))
-    return best[0]
-
-# Test all countries
-for country in ["US", "DE", "FR", "AU", "SG", "JP", "CA"]:
-    result = geodns_resolve(country)
-    print(f"{country}: {result or 'NO_ELIGIBLE_REGION'}")
-
-# US: us-east-1
-# DE: eu-west-1
-# FR: eu-west-1
-# AU: ap-east-1
-# SG: ap-east-1
-# JP: ap-east-1
-# CA: NO_ELIGIBLE_REGION   <- Canada has no CA-jurisdiction region in this example`}
-      </CodeBlock>
-
-      <Prose>
-        The Canadian case is instructive. When no eligible region exists for a required
-        jurisdiction, the correct response is a controlled failure — not silent re-routing
-        to an ineligible region. The caller has to decide whether to reject the request,
-        queue it, or expand the region set by provisioning a compliant region. Silently
-        serving the request from a non-compliant region because it is the "best" option is
-        a compliance violation regardless of intent.
-      </Prose>
-
-      <H3>4b. Anycast vs GeoDNS latency and consistency comparison</H3>
-
-      <CodeBlock language="python">
-{`# Quantitative comparison of failover behavior: GeoDNS vs Anycast
-
-import time
-import random
-
-class GeoDNSRouter:
-    """
-    GeoDNS: routing decision made at DNS layer, subject to TTL staleness.
-    On failover, old mapping persists until TTL expires.
-    """
-    def __init__(self, mapping: dict, ttl_seconds: int = 60):
-        self.mapping = mapping          # country → region
-        self.ttl = ttl_seconds
-        self._cache = {}                # country → (region, expiry_ts)
-
-    def resolve(self, country: str, healthy_regions: set, now: float = None) -> str:
-        now = now or time.time()
-        cached = self._cache.get(country)
-        if cached and cached[1] > now:
-            region = cached[0]
-            if region not in healthy_regions:
-                # Stale entry pointing to a failed region — client will error
-                return f"STALE:{region}:FAILED"
-            return region
-        # Fresh resolution
-        region = self.mapping.get(country, "us-east-1")
-        if region not in healthy_regions:
-            # Pick any healthy region (ignoring proximity — real DNS needs more logic)
-            region = next(iter(healthy_regions), "NONE")
-        self._cache[country] = (region, now + self.ttl)
-        return region
-
-class AnycastRouter:
-    """
-    Anycast: BGP withdraws failed region's prefix in ~5s.
-    No application-level staleness after convergence.
-    """
-    BGP_CONVERGENCE_S = 5  # seconds for BGP to propagate withdrawal
-
-    def __init__(self, region_prefixes: dict):
-        self.region_prefixes = region_prefixes  # region → announced prefix
-        self._failure_time = {}
-
-    def mark_failed(self, region: str, now: float):
-        self._failure_time[region] = now  # BGP withdrawal initiated at this timestamp
-
-    def route(self, client_region: str, healthy_regions: set, now: float) -> str:
-        # During BGP convergence window, some traffic still hits failed region
-        for region, fail_ts in self._failure_time.items():
-            if now - fail_ts < self.BGP_CONVERGENCE_S and region not in healthy_regions:
-                if random.random() < 0.3:  # ~30% of traffic during convergence window
-                    return f"CONVERGING:{region}:MAY_FAIL"
-        # After convergence, always routes to healthy nearest
-        proximity_order = ["eu-west-1", "eu-central-1", "us-east-1", "ap-east-1"]
-        for region in proximity_order:
-            if region in healthy_regions:
-                return region
-        return "NO_HEALTHY_REGION"
-
-# Simulate eu-west-1 failing at t=100
-geo = GeoDNSRouter({"DE": "eu-west-1", "FR": "eu-west-1", "US": "us-east-1"}, ttl_seconds=60)
-any_ = AnycastRouter({"eu-west-1": "203.0.113.1", "us-east-1": "203.0.113.2"})
-
-healthy = {"eu-west-1", "eu-central-1", "us-east-1", "ap-east-1"}
-T_FAIL = 100.0
-any_.mark_failed("eu-west-1", T_FAIL)
-healthy.remove("eu-west-1")
-
-print("=== at t=105 (5s after failure) ===")
-# GeoDNS: TTL 60s → cached entry still points to eu-west-1 for 55 more seconds
-result_geo = geo.resolve("DE", healthy, now=T_FAIL + 5)
-print(f"GeoDNS (DE): {result_geo}")    # STALE:eu-west-1:FAILED
-
-# Anycast: still in BGP convergence window
-result_any = any_.route("EU", healthy, now=T_FAIL + 5)
-print(f"Anycast (EU): {result_any}")   # CONVERGING:eu-west-1:MAY_FAIL or eu-central-1
-
-print("\\n=== at t=165 (65s after failure) ===")
-result_geo = geo.resolve("DE", healthy, now=T_FAIL + 65)
-print(f"GeoDNS (DE): {result_geo}")    # eu-central-1 (TTL expired, re-resolved)
-result_any = any_.route("EU", healthy, now=T_FAIL + 65)
-print(f"Anycast (EU): {result_any}")   # eu-central-1 (converged at t+5)`}
-      </CodeBlock>
-
-      <H3>4c. Data-residency router</H3>
-
-      <Prose>
-        The residency router enforces jurisdiction constraints as a hard pre-filter. It
-        decouples the compliance check from the performance optimization, ensuring that no
-        latency or cost pressure can inadvertently route regulated traffic to an ineligible
-        region.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Data-residency-aware router: compliance first, optimization second
-
-from dataclasses import dataclass
-
-@dataclass
-class Region:
-    name: str
-    jurisdiction: str       # "EU", "US", "APAC", "CA", etc.
-    latency_ms: dict        # user_geo → expected RTT in ms
-    current_load: float     # 0.0–1.0 KV cache utilization
-
-@dataclass
-class Request:
-    user_geo: str           # "EU", "US-WEST", "APAC-EAST", etc.
-    required_jurisdiction: str | None  # None = no restriction
-    priority: str           # "interactive" | "batch"
-
-class ResidencyRouter:
-    def __init__(self, regions: list[Region]):
-        self.regions = regions
-
-    def route(self, req: Request) -> Region | None:
-        # Step 1: hard residency filter
-        eligible = [
-            r for r in self.regions
-            if req.required_jurisdiction is None
-            or r.jurisdiction == req.required_jurisdiction
-        ]
-        if not eligible:
-            return None  # No compliant region
-
-        # Step 2: exclude overloaded regions (KV cache >85%)
-        available = [r for r in eligible if r.current_load < 0.85]
-        if not available:
-            # All compliant regions overloaded — use least loaded as fallback
-            available = sorted(eligible, key=lambda r: r.current_load)[:1]
-
-        # Step 3: sort by latency to this user geography, then by load
-        available.sort(key=lambda r: (
-            r.latency_ms.get(req.user_geo, 999),
-            r.current_load,
-        ))
-        return available[0]
-
-# Setup
-regions = [
-    Region("eu-west-1",    "EU",   {"EU": 12, "US-EAST": 85, "APAC": 190}, 0.60),
-    Region("eu-central-1", "EU",   {"EU": 18, "US-EAST": 90, "APAC": 195}, 0.40),
-    Region("us-east-1",    "US",   {"EU": 85, "US-EAST":  8, "APAC": 160}, 0.70),
-    Region("ap-east-1",    "APAC", {"EU": 190,"US-EAST":160, "APAC":  15}, 0.50),
-]
-
-router = ResidencyRouter(regions)
-
-cases = [
-    Request("EU",      "EU",   "interactive"),  # Must stay in EU
-    Request("EU",      None,   "batch"),        # Unrestricted — prefer nearest
-    Request("US-EAST", "US",   "interactive"), # US only
-    Request("APAC",    "EU",   "interactive"), # APAC user but data must stay EU
-]
-
-for req in cases:
-    result = router.route(req)
-    name = result.name if result else "NO_ELIGIBLE_REGION"
-    print(f"user={req.user_geo:8s} juris={str(req.required_jurisdiction):4s} → {name}")
-
-# user=EU       juris=EU   → eu-west-1      (nearest EU region, 12ms)
-# user=EU       juris=None → eu-west-1      (nearest globally = eu-west-1)
-# user=US-EAST  juris=US   → us-east-1      (only US region, 8ms)
-# user=APAC     juris=EU   → eu-central-1   (EU required; eu-central-1 less loaded)`}
-      </CodeBlock>
-
-      <H3>4d. Regional failover with session continuity</H3>
-
-      <Prose>
-        When a region fails mid-session, the failover logic has two goals: route the next
-        request to a healthy region, and propagate enough session state to avoid a complete
-        context loss. In practice, full KV cache migration is rare (it is large, expensive,
-        and may violate residency constraints), so the realistic continuity mechanism is
-        resending the conversation history in the next request's prompt — a re-prefill rather
-        than a cache transfer.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Regional failover with session context re-hydration
-
-import asyncio
-from dataclasses import dataclass, field
-
-@dataclass
-class Session:
-    session_id: str
-    primary_region: str
-    conversation_history: list[dict] = field(default_factory=list)
-    region_failures: list[str] = field(default_factory=list)
-
-class RegionalFailoverGateway:
-    def __init__(self, region_endpoints: dict):
-        self.endpoints = region_endpoints   # region → health status
-        self._sessions: dict[str, Session] = {}
-
-    def get_or_create_session(self, session_id: str, preferred_region: str) -> Session:
-        if session_id not in self._sessions:
-            self._sessions[session_id] = Session(session_id, preferred_region)
-        return self._sessions[session_id]
-
-    def _select_region(self, session: Session) -> str | None:
-        """Try primary first, then fall through to any healthy region."""
-        candidates = [session.primary_region] + [
-            r for r in self.endpoints if r != session.primary_region
-        ]
-        for region in candidates:
-            if self.endpoints.get(region) == "healthy":
-                return region
-        return None
-
-    async def handle(self, session_id: str, user_message: str,
-                     preferred_region: str = "eu-west-1") -> dict:
-        session = self.get_or_create_session(session_id, preferred_region)
-        region = self._select_region(session)
-        if region is None:
-            return {"error": "all_regions_down", "session_id": session_id}
-
-        # Build prompt with full history (re-prefill on region switch)
-        is_failover = (region != session.primary_region)
-        prompt_context = session.conversation_history + [{"role": "user", "content": user_message}]
-
-        # Simulate inference (real: HTTP call to region endpoint)
-        await asyncio.sleep(0.01)
-        response_text = f"[{region}{'*' if is_failover else ''}] Response to: {user_message}"
-
-        # Persist to session history
-        session.conversation_history.append({"role": "user", "content": user_message})
-        session.conversation_history.append({"role": "assistant", "content": response_text})
-
-        return {
-            "session_id": session_id,
-            "region": region,
-            "failover": is_failover,
-            "context_turns": len(session.conversation_history) // 2,
-            "response": response_text,
-        }
-
-async def simulate_failover():
-    gw = RegionalFailoverGateway({
-        "eu-west-1":    "healthy",
-        "eu-central-1": "healthy",
-        "us-east-1":    "healthy",
-    })
-
-    # Normal operation: 2 turns on eu-west-1
-    for msg in ["Hello", "Tell me about inference"]:
-        r = await gw.handle("sess-001", msg, "eu-west-1")
-        print(f"turn: region={r['region']} failover={r['failover']} ctx={r['context_turns']}")
-
-    # eu-west-1 goes down
-    gw.endpoints["eu-west-1"] = "down"
-    print("\\n--- eu-west-1 failed ---\\n")
-
-    # Next turn: fails over to eu-central-1, re-prefills history
-    r = await gw.handle("sess-001", "Continue our discussion", "eu-west-1")
-    print(f"turn: region={r['region']} failover={r['failover']} ctx={r['context_turns']}")
-
-asyncio.run(simulate_failover())
-# turn: region=eu-west-1    failover=False ctx=1
-# turn: region=eu-west-1    failover=False ctx=2
-# --- eu-west-1 failed ---
-# turn: region=eu-central-1 failover=True  ctx=3   (re-prefilled; latency spike expected)`}
-      </CodeBlock>
-
-      <H3>4e. Cross-region cost model</H3>
-
-      <CodeBlock language="python">
-{`# Cross-region infrastructure cost model
-# Includes: GPU hours, storage, egress, replication
-
-def cost_model(
-    n_regions: int,
-    gpus_per_region: int,
-    gpu_hourly_rate: float = 8.0,          # H100 on-demand $/hr
-    model_size_gb: float = 140.0,          # 70B model in BF16
-    storage_per_gb_month: float = 0.023,   # S3 standard
-    replicas_per_region: int = 2,
-    monthly_egress_gb: float = 500.0,      # model replication + control plane
-    egress_per_gb: float = 0.05,           # cross-region egress $/GB
-    daily_requests: int = 1_000_000,
-    avg_output_tokens: int = 256,
-    tokens_per_gb_streaming: int = 500_000, # ~2KB per token response
-) -> dict:
-    hours_per_month = 730
-
-    # Compute: all regions, all GPUs, all hours
-    compute = n_regions * gpus_per_region * gpu_hourly_rate * hours_per_month
-
-    # Storage: model weights × replicas × regions
-    storage = model_size_gb * replicas_per_region * n_regions * storage_per_gb_month
-
-    # Egress: cross-region replication + control-plane traffic
-    egress = monthly_egress_gb * egress_per_gb
-
-    # Streaming egress to end users (inter-region traffic if user ≠ serving region)
-    # Assume 20% of traffic crosses a region boundary
-    response_gb_per_day = (daily_requests * avg_output_tokens) / tokens_per_gb_streaming
-    cross_region_response_egress = response_gb_per_day * 30 * 0.20 * egress_per_gb
-
-    total = compute + storage + egress + cross_region_response_egress
-
-    return {
-        "n_regions": n_regions,
-        "compute_$/month": round(compute, 2),
-        "storage_$/month": round(storage, 2),
-        "egress_$/month": round(egress + cross_region_response_egress, 2),
-        "total_$/month": round(total, 2),
-        "cost_per_1k_requests": round(total / (daily_requests * 30 / 1000), 4),
-    }
-
-for n in [1, 3, 5]:
-    result = cost_model(n_regions=n, gpus_per_region=16)
-    print(f"regions={n}: compute=\${result['compute_$/month']:,.0f}  "
-          f"storage=\${result['storage_$/month']:.0f}  "
-          f"egress=\${result['egress_$/month']:.0f}  "
-          f"total=\${result['total_$/month']:,.0f}  "
-          f"cost/1k_req=\${result['cost_per_1k_requests']}")
-
-# regions=1: compute=$93,440  storage=$3   egress=$25    total=$93,468  cost/1k_req=$3.116
-# regions=3: compute=$280,320 storage=$10  egress=$100   total=$280,430 cost/1k_req=$9.347
-# regions=5: compute=$467,200 storage=$16  egress=$175   total=$467,391 cost/1k_req=$15.580`}
-      </CodeBlock>
-
-      <Prose>
-        The cost model makes the scaling law explicit: compute dominates (99%+), storage is
-        negligible, and egress is a rounding error on the overall bill. Tripling from one to
-        three regions triples the compute cost but reduces latency for 60–70% of a global
-        user base and eliminates any single region as a single point of failure. The cost of
-        global reach is linear; the availability and latency benefits are superlinear for the
-        users they reach.
-      </Prose>
-
-      {/* ======================================================================
-          5. PRODUCTION IMPLEMENTATIONS
-          ====================================================================== */}
-      <H2>5. Production implementations</H2>
-
-      <H3>AWS Global Accelerator</H3>
-
-      <Prose>
-        AWS Global Accelerator provides two static anycast IPv4 addresses (or four for
-        dual-stack) that are announced simultaneously from over 100 AWS edge locations in 86
-        cities across 47 countries. When a client connects, BGP routes the connection to the
-        nearest edge PoP, which then forwards traffic over AWS's private backbone to the
-        closest healthy regional endpoint. The critical detail is that client traffic travels
-        the public internet only from the client to the nearest edge PoP — often under 5 ms —
-        and then traverses AWS's private fiber network for the remainder. This avoids the
-        variable latency, packet loss, and routing unpredictability of the public internet
-        for the long-haul portion of the request.
-      </Prose>
-
-      <Prose>
-        For LLM serving, Global Accelerator is most useful as the front door to a multi-region
-        fleet of Application Load Balancers, each backed by inference workers in that region.
-        Health checks operate at the endpoint group level: if an entire regional ALB becomes
-        unhealthy, Global Accelerator automatically shifts traffic to the next-configured
-        endpoint group within seconds, without waiting for DNS TTL expiry. Traffic weights and
-        dial controls allow gradual regional traffic migration — useful during model version
-        rollouts where you want to shift traffic to a new region incrementally.
-      </Prose>
-
-      <H3>Cloudflare Workers and global load balancing</H3>
-
-      <Prose>
-        Cloudflare's network spans over 330 cities with interconnection to over 13,000 network
-        peers, placing Cloudflare infrastructure within 50 ms of approximately 95% of the
-        internet-connected population. Cloudflare Workers — serverless JavaScript/Wasm
-        executed at the edge PoP closest to each request — enable application logic to run
-        globally without regional deployments. For LLM serving, Cloudflare Workers are most
-        commonly used as the global request routing layer: receiving the request at the nearest
-        PoP, applying residency and routing logic, and forwarding to the appropriate regional
-        inference endpoint.
-      </Prose>
-
-      <Prose>
-        Cloudflare's load balancer supports geo-steering (routing to origin pools based on the
-        client's geographic region), latency-based steering (routing to the origin with the
-        lowest measured round-trip time to Cloudflare), and health-check-based failover.
-        Unlike DNS-based geo-routing, Cloudflare's anycast network means the routing decision
-        is made at the edge PoP after the connection is already established — there is no TTL
-        staleness problem for the initial connection routing.
-      </Prose>
-
-      <H3>GCP Global External HTTPS Load Balancer</H3>
-
-      <Prose>
-        GCP's Global External HTTPS Load Balancer uses a single anycast IP advertised from
-        Google's 140+ edge locations worldwide. Traffic enters Google's network at the nearest
-        edge, terminates TLS at the Google Front End (GFE), and is forwarded over Google's
-        private backbone to the backend region. The backend can be in any GCP region —
-        Google's private WAN is fast enough that the "nearest backend" is often not the
-        nearest edge, and GCP optimizes the edge-to-backend path dynamically based on backend
-        health and capacity. For LLM serving, this means a request from a European user can
-        be received at a Frankfurt PoP and forwarded to a us-central1 backend without the
-        user experiencing the full intercontinental RTT — only the PoP-to-user leg is on
-        the public internet.
-      </Prose>
-
-      <Prose>
-        The cross-region load balancing feature distributes traffic across backends in
-        multiple regions automatically when any single region's backends are at capacity or
-        unhealthy. For inference workloads without data-residency constraints, this provides
-        automatic capacity pooling: a traffic spike in APAC that saturates the APAC backend
-        can overflow to US or EU backends without any application-level change.
-      </Prose>
-
-      <H3>Azure Front Door</H3>
-
-      <Prose>
-        Azure Front Door operates from 118 edge locations across 100 metro areas, using
-        anycast to route clients to the nearest PoP and Azure's private enterprise-grade WAN
-        for origin connections. Front Door's routing methods include latency-based routing
-        (measure RTT from each PoP to each origin and route to the lowest-latency option),
-        priority-based routing (active-passive: route to a primary origin pool, fail over to
-        secondary if primary is unhealthy), and weighted routing (distribute traffic across
-        origins by configurable weight, useful for canary releases across regions).
-      </Prose>
-
-      <Prose>
-        For regulated workloads, Azure Front Door's origin groups can be configured to map
-        specific geographic regions to specific origin pools, enforcing that EU traffic routes
-        only to EU origins. This is a configuration-level enforcement of residency constraints
-        rather than an application-level one — the routing policy is declared in Front Door's
-        configuration and enforced by the network layer before the request reaches any
-        application code.
-      </Prose>
-
-      <H3>Anthropic and OpenAI: inferred multi-region deployment</H3>
-
-      <Prose>
-        Anthropic's Claude API operates through both direct API endpoints and cloud-platform
-        partnerships. On Google Cloud's Vertex AI, Anthropic's models are served through a
-        global endpoint that dynamically routes requests to any region with available capacity,
-        maximizing availability and reducing errors from regional congestion. On Amazon
-        Bedrock, Global Cross-Region Inference (CRIS) routes Claude requests across multiple
-        AWS regions — including recently expanded coverage in APAC — enabling higher throughput
-        during traffic bursts by distributing load across regional capacity pools.
-      </Prose>
-
-      <Prose>
-        OpenAI launched EU data residency via <Code>eu.api.openai.com</Code> in February 2025,
-        providing an endpoint that guarantees EU-based processing and storage for customers
-        subject to GDPR data-transfer restrictions. Azure OpenAI's Global Standard deployment
-        type routes traffic across Azure's global datacenters to maximize utilization, while
-        the Provisioned Throughput Unit (PTU) tier provides dedicated regional capacity with
-        no cross-region routing — matching the data-residency requirement for regulated
-        enterprise customers.
-      </Prose>
-
-      {/* ======================================================================
-          6. VISUAL WALKTHROUGH
-          ====================================================================== */}
-      <H2>6. Visual walkthrough</H2>
-
-      <H3>Latency heatmap: user location × serving region</H3>
-
-      <Prose>
-        The heatmap shows expected round-trip latency in milliseconds for each combination of
-        user geography (columns) and serving region (rows). Values are approximate fiber-speed
-        estimates. The diagonal — where user and region are in the same geography — represents
-        optimal placement. Off-diagonal entries represent the latency penalty of serving from
-        a remote region.
-      </Prose>
-
-      <Heatmap
-        label="RTT (ms): serving region × user location — lower is better; diagonal = optimal placement"
-        matrix={[
-          [8,   85,  190, 160],
-          [12,  90,  195, 165],
-          [85,  8,   160, 130],
-          [190, 160, 15,  50 ],
-          [195, 165, 50,  20 ],
-        ]}
-        rowLabels={["us-east-1","us-west-2","eu-west-1","ap-east-1","ap-south-1"]}
-        colLabels={["US-E","EU","APAC-E","APAC-S"]}
-        cellSize={56}
-        colorScale="gold"
-      />
-
-      <Prose>
-        The heatmap makes two patterns visible. First, the near-diagonal entries are the only
-        acceptable option for interactive inference — anything above 80 ms adds a noticeable
-        TTFT penalty. Second, APAC coverage requires two distinct regions (ap-east and
-        ap-south) because the 50 ms gap between them is non-trivial for latency-sensitive
-        applications. Trying to serve all of APAC from a single ap-east endpoint leaves
-        southern APAC users at 50 ms RTT when a dedicated ap-south region could serve them
-        at 20 ms.
-      </Prose>
-
-      <H3>Availability vs regional replica count</H3>
-
-      <Plot
-        label="composite availability vs number of independent regions — A_per_region = 0.999"
-        width={520}
-        height={260}
-        xLabel="number of regions"
-        yLabel="composite availability (nines)"
-        series={[
-          {
-            name: "composite availability (nines)",
-            points: [
-              [1, 3.0],
-              [2, 6.0],
-              [3, 9.0],
-              [4, 12.0],
-              [5, 15.0],
-            ],
-          },
-        ]}
-      />
-
-      <Prose>
-        The Y axis shows the number of nines in composite availability: 3.0 = 99.9%, 6.0 =
-        99.9999%, etc. The gain from one to two regions is three nines — the most impactful
-        single architectural change for availability. From two to three regions adds another
-        three nines. Beyond three regions, the marginal availability gain from independent
-        failures approaches zero, and the value of additional regions shifts entirely to
-        latency, capacity, and correlated-failure protection.
-      </Prose>
-
-      <H3>Failover event trace</H3>
-
-      <StepTrace
-        label="regional failover — eu-west-1 fails, traffic migrates to eu-central-1"
-        steps={[
-          {
-            label: "t=0: eu-west-1 health check begins failing",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "health-check: FAIL", color: "#f87171" },
-                { label: "→", color: "#6b7280" },
-                { label: "3 consecutive failures", color: "#f87171" },
-              ]} />
-            ),
-          },
-          {
-            label: "t=15s: global traffic manager detects failure",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "GTM threshold crossed", color: "#f59e0b" },
-                { label: "→", color: "#6b7280" },
-                { label: "BGP withdrawal / DNS update initiated", color: "#f59e0b" },
-              ]} />
-            ),
-          },
-          {
-            label: "t=20s: anycast routes converge (BGP)",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "eu-central-1 prefix preferred", color: "#60a5fa" },
-                { label: "→", color: "#6b7280" },
-                { label: "new EU traffic: eu-central-1", color: "#4ade80" },
-              ]} />
-            ),
-          },
-          {
-            label: "t=75s: DNS TTL expires for GeoDNS clients",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "stale DNS resolved", color: "#a78bfa" },
-                { label: "→", color: "#6b7280" },
-                { label: "all EU traffic now: eu-central-1", color: "#4ade80" },
-              ]} />
-            ),
-          },
-          {
-            label: "t=75s+: eu-central-1 absorbs full EU load",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "KV util: 40% → 75%", color: colors.gold },
-                { label: "autoscaler triggered", color: colors.gold },
-                { label: "→ new workers provisioning", color: colors.gold },
-              ]} />
-            ),
-          },
-        ]}
-      />
-
-      {/* ======================================================================
-          7. DECISION MATRIX
-          ====================================================================== */}
-      <H2>7. Decision matrix</H2>
-
-      <CodeBlock>
-{`Deployment choice          | Use when...                          | Avoid when...
--------------------------- | ------------------------------------ | ---------------------------------
-Single region              | <10K MAU; all users in one           | Global users; any residency
-                           | geography; no residency rules;       | requirement; HA SLA > 99.9%;
-                           | latency-tolerant workloads           | GPU capacity needed >20K GPUs
-                           |                                      |
-Active-active (N regions)  | Global user base; HA required;       | All users in one region;
-                           | GPU supply constrained per-region;   | ops team is small; budget
-                           | traffic balanced across geographies  | cannot absorb N× GPU cost
-                           |                                      |
-Active-passive             | DR compliance required; traffic is   | Primary handles all traffic;
-                           | mostly in one region; ops budget     | no DR budget for warm standby;
-                           | limited; warm standby acceptable     | RTO > 5 min is acceptable
-                           |                                      |
-GeoDNS routing             | Simple infra; no need for sub-5s     | Failover SLO < 60s; mobile
-                           | failover; relatively static          | users common (VPN/DNS mismatch);
-                           | geographic distribution              | anycast infra already available
-                           |                                      |
-Anycast (BGP-based)        | Sub-10s failover required;           | Small team without BGP ops
-                           | global CDN partner exists;           | experience; single cloud
-                           | DDoS protection needed at edge       | provider without PoP network
-                           |                                      |
-Residency-pinned routing   | GDPR, HIPAA, FedRAMP, SOC 2;        | No regulatory requirement;
-                           | enterprise contracts with explicit   | adds routing complexity with
-                           | data-region clauses; healthcare,     | no compliance benefit for
-                           | finance, defense workloads           | consumer-only products
-                           |                                      |
-Capacity overflow pooling  | Non-residency traffic; batch work;   | Any residency-constrained
-(cross-region spill)       | cost-sensitive flexible workloads;  | traffic; products where
-                           | one region spare, another saturated  | cross-region egress > savings`}
-      </CodeBlock>
-
-      {/* ======================================================================
-          8. WHAT SCALES AND WHAT DOESN'T
-          ====================================================================== */}
-      <H2>8. What scales and what doesn't</H2>
-
-      <H3>Capacity: linear scaling, non-linear ops</H3>
-
-      <Prose>
-        Adding a region multiplies compute capacity by roughly <Code>1 + 1/N</Code> relative
-        to the previous fleet. A three-region fleet at identical provisioning has three times
-        the GPU hours of a single-region fleet. From a pure capacity standpoint, multi-region
-        scales perfectly horizontally — there is no fundamental bottleneck that prevents
-        indefinite expansion. What does not scale as cleanly is the operational surface. Each
-        region is an independent deployment target with its own serving stack, monitoring,
-        alerting, autoscaling configuration, and incident response procedures. Ops complexity
-        is roughly linear in region count, and that linear cost is non-trivial: a team that
-        operates one region confidently may need to more than double in size to operate five
-        regions with the same confidence. The capacity argument for multi-region is easy; the
-        ops argument requires honest accounting of engineering headcount.
-      </Prose>
-
-      <H3>Consistency: per-region independent, global state is hard</H3>
-
-      <Prose>
-        Each region operates its KV cache, quota counters, and session state independently.
-        There is no global consistency requirement for the inference serving path — each
-        region produces valid responses without knowing what other regions are doing.
-        Where consistency becomes hard is in the control plane: per-user rate-limit quotas
-        that must be enforced globally (a user who hits the limit in EU should not be able
-        to bypass it by hitting the US endpoint), model version consistency across regions
-        (both regions must serve the same behavior for the same input), and billing
-        attribution (token counts from all regions must aggregate to a single invoice).
-        These require distributed ledgers, cross-region quota sync, and centralized
-        aggregation pipelines — all of which add latency to quota checks or introduce
-        windows of over-permission. The practical resolution is approximate global quota
-        enforcement (local buckets with periodic sync, accepting a small over-limit window)
-        and strict model version pinning via a global configuration authority.
-      </Prose>
-
-      <H3>Model rollouts: N times the complexity, N times the blast radius</H3>
-
-      <Prose>
-        Rolling out a new model version in a multi-region deployment is a week-long operation
-        done carefully. Weights must transfer to each region (140 GB for a 70B model at
-        $0.05/GB egress = $7 per transfer, multiplied by region count). Eval validation
-        must pass independently in each region before traffic shifts. Traffic shifts are
-        staged — typically 1%, 5%, 25%, 100% — with automated rollback triggers keyed to
-        quality metrics. A partial rollout — new version in two regions, old version in three —
-        creates version-dependent behavior bugs that are disproportionately hard to debug
-        because reproduction requires the user's exact region at the time of the incident.
-        The minimum-regret policy is one-region-at-a-time rollouts with automated quality
-        eval as the gate between regions, accepting slower total rollout time as the cost of
-        debuggable production behavior.
-      </Prose>
-
-      {/* ======================================================================
-          9. FAILURE MODES AND GOTCHAS
-          ====================================================================== */}
-      <H2>9. Failure modes and gotchas</H2>
-
-      <H3>1. Cross-region inconsistency under network partitions</H3>
-      <Prose>
-        A network partition between regions creates a split-brain scenario for any shared
-        state. Global quota counters that cannot sync become independently optimistic: both
-        regions allow traffic that together exceeds the user's limit. Model version metadata
-        that cannot sync leaves one region unaware of the other's rollout state. The
-        mitigation is to design shared state to fail safe: rate limiters should fail closed
-        (deny, not permit) when the sync store is unreachable, and model version metadata
-        should treat a sync failure as a reason to pause rollout rather than proceed.
-      </Prose>
-
-      <H3>2. Failed failover due to capacity constraint</H3>
-      <Prose>
-        A regional failover is not guaranteed to succeed. If the destination region is already
-        at 80% KV cache utilization when the failing region's traffic arrives, the destination
-        may reject the overflow, producing a situation where both regions are effectively
-        unavailable — the primary because it is down, the secondary because it is overloaded.
-        The mitigation is maintaining a headroom budget: no region should run above 70%
-        sustained utilization in a multi-region active-active fleet, preserving 30% capacity
-        to absorb a peer's traffic during failover. This is the over-provisioning cost of
-        availability.
-      </Prose>
-
-      <H3>3. User pinned to a failed region</H3>
-      <Prose>
-        Session affinity — routing returning users to the instance holding their conversation's
-        KV cache — combined with DNS TTL staleness can leave a user pinned to a failed region
-        for the duration of the TTL window. Requests fail; retries go to the same dead
-        endpoint; the user sees repeated errors while the healthy region is one DNS update
-        away. The mitigation is short TTLs (30–60 seconds) on critical API endpoints and
-        client-side retry logic that explicitly bypasses affinity after a connection failure.
-      </Prose>
-
-      <H3>4. Replication lag during high-volume model rollout</H3>
-      <Prose>
-        Transferring 140 GB of model weights to a new region over a congested inter-region
-        link can take 20–40 minutes at realistic inter-region bandwidth, during which the
-        target region cannot serve the new model. If the rollout schedule assumes concurrent
-        transfer to all N regions, N simultaneous 140 GB transfers saturate inter-region
-        bandwidth and cause all of them to take 3–5× longer than serial transfers. The correct
-        approach is sequential regional rollouts — complete transfer and validation in region
-        1 before starting region 2 — which is slower in wall-clock time but avoids saturating
-        the data transfer path.
-      </Prose>
-
-      <H3>5. Egress cost explosion from misclassified traffic</H3>
-      <Prose>
-        A routing bug that sends residency-unconstrained batch traffic through a cross-region
-        path — even briefly — can produce a large egress bill. At $0.05/GB and 500 GB/hour
-        of cross-region batch inference output, a 6-hour incident produces $150 of unexpected
-        egress cost before anyone notices the metric. The mitigation is egress cost alerting:
-        set a budget alert at 2× expected monthly egress, and investigate immediately when it
-        fires. Cross-region egress cost is a useful signal for routing anomalies because it
-        goes up exactly when routing misbehaves.
-      </Prose>
-
-      <H3>6. DNS cache staleness during rapid failover</H3>
-      <Prose>
-        DNS TTLs of 60–300 seconds are standard. During a regional failover that takes effect
-        in 10 seconds at the BGP layer, DNS-based clients continue hitting the failed region
-        for up to 5 minutes. For clients that use anycast, the convergence is fast (5–15
-        seconds). For clients behind corporate DNS proxies that cache aggressively, the
-        staleness window can be as long as the proxy's override TTL — sometimes hours. The
-        practical lower bound on RTO for DNS-based routing is the maximum DNS cache duration
-        in the client population, which is not fully in the operator's control.
-      </Prose>
-
-      <H3>7. Compliance violations during emergency failover</H3>
-      <Prose>
-        Under pressure during an incident, an engineer may manually override residency
-        routing to restore service by routing EU traffic to a US region. This is a GDPR
-        violation regardless of intent or circumstance, and it may not be undoable after the
-        fact — the user's prompt is now in a non-compliant region and that fact is logged.
-        The mitigation is architectural, not procedural: the routing layer must make
-        residency violations impossible to configure even by a privileged operator, not merely
-        discouraged. Compliance failsafes should be enforced by the infrastructure, not by
-        the goodwill of whoever is on call at 3am.
-      </Prose>
-
-      <H3>8. Version mismatches across regions during rolling rollout</H3>
-      <Prose>
-        A model in the middle of a multi-region rollout has version A in regions 1 and 2 and
-        version B in regions 3, 4, and 5. A user whose session migrates between regions
-        during this window encounters different model behavior for the same input — sometimes
-        noticeably so, if the new model version changed tone, format, or reasoning patterns.
-        The debugging challenge: the user's report says "the model started behaving
-        differently halfway through our conversation," which is correct but does not identify
-        a bug; it identifies a routing event that is expected behavior in a rolling rollout.
-        Production practice at organizations that have hit this bug converges on: (1) session
-        affinity pinned for the duration of a rollout, so in-flight sessions see only one
-        model version; (2) rollout gates that pause cross-region progression until quality
-        metrics stabilize in each deployed region.
-      </Prose>
-
-      {/* ======================================================================
-          10. PRIMARY SOURCES
-          ====================================================================== */}
-      <H2>10. Primary sources</H2>
-
-      <H3>Cloud provider documentation</H3>
-
-      <Prose>
-        Amazon Web Services. <em>How AWS Global Accelerator Works.</em> docs.aws.amazon.com/
-        global-accelerator/latest/dg/introduction-how-it-works.html. The definitive description
-        of AWS Global Accelerator's anycast architecture: two static anycast IPv4 addresses
-        announced from 100+ edge locations, traffic onboarded to the AWS private backbone at
-        the nearest PoP, forwarded to the closest healthy regional endpoint group. Covers
-        health-check semantics, traffic dial controls, and the routing policy model that maps
-        client IP → nearest edge → target endpoint.
-      </Prose>
-
-      <Prose>
-        Amazon Web Services. <em>Unlock Global AI Inference Scalability Using Global
-        Cross-Region Inference on Amazon Bedrock with Anthropic Claude.</em> AWS Machine
-        Learning Blog, 2025. Describes Amazon Bedrock's cross-region inference (CRIS)
-        capability: automatic routing of inference requests across multiple AWS regions to
-        handle traffic bursts, achieve higher throughput quotas, and maintain availability
-        during regional capacity constraints. Directly relevant to how frontier model APIs
-        implement multi-region serving in production.
-      </Prose>
-
-      <Prose>
-        Google Cloud. <em>Global External HTTP(S) Load Balancer — Deep Dive.</em>
-        cloud.google.com/blog/topics/developers-practitioners. Describes GCP's anycast-IP
-        global load balancer: traffic enters Google's network at the nearest of 140+ edge
-        locations, traverses Google's private backbone, and reaches the backend in the
-        region with available capacity. Covers cross-region load balancing, backend health
-        checks, and the distinction between Premium and Standard networking tiers.
-      </Prose>
-
-      <Prose>
-        Microsoft Azure. <em>Azure Front Door Overview.</em> learn.microsoft.com/en-us/azure/
-        frontdoor/front-door-overview. Documents Azure Front Door's anycast architecture
-        across 118 edge locations, traffic routing methods (latency, priority, weighted),
-        health probe mechanics, and origin group configuration for multi-region failover.
-        Also notes the 2026 transition from anycast to unicast name resolution for Front
-        Door endpoints.
-      </Prose>
-
-      <Prose>
-        Google Cloud. <em>Global Endpoint for Claude Models Generally Available on Vertex AI.</em>
-        cloud.google.com/blog, 2025. Describes Anthropic's Claude models served through a
-        global Vertex AI endpoint that dynamically routes to any region with available
-        capacity — the production implementation of active-active multi-region inference
-        for a frontier API.
-      </Prose>
-
-      <H3>Reliability engineering foundations</H3>
-
-      <Prose>
-        Betsy Beyer, Chris Jones, Jennifer Petoff, and Niall Richard Murphy (eds.). <em>Site
-        Reliability Engineering: How Google Runs Production Systems.</em> O'Reilly, 2016.
-        Chapter 19 (Load Balancing at the Frontend) describes Google's Global Software Load
-        Balancer (GSLB), which performs load balancing at three levels: geographic DNS,
-        user-service level, and RPC level. Chapter 20 (Load Balancing in the Datacenter)
-        describes the per-datacenter layer. Both chapters are directly applicable to the
-        multi-tier routing architecture described in this topic. Chapter 22 (Cascading
-        Failures) is the canonical reference for the failure modes that make over-provisioning
-        headroom a correctness requirement rather than an optimization.
-      </Prose>
-
-      <H3>Regulatory and compliance foundations</H3>
-
-      <Prose>
-        European Parliament and Council. <em>General Data Protection Regulation (GDPR),
-        Regulation (EU) 2016/679.</em> Official Journal of the European Union, 2016.
-        Articles 44–49 govern transfers of personal data to third countries. The practical
-        effect on LLM serving architecture is the hard routing constraint described throughout
-        this topic: EU personal data cannot leave the EEA without an adequacy decision or
-        appropriate safeguards. Every residency-aware routing decision in this topic
-        implements the legal requirement these articles impose.
-      </Prose>
-
-      {/* ======================================================================
-          11. SELF-CHECK EXERCISES
-          ====================================================================== */}
-      <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>11. Self-check exercises</H2>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 1 — availability math</H3>
-      <Prose>
-        Your service has a 99.5% SLA commitment. Each of your three regions has independent
-        availability of 99.5%. What is the composite availability? Does it meet your SLA?
-        Now a correlated event — a cloud provider network incident — has a 0.1% per-month
-        probability of taking down all three regions simultaneously. What is the effective
-        composite availability now? How many nines does the correlated event cost you?
-      </Prose>
-
-      <Callout accent="purple">
-        Independent composite: <Code>1 - (0.005)^3 ≈ 0.999999875</Code> — well above 99.5%.
-        With correlated failure at 0.1% per month: composite ≈ <Code>0.999999875 × (1 - 0.001)
-        ≈ 0.999</Code> — drops to 99.9%, three nines. The correlated event costs nearly three
-        nines of composite availability on its own. This is why the third and fourth region
-        primarily protect against correlated failures, not independent ones, and why the
-        cloud provider's track record for correlated incidents (not per-region availability)
-        is the metric that matters most for multi-region SLA math.
-      </Callout></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 2 — design a residency-compliant routing policy</H3>
-      <Prose>
-        You are building a medical-records summarization API used by hospitals in Germany,
-        France, Canada, Australia, and the US. GDPR applies to EU users; PIPEDA applies to
-        Canada; Australian data must stay in Australia. You have regions in eu-west-1,
-        eu-central-1, us-east-1, ca-central-1, and ap-southeast-2. Design the routing table:
-        which regions are eligible for each user geography? What happens when a user's
-        eligible region is at 90% capacity? What is your policy on failover for EU users
-        when both EU regions are down simultaneously?
-      </Prose>
-
-      <Callout accent="gold">
-        Routing table: DE/FR → {"{"}eu-west-1, eu-central-1{"}"} (GDPR); CA → {"{"}ca-central-1{"}"}
-        (PIPEDA); AU → {"{"}ap-southeast-2{"}"} (data must stay in Australia); US → {"{"}us-east-1{"}"}.
-        At 90% capacity in the eligible region: (1) for EU, fail over to the other EU region;
-        (2) for CA and AU with a single eligible region, queue requests rather than violate
-        residency — the contract implies "if ca-central-1 is unavailable, service is
-        unavailable." For EU with both regions simultaneously down: issue a controlled 503
-        with a <Code>Retry-After</Code> header. Never route EU medical data to a non-EU
-        region regardless of load or failover pressure. Document this behavior explicitly in
-        the SLA so customers understand the tradeoff they are accepting.
-      </Callout></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 3 — cost model for multi-region expansion</H3>
-      <Prose>
-        You are currently running 32 H100 GPUs in us-east-1 at $8/hr each, and your monthly
-        GPU spend is $187,136. You want to add EU and APAC regions at identical provisioning
-        to reduce latency for your growing European and Asian user base. What is the total
-        monthly GPU cost after expansion? If 40% of EU traffic is GDPR-constrained and would
-        previously have been served from us-east-1, how does adding the EU region change your
-        compliance exposure? What is the minimum GPU count for the EU region if EU traffic
-        is only 25% of your total today?
-      </Prose>
-
-      <Callout accent="purple">
-        Total after expansion: 3 regions × 32 GPUs × $8/hr × 730 hr/month = $561,408/month.
-        Compliance: before adding EU, serving EU GDPR-constrained traffic from us-east-1 was
-        a violation — adding the EU region resolves the exposure entirely for traffic correctly
-        routed to it. Minimum EU GPU count: if EU is 25% of traffic, and us-east-1 currently
-        handles 100% at 32 GPUs with reasonable headroom, EU needs roughly 8–10 GPUs (25% of
-        32, plus 20% headroom for failover absorption). In practice, always round up to the
-        nearest instance type boundary and maintain headroom for eu-west-1 to absorb a
-        secondary EU region failure.
-      </Callout></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 4 — diagnose a mystery latency regression</H3>
-      <Prose>
-        After adding a third region (ap-east-1), your EU users report that P99 TTFT
-        increased from 280 ms to 520 ms. The inference workers in eu-west-1 show normal
-        KV cache utilization and normal per-worker TTFT. The gateway metrics in eu-west-1
-        look normal. EU traffic volume is unchanged. What are the three most likely causes
-        of this regression, in order of probability? How would you distinguish between them
-        using available metrics?
-      </Prose>
-
-      <Callout accent="gold">
-        Most likely: (1) DNS TTL misconfiguration — adding a new region triggered a global
-        DNS refresh that temporarily cached stale GeoDNS entries, routing some EU traffic to
-        ap-east-1 for the TTL window. Check: compare gateway RPS to ingress RPS in eu-west-1;
-        a gap indicates traffic leaking elsewhere. (2) Global traffic manager health check
-        configuration — the new region's health check is misconfigured and its failure causes
-        fallback-routing logic to re-evaluate EU traffic through a slower path. Check: GTM
-        health-check logs for the period of regression. (3) Anycast BGP route announcement
-        from the new ap-east-1 region is being preferred by some EU ISPs due to route
-        leakage — unlikely but not impossible. Check: traceroute from EU client IPs to the
-        API endpoint to see which PoP they are hitting.
-      </Callout></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 5 — model rollout strategy</H3>
-      <Prose>
-        You are rolling out a new model version to a five-region active-active fleet. The
-        new model has passed eval in a staging environment. You estimate each regional
-        transfer and validation takes 4 hours. If you do a parallel rollout (all regions
-        simultaneously), what risks do you accept? If you do a serial rollout, what is the
-        total wall-clock time and what additional safety properties does it provide? Design a
-        hybrid strategy that balances speed and safety, and specify the automated rollback
-        trigger you would use.
-      </Prose>
-
-      <Callout accent="purple">
-        Parallel rollout risk: if the new model has a defect not caught in staging, all five
-        regions are simultaneously affected — there is no clean rollback region to absorb
-        traffic while the rollback completes. Total incident surface = 100% of users.
-        Serial rollout: 5 × 4 hours = 20 hours total. Safety property: each completed region
-        serves as a canary for the next; if a quality metric degrades in region 1, regions
-        2–5 never see the bad version. Hybrid strategy: (1) deploy to the lowest-traffic
-        region first (often ap-east at off-peak; 4 hrs); (2) if quality metrics hold for 1
-        hour post-deployment, deploy to two mid-traffic regions in parallel (4 hrs); (3)
-        if stable, deploy to the two highest-traffic regions (4 hrs). Total time: ~12 hours
-        for a 5-region rollout. Rollback trigger: P5 TTFT regression greater than 20% OR
-        quality-eval score drop greater than 2 percentage points relative to the previous
-        version's baseline, measured over a 15-minute window with 95% statistical confidence.
-      </Callout>
-
-      {/* ======================================================================
-          SECTION CLOSER — THE SYSTEM DESIGN ARC
-          ====================================================================== */}</div></section>
-      <section className="lesson-ending lesson-ending--next" data-lesson-ending="next"><H2>Closing: the Inference System Design arc</H2>
-
-      <Prose>
-        This topic closes the Inference System Design section, and it is worth pausing at the
-        end to see the full structure of what the section covered — not as a list of topics,
-        but as a coherent engineering argument that unfolds from the inside out.
-      </Prose>
-
-      <Prose>
-        The section opened with <em>inference system architecture</em> as the map: a
-        top-to-bottom walk of every tier in the hot path, from TLS termination to the
-        observability sink, establishing that production LLM serving is a multi-tier
-        distributed system and that each tier exists because some failure mode forced its
-        existence. That topic's job was to hold all subsequent topics in place as parts of
-        a coherent whole rather than a bag of independent techniques.
-      </Prose>
-
-      <Prose>
-        <em>Request routing and load balancing</em> zoomed into the tier that makes the
-        highest-leverage per-request decisions. Naive round-robin wastes 30–60% of all
-        prefill compute on workloads with shared system prompts. Cache-aware routing —
-        prefix hashing, radix-tree affinity — recovers that waste without adding hardware.
-        The section established that the routing decision is where most of the COGS
-        optimization in a mature stack actually lives, not in the inference engine itself.
-      </Prose>
-
-      <Prose>
-        <em>Autoscaling and GPU resource management</em> addressed the dimension of time:
-        how the fleet size tracks demand that is simultaneously predictable (daily cycles)
-        and unpredictable (viral spikes). The key insight was that classical CPU-based
-        autoscaling signals are wrong for GPU inference — KV cache utilization and TTFT
-        percentiles are the right leading indicators — and that scale-up must lead demand
-        by the model load time (3–8 minutes for frontier models) to avoid the queue building
-        before new capacity is ready.
-      </Prose>
-
-      <Prose>
-        <em>Disaggregated prefill and decode</em> introduced the most architecturally
-        significant recent development in LLM serving: splitting the compute-bound prefill
-        phase and the memory-bandwidth-bound decode phase onto separate GPU pools.
-        Co-location forces both phases to fight on the other's terms. Disaggregation lets
-        each run on hardware matched to its bottleneck, and decouples their scheduling
-        problems entirely. The papers that formalized this — SplitWise, DistServe, Mooncake
-        — represent the frontier of serving research at the time of writing, and their ideas
-        are now shipping in vLLM, NVIDIA Dynamo, and production deployments at major labs.
-      </Prose>
-
-      <Prose>
-        <em>Caching strategies</em> established that the cheapest inference is the one you
-        never run. Prefix caching, exact-match caching, and semantic caching form a hierarchy
-        of cost-versus-risk tradeoffs: prefix caching is safe and delivers 20–40% token cost
-        reduction on agent workloads; semantic caching is seductive but introduces the
-        possibility of confidently wrong cache hits that are worse than no cache at all.
-        The section made the argument that caching is not a single technique but a policy
-        decision encoded in infrastructure.
-      </Prose>
-
-      <Prose>
-        <em>Multi-model serving</em> addressed the reality that a production deployment is
-        never one model — it is a fleet of models at different capability and cost tiers,
-        and the routing decision between them is where 40–70% COGS savings live. Task
-        classifiers that route easy requests to small models and hard requests to frontier
-        models, run in 5–15 ms on CPU, pay for themselves within the first hundred requests
-        they correctly downgrade.
-      </Prose>
-
-      <Prose>
-        <em>Rate limiting</em> established that token-based rate limiting is categorically
-        different from request-based rate limiting, and that getting this wrong means either
-        letting a single request monopolize a GPU pool or mis-billing users whose token
-        consumption varies by orders of magnitude across request types. The token bucket
-        algorithm, distributed across gateway instances with approximate local state and
-        periodic central sync, is the correct implementation for a system where the bucket
-        state must be both fast to read and globally accurate enough to prevent abuse.
-      </Prose>
-
-      <Prose>
-        <em>Guardrails, input/output filtering, and safety layers</em> made the argument
-        that model alignment is probabilistic, not categorical. A one-in-a-hundred failure
-        rate at ten million daily conversations is one hundred thousand harmful outputs daily.
-        The external perimeter — input classifiers, output scanners, behavior constraint
-        systems — is not redundant to alignment training; it is the circuit breaker for the
-        tail of the distribution that training did not and cannot fully cover.
-      </Prose>
-
-      <Prose>
-        <em>Observability and LLM monitoring</em> surfaced the categorical difference between
-        classical web observability and LLM observability. An LLM can fail silently — fluent,
-        grammatically correct, confidently stated output that is subtly wrong — with no 5xx,
-        no exception, no stack trace. Token-level metrics, structured traces, quality
-        evaluations, and statistical drift detectors are all required to see what is actually
-        happening in a production deployment. The section established that active evaluation
-        at production scale is itself an infrastructure problem, not just a monitoring
-        configuration.
-      </Prose>
-
-      <Prose>
-        <em>Streaming and Server-Sent Events</em> covered the protocol layer that makes
-        LLM serving feel fast to users even when total generation time is long. Time to first
-        token — not total latency — is the metric that governs perceived quality. SSE is the
-        wire protocol; back-pressure handling, slow-client management, and reconnect semantics
-        are where the engineering lives. The section also established that streaming is a
-        resource efficiency mechanism, not just a UX improvement: early cancellation from
-        clients who see a wrong response after the first few tokens saves compute that would
-        otherwise run to completion.
-      </Prose>
-
-      <Prose>
-        <em>Cost optimization and TCO analysis</em> stepped back from per-request optimization
-        to the organizational-level question: where does the inference bill actually come from,
-        and which levers move it most? The answer is consistently the same five in order:
-        model routing (40–70% COGS reduction), prefix caching (20–40%), context length
-        discipline (30–70% input reduction), reserved capacity pricing (40–60% off on-demand),
-        and quantization (20–50% compute reduction). Everything below those five produces
-        marginal returns on the aggregate bill.
-      </Prose>
-
-      <Prose>
-        <em>Edge and on-premise deployment</em> covered the cases where the cloud assumption
-        fails entirely — data sovereignty, physical latency, and offline operation that make
-        public cloud endpoints unusable. Edge inference is a story of aggressive quantization
-        fitting frontier-quality reasoning into the power and memory budgets of hardware that
-        is physically co-located with the application it serves. On-premise is cloud serving
-        minus multi-tenancy and elasticity, plus full operational ownership of a stack that
-        hyperscalers run for you.
-      </Prose>
-
-      <Prose>
-        And now, <em>multi-region and global inference infrastructure</em> — this topic —
-        zooms out to the full geographic extent of the system. It is where latency physics,
-        data sovereignty law, availability mathematics, and GPU supply constraints all
-        converge into a single routing decision: which region handles this request, right now,
-        given everything the system knows about the user's location, the data's jurisdiction,
-        the regional fleet's health, and the cost of moving bytes across region boundaries.
-        That routing decision is the synthesis of every prior topic in the section. It uses
-        the routing algorithms from section 2, requires the autoscaling behavior from section
-        3 to work within each region, benefits from the disaggregated architecture in section
-        4, inherits the caching policies from section 5, applies the rate limits from section
-        7, enforces the guardrail layer from section 8, emits the observability signals from
-        section 9, and exposes its serving path through the streaming protocol from section
-        10. None of those layers disappears when you add a geographic dimension — they
-        replicate, and their interactions compound.
-      </Prose>
-
-      <Prose>
-        The through-line of the entire section is a single claim: inference is no longer a
-        single-box problem. The research prototype that ran on one GPU in a lab became, by
-        the time it reached a hundred million users, a multi-tier, multi-region, multi-model
-        distributed system with LLM-specific failure modes layered on top of every classical
-        distributed-systems failure mode. A KV cache that is fast and correct within a region
-        becomes a residency violation if it crosses the wrong boundary. A routing algorithm
-        that minimizes latency becomes a compliance failure if it ignores jurisdiction
-        constraints. An autoscaler that works perfectly under normal load fails catastrophically
-        if it does not account for the 5-minute cold-start lag before new capacity is useful.
-        The classical infrastructure problems do not disappear when you add a language model;
-        they remain, and they acquire new consequences specific to the cost, latency, and
-        safety properties of generative AI.
-      </Prose>
-
-      <Callout accent="gold">
-        System design is the layer where LLM economics become product reality.
-      </Callout></section>
-
-    </div>
-  ),
+        return None, "503: no region in an allowed jurisdiction"
+    alive = [r for r in eligible if healthy[r]]
+    if not alive:
+        return None, "503: every allowed region is down"
+    for region in sorted(alive, key=lambda r: rtt_ms(site, r)):   # nearest first
+        if used[region] < CAPACITY[region]:
+            used[region] += 1
+            return region, f"{rtt_ms(site, region)} ms"
+    return None, "503: every allowed region is full"`}</code></pre>
+          <Prose>{"A Python 3.12 run gives, with all regions healthy: the first three EU-only requests to Frankfurt (0 ms), the fourth to Amsterdam (11 ms); the unrestricted Frankfurt users to Amsterdam (11 ms) and Virginia (94 ms); the Sydney users to Tokyo, Tokyo (104 ms) and then Virginia (202 ms), because Tokyo is full; the Canada-only request refused (no region in an allowed jurisdiction). With Frankfurt down: the first two EU-only requests to Amsterdam, the third and fourth refused (every allowed region is full); the unrestricted Frankfurt users to Virginia twice; Sydney users to Tokyo, Tokyo, Virginia; Canada refused. Order decided how many EU users were served. Run the same requests with the two unrestricted Frankfurt users first: with all regions healthy they take two Frankfurt slots and the fourth EU-only request is refused; with Frankfurt down they take both Amsterdam slots and all four EU-only requests are refused, although the unrestricted users could have gone to Virginia and the restricted users had nowhere else to go. A fix is to reserve capacity in a boundary's regions for the traffic that can only go there: unrestricted requests may use an EU region only while its free slots exceed the reserve, and spill to Virginia otherwise."}</Prose>
+        </details>
+      </section>
+
+      <section className="mrg-practice" data-lesson-exercise>
+        <H3>{"6. Diagnose: answers that changed style"}</H3>
+        <Prose>{"During a week-long rollout, support tickets report that the assistant \u201cforgot its formatting rules\u201d part-way through long conversations. Only conversations that started on two particular days are affected, and only some of those. Request logs record the region and the model version for each answer. Suggest what happened, what the logs should show, and a fix that keeps rollouts region by region."}</Prose>
+        <details><summary>Hint</summary><Prose>{"What else happened on those two days besides the rollout? Look for conversations whose answers came from more than one region."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Likely cause: on those days some conversations moved between regions (a failover, a capacity spill-over or routing changes), while the regions ran different model versions, so later turns were answered by the other version, which follows the system prompt's formatting differently. The logs should show affected conversations with answers from two regions and two version values, the switch coinciding with the region change; unaffected conversations on the same days stayed in one region or crossed between regions on the same version. Fix: carry the starting model version with each conversation's requests and let the router consider only regions serving that version; keep the previous version running (and staged in failover targets) until conversations pinned to it have ended, or until a cut-off after which the change is announced. Add the served version to the response metadata so clients can detect a change."}</Prose></details>
+      </section>
+
+      <section className="mrg-practice" data-lesson-exercise>
+        <H3>{"7. Design a layout"}</H3>
+        <Prose>{"A tutoring service has 55% of its traffic from Europe, 30% from North America and 15% from Southeast Asia. Schools in the EU (40% of all traffic) require processing inside the EU. Targets: TTFT under 1 s for a student opening the app, no more than one hour of total outage a year, and no EU request processed outside the EU. Propose regions, steering, headroom, residency enforcement, handling of state and a release process, and give criteria a reviewer can check."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Start from the residency zone: how many EU regions does the EU's own traffic need to survive losing one? Then check the TTFT budget for the farthest users on a fresh connection, and the correlated-failure budget against the one-hour target."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"One reasonable design: two EU regions sized so that either can carry all EU-restricted traffic plus the share of other European traffic it serves (or three EU regions at two thirds); one North American region and one Southeast Asian region, each able to spill to the other or to Europe for unrestricted traffic, so the non-EU fleet also has N+1 counting the EU regions' spare room; anycast edges in all three areas so that fresh connections pay handshakes locally; a router at the edge that reads the school's contract, applies the EU list first, then health, capacity and measured round trip, and refuses with a 503 rather than leaving the EU; conversation history resent by the client, re-prefill on any move, per-region prefix caches with failover headroom computed from cold-cache throughput; logs and evaluation samples kept in-region; weights staged in every region before each release, region-by-region rollout with gates, and conversations pinned to their starting version. Criteria: a fresh-connection TTFT under 1 s at the 95th percentile from each area with one region down; a game-day test removing each region in turn with no survivor above 100% and no EU request in a non-EU region (checked in the logs); correlated-outage budget: at most one all-region event a year and each kept under one hour, so releases and configuration go to one region at a time; failover recovery that uses no control-plane call; and egress per month within a stated budget. Other layouts, such as EU-only processing for all European traffic, are valid if they meet the same criteria."}</Prose></details>
+      </section>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="further-learning">
+      <H2>{"Further learning"}</H2>
+      <ul>
+        <li><a href="https://sre.google/sre-book/load-balancing-frontend/">{"Google SRE book, chapter 19: Load Balancing at the Frontend"}</a>{" (Piotr Lewandowski and Sarah Chavis, 2016; free online). DNS steering, why authoritative servers see resolvers rather than users, TTLs, and virtual IP addresses. Read with sections 3 and 4."}</li>
+        <li><a href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/abstract-and-introduction.html">{"AWS Fault Isolation Boundaries"}</a>{" (whitepaper, AWS). Regions and zones as failure boundaries, control planes against data planes, static stability and the global services whose control planes live in one region. Read with sections 1 and 5."}</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/networking/azure-network-latency">{"Azure network round-trip latency statistics"}</a>{" (Microsoft Learn, data for the 30 days ending 30 July 2026). The full table this lesson's round trips come from: use it to redo section 2 for your own users' nearest regions."}</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc4786.html">{"RFC 4786: Operation of Anycast Services"}</a>{" (Abley and Lindqvist, December 2006). How one address is served from many places and what that means for long-running connections. A protocol-level read for after section 3."}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="references">
+      <Alias id="10-primary-sources" />
+      <H2>{"Technical references"}</H2>
+      <Prose>{"Pages were read on 9 December 2026 unless a date is given."}</Prose>
+      <ul>
+        <li><a href="https://learn.microsoft.com/en-us/azure/networking/azure-network-latency">{"Microsoft, Azure network round-trip latency statistics"}</a>{" (updated 20 August 2026; P50 of 1-minute probes, 30 days ending 30 July 2026): every measured round trip in sections 2, 7 and practice 1."}</li>
+        <li><a href="https://en.wikipedia.org/wiki/Optical_fiber">{"Optical fiber (Wikipedia)"}</a>{": signals in fibre travel at around 200,000 km/s (section 2)."}</li>
+        <li><a href="https://www.rfc-editor.org/rfc/rfc8446.html">{"RFC 8446, TLS 1.3"}</a>{": the 1-RTT full handshake and 0-RTT early data (section 2)."}</li>
+        <li><a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html">{"Amazon Route 53, latency-based routing"}</a>{": latency data from AWS traffic over time; EDNS client subnet (section 3)."}</li>
+        <li><a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_ResourceRecordSet.html">{"Route 53 API, ResourceRecordSet"}</a>{": SetIdentifier, Region, TTL (60 s or less with health checks), HealthCheckId; all-unhealthy groups treated as healthy (sections 3, 4, 7)."}</li>
+        <li><a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html">{"Route 53, how health checks decide health"}</a>{": 10 or 30 s intervals, failure threshold (default 3), more than 18% of checkers healthy (section 4)."}</li>
+        <li><a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html">{"AWS Global Accelerator, how it works"}</a>{": anycast static addresses (two IPv4; four for dual-stack), TCP ended at the edge, health checks, 340 s idle timeout for established connections, traffic dials and weights, all endpoints used when none is healthy (sections 3, 4, 7)."}</li>
+        <li><a href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html">{"AWS, control planes and data planes"}</a>{" and "}<a href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/global-services.html">{"global services"}</a>{": static stability; Route 53's control plane in us-east-1 (sections 1, 5)."}</li>
+        <li><a href="https://gdpr-info.eu/chapter-5/">{"GDPR Chapter V"}</a>{", Articles 44–50, with "}<a href="https://gdpr-info.eu/art-46-gdpr/">{"Article 46"}</a>{" (standard data protection clauses, binding corporate rules); "}<a href="https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/eu-us-data-transfers_en">{"European Commission, EU–US data transfers"}</a>{": adequacy decision for the Data Privacy Framework adopted 10 July 2023 (section 7)."}</li>
+        <li><a href="https://openai.com/index/introducing-data-residency-in-europe/">{"OpenAI, Introducing data residency in Europe"}</a>{" (5 February 2025, updated to 16 January 2026): per-project residency, in-region handling with zero data retention (section 7)."}</li>
+        <li><a href="https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types">{"Microsoft Foundry, deployment types"}</a>{" (updated 12 August 2026): Global, Data Zone and Standard processing locations; data at rest in the chosen geography (sections 6, 7)."}</li>
+        <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">{"Amazon Bedrock, cross-region inference"}</a>{": geographic and global inference profiles, no extra routing cost, traffic kept on the AWS network, processing region in CloudTrail (sections 6, 7)."}</li>
+        <li>{"Llama Team, Meta, "}<a href="https://arxiv.org/abs/2407.21783">{"The Llama 3 Herd of Models"}</a>{" (2024), Table 3: 70B model with 80 layers, model dimension 8,192, 64 attention heads and 8 key/value heads (section 8)."}</li>
+        <li><a href="https://platform.claude.com/docs/en/build-with-claude/streaming">{"Anthropic, Streaming messages"}</a>{": the content_block_delta event counted in section 10."}</li>
+        <li>{"AWS price list for data transfer, offer AWSDataTransfer, region us-east-1, published 19 November 2026 (from the public price-list endpoint "}<code>{"pricing.us-east-1.amazonaws.com"}</code>{"): internet egress and inter-region rates in section 10."}</li>
+      </ul>
+      <Prose>{"Runnable files: "}<a href={CODE + 'README.md'} download>{"README.md"}</a>{" explains how to run them, and "}<a href={CODE + 'data-provenance.md'} download>{"data-provenance.md"}</a>{" says where every input comes from. The shared module "}<a href={CODE + 'mr_common.py'} download>{"mr_common.py"}</a>{" must sit in the same folder as the programmes that import it. Each "}<code>{".stdout.txt"}</code>{" file is the saved output of a run with Python 3.12.8 and only the standard library."}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="readiness">
+      <Alias id="closing-the-inference-system-design-arc" />
+      <H2>{"Ready to continue"}</H2>
+      <Prose>{"In brief: distance sets a floor of 1 ms of round trip per 100 km, and a fresh connection pays it about three times; edges remove handshake trips, not the trip to the region. GeoDNS decides at lookup time and is slowed by caches; anycast decides at the edge for every connection. Detection time bounds every failover. Extra regions multiply availability only as far as failures are independent. Survivors stay within capacity only at utilisation up to (N − k)/N, inside each residency zone separately. Residency is checked first and never relaxed, and covers logs and caches as well as requests. Conversation text follows a request, KV caches are rebuilt by prefill, prefix caches start cold, counters need a shared or split budget. Weights are staged per region and versions rolled out one region at a time, with conversations pinned to their version. Moving state, not streaming tokens, is what makes cross-region traffic expensive."}</Prose>
+      <Prose>{"You are ready to move on if you can, without the page: compute the floor and the TTFT for a user and a region on fresh and open connections; estimate how long clients fail after a region dies behind GeoDNS and behind anycast; show why correlated failures cap availability; size a fleet's utilisation for one or two regional losses, including inside a residency boundary; route a request under a residency rule and refuse it correctly; say what happens to each kind of state when a request moves; and plan a region-by-region model rollout."}</Prose>
+      <Prose>{"This lesson closes the section on inference system design. The next section, Long Context & Retrieval, begins with "}<a href={lesson('context-window-extension-rope-scaling-yarn-ntk-aware')}>{"Context Window Extension"}</a>{": the long conversations whose KV caches section 8 found too large to move are the subject of how models are made to handle them at all."}</Prose>
+    </section>
+  </div>;
+}
+
+export default {
+  title: 'Multi-Region & Global Inference Infrastructure',
+  slug: 'multi-region-global-inference-infrastructure',
+  readTime: '~70 min read + 80 min practice',
+  content: MultiRegionLesson,
 };
-
-export default multiRegionGlobal;

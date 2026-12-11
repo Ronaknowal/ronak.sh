@@ -77,3 +77,155 @@ Retain after correction: the four-option framing (serve both / multitask retrain
 Evidence kept in this folder: `invented-benchmark-plot-1280-32.png`.
 
 Scratch: `scratchpad/review/mm/` (`code/` blocks plus `chain.py`/`chain.out`; `pass/` 32 px at 1280/390/768; `pass16/` 16 px at 1280/390).
+
+
+## Corrections
+
+Full rewrite, 2026-12-10 (author; not an independent review). The topic file keeps its path, slug and title; the old section anchors (`1-start-with-the-problem`, `2-build-the-intuition`, `3-make-the-idea-precise`, `4-from-scratch-implementation`, `5-production-ecosystem`, `6-visual-walkthrough`, `9-failure-modes-and-gotchas`, `10-primary-sources`, `11-self-check-exercises`) are kept as hidden anchors at the matching new sections. Research record and claim ledger: `research.md` in this folder. New sources: `ModelMergingShared.jsx`, `ModelMergingFigures.jsx`, `ModelMergingLabs.jsx`, `model-merging-flow.css`, `src/learn/data/model-merging-results.js` (generated unchanged from the programme's JSON), and the programme bundle `public/learn-code/model-merging/`.
+
+Material findings
+
+1. **Outputs and reversed conclusions.** The Gaussian-noise toy and its printed numbers are gone. `merge_study.py` trains a real base (scikit-learn digits, 85,002-parameter MLP), two fine-tunes on rotated and inverted digits, and runs every merge; settings are chosen on validation images and test images are scored once. All shown output is verbatim stdout (two runs identical); the figures read `merge-results.json`. Conclusions now follow the measurements (merges recover much of each specialist's loss; none matches a specialist on its own domain).
+2. **Invented figures.** The synthetic benchmark plot and the hypothetical cosine heatmap are removed, along with the cosine decision thresholds and Problem 3. Every plotted value is measured; the measured task-vector cosine (0.142 digits, 0.451 GPT-2) is reported with the paper's "typically close to orthogonal" statement.
+3. **TIES sign election.** One definition: sign of the sum ("highest total magnitude"), disjoint mean, then base + λτ<sub>m</sub>, with the paper's top-20% / λ = 1 default. The count rule is taught as a contrast (lab row p11 where they differ; measured 1,148 disagreements; practice tasks 2 and 9).
+4. **SLERP norm condition.** States that norm preservation needs equal norms; the SLERP lab varies the norm ratio and plots the norm along both paths; mergekit's per-tensor implementation (angle from normalised tensors, coefficients on unnormalised tensors, 0.9995 fallback, exactly two models with a base) is described from its source. The measured digits SLERP equals the average to three decimals (largest weight difference 0.0025). The unsourced "adapted during 2023" claim is removed; Shoemake 1985 is cited as the origin.
+5. **DARE claims.** Quotes the paper's size condition (WizardMath-70B at p = 0.99, 7B/13B failing) and its delta condition (within 0.002; continued pre-training deltas, 0.0 pass@1 at 10% removal). The 13B/1B claim and the "use DARE for divergent models" advice are removed. The DARE lab shows the measured failure: large-step fine-tune (mean |δ| 0.0154) falls to 0.400 at p = 0.9, small-step (0.0045) to 0.814.
+6. **mergekit example.** The Mistral pair and `out_path` are gone. `ties-config.yml` uses placeholder checkpoints that share one base, only documented keys (`weight`, `density`, `lambda`, `normalize`), and the output directory as the CLI argument; it is labelled not run (mergekit not installed). The base-lineage check is taught and run: `check_lineage.py` compares config, tensor names/shapes, tokenizer vocabulary and weight distance (GPT-2 fine-tune 0.0025, random twin 1.0119, BERT refused).
+7. **Basic objects drawn; labs.** Seven drawings and four labs (see diagram gaps). Each lab's question is a lead sentence before it.
+8. **Practice.** Nine tasks with hidden hints and worked solutions, new numbers and contexts (task vectors by hand, mass vs count election, unequal-norm SLERP, DARE expectation and variance, greedy soup trace, evaluation critique, LoRA factor averaging, config diagnosis, a programme variation answered in exact test counts). `leakcheck.mjs` in this folder compares every answer and setup value with the rendered body, the programme files and every reachable state of the TIES, DARE, SLERP and plane labs (per lab, at the lab's rounding): no leaks.
+9. **Raw TeX.** All notation uses KaTeX or real sub/superscripts; the rendered-text scan finds no TeX source, underscores or braces in prose.
+10. **Unnamed code, no bundle.** Every block has a learner-facing file name; programmes load from the bundle with README, data-provenance.md and requirements.txt. A library route is covered by the GPT-2 programmes (transformers) and the mergekit configuration; PEFT's `add_weighted_adapter` is described from its documentation.
+11. **Equation overflow.** Displays use aligned line breaks; no `.lesson-math-display` scrolls at 390/32, 768/32 or 390/16, and page width equals the viewport at every checked width.
+12. **Text under 12 px.** Drawings are 400 units wide with 14-unit labels: smallest label 12.3 px at 390/32, 24.2 px at 768/32 (minfont3).
+13. **Sections and links.** Opening (summary, prerequisites, route), practice, further learning, technical references and recap/next step. Links: Transfer Learning & Fine-Tuning Strategies, Supervised Fine-Tuning, Vectors/Matrices & Tensor Operations, Ensemble Methods & Stacking, Mixture of Experts, Knowledge Distillation for LLMs, LLM Fine-Tuning Platforms, P-Tuning & Soft Prompts. No LoRA, loss-landscape or task-vector lesson exists in the manifest, so LoRA is taught in section 10 and linear mode connectivity in section 3 with Frankle et al. 2020 and Neyshabur et al. 2020 (abstracts read).
+
+Diagram gaps
+
+1. Weight space and task vectors: `MmWeightSpace`, the exact plane through base, A and B drawn to the measured norms and angle, with the average and task-arithmetic points.
+2. Chord versus arc: `MmSlerp` lab (t, norm ratio) with the norm along both paths.
+3. TIES on a parameter matrix: `MmTies` lab, 4 task vectors × 12 parameters, trimmed cells, mass and count columns (amber outline where they differ), disjoint mean, λτ<sub>m</sub>; controls keep, rule, λ.
+4. DARE mask and rescale: `MmDare` lab with 24 measured task-vector entries before/after a mask, mask redraw, 20,000-mask average, and the measured accuracy-versus-p curves for small and large deltas.
+5. Model soups: `MmSoup`, the measured greedy trajectory with a table; uniform-soup collapse (0.253) reported.
+6. Measured merge outcomes: `MmResults`, test accuracy per domain for base, fine-tunes and five merges, with base reference lines and a table.
+7. Where merging sits: `MmPipeline`. Added beyond the list: `MmPaths` (measured linear-path accuracy, shared base versus different bases), `MmPlane` lab (measured accuracy over the task-vector plane), `MmLora` (LoRA shapes and factor averaging).
+
+Minor findings
+
+1. Placement: the stable ID is kept; the better home is Post-Training & Alignment next to Supervised Fine-Tuning (manifest/catalogue changes are the coordinator's).
+2. Sakana: quoted from the abstract ("parameter space and data flow space", "models with significantly more parameters"); the "ten times its size" and layer claims are removed.
+3. Greedy soup: sorting by validation accuracy and the ≥ rule are taught where greedy soup is introduced; the 90.94% ViT-G result is given.
+4. LM-Cocktail: described as a weighted average with base or peer models; "analytically" removed.
+5. Unsourced leaderboard, thousands-of-merges, ten-minute CPU and concentrated-safety claims are removed.
+6. Process words removed; the rendered-text scan for the closure word list finds none in learner prose.
+7. Colours follow the LLM vocabulary: base cyan, A/rotated blue, B/inverted rose, merges violet, amber for selection and controls; no green.
+8. "DARE+TIES is the most robust" removed; the decision paragraph now follows the measured evidence.
+
+Removed on purpose: the O(N × d) time claim is kept in plain words, but the GPU-hour estimates for evolutionary search and the shard-by-shard memory claim (not re-checked) are dropped; the ">0.5 / <−0.3 / >0.9" cosine rules (no source).
+
+
+## Closure (round 1, 2026-12-10)
+
+Independent closure reviewer, judged against the current lesson-authoring skill (SKILL.md failure modes, references/review.md items 1–16), RUBRIC.md, the closure brief and bar, and every finding above. Served build `dist-review249` on http://localhost:4795 (build start 11:54:52); every topic source (topic jsx, three lab/figure files, CSS, results module, bundle, ledger proposal 11:46) is older than the build start, and the served chunk `model-merging-DelwJYht.js` contains the current text.
+
+**Verdict: not accepted. Four blocking defects (three wrong statements and one unlabelled varying output); everything else in findings 1–13, diagram gaps 1–7 and minors 1–8 is closed.**
+
+### Blocking (material)
+
+1. **§11, GPT-2 paragraph: "the validated task-arithmetic and TIES merges land within 0.01 of it" is false.** The output shown above that sentence gives sports losses of 3.6960 (task arithmetic) and 3.7008 (TIES) against 3.7134 for the average, differences of 0.017 and 0.013. Fix: say "within 0.02 of it", or give the differences.
+2. **§3: "The second base was trained on the same data with the same recipe; only its random starting weights differed. That alone is enough to make averaging fail."** `pretrain_base(data, seed=7)` changes both the initialisation (`make_model(7)`) and the batch order (`train(..., seed=8)` against seed 1 for the first base). The programme does not isolate initialisation. Fix: "only its random seed differed (its starting weights and the order of its training batches)", and drop "That alone", or change the programme and rerun it.
+3. **§14 Further learning, Model soups entry: "section 3.2 draws error landscapes in the plane through three fine-tunes."** Wrong. §3.2, Figure 2 of the paper (ar5iv read 2026-12-10) uses the plane through the zero-shot initialisation θ<sub>0</sub> and two fine-tunes θ<sub>1</sub>, θ<sub>2</sub>. That is the same construction as the plane lab, so the corrected sentence is the better bridge.
+4. **The lineage output is not labelled as varying.** The 0.0025 distance in `check_lineage-output.txt` and in the prose comes from `make_twins.py`, which fine-tunes on a GPU (`research.md` says "the first can vary slightly"). The GPT-2 output is correctly labelled "(RTX 2060 GPU; the last digits vary between runs)", but the lineage output title and the sentence "sits at a relative distance of 0.0025" are not. Fix: label it the same way, for example "GPU fine-tune; the fine-tune's distance can vary slightly between runs".
+
+### Minor (fix or record a reason)
+
+1. §7, DARE: "a code model whose deltas exceed 0.01 after continued pre-training". The paper (§4.6) says WizardCoder-Python-13B's deltas against Llama-2-13b are "often greater than 0.01". Use "often greater than 0.01" and name the model. The introduction's figure of about 0.03 is a separate claim.
+2. §11, mergekit: "the default sign election for TIES sums the weighted deltas …, with a count option". In the source, `registry.py` fixes `ConsensusMethod.sum` for `ties` and `dare_ties`. "count" exists only inside `get_mask` and is not a configuration option. Suggested wording: "uses the paper's sum rule; the code also contains a count rule".
+3. §8: "The sine weights preserve the norm only for unit vectors". The condition is equal norms, as the rest of the section and the recap say. Use "only when the two norms are equal".
+4. §10, LoRA: "below the half-sum … because of the cross terms". Averaging the factors also gives each adapter's own product weight ¼ instead of ½, so the programme does not isolate the cross terms. Name both effects.
+5. §2, weight-space drawing: the filled violet "λ = 0.6" point is not explained in §2. λ = 0.6 is chosen only in §5. Add a clause such as "the filled point is the task-arithmetic merge chosen in section 5", or remove the point.
+6. §6 display: `\operatorname{keep\_top\_}k` renders as "keep_top_ k(τ<sub>i</sub>)", with underscores and a gap (seen at 1280/16 and 390/32). Use a plain name, such as `\operatorname{trim}_k(\tau_i)`, which the next paragraph already defines.
+7. At 390/32 one "|δ|" in §7 breaks between its bars. Keep it unbreakable (nowrap span).
+8. §8/§11 and references: the mergekit source is cited "read in December 2026" without a commit or version.
+9. Results drawing: the rotated (0.672) and inverted (0.664) base reference lines are about 1.5 px apart at 1280/16 and read as one line. The table carries the values, so this is cosmetic.
+
+### What was checked
+
+- **Programmes, offline** (`HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1`; Python 3.12.8, torch 2.6.0+cu124 CPU, scikit-learn 1.7.2, numpy 2.4.4, matching `requirements.txt`). `merge_study.py` and `lora_merge.py` were rerun from a copy of the bundle. The written `merge-results.json` is byte-identical to the public file. Stdout is byte-identical to the author's runs, and the page's `STUDY_OUTPUT` and `LORA_OUTPUT` blocks are character-identical. The GPT-2 and lineage programmes (GPU, pretrained weights) were not rerun. Their page blocks equal the author's saved `gpt2.out`/`lineage.out` exactly, and the bundle `.py` files are byte-identical to the versions that produced those outputs (`merging.py` 10:09 precedes `gpt2.out` 10:28 and `lineage.out` 10:08 does not use it).
+- **No download.** The HF hub cache holds `models--gpt2` and `models--bert-base-uncased` (2026-04-21) and `datasets--fancyzhx--ag_news` (Parquet, 2026-09-23). Nothing in `~/.cache/huggingface` is newer than 2026-12-09. AG News was read from the existing hub cache, not downloaded.
+- **Validation-only selection.** In `merge_study.py`, every `pick`, the greedy soup, the SLERP t, the DARE curves, the plane and the paths use validation data, and test is scored once. `gpt2_merge.py` chooses settings on 150 test-split rows per topic that are asserted disjoint from both training and the 300 reported rows, and every set is de-duplicated. The digits have 1,797 distinct images, with no rotated or inverted image equal to an upright one. `check_disjoint` passes.
+- **Generated data.** `src/learn/data/model-merging-results.js` parses to exactly the JSON (deep equality).
+- **Every prose number** in §1–§11 was recomputed from the JSON or the outputs: cosine 0.142 (81.8°), norms, soup history (0.914/0.694, 0.253, 0.978, 0.981), paths (0.857/0.481/0.502), plane diagonal optima, negation, SLERP 0.976–0.990 and 0.0025, sign election 6,688/2,576/1,148, every table value, and the LoRA rows. All correct except blocking item 1.
+- **Practice.** All nine answers were recomputed (`practice.py`). Task 9 was recomputed with an independent TIES implementation (`run/p9x.py`, own trim, election and disjoint mean): mass 340/314/337, count 341/308/247 of 360. It also reproduces the study's TIES row (342/310/341) and 6,688/2,576. All solutions are correct.
+- **Leaks.** Every answer and setup phrase was searched against the rendered body (practice removed), all bundle files and saved results, the page outputs, and the text of **868 rendered lab states** (TIES 2 rules × 12 keep × 16 λ; DARE 2 sets × 8 p × 5 masks; SLERP 21 t × 16 ratios; plane 4 colourings × 17 λ). There are only substring coincidences ("0.53" inside "0.532", and so on). No task's setup is reachable: task 2's column is outside the lab's ±10 integers, task 3 has angle 90° and ratio 3 against the lab's fixed 110° and ratio of at most 2, and task 4's p = 0.6 is not a lab drop rate. **No leaks.**
+- **Claims read 2026-12-10.** Model soups: ICML 2022, 90.94%, Recipe 1 "≥" with sorting, the "low accuracy uniform soup" quote, the high-LR error barrier (§3.3.1). Task arithmetic: §6 "typically close to orthogonal", λ on held-out validation, negation's 95% control rule, analogy. TIES (html): "the sign with the highest total magnitude", γ = sgn(Σ), disjoint mean, θ + λτ<sub>m</sub>, top-20% redundancy, the λ = 1/top-20% recipe. DARE (html): tolerance with size, WizardMath-70B at 0.99, the 0.002 quote, the 0.0 at 10%, "plug-and-play" (minor 1). Frankle (ICML 2020) and Neyshabur (NeurIPS 2020) abstracts. mergekit `slerp.py` (angle from normalised tensors, coefficients on unnormalised tensors, 0.9995 fallback, exactly two inputs, base at t = 0), `docs/merge_methods.md`, `generalized_task_arithmetic.py` (normalize = Σ weight·mask, λ after), `registry.py` (minor 2), README (CLI form, `--lazy-unpickle`, no `out_path` key, LGPL v3). PEFT v0.22.0 `add_weighted_adapter` ("cat and svd are precise", linear "a very rough approximation", `density`, `majority_sign_method` total/frequency). All correct except blocking 3 and minors 1–2.
+- **Browser, real 32 px default font (Edge profile)** at 390/768/1280, plus 16 px at 390/1280, on direct loads: page overflow 0 at every width (also with all practice details open); no console or page errors. No `.lesson-math-display` scrolls (5 displays, scrollWidth = clientWidth at 390/32, 768/32, 390/16, 1280). No drawing scrolls (SVGs fit the column). Tables fit or switch to cards. The only sideways scrollers are `pre` code blocks (known shared follow-up). No text is cut at the right edge. Smallest drawing label is 12.25 px at 390/32 in every drawing. Nine `<details>` pairs are all closed by default, and the solutions were opened and read. The literal "undefined" appears only in "element-wise merging undefined" (mathematical meaning). There is no raw TeX in rendered text. The process-word hits "new" ("new numbers", "one new set of weights") and "original" (the `merging.py` docstring "original tensors" = the inputs) carry plain meaning. `find-jsx-comma-text.mjs` reports nothing on the four jsx files. CSS braces are balanced (43/43 in source and the built CSS). There are no local paths in the served chunk, the HTML or the bundle. The five in-body lesson links (Ensemble Methods, MoE, Knowledge Distillation for LLMs, LLM Fine-Tuning Platforms, P-Tuning) open the named lessons. The three prerequisite links use the same route pattern and module values as other lessons but were not opened.
+- **Lab sweep at 390/32, all 868 states.** No label overlaps, no stroke or fill through a label, nothing drawn outside its SVG, no label under 12 px, no overflow, no scrolling element, and no NaN, Infinity or null. Drawings are viewBox-scaled with no narrow recomposition, so label geometry is the same at every width. The DARE readout keeps the before-sum within sampling noise of the 20,000-mask average, largest at p = 0.99 (209.65 vs 208.00; 48.71 vs 48.14), as the prose says.
+- **Control gaps** (every slider, radio and button against each element it changes, measured after operating it, 390/32): largest 677 px (DARE "Draw another mask" → drawing). All are under 844. Gaps were not measured separately at 768/1280, where the wider column lays out more compactly.
+- **Looked at** the drawings at 390/32, 768/32, 1280/16 and 390/16, plus the extreme states (TIES count/keep 1/λ 2, DARE large-step p = 0.99, SLERP t = 1/ratio 2 and t = 0.5/ratio 0.5, plane rotated λ 1.5). They are legible and styled at 16 px, with no green. Colours are consistent (base cyan, A/rotated blue, B/inverted rose, merges violet, amber controls).
+- **Ledger.** `ledger-row-proposal.json` is at revision 1 with no `previousRevisions`. All 18 raw-byte SHA-256 hashes were recomputed and match.
+- **Reading pass.** Each lab has a lead question in the prose. Figures precede their walkthroughs, and the panels do not restack, so "left"/"lower" wording is valid. Endings: practice, further learning, references and recap/next are present. Placement (minor 1) is correctly left to the coordinator.
+
+Evidence (scratch, not kept in repo): `scratchpad/closure/mmc/` — `run/` (rerun outputs, `p9x.py`), `practice.py`, `nums.py`, `jscheck.py`, `leak.py`, `pass.cjs` + `pass32-390.log` + `out32/states-390.txt` (868 states), `shots.cjs` + `shots32/`, `shots16/`.
+
+
+## Corrections (round 1 closure items, 2026-12-10)
+
+Blocking
+
+1. §11 GPT-2: "within 0.01" replaced by "within 0.02", with the gaps given (sports 0.017 and 0.013 lower; science and technology 0.001 lower and 0.006 higher), recomputed from the shown output.
+2. §3: now says only the random seed differed, which changed both the starting weights and the batch order; "That alone" removed. The programme is unchanged.
+3. §14 soups entry: now says the plane goes through the pretrained starting point and two fine-tunes, the same construction as the plane lab.
+4. Lineage output: the output title and the 0.0025 sentence now say the sports fine-tune runs on a GPU, so its distance can vary between runs.
+
+Minor
+
+1. DARE: names WizardCoder-Python-13B against Llama-2-13b, with deltas "often greater than 0.01".
+2. mergekit: `ties` and `dare_ties` use the sum rule; the count rule is in the code but these methods do not select it. Checked in `registry.py` at commit add55c0, which also shows `normalize` on by default for `ties`.
+3. §8: "only when the two norms are equal".
+4. §10: names both effects of averaging the factors (cross terms, and ¼ instead of ½ weight on each adapter's own product) and says the run does not separate them.
+5. §2: the filled λ = 0.6 point is explained as the task-arithmetic merge that section 5 chooses.
+6. §6 display: the operator is now `\operatorname{trim}_k`.
+7. §7: `|δ|` wrapped in a nowrap span.
+8. mergekit is cited at commit add55c0 (7 December 2026, after v0.1.5) in §8, §11 and the references. Checked via the GitHub API and the raw `registry.py` and `slerp.py` at that commit (`dot_threshold` 0.9995, min and max inputs 2).
+9. Results base lines: left as is. The table under the drawing gives the exact base values (0.672 and 0.664).
+
+
+## Closure recheck (round 2, 2026-12-10)
+
+Same independent reviewer. Served build `dist-review254` on http://localhost:4795 (build start 19:36:59; the served `index-CmOqJY93.js` is from that dist, and `model-merging-CmIpevtq.js` contains the new text). `model-merging.jsx` (19:29) and the ledger proposal (19:36) are older than the build start. The lab, figure, shared, CSS, results and bundle files are unchanged since round 1 (byte-compared with the run copies; timestamps 10:31–11:36).
+
+**Verdict: ACCEPT.** All four round-1 blockers and minors 1–8 are closed. Minor 9 is left with an acceptable reason: the table gives the exact base values.
+
+Blockers:
+1. **§11 GPT-2 gaps.** "within 0.02 … (on sports 0.017 and 0.013 lower; on science and technology 0.001 lower and 0.006 higher)". Recomputed from the shown output: 3.7134 − 3.6960 = 0.0174, 3.7134 − 3.7008 = 0.0126, 3.8525 − 3.8514 = 0.0011, 3.8583 − 3.8525 = 0.0058. Correct.
+2. **§3 path experiment.** It now says the random seed differed, changing both the starting weights and the batch order, and "That alone" is gone. This matches `pretrain_base(seed=7)` (`make_model(7)`, train seed 8).
+3. **§14 soups entry.** It now gives the plane through the pretrained starting point and two fine-tunes, matching the paper's §3.2 Fig. 2 (θ<sub>0</sub>, θ<sub>1</sub>, θ<sub>2</sub>).
+4. **Lineage output.** The title now says the sports fine-tune is made on a GPU and its distance can vary slightly. The prose says "0.0025 … in this run (a GPU fine-tune, so the last digit can differ in yours)".
+
+Minors:
+1. DARE names WizardCoder-Python-13B against Llama-2-13b, with deltas "often greater than 0.01" (the paper's wording).
+2. **mergekit at commit add55c0.** The GitHub API gives `add55c029182bbbc6f45b8867eee160ff0195bfe`, dated 2026-12-07T02:07:23Z ("fix(evo): pass the tokenizer donor's revision …"). Release v0.1.5 was published 2026-10-20, so "after v0.1.5" is correct. In `registry.py` at that commit, `ties` and `dare_ties` use `ConsensusMethod.sum`, no method selects `ConsensusMethod.count`, and `ties` has `default_normalize=True` (`dare_ties` has False, and the page claims normalize-by-default only for `ties`). `slerp.py` at that commit has `dot_threshold` 0.9995, min/max inputs 2, the angle from normalised chunks and the coefficients on the unnormalised slices. All claims hold.
+3. "only when the two norms are equal" (§8 lab walkthrough). Correct.
+4. §10 names both effects (cross terms, and ¼ instead of ½ weight) and says the run does not separate them. Correct.
+5. §2 explains the filled λ = 0.6 point as the task-arithmetic merge chosen in section 5.
+6. The display now reads trim<sub>k</sub>(τ<sub>i</sub>). Looked at it at 390/32 (`r2/shots32/w390-07-math.png`): no underscores.
+7. At 390/32 both `|δ|` nowrap spans render as a single line box each (`getClientRects` = 1). `|δ|` no longer appears in the mid-word scan.
+8. mergekit is cited at add55c0 in §8, §11 and the references.
+
+New minor, not blocking: §11 reads "In its source (mergekit commit add55c0 (7 December 2026, after release v0.1.5)), …". The nested parentheses are awkward. Suggested: "In its source at commit add55c0 (7 December 2026, after release v0.1.5), …".
+
+Leaks: the new wording adds the numbers 0.017, 0.013, 0.001, 0.006, ¼ and ½ and the names WizardCoder/Llama-2. I searched the rendered body for task answers and setups (0.0785, 0.2375, 2.121, 2.236, 1.581, 0.0075, 0.0000135, 84.7, 71.4, [[0.75, (1.5, 0), rank 1, 32,768, 1,000,000, 340, 247 and others) and found no hits. The ¼ sentence in §10 states the general effect; task 7's specific products and cross-term matrices are not on the page. No leaks.
+
+Regression pass (real 32 px default font, 390/768/1280, direct load, no lab sweep since no lab, figure or CSS file changed):
+- No page overflow and no console errors.
+- No `.lesson-math-display` scrolls at any width.
+- No label overlap, stroke-through or outside text in any drawing; smallest label 12.25 px at 390.
+- Largest control gap 677/497/444 px at 390/768/1280.
+- The only mid-word breaks are at hyphens (including the new "WizardCoder-Python-13B", "Llama-2-13b").
+- No process words beyond the plain-meaning "new" and "original".
+- `find-jsx-comma-text.mjs` clean.
+- Results JS still equals the JSON. The page output blocks still equal the saved outputs.
+
+Ledger: `ledger-row-proposal.json` is revision 1 with no `previousRevisions`. All 18 raw-byte SHA-256 hashes were recomputed and match the current files.
+
+Evidence: `scratchpad/closure/mmc/r2/` (`out32/base-*.json`, `pass32.log`, `shots32/`, `delta.cjs`).

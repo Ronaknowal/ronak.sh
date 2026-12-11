@@ -1,0 +1,129 @@
+390/32 docSW 390 vw 390 | math scroll [] | tables [] | clipped [] | selects []
+  raw ["hs_data.py","Download hs_data.py","bm25_scratch.py","Download bm25_scratch.py","bm25_scratch.txt","Download bm25_scratch.txt","e library route: rank_bm25","bm25_library_bridge.py","Download bm25_library_bridge.py","bm25_library_bridge.txt"] literals [] process words []
+  left/right/above/below: ["below 1 and the IDF turns negative: a match t","below builds the index exactly as drawn: a di","above others, and the FLOPS regulariser of Pa","right page wins with only 0","right page is always first) and weakest on pa","below 0","above the rest passes that confidence on","below; settings were chosen on validation que","above both channels alone (0","below the dense channel alone, because on par","left\non\n","below the fused list's 0","right","below has appeared in this lesson's measureme","below the dense channel alone, and Bruch et a","right and a few hundred milliseconds are avai","below are invented for this exercise","above 0","above: BM25 as equations 3"]
+  broken words: ["Robertson–Spärck","bm25_library_bridge.py","bm25_library_bridge.txt","72-document","splade_activation.py","splade_activation.txt","C-rollback","retrieval_metrics.txt","Min–max","Cross-encoder:","cross_encoder_inside.py","cross_encoder_inside.txt","cross-encoder's","6–20.","3-token","min–max","min–max,","95th-percentile","min–max-normalised","Zero-shot","6–10"]
+  svg issues: 0
+  bm25 lab states 70 issues 0
+  fusion lab states 180 issues 0
+  depth lab states 11 issues 0
+  errors []
+768/32 docSW 768 vw 768 | math scroll [] | tables [] | clipped [] | selects []
+  raw ["hs_data.py","Download hs_data.py","bm25_scratch.py","Download bm25_scratch.py","bm25_scratch.txt","Download bm25_scratch.txt","e library route: rank_bm25","bm25_library_bridge.py","Download bm25_library_bridge.py","bm25_library_bridge.txt"] literals [] process words []
+  left/right/above/below: ["below 1 and the IDF turns negative: a match t","below builds the index exactly as drawn: a di","above others, and the FLOPS regulariser of Pa","right page wins with only 0","right page is always first) and weakest on pa","below 0","above the rest passes that confidence on","below; settings were chosen on validation que","above both channels alone (0","below the dense channel alone, because on par","left\non\n","below the fused list's 0","right","below has appeared in this lesson's measureme","below the dense channel alone, and Bruch et a","right and a few hundred milliseconds are avai","below are invented for this exercise","above 0","above: BM25 as equations 3"]
+  broken words: ["72-document","scikit-learn's","Robertson–Spärck","min–max,"]
+  svg issues: 0
+  bm25 lab states 70 issues 0
+  fusion lab states 180 issues 0
+  depth lab states 11 issues 1
+     broken Cross-encoder @ K index 0
+  errors []
+1280/32 docSW 1280 vw 1280 | math scroll [] | tables [] | clipped [] | selects []
+  raw ["hs_data.py","Download hs_data.py","bm25_scratch.py","Download bm25_scratch.py","bm25_scratch.txt","Download bm25_scratch.txt","e library route: rank_bm25","bm25_library_bridge.py","Download bm25_library_bridge.py","bm25_library_bridge.txt"] literals [] process words []
+  left/right/above/below: ["below 1 and the IDF turns negative: a match t","below builds the index exactly as drawn: a di","above others, and the FLOPS regulariser of Pa","right page wins with only 0","right page is always first) and weakest on pa","below 0","above the rest passes that confidence on","below; settings were chosen on validation que","above both channels alone (0","below the dense channel alone, because on par","left\non\n","below the fused list's 0","right","below has appeared in this lesson's measureme","below the dense channel alone, and Bruch et a","right and a few hundred milliseconds are avai","below are invented for this exercise","above 0","above: BM25 as equations 3"]
+  broken words: ["72-document","cross-encoder's","question–document"]
+  svg issues: 0
+  bm25 lab states 70 issues 0
+  fusion lab states 180 issues 0
+  depth lab states 11 issues 0
+  errors []
+390/16 docSW 390 vw 390 | math scroll [] | tables [] | clipped [] | selects []
+  raw ["hs_data.pyhs_data.py","bm25_scratch.pybm25_scratch.py","bm25_scratch.txtbm25_scratch.txt","e library route: rank_bm25","bm25_library_bridge.pybm","25_library_bridge.py","bm25_library_bridge.txtb","m25_library_bridge.txt","splade_activation.","pysplade_activation."] literals [] process words []
+  left/right/above/below: ["below 1 and the IDF turns negative: a match t","below builds the index exactly as drawn: a di","above others, and the FLOPS regulariser of Pa","right page wins with only 0","right page is always first) and weakest on pa","below 0","above the rest passes that confidence on","below; settings were chosen on validation que","above both channels alone (0","below the dense channel alone, because on par","left\non\n","below the fused list's 0","right","below has appeared in this lesson's measureme","below the dense channel alone, and Bruch et a","right and a few hundred milliseconds are avai","below are invented for this exercise","above 0","above: BM25 as equations 3"]
+  broken words: ["72-document","scikit-learn's","Robertson–Spärck","rank-bm25","6–10"]
+  svg issues: 0
+  bm25 lab states 70 issues 0
+  fusion lab states 180 issues 0
+  depth lab states 11 issues 1
+     broken Cross-encoder @ K index 0
+  errors []
+1280/16 docSW 1280 vw 1280 | math scroll [] | tables [] | clipped [] | selects []
+  raw ["hs_data.pyhs_data.py","bm25_scratch.pybm25_scratch.py","bm25_scratch.txt","Download bm25_scratch.txt","e library route: rank_bm25","bm25_library_bridge.py","Download bm25_library_bridge.py","bm25_library_bridge.txt","Download bm25_library_bridge.txt","splade_activation."] literals [] process words []
+  left/right/above/below: ["below 1 and the IDF turns negative: a match t","below builds the index exactly as drawn: a di","above others, and the FLOPS regulariser of Pa","right page wins with only 0","right page is always first) and weakest on pa","below 0","above the rest passes that confidence on","below; settings were chosen on validation que","above both channels alone (0","below the dense channel alone, because on par","left\non\n","below the fused list's 0","right","below has appeared in this lesson's measureme","below the dense channel alone, and Bruch et a","right and a few hundred milliseconds are avai","below are invented for this exercise","above 0","above: BM25 as equations 3"]
+  broken words: ["72-document","Language-Model"]
+  svg issues: 0
+  bm25 lab states 70 issues 0
+  fusion lab states 180 issues 0
+  depth lab states 11 issues 4
+     broken Cross-encoder @ K index 1
+     broken Cross-encoder @ K index 2
+     broken Cross-encoder @ K index 3
+     broken Cross-encoder @ K index 4
+  errors []
+== probe 390 32
+hs-bm25-lab BUTTON Lucene, log(1 + …): changes  max gap 0
+hs-bm25-lab BUTTON Robertson–Spärck J: changes svg0,svg1,P2 max gap 507
+hs-bm25-lab BUTTON Reset: changes svg0,svg1,P2 max gap 637
+hs-bm25-lab INPUT k1 1.2: changes svg1,P2 max gap 449
+hs-bm25-lab INPUT b 0.75: changes svg1,P2 max gap 570
+hs-fusion-lab BUTTON q03: changes P0,svg1,P2 max gap 662
+hs-fusion-lab BUTTON q06: changes P0,svg1,P2 max gap 662
+hs-fusion-lab BUTTON q07: changes P0,svg1,P2 max gap 662
+hs-fusion-lab BUTTON q14: changes P0,svg1,P2 max gap 577
+hs-fusion-lab BUTTON q16: changes P0,svg1,P2 max gap 577
+hs-fusion-lab BUTTON q19: changes P0,svg1,P2 max gap 577
+hs-fusion-lab BUTTON q21: changes P0,svg1,P2 max gap 572
+hs-fusion-lab BUTTON q24: changes P0,svg1,P2 max gap 572
+hs-fusion-lab BUTTON q29: changes P0,svg1,P2 max gap 572
+hs-fusion-lab BUTTON q31: changes P0,svg1,P2 max gap 657
+hs-fusion-lab BUTTON q35: changes P0,svg1,P2 max gap 657
+hs-fusion-lab BUTTON q42: changes P0,svg1,P2 max gap 657
+hs-fusion-lab BUTTON q44: changes P0,svg1,P2 max gap 742
+hs-fusion-lab BUTTON q45: changes P0,svg1,P2 max gap 742
+hs-fusion-lab BUTTON q46: changes P0,svg1,P2 max gap 742
+hs-fusion-lab BUTTON RRF: changes  max gap 0
+hs-fusion-lab BUTTON min–max convex: changes svg1,P2 max gap 605
+hs-fusion-lab INPUT α, dense weight 0.: changes P2 max gap 16
+hs-depth-lab INPUT Shortlist size K 2: changes svg0,svg1,P2 max gap 339
+== probe 768 32
+
+hs-bm25-lab BUTTON Lucene, log(1 + …): changes  max gap 0
+hs-bm25-lab BUTTON Robertson–Spärck J: changes svg0,svg1,P2 max gap 407
+hs-bm25-lab BUTTON Reset: changes svg0,svg1,P2 max gap 533
+hs-bm25-lab INPUT k1 1.2: changes svg1,P2 max gap 268
+hs-bm25-lab INPUT b 0.75: changes svg1,P2 max gap 388
+hs-fusion-lab BUTTON q03: changes P0,svg1,P2 max gap 492
+hs-fusion-lab BUTTON q06: changes P0,svg1,P2 max gap 492
+hs-fusion-lab BUTTON q07: changes P0,svg1,P2 max gap 492
+hs-fusion-lab BUTTON q14: changes P0,svg1,P2 max gap 448
+hs-fusion-lab BUTTON q16: changes P0,svg1,P2 max gap 448
+hs-fusion-lab BUTTON q19: changes P0,svg1,P2 max gap 448
+hs-fusion-lab BUTTON q21: changes P0,svg1,P2 max gap 448
+hs-fusion-lab BUTTON q24: changes P0,svg1,P2 max gap 448
+hs-fusion-lab BUTTON q29: changes P0,svg1,P2 max gap 448
+hs-fusion-lab BUTTON q31: changes P0,svg1,P2 max gap 533
+hs-fusion-lab BUTTON q35: changes P0,svg1,P2 max gap 533
+hs-fusion-lab BUTTON q42: changes P0,svg1,P2 max gap 533
+hs-fusion-lab BUTTON q44: changes P0,svg1,P2 max gap 533
+hs-fusion-lab BUTTON q45: changes P0,svg1,P2 max gap 533
+hs-fusion-lab BUTTON q46: changes P0,svg1,P2 max gap 618
+hs-fusion-lab BUTTON RRF: changes  max gap 0
+hs-fusion-lab BUTTON min–max convex: changes svg1,P2 max gap 384
+hs-fusion-lab INPUT α, dense weight 0.: changes svg1,P2 max gap 533
+hs-depth-lab INPUT Shortlist size K 2: changes svg0,svg1,P2 max gap 330
+== probe 1280 32
+
+hs-bm25-lab BUTTON Lucene, log(1 + …): changes  max gap 0
+hs-bm25-lab BUTTON Robertson–Spärck J: changes svg0,svg1,P2 max gap 433
+hs-bm25-lab BUTTON Reset: changes svg0,svg1,P2 max gap 559
+hs-bm25-lab INPUT k1 1.2: changes svg1,P2 max gap 268
+hs-bm25-lab INPUT b 0.75: changes svg1,P2 max gap 388
+hs-fusion-lab BUTTON q03: changes P0,svg1,P2 max gap 407
+hs-fusion-lab BUTTON q06: changes P0,svg1,P2 max gap 407
+hs-fusion-lab BUTTON q07: changes P0,svg1,P2 max gap 407
+hs-fusion-lab BUTTON q14: changes P0,svg1,P2 max gap 480
+hs-fusion-lab BUTTON q16: changes P0,svg1,P2 max gap 480
+hs-fusion-lab BUTTON q19: changes P0,svg1,P2 max gap 480
+hs-fusion-lab BUTTON q21: changes P0,svg1,P2 max gap 480
+hs-fusion-lab BUTTON q24: changes P0,svg1,P2 max gap 480
+hs-fusion-lab BUTTON q29: changes P0,svg1,P2 max gap 480
+hs-fusion-lab BUTTON q31: changes P0,svg1,P2 max gap 565
+hs-fusion-lab BUTTON q35: changes P0,svg1,P2 max gap 565
+hs-fusion-lab BUTTON q42: changes P0,svg1,P2 max gap 565
+hs-fusion-lab BUTTON q44: changes P0,svg1,P2 max gap 565
+hs-fusion-lab BUTTON q45: changes P0,svg1,P2 max gap 565
+hs-fusion-lab BUTTON q46: changes P0,svg1,P2 max gap 565
+hs-fusion-lab BUTTON RRF: changes  max gap 0
+hs-fusion-lab BUTTON min–max convex: changes svg1,P2 max gap 299
+hs-fusion-lab INPUT α, dense weight 0.: changes svg1,P2 max gap 448
+hs-depth-lab INPUT Shortlist size K 2: changes svg0,svg1,P2 max gap 352
+FINISHED

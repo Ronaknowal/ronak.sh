@@ -1,0 +1,43 @@
+{
+  "topicId": "rate-limiting-quota-management-fairness",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/rate-limiting-quota-management-fairness/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-09T00:52:31.659094+00:00",
+      "manuscript": "src/learn/data/topics/rate-limiting.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/RateLimitDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/rate-limiting.jsx": "6a91ff536c9d938a4f1a1eb8669016821db26f342316782dfe3551ac8f5420b1",
+        "src/learn/components/lesson-labs/RateLimitShared.jsx": "5485109b7c4a0db4f1da588d8ee83c877f09386b7088be5b4172526d76e9f913",
+        "src/learn/components/lesson-labs/RateLimitDrawings.jsx": "3f37f5740887b23d3255ad6cf8a55dbf4be4b8abda5fa5acb9704581bec425b9",
+        "src/learn/components/lesson-labs/RateLimitLabs.jsx": "4ca6265f477410554ed893eb2f0ecaa206b65a800dccacb94aeb6062685315a6",
+        "src/learn/components/lesson-labs/rate-limiting.css": "243a13ff5f6b9e07a0c971d2925b6e8dde36dd5b08a065503003f090f7c2eebb",
+        "src/learn/data/rate-limiting-models.js": "80968506c4f39c3e629974d7d1ba1699f71adf2fda3d1911e916dafab6e418c1",
+        "public/learn-code/rate-limiting/README.md": "d315616a99b19e5389da57f9f3bcc0979b4681f1a9430b4ab0023bcae39c22c5",
+        "public/learn-code/rate-limiting/data-provenance.md": "f188b7e65103d1bbccb6e62412d380063a5d9c43b775eb0c6feb68440ffc0cee",
+        "public/learn-code/rate-limiting/fair_queue.py": "132189cfc45d3422773a5f15b37d7094c866fbea0f249e5f8e1a9f472b6302dd",
+        "public/learn-code/rate-limiting/fair_queue.py.stdout.txt": "aa2ac1f990f7d57b59f3ba59c0fb5be748fa085c179332b4c42c13d0946e92bb",
+        "public/learn-code/rate-limiting/quota_ledger.py": "b73f8f201921565416deb3522138576ca50d9cf007e541d8cdcd146bd4d49ce0",
+        "public/learn-code/rate-limiting/quota_ledger.py.stdout.txt": "bf37221d9227ccf7f0ce7efa963cc41f64a7bd43a6b53955e1865d2db7653f2b",
+        "public/learn-code/rate-limiting/race.py": "28e064c332196c0b2d41a41be69c6d94e27fe7220822ee91d344ac0b29155c96",
+        "public/learn-code/rate-limiting/race.py.stdout.txt": "841446247447d38e9942f657b0ef54bb65718eb4266954d8240775405a92507f",
+        "public/learn-code/rate-limiting/redis_bucket.py": "b8578c3ea7b30a7bd4f99a0739212df3f3ad0a15ac42bd4e3a493fd6addd6cae",
+        "public/learn-code/rate-limiting/reserve_refund.py": "da39757adb9d58fbdfd2feffd75c264bbdba8ff586f2c3ff87d907e81f301e26",
+        "public/learn-code/rate-limiting/reserve_refund.py.stdout.txt": "8ad18ab84e69dcdb0fa4b41c73bfe802c28acdc69403eaf14bf74aac9abf8fde",
+        "public/learn-code/rate-limiting/rl_common.py": "71fe586f1bfb0fa261e3a910610152a7641dfde922b63477e9f41e83fd1ed5aa",
+        "public/learn-code/rate-limiting/token_bucket.lua": "2338f5eaca37800ad32732e80b4c1e37c5d992802f35559ffe885bf1e374aae6",
+        "public/learn-code/rate-limiting/token_bucket.py": "6b6eb6827d9145f07ee7ee05f4598453a8bf3544c8395662460746dee94951cc",
+        "public/learn-code/rate-limiting/token_bucket.py.stdout.txt": "ebc09acb8ed7587d33fae8abf99c00384043dd90ee8cba0b743b6b4d5935affe",
+        "public/learn-code/rate-limiting/windows.py": "695be1dbec58b406b9ce0024232b8b85710adfd8dd1779eadde6b19c261b1e29",
+        "public/learn-code/rate-limiting/windows.py.stdout.txt": "3dc050097b21bcac7212a10d6a02f1547400de9abe5c2df09aa698d69ecf39f6"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+  }
+}

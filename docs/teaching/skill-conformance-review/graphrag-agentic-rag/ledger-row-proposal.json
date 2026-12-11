@@ -1,0 +1,50 @@
+{
+  "topicId": "graphrag-agentic-rag",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/graphrag-agentic-rag/research-record.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-10T13:35:54.193607+00:00",
+      "manuscript": "src/learn/data/topics/graphrag-agentic.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/GraphRagFigures.jsx",
+      "files": {
+        "src/learn/data/topics/graphrag-agentic.jsx": "fdc540435777ff6e3629a893bed74e706abb18d7d4a0f79a80f8aa4bef2ba439",
+        "src/learn/components/lesson-labs/GraphRagShared.jsx": "7b63f7186f0a9206dfacdd2787f8208171028a8b96c4ec0f6caae10703c342c8",
+        "src/learn/components/lesson-labs/GraphRagGraph.jsx": "d3676193747564c0cc5848a3e8d2a397bbc80d41b7cb73c9b5c5ce6c03df77f4",
+        "src/learn/components/lesson-labs/GraphRagFigures.jsx": "232e2502ab0ec504745c2aedcb3759c462975da5baacc28b1e512d9f42322d61",
+        "src/learn/components/lesson-labs/GraphRagLabs.jsx": "27db986028842960492087044cdf343521e244a623c124c138f19ef482aca59e",
+        "src/learn/components/lesson-labs/graphrag-flow.css": "8c35d147cfd27977078cd93e2df2bc3a7d313248890e35b645b136223caa491f",
+        "src/learn/data/graphrag-models.js": "5d4b80987084ccacceaea83da5cb7da1bd06e9af20f083c4e032f7910c8ab68d",
+        "public/learn-code/graphrag/README.md": "e575a4291836f2e20fc5a6a950448a4b26a7fb52356d4dc96b01ee9d44a1e289",
+        "public/learn-code/graphrag/agent_loop.py": "65d8521d2eb59487e4bdafef0f0d2a78a777b6d577e763bccdbf5e8b0a65309a",
+        "public/learn-code/graphrag/communities.py": "9f55d18a220d9f7961af1642aa7d8193994550b087f3725deef96c029b4f514b",
+        "public/learn-code/graphrag/corpus.py": "c7a1f3220460434b6880870cb48c015c1b4e79af50d49d2f2ac74910b14db944",
+        "public/learn-code/graphrag/data-provenance.md": "21b71669996704225592b870a059ba81204c527e4e21b6116550f28a7c8d73b1",
+        "public/learn-code/graphrag/evaluate.py": "8be1444b85d7c783fd0361f7b562712529ec431f8a28bc112b3a278d8773a7e6",
+        "public/learn-code/graphrag/extract_graph.py": "d8a845e76f8a24cb0395f20059929b99d0264df1f31d1274d878aa6b7a7ad8d6",
+        "public/learn-code/graphrag/graph_search.py": "3e4536a96132b81e932f9c34b0b52d6c2b41cd0555af51f6b2d9107d66efe7db",
+        "public/learn-code/graphrag/graphrag-programs.zip": "1bb55a6581ec89723e7a701f43962ba458f9126265608f67a9b442e5906d75ba",
+        "public/learn-code/graphrag/index_cost.py": "c0c222b1e509960bbb2318010aa0de09a64bca0c3e6853449139f1fea3576210",
+        "public/learn-code/graphrag/library_bridge.py": "ed4e097b63a0ca2d3ae96c437214979bc79b3ec35c403e923703ee92df20792a",
+        "public/learn-code/graphrag/outputs/agent_loop.txt": "dd495597e456b7cfc4aba1ff22a7eab908fcf289a0f91f14884713de79d0e137",
+        "public/learn-code/graphrag/outputs/communities.txt": "315eb60ab302051b93368d043c6480e3b43bb6cc6ecdc8f9dd1234e67105e0fb",
+        "public/learn-code/graphrag/outputs/evaluate.txt": "516f4d1f1eb51257b72abb5701c8a77920f9f4f347a6aa16e9ee58bab1e7e693",
+        "public/learn-code/graphrag/outputs/extract_graph.txt": "3766165715aaf6216c00b6f30668538d23431f0cfcd9c7ecf301a415e9b96b55",
+        "public/learn-code/graphrag/outputs/graph_search.txt": "d2dcbc3a06543663244ad117dda1c213ae49ceab33f3a5db22b04d2ef841c765",
+        "public/learn-code/graphrag/outputs/index_cost.txt": "cf8286d4d70d150c190aedd295d0dceed1d42d2a2cf895a4d11114989889a828",
+        "public/learn-code/graphrag/outputs/library_bridge.txt": "0b90a6517d9ed7f1c951aa820e5c23915dfd503688a6a9225cd2f6e49b367b7c",
+        "public/learn-code/graphrag/requirements.txt": "522d5ed447d80cccff8d52cab02996e0548e50448955623e60dc47f54e8d8ea4",
+        "public/learn-code/graphrag/results/communities.json": "59192b8ff103bb093b67e103d6382016d2a40fbb494b63c08e6cb0b81db7ae5d",
+        "public/learn-code/graphrag/results/evaluation.json": "84258df188c00eb751aae35a0e4142b31089137c6debb8315bd5abe63ec0edc8",
+        "public/learn-code/graphrag/results/graph.json": "e8ebcec6ae5d9fe2de4a3342ee0de5452ab8dd598c607cebaa13a78163beba35",
+        "public/learn-code/graphrag/retrieval.py": "1f860e69db2b6ad7756d809053089c2217445560ad254d4a92f31dc879c412b8"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the full rewrite (graph, community, local-search and agent labs; programmes; practice)."
+  }
+}

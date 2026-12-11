@@ -1,0 +1,12 @@
+Part 1: which model answers each turn, 50% of keys to the challenger
+  conv-1  per-turn key: chall champ champ champ   per-conversation key: champ champ champ champ
+  conv-2  per-turn key: champ champ chall champ   per-conversation key: chall chall chall chall
+  conv-3  per-turn key: chall chall chall chall   per-conversation key: champ champ champ champ
+
+Part 2: UCB1, reward = good answer (0 or 1) - 0.1 x cost
+  after   100 requests: challenger served  68.0%; mean reward champion 0.650 (n=32), challenger 0.837 (n=68)
+  after   500 requests: challenger served  74.6%; mean reward champion 0.672 (n=127), challenger 0.806 (n=373)
+  after  1000 requests: challenger served  72.8%; mean reward champion 0.690 (n=272), challenger 0.785 (n=728)
+  after  5000 requests: challenger served  83.4%; mean reward champion 0.702 (n=829), challenger 0.782 (n=4171)
+  true expected reward of the champion: 0.700
+  true expected reward of the challenger: 0.780

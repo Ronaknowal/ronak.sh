@@ -70,14 +70,16 @@ function useLabState(defaults) {
   };
   return [state, update, reset, token, setState];
 }
+// compact: short visible labels on one row (the full label stays the accessible name).
 function LabActions({
   onReset,
   onPin,
   pinLabel,
   resetLabel,
-  pinned
+  pinned,
+  compact = false
 }) {
-  return <><div className="optimizer-flow-actions">{onPin && <button type="button" onClick={onPin}>{pinLabel}</button>}<button type="button" onClick={onReset}>{resetLabel}</button></div>{pinned && <FlowReadout>{pinned}</FlowReadout>}</>;
+  return <><div className="optimizer-flow-actions">{onPin && <button type="button" onClick={onPin} aria-label={compact ? pinLabel : undefined}>{compact ? 'Pin' : pinLabel}</button>}<button type="button" onClick={onReset} aria-label={compact ? resetLabel : undefined}>{compact ? 'Reset' : resetLabel}</button></div>{pinned && <FlowReadout>{pinned}</FlowReadout>}</>;
 }
 export function OptimizerOpeningFlowLab() {
   const [rate, setRate] = useState(.1),
@@ -115,9 +117,9 @@ export function LionFlowLab() {
     <LionBalanceDrawing row={row} beta1={lion.beta1} beta2={lion.beta2} />
     <FlowControls>{field('gradient', 'Current gradient g', -10, 10)}{field('momentum', 'Old momentum m', -2, 2)}{field('beta1', 'Direction blend β₁', 0, .999)}</FlowControls>
     <FlowReadout>Blend <strong>{f(row.blend, 6)}</strong>, direction <strong>{f(row.direction)}</strong>; stored memory <strong>{f(row.nextMemory, 6)}</strong>.</FlowReadout>
+    <LabActions onReset={reset} resetLabel="Reset the blends" />
     <LionBalanceDrawing row={row} beta1={lion.beta1} beta2={lion.beta2} view="memory" />
     <FlowControls>{field('beta2', 'Memory blend β₂', 0, .999)}</FlowControls>
-    <LabActions onReset={reset} resetLabel="Reset the blends" />
   </FlowLab>;
 }
 const lionWeightDefaults = Object.freeze({
@@ -184,15 +186,16 @@ export function LionSequenceFlowLab() {
         gradients: previous.gradients.filter((_, i) => i !== selected),
         selected: Math.max(0, selected - 1)
       }))}>Remove update {selected + 1}</button></div>
-    <FlowReadout>After {rows.length} updates: weight <strong>{f(rows.at(-1).next, 7)}</strong>, memory <strong>{f(rows.at(-1).nextMemory, 7)}</strong>. Update {selected + 1}: blend <strong>{f(rows[selected].blend, 6)}</strong>, direction <strong>{f(rows[selected].direction)}</strong>.</FlowReadout>
-    <OptimizerTable caption="Every update starts from the state the previous one stored" headers={['Update', 'Old θ', 'Old m', 'g', 'Blend', 'Sign', 'After decay', 'Next θ', 'Next m']} rows={rows.map(row => [row.step, ...['parameter', 'memory', 'gradient', 'blend', 'direction', 'shrunk', 'next', 'nextMemory'].map(name => f(row[name], 7))])} />
-    <LabActions onPin={() => setPin({
+    {/* Pin/Reset sit between the fields and the readout, within one screen of the drawing above and of the table or drawing below. */}
+    <LabActions compact onPin={() => setPin({
       gradients: [...sequence.gradients],
       final: rows.at(-1).next
     })} pinLabel="Pin this sequence" onReset={() => {
       reset();
       setPin(null);
     }} resetLabel="Reset the sequence" pinned={pin && <>Pinned gradients {optimizerVector(pin.gradients, 4)} ended at weight <strong>{f(pin.final, 7)}</strong>; the current final weight differs by <strong>{f(rows.at(-1).next - pin.final, 7)}</strong>.</>} />
+    <FlowReadout>After {rows.length} updates: weight <strong>{f(rows.at(-1).next, 7)}</strong>, memory <strong>{f(rows.at(-1).nextMemory, 7)}</strong>. Update {selected + 1}: blend <strong>{f(rows[selected].blend, 6)}</strong>, direction <strong>{f(rows[selected].direction)}</strong>.</FlowReadout>
+    <OptimizerTable caption="Every update starts from the state the previous one stored" headers={['Update', 'Old θ', 'Old m', 'g', 'Blend', 'Sign', 'After decay', 'Next θ', 'Next m']} rows={rows.map(row => [row.step, ...['parameter', 'memory', 'gradient', 'blend', 'direction', 'shrunk', 'next', 'nextMemory'].map(name => f(row[name], 7))])} />
   </FlowLab>;
 }
 const sophiaDefaults = Object.freeze({
@@ -238,6 +241,14 @@ export function SophiaClipFlowLab() {
       <OptimizerFlowNumber name={`Curvature h, coordinate ${coordinate + 1}`} value={clip.diagonal[coordinate]} min={-6} max={6} resetToken={token} onChange={value => editCoordinate('diagonal', value)} />
       {scalar('rho', 'Curvature scale ρ', .01, 2)}
     </FlowControls>
+    {/* Pin/Reset sit between the fields and the readout, within one screen of the drawing above and of the table or drawing below. */}
+    <LabActions compact onPin={() => setPin({
+      inputs: structuredClone(clip),
+      next
+    })} pinLabel="Pin this Sophia update" onReset={() => {
+      reset();
+      setPin(null);
+    }} resetLabel="Reset this Sophia update" pinned={pin && <>The pinned m {optimizerVector(pin.inputs.momentum)} and h {optimizerVector(pin.inputs.diagonal)}, with ρ {f(pin.inputs.rho)}, η {f(pin.inputs.rate)} and λ {f(pin.inputs.decay)}, gave <strong>{optimizerVector(pin.next, 6)}</strong>; the current result is <strong>{optimizerVector(next, 6)}</strong>.</>} />
     <FlowReadout>Clipped direction <strong>{optimizerVector(directions, 6)}</strong>; next parameters <strong>{optimizerVector(next, 6)}</strong>.</FlowReadout>
     <OptimizerChangeLanes label="Decay, then the clipped step, change each parameter" description={`Old weights ${old.join(', ')}, after decay ${shrinkage.join(', ')}, next ${next.join(', ')}. Each lane's axis spans only its own change.`} lanes={old.flatMap((value, i) => [{
       title: `θ${'₁₂₃'[i]}: decay × (1 − ηλ)`,
@@ -249,13 +260,6 @@ export function SophiaClipFlowLab() {
       to: next[i]
     }])} />
     <FlowControls>{scalar('rate', 'Learning rate η', 0, .4)}{scalar('decay', 'Decay λ', 0, 1)}</FlowControls>
-    <LabActions onPin={() => setPin({
-      inputs: structuredClone(clip),
-      next
-    })} pinLabel="Pin this Sophia update" onReset={() => {
-      reset();
-      setPin(null);
-    }} resetLabel="Reset this Sophia update" pinned={pin && <>The pinned m {optimizerVector(pin.inputs.momentum)} and h {optimizerVector(pin.inputs.diagonal)}, with ρ {f(pin.inputs.rho)}, η {f(pin.inputs.rate)} and λ {f(pin.inputs.decay)}, gave <strong>{optimizerVector(pin.next, 6)}</strong>; the current result is <strong>{optimizerVector(next, 6)}</strong>.</>} />
   </FlowLab>;
 }
 const probeDefaults = Object.freeze({
@@ -272,9 +276,9 @@ export function HessianProbeFlowLab() {
         matrix: previous.matrix.map((old, j) => j === i ? value : old)
       }))} />)}</FlowControls>
     <FlowReadout>Probe {optimizerVector(probes.values[state.probe].u)} estimates <strong>{optimizerVector(probes.values[state.probe].estimate)}</strong>; the four probes average to <strong>{optimizerVector(probes.mean)}</strong>; eigenvalues <strong>{optimizerVector(probes.eigenvalues, 6)}</strong>.</FlowReadout>
+    <LabActions onReset={reset} resetLabel="Reset the Hessian" />
     <HessianProbeDrawing matrix={state.matrix} probe={probes.values[state.probe].u} />
     <FlowControls><OptimizerFlowSelect name="Sign probe u" value={state.probe} onChange={value => update('probe', Number(value))} options={probes.values.map((row, i) => [i, optimizerVector(row.u)])} /></FlowControls>
-    <LabActions onReset={reset} resetLabel="Reset the Hessian" />
   </FlowLab>;
 }
 const sampleDefaults = Object.freeze({
@@ -300,6 +304,7 @@ export function SampledCurvatureFlowLab() {
       <OptimizerFlowNumber name={`Probability p, example ${example + 1}`} value={sample.probabilities[example]} min={.01} max={.99} resetToken={token} onChange={value => edit('probabilities', value)} />
       <OptimizerFlowSelect name={`Real label, example ${example + 1}`} value={sample.labels[example]} onChange={value => edit('labels', Number(value))} options={[[0, 'Class 0'], [1, 'Class 1']]} />
     </FlowControls>
+    <LabActions onReset={reset} resetLabel="Reset both examples" />
     <OptimizerSignedRulers label="The real-label derivatives are a separate calculation" description={`Real-label derivatives ${derivatives.join(', ')}; their mean ${(derivatives[0] + derivatives[1]) / 2}. The sampled expectation above depends on the features and probabilities, not on these labels.`} rows={sample.inputs.map((x, i) => ({
       name: `example ${i + 1}; real label ${sample.labels[i]}`,
       points: [{
@@ -309,7 +314,6 @@ export function SampledCurvatureFlowLab() {
       }]
     }))} />
     <FlowReadout>The batch-scaled sampled expectation is <strong>{f(enumeration.expectation, 8)}</strong>, equal to the analytic mean curvature <strong>{f(enumeration.exact, 8)}</strong>; without N it would be <strong>{f(enumeration.expectation / 2, 8)}</strong>. The real-label mean gradient squared is <strong>{f(enumeration.trueSquare, 8)}</strong>.</FlowReadout>
-    <LabActions onReset={reset} resetLabel="Reset both examples" />
   </FlowLab>;
 }
 const globalDefaults = Object.freeze({
@@ -374,9 +378,8 @@ export function ProdigyFlowLab() {
       points: [[0, settings.target], [settings.steps, settings.target]]
     }]} />
     <FlowControls>{field('initial', 'Initial weight θ₀', -5, 5)}{field('target', 'Target a', -5, 5)}{field('distance', 'Initial scale d₀', 1e-6, .1)}{field('rate', 'Multiplier γ', .1, 1)}{field('steps', 'Number of updates', 1, 24, true)}</FlowControls>
-    <FlowReadout>{result.stopped ? <>Nonfinite at update {result.stopped}. </> : null}Final θ <strong>{f(final, 7)}</strong>; d first grows after update <strong>{firstIncrease ?? 'none'}</strong>.</FlowReadout>
-    <OptimizerTable caption="Every finite state of the current recurrence" headers={['Update', 'θ before', 'g', 'θ after', 'Loss', 'd now', 'd next', 'r', '‖s‖₁']} excerpt={12} rows={result.rows.map(row => [row.step, ...['before', 'gradient', 'after', 'loss', 'distance_used', 'distance_next'].map(key => f(row[key], 8)), optimizerScientific(row.numerator, 6), optimizerScientific(row.denominator, 6)])} />
-    <LabActions onPin={() => setPin({
+    {/* Pin/Reset sit between the fields and the readout, within one screen of the drawing above and of the table or drawing below. */}
+    <LabActions compact onPin={() => setPin({
       settings: {
         ...settings
       },
@@ -385,6 +388,8 @@ export function ProdigyFlowLab() {
       reset();
       setPin(null);
     }} resetLabel="Reset this Prodigy case" pinned={pin && <>Pinned θ₀ {f(pin.settings.initial)}, a {f(pin.settings.target)}, d₀ {f(pin.settings.distance, 8)} and γ {f(pin.settings.rate)} ended at <strong>{f(pin.final, 7)}</strong>; current minus pinned is <strong>{f(final - pin.final, 7)}</strong>.</>} />
+    <FlowReadout>{result.stopped ? <>Nonfinite at update {result.stopped}. </> : null}Final θ <strong>{f(final, 7)}</strong>; d first grows after update <strong>{firstIncrease ?? 'none'}</strong>.</FlowReadout>
+    <OptimizerTable caption="Every finite state of the current recurrence" headers={['Update', 'θ before', 'g', 'θ after', 'Loss', 'd now', 'd next', 'r', '‖s‖₁']} excerpt={12} rows={result.rows.map(row => [row.step, ...['before', 'gradient', 'after', 'loss', 'distance_used', 'distance_next'].map(key => f(row[key], 8)), optimizerScientific(row.numerator, 6), optimizerScientific(row.denominator, 6)])} />
   </FlowLab>;
 }
 export function ScheduleFreeWorkedFlowFigure() {
@@ -409,11 +414,11 @@ export function ScheduleFreeFlowLab() {
     <ScheduleFreePointsDrawing row={row} />
     <FlowControls>{field('initial', 'Start x = z', -5, 5)}{field('target', 'Target a', -5, 5)}{field('beta', 'Interpolation β', 0, 1)}{field('rate', 'Rate η', 0, .4)}<FlowChoice label="Perturbations" value={settings.perturbed} onChange={value => update('perturbed', value)} options={[[true, '−.5, .5, 1, −1'], [false, 'none']]} /></FlowControls>
     <FlowReadout>Update 4: y <strong>{f(row.training, 7)}</strong>, z <strong>{f(row.oldFast, 7)}</strong> → <strong>{f(row.fast, 7)}</strong>, average x <strong>{f(row.average, 7)}</strong>.</FlowReadout>
+    <LabActions onReset={reset} resetLabel="Reset the objective and rates" />
     <OptimizerTable caption="Same objective, rate and perturbations; only β changes" headers={['β', 'Final x', 'Loss at x']} rows={[0, settings.beta, 1].map((beta, i) => {
       const end = scheduleFreeTrace(settings.initial, settings.target, noise, beta, settings.rate).at(-1);
       return [i === 1 ? `${f(beta)} (current)` : f(beta), f(end.average, 7), f(end.loss, 7)];
     })} />
-    <LabActions onReset={reset} resetLabel="Reset the objective and rates" />
   </FlowLab>;
 }
 const perturbationDefaults = Object.freeze({
@@ -454,15 +459,16 @@ export function ScheduleFreeSequenceFlowLab() {
         noise: previous.noise.filter((_, i) => i !== selected),
         selected: Math.max(0, selected - 1)
       }))}>Remove update {selected + 1}</button></div>
-    <FlowReadout>Update {row.step}: gradient <strong>{f(row.training - 1, 7)}</strong> + perturbation <strong>{f(state.noise[selected])}</strong> = <strong>{f(row.gradient, 7)}</strong>; final x <strong>{f(rows.at(-1).average, 7)}</strong> after {rows.length} updates.</FlowReadout>
-    <OptimizerTable caption="Every update of the current sequence" headers={['Update', 'y', 'g', 'Next z', 'Next x', 'Next y', 'Coefficient']} rows={rows.map(current => [current.step, ...['training', 'gradient', 'fast', 'average', 'nextTraining', 'coefficient'].map(key => f(current[key], 7))])} />
-    <LabActions onPin={() => setPin({
+    {/* Pin/Reset sit between the fields and the readout, within one screen of the drawing above and of the table or drawing below. */}
+    <LabActions compact onPin={() => setPin({
       noise: [...state.noise],
       final: rows.at(-1).average
     })} pinLabel="Pin this sequence" onReset={() => {
       reset();
       setPin(null);
     }} resetLabel="Reset the sequence" pinned={pin && <>Pinned perturbations {optimizerVector(pin.noise, 4)} gave x=<strong>{f(pin.final, 7)}</strong>; current minus pinned is <strong>{f(rows.at(-1).average - pin.final, 7)}</strong>.</>} />
+    <FlowReadout>Update {row.step}: gradient <strong>{f(row.training - 1, 7)}</strong> + perturbation <strong>{f(state.noise[selected])}</strong> = <strong>{f(row.gradient, 7)}</strong>; final x <strong>{f(rows.at(-1).average, 7)}</strong> after {rows.length} updates.</FlowReadout>
+    <OptimizerTable caption="Every update of the current sequence" headers={['Update', 'y', 'g', 'Next z', 'Next x', 'Next y', 'Coefficient']} rows={rows.map(current => [current.step, ...['training', 'gradient', 'fast', 'average', 'nextTraining', 'coefficient'].map(key => f(current[key], 7))])} />
   </FlowLab>;
 }
 const warmupDefaults = Object.freeze({
@@ -507,8 +513,8 @@ export function OptimizerPayloadFlowLab() {
       {choice('buffers', 'Optimizer buffers', [[1, '1: Lion'], [2, '2: AdamW, Sophia'], [3, '3: readable Schedule-Free'], [4, '4: paper Prodigy']])}
       {choice('bytes', 'Bytes per buffer entry', [[2, '2: BF16'], [4, '4: FP32'], [8, '8: float64']])}
     </FlowControls>
-    <FlowReadout>The global optimizer-buffer payload is <strong>{f(settings.billions * settings.buffers * settings.bytes, 3)} GB</strong>, separate from the BF16 weights and FP32 gradients. No activation, workspace or master-copy size is included.</FlowReadout>
     <LabActions onReset={reset} resetLabel="Reset the payload" />
+    <FlowReadout>The global optimizer-buffer payload is <strong>{f(settings.billions * settings.buffers * settings.bytes, 3)} GB</strong>, separate from the BF16 weights and FP32 gradients. No activation, workspace or master-copy size is included.</FlowReadout>
   </FlowLab>;
 }
 const ownershipDefaults = Object.freeze({
@@ -527,8 +533,8 @@ export function OptimizerOwnershipFlowLab() {
       <OptimizerFlowSelect name="Arrays evenly sharded" value={settings.shard} onChange={value => update('shard', value)} options={[['none', 'None (all replicated)'], ['moments', 'Optimizer buffers'], ['all', 'All three arrays']]} />
     </FlowControls>
     <FlowReadout>The listed one-rank sum is <strong>{f(total / 1e9, 3)} GB</strong> ({f(total / 2 ** 30, 3)} GiB); replicated arrays stay whole as the rank count changes.</FlowReadout>
-    <OptimizerTable caption="Global and one-rank payload" headers={['Array', 'Global GB', 'Per-rank GB', 'Per-rank GiB']} rows={allocations.map(row => [row.name, f(row.total / 1e9, 3), f(row.local / 1e9, 3), f(row.local / 2 ** 30, 3)])} />
     <LabActions onReset={reset} resetLabel="Reset the ownership" />
+    <OptimizerTable caption="Global and one-rank payload" headers={['Array', 'Global GB', 'Per-rank GB', 'Per-rank GiB']} rows={allocations.map(row => [row.name, f(row.total / 1e9, 3), f(row.local / 1e9, 3), f(row.local / 2 ** 30, 3)])} />
   </FlowLab>;
 }
 const shapeDefaults = Object.freeze({

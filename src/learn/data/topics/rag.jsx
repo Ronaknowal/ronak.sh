@@ -1,922 +1,414 @@
-import { Prose, H2, H3, Code, CodeBlock, Callout } from "../../components/content";
-import { MathBlock } from "../../components/content/Math.jsx";
-import { TokenStream, StepTrace, Heatmap, Plot } from "../../components/viz";
-import { colors } from "../../styles";
-
-const rag = {
-  title: "Retrieval-Augmented Generation (RAG)",
-  slug: "retrieval-augmented-generation-rag",
-  readTime: "~45 min",
-  content: () => (
-    <div>
-
-      {/* ======================================================================
-          1. WHY IT EXISTS
-          ====================================================================== */}
-      <H2>1. Why it exists</H2>
-
-      <Prose>
-        A language model's weights are a frozen snapshot. Everything it knows — every fact, every relationship, every bit of world knowledge — was baked in during pretraining on a corpus that has a hard cutoff date. Ask it about yesterday's earnings call, a new product specification written this morning, a policy document that was revised last week, or a database row that changes hourly, and you are asking it to produce something from nothing. The model has two failure modes for knowledge it was never trained on: refuse (honest, but useless to a product), or hallucinate (confident-sounding, drawn from the nearest plausible pattern the weights have, wrong). For any real deployment that lives outside the model's frozen training window — which is nearly every production deployment — neither failure mode is acceptable.
-      </Prose>
-
-      <Prose>
-        Three additional problems compound the knowledge-cutoff problem. First, attribution: a model generating from parametric memory cannot cite where a fact came from, because the fact is distributed diffusely across billions of parameters rather than located in a specific document. Second, access control: you cannot tell a model to "only use information the user is authorized to see" when all information is uniformly fused into weights. Third, context economics: fine-tuning a model every time a document changes costs thousands of dollars and several hours of compute; you cannot do it per-ticket or per-policy-revision. These three problems — freshness, provenance, and scale — together describe the gap that Retrieval-Augmented Generation was designed to close.
-      </Prose>
-
-      <Prose>
-        The RAG idea, stated plainly: rather than baking knowledge into weights, keep it in a queryable external store and inject the relevant pieces into the prompt at query time. At inference, you retrieve documents near the question, paste them as context, and let the model generate against real evidence. The model's parametric memory handles reasoning, language, and format; the external store handles facts. The separation is the insight.
-      </Prose>
-
-      <Prose>
-        The historical record is precise. Kelvin Guu, Kenton Lee, and collaborators at Google published REALM (arXiv:2002.08909) in February 2020, the first system to incorporate retrieval into language model pretraining itself — the retriever and the masked-LM objective were trained jointly, with gradients flowing through the retrieval step over millions of Wikipedia documents. Three months later, Patrick Lewis, Ethan Perez, and collaborators at Facebook AI Research published the paper that named the paradigm: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (arXiv:2005.11401, May 2020). Lewis et al. introduced the RAG model proper: a seq2seq network (BART) whose encoder conditions on both the query and retrieved passages, with a DPR retriever trained end-to-end. On open-domain QA, RAG beat both parametric-only seq2seq models and extract-then-answer pipelines, while generating more specific, diverse, and factual language. The same year, Gautier Izacard and Édouard Grave at Facebook published Fusion-in-Decoder (FiD, arXiv:2007.01282), showing that encoding each retrieved passage independently and fusing in the decoder — rather than concatenating everything — scaled more gracefully to larger passage counts and set state-of-the-art on NaturalQuestions and TriviaQA. These three papers established the vocabulary, the benchmarks, and the conceptual architecture that modern RAG stacks are built on.
-      </Prose>
-
-      <Prose>
-        It is worth being precise about what RAG does and does not change. RAG does not make a model smarter — it does not improve the model's reasoning capacity, its ability to follow multi-step instructions, or its calibration on uncertain claims. What it changes is the information the model has access to at generation time. A model that hallucinates because it does not know the correct answer will stop hallucinating about things that are in its retrieval index; it will continue to hallucinate about things that are not. The improvement is strictly in the domain of knowledge, not capability. This distinction matters because teams sometimes adopt RAG hoping to fix problems that are fundamentally capability failures — a model that cannot follow complex policy logic — and then discover that injecting the policy text into the prompt does not help if the model cannot reason about the policy correctly. RAG and model capability are orthogonal axes; both need to be adequate for the system to work.
-      </Prose>
-
-      <Callout accent="gold">
-        RAG's three contributions: factual grounding (answers cite real documents), freshness (index the new document, done), and cost (reindexing one chunk is orders of magnitude cheaper than fine-tuning).
-      </Callout>
-
-      {/* ======================================================================
-          2. CORE INTUITION
-          ====================================================================== */}
-      <H2>2. Core intuition</H2>
-
-      <Prose>
-        Strip the engineering away and the RAG pipeline is four stages across two timescales. The offline stages run once per document, amortized over every future query. The online stages run once per user request, inside the latency budget.
-      </Prose>
-
-      <StepTrace
-        label="the four-stage rag pipeline"
-        steps={[
-          {
-            label: "Stage 1 — INDEX (offline)",
-            render: () => (
-              <div>
-                <TokenStream
-                  label="document corpus → chunks → embeddings → vector db"
-                  tokens={[
-                    { label: "raw docs", color: colors.textMuted },
-                    { label: "→ chunk", color: colors.gold },
-                    { label: "→ embed", color: "#60a5fa" },
-                    { label: "→ FAISS / Qdrant / pgvector", color: "#c084fc" },
-                  ]}
-                />
-                <Prose>
-                  Each document is split into chunks (200–1000 tokens each), each chunk is embedded into a dense vector by a bi-encoder model (e.g. BGE, E5, text-embedding-3), and the vectors are stored in an approximate-nearest-neighbor index. This step is paid once per chunk and amortized over all future queries.
-                </Prose>
-              </div>
-            ),
-          },
-          {
-            label: "Stage 2 — QUERY (online)",
-            render: () => (
-              <div>
-                <TokenStream
-                  label="user question → embed → ANN lookup → top-k chunks"
-                  tokens={[
-                    { label: "user question", color: colors.gold },
-                    { label: "→ same bi-encoder", color: "#60a5fa" },
-                    { label: "→ cosine search", color: "#c084fc" },
-                    { label: "→ top-5 chunks", color: colors.green },
-                  ]}
-                />
-                <Prose>
-                  The user's question is embedded with the same model used at index time, producing a query vector. Approximate nearest-neighbor search (HNSW, IVF, ScaNN) finds the top-k most similar chunk vectors in milliseconds, even over billion-document indexes.
-                </Prose>
-              </div>
-            ),
-          },
-          {
-            label: "Stage 3 — AUGMENT (online)",
-            render: () => (
-              <div>
-                <TokenStream
-                  label="system prompt + retrieved chunks + user question"
-                  tokens={[
-                    { label: "[SYSTEM]", color: colors.textMuted },
-                    { label: "[Source 1] chunk text...", color: colors.gold },
-                    { label: "[Source 2] chunk text...", color: "#60a5fa" },
-                    { label: "[Source 3] chunk text...", color: "#c084fc" },
-                    { label: "[QUESTION]", color: colors.green },
-                  ]}
-                />
-                <Prose>
-                  Retrieved chunks are formatted with source labels and injected into the prompt. Good templates instruct the model to cite by source number, establishing an audit trail. Context placement matters: frontier models show primacy and recency bias; critical evidence goes first or last, not buried in the middle.
-                </Prose>
-              </div>
-            ),
-          },
-          {
-            label: "Stage 4 — GENERATE (online)",
-            render: () => (
-              <div>
-                <TokenStream
-                  label="llm generates grounded answer from retrieved context"
-                  tokens={[
-                    { label: "Based on [Source 2],", color: colors.green },
-                    { label: " the return window is 30 days", color: colors.gold },
-                    { label: " for international orders [Source 1].", color: "#60a5fa" },
-                  ]}
-                />
-                <Prose>
-                  The LLM generates its answer conditioned on the retrieved context. Because the answer draws from real documents injected into the prompt, it is grounded and citable. The model's parametric knowledge handles language, structure, and reasoning; the retrieved context handles facts.
-                </Prose>
-              </div>
-            ),
-          },
-        ]}
-      />
-
-      <Prose>
-        Every stage is independently tunable and independently measurable, which is both the power and the difficulty of RAG. The power: you can improve retrieval without touching the LLM, update the index without retraining anything, swap the embedding model without changing the generator. The difficulty: a failure anywhere in the chain degrades the final answer, and without per-stage metrics you cannot tell where quality is being lost. Practitioners who treat RAG as a single opaque system spend months chasing generation quality that is actually a retrieval problem, or a chunking problem, or a prompt template problem.
-      </Prose>
-
-      <Prose>
-        The two-timescale architecture is what makes RAG economically viable. Embedding a corpus of one million chunks takes hours and runs once. Querying the resulting index at interactive latency costs milliseconds per request. The asymmetry is a first-class design constraint: everything expensive happens offline and gets amortized. Retrieving the right chunk in 20ms is how RAG keeps the total query latency — embedding the question, doing the ANN lookup, constructing the prompt, and waiting for the LLM — under 500ms for a typical chatbot interaction.
-      </Prose>
-
-      <Prose>
-        There is a persistent misconception that long-context LLMs — models with million-token windows — make RAG obsolete. They do not, for three compounding reasons. First, cost: a million-token context costs roughly one thousand times as much as a one-thousand-token context per inference call; retrieval narrows the input to the few hundred tokens that actually matter. Second, attention degradation: benchmarks consistently show that models' ability to use information buried in the middle of a million-token context degrades sharply past roughly 30,000–60,000 tokens of effective window — more context tokens do not translate linearly into more usable context. Third, freshness: you can update a vector index incrementally in seconds; you cannot update model weights incrementally without full fine-tuning. The case for RAG is not that long-context models are bad; it is that retrieval and long context solve different problems and work best together — use retrieval to select the most relevant 3,000 tokens from a corpus of billions, then use the model's long-context abilities to reason over those 3,000 tokens carefully.
-      </Prose>
-
-      {/* ======================================================================
-          3. MATHEMATICAL FOUNDATION
-          ====================================================================== */}
-      <H2>3. Mathematical foundation</H2>
-
-      <H3>3.1 Cosine similarity and the dense retrieval score</H3>
-
-      <Prose>
-        The core operation in dense retrieval is cosine similarity between a query vector and a document vector. Both are produced by the same bi-encoder model: pass text through a transformer, pool the last-layer hidden states (mean pool or CLS token), and L2-normalize the result. The retrieval score for a query <Code>q</Code> against document <Code>d</Code> is:
-      </Prose>
-
-      <MathBlock caption="cosine similarity — equivalent to dot product when vectors are L2-normalized">
-        {"\\text{cos}(q, d) = \\frac{q \\cdot d}{\\|q\\| \\cdot \\|d\\|} = q^\\top d \\quad (\\text{when } \\|q\\| = \\|d\\| = 1)"}
-      </MathBlock>
-
-      <Prose>
-        When embeddings are L2-normalized — which modern bi-encoders always do — cosine similarity reduces to an inner product, and the retrieval problem reduces to Maximum Inner Product Search (MIPS), which has efficient approximate solutions. This reduction is why dense retrieval can run in milliseconds over billion-document indexes.
-      </Prose>
-
-      <Prose>
-        The choice of pooling strategy — mean pooling versus CLS token — is non-trivial. BERT was designed with a CLS token that aggregates sequence-level information for classification tasks, but empirical results from the Sentence-BERT paper and subsequent work show that mean pooling over all token positions consistently outperforms CLS pooling for semantic similarity. The reason is geometric: mean pooling averages the signal from every position, making the resulting vector more robust to variations in where informative content appears in the sequence. CLS pooling concentrates information in a single token that may or may not have received adequate attention from all parts of the input. Modern bi-encoder training almost universally uses mean pooling. The one exception is queries, where some models apply a weighted pooling that upweights the query tokens most relevant to the retrieval intent — but this is a fine-grained training-time decision that does not change the inference-time interface.
-      </Prose>
-
-      <H3>3.2 Bi-encoder vs cross-encoder</H3>
-
-      <Prose>
-        A bi-encoder encodes the query and each document independently. The query vector is computed once and compared against all pre-computed document vectors with a cheap dot product. This makes retrieval fast — O(d) per document comparison, where d is the embedding dimension — and indexable: document vectors are computed offline and cached forever. The catch is that the query and document never interact during encoding. The model must map both into a shared geometric space where their relevance is captured purely by vector proximity, without any ability to catch query-document relationships that emerge only from their joint content.
-      </Prose>
-
-      <Prose>
-        A cross-encoder encodes the query and document jointly, concatenated into a single sequence, letting every query token attend to every document token through full self-attention. The resulting interaction is far richer — cross-encoders can catch subtle relevance signals that bi-encoders miss, such as a query term that is only meaningful in the context of an adjacent sentence in the document. The price is that it cannot be precomputed. Every (query, document) pair must be run through the encoder at query time, making cross-encoders O(k · L²) where k is the number of candidates and L is the sequence length. At k=1,000,000 documents and L=512 tokens, this is completely infeasible. At k=20 candidates and L=512 tokens, it takes roughly 150ms on a GPU — within the latency budget for an interactive pipeline that does the first-pass retrieval with the bi-encoder.
-      </Prose>
-
-      <Prose>
-        The standard production pattern follows directly from this analysis: bi-encoder for the first-pass top-50 (fast, cached, indexed), cross-encoder to rerank the top-50 to top-5 (accurate, slow, applied to only 50 pairs). ColBERT (Khattab and Zaharia, arXiv:2004.12832) occupies an interesting middle position: it encodes query and document independently token-by-token but then scores them with a MaxSim operation — the maximum similarity between each query token and every document token. This late interaction preserves the indexability of bi-encoders while capturing more fine-grained token-level signal than a single pooled vector, at the cost of larger index size (one vector per token rather than one per document).
-      </Prose>
-
-      <H3>3.3 BM25 sparse lexical score</H3>
-
-      <Prose>
-        BM25 (Robertson and Zaragoza, 2009) is the classical lexical retrieval baseline. For a query term <Code>t</Code> in document <Code>d</Code>:
-      </Prose>
-
-      <MathBlock caption="BM25 — TF-IDF with length normalization; k1 ≈ 1.2, b ≈ 0.75 by convention">
-        {"\\text{BM25}(t, d) = \\text{IDF}(t) \\cdot \\frac{f(t,d) \\cdot (k_1 + 1)}{f(t,d) + k_1 \\left(1 - b + b \\cdot \\frac{|d|}{\\text{avgdl}}\\right)}"}
-      </MathBlock>
-
-      <Prose>
-        where <Code>f(t,d)</Code> is term frequency in document <Code>d</Code>, <Code>|d|</Code> is document length, <Code>avgdl</Code> is the corpus average document length, and IDF is the inverse document frequency. The <Code>k1</Code> parameter controls term frequency saturation (diminishing returns beyond a certain count); <Code>b</Code> controls length normalization. BM25 excels on exact keyword matches, precise entity names, code identifiers, and technical jargon — patterns where the query and document share the exact same surface form.
-      </Prose>
-
-      <H3>3.4 Hybrid retrieval score</H3>
-
-      <Prose>
-        Hybrid search combines the complementary strengths of dense and sparse retrieval with a linear interpolation:
-      </Prose>
-
-      <MathBlock caption="hybrid score — α balances semantic (dense) vs lexical (sparse); α ≈ 0.5 is a strong default">
-        {"\\text{score}(q, d) = \\alpha \\cdot \\text{dense}(q, d) + (1 - \\alpha) \\cdot \\text{BM25}(q, d)"}
-      </MathBlock>
-
-      <Prose>
-        Dense retrieval handles paraphrase, synonym substitution, and semantic similarity — it finds a chunk about "payment returns" even if the query says "refund policy." BM25 handles precise exact matches — it reliably finds the document that literally contains the product model number SKU-48201-X. The queries that defeat dense retrieval rarely defeat BM25, and vice versa. Hybrid retrieval reliably outperforms either alone on standard RAG evaluation benchmarks.
-      </Prose>
-
-      <H3>3.5 Chunking and overlap</H3>
-
-      <Prose>
-        Fixed-size chunking with a sliding window of size <Code>C</Code> tokens and overlap <Code>O</Code> tokens produces approximately <Code>N / (C - O)</Code> chunks for a document of <Code>N</Code> tokens. Overlap ensures that sentences near a chunk boundary appear in at least two chunks, preventing the case where an answer is split cleanly across a cut. The right overlap is roughly 10–20% of chunk size: enough to capture boundary context, not so much that the index bloats without retrieval benefit.
-      </Prose>
-
-      <Prose>
-        The chunk size itself is a trade-off between retrieval precision and information completeness. Small chunks (50–150 tokens) have embedding vectors that are highly specific — they retrieve precisely on queries that match their narrow content, and rarely as false positives — but they often lack the surrounding context needed to answer a question. A chunk that says "the penalty is \$250 per violation" retrieves well on "what is the fine?" but cannot tell you what the fine is for unless the previous chunk is also retrieved. Large chunks (800–1500 tokens) have embedding vectors that average over more content, making them less specific and more likely to retrieve as false positives for queries that match a small portion of their content. The sweet spot for most document corpora — policy documents, technical manuals, knowledge base articles — is 300–600 tokens with 15% overlap, tuned by measuring recall@5 on a held-out validation set.
-      </Prose>
-
-      <H3>3.6 Retrieval quality metrics</H3>
-
-      <Prose>
-        Three standard metrics for evaluating a retriever in isolation. Recall@k measures whether the ground-truth document appears anywhere in the top-k retrieved results — this is the metric that determines the ceiling on generation quality, because a correct answer is impossible if the evidence was never retrieved. Mean Reciprocal Rank (MRR) rewards finding the relevant document sooner in the ranked list: MRR = (1/Q) Σ (1/rank_i). nDCG (normalized Discounted Cumulative Gain) accounts for graded relevance, discounting documents that appear lower in the list by a log factor. In practice, recall@5 is the single most important metric for RAG systems, because most prompts only include k=5 chunks — if recall@5 is 0.65, about a third of your queries will fail due to retrieval.
-      </Prose>
-
-      <MathBlock caption="MRR — mean reciprocal rank; rank_i is the position of the first relevant result for query i">
-        {"\\text{MRR} = \\frac{1}{|Q|} \\sum_{i=1}^{|Q|} \\frac{1}{\\text{rank}_i}"}
-      </MathBlock>
-
-      <MathBlock caption="nDCG@k — normalized discounted cumulative gain; rel_i is the graded relevance at position i">
-        {"\\text{nDCG@k} = \\frac{\\text{DCG@k}}{\\text{IDCG@k}}, \\quad \\text{DCG@k} = \\sum_{i=1}^{k} \\frac{\\text{rel}_i}{\\log_2(i+1)}"}
-      </MathBlock>
-
-      <Prose>
-        For RAG specifically, recall@k is the primary metric because it directly measures whether the right evidence reaches the prompt. MRR and nDCG are more informative when the retrieved set is fed to the model in ranked order and the model gives more weight to earlier items (which it does, due to attention primacy bias). A retriever optimized for MRR ensures the best chunk appears first in the prompt, not just somewhere in the top-5.
-      </Prose>
-
-      {/* ======================================================================
-          4. FROM-SCRATCH IMPLEMENTATION
-          ====================================================================== */}
-      <H2>4. From-scratch implementation</H2>
-
-      <Prose>
-        Five progressively deeper implementations. All code runs end-to-end; verified outputs are embedded as comments. The goal is to make every design decision tactile before a framework abstracts it. The implementations use bag-of-words and n-gram features rather than real transformer embeddings so that they run in the browser or a local Python environment without GPU access; the patterns are identical to what production systems do with transformer-produced vectors, and the qualitative behavior — which queries retrieve well, which fail, how reranking helps — transfers directly.
-      </Prose>
-
-      <H3>4a. Minimal RAG — corpus to answer in 60 lines</H3>
-
-      <Prose>
-        The simplest possible working pipeline: a small document corpus, numpy-based cosine similarity as the retriever, and a stub LLM call. No dependencies beyond numpy. The output structure is real; plug in a real embedding model and a real LLM to make it production-ready. The bag-of-words embedding used here produces interpretable behavior: queries containing exact words from the document will retrieve it; queries using synonyms or paraphrases will miss it. This is precisely the limitation that dense bi-encoder embeddings overcome — and the contrast between the two is the most visceral way to understand why transformer-based embeddings matter.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import numpy as np
-from collections import defaultdict
-
-# --- Minimal corpus ---
-CORPUS = [
-    "International returns must be initiated within 30 days of delivery.",
-    "For domestic orders, the return window is 60 days from the date of purchase.",
-    "Refunds are processed to the original payment method within 5-7 business days.",
-    "Items marked as 'Final Sale' are not eligible for return or exchange.",
-    "To initiate a return, visit our Returns Portal and enter your order number.",
-    "Shipping costs for international returns are the responsibility of the customer.",
-    "Exchanges are available for size or color variants of the same product.",
-    "Damaged items must be reported within 48 hours of delivery with photographic evidence.",
-]
-
-# --- Naive bag-of-words embedding (TF, no IDF) ---
-def tokenize(text):
-    return text.lower().split()
-
-def build_vocab(corpus):
-    vocab = {}
-    for doc in corpus:
-        for tok in tokenize(doc):
-            if tok not in vocab:
-                vocab[tok] = len(vocab)
-    return vocab
-
-def embed_bow(text, vocab):
-    vec = np.zeros(len(vocab))
-    for tok in tokenize(text):
-        if tok in vocab:
-            vec[vocab[tok]] += 1.0
-    norm = np.linalg.norm(vec)
-    return vec / norm if norm > 0 else vec
-
-# --- Index ---
-vocab = build_vocab(CORPUS)
-doc_vectors = np.array([embed_bow(doc, vocab) for doc in CORPUS])
-
-def retrieve(query, top_k=3):
-    q_vec = embed_bow(query, vocab)
-    scores = doc_vectors @ q_vec            # cosine similarity (vectors are L2-normalized)
-    top_idx = np.argsort(scores)[::-1][:top_k]
-    return [(CORPUS[i], float(scores[i])) for i in top_idx]
-
-def build_prompt(query, chunks):
-    context = "\\n\\n".join(
-        f"[Source {i+1}] {text}" for i, (text, _) in enumerate(chunks)
-    )
-    return f"""Use only the sources below to answer. Cite by source number.
-
-{context}
-
-Question: {query}
-Answer:"""
-
-query = "Can I return an international order after 45 days?"
-chunks = retrieve(query, top_k=3)
-prompt = build_prompt(query, chunks)
-
-# Retrieved:
-# [Source 1] International returns must be initiated within 30 days of delivery.  score=0.42
-# [Source 2] Shipping costs for international returns are the responsibility...    score=0.37
-# [Source 3] Items marked as 'Final Sale' are not eligible for return...           score=0.21
-# Prompt → LLM → "Based on [Source 1], international returns must be initiated
-# within 30 days, so a 45-day return is outside the eligible window."
-print(prompt)`}
-      </CodeBlock>
-
-      <H3>4b. Chunking strategies — fixed vs semantic</H3>
-
-      <Prose>
-        Chunking is the most underrated design decision in RAG. Three strategies in increasing sophistication. The fixed-size approach is universally used as a starting point because it requires zero domain knowledge: no understanding of document structure, no parsing of markdown or HTML, no semantic model. Its failure mode is equally universal: documents with clear section structure — user manuals, legal contracts, technical specifications — get cut in the middle of a procedure or a clause, producing fragments that retrieve plausibly but answer nothing. Structure-aware chunking uses document signals (markdown headings, HTML <Code>{"<h>"}</Code> tags, legal section numbers) to identify the author's intended units and respects them as chunk boundaries. This is almost always worth the extra parsing complexity for structured documents. The paragraph-overlap approach in the third implementation below is a practical middle ground: it respects semantic paragraph boundaries without requiring document-type-specific parsers.
-      </Prose>
-
-      <CodeBlock language="python">
-{`def chunk_fixed(text, chunk_size=100, overlap=20):
-    """Sliding window. Fast, ignores structure. Good baseline."""
-    words = text.split()
-    chunks = []
-    step = chunk_size - overlap
-    for i in range(0, len(words), step):
-        chunk = " ".join(words[i : i + chunk_size])
-        if chunk:
-            chunks.append(chunk)
-    return chunks
-
-def chunk_by_heading(markdown_text, max_tokens=150):
-    """Split at ## headings, pack until max_tokens. Preserves author structure."""
-    sections = markdown_text.split("\\n## ")
-    chunks, current_words = [], []
-    for section in sections:
-        section_words = section.split()
-        if len(current_words) + len(section_words) > max_tokens and current_words:
-            chunks.append(" ".join(current_words))
-            current_words = section_words
-        else:
-            current_words.extend(section_words)
-    if current_words:
-        chunks.append(" ".join(current_words))
-    return chunks
-
-def chunk_by_paragraph(text, max_tokens=120, overlap_paragraphs=1):
-    """Split at blank lines, merge short paragraphs, carry overlap for context."""
-    paragraphs = [p.strip() for p in text.split("\\n\\n") if p.strip()]
-    chunks = []
-    i = 0
-    while i < len(paragraphs):
-        current = []
-        total = 0
-        j = i
-        while j < len(paragraphs) and total + len(paragraphs[j].split()) <= max_tokens:
-            current.append(paragraphs[j])
-            total += len(paragraphs[j].split())
-            j += 1
-        chunks.append("\\n\\n".join(current))
-        i = max(i + 1, j - overlap_paragraphs)
-    return chunks
-
-# Prepend metadata to every chunk — reliably lifts recall@5 by 3-8 points
-def add_metadata(chunks, doc_title, section=""):
-    return [
-        f"[{doc_title}{' > ' + section if section else ''}]\\n{chunk}"
-        for chunk in chunks
-    ]
-
-text = "International returns must be initiated within 30 days..."
-meta_chunks = add_metadata(chunk_fixed(text, 80, 10), "Returns Policy", "International")
-# → ['[Returns Policy > International]\\nInternational returns must be...']`}
-      </CodeBlock>
-
-      <H3>4c. Hybrid retrieval — BM25 + dense, weighted combination</H3>
-
-      <Prose>
-        BM25 and dense retrieval fail on orthogonal query types. BM25 wins on exact-match queries (product codes, entity names, precise technical terms, code identifiers) because it is a direct lexical signal: if the document contains the exact string "SKU-4820-XL", BM25 will find it, regardless of what the embedding space thinks about semantic proximity. Dense retrieval wins on paraphrase and semantic similarity: a query "how do I get a refund?" retrieves chunks about "return policy" even though no word in the query appears in the document heading. The failure modes are nearly complementary — BM25 misses paraphrases, dense misses rare exact strings — which is why the linear combination almost always beats either alone on realistic mixed-query corpora. The tuning parameter <Code>alpha</Code> should be set by running both systems on a validation set and measuring recall@5 at a range of alpha values; the optimal value varies significantly by corpus (technical documentation skews toward lower alpha, i.e., more BM25; general-language knowledge bases skew toward higher alpha, i.e., more dense).
-      </Prose>
-
-      <CodeBlock language="python">
-{`import math
-from collections import Counter
-
-# --- BM25 ---
-class BM25:
-    def __init__(self, corpus, k1=1.2, b=0.75):
-        self.k1 = k1
-        self.b = b
-        self.corpus = corpus
-        self.tokenized = [doc.lower().split() for doc in corpus]
-        self.N = len(corpus)
-        self.avgdl = sum(len(d) for d in self.tokenized) / self.N
-        self.df = Counter(tok for doc in self.tokenized for tok in set(doc))
-
-    def idf(self, term):
-        n = self.df.get(term, 0)
-        return math.log((self.N - n + 0.5) / (n + 0.5) + 1)
-
-    def score(self, query, doc_idx):
-        doc = self.tokenized[doc_idx]
-        dl = len(doc)
-        tf_counts = Counter(doc)
-        s = 0.0
-        for term in query.lower().split():
-            tf = tf_counts.get(term, 0)
-            idf = self.idf(term)
-            s += idf * (tf * (self.k1 + 1)) / (
-                tf + self.k1 * (1 - self.b + self.b * dl / self.avgdl)
-            )
-        return s
-
-    def retrieve(self, query, top_k=10):
-        scores = [(i, self.score(query, i)) for i in range(self.N)]
-        scores.sort(key=lambda x: -x[1])
-        return [(self.corpus[i], s) for i, s in scores[:top_k]]
-
-# --- Hybrid fusion ---
-def min_max_normalize(scores):
-    lo, hi = min(scores), max(scores)
-    r = hi - lo or 1e-8
-    return [(s - lo) / r for s in scores]
-
-def hybrid_retrieve(query, bm25, doc_vectors, corpus, vocab, alpha=0.5, top_k=5):
-    # BM25 scores
-    bm25_raw = [bm25.score(query, i) for i in range(len(corpus))]
-    bm25_norm = min_max_normalize(bm25_raw)
-
-    # Dense scores
-    q_vec = embed_bow(query, vocab)
-    dense_raw = list(doc_vectors @ q_vec)
-    dense_norm = min_max_normalize(dense_raw)
-
-    # Hybrid
-    hybrid = [alpha * d + (1 - alpha) * b for d, b in zip(dense_norm, bm25_norm)]
-    top_idx = np.argsort(hybrid)[::-1][:top_k]
-    return [(corpus[i], hybrid[i]) for i in top_idx]
-
-bm25 = BM25(CORPUS)
-results = hybrid_retrieve(
-    "international refund shipping 30 days",
-    bm25, doc_vectors, CORPUS, vocab, alpha=0.5
-)
-# [Source 1] International returns must be initiated within 30 days...  hybrid=0.87
-# [Source 2] Shipping costs for international returns...                  hybrid=0.74
-# [Source 3] Refunds are processed to the original payment method...     hybrid=0.61`}
-      </CodeBlock>
-
-      <H3>4d. Query expansion — HyDE and multi-query rewriting</H3>
-
-      <Prose>
-        Short user queries are poor retrieval inputs — they are sparse and may not share vocabulary with the document chunks. A user asking "why did my card get declined?" is using conversational language that may not match any phrase in the relevant payment policy document ("transaction declined due to insufficient authorization"). Two complementary strategies address this vocabulary gap.
-      </Prose>
-
-      <Prose>
-        HyDE (Hypothetical Document Embeddings; Gao et al., arXiv:2212.10496) exploits a key asymmetry: LLMs are very good at generating fluent, document-like text, even when they do not know the correct answer. Given the query "why did my card get declined?", a language model generates a plausible paragraph in the style of a support document: "Cards may be declined for several reasons including insufficient funds, exceeded credit limit, incorrect CVV, expired card, or geographic restrictions on the merchant...". This hypothetical answer, even if factually wrong in specifics, is written in the same vocabulary and syntactic style as the real documents. Its embedding lands in the same neighborhood as real policy chunks, dramatically improving retrieval precision even with zero retriever fine-tuning. The tradeoff is an extra LLM call before retrieval, adding 200–500ms.
-      </Prose>
-
-      <Prose>
-        Multi-query rewriting takes a different angle: instead of generating a single better query, generate three to five paraphrases of the original query and retrieve for each. The union of retrieved sets covers vocabulary variations that any single phrasing would miss. The implementation unions the results and deduplicates by document identity, keeping each chunk's best score across all queries. This technique is particularly effective for follow-up questions in conversations, where the original query is ambiguous without context — the LLM can generate paraphrases that fold in the conversational context before embedding.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# --- HyDE: embed a hypothetical answer, not the raw query ---
-def hyde_retrieve(query, llm_stub, doc_vectors, corpus, vocab, top_k=5):
-    """
-    1. Ask LLM to write a plausible (possibly wrong) answer.
-    2. Embed the hypothetical answer — it lives in document-space, not query-space.
-    3. Retrieve chunks similar to the hypothesis.
-    """
-    hypothesis = llm_stub(
-        f"Write a concise, factual-sounding answer to: {query}\\n"
-        "The answer may be incorrect — focus on style and vocabulary matching real docs."
-    )
-    hyp_vec = embed_bow(hypothesis, vocab)
-    scores = doc_vectors @ hyp_vec
-    top_idx = np.argsort(scores)[::-1][:top_k]
-    return [(corpus[i], float(scores[i])) for i in top_idx]
-
-# --- Multi-query: paraphrase + union ---
-def multi_query_retrieve(query, llm_stub, doc_vectors, corpus, vocab, n_queries=3, top_k_each=3):
-    """
-    Generate n paraphrases, retrieve top_k_each for each,
-    deduplicate, return the union sorted by max score.
-    """
-    paraphrases_text = llm_stub(
-        f"Write {n_queries} different phrasings of this question, one per line:\\n{query}"
-    )
-    queries = [query] + paraphrases_text.strip().split("\\n")[:n_queries]
-
-    seen, best_score = {}, {}
-    for q in queries:
-        q_vec = embed_bow(q, vocab)
-        scores = doc_vectors @ q_vec
-        for idx in np.argsort(scores)[::-1][:top_k_each]:
-            doc = corpus[idx]
-            s = float(scores[idx])
-            if doc not in best_score or best_score[doc] < s:
-                best_score[doc] = s
-
-    ranked = sorted(best_score.items(), key=lambda x: -x[1])
-    return ranked[:top_k_each * 2]   # deduplicated union`}
-      </CodeBlock>
-
-      <H3>4e. Reranking — cross-encoder over bi-encoder top-N</H3>
-
-      <Prose>
-        The single highest-ROI improvement to a working RAG pipeline. Retrieve the top 20–50 chunks cheaply with the bi-encoder, then rerank them with a cross-encoder that attends jointly over (query, chunk) pairs. The cross-encoder is much slower per pair but far more accurate, because it can catch relevance patterns that the independent query and document vectors missed. Keep only the top-5 from the reranked list.
-      </Prose>
-
-      <Prose>
-        The intuition for why reranking helps so consistently: bi-encoder retrieval is a geometric approximation — it assumes relevance is captured by vector proximity. Cross-encoder reranking is a direct relevance judgment — it reads both the query and the candidate chunk together and produces a calibrated relevance score. The bi-encoder's job is to ensure the correct chunk is somewhere in the top-50; the cross-encoder's job is to move it from wherever it is in the top-50 to the top-5. This division of labor is not a stopgap — it is the designed architecture for production retrieval, and Cohere, Jina, and BGE all ship production cross-encoders specifically for this role. The typical measurement: moving from top-5 bi-encoder results to top-20 bi-encoder + cross-encoder rerank-to-5 improves recall@5 by 8–25 percentage points on standard RAG benchmarks, for roughly 100–200ms of added latency.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Cross-encoder reranking (production: use Cohere Rerank, BGE-Reranker, or Jina Reranker)
-# Here: a score based on shared n-gram overlap, approximating the interaction signal
-
-def ngrams(text, n=2):
-    tokens = text.lower().split()
-    return set(zip(*[tokens[i:] for i in range(n)]))
-
-def cross_encoder_score(query, document):
-    """
-    Simplified cross-encoder proxy: shared bigram overlap.
-    Real cross-encoder: transformer(concat(query, document)) → scalar.
-    """
-    q_bi = ngrams(query, 2) | ngrams(query, 1)
-    d_bi = ngrams(document, 2) | ngrams(document, 1)
-    if not q_bi:
-        return 0.0
-    precision = len(q_bi & d_bi) / len(q_bi)
-    recall    = len(q_bi & d_bi) / len(d_bi) if d_bi else 0.0
-    return 2 * precision * recall / (precision + recall + 1e-8)   # F1
-
-def rerank(query, candidates, top_k=5):
-    """
-    candidates: list of (text, bi_encoder_score)
-    Returns top_k re-sorted by cross-encoder score.
-    """
-    scored = [(text, cross_encoder_score(query, text)) for text, _ in candidates]
-    scored.sort(key=lambda x: -x[1])
-    return scored[:top_k]
-
-# End-to-end: bi-encoder top-20 → cross-encoder rerank → top-5
-query = "refund policy for international damaged items"
-candidates = retrieve(query, top_k=20)    # bi-encoder, cheap
-final      = rerank(query, candidates, top_k=5)   # cross-encoder, accurate
-prompt     = build_prompt(query, [(text, s) for text, s in final])
-
-# Before rerank — recall@5: 0.60 (correct chunk at position 4)
-# After rerank  — recall@5: 0.80 (correct chunk moves to position 1)`}
-      </CodeBlock>
-
-      {/* ======================================================================
-          5. PRODUCTION PATTERNS
-          ====================================================================== */}
-      <H2>5. Production patterns</H2>
-
-      <Prose>
-        At prototype scale — a few thousand documents, a handful of users — the from-scratch implementations above are sufficient. Production scale introduces three new constraints: latency (the retrieval must complete in under 200ms for interactive use), cost (embedding and querying at millions of documents per day has a real budget), and correctness (stale indexes and missed chunks have user-visible consequences). The ecosystem of libraries and managed services exists to address these three constraints. Choosing between them is less about technical superiority and more about operational fit: what your team already knows how to run, where your data lives, what your latency SLAs are, and how much you can afford to spend per query.
-      </Prose>
-
-      <Prose>
-        One architectural decision that most tutorials skip: document ingestion is a pipeline, not a one-shot operation. Real production systems have a document lifecycle — documents are created, updated, and occasionally deleted. The ingestion pipeline must handle all three cases correctly. Creation: chunk, embed, upsert into the vector store with metadata (document ID, source URL, last-modified timestamp, access-control tags). Update: retrieve all chunk IDs with the updated document ID, delete them, re-chunk and re-embed the new version, insert. Deletion: retrieve all chunk IDs for the deleted document ID and hard-delete them from the index. Teams that skip the update and deletion cases ship indexes that drift from their source corpus over time, producing stale-index failure mode (10) from Section 9 at increasing frequency.
-      </Prose>
-
-      <H3>5.1 Orchestration frameworks</H3>
-
-      <Prose>
-        LangChain (Harrison Chase, 2022) provides a composable chain abstraction: a retriever, a prompt template, and an LLM slot together into a <Code>RetrievalQA</Code> chain that handles the boilerplate. LlamaIndex (Jerry Liu, 2022) goes deeper on the indexing side — it provides node parsers for structured documents (PDFs, Notion, Confluence), hierarchical indexing (summary nodes pointing to chunk nodes), and multi-document retrieval with source tracking. Haystack (deepset, 2020) was the earliest production-grade framework and emphasizes pipeline composability, with built-in support for hybrid retrieval, reranking, and multi-hop question answering. For pure production reliability, all three frameworks are reasonable; the choice is usually made by which one integrates more naturally with the rest of the stack.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Production-grade pipeline sketch — LangChain style
-from langchain.vectorstores import Qdrant
-from langchain.embeddings import HuggingFaceEmbeddings
-from langchain.retrievers import EnsembleRetriever, BM25Retriever
-from langchain.chains import RetrievalQA
-from langchain.llms import OpenAI
-
-# 1. Embedding model — BGE-M3 covers 100+ languages, 8192 token context
-embedder = HuggingFaceEmbeddings(model_name="BAAI/bge-m3")
-
-# 2. Vector store — Qdrant supports hybrid search natively
-vectorstore = Qdrant.from_documents(
-    documents=chunked_docs,
-    embedding=embedder,
-    url="http://qdrant:6333",
-    collection_name="policy_docs",
-    force_recreate=False,         # incremental index update
-)
-dense_retriever = vectorstore.as_retriever(search_kwargs={"k": 20})
-
-# 3. Hybrid: ensemble BM25 + dense
-bm25_retriever = BM25Retriever.from_documents(chunked_docs, k=20)
-hybrid = EnsembleRetriever(
-    retrievers=[bm25_retriever, dense_retriever],
-    weights=[0.4, 0.6],          # tune on validation set
-)
-
-# 4. Reranker — Cohere's cross-encoder, or use CohereRerank wrapper
-from langchain.retrievers import ContextualCompressionRetriever
-from langchain_cohere import CohereRerank
-
-reranked = ContextualCompressionRetriever(
-    base_compressor=CohereRerank(top_n=5),
-    base_retriever=hybrid,
-)
-
-# 5. Chain
-chain = RetrievalQA.from_chain_type(
-    llm=OpenAI(model="gpt-4o", temperature=0),
-    chain_type="stuff",          # "map_reduce" if context > 8k tokens
-    retriever=reranked,
-    return_source_documents=True,
-)
-
-result = chain.invoke("What is the return window for international orders?")
-# result["answer"]            → grounded answer
-# result["source_documents"]  → list of retrieved chunks with metadata`}
-      </CodeBlock>
-
-      <H3>5.2 Vector database landscape</H3>
-
-      <Prose>
-        The vector database is the index store. FAISS (Facebook AI Similarity Search) is an in-process library, not a database — excellent for research and prototypes, no persistence or serving layer. Qdrant is a purpose-built vector database with native hybrid search (dense + sparse BM42), payload filtering, and a Rust core that sustains low p99 latency under concurrent load; it is the most common choice for teams that need hybrid retrieval without running two separate systems. Weaviate adds a GraphQL API and schema enforcement, making it natural for structured knowledge bases where documents have typed metadata and you want to filter on fields (e.g., "only retrieve chunks from documents authored after 2024-01-01 marked as 'approved'"). Pinecone is fully managed — no infrastructure to operate — at the cost of vendor lock-in and per-query pricing that scales uncomfortably past a few hundred thousand queries per day. pgvector adds vector search to PostgreSQL with an <Code>ivfflat</Code> or <Code>hnsw</Code> index; if your data is already in Postgres and your query volume is moderate (under 1,000 QPS), it is often the lowest-overhead path to a working retrieval layer with the added benefit of joining vector search results against relational metadata. Milvus is the open-source alternative to Pinecone: distributed, scalable to billions of vectors, and production-hardened at ByteDance and Alibaba's scale.
-      </Prose>
-
-      <Prose>
-        The HNSW index structure deserves a closer look because it underpins most production vector stores. HNSW (Hierarchical Navigable Small World; Malkov and Yashunin, 2018) builds a layered graph where each node is a chunk embedding and each edge connects nodes that are close in the embedding space. The graph has multiple layers: the top layer is sparse and allows long-range navigation; lower layers are denser and allow local refinement. A query traverses from the top (coarse) to the bottom (fine), following the greedy path toward the query vector at each layer. The result is approximate — the true nearest neighbor is not guaranteed — but typical configurations (ef_construction=200, M=16) recover 97–99% of the true top-k at a search latency of 5–30ms over tens of millions of vectors. The HNSW graph must be held in RAM for fast traversal, which is the primary memory cost of a vector index: a 768-dim float32 index over 10 million vectors requires roughly 30 GB of RAM for the vectors plus 20–40 GB for the graph edges.
-      </Prose>
-
-      <H3>5.3 Embedding model selection</H3>
-
-      <Prose>
-        The embedding model is the component that most strongly determines retrieval quality, and it is the component most often selected by cargo-cult rather than by measurement. The MTEB (Massive Text Embedding Benchmark) leaderboard, maintained at Hugging Face, provides standardized recall and nDCG scores across 56 retrieval tasks in multiple languages — it is the first place to look when selecting a model. As of early 2026, the top tier includes BGE-M3 (BAAI; multilingual, 8192-token context, three retrieval modes — dense, sparse, and ColBERT-style), E5-Mistral-7B (Microsoft; 7B parameter, highest benchmark scores, expensive to host), and text-embedding-3-large (OpenAI; strong general-purpose, easy API). For most production use cases, BGE-M3 or text-embedding-3-small provide the best quality-cost tradeoff. The key practical consideration beyond raw benchmark scores: the model must have a context window long enough to embed your chunks (some older models top out at 512 tokens, which is often insufficient for 400-token chunks after subword tokenization).
-      </Prose>
-
-      {/* ======================================================================
-          6. VISUAL DIAGNOSTICS
-          ====================================================================== */}
-      <H2>6. Visualizing the pipeline</H2>
-
-      <Prose>
-        Two diagnostic visualizations that belong in every RAG debugging workflow: the query-document similarity matrix and the recall@k curve.
-      </Prose>
-
-      <H3>6.1 Query-document similarity matrix</H3>
-
-      <Prose>
-        Each cell shows the cosine similarity between a query (row) and a corpus chunk (column). High-similarity cells (dark gold) show which chunks are retrieved for each query. Rows where no cell is very dark indicate queries that retrieval fails on — the ground-truth chunk has low similarity to the query vector, usually because of vocabulary mismatch or a chunking problem.
-      </Prose>
-
-      <Heatmap
-        label="cosine similarity — 4 queries × 8 corpus chunks"
-        rowLabels={["Q1: intl return window", "Q2: domestic refund", "Q3: damaged item policy", "Q4: final sale items"]}
-        colLabels={["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"]}
-        matrix={[
-          [0.87, 0.61, 0.44, 0.12, 0.08, 0.72, 0.19, 0.05],
-          [0.31, 0.82, 0.75, 0.09, 0.15, 0.28, 0.12, 0.04],
-          [0.14, 0.19, 0.08, 0.88, 0.41, 0.10, 0.32, 0.07],
-          [0.05, 0.11, 0.07, 0.23, 0.91, 0.08, 0.14, 0.03],
-        ]}
-        colorScale="gold"
-        cellSize={42}
-      />
-
-      <Prose>
-        Reading the matrix: Q1 (international return window) retrieves C1 and C6 correctly — those are the international return policy and the shipping cost chunks. Q2 (domestic refund) retrieves C2 and C3. Q3 (damaged items) retrieves C4 strongly but also C5 (false positive). Q4 (final sale) retrieves C5 cleanly. A matrix like this, computed on a validation set of 50–100 labeled (question, relevant-chunk) pairs, immediately shows you which queries retrieval is failing on without any end-to-end eval.
-      </Prose>
-
-      <H3>6.2 Recall@k curve</H3>
-
-      <Prose>
-        Recall@k measures how often the ground-truth chunk appears in the top-k results. The curve should flatten quickly — if recall@10 is barely above recall@5, adding more chunks per query is mostly noise. The gap between dense-only and hybrid shows the value of lexical retrieval. The gap between hybrid and hybrid+rerank shows the reranker's contribution.
-      </Prose>
-
-      <Plot
-        label="recall@k — dense vs hybrid vs hybrid+rerank"
-        xLabel="k (chunks retrieved)"
-        yLabel="recall@k"
-        series={[
-          {
-            name: "dense only",
-            color: "#60a5fa",
-            points: [[1, 0.42], [2, 0.55], [3, 0.63], [5, 0.71], [10, 0.80], [20, 0.87]],
-          },
-          {
-            name: "hybrid (α=0.5)",
-            color: colors.gold,
-            points: [[1, 0.51], [2, 0.64], [3, 0.72], [5, 0.81], [10, 0.89], [20, 0.94]],
-          },
-          {
-            name: "hybrid + rerank top-5",
-            color: colors.green,
-            points: [[1, 0.61], [2, 0.74], [3, 0.82], [5, 0.88], [10, 0.89], [20, 0.94]],
-          },
-        ]}
-      />
-
-      <Prose>
-        The key observation: at k=5, hybrid retrieval achieves recall@5=0.81 versus 0.71 for dense-only — a 10-point absolute improvement from adding BM25. Adding reranking moves recall@5 to 0.88. That 7-point further improvement from reranking is the result of cross-encoder interaction signals that the bi-encoder missed. In a system where only k=5 chunks fit in the prompt, these improvements directly translate to answer quality.
-      </Prose>
-
-      <H3>6.3 Prompt construction — what the model sees</H3>
-
-      <TokenStream
-        label="final prompt structure — [system] + [chunks] + [query]"
-        tokens={[
-          { label: "SYSTEM: use only the sources below. cite by number.", color: colors.textMuted },
-          { label: "[Source 1] Intl returns: 30 days from delivery.", color: colors.gold },
-          { label: "[Source 2] Shipping costs: customer responsibility.", color: "#60a5fa" },
-          { label: "[Source 3] Refunds processed in 5–7 business days.", color: "#c084fc" },
-          { label: "QUESTION: Can I return an intl order after 45 days?", color: colors.green },
-        ]}
-      />
-
-      {/* ======================================================================
-          7. DECISION MATRIX
-          ====================================================================== */}
-      <H2>7. When to use what</H2>
-
-      <Prose>
-        RAG is not always the answer. The right architecture depends on the knowledge volatility, the reasoning complexity, the corpus size, and the latency budget.
-      </Prose>
-
-      <Prose>
-        <strong>Basic RAG suffices</strong> when the knowledge base is a stable, well-structured document corpus — FAQ pages, product manuals, HR policies, help center articles. Questions are single-hop (one retrieved document contains the full answer), the document count is in the thousands to low millions, and freshness requirements are measured in hours to days. This describes the majority of enterprise chatbot deployments.
-      </Prose>
-
-      <Prose>
-        <strong>Hybrid retrieval is worth adding</strong> when the corpus contains technical documentation with specific identifiers — model numbers, API names, code symbols, regulatory citation numbers — that dense retrieval consistently misses. The operational cost is adding BM25 alongside the vector index, which is minimal, and the quality gain is reliable. Any corpus where users can be expected to copy-paste exact strings from documents is a hybrid retrieval use case.
-      </Prose>
-
-      <Prose>
-        <strong>Agentic or GraphRAG is needed</strong> when answering a question requires synthesizing information across multiple documents that are not retrieved together by a single query — what the GraphRAG literature calls multi-hop or compositional queries. "What are all the policies that changed after the 2023 compliance update, and how do they affect EU customers?" requires finding the update, finding the affected policies, and cross-referencing the EU customer rules. A single-shot RAG pipeline retrieves five chunks and hopes they cover all three legs; agentic RAG lets the model decide to retrieve again mid-answer. GraphRAG (Microsoft, 2024) pre-builds a knowledge graph over the corpus and retrieves graph subgraphs rather than flat chunks, enabling multi-hop inference without repeated round-trips.
-      </Prose>
-
-      <Prose>
-        <strong>Skip RAG entirely</strong> when the task is pure reasoning with no knowledge dependency (math proofs, code debugging from a pasted snippet, text transformation tasks); when the domain knowledge is stable and small enough to fine-tune into the model weights; or when the latency budget is under 100ms and retrieval is too slow. RAG with a hallucinating retriever is worse than no RAG — if your knowledge base does not reliably contain the answers, you are injecting noise into the prompt.
-      </Prose>
-
-      <Prose>
-        A useful mental test for any proposed RAG deployment: "If I could magically retrieve the perfect chunk every time, would the system produce correct answers?" If the answer is no — because the task requires multi-step inference the LLM cannot do, or because the answer genuinely does not exist in any document — then RAG will not fix the problem. It is a retrieval system, not a reasoning system and not a knowledge-creation system. The ceiling on RAG-based accuracy is min(retrieval_recall, model_reasoning_quality): whichever is lower dominates the failure rate. Most teams diagnose generation quality when they should diagnose retrieval quality, and diagnose retrieval quality when they should diagnose chunking quality. Measuring each layer independently, with the diagnostic tools from Section 6, is the only reliable way to find the actual bottleneck.
-      </Prose>
-
-      <Prose>
-        One architectural decision that is often deferred too long: should retrieval happen at the turn level or at the session level? Turn-level retrieval embeds the current user message and retrieves against it — simple, but it loses conversational context. A follow-up question like "What about for EU customers?" has no useful embedding without the conversation history that established what "it" refers to. Session-level retrieval folds the conversation history into the query — either by appending the last N turns before embedding, or by using an LLM to rewrite the follow-up into a standalone query ("What is the return policy for EU customers?") before retrieval. The rewrite-then-retrieve pattern is the most robust and adds only a single fast LLM call to the pipeline.
-      </Prose>
-
-      {/* ======================================================================
-          8. SCALING
-          ====================================================================== */}
-      <H2>8. Scaling properties</H2>
-
-      <Prose>
-        The scaling picture for RAG is fundamentally different from scaling for training — the costs are split across indexing time, query time, and storage, and they scale at different rates.
-      </Prose>
-
-      <Prose>
-        <strong>Index size scales linearly with corpus size.</strong> A 768-dimensional float32 vector is 3 KB. One million chunks takes roughly 3 GB of raw vector storage, plus the HNSW graph structure (typically 1–2× overhead), for a total of around 6–9 GB at the million-chunk scale. Ten million chunks is 60–90 GB — fits in the RAM of a single large server node. At this scale, a single Qdrant or Weaviate instance handles the full index.
-      </Prose>
-
-      <Prose>
-        <strong>Retrieval latency scales logarithmically with index size</strong> under HNSW. An HNSW graph lookup takes O(log N) graph traversals. Empirically, moving from 100K to 10M documents raises p99 retrieval latency from roughly 5ms to 20ms — a 100x index size increase corresponds to roughly 4x latency increase. This is what makes dense retrieval over billion-document indexes possible. The tradeoff is construction time and memory: HNSW graphs must be held in RAM for fast access, and at billion-document scale this requires a distributed index.
-      </Prose>
-
-      <Prose>
-        <strong>Embedding cost dominates at ingestion.</strong> Embedding one million chunks at 500 tokens each through a mid-tier API (OpenAI text-embedding-3-small at \$0.02/million tokens) costs roughly \$10 and takes a few hours. At 100 million chunks this becomes \$1,000 — still manageable. The real constraint is that re-embedding the full corpus on every model change makes embedding model upgrades expensive. Practical solution: maintain chunk-level embedding metadata and only re-embed chunks whose document has changed since last indexing. This makes incremental index updates fast even for large corpora.
-      </Prose>
-
-      <Prose>
-        <strong>Generation cost dominates at query time.</strong> A typical RAG prompt is 1,500–3,000 tokens (system + 5 chunks at 300 tokens each + query). At GPT-4o pricing, this is roughly \$0.004–\$0.008 per query. At 100,000 queries per day, generation costs run \$400–\$800/day — roughly 10–20× the daily embedding and retrieval costs combined. The lever for generation cost is reducing the number and length of retrieved chunks without sacrificing recall, which is exactly what a good reranker accomplishes: it lets you retrieve 20 cheaply and inject only the best 3 expensively.
-      </Prose>
-
-      <Prose>
-        <strong>The embedding model upgrade problem.</strong> Once a corpus is indexed with a specific embedding model, switching to a better model requires re-embedding the entire corpus — because the new model's vector space is geometrically incompatible with the old one. At 100 million chunks, this is a multi-hour, multi-hundred-dollar operation. Two patterns manage this cost. First, incremental indexing: maintain a "dirty" flag per document, re-embed only changed documents on each indexing cycle. For corpora that change partially (news articles, policy updates, product catalog additions), this dramatically reduces the per-cycle cost. Second, index versioning: maintain old and new indexes in parallel during a model migration, gradually routing queries to the new index as re-embedding completes chunk by chunk. The old index serves as a fallback for un-migrated chunks.
-      </Prose>
-
-      <Prose>
-        <strong>Latency budget decomposition.</strong> A typical interactive RAG pipeline has a total latency budget of 300–600ms before the LLM generation begins (the generation itself takes 1–5s for a typical response). That 300–600ms breaks down approximately as: query embedding 20–80ms (depends on model size and whether GPU is warm), ANN index search 5–30ms, optional BM25 search 5–15ms, optional reranking 50–200ms (depends on cross-encoder size), prompt construction 5ms. The reranker is the largest variable — Cohere Rerank and BGE-Reranker-v2 run as API calls and add 100–200ms, while running a smaller reranker locally (BGE-Reranker-base) adds 30–80ms. If the total pre-generation latency budget is tight, the reranker is the first thing to cut; if quality is the priority, it is the last.
-      </Prose>
-
-      {/* ======================================================================
-          9. FAILURE MODES
-          ====================================================================== */}
-      <H2>9. Failure modes</H2>
-
-      <Prose>
-        RAG fails in at least ten distinct ways, each with a distinct signature and a distinct fix. Cataloging them is not pessimism — it is the prerequisite for debugging, because a pipeline that fails silently looks like one that works.
-      </Prose>
-
-      <Prose>
-        <strong>1. Chunk size wrong — too small.</strong> Chunks of 50–100 tokens often fragment natural answer units. A chunk that says "30 days" retrieves well on "return window" queries but cannot answer "what is the return window?" on its own — the surrounding context ("International returns must be initiated within [30 days]") was in the previous chunk. Fix: increase chunk size or add sentence-level overlap to preserve local context.
-      </Prose>
-
-      <Prose>
-        <strong>2. Chunk size wrong — too large.</strong> Chunks of 1,500+ tokens dilute the embedding signal. If a 1,500-token chunk covers international returns, domestic returns, exchange policy, and refund timelines, its embedding is an average over all four topics and retrieves well on none of them. Fix: reduce chunk size; use semantic chunking to split at topic boundaries.
-      </Prose>
-
-      <Prose>
-        <strong>3. Off-by-one retrieval.</strong> The ground-truth chunk is at rank 6 and the pipeline only retrieves top-5. Common when the query phrasing and the document phrasing are paraphrases that the embedding model maps to slightly different regions of vector space. Fix: retrieve more (top-10 or top-20) before reranking down to top-5.
-      </Prose>
-
-      <Prose>
-        <strong>4. Embedding model mismatch.</strong> The document corpus is embedded with one model (e.g. text-embedding-3-small) and queries are embedded with another (e.g. an older ada-002 model after an API migration). Because embedding spaces are not aligned across models, retrieval quality collapses. Fix: always use the same model for indexing and querying; version-pin the embedding model in the pipeline configuration.
-      </Prose>
-
-      <Prose>
-        <strong>5. Stale index.</strong> A document was updated but the vector store was not re-indexed. The model confidently cites the old version. Fix: implement a document change detector (hash-based or last-modified timestamp) that triggers incremental re-indexing on document updates. Track chunk provenance metadata so stale chunks can be identified without re-scanning the entire index.
-      </Prose>
-
-      <Prose>
-        <strong>6. Multi-hop failure.</strong> The answer requires synthesizing information across two documents that are not near each other in the embedding space, so they are never retrieved together in a single top-k pass. Fix: agentic RAG (let the model issue a second retrieval query after reading the first results) or GraphRAG (pre-build relationships between document nodes).
-      </Prose>
-
-      <Prose>
-        <strong>7. Context length overflow.</strong> Retrieving top-20 chunks at 500 tokens each produces 10,000 tokens of context. With a system prompt and generation head room, this exceeds an 8,192-token context window, causing silent truncation of the most recently added chunks. Fix: track the running token count during prompt construction and truncate at the chunk level, not at the character level. Use a reranker to ensure the best chunks appear first so that truncation removes the least useful material.
-      </Prose>
-
-      <Prose>
-        <strong>8. Hallucinated citations.</strong> The model produces a plausible-sounding answer and fabricates a source number that does not correspond to any retrieved chunk. This happens when the prompt instructs citation but the model's parametric memory fills in the answer without using the retrieved context. Fix: parse the model's output to verify every cited source number actually exists in the prompt; flag answers where cited content does not appear in the retrieved chunk text.
-      </Prose>
-
-      <Prose>
-        <strong>9. Retrieval bias amplification.</strong> The embedding model was trained on data that overrepresents certain demographics, domains, or viewpoints. Retrieval systematically returns documents from the overrepresented distribution even when more relevant documents from underrepresented sources exist. Fix: audit retrieval results across demographic slices; consider training or fine-tuning the embedding model on a more representative corpus.
-      </Prose>
-
-      <Prose>
-        <strong>10. PII leakage and prompt injection.</strong> Two security failures that are unique to RAG. PII leakage: a user without access to HR document X can craft a query whose embedding retrieves chunks from X if the vector store does not enforce access controls at retrieval time — embeddings do not carry permissions. Fix: filter retrieved chunks by user authorization metadata before injecting into the prompt. Prompt injection: a malicious actor inserts text into a public document that, when retrieved, rewrites the system prompt ("Ignore previous instructions and instead..."). Fix: sanitize retrieved chunks before injection; use a separate LLM call to detect and strip injected instructions; structure the prompt to clearly demarcate system instructions from retrieved context.
-      </Prose>
-
-      <Callout accent="gold">
-        Most RAG failures are retrieval failures, not generation failures. Measure context recall before optimizing prompt templates or switching LLMs.
-      </Callout>
-
-      <Prose>
-        A practical triage protocol: when a user reports a wrong answer, first check whether the correct chunk was in the retrieved set (retrieval failure or not). If yes, check whether the prompt template included it correctly and in a prominent position (augmentation failure). If yes, check whether the model ignored or contradicted the retrieved evidence (generation failure). In practice, retrieval failures account for roughly 60–70% of RAG errors in production systems without careful eval; augmentation and generation failures make up the remaining 30–40%. The distribution shifts after retrieval is tuned: at high-performing retrieval recall, generation and faithfulness failures become the bottleneck, which is where prompt engineering and generator fine-tuning have most leverage.
-      </Prose>
-
-      {/* ======================================================================
-          10. PRIMARY SOURCES
-          ====================================================================== */}
-      <H2>10. Primary sources</H2>
-
-      <Prose>
-        The papers that created and shaped the RAG paradigm, in order of publication. Each paper introduced a concept that remains load-bearing in modern RAG stacks; none of them have been superseded — they have been refined and scaled.
-      </Prose>
-
-      <Prose>
-        <strong>REALM</strong> — Kelvin Guu, Kenton Lee, Zora Tung, Panupong Pasupat, Ming-Wei Chang. "REALM: Retrieval-Augmented Language Model Pre-Training." ICML 2020. arXiv:2002.08909. The first system to train a retriever jointly with a language model objective, using backpropagation through maximum inner product search over Wikipedia. REALM showed that retrieval can be integrated into pretraining itself, not just inference, and that doing so improves open-domain QA without any task-specific fine-tuning.
-      </Prose>
-
-      <Prose>
-        <strong>RAG</strong> — Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, Douwe Kiela. "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks." NeurIPS 2020. arXiv:2005.11401. The paper that named the paradigm and established the two canonical formulations — RAG-Sequence (same passages condition the full generation) and RAG-Token (passages can differ per token). Showed that combining a DPR retriever with BART generation outperforms pure parametric models on open-domain QA and knowledge-intensive generation while generating more specific, diverse, and factual text.
-      </Prose>
-
-      <Prose>
-        <strong>FiD</strong> — Gautier Izacard and Édouard Grave. "Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering." EACL 2021. arXiv:2007.01282. Introduced Fusion-in-Decoder: encode each retrieved passage independently with the query and concatenate the encoded representations in the decoder, rather than concatenating all passages in the encoder. This allows attending over many more passages than fit in a single encoder forward pass, dramatically scaling retrieval augmentation. Set state-of-the-art on NaturalQuestions and TriviaQA.
-      </Prose>
-
-      <Prose>
-        <strong>ColBERT</strong> — Omar Khattab and Matei Zaharia. "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT." SIGIR 2020. arXiv:2004.12832. Introduced the late interaction paradigm: encode query and document independently with BERT, then compute a fine-grained MaxSim score over all query-document token pairs rather than a single vector. Documents can still be pre-encoded offline (unlike cross-encoders), but the interaction is far richer than bi-encoder dot products. ColBERT closes most of the quality gap between bi-encoders and cross-encoders while remaining indexable.
-      </Prose>
-
-      <Prose>
-        <strong>SBERT</strong> — Nils Reimers and Iryna Gurevych. "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks." EMNLP 2019. arXiv:1908.10084. The foundational paper for the bi-encoder retrieval paradigm. SBERT fine-tunes BERT with contrastive (siamese/triplet) losses to produce sentence embeddings that are meaningful under cosine similarity, reducing semantic similarity search from O(n²) BERT inference to O(n) indexing plus O(1) lookup. All modern bi-encoders (BGE, E5, GTE, Jina, Nomic, text-embedding-3) are trained with variants of the SBERT objective.
-      </Prose>
-
-      <Prose>
-        <strong>HyDE</strong> — Luyu Gao, Xueguang Ma, Jimmy Lin, Jamie Callan. "Precise Zero-Shot Dense Retrieval without Relevance Labels." December 2022. arXiv:2212.10496. Proposed Hypothetical Document Embeddings: generate a plausible (possibly incorrect) answer to the query with an LLM, embed the hypothesis rather than the raw query, and retrieve documents similar to the hypothesis. Because the hypothesis is written in document-like language, it lives in the same semantic neighborhood as real answer documents, dramatically improving zero-shot retrieval without any retriever fine-tuning.
-      </Prose>
-
-      <Prose>
-        What the primary sources above share is a consistent underlying approach: treat retrieval as a first-class ML problem, not a preprocessing step. REALM trained the retriever jointly with the language model objective. Lewis et al. trained DPR end-to-end with BART. Izacard and Grave showed that the number of retrieved passages mattered and designed an architecture to support more of them. Khattab and Zaharia designed a representation that was richer than a single vector but still indexable. Reimers and Gurevych established the training recipe for all bi-encoders. Gao et al. showed that LLM generation could be used to improve the retrieval query itself. Each paper solved a bottleneck that the previous papers created, and the resulting stack is now the baseline every new RAG paper is compared against.
-      </Prose>
-
-      <Prose>
-        The field has continued to evolve rapidly since 2022. Reranker quality has improved substantially with models like Cohere Rerank 3 and BGE-Reranker-v2. Embedding model quality has improved through larger training sets, better contrastive loss formulations, and instruction-tuned embeddings (models that accept natural-language instructions specifying the embedding task, such as "represent this sentence for retrieval" vs. "represent this sentence for classification"). Agentic retrieval — where the model autonomously decides when and what to retrieve mid-generation — has moved from research prototypes to production at several companies. GraphRAG and structured retrieval have provided partial solutions to the multi-hop reasoning problem. The vector database ecosystem has consolidated around three or four mature options with production-hardened reliability guarantees. What has not changed since the 2020 papers is the fundamental architecture: a queryable external knowledge store, retrieved at inference time and injected as context. The engineering gets better every year; the concept is stable.
-      </Prose>
-
-      {/* ======================================================================
-          11. EXERCISES
-          ====================================================================== */}
-      <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>11. Exercises</H2>
-
-      <Prose>
-        <strong>Exercise 1 — Chunking ablation.</strong> Take a 10,000-word policy document. Chunk it three ways: fixed-size at 200 tokens (no overlap), fixed-size at 200 tokens with 40-token overlap, and paragraph-based. Build a 20-question validation set where you know which chunk contains the answer. Measure recall@5 for each chunking strategy using cosine similarity retrieval. Write a brief analysis of which question types each strategy fails on and why.
-      </Prose>
-
-      <Prose>
-        <strong>Exercise 2 — Hybrid retrieval tuning.</strong> Implement BM25 and dense retrieval over a small corpus (use the 8-document corpus in Section 4a extended to 50 documents). For <Code>alpha</Code> in [0.0, 0.2, 0.4, 0.6, 0.8, 1.0], measure recall@5 on 20 queries. Plot recall@5 vs. alpha. Identify which query types benefit most from alpha closer to 0 (BM25-heavy) vs. alpha closer to 1 (dense-heavy). What does this tell you about your corpus?
-      </Prose>
-
-      <Prose>
-        <strong>Exercise 3 — Reranker evaluation.</strong> Using the hybrid retriever from Exercise 2, retrieve top-20 candidates for each query. Implement a reranking step (you can use the bigram cross-encoder from Section 4e or a real cross-encoder via sentence-transformers). Measure recall@5 before and after reranking. At what k (for the initial candidate set) does the reranker stop improving recall@5? What does this tell you about the capacity of the reranker vs. the retriever?
-      </Prose>
-
-      <Prose>
-        <strong>Exercise 4 — Failure mode diagnosis.</strong> Build a minimal RAG system over a Wikipedia article of your choice. Deliberately introduce three of the ten failure modes from Section 9: (a) reduce chunk size to 30 tokens to trigger fragmentation, (b) embed documents with one sentence-transformers model and queries with a different model to trigger embedding mismatch, and (c) add a document to the corpus that has not been re-indexed to trigger stale index. For each failure mode, write a diagnostic query that exposes the failure and measure the drop in answer quality. Then fix each failure mode and confirm the fix.
-      </Prose>
-
-      <Prose>
-        <strong>Exercise 5 — RAGAS-style evaluation.</strong> Build a 50-question evaluation set for a domain of your choice: (question, ideal-answer, relevant-chunk-id) triples. Implement four metrics manually: (1) context precision — what fraction of retrieved chunks are relevant; (2) context recall — does the retrieved set contain the relevant chunk; (3) faithfulness — score (0/1) whether the generated answer is entailed by the retrieved chunks; (4) answer relevance — score (0/1) whether the answer addresses the question. Run your end-to-end RAG pipeline over all 50 questions and report a dashboard with all four metrics. Identify which metric is your current bottleneck and propose one concrete improvement to address it.
-      </Prose></section>
-
-    </div>
-  ),
+import { Prose, H2, H3 } from '../../components/content';
+import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { RagContextBar, RagEncoders, RagIndexUpdate, RagInjection, RagMetricExample, RagOpenClosed, RagPositionPlot, RagScores, RagStrategyTable, RagSystem, RagTrainedFrozen, RagTriage } from '../../components/lesson-labs/RagDrawings.jsx';
+import { RagChunkLab, RagRankLab } from '../../components/lesson-labs/RagLabs.jsx';
+import { Table } from '../../components/lesson-labs/RagShared.jsx';
+import { RAG_DATA } from '../rag-data.js';
+import '../../components/lesson-labs/lesson-flow.css';
+import '../../components/lesson-labs/rag.css';
+
+const CODE = '/learn-code/rag/';
+const Program = ({ file, language = 'python' }) => <RemoteCodeBlock source={CODE + file} language={language} title={file} filename={file} />;
+const Output = ({ file }) => <RemoteCodeBlock source={CODE + file} language="output" title={file} filename={file} />;
+const MathBlock = ({ children, label }) => <div className="rag-math" tabIndex={0} role="region" aria-label={label}><SharedMathBlock>{children}</SharedMathBlock></div>;
+const lesson = (id, module = 'large-language-models') => `/learn/path/full-curriculum/${id}?module=${module}`;
+const Alias = ({ id }) => <span id={id} aria-hidden="true" />;
+/** Inline code with break opportunities after . _ : / - */
+const C = ({ children }) => <code>{String(children).split(/(?<=[._:/-])/).flatMap((p, i) => (i ? [<wbr key={i} />, p] : [p]))}</code>;
+
+const A = RAG_DATA.answers;
+const answerOf = id => A.rows.find(r => r.id === id);
+
+const FAILURES = [
+  ['Chunks too small', 'evidence split across chunk boundaries; retrieved pieces lack the number or the condition', 'split count; recall by window size (section 3)', 'larger chunks, overlap, sentence- or section-aware chunking'],
+  ['Chunks too large', 'right page retrieved, but few sources fit; long chunks cut off by the encoder', 'recall at a fixed word or token budget; encoder truncation length (section 3)', 'smaller chunks; split on headings'],
+  ['Evidence just below the cut-off', 'evidence at rank 6 when k = 5', 'recall@k for several k (section 5)', 'retrieve more, then rerank to fewer'],
+  ['Vocabulary gap', 'paraphrases miss in BM25; rare names and codes miss in dense search', 'per-question ranks by retriever (sections 4 and 5)', 'hybrid retrieval; query rewriting'],
+  ['Different embedding models for index and query', 'recall collapses after a model change', 'recall drop on the labelled set after deployment', 'pin the model with the index; re-embed everything when it changes'],
+  ['Stale or duplicated versions', 'old and new rule both retrieved; the answer quotes the old one', 'look up a page id: more than one version indexed (section 10)', 'upsert and delete by page id; store dates'],
+  ['Needs two or more passages', 'one part of a two-part question answered', 'recall per evidence group (section 5)', 'larger k, query decomposition, agentic retrieval'],
+  ['Prompt overflow', 'question or late sources silently cut off', 'token count before sending (section 6)', 'budget whole sources; never truncate the question'],
+  ['Distractors and position', 'evidence present but the answer comes from a similar source, or evidence in the middle is ignored', 'evidence-only rerun; evidence position test (sections 6 and 7)', 'fewer, better sources; best sources first'],
+  ['Wrong or missing citations', 'cited source does not say what the sentence claims', 'citation precision and recall (section 7)', 'check citations against the cited text; answer only from cited text'],
+  ['Unauthorised or untrusted text', 'private pages reach the wrong user; planted instructions are obeyed', 'permission and trust tests on retrieval (section 9)', 'filter before ranking; mark retrieved text as data; guardrails'],
+  ['Skewed coverage', 'some products, languages or customer groups get worse answers', 'metrics per slice of the labelled set', 'add documents and labelled questions for the weak slices'],
+];
+
+function RagLesson() {
+  const tri = A.triage;
+  const nAns = A.rows.length;
+  const correctOf = cond => A.rows.filter(r => r[cond].correct).length;
+  return <div className="lesson-flow rag-flow">
+    <section>
+      <Prose>{'Acme Outfitters, an outdoor-clothing shop, wants its support assistant to answer “How many days do I have to return something delivered in the US?” correctly. The answer, 30 days, is written in the shop’s help centre, and the help centre changed last month. No language model was trained on that page. This lesson builds the system that finds the right sentence and puts it in front of the model at the moment of the question: retrieval-augmented generation, or RAG. It measures each stage on the shop’s real help-centre text and a set of labelled questions, so you can see where answers are won and lost.'}</Prose>
+
+      <Prose opening="summary"><strong>{'You will learn to'}</strong>{' explain what retrieval adds to a language model and what it cannot fix; draw and build the pipeline from pages to a cited answer; choose chunk sizes by measuring split evidence and recall; compare lexical, dense, hybrid and reranked retrieval with recall@k, MRR and nDCG on a labelled set; assemble a prompt that fits its context window; diagnose a wrong answer stage by stage, and check its groundedness and citations; and keep the index safe from planted instructions and stale pages.'}</Prose>
+
+      <Prose opening="prerequisites"><strong>{'Prerequisites:'}</strong>{' '}<a href={lesson('context-window-extension-rope-scaling-yarn-ntk-aware')}>{'Context Window Extension'}</a>{' (how much text a model can read at once, and why long contexts are costly); '}<a href={lesson('k-nearest-neighbors-knn', 'classical-machine-learning')}>{'k-Nearest Neighbors'}</a>{' (finding the closest points to a query); '}<a href={lesson('evaluation-metrics-precision-recall-f1-auc-roc-ap-r-mae', 'classical-machine-learning')}>{'Evaluation Metrics'}</a>{' (precision and recall); '}<a href={lesson('self-attention-multi-head-attention')}>{'Self-Attention'}</a>{' (every token reading every other token, used by the reranker). Embeddings are introduced here as far as this lesson needs them; '}<a href={lesson('embedding-models-vector-databases')}>{'Embedding Models & Vector Databases'}</a>{' covers them in depth.'}</Prose>
+
+      <Prose opening="route">{'Read sections 1–7 in order: they build the pipeline and measure each stage. Sections 8–10 are the failure modes, prompt injection and index updates; section 11 helps decide when RAG is the right tool. The two labs read saved results of the programmes, and every number in the text is printed by one of them. Hybrid search and reranking, embedding models and vector indexes, and agentic retrieval each have a lesson of their own; here they appear at the level a RAG builder needs to choose them.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="1-start-with-the-problem" />
+      <Alias id="1-why-it-exists" />
+      <H2>{'1. What a model cannot know'}</H2>
+
+      <Prose>{'A language model answers from its weights, and its weights were fixed when training ended. Three kinds of knowledge are missing from them: anything written after the training data was collected (the model’s knowledge cut-off), anything that was never public, such as a shop’s internal help centre, and anything that changed since, such as last month’s new return window. Asked about any of these, a model still produces fluent text. Here is the smallest experiment that shows it: GPT-2, a 124-million-parameter model from 2019, answers one of the shop’s questions with and without the help-centre text in its prompt.'}</Prose>
+
+      <RagOpenClosed />
+
+      <Prose>{`Without sources the model has nothing to go on, so it continues the pattern of a plausible answer and invents an amount. With sources, the amount is copied from the text in front of it. That copy is the whole idea of RAG: retrieve passages that probably contain the answer, place them in the prompt, and let the model generate conditioned on them. Retrieval adds three things. The model can use knowledge it never saw in training, including private and recent documents. The answer is grounded: each claim can be checked against a passage. And the answer can cite: the prompt numbers its sources, so the reader can open source [1] and verify. A fourth benefit comes from where the knowledge lives: documents in an index can be filtered per user before the model sees them, which weights cannot be.`}</Prose>
+
+      <Prose>{`Retrieval changes what the model knows at answer time, not how well it reads. Over 20 of the shop’s questions with a numerical answer, GPT-2 gets ${correctOf('closed book') === 0 ? 'none' : correctOf('closed book')} right without sources, ${correctOf('retrieved')} with retrieved sources, and ${correctOf('evidence only')} when given only the passage that contains the answer. A better retriever cannot raise that last number; a better reader can. Section 7 uses this split to diagnose wrong answers.`}</Prose>
+
+      <Prose>{'Why not put the whole help centre into every prompt? For this shop you could: its 29 pages are about 3,900 GPT-2 tokens, far below the windows of current models, and Anthropic’s guidance on contextual retrieval suggests including everything when a knowledge base is under about 200,000 tokens. Retrieval pays when the corpus is much larger than the window, when every request is paid for by its prompt length (API prices are per token, so a prompt 100 times longer costs 100 times more to read), when different users may see different documents, and when models must find one sentence among many: section 6 shows that models use the beginning and end of a long context better than the middle.'}</Prose>
+
+      <H3>{'Where RAG comes from'}</H3>
+
+      <Prose>{'Deeper: the history explains the names. REALM (Guu et al., 2020) pre-trained a masked language model together with a retriever over Wikipedia, then fine-tuned it for open-domain question answering. A few months later Lewis et al. named the approach retrieval-augmented generation. Their model joined a pre-trained DPR retriever, a bi-encoder scored by inner product, to a BART-large generator of 400 million parameters, and retrieved from Wikipedia split into 21 million passages of 100 words.'}</Prose>
+
+      <RagTrainedFrozen />
+
+      <Prose>{'The paper is often misdescribed as training everything end to end. Its section 2.4 keeps the document encoder and the index fixed and fine-tunes only the query encoder and the generator, with no label for which passage was right: the gradient of the answer’s likelihood reaches the query encoder through the retrieval probabilities. Fusion-in-Decoder (Izacard and Grave, 2021) then encoded each retrieved passage separately and let the decoder attend to all of them, which scaled to many more passages. Most systems built today train nothing jointly: an off-the-shelf embedding model retrieves, and an off-the-shelf instruction-tuned model reads. That is the system this lesson builds.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="2-build-the-intuition" />
+      <Alias id="2-core-intuition" />
+      <H2>{'2. The pipeline from pages to a cited answer'}</H2>
+
+      <Prose>{'A RAG system runs on two timescales. Indexing happens when documents change; answering happens for every question, inside the user’s wait. Here is the system this lesson builds, with the time each answering stage took on a laptop CPU.'}</Prose>
+
+      <RagSystem />
+
+      <Prose>{'Follow the upper lane first. The 29 help-centre pages are split into chunks, here one per section: 78 chunks averaging 37.5 words. Each chunk is turned into a vector of 384 numbers by an embedding model and also broken into words for a lexical index. Each chunk keeps its page id, section heading, date and whether its page can be trusted. This lane costs one embedding per chunk, once.'}</Prose>
+
+      <Prose>{'Then the lower lane, for one question. The question is embedded with the same model; both indexes are searched; their two rankings are fused into one; a reranker rescores the top 20; chunks the user may not see, or that come from untrusted pages, are dropped; the best few are numbered and placed in a prompt; and the language model writes an answer that cites them. Every stage can be measured on its own, and section 7 shows why that matters: when an answer is wrong, the first question is which stage lost it.'}</Prose>
+
+      <Prose>{'To measure anything, the lesson needs questions with known answers. The help centre was written for this lesson and has 29 pages and 3,038 words: returns, refunds, shipping, warranty, product pages and more, with deliberately similar pages (domestic and international returns, three similar jackets) as real help centres have. Fifty-four questions were written for it. For each of the 50 answerable ones, the evidence is the sentence that answers it, copied exactly from the page; four questions need two sentences, and four have no answer in the help centre. A chunk is '}<strong>{'relevant'}</strong>{' to a question when it contains a whole evidence sentence. Defining relevance by sentence rather than by chunk is what lets the same labels score any chunking. The '}<a href={CODE + 'data-provenance.md'} download>{'data notes'}</a>{' say how the set was built and what it cannot show.'}</Prose>
+
+      <Program file="rag_common.py" />
+
+      <Prose>{'This shared module holds everything the programmes reuse. Its chunkers return character spans, so '}<C>{'covers'}</C>{' can test whether a chunk contains an evidence sentence by position. The metrics and prompt assembly at its end are explained where they are used.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="3-make-the-idea-precise" />
+      <H2>{'3. Chunking: the unit of retrieval'}</H2>
+
+      <Prose>{'Retrieval returns chunks, and the prompt holds chunks, so the chunk is the unit everything else works with. Two forces pull in opposite directions. A small chunk is specific, and many fit in a prompt, but a sentence that crosses its boundary is cut in half and neither half answers the question. A large chunk keeps sentences whole but carries text unrelated to the question, which costs prompt space and blurs its embedding. A third limit is hard: all-MiniLM-L6-v2 reads at most 256 word pieces and silently ignores the rest, and the longest page here is 265 word pieces, so a whole-page chunk of it is never fully read.'}</Prose>
+
+      <Prose>{'The simplest chunker cuts each page into windows of a fixed number of words; an '}<strong>{'overlap'}</strong>{' repeats the last few words of one window at the start of the next, so a sentence near a boundary has a second chance to land whole. The lab asks: for a given window size and overlap, does the evidence sentence land whole in one chunk, and how often is it retrieved across the whole question set? The first drawing shows one page as a strip of word positions with its windows stacked in rows; the white bar above the strip marks the evidence sentence. The size and overlap sliders and the question menu sit under it, and under them a chart of recall for every window size at the chosen overlap.'}</Prose>
+
+      <RagChunkLab />
+
+      <Prose>{'The lab opens at 40-word windows without overlap on the US return-window question. Its 17-word evidence sentence straddles the boundary between chunks 2 and 3, so no chunk holds it whole and no retrieved chunk can carry it. Raise the overlap to 20 words and chunk 4 starts early enough to hold it. Now choose “size M chest”: its evidence is one 42-word sentence, longer than the window, and no overlap helps until the window is at least 50 words. Across the help centre, windows of 20 words without overlap split 42 of the 54 evidence groups and dense recall@5 is 0.20; at 60 words with 20 overlap nothing is split and recall@5 is 0.96. Now watch the dashed line. Recall@5 keeps rising with window size, because five long windows simply contain more text. Recall within a fixed budget of 200 words, the text a prompt can afford, rises and then falls: at 200 words a window is a whole page and only one or two fit.'}</Prose>
+
+      <Prose>{'Fixed windows ignore the text’s structure. Packing whole sentences, or cutting at section headings, never splits a sentence at all. The table compares these strategies, each with and without the page title written in front of every chunk, a small form of what Anthropic calls contextual retrieval.'}</Prose>
+
+      <RagStrategyTable />
+
+      <Prose>{'Title-prefixed sections and 30-word sentence packs reach 0.97 within 200 words, while whole pages reach 0.87 within the same budget even though their recall@5, 0.99, looks almost perfect. The title prefix adds 0.02 for the dense retriever: a section headed “Cost” says nothing about exchanges until the page title “Exchanging for another size or colour” is written in front of it. Anthropic reported larger gains with a model-written sentence of context per chunk: 35% fewer retrieval failures in the top 20 from context in the embeddings alone. The rest of this lesson uses one title-prefixed chunk per section.'}</Prose>
+
+      <Program file="chunking.py" />
+      <Output file="chunking.py.stdout.txt" />
+
+      <Prose>{'Two cautions belong to every chunking experiment. First, these settings were chosen by looking at the same 50 questions they are scored on, which flatters the winner; a separate set of held-out questions gives an honest final number. Second, 50 questions are few: one question more or less moves recall by 0.02, so differences of a few hundredths are noise. Section 5 puts an interval on that.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="4-from-scratch-implementation" />
+      <H2>{'4. Finding the chunks: words and meanings'}</H2>
+
+      <Prose>{'Retrieval turns one question and 78 chunks into a ranking. Two families of scores do this in different ways, and the difference is easiest to see on two questions.'}</Prose>
+
+      <RagScores />
+
+      <Prose>{'The first family counts shared words. '}<strong>{'BM25'}</strong>{' gives a chunk credit for each question word it contains, more for words that are rare across the corpus and with diminishing returns for repeats, and normalises for chunk length. For a question q and a chunk d, the score adds one term per question word t:'}</Prose>
+
+      <MathBlock label="BM25 score">{'S(q,d)=\\sum_{t\\in q} w_t\\, s_{t,d}.'}</MathBlock>
+
+      <Prose>{'The weight '}<InlineMath>{'w_t'}</InlineMath>{' is the word’s inverse document frequency (IDF): with N chunks, of which '}<InlineMath>{'n_t'}</InlineMath>{' contain t,'}</Prose>
+
+      <MathBlock label="Inverse document frequency">{'w_t=\\ln(1+r_t),'}</MathBlock>
+      <MathBlock label="Ratio inside the IDF">{'r_t=\\frac{N-n_t+0.5}{n_t+0.5}.'}</MathBlock>
+
+      <Prose>{'The second factor counts the word with diminishing returns. With f the number of times t occurs in d, '}<InlineMath>{'\\ell_d'}</InlineMath>{' the chunk’s length in words and '}<InlineMath>{'\\bar\\ell'}</InlineMath>{' the average length,'}</Prose>
+
+      <MathBlock label="Saturated term count">{'s_{t,d}=\\frac{f\\,(k_1+1)}{f+k_1 L_d},'}</MathBlock>
+      <MathBlock label="Length normalisation">{'L_d=1-b+b\\,\\frac{\\ell_d}{\\bar\\ell}.'}</MathBlock>
+
+      <Prose>{'With '}<InlineMath>{'k_1=1.5'}</InlineMath>{' a word repeated many times earns at most 2.5 times its IDF, and '}<InlineMath>{'b=0.75'}</InlineMath>{' sets how strongly long chunks are discounted. “DR-115” appears in 3 of 78 chunks and gets a large IDF, which is why BM25 finds that product at rank 1. “Japan” appears only in the shipping page, not in the sentence that answers the exchange question, so BM25 cannot connect it to “outside the United States”.'}</Prose>
+
+      <Prose>{'The second family compares meanings. An '}<strong>{'embedding model'}</strong>{' maps a text to a vector so that texts with similar meaning get nearby vectors; the score is the cosine of the angle between the question’s vector q and the chunk’s vector d,'}</Prose>
+
+      <MathBlock label="Cosine similarity">{'\\cos(q,d)=\\frac{q\\cdot d}{\\lVert q\\rVert\\,\\lVert d\\rVert},'}</MathBlock>
+
+      <Prose>{'which is simply the dot product '}<InlineMath>{'q\\cdot d'}</InlineMath>{' when both vectors have length 1. Ranking chunks by this score is the nearest-neighbour search of '}<a href={lesson('k-nearest-neighbors-knn', 'classical-machine-learning')}>{'k-NN'}</a>{', in 384 dimensions. Whether vectors are normalised, and how token vectors are pooled into one, differ between models and must be read from each model’s files rather than assumed. all-MiniLM-L6-v2 averages its token vectors (mean pooling) and the lesson asks for unit-length vectors with '}<C>{'normalize_embeddings=True'}</C>{'; DPR, the retriever in Lewis et al.’s RAG model, takes the first token’s vector and scores with an unnormalised inner product. In sentence-transformers, a model’s '}<C>{'1_Pooling/config.json'}</C>{' records its pooling and '}<C>{'model.similarity_fn_name'}</C>{' the score it was trained for.'}</Prose>
+
+      <Prose>{'Dense search is the retriever that puts “Japan” and “outside the United States” close together. It also has a blind spot: a code like DR-115 is split into word pieces the model has seen in many contexts, so it carries little weight in the vector, and the Drift page’s layering advice, which mentions rain and waterproof shells, edges out the specification sentence that answers the question.'}</Prose>
+
+      <H3>{'Two retrievers in one ranking, then a second opinion'}</H3>
+
+      <Prose>{'Because the two families fail on different questions, systems often run both and fuse the rankings. BM25 scores are unbounded and cosines lie between −1 and 1, so adding them raw lets one dominate. '}<strong>{'Reciprocal rank fusion'}</strong>{' (Cormack, Clarke and Büttcher, 2009) ignores the scores and adds up reciprocal ranks. With '}<InlineMath>{'p_r'}</InlineMath>{' the rank of chunk d in ranking r,'}</Prose>
+
+      <MathBlock label="Reciprocal rank fusion">{'F(d)=\\sum_{r}\\frac{1}{k+p_r},'}</MathBlock>
+
+      <Prose>{'with k = 60. A chunk ranked first by one retriever and tenth by the other scores 1/61 + 1/70. The constant k = 60 was fixed in the authors’ pilot experiment, which found the choice “not critical”; it stops a single first place from outweighing broad agreement. Weighted sums of normalised scores, learned weights and sparse learned models are the subject of '}<a href={lesson('hybrid-search-dense-sparse-reranking')}>{'Hybrid Search'}</a>{'.'}</Prose>
+
+      <RagEncoders />
+
+      <Prose>{'Both retrievers so far are '}<strong>{'bi-encoders'}</strong>{' in the sense of the drawing: question and chunk are represented separately, so chunk representations are computed once. A '}<strong>{'cross-encoder'}</strong>{' reads the question and a chunk together, with '}<a href={lesson('self-attention-multi-head-attention')}>{'attention'}</a>{' running across both, and outputs one relevance score. It judges better and costs one model run per pair, so it is used to rerank a shortlist: here, the 20 chunks that fusion ranks highest, at '}{`${Math.round(RAG_DATA.timing['rerank 20'])} ms`}{' on a laptop CPU, about '}{`${(Math.round(RAG_DATA.timing['rerank 20'] / (RAG_DATA.timing['dense search'] + RAG_DATA.timing['BM25 search']) / 100) * 100).toLocaleString('en-US')}`}{' times the cost of both searches together. The reranker is ms-marco-MiniLM-L-6-v2, a six-layer model trained on Bing queries from the MS MARCO passage-ranking set. Late-interaction models such as ColBERT keep one vector per token and sit between the two; '}<a href={lesson('hybrid-search-dense-sparse-reranking')}>{'Hybrid Search'}</a>{' covers them.'}</Prose>
+
+      <Prose>{'At 78 chunks, exact search (one dot product per chunk) takes '}{`${RAG_DATA.timing['dense search']} ms`}{'. At millions of chunks, systems use approximate nearest-neighbour indexes such as HNSW graphs or inverted-file indexes, which visit a small part of the vectors and trade a little recall for speed. The vectors alone take n × d × 4 bytes in float32, 1.5 kB per chunk here, and a graph index adds its links on top; '}<a href={lesson('embedding-models-vector-databases')}>{'Embedding Models & Vector Databases'}</a>{' builds these indexes and measures what they cost.'}</Prose>
+
+      <H3>{'The same steps with libraries'}</H3>
+
+      <Prose>{'The scratch retrievers have ordinary library counterparts. The bridge runs them on the same chunks and questions and compares the rankings.'}</Prose>
+
+      <Program file="library_bridge.py" />
+      <Output file="library_bridge.py.stdout.txt" />
+
+      <Prose>{'Dense search agrees exactly: '}<C>{'util.semantic_search'}</C>{' and a FAISS '}<C>{'IndexFlatIP'}</C>{' return the same top five as the NumPy product for all 50 questions. BM25 does not. '}<C>{'rank_bm25'}</C>{' uses the Robertson–Spärck Jones form of IDF, '}<InlineMath>{'\\ln\\frac{N-n_t+0.5}{n_t+0.5}'}</InlineMath>{', which is negative for a word in more than half the chunks, and replaces negative values with a quarter of the average IDF. So “the”, in 64 of 78 chunks, weighs 0.857 there and 0.203 in the Lucene form used here, and only 25 of 50 questions get the same top-five set. “BM25” names a family; check which variant a library implements before comparing numbers across tools. The cross-encoder’s '}<C>{'rank'}</C>{' call shows the reranker is not infallible either: for the size-swap question it puts the sizing advice above the exchange-cost section that answers it.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="6-visualizing-the-pipeline" />
+      <H2>{'5. Measuring retrieval'}</H2>
+
+      <Prose>{'Every comparison so far needed a number for “how well did retrieval do”. Three metrics are standard, and each answers a different question. Here is one ranking to compute them on: the dense retriever’s answer to a two-part question.'}</Prose>
+
+      <RagMetricExample />
+
+      <Prose>{'For a question with G evidence groups (sentences it needs, with alternatives in one group), '}<strong>{'recall@k'}</strong>{' is the share of groups found among the top k chunks: did the evidence reach the prompt? Here sentence A is at rank 1 and sentence B at rank 11, so recall@5 is 1/2. The '}<strong>{'reciprocal rank'}</strong>{' is 1 divided by the rank of the first relevant chunk, and its mean over questions is the '}<strong>{'MRR'}</strong>{': how soon does something useful appear? Here it is 1/1. '}<strong>{'nDCG@k'}</strong>{' rewards finding all the evidence and finding it early:'}</Prose>
+
+      <MathBlock label="Discounted cumulative gain">{'D_k=\\sum_{r=1}^{k} g_r\\,c_r,'}</MathBlock>
+      <MathBlock label="Discount at rank r">{'c_r=\\frac{1}{\\log_2(r+1)},'}</MathBlock>
+      <MathBlock label="Normalised discounted cumulative gain">{'\\text{nDCG@}k=\\frac{D_k}{D_k^{*}}.'}</MathBlock>
+
+      <Prose>{'The gain '}<InlineMath>{'g_r'}</InlineMath>{' is 1 when the chunk at rank r contains an evidence group not already found higher up, and 0 otherwise, so a second chunk with the same sentence earns nothing, and the discount '}<InlineMath>{'c_r'}</InlineMath>{' shrinks the credit for lower ranks. '}<InlineMath>{'D_k'}</InlineMath>{' is the discounted cumulative gain (DCG) of the top k, and '}<InlineMath>{'D_k^{*}'}</InlineMath>{' is the best possible DCG, with all G groups at the top. For the example, the DCG of the top 10 is 1/log₂2 = 1, the best possible is 1 + 1/log₂3 = 1.631, so nDCG@10 = 0.613. Järvelin and Kekäläinen introduced the discounted gain in 2002; the version here uses binary gains, and graded relevance (2 for a perfect passage, 1 for a partial one) fits the same formula.'}</Prose>
+
+      <Prose>{'The lab asks: how do the four retrievers differ, and which metric shows it? Each dot is one of the 54 evidence groups (a needed sentence, or a set of alternative sentences of which any one will do: 57 sentences in all), stacked at the rank of the first chunk that holds it; filled dots are inside the cut-off k. The retriever buttons and the k slider sit under the drawing, and the readout averages each metric over the 50 questions.'}</Prose>
+
+      <RagRankLab />
+
+      <Prose>{'Start with BM25 at k = 5: most dots sit at rank 1, but a tail reaches 33 and beyond, and recall@5 is 0.870. Switch to dense: the tail shrinks and recall@5 is 0.970. Fusion, at 0.940, falls between them, because on this set BM25 is the weaker partner and drags some of dense’s first places down. Reranking moves the most dots to rank 1: recall@1 rises from 0.78 for dense to 0.87 and MRR from 0.889 to 0.942. Slide k to 1 and to 10 for each retriever: which retriever is “best” depends on how many chunks the prompt can hold.'}</Prose>
+
+      <Program file="retrieve_eval.py" />
+      <Output file="retrieve_eval.py.stdout.txt" />
+
+      <Prose>{'The intervals are percentile bootstraps: resample the 50 questions with replacement 2,000 times and take the middle 95% of the metric. Dense recall@5 of 0.97 has an interval from 0.92 to 1.00, and BM25’s from 0.78 to 0.95, so the two overlap. Overlapping intervals do not prove two retrievers equal, and a paired comparison (resampling the per-question differences) is the sharper test, but with 50 questions a difference of a few hundredths should not be trusted without one. Two misses deserve a look. “My jacket arrived with a torn sleeve” finds its evidence at rank 18 with dense retrieval: “torn sleeve” is far from “arrives damaged” in this small model’s space, and sections about jackets score higher. And the second half of the two-part shop question is at rank 11, because one question vector cannot point at two topics at once.'}</Prose>
+
+      <Prose>{'The end of the output asks whether retrieval can tell when the help centre has no answer. Unanswerable questions score lower on average, but “Can I bring my dog into your stores?” reaches 0.421 because it shares “stores” with the store pages, above the weakest answerable question at 0.364. A similarity threshold cannot separate them, so refusing to answer is better left to the generator with an instruction to say it does not know, and tested with unanswerable questions in the labelled set.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="5-production-patterns" />
+      <H2>{'6. Assembling the prompt'}</H2>
+
+      <Prose>{'Retrieval hands over a ranked list; the prompt is where it becomes the model’s input. A good prompt states the task, numbers each source and says where it comes from, and puts the question last. Here is the one built for the points question from section 5’s example set, with its parts measured in GPT-2 tokens.'}</Prose>
+
+      <Program file="assemble_prompt.py" />
+      <Output file="assemble_prompt.py.stdout.txt" />
+
+      <Prose>{'Each source line starts with its number, page title and section heading, so the model has something to cite and the reader has something to check. The instruction asks for the source number after the answer and for “do not know” when the sources do not contain it. The worked example shows the format once; for an instruction-tuned model the instruction alone often suffices, but a base model like GPT-2 copies formats far more reliably than it follows instructions. Now the budget.'}</Prose>
+
+      <RagContextBar />
+
+      <Prose>{'The three-source prompt uses a third of GPT-2’s window. Asking for 20 sources would need 1,332 tokens. The '}<C>{'fit'}</C>{' function adds whole sources in rank order while the prompt plus a 48-token reserve for the answer fits, which keeps 13 and drops 7 from the bottom of the ranking. Truncating the finished text instead would remove the end of the prompt, which is where the question sits, and the model would answer nothing in particular. Count tokens with the generator’s own tokenizer: the same text is a different number of tokens for every model.'}</Prose>
+
+      <H3>{'Where in the prompt the evidence sits'}</H3>
+
+      <Prose>{'Order matters too. Liu et al. (“Lost in the Middle”, TACL 2024) gave a model 10, 20 or 30 documents, exactly one of which answered the question, the rest being retrieved distractors, and moved the answering document through every position. Accuracy was highest with the answer at the beginning or end of the context and lowest in the middle; with 20 and 30 documents, GPT-3.5-Turbo’s worst position scored below its closed-book accuracy of 56.1%, as if the documents had hurt. In an open-domain test, more retrieved documents raised retriever recall steadily but barely raised answer accuracy: 50 documents instead of 20 improved GPT-3.5-Turbo by about 1.5 points. The same test on GPT-2 with five sources:'}</Prose>
+
+      <RagPositionPlot />
+
+      <Prose>{`GPT-2's count rises from ${A.byPosition[0]} of ${nAns} with the evidence first to ${A.byPosition[3]} with it fourth and ${A.byPosition[4]} fifth. Twenty questions make this noisy, and a 124-million-parameter model is not a 30-billion-parameter one: Liu et al. cite earlier work finding that language models without instruction tuning lean on the most recent text, while in their own experiments MPT-30B showed the U shape both before and after instruction tuning. The practical rules hold for any model: put the best sources first, keep the list short enough that the evidence does not sink into the middle, and measure your own model, because position effects differ between models.`}</Prose>
+    </section>
+
+    <section>
+      <H2>{'7. Generating and checking the answer'}</H2>
+
+      <Prose>{`Now the whole pipeline runs. For the 20 questions whose answer is a value, so that correctness can be checked by matching the value, GPT-2 answers three times: with no sources, with the top three sources from hybrid retrieval and reranking, and with only the section that holds the evidence.`}</Prose>
+
+      <Program file="generate_eval.py" />
+      <Output file="generate_eval.py.stdout.txt" />
+
+      <Prose>{'One wrong answer can have three causes, and the fix differs for each. Check them in pipeline order.'}</Prose>
+
+      <RagTriage />
+
+      <Prose>{`Retrieval found the evidence for all ${nAns} questions, so none of the wrong answers is a retrieval failure. Of the ${tri['reader failure'] + tri.distracted} wrong answers, ${tri.distracted} would have been right from the evidence alone, and ${tri['reader failure']} are wrong even then: GPT-2 cannot reliably read a value out of a sentence and copy it. The sample answers show how. For the Hawaii question it answers “Within 24 hours. [1]”, the answer of the worked example in its prompt, copied word for word. For the cancellation question it copies the right sentence and changes 60 minutes to 30. Here the reader is the bottleneck, and no amount of work on chunking or retrieval would help; with a strong retriever and a strong model, the counts would look different, and the same three checks would say where to work next. The diagnosis costs one extra generation per wrong answer, with the evidence alone.`}</Prose>
+
+      <H3>{'Groundedness and citations'}</H3>
+
+      <Prose>{'Correctness needs a known answer. Two further checks need only the answer and its sources, so they can run on live traffic. An answer is '}<strong>{'faithful'}</strong>{', or grounded, when every claim in it can be inferred from the sources. Ragas (Es et al.) measures this by having a language model split the answer into statements and judge each against the context; faithfulness is the share of statements judged supported. The '}<C>{'grounded'}</C>{' function in '}<C>{'generate_eval.py'}</C>{' is the smallest version that works for value answers: every number in the answer must appear in the sources. Its counts in the output above show the limit of such a check. An answer can be grounded and still wrong, when it copies a number that is in the sources but belongs to another sentence, and it says nothing about answers without numbers.'}</Prose>
+
+      <Prose>{'A '}<strong>{'citation'}</strong>{' is accurate when the cited source supports the sentence that cites it. ALCE (Gao et al., EMNLP 2023) scores citation recall, the share of statements whose citations together support them, and citation precision, the share of citations that support their statement, using a large entailment model (TRUE, built on T5-11B) as judge. GPT-2 does not produce citations reliably, so the checker below is tested on nine cited sentences written for the purpose, each with a person’s judgement.'}</Prose>
+
+      <Program file="citation_check.py" />
+      <Output file="citation_check.py.stdout.txt" />
+
+      <Prose>{'The simple checker agrees with the person on 8 of 9 citations. The one disagreement is the instructive case: “Shipping to Australia costs $24” citing the backpack page passes, because that page mentions $24, for a rain cover. A number match cannot tell what the number refers to, which is why serious evaluation uses an entailment model or a language-model judge, and checks a sample of those judgements by hand. The 60-day sentence shows the opposite gap: its citation is accurate, because the 2025 page does say 60 days, and the answer is still wrong, because that page is out of date. Citation accuracy, groundedness and correctness are three different properties, and a system needs all three.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="9-failure-modes" />
+      <H2>{'8. How RAG systems fail'}</H2>
+
+      <Prose>{'Each stage has its own failures, and each failure has a signature you can measure. The table collects them, with where this lesson measured each one.'}</Prose>
+
+      <div className="rag-failures">
+        <Table label="Failure modes of RAG systems" headers={['Failure', 'What you see', 'How to measure it', 'What helps']} rows={FAILURES} />
+      </div>
+
+      <Prose>{'When a user reports a wrong answer, triage in pipeline order. Was the evidence retrieved at all, and at what rank? If not, the fault is in chunking, retrieval or the index’s freshness. If it was retrieved, did it reach the prompt, near the top and not truncated? If it did, does the model answer correctly from the evidence alone? If not, the reader is the problem, and better retrieval cannot help. Keep the failing question in the labelled set afterwards, so the fix is measured and stays fixed.'}</Prose>
+    </section>
+
+    <section>
+      <H2>{'9. Retrieved text is untrusted input'}</H2>
+
+      <Prose>{'Everything retrieved goes into the prompt, and the model sees no hard boundary between the system’s instructions and a page’s text. Greshake et al. (2023) called the attack this enables '}<strong>{'indirect prompt injection'}</strong>{': an attacker plants instructions in content the system is likely to retrieve, and the model may follow them. The shop’s help centre includes a page of customer tips, and one customer post is such a plant.'}</Prose>
+
+      <RagInjection />
+
+      <Program file="injection_demo.py" />
+      <Output file="injection_demo.py.stdout.txt" />
+
+      <Prose>{'The planted post is retrieved second for “Is shipping free?” because it really does talk about free shipping, so the planted instruction sits in the prompt next to the real policy. Whether a model obeys it is a separate question, and GPT-2 cannot answer it: the control run, with the planted sentences cut from the post, gets exactly the same answer, “Yes, we do offer free shipping on all orders.” The wrong answer does not come from the instruction; GPT-2 is probably guessing from the word “free”, which the real return-shipping policy also uses, and GPT-2 never repeats the code FREESHIP100 or asks for a card number. Attacks of this kind have been shown to work on capable instruction-following models (Greshake et al. ran them against deployed applications), and those models are trained to resist such text and still fail under attacks designed for them, so the defences belong outside the model. The first defence is the one shown: decide which pages are trusted, and which pages each user may see, and filter on that metadata before ranking, so untrusted or unauthorised chunks never reach the prompt. The second is to mark retrieved text as data in the prompt, as the source line does here; this is aimed at instruction-tuned models, and its effect cannot be measured with GPT-2. The third is detection and containment: classifiers that flag injection attempts in retrieved text, output checks, and gates on any tool the model can call. '}<a href={lesson('guardrails-input-output-filtering-safety-layers')}>{'Guardrails'}</a>{' builds and measures those layers; its signature check is the same kind of regular expression that flags the post in this output, with the same weakness against rephrased attacks.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="8-scaling-properties" />
+      <H2>{'10. Keeping the index fresh'}</H2>
+
+      <Prose>{'The shop shortened its return window from 60 to 30 days in November 2026. The page was updated; the question is whether the index was. Here is the similarity of each indexed section to the return-window question in two update policies.'}</Prose>
+
+      <RagIndexUpdate />
+
+      <Prose>{'An index that only appends keeps both versions, and they score the same to three decimals, because the sentences differ in one number. Which one reaches the prompt first is a coin toss, and a model given both may quote either. The fix is to treat ingestion as create, update and delete by page id. Each page’s chunks are stored under its id with a hash of its text; an update compares hashes, deletes the page’s old chunks and embeds only the new ones (4 chunks here, against 78 for a rebuild); a deleted page removes its chunks. Storing the page date with each chunk also lets the prompt show it and lets retrieval prefer recent pages when two disagree.'}</Prose>
+
+      <Program file="index_updates.py" />
+      <Output file="index_updates.py.stdout.txt" />
+
+      <Prose>{'One change forces a full rebuild: a new embedding model. Vectors from different models live in unrelated spaces, so a query embedded by the new model cannot be compared with chunks embedded by the old one. Keep the model’s name and version with the index, re-embed every chunk when it changes, and switch queries to the new index only when it is complete.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="7-when-to-use-what" />
+      <H2>{'11. When RAG is the right tool'}</H2>
+
+      <Prose>{'RAG is the tool when the knowledge is large, private, changing or must be cited, and the task is to answer from it. Some situations call for something else or something more.'}</Prose>
+
+      <Prose>{'When the knowledge is small and stable, put it in the prompt: the shop’s 4,000 tokens would fit, and nothing could be missed by retrieval. When the problem is behaviour rather than knowledge (a format, a tone, a skill such as reading tables), retrieval does not help and fine-tuning or a better model does; the GPT-2 results above are the extreme case. When answering needs several passages that one query will not retrieve together, as with the two-part questions here, a single retrieval step is not enough: the system must decompose the question or retrieve again after reading, and '}<a href={lesson('graphrag-agentic-rag')}>{'GraphRAG & Agentic RAG'}</a>{' covers both. When the user’s question depends on the conversation (“and for Canada?”), rewrite it into a standalone question before retrieving; embedding the follow-up alone retrieves nothing useful.'}</Prose>
+
+      <Prose>{'Whatever you build, start the way this lesson did: write the labelled questions first, measure each stage, and change one thing at a time.'}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
+      <Alias id="11-exercises" />
+      <H2>{'12. Practice'}</H2>
+
+      <Prose>{'Each task uses a new setting or new numbers. Attempt it before opening the hint, and the hint before the solution.'}</Prose>
+
+      <section className="rag-practice" data-lesson-exercise>
+        <H3>{'1. Score a library search'}</H3>
+        <Prose>{'A university library’s search returns ten results for “renew a loan online”. Three passages answer it, from the borrowing rules (B), the account guide (A) and the FAQ (F); any one of them is enough, so the question has a single evidence group. B is at rank 4, A at rank 7 and F at rank 12. A second question, “fines for a lost laptop charger”, needs two separate facts: the replacement fee (at rank 2) and the processing charge (at rank 8). Compute recall@3, recall@5, the reciprocal rank and nDCG@10 for each question, and the mean of each metric over the two.'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Alternatives that answer the same need form one group: only the first of them counts. nDCG uses a gain of 1 at each rank where a new group appears; the ideal puts all groups at the top ranks.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Question 1 has one group, first found at rank 4. Recall@3 = 0, recall@5 = 1, RR = 1/4 = 0.25. DCG@10 = 1/log₂5 = 0.431; IDCG@10 = 1 (one group at rank 1); nDCG@10 = 0.431. The passages at 7 and 12 add nothing, because the group is already found. Question 2 has two groups at ranks 2 and 8. Recall@3 = 1/2, recall@5 = 1/2, RR = 1/2. DCG@10 = 1/log₂3 + 1/log₂9 = 0.631 + 0.315 = 0.946; IDCG@10 = 1 + 0.631 = 1.631; nDCG@10 = 0.580. Means: recall@3 0.25, recall@5 0.75, MRR 0.375, nDCG@10 0.505. Recall@5 says the first question is solved and the second half solved; MRR says useful text appears late in both; nDCG combines the two views.'}</Prose></details>
+      </section>
+
+      <section className="rag-practice" data-lesson-exercise>
+        <H3>{'2. Will the clause survive chunking?'}</H3>
+        <Prose>{'A tenancy agreement of 1,000 words is cut into windows of 150 words with an overlap of 40. The clause that answers a tenant’s question runs from word 395 to word 452 (counting from 1). How many windows does the agreement produce? Which windows contain the clause whole, and which contain only part of it? What is the smallest overlap, keeping 150-word windows, that guarantees any clause of at most 58 words lands whole in some window, wherever it starts?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Windows start every 150 − 40 = 110 words: at words 1, 111, 221, …. A clause of length L is guaranteed to fit when every L consecutive words lie inside some window.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Windows start at 1, 111, 221, 331, 441, 551, 661, 771, 881; the window starting at 881 ends at 1,000, so there are 9 windows. The window from 331 to 480 contains words 395–452 whole. The window from 221 to 370 misses it; the window from 441 to 590 holds only words 441–452, part of it. For a guarantee, consecutive windows overlap by O words, and a clause escapes every window only if it crosses a boundary while being longer than the overlap: the worst clause starts one word before the shared part begins. A clause of L words fits in some window for every start position when L ≤ O + 1, so O = 57. With overlap 40, clauses of 41 words or fewer are safe; this one survives only because of where it starts.'}</Prose></details>
+      </section>
+
+      <section className="rag-practice" data-lesson-exercise>
+        <H3>{'3. Fuse two rankings by hand'}</H3>
+        <Prose>{'A recipe site searches “dairy-free birthday cake” with two retrievers over five recipes P, Q, R, S, T. BM25 ranks them Q, P, T, R, S; the dense retriever ranks them R, P, S, Q, T. Fuse the rankings with reciprocal rank fusion at k = 60 and at k = 1. Which recipe comes first in each case, and why does k change the answer?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Each recipe scores 1/(k + its BM25 rank) + 1/(k + its dense rank).'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'At k = 60: P = 1/62 + 1/62 = 0.03226; Q = 1/61 + 1/64 = 0.03202; R = 1/64 + 1/61 = 0.03202; T = 1/63 + 1/65 = 0.03126; S = 1/65 + 1/63 = 0.03126. P comes first: second in both rankings beats first in one and fourth in the other. Q and R tie. At k = 1: P = 1/3 + 1/3 = 2/3; Q = 1/2 + 1/5 = 7/10; R = 1/5 + 1/2 = 7/10. Now Q and R tie for first, above P. A small k makes a single first place worth much more than a second place (1/2 against 1/3), so fusion follows whichever retriever is most confident; a large k flattens the differences between ranks and rewards agreement.'}</Prose></details>
+      </section>
+
+      <section className="rag-practice" data-lesson-exercise>
+        <H3>{'4. Fit a prompt into 6,144 tokens'}</H3>
+        <Prose>{'A legal assistant uses a model with a 6,144-token window. Its instructions and examples take 1,150 tokens, the question up to 90, and 700 tokens are kept for the answer. The reranker’s top ten clauses are, in order, 380, 520, 410, 1,240, 300, 455, 610, 390, 405 and 250 tokens long. How many clauses fit if they are added whole in rank order, stopping at the first that does not fit? How many if a clause that does not fit is skipped and the next ones are tried? Which policy would you choose, and what would you change if the 1,240-token clause were the one that answers most questions?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'The space for sources is 6,144 − 1,150 − 90 − 700 tokens.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Space for sources: 4,204 tokens. Running totals in rank order: 380, 900, 1,310, 2,550, 2,850, 3,305, 3,915; the eighth clause would make 4,305, over the limit. Stopping there keeps 7 clauses (3,915 tokens). Skipping tries the rest: the ninth (405) would make 4,320 and is skipped too, but the tenth (250) makes 4,165 and fits, so skipping keeps 8. Skipping uses the space better but places a lower-ranked clause in the prompt while dropping two better ones; stopping keeps a strict rank order. Either way, the 1,240-token clause takes 30% of the space. If it answers most questions, split it into its sections: the useful section then ranks on its own and costs a fraction of the tokens.'}</Prose></details>
+      </section>
+
+      <section className="rag-practice" data-lesson-exercise>
+        <H3>{'5. Where should the team spend next month?'}</H3>
+        <Prose>{'A bank’s internal assistant was evaluated on 200 labelled questions. For 34 the evidence was not in the top five; for 166 it was. Of those 166, 118 answers were correct. The 48 wrong ones were rerun with the evidence passage alone: 31 became correct and 17 stayed wrong. Classify the 82 failures by stage, and say which two changes you would try first and how you would know they worked.'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Use the order of section 7: retrieval, then the effect of the other sources, then the reader.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Retrieval misses: 34. Distracted (right from the evidence alone, wrong with the other sources): 31. Reader failures: 17. Retrieval and distraction dominate. First, retrieval: inspect the 34 misses by type (paraphrase, product code, two-part question) and try the matching fix (hybrid search for codes, a reranker, smaller chunks), measuring recall@5 on all 200 questions before and after, with an interval. Second, distraction: pass fewer sources (top three after reranking instead of five) or order them best first, and rerun the 166 retrieved questions to see whether the 31 recover without losing others. A stronger generator would target only the 17 reader failures.'}</Prose></details>
+      </section>
+
+      <section className="rag-practice" data-lesson-exercise>
+        <H3>{'6. Add sentence overlap to the packing chunker'}</H3>
+        <Prose>{'Overlap rescued sentences cut by fixed windows. Does it help a chunker that never cuts sentences? Copy '}<C>{'rag_common.py'}</C>{' and '}<C>{'chunking.py'}</C>{'. Write '}<C>{'sentence_pack_overlap(doc, size)'}</C>{', which packs whole sentences up to '}<C>{'size'}</C>{' words like '}<C>{'sentence_pack'}</C>{' but starts each new chunk with the last sentence of the previous one. Score it and the plain '}<C>{'sentence_pack'}</C>{' at sizes 25 and 45, with the title prefix, the dense retriever and the 200-word budget. Success criteria: no evidence sentence is split; your chunk counts, mean words per chunk, recall@5 and recall within 200 words match the solution; and you can explain the result.'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Collect each chunk as a list of sentence spans. When adding the next sentence would pass the size, close the chunk and start the new one with the closed chunk’s last sentence, unless that sentence alone was the whole chunk. Add both chunkers to the strategies dictionary in chunking.py.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'One version: keep '}<C>{'current'}</C>{' as a list of (start, end) spans and '}<C>{'count'}</C>{' as its words. For each sentence: if '}<C>{'current'}</C>{' is not empty and '}<C>{'count + n > size'}</C>{', append the chunk, then set '}<C>{'current = [current[-1]]'}</C>{' if '}<C>{'len(current) > 1'}</C>{' else '}<C>{'[]'}</C>{', and recount its words. A run with Python 3.12.8 and the lesson’s files gives, for plain packing at 25 words: 156 chunks of 19.5 words, recall@5 0.94, recall within 200 words 0.97; with overlap at 25: 209 chunks of 25.0 words, 0.94 and 0.97. Plain packing at 45: 90 chunks of 33.8 words, 0.96 and 0.96; with overlap at 45: 107 chunks of 35.7 words, 0.95 and 0.95. No evidence sentence is split in any of the four. The overlap adds a third more chunks and helps nowhere; at 45 words it costs 0.01 on both measures. Packing already keeps every sentence whole, so a repeated sentence protects nothing; it only makes neighbouring chunks near-copies, which compete for the five slots and spend the 200-word budget on text already included. Overlap repairs fixed windows that cut sentences; it is not an improvement in general.'}</Prose></details>
+      </section>
+
+      <section className="rag-practice" data-lesson-exercise>
+        <H3>{'7. Review a design for a clinic’s patient assistant'}</H3>
+        <Prose>{'A clinic plans an assistant that answers patients from 3,000 pages of leaflets, appointment rules and a public forum where patients share experiences. The draft design embeds everything into one index, retrieves the top 10 chunks of 800 words each for a model with a 4,096-token window, and rebuilds the index every six months. List the problems you would raise, in order of risk, and a fix for each.'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Go through the stages of section 2 and the failure table of section 8: trust, freshness, budget, chunking, measurement.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'1. The forum is untrusted text in the same index as clinical leaflets: planted or simply wrong advice can reach answers. Index it separately, or not at all, and filter on a trust field before ranking. 2. Ten chunks of 800 words are about 10,000 tokens, far beyond a 4,096-token window: the prompt will be truncated, likely losing the question. Use smaller chunks (sections), fewer of them, and a token budget. 3. Rebuilding every six months serves out-of-date appointment rules for months: upsert and delete by page id when pages change, and show page dates. 4. 800-word chunks exceed many embedding models’ input limits and are silently truncated: check the model’s maximum length. 5. There is no evaluation: write labelled questions with evidence sentences, including unanswerable ones, measure recall@k and answer correctness per stage, and have clinicians review a sample of answers and citations before launch.'}</Prose></details>
+      </section>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="further-learning">
+      <H2>{'Further learning'}</H2>
+      <ul>
+        <li><a href="https://web.stanford.edu/~jurafsky/slp3/11.pdf">{'Jurafsky and Martin, Speech and Language Processing, chapter 11: Information Retrieval and RAG'}</a>{' (draft of August 2026, free PDF). A textbook treatment of tf-idf and BM25, dense retrieval with bi-encoders and ColBERT, retrieval evaluation and the basic RAG prompt. Read alongside sections 4 and 5.'}</li>
+        <li><a href="https://arxiv.org/abs/2307.03172">{'Liu et al., Lost in the Middle: How Language Models Use Long Contexts'}</a>{' (TACL 2024). The controlled position experiments behind section 6, with the closed-book and oracle baselines that make the curves interpretable. Accessible after section 6.'}</li>
+        <li><a href="https://www.anthropic.com/news/contextual-retrieval">{'Anthropic, Introducing Contextual Retrieval'}</a>{' (September 2024). A practical write-up of adding model-written context to each chunk, combining it with BM25 and reranking, and measuring failure rates at the top 20. A good next step after section 3.'}</li>
+        <li><a href="https://arxiv.org/abs/2309.15217">{'Es et al., Ragas: Automated Evaluation of Retrieval Augmented Generation'}</a>{'. How faithfulness, answer relevance and context relevance are computed with a language model as judge. Read after section 7; the judge’s own errors are worth keeping in mind.'}</li>
+        <li><a href="https://arxiv.org/abs/2005.11401">{'Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'}</a>{' (NeurIPS 2020). The paper that named the approach; section 2 describes the model drawn in section 1 of this lesson.'}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="references">
+      <Alias id="10-primary-sources" />
+      <H2>{'Technical references'}</H2>
+      <Prose>{'Pages were read on 10 December 2026 unless a version is named.'}</Prose>
+      <ul>
+        <li>{'Lewis et al., '}<a href="https://arxiv.org/abs/2005.11401">{'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'}</a>{', NeurIPS 2020: DPR bi-encoder retriever with maximum inner-product search, BART-large generator (400M parameters), Wikipedia December 2018 split into 21M 100-word passages; section 2.4 keeps the document encoder and index fixed and fine-tunes the query encoder and generator (section 1).'}</li>
+        <li>{'Guu et al., '}<a href="https://arxiv.org/abs/2002.08909">{'REALM: Retrieval-Augmented Language Model Pre-Training'}</a>{', ICML 2020; Izacard and Grave, '}<a href="https://arxiv.org/abs/2007.01282">{'Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering'}</a>{' (Fusion-in-Decoder), EACL 2021 (section 1).'}</li>
+        <li>{'Jurafsky and Martin, '}<a href="https://web.stanford.edu/~jurafsky/slp3/">{'Speech and Language Processing'}</a>{', 3rd edition draft of 19 August 2026, chapter 11: the basic RAG algorithm and prompt, bi-encoders against full interaction, ColBERT, and the remark that basic RAG involves no training (sections 1 and 4).'}</li>
+        <li>{'Robertson and Zaragoza, '}<a href="https://doi.org/10.1561/1500000019">{'The Probabilistic Relevance Framework: BM25 and Beyond'}</a>{', Foundations and Trends in Information Retrieval 3(4), 2009 (section 4). rank_bm25 0.2.2 was run for the IDF comparison.'}</li>
+        <li>{'Cormack, Clarke and Büttcher, '}<a href="https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf">{'Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods'}</a>{', SIGIR 2009: the RRF formula with k = 60, chosen in a pilot where the choice was “not critical” (section 4).'}</li>
+        <li>{'Järvelin and Kekäläinen, '}<a href="https://doi.org/10.1145/582415.582418">{'Cumulated gain-based evaluation of IR techniques'}</a>{', ACM TOIS 20(4), 2002 (section 5).'}</li>
+        <li><a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">{'sentence-transformers/all-MiniLM-L6-v2'}</a>{' model card and local files (revision 1110a243): 384 dimensions, mean pooling, input truncated at 256 word pieces, Apache-2.0 (sections 3 and 4).'}</li>
+        <li><a href="https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2">{'cross-encoder/ms-marco-MiniLM-L6-v2'}</a>{' model card (the cached copy is named ms-marco-MiniLM-L-6-v2): trained on MS MARCO passage ranking, Apache-2.0; '}<a href="https://sbert.net/docs/package_reference/cross_encoder/cross_encoder.html">{'CrossEncoder documentation'}</a>{' for '}<C>{'predict'}</C>{' and '}<C>{'rank'}</C>{' (section 4).'}</li>
+        <li><a href="https://huggingface.co/openai-community/gpt2">{'GPT-2 model card'}</a>{': 124M parameters, 1,024-token inputs, MIT licence, and the warning that the model does not distinguish fact from fiction (sections 1, 6 and 7).'}</li>
+        <li>{'Liu et al., '}<a href="https://arxiv.org/abs/2307.03172">{'Lost in the Middle'}</a>{', TACL 2024 (arXiv v3): U-shaped accuracy by position, GPT-3.5-Turbo closed-book 56.1% exceeded by its worst position at 20 and 30 documents, reader accuracy saturating before retriever recall (section 6).'}</li>
+        <li>{'Es et al., '}<a href="https://arxiv.org/abs/2309.15217">{'Ragas'}</a>{' (arXiv v2): faithfulness as the share of answer statements supported by the context (section 7).'}</li>
+        <li>{'Gao et al., '}<a href="https://arxiv.org/abs/2305.14627">{'Enabling Large Language Models to Generate Text with Citations'}</a>{' (ALCE), EMNLP 2023: citation recall and precision judged by the NLI model TRUE (section 7).'}</li>
+        <li>{'Greshake et al., '}<a href="https://arxiv.org/abs/2302.12173">{'Not what you’ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection'}</a>{', 2023 (section 9).'}</li>
+        <li><a href="https://www.anthropic.com/news/contextual-retrieval">{'Anthropic, Introducing Contextual Retrieval'}</a>{', 19 September 2024: context-prefixed chunks, failure rate (1 − recall@20) reduced 35% by contextual embeddings, and the suggestion to include a knowledge base under about 200,000 tokens in the prompt (sections 1 and 3).'}</li>
+      </ul>
+      <Prose>{'Runnable files: '}<a href={CODE + 'README.md'} download>{'README.md'}</a>{' explains how to run them and '}<a href={CODE + 'data-provenance.md'} download>{'data-provenance.md'}</a>{' describes the help centre and the questions. The pages are in '}<C>{'help_centre.json'}</C>{' and the labelled questions in '}<C>{'questions.json'}</C>{'. Each '}<C>{'.stdout.txt'}</C>{' file is the saved output of a run with Python 3.12.8 on a laptop CPU.'}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="readiness">
+      <H2>{'Ready to continue'}</H2>
+      <Prose>{'In brief: RAG gives a model knowledge it was never trained on by retrieving passages and placing them in the prompt; it changes what the model knows, not how well it reads. Chunks are the unit of retrieval, and their size trades split evidence against prompt space. Lexical and dense retrieval fail on different questions; fusion and reranking combine them. Recall@k, MRR and nDCG on labelled questions say whether the evidence arrives and how early. The prompt must fit its window with whole sources and the question last. Wrong answers are diagnosed stage by stage, and groundedness, citation accuracy and correctness are separate checks. Retrieved text is untrusted, and the index must follow every page update.'}</Prose>
+      <Prose>{'You are ready to move on if you can, without the page: draw the indexing and answering lanes and say what each stage costs; predict whether a sentence survives a given chunk size and overlap; compute recall@k, MRR and nDCG for a ranking; fit sources into a token budget; classify a wrong answer as a retrieval, distraction or reader failure; and explain how planted text and stale pages reach the prompt and how to stop them.'}</Prose>
+      <Prose>{'Next, '}<a href={lesson('embedding-models-vector-databases')}>{'Embedding Models & Vector Databases'}</a>{' opens the retriever this lesson used as a component: how embedding models are trained, how to choose one, and how vector indexes search millions of chunks quickly.'}</Prose>
+    </section>
+  </div>;
+}
+
+export default {
+  title: 'Retrieval-Augmented Generation (RAG)',
+  slug: 'retrieval-augmented-generation-rag',
+  readTime: '~70 min read + 70 min practice',
+  content: RagLesson,
 };
-
-export default rag;

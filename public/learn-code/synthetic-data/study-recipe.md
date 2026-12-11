@@ -5,12 +5,12 @@ weak outputs and all final seed results are kept. Every output stands as it
 was first generated.
 
 Use the included Alice files. Exclude only whitespace/asterisk-only source rows,
-retaining their IDs in the exclusion ledger: 17 training prose records and four
+keeping their IDs in the exclusion ledger: 17 training prose records and four
 held-out prose records remain. Held-out records never supply teacher prompts.
 Each training record receives one plain rewrite prompt and one question/answer
 prompt. FLAN-T5-small uses temperature .8, top-p .9, top-k 0, one sampled beam,
 at most 96 new decoder tokens and seed 73 plus stable record index. Encoder
-inputs are clipped to 512 IDs with full IDs and a truncation flag retained.
+inputs are clipped to 512 IDs with full IDs and a truncation flag kept.
 The actual 34 inputs required no clipping; two outputs reached the length cap.
 
 Normalize candidate text with NFKC and whitespace collapse. Require at least

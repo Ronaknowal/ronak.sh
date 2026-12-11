@@ -342,20 +342,24 @@ export function GeneratedGroupAndMasks() {
                       each.
                     </p>
                     <Question record={recordById(records, id)} />
-                    {arm === 'verified-sample-sft' && (
+                    {arm === 'verified-sample-sft' ? (
                       <p className="rlvr-note">
-                        Verified SFT computes no group mean, spread or coefficient, so those columns
-                        show —; it keeps only the accepted responses.
+                        Verified SFT computes no group mean, spread or coefficient, so the
+                        coefficient column shows —; it keeps only the accepted responses.
+                      </p>
+                    ) : (
+                      <p>
+                        The four responses share one group mean{' '}
+                        <strong>{f(group[0].group_mean)}</strong> and population SD{' '}
+                        <strong>{f(group[0].population_std)}</strong>.
                       </p>
                     )}
                     <RLVRTable
-                      headers={['Sample', 'Response', 'Reward', 'Mean', 'Population SD', 'Coefficient']}
+                      headers={['Sample', 'Response', 'Reward', 'Coefficient']}
                       rows={group.map((item) => [
                         <span style={{ color: palette[item.sample % 4] }}>{item.sample}</span>,
                         <span className="rlvr-raw">{visible(item.response) || '(empty)'}</span>,
                         f(item.verdict.reward),
-                        f(item.group_mean),
-                        f(item.population_std),
                         f(item.advantage),
                       ])}
                     />
@@ -1049,6 +1053,20 @@ export function NativeTrainerContract() {
                 difference {sci(audit.cross_implementation_parameter_difference, 5)}, above the
                 5×10⁻⁵ tolerance). Local GPT-2, seed 19, 64 warm updates, one native optimizer step.
               </p>
+              {/* The coefficient comparison sits above the fields; the row's details follow them, so
+                  each field stays within one screen of everything it changes. */}
+              <RLVRTable
+                headers={['Coefficients', 'Native loss', 'Explicit loss', 'Largest gradient difference', 'Optimizer steps']}
+                rows={[
+                  [
+                    mode === 'sampled' ? 'Sampled group (all 0)' : 'Constructed 1, −1, 1, −1',
+                    f(comparison.native_loss, 12),
+                    f(comparison.explicit_loss, 12),
+                    sci(comparison.max_gradient_difference, 5),
+                    mode === 'sampled' ? '1 native + 1 explicit twin' : '0',
+                  ],
+                ]}
+              />
               <Controls label="Response row and coefficients">
                 <Select
                   label="Response row"
@@ -1077,18 +1095,6 @@ export function NativeTrainerContract() {
                 offset={batch.prompt_ids[i].length}
                 mask={batch.completion_mask[i].map(Boolean)}
                 label={`Row ${i} completion targets; dashed cells are excluded padding`}
-              />
-              <RLVRTable
-                headers={['Coefficients', 'Native loss', 'Explicit loss', 'Largest gradient difference', 'Optimizer steps']}
-                rows={[
-                  [
-                    mode === 'sampled' ? 'Sampled group (all 0)' : 'Constructed 1, −1, 1, −1',
-                    f(comparison.native_loss, 12),
-                    f(comparison.explicit_loss, 12),
-                    sci(comparison.max_gradient_difference, 5),
-                    mode === 'sampled' ? '1 native + 1 explicit twin' : '0',
-                  ],
-                ]}
               />
               <RLVRTable
                 headers={['Column', 'ID', 'Included', 'Coefficient', 'Current log p', 'k₃ (padding may be large)']}

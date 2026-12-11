@@ -1,0 +1,22 @@
+P(small model is right) = sigmoid(b + w . x), features standardised on the train half
+  b = +0.7777
+  w[log_prompt_tokens] = -0.2839
+  w[has_code] = -0.0200
+  w[reasoning_words] = -0.4925
+  w[questions] = -0.3856
+test log-loss 0.5606 (a constant guess of 0.670 scores 0.6330)
+
+cost ratio r = 0.20; quality and cost on the 600 test requests
+router                 to large  quality  cost
+always small              0.000    0.672  0.20
+rules                     0.408    0.802  0.53
+learned, theta = 0.3      0.038    0.688  0.23
+learned, theta = 0.5      0.190    0.745  0.35
+learned, theta = 0.6      0.307    0.778  0.45
+learned, theta = 0.7      0.455    0.830  0.56
+learned, theta = 0.8      0.762    0.882  0.81
+learned, theta = 0.9      1.000    0.897  1.00
+always large              1.000    0.897  1.00
+
+most confident mistake: r0741 (chat), 88 prompt tokens, code 0, reasoning phrases 0, questions 1
+  P(small right) = 0.860, so it goes to the small model, which answers wrongly; the large model would have been right

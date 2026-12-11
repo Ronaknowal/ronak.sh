@@ -1,0 +1,45 @@
+/* Observability & LLM Monitoring: drawings and labs in the reading flow. */
+.obs-flow .obs-figure { margin: 2rem 0 2.4rem; min-width: 0; }
+.obs-flow .obs-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.obs-flow .obs-drawing-box { width: 100%; min-width: 0; }
+.obs-flow .obs-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.obs-flow .obs-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.obs-flow .obs-drawing text.obs-strong { font-weight: 600; }
+.obs-flow .obs-drawing text.obs-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+.obs-flow .obs-drawing-box + .obs-drawing-box { margin-top: 1.2em; }
+
+.obs-flow .obs-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.obs-flow .obs-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.obs-flow .obs-table td, .obs-flow .obs-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.obs-flow .obs-table thead th { color: #bfc2cf; font-weight: 500; }
+.obs-flow .obs-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.obs-flow .obs-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.obs-flow .obs-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.obs-flow .obs-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.obs-flow .obs-cards dd { display: inline; margin: 0; overflow-wrap: break-word; }
+
+.obs-flow .obs-math { overflow-x: auto; max-width: 100%; }
+.obs-flow .obs-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.obs-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.obs-flow .obs-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.obs-flow .obs-practice details { margin: 0.6em 0; }
+.obs-flow .obs-practice summary { cursor: pointer; color: #f0cd7c; }
+.obs-flow pre { max-width: 100%; }
+.obs-flow .obs-id { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; overflow-wrap: normal; word-break: normal; }
+.obs-flow .obs-hex { overflow-wrap: anywhere; }
+.obs-flow .obs-nowrap { white-space: nowrap; }
+.obs-flow .obs-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.obs-flow .obs-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.obs-flow .obs-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; flex: none; }
+.obs-flow .obs-key i.obs-key-box { border-radius: 2px; }
+.obs-flow .obs-key i.obs-key-hollow { background: transparent; border: 2px solid currentColor; }
+.obs-flow .obs-key i.obs-key-line { width: 1.6em; height: 0; border-radius: 0; border-top: 3px solid currentColor; }
+.obs-flow .obs-key i.obs-key-dash { width: 1.6em; height: 0; border-radius: 0; border-top: 3px dashed currentColor; }
+.obs-flow code:not(pre code) { overflow-wrap: normal; word-break: normal; }
+.obs-flow code.obs-hex, .obs-flow .obs-hex code { overflow-wrap: anywhere; }

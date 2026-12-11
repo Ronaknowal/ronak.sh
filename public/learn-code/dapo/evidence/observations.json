@@ -1,14 +1,14 @@
 {
   "source_reports": {
-    "response-baseline-73\\report.json": "e4dd7745ce853077b8accd690fcc6314ca337a03d89ce4ff181d0ae14ec5ee81",
-    "response-baseline-89\\report.json": "2339c8b709687bb0ffc2add68e85c82f50f6f17e2c065ea3332b843c31daa9d5",
-    "response-baseline-101\\report.json": "6e23c520fac7447b1f4a7a8ae774d426021742ee014584382526d060ef846324",
+    "response-baseline-73\\report.json": "28e0e901702882b841833bc65fe4efd43ba1366fbeaf694ff4ff0f1a8e269c11",
+    "response-baseline-89\\report.json": "ea4d20db31682fa69fc53b31fafc2ee01d7135cce14068510f039bb6a10b46a5",
+    "response-baseline-101\\report.json": "baa91296b8489318f9499c0baf06e4ab10f39e782ea6e32b5f35292b638d7f64",
     "dapo-components-73\\initial.json": "433d32daca5f18b795bc82af888c3f69ad9393f72eeb712f206950a441083c45",
-    "dapo-components-73\\events.jsonl": "beb51f30902022e2fb212067a714042e0c38d76efcf6a6ab69d133974bd76296",
+    "dapo-components-73\\events.jsonl": "58b7920b3f523cc45117722fb12db5cd4e0eb9c84efade923126293c93dfda0f",
     "dapo-components-73.status.json": "3b75b8dc9e4d384c751707ba2811078b3bfb90cc55efaf5e1251174321a086c1",
-    "dapo-components-89\\report.json": "f6413a3ede99b7a8cfac938fa11a2037e04d6948d8cb71cd05f170d67c097b51",
-    "dapo-components-101\\report.json": "230686a1fe7c0da8ea69a3a32e1fed53de9cd7fa91beb11b9cffefb1982e80f7",
-    "native/report.json": "ff578b29e089097ccc1dc35e4ce00b8cec28f7a89992b7769aba1ecd8f0e2875"
+    "dapo-components-89\\report.json": "31de0d986a06218537abde5b933a6da1e9a83707ba16dc6f1f15d9299ed4c015",
+    "dapo-components-101\\report.json": "fbf8140b2f905e148bb40bb12e6010bf371477d53fd3ad75142359e6167dea21",
+    "native/report.json": "07b79a866fb5ad8aacf84172a9348882476b77e695ed59667c2ea847e4c89161"
   },
   "runs": [
     {
@@ -46616,7 +46616,7 @@
           "maximum_error": 3.921985626220703e-05
         }
       ],
-      "interpretation": "No terminal evaluation or complete-run comparison: original guard stopped this prescribed seed; prior updates and generated work remain counted."
+      "interpretation": "No terminal evaluation or complete-run comparison: the pre-registered guard stopped this prescribed seed; prior updates and generated work remain counted."
     },
     {
       "arm": "dapo-components",
@@ -71008,7 +71008,7 @@
     "boundary": "Ordinary native objective and soft reward; no dynamic group refill; no reasoning benchmark reproduction."
   },
   "paper_cumulative": {
-    "benchmark": "AIME2024 avg@32",
+    "benchmark": "AIME 2024 avg@32",
     "base": "Qwen2.5-32B",
     "labels": [
       "naive GRPO",
@@ -71030,12 +71030,12 @@
       "name": "DeepSeek-R1-Zero-Qwen-32B",
       "score": 47
     },
-    "source": "DAPO NeurIPS2025 camera-ready Table1; progressive changes, not independent effects"
+    "source": "DAPO NeurIPS 2025 camera-ready Table 1; progressive changes, not independent effects"
   },
   "limits": [
-    "All six prescribed scratch arms/seeds retained, including any stopped scientific guards; no best-run selection or retry.",
+    "All six prescribed scratch arms/seeds kept, including any stopped scientific guards; no best-run selection or retry.",
     "Failed runs have no terminal metric; incomplete observations do not support a paired six-run superiority claim.",
-    "Short-label task with reused32-record evaluation cohort, not mathematical reasoning.",
+    "Short-label task with a reused 32-record evaluation cohort, not mathematical reasoning.",
     "Native objective has no dynamic refill and different group epsilon.",
     "Local elapsed totals are affected by shared-host load; no paper-scale speed claim."
   ]

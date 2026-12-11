@@ -1,0 +1,182 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → r that section 5 will need.\n\ndg_common.py\n\nLoading program…\n",
+   "runon? tSe | iBa | pSp | rXi | lCo"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "minFont": [
+   [
+    "Time line of one request: a long prefill",
+    12.6,
+    "true"
+   ],
+   [
+    "Roofline with prefill on the compute roo",
+    12.6,
+    "true"
+   ],
+   [
+    "Two time lines of one replica: a whole p",
+    12.6,
+    "true"
+   ],
+   [
+    "Router, prefill pool and decode pool, wi",
+    12.6,
+    "true"
+   ],
+   [
+    "Prefill of 4000 tokens and its KV transf",
+    12.6,
+    "true"
+   ],
+   [
+    "Four tenths of a second of work on singl",
+    12.6,
+    "true"
+   ],
+   [
+    "99th-percentile time to first token and ",
+    12.6,
+    "true"
+   ],
+   [
+    "State diagram of a KV block lease: compu",
+    12.6,
+    "true"
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 794,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "768": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → r that section 5 will need.\n\ndg_common.py\n\nLoading program…\n",
+   "runon? tSe | iBa | pSp | rXi | lCo"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "minFont": [
+   [
+    "Time line of one request: a long prefill",
+    12.5,
+    ""
+   ],
+   [
+    "Roofline with prefill on the compute roo",
+    12.5,
+    ""
+   ],
+   [
+    "Two time lines of one replica: a whole p",
+    12.5,
+    ""
+   ],
+   [
+    "Router, prefill pool and decode pool, wi",
+    12.5,
+    ""
+   ],
+   [
+    "Prefill of 4000 tokens and its KV transf",
+    12.5,
+    ""
+   ],
+   [
+    "Four tenths of a second of work on singl",
+    12.5,
+    ""
+   ],
+   [
+    "99th-percentile time to first token and ",
+    12.5,
+    ""
+   ],
+   [
+    "State diagram of a KV block lease: compu",
+    12.5,
+    ""
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 603,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "1280": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → r that section 5 will need.\n\ndg_common.py\n\nLoading program…\n",
+   "runon? tSe | iBa | pSp | rXi | lCo"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "minFont": [
+   [
+    "Time line of one request: a long prefill",
+    13.7,
+    ""
+   ],
+   [
+    "Roofline with prefill on the compute roo",
+    13.7,
+    ""
+   ],
+   [
+    "Two time lines of one replica: a whole p",
+    13.7,
+    ""
+   ],
+   [
+    "Router, prefill pool and decode pool, wi",
+    13.7,
+    ""
+   ],
+   [
+    "Prefill of 4000 tokens and its KV transf",
+    13.7,
+    ""
+   ],
+   [
+    "Four tenths of a second of work on singl",
+    13.7,
+    ""
+   ],
+   [
+    "99th-percentile time to first token and ",
+    13.7,
+    ""
+   ],
+   [
+    "State diagram of a KV block lease: compu",
+    13.7,
+    ""
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 622,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ }
+}

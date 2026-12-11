@@ -107,9 +107,9 @@ export function SplitGradientSketchFigure() {
       <path d="M289,494 H447" stroke="#d5c3df" fill="none" />
       <text x={322} y={473}>−G/(H+1)</text>
       <text x={474} y={416}>vector leaves</text>
-      <Cells rows={state.leaves} x={474} y={451} />
-      <text x={800} y={478}>left vector leaf</text>
-      <text x={800} y={521}>right vector leaf</text>
+      <Cells rows={state.leaves} x={474} y={451} width={106} />
+      <text x={808} y={478}>left vector leaf</text>
+      <text x={808} y={521}>right vector leaf</text>
       <text x={474} y={586}>full gain {number(state.fullImprovement)}</text>
       </MultiLabelCanvas>
     <p>Both gains are quadratic improvements. These hand sums explain a search sketch, not an executed boosting fit or a speed/quality benchmark.</p>
@@ -197,7 +197,7 @@ export function JoinedSharedPullbackFigure() {
       <text x={16} y={285}>Known target row</text>
       <Cells rows={[truth]} x={16} y={324} />
       <text x={347} y={285}>δ=(σ(z)−y)/3</text>
-      <Cells rows={[state.delta]} x={347} y={324} />
+      <Cells rows={[state.delta]} x={347} y={324} width={104} />
       <path d="M289,345 H338" stroke="#d5c3df" fill="none" />
       <text x={765} y={376}>separate sigmoids</text>
       <text x={765} y={402}>no softmax sum</text>
@@ -432,9 +432,10 @@ export function OutputCovarianceFigure() {
         }}
       >Reset output covariance</button>
     </FlowControls>
-    <FlowReadout>Observing noiseless 1 at {state.labels[state.observed]} gives mean {number(state.targetMean)} and variance {number(state.targetVariance)} at {state.labels[state.opposite]}. With ρ={number(rho)}, the cross-output cross-input covariance is {number(.8 * rho)}. Negative covariance changes the mean's sign; ρ=0 removes this cross-output link. Nonzero covariance alone establishes no accuracy improvement.</FlowReadout>
+    {/* The live readout is the table caption, so every field stays within one screen of the table. */}
     <MultiLabelTable
-      caption="All actual conditional coordinates, with one positive-variance observed marginal"
+      live
+      caption={`Observing noiseless 1 at ${state.labels[state.observed]} gives mean ${number(state.targetMean)} and variance ${number(state.targetVariance)} at ${state.labels[state.opposite]}. With ρ=${number(rho)}, the cross-output cross-input covariance is ${number(.8 * rho)}. All actual conditional coordinates, with one positive-variance observed marginal:`}
     >
       <thead>
         <tr>
@@ -465,5 +466,6 @@ export function OutputCovarianceFigure() {
         </tr>)}
       </tbody>
     </MultiLabelTable>
+    <p>Negative covariance changes the mean's sign; ρ=0 removes this cross-output link. Nonzero covariance alone establishes no accuracy improvement.</p>
   </MultiLabelFigure>;
 }

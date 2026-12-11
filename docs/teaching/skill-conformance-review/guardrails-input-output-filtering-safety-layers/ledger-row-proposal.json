@@ -1,0 +1,50 @@
+{
+  "topicId": "guardrails-input-output-filtering-safety-layers",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/guardrails-input-output-filtering-safety-layers/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-09T02:14:27.005699+00:00",
+      "manuscript": "src/learn/data/topics/guardrails.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/GuardrailsDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/guardrails.jsx": "65aa10fe20a05e4b31c269e2d5c0c969b4998679c707508e407d5df5a7585a06",
+        "src/learn/components/lesson-labs/GuardrailsShared.jsx": "f1163015d210ef175af266b19f923350e0b5d79eb49603f9af60480c04379907",
+        "src/learn/components/lesson-labs/GuardrailsDrawings.jsx": "a4458ddbec3249a481e4e83cac0da00526d9dd53036350e1e9896c29bda0dc55",
+        "src/learn/components/lesson-labs/GuardrailsLabs.jsx": "d04222a5bd90b8de89917a8ed6d49cba9e63dabf0b520ba49bf142f24327ada2",
+        "src/learn/components/lesson-labs/guardrails.css": "4c75fe16aa862f03d4dddc6878df14c30d2aea8d955bc3683badf33743eb3a0a",
+        "src/learn/data/guardrails-models.js": "cb8ffb7c00f2ac230c51db96a9a5d0b880938530ce4a6ae7b05cc70e282caeef",
+        "src/learn/data/guardrails-data.js": "327a7d226275ebe87d52e4fc1c3446257eb6a9579b29793cdb44aa43191d8e7c",
+        "public/learn-code/guardrails/README.md": "350cea77ad19ec78a712621cef614f2fc94e8c54046cb01b46b1724525d1bbfd",
+        "public/learn-code/guardrails/data-provenance.md": "0f8d206f8f5fb474878de866c71970e9eecb7450a58783128dc3f7345daa1c2d",
+        "public/learn-code/guardrails/guard_text.py": "1a0e3717272313bca4927d5a63ac9d6d17588576e120d7bd6787d73974762e7e",
+        "public/learn-code/guardrails/injection_classifier.py": "4ee406160759d0ad3336fbfc8fd3371b85a593377c57719d3a0e13e126be2080",
+        "public/learn-code/guardrails/injection_classifier.py.stdout.txt": "88ece288a0c980681dc536f8492649ff108606b8ab9cb27b26720a57c14e28c4",
+        "public/learn-code/guardrails/injection_data.py": "621a00f8658bf2d42f5bfe11a26aba7dd64419f862850b2eb28b0697fa97797c",
+        "public/learn-code/guardrails/injection_data.py.stdout.txt": "5fe10cb6c44baecdb15e6949dfb04b34d3570a15dec4e57f78029fc2b43216d0",
+        "public/learn-code/guardrails/injection_scores.json": "edc75275e786be7beff6cefa0ce41a702d8dd0ad1da95385663ccd53ed86355f",
+        "public/learn-code/guardrails/injection_set.json": "3087e96f3e42ed4a99b3f58a7e76014d761556491e81c8ec5f0f2a19a73c6969",
+        "public/learn-code/guardrails/normalise_demo.py": "d0448d00ac4b548e627b24f70f35cdaf90a3f5e64d8edb28018bae015abebcd8",
+        "public/learn-code/guardrails/normalise_demo.py.stdout.txt": "fd5d069ea532deb6131e5e95e49d583323c934890a19509f32ab67450900eb74",
+        "public/learn-code/guardrails/pii_eval.py": "dd455090f679e54d4445eeb1acd0b30c13673cf58c3e677206643231bb752835",
+        "public/learn-code/guardrails/pii_eval.py.stdout.txt": "d473083e29a0222e46419479ed8888a7c5677225b73e96630265b347106f26c1",
+        "public/learn-code/guardrails/pii_regex.py": "e983fed053c3f1057d3ee93b217b0b7db5076ed11cf09a8b5008bd1588f34a70",
+        "public/learn-code/guardrails/pii_regex.py.stdout.txt": "8905618d310b94f66020effc025d0c821ea0025a1863bc2bf55c540c8edb73fc",
+        "public/learn-code/guardrails/pii_set.txt": "71ebc8aa456fef4c21157e6a7c62c7de646d9d9b672f23685596fc386f21503e",
+        "public/learn-code/guardrails/pii_spans.json": "e9867b5dcb49d61cf0db4c4f19ea237f2ed46b5d5d5add3adc756f21a725f312",
+        "public/learn-code/guardrails/sklearn_bridge.py": "7664eb1dcb9d55f3982dc1c79ed08f75b56c8d7b7773a9e63103a386ac16d99a",
+        "public/learn-code/guardrails/sklearn_bridge.py.stdout.txt": "505a40b3401cb4521f9ac49f01e11805a8f6568c4a6f6da819a236d77fd6f3e6",
+        "public/learn-code/guardrails/streaming_guard.py": "35c8c3f6c4baf17cf9ecee2a964b8f6cc74b9b5c7e9b02e722bff8b9684da236",
+        "public/learn-code/guardrails/streaming_guard.py.stdout.txt": "a87ecb9b5be94030ee30b2bc7325aedfa6b2dfa2dcf9264e0083c096941bbf1e",
+        "public/learn-code/guardrails/tool_gate.py": "b5f4ffb8cb9fc06f685db016da1de3cf0640575d227e0a963f82952af0ca658b",
+        "public/learn-code/guardrails/tool_gate.py.stdout.txt": "7e37686db23cc2bd8f9828e693dcc8f9610795c7ffccfd0477443402a3187ae0"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+  }
+}

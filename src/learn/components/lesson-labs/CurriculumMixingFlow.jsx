@@ -20,6 +20,7 @@ import {
   responseValue,
 } from "../../data/curriculum-mixing-models.js";
 import study from "../../data/curriculum-mixing-recorded-study.json";
+import { useTableFit } from "./useTableFit.js";
 import "./curriculum-mixing-flow.css";
 
 const n = (value, digits = 4) => flowNumber(value, digits);
@@ -33,9 +34,12 @@ function Figure({ name, label, caption, children }) {
     </figure>
   );
 }
-function Scroll({ label, children, matrix = false, pair = false, compact = false }) {
+function Scroll({ label, children, matrix = false, pair = false, compact = false, columns = 0, content }) {
+  const wrap = useRef(null);
+  useTableFit(wrap, matrix || pair ? 0 : columns, content);
   return (
     <div
+      ref={wrap}
       className={`mix-scroll${matrix ? " is-matrix" : ""}${pair ? " is-pair" : ""}${compact ? " is-compact" : ""}`}
       role="region"
       tabIndex={0}
@@ -87,7 +91,7 @@ function Ribbon({ shares, labels = domains }) {
 }
 export function Table({ caption, headers, rows, matrix = false, pair = false, compact = false }) {
   return (
-    <Scroll label={caption} matrix={matrix} pair={pair} compact={compact}>
+    <Scroll label={caption} matrix={matrix} pair={pair} compact={compact} columns={headers.length} content={rows}>
       <table className="mix-table">
         <caption>{caption}</caption>
         <thead>
@@ -301,12 +305,13 @@ function Plot({
 }
 
 // Place short labels beside arrow tips without touching any drawn stroke, arrowhead,
-// grid line or earlier label. A label with no free position is left to the legend.
+// grid line or earlier label. A label that cannot sit right beside its tip is moved to
+// the nearest free spot and joined to the tip by a thin leader in the arrow's colour.
 function placeTipLabels({ arrows, labels, lines, box, font }) {
-  const samples = (x1, y1, x2, y2) =>
-    Array.from({ length: 41 }, (_, i) => [
-      x1 + ((x2 - x1) * i) / 40,
-      y1 + ((y2 - y1) * i) / 40,
+  const samples = (x1, y1, x2, y2, count = 40) =>
+    Array.from({ length: count + 1 }, (_, i) => [
+      x1 + ((x2 - x1) * i) / count,
+      y1 + ((y2 - y1) * i) / count,
     ]);
   const obstacles = [];
   for (const a of arrows) {
@@ -334,10 +339,43 @@ function placeTipLabels({ arrows, labels, lines, box, font }) {
         r.y1 < p.y0 - 6 ||
         r.y0 > p.y1 + 6,
     );
+  // The point of a label box nearest to (x, y), where a leader ends.
+  const nearest = (r, x, y) => [
+    Math.min(Math.max(x, r.x0), r.x1),
+    Math.min(Math.max(y, r.y0), r.y1),
+  ];
+  // A leader may not cross a placed label or pass through another arrowhead.
+  const leaderClear = (x1, y1, x2, y2, own) =>
+    samples(x1, y1, x2, y2, 30).every(
+      ([x, y]) =>
+        placed.every(
+          (p) => x < p.x0 - 3 || x > p.x1 + 3 || y < p.y0 - 3 || y > p.y1 + 3,
+        ) &&
+        arrows.every(
+          (a) =>
+            a === own || Math.hypot(x - a.x2, y - a.y2) > a.width * 5.5 + 2,
+        ),
+    );
+  const accept = (label, r, cx, cy) => {
+    placed.push(r);
+    const [lx, ly] = nearest(r, label.x, label.y),
+      far = Math.hypot(lx - label.x, ly - label.y) > font * 1.2;
+    if (far)
+      for (const [x, y] of samples(label.x, label.y, lx, ly, 20))
+        obstacles.push([x, y, 2]);
+    return {
+      ...label,
+      cx,
+      cy,
+      ok: true,
+      leader: far ? { x1: label.x, y1: label.y, x2: lx, y2: ly } : null,
+    };
+  };
   return labels.map((label) => {
     const w = label.chars * font * 0.62,
       h = font * 1.15,
-      base = Math.atan2(label.y - label.oy, label.x - label.ox);
+      base = Math.atan2(label.y - label.oy, label.x - label.ox),
+      own = arrows.find((a) => a.x2 === label.x && a.y2 === label.y);
     for (const dist of [0.45, 0.9, 1.5, 2.2]) {
       for (const turn of [0, 1, -1, 2, -2, 3, -3, 4]) {
         const phi = base + (turn * Math.PI) / 4,
@@ -349,25 +387,22 @@ function placeTipLabels({ arrows, labels, lines, box, font }) {
             y0: cy - h / 2,
             y1: cy + h / 2,
           };
-        if (free(r)) {
-          placed.push(r);
-          return { ...label, cx, cy, ok: true };
-        }
+        if (free(r)) return accept(label, r, cx, cy);
       }
     }
-    // No room beside the tip: use the free spot in the plot nearest to it, so the
-    // label is still drawn (in the arrow's colour) instead of being left out.
+    // No room beside the tip: use the free spot nearest to it whose leader back
+    // to the tip crosses no label or arrowhead.
     let best = null;
     for (let cy = box.top + h / 2; cy <= box.bottom - 4 - h / 2; cy += font / 3)
       for (let cx = box.left + 4 + w / 2; cx <= box.right - w / 2; cx += font / 3) {
         const r = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 },
           d = Math.hypot(cx - label.x, cy - label.y);
-        if ((!best || d < best.d) && free(r)) best = { cx, cy, r, d };
+        if ((!best || d < best.d) && free(r)) {
+          const [lx, ly] = nearest(r, label.x, label.y);
+          if (leaderClear(label.x, label.y, lx, ly, own)) best = { cx, cy, r, d };
+        }
       }
-    if (best) {
-      placed.push(best.r);
-      return { ...label, cx: best.cx, cy: best.cy, ok: true };
-    }
+    if (best) return accept(label, best.r, best.cx, best.cy);
     return { ...label, ok: false };
   });
 }
@@ -1497,6 +1532,21 @@ export function AlignmentLab() {
                     markerEnd={arrow}
                   />
                 ))}
+                {tips
+                  .filter((t) => t.ok && t.leader)
+                  .map((t) => (
+                    <line
+                      key={`leader${t.i}`}
+                      className="mix-leader"
+                      x1={t.leader.x1}
+                      y1={t.leader.y1}
+                      x2={t.leader.x2}
+                      y2={t.leader.y2}
+                      stroke={colours[t.i]}
+                      strokeWidth={1.25}
+                      strokeDasharray="3 3"
+                    />
+                  ))}
                 {tips
                   .filter((t) => t.ok)
                   .map((t) => (

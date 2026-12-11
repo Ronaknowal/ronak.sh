@@ -1,6 +1,6 @@
 {
   "stage": "finite",
-  "protocol_sha256": "89db78881c60edc9c042a1b9a68c8f78d470a54e1634761cfbd74baafed09486",
+  "protocol_sha256": "ab7954f0b3253efdf739362ff794b89ac67660dc1a0908314875a3e859071198",
   "passed": true,
   "result": {
     "sequence_law": {

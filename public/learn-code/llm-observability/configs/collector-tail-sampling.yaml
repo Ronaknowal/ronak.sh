@@ -1,0 +1,34 @@
+# OpenTelemetry Collector (contrib distribution): keep every error trace, every trace slower
+# than 8 s, and 1% of the rest. The processor waits decision_wait after a trace's first
+# span before deciding, so all spans of one trace must reach the same collector instance;
+# in front of several collectors, route by trace ID with the load-balancing exporter.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+      http:
+
+processors:
+  tail_sampling:
+    decision_wait: 30s
+    policies:
+      - name: errors
+        type: status_code
+        status_code: { status_codes: [ERROR] }
+      - name: slow
+        type: latency
+        latency: { threshold_ms: 8000 }
+      - name: one-percent-of-the-rest
+        type: probabilistic
+        probabilistic: { sampling_percentage: 1 }
+
+exporters:
+  otlp:
+    endpoint: trace-backend:4317
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [tail_sampling]
+      exporters: [otlp]

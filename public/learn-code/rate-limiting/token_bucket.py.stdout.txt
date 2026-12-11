@@ -1,0 +1,24 @@
+Token bucket: capacity 20,000 tokens, refill 500 tokens/s
+  t=  2 s  cost  8,000  admitted   level left   12,000
+  t=  4 s  cost  9,000  admitted   level left    4,000
+  t=  6 s  cost  6,000  rejected   429, enough tokens in 2 s (Retry-After: 2)
+  t=  8 s  cost  4,000  admitted   level left    2,000
+  t= 20 s  cost 15,000  rejected   429, enough tokens in 14 s (Retry-After: 14)
+  t= 30 s  cost 25,000  too large  larger than the bucket: answer with a distinct error, not 429
+  t= 36 s  cost 12,000  admitted   level left    4,000
+  t= 40 s  cost  3,000  admitted   level left    3,000
+  t= 52 s  cost  9,000  admitted   level left        0
+  t= 58 s  cost  2,000  admitted   level left    1,000
+GCRA makes the same decisions with one stored number: True
+
+Leaky bucket as a queue: holds 20,000 tokens, drains 500 tokens/s
+  t=  2 s  cost  8,000  joined     fully sent by t=18 s
+  t=  4 s  cost  9,000  joined     fully sent by t=36 s
+  t=  6 s  cost  6,000  dropped    (queue would exceed 20,000)
+  t=  8 s  cost  4,000  joined     fully sent by t=44 s
+  t= 20 s  cost 15,000  dropped    (queue would exceed 20,000)
+  t= 30 s  cost 25,000  dropped    (queue would exceed 20,000)
+  t= 36 s  cost 12,000  joined     fully sent by t=68 s
+  t= 40 s  cost  3,000  joined     fully sent by t=74 s
+  t= 52 s  cost  9,000  joined     fully sent by t=92 s
+  t= 58 s  cost  2,000  joined     fully sent by t=96 s

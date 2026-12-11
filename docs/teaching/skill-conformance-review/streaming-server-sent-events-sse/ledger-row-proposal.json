@@ -1,0 +1,42 @@
+{
+  "topicId": "streaming-server-sent-events-sse",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/streaming-server-sent-events-sse/delivery.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-09T02:21:03.667504+00:00",
+      "manuscript": "src/learn/data/topics/streaming-sse.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/streaming-sse/StreamFigures.jsx",
+      "files": {
+        "src/learn/data/topics/streaming-sse.jsx": "b53e7aebddcdca434c227118df42f0cfe8e3c04c893e331ab6c8794f55fdbdd8",
+        "src/learn/components/lesson-labs/streaming-sse/StreamFigures.jsx": "a6e9013d2fbbe788a4eb49bc72a68956833c4df94773245dda786967d02b54cd",
+        "src/learn/components/lesson-labs/streaming-sse/StreamLabs.jsx": "953b9460556eb5064e9f508dc24f7311263dbebf1ad856141db450147a9174e0",
+        "src/learn/components/lesson-labs/streaming-sse/StreamPrimitives.jsx": "cc8e93211209f812cf6542d13613c33a5468699e7648e2f557ac18d3701ff30e",
+        "src/learn/components/lesson-labs/streaming-sse/streaming-sse.css": "a71c9824825c66f65ef78253d9b705557689f8cf93cbd98cf230c4804e9b2b7d",
+        "src/learn/data/streaming-sse-models.js": "58d1e109a47f6a7e717ef420dc0d6f392b0f9c735669b96eaeb5eabe047dc815",
+        "public/learn-code/streaming-sse/README.md": "19fc9d174964709a7284605b24f264e62827d7487dc359cb682edec6d5066714",
+        "public/learn-code/streaming-sse/data-provenance.md": "0a293b0941b65ddb08ee51a44e8be129880a8833889d078fd319171302f68961",
+        "public/learn-code/streaming-sse/delivery_model-output.txt": "d4bd6a2a4d342f7ca8db39fc13e4e6390f2519f35924c97438cdc456fd4aa7f3",
+        "public/learn-code/streaming-sse/delivery_model.py": "aff13ee60b5c6453f373cbb66d66ced6c5eb4c461e64c984a1b45799cbb7c409",
+        "public/learn-code/streaming-sse/proxy_demo-output.txt": "93394daff4b0a6078bd5ddbf663d99e54deacb24a1abeaba5832823e3ce24881",
+        "public/learn-code/streaming-sse/proxy_demo.py": "65dc5cdc7a5594c8ac1f6c6e46922a8edff7412ea63bfbf6da79454dbdbef49e",
+        "public/learn-code/streaming-sse/sse_client-output.txt": "6fcd2160b8078cb112937ef02463bb5312d9a3b916aa67b9fb832704905089c5",
+        "public/learn-code/streaming-sse/sse_client.mjs": "f299e6b90c5cc0a3328d1d30b5579f4a0164bb8b3aa5f3c5e454111ca725a525",
+        "public/learn-code/streaming-sse/sse_parser-output.txt": "9ee55bd3880eed93d7e817e75894630b0e8a373c068396ed50c4940c669b0840",
+        "public/learn-code/streaming-sse/sse_parser.py": "5cf51ed8be90b473fc1bbff6f85164f3dba4f6f620f4e67dcac7f8a10169cd8e",
+        "public/learn-code/streaming-sse/starlette_stream-output.txt": "014da6c88cf3983d87501d5a8e78b611e95fa2bba8171ef4ef18752cd7b8206d",
+        "public/learn-code/streaming-sse/starlette_stream.py": "20e2ea66d8f430145f4255661e519bf01ce5ca28586acad3d15022ee825f0c16",
+        "public/learn-code/streaming-sse/stream_demo-output.txt": "21e51f719b835c4c7ad123b62e8cef3a3d9feb90c65185c9a1a103ad43f59b19",
+        "public/learn-code/streaming-sse/stream_demo.py": "798fe222cd24cadcb39c0a3cdd50326ee8eeb2fe3760b1f4007de502496a1ed4",
+        "public/learn-code/streaming-sse/stream_server.py": "28d7bc1e979749a459ccd62da1df5cc844228fea0b0aca27da0290bfaee354db"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "independentReview": "docs/teaching/skill-conformance-review/streaming-server-sent-events-sse/review.md"
+    },
+    "nextAction": "Independent review of the revision 1 rewrite against review.md findings and the closure bar."
+  }
+}

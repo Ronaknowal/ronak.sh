@@ -1112,15 +1112,15 @@ function ArtifactState({ state }) {
     </div>
   );
 }
-/** A long recorded prompt, revealed on request directly under its button. */
-function Reveal({ text, what }) {
-  const [open, setOpen] = useState(false);
+/** A saved prompt shown in full where it is used; on a narrow column it sits in a
+ * bounded region that scrolls, so the outputs below stay close to the controls. */
+function PromptText({ text, what }) {
   return (
     <>
-      <button type="button" className="cai-more" aria-expanded={open} onClick={() => setOpen(!open)}>
-        {open ? `Hide the ${what}` : `Show the ${what} (${text.length} characters)`}
-      </button>
-      {open && <p className="cai-excerpt">{text}</p>}
+      <p className="cai-label-line">{what}</p>
+      <p className="cai-excerpt cai-prompt" role="region" aria-label={what} tabIndex={0}>
+        {text}
+      </p>
     </>
   );
 }
@@ -1297,6 +1297,13 @@ function IdPager({ ids, page = 16 }) {
   const end = Math.min(ids.length, start + page);
   return (
     <>
+      <div className="cai-id-stream" role="list" aria-label={`Encoder input IDs ${start + 1} to ${end}`}>
+        {ids.slice(start, end).map((x, i) => (
+          <span role="listitem" key={start + i}>
+            {x}
+          </span>
+        ))}
+      </div>
       <div className="cai-pager" role="group" aria-label="Page through the encoder input IDs">
         <button type="button" disabled={start === 0} onClick={() => setStart(Math.max(0, start - page))}>
           Previous {page}
@@ -1307,13 +1314,6 @@ function IdPager({ ids, page = 16 }) {
         <span>
           IDs {start + 1}–{end} of {ids.length}
         </span>
-      </div>
-      <div className="cai-id-stream" role="list" aria-label={`Encoder input IDs ${start + 1} to ${end}`}>
-        {ids.slice(start, end).map((x, i) => (
-          <span role="listitem" key={start + i}>
-            {x}
-          </span>
-        ))}
       </div>
     </>
   );
@@ -1341,14 +1341,13 @@ export function GenerationTrace() {
               options={state.data.records.map((x) => [x.id, x.id])}
             />
           </Controls>
-          <p className="cai-label-line">Encoder input: {record.critique.input_ids.length} token IDs</p>
-          <IdPager ids={record.critique.input_ids} page={12} />
+          <PromptText key={selected} text={record.critic_prompt} what="Encoder input text" />
+          <IdPager ids={record.critique.input_ids} page={6} />
           <p className="cai-result">
             Generated critique: <q>{record.critique.text}</q>
             <br />
             Generated revision: <q>{record.revision.text}</q>
           </p>
-          <Reveal key={selected} text={record.critic_prompt} what="encoder input as text" />
         </>
       )}
     </Lab>
@@ -1468,6 +1467,7 @@ export function OptionScoring() {
               options={state.data.records.map((x) => [x.id, x.id])}
             />
           </Controls>
+          <PromptText key={`${selected}-${order}`} text={pass.judge_prompt} what="Judge prompt (teacher‑forcing context)" />
           <p className="cai-result">
             Target {token} {scored.tokens[token]} after input ID{' '}
             {token === 0 ? start : scored.token_ids[token - 1]}: log p{' '}
@@ -1479,7 +1479,6 @@ export function OptionScoring() {
             {fmt(record.revision_probability_mapped[1])}; mean {fmt(record.revision_probability_mean)};
             gap {fmt(record.order_gap)}; duplicate {record.exact_duplicate ? 'yes' : 'no'}.
           </p>
-          <Reveal key={`${selected}-${order}`} text={pass.judge_prompt} what="judge prompt (teacher‑forcing context)" />
           <p className="cai-source-id">
             {state.data.model} · revision <Hash value={state.data.revision} /> ·{' '}
             {state.data.parameters.toLocaleString('en-US')} parameters · Transformers{' '}

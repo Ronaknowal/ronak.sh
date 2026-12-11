@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "7c64921da4b6493e6926caf9089ccff163c0a1af950a8c046b45c8399c92cd0e",
+  "sourceSha256": "d25fb49da0c2c1fe43cc203170862e4557db515dc4922331c1a02a016a162650",
   "boundary": "Exact projection of preserved outcomes; no re-execution or selected winner.",
   "runs": [
     {
@@ -6675,7 +6675,7 @@
     }
   ],
   "paper": {
-    "benchmark": "AIME2024 avg@32",
+    "benchmark": "AIME 2024 avg@32",
     "base": "Qwen2.5-32B",
     "labels": [
       "naive GRPO",
@@ -6697,6 +6697,6 @@
       "name": "DeepSeek-R1-Zero-Qwen-32B",
       "score": 47
     },
-    "source": "DAPO NeurIPS2025 camera-ready Table1; progressive changes, not independent effects"
+    "source": "DAPO NeurIPS 2025 camera-ready Table 1; progressive changes, not independent effects"
   }
 }

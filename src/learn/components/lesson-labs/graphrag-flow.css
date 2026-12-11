@@ -1,0 +1,55 @@
+/* GraphRAG & Agentic RAG lesson: drawings and labs inside the reading flow. */
+.gr-flow { --gr-blue:#6daeff; --gr-rose:#ff91b4; --gr-amber:#ffc266; --gr-cyan:#5fd3e6; --gr-violet:#b39cff; --gr-red:#ff7a6e; }
+.gr-figure { margin:2rem 0 2.6rem; min-width:0; container-type:inline-size; }
+.gr-figure p { margin:.65em 0; }
+.gr-figure figcaption { color:#bfc2cf; line-height:1.65; margin-top:1em; }
+.gr-graph-box { width:100%; min-width:0; }
+.gr-graph { display:block; width:100%; height:auto; }
+.gr-graph text { font:14px system-ui, sans-serif; fill:#e4e7ef; paint-order:stroke fill; stroke:#121318; stroke-width:3px; stroke-linejoin:round; }
+.gr-graph text.gr-mono { font-family:"JetBrains Mono", "Fira Code", Consolas, monospace; }
+.gr-controls { display:flex; flex-wrap:wrap; gap:1em; align-items:end; margin:1em 0; max-width:100%; }
+.gr-controls label { display:grid; grid-template-columns:minmax(0,1fr); gap:.4em; min-width:0; max-width:100%; flex:1 1 min(100%,14em); }
+.gr-controls label > span { overflow-wrap:normal; word-break:normal; }
+.gr-controls input[type=range] { width:100%; max-width:100%; box-sizing:border-box; accent-color:#ffc266; }
+.gr-controls select,.gr-controls button { font:inherit; color:inherit; background:#21232c; border:1px solid #828697; border-radius:.25em; padding:.45em .65em; max-width:100%; min-width:0; }
+.gr-controls select { width:100%; box-sizing:border-box; white-space:normal; }
+.gr-readout { font-variant-numeric:tabular-nums; margin:.6em 0; }
+.gr-readout strong { color:#ffc266; font-weight:600; }
+.gr-number { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.gr-list { list-style:none; margin:.6em 0; padding:0; display:grid; gap:.45em; }
+.gr-list li { border-top:1px solid #3c404c; padding-top:.4em; line-height:1.55; }
+.gr-list .gr-tag { display:inline-block; min-width:2.2em; color:#bfc2cf; font-variant-numeric:tabular-nums; }
+.gr-swatch { display:inline-block; width:.85em; height:.85em; margin-right:.45em; vertical-align:-.05em; border:1px solid #121318; }
+.gr-table { max-width:100%; min-width:0; }
+.gr-table table { border-collapse:collapse; font-variant-numeric:tabular-nums; max-width:100%; }
+.gr-table td,.gr-table th { padding:.5em .65em; border-bottom:1px solid #515564; text-align:left; vertical-align:top; word-break:normal; overflow-wrap:normal; }
+.gr-cards { list-style:none; margin:.5em 0; padding:0; display:grid; gap:.75em; }
+.gr-cards li { border-top:1px solid #515564; padding-top:.35em; }
+.gr-cards dl { margin:0; display:flex; flex-wrap:wrap; gap:.15em .9em; align-items:baseline; }
+.gr-cards dt { display:inline; color:#bfc2cf; font-size:max(.85em,12px); margin-right:.35em; }
+.gr-cards dd { display:inline; margin:0; }
+.gr-equation { max-width:100%; overflow-x:auto; overflow-y:hidden; }
+.gr-practice { margin:2rem 0; }
+.gr-practice details { padding:.65em 0; }
+.gr-practice summary { cursor:pointer; color:#ffc266; }
+.gr-flow code { overflow-wrap:normal; word-break:normal; }
+.gr-flow code.gr-break { overflow-wrap:anywhere; }
+.gr-flow .gr-nowrap { white-space:nowrap; }
+.gr-quote { margin:.4em 0; padding-left:.8em; border-left:3px solid #5a5f6e; color:#d6d9e2; }
+.gr-context { display:grid; gap:.5em; margin:.6em 0; }
+.gr-context section > p:first-child { margin:.2em 0; color:#bfc2cf; font-size:max(.9em,12px); }
+.gr-context ul { margin:0; padding-left:1.1em; }
+.gr-context li { line-height:1.5; }
+.gr-hit { color:#ffc266; }
+.gr-muted { color:#bfc2cf; }
+.gr-pipe-row { margin:.4em 0 1em; }
+.gr-pipe-row > p { margin:.3em 0; color:#bfc2cf; }
+.gr-strip { display:flex; flex-wrap:wrap; gap:.35em; align-items:end; }
+.gr-word { padding:.3em .1em; }
+.gr-slot { display:grid; gap:.15em; padding:.3em .55em; border-bottom:3px solid var(--gr-tone); background:color-mix(in srgb,var(--gr-tone) 14%,transparent); }
+.gr-slot small { font-size:max(.78em,12px); color:#c0c4d0; white-space:nowrap; }
+.gr-slot b { font-weight:500; color:var(--gr-tone); white-space:nowrap; }
+.gr-pattern code { overflow-wrap:anywhere; }
+.gr-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr)); gap:1.5em; align-items:start; }
+.gr-budget { display:grid; gap:.3em; margin:.6em 0; }
+.gr-trace { list-style:none; padding:0; margin:.6em 0; display:grid; gap:.5em; }

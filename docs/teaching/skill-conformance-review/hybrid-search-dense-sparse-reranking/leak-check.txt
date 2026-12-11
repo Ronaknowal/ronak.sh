@@ -1,0 +1,17 @@
+0.912: lab=True output=False
+1.051: lab=True output=False
+1.133: lab=True output=False
+0.947: lab=True output=False
+1.059: lab=True output=False
+3.153: lab=True output=False
+0.855: lab=True output=False
+0.476: lab=True output=True
+0.375: lab=True output=False
+0.951: lab=True output=True
+0.927: lab=True output=False
+0.168: lab=True output=False
+1.492: lab=True output=False
+0.916: lab=True output=False
+0.886: lab=True output=False
+0.844: lab=True output=False
+lab values: 5387 | practice values with a match: 16 of 48

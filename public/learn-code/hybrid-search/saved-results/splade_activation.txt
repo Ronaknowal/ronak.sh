@@ -1,0 +1,15 @@
+
+'Drives that shut down on hot afternoons usually have blocked cabinet filters.'
+  word pieces : ['[CLS]', 'drives', 'that', 'shut', 'down', 'on', 'hot', 'afternoons', 'usually', 'have', 'blocked', 'cabinet', 'filters', '.', '[SEP]']
+  nonzero weights: 3947 of 30522
+  top 20 (* = not in the text):
+    . 3.13, on 3.01, that 2.97, afternoons 2.80, hot 2.74, filters 2.70, nights* 2.70, have 2.67, cabinet 2.66, warm* 2.60, which* 2.58, blocked 2.57, shut 2.53, mornings* 2.53, evenings* 2.52, down 2.51, windows* 2.49, days* 2.49, cool* 2.48, afternoon* 2.42
+
+'Firmware rollback for the TX-4891-C controller.'
+  word pieces : ['[CLS]', 'firm', '##ware', 'roll', '##back', 'for', 'the', 'tx', '-', '48', '##9', '##1', '-', 'c', 'controller', '.', '[SEP]']
+  nonzero weights: 3796 of 30522
+  top 20 (* = not in the text):
+    . 3.19, for 3.04, c 2.95, - 2.95, ;* 2.87, ##1 2.84, controller 2.77, 48 2.75, the 2.72, a* 2.66, ##9 2.59, roll 2.55, tx 2.54, on* 2.53, ##2* 2.51, of* 2.51, controllers* 2.49, e* 2.49, ##3* 2.46, ,* 2.46
+
+BM25 weights for D22 (only its own terms can be nonzero):
+    drives 5.15, summer 5.15, down 4.47, afternoons 3.68, blocked 3.68, cabinet 3.68, filters 3.68, hot 3.68, shut 3.68, shutting 3.68, clean 3.20, during 3.20, filter 3.20, mats 3.20, month 3.20, replace 3.20, have 2.88, usually 2.29, or 2.16, that 2.04, every 1.84, in 1.41, on 1.30, the 0.16

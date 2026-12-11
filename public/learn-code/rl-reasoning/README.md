@@ -66,7 +66,7 @@ and constructed numerical checks are distinct evidence.
 - `reasoning_study.py`: prospective plan, complete experiments and evaluation.
 - `reasoning_trl.py`: pinned pretrained policy, ordinary GRPO API and parity.
 - `tiny_causal_lm.py`: the exact prerequisite implementation from Causal
-  Language Modeling, SHA256 `9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103`.
+  Language Modeling, SHA256 `5bdd75897af6b072a5fe439780416a8f8c28b76e1c3afcf011ca0f048c7eaeba`.
   This lesson imports its model classes. Its standalone character-LM command
   still runs with the bundled Alice train/heldout files and provenance. That
   optional character-level experiment was not rerun for this lesson.

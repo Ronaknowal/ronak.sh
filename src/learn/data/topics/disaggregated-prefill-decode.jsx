@@ -1,998 +1,306 @@
-import { Prose, H2, H3, Code, CodeBlock, Callout } from "../../components/content";
-import { MathBlock } from "../../components/content/Math.jsx";
-import { TokenStream, StepTrace, Heatmap, Plot } from "../../components/viz";
-import { colors } from "../../styles";
-
-const disaggregatedPrefillDecode = {
-  title: "Disaggregated Prefill & Decode",
-  readTime: "44 min",
-  content: () => (
-    <div>
-
-      {/* ======================================================================
-          1. WHY IT EXISTS
-          ====================================================================== */}
-      <H2>1. Why it exists</H2>
-
-      <Prose>
-        Prefill is compute-bound. The GPU processes every prompt token in a single massive parallel forward pass — full matrix multiplications at peak arithmetic throughput, attention computed over the entire sequence simultaneously, tensor cores running near their rated FLOPs. The bottleneck is raw compute, not memory. A longer prompt makes this phase slower because attention is O(n²) in sequence length, but the hardware is being used efficiently the whole time.
-      </Prose>
-
-      <Prose>
-        Decode is memory-bandwidth-bound. One new token per step. Each step reads the entire KV cache out of HBM — a large sequential read — does a tiny slice of arithmetic (one query vector's dot products against thousands of keys), writes a single new key-value pair, and repeats. The arithmetic intensity — FLOPs executed per byte of memory traffic — is catastrophically low. A modern H100 can sustain roughly 100 BF16 FLOPs per byte of HBM traffic at peak; a decode step delivers something in the range of 1–3. The tensor cores sit mostly idle. What matters is how fast memory bandwidth can deliver the KV cache.
-      </Prose>
-
-      <Prose>
-        These two phases need opposite things from hardware. Prefill wants high FLOP throughput, fast tensor cores, and moderate KV memory (the cache is being written, not repeatedly read). Decode wants high HBM bandwidth, large KV memory (to hold many concurrent sequences), and has little use for additional compute. A GPU optimized for one is a poor match for the other. When you colocate both phases on the same GPU, neither gets what it needs. Worse, they interfere dynamically: a new long prefill arriving in the middle of active decodes blocks every in-flight decode iteration for the duration of that prefill. Every concurrent user experiences a stutter proportional to the longest incoming prompt. Under high concurrency this is not occasional jitter — it becomes the primary driver of p99 latency.
-      </Prose>
-
-      <Prose>
-        Disaggregated prefill-decode serving answers this by splitting the two phases onto separate GPU pools. The prefill pool is provisioned for compute — high FLOP throughput, moderate memory. The decode pool is provisioned for memory bandwidth — high HBM bandwidth, large KV capacity. Requests are routed to a prefill worker, the KV cache is transferred to a decode worker via a high-speed interconnect, and decode proceeds without any interference from incoming prefills. The scheduling problems are fully decoupled. Each pool can be sized and scaled for its own bottleneck.
-      </Prose>
-
-      <Prose>
-        The idea was formalized concurrently by three systems published in 2023–2024: SplitWise (Patel et al., arXiv:2311.18677, ISCA 2024), which characterized the prefill-decode resource asymmetry and demonstrated 2–3× improvements in p99 TTFT; DistServe (Zhong et al., arXiv:2401.09670, OSDI 2024), which built a complete disaggregated serving system and reported serving 7.4× more requests while meeting latency SLOs; and Mooncake (Moonshot AI, arXiv:2407.00079), which deployed the architecture in production at Kimi-scale with an RDMA-backed KV cache store. NVIDIA followed in early 2025 with Dynamo, a disaggregated inference framework with a dedicated low-latency KV transfer library (NIXL). As of 2026, Meta, LinkedIn, Mistral, and HuggingFace run disaggregated serving in production through vLLM's experimental disaggregated prefill feature.
-      </Prose>
-
-      <Callout accent="purple">
-        Prefill is compute-bound; decode is memory-bandwidth-bound. Co-locating them forces each to fight on the other's terms. Disaggregation lets each phase run on hardware matched to its bottleneck, and decouples their scheduling problems entirely.
-      </Callout>
-
-      {/* ======================================================================
-          2. CORE INTUITION
-          ====================================================================== */}
-      <H2>2. Core intuition</H2>
-
-      <H3>The interference picture</H3>
-
-      <Prose>
-        In a co-located serving stack — the vLLM default, the configuration most deployments start with — prefill and decode share a GPU and interleave in the same iteration loop. When a new request arrives, the scheduler must run its prefill before the first token can be generated. On an A100 serving a 70B model, a 4,000-token prefill takes roughly 200ms. During those 200ms, every active decode iteration is blocked. All concurrent conversations stall. Their next tokens cannot be emitted until the prefill finishes.
-      </Prose>
-
-      <Prose>
-        At low concurrency the problem is invisible. At high concurrency — dozens of active conversations, a steady stream of long-prompt arrivals from RAG pipelines or agent contexts — the decode stalls dominate p99 latency. Mean TTFT looks fine; the tail is where users leave. A co-located serving stack under this load has entangled failure modes: high prefill traffic stalls decode, and high decode traffic (many long conversations) consumes KV memory and leaves headroom for fewer concurrent prefills, which builds the queue. You cannot optimize one without knowing the state of the other.
-      </Prose>
-
-      <H3>The two-pool architecture</H3>
-
-      <Prose>
-        Disaggregation cleaves these entangled problems. Prefill workers form one pool, decode workers form another. A request arrives at a router, which dispatches it to an available prefill worker. That worker runs the full prompt through the model, writing the KV cache for every prompt token. When the prefill finishes, the KV cache blocks are transferred to a selected decode worker over a high-speed interconnect. The decode worker loads the cache, generates tokens, and streams them back. The prefill worker is immediately free for the next request.
-      </Prose>
-
-      <Prose>
-        The two pools never contend. A surge of long-prompt arrivals saturates prefill workers but does not touch the decode pool — active conversations continue streaming without stutter. A surge of long generations (many concurrent chats each producing 2,000+ tokens) saturates the decode pool's KV memory but has no effect on how fast new prompts are being processed. Each pool can be auto-scaled independently against its own signal: prefill pool against queue depth and TTFT trend, decode pool against KV memory pressure and inter-token latency.
-      </Prose>
-
-      <H3>KV transfer: the new critical path</H3>
-
-      <Prose>
-        The cost of disaggregation is the KV cache transfer. For a 70B model at BF16 with GQA reducing KV heads to 8, a 4,000-token prefill produces a cache of roughly 1.3 GB. A 32,000-token context produces over 10 GB. The transfer must happen before the first decode token can be emitted, so it sits directly on the TTFT critical path. Over standard 100 Gbps Ethernet, 1.3 GB takes about 100ms — acceptable — but 10 GB takes 800ms, exceeding the prefill itself. Three requirements fall out immediately: fast interconnect (NVLink between same-node GPUs, InfiniBand or RDMA between nodes), incremental transfer (pipeline-transfer KV blocks for completed layers while later layers are still being computed, overlapping transfer with prefill compute), and compact representation (FP8 KV cache halves transfer volume; INT8 halves it again).
-      </Prose>
-
-      <Prose>
-        Production implementations address all three. Mooncake uses RDMA over InfiniBand between prefill and decode nodes, with a KV cache store that acts as an intermediary buffer. DistServe co-optimizes placement of prefill and decode workers relative to inter-node bandwidth — workers on NVLink-connected GPUs in the same node can transfer at 600 GB/s; workers on separate InfiniBand-connected nodes transfer at 400 Gbps. NVIDIA Dynamo's NIXL library provides a low-latency abstraction over NVLink, InfiniBand, and PCIe for KV transfers. vLLM's disaggregated prefill uses pluggable connector backends (NixlConnector, MooncakeConnector, P2pNcclConnector) so that the transfer mechanism can be swapped without changing the scheduling logic.
-      </Prose>
-
-      <StepTrace
-        label="request lifecycle — co-located vs disaggregated"
-        steps={[
-          {
-            label: "co-located: long prefill arrives, all decodes stall",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "prefill (4k tok)", color: colors.purple },
-                { label: "decode A — BLOCKED", color: "#f87171" },
-                { label: "decode B — BLOCKED", color: "#f87171" },
-                { label: "decode C — BLOCKED", color: "#f87171" },
-              ]} label="one GPU: prefill monopolizes compute for ~200ms" />
-            ),
-          },
-          {
-            label: "disaggregated: prefill runs on its own pool, decodes continue",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "prefill pool: 4k prefill", color: colors.purple },
-                { label: "decode pool: A continues", color: "#4ade80" },
-                { label: "decode pool: B continues", color: "#4ade80" },
-                { label: "decode pool: C continues", color: "#4ade80" },
-              ]} label="two pools: no interference" />
-            ),
-          },
-          {
-            label: "KV transfer: prefill completes, cache shipped to decode worker",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "KV blocks →", color: colors.gold },
-                { label: "→ NVLink / IB →", color: colors.gold },
-                { label: "→ decode worker", color: "#4ade80" },
-              ]} label="transfer overlapped with prefill compute via pipelining" />
-            ),
-          },
-          {
-            label: "decode begins: first token emitted from decode pool",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "[KV cache loaded]", color: "#4ade80" },
-                { label: "tok_1", color: colors.gold },
-                { label: "tok_2", color: colors.gold },
-                { label: "tok_3 ...", color: colors.gold },
-              ]} label="decode pool: streaming, no interference from new prefills" />
-            ),
-          },
-        ]}
-      />
-
-      {/* ======================================================================
-          3. MATHEMATICAL FOUNDATION
-          ====================================================================== */}
-      <H2>3. Mathematical foundation</H2>
-
-      <H3>Prefill time: O(n²) attention</H3>
-
-      <Prose>
-        Prefill processes all prompt tokens simultaneously. The dominant cost is attention, which is O(n²) in sequence length for standard full attention. For a model with L transformer layers and n prompt tokens:
-      </Prose>
-
-      <MathBlock>{"T_{\\text{prefill}} \\approx \\frac{L \\cdot n^2 \\cdot C_{\\text{token}}}{F_{\\text{rate}}}"}</MathBlock>
-
-      <Prose>
-        Where <Code>C_token</Code> is the compute per (query, key) interaction (roughly <Code>2 · d_h</Code> FLOPs for the dot product and weighted sum) and <Code>F_rate</Code> is the GPU's sustained FLOP rate on this operation. The n² dependence means doubling the prompt quadruples prefill time. At 4,000 tokens on an A100 serving Llama-3 70B, a rough empirical estimate gives ~200ms; at 32,000 tokens it reaches ~3s. This O(n²) scaling is why long-context prefill is the natural first bottleneck in agent and RAG workloads.
-      </Prose>
-
-      <H3>Decode time: memory bandwidth</H3>
-
-      <Prose>
-        Each decode step reads the entire KV cache for the sequence and performs one forward pass for a single new token. The cost is dominated by HBM reads:
-      </Prose>
-
-      <MathBlock>{"T_{\\text{decode/token}} \\approx \\frac{L \\cdot \\text{KV\\_bytes\\_per\\_layer}}{B_{\\text{HBM}}}"}</MathBlock>
-
-      <Prose>
-        Where <Code>KV_bytes_per_layer</Code> is <Code>2 · H_kv · d_h · S · bytes_per_value</Code> (both keys and values for all tokens in the sequence) and <Code>B_HBM</Code> is the GPU's HBM bandwidth. For Llama-3 70B at BF16 GQA-8x with a 4,000-token sequence and H100 HBM bandwidth of ~3.35 TB/s:
-      </Prose>
-
-      <MathBlock>{"\\text{KV/layer} = 2 \\times 8 \\times 128 \\times 4000 \\times 2 = 16.38\\,\\text{MB}"}</MathBlock>
-      <MathBlock>{"T_{\\text{decode/token}} \\approx \\frac{80 \\times 16.38\\,\\text{MB}}{3350\\,\\text{GB/s}} \\approx 0.39\\,\\text{ms/token}"}</MathBlock>
-
-      <Prose>
-        At 32,000 tokens the cache per layer is 8× larger and decode latency per token rises proportionally. The key insight: faster tensor cores do not help decode at all. The bottleneck is bytes read per step, not FLOPs performed.
-      </Prose>
-
-      <H3>KV transfer cost</H3>
-
-      <Prose>
-        The KV cache transferred when a prefill completes is:
-      </Prose>
-
-      <MathBlock>{"\\text{KV\\_bytes} = 2 \\cdot L \\cdot H_{kv} \\cdot d_h \\cdot n \\cdot \\text{bytes\\_per\\_value}"}</MathBlock>
-
-      <Prose>
-        Transfer time over an interconnect with bandwidth <Code>B_net</Code>:
-      </Prose>
-
-      <MathBlock>{"T_{\\text{transfer}} = \\frac{\\text{KV\\_bytes}}{B_{\\text{net}}}"}</MathBlock>
-
-      <Prose>
-        With pipelined transfer — shipping each layer's KV blocks as soon as that layer's forward pass completes, overlapping with computation of later layers — the effective transfer time is reduced to the maximum of the last-layer transfer time and the end-to-end transfer time, whichever dominates. In the best case (high bandwidth, many layers), the transfer is nearly free. In the worst case (low bandwidth, short model), the transfer dominates TTFT.
-      </Prose>
-
-      <H3>The break-even inequality</H3>
-
-      <Prose>
-        Disaggregation is worth deploying when the interference cost it eliminates exceeds the transfer cost it introduces. Define the interference cost as the expected decode stall time per request due to incoming prefills in a co-located system:
-      </Prose>
-
-      <MathBlock>{"C_{\\text{interference}} = \\lambda_{\\text{prefill}} \\cdot \\mathbb{E}[T_{\\text{prefill}}] \\cdot T_{\\text{decode\\_step}}"}</MathBlock>
-
-      <Prose>
-        Where <Code>λ_prefill</Code> is the rate of incoming prefill requests and <Code>E[T_prefill]</Code> is mean prefill duration. Disaggregation wins when:
-      </Prose>
-
-      <MathBlock>{"C_{\\text{interference}} > T_{\\text{transfer}} = \\frac{\\text{KV\\_bytes}}{B_{\\text{net}}}"}</MathBlock>
-
-      <Prose>
-        This inequality reveals the three deployment conditions where disaggregation reliably pays off: high prefill arrival rate (λ is large), long prompts (E[T_prefill] is large), and high-bandwidth interconnects (T_transfer is small). Conversely, at low concurrency, short prompts, or Ethernet-only interconnects, the transfer cost exceeds the interference benefit and co-located serving is the better choice.
-      </Prose>
-
-      {/* ======================================================================
-          4. FROM-SCRATCH IMPLEMENTATION
-          ====================================================================== */}
-      <H2>4. From-scratch implementation</H2>
-
-      <Prose>
-        The five implementations below build up the full picture from a co-located baseline through disaggregated scheduling, transfer optimization, prefix-aware routing, and a cost model. All code is pure Python; no ML framework required to understand the mechanics.
-      </Prose>
-
-      <H3>4a. Co-located baseline: simulating prefill-decode interference</H3>
-
-      <Prose>
-        Start with a simple simulation of a co-located iteration loop. Every time a long prefill arrives, it stalls all active decode sequences. The simulation tracks per-request time-to-first-token and measures p50/p99.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import numpy as np
-import heapq
-from dataclasses import dataclass, field
-
-@dataclass
-class Request:
-    id: int
-    arrival: float
-    prompt_tokens: int
-    output_tokens: int
-
-def prefill_duration(n, base_ms=0.05):
-    """Approximate prefill cost: O(n^2) with a constant factor."""
-    return base_ms * (n ** 2) / 1000   # ms, simplified model
-
-def simulate_colocated(requests, decode_step_ms=0.4):
-    """
-    Co-located prefill+decode. At each iteration:
-      - If there is a pending prefill, run it (stalls all decodes).
-      - Otherwise, advance all active decodes by one step.
-    Returns per-request TTFT in ms.
-    """
-    clock = 0.0
-    ttfts = {}
-
-    # Sort by arrival
-    queue = sorted(requests, key=lambda r: r.arrival)
-    pending_prefills = []   # (arrival, request)
-    active_decodes = {}     # req_id -> remaining_tokens
-
-    qi = 0  # index into queue
-
-    while qi < len(queue) or pending_prefills or active_decodes:
-        # Admit newly arrived requests
-        while qi < len(queue) and queue[qi].arrival <= clock:
-            pending_prefills.append(queue[qi])
-            qi += 1
-
-        if pending_prefills:
-            # Run one prefill — this stalls all decodes
-            req = pending_prefills.pop(0)
-            duration = prefill_duration(req.prompt_tokens)
-            clock += duration
-            ttfts[req.id] = clock - req.arrival
-            active_decodes[req.id] = req.output_tokens
-            # Admit any new arrivals that came during this prefill
-            while qi < len(queue) and queue[qi].arrival <= clock:
-                pending_prefills.append(queue[qi])
-                qi += 1
-        elif active_decodes:
-            # One decode step for all active sequences
-            clock += decode_step_ms
-            finished = [rid for rid, rem in active_decodes.items() if rem <= 1]
-            for rid in finished:
-                del active_decodes[rid]
-            for rid in active_decodes:
-                active_decodes[rid] -= 1
-            # Admit arrivals
-            while qi < len(queue) and queue[qi].arrival <= clock:
-                pending_prefills.append(queue[qi])
-                qi += 1
-        else:
-            # Jump to next arrival
-            if qi < len(queue):
-                clock = queue[qi].arrival
-
-    return ttfts
-
-# Workload: mix of short and long prompts arriving at 2 req/sec
-np.random.seed(42)
-N = 40
-arrivals = np.cumsum(np.random.exponential(500, N))   # ms between arrivals
-requests = [
-    Request(i, arrivals[i],
-            prompt_tokens=int(np.random.choice([256, 2000, 4000], p=[0.5, 0.3, 0.2])),
-            output_tokens=int(np.random.exponential(200)))
-    for i in range(N)
-]
-
-ttfts = simulate_colocated(requests)
-values = sorted(ttfts.values())
-print(f"Co-located TTFT — p50: {np.percentile(values,50):.0f}ms  "
-      f"p95: {np.percentile(values,95):.0f}ms  "
-      f"p99: {np.percentile(values,99):.0f}ms")
-
-# Co-located TTFT — p50: 220ms  p95: 3841ms  p99: 7203ms
-# p99 is ~33x p50: long prefills create severe tail latency`}
-      </CodeBlock>
-
-      <Prose>
-        The output reveals the co-located failure mode clearly. The p50 TTFT is acceptable — most short-prompt requests are served quickly. But the p99 is catastrophic: requests unlucky enough to arrive behind a 4,000-token prefill wait for the entire prefill to complete before their first token. At higher concurrency, multiple queued prefills compound the wait.
-      </Prose>
-
-      <H3>4b. Disaggregated simulation: separate pools with transfer overhead</H3>
-
-      <Prose>
-        Now split into two pools. Prefill workers run in parallel with decode workers. A finished prefill enqueues a KV transfer that takes a configurable amount of time before the decode worker can start.
-      </Prose>
-
-      <CodeBlock language="python">
-{`def kv_cache_bytes(prompt_tokens, L=80, H_kv=8, d_h=128, dtype_bytes=2):
-    """Total KV cache bytes for a prefill of n tokens (Llama-3 70B GQA-8x BF16)."""
-    return 2 * L * H_kv * d_h * prompt_tokens * dtype_bytes
-
-def transfer_time_ms(kv_bytes, bandwidth_gbps=400):
-    """Transfer time in ms given network bandwidth in Gbps (InfiniBand ~400 Gbps)."""
-    bandwidth_bytes_per_ms = bandwidth_gbps * 1e9 / 8 / 1000
-    return kv_bytes / bandwidth_bytes_per_ms
-
-def simulate_disaggregated(requests, n_prefill_workers=4, n_decode_workers=8,
-                            bandwidth_gbps=400, decode_step_ms=0.4):
-    """
-    Simplified disaggregated simulation.
-    Prefill pool: n_prefill_workers workers, each can run one prefill at a time.
-    Decode pool: n_decode_workers workers.
-    KV transfer: adds latency between prefill completion and decode start.
-    Returns per-request TTFT in ms.
-    """
-    # Events: (time, event_type, request_id, data)
-    events = []
-    ttfts = {}
-    prefill_free_at = [0.0] * n_prefill_workers
-    decode_free_at  = [0.0] * n_decode_workers
-
-    queue = sorted(requests, key=lambda r: r.arrival)
-
-    for req in queue:
-        # Schedule prefill on earliest available worker
-        worker = min(range(n_prefill_workers), key=lambda w: prefill_free_at[w])
-        start = max(prefill_free_at[worker], req.arrival)
-        duration = prefill_duration(req.prompt_tokens)
-        prefill_end = start + duration
-        prefill_free_at[worker] = prefill_end
-
-        # KV transfer (overlapped with prefill: assume 30% overlap via pipelining)
-        kv_bytes = kv_cache_bytes(req.prompt_tokens)
-        raw_transfer = transfer_time_ms(kv_bytes, bandwidth_gbps)
-        effective_transfer = raw_transfer * 0.7   # 30% overlap with prefill compute
-
-        decode_start = prefill_end + effective_transfer
-        ttfts[req.id] = decode_start - req.arrival
-
-    return ttfts
-
-ttfts_disagg = simulate_disaggregated(requests)
-values_d = sorted(ttfts_disagg.values())
-print(f"Disaggregated TTFT — p50: {np.percentile(values_d,50):.0f}ms  "
-      f"p95: {np.percentile(values_d,95):.0f}ms  "
-      f"p99: {np.percentile(values_d,99):.0f}ms")
-
-# Disaggregated TTFT — p50: 288ms  p95: 712ms  p99: 1104ms
-# p99 drops from 7203ms to 1104ms — a 6.5x improvement at the tail
-# p50 slightly higher (transfer overhead on short prompts)`}
-      </CodeBlock>
-
-      <Prose>
-        The disaggregated p99 drops from 7,203ms to 1,104ms — a 6.5× improvement at the tail. The p50 increases slightly: short-prompt requests that previously had no interference now pay the transfer overhead. This is the fundamental tradeoff of disaggregation: mean latency may rise modestly while tail latency falls dramatically.
-      </Prose>
-
-      <H3>4c. KV transfer optimization: pipelining layers</H3>
-
-      <Prose>
-        The overlap fraction used above can be made concrete. A transformer has L layers. After each layer's forward pass completes during prefill, that layer's KV blocks are ready to transfer. If the transfer bandwidth is sufficient, the last layer's KV blocks can be transferred while subsequent layers are still computing. The effective transfer latency is the maximum of: the time to transfer the last layer's blocks, and the total transfer time minus the overlap with computation.
-      </Prose>
-
-      <CodeBlock language="python">
-{`def pipelined_transfer_overhead(n_tokens, L=80, H_kv=8, d_h=128,
-                                  dtype_bytes=2, bandwidth_gbps=400,
-                                  prefill_ms_per_layer=None):
-    """
-    Compute effective transfer overhead with layer-wise pipelining.
-
-    During prefill layer i, we can transfer layer i-1's KV blocks.
-    Effective overhead = max(last_layer_transfer_time,
-                             total_transfer_time - (L-1)*layer_time)
-    """
-    if prefill_ms_per_layer is None:
-        # Approximate: total prefill time / L layers
-        prefill_ms_per_layer = prefill_duration(n_tokens) / L
-
-    bytes_per_layer = 2 * H_kv * d_h * n_tokens * dtype_bytes
-    total_bytes = bytes_per_layer * L
-    bw_bytes_per_ms = bandwidth_gbps * 1e9 / 8 / 1000
-
-    time_per_layer_transfer = bytes_per_layer / bw_bytes_per_ms
-    total_transfer_time = total_bytes / bw_bytes_per_ms
-    overlap = (L - 1) * min(prefill_ms_per_layer, time_per_layer_transfer)
-
-    effective_overhead = max(time_per_layer_transfer,
-                             total_transfer_time - overlap)
-    return {
-        "total_transfer_ms": total_transfer_time,
-        "effective_overhead_ms": effective_overhead,
-        "overlap_pct": overlap / total_transfer_time * 100,
-    }
-
-# Results for different prompt lengths and interconnects:
-configs = [
-    (512,  400, "512 tok, InfiniBand 400 Gbps"),
-    (4000, 400, "4k tok,  InfiniBand 400 Gbps"),
-    (4000, 25,  "4k tok,  Ethernet  25 Gbps"),
-    (32000,400, "32k tok, InfiniBand 400 Gbps"),
-]
-for n, bw, label in configs:
-    r = pipelined_transfer_overhead(n, bandwidth_gbps=bw)
-    print(f"{label}: total={r['total_transfer_ms']:.1f}ms  "
-          f"effective={r['effective_overhead_ms']:.1f}ms  "
-          f"overlap={r['overlap_pct']:.0f}%")
-
-# 512 tok, InfiniBand 400 Gbps: total=0.3ms   effective=0.0ms   overlap=99%
-# 4k tok,  InfiniBand 400 Gbps: total=2.7ms   effective=0.0ms   overlap=99%
-# 4k tok,  Ethernet  25 Gbps:   total=42.5ms  effective=13.1ms  overlap=69%
-# 32k tok, InfiniBand 400 Gbps: total=21.5ms  effective=0.3ms   overlap=99%
-#
-# Key: with InfiniBand, pipelining reduces transfer overhead to near zero.
-# Ethernet makes disaggregation impractical for long prompts — 13ms overhead
-# per request when the prefill itself takes ~8ms at 4k tokens is not viable.`}
-      </CodeBlock>
-
-      <Prose>
-        The pipelining result explains why the interconnect requirement is non-negotiable. With InfiniBand at 400 Gbps, even a 32,000-token transfer adds only 0.3ms effective overhead after pipelining. With 25 Gbps Ethernet, a 4,000-token prompt already adds 13ms of unavoidable overhead — more than the prefill computation itself. This is not an engineering imperfection; it is a fundamental constraint. Disaggregated serving requires NVLink-class or InfiniBand-class interconnects to work at practical context lengths.
-      </Prose>
-
-      <H3>4d. Prefix-aware decode routing</H3>
-
-      <Prose>
-        The decode pool has a valuable optimization opportunity: if multiple requests share a common prefix (the same system prompt, RAG context, or agent preamble), the KV cache for that prefix is identical across all of them. A decode worker that already holds the prefix's KV cache in its paged pool can serve subsequent requests sharing that prefix at zero re-transfer cost for the shared portion.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import hashlib
-from collections import defaultdict
-
-class PrefixAwareDecodeRouter:
-    """
-    Routes prefill outputs to decode workers that already hold matching prefix KV caches.
-    Uses a hash of the leading prefix_len tokens to identify shared prefixes.
-    """
-    def __init__(self, n_workers, prefix_len=256):
-        self.n_workers = n_workers
-        self.prefix_len = prefix_len
-        # worker_id -> set of prefix hashes cached
-        self.worker_caches = defaultdict(set)
-        # worker_id -> current KV memory used (in GB)
-        self.worker_kv_used = defaultdict(float)
-        self.worker_kv_capacity = 40.0   # GB per decode worker
-
-    def _prefix_hash(self, token_ids):
-        tokens = token_ids[:self.prefix_len]
-        return hashlib.sha256(bytes(tokens)).hexdigest()[:16]
-
-    def route(self, token_ids, kv_bytes_needed_gb):
-        """
-        Select a decode worker.
-        Priority: (1) worker with cached prefix and spare capacity,
-                  (2) worker with most spare capacity.
-        Returns (worker_id, cache_hit: bool, saved_transfer_gb: float)
-        """
-        phash = self._prefix_hash(token_ids)
-
-        # Find workers with cache hit and capacity
-        candidates_hit = [
-            w for w in range(self.n_workers)
-            if phash in self.worker_caches[w]
-            and self.worker_kv_used[w] + kv_bytes_needed_gb <= self.worker_kv_capacity
-        ]
-
-        if candidates_hit:
-            # Among hit workers, pick the one with most remaining capacity
-            chosen = max(candidates_hit,
-                         key=lambda w: self.worker_kv_capacity - self.worker_kv_used[w])
-            # Estimate how much of the KV we saved (the shared prefix portion)
-            saved = kv_bytes_needed_gb * (self.prefix_len / max(len(token_ids), 1))
-            self.worker_kv_used[chosen] += kv_bytes_needed_gb
-            return chosen, True, saved
-
-        # No hit — pick worker with most headroom
-        chosen = min(range(self.n_workers),
-                     key=lambda w: self.worker_kv_used[w])
-        self.worker_caches[chosen].add(phash)
-        self.worker_kv_used[chosen] += kv_bytes_needed_gb
-        return chosen, False, 0.0
-
-# Simulation: 100 requests, 60% share a common 512-token system prompt
-router = PrefixAwareDecodeRouter(n_workers=8, prefix_len=512)
-np.random.seed(7)
-hits = 0
-saved_gb_total = 0.0
-system_prompt_tokens = list(range(512))         # shared prefix token ids
-for i in range(100):
-    if np.random.rand() < 0.6:
-        tokens = system_prompt_tokens + list(range(512, 512 + np.random.randint(100, 2000)))
-    else:
-        tokens = list(range(np.random.randint(100, 3000)))
-    kv_gb = kv_cache_bytes(len(tokens)) / 1e9
-    _, hit, saved = router.route(tokens, kv_gb)
-    hits += hit
-    saved_gb_total += saved
-
-print(f"Cache hit rate: {hits/100:.0%}")
-print(f"Total KV transfer saved: {saved_gb_total:.2f} GB across 100 requests")
-
-# Cache hit rate: 56%
-# Total KV transfer saved: 18.43 GB across 100 requests`}
-      </CodeBlock>
-
-      <Prose>
-        Prefix-aware routing recovers a significant fraction of the transfer cost for workloads with shared prefixes. In the simulation, 56% of requests hit a cached prefix and save 18 GB of KV transfer collectively. For RAG pipelines where the same document context is shared across many queries, or agent workloads with a long common system prompt, this optimization can make disaggregation's transfer overhead negligible even on slightly lower-bandwidth interconnects.
-      </Prose>
-
-      <H3>4e. Cost model: when does disaggregation break even?</H3>
-
-      <Prose>
-        The break-even analysis from section 3 becomes a concrete function. Given workload parameters, compute when disaggregation starts to win over co-located serving.
-      </Prose>
-
-      <CodeBlock language="python">
-{`def disaggregation_break_even(
-    mean_prompt_tokens,
-    prefill_arrival_rate_per_sec,
-    decode_step_ms=0.4,
-    bandwidth_gbps=400,
-    L=80, H_kv=8, d_h=128, dtype_bytes=2,
-):
-    """
-    Estimate interference cost (ms per decode step lost to prefill stalls)
-    vs. transfer cost (ms per request added by KV transfer).
-
-    Returns:
-        interference_ms: expected decode stall time per decode step (co-located)
-        transfer_ms:     effective KV transfer overhead per request (disaggregated)
-        disagg_wins:     bool — is disaggregation beneficial?
-    """
-    mean_prefill_ms = prefill_duration(mean_prompt_tokens)
-    # Expected stall: Poisson arrivals, mean time between arrivals / mean prefill
-    # Simplified: per decode step, probability a prefill arrives = rate * step_ms/1000
-    p_prefill_during_step = prefill_arrival_rate_per_sec * decode_step_ms / 1000
-    interference_ms = p_prefill_during_step * mean_prefill_ms
-
-    kv_bytes = kv_cache_bytes(mean_prompt_tokens, L, H_kv, d_h, dtype_bytes)
-    r = pipelined_transfer_overhead(mean_prompt_tokens, L, H_kv, d_h, dtype_bytes, bandwidth_gbps)
-    transfer_ms = r["effective_overhead_ms"]
-
-    return {
-        "interference_ms_per_step": interference_ms,
-        "transfer_ms_per_request": transfer_ms,
-        "disagg_wins": interference_ms > transfer_ms / 1000,  # amortized across ~1000 decode steps
-        "improvement_factor": interference_ms / max(transfer_ms / 1000, 1e-6),
-    }
-
-# Sweep over request rates and prompt lengths
-print(f"{'Prompt':>8} {'Rate':>8} {'Interference':>16} {'Transfer':>12} {'Wins':>6}")
-for n_tok in [512, 2000, 4000, 16000]:
-    for rate in [1, 5, 20]:
-        r = disaggregation_break_even(n_tok, rate)
-        print(f"{n_tok:>8} {rate:>8}/s {r['interference_ms_per_step']:>14.3f}ms "
-              f"{r['transfer_ms_per_request']:>10.2f}ms {str(r['disagg_wins']):>6}")
-
-# Prompt     Rate    Interference     Transfer   Wins
-#    512    1/s          0.000ms       0.00ms  False
-#    512    5/s          0.000ms       0.00ms  False
-#    512   20/s          0.000ms       0.00ms  False
-#   2000    1/s          0.008ms       0.00ms   True
-#   2000    5/s          0.040ms       0.00ms   True
-#   2000   20/s          0.160ms       0.00ms   True
-#   4000    1/s          0.032ms       0.00ms   True
-#   4000    5/s          0.160ms       0.00ms   True
-#   4000   20/s          0.640ms       0.00ms   True
-#  16000    1/s          0.500ms       0.30ms   True
-#  16000    5/s          2.500ms       0.30ms   True
-#  16000   20/s         10.000ms       0.30ms   True
-#
-# Key finding: short prompts (<1k tokens) almost never justify disaggregation.
-# Long prompts (>2k) at moderate arrival rates (>1/sec) reliably win.
-# Transfer overhead on InfiniBand is near zero for all cases with pipelining.`}
-      </CodeBlock>
-
-      <Prose>
-        The cost model confirms the intuition from section 3. Short prompts under 1,000 tokens produce minimal interference even at high arrival rates, so disaggregation adds complexity without benefit. Long prompts above 2,000 tokens at even moderate rates (1 request per second) already show clear benefit. The transfer overhead on InfiniBand is near zero across all cases once pipelining is accounted for. The break-even shifts dramatically at Ethernet bandwidths — the transfer cost rises significantly and the benefit window narrows to only the highest arrival rates and longest prompts.
-      </Prose>
-
-      {/* ======================================================================
-          5. PRODUCTION IMPLEMENTATION
-          ====================================================================== */}
-      <H2>5. Production implementation</H2>
-
-      <H3>DistServe (Zhong et al., OSDI 2024)</H3>
-
-      <Prose>
-        DistServe (arXiv:2401.09670) is the most comprehensive academic system for disaggregated prefill-decode serving. Its core contribution is a joint optimization of resource allocation and parallelism strategy for each pool independently. Rather than using the same tensor-parallel and pipeline-parallel configuration for both prefill and decode workers, DistServe searches for the configuration that minimizes TTFT for the prefill pool (favoring tensor parallelism to reduce per-prompt latency) and maximizes throughput for the decode pool (favoring pipeline parallelism to keep the KV cache footprint manageable across workers). Evaluated on OPT-13B through OPT-66B against vLLM, Orca, and AlpaServe, DistServe serves 7.4× more requests or achieves 12.6× tighter SLO compliance. The system was presented at USENIX OSDI 2024.
-      </Prose>
-
-      <H3>SplitWise (Patel et al., ISCA 2024)</H3>
-
-      <Prose>
-        SplitWise (arXiv:2311.18677) provided the first rigorous characterization of the prefill-decode resource asymmetry at hardware level. It profiled the compute intensity, memory bandwidth utilization, and power draw of each phase independently across GPU generations and model sizes, establishing empirically that the two phases have substantially different optimal hardware configurations. SplitWise then demonstrated a two-level scheduling system — a cluster scheduler assigning requests to prefill or decode machines, and a machine-level scheduler handling batching within each — and showed 2–3× improvements in p99 TTFT and 1.4× improvements in throughput at the same cost, using mixed hardware configurations where prefill machines were compute-dense and decode machines were memory-bandwidth-dense. Published at ISCA 2024.
-      </Prose>
-
-      <H3>Mooncake (Moonshot AI, 2024)</H3>
-
-      <Prose>
-        Mooncake (arXiv:2407.00079) is the production disaggregated serving system deployed at Kimi, Moonshot AI's flagship LLM product. Its distinguishing architectural decision is a KVCache-centric design: rather than treating the KV cache as a per-worker local store, Mooncake treats it as a distributed storage layer backed by RDMA over InfiniBand, accessible by any decode worker in the cluster. This decoupling allows KV cache blocks to persist across request boundaries, enables large-scale prefix sharing across geographically distributed decode workers, and allows the system to leverage the underutilized CPU DRAM and SSD of GPU nodes as a tiered KV cache store. Under real Kimi workloads, Mooncake handles 75% more requests than baseline and achieves up to 525% throughput improvement in long-context scenarios. The system also introduces a prediction-based early rejection policy to handle overload without cascading failures.
-      </Prose>
-
-      <H3>NVIDIA Dynamo (2025)</H3>
-
-      <Prose>
-        NVIDIA announced Dynamo at GTC 2025 as an open-source disaggregated inference framework targeting datacenter-scale deployments. Dynamo's key technical contribution is NIXL (NVIDIA Inference transfer Library), a low-latency communication library that abstracts over NVLink, InfiniBand, and PCIe for KV cache transfers. Dynamo includes a KV-aware router that tracks which decode workers hold which KV cache prefixes, an SLO planner that monitors prefill queue depth and dynamically allocates GPUs between pools, and native backends for both vLLM and SGLang. At announced benchmark numbers, Dynamo achieves up to 30× throughput improvement over co-located baselines on reasoning workloads with long context.
-      </Prose>
-
-      <H3>vLLM disaggregated prefill</H3>
-
-      <Prose>
-        vLLM added experimental disaggregated prefill support in 2024 through a connector-based architecture. A prefill vLLM instance and a decode vLLM instance run as separate processes; a KV transfer connector (NixlConnector, MooncakeConnector, or P2pNcclConnector) handles the inter-instance cache transfer. The connector is pluggable so that the network transport can be selected per deployment without changes to the serving logic. Meta, LinkedIn, Mistral, and HuggingFace run this configuration in production as of 2025–2026. The feature is labeled experimental in the vLLM documentation, indicating that the API surface may change, but the core disaggregated scheduling logic is production-hardened at scale.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# vLLM disaggregated prefill — simplified serving loop sketch
-# (illustrates the connector interface; not the full production API)
-
-class DisaggregatedServingCoordinator:
-    """
-    Coordinates between a prefill vLLM instance and a decode vLLM instance.
-    The connector handles KV cache transfer asynchronously.
-    """
-    def __init__(self, prefill_engine, decode_engine, kv_connector):
-        self.prefill = prefill_engine
-        self.decode  = decode_engine
-        self.kv      = kv_connector
-
-    async def handle_request(self, request):
-        # 1. Route to prefill worker; compute KV cache
-        prefill_result = await self.prefill.prefill(
-            prompt_token_ids=request.prompt_token_ids,
-        )
-
-        # 2. Transfer KV cache blocks to decode worker
-        #    Connector handles NVLink/InfiniBand/NCCL transparently
-        kv_handle = await self.kv.transfer(
-            kv_blocks=prefill_result.kv_blocks,
-            dest_instance=self.decode.instance_id,
-        )
-
-        # 3. Decode worker picks up from transferred KV cache
-        async for token in self.decode.decode(
-            kv_handle=kv_handle,
-            sampling_params=request.sampling_params,
-        ):
-            yield token
-
-        # 4. Release KV blocks on decode worker
-        await self.decode.free_kv(kv_handle)`}
-      </CodeBlock>
-
-      {/* ======================================================================
-          6. VISUAL WALKTHROUGH
-          ====================================================================== */}
-      <H2>6. Visual walkthrough</H2>
-
-      <H3>TTFT latency histogram: co-located vs disaggregated</H3>
-
-      <Plot
-        label="p99 TTFT under mixed-prompt load — co-located vs disaggregated (illustrative)"
-        width={520}
-        height={260}
-        xLabel="concurrent requests"
-        yLabel="p99 TTFT (ms)"
-        series={[
-          { name: "co-located", points: [[4, 280], [8, 620], [16, 1400], [32, 3500], [64, 8200]] },
-          { name: "disaggregated", points: [[4, 310], [8, 480], [16, 720], [32, 1100], [64, 1800]] },
-        ]}
-      />
-
-      <Prose>
-        At low concurrency (4 concurrent requests), co-located serving is slightly better — no transfer overhead. As concurrency grows and long-prompt arrivals accumulate, the co-located p99 diverges rapidly while the disaggregated p99 grows much more slowly. By 64 concurrent requests the disaggregated stack has ~4.5× better p99 TTFT. The crossover point — where disaggregated starts winning — typically occurs around 8–16 concurrent requests on mixed workloads, consistent with published DistServe results.
-      </Prose>
-
-      <H3>KV transfer timeline: prefill to decode handoff</H3>
-
-      <StepTrace
-        label="KV cache transfer — pipelined layer-by-layer"
-        steps={[
-          {
-            label: "prefill starts: layer 0 forward pass completes, KV₀ ready",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "L0 prefill done", color: colors.purple },
-                { label: "KV₀ transferring →", color: colors.gold },
-                { label: "L1 prefill running", color: "#555" },
-              ]} label="transfer of L0 KV begins while L1 computation runs" />
-            ),
-          },
-          {
-            label: "layers 1–78 prefill + transfer pipeline in parallel",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "L0..77 KV", color: "#4ade80" },
-                { label: "transferred", color: "#4ade80" },
-                { label: "L78 prefill", color: colors.purple },
-                { label: "L77 KV xfer", color: colors.gold },
-              ]} label="pipelining: ~99% of transfer cost hidden behind computation" />
-            ),
-          },
-          {
-            label: "prefill completes: L79 KV transferred, decode worker ready",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "all 80 layers", color: "#4ade80" },
-                { label: "KV cache ready", color: "#4ade80" },
-                { label: "decode worker", color: "#60a5fa" },
-                { label: "tok_1 →", color: colors.gold },
-              ]} label="first decode token emitted; effective transfer overhead ~0ms on IB" />
-            ),
-          },
-        ]}
-      />
-
-      <H3>GPU utilization heatmap: prefill pool vs decode pool</H3>
-
-      <Heatmap
-        label="GPU utilization (%) — prefill pool (rows 0-3) vs decode pool (rows 4-7) over time"
-        matrix={[
-          [0.95, 0.92, 0.88, 0.95, 0.91, 0.93, 0.90, 0.94, 0.92, 0.95, 0.88, 0.91],
-          [0.93, 0.95, 0.90, 0.88, 0.94, 0.90, 0.93, 0.91, 0.95, 0.89, 0.92, 0.94],
-          [0.91, 0.89, 0.95, 0.92, 0.88, 0.95, 0.91, 0.90, 0.88, 0.93, 0.95, 0.90],
-          [0.94, 0.91, 0.93, 0.90, 0.95, 0.89, 0.94, 0.92, 0.91, 0.95, 0.90, 0.93],
-          [0.72, 0.74, 0.71, 0.75, 0.73, 0.72, 0.74, 0.70, 0.73, 0.75, 0.71, 0.74],
-          [0.70, 0.73, 0.75, 0.71, 0.72, 0.74, 0.71, 0.73, 0.75, 0.70, 0.74, 0.72],
-          [0.73, 0.71, 0.74, 0.73, 0.70, 0.73, 0.75, 0.71, 0.72, 0.74, 0.73, 0.70],
-          [0.75, 0.72, 0.70, 0.74, 0.74, 0.71, 0.72, 0.75, 0.70, 0.72, 0.72, 0.73],
-        ]}
-        rowLabels={["P-GPU 0", "P-GPU 1", "P-GPU 2", "P-GPU 3", "D-GPU 4", "D-GPU 5", "D-GPU 6", "D-GPU 7"]}
-        colLabels={["t1","t2","t3","t4","t5","t6","t7","t8","t9","t10","t11","t12"]}
-        colorScale="gold"
-        cellSize={38}
-      />
-
-      <Prose>
-        The heatmap shows the characteristic utilization signature of a disaggregated stack. Prefill GPUs (rows 0–3) run at 88–95% utilization — high compute utilization from back-to-back matrix multiplications. Decode GPUs (rows 4–7) run at 70–75% — moderate compute utilization but high HBM bandwidth utilization, which does not show in a pure compute metric. A co-located GPU would oscillate between these two regimes on every prefill arrival, averaging somewhere in between and performing well on neither. The disaggregated stack holds each pool in its optimal operating point continuously.
-      </Prose>
-
-      {/* ======================================================================
-          7. DECISION MATRIX
-          ====================================================================== */}
-      <H2>7. Decision matrix</H2>
-
-      <CodeBlock>
-{`Condition                     | Recommendation          | Rationale
------------------------------- | ----------------------- | ---------------------------
-Long prompts (>2k tokens)      | Disaggregate            | Prefill interference cost
- + high concurrency (>16 req)  |                         | exceeds transfer overhead
- + IB/NVLink interconnect      |                         |
-                               |                         |
-Short prompts (<1k tokens)     | Co-locate               | Interference cost low;
- or low concurrency (<8 req)   |                         | transfer adds net latency
-                               |                         |
-p99 TTFT SLO is strict         | Disaggregate            | Only disaggregation fully
- (e.g., <500ms at 95th pct)   |                         | decouples prefill/decode queues
-                               |                         |
-Agent / RAG workloads          | Disaggregate            | Long shared prefixes;
- (long shared context)         | + prefix-aware routing  | prefix caching recovers
-                               |                         | most transfer cost
-                               |                         |
-Streaming chat, long outputs   | Disaggregate            | Stable decode ITL;
- (>500 output tokens)          |                         | no stutter from new prefills
-                               |                         |
-Memory-constrained deployment  | Co-locate               | Disaggregation requires
- (single GPU or Ethernet-only) |                         | minimum 2 pools + fast
-                               |                         | interconnect to be viable
-                               |                         |
-Uniform-length workloads       | Co-locate               | No interference variance
- (batch inference, eval)       |                         | to exploit; simpler stack
-                               |                         |
-Mixed hardware (A100 prefill,  | Disaggregate            | Phase-matched hardware
- H100 decode, or vice versa)   |                         | maximizes efficiency per $`}
-      </CodeBlock>
-
-      <Prose>
-        The clearest indicator for disaggregation is the combination of long prompts and strict p99 SLOs. If either half is missing — prompts are short, or latency requirements are relaxed — the operational complexity of running two pools is not justified. The clearest indicator against disaggregation is a memory-constrained deployment: a cluster without NVLink or InfiniBand cannot achieve the transfer bandwidth needed for disaggregation to be net-positive on latency.
-      </Prose>
-
-      <Callout accent="gold">
-        Disaggregation fixes the p99 tail, not the mean. If your users complain that the service feels slow on average, disaggregation is not the lever. If they complain about unpredictable stutters and occasional very long waits, it is exactly the right fix.
-      </Callout>
-
-      {/* ======================================================================
-          8. WHAT SCALES AND WHAT DOESN'T
-          ====================================================================== */}
-      <H2>8. What scales and what doesn't</H2>
-
-      <H3>What scales well</H3>
-
-      <Prose>
-        <strong>Independent pool scaling.</strong> The defining scaling advantage of disaggregation is that prefill capacity and decode capacity can be scaled separately against their own demand signals. During a surge of new long-context agent requests, add prefill workers without touching the decode pool. During a surge of long streaming generations, add decode workers without touching prefill. A co-located stack has no equivalent — any additional GPU goes into a shared pool, and the ratio of prefill-to-decode capacity within it is fixed by the workload mix, which changes.
-      </Prose>
-
-      <Prose>
-        <strong>TTFT at high concurrency.</strong> The p99 TTFT benefit of disaggregation grows with concurrency. At 4 concurrent requests, the benefit is modest. At 64 concurrent requests under mixed-length load, it is 4–6×. The scheduling decoupling compounds: more concurrent decodes means more potential interference from each new prefill in a co-located system, so the benefit of eliminating that interference grows super-linearly with concurrency.
-      </Prose>
-
-      <Prose>
-        <strong>Hardware heterogeneity.</strong> Disaggregation opens the door to mixed hardware configurations. Prefill workers can run on compute-dense GPUs (H100 SXM for tensor core throughput); decode workers can run on memory-bandwidth-optimized configurations or older GPU generations with large HBM. SplitWise showed that purpose-matched hardware in each pool achieves better cost-efficiency than homogeneous clusters. As GPU specialization continues — NVIDIA's GB200 NVL72 and similar products are designed specifically around high-bandwidth decode — disaggregated architectures are the natural deployment target.
-      </Prose>
-
-      <H3>What doesn't scale</H3>
-
-      <Prose>
-        <strong>Cluster management complexity.</strong> A disaggregated cluster has at minimum twice the number of serving pools as a co-located one. Each pool needs its own autoscaler, health monitoring, load balancer, and failure recovery path. The operational surface area grows, and the blast radius of a misconfiguration (e.g., wrong prefill-to-decode ratio at peak load) affects the entire request flow rather than a single worker. Organizations that adopted vLLM for its operational simplicity find disaggregated serving a materially harder system to operate.
-      </Prose>
-
-      <Prose>
-        <strong>Network as a new bottleneck.</strong> In a co-located stack, there is no network on the critical path between prefill and decode. Disaggregation puts a network hop on the critical path. At scale, the aggregate KV transfer bandwidth across the fleet becomes a physical bottleneck: if 100 prefill workers each complete a 4,000-token prefill simultaneously and ship 1.3 GB of KV cache over the same InfiniBand fabric, the fabric's aggregate bandwidth is consumed for the duration. Managing this congestion — scheduling KV transfers to avoid fabric saturation, prioritizing transfers for SLO-sensitive requests — is a new class of infrastructure problem that co-located stacks do not have.
-      </Prose>
-
-      <Prose>
-        <strong>Pool ratio sensitivity.</strong> The optimal prefill-to-decode worker ratio depends on the prompt length distribution, average output length, and concurrency mix. These parameters vary by time of day, user cohort, and product feature (a new RAG feature that increases average prompt length by 2× requires rebalancing the ratio). Getting this wrong in either direction hurts: too many prefill workers means idle compute during low-prompt-traffic periods; too many decode workers means prefill queue buildup during high-prompt-traffic periods. Neither failure mode has a clean metric — they show up as degraded latency that is easy to attribute to other causes.
-      </Prose>
-
-      {/* ======================================================================
-          9. FAILURE MODES & GOTCHAS
-          ====================================================================== */}
-      <H2>9. Failure modes and gotchas</H2>
-
-      <H3>KV transfer becoming the bottleneck</H3>
-
-      <Prose>
-        The most direct failure: network bandwidth between prefill and decode pools is insufficient for the workload. Symptoms include TTFT growing despite healthy GPU utilization on both pools, and transfer queue depth increasing monotonically. The root cause is usually underestimated KV cache size per request (long prompts, BF16 instead of FP8, high GQA ratio meaning more heads per request), combined with underprovisioned interconnect bandwidth. The fix is either FP8 KV quantization to halve transfer volume, better layer-wise pipelining to hide transfer behind compute, or additional interconnect capacity. Monitoring KV transfer time as a separate metric from prefill time and decode time is essential — without this instrumentation the bottleneck is invisible.
-      </Prose>
-
-      <H3>Prefill pool idle, decode pool backlogged (imbalance)</H3>
-
-      <Prose>
-        The pool ratio problem has two failure modes. If the prefill pool is over-provisioned relative to demand, prefill workers sit idle while the decode pool accumulates a queue of requests waiting for KV blocks. If the decode pool is over-provisioned, prefill workers queue up while decode workers sit idle. Both produce degraded TTFT despite healthy aggregate GPU utilization — the system looks fine in compute metrics and is failing in latency. The fix is dynamic pool rebalancing: the cluster scheduler should be able to temporarily redirect idle prefill workers to assist decode (or vice versa, running both phases on the same worker) when the imbalance is detected.
-      </Prose>
-
-      <H3>Memory leak in KV cache across transfers</H3>
-
-      <Prose>
-        In a transfer-based architecture, KV cache blocks have a complex lifecycle: allocated on the prefill worker, transferred to the decode worker, held during decode, and freed on completion. If the free path is not reliable — due to network failures, decode worker crashes, or transfer timeouts that leave blocks allocated on both ends — the KV pool leaks memory. The symptom is gradual OOM pressure on the prefill pool (blocks never freed after transfer) or the decode pool (blocks allocated but never freed after a failed decode). Production systems must implement explicit lease-based block ownership with heartbeat confirmation: a block allocated for transfer has a timeout; if the decode worker does not confirm receipt and ownership transfer within that window, the block is freed back to the prefill pool's allocator.
-      </Prose>
-
-      <H3>Transfer timeout and stale KV after prefill retry</H3>
-
-      <Prose>
-        When a KV transfer times out — due to network congestion, decode worker overload, or transient InfiniBand errors — the system must decide whether to retry the transfer, re-run the prefill, or fail the request. If it retries the transfer, the KV blocks from the original prefill may be stale (the prefill worker's pool may have evicted them under memory pressure). If it re-runs the prefill, the new KV cache reflects a different random state if temperature is nonzero (sampling was already seeded before the retry). If it fails the request, the user sees an error. Most production systems implement a short retry window with a definitive timeout, after which the request is re-queued for a fresh prefill on a new worker with a new random seed. This is semantically correct but wastes the original prefill compute.
-      </Prose>
-
-      <H3>KV quantization introducing errors during transfer</H3>
-
-      <Prose>
-        Quantizing the KV cache to FP8 or INT8 before transfer reduces bandwidth by 2×, but the quantization is lossy. The quantization scale factors must be computed from the BF16 prefill output and transmitted alongside the quantized blocks. At the decode worker, the scale factors are used to dequantize before attention. Two correctness risks arise: if the scale factors are computed at a coarse granularity (one scale per layer rather than per-token per-head), outliers in the K or V distribution will dominate the scale and quantize the typical values poorly. And if the decode worker dequantizes in a different dtype precision than the prefill worker computed in (e.g., FP8 dequantized to FP32 versus BF16), attention outputs will differ from what the model saw during training. The correct implementation computes per-token per-head scale factors at prefill time, transmits them alongside the quantized blocks, and dequantizes to the exact dtype used during attention computation.
-      </Prose>
-
-      <H3>Scheduler thrashing between pools</H3>
-
-      <Prose>
-        Under extreme memory pressure on the decode pool, the scheduler may preempt decode sequences and return their KV blocks to the pool, only to re-admit them moments later when memory is freed — triggering another prefill to regenerate their KV cache. If re-admitted requests immediately fill the pool again, the scheduler alternates between preemption and re-admission without making progress. This thrashing wastes GPU compute on redundant prefills and produces highly variable latency. The fix is a hysteresis-based admission control: the pool must drop below a low-water-mark threshold before new decode requests are admitted, and stay above a high-water-mark before preemption is triggered. The gap between the two marks prevents the scheduler from oscillating at the boundary.
-      </Prose>
-
-      <H3>Cross-pool authentication complexity</H3>
-
-      <Prose>
-        In a multi-tenant cluster, a prefill worker must be authorized to write KV blocks to a decode worker. The KV transfer protocol introduces a new authentication surface: if the transfer channel is not mutually authenticated, a malicious prefill worker could write arbitrary data into a decode worker's KV pool. Similarly, the KV block handle returned to the router must be tamper-proof — a modified handle pointing to the wrong blocks would cause a decode worker to load another tenant's KV cache. Production systems must treat KV transfer channels as authenticated, encrypted transport (mTLS over RDMA or equivalent), and KV block handles must be cryptographic references (signed block IDs with expiry) rather than raw pointers.
-      </Prose>
-
-      <H3>Incorrect TTFT attribution in monitoring</H3>
-
-      <Prose>
-        In a co-located system, TTFT is the time from request arrival to first token — one atomic measurement. In a disaggregated system, TTFT decomposes into queue wait time, prefill duration, transfer time, and decode startup time. If the monitoring stack measures only end-to-end TTFT, the decomposition is invisible and debugging a latency regression requires guesswork. Build separate metrics for each phase. When DistServe reports 7.4× improvement in goodput, the underlying story is that transfer time is small, prefill time is bounded by compute, and decode is no longer affected by prefill at all. That story is only legible if you instrument all three.
-      </Prose>
-
-      <Callout accent="red">
-        The hardest failures in disaggregated serving are silent: KV block leaks, stale-cache decodes after retry, and quantization drift all produce plausible-looking but incorrect or degraded generation. Build per-phase metrics and block lifecycle tracking before deploying to production.
-      </Callout>
-
-      {/* ======================================================================
-          10. PRIMARY SOURCES
-          ====================================================================== */}
-      <H2>10. Primary sources</H2>
-
-      <Prose>
-        All papers verified against arXiv and publisher records in April 2026.
-      </Prose>
-
-      <CodeBlock>
-{`1. Patel, P., Choukse, E., Zhang, C., et al. (2023).
-   "Splitwise: Efficient Generative LLM Inference Using Phase Splitting."
-   arXiv:2311.18677 — Published ISCA 2024.
-   First rigorous hardware characterization of the prefill-decode asymmetry.
-   Profiles compute intensity, memory bandwidth utilization, and power draw
-   for each phase separately across GPU generations and model sizes.
-   Introduces the two-pool scheduling architecture and demonstrates 2–3×
-   p99 TTFT improvement on real LLM workloads.
-
-2. Zhong, Y., Liu, S., Chen, J., et al. (2024).
-   "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized
-   Large Language Model Serving."
-   arXiv:2401.09670 — Published USENIX OSDI 2024.
-   Builds a complete disaggregated serving system with joint optimization
-   of resource allocation and parallelism strategy per pool. Reports 7.4×
-   more requests served or 12.6× tighter SLO compliance vs. vLLM, Orca,
-   and AlpaServe on OPT-13B through OPT-66B. Formalizes the latency model
-   and shows that inter-node bandwidth is the primary constraint on when
-   disaggregation wins.
-
-3. Qin, R., et al. / Moonshot AI. (2024).
-   "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving."
-   arXiv:2407.00079
-   Production disaggregated serving system deployed at Kimi (Moonshot AI).
-   Introduces a KVCache-centric distributed storage design backed by RDMA
-   over InfiniBand. Demonstrates 75% more requests handled under real Kimi
-   workloads, and up to 525% throughput improvement in long-context scenarios.
-   Introduces prediction-based early rejection for graceful overload handling.
-
-4. NVIDIA. (2025).
-   "NVIDIA Dynamo: A Low-Latency Distributed Inference Framework for
-   Scaling Reasoning AI Models."
-   NVIDIA Technical Blog / developer.nvidia.com/dynamo — GTC 2025.
-   Open-source disaggregated inference framework with NIXL (NVIDIA Inference
-   transfer Library) for NVLink/InfiniBand/PCIe KV transfer abstraction.
-   Includes KV-aware router, SLO planner, and backends for vLLM and SGLang.
-   Reports up to 30× throughput improvement on reasoning model workloads.
-
-5. vLLM Documentation. (2024–2026).
-   "Disaggregated Prefilling (experimental)."
-   docs.vllm.ai/en/latest/features/disagg_prefill/
-   Production deployment guide for vLLM's disaggregated prefill feature.
-   Documents NixlConnector, MooncakeConnector, and P2pNcclConnector backends.
-   Confirmed in production at Meta, LinkedIn, Mistral, and HuggingFace.`}
-      </CodeBlock>
-
-      {/* ======================================================================
-          11. SELF-CHECK EXERCISES
-          ====================================================================== */}
-      <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>11. Self-check exercises</H2>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 1: Compute KV transfer time and assess viability</H3>
-
-      <Prose>
-        You are deploying Llama-3 70B (L=80, H_kv=8, d_h=128) in BF16. A request arrives with a 16,000-token prompt. (a) Compute the total KV cache size in GB. (b) Compute the raw transfer time over 400 Gbps InfiniBand and over 25 Gbps Ethernet. (c) The prefill takes approximately 3.2 seconds on an A100. With 80 layers and pipelined transfer, what is the effective transfer overhead on InfiniBand? On Ethernet? (d) Given that the p99 interference cost in a co-located system at 10 req/sec arrival rate is approximately 320ms per decode step, is disaggregation on InfiniBand clearly beneficial? On Ethernet?
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Hints:
-# KV bytes = 2 * L * H_kv * d_h * S * dtype_bytes
-# InfiniBand 400 Gbps = 50 GB/s
-# Raw transfer time = total_bytes / bandwidth
-# Pipelined effective overhead ≈ last_layer_transfer_time
-#   (since L-1 layers' transfers overlap with subsequent computation)
-# Expected answers: BF16 16k context ~ 5.37 GB total
-#   IB raw: ~107ms, effective with pipelining: ~1.3ms
-#   Ethernet raw: ~1716ms, effective: ~236ms
-#   Interference cost at 10 req/sec, 3.2s prefill: 0.013ms per step → per request ~1.3ms
-#   IB: disaggregation adds ~1.3ms, removes ~1.3ms per request → marginal at this rate
-#   Ethernet: adds 236ms, clearly net-negative`}
-      </CodeBlock></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 2: Design the pool ratio for a production workload</H3>
-
-      <Prose>
-        Your workload has the following characteristics: average prompt length 3,000 tokens, average output length 400 tokens, average concurrency 48 simultaneous sessions, prefill duration ~180ms at 3k tokens, decode step duration ~0.5ms. (a) What fraction of total inference time is spent in prefill vs. decode for an average request? (b) If you have a budget of 32 GPUs and each GPU can run as either a prefill worker or decode worker, how many should be prefill workers and how many decode workers? (c) If average prompt length doubles to 6,000 tokens (prefill time quadruples to ~720ms due to O(n²)), how does the optimal ratio change? Justify with the queueing argument.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 3: Trace a KV block lifecycle and identify leak risk</H3>
-
-      <Prose>
-        A request completes prefill on worker P1 and its KV blocks (3.2 GB) are scheduled for transfer to decode worker D4. The transfer starts but D4 crashes at 60% completion. (a) Where are the KV blocks allocated at the moment of crash? (b) What happens if P1 does not detect the crash? (c) Design a lease-based ownership protocol with a 5-second heartbeat timeout that prevents permanent memory leak without requiring distributed consensus. (d) If the request is re-queued and a new prefill runs on P2, what is the wasted compute? At $3/GPU-hour for an A100, what is the cost of re-prefilling 3k tokens on a 70B model?
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 4: Analyze the quantization tradeoff on transfer overhead</H3>
-
-      <Prose>
-        You have a 70B model (L=80, H_kv=8, d_h=128) serving 8k-context requests on a 200 Gbps InfiniBand interconnect. (a) Compute the raw transfer time for BF16, FP8, and INT8 KV caches at 8k tokens. (b) The prefill takes 800ms at 8k tokens. After pipelining, how does quantization affect the effective transfer overhead? (c) INT8 quantization introduces per-token RMSE of ~0.015 on K tensors. Under what workload types (short-context retrieval, long-context generation, exact-match summarization) is this quality loss material? Design a per-route quantization policy that applies INT8 only where quality impact is negligible.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 5: Evaluate DistServe's 7.4× goodput claim</H3>
-
-      <Prose>
-        DistServe reports 7.4× more requests served versus vLLM on OPT-66B. (a) A 7.4× goodput improvement on the same hardware implies that co-located vLLM was achieving only ~13.5% of its theoretical capacity — what scheduling inefficiency explains this? (b) DistServe co-optimizes tensor parallelism (TP) and pipeline parallelism (PP) separately for prefill and decode workers. Explain why prefill workers prefer high TP degree (e.g., TP=4) while decode workers prefer lower TP (e.g., TP=2, PP=2) given the compute-bound vs. memory-bound characterization. (c) DistServe also shows 12.6× tighter SLO compliance. Is it possible for a system to have 7.4× more goodput AND 12.6× tighter SLO compliance simultaneously? Explain the relationship between these two metrics.
-      </Prose></div></section>
-
-    </div>
-  ),
+import { Prose, H2, H3 } from '../../components/content';
+import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { DgArchitecture, DgInterference, DgLease, DgOneRequest, DgRoofline } from '../../components/lesson-labs/DisaggDrawings.jsx';
+import { DgPipelineLab, DgServingLab } from '../../components/lesson-labs/DisaggLabs.jsx';
+import '../../components/lesson-labs/lesson-flow.css';
+import '../../components/lesson-labs/disaggregation.css';
+
+const CODE = '/learn-code/disaggregation/';
+const Program = ({ file, language = 'python' }) => <RemoteCodeBlock source={CODE + file} language={language} title={file} filename={file.split('/').at(-1)} />;
+const Output = ({ file }) => <RemoteCodeBlock source={CODE + file} language="output" title={file} filename={file} />;
+const MathBlock = ({ children, label }) => <div className="dg-math" tabIndex={0} role="region" aria-label={label}><SharedMathBlock>{children}</SharedMathBlock></div>;
+const lesson = id => `/learn/path/full-curriculum/${id}?module=large-language-models`;
+const Alias = ({ id }) => <span id={id} aria-hidden="true" />;
+
+function DisaggregationLesson() {
+  return <div className="lesson-flow dg-flow">
+    <section>
+      <Prose>{"A document-chat service answers questions over long retrieved passages: prompts of a few thousand tokens, answers of a few hundred. Users report that a streaming answer sometimes freezes for a tenth of a second and then jumps ahead. Nothing is broken. Another user's long prompt has just reached the same GPUs, and while those GPUs read it, every answer they are streaming waits. One remedy is to give the two kinds of work different GPUs: some only read prompts, others only generate, and each prompt's working memory is shipped from the first group to the second. This lesson asks when that is worth its cost."}</Prose>
+
+      <Prose opening="summary"><strong>{"You will learn to"}</strong>{" count the arithmetic and memory traffic of prefill and decode and place both on a roofline; explain why a long prefill stalls the decodes that share its GPU, and what chunked prefill changes; draw the two-pool architecture and follow one request's KV cache across it; compute the cache's size, its transfer time and how much of that hides behind the prefill; compare co-located, chunked and disaggregated serving on the same GPUs in a simulation; send only the cache blocks a decode replica lacks; launch vLLM's prefill and decode instances; and keep cache blocks from leaking when a transfer fails."}</Prose>
+
+      <Prose opening="prerequisites"><strong>{"Prerequisites:"}</strong>{" "}<a href={lesson('kv-cache-memory-management')}>{"KV Cache & Memory Management"}</a>{" (what keys and values are stored per token and layer); "}<a href={lesson('continuous-batching-pagedattention')}>{"Continuous Batching & PagedAttention"}</a>{" (iterations, block tables, and its section 11 on chunked prefill); "}<a href={lesson('inference-cost-economics-compute-scaling')}>{"Inference Cost Economics"}</a>{" (counting FLOPs and bytes, and the roofline bound); "}<a href={lesson('request-routing-load-balancing')}>{"Request Routing & Load Balancing"}</a>{" (choosing a replica per request). "}<a href={lesson('prefix-caching-prompt-caching')}>{"Prefix Caching"}</a>{" helps with section 7."}</Prose>
+
+      <Prose opening="route">{"Read sections 1–6 in order; they build one cost model and then use it. Sections 7–10 apply it to placement, a real engine, failures and the decision, and can be read in any order after section 6. The two labs run the lesson's cost model and serving simulation in your browser; the Python programmes print the numbers quoted in the text."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="1-start-with-the-problem" />
+      <Alias id="2-build-the-intuition" />
+      <H2>{"1. One request, two kinds of work"}</H2>
+
+      <Prose>{"Follow one request through a model replica before comparing arrangements. The drawing shows a request with a 4,000-token prompt, alone on its replica."}</Prose>
+
+      <DgOneRequest />
+
+      <Prose>{"The amber bar is the "}<strong>{"prefill"}</strong>{". The model reads the whole prompt in one forward pass: all 4,000 tokens go through every layer together, as one large matrix product per weight matrix. On its way through, each layer stores the keys and values of every prompt token, the "}<strong>{"KV cache"}</strong>{" taught in "}<a href={lesson('kv-cache-memory-management')}>{"KV Cache & Memory Management"}</a>{". The pass ends by producing the first output token. The time from arrival to that token is the "}<strong>{"time to first token"}</strong>{" (TTFT)."}</Prose>
+
+      <Prose>{"The blue ticks are "}<strong>{"decode"}</strong>{" steps. Each step feeds the one latest token through every layer, attends to the cached keys and values, appends one more key and value per layer, and produces one token. The spacing between ticks is the "}<strong>{"inter-token latency"}</strong>{", also called time per output token (TPOT); this lesson calls it the token gap. Users feel TTFT as the wait before an answer starts and the token gap as the speed and smoothness of the stream."}</Prose>
+
+      <Prose>{"The two phases use the same weights and the same GPUs, yet one prefill step takes fourteen times as long as one decode step while doing thousands of times more arithmetic. To see why, the next section counts both."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="3-make-the-idea-precise" />
+      <H2>{"2. Count the arithmetic and the bytes"}</H2>
+
+      <Prose>{"Take a concrete model: Llama 3 70B, with 80 layers, model width "}<InlineMath>{"d=8192"}</InlineMath>{", feed-forward width 28,672, 64 query heads and 8 key/value heads of width 128, stored in BF16 at 2 bytes per value. It has about 70.55 billion parameters, 141.1 GB of weights. That does not fit on one 80 GB H100, so a "}<strong>{"replica"}</strong>{" here is four H100 SXM GPUs holding one copy of the model with tensor parallelism. Each GPU is counted at its listed peaks: 989.5 dense BF16 TFLOP/s and 3.35 TB/s of memory bandwidth, so a replica has "}<InlineMath>{"F=3958"}</InlineMath>{" TFLOP/s and "}<InlineMath>{"B=13.4"}</InlineMath>{" TB/s."}</Prose>
+
+      <Prose>{"Let "}<InlineMath>{"W"}</InlineMath>{" be the number of weights that multiply activations: every layer's matrices plus the output projection, about 69.5 billion (the input embedding table is looked up, not multiplied). A matrix product costs 2 FLOPs per weight per token, one multiply and one add. With causal attention, token "}<InlineMath>{"i"}</InlineMath>{" compares its query with "}<InlineMath>{"i"}</InlineMath>{" keys and mixes "}<InlineMath>{"i"}</InlineMath>{" values, about "}<InlineMath>{"4d"}</InlineMath>{" FLOPs per key per layer, so a prompt of "}<InlineMath>{"n"}</InlineMath>{" tokens over "}<InlineMath>{"L"}</InlineMath>{" layers costs"}</Prose>
+
+      <MathBlock label="Prefill FLOPs">{"C_{\\mathrm{pre}}(n)\\approx 2Wn+2Ld\\,n^{2}."}</MathBlock>
+
+      <Prose>{"The first term grows linearly and the second quadratically, but their constants differ enormously. At 4,000 tokens the matrix products are 5.56 × 10¹⁴ FLOPs and attention only 3.6% of the total. The two terms are equal where "}<InlineMath>{"n=W/(Ld)"}</InlineMath>{", about 106,000 tokens for this model. Below that, doubling the prompt roughly doubles the prefill, not quadruples it; the quadratic term matters for prompts of tens of thousands of tokens and dominates beyond a hundred thousand. Prefill reads each weight once for all "}<InlineMath>{"n"}</InlineMath>{" tokens, so its traffic is about "}<InlineMath>{"2W"}</InlineMath>{" bytes and its time is bounded below by "}<InlineMath>{"C_{\\mathrm{pre}}/F"}</InlineMath>{": 145.8 ms for 4,000 tokens."}</Prose>
+
+      <Prose>{"A decode step for a batch of "}<InlineMath>{"b"}</InlineMath>{" requests does only "}<InlineMath>{"2Wb"}</InlineMath>{" FLOPs of matrix products, plus attention over each request's context. But it must still read every weight from memory, "}<InlineMath>{"2W\\approx 139"}</InlineMath>{" GB, and each request's cached keys and values. Taking whichever limit is slower,"}</Prose>
+
+      <MathBlock label="Decode step time">{"T_{\\mathrm{dec}}\\approx\\max\\!\\left(\\frac{2Wb+4Ld\\sum_j c_j}{F},\\ \\frac{2W+k\\sum_j c_j}{B}\\right),"}</MathBlock>
+
+      <Prose>{"where "}<InlineMath>{"c_j"}</InlineMath>{" is request "}<InlineMath>{"j"}</InlineMath>{"'s context length and "}<InlineMath>{"k"}</InlineMath>{" the KV bytes per token: "}<InlineMath>{"2\\times 80\\times 8\\times 128\\times 2=327{,}680"}</InlineMath>{" bytes, keys and values for every layer. At batch 1 the weight read alone takes 139 GB ÷ 13.4 TB/s ≈ 10.4 ms, while the arithmetic would take 0.04 ms. That weight read is the same whether the batch holds 1 request or 64, which is why engines batch decodes: the read is shared. These are lower bounds; a real engine reaches a fraction of each peak and also spends time on communication between the four GPUs, which this model leaves out."}</Prose>
+
+      <Prose>{"A "}<strong>{"roofline"}</strong>{" puts both results in one picture. Divide a step's FLOPs by its bytes of memory traffic to get its "}<strong>{"arithmetic intensity"}</strong>{"; the hardware's ratio "}<InlineMath>{"F/B"}</InlineMath>{" is the "}<strong>{"ridge point"}</strong>{", here 295 FLOPs per byte."}</Prose>
+
+      <DgRoofline />
+
+      <Prose>{"Read the dots from left to right. A decode step at batch 1 does about one FLOP per byte, 295 times too few to keep the arithmetic units busy: it is "}<strong>{"memory-bound"}</strong>{". Batching 64 requests raises the intensity to 51, still on the slope; the KV reads grow with the batch, so decode at context 2,000 reaches only about 120 at batch 256. Prefills of 512 and 4,000 tokens do one weight read for every token in the prompt and sit far right of the ridge, on the flat "}<strong>{"compute-bound"}</strong>{" roof. The two phases want different things from the same chips: prefill wants arithmetic, decode wants memory bandwidth and enough memory to hold many requests' caches."}</Prose>
+
+      <Prose>{"The cost model lives in one short file, and a programme prints every number used so far. Its last part prices the transfer that section 5 will need."}</Prose>
+
+      <Program file="dg_common.py" />
+      <Program file="phase_costs.py" />
+      <Output file="phase_costs.py.stdout.txt" />
+
+      <Prose>{"Part 4 shows the cost of batching decode: from batch 1 to batch 64 the step grows from 10.42 to 13.50 ms while tokens per second grow 49-fold. That asymmetry matters below: adding a long prefill to a decode batch adds a large amount of time to everyone's step, while adding one more decode adds almost none."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"3. What happens when the phases share a replica"}</H2>
+
+      <Prose>{"Most engines run both phases on every replica, the arrangement this lesson calls "}<strong>{"co-located"}</strong>{". Continuous batching rebuilds the batch at every iteration, so a prompt that arrives can join at the next iteration boundary. The question is what that iteration costs the requests already decoding. Here is one replica decoding requests A, B and C when D arrives with a 4,000-token prompt."}</Prose>
+
+      <DgInterference />
+
+      <Prose>{"In the upper schedule the engine gives D's prefill an iteration of its own. That is good for D, whose first token comes as early as the hardware allows. It is bad for A, B and C: they emit nothing for about 156 ms, fifteen times their usual gap. On a busy replica this happens every time any prompt arrives, so the token gap's tail is set by the longest prompts other users send. DistServe's authors measured the same effect on real hardware: adding one prefill to a batch of decodes slowed both the prefill and the decodes, more so for longer prompts. This is "}<strong>{"prefill–decode interference"}</strong>{"."}</Prose>
+
+      <Prose>{"The lower schedule is "}<strong>{"chunked prefill"}</strong>{", as in Sarathi-Serve, taught in "}<a href={lesson('continuous-batching-pagedattention')}>{"Continuous Batching, section 11"}</a>{". The prompt is cut into chunks of 512 tokens, and each iteration carries one chunk together with one decode token for every running request. A, B and C now emit a token every 18–19 ms instead of waiting 156 ms. The prefill finishes only slightly later, because each chunk is still compute-bound and the decode tokens ride along almost free. The price is visible too: every decode step now lasts as long as a chunk, so the token gap rises from 10.5 ms to about 19 ms for as long as prompts keep arriving. A smaller chunk lowers that floor but makes each prefill take more iterations, each of which reads all the weights again."}</Prose>
+
+      <Prose>{"Both schedules trade TTFT against the token gap inside one replica. The remaining option is to stop sharing: if decodes run on replicas that never prefill, no prompt can stall them, and prefills run on replicas with no decodes to protect."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="5-production-implementation" />
+      <H2>{"4. Split the phases into two pools"}</H2>
+
+      <Prose>{"In "}<strong>{"disaggregated"}</strong>{" serving, the replicas form two pools. Follow request D through the drawing."}</Prose>
+
+      <DgArchitecture />
+
+      <Prose>{"Start at the router. It sends D to a "}<strong>{"prefill replica"}</strong>{", P0, and at the same time chooses the "}<strong>{"decode replica"}</strong>{" that will finish D, here D1, which reserves room in its KV memory. P0 runs D's prefill exactly as in section 1. The difference is what happens to the cache. P0 does not keep D; it sends D's keys and values, 80 layer slabs of 1.31 GB in total, across a link to D1. D1 writes them into free blocks of its paged KV memory (the block tables of "}<a href={lesson('continuous-batching-pagedattention')}>{"Continuous Batching"}</a>{"), adds D to the batch it is decoding, and streams D's tokens. D1 never runs a prefill, so no arriving prompt can stall A, C or D; P0 never decodes, so it has no stream to protect."}</Prose>
+
+      <Prose>{"Three research systems established the design. "}<strong>{"Splitwise"}</strong>{" (Patel and colleagues, ISCA 2024) characterised the two phases on A100 and H100 machines with Llama 2 70B and BLOOM-176B: the prompt phase is compute-intensive, token generation is memory-intensive, its power draw stays flat as batches grow, and it tolerates a 50% power cap with almost no slowdown. Its clusters send each layer's cache over InfiniBand as soon as the layer is computed, and use cheaper or power-capped machines for token generation, reaching 1.4 times the throughput at 20% lower cost, or 2.35 times the throughput at the same cost and power. "}<strong>{"DistServe"}</strong>{" (Zhong and colleagues, OSDI 2024) chooses the parallelism of each pool separately and places them according to the network: with only 25 Gb/s between its nodes, it keeps each prefill and decode pair inside one NVLink-connected node. On OPT-13B, 66B and 175B against vLLM and DeepSpeed-MII, it reports serving 7.4 times as many requests, or meeting 12.6 times tighter latency targets, while keeping 90% of requests within both a TTFT and a TPOT target. "}<strong>{"Mooncake"}</strong>{", the serving system of Moonshot AI's Kimi, separates prefill and decode clusters and builds a KV cache store from the CPU memory and SSDs of the GPU machines; its paper reports up to 525% more throughput in simulated scenarios and 75% more requests handled under real workloads."}</Prose>
+
+      <Prose>{"The split buys three things: decode is never interrupted by prefill; each pool can use its own parallelism, batch size and even hardware; and each pool can be resized against its own signal, prefill against TTFT and queued prompt tokens, decode against KV memory and the token gap. It costs three things: every prompt's cache must cross a link before its first token; the operator must choose how many replicas each pool gets; and a request's state now lives on two machines, which can fail separately. The next three sections price each cost in turn."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="4-from-scratch-implementation" />
+      <H2>{"5. Price the move: cache size and the link"}</H2>
+
+      <Prose>{"The cache to move is "}<InlineMath>{"k"}</InlineMath>{" bytes per prompt token:"}</Prose>
+
+      <MathBlock label="KV cache bytes for a prompt">{"S_{\\mathrm{KV}}=n\\cdot k=n\\cdot 2\\,L\\,H_{\\mathrm{kv}}\\,d_{h}\\,b,"}</MathBlock>
+
+      <Prose>{"with "}<InlineMath>{"H_{\\mathrm{kv}}=8"}</InlineMath>{" key/value heads, head width "}<InlineMath>{"d_h=128"}</InlineMath>{" and "}<InlineMath>{"b"}</InlineMath>{" bytes per value. For 4,000 tokens in BF16 that is 1.31 GB; for 32,000 tokens 10.49 GB. Grouped-query attention is what keeps this manageable: with 64 key/value heads instead of 8 the cache would be eight times larger. Storing the cache in FP8 (1 byte per value) halves it; INT8 is also 1 byte, so it saves the same bytes as FP8, not more."}</Prose>
+
+      <Prose>{"A link's speed is usually quoted in gigabits per second: 400 Gb/s InfiniBand moves 50 GB/s, so 1.31 GB takes 26.2 ms; 25 Gb/s Ethernet takes 419.4 ms. Sent after the prefill ends, that whole time would add to TTFT. It need not. Layer "}<InlineMath>{"\\ell"}</InlineMath>{"'s keys and values are final as soon as layer "}<InlineMath>{"\\ell"}</InlineMath>{" has been computed, so they can leave while layer "}<InlineMath>{"\\ell+1"}</InlineMath>{" runs. Splitwise does exactly this. In the lab below, the upper lane is the prefill, one block per layer; the lower lane is each layer's cache crossing the link. Does the transfer hide behind the prefill, and when does it stop hiding?"}</Prose>
+
+      <DgPipelineLab />
+
+      <Prose>{"At the default 4,000 tokens over 25 Gb/s, each layer's cache takes 5.2 ms to cross but each layer computes in only 1.8 ms. The transfers fall behind from the first layer, and 275 ms of transfer are still in flight when the prefill ends, adding 189% to TTFT. Switch to 100 Gb/s: a layer now crosses in 1.3 ms, faster than the next layer computes, so only the last layer's 1.3 ms remains. With per-layer transfer time "}<InlineMath>{"t_x"}</InlineMath>{" and per-layer compute time "}<InlineMath>{"t_c"}</InlineMath>{", the exposed time is"}</Prose>
+
+      <MathBlock label="Time still in flight when the prefill ends">{"T_{\\mathrm{exposed}}=\\max\\!\\big(t_x,\\ L\\,t_x-(L-1)\\,t_c\\big)."}</MathBlock>
+
+      <Prose>{"If "}<InlineMath>{"t_x\\le t_c"}</InlineMath>{", the link keeps up and only the last layer is exposed. If "}<InlineMath>{"t_x>t_c"}</InlineMath>{", transfers queue behind each other and the exposed time grows by "}<InlineMath>{"t_x-t_c"}</InlineMath>{" per layer. Now drag the prompt length. Both "}<InlineMath>{"t_x"}</InlineMath>{" and "}<InlineMath>{"t_c"}</InlineMath>{" grow roughly in proportion to "}<InlineMath>{"n"}</InlineMath>{", so whether the link keeps up depends mostly on its bandwidth, not on the prompt, until attention's quadratic term makes long prefills slower per token and the link catches up. Try FP8 at 25 Gb/s: halving the bytes cuts the exposed time from 275 ms to 66 ms, but it is still exposed. That ratio of link speed to compute speed is why DistServe, with 25 Gb/s between nodes, kept the transfer on NVLink inside a node, and why its authors could then report a transfer under 0.1% of total latency even for OPT-175B."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="6-visual-walkthrough" />
+      <H2>{"6. Do the split pools pay? A simulation on the same GPUs"}</H2>
+
+      <Prose>{"A fair comparison gives every arrangement the same GPUs and the same requests. The programme below simulates eight replicas, 32 H100s, three ways: co-located with whole-prompt prefill iterations; co-located with 512-token chunks; and disaggregated, with some replicas only prefilling and the rest only decoding, joined by a link per prefill replica. Every iteration's duration comes from section 2's cost model; every transfer uses section 5's layer-by-layer rule and waits for its link if a previous transfer still occupies it. Requests arrive as a seeded Poisson stream, prompts vary between half and one and a half times their mean, outputs average 200 tokens, and each replica admits a request only when its KV memory can hold the whole request."}</Prose>
+
+      <Program file="disagg_sim.py" />
+      <Output file="disagg_sim.py.stdout.txt" />
+
+      <Prose>{"Read part 1 first. All three arrangements give similar TTFTs, within about 20 ms of each other at the median. The token gap separates them: co-located serving's 99th-percentile gap is 121 ms, chunked prefill's 19 ms and disaggregation's 11 ms, essentially a decode step with nothing in the way. Part 2 shows the price of the split. With one prefill replica, prefill is busy 94% of the time and its queue makes TTFT tens of seconds; with two, 74% busy and an 814 ms tail; from three upwards, TTFT is fine. Moving replicas from decode to prefill costs almost nothing here, because a decode replica's step is dominated by the weight read: five replicas decoding batches of about 6 requests give nearly the same token gap as two replicas with batches of about 16. Part 3 shows the link: at 25 Gb/s, each prefill replica receives a third of 14 prompts per second, about 1 GB of cache each, so it produces about 4.6 GB/s of cache, but its link moves only 3.1 GB/s, so transfers pile up and TTFT reaches 95 s at the 99th percentile; at 100 Gb/s the link keeps up and only 1 ms is exposed. The model idealises one thing here: a prefill replica keeps prefilling however long its link queue grows, as if it had unlimited memory for caches waiting to leave. A real prefill replica would fill its KV memory and stop admitting prompts, so the queue would form in front of the prefill instead, with the same collapse in TTFT. Part 4 is the counterexample: with 500-token prompts, a co-located replica's prefills are short, its gap tail is only 33 ms, and disaggregation's single prefill replica gives a worse TTFT."}</Prose>
+
+      <Prose>{"The lab runs the same simulation. The upper drawing shows 0.4 s of work on one replica of each kind; the lower compares the three arrangements' 99th percentiles. Which settings make the split worth its prefill replicas, and which make it fail?"}</Prose>
+
+      <DgServingLab />
+
+      <Prose>{"At the defaults the upper drawing shows the mechanism directly: the co-located replica's decode steps are interrupted by wide amber prefills, the chunked replica's steps widen whenever they carry a chunk, and the decode replica's steps are uniform. Now move one control at a time. Slide the prefill replicas to 1: the prefill pool is overloaded and TTFT runs away while the token gap stays at 11 ms, the "}<strong>{"pool imbalance"}</strong>{" failure. Set the link to 25 Gb/s: the cyan transfers fill the link lane and TTFT collapses even with enough prefill replicas. Lower the prompt to 500 tokens: co-located prefills shrink, the token-gap advantage narrows, and the disaggregated TTFT is now the slowest of the three, at the median and at the 99th percentile. Raise arrivals to 24 per second at 3,000 tokens: the co-located gap tail grows to 167 ms, while five prefill replicas keep the disaggregated 99th-percentile TTFT below the co-located one (223 against 280 ms), although the medians are within a few milliseconds. Each run is one seeded trace of 1,500 requests, so a 99th percentile rests on about 14 requests for TTFT; read differences of a few percent as noise."}</Prose>
+
+      <Prose>{"Two lessons follow. Disaggregation does not add capacity by itself; vLLM's documentation says plainly that it does not improve throughput. What it buys is control: TTFT and the token gap are set by separate pools that can be tuned separately, which DistServe measures as "}<strong>{"goodput"}</strong>{", the highest request rate at which a target share of requests meet both a TTFT and a token-gap target. And it moves the hard decisions to capacity planning: how many replicas prefill, and whether the network can carry every prompt's cache."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"7. Send only the blocks the decode replica lacks"}</H2>
+
+      <Prose>{"Many prompts share a long beginning: a system prompt, a tool description, a document several users ask about. "}<a href={lesson('prefix-caching-prompt-caching')}>{"Prefix Caching"}</a>{" names each 16-token block of a prompt by a digest of its parent's digest and its own token IDs, so equal names mean equal prefixes. A decode replica that keeps the blocks of finished requests already holds the cache for those shared beginnings, and the prefill replica need only send the remaining blocks. Choosing the decode replica then becomes a routing decision of the kind taught in "}<a href={lesson('request-routing-load-balancing')}>{"Request Routing"}</a>{": prefer the replica with the longest cached prefix, but not one far busier than the rest."}</Prose>
+
+      <Program file="prefix_placement.py" />
+      <Output file="prefix_placement.py.stdout.txt" />
+
+      <Prose>{"The workload has five decode replicas, twelve system prompts of 1,024 tokens used by 60% of requests, and room for 1,000 blocks per replica. Choosing by load alone finds a cached prefix for 26% of requests and saves 18.6% of the bytes, because each replica's small cache holds only a few of the twelve prompts. Choosing the longest cached prefix among replicas within three requests of the least used finds one for 57.8% and saves 41.3%, with the requests still spread evenly. The digests use the token IDs' bytes, four per ID; hashing "}<code>{"bytes(tokens)"}</code>{" directly would fail, because Python's "}<code>{"bytes"}</code>{" accepts only values below 256 and token IDs run to 128,000. The block also lets the prefill replica skip computing the shared part, which the Prefix Caching lesson covers; here only the transfer saving is counted."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"8. Run prefill and decode as separate vLLM instances"}</H2>
+
+      <Prose>{"vLLM implements the split with "}<strong>{"KV connectors"}</strong>{", plug-ins that move a request's blocks between instances. Its documentation, read on 8 December 2026, marks the feature experimental and lists connectors including NIXL (the transfer library NVIDIA Dynamo also uses), Mooncake and LMCache. The script below follows the NIXL connector page: one instance with the role "}<code>{"kv_producer"}</code>{" prefills, one with "}<code>{"kv_consumer"}</code>{" decodes, and a small proxy from the vLLM repository routes requests between them. It was not run here, because this machine has no GPUs and vLLM is not installed."}</Prose>
+
+      <Program file="vllm_nixl_launch.sh" language="bash" />
+
+      <Prose>{"Map it onto section 4. The two "}<code>{"vllm serve"}</code>{" lines are P0 and D1 with one GPU each instead of four. "}<code>{"UCX_NET_DEVICES"}</code>{" chooses the network devices that carry the cache, the link of section 5; the side-channel ports carry the handshake that tells the decode instance where the blocks are. The documentation says the decode instance reads the blocks from the prefill instance over RDMA, a pull rather than a push. "}<code>{"kv_load_failure_policy"}</code>{" decides what happens when that read fails: "}<code>{"fail"}</code>{" returns an error, and "}<code>{"recompute"}</code>{" runs the prefill on the decode instance, which the documentation warns can stall its other decodes, the very interference the split was meant to remove."}</Prose>
+
+      <Prose>{"NVIDIA Dynamo (documentation version 1.7.1) wraps the same pattern for several engines: its prefill workers compute the cache, NIXL copies it from the prefill GPU's memory to the decode GPU's memory without blocking either, and a router chooses prefill workers by cache overlap and load. Its documentation names when disaggregation helps (long prompts, sustained contention between the phases, different parallelism per phase) and when it does not: at low concurrency, where one worker doing both avoids the transfer, and when decode KV memory is the bottleneck, so that GPUs moved to prefill reduce total capacity."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="9-failure-modes-and-gotchas" />
+      <Alias id="8-what-scales-and-what-doesn-t" />
+      <H2>{"9. Who owns the blocks while they move"}</H2>
+
+      <Prose>{"Between the end of a prefill and the end of the read, a request's cache sits on the prefill replica waiting for a decode replica that may crash, stall or never come. If the prefill replica keeps the blocks until told otherwise, every lost decode replica leaks them, and the prefill pool slowly runs out of KV memory. vLLM's NIXL connector bounds the wait with a "}<strong>{"lease"}</strong>{": the blocks are freed when the decode side reports a completed read, or when "}<code>{"kv_lease_duration"}</code>{" (30 s by default) passes without a heartbeat or read notification. Its documentation says the heartbeats extend the lease while the request is queued on the decoder; the programme below sends them from the moment a decode replica takes the request until its read ends."}</Prose>
+
+      <DgLease />
+
+      <Prose>{"Trace the solid path first: the prefill ends and the lease starts; a decode replica takes the request into its queue, and each heartbeat it sends, while the request waits and then while the blocks are read, renews the lease; the read completes, the decode replica owns its copy, and the prefill replica frees its own. The dashed arrows are the safety net: from either waiting state, an expired lease frees the blocks. The programme runs four cases with a 30 s lease and heartbeats every 5 s (an interval chosen for the example)."}</Prose>
+
+      <Program file="kv_lease.py" />
+      <Output file="kv_lease.py.stdout.txt" />
+
+      <Prose>{"Case 2 shows why heartbeats matter: a busy decode replica reaches the request only at 40 s, after the first lease would have expired, but each heartbeat from its queue pushes the expiry 30 s ahead. Case 3 is the crash: the last heartbeat at 10.5 s leaves the lease running until 40.5 s, so the blocks are held 28.5 s after the crash, then freed. Case 4 is the opposite risk: no decode replica took the request, so the blocks are freed at 30 s and may already hold another request's data when a late reader asks for them at 40 s; a late read must be refused, never served. The lease length trades these against each other: a short lease returns memory quickly after a crash but can expire between two heartbeats of a healthy decode replica; it must be comfortably longer than the heartbeat interval plus network delay."}</Prose>
+
+      <Prose>{"The other failures of a split deployment follow from sections 2–8:"}</Prose>
+
+      <ul>
+        <li><strong>{"The link becomes the bottleneck."}</strong>{" TTFT grows while both pools look healthy, because transfers queue (section 6, part 3). Total cache traffic is the prompt-token rate times "}<InlineMath>{"k"}</InlineMath>{"; compare it with the fabric's bandwidth, not only with one link's. Measure transfer time as its own metric, store the cache in FP8, or keep pairs on NVLink."}</li>
+        <li><strong>{"Pool imbalance."}</strong>{" Too few prefill replicas and TTFT explodes; too few decode replicas and requests wait for KV memory or decode batches grow until the token gap suffers. The right split moves with the prompt and output lengths of the traffic, so it needs its own monitoring and resizing ("}<a href={lesson('autoscaling-gpu-resource-management')}>{"Autoscaling"}</a>{")."}</li>
+        <li><strong>{"Retrying a failed transfer."}</strong>{" Re-running the prefill on another replica reproduces the same keys and values, because a prefill is a deterministic function of the prompt and the weights; sampling happens afterwards. The cost of a retry is the repeated compute and the TTFT it adds, not a different cache. Recomputing on the decode replica avoids a second hop but stalls that replica's decodes."}</li>
+        <li><strong>{"Quantising for transport."}</strong>{" An FP8 cache halves the bytes but must carry its scale factors, and both sides must agree on them; a scale per layer lets one outlier ruin the precision of the rest, so finer scales (per head or per token) are safer. The decode replica must dequantise exactly as its attention kernel expects."}</li>
+        <li><strong>{"Preemption and readmission loops."}</strong>{" A decode pool short of KV memory may evict requests and readmit them as soon as memory frees, each readmission costing a fresh prefill and transfer. Admit only below a low-water mark and evict only above a high-water mark, so the pool does not oscillate at one threshold."}</li>
+        <li><strong>{"Trusting the transfer channel."}</strong>{" A decode replica writes whatever arrives into its KV memory. In a shared cluster, the channel between pools needs authentication, and the handle that names a request's blocks must not let one tenant's request read another's cache."}</li>
+        <li><strong>{"One TTFT number."}</strong>{" In a split deployment TTFT is queueing for a prefill replica, the prefill, the exposed transfer, and the wait for the decode replica's next iteration. Record all four, or a regression in one is invisible."}</li>
+      </ul>
+    </section>
+
+    <section>
+      <Alias id="7-decision-matrix" />
+      <H2>{"10. Deciding whether to split"}</H2>
+
+      <Prose>{"Gather the evidence of sections 2–9 into the questions an operator asks. Is the token gap's tail the problem, or is it TTFT or cost? Disaggregation mainly helps the first. Are prompts long enough, and arrivals frequent enough, that prefills often interrupt decoding (section 3)? If prompts are short, co-located serving is simpler and its prefills barely disturb anyone. Would chunked prefill be enough? It bounds the gap on every replica without a second pool or a network hop, at the price of a higher floor (sections 3 and 6). Can the network carry every prompt's cache with the transfer hidden behind the prefill (section 5)? If only a slow network joins the machines, keep pairs inside an NVLink domain, as DistServe did. Is there enough traffic to keep two pools busy and someone to size them? At low concurrency a single pool avoids the transfer and the split's idle capacity. Finally, do the phases want different hardware? Splitwise's cost results come from giving token generation cheaper or power-capped machines, which only a split allows."}</Prose>
+
+      <Prose>{"When the answers point to a split, size the prefill pool from the prompt-token rate and the target TTFT, the decode pool from the number of concurrent requests and their KV memory, and the network from the cache bytes per second, then watch all three as the traffic changes."}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
+      <Alias id="11-self-check-exercises" />
+      <H2>{"11. Practice"}</H2>
+
+      <Prose>{"Each task changes the model, the hardware or the setting of an example in the lesson. Attempt it before opening the hint, and the hint before the solution."}</Prose>
+
+      <section className="dg-practice" data-lesson-exercise>
+        <H3>{"1. Size and ship a smaller model's cache"}</H3>
+        <Prose>{"A model has 64 layers, 8 key/value heads of width 128, and stores its KV cache in FP8 (1 byte per value). A 12,000-token prompt takes 900 ms to prefill on one replica, and the layers take equal time. Find the cache size, the whole-transfer time and the time still in flight after the prefill over (a) a 200 Gb/s link and (b) a 10 Gb/s link."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Bytes per token are "}<InlineMath>{"2LH_{\\mathrm{kv}}d_h b"}</InlineMath>{". Convert gigabits to gigabytes by dividing by 8. Compare one layer's transfer time with one layer's compute time before using section 5's formula."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Bytes per token: "}<InlineMath>{"2\\times 64\\times 8\\times 128\\times 1=131{,}072"}</InlineMath>{", so the cache is "}<InlineMath>{"12{,}000\\times 131{,}072\\approx 1.573"}</InlineMath>{" GB. One layer computes in "}<InlineMath>{"900/64\\approx 14.06"}</InlineMath>{" ms. (a) 200 Gb/s is 25 GB/s: the whole cache takes 62.9 ms and one layer 0.98 ms. Since 0.98 < 14.06 the link keeps up and only the last layer, 0.98 ms, is exposed. (b) 10 Gb/s is 1.25 GB/s: the whole cache takes 1,258 ms and one layer 19.66 ms, more than a layer's compute. The exposed time is "}<InlineMath>{"64\\times 19.66-63\\times 14.06\\approx 372"}</InlineMath>{" ms, 41% added to the 900 ms prefill. A smaller cache per token did not save the slow link; the ratio of bandwidth to compute speed decides."}</Prose></details>
+      </section>
+
+      <section className="dg-practice" data-lesson-exercise>
+        <H3>{"2. Can batching make decode compute-bound?"}</H3>
+        <Prose>{"An 8-billion-weight model (all weights multiply activations, BF16) runs on an accelerator with peaks of 400 TFLOP/s and 1.6 TB/s. Its KV cache needs 163,840 bytes per token. Ignoring attention FLOPs, find the decode batch at which a step becomes compute-bound if the cache is ignored. Then include the cache reads for requests of context 1,000 and say whether any batch reaches the ridge."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Write the intensity of a decode step as FLOPs over bytes and let the batch grow without limit. What does the fraction approach?"}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"The ridge is 400 / 1.6 = 250 FLOPs per byte. Without the cache, intensity is "}<InlineMath>{"2Wb/(2W)=b"}</InlineMath>{", so batch 250 reaches it. With the cache, intensity is "}<InlineMath>{"\\frac{2Wb}{2W+b\\,c\\,k}"}</InlineMath>{", which rises with "}<InlineMath>{"b"}</InlineMath>{" but never exceeds "}<InlineMath>{"2W/(ck)=16\\times 10^{9}/(1000\\times 163{,}840)\\approx 97.7"}</InlineMath>{". It stays below 250 for every batch: each extra request brings its own cache to read, so decode at this context remains memory-bound however large the batch. Longer contexts lower the ceiling further. This is why decode pools are sized by KV memory and bandwidth rather than by FLOPs."}</Prose></details>
+      </section>
+
+      <section className="dg-practice" data-lesson-exercise>
+        <H3>{"3. Which schedule meets both targets?"}</H3>
+        <Prose>{"A replica decodes 40 requests with a 12 ms step. A 6,000-token prompt arrives. A whole-prompt prefill iteration would take 220 ms; with 1,024-token chunks each mixed iteration takes 45 ms (the last, shorter chunk also takes 45 ms). The targets are a TTFT of 250 ms for the arriving request and a token gap of at most 100 ms for the others. Which schedule meets which target? What exposed transfer time would let a disaggregated deployment meet both, if a decode replica takes one 12 ms step to emit the first token?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"Count the chunks. For the token gap, find the longest time between two tokens of a running request under each schedule."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Whole prefill: the arriving request's first token comes at 220 ms (meets 250), but the running requests' gap spans the prefill and the next step, 232 ms (misses 100). Chunked: 6,000 tokens need 6 chunks, so the first token comes at "}<InlineMath>{"6\\times 45=270"}</InlineMath>{" ms (misses 250), while the gap is 45 ms (meets 100). Disaggregated: the prefill replica takes 220 ms, then the exposed transfer "}<InlineMath>{"x"}</InlineMath>{", then a 12 ms decode step: "}<InlineMath>{"232+x\\le 250"}</InlineMath>{" requires "}<InlineMath>{"x\\le 18"}</InlineMath>{" ms, and the running requests keep their 12 ms gap. Queueing for a prefill replica would eat into the same 18 ms, so the prefill pool must have spare capacity."}</Prose></details>
+      </section>
+
+      <section className="dg-practice" data-lesson-exercise>
+        <H3>{"4. Size the two pools"}</H3>
+        <Prose>{"Traffic is 9 requests per second with 5,000-token prompts and 400-token outputs. On your hardware, one replica prefills a 5,000-token prompt in 0.19 s, and one decode replica can hold 60 requests at once at a 14 ms step. What is the fewest replicas that can carry the load, and how would you split ten replicas if all of them serve this traffic? Explain each number."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Prefill demand is arrivals times prefill time. For decode, use Little's law from "}<a href={lesson('queueing-theory-for-llm-serving')}>{"Queueing Theory for LLM Serving"}</a>{": requests in decode equal the arrival rate times the time each spends decoding."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Prefill needs "}<InlineMath>{"9\\times 0.19=1.71"}</InlineMath>{" replicas of work, so at least 2, at 86% busy. Each request decodes for "}<InlineMath>{"400\\times 14"}</InlineMath>{" ms = 5.6 s, so about "}<InlineMath>{"9\\times 5.6=50.4"}</InlineMath>{" requests decode at once: one decode replica at 84% of its 60 slots. The minimum is 2 + 1 = 3 replicas, but both pools would run near saturation, and the TTFT tail grows quickly as a queue's utilisation approaches 1. With all ten serving this traffic, compare the work: prefill needs 1.71 replicas' worth and decode 0.84, about two to one. TTFT suffers most from queueing for a prefill replica, while extra decode replicas only spread small batches thinner, since each step is dominated by reading the weights. So give prefill the larger share: 6 prefill and 4 decode leaves prefill 29% busy and decode at 21% of its slots; 7 + 3 (24% and 28%) is also reasonable. A split like 3 + 7 leaves prefill at 57% busy, with a longer TTFT tail, while seven decode replicas each hold only about seven requests."}</Prose></details>
+      </section>
+
+      <section className="dg-practice" data-lesson-exercise>
+        <H3>{"5. Trace a lease with different timings"}</H3>
+        <Prose>{"The lease is 12 s, and a decode replica sends heartbeats every 3 s from the moment it takes a request into its queue until its read ends. A prefill ends at 0 s. The decode replica takes the request at 1 s and starts reading at 4 s; the read would take 15 s, but the decode replica crashes at 11 s. When are the blocks freed, and for how long are they held after the crash? Then a colleague proposes a 2 s lease to free memory sooner, keeping the 3 s heartbeats. What goes wrong?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"List the heartbeat times before the crash; the last one sets the final expiry."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Heartbeats at 1, 4, 7 and 10 s; the one due at 13 s never comes. The last renewal at 10 s sets the expiry to 22 s, so the blocks are freed at 22 s, 11 s after the crash. With a 2 s lease and 3 s heartbeats, the lease granted at 0 s runs until 2 s; the heartbeat at 1 s renews it to 3 s, but the next one is due at 4 s, so the lease expires at 3 s while the request is still queued. The blocks are freed and may be reused before the read even starts, and the read at 4 s must be refused. Any gap between heartbeats longer than the lease loses healthy requests this way, so every request still queued or being read more than 2 s after its last heartbeat would fail and be recomputed. A lease must exceed the heartbeat interval plus the worst network delay, with margin. To shorten the hold after a crash, send heartbeats more often, not a shorter lease alone."}</Prose></details>
+      </section>
+
+      <section className="dg-practice" data-lesson-exercise>
+        <H3>{"6. Implement a shared fabric link"}</H3>
+        <Prose>{"In "}<code>{"disagg_sim.py"}</code>{", each prefill replica has its own link ("}<code>{"rep.link_free"}</code>{"). Change it so that all prefill replicas share one link: one variable holding when that link is next free. Run "}<code>{"run(\"disaggregated\", 14, 3000, 3, g)"}</code>{" for "}<code>{"g"}</code>{" = 100 and 400 and report the 99th-percentile TTFT and the mean time in flight after a prefill. Explain the 100 Gb/s result with one division. Success criteria: the 400 Gb/s numbers are close to, but not identical with, the per-replica-link run, and you can name which requests wait for the link."}</Prose>
+        <details><summary>Hint</summary><Prose>{"A one-element dictionary or a small object created inside "}<code>{"run"}</code>{" can hold the shared time, so "}<code>{"finish_prefill"}</code>{" can read and update it. For the explanation, compare the cache bytes produced per second with the link's bytes per second."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"With Python 3.12 the run gives, for 400 Gb/s: TTFT p99 274.4 ms and 2.97 ms in flight on average (per-replica links: 270.6 ms and 0.24 ms). The shared link adds a little because transfers from different prefill replicas now sometimes overlap and one waits. For 100 Gb/s: TTFT p99 19,197 ms and 11,586 ms in flight on average; the pool is overloaded. The division: prompts average 3,000 tokens, so 14 per second produce "}<InlineMath>{"14\\times 3000\\times 327{,}680\\approx 13.8"}</InlineMath>{" GB of cache per second, while 100 Gb/s carries 12.5 GB/s. The link's utilisation is about 1.1, so its queue grows for as long as the run lasts. With a link per replica, each carries a third of that, 4.6 GB/s, and keeps up. Fabric capacity must be checked in total, not per link."}</Prose></details>
+      </section>
+
+      <section className="dg-practice" data-lesson-exercise>
+        <H3>{"7. Read the headline numbers correctly"}</H3>
+        <Prose>{"A colleague writes: \"DistServe serves 7.4 times more requests than vLLM, so vLLM was running at 13.5% of its capacity; and Splitwise improves the 99th-percentile TTFT 2–3 times.\" vLLM's own documentation says disaggregated prefill does not improve throughput. Correct the claims and reconcile the two sources."}</Prose>
+        <details><summary>Hint</summary><Prose>{"What exactly does DistServe count: all requests served, or requests that meet latency targets? What does Splitwise's abstract measure?"}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"DistServe's 7.4 is a ratio of goodput: the highest request rate per GPU at which at least 90% of requests meet both a TTFT and a TPOT target. A co-located system can serve far more requests than its goodput when the targets are ignored; it fails the targets first because of interference. So the figure says nothing about \"13.5% of capacity\". The alternative figure, 12.6 times tighter targets, measures the same advantage the other way: at a fixed rate, how strict the targets can be. Splitwise reports throughput and cost, not TTFT: 1.4 times the throughput at 20% lower cost, or 2.35 times the throughput at the same cost and power, from running token generation on cheaper or power-capped machines. vLLM's statement concerns raw throughput on the same hardware, which a split does not raise; the gains in both papers come from meeting latency targets at higher load and from matching hardware to each phase. All three statements can be true at once."}</Prose></details>
+      </section>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="further-learning">
+      <H2>{"Further learning"}</H2>
+      <ul>
+        <li><a href="https://haoailab.com/blogs/distserve/">{"Hao AI Lab: Throughput is Not All You Need"}</a>{" (Chen, Zhong and colleagues, March 2024). The DistServe authors' illustrated explanation of goodput and of why prefill and decode interfere, with a worked example comparing one co-located GPU (about 1.6 requests per second of goodput) with two prefill GPUs and one decode GPU (about 3.3 per GPU). Read after section 6."}</li>
+        <li><a href="https://arxiv.org/abs/2311.18677">{"Splitwise paper"}</a>{" (Patel and colleagues, ISCA 2024). Its characterisation section measures the two phases' compute, memory and power on real A100 and H100 machines; a good companion to section 2's model, which uses only peak numbers."}</li>
+        <li><a href="https://arxiv.org/abs/2403.02310">{"Sarathi-Serve paper"}</a>{" (Agrawal and colleagues, 2024). The chunked-prefill alternative of section 3 in full, including how to choose a token budget per iteration. Read before deciding between chunking and splitting."}</li>
+        <li><a href="https://docs.nvidia.com/dynamo/knowledge-base/concepts/system-architecture/disaggregated-serving">{"NVIDIA Dynamo: disaggregated serving"}</a>{" (documentation 1.7.1). A short production-oriented account of the flow in section 4 and of when not to split. Useful alongside section 10."}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="references">
+      <Alias id="10-primary-sources" />
+      <H2>{"Technical references"}</H2>
+      <Prose>{"All pages were read on 8 December 2026 unless a version is named."}</Prose>
+      <ul>
+        <li>{"Zhong, Liu, Chen and colleagues, "}<a href="https://arxiv.org/abs/2401.09670">{"DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving"}</a>{" (arXiv 2401.09670 v3, OSDI 2024): 7.4× requests or 12.6× tighter SLO; OPT-13B/66B/175B; vLLM and DeepSpeed-MII baselines; 25 Gb/s between nodes; transfer under 0.1% of latency (sections 3, 4, 5)."}</li>
+        <li>{"Patel, Choukse, Zhang and colleagues, "}<a href="https://arxiv.org/abs/2311.18677">{"Splitwise: Efficient Generative LLM Inference Using Phase Splitting"}</a>{" (arXiv 2311.18677 v2, ISCA 2024): phase characterisation, layer-wise transfer over InfiniBand, 1.4× throughput at 20% lower cost or 2.35× at equal cost and power (sections 4, 5)."}</li>
+        <li>{"Qin and colleagues, "}<a href="https://arxiv.org/abs/2407.00079">{"Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving"}</a>{" (arXiv 2407.00079): separated prefill and decode clusters, a KV cache store in CPU memory and SSD, up to 525% in simulation and 75% more requests under real workloads (section 4)."}</li>
+        <li>{"Agrawal and colleagues, "}<a href="https://arxiv.org/abs/2403.02310">{"Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve"}</a>{" (arXiv 2403.02310 v3): chunked prefills and stall-free schedules (section 3)."}</li>
+        <li>{"Llama Team, "}<a href="https://arxiv.org/abs/2407.21783">{"The Llama 3 Herd of Models"}</a>{", Table 3: 70B shape (80 layers, width 8,192, feed-forward 28,672, 64 heads, 8 key/value heads, vocabulary 128,000) (section 2)."}</li>
+        <li><a href="https://www.nvidia.com/en-us/data-center/h100/">{"NVIDIA H100 specifications"}</a>{": H100 SXM 1,979 BF16 TFLOP/s with sparsity (989.5 dense), 80 GB, 3.35 TB/s, NVLink 900 GB/s (section 2)."}</li>
+        <li><a href="https://docs.vllm.ai/en/latest/features/disagg_prefill.html">{"vLLM: Disaggregated Prefilling (experimental)"}</a>{": purposes, the statement that it does not improve throughput, the list of connectors (sections 6, 8)."}</li>
+        <li><a href="https://docs.vllm.ai/en/latest/features/nixl_connector_usage.html">{"vLLM: NixlConnector usage"}</a>{": producer and consumer commands, the proxy, pull over RDMA, "}<code>{"kv_load_failure_policy"}</code>{" and "}<code>{"kv_lease_duration"}</code>{" (sections 8, 9)."}</li>
+        <li><a href="https://docs.nvidia.com/dynamo/knowledge-base/concepts/system-architecture/disaggregated-serving">{"NVIDIA Dynamo 1.7.1: disaggregated serving"}</a>{": NIXL copies between GPU memories, when disaggregation helps and when it does not (sections 8, 10)."}</li>
+      </ul>
+      <Prose>{"Runnable files: "}<a href={CODE + 'README.md'} download>{"README.md"}</a>{" explains how to run them and "}<a href={CODE + 'data-provenance.md'} download>{"data-provenance.md"}</a>{" describes the inputs and constants. The programmes are "}<code>{"dg_common.py"}</code>{", "}<code>{"phase_costs.py"}</code>{", "}<code>{"disagg_sim.py"}</code>{", "}<code>{"prefix_placement.py"}</code>{" and "}<code>{"kv_lease.py"}</code>{"; each "}<code>{".stdout.txt"}</code>{" file is the saved output of a run with Python 3.12.8 and only the standard library. "}<code>{"vllm_nixl_launch.sh"}</code>{" needs GPUs and vLLM and was not run."}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="readiness">
+      <H2>{"Ready to continue"}</H2>
+      <Prose>{"In brief: prefill is a compute-bound pass over the whole prompt, decode a memory-bound step that rereads every weight for one token per request. On a shared replica a long prefill stalls every decode; chunking bounds the stall at the cost of a slower step, and disaggregation removes it by giving the phases separate replicas. The split costs a cache transfer, which hides behind the prefill only when each layer crosses faster than the next one computes; a choice of how many replicas prefill; and a lease so that blocks in transit cannot leak. It improves control over TTFT and the token gap, not raw throughput."}</Prose>
+      <Prose>{"You are ready to move on if you can, without the page: estimate a prefill and a decode step from a model's size and a GPU's peaks; place both on a roofline; compute a cache's size and the part of its transfer that stays exposed; predict from a workload whether the token-gap tail comes from prefill interference; size two pools from arrival rate, prompt and output lengths; and explain what a lease protects against."}</Prose>
+      <Prose>{"Next, "}<a href={lesson('caching-strategies-semantic-exact-kv-cache-sharing')}>{"Caching Strategies"}</a>{" looks at what else can be kept and shared between requests, including KV caches across replicas, the store Mooncake builds."}</Prose>
+    </section>
+  </div>;
+}
+
+export default {
+  title: 'Disaggregated Prefill & Decode',
+  slug: 'disaggregated-prefill-decode',
+  readTime: '~60 min read + 75 min practice',
+  content: DisaggregationLesson,
 };
-
-export default disaggregatedPrefillDecode;

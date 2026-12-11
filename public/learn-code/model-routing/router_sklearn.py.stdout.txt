@@ -1,0 +1,9 @@
+scikit-learn 1.7.2, numpy 2.4.4
+intercept  library +0.7776   from scratch +0.7777
+log_prompt_tokens  library -0.2838   from scratch -0.2839
+has_code           library -0.0199   from scratch -0.0200
+reasoning_words    library -0.4924   from scratch -0.4925
+questions          library -0.3854   from scratch -0.3856
+largest probability difference on the test half: 1.38e-04
+theta = 0.5: the two routers make the same choice for 100.0% of test requests
+theta = 0.7: the two routers make the same choice for 100.0% of test requests

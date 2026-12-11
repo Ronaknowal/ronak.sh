@@ -169,7 +169,7 @@ export function MessagePassingCompensationLab() {
         <ChannelMatrix matrix={trace.channelMap} title="Right map · diag(1,w)" />
         <ColumnGrid table={trace.output} title="(S X) · channel map" />
       </div>
-      <figcaption>Independent fixed fixture: the original path and X=[u_gain1,u_gain.5]. Node mixing acts on rows; the right-hand map acts on channel coordinates. Channel 1 stays cyan and channel 2 pink through all stages; parameter cells are amber. Gain 2 compensates the half-gain mode, 0 erases it, 3 amplifies it. This requires a retained nonzero invariant span and is an existence construction, not optimizer success. The manuscript's previously measured thirty-step float64 drift≈4.24×10⁻⁸ is retained evidence, not a fresh execution or exact constant.</figcaption>
+      <figcaption>Separate fixed example: the starting path and X=[u_gain1,u_gain.5]. Node mixing acts on rows; the right-hand map acts on channel coordinates. Channel 1 stays cyan and channel 2 pink through all stages; parameter cells are amber. Gain 2 compensates the half-gain mode, 0 erases it, 3 amplifies it. This requires a retained nonzero invariant span and is an existence construction, not optimizer success. The manuscript's previously measured thirty-step float64 drift≈4.24×10⁻⁸ is retained evidence, not a fresh execution or exact constant.</figcaption>
     </figure>
     <FlowControls>
       <AggregationQuantity label="Second channel gain w" value={gain} onChange={setGain} min={0} max={3} revision={revision} />

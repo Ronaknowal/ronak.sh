@@ -1,0 +1,54 @@
+{
+  "topicId": "hybrid-search-dense-sparse-reranking",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/hybrid-search-dense-sparse-reranking/research-record.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-10T14:51:14.502288+00:00",
+      "manuscript": "src/learn/data/topics/hybrid-search.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/HybridSearchDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/hybrid-search.jsx": "86cd79ebe152cc2a9dc2692be79b24f832866595380cd4f3e05f763234064a10",
+        "src/learn/components/lesson-labs/HybridSearchShared.jsx": "d41b4bc767d7b1f27723dd2feda49f24cdf4fddd275a361626dd576a68d233e9",
+        "src/learn/components/lesson-labs/HybridSearchDrawings.jsx": "595d4a145421aeb69e96251591713cdd1011c0215c93412b79ff2f1499637933",
+        "src/learn/components/lesson-labs/HybridSearchLabs.jsx": "bb1a5e18c62b44cd03f910d4ad4e7b4ccd2accdc081b1712fb26ac6f424147eb",
+        "src/learn/components/lesson-labs/HybridSearchTables.jsx": "00fdd8dcde3db948557da6e893693d0ca4e40aecf95d93fb9b380d09dbe8478a",
+        "src/learn/components/lesson-labs/hybrid-search-flow.css": "e078f838bef3cb986e950100607c7fe20943c71db78639eb3d29ac22a171eea4",
+        "src/learn/data/hybrid-search-data.js": "4f48e72423cf964596101998006ed67a9ad1d4174a97dd3948f5a42820413369",
+        "public/learn-code/hybrid-search/README.md": "7f27340a26f1768ce7f806cf6eda388e709acba9bbd8f017e1fcd5f75e4dcd1c",
+        "public/learn-code/hybrid-search/bm25_library_bridge.py": "360644026d7cdb156a211be99a4dc964d6b0b66d907b3d5b9caf4cca6d84a0e0",
+        "public/learn-code/hybrid-search/bm25_scratch.py": "6fc20eb0a381d23e53ccc82283d2397f8ecbd6c39bf0ef7ae74d9bf8ee2318d3",
+        "public/learn-code/hybrid-search/cross_encoder_inside.py": "43915f79a57486cbda07d453d8206383b4f526fc582aa78d9078d8b76d77d964",
+        "public/learn-code/hybrid-search/data-provenance.md": "69e11d8e2c519caecd66d3fb9763498c355f85258d3990bbc30774f6b546f2d9",
+        "public/learn-code/hybrid-search/data/corpus.jsonl": "fce4ede37c65c785d76a49887eb6124f219442204a5a44f0fb2ed6f601e2e7fd",
+        "public/learn-code/hybrid-search/data/queries.jsonl": "5b2361fa041c29a59cead351490a5d390e8ee44a0089167568a24041e416d872",
+        "public/learn-code/hybrid-search/dense_retrieval.py": "188f7cd136a42522aba0ca5b13e6fb21d48831c4eddbabf3253b4fb7df58e63d",
+        "public/learn-code/hybrid-search/fusion.py": "4a5d702d17cde4c85ac7212f376a7a95f6b9919933899f9bd01405ac320ddc66",
+        "public/learn-code/hybrid-search/hs_data.py": "3d007eb555917065c1ce3d6869c1c00a4ac459fe62b326713bb8ba4979592dbf",
+        "public/learn-code/hybrid-search/maxsim.py": "f7ef98bdc575552bd662c0c3abb9110032eddb4017ecd349d5686d8b896b57f3",
+        "public/learn-code/hybrid-search/requirements.txt": "2f5f7b095c2a7e854016f0ee353eae509fd3a1675b1daeb2f68e0a021d89a9b4",
+        "public/learn-code/hybrid-search/rerank.py": "737ba1f3d2b17f4804cda22fd78968f234d344a2d223c67e020e0a5e6c8dd16b",
+        "public/learn-code/hybrid-search/retrieval_metrics.py": "f1df6614fd918946bd21587c7e9ec7a4224042e6efd313b725f515849afffe1d",
+        "public/learn-code/hybrid-search/saved-results/bm25_library_bridge.txt": "2ab848afb6265239601d2d3d2142edd2444ab993d00825c7ede54fc4a910a16e",
+        "public/learn-code/hybrid-search/saved-results/bm25_scratch.txt": "653e828c7b11922e18f127c91c59a4cbeedace0090409b963b769977cb92b391",
+        "public/learn-code/hybrid-search/saved-results/cross_encoder_inside.txt": "5170a471237de9fe70ef7f74444909ef989f8bbd82130bd3516891cdfa9cd901",
+        "public/learn-code/hybrid-search/saved-results/dense_retrieval.txt": "a01087fb82c5b51f751bb2e8a70864c2e89c895faa63f02d4393d564995eb97a",
+        "public/learn-code/hybrid-search/saved-results/dense_scores.json": "c3ce7180ba609f330a47e90b2cded5cf6acf29b75a9f749c70b44fcdcc0557dc",
+        "public/learn-code/hybrid-search/saved-results/fusion.txt": "e499ea363eb58bc1f15243f39510b5c05ad00c366ab6b704e767bcca23b68ec5",
+        "public/learn-code/hybrid-search/saved-results/maxsim.txt": "6e71617820641ef0f88590da827a1b420614a745005be999a55f685b9ca106a5",
+        "public/learn-code/hybrid-search/saved-results/maxsim_example.json": "bffcd58a2287dc792d47eae42cce6fd1e6271f9e0e485ed5f04e5ce330ec50bb",
+        "public/learn-code/hybrid-search/saved-results/rerank.txt": "8dab73e071f3d6dacabafffc536ba56551df67ade030eea1eb6751018852c9c6",
+        "public/learn-code/hybrid-search/saved-results/rerank_depth.json": "21a8cfb13f15447e5b11fa78356de2d67cd146249e6b4275a1856442541c4925",
+        "public/learn-code/hybrid-search/saved-results/retrieval_metrics.txt": "dd45b20ca225da8ce0b801e318767b0a12377f46df90430670f19945aa3db35a",
+        "public/learn-code/hybrid-search/saved-results/splade_activation.txt": "0db2b3e3483384dee347f35aeb3b989994a11405c72f0549b47043571bf60dcc",
+        "public/learn-code/hybrid-search/splade_activation.py": "ce7bfa938f015b513c369c9e3025ad05a0855f00dce9a82f5d606f7cfeca79e2"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the full rewrite (review.md Corrections); then integration."
+  }
+}

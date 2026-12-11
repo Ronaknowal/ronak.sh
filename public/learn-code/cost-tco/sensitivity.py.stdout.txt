@@ -1,0 +1,12 @@
+base: saving $13,023 per month at 150,000 output MTok
+
+input                                    low      high   saving at low  saving at high
+API output price                        0.16      0.64         -10,977          61,023
+monthly volume (output MTok)          75,000   300,000          -5,630          50,328
+engineers (full-time)                    0.5         3          29,211         -11,259
+input tokens per output token            0.5         3           5,523          43,023
+share of benchmark rate achieved         0.4       0.8             176          19,447
+useful life (months)                      36        60          -1,196          13,023
+server price                         255,939   383,909          17,289           8,757
+electricity (USD per kWh)             0.0952    0.1427          13,023          10,844
+PUE                                      1.2       1.8          13,987          12,286

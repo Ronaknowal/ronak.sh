@@ -1,0 +1,21 @@
+Limit: 10,000 tokens in any 60 s
+
+seam pair:
+  fixed window     admitted   2 of 2    most in any 60 s 20,000  most in any 5 s 20,000
+  sliding log      admitted   1 of 2    most in any 60 s 10,000  most in any 5 s 10,000
+  sliding counter  admitted   1 of 2    most in any 60 s 10,000  most in any 5 s 10,000
+
+late burst, then trickle:
+  fixed window     admitted  21 of 61   most in any 60 s 20,000  most in any 5 s 12,000
+  sliding log      admitted   2 of 61   most in any 60 s 10,000  most in any 5 s 10,000
+  sliding counter  admitted  20 of 61   most in any 60 s 19,500  most in any 5 s 10,500
+
+steady 500/s:
+  fixed window     admitted  60 of 180  most in any 60 s 10,000  most in any 5 s  2,500
+  sliding log      admitted  60 of 180  most in any 60 s 10,000  most in any 5 s  2,500
+  sliding counter  admitted  58 of 180  most in any 60 s 10,000  most in any 5 s  2,500
+
+Random traffic for one hour; the counter's decisions checked against the exact rule:
+  offered 14,892 tokens/min (149% of the limit): 1,810 requests, 180 wrongly admitted, 190 wrongly refused (20.4%), most in any 60 s 10,794; the log stored up to 56 numbers
+  offered  7,586 tokens/min ( 76% of the limit):   920 requests,  18 wrongly admitted,   1 wrongly refused (2.1%), most in any 60 s 10,701; the log stored up to 42 numbers
+  offered  5,114 tokens/min ( 51% of the limit):   619 requests,   0 wrongly admitted,   0 wrongly refused (0.0%), most in any 60 s 8,826; the log stored up to 36 numbers

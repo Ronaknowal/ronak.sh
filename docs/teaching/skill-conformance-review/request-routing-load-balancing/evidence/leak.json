@@ -1,0 +1,16 @@
+[
+ "task 1 \"1.92\" in labs: … 1 on average): random 4.81, two choices 1.92, shortest queue 1. Longest queue s…",
+ "task 1 \"4.48\" in labs: …d their prompt resident; median response 4.48 s, 99th percentile 17.27 s.  promp…",
+ "task 1 \"20%\" in labs: … A 19% busy · 27% of requests P1 P6 P8 B 20% busy · 27% of requests P3 P2 P4 C 6…",
+ "task 2 \"4.2 s\" in labs: …ded hash 41% 8.6 s least finish time 95% 4.2 s 1 10 100 1000  Model: 4 instances…",
+ "task 2 \"3.2 s\" in labs: …ed hash 53% 4.5 s least finish time 100% 3.2 s 1 10 100 1000  Model: 4 instances…",
+ "task 3 \"0.72\" in labs: …d their prompt resident; median response 0.72 s, 99th percentile 3.92 s.  prompt…",
+ "task 5 \"58%\" in labs: …ick: 100%) prompts resident at the end A 58% busy · 26% of requests P3 P1 P4 B 5…",
+ "task 5 \"81%\" in labs: … B 86% busy · 26% of requests P5 P7 P4 C 81% busy · 23% of requests P2 P7 P9 D 8…",
+ "task 6 \"70%\" in body: …s. Suppose 30% of requests take 10 s and 70% take 0.5 s. The mean service time i…",
+ "task 6 \"70%\" in programmes: …sics.py`): the request mix (30% of 10 s, 70% of 0.5 s), the two queues (6.0 s an…",
+ "task 6 \"70%\" in labs: … 290 s prefix hash 91% 38 s bounded hash 70% 11 s least finish time 88% 5.1 s 1 …",
+ "task 6 \"30%\" in body: …w much variability itself costs. Suppose 30% of requests take 10 s and 70% take …",
+ "task 6 \"30%\" in programmes: … (`routing_basics.py`): the request mix (30% of 10 s, 70% of 0.5 s), the two que…",
+ "task 6 \"30%\" in labs: …ick: 100%) prompts resident at the end A 30% busy · 25% of requests P6 P1 P8 B 3…"
+]

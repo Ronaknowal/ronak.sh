@@ -1,0 +1,201 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → the large model on 89.7%.\n\nmake_workload.py\n\nLoading program",
+   "runon? cRe | rXi | gFa | aSe | aSc | dAt | mPy"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "minFont": [
+   [
+    "Client, gateway, model router and three ",
+    13.611,
+    "true"
+   ],
+   [
+    "Learned router contributions, probabilit",
+    13.611,
+    "true"
+   ],
+   [
+    "Two requests through a small-then-large ",
+    13.611,
+    "true"
+   ],
+   [
+    "Small-model confidence of 600 test reque",
+    13.611,
+    "true"
+   ],
+   [
+    "Latency of kept and escalated requests, ",
+    13.611,
+    "true"
+   ],
+   [
+    "Cascade cost against kept share h, cost ",
+    13.611,
+    "true"
+   ],
+   [
+    "Quality against cost for four routers, c",
+    13.611,
+    "true"
+   ],
+   [
+    "Champion and challenger assignments per ",
+    13.611,
+    "true"
+   ],
+   [
+    "Three 80 GB GPUs: dedicated copy, two co",
+    13.611,
+    "true"
+   ]
+  ],
+  "mathScroll": [],
+  "gaps": [],
+  "gapMax": 725,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "768": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → the large model on 89.7%.\n\nmake_workload.py\n\nLoading program",
+   "runon? cRe | rXi | gFa | aSe | aSc | dAt | mPy"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "minFont": [
+   [
+    "Client, gateway, model router and three ",
+    13.44,
+    ""
+   ],
+   [
+    "Learned router contributions, probabilit",
+    13.44,
+    ""
+   ],
+   [
+    "Two requests through a small-then-large ",
+    13.44,
+    ""
+   ],
+   [
+    "Small-model confidence of 600 test reque",
+    13.44,
+    ""
+   ],
+   [
+    "Latency of kept and escalated requests, ",
+    13.44,
+    ""
+   ],
+   [
+    "Cascade cost against kept share h, cost ",
+    13.44,
+    ""
+   ],
+   [
+    "Quality against cost for four routers, c",
+    13.44,
+    ""
+   ],
+   [
+    "Champion and challenger assignments per ",
+    13.44,
+    ""
+   ],
+   [
+    "Three 80 GB GPUs: dedicated copy, two co",
+    13.44,
+    ""
+   ]
+  ],
+  "mathScroll": [],
+  "gaps": [],
+  "gapMax": 595,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "1280": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/\\\\[a-z]+/ → ist(rows[0]), lineterminator=\"\\n\")\n        writer.writeheade",
+   "/[A-Za-z]_\\{?[a-z0-9]/ → the large model on 89.7%.\n\nmake_workload.py\nmake_workload.py",
+   "runon? tWr | cRe | rXi | gFa | aSe | aSc | dAt | mPy"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "minFont": [
+   [
+    "Client, gateway, model router and three ",
+    14.778,
+    ""
+   ],
+   [
+    "Learned router contributions, probabilit",
+    14.778,
+    ""
+   ],
+   [
+    "Two requests through a small-then-large ",
+    14.778,
+    ""
+   ],
+   [
+    "Small-model confidence of 600 test reque",
+    14.777,
+    ""
+   ],
+   [
+    "Latency of kept and escalated requests, ",
+    14.777,
+    ""
+   ],
+   [
+    "Cascade cost against kept share h, cost ",
+    14.778,
+    ""
+   ],
+   [
+    "Quality against cost for four routers, c",
+    14.778,
+    ""
+   ],
+   [
+    "Champion and challenger assignments per ",
+    14.778,
+    ""
+   ],
+   [
+    "Three 80 GB GPUs: dedicated copy, two co",
+    14.778,
+    ""
+   ]
+  ],
+  "mathScroll": [],
+  "gaps": [],
+  "gapMax": 622,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ }
+}

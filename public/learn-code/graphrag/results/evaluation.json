@@ -1,0 +1,52 @@
+[
+ {
+  "question": "single",
+  "kind": "single-hop",
+  "chunk": 20,
+  "local": 60,
+  "global": 20,
+  "agent_evidence": 1,
+  "agent_steps": 1,
+  "agent_answered": true
+ },
+ {
+  "question": "founder",
+  "kind": "multi-hop",
+  "chunk": 110,
+  "local": 100,
+  "global": 20,
+  "agent_evidence": 2,
+  "agent_steps": 4,
+  "agent_answered": true
+ },
+ {
+  "question": "lender",
+  "kind": "multi-hop",
+  "chunk": 40,
+  "local": 130,
+  "global": 40,
+  "agent_evidence": 2,
+  "agent_steps": 2,
+  "agent_answered": true
+ },
+ {
+  "question": "loans",
+  "kind": "aggregation",
+  "chunk": 40,
+  "local": 50,
+  "global": 20,
+  "agent_evidence": 0,
+  "agent_steps": 4,
+  "agent_answered": false
+ },
+ {
+  "question": "auditor",
+  "kind": "extraction gap",
+  "chunk": 20,
+  "local": 30,
+  "global": null,
+  "agent_evidence": 1,
+  "agent_steps": 4,
+  "agent_answered": false
+ }
+]

@@ -1,0 +1,238 @@
+{
+ "topic": "multi-region-global-inference-infrastructure",
+ "width": 390,
+ "screen": 844,
+ "errors": [],
+ "results": [
+  {
+   "job": "Time to first token for a user site and a serving ",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Frankfurt",
+   "distance": 336,
+   "changed": 2,
+   "nearest": "svg.mrg-drawing"
+  },
+  {
+   "job": "Time to first token for a user site and a serving ",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Virginia",
+   "distance": 415,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Time to first token for a user site and a serving ",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Tokyo",
+   "distance": 415,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Time to first token for a user site and a serving ",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Sydney",
+   "distance": 330,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Time to first token for a user site and a serving ",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Frankfurt",
+   "distance": 186,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Time to first token for a user site and a serving ",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Amsterdam",
+   "distance": 101,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Time to first token for a user site and a serving ",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Virginia",
+   "distance": 16,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Time to first token for a user site and a serving ",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "Tokyo",
+   "distance": 16,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Clients failing after a region goes down, GeoDNS a",
+   "original": "60",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "DNS TTL (s) 60",
+   "distance": 324,
+   "changed": 2,
+   "nearest": "svg.mrg-drawing"
+  },
+  {
+   "job": "Clients failing after a region goes down, GeoDNS a",
+   "original": "10",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "health-check interval (s) 10",
+   "distance": 194,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Clients failing after a region goes down, GeoDNS a",
+   "original": "0.1",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "resolvers ignoring the TTL 10%",
+   "distance": 16,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Downtime per year against the number of regions",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "99%",
+   "distance": 359,
+   "changed": 2,
+   "nearest": "svg.mrg-drawing"
+  },
+  {
+   "job": "Downtime per year against the number of regions",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "99.5%",
+   "distance": 420,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Downtime per year against the number of regions",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "99.9%",
+   "distance": 420,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Downtime per year against the number of regions",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "99.99%",
+   "distance": 335,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Downtime per year against the number of regions",
+   "original": "1",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "correlated events per year 1.0",
+   "distance": 158,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Downtime per year against the number of regions",
+   "original": "3",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "regions N 3",
+   "distance": 16,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Load on surviving regions after a failure",
+   "original": "3",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "regions N 3",
+   "distance": 288,
+   "changed": 2,
+   "nearest": "svg.mrg-drawing"
+  },
+  {
+   "job": "Load on surviving regions after a failure",
+   "original": "0.7",
+   "tag": "INPUT",
+   "type": "range",
+   "disabled": false,
+   "label": "utilisation before the failure 70%",
+   "distance": 197,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  },
+  {
+   "job": "Load on surviving regions after a failure",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "one",
+   "distance": null,
+   "changed": 0
+  },
+  {
+   "job": "Load on surviving regions after a failure",
+   "original": "",
+   "tag": "BUTTON",
+   "type": "button",
+   "disabled": false,
+   "label": "two",
+   "distance": 16,
+   "changed": 2,
+   "nearest": "P.flow-readout"
+  }
+ ]
+}

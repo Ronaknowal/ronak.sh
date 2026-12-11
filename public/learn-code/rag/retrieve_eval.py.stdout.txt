@@ -1,0 +1,29 @@
+78 chunks (one per section, title prefixed); 50 answerable questions
+
+method              R@1   R@3   R@5  R@10    MRR  nDCG@10   95% interval: R@5, MRR
+BM25              0.730 0.850 0.870 0.940  0.828    0.842   [0.78, 0.95], [0.73, 0.91]
+dense             0.780 0.940 0.970 0.970  0.889    0.900   [0.92, 1.00], [0.82, 0.95]
+hybrid (RRF)      0.790 0.920 0.940 0.950  0.882    0.889   [0.87, 0.99], [0.80, 0.95]
+hybrid + rerank   0.870 0.950 0.960 0.970  0.942    0.939   [0.91, 1.00], [0.89, 0.99]
+
+Questions whose evidence is not in the dense top 5:
+  q06 paraphrase  ranks [18]  My jacket arrived with a torn sleeve. What should I do?
+  q34 multi       ranks [1, 11]  Can I return an online order in a shop, and in which cities are your shops?
+
+Best dense similarity: answerable questions range 0.364-0.843 (median 0.630); unanswerable:
+  0.285  above 0 of 50 answerable  Do you sell climbing ropes?
+  0.421  above 1 of 50 answerable  Can I bring my dog into your stores?
+  0.370  above 1 of 50 answerable  Do you offer a student discount?
+  0.278  above 0 of 50 answerable  What is the phone number for customer service?
+
+Mean time per question on this CPU (ms): embed query 93.9, dense search 0.2, BM25 search 0.2, fusion 0.1, rerank 20 635.2
+
+q10: Can I exchange an item that was delivered to Japan?
+  BM25  exchanges#How exchanges work 9.201; returns-policy#How to start a return 6.54; returns-policy#How long you have 6.436
+  dense exchanges#International orders 0.571 *; exchanges#How exchanges work 0.561; international-returns#Shipping and duties 0.499
+
+q44: Is the DR-115 waterproof?
+  BM25  drift-insulated#Specifications 6.864 *; drift-insulated#Layering 6.809; drift-insulated#Overview 4.848
+  dense drift-insulated#Layering 0.495; drift-insulated#Specifications 0.492 *; jacket-care#Washing 0.407
+
+saved ranks.json

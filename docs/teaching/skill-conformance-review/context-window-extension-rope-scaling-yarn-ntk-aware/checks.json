@@ -1,0 +1,257 @@
+{
+ "build": "dist-fix-ctxext on port 7177, round 2, 10 Dec 2026",
+ "page32": {
+  "390": {
+   "rootFont": "32px",
+   "docScroll": 0,
+   "wide": [
+    "2",
+    "\u00e2\u02c6\u2019",
+    "1",
+    "\u00e2\u20ac\u00b2",
+    "\u00e2\u02c6\u2019",
+    "2",
+    "i",
+    "/",
+    "d",
+    "\u00e2\u02c6\u2019"
+   ],
+   "scrollers": [
+    ":1427",
+    ":1115",
+    ":1442",
+    ":1333",
+    ":366"
+   ],
+   "mathWide": [],
+   "raw": 0,
+   "rawSamples": [],
+   "bad": [],
+   "katexErr": 0,
+   "process": [],
+   "splits": [],
+   "smallSvg": [],
+   "minHtmlFont": 26,
+   "katexSmall": [],
+   "codeTitles": 9,
+   "codeNames": [],
+   "errors": []
+  },
+  "768": {
+   "rootFont": "32px",
+   "docScroll": 0,
+   "wide": [
+    "2",
+    ")",
+    "\"\"\"Rotary frequencies under context-exte",
+    "width 32, base 10000, trained length 409",
+    "\"\"\"Compare rope_extension.py with the fr",
+    "transformers 5.5.4 | torch 2.6.0\r\nrotary",
+    "\u00cf\u20ac"
+   ],
+   "scrollers": [
+    ":1086",
+    ":774",
+    ":1101",
+    ":992",
+    ":25"
+   ],
+   "mathWide": [],
+   "raw": 0,
+   "rawSamples": [],
+   "bad": [],
+   "katexErr": 0,
+   "process": [],
+   "splits": [],
+   "smallSvg": [],
+   "minHtmlFont": 26,
+   "katexSmall": [],
+   "codeTitles": 9,
+   "codeNames": [],
+   "errors": []
+  },
+  "1280": {
+   "rootFont": "32px",
+   "docScroll": 0,
+   "wide": [
+    "\"\"\"Rotary frequencies under context-exte",
+    "width 32, base 10000, trained length 409",
+    "\"\"\"Compare rope_extension.py with the fr",
+    "transformers 5.5.4 | torch 2.6.0\r\nrotary"
+   ],
+   "scrollers": [
+    ":1021",
+    ":709",
+    ":1036",
+    ":927"
+   ],
+   "mathWide": [],
+   "raw": 0,
+   "rawSamples": [],
+   "bad": [],
+   "katexErr": 0,
+   "process": [],
+   "splits": [],
+   "smallSvg": [],
+   "minHtmlFont": 26,
+   "katexSmall": [],
+   "codeTitles": 9,
+   "codeNames": [],
+   "errors": []
+  }
+ },
+ "page16": {
+  "390": {
+   "rootFont": "16px",
+   "docScroll": 0,
+   "wide": [
+    "\"\"\"Rotary frequencies under context-exte",
+    "width 32, base 10000, trained length 409",
+    "\"\"\"Compare rope_extension.py with the fr",
+    "transformers 5.5.4 | torch 2.6.0\r\nrotary",
+    "0.753",
+    "\u00cf\u20ac",
+    "\u00ce\u00b2",
+    "=",
+    "4"
+   ],
+   "scrollers": [
+    ":545",
+    ":389",
+    ":553",
+    ":499",
+    ":15"
+   ],
+   "mathWide": [],
+   "raw": 0,
+   "rawSamples": [],
+   "bad": [],
+   "katexErr": 0,
+   "process": [],
+   "splits": [],
+   "smallSvg": [],
+   "minHtmlFont": 13,
+   "katexSmall": [],
+   "codeTitles": 9,
+   "codeNames": [],
+   "errors": []
+  },
+  "1280": {
+   "rootFont": "16px",
+   "docScroll": 0,
+   "wide": [],
+   "scrollers": [
+    ":139",
+    ":147",
+    ":93"
+   ],
+   "mathWide": [],
+   "raw": 0,
+   "rawSamples": [],
+   "bad": [],
+   "katexErr": 0,
+   "process": [],
+   "splits": [],
+   "smallSvg": [],
+   "minHtmlFont": 13,
+   "katexSmall": [],
+   "codeTitles": 9,
+   "codeNames": [],
+   "errors": []
+  }
+ },
+ "labels32_390": {
+  "page": {
+   "svgs": 29,
+   "texts": 125,
+   "issues": []
+  },
+  "labs": [
+   {
+    "li": 0,
+    "states": 165,
+    "issues": []
+   },
+   {
+    "li": 1,
+    "states": 64,
+    "issues": []
+   },
+   {
+    "li": 2,
+    "states": 9,
+    "issues": []
+   }
+  ],
+  "errors": []
+ },
+ "labels32_768": {
+  "page": {
+   "svgs": 29,
+   "texts": 123,
+   "issues": []
+  },
+  "labs": [
+   {
+    "li": 0,
+    "states": 165,
+    "issues": []
+   },
+   {
+    "li": 1,
+    "states": 64,
+    "issues": []
+   },
+   {
+    "li": 2,
+    "states": 9,
+    "issues": []
+   }
+  ],
+  "errors": []
+ },
+ "labels32_1280": {
+  "page": {
+   "svgs": 29,
+   "texts": 123,
+   "issues": []
+  },
+  "labs": [
+   {
+    "li": 0,
+    "states": 165,
+    "issues": []
+   },
+   {
+    "li": 1,
+    "states": 64,
+    "issues": []
+   },
+   {
+    "li": 2,
+    "states": 9,
+    "issues": []
+   }
+  ],
+  "errors": []
+ },
+ "controlGap32": {
+  "390": {
+   "viewport": 844,
+   "worst": 454
+  },
+  "768": {
+   "viewport": 1024,
+   "worst": 254
+  },
+  "1280": {
+   "viewport": 900,
+   "worst": 254
+  }
+ },
+ "practiceLeaks": {
+  "answers": 40,
+  "labValues": 367,
+  "hits": []
+ }
+}

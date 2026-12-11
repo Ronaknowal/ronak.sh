@@ -1,0 +1,78 @@
+{
+ "volume": 150000,
+ "base": 13023.01780419048,
+ "bars": [
+  {
+   "label": "API output price",
+   "low_value": 0.16,
+   "high_value": 0.64,
+   "low": -10976.982195809527,
+   "high": 61023.01780419047,
+   "swing": 72000.0
+  },
+  {
+   "label": "monthly volume (output MTok)",
+   "low_value": 75000,
+   "high_value": 300000,
+   "low": -5629.5625264761875,
+   "high": 50328.17846552383,
+   "swing": 55957.74099200002
+  },
+  {
+   "label": "engineers (full-time)",
+   "low_value": 0.5,
+   "high_value": 3.0,
+   "low": 29211.113042285724,
+   "high": -11259.125052952375,
+   "swing": 40470.2380952381
+  },
+  {
+   "label": "input tokens per output token",
+   "low_value": 0.5,
+   "high_value": 3.0,
+   "low": 5523.017804190473,
+   "high": 43023.01780419049,
+   "swing": 37500.000000000015
+  },
+  {
+   "label": "share of benchmark rate achieved",
+   "low_value": 0.4,
+   "high_value": 0.8,
+   "low": 175.59813485715858,
+   "high": 19446.727638857155,
+   "swing": 19271.129503999997
+  },
+  {
+   "label": "useful life (months)",
+   "low_value": 36,
+   "high_value": 60,
+   "low": -1195.8266402539666,
+   "high": 13023.01780419048,
+   "swing": 14218.844444444447
+  },
+  {
+   "label": "server price",
+   "low_value": 255939.2,
+   "high_value": 383908.8,
+   "low": 17288.671137523816,
+   "high": 8757.364470857152,
+   "swing": 8531.306666666664
+  },
+  {
+   "label": "electricity (USD per kWh)",
+   "low_value": 0.0952,
+   "high_value": 0.1427,
+   "low": 13023.01780419048,
+   "high": 10844.318204190487,
+   "swing": 2178.6995999999926
+  },
+  {
+   "label": "PUE",
+   "low_value": 1.2,
+   "high_value": 1.8,
+   "low": 13987.066316190481,
+   "high": 12285.80423619048,
+   "swing": 1701.2620800000004
+  }
+ ]
+}

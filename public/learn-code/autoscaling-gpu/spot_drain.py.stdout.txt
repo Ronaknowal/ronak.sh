@@ -1,0 +1,4 @@
+notice 120 s: finish in place A (8 s), B (30 s), C (60 s), D (110 s), F (20 s)
+  move 1: E (recompute 3500 tokens); total recompute 3500 tokens
+notice 30 s: finish in place A (8 s), F (20 s)
+  move 4: B (recompute 2500 tokens), C (recompute 1800 tokens), D (recompute 2200 tokens), E (recompute 3500 tokens); total recompute 10000 tokens

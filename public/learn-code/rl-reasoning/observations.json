@@ -1,7 +1,7 @@
 {
   "kind": "executed observations, no scientific rerun",
   "summary": {
-    "protocol_sha256": "07a52ccddb48398000a902665cf8b28d262a5164476b26a6ffafec4c3838e22d",
+    "protocol_sha256": "3159ae6b9bef2d3a110a588e9e2f427036f95481ad478c393a7c56f90be07b64",
     "parameters": 66528,
     "fits": [
       {
@@ -1020,7 +1020,7 @@
     {
       "path": "observations/scratch/protocol.json",
       "source": "scratch/rl-reasoning-study/protocol.json",
-      "sha256": "07a52ccddb48398000a902665cf8b28d262a5164476b26a6ffafec4c3838e22d",
+      "sha256": "3159ae6b9bef2d3a110a588e9e2f427036f95481ad478c393a7c56f90be07b64",
       "bytes": 35100
     },
     {
@@ -1080,7 +1080,7 @@
     {
       "path": "observations/scratch/summary.json",
       "source": "scratch/rl-reasoning-study/summary.json",
-      "sha256": "a017e9ed99449599faccc16402016987e151761ee04814cc4629bfc8d10b9deb",
+      "sha256": "54c00fad40d2558ed86e03ece76f552ab51cfac4490b0d916546e7520bc0d41a",
       "bytes": 13037
     },
     {

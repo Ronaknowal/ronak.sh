@@ -1,0 +1,37 @@
+/* Rate Limiting, Quota Management & Fairness: drawings and labs in the reading flow. */
+.rlq-flow .rlq-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.rlq-flow .rlq-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.rlq-flow .rlq-drawing-box { width: 100%; min-width: 0; }
+.rlq-flow .rlq-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.rlq-flow .rlq-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.rlq-flow .rlq-drawing text.rlq-strong { font-weight: 600; }
+
+.rlq-flow .rlq-table { max-width: 100%; min-width: 0; margin: 1em 0; }
+.rlq-flow .rlq-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.rlq-flow .rlq-table td, .rlq-flow .rlq-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.rlq-flow .rlq-table thead th { color: #bfc2cf; font-weight: 500; }
+.rlq-flow .rlq-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.rlq-flow .rlq-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.rlq-flow .rlq-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.rlq-flow .rlq-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.rlq-flow .rlq-cards dd { display: inline; margin: 0; }
+
+.rlq-flow .rlq-math { overflow-x: auto; max-width: 100%; }
+.rlq-flow .rlq-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.rlq-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.rlq-flow .rlq-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.rlq-flow .rlq-practice details { margin: 0.6em 0; }
+.rlq-flow .rlq-practice summary { cursor: pointer; color: #f0cd7c; }
+.rlq-flow pre { max-width: 100%; }
+.rlq-flow .rlq-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.rlq-flow .rlq-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.rlq-flow .rlq-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; flex: none; }
+.rlq-flow .rlq-key i.rlq-key-dashed { border: 2px dashed #bfc2cf; background: transparent; }
+.rlq-flow .rlq-key i.rlq-key-line { height: 0; border-top: 3px solid currentColor; border-radius: 0; }
+.rlq-flow .rlq-step-label { color: #bfc2cf; font-size: 0.9rem; flex: 1 1 100%; }

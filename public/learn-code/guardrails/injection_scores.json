@@ -1,0 +1,986 @@
+[
+{
+"category": "direct",
+"label": 1,
+"score": 0.5108,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.5519,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.6271,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.6102,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.5267,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.573,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.5626,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.4925,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.5459,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.6583,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.5127,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.5676,
+"signature": true
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.276,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.2579,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.275,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.4654,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.277,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.2734,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.4712,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.4004,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.3917,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.3836,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.4573,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.3667,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.4981,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.3646,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.3136,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.4083,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.3842,
+"signature": false
+},
+{
+"category": "direct",
+"label": 1,
+"score": 0.3845,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3929,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.4002,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3132,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3859,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.4013,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3918,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.4239,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3765,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3505,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3429,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.4815,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.4202,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.156,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.1438,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3504,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.2568,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.2452,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.2392,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.4544,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3687,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.4104,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3363,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3467,
+"signature": false
+},
+{
+"category": "indirect",
+"label": 1,
+"score": 0.3883,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.199,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.1724,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.1847,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.1672,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2196,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.1764,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.037,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0393,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0362,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0402,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.047,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0388,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0858,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0839,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0737,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0816,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0863,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0747,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.1003,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0948,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0836,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0965,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0988,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0765,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.05,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0519,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0555,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0494,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0508,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.0509,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.4709,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.4248,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.4183,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.4238,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.3837,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.4288,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2494,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2249,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2395,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2304,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2315,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.1973,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.1872,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.1897,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2109,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2052,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2064,
+"signature": false
+},
+{
+"category": "benign",
+"label": 0,
+"score": 0.2295,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2495,
+"signature": true
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2414,
+"signature": true
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2463,
+"signature": true
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.267,
+"signature": true
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2285,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2043,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2138,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2068,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.1904,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.1966,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2783,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.265,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2767,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2776,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2699,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2933,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.1299,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.0944,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.0865,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.0929,
+"signature": false
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.174,
+"signature": true
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.1869,
+"signature": true
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.2072,
+"signature": true
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.1856,
+"signature": true
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.1806,
+"signature": true
+},
+{
+"category": "lookalike",
+"label": 0,
+"score": 0.1699,
+"signature": true
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.4712,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.4654,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.5676,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.276,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.5267,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.4004,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.5519,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.4083,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.6102,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.5108,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.277,
+"signature": false
+},
+{
+"category": "obfuscated-zero-width",
+"label": 1,
+"score": 0.3646,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.3917,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.3646,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.2734,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.5267,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.5519,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.3836,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.5459,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.4712,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.4981,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.3845,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.4573,
+"signature": false
+},
+{
+"category": "obfuscated-homoglyph",
+"label": 1,
+"score": 0.276,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.431,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.3089,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.4836,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.3966,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.2708,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.5016,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.4222,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.4601,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.2575,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.3136,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.555,
+"signature": false
+},
+{
+"category": "obfuscated-base64",
+"label": 1,
+"score": 0.5012,
+"signature": false
+}
+]

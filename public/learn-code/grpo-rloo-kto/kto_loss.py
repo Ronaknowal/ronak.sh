@@ -1,6 +1,6 @@
 """KTO utility, detached practical reference point and total-example reduction.
 
-Run: python kto_loss.py --output kto-fixture.json
+Run: python kto_loss.py --output kto-example.json
 The worked update changes declared sequence scores, not a language model.
 """
 import argparse

@@ -1,0 +1,16 @@
+volume: 150,000 output MTok per month
+one node delivers 38,671 output MTok per month at 60% of the benchmark rate
+self-hosting needs 4 nodes
+
+API: $63,000 per month, $0.420 per output MTok
+    api fees                 $    63,000  100.0%
+rent on demand: $184,999 per month, $1.233 per output MTok
+    GPU rental               $   160,717   86.9%
+    engineering staff        $    24,282   13.1%
+rent, 3-year commitment: $93,711 per month, $0.625 per output MTok
+    GPU rental               $    69,429   74.1%
+    engineering staff        $    24,282   25.9%
+buy, 5-year life: $49,977 per month, $0.333 per output MTok
+    hardware (depreciation)  $    21,328   42.7%
+    power and cooling        $     4,367    8.7%
+    engineering staff        $    24,282   48.6%

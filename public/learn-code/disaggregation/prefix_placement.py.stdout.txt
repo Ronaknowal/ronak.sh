@@ -1,0 +1,2 @@
+least requests         reuse 26.0%   KV sent   229.5 of 281.8 GB   (18.6% saved)   requests per replica [120, 120, 120, 120, 120]
+longest cached prefix  reuse 57.8%   KV sent   165.4 of 281.8 GB   (41.3% saved)   requests per replica [120, 120, 121, 120, 119]

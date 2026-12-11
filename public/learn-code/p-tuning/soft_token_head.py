@@ -1,8 +1,8 @@
 """Deep prefix plus token head: explicit encoder and native BERT/PEFT routes.
 
 Run: python soft_token_head.py --output ./token-head-check
-Both are random instructional models on a five-target constructed fixture.
-Thirty updates test fixture fitting; they are not pretrained NLU evidence.
+Both are random instructional models on a five-target constructed example.
+Thirty updates test fitting on it; they are not pretrained NLU evidence.
 """
 import argparse
 import json

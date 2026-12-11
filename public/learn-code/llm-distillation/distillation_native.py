@@ -69,7 +69,7 @@ def load_models(args):
     tokenizer.padding_side = 'left'
     saved_tokenizer = AutoTokenizer.from_pretrained(args.teacher, local_files_only=True)
     # Transformers save_pretrained can normalize JSON serialization. Bind both
-    # original files in the protocol, then check events and actual encodings.
+    # saved files in the protocol, then check events and actual encodings.
     # A byte mismatch is not permission to silently realign arbitrary vocabularies.
     assert tokenizer.get_vocab() == saved_tokenizer.get_vocab()
     assert tokenizer.eos_token_id == saved_tokenizer.eos_token_id == 0

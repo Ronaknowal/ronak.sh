@@ -1,0 +1,11 @@
+GPT-2 small: 123,532,032 weights in 49 matrices; 2,215 tokens of text
+
+format                  bytes  bits/weight  rel. RMS error  perplexity
+F32               494,128,128        32.00          0.0000      23.810
+Q8_0              131,252,784         8.50          0.0056      24.052
+Q4_0               69,486,768         4.50          0.0894     728.135
+Q4_0, wte Q8_0     88,785,456         5.75          0.0721      26.368
+
+perplexity measured over 2,214 predicted tokens
+ typical block 20661 of h.0.attn.c_attn: largest/median magnitude 3.72, scale d = 0.10138, 12 of 16 codes used
+ outlier block 27747 of h.0.attn.c_attn: largest/median magnitude 28.14, scale d = -0.17322, 5 of 16 codes used

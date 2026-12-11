@@ -1,0 +1,14 @@
+query: Escape &, <, and > in a string of data.
+13 word pieces: ['escape', '&', ',', '<', ',', 'and', '>', 'in', 'a', 'string', 'of', 'data', '.']
+encoder output: (1, 15, 384) = (batch, tokens incl. [CLS] and [SEP], dimensions)
+after mean pooling and normalising: shape (384,), length 1.0000
+  cosine 0.641  escape    You can escape other strings of data by passing a dictionary...
+  cosine 0.467  unescape  You can unescape other strings of data by passing a dictiona...
+  cosine 0.828  quoteattr Escape &, <, and > in a string of data, then quote it for us...
+  cosine 0.461  quote     Turns backslash and double quote characters into quoted pair...
+SentenceTransformer modules: ['Transformer', 'Pooling', 'Normalize']; max_seq_length 256
+library vs by hand: cosine 1.000000, largest difference 1.5e-08
+mean pooling: right passage first for 26.9% of 335 test queries, in the top 10 for 77.9%
+ cls pooling: right passage first for 21.2% of 335 test queries, in the top 10 for 70.1%
+
+saved vectors.npz: docs 6,521, train_query 1,396, train_passage 1,396, val_query 354, val_passage 354, test_query 335, test_passage 335

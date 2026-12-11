@@ -41,6 +41,7 @@
   .simpo-table-narrow .simpo-row-extra { display: none; }
   .simpo-table-narrow td { padding: .05em 0; line-height: 1.35; }
   .simpo-table-narrow .simpo-narrow-only { display: block; }
+  .simpo-table-narrow.simpo-table-all table { max-height: min(55vh, 26em); overflow-y: auto; position: relative; }
 }
 @container simpo-table (max-width: 18em) {
   .simpo-table-wide :is(table, tbody, tr, td) { display: block; width: auto; }
@@ -99,7 +100,7 @@
 .simpo-record { white-space: pre-wrap; overflow-wrap: anywhere; }
 .simpo-figure blockquote { padding-left: .8rem; border-left: 2px solid #888; margin: .8rem 0; }
 .simpo-generation { margin-top: 1.5rem; border-top: 1px solid #777; padding-top: .7rem; }
-.simpo-config { white-space: pre-wrap; overflow-wrap: anywhere; padding: .8rem; background: #202020; font-size: .8em; line-height: 1.65; }
+.simpo-config { white-space: pre-wrap; overflow-wrap: anywhere; padding: .8rem; background: #202020; font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: max(12px, .8em); line-height: 1.65; }
 .simpo-cache { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
 .simpo-cache i { font-style: normal; color: #86c9f1; border-bottom: 1px solid #86c9f1; text-align: center; }
 .simpo-record-stack { display: flex; flex-direction: column; gap: .25rem; }
@@ -132,6 +133,9 @@
 .simpo-map-key i { width: .9em; }
 .simpo-positions { margin: .8rem 0; }
 .simpo-positions summary { cursor: pointer; color: #e6d3b1; }
+.simpo-disclosure-body { max-height: min(20vh, 10em); overflow-y: auto; position: relative; margin-top: .6em; }
+.simpo-disclosure-body:focus-visible, .simpo-table-all table:focus-visible, .simpo-generations:focus-visible { outline: 2px solid #e6d3b1; outline-offset: 2px; }
+@media (max-width: 40em) { .simpo-generations { max-height: min(30vh, 16em); overflow-y: auto; } }
 .simpo-position-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(9em, 1fr)); gap: .3em; margin-top: .6em; font-size: .82em; }
 .simpo-position-cards > span { display: flex; flex-direction: column; padding: .3em .45em; background: #222; }
 .simpo-position-cards small { color: #aaa; }
@@ -172,3 +176,10 @@
   .simpo-bars > div { grid-template-columns: minmax(0, 1fr) minmax(3rem, auto); }
   .simpo-bars > div > span { grid-column: 1 / -1; }
 }
+.simpo-readout-compact { font-size: .88em; }
+.simpo-controls.simpo-controls-reset-last > button { order: 0; margin-left: 0; }
+/* Scatter with its summary: summary under the scatter, above it in a narrow column. */
+.simpo-scatter-group { display: flex; flex-direction: column; }
+@container simpo (max-width: 18em) { .simpo-scatter-summary { order: -1; } }
+/* Reset first at every width, for a lab whose Reset changes text above its drawing. */
+.simpo-controls.simpo-controls-reset-first > button { order: -1; }

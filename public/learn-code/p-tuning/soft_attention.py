@@ -26,7 +26,7 @@ def softmax(values):
 
 
 def forward_backward(prefix_key, prefix_value, target=1):
-    """One fixed real query. Prefix rows have no query path in this fixture."""
+    """One fixed real query. Prefix rows have no query path in this example."""
     if prefix_key.shape != prefix_value.shape or prefix_key.shape[1] != 2:
         raise ValueError("Prefix K and V must both have shape (m,2)")
     keys = np.concatenate([prefix_key, REAL @ WK], axis=0)
@@ -123,7 +123,7 @@ def verify():
     assert not np.allclose(absent["output"], zeros["output"])
     assert np.allclose(zeros["output"], absent["output"] * zeros["attention"][2:].sum())
     return {"kind": "constructed float64 mechanism", "checks": checks,
-            "fixture": {"query": QUERY, "real": REAL, "prompt": PROMPT, "WK": WK, "WV": WV, "head": HEAD},
+            "example": {"query": QUERY, "real": REAL, "prompt": PROMPT, "WK": WK, "WV": WV, "head": HEAD},
             "input_cases": reports, "absent": absent, "zero_prefix": zeros}
 
 

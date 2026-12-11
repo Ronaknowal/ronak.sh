@@ -10,25 +10,25 @@
   "sources": [
     {
       "url": "https://raw.githubusercontent.com/cran/boot/master/data/coal.rda",
-      "path": "docs/teaching/math-foundations-reading-flow/stochastic-processes-markov-chains-brownian-motion-poisson/research-sources/coal-candidate/coal.rda",
+      "path": "not included; download from url",
       "sha256": "4f24c0c5712be65f91228318dc1ac42341c922fcfc9f06886ebc6ffd609f5257",
       "bytes": 1918
     },
     {
       "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/boot/coal.csv",
-      "path": "docs/teaching/math-foundations-reading-flow/stochastic-processes-markov-chains-brownian-motion-poisson/research-sources/coal-candidate/coal.csv",
+      "path": "coal.csv",
       "sha256": "8c8c9f98dca57efc85c8a2e6d73a19f414fcc5e6ece32b1135e95dd176e422f8",
       "bytes": 4258
     },
     {
       "url": "https://raw.githubusercontent.com/cran/boot/master/man/coal.Rd",
-      "path": "docs/teaching/math-foundations-reading-flow/stochastic-processes-markov-chains-brownian-motion-poisson/research-sources/coal-candidate/coal.Rd",
+      "path": "not included; download from url",
       "sha256": "f56614b1f2333712a0a95a1f8868eebcb1419cbbc4adcba0f1ccd673fa156634",
       "bytes": 1056
     },
     {
       "url": "https://raw.githubusercontent.com/cran/boot/master/DESCRIPTION",
-      "path": "docs/teaching/math-foundations-reading-flow/stochastic-processes-markov-chains-brownian-motion-poisson/research-sources/coal-candidate/DESCRIPTION",
+      "path": "not included; download from url",
       "sha256": "0b681644c18745c0965e1bbb06f513f4662151a24db5f442f52edb1beb59d009",
       "bytes": 1446
     }

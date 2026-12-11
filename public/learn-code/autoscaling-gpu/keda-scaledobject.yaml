@@ -1,0 +1,24 @@
+# KEDA ScaledObject for the same Deployment. KEDA queries Prometheus itself and
+# creates an HPA that handles scaling between 1 and N replicas; the HPA's
+# behavior fields go under spec.advanced.horizontalPodAutoscalerConfig.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-chat
+spec:
+  scaleTargetRef:
+    name: vllm-chat
+  minReplicaCount: 2          # the default is 0 (scale to zero); 2 keeps a warm floor
+  maxReplicaCount: 20
+  pollingInterval: 15         # seconds between Prometheus queries (default 30)
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: 1800
+  triggers:
+  - type: prometheus
+    metadata:
+      serverAddress: http://prometheus.monitoring:9090
+      query: sum(vllm:num_requests_waiting{deployment="vllm-chat"})
+      threshold: "5"          # target value per replica

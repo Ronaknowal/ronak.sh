@@ -1,7 +1,7 @@
 """Exact categorical gradients, estimator variance and the PPO clipping caveat.
 
 python policy_gradient.py --output policy-gradient-results.json
-Requires numpy and torch. All fixtures are constructed calculations.
+Requires numpy and torch. All examples are constructed calculations.
 """
 import argparse
 import json

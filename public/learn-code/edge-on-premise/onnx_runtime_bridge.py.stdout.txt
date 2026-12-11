@@ -1,0 +1,8 @@
+rewritten GPT-2 against the transformers model: largest logit difference 1.8e-04
+onnxruntime 1.20.1, CPU execution provider, 6 threads
+model         file MB  perplexity  1-token ms  tokens/s
+fp32            652.2      23.810       38.50      26.0   Gather, MatMul
+int8            163.5     261.931       11.41      87.6   DynamicQuantizeLinear, Gather, MatMul, MatMulInteger
+int8-chan       164.2     202.828       10.98      91.0   DynamicQuantizeLinear, Gather, MatMul, MatMulInteger
+int4            235.3     859.501        9.27     107.8   Gather, MatMul, MatMulNBits
+int4-head32     365.6      26.167       18.56      53.9   Gather, MatMul, MatMulNBits

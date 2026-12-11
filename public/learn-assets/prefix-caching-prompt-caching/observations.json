@@ -1,7 +1,7 @@
 {
   "scope": "Saved once-run results. Browser actions execute no model or Python program.",
   "sources": {
-    "public/learn-code/prefix-caching/saved-results/finite/result.json": "9c849cec8f83399d19473f2c3d242de34f5b975dd79a19560b0cf04fcd2dbb4f",
+    "public/learn-code/prefix-caching/saved-results/finite/result.json": "72f63b34bb4e216aacd1702ba6026dc1a364b1d622fc828c010421b477a31972",
     "public/learn-code/prefix-caching/saved-results/tiny/result.json": "84b1066dc3f7b28436e57f39590818deb447fdd853581b02660701d8aa88243d",
     "public/learn-code/prefix-caching/saved-results/native/result.json": "1482cbd55f294252996b134cc6046f9df06beac9cef894bd6bdb1a5edba2ff30",
     "public/learn-code/prefix-caching/saved-results/allocator/result.json": "13576bc7a862bcda2cf5c810e812f46cb48995f6f7ae733053dcfd38cf1f7761",

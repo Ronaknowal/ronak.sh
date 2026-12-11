@@ -2,160 +2,160 @@
   "files": [
     {
       "name": "README.md",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/README.md",
+      "source": "lesson-workspace/programs/README.md",
       "bytes": 5818,
       "sha256": "8ad7f0851e2a8a9201f540f77e2d9862cef2f8a813da9b752cb052bf310105bd"
     },
     {
       "name": "acquire_model.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/acquire_model.py",
+      "source": "lesson-workspace/programs/acquire_model.py",
       "bytes": 1989,
       "sha256": "e192f6fcb1814113c4c110346efa7ecc141e73b88961e826082118a60052da79"
     },
     {
       "name": "alice-heldout.txt",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/alice-heldout.txt",
+      "source": "lesson-workspace/programs/alice-heldout.txt",
       "bytes": 1955,
       "sha256": "80b2a646a8645f3913838ccca8289c824159ed5db2c5ab427ed0600d640878db"
     },
     {
       "name": "alice-provenance.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/alice-provenance.json",
-      "bytes": 979,
-      "sha256": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741"
+      "source": "lesson-workspace/programs/alice-provenance.json",
+      "bytes": 942,
+      "sha256": "73f0d462a50fac4ca1da4ac944a43c636142572070526748dd6cbdbe7755bd09"
     },
     {
       "name": "alice-train.txt",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/alice-train.txt",
+      "source": "lesson-workspace/programs/alice-train.txt",
       "bytes": 8697,
       "sha256": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed"
     },
     {
       "name": "iteration_scheduler.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/iteration_scheduler.py",
+      "source": "lesson-workspace/programs/iteration_scheduler.py",
       "bytes": 6340,
       "sha256": "bb9a6f4eb84242e7499fb2316682b8e1de91592fc01e5c2071089fa4e88f7748"
     },
     {
       "name": "model-source-report.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/model-source-report.json",
+      "source": "lesson-workspace/programs/model-source-report.json",
       "bytes": 1059,
       "sha256": "e13a9a5010fac493941bd918af38ee9186e7618544888d7be0e0afac196f0819"
     },
     {
       "name": "native_batching.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/native_batching.py",
+      "source": "lesson-workspace/programs/native_batching.py",
       "bytes": 6550,
       "sha256": "163fa4da06033b246db940dbbf082c385573d52b061a6d3f4f216c722fe4d568"
     },
     {
       "name": "native_study.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/native_study.py",
+      "source": "lesson-workspace/programs/native_study.py",
       "bytes": 7268,
       "sha256": "6f4dfd1c435cc74488e397f42231acf7fcaf735153ace20032cd4b60111a315d"
     },
     {
       "name": "packed_decoder.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/packed_decoder.py",
+      "source": "lesson-workspace/programs/packed_decoder.py",
       "bytes": 8763,
       "sha256": "7f61f34fb985ee4e092df3ad986e5bcce7088540c608f93556e88dba18a8a8b6"
     },
     {
       "name": "paged_attention.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/paged_attention.py",
+      "source": "lesson-workspace/programs/paged_attention.py",
       "bytes": 5906,
       "sha256": "8c16b15caadb51ab7cfa94023accc20a81c3c4a15012a268de730b755318cadc"
     },
     {
       "name": "results/iteration-results.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/saved-results/iteration-results.json",
+      "source": "lesson-workspace/saved-results/iteration-results.json",
       "bytes": 11399,
       "sha256": "94fd0e9f3ece651668aaf7a5608db2c6f5819e99d3b8dcd79b5a3cbcc043ac02"
     },
     {
       "name": "results/native_lifecycle.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/research/native_lifecycle.json",
+      "source": "lesson-workspace/research/native_lifecycle.json",
       "bytes": 4481,
       "sha256": "02d213b16f4259325d6f976a475505d7c152ac1931a986a9acd2501a643bd9a6"
     },
     {
       "name": "results/packed-decoder-results.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/research/packed-decoder-results.json",
+      "source": "lesson-workspace/research/packed-decoder-results.json",
       "bytes": 9667,
       "sha256": "a877a470f8e021a343f9c885da381f1d60c20d8811c2d5db9bdf6bbc970be4f3"
     },
     {
       "name": "results/paged-attention-results.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/research/paged-attention-results.json",
+      "source": "lesson-workspace/research/paged-attention-results.json",
       "bytes": 13348,
       "sha256": "960a7344984f31b81ab4f6bbdfb8ef03ffd9ff240dad062baddbda66d60b2c47"
     },
     {
       "name": "results/run-sources/native_batching.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/research/programs-before-format/native_batching.py",
+      "source": "lesson-workspace/research/programs-before-format/native_batching.py",
       "bytes": 6244,
       "sha256": "d074f415b262b7db8c0d01ef8dfdbec035f058aff4697b8bd7be6bea8248a03b"
     },
     {
       "name": "results/run-sources/native_study.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/research/programs-before-format/native_study.py",
+      "source": "lesson-workspace/research/programs-before-format/native_study.py",
       "bytes": 6524,
       "sha256": "fb9668e332ed6d40facc80341d7b2683fa66a361c509938d4722863869b40e43"
     },
     {
       "name": "results/run-sources/packed_decoder.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/research/programs-before-format/packed_decoder.py",
+      "source": "lesson-workspace/research/programs-before-format/packed_decoder.py",
       "bytes": 7642,
       "sha256": "a782a849e805b1585b5f245c0941ec3d722b18569cd2ae993afe6f6dbb1899f5"
     },
     {
       "name": "results/run-sources/paged_attention.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/research/programs-before-format/paged_attention.py",
+      "source": "lesson-workspace/research/programs-before-format/paged_attention.py",
       "bytes": 5314,
       "sha256": "cdc12cbc657c2642ed4941bcbed9e0a6ee49df64a5cb8c0020f8d14ab10e7777"
     },
     {
       "name": "results/serving-simulation-results.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/saved-results/serving-simulation-results.json",
+      "source": "lesson-workspace/saved-results/serving-simulation-results.json",
       "bytes": 120968,
       "sha256": "3cb1e0f8b442c00995f9ac2a7c17cda2b9754be9c4bbd9317e520f03191c37b6"
     },
     {
       "name": "results/shared-pool-results.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/saved-results/shared-pool-results.json",
+      "source": "lesson-workspace/saved-results/shared-pool-results.json",
       "bytes": 6908,
       "sha256": "559783621e3fc95a42cce8da0438e2af43d1d35b59a9b0f3da3ed92807effdc9"
     },
     {
       "name": "results/study-protocol.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/research/study-protocol.json",
+      "source": "lesson-workspace/research/study-protocol.json",
       "bytes": 9065,
       "sha256": "c37bd7cf8b8f250ae4b42be870b5038754eaa03c9d6be4bcdd53c6a1fcabf441"
     },
     {
       "name": "results/study-results.json",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/research/study-results.json",
+      "source": "lesson-workspace/research/study-results.json",
       "bytes": 46915,
       "sha256": "3b3cdc92987a52f268a4baac414c64c321b385092a27b8803a22710c48a3702c"
     },
     {
       "name": "serving_simulation.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/serving_simulation.py",
+      "source": "lesson-workspace/programs/serving_simulation.py",
       "bytes": 12836,
       "sha256": "9aa8e03d501a19f3ea5695071603914b69c4dfeb67e5c026eaf8db78f879dc1b"
     },
     {
       "name": "shared_pool.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/shared_pool.py",
+      "source": "lesson-workspace/programs/shared_pool.py",
       "bytes": 10148,
       "sha256": "897099fc62fb2a7ee3334f3eaf7f0e6438fd718630a4a690a4979397fa5fa68c"
     },
     {
       "name": "tiny_causal_lm.py",
-      "source": "docs/teaching/llm-architecture-training/continuous-batching-pagedattention/programs/tiny_causal_lm.py",
+      "source": "lesson-workspace/programs/tiny_causal_lm.py",
       "bytes": 7625,
       "sha256": "5ae529524075fcc67f4561a2ea1ae56e5aead5da2d87b32d970daa2f2177f822"
     }
   ],
-  "zip_sha256": "5ec82b17c3fcd706cd0ae83b4e7a84b912255a8951a3441d2f1e5c809836f05c"
+  "zip_sha256": "25e259fb6d8442ee216f5339a98ee1215a0b7440ce00c11919097f8e32ee6427"
 }

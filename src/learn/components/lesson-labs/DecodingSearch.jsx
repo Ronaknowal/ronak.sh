@@ -336,9 +336,9 @@ export function LengthScore() {
           const box = Math.min(56, (width - 40) / 7),
             cell = Math.min(10, (width - 4 * (box + 6) - 30) / 20);
           return {
-            height: rows.length * 104,
+            height: rows.length * 110,
             body: rows.map((r, i) => {
-              const y0 = i * 104,
+              const y0 = i * 110,
                 genX = 20 + prompt * cell + 10;
               return (
                 <g key={i}>
@@ -374,7 +374,7 @@ export function LengthScore() {
                   <T x={0} y={y0 + 74} size={14}>
                     grey: {prompt} prompt tokens, outside the score
                   </T>
-                  <text x={0} y={y0 + 94} fontSize={14} className="decoding-label">
+                  <text x={0} y={y0 + 99} fontSize={14} className="decoding-label">
                     score S / {r.l}
                     <tspan dy={-6} fontSize={12}>
                       {alphaText(alpha)}

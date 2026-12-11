@@ -1,0 +1,260 @@
+{
+ "r-1280-16.json:1280:16px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "scrollers": [],
+  "mathOverflow": [],
+  "clippedText": [],
+  "badWords": [],
+  "selectOverflow": [],
+  "codeBreaks": [
+   "--|community-le"
+  ],
+  "svgIssues": 0,
+  "labSweepIssues": 0,
+  "smallestLabelPx": 14.0
+ },
+ "r-32.json:390:32px": {
+  "consoleErrors": 0,
+  "pageOverflow": 148,
+  "scrollers": [
+   "lesson-math-display:118",
+   "lesson-math-display:171"
+  ],
+  "mathOverflow": [
+   "Q\u03b3=\u2211c[Lcm\u2212\u03b3(dc2m)2]Q_\\gamma=\\s",
+   "Q\u03b3=\u2211c[Lcm\u2212\u03b3(dc2m)2]Q_\\gamma=\\s",
+   "f=p(yt\u2223x,d,y<t)+\u2211GwGstGf=p(y_t",
+   "f=p(yt\u2223x,d,y<t)+\u2211GwGstGf=p(y_t"
+  ],
+  "clippedText": [
+   "m",
+   "d",
+   "c",
+   ")",
+   "2",
+   "]",
+   "G",
+   "\u2211",
+   "w",
+   "G",
+   "s",
+   "t",
+   "G",
+   "extract_graph.entity_types",
+   "cluster_graph.max_cluster_size"
+  ],
+  "badWords": [],
+  "selectOverflow": [],
+  "codeBreaks": [
+   "prompt-|tune",
+   "--community-|level"
+  ],
+  "svgIssues": 45,
+  "labSweepIssues": 1757,
+  "smallestLabelPx": 12.9
+ },
+ "r-32.json:768:32px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "scrollers": [],
+  "mathOverflow": [],
+  "clippedText": [],
+  "badWords": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": 0,
+  "labSweepIssues": 0,
+  "smallestLabelPx": 13.4
+ },
+ "r-32.json:1280:32px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "scrollers": [],
+  "mathOverflow": [],
+  "clippedText": [],
+  "badWords": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": 0,
+  "labSweepIssues": 0,
+  "smallestLabelPx": 14.8
+ },
+ "f32.json:390:32px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "scrollers": [],
+  "mathOverflow": [],
+  "clippedText": [],
+  "badWords": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": 0,
+  "labSweepIssues": 0,
+  "smallestLabelPx": 12.9
+ },
+ "f32.json:768:32px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "scrollers": [],
+  "mathOverflow": [],
+  "clippedText": [],
+  "badWords": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": 0,
+  "labSweepIssues": 0,
+  "smallestLabelPx": 13.4
+ },
+ "f16.json:390:16px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "scrollers": [],
+  "mathOverflow": [],
+  "clippedText": [],
+  "badWords": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": 0,
+  "labSweepIssues": 0,
+  "smallestLabelPx": 12.9
+ },
+ "f16.json:1280:16px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "scrollers": [],
+  "mathOverflow": [],
+  "clippedText": [],
+  "badWords": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": 0,
+  "labSweepIssues": 0,
+  "smallestLabelPx": 14.0
+ },
+ "control-gap-32px": {
+  "390": {
+   "viewport": 844,
+   "maxGap": 724
+  },
+  "768": {
+   "viewport": 1024,
+   "maxGap": 382
+  },
+  "1280": {
+   "viewport": 900,
+   "maxGap": 342
+  }
+ },
+ "note": "r-32.json and r-1280-16.json are earlier builds (1280/32 clean there; 390/32 math and code issues fixed afterwards); f32/f16 are the final build. Sweeps cover every select option x every slider step of each lab.",
+ "closure1-g32.json:390:32px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "mathOverflow": [],
+  "clippedText": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": [
+   [
+    "entity-graph",
+    "line/text",
+    "3"
+   ],
+   [
+    "community-lab",
+    "line/text",
+    "3"
+   ],
+   [
+    "local-lab",
+    "line/text",
+    "3"
+   ]
+  ],
+  "labSweepIssues": 105,
+  "smallestLabelPx": 12.9
+ },
+ "closure1-g32.json:768:32px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "mathOverflow": [],
+  "clippedText": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": [],
+  "labSweepIssues": 0,
+  "smallestLabelPx": 13.4
+ },
+ "closure1-g32.json:1280:32px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "mathOverflow": [],
+  "clippedText": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": [],
+  "labSweepIssues": 0,
+  "smallestLabelPx": 14.8
+ },
+ "closure1-g16.json:390:16px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "mathOverflow": [],
+  "clippedText": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": [
+   [
+    "entity-graph",
+    "line/text",
+    "3"
+   ],
+   [
+    "community-lab",
+    "line/text",
+    "3"
+   ],
+   [
+    "local-lab",
+    "line/text",
+    "3"
+   ]
+  ],
+  "labSweepIssues": 105,
+  "smallestLabelPx": 12.9
+ },
+ "closure1-g16.json:1280:16px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "mathOverflow": [],
+  "clippedText": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": [],
+  "labSweepIssues": 0,
+  "smallestLabelPx": 14.0
+ },
+ "closure1-h32.json:390:32px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "mathOverflow": [],
+  "clippedText": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": [],
+  "labSweepIssues": 0,
+  "smallestLabelPx": 12.9
+ },
+ "closure1-h16.json:390:16px": {
+  "consoleErrors": 0,
+  "pageOverflow": 0,
+  "mathOverflow": [],
+  "clippedText": [],
+  "selectOverflow": [],
+  "codeBreaks": [],
+  "svgIssues": [],
+  "labSweepIssues": 0,
+  "smallestLabelPx": 12.9
+ },
+ "closure1-note": "g32/g16: build after the closure-round-1 fixes, with the circle-versus-box test added (768 and 1280 clean; at 390 badge 3 on its line flagged line/text). h32/h16: final build with the line broken around badge 3; 390 at 32 and 16 px clean including every lab state."
+}

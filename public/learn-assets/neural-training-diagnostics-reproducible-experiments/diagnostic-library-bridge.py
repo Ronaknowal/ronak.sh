@@ -90,7 +90,7 @@ def gradient_check_probe():
 
 
 def first_nonfinite(named_tensors):
-    """The first supplied operand with a nonfinite value; no universal alarm."""
+    """The first given operand with a nonfinite value; no universal alarm."""
     for name, value in named_tensors:
         if not torch.isfinite(value).all():
             return name

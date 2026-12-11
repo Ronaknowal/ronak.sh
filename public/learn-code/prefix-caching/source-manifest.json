@@ -7,8 +7,8 @@
     },
     {
       "path": "alice-provenance.json",
-      "sha256": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741",
-      "bytes": 979
+      "sha256": "73f0d462a50fac4ca1da4ac944a43c636142572070526748dd6cbdbe7755bd09",
+      "bytes": 942
     },
     {
       "path": "alice-train.txt",
@@ -107,13 +107,13 @@
     },
     {
       "path": "study-protocol.json",
-      "sha256": "d12b65c52b4c30fe7e432b212a8e8237cd5e1c8a5726442629a1cf5339af0707",
+      "sha256": "bb05a7350cba3f2f3a5448d6338a942fc0475a291dd91d4e0dd8249d9c47680b",
       "bytes": 5863
     },
     {
       "path": "tiny_causal_lm.py",
-      "sha256": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103",
-      "bytes": 7626
+      "sha256": "5bdd75897af6b072a5fe439780416a8f8c28b76e1c3afcf011ca0f048c7eaeba",
+      "bytes": 7617
     }
   ]
 }

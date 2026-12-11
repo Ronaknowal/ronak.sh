@@ -1,0 +1,28 @@
+Part 1: floor in glass against measured medians
+pair                        km  floor ms  measured  ratio
+Frankfurt-Amsterdam        368       3.7        11   2.99
+Frankfurt-Virginia       6,785      67.9        94   1.39
+Virginia-Tokyo          11,055     110.5       162   1.47
+Frankfurt-Tokyo          9,331      93.3       235   2.52
+Sydney-Tokyo             7,831      78.3       104   1.33
+Sydney-Virginia         15,553     155.5       202   1.30
+Sydney-Frankfurt        16,484     164.8       267   1.62
+
+Part 2: time to first token in ms (access 20 ms, server 250 ms)
+user near  region         new, direct  new, via edge         reused
+Frankfurt  Frankfurt              310            310            270
+Frankfurt  Amsterdam              343            321            281
+Frankfurt  Virginia               592            404            364
+Frankfurt  Tokyo                1,015            545            505
+Virginia   Frankfurt              592            404            364
+Virginia   Amsterdam              559            393            353
+Virginia   Virginia               310            310            270
+Virginia   Tokyo                  796            472            432
+Tokyo      Frankfurt            1,018            546            506
+Tokyo      Amsterdam            1,012            544            504
+Tokyo      Virginia               796            472            432
+Tokyo      Tokyo                  310            310            270
+Sydney     Frankfurt            1,111            577            537
+Sydney     Amsterdam            1,102            574            534
+Sydney     Virginia               916            512            472
+Sydney     Tokyo                  622            414            374

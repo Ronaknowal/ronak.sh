@@ -1,0 +1,31 @@
+API: $0.42 per output MTok;  node capacity K = 38,671 output MTok per month
+engineering staff S = $24,282 per month
+
+cost per output MTok of one node at share u of the benchmark rate
+u           on_demand  capacity_block    committed_3y             buy
+0.2             3.117           2.705           1.347           0.498
+0.4             1.559           1.352           0.673           0.249
+0.6             1.039           0.902           0.449           0.166
+0.8             0.779           0.676           0.337           0.125
+1.0             0.623           0.541           0.269           0.100
+share of the benchmark rate needed to match the API on node cost alone:
+    on_demand       1.484
+    capacity_block  1.288
+    committed_3y    0.641
+    buy             0.237
+
+break-even volume (output MTok per month): first / at every larger volume
+    on_demand       with staff     none /     none   GPUs only     none /     none
+    capacity_block  with staff     none /     none   GPUs only     none /     none
+    committed_3y    with staff     none /     none   GPUs only     none /     none
+    buy             with staff  103,698 /  118,993   GPUs only   15,295 /   15,295
+
+volume      API       buy, with staff
+ 60,000  $   25,200   $   37,130
+100,000  $   42,000   $   43,553
+103,698  $   43,553   $   43,553
+110,000  $   46,200   $   43,553
+117,000  $   49,140   $   49,977
+118,993  $   49,977   $   49,977
+140,000  $   58,800   $   49,977
+300,000  $  126,000   $   75,672

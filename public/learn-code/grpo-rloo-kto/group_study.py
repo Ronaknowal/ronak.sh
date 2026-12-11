@@ -1,11 +1,11 @@
-"""Freeze a concrete protocol, then run each predeclared stage at most once.
+"""Write a concrete protocol, then run each predeclared stage at most once.
 
 Prepare (tokenizer/data only):
 python group_study.py prepare --model ./response-17/selected --data ./data --protocol ./protocol.json
 Execute only after reviewing that exact protocol and source:
 python group_study.py execute --protocol ./protocol.json --output ./group-study
-Completed stages are conserved only when program, dependency, model, data,
-protocol and recorded-output hashes all still match. Partial stages are retained.
+Completed stages are reused only when program, dependency, model, data,
+protocol and saved-output hashes all still match. Partial stages are kept.
 """
 import argparse
 import gc
@@ -63,7 +63,7 @@ def source_bindings(model,data):
 def prepare(model,data,destination):
     model,data = Path(model).resolve(),Path(data).resolve()
     if digest(model/'model.safetensors') != MODEL_SHA:
-        raise ValueError('The recorded study uses the exact accepted SFT response-17 checkpoint.')
+        raise ValueError('The saved study uses the exact SFT response-17 checkpoint.')
     tokenizer = AutoTokenizer.from_pretrained(model,local_files_only=True)
     source = load_source(data)
     train = sorted(source['train'],key=lambda row:row['id'])[:16]
@@ -169,10 +169,10 @@ def run_stage(name,runner,output,protocol_path):
     if terminal.exists():
         previous = json.loads(terminal.read_text(encoding='utf-8'))
         if previous['protocol_sha256'] != protocol_hash or digest(folder/'report.json') != previous['report_sha256']:
-            raise ValueError(f'Completed {name} is not conserved under the current protocol/output.')
+            raise ValueError(f'Completed {name} cannot be reused under the current protocol/output.')
         return {'name':name,'status':'conserved','report_sha256':previous['report_sha256']}
     if folder.exists():
-        raise FileExistsError(f'Partial {name} is retained. Inspect its evidence; do not automatically replay it.')
+        raise FileExistsError(f'Partial {name} is kept. Inspect its evidence; do not automatically replay it.')
     runner(folder)
     receipt = {'name':name,'status':'executed','protocol_sha256':protocol_hash,
                'report_sha256':digest(folder/'report.json')}

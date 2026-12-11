@@ -1,0 +1,8 @@
+IndexFlatIP vs matrix product: same nearest entry for all 26 queries: True; largest score difference 2.4e-07
+first query nearest: return at 0.479
+
+HNSW index over 20,000 random unit vectors of dimension 384:
+  M=16    33.6 MB serialised =   1680 B per entry (1536 B vector + 144 B graph)
+        projected to 1,000,000 entries: 1.68 GB
+  M=32    36.2 MB serialised =   1808 B per entry (1536 B vector + 272 B graph)
+        projected to 1,000,000 entries: 1.81 GB

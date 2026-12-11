@@ -1,0 +1,11 @@
+one request, nothing else running (1,200-token prompt, 150 output tokens)
+  prefill 150.0 ms  TTFT 223.0 ms  TPOT 20.5 ms  end to end 3277.5 ms
+
+two workers, 1,200-token prompts, rising arrival rate
+ req/s  seqs/worker  TPOT ms  P(wait)  mean TTFT ms  P99 TTFT ms
+   2.0         3.38    21.69   0.0000         223.0        223.0
+   6.0        12.09    26.05   0.0000         223.0        223.0
+  10.0        24.94    32.47   0.0359         235.7        674.7
+  11.0        29.17    34.58   0.3633         562.9       3583.8
+  11.5        31.48    35.74   0.8515        4748.0      23841.0
+  12.0  unstable: arrivals exceed what the slots can finish

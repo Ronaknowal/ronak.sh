@@ -1,0 +1,10 @@
+flush every | proxy buffer | first token | largest gap | releases | last token
+          1 |          off |      440 ms |       30 ms |       40 |    1610 ms
+          4 |          off |      530 ms |      120 ms |       10 |    1610 ms
+          1 |         4096 |     1220 ms |      390 ms |        2 |    1610 ms
+          1 |         8192 |     1610 ms |        0 ms |        1 |    1610 ms
+
+silence | keep-alive | idle timeout | longest quiet | outcome
+   20 s |        off |         60 s |        20.0 s | all 30 tokens
+   90 s |        off |         60 s |        90.0 s | closed at 60.95 s, 10 of 30 tokens
+   90 s |       15 s |         60 s |        15.0 s | all 30 tokens

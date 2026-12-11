@@ -84,3 +84,176 @@ Retain after correction: the framing that extension modifies one angle formula; 
 Evidence kept in this folder: `invented-perplexity-plot-1280.png`, `invented-attention-heatmap-1280.png`.
 
 Scratch: `scratchpad/review/srv5/cwe/` (`code/` blocks as rendered plus `yarn_check.py`, `pass/` 32 px at 1280/390/768, `pass16/` 16 px at 1280/390).
+
+## Corrections
+
+Full rewrite, 9–10 December 2026 (revision 1). Topic entry `src/learn/data/topics/context-window-extension.jsx` rewritten; new files `src/learn/components/lesson-labs/ContextExtensionShared.jsx`, `ContextExtensionFigures.jsx`, `ContextExtensionLabs.jsx`, `context-extension.css`, `src/learn/data/context-extension-models.js`, and the programme bundle `public/learn-code/context-window-extension/` (README, data-provenance, two programmes, two saved outputs). Research record and claim ledger: `research.md` in this folder. Route id, manifest entry and topic file name unchanged. RoPE basics are linked to the positional-encodings lesson (§3, §8) instead of re-taught.
+
+### Material findings
+
+1. **YaRN ramp inverted.** Now defined with r = L/λ (turns in the trained length), γ = 0 below α (divide by s) and γ = 1 above β (keep), exactly YaRN §3.2 Eqs. 17, 18, 20, α = 1, β = 32. Drawn as a curve against r with α and β marked (multiplier lab), implemented in `rope_extension.py` and the page model, and checked against transformers 5.5.4 `_compute_yarn_parameters`. The page also shows that the library ramps over pair index (pairs 5 to 12 here) and differs from the paper by up to 0.3442 of a pair's frequency (pair 8), both from saved output.
+2. **Temperature.** Now √(1/t) = 0.1 ln s + 1 applied to q and k, so logits are multiplied by its square (1.459129 at s = 8), as YaRN §3.4 and the transformers rotary module (cos and sin multiplied by attention_factor; saved output shows cos at position 0 = 1.207944 and cos²+sin² = 1.459129). Direction stated once: more keys spread the row (entropy rises); the multiplier sharpens it; the paper's entropy explanation is labelled as a suggestion. `attention_factor: 1.0` is stated to switch it off (shown in saved output). DeepSeek-V3's separate mscale handling in its attention code is explained from the installed source. Temperature lab shows the trained row, the uncorrected and the corrected row, with entropy.
+3. **Invented results.** All invented perplexity tables, the plot, the heat map and "verbatim from execution" claims removed. No measured run was made; published numbers are quoted with section/table locators (PI §2.2, Fig. 2, Table 4; YaRN §4.1; Llama 3 §3.4.2; DeepSeek-V3 §4.3). The attention-row example is a declared score model, labelled as such on the page and in data-provenance.md.
+4. **Programme outputs.** Old blocks removed. Two new programmes run locally; outputs saved verbatim (`rope_extension-output.txt`: Python 3.12.8, NumPy 2.4.4; `transformers_bridge-output.txt`: transformers 5.5.4, PyTorch 2.6.0, stdout only, stderr warning mentioned on the page). Both are self-contained and download nothing. No vLLM block.
+5. **Production facts.** Llama 3.1 described as base 500,000, six-stage long-context pre-training with about 800B tokens, and config rope_type llama3 (factor 8, low 1, high 4, original 8192), explicitly "not YaRN"; the llama3 rule is shown to equal the by-parts ramp with α = 1, β = 4 (programme assertion). DeepSeek-V3: s = 40 on the shared key, two 1000-step phases with batch sizes and learning rate from §4.3; no compute-saving claim. Qwen3: 32,768 native, factor 4 to 131,072, static caveat, factor 2 advice (model card). LongRoPE: 2048K results on LLaMA2 and Mistral; Phi-3-mini-128k uses longrope 4096 → 131,072. transformers field names and the six rope types are from the installed 5.5.4 source. Mistral claim removed.
+6. **Unsupported causal claims.** Quadratic cost now "per sequence" for attention only, KV linear; 2023 training-length list removed; lost-in-the-middle stated as the documented U-shape with the mechanism explicitly open; head-width bug re-explained as wrong frequencies over the wrong index range with a computed example (10000^(−126/4096) ≈ 0.753 vs ≈ 0.00012); unsourced percentages, ratios and "many 128K models" claims removed. NTK overshoot is shown by computation (pairs 12–14 at distance 32,760) and quoted from YaRN §3.1.
+7. **Practice.** Six tasks, each with a hint and a worked solution: derive the base change (kept, now applied to a rotary width of 48 and partial rotation); classify pairs and compare both ramps for d = 24, L = 1024, s = 12; temperature at s = 20 and the attention_factor: 1.0 case; KV memory (48 layers, 8 KV heads, width 128: 192 KiB/token, 6 GiB at 32K, 24 GiB at 128K); diagnose dynamic scaling with a rotated-key cache (base 14,829.9 at 6000 tokens); design the positions-versus-spreading experiment (the body no longer asserts either mechanism). Leak check `scratchpad/ctxext/leaks.mjs`: 40 answer strings against the body, drawings, programmes, outputs and 367 printed lab values over every reachable lab state: no hits (practice 2 moved from s = 16 to s = 12 after an earlier run matched 0.0815 in a lab state).
+8. **Overflow.** Equations split into short displays (θ_i, PI map, ramp, blend in two aligned lines); no page overflow and no scrolling equation at 390/768/1280 with 32 px or at 390/1280 with 16 px (`page32.json`, `page16.json`). Inline identifiers are rendered by an `Id` helper with `<wbr>` after . _ : / - and `overflow-wrap: normal`; mid-word split scan clean.
+9. **Raw notation.** All symbols typeset with KaTeX; rendered-text scan finds no raw _ ^ { } or TeX outside code.
+10. **Small text.** Drawing labels are at least 13 px at every width (minimum SVG label check clean); inline formulas set to 0.95 em so subscripts stay at 12 px or more with a 16 px default font; the softmax formula uses exp() to avoid second-level scripts.
+11. **Code block names.** Every code block has a learner-facing file name (`rope_extension.py`, outputs, `transformers_bridge.py`, `qwen3-yarn-config.json`, valid JSON). No example-NN names (scan clean).
+
+### Diagram gaps
+
+1. RoPE as rotation: `RotaryPairsFigure` (32 numbers as 16 pairs; pairs 0, 8, 15 as dials with key at 4 and query at 10, angle gap labelled).
+2. Angle per pair lab: `AngleLab` (16 dials, shaded trained arc, needle at a query–key distance 0–32,760, rules none/PI/base change/YaRN at s = 8, unseen pairs marked and listed).
+3. Per-pair scaling curve: `MultiplierLab` (multiplier vs turns on a log axis for PI, base change, YaRN paper, YaRN library and llama3, α/β/4 marked, factor 2–64).
+4. Wavelength vs training length: `WavelengthFigure` (bars per pair on a log axis, lines at 128, 4096, 32,768, coloured by regime).
+5. Attention temperature: `TemperatureLab` (trained row, uncorrected and corrected rows; relevant-key weight and entropy; 4096–32,768 keys).
+6. Recipes: `RecipesFigure` (Llama 3.1, DeepSeek-V3, Qwen3, LongRoPE on a log length axis; trained vs config-only steps; sources in the list below it).
+Added: `NeighbourFigure` (PI crowding of neighbours on the fastest pair) and `DynamicCacheFigure` (cached keys rotated with different bases under dynamic scaling).
+
+### Minor findings
+
+1. Process claims removed. 2. NTK motivation attributed to Fourier-features work (Tancik et al. 2020) as a heuristic. 3. PI bound and steps given with §2.3/Theorem 2.1 and §3.1/Table 4 locators. 4. YaRN steps corrected (400 at s = 16, then 200 at s = 32). 5. Colours: one meaning per hue per drawing (regimes cyan/violet/rose; rules amber/blue/white/orange with line styles and an HTML key); no green. 6. Step-trace numbers gone with the trace. 7. HELMET recommendation removed. 8. vLLM KV quantisation mention removed.
+
+### Removed on purpose
+
+The decision matrix, "what scales" lists and the vLLM block (unsourced or version-dependent); the 4e "benchmark" and invented figures. Retained after correction: one-formula framing, PI → base change → YaRN → LongRoPE progression, wavelength view, PI's resolution cost, "reading is not using", the failure modes (wrong width, chunked prefill, pairing conventions, short-context forgetting) and exercise 1.
+
+### Verification
+
+Own build `dist-fix-ctxext` on port 7177; Edge with 16 px and real 32 px default font at 390, 768, 1280. Scripts in the session scratchpad `ctxext/` (page.cjs, labelcheck.cjs with full grids over every rule × slider value, ctrlgap.cjs, leaks.mjs). `node scripts/find-jsx-comma-text.mjs` clean on all changed .jsx files. No console errors.
+
+Results (final build): page overflow 0 at every layout; no scrolling equations; no raw notation, literal undefined/null/NaN/Infinity, process words or mid-word splits; smallest drawing label 13 px or more; 0 label/stroke/outside issues on the page drawings and across 165 + 64 + 9 lab states per width (390/768/1280, 32 px); largest control-to-changed-element gap 454 px at 390 (viewport 844) and 254 px at 768 and 1280; no console errors. Summary in `checks.json` in this folder.
+
+
+## Closure (round 1, 10 December 2026)
+
+Independent closure reviewer. Server http://localhost:4796 (dist-review243, build start 04:32:20). All 14 files in `ledger-row-proposal.json` are older than the build start (newest: ContextExtensionFigures.jsx 04:23:30) and their raw-byte SHA-256 hashes match the proposal. The served chunk contains the current source strings.
+
+**Verdict: not accepted. Four blocking defects (below), all small to fix; everything else checked is closed.**
+
+### Blocking defects
+
+1. **Angle lab marks pairs "unseen" whose needle is inside the shaded sector (default state).** `AngleLab` (ContextExtensionLabs.jsx l. 19–21) tests the unwrapped angle `distance·θ·multiplier > 4095·θ`, but draws the needle at the angle mod 2π. A rotation is periodic, so once a slow pair has turned past a full circle its needle comes back into the familiar sector. In the default state (16,000, no change), pair 12 sits at 16 rad = 3.434 rad mod 2π, inside its 4.095 rad sector, yet it gets the dashed rose ring, a rose needle, "unseen" under the dial and a place in the readout list. Under "no change", pair 12 has 17,725 such distances (6,284–32,760), pair 13 has 8,190 (11,174–26,441) and pair 14 has 4,095 (19,870–23,964). The prose under the lab ("The rose pairs, though, are outside any familiar range on their own") is false for pair 12 at the suggested 16,000. Required fix: use one definition throughout, drawing, readout and prose. Either judge "unseen" by the needle's own angle (mod 2π) and say that a slow pair can wrap back into a familiar angle while the combination of pairs is still new, or keep the unwrapped test and label it honestly (for example "turned further than in training", with an unwrapped-turns readout) rather than "points at angles training never reached". The PI, base-change and YaRN states are not affected, because no pair wraps there.
+2. **Qwen3 misquote (§4, temperature).** The page quotes the model card as “may impact performance on shorter texts”. The card (fetched today) says static YaRN is “potentially impacting performance on shorter texts”. Required fix: quote the card's words exactly or paraphrase without quotation marks.
+3. **Inline code breaks inside the number 1.0.** At 390 px with a 32 px font, `attention_factor: 1.0` in §5 wraps as “1.” / “0”, because `Id` inserts `<wbr>` after every “.”. This was found by a character-level scan of every inline `code` element; 768 and 1280 are clean. Required fix: no break point after a “.” that is followed by a digit, or keep the value whole with nowrap. Then rescan both occurrences of `"attention_factor": 1.0` and the practice 3 copies.
+4. **The dynamic-cache drawing gives one base per segment, which transformers 5.5.4 does not do during generation.** `DynamicCacheFigure` and its label say keys 4096–6143 were rotated with base 15,411 and keys 6144–8191 with 20,946. In the installed `dynamic_rope_update`, `dynamic_frequency_update` recomputes the frequencies whenever `max(position_ids)+1` exceeds the largest length seen so far. In token-by-token generation, which the prose beside the figure describes, every key past 4096 therefore gets its own base, rising from about 10,005 to 15,411 across segment 2. One base per segment holds only if each segment is written in a single forward pass. Required fix: state that condition in the figure and text (for example, a prompt read in chunks of 2048 positions), or label segments 2 and 3 with the range of bases. The §3 prose and practice 5 are otherwise correct.
+
+### Minor
+
+1. Recipes figure: the LongRoPE track is drawn from 4K for "LLaMA2 and Mistral". LongRoPE's Table 8 gives Mistral-7B an original window of 8k, and its Mistral runs were fine-tuned on 16k sequences (YaRN's setting), not at 256K. Label the track LLaMA2 or note the Mistral difference.
+2. `NeighbourFigure` draws the earlier keys counter-clockwise ahead of the query. `RotaryPairsFigure` uses the opposite direction: the key at 4 lies behind the query at 10. The magnitudes are right; mirror the keys to match.
+
+### Verified closed (round 1, complete check)
+
+- **Sources (WebFetch, today).**
+  - PI: >10³ perplexity in §2.2; Fig. 2 approximately within [−1, 1] versus beyond 8000; 2048 → 2560 after more than 10,000 steps (§1/§3.3, Table 4); Theorem 2.1 in §2.3 and "at least 2·294.73 ∼ 600× smaller"; §3.1 1000 steps, mainly the Pile, up to 32768; passkey after 200 steps (Table 4).
+  - YaRN: §3.1 "some dimensions are slightly extrapolated", fine-tuning with NTK-aware is inferior to PI, s set higher, "performs much better" on non-fine-tuned models (bloc97 [6]), Fourier features [36]. This matches the lesson's pairs 12–14 overshoot. §3.2 Eqs. 17, 18, 20: γ = 0 for r < α (full division) and 1 for r > β (keep), α = 1, β = 32, "NTK-by-parts". §3.3 s = max(1, l′/L), "should cache the kv-embeddings before applying RoPE", emozilla [14]. §3.4 Eqs. 21–22, q and k both scaled, fit on LLaMA 7b–65b without fine-tuning, entropy only "suggests". §4.1 400 steps at s = 16 on PG19 in 64k chunks, then 200 at s = 32.
+  - LongRoPE abstract: 8× without fine-tuning, 256k fine-tune then second interpolation to 2048k, 8k readjustment, LLaMA2 and Mistral.
+  - Llama 3 §3.2 base 500,000; §3.4.2 six stages from 8K, about 800B tokens, recovery and needle criteria.
+  - DeepSeek-V3 §4.3: YaRN only on the decoupled shared key, s = 40, α = 1, β = 32; 2 × 1000 steps, 32K with batch size 1920, 128K with 480, learning rate 7.3×10⁻⁶; no compute-saving claim.
+  - Qwen3-8B card: 32,768 native, the shown JSON block, validated to 131,072, factor 2.0 for 65,536.
+- **transformers 5.5.4 source (site-packages).**
+  - YaRN: floor/ceil index ramp `find_correction_range`, clipped to [0, dim−1], ramp over `dim//2`.
+  - `attention_factor`: from `get_mscale`, or the mscale/mscale_all_dim ratio (1 for DeepSeek-V3), and 1.0 when set.
+  - Llama rotary module multiplies cos and sin by `attention_scaling`.
+  - DeepSeek-V3 attention multiplies `self.scaling` by mscale².
+  - llama3 rule; dynamic formula `b·(f·l/L−(f−1))^{d/(d−2)}`.
+  - Llama attention rotates k before `past_key_values.update`.
+  - longrope short/long switch and √(1+ln s/ln L).
+  - `ROPE_INIT_FUNCTIONS` has exactly linear, dynamic, yarn, longrope, llama3 and proportional.
+- **Programmes.** Rerun offline (HF_*_OFFLINE=1, copies in scratch, `python -B`; Python 3.12.8, NumPy 2.4.4, torch 2.6.0, transformers 5.5.4). Both stdout files are byte-identical to the saved outputs (cmp), CRLF included. stderr is the single `original_max_position_embeddings` warning the page mentions. The library ramp differs from the paper's by 0.3442 at pair 8. The served `dist-review243/learn-code` output matches.
+- **Labs' JS models compared with Python.** The `context-extension-models.js` multipliers at s = 8 match the output table to 4 decimals for all 16 pairs and five rules. The attention rows match (0.0515/11.018, 0.3286/8.210, 0.0067/14.270, 0.0577/13.387). Dynamic bases 15,411 and 20,946.
+- **Numbers recomputed.** Base 91,895.9; pair 12: 0.1895, 5.28, 0.988 versus 0.652 turns, overshooting pairs 12–14 at 32,760 (lab list `base:12,13,14`); 1.207944 and 1.459129; ratios 0.131, 1.119 and 6.379; (2.061−1)/31 = 0.034 → 0.155; wrong-width example 0.753 versus 0.000115.
+- **Practice.** Every solution read.
+  - Task 1: 4^(48/46) = 4.2485, base 42,485.1.
+  - Task 2: all turn counts; paper multipliers 0.5357/0.2774/0.1576/0.1020; library indices 2.121/6.636 → 2 and 7, giving 0.8167/0.6333/0.45/0.2667.
+  - Task 3: 1.29957 and 1.68889.
+  - Task 4: 196,608 B, 6 GiB and 24 GiB.
+  - Task 5: 14,829.9.
+- **Leak check.** 38 answer strings were checked against the body outside practice, figure and lab source, both programmes, outputs, README and provenance, and every printed lab value. The lab values cover the multiplier readout for s = 2–64, every dial label for four rules, every temperature state, and every unseen list over all 32,761 distances × 4 rules. No hits. The near miss: base change at s = 16 for pair 10 prints 0.1575, not 0.1576.
+- **Browser checks.** Edge, real 32 px default font at 390/768/1280 and 16 px at 390/1280, direct load.
+  - Layout: page overflow 0; only `pre` blocks scroll; no `.lesson-math-display` or inner KaTeX display scrolls (11 displays); no KaTeX errors; no raw notation outside code; no undefined/null/NaN/Infinity; no mid-word splits in prose, readouts, buttons or keys; no console errors.
+  - Labels: smallest SVG label 13.46 px at 390/32 and 24 px at 768/1280 with 32 px. No label outside its drawing, overlapping another or crossed by a line, path, circle or later-drawn fill, on the page and over 32 angle states (4 rules × 8 distances), all 63 factor values and all 8 key counts, at every layout.
+  - Largest control-to-changed-element gap: 454 px at 390/32 (limit 844), 254 at 768 and 1280, 127 and 97 at 16 px.
+  - I looked at every drawing and lab screenshot, including 1280 with 16 px, where all are styled. CSS braces are balanced (topic 33/33, lesson-flow 31/31, built 33/33).
+- **Other checks.**
+  - `find-jsx-comma-text.mjs` clean on all four .jsx files; no JSX line-break run-ons.
+  - Process-word scan: only plain meanings (`original_max_position_embeddings`, "the authors", "new base").
+  - Code blocks carry learner file names; no example-NN.
+  - Required sections are present (practice with hints and solutions, further learning, references, recap and next step), and the earlier lessons are linked.
+
+Evidence: scratchpad `closure/cwe/` (`check.cjs`, `check-32-390.json`, `check-32-768_1280.json`, `check-16-390_1280.json`, `model.mjs`, `run/` reruns, `shots/f{16,32}-{390,768,1280}-*.png`; the 390/32 shots have the site header over the first drawing's top line, which the 16 px shots show clean).
+
+Round 2 scope: blocking items 1–4 and regressions from their changes; the minors do not block.
+
+## Corrections (round 2, 10 December 2026)
+
+1. **Angle lab "unseen" test.** One definition everywhere: a pair is judged by the angle its needle actually points at (unwrapped angle minus whole turns), since a rotation by one full turn changes nothing. Model, needle, ring, label and readout all use it (`ContextExtensionLabs.jsx`). The lead sentence says the needle drops whole turns. The prose under the lab now says that at 16,000 with no change pairs 13, 14 and 15 are listed, pair 12 has wrapped back into its sector, all four rose pairs are outside just past 4095, and a familiar single angle can still be part of a new combination. The §1 sentence on pair 12 now says the same thing. The base-change (pairs 12–14 at 32,760), PI and YaRN statements are unchanged because no pair wraps there (rechecked).
+2. **Qwen3 quote.** Now the card's exact words, “potentially impacting performance on shorter texts”.
+3. **`Id` break points.** There is no longer a break point after a "." that is followed by a digit. The page scan now also flags a "." | digit line break, and finds none at 390/768/1280 with 32 px or at 390/1280 with 16 px, including `"attention_factor": 1.0` in §4, §5 and practice 3.
+4. **Dynamic-cache drawing.** Segments 2 and 3 are labelled with their range of bases, one per token (10,003–15,411 and 15,414–20,946, from `dynamicBase(p+1)` as in transformers' `max(position_ids)+1`). The prose says each new token's key gets a slightly larger base, and adds that reading a prompt in 2048-position chunks would give one base per segment.
+
+Minors: the LongRoPE track is labelled LLaMA2, and the §6 bullet notes that the paper's Mistral runs start from Mistral's 8K window with different fine-tuning lengths. `NeighbourFigure` keys are now drawn clockwise behind the query, matching `RotaryPairsFigure`.
+
+Re-verified on a fresh build (`dist-fix-ctxext`, port 7177):
+- Page overflow 0 and no scrolling equations.
+- No raw notation, process words or mid-word or "1."|"0" splits.
+- No label, stroke or outside issues on the page drawings or over 165 + 64 + 9 lab states at 390, 768 and 1280 with 32 px.
+- Control gaps: worst 454 px at 390 (viewport 844) and 254 px at 768 and 1280.
+- No console errors.
+- Leak check: 40 answers against 367 lab values, no hits.
+- `find-jsx-comma-text` clean.
+
+`checks.json` and `ledger-row-proposal.json` were regenerated.
+
+
+## Closure recheck (round 2, 10 December 2026)
+
+Server http://localhost:4796, fresh build dist-review246 (build start 09:58:16). All 14 raw-byte SHA-256 hashes in `ledger-row-proposal.json` match the files on disk. Every source is older than the build (newest 05:01:05). The served chunk `context-window-extension-DeehhXD6.js` contains the round-2 text: the exact Qwen3 quote, "one per token", "LongRoPE on LLaMA2:" and the pair-12 wrap sentence. The programmes and outputs are unchanged since round 1 (same hashes), so the round-1 byte-identical reruns still hold.
+
+**Verdict: ACCEPT.**
+
+### Blocking items from round 1
+
+1. **Angle lab, closed.** `AngleLab` now draws and judges the same quantity: the angle mod 2π (`shown`), compared with the trained sector. I recomputed every distance from 0 to 32,760 under all four rules with the page model:
+   - No change: 4096 distances list no pair. Past 4095, pair 15 is always listed, because it never wraps within 32,760. Pair 12 is listed only while it is outside its sector after wrapping.
+   - PI and YaRN list no pair at any distance.
+   - Base change lists at most pairs 12–14, with 12, 13 and 14 at 32,760, since no pair wraps.
+   - At the default (16,000, no change) the list is 13, 14, 15. Pair 12 is at 3.434 rad, inside its 4.095 rad sector, and shows ×1. I looked at this at 390, 768 and 1280 (32 px) and at 1280 (16 px).
+   - The §1 and §1-lab prose match the lab: pair 12 wraps back into a familiar angle, and the combination of sixteen angles is new.
+2. **Qwen3 quote, closed.** The page now says “potentially impacting performance on shorter texts”, the card's exact words.
+3. **Inline "1.0", closed.** `Id` splits on `(?<=[_:/-])|(?<=\.)(?!\d)`. The character-level scan of every inline `code` element finds no “.”|digit break at 390, 768 or 1280 with 32 px, or at 390 and 1280 with 16 px. Other identifier breaks fall only after _ . : / -.
+4. **Dynamic-cache drawing, closed.** Against transformers 5.5.4 (`dynamic_frequency_update` recomputes when `max(position_ids)+1` exceeds the cached length; the key at position p is rotated with seq_len p+1):
+   - Key 4096 gets 10,002.6 and key 6143 gets 15,411.0, so segment 2 runs 10,003–15,411.
+   - Key 6144 gets 15,413.7 and key 8191 gets 20,945.9, so segment 3 runs 15,414–20,946.
+   - The key, the figure's description and the §3 prose agree. The chunked-prompt note (one base per 2048-position chunk) is correct.
+
+### Minors
+
+- The LongRoPE track is labelled LLaMA2, and the §6 bullet notes Mistral's 8K start: closed.
+- `NeighbourFigure` keys and arc are now clockwise behind the query, matching `RotaryPairsFigure` (looked at 390 and 768): closed.
+
+### Regression checks
+
+All on a direct load in Edge.
+
+- **32 px default font at 390, 768 and 1280:**
+  - Page overflow 0; only `pre` scrolls; no display maths scrolls (inner element measured).
+  - No KaTeX errors, raw notation, undefined/null/NaN/Infinity or console errors.
+  - Smallest SVG label 13.46 px at 390 and 24 px at 768 and 1280.
+  - No label outside its drawing, overlapping another or crossed by a stroke or later fill. This holds on the page and over 32 angle-lab states (4 rules × 8 distances), all 63 factor values and all 8 key counts at each width.
+  - Worst control-to-changed-element gap: 454 px at 390 (limit 844) and 254 px at 768 and 1280.
+- **16 px default font at 390 and 1280:**
+  - Page checks are clean: overflow 0, no splits, minimum SVG label 13 px.
+  - I looked at the drawings and labs; all are styled.
+  - Coverage limit: my 16 px lab-state sweep hung on the shared server and I stopped my own job. The 16 px sweep was not repeated, and the 32 px sweeps cover the same code at all three widths.
+- **Practice leak check, redone for the new unseen rule:** every reachable list contains only pair numbers 12–15, so there are no hits. Practice answers are unchanged.
+
+### Minor, not blocking (shared component, not this lesson's change)
+
+- `RemoteCodeBlock` loads code only when it scrolls into view. While it is still loading, its placeholder title (“Output of transformers_bridge.py”) wraps mid-name as “transformers_bridg|e.py” at 390/32. It loaded normally once scrolled into view, and all four programme files serve 200. The coordinator may want break points in that shared placeholder title.
+
+Evidence: scratchpad `closure/cwe/r2/` (`check.cjs`, `check-32-390_768_1280.json`, `check-16-390_1280.json` (page checks), `split.cjs`, `pend.cjs`, `shots/`).

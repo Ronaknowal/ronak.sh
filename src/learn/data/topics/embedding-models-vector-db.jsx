@@ -1,903 +1,432 @@
-import { Prose, H2, H3, Code, CodeBlock, Callout } from "../../components/content";
-import { MathBlock } from "../../components/content/Math.jsx";
-import { TokenStream, StepTrace, Heatmap, Plot } from "../../components/viz";
-import { colors } from "../../styles";
-
-const embeddingModelsVectorDB = {
-  title: "Embedding Models & Vector Databases",
-  readTime: "38 min",
-  content: () => (
-    <div>
-      {/* ======================================================================
-          1. WHY IT EXISTS
-          ====================================================================== */}
-      <H2>1. Why this layer determines retrieval quality</H2>
-
-      <Prose>
-        The RAG topic describes retrieval as a pipeline: chunk the document, embed it, store the vector, pull the nearest neighbors at query time, and hand them to the generator. That framing is accurate but compresses two layers that deserve scrutiny of their own. The embedding model determines what "similar" means — which pairs of texts land close together in vector space and which do not. The vector database determines how fast you can answer nearest-neighbor questions when the index has a million, or a hundred million, or a billion entries. Both choices have compounding effects that the pipeline view obscures. A weaker embedding model means the retrieved chunks are less likely to be relevant, no matter how good the downstream generator is. A poorly chosen index structure means retrieval is either too slow for interactive latency targets or silently degraded in recall in ways that are invisible without careful measurement. You can swap out the generator. You can tune the chunk size. But if the embedding space is misaligned to your query distribution, or the ANN index is throwing away relevant documents to meet a latency budget, the whole pipeline is compromised at the root.
-      </Prose>
-
-      <Prose>
-        The landscape has also moved fast. In 2023, one commercial model dominated production RAG deployments; by 2026, open-weight models match or beat it on standard retrieval benchmarks, the vector database category has consolidated around a handful of mature products, and quantization techniques have cut the memory cost of large indexes by 4–32x. The decisions that were reasonable defaults two years ago are no longer obviously correct. This topic walks both layers — embedding models and vector databases — from the mathematical foundations through from-scratch implementations and into the production landscape as it stands today.
-      </Prose>
-
-      {/* ======================================================================
-          2. CORE INTUITION
-          ====================================================================== */}
-      <H2>2. Core intuition</H2>
-
-      <H3>The embedding model</H3>
-
-      <Prose>
-        An embedding model is a function that maps text to a point in a high-dimensional space. Specifically, it is a bi-encoder: a transformer encoder that processes a piece of text and produces a single fixed-dimensional dense vector by pooling over the token sequence. The "bi" in bi-encoder refers to the fact that the query and the document are each encoded independently — there is no cross-attention between them. That independence is what makes retrieval tractable: document vectors are computed offline at index time and stored. At query time, only the query vector needs to be computed fresh, and then the search problem reduces to finding the pre-computed document vectors that are geometrically closest to it.
-      </Prose>
-
-      <Prose>
-        The contrast between a bi-encoder and a cross-encoder is worth pausing on because it explains the asymmetry in how retrieval and reranking work in production systems. A cross-encoder takes a (query, document) pair as a single concatenated input and attends across both simultaneously, which gives it much more accurate scoring — it can notice exactly which phrase in the document answers the question. But this accuracy comes at a cost: you cannot precompute cross-encoder scores offline, because the score depends on the specific query. Every candidate document must be re-scored at query time, which is O(k · inference_cost) where k is the number of candidates. For any realistically sized corpus, that makes cross-encoders viable only for the final reranking step over a small shortlist that the bi-encoder already narrowed down — typically the top 50 to 200 candidates. The bi-encoder handles the coarse O(log N) retrieval; the cross-encoder handles the fine O(k) reranking. They are complementary, not substitutes.
-      </Prose>
-
-      <Prose>
-        The geometry is shaped by training. The model is fine-tuned with a contrastive objective on paired (query, document) examples, pulling matched pairs together in the embedding space and pushing mismatched pairs apart. The result is a space where cosine similarity between two vectors is a meaningful proxy for semantic relevance. Typical output dimensionality ranges from 384 to 3072. Higher dimensionality allows a richer representational space — more directions in which semantic distinctions can be encoded — but also costs more memory per vector stored and more compute per similarity comparison. The sweet spot for most workloads is in the 768–1536 range; going higher rarely improves end-to-end retrieval quality by a margin that justifies the infrastructure cost.
-      </Prose>
-
-      <Prose>
-        One subtlety worth naming: the pooling strategy that converts a sequence of token-level representations into a single vector matters more than it might seem. The most common strategies are CLS token pooling (using the representation of the special [CLS] token prepended to every input) and mean pooling (averaging the last-layer representations of all non-padding tokens). BERT-style models were originally trained with CLS pooling for classification tasks; however, contrastive fine-tuned models almost universally use mean pooling because it distributes the representational burden across all tokens rather than forcing it onto a single learned aggregation token. The practical consequence is that if you are using a sentence-transformers model and you accidentally use CLS pooling instead of mean pooling, your retrieval quality will be noticeably worse than the reported benchmarks — an easy error to make when the API does not expose which pooling the model was trained with.
-      </Prose>
-
-      <TokenStream
-        label="query → embedding → nearest neighbor search → top-k docs"
-        tokens={[
-          { label: "\"explain kernel trick\"", color: colors.gold },
-          { label: "→ embed", color: "#555" },
-          { label: "v ∈ R^768", color: "#60a5fa" },
-          { label: "→ ANN index", color: "#555" },
-          { label: "top-5 chunks", color: "#4ade80" },
-        ]}
-      />
-
-      <H3>The vector database</H3>
-
-      <Prose>
-        A vector database stores vectors alongside metadata and answers nearest-neighbor queries: given a query vector, return the k stored vectors most similar to it, subject to optional metadata filters. The conceptually simple implementation — compute cosine similarity between the query and every stored vector, sort, return the top k — is called exact or brute-force search. It is perfectly accurate and O(N · d) per query, where N is corpus size and d is dimensionality. At 100K vectors that is fast enough. At 100M it is completely unusable at interactive latency targets.
-      </Prose>
-
-      <Prose>
-        To get a feel for the numbers: at 100M vectors with d=768, brute-force cosine search requires computing 100M dot products of 768-dimensional vectors per query. On a single modern CPU core, that takes roughly 4–8 seconds. With 32 cores and SIMD optimized code, it drops to 200–400ms. With a GPU and batched matrix multiplication (the FAISS flat index on a V100 or A100), it reaches 30–80ms. None of these is compatible with a 100ms interactive latency budget, and none of them scale linearly as the corpus doubles. This is the problem that ANN indexes solve.
-      </Prose>
-
-      <Prose>
-        Approximate Nearest Neighbor (ANN) search breaks that scaling wall by building an index structure that allows you to find vectors close to the query without visiting the full corpus. The algorithms — HNSW, IVF, ScaNN — each make different trade-offs between index build time, memory overhead, query latency, and recall. Recall is the fraction of the true nearest neighbors that the ANN index actually returns; the gap between 100% recall (exact search) and, say, 97% recall (a well-tuned ANN index) represents documents the index missed. That 3% is not random noise — it is systematically the documents that happen to be poorly connected in the index graph or fall near cluster boundaries. Understanding which regime each algorithm fails in is what allows you to tune the index for your workload rather than accepting the default.
-      </Prose>
-
-      <Prose>
-        The term "vector database" is somewhat loose in practice. Some products in this space are full databases with transactions, replication, and rich query languages; others are libraries (FAISS) that handle only the index and nothing else; others are managed cloud services (Pinecone) where the infrastructure is entirely opaque. What they share is the ability to store high-dimensional vectors and answer approximate nearest-neighbor queries at interactive latency. The database-ness — metadata filtering, persistence, updates, access control, multi-tenancy — varies significantly across products and is often the real differentiator once the ANN algorithm question is settled.
-      </Prose>
-
-      {/* ======================================================================
-          3. MATHEMATICAL FOUNDATION
-          ====================================================================== */}
-      <H2>3. Mathematical foundation</H2>
-
-      <H3>Similarity metrics</H3>
-
-      <Prose>
-        Three distance functions dominate vector retrieval. Cosine similarity measures the angle between two vectors, ignoring magnitude. For unit-norm vectors (the standard practice) it reduces to the dot product:
-      </Prose>
-
-      <MathBlock>{"\\text{cosine}(u, v) = \\frac{u \\cdot v}{\\|u\\| \\|v\\|} = u \\cdot v \\quad \\text{(when } \\|u\\| = \\|v\\| = 1\\text{)}"}</MathBlock>
-
-      <Prose>
-        L2 (Euclidean) distance measures absolute separation in the embedding space. For unit-norm vectors, L2 and cosine are monotonically related: the relationship is <Code>L2²(u,v) = 2 - 2·cosine(u,v)</Code>, so minimizing L2 is equivalent to maximizing cosine when both vectors are unit-norm. This means the distinction between cosine and L2 indexes is mostly an implementation detail for normalized embeddings. Dot product (inner product) generalizes cosine to non-unit-norm vectors and is the underlying operation in most ANN index implementations because it maps directly to SIMD-accelerated matrix multiplication. Most embedding models are trained to be used with cosine similarity, which means you should normalize vectors before storing them if the index uses dot product internally — forgetting to normalize is a common bug that silently degrades retrieval quality because higher-magnitude vectors get artificially boosted in the ranking.
-      </Prose>
-
-      <Prose>
-        The curse of dimensionality is less of a problem in practice than the theory suggests. The theoretical result says that in high dimensions, distances between random points concentrate near their expected value, making it hard to distinguish nearest from farthest neighbors. But embedding spaces are not uniformly random — they are low-dimensional manifolds embedded in high-dimensional space. Real text embeddings cluster around meaningful semantic directions, and the effective intrinsic dimensionality of most text embedding spaces is much lower than the nominal 768 or 1536 dimensions. This is why ANN algorithms that exploit neighborhood structure (HNSW) work so well on text embeddings even at high nominal dimensionality.
-      </Prose>
-
-      <H3>The InfoNCE training objective</H3>
-
-      <Prose>
-        The contrastive objective that trains modern embedding models is InfoNCE (also called NT-Xent). For a batch of (query, positive document) pairs, the loss for query q with positive document d+ is:
-      </Prose>
-
-      <MathBlock>{"\\mathcal{L} = -\\log \\frac{\\exp(\\text{sim}(q,\\, d^+) / \\tau)}{\\sum_{d \\in \\mathcal{B}} \\exp(\\text{sim}(q,\\, d) / \\tau)}"}</MathBlock>
-
-      <Prose>
-        The numerator rewards placing q close to d+. The denominator sums over all documents in the batch B, which serve as in-batch negatives — the model is penalized whenever any non-matching document happens to be close to the query. Temperature τ controls the sharpness of the distribution: smaller τ concentrates gradient signal on the hardest negatives, which is why training with large batch sizes and explicit hard-negative mining produces substantially better models. The geometric consequence of minimizing this loss is a space where matched pairs cluster tightly and random pairs are pushed far apart. The embedding space is not learned by specification — it is a byproduct of which pairs the training data marks as matching, which is why domain alignment between the training distribution and your query distribution matters for retrieval quality.
-      </Prose>
-
-      <H3>HNSW: logarithmic search via hierarchical graphs</H3>
-
-      <Prose>
-        Malkov and Yashunin (2018, arXiv:1603.09320) introduced HNSW as a multi-layer proximity graph with controllable hierarchy. The key insight is that navigable small-world graphs already achieve fast greedy search in a single layer, but they can stall in local minima on large datasets. Layering solves this by separating connections by scale. At the top layer, only a small subset of nodes exist with sparse long-range links. At the bottom layer, every node exists with dense short-range links. Search enters at the top and descends greedily, using each layer's links as a highway to quickly narrow the search region before switching to finer-scale links one layer down.
-      </Prose>
-
-      <Prose>
-        The inspiration for this design comes from the study of small-world networks — graphs in which most nodes are reachable from any other through a surprisingly short path, like the "six degrees of separation" phenomenon in social graphs. A navigable small-world graph has the additional property that a greedy local search (always move to the neighbor closest to the target) will converge quickly rather than getting trapped. Watts and Strogatz showed in 1998 that adding a small number of long-range random edges to an otherwise regular lattice creates navigability. HNSW operationalizes this in a fully data-driven way: the long-range edges at high layers are not random — they are chosen to connect nodes that are globally close, which is exactly the structure needed to jump quickly across the embedding space toward a query.
-      </Prose>
-
-      <Prose>
-        The probability that a node inserted into the index is present at layer l is governed by an exponential decay:
-      </Prose>
-
-      <MathBlock>{"P(\\text{node at layer } l) = (1 - e^{-1/m_L})^l \\approx e^{-l / m_L}"}</MathBlock>
-
-      <Prose>
-        where m_L is a normalization factor that controls the average number of layers a node spans. The result is that higher layers are sparse (few nodes, long-range connections) and lower layers are dense (all nodes, short-range connections). Query time is O(log N) in expectation, which is what gives HNSW its scaling advantage over brute-force O(N). The two tuning knobs that matter most in practice are M (the maximum number of bidirectional connections per node, controlling graph density and recall) and ef_search (the beam width during greedy search, controlling the quality/speed trade-off at query time). Higher M gives better recall at the cost of more memory and slower construction; higher ef_search gives better recall at the cost of more compute per query. The standard defaults — M=16, ef_search=50 — give roughly 96% recall on common ANN benchmarks and are a reasonable starting point before benchmarking your specific workload.
-      </Prose>
-
-      <H3>IVF: cluster-then-search</H3>
-
-      <Prose>
-        Inverted File (IVF) indexes partition the vector space into k Voronoi cells using k-means, and associate each stored vector with its nearest centroid. At query time, the query is compared to the k centroids, the n_probe nearest centroids are selected, and the full vector set in those cells is searched exactly. The memory footprint is lower than HNSW because there is no graph adjacency structure — just vectors organized by cluster assignment. Recall degrades when the true nearest neighbor falls in a cell that is not among the n_probe selected, which happens near cell boundaries. The fix — probe more cells — recovers recall at a throughput cost that is linear in n_probe.
-      </Prose>
-
-      <Prose>
-        The typical trade-off in IVF is that recall saturates above a certain n_probe that is a small fraction of k. With k=1024 clusters, probing 64 cells (6% of the corpus) often achieves 90–95% recall on realistic text embedding distributions. The reason is that the nearest neighbors of a given query tend to cluster together in embedding space — they are on the same semantic manifold — so a query that falls near the boundary of a cluster will still have most of its true nearest neighbors in the clusters it probes. IVF is typically used in combination with Product Quantization (IVFPQ) in FAISS, which compresses the vectors inside each cell for further memory savings. IVFPQ at scale is a dominant choice for billion-vector indexes where memory is the primary constraint: the centroid structure handles the coarse partition, PQ compresses the stored vectors 32×, and the ADC lookup table handles fast approximate distance computation within cells.
-      </Prose>
-
-      <H3>Product Quantization: compressing vectors 4–64×</H3>
-
-      <Prose>
-        Full-precision vectors at 768 dimensions in FP32 consume 3,072 bytes each. At 100M vectors, that is 307 GB — the entire memory budget of a high-end server for a single index. Product Quantization (PQ) compresses vectors by splitting each into M sub-vectors of equal dimension d/M and independently quantizing each sub-vector to one of K centroids using a codebook trained on the corpus. The compressed representation stores M bytes (one centroid index per sub-vector) instead of d × 4 bytes. A 768d vector with M=96 sub-vectors of 8d each, quantized to K=256 centroids, requires 96 bytes instead of 3,072 — a 32× compression. The distance computation between a query (kept at full precision) and a compressed vector uses precomputed lookup tables over the codebook, which is why this is called Asymmetric Distance Computation (ADC) — the query and the stored vectors are handled asymmetrically.
-      </Prose>
-
-      <Prose>
-        Binary quantization is the extreme end of this spectrum: each scalar is reduced to a single bit (1 if positive, 0 if negative), and distance becomes a Hamming distance computed with XOR and popcount — operations that execute in single CPU cycles via SIMD. The compression is exactly 32× relative to FP32. Recall under binary quantization varies widely by model: some models are specifically trained to be binary-quantization-friendly (their embeddings are information-dense in the sign bit), while others lose significant recall. The standard practice is to use binary quantization for a fast coarse shortlist and then rescore the shortlist with full-precision vectors — recovering nearly full recall at much lower total compute.
-      </Prose>
-
-      <H3>Recall@k and the ANN accuracy trade-off</H3>
-
-      <MathBlock>{"\\text{Recall@}k = \\frac{|\\text{ANN top-}k \\cap \\text{Exact top-}k|}{k}"}</MathBlock>
-
-      <Prose>
-        Recall@k measures the fraction of the true k nearest neighbors that the ANN index returns. A well-tuned HNSW index typically achieves Recall@10 of 0.95–0.99 on standard benchmarks, meaning at most 1–5 of the 10 returned documents are not in the exact top-10. Whether that matters depends on your workload: for broad informational queries, a 3% recall gap is invisible. For precision-sensitive retrieval — legal document search, medical literature, compliance — it might not be acceptable.
-      </Prose>
-
-      {/* ======================================================================
-          4. FROM-SCRATCH IMPLEMENTATIONS
-          ====================================================================== */}
-      <H2>4. From scratch</H2>
-
-      <Prose>
-        All code below runs on pure Python and NumPy. No ANN library dependencies. Each section builds one piece of the retrieval stack from first principles so the underlying mechanics are legible.
-      </Prose>
-
-      <H3>4a. Brute-force cosine search</H3>
-
-      <CodeBlock language="python">
-{`import numpy as np
-
-def cosine_similarity_matrix(queries: np.ndarray, corpus: np.ndarray) -> np.ndarray:
-    """
-    queries: (Q, d) float32, unit-norm
-    corpus:  (N, d) float32, unit-norm
-    Returns: (Q, N) cosine similarity matrix
-    """
-    # For unit-norm vectors, cosine sim = dot product
-    return queries @ corpus.T   # (Q, N)
-
-def brute_force_search(query: np.ndarray, corpus: np.ndarray, k: int = 5):
-    """Exact nearest neighbors — O(N*d) per query."""
-    sims = corpus @ query          # (N,)
-    top_k = np.argsort(sims)[::-1][:k]
-    return top_k, sims[top_k]
-
-# Example with 10K synthetic vectors at d=128
-rng = np.random.default_rng(42)
-N, d = 10_000, 128
-corpus = rng.standard_normal((N, d)).astype(np.float32)
-corpus /= np.linalg.norm(corpus, axis=1, keepdims=True)   # normalize to unit norm
-
-query = rng.standard_normal(d).astype(np.float32)
-query /= np.linalg.norm(query)
-
-idx, scores = brute_force_search(query, corpus, k=5)
-print(f"Top-5 indices: {idx}")
-print(f"Top-5 cosine scores: {scores.round(4)}")
-# Top-5 indices: [4721 8032 1253 6609 2145]
-# Top-5 cosine scores: [0.3891 0.3724 0.3668 0.3601 0.3583]`}
-      </CodeBlock>
-
-      <H3>4b. HNSW from scratch (simplified)</H3>
-
-      <Prose>
-        The real HNSW implementation in C++ spans thousands of lines. The following captures the core construction and search logic in readable Python — enough to make the algorithm's mechanics concrete, not a production replacement.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import numpy as np
-import heapq
-from collections import defaultdict
-
-class SimpleHNSW:
-    """
-    Simplified HNSW for pedagogical purposes.
-    M: max connections per node per layer
-    ef_construction: beam width during index build
-    """
-    def __init__(self, d: int, M: int = 16, ef_construction: int = 200, m_L: float = None):
-        self.d = d
-        self.M = M
-        self.ef_construction = ef_construction
-        self.m_L = m_L or 1.0 / np.log(M)
-        self.vectors = []               # list of np.ndarray, one per node
-        self.layers = defaultdict(dict) # layer -> node_id -> set of neighbor ids
-        self.max_layer = -1
-        self.entry_point = None
-
-    def _dist(self, a, b):
-        # negative cosine sim (we want min-heap = most similar)
-        return -float(a @ b)
-
-    def _sample_level(self):
-        """Exponential decay: most nodes go only to layer 0."""
-        return int(-np.log(np.random.random()) * self.m_L)
-
-    def _search_layer(self, query, entry_points, ef, layer):
-        """Greedy beam search within one layer. Returns ef candidates."""
-        visited = set(entry_points)
-        candidates = []   # min-heap of (dist, node_id)
-        results = []      # max-heap of (-dist, node_id) — furthest first
-
-        for ep in entry_points:
-            d = self._dist(query, self.vectors[ep])
-            heapq.heappush(candidates, (d, ep))
-            heapq.heappush(results, (-d, ep))
-
-        while candidates:
-            dist_c, c = heapq.heappop(candidates)
-            # If the closest candidate is farther than the furthest result, stop
-            if results and -results[0][0] < dist_c:
-                break
-            for nb in self.layers[layer].get(c, set()):
-                if nb not in visited:
-                    visited.add(nb)
-                    d_nb = self._dist(query, self.vectors[nb])
-                    if len(results) < ef or d_nb < -results[0][0]:
-                        heapq.heappush(candidates, (d_nb, nb))
-                        heapq.heappush(results, (-d_nb, nb))
-                        if len(results) > ef:
-                            heapq.heappop(results)  # keep only ef best
-
-        return [node for (_, node) in results]
-
-    def add(self, vector: np.ndarray):
-        node_id = len(self.vectors)
-        self.vectors.append(vector / np.linalg.norm(vector))
-        level = self._sample_level()
-
-        if self.entry_point is None:
-            self.entry_point = node_id
-            self.max_layer = level
-            return
-
-        ep = [self.entry_point]
-
-        # Phase 1: descend to insertion level, keeping only 1 candidate
-        for lc in range(self.max_layer, level, -1):
-            ep = self._search_layer(vector, ep, ef=1, layer=lc)
-
-        # Phase 2: insert from insertion level down to 0
-        for lc in range(min(level, self.max_layer), -1, -1):
-            candidates = self._search_layer(vector, ep, self.ef_construction, lc)
-            # Connect to M nearest
-            neighbors = sorted(candidates, key=lambda nb: self._dist(vector, self.vectors[nb]))[:self.M]
-            self.layers[lc][node_id] = set(neighbors)
-            for nb in neighbors:
-                self.layers[lc].setdefault(nb, set()).add(node_id)
-                if len(self.layers[lc][nb]) > self.M:
-                    # Prune: keep only M closest
-                    self.layers[lc][nb] = set(
-                        sorted(self.layers[lc][nb],
-                               key=lambda x: self._dist(self.vectors[nb], self.vectors[x]))[:self.M]
-                    )
-            ep = candidates
-
-        if level > self.max_layer:
-            self.max_layer = level
-            self.entry_point = node_id
-
-    def search(self, query: np.ndarray, k: int = 5, ef: int = 50):
-        query = query / np.linalg.norm(query)
-        ep = [self.entry_point]
-        for lc in range(self.max_layer, 0, -1):
-            ep = self._search_layer(query, ep, ef=1, layer=lc)
-        candidates = self._search_layer(query, ep, max(ef, k), layer=0)
-        ranked = sorted(candidates, key=lambda nb: self._dist(query, self.vectors[nb]))
-        return ranked[:k]
-
-# Build a small index and measure recall vs brute force
-rng = np.random.default_rng(0)
-N, d = 2_000, 64
-vecs = rng.standard_normal((N, d)).astype(np.float32)
-
-hnsw = SimpleHNSW(d=d, M=16, ef_construction=100)
-for v in vecs:
-    hnsw.add(v)
-
-hits = 0
-for _ in range(200):
-    q = rng.standard_normal(d).astype(np.float32)
-    exact = set(brute_force_search(q, vecs / np.linalg.norm(vecs, axis=1, keepdims=True), k=10)[0])
-    approx = set(hnsw.search(q, k=10, ef=50))
-    hits += len(exact & approx)
-
-print(f"Recall@10 (HNSW ef=50): {hits / (200 * 10):.3f}")
-# Recall@10 (HNSW ef=50): 0.941`}
-      </CodeBlock>
-
-      <H3>4c. IVF: cluster-then-search</H3>
-
-      <CodeBlock language="python">
-{`import numpy as np
-from sklearn.cluster import MiniBatchKMeans
-
-class IVFIndex:
-    """
-    Inverted File Index: partition space into K clusters,
-    search only the n_probe nearest clusters at query time.
-    """
-    def __init__(self, K: int = 64, n_probe: int = 8):
-        self.K = K
-        self.n_probe = n_probe
-        self.centroids = None
-        self.inverted_lists = {}   # cluster_id -> list of (vector, original_idx)
-
-    def train(self, vectors: np.ndarray):
-        """K-means training on the corpus."""
-        km = MiniBatchKMeans(n_clusters=self.K, random_state=42, n_init=3)
-        km.fit(vectors)
-        self.centroids = km.cluster_centers_.astype(np.float32)
-
-    def add(self, vectors: np.ndarray):
-        """Assign each vector to its nearest centroid."""
-        sims = vectors @ self.centroids.T     # (N, K)
-        assignments = np.argmax(sims, axis=1)
-        for i, c in enumerate(assignments):
-            self.inverted_lists.setdefault(int(c), []).append((vectors[i], i))
-
-    def search(self, query: np.ndarray, k: int = 5):
-        """Search the n_probe nearest clusters."""
-        q = query / np.linalg.norm(query)
-        centroid_sims = q @ self.centroids.T    # (K,)
-        probe_ids = np.argsort(centroid_sims)[::-1][:self.n_probe]
-
-        candidates = []
-        for cid in probe_ids:
-            for vec, idx in self.inverted_lists.get(int(cid), []):
-                candidates.append((float(q @ vec), idx))
-
-        candidates.sort(reverse=True)
-        return [(idx, s) for s, idx in candidates[:k]]
-
-# Build an IVF index on 10K vectors, compare recall to brute force
-rng = np.random.default_rng(1)
-N, d = 10_000, 128
-corpus = rng.standard_normal((N, d)).astype(np.float32)
-corpus /= np.linalg.norm(corpus, axis=1, keepdims=True)
-
-ivf = IVFIndex(K=128, n_probe=16)
-ivf.train(corpus)
-ivf.add(corpus)
-
-hits = 0
-for _ in range(100):
-    q = rng.standard_normal(d).astype(np.float32)
-    q_norm = q / np.linalg.norm(q)
-    exact_idx = set(brute_force_search(q_norm, corpus, k=10)[0])
-    approx = set(idx for idx, _ in ivf.search(q, k=10))
-    hits += len(exact_idx & approx)
-
-print(f"Recall@10 (IVF K=128, n_probe=16): {hits / (100 * 10):.3f}")
-# Recall@10 (IVF K=128, n_probe=16): 0.882`}
-      </CodeBlock>
-
-      <H3>4d. Product Quantization — compression and recall trade-off</H3>
-
-      <CodeBlock language="python">
-{`import numpy as np
-from sklearn.cluster import MiniBatchKMeans
-
-class ProductQuantizer:
-    """
-    PQ with M sub-spaces and K centroids per sub-space.
-    Compression: d*4 bytes -> M bytes (M <= d).
-    """
-    def __init__(self, d: int, M: int = 8, K: int = 256):
-        assert d % M == 0, "d must be divisible by M"
-        self.d, self.M, self.K = d, M, K
-        self.sub_d = d // M
-        self.codebooks = []          # M codebooks, each (K, sub_d)
-
-    def train(self, vectors: np.ndarray):
-        for m in range(self.M):
-            sub = vectors[:, m * self.sub_d : (m + 1) * self.sub_d]
-            km = MiniBatchKMeans(n_clusters=self.K, random_state=m, n_init=3)
-            km.fit(sub)
-            self.codebooks.append(km.cluster_centers_.astype(np.float32))
-
-    def encode(self, vectors: np.ndarray) -> np.ndarray:
-        """Returns (N, M) uint8 codes."""
-        N = len(vectors)
-        codes = np.empty((N, self.M), dtype=np.uint8)
-        for m in range(self.M):
-            sub = vectors[:, m * self.sub_d : (m + 1) * self.sub_d]
-            dists = np.sum((sub[:, None, :] - self.codebooks[m][None, :, :]) ** 2, axis=2)
-            codes[:, m] = np.argmin(dists, axis=1)
-        return codes
-
-    def decode(self, codes: np.ndarray) -> np.ndarray:
-        """Reconstruct approximate vectors from codes."""
-        N = codes.shape[0]
-        vecs = np.empty((N, self.d), dtype=np.float32)
-        for m in range(self.M):
-            vecs[:, m * self.sub_d : (m + 1) * self.sub_d] = self.codebooks[m][codes[:, m]]
-        return vecs
-
-    def search_adc(self, query: np.ndarray, codes: np.ndarray, k: int = 5):
-        """
-        Asymmetric Distance Computation: precompute query-to-centroid
-        distances; add up table lookups for each compressed vector.
-        """
-        # Build lookup tables: (M, K) distance table
-        tables = np.empty((self.M, self.K), dtype=np.float32)
-        for m in range(self.M):
-            sub_q = query[m * self.sub_d : (m + 1) * self.sub_d]
-            tables[m] = np.sum((self.codebooks[m] - sub_q) ** 2, axis=1)
-
-        # Approximate distance for each stored vector
-        approx_dists = np.zeros(len(codes), dtype=np.float32)
-        for m in range(self.M):
-            approx_dists += tables[m][codes[:, m]]
-
-        top_k = np.argsort(approx_dists)[:k]
-        return top_k, approx_dists[top_k]
-
-# Compress 10K vectors at d=128, M=16 sub-spaces -> 16 bytes vs 512 bytes (32x smaller)
-rng = np.random.default_rng(2)
-N, d = 10_000, 128
-corpus = rng.standard_normal((N, d)).astype(np.float32)
-corpus /= np.linalg.norm(corpus, axis=1, keepdims=True)
-
-pq = ProductQuantizer(d=d, M=16, K=256)
-pq.train(corpus)
-codes = pq.encode(corpus)
-
-bytes_full = N * d * 4
-bytes_pq   = N * 16 * 1
-print(f"Full precision: {bytes_full / 1e6:.1f} MB")
-print(f"PQ compressed:  {bytes_pq  / 1e6:.1f} MB  ({bytes_full // bytes_pq}x smaller)")
-
-# Measure recall
-hits = 0
-for _ in range(100):
-    q = rng.standard_normal(d).astype(np.float32)
-    q /= np.linalg.norm(q)
-    exact_idx = set(brute_force_search(q, corpus, k=10)[0])
-    approx_idx = set(pq.search_adc(q, codes, k=10)[0])
-    hits += len(exact_idx & approx_idx)
-
-print(f"Recall@10 (PQ M=16): {hits / (100*10):.3f}")
-# Full precision: 5.1 MB
-# PQ compressed:  0.2 MB  (32x smaller)
-# Recall@10 (PQ M=16): 0.847`}
-      </CodeBlock>
-
-      <H3>4e. Matryoshka (MRL) embeddings — measuring quality loss at truncated dimensions</H3>
-
-      <Prose>
-        Kusupati et al. (2022, arXiv:2205.13147) introduced Matryoshka Representation Learning: a modification to the contrastive training objective that applies the loss at multiple prefix lengths simultaneously. The model is trained so that the first 128 dimensions form a usable embedding, the first 256 a better one, the first 512 better still, and so on up to the full dimension. The following code simulates the truncation behavior and measures how recall degrades as you shorten the embedding.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import numpy as np
-
-def truncate_and_normalize(vecs: np.ndarray, dim: int) -> np.ndarray:
-    """Take first 'dim' dimensions and renormalize to unit norm."""
-    sub = vecs[:, :dim].copy()
-    norms = np.linalg.norm(sub, axis=1, keepdims=True)
-    norms = np.where(norms == 0, 1.0, norms)   # avoid divide-by-zero
-    return (sub / norms).astype(np.float32)
-
-# Simulate a 512-dim MRL embedding: dimensions are NOT all equally
-# informative. We model this by weighting dimensions with a decay.
-rng = np.random.default_rng(3)
-N, D_full = 5_000, 512
-
-# True vectors (full precision ground truth)
-corpus_full = rng.standard_normal((N, D_full)).astype(np.float32)
-# Add structure: make early dims carry more signal
-weights = np.exp(-np.arange(D_full) / 100).astype(np.float32)
-corpus_full = corpus_full * weights[None, :]
-corpus_full /= np.linalg.norm(corpus_full, axis=1, keepdims=True)
-
-# Reference exact top-10 at full dimension
-def exact_top_k(q, corpus, k):
-    sims = corpus @ q
-    return set(np.argsort(sims)[::-1][:k])
-
-results = {}
-for dim in [32, 64, 128, 256, 512]:
-    c_trunc = truncate_and_normalize(corpus_full, dim)
-    recall_sum = 0
-    for _ in range(200):
-        q_full = rng.standard_normal(D_full).astype(np.float32)
-        q_full = (q_full * weights) / np.linalg.norm(q_full * weights)
-        # Ground truth at full dim
-        gt = exact_top_k(truncate_and_normalize(q_full[None, :], D_full)[0], corpus_full, k=10)
-        # Search at truncated dim
-        q_trunc = truncate_and_normalize(q_full[None, :], dim)[0]
-        approx = exact_top_k(q_trunc, c_trunc, k=10)
-        recall_sum += len(gt & approx) / 10
-    results[dim] = recall_sum / 200
-    print(f"dim={dim:4d}  Recall@10={results[dim]:.3f}")
-
-# dim=  32  Recall@10=0.614
-# dim=  64  Recall@10=0.749
-# dim= 128  Recall@10=0.851
-# dim= 256  Recall@10=0.924
-# dim= 512  Recall@10=1.000`}
-      </CodeBlock>
-
-      <Prose>
-        The graceful degradation is the whole point of MRL. A standard model trained without the MRL objective typically drops to near-random recall when its embeddings are truncated. The MRL model, by training on prefix losses at every scale, ensures the first few hundred dimensions already encode the bulk of semantic structure. This makes two-stage retrieval economical: use the 128d prefix for a fast coarse shortlist over the full index, then rescore the shortlist with the full 512d or 1024d vector.
-      </Prose>
-
-      <Prose>
-        The MRL training modification itself is straightforward: the standard contrastive loss is applied at each of a set of nested prefix lengths {"{m₁, m₂, ..., m_L = d}"}, and the total loss is a weighted sum. Models trained this way pay a small penalty on the full-dimension task — roughly 0.5–1% on MTEB retrieval — in exchange for near-optimal performance at every prefix length. Kusupati et al. report that MRL at 64 dimensions matches independently-trained 64-dimensional models, which are already a well-studied baseline for fast approximate retrieval. The practical upshot: an MRL model with d=1536 and a 64-dimensional first-pass shortlist gives you a 24× speedup on the coarse retrieval step with a recall cost that is largely recovered by the full-precision rerank over the shortlist.
-      </Prose>
-
-      {/* ======================================================================
-          5. PRODUCTION LANDSCAPE
-          ====================================================================== */}
-      <H2>5. Production landscape</H2>
-
-      <H3>Embedding models: where the field stands (April 2026)</H3>
-
-      <Prose>
-        The MTEB leaderboard (Massive Text Embedding Benchmark, huggingface.co/spaces/mteb/leaderboard) is the standard eval suite for embedding models. It covers retrieval, clustering, classification, and semantic textual similarity across dozens of datasets in a standardized, reproducible way. Muennighoff et al. introduced it in 2022 precisely because prior embedding benchmarks were fragmented across incomparable setups — different dataset splits, different preprocessing, different metrics — making it impossible to compare models fairly. MTEB fixed that by defining a common evaluation protocol across eight task categories. The overall MTEB score is useful for headline comparison, but retrieval-specific performance and multilingual coverage matter more for RAG applications than the aggregate. A model that excels at semantic textual similarity but performs poorly on retrieval is a common pattern; always look at the retrieval category specifically rather than the overall average.
-      </Prose>
-
-      <Prose>
-        As of April 2026, the top of the English MTEB leaderboard is occupied by Google's Gemini Embedding 001 (68.32 overall, 3072d, 100+ languages), followed by a cluster of open-weight large models including Qwen3-Embedding-8B and NVIDIA Llama-Embed-Nemotron-8B — both fully self-hostable under permissive licenses and competitive with commercial offerings on retrieval tasks specifically. The story of how the leaderboard reached this state is worth understanding: the 2022–2023 generation of embedding models was dominated by BERT-size (110M–340M parameter) bi-encoders; the 2024–2026 generation discovered that scaling to 1–8B parameter decoder-based models with decoder-only architectures (bidirectionalized with attention mask modifications) produced substantially better retrieval, particularly on tasks requiring deeper reasoning about the query-document relationship. The parameter scaling finding is analogous to what happened in language modeling, but applies specifically to the embedding task.
-      </Prose>
-
-      <Prose>
-        The commercial offerings worth knowing: OpenAI <Code>text-embedding-3-small</Code> ($0.02/M tokens, 1536d, MRL-trained) and <Code>text-embedding-3-large</Code> ($0.13/M tokens, 3072d, MRL-trained) are the default for API-first teams; they are solid across all MTEB categories and require no infrastructure. Cohere <Code>embed-v3</Code> is strong on long-document retrieval and multilingual workloads, and Cohere's unique input_type parameter (query vs. document) allows using asymmetric embeddings where the query encoder and document encoder are optimized differently — an important capability when query phrasing differs systematically from document phrasing. Voyage AI's models consistently rank at the top of retrieval-specific tasks — Voyage-3 in particular is a common choice for legal and technical document retrieval where precision matters more than throughput.
-      </Prose>
-
-      <Prose>
-        The open-weight alternatives: BGE-large and BGE-M3 (FlagAI/BAAI) are the community standards for self-hosted retrieval; BGE-M3 is notable for supporting simultaneous dense, sparse, and multi-vector (ColBERT-style) retrieval in a single model, which removes the need to run separate indexing pipelines for hybrid search. Nomic-embed-text-v1.5 offers MRL-style truncation at 8192-token context lengths under Apache 2.0 — the long context is its primary differentiation over shorter-context open models. Mistral's Codestral-embed is the current default for code retrieval workloads, trained on a corpus heavy with code and technical documentation. The quality gap between open-weight and commercial models that justified API lock-in through 2023 has closed for most retrieval workloads; the main remaining advantages of commercial APIs are operational simplicity, no GPU infrastructure, and guaranteed SLA uptime.
-      </Prose>
-
-      <Prose>
-        Retrieval-specific MTEB scores for a representative set (BEIR subset, as of early 2026): Voyage-3 leads at approximately 68%, followed by Gemini Embedding 001 at 67.7%, text-embedding-3-large at 64.6%, BGE-M3 at 64.1%, text-embedding-3-small at 62.3%, Nomic-embed at 61.8%. These numbers shift frequently — the leaderboard gets new model submissions weekly — so any static table should be treated as directional rather than definitive. The leaderboard itself is the ground truth.
-      </Prose>
-
-      <H3>MTEB retrieval heatmap — model × task category</H3>
-
-      <Heatmap
-        label="MTEB score snapshot — April 2026 (higher = better)"
-        rowLabels={["Voyage-3", "Gemini-Embed-001", "text-emb-3-large", "BGE-M3", "text-emb-3-small", "Nomic-v1.5"]}
-        colLabels={["Retrieval", "STS", "Clustering", "Classif.", "Rerank"]}
-        colorScale="gold"
-        cellSize={48}
-        matrix={[
-          [68.1, 85.2, 46.3, 77.1, 58.9],
-          [67.7, 84.6, 47.1, 76.8, 57.2],
-          [64.6, 81.3, 44.2, 75.6, 55.0],
-          [64.1, 80.7, 45.9, 74.3, 56.1],
-          [62.3, 78.4, 42.1, 73.2, 52.8],
-          [61.8, 77.9, 43.7, 71.8, 51.4],
-        ]}
-      />
-
-      <H3>Vector databases: the production map</H3>
-
-      <Prose>
-        The vector database category consolidated through 2024–2025. The products that survived to production maturity differ meaningfully in what they optimize for, and the right choice is less "which is best" than "which fits the stack and scale." The 2022–2023 wave of vector database startups numbered well over twenty products; by 2026, the field has settled into a smaller set of mature options and the ANN algorithm question has become less important than the operational and integration questions.
-      </Prose>
-
-      <Prose>
-        pgvector: the correct choice if you are already on PostgreSQL and the corpus is under roughly 10–50M vectors. The HNSW support added in v0.5.0 brought query performance into competitive range; pgvectorscale (from Timescale) extends it further with streaming disk-based indexes and achieves 11.4x higher query throughput than vanilla Qdrant at 50M vectors and 99% recall in some benchmarks. The operational simplicity of keeping vector search inside the same Postgres database as the rest of your application data — same transactions, same backup, same access control — is a significant advantage that is easy to undervalue until you have experienced the operational burden of a separate vector DB service. Chroma: development and prototyping default — pip-installable, in-process, zero infrastructure. Not a production vector database; it lacks the durability, performance, and filtering capabilities needed at production scale.
-      </Prose>
-
-      <Prose>
-        Qdrant: the community default for medium-scale self-hosted deployments as of 2026. Written in Rust for performance and memory safety, it offers mature APIs (REST and gRPC), excellent filtered search performance (4ms p50 on filtered queries that combine payload predicates with vector similarity), and strong payload filtering integration that keeps the filter inside the HNSW traversal rather than post-filtering retrieved results. Its quantization support (scalar, product, binary) is well-documented. The community around it is active; it is likely the right choice for any self-hosted RAG system in the 1M–100M vector range unless you have a specific reason to deviate. Weaviate: the choice when you need hybrid search (dense + BM25, with BlockMax WAND for the sparse side) plus graph-based object relationships and want them natively integrated in a single service. The GraphQL API is opinionated — some engineers love it, others find it heavy — but the data model that treats vectors as properties of objects rather than standalone artifacts is a clean abstraction for document-centric applications.
-      </Prose>
-
-      <Prose>
-        Milvus: purpose-built for billion-scale, with a distributed architecture (a separate coordinator, data nodes, query nodes, and an index node) that runs natively on Kubernetes. The operational complexity is real — getting Milvus running correctly in production takes meaningful infrastructure engineering — but it is the most mature open-source path to 1B+ vectors with consistent query latency under concurrent load. Milvus 2.5 added native sparse vector support and a Sparse-BM25 index, making it competitive for hybrid search at scale without requiring a separate Elasticsearch deployment. Pinecone: fully managed SaaS with a simple REST API and a serverless pricing model. The correct choice for teams that need zero infrastructure overhead at early to medium scale and are comfortable with the cost (which becomes significant at high query volumes) and the vendor dependency. LanceDB: built on the Lance columnar storage format, with embedded vector index — the entire database runs inside your Python process with no separate server. Well-suited for ML workflows where the data processing pipeline and the retrieval step coexist in the same environment. Elasticsearch with kNN: worth adding only when you already run Elasticsearch for full-text search and want dense retrieval without introducing a new service — the kNN implementation is functional but Elasticsearch was not designed from the ground up as a vector database, and its ANN performance and memory efficiency trail the purpose-built options.
-      </Prose>
-
-      {/* ======================================================================
-          6. VISUAL DIAGNOSTICS
-          ====================================================================== */}
-      <H2>6. Visualizing the trade-offs</H2>
-
-      <H3>Recall vs. query latency across index types</H3>
-
-      <Plot
-        label="recall@10 vs query latency — 10M vectors at d=768 (approximate)"
-        xLabel="Query latency (ms)"
-        yLabel="Recall@10"
-        width={520}
-        height={260}
-        series={[
-          {
-            name: "Brute force",
-            color: "#f87171",
-            points: [[2800, 1.00]],
-          },
-          {
-            name: "HNSW (ef=50)",
-            color: colors.gold,
-            points: [[2, 0.92], [5, 0.96], [12, 0.98], [28, 0.99]],
-          },
-          {
-            name: "IVF (n_probe varies)",
-            color: "#60a5fa",
-            points: [[1, 0.78], [3, 0.88], [8, 0.93], [20, 0.96]],
-          },
-          {
-            name: "HNSW + PQ",
-            color: "#4ade80",
-            points: [[1, 0.82], [3, 0.90], [8, 0.94], [18, 0.97]],
-          },
-        ]}
-      />
-
-      <Prose>
-        The plot illustrates the fundamental trade-off: brute force achieves perfect recall at enormous latency cost; HNSW sits near the Pareto frontier, achieving high recall with low latency; IVF gives lower latency at somewhat lower recall for the same compute budget; HNSW+PQ collapses the memory footprint (4–32×) at a moderate recall cost that is often acceptable after rescoring. Moving along the HNSW curve is done by adjusting ef_search: lower ef_search trades recall for latency within the same index. Moving between curves requires rebuilding the index with different hyperparameters (M for HNSW) or a different algorithm. The implication for production systems is that ef_search is the knob you turn to respond to latency or recall regressions in real time, without rebuilding anything; M and index choice are design-time decisions that require a rebuild.
-      </Prose>
-
-      <H3>HNSW search: step-by-step walk through the graph</H3>
-
-      <StepTrace
-        label="HNSW greedy search — entering at top layer, descending to bottom"
-        steps={[
-          {
-            label: "Enter at top layer (L2) — single entry point",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "entry_node=EP", color: colors.gold },
-                { label: "layer=2", color: "#555" },
-                { label: "ef=1 (greedy)", color: "#60a5fa" },
-              ]} />
-            ),
-          },
-          {
-            label: "Greedily follow long-range links toward query",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "EP", color: "#555" },
-                { label: "→ node_A (closer)", color: colors.gold },
-                { label: "→ node_C (closer)", color: colors.gold },
-                { label: "→ node_F (local min at L2)", color: "#4ade80" },
-              ]} />
-            ),
-          },
-          {
-            label: "Descend to layer 1 — start beam search (ef=50)",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "entry=node_F", color: "#60a5fa" },
-                { label: "layer=1", color: "#555" },
-                { label: "denser graph", color: "#60a5fa" },
-                { label: "ef=50 candidates tracked", color: colors.gold },
-              ]} />
-            ),
-          },
-          {
-            label: "Layer 1 beam search expands neighborhood",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "candidates: {F, G, H, M, P, ...}", color: "#4ade80" },
-                { label: "best so far: node_M", color: colors.gold },
-              ]} />
-            ),
-          },
-          {
-            label: "Descend to layer 0 — full density, return top-k",
-            render: () => (
-              <TokenStream tokens={[
-                { label: "entry=node_M", color: "#60a5fa" },
-                { label: "layer=0 (all nodes)", color: "#555" },
-                { label: "expand ef=50", color: "#60a5fa" },
-                { label: "return top-k=10", color: "#4ade80" },
-              ]} />
-            ),
-          },
-        ]}
-      />
-
-      {/* ======================================================================
-          7. DECISION MATRIX
-          ====================================================================== */}
-      <H2>7. Decision matrix</H2>
-
-      <Prose>
-        The metadata filtering question is the most underappreciated dimension of vector database selection. Every production retrieval use case has at least one metadata predicate: find documents similar to this query and from this tenant, and authored before this date, and tagged with these categories. The naive approach — retrieve the top 1,000 nearest neighbors by vector similarity, then filter by metadata — fails when the filter is selective. If only 0.1% of the corpus matches the predicate, a top-1,000 shortlist will often contain zero passing results even if the correct answers exist elsewhere in the index. The correct approach integrates the predicate into the ANN traversal itself so that only eligible vectors are ever considered as candidates. This is called filtered ANN or pre-filtering, and it is significantly harder to implement correctly than it sounds — the graph connectivity assumptions of HNSW break when only a subset of nodes are eligible, and naive implementations that propagate the filter into the traversal can cause the algorithm to fail to find any neighbors at all under high selectivity. Qdrant's filtered HNSW is the most production-hardened implementation of this capability in the open-source space; it maintains separate connectivity for filtered subsets and degrades gracefully as selectivity increases. This is the single capability most worth benchmarking against your own metadata distribution before committing to a vector database.
-      </Prose>
-
-      <H3>Choosing a vector database</H3>
-
-      <CodeBlock>
-{`Scale             Default choice        Notes
-─────────────────────────────────────────────────────────────────────
-< 1M vectors      pgvector / Chroma     Stay in Postgres if already there.
-                                        Chroma for local dev only.
-1M – 50M          Qdrant (self-hosted)  Best filtered-search perf (4ms p50).
-                  pgvector + pgvectorscale  If Postgres stack; 11.4x QPS gain
-                                           over vanilla at 50M vectors.
-50M – 500M        Qdrant / Weaviate     Weaviate if hybrid + graph needed.
-                                        Both support sharding at this scale.
-500M – 1B+        Milvus / Pinecone     Milvus for self-hosted billion-scale.
-                                        Pinecone if managed is acceptable.
-Hybrid-search     Weaviate / Qdrant     Native BM25+dense fusion built-in.
-  required        Milvus 2.5+           (not pgvector by default)
-Serverless/       Pinecone / LanceDB    Pay-per-use; no index management.
-  ephemeral`}
-      </CodeBlock>
-
-      <H3>Choosing an embedding model</H3>
-
-      <CodeBlock>
-{`Priority              Recommendation         Reason
-────────────────────────────────────────────────────────────────────────
-Zero infra overhead   text-embedding-3-small  $0.02/M tokens, solid MTEB
-                      or Cohere embed-v3      coverage, no GPU needed.
-Self-hosted quality   BGE-M3 or              Apache 2.0; dense+sparse+multi
-                      Nomic-embed-v1.5       vector in one model; 0 cost/query.
-Peak retrieval        Voyage-3               Top BEIR recall; commercial API.
-  accuracy
-Code / technical      Mistral Codestral-embed Trained on code+docs corpus.
-Long context          Nomic-embed-v1.5       8192-token context natively.
-Multilingual          Qwen3-Embedding-8B     70.58 MTEB multilingual; open.
-MRL / two-stage       text-embedding-3-*     Official MRL training; truncate
-  retrieval           or Nomic-v1.5          to 64–256d for first-pass filter.
-Budget-critical       text-embedding-3-small  ≈$2 per million docs ingested.
-  ingestion cost`}
-      </CodeBlock>
-
-      <Callout accent="gold">
-        Embedding model choice has more impact on retrieval quality than vector database choice for most workloads. Validate embedding model on your domain before optimizing index structure.
-      </Callout>
-
-      {/* ======================================================================
-          8. SCALING
-          ====================================================================== */}
-      <H2>8. Scaling: from prototype to billion vectors</H2>
-
-      <Prose>
-        The scaling story for vector retrieval has three regimes that require qualitatively different engineering approaches. Understanding the transitions prevents over-engineering early and under-engineering late.
-      </Prose>
-
-      <H3>Sub-10M vectors: brute force is fine</H3>
-
-      <Prose>
-        At 1M vectors and d=768, a brute-force cosine search in NumPy on a single CPU core takes roughly 2–4 seconds. With batched SIMD (FAISS flat index on CPU), that drops to 50–200ms — acceptable for batch processing, not for interactive search. With a GPU (FAISS on NVIDIA with cuVS), a million-vector flat search takes under 5ms. The point is that below roughly 5–10M vectors, the complexity of building and maintaining an ANN index often exceeds its benefit, particularly if the corpus changes frequently (every index update to an HNSW graph is relatively cheap per insertion but can require background compaction at scale). The pgvector flat scan (no ANN, exact search) at 1M vectors on a modern Postgres server takes on the order of 100–400ms depending on hardware; that is borderline for interactive use but fine for batch or asynchronous retrieval jobs. The upgrade to HNSW inside pgvector is a single SQL command and takes minutes to build at 1M scale. Start with the flat scan during prototyping; add the HNSW index when query latency becomes measurable in your evaluation.
-      </Prose>
-
-      <H3>10M–100M vectors: HNSW is the default</H3>
-
-      <Prose>
-        HNSW at 100M vectors with d=768, M=16, ef_search=50 achieves p95 query latency of roughly 12ms and Recall@10 of 0.94–0.97 on a single machine with sufficient RAM. The memory requirement is the constraint: 100M vectors × 768 dimensions × 4 bytes (FP32) = 307 GB for raw vectors, plus 2–5× overhead for the graph adjacency structure (M=16 means up to 32 neighbors per node per layer × 4 bytes per ID). Total memory budget for a 100M HNSW index: 600–900 GB. At FP16 (half precision), that halves; with PQ compression (32×), the vectors themselves drop to ~10 GB but the graph structure overhead stays.
-      </Prose>
-
-      <Prose>
-        Memory budget formula for reference:
-      </Prose>
-
-      <MathBlock>{"\\text{Memory (GB)} \\approx \\frac{N \\cdot d \\cdot b_{\\text{vec}}}{10^9} + \\frac{N \\cdot M \\cdot 2 \\cdot 4}{10^9}"}</MathBlock>
-
-      <Prose>
-        where N is number of vectors, d is dimension, b_vec is bytes per scalar (4 for FP32, 2 for FP16, 1/8 for binary), and M is the HNSW connectivity parameter. At N=100M, d=768, FP16, M=16: ≈154 GB vectors + 13 GB graph = ~167 GB. This fits on a high-memory single node; going to 1B vectors forces sharding.
-      </Prose>
-
-      <H3>100M–1B+ vectors: sharding, DiskANN, quantization</H3>
-
-      <Prose>
-        At billion scale, three approaches emerge. Sharding splits the corpus across multiple nodes, each running its own ANN index, and aggregates results at query time. The complication is that sharding by document creates load imbalance (some shards may have more relevant documents for popular queries), and sharding by random partition reduces recall because the true nearest neighbor may be on a different shard from the one searched. Milvus, Pinecone, and Weaviate all support sharding with their own partition strategies; the trade-offs are in the documentation and the ANN benchmarks.
-      </Prose>
-
-      <Prose>
-        DiskANN (Microsoft Research) keeps the majority of the graph on NVMe SSD and caches only the hot nodes (entry points and high-degree hubs) in DRAM. A billion-vector index that would require 3+ TB of DRAM for in-memory HNSW can be served from a single machine with 64–128 GB DRAM plus a fast SSD, at p95 query latency of 10–30ms. The trade-off is that disk I/O is the bottleneck: random read latency on NVMe is 50–100µs versus sub-microsecond DRAM access, so DiskANN pays with latency variance rather than raw throughput.
-      </Prose>
-
-      <Prose>
-        The practical scaling guideline: under 50M vectors, a single Qdrant or pgvector node handles it. 50M–500M, two to four nodes with sharding. Above 500M, you are in Milvus or Pinecone territory where the infrastructure is purpose-built for this problem. Quantization (PQ, binary) should be applied at every scale above 10M to stay within memory budgets; the recall cost is recoverable by rescoring the shortlist with full-precision vectors.
-      </Prose>
-
-      <Prose>
-        One frequently overlooked scaling dimension is index build time. Building an HNSW index on 100M vectors with M=16 and ef_construction=200 takes on the order of 8–16 hours on a 16-core CPU server. During that build time, the system is typically unavailable for ANN queries or must serve from the old index. For corpora that update continuously — document databases that receive hundreds of new documents per hour — the right pattern is incremental insertion (HNSW supports this natively) plus periodic offline re-builds to compact the graph and fix any connectivity issues accumulated from many insertions. The re-build cadence depends on how degraded the index connectivity becomes with insertions, which varies by implementation. Qdrant and Weaviate both handle this with background optimization processes that compact and re-optimize graph segments without taking the index offline.
-      </Prose>
-
-      {/* ======================================================================
-          9. FAILURE MODES
-          ====================================================================== */}
-      <H2>9. Failure modes</H2>
-
-      <H3>1 — Dimension mismatch between query and document encoders</H3>
-      <Prose>
-        If the documents were indexed with one embedding model and the query is encoded with a different one — even a different version of the same model — the similarity scores are meaningless. The two vectors live in geometrically unrelated spaces. This fails silently: the index returns results, the scores look plausible, and the retrieved documents are garbage. The symptom is a sudden drop in retrieval quality after a model update or a bug in the ingestion pipeline where a different model was used for a batch of documents. The fix is strict version tracking of the embedding model used for each vector, and re-indexing when the model changes.
-      </Prose>
-
-      <H3>2 — Index rebuild lag during corpus updates</H3>
-      <Prose>
-        Most ANN indexes (including HNSW) support incremental insertion, but not all operations are cheap. Deletions in HNSW are expensive — they require marking nodes as tombstones and rebuilding graph connectivity, which is why some implementations (Faiss pre-v1.7, older Qdrant) did not support true deletions and instead required full index rebuilds. During a large update batch, the index may temporarily serve stale data. The pattern that avoids this is a two-phase update: build the new index alongside the existing one, then atomically swap the pointer. Failing to do this means the index is inconsistent for the duration of the rebuild.
-      </Prose>
-
-      <H3>3 — Stale embeddings vs. fresh documents</H3>
-      <Prose>
-        The embedding is computed from the document text at indexing time. If the document is updated — a policy document is revised, a product page changes — and the index is not refreshed, the stored vector encodes the old content while the document itself reflects the new. Retrieval finds the chunk based on the old embedding, the reader sees the updated text, and the answer may be partially or fully wrong. The fix is a content-hash on each document and an ingestion pipeline that detects changes and re-embeds and re-indexes affected chunks. This sounds obvious and is regularly skipped.
-      </Prose>
-
-      <H3>4 — ANN recall drop hiding relevant documents</H3>
-      <Prose>
-        A 3% gap in Recall@10 sounds small. Over a corpus of 50M documents with 10M potentially relevant to a given user's domain, 3% miss rate means 300K documents are systematically unretrievable. The documents that fall through are not random — they tend to be the ones near cluster boundaries in IVF indexes, or with few neighbors in HNSW graph regions that happened to be sparsely sampled during construction. Measuring Recall@k against exact search on a held-out query set is the only way to know how bad this is for your workload. Vendor-reported recall figures are on standard ANN benchmarks with uniform distributions; your domain distribution may be quite different.
-      </Prose>
-
-      <H3>5 — Embedding model drift across versions</H3>
-      <Prose>
-        Embedding models are retrained and improved over time. OpenAI deprecated <Code>text-embedding-ada-002</Code> and introduced the text-embedding-3 family with a different geometric space. Cohere, Voyage, and BGE have all released model updates that are not backward-compatible with the previous version's embedding space. If you have a production index built on model version N and you switch to version N+1 without re-indexing, every new document embedded with the new model is in a different space from the stored documents, and cross-model similarity comparisons are meaningless. Version pins and full re-indexing on model updates are mandatory, not optional hygiene.
-      </Prose>
-
-      <H3>6 — Cold-start on new document classes</H3>
-      <Prose>
-        An embedding model trained on general text may perform poorly on highly domain-specific content that uses specialized vocabulary, notation, or structure. A model trained on natural language embedding medical lab reports, legal case law written in archaic language, or code in an obscure DSL, will produce embeddings with less semantic discrimination than a domain-specific or domain-adapted model. The symptom is low retrieval recall on domain-specific queries that is not visible in MTEB scores (which use general-purpose benchmarks). The fix is either domain-specific fine-tuning of the embedding model or selecting a model that has been trained on your content type (Codestral-embed for code, voyage-law-2 for legal, etc.).
-      </Prose>
-
-      <H3>7 — Ingestion compute cost at scale</H3>
-      <Prose>
-        Embedding a billion documents is expensive. At $0.02 per million tokens with text-embedding-3-small, and assuming an average of 500 tokens per document (a 400-word chunk), embedding 1B documents costs $10,000 in API fees — before counting the compute to chunk, the storage for the index, or the vector DB hosting cost. Self-hosted embedding at 1B documents with a GPU-backed open model (BGE-M3, Nomic) costs on the order of $2,000–5,000 in A100 or H100 compute time. Neither is prohibitive at scale, but it changes the calculus for re-indexing decisions: you cannot afford to re-embed the full corpus every time the model is updated. The architecture needs change detection to re-embed only modified documents, and model updates need to be infrequent and planned.
-      </Prose>
-
-      <H3>8 — Vector DB without hybrid search support</H3>
-      <Prose>
-        Dense retrieval alone fails on queries that depend on exact keyword or entity matching. A query for a specific product SKU, a precise legal citation, a rare technical acronym — these are cases where BM25 lexical retrieval would return the exact document and dense retrieval may return semantically adjacent but textually different results. The Hybrid Search topic covers this in detail, but the failure mode to flag here is that choosing a vector database that does not support native hybrid (dense + sparse) search forces you to run two separate retrieval systems and merge their outputs externally, which is operationally more complex and harder to tune. Qdrant (v1.9+), Weaviate, Milvus 2.5+, and Elasticsearch all support native hybrid; pgvector and older Chroma versions do not. Check hybrid support before committing to a vector DB if your query distribution includes entity-specific lookups.
-      </Prose>
-
-      {/* ======================================================================
-          10. EXERCISES
-          ====================================================================== */}
-      <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>10. Exercises</H2>
-
-      <Prose>
-        <strong>Exercise 1 — Recall vs. ef_search curve.</strong> Using the SimpleHNSW class from section 4b, build an index over 5,000 random 64-dimensional vectors. For ef_search values in [10, 25, 50, 100, 200], measure Recall@10 against brute-force ground truth over 500 random queries. Plot the recall-vs-latency curve. At what ef_search value does recall plateau? How does changing M (from 8 to 32) shift the curve?
-      </Prose>
-
-      <Prose>
-        <strong>Exercise 2 — PQ sub-space count vs. recall.</strong> Using the ProductQuantizer from section 4d on a 256-dimensional corpus of 20,000 vectors, vary M (sub-spaces) from 4 to 64 (factors of 2) while holding K=256 fixed. For each M, compute Recall@10 and bytes per vector. Plot recall against bytes per vector and identify the knee of the curve — the point where further compression starts costing disproportionate recall.
-      </Prose>
-
-      <Prose>
-        <strong>Exercise 3 — IVF n_probe sensitivity.</strong> Build an IVF index with K=256 clusters on 50,000 vectors at d=128. Measure Recall@10 at n_probe values of [1, 2, 4, 8, 16, 32, 64]. At what n_probe does recall reach 0.95? What fraction of the corpus is being searched at that n_probe? Why does increasing n_probe beyond a threshold give diminishing returns?
-      </Prose>
-
-      <Prose>
-        <strong>Exercise 4 — Matryoshka truncation with a real model.</strong> Using <Code>sentence-transformers</Code> with a Nomic-embed or any MRL-trained model, embed 1,000 passages from a domain of your choice at full dimensionality. For each query in a 50-question evaluation set, find the exact top-10 at full dimension. Then truncate all embeddings to [64, 128, 256, 512] and measure how Recall@10 degrades. Compare the same truncation on a non-MRL model (e.g., all-MiniLM-L6-v2). The MRL model should degrade gracefully; the standard model should collapse.
-      </Prose>
-
-      <Prose>
-        <strong>Exercise 5 — End-to-end model swap.</strong> Build a small RAG evaluation set: 200 (question, expected-answer-chunk) pairs from a document corpus of your choice. Embed and index with two models: <Code>text-embedding-3-small</Code> (via OpenAI API) and <Code>BAAI/bge-large-en-v1.5</Code> (self-hosted via sentence-transformers). Use brute-force exact search for both (fairness — no index approximation). Measure Recall@5 for each. Then add a cross-encoder reranker (<Code>cross-encoder/ms-marco-MiniLM-L-6-v2</Code>) on top of the top-50 shortlist and measure again. Document which improvement — better embedding model or adding a reranker — had a larger effect on your corpus.
-      </Prose>
-
-      {/* ======================================================================
-          11. FURTHER READING
-          ====================================================================== */}</section>
-      <section className="lesson-ending lesson-ending--resources" data-lesson-ending="resources"><H2>11. Further reading</H2>
-
-      <Prose>
-        The primary sources that underpin this topic are worth reading directly. Malkov and Yashunin, "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs" (IEEE TPAMI 2018, arXiv:1603.09320) is the HNSW paper; the algorithmic detail in section 4 of the paper is dense but navigable, and the ablations on M and ef_construction are directly applicable to production tuning. Kusupati et al., "Matryoshka Representation Learning" (NeurIPS 2022, arXiv:2205.13147) is the MRL paper; the key result is Figure 3, showing that MRL representations at 64 dimensions match the accuracy of independently-trained 64-dimensional models while also scaling to full dimension. The MTEB paper — Muennighoff et al., "MTEB: Massive Text Embedding Benchmark" (EACL 2023) — describes the evaluation protocol and why the benchmark covers eight categories rather than just retrieval. The FAISS documentation at faiss.ai covers index factory strings, the IVFPQ combination, and GPU acceleration in production detail that is not available elsewhere. For the vector database landscape, the ANN benchmarks at ann-benchmarks.com and the Qdrant, Weaviate, and Milvus engineering blogs are the most reliable ongoing sources because they update with new index algorithms faster than any review article.
-      </Prose>
-
-      <Prose>
-        Related topics in this section: the Hybrid Search topic covers BM25+dense fusion in detail, including the RRF score fusion formula and the failure modes specific to sparse-only retrieval. The GraphRAG and Agentic RAG topic covers what happens when a single-shot retrieval step is replaced by an iterative loop where the model decides when to retrieve more. The RAG topic is the right entry point if this topic felt too deep too fast — it covers the full pipeline end-to-end before diving into any single layer.
-      </Prose></section>
-    </div>
-  ),
+import { Prose, H2, H3 } from '../../components/content';
+import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { EvAnatomy, EvEncoders, EvMetrics, EvPq, EvRecallLatency, EvScaling, EvShards } from '../../components/lesson-labs/EmbeddingVectorDbDrawings.jsx';
+import { EvFilterLab, EvHnswLab, EvIvfLab, EvMemoryLab, EvTemperatureLab, EvTruncationLab } from '../../components/lesson-labs/EmbeddingVectorDbLabs.jsx';
+import { Table } from '../../components/lesson-labs/EmbeddingVectorDbShared.jsx';
+import '../../components/lesson-labs/lesson-flow.css';
+import '../../components/lesson-labs/embedding-vector-db.css';
+
+const CODE = '/learn-code/embedding-models/';
+const Program = ({ file, language = 'python' }) => <RemoteCodeBlock source={CODE + file} language={language} title={file} filename={file} />;
+const Output = ({ file }) => <RemoteCodeBlock source={CODE + file} language="output" title={file} filename={file} />;
+const MathBlock = ({ children, label }) => <div className="ev-math" role="group" aria-label={label}><SharedMathBlock>{children}</SharedMathBlock></div>;
+const lesson = (id, module = 'large-language-models') => `/learn/path/full-curriculum/${id}?module=${module}`;
+const Alias = ({ id }) => <span id={id} aria-hidden="true" />;
+// Inline code: no break inside a name; break points only after . _ : / (and keep short names whole).
+const C = ({ children }) => {
+  const text = String(children);
+  const parts = text.split(/(?<=[._:/])/);
+  return <code className={text.length <= 12 ? 'ev-nowrap' : 'ev-code'}>{parts.map((part, i) => <span key={i}>{part}{i < parts.length - 1 && <wbr />}</span>)}</code>;
 };
 
-export default embeddingModelsVectorDB;
+const MTEB_ROWS = [
+  ['MTEB (2022)', '8 task types, 58 datasets, 112 languages', 'The first common protocol; its English average is the “MTEB score” older model cards quote.'],
+  ['MMTEB (2025)', 'over 500 tasks, 250+ languages', 'Adds languages, domains and a smaller English set that keeps the ranking of the full one.'],
+  ['MTEB(eng, v2)', 'the current English benchmark in the mteb package', 'Scores are not comparable with the older English average: the task list changed.'],
+  ['RTEB (beta, 2025)', 'retrieval only, open and private datasets, nDCG@10', 'Private sets cannot leak into training data; a large gap between a model’s open and private scores is a warning.'],
+];
+
+const FAILURES = [
+  ['Query and corpus embedded by different models or versions', 'Scores look normal, results are unrelated', 'Store the model name and revision with every vector; re-embed everything when it changes.'],
+  ['Vectors not normalised before an inner-product index', 'Long texts or one source dominate results', 'Normalise at write and query time, or use a cosine metric.'],
+  ['Documents edited, vectors not refreshed', 'The retrieved chunk no longer says what its vector says', 'Hash each chunk’s text; re-embed changed chunks only.'],
+  ['Deletes that only mark', 'Removed documents still cost memory and search time; filters grow slow', 'Compact or rebuild once the deleted share passes a threshold.'],
+  ['Index recall never measured', 'Some right answers are never retrieved, silently', 'Keep a query set; compare the index with exact search after every rebuild.'],
+  ['Selective filters', 'Too few results, or slow queries', 'Let the planner switch to exact search over the eligible set; index the filtered field.'],
+  ['Domain far from the training data', 'Good benchmark scores, poor results on your own queries', 'Measure on your own labelled pairs; fine-tune on in-domain pairs.'],
+  ['Exact identifiers (SKUs, error codes, names)', 'Semantically close but wrong documents', 'Add lexical search; see Hybrid Search.'],
+];
+
+function EmbeddingModelsVectorDbLesson() {
+  return <div className="lesson-flow ev-flow">
+    <section>
+      <Prose>{'You remember that Python can turn “<” into “&lt;” for you, but not where. The standard library has 6,521 docstrings, and the one you want says “Escape &, <, and > in a string of data.” A keyword search for “html entities” or “make text safe for XML” misses it: none of those words appear. A search by meaning finds it, if every docstring has been turned into a vector so that texts with similar meaning get nearby vectors, and if the nearest vectors to your question can be found quickly. This lesson builds both halves on that corpus: the embedding model that makes the vectors, and the index that searches them.'}</Prose>
+
+      <Prose opening="summary"><strong>{'You will learn to'}</strong>{' trace a sentence through an encoder, pooling and normalisation into a unit vector; choose between cosine, dot product and distance and avoid the normalisation bug; train an embedding model with InfoNCE and in-batch negatives and explain what the temperature does; truncate embeddings safely with Matryoshka training; evaluate an embedding model on your own data and read MTEB scores; build exact, IVF, product-quantised and HNSW search from scratch and measure recall, time and memory with FAISS; and explain how vector databases filter, delete, shard and size an index.'}</Prose>
+
+      <Prose opening="prerequisites"><strong>{'Prerequisites:'}</strong>{' '}<a href={lesson('retrieval-augmented-generation-rag')}>{'Retrieval-Augmented Generation'}</a>{' (where retrieval sits in an application and how it is measured end to end); '}<a href={lesson('k-nearest-neighbors-knn', 'classical-ml')}>{'k-Nearest Neighbors'}</a>{' (nearest-neighbour search and distance); '}<a href={lesson('k-means-hierarchical-clustering', 'classical-ml')}>{'k-Means'}</a>{' (used by IVF and product quantisation); '}<a href={lesson('loss-functions-ce-mse-focal-contrastive-triplet', 'deep-learning-fundamentals')}>{'Loss Functions'}</a>{' (cross-entropy and its InfoNCE section). Encoders are transformers; self-attention is assumed, not taught.'}</Prose>
+
+      <Prose opening="route">{'First pass: sections 1–4 (what an embedding is, how similarity is measured, how a model is trained, how to evaluate it) and 6–8 (exact search, IVF and HNSW). Section 5 (Matryoshka truncation), section 9 (product quantisation) and sections 10–11 (database features and sizing) are deeper branches; read them when you build or operate an index. Every number in the text is printed by a programme in the lesson, run on the docstring corpus; the labs on IVF, HNSW and filtering compute live on 150 points in two dimensions so the geometry can be seen.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="1-why-this-layer-determines-retrieval-quality" />
+      <Alias id="2-core-intuition" />
+      <H2>{'1. From a sentence to a vector'}</H2>
+
+      <Prose>{'An embedding model is a function from text to a fixed-length list of numbers. To see what happens inside, follow the query through all-MiniLM-L6-v2, a small open sentence encoder with six transformer layers and 384-number outputs, the model used throughout this lesson.'}</Prose>
+
+      <EvAnatomy />
+
+      <Prose>{'Start at the top. The tokenizer cuts the text into word pieces from a fixed vocabulary, so rare words split into several pieces. The encoder reads all the pieces at once; every layer lets each token attend to every other, so by the last layer the vector for “escape” has been shaped by “&”, “<” and “data”. The output is one 384-number vector per token: for this query, a 15 × 384 grid. A search index needs one vector per text, so the grid is '}<strong>{'pooled'}</strong>{'. '}<strong>{'Mean pooling'}</strong>{' averages the token vectors, ignoring padding; '}<strong>{'CLS pooling'}</strong>{' keeps only the vector at the first position, [CLS]; decoder-based embedding models usually keep the last token instead, because only it has attended to the whole text. The pooled vector is then divided by its length, so every text ends up on the surface of a 384-dimensional unit sphere.'}</Prose>
+
+      <Prose>{'The circle shows the result for four passages from the same test set. The query’s own passage, the rest of the '}<C>{'escape'}</C>{' docstring, scores 0.641. The passage of '}<C>{'quoteattr'}</C>{' scores higher, 0.828, because it starts with the query’s sentence word for word (“Escape &, <, and > in a string of data, then quote it…”): an embedding measures how alike two texts are, not whether one answers the other, so this query’s right answer ranks second. The passage of '}<C>{'unescape'}</C>{' scores 0.467, and an unrelated passage about quoting e-mail strings 0.461, about the same. Cosines are not probabilities and are not comparable across queries; only their order for one query matters. The pooling choice is part of the model, not a free setting: all-MiniLM-L6-v2 was trained with mean pooling, and the programme below shows what CLS pooling costs it on the 335 test queries.'}</Prose>
+
+      <Program file="embed_corpus.py" />
+      <Output file="embed_corpus.py.stdout.txt" />
+
+      <Prose>{'Read the output in order. 13 word pieces became a 15 × 384 grid with [CLS] and [SEP]; mean pooling and normalising gave a vector of length 1. The hand-built route and '}<C>{'SentenceTransformer.encode'}</C>{' agree to 10⁻⁸, because the library runs exactly these modules: Transformer, Pooling, Normalize. With mean pooling the right passage ranks first for 26.9% of test queries and in the top 10 for 77.9%; with CLS pooling, 21.2% and 70.1%. The model card states which pooling a model was trained with; using another one silently costs accuracy.'}</Prose>
+
+      <Prose>{'This model is a '}<strong>{'bi-encoder'}</strong>{': query and passage are embedded separately and compared afterwards. Reimers and Gurevych built Sentence-BERT on this idea in 2019, because comparing every pair of 10,000 sentences with BERT reading both at once needs about 50 million model runs, around 65 hours, against about 5 seconds for 10,000 embeddings and their dot products.'}</Prose>
+
+      <EvEncoders />
+
+      <Prose>{'A '}<strong>{'cross-encoder'}</strong>{' reads the query and a passage together and outputs one score. Each query word can attend to each passage word, so it is usually more accurate, but nothing can be computed before the query arrives. Systems therefore retrieve a shortlist of tens to a few hundred passages with a bi-encoder and re-rank it with a cross-encoder; '}<a href={lesson('hybrid-search-dense-sparse-reranking')}>{'Hybrid Search'}</a>{' builds that second stage. The rest of this lesson is about the first.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="3-make-the-idea-precise" />
+      <H2>{'2. Measuring similarity: cosine, dot product and distance'}</H2>
+
+      <Prose>{'With every text a vector, “similar meaning” becomes “nearby vectors”, and there are three common ways to say nearby. The '}<strong>{'cosine'}</strong>{' of the angle between u and v ignores their lengths:'}</Prose>
+
+      <MathBlock label="Cosine similarity">{'\\cos(u,v)=\\frac{u\\cdot v}{\\lVert u\\rVert\\,\\lVert v\\rVert}'}</MathBlock>
+
+      <Prose>{'The '}<strong>{'dot product'}</strong>{' '}<InlineMath>{'u\\cdot v=\\sum_i u_i v_i'}</InlineMath>{' does not divide by the lengths, and the '}<strong>{'Euclidean distance'}</strong>{' '}<InlineMath>{'\\lVert u-v\\rVert'}</InlineMath>{' measures the gap between the two points. For unit vectors the three agree. Expand the squared distance:'}</Prose>
+
+      <MathBlock label="Squared distance between unit vectors">{'\\begin{gathered}\\lVert u-v\\rVert^2\\\\=~\\lVert u\\rVert^2+\\lVert v\\rVert^2-2\\,u\\cdot v\\\\=~2-2\\cos(u,v)\\end{gathered}'}</MathBlock>
+
+      <Prose>{'because both lengths are 1 and the dot product of unit vectors is their cosine. Distance falls exactly as cosine rises, so the nearest vectors by any of the three are the same vectors. That is why index libraries such as FAISS offer only inner product and Euclidean distance: normalise first, and inner product is cosine. Vector databases such as Qdrant and pgvector also offer a cosine metric. Without normalising, the dot product rewards length as well as direction.'}</Prose>
+
+      <EvMetrics />
+
+      <Prose>{'The drawing’s 3b is the bug in its usual form: vectors written by one pipeline without normalising, or a model whose vector length carries something other than meaning, stored in an inner-product index. The programme below makes it happen on the real corpus. Every stored vector has length 1 to within 10⁻⁴ (they are saved in 16-bit floats, which round), so cosine, dot product and distance give the same top 5. Then one document at rank 201 is stored three times as long, and the dot product ranks it first.'}</Prose>
+
+      <Program file="similarity.py" />
+      <Output file="similarity.py.stdout.txt" />
+
+      <Prose>{'Some models are trained for the dot product and give vector length a meaning; their model card says so, and then you should not normalise. For the others, normalise at write time and at query time, or choose the index’s cosine metric, which normalises for you.'}</Prose>
+    </section>
+
+    <section>
+      <H2>{'3. How embedding models are trained'}</H2>
+
+      <Prose>{'Nothing in a pretrained language model makes the vectors of a question and its answer close. That geometry comes from '}<strong>{'contrastive training'}</strong>{' on pairs: a query and a passage that answers it (a '}<strong>{'positive'}</strong>{'), and passages that do not ('}<strong>{'negatives'}</strong>{'). The model is rewarded when each query is more similar to its positive than to every negative. The cheapest negatives are already in the batch: with B pairs, the other B − 1 passages are negatives for each query. These are '}<strong>{'in-batch negatives'}</strong>{', used by DPR (Karpukhin and colleagues, 2020) for question answering and by nearly every embedding model since.'}</Prose>
+
+      <Prose>{'Write the similarities of a batch as a matrix: row i is query i, column j is passage j, and the right passage of every query sits on the diagonal. Here is a real batch of four pairs from the '}<C>{'ipaddress'}</C>{' module’s docstrings, with one extra column: a '}<strong>{'hard negative'}</strong>{', the passage of '}<C>{'v6_int_to_packed'}</C>{', which reads almost like the right passage for q1 (“Represent an address as 4 packed bytes…”) but describes the IPv6 function. The question for the lab is what the temperature does to how the loss treats such a passage.'}</Prose>
+
+      <EvTemperatureLab />
+
+      <Prose>{'Each cell’s upper number is the cosine from the downloaded model. Row 1 is the interesting one: q1’s hard negative scores 0.644, slightly above its own passage at 0.637. The loss turns each row into a probability distribution with a softmax of the similarities divided by a '}<strong>{'temperature'}</strong>{' τ, and asks for probability on the diagonal. For query i with similarities '}<InlineMath>{'s_{ij}'}</InlineMath>{':'}</Prose>
+
+      <MathBlock label="InfoNCE loss for one query">{'\\begin{aligned}p_{ij}&=\\frac{e^{s_{ij}/\\tau}}{\\sum_k e^{s_{ik}/\\tau}}\\\\ \\ell_i&=-\\log p_{ii}\\end{aligned}'}</MathBlock>
+
+      <Prose>{'This is cross-entropy with the right passage as the class, which '}<a href={lesson('loss-functions-ce-mse-focal-contrastive-triplet', 'deep-learning-fundamentals')}>{'Loss Functions'}</a>{' calls InfoNCE; van den Oord and colleagues named it in 2018. Move the slider. At τ = 1 the similarities, all between 0.23 and 0.70, are too close for the softmax to separate: every right passage gets about a quarter of the weight and the loss, 1.422, is barely below chance (ln 5 = 1.609). At τ = 0.05, the value all-MiniLM-L6-v2 was trained with (its library calls 1/τ = 20 the scale), a gap of 0.05 in cosine becomes a factor of e ≈ 2.7 in weight: q2 and q4 put over 0.95 on their positives, while q1 splits its weight between the positive and the hard negative.'}</Prose>
+
+      <Prose>{'Why that matters becomes clear from the gradient. Differentiating '}<InlineMath>{'\\ell_i'}</InlineMath>{' with respect to one similarity gives'}</Prose>
+
+      <MathBlock label="Gradient of the InfoNCE loss">{'\\frac{\\partial \\ell_i}{\\partial s_{ij}}=\\frac{p_{ij}-[\\,j=i\\,]}{\\tau}'}</MathBlock>
+
+      <Prose>{'where [j = i] is 1 on the diagonal and 0 elsewhere. A gradient step lowers each negative’s similarity in proportion to its weight '}<InlineMath>{'p_{ij}'}</InlineMath>{' and raises the positive’s by '}<InlineMath>{'1-p_{ii}'}</InlineMath>{'. At a small τ almost all the push goes to the negatives that are currently close, so the hard negatives drive learning; at a large τ easy negatives get as much push as hard ones. Too small a τ, and one mislabelled “negative” that is really a second right answer dominates the gradient. Two consequences follow for training sets: larger batches contain more and harder negatives, and mined hard negatives, like the IPv6 passage, teach distinctions that random ones do not.'}</Prose>
+
+      <Program file="infonce_numpy.py" />
+      <Output file="infonce_numpy.py.stdout.txt" />
+
+      <Prose>{'The programme computes the loss and its gradient with respect to the queries by the chain rule through '}<InlineMath>{'S=QP^{\\top}/\\tau'}</InlineMath>{', and checks the gradient against finite differences (agreement to 10⁻⁷). Its last lines show the in-batch effect on random training batches: with 7 negatives per query the loss is 0.789, with 127 it is 1.460, because each extra passage is one more chance for a close negative.'}</Prose>
+
+      <H3>{'How current models get their pairs'}</H3>
+
+      <Prose>{'The recipes differ mostly in where the pairs come from. Sentence-BERT fine-tuned BERT on labelled sentence pairs from natural-language inference datasets. E5 (Wang and colleagues, 2022) first trained contrastively on a large set of weakly related pairs collected from the web, which it calls CCPairs (titles with passages, questions with answers, posts with comments), then fine-tuned on labelled data; it was the first model the authors know of to beat BM25 on the BEIR retrieval benchmark zero-shot, without labelled data. GTE (Li and colleagues, 2023) used the same two stages over a broader mixture and reported that a 110-million-parameter model beat a commercial embedding API. Later models start from decoder language models of several billion parameters and pool the last token, but the objective is still InfoNCE over positives and negatives. Asymmetric tasks often add a short instruction or prefix to queries (E5 uses “query: ” and “passage: ”), and a model trained with prefixes must be used with them.'}</Prose>
+    </section>
+
+    <section>
+      <H2>{'4. Fine-tuning on your own pairs and measuring the result'}</H2>
+
+      <Prose>{'The docstring pairs give a way to test all of this on real text. Each pair is a docstring’s summary line (the query) and the rest of the docstring (the passage); the task is to find the passage from the summary among all passages of the same split. Pairs are split by top-level module, so no module, query or passage appears in two splits: 1,396 training pairs, 354 validation pairs and 335 test pairs.'}</Prose>
+
+      <Program file="build_corpus.py" />
+      <Output file="build_corpus.py.stdout.txt" />
+
+      <Prose>{'Two measurements matter, and they answer different questions. '}<strong>{'Recall@10'}</strong>{' here means: for what share of test queries is the right passage among the ten most similar? It measures the model. In sections 6–8 the same name is used for an index: what share of the exact top 10 does an approximate search return? That measures the index against exact search with the same model, whatever the model’s quality. Keep them apart; a perfect index on a poor model still retrieves poor results.'}</Prose>
+
+      <Prose>{'The programme below fine-tunes all-MiniLM-L6-v2 on the training pairs with the loss of section 3 (τ = 0.05, batches of 32, three epochs), picks the epoch by validation recall, and reports test recall once. Before training, it checks that the hand-written loss gives the same value as sentence-transformers’ multiple-negatives ranking loss on the same batch: 1.5937 both ways. That loss is the library’s name for InfoNCE with in-batch negatives.'}</Prose>
+
+      <Program file="finetune_mrl.py" />
+      <Output file="finetune_mrl.py.stdout.txt" />
+
+      <Prose>{'Read the table at the bottom row, 384 dimensions. The downloaded model puts the right passage in the top 10 for 0.785 of the test queries; three epochs of InfoNCE on 1,396 in-domain pairs raise that to 0.830, and recall@1 from 0.278 to 0.296. Validation recall moved little after the first epoch (0.822 to 0.825), which is how the programme chose its epoch without looking at the test set. Two cautions about precision. Each test query is 0.3 points of recall, so differences of a point or two are a handful of queries. And the same model scores slightly differently when texts are batched or rounded differently: this run’s 0.785 for the downloaded model is 0.779 in embed_corpus.py, and recall@1 moves more, because many passages are near-duplicates (like escape and unescape) whose order flips on tiny changes.'}</Prose>
+    </section>
+
+    <section>
+      <H2>{'5. Fewer dimensions: Matryoshka training'}</H2>
+
+      <Prose>{'Memory and search time grow with the number of dimensions, so it is tempting to keep only the first m numbers of each vector and normalise again. For an ordinary model nothing makes the first dimensions special, so truncation throws away information spread across all of them. '}<strong>{'Matryoshka Representation Learning'}</strong>{' (Kusupati and colleagues, NeurIPS 2022) trains the model so that prefixes work: the loss is applied to the first m dimensions for several m at once and summed,'}</Prose>
+
+      <MathBlock label="Matryoshka loss">{'\\mathcal{L}=\\sum_{m\\in\\mathcal{M}}\\ell\\big(q_{1:m},p_{1:m}\\big)'}</MathBlock>
+
+      <Prose>{'where '}<InlineMath>{'q_{1:m}'}</InlineMath>{' is the first m numbers of the query vector, normalised, and '}<InlineMath>{'\\mathcal{M}'}</InlineMath>{' is a set of sizes, usually halving: here 32, 64, 128, 256 and 384. The paper’s experiments are on image classification, BERT pretraining and ALIGN, an image–text contrastive model (a ViT-B/16 image encoder with a BERT text encoder) that is the closest of its settings to embedding retrieval; its Figure 2 shows each Matryoshka prefix classifying as accurately as a separate model trained at that size. The question here is whether the same holds for retrieval on the docstrings: the lab plots test recall against the dimensions kept, for the downloaded model and the two fine-tuned ones.'}</Prose>
+
+      <EvTruncationLab />
+
+      <Prose>{'Move the slider down from 384. All three models lose little down to 128 dimensions, a third of the memory. Below that they separate: at 32 dimensions the downloaded model finds the right passage in the top 10 for 0.576 of queries, the InfoNCE model 0.633 and the Matryoshka model 0.663; at 16, 0.391, 0.442 and 0.466. From 64 dimensions up, the two fine-tuned models are within a few test queries of each other, smaller than the run-to-run variation described above. So on this data the Matryoshka loss buys a few points only where vectors are cut very short, and it cost nothing measurable at full size. That a model not trained for truncation also degrades gracefully here is a property of this model and data, not a rule: check truncation on your own pairs before relying on it.'}</Prose>
+
+      <Prose>{'Commercial APIs expose the same idea. OpenAI’s text-embedding-3 models return 1,536 or 3,072 numbers by default and accept a '}<C>{'dimensions'}</C>{' parameter that shortens them; if you shorten vectors yourself, its guide says to normalise again, as this lesson does. A common use is two-stage search: a short prefix for a fast first pass over everything, then the full vectors to re-score a shortlist.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="5-production-landscape" />
+      <H2>{'6. Evaluating embedding models'}</H2>
+
+      <Prose>{'Section 4 already contains the most useful evaluation: your own queries, your own passages, labelled answers, a held-out split, and a metric that matches how results are used. A shared benchmark answers a different question, how a model does on many other people’s tasks, and it is where model rankings come from.'}</Prose>
+
+      <Prose>{'The '}<strong>{'Massive Text Embedding Benchmark'}</strong>{' (MTEB; Muennighoff and colleagues, 2022) gathered 58 datasets in 112 languages across 8 task types: retrieval, re-ranking, classification, clustering, pair classification, semantic textual similarity, summarisation and bitext mining. Its first finding was that no single embedding method dominated all task types; a model that is excellent at sentence similarity can be mediocre at retrieval, so read the retrieval column (nDCG@10) rather than the average. The benchmark has since changed shape:'}</Prose>
+
+      <Table label="Versions of the MTEB benchmark" headers={['Benchmark', 'Scope', 'What to know']} rows={MTEB_ROWS} />
+
+      <Prose>{'Three cautions follow from the table. A leaderboard number belongs to one benchmark version; an average on the 2022 English set and one on MTEB(eng, v2) are different measurements, and comparisons across them are meaningless. Public test sets can leak into training data, which is why RTEB keeps some sets private. And the leaderboard changes month by month, so this lesson names no leader: open '}<a href="https://huggingface.co/spaces/mteb/leaderboard">{'the leaderboard'}</a>{', pick the benchmark that matches your language and task, shortlist a few models by its retrieval scores, size and licence, then decide between them on your own pairs, as in section 4. The '}<C>{'mteb'}</C>{' package runs any benchmark task on your model with '}<C>{'mteb.get_tasks'}</C>{' and '}<C>{'mteb.evaluate'}</C>{'.'}</Prose>
+
+      <Prose>{'Recall@k asks only whether the right passage is in the top k. nDCG@10, the MTEB retrieval metric, also rewards putting it higher and handles several relevant passages with graded relevance; mean reciprocal rank averages one over the rank of the first right answer. '}<a href={lesson('retrieval-augmented-generation-rag')}>{'RAG'}</a>{' computes these on an end-to-end pipeline.'}</Prose>
+    </section>
+
+    <section>
+      <H2>{'7. Exact search and its cost'}</H2>
+
+      <Prose>{'The model is fixed now; the remaining question is finding the nearest vectors fast. '}<strong>{'Exact search'}</strong>{' (a “flat” index) computes the similarity of the query with every stored vector and keeps the k best: one matrix–vector product of N × d multiply-adds, then a partial sort, '}<C>{'argpartition'}</C>{' in NumPy, that finds the k best in O(N) without sorting everything. This is '}<a href={lesson('k-nearest-neighbors-knn', 'classical-ml')}>{'k-nearest-neighbour'}</a>{' search with cosine instead of distance. It is always right, and for the 6,521 docstrings it is all you need: '}<C>{'faiss_bench.py'}</C>{' below measures about 1.4 ms per query. Its cost grows in proportion to N, though.'}</Prose>
+
+      <EvScaling />
+
+      <Prose>{'In this run exact search took 2.7, 5.4, 11.8 and 24.1 ms for 12,500, 25,000, 50,000 and 100,000 vectors, roughly doubling with each doubling of N, while HNSW stayed between 0.15 and 0.23 ms and returned at least 98.9% of the exact top 10. At 100 million vectors of 768 dimensions the product alone is 7.7 × 10¹⁰ multiply-adds per query, and the vectors take 307 GB in float32, more memory than one machine usually has. '}<strong>{'Approximate nearest-neighbour'}</strong>{' (ANN) indexes give up a little accuracy to look at a small part of the corpus. Their quality is measured against exact search with the same vectors: '}<strong>{'ANN recall@10'}</strong>{' is the share of the exact top 10 that the index returns,'}</Prose>
+
+      <MathBlock label="ANN recall at 10">{'\\text{recall@10}=\\frac{\\lvert A\\cap E\\rvert}{10}'}</MathBlock>
+
+      <Prose>{'where A is the index’s top 10 and E the exact top 10, averaged over queries. A recall of 0.95 means half a result out of ten, on average, differs from the exact answer; the result that replaces it is usually nearly as similar. The next three sections build the three main families of ANN index, each from scratch in '}<C>{'ann_scratch.py'}</C>{' on the docstring vectors, and then with FAISS.'}</Prose>
+    </section>
+
+    <section>
+      <H2>{'8. Partition the space: IVF'}</H2>
+
+      <Prose>{'An '}<strong>{'inverted file index'}</strong>{' (IVF) clusters the stored vectors with '}<a href={lesson('k-means-hierarchical-clustering', 'classical-ml')}>{'k-means'}</a>{' into K cells, each with a centroid, and keeps a list of the vectors in each cell. A query is compared with the K centroids, and only the vectors in the '}<C>{'nprobe'}</C>{' nearest cells are scored. The lab asks when that misses a true neighbour. Click anywhere in the drawing (or focus it and use the arrow keys) to move the query.'}</Prose>
+
+      <EvIvfLab />
+
+      <Prose>{'The lab opens with 8 cells and one probed: the query sits near a cell boundary, and the cell its centroid picks holds only two of the five true neighbours; the three missed ones, rose rings, sit just across a boundary. Probe two cells and four are found; probe three and all five are, at the cost of scanning 57 of the 150 points instead of 21. Raise K and each cell shrinks, so one probe is cheaper but boundaries are everywhere. The failure has a clear shape: a query’s neighbours lie in a ball around it, cells are polygons, and the ball crosses into a neighbouring cell whenever the query is near an edge. In high dimensions almost every query is near some edge, which is why real IVF indexes probe several cells.'}</Prose>
+
+      <Prose>{'On the docstrings, with 64 cells of 34 to 205 vectors: one probe finds 55.0% of the exact top 10 while scanning 1.7% of the corpus; 4 probes, 83.3% for 6.5%; 16 probes, 96.3% for 24.9% (the first block of the programme’s output in section 9). The FAISS version is '}<C>{'IndexIVFFlat'}</C>{'; it has to be trained on a sample before vectors are added, and a common starting point for K is a small multiple of √N.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="4-from-scratch" />
+      <H2>{'9. Compress the vectors: product quantisation'}</H2>
+
+      <Prose>{'Deeper branch. IVF reduces how many vectors are scored but stores each one in full: 1,536 bytes for 384 float32 numbers. '}<strong>{'Product quantisation'}</strong>{' (PQ; Jégou, Douze and Schmid, 2011) stores each vector in a few bytes. Cut every vector into m sub-vectors, run k-means with 256 centroids separately in each sub-space, and replace each sub-vector by the one-byte index of its nearest centroid. Here is the mechanism at a size that fits on the page.'}</Prose>
+
+      <EvPq />
+
+      <Prose>{'Follow the stored vector x from the top. Its first sub-vector (0.42, 0.31) is nearest to centroid 0 of the first codebook, so its first code is 0, and likewise for the other three. Nothing else of x is kept. A query is not quantised: it stays exact, and before scanning, one table per sub-space is filled with the inner product of the query’s piece with every centroid. Scoring a stored vector is then m table lookups and m − 1 additions, however many numbers the vector had. This is '}<strong>{'asymmetric distance computation'}</strong>{' (ADC): only the stored side is approximated, which is more accurate than quantising both sides. The approximation error is the gap between x and its centroids: 0.677 instead of 0.690 here.'}</Prose>
+
+      <Program file="ann_scratch.py" />
+      <Output file="ann_scratch.py.stdout.txt" />
+
+      <Prose>{'The middle block of the output shows the trade-off on the docstrings. With m = 48 sub-vectors of 8 numbers, each vector takes 48 bytes, 32 times less than float32, and the codes alone find 79.3% of the exact top 10. The standard repair is to '}<strong>{'re-score'}</strong>{': take the top 100 by codes, fetch those 100 full vectors (from disk or a slower tier) and rank them exactly. That recovers all of the exact top 10 at m = 48 and 99.3% at m = 24. FAISS combines the two ideas as '}<C>{'IndexIVFPQ'}</C>{': IVF chooses the cells, PQ codes fill them. '}<strong>{'Binary quantisation'}</strong>{' is the extreme case: one bit per dimension, the sign, compared by Hamming distance with XOR and a bit count. It is the same 32 times smaller, loses more for models not trained for it, and is used the same way, as a first pass before re-scoring. '}<strong>{'Scalar quantisation'}</strong>{' to int8 keeps every dimension at one byte, a 4 times saving with little loss.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="6-visualizing-the-trade-offs" />
+      <H2>{'10. Walk a graph: HNSW'}</H2>
+
+      <Prose>{'Graph indexes take another route: connect each vector to some of its near neighbours, and answer a query by walking the graph, always moving to the neighbour closest to the query. On a single graph this greedy walk can take many steps across a large corpus. '}<strong>{'Hierarchical Navigable Small World'}</strong>{' graphs (HNSW; Malkov and Yashunin, arXiv 2016, IEEE TPAMI 2018) stack several graphs: every vector is on layer 0, a few are also on layer 1, fewer on layer 2, and the sparse upper layers act like express routes. The lab builds one on 150 points and searches it; click in any layer to move the query.'}</Prose>
+
+      <EvHnswLab />
+
+      <Prose>{'Read the layers from the top. The search starts at the single node on the highest layer and moves greedily to whichever neighbour is closer to the query, until no neighbour is closer; that node becomes the entry point one layer down (the amber path). On layer 0 it switches to a '}<strong>{'beam search'}</strong>{' that keeps the '}<C>{'ef'}</C>{' best candidates found so far and expands the closest unexpanded one, stopping when no candidate can improve the list. The white rings mark every point whose distance was computed. In two dimensions the greedy walk rarely goes wrong, so the lab mostly finds all five neighbours; the readout’s number to watch is how many distances were computed. The docstring vectors below show the recall trade-off that two dimensions hide.'}</Prose>
+
+      <Prose>{'Each inserted vector draws its top layer l at random from a uniform random number U between 0 and 1; the last line uses '}<InlineMath>{'m_L=1/\\ln M'}</InlineMath>{':'}</Prose>
+
+      <MathBlock label="HNSW level of a new node">{'\\begin{gathered}l=\\lfloor -m_L\\ln U\\rfloor\\\\P(l\\ge j)=e^{-j/m_L}\\\\=M^{-j}\\end{gathered}'}</MathBlock>
+
+      <Prose>{'because '}<InlineMath>{'-\\ln U'}</InlineMath>{' is exponentially distributed, so '}<InlineMath>{'P(-\\ln U\\cdot m_L\\ge j)=e^{-j/m_L}'}</InlineMath>{'. With '}<InlineMath>{'m_L=1/\\ln M'}</InlineMath>{', the value the paper recommends, each layer holds about 1/M of the layer below: the docstring index with M = 16 has 6,521, 387, 30, 2 and 1 nodes on layers 0 to 4, against expected 6,521, 408, 25, 1.6 and 0.1. A node is then linked into every layer up to its own: the insertion searches each layer for close candidates and keeps up to M of them as neighbours (2M on layer 0, the paper’s recommended cap). It keeps a candidate only if it is closer to the new node than to every neighbour already kept, a heuristic that spreads links in several directions instead of all into one cluster; both the lab and the programme use it.'}</Prose>
+
+      <Prose>{'The last block of '}<C>{'ann_scratch.py'}</C>{'’s output is the trade-off on 384 dimensions. With '}<C>{'ef_search'}</C>{' = 10 the search finds 93.6% of the exact top 10 after 209 similarity computations, 3.2% of the work of exact search; 40 gives 99.2% for 497; 160 gives 99.9% for 1,380. '}<C>{'ef_search'}</C>{' is set per query, so recall and speed can be traded at run time without a rebuild; M and '}<C>{'ef_construction'}</C>{' are fixed when the graph is built. The cost is memory for the links, about 4(2M + M/(M − 1)) bytes per vector for 4-byte ids: 132 bytes at M = 16, whatever the dimension.'}</Prose>
+
+      <H3>{'The same indexes in FAISS, measured'}</H3>
+
+      <Prose>{'FAISS implements all of these in C++ with vectorised distance code. The benchmark below builds them on the docstrings, then on 100,000 synthetic clustered vectors of the same dimension, where query time is large enough to measure, and times one query at a time on one thread.'}</Prose>
+
+      <Program file="faiss_bench.py" />
+      <Output file="faiss_bench.py.stdout.txt" />
+
+      <EvRecallLatency />
+
+      <Prose>{'Start with the docstrings (part 1). Exact search takes about 1.4 ms; HNSW at efSearch = 40 returns 99.4% of the exact top 10 in about 0.15 ms; IVF with 16 of 64 cells probed returns 96.6% in about 0.4 ms. Product quantisation shrinks the index from 10.0 MB to 0.7 MB at 48 bytes per vector, and its codes alone return 78.5%, the same picture as the scratch version. Part 2 and the plot show the same indexes on 100,000 vectors. Exact search now takes about 24 ms. HNSW reaches 98.9% at about 0.2 ms, roughly a hundred times faster; IVF reaches 93.7% with 4 of 1,024 cells probed and all of the exact top 10 with 16. IVF with PQ codes needs 7.6 MB instead of 156 MB, but its recall stops at 0.648 however many cells are probed: the missing results are lost to quantisation error, not to unprobed cells, and only re-scoring with full vectors (section 9) recovers them. The memory column also shows HNSW’s price: 168 MB, the 153.6 MB of vectors plus about 144 bytes of links and bookkeeping per vector.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="7-decision-matrix" />
+      <H2>{'11. What a vector database adds: filters, updates and shards'}</H2>
+
+      <Prose>{'An index library such as FAISS answers “which stored vectors are nearest?”. A vector database stores each vector with an ID and a '}<strong>{'payload'}</strong>{' of metadata (source, tenant, date, permissions), keeps them on disk, accepts writes while serving reads, and splits the collection across machines. Products differ in how they do this, so read their documentation for the version you run; the mechanisms underneath are few, and the first one is filtering.'}</Prose>
+
+      <H3>{'Filtering'}</H3>
+
+      <Prose>{'Real queries come with conditions: only this tenant’s documents, only pages updated this year. The obvious approach, search first and then drop ineligible results, fails when few documents pass: the top 10 may contain none of them. The opposite, filter first and search only the eligible vectors, is exact but cannot use an index built for the whole collection. The lab compares these on the HNSW graph’s layer 0; the slider sets the share of points that pass the filter.'}</Prose>
+
+      <EvFilterLab />
+
+      <Prose>{'The lab opens at 30% eligible: none of the unfiltered top 5 passes the filter, so searching first returns nothing. '}<strong>{'Filtering during the search'}</strong>{' walks the whole graph as usual but admits only eligible points to the result list, and this lab keeps walking until '}<C>{'ef'}</C>{' eligible points are found, as hnswlib does; it finds them all, but the number of distances climbs toward the whole collection as the share drops. Walking '}<em>{'only'}</em>{' eligible nodes fails differently: the blue links show that the eligible points fall into separate pieces, and a walk cannot cross from one piece to another. At 5%, exact search over the handful of eligible points is both cheapest and right.'}</Prose>
+
+      <Prose>{'The programme below repeats this on the docstrings, with each document’s module as its metadata. FAISS filters during an HNSW search with an '}<C>{'IDSelector'}</C>{', but its walk is bounded by '}<C>{'efSearch'}</C>{' whether or not candidates pass, so with a selective filter it simply returns fewer good results.'}</Prose>
+
+      <Program file="filtered_search.py" />
+      <Output file="filtered_search.py.stdout.txt" />
+
+      <Prose>{'With 42.6% eligible, searching the top 100 and then filtering is nearly exact. At 8.6%, filtering during the search at '}<C>{'efSearch'}</C>{' = 40 finds 72.4% and at 400 finds 99.1%, for 2,631 distances, more than the 562 that exact search over the eligible documents needs. At 0.5%, exact search scores 30 vectors and is right. So databases plan: Qdrant estimates how many points a filter keeps from its payload indexes and switches to exact search below a size threshold ('}<C>{'full_scan_threshold'}</C>{'), and it adds extra graph links per indexed payload value so filtered walks stay connected; its documentation notes the graph “starts to fall apart” for very strict filters. pgvector’s documentation recommends an ordinary index on the filter column, exact search for filters that match few rows, partial indexes or partitioning for a few common filter values, and, since version 1.0 by default, iterative index scans that continue the HNSW scan until enough rows pass.'}</Prose>
+
+      <H3>{'Updates and deletes'}</H3>
+
+      <Prose>{'Inserting into HNSW is the same operation as building it, one vector at a time. Deleting is harder, because other nodes’ links run through the deleted one. Most systems therefore mark a deleted vector instead of removing it (a '}<strong>{'tombstone'}</strong>{'), filter it out of results, and rebuild later: hnswlib’s '}<C>{'markDelete'}</C>{' only sets a flag, and Qdrant marks points deleted and has a vacuum optimiser rebuild a segment once its deleted share passes a configured fraction. An update is a delete plus an insert, because edited text needs a fresh vector.'}</Prose>
+
+      <Program file="updates_deletes.py" />
+      <Output file="updates_deletes.py.stdout.txt" />
+
+      <Prose>{'In FAISS, flat and IVF indexes support '}<C>{'remove_ids'}</C>{'; '}<C>{'IndexHNSWFlat'}</C>{' raises “not implemented”, so the programme uses a tombstone set as a search-time filter instead. Tombstones are cheap per delete but not free in total: deleted vectors still occupy memory and still sit on search paths, so a collection with many deletes slows down until it is compacted.'}</Prose>
+
+      <H3>{'Sharding and replication'}</H3>
+
+      <Prose>{'When one machine cannot hold the index or serve the traffic, the collection is split into '}<strong>{'shards'}</strong>{', each a complete index over part of the data.'}</Prose>
+
+      <EvShards />
+
+      <Prose>{'The node that receives a query fans it out to the shards and merges their partial results, which is how Qdrant’s distributed mode describes it. Each shard is searched with the full k, so shards multiply the work per query; what they buy is memory and parallelism. A '}<strong>{'shard key'}</strong>{' (Qdrant lets each point name its shard) sends a query that names the key to one shard, which suits per-tenant data. '}<strong>{'Replication'}</strong>{' keeps copies of each shard on other machines for availability and read throughput; Qdrant’s default replication factor is 1, no copy. When even shards are too large for memory, disk-based graph indexes help: DiskANN (Subramanya and colleagues, NeurIPS 2019) keeps PQ-compressed copies of all vectors in memory and the graph with full-precision vectors on SSD, so each round of its beam search reads a small beam of nodes from disk, and reports serving a billion SIFT vectors from one 64 GB workstation at over 95% recall@1 and under 3 ms mean latency.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="8-scaling-from-prototype-to-billion-vectors" />
+      <H2>{'12. Sizing memory and cost'}</H2>
+
+      <Prose>{'Everything above can be priced before anything is built. Memory per vector is the stored vector plus the index structure: for N vectors of dimension d stored with b bytes per number in an HNSW index,'}</Prose>
+
+      <MathBlock label="Memory of an HNSW index">{'\\begin{gathered}\\text{bytes}\\approx N b d\\\\+\\,4N\\big(2M+\\tfrac{M}{M-1}\\big)\\end{gathered}'}</MathBlock>
+
+      <Prose>{'The second term is the links: 2M four-byte ids on layer 0 and M on each higher layer, of which a vector has 1/(M − 1) on average, from section 10’s level distribution. '}<C>{'memory_sizing.py'}</C>{' checks it against FAISS: an index of 20,000 vectors with M = 16 takes 144.2 bytes per vector beyond the vector itself, against 132.3 bytes of links from the formula; the other 12 bytes are FAISS’s per-vector level and offset. The lab applies the formula.'}</Prose>
+
+      <EvMemoryLab />
+
+      <Prose>{'At 100 million vectors of 768 dimensions in float32, the vectors take 307.2 GB and the links 13.2 GB: the vectors dominate, so precision is the first lever. float16 halves them, int8 quarters them, and 96-byte PQ codes or one-bit binary vectors take 9.6 GB, small enough for one machine, as long as the full vectors stay on disk for re-scoring. The links do not shrink with the vectors: at M = 16 they take 132 bytes per vector, more than a 96-byte PQ code, so once vectors are compressed the graph is the larger term at any N (13.2 GB against 9.6 GB in the 100-million example). Dimension is the second lever (section 5), and with 3,072-dimensional vectors it matters more than anything else.'}</Prose>
+
+      <Program file="memory_sizing.py" />
+      <Output file="memory_sizing.py.stdout.txt" />
+
+      <Prose>{'Embedding costs money too. OpenAI lists text-embedding-3-small at about 62,500 pages per dollar for pages of about 800 tokens, which is $0.02 per million tokens; 100 million chunks of 500 tokens is 5 × 10¹⁰ tokens, $1,000 at that price. Self-hosting trades the fee for GPU time. Either way, the cost recurs every time the model changes, because a new model’s vectors cannot be compared with the old ones: the whole corpus must be re-embedded and the index rebuilt, so model upgrades are planned, not casual.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="9-failure-modes" />
+      <H2>{'13. How embedding search fails'}</H2>
+
+      <Prose>{'Most failures here are silent: the system returns ten results with plausible scores, and they are worse than they should be. Each row names the cause, the symptom and the check that catches it.'}</Prose>
+
+      <Table label="Failure modes of embedding search" headers={['Cause', 'Symptom', 'Check and fix']} rows={FAILURES} />
+
+      <Prose>{'The first row deserves its own sentence: vectors from two models, or two versions of one model, live in unrelated spaces, and cosine between them means nothing. Store the model name and revision with every vector and refuse queries across versions. The last row is outside this lesson: dense embeddings blur exact strings such as product codes, and '}<a href={lesson('hybrid-search-dense-sparse-reranking')}>{'Hybrid Search'}</a>{' combines them with lexical search such as BM25 and adds re-ranking.'}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
+      <Alias id="10-exercises" />
+      <H2>{'14. Practice'}</H2>
+
+      <Prose>{'Each task changes the numbers or the setting of an example in the lesson. Attempt it before opening the hint, and the hint before the solution.'}</Prose>
+
+      <section className="ev-practice" data-lesson-exercise>
+        <H3>{'1. Temperature by hand'}</H3>
+        <Prose>{'A batch has three queries and three passages. Query 1’s cosines with passages 1, 2, 3 are 0.81, 0.77 and 0.42; passage 1 is its positive. Compute its InfoNCE loss at τ = 0.5 and at τ = 0.02, and the share of its gradient push that goes to passage 2 at each temperature. Which temperature makes passage 2 matter, and why could that be a problem if passage 2 is in fact also a correct answer?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Divide each cosine by τ, subtract the largest, exponentiate and normalise. The push on negative j is proportional to its weight '}<InlineMath>{'p_{1j}'}</InlineMath>{', so the share going to passage 2 is '}<InlineMath>{'p_{12}/(p_{12}+p_{13})'}</InlineMath>{'.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'At τ = 0.5 the scaled scores are 1.62, 1.54 and 0.84. Subtracting the largest and exponentiating gives 1, '}<InlineMath>{'e^{-0.08}=0.923'}</InlineMath>{' and '}<InlineMath>{'e^{-0.78}=0.458'}</InlineMath>{', which sum to 2.381, so p = 0.420, 0.388 and 0.192 and the loss is −ln 0.420 = 0.868. Passage 2 gets 0.388/(0.388 + 0.192) = 67% of the push. At τ = 0.02 the scaled scores are 40.5, 38.5 and 21: relative weights 1, '}<InlineMath>{'e^{-2}=0.135'}</InlineMath>{' and '}<InlineMath>{'e^{-19.5}\\approx 0'}</InlineMath>{', so p = 0.881, 0.119 and 0.000, the loss is 0.127, and passage 2 gets essentially all of the push. The low temperature concentrates learning on the close negative. If passage 2 is a second right answer (a duplicate or a near-duplicate document), the model is pushed hard to separate two texts that should be close: false negatives hurt most at low τ, which is why training sets are de-duplicated and mined hard negatives are filtered.'}</Prose></details>
+      </section>
+
+      <section className="ev-practice" data-lesson-exercise>
+        <H3>{'2. Normalise or not'}</H3>
+        <Prose>{'A support search stores 2,000 help articles. A pipeline change wrote 300 of them with vectors that were not normalised; their lengths are between 1.6 and 2.4. The index uses inner product. A user’s query has cosine 0.68 with the right article (correctly normalised) and 0.45 with an unrelated article from the batch of 300 whose vector has length 2.2. Which ranks higher, and by how much? What two fixes are there, and which one would you deploy first?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'For a unit query, the inner product equals the cosine times the stored vector’s length.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Right article: 0.68 × 1 = 0.68. Unrelated article: 0.45 × 2.2 = 0.99. The unrelated one ranks first, by 0.31, and every article from the bad batch is boosted 1.6 to 2.4 times, so that batch crowds the top results for many queries. Fix 1: normalise the 300 stored vectors (divide each by its length) and add a check at write time that rejects vectors whose length differs from 1 by more than, say, 10⁻³. Fix 2: switch the index to a cosine metric so it normalises itself. Deploy the first: it repairs the data, it is cheap (300 divisions, no re-embedding), and the write-time check stops the next pipeline bug.'}</Prose></details>
+      </section>
+
+      <section className="ev-practice" data-lesson-exercise>
+        <H3>{'3. Two meanings of recall'}</H3>
+        <Prose>{'A team reports “recall@10 = 0.99” for their product search, and users still complain that the right product is often missing. Their evaluation compared an HNSW index with exact search on 500 queries. Explain what 0.99 measured and what it did not, design the measurement that would explain the complaints, and say what result would point at the model rather than the index.'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Section 4 separates the two. What would you need that the team did not have?'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'0.99 is ANN recall: the index returns 99% of what exact search with the same vectors returns. It says nothing about whether exact search finds the right product. The missing measurement needs labels: a set of real queries, each with the product(s) a person judged correct, split so the labelled queries are not used for tuning. Compute the share of queries whose labelled product is in the exact top 10 (model recall@10), and the same for the index. If exact search already misses the product for, say, 30% of queries, the model is at fault (domain mismatch, exact product codes that embeddings blur) and no index setting will help; try fine-tuning on in-domain pairs or adding lexical search. If exact search finds it but the index does not, raise '}<C>{'ef_search'}</C>{' or M.'}</Prose></details>
+      </section>
+
+      <section className="ev-practice" data-lesson-exercise>
+        <H3>{'4. Expected layers of a graph'}</H3>
+        <Prose>{'An HNSW index will hold 3 million vectors with M = 24 and '}<InlineMath>{'m_L=1/\\ln 24'}</InlineMath>{'. How many nodes do you expect on layers 1, 2, 3 and 4? About how many layers will the graph have? How many bytes of links per vector, and in total, with 4-byte ids? What changes in the layer counts if someone sets '}<InlineMath>{'m_L=1/\\ln 2'}</InlineMath>{' by mistake?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'P(level ≥ j) = '}<InlineMath>{'e^{-j/m_L}'}</InlineMath>{', which is '}<InlineMath>{'24^{-j}'}</InlineMath>{' here. The top layer is where the expected count drops to about 1.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Layer j holds about 3 × 10⁶ / 24^j nodes: 125,000 on layer 1, 5,208 on layer 2, 217 on layer 3, 9 on layer 4, and 0.38 on layer 5, so the graph has about 5 or 6 layers (log base 24 of 3 million is 4.7). Links per vector: 4 × (48 + 24/23) = 196.2 bytes; for 3 million vectors, 0.59 GB. With '}<InlineMath>{'m_L=1/\\ln 2'}</InlineMath>{', half the nodes reach each next layer: 1.5 million on layer 1, 750,000 on layer 2, and about 21 layers. Upper layers then overlap heavily, links per vector grow to 4 × (48 + 24) = 288 bytes on average (each node has about one higher layer), and the express routes are no longer sparse, so search does more work per layer.'}</Prose></details>
+      </section>
+
+      <section className="ev-practice" data-lesson-exercise>
+        <H3>{'5. Size an index for a legal archive'}</H3>
+        <Prose>{'A law firm will embed 40 million passages with a 1,280-dimensional model and serve them from one machine with 256 GB of memory, of which 200 GB may hold the index. Which of these fit: float32 vectors with HNSW at M = 32; float16 with HNSW at M = 16; int8 with HNSW at M = 16? Embedding costs $0.05 per million tokens, and passages average 350 tokens: what does embedding the archive cost, and what does re-embedding it cost when the model changes?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Bytes per vector = b·d + 4(2M + M/(M − 1)).'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Links at M = 32: 4 × (64 + 32/31) = 260.1 bytes; at M = 16: 132.3 bytes. float32 + M = 32: 5,120 + 260 = 5,380 bytes × 4 × 10⁷ = 215.2 GB: does not fit in 200 GB. float16 + M = 16: 2,560 + 132 = 2,692 bytes → 107.7 GB: fits, with room for growth. int8 + M = 16: 1,280 + 132 = 1,412 bytes → 56.5 GB. float16 is the usual choice: the loss from half precision is negligible for retrieval, but a rebuild that holds a second copy in memory needs 2 × 107.7 = 215.4 GB, more than the 200 GB allowed, so rebuild on another machine or one segment at a time; int8 at 56.5 GB would leave room for two copies. Embedding: 4 × 10⁷ × 350 = 1.4 × 10¹⁰ tokens × $0.05 per million = $700, and the same again at every model change, plus the rebuild.'}</Prose></details>
+      </section>
+
+      <section className="ev-practice" data-lesson-exercise>
+        <H3>{'6. Plan a filtered query'}</H3>
+        <Prose>{'A multi-tenant help centre keeps 12 million articles in one HNSW index. Tenant A owns 4.8 million articles, tenant B owns 30,000. Each query must return the 10 most similar articles of the asking tenant. For each tenant, which strategy would you use (search then filter, filter during the search, exact search over the tenant’s articles, or a separate shard), roughly how many distances does it compute, and what could go wrong?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Work out the eligible share for each tenant, then compare with what section 11’s programme showed at similar shares.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Tenant A is 40% of the index. Filtering during the search costs about the same as an unfiltered search (a few hundred to a few thousand distances) and finds nearly everything; searching a deeper top k (say 50) and filtering also works, since about 20 of 50 results will be A’s. Tenant B is 0.25%: a graph walk would meet almost no eligible nodes, so post-filtering returns nothing and filtered traversal either returns too few results or walks most of the graph. Exact search over B’s 30,000 articles costs 30,000 distances, a few milliseconds, and is always right. Better still, give tenants a shard key or their own collection: B’s queries then search a small index of their own, and A’s are not slowed by B’s data. What could go wrong: a planner that estimates filter sizes badly picks the wrong strategy, so check its choice on both tenants.'}</Prose></details>
+      </section>
+
+      <section className="ev-practice" data-lesson-exercise>
+        <H3>{'7. Extend the scratch HNSW: deletes with repair'}</H3>
+        <Prose>{'Copy '}<C>{'ann_scratch.py'}</C>{' and add '}<C>{'delete(i)'}</C>{' to the HNSW class: mark node i deleted, exclude deleted nodes from search results (but still walk through them), and add '}<C>{'compact()'}</C>{' that removes deleted nodes from every link list and reconnects each affected node by re-running neighbour selection over its remaining links plus its deleted neighbours’ links. Delete a random 20% of the corpus with seed 3, measure recall@10 against exact search over the surviving vectors at '}<C>{'ef_search'}</C>{' = 40, before and after '}<C>{'compact()'}</C>{', and report the similarities computed per query in each case.'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Keep a boolean array '}<C>{'deleted'}</C>{'. In '}<C>{'search_layer'}</C>{', push every neighbour onto the candidate heap but only non-deleted ones onto the result heap, and keep the same stopping rule. The entry point must not be deleted after compaction: if it is, pick the surviving node with the highest level.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Success criteria rather than one number, because recall depends on your repair rule: before compaction, recall should stay close to the 0.992 of section 10 (deleted nodes still route the walk) while similarities per query rise, since walked-through deleted nodes cost distances but fill no result slots. After '}<C>{'compact()'}</C>{', no link may point to a deleted node (assert it), every surviving node should still be reachable from the entry point on layer 0 (check with a breadth-first search), recall should be close to the pre-deletion value, and similarities per query should fall back toward their pre-deletion level. If recall drops sharply after compaction, your repair is losing long links: include the deleted neighbours’ links as candidates before re-running selection, which is what the hint describes and what production systems approximate by rebuilding segments.'}</Prose></details>
+      </section>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="further-learning">
+      <Alias id="11-further-reading" />
+      <H2>{'Further learning'}</H2>
+      <ul>
+        <li><a href="https://www.sbert.net/docs/sentence_transformer/training_overview.html">{'Sentence Transformers documentation: training overview'}</a>{' (current docs). How to fine-tune an embedding model on your own pairs with the library used in section 4, including the losses for in-batch and hard negatives and Matryoshka training. Read after section 5.'}</li>
+        <li><a href="https://github.com/facebookresearch/faiss/wiki">{'FAISS wiki'}</a>{'. The index types, the index-factory strings (“IVF1024,PQ48”), guidelines for choosing an index by size and memory, and the special operations such as removal. The practical companion to sections 7–10.'}</li>
+        <li><a href="https://qdrant.tech/documentation/concepts/indexing/">{'Qdrant documentation: indexing'}</a>{'. A clear account of payload indexes, filterable HNSW and when the planner switches to exact search; read with section 11’s filter lab.'}</li>
+        <li><a href="https://arxiv.org/abs/2205.13147">{'Kusupati and colleagues, Matryoshka Representation Learning'}</a>{' (NeurIPS 2022). Section 3 states the loss in one equation; Figure 2 is the comparison with separately trained models of each size.'}</li>
+        <li><a href="https://huggingface.co/blog/rteb">{'Introducing RTEB'}</a>{' (Hugging Face blog, October 2025). Why public retrieval benchmarks can be learned, and how private sets guard against it. Read with section 6.'}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="references">
+      <H2>{'Technical references'}</H2>
+      <Prose>{'All pages were read on 10 December 2026 unless a version is named.'}</Prose>
+      <ul>
+        <li>{'Reimers and Gurevych, '}<a href="https://arxiv.org/abs/1908.10084">{'Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks'}</a>{', EMNLP 2019: 65 hours with BERT against about 5 seconds with SBERT for the most similar pair among 10,000 sentences (section 1).'}</li>
+        <li><a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">{'sentence-transformers/all-MiniLM-L6-v2 model card'}</a>{': 384 dimensions, mean pooling, normalised outputs (sections 1–5). Run locally with sentence-transformers 6.0.0, transformers 5.5.4 and PyTorch 2.6.0.'}</li>
+        <li>{'Karpukhin and colleagues, '}<a href="https://arxiv.org/abs/2004.04906">{'Dense Passage Retrieval for Open-Domain Question Answering'}</a>{', EMNLP 2020: in-batch negatives (section 3).'}</li>
+        <li>{'van den Oord, Li and Vinyals, '}<a href="https://arxiv.org/abs/1807.03748">{'Representation Learning with Contrastive Predictive Coding'}</a>{', 2018: the InfoNCE loss (section 3).'}</li>
+        <li>{'Wang and colleagues, '}<a href="https://arxiv.org/abs/2212.03533">{'Text Embeddings by Weakly-Supervised Contrastive Pre-training'}</a>{' (E5; v2, February 2024): CCPairs, contrastive pre-training, first to beat BM25 zero-shot on BEIR (section 3).'}</li>
+        <li>{'Li and colleagues, '}<a href="https://arxiv.org/abs/2308.03281">{'Towards General Text Embeddings with Multi-stage Contrastive Learning'}</a>{' (GTE), 2023: multi-stage contrastive training; a 110M-parameter model beating a commercial API (section 3).'}</li>
+        <li>{'Kusupati and colleagues, '}<a href="https://arxiv.org/abs/2205.13147">{'Matryoshka Representation Learning'}</a>{', NeurIPS 2022: the nested loss (section 3 of the paper) and Figure 2 (section 5 here).'}</li>
+        <li>{'Muennighoff, Tazi, Magne and Reimers, '}<a href="https://arxiv.org/abs/2210.07316">{'MTEB: Massive Text Embedding Benchmark'}</a>{', EACL 2023: 8 task types, 58 datasets, 112 languages; no method dominates all tasks (section 6).'}</li>
+        <li>{'Enevoldsen and colleagues, '}<a href="https://arxiv.org/abs/2502.13595">{'MMTEB: Massive Multilingual Text Embedding Benchmark'}</a>{' (v4, November 2025; ICLR): over 500 tasks in 250+ languages (section 6).'}</li>
+        <li><a href="https://github.com/embeddings-benchmark/mteb">{'mteb repository README'}</a>{': '}<C>{'MTEB(eng, v2)'}</C>{', '}<C>{'mteb.get_tasks'}</C>{' and '}<C>{'mteb.evaluate'}</C>{' (section 6).'}</li>
+        <li>{'Malkov and Yashunin, '}<a href="https://arxiv.org/abs/1603.09320">{'Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs'}</a>{' (arXiv 1603.09320 v4; IEEE TPAMI 2018): Algorithm 1 line 4 for the level, '}<InlineMath>{'m_L=1/\\ln M'}</InlineMath>{' and Mmax0 = 2M in section 4.1, the neighbour heuristic (Algorithm 4), and Kleinberg’s navigable small worlds as background (section 10).'}</li>
+        <li>{'Jégou, Douze and Schmid, '}<a href="https://doi.org/10.1109/TPAMI.2010.57">{'Product Quantization for Nearest Neighbor Search'}</a>{', IEEE TPAMI 33(1), 2011: sub-space codebooks and asymmetric distance computation (section 9).'}</li>
+        <li><a href="https://github.com/facebookresearch/faiss/wiki/Special-operations-on-indexes">{'FAISS wiki: special operations on indexes'}</a>{': '}<C>{'remove_ids'}</C>{' for flat, IVF and ID-map indexes (section 11). FAISS 1.15.0 was run for every FAISS number, including '}<C>{'IndexHNSWFlat.remove_ids'}</C>{' raising “not implemented”.'}</li>
+        <li><a href="https://github.com/nmslib/hnswlib/blob/master/hnswlib/hnswalg.h">{'hnswlib source, hnswalg.h'}</a>{': with a filter the base-layer search stops only when ef allowed results are held; '}<C>{'markDelete'}</C>{' sets a flag and does not change the graph (section 11).'}</li>
+        <li><a href="https://qdrant.tech/documentation/concepts/indexing/">{'Qdrant: indexing'}</a>{', '}<a href="https://qdrant.tech/documentation/ops-optimization/optimizer/">{'optimizer'}</a>{' and '}<a href="https://qdrant.tech/documentation/scaling/distributed_deployment/">{'distributed deployment'}</a>{': filterable HNSW and '}<C>{'full_scan_threshold'}</C>{'; deleted points marked and vacuumed by '}<C>{'deleted_threshold'}</C>{'; fan-out to shards, '}<C>{'shard_key'}</C>{' and replication factor 1 by default (section 11).'}</li>
+        <li><a href="https://github.com/pgvector/pgvector">{'pgvector README'}</a>{' (v1.0.0): HNSW defaults '}<C>{'m'}</C>{' = 16 and '}<C>{'ef_construction'}</C>{' = 64, '}<C>{'hnsw.ef_search'}</C>{' 40 by default, filtering advice and iterative index scans on by default for HNSW in 1.0 (section 11).'}</li>
+        <li>{'Subramanya and colleagues, '}<a href="https://papers.nips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html">{'DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node'}</a>{', NeurIPS 2019: compressed vectors in memory, graph and full vectors on SSD; a billion points with 64 GB of memory (section 11).'}</li>
+        <li><a href="https://developers.openai.com/api/docs/guides/embeddings">{'OpenAI embeddings guide'}</a>{': 1,536 and 3,072 default dimensions, the '}<C>{'dimensions'}</C>{' parameter, normalising after manual shortening, about 62,500 pages per dollar for text-embedding-3-small (sections 5 and 12).'}</li>
+      </ul>
+      <Prose>{'Runnable files: '}<a href={CODE + 'README.md'} download>{'README.md'}</a>{' explains the order in which to run them and '}<a href={CODE + 'data-provenance.md'} download>{'data-provenance.md'}</a>{' describes the docstring corpus and its licence. The corpus is in '}<C>{'stdlib_docs.json'}</C>{' and its embeddings in '}<C>{'vectors.npz'}</C>{'. Each '}<C>{'.stdout.txt'}</C>{' file is the saved output of a run with Python 3.12.8.'}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="readiness">
+      <H2>{'Ready to continue'}</H2>
+      <Prose>{'In brief: an embedding model tokenizes text, encodes it, pools the token vectors into one and normalises it, so that cosine, dot product and distance agree. Contrastive training with InfoNCE and in-batch negatives shapes the space, with the temperature deciding how much hard negatives count; Matryoshka training makes vector prefixes usable. Evaluate models on your own labelled pairs and read benchmark scores per task and per version. Exact search is linear in the corpus; IVF partitions, PQ compresses and HNSW walks a layered graph, each trading recall measured against exact search for time or memory. A vector database adds filtering that must be planned by selectivity, deletes by tombstone and compaction, and shards that fan out and merge; and memory is dominated by the vectors until they are compressed.'}</Prose>
+      <Prose>{'You are ready to move on if you can, without the page: trace a sentence to a unit vector and say what pooling and normalising do; compute an InfoNCE loss and say what lowering τ does to the gradient; explain the two meanings of recall@10 and measure each; choose between flat, IVF, IVF + PQ and HNSW for a given size, memory and recall target; plan a filtered query from its selectivity; and estimate an index’s memory and embedding cost.'}</Prose>
+      <Prose>{'Next, '}<a href={lesson('graphrag-agentic-rag')}>{'GraphRAG & Agentic RAG'}</a>{' builds on this retrieval layer: instead of one nearest-neighbour search per question, the system follows links between documents or lets the model decide when and what to search again.'}</Prose>
+    </section>
+  </div>;
+}
+
+export default {
+  title: 'Embedding Models & Vector Databases',
+  slug: 'embedding-models-vector-databases',
+  readTime: '~80 min read + 90 min practice',
+  content: EmbeddingModelsVectorDbLesson,
+};

@@ -1,0 +1,7 @@
+best match for the query: doc 478 (get_raw_docstring)
+  IndexIDMap2(Flat)  remove_ids removed 1; top 3 now [458, 931, 932]
+  IndexIVFFlat       remove_ids removed 1; top 3 now [458, 931, 932]
+  IndexHNSWFlat      remove_ids failed: remove_ids not implemented for this type of index
+  IndexHNSWFlat with a tombstone filter: top 3 [458, 931, 932] (the vector and its links stay in the graph)
+
+updated id 7 in the flat index: still 6,520 vectors (one was deleted above); stored vector now equals the new one: True

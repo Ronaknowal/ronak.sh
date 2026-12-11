@@ -1,0 +1,28 @@
+trace_id f38b2ffc80a4df5a51c9bc701e7ea419
+span                         span_id           parent            start    end     ms
+POST /v1/chat                a5aec7978306d03b  -                     0   2446   2446
+  route model                f3f49249dc28ff90  a5aec7978306d03b      3      8      5
+  chat assistant-small       e255accb1a466884  a5aec7978306d03b     10    902    892
+    engine request           e512148239292d22  e255accb1a466884     11    901    890
+      queue                  9f19950499dd251d  e512148239292d22     11    191    180
+      prefill                6bad6be28e7aa6e9  e512148239292d22    191    321    130
+      decode                 9293de8fc88b2875  e512148239292d22    321    901    580
+  execute_tool search_orders d7a7a3cc8c3d5f16  a5aec7978306d03b    906   1141    235
+  chat assistant-small       c6cd75e9bb049a79  a5aec7978306d03b   1146   2383   1237
+    engine request           7dabe929c4a334bf  c6cd75e9bb049a79   1147   2382   1235
+      queue                  c5e818fac0433cbd  7dabe929c4a334bf   1147   1162     15
+      prefill                70eb9a0a96263ae6  7dabe929c4a334bf   1162   1242     80
+      decode                 00a61f933d6c51e3  7dabe929c4a334bf   1242   2382   1140
+  output filter              14aa4e719d3c7dec  a5aec7978306d03b   2387   2442     55
+  evaluate answer            498893101c593af5  a5aec7978306d03b   3086   4336   1250
+
+traceparent sent to the engine (second call): 00-f38b2ffc80a4df5a51c9bc701e7ea419-c6cd75e9bb049a79-01
+traceparent carried on the evaluation queue:   00-f38b2ffc80a4df5a51c9bc701e7ea419-a5aec7978306d03b-01
+every span has the same trace_id: True
+
+first call: engine TTFT 311 ms, TPOT 14.5 ms over 41 tokens, finish ['tool_calls']
+second call: engine TTFT 96 ms, TPOT 6.0 ms over 191 tokens, finish ['stop']
+user waits 1242 ms for the first visible token and 2446 ms for the whole answer
+
+log line: {"ts_ms": 2383, "level": "info", "event": "model_call_done", "trace_id": "f38b2ffc80a4df5a51c9bc701e7ea419", "span_id": "c6cd75e9bb049a79", "model": "assistant-small", "input_tokens": 2140, "output_tokens": 191, "finish_reason": "stop"}
+its span: chat assistant-small

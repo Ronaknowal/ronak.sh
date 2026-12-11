@@ -32,7 +32,7 @@ data. Installing packages is separate from the once-run study below.
 | response_scores.py | Unmodified shifted-target and mask dependency |
 | records.json / selection.json | Full selected rows as released and the deterministic selection audit |
 | provenance.json / UltraFeedback-LICENSE.txt | Exact dependency source and dataset attribution/license |
-| study-protocol.md | Fixed budget, terminal rule, interpretations and limitations, written before fitting; its text is kept byte-identical because its hash is part of the study record |
+| study-protocol.md | Data, procedure, settings, outputs and limits of the study, all fixed before fitting |
 
 The scratch experiment uses 24 training and 12 held-out pairs, one causal block
 with width 24, and lexical/punctuation tokens. Held-out unknowns remain unknown;
@@ -50,6 +50,11 @@ to a local cache. The browser only replays saved observations.
 python -B run_all.py --prepare --output-dir runs --cache model-cache
 python -B run_all.py --output-dir runs --cache model-cache --stage all
 ```
+
+The saved run's preparation step hashed `study-protocol.md` and `provenance.json`
+along with the other inputs. Both files were later reworded for readers without
+changing any setting, so their current hashes differ from the hashes that run
+used. A preparation you run yourself hashes the files you have.
 
 Saved successful stages are reused only when their exact input and result
 bindings remain valid. A failed stage keeps its failed stage record; inspect it

@@ -1,0 +1,53 @@
+{
+  "topicId": "embedding-models-vector-databases",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/embedding-models-vector-databases/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-10T14:28:03.834679+00:00",
+      "manuscript": "src/learn/data/topics/embedding-models-vector-db.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/EmbeddingVectorDbDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/embedding-models-vector-db.jsx": "0071d8afd9fd3dba8e5a3fee1bba6590fa2327647df32e04a27288d85b3cab08",
+        "src/learn/components/lesson-labs/EmbeddingVectorDbShared.jsx": "33253d09d0f4be752d291926e08959607137df14b67ac20b909ee2fd4039de52",
+        "src/learn/components/lesson-labs/EmbeddingVectorDbDrawings.jsx": "651166e42698711478b0abb09236f2285fb5182c28e858d23a57b58aa1c9f4c4",
+        "src/learn/components/lesson-labs/EmbeddingVectorDbLabs.jsx": "18705c398bedaf9ae8363676510978d492af31cd3042179be79b9dff8bbdb409",
+        "src/learn/components/lesson-labs/embedding-vector-db.css": "4eaa42066558f8b923df180e1d87b0f16e2f1210d35f0e7d4992a7fae086a8be",
+        "src/learn/data/embedding-vector-db-models.js": "4b2a0f4167cf824ac17dc7a9345219182e8a4c9d10113aa0d94ee19f005d41b6",
+        "src/learn/data/embedding-vector-db-data.js": "1bd85270f8bc3775c65ade26b7aada6a05b0162e1e3c1ba0c2e5a79c13382ecb",
+        "public/learn-code/embedding-models/README.md": "74676c46d237a2464c3d5b70619a8a171555846d15de0934b38f69c1c1f0f0ba",
+        "public/learn-code/embedding-models/ann_bench.json": "702ed205e9c2f47f30985d807779529287594f1fd3fa9f166c74a5de7d2a35d1",
+        "public/learn-code/embedding-models/ann_scratch.py": "7d48091cded205d74c206c9277a0ca027a8ab1885b41e5740de677e5ef0e91ad",
+        "public/learn-code/embedding-models/ann_scratch.py.stdout.txt": "b7c1577a818dd3e49eb6b009bd67ab1984921ce26163699da8f7976e6ca7dcbc",
+        "public/learn-code/embedding-models/build_corpus.py": "af94b525a3238773b91d43ead36bd509ce93c3bc646b29d7c1184b8524334ad0",
+        "public/learn-code/embedding-models/build_corpus.py.stdout.txt": "a36abbdc462820530744b4125782037ee22f3a76e8afc6803f2c49d39de57488",
+        "public/learn-code/embedding-models/data-provenance.md": "9b711c161f02f41382cf4db4458a70d6ccd66bc5030a0c2404c494fd8e7b9543",
+        "public/learn-code/embedding-models/embed_corpus.py": "0058d91a3de366d20060d330abbac880c5b55f4d6332c81f38b94c2af2916a2f",
+        "public/learn-code/embedding-models/embed_corpus.py.stdout.txt": "41407ccb2595047aa549bb8ff373636824c4d259f3d85d8e2728fc9cd22fe814",
+        "public/learn-code/embedding-models/faiss_bench.py": "a012b598a9e8d8f501137448782e2509584e6779519b65a88573f42a1d6315fc",
+        "public/learn-code/embedding-models/faiss_bench.py.stdout.txt": "099ae0e5704b4b8b789e6945b72a657fa5c136d04183442c521ba9b3b12b9069",
+        "public/learn-code/embedding-models/filtered_search.py": "749b9ae3eb7fa2b3c252f0280b9adf296e0294cc3a544d7e4bd6db39bded8ccf",
+        "public/learn-code/embedding-models/filtered_search.py.stdout.txt": "04f373f3f46a796d0768e31ff8a8fa7ad78464e0abd87fdff53a7ab6d49ab632",
+        "public/learn-code/embedding-models/finetune_mrl.py": "1d067384f2bf8e1212afd84a8348f7fc7b29db571956bbbcaecac74fabafa302",
+        "public/learn-code/embedding-models/finetune_mrl.py.stdout.txt": "5d5a55a252223e126cee5ae1235a76f93ef7f6c044969d542975f36b4f466cf1",
+        "public/learn-code/embedding-models/infonce_numpy.py": "1286690a3d4e9e070f28fd3a34d3bf4f327df780d37db58aa0cc124dcd862a28",
+        "public/learn-code/embedding-models/infonce_numpy.py.stdout.txt": "d133821ea161e3afe0554f1905e8b1d4251bca70dec42ebaefb109567595b22d",
+        "public/learn-code/embedding-models/memory_sizing.py": "8bfa9ff4f69b62793365da81afa73c03c96676779ed6737a75a32cd01913a5b1",
+        "public/learn-code/embedding-models/memory_sizing.py.stdout.txt": "cff18322808f39cd56406dc2ced87009aa94ff0f58bfb8a150adb4a49b5bc45e",
+        "public/learn-code/embedding-models/similarity.py": "d9112073a499e55bd3c926a4fab0a4c0019fb16de1e5ab8334cc58c5cf73fa61",
+        "public/learn-code/embedding-models/similarity.py.stdout.txt": "c7afcabe968c8e7a5e7a5e97dba44bb0fc3691edcd36c34c991a52ae42bdcb2c",
+        "public/learn-code/embedding-models/stdlib_docs.json": "8e18ad4092f78aa2cf8c3de3ebbdfdb07efaf063aacb72b3b8efc048bf638ba9",
+        "public/learn-code/embedding-models/truncation.json": "b829375ff6048dc4a5f14c58dc7757c1ca1688ce5282c7e275a8de81998361cb",
+        "public/learn-code/embedding-models/updates_deletes.py": "94acc6725cdc1d53be469e29d67bc92fada838e02f75e8f7f4421b6bf3bfb370",
+        "public/learn-code/embedding-models/updates_deletes.py.stdout.txt": "79c35b3d24d645362fab48d7b6296586deb4d3267e8022010017242ef2b12cc9",
+        "public/learn-code/embedding-models/vectors.npz": "49a92bb65f7d72923eda67a6b471e1a0bf1e166a622458c20601a4d8c9b64a4b"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections and research.md; then close implementation and add the topic to the deep-research registry."
+  }
+}

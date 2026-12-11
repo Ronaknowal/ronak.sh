@@ -1,0 +1,27 @@
+corpus 6,521 x 384, 689 queries; exact search scores all 6,521 vectors per query
+
+IVF with 64 cells (sizes 34 to 205)
+  n_probe= 1: recall@10 0.550, scans  1.7% of the corpus
+  n_probe= 2: recall@10 0.714, scans  3.3% of the corpus
+  n_probe= 4: recall@10 0.833, scans  6.5% of the corpus
+  n_probe= 8: recall@10 0.908, scans 12.7% of the corpus
+  n_probe=16: recall@10 0.963, scans 24.9% of the corpus
+
+product quantisation, 256 centroids per sub-space (1 byte per sub-vector):
+  m=12: 12 bytes per vector (128x smaller), recall@10 0.536; top 100 by codes then exact rescoring: 0.953
+  m=24: 24 bytes per vector ( 64x smaller), recall@10 0.659; top 100 by codes then exact rescoring: 0.993
+  m=48: 48 bytes per vector ( 32x smaller), recall@10 0.793; top 100 by codes then exact rescoring: 1.000
+  m=96: 96 bytes per vector ( 16x smaller), recall@10 0.887; top 100 by codes then exact rescoring: 1.000
+
+HNSW, M=16 (32 links on layer 0), ef_construction=64, mL=1/ln 16 = 0.361
+  layer 0:  6521 on it; expected N/16^l =  6521.0
+  layer 1:   387 on it; expected N/16^l =   407.6
+  layer 2:    30 on it; expected N/16^l =    25.5
+  layer 3:     2 on it; expected N/16^l =     1.6
+  layer 4:     1 on it; expected N/16^l =     0.1
+  build: 573 similarity computations per inserted vector
+  ef_search= 10: recall@10 0.936,    209 similarities per query ( 3.2% of exact)
+  ef_search= 20: recall@10 0.978,    310 similarities per query ( 4.8% of exact)
+  ef_search= 40: recall@10 0.992,    497 similarities per query ( 7.6% of exact)
+  ef_search= 80: recall@10 0.998,    827 similarities per query (12.7% of exact)
+  ef_search=160: recall@10 0.999,   1380 similarities per query (21.2% of exact)

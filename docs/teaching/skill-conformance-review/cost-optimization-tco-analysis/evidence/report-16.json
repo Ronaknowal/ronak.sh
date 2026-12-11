@@ -1,0 +1,129 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → ater programme imports it.\n\ntco_model.py\ntco_model.py\nCopy\nD",
+   "runon? pIn | kWh | eEr | dAt | p5en | nOr | iPy | mPy"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "mathScroll": [],
+  "splitNums": [],
+  "minFont": [
+   [
+    "Monthly cost of serving 150,000 output M",
+    13.611,
+    "true"
+   ],
+   [
+    "One node's monthly capacity split into d",
+    13.611,
+    "true"
+   ],
+   [
+    "API cost and self-hosting cost against m",
+    13.611,
+    "true"
+   ],
+   [
+    "Nodes needed in each hour of a 30-day mo",
+    13.611,
+    "true"
+   ],
+   [
+    "Monthly cost against the number of commi",
+    13.61,
+    "true"
+   ],
+   [
+    "Cumulative cash for one node over 36 mon",
+    13.611,
+    "true"
+   ],
+   [
+    "Yearly compliance cost against the numbe",
+    13.611,
+    "true"
+   ],
+   [
+    "Monthly saving of buying instead of the ",
+    13.611,
+    "true"
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 348,
+  "noEffect": [],
+  "selects": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "1280": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/\\\\[a-z]+/ → nodes_needed(x, VOLUME)} nodes\\n\")\n\nrows = []\nfor key, name ",
+   "/[A-Za-z]_\\{?[a-z0-9]/ → ater programme imports it.\n\ntco_model.py\ntco_model.py\nCopy\nD",
+   "runon? pIn | kWh | eEr | dAt | p5en | nOr | iPy | mPy"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "mathScroll": [],
+  "splitNums": [],
+  "minFont": [
+   [
+    "Monthly cost of serving 150,000 output M",
+    14,
+    ""
+   ],
+   [
+    "One node's monthly capacity split into d",
+    14,
+    ""
+   ],
+   [
+    "API cost and self-hosting cost against m",
+    14,
+    ""
+   ],
+   [
+    "Nodes needed in each hour of a 30-day mo",
+    14,
+    ""
+   ],
+   [
+    "Monthly cost against the number of commi",
+    14,
+    ""
+   ],
+   [
+    "Cumulative cash for one node over 36 mon",
+    14,
+    ""
+   ],
+   [
+    "Yearly compliance cost against the numbe",
+    14,
+    ""
+   ],
+   [
+    "Monthly saving of buying instead of the ",
+    14,
+    ""
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 331,
+  "noEffect": [],
+  "selects": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ }
+}

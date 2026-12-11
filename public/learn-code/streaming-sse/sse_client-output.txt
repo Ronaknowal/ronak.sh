@@ -1,0 +1,7 @@
+text: Streaming shows the first words while the rest is still being written — 你好.
+2 network reads ended in the middle of a character
+TTFT 367 ms; 15 gaps: median 50.7 ms, largest 66.7 ms; last id 16
+decode without stream: true: "data: ��好"
+abort after 3 events:
+  client: kept "Streaming shows", last id 3
+  server: client gone, stopped after 3 tokens

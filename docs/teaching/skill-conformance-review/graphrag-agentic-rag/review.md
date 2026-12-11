@@ -85,3 +85,141 @@ Retain after correction: the two-failure motivation (multi-hop joins and corpus-
 Evidence kept in this folder: `pagerank-eq-390-32.png`.
 
 Scratch: `scratchpad/review/gr/` (`code/` blocks as rendered plus `chain.py`/`chain.out`, `chk.py`/`chk.out`; `pass/` 32 px at 1280/390/768; `pass16/` 16 px at 1280/390). Shared tools: `scratchpad/review/g3/`.
+
+## Corrections
+
+Full rewrite, revision 1 (author record; independent closure review pending). Design, sources and claim ledger: `research-record.md` in this folder. Practice leak check: `practice-leak-check.mjs` in this folder.
+
+### Material findings
+
+1. **GraphRAG query mechanism.** The PageRank/BFS score and cosine-ranked summaries are gone. §§2–6 teach the paper's pipeline (text units → element instances with gleaning → merged summaries → hierarchical communities → bottom-up community reports), local search as the docs and the v3.3.0 context builder define it (entity-description matching; reports, entity/relationship tables and text units filled by fixed shares 0.15/0.5 and the builder's orderings), and global search as map-reduce over one level's reports (0–100 ratings, drop 0, sort, fill). The paper's evaluation (comprehensiveness, diversity, empowerment, directness control; C0–C3, TS, SS; win rates; root-level token savings) is taught in §7. No PageRank traversal is presented.
+2. **Outputs and determinism.** Seven unnamed blocks replaced by a named bundle `public/learn-code/graphrag/` (corpus, extraction, communities, retrieval, search, agent loop, evaluation, library bridge, cost) with README, data provenance, requirements, saved stdout in `outputs/`, results JSON and a zip. Everything is deterministic (sorted node order, no randomness); outputs are verbatim from one run on Python 3.12.8. The agent loop's answer comes from grading real retrieved text units, never a hard-coded string. The browser models (`src/learn/data/graphrag-models.js`) were compared with the programmes over every reachable state: 0 differences.
+3. **Modularity.** `communities.py` computes Q over all pairs via the per-community form Σ[L_c/m − γ(d_c/2m)²] on an undirected weighted graph; `library_bridge.py` shows identical Q to `networkx.community.modularity` and that networkx Louvain finds the same partitions (γ = 0.5, 1, 2). A drawn hand-worked example (two triangles: 0.357 vs 0) sits before the formula.
+4. **Self-RAG training.** §9 states the paper's pipeline: GPT-4 labels (4k–20k per type) → Llama 2-7B critic with a conditional LM objective → offline corpus marking → 7B/13B generator trained with next-token prediction, retrieved text masked; inference threshold, segment beam and weighted critique score. Results scoped to the paper's tasks. Unsupported generalisations removed.
+5. **Invented figures.** The heatmap and text step traces are gone; every drawing and lab value is computed from the shipped corpus by the same rules as the programmes.
+6. **Out-of-date library facts.** Incremental indexing now taught via the `update` command and update indexing methods (v3.3.0 source). Library settings in §11 are read from the v3.3.0 source; LangChain/LlamaIndex class claims dropped. Index cost is a programme with the measured extraction-prompt length (6,483 characters), separate input/output prices labelled as assumptions, gleaning and report calls. The O(N log N) Leiden claim is removed.
+7. **Basic objects drawn; labs added.** Diagram gaps 1–7 closed (below). Four labs: chunk ranking, communities (γ, level), local-search context (question, budget), agent loop (question, step budget, policy).
+8. **Practice.** Seven new tasks with hidden hints and worked solutions in native disclosures: hand modularity on a new 7-node graph, a local-search fill at an unreachable budget, a programme change with exact values (add c19), a loop diagnosis, index pricing with new parameters, routing a new workload, a design decision about where judgment lives. Leak check over body, drawing labels, every lab state, outputs, results and bundle docs: 0 leaks.
+9. **Bundle and names.** All code blocks have learner-facing filenames (`run-graphrag-programs.sh`, `graphrag-cli.sh`, programme names); the decision matrix code block is gone.
+10. **Equations.** Three short display formulas in a local wrapper; checked for inner overflow at 390/32, 768/32 and 390/16 (see browser results below).
+11. **Small text.** All drawings are SVG at 14 units with narrow compositions that switch before labels drop under 12 CSS px; control and list text is em-based.
+12. **Notation and terms.** No raw underscores; PageRank, Cypher and MDP dropped; modularity, Louvain, Leiden, ReAct, IRCoT, CRAG and Self-RAG are each introduced where used.
+13. **Sections and links.** Shared opening (summary, prerequisites, route), practice, further learning, technical references and readiness endings. Links: RAG, Embeddings & Vector DBs, Graphs BFS/DFS, Agent Workflow Frameworks, Guardrails, Hybrid Search (next). Planned unpublished owners are not linked.
+
+### Diagram gaps
+
+1. Entity graph: `GrEntityGraph`, typed node shapes, directed predicate-labelled edges, weight, provenance list per edge (numbers on narrow screens).
+2. Indexing pipeline: `GrExtractionTrace` traces c04 through mentions, slots, patterns and instances; merging and reports follow in §§2–4 with the graph and report output.
+3. Leiden resolution and hierarchy: `GrCommunityLab` (γ 0.25–2.5, level 0/1) with Q at γ and at 1 and the report list; Louvain plus connectivity split is stated as not Leiden's refinement.
+4. Local vs global: `GrLocalLab` (context budget bar by section, graph highlighting) and `GrMapReduce`.
+5. Agent loop: `GrAgentLoop` and `GrAgentLab`.
+6. Self-RAG: `GrSelfRag` (inference tokens and training pipeline).
+7. Modularity worked example: `GrModularityExample`.
+
+### Minors
+
+1. Ten authors listed. 2. Self-RAG claim scoped; weights location not asserted. 3. Hues: organizations blue rectangles, people rose rounded; communities keep an anchor hue across γ; no green. 4. Unsourced thresholds removed. 5. Process words removed. 6. Section titles are plain strings; no "controls" promise without labs. 7. Decision matrix replaced by a routing discussion and practice 6. 8. NP-hardness cited (Brandes et al. 2008).
+
+### Retained after correction
+
+The two failures (multi-hop joins, corpus-wide questions) open the lesson; "GraphRAG enriches the index; agentic RAG enriches the querying process" is §1's bridge; the finance scenario survives as the invented company folder with single-hop, relational and aggregation questions; the corpus-stability and indexing-cost argument is in §7; the eight failure modes are in §10 (plus missed extraction and wrong entry entities); the "benchmark on the questions that motivate the method" argument is §10. Removed on purpose: the PageRank traversal, the MDP framing, unverified framework class names, and unsourced latency/accuracy thresholds.
+
+### Environment note
+
+While checking local packages, one `tiktoken.get_encoding` call fetched an encoding file into the user temp cache (`%TEMP%/data-gym-cache`). It is not used by the lesson or programmes and was left in place.
+
+### Browser verification (author)
+
+Production build `dist-fix-graphrag` served on port 7177 (since stopped; build deleted). Edge with a real 32 px default font at 390, 768 and 1280, and the normal 16 px font at 390 and 1280: no console errors, no page overflow, no scrolling or clipped display maths (inner `.lesson-math-display` measured), no clipped text, no split inline code, no select text wider than its box, no `undefined`/`NaN`/`Infinity`, no SVG label touching another label, line, arrowhead, frame or circle, smallest drawing label 12.9 px. Lab sweeps covered every select option × every slider step of all four labs with the same checks: 0 issues. Control-to-changed-element gaps (32 px font): at most 724 of 844 at 390, 382 of 1024 at 768, 342 of 900 at 1280. Summary: `browser-checks.json`; screenshots `entity-graph-390-32.png`, `local-lab-768-32.png`. Rendered text was also checked for process words (subject uses such as "query rewrite" only).
+
+Open for the reviewer: no observed learner; the GraphRAG library route is documented from the 3.3.0 source but not run (needs model access); Leiden's refinement phase is described, not implemented.
+
+
+## Closure (round 1, 2026-12-10)
+
+Independent closure reviewer. Server http://localhost:4795 (`dist-review247`, build started 10:47:53). All 30 topic files listed in `ledger-row-proposal.json` were last modified between 04:45 and 10:27 on 2026-12-10, before the build start.
+
+**Verdict: not accepted. One material defect (narrow entity-graph badge overlapping a node); everything else checked is closed. Minors below.**
+
+### Material (blocks closure)
+
+1. **Narrow entity graph: relationship badge 3 sits on the Kestrel Bank node** (`GraphRagGraph.jsx`, narrow branch of the edge-label map; every use of `EntityGraph` at 390 px with both 16 px and 32 px fonts: §2 entity graph, community lab, local-search lab). Badge 3 marks Bob Ellis → Finco. It is offset 17 units to side +1 of its diagonal, so its centre is at about (137, 314) in the 380-unit drawing with r = 11. That reaches x = 148, past Kestrel Bank's left edge at x = 144. The node is drawn after the badge, so the node's outline cuts through the badge circle and covers part of it. The badge also sits farther from its own line than from Kestrel Bank, so "3" reads as Kestrel Bank's label (seen in `scratchpad/closure/graphrag/out32-first/w390-el02.png`, `w390-el06.png`, `w390-el07.png`; zoom `crop-graph390.png`, `crop-comm390.png`). The author's "no label touching … frame or circle" check and my own text-based check both missed it because the digit is not crossed; only the badge circle is. **Fix:** move badge 3 to the other side of its line (side −1, towards Waystone, which has clearance) or onto the line. Keep every badge circle at least 3 units clear of every node rectangle. Then add a circle-versus-node-box clearance test to the drawing check.
+
+### Minor
+
+1. §7 says the single-hop question is cheap for chunk search because "local search spends its budget on reports and tables first". At 50 words no report enters. The real cause is the fixed text-unit share (25 words at 50), with Tarn Grid's c10 ordered before c12 (tie on relationship count, then by id). Reword.
+2. Self-RAG figure caption: "A weighted score of the critique probabilities ranks the candidates" leaves out the segment-probability term. The body and formula (f = p_t + C) are correct. Say "the segment's probability plus a weighted critique score".
+3. Inline file names: in practice 3–5, the shared inline-code handling puts a break opportunity before the extension, so "communities" / ".py" splits at 1280/32 and "agent_loop" / ".py" at 1280/32 and 390/16. Also "index_" / "cost.py" at 390/32. A line starting with ".py" is a mid-token split. It is shared-component behaviour, not lesson CSS; locally, `gr-nowrap` on short file names would avoid it.
+4. Practice 1's edge list breaks inside "r–s," and "s–t," / "s–u," at the en dash (390/32, 768/32, 1280/32). Keep each edge name whole (nowrap span or a non-breaking joiner).
+5. `index_cost.py` charges 30 tokens per gleaning request. The 3.3.0 `CONTINUE_PROMPT` is 187 characters (about 47 tokens). The value is labelled an assumption, and the effect on totals is under 0.1 %, so it is optional to align.
+6. Shared follow-up, not blocking: 18 `pre` code/output blocks scroll sideways inside themselves at 390, 768 and 1280.
+7. The narrow Self-RAG drawing leaves an empty band of about 80 units below "out of the generator's loss" (narrow height 860).
+
+### What was checked
+
+- **Hashes.** All 30 raw-byte SHA-256 values in `ledger-row-proposal.json` recomputed: 30 match. The row is revision 1 with no `previousRevisions`, as the review required. The zip's 22 members are byte-identical to the files beside it.
+- **Programmes.** Python 3.12.8 here, networkx 3.3, scikit-learn 1.7.2, numpy 2.4.4, scipy 1.16.2 (the stated environment), offline. I read all nine programmes first; none loads weights or data from the network. I ran them in a scratch copy (`scratchpad/closure/graphrag/run/`) in README order with the README arguments. All 7 stdout files and all 3 results JSON files are byte-identical to `outputs/` and `results/`. The library bridge reproduces Q to 6 decimals against `networkx.community.modularity` at γ = 0.5, 1 and 2. networkx Louvain finds the same partition for all 20 seeds. The scikit-learn TF-IDF top 4 equals the scratch ranking.
+- **JS models vs Python.** `scratchpad/closure/graphrag/dump.mjs` vs `dump.py` compares the graph, every γ step 0.25–2.5 at both hierarchy levels (partitions, Q at γ and at 1, report texts), local search for 5 questions × budgets 20–200, chunk coverage, global contexts, the chunk rankings, and the agent runs for 5 questions × steps 1–6 × 3 policies. Result: 0 differences.
+- **Honesty of the stand-ins.** The corpus is invented (README, `data-provenance.md`, §1). The entity list and evidence are described as hand-labelled. Extraction is seven patterns, said to replace the model. Reports and map ratings are templates and rules, said to stand in for the model. The agent policy is scripted, as §8 and the docstrings state. The library route is stated as not run. Leiden refinement is stated as not implemented. The agent answer comes from graded retrieved text, not a fixed string.
+- **Recomputed by hand or Python.** The modularity worked example (two triangles: 3/7 − 1/4 = 0.179 each, Q = 0.357; all-in-one Q = 0). Practice 1 (degrees 3, 2, 3, 4, 2, 3, 1; Q = 0.2716 and 0.2222). Practice 2 (11/37/27; 0 + 22 + 33 = 55; 20 unused). Practice 3, run with c19 added: 18 relationships, the same four γ = 1 communities, Q 0.3984 → 0.4118, the same level-1 split. Practice 4, simulated without the seen set: c02 then c17 at steps 2–6, all incorrect, no full answer. Practice 5: 364 chunks, 1,092 calls, 3,843,840 in, 546,000 out, 11.53 + 6.55 = 18.08. Body numbers: ranks (c02 2nd, c03 8th; 40 words stops after 2 units); 21-word share at 60; lender at 130; founder 100 vs 110 (> 104 of 208 folder words); map scores 33/33/67/none and 132 map words; 18.1–23.4 input tokens per corpus token; 4,000 → 1,818 / 2,000 calls; 34 + 367 + 969 + 1,310 = 2,680 reports.
+- **Sources** (WebFetch, 2026-12-10). GraphRAG paper v2: ten authors; gleaning; "almost twice as many entity references" at 600 vs 2,400 tokens on HotPotQA; map-reduce with shuffling, chunking, 0–100 helpfulness, 0 dropped, sorted reduce; C0–C3 = 34/367/969/1,310 (podcast); root "over 97% fewer tokens"; comprehensiveness 72–83% / 72–80%; hierarchical Leiden; bottom-up reports with sub-community substitution; 600/100 chunks; repeated comparisons. graphrag v3.3.0 tag (released 2026-10-08): defaults in `config/defaults.py` match every value in §11 (1,200/100; organization, person, geo, event; `max_gleanings` 1; claims off; `max_cluster_size` 10; `use_lcc`; seed; 0.5/0.15/10/10/12,000; 12,000/1,000/2,000). CLI (`cli/main.py`): init, index, update, prompt-tune, query; `--community-level` defaults to 2. `IndexingMethod`: standard, fast, standard-update, fast-update. The fast method uses NLP noun phrases with an LLM for reports only (docs). `GRAPH_EXTRACTION_PROMPT` is 6,483 characters (measured from the tag). The local context builder puts in-network relationships first, then out-network sorted by (links, rank/weight). Traag et al. abstract: up to 25% badly connected, 16% disconnected, connectivity guaranteed. Han et al. 2502.11371v4: 65.8% HotpotQA answer entities in the KG; RAG best on detailed single-hop questions, graph methods on multi-hop; 13.6%/11.6% unique answers; selection and integration both help. Self-RAG: GPT-4 labels, 4k–20k per type, Llama 2-7B critic with a conditional LM objective, generator 7B/13B with next-token prediction and retrieved passages masked, threshold 0.2, weights 1.0/1.0/0.5, Retrieve yes/no/continue, IsUse 1–5, ChatGPT comparison on PubHealth, PopQA, biography and ASQA. CRAG v3: T5-large 0.77B; upper and lower thresholds; Incorrect → ChatGPT keyword rewrite and web search; Self-CRAG. IRCoT: up to 21 points retrieval, ACL 2023. LazyGraphRAG blog (2024-11-25): indexing cost identical to vector RAG and 0.1% of full GraphRAG; LLM use deferred to query time. All lesson statements on these points agree with the sources.
+- **Practice.** 7 tasks; 14 native `details`, all closed on load; no graded gates or "Practice N" presets. Leak check over the rendered body without the practice section plus the text, drawing labels and selected options of all 182 reachable lab states: no practice answer or distinctive setup value found (0.2716/0.272, 0.2222/0.222, 0.1358/0.136, 0.4118/0.412, 22/81, 18.08, 3,843,840, 546,000, 1,092, 364, 10,560, c19, data centre, X200, R7, torque, 55 of 75 and others). The only hit, 0.111, is c18's TF-IDF similarity in the ranking figure, which is unrelated. The bundle's code, outputs and results contain none of these values. Practices 2, 5, 6 and 7 apply body rules to new numbers or settings; the answers are not stated.
+- **Browser** (Edge persistent profiles with a real 32 px or 16 px default font). Scripts: `scratchpad/closure/graphrag/pass.cjs` and `code.cjs`; output in `out32/` (final run), `out32-first/` (first 390 run) and `out16/`.
+  - Results at 390/32, 768/32 and 1280/32, plus 390/16 and 1280/16 base: direct-load page overflow 0; no console errors; all remote code blocks loaded; no inner `.lesson-math-display` overflow; no select option wider than its box; no undefined/NaN/null/Infinity or raw TeX in prose (the two regex hits are inside Python source in `pre`).
+  - Smallest drawing label: 12.89 px at 390 (both fonts), 13.44 at 768/32 and 14 at 1280/16.
+  - Sweeps of every reachable state at 390/32, 768/32 and 1280/32 (chunk ranking × 5; community γ 0.25–2.5 × 2 levels; local 5 questions × 40–200 by 10; agent 4 questions × 3 policies × steps 1–6) checked for labels outside the drawing, overlaps, strokes through labels, partial fills under labels, small labels, page overflow and scrolling: 0 findings.
+  - Control gaps (32 px font) to every changed element, including the context lists, report lists and readouts: largest 764 of 844 at 390, 422 of 1024 at 768 and 382 of 900 at 1280.
+  - CSS braces balanced (54/54). `find-jsx-comma-text.mjs`: no findings. No JSX inline-tag run-ons. Process-word scan: only plain "new" and "inspected" (a docstring meaning "can be looked at").
+  - I looked at screenshots of every figure at 390/32, the entity graph and agent lab at 1280/32, and Self-RAG and the agent lab at 1280/16. That is how material item 1 was found.
+- **Links and sections.** Prerequisites, practice, further learning, references and readiness endings are present. Links go to RAG, Embeddings, Graphs, Guardrails, Agent Workflow Frameworks and Hybrid Search. I did not resolve the `?module=` parameter of each `lesson()` link against the curriculum inventory (the inventory script was too slow under the RAM limit); the Graphs and Agent Workflow module values match other lessons.
+
+Coverage limit: label checks for the 768 and 1280 sweeps are by script only; I looked at screenshots for 390 and selected 1280 states.
+
+## Corrections (closure round 1)
+
+- **Material 1, narrow badge 3.** `GraphRagGraph.jsx` now places narrow badge 3 on its own line at 0.2 of the way from Bob Ellis, in the gap between the Kestrel Bank and Bob Ellis rows (centre about (152, 367), r = 11: 9 units below Kestrel Bank, 21 above Bob Ellis, clear of Waystone). The drawing check now tests every circle against every rectangle and flags any circle within 3 units of a box it is not inside (`circle/box`); results below.
+- **Minor 1.** §7 now gives the real cause: local search gives text units half the budget (25 words at 50), and c10, tied with c12 on relationship count and first by id, fills it before c12 fits, so local search needs 60 words.
+- **Minor 2.** The Self-RAG caption now says "the segment's probability plus a weighted critique score ranks the candidates".
+- **Minor 3.** Short file names inside practice are `gr-nowrap` locally.
+- **Minor 4.** Practice 1's edge names use word joiners around the en dash, so each edge stays whole.
+- **Minor 5.** `index_cost.py` now charges 47 tokens per gleaning request (the 187-character continue prompt), with a comment. The programme was rerun and `outputs/index_cost.txt` replaced with the new stdout; the "18 to 23 input tokens per corpus token" statement still holds (18.1–23.4). Practice 5's hint and solution are recomputed: 3,547 and 4,047; 10,594 per chunk; 3,856,216 input; cost 11.57 + 6.55 = 18.12. The zip was rebuilt and the leak check's needles updated (0 leaks).
+- **Minor 6.** Shared `pre` scrolling is a shared CodeBlock behaviour; left for the shared owner, not changed here.
+- **Minor 7.** The narrow Self-RAG drawing height is reduced from 860 to 790.
+- **Material 1, follow-up.** With badge 3 on its line, the line now has a gap where the badge sits, so no stroke passes under the digit.
+- **Verification (closure round 1).** Rebuilt `dist-fix-graphrag` and served it on port 7177. Edge with a real 32 px font at 390, 768 and 1280, and with 16 px at 390 and 1280. The circle-versus-box test was added (any badge or node circle within 3 units of a box it is not inside). Every lab state was swept (every select option × every slider step). Results: 0 console errors, 0 page overflow, 0 maths overflow, 0 clipped text, 0 inline-code splits, 0 select overflow and 0 SVG issues. The smallest label is 12.9 px at 390. The 390 runs come from the final build; 768 and 1280 come from the build just before it, which differed only in the narrow badge-3 line gap. `browser-checks.json` and `entity-graph-390-32.png` are updated. The practice leak check reports 0 leaks.
+
+
+## Closure recheck (round 2, 2026-12-10)
+
+Independent closure reviewer. Server http://localhost:4797 (`dist-review251`, build started 19:06:19). Changed sources (`graphrag-agentic.jsx`, `GraphRagFigures.jsx`, `GraphRagGraph.jsx`, `index_cost.py`, `outputs/index_cost.txt`, the zip) were all modified between 11:41 and 12:01, before the build start.
+
+**Verdict: ACCEPT.** The round-1 material item is closed and no regression was found. One minor fix did not take effect in the browser; it is listed below and does not block.
+
+### Listed items
+
+- **Material 1 (narrow badge 3): closed.** I looked at the entity graph, the community lab and the local-search lab at 390 px with a 32 px font and with a 16 px font (`scratchpad/closure/graphrag/r2-g32.png`, `r2-c32.png`, `r2-l16.png`, plus `r2out32/`, `r2out16/` w390-el02/06/07). Badge 3 now sits on the Bob Ellis → Finco line, near Bob Ellis, in a gap in the line, and clear of Kestrel Bank and Bob Ellis. I measured every badge circle against every node box in the same drawing (SVG units): the smallest gap in all three narrow drawings, in every reachable lab state, is 5.5. No circle comes within 3 of a box, and no line runs through a digit.
+- **Minor 1 (§7 cause): closed.** The text now names the 25-word text-unit share and the c10/c12 tie broken by id, which matches the model (c10 11 words + c12 15 = 26 > 25; fits at 60).
+- **Minor 2 (Self-RAG caption): closed.** It now includes the segment's probability.
+- **Minor 3 (file-name splits): still open, minor.** The practice file names now carry `gr-nowrap` (computed `white-space: nowrap`). The shared inline-code handling still inserts `<wbr>` (for example `communities<wbr>.py`), and Edge breaks at `<wbr>` even under nowrap. Rendered splits remain: "index_" / "cost.py" at 390/32, "agent_" / "loop.py" at 768/32 and 390/16, and "communities" / ".py" and "agent_loop" / ".py" at 1280/32. Fix: render these file names without `<wbr>` (for example a span with `white-space: nowrap` around plain text outside the code element's wbr insertion), or accept them as shared behaviour.
+- **Minor 4 (practice 1 edge names): closed.** No edge name breaks at any width.
+- **Minor 5 (`index_cost.py`): closed.** I ran it offline (Python 3.12.8); stdout is byte-identical to `outputs/index_cost.txt`. 18.1–23.4 input tokens per corpus token still matches the body. I recomputed practice 5: 364 chunks, 1,092 calls; gleaning inputs 3,000 + 500 + 47 = 3,547 and 3,000 + 1,000 + 47 = 4,047; 10,594 per chunk; 3,856,216 input; 546,000 output; 11.57 + 6.55 = 18.12. The text matches.
+- **Minor 6 (shared `pre` scrolling): shared follow-up.** 18 `pre` blocks still scroll sideways inside themselves. The page itself does not overflow.
+- **Minor 7 (narrow Self-RAG height): closed.** Height is 790, nothing is clipped, and the empty band is gone (`r2-selfrag390.png`).
+
+### Integrity
+
+- All 30 raw-byte SHA-256 values in `ledger-row-proposal.json` match (revision 1, no `previousRevisions`).
+- The 22 zip members are byte-identical to the bundle files.
+- `practice-leak-check.mjs` reports 0 leaks across 456 visible texts.
+- The rendered body plus the text of all 182 lab states contains none of the new practice-5 values (3,547, 4,047, 10,594, 3,856,216, 18.12) or the earlier ones.
+
+### Regressions
+
+I re-ran `scratchpad/closure/graphrag/pass2.cjs` on 4797 (output in `r2out32/`, `r2out16/`, `r2-32.log`, `r2-16.log`):
+- **Full runs with a real 32 px font at 390, 768 and 1280:** every reachable state swept (chunk ranking × 5; community γ 0.25–2.5 × 2 levels; local 5 questions × 40–200; agent 4 questions × 3 policies × 1–6 steps). The sweeps found 0 label, overlap, stroke, fill, overflow or scrolling problems. The only lines were my script's report of the 5.5 circle gap, which is not a defect.
+- **Base checks with a 16 px font at 390 and 1280.**
+- **All widths:**
+  - no direct-load overflow, no console errors, no display-maths overflow;
+  - every code block loaded;
+  - smallest drawing label 12.89 px;
+  - largest control gap 764 of 844 at 390, 422 of 1024 at 768 and 382 of 900 at 1280.

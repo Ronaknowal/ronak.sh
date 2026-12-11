@@ -1,0 +1,9 @@
+== 390px font 16 (root 16px): docOverflow 0, wide 0, labels 0, fill 0, text 2, process 0, gaps 0 (max 431), noEffect 0, errors 0, sweep 0
+  minFont Time line of one reque:12.6n | Roofline with prefill :12.6n | Two time lines of one :12.6n | Router, prefill pool a:12.6n | Prefill of 4000 tokens:12.6n | Four tenths of a secon:12.6n | 99th-percentile time t:12.6n | State diagram of a KV :12.6n
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ → r that section 5 will need.\n\ndg_common.py\ndg_common.py\nCopy\n","runon? aSc | tSe | iBa | pSp | rXi | lCo"]
+== 768px font 16 (root 16px): docOverflow 0, wide 0, labels 0, fill 0, text 2, process 0, gaps 0 (max 438), noEffect 0, errors 0, sweep 0
+  minFont Time line of one reque:13n | Roofline with prefill :13n | Two time lines of one :13n | Router, prefill pool a:13n | Prefill of 4000 tokens:13n | Four tenths of a secon:13n | 99th-percentile time t:13n | State diagram of a KV :13n
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ → r that section 5 will need.\n\ndg_common.py\ndg_common.py\nCopy\n","runon? aSc | tSe | iBa | pSp | rXi | lCo"]
+== 1280px font 16 (root 16px): docOverflow 0, wide 0, labels 0, fill 0, text 2, process 0, gaps 0 (max 264), noEffect 0, errors 0, sweep 0
+  minFont Time line of one reque:13 | Roofline with prefill :13 | Two time lines of one :13 | Router, prefill pool a:13 | Prefill of 4000 tokens:13 | Four tenths of a secon:13 | 99th-percentile time t:13 | State diagram of a KV :13
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ → r that section 5 will need.\n\ndg_common.py\ndg_common.py\nCopy\n","runon? aSc | tSe | iBa | pSp | rXi | lCo"]

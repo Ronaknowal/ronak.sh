@@ -1,0 +1,6 @@
+one input sequence : [CLS] oil dripping from a pipe joint [SEP] small hydraulic leaks at fitting ##s usually come from loose ji ##c connections . [SEP]
+segment ids        : [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+logit by hand      : -9.2725
+CrossEncoder score : -9.2725
+scores for both queries: [-9.2725, -11.3617]
+cross-encoder: mean cosine between the document's token states under the two queries = 0.8967

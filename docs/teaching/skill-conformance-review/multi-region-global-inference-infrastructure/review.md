@@ -74,3 +74,121 @@ Retain after correction: the four drivers (latency, residency, availability, cap
 Evidence kept in this folder: `nines-plot-raw-label-1280.png` (straight-line nines plot under prose that says it flattens; raw `A_per_region` label).
 
 Scratch: `scratchpad/review/srv5/mrg/` (`code/r-01.py`…`r-06.none` as rendered, `pass/` 32 px at 1280/390/768, `pass16/` 16 px at 1280/390).
+
+## Corrections
+
+Full rewrite, revision 1, 9–10 December 2026 (author; not an independent review). The lesson was rebuilt from scratch in the reading-flow standard of the closed siblings (rate limiting, request routing, caching). Research record and claim ledger: `research.md` in this folder. New sources: `src/learn/data/topics/multi-region-global.jsx` (same route id, manifest entry and file name), `src/learn/components/lesson-labs/MultiRegionShared.jsx`, `MultiRegionDrawings.jsx`, `MultiRegionLabs.jsx`, `multi-region.css`, `src/learn/data/multi-region-models.js`, and the bundle `public/learn-code/multi-region/` (six programmes, a shared module, saved outputs, README, data-provenance). The old StepTrace/Heatmap/Plot/CodeBlock body is gone. Old anchor ids (`1-start-with-the-problem` … `11-self-check-exercises`, `closing-the-inference-system-design-arc`) are kept as aliases.
+
+Material findings:
+1. GDPR — Section 7 separates law on transfers (Chapter V, Arts 44–50: adequacy, Art 45, with the 10 July 2023 DPF decision; SCCs/BCRs, Arts 46–47; derogations, Art 49) from contractual/sector residency commitments, states that the router enforces a per-tenant allowed list, and disclaims legal advice. "A GDPR violation regardless of intent" and "must stay in the EU" removed. Practice 2 of the old lesson replaced.
+2. Headroom — derived u′ = uN/(N−k) ≤ 1 ⇔ u ≤ (N−k)/N (section 6), drawn as a lab (gap 4), used consistently (summary, decision table, practice 4, failure list). The 70% rule and the "+20%" rule removed; the text shows 3 regions at 70% → 105%.
+3. Backbone vs physics — section 2 states what an edge changes (handshake round trips end nearby; 3(a+b)+S → 2a+(a+b)+S) and what nothing changes (the b term); a provider backbone reduces loss/jitter and route length, not light speed. Worked numbers in the TTFT lab.
+4. Programmes — six standard-library programmes with saved verbatim stdout (Python 3.12.8): `latency_floor.py`, `route53_records.py` (bridge to the ordinary tool: a Route 53 change batch, printed only), `failover_sim.py` (caches filled before the failure, seeded, simulated mean against D + TTL/2), `capacity.py`, `residency_router.py` (sort order is distance among allowed/healthy/with-room; no arrows in f-strings; plain ASCII output), `egress.py`. No "validated against" text. Page labs use the same data and generator (`multi-region-models.js`); a node parity check reproduced the programme numbers.
+5. Units — one figure: a streamed event is 131 bytes with 10 bytes of text (counted from Anthropic's documented event); text estimate 4 bytes per token stated as an assumption. The 2 KB/token figure is gone.
+6. Unsourced numbers — every number is either sourced in the dated table (Technical references, research.md) or labelled as an assumption in the lesson and data-provenance.md. Removed: GPU-per-region caps, 40 ms, four nines, 30–60%, 20–40%, 40–70%, 3–8 min, edge-location counts, AFD transition, "PTU has no cross-region routing" (Global/Data Zone Provisioned now described), unsourced decision-matrix thresholds. GA address counts corrected (two IPv4; four with two IPv6 for dual-stack). OpenAI residency dated (5 Feb 2025, updated to 16 Jan 2026) with its scope.
+7. Practice — seven tasks with hint and worked-solution disclosures; new contexts and numbers (São Paulo latency, a failover budget, availability with 0.4 × 6.5 h shared outages including the "probability per month needs a duration" trap, unequal regions with a boundary, an implementation task extending the router with capacity and spill-over, a version-change diagnosis, a design task with checkable criteria). All numbers recomputed by script (scratch `practice_calc.py`, `capacity_router.py`); the implementation solution's placements come from a real run.
+8. Heatmap/plot — replaced by the fibre-floor vs measured-RTT drawing (measured Azure medians, computed floors; no "diagonal") and the availability lab on a log axis whose total line visibly flattens once correlated events exist (3.94 nines from two regions on, at one event a year).
+9. Overflow — formulas split into aligned lines; `.lesson-math-display` measured at 390/32: all ten fit the 350 px column. No page overflow at 390/768/1280 with 16 and 32 px.
+10. Small text — drawings switch to a narrow composition so labels stay ≥ 12 CSS px; all text in em/rem; no fixed 9–11 px labels.
+11. Code names — every code block has a learner-facing file name; the decision matrix is a real table that turns into cards when narrow.
+12. Raw notation — formulas typeset once (U_ind, t_min, TTFT_direct, u′); code names only inside code. Rendered-text scan: no `undefined/null/NaN/Infinity`; the only `_` hits are programme file names.
+
+Diagram gaps:
+1. Global system — `MrgGlobalMap`: users, edges, four regions (gateway, GPU workers, KV caches), EU boundary, separate control plane, one Sydney request traced in five numbered steps with an HTML step list; region hues kept in every later figure.
+2. GeoDNS vs anycast — static two-panel drawing `MrgSteering` plus the failover lab `MrgFailoverLab` (two lanes on one time axis, detection line, TTL, check interval, share of resolvers ignoring the TTL; mean/worst/lost-request readout). Practice 2 values are outside the slider grid.
+3. Availability with correlated failure — `MrgAvailabilityLab` (A, events per year, N).
+4. Failover headroom — `MrgHeadroomLab` (N, u, one or two regions lost; (N−k)/N line; shed share).
+5. Residency table — `MrgResidencyMatrix` (eligible cells outlined, choice when healthy and while Frankfurt is down, Canada row refused with 503).
+6. Rolling rollout — `MrgRollout` (regions × stages, canary, gates, a conversation crossing versions on failover).
+
+Minor findings: 1 "Pause & reflect" and the unbacked controls promise removed. 2 the 1 + 1/N sentence removed (capacity growth now explained through (N−k)/N). 3 the section-wide closing replaced by recap, readiness and a next step; links instead of italics, no clashing section numbers. 4 colour carries region identity only; failure is dashed with a cross and named; no green. 5 decision-matrix thresholds removed. 6 replication time shown as arithmetic (140 GB at 1 Gbit/s = 18.7 min, at 10 Gbit/s 1.9 min). 7 dated references; SRE chapter 19 checked online. 8 process words removed (scan: none). 9 long words checked with the word-break tool at 390/32.
+
+Removed on purpose: provider paragraphs on GCP, Azure Front Door, Cloudflare and "inferred" Anthropic/OpenAI deployments (unsourced counts or speculation); S3 storage cost of replicas (price unsourced; egress kept with a dated price list); the GeoDNS haversine demo (its point is covered by the fibre-floor programme and the measured RTTs).
+
+Checks run (evidence in this folder and scratch `fix-multiregion/`): node parity of JS models with Python outputs; `find-jsx-comma-text` clean; `leak-check.mjs` (body text without practice, every programme file, 4,993 reachable lab states): remaining hits (`leak-check.json`) are coincidental values of different quantities in the failover and headroom sweeps (for example a worst case of 140 s against practice 2's mean of 140 s, a 45 s detection time, a 45% shed share, failover means of 74.9 and 54.5 s at other settings); no lab state reproduces a practice setup, and practice 3 was moved to 0.4 events × 6.5 h after the first sweep showed its old answer was reachable; label/stroke checker (0 issues on 9 drawings and every lab state at 390/768/1280), min-font (smallest drawing label 13.4 px), text-clip (none at 390/768 with solutions open) and word-break (only breaks at hyphens) with a 32 px default font; control distance for all 21 controls under one screen (max 420 px at 390/32); screenshots of every drawing and lab state at 1280/16, 390/32, 768/32.
+
+Open: the TCO and Edge lessons are being rewritten by other authors; links to them use bare lesson ids. No shared-component change needed.
+
+## Closure (round 1, 10 December 2026)
+
+Independent closure reviewer (did not write the rewrite). Server http://localhost:4797 (dist-review242, build started 2026-12-10 04:24:10); every topic source (lesson, four lab/drawing/shared/CSS files, models, the 15 bundle files) was last modified before the build started (latest: the lesson file, 04:17:21). Judged against review.md (all 12 findings, 6 diagram gaps, 9 minors) and the current lesson-authoring standard.
+
+**Verdict: NOT ACCEPTED. One blocking defect; everything else closed.**
+
+### Blocking
+
+1. **Availability lab readout wrong in reachable states (`MrgAvailabilityLab`, `downtime()` in `src/learn/data/multi-region-models.js`).** With 0 correlated events and "each region up" 99.99%, the readout says **"∞ nines in total"** at N = 5 (true value 20.00) and **"15.95 nines"** at N = 4 (true value 16.00). Cause: `unavailable = 1 − (1 − U_ind)(1 − c)` loses everything to floating-point cancellation once U_ind is about 1e-16 or smaller. All other 178 states agree with the exact value to 0.005. Fix: compute `unavailable = independent + correlated − independent × correlated` (same change in `capacity.py` for parity; its six printed rows do not change). Then check that the readout at 99.99% for N = 4 and N = 5 shows 16.00 and 20.00.
+
+### Findings closed (verified independently)
+
+- F1 GDPR: Section 7 now separates Chapter V transfer law (Arts 44–50; Art 45 adequacy with the 10 July 2023 DPF decision; Arts 46/47; Art 49) from contractual residency. It encodes a per-tenant allowed list and says it is not legal advice. OpenAI residency checked against the source page (5 Feb 2025, updated to 16 Jan 2026; per new project; zero data retention; handled in-region; existing projects cannot switch). Foundry deployment types checked against the page (updated 12 Aug 2026): data at rest stays in the geography; Global types use any region; Data Zone types stay within US/EU/APAC; Standard and Regional Provisioned stay within the geography. Bedrock checked against the page: geographic and global profiles, no extra routing cost, AWS network, `inferenceRegion`.
+- F2 headroom: u′ = uN/(N−k), u ≤ (N−k)/N; 3 × 70% → 105%; 4 → 93%; 4 regions, k = 2 → 50%; capacity.py part 3 (6 units unserved; 15 free in Virginia) recomputed.
+- F3 backbone versus physics: 3(a+b)+S, 2a+(a+b)+S and (a+b)+S. All 16 lab/programme TTFT cells are recomputed (Sydney→Virginia 916/512/472; →Tokyo 622/414/374).
+- F4 programmes: all six rerun with Python 3.12.8. Each stdout matches its saved file byte for byte apart from the line endings (CRLF from a Windows console, LF saved). All 13 code blocks on the page match the bundle files. No `→` in f-strings; output is ASCII.
+- F5 units: the `content_block_delta` event in egress.py matches Anthropic's streaming documentation character for character (fetched today) and measures 131 bytes. 65.5 GB, $5.89 and $1.31 recomputed.
+- F6 sources: all 18 measured round trips (16 pairs plus Brazil South→East US 118 and →Germany West Central 198) match the Azure page's CSV (P50 of 1-minute probes; dataset covers the 30 days ending 30 July 2026; page updated 20 Aug 2026). Fibre speed 200,000 km/s (≈ c/1.5; c/1.47 = 203,940 km/s, so "1 ms per 100 km" holds to 2%). Route 53 checked against the API reference and DG: TTL ≤ 60 s with health checks; an all-unhealthy group is treated as healthy; Region/SetIdentifier/HealthCheckId; 10 or 30 s intervals; failure threshold default 3; more than 18% of checkers. Global Accelerator checked against the DG: two IPv4 addresses, four for dual-stack; TCP ended at the edge; 340 s TCP idle timeout keeps established connections; all endpoints used when none is healthy; dials and weights. The Route 53 change batch format (`Comment`, `Changes[{Action: UPSERT, ResourceRecordSet}]`) and `change_resource_record_sets(HostedZoneId, ChangeBatch)` are correct. AWS price list (AWSDataTransfer us-east-1, publicationDate 2026-11-19T10:58:41Z, parsed from the public file): internet out $0.09 for the first 10 TB, us-east-1→Frankfurt $0.02, Tokyo→Virginia $0.09, Sydney→Virginia $0.098, inbound $0. Llama 3 70B (80 layers, 8 KV heads × 128) gives 327,680 B/token and 2.62 GB at 8k tokens.
+- F7 practice: all seven tasks use hint/solution disclosures. Every number was recomputed: P1 7,488 km / 74.9 ms / 1.58, 9,832 km / 98.3 / 2.01, 729/493/443 and 969/573/523. P2 D = 32, 54.5, 77, 109,000, 64,000, 140. P3 0.25 s, 2.968e-4 → 3.53 nines, fourth region 0.0005 s, 5.5e-6. P4 17 units = 27.4%, u ≤ 45%, 5 units unserved, at least 20. P5: the shown routing function was run in both request orders, with all regions healthy and with Frankfurt down; every stated placement and refusal matches.
+- F8: the floor-versus-measured drawing and the log-axis availability lab replace the heatmap and plot. F9: no page overflow, and no `.lesson-math-display`/`.katex-display` scrolls at 390/32, 768/32, 1280/32, 390/16 or 1280/16 (direct load; KaTeX's hidden MathML pokes past the column but `scrollWidth` = `clientWidth`). F10: smallest drawing label is 13.4 px (768/32), 13.6 px (390/32) and 14 px (1280/16). F11: learner file names everywhere, and the decision matrix is a real table (cards at 390/32). F12: no raw TeX or underscores outside code.
+- Diagram gaps 1–6: all present. I looked at each drawing at 390/32 and 1280/16 and screenshotted it at 768/32 and 1280/32. Region hues are consistent, and failure is dashed with a cross.
+- Minors 1–9 closed as the Corrections describe.
+
+### Checks run
+
+- Every reachable lab state: TTFT 16, failover 31 × 12 × 11 = 4,092, availability 4 × 9 × 5 = 180, headroom 5 × 66 × 2 = 660 (4,948). The label checker (text overlap, outside drawing, strokes and fills over labels, size, literals) ran on every distinct drawing at 390/32, 768/32, 1280/32 and 390/16. Zero issues except the ∞ readout above.
+- Node parity: the JS models reproduce failover_sim.py (all six rows and the 10,000-client lines), capacity.py part 1, and latency_floor.py. Prose claims checked: 30.7–89.8 s; ignorers 151/231/387/441 s; mean 92.0 and 59.7.
+- Leak check: practice values against every captured lab text (readouts, drawing text, aria-labels, all states), body text without practice, and every bundle file. Body text and programmes are clean. Lab hits are other configurations of other quantities: GeoDNS mean 54.5 s at a different TTL/check setting against P2(a)'s 54.5 s; worst 140 s against P2(c)'s mean of 140 s; 45% and 62% as equal-region utilisations against P4's unequal regions. No lab state reproduces a practice setup (TTL 45, 8 s checks, threshold 4, 99.8%, unequal capacities are all unreachable).
+- Control gaps (control box to the nearest edge of every changed drawing, readout and key): max 820 px at 390/32 (TTFT "served from", availability "regions N"), 538 at 768/32 and 1280/32, 269 at 390/16. All are within the rule.
+- `find-jsx-comma-text`: clean. No inline-tag run-ons. CSS braces 34/34. Process-word grep: only plain uses ("new connection", "New York"). Console: no errors. Mid-word breaks in loaded prose and inline code: none at any width.
+
+### Minors (do not block)
+
+1. The Corrections' "max 420 px at 390/32" control gap does not reproduce. I measured 820 px from the control box (848 px from the availability "regions N" slider track to the drawing). It is within one screen, but record the measured value.
+2. Availability key: "triangle at the bottom: below 1 ms" shows a square swatch. The grey chance line is drawn down to the 1 ms floor at N = 4 (clamped) instead of stopping or ending in a marker.
+3. Section 4: "Set the TTL to 0 and GeoDNS matches anycast" holds only with the TTL-ignoring share at 0 (the previous step). At the default 10% the ignoring clients still fail for up to 600 s. Say "with the share still at zero".
+4. Section 10: AWS's $0.09 tier is "beyond the global free tier" (100 GB a month) in the price list. Add the clause. "More than many requests' entire token price" is an unsourced comparison; drop it or give a worked price.
+5. Coincidental values (minor 5 in the leak list above): consider moving P2's TTL/check numbers so the mean is not 54.5.
+6. Shared components (not this lesson): RemoteCodeBlock's loading placeholder prints the title without break points (it split "egress.py.stdou|t.txt" at 390/32 before loading). `title={file}` repeats the file name on two header lines (the same pattern as caching-strategies). The practice solution `pre` scrolls sideways at 390 (known code-block follow-up).
+
+Ledger proposal: all 21 raw-byte SHA-256 hashes in `ledger-row-proposal.json` match the current files. They will change with the blocking fix (models file, and capacity.py if edited).
+
+Evidence: scratch `closure/mrg/` (check.cjs/check2.cjs, leak.cjs, codes.cjs, `out/check-*.json`, `out/leak-raw.txt`, `shots/<width>-<font>/`, `codeheads-390-32.png`, `run/` reruns and p5.py).
+
+### Corrections after closure round 1 (10 December 2026, author)
+
+- Blocker: `downtime()` in `multi-region-models.js` and in `capacity.py` now computes unavailability as independent + correlated − independent × correlated (the expanded form of 1 − (1 − U_ind)(1 − c)), so there is no cancellation. At 99.99% with no correlated events the readout now says 16.00 nines for N = 4 and 20.00 for N = 5 (checked in the built page at 390/32). capacity.py rerun: its stdout is byte-identical to the saved file. The node parity check against all programme rows still matches.
+- Minor 1: "regions N" now sits directly under the drawing, and the availability key is shorter. The largest gap from a control (box or track) to its lab's drawing is now 820 px at 390/32 (TTFT "served from"; availability 704 px, failover 679 px, headroom 647 px) and 583 px at 768/32 and 1280/32. The earlier "max 420 px" figure was wrong (it came from a different measurement) and is replaced by these.
+- Minor 2: the key uses a real triangle swatch ("below 1 ms"). The grey chance line stops at its last point above 1 ms, and the next region count gets a grey triangle on the bottom edge. The prose explains the triangle.
+- Minor 3: section 4 now says "With the share still at zero, set the TTL to 0 …".
+- Minor 4: section 10 mentions the free 100 GB a month that comes before the $0.09 tier. The "entire token price" comparison is replaced by a statement that needs no price ($0.05 per move, paid millions of times if done for every conversation).
+- Minor 5: practice 2 uses a TTL of 35 s. The answers become a mean of 49.5 s, a longest failure of 67 s, about 99,000 lost requests against 64,000, and 136 s with 20% of resolvers ignoring the TTL. The leak check was rerun (`leak-check.json`). The remaining hits are other quantities at other settings, and no lab state reproduces a practice setup.
+- Minor 6 (shared components) is not this lesson's to change: the RemoteCodeBlock placeholder has no break points and shows a duplicate title, and the practice `pre` scrolls sideways (that `pre` now has an accessible name and a keyboard focus stop).
+- Rebuilt as dist-fix-multiregion and served on 7172. Results: label checker 0 issues at 390/768/1280 (32 px); no page overflow or wide formula at 390/32 or 1280/16; no clipped text at 390/32; no console errors. Proposal re-hashed. The server was stopped and the dist deleted.
+
+## Closure recheck (round 2, 10 December 2026)
+
+Independent closure reviewer. Server http://localhost:4796 (dist-review245, build started 05:12:22). Every topic source was last modified before that time; the newest is the lesson file at 05:04:02. Scope: the round-1 blocker, minors 1–5, and regressions.
+
+**Verdict: ACCEPT.**
+
+- **Blocker (availability readout): closed.** `downtime()` (JS) and `downtime_seconds()` (capacity.py) now compute U_ind + c − U_ind·c. I checked all 180 lab states (4 values of A × 9 event rates × 5 region counts) against exact 60-digit decimal values: 0 differ at two decimals. In the built page at 390/32, 156 readouts were captured: none contains ∞ or 15.95. At 99.99% with no events the readout says 16.00 nines for N = 4 and 20.00 for N = 5. All six programmes were rerun: stdout is identical to the saved files apart from line endings.
+- **Minor 1, control gaps:** measured after operating each control, from the control's own box (button, or slider label) and from the slider track, to the nearest edge of each element it changes. At 390/32 the maximum is 820 px (TTFT "served from" Virginia/Tokyo buttons). The other maxima are 704 (availability 99.99% button), 679 track / 598 box (failover share) and 647 (headroom "two"). At 768/32 it is 494 box / 499 track, and at 1280/32 the same. At 1280/16 it is 111. All are under one viewport height. The author's restated figures match.
+- **Minor 2:** the key has a triangle swatch ("below 1 ms"). The grey chance line stops at its last point above 1 ms, and a grey triangle marks the next N. I looked at it at 390/32 and 1280/16.
+- **Minor 3:** section 4 now reads "With the share still at zero, set the TTL to 0 …".
+- **Minor 4:** section 10 names the free 100 GB a month before the $0.09 tier, as the price list's description says. The unsourced token-price comparison has been replaced.
+- **Minor 5, practice 2 recomputed:**
+  - (a) D = 8 × 4 = 32 s; mean 32 + 35/2 = 49.5 s; longest 67 s.
+  - (b) 2,000 × 49.5 = 99,000 against 64,000.
+  - (c) 0.8 × 49.5 + 0.2 × 482 = 136 s, which is 2.75 times the mean ("almost tripled" is fair).
+  - The hint's condition (period at least as long as detection, 35 ≥ 32) holds.
+  - Leak sweep over every captured lab text: 49.5, 67 s and 99,000 do not appear. "136.0 s" appears as a GeoDNS mean only at other settings (detection 135 s etc.), shown to one decimal. "35 s" appears as a worst case at detection 15 s, and "900 s" only as an axis tick. The practice setup (TTL 35, 8 s checks, threshold 4) cannot be reached in the lab.
+- **Regressions:** none found.
+  - All 4,948 lab states were swept at 390/32 with the label checker: 0 issues.
+  - Static drawings: 0 issues at 390/32, 768/32, 1280/32 and 1280/16.
+  - No page overflow and no scrolling `.lesson-math-display` at any of these sizes. Tables turn into cards at 390/32.
+  - Smallest label 13.4 px. No literals. No console errors.
+  - No mid-word breaks in loaded text. The only break is the shared RemoteCodeBlock loading placeholder ("egress.py.stdout.txt" before it loads); that is the shared minor already recorded and not this lesson's to fix.
+- **Ledger proposal:** all 21 raw-byte SHA-256 hashes in `ledger-row-proposal.json` match the current files.
+
+Remaining (not blocking, shared components): RemoteCodeBlock's placeholder has no break points; the title repeats the file name; the practice `pre` scrolls sideways at 390.
+
+Evidence: scratch `closure/mrg/` (`check3.cjs`, `out/r2-check-*.json`, `out/js-nines.json`, `shots/390-32/` and `shots/1280-16/`, `run2/`).

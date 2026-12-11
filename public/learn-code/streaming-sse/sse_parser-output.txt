@@ -1,0 +1,13 @@
+pieces: 64 61 74 61 3a 20 e4 | bd a0 e5 | a5 bd 0a 0a
+  decode each piece alone: ['data: �', '���', '��\n\n']
+  incremental parser:      [Event(type='message', data='你好', last_event_id='')]
+pieces: 64 61 74 61 3a 20 e4 bd | a0 e5 a5 bd 0a 0a
+  decode each piece alone: ['data: �', '�好\n\n']
+  incremental parser:      [Event(type='message', data='你好', last_event_id='')]
+one space removed: [Event(type='message', data=' there', last_event_id='')] last_event_id='' retry_ms=None
+two data lines: [Event(type='message', data='line one\nline two', last_event_id='')] last_event_id='' retry_ms=None
+CRLF, cut between CR and LF: [Event(type='message', data='hi', last_event_id='7')] last_event_id='7' retry_ms=None
+comment only (keep-alive): [] last_event_id='' retry_ms=None
+retry and id, no data: [] last_event_id='41' retry_ms=3000
+named event: [Event(type='done', data='{"finish_reason":"stop"}', last_event_id='')] last_event_id='' retry_ms=None
+unfinished at end of stream: [] last_event_id='' retry_ms=None

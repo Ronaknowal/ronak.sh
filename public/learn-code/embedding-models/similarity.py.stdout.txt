@@ -1,0 +1,13 @@
+query: Escape &, <, and > in a string of data.
+vector lengths: min 0.9999, max 1.0001
+top 5 by cosine:     [6366 6368 6367  481  480]
+top 5 by dot:        [6366 6368 6367  481  480]
+top 5 by -distance:  [6366 6368 6367  481  480]
+  0.853  xml/sax/saxutils.py escape: Escape &, <, and > in a string of data. You can es...
+  0.789  xml/sax/saxutils.py quoteattr: Escape and quote an attribute value. Escape &, <, ...
+  0.673  xml/sax/saxutils.py unescape: Unescape &amp;, &lt;, and &gt; in a string of data...
+largest |L2^2 - (2 - 2 cos)| over the corpus: 1.5e-04
+
+document 3628 (cosine 0.331, rank 201) stored with length 3:
+  by dot product it now ranks 1 with score 0.993
+  by cosine it still ranks 201; same top 5 by cosine as before: True

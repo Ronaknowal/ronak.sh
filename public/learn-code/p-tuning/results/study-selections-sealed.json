@@ -1,6 +1,6 @@
 {
   "sealed_at": "2026-10-07T21:46:02.353918+00:00",
-  "protocol_sha256": "a11583726cdd05f3a165d39d1a55be8d21d606e4344ce018b6f782ae17fcff1c",
+  "protocol_sha256": "eea1cdeadd6ba88caefd1c9c77f31b7af41018c8d1ea85109ff7206b310d34dd",
   "complete_run_hashes": {
     "input-17": "f035a5c82e37788dbca19a6e80d03abc6b1adcbf668e1d596fda4eb17d032dbf",
     "input-29": "b6d1139b67edd8de393a6756c7d2b1df1d2866dbd166f7c4fe75b9a903808517",

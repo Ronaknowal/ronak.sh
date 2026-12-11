@@ -1,0 +1,9 @@
+settle only on success   results ['ok', 'ok', 'failed', 'failed']; used 5,100, still held 8,000, remaining 6,900 of 20,000
+settle in finally        results ['ok', 'ok', 'failed', 'failed']; used 7,600, still held 0, remaining 12,400 of 20,000
+
+start 2026-01-31, calendar month       resets 2026-02-01, 2026-03-01, 2026-04-01; period lengths [1, 28, 31] days
+start 2026-01-31, every 30 days        resets 2026-03-02, 2026-04-01, 2026-05-01; period lengths [30, 30, 30] days
+start 2026-01-31, same day each month  resets 2026-02-28, 2026-03-31, 2026-04-30; period lengths [28, 31, 30] days
+
+org limit 100,000/min, floor for the priority key      0: batch key gets 95,000, priority key gets 0 of the 15,000 it asked for
+org limit 100,000/min, floor for the priority key 20,000: batch key gets 80,000, priority key gets 15,000 of the 15,000 it asked for

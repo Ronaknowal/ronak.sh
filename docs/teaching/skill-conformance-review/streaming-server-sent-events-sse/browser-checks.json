@@ -1,0 +1,337 @@
+{
+ "1280-16": {
+  "docOverflow": 0,
+  "sideScrollers": [],
+  "processWords": 0,
+  "rawTeX": 0,
+  "figures": {
+   "wait-versus-stream": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "wire-bytes": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "utf8-split": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "provider-frames": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "delivery-path": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "flush-lab": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "idle-lab": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "cancel-sequence": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "resume-sequence": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "transports": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "connection-slots": {
+    "minLabelPx": 12,
+    "issues": []
+   }
+  },
+  "labs": {
+   "flush-lab": {
+    "statesSwept": 24,
+    "issues": [],
+    "maxControlGapPx": 92,
+    "viewportPx": 900
+   },
+   "idle-lab": {
+    "statesSwept": 360,
+    "issues": [],
+    "maxControlGapPx": 135,
+    "viewportPx": 900
+   }
+  },
+  "consoleErrors": []
+ },
+ "1280-32": {
+  "docOverflow": 0,
+  "sideScrollers": [],
+  "processWords": 0,
+  "rawTeX": 0,
+  "figures": {
+   "wait-versus-stream": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "wire-bytes": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "utf8-split": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "provider-frames": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "delivery-path": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "flush-lab": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "idle-lab": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "cancel-sequence": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "resume-sequence": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "transports": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "connection-slots": {
+    "minLabelPx": 12.9,
+    "issues": []
+   }
+  },
+  "labs": {
+   "flush-lab": {
+    "statesSwept": 24,
+    "issues": [],
+    "maxControlGapPx": 139,
+    "viewportPx": 900
+   },
+   "idle-lab": {
+    "statesSwept": 360,
+    "issues": [],
+    "maxControlGapPx": 225,
+    "viewportPx": 900
+   }
+  },
+  "consoleErrors": []
+ },
+ "390-16": {
+  "docOverflow": 0,
+  "sideScrollers": [],
+  "processWords": 0,
+  "rawTeX": 0,
+  "figures": {
+   "wait-versus-stream": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "wire-bytes": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "utf8-split": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "provider-frames": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "delivery-path": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "flush-lab": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "idle-lab": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "cancel-sequence": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "resume-sequence": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "transports": {
+    "minLabelPx": 12,
+    "issues": []
+   },
+   "connection-slots": {
+    "minLabelPx": 12,
+    "issues": []
+   }
+  },
+  "labs": {
+   "flush-lab": {
+    "statesSwept": 24,
+    "issues": [],
+    "maxControlGapPx": 92,
+    "viewportPx": 844
+   },
+   "idle-lab": {
+    "statesSwept": 360,
+    "issues": [],
+    "maxControlGapPx": 135,
+    "viewportPx": 844
+   }
+  },
+  "consoleErrors": []
+ },
+ "390-32": {
+  "docOverflow": 0,
+  "sideScrollers": [],
+  "processWords": 0,
+  "rawTeX": 0,
+  "figures": {
+   "wait-versus-stream": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "wire-bytes": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "utf8-split": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "provider-frames": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "delivery-path": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "flush-lab": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "idle-lab": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "cancel-sequence": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "resume-sequence": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "transports": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "connection-slots": {
+    "minLabelPx": 12,
+    "issues": []
+   }
+  },
+  "labs": {
+   "flush-lab": {
+    "statesSwept": 24,
+    "issues": [],
+    "maxControlGapPx": 215,
+    "viewportPx": 844
+   },
+   "idle-lab": {
+    "statesSwept": 360,
+    "issues": [],
+    "maxControlGapPx": 378,
+    "viewportPx": 844
+   }
+  },
+  "consoleErrors": []
+ },
+ "768-32": {
+  "docOverflow": 0,
+  "sideScrollers": [],
+  "processWords": 0,
+  "rawTeX": 0,
+  "figures": {
+   "wait-versus-stream": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "wire-bytes": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "utf8-split": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "provider-frames": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "delivery-path": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "flush-lab": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "idle-lab": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "cancel-sequence": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "resume-sequence": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "transports": {
+    "minLabelPx": 12.9,
+    "issues": []
+   },
+   "connection-slots": {
+    "minLabelPx": 12.9,
+    "issues": []
+   }
+  },
+  "labs": {
+   "flush-lab": {
+    "statesSwept": 24,
+    "issues": [],
+    "maxControlGapPx": 139,
+    "viewportPx": 1024
+   },
+   "idle-lab": {
+    "statesSwept": 360,
+    "issues": [],
+    "maxControlGapPx": 225,
+    "viewportPx": 1024
+   }
+  },
+  "consoleErrors": []
+ }
+}

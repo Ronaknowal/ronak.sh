@@ -20,13 +20,43 @@ export function WholeFeatureRowFigure() {
   const original = point(state.initial), grouped = point(state.grouped), separate = point(state.separate);
   // Coinciding points share one label; every label carries a dark halo over the axes and the row.
   const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 22;
-  const pointLabels = [];
   const zG = near(original, grouped), zS = near(original, separate), gS = near(grouped, separate);
-  pointLabels.push({ text: zG && zS ? 'Z = G = S' : zG ? 'Z = G' : zS ? 'Z = S' : 'Z', x: original.x + 13, y: original.y - 13, anchor: 'start', color: '#ece8ef' });
-  if (!zG) pointLabels.push({ text: gS ? 'G = S' : 'G', x: grouped.x + 13, y: Math.abs(grouped.y - 292) < 34 ? grouped.y - 16 : grouped.y + 27, anchor: 'start', color: '#f0b45b' });
-  if (!zS && !gS) pointLabels.push({ text: 'S', x: separate.x - 10, y: separate.y + 6, anchor: 'end', color: '#75adff' });
+  const wanted = [{ text: zG && zS ? 'Z = G = S' : zG ? 'Z = G' : zS ? 'Z = S' : 'Z', at: original, color: '#ece8ef' }];
+  if (!zG) wanted.push({ text: gS ? 'G = S' : 'G', at: grouped, color: '#f0b45b' });
+  if (!zS && !gS) wanted.push({ text: 'S', at: separate, color: '#75adff' });
+  // Each label takes the first nearby spot whose box clears the axes, both rays, every point and
+  // every label already placed.
+  const segments = [[36, 292, 324, 292], [180, 148, 180, 436], [180, 292, original.x, original.y], [180, 292, grouped.x, grouped.y]];
+  const dots = [original, grouped, separate];
+  const pointLabels = [];
+  const clear = box => segments.every(([x1, y1, x2, y2]) => {
+    for (let k = 0; k <= 40; k += 1) {
+      const x = x1 + (x2 - x1) * k / 40, y = y1 + (y2 - y1) * k / 40;
+      if (x > box.x0 - 4 && x < box.x1 + 4 && y > box.y0 - 4 && y < box.y1 + 4) return false;
+    }
+    return true;
+  }) && dots.every(d => d.x < box.x0 - 10 || d.x > box.x1 + 10 || d.y < box.y0 - 10 || d.y > box.y1 + 10) &&
+    [-6, -3, 3, 6].every(v => {
+      const tx = { x0: 180 + v * 24 - 14, x1: 180 + v * 24 + 14, y0: 306, y1: 325 }, ty = { x0: 140, x1: 170, y0: 283 - v * 24, y1: 302 - v * 24 };
+      return [tx, ty].every(o => box.x1 < o.x0 || box.x0 > o.x1 || box.y1 < o.y0 || box.y0 > o.y1);
+    }) &&
+    pointLabels.every(o => box.x1 < o.box.x0 - 6 || box.x0 > o.box.x1 + 6 || box.y1 < o.box.y0 - 4 || box.y0 > o.box.y1 + 4);
+  for (const item of wanted) {
+    const w = item.text.length * 11 + 4;
+    const spots = [[13, -13, 'start'], [13, 27, 'start'], [-13, -13, 'end'], [-13, 27, 'end'], [13, 7, 'start'], [-13, 7, 'end'], [0, -20, 'middle'], [0, 34, 'middle'], [24, -24, 'start'], [-24, 38, 'end']];
+    let chosen = null;
+    for (const [dx, dy, anchor] of spots) {
+      const x = item.at.x + dx, y = item.at.y + dy;
+      const x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
+      const box = { x0, x1: x0 + w, y0: y - 15, y1: y + 4 };
+      if (box.x0 < 0 || box.x1 > 372 || box.y0 < 130 || box.y1 > 452) continue;
+      if (clear(box)) { chosen = { text: item.text, x, y, anchor, color: item.color, box }; break; }
+    }
+    if (!chosen) { const x = item.at.x + 13, y = item.at.y - 13; chosen = { text: item.text, x, y, anchor: 'start', color: item.color, box: { x0: x, x1: x + w, y0: y - 15, y1: y + 4 } }; }
+    pointLabels.push(chosen);
+  }
   return <MultiLabelFigure job="D48" description="A whole coefficient row shrinks along one direction while independent coordinate thresholds can change that direction">
-    <p>A coefficient row is one feature across the two output columns, U0 amber and U1 blue.</p>
+    <p>A coefficient row is one feature across the two output columns, U0 amber and U1 blue. G is the whole-row norm threshold and S the coordinate-wise soft threshold. A zero norm returns the zero row instead of dividing 0/0.</p>
     <MultiLabelCanvas width={736} height={540} title="Supplied proximal row z, joint norm gate and two coefficient destinations; no correlated-design fitting claim">
       <text x={397} y={79}>Supplied feature-by-output Z</text><text x={452} y={112} style={{ fill: colors[0] }}>U0</text><text x={566} y={112} style={{ fill: colors[1] }}>U1</text>
       <SmallMatrix matrix={[state.initial, [0, 0]]} x={397} y={124} columnColors={colors} /><text x={397} y={250}>First whole feature row selected</text>
@@ -45,8 +75,7 @@ export function WholeFeatureRowFigure() {
       <text x={397} y={476} style={{ fill: '#f0b45b' }}>G = [{state.grouped.map(value => number(value)).join(', ')}]</text>
       <text x={397} y={520} style={{ fill: '#75adff' }}>S = [{state.separate.map(value => number(value)).join(', ')}]</text>
     </MultiLabelCanvas>
-    <p>G is the whole-row norm threshold and S the coordinate-wise soft threshold. A zero norm returns the zero row instead of dividing 0/0.</p>
-    <FlowControls><MultiLabelQuantity label="Proximal row U0" value={first} min={-6} max={6} step={.5} revision={revision} onChange={setFirst} /><MultiLabelQuantity label="Proximal row U1" value={second} min={-6} max={6} step={.5} revision={revision} onChange={setSecond} /><MultiLabelQuantity label="Whole-row threshold λ" value={penalty} min={0} max={8} step={.25} revision={revision} onChange={setPenalty} /><button type="button" onClick={() => { setFirst(3); setSecond(4); setPenalty(2); setRevision(value => value + 1); }}>Reset feature row</button></FlowControls>
+    <FlowControls><MultiLabelQuantity label="Proximal row U0" value={first} min={-6} max={6} step={.5} revision={revision} onChange={setFirst} /><MultiLabelQuantity label="Proximal row U1" value={second} min={-6} max={6} step={.5} revision={revision} onChange={setSecond} /><button type="button" onClick={() => { setFirst(3); setSecond(4); setPenalty(2); setRevision(value => value + 1); }}>Reset row and λ</button><MultiLabelQuantity label="Row threshold λ" value={penalty} min={0} max={8} step={.25} revision={revision} onChange={setPenalty} /></FlowControls>
     <FlowReadout>z=[{first}, {second}] has norm {number(state.norm)}. The joint multiplier is {number(state.multiplier)}, giving G=[{state.grouped.map(value => number(value)).join(', ')}]; separate coordinate thresholds give S=[{state.separate.map(value => number(value)).join(', ')}]. At zero norm or λ at least the norm, the entire group is zero. This is the exact proximal/orthonormal-design operation, not a one-step solution for correlated X.</FlowReadout>
   </MultiLabelFigure>;
 }

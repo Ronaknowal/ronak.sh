@@ -182,11 +182,11 @@ export function SeparateMatrixSolveFigure() {
         matrix={state.cross}
         x={393}
         y={301}
-        cellWidth={100}
+        cellWidth={122}
         selectedColumn={output}
         color={outputColors[output]}
       />
-      <path d="M593,354 H660 V199 H716" stroke="#c3b1ce" fill="none" />
+      <path d="M637,354 H660 V199 H716" stroke="#c3b1ce" fill="none" />
       <text x={393} y={432}>solve each column</text>
       <text x={716} y={302}>Full centered rank = 3</text>
       <text x={716} y={337}>Saved NumPy OLS W above</text>
@@ -210,7 +210,7 @@ export function SeparateMatrixSolveFigure() {
     <p>The lowest rows take the selected centered row {row} and output U{output}: each feature is multiplied by its own W entry, and Σ adds the three products.</p>
     <FlowControls>
       <label>Saved OLS row<select aria-label="Saved OLS row" value={row} onChange={event => setRow(Number(event.target.value))}>
-        {saved.inputs.map((_, index) => <option key={index} value={index}>Recorded row {index}</option>)}
+        {saved.inputs.map((_, index) => <option key={index} value={index}>Saved row {index}</option>)}
       </select></label>
       <label>Separate coefficient column<select
         aria-label="OLS output column"

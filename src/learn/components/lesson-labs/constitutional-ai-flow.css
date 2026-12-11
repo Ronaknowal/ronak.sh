@@ -146,6 +146,8 @@
 .cai-id-stream { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; }
 .cai-id-stream span { padding: .1rem .4rem; border: 1px solid var(--cai-cyan); color: var(--cai-cyan); font-variant-numeric: tabular-nums; }
 .cai-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; border-left: 2px solid #776d80; padding-left: .8rem; }
+.cai-prompt { max-height: min(18vh, 8em); overflow-y: auto; margin-top: .3rem; }
+.cai-prompt:focus-visible { outline: 2px solid #e6bb60; outline-offset: 2px; }
 .cai-label-line { font-weight: 650; color: #c9c1cf; margin-bottom: .2rem !important; }
 .cai-more { margin: .2rem 0 .4rem; }
 .cai-source-id { font-size: .95em; color: #b8adbd; overflow-wrap: anywhere; }

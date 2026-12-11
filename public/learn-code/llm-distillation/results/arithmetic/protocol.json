@@ -3,13 +3,13 @@
   "boundary": "before first scientific teacher update and model-generated corpus",
   "contract": {
     "sources": {
-      "distillation_loss.py": "34b338715dfdd5ac3100f0bd124aa0c3684f62b308c3ad5ac059ec777a8dae6d",
-      "distillation_traces.py": "dce5274ef664863899abd27a81d1b4d0bf657cf57fb5c9d690c030c13f9fd710",
-      "distillation_evaluate.py": "35e550fe8dea7f7f4605e692ca13491457519b09bf593dd2624c8ac040c1ab78",
-      "distillation_teacher.py": "fc7bc10a5738b4695898546edada08543b8ca05dc15348812f1f4c2a08ee67fb",
-      "distillation_student.py": "367669a6c4292e5fff5bca13bab40cc05e0772593b08182e3d8a683837ac15ac",
+      "distillation_loss.py": "77dfdc8d00614962dcf919a73d754d4b856177303347233dd06802e89342704f",
+      "distillation_traces.py": "55a3994f768dd40968b79b49c7ef8148f89d866d9b316bd1a76eae2db9e0c472",
+      "distillation_evaluate.py": "e28c26221ca6b900e993b4b6c56a97e7e86eae5ee88d50e356288b87521173c2",
+      "distillation_teacher.py": "d345af56eae1a0e7e68121c7251a8f1b6e1c4297b2b47c2a6bef0a5921fffae7",
+      "distillation_student.py": "2caebdd42f1f912269a360ba02e76078d392b4f7e1a261343e80ebe4d773d0d0",
       "distillation_study.py": "d17cab867419de60f0319140e97ed23c3bda8f3ae0da876db54a05399141b4a9",
-      "tiny_causal_lm.py": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103"
+      "tiny_causal_lm.py": "5bdd75897af6b072a5fe439780416a8f8c28b76e1c3afcf011ca0f048c7eaeba"
     },
     "versions": {
       "torch": "2.14.0+cpu",

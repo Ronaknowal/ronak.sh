@@ -1,0 +1,14 @@
+requests in 600 s: 2337 (3.90/s)
+  status 200: 2303, 429 rate-limited: 26, 500 errors: 8
+  server error rate (500s / all): 0.0034
+TTFT over successful requests: p50 0.190 s, p95 0.904 s, p99 1.488 s
+TPOT: p50 28.8 ms, p95 52.1 ms
+queue depth sampled each second: mean 0.48, max 4
+output tokens: 635233 (1059/s); input tokens incl. cached: 5411289
+goodput (TTFT <= 1 s and TPOT <= 50 ms): 2146 of 2303 = 3.58 req/s, 0.932 of successful requests
+finish reasons: stop 1982 (0.861), tool_calls 261 (0.113), length 40 (0.017), content_filter 20 (0.009)
+refusals flagged among 'stop' answers: 46 (0.020 of successful)
+cost per successful request: mean $0.00861, p95 $0.01868, window total $19.82
+first request's cost:
+  input 154 x $3 + cache write 1200 x $3.75 + cache read 0 x $0.30 + output 209 x $15, / 1e6 = $0.00810
+same window priced without caching: $25.76

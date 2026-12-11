@@ -1,0 +1,201 @@
+{
+ "outages": {
+  "site": [
+   40,
+   62
+  ],
+  "cloud": [
+   12,
+   50
+  ]
+ },
+ "requests": [
+  {
+   "t": 2,
+   "skill": "simple",
+   "sensitive": false,
+   "tokens": 300,
+   "tier": "device",
+   "outcome": "served",
+   "tried": [
+    "device:ok"
+   ],
+   "site": "closed",
+   "cloud": "closed"
+  },
+  {
+   "t": 6,
+   "skill": "hard",
+   "sensitive": false,
+   "tokens": 2000,
+   "tier": "cloud",
+   "outcome": "served",
+   "tried": [
+    "cloud:ok"
+   ],
+   "site": "closed",
+   "cloud": "closed"
+  },
+  {
+   "t": 14,
+   "skill": "hard",
+   "sensitive": false,
+   "tokens": 1500,
+   "tier": "site",
+   "outcome": "degraded",
+   "tried": [
+    "cloud:failed",
+    "site:ok"
+   ],
+   "site": "closed",
+   "cloud": "closed"
+  },
+  {
+   "t": 18,
+   "skill": "standard",
+   "sensitive": true,
+   "tokens": 6000,
+   "tier": "site",
+   "outcome": "served",
+   "tried": [
+    "site:ok"
+   ],
+   "site": "closed",
+   "cloud": "closed"
+  },
+  {
+   "t": 22,
+   "skill": "hard",
+   "sensitive": false,
+   "tokens": 900,
+   "tier": "site",
+   "outcome": "degraded",
+   "tried": [
+    "cloud:failed",
+    "site:ok"
+   ],
+   "site": "closed",
+   "cloud": "open"
+  },
+  {
+   "t": 26,
+   "skill": "hard",
+   "sensitive": false,
+   "tokens": 1200,
+   "tier": "site",
+   "outcome": "degraded",
+   "tried": [
+    "cloud:skipped",
+    "site:ok"
+   ],
+   "site": "closed",
+   "cloud": "open"
+  },
+  {
+   "t": 30,
+   "skill": "hard",
+   "sensitive": true,
+   "tokens": 800,
+   "tier": "site",
+   "outcome": "degraded",
+   "tried": [
+    "site:ok"
+   ],
+   "site": "closed",
+   "cloud": "open"
+  },
+  {
+   "t": 36,
+   "skill": "hard",
+   "sensitive": false,
+   "tokens": 700,
+   "tier": "site",
+   "outcome": "degraded",
+   "tried": [
+    "cloud:skipped",
+    "site:ok"
+   ],
+   "site": "closed",
+   "cloud": "open"
+  },
+  {
+   "t": 44,
+   "skill": "standard",
+   "sensitive": true,
+   "tokens": 9000,
+   "tier": null,
+   "outcome": "queued",
+   "tried": [
+    "site:failed"
+   ],
+   "site": "closed",
+   "cloud": "open"
+  },
+  {
+   "t": 48,
+   "skill": "simple",
+   "sensitive": true,
+   "tokens": 500,
+   "tier": "device",
+   "outcome": "served",
+   "tried": [
+    "device:ok"
+   ],
+   "site": "closed",
+   "cloud": "open"
+  },
+  {
+   "t": 55,
+   "skill": "hard",
+   "sensitive": false,
+   "tokens": 1100,
+   "tier": "cloud",
+   "outcome": "served",
+   "tried": [
+    "cloud:ok"
+   ],
+   "site": "closed",
+   "cloud": "closed"
+  },
+  {
+   "t": 58,
+   "skill": "standard",
+   "sensitive": false,
+   "tokens": 3000,
+   "tier": "cloud",
+   "outcome": "served",
+   "tried": [
+    "site:failed",
+    "cloud:ok"
+   ],
+   "site": "open",
+   "cloud": "closed"
+  },
+  {
+   "t": 66,
+   "skill": "standard",
+   "sensitive": true,
+   "tokens": 12000,
+   "tier": null,
+   "outcome": "queued",
+   "tried": [
+    "site:skipped"
+   ],
+   "site": "open",
+   "cloud": "closed"
+  },
+  {
+   "t": 72,
+   "skill": "hard",
+   "sensitive": false,
+   "tokens": 2500,
+   "tier": "cloud",
+   "outcome": "served",
+   "tried": [
+    "cloud:ok"
+   ],
+   "site": "open",
+   "cloud": "closed"
+  }
+ ]
+}

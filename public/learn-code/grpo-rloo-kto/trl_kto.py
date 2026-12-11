@@ -1,7 +1,7 @@
 """Ordinary KTO on explicit correct/incorrect poem-label responses.
 
 Run: python trl_kto.py --model ./response-17/selected --data ./data --output ./native-kto
-Desirability means agreement with this dataset's retained gold label. It is
+Desirability means agreement with this dataset's gold label. It is
 not inferred from a relative preference comparison or an uncontrolled click.
 """
 import argparse
@@ -67,7 +67,7 @@ class InspectedKTO(KTOTrainer):
 
 
 def constructed_parity(trainer):
-    """Use one actual prepared batch, then explicit reference/label fixtures."""
+    """Use one actual prepared batch, then explicit reference/label cases."""
     inputs = next(iter(trainer.get_train_dataloader()))
     trainer.model.eval()
     with torch.no_grad():

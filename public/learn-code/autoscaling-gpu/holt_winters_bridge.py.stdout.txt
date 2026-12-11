@@ -1,0 +1,6 @@
+statsmodels 0.14.6, numpy 2.4.4
+largest gap, one-minute-ahead forecasts over day 2: 3.6e-15 k tok/s
+forecasts for 00:00-00:05 on day 3 (k tok/s)
+  ours        3.0741 3.0319 3.0465 3.0159 3.0430 3.0041
+  statsmodels 3.0741 3.0319 3.0465 3.0159 3.0430 3.0041
+  actual      3.2912 3.2792 3.3544 3.0419 3.1900 3.2192

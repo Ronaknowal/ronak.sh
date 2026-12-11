@@ -1,1102 +1,331 @@
-import { Prose, H2, H3, Code, CodeBlock, Callout } from "../../components/content";
-import { MathBlock } from "../../components/content/Math.jsx";
-import { TokenStream, StepTrace, Heatmap, Plot } from "../../components/viz";
-import { colors } from "../../styles";
+import { Prose, H2, H3 } from '../../components/content';
+import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { CostStack, UtilisationTax, BuyRent, ComplianceStep, Tornado } from '../../components/lesson-labs/CostTcoDrawings.jsx';
+import { BreakEvenLab, ReserveLab } from '../../components/lesson-labs/CostTcoLabs.jsx';
+import { Table } from '../../components/lesson-labs/CostTcoShared.jsx';
+import '../../components/lesson-labs/lesson-flow.css';
+import '../../components/lesson-labs/cost-tco.css';
 
-const costOptimizationTCO = {
-  title: "Cost Optimization & TCO Analysis",
-  slug: "cost-optimization-tco-analysis",
-  readTime: "48 min",
-  content: () => (
-    <div>
+const CODE = '/learn-code/cost-tco/';
+const Program = ({ file, language = 'python' }) => <RemoteCodeBlock source={CODE + file} language={language} title={file} filename={file} />;
+const Output = ({ file }) => <RemoteCodeBlock source={CODE + file} language="output" title={file} filename={file} />;
+const MathBlock = ({ children, label }) => <div className="tco-math" tabIndex={0} role="region" aria-label={label}><SharedMathBlock>{children}</SharedMathBlock></div>;
+const lesson = id => `/learn/path/full-curriculum/${id}?module=large-language-models`;
+const Alias = ({ id }) => <span id={id} aria-hidden="true" />;
 
-      {/* ======================================================================
-          1. WHY IT EXISTS
-          ====================================================================== */}
-      <H2>1. Why it exists</H2>
+const INPUTS = [
+  ['API price', '$0.10 per million input tokens, $0.32 per million output tokens', 'DeepInfra pricing page, Llama-3.3-70B-Instruct-Turbo, read 9 December 2026'],
+  ['Node throughput', '24,525 tokens per second for 8 H100 GPUs, offline scenario', 'MLPerf Inference v4.1, Llama 2 70B, DGX H100 (result 4.1-0043), as reported by Microsoft, 31 March 2025'],
+  ['Rent on demand', '$55.04 per hour for p5.48xlarge (8 × H100)', 'Vantage page for p5.48xlarge, from the AWS price list, read 9 December 2026'],
+  ['Capacity block', '$47.757 per hour, p5.48xlarge, US East (N. Virginia)', 'Amazon EC2 Capacity Blocks pricing page, read 9 December 2026'],
+  ['3-year commitment', '$23.777 per hour, p5.48xlarge', 'Vantage page, 3-Year Reserved, read 9 December 2026'],
+  ['Spot', '$28.865 per hour, p5.48xlarge', 'Vantage page, read 9 December 2026; spot prices move by the hour'],
+  ['Buy a server', '$319,924 for an 8 × H100 SXM5 server', 'Exxact TensorEX HGX H100 starting price, read 9 December 2026'],
+  ['Power', '10.2 kW maximum per server; PUE 1.54; $0.0952 per kWh', 'NVIDIA DGX H100 user guide; Uptime Institute 2025 survey average; US EIA industrial average, September 2026'],
+  ['Engineers', '$135,980 median wage; wages are 70.0% of compensation', 'US BLS software developers, May 2025; BLS employer costs, June 2026'],
+];
 
-      <Prose>
-        The sibling topic on inference cost economics answered one question: given a request, how many dollars does it cost, and which levers move that number? This topic answers a different question that most teams get to later, usually after the invoice arrives and surprises them. What does it actually cost to run an LLM-powered product at the organization level, across every resource the product consumes, over the full lifetime of the deployment? The two questions sound similar. The answers diverge dramatically.
-      </Prose>
+const LEVERS = [
+  ['Continuous batching', 'raises u: more tokens from the same node-hours', <a href={lesson('continuous-batching-pagedattention')}>{'Continuous Batching & PagedAttention'}</a>],
+  ['Quantised weights and KV cache', 'raises the node rate R or fits the model on fewer GPUs, so N falls or K rises', <a href={lesson('kv-cache-memory-management')}>{'KV-Cache & Memory Management'}</a>],
+  ['Speculative decoding', 'raises tokens per second per request; its effect on a node’s total throughput depends on the batch size', <a href={lesson('speculative-decoding')}>{'Speculative Decoding'}</a>],
+  ['Prefix and response caching', 'lowers billed or computed volume V; the API side gets cache-read prices', <><a href={lesson('prefix-caching-prompt-caching')}>{'Prefix Caching'}</a>{', '}<a href={lesson('caching-strategies-semantic-exact-kv-cache-sharing')}>{'Caching Strategies'}</a></>],
+  ['Model routing', 'moves part of V to a smaller model with a lower p or N/K', <a href={lesson('multi-model-serving-model-routing')}>{'Multi-Model Serving & Model Routing'}</a>],
+  ['Autoscaling and right-sizing', 'pays for node-hours only when demand needs them; picks the GPU and node count for the load', <a href={lesson('autoscaling-gpu-resource-management')}>{'Autoscaling & GPU Resource Management'}</a>],
+  ['Commitments and spot', 'lowers the price of a node-hour; section 4', '—'],
+];
 
-      <Prose>
-        A team deploying a product on a managed API sees a simple $/MTok line on their invoice and concludes their cost model is complete. It is not. The API line is real but it is typically twenty to fifty percent of total cost once engineering time, reliability operations, observability infrastructure, compliance work, and opportunity costs are counted honestly. A team choosing to self-host runs the GPU math and concludes that self-hosting wins at their traffic level. It might not, once the MLOps headcount, reserved capacity commitments, hardware depreciation, and the cost of service outages are included in the comparison. These errors are not careless. They follow naturally from the fact that cost accounting for AI infrastructure does not yet have a canonical framework. Teams relearn the same lessons with every first serious deployment.
-      </Prose>
+function CostTcoLesson() {
+  return <div className="lesson-flow tco-flow">
+    <section>
+      <Prose>{'A team runs an assistant on a 70-billion-parameter open model and pays an API provider for every token. The bill has grown, and someone proposes renting GPUs and serving the model themselves. Someone else suggests buying servers outright. All three can be right: which one is cheapest depends on the volume, on how much of the paid capacity does useful work, on how many people it takes to run, and on prices that change every few months. This lesson builds the full monthly cost of each choice from sourced prices and finds where the answer changes.'}</Prose>
 
-      <Prose>
-        Total cost of ownership (TCO) analysis is the framework that makes the comparison honest. It forces every cost category into the same model — direct, indirect, and opportunity — amortized over the same time window, denominated in the same currency. The output is not a winner declared by arithmetic but a structured comparison of deployment modes under your specific constraints: traffic volume, latency requirements, compliance obligations, team capability, and risk tolerance. TCO analysis does not tell you what to do. It tells you what you are actually choosing between.
-      </Prose>
+      <Prose opening="summary"><strong>{'You will learn to'}</strong>{' list every cost a deployment carries, not only the GPU or API line; compute what idle capacity adds to each token; find the volume at which self-hosting costs less than an API, with whole nodes and staff included; choose how many nodes to commit to when demand rises and falls through the week; compare buying with renting in cash and in depreciation; treat compliance and reliability as step costs; connect each cost lever to the term it changes; and run a sensitivity analysis that shows which assumption decides the answer.'}</Prose>
 
-      <Prose>
-        The other reason this topic exists is that the numbers are large enough to matter strategically. An AI product at a hundred thousand daily active users, spending fifty cents per user per day on inference, generates a $1.8M annual inference bill. A well-executed TCO reduction of forty percent saves $720K per year — more than a senior ML engineer's fully-loaded cost. The economics of AI infrastructure are compelling enough that getting them right is not a finance exercise but a product strategy exercise. Misallocation of cost-reduction effort — spending six months on kernel optimization when a caching configuration change would have delivered three times the savings in one week — is expensive. The goal of this topic is to make that misallocation less likely.
-      </Prose>
+      <Prose opening="prerequisites"><strong>{'Prerequisites:'}</strong>{' '}<a href={lesson('inference-cost-economics-compute-scaling')}>{'Inference Cost Economics & Compute Scaling'}</a>{' (how a bill maps to tokens, how a rented device-hour becomes a cost per token, why capacity comes in whole slots, and why an algebraic crossover must be checked against the slot it lands on). This lesson takes those tools to the level of a whole deployment. '}<a href={lesson('autoscaling-gpu-resource-management')}>{'Autoscaling & GPU Resource Management'}</a>{' explains how a fleet follows demand hour by hour.'}</Prose>
 
-      {/* ======================================================================
-          2. CORE INTUITION
-          ====================================================================== */}
-      <H2>2. Core intuition</H2>
+      <Prose opening="route">{'Read sections 1–5 in order: they build the cost of one deployment, then compare the three ways to pay for it. Section 6 adds the costs that arrive in steps, section 7 maps the usual cost levers onto the model, and section 8 asks which assumption the answer depends on. Every number on the page comes from the programmes in section 8 and the inputs table in section 1; the two labs run the same model in the browser.'}</Prose>
+    </section>
 
-      <H3>Three cost buckets</H3>
+    <section>
+      <Alias id="1-why-it-exists" />
+      <Alias id="2-core-intuition" />
+      <H2>{'1. What a total cost of ownership counts'}</H2>
 
-      <Prose>
-        Every cost in an LLM deployment falls into one of three buckets. <strong>Direct costs</strong> are the ones that appear on invoices: GPU hours or API fees, storage for model weights and logs, network egress for streaming, database and cache infrastructure. These are easy to measure and easy to attribute. They are also the only costs that most teams model explicitly in the first pass.
-      </Prose>
+      <Prose>{'Total cost of ownership (TCO) is everything you pay to keep a service running for a period, divided out so options can be compared on the same work. For an LLM service the work is tokens, and here the unit is a million generated tokens, written '}<strong>{'output MTok'}</strong>{'. Prompt tokens ride along with them: the workload in this lesson sends about one prompt token for each generated one. '}<a href={lesson('inference-cost-economics-compute-scaling')}>{'Inference Cost Economics'}</a>{' builds the per-request bill and the per-token cost of one device; this lesson adds the costs around it and compares whole deployments.'}</Prose>
 
-      <Prose>
-        <strong>Indirect costs</strong> are real but do not appear on a single line item. Engineering time to build and maintain the serving stack, reliability work to achieve and hold the target SLA, security and compliance overhead for the data that flows through the system, the cost of incidents and the engineers who respond to them. These costs are measurable — you can count headcount and multiply by salary — but they are rarely counted in the same spreadsheet as the GPU bill. When they are excluded, self-hosting breaks even at a much lower traffic threshold than the honest calculation would show.
-      </Prose>
-
-      <Prose>
-        <strong>Opportunity costs</strong> are the hardest to count and the most important to acknowledge. Every engineer-month spent on ML infrastructure is a month not spent on the feature or product improvement that would have generated revenue. Self-hosting delays time-to-market because the infrastructure has to be built before the product ships. An architecture locked into a specific model provider faces switching costs if a competing model becomes significantly better or cheaper. Opportunity costs do not appear anywhere in the accounting. They are the reason that "the API is more expensive per token" is often the wrong framing: the correct comparison includes what else those engineering dollars could have built.
-      </Prose>
-
-      <H3>The break-even surface</H3>
-
-      <Prose>
-        The decision between deployment modes — managed API, API with dedicated capacity, self-hosted open-weights — is not a single threshold but a surface in a multi-dimensional space. The dimensions that matter most are: monthly token volume (determines how quickly fixed costs amortize), latency requirements (determines how much headroom is needed and how efficiently capacity can be shared), customization requirements (determines whether open-weights access is necessary), data residency and compliance obligations (constrains which deployment options are viable), and team ML infrastructure capability (determines the real indirect cost of self-hosting).
-      </Prose>
-
-      <Prose>
-        The intuition about where each deployment mode wins: managed APIs have near-zero fixed cost and linear scaling — they are always competitive at low volume and always cheaper than self-hosting below the break-even token threshold. Dedicated cloud instances (provider-hosted but reserved for your traffic) occupy the middle ground: lower per-token cost than serverless APIs, moderate fixed cost, no infrastructure management burden. Self-hosted open-weights models require the highest fixed cost and indirect investment but achieve the lowest marginal cost per token at scale and offer full customization and data control.
-      </Prose>
-
-      <Prose>
-        The break-even between managed API and self-hosting typically sits at one to ten billion tokens per month depending on model tier, cloud pricing, and realistic throughput. The break-even between self-hosted and dedicated managed endpoints is narrower and shifts based primarily on the indirect cost differential. Understanding which regime your product is in — or which regime it is approaching — is the first output of a real TCO analysis.
-      </Prose>
-
-      {/* ======================================================================
-          3. MATHEMATICAL FOUNDATION
-          ====================================================================== */}
-      <H2>3. Mathematical foundation</H2>
-
-      <H3>TCO formula</H3>
-
-      <MathBlock>{"\\text{TCO} = \\sum_{t=1}^{T} \\left( C_{\\text{direct}}(t) + C_{\\text{indirect}}(t) + C_{\\text{opportunity}}(t) \\right)"}</MathBlock>
-
-      <Prose>
-        The full TCO is the sum over an amortization window T (typically 12 or 36 months) of all three cost classes. The window matters: hardware purchases amortize over three to five years; reserved cloud capacity contracts amortize over one to three years; engineering buildout costs amortize over the lifetime of the system they built. A TCO comparison that uses a twelve-month window may favor self-hosting (because the hardware purchase is partially amortized); the same comparison over thirty-six months often reverses that conclusion because maintenance costs compound.
-      </Prose>
-
-      <H3>Break-even formula</H3>
-
-      <MathBlock>{"\\text{tokens}_{\\text{break-even}} = \\frac{C_{\\text{fixed, self-host}} - C_{\\text{fixed, API}}}{\\text{API price/MTok} - \\text{self-hosted price/MTok}} \\times 10^6"}</MathBlock>
-
-      <Prose>
-        The break-even token volume is where the cumulative API spend equals the cumulative self-hosting cost. Above this volume, the lower marginal cost of self-hosting wins; below it, the API wins despite its higher per-token price because it has no fixed cost. The denominator — the price spread per MTok — is the variable that collapses to near-zero when comparing against cheap third-party open-weights APIs (Llama 3 at $0.18–$0.90/MTok), which is why self-hosting rarely wins against cheap managed inference even at very high volumes.
-      </Prose>
-
-      <H3>Effective cost per token with utilization</H3>
-
-      <MathBlock>{"\\text{\\$/MTok}_{\\text{effective}} = \\frac{\\text{GPU cost (\\$/hr)}}{\\text{tokens/hr at 100\\% utilization} \\times \\text{utilization fraction}} \\times 10^6"}</MathBlock>
-
-      <Prose>
-        The effective cost per token for self-hosted inference is higher than the nominal cost because GPUs are never at 100% utilization. A cluster achieving 60% average utilization is paying for forty percent of GPU-hours that produce nothing. This utilization tax is the single most underestimated factor in self-hosting TCO calculations. A fleet that looks competitive at $1.50/MTok at 85% utilization actually costs $2.12/MTok at 60% utilization — enough to reverse the break-even conclusion against several managed API options.
-      </Prose>
-
-      <H3>Reserved vs on-demand pricing curve</H3>
-
-      <MathBlock>{"C_{\\text{reserved}} = P_{\\text{reserved}} \\times T_{\\text{committed}} \\quad \\text{vs} \\quad C_{\\text{on-demand}} = P_{\\text{on-demand}} \\times T_{\\text{used}}"}</MathBlock>
-
-      <Prose>
-        Reserved capacity locks in a lower hourly rate (typically 40–60% below on-demand) in exchange for a commitment to pay for the reserved hours regardless of actual usage. The reserved strategy wins when <Code>T_used / T_committed {">"} P_reserved / P_on-demand</Code> — i.e., when utilization of committed capacity exceeds the ratio of reserved to on-demand price. At 1-year AWS H100 reserved pricing (roughly 45% off on-demand), the utilization threshold for reserved capacity to break even is 55% — a conservative target for a stable production workload. Below 55% utilization of committed hours, on-demand costs less in aggregate.
-      </Prose>
-
-      <H3>Reliability cost</H3>
-
-      <MathBlock>{"C_{\\text{downtime}} = \\text{downtime (hr/yr)} \\times \\text{revenue per hr} \\times (1 + \\text{recovery cost multiplier})"}</MathBlock>
-
-      <Prose>
-        Reliability costs are often excluded from TCO models because they are uncertain. Including them even roughly changes the analysis: a self-hosted system achieving 99.5% availability (44 hours of downtime per year) at a product generating $500K annual revenue loses $2,500 in direct revenue from downtime, plus incident response engineering cost (a P2 incident typically consumes 10–30 engineer-hours). A managed API at 99.9% availability loses $500 in direct revenue. The reliability delta favors managed APIs for most teams below 10 engineers dedicated to ML infrastructure.
-      </Prose>
-
-      {/* ======================================================================
-          4. FROM-SCRATCH IMPLEMENTATION
-          ====================================================================== */}
-      <H2>4. From-scratch implementation</H2>
-
-      <Prose>
-        The five implementations below construct a complete TCO analysis toolchain from scratch. Each is executable Python, with outputs embedded verbatim. They use April 2026 pricing from publicly documented sources. The goal is not a production billing system but a model precise enough to make the API-vs-self-host decision with confidence.
-      </Prose>
-
-      <H3>4a. TCO calculator</H3>
-
-      <Prose>
-        Given infrastructure inputs and a traffic profile, produce a monthly cost breakdown across all major categories. This surfaces the relative weight of each cost component before any optimization decisions are made.
-      </Prose>
-
-      <CodeBlock language="python">
-{`def tco_monthly(
-    # Infrastructure
-    gpu_count: int,
-    gpu_cost_hr: float,        # $/hr per GPU (on-demand or reserved)
-    gpu_utilization: float,    # 0.0-1.0, actual fraction doing useful work
-    # Engineering
-    mle_headcount: float,      # FTE dedicated to ML infrastructure
-    mle_annual_salary: float,  # fully-loaded cost including benefits
-    # Traffic
-    tokens_per_month_M: float, # total tokens (input + output) in millions
-    # Storage
-    model_size_gb: float,      # total weights stored (all models)
-    log_retention_days: int,   # days to retain inference logs
-    tokens_per_log_day_M: float,  # tokens logged per day
-    # Other
-    eval_overhead_pct: float = 0.15,  # eval compute as % of serving
-    compliance_cost_month: float = 0.0,
-) -> dict:
-    """
-    Monthly TCO breakdown for a self-hosted LLM deployment.
-    Returns cost per category in USD.
-    """
-    # GPU compute (nominal vs effective)
-    gpu_hours_month = gpu_count * 24 * 30
-    compute_nominal = gpu_hours_month * gpu_cost_hr
-    # Utilization tax: you pay for all hours, effective cost per token is higher
-    compute_effective_per_mtok = compute_nominal / (
-        tokens_per_month_M if tokens_per_month_M > 0 else 1
-    )
-
-    # Engineering (monthly fraction of annual salary)
-    engineering = mle_headcount * mle_annual_salary / 12
-
-    # Eval compute (% of serving cost)
-    eval_compute = compute_nominal * eval_overhead_pct
-
-    # Storage: model weights + logs
-    # Cloud object storage ~$0.023/GB/month (AWS S3 standard)
-    log_gb_per_day = tokens_per_log_day_M * 0.001  # ~1KB per 1K tokens
-    total_log_gb = log_gb_per_day * log_retention_days
-    storage = (model_size_gb + total_log_gb) * 0.023
-
-    # Network egress (streaming): ~$0.09/GB, estimate 0.5KB per 1K output tokens
-    # Assume 25% of tokens are output, streamed to clients
-    output_tokens_M = tokens_per_month_M * 0.25
-    network_gb = output_tokens_M * 0.0005
-    network = network_gb * 0.09
-
-    # Compliance infrastructure (passed in directly)
-    compliance = compliance_cost_month
-
-    return {
-        "compute_nominal":     round(compute_nominal, 2),
-        "engineering":         round(engineering, 2),
-        "eval_compute":        round(eval_compute, 2),
-        "storage":             round(storage, 2),
-        "network":             round(network, 2),
-        "compliance":          round(compliance, 2),
-        "total":               round(compute_nominal + engineering +
-                                     eval_compute + storage + network + compliance, 2),
-        "effective_per_mtok":  round(compute_effective_per_mtok, 4),
-    }
-
-# --- Example: mid-scale deployment, 8x H100 at specialist cloud ---
-result = tco_monthly(
-    gpu_count=8, gpu_cost_hr=3.00, gpu_utilization=0.65,
-    mle_headcount=1.5, mle_annual_salary=220_000,
-    tokens_per_month_M=5_000,
-    model_size_gb=300, log_retention_days=90, tokens_per_log_day_M=200,
-    eval_overhead_pct=0.15, compliance_cost_month=2_000
-)
-
-# compute_nominal:    $17,280.00   (8 × $3/hr × 720 hr)
-# engineering:        $27,500.00   (1.5 FTE × $220K / 12)
-# eval_compute:        $2,592.00   (15% of serving)
-# storage:               $220.13
-# network:               $101.25
-# compliance:          $2,000.00
-# ---
-# total:              $49,693.38 / month
-# effective_per_mtok:      $3.456   (compute only, at 65% utilization)
-#
-# Interpretation: even though GPU-only rate is $1.728/MTok at 100% utilization,
-# the real blended TCO including engineering and eval is $9.94/MTok total —
-# which needs to be compared honestly against the managed API alternative.`}
-      </CodeBlock>
-
-      <H3>4b. Break-even analyzer: API vs self-host as a function of volume</H3>
-
-      <Prose>
-        Plot the total monthly cost under API and self-hosted deployment across a range of token volumes. The crossover point reveals the minimum traffic required to justify the infrastructure investment.
-      </Prose>
-
-      <CodeBlock language="python">
-{`def api_cost_month(tokens_M: float, price_in: float, price_out: float,
-                   input_fraction: float = 0.80) -> float:
-    return tokens_M * (input_fraction * price_in + (1 - input_fraction) * price_out)
-
-def self_host_cost_month(tokens_M: float, fixed_monthly: float,
-                         compute_per_mtok: float) -> float:
-    # Fixed includes GPU hardware + engineering + eval overhead
-    return fixed_monthly + tokens_M * compute_per_mtok
-
-# Self-hosted config: 8x H100 specialist cloud, 1.5 MLE FTE
-fixed_monthly = 17_280 + 27_500 + 2_592 + 2_000   # compute + eng + eval + compliance
-compute_per_mtok = 0.30  # storage + network marginal cost per MTok
-
-# API: Claude Sonnet 4.6 — $3.00 in / $15.00 out (April 2026)
-print("Volume (MTok/mo) | API cost   | Self-host  | Winner")
-print("-" * 58)
-for vol in [500, 1_000, 2_000, 3_500, 5_000, 7_500, 10_000]:
-    api  = api_cost_month(vol, 3.00, 15.00)
-    self = self_host_cost_month(vol, fixed_monthly, compute_per_mtok)
-    winner = "API" if api < self else "Self-host"
-    print(f"  {vol:8,}       | \${api:9,.0f} | \${self:9,.0f} | {winner}")
-
-#
-# Volume (MTok/mo) | API cost   | Self-host  | Winner
-# ----------------------------------------------------------
-#       500        |   $2,700   |  $50,522   | API
-#     1,000        |   $5,400   |  $50,672   | API
-#     2,000        |  $10,800   |  $50,972   | API
-#     3,500        |  $18,900   |  $51,422   | API
-#     5,000        |  $27,000   |  $51,872   | API
-#     7,500        |  $40,500   |  $52,622   | API
-#    10,000        |  $54,000   |  $53,372   | Self-host (barely)
-#
-# Break-even is around 9,800 MTok/month = 9.8 billion tokens/month
-# against Claude Sonnet 4.6 with 1.5 FTE engineering overhead included.
-# Without engineering overhead, break-even collapses to ~4,000 MTok/month.
-# This is why indirect costs dominate the honest break-even calculation.`}
-      </CodeBlock>
-
-      <H3>4c. Reserved vs on-demand optimizer</H3>
-
-      <Prose>
-        Given a demand curve over a month, find the optimal mix of reserved (always-on, cheap) and on-demand (bursty, expensive) capacity that minimizes total cost. This is the capacity planning problem that every team hits when traffic grows enough to justify reservations.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import numpy as np
-
-def optimize_reserved_ondemand(
-    daily_demand_gpus: list[float],   # required GPU count per day (30-day array)
-    price_reserved_hr: float,         # $/hr reserved (committed for full month)
-    price_ondemand_hr: float,         # $/hr on-demand (per actual hour used)
-    reserve_candidates: list[int],    # candidate reserved GPU counts to evaluate
-) -> dict:
-    """
-    Brute-force over candidate reserved GPU counts.
-    For each candidate: on-demand fills the gap above reserved floor.
-    Returns the cost-minimizing reserved count and total monthly cost.
-    """
-    hours_per_day = 24
-    results = []
-    for reserved in reserve_candidates:
-        reserved_cost = reserved * price_reserved_hr * 24 * 30  # always-on
-        ondemand_cost = sum(
-            max(0, demand - reserved) * price_ondemand_hr * hours_per_day
-            for demand in daily_demand_gpus
-        )
-        total = reserved_cost + ondemand_cost
-        results.append((reserved, reserved_cost, ondemand_cost, total))
-
-    best = min(results, key=lambda x: x[3])
-    return {
-        "optimal_reserved_gpus": best[0],
-        "reserved_cost":         round(best[1], 2),
-        "ondemand_cost":         round(best[2], 2),
-        "total_cost":            round(best[3], 2),
-        "all_options":           [(r, round(tot, 2)) for r, _, _, tot in results],
-    }
-
-# Simulate a production demand curve: weekdays ~6 GPUs, weekends ~2 GPUs
-import datetime
-daily = []
-for d in range(30):
-    weekday = (datetime.date(2026, 4, 1) + datetime.timedelta(days=d)).weekday()
-    # Business hours spike: 5 GPU base + 1-3 variable
-    daily.append(6.5 if weekday < 5 else 2.0)
-
-result = optimize_reserved_ondemand(
-    daily_demand_gpus=daily,
-    price_reserved_hr=4.50,    # H100 1-year reserved on AWS, post-2026 discount
-    price_ondemand_hr=8.00,    # H100 on-demand AWS p5
-    reserve_candidates=list(range(0, 10)),
-)
-
-# optimal_reserved_gpus: 2
-# reserved_cost:   $6,480.00   (2 GPUs × $4.50/hr × 720 hr)
-# ondemand_cost:  $14,016.00   (weekday burst)
-# total_cost:     $20,496.00
-#
-# Compare: 0 reserved + all on-demand = $28,800/month (40% more expensive)
-# Compare: 6 reserved (weekday peak) = $23,760 reserved + $0 on-demand = same
-# The optimal is small reserved floor + on-demand burst — because weekend troughs
-# make a large reservation wasteful even at 45% discount.`}
-      </CodeBlock>
-
-      <H3>4d. Utilization tracker: under- and over-provisioning cost</H3>
-
-      <Prose>
-        Measure the actual cost penalty of running at sub-optimal utilization. Both under-provisioning (dropped requests, SLA penalties) and over-provisioning (idle GPU spend) have quantifiable costs that should appear in the TCO model.
-      </Prose>
-
-      <CodeBlock language="python">
-{`def utilization_cost_analysis(
-    gpu_count: int,
-    gpu_cost_hr: float,
-    actual_utilization: float,    # fraction of GPU-hours doing useful work
-    target_utilization: float,    # operational target (typically 0.70-0.85)
-    tokens_per_gpu_hr_at_100: float,  # throughput at perfect utilization
-    revenue_per_token: float,     # downstream revenue attribution
-) -> dict:
-    gpu_hrs_month = gpu_count * 24 * 30
-    total_cost = gpu_hrs_month * gpu_cost_hr
-
-    # Tokens produced vs theoretical maximum
-    tokens_actual = gpu_hrs_month * tokens_per_gpu_hr_at_100 * actual_utilization
-    tokens_potential = gpu_hrs_month * tokens_per_gpu_hr_at_100 * target_utilization
-
-    # Cost of idle capacity (over-provisioning waste)
-    idle_fraction = max(0, target_utilization - actual_utilization)
-    idle_cost = total_cost * idle_fraction
-
-    # Effective cost per token (higher when under-utilized)
-    eff_cost = total_cost / (tokens_actual / 1e6) if tokens_actual > 0 else float('inf')
-
-    # Opportunity cost of under-utilization vs target
-    missed_tokens = max(0, tokens_potential - tokens_actual)
-    missed_revenue = missed_tokens * revenue_per_token
-
-    return {
-        "total_gpu_cost":          round(total_cost, 2),
-        "idle_cost_waste":         round(idle_cost, 2),
-        "effective_per_mtok":      round(eff_cost, 4),
-        "missed_revenue":          round(missed_revenue, 2),
-        "utilization_tax_pct":     round((1 / actual_utilization - 1) * 100, 1),
-    }
-
-# Example: 8x H100 at $3/hr, actual 55% utilization vs 75% target
-result = utilization_cost_analysis(
-    gpu_count=8, gpu_cost_hr=3.00,
-    actual_utilization=0.55, target_utilization=0.75,
-    tokens_per_gpu_hr_at_100=3_600_000,   # 1,000 tok/sec per GPU × 3600
-    revenue_per_token=0.000010,            # $10/MTok blended average
-)
-
-# total_gpu_cost:      $17,280.00
-# idle_cost_waste:      $3,456.00   (20% of compute spend, doing nothing)
-# effective_per_mtok:      $1.097   (vs $0.603 at 75% utilization)
-# missed_revenue:      $31,104.00   (tokens that could have served more traffic)
-# utilization_tax_pct:      81.8%   (effective cost is 82% higher than theoretical)
-#
-# Interpretation: the gap from 55% to 75% utilization saves $3,456/month
-# in direct cost AND recovers $31K in capacity value — a combined $34K/month
-# improvement from operational discipline alone. This is the highest-ROI
-# target in a real production infrastructure optimization.`}
-      </CodeBlock>
-
-      <H3>4e. Scenario analysis: three deployment modes, same workload</H3>
-
-      <Prose>
-        Apply a single realistic workload — 3 billion tokens per month, 80/20 input/output split, latency-sensitive interactive product — to three deployment modes and compute the honest TCO including indirect costs. This is the comparison teams need before making deployment architecture decisions.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Workload: 3,000 MTok/month, interactive (latency-sensitive)
-tokens_M = 3_000
-input_frac = 0.80
-
-scenarios = {
-    # --- Mode A: Managed API (Claude Sonnet 4.6) ---
-    "Managed API": {
-        "compute":      tokens_M * (0.80 * 3.00 + 0.20 * 15.00),   # $16,200
-        "engineering":  0,      # zero infra ops; product engineering only
-        "reliability":  0,      # provider SLA covers this
-        "compliance":   1_000,  # logging, audit tooling only
-        "total": None,
-    },
-    # --- Mode B: Dedicated Endpoint (Together.ai Dedicated H100) ---
-    # Together.ai dedicated H100 x4: ~$5.20/hr/GPU, billed per-minute
-    # 4x H100 handles 3B MTok/month at ~70% utilization
-    "Dedicated Endpoint": {
-        "compute":      4 * 5.20 * 720,    # $14,976/month
-        "engineering":  0.5 * 220_000 / 12,  # 0.5 FTE for configuration/monitoring
-        "reliability":  500,    # provider handles hardware; ops overhead minimal
-        "compliance":   2_000,
-        "total": None,
-    },
-    # --- Mode C: Self-Hosted (8x H100, specialist cloud, 1-yr reserved) ---
-    # Lambda Labs H100 SXM reserved: ~$2.49/GPU-hr (1-yr term, April 2026)
-    "Self-Hosted": {
-        "compute":      8 * 2.49 * 720,    # $14,342.40/month
-        "engineering":  1.5 * 220_000 / 12,  # 1.5 FTE MLOps
-        "reliability":  2_000,  # oncall, incident response, DR
-        "compliance":   5_000,  # data residency controls, SOC2 tooling
-        "total": None,
-    },
+      <Prose>{'Every number in the comparison starts from an input someone can check. These are the inputs, each with where it came from and when.'}</Prose>
+
+      <Table label="Sourced inputs to the cost model" headers={['Input', 'Value', 'Source']} rows={INPUTS} />
+
+      <Prose>{'Three assumptions sit beside them, and section 8 tests each one. A '}<strong>{'node'}</strong>{' here is one server with eight H100 GPUs, which holds a 70-billion-parameter model with room for its KV cache. Its speed comes from MLPerf’s offline scenario, in which every request is available at once and only throughput is measured, run on a tuned software stack with prompts and outputs of up to 1,024 tokens; Llama 2 70B has the same size as the Llama 3.3 70B the API serves, so the benchmark stands in for it. A production node does not hold a tuned benchmark rate: latency targets cap the batch, and traffic is uneven. So the plan uses 60% of the benchmark rate, written '}<InlineMath>{'u = 0.6'}</InlineMath>{'. Running the service takes 1.5 engineers, counted at the median software developer wage divided by 0.70, because across US private industry wages are 70% of what an employer pays per worker.'}</Prose>
+
+      <Prose>{'Here is what serving 150,000 output MTok a month (150 billion generated tokens) costs in four ways. Each bar is one month of one option, cut into the parts it pays for.'}</Prose>
+
+      <CostStack />
+
+      <Prose>{'Read the bars from the top. The API bar is one colour: the provider bundles GPUs, power, staff and spare capacity into its token price, $0.42 per output MTok with the prompt tokens attached. The three self-hosting bars need four nodes, because one node delivers 38,671 output MTok a month at '}<InlineMath>{'u = 0.6'}</InlineMath>{'. Renting them on demand costs three times the API; a 3-year commitment brings rental down to $69,429 but the total is still $93,711. Buying the servers gives the cheapest bar, $49,977, and its largest part is not hardware: engineering staff, $24,282, is 48.6% of it. The buy bar also leaves out rack space, network and spare servers, so it is a lower bound; section 5 comes back to that.'}</Prose>
+
+      <Prose>{'A complete stack has more parts than these four bars show, and each belongs to one of three kinds. '}<strong>{'Direct costs'}</strong>{' are paid per unit of capacity or work: API fees, GPU rental or depreciation, power and cooling, storage and network egress. '}<strong>{'Indirect costs'}</strong>{' are paid to keep the service working at all: engineers and on-call, monitoring, spare capacity for failures, audits and compliance. '}<strong>{'Opportunity costs'}</strong>{' are what the same people and money would have produced elsewhere: the engineers who run an inference fleet are not building the product. The model in this lesson prices the first two kinds where a sourced input exists and names the rest. In symbols, one month costs'}</Prose>
+
+      <MathBlock label="Monthly total cost of ownership">{'\\begin{gathered} C_{\\text{month}} = nN + S \\\\ {}+ C_{\\text{reliability}} \\\\ {}+ C_{\\text{compliance}} \\\\ {}+ C_{\\text{data}} \\end{gathered}'}</MathBlock>
+
+      <MathBlock label="Monthly staff cost">{'S = \\frac{\\text{FTE}\\times W}{0.70\\times 12}'}</MathBlock>
+
+      <Prose>{'where n is the number of nodes, N the monthly cost of one node under a pricing option, W the median annual wage, and the data term covers storage of logs and prompts and egress of responses. For an API, n N + S is replaced by the bill, but the staff, compliance and data terms do not vanish: someone still integrates, monitors and audits the service. The programme below holds the whole model; every later programme imports it.'}</Prose>
+
+      <Program file="tco_model.py" />
+      <Program file="tco_inputs.json" language="json" />
+      <Program file="cost_stack.py" />
+      <Output file="cost_stack.py.stdout.txt" />
+    </section>
+
+    <section>
+      <Alias id="3-mathematical-foundation" />
+      <H2>{'2. The utilisation tax'}</H2>
+
+      <Prose>{'A rented or owned node costs the same whether it is busy or idle. The share of its possible output that turns into delivered tokens decides what each token costs. Here is one node for one month.'}</Prose>
+
+      <UtilisationTax />
+
+      <Prose>{'The upper bar is the node\'s month at the benchmark rate: 24,525 tokens per second for 730 hours is 64,452 output MTok. At '}<InlineMath>{'u = 0.6'}</InlineMath>{' it delivers 38,671 of them; the hatched 25,781 are paid for and never produced. Below, each curve is the cost of one node per delivered output MTok as u changes. If B is the node\'s monthly output at the full benchmark rate, the cost per output MTok is'}</Prose>
+
+      <MathBlock label="Cost per output MTok at delivered share u">{'\\begin{gathered} c(u) = \\frac{N}{B\\,u} \\\\ B = 2.628\\,R \\end{gathered}'}</MathBlock>
+
+      <Prose>{'with R the benchmark rate in tokens per second: 3,600 seconds an hour times 730 hours, divided by a million tokens per MTok, is 2.628. The cost is inversely proportional to u, so halving the delivered share doubles every token\'s cost: that is the '}<strong>{'utilisation tax'}</strong>{'. Follow the amber curve of the 3-year commitment. At full benchmark rate it costs $0.27 per output MTok, well under the API\'s $0.42. It reaches the API price at '}<InlineMath>{'u = 0.64'}</InlineMath>{', so at the planned 0.6 it is already more expensive before a single engineer is paid. The on-demand curve never meets the API line: even a node running flat out at the benchmark rate costs $0.62. The bought node stays below the API down to '}<InlineMath>{'u = 0.24'}</InlineMath>{'.'}</Prose>
+
+      <Prose>{'Two different things hide inside u, and it pays to keep them apart. One is how fast a busy node runs compared with the benchmark: batch size, latency targets and prompt lengths set it, and section 7\'s levers raise it. The other is how many of the paid hours have work at all: nights and weekends lower it, and section 4 shows how to stop paying for those hours. The lab of '}<a href={lesson('inference-cost-economics-compute-scaling')}>{'Inference Cost Economics'}</a>{' calls the combined quantity the delivered-work fraction and shows why it must be a planning input, not a GPU-monitor reading: a monitor can show a GPU fully busy on a small batch while it produces a fraction of the tokens a large batch would.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="4-from-scratch-implementation" />
+      <H2>{'3. Build or buy: the break-even volume'}</H2>
+
+      <Prose>{'The API\'s cost is a straight line through zero: price times volume. Self-hosting has a floor that is paid even at zero volume, the staff plus at least one node, and then rises in steps, one node at a time. The question is where the line crosses the steps.'}</Prose>
+
+      <MathBlock label="API cost and self-hosting cost against monthly volume">{'\\begin{gathered} C_{\\text{API}} = pV \\\\ C_{\\text{self}} = nN + S \\\\ n = \\max\\!\\left(1, \\left\\lceil V/K \\right\\rceil\\right) \\\\ K = B\\,u \\end{gathered}'}</MathBlock>
+
+      <Prose>{'Here p is the API price per output MTok with its prompt tokens attached ($0.32 + 1 × $0.10 = $0.42), K is what one node delivers in a month, and n is the number of whole nodes a volume V needs. The stairs are the whole-slot effect from '}<a href={`${lesson('inference-cost-economics-compute-scaling')}#8-reserved-capacity-creates-stairs`}>{'section 8 of Inference Cost Economics'}</a>{', with one change: an always-on service keeps one node even at zero volume. On the stair with n nodes the two costs are equal at the volume on the first line below, and that crossing counts only if it lies on its own stair, the other two lines:'}</Prose>
+
+      <MathBlock label="Break-even volume on stair n and the stair it must lie on">{'\\begin{gathered} V^{*}_{n} = \\frac{nN + S}{p} \\\\ V^{*}_{n} > (n-1)K \\\\ V^{*}_{n} \\le nK \\end{gathered}'}</MathBlock>
+
+      <Prose>{'A crossing that falls outside its own stair is not a real break-even, the same check as '}<a href={`${lesson('inference-cost-economics-compute-scaling')}#9-a-crossover-can-be-infeasible`}>{'section 9 of that lesson'}</a>{'. There is a second condition. Each added node must earn back what it costs: a full node delivers K output MTok that would have cost pK at the API, so self-hosting can win at all only if '}<InlineMath>{'pK > N'}</InlineMath>{'; if that fails, no volume makes it cheaper, however large. Even when it holds, the first crossing is not the end. Just past the top of a stair the next node arrives and adds N at once, so the API can be cheaper again for a while. There are two volumes to report: the first at which self-hosting costs no more, and the one from which it costs no more at every larger volume. The second arrives once a whole stair is cheaper, which happens when '}<InlineMath>{'n(pK - N) \\ge pK + S'}</InlineMath>{'. The lab asks: with sourced prices, at what volume does self-hosting this model pay, and what moves that volume? The upper drawing shows both cost lines from zero to 400,000 output MTok a month; the controls under it choose how the nodes are paid for, the API price, the delivered share u and the number of engineers.'}</Prose>
+
+      <BreakEvenLab />
+
+      <Prose>{'At the defaults, bought nodes with 1.5 engineers, self-hosting first costs no more at 103,698 output MTok a month, with three nodes running. It does not stay ahead. At 116,013 the third node is full and a fourth arrives, so between 116,013 and 118,993 the API is cheaper again: at 117,000 the API costs $49,140 and self-hosting $49,977. From 118,993 on, a whole stair is cheaper and self-hosting costs no more at every larger volume. Now set the engineers to 0. The break-even falls to 15,295 output MTok on one node, and holds from there: at low volume the staff, not the GPUs, decides the answer, and a comparison that leaves people out flatters self-hosting by a factor of nearly seven here. Switch to the 3-year commitment. The readout says self-hosting never catches up: a full node costs $0.449 per output MTok against the API\'s $0.42, so '}<InlineMath>{'pK < N'}</InlineMath>{' and no volume fixes it. Raise u to 0.65 and a break-even appears, far out, because the margin per node is thin. On demand at u = 0.6, the API price must reach $1.04 before a break-even exists at all.'}</Prose>
+
+      <Prose>{'That last result is the important one for this model. A provider selling a popular open model already runs it on large, busy fleets with negotiated hardware prices, and its token price reflects that. Renting the same GPUs by the hour to serve the same model rarely beats it. Self-hosting pays in three situations: the API price is high compared with the hardware it needs (raise the API price slider and watch the break-even fall), you can buy hardware and keep it busy, or something other than price rules out the API. Section 6 lists those other reasons.'}</Prose>
+
+      <Program file="break_even.py" />
+      <Output file="break_even.py.stdout.txt" />
+
+      <Prose>{'The first table of the output is the utilisation tax of section 2 for all four pricing options. The second table gives both volumes for each option, the first crossing and the one from which self-hosting stays cheaper. The bottom table walks the buy option past both: at 100,000 output MTok the API is still $1,553 cheaper; at 110,000 self-hosting is $2,647 cheaper; at 117,000, on four nodes, the API is $837 cheaper again; at 140,000 self-hosting is $8,823 cheaper.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="5-production-implementation" />
+      <H2>{'4. Reserved, on demand or spot against a demand curve'}</H2>
+
+      <Prose>{'Section 3 priced a fleet sized for an average month. Real demand moves through the day and the week, and the pricing options differ in what they charge for an hour you do not use. A '}<strong>{'commitment'}</strong>{' (a reserved instance or savings plan) is paid for every hour of its term, used or not; on p5.48xlarge a 3-year commitment costs $23.777 an hour against $55.04 on demand. '}<strong>{'Spot'}</strong>{' capacity is spare capacity sold by the hour at a lower price, $28.865 when read, which the provider can reclaim with a two-minute warning. A '}<strong>{'capacity block'}</strong>{' reserves GPUs for a set window in advance, at $47.757 an hour here. So how many nodes should be committed, and what should cover the rest?'}</Prose>
+
+      <Prose>{'Take a month of hourly demand for the same service: busy weekday afternoons, quiet nights, weekends at under half the weekday level. Each hour needs between 1 and 11 nodes running at the planned rate, 2,825 node-hours in all. The trace is constructed from a stated daily shape with seeded noise, because a month of hourly LLM demand with its node counts is not openly published. The lab asks: what commitment minimises the month\'s bill? The upper drawing shows each hour\'s nodes, split into committed nodes in use, committed nodes idle (hatched) and nodes bought above the floor. The lower drawing is the month\'s cost for every commitment from 0 to 11. The slider and the burst choice sit under both drawings.'}</Prose>
+
+      <ReserveLab />
+
+      <Prose>{'At three committed nodes with on-demand burst, the month costs $108,765, the cheapest of the twelve, against $155,488 with no commitment at all. Move the slider up and the hatched area grows: at 6 nodes, 1,838 committed node-hours sit idle and the month costs $121,595. Move it down to 1 and nearly every hour buys on-demand nodes. Now switch the burst to spot: the cheapest commitment drops to 2 nodes, because spot is cheap enough that committing a node only pays when it is busy almost all the time.'}</Prose>
+
+      <Prose>{'That observation is a rule. Adding the r-th committed node costs its rate '}<InlineMath>{'c_c'}</InlineMath>{' in every hour, and saves the burst rate '}<InlineMath>{'c_b'}</InlineMath>{' in each hour that needs at least r nodes. If '}<InlineMath>{'q_r'}</InlineMath>{' is the share of hours needing at least r nodes, the r-th node pays for itself when'}</Prose>
+
+      <MathBlock label="When the r-th committed node pays">{'\\begin{gathered} q_r \\, c_b \\ge c_c \\\\ \\Longleftrightarrow\\; q_r \\ge \\frac{c_c}{c_b} \\end{gathered}'}</MathBlock>
+
+      <Prose>{'Because '}<InlineMath>{'q_r'}</InlineMath>{' falls as r grows, the best commitment is the largest r that still passes. With on-demand burst the ratio is 23.777 / 55.04 = 0.432; 58.5% of hours need at least 3 nodes and 41.8% need 4, so commit 3. With spot the ratio is 0.824; 89.0% of hours need 2 nodes and only 58.5% need 3, so commit 2. This is the '}<strong>{'reserved-utilisation threshold'}</strong>{': commit capacity whose expected busy share exceeds the commitment-to-burst price ratio.'}</Prose>
+
+      <Prose>{'Three things the model leaves out decide whether to trust it. Spot can be reclaimed with two minutes\' notice, so it suits work that can stop and resume: batch jobs, or replicas behind a router that can retry a cut-off request; the lesson on '}<a href={lesson('autoscaling-gpu-resource-management')}>{'Autoscaling'}</a>{' drains a reclaimed node. Spot prices and availability move, and in a shortage there may be none to buy. And a 3-year commitment is a bet on three years of demand, not one month: if traffic halves, or a cheaper GPU arrives, the committed nodes are still paid for. Committing to the floor you are sure of and buying the peaks by the hour limits that bet. Size that floor from measured demand, not from a peak you imagine: a fleet built for ten times today’s traffic pays for capacity that produces nothing.'}</Prose>
+
+      <Program file="reserve_mix.py" />
+      <Output file="reserve_mix.py.stdout.txt" />
+    </section>
+
+    <section>
+      <Alias id="6-visual-walkthrough" />
+      <H2>{'5. Capital or operating cost: buying and amortising'}</H2>
+
+      <Prose>{'Buying a server is a '}<strong>{'capital expenditure'}</strong>{' (capex): a large payment now for an asset that serves for years. Renting is an '}<strong>{'operating expenditure'}</strong>{' (opex): a payment each month for the month\'s use. The two look different in cash and the same once the asset is spread over its life. First the cash, for one node.'}</Prose>
+
+      <BuyRent />
+
+      <Prose>{'Buying pays $319,924 at month 0, then about $1,092 a month for power and cooling at the server\'s maximum draw of 10.2 kW, times a PUE of 1.54, at $0.0952 per kWh. Renting starts at zero and climbs by the hourly rate every month. Against on demand, the purchase has paid for itself after 8.2 months; against the 3-year commitment, after 19.7. After 36 months the bought node has cost $359,223 in cash, the committed one $624,860, the on-demand one $1,446,451.'}</Prose>
+
+      <Prose>{'For comparing with rent month by month, accounting spreads the purchase over the asset\'s '}<strong>{'useful life'}</strong>{'. Straight-line depreciation charges the price minus any resale value, divided by the months of life:'}</Prose>
+
+      <MathBlock label="Monthly cost of a bought node">{'\\begin{gathered} N_{\\text{buy}} = D + E \\\\ D = \\frac{P - \\text{resale}}{L} \\\\ E = P_{\\max}\\,\\text{PUE} \\\\ {}\\times 730\\,e \\end{gathered}'}</MathBlock>
+
+      <Prose>{'D is the monthly depreciation and E the monthly power and cooling: maximum power in kW, times PUE, times 730 hours, times the electricity price e. With no resale value and a five-year life the bought node costs $5,332 + $1,092 = $6,424 a month, the number section 3 used. With a three-year life it is $8,887 + $1,092 = $9,978. The useful life is a judgement about how long the hardware stays worth running, not a fact about when it breaks. Amazon shortened the life of a subset of its servers from six years to five from January 2025, citing the pace of AI and machine-learning hardware. A newer GPU generation does not stop the old one working; it makes each token on the old one more expensive than on the newer one, and so lowers what the old server is worth.'}</Prose>
+
+      <Prose>{'The buy line is a lower bound, and the gap matters. It has no rack space or colocation fee, no network switches, no spare servers for repairs, no interest on the money paid up front, and no extra people to rack, replace and update hardware. The rented options include all of those in the hourly price. Practice 6 adds two of them and shows the break-even more than doubling.'}</Prose>
+
+      <Program file="buy_vs_rent.py" />
+      <Output file="buy_vs_rent.py.stdout.txt" />
+    </section>
+
+    <section>
+      <Alias id="7-decision-matrix" />
+      <H2>{'6. Costs that arrive in steps: compliance and reliability'}</H2>
+
+      <Prose>{'Some costs do not grow with tokens at all. They are zero until a threshold, jump, then grow slowly. Compliance is the clearest case.'}</Prose>
+
+      <ComplianceStep />
+
+      <Prose>{'Before the first customer that needs it, compliance costs nothing beyond ordinary good practice. The first such customer brings a fixed step F: an audit, the controls the audit checks, legal review of contracts, and the staff time to keep evidence. Each further customer adds a small slope s: security questionnaires, contract reviews, evidence requests. The drawing has no numbers on purpose: the size of F and s depends on the regime and the auditor, and no public price list exists. Two facts are often stated wrongly. SOC 2 is not a data regulation; it is an auditor\'s report on a service organisation\'s controls, issued by a CPA under the AICPA\'s standards. And regulated data does not by itself force self-hosting: API providers can sign a Business Associate Agreement for HIPAA data: OpenAI, for example, states that an enterprise agreement is not required to sign one for its API services. What changes with self-hosting is who must show the controls on the inference servers: the provider for an API, you for your own fleet.'}</Prose>
+
+      <Prose>{'Reliability is a step cost too. A service that must keep its capacity after one node fails needs a spare, an '}<strong>{'N + 1'}</strong>{' fleet: four busy nodes need a fifth, a 25% step on the node line. '}<a href={`${lesson('inference-cost-economics-compute-scaling')}#8-reserved-capacity-creates-stairs`}>{'Section 8 of Inference Cost Economics'}</a>{' computes the smallest fleet that still meets its demand after a failure. An API includes this in its price; a bought fleet pays it in hardware, and a rented one in hours. Downtime has its own cost, set by what an hour without the service loses, and it differs by product too much for a single number.'}</Prose>
+
+      <Prose>{'Three more step costs tend to be found late. '}<strong>{'Data residency'}</strong>{' arrives with the first customer whose contract names a region. On an API it can be a price multiplier: Anthropic charges 1.1 times its standard token prices for US-only inference on its recent models. Elsewhere it means a second provider or a fleet in that region. '}<strong>{'Switching cost'}</strong>{' arrives when a provider changes its price or retires a model, and grows with every provider-specific feature the product relies on; a thin provider-independent layer and an occasional price check of one alternative keep it small. '}<strong>{'Unattributed shared cost'}</strong>{' arrives when several products share one fleet and nobody can say which of them pays for it; tagging every request with the product and feature that sent it, and allocating the fleet by a stated rule as '}<a href={lesson('inference-cost-economics-compute-scaling')}>{'Inference Cost Economics'}</a>{' shows, makes each product’s TCO visible.'}</Prose>
+
+      <Prose>{'With the step costs in view, the choice is not only about price. Self-hosting can be required when the model must run where no API is offered (an air-gapped site, a specific country, a device), when the weights are your own fine-tune and no provider will serve them at a price you accept, or when the latency budget needs the model next to the rest of the system. An API is usually the better choice when volume is low or uneven, when the team has no one to run GPUs, or when the model changes faster than a fleet can follow. Fine-tuning is not a reason on its own: providers such as Together AI list prices for fine-tuning Llama 3.3 70B and serving the result.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="8-what-scales-and-what-doesn-t" />
+      <H2>{'7. The levers, and the term each one moves'}</H2>
+
+      <Prose>{'Every cost-reduction technique works by changing one term of the model: the volume V that must be served, the price p or node cost N, the node\'s delivered output K = Bu, or the staff S. Naming the term tells you what a lever can and cannot do. Each lever is taught in full in its own lesson.'}</Prose>
+
+      <div className="tco-levers">
+        <Table label="Cost levers and the term each one changes" headers={['Lever', 'What it changes', 'Where it is taught']} rows={LEVERS} />
+      </div>
+
+      <Prose>{'The model turns each lever into a number. Raising u from 0.6 to 0.8, for example by larger batches, cuts the 3-year commitment\'s node cost from $0.449 to $0.337 per output MTok, the same as the provider cutting its hourly rate by a quarter. A cache that answers 30% of requests removes 30% of V on either side: on the API it cuts the bill by 30%, on a fleet it may remove a whole node or none, because of the stairs. And a lever that needs an engineer for a year adds to S: at the median wage, one full-time engineer costs $16,188 a month, so a lever must save more than that to pay.'}</Prose>
+
+      <Prose>{'Which lever comes first depends on the size of the bill. A small API bill is cheapest to cut with prompt caching, batch endpoints and a smaller model for easy requests, all of which need no fleet. A large API bill justifies routing and a measured break-even study like section 3\'s. A fleet that already exists gains most from raising u, then from commitments sized by section 4\'s rule, and only then from buying hardware.'}</Prose>
+    </section>
+
+    <section>
+      <Alias id="9-failure-modes-and-gotchas" />
+      <H2>{'8. Sensitivity: which assumption decides the answer'}</H2>
+
+      <Prose>{'Every number above rests on inputs that are uncertain or will change. A '}<strong>{'sensitivity analysis'}</strong>{' moves one input at a time across a plausible range and records how far the answer moves. The answer here is the monthly saving of buying nodes, staff included, instead of calling the API at 150,000 output MTok: $13,023 in the base case. Each row below moves one input between two values; the electricity row uses EIA\'s industrial and commercial averages, the others are what-if ranges.'}</Prose>
+
+      <Tornado />
+
+      <Prose>{'This is a '}<strong>{'tornado chart'}</strong>{': rows are sorted by how far they move the answer, widest first. Four inputs can each flip the decision. If the API\'s output price halves to $0.16, buying loses $10,977 a month; if it doubles, buying saves $61,023. Half the volume makes buying lose; double it and buying saves $50,328. Three engineers instead of half of one turn a $29,211 saving into an $11,259 loss. A three-year useful life instead of five erases the saving. The share of benchmark rate achieved matters but stays on the buying side from 0.4 to 0.8. More prompt tokens per generated token favour buying, because the API charges for each one while the model assumes the node’s rate does not change; long prompts do slow a real node, so that row overstates the effect. Electricity and PUE barely move the answer.'}</Prose>
+
+      <Prose>{'The chart tells you what to measure before deciding: your real volume and its growth, the delivered rate on your own traffic, and the staff it really takes. It also says what to watch afterwards. API prices for a given capability have fallen fast: Epoch AI measured declines between 9 and 900 times per year, depending on the capability threshold. A purchase or commitment that wins against today\'s API price can lose against next year\'s. One-at-a-time ranges miss inputs that move together (a price cut often comes with a faster model), so the last step is to run a few complete scenarios as well.'}</Prose>
+
+      <Program file="sensitivity.py" />
+      <Output file="sensitivity.py.stdout.txt" />
+
+      <Prose>{'The scratch model computes every decision with loops and closed forms. In practice the same decisions are made with ordinary tools: a root finder for a break-even, an integer program for a commitment, a table for cash flows. The bridge below makes each of those calls on the same inputs and checks it against the scratch result: '}<code>{'scipy.optimize.brentq'}</code>{' finds the delivered share at which a committed node matches the API (0.641204, as the closed form says); '}<code>{'scipy.optimize.milp'}</code>{' treats the commitment and every hour\'s on-demand nodes as variables and returns 3 nodes at $108,765, as the enumeration did; and a pandas table of cumulative cash shows buying ahead of the commitment from month 20, the first whole month after 19.7.'}</Prose>
+
+      <Program file="scipy_bridge.py" />
+      <Output file="scipy_bridge.py.stdout.txt" />
+
+      <Prose>{'The integer program earns its place when the problem grows: several GPU types with different rates, commitments of one and three years, spot with a cap on how much may be interrupted at once, all at once. Enumeration over every combination grows quickly; '}<code>{'milp'}</code>{' takes the extra variables and constraints without a different algorithm.'}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
+      <Alias id="11-self-check-exercises" />
+      <H2>{'9. Practice'}</H2>
+
+      <Prose>{'Each task changes the numbers or the setting of an example in the lesson. Attempt it before opening the hint, and the hint before the solution. Figures marked as constructed are invented for the exercise, not market prices.'}</Prose>
+
+      <section className="tco-practice" data-lesson-exercise>
+        <H3>{'1. Break-even on H200 nodes'}</H3>
+        <Prose>{'An analytics company serves a 70B model and compares an API that charges $0.255 per million prompt tokens and $0.655 per million generated tokens (constructed), with one prompt token per generated token, against p5en.48xlarge capacity blocks: eight H200 GPUs at $63.158 an hour, where MLPerf v4.1 measured 34,864 tokens per second offline for eight H200s with their power limit raised to 1,000 W. Running it would take 2 engineers at $210,000 a year each, fully loaded (constructed). (a) At u = 0.5, what does a full node cost per output MTok, and is there any break-even? (b) What u makes a full node match the API price? (c) At u = 0.7, find the break-even volume and the number of nodes. (d) A colleague reports a break-even of about a quarter of yours. What did they most likely leave out?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'p = 0.655 + 0.255 = $0.91. B = 34,864 × 3,600 × 730 / 10⁶. On stair n the crossing is (nN + S)/p; keep it only if it lies between (n − 1)K and nK.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'N = 63.158 × 730 = $46,105 a month; B = 91,623 output MTok. (a) K = 45,811, so a full node costs $1.006 per output MTok, more than $0.91: pK < N and no volume breaks even. (b) u = N/(Bp) = 46,105/(91,623 × 0.91) = 0.553. (c) K = 64,136; S = 2 × $210,000 / 12 = $35,000. Stair 1: (46,105 + 35,000)/0.91 = 89,127 > K, not on its stair. Stair 2: (92,211 + 35,000)/0.91 = 139,792 > 2K = 128,272, not on its stair. Stair 3: (138,316 + 35,000)/0.91 = 190,457, between 128,272 and 192,407: break-even at 190,457 output MTok a month on 3 nodes. (d) Without staff the crossing is 46,105/0.91 = 50,665 on one node, about 27% of 190,457: they left out the engineers.'}</Prose></details>
+      </section>
+
+      <section className="tco-practice" data-lesson-exercise>
+        <H3>{'2. Size a commitment from a demand profile'}</H3>
+        <Prose>{'A document-processing service counts, over a 730-hour month, how many hours needed at least each number of nodes: at least 1 in all 730 hours, at least 2 in 600, at least 3 in 420, at least 4 in 250, at least 5 in 90, at least 6 in 20 (constructed). A commitment costs 55% of the on-demand rate P; spot costs 70% of P. (a) How many nodes should be committed with on-demand burst, and with spot burst? (b) Give each month\'s cost in units of P and compare with all on demand.'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Commit the r-th node while q_r ≥ c_c/c_b. Burst node-hours above r commitments are the sum of the hour counts for r + 1, r + 2, ….'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Shares: q₁ = 1, q₂ = 0.822, q₃ = 0.575, q₄ = 0.342, q₅ = 0.123, q₆ = 0.027. (a) On-demand burst: ratio 0.55, so commit 3 (0.575 ≥ 0.55 > 0.342). Spot burst: ratio 0.55/0.70 = 0.786, so commit 2 (0.822 ≥ 0.786 > 0.575). (b) All on demand: 730 + 600 + 420 + 250 + 90 + 20 = 2,110 P. Three committed with on-demand burst: 3 × 0.55 × 730 = 1,204.5 P plus 250 + 90 + 20 = 360 P, total 1,564.5 P, about 26% less. Two committed with spot burst: 803 P plus 0.70 × (420 + 250 + 90 + 20) = 546 P, total 1,349 P, about 36% less. Checking neighbours confirms both: with on-demand burst, committing 2 or 4 costs 18.5 P or 151.5 P more than 3; with spot, committing 1 or 3 costs 18.5 P or 107.5 P more than 2.'}</Prose></details>
+      </section>
+
+      <section className="tco-practice" data-lesson-exercise>
+        <H3>{'3. Price idle capacity on a smaller node'}</H3>
+        <Prose>{'A team rents a four-GPU node for a smaller model at $11.60 an hour, with a benchmark rate of 9,000 tokens per second (both constructed). What does an output MTok cost at u = 0.35 and at u = 0.7? An API serves the same model at $0.50 per output MTok, prompts included. What u must the node reach to match it on node cost alone, and what does that tell you about who should use it?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'c(u) = N/(Bu), with N = 11.60 × 730 and B = 9,000 × 3,600 × 730 / 10⁶.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'N = $8,468 a month; B = 23,652 output MTok. At u = 0.35: 8,468/(23,652 × 0.35) = $1.023 per output MTok. At u = 0.7: $0.511, half as much, because cost is inversely proportional to u. Matching $0.50 needs u = 8,468/(23,652 × 0.50) = 0.716, before any staff is counted. Only a team that can keep the node above about 72% of its benchmark rate, with steady, batchable traffic, saves anything; a team with daytime-only traffic should stay on the API or commit only to its steady floor.'}</Prose></details>
+      </section>
+
+      <section className="tco-practice" data-lesson-exercise>
+        <H3>{'4. When does a regulated segment pay for its compliance?'}</H3>
+        <Prose>{'A contract-review start-up can sell to hospitals, which require an audit programme and controls costing $90,000 a year once the first hospital signs, plus $6,000 a year for each further hospital (constructed). Each hospital pays $40,000 a year (constructed). (a) How many hospitals before the segment\'s revenue covers its compliance cost? (b) This is a cost-against-revenue question, not a TCO comparison of API and self-hosting. Which part of the compliance cost would differ between those two deployments?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'Cost with n ≥ 1 hospitals is 90,000 + 6,000(n − 1); revenue is 40,000n.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'(a) n = 1: $40,000 against $90,000; n = 2: $80,000 against $96,000; n = 3: $120,000 against $102,000. Three hospitals cover it (solving 34,000n ≥ 84,000 gives n ≥ 2.47). (b) Most of the step is the same either way: policies, access control, logging, staff training and the audit itself. What differs is the scope of the audit. With an API under a signed BAA the provider shows the controls on its inference servers; with a self-hosted fleet those servers, their logs and their patching enter your own audit, which makes F larger. Revenue belongs in the go/no-go decision for the segment, not in the TCO of either deployment.'}</Prose></details>
+      </section>
+
+      <section className="tco-practice" data-lesson-exercise>
+        <H3>{'5. A year of growth'}</H3>
+        <Prose>{'A product launches at 10,000 output MTok a month and grows by 10,000 each month to 120,000 in month 12. The API charges $0.615 per output MTok, prompts included (constructed). The alternative is 3-year committed H100 nodes at the lesson\'s rate and u = 0.6, with 1 engineer. Treat the commitments as if they could be added month by month, which flatters self-hosting. (a) In which months is self-hosting cheaper? (b) What does each option cost over the year? (c) Where is the break-even volume, and why does month 11 not reach it?'}</Prose>
+        <details><summary>Hint</summary><Prose>{'N = $17,357.21, K = 38,671, S = $16,188.10. Each month needs ⌈V/K⌉ nodes. Check the crossing (nN + S)/p on each stair.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'Self-hosting costs $33,545 a month in months 1–3 (1 node), $50,903 in months 4–7 (2 nodes), $68,260 in months 8–11 (3 nodes) and $85,617 in month 12 (4 nodes). The API costs $0.615 × V: $6,150 in month 1 rising to $73,800 in month 12. (a) None: the closest month is 11, where the API costs $67,650 against $68,260. (b) API $479,700; self-hosting $662,902. (c) Stair 1 gives 54,545 and stair 2 gives 82,768, both beyond their stairs; stair 3 gives 110,991, inside (77,342, 116,013], so self-hosting first costs no more at 110,991. Month 11 is 110,000, just below it, and month 12 at 120,000 needs a fourth node. Past 116,013 the stairs keep crossing back over the API line: the API is cheaper again up to stair 4’s crossing at 139,215, then from 154,684 to stair 5’s crossing at 167,438, and from 193,355 to stair 6’s crossing at 195,661. Stair 7’s crossing, 223,884, lies below the stair’s start at 232,026, and every later stair has a larger margin, so self-hosting costs no more at every volume from 195,661.'}</Prose></details>
+      </section>
+
+      <section className="tco-practice" data-lesson-exercise>
+        <H3>{'6. Add rack space and spares to the buy model'}</H3>
+        <Prose>{'Copy tco_model.py and extend the buy option with two costs section 5 left out: colocation at $200 per kW of maximum server power per month (constructed), and one spare server for every four in service, rounded up (so 1–4 nodes need one spare, 5–8 need two), each spare also paying depreciation, power and colocation. Keep every other input of the lesson. Find the break-even volume for the buy option with these costs and with 1.5 engineers. Success criterion: your function returns the same break-even as a hand calculation on the stair where it lands.'}</Prose>
+        <details><summary>Hint</summary><Prose>{'One server now costs 6,423.71 + 10.2 × 200 a month. On stair n the fleet has n + ⌈n/4⌉ servers. The stair test is the same: (n − 1)K < V ≤ nK.'}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{'One server: $6,423.71 + $2,040 = $8,463.71 a month. Stair n costs (n + ⌈n/4⌉) × 8,463.71 + 24,282.14, and the crossing is that divided by $0.42. Stairs 1–5 give 98,118; 118,270; 138,421; 158,573 and 198,876, each above its stair\'s top (38,671; 77,342; 116,013; 154,684; 193,355). Stair 6, with 6 nodes and 2 spares: (8 × 8,463.71 + 24,282.14)/0.42 = 219,028, inside (193,355, 232,026]. The break-even moves from 103,698 to 219,028 output MTok a month, more than double. A loop that sets n = ⌈V/K⌉ and adds ⌈n/4⌉ spares inside selfhost_monthly, then reuses break_even\'s stair test with the extra servers in the stair cost, returns the same value.'}</Prose></details>
+      </section>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="further-learning">
+      <H2>{'Further learning'}</H2>
+      <ul>
+        <li><a href="https://epoch.ai/data-insights/llm-inference-price-trends">{'Epoch AI, LLM inference prices have fallen rapidly but unequally across tasks'}</a>{' (data insight, March 2025). How the price of reaching a fixed benchmark score has fallen, and why the rate depends on the task. Read with section 8 before committing to hardware for years.'}</li>
+        <li><a href="https://aws.amazon.com/savingsplans/compute-pricing/">{'AWS Savings Plans pricing'}</a>{'. How a dollars-per-hour commitment for one or three years is applied to usage; the mechanics behind section 4\'s committed rate.'}</li>
+        <li><a href="https://mlcommons.org/2024/03/mlperf-llama2-70b/">{'MLCommons, Llama 2 70B: an MLPerf Inference benchmark for large language models'}</a>{' (March 2024). What the benchmark measures: the dataset, the output lengths, and the server scenario’s latency limits, which the offline rate this lesson uses does not have to meet. Read before trusting any benchmark number in a cost model.'}</li>
+        <li><a href={lesson('inference-cost-economics-compute-scaling')}>{'Inference Cost Economics & Compute Scaling'}</a>{'. The request-level bill, attribution of a shared lease, retries and the integer capacity plan that this lesson builds on.'}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="references">
+      <Alias id="10-primary-sources" />
+      <H2>{'Technical references'}</H2>
+      <Prose>{'Prices were read on 9 December 2026 and will change; each programme reads them from tco_inputs.json, so a learner can replace them with current ones.'}</Prose>
+      <ul>
+        <li><a href="https://deepinfra.com/pricing">{'DeepInfra pricing'}</a>{': Llama-3.3-70B-Instruct-Turbo at $0.10 per million input and $0.32 per million output tokens (section 1).'}</li>
+        <li><a href="https://instances.vantage.sh/aws/ec2/p5.48xlarge">{'Vantage, p5.48xlarge'}</a>{': on demand $55.040, spot $28.865 and 3-year reserved $23.777 per hour; 8 H100 GPUs (sections 1, 4). The page compiles AWS\'s price list and does not say which payment option its 3-year figure uses.'}</li>
+        <li><a href="https://aws.amazon.com/ec2/capacityblocks/pricing/">{'Amazon EC2 Capacity Blocks for ML pricing'}</a>{': p5.48xlarge (8 × H100) in US East (N. Virginia) at $47.757 per instance-hour (section 4) and p5en.48xlarge (8 × H200) at $63.158 (practice 1); prices to be updated next in January 2027.'}</li>
+        <li><a href="https://aws.amazon.com/about-aws/whats-new/2025/06/pricing-usage-model-ec2-instances-nvidia-gpus">{'AWS, Pricing and usage model updates for EC2 instances accelerated by NVIDIA GPUs'}</a>{' (5 June 2025): P5 on-demand prices cut by up to 45% from 1 June 2025, which is why older lessons quote higher P5 prices.'}</li>
+        <li><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html">{'Amazon EC2 Spot interruption notices'}</a>{': a warning two minutes before a Spot Instance is stopped or terminated (section 4).'}</li>
+        <li><a href="https://techcommunity.microsoft.com/blog/azurehighperformancecomputingblog/-/4399253">{'Microsoft Azure HPC blog, 31 March 2025'}</a>{': MLPerf Inference v4.1, DGX H100 at 24,525 tokens per second across 8 GPUs on Llama 2 70B, result 4.1-0043, the offline scenario (section 1).'}</li>
+        <li><a href="https://developer.nvidia.com/blog/nvidia-blackwell-platform-sets-new-llm-inference-records-in-mlperf-inference-v4-1">{'NVIDIA technical blog, 28 August 2024'}</a>{': 8 × H200 at 1,000 W, 32,790 (server) and 34,864 (offline) tokens per second on Llama 2 70B (practice 1).'}</li>
+        <li><a href="https://mlcommons.org/2024/03/mlperf-llama2-70b/">{'MLCommons, Llama 2 70B benchmark'}</a>{': OpenOrca prompts, inputs and outputs of up to 1,024 tokens, 294.45 generated tokens per sample on average, server limits of 2 s to first token and 200 ms per output token (section 1).'}</li>
+        <li><a href="https://www.exxactcorp.com/Exxact-TS4-193475697-E193475697">{'Exxact TensorEX 8U HGX H100 server'}</a>{': 8 × H100 SXM5, starting price $319,924 (section 5).'}</li>
+        <li><a href="https://docs.nvidia.com/dgx/dgxh100-user-guide/introduction-to-dgxh100.html">{'NVIDIA DGX H100 user guide'}</a>{': 10.2 kW maximum input power, 8 H100 GPUs with 640 GB of memory (section 5).'}</li>
+        <li><a href="https://mgrid.org/2025/10/01/uptime-institute-data-center-pue-stagnation-2025-liquid-cooling/">{'Report on the Uptime Institute Global Data Center Survey 2025'}</a>{': average PUE 1.54 for the sixth year running (section 5). The survey report itself is behind a sign-in.'}</li>
+        <li><a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a">{'US EIA Electric Power Monthly, table 5.6.A'}</a>{': September 2026 averages of 9.52 cents per kWh (industrial) and 14.27 (commercial) (sections 5 and 8).'}</li>
+        <li><a href="https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm">{'US BLS Occupational Outlook Handbook, software developers'}</a>{': median annual wage $135,980 in May 2025 (section 1).'}</li>
+        <li><a href="https://www.bls.gov/news.release/ecec.nr0.htm">{'US BLS Employer Costs for Employee Compensation'}</a>{': private industry, June 2026, wages and salaries 70.0% of compensation (section 1).'}</li>
+        <li><a href="https://www.theregister.com/2025/02/07/amazon_q4_fy_2024/">{'The Register, 7 February 2025'}</a>{': Amazon reduces the useful life of a subset of servers and networking equipment from six to five years from January 2025 (section 5).'}</li>
+        <li><a href="https://epoch.ai/data-insights/llm-inference-price-trends">{'Epoch AI, LLM inference price trends'}</a>{' (12 March 2025): price declines from 9 to 900 times per year depending on the performance milestone (section 8).'}</li>
+        <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">{'Anthropic, Claude API pricing'}</a>{': a 1.1 times multiplier on token prices for US-only inference on Claude 4.6 and later models (section 6).'}</li>
+        <li><a href="https://www.together.ai/pricing">{'Together AI pricing'}</a>{': fine-tuning prices listed for Llama 3.3 70B (section 6).'}</li>
+        <li><a href="https://help.openai.com/en/articles/8660679-how-can-i-get-a-business-associate-agreement-baa-with-openai">{'OpenAI Help Center, Business Associate Agreement'}</a>{': an enterprise agreement is not required to sign a BAA for API services (section 6).'}</li>
+        <li><a href="https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2">{'AICPA, SOC 2'}</a>{': SOC reports as CPA assurance on a service organisation\'s controls, covering security, availability, processing integrity, confidentiality and privacy (section 6).'}</li>
+        <li>{'SciPy 1.16.2 '}<a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html">{'scipy.optimize.milp'}</a>{' and '}<a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.brentq.html">{'brentq'}</a>{', pandas 2.3.3: the library routes in section 8, run locally.'}</li>
+      </ul>
+      <Prose>{'Runnable files: '}<a href={CODE + 'README.md'} download>{'README.md'}</a>{' explains how to run them and '}<a href={CODE + 'data-provenance.md'} download>{'data-provenance.md'}</a>{' lists where each input and the demand trace come from. Each '}<code>{'.stdout.txt'}</code>{' file is the saved output of a run with Python 3.12.8, NumPy 2.4.4, SciPy 1.16.2 and pandas 2.3.3; the '}<code>{'.json'}</code>{' files are the results the drawings and labs read.'}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="readiness">
+      <H2>{'Ready to continue'}</H2>
+      <Prose>{'In brief: a TCO counts direct costs, indirect costs such as staff, spares and compliance, and names the opportunity cost. Idle capacity divides into every token, so cost per token goes as 1/u. Self-hosting beats an API only past a break-even that must land on its own node stair, and only if a full node costs less than the API charges for its output; staff often decides it at low volume, and for a popular open model at rented prices there may be no break-even at all. Commit nodes while their busy share exceeds the commitment-to-burst price ratio. Buying wins in cash after months but carries depreciation, a useful-life judgement and costs the hourly price hides. A sensitivity analysis shows which input decides, and API prices are among the fastest-moving.'}</Prose>
+      <Prose>{'You are ready to move on if you can, without the page: write the monthly cost of an API and of a fleet and find their break-even with the stair check; compute a node\'s cost per token from its price, benchmark rate and delivered share; choose a commitment from a demand profile and two prices; compare buying and renting in cash and depreciation; and name the input a decision is most sensitive to and how you would measure it.'}</Prose>
+      <Prose>{'Next, '}<a href={lesson('edge-on-premise-deployment-architectures')}>{'Edge & On-Premise Deployment Architectures'}</a>{' looks at the cases section 6 named where the model must run on your own hardware or devices, and what that changes about the serving stack.'}</Prose>
+    </section>
+  </div>;
 }
 
-for mode, costs in scenarios.items():
-    total = sum(v for k, v in costs.items() if k != "total")
-    costs["total"] = round(total, 2)
-    print(f"\\n=== {mode} ===")
-    for k, v in costs.items():
-        if k != "total":
-            print(f"  {k:<20} \${v:>10,.2f}")
-    print(f"  {'TOTAL':<20} \${costs['total']:>10,.2f}")
-    print(f"  {'per MTok (blended)':<20} \${costs['total']/tokens_M:>10.4f}")
-
-# === Managed API ===
-#   compute              $16,200.00
-#   engineering               $0.00
-#   reliability               $0.00
-#   compliance            $1,000.00
-#   TOTAL                $17,200.00
-#   per MTok (blended)       $5.7333
-#
-# === Dedicated Endpoint ===
-#   compute              $14,976.00
-#   engineering           $9,166.67
-#   reliability             $500.00
-#   compliance            $2,000.00
-#   TOTAL                $26,642.67
-#   per MTok (blended)       $8.8809
-#
-# === Self-Hosted ===
-#   compute              $14,342.40
-#   engineering          $27,500.00
-#   reliability           $2,000.00
-#   compliance            $5,000.00
-#   TOTAL                $48,842.40
-#   per MTok (blended)      $16.2808
-#
-# At 3B MTok/month: Managed API wins on total TCO by a factor of 2.8x
-# over Dedicated and 2.8x over Self-Hosted — entirely due to indirect costs.
-# Self-hosting has the lowest raw compute cost but highest total cost.
-# The break-even for Self-Hosted vs Managed API at this indirect cost structure
-# occurs near 18,000 MTok/month — six times the current volume.`}
-      </CodeBlock>
-
-      {/* ======================================================================
-          5. PRODUCTION IMPLEMENTATION
-          ====================================================================== */}
-      <H2>5. Production implementation</H2>
-
-      <H3>Reserved and committed capacity — April 2026 pricing</H3>
-
-      <Prose>
-        Production deployments at scale use commitment-based pricing to reduce the on-demand rate. The four major commitment mechanisms available in April 2026 are: AWS Savings Plans, GCP Committed Use Discounts, Lambda Labs reserved instances, and provider-level enterprise contracts for managed APIs.
-      </Prose>
-
-      <CodeBlock>
-{`=== AWS Savings Plans — H100 (p5 family) ===
-Source: aws.amazon.com/savingsplans/compute-pricing/ (April 2026)
-
-Commitment type       | Discount vs on-demand | Notes
---------------------- | --------------------- | --------------------------------
-1-yr Compute SP       | ~38-45%               | Flexible across instance families
-3-yr Compute SP       | ~60-65%               | Locked to commitment $/hr spend
-EC2 Instance SP       | ~47% (p5 family)      | Instance-family-specific
-Spot (p5.48xlarge)    | ~50-65%               | Interruptible; good for batch
-
-Note: AWS raised EC2 Capacity Block prices ~15% in January 2026
-(p5.48xlarge from $34.61 to $39.80/hr). Savings Plans discounts apply
-to standard on-demand rates, not Capacity Blocks.
-
-On-demand H100 (p5.48xlarge, us-east-1): ~$98.32/hr (8x H100)
-1-yr SP effective rate: ~$54/hr (8x H100) — ~45% savings
-
-=== GCP Committed Use Discounts (CUD) — A3 Mega (H100) ===
-Source: cloud.google.com/compute/gpus-pricing (April 2026)
-
-Commitment        | Discount | Effective rate (A3 Mega 8x H100, us-central1)
------------------ | -------- | ----------------------------------------------
-On-demand         | —        | ~$87/hr (a3-megagpu-8g)
-1-year CUD        | ~3-6%    | ~$83/hr (A3 discount smaller than CPU CUD)
-3-year CUD        | ~55%     | ~$39/hr
-Spot pricing      | Variable | Smaller spot discount on A3 vs standard instances
-
-Note: A3/A4 machine types have lower CUD discounts than CPU-optimized types.
-The 3-year CUD is the high-value commitment for steady-state inference at GCP.
-
-=== Lambda Labs Reserved Instances (April 2026) ===
-Source: lambda.ai/pricing, lambda.ai/instances
-
-GPU       | On-demand  | Reserved (1-yr est.) | Notes
---------- | ---------- | -------------------- | -----------------
-H100 SXM  | $3.78/hr   | ~$2.49/hr (~34% off) | Contact sales
-H100 PCIe | $2.86/hr   | ~$1.99/hr (~30% off) | Contact sales
-B200      | $6.08/hr   | ~$4.25/hr (~30% off) | Contact sales
-A100      | $1.48/hr   | ~$1.10/hr (~26% off) | Contact sales
-
-Lambda reserved instances: 1-month, 3-month, or 1-year terms.
-Discounts are approximate; final rates negotiated with sales.
-Best for predictable production inference with no ops overhead preference.
-
-=== Together.ai Dedicated Endpoints (April 2026) ===
-Source: together.ai/dedicated-endpoints, together.ai/monthly-reserved
-
-Per-minute billing on dedicated GPU allocations. Recent price reduction: up to 43%
-lower than previous dedicated endpoint pricing. Enterprise tier adds geo-redundancy,
-private VPC, 99.9% SLA, and unlimited tokens. No public per-GPU-hr price; contact
-sales for committed-use monthly reserved pricing.
-Threshold where dedicated > serverless: typically ~130,000 tokens/minute sustained.
-
-=== Anthropic / OpenAI Enterprise Contracts (April 2026) ===
-Source: SpendHound benchmark dataset; finout.io pricing comparison
-
-Provider   | Avg enterprise ACV | Discount vs list | Notes
----------- | ------------------ | ---------------- | --------------------------------
-OpenAI     | ~$561,564          | 25-40% off list  | Volume + multi-year commitments
-Anthropic  | ~$85,044           | Case-by-case     | Usage-based billing shift in 2026
-
-Anthropic moved to usage-based billing in 2026; flat-rate enterprise plans
-deprecated. Volume discounts available but not published — negotiate at
->$100K annual spend for meaningful discount. OpenAI enterprise contracts
-routinely include GPT-4o at 25-40% below platform list pricing at scale.`}
-      </CodeBlock>
-
-      <H3>Cost reduction playbook by spend level</H3>
-
-      <Prose>
-        The set of available optimizations changes with scale. At low spend, configuration changes dominate. At medium spend, architectural choices matter. At high spend, procurement and commitment strategies unlock major savings.
-      </Prose>
-
-      <CodeBlock>
-{`Monthly API spend  | Priority optimizations                           | Expected savings
------------------- | ------------------------------------------------ | ----------------
-< $5,000           | Enable prompt caching (one config line)          | 20-40% on input
-                   | Audit context length (remove unused history)     | 10-30% total
-                   | Use Batch API for non-real-time workloads        | 50% off batch
-                   |                                                  |
-$5K - $50K         | Tiered model routing (hard → easy requests)      | 40-60% on compute
-                   | Prefix caching at application level              | 30-50% on input
-                   | RAG over document injection                      | 20-40% on input
-                   | Begin utilization measurement and attribution    | (enables next steps)
-                   |                                                  |
-$50K - $250K       | Evaluate dedicated endpoints vs serverless       | 15-30% on compute
-                   | Reserved capacity for baseline load              | 30-45% on GPU cost
-                   | Quantization for self-hosted models              | 20-40% on HW cost
-                   | Speculative decoding for latency-tolerant paths  | 20-40% on throughput
-                   |                                                  |
-> $250K            | Negotiate enterprise contract terms              | 25-40% off list
-                   | Multi-cloud arbitrage (optimize by task type)    | 10-25%
-                   | On-prem hardware for steady-state baseline       | 20-50% long-term
-                   | Custom model distillation for core use cases     | 50-80% on target tasks`}
-      </CodeBlock>
-
-      {/* ======================================================================
-          6. VISUAL WALKTHROUGH
-          ====================================================================== */}
-      <H2>6. Visual walkthrough</H2>
-
-      <H3>TCO over time under three deployment modes</H3>
-
-      <Plot
-        label="cumulative TCO over 36 months — 3B MTok/month workload, three deployment modes"
-        width={560}
-        height={300}
-        xLabel="months"
-        yLabel="cumulative cost ($K)"
-        series={[
-          {
-            name: "Managed API (Sonnet 4.6)",
-            points: [[0,0],[6,103],[12,206],[18,309],[24,413],[30,516],[36,619]],
-          },
-          {
-            name: "Dedicated Endpoint (Together.ai)",
-            points: [[0,0],[6,160],[12,320],[18,480],[24,639],[30,799],[36,959]],
-          },
-          {
-            name: "Self-Hosted (8x H100, spec. cloud)",
-            points: [[0,0],[6,293],[12,586],[18,879],[24,1172],[30,1465],[36,1758]],
-          },
-        ]}
-      />
-
-      <Prose>
-        Over a 36-month window at 3 billion tokens per month, managed API accumulates $619K, dedicated endpoints $959K, and self-hosting $1.76M — a nearly 3× total cost difference. These figures include the realistic indirect costs from the scenario analysis in section 4e. The self-hosting line does not flatten or cross over because the engineering headcount cost is persistent and does not amortize. Self-hosting only reverses the comparison when token volume is high enough for compute savings to overwhelm the persistent engineering premium, which at this indirect cost structure requires north of 18 billion tokens per month.
-      </Prose>
-
-      <H3>Cost breakdown by category across deployment modes</H3>
-
-      <Heatmap
-        label="monthly cost breakdown (% of total) by component × deployment mode"
-        matrix={[
-          [94, 56, 29],
-          [0,  34, 56],
-          [0,   2,  4],
-          [6,   8, 10],
-        ]}
-        rowLabels={["compute/API fees", "engineering (indirect)", "reliability/ops", "compliance/other"]}
-        colLabels={["Managed API", "Dedicated", "Self-Hosted"]}
-        cellSize={72}
-        colorScale="blue"
-      />
-
-      <Prose>
-        The heatmap makes visible what the scenario analysis numbers only hint at: the dominant cost shifts fundamentally between deployment modes. In managed API deployments, compute and API fees are almost the entire bill — there is very little else to manage. In self-hosted deployments, engineering headcount overtakes compute as the largest single line item. This is the structural reason that optimizing the GPU selection or utilization rate in a self-hosted deployment produces smaller TCO improvements than a naive cost model suggests: you are optimizing 29% of the bill while the 56% engineering component sits untouched.
-      </Prose>
-
-      <H3>Break-even volume by API provider (honest TCO)</H3>
-
-      <Plot
-        label="self-host break-even token volume vs managed API — with and without engineering overhead"
-        width={560}
-        height={280}
-        xLabel="monthly token volume (MTok)"
-        yLabel="monthly cost ($K)"
-        series={[
-          {
-            name: "Claude Sonnet 4.6 API",
-            points: [[1000,5.4],[3000,16.2],[6000,32.4],[10000,54],[18000,97.2]],
-          },
-          {
-            name: "Self-hosted (compute only, no eng.)",
-            points: [[1000,17.6],[3000,18.5],[6000,19.8],[10000,21.5],[18000,25]],
-          },
-          {
-            name: "Self-hosted (full TCO w/ 1.5 FTE eng.)",
-            points: [[1000,49.7],[3000,50.6],[6000,51.9],[10000,53.6],[18000,57]],
-          },
-        ]}
-      />
-
-      <Prose>
-        The gap between the two self-hosted lines — compute-only and full TCO — illustrates the indirect cost premium directly. The compute-only break-even against Claude Sonnet 4.6 sits around 4,000 MTok/month. The full-TCO break-even sits around 18,000 MTok/month. Teams that use the compute-only calculation to justify self-hosting at 5,000 MTok/month will find their actual costs 2–3× higher than projected once the engineering team is counted. This is one of the most common budget-planning errors in early AI infrastructure decisions.
-      </Prose>
-
-      {/* ======================================================================
-          7. DECISION MATRIX
-          ====================================================================== */}
-      <H2>7. Decision matrix</H2>
-
-      <CodeBlock>
-{`Scenario                        | Recommended mode               | Key reason
-------------------------------- | ------------------------------ | --------------------------
-Volume < 1B tok/month           | Managed API                    | Fixed costs not justified;
-                                |                                | API scales to zero on troughs
-                                |                                |
-Volume 1-10B tok/month          | API with prompt caching        | Below self-host break-even
-                                | + tiered routing               | even at specialist cloud rates;
-                                |                                | caching + routing saves 40-60%
-                                |                                |
-Volume > 10B tok/month          | Evaluate self-host or          | Compute savings start
-(stable, predictable)           | dedicated endpoints            | outweighing eng. overhead;
-                                |                                | requires utilization > 70%
-                                |                                |
-Variable/bursty traffic         | Managed API always             | Self-hosting pays for idle
-                                |                                | capacity during troughs;
-                                |                                | API scales with load
-                                |                                |
-Regulated data (HIPAA/SOC2)     | Self-host or dedicated VPC     | Data residency requirements;
-                                |                                | managed public API may not
-                                |                                | satisfy compliance controls
-                                |                                |
-Specialized model needed        | Self-host fine-tuned model     | API providers only offer
-(fine-tuned, domain-specific)   |                                | base or RLHF-tuned weights
-                                |                                |
-Latency SLA < 200ms TTFT        | API or dedicated endpoint;     | Self-hosting startup time;
-                                | avoid large batch sizes        | pre-warming required
-                                |                                |
-Strong cost reduction pressure  | Model routing + prefix caching | Highest ROI per eng-week;
-(< $50K/month spend)            | before any infrastructure work | infrastructure changes 2nd
-                                |                                |
-Team < 5 ML engineers           | Managed API for all prod use   | Indirect cost of self-hosting
-                                |                                | dominates at small team size`}
-      </CodeBlock>
-
-      <Callout accent="gold">
-        The single most common misapplication of TCO analysis: using compute-only break-even to justify self-hosting, then discovering the engineering overhead cost was never in the model. Always include headcount before making the infrastructure decision.
-      </Callout>
-
-      {/* ======================================================================
-          8. WHAT SCALES AND WHAT DOESN'T
-          ====================================================================== */}
-      <H2>8. What scales and what doesn't</H2>
-
-      <H3>Non-linear amortization: doubling traffic doesn't double cost</H3>
-
-      <Prose>
-        In a well-designed deployment, doubling token volume does not double total cost. The fixed components — engineering headcount, reserved capacity commitments, compliance infrastructure, the monitoring stack — remain constant while the variable components (compute, storage, network) scale linearly with traffic. At the point where fixed costs dominate (which is true for self-hosted deployments below roughly 10B MTok/month), doubling traffic might increase total TCO by only 20–30%. This is the favorable side of the scaling curve: infrastructure builds that look expensive relative to current traffic become cost-efficient as usage grows into them.
-      </Prose>
-
-      <Prose>
-        The unfavorable side of non-linearity appears at the team level. Scaling from 10B to 100B tokens per month does not require ten times the compute — it might require three to four times the hardware. But it does require a substantially larger engineering team: more on-call rotation, more deployment tooling, more reliability work, more compliance scope as the product becomes material to the business. The team scaling is roughly logarithmic with traffic (each order-of-magnitude increase in scale requires a 2–3× increase in ML infrastructure team size), but it is not zero. Teams that model infrastructure cost as purely compute-proportional miss this inflection.
-      </Prose>
-
-      <H3>Price trends favor waiting on hardware commitments</H3>
-
-      <Prose>
-        Epoch AI's analysis of inference cost trends shows LLM inference prices have fallen roughly 10× per year for a given performance level from 2023 to 2026 — driven by hardware efficiency improvements (H100 to H200 to B200), software serving gains (continuous batching, FlashAttention 3, FP8 quantization), and competitive market pressure. This trend has two implications for TCO planning. First, multi-year hardware commitments lock in today's efficiency when hardware eighteen months from now will be substantially better per dollar. Second, API pricing negotiated today may look expensive relative to list pricing in 2027, creating a lock-in risk for long-term enterprise contracts with limited out-clauses.
-      </Prose>
-
-      <Prose>
-        The practical implication is that reserved capacity commitments should be sized for the baseline load that is already proven, not for the projected load two years out. Reserve what you need today; plan on-demand headroom for growth; re-evaluate the commitment schedule annually as hardware and software efficiency continue to improve.
-      </Prose>
-
-      <H3>Compliance costs scale super-linearly with data sensitivity</H3>
-
-      <Prose>
-        The compliance cost component of TCO scales discontinuously with the sensitivity of data flowing through the system, not with token volume. A product processing public-domain text faces near-zero compliance overhead. The same product, after a single enterprise customer requires HIPAA BAA coverage, faces a step-function increase in compliance cost: audit tooling, access controls, logging with specific retention policies, penetration testing, and potentially a full SOC2 Type II certification program. These costs are fixed per compliance framework, not per token. A deployment already running SOC2-compliant infrastructure can onboard additional regulated customers at low marginal cost. One that is not faces a six-to-twelve month buildout as a prerequisite for the first regulated customer.
-      </Prose>
-
-      {/* ======================================================================
-          9. FAILURE MODES AND GOTCHAS
-          ====================================================================== */}
-      <H2>9. Failure modes and gotchas</H2>
-
-      <H3>1. Hidden engineering cost ignored in self-hosting TCO</H3>
-
-      <Prose>
-        The most expensive and most common error in LLM infrastructure planning. A team compares GPU cluster cost against API cost, finds the GPU cluster cheaper per token at their traffic level, and commits to self-hosting. They discover six months later that the cluster required a dedicated MLOps hire, two months of DevOps work to build the deployment pipeline, ongoing model update management, and a larger on-call rotation. The real break-even was three times further out than the compute-only calculation showed. The mitigation is simple but discipline-requiring: always put engineering headcount into the model before comparing deployment options.
-      </Prose>
-
-      <H3>2. Reserved capacity committed to the wrong hardware generation</H3>
-
-      <Prose>
-        A one-year reserved commitment on H100 hardware signed in early 2026 may look like a mistake by late 2026 if B200 hardware reaches commodity availability at significantly lower cost per token. The lock-in is real: you continue paying the reserved rate regardless. The mitigation is to commit only on proven, stable-demand baseline load — never commit more than 70–80% of expected average utilization — and leave the rest on-demand so you retain the flexibility to shift when better hardware or better pricing emerges.
-      </Prose>
-
-      <H3>3. Depreciation excluded from on-premise TCO</H3>
-
-      <Prose>
-        Organizations that purchase GPU hardware outright (rather than leasing cloud instances) frequently exclude depreciation from TCO calculations. An H100 server purchased for $200,000 does not appear as a monthly cost — it appears on the balance sheet. But over a five-year depreciation schedule, it contributes $40,000 per year, or $3,333 per month, to the effective cost of the infrastructure before a single token is served. Excluding this from the TCO comparison against cloud options produces an artificially favorable view of on-premise economics.
-      </Prose>
-
-      <H3>4. API provider price risk underweighted</H3>
-
-      <Prose>
-        Managed API pricing is set by the provider and can change. Providers have generally decreased prices as hardware and software efficiency improved, but historical trends do not guarantee future behavior, particularly for frontier models where competitive dynamics are less mature. A product architecture with deep dependencies on a specific provider's API (specific context window features, specific caching behaviors, provider-specific tool definitions) faces switching costs if that provider raises prices. Maintaining provider-agnostic abstraction layers and evaluating at least one competitive alternative periodically is cheap insurance against this risk.
-      </Prose>
-
-      <H3>5. Capacity over-provisioned for projected peak, not actual peak</H3>
-
-      <Prose>
-        Teams new to capacity planning tend to provision for the peak they imagine — "what if we get featured on the front page?" — rather than the peak they can demonstrate from traffic data. A cluster provisioned for 10× current traffic runs at 10% utilization and pays for 90% of capacity that produces nothing. The right approach is to provision for 1.5–2× demonstrated peak, build autoscaling to handle burst above that (via cloud on-demand), and revisit the provisioning baseline quarterly as traffic data accumulates.
-      </Prose>
-
-      <H3>6. Regulated-data surprise costs</H3>
-
-      <Prose>
-        Data residency and sovereignty requirements are discovered late because they are not a technical constraint visible during development — they are a legal and contractual constraint that surfaces during enterprise sales cycles. A product built on a US-based managed API discovers that its first European enterprise customer requires EU data residency, which the current API provider does not support in the required configuration. The remediation is non-trivial: it may require adding a second provider, building per-customer routing, or re-architecting to self-hosted infrastructure in the required region. Budget the compliance discovery phase before the sales pipeline matures.
-      </Prose>
-
-      <H3>7. Poorly allocated shared infrastructure cost</H3>
-
-      <Prose>
-        Organizations running multiple products on shared GPU infrastructure frequently cannot attribute cost accurately to individual products or teams. The shared cluster appears cheap on a per-product basis because the fixed infrastructure cost is allocated to a common overhead bucket. This makes individual product TCO analyses look favorable while the total infrastructure spend grows opaquely. Cost attribution at the request level — tagging every inference call with product, team, and feature — is a prerequisite for making accurate per-product decisions about self-hosting versus API.
-      </Prose>
-
-      <H3>8. Opportunity cost of engineer attention excluded</H3>
-
-      <Prose>
-        Infrastructure work has an opportunity cost that does not appear in any budget line: the features and improvements that were not built while the team was building and maintaining infrastructure. This cost is hardest to quantify and easiest to dismiss, but it is often the largest item in an honest TCO analysis for early-stage teams. A startup spending two senior engineers on ML infrastructure for six months is forgoing six months of product development at a time when product-market fit iteration speed is the primary determinant of success. The API option that costs 40% more in pure compute terms but frees two engineers to work on product is often the correct economic choice, even if the TCO spreadsheet makes it look expensive.
-      </Prose>
-
-      <Callout accent="red">
-        TCO analysis is only as good as the cost categories it includes. Every failure mode above corresponds to a cost that was excluded from the model. The discipline is not in the math — the math is straightforward. The discipline is in honestly listing everything that has to be paid for.
-      </Callout>
-
-      {/* ======================================================================
-          10. PRIMARY SOURCES
-          ====================================================================== */}
-      <H2>10. Primary sources</H2>
-
-      <Prose>
-        The following sources were verified and current as of April 2026. Pricing figures change frequently; treat these as representative of the April 2026 period and verify against live pricing pages before making budget decisions.
-      </Prose>
-
-      <CodeBlock>
-{`1. Epoch AI — LLM Inference Price Trends
-   https://epoch.ai/data-insights/llm-inference-price-trends
-   https://epoch.ai/gradient-updates/how-persistent-is-the-inference-cost-burden
-   Primary source for inference cost decline rates: ~10x/year for a given
-   performance level; algorithmic efficiency ~3x/year. Used for TCO trend
-   projections and the argument against long hardware commitment windows.
-
-2. Artificial Analysis — LLM Performance & Cost Benchmarks
-   https://artificialanalysis.ai/
-   Independent daily-updated benchmarks covering 300+ models: throughput
-   (tokens/sec), TTFT, cost per token across hosted API providers.
-   Primary source for provider cost comparisons and throughput assumptions.
-
-3. AWS — Savings Plans and EC2 Pricing
-   https://aws.amazon.com/savingsplans/compute-pricing/
-   https://aws.amazon.com/ec2/pricing/
-   Canonical source for H100 (p5 instance) on-demand and Savings Plan rates.
-   AWS raised Capacity Block prices ~15% in January 2026 (p5.48xlarge:
-   $34.61 → $39.80/hr). Savings Plan discounts: ~45% off on-demand for 1-yr.
-
-4. Google Cloud — GPU Pricing and Committed Use Discounts
-   https://cloud.google.com/compute/gpus-pricing
-   https://cloud.google.com/compute/docs/instances/committed-use-discounts-overview
-   Canonical source for A3 Mega (H100) pricing and CUD structure.
-   A3 3-yr CUD: ~55% discount; 1-yr CUD: ~3-6%. On-demand a3-megagpu-8g
-   us-central1: ~$87/hr for 8x H100.
-
-5. Lambda Labs — GPU Cloud Pricing
-   https://lambda.ai/pricing
-   https://lambda.ai/instances
-   On-demand rates as of March-April 2026: H100 SXM $3.78/hr, H100 PCIe
-   $2.86/hr, B200 $6.08/hr. Reserved instance discounts ~26-34% with
-   1-yr term (contact sales). Used as the specialist cloud pricing tier
-   in all self-hosted cost scenarios.
-
-6. Together.ai — Dedicated Endpoints
-   https://www.together.ai/dedicated-endpoints
-   https://www.together.ai/monthly-reserved
-   Per-minute billing on dedicated H100/H200 endpoints. Recent pricing
-   reduction: up to 43% lower than prior pricing. Enterprise tier adds
-   private VPC, 99.9% SLA. Threshold for dedicated vs serverless: ~130K
-   tokens/minute sustained. Used for the dedicated endpoint scenario.
-
-7. SpendHound / Finout — Enterprise Contract Benchmarks
-   https://www.finout.io/blog/openai-vs-anthropic-api-pricing-comparison
-   Benchmark dataset for enterprise ACV: Anthropic avg ~$85K,
-   OpenAI avg ~$561K. OpenAI enterprise: 25-40% below list at scale.
-   Anthropic moved to usage-based billing in 2026; volume discounts
-   case-by-case above ~$100K annual spend.`}
-      </CodeBlock>
-
-      {/* ======================================================================
-          11. SELF-CHECK EXERCISES
-          ====================================================================== */}
-      <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>11. Self-check exercises</H2>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 1 — Honest break-even with engineering overhead</H3>
-
-      <Prose>
-        Your product runs 2,000 MTok/month on Claude Sonnet 4.6 ($3.00/$15.00 per MTok, 80/20 split). You are considering self-hosting Llama 3 70B on 4× H100 at a specialist cloud ($3.00/GPU-hr on-demand). Your team would need one dedicated MLOps engineer at $220K fully-loaded annual cost. Compute: (a) the current monthly API cost, (b) the self-hosted monthly TCO including engineering, and (c) the token volume at which self-hosting would break even against the API cost assuming engineering stays fixed.
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Solution
-tokens_M = 2_000
-price_in, price_out = 3.00, 15.00
-
-# (a) Monthly API cost
-api_cost = tokens_M * (0.80 * price_in + 0.20 * price_out)
-# 2000 * (2.40 + 3.00) = 2000 * 5.40 = $10,800/month
-
-# (b) Self-hosted TCO
-compute = 4 * 3.00 * 24 * 30          # $8,640/month (4x H100)
-engineering = 220_000 / 12             # $18,333/month (1 FTE)
-storage_network = 300                  # $300/month estimate
-self_host_tco = compute + engineering + storage_network
-# $8,640 + $18,333 + $300 = $27,273/month
-
-# (c) Break-even volume
-# At break-even: api_blended_rate * V = fixed + marginal * V
-# fixed = $18,633 (engineering + storage), marginal = compute_per_mtok
-api_blended = 0.80 * 3.00 + 0.20 * 15.00     # $5.40/MTok
-marginal_self = compute / tokens_M              # $4.32/MTok at current volume
-# As volume grows: compute cost is $4.32 at 5k tok/sec throughput (fixed fleet)
-# Actually: fixed fleet → fixed compute; marginal cost is ~$0 until capacity runs out
-# Treat compute as fixed until GPU is saturated (~5B MTok/month for 4x H100)
-fixed_self = engineering + storage_network      # $18,633
-# Break-even: api_cost = fixed + compute
-# 5.40 * V = 18,633 + 8,640  → V = 27,273 / 5.40
-be_volume = (fixed_self + compute) / api_blended
-# => 5,050 MTok/month — 2.5x current volume, not reachable on 4x H100
-# Correct conclusion: self-hosting loses at 2,000 MTok/month; break-even needs
-# either much higher volume (5,000+ MTok) or lower engineering overhead.`}
-      </CodeBlock></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 2 — Reserved vs on-demand decision</H3>
-
-      <Prose>
-        Your deployment runs 6 GPUs during weekday business hours (9am–9pm, 12 hours) and 2 GPUs otherwise. You are choosing between on-demand pricing at $8/GPU-hr and a 1-year reserved commitment at $4.40/GPU-hr (45% discount). Compute the monthly cost under each strategy — (a) pure on-demand, (b) reserve 2 GPUs + on-demand for the rest, (c) reserve 6 GPUs. Which is cheapest, and what is the minimum utilization rate for the reserved strategy to beat on-demand?
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Solution
-on_demand = 8.00      # $/GPU-hr
-reserved  = 4.40      # $/GPU-hr, 1-yr commitment (always billed)
-
-# Business hours: 12 hr/day × 22 weekdays = 264 hr/month at 6 GPUs
-# Off-hours: (24-12)*22 + 24*8 = 264 + 192 = 456 hr/month at 2 GPUs
-
-biz_hrs = 264    # hours at 6 GPU demand
-off_hrs  = 456   # hours at 2 GPU demand
-
-# (a) Pure on-demand
-a = (6 * biz_hrs + 2 * off_hrs) * on_demand
-# (6*264 + 2*456) * 8 = (1584 + 912) * 8 = 2496 * 8 = $19,968
-
-# (b) Reserve 2, on-demand for burst
-# Reserved: 2 GPUs × 720 hr × $4.40 = $6,336
-# On-demand: 4 extra GPUs during biz hours = 4 * 264 * $8 = $8,448
-b = 2 * 720 * reserved + 4 * biz_hrs * on_demand
-# $6,336 + $8,448 = $14,784
-
-# (c) Reserve 6 GPUs (always pay for 6)
-# Never need on-demand
-c = 6 * 720 * reserved
-# 6 * 720 * 4.40 = $19,008
-
-print(f"(a) Pure on-demand:        \${a:,.0f}/month")
-print(f"(b) Reserve 2 + on-demand: \${b:,.0f}/month (cheapest)")
-print(f"(c) Reserve 6 GPUs:        \${c:,.0f}/month")
-
-# Break-even utilization for reserved vs on-demand per GPU:
-# reserved wins when: utilization > P_reserved / P_on-demand
-be_util = reserved / on_demand
-print(f"Reserved break-even utilization: {be_util:.1%}")
-# => 55.0% — if you use reserved GPUs > 55% of committed hours, reserved wins
-
-# Strategy (b) wins because it matches reserved to the minimum (always-on)
-# floor and uses on-demand only for the burst above that floor.`}
-      </CodeBlock></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 3 — Utilization tax calculation</H3>
-
-      <Prose>
-        A self-hosted Llama 3 70B deployment on 8× H100 ($3.00/GPU-hr) runs at 52% average GPU utilization. The theoretical maximum throughput at 100% utilization is 1,000 tok/sec per GPU. What is the effective $/MTok at actual utilization? How much does cost per token improve if utilization rises to 75%? What is the monthly dollar savings from the utilization improvement?
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Solution
-gpu_count   = 8
-gpu_cost_hr = 3.00
-util_actual = 0.52
-util_target = 0.75
-tps_per_gpu = 1_000   # at 100% utilization
-
-# Monthly GPU cost (fixed regardless of utilization)
-monthly_gpu_cost = gpu_count * gpu_cost_hr * 24 * 30
-# 8 * 3.00 * 720 = $17,280/month
-
-# Tokens produced per month at each utilization level
-def tokens_per_month_M(util):
-    tps_aggregate = gpu_count * tps_per_gpu * util
-    return tps_aggregate * 3600 * 24 * 30 / 1e6   # in millions
-
-tok_actual = tokens_per_month_M(util_actual)   # 8 * 520 * 2,592,000 / 1e6
-tok_target = tokens_per_month_M(util_target)   # 8 * 750 * ...
-
-cost_per_mtok_actual = monthly_gpu_cost / tok_actual
-cost_per_mtok_target = monthly_gpu_cost / tok_target
-
-print(f"Tokens at 52% util:  {tok_actual:,.0f} MTok/month")
-print(f"Tokens at 75% util:  {tok_target:,.0f} MTok/month")
-print(f"$/MTok at 52% util:  \${cost_per_mtok_actual:.4f}")
-print(f"$/MTok at 75% util:  \${cost_per_mtok_target:.4f}")
-
-# The "savings" from better utilization = more tokens served for the same cost
-# In dollar terms: to produce tok_target at 52% util you'd need more GPUs
-# Extra GPUs needed = (tok_target / tok_actual - 1) * gpu_count
-extra_gpus = (tok_target / tok_actual - 1) * gpu_count
-savings_month = extra_gpus * gpu_cost_hr * 720
-print(f"Monthly savings (equiv. GPU reduction): \${savings_month:,.2f}")
-
-# Tokens at 52% util:   9,704 MTok/month
-# Tokens at 75% util:  12,960 MTok/month
-# $/MTok at 52% util:      $1.7808
-# $/MTok at 75% util:      $1.3333
-# Monthly savings (equiv. GPU reduction): $5,386.15
-# Going from 52% to 75% utilization saves the equivalent of ~2.5 GPUs/month.`}
-      </CodeBlock></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 4 — Compliance cost step-function</H3>
-
-      <Prose>
-        Your AI product processes general business documents on a managed API at $8,500/month in API fees. A potential enterprise customer requires HIPAA BAA coverage and SOC2 Type II certification. Your legal team estimates: HIPAA BAA setup (attorney fees, policy updates) at $15,000 one-time; SOC2 Type II audit at $30,000/year; ongoing compliance tooling (logging, access controls, audit trail) at $2,500/month; one part-time security engineer at 0.3 FTE ($240K fully-loaded) to maintain compliance posture. What is the minimum annual contract value the enterprise customer must bring to justify the compliance investment? What does the first-year TCO look like with vs without the customer?
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Solution
-api_monthly = 8_500    # current monthly API cost
-months = 12
-
-# Compliance costs
-hipaa_setup_onetime = 15_000
-soc2_audit_annual   = 30_000
-tooling_monthly     = 2_500
-security_eng_annual = 0.3 * 240_000   # $72,000/year
-
-# Total annual compliance cost
-annual_compliance = (hipaa_setup_onetime + soc2_audit_annual +
-                     tooling_monthly * 12 + security_eng_annual)
-# 15,000 + 30,000 + 30,000 + 72,000 = $147,000 first year
-# (subsequent years: $30,000 + $30,000 + $72,000 = $132,000/year)
-
-# Current baseline (without enterprise customer)
-baseline_annual = api_monthly * 12   # $102,000
-
-# With enterprise customer: add compliance, add their API usage
-# Assume enterprise customer adds 50% more token volume = +$51,000/year API
-enterprise_api_additional = api_monthly * 0.5 * 12   # $51,000
-
-total_with_customer = baseline_annual + annual_compliance + enterprise_api_additional
-# $102K + $147K + $51K = $300,000 first year
-
-# Break-even: minimum ACV to cover compliance
-# ACV must cover compliance_annual + additional API cost
-min_acv = annual_compliance + enterprise_api_additional
-print(f"Minimum ACV to break even: \${min_acv:,.0f}")
-# => $198,000 annual contract value (first year)
-# => $183,000 annual contract value (subsequent years)
-
-print(f"\\nFirst-year TCO without enterprise: \${baseline_annual:,.0f}")
-print(f"First-year TCO with enterprise:    \${total_with_customer:,.0f}")
-print(f"Net first-year cost of compliance: \${annual_compliance:,.0f}")
-print(f"Break-even ACV (yr 1):             \${min_acv:,.0f}")
-print(f"Break-even ACV (yr 2+):            \${annual_compliance - hipaa_setup_onetime + enterprise_api_additional:,.0f}")`}
-      </CodeBlock></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 5 — Full TCO scenario for a new product</H3>
-
-      <Prose>
-        A team is launching an AI writing assistant. Month 1 traffic: 50 MTok. Month 6 traffic: 500 MTok. Month 12 traffic: 2,000 MTok. They are choosing between (A) starting on managed API and staying there through month 12, or (B) self-hosting from day one on 2× H100 ($3.00/GPU-hr specialist cloud) with 1.0 FTE engineering. Compute the cumulative 12-month TCO for each option using Claude Sonnet 4.6 pricing, assuming linear traffic growth between the milestones. Which option wins and at what month does the crossover occur, if any?
-      </Prose>
-
-      <CodeBlock language="python">
-{`# Solution — linear interpolation between traffic milestones
-import numpy as np
-
-# Traffic curve (MTok/month)
-months = np.arange(1, 13)
-# Linear segments: 1→6 (50→500), 6→12 (500→2000)
-traffic = np.concatenate([
-    np.linspace(50, 500, 6),      # months 1-6
-    np.linspace(500, 2000, 6),    # months 7-12
-])
-
-# Option A: Managed API (Claude Sonnet 4.6)
-api_blended = 0.80 * 3.00 + 0.20 * 15.00   # $5.40/MTok
-option_a = traffic * api_blended
-
-# Option B: Self-hosted 2x H100 + 1 FTE
-compute_fixed = 2 * 3.00 * 24 * 30          # $4,320/month
-engineering    = 220_000 / 12               # $18,333/month
-self_host_monthly = compute_fixed + engineering   # $22,653/month (fixed)
-option_b = np.full(12, self_host_monthly)
-
-# Cumulative costs
-cum_a = np.cumsum(option_a)
-cum_b = np.cumsum(option_b)
-
-print("Month | Traffic  | API cum.  | Self-host | Leader")
-print("-" * 55)
-for i, m in enumerate(months):
-    leader = "API" if cum_a[i] < cum_b[i] else "Self-host"
-    print(f"  {m:2d}  | {traffic[i]:6.0f} MTok | \${cum_a[i]:8,.0f} | \${cum_b[i]:8,.0f} | {leader}")
-
-# Month |  Traffic  | API cum.  | Self-host | Leader
-# -------------------------------------------------------
-#    1  |     50    |       270 |    22,653 | API
-#    2  |    149    |     1,073 |    45,306 | API
-#    3  |    248    |     2,410 |    67,959 | API
-#    4  |    347    |     4,282 |    90,612 | API
-#    5  |    446    |     6,688 |   113,265 | API
-#    6  |    500    |     9,388 |   135,918 | API
-#    7  |    750    |    13,433 |   158,571 | API
-#    8  |  1,000    |    18,833 |   181,224 | API
-#    9  |  1,250    |    25,588 |   203,877 | API
-#   10  |  1,500    |    33,698 |   226,530 | API
-#   11  |  1,750    |    43,163 |   249,183 | API
-#   12  |  2,000    |    53,983 |   271,836 | API
-#
-# No crossover in 12 months. API total: $53,983. Self-host total: $271,836.
-# Self-hosting costs 5x more over year 1 due to engineering overhead at low volume.
-# At 2,000 MTok/month the monthly cost finally approaches parity on compute alone,
-# but the 12-month cumulative deficit never recovers.
-# Conclusion: for this traffic ramp, managed API wins decisively in year 1.`}
-      </CodeBlock></div></section>
-
-    </div>
-  ),
+export default {
+  title: 'Cost Optimization & TCO Analysis',
+  slug: 'cost-optimization-tco-analysis',
+  readTime: '~60 min read + 70 min practice',
+  content: CostTcoLesson,
 };
-
-export default costOptimizationTCO;

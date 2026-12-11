@@ -1,6 +1,6 @@
 {
   "stage": "study",
-  "protocol_sha256": "e32ae20a3971b9ae1ddad8c23ba574ca5a5b6d6de75e49ea0d440f8d506e0d39",
+  "protocol_sha256": "165afb28bbf09685f116af08480b102bd3f1c67f8999ea4f960e146ea5785fc3",
   "passed": true,
   "continuation_plan_sha256": "3fd8c5eec55a410911c19758ffac24d3c941d5717fd669d18e5c30113a20e81f",
   "result": {

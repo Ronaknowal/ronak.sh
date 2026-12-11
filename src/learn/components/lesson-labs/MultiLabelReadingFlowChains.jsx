@@ -53,7 +53,7 @@ function ChainAnatomyPanel({
             strokeDasharray={training ? '5 4' : undefined}
             fill="none"
           />
-          <text x={210 + prior * 109} y={y + 53}>{`× c_{${stage.id},${id}}`}</text>
+          <text x={210 + prior * 109} y={y + 48}>{`× c_{${stage.id},${id}}`}</text>
           <text x={210 + prior * 109} y={y + 84}>{training ? `y_${id}` : `ŷ_${id}`}</text>
         </g>)}
         <circle cx={430} cy={y} r={25} fill="#111114" stroke={label.color} />

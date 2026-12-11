@@ -1,0 +1,11 @@
+200000 traces: 1175 errors (0.0059), 8033 slower than 8 s (0.0402)
+at 1,000 requests/s, keeping everything:
+  86,400,000 traces/day, 518,400,000 spans/day, 259.2 GB/day
+
+policy                     kept   share  errors kept  slow kept  GB/day at 1,000/s
+head 1%                    2033  0.0102      12/1175    73/8033                2.6
+head 10%                  19977  0.0999     129/1175   816/8033               25.9
+tail: errors+slow+1%      11122  0.0556    1175/1175  8033/8033               14.4
+tail: errors+slow+10%     28212  0.1411    1175/1175  8033/8033               36.6
+
+trace 216363698b529b4a97b750923ceb3ffd: low 64 bits / 2**64 = 0.5926, kept at 10%: False

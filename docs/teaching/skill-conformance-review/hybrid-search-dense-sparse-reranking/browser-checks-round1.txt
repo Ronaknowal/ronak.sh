@@ -1,0 +1,29 @@
+390/32 docSW 390 vw 390 | math scroll [] | tables [] | clipped [] | selects []
+  broken words: ["72-document","Robertson–Spärck","bm25_library_bridge.py","bm25_library_bridge.txt","splade_activation.py","splade_activation.txt","C-rollback","retrieval_metrics.txt","Min–max","Cross-encoder:","cross_encoder_inside.py","cross_encoder_inside.txt","cross-encoder's","3-token","min–max","min–max,","95th-percentile","min–max-normalised","Zero-shot"]
+  svg issues: 0
+  bm25 lab states 70 issues 0
+  fusion lab states 180 issues 0
+  depth lab states 11 issues 0
+  errors []
+1280/16 docSW 1280 vw 1280 | math scroll [] | tables [] | clipped [] | selects []
+  broken words: ["72-document","Language-Model"]
+  svg issues: 0
+  bm25 lab states 70 issues 0
+  fusion lab states 180 issues 0
+  depth lab states 11 issues 0
+  errors []
+390/16 docSW 390 vw 390 | math scroll [] | tables [] | clipped [] | selects []
+  broken words: ["72-document","scikit-learn's","Robertson–Spärck"]
+  svg issues: 0
+  bm25 lab states 70 issues 0
+  fusion lab states 180 issues 0
+  depth lab states 11 issues 0
+  errors []
+768/32 docSW 768 vw 768 | math scroll [] | tables [] | clipped [] | selects []
+  broken words: ["72-document","scikit-learn's","Robertson–Spärck","min–max,"]
+  svg issues: 0
+  bm25 lab states 70 issues 0
+  fusion lab states 180 issues 0
+  depth lab states 11 issues 0
+  errors []
+FINISHED

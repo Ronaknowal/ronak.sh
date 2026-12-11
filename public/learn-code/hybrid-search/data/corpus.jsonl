@@ -1,0 +1,72 @@
+{"id": "D01", "title": "TX-4891-C firmware rollback", "text": "To roll back firmware on a TX-4891-C controller, hold the SERVICE key while powering on, choose Restore previous image and confirm. The controller keeps one previous image in slot B. Rollback takes about four minutes; do not remove power."}
+{"id": "D02", "title": "TX-4891-B firmware rollback", "text": "TX-4891-B controllers have no slot B. Rolling back firmware on a TX-4891-B requires the USB recovery stick and the image file for the version you want. Copy the image to the stick, insert it and power-cycle the controller."}
+{"id": "D03", "title": "TX-4891-D firmware rollback", "text": "On a TX-4891-D, firmware rollback is done from the web console: Maintenance, then Firmware, then Previous version. The D revision refuses images older than 4.0."}
+{"id": "D04", "title": "TX-4819-C firmware restore", "text": "The TX-4819-C is the compact sibling of the 4891 series. To restore earlier firmware on a TX-4819-C, run the hlc-flash tool with --restore and the controller's serial number."}
+{"id": "D05", "title": "TX-4891-C current draw", "text": "Rated current draw of the TX-4891-C is 1.8 A at 24 V. Sustained draw above 2.2 A trips the internal fuse and logs E-1047."}
+{"id": "D06", "title": "TX-4891-B current draw", "text": "The TX-4891-B draws 1.2 A at 24 V and has no internal fuse; protect it with an external 2 A breaker."}
+{"id": "D07", "title": "TX-4891-C firmware 5.2 release notes", "text": "Firmware 5.2 for the TX-4891-C adds Modbus TCP keep-alive and fixes the clock drift reported after daylight-saving changes."}
+{"id": "D08", "title": "TX-4891-D firmware 4.3 release notes", "text": "Firmware 4.3 for the TX-4891-D adds TLS 1.3 to the web console and removes the legacy telnet service."}
+{"id": "D09", "title": "RX-220 module pairing", "text": "To pair an RX-220 remote I/O module, press PAIR on the module and select Add module on the controller within 60 seconds."}
+{"id": "D10", "title": "RX-2200 module setup", "text": "The RX-2200 connects over Ethernet, not radio. Assign it a static address, then add it by address in the controller's module list."}
+{"id": "D11", "title": "TX-4891-C mounting", "text": "Mount the TX-4891-C on a 35 mm DIN rail with 20 mm clearance above and below it for airflow."}
+{"id": "D12", "title": "TX-4891 series overview", "text": "The TX-4891 series comprises the B, C and D revisions. C added a second firmware slot; D added the web console. All three share the same I/O pinout."}
+{"id": "D13", "title": "Controller does not start after an update", "text": "If a controller shows a solid red STATUS light after an update, the new firmware failed its integrity check. Return to the previous firmware image; on models with two slots this is done from the boot menu."}
+{"id": "D14", "title": "Clock drift", "text": "Controllers that lose minutes each week usually have a weak backup battery (CR2032). Replace it and resynchronise the time from the NTP server."}
+{"id": "D15", "title": "Error E-1042", "text": "E-1042 means the encoder signal was lost for more than 50 ms. Check the encoder cable shield and connector for damage before replacing the encoder."}
+{"id": "D16", "title": "Error E-1047", "text": "E-1047: overcurrent. The controller's output stage drew more than its fuse rating. Inspect the load wiring for shorts and confirm the supply voltage."}
+{"id": "D17", "title": "Error E-1402", "text": "E-1402 indicates that the safety relay did not open when commanded. Lock the machine out and call a qualified technician; do not reset the fault."}
+{"id": "D18", "title": "Error E-2042", "text": "E-2042 is a configuration checksum mismatch, usually after an interrupted save. Reload the configuration from the last backup."}
+{"id": "D19", "title": "hlc-agent SIGSEGV after upgrade", "text": "If hlc-agent exits with SIGSEGV after upgrading to 3.8, delete the plugin cache in /var/lib/hlc-agent/cache and restart the service. Version 3.8.1 fixes the crash."}
+{"id": "D20", "title": "hlc-agent memory use", "text": "hlc-agent memory use grows steadily when debug logging is left on. Set log_level to info in agent.yaml and restart the agent."}
+{"id": "D21", "title": "Replacing a rotary encoder", "text": "Replacing a rotary encoder: power down, lock out, unplug the M12 connector, remove the three mounting screws and fit the replacement encoder with the same orientation mark."}
+{"id": "D22", "title": "Drives shutting down in summer", "text": "Drives that shut down on hot afternoons usually have blocked cabinet filters. Clean or replace the filter mats every month during summer."}
+{"id": "D23", "title": "Error code families", "text": "Error codes beginning with E-1 come from the motion controller, E-2 from configuration and E-3 from network modules."}
+{"id": "D24", "title": "Error E-3011", "text": "E-3011: the controller lost its connection to a remote I/O module for longer than the watchdog time. Check the module's power and its link."}
+{"id": "D25", "title": "Lockout/tagout program", "text": "Our energy-control program follows OSHA 29 CFR § 1910.147, the control of hazardous energy. Before servicing, isolate every energy source, apply your personal lock and tag, and verify zero energy."}
+{"id": "D26", "title": "Machine guarding", "text": "Guards required by 29 CFR § 1910.212 must stay in place during operation. Removing a guard requires a lockout and a supervisor's sign-off."}
+{"id": "D27", "title": "Confined spaces", "text": "Permit-required confined spaces, such as the coolant tank, fall under 29 CFR § 1910.146. Entry needs a signed permit, an attendant and atmospheric testing."}
+{"id": "D28", "title": "Hearing conservation", "text": "Areas above 85 dBA averaged over eight hours are in the hearing conservation program (29 CFR § 1910.95). Wear ear protection beyond the yellow line."}
+{"id": "D29", "title": "Removing a lock", "text": "Only the worker who applied a lock may remove it. If that person has left the site, the supervisor follows the documented abandoned-lock procedure and tries to contact them first."}
+{"id": "D30", "title": "Group lockout", "text": "For jobs with several technicians, use a group lock box: each worker places a personal lock on the box that holds the machine keys."}
+{"id": "D31", "title": "Forklift certification", "text": "Forklift operators must be certified and re-evaluated every three years. Report damaged forks before the shift starts."}
+{"id": "D32", "title": "Spill response", "text": "For coolant or oil spills, stop the source, use the absorbent socks from the yellow spill kit and report the spill to EHS."}
+{"id": "D33", "title": "First aid and incident reports", "text": "First-aid kits are at every exit. Report every injury, even minor cuts, in the incident portal on the same day."}
+{"id": "D34", "title": "Personal protective equipment", "text": "Safety glasses and steel-toe shoes are required on the shop floor at all times; wear cut-resistant gloves when handling sheet metal."}
+{"id": "D35", "title": "Badge access", "text": "Building badges stop working when the access-control record expires, usually after a role change. Facilities can reactivate a badge at the front desk with photo ID."}
+{"id": "D36", "title": "Lost badge", "text": "Report a lost badge immediately so that it can be disabled; a temporary badge is issued at reception."}
+{"id": "D37", "title": "Account recovery", "text": "If you forget your password, use the self-service reset page and confirm with your registered phone. After five failed attempts the account locks for 30 minutes."}
+{"id": "D38", "title": "Second factor on a new phone", "text": "Moving to a new phone? Transfer the authenticator app before wiping the old one, or ask the service desk to re-enrol your second factor."}
+{"id": "D39", "title": "VPN disconnects", "text": "The VPN client disconnects when the laptop sleeps. Reconnect manually; split tunnelling is not allowed."}
+{"id": "D40", "title": "Laptop replacement", "text": "Laptops are replaced every four years, or sooner when a repair would cost more than half the replacement price. Request one through the service portal."}
+{"id": "D41", "title": "Expense reimbursement", "text": "Submit expenses within 30 days with itemised receipts. Meals while travelling are reimbursed up to the daily allowance."}
+{"id": "D42", "title": "Parental leave", "text": "Employees receive 16 weeks of paid parental leave after a birth or adoption, which can be taken in up to two blocks within the first year."}
+{"id": "D43", "title": "Travel booking", "text": "Book flights and hotels through the travel desk; economy class applies to flights shorter than six hours."}
+{"id": "D44", "title": "Phishing reports", "text": "Forward suspicious emails to the security team with the Report button. Never enter your password on a page reached from an email link."}
+{"id": "D45", "title": "Guest Wi-Fi", "text": "Visitors connect to the HLC-Guest network with a daily code from reception; guest devices cannot reach internal systems."}
+{"id": "D46", "title": "Label printers", "text": "Shop-floor label printers need the 102 mm ribbon. If labels print faded, clean the printhead with an alcohol swab."}
+{"id": "D47", "title": "Software installation", "text": "Software that is not in the approved catalogue needs a security review before installation."}
+{"id": "D48", "title": "Shared drive quota", "text": "Each team share has a 500 GB quota; archive finished projects to cold storage."}
+{"id": "D49", "title": "Remote work", "text": "Staff may work remotely up to two days a week with their manager's agreement."}
+{"id": "D50", "title": "Sick leave", "text": "Notify your manager before your shift starts if you are ill; a doctor's note is needed after three consecutive days."}
+{"id": "D51", "title": "Payslips", "text": "Payslips are published on the 25th of each month in the HR portal; corrections appear on the following month's payslip."}
+{"id": "D52", "title": "Onboarding", "text": "New hires receive a laptop, a badge and a safety induction on their first day."}
+{"id": "D53", "title": "Training budget", "text": "Each employee has an annual training budget for courses and certifications, approved by their manager."}
+{"id": "D54", "title": "Workstation ergonomics", "text": "Request a sit-stand desk or a monitor arm through Facilities after a workstation assessment."}
+{"id": "D55", "title": "Mailbox size", "text": "Mailboxes are limited to 50 GB; mail older than two years is archived automatically."}
+{"id": "D56", "title": "Meeting rooms", "text": "Book meeting rooms in the calendar; a room without a booking can be used for 30 minutes."}
+{"id": "D57", "title": "Conveyor belt tension", "text": "Conveyor belts that slip under load need tensioning: loosen the take-up bolts, adjust until the belt deflects 15 mm at mid-span, and retighten."}
+{"id": "D58", "title": "Conveyor belt tracking", "text": "If a belt drifts to one side, adjust the tail pulley alignment a quarter turn at a time while the belt runs empty."}
+{"id": "D59", "title": "Hydraulic fitting leaks", "text": "Small hydraulic leaks at fittings usually come from loose JIC connections; tighten one flat past finger tight. Never check for leaks with your hand."}
+{"id": "D60", "title": "Bearing lubrication", "text": "Grease the main bearings every 500 operating hours with lithium complex grease; do not over-grease."}
+{"id": "D61", "title": "Torque sensor calibration", "text": "Calibrate torque sensors every year against the reference transducer and record the certificate number."}
+{"id": "D62", "title": "Damaged deliveries", "text": "If a shipment arrives damaged, photograph the packaging, note the damage on the delivery receipt and open a claim within 48 hours."}
+{"id": "D63", "title": "Returns (RMA)", "text": "To return a faulty unit, request an RMA number in the service portal and ship the unit with the number written on the box."}
+{"id": "D64", "title": "Critical spare parts", "text": "Critical spares such as fuses, encoders and filter mats are stocked in cage 3; record every withdrawal."}
+{"id": "D65", "title": "Pneumatic pressure", "text": "Line pressure for pneumatic clamps is 6 bar; below 5 bar the interlock prevents a cycle start."}
+{"id": "D66", "title": "Coolant concentration", "text": "Check coolant concentration daily with the refractometer and keep it between 6 and 8 percent."}
+{"id": "D67", "title": "Gearbox noise", "text": "A grinding gearbox usually means low oil or worn bearings; stop the line and check the sight glass."}
+{"id": "D68", "title": "Weld fume extraction", "text": "Use the extraction arm when welding and position it within 30 cm of the arc."}
+{"id": "D69", "title": "Shift handover", "text": "Record open faults and active lockouts in the handover log at every shift change."}
+{"id": "D70", "title": "Preventive maintenance", "text": "Preventive maintenance tasks are scheduled in the CMMS; overdue tasks turn red after seven days."}
+{"id": "D71", "title": "Emergency stop testing", "text": "Test every emergency stop button monthly and record the result; a failed test removes the machine from service."}
+{"id": "D72", "title": "Compressor condensate", "text": "Drain the compressor receiver daily to remove condensate."}

@@ -1,0 +1,30 @@
+baseline week, 1,000 answers: counts per 50-token bin (last bin: 1000+)
+  13 133 230 187 146 102 59 56 23 21 8 5 8 3 1 2 1 0 2 0 0
+empty baseline bins: [850, 900), [950, 1000), 1000+
+
+alpha 0.1: 99th percentile of PSI on 300 same-distribution days = 0.1280
+alpha 0.5: 99th percentile of PSI on 300 same-distribution days = 0.0939
+alpha 2.0: 99th percentile of PSI on 300 same-distribution days = 0.0800
+
+today scaled by   KL e=1e-6  KL e=1e-12  KL a=0.5  PSI a=0.1  PSI a=0.5   PSI a=2
+            1.00     0.0277      0.0277    0.0227     0.0549     0.0452    0.0387
+            1.10     0.0432      0.0432    0.0411     0.0842     0.0796    0.0758
+            1.20     0.1290      0.2119    0.0909     0.1880     0.1733    0.1585
+            1.30     0.1484      0.1761    0.1318     0.3014     0.2746    0.2480
+            1.50     0.3978      0.6188    0.2932     0.6354     0.5803    0.5148
+
+fourteen days; from day 11 a prompt change makes answers 30% longer (alpha 0.5)
+  day  1: PSI 0.0267
+  day  2: PSI 0.0422
+  day  3: PSI 0.0483
+  day  4: PSI 0.0364
+  day  5: PSI 0.0726
+  day  6: PSI 0.0409
+  day  7: PSI 0.0373
+  day  8: PSI 0.0534
+  day  9: PSI 0.0389
+  day 10: PSI 0.0636
+  day 11: PSI 0.2816 ALARM
+  day 12: PSI 0.1784 ALARM
+  day 13: PSI 0.3620 ALARM
+  day 14: PSI 0.2492 ALARM

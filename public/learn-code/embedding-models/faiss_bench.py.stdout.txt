@@ -1,0 +1,33 @@
+Part 1: 6,521 docstring vectors, d=384, 689 queries
+  IndexFlatIP            recall 1.000   1.421 ms   10.02 MB
+  IVF64,Flat nprobe=1    recall 0.592   0.052 ms   10.17 MB
+  IVF64,Flat nprobe=4    recall 0.843   0.109 ms   10.17 MB
+  IVF64,Flat nprobe=16   recall 0.966   0.413 ms   10.17 MB
+  PQ24x8                 recall 0.669   0.455 ms    0.55 MB
+  PQ48x8                 recall 0.785   0.690 ms    0.71 MB
+  HNSW16 efSearch=10     recall 0.938   0.073 ms   10.95 MB
+  HNSW16 efSearch=40     recall 0.994   0.151 ms   10.95 MB
+  HNSW16 efSearch=160    recall 1.000   0.583 ms   10.95 MB
+
+Part 2: 100,000 synthetic clustered vectors, d=384, 300 queries
+  IndexFlatIP              recall 1.000   24.460 ms    153.6 MB
+  IVF1024 nprobe=1         recall 0.481    0.250 ms    156.0 MB
+  IVF1024 nprobe=4         recall 0.937    0.328 ms    156.0 MB
+  IVF1024 nprobe=16        recall 1.000    0.649 ms    156.0 MB
+  IVF1024 nprobe=64        recall 1.000    1.926 ms    156.0 MB
+  IVF1024,PQ48 nprobe=1    recall 0.415    0.350 ms      7.6 MB
+  IVF1024,PQ48 nprobe=4    recall 0.634    0.392 ms      7.6 MB
+  IVF1024,PQ48 nprobe=16   recall 0.648    0.514 ms      7.6 MB
+  IVF1024,PQ48 nprobe=64   recall 0.648    1.076 ms      7.6 MB
+  HNSW16 efSearch=10       recall 0.862    0.118 ms    168.0 MB
+  HNSW16 efSearch=20       recall 0.955    0.153 ms    168.0 MB
+  HNSW16 efSearch=40       recall 0.989    0.216 ms    168.0 MB
+  HNSW16 efSearch=80       recall 0.998    0.304 ms    168.0 MB
+  HNSW16 efSearch=160      recall 0.999    0.457 ms    168.0 MB
+  HNSW16 build: 29 s on one thread
+
+query time against corpus size (efSearch=40 for HNSW):
+  N= 12,500: flat  2.687 ms, HNSW  0.148 ms (recall 1.000)
+  N= 25,000: flat  5.432 ms, HNSW  0.152 ms (recall 0.997)
+  N= 50,000: flat 11.754 ms, HNSW  0.175 ms (recall 0.999)
+  N=100,000: flat 24.143 ms, HNSW  0.225 ms (recall 0.989)

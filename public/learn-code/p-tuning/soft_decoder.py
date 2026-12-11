@@ -1,8 +1,8 @@
 """Frozen complete TinyLM with input, infix or per-layer KV prompt state.
 
 Run: python soft_decoder.py --output decoder.json
-The unchanged tiny_causal_lm.py is bundled from the causal-LM prerequisite.
-Random model fixtures establish mechanisms, not pretrained adaptation quality.
+tiny_causal_lm.py is the same file as in the causal-LM prerequisite.
+Random model examples establish mechanisms, not pretrained adaptation quality.
 """
 import argparse
 import json

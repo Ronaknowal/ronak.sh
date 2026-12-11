@@ -1,0 +1,530 @@
+{
+ "check-390-32-sweep.json": {
+  "width": 390,
+  "prof": "32",
+  "errors": [],
+  "font": "32px",
+  "overflow": {
+   "scrollW": 390,
+   "vw": 390,
+   "out": []
+  },
+  "clipped": [],
+  "text": [],
+  "page": {
+   "issues": [],
+   "min": 13.610227272727272,
+   "figs": [
+    [
+     "Device, site server and cloud,",
+     13.6,
+     "true"
+    ],
+    [
+     "Llama 3.1 8B in Q4_K_M with 81",
+     13.6,
+     "true"
+    ],
+    [
+     "M4 Pro (20 GPU cores): generat",
+     13.6,
+     "true"
+    ],
+    [
+     "Weights of a typical and an ou",
+     13.6,
+     "true"
+    ],
+    [
+     "Time to first token: cloud 65 ",
+     13.6,
+     "true"
+    ],
+    [
+     "Router decisions over 80 secon",
+     13.6,
+     "true"
+    ],
+    [
+     "Signed model bundle carried ac",
+     13.6,
+     "true"
+    ],
+    [
+     "Buffered telemetry records, bu",
+     13.6,
+     "true"
+    ],
+    [
+     "Share of the fleet on the new ",
+     13.6,
+     "true"
+    ]
+   ]
+  },
+  "gaps": [
+   [
+    "fit-lab",
+    819
+   ],
+   [
+    "speed-lab",
+    385
+   ],
+   [
+    "latency-lab",
+    483
+   ]
+  ],
+  "labs": [
+   {
+    "id": "fit-lab",
+    "states": 96,
+    "min": 13.610699152542372,
+    "issues": []
+   },
+   {
+    "id": "speed-lab",
+    "states": 5,
+    "min": 13.610896017699115,
+    "issues": []
+   },
+   {
+    "id": "latency-lab",
+    "states": 136,
+    "min": 13.610227272727272,
+    "issues": []
+   }
+  ]
+ },
+ "check-768-32-sweep.json": {
+  "width": 768,
+  "prof": "32",
+  "errors": [],
+  "font": "32px",
+  "overflow": {
+   "scrollW": 768,
+   "vw": 768,
+   "out": []
+  },
+  "clipped": [],
+  "text": [],
+  "page": {
+   "issues": [],
+   "min": 13.439884868421053,
+   "figs": [
+    [
+     "Device, site server and cloud,",
+     13.4,
+     ""
+    ],
+    [
+     "Llama 3.1 8B in Q4_K_M with 81",
+     13.4,
+     ""
+    ],
+    [
+     "M4 Pro (20 GPU cores): generat",
+     13.4,
+     ""
+    ],
+    [
+     "Weights of a typical and an ou",
+     13.4,
+     ""
+    ],
+    [
+     "Time to first token: cloud 65 ",
+     13.4,
+     ""
+    ],
+    [
+     "Router decisions over 80 secon",
+     13.4,
+     ""
+    ],
+    [
+     "Signed model bundle carried ac",
+     13.4,
+     ""
+    ],
+    [
+     "Buffered telemetry records, bu",
+     13.4,
+     ""
+    ],
+    [
+     "Share of the fleet on the new ",
+     13.4,
+     ""
+    ]
+   ]
+  },
+  "gaps": [
+   [
+    "fit-lab",
+    448
+   ],
+   [
+    "speed-lab",
+    211
+   ],
+   [
+    "latency-lab",
+    358
+   ]
+  ],
+  "labs": [
+   {
+    "id": "fit-lab",
+    "states": 96,
+    "min": 13.44,
+    "issues": []
+   },
+   {
+    "id": "speed-lab",
+    "states": 5,
+    "min": 13.440104166666666,
+    "issues": []
+   },
+   {
+    "id": "latency-lab",
+    "states": 136,
+    "min": 13.44,
+    "issues": []
+   }
+  ]
+ },
+ "check-390-16.json": {
+  "width": 390,
+  "prof": "16",
+  "errors": [],
+  "font": "16px",
+  "overflow": {
+   "scrollW": 390,
+   "vw": 390,
+   "out": []
+  },
+  "clipped": [],
+  "text": [],
+  "page": {
+   "issues": [],
+   "min": 13.610227272727272,
+   "figs": [
+    [
+     "Device, site server and cloud,",
+     13.6,
+     "true"
+    ],
+    [
+     "Llama 3.1 8B in Q4_K_M with 81",
+     13.6,
+     "true"
+    ],
+    [
+     "M4 Pro (20 GPU cores): generat",
+     13.6,
+     "true"
+    ],
+    [
+     "Weights of a typical and an ou",
+     13.6,
+     "true"
+    ],
+    [
+     "Time to first token: cloud 65 ",
+     13.6,
+     "true"
+    ],
+    [
+     "Router decisions over 80 secon",
+     13.6,
+     "true"
+    ],
+    [
+     "Signed model bundle carried ac",
+     13.6,
+     "true"
+    ],
+    [
+     "Buffered telemetry records, bu",
+     13.6,
+     "true"
+    ],
+    [
+     "Share of the fleet on the new ",
+     13.6,
+     "true"
+    ]
+   ]
+  },
+  "gaps": [
+   [
+    "fit-lab",
+    224
+   ],
+   [
+    "speed-lab",
+    105
+   ],
+   [
+    "latency-lab",
+    179
+   ]
+  ]
+ },
+ "check-1280-32.json": {
+  "width": 1280,
+  "prof": "32",
+  "errors": [],
+  "font": "32px",
+  "overflow": {
+   "scrollW": 1280,
+   "vw": 1280,
+   "out": []
+  },
+  "clipped": [],
+  "text": [],
+  "page": {
+   "issues": [],
+   "min": 14.777291666666665,
+   "figs": [
+    [
+     "Device, site server and cloud,",
+     14.8,
+     ""
+    ],
+    [
+     "Llama 3.1 8B in Q4_K_M with 81",
+     14.8,
+     ""
+    ],
+    [
+     "M4 Pro (20 GPU cores): generat",
+     14.8,
+     ""
+    ],
+    [
+     "Weights of a typical and an ou",
+     14.8,
+     ""
+    ],
+    [
+     "Time to first token: cloud 65 ",
+     14.8,
+     ""
+    ],
+    [
+     "Router decisions over 80 secon",
+     14.8,
+     ""
+    ],
+    [
+     "Signed model bundle carried ac",
+     14.8,
+     ""
+    ],
+    [
+     "Buffered telemetry records, bu",
+     14.8,
+     ""
+    ],
+    [
+     "Share of the fleet on the new ",
+     14.8,
+     ""
+    ]
+   ]
+  },
+  "gaps": [
+   [
+    "fit-lab",
+    448
+   ],
+   [
+    "speed-lab",
+    211
+   ],
+   [
+    "latency-lab",
+    358
+   ]
+  ]
+ },
+ "check-1280-16-sweep.json": {
+  "width": 1280,
+  "prof": "16",
+  "errors": [],
+  "font": "16px",
+  "overflow": {
+   "scrollW": 1280,
+   "vw": 1280,
+   "out": []
+  },
+  "clipped": [],
+  "text": [],
+  "page": {
+   "issues": [],
+   "min": 14,
+   "figs": [
+    [
+     "Device, site server and cloud,",
+     14,
+     ""
+    ],
+    [
+     "Llama 3.1 8B in Q4_K_M with 81",
+     14,
+     ""
+    ],
+    [
+     "M4 Pro (20 GPU cores): generat",
+     14,
+     ""
+    ],
+    [
+     "Weights of a typical and an ou",
+     14,
+     ""
+    ],
+    [
+     "Time to first token: cloud 65 ",
+     14,
+     ""
+    ],
+    [
+     "Router decisions over 80 secon",
+     14,
+     ""
+    ],
+    [
+     "Signed model bundle carried ac",
+     14,
+     ""
+    ],
+    [
+     "Buffered telemetry records, bu",
+     14,
+     ""
+    ],
+    [
+     "Share of the fleet on the new ",
+     14,
+     ""
+    ]
+   ]
+  },
+  "gaps": [
+   [
+    "fit-lab",
+    159
+   ],
+   [
+    "speed-lab",
+    41
+   ],
+   [
+    "latency-lab",
+    63
+   ]
+  ],
+  "labs": [
+   {
+    "id": "fit-lab",
+    "states": 96,
+    "min": 14,
+    "issues": []
+   },
+   {
+    "id": "speed-lab",
+    "states": 5,
+    "min": 14,
+    "issues": []
+   },
+   {
+    "id": "latency-lab",
+    "states": 136,
+    "min": 14,
+    "issues": []
+   }
+  ]
+ },
+ "check-768-16.json": {
+  "width": 768,
+  "prof": "16",
+  "errors": [],
+  "font": "16px",
+  "overflow": {
+   "scrollW": 768,
+   "vw": 768,
+   "out": []
+  },
+  "clipped": [],
+  "text": [],
+  "page": {
+   "issues": [],
+   "min": 14,
+   "figs": [
+    [
+     "Device, site server and cloud,",
+     14,
+     "true"
+    ],
+    [
+     "Llama 3.1 8B in Q4_K_M with 81",
+     14,
+     "true"
+    ],
+    [
+     "M4 Pro (20 GPU cores): generat",
+     14,
+     "true"
+    ],
+    [
+     "Weights of a typical and an ou",
+     14,
+     "true"
+    ],
+    [
+     "Time to first token: cloud 65 ",
+     14,
+     "true"
+    ],
+    [
+     "Router decisions over 80 secon",
+     14,
+     "true"
+    ],
+    [
+     "Signed model bundle carried ac",
+     14,
+     "true"
+    ],
+    [
+     "Buffered telemetry records, bu",
+     14,
+     "true"
+    ],
+    [
+     "Share of the fleet on the new ",
+     14,
+     "true"
+    ]
+   ]
+  },
+  "gaps": [
+   [
+    "fit-lab",
+    224
+   ],
+   [
+    "speed-lab",
+    105
+   ],
+   [
+    "latency-lab",
+    157
+   ]
+  ]
+ }
+}

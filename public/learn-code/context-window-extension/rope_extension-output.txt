@@ -1,0 +1,50 @@
+width 32, base 10000, trained length 4096, factor 8
+new base for base change: 91895.9
+library ramp runs from pair 5 (kept) to pair 12 (divided by the factor)
+
+pair  wavelength   turns in L   PI      base    YaRN    YaRN    llama3
+                                        change  paper   library rule
+   0         6.3      651.899  0.1250  1.0000  1.0000  1.0000  1.0000
+   1        11.2      366.590  0.1250  0.8706  1.0000  1.0000  1.0000
+   2        19.9      206.148  0.1250  0.7579  1.0000  1.0000  1.0000
+   3        35.3      115.926  0.1250  0.6598  1.0000  1.0000  1.0000
+   4        62.8       65.190  0.1250  0.5743  1.0000  1.0000  1.0000
+   5       111.7       36.659  0.1250  0.5000  1.0000  1.0000  1.0000
+   6       198.7       20.615  0.1250  0.4353  0.6786  0.8750  1.0000
+   7       353.3       11.593  0.1250  0.3789  0.4240  0.7500  1.0000
+   8       628.3        6.519  0.1250  0.3299  0.2808  0.6250  1.0000
+   9      1117.3        3.666  0.1250  0.2872  0.2002  0.5000  0.9026
+  10      1986.9        2.061  0.1250  0.2500  0.1550  0.3750  0.4346
+  11      3533.3        1.159  0.1250  0.2176  0.1295  0.2500  0.1715
+  12      6283.2        0.652  0.1250  0.1895  0.1250  0.1250  0.1250
+  13     11173.3        0.367  0.1250  0.1649  0.1250  0.1250  0.1250
+  14     19869.2        0.206  0.1250  0.1436  0.1250  0.1250  0.1250
+  15     35332.9        0.116  0.1250  0.1250  0.1250  0.1250  0.1250
+
+checked: base change keeps pair 0 and divides the last pair by the factor
+checked: the llama3 rule equals the by-parts ramp with alpha 1 and beta 4
+checked: dynamic base change at 8 x the trained length equals the static factor-8 base change
+
+Largest query-key distance seen in training is 4095 positions.
+pair  angle at 4095 (turns)  angle at 32767 (turns)  every angle seen in training?
+   0                651.739                5215.030  yes
+   4                 65.174                 521.503  yes
+   8                  6.517                  52.150  yes
+  10                  2.061                  16.491  yes
+  12                  0.652                   5.215  no
+  15                  0.116                   0.927  no
+
+Dynamic base change (transformers formula, factor 1) as the sequence grows:
+  length  4096: last pair multiplier 1.0000
+  length  6144: last pair multiplier 0.6667
+  length  8192: last pair multiplier 0.5000
+  length 16384: last pair multiplier 0.2500
+  length 32768: last pair multiplier 0.1250
+
+YaRN scale on q and k at factor 8: 1.207944; logit multiplier 1.459129
+One query, one relevant key (score 6) and distractors spaced evenly in [-2, 2]:
+keys    logit multiplier  weight on relevant key  entropy (bits)
+ 4096            1.0000                  0.0515          11.018
+ 4096            1.4591                  0.3286           8.210
+32768            1.0000                  0.0067          14.270
+32768            1.4591                  0.0577          13.387

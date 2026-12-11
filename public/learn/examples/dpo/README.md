@@ -18,7 +18,7 @@ python -B reference_cache.py --output my-reference-cache.json
 python -B trl_dpo.py --preflight-only --selection selection.json --workdir my-preflight --output my-preflight.json
 ```
 
-The first command audits the supplied records without network access. The next
+The first command audits the included records without network access. The next
 three execute calculations without fitting. The last constructs the actual native
 trainer and compares collation, loss and all policy gradients without an optimizer
 update. It is appropriate before committing compute to the full study.
@@ -53,11 +53,11 @@ The seven entry points are `pair_records.py`, `dpo_algebra.py`,
 `dpo_study.py`. `causal_backbone.py` is the complete causal-decoder dependency;
 its origin and exact identity are in `backbone-provenance.json`.
 
-The 492 supplied records use the RLHF lesson's family split. The native run
+The 492 included records use the RLHF lesson's family split. The native run
 selects 128 training and 64 held-out pairs, fits its tokenizer on training text,
 checks prompt boundaries, appends EOS once, and rejects a whole pair if either
 member exceeds the context budget. All selected pairs fit this particular run.
-The raw text and supplied labels are kept as released; text can include factual errors.
+The raw text and labels are kept as released; text can include factual errors.
 `HH-LICENSE.txt` and records provenance identify the released data.
 
 `results/` contains the actual saved algebra, mask, cache, constructed and native

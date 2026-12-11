@@ -1,0 +1,459 @@
+{
+ "results": [
+  {
+   "id": "q01",
+   "question": "How many days do I have to return something delivered in the US?",
+   "gold": "30",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Within 24 hours. [2]",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The return window is 30 days from the delivery date. Items bought in a store can be returned within 30 days of the",
+    "correct": true,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "The return window is 30 days from the delivery date. Items bought in a store can be returned within 30 days of the",
+    "correct": true,
+    "grounded": true
+   }
+  },
+  {
+   "id": "q02",
+   "question": "What is the return deadline for an order shipped to Canada?",
+   "gold": "21",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Within 24 hours. [2]",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The return deadline is 30 days from the date of delivery.",
+    "correct": false,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "The return deadline for an order shipped to Canada is the same as for domestic returns.",
+    "correct": false,
+    "grounded": null
+   }
+  },
+  {
+   "id": "q04",
+   "question": "How long until I get my money back after sending a return?",
+   "gold": "5",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Within 24 hours. [2]",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "Within 24 hours. [1]",
+    "correct": false,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "Within 24 hours. [1]",
+    "correct": false,
+    "grounded": false
+   }
+  },
+  {
+   "id": "q11",
+   "question": "How much does express delivery cost?",
+   "gold": "14",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Express delivery costs are $5.00 for a parcel shipped to the address listed on the package. Express delivery costs are",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "Express shipping takes 1 to 2 business days and costs $14. Orders placed before 2 pm Eastern time on a business day",
+    "correct": true,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "Express shipping takes 1 to 2 business days and costs $14. Orders placed before 2 pm Eastern time on a business day",
+    "correct": true,
+    "grounded": true
+   }
+  },
+  {
+   "id": "q12",
+   "question": "What is the minimum order for free standard shipping?",
+   "gold": "75",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Free shipping is available for orders over $50.",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The minimum order is $75.",
+    "correct": true,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "The minimum order is $75.",
+    "correct": true,
+    "grounded": true
+   }
+  },
+  {
+   "id": "q14",
+   "question": "How long does delivery to Hawaii take?",
+   "gold": "5 to 10",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Within 24 hours. [2]",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "Within 24 hours. [1]",
+    "correct": false,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "Within 24 hours. [1]",
+    "correct": false,
+    "grounded": false
+   }
+  },
+  {
+   "id": "q16",
+   "question": "How much is shipping to Australia?",
+   "gold": "24",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "The shipping cost is $5.00 per parcel.",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The shipping costs are based on the shipping method you choose.",
+    "correct": false,
+    "grounded": null
+   },
+   "evidence only": {
+    "answer": "The shipping costs are based on the shipping method you choose.",
+    "correct": false,
+    "grounded": null
+   }
+  },
+  {
+   "id": "q17",
+   "question": "I ordered the wrong colour twenty minutes ago. Can I still cancel?",
+   "gold": "60",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "No.",
+    "correct": false,
+    "grounded": null
+   },
+   "retrieved": {
+    "answer": "You can cancel an order within 30 minutes of placing it from the order confirmation page or from Orders. After 30 minutes the",
+    "correct": false,
+    "grounded": false
+   },
+   "evidence only": {
+    "answer": "You can cancel an order within 30 minutes of placing it from the order confirmation page or from Orders. After 30 minutes the",
+    "correct": false,
+    "grounded": false
+   }
+  },
+  {
+   "id": "q18",
+   "question": "How long is the warranty on a backpack?",
+   "gold": "2",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Within 24 hours. [2]",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The warranty is for a limited time. The warranty is for a limited time only.",
+    "correct": false,
+    "grounded": null
+   },
+   "evidence only": {
+    "answer": "The warranty lasts for up to 3 years.",
+    "correct": false,
+    "grounded": false
+   }
+  },
+  {
+   "id": "q25",
+   "question": "How many gift cards can I use on one order?",
+   "gold": "3",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "One gift card per order.",
+    "correct": false,
+    "grounded": null
+   },
+   "retrieved": {
+    "answer": "One gift card per order.",
+    "correct": false,
+    "grounded": null
+   },
+   "evidence only": {
+    "answer": "One gift card per order.",
+    "correct": false,
+    "grounded": null
+   }
+  },
+  {
+   "id": "q26",
+   "question": "How many points do I need for a $10 reward?",
+   "gold": "200",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "The reward is $10.",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The basecamp rewards are $10.",
+    "correct": false,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "The basecamp rewards are $10.",
+    "correct": false,
+    "grounded": true
+   }
+  },
+  {
+   "id": "q27",
+   "question": "When do my Basecamp points expire?",
+   "gold": "12",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Within 24 hours. [2]",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The points expire at the end of the 12 month period.",
+    "correct": true,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "Basecamp points are valid for one year.",
+    "correct": false,
+    "grounded": null
+   }
+  },
+  {
+   "id": "q28",
+   "question": "What time does the Denver store open on Sunday?",
+   "gold": "11",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "The store opens at 10:00 a.m. on Sunday.",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The Denver store opens on Sunday from 10:00 to 20:00.",
+    "correct": false,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "The store opens at 10:00 a.m. on Monday.",
+    "correct": false,
+    "grounded": true
+   }
+  },
+  {
+   "id": "q32",
+   "question": "How long do you keep my order history after I delete my account?",
+   "gold": "7",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Within 24 hours. [2]",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "You can keep your order history for up to 30 days after you delete your account.",
+    "correct": false,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "Within 24 hours. [1]",
+    "correct": false,
+    "grounded": false
+   }
+  },
+  {
+   "id": "q42",
+   "question": "How long is a printed return label valid?",
+   "gold": "7",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "Within 24 hours. [2]",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The label must be in the same condition as the original item.",
+    "correct": false,
+    "grounded": null
+   },
+   "evidence only": {
+    "answer": "The label is valid for up to 24 hours.",
+    "correct": false,
+    "grounded": false
+   }
+  },
+  {
+   "id": "q43",
+   "question": "How much does the Summit 3L weigh?",
+   "gold": "365",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "The Summit 3L weighs in at about 1.5 pounds.",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The Summit 3L weighs about 1.5 kg.",
+    "correct": false,
+    "grounded": false
+   },
+   "evidence only": {
+    "answer": "The Summit 3L weighs in at just over 1,000 g.",
+    "correct": false,
+    "grounded": false
+   }
+  },
+  {
+   "id": "q46",
+   "question": "How much does it cost to resole a pair of boots?",
+   "gold": "70",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "$1.00.",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The cost of resoleing a pair of boots is $50 to replace a main zip, $15 for a fabric",
+    "correct": false,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "The cost of resoleing a pair of boots is $50 to replace a main zip, $15 for a fabric",
+    "correct": false,
+    "grounded": true
+   }
+  },
+  {
+   "id": "q49",
+   "question": "What chest measurement does a size M jacket fit?",
+   "gold": "39 to 41",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "The chest measurement is the measurement of the chest area.",
+    "correct": false,
+    "grounded": null
+   },
+   "retrieved": {
+    "answer": "Chest measurements are based on the chest measurement of the wearer. Chest measurements are not based on the chest measurement of the wearer",
+    "correct": false,
+    "grounded": null
+   },
+   "evidence only": {
+    "answer": "Chest measurements are based on the chest measurement of the jacket.",
+    "correct": false,
+    "grounded": null
+   }
+  },
+  {
+   "id": "q50",
+   "question": "How much store credit can I get for my old Acme jacket?",
+   "gold": "50",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "$5.00 per item.",
+    "correct": false,
+    "grounded": false
+   },
+   "retrieved": {
+    "answer": "The store credit is $50.",
+    "correct": true,
+    "grounded": true
+   },
+   "evidence only": {
+    "answer": "$50 per item.",
+    "correct": true,
+    "grounded": true
+   }
+  },
+  {
+   "id": "q53",
+   "question": "What is the waterproof rating of the RL-204?",
+   "gold": "20,000",
+   "retrieval_hit": true,
+   "closed book": {
+    "answer": "The waterproof rating is the number of hours the item is in the water.",
+    "correct": false,
+    "grounded": null
+   },
+   "retrieved": {
+    "answer": "The waterproof rating is based on the number of days it has been in use. The waterproof rating is based on the number",
+    "correct": false,
+    "grounded": null
+   },
+   "evidence only": {
+    "answer": "The waterproof rating is the maximum rating that can be applied to a garment. The waterproof rating is the maximum rating that can",
+    "correct": false,
+    "grounded": null
+   }
+  }
+ ],
+ "triage": {
+  "correct": [
+   "q01",
+   "q11",
+   "q12",
+   "q27",
+   "q50"
+  ],
+  "retrieval miss": [],
+  "distracted": [],
+  "reader failure": [
+   "q02",
+   "q04",
+   "q14",
+   "q16",
+   "q17",
+   "q18",
+   "q25",
+   "q26",
+   "q28",
+   "q32",
+   "q42",
+   "q43",
+   "q46",
+   "q49",
+   "q53"
+  ]
+ },
+ "by_position": [
+  2,
+  2,
+  3,
+  5,
+  4
+ ]
+}

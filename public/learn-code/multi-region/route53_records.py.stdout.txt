@@ -1,0 +1,17 @@
+{
+  "Action": "UPSERT",
+  "ResourceRecordSet": {
+    "Name": "api.example.com",
+    "Type": "A",
+    "SetIdentifier": "frankfurt",
+    "Region": "eu-central-1",
+    "TTL": 60,
+    "ResourceRecords": [
+      {
+        "Value": "192.0.2.10"
+      }
+    ],
+    "HealthCheckId": "hc-frankfurt"
+  }
+}
+... and 3 more records like it: eu-west-1, us-east-1, ap-northeast-1

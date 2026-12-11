@@ -113,8 +113,8 @@ an unattempted or unfinished run is rejected. Before and after evaluation,
 parameter movement and exact reload are distinct from a claim of quality
 improvement.
 Local paths in the saved evidence were shortened to relative paths after the
-run, so the report hashes recorded in `evidence/observations.json` refer to the
-original files.
+run; `evidence/observations.json` was then rebuilt with `report_dapo.py` from the
+saved evidence, so its report hashes match the files in this bundle.
 
 No script starts external tracking, uploads a model or launches a distributed
 cluster. The official large-model recipe is a source comparison in the lesson;

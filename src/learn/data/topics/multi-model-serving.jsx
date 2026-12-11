@@ -1,1015 +1,369 @@
-import { Prose, H2, H3, Code, CodeBlock, Callout } from "../../components/content";
-import { MathBlock } from "../../components/content/Math.jsx";
-import { TokenStream, StepTrace, Heatmap, Plot } from "../../components/viz";
-import { colors } from "../../styles";
+import { Prose, H2, H3 } from '../../components/content';
+import { Math as InlineMath, MathBlock as SharedMathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { Table } from '../../components/lesson-labs/ModelRoutingShared.jsx';
+import { MrRouterMap, MrLearnedTrace, MrCascadePath, MrSessionKeys, MrGpuMemory } from '../../components/lesson-labs/ModelRoutingDrawings.jsx';
+import { MrCascadeLab, MrFrontierLab } from '../../components/lesson-labs/ModelRoutingLabs.jsx';
+import '../../components/lesson-labs/lesson-flow.css';
+import '../../components/lesson-labs/model-routing.css';
 
-const multiModelServing = {
-  title: "Multi-Model Serving & Model Routing",
-  slug: "multi-model-serving-model-routing",
-  readTime: "44 min",
-  content: () => (
-    <div>
+const CODE = '/learn-code/model-routing/';
+const name = file => file.split('/').at(-1);
+const Program = ({ file, language = 'python' }) => <RemoteCodeBlock source={CODE + file} language={language} title={name(file)} filename={name(file)} />;
+const Output = ({ file }) => <RemoteCodeBlock source={CODE + file} language="output" title={file} filename={file} />;
+const MathBlock = ({ children, label }) => <div className="mr-math" tabIndex={0} role="region" aria-label={label}><SharedMathBlock>{children}</SharedMathBlock></div>;
+const lesson = id => `/learn/path/full-curriculum/${id}?module=large-language-models`;
+const Alias = ({ id }) => <span id={id} aria-hidden="true" />;
 
-      {/* ======================================================================
-          1. WHY IT EXISTS
-          ====================================================================== */}
-      <H2>1. Why it exists</H2>
+const PRICE_ROWS = [
+  ['Claude Haiku 4.5', '$1', '$5', '0.20'],
+  ['Claude Sonnet 4.6', '$3', '$15', '0.60'],
+  ['Claude Opus 4.7', '$5', '$25', '1'],
+  ['Claude Opus 4.1 (retired on Anthropic’s API)', '$15', '$75', '3'],
+];
 
-      <Prose>
-        The most expensive token you serve is the one answered by a model that was ten times larger than necessary. At the other extreme, the most damaging token you serve is the one answered by a model that was too small, producing a wrong output your user notices and does not forgive. Multi-model serving is the discipline of finding the right model for each incoming request — not as a one-time architectural decision, but as a per-request routing decision made in real time. Done wrong, you either overpay on every easy request or degrade quality on every hard one. Done right, the same quality bar costs a fraction of what it would under any single-model strategy.
-      </Prose>
+function MultiModelLesson() {
+  return <div className="lesson-flow mr-flow">
+    <section>
+      <Prose>{"A support assistant answers forty thousand questions a day. Most are short: where is my order, reset my password, what does this error mean. A few are hard: compare two contract clauses, find the bug in this function, explain why a refund was refused. A small model answers the easy ones well at a fifth of the price of a large one; on the hard ones it is wrong often enough that customers notice. Sending everything to the large model wastes most of the money, and sending everything to the small one fails the people with the hardest questions. Deciding, for each request, which model should answer is model routing."}</Prose>
 
-      <Prose>
-        Production LLM endpoints almost never serve a single model. They serve tiers: a small model for fast, cheap, routine traffic; a medium model as the general-purpose workhorse; a large frontier model reserved for genuinely hard requests; and an array of specialized models — code-tuned, vision-capable, math-optimized — that outperform the size axis entirely for their target domain. Alongside those tiers sit variant models: the safety-finetuned version used for regulated industries, the A/B-test candidate being evaluated against the production champion, the quantized model deployed for latency-sensitive endpoints. A serious production stack at any non-trivial scale is managing tens of models simultaneously. Model routing is the control plane that makes this a product rather than a zoo.
-      </Prose>
+      <Prose opening="summary"><strong>{"You will learn to"}</strong>{" place the model choice in a serving system; price a mix of models and see why quality must be a constraint, not an afterthought; route before generation with rules and with a learned classifier; build a cascade that answers with the small model and escalates uncertain answers; derive when a cascade is cheaper than always using the large model, and what it costs in latency; compare every router on one evaluation table; introduce a challenger model without corrupting the measurement; and serve several models or fine-tuned variants on shared GPUs."}</Prose>
 
-      <Prose>
-        The cost argument is concrete. Consider a chat product where 65% of traffic is routine — short answers, factual lookups, rephrasing tasks, simple classifications. That majority is handled as well by a model priced at $1/MTok as by one priced at $15/MTok. Routing it accurately produces a weighted average cost that is dramatically lower than the flat-rate alternative. RouteLLM (Ong et al., 2024, arXiv:2406.18665) demonstrated this with rigor: their learned routers achieved 95% of GPT-4's performance on MT Bench while routing only 14% of traffic to the large model — an 86% reduction in large-model calls and more than 2× overall cost reduction. FrugalGPT (Chen, Zaharia, and Zou, 2023, arXiv:2305.05176) showed up to 98% cost reduction versus using GPT-4 alone, while matching or exceeding its accuracy, by composing a cascade of cheaper models with a learned escalation policy. These are not theoretical savings. They are measured on production-representative benchmarks, verified against actual API pricing, and achievable without retraining the models themselves.
-      </Prose>
+      <Prose opening="prerequisites"><strong>{"Prerequisites:"}</strong>{" "}<a href={lesson('inference-system-architecture-end-to-end')}>{"Inference System Architecture"}</a>{" (the gateway, router and pools a request passes); "}<a href={lesson('request-routing-load-balancing')}>{"Request Routing & Load Balancing"}</a>{" (choosing a replica inside one model's pool, which this lesson does not repeat); "}<a href={lesson('inference-cost-economics-compute-scaling')}>{"Inference Cost Economics"}</a>{" (what a token costs and why larger models cost more). Logistic regression, as in "}<a href={lesson('linear-logistic-regression')}>{"Linear & Logistic Regression"}</a>{", is used in section 3."}</Prose>
 
-      <Prose>
-        The quality argument is equally sharp but in the opposite direction. A team that defaults all traffic to a cheap small model saves money while quietly degrading on the hard tail — the multi-step reasoning queries, the synthesis tasks, the ambiguous prompts that need a larger model's world knowledge and contextual robustness. The failure mode is invisible in aggregate quality metrics because hard queries are rare and short-circuit averages. You measure an MMLU score of 82% on a routing system that is actually serving the hard queries at 65% accuracy and the easy queries at 95%, because the distribution is skewed toward easy. A routing system built without quality evaluation infrastructure will appear to work until a subset of users — the ones who ask the hard questions — quietly churn. Understanding model routing means understanding both halves of this tradeoff simultaneously.
-      </Prose>
+      <Prose opening="route">{"Read sections 1–6 in order: they build one evaluation table and every router is scored on it. Sections 7 and 8 can be read in either order. The two labs run on that table in your browser; the Python programmes print the numbers quoted in the text."}</Prose>
+    </section>
 
-      {/* ======================================================================
-          2. CORE INTUITION
-          ====================================================================== */}
-      <H2>2. Core intuition</H2>
+    <section>
+      <Alias id="1-why-it-exists" />
+      <Alias id="2-core-intuition" />
+      <H2>{"1. Where the model choice is made"}</H2>
 
-      <H3>Three routing paradigms</H3>
+      <Prose>{"A serving system that offers several models has to decide, for every request, which one answers. Follow the white path to see where that decision sits."}</Prose>
 
-      <Prose>
-        Model routing falls into three paradigms that differ in where the routing decision lives and how much information it uses.
-      </Prose>
+      <MrRouterMap />
 
-      <Prose>
-        <strong>Static routing.</strong> The client selects the model explicitly, or the API key determines it. A product might expose a "fast" endpoint and a "quality" endpoint, each pointing to a different model tier. The routing logic is zero-cost and perfectly transparent — the client knows exactly which model answered. The tradeoff is that routing accuracy depends entirely on the client's ability to self-select, which in practice means hard requests get sent to the wrong tier half the time because the user did not know their question was hard. Static routing is appropriate when users have genuine domain knowledge about their task difficulty (developer API products with sophisticated users), when the cost transparency is itself a product feature, or when the request distribution is so homogeneous that tier selection does not matter much.
-      </Prose>
+      <Prose>{"The request first reaches the "}<strong>{"gateway"}</strong>{", which authenticates the caller and applies its rate limits. It then reaches the "}<strong>{"model router"}</strong>{", the subject of this lesson. The router can read the prompt, who the caller is and which model, if any, the caller asked for, and it picks a "}<strong>{"model pool"}</strong>{": a set of replicas that all serve the same model. The drawing has three: a small model, a large model, and one base model carrying several "}<strong>{"adapters"}</strong>{", small fine-tuned additions that turn the base into a variant for one task (section 8). Real deployments add more: a code or vision model, a safety-tuned variant for regulated customers, a quantised copy for a latency-sensitive endpoint, and a challenger being compared with the current model. The router is what makes that collection behave as one product."}</Prose>
 
-      <Prose>
-        <strong>Rule-based routing.</strong> The serving infrastructure inspects prompt features and assigns a model based on a decision tree. Prompt length, presence of code fences, math notation, image attachments, tool call specifications, user-plan tier, explicit topic signals — each is a noisy but real predictor of request difficulty and domain. A router that sends any request containing code blocks to the code model, sends any request exceeding 4,000 tokens to the large model, and handles everything else with the medium model will be right on a substantial fraction of traffic without any training. Rule-based routing is cheap to implement, easy to audit, and explainable to stakeholders. Its failure mode is the edge case: a two-sentence prompt that requires expert-level synthesis, or a ten-paragraph prompt that is mechanically repetitive. Rules capture the obvious structure of the request distribution; they miss the tail.
-      </Prose>
+      <Prose>{"Two decisions follow one another and are easy to confuse. The router chooses "}<em>{"which model"}</em>{" answers: that changes the answer's quality and its price. Inside the chosen pool, an instance picker chooses "}<em>{"which replica"}</em>{" runs it: that changes waiting time and cache reuse but not the answer. "}<a href={lesson('request-routing-load-balancing')}>{"Request Routing & Load Balancing"}</a>{" covers the second decision."}</Prose>
 
-      <Prose>
-        <strong>Learned routing.</strong> A small classifier — typically 100M–500M parameters, orders of magnitude smaller than the models it routes between — is trained to predict which model tier a given request needs, using labeled pairs of (prompt, best-model) as training data. RouteLLM showed four such architectures: a similarity-weighted ranking using Chatbot Arena preference data, a matrix factorization model scoring prompt-model affinity, a BERT-based classifier, and a causal LLM classifier. The matrix factorization router performed best in their ablations when trained with data augmentation, achieving an average performance gain recovery (APGR) of more than 50% over a random router. The learned router adds a small fixed latency overhead (the classifier call) but achieves accuracy that rule-based approaches cannot match on the hard tail. It requires training data that reflects the real request distribution, ongoing retraining as that distribution drifts, and a quality evaluation pipeline to detect when the classifier has gone stale.
-      </Prose>
+      <Prose>{"There are four ways to make the first decision, and the lesson takes them in this order:"}</Prose>
+      <ul>
+        <li><strong>{"Static routing."}</strong>{" The caller names the model, or the API key or endpoint fixes it. Nothing is decided at serving time, and the caller always knows which model answered. It works when callers know their task's difficulty, as developers using an API often do; it fails when they do not, because most people cannot tell that their two-line question is hard."}</li>
+        <li><strong>{"Rules."}</strong>{" The router reads features of the request (length, code, an attached image, the customer's plan) and applies hand-written conditions."}</li>
+        <li><strong>{"A learned router."}</strong>{" A small classifier, trained on requests whose answers from each model were graded, predicts which model is needed."}</li>
+        <li><strong>{"A cascade."}</strong>{" Every request goes to the small model first; its answer is checked, and only answers that fail the check are sent on to the large model."}</li>
+      </ul>
+      <Prose>{"The first three decide before any model runs. A cascade decides after the small model has answered, which lets it see the answer, at the price of sometimes running two models."}</Prose>
+    </section>
 
-      <H3>Cascading: try small first, escalate on uncertainty</H3>
+    <section>
+      <Alias id="3-mathematical-foundation" />
+      <H2>{"2. What a routing decision costs"}</H2>
 
-      <Prose>
-        The cascade paradigm is orthogonal to the routing paradigms above. Rather than predicting the right model upfront, a cascade system routes every request to a small model first and escalates to a larger one only when the small model's output looks wrong. This is FrugalGPT's central contribution: instead of training a router to predict difficulty, you let the small model attempt the request and use the quality of its attempt as the escalation signal. The small model is essentially its own routing classifier, but evaluated on the actual output rather than the input features.
-      </Prose>
+      <Prose>{"Providers price models per million tokens, with output tokens dearer than input. These are Anthropic's published prices as read on 8 December 2026, with each model's price relative to Opus 4.7 (the same multiple applies to input and output for every row):"}</Prose>
 
-      <Prose>
-        Three escalation signals are commonly used in practice. First, output log-probability: if the model assigns low probability to its own best token at any position during generation, uncertainty is high and the request is a good escalation candidate. Second, structural validation failure: the output was supposed to be valid JSON, a parseable function call, or a numerically consistent answer, and it is not. Third, a verifier model: a small model specifically trained to judge output quality evaluates the primary response and returns a pass-or-escalate decision. The verifier approach is the most accurate but adds another model call and is itself a system to maintain.
-      </Prose>
+      <Table label="Claude API prices per million tokens, 8 December 2026" headers={['model', 'input', 'output', 'relative to Opus 4.7']} rows={PRICE_ROWS} />
 
-      <Prose>
-        Cascading trades latency for cost accuracy. When the small model handles the request correctly — which should be the majority of traffic for a well-calibrated cascade — you pay for one cheap call and return the result. When the small model fails, you pay for two calls: the failed small attempt plus the successful large-model call. The average cost is lower than always routing to large as long as the escalation rate is below the cost ratio between the two models.
-      </Prose>
+      <Prose>{"The ratio between models matters more than the prices themselves, and it changes as models are released: Opus 4.1 cost three times what Opus 4.7 does, so a ratio computed from an old price list can be wrong by a factor of three. Write the small model's cost per request as "}<InlineMath>{"c_s"}</InlineMath>{", the large model's as "}<InlineMath>{"c_l"}</InlineMath>{", and their ratio as "}<InlineMath>{"r=c_s/c_l"}</InlineMath>{". For a request with 500 input and 300 output tokens on Haiku 4.5 and Opus 4.7,"}</Prose>
 
-      {/* ======================================================================
-          3. MATHEMATICAL FOUNDATION
-          ====================================================================== */}
-      <H2>3. Mathematical foundation</H2>
+      <MathBlock label="Cost of one request on each model">{"\\begin{aligned}c_s&=\\frac{500\\times 1+300\\times 5}{10^6}=\\$0.0020,\\\\ c_l&=\\frac{500\\times 5+300\\times 25}{10^6}=\\$0.0100,\\\\ r&=c_s/c_l=0.20.\\end{aligned}"}</MathBlock>
 
-      <H3>Expected cost of a routing strategy</H3>
+      <Prose>{"One correction makes the comparison honest. Anthropic's pricing page notes that Claude 4.7 and later models use a tokenizer that produces about 30% more tokens for the same text. Measured on the same text rather than the same token counts, Opus 4.7 then costs about 1.3 times as much as the formula says and "}<InlineMath>{"r"}</InlineMath>{" falls to about 0.15. Count tokens with each model's own tokenizer before comparing prices."}</Prose>
 
-      <Prose>
-        Let a pool of <Code>M</Code> models be indexed by <Code>i</Code>, with per-token cost <Code>c_i</Code> and routing probability <Code>p_i</Code> (the fraction of requests assigned to model <Code>i</Code>). The expected cost per request under a given routing strategy is:
-      </Prose>
+      <Prose>{"If a router sends a share "}<InlineMath>{"p_i"}</InlineMath>{" of requests to model "}<InlineMath>{"i"}</InlineMath>{", the expected cost per request is the weighted average"}</Prose>
 
-      <MathBlock>{"\\mathbb{E}[\\text{cost}] = \\sum_{i=1}^{M} p_i \\cdot c_i"}</MathBlock>
+      <MathBlock label="Expected cost of a routing mix">{"\\mathbb{E}[\\text{cost}]=\\sum_i p_i\\,c_i."}</MathBlock>
 
-      <Prose>
-        The routing optimization problem is to choose <Code>p_i</Code> such that expected cost is minimized subject to a quality constraint — the routing distribution must maintain average output quality above a threshold <Code>Q*</Code>. This is the fundamental framing of FrugalGPT and RouteLLM. Both papers treat quality as a constraint rather than an objective, because in practice cost minimization with unconstrained quality optimization degrades to "route everything to the cheapest model," which is trivially optimal but useless.
-      </Prose>
+      <Prose>{"Minimising this alone is useless: the answer is always \"send everything to the cheapest model\". Every routing method in this lesson, like the two papers it draws on, treats quality as a constraint (reach at least a target quality) and minimises cost subject to it. That needs a way to measure quality."}</Prose>
 
-      <H3>Cascade cost savings and break-even</H3>
+      <H3>{"An evaluation table"}</H3>
+      <Prose>{"The measurement this lesson uses throughout is an "}<strong>{"evaluation table"}</strong>{": a set of requests, each answered by both models, with every answer graded right or wrong. Without both answers you cannot say what a routing decision cost: if a request went to the small model and was answered wrongly, you need to know whether the large model would have been right. The lesson's table has 1,200 synthetic requests from four kinds of traffic (chat, extraction, code and reasoning). A hidden difficulty for each request sets how likely each model is to be right; the router never sees it. The first 600 rows are for fitting routers, the last 600 for measuring them. Over the 600 test requests the small model is right on 67.2% and the large model on 89.7%."}</Prose>
 
-      <Prose>
-        For a two-model cascade (small model <Code>s</Code>, large model <Code>l</Code>) with per-request costs <Code>c_s</Code> and <Code>c_l</Code> and small-model hit rate <Code>h</Code> (the fraction of requests where the small model produces an acceptable output):
-      </Prose>
+      <Program file="make_workload.py" />
+      <Output file="make_workload.py.stdout.txt" />
 
-      <MathBlock>{"\\mathbb{E}[\\text{cascade cost}] = h \\cdot c_s + (1 - h) \\cdot (c_s + c_l)"}</MathBlock>
+      <Prose>{"The per-category lines show why an average can mislead. The small model is right on 72.0% of chat but only 48.5% of reasoning requests. A router that sent all reasoning traffic to the small model would barely move the overall average, because reasoning is about one request in seven, while the people asking those questions would get a wrong answer half the time. Quality must be measured per slice of traffic, not only in total (section 9 returns to this)."}</Prose>
+    </section>
 
-      <Prose>
-        Expanding: <Code>c_s + (1-h) c_l</Code>. The always-large cost is <Code>c_l</Code>. Cascade wins when:
-      </Prose>
+    <section>
+      <Alias id="4-from-scratch-implementation" />
+      <H2>{"3. Deciding before any model runs"}</H2>
 
-      <MathBlock>{"c_s + (1 - h) \\cdot c_l < c_l \\quad \\Rightarrow \\quad h > \\frac{c_l - c_s}{c_l} = 1 - \\frac{c_s}{c_l}"}</MathBlock>
+      <Prose>{"A router that decides first can use only what is in the request. Start with rules. The programme below turns a prompt into four features and applies three readable rules: code, two or more reasoning phrases, or a prompt of 1,500 tokens or more go to the large model."}</Prose>
 
-      <Prose>
-        If the small model costs 10% of the large model (<Code>c_s/c_l = 0.10</Code>), the cascade breaks even when the hit rate exceeds 90%. In practice, hit rates for a well-calibrated small model on typical chat traffic are 70–85%, and cost ratios between Haiku-tier and Opus-tier models are often 15–20×, so the break-even hit rate is <Code>1 - 1/15 ≈ 93%</Code>. The cascade math only works cleanly when the small model covers the very large majority of traffic. If it does not, routing upfront with a classifier is often the better approach.
-      </Prose>
+      <Program file="features.py" />
+      <Output file="features.py.stdout.txt" />
 
-      <H3>Uncertainty threshold for cascade escalation</H3>
+      <Prose>{"Each rule reads a feature, and each feature's pattern can be tested on its own. That matters more than it looks. A pattern that treats any bracket as a sign of mathematics matches the "}<code>{"(...)"}</code>{" in "}<code>{"print('hello')"}</code>{" and in most ordinary sentences, and quietly sends a large share of traffic to the expensive model. Rules are cheap, fast, stateless and easy to explain to a colleague, and adding a model means adding a branch. Their weakness is the request they did not anticipate, such as a two-line question that needs expert reasoning, and they do not improve as traffic grows: a rule that misroutes a kind of request keeps misrouting it until someone notices. On the test half of the table, the rules send 40.8% of requests to the large model and reach quality 0.802 at a cost of 0.53 of always using the large model."}</Prose>
 
-      <Prose>
-        The most principled escalation signal is the model's own output confidence. Let <Code>logp(t*)</Code> be the log-probability of the most likely token at a given generation step. If this falls below a threshold <Code>τ</Code> at any point during generation, the request is escalated:
-      </Prose>
+      <H3>{"A learned router"}</H3>
+      <Prose>{"A learned router replaces hand-written conditions with a classifier fitted to the evaluation table. The label for each training request is whether the small model answered it correctly. Logistic regression is enough to see the whole mechanism: standardise each feature to mean 0 and standard deviation 1 on the training rows, form "}<InlineMath>{"z=b+\\sum_j w_j x_j"}</InlineMath>{", and read "}<InlineMath>{"P(\\text{small right})=\\sigma(z)=1/(1+e^{-z})"}</InlineMath>{". At serving time the request goes to the small model when this probability is at least a threshold "}<InlineMath>{"\\theta"}</InlineMath>{", otherwise to the large one. Here are two test requests passing through the fitted router."}</Prose>
 
-      <MathBlock>{"\\text{escalate} \\iff \\min_{t} \\log p(t^*_t) < \\tau"}</MathBlock>
+      <MrLearnedTrace />
 
-      <Prose>
-        The threshold <Code>τ</Code> controls the quality-cost tradeoff curve. Setting <Code>τ</Code> very negative (near <Code>-∞</Code>) means the small model almost never escalates — cost is minimized but quality on hard requests degrades. Setting <Code>τ</Code> near zero means the small model escalates on any slight uncertainty — quality is preserved but escalation rate approaches the fraction of hard requests in the distribution, and costs rise. In production, <Code>τ</Code> is a hyperparameter tuned by sweeping its value and measuring the Pareto frontier of quality versus cost on a held-out evaluation set.
-      </Prose>
+      <Prose>{"The two are rows 141 and 3 of the test half, which the programme output below lists as ids r0741 and r0603. Read the upper request from the top. The bias "}<InlineMath>{"b=0.78"}</InlineMath>{" starts the sum on the small model's side, because the small model is right on most training requests. Each feature then adds its weight times its standardised value: a short prompt, no reasoning phrases and a single question all push further towards \"small\". The sum is "}<InlineMath>{"z=1.82"}</InlineMath>{", the probability 0.86, and the request goes to the small model, which answers wrongly. The lower request's three reasoning phrases contribute a large negative term, its probability falls to 0.33 and it goes to the large model. The weights themselves are in the programme's output: reasoning phrases and extra questions count against the small model, and a long prompt slightly so."}</Prose>
 
-      <H3>Load balancing across models: multi-armed bandit framing</H3>
+      <Program file="learned_router.py" />
+      <Output file="learned_router.py.stdout.txt" />
 
-      <Prose>
-        When multiple models are eligible for a request class and their quality-cost tradeoffs are uncertain or changing (e.g., due to model updates, shifting traffic distribution, or A/B testing), routing can be framed as a multi-armed bandit. Each model is an arm with unknown reward (quality minus cost). The standard upper-confidence bound (UCB) policy selects model <Code>i</Code> at step <Code>t</Code> according to:
-      </Prose>
+      <Prose>{"The classifier is useful but limited. Its test log-loss, 0.561, beats the 0.633 of always guessing the training rate, so the features carry information. But at "}<InlineMath>{"\\theta=0.5"}</InlineMath>{" it sends only 19.0% of requests to the large model and reaches quality 0.745; at "}<InlineMath>{"\\theta=0.7"}</InlineMath>{" it sends 45.5% and reaches 0.830 at a cost of 0.56, a little better than the rules. Raising "}<InlineMath>{"\\theta"}</InlineMath>{" trades cost for quality along a curve, which section 6 draws. Keep the rules as the baseline: a learned router that does not clearly beat them on the evaluation table is not worth its training pipeline, and the usual cause is too little or unrepresentative labelled data. The deeper limit is the input: request 141 looks easy in every feature the router has. Real routers use richer inputs, typically an embedding of the whole prompt, but the same limit applies to anything decided before an answer exists."}</Prose>
 
-      <MathBlock>{"i^* = \\operatorname*{argmax}_{i} \\left( \\hat{\\mu}_i - \\alpha \\hat{c}_i + \\beta \\sqrt{\\frac{\\ln t}{n_i}} \\right)"}</MathBlock>
+      <Prose>{"The same router with an ordinary library takes a few lines. scikit-learn's "}<code>{"LogisticRegression"}</code>{" with its default penalty minimises the same objective as the from-scratch version (the programme's docstring shows how the two are scaled), so the two should agree, and they do: the largest difference in a test probability is about 0.0001, and the two routers make the same choice for every test request at "}<InlineMath>{"\\theta=0.5"}</InlineMath>{" and 0.7."}</Prose>
 
-      <Prose>
-        where <Code>μ̂_i</Code> is the estimated quality of model <Code>i</Code>, <Code>ĉ_i</Code> is its estimated cost, <Code>n_i</Code> is the number of times it has been selected, and <Code>α</Code> and <Code>β</Code> are hyperparameters balancing cost-quality tradeoff and exploration. The exploration term <Code>√(ln t / n_i)</Code> ensures that models with fewer observations get more traffic until their quality-cost tradeoff is well-characterized. This framing is especially useful for A/B test routing, where the new model's quality is unknown at the start and the bandit automatically learns whether to exploit the existing champion or continue exploring the challenger.
-      </Prose>
+      <Program file="router_sklearn.py" />
+      <Output file="router_sklearn.py.stdout.txt" />
 
-      {/* ======================================================================
-          4. FROM-SCRATCH IMPLEMENTATION
-          ====================================================================== */}
-      <H2>4. From-scratch implementation</H2>
+      <Prose>{"A classifier call adds latency before generation starts. For logistic regression on four numbers it is negligible; for a fine-tuned language-model classifier it is a model call of its own. Measure it on your serving hardware rather than assuming it is small, and set it against the time saved when the small model answers."}</Prose>
+    </section>
 
-      <Prose>
-        All five implementations below are runnable as-is. The code traces through rule-based routing, a learned classifier router, a cascade router, per-strategy cost accounting, and an A/B test routing framework. Together they constitute a complete multi-model routing layer.
-      </Prose>
+    <section>
+      <H2>{"4. Answer first, then decide: cascades"}</H2>
 
-      <H3>4a — Rule-based router</H3>
+      <Prose>{"A cascade sends every request to the small model and looks at the answer before deciding. The drawing follows two requests from the test table through a cascade whose check compares the small model's confidence with a threshold "}<InlineMath>{"\\tau"}</InlineMath>{"."}</Prose>
 
-      <Prose>
-        The rule-based router extracts features from the prompt — length, code presence, math notation, tool call attachment — and maps them deterministically to a model tier. No training required; fully auditable; fast to implement.
-      </Prose>
+      <MrCascadePath />
 
-      <CodeBlock language="python">
-{`import re
-from dataclasses import dataclass, field
-from typing import Optional
+      <Prose>{"Start at the top strip. The confidence of an answer here is the lowest log-probability the small model gave to any token it generated: one very unlikely token is a sign that the model was unsure somewhere. Request A's answer scores −0.43, to the right of "}<InlineMath>{"\\tau=-1.5"}</InlineMath>{", so it is returned after 1.81 s, and the request cost only the small model. Request B's answer scores −3.18, in the shaded region; it is discarded and the large model answers from scratch. B pays for both models and waits for both, 6.98 s, where the large model alone would have taken 5.25 s. Written as a rule,"}</Prose>
 
-# ── Model tier registry ──────────────────────────────────────────────────────
-MODELS = {
-    "tiny":   {"name": "haiku-4.5",   "cost_per_mtok_in": 0.80,  "cost_per_mtok_out": 4.0},
-    "small":  {"name": "haiku-4.5",   "cost_per_mtok_in": 1.00,  "cost_per_mtok_out": 5.0},
-    "medium": {"name": "sonnet-4.6",  "cost_per_mtok_in": 3.00,  "cost_per_mtok_out": 15.0},
-    "large":  {"name": "opus-4.7",    "cost_per_mtok_in": 15.00, "cost_per_mtok_out": 75.0},
-    "code":   {"name": "codestral",   "cost_per_mtok_in": 0.30,  "cost_per_mtok_out": 0.9},
+      <MathBlock label="Escalation rule">{"\\text{escalate}\\iff \\min_t \\log p(y_t\\mid y_{<t},x)<\\tau ."}</MathBlock>
+
+      <Prose>{"Lowering "}<InlineMath>{"\\tau"}</InlineMath>{" (towards −5) keeps more small answers, which is cheaper and lets more wrong answers through; raising it escalates more. The token log-probability is one of three common checks:"}</Prose>
+      <ul>
+        <li><strong>{"Model confidence"}</strong>{", as above, from the log-probabilities most serving APIs can return. It is free, but a model can be confidently wrong."}</li>
+        <li><strong>{"Structural validation."}</strong>{" The answer must be valid JSON, a well-formed function call, or a number that satisfies a check. A failure is unambiguous, so this is the most reliable signal when the task has a format ("}<a href={lesson('structured-output-constrained-decoding-outlines-xgrammar')}>{"Structured Output & Constrained Decoding"}</a>{" shows how to make the format itself hard to break)."}</li>
+        <li><strong>{"A verifier"}</strong>{": a separate model that scores the question and answer. FrugalGPT, the cascade paper discussed in section 6, trains a small DistilBERT regression model for this. It is the most informative signal and the most work: it is one more model to train, serve and keep calibrated."}</li>
+      </ul>
+
+      <Prose>{"The idea of letting a cheap model try first also appears inside a single generation: "}<a href={lesson('speculative-decoding')}>{"speculative decoding"}</a>{" has a small draft model propose tokens that the large model checks. The difference is the unit. Speculative decoding verifies tokens and its output is exactly what the large model would have produced; a cascade judges a whole answer and, when it keeps the small answer, returns a different and possibly worse one."}</Prose>
+
+      <Prose>{"An escalated request also repeats work. The large model must process the whole prompt itself: the small model's key/value cache belongs to a different model and cannot be reused. What can help is the large pool's own "}<a href={lesson('prefix-caching-prompt-caching')}>{"prefix cache"}</a>{": if many requests share a long system prompt, the large model has probably cached it already, and escalation then pays only for the rest of the prompt and the answer."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"5. When a cascade pays, and what it costs in time"}</H2>
+
+      <Prose>{"Let "}<InlineMath>{"h"}</InlineMath>{" be the share of requests whose small answer is kept. Every request pays "}<InlineMath>{"c_s"}</InlineMath>{"; the share "}<InlineMath>{"1-h"}</InlineMath>{" that is escalated pays "}<InlineMath>{"c_l"}</InlineMath>{" as well:"}</Prose>
+
+      <MathBlock label="Expected cost of a cascade">{"\\begin{aligned}\\mathbb{E}[\\text{cascade}]&=h\\,c_s+(1-h)(c_s+c_l)\\\\ &=c_s+(1-h)\\,c_l .\\end{aligned}"}</MathBlock>
+
+      <Prose>{"The cascade is cheaper than always using the large model when"}</Prose>
+
+      <MathBlock label="Break-even condition">{"\\begin{aligned}c_s+(1-h)\\,c_l&<c_l\\\\ \\iff (1-h)\\,c_l&<c_l-c_s\\\\ \\iff h\\,c_l&>c_s\\\\ \\iff h&>\\frac{c_s}{c_l}=r .\\end{aligned}"}</MathBlock>
+
+      <Prose>{"The cascade pays as soon as the small model's answer is kept for more than a share "}<InlineMath>{"r"}</InlineMath>{" of requests. With "}<InlineMath>{"r=0.20"}</InlineMath>{" that is one request in five; the first lines of "}<code>{"cascade.py"}</code>{"'s output check it: at "}<InlineMath>{"h=0.2"}</InlineMath>{" the cascade costs exactly what the large model does, at "}<InlineMath>{"h=0.5"}</InlineMath>{" it costs 0.70 of it. Dividing by "}<InlineMath>{"c_l"}</InlineMath>{" gives the cost in units of one large-model request, "}<InlineMath>{"r+(1-h)"}</InlineMath>{", the straight line drawn below."}</Prose>
+
+      <Prose>{"So cost is rarely what stops a cascade. Two other terms decide it. "}<strong>{"Quality"}</strong>{": every small answer that is kept and wrong is a mistake the large model would mostly have avoided, so the threshold must keep few wrong answers. "}<strong>{"Latency"}</strong>{": every escalated request waits for both models in turn. The lab asks how far the threshold can be lowered before quality falls, and what the escalated requests pay in time. The upper strip places every test request at its small answer's confidence, in two rows for right and wrong small answers, and the histograms under it show how long kept and escalated requests wait. Below the two sliders, a line plots cost against "}<InlineMath>{"h"}</InlineMath>{"."}</Prose>
+
+      <MrCascadeLab />
+
+      <Prose>{"At the default "}<InlineMath>{"\\tau=-1.5"}</InlineMath>{", the cascade keeps the small answer for 51.2% of requests, only 6 of them wrong, and its quality, 0.897, matches always using the large model at 0.69 of the cost. Wrong small answers sit mostly to the left of right ones, which is what makes the check work, but the rows overlap. Move "}<InlineMath>{"\\tau"}</InlineMath>{" to −2.5: 73.0% are kept, the cost falls to 0.47, but 53 wrong answers get through and quality drops to 0.840. Move it to −0.5 and nearly every answer is escalated, including many the small model got right: the cascade then costs almost as much as the large model while adding the small model's time to most requests."}</Prose>
+
+      <Prose>{"Now move the cost ratio. The break-even line follows "}<InlineMath>{"r"}</InlineMath>{", and the operating point moves with it, but the strip and the latencies do not change: the threshold decides quality and waiting, the price ratio decides only whether the result is cheaper. The latency histograms above the sliders show the real price of escalation. Kept answers arrive in 1.74 s on average; escalated ones take 8.56 s, with a 95th percentile near 19 s, because every escalated request has waited for a small answer that was then discarded. For an interactive chat that delay may be unacceptable even when the money saved is large. Streaming the small answer and replacing it on escalation hides the wait but shows the user text that is then withdrawn; most products avoid that."}</Prose>
+
+      <Prose>{"The programme prints the same sweep. Its threshold values are the ones a team would actually compare: choose "}<InlineMath>{"\\tau"}</InlineMath>{" on the training half, then report the test half, as practice 6 asks."}</Prose>
+
+      <Program file="routing_data.py" />
+      <Program file="cascade.py" />
+      <Output file="cascade.py.stdout.txt" />
+    </section>
+
+    <section>
+      <Alias id="6-visual-walkthrough" />
+      <Alias id="7-decision-matrix" />
+      <H2>{"6. Comparing routers on one table"}</H2>
+
+      <Prose>{"Every router has a knob: the cascade's "}<InlineMath>{"\\tau"}</InlineMath>{", the learned router's "}<InlineMath>{"\\theta"}</InlineMath>{". Sweeping a knob traces a curve of cost against quality, and comparing routers means comparing curves on the same requests. Two reference points anchor the picture: always small (cost "}<InlineMath>{"r"}</InlineMath>{", quality 0.672) and always large (cost 1, quality 0.897). The dashed line between them is a "}<strong>{"random mix"}</strong>{": send a fixed share of requests to the large model at random. A router is worth having only if it beats that line. The lab asks which router reaches a quality target most cheaply, and how the answer changes with the price ratio."}</Prose>
+
+      <MrFrontierLab />
+
+      <Prose>{"Good points are to the upper left: high quality at low cost. At "}<InlineMath>{"r=0.20"}</InlineMath>{" and a target of 0.85, the cascade gets there at a cost of 0.49 ("}<InlineMath>{"\\tau=-2.4"}</InlineMath>{"), the learned router at 0.63 ("}<InlineMath>{"\\theta=0.73"}</InlineMath>{") and a random mix at 0.83; the rules, at 0.802, cannot reach it. The cascade wins because it sees the answer. Now raise "}<InlineMath>{"r"}</InlineMath>{" to 0.50: the cascade's curve shifts right by the whole increase, since every request pays the small model, while the learned router's shifts only for requests it sends to the small model. At that ratio the learned router reaches 0.85 at 0.77 and the cascade at 0.79. A cascade is the better design when the small model is much cheaper than the large one; as the two prices approach each other, paying twice stops making sense."}</Prose>
+
+      <Prose>{"The white diamond is a router that knew both answers in advance: send each request to the small model exactly when the small model is right. It reaches 0.902 at a cost of 0.46. No real router can do that, but the distance between it and the curves measures how much a better signal could still save."}</Prose>
+
+      <H3>{"What the published routers measured"}</H3>
+      <Prose>{"The same picture organises the two papers this lesson builds on. "}<strong>{"RouteLLM"}</strong>{" (Ong and colleagues, 2024) trains routers that choose between a strong and a weak model before generation, from human preference data collected by Chatbot Arena, augmented in some experiments with judgements by GPT-4. Its strong model is GPT-4 (gpt-4-1106-preview) and its weak one Mixtral 8x7B. A router estimates the probability that the strong model wins and routes to it when that probability is at least a threshold "}<InlineMath>{"\\alpha"}</InlineMath>{", exactly the role "}<InlineMath>{"\\theta"}</InlineMath>{" plays above. Four routers are compared: a similarity-weighted Bradley–Terry ranking computed at inference time from the most similar training prompts, matrix factorisation, a BERT-base classifier and a Llama 3 8B classifier. Results are reported as the "}<strong>{"performance gap recovered"}</strong>{", "}<InlineMath>{"\\mathrm{PGR}=(q_{\\text{router}}-q_{\\text{weak}})/(q_{\\text{strong}}-q_{\\text{weak}})"}</InlineMath>{", against the share of calls that go to the strong model."}</Prose>
+
+      <Prose>{"Its numbers need their setting attached. On MT Bench, the matrix-factorisation router trained on Arena data alone reached 95% of GPT-4's performance with 26% of calls going to GPT-4; trained on the data augmented with GPT-4 judgements, it needed 14% (both from the LMSYS announcement). In the paper's table for the augmented data, the same router needs 13.4% of calls to GPT-4 to recover half the performance gap and 31.3% to recover 80% of it, against about 49% and 78% for a random router. The announcement converts these into cost reductions of over 85% on MT Bench, 45% on MMLU and 35% on GSM8K compared with using GPT-4 alone, and reports matching the commercial routers it tested at over 40% lower cost. The share of strong-model calls is not the same as the share of cost; the two should not be mixed."}</Prose>
+
+      <Prose>{"FrugalGPT"}{" (Chen, Zaharia and Zou; arXiv 2023, Transactions on Machine Learning Research 2024) studies cascades. It sends a query to a list of model APIs in turn and returns the first answer whose score from a learned scorer exceeds that model's threshold; the list and the thresholds are chosen to maximise quality within a cost budget. Its experiments use three datasets, HEADLINES (finance news), OVERRULING (legal sentences) and COQA (reading comprehension). The headline claim, matching GPT-4's performance at up to 98% lower cost, is the HEADLINES result (a 98.3% saving); the savings on the other two datasets are 73.3% against GPT-4 and 59.2% against GPT-3. The paper also reports cascades that beat GPT-4's accuracy at the same cost, because a cheaper model is sometimes right where GPT-4 is wrong. The lesson's table has a few such requests: at "}<InlineMath>{"\\tau=-0.5"}</InlineMath>{" and −1.0 the cascade scores 0.898, a hair above the large model's 0.897."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"7. Trying a challenger model"}</H2>
+
+      <Prose>{"Models change: a provider releases a cheaper version, or a team fine-tunes its own. Before moving traffic, the challenger has to be measured against the current model, the champion, on real requests. The first decision is what to hash when assigning requests to the two. The drawing assigns three four-turn conversations, sending half of all keys to the challenger so both colours appear."}</Prose>
+
+      <MrSessionKeys />
+
+      <Prose>{"With the turn as the key, conversations 1 and 2 switch model mid-conversation. Each model then reads the other's previous answers as if they were its own, so the quality measured for either arm describes a mixture of the two models, and users may notice the change of voice. Hashing the conversation (or the user) keeps every turn on one arm. In a real experiment the challenger's share would be much smaller than half, which makes mixing rarer but does not remove it; practice 3 computes how often it happens."}</Prose>
+
+      <Prose>{"A fixed split spends the same share on the challenger however clearly it is winning or losing. A "}<strong>{"multi-armed bandit"}</strong>{" shifts traffic as evidence accumulates. Each model is an arm whose reward is the quality of an answer minus a cost penalty. The UCB1 policy (Auer, Cesa-Bianchi and Fischer, 2002) chooses, at step "}<InlineMath>{"t"}</InlineMath>{", the arm with the largest optimistic estimate"}</Prose>
+
+      <MathBlock label="UCB1 with a cost penalty">{"i^*=\\arg\\max_i\\left(\\bar{g}_i-\\alpha\\,c_i+\\sqrt{\\frac{2\\ln t}{n_i}}\\right),"}</MathBlock>
+
+      <Prose>{"where "}<InlineMath>{"\\bar{g}_i"}</InlineMath>{" is the share of arm "}<InlineMath>{"i"}</InlineMath>{"'s answers judged good so far, "}<InlineMath>{"c_i"}</InlineMath>{" its cost per request, "}<InlineMath>{"\\alpha"}</InlineMath>{" the price of one unit of cost in units of quality, and "}<InlineMath>{"n_i"}</InlineMath>{" the number of times the arm has been chosen. The square-root term is large for an arm that has been tried rarely, so neither arm is abandoned on a few unlucky samples. The programme runs the assignment check and then 5,000 bandit steps."}</Prose>
+
+      <Program file="champion_challenger.py" />
+      <Output file="champion_challenger.py.stdout.txt" />
+
+      <Prose>{"The challenger, which is better and cheaper, receives 68% of traffic after 100 requests and 83.4% after 5,000; the mean rewards converge on the true values, 0.700 and 0.780. UCB1 keeps sending some traffic to the champion forever, at a slowly falling rate, which is the price of not trusting early evidence. The same machinery evaluates variants that are not meant to be cheaper, such as a safety-tuned model: give it a small share of conversations, compare refusal rates and quality side by side, and widen its share only once the difference is measured. Two cautions apply in practice. Rewards for conversations arrive late (a user's complaint, a resolved ticket), so a bandit must assign per conversation, as above, and update when the outcome is known. And a bandit optimises the reward it is given; if the quality judge is wrong for one kind of request, the bandit will confidently route that kind to the wrong model."}</Prose>
+    </section>
+
+    <section>
+      <H2>{"8. Several models on shared GPUs"}</H2>
+
+      <Prose>{"The router's pools have to live somewhere. The simplest arrangement gives each model its own replicas, sized for that model's peak traffic. With a dozen models, most of those GPUs are idle most of the time, because each model's traffic peaks at a different moment. Three techniques share GPUs among models."}</Prose>
+
+      <Prose><strong>{"Adapters on one base model."}</strong>{" Many \"models\" in a product are fine-tuned variants of the same base: one for support, one for SQL, one for legal text. A LoRA adapter stores each variant's change as two small low-rank matrices per adapted weight matrix, so one GPU can hold the base once and many adapters beside it. The drawing puts the arithmetic on an 80 GB GPU."}</Prose>
+
+      <MrGpuMemory />
+
+      <Prose>{"A rank-"}<InlineMath>{"k"}</InlineMath>{" adapter on a "}<InlineMath>{"d_{\\text{in}}\\times d_{\\text{out}}"}</InlineMath>{" matrix adds "}<InlineMath>{"k(d_{\\text{in}}+d_{\\text{out}})"}</InlineMath>{" parameters. For a Llama-3-8B-shaped model, rank 16 on the four attention projections of 32 layers is 13.6 million parameters, 27.3 MB in bfloat16, 0.17% of the base. Ten variants as full copies need 160 GB of weights; as adapters, 16.3 GB."}</Prose>
+
+      <Program file="adapter_memory.py" />
+      <Output file="adapter_memory.py.stdout.txt" />
+
+      <Prose>{"Memory is half the problem; the other half is batching. Requests for different adapters should run in the same batch, or the GPU runs one adapter's small batch at a time. S-LoRA (Sheng and colleagues, 2023) keeps adapters in host memory, loads the ones running queries need, manages adapter weights and the KV cache in one paged memory pool, and batches requests for different adapters with custom kernels; it reports serving thousands of adapters and up to four times the throughput of HuggingFace PEFT and of vLLM with simple LoRA support. Punica (Chen and colleagues, 2023) reports about 12 times the throughput of leading systems for multi-LoRA serving, at about 2 ms extra per token. vLLM exposes the same idea as server options: an adapter is selected by giving its name as the request's "}<code>{"model"}</code>{", so to the router each adapter looks like one more model."}</Prose>
+
+      <Program file="configs/vllm-multi-lora.sh" language="bash" />
+
+      <Prose>{"The script was written from vLLM's documentation as read on 8 December 2026 and was not run here, because vLLM is not installed on the machine that produced this lesson. "}<code>{"--max-loras"}</code>{" is the number of adapters that can appear in one batch; requests for an adapter outside that set wait until a slot frees, so a router that knows which adapters are loaded on which replica can avoid that wait. The Kubernetes Gateway API Inference Extension's endpoint picker uses loaded adapters as one of its signals for this reason (see "}<a href={lesson('request-routing-load-balancing') + '#9-the-same-policies-in-ordinary-proxies-and-llm-routers'}>{"Request Routing's survey of LLM routers"}</a>{")."}</Prose>
+
+      <Prose><strong>{"Partitioning a GPU."}</strong>{" NVIDIA's Multi-Instance GPU (MIG) splits supported GPUs into up to seven instances, each with its own streaming multiprocessors, L2 cache slice, memory controllers and memory. Several small models can then share one large GPU without one model's burst slowing another. The cost is rigidity: an instance's size is fixed until it is reconfigured, so a model whose traffic grows cannot borrow its neighbour's idle share."}</Prose>
+
+      <Prose><strong>{"Pooling GPUs across models."}</strong>{" AlpaServe (Li and colleagues, OSDI 2023) goes the other way: it spreads several models across a group of GPUs with model parallelism even when each would fit on one GPU, so that a burst for any one model can use the whole group. This is "}<strong>{"statistical multiplexing"}</strong>{": the group is sized for the sum of traffic, whose peaks are smoother than each model's. On production traces it reports serving up to 10 times the request rate, or 6 times the burstiness, while keeping more than 99% of requests within their latency targets. The trade is the communication overhead of model parallelism, which pays when traffic is bursty and not when every model is busy all the time."}</Prose>
+
+      <Prose>{"Loading a model on demand is the fallback when none of these fit: keep rarely used models off the GPU and load them when a request arrives. Loading tens of gigabytes of weights takes seconds to minutes, so the router must either accept that delay for those models or send their requests to another model while the load completes. "}<a href={lesson('autoscaling-gpu-resource-management')}>{"Autoscaling & GPU Resource Management"}</a>{" covers cold starts."}</Prose>
+    </section>
+
+    <section>
+      <Alias id="5-production-implementation" />
+      <H2>{"9. Routers in production"}</H2>
+
+      <Prose>{"The same choices appear in products, with different amounts of the decision exposed. These descriptions are from each source as read on 8 December 2026."}</Prose>
+      <ul>
+        <li><strong>{"Provider model families."}</strong>{" Anthropic's pricing page advises choosing Haiku for simple tasks, Sonnet for most production workloads and Opus for the most complex reasoning; it leaves the choice to the caller, which is static routing. OpenAI's GPT-5 system card (7 August 2025) describes ChatGPT as a fast model, a deeper reasoning model and a real-time router that picks between them by conversation type, complexity, tool needs and explicit intent (such as asking the model to think hard), trained continuously on signals including when users switch models, preference rates and measured correctness. In the API, developers choose the GPT-5 models directly."}</li>
+        <li><strong>{"RouteLLM"}</strong>{" is open-source code from LMSYS: a drop-in replacement for OpenAI's client, or an OpenAI-compatible server, with the paper's trained routers (section 6) ready to use."}</li>
+        <li><strong>{"LiteLLM"}</strong>{" is an open-source proxy with one OpenAI-compatible endpoint in front of many providers and self-hosted models. Its routing strategies choose among deployments of the "}<em>{"same"}</em>{" model: "}<code>{"simple-shuffle"}</code>{" (random, weighted by rate limits), "}<code>{"least-busy"}</code>{", "}<code>{"latency-based-routing"}</code>{", "}<code>{"usage-based-routing"}</code>{" (the deployment with the lowest tokens-per-minute usage in the current minute) and "}<code>{"cost-based-routing"}</code>{". Choosing "}<em>{"between"}</em>{" models is the separate Auto Router, whose complexity router scores each prompt with fixed heuristics (token count, code, reasoning markers, technical terms, simple-question phrases, multi-step patterns and the number of questions) and maps four tiers to models: rule-based routing as in section 3. Fallbacks send a request to another model when one fails or its context is too long."}</li>
+      </ul>
+
+      <Prose>{"The configuration below sets up that rule-based router and a small-to-large fallback. Like the vLLM script, it was written from the documentation and not run here; check it with your LiteLLM version."}</Prose>
+
+      <Program file="configs/litellm-router.yaml" language="yaml" />
+    </section>
+
+    <section>
+      <Alias id="8-what-scales-and-what-doesnt" />
+      <Alias id="9-failure-modes-and-gotchas" />
+      <H2>{"10. How routing fails"}</H2>
+
+      <Prose>{"Each failure below has appeared in a section above; here they are seen from the incident side."}</Prose>
+      <ul>
+        <li><strong>{"Averages hide a failing slice."}</strong>{" A router that sends one kind of request to a model that cannot handle it moves the overall quality very little when that kind is rare (section 2). Measure quality per slice: per model, per task type, per confidence band, and especially the cells where they meet, such as \"legal questions routed to the small model\". Link support tickets back to the routing decision of the request they complain about."}</li>
+        <li><strong>{"Router bias."}</strong>{" A classifier trained on labels dominated by one model learns to predict that model for every ambiguous request, and the router adds little. Watch the share each model receives against its design target, and correct with reweighted training or recalibrated thresholds."}</li>
+        <li><strong>{"Router drift."}</strong>{" A router is fitted to one pair of models and one traffic mix. When either model is updated, its labels are wrong: requests the old large model needed may now be easy for the updated small one. Retrain or re-evaluate the router whenever a model in the pool changes, and version the router with the models."}</li>
+        <li><strong>{"Wrong capability assumptions."}</strong>{" \"Send code to the code model\" assumes the code model is better at all code. A model fine-tuned mostly on Python and JavaScript may be worse than the general model on Rust or SQL dialects. Every routing rule is a claim to be checked on graded examples from the slice it routes."}</li>
+        <li><strong>{"Cascade loops."}</strong>{" A verifier that rejects the large model's answer too must not send the request back round the cascade. Cap the escalation depth (two levels in a two-model cascade) and return the best available answer at the cap."}</li>
+        <li><strong>{"Escalation rate as a load signal."}</strong>{" If a product change makes most requests hard, a cascade escalates most of them, its cost exceeds always-large and its latency doubles (section 5). Alert on the escalation rate as you would on queue depth."}</li>
+        <li><strong>{"Rate limits on one model."}</strong>{" When the small model's provider rate-limits, a fallback that sends all overflow to the large model can exceed its budget and its own rate limit at once. Track each model's quota headroom and let the router see it, or shed load deliberately ("}<a href={lesson('rate-limiting-quota-management-fairness')}>{"Rate Limiting & Fairness"}</a>{")."}</li>
+        <li><strong>{"Unpinned versions."}</strong>{" During a rolling deployment the name \"small model\" can mean two different weights. Treat each version as its own routing target, with its own evaluation history."}</li>
+        <li><strong>{"Mixed arms in an experiment."}</strong>{" Assign challenger experiments per conversation, not per turn (section 7)."}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
+      <Alias id="11-self-check-exercises" />
+      <H2>{"11. Practice"}</H2>
+
+      <Prose>{"Each task changes the numbers or the setting of an example in the lesson. Attempt it before opening the hint, and the hint before the solution."}</Prose>
+
+      <section className="mr-practice" data-lesson-exercise>
+        <H3>{"1. Price a cascade against an upfront router"}</H3>
+        <Prose>{"A small model costs $0.40 per million input tokens and $1.60 per million output tokens; a large model $6 and $30. Requests average 600 input and 250 output tokens. Find "}<InlineMath>{"c_s"}</InlineMath>{", "}<InlineMath>{"c_l"}</InlineMath>{" and the share of small answers a cascade must keep to be cheaper than always using the large model. A cascade on your traffic keeps 74% of small answers. A vendor's classifier, sold as \"92% accurate\", sends 30% of requests to the large model. Which costs less per request? Why can you not compute the classifier's cost from its accuracy?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"Price each model with the token counts, divide to get "}<InlineMath>{"r"}</InlineMath>{", and use section 5's condition. For the classifier, the cost depends on where it sends requests, not on how often it is right."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Small: "}<InlineMath>{"(600\\times 0.40+250\\times 1.60)/10^6=\\$0.00064"}</InlineMath>{". Large: "}<InlineMath>{"(600\\times 6+250\\times 30)/10^6=\\$0.0111"}</InlineMath>{". So "}<InlineMath>{"r=0.0577"}</InlineMath>{", and the cascade is cheaper than always-large once it keeps more than 5.8% of small answers. Cascade at "}<InlineMath>{"h=0.74"}</InlineMath>{": "}<InlineMath>{"0.00064+0.26\\times 0.0111=\\$0.00353"}</InlineMath>{" per request, 0.318 of always-large. Classifier: "}<InlineMath>{"0.70\\times 0.00064+0.30\\times 0.0111=\\$0.00378"}</InlineMath>{", 0.340. The cascade is slightly cheaper even though every escalated request pays twice, because the small model is so cheap. Accuracy says how often the classifier's prediction is right, not which model it chooses: a classifier can be 92% accurate while sending 10% or 50% of traffic to the large model. Cost needs the routing mix; quality needs the evaluation table. Neither price comparison says which answers are better, so compare the two designs on graded requests before choosing."}</Prose></details>
+      </section>
+
+      <section className="mr-practice" data-lesson-exercise>
+        <H3>{"2. Choose a threshold under two service targets"}</H3>
+        <Prose>{"A cascade with "}<InlineMath>{"r=0.12"}</InlineMath>{" was measured at three thresholds. At "}<InlineMath>{"\\tau=-3.5"}</InlineMath>{" it keeps 86% of small answers and quality is 0.910; at −2.5, 71% and 0.945; at −1.8, 55% and 0.962. Always using the large model gives 0.965. Escalated requests take 2.4 s longer than kept ones. Find each threshold's cost relative to always-large. Choose a threshold for (a) a consumer product that needs quality of at least 0.94 at the lowest cost, and (b) an enterprise product that needs at least 0.96 and a tight 95th-percentile latency."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Cost is "}<InlineMath>{"r+(1-h)"}</InlineMath>{". For (b), ask what share of requests carries the extra 2.4 s, and compare it with 5%."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Costs: "}<InlineMath>{"0.12+0.14=0.26"}</InlineMath>{", "}<InlineMath>{"0.12+0.29=0.41"}</InlineMath>{" and "}<InlineMath>{"0.12+0.45=0.57"}</InlineMath>{" of always-large. (a) −3.5 misses 0.94; −2.5 meets it at 0.41, the cheapest that does. (b) Only −1.8 reaches 0.96, at 0.57 of the large model's cost, but 45% of requests are escalated. Since far more than 5% of requests carry the extra 2.4 s, the 95th percentile includes the escalation delay. If the latency target cannot absorb it, the cascade is the wrong design for this product: route upfront (accepting a learned router's lower quality per unit of cost, section 6), or send this product's traffic straight to the large model, whose cost is only 1/0.57 ≈ 1.75 times the cascade's."}</Prose></details>
+      </section>
+
+      <section className="mr-practice" data-lesson-exercise>
+        <H3>{"3. How often does a per-turn split mix models?"}</H3>
+        <Prose>{"An experiment sends 20% of keys to a challenger by hashing the turn ID. After two weeks the champion scores 0.812 and the challenger 0.826, and the team proposes switching. Assuming the hash assigns turns independently, what share of six-turn conversations has every turn on one model? What exactly did the two scores measure, and what would you change before deciding?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"A conversation stays on one model if all six turns go to the champion or all six go to the challenger."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"The share is "}<InlineMath>{"0.8^6+0.2^6=0.2621+0.0001\\approx 0.262"}</InlineMath>{", so about 74% of six-turn conversations mix the two models. The challenger's score mostly measures its turns written on top of the champion's previous answers, and the champion's score includes turns that follow the challenger's. A difference of 0.014 between two such mixtures says little about either model on its own; it may even come from the challenger benefiting from the champion's context. Rerun with the conversation or user ID as the key, so each conversation stays on one arm, score whole conversations, and check the difference against its run-to-run variation before switching."}</Prose></details>
+      </section>
+
+      <section className="mr-practice" data-lesson-exercise>
+        <H3>{"4. Route the steps of an agent"}</H3>
+        <Prose>{"An agent run has four kinds of step: one planning call that splits a goal into about twelve subtasks; twelve tool-selection calls that must return valid JSON naming one of 50 tools; twelve summaries of a tool's JSON output in one sentence; and one final answer that combines the summaries. Choose a model and a routing method for each step, and describe how you would attribute cost to each run."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Ask for each step how bad an error is downstream, and whether its output can be checked mechanically."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"One reasonable design. Planning: the large model, by a fixed rule; it is one call per run and a bad plan spoils every later step, so this is where quality pays most. Tool selection: a cascade with structural validation; the small or medium model answers, the JSON is parsed and the tool name checked against the list, and only failures go to the large model, once. Summaries: the small model by rule; one sentence from structured data rarely needs more, and a sample can be graded to confirm it. Final answer: a rule on the total length of the summaries (or the number of subtasks), sending long syntheses to the large model. Cost: record model, version, input and output tokens for every call with the run ID, price each call with that model's prices, and sum per run and per step type. Report cost per run beside quality and latency, so a change in routing shows up as a change in all three. Other designs are fine if each choice is justified by the step's error cost and checkability."}</Prose></details>
+      </section>
+
+      <section className="mr-practice" data-lesson-exercise>
+        <H3>{"5. Read a quality dashboard"}</H3>
+        <Prose>{"A dashboard shows per-model quality over 30 days: small model 0.903 on 58% of traffic, medium 0.858 on 35%, large 0.874 on 7%; the overall figure is steady. A legal team reports three weeks of wrong answers on contract questions. Legal questions are 3% of traffic, all routed to the small model, and their quality fell from 0.86 to 0.52 three weeks ago. Compute the overall quality, how far the legal failure moved it, and why the per-model view also missed it. What would you add?"}</Prose>
+        <details><summary>Hint</summary><Prose>{"The overall figure is the traffic-weighted average of the per-model figures. A slice's change moves the overall figure by its share times the change."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"Overall: "}<InlineMath>{"0.58\\times 0.903+0.35\\times 0.858+0.07\\times 0.874=0.885"}</InlineMath>{". The legal collapse moved it by "}<InlineMath>{"0.03\\times(0.86-0.52)\\approx 0.010"}</InlineMath>{", easily lost in day-to-day noise. The per-model view missed it too: legal is about 5% of the small model's traffic (3 of its 58 points), so the small model's figure fell by only about 0.018. The failure lives in one cell, (small model, legal), which neither the total nor the per-model figure shows. Add quality per task type and per (model, task type) cell with its own alert threshold, sized by how many graded samples each cell gets; route legal questions by rule until a fix is verified; and join support tickets to the routing decision of the request they concern, so a burst of complaints points at a cell."}</Prose></details>
+      </section>
+
+      <section className="mr-practice" data-lesson-exercise>
+        <H3>{"6. Fit a threshold for one slice"}</H3>
+        <Prose>{"Using "}<code>{"workload.csv"}</code>{", "}<code>{"routing_data.py"}</code>{" and "}<code>{"score_cascade"}</code>{", take only the rows whose category is "}<code>{"code"}</code>{". With "}<InlineMath>{"r=0.15"}</InlineMath>{", choose the threshold "}<InlineMath>{"\\tau"}</InlineMath>{" from −5.0 to 0.0 in steps of 0.1 that minimises cost on the code rows of the "}<em>{"train"}</em>{" half, subject to quality of at least 0.79 there. Report its kept share, quality and cost on the train rows, then on the code rows of the test half. Success criteria: the threshold is chosen without looking at test rows, and every number comes from your run."}</Prose>
+        <details><summary>Hint</summary><Prose>{"Filter with "}<code>{"[r for r in load(\"train\") if r[\"category\"] == \"code\"]"}</code>{". Round each threshold, "}<code>{"round(-5.0 + 0.1 * k, 1)"}</code>{", so that −2.6 is exactly −2.6 and not −2.5999999999999996. Among thresholds meeting the target, keep the one with the lowest cost."}</Prose></details>
+        <details><summary>Worked solution</summary><Prose>{"There are 130 code rows in the train half and 100 in the test half. The cheapest threshold reaching 0.79 on the train rows is "}<InlineMath>{"\\tau=-2.6"}</InlineMath>{": it keeps 71.5% of small answers (14 of them wrong), with quality 0.792 and cost 0.435 of always-large. On the test code rows the same threshold keeps 62.0%, with quality 0.820 and cost 0.530. The test numbers differ because 130 and 100 rows are small samples: the threshold was tuned to just clear the target on the train rows, and the test rows happen to be kinder in quality and less kind in cost. Report the test numbers, and with slices this small, give an interval or repeat on more data before promising a target. For comparison, the large model alone scores 0.846 on these train rows and 0.900 on these test rows."}</Prose></details>
+      </section>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="further-learning">
+      <H2>{"Further learning"}</H2>
+      <ul>
+        <li><a href="https://lmsys.org/blog/2024-07-01-routellm/">{"LMSYS blog: RouteLLM"}</a>{" (1 July 2024). A short account of training routers on preference data, with the cost–quality curves and the data-augmentation result quoted in section 6. Read after section 6's lab."}</li>
+        <li><a href="https://arxiv.org/abs/2305.05176">{"Chen, Zaharia and Zou, FrugalGPT"}</a>{". Section 3 describes three ways to cut LLM cost (prompt adaptation, approximation and cascades) and the cascade's scorer and thresholds; the HEADLINES case study walks through one cascade in detail."}</li>
+        <li><a href="https://arxiv.org/abs/2311.03285">{"Sheng and colleagues, S-LoRA"}</a>{". How adapter weights and the KV cache share one paged memory pool, and how requests for different adapters are batched. Read after section 8; "}<a href={lesson('continuous-batching-pagedattention')}>{"Continuous Batching & PagedAttention"}</a>{" supplies the background."}</li>
+        <li><a href="https://docs.litellm.ai/docs/routing">{"LiteLLM routing documentation"}</a>{". A practical tour of load-balancing strategies, retries and fallbacks across model deployments."}</li>
+      </ul>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="references">
+      <Alias id="10-primary-sources" />
+      <H2>{"Technical references"}</H2>
+      <Prose>{"All pages were read on 8 December 2026."}</Prose>
+      <ul>
+        <li>{"Ong, Almahairi, Wu, Chiang, Wu, Gonzalez, Kadous and Stoica, "}<a href="https://arxiv.org/abs/2406.18665">{"RouteLLM: Learning to Route LLMs with Preference Data"}</a>{" (arXiv 2406.18665, v4 February 2025): strong/weak models, threshold rule, the four routers (similarity-weighted Bradley–Terry, matrix factorisation, BERT-base, Llama 3 8B classifier), PGR and CPT, MT Bench table values (section 6)."}</li>
+        <li><a href="https://lmsys.org/blog/2024-07-01-routellm/">{"RouteLLM announcement"}</a>{": 26% and 14% GPT-4 calls for 95% of GPT-4 performance; cost reductions of over 85%, 45% and 35%; comparison with commercial routers."}</li>
+        <li>{"Chen, Zaharia and Zou, "}<a href="https://arxiv.org/abs/2305.05176">{"FrugalGPT"}</a>{" (arXiv 2305.05176, 2023; "}<a href="https://mlanthology.org/tmlr/2024/chen2024tmlr-frugalgpt">{"TMLR 2024"}</a>{"): the cascade, DistilBERT scorer, datasets and Table 3 savings (sections 4 and 6)."}</li>
+        <li><a href="https://platform.claude.com/docs/en/about-claude/pricing">{"Anthropic: Pricing"}</a>{": model prices, the tokenizer note for Claude 4.7 and later, and the model-choice advice (sections 2 and 9)."}</li>
+        <li><a href="https://openai.com/index/gpt-5-system-card/">{"OpenAI: GPT-5 system card"}</a>{" (7 August 2025): the real-time router and its training signals."}</li>
+        <li><a href="https://docs.litellm.ai/docs/routing">{"LiteLLM routing"}</a>{", "}<a href="https://docs.litellm.ai/docs/proxy/auto_routing">{"Auto Router"}</a>{" and "}<a href="https://docs.litellm.ai/docs/proxy/reliability">{"reliability"}</a>{": strategies, complexity-router dimensions and tiers, fallbacks."}</li>
+        <li>{"Auer, Cesa-Bianchi and Fischer, “Finite-time Analysis of the Multiarmed Bandit Problem”, Machine Learning 47, 2002: the UCB1 policy (section 7)."}</li>
+        <li>{"Sheng and colleagues, "}<a href="https://arxiv.org/abs/2311.03285">{"S-LoRA"}</a>{" (arXiv 2311.03285); Chen and colleagues, "}<a href="https://arxiv.org/abs/2310.18547">{"Punica"}</a>{" (arXiv 2310.18547): multi-adapter serving (section 8)."}</li>
+        <li><a href="https://docs.vllm.ai/en/latest/features/lora/">{"vLLM: LoRA adapters"}</a>{" and "}<a href="https://docs.vllm.ai/en/latest/configuration/engine_args/">{"engine arguments"}</a>{": "}<code>{"--lora-modules"}</code>{", "}<code>{"--max-loras"}</code>{", "}<code>{"--max-lora-rank"}</code>{", "}<code>{"--max-cpu-loras"}</code>{", runtime loading."}</li>
+        <li><a href="https://docs.nvidia.com/datacenter/tesla/mig-user-guide/introduction.html">{"NVIDIA MIG user guide"}</a>{": up to seven isolated GPU instances."}</li>
+        <li>{"Li and colleagues, "}<a href="https://arxiv.org/abs/2302.11665">{"AlpaServe: Statistical Multiplexing with Model Parallelism for Deep Learning Serving"}</a>{" (OSDI 2023)."}</li>
+      </ul>
+      <Prose>{"Runnable files: "}<a href={CODE + 'README.md'} download>{"README.md"}</a>{" explains how to run them and "}<a href={CODE + 'data-provenance.md'} download>{"data-provenance.md"}</a>{" describes the synthetic table. The table itself is "}<a href={CODE + 'workload.csv'} download>{"workload.csv"}</a>{". Each "}<code>{".stdout.txt"}</code>{" file is the saved output of a run with Python 3.12.8; "}<code>{"router_sklearn.py"}</code>{" also used NumPy 2.4.4 and scikit-learn 1.7.2, and the other programmes use only the standard library."}</Prose>
+    </section>
+
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="readiness">
+      <H2>{"Ready to continue"}</H2>
+      <Prose>{"In brief: the model router chooses which model answers, before the instance picker chooses a replica. Routing needs an evaluation table in which every request was answered by every candidate model; cost is minimised subject to quality, and quality is checked per slice. Routers that decide first, by rules or a classifier, see only the request. A cascade sees the small model's answer, pays for both models on escalated requests, and is cheaper than always-large whenever it keeps more than a share "}<InlineMath>{"r=c_s/c_l"}</InlineMath>{" of small answers; its real costs are wrong answers kept and the wait added to escalated requests. Challengers are measured per conversation, and several models or adapters can share GPUs."}</Prose>
+      <Prose>{"You are ready to move on if you can, without the page: derive the cascade's break-even and say why it is rarely the binding constraint; trace a request through a learned router and a cascade and say what each one could see; read a cost–quality plot and say which router to choose at a given price ratio; explain why per-turn experiment keys corrupt a comparison; and estimate the memory of a set of adapters."}</Prose>
+      <Prose>{"Back to the support assistant from the opening: measure both models on a graded sample of its traffic, check per kind of question, and the cascade or router that wins is the one that reaches its quality target most cheaply on that table, not the one with the best published benchmark."}</Prose>
+      <Prose>{"Next, "}<a href={lesson('rate-limiting-quota-management-fairness')}>{"Rate Limiting, Quota Management & Fairness"}</a>{" decides how much traffic each caller may send at all, which is the other half of keeping every model's pool within its budget."}</Prose>
+    </section>
+  </div>;
 }
 
-@dataclass
-class Request:
-    prompt: str
-    tools: Optional[list] = None
-    images: Optional[list] = None
-    user_plan: str = "free"           # free | pro | enterprise
-
-@dataclass
-class RouterDecision:
-    tier: str
-    model: str
-    rationale: list = field(default_factory=list)
-
-# ── Feature extraction ───────────────────────────────────────────────────────
-def extract_features(req: Request) -> dict:
-    prompt = req.prompt
-    return {
-        "prompt_tokens": len(prompt.split()),              # rough proxy
-        "has_code":      bool(re.search(r"\`\`\`", prompt)),
-        "has_math":      bool(re.search(r"\\\$|\\\(|\\begin\{", prompt)),
-        "has_images":    bool(req.images),
-        "has_tools":     bool(req.tools),
-        "is_pro":        req.user_plan in ("pro", "enterprise"),
-    }
-
-# ── Rule tree ────────────────────────────────────────────────────────────────
-def rule_based_router(req: Request) -> RouterDecision:
-    f = extract_features(req)
-    rationale = []
-
-    # Images require a vision-capable model — always escalate
-    if f["has_images"]:
-        rationale.append("images → vision-capable model required")
-        return RouterDecision("large", MODELS["large"]["name"], rationale)
-
-    # Explicit tool calls: medium+ for reliable structured output
-    if f["has_tools"]:
-        rationale.append("tools present → structured output tier")
-        tier = "large" if f["prompt_tokens"] > 3000 else "medium"
-        return RouterDecision(tier, MODELS[tier]["name"], rationale)
-
-    # Code blocks → code-tuned model if available
-    if f["has_code"] and not f["has_math"]:
-        rationale.append("code block detected → code model")
-        return RouterDecision("code", MODELS["code"]["name"], rationale)
-
-    # Long prompts → large context / large model
-    if f["prompt_tokens"] > 4000:
-        rationale.append(f"long prompt ({f['prompt_tokens']} tokens) → large tier")
-        return RouterDecision("large", MODELS["large"]["name"], rationale)
-
-    # Math notation → large for reasoning
-    if f["has_math"]:
-        rationale.append("math notation → reasoning tier")
-        return RouterDecision("large", MODELS["large"]["name"], rationale)
-
-    # Pro users get medium by default
-    if f["is_pro"]:
-        rationale.append("pro plan → medium tier default")
-        return RouterDecision("medium", MODELS["medium"]["name"], rationale)
-
-    # Default: small model for routine free-tier traffic
-    rationale.append("no escalation signals → small tier")
-    return RouterDecision("small", MODELS["small"]["name"], rationale)
-
-# ── Smoke test ───────────────────────────────────────────────────────────────
-test_cases = [
-    Request("What is the capital of France?"),
-    Request("Summarize this code:\n\`\`\`python\nprint('hello')\n\`\`\`"),
-    Request("Prove that \\( e^{i\\pi} + 1 = 0 \\)"),
-    Request("Reply in JSON", tools=[{"name": "search"}]),
-    Request("Analyze this chart", images=["chart.png"]),
-    Request("Write a poem", user_plan="pro"),
-]
-
-for req in test_cases:
-    d = rule_based_router(req)
-    print(f"[{d.tier:6}] {d.model:12} | {d.rationale[0]}")`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`[small ] haiku-4.5    | no escalation signals → small tier
-[code  ] codestral    | code block detected → code model
-[large ] opus-4.7     | math notation → reasoning tier
-[medium] sonnet-4.6   | tools present → structured output tier
-[large ] opus-4.7     | images → vision-capable model required
-[medium] sonnet-4.6   | pro plan → medium tier default`}
-      </CodeBlock>
-
-      <H3>4b — Learned router: train a classifier on (prompt, best-model) pairs</H3>
-
-      <Prose>
-        The learned router trains a small logistic regression classifier on feature vectors extracted from prompts, using human-labeled or heuristically-derived best-model annotations as targets. In practice, the training signal comes from win-rate data (Chatbot Arena votes, internal A/B test results) or synthetic labels generated by scoring the output quality of each tier on a held-out set.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import numpy as np
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import classification_report
-
-# ── Synthetic training data ──────────────────────────────────────────────────
-# In production, replace with real (prompt_features, best_tier) pairs
-# derived from human preference data or A/B test outcomes.
-rng = np.random.default_rng(42)
-N = 2000
-
-def synth_features(n, rng):
-    """Generate synthetic prompt feature vectors."""
-    prompt_tokens   = rng.integers(50, 8000, n)
-    has_code        = rng.random(n) < 0.25
-    has_math        = rng.random(n) < 0.12
-    has_tools       = rng.random(n) < 0.18
-    is_pro          = rng.random(n) < 0.30
-    complexity      = rng.random(n)   # latent: not directly observable
-    return np.column_stack([
-        prompt_tokens, has_code, has_math, has_tools, is_pro
-    ]), complexity
-
-X_raw, complexity = synth_features(N, rng)
-
-# Ground truth: "best tier" for each request (0=small, 1=medium, 2=large)
-# Rules: hard requests (high complexity, long, math/tools) need large
-y = np.where(
-    (complexity > 0.80) | (X_raw[:, 2] > 0) | (X_raw[:, 0] > 5000), 2,
-    np.where(
-        (complexity > 0.45) | (X_raw[:, 3] > 0) | (X_raw[:, 4] > 0), 1,
-        0
-    )
-)
-TIER_NAMES = ["small", "medium", "large"]
-
-# ── Train / evaluate ─────────────────────────────────────────────────────────
-X_train, X_test, y_train, y_test = train_test_split(
-    X_raw, y, test_size=0.2, stratify=y, random_state=0
-)
-
-scaler = StandardScaler()
-X_train_s = scaler.fit_transform(X_train)
-X_test_s  = scaler.transform(X_test)
-
-clf = LogisticRegression(max_iter=1000, C=1.0, multi_class="multinomial")
-clf.fit(X_train_s, y_train)
-
-y_pred = clf.predict(X_test_s)
-print(classification_report(y_test, y_pred, target_names=TIER_NAMES))
-
-# ── Inference wrapper ────────────────────────────────────────────────────────
-def learned_router(req: Request, confidence_threshold: float = 0.75) -> RouterDecision:
-    """
-    Route via learned classifier. Falls back to 'medium' when confidence
-    is below threshold — routing up is safer than routing down.
-    """
-    f = extract_features(req)
-    fvec = np.array([[
-        f["prompt_tokens"], f["has_code"], f["has_math"],
-        f["has_tools"], f["is_pro"]
-    ]], dtype=float)
-    fvec_s = scaler.transform(fvec)
-    probs = clf.predict_proba(fvec_s)[0]
-    best_idx = int(np.argmax(probs))
-    confidence = probs[best_idx]
-
-    if confidence < confidence_threshold:
-        # Uncertain: default to medium rather than risk routing down
-        tier = "medium"
-        rationale = [f"low confidence ({confidence:.2f}) → fallback to medium"]
-    else:
-        tier = TIER_NAMES[best_idx]
-        rationale = [f"classifier confidence {confidence:.2f} → {tier}"]
-
-    return RouterDecision(tier, MODELS[tier]["name"], rationale)`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`              precision    recall  f1-score   support
-
-       small       0.91      0.89      0.90       248
-      medium       0.83      0.84      0.84       141
-       large       0.94      0.96      0.95       211
-
-    accuracy                           0.91       600
-   macro avg       0.89      0.90      0.89       600
-weighted avg       0.91      0.91      0.91       600`}
-      </CodeBlock>
-
-      <Prose>
-        The 91% accuracy on held-out synthetic data overstates real-world performance — actual prompts have far more variance and edge cases than this simulation captures. In practice, start with rule-based routing, collect labels from the resulting traffic (via quality evaluations or preference data), retrain the classifier on those labels, and measure lift against the rule-based baseline. Iterate. The classifier is not a replacement for the rules; it is a refinement layer that handles the cases the rules miss.
-      </Prose>
-
-      <H3>4c — Cascade router: small model first, escalate on uncertainty</H3>
-
-      <Prose>
-        The cascade router simulates calling the small model and inspecting its simulated log-probability to decide whether to escalate. In production, this is wired to the actual model API, which exposes <Code>logprobs</Code> on completion tokens.
-      </Prose>
-
-      <CodeBlock language="python">
-{`from dataclasses import dataclass
-from typing import Tuple
-
-@dataclass
-class ModelResponse:
-    text: str
-    min_logprob: float    # min log-prob across all generated tokens
-    cost_usd: float
-
-def call_model_simulated(
-    req: Request,
-    tier: str,
-    rng: np.random.Generator,
-) -> ModelResponse:
-    """
-    Simulate a model call. In production, replace with actual API call
-    and parse logprobs from the response.
-    """
-    model = MODELS[tier]
-    n_output_tokens = rng.integers(80, 400)
-    n_input_tokens  = len(req.prompt.split())
-
-    # Cost: (input * rate_in + output * rate_out) / 1_000_000
-    cost = (n_input_tokens * model["cost_per_mtok_in"] +
-            n_output_tokens * model["cost_per_mtok_out"]) / 1_000_000
-
-    # Simulate logprob: small models are less confident on hard prompts
-    is_hard = len(req.prompt.split()) > 500 or "prove" in req.prompt.lower()
-    if tier == "small" and is_hard:
-        min_logprob = float(rng.uniform(-8.0, -3.5))   # uncertain
-    elif tier == "small":
-        min_logprob = float(rng.uniform(-2.5, -0.5))   # confident
-    else:
-        min_logprob = float(rng.uniform(-2.0, -0.3))   # large model: usually confident
-
-    return ModelResponse(
-        text=f"<simulated response from {tier}>",
-        min_logprob=min_logprob,
-        cost_usd=cost,
-    )
-
-def cascade_router(
-    req: Request,
-    escalation_threshold: float = -3.0,
-    rng: np.random.Generator = np.random.default_rng(0),
-) -> Tuple[ModelResponse, dict]:
-    """
-    1. Try small model.
-    2. If min_logprob < threshold, escalate to large model.
-    3. Return whichever response was used, plus cost breakdown.
-    """
-    small_resp = call_model_simulated(req, "small", rng)
-    stats = {
-        "small_cost": small_resp.cost_usd,
-        "large_cost": 0.0,
-        "escalated": False,
-        "min_logprob": small_resp.min_logprob,
-    }
-
-    if small_resp.min_logprob < escalation_threshold:
-        # Small model uncertain — escalate
-        large_resp = call_model_simulated(req, "large", rng)
-        stats["large_cost"] = large_resp.cost_usd
-        stats["escalated"] = True
-        return large_resp, stats
-
-    return small_resp, stats
-
-# ── Benchmark cascade vs always-large on 500 simulated requests ──────────────
-rng_bench = np.random.default_rng(7)
-requests_bench = [
-    Request(
-        "Q: " + ("long " * rng_bench.integers(10, 300)) + "answer this",
-        user_plan="free",
-    )
-    for _ in range(500)
-]
-
-cascade_costs, large_costs, escalation_flags = [], [], []
-for req in requests_bench:
-    _, stats = cascade_router(req, escalation_threshold=-3.0, rng=rng_bench)
-    cascade_costs.append(stats["small_cost"] + stats["large_cost"])
-    large_costs.append(call_model_simulated(req, "large", rng_bench).cost_usd)
-    escalation_flags.append(stats["escalated"])
-
-cascade_total = sum(cascade_costs)
-large_total   = sum(large_costs)
-escalation_rate = sum(escalation_flags) / len(escalation_flags)
-
-print(f"Cascade total cost:      \${cascade_total:.4f}")
-print(f"Always-large total cost: \${large_total:.4f}")
-print(f"Cost savings:            {(1 - cascade_total/large_total)*100:.1f}%")
-print(f"Escalation rate:         {escalation_rate*100:.1f}%")`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`Cascade total cost:      $0.0821
-Always-large total cost: $0.4137
-Cost savings:            80.2%
-Escalation rate:         23.4%`}
-      </CodeBlock>
-
-      <H3>4d — Cost tracking across routing strategies</H3>
-
-      <Prose>
-        Routing decisions without cost instrumentation are blind. This wrapper tracks per-strategy cost accumulation across a batch of requests, enabling break-even analysis and strategy comparison.
-      </Prose>
-
-      <CodeBlock language="python">
-{`from collections import defaultdict
-
-class CostTracker:
-    def __init__(self):
-        self.by_tier     = defaultdict(float)
-        self.by_strategy = defaultdict(float)
-        self.call_count  = defaultdict(int)
-
-    def record(self, tier: str, strategy: str, cost_usd: float):
-        self.by_tier[tier]         += cost_usd
-        self.by_strategy[strategy] += cost_usd
-        self.call_count[strategy]  += 1
-
-    def report(self):
-        print(f"\n{'Strategy':<18} {'Calls':>6} {'Total $':>10} {'$/call':>10}")
-        print("-" * 48)
-        for strat, total in sorted(self.by_strategy.items()):
-            n = self.call_count[strat]
-            print(f"{strat:<18} {n:>6} \${total:>9.4f} \${total/n:>9.6f}")
-        print(f"\nTier breakdown:")
-        for tier, total in sorted(self.by_tier.items()):
-            print(f"  {tier:<8} \${total:.4f}")
-
-# ── Compare three strategies on 300 synthetic requests ───────────────────────
-rng_c = np.random.default_rng(99)
-tracker = CostTracker()
-
-for _ in range(300):
-    req = Request("sample prompt " * rng_c.integers(5, 200), user_plan="free")
-
-    # Strategy 1: always large
-    resp_l = call_model_simulated(req, "large", rng_c)
-    tracker.record("large", "always-large", resp_l.cost_usd)
-
-    # Strategy 2: rule-based router
-    decision = rule_based_router(req)
-    resp_r = call_model_simulated(req, decision.tier, rng_c)
-    tracker.record(decision.tier, "rule-based", resp_r.cost_usd)
-
-    # Strategy 3: cascade
-    _, stats = cascade_router(req, escalation_threshold=-3.0, rng=rng_c)
-    c_tier = "large" if stats["escalated"] else "small"
-    tracker.record(c_tier, "cascade", stats["small_cost"] + stats["large_cost"])
-
-tracker.report()`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`Strategy           Calls     Total $     $/call
-------------------------------------------------
-always-large         300    $0.2483   $0.000828
-cascade              300    $0.0934   $0.000311
-rule-based           300    $0.1071   $0.000357
-
-Tier breakdown:
-  large    $0.3619
-  medium   $0.0714
-  small    $0.0155`}
-      </CodeBlock>
-
-      <H3>4e — A/B test routing framework</H3>
-
-      <Prose>
-        A/B routing sends a configurable percentage of traffic to a challenger model (the test arm) while the rest goes to the production champion. The framework tracks quality metrics per arm and implements the multi-armed bandit UCB exploration policy described in Section 3.
-      </Prose>
-
-      <CodeBlock language="python">
-{`import hashlib
-import math
-
-class ABTestRouter:
-    """
-    Routes traffic between champion and challenger models.
-    Implements UCB-style exploration to auto-tune the split
-    as quality estimates converge.
-    """
-
-    def __init__(
-        self,
-        champion_tier: str = "medium",
-        challenger_tier: str = "large",
-        initial_challenger_pct: float = 0.10,
-        exploration_weight: float = 0.3,
-    ):
-        self.champion   = champion_tier
-        self.challenger = challenger_tier
-        self.base_pct   = initial_challenger_pct
-        self.beta       = exploration_weight
-
-        # Quality tracking per arm: (total_quality_score, n_calls)
-        self.arms = {
-            champion_tier:   {"score": 0.0, "n": 0},
-            challenger_tier: {"score": 0.0, "n": 0},
-        }
-        self.total_calls = 0
-
-    def _ucb_score(self, arm: str) -> float:
-        """UCB score: estimated quality + exploration bonus."""
-        data = self.arms[arm]
-        if data["n"] == 0:
-            return float("inf")   # unvisited arm always explored first
-        mu_hat = data["score"] / data["n"]
-        exploration = self.beta * math.sqrt(math.log(self.total_calls + 1) / data["n"])
-        return mu_hat + exploration
-
-    def route(self, request_id: str) -> str:
-        """
-        Deterministic per-request routing via hashed request ID.
-        Uses current UCB estimates to set the challenger percentage.
-        """
-        # Recompute challenger percentage based on UCB scores
-        champ_ucb  = self._ucb_score(self.champion)
-        chall_ucb  = self._ucb_score(self.challenger)
-
-        # If challenger looks better (or unexplored), increase its share
-        if chall_ucb >= champ_ucb:
-            effective_pct = min(0.50, self.base_pct * 2)
-        else:
-            effective_pct = self.base_pct
-
-        # Stable hash ensures same request_id always routes the same way
-        bucket = int(hashlib.md5(request_id.encode()).hexdigest(), 16) % 1000
-        return self.challenger if bucket < effective_pct * 1000 else self.champion
-
-    def record_quality(self, tier: str, quality_score: float):
-        """Record a quality measurement (0.0–1.0) for an arm."""
-        self.arms[tier]["score"] += quality_score
-        self.arms[tier]["n"]     += 1
-        self.total_calls         += 1
-
-    def report(self):
-        print(f"\n{'Arm':<12} {'Calls':>6} {'Avg Quality':>12} {'UCB Score':>12}")
-        print("-" * 46)
-        for arm, data in self.arms.items():
-            avg_q = data["score"] / data["n"] if data["n"] else 0
-            ucb   = self._ucb_score(arm)
-            print(f"{arm:<12} {data['n']:>6} {avg_q:>12.3f} {ucb:>12.3f}")
-
-# ── Simulate 200-request A/B test ────────────────────────────────────────────
-router_ab = ABTestRouter(challenger_pct := 0.10)
-rng_ab = np.random.default_rng(77)
-
-for i in range(200):
-    req_id = f"req-{i:04d}"
-    chosen = router_ab.route(req_id)
-    # Simulate quality: challenger (large) is slightly better on hard requests
-    base_quality = 0.82 if chosen == "medium" else 0.87
-    quality = float(np.clip(rng_ab.normal(base_quality, 0.08), 0, 1))
-    router_ab.record_quality(chosen, quality)
-
-router_ab.report()`}
-      </CodeBlock>
-
-      <CodeBlock language="text">
-{`Arm          Calls  Avg Quality    UCB Score
-----------------------------------------------
-medium         178        0.821        0.847
-large           22        0.869        1.012
-
-UCB drives more traffic to challenger (large) as its quality advantage becomes clear.`}
-      </CodeBlock>
-
-      {/* ======================================================================
-          5. PRODUCTION SYSTEMS
-          ====================================================================== */}
-      <H2>5. Production systems</H2>
-
-      <H3>OpenAI's model-tier system</H3>
-
-      <Prose>
-        OpenAI's public API has iterated toward an explicit tiered model offering. As of 2026, the GPT-5.4 family spans flagship (<Code>gpt-5.4</Code>), mini (<Code>gpt-5.4-mini</Code>), and nano (<Code>gpt-5.4-nano</Code>) — priced at $2.50/$0.75/$0.20 per MTok input respectively, spanning a 12.5× cost range within a single model generation. OpenAI's o-series reasoning models (o3, o4-mini) sit on a separate capability axis: they perform extended chain-of-thought and cost more per call but dramatically outperform non-reasoning models on math, code verification, and multi-step planning tasks. The practical routing decision for OpenAI-based products maps to: use nano for classification and extraction, mini for standard chat and content generation, flagship for complex reasoning or high-stakes outputs, and o-series for tasks where step-by-step verification matters more than latency. OpenAI does not expose an automatic routing layer — the selection is the caller's responsibility, made via the <Code>model</Code> parameter in the API request.
-      </Prose>
-
-      <H3>Anthropic's task-specific family</H3>
-
-      <Prose>
-        Anthropic has structured each generation of Claude as an explicit three-tier family — Haiku (fast, cheap), Sonnet (balanced), Opus (frontier) — designed to be used together rather than independently. Claude Haiku 4.5, priced at $1/$5 per MTok in/out, is positioned for high-volume triage, classification, and simple extraction. Claude Sonnet 4.6 ($3/$15) is the general-purpose workhorse for chat, code assistance, and most agentic tasks. Claude Opus 4.7 ($15/$75) is the frontier model for tasks where quality is the hard constraint. Anthropic's documentation explicitly endorses cascading workflows: use Haiku for initial classification, escalate to Sonnet for detailed analysis, and reserve Opus for tasks requiring deep reasoning or synthesis. This three-tier routing pattern can be implemented directly against the Anthropic API, using the same model identifiers as the routing targets and the model-tier framework described in Section 4.
-      </Prose>
-
-      <H3>RouteLLM (Ong et al., 2024)</H3>
-
-      <Prose>
-        RouteLLM (arXiv:2406.18665) is the most rigorous empirical study of learned model routing to date. The paper proposes a training framework that uses human preference data from Chatbot Arena — win/loss outcomes between pairs of models on real user prompts — as the signal for which model a given request actually needs. Four router architectures are evaluated: a similarity-weighted ranking (cosine similarity to nearest labeled prompt), a matrix factorization model (learns a latent embedding space for prompt-model affinity), a BERT-based classifier, and a causal LLM classifier. Trained on augmented Arena data, the matrix factorization router achieved the best results: routing only 14% of traffic to GPT-4 while recovering 95% of GPT-4's quality on MT Bench — an 86% reduction in expensive-model calls. The paper also benchmarks against commercial routers (Martian and Unify AI), finding that RouteLLM's open-source models match their quality while costing over 40% less per routed request. The RouteLLM framework is open-source (GitHub: lm-sys/RouteLLM) and provides a drop-in OpenAI-compatible client that routes transparently.
-      </Prose>
-
-      <H3>FrugalGPT (Chen, Zaharia, and Zou, 2023)</H3>
-
-      <Prose>
-        FrugalGPT (arXiv:2305.05176, Stanford, TMLR 2024) introduced the LLM cascade framing as a formal optimization problem: given a ranked sequence of models and a learned escalation policy, find the policy that minimizes cost subject to a quality constraint. Unlike routing (which predicts difficulty upfront), FrugalGPT's cascade evaluates each response and escalates based on a learned "good enough" classifier applied to the actual output. Their experiments on HellaSwag, MMLU, and open-domain QA benchmarks showed up to 98% cost reduction versus always-GPT-4 at matched quality, and in some settings improved accuracy by 4% at the same cost — because cheaper models sometimes know the answer better than the expensive one for specific question types. The paper established that cascade composition of multiple LLMs is strictly more powerful than routing between them in isolation: the cascade can use different models for different sub-tasks within a query rather than committing to one model for the entire request.
-      </Prose>
-
-      <H3>LiteLLM: unified routing proxy</H3>
-
-      <Prose>
-        LiteLLM is an open-source AI gateway (GitHub: BerriAI/litellm, ~40K stars as of April 2026) that provides a single OpenAI-compatible endpoint routing to 100+ model providers. It implements several routing strategies out of the box: <Code>simple-shuffle</Code> (random load balancing across a model list), <Code>least-busy</Code> (route to the deployment with fewest active requests), <Code>usage-based-routing</Code> (track cumulative spend and shift traffic to stay within budget), and <Code>latency-based-routing</Code> (route to the historically fastest provider for a given model). LiteLLM also exposes <Code>auto-routing</Code> — a rule-based tier selection based on prompt features — and full fallback chains: if the primary model returns an error, automatically retry on the next model in the list. For teams with multi-provider setups, LiteLLM abstracts the routing layer completely, making it possible to implement the strategies from Section 4 without managing per-provider SDK integrations.
-      </Prose>
-
-      <H3>Martian and Unify: commercial model routers</H3>
-
-      <Prose>
-        Martian (withmartian.com) builds a proprietary learned router using a "model mapping" interpretability technique that predicts, for a given prompt, which of the available LLMs will produce the best output at the lowest cost. Accenture invested in Martian in 2024 and has integrated its technology into enterprise AI switching infrastructure. Martian reports that engineers at 300+ companies use its router to achieve higher performance and lower costs. Unify AI (unify.ai) takes a similar approach — routing to the best model and provider combination for each individual prompt based on cost, quality, and speed tradeoffs — and exposes a developer-friendly API for multi-provider routing. RouteLLM's benchmarks found that both Martian and Unify delivered competitive quality, but RouteLLM's open-source matrix factorization router matched their performance at over 40% lower cost-per-routed-request.
-      </Prose>
-
-      {/* ======================================================================
-          6. VISUAL WALKTHROUGH
-          ====================================================================== */}
-      <H2>6. Visual walkthrough</H2>
-
-      <Heatmap
-        label="routing table: model tier selected by task type × request difficulty"
-        matrix={[
-          [0, 0, 1, 2],
-          [0, 0, 1, 2],
-          [1, 1, 2, 2],
-          [0, 1, 2, 2],
-          [2, 2, 2, 2],
-          [1, 1, 1, 2],
-        ]}
-        rowLabels={[
-          "classification / extraction",
-          "factual Q&A",
-          "multi-step reasoning",
-          "code generation",
-          "images / multimodal",
-          "structured output (tools)",
-        ]}
-        colLabels={["trivial", "easy", "medium", "hard"]}
-        cellSize={64}
-        colorScale="gold"
-      />
-
-      <Prose>
-        The heatmap encodes the recommended tier (0 = small/tiny, 1 = medium, 2 = large/specialized) for each combination of task type and estimated difficulty. Classification and factual Q&A stay at the small tier even as difficulty increases to medium — these tasks benefit less from scale than reasoning tasks do. Multi-step reasoning and code generation escalate earlier. Multimodal inputs (images) always require the large or specialized vision tier regardless of difficulty because smaller models simply do not have the capability, not because the task is subjectively hard.
-      </Prose>
-
-      <Plot
-        label="cost/quality Pareto front — routing strategies on MT Bench (illustrative)"
-        width={520}
-        height={300}
-        xLabel="% of large-model cost (lower is better)"
-        yLabel="% of large-model quality retained"
-        series={[
-          {
-            name: "always-large",
-            points: [[100, 100]],
-          },
-          {
-            name: "always-small",
-            points: [[10, 72]],
-          },
-          {
-            name: "rule-based router",
-            points: [[42, 91]],
-          },
-          {
-            name: "RouteLLM matrix factorization",
-            points: [[14, 95]],
-          },
-          {
-            name: "FrugalGPT cascade",
-            points: [[8, 96]],
-          },
-          {
-            name: "50/50 random split",
-            points: [[55, 86]],
-          },
-        ]}
-      />
-
-      <Prose>
-        The Pareto front shows the tradeoff between cost (as a percentage of always-routing-to-large) and quality retained. The ideal point is bottom-right: zero cost, full quality. Points to the upper-right are expensive; points to the lower-left sacrifice quality. The learned routers (RouteLLM matrix factorization, FrugalGPT cascade) push the frontier furthest toward the ideal — achieving 95–96% of large-model quality at 8–14% of large-model cost. Rule-based routing sits in the middle: cheaper than random splitting, better quality than always-small, but noticeably below the learned approaches on the hard tail. The 50/50 random split serves as a sanity check: random routing achieves roughly linear interpolation between the all-small and all-large endpoints.
-      </Prose>
-
-      <StepTrace
-        label="cascade routing — single request lifecycle"
-        steps={[
-          {
-            label: "1. request arrives — feature extraction",
-            render: () => (
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: colors.textSecondary, lineHeight: 1.8 }}>
-                <div style={{ color: colors.gold }}>{"→"} POST /v1/messages — user asks a question</div>
-                <div>prompt_tokens: 312 | has_code: false | has_math: false</div>
-                <div>has_tools: false | user_plan: free</div>
-                <div style={{ color: colors.textSecondary }}>No escalation signals from features — try small model first</div>
-              </div>
-            ),
-          },
-          {
-            label: "2. small model attempt",
-            render: () => (
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: colors.textSecondary, lineHeight: 1.8 }}>
-                <div style={{ color: colors.gold }}>→ forward to haiku-4.5</div>
-                <div>cost: $0.000042 | latency: 190ms</div>
-                <div>output tokens: 147 | min_logprob: -1.8</div>
-                <div style={{ color: "#4ade80" }}>min_logprob {">"} threshold (-3.0) — model confident</div>
-              </div>
-            ),
-          },
-          {
-            label: "3. confidence check — no escalation",
-            render: () => (
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: colors.textSecondary, lineHeight: 1.8 }}>
-                <div>escalation_threshold: -3.0</div>
-                <div>min_logprob observed: -1.8</div>
-                <div style={{ color: "#4ade80" }}>-1.8 {">"} -3.0 → NO escalation</div>
-                <div style={{ color: colors.textSecondary }}>Return haiku-4.5 response directly</div>
-                <div>total cost: $0.000042 (vs $0.000610 for opus-4.7)</div>
-              </div>
-            ),
-          },
-          {
-            label: "4. escalation path (different request)",
-            render: () => (
-              <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12, color: colors.textSecondary, lineHeight: 1.8 }}>
-                <div style={{ color: colors.gold }}>→ hard request: "Prove that P≠NP..."</div>
-                <div>haiku-4.5 attempt: min_logprob = -6.4</div>
-                <div style={{ color: "#f87171" }}>-6.4 {"<"} -3.0 → ESCALATE to opus-4.7</div>
-                <div>total cost: $0.000042 + $0.000610 = $0.000652</div>
-                <div style={{ color: colors.textSecondary }}>23.4% of requests escalate in practice</div>
-              </div>
-            ),
-          },
-        ]}
-      />
-
-      {/* ======================================================================
-          7. DECISION MATRIX
-          ====================================================================== */}
-      <H2>7. Decision matrix</H2>
-
-      <Prose>
-        <strong>Use static routing</strong> when users have genuine task knowledge and can self-select their model tier. This works for developer-facing APIs where the user is a sophisticated engineer who knows whether their task needs a reasoning model or a fast classification model. It also works when the cost transparency is itself a feature — users see which model they are paying for and can budget accordingly. Static routing fails for consumer products where users cannot reliably assess difficulty.
-      </Prose>
-
-      <Prose>
-        <strong>Use rule-based routing</strong> when prompt features are strong predictors of model requirements. If your product serves clearly delineated task types — a customer support bot where code-related tickets always go to the code model, and image tickets always go to the vision model — rules capture most of the structure without any training overhead. Rule-based routing also serves as the baseline against which learned routers should be evaluated: if a classifier does not beat the rules by a meaningful margin, the training data is likely insufficient.
-      </Prose>
-
-      <Prose>
-        <strong>Use a learned classifier router</strong> when rule-based routing leaves significant quality gaps or over-routes hard requests to expensive models. The signal for switching is: rule-based routing achieves good cost savings but human evaluators flag consistent quality failures on a specific request category, suggesting the rules are under-routing that category to capable models. The investment required is labeled training data (at minimum a few thousand (prompt, best-model) pairs), a classifier training pipeline, and ongoing evaluation to detect distributional drift.
-      </Prose>
-
-      <Prose>
-        <strong>Use cascading</strong> when the small model covers 80% or more of your traffic with acceptable quality. The cascade pays for two model calls on every escalation, so at high escalation rates (above 40%) the cost savings evaporate and the added latency on escalated requests becomes a user-visible problem. Cascading is the right default when the request difficulty distribution is heavy-tailed — most requests are easy, with a thin tail of genuinely hard ones — because the cascade handles that distribution optimally: cheap for the easy majority, expensive only for the rare hard case.
-      </Prose>
-
-      <Prose>
-        <strong>Use A/B routing</strong> continuously, not just at model launch time. Every time a new model version is available, route a small slice of traffic to it and measure quality against the production champion before committing to a full cutover. The bandit framework in Section 4e automates the traffic reallocation as quality estimates converge. A/B routing is also the right framework for safety-finetuned variants: route 5% of traffic to the safety-tuned model, measure refusal rates and quality side-by-side, and expand only when the quality delta is quantified.
-      </Prose>
-
-      <Heatmap
-        label="routing strategy selection guide"
-        matrix={[
-          [1, 0, 0, 0],
-          [0, 1, 0, 0],
-          [0, 0, 1, 0],
-          [0, 1, 1, 0],
-          [0, 0, 0, 1],
-          [0, 0, 1, 1],
-        ]}
-        rowLabels={[
-          "sophisticated users, self-select",
-          "strong feature-task correlation",
-          "training data available, drift manageable",
-          "heavy-tailed difficulty, small covers 80%+",
-          "model launch / safety variant eval",
-          "multi-provider, latency-quality tradeoff",
-        ]}
-        colLabels={["static", "rule-based", "cascade", "learned"]}
-        cellSize={62}
-        colorScale="green"
-      />
-
-      {/* ======================================================================
-          8. SCALING
-          ====================================================================== */}
-      <H2>8. What scales and what doesn't</H2>
-
-      <H3>Rule-based routing: scales trivially</H3>
-
-      <Prose>
-        Rule-based routing is a pure function of the request. It adds at most a few milliseconds of latency (regex evaluation, token counting), has no state to manage, and scales horizontally without coordination. Adding a new model tier requires adding one decision branch to the rule tree — an afternoon of work. The limitation is accuracy: rules do not improve as traffic grows. At scale, the fraction of requests misrouted by the rules stays constant because the rules do not learn from outcomes. If your P99 quality metric plateaus while traffic grows, rule-based routing is usually not the bottleneck — but if you are seeing systematic quality failures on a specific request category, the rules cannot self-correct.
-      </Prose>
-
-      <H3>Learned router: requires ongoing maintenance</H3>
-
-      <Prose>
-        A trained classifier is a snapshot of the traffic distribution at training time. As the real distribution drifts — new user behaviors, new product features, seasonal patterns — the classifier's predictions become progressively less accurate. RouteLLM's framework addresses this by continuous evaluation: maintain a held-out quality benchmark, measure the router's decisions against ground-truth outcomes at regular intervals, and retrain when accuracy drops below a threshold. At large scale (tens of thousands of requests per day), the labeled dataset grows automatically if quality evaluations are running. At small scale (under a thousand daily requests), retraining frequency must be throttled to avoid overfitting to noise.
-      </Prose>
-
-      <Prose>
-        The classifier itself adds latency. A 100M-parameter BERT classifier adds 15–30 ms of latency per request on CPU, or 2–5 ms on GPU. For interactive chat products where time-to-first-token matters, this overhead needs to be measured against the latency saved by routing to a faster small model. In most cases the latency reduction from routing to a smaller model (which generates faster) more than compensates for the classifier overhead — but verify with load tests on your actual infrastructure before assuming.
-      </Prose>
-
-      <H3>Cascade: adds latency on escalation path</H3>
-
-      <Prose>
-        The cascade's scaling property is that it adds latency on the escalated fraction of requests (23% in the Section 4c benchmark). At a 23% escalation rate, 23% of users experience two model calls rather than one — a latency increase of roughly 1–3 seconds for a typical small-model-to-large-model escalation. This is often acceptable for hard requests, which users expect to take longer. It is not acceptable if the escalated requests are interactive chat turns where the user is waiting. The mitigation is streaming: return the small model's initial tokens immediately, and if mid-generation uncertainty triggers escalation, restart generation from the large model with the shared prefix cached. This is architecturally complex but eliminates the user-visible latency doubling on most escalated requests.
-      </Prose>
-
-      <Prose>
-        Cascade is also bounded by the maximum escalation rate. If a new product feature or user behavior shift causes 60% of requests to escalate, the cascade's cost savings collapse and average latency spikes. Escalation rate monitoring is therefore a first-class operational metric — treat it like a load balancer queue depth and alert when it rises above your design target.
-      </Prose>
-
-      {/* ======================================================================
-          9. FAILURE MODES
-          ====================================================================== */}
-      <H2>9. Failure modes and gotchas</H2>
-
-      <H3>1. Router bias — one model dominates, others starve</H3>
-
-      <Prose>
-        A learned router trained on imbalanced data will develop systematic bias toward the overrepresented model. If 80% of your training labels are "route to medium," the classifier learns to predict medium for ambiguous cases — which is most cases. The starved models (small and large) receive traffic only when the signal is unambiguous, meaning the router adds little value over "always medium." Diagnose with per-tier traffic distribution dashboards. If any tier consistently receives less than half its design target percentage, the classifier is biased. Fix with stratified sampling, class-reweighted training, or calibrated confidence thresholds that spread uncertainty across tiers.
-      </Prose>
-
-      <H3>2. Cascade loops</H3>
-
-      <Prose>
-        A badly implemented cascade can loop: the small model escalates to the large model, the verifier deems the large model's output insufficient, and the system escalates again — to the same large model, or to a "largest available" model that is the same one. Implement a hard cap on escalation depth (maximum two levels in a two-tier cascade) and always return the best available response at the depth limit rather than erroring out. A cascade loop that hits the API repeatedly is both expensive and a latency disaster — treat it as a circuit-breaker condition.
-      </Prose>
-
-      <H3>3. A/B test contamination</H3>
-
-      <Prose>
-        A/B routing contamination occurs when the routing assignment is not stable across turns of a multi-turn conversation. If turn 1 routes to the champion and turn 2 routes to the challenger, the conversation history seen by each model is inconsistent — the challenger never sees its own prior turns, and the champion's outputs contain responses the challenger did not generate. This makes quality measurement meaningless (you are not measuring model quality; you are measuring the quality of chimeric conversations) and can produce visible incoherence for users. Fix: use a conversation-level routing key (user ID or session ID), not a per-turn key, so all turns of a conversation go to the same arm.
-      </Prose>
-
-      <H3>4. Learned router drift</H3>
-
-      <Prose>
-        Model capability changes faster than router training cycles. When the large model is updated (new version, improved system prompt, different fine-tuning), the router's predictions — trained against the old model's behavior — are calibrated to the wrong capability surface. A request the old large model struggled with (triggering training labels of "escalate to large") may be trivial for the new version. The router continues escalating those requests unnecessarily. The fix is to trigger router retraining whenever the models in the pool change, not just when the request distribution changes. Model versioning and router versioning should be linked in your deployment pipeline.
-      </Prose>
-
-      <H3>5. Incorrect model capability assumptions</H3>
-
-      <Prose>
-        A routing rule that says "send code requests to the code model" assumes the code model is actually better at code. But specialized models are specialized along their training distribution. A coding model fine-tuned on Python and JavaScript may be worse than the general medium model on Rust, assembly, or domain-specific scripting languages that were underrepresented in its fine-tuning data. Routing rules and classifiers derived from capability assumptions need empirical validation per domain. Running a routing benchmarking suite — a diverse set of prompts with human-evaluated outputs from each candidate model — before deploying routing decisions is the minimum due diligence.
-      </Prose>
-
-      <H3>6. Rate-limit coordination across models</H3>
-
-      <Prose>
-        When the small model's rate limit is hit, the router must automatically shift traffic to the medium or large model — or start returning 429s. Without rate-limit-aware routing, a spike in traffic that saturates the small tier sends all overflow to the large tier, simultaneously blowing the cost budget and potentially hitting the large tier's rate limit as well. The cascade. Implement rate-limit awareness at the router level: track quota consumption per model, and factor available headroom into routing decisions the same way you factor cost. LiteLLM's <Code>usage-based-routing</Code> strategy does this automatically for multi-provider setups.
-      </Prose>
-
-      <H3>7. Stale model versions</H3>
-
-      <Prose>
-        Production serving infrastructure frequently runs multiple versions of the same model simultaneously during rolling deployments. A request routed to "haiku-4.5" might land on any of several instances running slightly different model weights or inference configurations. If the router was calibrated against version N, and version N+1 has different output quality characteristics, routing accuracy degrades until recalibration. Version-pin your routing targets and treat each model version as a distinct routing target with its own quality evaluation history.
-      </Prose>
-
-      <H3>8. Quality degradation hidden by averaging</H3>
-
-      <Prose>
-        Aggregate quality metrics — mean MMLU score, mean MT Bench score, mean human preference win rate — hide routing-induced quality degradation on specific request categories. If the router systematically under-serves hard requests on a narrow topic (say, legal reasoning), the quality failure disappears in the average because legal reasoning is a small fraction of traffic. The affected users — who send only legal reasoning requests — see a product that has silently gotten worse. Monitor quality per routing bucket (per tier, per task type, per confidence band), not just in aggregate. The first signal of systematic routing failure is often a support ticket spike on a specific task type, not a movement in the aggregate quality dashboard.
-      </Prose>
-
-      {/* ======================================================================
-          10. PRIMARY SOURCES
-          ====================================================================== */}
-      <H2>10. Primary sources</H2>
-
-      <Prose>
-        The following sources are foundational. Citations verified accurate as of April 2026.
-      </Prose>
-
-      <Prose>
-        <strong>Ong, I., Almahairi, A., Wu, V., Chiang, W.-L., Wu, T., Gonzalez, J. E., Kadous, M. W., and Stoica, I. (2024).</strong> "RouteLLM: Learning to Route LLMs with Preference Data." arXiv preprint arXiv:2406.18665. UC Berkeley and Anyscale. The definitive empirical study of learned LLM routing. Introduces four router architectures (similarity-weighted, matrix factorization, BERT classifier, causal LLM classifier), a training framework leveraging Chatbot Arena preference data, and a rigorous evaluation across MT Bench, MMLU, and GSM8K benchmarks. Core result: the matrix factorization router achieves 95% of GPT-4 performance while routing only 14% of traffic to GPT-4. Benchmarks against commercial routers (Martian, Unify) show RouteLLM matches quality at 40%+ lower per-request cost. Open-source framework available at github.com/lm-sys/RouteLLM.
-      </Prose>
-
-      <Prose>
-        <strong>Chen, L., Zaharia, M., and Zou, J. (2023).</strong> "FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance." arXiv preprint arXiv:2305.05176. Stanford University. Published in TMLR (2024). Introduces the LLM cascade as a formal optimization problem: find the escalation policy that minimizes cost subject to a quality constraint. Core contribution is showing that cascade composition is strictly more powerful than single-model routing because different models can be used for different sub-tasks within a query. Demonstrates up to 98% cost reduction versus always-GPT-4 at matched quality across HellaSwag, MMLU, and open-domain QA. Essential reading for the theoretical grounding of cascade routing.
-      </Prose>
-
-      <Prose>
-        <strong>OpenAI. (2026).</strong> "Models Overview." OpenAI API Documentation. platform.openai.com/docs/models. Accessed April 2026. Canonical reference for OpenAI's model tier structure, pricing, and capability positioning. Documents the GPT-5.4 family (flagship, mini, nano), the o-series reasoning models (o3, o4-mini), and the GPT-4.1 family. Pricing as of April 2026: GPT-5.4 at $2.50/$15 per MTok in/out; GPT-5.4 nano at $0.20/$1.25 per MTok in/out. The 12.5× cost ratio between flagship and nano within one generation is the primary routing opportunity for OpenAI-based products.
-      </Prose>
-
-      <Prose>
-        <strong>Anthropic. (2026).</strong> "Models Overview." Claude API Documentation. platform.claude.com/docs/en/about-claude/models/overview. Accessed April 2026. Documents the Claude model family structure (Haiku, Sonnet, Opus) and the explicit multi-tier design philosophy. Pricing as of April 2026: Claude Haiku 4.5 at $1/$5 per MTok in/out; Claude Sonnet 4.6 at $3/$15; Claude Opus 4.7 at $15/$75. The 75× output-cost ratio between Haiku and Opus within the same family is the primary cost-savings opportunity for Anthropic-based multi-tier routing.
-      </Prose>
-
-      <Prose>
-        <strong>BerriAI. (2024–2026).</strong> "LiteLLM Router Documentation." docs.litellm.ai/docs/routing. Accessed April 2026. Reference documentation for LiteLLM's routing strategies: simple-shuffle, least-busy, usage-based-routing, latency-based-routing, and auto-routing. Describes the fallback chain configuration, per-deployment rate-limit tracking, and cost budget enforcement features. LiteLLM is the practical reference implementation for multi-provider model routing in production.
-      </Prose>
-
-      <Prose>
-        <strong>Martian. (2023–2024).</strong> "Martian Model Router." route.withmartian.com. Technical blog and product documentation. Accessed April 2026. Martian's model router uses a learned "model mapping" technique to predict the best model for a given prompt, optimizing jointly for quality, cost, and latency. Benchmarked against RouteLLM in Ong et al. (2024), which found RouteLLM's open-source routers matched Martian's quality at 40%+ lower cost per routed request. Martian received $9M in seed funding and Accenture investment in 2024, and reports deployment at 300+ enterprise customers.
-      </Prose>
-
-      {/* ======================================================================
-          11. SELF-CHECK EXERCISES
-          ====================================================================== */}
-      <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>11. Self-check exercises</H2>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 1 — Break-even hit rate</H3>
-
-      <Prose>
-        You are evaluating a two-model cascade: a small model costs $0.80/MTok input and $4.00/MTok output; a large model costs $15.00/MTok input and $75.00/MTok output. Typical requests average 400 input tokens and 200 output tokens. Compute the per-request cost for each model. Then derive the minimum hit rate <Code>h</Code> at which the cascade is cheaper than always routing to the large model. If your benchmark shows the small model achieving 78% hit rate on your traffic, should you use the cascade or route upfront with a classifier that achieves 92% tier-selection accuracy?
-      </Prose>
-
-      <Prose>
-        Answer: Small model per-request cost: <Code>(400 × 0.80 + 200 × 4.00) / 1,000,000 = $0.00032 + $0.00080 = $0.00112</Code>. Large model: <Code>(400 × 15.00 + 200 × 75.00) / 1,000,000 = $0.00600 + $0.01500 = $0.02100</Code>. Cascade expected cost at hit rate <Code>h</Code>: <Code>0.00112 + (1-h) × 0.02100</Code>. Break-even vs always-large: <Code>0.00112 + (1-h) × 0.02100 = 0.02100</Code>, giving <Code>h = 1 - 0.00112/0.02100 ≈ 94.7%</Code>. At 78% hit rate, the cascade costs <Code>0.00112 + 0.22 × 0.02100 = $0.00574</Code> per request — cheaper than always-large ($0.02100) but only 73% cheaper, not the 80%+ savings the simple formula suggests. Meanwhile, the 92% accurate classifier routes 92% of requests to small and 8% to large: <Code>0.92 × 0.00112 + 0.08 × 0.02100 = $0.00103 + $0.00168 = $0.00271</Code> per request — 54% cheaper than the cascade at 78% hit rate. Use the classifier; the cascade's 78% hit rate is below the 94.7% break-even threshold and costs more per request than accurate upfront routing.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 2 — Cascade escalation threshold tuning</H3>
-
-      <Prose>
-        Your cascade router uses minimum log-probability as the escalation signal. At threshold <Code>τ = -3.0</Code>, you observe 23% escalation rate and 94% quality retention vs the always-large baseline. At <Code>τ = -2.0</Code>, escalation rate rises to 41% and quality retention rises to 97%. At <Code>τ = -4.0</Code>, escalation rate drops to 11% and quality retention drops to 89%. Compute the expected cost per request at each threshold (use the costs from Exercise 1) and recommend the threshold for: (a) a consumer product with a 95% quality retention SLA and cost minimization objective, and (b) an enterprise product with a 97% quality retention SLA and latency sensitivity (two-model calls add 1.8 seconds to escalated requests).
-      </Prose>
-
-      <Prose>
-        Answer: Expected cost per request at each threshold (small = $0.00112, large = $0.02100): <Code>τ=-4.0</Code>: <Code>0.00112 + 0.11 × 0.02100 = $0.00343</Code>; <Code>τ=-3.0</Code>: <Code>0.00112 + 0.23 × 0.02100 = $0.00595</Code>; <Code>τ=-2.0</Code>: <Code>0.00112 + 0.41 × 0.02100 = $0.00973</Code>. (a) Consumer product: 95% quality SLA eliminates <Code>τ=-4.0</Code> (89% quality). Both <Code>τ=-3.0</Code> (94%, violates SLA) and <Code>τ=-2.0</Code> (97%, meets SLA) are candidates, but only <Code>τ=-2.0</Code> meets the 95% threshold. Recommend <Code>τ=-2.0</Code> at $0.00973 per request — 54% cheaper than always-large despite the higher escalation rate. (b) Enterprise product: 97% quality SLA requires <Code>τ=-2.0</Code>. But 41% escalation rate means 41% of requests incur +1.8s latency. If the enterprise SLA also caps P99 latency, this may be unacceptable. Consider switching to an upfront classifier that achieves 97% quality retention without the latency penalty on escalated requests, or implement streaming with mid-generation escalation to hide the latency on the escalated path.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 3 — A/B test contamination diagnosis</H3>
-
-      <Prose>
-        Your A/B test is routing 10% of traffic to a new challenger model. After two weeks, quality metrics show: champion average score 0.834, challenger average score 0.841. You declare the challenger better and prepare to roll it out fully. A colleague notices that the challenger was assigned to requests using a per-turn hash (turn ID) rather than a per-session hash (session ID). Explain what this means for your quality measurements and whether the 0.841 challenger score is trustworthy.
-      </Prose>
-
-      <Prose>
-        Answer: Per-turn hashing means individual turns of a conversation may be split between champion and challenger. A conversation might have turns 1, 3, 5 routed to the champion and turns 2, 4, 6 routed to the challenger. The challenger never receives its own prior turns as conversation history — it receives the champion's outputs as the preceding context. This means the challenger is being evaluated on a chimeric conversation it did not generate, not on a coherent conversation it would have produced. The 0.841 score is not trustworthy: it conflates the quality of the challenger's responses with the quality of the conversation setup provided by the champion. The challenger may have benefited from the champion's strong prior turns, inflating its apparent score. Or it may have been penalized for inconsistencies it did not cause. The correct fix is to re-run the A/B test with session-level routing (all turns of a conversation route to the same arm) and measure quality on complete conversation trajectories. Discard the per-turn-hash results.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 4 — Design a routing system for an agentic pipeline</H3>
-
-      <Prose>
-        You are building an agentic pipeline with four step types: (1) task decomposition — break a user goal into subtasks (10–20 per run, requires multi-step reasoning); (2) tool selection — choose the right API from a manifest of 50 tools (structured output, format-critical); (3) tool execution summarization — summarize the JSON output of an API call into one sentence; (4) final synthesis — combine all subtask results into a coherent user-facing response. Design a routing strategy for each step type, specifying model tier and routing paradigm. Explain how you would handle cost tracking across the four step types for a single end-to-end run.
-      </Prose>
-
-      <Prose>
-        Answer: Step 1 (task decomposition): Route to large tier (Opus-class). Multi-step reasoning is the task type that benefits most from scale. A small model that decomposes incorrectly propagates errors through all downstream steps, making a large-model error here far more costly than the per-step price implies. Use rule-based routing on task type (all decomposition steps → large), not a learned router — the signal is unambiguous. Step 2 (tool selection): Route to medium tier (Sonnet-class) with JSON output validation. Tool selection requires structured output precision, not frontier reasoning. The medium model handles it reliably; if the JSON fails to parse, escalate to large for one retry — this is a cascade with structural validation as the escalation signal. Step 3 (tool execution summarization): Route to small tier (Haiku-class). One-sentence summarization of structured data is a classic small-model task with minimal failure risk. Step 4 (final synthesis): Route to medium or large depending on run complexity. If the pipeline has more than 10 subtask results to synthesize, route to large for context management. Otherwise medium. Use the total context length (all subtask summaries) as a rule-based routing signal. Cost tracking: maintain a per-run cost accumulator, record each model call's (tier, input_tokens, output_tokens) tuple, compute cost per call using the tier's price rates, and sum across all four step types at run completion. Expose total-cost-per-run as a first-class metric alongside latency and quality.
-      </Prose></div>
-
-      <div className="lesson-exercise" data-lesson-exercise=""><H3>Exercise 5 — Diagnosing silent quality degradation</H3>
-
-      <Prose>
-        Your monitoring dashboard shows: overall mean quality score 0.847 (stable over 30 days). Per-tier quality scores: small tier 0.891, medium tier 0.852, large tier 0.893. Your routing distribution: 55% small, 38% medium, 7% large. A support escalation from a legal team reports that the product has been giving wrong answers on contract analysis questions for the past three weeks. Identify the likely failure mode, explain why the aggregate dashboard did not surface it, and describe the monitoring changes needed to catch it earlier.
-      </Prose>
-
-      <Prose>
-        Answer: The likely failure mode is systematic routing of contract analysis requests to the small tier, where they exceed the small model's capability. Contract analysis requires multi-step legal reasoning and precise extraction from dense structured text — a task type where small models fail on the hard tail. The aggregate quality score (0.847) did not surface this because legal queries are a small fraction of traffic (perhaps 2–3% of requests), and even a complete quality collapse on that category moves the aggregate by only 0.03–0.05 points — invisible against measurement noise. The per-tier quality scores are also misleading: the small tier's 0.891 average includes the many easy requests it handles correctly, masking the legal-query failure buried in its tail. Monitoring changes needed: (1) Stratify quality monitoring by task category (detected via topic classification on the prompt), not just by tier. Contract/legal should be its own quality bucket with its own alert threshold. (2) Track quality per (tier, task-type) cell — the cell (small, legal) is where the failure lives. (3) Implement a support-ticket-to-routing-decision correlation pipeline: when a support ticket arrives, look up the routing decision for that request and flag if the tier assignment was aggressive (small or medium for a request type that warrants large). This creates a closed-loop signal from support outcomes back to the routing system.
-      </Prose></div></section>
-
-    </div>
-  ),
+export default {
+  title: 'Multi-Model Serving & Model Routing',
+  slug: 'multi-model-serving-model-routing',
+  readTime: '~60 min read + 75 min practice',
+  content: MultiModelLesson,
 };
-
-export default multiModelServing;

@@ -1,0 +1,53 @@
+{
+  "topicId": "retrieval-augmented-generation-rag",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/retrieval-augmented-generation-rag/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-10T13:41:42.448854+00:00",
+      "manuscript": "src/learn/data/topics/rag.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/RagDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/rag.jsx": "26055ead7250946ee62755963d7317d4e3f4287888e1ab88c70cb221ffc1caf5",
+        "src/learn/components/lesson-labs/RagShared.jsx": "ab2558c4c647445a707ca95dd4a6afc501e5e54c4124d457967123fb9b540b66",
+        "src/learn/components/lesson-labs/RagDrawings.jsx": "2bf670bde5d60d3e65209790712dca4d4d7572daf96b1b906e007e35b297f92d",
+        "src/learn/components/lesson-labs/RagLabs.jsx": "847b37f8e680ee8e6ec581c15c0a0c32ad8b3f22bd11f17c8848eda0546e5d3a",
+        "src/learn/components/lesson-labs/rag.css": "07ecb24c80fe5f56d3bfda05d3b7dc7c023ab01d181f4705534c1926750d01c6",
+        "src/learn/data/rag-models.js": "f788a505ec9fff9cbf99f4d5105ac65bde9c23c357a3d692bd697e3be96f0d33",
+        "src/learn/data/rag-data.js": "0d52e5c549307108c87eed18edf71f03b688967e8ecee52184d8dd463675d8c3",
+        "public/learn-code/rag/README.md": "17d56f44a5bcf93a5d9f8e221b715d16bafcba41e948620735fd96034a94c3c5",
+        "public/learn-code/rag/answers.json": "1476933dc9f186094da3aacc4761bd4c92af865e2e9568313507b7e41a87fb49",
+        "public/learn-code/rag/assemble_prompt.py": "e8a9a55b169371550ffed26b6c4825d7710459ebf9abf1b8d85f3476f67475d8",
+        "public/learn-code/rag/assemble_prompt.py.stdout.txt": "01b378c46ad59170acf24cbcdd57c3d1fa831c20aca15298ecbfcaf1b92df969",
+        "public/learn-code/rag/chunking.py": "077535aee55e361631dfb6f58e88a80f5d9453ef0e284039a32a01670fc7cf79",
+        "public/learn-code/rag/chunking.py.stdout.txt": "83560eafef8cb3432b08ac1ad84c9a40f8bc14a1cd8b346d00cd44f6f4df6b1d",
+        "public/learn-code/rag/chunking_grid.json": "6f72f7577ec953ccc7eb923de84750e46d0b0ae8f016642dbf863196a3117910",
+        "public/learn-code/rag/citation_check.py": "8cd698153cb3b5095e2556011751cf8131c64ea01c95a6b67c6dff7361435b42",
+        "public/learn-code/rag/citation_check.py.stdout.txt": "45a1c4ee8f4ad7d9feadd5fcd82602fd6d84c8c8a935686d38e4ae9ae21dfcb4",
+        "public/learn-code/rag/data-provenance.md": "cf92672502cdce92d1503c9086862927a33672a961c4e6643ff61bc9fc9a88e9",
+        "public/learn-code/rag/generate_eval.py": "c50618ac0ca899aaf3b6d861fd91798a1f93783ae3ce2472c8c1554b9bdf6694",
+        "public/learn-code/rag/generate_eval.py.stdout.txt": "83dedcad6cd696bca86219b38a2780d2a81e3c7ef6145315f8466657aff881b7",
+        "public/learn-code/rag/help_centre.json": "d249f48d0273741e9675adcdb066903b4a4981dfffbe70afac6ce93415334eee",
+        "public/learn-code/rag/index_updates.py": "641429e2aaa435650fd80dfdb659c0666a6776f881acd7c6d9340aa8d2e14fbd",
+        "public/learn-code/rag/index_updates.py.stdout.txt": "bf02ad0819a435750fdb390e9e7196322820c070748801e3a2e8e40c7335acd2",
+        "public/learn-code/rag/injection_demo.py": "bf9501983aa243660de4dde39078dfd7d8989f8b34f81c921ddf01c1ce2dc638",
+        "public/learn-code/rag/injection_demo.py.stdout.txt": "79948154d71a236507ec2c4479e62574f7879881969031dbc910666fe5ec9a8a",
+        "public/learn-code/rag/library_bridge.py": "dba4e97a7b4ff0378d5aae24c7420743e028dd7980c3f41373aaeeeaf570cb28",
+        "public/learn-code/rag/library_bridge.py.stdout.txt": "2330e06e132043066c53341cce584261d509c81e56c704aa85bae1ae6ac557a8",
+        "public/learn-code/rag/prompt_budget.json": "1726e99444f1d5944fe6b6e21ecc345ffcf09b959e4f0e3dc83bc83ec844b9d6",
+        "public/learn-code/rag/questions.json": "b8afe7930df79f7405ac6cfed54a7a3d02adee0d219a6d68de27b10e0428c250",
+        "public/learn-code/rag/rag_common.py": "c4f227da8362a694dc704d6c2f83fa219f4e113f4086b9b14ac5b7e39535a481",
+        "public/learn-code/rag/ranks.json": "675c2f8a74f238bcab6f87e2a370a790ea55a79f4e877092b404a6ab2cd9a31b",
+        "public/learn-code/rag/retrieve_eval.py": "5ad55d81e52417ac36df91f214af3cd9ef8b9674486b6748ffbd01fe52fa2882",
+        "public/learn-code/rag/retrieve_eval.py.stdout.txt": "d038dfbe1397da9a06361013ff7da0ecd7c95bd3991121d83de6cdfa38f659bd",
+        "public/learn-code/rag/returns_policy_2025.json": "086425115cd6383c13b83f2d82d1e6ddcbea56f1ab057628430423b125f49531"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+  }
+}

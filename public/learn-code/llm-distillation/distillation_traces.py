@@ -154,7 +154,7 @@ def verify():
     assert batch['mask'][1,10:].sum().item()==0
     return {'vocabulary':TOKENS,'split_records':{k:len(v) for k,v in splits.items()},
             'split_families':{k:sorted(v) for k,v in sets.items()},
-            'trace_fixtures':[{'text':text(case),'check':check} for case,check in zip(cases,checks)],
+            'trace_examples':[{'text':text(case),'check':check} for case,check in zip(cases,checks)],
             'labels':batch['labels'].tolist(),'target_counts':batch['mask'].sum(-1).tolist()}
 
 

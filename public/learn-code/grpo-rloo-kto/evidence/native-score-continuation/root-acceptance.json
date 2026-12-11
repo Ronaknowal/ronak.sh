@@ -1,7 +1,7 @@
 {
   "status": "accepted-bounded-continuation",
   "reviewer": "root",
-  "inputs_sha256": "51d489e67d57974c7a2a16988d2b5bb3c0199dc9d228c703a95dc657bd5a3159",
+  "inputs_sha256": "f7a27ef8731e642bece3ff4dd39e03e9dd6cb886b977aeed5ba1aeb6e6757a8b",
   "exact_guards": 52,
   "only_change": "Compare selected log probability cells; full original objective/all-gradient/shadow SGD checks conserved",
   "completed_stages_replayed": 0,

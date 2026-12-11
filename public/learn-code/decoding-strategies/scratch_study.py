@@ -118,7 +118,7 @@ def run(output, data):
                 path = output / f"{run_id}.json"
                 if path.exists():
                     read_record(path)
-                    continue  # Completed generations are conserved, never replayed.
+                    continue  # Completed generations are kept, never replayed.
                 begin_operation(path)
                 started = time.perf_counter()
                 if method.get("beam"):

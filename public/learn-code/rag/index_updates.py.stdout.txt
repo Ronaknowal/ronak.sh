@@ -1,0 +1,15 @@
+Append-only index after the update:
+  How many days do I have to return something delivered in the US?
+    0.726  returns-policy (updated 2026-11-02)  For orders delivered in the United States, the return window is 30 days 
+    0.726  returns-policy (updated 2025-03-01)  For orders delivered in the United States, the return window is 60 days 
+    0.665  international-returns (updated 2026-09-14)  Orders delivered outside the United States can be returned within 21 day
+
+Upsert by document id: built from 29 documents, 78 chunks embedded
+  returns-policy: replaced; 4 chunks embedded for the update
+  stores-and-hours: unchanged
+  How many days do I have to return something delivered in the US?
+    0.726  returns-policy (updated 2026-11-02)  For orders delivered in the United States, the return window is 30 days 
+    0.665  international-returns (updated 2026-09-14)  Orders delivered outside the United States can be returned within 21 day
+    0.664  international-returns (updated 2026-09-14)  Send international returns to our returns centre at 400 Harbor Road, Tac
+
+After deleting community-tips: 75 chunks, 0 from that page

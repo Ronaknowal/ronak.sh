@@ -17,9 +17,9 @@ function Figure({ id, label, children }) {
   );
 }
 
-function Controls({ children, reset }) {
+function Controls({ children, reset, resetLast = false, resetFirst = false }) {
   return (
-    <fieldset className="simpo-controls">
+    <fieldset className={resetLast ? 'simpo-controls simpo-controls-reset-last' : resetFirst ? 'simpo-controls simpo-controls-reset-first' : 'simpo-controls'}>
       <legend>Change this example</legend>
       {children}
       <button type="button" onClick={reset}>
@@ -146,15 +146,23 @@ export function MathEquation({ children }) {
 // Cells wrap; a narrow container turns each row into a labelled card, so no column is hidden.
 export function Table({ label, headers, rows, outline, fit = false, narrowRows, narrowNote }) {
   const [all, setAll] = useState(false);
+  const table = useRef(null);
+  useEffect(() => {
+    const element = table.current;
+    if (!element || !narrowRows || !all || element.scrollHeight <= element.clientHeight) return;
+    const key = element.querySelector('.simpo-row-key');
+    if (key) element.scrollTop = Math.max(0, key.offsetTop - element.querySelector('tbody').offsetTop);
+    // Only when the list opens or its key row changes, so the reader's own scrolling is kept.
+  }, [all, narrowRows?.join(',')]);
   return (
     <div
-      className={`simpo-table ${fit ? 'simpo-table-fit' : headers.length <= 4 ? 'simpo-table-narrow' : 'simpo-table-wide'}`}
+      className={`simpo-table ${fit ? 'simpo-table-fit' : headers.length <= 4 ? 'simpo-table-narrow' : 'simpo-table-wide'}${narrowRows && all ? ' simpo-table-all' : ''}`}
     >
       <p>{label}</p>
       {narrowRows && (
         <p className="simpo-narrow-only">
           {all
-            ? 'All rows are shown. '
+            ? 'All rows are shown in a scrolling list. '
             : `${narrowNote ?? 'Other rows are'} hidden at this width. `}
           <button
             type="button"
@@ -166,7 +174,7 @@ export function Table({ label, headers, rows, outline, fit = false, narrowRows, 
           </button>
         </p>
       )}
-      <table aria-label={label}>
+      <table ref={table} aria-label={label} tabIndex={narrowRows && all ? 0 : undefined}>
         <thead>
           <tr>
             {headers.map((h) => (
@@ -184,6 +192,7 @@ export function Table({ label, headers, rows, outline, fit = false, narrowRows, 
                 [
                   outline === i ? 'simpo-row-outline' : '',
                   narrowRows && !all && !narrowRows.includes(i) ? 'simpo-row-extra' : '',
+                  narrowRows && i === Math.min(...narrowRows) ? 'simpo-row-key' : '',
                 ]
                   .filter(Boolean)
                   .join(' ') || undefined
@@ -1450,12 +1459,29 @@ function AblationControls({ metric, index, setMetric, setIndex }) {
 }
 
 // Closed disclosures render nothing, so their content appears only when a reader opens them.
+// Opened content sits in a bounded region next to its summary; the selected item is
+// scrolled into view inside the region, so the page itself does not grow by a whole list.
 function Disclosure({ summary, children }) {
   const [open, setOpen] = useState(false);
+  const body = useRef(null);
+  const last = useRef(null);
+  useEffect(() => {
+    const region = body.current;
+    const selected = region?.querySelector('.simpo-selected');
+    // Scroll only when the list opens or the selected item changes, never on other renders.
+    if (!region || !selected || last.current === selected) return;
+    last.current = selected;
+    const top = selected.offsetTop - region.clientHeight / 2 + selected.offsetHeight / 2;
+    region.scrollTop = Math.max(0, top);
+  });
   return (
     <details className="simpo-positions" onToggle={(e) => setOpen(e.currentTarget.open)}>
       <summary>{summary}</summary>
-      {open && children}
+      {open && (
+        <div ref={body} className="simpo-disclosure-body" role="region" aria-label={summary} tabIndex={0}>
+          {children}
+        </div>
+      )}
     </details>
   );
 }
@@ -1565,7 +1591,9 @@ export function NativeBatch() {
     >
       <p>
         Each square is one padded position of a saved native batch row. One added BOS precedes the
-        dataset prompt; the response includes its genuine EOS.
+        dataset prompt; the response includes its genuine EOS. For the whole saved batch the loss is
+        native {fmt(parity.native_loss, 8)} and independent {fmt(parity.manual_loss, 8)}; the largest
+        gradient difference is {parity.max_gradient_difference.toExponential(3)}.
       </p>
       <div
         className="simpo-native-map"
@@ -1628,33 +1656,7 @@ export function NativeBatch() {
           options={positions.map((p, i) => [i, `Target ${i + 1} · position ${p}`])}
         />
       </Controls>
-      <p>
-        Pair {index + 1}, {side} ({ids.length} padded positions). Pair gap{' '}
-        {fmt(parity.gaps[index], 6)} → loss {fmt(parity.losses[index], 6)}. Batch loss:
-        native {fmt(parity.native_loss, 8)}, independent {fmt(parity.manual_loss, 8)}; largest
-        gradient difference {parity.max_gradient_difference.toExponential(3)}.
-      </p>
-      <p>
-        Target {ordinal + 1}/{positions.length}: logits at {position - 1} → ID {ids[position]} at{' '}
-        {position} (attention {attention[position]}, label {labels[position]}); log p ={' '}
-        {fmt(logps[position - 1], 6)}. Sum {fmt(parity.sums[flat], 6)} ÷ {parity.counts[flat]} =
-        mean {fmt(parity.sums[flat] / parity.counts[flat], 6)}.
-      </p>
-      <Disclosure summary={`${positions.length} response targets: position and input ID`}>
-        <p>Small number: position; large number: input ID, which is also the label.</p>
-        <div
-          className="simpo-tokens simpo-tokens-compact"
-          style={{ '--entity': colours[side === 'chosen' ? 0 : 1] }}
-        >
-          {positions.map((p) => (
-            <span key={p} className={p === position ? 'simpo-selected' : undefined}>
-              <small>{p}</small>
-              {ids[p]}
-            </span>
-          ))}
-        </div>
-      </Disclosure>
-      <Disclosure summary={`All ${ids.length} positions: input ID, attention and label`}>
+      <Disclosure summary={`All ${ids.length} positions`}>
         <div className="simpo-position-cards">
           {ids.map((id, i) => (
             <span key={i} className={i === position ? 'simpo-selected' : undefined}>
@@ -1664,6 +1666,14 @@ export function NativeBatch() {
           ))}
         </div>
       </Disclosure>
+      <p className="simpo-readout-compact">
+        Pair {index + 1}, {side} ({ids.length} padded positions). Pair gap{' '}
+        {fmt(parity.gaps[index], 6)} → loss {fmt(parity.losses[index], 6)}.{' '}
+        Target {ordinal + 1}/{positions.length}: logits at {position - 1} → ID {ids[position]} at{' '}
+        {position} (attention {attention[position]}, label {labels[position]}); log p ={' '}
+        {fmt(logps[position - 1], 6)}. Sum {fmt(parity.sums[flat], 6)} ÷ {parity.counts[flat]} =
+        mean {fmt(parity.sums[flat] / parity.counts[flat], 6)}.
+      </p>
     </Figure>
   );
 }
@@ -1749,12 +1759,7 @@ export function MeasuredScoreAudit() {
       id="D22"
       label="Measured pair gaps and absolute likelihood changes answer different questions"
     >
-      <p>
-        Held-out {state === 'before' ? 'SFT initializer' : 'after SimPO'}; {rows.length} of 64 fixed
-        labelled pairs drawn. Whole 64-pair strict agreement {fmt(selected.metrics.agreement_strict)}, ties-half agreement{' '}
-        {fmt(selected.metrics.agreement_ties_half)}, desired gap fraction{' '}
-        {fmt(selected.metrics.desired_gap_fraction)}, mean loss {fmt(selected.metrics.surrogate)}.
-      </p>
+      <div className="simpo-scatter-group">
       <div className="simpo-scatter">
         <p>
           Mean-score gap: −{fmt(maximum)} to +{fmt(maximum)}
@@ -1784,7 +1789,17 @@ export function MeasuredScoreAudit() {
           <span>{maxLength}</span>
         </div>
       </div>
+      {/* The summary sits between the scatter and the fields; in a narrow column it is shown
+          above the scatter instead. Either way it stays within one screen of every field. */}
+      <p className="simpo-readout-compact simpo-scatter-summary">
+        Held-out {state === 'before' ? 'SFT initializer' : 'after SimPO'}; {rows.length} of 64 fixed
+        labelled pairs drawn. All 64 pairs: strict agreement {fmt(selected.metrics.agreement_strict)}, ties-half{' '}
+        {fmt(selected.metrics.agreement_ties_half)}, desired-gap fraction{' '}
+        {fmt(selected.metrics.desired_gap_fraction)}, mean loss {fmt(selected.metrics.surrogate)}.
+      </p>
+      </div>
       <Controls
+        resetFirst
         reset={() => {
           setState('after');
           setStratum('all');
@@ -1854,6 +1869,7 @@ export function GeneratedOutputs() {
   return (
     <Figure id="D23" label="Actual generated outputs differ from teacher-forced preference scores">
       <Controls
+        resetLast
         reset={() => {
           setState('after');
           setIndex(0);
@@ -1875,9 +1891,24 @@ export function GeneratedOutputs() {
           options={rowIds.map((id, i) => [i, `Row ${id}`])}
         />
       </Controls>
-      <Record text={record.prompt} quote limit={60} />
-      <Arrow>same prompt → sample from selected saved model</Arrow>
-      <div className="simpo-branches simpo-branches-keep">
+      <Record text={record.prompt} quote limit={40} />
+      <Disclosure summary="Continuations">
+        <div className="simpo-branches">
+          <Branch title="Dataset chosen continuation">
+            <Record text={record.chosen} />
+          </Branch>
+          <Branch index={1} title="Dataset rejected continuation">
+            <Record text={record.rejected} />
+          </Branch>
+        </div>
+      </Disclosure>
+      <Arrow>↓ {outputs.length} sampled outputs</Arrow>
+      <div
+        className="simpo-branches simpo-branches-keep simpo-generations"
+        role="region"
+        aria-label={`${outputs.length} generated samples`}
+        tabIndex={0}
+      >
       {outputs.map((row) => (
         <div className="simpo-generation" key={row.sample}>
           <Identity index={2}>Generated sample {row.sample + 1}</Identity>
@@ -1895,16 +1926,6 @@ export function GeneratedOutputs() {
         The page keeps all 16 before/after samples. These short generations from a tiny model are
         incoherent; no helpfulness score is assigned.
       </p>
-      <Disclosure summary="Dataset chosen and rejected continuations for this prompt">
-        <div className="simpo-branches">
-          <Branch title="Dataset chosen continuation">
-            <Record text={record.chosen} />
-          </Branch>
-          <Branch index={1} title="Dataset rejected continuation">
-            <Record text={record.rejected} />
-          </Branch>
-        </div>
-      </Disclosure>
     </Figure>
   );
 }

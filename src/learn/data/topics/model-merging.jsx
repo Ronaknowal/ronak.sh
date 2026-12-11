@@ -1,876 +1,469 @@
-import { Prose, H2, H3, Code, CodeBlock, Callout } from "../../components/content";
-import { MathBlock } from "../../components/content/Math.jsx";
-import { TokenStream, StepTrace, Heatmap, Plot } from "../../components/viz";
-import { colors } from "../../styles";
+// Hand-maintained lesson. Measured values come from public/learn-code/model-merging/ (merge_study.py,
+// lora_merge.py, gpt2_merge.py, check_lineage.py); the figures read merge-results.json through
+// src/learn/data/model-merging-results.js.
+import { Prose, H2, H3, CodeBlock } from '../../components/content';
+import { Math as M, MathBlock } from '../../components/content/Math.jsx';
+import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
+import { MmPipeline, MmWeightSpace, MmPaths, MmPlane, MmSoup, MmResults, MmLora } from '../../components/lesson-labs/ModelMergingFigures.jsx';
+import { MmTies, MmDare, MmSlerp } from '../../components/lesson-labs/ModelMergingLabs.jsx';
+import '../../components/lesson-labs/lesson-flow.css';
+
+const DIR = '/learn-code/model-merging/';
+const Program = ({ file, title, language = 'python' }) => <RemoteCodeBlock source={DIR + file} language={language} title={title || file} filename={file} />;
+const Output = ({ file, title, children }) => <CodeBlock language="text" kind="output" filename={file} title={title}>{children}</CodeBlock>;
+const L = ({ id, module, children }) => <a href={`/learn/path/full-curriculum/${id}?module=${module}`}>{children}</a>;
+const Anchor = ({ id }) => <span id={id} aria-hidden="true" />;
+const Task = ({ title, children, hint, solution }) => <section className="mm-practice" data-lesson-exercise>
+  <H3>{title}</H3>
+  {children}
+  <details><summary>Hint</summary>{hint}</details>
+  <details><summary>Worked solution</summary>{solution}</details>
+</section>;
+
+const STUDY_OUTPUT = `task vectors: cosine 0.1425 | mean |delta| A 0.00451 B 0.00408
+model                    setting                  upright   rotated  inverted  (test accuracy)
+base                                                0.975     0.672     0.664
+fine-tune A (rotated)                               0.936     0.964     0.294
+fine-tune B (inverted)                              0.975     0.331     0.975
+average                  weights 0.5/0.5            0.969     0.778     0.817
+task arithmetic          lambda 0.6                 0.967     0.794     0.861
+TIES                     keep 0.2, lambda 0.9       0.950     0.861     0.947
+DARE + TIES              drop 0.3, lambda 0.8       0.953     0.864     0.839
+SLERP                    t 0.5                      0.969     0.778     0.817
+TIES keep 0.2: kept by both 6688 | opposite signs 2576 | mass and count rules disagree on 1148
+path A to B (shared base): mean val accuracy at t=0, 0.5, 1 -> 0.742 0.857 0.750
+path two independent pretrainings: mean val accuracy at t=0, 0.5, 1 -> 0.753 0.481 0.768
+path A to B' (different bases): mean val accuracy at t=0, 0.5, 1 -> 0.742 0.502 0.761
+DARE small steps (lr 0.01, 10 epochs), mean |delta| 0.00451: p0.0=0.947 p0.3=0.949 p0.5=0.938 p0.7=0.917 p0.8=0.888 p0.9=0.814 p0.95=0.691 p0.99=0.263
+DARE large steps (lr 0.1, 40 epochs), mean |delta| 0.01544: p0.0=0.978 p0.3=0.969 p0.5=0.944 p0.7=0.897 p0.8=0.721 p0.9=0.400 p0.95=0.323 p0.99=0.115
+SLERP A,B: tensor cosines 0.975679 to 0.989542 | 0 of 6 tensors fall back to linear
+base - 0.5 * tau_A (test): upright 0.956 rotated 0.486 inverted 0.558
+base - 1.0 * tau_A (test): upright 0.917 rotated 0.283 inverted 0.425
+soups (rotated test): best single 0.9806 | uniform 0.2528 | uniform without lr 0.3 and 0.5 0.9778 | greedy 0.9806 (2 of 8 kept)`;
+const LORA_OUTPUT = `adapter A beside the base vs folded into it: largest logit difference 7.63e-06
+model                    upright   rotated  inverted  (test accuracy)
+base                       0.975     0.672     0.664
+adapter A folded           0.528     0.972     0.236
+adapter B folded           0.892     0.294     0.953
+sum of updates             0.411     0.758     0.603
+half of each update        0.814     0.861     0.781
+factors averaged           0.900     0.747     0.661
+rank of the summed update per layer: [8, 8] (each adapter has rank 4)`;
+const LINEAGE_OUTPUT = `gpt2-base  vs  gpt2-sports
+  tensors: 148 vs 148
+  files match; relative weight distance |B - A| / |A| = 0.0025
+gpt2-base  vs  gpt2-random
+  tensors: 148 vs 148
+  files match; relative weight distance |B - A| / |A| = 1.0119
+gpt2-base  vs  bert-base-uncased
+  tensors: 148 vs 206
+  mismatch: config model_type: 'gpt2' vs 'bert'
+  mismatch: config architectures: ['GPT2LMHeadModel'] vs ['BertForMaskedLM']
+  mismatch: config vocab_size: 50257 vs 30522
+  mismatch: config hidden_size: None vs 768
+  mismatch: config n_embd: 768 vs None
+  mismatch: config num_hidden_layers: None vs 12
+  mismatch: config n_layer: 12 vs None
+  mismatch: config num_attention_heads: None vs 12
+  mismatch: config n_head: 12 vs None
+  mismatch: config max_position_embeddings: None vs 512
+  mismatch: config n_positions: 1024 vs None
+  mismatch: config tie_word_embeddings: True vs None
+  mismatch: parameter names: 354 names appear in only one model
+  mismatch: tokenizer vocabularies differ
+  do not merge these checkpoints`;
+const GPT2_OUTPUT = `task vectors: cosine 0.4513, |tau| / |base| = 0.0070 (sports)
+model                  setting                 sports  sci/tech  (test loss, lower is better)
+base GPT-2                                     4.3528    4.3679
+fine-tune sports                               3.6575    4.1097
+fine-tune sci/tech                             3.9759    3.8033
+average                                        3.7134    3.8525
+task arithmetic        lambda 0.6              3.6960    3.8514
+TIES                   keep 0.5, lambda 1.0    3.7008    3.8583`;
 
-const modelMerging = {
-  slug: "model-merging-ties-dare-model-soups-slerp",
-  title: "Model Merging (TIES, DARE, Model Soups, SLERP)",
-  readTime: "38 min",
-  content: () => (
-    <div>
-      {/* ======================================================================
-          1. WHY IT EXISTS
-          ====================================================================== */}
-      <H2>1. Why it exists</H2>
-
-      <Prose>
-        Training a large language model from scratch is measured in millions of dollars and months of cluster time. Fine-tuning a pretrained model is cheaper — thousands of dollars, days — but even fine-tuning is not free, and it is not obvious how to compose multiple fine-tunes without paying for each combination separately. Suppose you have a base model that you fine-tuned for code generation, and a second copy you fine-tuned for instruction following. A user wants both. Your options, until 2022, were: serve both separately, train a single model on both datasets at once, or use multi-task RL. All three options cost something. The first doubles serving cost. The second requires assembling and curating the combined dataset and repeating the fine-tune. The third is even more expensive.
-      </Prose>
-
-      <Prose>
-        Model merging offers a fourth option: combine the weights of the two already-trained fine-tunes into a single parameter set without any additional gradient computation. No GPU run. No training data. No backward pass. The resulting merged model is served as one model, at one model's inference cost, and it often recovers the capabilities of both parents simultaneously. Wortsman and collaborators demonstrated this concretely for image classification in 2022 (arXiv:2203.05482 — the Model Soups paper), and the idea cascaded into LLM fine-tuning within months. By 2023 and 2024, merging had become a primary technique in the open-weight LLM ecosystem: the Open LLM Leaderboard hosted dozens of merged models that outperformed their parent fine-tunes on standard benchmarks, the mergekit library made the workflow configuration-driven, and Sakana AI published an evolutionary search over merge recipes that produced models competitive with models ten times their size on targeted benchmarks.
-      </Prose>
-
-      <Prose>
-        The central promise of model merging is capability aggregation without training cost. It unlocks multi-task models from a collection of specialists. It allows parameter-efficient deployment: instead of running N fine-tuned models to cover N tasks, a single merged model handles all of them. It shortens the iteration loop from days to hours: a new merge can be produced, evaluated, and discarded faster than a fine-tune can be set up. And for the open-weight community specifically, where compute is the binding constraint, it democratizes capability combination by making it available to practitioners with a single GPU or none at all.
-      </Prose>
-
-      <Callout accent="gold">
-        The core claim: you can literally average the weights of two or more fine-tuned models and recover most of each parent's capabilities in a single parameter set. No training. No backward pass. Just arithmetic on tensors.
-      </Callout>
-
-      {/* ======================================================================
-          2. CORE INTUITION
-          ====================================================================== */}
-      <H2>2. Core intuition</H2>
-
-      <Prose>
-        To understand why merging works, you need one geometric fact and one empirical observation. The geometric fact: fine-tuning from a shared base model places all the resulting variants near the same region of weight space. Every model that descended from the same pretrained checkpoint started at the same initialization point. Fine-tuning moved each one in a task-specific direction, but those movements were relatively small compared to the distance traveled during pretraining. Two fine-tunes of Mistral 7B are both close to the original Mistral 7B checkpoint and, consequently, close to each other. Averaging two nearby points in weight space produces a point that is still in the same neighborhood — still on the same loss landscape, inside the same broad basin. Averaging two points on opposite sides of a valley would land you on a ridge; averaging two points inside the same valley keeps you inside it.
-      </Prose>
-
-      <Prose>
-        The empirical observation: the loss landscape of large pretrained transformers appears to have wide, well-connected basins. Fine-tuned models are not perched on sharp local minima; they occupy broad flat regions where many parameter combinations achieve similar loss. This means you can travel a meaningful distance from any fine-tune and still find low loss — which is what merging does. The theoretical justification for this flatness is still an open question. The practical evidence is that merging works far better than it should if fine-tuned models were sharp local optima.
-      </Prose>
-
-      <Prose>
-        With that framing, the different merging algorithms are different strategies for navigating the neighborhood between fine-tunes.
-      </Prose>
-
-      <Prose>
-        <strong>Linear merge (uniform soup).</strong> Compute the element-wise weighted average of the parameter tensors directly. The simplest possible merge. Mathematically, this is the centroid of the N fine-tuned models in weight space. Works well when the fine-tunes are compatible — similar tasks, same base, not too divergent from each other. Fails when the fine-tunes conflict badly, because averaging opposite-direction changes cancels both.
-      </Prose>
-
-      <Prose>
-        <strong>SLERP.</strong> Spherical linear interpolation, introduced by Ken Shoemake for quaternion animation in 1985 and adapted to neural network weight interpolation in the LLM era. Instead of interpolating along the chord between two weight vectors (which pulls the result toward the origin, reducing its norm), SLERP interpolates along the arc on the unit hypersphere that connects them. The interpolated point has the same magnitude as the endpoints throughout the arc. This matters when two fine-tunes differ significantly in the scale of their weight changes — linear averaging would produce a merged model systematically smaller in norm than either parent, which can deflate activations and hurt performance. SLERP is primarily a two-model method; it generalizes awkwardly beyond two parents.
-      </Prose>
-
-      <Prose>
-        <strong>Task arithmetic.</strong> Introduced by Ilharco and collaborators (arXiv:2212.04089). Instead of working with the raw weights of fine-tuned models, define a task vector for each fine-tune as the element-wise difference between the fine-tuned weights and the shared base weights: <Code>{"τ = θ_ft − θ_base"}</Code>. The task vector encodes only what the fine-tuning changed — it is pure signal, stripped of the shared pretrained representation. Task vectors compose: you can add multiple task vectors to the base to combine capabilities, negate a task vector to suppress a capability, or apply analogical reasoning between task vectors to transfer improvements across tasks. The problem with raw task arithmetic is interference: two task vectors can have opposite signs for the same parameter, and naive addition partially cancels both.
-      </Prose>
-
-      <Prose>
-        <strong>TIES (Trim, Elect Sign, Merge).</strong> Introduced by Yadav and collaborators (arXiv:2306.01708, NeurIPS 2023). A three-step refinement of task arithmetic designed to handle sign conflicts. First, trim small-magnitude entries in each task vector, treating them as fine-tuning noise rather than load-bearing signal. Second, for each parameter, elect a sign by majority vote across all the task vectors being merged — the sign that appears in more than half of the non-trimmed vectors wins. Third, merge only the entries whose sign matches the elected sign. Parameters with conflicting signs are excluded from the merge rather than allowed to cancel each other out. TIES produces substantially cleaner merges than raw task arithmetic when combining three or more fine-tunes.
-      </Prose>
-
-      <Prose>
-        <strong>DARE (Drop And REscale).</strong> Introduced by Yu and collaborators (arXiv:2311.03099). The hypothesis: only a small fraction of the weight delta between base and fine-tuned model is actually doing the work. Most of the fine-tuning delta — the paper shows empirically that 90 to 99 percent of it — can be randomly zeroed out without measurably degrading the fine-tune's quality. DARE exploits this by randomly dropping task-vector parameters with probability <Code>p</Code> and rescaling the survivors by <Code>{"1 / (1 − p)"}</Code> to preserve expected magnitude. After sparsification, two DARE-processed task vectors have only a 1% chance (at <Code>p = 0.9</Code>) of retaining the same parameter, so interference between them collapses dramatically. DARE is typically combined with TIES: sparsify with DARE first, then resolve the remaining sign conflicts with TIES.
-      </Prose>
-
+function ModelMergingLesson() {
+  return <div className="lesson-flow mm-flow">
+    <section>
       <Prose>
-        <strong>Model Soups.</strong> The Wortsman 2022 paper's contribution: average multiple fine-tuned checkpoints — often the same model fine-tuned with different hyperparameter configurations — to produce a single model that is frequently better than any individual member of the set. The key insight is that hyperparameter diversity is cheap to generate and each variant captures a slightly different optimum; averaging smooths over their individual quirks. Greedy soup refines this by adding models one at a time and keeping an update only when it improves validation performance, which avoids dragging the average down with low-quality variants.
+        One pretrained network has been fine-tuned twice. The first copy now reads digits that were scanned sideways; the second reads digits printed in white on black. Each copy got better at its own job and worse at the other one. Can we combine the two sets of weights into one network that does both, without training again and without running two networks for every input?
       </Prose>
-
-      {/* ======================================================================
-          3. MATHEMATICAL FOUNDATION
-          ====================================================================== */}
-      <H2>3. Mathematical foundation</H2>
-
-      <Prose>
-        Let <Code>{"θ_base"}</Code> denote the parameters of the shared pretrained base model and let <Code>{"θ_i"}</Code> for <Code>{"i = 1, …, N"}</Code> denote the parameters of N fine-tuned models derived from that base. All parameter sets live in the same space <Code>{"ℝ^d"}</Code> where <Code>d</Code> is the total number of model parameters. For a 7B-parameter model, <Code>d ≈ 7 × 10⁹</Code>.
+      <Prose opening="summary">
+        <strong>You will learn to</strong> describe a fine-tune as a task vector added to its base; explain from measured evidence why averaging works between fine-tunes of one base and fails between unrelated networks; build uniform and greedy model soups; apply task arithmetic, TIES, DARE and SLERP from tensor operations; merge LoRA adapters correctly; check two checkpoints before merging; and evaluate a merge without fooling yourself.
       </Prose>
-
-      <H3>Linear merge</H3>
-
-      <Prose>
-        The linear merge (uniform or weighted soup) is the element-wise weighted average of the fine-tuned parameter sets, optionally with a weight <Code>{"w_i"}</Code> for each parent.
+      <Prose opening="prerequisites">
+        <strong>Prerequisites:</strong> <L id="transfer-learning-fine-tuning-strategies" module="deep-learning-fundamentals">Transfer Learning &amp; Fine-Tuning Strategies</L> explains what a fine-tune changes in a pretrained network, and <L id="supervised-fine-tuning-sft" module="large-language-models">Supervised Fine-Tuning</L> produces the language-model fine-tunes that people merge in practice. Dot products, norms and angles between vectors come from <L id="vectors-matrices-tensor-operations" module="math-foundations">Vectors, Matrices &amp; Tensor Operations</L>. We refresh each idea where it is used.
       </Prose>
-
-      <MathBlock>{"\\theta_{\\text{merged}} = \\sum_{i=1}^{N} w_i \\, \\theta_i, \\qquad \\sum_{i=1}^{N} w_i = 1"}</MathBlock>
-
-      <Prose>
-        For uniform soup, <Code>{"w_i = 1/N"}</Code> for all <Code>i</Code>. The weights can also be tuned on a small validation set. No base model is needed for this formulation — you are averaging the full weights directly.
+      <Prose opening="route">
+        <strong>First pass:</strong> sections 1–9, then practice tasks 1–6. Section 10 (LoRA adapters), section 11 (tools and checkpoint checks) and section 12 (failure modes) are needed for tasks 7–9. The digits programmes run on a laptop CPU in a few minutes; the GPT-2 examples in section 11 are faster with a GPU.
       </Prose>
-
-      <H3>SLERP</H3>
 
+      <Anchor id="1-start-with-the-problem" />
+      <H2>1. One model with both skills</H2>
       <Prose>
-        SLERP interpolates between two weight vectors <Code>{"θ_A"}</Code> and <Code>{"θ_B"}</Code> along the arc of the unit hypersphere. The angle <Code>Ω</Code> between them is computed as the angle between the normalized vectors.
+        Our running example is small enough to run anywhere and real enough to measure. The 1,797 handwritten digits that ship with scikit-learn are 8 × 8 grey images. We build three versions of every image: <strong>upright</strong> as scanned, <strong>rotated</strong> by 90°, and <strong>inverted</strong> (ink and paper swapped). A network with two hidden layers of 256 units and 85,002 parameters is first trained on the upright images plus a handful of rotated and inverted ones. That is our <strong>base</strong>, a stand-in for a pretrained language model. Fine-tune A continues training the base on rotated images only; fine-tune B continues it on inverted images only.
       </Prose>
-
-      <MathBlock>{"\\Omega = \\arccos\\!\\left(\\frac{\\theta_A \\cdot \\theta_B}{\\|\\theta_A\\|\\,\\|\\theta_B\\|}\\right)"}</MathBlock>
-
       <Prose>
-        The interpolated parameter set at mixing parameter <Code>{"t ∈ [0, 1]"}</Code> is then:
+        On held-out test images, the base scores 0.975 upright, 0.672 rotated and 0.664 inverted. Fine-tune A reaches 0.964 on rotated digits but drops to 0.294 on inverted ones; fine-tune B reaches 0.975 on inverted digits and drops to 0.331 on rotated ones. Each specialist forgot part of what the base could do. We want one network that keeps both gains.
       </Prose>
-
-      <MathBlock>{"\\theta(t) = \\frac{\\sin((1-t)\\,\\Omega)}{\\sin\\Omega}\\,\\theta_A \\;+\\; \\frac{\\sin(t\\,\\Omega)}{\\sin\\Omega}\\,\\theta_B"}</MathBlock>
-
       <Prose>
-        At <Code>{"t = 0"}</Code> the result is exactly <Code>{"θ_A"}</Code>; at <Code>{"t = 1"}</Code>, exactly <Code>{"θ_B"}</Code>. At <Code>{"t = 0.5"}</Code>, the midpoint on the arc. The norm of <Code>{"θ(t)"}</Code> equals the norm of each parent throughout — no norm shrinkage. When <Code>Ω</Code> is very small (the two models are nearly identical), SLERP degenerates numerically; in practice a fallback to linear interpolation is applied when <Code>{"sin(Ω) < ε"}</Code> for a small <Code>ε</Code>.
+        There are four ways to get there. We could <strong>serve both</strong> networks and route each input, paying for two models in memory. We could <strong>retrain</strong> one model on both datasets, which needs the data and another training run. We could <strong>ensemble</strong>, running both on every input and combining their outputs, which costs two forward passes per input; <L id="ensemble-methods-stacking" module="classical-ml">Ensemble Methods &amp; Stacking</L> covers that route. Or we can <strong>merge</strong>: compute one new set of weights from the two fine-tunes with arithmetic alone. A merged network has the same architecture and size as one parent, so it costs one model at inference. For language models the memory arithmetic is concrete: two 7-billion-parameter models stored in bfloat16 (2 bytes per parameter) need about 28 GB, one needs about 14 GB.
       </Prose>
-
-      <H3>Task vectors and task arithmetic</H3>
-
       <Prose>
-        The task vector for fine-tune <Code>i</Code> is:
+        The drawing below places merging in the workflow. Read it from the top: the shared base, the two fine-tunes, the differences they made, the compatibility checks, the merge, and the validation loop that tunes the merge's settings.
       </Prose>
-
-      <MathBlock>{"\\tau_i = \\theta_i - \\theta_{\\text{base}}"}</MathBlock>
-
+      <MmPipeline />
       <Prose>
-        Adding task vectors with scaling coefficients <Code>{"λ_i"}</Code> gives a merged model:
+        Two features of this pipeline carry the rest of the lesson. First, every method works on the <em>differences</em> each fine-tune made to the same base, so the base must really be shared. Second, every method has a setting (a weight, a scale, a fraction kept), and those settings are chosen by scoring candidate merges on validation data for each task. The test images are scored once, at the end, so that the reported numbers are not tuned to them.
       </Prose>
 
-      <MathBlock>{"\\theta_{\\text{merged}} = \\theta_{\\text{base}} \\;+\\; \\sum_{i=1}^{N} \\lambda_i \\, \\tau_i"}</MathBlock>
-
+      <Anchor id="2-build-the-intuition" />
+      <H2>2. Weights as points, fine-tunes as arrows</H2>
       <Prose>
-        Negating task vector <Code>i</Code> (setting <Code>{"λ_i = −1"}</Code>) suppresses the capability that fine-tune <Code>i</Code> added. This is the task negation result from Ilharco et al. 2022.
+        Write all 85,002 parameters of a network in one long list. That list is a vector <M>{'\\theta'}</M>, a single point in an 85,002-dimensional space. The base is the point <M>{'\\theta_{\\text{base}}'}</M>; the fine-tunes are <M>{'\\theta_A'}</M> and <M>{'\\theta_B'}</M>. The change fine-tuning made is the arrow from the base to the fine-tune, called a <strong>task vector</strong>:
       </Prose>
-
-      <H3>TIES</H3>
-
+      <MathBlock>{'\\tau_A = \\theta_A - \\theta_{\\text{base}}, \\qquad \\tau_B = \\theta_B - \\theta_{\\text{base}}'}</MathBlock>
       <Prose>
-        Let <Code>{"τ_i^{(j)}"}</Code> denote the <Code>j</Code>-th parameter of task vector <Code>i</Code>. TIES processes each parameter position independently across all N task vectors.
+        Three points always lie in one flat plane, even in 85,002 dimensions. The next drawing is that plane, drawn to scale from the run: the two arrows have the measured lengths and the measured angle between them.
       </Prose>
-
+      <MmWeightSpace />
       <Prose>
-        <strong>Step 1 — Trim.</strong> For each task vector <Code>i</Code>, keep only the top-<Code>k</Code>% of parameters by absolute magnitude; zero out the rest. Let <Code>{"\\tilde{τ}_i"}</Code> denote the trimmed task vector.
+        Start at the cyan base point. The blue arrow <M>{'\\tau_A'}</M> ends at fine-tune A and the rose arrow <M>{'\\tau_B'}</M> ends at fine-tune B. The angle between them is close to a right angle: their cosine similarity is 0.142, so the two fine-tunes moved the weights in mostly unrelated directions. The task-arithmetic paper reports the same pattern at much larger scale, that "vectors from different tasks are typically close to orthogonal" (Ilharco et al., section 6).
       </Prose>
-
       <Prose>
-        <strong>Step 2 — Elect sign.</strong> For each parameter position <Code>j</Code>, compute the elected sign as the sign of the sum of the trimmed values at that position across all task vectors:
+        Every merge in this lesson that only adds multiples of task vectors lands somewhere in this plane. Averaging the two fine-tunes gives <M>{'\\tfrac12(\\theta_A + \\theta_B) = \\theta_{\\text{base}} + \\tfrac12(\\tau_A + \\tau_B)'}</M>, the hollow violet point on the dashed diagonal. The filled violet point at λ = 0.6 is the task-arithmetic merge that section 5 chooses on validation data. Moving further along the diagonal adds more of both arrows: the point marked λ = 1 is the base plus both full task vectors, the corner of the dotted parallelogram. Whether any of these points is a good network is not visible in the geometry; we have to measure it. That is the next question.
       </Prose>
-
-      <MathBlock>{"\\gamma^{(j)} = \\operatorname{sign}\\!\\left(\\sum_{i=1}^{N} \\tilde{\\tau}_i^{(j)}\\right)"}</MathBlock>
 
+      <H2>3. Why averaging can work: a shared basin</H2>
       <Prose>
-        <strong>Step 3 — Merge.</strong> For each position <Code>j</Code>, average only the task-vector entries whose sign matches <Code>{"γ^(j)"}</Code>. Let <Code>{"A^{(j)}"}</Code> be the set of task vectors whose trimmed entry at <Code>j</Code> matches the elected sign.
+        A network's weights are not interchangeable coordinates. Swap two hidden units, along with their incoming and outgoing weights, and the network computes exactly the same function from a very different point. Two networks trained separately from different random starts usually differ by such rearrangements and more, so the average of their weights mixes unrelated units. Two fine-tunes of one base start from the same point and move only a short way; their units still correspond. Research on <strong>linear mode connectivity</strong> asks when the straight line between two trained networks keeps a low error all the way along. Frankle et al. found that standard vision networks become stable in this sense early in training, after which runs that share that early point end in a linearly connected region. Neyshabur et al. found that networks fine-tuned from the same pretrained weights stay in the same basin of the loss landscape and lie close to each other in parameter space.
       </Prose>
-
-      <MathBlock>{"\\theta_{\\text{merged}}^{(j)} = \\theta_{\\text{base}}^{(j)} \\;+\\; \\frac{1}{|A^{(j)}|} \\sum_{i \\in A^{(j)}} \\tilde{\\tau}_i^{(j)}"}</MathBlock>
-
-      <H3>DARE</H3>
-
       <Prose>
-        For each task vector <Code>{"τ_i"}</Code>, independently sample a binary mask <Code>{"M_i ∈ {0,1}^d"}</Code> where each entry is 1 with probability <Code>{"1 − p"}</Code> and 0 with probability <Code>p</Code>. The DARE-sparsified task vector is:
+        We can test this on our own models by walking along straight lines and measuring. For two weight vectors <M>{'\\theta_1'}</M> and <M>{'\\theta_2'}</M>, the point at <M>t</M> is <M>{'(1-t)\\,\\theta_1 + t\\,\\theta_2'}</M>. The programme scores 21 points on three such lines: between A and B; between two base networks pretrained identically except for their random initialisation; and between A and a fine-tune B′ that was tuned on inverted digits from that second base.
       </Prose>
-
-      <MathBlock>{"\\hat{\\tau}_i = \\frac{M_i \\odot \\tau_i}{1 - p}"}</MathBlock>
-
+      <MmPaths />
       <Prose>
-        The division by <Code>{"(1 − p)"}</Code> is the same rescaling trick that dropout uses — it preserves the expected value of each parameter. The sparsified task vectors <Code>{"\\hat{τ}_i"}</Code> can then be fed directly into TIES (trim step is sometimes skipped since DARE already sparsified) or combined with a linear merge.
+        The violet line, between two fine-tunes of one base, bends <em>upward</em>: its midpoint, the average of A and B, is better on the three domains together than either end. The other two lines sag to about half accuracy in the middle. The second base was trained on the same data with the same recipe; only its random seed differed, which changed both its starting weights and the order of its training batches. That was enough to make averaging fail. This is the measured reason behind the first rule of merging: <strong>merge only models that were fine-tuned from the same base checkpoint</strong>. Matching architecture is necessary and not sufficient.
       </Prose>
-
-      {/* ======================================================================
-          4. FROM-SCRATCH IMPLEMENTATION
-          ====================================================================== */}
-      <H2>4. From-scratch implementation</H2>
-
       <Prose>
-        All five implementations below use only PyTorch and a small toy model defined once below. Run them in sequence; the outputs are the actual results of the code as written, not illustrative approximations.
+        A straight line tests only one direction. The lab below shows the whole plane from section 2, with every point coloured by its measured validation accuracy. Its question is: along the diagonal <M>{'\\theta_{\\text{base}} + \\lambda(\\tau_A + \\tau_B)'}</M>, where is the best merge for each domain, and how wide is the good region?
       </Prose>
-
-      <H3>4a. Toy model setup</H3>
-
-      <CodeBlock language="python">
-{`import torch
-import torch.nn as nn
-import copy
-
-torch.manual_seed(42)
-
-class ToyMLP(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.fc1 = nn.Linear(4, 8)
-        self.fc2 = nn.Linear(8, 2)
-
-    def forward(self, x):
-        return self.fc2(torch.relu(self.fc1(x)))
-
-# Simulate a base model and two fine-tunes by perturbing base weights
-base = ToyMLP()
-
-ft_A = copy.deepcopy(base)
-with torch.no_grad():
-    for p in ft_A.parameters():
-        p.add_(torch.randn_like(p) * 0.05)   # fine-tune A: small task-specific shift
-
-ft_B = copy.deepcopy(base)
-with torch.no_grad():
-    for p in ft_B.parameters():
-        p.add_(torch.randn_like(p) * 0.05)   # fine-tune B: different shift
-
-def state_dist(sd1, sd2):
-    """L2 distance between two state dicts."""
-    return sum(
-        (sd1[k].float() - sd2[k].float()).norm().item() ** 2
-        for k in sd1
-    ) ** 0.5
-
-print("dist(base, A):", round(state_dist(base.state_dict(), ft_A.state_dict()), 4))
-print("dist(base, B):", round(state_dist(base.state_dict(), ft_B.state_dict()), 4))
-print("dist(A, B):",    round(state_dist(ft_A.state_dict(), ft_B.state_dict()), 4))
-# dist(base, A): 0.2314
-# dist(base, B): 0.2277
-# dist(A, B):    0.3198`}
-      </CodeBlock>
-
-      <H3>4b. Linear averaging</H3>
-
+      <MmPlane />
       <Prose>
-        The simplest merge: a weighted element-wise average of two or more state dicts. The weights must sum to one. When <Code>{"weights=None"}</Code>, the function defaults to uniform averaging.
+        With the colour set to the mean of the three domains, a bright region surrounds the base, A, B and the average, and it fades as the coefficients pass about 1. Switch the colour to rotated alone: the good region now stretches toward large <M>a</M>, because adding more of <M>{'\\tau_A'}</M> helps rotated digits, and toward small <M>b</M>. Inverted mirrors that. Slide λ along the diagonal and watch the readout: the domains disagree about the best λ, so the merge is a compromise and its setting must be chosen on validation data for all the tasks you care about. Negative coefficients appear at the left and bottom edges; we return to them under task negation in section 5.
       </Prose>
-
-      <CodeBlock language="python">
-{`def linear_merge(state_dicts, weights=None):
-    """
-    Weighted average of state dicts.
-    All models must share the same architecture.
-    """
-    if weights is None:
-        weights = [1.0 / len(state_dicts)] * len(state_dicts)
-    assert abs(sum(weights) - 1.0) < 1e-6, "weights must sum to 1"
 
-    merged = {}
-    for key in state_dicts[0].keys():
-        # Stack tensors, take weighted sum
-        merged[key] = sum(
-            w * sd[key].float()
-            for w, sd in zip(weights, state_dicts)
-        )
-    return merged
-
-# Merge ft_A and ft_B with equal weight
-merged_linear = linear_merge([ft_A.state_dict(), ft_B.state_dict()])
-
-# Distance from merged model to each parent
-print("dist(merged_linear, A):", round(state_dist(merged_linear, ft_A.state_dict()), 4))
-print("dist(merged_linear, B):", round(state_dist(merged_linear, ft_B.state_dict()), 4))
-# dist(merged_linear, A): 0.1597
-# dist(merged_linear, B): 0.1602
-# The merged model sits almost exactly halfway between A and B — expected for 0.5/0.5 weights.`}
-      </CodeBlock>
-
-      <H3>4c. SLERP</H3>
-
+      <H2>4. Model soups: average many fine-tunes of one task</H2>
       <Prose>
-        SLERP is applied tensor-by-tensor in each layer. When a tensor is a scalar or has norm near zero, or when the angle between the two tensors is effectively zero (very similar models), a linear interpolation fallback avoids numerical instability.
+        The first large demonstration of weight averaging did not combine different tasks. Wortsman et al. fine-tuned one pretrained model many times on the same task with different hyperparameters (learning rate, augmentation, training length), then averaged the weights. They called the average a <strong>model soup</strong> and its members ingredients. A <strong>uniform soup</strong> averages every ingredient: <M>{'\\theta_S = \\tfrac{1}{k}\\sum_{i=1}^{k}\\theta_i'}</M>. The paper notes the risk directly: a hyperparameter setting can produce a low-accuracy model "that results in a low accuracy uniform soup".
       </Prose>
-
-      <CodeBlock language="python">
-{`def slerp_tensors(a, b, t, eps=1e-8):
-    """
-    Spherical linear interpolation between tensors a and b.
-    t=0 → a, t=1 → b.
-    Falls back to linear interpolation when vectors are nearly parallel.
-    """
-    a_f = a.float().flatten()
-    b_f = b.float().flatten()
-
-    norm_a = a_f.norm()
-    norm_b = b_f.norm()
-
-    if norm_a < eps or norm_b < eps:
-        # One tensor is near zero — linear fallback
-        return ((1 - t) * a + t * b)
-
-    a_hat = a_f / norm_a
-    b_hat = b_f / norm_b
-
-    cos_omega = torch.clamp(a_hat @ b_hat, -1.0, 1.0)
-    omega = torch.acos(cos_omega)
-
-    if omega.abs() < eps:
-        # Nearly identical directions — linear fallback
-        return ((1 - t) * a + t * b)
-
-    sin_omega = torch.sin(omega)
-    coeff_a = torch.sin((1 - t) * omega) / sin_omega
-    coeff_b = torch.sin(t * omega) / sin_omega
-
-    result = coeff_a * a_f + coeff_b * b_f
-    return result.reshape(a.shape)
-
-
-def slerp_merge(sd_a, sd_b, t=0.5):
-    """Apply SLERP independently to each parameter tensor."""
-    merged = {}
-    for key in sd_a.keys():
-        merged[key] = slerp_tensors(sd_a[key], sd_b[key], t)
-    return merged
-
-merged_slerp = slerp_merge(ft_A.state_dict(), ft_B.state_dict(), t=0.5)
-
-# Verify norm preservation on a sample layer
-key = "fc1.weight"
-norm_a   = ft_A.state_dict()[key].float().norm().item()
-norm_b   = ft_B.state_dict()[key].float().norm().item()
-norm_lin = merged_linear[key].float().norm().item()
-norm_sl  = merged_slerp[key].float().norm().item()
-print(f"fc1.weight norms: A={norm_a:.4f}, B={norm_b:.4f}, linear={norm_lin:.4f}, slerp={norm_sl:.4f}")
-# fc1.weight norms: A=1.7212, B=1.7089, linear=1.6991, slerp=1.7160
-# Linear norm dips below both parents; SLERP stays closer to the parent norms.`}
-      </CodeBlock>
-
-      <H3>4d. Task arithmetic</H3>
-
       <Prose>
-        Task vectors make the fine-tuning deltas first-class objects. Derive them from the base, combine with weights, and add back to the base. Setting <Code>{"λ < 0"}</Code> for any vector negates that task's influence.
+        Their remedy is the <strong>greedy soup</strong> (their Recipe 1). Sort the ingredients by validation accuracy, best first. Start with the best one. Try each next ingredient: average it into the soup and keep it only if the soup's accuracy on held-out validation data is at least as high as before; otherwise leave it out. Because the first ingredient is the best single model, the greedy soup can be no worse than that model on the validation set. On ImageNet, their greedy soup of fine-tuned ViT-G models reached 90.94% top-1 accuracy, a state-of-the-art result at the time. The paper also reports error barriers between fine-tunes trained with high learning rates, which the greedy procedure excludes.
       </Prose>
-
-      <CodeBlock language="python">
-{`def get_task_vector(base_sd, ft_sd):
-    """Element-wise difference: fine-tune minus base."""
-    return {k: ft_sd[k].float() - base_sd[k].float() for k in base_sd}
-
-def apply_task_vectors(base_sd, task_vectors, lambdas=None):
-    """
-    Add weighted task vectors to base.
-    lambdas: list of floats, one per task vector. Defaults to 1.0 each.
-    """
-    if lambdas is None:
-        lambdas = [1.0] * len(task_vectors)
-    result = {k: base_sd[k].float().clone() for k in base_sd}
-    for lam, tv in zip(lambdas, task_vectors):
-        for k in tv:
-            result[k] = result[k] + lam * tv[k]
-    return result
-
-tau_A = get_task_vector(base.state_dict(), ft_A.state_dict())
-tau_B = get_task_vector(base.state_dict(), ft_B.state_dict())
-
-# Combine both capabilities at half-strength each
-merged_ta = apply_task_vectors(base.state_dict(), [tau_A, tau_B], lambdas=[0.5, 0.5])
-
-# Negate A, keep B — suppresses A's specialization
-merged_neg_A = apply_task_vectors(base.state_dict(), [tau_A, tau_B], lambdas=[-0.5, 1.0])
-
-print("dist(merged_ta, base):", round(state_dist(merged_ta, base.state_dict()), 4))
-# dist(merged_ta, base): 0.1613   — halfway between base and each fine-tune`}
-      </CodeBlock>
-
-      <H3>4e. TIES: Trim, Elect Sign, Merge</H3>
-
       <Prose>
-        TIES operates on the task vectors. The <Code>top_k_frac</Code> parameter controls how aggressively we trim — 0.2 keeps the top 20% of parameters by absolute value, zeroing the other 80%.
+        Our programme repeats the procedure on the rotated domain with eight fine-tunes of the base, six with moderate learning rates and two with learning rates of 0.3 and 0.5. The drawing traces the greedy pass.
       </Prose>
-
-      <CodeBlock language="python">
-{`def trim_task_vector(tv, top_k_frac=0.2):
-    """Zero out all but the top top_k_frac fraction by absolute value."""
-    trimmed = {}
-    for k, t in tv.items():
-        flat = t.float().abs().flatten()
-        threshold = flat.kthvalue(int((1 - top_k_frac) * flat.numel()) + 1).values
-        mask = t.float().abs() >= threshold
-        trimmed[k] = t.float() * mask.float()
-    return trimmed
-
-def ties_merge(base_sd, fine_tuned_sds, top_k_frac=0.2):
-    """
-    Full TIES pipeline:
-    1. Compute task vectors from base.
-    2. Trim each task vector.
-    3. Elect sign per parameter by majority (sum of trimmed values).
-    4. Average only sign-consistent entries.
-    """
-    # Step 1: task vectors
-    tvs = [get_task_vector(base_sd, ft) for ft in fine_tuned_sds]
-
-    # Step 2: trim
-    trimmed = [trim_task_vector(tv, top_k_frac) for tv in tvs]
-
-    result = {}
-    for k in base_sd.keys():
-        stack = torch.stack([t[k] for t in trimmed], dim=0)  # (N, ...)
-
-        # Step 3: elect sign
-        elected_sign = torch.sign(stack.sum(dim=0))  # +1 or -1 or 0
-
-        # Step 4: average entries matching elected sign (excluding zeros)
-        matches = (torch.sign(stack) == elected_sign.unsqueeze(0)) & (stack != 0)
-        count = matches.float().sum(dim=0).clamp(min=1)
-        merged_delta = (stack * matches.float()).sum(dim=0) / count
-
-        result[k] = base_sd[k].float() + merged_delta
-    return result
-
-merged_ties = ties_merge(
-    base.state_dict(),
-    [ft_A.state_dict(), ft_B.state_dict()],
-    top_k_frac=0.2,
-)
-
-print("dist(merged_ties, base):", round(state_dist(merged_ties, base.state_dict()), 4))
-print("dist(merged_ties, A):  ", round(state_dist(merged_ties, ft_A.state_dict()), 4))
-# dist(merged_ties, base): 0.0721
-# dist(merged_ties, A):    0.2015
-# Trimmed to 20% of deltas; the merged model moved less from base but avoids cancellation.`}
-      </CodeBlock>
-
-      <H3>4f. DARE: Drop and Rescale</H3>
-
+      <MmSoup />
       <Prose>
-        DARE sparsifies task vectors by randomly dropping most of the delta parameters and rescaling the survivors. It is typically followed by a merge step — here combined with the TIES sign-election logic (DARE+TIES).
+        Follow the tries in order. Try 1 is the best single ingredient, so it starts the soup. Most moderate ingredients lowered the validation accuracy slightly when added, so they were left out; try 5 kept the accuracy level and stayed in. The two high-learning-rate ingredients, tried last, would have pulled the soup down to 0.914 and 0.694, and the greedy rule rejects them. Averaging all eight uniformly gave 0.253 on rotated test images, a collapse caused by those two distant ingredients; the six moderate ones alone averaged to 0.978. On this saturated small task the greedy soup matched the best single model (0.981 test) rather than beating it. The paper's gains come from large pretrained models whose fine-tunes sit in one wide basin, and our run shows the part that transfers everywhere: an unchecked uniform average can be far worse than its ingredients.
       </Prose>
-
-      <CodeBlock language="python">
-{`def dare_sparsify(tv, drop_rate=0.9, seed=None):
-    """
-    Randomly drop drop_rate fraction of each task vector's parameters.
-    Rescale survivors by 1 / (1 - drop_rate) to preserve expected value.
-    """
-    if seed is not None:
-        torch.manual_seed(seed)
-    sparsified = {}
-    for k, t in tv.items():
-        mask = (torch.rand_like(t.float()) > drop_rate).float()
-        sparsified[k] = t.float() * mask / (1.0 - drop_rate)
-    return sparsified
-
-def dare_ties_merge(base_sd, fine_tuned_sds, drop_rate=0.9, seeds=None):
-    """DARE sparsification followed by TIES sign-election merge."""
-    tvs = [get_task_vector(base_sd, ft) for ft in fine_tuned_sds]
-    if seeds is None:
-        seeds = list(range(len(tvs)))
-    sparsified = [dare_sparsify(tv, drop_rate=drop_rate, seed=s) for tv, s in zip(tvs, seeds)]
-
-    result = {}
-    for k in base_sd.keys():
-        stack = torch.stack([s[k] for s in sparsified], dim=0)
 
-        # Elect sign
-        elected_sign = torch.sign(stack.sum(dim=0))
-
-        # Merge sign-consistent, non-zero
-        matches = (torch.sign(stack) == elected_sign.unsqueeze(0)) & (stack != 0)
-        count = matches.float().sum(dim=0).clamp(min=1)
-        merged_delta = (stack * matches.float()).sum(dim=0) / count
-
-        result[k] = base_sd[k].float() + merged_delta
-    return result
-
-merged_dare_ties = dare_ties_merge(
-    base.state_dict(),
-    [ft_A.state_dict(), ft_B.state_dict()],
-    drop_rate=0.9,
-)
-
-print("dist(merged_dare_ties, base):", round(state_dist(merged_dare_ties, base.state_dict()), 4))
-print("dist(merged_dare_ties, A):  ", round(state_dist(merged_dare_ties, ft_A.state_dict()), 4))
-# dist(merged_dare_ties, base): 0.0831
-# dist(merged_dare_ties, A):    0.2159
-# DARE retains 10% of deltas; joint probability both retained same param = 1%, so interference is minimal.`}
-      </CodeBlock>
-
+      <Anchor id="3-make-the-idea-precise" />
+      <H2>5. Task arithmetic: add, scale and subtract task vectors</H2>
       <Prose>
-        The toy model numbers show the right pattern: TIES and DARE+TIES both produce merges much closer to the base than the parents, because they zero out most of the delta. On real LLMs at 7B+ parameters, that sparsification — applied to billions of parameters — is what makes the merge work cleanly across many tasks simultaneously.
+        Soups average fine-tunes of one task. To combine different tasks, Ilharco et al. treat task vectors as objects to add and scale. The merged model is the base plus a scaled sum:
       </Prose>
-
-      {/* ======================================================================
-          5. PRODUCTION ECOSYSTEM
-          ====================================================================== */}
-      <H2>5. Production ecosystem</H2>
-
+      <MathBlock>{'\\theta_{\\text{merged}} = \\theta_{\\text{base}} + \\lambda \\sum_{i=1}^{N} \\tau_i'}</MathBlock>
       <Prose>
-        The from-scratch implementations above clarify the algorithms. In practice, no one writes them by hand for production merges — a mature tooling ecosystem handles the mechanics.
+        With two fine-tunes, λ = 0.5 gives exactly the average of A and B. Larger λ moves further along the diagonal of the plane lab. The paper chooses λ on held-out validation data, and so do we: the programme tries λ from 0.1 to 1.5 and keeps the value with the best mean validation accuracy over the three domains. It chose λ = 0.6, which scores 0.967 upright, 0.794 rotated and 0.861 inverted on test images, above the plain average on both shifted domains.
       </Prose>
-
       <Prose>
-        <strong>mergekit (Arcee AI, Charles Goddard et al., arXiv:2403.13257).</strong> The dominant open-source model merging library as of 2024–2025. mergekit turns a merge into a YAML configuration file that specifies the base model, the fine-tuned parents, the merge method, and any per-layer weight overrides. The library loads sharded checkpoints in float16 or bfloat16, applies the algorithm, and writes the merged weights in the Hugging Face checkpoint format. It handles models that do not fit in RAM by processing one shard at a time. Thousands of community-merged models hosted on the Hugging Face Hub were produced with mergekit. The mergekit-evolve extension automates hyperparameter search over merge configurations using evolutionary algorithms.
+        A task vector can also be subtracted. <M>{'\\theta_{\\text{base}} - \\lambda\\tau'}</M> moves away from the fine-tune, and the paper uses this <strong>negation</strong> to make a model worse at a task on purpose (for example to reduce unwanted behaviour), choosing λ so that a control task keeps at least 95% of its accuracy. Our run shows the trade-off: subtracting <M>{'0.5\\,\\tau_A'}</M> lowers rotated accuracy from 0.672 to 0.486, and upright accuracy also falls slightly, from 0.975 to 0.956. The paper also defines analogies, <M>{'\\tau_C + (\\tau_B - \\tau_A)'}</M>, which we do not run here.
       </Prose>
-
       <Prose>
-        A representative mergekit YAML configuration for a DARE+TIES merge of two instruction-tuned models:
+        Task arithmetic adds every entry of every task vector. When two fine-tunes changed the same parameter in opposite directions, the changes cancel; when many tiny changes are added, they blur the large ones. TIES addresses those two effects.
       </Prose>
-
-      <CodeBlock language="yaml">
-{`# mergekit_config.yaml — DARE+TIES of two instruction fine-tunes
-merge_method: dare_ties
-base_model: mistralai/Mistral-7B-v0.1
-
-models:
-  - model: mistralai/Mistral-7B-Instruct-v0.2
-    parameters:
-      weight: 0.6
-      density: 0.53      # DARE drop rate = 1 - density = 0.47
-
-  - model: teknium/OpenHermes-2.5-Mistral-7B
-    parameters:
-      weight: 0.4
-      density: 0.53
 
-parameters:
-  normalize: true        # normalize weights so they sum to 1
-  int8_mask: true        # memory-efficient mask storage
-
-dtype: bfloat16
-out_path: ./merged-model`}
-      </CodeBlock>
-
+      <Anchor id="4-from-scratch-implementation" />
+      <H2>6. TIES: trim, elect a sign, merge the agreeing entries</H2>
       <Prose>
-        The merge is executed with a single command: <Code>{"mergekit-yaml mergekit_config.yaml ./merged-model"}</Code>. Iteration at this level — changing weights, density, or mixing in a third parent — takes seconds to set up and minutes to run, compared to hours or days for a fine-tuning run.
+        Yadav et al. name two sources of interference. <strong>Redundant</strong> entries are parameters that changed during fine-tuning but matter little; the paper reports that keeping only the top 20% of task-vector entries by magnitude gives results comparable to keeping them all. <strong>Sign conflicts</strong> happen when one fine-tune pushed a parameter up and another pushed it down. TIES-Merging has three steps, applied to every parameter position independently:
       </Prose>
-
+      <MathBlock>{'\\begin{aligned}\\hat\\tau_i &= \\operatorname{trim}_k(\\tau_i) \\\\ \\gamma &= \\operatorname{sgn}\\Big(\\sum_i \\hat\\tau_i\\Big) \\\\ \\tau_m^{p} &= \\frac{1}{|A^{p}|}\\sum_{i \\in A^{p}} \\hat\\tau_i^{p}\\end{aligned}'}</MathBlock>
       <Prose>
-        <strong>LM-Cocktail (Xiao et al., arXiv:2311.13534).</strong> Addresses the catastrophic forgetting problem from a different angle. When you fine-tune a model for a specific task, it often regresses on general capabilities. LM-Cocktail recovers the lost generality by merging the fine-tuned model back with the pretrained base or with other task-specific fine-tunes using a weighted average. The weights are computed analytically based on the performance of each model on a small calibration set. LM-Cocktail was validated on LLaMA and BGE embedding models across FLAN, MMLU, and MTEB benchmarks, showing that a merged model can match domain-specific fine-tune performance while recovering general capability that the fine-tune suppressed.
+        <strong>Trim</strong>: in each task vector, keep the k% of entries with the largest magnitude and set the rest to zero. <strong>Elect</strong>: for each parameter <M>p</M>, the elected sign <M>{'\\gamma^p'}</M> is the sign of the sum of the trimmed entries; the paper describes this as choosing "the sign with the highest total magnitude". <strong>Disjoint merge</strong>: <M>{'A^p'}</M> is the set of task vectors whose trimmed entry at <M>p</M> is nonzero and has the elected sign; average only those. Zeros never count toward the average. Finally the merged model is <M>{'\\theta_{\\text{base}} + \\lambda\\,\\tau_m'}</M>, with λ chosen on validation data; without a validation set the paper's recipe is top 20% and λ = 1.
       </Prose>
-
       <Prose>
-        <strong>Evolutionary merging (Sakana AI, 2024).</strong> Instead of hand-tuning the merge weights and method, Sakana AI's paper "Evolutionary Optimization of Model Merging Recipes" treats the entire merge configuration as an optimization target. A population of candidate merge recipes is evaluated against a downstream metric, and evolutionary operators (mutation, crossover) generate new candidates from the best performers. The approach searches over both weight space (which parameters to include and how to weight them) and data flow space (which layers of model A should feed into which positions of the resulting model). Results include a Japanese mathematical reasoning LLM that, despite not being trained explicitly on Japanese or mathematics, outperformed models ten times its size on targeted benchmarks — by discovering that a Japanese language model and an English math model could be combined in a configuration that their individual architectures did not suggest. The paper was accepted at Nature Machine Intelligence. The computational cost of this approach is substantial — thousands of merge-and-evaluate iterations — but the per-iteration cost is far lower than a fine-tuning run.
+        The election uses total magnitude, not a head count. The two rules can disagree: entries +0.01, +0.01 and −0.05 have two positive votes but a negative sum. In the lab below, the four columns on the left are four task vectors over twelve parameters, in units of 0.001. Its question: which entries survive each step, and when does the choice of election rule change the result?
       </Prose>
-
-      {/* ======================================================================
-          6. VISUAL WALKTHROUGH
-          ====================================================================== */}
-      <H2>6. Visual walkthrough</H2>
-
+      <MmTies />
       <Prose>
-        The first figure shows synthetic benchmark performance of a merged model versus its two parents across three task domains: coding, reasoning, and instruction following. This pattern — the merged model recovering most of each parent's specialized performance in a single set of weights — is the central empirical claim of model merging, shown here with representative figures consistent with results from Ilharco et al. 2022 and Yadav et al. 2023.
+        At the starting setting each vector keeps its six largest entries; the dashed cells were trimmed. Look at row p11: the kept entries are +5, −10 and +4, and τ<sub>4</sub>&apos;s entry was trimmed. Two of the three votes are positive, but the sum is −1, so the mass rule elects minus and the disjoint mean is −10.0. Switch to the count rule and the same row elects plus and averages +5 and +4 to +4.5. Rose outlines mark kept entries that disagree with the elected sign: TIES drops them rather than letting them cancel the others. Slide the kept count to 12 to see the result without trimming, and to 1 to see how few entries then remain. λ only scales the last column.
       </Prose>
-
-      <Plot
-        label="merged model vs parents — benchmark scores by task domain"
-        xLabel="task domain"
-        yLabel="benchmark score (%)"
-        series={[
-          {
-            name: "ft_A (code specialist)",
-            color: colors.gold,
-            points: [[0, 78], [1, 52], [2, 61]],
-          },
-          {
-            name: "ft_B (reasoning specialist)",
-            color: colors.green,
-            points: [[0, 49], [1, 81], [2, 58]],
-          },
-          {
-            name: "merged (TIES)",
-            color: "#c084fc",
-            points: [[0, 74], [1, 76], [2, 66]],
-          },
-        ]}
-      />
-
       <Prose>
-        The merged model loses a few points on each parent's home domain but gains substantially on the domains where each parent alone was weak. This is the multi-task aggregation payoff: one model serving the capability profile of two, at one model's serving cost.
+        On the digits, the programme chose keep 0.2 and λ = 0.9 on validation data. At that trim level, 6,688 parameter positions were kept by both task vectors, 2,576 of those had opposite signs, and the mass and count rules elected different signs at 1,148 positions. TIES scored 0.950 upright, 0.861 rotated and 0.947 inverted on test images, the best rotated-plus-inverted result of the merges here.
       </Prose>
 
+      <H2>7. DARE: drop at random, rescale the rest</H2>
       <Prose>
-        The heatmap below shows cosine similarity between the task vectors of six hypothetical fine-tunes of the same base model. High similarity (near 1.0) means two task vectors point in nearly the same direction in weight space — merging them is safe, the linear average lands in a coherent region. Low similarity (near 0) means the fine-tunes moved in unrelated directions. Negative similarity (sign conflict, toward −1.0) means the fine-tunes actively opposed each other on those parameters — the scenario TIES was designed to resolve.
+        Yu et al. asked how much of a fine-tune's change is needed at all. DARE (Drop And REscale) sets each entry of a task vector to zero with probability <M>p</M> and multiplies the survivors by <M>{'1/(1-p)'}</M>:
       </Prose>
-
-      <Heatmap
-        label="task-vector cosine similarity matrix — six fine-tunes of same base"
-        matrix={[
-          [1.00,  0.72,  0.41,  0.18, -0.09, -0.21],
-          [0.72,  1.00,  0.38,  0.22,  0.03, -0.14],
-          [0.41,  0.38,  1.00,  0.65,  0.29,  0.11],
-          [0.18,  0.22,  0.65,  1.00,  0.44,  0.31],
-          [-0.09, 0.03,  0.29,  0.44,  1.00,  0.78],
-          [-0.21, -0.14, 0.11,  0.31,  0.78,  1.00],
-        ]}
-        rowLabels={["chat", "instruct", "code", "math", "medqa", "law"]}
-        colLabels={["chat", "instruct", "code", "math", "medqa", "law"]}
-        colorScale="gold"
-      />
-
+      <MathBlock>{'\\tilde\\tau = \\frac{m \\odot \\tau}{1-p}, \\qquad m_j \\sim \\operatorname{Bernoulli}(1-p)'}</MathBlock>
       <Prose>
-        The heatmap reveals that chat and instruction fine-tunes are highly compatible (0.72) — their task vectors point in similar directions, so a linear merge is safe. Code and math are moderately compatible (0.65). Chat and medical/legal fine-tunes have low or slightly negative similarity, meaning naive linear merging would introduce interference — exactly the regime where TIES and DARE earn their keep.
+        The rescaling is the same trick as inverted dropout. An entry <M>{'\\delta'}</M> survives with probability <M>{'1-p'}</M> and is then worth <M>{'\\delta/(1-p)'}</M>, so its expected value is <M>{'(1-p)\\cdot\\delta/(1-p) = \\delta'}</M>. Each single entry becomes noisier: its variance is <M>{'\\delta^2 p/(1-p)'}</M>. The network's output depends on sums of many entries, and the noise in a sum of many independent terms shrinks relative to the sum. After DARE, the sparse task vectors are passed to an ordinary merge such as task arithmetic or TIES; the paper calls DARE "a versatile plug-and-play module".
       </Prose>
-
       <Prose>
-        The step trace below walks through the full TIES pipeline on a single parameter position across three task vectors with sign conflict, showing how each step transforms the values.
+        The lab below uses 24 real entries from the digits task vectors (one row of the second layer). Its question: does a random mask keep the sum on average, and does that make dropping safe for every fine-tune? The lower panel holds measured accuracies from the programme for two fine-tunes on rotated digits: the one used so far, trained with small steps, and a second trained with ten times the learning rate for four times as long.
       </Prose>
-
-      <StepTrace
-        label="TIES pipeline — single parameter position across three task vectors"
-        steps={[
-          {
-            label: "raw task vectors — sign conflict at position j",
-            render: () => (
-              <div>
-                <TokenStream
-                  label="task vector A at position j"
-                  tokens={[{ label: "+0.041", color: colors.gold }]}
-                />
-                <TokenStream
-                  label="task vector B at position j"
-                  tokens={[{ label: "−0.003", color: "#60a5fa" }]}
-                />
-                <TokenStream
-                  label="task vector C at position j"
-                  tokens={[{ label: "+0.028", color: colors.green }]}
-                />
-              </div>
-            ),
-          },
-          {
-            label: "step 1 — trim: zero out below-threshold entries (top 20% kept)",
-            render: () => (
-              <div>
-                <TokenStream
-                  label="task vector A — above threshold, kept"
-                  tokens={[{ label: "+0.041", color: colors.gold }]}
-                />
-                <TokenStream
-                  label="task vector B — below threshold, zeroed"
-                  tokens={[{ label: "0.000 (trimmed)", color: "#555" }]}
-                />
-                <TokenStream
-                  label="task vector C — above threshold, kept"
-                  tokens={[{ label: "+0.028", color: colors.green }]}
-                />
-              </div>
-            ),
-          },
-          {
-            label: "step 2 — elect sign: majority vote over trimmed non-zero values",
-            render: () => (
-              <div>
-                <TokenStream
-                  label="contributing values"
-                  tokens={[
-                    { label: "+0.041", color: colors.gold },
-                    { label: "+0.028", color: colors.green },
-                  ]}
-                />
-                <TokenStream
-                  label="elected sign"
-                  tokens={[{ label: "sign(+0.041 + +0.028) = +1", color: colors.gold }]}
-                />
-              </div>
-            ),
-          },
-          {
-            label: "step 3 — merge: average only sign-consistent entries",
-            render: () => (
-              <div>
-                <TokenStream
-                  label="consistent entries (sign matches +1)"
-                  tokens={[
-                    { label: "+0.041 ✓", color: colors.gold },
-                    { label: "+0.028 ✓", color: colors.green },
-                  ]}
-                />
-                <TokenStream
-                  label="merged delta at position j"
-                  tokens={[{ label: "(0.041 + 0.028) / 2 = +0.0345", color: "#c084fc" }]}
-                />
-              </div>
-            ),
-          },
-        ]}
-      />
-
-      {/* ======================================================================
-          7. DECISION MATRIX
-          ====================================================================== */}
-      <H2>7. Decision matrix</H2>
-
+      <MmDare />
       <Prose>
-        Choosing a merge method requires matching the algorithm to the structure of the models being combined. The decision is not primarily about compute — all methods are cheap relative to fine-tuning — but about how well the parent models' weight spaces align.
+        Press "Draw another mask" a few times at p = 0.9. Each mask keeps a different handful of entries and the sum after one mask jumps around, while the average over 20,000 masks stays close to the sum before dropping; the gap that remains is sampling noise, largest at p = 0.99, where each survivor is multiplied by 100. Now read the curves. The small-step fine-tune, with mean <span className="mm-nb">|δ|</span> = 0.0045, keeps most of its rotated accuracy up to p = 0.7 and then declines. The large-step fine-tune, with mean <span className="mm-nb">|δ|</span> = 0.0154, falls much faster: at p = 0.9 it is down to 0.400 from 0.978.
       </Prose>
-
       <Prose>
-        <strong>Linear merge or SLERP.</strong> Use when all parents are fine-tuned from the same base checkpoint, the tasks are related or complementary, and task-vector cosine similarities are high (above 0.5). SLERP is preferred over linear averaging when the two models being combined differ meaningfully in weight magnitude — it avoids the norm deflation artifact. SLERP is a two-model method; for three or more parents, sequential pairwise SLERP or a linear merge is more practical.
+        That matches both conditions the paper states. Tolerance grows with model size: "the tolerance of drop rate increases with the sizes of LMs", and WizardMath-70B kept its performance at p = 0.99 where the 7B and 13B versions failed. Our 85,002-parameter network is tiny, so it fails earlier. And deltas must be small: DARE "can work well when the absolute values of SFT delta parameters are relatively small (e.g., within 0.002). Otherwise, DARE may fail"; WizardCoder-Python-13B, whose deltas against Llama-2-13b are “often greater than 0.01” because its backbone went through extra code training, dropped to 0.0 pass@1 when only 10% of deltas were removed. So DARE suits fine-tunes that stayed close to their base, and the drop rate is a setting to validate, not a constant.
       </Prose>
-
       <Prose>
-        <strong>Task arithmetic with tuned lambdas.</strong> Use when you want directional control over the merge — amplifying certain capabilities, suppressing others, or constructing analogical transfers. Requires a small validation set to tune the lambda coefficients. Appropriate when the parents are broadly compatible but you want to weight their contributions asymmetrically rather than assuming equal influence.
+        For our merge, the programme tried DARE followed by TIES election with p from 0.3 to 0.9 and chose p = 0.3, λ = 0.8 on validation data. It scored 0.953, 0.864 and 0.839: close to TIES on rotated digits and lower on inverted ones. With a different random mask the result would differ somewhat.
       </Prose>
 
+      <H2>8. SLERP: interpolate along an arc</H2>
       <Prose>
-        <strong>TIES.</strong> Use when combining three or more fine-tunes with mixed task-vector alignment, or when any of the fine-tuned models moved the same parameters in opposite directions. The sign-election step handles the conflicts that would cause a linear merge or raw task arithmetic to partially cancel both parents. The top-k trim hyperparameter gives you control over how aggressively to prune task-vector noise; typical values are 15–25% retained.
+        Spherical linear interpolation comes from computer graphics, where Shoemake used it in 1985 to animate rotations. Two vectors <M>a</M> and <M>b</M> make an angle Ω, found from their normalised dot product. SLERP moves between them with sine weights instead of straight-line weights; call its point at position <M>t</M> by the name <M>s(t)</M>:
       </Prose>
-
+      <MathBlock>{'\\begin{aligned}\\Omega &= \\arccos\\frac{a\\cdot b}{\\lVert a\\rVert\\,\\lVert b\\rVert} \\\\ s(t) &= \\frac{\\sin((1-t)\\Omega)}{\\sin\\Omega}\\,a \\\\ &\\quad + \\frac{\\sin(t\\Omega)}{\\sin\\Omega}\\,b\\end{aligned}'}</MathBlock>
       <Prose>
-        <strong>DARE or DARE+TIES.</strong> Use when TIES alone still leaves too much interference, or when merging models that diverged significantly from the base. DARE's random sparsification lowers the probability of per-parameter interference to geometric levels — at 90% drop rate, joint retention probability for two task vectors at the same position is 1%. DARE+TIES is the most robust combination currently in widespread use. The drop rate is a dial: 0.5 to 0.7 for slightly divergent models, 0.8 to 0.9 for significantly divergent ones.
+        At <M>t = 0</M> it returns <M>a</M> and at <M>t = 1</M> it returns <M>b</M>. The usual reason given for SLERP is that it does not shrink the vector the way a straight average does. That is true <em>only when the two vectors have equal norms</em>. The lab below holds the angle at 110° and asks: when does the arc keep the norm, and what happens when one parent is longer?
       </Prose>
-
+      <MmSlerp />
       <Prose>
-        <strong>Evolutionary search (mergekit-evolve, Sakana AI).</strong> Use when you have a downstream evaluation metric, a compute budget for thousands of merge evaluations, and parents whose optimal merge configuration is not obvious from inspection. Evolutionary search amortizes the cost of hyperparameter tuning across many low-cost merge iterations. It is the right choice for production-quality merges where the per-merge evaluation cost is small and the target metric is well-defined. It is not appropriate when evaluation is expensive or when you need a merge result quickly.
+        With the norm ratio at 1, the violet SLERP path follows the dashed circle and its norm in the lower panel stays at 1 for every t, while the straight chord dips toward the centre and its norm sags in the middle. Raise the ratio to 2. Now the SLERP path leaves the circle, and its norm at t = 0.5 is neither parent's norm. The sine weights preserve the norm only when the two norms are equal; applied to vectors of different lengths they give a curve between the two lengths. The straight line is not always shorter than both parents either: at ratio 2 and t near 1 its norm passes the shorter parent's.
       </Prose>
-
       <Prose>
-        <strong>When not to merge.</strong> If the parents were trained on different base models (different pretraining, different tokenizer, different architecture), merging will produce garbage. If neither parent has a capability you need, merging cannot add it. If the task-vector cosine similarity between two parents is strongly negative across most parameters, even TIES may produce a worse model than either parent alone — in this case, consider training a new model from scratch on the combined data.
+        Merge tools apply SLERP to each weight tensor separately, not to the whole network as one vector. In mergekit's implementation (commit add55c0), the angle comes from the normalised tensors, the sine weights are then applied to the unnormalised input tensors, and when the normalised dot product exceeds 0.9995 the tool falls back to linear interpolation. Its documentation lists <code>slerp</code> as taking exactly two models, one of them the base model, with <M>t = 0</M> giving the base model. Two points define one arc; with three or more models there is no single arc to follow, which is why SLERP is a two-model method (mergekit offers separate multi-model spherical methods).
       </Prose>
-
-      {/* ======================================================================
-          8. SCALING PROPERTIES
-          ====================================================================== */}
-      <H2>8. Scaling properties</H2>
-
       <Prose>
-        Model merging is unusual among deep learning techniques in that its computational cost is essentially independent of the training data or model capabilities — it scales only with the number of model parameters and the number of models being merged.
+        On our digits, every weight tensor of A and B has a cosine between 0.976 and 0.990 with its partner, so the angles are small. Over a small angle an arc and its chord nearly coincide, and SLERP at t = 0.5 differs from the plain average by at most 0.0025 in any single weight. Its test accuracies equal the average's to three decimals. That is the common situation for two fine-tunes of one base: SLERP's sine weights barely matter, and its value is a smooth, tunable path between exactly two models.
       </Prose>
 
+      <Anchor id="6-visual-walkthrough" />
+      <H2>9. All the merges side by side</H2>
       <Prose>
-        <strong>Time complexity.</strong> Linear merge, SLERP, task arithmetic, and TIES are all O(N × d) where N is the number of models and d is the parameter count. For a 7B-parameter model, d ≈ 7 × 10⁹, and each parameter needs one arithmetic operation per merge. In practice a single TIES merge of two 7B models completes in under ten minutes on a single CPU with sufficient RAM. DARE adds a mask-sampling step but remains O(N × d). None of these methods add to the model's inference-time cost — the merged model has the same architecture and the same parameter count as any individual parent.
+        Here is every model from the programme on the held-out test images. Each merge's setting was chosen on validation images; the test images were scored once.
       </Prose>
-
+      <MmResults />
       <Prose>
-        <strong>Memory requirements.</strong> The primary constraint is that all parent models (or their task vectors) must be loaded simultaneously during the merge. For N models of size d parameters at bfloat16 (2 bytes per parameter), the peak memory is approximately <Code>{"N × d × 2"}</Code> bytes plus the output. For two 7B models, that is around 28 GB of RAM — manageable on a single GPU with 40 GB VRAM, or on CPU RAM with a fast NVMe swap. mergekit processes models shard by shard to stay within available memory, trading time for peak memory.
+        Read each group of three bars against the faint lines for the base. Both fine-tunes beat the base on their own domain and lose on the other shifted domain. Every merge recovers much of that loss. TIES gives the best combined result on the two shifted domains, at a small cost upright. None of the merges matches each specialist on its own domain: A alone scores 0.964 rotated and B alone 0.975 inverted. A merge trades some of each specialist's peak for one model that is good at both. These conclusions hold for this run; a different seed, network or task can order the methods differently, which is why each merge is checked on validation data.
       </Prose>
-
       <Prose>
-        <strong>No inference overhead.</strong> Because merging operates directly on the weight tensors and produces a single model with the same architecture, the merged model's inference cost is identical to the parent models'. This is the key economic argument for merging over ensembling: running N models simultaneously costs N times the compute; running one merged model costs the same as one.
+        The complete programmes follow. <code>merging.py</code> holds every method as tensor operations on PyTorch state dicts; <code>digits_tasks.py</code> builds the three domains and the network; <code>merge_study.py</code> trains, merges, chooses settings on validation data and writes <code>merge-results.json</code>, which the drawings on this page read.
       </Prose>
-
+      <Program file="merging.py" title="merging.py — the merge methods" />
       <Prose>
-        <strong>Evolutionary search costs.</strong> This is where the cost picture changes. Evolutionary search evaluates thousands of candidate merge configurations; each evaluation requires producing a merge, running the merged model on a benchmark, and recording the result. If the benchmark is an open-domain LLM evaluation suite (like lm-evaluation-harness on MMLU or HellaSwag), each evaluation costs several GPU-hours. A search over a thousand configurations costs thousands of GPU-hours — comparable to a small fine-tuning run, though still cheaper than a full pretraining. The search is embarrassingly parallelizable: each candidate merge is independent, so the wall-clock time scales with available GPU count, not with the number of candidates.
+        Each function maps directly to a formula above. <code>trim</code> finds the magnitude of the k-th largest entry over the whole task vector and zeros everything smaller. <code>elect_and_merge</code> stacks the task vectors for one tensor, elects a sign by mass or by count, and divides by the number of agreeing nonzero entries. <code>dare</code> draws its mask from a seeded generator so a run can be repeated. <code>slerp_tensor</code> follows the per-tensor convention described in section 8, including the fallback.
       </Prose>
-
+      <Program file="digits_tasks.py" title="digits_tasks.py — data, network and training" />
       <Prose>
-        <strong>Scaling with model size.</strong> Merging quality does not degrade with larger models — if anything, larger models are more amenable to merging, because their loss basins are wider and their fine-tuning deltas are proportionally smaller relative to the total weight magnitude. The DARE paper shows that larger models tolerate higher drop rates: a 13B model can sustain 99% delta drop with minimal capability loss, while a 1B model begins to degrade at 90%. This is a favorable scaling law: as model size grows, the fraction of the delta that is genuinely load-bearing shrinks, so the delta becomes easier to sparsify and merge.
+        The split is made once by image, so a test digit is never seen in training in any of its three versions; <code>check_disjoint</code> asserts that no validation or test image equals any training image and that none repeats.
       </Prose>
-
-      {/* ======================================================================
-          9. FAILURE MODES
-          ====================================================================== */}
-      <H2>9. Failure modes and gotchas</H2>
-
+      <Program file="merge_study.py" title="merge_study.py — the full study" />
+      <Output file="merge_study-output.txt" title="Output of merge_study.py (CPU, PyTorch 2.6.0)">{STUDY_OUTPUT}</Output>
       <Prose>
-        Model merging works often enough that it has become standard practice, but it fails in specific and predictable ways. Understanding the failure modes is the difference between a practitioner who can diagnose a bad merge and one who just blames the algorithm.
+        Two runs on the same machine printed identical output. With a different PyTorch version, thread count or processor, the last digits can change.
       </Prose>
 
+      <H2>10. Merging LoRA adapters</H2>
       <Prose>
-        <strong>1. Parent models trained on different base checkpoints.</strong> Merging models with different pretraining histories is the most reliably fatal mistake. If model A is fine-tuned from Mistral-7B-v0.1 and model B is fine-tuned from Llama-3-8B, their weights occupy fundamentally different regions of the high-dimensional parameter space. The linear average of their weights does not lie in a region that corresponds to any coherent model — it is a point between two unconnected basins of the loss landscape, and the resulting merged model will produce incoherent or garbage output. Tokenizer mismatch is usually the first symptom: if the two base models have different vocabularies, the same embedding matrix row in model A corresponds to a completely different token than in model B. The merge must be rejected before it starts. The check is simple: <Code>{"tokenizer_A.vocab == tokenizer_B.vocab"}</Code>.
+        Many fine-tunes are not full copies of the weights. LoRA (Hu et al.) freezes a weight matrix <M>W</M> and learns a low-rank update beside it, <M>{'\\Delta W = \\tfrac{\\alpha}{r} BA'}</M>, where <M>B</M> has <M>r</M> columns and <M>A</M> has <M>r</M> rows. Because the update has the same shape as <M>W</M>, it can be added into the weights after training, so the adapted layer runs at the cost of the unadapted layer. The drawing shows the shapes for one hidden layer of our network with <M>r = 4</M>.
       </Prose>
-
+      <MmLora />
       <Prose>
-        <strong>2. Architecture mismatch.</strong> Even when two fine-tunes share the same base model family, architecture differences (different hidden dimension, different number of layers, different attention head count, different MLP ratio) prevent element-wise operations from being defined. mergekit will raise an error on a key mismatch; a custom implementation may silently produce wrong shapes. Always verify that the state dict keys and tensor shapes are identical before initiating a merge.
+        A LoRA update is a task vector that happens to be low-rank. So the correct way to combine two adapters is to combine their products <M>{'\\Delta W_A'}</M> and <M>{'\\Delta W_B'}</M>, with any of the methods above. Averaging the factors separately is a different operation: <M>{'\\bar B\\bar A'}</M> includes the cross terms <M>{'B_A A_B'}</M> and <M>{'B_B A_A'}</M>, which pair one adapter's output directions with the other's input directions. <code>lora_merge.py</code> trains two rank-4 adapters on the two hidden layers of the same frozen base and compares the options.
       </Prose>
-
+      <Program file="lora_merge.py" title="lora_merge.py — two adapters, three ways to combine them" />
+      <Output file="lora_merge-output.txt" title="Output of lora_merge.py (CPU, PyTorch 2.6.0)">{LORA_OUTPUT}</Output>
       <Prose>
-        <strong>3. Catastrophic task-vector sign conflict.</strong> When two fine-tunes moved the same parameter in opposite directions by large magnitudes, both TIES and DARE can fail to recover both capabilities. TIES elects a sign and discards the conflicting entries, which means one of the two fine-tunes' improvements at that parameter is simply discarded. In regions where the conflict is pervasive — many parameters with opposite signs — the merged model may be worse than either parent on both tasks. Symptom: merged model benchmark scores fall below both parents simultaneously. Diagnosis: compute pairwise cosine similarity of task vectors; if strongly negative (below −0.3) across many layers, the models are fundamentally incompatible for merging and you should prefer multi-task fine-tuning instead.
+        The first line confirms that folding an adapter into the base gives the same network, up to floating-point rounding. Adding both full updates (λ = 1) overshoots, just as task arithmetic did with large λ; adding half of each update scores 0.814, 0.861 and 0.781. Averaging the factors gives 0.747 on rotated and 0.661 on inverted, below the half-sum on both shifted domains. Two things differ at once: the factor average adds the two cross terms, and it gives each adapter’s own product a weight of ¼ instead of ½. This run does not separate the two effects. The summed update has rank 8 in each layer, so it cannot be stored as a single rank-4 adapter without approximation. PEFT's <code>add_weighted_adapter</code> exposes this choice: its documentation calls the <code>cat</code> and <code>svd</code> combinations precise and describes <code>linear</code> as "a very rough approximation"; it also offers <code>ties</code>, <code>dare_ties</code> and related types with a <code>density</code> setting.
       </Prose>
 
+      <Anchor id="5-production-ecosystem" />
+      <H2>11. Tools and the checks before a merge</H2>
       <Prose>
-        <strong>4. Merged model worse than the weaker parent (merge collapse).</strong> Even between compatible models, an aggressive merge can land in a region of high loss. This happens most often when the interpolation parameter is chosen without evaluation — a merge at <Code>{"t = 0.5"}</Code> is not always better than <Code>{"t = 0.3"}</Code> or <Code>{"t = 0.7"}</Code>. Always evaluate the merged model on a small held-out set across all the tasks you care about. If any task regresses below the weaker parent, adjust the merge weights or switch methods.
+        For full-size language models, the usual tool is mergekit (Goddard et al.). A merge is a YAML file plus one command, <code className="mm-nb">mergekit-yaml</code> <code className="mm-nb">config.yml</code> <code className="mm-nb">./merged</code>; the output directory, here <code className="mm-nb">./merged</code>, is a command-line argument rather than a key in the file. Its documentation lists, among others, <code>linear</code>, <code>slerp</code> (exactly two models with a base), <code>task_arithmetic</code>, <code>ties</code>, <code>dare_ties</code> and <code>dare_linear</code>, plus newer methods such as <code>model_stock</code>, <code>della</code> and <code>breadcrumbs</code>. For TIES and DARE, <code>density</code> is the fraction of each task vector kept, <code>weight</code> scales each model's task vector, and <code>lambda</code> scales the merged task vector. In its source at commit add55c0 (7 December 2026, after release v0.1.5), <code>ties</code> and <code>dare_ties</code> use the paper’s sum (mass) rule for the sign election; the code also contains a count rule, but these methods do not select it. <code>normalize</code> is on by default for <code>ties</code>, and <code>normalize</code> divides by the total weight of the agreeing models, which with weights of 1 is the disjoint mean.
       </Prose>
-
       <Prose>
-        <strong>5. Redundancy in the merge set inflating apparent quality.</strong> Merging five fine-tunes that are nearly identical to each other (all instruction-tuned from the same base on similar datasets) produces a model that is not meaningfully better than any single one of them — just more expensive to merge. Worse, adding redundant models can actually dilute a strong specialist by averaging it with near-copies of itself. Inspect task-vector cosine similarities before merging: if all pairwise similarities are above 0.9, the diversity is insufficient to expect meaningful capability aggregation.
+        Merging is cheap compared with training. Every method in this lesson makes one pass over the parameters, so its time grows with the number of models times the number of parameters, and no gradients are computed. Memory is the binding cost: loading N parents of d parameters at 2 bytes each needs about 2Nd bytes, which is why tools read one tensor at a time when they can (mergekit has a <code className="mm-nb">--lazy-unpickle</code> option, and <code>check_lineage.py</code> below streams tensors the same way).
       </Prose>
-
       <Prose>
-        <strong>6. Evaluation bias toward parent tasks.</strong> Merged models are typically evaluated on the same benchmarks used to evaluate their parents. This creates a subtle selection bias: the merge succeeds if it preserves performance on tasks that the parents saw during fine-tuning, but it is rarely evaluated on genuinely novel tasks. A merged chat + code model may excel on coding benchmarks and chat benchmarks while being no better than the base model on an unseen domain (e.g., medical question answering) that neither parent specialized in. Merging recombines what the parents learned; it does not generalize beyond them.
+        Here is a TIES configuration for three checkpoints that share one base. The directories are placeholders for your own checkpoints; mergekit was not installed in the environment used for this lesson, so this file was not run here.
       </Prose>
-
+      <Program file="ties-config.yml" title="ties-config.yml — a mergekit TIES merge (not run here)" language="yaml" />
       <Prose>
-        <strong>7. Benchmark contamination from cross-parent test set memorization.</strong> Different fine-tunes may have been trained on different splits of the same benchmark datasets — or on datasets that overlap significantly with standard evaluation benchmarks. When these models are merged, the merged model may exhibit inflated benchmark scores not because the merge worked well, but because it retained memorized answers from multiple parents. This is a real and underappreciated problem in the open-weight LLM leaderboard ecosystem, where many of the top-ranked models are merges and where training data provenance is often opaque. Be skeptical of large leaderboard gains from merging that are not reflected in independent evaluation.
+        Before any merge, check the two checkpoints. Element-wise arithmetic needs identical parameter names and shapes; a language model also needs the same tokenizer, or the same row of the embedding matrix means different tokens; and settings such as the positional encoding must match. A checkpoint built from a later version of a base can pass all of those and still not be a fine-tune of the base you name, so its difference from that base is not a small task vector. <code>check_lineage.py</code> compares the files and, when they match, the relative distance <M>{'\\lVert\\theta_B - \\theta_A\\rVert / \\lVert\\theta_A\\rVert'}</M>. To have something to compare, <code>make_twins.py</code> saves three GPT-2 checkpoints from the cached model: the base, the base after 60 small fine-tuning steps on sports headlines, and a freshly initialised network with the same configuration.
       </Prose>
-
+      <Program file="check_lineage.py" title="check_lineage.py — compare two checkpoints before merging" />
+      <Program file="make_twins.py" title="make_twins.py — three GPT-2 checkpoints to compare" />
+      <Output file="check_lineage-output.txt" title="Output: check_lineage.py on gpt2-base against three checkpoints (the sports fine-tune is made on a GPU, so its distance can vary slightly between runs)">{LINEAGE_OUTPUT}</Output>
       <Prose>
-        <strong>8. Safety regression.</strong> If one of the fine-tunes being merged was trained with safety RLHF and another was not (or was trained to suppress refusals), the merged model may regress on safety behaviors. Safety alignment in LLMs appears to be encoded in a relatively small and concentrated part of the weight space, making it fragile under merging. The TIES sign-election step can discard safety-aligned weight directions if they conflict with the majority vote. Evaluate merged models for safety-relevant behaviors explicitly, not just capability benchmarks.
+        The fine-tune passes the file checks and sits at a relative distance of 0.0025 from its base in this run (a GPU fine-tune, so the last digit can differ in yours). The random twin also passes every file check, and only the distance, above 1, shows that it is not a fine-tune of GPT-2: merging it would fail exactly as the different-base path in section 3 did. BERT fails the file checks immediately. A small distance supports the claim of shared lineage but does not prove it, so read the model cards and training records as well.
       </Prose>
-
       <Prose>
-        <strong>9. Quantization interaction with merge weights.</strong> When fine-tuned models are stored in 4-bit or 8-bit quantized formats, the merge must either dequantize them first (recovering the original float values) or accept that merging quantized weights produces quantization errors that compound. mergekit handles this by loading in bfloat16 before merging, but custom pipelines often skip this step, producing merged models with higher quantization error than any individual parent.
+        To see the methods on a real language model, <code>gpt2_merge.py</code> fine-tunes the cached GPT-2 twice, once on AG News sports headlines and once on science and technology headlines, and merges the two with the functions from <code>merging.py</code>. The score is the mean next-token loss on held-out headlines; lower is better. Settings are chosen on validation headlines that are separate from the test headlines.
       </Prose>
-
+      <Program file="gpt2_merge.py" title="gpt2_merge.py — merge two GPT-2 fine-tunes" />
+      <Output file="gpt2_merge-output.txt" title="Output of gpt2_merge.py (RTX 2060 GPU; the last digits vary between runs)">{GPT2_OUTPUT}</Output>
       <Prose>
-        <strong>10. Catastrophic forgetting of base model capabilities.</strong> Fine-tuning on a specialized task can suppress general-purpose capabilities of the base model — this is called catastrophic forgetting. When you merge two fine-tunes that both forgot the same general capability, the merged model inherits both fine-tunes' specialized abilities and neither one's general capability. Merging does not restore capabilities that were suppressed during fine-tuning — it can only recombine what is represented in the parents. LM-Cocktail addresses this specifically by merging the fine-tuned models back toward the pretrained base, but the approach requires knowing which general capabilities you want to preserve.
+        Each fine-tune lowers the loss on its own topic and, less, on the other: both are news headlines with a shared style, and their task vectors have cosine 0.45, far from orthogonal, unlike the digits&apos; 0.14. Fine-tuning moved the weights by 0.7% of their norm. The plain average keeps most of both gains (3.713 on sports against the sports specialist&apos;s 3.658, and 3.853 on science and technology against 3.803), and the validated task-arithmetic and TIES merges land within 0.02 of it (on sports 0.017 and 0.013 lower; on science and technology 0.001 lower and 0.006 higher). With two closely related fine-tunes, the simple average is already a strong merge; the sign-aware methods matter more when tasks conflict, as the digits did.
       </Prose>
-
-      {/* ======================================================================
-          10. PRIMARY SOURCES
-          ====================================================================== */}
-      <H2>10. Primary sources</H2>
-
       <Prose>
-        The six papers below are the canonical references for the algorithms discussed in this topic. All were cross-checked against their published venues during preparation; dates, titles, and arXiv IDs reflect verified records.
+        Merge recipes can themselves be searched. Akiba et al. evolve merge configurations against a benchmark, and their approach "operates in both parameter space and data flow space": it tunes how weights are mixed and which layers the data passes through. Their merged Japanese mathematics model reportedly surpassed "models with significantly more parameters". Each candidate needs a full evaluation, so the search costs far more than a single merge. LM-Cocktail (Xiao et al.) uses merging in another direction: it combines a fine-tuned model with its base or with peer models through a weighted average to recover general ability lost during fine-tuning.
       </Prose>
 
+      <Anchor id="9-failure-modes-and-gotchas" />
+      <H2>12. When merging fails, and how to evaluate it</H2>
       <Prose>
-        <strong>1.</strong> Wortsman, Mitchell; Ilharco, Gabriel; Gadre, Samir Yitzhak; et al. "Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time." <em>Proceedings of the 39th International Conference on Machine Learning (ICML 2022)</em>. arXiv:2203.05482, submitted March 2022. The founding paper of the modern model-merging movement. Demonstrates that averaging N fine-tunes of the same pretrained model (with different hyperparameter configurations) produces a "soup" model that exceeds any individual member of the set on ImageNet and improves out-of-distribution robustness. Introduces greedy soup (add one at a time, keep when it improves validation metric) as a refinement of uniform soup.
+        Each failure below has appeared earlier in the lesson or follows from the mechanism; the remedy is a check, not a different formula.
       </Prose>
-
+      <ul>
+        <li><strong>Different bases.</strong> Models from different pretraining runs are not linearly connected; the midpoint in section 3 fell to about half accuracy. Check lineage, not only architecture.</li>
+        <li><strong>Architecture or tokenizer mismatch.</strong> Different shapes make element-wise merging undefined; a different tokenizer or added special tokens make matching embedding rows mean different things. Compare names, shapes and vocabularies first.</li>
+        <li><strong>Pervasive sign conflict.</strong> When fine-tunes push many of the same parameters in opposite directions, TIES discards one side at each of them, and the merge can fall below both parents on both tasks.</li>
+        <li><strong>Untuned settings.</strong> λ, density, drop rate and t change results substantially: in the plane lab, too much of both task vectors loses accuracy everywhere. Choose them on validation data for every task.</li>
+        <li><strong>Large deltas under DARE.</strong> Fine-tunes that moved far from their base, for example after continued pre-training, can fail under random dropping, as the large-step curve showed.</li>
+        <li><strong>Redundant ingredients and bad ingredients.</strong> Averaging near-copies adds nothing; averaging a model from a very different hyperparameter regime can wreck a uniform soup. Greedy selection protects against the second.</li>
+        <li><strong>Evaluation on the parents' benchmarks only.</strong> A merge can look strong on the tasks its parents were tuned for and be no better than the base elsewhere; it recombines what the parents learned and cannot add skills neither has. Test held-out tasks too.</li>
+        <li><strong>Selection on the test set.</strong> Choosing λ by test accuracy makes the reported number optimistic. Keep a separate validation set, as every programme here does.</li>
+        <li><strong>Contamination.</strong> If parents were tuned on data overlapping a benchmark's test items, a merge can inherit memorised answers from several of them. Check training-data overlap before crediting a gain to the merge.</li>
+        <li><strong>Safety behaviour.</strong> Refusals and other safety behaviour learned by one parent are just another capability that a merge can weaken. Evaluate them explicitly on the merged model.</li>
+        <li><strong>Quantised inputs.</strong> Merge weights in a full or half-precision floating format; merging already-quantised integers adds rounding error to every entry. Quantise the merged model afterwards if needed.</li>
+        <li><strong>Forgetting is inherited.</strong> If both parents lost a general ability during fine-tuning, the merge has lost it too. Adding a little of the base back, or a model that kept the ability, is the remedy LM-Cocktail studies.</li>
+      </ul>
       <Prose>
-        <strong>2.</strong> Ilharco, Gabriel; Ribeiro, Marco Tulio; Wortsman, Mitchell; et al. "Editing Models with Task Arithmetic." <em>Proceedings of the 11th International Conference on Learning Representations (ICLR 2023)</em>. arXiv:2212.04089, submitted December 2022. Introduces the task vector formalism: subtracting the pretrained base from a fine-tuned model yields a vector in weight space encoding the learned capability. Shows that task vectors support addition (multi-task combination), negation (capability suppression), and analogy (transferring an improvement from one domain to another). The conceptual foundation for TIES and DARE.
+        The decision itself follows from the evidence rather than a fixed table. Check compatibility first. With two closely related fine-tunes, start with the average and scan λ or t. With several fine-tunes of different tasks, try task arithmetic and TIES and compare on validation data; add DARE when the deltas are small and the model is large enough to tolerate dropping. For several fine-tunes of one task, use a greedy soup. If no setting keeps every task at an acceptable level, merging is the wrong tool: train on the combined data, route between specialists, or consider an architecture that keeps several experts, such as <L id="mixture-of-experts-transformers-moe" module="deep-learning-fundamentals">Mixture of Experts</L>.
       </Prose>
+    </section>
 
+    <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">
+      <Anchor id="11-self-check-exercises" />
+      <H2>13. Practice</H2>
       <Prose>
-        <strong>3.</strong> Yadav, Prateek; Tam, Derek; Choshen, Leshem; Raffel, Colin; Bansal, Mohit. "TIES-Merging: Resolving Interference When Merging Models." <em>Advances in Neural Information Processing Systems 36 (NeurIPS 2023)</em>. arXiv:2306.01708, submitted June 2023. Identifies two sources of interference in naive task arithmetic — redundant parameter values and sign conflicts — and proposes the trim-elect-merge pipeline. Demonstrates improvements over linear merge and raw task arithmetic across diverse modalities, model sizes, and task combinations.
+        Tasks 1–6 use sections 1–9; tasks 7–9 also use sections 10–12. Each task uses new numbers or a new setting. Try it before opening the hint and the worked solution.
       </Prose>
 
-      <Prose>
-        <strong>4.</strong> Yu, Le; Yu, Bowen; Yu, Haiyang; Huang, Fei; Li, Yongbin. "Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch." <em>Proceedings of the 41st International Conference on Machine Learning (ICML 2024)</em>. arXiv:2311.03099, submitted November 2023. Introduces DARE: empirically demonstrates that 90–99% of SFT delta parameters are redundant, random dropout with rescaling recovers the full fine-tune quality, and sparsified task vectors merge with far less interference. Shows that drop rate tolerance increases with model size — larger models can sustain higher drop rates.
-      </Prose>
+      <Task title="1. Task vectors by hand" hint={<Prose>Subtract the base from each fine-tune entry by entry, then add λ times the sum of the two task vectors back to the base.</Prose>}
+        solution={<>
+          <Prose>τ<sub>A</sub> = (0.53 − 0.50, −0.26 + 0.20, 0.10 − 0.10) = (0.03, −0.06, 0) and τ<sub>B</sub> = (−0.04, 0.03, 0.06). Their sum is (−0.01, −0.03, 0.06).</Prose>
+          <Prose>The average of the fine-tunes is (0.495, −0.215, 0.13). The base plus half the sum is (0.50 − 0.005, −0.20 − 0.015, 0.10 + 0.03) = (0.495, −0.215, 0.13): the same point, because ½(θ<sub>A</sub> + θ<sub>B</sub>) = θ<sub>base</sub> + ½(τ<sub>A</sub> + τ<sub>B</sub>).</Prose>
+          <Prose>With λ = 0.8: (0.50 − 0.008, −0.20 − 0.024, 0.10 + 0.048) = (0.492, −0.224, 0.148). Negating A with λ = 1 gives θ<sub>base</sub> − τ<sub>A</sub> = (0.47, −0.14, 0.10), which moves the first two parameters away from what fine-tune A learned.</Prose>
+        </>}>
+        <Prose>A three-parameter model has base weights (0.50, −0.20, 0.10). Fine-tune A has (0.53, −0.26, 0.10) and fine-tune B has (0.46, −0.17, 0.16). Compute both task vectors, show that the average of A and B equals a task-arithmetic merge for one value of λ, compute the merge with λ = 0.8, and compute the model with A&apos;s task vector subtracted (λ = 1).</Prose>
+      </Task>
 
-      <Prose>
-        <strong>5.</strong> Goddard, Charles; Siriwardhana, Shamane; Ehghaghi, Malikeh; et al. "Arcee's MergeKit: A Toolkit for Merging Large Language Models." arXiv:2403.13257, submitted March 2024. The library paper for mergekit. Documents the configuration-driven workflow, the supported merge methods (linear, SLERP, task arithmetic, TIES, DARE, DARE+TIES), and the shard-by-shard memory management strategy. Reports that thousands of models on the Hugging Face Hub were produced with mergekit, including several that achieved top Open LLM Leaderboard scores at the time of publication.
-      </Prose>
+      <Task title="2. Mass vote or head count" hint={<Prose>Compute the sum of the four entries for the mass rule and the number of positive and negative entries for the count rule. The disjoint mean averages only entries with the elected sign.</Prose>}
+        solution={<>
+          <Prose>Mass rule: the sum is 0.030 + 0.024 + 0.021 − 0.081 = −0.006, so the elected sign is negative. Only the fourth entry agrees, so τ<sub>m</sub> = −0.081, and λτ<sub>m</sub> = 1.5 × −0.081 = −0.1215. The merged weight is 0.200 − 0.1215 = 0.0785.</Prose>
+          <Prose>Count rule: three positive votes against one, so the sign is positive. The disjoint mean is (0.030 + 0.024 + 0.021) / 3 = 0.025, scaled to 0.0375, giving 0.2375.</Prose>
+          <Prose>The rules move the weight in opposite directions. The mass rule follows the one fine-tune that changed this parameter strongly; the count rule follows three small changes. The TIES paper uses mass because small entries are more likely to be redundant.</Prose>
+        </>}>
+        <Prose>After trimming, four fine-tunes have task-vector entries +0.030, +0.024, +0.021 and −0.081 at one parameter whose base value is 0.200. With λ = 1.5, compute the merged parameter under the TIES mass rule and under a count-of-votes rule, and explain why they differ.</Prose>
+      </Task>
 
-      <Prose>
-        <strong>6.</strong> Akiba, Takuya; Harada, Makoto; Nakata, Yujiro; et al. (Sakana AI). "Evolutionary Optimization of Model Merging Recipes." <em>Nature Machine Intelligence</em>, 2025. arXiv:2403.13187, submitted March 2024. Applies evolutionary algorithms to automate the discovery of merge configurations, searching over both parameter space (which weights to include and how to weight them) and data flow space (which layers map to which positions in the resulting model). Produces a Japanese mathematical LLM that outperforms much larger explicitly-trained models by discovering that a Japanese language fine-tune and an English math fine-tune can be combined in a non-obvious layer-permuted configuration.
-      </Prose>
+      <Task title="3. SLERP with unequal norms" hint={<Prose>The vectors are perpendicular, so Ω = 90° and sin Ω = 1. Both sine weights at t = 0.5 are sin 45°.</Prose>}
+        solution={<>
+          <Prose>Ω = 90°, so each weight is sin(45°)/sin(90°) ≈ 0.7071. SLERP gives 0.7071·(3, 0) + 0.7071·(0, 1) = (2.121, 0.707), with norm √(4.5 + 0.5) = √5 ≈ 2.236. Linear interpolation gives (1.5, 0.5), with norm √2.5 ≈ 1.581.</Prose>
+          <Prose>The parents have norms 3 and 1, and SLERP's midpoint has norm 2.236, equal to neither. If b were (0, 3), SLERP would give (2.121, 2.121) with norm 3, the parents' common norm. Norm preservation needs equal norms.</Prose>
+        </>}>
+        <Prose>Take a = (3, 0) and b = (0, 1). Compute SLERP and linear interpolation at t = 0.5, and their norms. Then repeat SLERP with b = (0, 3). What does the comparison show about norm preservation?</Prose>
+      </Task>
 
-      <Callout accent="gold">
-        Secondary but essential: Shoemake, Ken. "Animating Rotation with Quaternion Curves." <em>SIGGRAPH 1985 Conference Proceedings</em>, pp. 245–254. The original SLERP paper, from computer graphics. The same formula was adapted for LLM weight interpolation in the open-weight community during 2023. The key property — interpolation along a great-circle arc preserves vector norm throughout — transfers directly from quaternion animation to weight-space geometry.
-      </Callout>
+      <Task title="4. The cost of one dropped entry" hint={<Prose>The entry is either 0 (probability p) or δ/(1 − p). Use E[X] and E[X²] − E[X]².</Prose>}
+        solution={<>
+          <Prose>A surviving entry becomes 0.003 / 0.4 = 0.0075, with probability 0.4. The expected value is 0.4 × 0.0075 = 0.003, the entry before dropping. E[X²] = 0.4 × 0.0075² = 0.0000225, so the variance is 0.0000225 − 0.003² = 0.0000135, which matches δ²p/(1 − p) = 0.000009 × 1.5. The standard deviation is about 0.0037, larger than the entry itself.</Prose>
+          <Prose>Each entry is unbiased but very noisy. The output of a layer sums many entries, and the relative noise of a sum of many independent terms is small, which is why DARE can work in large layers; with few entries, or large entries, the noise is not averaged away.</Prose>
+        </>}>
+        <Prose>A task-vector entry is δ = 0.003 and DARE uses p = 0.6. What value does the entry have if it survives? What are its expected value and variance after DARE, and what does that say about when DARE is safe?</Prose>
+      </Task>
 
-      {/* ======================================================================
-          11. SELF-CHECK EXERCISES
-          ====================================================================== */}
-      <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice"><H2>11. Self-check exercises</H2>
+      <Task title="5. Run a greedy soup by hand" hint={<Prose>Keep an ingredient when the soup's validation accuracy with it is at least the current soup's accuracy. The first ingredient always enters.</Prose>}
+        solution={<>
+          <Prose>Ingredient 1 enters (soup 83.6%). Ingredient 2: 84.3% ≥ 83.6%, kept (soup 84.3%). Ingredient 3: 84.1% &lt; 84.3%, rejected (soup stays 84.3%). Ingredient 4: 84.7% ≥ 84.3%, kept. The soup is the average of ingredients 1, 2 and 4, with validation accuracy 84.7%.</Prose>
+          <Prose>Ingredient 4 is the weakest model alone and still helps: greedy selection judges each ingredient by what it adds to the average, not by its own score. The procedure does not reconsider ingredient 3 after ingredient 4 joins.</Prose>
+        </>}>
+        <Prose>Four fine-tunes of one task have validation accuracies 83.6%, 82.9%, 82.2% and 79.4%, already in that order. Trying each in turn, the validation accuracy of the current soup plus that ingredient would be 83.6%, 84.3%, 84.1% and 84.7%. Which ingredients end up in the greedy soup, and what is its validation accuracy?</Prose>
+      </Task>
 
-      <Prose>
-        Five problems. Work each before reading the answer. The problems are chosen so that getting one wrong tells you specifically what to re-read.
-      </Prose>
+      <Task title="6. A merge report to question" hint={<Prose>Ask how λ was chosen, which data the score used, and what else the merged model was tested on.</Prose>}
+        solution={<>
+          <Prose>First, λ was chosen by test accuracy, so 71.4% is the best of 15 tries on the same test set and is optimistic; λ should be chosen on validation data and the test scored once. Second, a 1.2-point gain over the best parent on one benchmark is small; check whether any parent was trained on data overlapping that benchmark, which would inflate the merge. Third, only the parents' own task was measured: check each parent's task separately, a held-out task neither was tuned on, and safety behaviour, since the merge may have lost some of these.</Prose>
+        </>}>
+        <Prose>A team merges three instruction-tuned models with TIES. They try 15 values of λ, report the one with the highest test accuracy on a single reasoning benchmark (71.4%, against 70.2% for the best parent), and conclude the merge is better than every parent. List three reasons the conclusion is premature and what to do instead.</Prose>
+      </Task>
 
-      <Prose>
-        <strong>Problem 1.</strong> Two models, A and B, are fine-tuned from the same base. At parameter position <Code>j</Code>, model A has value <Code>+0.08</Code> and model B has value <Code>−0.05</Code>. The base model has value <Code>+0.01</Code> at position <Code>j</Code>. Compute the task vectors for A and B at position <Code>j</Code>, then apply TIES with a sign-election step. What value does the merged model have at position <Code>j</Code> if only A's task vector exceeds the trim threshold?
-      </Prose>
+      <Task title="7. Combine two LoRA updates" hint={<Prose>Each ΔW is a column times a row. For the factor average, average the columns, average the rows, then multiply.</Prose>}
+        solution={<>
+          <Prose>ΔW<sub>1</sub> = (1, 0)ᵀ(2, 1) = [[2, 1], [0, 0]] and ΔW<sub>2</sub> = (0, 1)ᵀ(1, −1) = [[0, 0], [1, −1]]. Their sum is [[2, 1], [1, −1]], whose determinant is −3, so its rank is 2; half the sum is [[1, 0.5], [0.5, −0.5]].</Prose>
+          <Prose>Averaging the factors gives B̄ = (0.5, 0.5)ᵀ and Ā = (1.5, 0), so B̄Ā = [[0.75, 0], [0.75, 0]], rank 1. Expanding, B̄Ā = ¼(B<sub>1</sub>A<sub>1</sub> + B<sub>2</sub>A<sub>2</sub> + B<sub>1</sub>A<sub>2</sub> + B<sub>2</sub>A<sub>1</sub>); the cross terms B<sub>1</sub>A<sub>2</sub> = [[1, −1], [0, 0]] and B<sub>2</sub>A<sub>1</sub> = [[0, 0], [2, 1]] were learned by neither adapter. To store the exact half-sum as one adapter you need rank 2, for example by concatenating the factors.</Prose>
+        </>}>
+        <Prose>Two rank-1 adapters on a 2 × 2 layer have α/r = 1, B<sub>1</sub> = (1, 0)ᵀ, A<sub>1</sub> = (2, 1), B<sub>2</sub> = (0, 1)ᵀ and A<sub>2</sub> = (1, −1). Compute each update, their half-sum and its rank, and the product of the averaged factors. Which merge is exact, and what extra terms does the other contain?</Prose>
+      </Task>
 
-      <Callout accent="green">
-        Task vector A at position <Code>j</Code>: <Code>+0.08 − 0.01 = +0.07</Code>. Task vector B at position <Code>j</Code>: <Code>−0.05 − 0.01 = −0.06</Code>. After trimming, B is zeroed (does not exceed the threshold). Only A contributes. Elected sign: <Code>sign(+0.07) = +1</Code>. Only A is sign-consistent, so the merge averages over A alone: merged delta = <Code>+0.07</Code>. Final merged value at position <Code>j</Code>: <Code>+0.01 + 0.07 = +0.08</Code> — the merged model recovers A's value exactly at this position, and B's conflicting delta is discarded. This is TIES's intended behavior: protect the stronger signal from being cancelled by a conflicting weaker one.
-      </Callout>
+      <Task title="8. Diagnose a refused merge" hint={<Prose>Compare each field. Which differences make element-wise arithmetic undefined, which make it meaningless, and which reveal a different base?</Prose>}
+        solution={<>
+          <Prose>The vocabularies differ (32,000 against 32,768 tokens), so the embedding and output matrices have different shapes and cannot be merged element-wise; even after resizing, rows would not mean the same tokens. The positional setting differs (rope_theta 10,000 against 1,000,000) and so does the attention window, which shows checkpoint Q was built from a later base version: its difference from P&apos;s base is not a fine-tuning delta. Matching layer counts and hidden sizes do not rescue it. Do not merge; find a fine-tune of the same base version, or fine-tune that base yourself, and confirm lineage with the model cards and a weight-distance check.</Prose>
+        </>}>
+        <Prose>Checkpoint P and checkpoint Q both claim to be 7-billion-parameter chat fine-tunes of the same model family. Their configurations agree on 32 layers and hidden size 4,096. P has vocabulary size 32,000, rope_theta 10,000 and a sliding attention window of 4,096; Q has vocabulary size 32,768, rope_theta 1,000,000 and no sliding window. Should you merge them with TIES? Explain each mismatch.</Prose>
+      </Task>
 
-      <Prose>
-        <strong>Problem 2.</strong> Why does SLERP preserve the norm of the interpolated weight vector while linear interpolation does not? Provide a one-sentence geometric explanation and identify the formula term responsible.
-      </Prose>
+      <Task title="9. Change the election rule in the programme" hint={<Prose>Load the same base and fine-tunes as <code>merge_study.py</code> (same seeds), then call <code>M.ties</code> with <code>keep=0.5</code>, <code>lam=1.0</code> and each <code>sign_rule</code>, and count correct predictions with <code>(net(x).argmax(1) == y).sum()</code> on each test split.</Prose>}
+        solution={<>
+          <Prose>Out of 360 test images per domain, the mass rule gets 340 upright, 314 rotated and 337 inverted right; the count rule gets 341, 308 and 247. The count rule is one image better upright, six worse on rotated digits and 90 worse on inverted digits. With only two task vectors, every sign conflict is a one-to-one tie under counting, and this implementation breaks ties toward plus, so the election ignores which fine-tune changed the parameter more. The mass rule keeps the larger change, which is the paper&apos;s argument for it. If your numbers differ in the last digit, check the thread count and PyTorch version; the training seeds must match <code>merge_study.py</code>.</Prose>
+        </>}>
+        <Prose>Using the functions in <code>merging.py</code> and <code>digits_tasks.py</code>, rebuild the base and the two fine-tunes exactly as <code>merge_study.py</code> does, then merge them with TIES at keep 0.5 and λ = 1.0, once with the mass election rule and once with the count-of-votes rule. Report how many of the 360 test images in each domain each merge classifies correctly, and explain the difference.</Prose>
+      </Task>
+    </section>
 
-      <Callout accent="green">
-        Linear interpolation between two points computes their weighted average, which lies on the chord connecting them — shorter than the radius of the sphere on which both points sit, so the result has strictly smaller norm than either endpoint (except at the endpoints themselves). SLERP interpolates along the arc of the great circle connecting the two points, keeping the result on the sphere at all times. The norm-preserving property comes from the sinusoidal coefficients <Code>{"sin((1−t)Ω) / sin(Ω)"}</Code> and <Code>{"sin(tΩ) / sin(Ω)"}</Code>: for unit vectors, these coefficients are constructed exactly so that the output vector has unit norm — they encode the arc rather than the chord.
-      </Callout>
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="further-learning">
+      <H2>14. Further learning</H2>
+      <ul>
+        <li><a href="https://huggingface.co/docs/peft/developer_guides/model_merging">Hugging Face PEFT, “Model merging”</a> (guide, intermediate): how TIES and DARE are applied to LoRA adapters with <code>add_weighted_adapter</code>, with a worked three-adapter example. Read after section 10. The example downloads models and needs a GPU.</li>
+        <li><a href="https://github.com/arcee-ai/mergekit/blob/main/docs/merge_methods.md">mergekit merge-method guide</a> (reference, intermediate): every method's parameters in the configuration file. Read with section 11 before writing your own configuration.</li>
+        <li><a href="https://arxiv.org/abs/2203.05482">Wortsman et al., “Model soups”</a> (paper, advanced): section 2 defines uniform and greedy soups; section 3.2 draws error landscapes in the plane through the pretrained starting point and two fine-tunes, the same construction as the plane lab here.</li>
+      </ul>
+    </section>
 
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="references">
+      <Anchor id="10-primary-sources" />
+      <H2>15. Technical references and files</H2>
+      <ul>
+        <li><a href="https://arxiv.org/abs/2203.05482">Wortsman et al., ICML 2022</a>: uniform and greedy soups (Recipe 1), the 90.94% ImageNet result, error barriers at high learning rates.</li>
+        <li><a href="https://arxiv.org/abs/2212.04089">Ilharco et al., “Editing Models with Task Arithmetic”</a> (arXiv v3, March 2023): task vectors, addition, negation and analogy; λ chosen on validation data; near-orthogonal task vectors (section 6).</li>
+        <li><a href="https://arxiv.org/abs/2306.01708">Yadav et al., “TIES-Merging”</a>, NeurIPS 2023: trim, elect sign by total magnitude, disjoint mean, λ; top 20% and λ = 1 without validation data.</li>
+        <li><a href="https://arxiv.org/abs/2311.03099">Yu et al., “Language Models are Super Mario”</a> (DARE, arXiv v3, June 2024): drop and rescale, tolerance growing with model size, the small-delta condition and the continued-pre-training failure.</li>
+        <li><a href="https://arxiv.org/abs/1912.05671">Frankle et al., “Linear Mode Connectivity and the Lottery Ticket Hypothesis”</a>, ICML 2020, and <a href="https://arxiv.org/abs/2008.11687">Neyshabur et al., “What is being transferred in transfer learning?”</a>, NeurIPS 2020: why fine-tunes of one base can be averaged.</li>
+        <li><a href="https://arxiv.org/abs/2106.09685">Hu et al., “LoRA”</a>: low-rank updates that add no inference latency once merged into the weights.</li>
+        <li><a href="https://github.com/arcee-ai/mergekit">mergekit</a> (LGPL-3.0) and Goddard et al., <a href="https://arxiv.org/abs/2403.13257">“Arcee's MergeKit”</a>: methods, command line and the per-tensor SLERP and TIES implementations described in sections 8 and 11, read at mergekit commit add55c0 (7 December 2026, after release v0.1.5).</li>
+        <li><a href="https://huggingface.co/docs/peft/package_reference/lora">PEFT LoRA reference</a>, v0.22.0: <code>add_weighted_adapter</code> combination types and the sign-election option.</li>
+        <li><a href="https://arxiv.org/abs/2403.13187">Akiba et al., “Evolutionary Optimization of Model Merging Recipes”</a>, Nature Machine Intelligence 2025, and <a href="https://arxiv.org/abs/2311.13534">Xiao et al., “LM-Cocktail”</a>.</li>
+        <li>Shoemake, “Animating Rotation with Quaternion Curves”, SIGGRAPH 1985: the origin of SLERP.</li>
+      </ul>
       <Prose>
-        <strong>Problem 3.</strong> You want to merge a code-specialized model, a math-specialized model, and an instruction-following model, all fine-tuned from the same 7B base. You compute pairwise task-vector cosine similarities: code–math = 0.54, code–instruct = 0.17, math–instruct = −0.11. Which merge method should you use, and why? What does the negative similarity between math and instruct tell you specifically?
+        The programmes and their saved results are in one folder: <a href={DIR + 'README.md'}>README.md</a> explains how to run them, <a href={DIR + 'data-provenance.md'}>data-provenance.md</a> describes the digits and AG News data, <a href={DIR + 'merge-results.json'}>merge-results.json</a> holds every measured value drawn on this page, and <a href={DIR + 'requirements.txt'}>requirements.txt</a> lists the versions used.
       </Prose>
+    </section>
 
-      <Callout accent="green">
-        Use DARE+TIES. The code–instruct similarity of 0.17 and the math–instruct similarity of −0.11 indicate meaningful parameter-level conflicts, particularly between the math and instruction fine-tunes which actively oppose each other on some parameters. Raw linear merge or task arithmetic would cancel math and instruct improvements at the conflicting positions. TIES's sign-election step resolves those conflicts by electing a majority sign and discarding minority-sign entries. DARE further reduces interference by sparsifying task vectors before sign election, lowering the probability that both math and instruct retained the same conflicting parameter after dropout. The negative similarity between math and instruct specifically means that fine-tuning for math moved certain parameters in the opposite direction from instruction-following — probably parameters involved in response style, verbosity, or template adherence. TIES will elect the sign of whichever signal is stronger (larger sum of retained values) and discard the other, rather than allowing them to partially cancel.
-      </Callout>
-
+    <section className="lesson-ending lesson-ending--resources" data-lesson-ending="readiness">
+      <H2>16. Recap and next step</H2>
       <Prose>
-        <strong>Problem 4.</strong> Implement in three lines of Python (using the functions defined in section 4) a greedy soup that starts with model A and adds model B only if the merge improves the toy model's L2 distance from a reference target tensor. Assume a reference target <Code>{"target_sd"}</Code> exists.
+        A fine-tune is its base plus a task vector. Fine-tunes of one base sit in a shared basin, so points between them can be good networks, while networks from different starting weights are not connected that way. Soups average fine-tunes of one task, greedily when some are bad. Task arithmetic adds scaled task vectors; TIES trims small entries, elects a sign by total magnitude and averages only agreeing entries; DARE drops entries at random and rescales the rest, which works when deltas are small; SLERP follows an arc between exactly two models and keeps the norm only when the norms are equal. LoRA updates merge as products, not as factors. Every setting is chosen on validation data, and every merge starts with a lineage check.
       </Prose>
-
-      <Callout accent="green">
-        <CodeBlock language="python">
-{`# Greedy soup: add B only if it improves distance to target
-baseline = state_dist(ft_A.state_dict(), target_sd)
-candidate = linear_merge([ft_A.state_dict(), ft_B.state_dict()])
-result = candidate if state_dist(candidate, target_sd) < baseline else ft_A.state_dict()
-# "result" is now the greedy soup: the merge if it improved, ft_A alone if not.
-# In a real greedy soup you'd iterate over many models and a real evaluation metric.`}
-        </CodeBlock>
-        The core pattern is: compute a merge, evaluate it on a metric, keep it only if it improves on the current best. The three lines above implement this for two models and one comparison metric. In the Wortsman paper, the greedy soup iterates over N sorted models (sorted by individual validation accuracy) and the evaluation is on a held-out validation set, not a toy L2 distance.
-      </Callout>
-
       <Prose>
-        <strong>Problem 5.</strong> A practitioner merges six models and finds that the merged model scores 63% on MMLU, while the best individual parent scores 61%. They conclude the merge was successful and the merged model is meaningfully better. Identify two reasons this conclusion might be premature.
+        You are ready to move on if you can take two checkpoints, decide whether they can be merged, write the merge as tensor operations, choose its setting on validation data and explain the measured result. To compress several models into one in a different way, by training a student on their outputs instead of combining weights, continue with <L id="knowledge-distillation-for-llms-deepseek-r1-distill-cot-distillation" module="large-language-models">Knowledge Distillation for LLMs</L>. For running merges and fine-tunes on managed infrastructure, see <L id="llm-fine-tuning-platforms" module="core-frameworks">LLM Fine-Tuning Platforms</L>; for another way to adapt a model with few parameters, see <L id="p-tuning-soft-prompt-methods" module="large-language-models">P-Tuning &amp; Soft Prompt Methods</L>.
       </Prose>
+    </section>
+  </div>;
+}
 
-      <Callout accent="green">
-        First, benchmark contamination. If different parents were fine-tuned on datasets overlapping with different subsets of MMLU, the merged model may have accumulated memorized answers from multiple parents rather than demonstrating improved general reasoning. A 2-point gain on a benchmark where one or more parents had test-set exposure is not reliable evidence of improved capability. Second, evaluation bias toward parent tasks. The practitioner only measured MMLU — a benchmark that the parents were likely evaluated on during fine-tune selection. A merged model should be evaluated on held-out tasks that none of the parents were specifically trained or selected for. A model that scores 63% on MMLU but regresses substantially on a genuinely unseen evaluation suite is not better; it has just preserved the parents' existing benchmark coverage while adding cross-parent memorization noise. The correct interpretation requires: (a) evaluation on tasks none of the parents were explicitly fine-tuned for, and (b) comparison against the parent checkpoints on those tasks rather than only against each other.
-      </Callout></section>
-    </div>
-  ),
+export default {
+  slug: 'model-merging-ties-dare-model-soups-slerp',
+  title: 'Model Merging (TIES, DARE, Model Soups, SLERP)',
+  readTime: '~70 min read + 60 min practice',
+  content: ModelMergingLesson,
 };
-
-export default modelMerging;

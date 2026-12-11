@@ -1,0 +1,39 @@
+# HorizontalPodAutoscaler for a vLLM Deployment, scaling on waiting requests.
+# Needs a metrics adapter (for example Prometheus Adapter) that serves
+# vllm:num_requests_waiting through the External Metrics API as
+# vllm_num_requests_waiting. Values match the lesson's worked rule.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: vllm-chat
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: vllm-chat
+  minReplicas: 2              # warm floor: never wait a full cold start from zero
+  maxReplicas: 20             # also bounded by GPU quota and node pool size
+  metrics:
+  - type: External
+    external:
+      metric:
+        name: vllm_num_requests_waiting
+        selector:
+          matchLabels:
+            deployment: vllm-chat
+      target:
+        type: AverageValue
+        averageValue: "5"     # target waiting requests per replica
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+      - type: Pods
+        value: 4              # at most 4 new pods ...
+        periodSeconds: 60     # ... per minute
+    scaleDown:
+      stabilizationWindowSeconds: 1800   # the highest recommendation of the last 30 min
+      policies:
+      - type: Pods
+        value: 1
+        periodSeconds: 300    # then remove at most one pod per 5 min

@@ -1,0 +1,4 @@
+What does print('hello') do in Python?         -> small (no rule fired); {'prompt_tokens': 10, 'has_code': 0, 'reasoning_words': 0, 'questions': 1}
+Summarize this function:                       -> large (contains code); {'prompt_tokens': 20, 'has_code': 1, 'reasoning_words': 0, 'questions': 1}
+Explain why the sum of two odd numbers is even -> large (two or more reasoning phrases); {'prompt_tokens': 19, 'has_code': 0, 'reasoning_words': 3, 'questions': 1}
+Translate 'good morning' into French.          -> small (no rule fired); {'prompt_tokens': 10, 'has_code': 0, 'reasoning_words': 0, 'questions': 1}

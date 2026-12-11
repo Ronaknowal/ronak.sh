@@ -11667,7 +11667,7 @@
   "loss_parity_max_abs_error": 0.0,
   "reload_max_abs_error": 0.0,
   "transformers_version": "5.17.0",
-  "library_source_sha256": "6a53f53d7b467a6bf94440353412e928f9c0a021e3045a865d1b4db45eb00fa6",
+  "library_source_sha256": "2378c8a5bf230a3d0e62509d507959a79d6c2efbd7ee7f133d8afe3679e8e12c",
   "data": {
     "source": "UCI Optical Recognition of Handwritten Digits / sklearn load_digits",
     "captions": [
@@ -14497,5 +14497,5 @@
     "numpy": "2.5.3",
     "sklearn": "1.9.1"
   },
-  "source_sha256": "c51a8bc33fcae837123ba1cd56ec1e475e3be3e1ff3671c236d3ff4eb641dafd"
+  "source_sha256": "d33f65b8825d3d8a59909ef07a6ff3b7e60558cb1a74c1795f6db8902f6a0d6b"
 }

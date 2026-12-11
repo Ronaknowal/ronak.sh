@@ -129,7 +129,7 @@ export function MessagePassingPropagationFeatureLab() {
       <AggregationQuantity label={`Initial node ${node} value`} value={graph.features[node]} onChange={editFeature} min={-8} max={8} revision={`${revision.features}:${node}`} />
       <button type="button" onClick={resetFeatures}>Reset initial values</button>
     </FlowControls>
-    <FlowReadout>Node {node} starts at {num(graph.features[node], 12)}. Every current mode coefficient, trajectory and permitted component limit uses this same initial row. Reset restores this fixture's initial values and preserves weights, loops and inspection rounds.</FlowReadout>
+    <FlowReadout>Node {node} starts at {num(graph.features[node], 12)}. Every current mode coefficient, trajectory and permitted component limit uses this same initial row. Reset restores this graph's starting values and keeps weights, loops and inspection rounds.</FlowReadout>
   </FlowLab>;
 }
 export function MessagePassingPropagationEdgeLab() {
@@ -168,7 +168,7 @@ export function MessagePassingPropagationEdgeLab() {
       <AggregationQuantity label={`Relationship ${left}–${right} weight`} value={weight} onChange={editEdge} min={0} max={4} revision={`${revision.edges}:${left}:${right}`} />
       <button type="button" onClick={resetEdges}>Reset relationship weights</button>
     </FlowControls>
-    <FlowReadout data-current-edge-factor={factor}>The current degree row is [{trace.degree.map(value => num(value, 9)).join(', ')}]. This directed contribution uses coefficient {num(factor, 12)}. Reset restores this fixture's support/weights and retains current features, loops and rounds.</FlowReadout>
+    <FlowReadout data-current-edge-factor={factor}>The current degree row is [{trace.degree.map(value => num(value, 9)).join(', ')}]. This directed contribution uses coefficient {num(factor, 12)}. Reset restores this graph's edges and weights and keeps current features, loops and rounds.</FlowReadout>
   </FlowLab>;
 }
 export function MessagePassingPropagationCoordinates() {
@@ -220,7 +220,7 @@ export function MessagePassingPropagationRoundsLab() {
       <label><input type="checkbox" checked={graph.loops} onChange={event => setLoops(event.target.checked)} /> Positive unit own loops</label>
       <button type="button" onClick={resetRounds}>Reset rounds and loops</button>
     </FlowControls>
-    <FlowReadout data-propagation-current={trace.history[round].join(',')} data-propagation-divided={JSON.stringify(trace.divided[round])}>Round {round} reads the preceding complete row synchronously. Raw=[{trace.history[round].map(value => num(value, 9)).join(', ')}]; divided=[{trace.divided[round].map(value => num(value, 9)).join(', ')}]. {graph.loops ? 'A finite nonnegative undirected graph with these positive loops has a stationary limit for each connected component.' : 'Without loops, periodic modes may remain; degree-zero propagated rows are zero, while their divided coordinates are undefined.'} Reset restores this fixture's loop choice and round 4, preserving feature and weight edits.</FlowReadout>
+    <FlowReadout data-propagation-current={trace.history[round].join(',')} data-propagation-divided={JSON.stringify(trace.divided[round])}>Round {round} reads the preceding complete row synchronously. Raw=[{trace.history[round].map(value => num(value, 9)).join(', ')}]; divided=[{trace.divided[round].map(value => num(value, 9)).join(', ')}]. {graph.loops ? 'A finite nonnegative undirected graph with these positive loops has a stationary limit for each connected component.' : 'Without loops, periodic modes may remain; degree-zero propagated rows are zero, while their divided coordinates are undefined.'} Reset restores this graph's loop choice and round 4, keeping feature and weight edits.</FlowReadout>
   </FlowLab>;
 }
 export function MessagePassingPropagationCoordinateLab() {
@@ -265,14 +265,14 @@ export function MessagePassingPropagationCounterexamplesLab() {
         <VectorOperation input={disconnected.features} output={[2, 2, 6, 6]} title="Two looped components" operation="Each component averages" />
       </div>
       <CurrentGraph />
-      <figcaption>These counterexamples stay visible. The actions below replace the current fixture, including its named initial values; all endpoint/value editors still work within its 2/3/4-node domain. Removing every relationship without loops exposes degree 0. Adding an edge between the two components merges their stationary directions.</figcaption>
+      <figcaption>These counterexamples stay visible. The actions below replace the current graph, including its named starting values; all endpoint/value editors still work within its 2/3/4-node domain. Removing every relationship without loops exposes degree 0. Adding an edge between the two components merges their stationary directions.</figcaption>
     </figure>
     <FlowControls>
       <button type="button" onClick={() => choose('periodic')}>Two-node no-loop swap</button>
       <button type="button" onClick={() => choose('disconnected')}>Two looped components</button>
       <button type="button" onClick={() => choose('path')}>Restore original path</button>
     </FlowControls>
-    <FlowReadout data-propagation-fixture={graph.fixture}>The current fixture has {graph.features.length} nodes and {trace.groups.length} connected components. {graph.loops ? 'Its current component projections use its edited weights and values.' : 'The no-loop example has a persistent alternating mode; a long trajectory does not prove convergence.'} These fixture actions reset their source rows and inspections; smaller scoped resets above preserve the other current edits.</FlowReadout>
+    <FlowReadout data-propagation-fixture={graph.fixture}>The current graph has {graph.features.length} nodes and {trace.groups.length} connected components. {graph.loops ? 'Its current component projections use its edited weights and values.' : 'The no-loop example has a persistent alternating mode; a long trajectory does not prove convergence.'} These graph actions reset their starting rows and inspections; the smaller resets above keep the other current edits.</FlowReadout>
   </FlowLab>;
 }
 export function MessagePassingFrequencyLab() {
@@ -342,7 +342,7 @@ export function MessagePassingPolynomialLab() {
         <NodeRow values={worked.output} title="Worked quadratic · add the three rows" />
       </div>
       <Drawing width={384} height={212} label="Changed four-node chain 0–1–2–3; a signal starts only at 3; each relationship permits both directions">
-        {centerText(25, 'Changed fixture · 0—1—2—3', '#eee', 192)}
+        {centerText(25, 'Changed graph · 0—1—2—3', '#eee', 192)}
         {[0, 1, 2].map(node => <Arrow key={node} x1={72 + node * 96} y1={97} x2={120 + node * 96} y2={97} both />)}
         {input.map((value, node) => <g key={node}>
           <circle cx={48 + node * 96} cy="97" r="24" fill="#111" stroke={paperHues[node]} />

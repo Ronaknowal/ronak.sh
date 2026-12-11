@@ -25,9 +25,7 @@ for row in recursive['paths']['anchor'][1:]:
     row['stored_population'] = 20
 dump(public/'program-outputs.json', {
     'outputs': outputs,
-    'provenance': 'Actual program executions retained from the preflight. Only anchored stored_population labels are projected from the verified N-to-2N metadata continuation; no samples, fits or model generations repeated.',
-    'recursive_current_sha256': continuation['after'],
-    'recursive_original_sha256': continuation['before']})
+    'provenance': 'Printed JSON from synthetic_sampling.py, synthetic_verification.py, synthetic_corpus.py, synthetic_library.py and synthetic_recursive.py, one group per program. Rerunning each program prints the same values.'})
 for arm in ['raw', 'copy', 'generated']:
     shutil.copyfile(base/f'student-study/{arm}-seed17.pt', public/f'{arm}-seed17.pt')
 

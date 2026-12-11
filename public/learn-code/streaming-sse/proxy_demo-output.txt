@@ -1,0 +1,24 @@
+A 128-token answer: first token after 0.3 s, then one every 20 ms.
+
+1. direct
+  129 events in 128 reads; events at ms: 1 at 309, 1 at 342, 1 at 376, 1 at 409, … 124 more reads
+  first event 309 ms, last 4177 ms, last id a1:129
+
+2. proxy holding 4,096 bytes, ignoring X-Accel-Buffering
+  129 events in 2 reads; events at ms: 114 at 3861, 15 at 4313
+  first event 3861 ms, last 4313 ms, last id a2:129
+
+3. the same proxy honouring X-Accel-Buffering: no
+  129 events in 128 reads; events at ms: 1 at 310, 1 at 347, 1 at 379, 1 at 380, … 124 more reads
+  first event 310 ms, last 4226 ms, last id a3:129
+
+A 16-token answer that goes silent for 2 s after token 4 (a tool call).
+
+4. idle timeout 1 s, no keep-alive
+  4 events in 4 reads; events at ms: 1 at 300, 1 at 333, 1 at 364, 1 at 397
+  first event 300 ms, last 397 ms, last id b1:4; 0 keep-alive comments
+  proxy: nothing from upstream for 1.0 s, closed
+
+5. idle timeout 1 s, keep-alive comment every 0.4 s
+  17 events in 16 reads; events at ms: 1 at 313, 1 at 346, 1 at 380, 1 at 411, … 12 more reads
+  first event 313 ms, last 2781 ms, last id b2:17; 5 keep-alive comments

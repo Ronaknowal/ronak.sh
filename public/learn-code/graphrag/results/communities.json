@@ -1,0 +1,164 @@
+{
+ "gamma": {
+  "0.5": {
+   "communities": [
+    [
+     "Acme Corp",
+     "Alice Moreno",
+     "Bob Ellis",
+     "Dave Okafor",
+     "Finco",
+     "Northbank",
+     "Waystone"
+    ],
+    [
+     "Carol Hughes",
+     "Globex",
+     "Helios Labs",
+     "Ivan Petrov",
+     "Kestrel Bank",
+     "Ruth Adeyemi",
+     "Tarn Grid"
+    ]
+   ],
+   "modularity": 0.62109375
+  },
+  "1.0": {
+   "communities": [
+    [
+     "Bob Ellis",
+     "Dave Okafor",
+     "Finco",
+     "Northbank",
+     "Waystone"
+    ],
+    [
+     "Carol Hughes",
+     "Globex",
+     "Helios Labs",
+     "Ivan Petrov"
+    ],
+    [
+     "Kestrel Bank",
+     "Ruth Adeyemi",
+     "Tarn Grid"
+    ],
+    [
+     "Acme Corp",
+     "Alice Moreno"
+    ]
+   ],
+   "modularity": 0.3984375
+  },
+  "1.5": {
+   "communities": [
+    [
+     "Bob Ellis",
+     "Dave Okafor",
+     "Finco",
+     "Northbank",
+     "Waystone"
+    ],
+    [
+     "Carol Hughes",
+     "Globex",
+     "Helios Labs",
+     "Ivan Petrov"
+    ],
+    [
+     "Kestrel Bank",
+     "Ruth Adeyemi",
+     "Tarn Grid"
+    ],
+    [
+     "Acme Corp",
+     "Alice Moreno"
+    ]
+   ],
+   "modularity": 0.25390625
+  },
+  "2.0": {
+   "communities": [
+    [
+     "Bob Ellis",
+     "Finco",
+     "Northbank"
+    ],
+    [
+     "Kestrel Bank",
+     "Ruth Adeyemi",
+     "Tarn Grid"
+    ],
+    [
+     "Acme Corp",
+     "Alice Moreno"
+    ],
+    [
+     "Carol Hughes",
+     "Globex"
+    ],
+    [
+     "Dave Okafor",
+     "Waystone"
+    ],
+    [
+     "Helios Labs",
+     "Ivan Petrov"
+    ]
+   ],
+   "modularity": 0.140625
+  }
+ },
+ "hierarchy": [
+  [
+   [
+    "Bob Ellis",
+    "Dave Okafor",
+    "Finco",
+    "Northbank",
+    "Waystone"
+   ],
+   [
+    "Carol Hughes",
+    "Globex",
+    "Helios Labs",
+    "Ivan Petrov"
+   ],
+   [
+    "Kestrel Bank",
+    "Ruth Adeyemi",
+    "Tarn Grid"
+   ],
+   [
+    "Acme Corp",
+    "Alice Moreno"
+   ]
+  ],
+  [
+   [
+    "Carol Hughes",
+    "Globex",
+    "Helios Labs",
+    "Ivan Petrov"
+   ],
+   [
+    "Bob Ellis",
+    "Finco",
+    "Northbank"
+   ],
+   [
+    "Kestrel Bank",
+    "Ruth Adeyemi",
+    "Tarn Grid"
+   ],
+   [
+    "Acme Corp",
+    "Alice Moreno"
+   ],
+   [
+    "Dave Okafor",
+    "Waystone"
+   ]
+  ]
+ ]
+}

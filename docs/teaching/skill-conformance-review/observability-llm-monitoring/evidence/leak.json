@@ -1,0 +1,85 @@
+{
+ "tokens": 55,
+ "sources": 24,
+ "labStates": 423,
+ "hits": [
+  {
+   "practice": 1,
+   "token": "310",
+   "source": "trace_request.py.stdout.txt",
+   "context": "7 2442 55 evaluate answer 498893101c593af5 a5aec7978306d03b 3086 4336 1250"
+  },
+  {
+   "practice": 1,
+   "token": "310",
+   "source": "labs",
+   "context": "0.0317 0.0317 0.010 0.0842 0.0432 0.0432 0.015 0.1310 0.0690 0.0690 0.027 0.1880 0.1290 0.2119 0.040"
+  },
+  {
+   "practice": 1,
+   "token": "392",
+   "source": "trace_request.py.stdout.txt",
+   "context": " 902 892 engine request e512148239292d22 e255accb1a466884 11 901 890 "
+  },
+  {
+   "practice": 1,
+   "token": "392",
+   "source": "labs",
+   "context": "= 0.9733 0.190 s 0.170 s 0.020 s 12% rank 200 181 392/400 = 0.9800 0.725 s 0.710 s 0.015 s 2% rank 3"
+  },
+  {
+   "practice": 3,
+   "token": "3.4%",
+   "source": "body",
+   "context": "1 s, is not the 95th percentile of anything: only 3.4% of all requests were slower than it, not 5%. "
+  },
+  {
+   "practice": 3,
+   "token": "6.2",
+   "source": "body",
+   "context": "; page 6h/30m fires 3.5 h after the start, clears 6.2 h after it; ticket 3d/6h fires 5.9 h after the"
+  },
+  {
+   "practice": 3,
+   "token": "6.2",
+   "source": "drift.py",
+   "context": "ound(x * s)) for x in TODAY]) print(f\"{s:16.2f} {naive_kl(c, BASE, 1e-6):10.4f} {naive_kl(c,"
+  },
+  {
+   "practice": 3,
+   "token": "6.2",
+   "source": "labs",
+   "context": " 60 - - 15 3.13% 57 90 - - 15 4.17% 57 120 - - 15 6.25% 57 180 141 198 - 15 8.33% 57 240 141 258 233"
+  },
+  {
+   "practice": 3,
+   "token": "6.8",
+   "source": "labs",
+   "context": " 14.3 GB 19 of 400 6.00% 15.6 GB 21 of 400 6.50% 16.8 GB 24 of 400 7.00% 18.1 GB 27 of 400 7.50% 19."
+  },
+  {
+   "practice": 3,
+   "token": "6.4",
+   "source": "body",
+   "context": "nal. At 1,000 requests a second a service starts 86.4 million traces a day; at six spans per trace t"
+  },
+  {
+   "practice": 3,
+   "token": "6.4",
+   "source": "labs",
+   "context": "0 5.54% 14.4 GB 22 of 400 6.02% 15.6 GB 23 of 400 6.49% 16.8 GB 23 of 400 6.97% 18.1 GB 26 of 400 7."
+  },
+  {
+   "practice": 5,
+   "token": "0.860",
+   "source": "labs",
+   "context": "175 s 0.019 s 11% rank 625 551 1222/1250 = 0.9776 0.860 s 0.711 s 0.149 s 21% rank 1,187.5 123 1222/"
+  },
+  {
+   "practice": 5,
+   "token": "0.823",
+   "source": "labs",
+   "context": "47 0.122 0.6354 0.3978 0.6188 0.131 0.7410 0.4919 0.8235 0.174 0.8821 0.5915 0.9784 0.199 0.3956 0.2"
+  }
+ ]
+}

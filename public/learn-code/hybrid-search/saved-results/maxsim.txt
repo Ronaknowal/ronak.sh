@@ -1,0 +1,15 @@
+query tokens   : ['h', '##lc', '-', 'agent', 'eating', 'too', 'much', 'ram']
+document tokens: ['h', '##lc', '-', 'agent', 'memory', 'use', 'grows', 'steadily', 'when', 'de', '##bu', '##g', 'logging', 'is', 'left', 'on', '.']
+  h        best match 'h'          cosine 0.980
+  ##lc     best match '##lc'       cosine 0.968
+  -        best match '-'          cosine 0.783
+  agent    best match 'agent'      cosine 0.915
+  eating   best match 'is'         cosine 0.431
+  too      best match 'when'       cosine 0.571
+  much     best match 'is'         cosine 0.529
+  ram      best match 'memory'     cosine 0.745
+  MaxSim score = 5.922
+
+MaxSim reranking of the fused top 20 (convex alpha = 0.6)
+  validation recall@5 1.000   MRR@10 1.000   nDCG@10 1.000
+  test       recall@5 0.884   MRR@10 0.949   nDCG@10 0.893

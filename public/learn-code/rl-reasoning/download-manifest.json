@@ -8,7 +8,7 @@
     "bytes": 1955
   },
   "alice-provenance.json": {
-    "sha256": "9178eec1223ce6698f7f85644be05eae043ca200abf3943cd32d839e479cd208",
+    "sha256": "73f0d462a50fac4ca1da4ac944a43c636142572070526748dd6cbdbe7755bd09",
     "bytes": 1019
   },
   "alice-train.txt": {
@@ -160,7 +160,7 @@
     "bytes": 652
   },
   "observations/scratch/protocol.json": {
-    "sha256": "07a52ccddb48398000a902665cf8b28d262a5164476b26a6ffafec4c3838e22d",
+    "sha256": "3159ae6b9bef2d3a110a588e9e2f427036f95481ad478c393a7c56f90be07b64",
     "bytes": 35100
   },
   "observations/scratch/seed-17/rl-history.json": {
@@ -200,15 +200,15 @@
     "bytes": 635
   },
   "observations/scratch/summary.json": {
-    "sha256": "a017e9ed99449599faccc16402016987e151761ee04814cc4629bfc8d10b9deb",
+    "sha256": "54c00fad40d2558ed86e03ece76f552ab51cfac4490b0d916546e7520bc0d41a",
     "bytes": 13037
   },
   "observations.json": {
-    "sha256": "e12c6a253fdf714bca84170c66299673c5f06db222ea4fa6e624296ee2c4844f",
+    "sha256": "648f273bbd92da555e267436f836b598872158b649f4182526f747af18016b13",
     "bytes": 31780
   },
   "README.md": {
-    "sha256": "f97e2f610b1b8177b97193b2d9ec365230d856d05866adbeb18257f69d1e3db1",
+    "sha256": "01a4e925031decf0d10eff7edce268cdea52d61b600f16b72ded5795af18856d",
     "bytes": 4619
   },
   "reasoning_checks.py": {
@@ -244,7 +244,7 @@
     "bytes": 4713
   },
   "tiny_causal_lm.py": {
-    "sha256": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103",
-    "bytes": 7626
+    "sha256": "5bdd75897af6b072a5fe439780416a8f8c28b76e1c3afcf011ca0f048c7eaeba",
+    "bytes": 7617
   }
 }

@@ -49,7 +49,7 @@ class ExplicitDecoder(TinyLM):
     """Reuse all TinyLM parameters; expose attention edges and position IDs.
 
     CausalLM teaches the decoder. This extension changes only how its attention
-    visibility and position lookup are supplied; it creates no new parameters.
+    visibility and position lookup are provided; it creates no new parameters.
     """
     def forward(self, ids, positions=None, allowed=None, fused=False):
         batch, length = ids.shape

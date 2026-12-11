@@ -101,7 +101,7 @@ def run(folder):
                         "failure": status,
                         "scientific_failure": failures[-1],
                         "old_score_checks": score_checks,
-                        "interpretation": "No terminal evaluation or complete-run comparison: original guard stopped this prescribed seed; prior updates and generated work remain counted.",
+                        "interpretation": "No terminal evaluation or complete-run comparison: the pre-registered guard stopped this prescribed seed; prior updates and generated work remain counted.",
                     }
                 )
                 continue
@@ -144,7 +144,7 @@ def run(folder):
         "runs": summaries,
         "native": native,
         "paper_cumulative": {
-            "benchmark": "AIME2024 avg@32",
+            "benchmark": "AIME 2024 avg@32",
             "base": "Qwen2.5-32B",
             "labels": [
                 "naive GRPO",
@@ -156,12 +156,12 @@ def run(folder):
             ],
             "scores": [30, 36, 38, 41, 42, 50],
             "comparison": {"name": "DeepSeek-R1-Zero-Qwen-32B", "score": 47},
-            "source": "DAPO NeurIPS2025 camera-ready Table1; progressive changes, not independent effects",
+            "source": "DAPO NeurIPS 2025 camera-ready Table 1; progressive changes, not independent effects",
         },
         "limits": [
-            "All six prescribed scratch arms/seeds retained, including any stopped scientific guards; no best-run selection or retry.",
+            "All six prescribed scratch arms/seeds kept, including any stopped scientific guards; no best-run selection or retry.",
             "Failed runs have no terminal metric; incomplete observations do not support a paired six-run superiority claim.",
-            "Short-label task with reused32-record evaluation cohort, not mathematical reasoning.",
+            "Short-label task with a reused 32-record evaluation cohort, not mathematical reasoning.",
             "Native objective has no dynamic refill and different group epsilon.",
             "Local elapsed totals are affected by shared-host load; no paper-scale speed claim.",
         ],

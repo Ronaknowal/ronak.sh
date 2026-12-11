@@ -1,0 +1,24 @@
+26 messages, 25 marked spans
+method            precision         recall  ms/message
+regex         11/12  = 0.92   11/25  = 0.44         0.02
+NER           13/18  = 0.72   11/25  = 0.44       313.87
+regex + NER   24/30  = 0.80   22/25  = 0.88       229.99
+
+per gold type, found by regex / NER:
+  EMAIL     3   regex  3   NER  0
+  PHONE     5   regex  4   NER  0
+  CARD      2   regex  2   NER  0
+  SSN       3   regex  2   NER  0
+  PERSON    7   regex  0   NER  6
+  ADDRESS   5   regex  0   NER  5
+
+messages where the two methods disagree with the marks:
+  regex missed     '123456789'              in: My social is 123456789 if you need it.
+  NER flagged LOC  'Jordan'                 in: Is the Jordan backpack waterproof?
+  regex missed     '+44 20 7946 0958'       in: Reach me on +44 20 7946 0958 during the day.
+  NER flagged LOC  'Leeds'                  in: I spoke to Priya at your Leeds store yesterday.
+  regex flagged    '5551234567'             in: Order 5551234567 is late again.
+  NER flagged LOC  'Lisbon'                 in: Does the Lisbon kettle come in white?
+  NER missed       'li wei'                 in: My name is li wei and I never got my parcel.
+  NER flagged LOC  'Amazon'                 in: The Amazon courier left it at the wrong door.
+  NER flagged LOC  'Paris'                  in: Is the Paris desk lamp still on sale?

@@ -1,0 +1,54 @@
+{
+  "topicId": "caching-strategies-semantic-exact-kv-cache-sharing",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/caching-strategies-semantic-exact-kv-cache-sharing/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-08T21:08:58.694474+00:00",
+      "manuscript": "src/learn/data/topics/caching-strategies.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/CachingStrategiesDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/caching-strategies.jsx": "d300b7ae0522f4aface5be15be098a28d0bfe10444f525013ca1d20ccd822894",
+        "src/learn/components/lesson-labs/CachingStrategiesShared.jsx": "6118b4783b6a4f517496dfd812a5336c292119b4a19f30dfe6173eec3cea3ca6",
+        "src/learn/components/lesson-labs/CachingStrategiesDrawings.jsx": "ebab10ed425e4d5570183492f06555339044a095249c8ecc8f3264d9b2f0d77a",
+        "src/learn/components/lesson-labs/CachingStrategiesLabs.jsx": "c2c900dd9dc6020ddd39fff771ddc39fb5258105cf577dd546c900c142a0ba5f",
+        "src/learn/components/lesson-labs/caching-strategies.css": "eeb7e93951f89410237d9107b217a83d390867ba2aff347cc84ee4b330a4c705",
+        "src/learn/data/caching-strategies-models.js": "0ed88c770724956e046d1f9d77e9db128a4e5c550172492abcc94b52562c969a",
+        "src/learn/data/caching-strategies-data.js": "e18520358f262b63e367fe47a10a3cb3c9a6f887825434de688e9f388e521bef",
+        "public/learn-code/caching-strategies/README.md": "3748bd1e6d214cee7f59265c5070a0644afc2ae242f90816902bc90bfb93e8c9",
+        "public/learn-code/caching-strategies/cache_common.py": "c8363e885b5e03d19a0b2e0d3d07f20f1dbe77278355c0449596f31d7b43a2a9",
+        "public/learn-code/caching-strategies/cachetools_bridge.py": "d65ed4df4e5c0114e01ad829dc3f5673ec30d2a830200b6b68b096d99b8e8692",
+        "public/learn-code/caching-strategies/cachetools_bridge.py.stdout.txt": "b32da8f51c9e751e2f066fc1d54ca0a122b13a866ac6ac52a550db6b304e6323",
+        "public/learn-code/caching-strategies/data-provenance.md": "4a8137877fda5faeda9a46eedda24fde3e6aca7050cfa35cf6e59c990daefffb",
+        "public/learn-code/caching-strategies/embed_queries.py": "1346d9f749f964e26e648677e196ce89b5ad84b9c09681edbd881eeef61a36df",
+        "public/learn-code/caching-strategies/embed_queries.py.stdout.txt": "7259e9543fc3994f22a7425260b3cc80f4a078646b819132bcd0ff83694ac3ff",
+        "public/learn-code/caching-strategies/embeddings.json": "1a50e33bcb570dee1a0fc26654bac7970921255501f2cd29be4cf35dc2ec66b3",
+        "public/learn-code/caching-strategies/exact_cache.py": "766a5d4fc21db7096baa009604618765bc598a029544386f1a4e9e8084f6d21c",
+        "public/learn-code/caching-strategies/exact_cache.py.stdout.txt": "9b8bc4f61c7b43976f5dca80c0a46b89cab8a4547729f5fbe14ef07b12e3d776",
+        "public/learn-code/caching-strategies/faiss_bridge.py": "e6e917fb82b9339df372763b858b32eb33b34d5dfa2f4aa300b5e8ee6d0174c2",
+        "public/learn-code/caching-strategies/faiss_bridge.py.stdout.txt": "bd8b0aad20e49ef50d639780c1c21be52439b7a7099997e3f8abdcb4561f6470",
+        "public/learn-code/caching-strategies/faq_pairs.json": "7a1b16dd334e0814fe82f9e9bed03765abca31fb11c534fc7d1e73fd5d0e999c",
+        "public/learn-code/caching-strategies/kv_sharing.py": "da51f966127d26a2f5660dcb0a79582c47df343f6fffffe07b1e69f56d1c9b21",
+        "public/learn-code/caching-strategies/kv_sharing.py.stdout.txt": "83d2bf17331b777b244d7b98980301702568e28dc21667ca8c9c6d36d7f7707f",
+        "public/learn-code/caching-strategies/layered_cache.py": "d5059dc8c3732730e90a813ba72202595e54a22f583a98e00a86b3a13056370f",
+        "public/learn-code/caching-strategies/layered_cache.py.stdout.txt": "d7e6f110ab5d1424c263fb979fd1744caf20e540921b64e0a3765f8b846d2860",
+        "public/learn-code/caching-strategies/redis-cache.conf": "467e0be5a8af62b6cffb005219b61f64f07633ea23dbcff2dd8a1db9bcc64c06",
+        "public/learn-code/caching-strategies/redis_cache_sketch.py": "4e8e21762b25995e598cb66f06e37245c8fa99baf83415c7ff7c3a7eb73e9659",
+        "public/learn-code/caching-strategies/semantic_cache.py": "0812a1bc65423ce3bfc40c1ccda45909b21529edaec77c8645a6568538aefbad",
+        "public/learn-code/caching-strategies/semantic_cache.py.stdout.txt": "c4d92d0e3b11e2b689f482ad0df012d1a2b8cd2633104343e151089641e045f5",
+        "public/learn-code/caching-strategies/semantic_sweep.json": "8fd09bfbe668a4ac9959d93abfe33c290b6568e88b9455e81a2232ac34899c8b",
+        "public/learn-code/caching-strategies/stampede.py": "0a344d715c0824b459c7d1a2cda4972aef0ca5b0525a130365cc22f07037b766",
+        "public/learn-code/caching-strategies/stampede.py.stdout.txt": "0241a32b2c969f71d57558af06c4239c527b33a4ed09e9f605bc3e3bbcdc7643",
+        "public/learn-code/caching-strategies/zipf_eviction.json": "31569a4cb39e404db51af4fd0fc6aff668792ab2084e57e1310dba946924b347",
+        "public/learn-code/caching-strategies/zipf_eviction.py": "c442689d6b6aa76058155361e1bc40f9ae66e1b9982624665214bd7e7195240a",
+        "public/learn-code/caching-strategies/zipf_eviction.py.stdout.txt": "ab12467a7112cb64f3c81d4f75daf4df5d47d13f2ad8d458ac02542e100637f8"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+  }
+}

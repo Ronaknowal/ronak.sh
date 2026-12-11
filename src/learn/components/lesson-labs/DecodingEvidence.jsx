@@ -679,7 +679,7 @@ function OutputIds({ row }) {
   const pairs = row.ids.slice(0, -1).map((x, i) => `${x},${row.ids[i + 1]}`),
     repeated = new Set(pairs.filter((p, i) => pairs.indexOf(p) !== i));
   return (
-    <p className="decoding-id-text">
+    <p className="decoding-id-text decoding-id-bounded" role="region" tabIndex={0} aria-label={`${row.method.name} token IDs`}>
       {row.method.name} token IDs by position:{' '}
       {row.ids.map((id, i) => {
         const text = `${i}:${id}`;
@@ -910,8 +910,17 @@ function Measurements({ data }) {
         {controls}
       </>
     );
+  // The method legend serves both plots and sits above them, so the fields under the second
+  // plot stay within one screen of the first.
   return (
     <>
+      <div className="decoding-token-row" aria-label="Method legend">
+        {methodNames.map((name, i) => (
+          <span key={name} style={{ color: colours[i % 5] }}>
+            {i < 5 ? '●' : '■'} {name}
+          </span>
+        ))}
+      </div>
       <Canvas
         label="Per-output NLL and distinct bigram ratio; every point is one actual output"
         max={720}
@@ -934,13 +943,6 @@ function Measurements({ data }) {
           footer: `${undefinedRows.length} outputs lack a distinct-2 value`,
         })}
       />
-      <div className="decoding-token-row" aria-label="Method legend">
-        {methodNames.map((name, i) => (
-          <span key={name} style={{ color: colours[i % 5] }}>
-            {i < 5 ? '●' : '■'} {name}
-          </span>
-        ))}
-      </div>
       <Canvas
         label="Mean local support versus mean local decision entropy"
         max={720}

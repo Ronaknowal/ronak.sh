@@ -1,4 +1,4 @@
-{"event": 0, "name": "stage-start", "stage": "finite", "status": "running", "source_manifest": "fd53d63b03981d7ccb7fce14aa24fc4c09bf3ff90494247c85247643fcdb6183", "protocol_sha256": "d12b65c52b4c30fe7e432b212a8e8237cd5e1c8a5726442629a1cf5339af0707"}
+{"event": 0, "name": "stage-start", "stage": "finite", "status": "running", "source_manifest": "0da1b0e62061ed54996efd06a5535464d2017dd2df514fc8fdeaf514e9804ed5", "protocol_sha256": "bb05a7350cba3f2f3a5448d6338a942fc0475a291dd91d4e0dd8249d9c47680b"}
 {"event": 1, "name": "finite-start", "module": "prefix_identity", "source_sha256": "884a4898bb38c598324b29d33efce2f5501790726300335ab74e93711652467a"}
 {"event": 2, "name": "finite-complete", "module": "prefix_identity", "result": {"forced_collision_refused": true, "namespace_refused": true, "page4_last_query_boundaries": {"1": 0, "4": 0, "7": 4, "8": 4, "9": 8, "10": 8}}}
 {"event": 3, "name": "finite-start", "module": "prefix_work", "source_sha256": "281ac71c33bfb47e060cbae8b02f1c3e398eda3da6a5d1d6da461da99ea2d48f"}

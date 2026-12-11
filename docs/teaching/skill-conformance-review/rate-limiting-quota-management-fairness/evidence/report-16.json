@@ -1,0 +1,270 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ →  as they are generated, and max_tokens does not count\nnotes ",
+   "runon? 2max | rXi"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "codeNames": [
+   "token_bucket.py",
+   "Loading program…",
+   "token_bucket.py.stdout.txt",
+   "Loading program…",
+   "windows.py",
+   "Loading program…",
+   "windows.py.stdout.txt",
+   "Loading program…",
+   "reserve_refund.py",
+   "Loading program…",
+   "reserve_refund.py.stdout.txt",
+   "Loading program…",
+   "fair_queue.py",
+   "Loading program…",
+   "fair_queue.py.stdout.txt",
+   "Loading program…",
+   "race.py",
+   "Loading program…",
+   "race.py.stdout.txt",
+   "Loading program…",
+   "token_bucket.lua",
+   "Loading program…",
+   "redis_bucket.py",
+   "Loading program…",
+   "quota_ledger.py",
+   "Loading program…",
+   "quota_ledger.py.stdout.txt",
+   "Loading program…"
+  ],
+  "selects": [],
+  "mathScroll": [
+   "Refill on arrival 350/350",
+   "Time until a refused request fits 350/350",
+   "Retry-After in whole seconds 350/350",
+   "Most tokens admitted in any interval 350/350",
+   "GCRA update 350/350",
+   "Sliding-counter estimate 350/350",
+   "Little's law 350/350",
+   "VTC fairness bound 350/350"
+  ],
+  "ranges": [
+   202,
+   202,
+   202,
+   202,
+   202,
+   202
+  ],
+  "minFont": [
+   [
+    "Rate limit, quota, admission, fair sched",
+    12.25,
+    ""
+   ],
+   [
+    "Tenant A: 300 requests and 60,000 tokens",
+    12.25,
+    ""
+   ],
+   [
+    "Token bucket with capacity 20,000, level",
+    12.25,
+    ""
+   ],
+   [
+    "Bucket level over 60 s with capacity 20,",
+    13.611,
+    "true"
+   ],
+   [
+    "Token bucket passes bursts at arrival; l",
+    13.611,
+    "true"
+   ],
+   [
+    "A 10,000-token request at 59 s and a 5,0",
+    13.611,
+    "true"
+   ],
+   [
+    "Output bucket level over the first 5 min",
+    13.611,
+    "true"
+   ],
+   [
+    "Six requests on a timeline with a concur",
+    12.25,
+    ""
+   ],
+   [
+    "Deficit round robin after 0 visits; weig",
+    13.611,
+    "true"
+   ],
+   [
+    "Weighted tokens served per 500 steps for",
+    13.611,
+    "true"
+   ],
+   [
+    "Read-then-write race on a shared bucket,",
+    12.25,
+    ""
+   ],
+   [
+    "Quota ledger reaching its budget on day ",
+    13.611,
+    "true"
+   ],
+   [
+    "Organisation budget of 100,000 tokens pe",
+    12.25,
+    ""
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 267,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0,
+  "sweepIssueCount": 0
+ },
+ "1280": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ →  as they are generated, and max_tokens does not count\ttoken ",
+   "runon? nBu | eEr | 2max | rXi"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "codeNames": [
+   "token_bucket.py",
+   "token_bucket.py.stdout.txt",
+   "windows.py",
+   "Loading program…",
+   "windows.py.stdout.txt",
+   "Loading program…",
+   "reserve_refund.py",
+   "Loading program…",
+   "reserve_refund.py.stdout.txt",
+   "Loading program…",
+   "fair_queue.py",
+   "Loading program…",
+   "fair_queue.py.stdout.txt",
+   "Loading program…",
+   "race.py",
+   "Loading program…",
+   "race.py.stdout.txt",
+   "Loading program…",
+   "token_bucket.lua",
+   "Loading program…",
+   "redis_bucket.py",
+   "Loading program…",
+   "quota_ledger.py",
+   "Loading program…",
+   "quota_ledger.py.stdout.txt",
+   "Loading program…"
+  ],
+  "selects": [],
+  "mathScroll": [
+   "Refill on arrival 760/760",
+   "Time until a refused request fits 760/760",
+   "Retry-After in whole seconds 760/760",
+   "Most tokens admitted in any interval 760/760",
+   "GCRA update 760/760",
+   "Sliding-counter estimate 760/760",
+   "Little's law 760/760",
+   "VTC fairness bound 760/760"
+  ],
+  "ranges": [
+   202,
+   202,
+   202,
+   202,
+   202,
+   202
+  ],
+  "minFont": [
+   [
+    "Rate limit, quota, admission, fair sched",
+    14,
+    ""
+   ],
+   [
+    "Tenant A: 300 requests and 60,000 tokens",
+    14,
+    ""
+   ],
+   [
+    "Token bucket with capacity 20,000, level",
+    14,
+    ""
+   ],
+   [
+    "Bucket level over 60 s with capacity 20,",
+    14,
+    ""
+   ],
+   [
+    "Token bucket passes bursts at arrival; l",
+    14,
+    ""
+   ],
+   [
+    "A 10,000-token request at 59 s and a 5,0",
+    14,
+    ""
+   ],
+   [
+    "Output bucket level over the first 5 min",
+    14,
+    ""
+   ],
+   [
+    "Six requests on a timeline with a concur",
+    14,
+    ""
+   ],
+   [
+    "Deficit round robin after 0 visits; weig",
+    14,
+    ""
+   ],
+   [
+    "Weighted tokens served per 500 steps for",
+    14,
+    ""
+   ],
+   [
+    "Read-then-write race on a shared bucket,",
+    14,
+    ""
+   ],
+   [
+    "Quota ledger reaching its budget on day ",
+    14,
+    ""
+   ],
+   [
+    "Organisation budget of 100,000 tokens pe",
+    14,
+    ""
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 159,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0,
+  "sweepIssueCount": 0
+ }
+}

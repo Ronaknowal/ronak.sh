@@ -57,7 +57,7 @@ def mode_probe(values=(1.0, 3.0), stored_mean=0.0, stored_variance=1.0, module="
 
 def main():
     # Scalar update examples: two contrasting inputs plus a zero-gradient null.
-    fixtures = []
+    scalar_cases = []
     for name, xs, ys, weight, rate in [
         ("mechanics_bridge", [F(1), F(2), F(3)], [F(2), F(0), F(1)], F(0), F(1, 10)),
         ("fresh_input", [F(1), F(2)], [F(1), F(0)], F(1, 2), F(1, 10)),
@@ -65,7 +65,7 @@ def main():
     ]:
         for omitted in [False, True]:
             g, v, w = scalar_step(xs, ys, weight, rate, omitted=omitted)
-            fixtures.append({"case": name, "omitted_step": omitted,
+            scalar_cases.append({"case": name, "omitted_step": omitted,
                              "gradient": str(g), "weight_after": str(w)})
     assert scalar_step([F(1), F(2)], [F(1), F(0)], F(1, 2), F(1, 10))[2] == F(17, 40)
     # Restart recurrence: L(w)=(w-3)^2/2, v'=mu*v+g, w'=w-rate*v'.
@@ -90,8 +90,8 @@ def main():
     result = {"finite_difference": finite_difference(), "mode_probe": mode_probe(),
               "mode_fresh_input": fresh_modes, "mode_linear_null": linear_modes,
               "mode_matching_buffers_null": matching_modes,
-              "paired_fresh_loss_fixture": {"differences": [str(v) for v in fresh_differences], "mean": str(fresh_mean), "sample_variance": str(fresh_variance)},
-              "scalar_fault_fixtures": fixtures,
+              "paired_fresh_loss_example": {"differences": [str(v) for v in fresh_differences], "mean": str(fresh_mean), "sample_variance": str(fresh_variance)},
+              "scalar_fault_examples": scalar_cases,
               "restart_example": {"after_first": str(w1), "continued": str(w2), "reset": str(reset_weight)},
               "nulls": {"zero_gradient_hides_omitted_step": True, "zero_momentum_hides_reset_velocity": True}}
     (PACKET / "calculation-results.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

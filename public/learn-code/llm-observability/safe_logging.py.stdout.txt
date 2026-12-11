@@ -1,0 +1,9 @@
+trace 5b8aa5a2d2c872e8321cf37308d69df2: position 0.196, content kept at 50%: True
+  {"trace_id": "5b8aa5a2d2c872e8321cf37308d69df2", "span_id": "051581bf3cb55c13", "model": "assistant-small", "input_tokens": 412, "output_tokens": 96, "ttft_ms": 184, "finish_reason": "stop", "prompt": "My card [CARD] was charged twice, email me at [EMAIL]", "answer": "Sorry about that. I have opened a refund request; you will hear from us at your email.", "redacted": ["card", "email"]}
+trace 4bf92f3577b34da6a3ce929d0e0e4736: position 0.640, content kept at 50%: False
+  {"trace_id": "4bf92f3577b34da6a3ce929d0e0e4736", "span_id": "00f067aa0ba902b7", "model": "assistant-small", "input_tokens": 77, "output_tokens": 30, "ttft_ms": 95, "finish_reason": "stop"}
+trace a3ce929d0e0e47364bf92f3577b34da6: position 0.297, content kept at 50%: True
+  {"trace_id": "a3ce929d0e0e47364bf92f3577b34da6", "span_id": "53995c3f42cd8ad8", "model": "assistant-small", "input_tokens": 230, "output_tokens": 61, "ttft_ms": 140, "finish_reason": "stop", "prompt": "Call me on [PHONE], order [PHONE], my key is [KEY]", "answer": "I can't use account keys in chat. I have noted order [PHONE] and will call you.", "redacted": ["key", "phone"]}
+
+200 req/s x 2% sampled x 2,000 bytes x 86,400 s = 0.69 GB/day
+500 req/s x 20% sampled x 8,000 bytes x 86,400 s = 69.12 GB/day

@@ -1,6 +1,6 @@
 """Complete offline alignment experiment on real UCI optical digit measurements.
 
-Captions are authored from class labels, so this is known-class learning.
+Captions are written from class labels, so this is known-class learning.
 Run: python alignment_study.py --output scratch-study.json
 Requires NumPy, PyTorch, scikit-learn. No checkpoint or dataset download.
 """
@@ -23,7 +23,7 @@ CHECKPOINTS = {0, 50, 100, 200, 300, 400}
 
 
 def dataset():
-    """Group before splitting; preserve original IDs and integer measurements."""
+    """Group before splitting; keep source IDs and integer measurements."""
     raw, labels = load_digits(return_X_y=True)
     pixels = raw.astype(np.uint8)
     groups = {}

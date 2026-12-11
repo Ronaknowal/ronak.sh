@@ -1,0 +1,63 @@
+== 1. one stream, measured at the client
+      2 ms  server: started generation g1
+    317 ms  client: id g1:1   message  {"delta": "Stream"}
+    363 ms  client: id g1:2   message  {"delta": "ing"}
+    413 ms  client: id g1:3   message  {"delta": " shows"}
+    465 ms  client: id g1:4   message  {"delta": " the"}
+    513 ms  client: id g1:5   message  {"delta": " first"}
+    564 ms  client: id g1:6   message  {"delta": " words"}
+    608 ms  client: id g1:7   message  {"delta": " while"}
+    680 ms  client: id g1:8   message  {"delta": " the"}
+    723 ms  client: id g1:9   message  {"delta": " rest"}
+    780 ms  client: id g1:10  message  {"delta": " is"}
+    826 ms  client: id g1:11  message  {"delta": " still"}
+    878 ms  client: id g1:12  message  {"delta": " being"}
+    928 ms  client: id g1:13  message  {"delta": " written"}
+    979 ms  client: id g1:14  message  {"delta": " — "}
+   1023 ms  client: id g1:15  message  {"delta": "你好"}
+   1076 ms  server: g1 connection ended (sent every event)
+   1076 ms  client: id g1:16  message  {"delta": "."}
+   1076 ms  client: id g1:17  done     {"finish_reason":"stop"}
+TTFT 315 ms; 15 gaps between tokens: median 50.4 ms, largest 71.8 ms; last token at 1074 ms
+
+== 2. drop after event 5, reconnect with Last-Event-ID
+      3 ms  server: started generation g2
+    301 ms  client: id g2:1   message  {"delta": "Stream"}
+    350 ms  client: id g2:2   message  {"delta": "ing"}
+    402 ms  client: id g2:3   message  {"delta": " shows"}
+    448 ms  client: id g2:4   message  {"delta": " the"}
+    498 ms  client: id g2:5   message  {"delta": " first"}
+    498 ms  client: connection lost; last id g2:5
+    499 ms  server: g2 connection ended (client closed the connection)
+    699 ms  server: g2 resumes after event 5
+    700 ms  client: id g2:6   message  {"delta": " words"}
+    700 ms  client: id g2:7   message  {"delta": " while"}
+    700 ms  client: id g2:8   message  {"delta": " the"}
+    700 ms  client: id g2:9   message  {"delta": " rest"}
+    743 ms  client: id g2:10  message  {"delta": " is"}
+    802 ms  client: id g2:11  message  {"delta": " still"}
+    848 ms  client: id g2:12  message  {"delta": " being"}
+    900 ms  client: id g2:13  message  {"delta": " written"}
+    948 ms  client: id g2:14  message  {"delta": " — "}
+   1000 ms  client: id g2:15  message  {"delta": "你好"}
+   1051 ms  server: g2 connection ended (sent every event)
+   1051 ms  client: id g2:16  message  {"delta": "."}
+   1051 ms  client: id g2:17  done     {"finish_reason":"stop"}
+events received: 5 + 12; the server generated 16 tokens once for 16 in the answer
+
+== 3. close the connection after 3 events and never come back
+      2 ms  server: started generation g3
+    310 ms  client: id g3:1   message  {"delta": "Stream"}
+    396 ms  client: id g3:2   message  {"delta": "ing"}
+    455 ms  client: id g3:3   message  {"delta": " shows"}
+    455 ms  server: g3 connection ended (client closed the connection)
+    960 ms  server: cancelled g3 after 12 of 16 tokens; its batch slot is free
+
+== 4. a reader that stops reading for 3 s during a 8,000-token answer
+      2 ms  server: started generation g4
+      8 ms  client: stops reading for 3.0 s after 10 events
+   1425 ms  server: g4 connection ended (send failed: TimeoutError)
+   3064 ms  client: stream ended after 3867 events (146,080 bytes); last id g4:3867
+   3066 ms  server: g4 resumes after event 3867
+   3107 ms  server: g4 connection ended (sent every event)
+   3115 ms  client: 4134 more events; last id g4:8001; total 8001 = 8000 tokens + done

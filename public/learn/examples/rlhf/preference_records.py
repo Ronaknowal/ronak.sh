@@ -1,7 +1,7 @@
-"""Freeze exact human comparison strings; no model sees selection or splitting.
+"""Save exact human comparison strings; no model sees selection or splitting.
 
 python preference_records.py --source helpful-base-data.jsonl.gz --output records.json
-Without --source, audit the supplied offline records.json. Standard library only.
+Without --source, audit the included offline records.json. Standard library only.
 """
 import argparse
 from collections import Counter, defaultdict

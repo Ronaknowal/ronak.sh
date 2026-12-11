@@ -1,0 +1,15 @@
+one streamed event: 131 bytes, of which 10 are text
+1,000,000 answers of 500 events: 65.5 GB, $5.89 to send to users
+  the same bytes forwarded once more between regions: $1.31
+
+KV cache: 327,680 bytes per token; 8,000-token conversation = 2.62 GB
+  moved at   1 Gbit/s:  20.97 s, $0.0524 between regions
+  moved at  10 Gbit/s:   2.10 s, $0.0524 between regions
+  moved at 100 Gbit/s:   0.21 s, $0.0524 between regions
+  recomputed by prefill at 5,000 tokens/s: 1.60 s, while the text itself is about 32 KB
+  recomputed by prefill at 20,000 tokens/s: 0.40 s, while the text itself is about 32 KB
+
+one release of 140 GB of weights to 2 regions: 1 cross-region copy, $2.80
+one release of 140 GB of weights to 4 regions: 3 cross-region copies, $8.40
+  one copy at 1 Gbit/s: 18.7 minutes
+  one copy at 10 Gbit/s: 1.9 minutes

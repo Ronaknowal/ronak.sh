@@ -1,0 +1,54 @@
+29 documents, 3,038 words; 50 answerable questions, 54 evidence sentences needed in all
+
+Fixed windows of words (dense retrieval, title prefixed)
+ size  overlap  chunks  split  recall@5  recall@200w
+   20        0     168     42     0.200        0.210
+   20       10     291     34     0.320        0.340
+   30        0     118     34     0.370        0.370
+   30       10     152     21     0.530        0.560
+   30       20     262     13     0.650        0.650
+   40        0      93     17     0.610        0.610
+   40       10     105     13     0.700        0.700
+   40       20     139      3     0.870        0.870
+   40       30     233      1     0.880        0.880
+   50        0      73      9     0.780        0.780
+   50       10      83      5     0.850        0.850
+   50       20      97      0     0.930        0.890
+   50       30     123      0     0.930        0.910
+   60        0      68     13     0.730        0.720
+   60       10      69      4     0.860        0.860
+   60       20      75      0     0.960        0.930
+   60       30      89      0     0.950        0.870
+   80        0      53      6     0.850        0.800
+   80       10      54      2     0.930        0.860
+   80       20      56      0     0.960        0.890
+   80       30      58      0     0.950        0.900
+  100        0      43      1     0.950        0.860
+  100       10      43      0     0.960        0.920
+  100       20      43      0     0.970        0.910
+  100       30      43      0     0.970        0.890
+  120        0      39      2     0.960        0.870
+  120       10      40      2     0.960        0.850
+  120       20      40      0     0.990        0.870
+  120       30      40      0     0.990        0.890
+  160        0      30      1     0.970        0.840
+  160       10      30      0     0.990        0.860
+  160       20      30      0     0.990        0.860
+  160       30      30      0     0.990        0.860
+  200        0      30      0     0.990        0.870
+  200       10      30      0     0.990        0.870
+  200       20      30      0     0.990        0.870
+  200       30      30      0     0.990        0.850
+
+Strategies (recall@5 and recall within 200 words; dense | BM25)
+sentences packed to 30 words, title prefixed  137 chunks,  22.2 words each  0.970 0.970 | 0.790 0.830
+sentences packed to 30 words                  137 chunks,  22.2 words each  0.950 0.950 | 0.750 0.770
+sentences packed to 60 words, title prefixed   70 chunks,  43.4 words each  0.970 0.950 | 0.930 0.900
+sentences packed to 60 words                   70 chunks,  43.4 words each  0.950 0.950 | 0.920 0.880
+one chunk per section, title prefixed          78 chunks,  37.5 words each  0.970 0.970 | 0.870 0.870
+one chunk per section                          78 chunks,  37.5 words each  0.950 0.950 | 0.870 0.860
+whole document, title prefixed                 29 chunks, 104.8 words each  0.990 0.870 | 0.950 0.850
+whole document                                 29 chunks, 104.8 words each  0.990 0.890 | 0.950 0.850
+
+Longest document: 265 word pieces; the encoder truncates input at 256 word pieces.
+saved chunking_grid.json

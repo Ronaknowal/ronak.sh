@@ -1,0 +1,11 @@
+Part 1: KV bytes per token and the bandwidth at which fetching beats recomputing
+   8B: 131,072 B per token, 4,000-token prefix = 0.52 GB, break-even 32.3 Gb/s
+  70B: 327,680 B per token, 4,000-token prefix = 1.31 GB, break-even 9.2 Gb/s
+
+Part 2: a 4,000-token prefix, recompute versus fetch (seconds)
+   8B: recompute 0.130 | fetch  10 Gb/s 0.420   25 Gb/s 0.169  100 Gb/s 0.043  400 Gb/s 0.011
+  70B: recompute 1.142 | fetch  10 Gb/s 1.050   25 Gb/s 0.420  100 Gb/s 0.106  400 Gb/s 0.027
+
+Part 3: 200 prefixes with Zipf s=1 popularity, 4 workers holding 20 prefixes each
+  random routing:   top 20 everywhere, hit rate 61.2%, 4 copies of each
+  prefix affinity:  top 80 across the pool, hit rate 84.5%, 1 copy of each

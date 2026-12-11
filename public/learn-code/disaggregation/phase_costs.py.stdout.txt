@@ -1,0 +1,36 @@
+1. Model and replica
+   parameters                 70.55 billion
+   weights in BF16            141.1 GB
+   KV cache per token         327,680 bytes (0.328 MB)
+   KV memory per replica      146.9 GB (90% of 320 GB minus weights)
+
+2. Prefill FLOPs: weight matmuls against causal attention
+   n =     512  total 7.151e+13  attention share   0.5%  time      18.1 ms
+   n =   4,000  total 5.770e+14  attention share   3.6%  time     145.8 ms
+   n =  32,000  total 5.790e+15  attention share  23.2%  time    1462.9 ms
+   n = 128,000  total 3.927e+16  attention share  54.7%  time    9920.9 ms
+   attention equals the matmuls at n = 106,048 tokens
+
+3. Arithmetic intensity (FLOPs per byte of HBM traffic)
+   ridge point: 295.4 FLOP/byte
+   prefill 512 tokens                 513.9  compute-bound,   18.07 ms
+   prefill 4,000 tokens              4112.1  compute-bound,  145.77 ms
+   decode batch 1, context 2,000        1.0  memory-bound,   10.42 ms
+   decode batch 64, context 2,000      51.0  memory-bound,   13.50 ms
+
+4. One decode step at context 2,000
+   batch   1: step  10.42 ms,       96 tokens/s
+   batch   8: step  10.76 ms,      743 tokens/s
+   batch  32: step  11.94 ms,    2,680 tokens/s
+   batch  64: step  13.50 ms,    4,740 tokens/s
+   batch 128: step  16.63 ms,    7,695 tokens/s
+   batch 256: step  22.89 ms,   11,182 tokens/s
+
+5. KV transfer after prefill, layer by layer (BF16)
+   prompt    KV size                 25 Gb/s             100 Gb/s             400 Gb/s            1600 Gb/s
+      512    0.17 GB      53.7 /   35.85 ms    13.4 /    0.17 ms     3.4 /    0.04 ms     0.8 /    0.01 ms
+    4,000    1.31 GB     419.4 /  275.48 ms   104.9 /    1.31 ms    26.2 /    0.33 ms     6.6 /    0.08 ms
+   32,000   10.49 GB    3355.4 / 1910.83 ms   838.9 /   10.49 ms   209.7 /    2.62 ms    52.4 /    0.66 ms
+   each cell: whole transfer / time still exposed after the prefill ends
+   FP8 KV (1 byte per value), 4,000 tokens at 25 Gb/s: 209.7 / 65.76 ms
+

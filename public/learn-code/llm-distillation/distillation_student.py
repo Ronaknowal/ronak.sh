@@ -1,7 +1,7 @@
 """Matched smaller-student fits on a once-collected neural teacher corpus.
 
 python distillation_study.py students --work study
-Requires PyTorch/NumPy. Every declared arm and seed is retained, including
+Requires PyTorch/NumPy. Every declared arm and seed is kept, including
 empty or failed outcomes. Test evaluation is a separate sealed stage.
 """
 import json

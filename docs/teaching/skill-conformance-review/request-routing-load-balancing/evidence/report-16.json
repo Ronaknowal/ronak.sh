@@ -1,0 +1,146 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [
+   "path.[object SVGAnimatedString] 6438"
+  ],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ →  in sections 4 and 10.\n\nrouting_basics.py\n\nLoading program…\n",
+   "runon? ePo | rXi | tSl"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "minFont": [
+   [
+    "A request passes an L4 balancer, a gatew",
+    12.639,
+    "true"
+   ],
+   [
+    "Four instances with request queues and c",
+    12.639,
+    "true"
+   ],
+   [
+    "Two instances: two long requests versus ",
+    12.638,
+    "true"
+   ],
+   [
+    "Ten queues; two sampled, the shorter cho",
+    12.639,
+    "true"
+   ],
+   [
+    "Share of servers holding at least i jobs",
+    12.639,
+    "true"
+   ],
+   [
+    "Hash ring with 4 points per instance",
+    12.639,
+    ""
+   ],
+   [
+    "A consistent-hash ring with load bars; a",
+    12.895,
+    ""
+   ],
+   [
+    "Four instances under bounded hash: busy ",
+    12.639,
+    "true"
+   ],
+   [
+    "Hit rate and 99th-percentile response fo",
+    12.639,
+    "true"
+   ],
+   [
+    "Timeline of probes, stale window, draini",
+    12.639,
+    "true"
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 249,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "1280": {
+  "overflowDoc": 0,
+  "wide": [
+   "path.[object SVGAnimatedString] 6648"
+  ],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ →  in sections 4 and 10.\n\nrouting_basics.py\nrouting_basics.py\n",
+   "runon? ePo | rXi | tSl"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "minFont": [
+   [
+    "A request passes an L4 balancer, a gatew",
+    13,
+    ""
+   ],
+   [
+    "Four instances with request queues and c",
+    13,
+    ""
+   ],
+   [
+    "Two instances: two long requests versus ",
+    13,
+    ""
+   ],
+   [
+    "Ten queues; two sampled, the shorter cho",
+    13,
+    ""
+   ],
+   [
+    "Share of servers holding at least i jobs",
+    13,
+    ""
+   ],
+   [
+    "Hash ring with 4 points per instance",
+    13,
+    ""
+   ],
+   [
+    "A consistent-hash ring with load bars; a",
+    14,
+    ""
+   ],
+   [
+    "Four instances under bounded hash: busy ",
+    13,
+    ""
+   ],
+   [
+    "Hit rate and 99th-percentile response fo",
+    13,
+    ""
+   ],
+   [
+    "Timeline of probes, stale window, draini",
+    13,
+    ""
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 111,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ }
+}

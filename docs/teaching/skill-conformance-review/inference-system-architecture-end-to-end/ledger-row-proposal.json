@@ -1,0 +1,41 @@
+{
+  "topicId": "inference-system-architecture-end-to-end",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/llm-architecture-training/inference-system-architecture-end-to-end/delivery.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-08T20:05:52.712049+00:00",
+      "manuscript": "src/learn/data/topics/inference-system-architecture.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/inference-architecture/StackFigures.jsx",
+      "files": {
+        "src/learn/data/topics/inference-system-architecture.jsx": "5ee1443be5bdcea5db65d0043a69a253c535d68d9639a92d8af6a56cff1291e7",
+        "src/learn/components/lesson-labs/inference-architecture/StackFigures.jsx": "f5dc7cbb68a85c21cbfb7cc3f181cc9a69e4fdcc6d115afca4a68b326418a147",
+        "src/learn/components/lesson-labs/inference-architecture/ArchitectureLabs.jsx": "a8b882789835793179a0e88a003086b2b08afde2357732babab05590615729db",
+        "src/learn/components/lesson-labs/inference-architecture/ArchitecturePrimitives.jsx": "951a38a95d17d89760e2403183b3081f38021a53b12de3bd6225f70e5e0e4b3f",
+        "src/learn/components/lesson-labs/inference-architecture/inference-architecture.css": "f39cc367310376a64ef441419d45f466e5f285c9a16e75386866be2cd49f27b8",
+        "src/learn/data/inference-architecture-models.js": "c7bae4ff6381b6b7c79c15923e5d26ecf42d4180844bb47cca61ee190a50e42f",
+        "public/learn-code/inference-architecture/README.md": "7f88ab0024574f46a092f7a76984e314b5b1b47777e2051d0d6cba231570960c",
+        "public/learn-code/inference-architecture/availability-output.txt": "e947741e55fe4986699ac549b5145d00af7497fd8435a92a46c02a59d2bc8935",
+        "public/learn-code/inference-architecture/availability.py": "dd2e4289463e86da9670ce714ccce4309447df643dff7eae0264128539bf1389",
+        "public/learn-code/inference-architecture/data-provenance.md": "ede68fd2f37b666bf6f6dbe4fab1c0b5426fba5c997c0b3963c42311c8d64960",
+        "public/learn-code/inference-architecture/latency_budget-output.txt": "b76fe28385c6097ae879baa6ff379cce22d98728e87ce03065805e99e02c84d5",
+        "public/learn-code/inference-architecture/latency_budget.py": "8f0612a4371f9c296ad9626f1148b80b8b04fa6d8c0b39e2c67a1fd47c34f089",
+        "public/learn-code/inference-architecture/retry_storm-output.txt": "7b437b6e7ba6dd13adc9a77b3a6445be460fb5b22802b16eae8bf24d456ea692",
+        "public/learn-code/inference-architecture/retry_storm.py": "8cb846da9ff87480b93841db823761baa48f152ac5410d9fb81903e45cb47910",
+        "public/learn-code/inference-architecture/serving_stack-output.txt": "b4461d37460bf35609a93e7588ba16836f5fa078c933cf0af5ac366297ed4ef1",
+        "public/learn-code/inference-architecture/serving_stack.py": "0a765494aea76666148beaec255483b4737862f971a332c6a6dbbb74cb89c235",
+        "public/learn-code/inference-architecture/starlette_gateway-output.txt": "9fda96707d230fb9de77c006559e6374dc9c58daf27d07b3fdbaa605d750f352",
+        "public/learn-code/inference-architecture/starlette_gateway.py": "f1c3d8c0718d37e871fc6a59fe25c32a4a60dd569b35479a77220eed567b20fd",
+        "public/learn-code/inference-architecture/warmup-output.txt": "0845b9216a98c693a39f22f0e14e57ab05026e6cd4d621beb9b4b70d429bb3fc",
+        "public/learn-code/inference-architecture/warmup.py": "d0fa1d97908dd2b0b3c024cb612c76b081e101da3182252758058a3ca6cacc3c"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "independentReview": "docs/teaching/skill-conformance-review/inference-system-architecture-end-to-end/review.md"
+    },
+    "nextAction": "Independent review of the revision 1 rewrite against review.md findings and the closure bar."
+  }
+}

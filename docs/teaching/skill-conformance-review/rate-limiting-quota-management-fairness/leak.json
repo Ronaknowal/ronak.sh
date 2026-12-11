@@ -1,0 +1,2358 @@
+{
+ "checkedOn": "2026-12-09T00:52:25.222Z",
+ "states": 1973,
+ "hits": [
+  {
+   "practice": 1,
+   "probe": "90,000",
+   "where": "labStates",
+   "context": "2,000 admitted 15,200 bucket 30000/1000: 9 68,000 90,000 2 8,000 admitted 22,000 4 9,000 admitted 15,000 6"
+  },
+  {
+   "practice": 1,
+   "probe": "90,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 15,400 bucket 33000/950: 9 68,000 90,000 2 8,000 admitted 25,000 4 9,000 admitted 17,900 6"
+  },
+  {
+   "practice": 1,
+   "probe": "90,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 15,600 bucket 36000/900: 9 68,000 90,000 2 8,000 admitted 28,000 4 9,000 admitted 20,800 6"
+  },
+  {
+   "practice": 1,
+   "probe": "90,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 15,800 bucket 39000/850: 9 68,000 90,000 2 8,000 admitted 31,000 4 9,000 admitted 23,700 6"
+  },
+  {
+   "practice": 1,
+   "probe": "85,000",
+   "where": "labStates",
+   "context": "2,000 admitted 10,200 bucket 25000/1000: 9 68,000 85,000 2 8,000 admitted 17,000 4 9,000 admitted 10,000 6"
+  },
+  {
+   "practice": 1,
+   "probe": "85,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 10,400 bucket 28000/950: 9 68,000 85,000 2 8,000 admitted 20,000 4 9,000 admitted 12,900 6"
+  },
+  {
+   "practice": 1,
+   "probe": "85,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 10,600 bucket 31000/900: 9 68,000 85,000 2 8,000 admitted 23,000 4 9,000 admitted 15,800 6"
+  },
+  {
+   "practice": 1,
+   "probe": "85,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 10,800 bucket 34000/850: 9 68,000 85,000 2 8,000 admitted 26,000 4 9,000 admitted 18,700 6"
+  },
+  {
+   "practice": 1,
+   "probe": "85,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 11,000 bucket 37000/800: 9 68,000 85,000 2 8,000 admitted 29,000 4 9,000 admitted 21,600 6"
+  },
+  {
+   "practice": 1,
+   "probe": "85,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 11,200 bucket 40000/750: 9 68,000 85,000 2 8,000 admitted 32,000 4 9,000 admitted 24,500 6"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "10,000 52 9,000 admitted 10,000 58 2,000 admitted 12,500 bucket 22000/800: 7 49,000 70,000 2 8,000 admitte"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "000 rejected 6.666666666666667 36 12,000 admitted 12,500 40 3,000 admitted 12,500 52 9,000 admitted 12,500"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "66667 36 12,000 admitted 12,500 40 3,000 admitted 12,500 52 9,000 admitted 12,500 58 2,000 admitted 15,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,500 40 3,000 admitted 12,500 52 9,000 admitted 12,500 58 2,000 admitted 15,000 bucket 26000/800: 8 53,0"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "0 73,000 2 8,000 admitted 20,000 4 9,000 admitted 12,500 6 6,000 admitted 8,000 8 4,000 admitted 5,500 20 "
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "0 44,000 2 8,000 admitted 21,000 4 9,000 admitted 12,500 6 6,000 admitted 7,000 8 4,000 admitted 3,500 20 "
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": " 9,300 40 3,000 admitted 10,100 52 9,000 admitted 12,500 58 2,000 admitted 16,200 bucket 31000/1000: 9 68,"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "d 19,500 6 6,000 admitted 15,000 8 4,000 admitted 12,500 20 15,000 admitted 6,500 30 25,000 rejected 14.66"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "10,900 40 3,000 admitted 11,300 52 9,000 admitted 12,500 58 2,000 admitted 15,600 bucket 36000/900: 9 68,0"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "d 21,500 6 6,000 admitted 16,000 8 4,000 admitted 12,500 20 15,000 admitted 500 30 25,000 rejected 88 36 1"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 10,000 10,000 10,000 window 60/2500: 12,500 10,000 10,000 10,000 10,000 window 60/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 9,833 10,000 window 61/2500: 12,500 10,000 10,000 9,833 10,000 window 61/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 9,667 10,000 window 62/2500: 12,500 10,000 10,000 9,667 10,000 window 62/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 9,500 10,000 window 63/2500: 12,500 10,000 10,000 9,500 10,000 window 63/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 9,333 10,000 window 64/2500: 12,500 10,000 10,000 9,333 10,000 window 64/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 9,167 10,000 window 65/2500: 12,500 10,000 10,000 9,167 10,000 window 65/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 9,000 10,000 window 66/2500: 12,500 10,000 10,000 9,000 10,000 window 66/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 8,833 10,000 window 67/2500: 12,500 10,000 10,000 8,833 10,000 window 67/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 8,667 10,000 window 68/2500: 12,500 10,000 10,000 8,667 10,000 window 68/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 8,500 10,000 window 69/2500: 12,500 10,000 10,000 8,500 10,000 window 69/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 8,333 10,000 window 70/2500: 12,500 10,000 10,000 8,333 10,000 window 70/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 10,000 8,167 10,000 window 71/2500: 12,500 10,000 10,000 8,167 10,000 window 71/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 8,000 10,000 window 72/2500: 12,500 10,000 10,000 8,000 10,000 window 72/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 7,833 10,000 window 73/2500: 12,500 10,000 10,000 7,833 10,000 window 73/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 7,667 10,000 window 74/2500: 12,500 10,000 10,000 7,667 10,000 window 74/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 7,500 10,000 window 75/2500: 12,500 10,000 12,500 7,500 10,000 window 75/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 7,500 10,000 window 75/2500: 12,500 10,000 12,500 7,500 10,000 window 75/3000: 13,000 10,000 10,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 7,333 10,000 window 76/2500: 12,500 10,000 12,500 7,333 10,000 window 76/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 7,333 10,000 window 76/2500: 12,500 10,000 12,500 7,333 10,000 window 76/3000: 13,000 10,000 10,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 7,167 10,000 window 77/2500: 12,500 10,000 12,500 7,167 10,000 window 77/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 7,167 10,000 window 77/2500: 12,500 10,000 12,500 7,167 10,000 window 77/3000: 13,000 10,000 10,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 7,000 10,000 window 78/2500: 12,500 10,000 12,500 7,000 10,000 window 78/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 7,000 10,000 window 78/2500: 12,500 10,000 12,500 7,000 10,000 window 78/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 6,833 10,000 window 79/2500: 12,500 10,000 12,500 6,833 10,000 window 79/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 6,833 10,000 window 79/2500: 12,500 10,000 12,500 6,833 10,000 window 79/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 6,667 10,000 window 80/2500: 12,500 10,000 12,500 6,667 10,000 window 80/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 6,667 10,000 window 80/2500: 12,500 10,000 12,500 6,667 10,000 window 80/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 6,500 10,000 window 81/2500: 12,500 10,000 12,500 6,500 10,000 window 81/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 6,500 10,000 window 81/2500: 12,500 10,000 12,500 6,500 10,000 window 81/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 6,333 10,000 window 82/2500: 12,500 10,000 12,500 6,333 10,000 window 82/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 6,333 10,000 window 82/2500: 12,500 10,000 12,500 6,333 10,000 window 82/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 6,167 10,000 window 83/2500: 12,500 10,000 12,500 6,167 10,000 window 83/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 6,167 10,000 window 83/2500: 12,500 10,000 12,500 6,167 10,000 window 83/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 6,000 10,000 window 84/2500: 12,500 10,000 12,500 6,000 10,000 window 84/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 6,000 10,000 window 84/2500: 12,500 10,000 12,500 6,000 10,000 window 84/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 5,833 10,000 window 85/2500: 12,500 10,000 12,500 5,833 10,000 window 85/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 5,833 10,000 window 85/2500: 12,500 10,000 12,500 5,833 10,000 window 85/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 5,667 10,000 window 86/2500: 12,500 10,000 12,500 5,667 10,000 window 86/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 5,667 10,000 window 86/2500: 12,500 10,000 12,500 5,667 10,000 window 86/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 5,500 10,000 window 87/2500: 12,500 10,000 12,500 5,500 10,000 window 87/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 5,500 10,000 window 87/2500: 12,500 10,000 12,500 5,500 10,000 window 87/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 5,333 10,000 window 88/2500: 12,500 10,000 12,500 5,333 10,000 window 88/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 5,333 10,000 window 88/2500: 12,500 10,000 12,500 5,333 10,000 window 88/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 5,167 10,000 window 89/2500: 12,500 10,000 12,500 5,167 10,000 window 89/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 5,167 10,000 window 89/2500: 12,500 10,000 12,500 5,167 10,000 window 89/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 5,000 10,000 window 90/2500: 12,500 10,000 12,500 5,000 10,000 window 90/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 5,000 10,000 window 90/2500: 12,500 10,000 12,500 5,000 10,000 window 90/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 4,833 10,000 window 91/2500: 12,500 10,000 12,500 4,833 10,000 window 91/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 4,833 10,000 window 91/2500: 12,500 10,000 12,500 4,833 10,000 window 91/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 4,667 10,000 window 92/2500: 12,500 10,000 12,500 4,667 10,000 window 92/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 4,667 10,000 window 92/2500: 12,500 10,000 12,500 4,667 10,000 window 92/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 4,500 10,000 window 93/2500: 12,500 10,000 12,500 4,500 10,000 window 93/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 4,500 10,000 window 93/2500: 12,500 10,000 12,500 4,500 10,000 window 93/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 4,333 10,000 window 94/2500: 12,500 10,000 12,500 4,333 10,000 window 94/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 4,333 10,000 window 94/2500: 12,500 10,000 12,500 4,333 10,000 window 94/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 4,167 10,000 window 95/2500: 12,500 10,000 12,500 4,167 10,000 window 95/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 4,167 10,000 window 95/2500: 12,500 10,000 12,500 4,167 10,000 window 95/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 4,000 10,000 window 96/2500: 12,500 10,000 12,500 4,000 10,000 window 96/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 4,000 10,000 window 96/2500: 12,500 10,000 12,500 4,000 10,000 window 96/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 3,833 10,000 window 97/2500: 12,500 10,000 12,500 3,833 10,000 window 97/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 3,833 10,000 window 97/2500: 12,500 10,000 12,500 3,833 10,000 window 97/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 3,667 10,000 window 98/2500: 12,500 10,000 12,500 3,667 10,000 window 98/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 3,667 10,000 window 98/2500: 12,500 10,000 12,500 3,667 10,000 window 98/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 10,000 12,000 3,500 10,000 window 99/2500: 12,500 10,000 12,500 3,500 10,000 window 99/3000: 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "12,000 3,500 10,000 window 99/2500: 12,500 10,000 12,500 3,500 10,000 window 99/3000: 13,000 10,000 13,000"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 3,333 10,000 window 100/2500: 12,500 10,000 12,500 3,333 10,000 window 100/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 3,333 10,000 window 100/2500: 12,500 10,000 12,500 3,333 10,000 window 100/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 3,167 10,000 window 101/2500: 12,500 10,000 12,500 3,167 10,000 window 101/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 3,167 10,000 window 101/2500: 12,500 10,000 12,500 3,167 10,000 window 101/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 3,000 10,000 window 102/2500: 12,500 10,000 12,500 3,000 10,000 window 102/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 3,000 10,000 window 102/2500: 12,500 10,000 12,500 3,000 10,000 window 102/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 2,833 10,000 window 103/2500: 12,500 10,000 12,500 2,833 10,000 window 103/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 2,833 10,000 window 103/2500: 12,500 10,000 12,500 2,833 10,000 window 103/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 2,667 10,000 window 104/2500: 12,500 10,000 12,500 2,667 10,000 window 104/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 2,667 10,000 window 104/2500: 12,500 10,000 12,500 2,667 10,000 window 104/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 2,500 10,000 window 105/2500: 12,500 10,000 12,500 2,500 10,000 window 105/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 2,500 10,000 window 105/2500: 12,500 10,000 12,500 2,500 10,000 window 105/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 2,333 10,000 window 106/2500: 12,500 10,000 12,500 2,333 10,000 window 106/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 2,333 10,000 window 106/2500: 12,500 10,000 12,500 2,333 10,000 window 106/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 2,167 10,000 window 107/2500: 12,500 10,000 12,500 2,167 10,000 window 107/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 2,167 10,000 window 107/2500: 12,500 10,000 12,500 2,167 10,000 window 107/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 2,000 10,000 window 108/2500: 12,500 10,000 12,500 2,000 10,000 window 108/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 2,000 10,000 window 108/2500: 12,500 10,000 12,500 2,000 10,000 window 108/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 1,833 10,000 window 109/2500: 12,500 10,000 12,500 1,833 10,000 window 109/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 1,833 10,000 window 109/2500: 12,500 10,000 12,500 1,833 10,000 window 109/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 1,667 10,000 window 110/2500: 12,500 10,000 12,500 1,667 10,000 window 110/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 1,667 10,000 window 110/2500: 12,500 10,000 12,500 1,667 10,000 window 110/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 1,500 10,000 window 111/2500: 12,500 10,000 12,500 1,500 10,000 window 111/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 1,500 10,000 window 111/2500: 12,500 10,000 12,500 1,500 10,000 window 111/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 1,333 10,000 window 112/2500: 12,500 10,000 12,500 1,333 10,000 window 112/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 1,333 10,000 window 112/2500: 12,500 10,000 12,500 1,333 10,000 window 112/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 1,167 10,000 window 113/2500: 12,500 10,000 12,500 1,167 10,000 window 113/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 1,167 10,000 window 113/2500: 12,500 10,000 12,500 1,167 10,000 window 113/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 10,000 12,000 1,000 10,000 window 114/2500: 12,500 10,000 12,500 1,000 10,000 window 114/3000: 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": "2,000 1,000 10,000 window 114/2500: 12,500 10,000 12,500 1,000 10,000 window 114/3000: 13,000 10,000 13,00"
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": " 12,000 10,000 12,000 833 10,000 window 115/2500: 12,500 10,000 12,500 833 10,000 window 115/3000: 13,000 "
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": " 12,000 833 10,000 window 115/2500: 12,500 10,000 12,500 833 10,000 window 115/3000: 13,000 10,000 13,000 "
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": " 12,000 10,000 12,000 667 10,000 window 116/2500: 12,500 10,000 12,500 667 10,000 window 116/3000: 13,000 "
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": " 12,000 667 10,000 window 116/2500: 12,500 10,000 12,500 667 10,000 window 116/3000: 13,000 10,000 13,000 "
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": " 12,000 10,000 12,000 500 10,000 window 117/2500: 12,500 10,000 12,500 500 10,000 window 117/3000: 13,000 "
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": " 12,000 500 10,000 window 117/2500: 12,500 10,000 12,500 500 10,000 window 117/3000: 13,000 10,000 13,000 "
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": " 12,000 10,000 12,000 333 10,000 window 118/2500: 12,500 10,000 12,500 333 10,000 window 118/3000: 13,000 "
+  },
+  {
+   "practice": 1,
+   "probe": "12,500",
+   "where": "labStates",
+   "context": " 12,000 333 10,000 window 118/2500: 12,500 10,000 12,500 333 10,000 window 118/3000: 13,000 10,000 13,000 "
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": " 58 2,000 admitted 3,000 bucket 5000/500: 3 9,000 35,000 2 8,000 too large 4 9,000 too large 6 6,000 too"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "58 2,000 admitted 6,000 bucket 8000/450: 3 13,000 35,000 2 8,000 admitted 0 4 9,000 too large 6 6,000 rej"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "8 2,000 admitted 2,100 bucket 11000/400: 5 26,000 35,000 2 8,000 admitted 3,000 4 9,000 rejected 13 6 6,00"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "8 2,000 admitted 2,800 bucket 14000/350: 5 28,000 35,000 2 8,000 admitted 6,000 4 9,000 rejected 6.5714285"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "ted 4 58 2,000 admitted 7,900 bucket 15000/500: 6 35,000 45,000 2 8,000 admitted 7,000 4 9,000 rejected 2 "
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "ted 4 58 2,000 admitted 8,000 bucket 15000/550: 6 35,000 48,000 2 8,000 admitted 7,000 4 9,000 rejected 1."
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "6,000 58 2,000 admitted 6,400 bucket 16000/450: 6 35,000 43,000 2 8,000 admitted 8,000 4 9,000 rejected 0."
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "00 58 2,000 admitted 0 bucket 17000/300: 5 31,000 35,000 2 8,000 admitted 9,000 4 9,000 admitted 600 6 6,0"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "33334 58 2,000 admitted 4,800 bucket 19000/350: 6 35,000 40,000 2 8,000 admitted 11,000 4 9,000 admitted 2"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "3,500 58 2,000 admitted 3,600 bucket 19000/400: 6 35,000 43,000 2 8,000 admitted 11,000 4 9,000 admitted 2"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "8 2,000 admitted 5,200 bucket 20000/250: 5 26,000 35,000 2 8,000 admitted 12,000 4 9,000 admitted 3,500 6 "
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "ted 2 58 2,000 admitted 8,000 bucket 20000/300: 6 35,000 38,000 2 8,000 admitted 12,000 4 9,000 admitted 3"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "2,000 58 2,000 admitted 1,800 bucket 20000/350: 6 35,000 41,000 2 8,000 admitted 12,000 4 9,000 admitted 3"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "4,500 58 2,000 admitted 4,600 bucket 20000/400: 5 35,000 44,000 2 8,000 admitted 12,000 4 9,000 admitted 3"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "ed 10 58 2,000 admitted 6,200 bucket 21000/250: 6 35,000 36,000 2 8,000 admitted 13,000 4 9,000 admitted 4"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "itted 500 58 2,000 admitted 0 bucket 21000/300: 6 35,000 39,000 2 8,000 admitted 13,000 4 9,000 admitted 4"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "3,000 58 2,000 admitted 2,800 bucket 21000/350: 6 35,000 42,000 2 8,000 admitted 13,000 4 9,000 admitted 4"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "8 2,000 admitted 3,400 bucket 23000/200: 5 28,000 35,000 2 8,000 admitted 15,000 4 9,000 admitted 6,400 6 "
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "66668 58 2,000 admitted 5,400 bucket 25000/200: 5 35,000 37,000 2 8,000 admitted 17,000 4 9,000 admitted 8"
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": "8 2,000 admitted 3,600 bucket 26000/150: 5 28,000 35,000 2 8,000 admitted 18,000 4 9,000 admitted 9,300 6 "
+  },
+  {
+   "practice": 1,
+   "probe": "35,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 16,000 bucket 29000/100: 6 32,000 35,000 2 8,000 admitted 21,000 4 9,000 admitted 12,200 6"
+  },
+  {
+   "practice": 1,
+   "probe": "56.7",
+   "where": "labStates",
+   "context": " 59.9% 92 75 69 vtc fcfs/64: 452 1671 13.4% 29.9% 56.7% 80 65 51 vtc fcfs/72: 323 1442 14.2% 32.2% 53.6%"
+  },
+  {
+   "practice": 2,
+   "probe": "720",
+   "where": "drawings",
+   "context": "ame requests out at 500 tokens per second\" width={720} height={250} narrow={{ width: 360, height: 270 }"
+  },
+  {
+   "practice": 2,
+   "probe": "720",
+   "where": "drawings",
+   "context": " resetting; reset dates under three rules\" width={720} height={372} narrow={{ width: 360, height: 470 }"
+  },
+  {
+   "practice": 2,
+   "probe": "720",
+   "where": "labs",
+   "context": "y)} and refill ${rate} tokens per second`} width={720} height={300} narrow={{ width: 360, height: 320 }"
+  },
+  {
+   "practice": 2,
+   "probe": "720",
+   "where": "labs",
+   "context": "uest at ${t2} s under three window rules`} width={720} height={330} narrow={{ width: 360, height: 372 }"
+  },
+  {
+   "practice": 2,
+   "probe": "720",
+   "where": "labs",
+   "context": "}, max_tokens ${maxTokens}, ${load} load`} width={720} height={300} narrow={{ width: 360, height: 320 }"
+  },
+  {
+   "practice": 2,
+   "probe": "720",
+   "where": "labs",
+   "context": "r ${step} visits; weight of C ${weightC}`} width={720} height={300} narrow={{ width: 360, height: 400 }"
+  },
+  {
+   "practice": 2,
+   "probe": "720",
+   "where": "labs",
+   "context": "ree tenants under ${POLICY_TEXT[policy]}`} width={720} height={290} narrow={{ width: 360, height: 300 }"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "d 7,000 52 9,000 admitted 1,000 58 2,000 admitted 2,300 bucket 10000/600: 5 26,000 46,000 2 8,000 admitte"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": ",000 rejected 1.4545454545454546 8 4,000 admitted 2,300 20 15,000 too large 30 25,000 too large 36 12,0"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "ted 1,600 52 9,000 admitted 400 58 2,000 admitted 2,300 bucket 14000/700: 7 44,000 56,000 2 8,000 admitte"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "0 57,000 2 8,000 admitted 10,000 4 9,000 admitted 2,300 6 6,000 rejected 3.6923076923076925 8 4,000 admit"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "0 28,000 2 8,000 admitted 11,000 4 9,000 admitted 2,300 6 6,000 rejected 22.666666666666668 8 4,000 rejec"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "555555557 30 25,000 too large 36 12,000 admitted 2,300 40 3,000 admitted 1,100 52 9,000 rejected 5.55555"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": ",000 rejected 1.4545454545454546 8 4,000 admitted 2,300 20 15,000 rejected 11.090909090909092 30 25,000 t"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "555555557 30 25,000 too large 36 12,000 admitted 2,300 40 3,000 admitted 1,100 52 9,000 rejected 5.55555"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "000 rejected 29.77777777777778 36 12,000 admitted 2,300 40 3,000 admitted 1,100 52 9,000 rejected 5.55555"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "ed 10,100 6 6,000 admitted 5,200 8 4,000 admitted 2,300 20 15,000 rejected 11.090909090909092 30 25,000 r"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "411764 36 12,000 admitted 1,900 40 3,000 admitted 2,300 52 9,000 admitted 3,500 58 2,000 admitted 6,600 b"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": " 67,000 2 8,000 admitted 20,000 4 9,000 admitted 12,300 6 6,000 admitted 7,600 8 4,000 admitted 4,900 20 "
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": " 38,000 2 8,000 admitted 21,000 4 9,000 admitted 12,300 6 6,000 admitted 6,600 8 4,000 admitted 2,900 20 "
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "d 9,400 8 4,000 admitted 7,100 20 15,000 admitted 2,300 30 25,000 rejected 16.705882352941178 36 12,000 a"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "ted 32 36 12,000 admitted 3,900 40 3,000 admitted 2,300 52 9,000 rejected 7.142857142857143 58 2,000 admi"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "0 rejected 6.7368421052631575 36 12,000 admitted 12,300 40 3,000 admitted 13,100 52 9,000 admitted 15,500"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": " 20,100 6 6,000 admitted 15,200 8 4,000 admitted 12,300 20 15,000 admitted 3,900 30 25,000 rejected 28.36"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "8823 36 12,000 admitted 11,900 40 3,000 admitted 12,300 52 9,000 admitted 13,500 58 2,000 admitted 16,600"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "16,400 8 4,000 admitted 13,100 20 15,000 admitted 2,300 30 25,000 rejected 54.857142857142854 36 12,000 r"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": " 77,000 2 8,000 admitted 30,000 4 9,000 admitted 22,300 6 6,000 admitted 17,600 8 4,000 admitted 14,900 2"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": " 48,000 2 8,000 admitted 31,000 4 9,000 admitted 22,300 6 6,000 admitted 16,600 8 4,000 admitted 12,900 2"
+  },
+  {
+   "practice": 3,
+   "probe": "2,300",
+   "where": "labStates",
+   "context": "9,400 8 4,000 admitted 17,100 20 15,000 admitted 12,300 30 25,000 rejected 4.9411764705882355 36 12,000 a"
+  },
+  {
+   "practice": 4,
+   "probe": "9_000",
+   "where": "code/redis_bucket.py",
+   "context": "apacity=20_000, rate=500) for cost in (8_000, 9_000, 6_000, 25_000): print(cost, bucket.take("
+  },
+  {
+   "practice": 4,
+   "probe": "9_000",
+   "where": "code/token_bucket.py",
+   "context": "ns the request costs) REQUESTS = [(2, 8_000), (4, 9_000), (6, 6_000), (8, 4_000), (20, 15_000), "
+  },
+  {
+   "practice": 4,
+   "probe": "9_000",
+   "where": "code/token_bucket.py",
+   "context": " (30, 25_000), (36, 12_000), (40, 3_000), (52, 9_000), (58, 2_000)] class TokenBucket: \"\"\"Holds "
+  },
+  {
+   "practice": 4,
+   "probe": "2_500",
+   "where": "code/quota_ledger.py",
+   "context": ", 3_900, None), (4_000, 2_000, 0), (4_000, 3_000, 2_500)] for settle_on_failure in (False, True): "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "oo large 36 12,000 rejected 14 40 3,000 admitted 6,500 52 9,000 admitted 500 58 2,000 admitted 0 bucket "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "oo large 36 12,000 rejected 14 40 3,000 admitted 6,500 52 9,000 admitted 500 58 2,000 admitted 0 bucket "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 4,000 52 9,000 admitted 4,000 58 2,000 admitted 6,500 bucket 16000/800: 6 43,000 64,000 2 8,000 admitte"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "oo large 36 12,000 rejected 14 40 3,000 admitted 6,500 52 9,000 admitted 500 58 2,000 admitted 0 bucket "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 3,300 40 3,000 admitted 4,100 52 9,000 admitted 6,500 58 2,000 admitted 10,200 bucket 19000/1000: 7 49,"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "oo large 36 12,000 rejected 14 40 3,000 admitted 6,500 52 9,000 admitted 500 58 2,000 admitted 0 bucket "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 8,100 40 3,000 admitted 7,700 52 9,000 admitted 6,500 58 2,000 admitted 8,400 bucket 21000/700: 7 49,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 3,300 40 3,000 admitted 4,100 52 9,000 admitted 6,500 58 2,000 admitted 10,200 bucket 21000/1000: 8 53,"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "0 67,000 2 8,000 admitted 14,000 4 9,000 admitted 6,500 6 6,000 admitted 2,000 8 4,000 rejected 0.6666666"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "0 38,000 2 8,000 admitted 15,000 4 9,000 admitted 6,500 6 6,000 admitted 1,000 8 4,000 rejected 10 20 15,"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "oo large 36 12,000 rejected 14 40 3,000 admitted 6,500 52 9,000 admitted 500 58 2,000 admitted 0 bucket "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 8,100 40 3,000 admitted 7,700 52 9,000 admitted 6,500 58 2,000 admitted 8,400 bucket 25000/700: 8 53,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 3,300 40 3,000 admitted 4,100 52 9,000 admitted 6,500 58 2,000 admitted 10,200 bucket 25000/1000: 9 68,"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "jected 72 36 12,000 rejected 14 40 3,000 admitted 6,500 52 9,000 admitted 500 58 2,000 admitted 0 bucket "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "ed 13,500 6 6,000 admitted 9,000 8 4,000 admitted 6,500 20 15,000 admitted 500 30 25,000 rejected 22.6666"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 9,700 40 3,000 admitted 8,900 52 9,000 admitted 6,500 58 2,000 admitted 7,800 bucket 30000/600: 8 53,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 4,900 40 3,000 admitted 5,300 52 9,000 admitted 6,500 58 2,000 admitted 9,600 bucket 30000/900: 9 68,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 15,500 6 6,000 admitted 10,000 8 4,000 admitted 6,500 20 15,000 rejected 22 30 25,000 rejected 52 36 12"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": " 77,000 2 8,000 admitted 24,000 4 9,000 admitted 16,500 6 6,000 admitted 12,000 8 4,000 admitted 9,500 20"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": " 48,000 2 8,000 admitted 25,000 4 9,000 admitted 16,500 6 6,000 admitted 11,000 8 4,000 admitted 7,500 20"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "1818182 40 3,000 admitted 8,900 52 9,000 admitted 6,500 58 2,000 admitted 7,800 bucket 33000/600: 8 56,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "15,000 8 4,000 admitted 12,500 20 15,000 admitted 6,500 30 25,000 rejected 14.666666666666666 36 12,000 a"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "00 rejected 14.666666666666666 36 12,000 admitted 6,500 40 3,000 admitted 6,500 52 9,000 admitted 6,500 5"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "666666 36 12,000 admitted 6,500 40 3,000 admitted 6,500 52 9,000 admitted 6,500 58 2,000 admitted 9,000 b"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 6,500 40 3,000 admitted 6,500 52 9,000 admitted 6,500 58 2,000 admitted 9,000 bucket 35000/800: 9 68,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "3,300 40 3,000 admitted 14,100 52 9,000 admitted 16,500 58 2,000 admitted 20,200 bucket 35000/1000: 9 68,"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "jected 2 30 25,000 rejected 32 36 12,000 admitted 6,500 40 3,000 admitted 4,500 52 9,000 rejected 6 58 2,"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "555556 40 3,000 admitted 10,100 52 9,000 admitted 6,500 58 2,000 admitted 7,200 bucket 38000/500: 8 59,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": " 23,500 6 6,000 admitted 19,000 8 4,000 admitted 16,500 20 15,000 admitted 10,500 30 25,000 rejected 9.33"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "d 8,100 40 3,000 admitted 7,700 52 9,000 admitted 6,500 58 2,000 admitted 8,400 bucket 40000/700: 9 68,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "4,900 40 3,000 admitted 15,300 52 9,000 admitted 16,500 58 2,000 admitted 19,600 bucket 40000/900: 9 68,0"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 10,000 10,000 10,000 window 60/6500: 16,500 10,000 10,000 10,000 10,000 window 60/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 9,833 10,000 window 61/6500: 16,500 10,000 10,000 9,833 10,000 window 61/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 9,667 10,000 window 62/6500: 16,500 10,000 10,000 9,667 10,000 window 62/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 9,500 10,000 window 63/6500: 16,500 10,000 10,000 9,500 10,000 window 63/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 9,333 10,000 window 64/6500: 16,500 10,000 10,000 9,333 10,000 window 64/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 9,167 10,000 window 65/6500: 16,500 10,000 10,000 9,167 10,000 window 65/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 9,000 10,000 window 66/6500: 16,500 10,000 10,000 9,000 10,000 window 66/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 8,833 10,000 window 67/6500: 16,500 10,000 10,000 8,833 10,000 window 67/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 8,667 10,000 window 68/6500: 16,500 10,000 10,000 8,667 10,000 window 68/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 8,500 10,000 window 69/6500: 16,500 10,000 10,000 8,500 10,000 window 69/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 8,333 10,000 window 70/6500: 16,500 10,000 10,000 8,333 10,000 window 70/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 8,167 10,000 window 71/6500: 16,500 10,000 10,000 8,167 10,000 window 71/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 8,000 10,000 window 72/6500: 16,500 10,000 10,000 8,000 10,000 window 72/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 7,833 10,000 window 73/6500: 16,500 10,000 10,000 7,833 10,000 window 73/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 7,667 10,000 window 74/6500: 16,500 10,000 10,000 7,667 10,000 window 74/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 7,500 10,000 window 75/6500: 16,500 10,000 10,000 7,500 10,000 window 75/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 7,333 10,000 window 76/6500: 16,500 10,000 10,000 7,333 10,000 window 76/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 7,167 10,000 window 77/6500: 16,500 10,000 10,000 7,167 10,000 window 77/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 7,000 10,000 window 78/6500: 16,500 10,000 10,000 7,000 10,000 window 78/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 6,833 10,000 window 79/6500: 16,500 10,000 10,000 6,833 10,000 window 79/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 6,667 10,000 window 80/6500: 16,500 10,000 10,000 6,667 10,000 window 80/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,667 10,000 window 81/1000: 11,000 10,000 11,000 6,500 10,000 window 81/1500: 11,500 10,000 11,500 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/1500: 11,500 10,000 11,500 6,500 10,000 window 81/2000: 12,000 10,000 12,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/2000: 12,000 10,000 12,000 6,500 10,000 window 81/2500: 12,500 10,000 12,500 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/2500: 12,500 10,000 12,500 6,500 10,000 window 81/3000: 13,000 10,000 13,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/3000: 13,000 10,000 13,000 6,500 10,000 window 81/3500: 13,500 10,000 13,500 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/3500: 13,500 10,000 13,500 6,500 10,000 window 81/4000: 14,000 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/4000: 14,000 10,000 10,000 6,500 10,000 window 81/4500: 14,500 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/4500: 14,500 10,000 10,000 6,500 10,000 window 81/5000: 15,000 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/5000: 15,000 10,000 10,000 6,500 10,000 window 81/5500: 15,500 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/5500: 15,500 10,000 10,000 6,500 10,000 window 81/6000: 16,000 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/6000: 16,000 10,000 10,000 6,500 10,000 window 81/6500: 16,500 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 6,500 10,000 window 81/6500: 16,500 10,000 10,000 6,500 10,000 window 81/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/6500: 16,500 10,000 10,000 6,500 10,000 window 81/7000: 17,000 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/7000: 17,000 10,000 10,000 6,500 10,000 window 81/7500: 17,500 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/7500: 17,500 10,000 10,000 6,500 10,000 window 81/8000: 18,000 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/8000: 18,000 10,000 10,000 6,500 10,000 window 81/8500: 18,500 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/8500: 18,500 10,000 10,000 6,500 10,000 window 81/9000: 19,000 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/9000: 19,000 10,000 10,000 6,500 10,000 window 81/9500: 19,500 10,000 10,000 6,500"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,500 10,000 window 81/9500: 19,500 10,000 10,000 6,500 10,000 window 81/10000: 20,000 10,000 10,000 6,50"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",500 10,000 window 81/10000: 20,000 10,000 10,000 6,500 10,000 window 82/1000: 11,000 10,000 11,000 6,333"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 6,333 10,000 window 82/6500: 16,500 10,000 10,000 6,333 10,000 window 82/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 6,167 10,000 window 83/6500: 16,500 10,000 10,000 6,167 10,000 window 83/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 6,000 10,000 window 84/6500: 16,500 10,000 10,000 6,000 10,000 window 84/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 5,833 10,000 window 85/6500: 16,500 10,000 10,000 5,833 10,000 window 85/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 5,667 10,000 window 86/6500: 16,500 10,000 10,000 5,667 10,000 window 86/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 5,500 10,000 window 87/6500: 16,500 10,000 10,000 5,500 10,000 window 87/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 5,333 10,000 window 88/6500: 16,500 10,000 10,000 5,333 10,000 window 88/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 5,167 10,000 window 89/6500: 16,500 10,000 10,000 5,167 10,000 window 89/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 5,000 10,000 window 90/6500: 16,500 10,000 10,000 5,000 10,000 window 90/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 4,833 10,000 window 91/6500: 16,500 10,000 10,000 4,833 10,000 window 91/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 4,667 10,000 window 92/6500: 16,500 10,000 10,000 4,667 10,000 window 92/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 4,500 10,000 window 93/6500: 16,500 10,000 10,000 4,500 10,000 window 93/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 4,333 10,000 window 94/6500: 16,500 10,000 10,000 4,333 10,000 window 94/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 10,000 4,167 10,000 window 95/6500: 16,500 10,000 10,000 4,167 10,000 window 95/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 16,000 4,000 10,000 window 96/6500: 16,500 10,000 10,000 4,000 10,000 window 96/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 16,000 3,833 10,000 window 97/6500: 16,500 10,000 10,000 3,833 10,000 window 97/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 16,000 3,667 10,000 window 98/6500: 16,500 10,000 10,000 3,667 10,000 window 98/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 10,000 16,000 3,500 10,000 window 99/6500: 16,500 10,000 16,500 3,500 10,000 window 99/7000: 17,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "6,000 3,500 10,000 window 99/6500: 16,500 10,000 16,500 3,500 10,000 window 99/7000: 17,000 10,000 10,000"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 3,333 10,000 window 100/6500: 16,500 10,000 16,500 3,333 10,000 window 100/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 3,333 10,000 window 100/6500: 16,500 10,000 16,500 3,333 10,000 window 100/7000: 17,000 10,000 10,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 3,167 10,000 window 101/6500: 16,500 10,000 16,500 3,167 10,000 window 101/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 3,167 10,000 window 101/6500: 16,500 10,000 16,500 3,167 10,000 window 101/7000: 17,000 10,000 10,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 3,000 10,000 window 102/6500: 16,500 10,000 16,500 3,000 10,000 window 102/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 3,000 10,000 window 102/6500: 16,500 10,000 16,500 3,000 10,000 window 102/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 2,833 10,000 window 103/6500: 16,500 10,000 16,500 2,833 10,000 window 103/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 2,833 10,000 window 103/6500: 16,500 10,000 16,500 2,833 10,000 window 103/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 2,667 10,000 window 104/6500: 16,500 10,000 16,500 2,667 10,000 window 104/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 2,667 10,000 window 104/6500: 16,500 10,000 16,500 2,667 10,000 window 104/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 2,500 10,000 window 105/6500: 16,500 10,000 16,500 2,500 10,000 window 105/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 2,500 10,000 window 105/6500: 16,500 10,000 16,500 2,500 10,000 window 105/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 2,333 10,000 window 106/6500: 16,500 10,000 16,500 2,333 10,000 window 106/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 2,333 10,000 window 106/6500: 16,500 10,000 16,500 2,333 10,000 window 106/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 2,167 10,000 window 107/6500: 16,500 10,000 16,500 2,167 10,000 window 107/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 2,167 10,000 window 107/6500: 16,500 10,000 16,500 2,167 10,000 window 107/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 2,000 10,000 window 108/6500: 16,500 10,000 16,500 2,000 10,000 window 108/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 2,000 10,000 window 108/6500: 16,500 10,000 16,500 2,000 10,000 window 108/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 1,833 10,000 window 109/6500: 16,500 10,000 16,500 1,833 10,000 window 109/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 1,833 10,000 window 109/6500: 16,500 10,000 16,500 1,833 10,000 window 109/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 1,667 10,000 window 110/6500: 16,500 10,000 16,500 1,667 10,000 window 110/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 1,667 10,000 window 110/6500: 16,500 10,000 16,500 1,667 10,000 window 110/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 1,500 10,000 window 111/6500: 16,500 10,000 16,500 1,500 10,000 window 111/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 1,500 10,000 window 111/6500: 16,500 10,000 16,500 1,500 10,000 window 111/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 1,333 10,000 window 112/6500: 16,500 10,000 16,500 1,333 10,000 window 112/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 1,333 10,000 window 112/6500: 16,500 10,000 16,500 1,333 10,000 window 112/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 1,167 10,000 window 113/6500: 16,500 10,000 16,500 1,167 10,000 window 113/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 1,167 10,000 window 113/6500: 16,500 10,000 16,500 1,167 10,000 window 113/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 10,000 16,000 1,000 10,000 window 114/6500: 16,500 10,000 16,500 1,000 10,000 window 114/7000: 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": ",000 1,000 10,000 window 114/6500: 16,500 10,000 16,500 1,000 10,000 window 114/7000: 17,000 10,000 17,00"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "16,000 10,000 16,000 833 10,000 window 115/6500: 16,500 10,000 16,500 833 10,000 window 115/7000: 17,000 "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "16,000 833 10,000 window 115/6500: 16,500 10,000 16,500 833 10,000 window 115/7000: 17,000 10,000 17,000 "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "16,000 10,000 16,000 667 10,000 window 116/6500: 16,500 10,000 16,500 667 10,000 window 116/7000: 17,000 "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "16,000 667 10,000 window 116/6500: 16,500 10,000 16,500 667 10,000 window 116/7000: 17,000 10,000 17,000 "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "16,000 10,000 16,000 500 10,000 window 117/6500: 16,500 10,000 16,500 500 10,000 window 117/7000: 17,000 "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "16,000 500 10,000 window 117/6500: 16,500 10,000 16,500 500 10,000 window 117/7000: 17,000 10,000 17,000 "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "16,000 10,000 16,000 333 10,000 window 118/6500: 16,500 10,000 16,500 333 10,000 window 118/7000: 17,000 "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "16,000 333 10,000 window 118/6500: 16,500 10,000 16,500 333 10,000 window 118/7000: 17,000 10,000 17,000 "
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "19/6000: 6,000 6,000 6,000 167 0 window 119/6500: 6,500 6,500 6,500 167 0 window 119/7000: 7,000 7,000 7,"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "0: 6,000 6,000 6,000 167 0 window 119/6500: 6,500 6,500 6,500 167 0 window 119/7000: 7,000 7,000 7,000 16"
+  },
+  {
+   "practice": 4,
+   "probe": "6,500",
+   "where": "labStates",
+   "context": "00 6,000 6,000 167 0 window 119/6500: 6,500 6,500 6,500 167 0 window 119/7000: 7,000 7,000 7,000 167 0 wi"
+  },
+  {
+   "practice": 4,
+   "probe": "3.76",
+   "where": "labStates",
+   "context": "ted 3,100 20 15,000 rejected 2 30 25,000 rejected 3.764705882352941 36 12,000 admitted 13,000 40 3,000 a"
+  },
+  {
+   "practice": 4,
+   "probe": "3.76",
+   "where": "labStates",
+   "context": ",100 20 15,000 admitted 13,300 30 25,000 rejected 3.764705882352941 36 12,000 admitted 14,900 40 3,000 a"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "58 2,000 admitted 4,000 bucket 6000/300: 3 11,000 24,000 2 8,000 too large 4 9,000 too large 6 6,000 adm"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "58 2,000 admitted 7,000 bucket 9000/250: 3 20,000 24,000 2 8,000 admitted 1,000 4 9,000 rejected 30 6 6,00"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "8 2,000 admitted 3,400 bucket 12000/200: 4 17,000 24,000 2 8,000 admitted 4,000 4 9,000 rejected 23 6 6,00"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "8 2,000 admitted 1,600 bucket 15000/150: 4 19,000 24,000 2 8,000 admitted 7,000 4 9,000 rejected 11.333333"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 12,000 bucket 18000/100: 4 22,000 24,000 2 8,000 admitted 10,000 4 9,000 admitted 1,200 6 "
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/100: 6 32,000 38,000 2 8,000 admitted 24,000 4 9,000 admitted 15,200 6 6,000 admitted 9,400 8 "
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/150: 6 39,000 41,000 2 8,000 admitted 24,000 4 9,000 admitted 15,300 6 6,000 admitted 9,600 8 "
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/200: 7 41,000 44,000 2 8,000 admitted 24,000 4 9,000 admitted 15,400 6 6,000 admitted 9,800 8 "
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/250: 6 41,000 47,000 2 8,000 admitted 24,000 4 9,000 admitted 15,500 6 6,000 admitted 10,000 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/300: 7 44,000 50,000 2 8,000 admitted 24,000 4 9,000 admitted 15,600 6 6,000 admitted 10,200 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/350: 7 44,000 53,000 2 8,000 admitted 24,000 4 9,000 admitted 15,700 6 6,000 admitted 10,400 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/400: 8 53,000 56,000 2 8,000 admitted 24,000 4 9,000 admitted 15,800 6 6,000 admitted 10,600 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/450: 8 53,000 59,000 2 8,000 admitted 24,000 4 9,000 admitted 15,900 6 6,000 admitted 10,800 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/500: 8 53,000 62,000 2 8,000 admitted 24,000 4 9,000 admitted 16,000 6 6,000 admitted 11,000 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/550: 8 53,000 65,000 2 8,000 admitted 24,000 4 9,000 admitted 16,100 6 6,000 admitted 11,200 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/600: 8 56,000 68,000 2 8,000 admitted 24,000 4 9,000 admitted 16,200 6 6,000 admitted 11,400 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/650: 8 65,000 71,000 2 8,000 admitted 24,000 4 9,000 admitted 16,300 6 6,000 admitted 11,600 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/700: 9 68,000 74,000 2 8,000 admitted 24,000 4 9,000 admitted 16,400 6 6,000 admitted 11,800 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/750: 9 68,000 77,000 2 8,000 admitted 24,000 4 9,000 admitted 16,500 6 6,000 admitted 12,000 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/800: 9 68,000 80,000 2 8,000 admitted 24,000 4 9,000 admitted 16,600 6 6,000 admitted 12,200 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/850: 9 68,000 83,000 2 8,000 admitted 24,000 4 9,000 admitted 16,700 6 6,000 admitted 12,400 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/900: 9 68,000 86,000 2 8,000 admitted 24,000 4 9,000 admitted 16,800 6 6,000 admitted 12,600 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "ucket 32000/950: 9 68,000 89,000 2 8,000 admitted 24,000 4 9,000 admitted 16,900 6 6,000 admitted 12,800 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "cket 32000/1000: 9 68,000 92,000 2 8,000 admitted 24,000 4 9,000 admitted 17,000 6 6,000 admitted 13,000 8"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "17,000 52 9,000 admitted 20,000 58 2,000 admitted 24,000 bucket 37000/100: 6 41,000 43,000 2 8,000 admitte"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "0 99,000 2 8,000 admitted 31,000 4 9,000 admitted 24,000 6 6,000 admitted 20,000 8 4,000 admitted 18,000 2"
+  },
+  {
+   "practice": 6,
+   "probe": "24,000",
+   "where": "labStates",
+   "context": "0 70,000 2 8,000 admitted 32,000 4 9,000 admitted 24,000 6 6,000 admitted 19,000 8 4,000 admitted 16,000 2"
+  },
+  {
+   "practice": 6,
+   "probe": "88,000",
+   "where": "labStates",
+   "context": "2,000 admitted 13,200 bucket 28000/1000: 9 68,000 88,000 2 8,000 admitted 20,000 4 9,000 admitted 13,000 6"
+  },
+  {
+   "practice": 6,
+   "probe": "88,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 13,400 bucket 31000/950: 9 68,000 88,000 2 8,000 admitted 23,000 4 9,000 admitted 15,900 6"
+  },
+  {
+   "practice": 6,
+   "probe": "88,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 13,600 bucket 34000/900: 9 68,000 88,000 2 8,000 admitted 26,000 4 9,000 admitted 18,800 6"
+  },
+  {
+   "practice": 6,
+   "probe": "88,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 13,800 bucket 37000/850: 9 68,000 88,000 2 8,000 admitted 29,000 4 9,000 admitted 21,700 6"
+  },
+  {
+   "practice": 6,
+   "probe": "88,000",
+   "where": "labStates",
+   "context": " 2,000 admitted 14,000 bucket 40000/800: 9 68,000 88,000 2 8,000 admitted 32,000 4 9,000 admitted 24,600 6"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "code/fair_queue.py.stdout.txt",
+   "context": " credit left 0 round 3 C: credit 2,200 serves 500 credit left "
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "itted 6,000 52 9,000 admitted 0 58 2,000 admitted 2,200 bucket 9000/750: 5 26,000 54,000 2 8,000 admitted"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": ",000 rejected 1.7142857142857142 8 4,000 admitted 2,200 20 15,000 too large 30 25,000 too large 36 12,0"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "ejected 1 52 9,000 admitted 600 58 2,000 admitted 2,200 bucket 12000/650: 5 37,000 51,000 2 8,000 admitte"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "000 rejected 0.2857142857142857 52 9,000 admitted 2,200 58 2,000 admitted 4,400 bucket 12000/750: 6 40,00"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "0 rejected 18 6 6,000 rejected 1 8 4,000 admitted 2,200 20 15,000 too large 30 25,000 too large 36 12,0"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "dmitted 5,000 4 9,000 rejected 3 6 6,000 admitted 2,200 8 4,000 rejected 0.25 20 15,000 too large 30 25,"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": ",000 rejected 3.4545454545454546 6 6,000 admitted 2,200 8 4,000 rejected 1.2727272727272727 20 15,000 too"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "large 36 12,000 admitted 2,000 40 3,000 admitted 2,200 52 9,000 admitted 2,800 58 2,000 admitted 5,600 b"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "9,000 rejected 4.666666666666667 6 6,000 admitted 2,200 8 4,000 rejected 4 20 15,000 rejected 28.66666666"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "large 36 12,000 admitted 3,000 40 3,000 admitted 2,200 52 9,000 rejected 0.36363636363636365 58 2,000 ad"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "ted 2,400 52 9,000 admitted 600 58 2,000 admitted 2,200 bucket 15000/650: 7 44,000 54,000 2 8,000 admitte"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "d 3,000 40 3,000 admitted 2,800 52 9,000 admitted 2,200 58 2,000 admitted 4,400 bucket 15000/750: 7 44,00"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "0 54,000 2 8,000 admitted 10,000 4 9,000 admitted 2,200 6 6,000 rejected 4.333333333333333 8 4,000 admitt"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "0 25,000 2 8,000 admitted 11,000 4 9,000 admitted 2,200 6 6,000 rejected 36 8 4,000 rejected 14 20 15,000"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": ",000 rejected 1.7142857142857142 8 4,000 admitted 2,200 20 15,000 rejected 6.285714285714286 30 25,000 to"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "dmitted 5,400 6 6,000 rejected 1 8 4,000 admitted 2,200 20 15,000 rejected 52 30 25,000 too large 36 12,"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "ed 14,000 4 9,000 admitted 6,600 6 6,000 admitted 2,200 8 4,000 rejected 0.25 20 15,000 rejected 2 30 25,"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "ed 15,000 4 9,000 admitted 7,100 6 6,000 admitted 2,200 8 4,000 rejected 1.2727272727272727 20 15,000 rej"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "ed 16,000 4 9,000 admitted 7,600 6 6,000 admitted 2,200 8 4,000 rejected 4 20 15,000 rejected 28.66666666"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "rge 36 12,000 admitted 12,000 40 3,000 admitted 12,200 52 9,000 admitted 12,800 58 2,000 admitted 15,600"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "ted 9,400 6 6,000 admitted 4,800 8 4,000 admitted 2,200 20 15,000 rejected 6.285714285714286 30 25,000 re"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "0,600 52 9,000 admitted 10,000 58 2,000 admitted 12,200 bucket 26000/750: 8 53,000 71,000 2 8,000 admitte"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 6,100 52 9,000 admitted 8,500 58 2,000 admitted 12,200 bucket 27000/1000: 9 68,000 87,000 2 8,000 admitt"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "ed 11,400 6 6,000 admitted 5,800 8 4,000 admitted 2,200 20 15,000 rejected 52 30 25,000 rejected 92 36 12"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 64,000 2 8,000 admitted 20,000 4 9,000 admitted 12,200 6 6,000 admitted 7,400 8 4,000 admitted 4,600 20 "
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "d 8,600 8 4,000 admitted 6,400 20 15,000 admitted 2,200 30 25,000 rejected 15.333333333333334 36 12,000 a"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 35,000 2 8,000 admitted 21,000 4 9,000 admitted 12,200 6 6,000 admitted 6,400 8 4,000 admitted 2,600 20 "
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "d 29.5 36 12,000 admitted 3,600 40 3,000 admitted 2,200 52 9,000 rejected 5 58 2,000 admitted 7,400 bucke"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 1,400 30 25,000 rejected 19.5 36 12,000 admitted 2,200 40 3,000 admitted 2,400 52 9,000 admitted 3,000 5"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "d 5,100 52 9,000 admitted 1,500 58 2,000 admitted 2,200 bucket 30000/500: 8 53,000 60,000 2 8,000 admitte"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "66666668 30 25,000 rejected 42 36 12,000 admitted 2,200 40 3,000 admitted 400 52 9,000 rejected 16.666666"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "dmitted 600 52 9,000 admitted 0 58 2,000 admitted 2,200 bucket 31000/750: 9 68,000 76,000 2 8,000 admitte"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "d 9,600 52 9,000 admitted 3,000 58 2,000 admitted 2,200 bucket 32000/250: 6 41,000 47,000 2 8,000 admitte"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 24,000 4 9,000 admitted 16,600 6 6,000 admitted 12,200 8 4,000 admitted 9,800 20 15,000 admitted 4,400 3"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 25,000 4 9,000 admitted 17,100 6 6,000 admitted 12,200 8 4,000 admitted 9,300 20 15,000 admitted 900 30 "
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 26,000 4 9,000 admitted 17,600 6 6,000 admitted 12,200 8 4,000 admitted 8,800 20 15,000 rejected 8.66666"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "mitted 600 52 9,000 rejected 30 58 2,000 admitted 2,200 bucket 35000/250: 7 44,000 50,000 2 8,000 admitte"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 19,400 6 6,000 admitted 14,800 8 4,000 admitted 12,200 20 15,000 admitted 5,600 30 25,000 rejected 17.71"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "5555 36 12,000 admitted 11,600 40 3,000 admitted 12,200 52 9,000 admitted 14,000 58 2,000 admitted 17,400"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "15,600 8 4,000 admitted 12,400 20 15,000 admitted 2,200 30 25,000 rejected 47 36 12,000 rejected 8.5 40 3"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "6,100 52 9,000 admitted 18,500 58 2,000 admitted 22,200 bucket 37000/1000: 9 68,000 97,000 2 8,000 admitt"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 21,400 6 6,000 admitted 15,800 8 4,000 admitted 12,200 20 15,000 rejected 2 30 25,000 rejected 42 36 12,"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 74,000 2 8,000 admitted 30,000 4 9,000 admitted 22,200 6 6,000 admitted 17,400 8 4,000 admitted 14,600 2"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "8,600 8 4,000 admitted 16,400 20 15,000 admitted 12,200 30 25,000 rejected 4.222222222222222 36 12,000 ad"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": " 45,000 2 8,000 admitted 31,000 4 9,000 admitted 22,200 6 6,000 admitted 16,400 8 4,000 admitted 12,600 2"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "d 11,400 30 25,000 rejected 7 36 12,000 admitted 12,200 40 3,000 admitted 12,400 52 9,000 admitted 13,000"
+  },
+  {
+   "practice": 6,
+   "probe": "2,200",
+   "where": "labStates",
+   "context": "B 1,100 700 0 25.0% 25.0% 50.0% drr 2: round 3 C 2,200 500 0 25.0% 25.0% 50.0% drr 3: round 1 A 1,000 8"
+  }
+ ]
+}

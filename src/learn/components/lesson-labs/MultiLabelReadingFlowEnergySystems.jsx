@@ -54,264 +54,204 @@ function useSavedForest(ref, attempt) {
     near
   };
 }
+// Encoded coordinate i comes from original input X(j + 1): numeric X1–X5, then X7, then the
+// four X6 indicators and the six X8 indicators.
+const sourceInput = i => i < 5 ? i : i === 5 ? 6 : i < 10 ? 5 : 7;
+const BLOCK = 190;
+// Only coordinates with a nonzero coefficient for some output are drawn; every other
+// coordinate is one explicit zero-contribution row, because 0 × value adds exactly 0.
 function LinearCircuit({
   point,
   forward
 }) {
-  return <><MultiLabelCanvas
-    width={1420}
-    height={1720}
-    bands={[[0, 110, 305, 1100], [300, 110, 316, 1100], [611, 110, 305, 1100], [916, 110, 420, 1100], [540, 1230, 336, 450], [876, 1230, 344, 450]]}
-    title="Actual G3 linear fitted state: eight original inputs, sixteen encoded/scaled coordinates, two coefficient products per coordinate, connected sum and target inverse operations"
+  const coef = saved.savedLinear.coef_output_by_feature;
+  const active = forward.encoded.map((_, i) => i).filter(i => coef.some(row => row[i] !== 0));
+  const zero = forward.encoded.length - active.length;
+  const zeroInputs = [...new Set(forward.encoded.map((_, i) => i).filter(i => !active.includes(i)).map(sourceInput))].sort((a, b) => a - b).map(j => `X${j + 1}`);
+  const columns = [150, 320];
+  const outer = [-1, 1];
+  const shift = (active.length - 1) * BLOCK;
+  const zeroTop = 278 + shift, zeroBottom = 364 + shift, sumY = 404 + shift;
+  return <MultiLabelCanvas
+    width={470}
+    height={sumY + 330}
+    title={`Actual G3 linear fitted state for one CSV row: the ${active.length === 1 ? 'one encoded coordinate' : `${active.length} encoded coordinates`} with a nonzero coefficient, a row for the ${zero} zero-coefficient coordinates, then the sum, bias and target inverse for Heating (amber) and Cooling (blue)`}
   >
-    <text x={16} y={30}>Saved G3 · output Heating amber / Cooling blue · original CSV input has eight coordinates</text>
-    <text x={16} y={85}>Feature assembly: 6 numeric + 4 orientation indicators + 6 distribution indicators = 16</text>
-    <text x={16} y={141}>Original X1…X8</text>
-    <text x={314} y={141}>encoded, scaled</text>
-    <text x={671} y={141}>coefficient × value</text>
-    {point.map((value, j) => {
-      const destinations = j < 5 ? [j] : j === 5 ? [6, 7, 8, 9] : j === 6 ? [5] : [10, 11, 12, 13, 14, 15];
-      return <g key={j}>
-        <circle cx={39} cy={191 + j * 81} r={17} fill="#111114" stroke="#d5c3df" />
-        <text x={39} y={198 + j * 81} textAnchor="middle">
-          {j + 1}
-        </text>
-        <text x={69} y={198 + j * 81}>X{j + 1} = {number(value)}</text>
-        {destinations.map(i => <path
-          key={i}
-          d={`M253,${191 + j * 81} H${270 + j * 4} V${192 + i * 65} H309`}
-          stroke="#d5c3df"
-          fill="none"
-        />)}
-      </g>;
-    })}
-    {forward.encoded.map((value, i) => {
-      const y = 192 + i * 65;
+    <text x={16} y={26}>Heating amber · Cooling blue</text>
+    {active.map((i, k) => {
+      const top = k * BLOCK, j = sourceInput(i), value = forward.encoded[i];
       return <g key={i}>
-        <text x={316} y={y + 7}>
-          {shortFeatures[i]}
-        </text>
-        <rect x={501} y={y - 19} width={110} height={38} fill="#111114" stroke="#d5c3df" />
-        <text x={556} y={y + 7} textAnchor="middle">
-          {number(value)}
-        </text>
-        {[0, 1].map(j => <g key={j}>
-          <path d={`M611,${y} H${642 + j * 293}`} fill="none" stroke={colors[j]} />
-          <text
-            x={674 + j * 293}
-            y={y - 5}
-            style={{
-              fill: colors[j]
-            }}
-          >{number(saved.savedLinear.coef_output_by_feature[j][i])} × {number(value)}</text>
-          <text
-            x={674 + j * 293}
-            y={y + 18}
-            style={{
-              fill: colors[j]
-            }}
-          >→ {number(forward.contributions[i][j])}</text>
-          <circle cx={907 + j * 413} cy={y + 18} r={3} fill={colors[j]} />
-          <path d={`M${907 + j * 413},${y + 18} H${920 + j * 413}`} stroke={colors[j]} fill="none" />
+        <circle cx={40} cy={top + 74} r={17} fill="#111114" stroke="#d5c3df" />
+        <text x={40} y={top + 81} textAnchor="middle">{j + 1}</text>
+        <text x={66} y={top + 81}>X{j + 1} = {number(point[j])}</text>
+        <path d={`M40,${top + 91} V${top + 140} H180`} stroke="#d5c3df" fill="none" />
+        <rect x={180} y={top + 121} width={110} height={38} fill="#111114" stroke="#d5c3df" />
+        <text x={235} y={top + 147} textAnchor="middle">{number(value)}</text>
+        <text x={298} y={top + 135}>{shortFeatures[i]}</text>
+        <text x={298} y={top + 157}>scaled</text>
+        <path d={`M235,${top + 159} V${top + 176} M${columns[0]},${top + 176} H${columns[1]} M${columns[0]},${top + 176} V${top + 188} M${columns[1]},${top + 176} V${top + 188}`} stroke="#d5c3df" fill="none" />
+        {[0, 1].map(o => <g key={o}>
+          <text x={columns[o]} y={top + 210} textAnchor="middle" style={{ fill: colors[o] }}>{number(coef[o][i])} × {number(value)}</text>
+          <text x={columns[o]} y={top + 234} textAnchor="middle" style={{ fill: colors[o] }}>→ {number(forward.contributions[i][o])}</text>
+          <path d={`M${columns[o]},${top + 242} V${top + 252} H${o ? 444 : 26} V${sumY} H${columns[o] + (o ? 24 : -24)}`} stroke={colors[o]} fill="none" />
         </g>)}
       </g>;
     })}
-    {[0, 1].map(j => {
-      const x = 738 + j * 293;
-      return <g key={j}>
-        <path d={`M${920 + j * 413},210 V1248 H${x} V1282`} stroke={colors[j]} fill="none" />
-        <circle cx={x} cy={1306} r={24} fill="#111114" stroke={colors[j]} />
-        <text
-          x={x}
-          y={1313}
-          textAnchor="middle"
-          style={{
-            fill: colors[j]
-          }}
-        >Σ</text>
-        <path
-          d={`M${x},1330 V1356 M${x},1398 V1451 M${x},1493 V1537 M${x},1579 V1623`}
-          stroke={colors[j]}
-          fill="none"
-        />
-        <circle cx={x} cy={1377} r={21} fill="#111114" stroke={colors[j]} />
-        <text x={x} y={1384} textAnchor="middle">+</text>
-        <text
-          x={j ? x + 30 : x - 30}
-          textAnchor={j ? 'start' : 'end'}
-          y={1384}
-          style={{
-            fill: colors[j]
-          }}
-        >b {number(saved.savedLinear.intercept[j])}</text>
-        <text
-          x={j ? x + 30 : x - 24}
-          y={1429}
-          textAnchor={j ? 'start' : 'end'}
-          style={{
-            fill: colors[j]
-          }}
-        >scaled {number(forward.standardized[j])}</text>
-        <circle cx={x} cy={1472} r={21} fill="#111114" stroke={colors[j]} />
-        <text x={x} y={1479} textAnchor="middle">×</text>
-        <text
-          x={j ? x + 30 : x - 30}
-          textAnchor={j ? 'start' : 'end'}
-          y={1479}
-          style={{
-            fill: colors[j]
-          }}
-        >σ {number(saved.savedLinear.target_scale[j])}</text>
-        <circle cx={x} cy={1558} r={21} fill="#111114" stroke={colors[j]} />
-        <text x={x} y={1565} textAnchor="middle">+</text>
-        <text
-          x={j ? x + 30 : x - 30}
-          textAnchor={j ? 'start' : 'end'}
-          y={1565}
-          style={{
-            fill: colors[j]
-          }}
-        >μ {number(saved.savedLinear.target_mean[j])}</text>
-        <text
-          x={x - 110}
-          y={1658}
-          style={{
-            fill: colors[j]
-          }}
-        >{names[j]} = {number(forward.prediction[j])}</text>
+    {zero > 0 && <g>
+      <rect x={62} y={zeroTop} width={346} height={zeroBottom - zeroTop} fill="#111114" stroke="#77747c" strokeDasharray="5 4" />
+      <text x={235} y={zeroTop + 26} textAnchor="middle" style={{ fill: '#c7c0ce' }}>{zero} zero-coefficient features</text>
+      <text x={235} y={zeroTop + 50} textAnchor="middle" style={{ fill: '#c7c0ce' }}>from {zeroInputs.join(', ')}</text>
+      <text x={235} y={zeroTop + 74} textAnchor="middle" style={{ fill: '#c7c0ce' }}>contribute 0 to both sums</text>
+      {[0, 1].map(o => <path key={o} d={`M${columns[o]},${zeroBottom} V${sumY - 24}`} stroke="#77747c" strokeDasharray="5 4" fill="none" />)}
+    </g>}
+    {[0, 1].map(o => {
+      const x = columns[o], side = outer[o], labelX = x + side * 32, anchor = side < 0 ? 'end' : 'start';
+      return <g key={o}>
+        <circle cx={x} cy={sumY} r={24} fill="#111114" stroke={colors[o]} />
+        <text x={x} y={sumY + 7} textAnchor="middle" style={{ fill: colors[o] }}>Σ</text>
+        <path d={`M${x},${sumY + 24} V${sumY + 44} M${x},${sumY + 86} V${sumY + 104} M${x},${sumY + 142} V${sumY + 160} M${x},${sumY + 202} V${sumY + 220} M${x},${sumY + 262} V${sumY + 280}`} stroke={colors[o]} fill="none" />
+        <circle cx={x} cy={sumY + 65} r={21} fill="#111114" stroke={colors[o]} />
+        <text x={x} y={sumY + 72} textAnchor="middle">+</text>
+        <text x={labelX} y={sumY + 72} textAnchor={anchor} style={{ fill: colors[o] }}>b {number(saved.savedLinear.intercept[o])}</text>
+        <rect x={x - 52} y={sumY + 104} width={104} height={38} fill="#111114" stroke={colors[o]} />
+        <text x={x} y={sumY + 130} textAnchor="middle" style={{ fill: colors[o] }}>{number(forward.standardized[o])}</text>
+        <text x={x + side * 60} y={sumY + 130} textAnchor={anchor} style={{ fill: colors[o] }}>scaled</text>
+        <circle cx={x} cy={sumY + 181} r={21} fill="#111114" stroke={colors[o]} />
+        <text x={x} y={sumY + 188} textAnchor="middle">×</text>
+        <text x={labelX} y={sumY + 188} textAnchor={anchor} style={{ fill: colors[o] }}>σ {number(saved.savedLinear.target_scale[o])}</text>
+        <circle cx={x} cy={sumY + 241} r={21} fill="#111114" stroke={colors[o]} />
+        <text x={x} y={sumY + 248} textAnchor="middle">+</text>
+        <text x={labelX} y={sumY + 248} textAnchor={anchor} style={{ fill: colors[o] }}>μ {number(saved.savedLinear.target_mean[o])}</text>
+        <text x={x} y={sumY + 306} textAnchor="middle" style={{ fill: colors[o] }}>{names[o]} {number(forward.prediction[o])}</text>
       </g>;
     })}
-  </MultiLabelCanvas>
-    <p>Orientation X6 makes 4 indicators and distribution X8 makes 6; the numeric order is X1–5, then X7. Every fitted zero is an actual 0, not an unavailable score. Only height has a nonzero coefficient row, and its mean 5.25 and scale 1.75 were fitted on training rows, not on this query. Observed truth enters only the residual table below.</p>
-  </>;
+  </MultiLabelCanvas>;
 }
+// One narrow composition (470 units, like LinearCircuit) so every label stays whole and at
+// least 12 CSS px in a narrow column with large text: each split is a small diamond on the
+// path with its test written beside it, then the leaf, all 300 member leaves, their mean and
+// the target inverse for each output.
 function ForestCircuit({
   model,
   forward,
   member
 }) {
-  const pathHeight = 140 + forward.selected.path.length * 100;
-  const leafY = pathHeight + 55,
-    meanY = leafY + 343;
+  const step = 96,
+    first = 104;
+  const lastY = first + (forward.selected.path.length - 1) * step;
+  const leafTop = lastY + 60,
+    gridTop = leafTop + 140,
+    perRow = 15,
+    gridBottom = gridTop + Math.ceil(forward.leaves.length / perRow) * 15,
+    meanY = gridBottom + 60,
+    columns = [110, 330],
+    cells = [120, 345];
   return <MultiLabelCanvas
-    width={1114}
-    height={meanY + 432}
+    width={470}
+    height={meanY + 440}
     title={`Actual S2 member ${member} complete query path into a two-output leaf, followed by all 300 standardized member leaves, their mean and connected target inverse`}
   >
-    <text x={16} y={30}>Different saved family: S2 shared forest · member {member} of 300</text>
-    <text x={16} y={70}>Encoded query → float32 inputs ≤ saved float64 thresholds. This is the real member path.</text>
-    {forward.selected.path.map((step, i) => {
-      const y = 139 + i * 100;
-      return <g key={step.node}>
-        <path d={`M483,${y - 41} L795,${y} L483,${y + 41} L171,${y} Z`} fill="#111114" stroke="#d5c3df" />
-        <text x={483} y={y - 8} textAnchor="middle">node {step.node} · {shortFeatures[step.feature]}</text>
-        <text x={483} y={y + 20} textAnchor="middle">{number(step.value, 12)} ≤ {number(step.threshold, 12)}</text>
-        <path d={`M483,${y + 41} V${y + 59}`} fill="none" stroke="#eee8f0" />
-        <text x={515} y={y + 56}>taken: {step.left ? 'true → left' : 'false → right'} {step.next}</text>
-        <path d={`M${step.left ? 795 : 171},${y} H${step.left ? 816 : 125}`} fill="none" stroke="#655f6c" />
+    <text x={16} y={26}>S2 shared forest · member {member} of 300</text>
+    <text x={16} y={60}>Encoded query → float32 inputs ≤ saved float64 thresholds. This is the real member path.</text>
+    {forward.selected.path.map((split, i) => {
+      const y = first + i * step;
+      return <g key={split.node}>
+        <path d={`M40,${y - 24} L64,${y} L40,${y + 24} L16,${y} Z`} fill="#111114" stroke="#d5c3df" />
+        {i > 0 && <path d={`M40,${y - step + 24} V${y - 24}`} fill="none" stroke="#eee8f0" />}
+        <path d={split.left ? `M64,${y} H72` : `M16,${y} H6`} fill="none" stroke="#655f6c" />
+        <text x={80} y={y - 12}>node {split.node} · {shortFeatures[split.feature]}</text>
+        <text x={80} y={y + 12}>{number(split.value, 12)} ≤ {number(split.threshold, 12)}</text>
+        <text x={80} y={y + 36}>taken: {split.left ? 'true → left' : 'false → right'} {split.next}</text>
       </g>;
     })}
-    <path d={`M483,${pathHeight - 42} V${leafY - 29}`} stroke="#d5c3df" fill="none" />
-    <rect x={208} y={leafY - 29} width={550} height={78} fill="#111114" stroke="#d5c3df" />
-    <text x={232} y={leafY - 6}>leaf node {forward.selected.node} · one vector</text>
+    <path d={`M40,${lastY + 24} V${leafTop}`} stroke="#d5c3df" fill="none" />
+    <rect x={16} y={leafTop} width={438} height={78} fill="#111114" stroke="#d5c3df" />
+    <text x={32} y={leafTop + 28}>leaf node {forward.selected.node} · one vector</text>
     {[0, 1].map(j => <text
       key={j}
-      x={232 + j * 276}
-      y={leafY + 29}
+      x={32 + j * 218}
+      y={leafTop + 62}
       style={{
         fill: colors[j]
       }}
     >{names[j]} {number(forward.selected.leaf[j])}</text>)}
-    <text x={16} y={leafY + 101}>All 300 actual member leaves contribute; white outline is member {member}.</text>
-    {forward.leaves.map((row, i) => <g key={i}>
-      <rect
-        x={16 + i % 30 * 35}
-        y={leafY + 134 + Math.floor(i / 30) * 15}
-        width={31}
-        height={11}
-        fill="#151519"
-        stroke={i === member ? '#fff' : '#655f6c'}
-        strokeWidth={i === member ? 3 : 1}
-      />
-      <path
-        d={`M${17 + i % 30 * 35},${leafY + 137 + Math.floor(i / 30) * 15} h12 M${33 + i % 30 * 35},${leafY + 142 + Math.floor(i / 30) * 15} h12`}
-        stroke={colors[0]}
-      />
-      <circle cx={40 + i % 30 * 35} cy={leafY + 142 + Math.floor(i / 30) * 15} r={2} fill={colors[1]} />
-    </g>)}
-    <path d={`M542,${leafY + 280} V${meanY - 25}`} fill="none" stroke="#d5c3df" />
-    <circle cx={542} cy={meanY} r={25} fill="#111114" stroke="#d5c3df" />
-    <text x={542} y={meanY + 7} textAnchor="middle">Σ</text>
-    <path d={`M567,${meanY} H673`} stroke="#d5c3df" fill="none" />
-    <circle cx={706} cy={meanY} r={33} fill="#111114" stroke="#d5c3df" />
-    <text x={706} y={meanY + 7} textAnchor="middle">÷300</text>
+    <text x={16} y={leafTop + 112}>All 300 actual member leaves contribute; white outline is member {member}.</text>
+    {forward.leaves.map((row, i) => {
+      const x = 16 + i % perRow * 29,
+        y = gridTop + Math.floor(i / perRow) * 15;
+      return <g key={i}>
+        <rect x={x} y={y} width={26} height={11} fill="#151519" stroke={i === member ? '#fff' : '#655f6c'} strokeWidth={i === member ? 3 : 1} />
+        <path d={`M${x + 2},${y + 3} h9 M${x + 13},${y + 8} h7`} stroke={colors[0]} />
+        <circle cx={x + 22} cy={y + 8} r={2} fill={colors[1]} />
+      </g>;
+    })}
+    <path d={`M60,${gridBottom + 4} V${meanY - 25}`} fill="none" stroke="#d5c3df" />
+    <circle cx={60} cy={meanY} r={25} fill="#111114" stroke="#d5c3df" />
+    <text x={60} y={meanY + 7} textAnchor="middle">Σ</text>
+    <path d={`M85,${meanY} H157`} stroke="#d5c3df" fill="none" />
+    <circle cx={190} cy={meanY} r={33} fill="#111114" stroke="#d5c3df" />
+    <text x={190} y={meanY + 7} textAnchor="middle">÷300</text>
+    <text x={235} y={meanY + 7}>standardized means</text>
+    <path d={`M190,${meanY + 33} V${meanY + 60}`} stroke="#d5c3df" fill="none" />
+    <rect x={16} y={meanY + 60} width={438} height={42} fill="#111114" stroke="#d5c3df" />
+    <path d={`M235,${meanY + 60} V${meanY + 102}`} stroke="#d5c3df" fill="none" />
     {[0, 1].map(j => {
-      const x = 225 + j * 549;
+      const x = columns[j];
       return <g key={j}>
-        <path
-          d={`M739,${meanY} H${795 + j * 30} V${meanY + 38} H${x} V${meanY + 69} M${x},${meanY + 111} V${meanY + 141} M${x},${meanY + 183} V${meanY + 213} M${x},${meanY + 255} V${meanY + 280}`}
-          stroke={colors[j]}
-          fill="none"
-        />
         <text
-          x={16 + j * 549}
-          y={meanY + 58}
-          style={{
-            fill: colors[j]
-          }}
-        >{names[j]} standardized mean</text>
-        <rect x={x - 80} y={meanY + 69} width={160} height={42} fill="#111114" stroke={colors[j]} />
-        <text
-          x={x}
-          y={meanY + 98}
+          x={cells[j]}
+          y={meanY + 88}
           textAnchor="middle"
           style={{
             fill: colors[j]
           }}
-        >
-          {number(forward.standardized[j])}
-        </text>
-        <circle cx={x} cy={meanY + 162} r={21} fill="#111114" stroke={colors[j]} />
-        <text x={x} y={meanY + 169} textAnchor="middle">×</text>
+        >{names[j]} {number(forward.standardized[j])}</text>
+        <path d={`M${x},${meanY + 102} V${meanY + 129} M${x},${meanY + 171} V${meanY + 189} M${x},${meanY + 231} V${meanY + 250}`} stroke={colors[j]} fill="none" />
+        <circle cx={x} cy={meanY + 150} r={21} fill="#111114" stroke={colors[j]} />
+        <text x={x} y={meanY + 157} textAnchor="middle">×</text>
         <text
-          x={x + 35}
-          y={meanY + 169}
+          x={x + 30}
+          y={meanY + 157}
           style={{
             fill: colors[j]
           }}
         >σ {number(model.target_scale[j])}</text>
-        <circle cx={x} cy={meanY + 234} r={21} fill="#111114" stroke={colors[j]} />
-        <text x={x} y={meanY + 241} textAnchor="middle">+</text>
+        <circle cx={x} cy={meanY + 210} r={21} fill="#111114" stroke={colors[j]} />
+        <text x={x} y={meanY + 217} textAnchor="middle">+</text>
         <text
-          x={x + 35}
-          y={meanY + 241}
+          x={x + 30}
+          y={meanY + 217}
           style={{
             fill: colors[j]
           }}
         >μ {number(model.target_mean[j])}</text>
         <text
-          x={16 + j * 549}
-          y={meanY + 307}
+          x={16}
+          y={meanY + 282 + j * 32}
           style={{
             fill: colors[j]
           }}
-        >Forest prediction {number(forward.prediction[j])}</text>
+        >{names[j]} forest prediction {number(forward.prediction[j])}</text>
         <text
-          x={16 + j * 549}
-          y={meanY + 355}
+          x={16}
+          y={meanY + 356 + j * 32}
           style={{
             fill: colors[j]
           }}
-        >Selected member raw leaf {number(forward.selectedPrediction[j])}</text>
+        >{names[j]} member raw leaf {number(forward.selectedPrediction[j])}</text>
       </g>;
     })}
-    <text x={16} y={meanY + 411}>Short side stubs are untaken branches. A member leaf and the mean of 300 members are different outputs.</text>
+    <text x={16} y={meanY + 426}>Short side stubs are untaken branches. A member leaf and the mean of 300 members are different outputs.</text>
   </MultiLabelCanvas>;
 }
 export function EnergySavedForwardFigure() {
+  // The G3 path and the S2 path each keep their own row, so every field stays within one screen
+  // of what it changes; "Use G3 row" copies the upper row into the forest path.
   const [rowId, setRowId] = useState(4),
+    [forestRow, setForestRow] = useState(4),
     [member, setMember] = useState(0),
     [revision, setRevision] = useState(0),
+    [forestRevision, setForestRevision] = useState(0),
     [attempt, setAttempt] = useState(0);
   const forestRef = useRef(null),
     loading = useSavedForest(forestRef, attempt);
@@ -319,7 +259,8 @@ export function EnergySavedForwardFigure() {
     point = row.slice(0, 8),
     truth = row.slice(8);
   const linear = energyLinearForward(saved.savedLinear, point);
-  const forest = loading.model ? energyForestForward(loading.model, point, member) : null;
+  const forestPoint = saved.rows[forestRow].slice(0, 8);
+  const forest = loading.model ? energyForestForward(loading.model, forestPoint, member) : null;
   const split = Object.keys(saved.rowIds).find(name => saved.rowIds[name].includes(rowId));
   return <MultiLabelFigure
     job="D64"
@@ -328,7 +269,7 @@ export function EnergySavedForwardFigure() {
     <LinearCircuit point={point} forward={linear} />
     <FlowControls>
       <MultiLabelQuantity
-        label="Recorded CSV row ID"
+        label="CSV row ID (G3 path)"
         value={rowId}
         min={0}
         max={767}
@@ -336,8 +277,15 @@ export function EnergySavedForwardFigure() {
         revision={revision}
         onChange={setRowId}
       />
+      <button
+        type="button"
+        onClick={() => {
+          setRowId(4);
+          setRevision(value => value + 1);
+        }}
+      >Reset G3 row</button>
     </FlowControls>
-    <FlowReadout>CSV row {rowId}, worksheet row {saved.sourceWorksheetRows[rowId]}, geometry G{String(saved.ranks[rowId]).padStart(2, '0')} is {split}. Saved overall G3 predicts [{linear.prediction.map(value => number(value)).join(', ')}]. Truth [{truth.join(', ')}] and prediction-minus-truth [{linear.prediction.map((value, j) => number(value - truth[j])).join(', ')}] are post-prediction diagnostics.</FlowReadout>
+    <FlowReadout>CSV row {rowId}, worksheet row {saved.sourceWorksheetRows[rowId]}, geometry G{String(saved.ranks[rowId]).padStart(2, '0')} is {split}. Saved overall G3 predicts [{linear.prediction.map(value => number(value)).join(', ')}]. Diagnostics after prediction: truth [{truth.join(', ')}], prediction − truth [{linear.prediction.map((value, j) => number(value - truth[j])).join(', ')}].</FlowReadout>
     <MultiLabelTable caption="Every actual G3 encoded feature, fitted coefficient and contribution">
       <thead>
         <tr>
@@ -383,6 +331,7 @@ export function EnergySavedForwardFigure() {
         </tr>)}
       </tbody>
     </MultiLabelTable>
+    <p>The drawing shows only the coordinate with a nonzero coefficient; the table above lists all 16 (orientation X6 makes 4 indicators, distribution X8 makes 6, plus numeric X1–X5 and X7). The 15 fitted zeros are actual zeros, so those coordinates add exactly 0 whatever their values. Height&apos;s mean 5.25 and scale 1.75 were fitted on training rows, not on this query, and observed truth enters only the post-prediction diagnostics.</p>
     <div ref={forestRef} data-saved-energy-forest="">
       {loading.error ? <p role="alert">{loading.error} <button type="button" onClick={() => setAttempt(value => value + 1)}>Retry saved forest</button></p> : forest ? <ForestCircuit model={loading.model} forward={forest} member={member} /> : <p role="status">
         {loading.near ? 'Loading and checking the complete saved forest…' : 'The complete saved forest loads as you approach its actual path.'}
@@ -390,27 +339,44 @@ export function EnergySavedForwardFigure() {
     </div>
     <FlowControls>
       <MultiLabelQuantity
-        label="Recorded S2 member ID"
+        label="CSV row ID (S2 path)"
+        value={forestRow}
+        min={0}
+        max={767}
+        integer
+        revision={forestRevision}
+        onChange={setForestRow}
+      />
+      <MultiLabelQuantity
+        label="S2 member ID"
         value={member}
         min={0}
         max={299}
         integer
-        revision={revision}
+        revision={forestRevision}
         onChange={setMember}
       />
       <button
         type="button"
+        disabled={forestRow === rowId}
         onClick={() => {
-          setRowId(4);
-          setMember(0);
-          setRevision(value => value + 1);
+          setForestRow(rowId);
+          setForestRevision(value => value + 1);
         }}
-      >Reset recorded row and member</button>
+      >Use the G3 path's row</button>
+      <button
+        type="button"
+        onClick={() => {
+          setForestRow(4);
+          setMember(0);
+          setForestRevision(value => value + 1);
+        }}
+      >Reset S2 row and member</button>
     </FlowControls>
     {forest && <>
-      <FlowReadout>S2 member {member} reaches node {forest.selected.node}, standardized vector [{forest.selected.leaf.map(value => number(value)).join(', ')}], raw leaf [{forest.selectedPrediction.map(value => number(value)).join(', ')}]. All {forest.members} members give forest mean [{forest.prediction.map(value => number(value)).join(', ')}]. This different saved family was its validation-selected family winner; it does not replace overall G3 or change the lock.</FlowReadout>
       <MultiLabelTable
-        caption={`All 300 actual S2 leaf vectors for CSV row ${rowId}, before their standardized mean and raw-target inverse`}
+        live
+        caption={`CSV row ${forestRow}: S2 member ${member} reaches node ${forest.selected.node}, standardized vector [${forest.selected.leaf.map(value => number(value)).join(', ')}], raw leaf [${forest.selectedPrediction.map(value => number(value)).join(', ')}]; all ${forest.members} members give forest mean [${forest.prediction.map(value => number(value)).join(', ')}]. All 300 actual S2 leaf vectors for this row, before their standardized mean and raw-target inverse.`}
       >
         <thead>
           <tr>
@@ -436,6 +402,7 @@ export function EnergySavedForwardFigure() {
           </tr>)}
         </tbody>
       </MultiLabelTable>
+      <p>This different saved family was its validation-selected family winner; it does not replace overall G3 or change the lock.</p>
     </>}
   </MultiLabelFigure>;
 }

@@ -1,0 +1,23 @@
+document matrix: (72, 384) float32 | query matrix: (48, 384)
+
+q01 'TX-4891-C firmware rollback'
+  D01  0.858  TX-4891-C firmware rollback
+  D03  0.828  TX-4891-D firmware rollback
+  D02  0.736  TX-4891-B firmware rollback
+
+q03 'TX-4819-C restore firmware'
+  D04  0.823  TX-4819-C firmware restore
+  D01  0.716  TX-4891-C firmware rollback
+  D03  0.708  TX-4891-D firmware rollback
+
+q21 'machines cut out on hot days'
+  D22  0.476  Drives shutting down in summer
+  D14  0.362  Clock drift
+  D71  0.280  Emergency stop testing
+
+q25 'oil dripping from a pipe joint'
+  D32  0.365  Spill response
+  D59  0.345  Hydraulic fitting leaks
+  D68  0.284  Weld fume extraction
+
+saved saved-results/dense_scores.json

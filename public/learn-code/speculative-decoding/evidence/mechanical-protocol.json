@@ -46,7 +46,7 @@
     },
     {
       "name": "alice-provenance.json",
-      "sha256": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741"
+      "sha256": "73f0d462a50fac4ca1da4ac944a43c636142572070526748dd6cbdbe7755bd09"
     },
     {
       "name": "alice-train.txt",
@@ -98,7 +98,7 @@
     },
     {
       "name": "tiny_causal_lm.py",
-      "sha256": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103"
+      "sha256": "5bdd75897af6b072a5fe439780416a8f8c28b76e1c3afcf011ca0f048c7eaeba"
     },
     {
       "name": "tree_verification.py",

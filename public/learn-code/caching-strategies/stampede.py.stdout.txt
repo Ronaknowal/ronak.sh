@@ -1,0 +1,4 @@
+72,226 requests in 3600 s at 20/s; recompute 3 s; TTL 300 s
+  none      recomputations  704   requests that waited  704
+  coalesce  recomputations   11   requests that waited  668
+  xfetch    recomputations   42   requests that waited   42   refreshed 9.8 s before expiry on average

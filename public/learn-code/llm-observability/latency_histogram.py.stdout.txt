@@ -1,0 +1,23 @@
+2000 TTFT samples, mean 0.261 s
+  exact p50: 0.177 s
+  exact p95: 0.726 s
+  exact p99: 1.241 s
+
+client default: 15 buckets, 6 bounds between 0.1 s and 3 s
+  estimates  p50 0.196 s  p95 0.735 s  p99 1.841 s
+OTel GenAI TTFT: 14 buckets, 5 bounds between 0.1 s and 3 s
+  estimates  p50 0.196 s  p95 0.855 s  p99 1.841 s
+fitted to this service: 16 buckets, 14 bounds between 0.1 s and 3 s
+  estimates  p50 0.181 s  p95 0.735 s  p99 1.240 s
+
+cumulative counts, fitted layout (le: count)
+  0.1: 435, 0.2: 1134, 0.3: 1449, 0.4: 1645, 0.5: 1760, 0.6: 1842, 0.7: 1888, 0.8: 1922, 0.9: 1945, 1.0: 1957, 1.25: 1981, 1.5: 1987, 2.0: 1995, 3.0: 2000, 5.0: 2000, +Inf: 2000
+  share with TTFT <= 1 s from the le=1.0 bucket: 1957/2000 = 0.9785
+
+two replicas, p95 TTFT
+  quiet replica (1500 requests): 0.708 s
+  busy replica   (500 requests): 2.394 s
+  average of the two p95s:       1.551 s
+  p95 of all 2000 requests:      1.270 s
+  from summed bucket counts:     1.304 s
+  share of requests slower than the averaged 'p95': 0.034

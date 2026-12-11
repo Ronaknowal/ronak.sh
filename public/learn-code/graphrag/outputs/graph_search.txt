@@ -1,0 +1,38 @@
+report 1.0 (47 words): Community 1.0: Carol Hughes, Globex, Helios Labs, Ivan Petrov. Carol Hughes is CEO of Globex; Acme Corp partners with Globex; Globex acquired Helios Labs; Ivan Petrov founded Helios Labs; Helios Labs supplies Globex; Helios Labs supplies Tarn Grid; Northbank lends to Globex; Tarn Grid partners with Globex.
+report 1.1 (25 words): Community 1.1: Bob Ellis, Finco, Northbank. Acme Corp acquired Finco; Bob Ellis founded Finco; Finco acquired Waystone; Northbank lends to Finco; Northbank lends to Globex.
+report 1.2 (31 words): Community 1.2: Kestrel Bank, Ruth Adeyemi, Tarn Grid. Helios Labs supplies Tarn Grid; Ruth Adeyemi is CEO of Tarn Grid; Tarn Grid partners with Globex; Kestrel Bank lends to Tarn Grid.
+report 1.3 (22 words): Community 1.3: Acme Corp, Alice Moreno. Alice Moreno is CEO of Acme Corp; Acme Corp acquired Finco; Acme Corp partners with Globex.
+report 1.4 (12 words): Community 1.4: Dave Okafor, Waystone. Finco acquired Waystone; Dave Okafor led Waystone.
+
+context budget 60 words
+
+single: Who is the CEO of Tarn Grid?
+  chunk search  evidence ['c12'] of ['c12']
+  local search  entities ['Tarn Grid', 'Ruth Adeyemi', 'Kestrel Bank'] evidence ['c12']
+     words: reports 0, entities+relations 0, text units 26
+
+founder: Who founded the company that Acme Corp acquired?
+  chunk search  evidence ['c02'] of ['c02', 'c03']
+  local search  entities ['Acme Corp', 'Finco', 'Alice Moreno'] evidence ['c02']
+     words: reports 0, entities+relations 18, text units 18
+
+lender: Which bank lends to the company that acquired Helios Labs?
+  chunk search  evidence ['c09', 'c11'] of ['c09', 'c11']
+  local search  entities ['Helios Labs', 'Kestrel Bank', 'Globex'] evidence ['c09']
+     words: reports 0, entities+relations 20, text units 22
+
+loans: Which banks lend to which companies?
+  chunk search  evidence ['c06', 'c11', 'c14'] of ['c06', 'c11', 'c14']
+  local search  entities ['Kestrel Bank', 'Northbank', 'Tarn Grid'] evidence ['c06', 'c11', 'c14']
+     words: reports 0, entities+relations 17, text units 26
+
+auditor: Who checks the accounts of Finco?
+  chunk search  evidence ['c15'] of ['c15']
+  local search  entities ['Ledgerline', 'Finco', 'Finco Labs'] evidence ['c15']
+     words: reports 0, entities+relations 14, text units 26
+
+global search over 4 level-0 reports (132 words read in the map step)
+   67  report 0.2  Kestrel Bank lends to Tarn Grid
+   33  report 0.0  Northbank lends to Finco
+   33  report 0.0  Northbank lends to Globex
+reduce context: ['Kestrel Bank lends to Tarn Grid', 'Northbank lends to Finco', 'Northbank lends to Globex']

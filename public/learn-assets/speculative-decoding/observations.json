@@ -1,5 +1,5 @@
 {
-  "protocol_sha256": "e32ae20a3971b9ae1ddad8c23ba574ca5a5b6d6de75e49ea0d440f8d506e0d39",
+  "protocol_sha256": "165afb28bbf09685f116af08480b102bd3f1c67f8999ea4f960e146ea5785fc3",
   "scope": "Exact finite laws, random-network mechanical checks, two constructed head updates, two native diagnostic calls and one fixed CPU study. No trained-proposer quality or GPU claim.",
   "stages": {
     "finite": {
@@ -22089,32 +22089,32 @@
     "finite": {
       "path": "finite.json",
       "sha256": "9854b22b6ebb0a7e4840b706ab772ad4f82fa6cdb2e64fff8dc65d1480139508",
-      "protocol_sha256": "89db78881c60edc9c042a1b9a68c8f78d470a54e1634761cfbd74baafed09486"
+      "protocol_sha256": "ab7954f0b3253efdf739362ff794b89ac67660dc1a0908314875a3e859071198"
     },
     "cache": {
       "path": "cache.json",
-      "sha256": "a05ed7b86cca7c0396760c0526595bd6713e2734ffb4aa12ab395b71d7e286d6",
-      "protocol_sha256": "89db78881c60edc9c042a1b9a68c8f78d470a54e1634761cfbd74baafed09486"
+      "sha256": "f5d2d6fec3da9681f21eca56177c42e2689797c94db29aa63449ed9c8a28a795",
+      "protocol_sha256": "ab7954f0b3253efdf739362ff794b89ac67660dc1a0908314875a3e859071198"
     },
     "tree": {
       "path": "tree.json",
-      "sha256": "1bc501c4c8d27ec1999a8459bccd3eb1556bfffc6a5ff345e59e674dd124cc48",
-      "protocol_sha256": "89db78881c60edc9c042a1b9a68c8f78d470a54e1634761cfbd74baafed09486"
+      "sha256": "b668c1ba8c1bab93c29c40ee36343cb88277e8d42ecdea322f3c2860f1cf91b3",
+      "protocol_sha256": "ab7954f0b3253efdf739362ff794b89ac67660dc1a0908314875a3e859071198"
     },
     "heads": {
       "path": "heads.json",
-      "sha256": "504ce5810b24c556b74f05c7a3b07197cce10d27690bccd1802f89296dcfb3c7",
-      "protocol_sha256": "89db78881c60edc9c042a1b9a68c8f78d470a54e1634761cfbd74baafed09486"
+      "sha256": "e94eb7235f120dc31def9033116eba2a572c01fa42d3bcb8c03044bee8a91e5b",
+      "protocol_sha256": "ab7954f0b3253efdf739362ff794b89ac67660dc1a0908314875a3e859071198"
     },
     "native": {
       "path": "native.json",
       "sha256": "115ac818b7bc22132431c3d7f9089e3e6eb47bf3869511f3bfdb4f470d6f3bc2",
-      "protocol_sha256": "e32ae20a3971b9ae1ddad8c23ba574ca5a5b6d6de75e49ea0d440f8d506e0d39"
+      "protocol_sha256": "165afb28bbf09685f116af08480b102bd3f1c67f8999ea4f960e146ea5785fc3"
     },
     "study": {
       "path": "study.json",
-      "sha256": "5fc49e74740e4bac1f79e49e47f938fa48ae800bf3b824afb3e989ab1c43feb7",
-      "protocol_sha256": "e32ae20a3971b9ae1ddad8c23ba574ca5a5b6d6de75e49ea0d440f8d506e0d39"
+      "sha256": "e55117ed27f623b38599912cb59e9ccf99dd9b7aa0a11d6b9c2182c1df6ea4fa",
+      "protocol_sha256": "165afb28bbf09685f116af08480b102bd3f1c67f8999ea4f960e146ea5785fc3"
     }
   },
   "journal_evidence": {

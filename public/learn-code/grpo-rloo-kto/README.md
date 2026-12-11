@@ -132,6 +132,11 @@ small, different-data/sampling demonstrations support inspection of behavior,
 not selection of a superior algorithm. `provenance.json` maps every public
 evidence file to its source identity; native report output-directory
 strings are made machine-neutral. Local paths in `evidence/prospective-protocol.json` and the two
-scratch reports were shortened to relative paths after the run, so the run's
-own records keep their original hashes, listed in `provenance.json` as source
-hashes. `FILES.sha256.json` verifies the packaged files.
+scratch reports were shortened to relative paths after the run, so the hashes
+the run itself wrote are listed in `provenance.json` as source hashes. Paths of lesson
+workspace files in the evidence input lists are written as `lesson-workspace/...`.
+`evidence/program-review-acceptance.json` and
+`evidence/native-score-continuation/root-acceptance.json` record the checks that
+passed before the continuation runs. Those runs list the two files' hashes among
+their inputs, so the files stay in the bundle; they hold no training results.
+`FILES.sha256.json` verifies the packaged files.

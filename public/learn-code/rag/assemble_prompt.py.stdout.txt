@@ -1,0 +1,36 @@
+Answer the question using only the numbered sources. Put the number of the source you used in brackets after the answer. If the sources do not contain the answer, say that you do not know.
+
+Sources:
+[1] Shipping options and delivery times / Tracking: We e-mail a tracking link when your parcel leaves the warehouse. Tracking can take up to 24 hours to show the first scan.
+[2] Gift cards / Returns and lost cards: Gift cards cannot be returned or exchanged for cash, except where the law requires it.
+Question: How soon does tracking show my parcel?
+Answer: Within 24 hours. [1]
+
+Sources:
+[1] Refund timing and methods / Where the money goes: Refunds go back to the original payment method. If you paid with an Acme gift card, the refund is added to a new gift card. Orders paid with Basecamp Rewards points are refunded as points. The original shipping charge is refunded only if the item arrived damaged or we sent the wrong item.
+[2] Basecamp Rewards / Earning points: Members earn 1 point for every dollar spent after discounts, and 2 points per dollar during double-points weeks. Points are added once the return window for the order has closed.
+[3] Basecamp Rewards / Expiry: Points expire if your account has no purchases for 12 months. Rewards that you have already created expire 90 days after they are issued.
+Question: I paid with Basecamp points and returned the item. What happens to my points, and when are points normally added to my account?
+Answer:
+
+--- token counts (GPT-2 tokenizer) ---
+  instructions                               39
+  worked example                             92
+  source [1] refunds                         78
+  source [2] basecamp-rewards                46
+  source [3] basecamp-rewards                37
+  question                                   32
+  whole prompt                              333 of 1024 (parts plus separators)
+
+Asking for 20 sources instead of 3:
+  13 fit with 48 tokens kept for the answer (949 tokens); dropped:
+    price-adjustments / Price drops
+    payment-methods / Discount codes
+    damaged-or-wrong-items / What we do
+    payment-methods / Accepted payment
+    account-and-privacy / Deleting your account
+    account-and-privacy / Marketing e-mail
+    repairs / Paid repairs
+  all 20 would need 1332 tokens; cutting the text at token 1024 would remove the question itself
+
+saved prompt_budget.json

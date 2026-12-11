@@ -666,8 +666,8 @@
   "sources": {
     "public\\learn-code\\p-tuning\\sft_data.py": "a3bbbb7ff6db8b7a48f1327dc7fc0bd1313d7fb07d19041a11f4b816e87aeaab",
     "public\\learn-code\\p-tuning\\data\\train.tsv": "09503a850796736a8e63504ae2c8de983f57dceebc2342ea93a7f7ad06af56d0",
-    "public\\learn-code\\p-tuning\\tiny_causal_lm.py": "9b0fe7cd93bf672f9904fc9240fc2857838c9a51015a53942d799d916518e103",
-    "public\\learn-code\\p-tuning\\soft_decoder.py": "ac98d1e25a4c0e10bcc06ba9da8a73de44dae438b980087590b18fe7e6cf2077",
+    "public\\learn-code\\p-tuning\\tiny_causal_lm.py": "5bdd75897af6b072a5fe439780416a8f8c28b76e1c3afcf011ca0f048c7eaeba",
+    "public\\learn-code\\p-tuning\\soft_decoder.py": "d766b4b09c78d334969ed05aa1e24508a8050b892c856b5a984b74111ceb627d",
     "scratch\\sft-research\\pythia-14m\\tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2"
   }
 }

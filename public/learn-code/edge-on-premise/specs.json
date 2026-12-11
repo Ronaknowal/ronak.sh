@@ -1,0 +1,17 @@
+{
+  "models": {
+    "llama-3.2-3b": {"params": 3.21e9, "embedding_params": 394002432, "tied_output": true, "layers": 28, "kv_heads": 8, "head_dim": 128},
+    "llama-3.1-8b": {"params": 8.03e9, "embedding_params": 525336576, "tied_output": false, "layers": 32, "kv_heads": 8, "head_dim": 128},
+    "qwen2.5-14b": {"params": 14.7e9, "embedding_params": 778567680, "tied_output": false, "layers": 48, "kv_heads": 8, "head_dim": 128},
+    "llama-3.1-70b": {"params": 70.6e9, "embedding_params": 1050673152, "tied_output": false, "layers": 80, "kv_heads": 8, "head_dim": 128}
+  },
+  "formats_bits_per_weight": {"F16": 16.0, "Q8_0": 8.5, "Q4_K_M": 4.89},
+  "devices": {
+    "jetson-orin-nano-8gb": {"memory_gb": 8, "bandwidth_gb_s": 102.4, "reserved_gb": 2},
+    "macbook-air-m4-16gb": {"memory_gb": 16, "bandwidth_gb_s": 120, "reserved_gb": 4},
+    "jetson-agx-orin-64gb": {"memory_gb": 64, "bandwidth_gb_s": 204.8, "reserved_gb": 4},
+    "h100-sxm-80gb": {"memory_gb": 80, "bandwidth_gb_s": 3350, "reserved_gb": 8}
+  },
+  "runtime_buffers_gb": 0.5,
+  "kv_bytes_per_value": 2
+}

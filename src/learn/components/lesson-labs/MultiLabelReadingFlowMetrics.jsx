@@ -123,7 +123,7 @@ export function NonlinearAverageFigure() {
       {strategies.map(strategy => <g key={strategy.name} style={{ color: strategy.color }}>
         {strategy.state.rows.filter((_, index) => strategy.name === 'A' || index === 0).map((row, index) => <g key={index}>
           <circle cx={80 + row.jaccard * 380} cy={260 - row.f1 * 200} r={strategy.name === 'A' ? 7 : 10} fill="#111114" stroke={strategy.color} strokeWidth={2} />
-          <text x={strategy.name === 'B' ? 250 : row.jaccard ? 92 + row.jaccard * 380 : 68} y={strategy.name === 'B' ? 175 : row.jaccard ? 86 - (1 - row.f1) * 200 : 245} textAnchor={strategy.name === 'A' && !row.jaccard ? 'end' : 'start'}>{strategy.name === 'B' ? 'B1 / B2' : `${strategy.name}${index + 1}`}</text>
+          <text x={strategy.name === 'B' ? 250 : row.jaccard ? 92 + row.jaccard * 380 : 68} y={strategy.name === 'B' ? 175 : row.jaccard ? 86 - (1 - row.f1) * 200 : 234} textAnchor={strategy.name === 'A' && !row.jaccard ? 'end' : 'start'}>{strategy.name === 'B' ? 'B1 / B2' : `${strategy.name}${index + 1}`}</text>
         </g>)}
         <text x={510} y={90 + (strategy.name === 'A' ? 0 : 95)}>{strategy.name}: mean J {number(strategy.state.samples.jaccard)}</text>
         <text x={510} y={119 + (strategy.name === 'A' ? 0 : 95)}>mean F1 {number(strategy.state.samples.f1)}</text>

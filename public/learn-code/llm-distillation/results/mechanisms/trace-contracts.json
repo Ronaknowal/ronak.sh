@@ -181,7 +181,7 @@
       "8:9"
     ]
   },
-  "trace_fixtures": [
+  "trace_examples": [
     {
       "text": "sum 5 ; product 20 ; answer 20 <eos>",
       "check": {

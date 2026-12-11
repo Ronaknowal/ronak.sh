@@ -1,0 +1,20 @@
+{
+ "codes": 68,
+ "wrapped": [
+  "gen_|ai.usage",
+  "e_usage_|perc",
+  "latency_|histogra",
+  "y (le) (|rate(…_b",
+  "metheus_|client",
+  "open-|telemetr",
+  "n.name} |{gen_ai.",
+  "chat |assistan",
+  "d.input_|tokens",
+  ".system_|instruct",
+  "gen_|ai.respo",
+  "time_to_|first_to",
+  "ime_per_|output_t",
+  "metheus_|bridge.p"
+ ],
+ "bad": []
+}

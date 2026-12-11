@@ -1,0 +1,18 @@
+# TIES merge of two fine-tunes that share one base checkpoint.
+# Run:  mergekit-yaml ties-config.yml ./merged
+# The three paths are placeholders for your own Hugging Face format checkpoints.
+merge_method: ties
+base_model: ./base-model
+models:
+  - model: ./fine-tune-a
+    parameters:
+      weight: 1.0
+      density: 0.2      # fraction of each task vector kept (the paper's top 20%)
+  - model: ./fine-tune-b
+    parameters:
+      weight: 1.0
+      density: 0.2
+parameters:
+  normalize: true      # divide by the total weight of agreeing models: the disjoint mean
+  lambda: 1.0           # scale on the merged task vector; choose it on validation data
+dtype: float32

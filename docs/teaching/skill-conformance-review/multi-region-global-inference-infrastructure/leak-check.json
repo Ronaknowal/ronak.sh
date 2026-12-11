@@ -1,0 +1,29 @@
+{
+ "labStates": 4993,
+ "sources": [
+  "page text",
+  "lab states",
+  "capacity.py",
+  "capacity.py.stdout.txt",
+  "data-provenance.md",
+  "egress.py",
+  "egress.py.stdout.txt",
+  "failover_sim.py",
+  "failover_sim.py.stdout.txt",
+  "latency_floor.py",
+  "latency_floor.py.stdout.txt",
+  "mr_common.py",
+  "README.md",
+  "residency_router.py",
+  "residency_router.py.stdout.txt",
+  "route53_records.py",
+  "route53_records.py.stdout.txt"
+ ],
+ "found": [
+  "practice 1: \"74.9\" in lab states: 174.9 s 441 s 150 s 524,721 450,000",
+  "practice 1: \"969\" in lab states: 323.2 s 778 s 180 s 969,731 540,000",
+  "practice 2: \"482\" in lab states: 160.9 s 507 s 60 s 482,630 180,000",
+  "practice 2: \"35 s\" in lab states: 135.0 s 135 s 135 s 405,000 405,000",
+  "practice 4: \"45%\" in lab states: 182% 50.0% 45%"
+ ]
+}

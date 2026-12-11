@@ -1,0 +1,1046 @@
+{
+ "note": "Questions for the Acme Outfitters help centre. 'evidence' lists the sentences a correct answer needs: every group is needed, and any one sentence of a group is enough. 'answer' lists short answers that count as correct, grouped the same way. Unanswerable questions have no evidence.",
+ "questions": [
+  {
+   "id": "q01",
+   "kind": "single",
+   "question": "How many days do I have to return something delivered in the US?",
+   "evidence": [
+    [
+     [
+      "returns-policy",
+      "For orders delivered in the United States, the return window is 30 days from the delivery date."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "30 days",
+     "30"
+    ]
+   ]
+  },
+  {
+   "id": "q02",
+   "kind": "single",
+   "question": "What is the return deadline for an order shipped to Canada?",
+   "evidence": [
+    [
+     [
+      "international-returns",
+      "Orders delivered outside the United States can be returned within 21 days of delivery."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "21 days",
+     "21"
+    ]
+   ]
+  },
+  {
+   "id": "q03",
+   "kind": "single",
+   "question": "Do I have to pay for return shipping if I live in the UK?",
+   "evidence": [
+    [
+     [
+      "international-returns",
+      "International customers pay for return shipping, and we cannot provide a prepaid label."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "yes",
+     "you pay",
+     "customers pay"
+    ]
+   ]
+  },
+  {
+   "id": "q04",
+   "kind": "single",
+   "question": "How long until I get my money back after sending a return?",
+   "evidence": [
+    [
+     [
+      "refunds",
+      "We issue the refund within 5 business days after the returns centre receives your parcel."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "5 business days",
+     "5 days",
+     "five"
+    ]
+   ]
+  },
+  {
+   "id": "q05",
+   "kind": "paraphrase",
+   "question": "I paid with a gift card. How will my refund be paid?",
+   "evidence": [
+    [
+     [
+      "refunds",
+      "If you paid with an Acme gift card, the refund is added to a new gift card."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "gift card"
+    ]
+   ]
+  },
+  {
+   "id": "q06",
+   "kind": "paraphrase",
+   "question": "My jacket arrived with a torn sleeve. What should I do?",
+   "evidence": [
+    [
+     [
+      "damaged-or-wrong-items",
+      "If an item arrives damaged or we sent the wrong item, contact us within 14 days of delivery with your order number and a photo of the problem."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "contact us",
+     "photo",
+     "14 days"
+    ]
+   ]
+  },
+  {
+   "id": "q07",
+   "kind": "single",
+   "question": "Can I return clearance socks?",
+   "evidence": [
+    [
+     [
+      "final-sale",
+      "This includes clearance items reduced by 50% or more, underwear and socks, and personalised items such as embroidered caps."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "cannot",
+     "final sale"
+    ]
+   ]
+  },
+  {
+   "id": "q08",
+   "kind": "single",
+   "question": "Can I get a refund for a Final Sale item that arrived broken?",
+   "evidence": [
+    [
+     [
+      "damaged-or-wrong-items",
+      "Damaged items are covered even when they were marked Final Sale."
+     ],
+     [
+      "final-sale",
+      "If a Final Sale item arrives damaged or is not the item you ordered, the damaged and wrong item rules apply and you can still get a refund or a replacement."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "yes",
+     "can still",
+     "covered"
+    ]
+   ]
+  },
+  {
+   "id": "q09",
+   "kind": "paraphrase",
+   "question": "Is there a fee to swap a jacket for a bigger size?",
+   "evidence": [
+    [
+     [
+      "exchanges",
+      "The first exchange on each order is free, including the new item's shipping."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "free",
+     "no fee",
+     "no"
+    ]
+   ]
+  },
+  {
+   "id": "q10",
+   "kind": "single",
+   "question": "Can I exchange an item that was delivered to Japan?",
+   "evidence": [
+    [
+     [
+      "exchanges",
+      "Exchanges are not available for orders delivered outside the United States."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "not available"
+    ]
+   ]
+  },
+  {
+   "id": "q11",
+   "kind": "single",
+   "question": "How much does express delivery cost?",
+   "evidence": [
+    [
+     [
+      "shipping-options",
+      "Express shipping takes 1 to 2 business days and costs $14."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "$14",
+     "14"
+    ]
+   ]
+  },
+  {
+   "id": "q12",
+   "kind": "single",
+   "question": "What is the minimum order for free standard shipping?",
+   "evidence": [
+    [
+     [
+      "shipping-options",
+      "It is free on orders of $75 or more after discounts and costs $5.95 below that."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "$75",
+     "75"
+    ]
+   ]
+  },
+  {
+   "id": "q13",
+   "kind": "single",
+   "question": "If I order at 4 pm Eastern on a Tuesday, when does it ship?",
+   "evidence": [
+    [
+     [
+      "shipping-options",
+      "Orders placed before 2 pm Eastern time on a business day leave the warehouse the same day; later orders leave the next business day."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "next business day",
+     "wednesday",
+     "next day"
+    ]
+   ]
+  },
+  {
+   "id": "q14",
+   "kind": "single",
+   "question": "How long does delivery to Hawaii take?",
+   "evidence": [
+    [
+     [
+      "shipping-options",
+      "Orders to Alaska, Hawaii and PO boxes ship by standard service only and take 5 to 10 business days."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "5 to 10",
+     "5-10"
+    ]
+   ]
+  },
+  {
+   "id": "q15",
+   "kind": "paraphrase",
+   "question": "Will I owe import tax when my parcel arrives in Germany?",
+   "evidence": [
+    [
+     [
+      "international-shipping",
+      "For the United Kingdom and the European Union, duties and taxes are included in the price you pay at checkout, so nothing more is due on delivery."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "included",
+     "nothing"
+    ]
+   ]
+  },
+  {
+   "id": "q16",
+   "kind": "single",
+   "question": "How much is shipping to Australia?",
+   "evidence": [
+    [
+     [
+      "international-shipping",
+      "International delivery takes 6 to 12 business days and costs a flat $24, or is free on orders above $200."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "$24",
+     "24"
+    ]
+   ]
+  },
+  {
+   "id": "q17",
+   "kind": "paraphrase",
+   "question": "I ordered the wrong colour twenty minutes ago. Can I still cancel?",
+   "evidence": [
+    [
+     [
+      "order-changes",
+      "You can cancel an order within 60 minutes of placing it from the order confirmation page or from Orders."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "yes",
+     "60 minutes"
+    ]
+   ]
+  },
+  {
+   "id": "q18",
+   "kind": "single",
+   "question": "How long is the warranty on a backpack?",
+   "evidence": [
+    [
+     [
+      "trail-guarantee",
+      "Every Acme-made jacket, pair of trousers and backpack carries a 2-year guarantee against faults in materials and workmanship, such as failed seams, broken zips and delaminating waterproof layers."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "2 years",
+     "2-year",
+     "two years"
+    ]
+   ]
+  },
+  {
+   "id": "q19",
+   "kind": "paraphrase",
+   "question": "Does the Trail Guarantee cover a tear from a fall?",
+   "evidence": [
+    [
+     [
+      "trail-guarantee",
+      "The guarantee does not cover normal wear, damage from accidents or misuse, or items altered by someone other than Acme."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "does not",
+     "not covered"
+    ]
+   ]
+  },
+  {
+   "id": "q20",
+   "kind": "identifier",
+   "question": "How do I wash an RL-204?",
+   "evidence": [
+    [
+     [
+      "jacket-care",
+      "Wash waterproof jackets such as the Ridgeline 2L (model RL-204) and the Summit 3L (model SM-310) on a gentle cycle at 30 degrees Celsius with a technical cleaner, not ordinary detergent or fabric softener."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "gentle",
+     "30 degrees",
+     "technical cleaner"
+    ]
+   ]
+  },
+  {
+   "id": "q21",
+   "kind": "identifier",
+   "question": "What temperature should I wash the SM-310 at?",
+   "evidence": [
+    [
+     [
+      "jacket-care",
+      "Wash waterproof jackets such as the Ridgeline 2L (model RL-204) and the Summit 3L (model SM-310) on a gentle cycle at 30 degrees Celsius with a technical cleaner, not ordinary detergent or fabric softener."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "30"
+    ]
+   ]
+  },
+  {
+   "id": "q22",
+   "kind": "paraphrase",
+   "question": "Water no longer beads on my rain jacket. How do I fix it?",
+   "evidence": [
+    [
+     [
+      "jacket-care",
+      "When water stops beading on the surface, tumble dry the jacket on low heat for 20 minutes to reactivate the durable water-repellent finish."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "tumble dry",
+     "low heat",
+     "reproofer"
+    ]
+   ]
+  },
+  {
+   "id": "q23",
+   "kind": "paraphrase",
+   "question": "I'm between a medium and a large for a shell jacket. Which should I pick?",
+   "evidence": [
+    [
+     [
+      "sizing",
+      "If you are between two sizes, choose the larger size for jackets that you will wear over layers, and the smaller size for base layers, which are meant to fit close to the body."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "large",
+     "larger"
+    ]
+   ]
+  },
+  {
+   "id": "q24",
+   "kind": "single",
+   "question": "Do gift cards expire?",
+   "evidence": [
+    [
+     [
+      "gift-cards",
+      "Acme gift cards can be used online and in stores and never expire."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "never"
+    ]
+   ]
+  },
+  {
+   "id": "q25",
+   "kind": "single",
+   "question": "How many gift cards can I use on one order?",
+   "evidence": [
+    [
+     [
+      "gift-cards",
+      "You can use up to 3 gift cards on one order."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "3",
+     "three"
+    ]
+   ]
+  },
+  {
+   "id": "q26",
+   "kind": "single",
+   "question": "How many points do I need for a $10 reward?",
+   "evidence": [
+    [
+     [
+      "basecamp-rewards",
+      "Every 200 points can be turned into a $10 reward at checkout."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "200"
+    ]
+   ]
+  },
+  {
+   "id": "q27",
+   "kind": "single",
+   "question": "When do my Basecamp points expire?",
+   "evidence": [
+    [
+     [
+      "basecamp-rewards",
+      "Points expire if your account has no purchases for 12 months."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "12 months",
+     "12"
+    ]
+   ]
+  },
+  {
+   "id": "q28",
+   "kind": "single",
+   "question": "What time does the Denver store open on Sunday?",
+   "evidence": [
+    [
+     [
+      "stores-and-hours",
+      "All stores are open Monday to Saturday from 10:00 to 20:00 and on Sunday from 11:00 to 17:00."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "11:00",
+     "11"
+    ]
+   ]
+  },
+  {
+   "id": "q29",
+   "kind": "paraphrase",
+   "question": "Are you open on Christmas Day?",
+   "evidence": [
+    [
+     [
+      "stores-and-hours",
+      "Stores are closed on Thanksgiving Day and on 25 December."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "closed"
+    ]
+   ]
+  },
+  {
+   "id": "q30",
+   "kind": "paraphrase",
+   "question": "The price of a fleece I bought last week went down. Can I get the difference back?",
+   "evidence": [
+    [
+     [
+      "price-adjustments",
+      "If an Acme item you bought drops in price within 14 days of your purchase, contact us and we refund the difference once per item."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "yes",
+     "refund the difference",
+     "14 days"
+    ]
+   ]
+  },
+  {
+   "id": "q31",
+   "kind": "paraphrase",
+   "question": "Will you match a lower price from another shop?",
+   "evidence": [
+    [
+     [
+      "price-adjustments",
+      "We do not match prices from other retailers."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "do not"
+    ]
+   ]
+  },
+  {
+   "id": "q32",
+   "kind": "single",
+   "question": "How long do you keep my order history after I delete my account?",
+   "evidence": [
+    [
+     [
+      "account-and-privacy",
+      "Order records are kept for 7 years because tax law requires it."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "7 years",
+     "seven years",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "q33",
+   "kind": "multi",
+   "question": "A Final Sale cap I ordered turned out to be the wrong item. Can I return it, and how soon is the refund issued?",
+   "evidence": [
+    [
+     [
+      "final-sale",
+      "If a Final Sale item arrives damaged or is not the item you ordered, the damaged and wrong item rules apply and you can still get a refund or a replacement."
+     ],
+     [
+      "damaged-or-wrong-items",
+      "Damaged items are covered even when they were marked Final Sale."
+     ]
+    ],
+    [
+     [
+      "refunds",
+      "We issue the refund within 5 business days after the returns centre receives your parcel."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "yes",
+     "can still"
+    ],
+    [
+     "5 business days",
+     "5 days"
+    ]
+   ]
+  },
+  {
+   "id": "q34",
+   "kind": "multi",
+   "question": "Can I return an online order in a shop, and in which cities are your shops?",
+   "evidence": [
+    [
+     [
+      "returns-policy",
+      "You can also bring online orders to any Acme store, where staff will process the return on the spot."
+     ],
+     [
+      "stores-and-hours",
+      "Every store can process returns of online orders, check fits, and take items in for Trail Guarantee repairs."
+     ]
+    ],
+    [
+     [
+      "stores-and-hours",
+      "We have three stores: Seattle (1200 Pine Street), Portland (55 NW Couch Street) and Denver (1600 Blake Street)."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "yes"
+    ],
+    [
+     "Seattle"
+    ]
+   ]
+  },
+  {
+   "id": "q35",
+   "kind": "multi",
+   "question": "I paid with Basecamp points and returned the item. What happens to my points, and when are points normally added to my account?",
+   "evidence": [
+    [
+     [
+      "refunds",
+      "Orders paid with Basecamp Rewards points are refunded as points."
+     ]
+    ],
+    [
+     [
+      "basecamp-rewards",
+      "Points are added once the return window for the order has closed."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "refunded as points",
+     "as points"
+    ],
+    [
+     "return window"
+    ]
+   ]
+  },
+  {
+   "id": "q36",
+   "kind": "multi",
+   "question": "Where do I send a return from Australia, and will Acme refund the import duty I paid?",
+   "evidence": [
+    [
+     [
+      "international-returns",
+      "Send international returns to our returns centre at 400 Harbor Road, Tacoma, WA 98421, United States, and write your order number on the outside of the parcel."
+     ]
+    ],
+    [
+     [
+      "international-returns",
+      "Import duties and taxes paid on delivery are not refunded by Acme; you may be able to reclaim them from your country's customs office."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "Tacoma",
+     "400 Harbor Road"
+    ],
+    [
+     "no",
+     "not refunded"
+    ]
+   ]
+  },
+  {
+   "id": "q37",
+   "kind": "unanswerable",
+   "question": "Do you sell climbing ropes?",
+   "evidence": [],
+   "answer": []
+  },
+  {
+   "id": "q38",
+   "kind": "unanswerable",
+   "question": "Can I bring my dog into your stores?",
+   "evidence": [],
+   "answer": []
+  },
+  {
+   "id": "q39",
+   "kind": "unanswerable",
+   "question": "Do you offer a student discount?",
+   "evidence": [],
+   "answer": []
+  },
+  {
+   "id": "q40",
+   "kind": "unanswerable",
+   "question": "What is the phone number for customer service?",
+   "evidence": [],
+   "answer": []
+  },
+  {
+   "id": "q41",
+   "kind": "paraphrase",
+   "question": "My zip broke after three months of use. Is that a return?",
+   "evidence": [
+    [
+     [
+      "damaged-or-wrong-items",
+      "Problems that appear after you have used an item, such as a broken zip after a few months, are handled under the Trail Guarantee rather than as a return."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "Trail Guarantee",
+     "guarantee",
+     "warranty"
+    ]
+   ]
+  },
+  {
+   "id": "q42",
+   "kind": "single",
+   "question": "How long is a printed return label valid?",
+   "evidence": [
+    [
+     [
+      "returns-policy",
+      "Pack the item securely and drop the parcel at any carrier location within 7 days of printing the label, because labels expire after that."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "7 days",
+     "7",
+     "seven"
+    ]
+   ]
+  },
+  {
+   "id": "q43",
+   "kind": "identifier",
+   "question": "How much does the Summit 3L weigh?",
+   "evidence": [
+    [
+     [
+      "summit-3l",
+      "Weight 365 g in size M."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "365"
+    ]
+   ]
+  },
+  {
+   "id": "q44",
+   "kind": "identifier",
+   "question": "Is the DR-115 waterproof?",
+   "evidence": [
+    [
+     [
+      "drift-insulated",
+      "The outer fabric has a water-repellent finish and resists light showers, but the jacket is not waterproof and its seams are not taped."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "not waterproof"
+    ]
+   ]
+  },
+  {
+   "id": "q45",
+   "kind": "identifier",
+   "question": "Does the SB-45 come with a rain cover?",
+   "evidence": [
+    [
+     [
+      "switchback-packs",
+      "A rain cover is not included with the SB-45 and is sold separately for $24."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "not included",
+     "sold separately"
+    ]
+   ]
+  },
+  {
+   "id": "q46",
+   "kind": "single",
+   "question": "How much does it cost to resole a pair of boots?",
+   "evidence": [
+    [
+     [
+      "repairs",
+      "Typical prices are $35 to replace a main zip, $15 for a fabric patch and $70 to resole a pair of boots."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "$70",
+     "70"
+    ]
+   ]
+  },
+  {
+   "id": "q47",
+   "kind": "paraphrase",
+   "question": "Can I spread the cost of an order over several payments?",
+   "evidence": [
+    [
+     [
+      "payment-methods",
+      "On orders over $50 you can pay in four interest-free instalments through Klarna."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "Klarna",
+     "instalments",
+     "yes"
+    ]
+   ]
+  },
+  {
+   "id": "q48",
+   "kind": "paraphrase",
+   "question": "Tracking says my parcel was delivered but it isn't here. What should I do?",
+   "evidence": [
+    [
+     [
+      "missing-parcels",
+      "If tracking shows your parcel as delivered but you cannot find it, wait 48 hours, because carriers sometimes mark parcels delivered early."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "48 hours",
+     "wait"
+    ]
+   ]
+  },
+  {
+   "id": "q49",
+   "kind": "single",
+   "question": "What chest measurement does a size M jacket fit?",
+   "evidence": [
+    [
+     [
+      "size-chart",
+      "Jacket sizes by chest measurement: XS fits 33 to 35 inches, S fits 36 to 38 inches, M fits 39 to 41 inches, L fits 42 to 44 inches, XL fits 45 to 47 inches and XXL fits 48 to 50 inches."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "39 to 41",
+     "39-41"
+    ]
+   ]
+  },
+  {
+   "id": "q50",
+   "kind": "paraphrase",
+   "question": "How much store credit can I get for my old Acme jacket?",
+   "evidence": [
+    [
+     [
+      "gear-trade-in",
+      "If an item is clean and still usable, we give you store credit of up to $50 per item, depending on its condition and original price."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "$50",
+     "50"
+    ]
+   ]
+  },
+  {
+   "id": "q51",
+   "kind": "single",
+   "question": "Can I use two discount codes on one order?",
+   "evidence": [
+    [
+     [
+      "payment-methods",
+      "You can use one discount code per order."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "no",
+     "one"
+    ]
+   ]
+  },
+  {
+   "id": "q52",
+   "kind": "single",
+   "question": "When is the free repair workshop in Portland?",
+   "evidence": [
+    [
+     [
+      "workshops",
+      "On the first Saturday of every month the Portland store runs a free repair workshop from 10:00 to 12:00, where staff show you how to patch fabric and replace a zip puller."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "first Saturday",
+     "Saturday"
+    ]
+   ]
+  },
+  {
+   "id": "q53",
+   "kind": "identifier",
+   "question": "What is the waterproof rating of the RL-204?",
+   "evidence": [
+    [
+     [
+      "ridgeline-2l",
+      "Waterproof rating 20,000 mm hydrostatic head and breathability 15,000 g per square metre per day."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "20,000",
+     "20000"
+    ]
+   ]
+  },
+  {
+   "id": "q54",
+   "kind": "paraphrase",
+   "question": "How should I break in new hiking boots before a long hike?",
+   "evidence": [
+    [
+     [
+      "talus-boots",
+      "Wear new Talus boots on two or three short walks of an hour or so before a long hike."
+     ]
+    ]
+   ],
+   "answer": [
+    [
+     "short walks",
+     "two or three"
+    ]
+   ]
+  }
+ ]
+}

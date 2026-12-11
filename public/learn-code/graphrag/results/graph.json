@@ -1,0 +1,423 @@
+{
+ "entities": [
+  {
+   "title": "Acme Corp",
+   "type": "organization",
+   "description": "Alice Moreno is CEO of Acme Corp; Acme Corp acquired Finco; Acme Corp partners with Globex",
+   "text_units": [
+    "c01",
+    "c02",
+    "c08",
+    "c16"
+   ],
+   "degree": 3
+  },
+  {
+   "title": "Alice Moreno",
+   "type": "person",
+   "description": "Alice Moreno is CEO of Acme Corp",
+   "text_units": [
+    "c01",
+    "c16"
+   ],
+   "degree": 1
+  },
+  {
+   "title": "Finco",
+   "type": "organization",
+   "description": "Acme Corp acquired Finco; Bob Ellis founded Finco; Finco acquired Waystone; Northbank lends to Finco",
+   "text_units": [
+    "c02",
+    "c03",
+    "c04",
+    "c06",
+    "c15"
+   ],
+   "degree": 4
+  },
+  {
+   "title": "Bob Ellis",
+   "type": "person",
+   "description": "Bob Ellis founded Finco",
+   "text_units": [
+    "c03"
+   ],
+   "degree": 1
+  },
+  {
+   "title": "Waystone",
+   "type": "organization",
+   "description": "Finco acquired Waystone; Dave Okafor led Waystone",
+   "text_units": [
+    "c04",
+    "c05"
+   ],
+   "degree": 2
+  },
+  {
+   "title": "Dave Okafor",
+   "type": "person",
+   "description": "Dave Okafor led Waystone",
+   "text_units": [
+    "c04"
+   ],
+   "degree": 1
+  },
+  {
+   "title": "Northbank",
+   "type": "organization",
+   "description": "Northbank lends to Finco; Northbank lends to Globex",
+   "text_units": [
+    "c06",
+    "c11"
+   ],
+   "degree": 2
+  },
+  {
+   "title": "Globex",
+   "type": "organization",
+   "description": "Carol Hughes is CEO of Globex; Acme Corp partners with Globex; Globex acquired Helios Labs; Helios Labs supplies Globex; Northbank lends to Globex; Tarn Grid partners with Globex",
+   "text_units": [
+    "c07",
+    "c08",
+    "c09",
+    "c10",
+    "c11",
+    "c13"
+   ],
+   "degree": 6
+  },
+  {
+   "title": "Carol Hughes",
+   "type": "person",
+   "description": "Carol Hughes is CEO of Globex",
+   "text_units": [
+    "c07"
+   ],
+   "degree": 1
+  },
+  {
+   "title": "Helios Labs",
+   "type": "organization",
+   "description": "Globex acquired Helios Labs; Ivan Petrov founded Helios Labs; Helios Labs supplies Globex; Helios Labs supplies Tarn Grid",
+   "text_units": [
+    "c09",
+    "c10"
+   ],
+   "degree": 4
+  },
+  {
+   "title": "Ivan Petrov",
+   "type": "person",
+   "description": "Ivan Petrov founded Helios Labs",
+   "text_units": [
+    "c09"
+   ],
+   "degree": 1
+  },
+  {
+   "title": "Tarn Grid",
+   "type": "organization",
+   "description": "Helios Labs supplies Tarn Grid; Ruth Adeyemi is CEO of Tarn Grid; Tarn Grid partners with Globex; Kestrel Bank lends to Tarn Grid",
+   "text_units": [
+    "c10",
+    "c12",
+    "c13",
+    "c14"
+   ],
+   "degree": 4
+  },
+  {
+   "title": "Ruth Adeyemi",
+   "type": "person",
+   "description": "Ruth Adeyemi is CEO of Tarn Grid",
+   "text_units": [
+    "c12"
+   ],
+   "degree": 1
+  },
+  {
+   "title": "Kestrel Bank",
+   "type": "organization",
+   "description": "Kestrel Bank lends to Tarn Grid",
+   "text_units": [
+    "c14"
+   ],
+   "degree": 1
+  },
+  {
+   "title": "Ledgerline",
+   "type": "organization",
+   "description": "The accounts of Finco are checked each year by Ledgerline, an audit firm.",
+   "text_units": [
+    "c15"
+   ],
+   "degree": 0
+  },
+  {
+   "title": "Finco Labs",
+   "type": "organization",
+   "description": "Mara Lind founded Finco Labs",
+   "text_units": [
+    "c17",
+    "c18"
+   ],
+   "degree": 1
+  },
+  {
+   "title": "Mara Lind",
+   "type": "person",
+   "description": "Mara Lind founded Finco Labs",
+   "text_units": [
+    "c17",
+    "c18"
+   ],
+   "degree": 1
+  }
+ ],
+ "relationships": [
+  {
+   "source": "Alice Moreno",
+   "predicate": "ceo_of",
+   "target": "Acme Corp",
+   "phrase": "Alice Moreno is CEO of Acme Corp",
+   "sources": [
+    "Alice Moreno is the CEO of Acme Corp."
+   ],
+   "text_units": [
+    "c01"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Acme Corp",
+   "predicate": "acquired",
+   "target": "Finco",
+   "phrase": "Acme Corp acquired Finco",
+   "sources": [
+    "Acme Corp acquired Finco in 2023."
+   ],
+   "text_units": [
+    "c02"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Bob Ellis",
+   "predicate": "founded",
+   "target": "Finco",
+   "phrase": "Bob Ellis founded Finco",
+   "sources": [
+    "Bob Ellis founded Finco in 2015 and ran it for eight years until the sale."
+   ],
+   "text_units": [
+    "c03"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Finco",
+   "predicate": "acquired",
+   "target": "Waystone",
+   "phrase": "Finco acquired Waystone",
+   "sources": [
+    "Finco acquired Waystone in 2021."
+   ],
+   "text_units": [
+    "c04"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Dave Okafor",
+   "predicate": "led",
+   "target": "Waystone",
+   "phrase": "Dave Okafor led Waystone",
+   "sources": [
+    "Dave Okafor led Waystone before that deal."
+   ],
+   "text_units": [
+    "c04"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Northbank",
+   "predicate": "lends_to",
+   "target": "Finco",
+   "phrase": "Northbank lends to Finco",
+   "sources": [
+    "Northbank lends to Finco through a revolving credit line."
+   ],
+   "text_units": [
+    "c06"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Carol Hughes",
+   "predicate": "ceo_of",
+   "target": "Globex",
+   "phrase": "Carol Hughes is CEO of Globex",
+   "sources": [
+    "Carol Hughes is the CEO of Globex."
+   ],
+   "text_units": [
+    "c07"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Acme Corp",
+   "predicate": "partners_with",
+   "target": "Globex",
+   "phrase": "Acme Corp partners with Globex",
+   "sources": [
+    "Acme Corp partners with Globex on fuel contracts for its truck fleet."
+   ],
+   "text_units": [
+    "c08"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Globex",
+   "predicate": "acquired",
+   "target": "Helios Labs",
+   "phrase": "Globex acquired Helios Labs",
+   "sources": [
+    "Globex acquired Helios Labs in 2022."
+   ],
+   "text_units": [
+    "c09"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Ivan Petrov",
+   "predicate": "founded",
+   "target": "Helios Labs",
+   "phrase": "Ivan Petrov founded Helios Labs",
+   "sources": [
+    "Ivan Petrov founded Helios Labs."
+   ],
+   "text_units": [
+    "c09"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Helios Labs",
+   "predicate": "supplies",
+   "target": "Globex",
+   "phrase": "Helios Labs supplies Globex",
+   "sources": [
+    "Helios Labs supplies battery forecasts to Globex and to Tarn Grid."
+   ],
+   "text_units": [
+    "c10"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Helios Labs",
+   "predicate": "supplies",
+   "target": "Tarn Grid",
+   "phrase": "Helios Labs supplies Tarn Grid",
+   "sources": [
+    "Helios Labs supplies battery forecasts to Globex and to Tarn Grid."
+   ],
+   "text_units": [
+    "c10"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Northbank",
+   "predicate": "lends_to",
+   "target": "Globex",
+   "phrase": "Northbank lends to Globex",
+   "sources": [
+    "Northbank lends to Globex for its storage projects."
+   ],
+   "text_units": [
+    "c11"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Ruth Adeyemi",
+   "predicate": "ceo_of",
+   "target": "Tarn Grid",
+   "phrase": "Ruth Adeyemi is CEO of Tarn Grid",
+   "sources": [
+    "Ruth Adeyemi is the CEO of Tarn Grid."
+   ],
+   "text_units": [
+    "c12"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Tarn Grid",
+   "predicate": "partners_with",
+   "target": "Globex",
+   "phrase": "Tarn Grid partners with Globex",
+   "sources": [
+    "Tarn Grid partners with Globex on peak-demand contracts."
+   ],
+   "text_units": [
+    "c13"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Kestrel Bank",
+   "predicate": "lends_to",
+   "target": "Tarn Grid",
+   "phrase": "Kestrel Bank lends to Tarn Grid",
+   "sources": [
+    "Kestrel Bank lends to Tarn Grid for new substations."
+   ],
+   "text_units": [
+    "c14"
+   ],
+   "weight": 1
+  },
+  {
+   "source": "Mara Lind",
+   "predicate": "founded",
+   "target": "Finco Labs",
+   "phrase": "Mara Lind founded Finco Labs",
+   "sources": [
+    "Finco Labs, a startup unrelated to the payments firm, was founded by Mara Lind.",
+    "Mara Lind founded Finco Labs to build budgeting apps for students."
+   ],
+   "text_units": [
+    "c17",
+    "c18"
+   ],
+   "weight": 2
+  }
+ ],
+ "chunks": {
+  "c01": "Acme Corp is a logistics company based in Harbor City. Alice Moreno is the CEO of Acme Corp.",
+  "c02": "Acme Corp acquired Finco in 2023. The purchase gave Acme a payments arm.",
+  "c03": "Bob Ellis founded Finco in 2015 and ran it for eight years until the sale.",
+  "c04": "Finco acquired Waystone in 2021. Dave Okafor led Waystone before that deal.",
+  "c05": "Waystone builds fraud-scoring software for small banks.",
+  "c06": "Northbank lends to Finco through a revolving credit line.",
+  "c07": "Globex is an energy trader. Carol Hughes is the CEO of Globex.",
+  "c08": "Acme Corp partners with Globex on fuel contracts for its truck fleet.",
+  "c09": "Globex acquired Helios Labs in 2022. Ivan Petrov founded Helios Labs.",
+  "c10": "Helios Labs supplies battery forecasts to Globex and to Tarn Grid.",
+  "c11": "Northbank lends to Globex for its storage projects.",
+  "c12": "Tarn Grid is a regional power operator. Ruth Adeyemi is the CEO of Tarn Grid.",
+  "c13": "Tarn Grid partners with Globex on peak-demand contracts.",
+  "c14": "Kestrel Bank lends to Tarn Grid for new substations.",
+  "c15": "The accounts of Finco are checked each year by Ledgerline, an audit firm.",
+  "c16": "Acme's board appointed Alice Moreno as chief executive in 2019.",
+  "c17": "Finco Labs, a startup unrelated to the payments firm, was founded by Mara Lind.",
+  "c18": "Mara Lind founded Finco Labs to build budgeting apps for students."
+ }
+}

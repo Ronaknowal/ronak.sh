@@ -2,7 +2,7 @@ import { BreakableText, FileName } from './FileName.jsx';
 import { colors, fonts } from "../../styles";
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useCodeDownload } from './LessonCodeDownloads.jsx';
-import { downloadText } from './code-downloads.js';
+import { downloadText, titleWithoutFile } from './code-downloads.js';
 import './lesson-code.css';
 
 export function Code({ children }) {
@@ -27,6 +27,9 @@ export function CodeBlock({ children, language, filename, downloadUrl, title, ki
   const inPractice = useCallback(() => codeRef.current?.closest('details, [data-lesson-exercise], [data-lesson-ending="practice"], .lesson-check, .neural-practice'), []);
   const output = kind === 'output' || /^(?:output|text output|console output)$/i.test(language || '');
   const file = useCodeDownload({ filename, language, downloadUrl, title, kind: output ? 'output' : 'code', getText, inPractice });
+  // The file name has its own line, so a title that is or starts with it (title={file},
+  // "rope_extension.py: the extension rules") keeps only the rest: the name shows once.
+  const heading = titleWithoutFile(title, file);
   const [message, setMessage] = useState('');
   const copyTimer = useRef(null), copyRequest = useRef(0);
   useEffect(() => () => {
@@ -48,12 +51,12 @@ export function CodeBlock({ children, language, filename, downloadUrl, title, ki
   }
   return <div className="lesson-code" data-code-kind={output ? 'output' : 'code'}>
     <div className="lesson-code__toolbar">
-      <div className="lesson-code__identity"><span>{title ? <BreakableText>{title}</BreakableText> : output ? 'Output' : language || 'Code'}</span><span className="lesson-code__filename"><FileName name={file} /></span></div>
+      <div className="lesson-code__identity"><span>{heading ? <BreakableText>{heading}</BreakableText> : output ? 'Output' : language || 'Code'}</span><span className="lesson-code__filename"><FileName name={file} /></span></div>
       <div className="lesson-code__actions"><button type="button" className="lesson-code__copy" data-copied={message === 'Copied' ? '' : undefined} onClick={copy} aria-label={`Copy ${file}`}>{message === 'Copied' ? <><span aria-hidden="true">✓</span> Copied</> : 'Copy'}</button>
         {downloadUrl ? <a href={downloadUrl} download={file} aria-label={`Download ${file}`}>Download</a>
           : <button type="button" onClick={() => downloadText(getText(), file)} aria-label={`Download ${file}`}>Download</button>}</div>
       <span className={`lesson-code__status${message === 'Copied' ? ' lesson-code__status--success' : ''}`} role="status" aria-live="polite">{message}</span>
     </div>
-    <pre tabIndex={0} aria-label={`${title || language || (output ? 'Output' : 'Code')}; scroll horizontally when needed`}><code ref={codeRef}>{children}</code></pre>
+    <pre tabIndex={0} aria-label={`${typeof title === 'string' && title.trim() ? title.trim() : language || (output ? 'Output' : 'Code')}; scroll horizontally when needed`}><code ref={codeRef}>{children}</code></pre>
   </div>;
 }

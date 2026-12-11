@@ -1,0 +1,39 @@
+/* Multi-Model Serving & Model Routing: drawings and labs in the reading flow. */
+.mr-flow .mr-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.mr-flow .mr-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.mr-flow .mr-drawing-box { width: 100%; min-width: 0; }
+.mr-flow .mr-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.mr-flow .mr-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.mr-flow .mr-drawing text.mr-strong { font-weight: 600; }
+.mr-flow .mr-drawing + .mr-drawing-box, .mr-flow .mr-drawing-box + .mr-drawing-box { margin-top: 1.2em; }
+
+.mr-flow .mr-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.mr-flow .mr-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.mr-flow .mr-table td, .mr-flow .mr-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.mr-flow .mr-table thead th { color: #bfc2cf; font-weight: 500; }
+.mr-flow .mr-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.mr-flow .mr-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.mr-flow .mr-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.mr-flow .mr-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.mr-flow .mr-cards dd { display: inline; margin: 0; }
+
+.mr-flow .mr-math { overflow-x: auto; max-width: 100%; }
+.mr-flow .mr-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.mr-flow .mr-warn { color: #ff9fbd; }
+.mr-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.mr-flow .mr-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.mr-flow .mr-practice details { margin: 0.6em 0; }
+.mr-flow .mr-practice summary { cursor: pointer; color: #f0cd7c; }
+.mr-flow pre { max-width: 100%; }
+.mr-flow .mr-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.mr-flow .mr-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.mr-flow .mr-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; flex: none; }
+.mr-flow .mr-key i.mr-key-line { width: 1.6em; height: 0; border-radius: 0; border-top: 3px solid currentColor; }
+.mr-flow .mr-key i.mr-key-dash { width: 1.6em; height: 0; border-radius: 0; border-top: 3px dashed currentColor; }
+.mr-flow .mr-key i.mr-key-hollow { background: transparent; border: 2px solid currentColor; }

@@ -20,7 +20,7 @@ Download the [complete directory](rlaif-methods-programs.zip), then read the [se
 | [provenance.json](provenance.json) | Source/data/dependency identities and reuse limits |
 | [UltraFeedback-LICENSE.txt](UltraFeedback-LICENSE.txt) | Exact upstream MIT attribution and license |
 | [requirements.txt](requirements.txt) | Pinned execution dependencies |
-| [study-protocol.md](study-protocol.md) | Budgets, masks, schedules and interpretation limits declared before fitting; kept byte-identical because its hash is part of the study record |
+| [study-protocol.md](study-protocol.md) | Data, procedure, settings, outputs and limits of the study, all fixed before fitting |
 | [README.md](README.md) | Local setup and complete reproduction commands |
 
 ## Saved observations

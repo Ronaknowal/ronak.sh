@@ -1,7 +1,7 @@
 """Explicit prompt encoder operations and complete native forward/gradient parity.
 
 Run: python soft_encoders.py --output encoders.json
-No fitting. Small double-precision fixtures expose MLP row independence and
+No fitting. Small double-precision examples expose MLP row independence and
 two-layer bidirectional LSTM coupling. Autograd differentiates the explicit gates.
 """
 import argparse

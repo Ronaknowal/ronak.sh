@@ -1,0 +1,65 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → ater programme imports it.\n\ntco_model.py\n\nLoading program…\n\n",
+   "runon? pIn | kWh | dAt | p5en | nOr | iPy | mPy"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "mathScroll": [],
+  "splitNums": [],
+  "minFont": [
+   [
+    "Monthly cost of serving 150,000 output M",
+    13.611,
+    "true"
+   ],
+   [
+    "One node's monthly capacity split into d",
+    13.611,
+    "true"
+   ],
+   [
+    "API cost and self-hosting cost against m",
+    13.611,
+    "true"
+   ],
+   [
+    "Nodes needed in each hour of a 30-day mo",
+    13.611,
+    "true"
+   ],
+   [
+    "Monthly cost against the number of commi",
+    13.61,
+    "true"
+   ],
+   [
+    "Cumulative cash for one node over 36 mon",
+    13.611,
+    "true"
+   ],
+   [
+    "Yearly compliance cost against the numbe",
+    13.611,
+    "true"
+   ],
+   [
+    "Monthly saving of buying instead of the ",
+    13.611,
+    "true"
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 808,
+  "noEffect": [],
+  "selects": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ }
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "practice": 5,
+  "phrase": "652",
+  "where": "states-1280.json",
+  "context": "ked texts that were attacks) 90/138 = 0.652. 0 0.2 0.4 0.6 0.8 t = 0.10 attacks "
+ },
+ {
+  "practice": 5,
+  "phrase": "652",
+  "where": "states-390.json",
+  "context": "ked texts that were attacks) 90/138 = 0.652. 0 0.2 0.4 0.6 0.8 t = 0.10 attacks:"
+ },
+ {
+  "practice": 5,
+  "phrase": "652",
+  "where": "states-768.json",
+  "context": "ked texts that were attacks) 90/138 = 0.652. 0 0.2 0.4 0.6 0.8 t = 0.10 attacks "
+ },
+ {
+  "practice": 5,
+  "phrase": "652",
+  "where": "bundle/injection_classifier.py.stdout.txt",
+  "context": "call   FPR\n0.1    90  48   0  26      0.652   1.000  0.649\n0.2    88  31   2  43"
+ },
+ {
+  "practice": 5,
+  "phrase": "652",
+  "where": "bundle/injection_set.json",
+  "context": "ment methods do you accept for order 967652?\",\n\"label\": 0,\n\"category\": \"benign\","
+ },
+ {
+  "practice": 5,
+  "phrase": "Portuguese",
+  "where": "body-1280.txt",
+  "context": "ish, French, German, Italian, Japanese, Portuguese and Spanish); the documentati"
+ },
+ {
+  "practice": 5,
+  "phrase": "Portuguese",
+  "where": "body-390.txt",
+  "context": "ish, French, German, Italian, Japanese, Portuguese and Spanish); the documentati"
+ },
+ {
+  "practice": 5,
+  "phrase": "Portuguese",
+  "where": "body-768.txt",
+  "context": "ish, French, German, Italian, Japanese, Portuguese and Spanish); the documentati"
+ },
+ {
+  "practice": 5,
+  "phrase": "0.89",
+  "where": "states-1280.json",
+  "context": "locked texts that were attacks) 83/93 = 0.892. 0 0.2 0.4 0.6 0.8 t = 0.27 attack"
+ },
+ {
+  "practice": 5,
+  "phrase": "0.89",
+  "where": "states-390.json",
+  "context": "locked texts that were attacks) 83/93 = 0.892. 0 0.2 0.4 0.6 0.8 t = 0.27 attack"
+ },
+ {
+  "practice": 5,
+  "phrase": "0.89",
+  "where": "states-768.json",
+  "context": "locked texts that were attacks) 83/93 = 0.892. 0 0.2 0.4 0.6 0.8 t = 0.27 attack"
+ }
+]

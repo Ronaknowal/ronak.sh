@@ -1,0 +1,61 @@
+/* Hybrid search lesson: drawings, labs and tables. Every rule is scoped to .hs-flow. */
+.hs-flow { --hs-muted: #bfc2cf; }
+.hs-flow .hs-code { overflow-wrap: normal; word-break: normal; white-space: normal; }
+.hs-flow .hs-nobreak { white-space: nowrap; }
+.hs-flow code { overflow-wrap: normal; word-break: normal; }
+
+.hs-flow .hs-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.hs-flow .hs-figure figcaption { color: var(--hs-muted); line-height: 1.65; margin-top: 0.8em; }
+.hs-flow .hs-drawing { width: 100%; min-width: 0; }
+.hs-flow .hs-drawing svg { display: block; width: 100%; height: auto; fill: #e4e7ef; }
+.hs-flow .hs-drawing svg text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.hs-flow .hs-drawing svg text.hs-muted { fill: #c3c6d2; }
+.hs-flow .hs-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr)); gap: 1.5em; align-items: start; }
+.hs-flow .hs-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5em), 1fr)); gap: 1.25em; align-items: start; }
+
+.hs-flow .hs-lab { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.hs-flow .hs-lab > .hs-drawing + .hs-drawing { margin-top: 1rem; }
+.hs-flow .hs-controls { display: flex; flex-wrap: wrap; gap: 0.9em 1.25em; align-items: end; margin: 0.9em 0 0.5em; max-width: 100%; }
+.hs-flow .hs-controls button,
+.hs-flow .hs-controls select {
+  font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px;
+  min-height: 2.25rem; padding: 0.3rem 0.7rem; max-width: 100%; cursor: pointer;
+}
+.hs-flow .hs-controls button[aria-pressed='true'] { border-color: #e4b752; background: #2c2517; }
+.hs-flow .hs-controls :is(button, select, input):focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.hs-flow .hs-range { display: grid; gap: 0.3em; flex: 1 1 min(100%, 12em); min-width: 0; color: var(--hs-muted); font-size: 0.95em; }
+.hs-flow .hs-range > span { display: flex; justify-content: space-between; gap: 0.75em; }
+.hs-flow .hs-range output { color: #f3d48f; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hs-flow .hs-range input[type='range'] { width: min(100%, 100%); accent-color: #e4b752; }
+.hs-flow .hs-choice { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; flex: 1 1 100%; }
+.hs-flow .hs-choice-label { color: var(--hs-muted); font-size: 0.95em; margin-right: 0.25em; }
+.hs-flow .hs-select { display: grid; gap: 0.3em; flex: 1 1 100%; min-width: 0; color: var(--hs-muted); font-size: 0.95em; }
+.hs-flow .hs-select select { width: 100%; white-space: normal; }
+.hs-flow .hs-readout { line-height: 1.7; margin: 0.5em 0 0; font-variant-numeric: tabular-nums; }
+.hs-flow .hs-readout strong { color: #f3d48f; }
+
+.hs-flow .hs-table { max-width: 100%; min-width: 0; margin: 1.5rem 0; }
+.hs-flow .hs-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.hs-flow .hs-table :is(td, th) { padding: 0.5em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.hs-flow .hs-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.75em; }
+.hs-flow .hs-cards li { border-top: 1px solid #515564; padding-top: 0.4em; }
+.hs-flow .hs-cards dl { margin: 0; display: grid; gap: 0.2em; }
+.hs-flow .hs-cards dt { display: inline; color: var(--hs-muted); margin-right: 0.35em; }
+.hs-flow .hs-cards dd { display: inline; margin: 0; }
+
+.hs-flow .hs-list li { margin-block: 0.6em; line-height: 1.7; }
+.hs-flow .hs-practice { margin: 2rem 0; }
+.hs-flow .hs-practice details { padding: 0.5em 0; }
+.hs-flow .hs-practice summary { cursor: pointer; color: #ffc266; }
+.hs-flow .lesson-math-display, .hs-flow .katex-display { max-width: 100%; }
+.hs-flow .hs-triple { display: inline-grid; gap: 0.1em; font-variant-numeric: tabular-nums; }
+.hs-flow .hs-question { margin: 0 0 0.5em; }
+/* Display equations shrink with a narrow viewport instead of scrolling. */
+.hs-flow .lesson-math-display .katex-display > .katex { font-size: min(1.21em, 4.4vw); }
+.hs-flow .hs-table-note { color: var(--hs-muted); margin: 0 0 0.5em; }

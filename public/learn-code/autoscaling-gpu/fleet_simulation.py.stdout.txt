@@ -1,0 +1,20 @@
+load 5 min, scale-down window 30 min
+stretch      policy         GPU-h  unserved M tok  short min  starts
+day 3        reactive      185.98           0.856          9      20
+day 3        predictive    188.05           0.750          5      21
+09:00 surge  reactive       13.47           0.106          4       8
+09:00 surge  predictive     14.20           0.000          0       8
+14:20 burst  reactive       29.17           0.750          5       8
+14:20 burst  predictive     29.17           0.750          5       8
+
+day 3, load 5 min: the scale-down window
+window  policy         GPU-h  unserved M tok  short min  starts
+     0  reactive      169.65           1.781         10     170
+     0  predictive    172.90           1.200          5     125
+    10  reactive      178.80           0.946          9      27
+    10  predictive    180.90           0.840          5      24
+    30  reactive      185.98           0.856          9      20
+    30  predictive    188.05           0.750          5      21
+    60  reactive      195.98           0.856          9      20
+    60  predictive    198.08           0.750          5      20
+saved 390 day-3 summaries to fleet-results.json

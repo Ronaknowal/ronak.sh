@@ -78,10 +78,10 @@ function ReadingRegion({ label, children, table = false, tall = false, kind = ta
   </div>;
 }
 
+// The shared MathBlock measures its own width and becomes a labelled sideways scroller only
+// when the equation is wider than the column, so no second scroll region wraps it here.
 export function OdeMathBlock({ children, caption }) {
-  return <ReadingRegion label="Complete displayed equation" kind="equation">
-    <div className="ode-equation-content"><SharedMathBlock caption={caption}>{children}</SharedMathBlock></div>
-  </ReadingRegion>;
+  return <SharedMathBlock caption={caption}>{children}</SharedMathBlock>;
 }
 
 export function OdeFigure({ id, children, caption }) {

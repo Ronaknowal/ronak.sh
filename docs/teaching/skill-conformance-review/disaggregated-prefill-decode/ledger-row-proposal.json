@@ -1,0 +1,38 @@
+{
+  "topicId": "disaggregated-prefill-decode",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/disaggregated-prefill-decode/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-08T19:48:55.998399+00:00",
+      "manuscript": "src/learn/data/topics/disaggregated-prefill-decode.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/DisaggDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/disaggregated-prefill-decode.jsx": "2a224f18caaa72e893948a4da9db0b5c10a0ca187f103c868bcf2736aba02200",
+        "src/learn/components/lesson-labs/DisaggShared.jsx": "1c74498a942c83b913632f8111c9b9ff7187a4dbe9b95e7f6ef7ff5121bcdc64",
+        "src/learn/components/lesson-labs/DisaggDrawings.jsx": "a8e05ec98f4ad4d9be65fbee784ad21a8c3d9ab99e4d95235793588e2ded4364",
+        "src/learn/components/lesson-labs/DisaggLabs.jsx": "6011590f81f4ce8cec62cfeb3ddd2844d29edb50c3da166858902df5d8347866",
+        "src/learn/components/lesson-labs/disaggregation.css": "71eebcc3fce09e324e05351f42d0933fce52ce4c9d44176c423f574d0e11fdb3",
+        "src/learn/data/disaggregation-models.js": "7ad37b36b5bfe1ac2b765559468287bf617ef9ebb7fe3c40ef71a87f908deb19",
+        "public/learn-code/disaggregation/README.md": "63157974ae8ad55808a146b38080f3d3581ba4903fae401cd75968b1554558b0",
+        "public/learn-code/disaggregation/data-provenance.md": "2abfd75b71a10e98c019f594dbed48dd3e06c3a2ad9d9255e361532e6877a625",
+        "public/learn-code/disaggregation/dg_common.py": "08ccdaa8d3339546513088d68f4556666c45d920c82bd89458e8c18ef5a0079b",
+        "public/learn-code/disaggregation/disagg_sim.py": "49b71c3ef7c287d3266531349f41342bb02dcdac6876d445e3777b779941b935",
+        "public/learn-code/disaggregation/disagg_sim.py.stdout.txt": "c464938ba5193abaae8606963254cba088d8c240930a3b1f7fd63e6d93c8b6e7",
+        "public/learn-code/disaggregation/kv_lease.py": "e613c11a91573b53358aab83a5475f807f3dea1cf52cf4b82c65ba29f61853cd",
+        "public/learn-code/disaggregation/kv_lease.py.stdout.txt": "53b7579dd01714f042ce48698115f0960272ed964044c25335475590ccc8b968",
+        "public/learn-code/disaggregation/phase_costs.py": "f5c353212336ae25fe5716bf92b2cd4a6b794c69c701899ef7a515da4cc39db2",
+        "public/learn-code/disaggregation/phase_costs.py.stdout.txt": "772bbd3af241e9c55daba8e9b0fee608e9eb070d9eebb3122cad2f9db67ecb45",
+        "public/learn-code/disaggregation/prefix_placement.py": "17b57fbbf261fdd08b48924478dfaa6b0255c12320aa014ca4910f31bfc5aa78",
+        "public/learn-code/disaggregation/prefix_placement.py.stdout.txt": "2ce321a3f3520e0bdbd1f96c9e51df252fff38784897f12fb913bb984e15111a",
+        "public/learn-code/disaggregation/vllm_nixl_launch.sh": "f45707f396f18ffff11077ed6b37ca8ca5dd4f9ccdb92b4e8fc566bdb48f011b"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+  }
+}

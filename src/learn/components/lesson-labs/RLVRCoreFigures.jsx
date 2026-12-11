@@ -1054,14 +1054,26 @@ export function BaselineEnumeration() {
       </Controls>
       <p>
         Exact return derivative p(1−p) = {f(p * (1 - p))}; same-group factor 1 − 1/G ={' '}
-        {f(1 - 1 / Number(size))}. Expected logit gradient, then variance, per estimator:{' '}
-        {Object.entries(result.moments).map(([name, value], i, all) => (
-          <span key={name}>
-            {names[name].toLowerCase()} {f(value.mean)}, {f(value.variance)}
-            {i < all.length - 1 ? '; ' : '.'}
-          </span>
-        ))}
+        {f(1 - 1 / Number(size))}. Per estimator:
       </p>
+      <table className="rlvr-table rlvr-moments" aria-label="Each estimator's expected logit gradient and variance">
+        <thead>
+          <tr>
+            <th scope="col">Estimator</th>
+            <th scope="col">Expected gradient</th>
+            <th scope="col">Variance</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(result.moments).map(([name, value]) => (
+            <tr key={name}>
+              <th scope="row">{names[name]}</th>
+              <td>{f(value.mean)}</td>
+              <td>{f(value.variance)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
       <RLVRTable
         caption={`All ${result.rows.length} outcome groups for G = ${size}`}
         headers={['Outcomes', 'Probability', 'Raw', 'Same-group', 'Leave-one-out', 'Standardized']}

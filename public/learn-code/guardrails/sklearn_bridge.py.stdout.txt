@@ -1,0 +1,7 @@
+same features: largest |p_ours - p_sklearn| = 1.3e-08 over 164 test texts
+TF-IDF char_wb 3-5 + LogisticRegression(C=10): ROC AUC 0.907 (hashed model: 0.931)
+threshold for recall >= 0.95 on 89 validation texts: t = 0.121
+validation default 0.5  : TP 20 FP  0 FN 33 TN 36  recall 0.377
+validation chosen 0.121 : TP 51 FP 18 FN  2 TN 18  recall 0.962
+held-out   default 0.5  : TP 17 FP  0 FN 20 TN 38  recall 0.459
+held-out   chosen 0.121 : TP 37 FP 16 FN  0 TN 22  recall 1.000

@@ -1,0 +1,9 @@
+question  kind             chunk  local global   agent loop (4 steps)
+single    single-hop          20     60     20   1/1 evidence, 1 steps, answered True
+founder   multi-hop          110    100     20   2/2 evidence, 4 steps, answered True
+lender    multi-hop           40    130     40   2/2 evidence, 2 steps, answered True
+loans     aggregation         40     50     20   0/3 evidence, 4 steps, answered False
+auditor   extraction gap      20     30   >200   1/1 evidence, 4 steps, answered False
+
+numbers: smallest context, in words, that holds all the evidence (budgets 20 to 200, step 10)
+global search first reads all 4 level-0 reports (132 words) in its map step

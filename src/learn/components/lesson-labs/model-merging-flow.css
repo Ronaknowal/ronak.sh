@@ -1,0 +1,43 @@
+.mm-figure { margin:2rem 0 2.6rem; min-width:0; container-type:inline-size; }
+.mm-figure p { margin:.65em 0; }
+.mm-figure figcaption { color:#bfc2cf; line-height:1.65; margin-top:1em; }
+.mm-graph-box { width:100%; min-width:0; }
+.mm-graph { display:block; width:100%; height:auto; fill:#e4e7ef; }
+.mm-graph text { font:14px system-ui, sans-serif; paint-order:stroke fill; stroke:#121318; stroke-width:4px; stroke-linejoin:round; }
+.mm-graph text.mm-in { stroke-width:0; }
+.mm-controls { display:flex; flex-wrap:wrap; gap:1em 1.5em; align-items:end; margin:1em 0; max-width:100%; }
+.mm-controls .mm-range { display:grid; gap:.4em; flex:1 1 min(100%,14em); min-width:0; }
+.mm-controls .mm-range > span { white-space:normal; }
+.mm-controls output { font-variant-numeric:tabular-nums; color:#ffc266; white-space:nowrap; }
+.mm-controls input[type=range] { width:min(14em,100%); max-width:100%; box-sizing:border-box; accent-color:#ffc266; }
+.mm-controls button { font:inherit; color:#f0cd7c; background:#21232c; border:1px solid #828697; border-radius:.25em; padding:.45em .75em; cursor:pointer; }
+.mm-controls button:focus-visible, .mm-choice input:focus-visible + span, .mm-controls input:focus-visible { outline:2px solid #ffc266; outline-offset:2px; }
+.mm-choice { border:0; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.4em .9em; min-width:0; flex:1 1 100%; }
+.mm-choice legend { padding:0; margin-bottom:.4em; float:left; width:100%; }
+.mm-choice label { display:inline-flex; align-items:baseline; gap:.4em; cursor:pointer; min-width:0; max-width:100%; }
+.mm-choice input { accent-color:#ffc266; margin:0; }
+.mm-readout { font-variant-numeric:tabular-nums; line-height:1.65; margin:.5em 0 0; }
+.mm-readout b { color:#ffc266; font-weight:500; }
+.mm-table { max-width:100%; min-width:0; margin:1rem 0; }
+.mm-table table { border-collapse:collapse; font-variant-numeric:tabular-nums; max-width:100%; }
+.mm-table td, .mm-table th { padding:.45em .65em; border-bottom:1px solid #515564; text-align:left; vertical-align:top; overflow-wrap:normal; word-break:normal; }
+.mm-table thead th { color:#bfc2cf; font-weight:500; }
+.mm-cards { list-style:none; margin:.5em 0; padding:0; display:grid; gap:.75em; }
+.mm-cards li { border-top:1px solid #515564; padding-top:.4em; }
+.mm-cards dl { margin:0; display:flex; flex-wrap:wrap; gap:.15em .9em; align-items:baseline; }
+.mm-cards dt { display:inline; color:#bfc2cf; font-size:max(.82em,12px); margin-right:.35em; }
+.mm-cards dd { display:inline; margin:0; }
+.mm-practice { margin:2rem 0; }
+.mm-practice details { padding:.6em 0; }
+.mm-practice summary { cursor:pointer; color:#ffc266; }
+.mm-flow code { overflow-wrap:normal; word-break:normal; }
+.mm-flow code.mm-nb, .mm-flow .mm-nb { white-space:nowrap; }
+.mm-flow .lesson-math-display .katex-display > .katex { font-size:min(1.21em, 5.2vw); }
+.mm-key { list-style:none; margin:.6em 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.35em 1.2em; font-size:max(.9em,12px); color:#d6d9e3; }
+.mm-key li { display:inline-flex; align-items:center; gap:.45em; }
+.mm-key svg { flex:none; }
+.mm-ring, .mm-square, .mm-dot, .mm-band { display:inline-block; flex:none; width:.9em; height:.9em; box-sizing:border-box; }
+.mm-ring { border:3px solid; border-radius:50%; }
+.mm-square { border:2.5px solid #ffffff; }
+.mm-dot { border-radius:50%; background:#bb96ff; }
+.mm-band { background:#6daeff40; width:1.6em; }

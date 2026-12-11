@@ -5,7 +5,7 @@ python cache_study.py run --model model-cache --record protocol.json --output re
 
 Preparing verifies files and tokenizes; it executes no model forward. Running
 refuses an existing output or changed protocol inputs. All timing observations,
-including slow cached cases, are retained. No fitting or quality evaluation.
+including slow cached cases, are kept. No fitting or quality evaluation.
 """
 import argparse
 import hashlib

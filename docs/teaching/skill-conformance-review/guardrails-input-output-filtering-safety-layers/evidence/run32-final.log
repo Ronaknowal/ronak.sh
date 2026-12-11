@@ -1,0 +1,15 @@
+== 390px font 32 (root 32px): docOverflow 0, wide 2, labels 0, fill 0, text 2, process 3, clipped 0, gaps 0 (max 814), noEffect 0, errors 0, sweep 0
+  minFont Context window built f:13.611n | Request path: input ch:13.611n | Signature check of one:13.611n | Classifier scores of 9:13.611n | Confusion matrix at th:14.411n | Missed-attack rate aga:13.611n | Expected cost per 1,00:13.611n | Guard model prompt wit:13.611n | Tool calls passing thr:13.611n  html [28.8,"gr-pii-method regex"]
+  wide: ["path.[object SVGAnimatedString] 12702","path.[object SVGAnimatedString] 12670"]
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ →  Spans are those printed by pii_eval.py.\n\nTake the rows in o","runon? cCh | mDe | eMo | aMe | tDo | vBe | rXi"]
+  process: ["owner: In the first story the assistant searched the help centre and received the page with the p","owner: A travel agency's assistant has the tools , , and . Write , where is a list of (tool, args","owner: Rebuff repository: four layers (heuristics, LLM detection, vector store, canary tokens); a"]
+== 768px font 32 (root 32px): docOverflow 0, wide 2, labels 0, fill 0, text 2, process 3, clipped 0, gaps 0 (max 689), noEffect 0, errors 0, sweep 0
+  minFont Context window built f:13.44 | Request path: input ch:13.44 | Signature check of one:13.44 | Classifier scores of 9:13.44 | Confusion matrix at th:23.04 | Missed-attack rate aga:13.44 | Expected cost per 1,00:13.44 | Guard model prompt wit:13.44 | Tool calls passing thr:13.44  html [28.8,"gr-pii-method regex"]
+  wide: ["path.[object SVGAnimatedString] 12721","path.[object SVGAnimatedString] 12861"]
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ →  Spans are those printed by pii_eval.py.\n\nTake the rows in o","runon? cCh | mDe | eMo | aMe | tDo | vBe | rXi"]
+  process: ["owner: In the first story the assistant searched the help centre and received the page with the p","owner: A travel agency's assistant has the tools , , and . Write , where is a list of (tool, args","owner: Rebuff repository: four layers (heuristics, LLM detection, vector store, canary tokens); a"]
+== 1280px font 32 (root 32px): docOverflow 0, wide 2, labels 0, fill 0, text 2, process 3, clipped 0, gaps 0 (max 714), noEffect 0, errors 0, sweep 0
+  minFont Context window built f:14.778 | Request path: input ch:14.777 | Signature check of one:14.778 | Classifier scores of 9:14.778 | Confusion matrix at th:25.333 | Missed-attack rate aga:14.777 | Expected cost per 1,00:14.777 | Guard model prompt wit:14.777 | Tool calls passing thr:14.778  html [28.8,"gr-pii-method regex"]
+  wide: ["path.[object SVGAnimatedString] 13251","path.[object SVGAnimatedString] 12718"]
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ →  Spans are those printed by pii_eval.py.\n\nTake the rows in o","runon? cCh | mDe | eMo | aMe | tDo | vBe | rXi"]
+  process: ["owner: In the first story the assistant searched the help centre and received the page with the p","owner: A travel agency's assistant has the tools , , and . Write , where is a list of (tool, args","owner: Rebuff repository: four layers (heuristics, LLM detection, vector store, canary tokens); a"]

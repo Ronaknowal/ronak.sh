@@ -1,0 +1,17 @@
+5,040 records written over 96 hours; buffer 2,000, uplink 1,200/hour online
+hour    link  buffered  dropped  uploaded  hours of counters waiting
+   5  online         0        0        90                          0
+   6 offline        90        0        90                          1
+  20 offline     1,125        0        90                         15
+  30 offline     1,350        0        90                         25
+  39 offline     2,000      160        90                         34
+  40  online       800      250     1,290                          0
+  41  online         0      250     2,180                          0
+  43  online         0      250     2,210                          0
+  44 offline        15      250     2,210                          1
+  60 offline       780      250     2,210                         17
+  89 offline     2,000      740     2,210                         46
+  90  online       800      755     3,410                          0
+  91  online         0      755     4,225                          0
+  95  online         0      755     4,285                          0
+end: 4,285 uploaded, 755 dropped (15.0%), 0 still buffered; counters for all 96 hours delivered

@@ -1,47 +1,165 @@
-# Prospective RLAIF / IPO / ORPO teaching study
+# RLAIF, IPO and ORPO study: data, procedure and outputs
 
-8 October 2026. **Pre-fit design proposal.** No new model fit or judge inference has run. Different design review precedes program preparation; exact final programs/data/tokenizer/environment are frozen before execution. Complete code and actual output interpretation belong in the content packet before runtime. This file specifies one small educational experiment, not a claim of scientific replication or optimal hyperparameters.
+This file describes the small study behind the saved observations: the data it
+uses, what each program does, the settings it runs with, the files it writes and
+what those files can and cannot show. Every setting below was fixed before any
+model was fitted. It is a teaching experiment, not a replication of a published
+result and not a search for good hyperparameters.
 
-## Retained data and selection
+## Data
 
-`research/dataset/selected-data.json`, SHA256 `e0b29d9055b9308473826238ca5f01272d0add6563057af0377ead35f5a44877`, contains full original rows selected by `selection.json`, SHA256 `575f12de57686644c9a7d9ce427b8d7ef5a65dcc6afd8254a7017e710f856e26`. Repository: HuggingFaceH4/ultrafeedback_binarized. Card/processing script observed pinned revision `3949bf5f8c17c394422ccfab0c31ea9c20bdeb85`; actual rows API response bytes/headers retained separately, not falsely asserted to equal a parquet commit. MIT card plus attribution/license supplied.
+`records.json` holds complete selected rows of
+[HuggingFaceH4/ultrafeedback_binarized](https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized)
+(MIT licence; attribution and licence text in `UltraFeedback-LICENSE.txt`). The
+dataset card and processing script were read at revision
+`3949bf5f8c17c394422ccfab0c31ea9c20bdeb85`. The rows came from the dataset's rows
+API, and that response is not shown to be byte-identical to any one parquet
+commit. `selection.json` lists the selection rule, every examined row and the
+reason each excluded row was rejected.
 
-Traverse source row index ascending. Select first24training/12test rows with prompt≤64 and each response≤128 `\w+|[^\w\s]` tokens; nonempty distinct responses, strict original chosen>rejected score, unique prompt across selected splits. No semantic quality inspection determines inclusion. Training scans first300 rows, test first200. Selected train indices:3,24,26,30,41,56,64,85,96,115,124,133,138,156,178,202,208,238,251,259,266,275,277,295. Selected test indices:29,30,31,43,67,68,106,107,114,124,126,133. File includes counts and all rejected reasons. Different source-split row indices may coincide while prompt identities do not. Verify schema/common prompt/source hashes before training; do not silently replace records if a contract fails.
+Selection scans source rows in ascending index order: the first 300 training
+rows and the first 200 test rows. A row is kept when its prompt has at most 64
+tokens and each response has at most 128 tokens (a token is a match of
+`\w+|[^\w\s]`), both responses are non-empty and different, the dataset's chosen
+score is strictly higher than its rejected score, and the prompt does not occur
+in another selected row. Selection stops at 24 training rows and 12 test rows. No
+one judged response quality while selecting.
 
-Supplied scores are historical GPT-4 judgments, not calibrated pairwise probabilities or human ground truth. Retain source labels exactly. Train-only vocabulary includes lexical/punctuation tokens from full selected train prompts/both responses, plus PAD/BOS/EOS/SEP/UNK; test uses UNK and reports its count, never grows vocabulary. Sequence is BOS + full prompt + SEP + full response + EOS, at most195 tokens, context196. No response truncation. Original strings remain available separately; generation detokenization is not used to infer human quality.
+- Training row indices: 3, 24, 26, 30, 41, 56, 64, 85, 96, 115, 124, 133, 138,
+  156, 178, 202, 208, 238, 251, 259, 266, 275, 277, 295.
+- Test row indices: 29, 30, 31, 43, 67, 68, 106, 107, 114, 124, 126, 133.
 
-## Real-data fitting budget and terminal rule
+Indices from the two source splits can coincide; prompts cannot. The programs
+check the schema, prompt uniqueness and source hashes before training and stop
+rather than replace a record that fails a check.
 
-Unmodified inspected TinyLM causal classes, one block, width24, heads2, context196, no dropout. CPUfloat32, two Torch threads. Seeds **17,29,43**, all retained. AdamW learning rate .001, betas(.9,.999), epsilon1e−8, weight_decay0; clip global gradient norm1. Batch6, fixed seeded permutation schedule written into freeze, same schedule across continuations within seed.
+The dataset's scores are GPT-4 judgments made when the dataset was built. They
+are AI labels, not human ground truth and not calibrated pairwise probabilities.
+The programs use them unchanged.
 
-For each seed, initialize once and fit response-only chosen SFT for64updates. Clone that exact saved state into four arms. Frozen reference is that SFT state. Continue80updates, fixed terminal selection with no heldout stopping:
+The vocabulary contains the word and punctuation tokens of the training prompts
+and both training responses, plus PAD, BOS, EOS, SEP and UNK. Test text maps
+unseen tokens to UNK and counts them; the vocabulary never grows from test text.
+Each sequence is BOS + prompt + SEP + response + EOS, at most 195 tokens, with a
+context of 196. Nothing is truncated. Generated text is never decoded to judge
+quality.
 
-| Arm | Objective and coefficient | Declared convention |
+## Real-data training: `compare_training.py`
+
+- Model: the TinyLM classes in `causal_backbone.py`, one block, width 24, two
+  heads, context 196, no dropout. CPU, float32, two Torch threads.
+- Optimizer: AdamW, learning rate 0.001, betas (0.9, 0.999), epsilon 10⁻⁸,
+  weight decay 0, global gradient-norm clipping at 1.
+- Batches of 6 rows. Each seed has a fixed, seeded order of training rows; all
+  arms of that seed use the same order.
+- Seeds 17, 29 and 43. All three are reported.
+
+For each seed, the program first fits response-only SFT on the chosen responses
+for 64 updates (the warm start). It copies that state into four arms. The
+warm-start state is also the fixed reference model. Each arm then runs 80 more
+updates and is reported at update 80; held-out results never choose a stopping
+point.
+
+| Arm | Loss | Notes |
 | --- | --- | --- |
-| SFT | Mean of per-response chosen-token NLL | Response-only, then equal pair weighting. |
-| DPO | Mean softplus(−.2h) | h from summed completion policy-reference gains. |
-| IPO | Mean (h_mean−1)² | τ=.5, each policy/reference score divided by its own completion count; no τ loss prefactor. |
-| ORPO | Per-response chosen NLL + .1 softplus(−odds_margin) | Geometric mean completion score; response-only imitation; common warm start. Label explicitly a local warm-started response-only variant, not the monolithic original or current full-prompt library NLL. |
+| SFT | Mean chosen-token NLL of each response, then the mean over pairs | Response tokens only; each pair has equal weight. |
+| DPO | Mean softplus(−0.2 h) | h is the chosen-minus-rejected policy gain over the reference, summed over completion tokens. |
+| IPO | Mean (h_mean − 1)², with τ = 0.5 | Each policy and reference score is divided by its own completion token count; there is no τ factor in front of the loss. |
+| ORPO | Chosen NLL per response + 0.1 softplus(−odds margin) | Uses the geometric-mean completion score and response-only imitation from the shared warm start. This is a warm-started, response-only variant, not the ORPO paper's from-base setup or the library's full-prompt NLL. |
 
-**15 real-data fits =3warm starts+12continuations.** Save initial/final weights, state/input/checkpoint hashes, per-update schedule, checkpoints at0/8/16/…/80, all method-specific losses, finite-status and wall times. No hyperparameter sweep, seed substitution, “best run” reporting or retry merely for disappointing outcomes. A source/runtime numerical error requires a documented prospective amendment and preserved failed run; never erase predecessor evidence.
+That makes 15 real-data fits: 3 warm starts and 12 continuations. The program
+saves each seed's update order, every update's loss and gradient norm before
+clipping, evaluations of training and held-out rows at updates 0, 8, 16, …, 80,
+model-state hashes, forward-pass and target counts, and wall time. There is no
+hyperparameter sweep, no seed replacement and no best-run reporting.
 
-## Other declared execution budgets
+## Other programs
 
-- **Pretrained judge:** pinned google/flan-t5-small revision `0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab`, eval/dropout disabled, greedy only if producing a rationale. From the selected train rows choose the first FOUR whose complete compiled prompt in BOTH orders fits the fixed512 encoder-token budget. This qualification depends on tokenization only, not outcomes. Score complete option strings1/2 including EOS in both orders; save every target ID/log probability and mapped target/order gap. On the first eligible pair's TWO responses, score complete rating options1..10 including EOS and normalize. This complete-option extension is not claimed identical to Lee next-token distribution. Input overbudget remains unavailable. No paid API or browser inference.
-- **Constructed reward/policy mechanism:** `feedback_learning.py` performs one fixed 64-step soft reward-gap fit with q=.7, initial gap0, SGD learning-rate .1; its actual frozen learned gap g supplies distilled rewards `[g/2,−g/2]` to `rlaif_loop.py`, without fitting again. Direct fixed rating distributions are A `{1:.1,5:.2,10:.7}` and B `{5:.5,6:.5}`, hence mapped rewards `[.5777777777777777,0]`. Two 64-step finite-action REINFORCE traces (distilled/direct), seed17, learning-rate .05, initial logits `[0,0]`, reference `[.5,.5]`, KL coefficient .1 and action-independent baseline equal to the current probability-weighted fixed reward. Reward/baseline are detached in each sampled policy loss. Save every sampled action/state/update; compare one supplied state with exact expectation and autograd. These three tiny traces teach mechanisms, not real-data quality or PaLM replication, and are counted separately from 15 fits. The two feedback scales differ deliberately; trajectory speed cannot establish which feedback source is better.
-- **Finite preference math:** evaluate exact repeated-label, identity-tilt and missing-support cases, including the published four-action matrix. Numerical substitution/root/gradient verification only; no new neural fit or fitted benchmark curve.
-- **Trainer bridge:** pinned TRL1.14.2 with actual available compatible dependency versions fixed in final freeze (planned ordinary stack Torch2.14.0/Transformers5.19.0/Datasets5.1.0/Tokenizers.23.2/Accelerate1.15.0). Tiny GPT-2 built from configuration, deterministic weights, dropout0, two fixed real pairs with full context, CPUfloat32, gradients cleared. One update each IPO/ORPO with SGDlr.01, constant scheduler, no accumulation, no clipping unless identically mirrored, no logging service or push. Compare explicit matched loss, gradients and resulting weights against the trainer; IPO ref explicit separate frozen clone, ORPO full-prompt chosen NLL. These TWO contract updates are not a hyperparameter-fit campaign. Additional no-fit edge probes reuse weights/inputs and do not retrain.
+- **Pretrained judge, `judge_labels.py`.** google/flan-t5-small at revision
+  `0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab`, in evaluation mode with dropout
+  off. From the selected training rows it takes the first four whose complete
+  judge prompt fits the 512-token encoder budget in both response orders; this
+  depends on tokenization only, not on any outcome. For each of those pairs it
+  scores the complete option strings "1" and "2", including EOS, in both orders,
+  and saves every target ID, its log probability and the order gap. For the
+  first of those pairs it also scores the complete ratings 1 to 10 for each of
+  the two responses and normalizes them. Scoring complete options differs from
+  Lee et al.'s single next-token distribution. No paid API or browser inference
+  is used.
+- **Reward from soft labels, `feedback_learning.py`.** One 64-step fit of a
+  reward gap to a soft preference target q = 0.7, starting from a gap of 0, with
+  SGD at learning rate 0.1. The learned gap g gives the rewards [g/2, −g/2].
+- **Policy traces, `rlaif_loop.py`.** Two 64-step REINFORCE traces over two
+  actions: one uses the rewards [g/2, −g/2] from `feedback_learning.py` without
+  fitting again; the other uses direct ratings. The direct rating distributions
+  are A {1: 0.1, 5: 0.2, 10: 0.7} and B {5: 0.5, 6: 0.5}, which map to rewards
+  [0.5777777777777777, 0]. Both traces use seed 17, learning rate 0.05, starting
+  logits [0, 0], reference [0.5, 0.5], KL coefficient 0.1 and a baseline equal
+  to the current expected reward. Reward and baseline are detached in each
+  sampled loss. Every sampled action, state and update is saved, and one fixed
+  state's gradient is checked against the exact expectation and autograd. The
+  two reward scales differ on purpose, so how fast each trace moves cannot show
+  which feedback source is better. These traces, and the reward fit, teach
+  mechanisms; they are counted separately from the 15 fits.
+- **Finite preference calculations, `finite_preferences.py`.** Exact
+  repeated-label, identity-tilt and missing-support cases, including the
+  published four-action preference matrix. Substitution, root and gradient
+  checks only; no neural fit.
+- **Loss checks, `preference_losses.py`.** IPO and ORPO losses, their
+  derivatives, numerical stability and shared-weight calculations.
+- **Trainer comparison, `trl_methods.py`.** TRL 1.14.2 with the versions in
+  `requirements.txt`. A tiny GPT-2 is built from a configuration with
+  deterministic weights and dropout 0, and two real pairs are used with their
+  full context, on CPU in float32 with gradients cleared. It makes one IPO
+  update and one ORPO update with SGD at learning rate 0.01, a constant
+  schedule, no accumulation and no clipping. The explicit loss, every gradient
+  and the updated weights are compared with the trainer's. IPO uses a separate
+  fixed copy of the model as its reference; ORPO uses the full-prompt chosen
+  NLL. These two updates check the library contract; they are not a fitting
+  campaign. Extra edge checks reuse the same weights and inputs and do not
+  train.
 
-All program/data/model/state/tokenizer/environment/output hashes and transitive dependency guards are frozen before execution. If the planned dependency stack is unavailable, retain the precise limitation and inspect the known shared readonly runtime before installing anything; no silent import fallback or parity claim.
+## Running the study
 
-## Outcomes and interpretation
+`run_all.py --prepare` hashes every program, data file, tokenizer, update
+schedule and package version, and downloads the pinned Flan snapshot, before any
+fitting or inference. `run_all.py --stage all` then runs the stages. A completed
+stage is reused only when its input and result hashes still match, and a failed
+stage keeps its record. The runner stops if package versions, inputs or judge
+files differ from the prepared record; it never falls back silently.
 
-Per record/method/seed at fixed terminal step report: full response token counts including EOS; chosen/rejected sequence sums and means; reference-relative gains; ranking under each declared score; chosen-response mean token NLL; total/unknown target counts. Aggregate token NLL/PPL with explicit lexical/punctuation units and token-weighted denominator, while training SFT may use equal-response reduction; explain that difference. Ties count separately. All original12heldout record IDs retained. Pairwise differences always use the same seed/records; show all three seed values and descriptive range, not a population confidence interval from3seeds. Any bootstrap inference would require a separately declared analysis and does not create human-quality evidence.
+## Outputs
 
-Do not compare native objectives numerically on one y-axis. Record model/reference forward batches, valid token targets and optimizer updates from actual loops; analytical token/work model is separately labelled. CPU time is measured only, no GPU-hour extrapolation or universal50% cost reduction. Cached fixed reference removes repeat forwards on this fixed data but retains provenance/invalidation requirements.
+The `observations/` folder holds one result file per stage and
+`execution-binding.json`, which lists the hash of each stage's inputs and
+results.
 
-No human evaluation, broad generated-assistant quality, deployment safety, strong-judge guarantee, paper benchmark replication or universal method winner is measured. Source GPT-4 agreement, local Flan conditional preference, reward-head fit and model ranking are different observations. Results cannot validate the labels used to train/evaluate them. The principal comparison asks how declared objective/reduction choices change a correctly aligned tiny model under one conserved schedule; different gradient scales and warm-start choices remain limitations.
+For each record, method and seed at update 80, the training results give the
+response token counts including EOS; chosen and rejected sequence sums and
+means; gains relative to the reference; the ranking under each score;
+chosen-response mean token NLL; and total and unknown target counts. Aggregate
+NLL and perplexity are token-weighted over word, punctuation and EOS tokens,
+whereas SFT training averages within each response first. Ties are counted
+separately. All 12 held-out records are reported. Seed comparisons pair the
+same seed and records; all three seed values and their range are shown, with no
+confidence interval drawn from three seeds. A bootstrap analysis would need its
+own fixed plan and still would not measure human-judged quality.
 
-## Conservation and continuation
+The four objectives have different scales, so their losses are not plotted on
+one axis. Forward passes, valid token targets and optimizer updates are counted
+from the actual loops; any analytical token or work model is labelled
+separately. CPU time is measured only; it is not extrapolated to GPU hours or a
+general cost saving. Caching the fixed reference removes repeated reference
+forward passes on this fixed data.
 
-Native study runs once after full prospective source freeze. Later prose/math/CSS/browser corrections reuse unchanged science and carry exact successor evidence. Separate author whole-content review, different content review, complete runtime, author whole actual-paint review, different whole runtime review and root normal integration remain required. No count or passing test alone establishes beginner comprehension.
+## What the study does not measure
+
+There is no human evaluation, no measure of general assistant quality or
+deployment safety, no guarantee about stronger judges, no replication of a
+paper's benchmark and no overall winner among the methods. Agreement with the
+dataset's GPT-4 labels, the Flan judge's conditional preferences, the reward
+fit and the model rankings are different observations. The results cannot
+validate the labels used to train and evaluate them. The main comparison asks
+how the stated objective and reduction choices change one tiny model trained on
+one fixed schedule; their different gradient scales and the shared warm start
+remain limitations.

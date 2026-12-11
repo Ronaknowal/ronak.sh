@@ -1,0 +1,7 @@
+bundle 2.3.0                                            -> installed 2.3.0; previous: none
+bundle 2.4.0, one byte of the model flipped in transit  -> rejected: model.gguf does not match its SHA-256
+bundle 2.4.0, manifest edited after signing             -> rejected: signature does not match the manifest
+bundle 2.4.0 built for another runtime                  -> rejected: tested with llama.cpp b6100 + driver 36.4, site runs llama.cpp b6000 + driver 36.4
+bundle 2.4.0                                            -> installed 2.4.0; previous: 2.3.0
+bundle 2.3.0 again (an old copy)                        -> rejected: 2.3.0 is not newer than installed 2.4.0
+versions on site: ['2.3.0', '2.4.0'] | current: 2.4.0

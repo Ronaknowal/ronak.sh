@@ -10,6 +10,9 @@
    Its own value outranks an inherited `overflow-wrap: anywhere` (buttons, links, table cells),
    so a file name splits mid-word only when one segment is wider than the whole line. */
 .file-name { overflow-wrap: break-word; word-break: normal; hyphens: manual; }
+/* A <wbr> a lesson wrote where the shared rule allows no break (inside a short name, beside a final
+   extension, inside a number: FileName.jsx, normaliseLessonBreaks). A hidden <wbr> is no break point. */
+wbr[data-hold-break] { display: none; }
 .reader-article .lesson-code__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .reader-article .lesson-code .lesson-code__copy { min-width: 88px; gap: 5px; }
 .reader-article .lesson-code .lesson-code__copy[data-copied] { color: #f3cd81; border-color: #e2b55a; background: #292111; }

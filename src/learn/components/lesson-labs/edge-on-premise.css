@@ -1,0 +1,43 @@
+/* Edge & On-Premise Deployment: drawings and labs in the reading flow. */
+.ep-flow .ep-figure { margin: 2rem 0 2.4rem; min-width: 0; }
+.ep-flow .ep-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.ep-flow .ep-drawing-box { width: 100%; min-width: 0; }
+.ep-flow .ep-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.ep-flow .ep-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.ep-flow .ep-drawing text.ep-strong { font-weight: 600; }
+
+.ep-flow .ep-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.ep-flow .ep-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.ep-flow .ep-table td, .ep-flow .ep-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.ep-flow .ep-table thead th { color: #bfc2cf; font-weight: 500; }
+.ep-flow .ep-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.ep-flow .ep-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.ep-flow .ep-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.ep-flow .ep-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.ep-flow .ep-cards dd { display: inline; margin: 0; }
+.ep-flow .ep-decision td, .ep-flow .ep-decision th { min-width: 6em; }
+
+.ep-flow .ep-math { overflow-x: auto; max-width: 100%; }
+.ep-flow .ep-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.ep-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.ep-flow .ep-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.ep-flow .ep-practice details { margin: 0.6em 0; }
+.ep-flow .ep-practice summary { cursor: pointer; color: #f0cd7c; }
+.ep-flow pre { max-width: 100%; }
+.ep-flow .ep-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.ep-flow .ep-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.ep-flow .ep-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; flex: none; }
+.ep-flow .ep-key i.ep-key-tick { width: 0; height: 1em; border-radius: 0; border-left: 3px solid #ffffff; }
+.ep-flow .ep-key i.ep-key-dash { width: 1.2em; height: 0; border-radius: 0; border-top: 2px dashed #e4e7ef; }
+.ep-flow .ep-key i.ep-key-hollow { border: 2px solid #ffc266; background: transparent; border-radius: 50%; }
+.ep-flow .ep-readout-list { margin: 0.4em 0 0; padding-left: 1.2em; line-height: 1.7; }
+.ep-flow .ep-readout-list strong { color: #f3d48f; font-variant-numeric: tabular-nums; }
+.ep-flow .ep-label { white-space: nowrap; }
+.ep-flow :not(pre) > code { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.ep-flow :not(pre) > code.ep-code-break { white-space: normal; }

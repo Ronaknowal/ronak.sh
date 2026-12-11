@@ -1,0 +1,22 @@
+no ramp: requests in flight per worker (1, 2, 3, 4) after each second
+  t= 0 s   20  20  20  20
+  t= 1 s   22  21  21  21
+  t= 2 s   23  23  22  22
+  t= 5 s   26  25  25  25
+  t=10 s   27  26  26  26
+  t=20 s   26  26  26  25
+  t=30 s   24  24  24  24
+  t=45 s   20  20  20  20
+  t=59 s   20  20  20  20
+  started on cold worker 4: 72   peak on a warm worker: 27   arrivals with no open slot: 0
+30 s ramp: requests in flight per worker (1, 2, 3, 4) after each second
+  t= 0 s   27  27  26   0
+  t= 1 s   28  28  28   1
+  t= 2 s   30  29  29   2
+  t= 5 s   26  25  25   5
+  t=10 s   26  25  25  10
+  t=20 s   24  24  24  21
+  t=30 s   24  24  24  23
+  t=45 s   20  20  20  20
+  t=59 s   20  20  20  20
+  started on cold worker 4: 46   peak on a warm worker: 31   arrivals with no open slot: 0

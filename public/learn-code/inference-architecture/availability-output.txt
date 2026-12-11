@@ -1,0 +1,5 @@
+tiers: edge 0.9999, gateway 0.9995, router 0.9995, output path 0.9999; one worker 0.995
+worker replicas 1: pool 0.99500000  composite 0.993806  downtime   54.3 h/year
+worker replicas 2: pool 0.99997500  composite 0.998775  downtime   10.7 h/year
+worker replicas 3: pool 0.99999987  composite 0.998800  downtime   10.5 h/year
+eight tiers at 0.999: composite 0.992028, downtime 69.8 h/year

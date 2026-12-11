@@ -1,0 +1,48 @@
+{"id": "q01", "type": "identifier", "split": "test", "text": "TX-4891-C firmware rollback", "relevant": {"D01": 2, "D13": 1, "D12": 1}}
+{"id": "q02", "type": "identifier", "split": "test", "text": "TX-4891-B rollback", "relevant": {"D02": 2, "D12": 1}}
+{"id": "q03", "type": "identifier", "split": "validation", "text": "TX-4819-C restore firmware", "relevant": {"D04": 2}}
+{"id": "q04", "type": "identifier", "split": "test", "text": "E-1047", "relevant": {"D16": 2, "D05": 1}}
+{"id": "q05", "type": "identifier", "split": "test", "text": "E-1042 fault", "relevant": {"D15": 2, "D21": 1}}
+{"id": "q06", "type": "identifier", "split": "validation", "text": "E-1402", "relevant": {"D17": 2}}
+{"id": "q07", "type": "identifier", "split": "validation", "text": "E-2042 after power cut", "relevant": {"D18": 2}}
+{"id": "q08", "type": "identifier", "split": "test", "text": "hlc-agent SIGSEGV", "relevant": {"D19": 2}}
+{"id": "q09", "type": "identifier", "split": "test", "text": "29 CFR 1910.147", "relevant": {"D25": 2, "D29": 1, "D30": 1}}
+{"id": "q10", "type": "identifier", "split": "test", "text": "1910.146 permit", "relevant": {"D27": 2}}
+{"id": "q11", "type": "identifier", "split": "test", "text": "RX-2200 setup", "relevant": {"D10": 2}}
+{"id": "q12", "type": "identifier", "split": "test", "text": "RX-220 pair", "relevant": {"D09": 2}}
+{"id": "q13", "type": "identifier", "split": "test", "text": "TX-4891-D firmware 4.3", "relevant": {"D08": 2, "D03": 1}}
+{"id": "q14", "type": "identifier", "split": "validation", "text": "TX-4891-B current", "relevant": {"D06": 2}}
+{"id": "q15", "type": "identifier", "split": "test", "text": "E-3011", "relevant": {"D24": 2}}
+{"id": "q16", "type": "identifier", "split": "validation", "text": "1910.212 guard removal", "relevant": {"D26": 2}}
+{"id": "q17", "type": "paraphrase", "split": "test", "text": "my badge no longer opens the building door", "relevant": {"D35": 2, "D36": 1}}
+{"id": "q18", "type": "paraphrase", "split": "test", "text": "I forgot my login and can't get into my account", "relevant": {"D37": 2, "D38": 1}}
+{"id": "q19", "type": "paraphrase", "split": "validation", "text": "how much time off do new parents get", "relevant": {"D42": 2}}
+{"id": "q20", "type": "paraphrase", "split": "test", "text": "the belt slips when the line is loaded", "relevant": {"D57": 2, "D58": 1}}
+{"id": "q21", "type": "paraphrase", "split": "validation", "text": "machines cut out on hot days", "relevant": {"D22": 2}}
+{"id": "q22", "type": "paraphrase", "split": "test", "text": "who can take off another person's padlock", "relevant": {"D29": 2, "D25": 1, "D30": 1}}
+{"id": "q23", "type": "paraphrase", "split": "test", "text": "getting paid back for a business trip dinner", "relevant": {"D41": 2, "D43": 1}}
+{"id": "q24", "type": "paraphrase", "split": "validation", "text": "suspicious message asking for my credentials", "relevant": {"D44": 2}}
+{"id": "q25", "type": "paraphrase", "split": "test", "text": "oil dripping from a pipe joint", "relevant": {"D59": 2}}
+{"id": "q26", "type": "paraphrase", "split": "test", "text": "parcel came in broken", "relevant": {"D62": 2, "D63": 1}}
+{"id": "q27", "type": "paraphrase", "split": "test", "text": "where do visitors get internet", "relevant": {"D45": 2}}
+{"id": "q28", "type": "paraphrase", "split": "test", "text": "controller loses time every week", "relevant": {"D14": 2, "D07": 1}}
+{"id": "q29", "type": "paraphrase", "split": "validation", "text": "ear protection rules for loud areas", "relevant": {"D28": 2}}
+{"id": "q30", "type": "paraphrase", "split": "test", "text": "printed labels are too light", "relevant": {"D46": 2}}
+{"id": "q31", "type": "paraphrase", "split": "validation", "text": "working from home policy", "relevant": {"D49": 2}}
+{"id": "q32", "type": "paraphrase", "split": "test", "text": "sending a broken unit back", "relevant": {"D63": 2, "D62": 1}}
+{"id": "q33", "type": "mixed", "split": "test", "text": "TX-4891-C keeps blowing its fuse", "relevant": {"D05": 2, "D16": 1}}
+{"id": "q34", "type": "mixed", "split": "test", "text": "TX-4891-D go back to older software", "relevant": {"D03": 2}}
+{"id": "q35", "type": "mixed", "split": "validation", "text": "hlc-agent eating too much RAM", "relevant": {"D20": 2}}
+{"id": "q36", "type": "mixed", "split": "test", "text": "E-1042 swap the encoder", "relevant": {"D21": 2, "D15": 2}}
+{"id": "q37", "type": "mixed", "split": "test", "text": "1910.147 several technicians on one machine", "relevant": {"D30": 2, "D25": 1}}
+{"id": "q38", "type": "mixed", "split": "test", "text": "RX-220 module stopped responding", "relevant": {"D24": 2, "D09": 1}}
+{"id": "q39", "type": "mixed", "split": "test", "text": "hlc-agent crashes after the upgrade", "relevant": {"D19": 2}}
+{"id": "q40", "type": "mixed", "split": "test", "text": "TX-4891-C clock wrong after daylight saving", "relevant": {"D07": 2, "D14": 1}}
+{"id": "q41", "type": "mixed", "split": "test", "text": "1910.146 coolant tank", "relevant": {"D27": 2}}
+{"id": "q42", "type": "mixed", "split": "validation", "text": "TX-4891-C how much space around it", "relevant": {"D11": 2}}
+{"id": "q43", "type": "mixed", "split": "test", "text": "TX-4891-C red light after update", "relevant": {"D13": 2, "D01": 1}}
+{"id": "q44", "type": "mixed", "split": "validation", "text": "E-1402 can I just reset it", "relevant": {"D17": 2}}
+{"id": "q45", "type": "mixed", "split": "validation", "text": "TX-4891-B protection breaker size", "relevant": {"D06": 2}}
+{"id": "q46", "type": "mixed", "split": "validation", "text": "E-2042 settings lost", "relevant": {"D18": 2}}
+{"id": "q47", "type": "mixed", "split": "test", "text": "RX-2200 needs fixed IP", "relevant": {"D10": 2}}
+{"id": "q48", "type": "mixed", "split": "test", "text": "TX-4891 which revision has the web console", "relevant": {"D12": 2, "D03": 1, "D08": 1}}

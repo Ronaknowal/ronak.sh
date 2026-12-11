@@ -6,7 +6,7 @@ Download the [complete archive](inference-cost-programs.zip), then follow the [s
 | --- | ---: | --- |
 | [acquire_model.py](acquire_model.py) | 1989 | `e192f6fcb1814113c4c110346efa7ecc141e73b88961e826082118a60052da79` |
 | [alice-heldout.txt](alice-heldout.txt) | 1955 | `80b2a646a8645f3913838ccca8289c824159ed5db2c5ab427ed0600d640878db` |
-| [alice-provenance.json](alice-provenance.json) | 979 | `58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741` |
+| [alice-provenance.json](alice-provenance.json) | 942 | `73f0d462a50fac4ca1da4ac944a43c636142572070526748dd6cbdbe7755bd09` |
 | [allocation_solver.py](allocation_solver.py) | 2841 | `e3931a5e3ae4bfe8614eed640d3b4b1feee5dd4bb53a118b5c9ee6abe1c8036c` |
 | [cache_accounting.py](cache_accounting.py) | 4551 | `73f992a433c629d2c6d5c81175773fa7ee24d8afd9381a1c48b4316665229cdc` |
 | [capacity_cost.py](capacity_cost.py) | 3067 | `ed44d34bfcd334fe5e20bf0ecd911724499029f03a1616fc1cf46bc4b229b538` |

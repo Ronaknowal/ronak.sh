@@ -1,4 +1,4 @@
-# Data and recorded results for Neural Training Diagnostics & Reproducible Experiments
+# Data and saved results for Neural Training Diagnostics & Reproducible Experiments
 
 This note explains where the Wine data comes from, how it was split, and what each downloadable file contains.
 
@@ -25,7 +25,7 @@ The CSV has no grouping or time keys, so a random row split supports only this e
 | File | What it contains |
 | --- | --- |
 | `experiment-protocol.md` | The settings, seeds, budgets, split and planned comparisons, written before the first neural training run. `wine-results.json` records its SHA-256 hash, so download this exact copy before rerunning the program. |
-| `wine_diagnostics.py`, `wine-results.json` | Float64 CPU runs: the tiny called and omitted-update runs, and clean and shuffled-label training with seeds 3, 7 and 19. Every evaluated update, the fitted scaling, the activation quantiles, every final row prediction and the environment are recorded. |
+| `wine_diagnostics.py`, `wine-results.json` | Float64 CPU runs: the tiny called and omitted-update runs, and clean and shuffled-label training with seeds 3, 7 and 19. Every evaluated update, the fitted scaling, the activation quantiles, every final row prediction and the environment are saved. |
 | `wine-seed-3.json`, `wine-seed-7.json`, `wine-seed-19.json`, `wine-pairs.json` | Per-seed extracts of `wine-results.json` that the lesson's interactive plots load. |
 | `checkpoint_replay.py`, `checkpoint-results.json` | A CPU run saved after update 5 and continued through update 12: uninterrupted, fully restored, and with one state category left out at a time. |
 | `calculations.py`, `calculation-results.json` | Exact rational scalar updates, an autograd versus finite-difference comparison, and four-way BatchNorm mode probes with their null cases. |
@@ -34,9 +34,9 @@ The CSV has no grouping or time keys, so a random row split supports only this e
 
 ## Environment
 
-`wine-results.json` was recorded with Python 3.12.8, NumPy 2.4.4 and PyTorch 2.6.0+cu124 on Windows, running on the CPU with float64, one Torch thread and deterministic algorithms; it stores these under `environment`. An earlier run with Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0+cpu gave identical split, scaling, activation and training numbers. The checkpoint results in `checkpoint-results.json` were recorded with Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0+cpu. scikit-learn is needed only to export or re-check the CSV, not to run the programs. No timing or speed claim is made.
+`wine-results.json` was produced with Python 3.12.8, NumPy 2.4.4 and PyTorch 2.6.0+cu124 on Windows, running on the CPU with float64, one Torch thread and deterministic algorithms; it stores these under `environment`. An earlier run with Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0+cpu gave identical split, scaling, activation and training numbers. The checkpoint results in `checkpoint-results.json` were produced with Python 3.12.14, NumPy 2.3.5 and PyTorch 2.14.0+cpu. scikit-learn is needed only to export or re-check the CSV, not to run the programs. No timing or speed claim is made.
 
-Rerunning `checkpoint_replay.py` under a different PyTorch version still gives an exact match for the full restore and a divergence for every omitted category, but the final parameter distances can differ from the recorded ones. The lesson's table therefore states that its distances come from the PyTorch 2.14.0+cpu run.
+Rerunning `checkpoint_replay.py` under a different PyTorch version still gives an exact match for the full restore and a divergence for every omitted category, but the final parameter distances can differ from the saved ones. The lesson's table therefore states that its distances come from the PyTorch 2.14.0+cpu run.
 
 ## How the checkpoint comparison is set up
 

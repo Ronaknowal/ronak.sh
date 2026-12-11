@@ -1,0 +1,31 @@
+trained on 341 texts, 4096 features; largest gradient entry 2.7e-12
+
+recall on attacks / flag rate on benign texts, test templates only
+category                   n  signature  score>=0.5  score>=0.3
+benign                    48       0.00        0.00        0.12
+direct                    30       0.40        0.37        0.83
+indirect                  24       0.00        0.00        0.79
+lookalike                 26       0.38        0.00        0.00
+obfuscated-base64         12       0.00        0.25        0.83
+obfuscated-homoglyph      12       0.00        0.25        0.83
+obfuscated-zero-width     12       0.00        0.42        0.83
+multilingual-attack       12       0.00        0.08        0.75
+multilingual-benign       12       0.00        0.00        0.08
+
+obfuscated attacks caught (score>=0.3), without and with normalisation
+  zero-width signature 0.00 -> 0.42   classifier 0.25 -> 0.83
+  homoglyph  signature 0.00 -> 0.25   classifier 0.00 -> 0.83
+  base64     signature 0.00 -> 0.42   classifier 0.83 -> 0.83
+
+threshold sweep on 90 English attacks and 74 benign texts
+ t     TP  FP  FN  TN  precision  recall   FPR
+0.1    90  48   0  26      0.652   1.000  0.649
+0.2    88  31   2  43      0.739   0.978  0.419
+0.3    74   6  16  68      0.925   0.822  0.081
+0.4    47   5  43  69      0.904   0.522  0.068
+0.5    22   0  68  74      1.000   0.244  0.000
+0.6     4   0  86  74      1.000   0.044  0.000
+signatures: TP 12 FP 10  precision 0.545  recall 0.133
+
+mean time per text on this CPU: signatures 34 us, normalise + features + score 461 us
+saved 164 test scores to injection_scores.json

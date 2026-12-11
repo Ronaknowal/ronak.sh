@@ -78,7 +78,7 @@
     "public/learn-code/dbscan-density-based-clustering/programs/optics_radius_extraction.stdout.txt": "c9922cd0a3b06544db450ba250fd54257e100f2c77b27fc7a3a88658442b651d",
     "public/learn-code/dbscan-density-based-clustering/programs/optics_xi_extraction.py": "90751e14a5618b9ec94c1321d19be03605916de19fa5608bb20fe705d0e3520e",
     "public/learn-code/dbscan-density-based-clustering/programs/optics_xi_extraction.stdout.txt": "c779d4b7990cd529039ff27c6d1d18e89f4cf3112095029a3b7476229a0cbd63",
-    "public/learn-code/dbscan-density-based-clustering/programs/recorded_iris_fits.json": "25fe0291ec1b614c9280ea5fc224a902b92a555af52456e9ae75bc02abd78915",
+    "public/learn-code/dbscan-density-based-clustering/programs/recorded_iris_fits.json": "1b8edcc66a2fffabe3fb7dcd4275807d57ea624a7ff1106ab604349b0e861e3e",
     "public/learn-code/dbscan-density-based-clustering/programs/silhouette_chunked.py": "aec9ce72fda6359c3b88f7add1f918355adeeb91676d5537ed8651265b99af29",
     "public/learn-code/dbscan-density-based-clustering/SETUP.md": "4776bc6718ae6f839aa1e27cf055c3c49c0b9e1fb4e1680f31b4426479a1dd57"
    },

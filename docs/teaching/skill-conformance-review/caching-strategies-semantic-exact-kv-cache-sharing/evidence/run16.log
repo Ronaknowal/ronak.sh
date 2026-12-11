@@ -1,0 +1,6 @@
+== 390px font 16 (root 16px): docOverflow 0, wide 0, labels 0, fill 0, text 2, process 0, gaps 0 (max 434), noEffect 0, errors 0, sweep 0
+  minFont Request path through e:13.611n | Request fields hashed :13.611n | Hit rate against cache:13.611n | Stored question and fo:14n | Stored question and fo:14n | Similarity of the four:13.611n | Hits, right hits and w:13.611n | Two requests pointing :12.638n | Where a hot prefix's K:13.611n | Recompute 0.26 s again:13.611n | Tenant isolation with :13.611n | Timeline of a cache st:13.611n
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ → el\nsupport-8b@2026-11-02\nsystem_version\nsys-v7\ntools\ntrack_o","runon? d7bf | dDi | yEr | mPy | vCa | xFl | dAt | bFu | rXi | xAt"]
+== 1280px font 16 (root 16px): docOverflow 0, wide 0, labels 0, fill 0, text 2, process 0, gaps 0 (max 419), noEffect 0, errors 0, sweep 0
+  minFont Request path through e:14 | Request fields hashed :14 | Hit rate against cache:14 | Stored question and fo:12.333 | Stored question and fo:12.333 | Similarity of the four:14 | Hits, right hits and w:14 | Two requests pointing :14 | Where a hot prefix's K:14 | Recompute 0.26 s again:14 | Tenant isolation with :14 | Timeline of a cache st:14
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ → el\nsupport-8b@2026-11-02\nsystem_version\nsys-v7\ntools\ntrack_o","runon? d7bf | dDi | yEr | mPy | vCa | xFl | dAt | bFu | rXi | xAt"]

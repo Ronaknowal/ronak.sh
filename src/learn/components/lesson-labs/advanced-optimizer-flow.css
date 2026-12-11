@@ -26,6 +26,9 @@
 .lesson-flow.advanced-optimizer-flow .optimizer-flow-field:not(.optimizer-flow-field--select) input { flex: 1 1 5em; width: auto; max-width: 7em; }
 .lesson-flow.advanced-optimizer-flow .optimizer-flow-field:not(.optimizer-flow-field--select) .optimizer-flow-error { flex: 1 1 100%; }
 .lesson-flow.advanced-optimizer-flow .optimizer-flow-field label, .lesson-flow.advanced-optimizer-flow .flow-slider span { overflow-wrap: normal; word-break: normal; }
+/* Two short selects share one row so the digit lab's fields stay compact in a narrow column. */
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-pair { display: flex; flex-wrap: wrap; gap: .5rem .4rem; flex: 1 1 100%; min-width: 0; }
+.lesson-flow.advanced-optimizer-flow .optimizer-flow-pair > .optimizer-flow-field { flex: 1 1 4.5em; min-width: 0; }
 .advanced-optimizer-flow .optimizer-flow-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin: 1rem 0; }
 .advanced-optimizer-flow .optimizer-flow-actions button { color: #e6bb60; background: transparent; border: 1px solid #454545; min-height: max(44px, 2.75rem); padding: .4rem .65rem; border-radius: 3px; cursor: pointer; }
 .advanced-optimizer-flow .optimizer-flow-actions button:focus-visible { outline: 2px solid #e6bb60; outline-offset: 2px; }

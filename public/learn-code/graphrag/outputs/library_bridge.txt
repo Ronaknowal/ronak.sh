@@ -1,0 +1,7 @@
+networkx 3.3, scikit-learn 1.7.2
+gamma 0.5: scratch Q 0.621094, networkx Q of the same partition 0.621094; networkx Louvain over 20 seeds: 1 distinct partitions, best Q 0.621094, scratch partition among them: True
+gamma 1.0: scratch Q 0.398438, networkx Q of the same partition 0.398438; networkx Louvain over 20 seeds: 1 distinct partitions, best Q 0.398438, scratch partition among them: True
+gamma 2.0: scratch Q 0.140625, networkx Q of the same partition 0.140625; networkx Louvain over 20 seeds: 1 distinct partitions, best Q 0.140625, scratch partition among them: True
+
+scikit-learn TF-IDF top 4 for 'founded Finco': c17 0.3626, c18 0.3562, c03 0.3332, c09 0.1807
+scratch TF-IDF top 4 for 'founded Finco':      c17 0.3626, c18 0.3562, c03 0.3332, c09 0.1807

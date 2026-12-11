@@ -1,0 +1,48 @@
+/* Caching Strategies: drawings and labs in the reading flow. */
+.cs-flow .cs-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.cs-flow .cs-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.cs-flow .cs-drawing-box { width: 100%; min-width: 0; }
+.cs-flow .cs-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.cs-flow .cs-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.cs-flow .cs-drawing text.cs-small { font-size: 13px; }
+.cs-flow .cs-drawing text.cs-strong { font-weight: 600; }
+.cs-flow .cs-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18em), 1fr)); gap: 1.25em; align-items: start; }
+
+.cs-flow .cs-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.cs-flow .cs-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.cs-flow .cs-table td, .cs-flow .cs-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.cs-flow .cs-table thead th { color: #bfc2cf; font-weight: 500; }
+.cs-flow .cs-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.cs-flow .cs-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.cs-flow .cs-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.cs-flow .cs-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.cs-flow .cs-cards dd { display: inline; margin: 0; }
+
+.cs-flow .cs-math { overflow-x: auto; max-width: 100%; }
+.cs-flow .cs-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.cs-flow .cs-readout-list { margin: 0.4em 0 0; padding-left: 1.2em; line-height: 1.7; }
+.cs-flow .cs-readout-list strong { color: #f3d48f; font-variant-numeric: tabular-nums; }
+.cs-flow .cs-warn { color: #ff9fbd; }
+.cs-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.cs-flow .cs-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.cs-flow .cs-practice details { margin: 0.6em 0; }
+.cs-flow .cs-practice summary { cursor: pointer; color: #f0cd7c; }
+.cs-flow pre { max-width: 100%; }
+.cs-flow .cs-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.cs-flow .cs-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.cs-flow .cs-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; flex: none; }
+.cs-flow .cs-key i.cs-key-hollow { border: 2px dashed #bfc2cf; background: transparent; }
+.cs-flow .cs-select { display: grid; gap: 0.3rem; flex: 1 1 100%; color: #b9b9b9; font-size: 0.9rem; }
+.cs-flow .cs-select select { width: min(14em, 100%); }
+.cs-flow .cs-key i.cs-key-hollow-pink { border: 2px solid #ff7fa8; background: transparent; }
+.cs-flow .cs-key i.cs-key-ring { border: 2px solid #ffffff; background: transparent; }
+.cs-flow .cs-pair .cs-drawing-box { min-width: 0; }
+.cs-flow .cs-decision td, .cs-flow .cs-decision th { min-width: 6em; }
+.cs-flow .cs-key i.cs-key-ring-cyan { border: 2px solid #4fd1d9; background: transparent; }
+.cs-flow .cs-key i.cs-key-dash-violet { width: 0; height: 1em; border-radius: 0; border-left: 2px dashed #b493ff; background: transparent; }

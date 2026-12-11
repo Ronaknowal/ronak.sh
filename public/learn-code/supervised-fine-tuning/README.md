@@ -21,7 +21,7 @@ are not relabeled here. Its TSVs do not supply poem IDs.
 The pretrained checkpoint is [EleutherAI/pythia-14m](https://huggingface.co/EleutherAI/pythia-14m/tree/cf967c0a9a04383db6f7b1108d86b2962634b4ac),
 revision `cf967c0a9a04383db6f7b1108d86b2962634b4ac`, Apache-2.0.
 `model-source-report.json` identifies all six model/card/tokenizer files by
-byte count and SHA256. The downloader verifies those identities and retains the
+byte count and SHA256. The downloader verifies those identities and keeps the
 upstream card. It needs network access and downloads about 30 MB. We do not
 redistribute adapted checkpoints or substitute another revision.
 
@@ -31,7 +31,7 @@ Use Python 3.12 and a separate virtual environment. Commands below assume your
 current directory is this extracted packet and `python` refers to that
 environment. On Windows activate with `.venv\Scripts\Activate.ps1`; on POSIX
 use `source .venv/bin/activate`. CPU Torch installation may depend on your
-platform; the original execution used Torch 2.14.0+cpu.
+platform; the saved run used Torch 2.14.0+cpu.
 
 ```sh
 python -m venv .venv
@@ -55,9 +55,9 @@ from the pinned revision and checks the expected SHA256 before using them.
 
 The next commands run a new controlled experiment. They can take several
 minutes on CPU and create local model/optimizer checkpoints substantially
-larger than this packet. Use a new `my-study` directory. Freezing records the
+larger than this packet. Use a new `my-study` directory. The `freeze` step saves the
 actual software versions and local input identities; it refuses to overwrite
-an existing protocol. A newly executed experiment is not the recorded run.
+an existing protocol. A new run is separate from the saved run.
 
 ```sh
 python sft_study.py freeze --data data --model model --work my-study
@@ -101,19 +101,19 @@ study or download model weights. Use a normal virtual environment installation:
 placing packages in an arbitrary directory with `pip --target` can change dill
 module pickling behavior during dataset preparation.
 
-## Inspect the recorded observations
+## Inspect the saved observations
 
-`study-protocol.json` is the prospective original protocol. `study-evaluation.json`
+`study-protocol.json` is the protocol written before the saved run. `study-evaluation.json`
 contains every run's development histories, all 1,200 updates, all 104 test
 predictions under each rule and the pretrained and training-majority baselines.
 `study-summary.json` derives the displayed aggregates and predeclared examples.
 `mechanism-reports.json` collects the executed objective, data, packing, evaluator
 and native trainer checks. These are saved observations, not new executions when
 the page loads. Raw local paths/version strings in receipts describe the
-original execution and are not required directory names for a reproduction.
+saved run and are not required directory names for a reproduction.
 
 The exact package file inventory and hashes are in `FILES.json`. Scientific
-source hashes are also bound by the original protocol. Downloaded models are
+source hashes are also listed in `study-protocol.json`. Downloaded models are
 kept outside the public packet. The lesson's local result concerns a single
 short-label task and cannot establish broad instruction following, retention
 or safety.

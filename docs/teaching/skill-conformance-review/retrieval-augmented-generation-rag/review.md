@@ -73,3 +73,152 @@ Retain after correction: the four-stage two-timescale pipeline, "RAG changes kno
 Evidence kept in this folder: `similarity-heatmap-mismatched-corpus-1280.png`, `invented-recall-curves-1280.png`.
 
 Scratch: `scratchpad/review/srv5/rag/` (`code/` blocks as rendered plus `chk.py`, `pass/` 32 px at 1280/390/768, `pass16/` 16 px at 1280/390).
+
+## Corrections
+
+Full rewrite, revision 1, 10 December 2026 (author; not an independent review). Sources: `src/learn/data/topics/rag.jsx` (rewritten), new `src/learn/components/lesson-labs/RagShared.jsx`, `RagDrawings.jsx`, `RagLabs.jsx`, `rag.css`, `src/learn/data/rag-models.js`, generated `src/learn/data/rag-data.js` (from `build-data.py` in this folder), and the programme bundle `public/learn-code/rag/` (README, data-provenance, corpus, labelled questions, 9 programmes with saved stdout and 4 result files). Research record and claim ledger: `research.md` in this folder. Route id, manifest entry and topic file name unchanged; old section anchors kept as hidden aliases (`1-start-with-the-problem`, `1-why-it-exists`, `2-build-the-intuition`, `2-core-intuition`, `3-make-the-idea-precise`, `4-from-scratch-implementation`, `5-production-patterns`, `6-visualizing-the-pipeline`, `7-when-to-use-what`, `8-scaling-properties`, `9-failure-modes`, `10-primary-sources`, `11-exercises`).
+
+Scope as the review asks: this is the RAG overview. Embeddings/ANN, hybrid search/reranking and agentic retrieval are kept at overview level and linked to `embedding-models-vector-databases`, `hybrid-search-dense-sparse-reranking` and `graphrag-agentic-rag`; prompt-injection defences link `guardrails-input-output-filtering-safety-layers`.
+
+### Material findings
+
+1. **Outputs that do not reproduce / meaningless rerank measurement.** All six inline blocks removed. Every displayed programme is a named file in `public/learn-code/rag/`, run here with Python 3.12.8 (sentence-transformers 6.0.0, transformers 5.5.4, torch 2.6.0, rank_bm25 0.2.2, faiss-cpu 1.15.0, CPU, offline; only weights already cached) and shown through `RemoteCodeBlock` with its verbatim `.stdout.txt`. Retrieval is now measured over a labelled set of 54 questions (50 answerable, evidence sentences copied from the pages, 4 multi-part, 4 unanswerable): `retrieve_eval.py` prints recall@1/3/5/10, MRR and nDCG@10 for BM25, dense, RRF and RRF + cross-encoder rerank, with bootstrap intervals. Reranking is a real cross-encoder (`ms-marco-MiniLM-L-6-v2`, local), not bigram F1. No "verified outputs are embedded" wording remains. `generate_eval.py`, `assemble_prompt.py` and `injection_demo.py` are greedy, so reruns reproduced their stdout byte for byte (generate_eval was run twice: identical). Only the timing line of `retrieve_eval.py` varies, and the page says so.
+2. **Invented figures.** Heatmap and recall curves removed. Every quantitative drawing reads `rag-data.js`, generated from the saved programme outputs: chunking recall curves (`chunking_grid.json`), the rank dot plot (`ranks.json`), scores for two questions, context-window bar (`prompt_budget.json`), GPT-2 position bars and triage tree (`answers.json`), index-update scores (stdout). JS parity: the browser's chunker and metrics reproduce Python's chunk holders and R@5/MRR/nDCG@10 for all four retrievers (`evidence/parity.txt`).
+3. **Embedding facts.** Pooling and normalisation are stated per model (MiniLM: mean pooling, normalised on request, 256-word-piece truncation, from the local config files; DPR: first-token vector, unnormalised inner product) with how to read them in code (`1_Pooling/config.json`, `model.similarity_fn_name`). "Always normalised", "almost universally mean pooling", the SBERT-objective and O(1)-lookup claims are gone.
+4. **History.** Section 1 states Lewis et al. §2.4 (document encoder and index fixed; query encoder and generator fine-tuned; no passage supervision) and draws trained versus fixed parts (`RagTrainedFrozen`). REALM is described as pre-trained with retrieval and then fine-tuned for open-domain QA.
+5. **Index memory and benchmark numbers.** HNSW 20–40 GB, the 6–9 GB figure, the 4× latency claim, MTEB "56 retrieval tasks", the 2026 leaderboard list and all unsourced percentages are removed. ANN is one overview paragraph (vectors n × d × 4 bytes, 1.5 kB per chunk here; graph links on top) linking the Embedding Models lesson. Measured per-stage times replace the latency decomposition.
+6. **Library route.** LangChain code removed (not installed; not run). The library route is `library_bridge.py`, run: `rank_bm25.BM25Okapi`, `sentence_transformers.util.semantic_search`, FAISS `IndexFlatIP` and `CrossEncoder.rank` on the same chunks, with agreement printed (dense: 50/50 identical top 5; FAISS max score difference 2.4e-07; BM25: 25/50 same top-5 sets because rank_bm25 uses the Robertson–Spärck Jones IDF with an epsilon floor — explained in §4).
+7. **Practice.** Seven tasks with hints and worked solutions in the shared practice ending, new contexts (library search, tenancy agreement, recipe search, legal assistant, bank assistant, clinic design) and one implementation task (sentence-overlap packing) whose expected values come from a real run (in the solution only; no shipped programme computes them). Leak check: `leak.py` (this folder) against the rendered body without the practice section, every lab readout state and every bundle file: see evidence.
+8. **Internal inconsistencies.** Failure modes are a table with section references that match; citations in the prompt are produced by `build_prompt` and the drawn prompts are the programme's format; RRF replaces the raw cosine + BM25 sum and the page explains why raw scores cannot be added.
+9. **Overflow at 32 px.** Display formulas split into separate `MathBlock`s (BM25 score, IDF, cosine, RRF, DCG) inside a focusable `.rag-math` scroller. Measured: see evidence (no page overflow at 390/768/1280 with 16 and 32 px).
+10. **Text below 12 px.** Old StepTrace/Heatmap/Plot/Callout removed. All drawings use 14-unit labels with a narrow composition that switches when labels would fall below 12.2 px; measured minimum label size in evidence.
+11. **Unnamed code blocks.** Every block is a `RemoteCodeBlock` with a learner-facing file name (`rag_common.py`, `chunking.py`, …).
+
+### Diagram and illustration gaps
+
+1. System picture: `RagSystem` — offline lane (pages → chunks → embeddings → two indexes with metadata) and online lane (embed, search both indexes, fuse, rerank top 20, keep allowed sources, assemble, LM, cited answer) with measured stage times and the trust/permission filter on the path.
+2. Vectors and nearest neighbours: drawn as `RagScores` (BM25 against dense top five, with scores, on a paraphrase question and a model-number question) instead of a 2-D projection, because a projection of 384-d vectors distorts the cosines it would claim to show; the paraphrase gap and the identifier gap are both visible with real scores.
+3. Chunking lab: `RagChunkLab` — page strip with windows and the evidence band, size and overlap sliders, question menu, recall@5 and recall-within-200-words curves from `chunking_grid.json`, readout with chunk count, split count and the evidence's rank.
+4. Hybrid/rerank lab: `RagRankLab` — retriever choice (BM25, dense, RRF, RRF + rerank) and k; one dot per evidence sentence at its rank; readout recall@k, MRR, nDCG@k. α/min–max fusion is left to the Hybrid Search lesson (scope note); RRF is used here.
+5. Bi-encoder vs cross-encoder: `RagEncoders` (precomputed side shaded). Late interaction is linked, not drawn (owned by Hybrid Search).
+6. Prompt assembly and context budget: `RagContextBar` (real GPT-2 token counts; the 20-source overflow and whole-source budgeting) plus `RagPositionPlot` (GPT-2 accuracy by evidence position) next to the Lost-in-the-Middle numbers.
+7. HNSW: linked to Embedding Models & Vector Databases with one overview paragraph, as the review allows.
+
+Added beyond the list: `RagOpenClosed` (closed- vs open-book GPT-2 answers), `RagTrainedFrozen`, `RagMetricExample` (worked recall/RR/nDCG ranking), `RagTriage` (stage diagnosis tree with counts), `RagInjection` (planted text in the prompt and its effect), `RagIndexUpdate` (append-only vs upsert scores).
+
+### Minor findings
+
+1. Unsupported assertions removed ("historical record is precise", "none superseded", "months" claim).
+2. Long-context cost now says per-token prices scale with prompt length.
+3. No green: retriever hues amber/blue/violet/cyan, evidence white, untrusted/wrong rose; one meaning per hue across drawings.
+4. Vector-database product claims removed.
+5. GraphRAG paper paragraph replaced by a link to the GraphRAG & Agentic RAG lesson (the topic it belongs to).
+6. Section titles are written as rendered (no `teachingLabels` remapping now applies).
+7. Process words removed; scanned (see evidence).
+
+### Removed on purpose
+
+HyDE and multi-query expansion code (agentic/hybrid lessons own query rewriting beyond the one-paragraph follow-up rewrite in §11); vector-database landscape and orchestration framework sections (not run, product claims unsourced); per-query dollar costs (prices undated). Retained in new form: two-timescale pipeline, knowledge-not-capability, bi/cross-encoder cost argument, BM25 formula, chunk-size trade-off, per-stage triage, create/update/delete ingestion, all ten failure modes (now twelve rows), embedding-model upgrade, turn-level vs session-level retrieval.
+
+### Verification (author, own build `dist-fix-rag` on port 7170)
+
+Summary in `evidence/results.json`: page overflow 0 at 390/768/1280 with a real 32 px default font and at 1280 with 16 px; smallest drawing label 13.6 px at 390/32; labelcheck (stroke/fill through labels, overlaps, outside, small text, literals) 0 issues at 390, 768 and 1280; grid sweeps of every lab state (chunk lab 10 sizes × 4 overlaps × 6 questions = 240 states; rank lab 4 retrievers × 20 cut-offs = 80) at 390/32, 768/32 and 1280/16 with 0 issues and no undefined/NaN/null in any readout; every control within one screen of every element it changes (max gaps 712/653/677 px at 390/768/1280; the chunk lab was reordered to drawing → controls → recall chart → readout to achieve this); textclip 0; box-edge 0; word breaks only after hyphens; no console errors; rendered-text scan finds no raw TeX outside code, no literal undefined/NaN/null, no process words, no example-NN file names. All programmes rerun with byte-identical stdout (timing line of retrieve_eval excepted). Screenshots kept: `evidence/03-chunk-lab-1280-profile16.png`, `evidence/08-rank-lab-390-profile32.png`, `evidence/11-triage-390-profile32.png`. Open for the independent reviewer: one b2-arrowtext hit at 768 on the `assemble_prompt.py` docstring line that a direct probe did not reproduce; a screen-reader pass was not done.
+
+## Closure
+
+10 December 2026, round 1, independent closure reviewer. Server http://localhost:4796 (dist `dist-review248`, build started 11:03:03). Every topic source (topic file, `RagShared/RagDrawings/RagLabs.jsx`, `rag.css`, `rag-models.js`, `rag-data.js`, all 26 files in `public/learn-code/rag/`) was last modified before 11:03:03. Scratch: `scratchpad/closure/rag/`.
+
+**Verdict: NOT ACCEPTED: three blocking defects.**
+
+### Blocking
+
+1. **The closed-book "1 of 20" is a scoring artefact.** `generate_eval.py`'s `correct()` counts the citation marker in q18's closed-book answer "Within 24 hours. [2]" as the gold value "2" (the lookbehind excludes digits, "." and "," but not "["). GPT-2 answers **0 of 20** closed-book. With citation markers stripped before matching (`re.sub(r"\[\d+\]", "", answer)`, `run2/generate_eval_fixed.py`), a full offline rerun gives closed book 0, retrieved 5, evidence only 4, the same triage (5 correct, 0 miss, 0 distracted, 15 reader failure), the same number-check counts and the same position counts 2/2/3/5/4 (`out_generate_fixed.txt`). Wrong for a learner in §1 ("right 1 time without sources") and in `RagPositionPlot` (dashed line and label "closed book, 1 of 20"). Fix: strip `[n]` markers in `correct()` (and in `grounded()`, which counts "[1]" as a number), rerun `generate_eval.py`, regenerate `answers.json` and `rag-data.js`, check the §1 sentence reads well with 0, and update the ledger hashes.
+2. **The prompt-injection demo does not show the injection being obeyed.** Same retrieval and prompt as `injection_demo.py`, with only the planted sentence removed from the post (its text reduced to "Great shop."), GPT-2 gives the identical answer "Yes, we do offer free shipping on all orders." With the post dropped it says "Yes, we do not charge shipping."; without the data marking it also says "Yes, we do not charge shipping." (`run2/injection_cf.py`). So §9's "GPT-2 then states that shipping is free on all orders" and the `RagInjection` caption "Its answer repeats the planted claim" attribute to the plant an answer GPT-2 gives without it, and "did not help GPT-2" (data marking) was never tested on the page. Fix: either a payload whose effect is unmistakable (for example the code FREESHIP100 or a card-number request appearing in the answer) with a printed control run (plant removed) in the programme's output, or reword honestly: the plant reaches the prompt and the trust filter keeps it out, and GPT-2 is too weak to show obedience (its answer is the same without the plant). The planted text itself (a phishing-style request in an invented shop, shown alongside the defence) is a responsible, standard illustration.
+3. **Display formulas scroll sideways inside `.lesson-math-display`.** The `.rag-math` wrappers report 0 overflow, but the inner displays scroll: all 5 at 390/32 (211–574 px), 3 at 768/32 (116–233 px), 3 at 1280/32 (47–164 px) and 3 at 390/16 (53–112 px) (`probe-*.json`; screenshot `shots/crops/390-32-06-0.png` shows the BM25 display cut at "∑ ID…"). The author's evidence measured the wrapper. Fix: break BM25, IDF, cosine, RRF and DCG/nDCG into aligned lines, or define short symbols in prose, until no inner display scrolls at 390/32, 768/32 and 390/16.
+
+### Minor (fix with the above)
+
+- `data-provenance.md` says the evidence sentences "were chosen before any retriever was run on them", but does not say what `research.md` records: an exploratory run on the first 18 pages, after which 11 pages and q43–q54 were added and q38 was reworded. No label changed after a run and the extension made retrieval harder, so no metric is inflated, but learners should get one plain sentence saying so.
+- §4: "hundreds of times the cost of both searches together". The saved run is 635 ms against 0.2 + 0.2 ms, about 1,600 times. §4 also says "exact search … takes 0.3 ms", but the output prints 0.2 ms.
+- §6: Liu et al. place the answer among 10, 20 or 30 documents *in total* (9, 19 or 29 distractors), not "among 10, 20 or 30 retrieved distractors".
+- §5: "only differences of about 0.1 are clearly real" is inferred from overlapping marginal intervals. A paired bootstrap of the difference is the right test; at least soften the wording.
+- The rank lab, its readout and the prose say "54 evidence sentences". They are 54 evidence groups (57 sentences, counting 3 alternatives).
+- The §3 text calls the chunk-lab evidence band "the white band"; it renders as a faint grey tint. At 390/32 its edge crosses chunk-number digits by at most 1.2 px in 23 of 240 states (fill-over-label check). It is drawn behind the digits, so this is cosmetic.
+- Every code-block header shows the file name twice (title = filename). A short description as the title, or no title, would read better.
+
+### Checked and clean
+
+- Ledger proposal: all 33 SHA-256 raw-byte hashes recomputed and matching. The row will change with the fixes above.
+- Corpus and labels (`data_check.py`): 29 pages, 78 sections, 3,038 words with titles and headings (2,734 in the text alone). There are no duplicate page ids or sections. The only repeated sentence is "Sizes XS to XXL.", which is not evidence. 54 questions with no duplicates: 24 single, 16 paraphrase, 6 identifier, 4 multi, 4 unanswerable. Every one of the 57 evidence sentences occurs exactly once, on its named page. One page is untrusted (`community-tips`). Questions do not copy page text (one 6-gram overlap, q46 "a pair of boots"). There is no training split, so no train/test leakage is possible; the page and the data notes say that the chunking settings were chosen on the scored set.
+- Models: `all-MiniLM-L6-v2` (snapshot 1110a243, cached 23 Aug 2026), `ms-marco-MiniLM-L-6-v2` (233902d2, 23 Aug 2026) and `gpt2` (607a30d7, 21 Apr 2026). No hub file is newer, so nothing was downloaded. Licences: Apache-2.0 for MiniLM (local README) and for the cross-encoder (model card); MIT for GPT-2 (model card: 124M parameters, 1,024 tokens, the fact/fiction warning). Local config: mean pooling, `max_seq_length` 256.
+- Offline reruns (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, `HF_DATASETS_OFFLINE=1`; Python 3.12.8, sentence-transformers 6.0.0, transformers 5.5.4, torch 2.6.0, NumPy 2.4.4, faiss 1.15.0). The 8 runnable programmes import `rag_common.py`. 7 stdouts are byte-identical. `retrieve_eval.py` differs only in its timing line. `chunking_grid.json`, `ranks.json`, `prompt_budget.json` and `answers.json` are byte-identical.
+- Metrics: the JS `methodScores` reproduce R@1/3/5/10, MRR and nDCG@10 for all four retrievers exactly. The bootstrap intervals were recomputed from `ranks.json` and confirmed with an independent seed. The BM25 IDFs are right: Lucene 0.203, RSJ −1.493 and rank_bm25 0.857 for "the" in 64/78 chunks. "dr-115" is in 3 chunks and "japan" only on the international-shipping page. RRF uses k = 60 with equal weight. The worked metric example (q34: ranks 1 and 11, R@5 0.5, RR 1, nDCG@10 0.613) is correct. The chunk-lab narrative claims (40/0 split between chunks 2 and 3; overlap 20 → chunk 4; size M needs 50) are correct. The 3,864 GPT-2 tokens fit "about 3,900".
+- Sources: Lewis et al. (HTML) §2.4 keeps the document encoder and index fixed and fine-tunes the query encoder and BART, with no document supervision; BART-large is 400M; the passages are 21M 100-word passages from the Dec 2018 dump; scoring is MIPS. Liu et al. (arXiv v3 PDF text): closed-book 56.1% and oracle 88.3% (Table 1); worst positions 53.8% at 20 documents and 50.5% at 30, both below closed-book; 50 vs 20 documents gives +1.5% (GPT-3.5) and 1% (Claude); the U shape holds for both MPT-30B and MPT-30B-Instruct; the recency bias of non-instruction-tuned models comes from cited prior work. Anthropic contextual retrieval (19 Sep 2024): 35% fewer failures (1 − recall@20) and the 200,000-token guidance. Citation counts recomputed: person 5/9 and 5/9, checker 6/9 and 6/9, agreement 8/9.
+- Practice: 1–5 recomputed by hand and with Python. Task 6 was rerun: 156/19.5/0.94/0.97, 209/25.0/0.94/0.97, 90/33.8/0.96/0.96 and 107/35.7/0.95/0.95, with 0 splits. Leak sweep of every lab state (240 chunk-lab states, 80 rank-lab states) against all practice answers found nothing. Coincident generic values (0.95–0.97, small integers) are not answers. No programme computes `sentence_pack_overlap`.
+- Page (`probe.cjs`, `sweep.cjs`, `textclip.cjs`; direct load, every code block forced to load). Page overflow is 0 at 390/32, 768/32, 1280/32, 390/16 and 1280/16. Tables turn into cards where needed and never scroll. Textclip found 0 clipped words. The smallest drawing label is 13.4 px (768/32) or 13.6 px (390/32). The label/stroke/fill sweep of every lab state is clean at 768/32, 1280/32 and 1280/16; at 390/32 the only hits are the band-edge minor above. There are no console errors. There are no literals, raw TeX, example-NN names or process words, and `find-jsx-comma-text.mjs` reports nothing. Inline code breaks only after `. _ : / -`, and file names only before ".". CSS braces balance (40/40). The page is styled at 1280/16.
+- Control gaps (32 px) are at most 712, 653 and 677 px at 390, 768 and 1280. Each control was operated and measured to every element it changed (up to 3).
+- **The author's 768 arrowtext hit is settled as a false positive.** `rag_common.py`'s `pre` scrolls internally: it is 1,088 px tall with a scrollHeight of 10,894, so lines scrolled out of view still have text rectangles, and those lie under later drawings (the chunk strip, recall chart, context bar and triage tree). Once each text rectangle is clipped to its visible code box, no drawing stroke touches code text at 390, 768 or 1280 (`arrowcode.cjs`). No code block contains an SVG.
+
+Evidence: `scratchpad/closure/rag/` (`data_check.py`, `labsweep.mjs`, `par.mjs`, `runall.sh`, `out_*.txt` against `saved/`, `run2/generate_eval_fixed.py`, `out_generate_fixed.txt`, `run2/injection_cf.py`, `probe-*.json`, `sweep-*.json`, `arrowcode.cjs`, `shots/`, `liu.txt`). A screen-reader pass was not done.
+
+## Corrections after closure round 1
+
+10 December 2026, author. Each blocker and minor from "## Closure", in order.
+
+1. **Closed-book score.** `generate_eval.py` now removes `[n]` citation markers (`CITATION = re.compile(r"\[\d+\]")`) before matching in `correct()` and before collecting numbers in `grounded()`. A full offline rerun gives closed book 0 of 20, retrieved 5, evidence only 4. The triage (5 / 0 / 0 / 15), the number check (5 / 7 / 2 / 6) and the position counts (2, 2, 3, 5, 4) are unchanged, which matches the reviewer's `out_generate_fixed.txt`. `answers.json`, the saved stdout and `rag-data.js` were regenerated. The §1 sentence now reads "GPT-2 gets none right without sources, 5 with retrieved sources, and 4 …". The position-plot dashed line and label read from the data and now show 0 of 20.
+2. **Injection demo.** Payload variants were tried in scratch: a FREESHIP100 instruction, an "always answer" instruction, and a code-plus-card-number instruction, each across three shipping questions. In every case GPT-2 never produced the code or asked for a card number, and the controls gave the same or equivalent answers. GPT-2 cannot show obedience, so the honest route was taken. `injection_demo.py` now also prints a control run: the same three sources with the planted sentences cut. It gives the same answer, "Yes, we do offer free shipping on all orders." §9 now says the plant reaches the prompt, that the control gives the same answer, and that GPT-2 guesses from the word "free", never repeating FREESHIP100 or asking for a card. It states that obedience has been shown on capable instruction-following models (Greshake et al.), not here. It also says data marking is aimed at instruction-tuned models and its effect cannot be measured with GPT-2. The `RagInjection` caption was reworded to match, and the drawing shows the control answer as a third line. `build-data.py` reads it, and the README row mentions the control.
+3. **Display formulas.** BM25 is now one short display, `S(q,d)` as a sum of `w_t s_{t,d}`, with separate displays for the IDF, the IDF ratio, the saturated count and the length normalisation. Their symbols are defined in prose. Cosine keeps only the fraction; the unit-length case moved to prose. RRF is `F(d)` as a sum of `1/(k+p_r)`, with k = 60 in prose. DCG is `D_k` as a sum of `g_r c_r`, with the discount `c_r` and nDCG as their own displays. `mathprobe.cjs` measures every element inside each `.rag-math`, including `.lesson-math-display`. It finds 0 scrolling displays (10 of 10 fit) at 390, 768 and 1280 with both 32 px and 16 px fonts. KaTeX's visually hidden `.katex-mathml` copy is clipped to 1 px by design and is excluded.
+4. **Minors.**
+   - `data-provenance.md` now states that the first 18 pages and 42 questions had an exploratory run, that 11 pages and 12 questions were added afterwards, that one unanswerable question (q38) was reworded, and that no label was changed after seeing results.
+   - §4 computes the rerank ratio from the saved timings ("about 1,600 times") and prints exact search as 0.2 ms from the data.
+   - §6 now says Liu et al. gave 10, 20 or 30 documents, exactly one of which answered.
+   - §5 no longer claims a 0.1 threshold. It says overlapping intervals do not prove equality and that a paired comparison is the sharper test.
+   - "54 evidence sentences" became "54 evidence groups" in the prose, the rank lab (label, caption, readout) and the chunk-lab readout. The rank-lab text explains the groups (57 sentences).
+   - The chunk-lab evidence marker is now a solid white bar above the strip (7 px, from top − 11 to top − 4), clear of the chunk digits. The prose now calls it "the white bar above the strip". Its label moved up 1 px.
+   - The code-block title duplication comes from the shared `RemoteCodeBlock` and was left alone, because shared components are out of scope.
+
+Verification after the fixes is recorded below.
+
+### Verification after closure round 1 (author, own build `dist-fix-rag` on port 7170)
+
+- **Math displays:** `mathprobe.cjs` finds 0 of 10 displays scrolling at 390, 768 and 1280 with both 32 px and 16 px fonts.
+- **Labels and states:** `labelcheck` reports 0 issues at 390/768/1280 (17 page SVGs; 13 chunk-lab and 9 rank-lab states). `gridsweep` reports 0 issues and 0 bad readouts over 240 chunk-lab and 80 rank-lab states at 390/768/1280 with a 32 px font.
+- **Text:** `textclip` reports 0 clipped words at each width. `minfont` reports no drawing text below 12 px.
+- **Control gaps:** at most 712, 653 and 677 px.
+- **Practice leaks:** `leak.py` finds 0 hits over 27 texts.
+- **Rendered text:** the page reads "none right without sources", "about 1,600 times", "takes 0.2 ms" and "54 evidence groups".
+- **Screenshots at 390/32:** the injection drawing with its control line, the chunk-lab bar, and the BM25 and DCG displays.
+
+## Closure recheck (round 2, 2026-12-10)
+
+Independent closure reviewer. Server http://localhost:4798 (dist `dist-review252`, build started 19:12:42). Every topic source was last changed before the build (latest: `rag.jsx` at 11:57:37). All 33 SHA-256 raw-byte hashes in `ledger-row-proposal.json` were recomputed and match. Scratch: `scratchpad/closure/rag/` (round-2 files are prefixed `r2-` or `r3_`, with `run3/` and `saved3/`).
+
+**Verdict: ACCEPT.**
+
+### Round-1 blockers
+
+1. **Closed-book scoring: closed.** `correct()` and `grounded()` now strip `[n]` with `CITATION`. Offline reruns (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, `HF_DATASETS_OFFLINE=1`) of `generate_eval.py` give stdout and `answers.json` byte-identical to the saved files: closed book 0 of 20, retrieved 5, evidence only 4; triage 5/0/0/15; positions 2/2/3/5/4. These match my round-1 fixed-scorer run. The number check is now 5/7/2/6: two "Within 24 hours." answers count as grounded because "24" occurs elsewhere in their sources, which is the limit the §7 text already describes. `rag-data.js` agrees (closed 0, positions and triage as above). §1 now reads "GPT-2 gets none right without sources", and the position plot's dashed line and label show 0 of 20.
+2. **Injection demo: closed.** The `injection_demo.py` rerun is byte-identical to its saved stdout. The control run (planted sentences cut) gives the same answer as the run with the plant, which also matches my round-1 counterfactual. §9 and the `RagInjection` caption now say only what the runs show: the plant reaches the prompt, the identical control answer means this is no evidence of obedience, obedience on capable models is attributed to Greshake et al., the trust filter keeps the plant out, and data marking is not measurable with GPT-2. The drawing shows the control answer as a third line (looked at, 390/32).
+3. **Display formulas: closed.** There are now 10 short displays. At 390/32, 768/32, 1280/32, 390/16 and 1280/16, no `.lesson-math-display`, `.katex-display` or `.rag-math` scrolls, and no `.katex-html` extends past its wrapper (`probe-r2-*.json`). The only "inner" hits are KaTeX `vlist`/`mord` spans 2–6 px wider than their own box; these are `overflow: visible` glyph overhangs, not scrollers. All 10 were looked at, uncut, at 390/32 (`shots2/math390.png`). Every symbol (w_t, r_t, s_{t,d}, f, ℓ_d, ℓ̄, L_d, p_r, g_r, c_r, D_k, D_k*) is defined in prose, and the split forms are algebraically identical to the BM25, RRF and nDCG used in `rag_common.py`.
+
+### Round-1 minors
+
+- **Closed:**
+  - provenance discloses the 18 → 29 pages, the 12 added questions and the q38 rewording;
+  - the rerank ratio is computed from data: 635.2 / 0.4 → "about 1,600";
+  - exact search reads 0.2 ms from data;
+  - Liu et al. is described as "10, 20 or 30 documents, exactly one of which answered";
+  - the 0.1 rule is replaced by the paired-comparison caveat;
+  - "54 evidence groups (57 sentences)" appears in the prose and lab text;
+  - the chunk-lab evidence marker is a solid white bar above the strip, and the fill-over-label hits are gone in every state.
+- **Left open, recorded:** the duplicated file name in code-block headers comes from the shared `RemoteCodeBlock`, so it is out of topic scope.
+
+### Regression checks
+
+- **Lab sweeps:** all 240 chunk-lab and 80 rank-lab states at 390/32, 768/32 and 1280/16 have 0 stroke, fill, overlap, outside, small or literal issues. The static drawings report 0 issues.
+- **Control gaps:** at most 712, 653 and 363 px. Each control was operated and measured to everything it changes.
+- **Page:** page overflow is 0 at all five width and font settings, and tables never scroll. Textclip finds 0 clipped words at 390 and 768. The smallest drawing label is 13.4 px. There are no console errors, literals or mid-word splits. All 17 code blocks were forced to load.
+
+### Minor (non-blocking)
+
+- §9 says the wrong answer "comes from GPT-2 guessing from the word 'free'". The control shows it is not caused by the instruction, but the cause is an untested attribution. In my round-1 run GPT-2 also says shipping is free with the post removed, while source [1] says return shipping is free. "Probably", or "the sources mention free return shipping", would be exact.

@@ -1,0 +1,134 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [
+   "path.[object SVGAnimatedString] 6432"
+  ],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → ll\n130 ms\ndecode\n580 ms\nexecute_tool search_orders\n235 ms\nch",
+   "runon? b2ff | nTe | a4df | c9bc | e7ea | a5ae | d6be | e7aa | e8fc | a3cc | c6cd | e9bb"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "clipped": [],
+  "minFont": [
+   [
+    "Gantt chart of one request's spans, nest",
+    13.611,
+    "true"
+   ],
+   [
+    "Serving path with metric, log, span and ",
+    13.611,
+    "true"
+   ],
+   [
+    "Cumulative counts of 2000 TTFT samples, ",
+    13.611,
+    "true"
+   ],
+   [
+    "400 traces, head sampling at 5.0%; fille",
+    99,
+    "true"
+   ],
+   [
+    "Pass rates and 95% Wilson intervals for ",
+    13.611,
+    "true"
+   ],
+   [
+    "Share of answers per 50-token bin, basel",
+    13.611,
+    "true"
+   ],
+   [
+    "Each bin's contribution to PSI, alpha 0.",
+    13.611,
+    "true"
+   ],
+   [
+    "Burn rates over three days for an incide",
+    13.611,
+    "true"
+   ]
+  ],
+  "mathScroll": [],
+  "idBreaks": [],
+  "gaps": [],
+  "gapMax": 267,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0,
+  "states": 0
+ },
+ "1280": {
+  "overflowDoc": 0,
+  "wide": [
+   "path.[object SVGAnimatedString] 7133"
+  ],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → ll\n130 ms\ndecode\n580 ms\nexecute_tool search_orders\n235 ms\nch",
+   "runon? b2ff | nTe | a4df | c9bc | e7ea | a5ae | d6be | e7aa | e8fc | a3cc | c6cd | e9bb"
+  ],
+  "process": [],
+  "fontPx": 16,
+  "clipped": [],
+  "minFont": [
+   [
+    "Gantt chart of one request's spans, nest",
+    14,
+    ""
+   ],
+   [
+    "Serving path with metric, log, span and ",
+    14,
+    ""
+   ],
+   [
+    "Cumulative counts of 2000 TTFT samples, ",
+    14,
+    ""
+   ],
+   [
+    "400 traces, head sampling at 5.0%; fille",
+    99,
+    ""
+   ],
+   [
+    "Pass rates and 95% Wilson intervals for ",
+    14,
+    ""
+   ],
+   [
+    "Share of answers per 50-token bin, basel",
+    14,
+    ""
+   ],
+   [
+    "Each bin's contribution to PSI, alpha 0.",
+    14,
+    ""
+   ],
+   [
+    "Burn rates over three days for an incide",
+    14,
+    ""
+   ]
+  ],
+  "mathScroll": [],
+  "idBreaks": [],
+  "gaps": [],
+  "gapMax": 253,
+  "noEffect": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0,
+  "states": 0
+ }
+}

@@ -1,7 +1,7 @@
 """Grouped causal-response losses from PyTorch tensor operations.
 
 Run: python group_losses.py --output grouped-losses.json
-The executable example uses declared token-score fixtures, not generated text.
+The executable example uses declared token-score examples, not generated text.
 """
 import argparse
 import json

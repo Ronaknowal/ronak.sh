@@ -1,0 +1,3 @@
+points per instance: 160
+keys moved when E joins: 20.6%; all moved keys go to E: True
+keys per instance before: {'A': 2465, 'B': 2483, 'C': 2649, 'D': 2403} peak/mean 1.060

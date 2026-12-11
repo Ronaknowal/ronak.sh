@@ -1,0 +1,44 @@
+/* Cost Optimization & TCO Analysis: drawings and labs in the reading flow. */
+.tco-flow .tco-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.tco-flow .tco-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.tco-flow .tco-drawing-box { width: 100%; min-width: 0; }
+.tco-flow .tco-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.tco-flow .tco-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.tco-flow .tco-drawing text.tco-strong { font-weight: 600; }
+
+.tco-flow .tco-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.tco-flow .tco-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.tco-flow .tco-table td, .tco-flow .tco-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.tco-flow .tco-table thead th { color: #bfc2cf; font-weight: 500; }
+.tco-flow .tco-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.tco-flow .tco-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.tco-flow .tco-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.tco-flow .tco-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.tco-flow .tco-cards dd { display: inline; margin: 0; }
+
+.tco-flow .tco-math { overflow-x: auto; max-width: 100%; }
+.tco-flow .tco-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.tco-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.tco-flow .flow-controls .flow-slider { min-width: min(12em, 100%); flex: 1 1 12em; }
+.tco-flow .tco-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.tco-flow .tco-practice details { margin: 0.6em 0; }
+.tco-flow .tco-practice summary { cursor: pointer; color: #f0cd7c; }
+.tco-flow pre { max-width: 100%; }
+.tco-flow .tco-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.tco-flow .tco-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.tco-flow .tco-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; flex: none; }
+.tco-flow .tco-key i.tco-key-line { height: 0.25em; border-radius: 1px; }
+.tco-flow .tco-key i.tco-key-dash { width: 1.1em; height: 0; border-radius: 0; border-top: 2px dashed currentColor; background: transparent; }
+.tco-flow .tco-key i.tco-key-idle { border: 1.5px solid #e4b752; background: repeating-linear-gradient(45deg, #e4b752 0 1.5px, transparent 1.5px 5px); }
+.tco-flow .tco-key i.tco-key-sand { border: 1.5px solid #d9d4c7; background: repeating-linear-gradient(45deg, #d9d4c7 0 1.5px, transparent 1.5px 5px); }
+.tco-flow .tco-key i.tco-key-power { border: 1.5px solid #4fd1d9; background: repeating-linear-gradient(45deg, #4fd1d9 0 2px, #4fd1d933 2px 6px); }
+.tco-flow .tco-key i.tco-key-ring { border: 2px solid #ffffff; border-radius: 50%; background: transparent; }
+.tco-flow .tco-levers td, .tco-flow .tco-levers th { min-width: 7em; }
+.tco-flow .tco-readout-num { white-space: nowrap; }
+.tco-flow .tco-num { white-space: nowrap; }

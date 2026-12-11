@@ -1,0 +1,45 @@
+{
+ "volume": 150000,
+ "rows": [
+  {
+   "mode": "api",
+   "name": "API",
+   "parts": {
+    "api fees": 63000.00000000001
+   },
+   "total": 63000.00000000001,
+   "per_mtok": 0.42000000000000004
+  },
+  {
+   "mode": "on_demand",
+   "name": "rent on demand",
+   "parts": {
+    "GPU rental": 160716.8,
+    "engineering staff": 24282.14285714286
+   },
+   "total": 184998.94285714286,
+   "per_mtok": 1.2333262857142857
+  },
+  {
+   "mode": "committed_3y",
+   "name": "rent, 3-year commitment",
+   "parts": {
+    "GPU rental": 69428.84,
+    "engineering staff": 24282.14285714286
+   },
+   "total": 93710.98285714285,
+   "per_mtok": 0.6247398857142856
+  },
+  {
+   "mode": "buy",
+   "name": "buy, 5-year life",
+   "parts": {
+    "hardware (depreciation)": 21328.266666666666,
+    "power and cooling": 4366.572671999999,
+    "engineering staff": 24282.14285714286
+   },
+   "total": 49976.98219580953,
+   "per_mtok": 0.33317988130539683
+  }
+ ]
+}

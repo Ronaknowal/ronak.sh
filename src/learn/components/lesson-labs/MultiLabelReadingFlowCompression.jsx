@@ -138,9 +138,9 @@ export function ReducedRankSolveFigure() {
       <Matrix values={state.weights} x={704} y={110} labels={['U0', 'U1']} rowColors={featureColors} />
       <Wire from={[542, 172]} to={[704, 172]} label="R solve" />
       <text x={354} y={279}>R W_rank = Z_rank; intercept = [0, 0]</text>
-      <text x={16} y={332}>RRR predictions XW · 4×2</text>
+      <text x={16} y={324}>RRR predictions XW · 4×2</text>
       <Matrix values={state.prediction} x={16} y={365} labels={['U0', 'U1']} />
-      <text x={354} y={332}>Raw-target PCA rank 1 → regression</text>
+      <text x={354} y={324}>Raw-target PCA rank 1 → regression</text>
       <Matrix values={state.rawPcaPrediction} x={354} y={365} labels={['U0', 'U1']} />
       <text x={704} y={332}>Raw Y singular values</text>
       {state.rawSingular.map((value, j) => <g key={j}>
@@ -263,6 +263,47 @@ export function CompressedRecoveryFigure() {
   const point = vector => [174 + vector[0] * 64, 350 - vector[1] * 64];
   const measured = point(state.measurement),
     remainder = point(state.residual);
+  // The residual label sits just beyond the residual tip, away from its own dashed ray.
+  const residualLabel = (() => {
+    const dx = remainder[0] - 174, dy = remainder[1] - 350, length = Math.hypot(dx, dy);
+    if (length < 1) return { x: remainder[0] - 12, y: remainder[1] + 23, anchor: 'end' };
+    const ux = dx / length, uy = dy / length;
+    if (Math.abs(uy) < .3) return { x: remainder[0], y: remainder[1] + 30, anchor: 'middle' };
+    if (Math.abs(ux) < .3) return { x: remainder[0] - 14, y: remainder[1] + (uy > 0 ? 2 : 12), anchor: 'end' };
+    return { x: remainder[0] + ux * 16, y: remainder[1] + uy * 18 + 6 + (uy > .5 ? 10 : 0), anchor: ux < 0 ? 'end' : 'start' };
+  })();
+  // Atom labels take the first spot near their tip that is clear of the z dot and its label,
+  // the residual marker, ray and label, the axes, every atom ray and the labels already placed.
+  const atomLabels = (() => {
+    const segments = [[38, 350, 310, 350], [174, 214, 174, 486], [174, 350, remainder[0], remainder[1]],
+      ...compressedHandDictionary[0].map((_, atom) => [174, 350, ...point(compressedHandDictionary.map(values => values[atom]))])];
+    const boxes = [
+      { x0: measured[0] - 10, x1: measured[0] + 10, y0: measured[1] - 10, y1: measured[1] + 10 },
+      { x0: measured[0] + 11, x1: measured[0] + 25, y0: measured[1] + 6, y1: measured[1] + 28 },
+      { x0: remainder[0] - 8, x1: remainder[0] + 8, y0: remainder[1] - 8, y1: remainder[1] + 8 },
+      residualLabel.anchor === 'end' ? { x0: residualLabel.x - 72, x1: residualLabel.x, y0: residualLabel.y - 16, y1: residualLabel.y + 5 } : residualLabel.anchor === 'middle' ? { x0: residualLabel.x - 36, x1: residualLabel.x + 36, y0: residualLabel.y - 16, y1: residualLabel.y + 5 } : { x0: residualLabel.x, x1: residualLabel.x + 72, y0: residualLabel.y - 16, y1: residualLabel.y + 5 }
+    ];
+    const near = (box, [x1, y1, x2, y2]) => {
+      const steps = 40;
+      for (let k = 0; k <= steps; k += 1) {
+        const x = x1 + (x2 - x1) * k / steps, y = y1 + (y2 - y1) * k / steps;
+        if (x > box.x0 - 3 && x < box.x1 + 3 && y > box.y0 - 3 && y < box.y1 + 3) return true;
+      }
+      return false;
+    };
+    const placed = [];
+    return compressedHandDictionary[0].map((_, atom) => {
+      const end = point(compressedHandDictionary.map(values => values[atom]));
+      const offsets = [[12, -13], [12, 22], [-26, -13], [-26, 22], [16, 6], [-30, 6], [-6, -20], [-6, 34]];
+      const fits = ([dx, dy]) => {
+        const box = { x0: end[0] + dx, x1: end[0] + dx + 13, y0: end[1] + dy - 15, y1: end[1] + dy + 4 };
+        return !segments.some(segment => near(box, segment)) && ![...boxes, ...placed].some(other => box.x1 > other.x0 && box.x0 < other.x1 && box.y1 > other.y0 && box.y0 < other.y1);
+      };
+      const [dx, dy] = offsets.find(fits) || offsets[0];
+      placed.push({ x0: end[0] + dx, x1: end[0] + dx + 13, y0: end[1] + dy - 15, y1: end[1] + dy + 4 });
+      return { x: end[0] + dx, y: end[1] + dy };
+    });
+  })();
   return <MultiLabelFigure
     job="D53"
     description="Three normalized label atoms span two measurement coordinates; actual absolute correlations choose active atoms, a small Gram solve gives coefficients and residual updates"
@@ -273,7 +314,7 @@ export function CompressedRecoveryFigure() {
       title="Two-measurement OMP hand dictionary, actual correlation/active-system trace and restored three-label vector"
     >
       <text x={16} y={30}>Dictionary atoms A amber / B blue / C violet. z and residual are measurement vectors.</text>
-      <text x={16} y={79}>A · measurement rows × label atoms</text>
+      <text x={16} y={72}>A · measurement rows × label atoms</text>
       <Matrix values={compressedHandDictionary} x={16} y={112} labels={['A', 'B', 'C']} />
       <path d="M38,350 H310 M174,214 V486" stroke="#b7a3c1" fill="none" />
       {[-2, -1, 1, 2].map(value => <g key={value}>
@@ -286,11 +327,12 @@ export function CompressedRecoveryFigure() {
       </g>)}
       {compressedHandDictionary[0].map((_, atom) => {
         const end = point(compressedHandDictionary.map(values => values[atom]));
+        const spot = atomLabels[atom];
         return <g key={atom}>
           <path d={`M174,350 L${end[0]},${end[1]}`} stroke={outputColors[atom]} strokeWidth={3} fill="none" />
           <text
-            x={end[0] + 12}
-            y={end[1] - 13}
+            x={spot.x}
+            y={spot.y}
             style={{
               fill: outputColors[atom]
             }}
@@ -309,9 +351,9 @@ export function CompressedRecoveryFigure() {
       />
       <rect x={remainder[0] - 5} y={remainder[1] - 5} width={10} height={10} fill="#ef8ca4" />
       <text
-        x={remainder[0] - 12}
-        y={remainder[1] + 23}
-        textAnchor="end"
+        x={residualLabel.x}
+        y={residualLabel.y}
+        textAnchor={residualLabel.anchor}
         style={{
           fill: '#ef8ca4', paintOrder: 'stroke', stroke: '#050505', strokeWidth: 7, strokeLinejoin: 'round'
         }}
@@ -363,12 +405,11 @@ export function CompressedRecoveryFigure() {
         <text x={390} y={278 + i * 217}>r ← z−A_active c</text>
         <text x={390} y={314 + i * 217}>= [{step.residualAfter.map(value => number(value)).join(', ')}]</text>
       </g>)}
-      <text x={16} y={592}>Restored original label coordinates</text>
+      <text x={16} y={585}>Restored original label coordinates</text>
       <Matrix values={[state.coefficients]} x={16} y={625} labels={['A', 'B', 'C']} />
       <text x={390} y={560}>Residual norm {number(state.residualNorm)} · {state.status}</text>
       <text x={16} y={705}>Unit columns; numerical active-rank check; tolerance 1e−10. A small residual does not prove unique recovery.</text>
     </MultiLabelCanvas>
-    <p>Selected atoms cannot repeat; an exact tie chooses the smaller original index.</p>
     <FlowControls>
       <MultiLabelQuantity
         label="Measurement z0"
@@ -406,8 +447,8 @@ export function CompressedRecoveryFigure() {
         }}
       >Reset measurements</button>
     </FlowControls>
-    <FlowReadout>z=[{number(first)}, {number(second)}] selects [{state.active.map(atom => labelNames[atom]).join(', ') || 'no atoms'}], restoring [{state.coefficients.map(value => number(value)).join(', ')}]. Residual norm is {number(state.residualNorm)}; {state.status}. Gram/right-side values use the original z, while each next selection uses the current residual. The complete Python route also shows the ordinary API and its actual warning/tie behavior.</FlowReadout>
-    <MultiLabelTable caption="Actual active solves for the current hand measurement">
+    {/* The live readout is the table caption, so every field stays within one screen of the table. */}
+    <MultiLabelTable live caption={`z=[${number(first)}, ${number(second)}] selects [${state.active.map(atom => labelNames[atom]).join(', ') || 'no atoms'}], restoring [${state.coefficients.map(value => number(value)).join(', ')}]. Residual norm is ${number(state.residualNorm)}; ${state.status}. Actual active solves for this measurement:`}>
       <thead>
         <tr>
           <th>Step</th>
@@ -440,6 +481,7 @@ export function CompressedRecoveryFigure() {
         </tr>}
       </tbody>
     </MultiLabelTable>
+    <p>Selected atoms cannot repeat; an exact tie chooses the smaller original index. Gram/right-side values use the original z, while each next selection uses the current residual. The complete Python route also shows the ordinary API and its actual warning/tie behavior.</p>
   </MultiLabelFigure>;
 }
 export function SparseOutcomesDenseMeanFigure() {

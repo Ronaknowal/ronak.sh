@@ -1,0 +1,15 @@
+  t  skill    sens.  tokens  result          tried                               breakers site/cloud
+  2  simple   no        300  device served   device:ok                           closed/closed
+  6  hard     no       2000  cloud served    cloud:ok                            closed/closed
+ 14  hard     no       1500  site degraded   cloud:failed site:ok                closed/closed
+ 18  standard yes      6000  site served     site:ok                             closed/closed
+ 22  hard     no        900  site degraded   cloud:failed site:ok                closed/open
+ 26  hard     no       1200  site degraded   cloud:skipped site:ok               closed/open
+ 30  hard     yes       800  site degraded   site:ok                             closed/open
+ 36  hard     no        700  site degraded   cloud:skipped site:ok               closed/open
+ 44  standard yes      9000  - queued        site:failed                         closed/open
+ 48  simple   yes       500  device served   device:ok                           closed/open
+ 55  hard     no       1100  cloud served    cloud:ok                            closed/closed
+ 58  standard no       3000  cloud served    site:failed cloud:ok                open/closed
+ 66  standard yes     12000  - queued        site:skipped                        open/closed
+ 72  hard     no       2500  cloud served    cloud:ok                            open/closed

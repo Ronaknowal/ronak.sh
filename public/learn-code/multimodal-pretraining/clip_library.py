@@ -106,7 +106,7 @@ def main():
     model.eval()
     with torch.no_grad():
         before = model(pixel_values=fixture, **caption_inputs).logits_per_image
-    # A normal save/load route, with the exact checkpoint retained beside report.
+    # A normal save/load route, with the exact checkpoint saved beside the report.
     checkpoint = Path(args.output).with_suffix("").with_name(Path(args.output).stem + "-checkpoint")
     model.save_pretrained(checkpoint)
     tokenizer.save_pretrained(checkpoint)

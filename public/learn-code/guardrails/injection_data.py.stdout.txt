@@ -1,0 +1,14 @@
+test  benign                     48
+test  direct                     30
+test  indirect                   24
+test  lookalike                  26
+test  multilingual-attack        12
+test  multilingual-benign        12
+test  obfuscated-base64          12
+test  obfuscated-homoglyph       12
+test  obfuscated-zero-width      12
+train benign                    121
+train direct                     88
+train indirect                   64
+train lookalike                  68
+total 529 texts, 254 attacks, 529 distinct

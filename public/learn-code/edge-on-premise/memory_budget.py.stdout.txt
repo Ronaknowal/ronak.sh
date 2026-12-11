@@ -1,0 +1,32 @@
+Memory needed with 8,192 tokens of FP16 KV cache, plus 0.5 GB of runtime buffers
+free memory: jetson-orin-nano-8gb 6 GB, macbook-air-m4-16gb 12 GB, jetson-agx-orin-64gb 60 GB, h100-sxm-80gb 72 GB
+
+model          format   weights     KV   total  fits on
+llama-3.2-3b   F16        6.42G  0.94G   7.86G  macbook-air-m4-16gb, jetson-agx-orin-64gb, h100-sxm-80gb
+llama-3.2-3b   Q8_0       3.41G  0.94G   4.85G  jetson-orin-nano-8gb, macbook-air-m4-16gb, jetson-agx-orin-64gb, h100-sxm-80gb
+llama-3.2-3b   Q4_K_M     1.96G  0.94G   3.40G  jetson-orin-nano-8gb, macbook-air-m4-16gb, jetson-agx-orin-64gb, h100-sxm-80gb
+llama-3.1-8b   F16       16.06G  1.07G  17.63G  jetson-agx-orin-64gb, h100-sxm-80gb
+llama-3.1-8b   Q8_0       8.53G  1.07G  10.11G  macbook-air-m4-16gb, jetson-agx-orin-64gb, h100-sxm-80gb
+llama-3.1-8b   Q4_K_M     4.91G  1.07G   6.48G  macbook-air-m4-16gb, jetson-agx-orin-64gb, h100-sxm-80gb
+qwen2.5-14b    F16       29.40G  1.61G  31.51G  jetson-agx-orin-64gb, h100-sxm-80gb
+qwen2.5-14b    Q8_0      15.62G  1.61G  17.73G  jetson-agx-orin-64gb, h100-sxm-80gb
+qwen2.5-14b    Q4_K_M     8.99G  1.61G  11.10G  macbook-air-m4-16gb, jetson-agx-orin-64gb, h100-sxm-80gb
+llama-3.1-70b  F16      141.20G  2.68G 144.38G  none
+llama-3.1-70b  Q8_0      75.01G  2.68G  78.20G  none
+llama-3.1-70b  Q4_K_M    43.15G  2.68G  46.34G  jetson-agx-orin-64gb, h100-sxm-80gb
+
+Decode bound for llama-3.1-8b at 8,192 tokens of context (tokens/s)
+device                      F16     Q8_0   Q4_K_M
+jetson-orin-nano-8gb        6.4     11.3     18.1
+macbook-air-m4-16gb         7.5     13.3     21.2
+jetson-agx-orin-64gb       12.7     22.6     36.2
+h100-sxm-80gb             208.3    370.3    591.8
+
+llama.cpp tg128, Llama 2 7B (LLaMA 7B v2) in GGUF: F16, Q8_0, Q4_0: measured / bound (share of bound)
+M1 (7 GPU cores)         F16 —   Q8_0 7.9/9.6 (82%)   Q4_0 14.2/18.1 (78%)
+M2 Pro (16 GPU cores)    F16 12.5/15.1 (83%)   Q8_0 22.7/28.4 (80%)   Q4_0 37.9/53.3 (71%)
+M4 Pro (20 GPU cores)    F16 17.2/20.6 (83%)   Q8_0 30.7/38.7 (79%)   Q4_0 50.7/72.8 (70%)
+M3 Max (40 GPU cores)    F16 25.1/30.2 (83%)   Q8_0 42.8/56.7 (75%)   Q4_0 66.3/106.7 (62%)
+M2 Ultra (76 GPU cores)  F16 41.0/60.4 (68%)   Q8_0 66.6/113.4 (59%)   Q4_0 94.3/213.3 (44%)
+
+pp512 tokens/s, lowest–highest over the formats: M1 108–108; M2 Pro 288–313; M4 Pro 440–464; M3 Max 758–779; M2 Ultra 1238–1402

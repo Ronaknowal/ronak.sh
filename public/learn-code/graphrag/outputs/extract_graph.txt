@@ -1,0 +1,20 @@
+18 text units -> 17 entities, 17 relationships
+  Alice Moreno  ceo_of        Acme Corp     weight 1  from c01
+  Acme Corp     acquired      Finco         weight 1  from c02
+  Bob Ellis     founded       Finco         weight 1  from c03
+  Finco         acquired      Waystone      weight 1  from c04
+  Dave Okafor   led           Waystone      weight 1  from c04
+  Northbank     lends_to      Finco         weight 1  from c06
+  Carol Hughes  ceo_of        Globex        weight 1  from c07
+  Acme Corp     partners_with Globex        weight 1  from c08
+  Globex        acquired      Helios Labs   weight 1  from c09
+  Ivan Petrov   founded       Helios Labs   weight 1  from c09
+  Helios Labs   supplies      Globex        weight 1  from c10
+  Helios Labs   supplies      Tarn Grid     weight 1  from c10
+  Northbank     lends_to      Globex        weight 1  from c11
+  Ruth Adeyemi  ceo_of        Tarn Grid     weight 1  from c12
+  Tarn Grid     partners_with Globex        weight 1  from c13
+  Kestrel Bank  lends_to      Tarn Grid     weight 1  from c14
+  Mara Lind     founded       Finco Labs    weight 2  from c17,c18
+isolated entities: ['Ledgerline']
+text units with no relationship: ['c05', 'c15', 'c16']

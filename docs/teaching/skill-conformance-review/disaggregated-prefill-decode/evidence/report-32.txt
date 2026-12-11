@@ -1,0 +1,9 @@
+== 390px font 32 (root 32px): docOverflow 0, wide 0, labels 0, fill 0, text 2, process 0, gaps 0 (max 794), noEffect 0, errors 0, sweep 0
+  minFont Time line of one reque:12.6n | Roofline with prefill :12.6n | Two time lines of one :12.6n | Router, prefill pool a:12.6n | Prefill of 4000 tokens:12.6n | Four tenths of a secon:12.6n | 99th-percentile time t:12.6n | State diagram of a KV :12.6n
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ → r that section 5 will need.\n\ndg_common.py\n\nLoading program…\n","runon? tSe | iBa | pSp | rXi | lCo"]
+== 768px font 32 (root 32px): docOverflow 0, wide 0, labels 0, fill 0, text 2, process 0, gaps 0 (max 603), noEffect 0, errors 0, sweep 0
+  minFont Time line of one reque:12.5 | Roofline with prefill :12.5 | Two time lines of one :12.5 | Router, prefill pool a:12.5 | Prefill of 4000 tokens:12.5 | Four tenths of a secon:12.5 | 99th-percentile time t:12.5 | State diagram of a KV :12.5
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ → r that section 5 will need.\n\ndg_common.py\n\nLoading program…\n","runon? tSe | iBa | pSp | rXi | lCo"]
+== 1280px font 32 (root 32px): docOverflow 0, wide 0, labels 0, fill 0, text 2, process 0, gaps 0 (max 622), noEffect 0, errors 0, sweep 0
+  minFont Time line of one reque:13.7 | Roofline with prefill :13.7 | Two time lines of one :13.7 | Router, prefill pool a:13.7 | Prefill of 4000 tokens:13.7 | Four tenths of a secon:13.7 | 99th-percentile time t:13.7 | State diagram of a KV :13.7
+  text: ["/[A-Za-z]_\\{?[a-z0-9]/ → r that section 5 will need.\n\ndg_common.py\n\nLoading program…\n","runon? tSe | iBa | pSp | rXi | lCo"]

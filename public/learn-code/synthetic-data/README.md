@@ -11,13 +11,13 @@ Tokenizers 0.23.2 and SentencePiece 0.2.1. No GPU is required.
 ## Inspect without fitting or generating
 
 - `source-records.json` contains the source identities, split and excluded rows.
-- `candidates.json` retains all 34 actual FLAN outputs, complete prompts and
+- `candidates.json` keeps all 34 actual FLAN outputs, complete prompts and
   token IDs, checkpoint revision, seeds, termination and timing.
-- `selection.json` preserves 32 kept candidates and both rejected candidates.
+- `selection.json` lists the 32 kept candidates and both rejected candidates.
 - `audit.json` contains descriptive source/output inspection. Those notes did
   not select the corpus and are not calibrated factuality scores.
 - `study.json` contains all nine student fits, evaluation histories, counts,
-  parameter hashes and complete distributions for the recorded inspector.
+  parameter hashes and the complete distributions shown in the lesson's inspector.
 - `program-outputs.json` contains the small sampling, verification, corpus,
   library and categorical outputs. These are mechanism examples; the
   categorical population is not a language model.
@@ -26,7 +26,7 @@ Tokenizers 0.23.2 and SentencePiece 0.2.1. No GPU is required.
 The three included `*-seed17.pt` files contain student parameter dictionaries.
 Load only these trusted local files with `torch.load(path, weights_only=True)`
 into `TinyLM(256, context=32, width=32, heads=2, layers=2)`. The complete helper
-`tiny_causal_lm.py` is unchanged from Causal Language Modeling.
+`tiny_causal_lm.py` is the same file as in the Causal Language Modeling lesson.
 
 ## Run the small mechanisms
 
@@ -62,13 +62,13 @@ The tested native loader preserves distinct shared and output-head weights,
 reporting that they cannot be tied under the saved configuration.
 
 Generation creates a new file exclusively. Student training creates a new
-directory exclusively. Pick unused output names; preserve failures and original
+directory exclusively. Pick unused output names, and keep failed runs and earlier
 outputs. To study our already generated corpus with a new fit, pass
-`--candidates candidates.json`; this is optional and does not inspect a frozen
-result. Outputs may differ with different numerical libraries or hardware.
+`--candidates candidates.json`; this is optional and makes a new fit rather than
+reading the saved one. Outputs may differ with different numerical libraries or hardware.
 
 The source text is Lewis Carroll's *Alice's Adventures in Wonderland*.
-`alice-provenance.json` records the Gutenberg source, extraction, hashes and
+`alice-provenance.json` lists the Gutenberg source, extraction, hashes and
 public-domain notice. Keep that provenance with redistributed text. The student
 byte vocabulary differs from the teacher tokenizer; their token counts and
 perplexities should not be interchanged. Three seeds and four related held-out

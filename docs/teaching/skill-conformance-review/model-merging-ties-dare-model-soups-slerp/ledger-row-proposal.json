@@ -1,0 +1,35 @@
+{
+  "revision": 1,
+  "deliveryMode": "full",
+  "record": "docs/teaching/skill-conformance-review/model-merging-ties-dare-model-soups-slerp/review.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-12-10T14:06:21.315858+00:00",
+    "manuscript": "src/learn/data/topics/model-merging.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/ModelMergingFigures.jsx",
+    "files": {
+      "src/learn/data/topics/model-merging.jsx": "73cf72b75635bc036da3bd1f29a91476d1b5f3e944553a4bccf8c90b071f3560",
+      "src/learn/components/lesson-labs/ModelMergingShared.jsx": "9499ee06b628d71e1404f39f78540c3033feae6186aca45e15f6857c63c8de90",
+      "src/learn/components/lesson-labs/ModelMergingFigures.jsx": "7901bcea3284bf84da99c974cedfaabb0e2505909cacff1c1adcc1ff37907721",
+      "src/learn/components/lesson-labs/ModelMergingLabs.jsx": "3098ef6bf7846c8d00744fc8b6cb3031c93f816745166db01beb830f242ad9d4",
+      "src/learn/components/lesson-labs/model-merging-flow.css": "9e0d7cf9bc04f28dd69714fb99492e11daeedc21ea1550a73ec490f624c71615",
+      "src/learn/data/model-merging-results.js": "2caea96584f452263bfe9c91ddeddd5bc13a1d7aa95579089d133325e89d80bb",
+      "public/learn-code/model-merging/README.md": "6de517d12f1645d5ca0b3133d207122f5d10176688307dc4498aa5de1289375e",
+      "public/learn-code/model-merging/check_lineage.py": "970aecfeb1eb59e0f115b6f8503f7db41e0cf94a914e9825c02d275ffa0a8e62",
+      "public/learn-code/model-merging/data-provenance.md": "3ab1f6e883122327c6cc59108cd5a890c8f9c1da8eaf320974871fb2597a7871",
+      "public/learn-code/model-merging/digits_tasks.py": "ed03d1184a8d93adaf0d9ea48ee80f8ba9e086cbb0b150a7dc63be57e1f05d7d",
+      "public/learn-code/model-merging/gpt2_merge.py": "0acb73c8b7bf0c6c5e20ea20a1d14b53926f225c8b5ff115d350fb659b6b4c89",
+      "public/learn-code/model-merging/lora_merge.py": "fd2db2c462bebfd57b7173cae3be8565f0c9b4b73d70f09f47808775f0d12671",
+      "public/learn-code/model-merging/make_twins.py": "ff03225ef49092a16515b08f0fedd51b53b9866b9e3ffec10d689af89b580640",
+      "public/learn-code/model-merging/merge-results.json": "ae9df9bee43dd924d71b6b11f038bc1d1ccdbc29c086f35929979b9acf14146f",
+      "public/learn-code/model-merging/merge_study.py": "06f03136d1965a14232fcf7bac6f76b60c46cd881024d93519a9db6575dd1e7d",
+      "public/learn-code/model-merging/merging.py": "27e2ca27f463180f083e6b2d1128aac0b43f81a49375f3de566643db3e505760",
+      "public/learn-code/model-merging/requirements.txt": "e87685629efe0f9244de09a7a683a9920729c83436d950a8de6cb9d2f401d882",
+      "public/learn-code/model-merging/ties-config.yml": "b5abf4523238df566d811afd2d896aa5fe58e5eab863937df772853f7a706654"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Independent closure review of the rewrite against review.md (findings 1-13, diagram gaps 1-7, minors 1-8)."
+}

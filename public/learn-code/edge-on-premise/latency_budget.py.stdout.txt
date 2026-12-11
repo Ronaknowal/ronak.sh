@@ -1,0 +1,11 @@
+time to first token in ms (edge | cloud at each round-trip time)
+ prompt     edge     RTT 10    RTT 40   RTT 150   RTT 600  edge wins above
+     50      136         31        61       171       621           114 ms
+    100      249         33        63       173       623           227 ms
+    250      590         37        67       177       627           564 ms
+    500     1159         44        74       184       634          1125 ms
+   1000     2296         57        87       197       647          2249 ms
+   2000     4570         84       114       224       674          4495 ms
+   4000     9117        139       169       279       729          8988 ms
+
+cloud prefill per 1,000 prompt tokens: 27.2 ms; edge: 2274 ms

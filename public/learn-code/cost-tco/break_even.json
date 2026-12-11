@@ -1,0 +1,73 @@
+{
+ "api_per_mtok": 0.42000000000000004,
+ "capacity": 38671.02,
+ "staff": 24282.14285714286,
+ "benchmark_capacity": 64451.7,
+ "tax": [
+  {
+   "u": 0.2,
+   "on_demand": 3.1170007928417713,
+   "capacity_block": 2.7045531770302413,
+   "committed_3y": 1.3465284856722164,
+   "buy": 0.4983351746087897
+  },
+  {
+   "u": 0.4,
+   "on_demand": 1.5585003964208857,
+   "capacity_block": 1.3522765885151207,
+   "committed_3y": 0.6732642428361082,
+   "buy": 0.24916758730439484
+  },
+  {
+   "u": 0.6,
+   "on_demand": 1.0390002642805904,
+   "capacity_block": 0.9015177256767472,
+   "committed_3y": 0.44884282855740554,
+   "buy": 0.16611172486959658
+  },
+  {
+   "u": 0.8,
+   "on_demand": 0.7792501982104428,
+   "capacity_block": 0.6761382942575603,
+   "committed_3y": 0.3366321214180541,
+   "buy": 0.12458379365219742
+  },
+  {
+   "u": 1.0,
+   "on_demand": 0.6234001585683543,
+   "capacity_block": 0.5409106354060483,
+   "committed_3y": 0.2693056971344433,
+   "buy": 0.09966703492175795
+  }
+ ],
+ "options": {
+  "on_demand": {
+   "node_monthly": 40179.2,
+   "full": null,
+   "full_always": null,
+   "compute_only": null,
+   "compute_only_always": null
+  },
+  "capacity_block": {
+   "node_monthly": 34862.61,
+   "full": null,
+   "full_always": null,
+   "compute_only": null,
+   "compute_only_always": null
+  },
+  "committed_3y": {
+   "node_monthly": 17357.21,
+   "full": null,
+   "full_always": null,
+   "compute_only": null,
+   "compute_only_always": null
+  },
+  "buy": {
+   "node_monthly": 6423.709834666666,
+   "full": 103698.26752653059,
+   "full_always": 118992.81475192744,
+   "compute_only": 15294.547225396824,
+   "compute_only_always": 15294.547225396824
+  }
+ }
+}

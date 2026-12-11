@@ -1,0 +1,7 @@
+wrote 1200 rows to workload.csv
+train: 600 rows, small model right on 67.0%, large model right on 88.2%
+test : 600 rows, small model right on 67.2%, large model right on 89.7%
+  chat        493 rows  small 72.0%  large 89.9%
+  extraction  306 rows  small 74.2%  large 91.8%
+  code        230 rows  small 60.9%  large 87.0%
+  reasoning   171 rows  small 48.5%  large 83.6%

@@ -1,4 +1,4 @@
-"""Run each frozen study stage once and conserve only verified prior outputs.
+"""Run each pre-registered study stage once and reuse only verified saved outputs.
 
 python -B trl_dpo.py --prepare-only --selection selection.json
 python -B dpo_study.py --freeze

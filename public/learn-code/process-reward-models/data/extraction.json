@@ -1,7 +1,7 @@
 {
   "sources": {
     "train": {
-      "path": "docs/teaching/llm-architecture-training/process-reward-models-prm-vs-outcome-reward-models-orm/research/primary/prm800k-phase2_train.jsonl.prefix",
+      "path": "phase2_train.jsonl.prefix",
       "sha256": "08f6e0728ac42b417293613d033f92092f806b369e6398a7e1a0abc12435ec07",
       "bytes": 2093513,
       "counts": {
@@ -17,7 +17,7 @@
       "eligible_problems": 388
     },
     "test": {
-      "path": "docs/teaching/llm-architecture-training/process-reward-models-prm-vs-outcome-reward-models-orm/research/primary/prm800k-phase2_test.jsonl.prefix",
+      "path": "phase2_test.jsonl.prefix",
       "sha256": "143b6e1e495f1b6ec836099f264ff5b6e35e8bc7070b2b1474f9ed992ddd1244",
       "bytes": 2096959,
       "counts": {
@@ -243,7 +243,7 @@
       ]
     }
   },
-  "source_sha256": "3d85a9a271ce72974a039d1d35202de1ae7c2ed9bfda51480c9f44ba12812ba9",
+  "source_sha256": "f2b5e8986ec83286035b480f3876d4373f12f66c2e5c0b6da85a91b62c63eabf",
   "fitted_models": 0,
   "selected_files": {
     "train": {

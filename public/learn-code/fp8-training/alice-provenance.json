@@ -11,5 +11,5 @@
     "alice-train.txt": "93a207cd30b9e898896ede017e83dd1dd61056a24edbdafc8a5a81d2113514ed",
     "alice-heldout.txt": "80b2a646a8645f3913838ccca8289c824159ed5db2c5ab427ed0600d640878db"
   },
-  "distributed_line_endings": "LF. Both files hash to the values above, the same text used in the recorded CPU experiment."
+  "distributed_line_endings": "LF. Both files hash to the values above, the same text the CPU experiment read."
 }

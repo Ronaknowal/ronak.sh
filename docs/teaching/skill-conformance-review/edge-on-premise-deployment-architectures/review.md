@@ -87,3 +87,111 @@ Keep after correction: the four forcing functions (sovereignty, latency, offline
 Evidence in this folder: `feasibility-heatmap-green-390.png` (green scale; 7B on mid-range phone scored 0 while the text says it runs).
 
 Scratch: `scratchpad/review/inf4/edge/` (`code/run-*.py` outputs, `pass/`, `pass16/`).
+
+## Corrections
+
+Full rewrite, 2026-12-09, by the topic author. New lesson sources: `src/learn/data/topics/edge-on-premise.jsx` (entry, same route id, title and manifest mapping), `src/learn/components/lesson-labs/EdgeOnPremShared.jsx`, `EdgeOnPremDrawings.jsx`, `EdgeOnPremLabs.jsx`, `edge-on-premise.css`, `src/learn/data/edge-on-premise-models.js`, `src/learn/data/edge-on-premise-data.js` (generated from the programmes' JSON) and the bundle `public/learn-code/edge-on-premise/` (8 programmes, 1 command sketch, README, data-provenance, saved stdout). Old section anchors (`1-why-it-exists` … `11-self-check-exercises`) are kept as aliases.
+
+### Material findings
+
+1. **Printed outputs do not reproduce.** Every number on the page now comes from a programme that was run here (Python 3.12.8, offline, HF_HUB_OFFLINE=1) and whose stdout is shown verbatim. The 4c sizing calculator, 4b selector and old exercises are gone. Cluster sizing (section 11) keeps the method with the recomputed example (10 QPS × 4,000 tokens / (1,800 × 0.7) = 31.7 → 32 GPUs), states that the per-GPU rate must be benchmarked, and links Inference Cost Economics, Queueing Theory and TCO for the rest. KV arithmetic is `2·L·H_kv·d_h·s` with the factor 2 named as K and V. The "All five implementations … embedded verbatim" sentence is removed.
+2. **Arithmetic in prose and solutions.** Fleet example: 1,000,000 phones × 20 tok/s = 20 million tok/s (section 10). Fibre: c/1.47 ≈ 4.9 µs/km, ~5 ms one way per 1,000 km (section 1). The old exercises 3 and 5 are replaced; no self-correction text remains.
+3. **False legal, hardware and software statements.** HIPAA: cloud processing permitted under a BAA, citing HHS's cloud guidance; GDPR Chapter V transfer mechanisms and the 10 July 2023 DPF adequacy decision; SOC 2 described as an auditor's report; FedRAMP as an authorisation of cloud services; decision table rewritten without "BAA not required". MLX: CPU or GPU only, per its unified-memory docs; Core ML is the Neural Engine route. "Llama 3.1 13B" removed (models used: Llama 3.2 3B, Llama 3.1 8B/70B, Qwen2.5 14B, configs cited). 70B: 141 GB in BF16 needs two 80 GB GPUs before any KV cache (section 11); no L40S claim. M5 date, "Snapdragon 8 Gen 4", "Gaudi 3 edge", Dell/HPE/Outposts/LM Studio/Ollama-MLX marketing figures, the INT8/INT4/INT2 retention table, 98.1% MMLU-Pro, "instruction-following loses more", "one MLOps engineer per 8–16 nodes" and "voice under 150 ms" are all removed rather than restated. NIST AI RMF cited as voluntary, with AI 600-1 (26 July 2024) from NIST's page.
+4. **Figures contradicting the text / invented measurements.** The hand-entered TTFT plot and the feasibility heatmap are removed. Quantitative figures are now either analytic with stated assumptions (fit lab, latency lab), real published measurements with source (speed lab: llama.cpp discussion 4167), real model weights (Q4_0 blocks from GPT-2), or outputs of seeded/scripted programmes (router trace, offline buffer, rollout), each labelled as such. The routing stepper is replaced by a drawing of `router.py`'s actual trace; offline requests fall back or are queued exactly as the code does.
+5. **Raw TeX.** All formulas are KaTeX `MathBlock`/`InlineMath`; long formulas are split into separate blocks (weights and KV; cloud and edge TTFT).
+6. **Foundational drawings missing.** See the diagram gaps below.
+7. **Practice answers on the page.** Seven new tasks with hints and worked solutions in disclosures, numbers and settings not reachable from the body or labs (checked by `scratchpad/fix-edge/lab_states.mjs` over every lab state plus a rendered-text scan); task 4 is an implementation task (breaker variant) with an exact trace to reproduce; task 7 is an open diagnosis with criteria.
+8. **Page overflow at 390/32.** No display equation is wider than the column; verified in the browser pass below.
+9. **Text below 12 px.** All drawing text is 14 drawing units with narrow compositions so it renders ≥ 12 CSS px at 390/32; no inline fixed font sizes.
+10. **Unnamed code blocks.** Every block uses `RemoteCodeBlock` with a learner-facing file name.
+11. **Process language.** Removed; reference dates appear once in the references section.
+12. **Colour.** No green. Tiers: device cyan, site amber, cloud violet in every drawing; memory parts blue/rose/grey; formats violet/blue/cyan; failures rose with a cross, hatch or dash as a second cue.
+
+### Diagram and illustration gaps
+
+1. Tiers and routing path: `EpTiers` at the start of section 2 (boxes, LAN/WAN latencies, dashed site boundary, a sensitive path and a cloud path).
+2. Memory map: `EpFitLab` (bar of weights + KV + runtime against four devices' free memory; controls model, format, KV tokens).
+3. Latency budget: `EpLatencyLab` (two stacked bars, network/queue/prefill, edge-total line, crossover RTT in the readout; controls RTT and prompt length).
+4. Quantization error: `EpQuantBlocks` (two real GPT-2 blocks on the 16-level Q4_0 grid, typical and outlier), plus `EpSpeedLab` for why bits matter to decode speed.
+5. Fleet rollout: `EpRollout` (staircase target vs actual share and fleet error rate, better and worse model, gates).
+6. Offline buffer and sync: `EpOfflineTimeline` (online windows, buffer level, limit, cumulative drops).
+Added: `EpRouterTrace` (circuit breakers through an outage) and `EpAirGap` (signed bundle across an air gap).
+
+### Minor findings
+
+1. Tier sizes are now stated once (device ~3B at 4 bits; site 8B–70B depending on memory) and follow from the fit lab.
+2. "INT2 recovers 8×" removed; Apple's 2-bit on-device model cited instead.
+3. TensorRT: engines tied to the device type by default; hardware-compatibility levels (Ampere-plus) trade speed, per NVIDIA's engine-compatibility page.
+4. GCP Distributed Cloud / Anthos paragraph removed with the vendor survey.
+5. H100 cost figures removed; costs are routed to the TCO and inference-cost lessons.
+
+### Removed on purpose
+
+The vendor survey (Dell, HPE, AWS Outposts, Azure Local, GCP Distributed Cloud, LM Studio, Ollama, Qualcomm AI Hub figures): unverifiable or marketing numbers, and dated quickly; the runtime table keeps the technical distinctions. The four forcing functions, tier model, latency inequality (now with measured edge rate), fallback router with circuit breaking, offline buffering and sync, thermal throttling, pinned stacks, fleet rollout heterogeneity and "regional is not sovereign" are kept, each rewritten and corrected.
+
+### Author checks (2026-12-09/10)
+
+Build `dist-fix-edge` on port 7175 (stopped, dist deleted). `evidence/browser-checks.json` (from `evidence/check.cjs`): 390, 768 and 1280 px with 16 px and a real 32 px default font (Edge profile); no page overflow, no clipped text, no raw TeX or literal undefined/NaN, smallest drawing label 13.4 px, no label/stroke/fill collisions in any drawing; every lab state swept (fit 96, speed 5, latency 136 with prompt sampled every 250 tokens); largest control-to-target gap 819 px at 390/32; no console errors. Practice leak check `evidence/leak.py` against rendered body, programmes and all lab states (`lab_states.mjs`): only coincidental shared numbers remain ("16.0" inside "16.06 GB"; "35 ms" as an unrelated lab total), no reachable task. `node scripts/find-jsx-comma-text.mjs` clean on all changed files. Screenshots `evidence/tiers-390-32.png`, `evidence/quant-blocks-1280.png`. Programmes run offline with Python 3.12.8 (GPT-2 from the local Hugging Face cache, no downloads); llama.cpp is not installed here, so `llama_cpp_route.sh` is labelled as an unrun sketch. One build failed while another author's `multi-region-global.jsx` was mid-edit; the rebuild after it parsed passed.
+
+
+## Closure (round 1, 2026-12-10)
+
+Independent closure reviewer. Server http://localhost:4796 (dist-review241, build started 03:47:39 on 2026-12-10). Every topic source (entry jsx, four lab/drawing/CSS files, two data modules, the 26 bundle files) was last changed on 2026-12-09, before the build; the served bundle is byte-identical to `public/learn-code/edge-on-premise/`; the served chunk `edge-on-premise-BFeKBTSc.js` and the bundle contain no local paths. The 33 SHA-256 hashes in `ledger-row-proposal.json` recompute from raw bytes; revision 1, no `previousRevisions`.
+
+**Verdict: not accepted. Three blocking defects (below); everything else is closed.**
+
+### Blocking
+
+1. **Display equations scroll sideways (finding 8 / caller check).** On a direct load at 390 px with a 32 px font, six of the seven `.lesson-math-display` blocks scroll inside their box: KV memory 379/350, decode bound 716/350, cloud TTFT 443/350, edge TTFT 418/350, crossover 364/350, GPU count 392/350 (scrollWidth/clientWidth). At 768/32 the decode bound still scrolls (716/691). The page itself does not overflow (0 px), so the Corrections' "no display equation is wider than the column" is not true; the author's `check.cjs` measured only the outer `.ep-math` wrapper, which never scrolls because the inner display does. 1280 (16 and 32 px) is clean. Required: recompose these displays (short symbols such as r for tokens per second and b for bytes per token defined in prose, `aligned` line breaks, splitting the fractions) so that no `.lesson-math-display` has scrollWidth > clientWidth at 390/32 and 768/32, and measure the inner element.
+2. **Inline code identifiers break inside the token.** Rendered breaks: `-|-offline` (390, 768 and 1280 at 32 px), `--|metrics` (1280/32), `--|port` (390/32), `llama-|bench` (390/32 twice, 768/32). Required: keep short inline code unbroken in this lesson (for example `.ep-flow :not(pre) > code { white-space: nowrap; }`, checking that nothing then overflows at 390/32).
+3. **Left/right wording for a stacked drawing.** The air-gap caption says "The left column runs where the model is built; the right column runs on the isolated site", but the narrow composition used at 390/32 stacks the build side above the site side. Required: wording true at every width (for example "The build side ... the site side ...").
+
+### Minor (not blocking)
+
+- Code-block file-name headers of the shared `RemoteCodeBlock` break mid-name at 390/32 (`block_quant.py.std|out.txt`, `onnx_runtime_brid|ge.py`, `offline_buffer.py.stdout.tx|t`); shared component, known follow-up.
+- Practice 4 worked solution: "Compared with the original" is a process word; say "Compared with the breaker in router.py".
+- Air-gap narrow drawing: the vertical arrow (x = 180) passes about 2 px to the right of "media" in "air gap: removable media"; move the label left or the arrow right so they do not touch.
+- `data-provenance.md` calls the H100's 8 GB "memory kept for the operating system", while the lesson calls it "10% ... for the engine's own use"; use one description.
+- Practice 6: "about twice the requests per day" understates the two-day case (z = 3 in two days needs 2.8 times the requests, in three days 1.9 times); say "two to three times".
+
+### What was checked
+
+- **Programmes, offline (Python 3.12.8, HF_HUB_OFFLINE=1, copies in scratch so public files were not touched):** `memory_budget`, `latency_budget`, `router`, `air_gap_bundle`, `offline_buffer`, `fleet_rollout` reproduce their saved stdout byte for byte (after CRLF and console-encoding normalisation), and `router_trace.json`, `offline_buffer.json`, `fleet_rollout.json` are identical. GPT-2 was already in the local cache, so `block_quant.py` was rerun: identical output (perplexity 23.810 / 24.052 / 728.135 / 26.368, bytes, 12 and 5 codes used) and identical `quant_blocks.json`. `onnx_runtime_bridge.py` rerun (onnxruntime 1.20.1): logit gap 1.8e-04, every file size and perplexity identical (652.2/163.5/164.2/235.3/365.6 MB; 23.810/261.931/202.828/859.501/26.167); timings differ on this run (fp32 19.97 ms, int4 4.55 ms, int4-head32 9.09 ms), as the lesson says they will; the int4 speed-up (4.4x here, 4.2x saved) and the doubling with an FP32 head hold.
+- **Memory fit:** weights N b / 8, KV 2 L H_kv d_h s per token, plus 0.5 GB runtime; the 0.5 GB and the OS reserves (2/4/4 GB, 10% of the H100) are labelled planning assumptions in text and provenance. Body figures recomputed: 131,072 B/token, 1.07 GB at 8k, 6.48 GB total, 16.06 GB F16, 17.2 GB at 128k, 43.15 / 141.2 GB for 70B; model shapes and embedding sizes (128256 x 4096 etc.) check against the configs.
+- **Decode bound:** bandwidth / (weights without untied input embedding + KV so far); 5.66 GB/token gives 21.2 / 36.2 / 592 tok/s. The five llama.cpp rows (M1, M2 Pro, M4 Pro, M3 Max, M2 Ultra: bandwidth, pp512 and tg128 for F16/Q8_0/Q4_0) match discussion 4167 exactly (fetched 2026-12-10); shares 83/79/70% (M4 Pro), 44% (M2 Ultra Q4_0), ratios 2.95 and 0.95 recompute.
+- **GGUF blocks:** Q8_0 (d = amax/127, round half away, 34 B/32) and Q4_0 (d = signed max / -8, codes min(15, x/d + 8.5) truncated, low/high nibble j and j+16, 18 B/32) match ggml's reference quantizers; quantize README gives 8.5008 / 4.8944 / 16.0005 bpw for Llama 3.1 8B (fetched). Q4_0 output layer at higher precision in llama.cpp files: correct.
+- **ONNX Runtime claims** (dynamic quantization computes activation scales on the fly; MatMul4BitsQuantizer block-wise, symmetric int4, MatMulNBits; RTN/GPTQ/HQQ) match the current quantization page.
+- **Runtimes table:** MLX CPU/GPU per operation via stream, no Neural Engine (unified-memory page); TensorRT engines tied to the device type by default, Ampere-plus and same-compute-capability levels at some cost (engine-compatibility page); llama.cpp, MLC, Core ML and ExecuTorch rows are accurate.
+- **Legal:** HHS 2016 cloud guidance (cloud provider is a business associate, usable under a BAA; confirmed via search, page itself returned 403); GDPR Chapter V Arts 44-49; DPF adequacy 10 July 2023 (EC press-release page returned no text; date is the known decision date); SOC 2 as an attestation and FedRAMP as an authorisation are correct; NIST AI RMF voluntary (NIST page) and AI 600-1 released 26 July 2024 (search). Practice 7's answer (remote access is a transfer, Art. 9 special category, BAA per service) is sound.
+- **Latency and routing:** latency formulas, the 451 / 114 / 2,249 ms crossovers and practice 3 (745.2, 583.5, 58.5, 721.7 ms, 556 ms per 100 tokens) recompute; the lab's JS (`edge-on-premise-models.js`) uses the same constants as `latency_budget.py`. Router narrative and drawing match `router.py`'s trace (rings, crosses, breaker bars 22-55 s cloud, 58 s on site, queues at 44 and 66 s; no sensitive request reaches the cloud). Practice 4 was implemented from its spec and gives exactly the stated result column, half-open after 55 s and the site breaker opening at 66 s.
+- **Air gap / offline / rollout:** bundle checks, 34 offline hours, drops from hour 38, 505 + 250 = 755 of 5,040 (15%), rollout z values and shares match the outputs. Practice 5 simulated: first drop hour 96, 7,280 dropped by day 30 (4.6%), 60,000 buffer first drops about day 197, 2,640/h removes all drops.
+- **llama_cpp_route.sh:** labelled unrun in the file, the text and the references; `-m`, `-c`, `-np`, `--host`, `--port`, `--metrics`, `--offline`, `llama-quantize ... Q4_K_M`, `llama-bench -p 512 -n 128` and `convert_hf_to_gguf.py --outtype --outfile` all exist in the current READMEs; with `-np 4` set explicitly the unified KV buffer is off by default, so "4,096 each" holds.
+- **Practice:** all seven answers recomputed (1: 6.41 + 4.30 + 0.5 = 11.21 GB, 34.5 / 24.2 / 27.1 / 54.3 tok/s; 2: 16.0 bound, 76% and 47%; 6: z = 1.27/day, 5.60 days). Leak scan of every number in the practice section against the pre-practice body, the references, all 741 lab states (fit 96, speed 5, latency 640 at every 50-token step) and every bundle file: only coincidences (197.1 tok/s, 23.5 tok/s, inputs like 128 or 8,000); no answer or setup reachable. No presets or graded gates.
+- **Browser (Edge, real 32 px default font at 390/768/1280, and 1280 at 16 px):** no page overflow on direct load; tables fit (card layout at 390); no console errors; author's label checker rerun independently on every lab state (latency at every 50-token step at 390): smallest label 13.4 px, no overlaps, no strokes or fills over labels, nothing outside its drawing. Control gaps measured per control after operating it, to the nearest edge of every element it changed: largest 819 px at 390/32 (fit-lab KV slider to the drawing; under 844), 448 at 768/32 and 1280/32, 159 at 1280/16. Drawings looked at in screenshots at all four settings: tiers, fit, speed, quant blocks, latency, router, air gap, offline, rollout render correctly and are styled at 1280/16; no green (online band is dark cyan). CSS braces balanced (32/32); `find-jsx-comma-text.mjs` clean; no JSX line-break run-ons; process-word grep only the item above.
+
+Evidence and scripts: `scratchpad/closure/edge/` (`out/` reruns, `p4p5.py`, `pass.cjs` and `shots/pass-*.json` with screenshots, `check50.cjs`).
+
+### Corrections after closure round 1 (2026-12-10)
+
+1. **Display equations.** Recomposed with short symbols defined in the prose and `aligned` line breaks: KV memory split after 2TL; decode bound now r ≤ B/m (r tokens per second, m bytes read per token, defined before it); cloud and edge TTFT split after the queue term, the edge rate written r_e; the crossover on three lines; the GPU count as G = ⌈QT/(Ru)⌉ with G, Q, T, R and u defined in the sentence after it. The check now measures the inner `.lesson-math-display`, `.katex-display` and `.katex` elements (scrollWidth against clientWidth) at 390/32, 768/32, 390/16, 768/16, 1280/32 and 1280/16.
+2. **Inline code.** `.ep-flow :not(pre) > code` is `white-space: nowrap`. The six identifiers that are too long for a 390/32 line use a `LongCode` element that breaks only at `<wbr>` part boundaries (`llamacpp_|apple_|measurements|.json`, `onnx_|runtime_|bridge.py|.stdout.txt`, `MatMul4Bits|Quantizer`, `quantize_|dynamic`, `llama_cpp_|route.sh`, `memory_|budget.py`). Character-level check: every other inline code element renders on one line, every LongCode text part renders on one line, and no code fragment extends past the column, at all six settings.
+3. **Air-gap caption.** It now reads "The build side … the site side …", which holds whether the drawing is side by side or stacked.
+
+Minors: practice 4 now says "Compared with the breaker in router.py"; in the narrow air-gap drawing the label is two lines starting at x = 18 ("air gap:" / "removable media"), well clear of the arrow at x = 180; data-provenance.md now describes the reserves the way the lesson does (2/4/4 GB kept by the operating system and other programs, 8 GB = 10% of the H100 for the engine's own use); practice 6 says "two to three times the requests per day". The shared `RemoteCodeBlock` file-name header breaks remain a shared-component follow-up.
+
+
+## Closure recheck (round 2, 2026-12-10)
+
+Same independent reviewer. Server http://localhost:4796, dist-review243 (build started 04:32:20); the changed sources (topic jsx 04:23, drawings, CSS and data-provenance.md 04:16) are older than the build, and the served chunk `edge-on-premise-CMqLy53_.js` carries the new air-gap caption. All 33 SHA-256 hashes in `ledger-row-proposal.json` recompute from raw bytes.
+
+**Verdict: ACCEPT.** All three round-1 blockers and all four lesson minors are closed; no regressions found.
+
+1. **Display equations: closed.** I measured `.ep-math`, `.lesson-math-display`, `.katex-display` and every `.katex` (scrollWidth against clientWidth, and right edge against the `.ep-flow` column) on a direct load: none scroll or extend past the column at 390/32, 768/32, 1280/32 or 1280/16 (each display 350/350 at 390, 691/691 at 768). Screenshots at 390/32 (`shots2/math-all-390.png`) show all seven legible, with the aligned breaks reading naturally. The new symbols (r, m, r_e, G, Q, T, R, u) are each defined in the adjacent prose; the KV formula 2TL × H_kv d_h s is the same quantity as before.
+2. **Inline code: closed.** Character-level check of all 29 inline `code` elements at the same four settings: every plain one renders on a single line, every `LongCode` part renders on a single line (breaks fall only at the `<wbr>` boundaries), and no code element extends past the column. No mid-token code breaks remain (`--offline`, `--metrics`, `--port`, `llama-bench` all whole).
+3. **Air-gap caption: closed.** It reads "The build side ... the site side ...", true for both compositions.
+
+Minors: practice 4 now says "Compared with the breaker in router.py"; the narrow air-gap label is two lines clear of the arrow (zoomed screenshot); data-provenance.md describes the reserves as the lesson does; practice 6 says "two to three times". The only remaining word breaks at 390/32 are the shared `RemoteCodeBlock` file-name headers (shared follow-up, not blocking) and ordinary hyphen breaks in captions.
+
+Regressions: no page overflow, no sideways scrollers, no console errors at the four settings; label checker on every lab state at 390/32 (fit 96, speed 5, latency 640 at every 50-token step): smallest label 13.6 px, no overlaps, strokes or fills over labels; control gaps unchanged (819 px at 390/32, 448 at 768/32 and 1280/32, 159 at 1280/16); CSS braces balanced (34/34). Leak scan of the practice numbers against the new body, all 741 lab states and the bundle: the same coincidences as round 1 and no reachable answer; the only process-word hit is the `original` variable inside `block_quant.py`, a code identifier.
+
+Evidence: `scratchpad/closure/edge/` (`pass2.cjs`, `shots2/`, `mathshot.cjs`, `check50.cjs`).

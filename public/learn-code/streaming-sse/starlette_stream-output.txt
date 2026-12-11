@@ -1,0 +1,28 @@
+Python 3.12.8, Starlette 1.6.0, uvicorn 0.52.4, httpx 0.28.1
+
+1. the first bytes uvicorn sends
+   b'HTTP/1.1 200 OK'
+   b'date: Wed, 09 Dec 2026 00:29:07 GMT'
+   b'server: uvicorn'
+   b'cache-control: no-cache'
+   b'x-accel-buffering: no'
+   b'content-type: text/event-stream; charset=utf-8'
+   b'transfer-encoding: chunked'
+   b''
+   b'21'
+   b'id: 1\ndata: {"delta": "Stream"}\n\n'
+   b'1e'
+   b'id: 2\ndata: {"delta": "ing"}\n\n'
+   b''
+
+2. read with httpx, timed at the client
+   status 200 text/event-stream; charset=utf-8 | transfer-encoding: chunked
+   17 events; TTFT 321 ms; median gap 50.1 ms, largest 74.6 ms
+
+3. leave after 3 events
+   ASGI spec_version 2.3
+   generator stopped after token 3: CancelledError, 1 ms after the client left
+
+4. GZipMiddleware with Accept-Encoding: gzip
+   /report: content-type application/json, content-encoding gzip
+   /stream: content-type text/event-stream; charset=utf-8, content-encoding None

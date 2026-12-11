@@ -1,0 +1,72 @@
+
+Who is the CEO of Tarn Grid?  [stop when answered, at most 4 steps]
+  1. 'CEO of Tarn Grid'           -> c12 correct   Ruth Adeyemi
+  answers ['Ruth Adeyemi']  answered True  kept ['c12'] (15 words); graded 15 words
+
+Who is the CEO of Tarn Grid?  [use every step, at most 4 steps]
+  1. 'CEO of Tarn Grid'           -> c12 correct   Ruth Adeyemi
+  2. 'CEO of Tarn Grid'           -> c13 incorrect 
+  3. 'CEO of Tarn Grid'           -> c14 incorrect 
+  4. 'CEO of Tarn Grid'           -> c10 incorrect 
+  answers ['Ruth Adeyemi']  answered True  kept ['c12'] (15 words); graded 43 words
+
+Who is the CEO of Tarn Grid?  [stop when answered, entity not checked, at most 4 steps]
+  1. 'CEO of Tarn Grid'           -> c12 correct   Ruth Adeyemi
+  answers ['Ruth Adeyemi']  answered True  kept ['c12'] (15 words); graded 15 words
+
+Who founded the company that Acme Corp acquired?  [stop when answered, at most 4 steps]
+  1. 'Acme Corp acquired'         -> c02 correct   Finco
+  2. 'founded Finco'              -> c17 incorrect 
+  3. 'founded Finco'              -> c18 incorrect 
+  4. 'founded Finco'              -> c03 correct   Bob Ellis
+  answers ['Finco', 'Bob Ellis']  answered True  kept ['c02', 'c03'] (28 words); graded 53 words
+
+Who founded the company that Acme Corp acquired?  [use every step, at most 4 steps]
+  1. 'Acme Corp acquired'         -> c02 correct   Finco
+  2. 'founded Finco'              -> c17 incorrect 
+  3. 'founded Finco'              -> c18 incorrect 
+  4. 'founded Finco'              -> c03 correct   Bob Ellis
+  answers ['Finco', 'Bob Ellis']  answered True  kept ['c02', 'c03'] (28 words); graded 53 words
+
+Who founded the company that Acme Corp acquired?  [stop when answered, entity not checked, at most 4 steps]
+  1. 'Acme Corp acquired'         -> c02 correct   Finco
+  2. 'founded Finco'              -> c17 correct   Mara Lind
+  answers ['Finco', 'Mara Lind']  answered True  kept ['c02', 'c17'] (27 words); graded 27 words
+
+Which bank lends to the company that acquired Helios Labs?  [stop when answered, at most 4 steps]
+  1. 'acquired Helios Labs'       -> c09 correct   Globex
+  2. 'lends to Globex'            -> c11 correct   Northbank
+  answers ['Globex', 'Northbank']  answered True  kept ['c09', 'c11'] (19 words); graded 19 words
+
+Which bank lends to the company that acquired Helios Labs?  [use every step, at most 4 steps]
+  1. 'acquired Helios Labs'       -> c09 correct   Globex
+  2. 'lends to Globex'            -> c11 correct   Northbank
+  3. 'lends to Globex'            -> c07 incorrect 
+  4. 'lends to Globex'            -> c14 incorrect 
+  answers ['Globex', 'Northbank']  answered True  kept ['c09', 'c11'] (19 words); graded 40 words
+
+Which bank lends to the company that acquired Helios Labs?  [stop when answered, entity not checked, at most 4 steps]
+  1. 'acquired Helios Labs'       -> c09 correct   Globex
+  2. 'lends to Globex'            -> c11 correct   Northbank
+  answers ['Globex', 'Northbank']  answered True  kept ['c09', 'c11'] (19 words); graded 19 words
+
+Who checks the accounts of Finco?  [stop when answered, at most 4 steps]
+  1. 'accounts of Finco checked'  -> c15 ambiguous 
+  2. 'accounts of Finco checked'  -> c06 incorrect 
+  3. 'accounts of Finco checked'  -> c17 incorrect 
+  4. 'accounts of Finco checked'  -> c18 incorrect 
+  answers []  answered False  kept ['c15'] (13 words); graded 47 words
+
+Who checks the accounts of Finco?  [use every step, at most 4 steps]
+  1. 'accounts of Finco checked'  -> c15 ambiguous 
+  2. 'accounts of Finco checked'  -> c06 incorrect 
+  3. 'accounts of Finco checked'  -> c17 incorrect 
+  4. 'accounts of Finco checked'  -> c18 incorrect 
+  answers []  answered False  kept ['c15'] (13 words); graded 47 words
+
+Who checks the accounts of Finco?  [stop when answered, entity not checked, at most 4 steps]
+  1. 'accounts of Finco checked'  -> c15 ambiguous 
+  2. 'accounts of Finco checked'  -> c06 incorrect 
+  3. 'accounts of Finco checked'  -> c17 incorrect 
+  4. 'accounts of Finco checked'  -> c18 incorrect 
+  answers []  answered False  kept ['c15'] (13 words); graded 47 words

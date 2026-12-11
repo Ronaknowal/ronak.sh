@@ -1,8 +1,8 @@
 {
   "source_hashes": {
-    "mechanism-reports.json": "6c4a941822c8e78ab2426c77206f778c3bd341062221778ba831e469756f3860",
-    "study-evaluation.json": "faabd4a8aaad10be35b728da9fa3c23fa458dd8f7af6e47c7d75581b44a2dde1",
-    "study-summary.json": "744aaf366697e08674b94ca61cc103aa7ba012fe1f208ab309dab06900ec3736"
+    "mechanism-reports.json": "a1911c15f88af1fc1545a5d4c456dc35b867206734cdb48d874a15f548d135b3",
+    "study-evaluation.json": "dbf8793ddbbf6266be427cdd0cfae0995b89ecaf3b64bf85fdbb6524fd54eef2",
+    "study-summary.json": "07224249a8b2f0b795b85cb15f1bdda0307968f5156009a402f90b1ca12c3aba"
   },
   "context_fixture": {
     "ids": [
@@ -823,10 +823,10 @@
       "bindings": {
         "public/learn-code/supervised-fine-tuning/sft_objective.py": "430cadc1885d1989490147356008e2d46bd02e5bc5e512d2b8220fe7cd5c9a45",
         "public/learn-code/supervised-fine-tuning/sft_data.py": "a3bbbb7ff6db8b7a48f1327dc7fc0bd1313d7fb07d19041a11f4b816e87aeaab",
-        "public/learn-code/supervised-fine-tuning/sft_batching.py": "08a3db0c9dce034312dbb5ae3b6f11149b2785f0d2fc005300732d4faea970f4",
+        "public/learn-code/supervised-fine-tuning/sft_batching.py": "f138f8576c5be6705ca4696830cb93eb8ab6f1379bef0416f005903ac157c6bf",
         "public/learn-code/supervised-fine-tuning/sft_study.py": "b228fe70b136b7e2a39b141ead784a4707663f605cfa2b94128fbdcb7b7105e8",
-        "public/learn-code/supervised-fine-tuning/sft_trl.py": "87c3e8ed06d4397b43c6183a8bf81fe0056eb549c560c9479f04b6a557fd3f64",
-        "public/learn-code/supervised-fine-tuning/sft_evaluate.py": "ff392707272355cbda4bd0ca7fa24066416802e05274dc7e1880b0c29ed8216b",
+        "public/learn-code/supervised-fine-tuning/sft_trl.py": "2f4741814829153482d2ad93c2d15e571014bc3fcc37dfc6261042eed4ce128e",
+        "public/learn-code/supervised-fine-tuning/sft_evaluate.py": "4b3cdedbbe36996988acfc7d85c17e297c146bbd1b5c312ac1a0471a3e01c93b",
         "scripts/verify-sft-study-preflight.py": "ce638a568838d7a18edad26f58d879d319488540a7db5c6938c9740136df2171"
       }
     }
@@ -904,8 +904,8 @@
     "eos_id": 0
   },
   "summary": {
-    "source_sha256": "faabd4a8aaad10be35b728da9fa3c23fa458dd8f7af6e47c7d75581b44a2dde1",
-    "protocol_sha256": "7b15480455acc19d42c9a3bd031e48c7500874738d89df882274fecb4c5c6662",
+    "source_sha256": "dbf8793ddbbf6266be427cdd0cfae0995b89ecaf3b64bf85fdbb6524fd54eef2",
+    "protocol_sha256": "6d3b6d05ec423ce684bd479ca695d62f0966aef6621e454b46d3f5471cb7751e",
     "base": {
       "response_nll": 7.0527254304300575,
       "generation_accuracy": 0.0,

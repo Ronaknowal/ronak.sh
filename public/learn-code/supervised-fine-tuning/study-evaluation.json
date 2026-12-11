@@ -1,5 +1,5 @@
 {
-  "protocol_sha": "7b15480455acc19d42c9a3bd031e48c7500874738d89df882274fecb4c5c6662",
+  "protocol_sha": "6d3b6d05ec423ce684bd479ca695d62f0966aef6621e454b46d3f5471cb7751e",
   "base": {
     "response": {
       "nll_sum": 1953.604944229126,
@@ -3685,7 +3685,7 @@
       "policy": "response",
       "seed": 17,
       "steps": 200,
-      "protocol_sha": "7b15480455acc19d42c9a3bd031e48c7500874738d89df882274fecb4c5c6662",
+      "protocol_sha": "6d3b6d05ec423ce684bd479ca695d62f0966aef6621e454b46d3f5471cb7751e",
       "selected_step": 200,
       "selected_development_nll": 0.26154327687159384,
       "history": [
@@ -8438,7 +8438,7 @@
       "policy": "response",
       "seed": 29,
       "steps": 200,
-      "protocol_sha": "7b15480455acc19d42c9a3bd031e48c7500874738d89df882274fecb4c5c6662",
+      "protocol_sha": "6d3b6d05ec423ce684bd479ca695d62f0966aef6621e454b46d3f5471cb7751e",
       "selected_step": 150,
       "selected_development_nll": 0.26623782197435386,
       "history": [
@@ -13200,7 +13200,7 @@
       "policy": "response",
       "seed": 43,
       "steps": 200,
-      "protocol_sha": "7b15480455acc19d42c9a3bd031e48c7500874738d89df882274fecb4c5c6662",
+      "protocol_sha": "6d3b6d05ec423ce684bd479ca695d62f0966aef6621e454b46d3f5471cb7751e",
       "selected_step": 200,
       "selected_development_nll": 0.2696519958362947,
       "history": [
@@ -17959,7 +17959,7 @@
       "policy": "full",
       "seed": 17,
       "steps": 200,
-      "protocol_sha": "7b15480455acc19d42c9a3bd031e48c7500874738d89df882274fecb4c5c6662",
+      "protocol_sha": "6d3b6d05ec423ce684bd479ca695d62f0966aef6621e454b46d3f5471cb7751e",
       "selected_step": 200,
       "selected_development_nll": 0.30479985295451084,
       "history": [
@@ -22734,7 +22734,7 @@
       "policy": "full",
       "seed": 29,
       "steps": 200,
-      "protocol_sha": "7b15480455acc19d42c9a3bd031e48c7500874738d89df882274fecb4c5c6662",
+      "protocol_sha": "6d3b6d05ec423ce684bd479ca695d62f0966aef6621e454b46d3f5471cb7751e",
       "selected_step": 100,
       "selected_development_nll": 0.33992698303688573,
       "history": [
@@ -27515,7 +27515,7 @@
       "policy": "full",
       "seed": 43,
       "steps": 200,
-      "protocol_sha": "7b15480455acc19d42c9a3bd031e48c7500874738d89df882274fecb4c5c6662",
+      "protocol_sha": "6d3b6d05ec423ce684bd479ca695d62f0966aef6621e454b46d3f5471cb7751e",
       "selected_step": 200,
       "selected_development_nll": 0.3128389237505894,
       "history": [

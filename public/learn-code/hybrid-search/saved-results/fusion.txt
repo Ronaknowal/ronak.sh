@@ -1,0 +1,39 @@
+Validation questions: 15
+  RRF k=1                    recall@5 1.000   MRR@10 0.933   nDCG@10 0.951
+  RRF k=10                   recall@5 0.933   MRR@10 0.890   nDCG@10 0.915
+  RRF k=60                   recall@5 0.867   MRR@10 0.882   nDCG@10 0.908
+  RRF k=100                  recall@5 0.867   MRR@10 0.882   nDCG@10 0.908
+  convex alpha=0.0           recall@5 0.733   MRR@10 0.733   nDCG@10 0.733
+  convex alpha=0.3           recall@5 0.933   MRR@10 0.900   nDCG@10 0.924
+  convex alpha=0.5           recall@5 1.000   MRR@10 0.922   nDCG@10 0.942
+  convex alpha=0.7           recall@5 1.000   MRR@10 1.000   nDCG@10 1.000
+  convex alpha=1.0           recall@5 1.000   MRR@10 0.967   nDCG@10 0.975
+  chosen on validation nDCG@10: RRF k = 1, convex alpha = 0.6
+
+Test questions: 33 (scored once with the chosen settings)
+  BM25                       recall@5 0.758   MRR@10 0.909   nDCG@10 0.820
+  dense (MiniLM)             recall@5 0.859   MRR@10 0.843   nDCG@10 0.847
+  RRF k=60                   recall@5 0.833   MRR@10 0.899   nDCG@10 0.837
+  RRF k=1                    recall@5 0.889   MRR@10 0.949   nDCG@10 0.895
+  convex alpha=0.6           recall@5 0.884   MRR@10 0.985   nDCG@10 0.929
+
+  identifier questions (11)
+  BM25                       recall@5 0.788   MRR@10 1.000   nDCG@10 0.908
+  dense (MiniLM)             recall@5 0.712   MRR@10 0.739   nDCG@10 0.746
+  RRF k=60                   recall@5 0.833   MRR@10 0.955   nDCG@10 0.875
+  RRF k=1                    recall@5 0.833   MRR@10 1.000   nDCG@10 0.904
+  convex alpha=0.6           recall@5 0.788   MRR@10 1.000   nDCG@10 0.913
+
+  paraphrase questions (11)
+  BM25                       recall@5 0.530   MRR@10 0.727   nDCG@10 0.602
+  dense (MiniLM)             recall@5 0.955   MRR@10 0.955   nDCG@10 0.943
+  RRF k=60                   recall@5 0.712   MRR@10 0.788   nDCG@10 0.702
+  RRF k=1                    recall@5 0.924   MRR@10 0.848   nDCG@10 0.830
+  convex alpha=0.6           recall@5 0.909   MRR@10 0.955   nDCG@10 0.918
+
+  mixed questions (11)
+  BM25                       recall@5 0.955   MRR@10 1.000   nDCG@10 0.950
+  dense (MiniLM)             recall@5 0.909   MRR@10 0.836   nDCG@10 0.854
+  RRF k=60                   recall@5 0.955   MRR@10 0.955   nDCG@10 0.934
+  RRF k=1                    recall@5 0.909   MRR@10 1.000   nDCG@10 0.952
+  convex alpha=0.6           recall@5 0.955   MRR@10 1.000   nDCG@10 0.955

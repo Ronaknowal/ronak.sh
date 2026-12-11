@@ -1,0 +1,14 @@
+The return window for US orders is 30 days.             yes/yes          returns-policy / How long you have
+International returns must be made within 30 days.      no/no            international-returns / Return window
+Shipping to Australia costs $24.                        no/yes           switchback-packs / Switchback 45
+Gift cards never expire.                                yes/yes          gift-cards / Using a gift card
+Points are added once the return window has closed.     no/no            refunds / Where the money goes
+Express shipping costs $14.                             yes/yes no/no    shipping-options / Express shipping; exchanges / Cost
+Stores open at 11:00 on Sunday.                         -                no citation
+The US return window is 60 days.                        yes/yes          returns-policy (2025) / How long you have
+Clearance socks cannot be returned.                     yes/yes          final-sale / What Final Sale means
+
+(each citation: person / checker)
+person   citation recall 5/9 = 0.56, citation precision 5/9 = 0.56
+checker  citation recall 6/9 = 0.67, citation precision 6/9 = 0.67
+checker agrees with the person on 8 of 9 citations

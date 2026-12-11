@@ -2,7 +2,7 @@
 
 python distillation_study.py teacher --work study
 python distillation_study.py corpus --work study
-Requires PyTorch and the supplied TinyLM. A prospective protocol must exist.
+Requires PyTorch and the included TinyLM. A prospective protocol must exist.
 """
 import json
 from pathlib import Path

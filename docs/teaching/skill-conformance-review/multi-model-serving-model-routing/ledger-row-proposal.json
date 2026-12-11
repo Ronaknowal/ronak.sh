@@ -1,0 +1,47 @@
+{
+  "topicId": "multi-model-serving-model-routing",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/multi-model-serving-model-routing/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-08T20:37:38.831736+00:00",
+      "manuscript": "src/learn/data/topics/multi-model-serving.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ModelRoutingDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/multi-model-serving.jsx": "fe0b1965fe419041e3479e633436d8050bf2bb2f90e3658155a5ae84ce3dbf97",
+        "src/learn/components/lesson-labs/ModelRoutingShared.jsx": "9c4db073488001edcd4afc62f43c508a8e1f2588c346e46098a2f3ff331036e4",
+        "src/learn/components/lesson-labs/ModelRoutingDrawings.jsx": "8bb245e0111fffa0f0823951c7b136a888fe8ed3c49a71e52937c4b60880db62",
+        "src/learn/components/lesson-labs/ModelRoutingLabs.jsx": "7e5f6354429c69bcb59c0c50c3dc42c0774c17b437312f3408f2418108616c5b",
+        "src/learn/components/lesson-labs/model-routing.css": "3fda8153e099b3a47f2ad0efd7c006a1ec2819e7a7e3aa969129accabcc69f7c",
+        "src/learn/data/model-routing-models.js": "60ccb3076bc25ea5dbf11ae7e4c573c841254f62baf7cfcc578c14f17178788d",
+        "src/learn/data/model-routing-data.js": "9531898e8fa493dfb7ab0cff0decc6c75b7894f751b380be437a70dbf8b9ae0f",
+        "public/learn-code/model-routing/README.md": "00e7789da6d93887fb47d1b7edbb13c89a00bc59be8169b285252145d656c605",
+        "public/learn-code/model-routing/adapter_memory.py": "47df0751c144c3a91a3217d9ffac378a72d886e2fa85096cc0b82fc71fc610d6",
+        "public/learn-code/model-routing/adapter_memory.py.stdout.txt": "7b24472be25db1d792109d0879543c77ce5b4fbe92f4ce3c31255653da8de169",
+        "public/learn-code/model-routing/cascade.py": "7cd6c3d04592bdf91fc03be68c189e7f55b67086578f2287405c970f138b66b8",
+        "public/learn-code/model-routing/cascade.py.stdout.txt": "d096182193c9b6bf1cd255664f885bc5603502fde150df82dc049a4f6af51d57",
+        "public/learn-code/model-routing/champion_challenger.py": "534dabd970665b3ded176bbe506f60b050058870dc613467e749a129047a6686",
+        "public/learn-code/model-routing/champion_challenger.py.stdout.txt": "2f5807f5ab6a92efcb669492811c1a79669f9517bad70b7f7f0c6334336db830",
+        "public/learn-code/model-routing/data-provenance.md": "d229ac06aaf141ffb540c1ffee4ed10dd33990c0afa64543e408ce8a2424ae48",
+        "public/learn-code/model-routing/features.py": "68ad540fc5fe49276fddedd5393e652591d6ada1d99b43cb22f048a8be481701",
+        "public/learn-code/model-routing/features.py.stdout.txt": "7322dad70b810e4d96521c3dd6784b69ac2ae3461a5d3e6cdf0e8c65bb67baf7",
+        "public/learn-code/model-routing/learned_router.py": "e703bb0be3acd5fb8e8b76b813bc04b3a9d9b18b7c4b49822929f31141dbbfe6",
+        "public/learn-code/model-routing/learned_router.py.stdout.txt": "fe45d6a637c8dd54303c2c1110d08d8576294aa0f22ceeea13f7dfcf6ac36e85",
+        "public/learn-code/model-routing/make_workload.py": "0191246573e3136ff85bb0caec60090277632922bf805187e755c20b0e2ba7ef",
+        "public/learn-code/model-routing/make_workload.py.stdout.txt": "0d5eefcbeae44962528049707a5a0aedd0797d38f408c661c9004c77c6a70472",
+        "public/learn-code/model-routing/router_sklearn.py": "ac34cf2d25db8c5d37d54009845c695a973bc4df717c3a827fc859040a10c139",
+        "public/learn-code/model-routing/router_sklearn.py.stdout.txt": "a8445c68cb4aa0253c88ac7ffdd8012012da214e7bfaf87de973cfcc2be5b831",
+        "public/learn-code/model-routing/routing_data.py": "8681151f7a4fb763cf5256e1917a8ef05c8882899e6d03fff3b73854e34365f7",
+        "public/learn-code/model-routing/workload.csv": "08d347c2167abbf3ef2235a50bcd6c3457624e974eecd24e3e0f53bf47f872df",
+        "public/learn-code/model-routing/configs/litellm-router.yaml": "b3f1c68d719a956b2e8a9af97c0d0327663b77f52ece8a3e7d00d4d9939a2188",
+        "public/learn-code/model-routing/configs/vllm-multi-lora.sh": "19e2307078762fe2c221e537181aa845ae51dcf4ea455b912970d2be7ce886d1"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+  }
+}

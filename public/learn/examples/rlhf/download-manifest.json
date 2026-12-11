@@ -2,7 +2,7 @@
   "files": [
     {
       "path": "backbone-provenance.json",
-      "sha256": "9b86124c333fd9c1c1d8a08b7fcb191da5f50213c71ddc0fab4c7004159ebd63"
+      "sha256": "e91a93c0817737a3d714f5fb8f7698da6fa478b520ecafb437891f3567116b28"
     },
     {
       "path": "causal_backbone.py",
@@ -18,11 +18,11 @@
     },
     {
       "path": "policy_gradient.py",
-      "sha256": "868e13737478994e0a3b55ab11e97fb965f886ce8f24fc168c7056b57f617643"
+      "sha256": "8d24b49e3181634883decc21a9a16be53ed5fbdde9dbe88c8153f75499097a34"
     },
     {
       "path": "preference_records.py",
-      "sha256": "7091f4a923629f7afefbe602de3620b8c1e022ead6de95317ef4fa58b135f711"
+      "sha256": "e1702d9e87714b93bb09e2ad67d3e1b772274ece44be3705ae48827a894726b9"
     },
     {
       "path": "README.md",
@@ -38,7 +38,7 @@
     },
     {
       "path": "reward_trainer.py",
-      "sha256": "6d20c79f9f38cf705a99b47719a673789e13e12e6cf1357357c3091a892da71a"
+      "sha256": "bccf76a1505bb3c3d25774473972f1944985babf53ebc02f245ba6d4afdfc95f"
     },
     {
       "path": "rlhf_study.py",
@@ -46,7 +46,7 @@
     },
     {
       "path": "study-protocol.md",
-      "sha256": "39d12ec96b5a5988958b465ea4585d441f3063197e5ce07cece34aa5d43c6c80"
+      "sha256": "933740aaa76c5c0849a9e691fe98bc4fbb6e9a85ba454e1902c980003d7753df"
     },
     {
       "path": "token_credit.py",
@@ -54,7 +54,7 @@
     },
     {
       "path": "token_ppo.py",
-      "sha256": "47330a143fe993417a529c9ca5227d1a6d845b0d603d58e3651c953811b67c2c"
+      "sha256": "4d5e962df77d1a7900ef96697195e4c524cf8899cf67fe01d9fe30d9b242e35a"
     },
     {
       "path": "transformers_bridge.py",

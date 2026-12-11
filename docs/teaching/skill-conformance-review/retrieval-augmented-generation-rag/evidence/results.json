@@ -1,0 +1,105 @@
+{
+ "gridsweep": {
+  "tools\\gridsweep-1280-profile16.json": {
+   "chunk": {
+    "states": 240,
+    "issues": 0,
+    "bad_readouts": 0
+   },
+   "rank": {
+    "states": 80,
+    "issues": 0,
+    "bad_readouts": 0
+   },
+   "errors": 0
+  },
+  "tools\\gridsweep-390-profile32.json": {
+   "chunk": {
+    "states": 240,
+    "issues": 0,
+    "bad_readouts": 0
+   },
+   "rank": {
+    "states": 80,
+    "issues": 0,
+    "bad_readouts": 0
+   },
+   "errors": 0
+  },
+  "tools\\gridsweep-768-profile32.json": {
+   "chunk": {
+    "states": 240,
+    "issues": 0,
+    "bad_readouts": 0
+   },
+   "rank": {
+    "states": 80,
+    "issues": 0,
+    "bad_readouts": 0
+   },
+   "errors": 0
+  }
+ },
+ "labelcheck": {
+  "tools\\labelcheck-1280.json": {
+   "page_issues": 0,
+   "labs": [
+    [
+     13,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "errors": 0
+  },
+  "tools\\labelcheck-390.json": {
+   "page_issues": 0,
+   "labs": [
+    [
+     13,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "errors": 0
+  },
+  "tools\\labelcheck-768.json": {
+   "page_issues": 0,
+   "labs": [
+    [
+     13,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   "errors": 0
+  }
+ },
+ "control_gaps_max_px": {
+  "390": 712,
+  "768": 653,
+  "1280": 677,
+  "limit": {
+   "390": 844,
+   "768": 1024,
+   "1280": 900
+  }
+ },
+ "minfont_390_32": "13.6 px smallest drawing label (all 13 drawings/labs)",
+ "textclip": "0 clipped words at 390 and 768 (32 px, details open)",
+ "page_overflow": "0 px at 390/768/1280 with 32 px and at 1280 with 16 px",
+ "boxedge": "no text crossing box edges",
+ "wordbreak": "only breaks after hyphens",
+ "arrowtext": "one 768 px hit on a code-block docstring line not reproduced in a direct probe (no SVG line overlaps the code block)",
+ "leak": "leak.py: 0 hits (body without practice, 640 lab readout states, all bundle files)",
+ "reruns": "chunking, library_bridge, index_updates, assemble_prompt, injection_demo, citation_check, generate_eval: stdout byte-identical on rerun; retrieve_eval identical except the timing line"
+}

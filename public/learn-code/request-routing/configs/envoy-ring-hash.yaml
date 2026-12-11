@@ -1,0 +1,29 @@
+# Envoy fragments: a ring-hash cluster only spreads by key when the route supplies a
+# hash policy. Without the route's hash_policy below, the ring has nothing to hash.
+# These are fragments of a static configuration (listeners and the rest omitted).
+
+route_config:
+  virtual_hosts:
+  - name: llm
+    domains: ["*"]
+    routes:
+    - match: { prefix: "/v1/" }
+      route:
+        cluster: llm_pool
+        timeout: 300s
+        hash_policy:
+        - header:
+            header_name: x-prefix-key
+
+clusters:
+- name: llm_pool
+  type: STRICT_DNS
+  lb_policy: RING_HASH
+  ring_hash_lb_config:
+    minimum_ring_size: 1024
+  load_assignment:
+    cluster_name: llm_pool
+    endpoints:
+    - lb_endpoints:
+      - endpoint: { address: { socket_address: { address: model-a, port_value: 8000 } } }
+      - endpoint: { address: { socket_address: { address: model-b, port_value: 8000 } } }

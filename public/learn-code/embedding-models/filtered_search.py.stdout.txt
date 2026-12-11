@@ -1,0 +1,9 @@
+6,521 docstrings, HNSW M=16 efSearch=40, 689 queries, k=10
+ eligible |       search, then filter        |      filter during the search      |  exact
+          |     top 10      |    top 100     |   efSearch 40    |  efSearch 400   |       
+   42.6% |  0.501 ( 5.0)   |  0.984 ( 9.9)  |  0.953 (  520)   |  1.000 ( 2631)  |   2778
+    8.6% |  0.108 ( 1.1)   |  0.587 ( 5.9)  |  0.724 (  520)   |  0.991 ( 2631)  |    562
+    1.9% |  0.018 ( 0.2)   |  0.151 ( 1.5)  |  0.381 (  520)   |  0.935 ( 2631)  |    124
+    0.5% |  0.004 ( 0.0)   |  0.031 ( 0.3)  |  0.156 (  520)   |  0.674 ( 2631)  |     30
+search, then filter: recall (results left of 10); filter during: recall (distances computed);
+exact: distances computed when scoring every eligible document, recall 1

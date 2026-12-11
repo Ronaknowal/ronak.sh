@@ -17,7 +17,6 @@
 .ode-reading-table th:first-child { text-align: left; }
 .ode-reading-table thead { position: sticky; top: 0; background: #171717; z-index: 1; }
 .ode-reading-stack { display: grid; gap: 1rem; }
-.ode-equation-content { width: max-content; min-width: 100%; }
 .ode-lesson { overflow-wrap: anywhere; }
 .ode-lesson .flow-slider output { flex: 0 0 auto; white-space: nowrap; }
 .ode-lesson .flow-readout strong { display: inline-block; white-space: nowrap; }

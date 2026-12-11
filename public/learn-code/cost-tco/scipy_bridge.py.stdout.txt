@@ -1,0 +1,11 @@
+brentq: committed node matches the API at u = 0.641204;  closed form N/(bench*p) = 0.641204
+milp: status 0 (Optimization terminated successfully), committed nodes 3, monthly cost $108,765;  reserve_mix.py: 3 nodes
+pandas: buying has cost less in total from month 20 on
+          buy  committed_3y
+month                      
+0      319924             0
+12     333024        208287
+19     340665        329787
+20     341757        347144
+24     346123        416573
+36     359223        624860

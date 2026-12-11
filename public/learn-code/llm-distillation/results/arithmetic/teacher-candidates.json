@@ -1,6 +1,6 @@
 {
   "teacher_sha256": "fe2a96b5ce07901eb9e245cf7313bf42233f61ccbb209ccc9a4b56982e0be07e",
-  "protocol_sha256": "eb9f03920c70601345682d5db3d59361463d72d68ee54c5b0d45cb1bc7b1837c",
+  "protocol_sha256": "f0378f87189b80cc7339bb0d66f859ab8d139a9691767677ac4cdb4d2141925b",
   "count": 256,
   "structural": 255,
   "final_correct": 253,

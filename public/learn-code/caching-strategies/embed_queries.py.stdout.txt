@@ -1,0 +1,2 @@
+38 questions -> vectors of shape (38, 384), dtype float32
+saved embeddings.json (6 decimal places)

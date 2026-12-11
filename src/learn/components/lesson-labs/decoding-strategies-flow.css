@@ -39,6 +39,9 @@
 .decoding-bar-row[data-selected=true] .decoding-bar-track { outline:2px solid white; outline-offset:2px; }
 .decoding-columns { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18em),1fr)); gap:1em 1.5em; }
 .decoding-id-text { line-height:1.6; overflow-wrap:break-word; }
+/* Long token-ID lists scroll inside a bounded region so the comparison fields stay near them. */
+.decoding-id-bounded { max-height:12em; overflow-y:auto; margin-top:0; padding-right:.3em; }
+.decoding-id-bounded:focus-visible { outline:2px solid #e6bb60; outline-offset:2px; }
 .decoding-id-text mark { background:none; color:#efb66b; border-bottom:2px solid #efb66b; }
 .decoding-token-row { display:flex; flex-wrap:wrap; align-items:center; gap:.35em .45em; line-height:1.5; }
 .decoding-token { color:var(--entity); border-bottom:2px solid var(--entity); padding:.1em .3em; }

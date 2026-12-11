@@ -250,8 +250,8 @@ export function LabelsetSystemsFigure() {
     >
       <text x={16} y={30}>Separate saved one-category branch · known empty vector</text>
       <text x={16} y={97}>any finite X</text>
-      <path d="M137,91 H234 M321,91 H418 M553,91 H622" stroke="#c9b5d3" />
-      <circle cx={277} cy={91} r={40} fill="#111114" stroke="#c9b5d3" />
+      <path d="M137,91 H227 M327,91 H418 M553,91 H622" stroke="#c9b5d3" />
+      <circle cx={277} cy={91} r={50} fill="#111114" stroke="#c9b5d3" />
       <text x={277} y={84} textAnchor="middle">constant</text>
       <text x={277} y={110} textAnchor="middle">ID 0</text>
       <rect x={420} y={58} width={130} height={66} fill="#111114" stroke="#c9b5d3" />

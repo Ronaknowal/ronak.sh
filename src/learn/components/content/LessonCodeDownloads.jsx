@@ -1,6 +1,6 @@
-import { FileName, addFileNameBreaks } from './FileName.jsx';
+import { FileName, addFileNameBreaks, labelScrollingCode } from './FileName.jsx';
 import { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { codeFilename, downloadText, localCodeAsset } from './code-downloads.js';
+import { codeFilename, downloadText, localCodeAsset, titleWithoutFile } from './code-downloads.js';
 
 const RegistrationContext = createContext(null);
 const EntriesContext = createContext([]);
@@ -53,6 +53,56 @@ export function LessonCodeDownloads({ articleRef, content }) {
     }
     setAssets([...found.values()]);
   }, [articleRef, content]);
+  // Elements that mount after the lesson (labs, panels, loaded programs) get the same file-name break
+  // points, and a lesson's own <pre> that scrolls sideways is made focusable and named. Re-checked
+  // when a disclosure opens, the window resizes or web fonts finish loading, since each changes widths.
+  useEffect(() => {
+    const article = articleRef.current;
+    if (!article || !content) return undefined;
+    let frame = 0, pending = new Set(), measure = false;
+    const flush = () => {
+      frame = 0;
+      for (const node of pending) if (node.isConnected) addFileNameBreaks(node);
+      pending = new Set();
+      if (measure) labelScrollingCode(article);
+      measure = false;
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(flush); };
+    const remeasure = () => { measure = true; schedule(); };
+    const observer = new MutationObserver(records => {
+      for (const record of records) {
+        const target = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+        if (!target) continue;
+        if (record.type === 'attributes') {
+          // A class or hidden change can reveal a <pre> or change its width.
+          if (target.matches('pre') || target.querySelector('pre')) measure = true;
+          continue;
+        }
+        for (const node of record.addedNodes) if (node.nodeType === Node.ELEMENT_NODE) {
+          pending.add(node);
+          if (node.matches('pre') || node.querySelector('pre')) measure = true;
+        }
+        // Text React rewrote in place (characterData) or replaced (childList) is checked again.
+        const host = target.closest('a, code');
+        if (host) pending.add(host);
+        if (target.closest('pre')) measure = true;
+      }
+      if (pending.size || measure) schedule();
+    });
+    observer.observe(article, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    const fonts = document.fonts;
+    article.addEventListener('toggle', remeasure, true);
+    window.addEventListener('resize', remeasure);
+    fonts?.addEventListener?.('loadingdone', remeasure);
+    remeasure();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      article.removeEventListener('toggle', remeasure, true);
+      window.removeEventListener('resize', remeasure);
+      fonts?.removeEventListener?.('loadingdone', remeasure);
+    };
+  }, [articleRef, content]);
   const files = useMemo(() => {
     const seen = new Set();
     return [...assets, ...entries.filter(entry => entry.kind !== 'output')].filter(entry => {
@@ -64,7 +114,7 @@ export function LessonCodeDownloads({ articleRef, content }) {
   if (!files.length) return null;
   const renderFiles = items => <ul>{items.map(entry => <li key={entry.downloadUrl || entry.id}>
     <div><span className="lesson-code-downloads__filename"><FileName name={entry.filename} /></span>
-      <span className="lesson-code-downloads__description">{entry.title && entry.title !== entry.filename ? entry.title : entry.downloadUrl ? 'Lesson file' : `${entry.language || 'Text'} example`}</span></div>
+      <span className="lesson-code-downloads__description">{titleWithoutFile(entry.title, entry.filename) || (entry.downloadUrl ? 'Lesson file' : `${entry.language || 'Text'} example`)}</span></div>
     {entry.downloadUrl ? <a href={entry.downloadUrl} download={entry.filename} aria-label={`Download ${entry.filename}`}>Download</a>
       : <button type="button" onClick={() => downloadText(entry.getText(), entry.filename)} aria-label={`Download ${entry.filename}`}>Download</button>}
   </li>)}</ul>;

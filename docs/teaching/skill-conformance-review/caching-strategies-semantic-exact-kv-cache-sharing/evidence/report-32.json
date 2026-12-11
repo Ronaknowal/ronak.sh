@@ -1,0 +1,245 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → el\nsupport-8b@2026-11-02\nsystem_version\nsys-v7\ntools\ntrack_o",
+   "runon? d7bf | dDi | mPy | vCa | xFl | dAt | bFu | rXi | xAt"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "minFont": [
+   [
+    "Request path through exact cache, semant",
+    13.611,
+    "true"
+   ],
+   [
+    "Request fields hashed into a cache key, ",
+    13.611,
+    "true"
+   ],
+   [
+    "Hit rate against cache size for LRU, LFU",
+    13.611,
+    "true"
+   ],
+   [
+    "Stored question and four queries at thei",
+    14,
+    "true"
+   ],
+   [
+    "Stored question and four queries at thei",
+    14,
+    "true"
+   ],
+   [
+    "Similarity of the four nearest stored qu",
+    13.611,
+    "true"
+   ],
+   [
+    "Hits, right hits and wrong hits over 26 ",
+    13.611,
+    "true"
+   ],
+   [
+    "Two requests pointing at shared physical",
+    12.638,
+    "true"
+   ],
+   [
+    "Where a hot prefix's KV cache lives unde",
+    13.611,
+    "true"
+   ],
+   [
+    "Recompute 0.26 s against fetch 0.17 s fo",
+    13.611,
+    "true"
+   ],
+   [
+    "Tenant isolation with and without a name",
+    13.611,
+    "true"
+   ],
+   [
+    "Timeline of a cache stampede, request co",
+    13.611,
+    "true"
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 782,
+  "noEffect": [],
+  "selects": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "768": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → el\nsupport-8b@2026-11-02\nsystem_version\nsys-v7\ntools\ntrack_o",
+   "runon? d7bf | dDi | mPy | vCa | xFl | dAt | bFu | rXi | xAt"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "minFont": [
+   [
+    "Request path through exact cache, semant",
+    13.439,
+    ""
+   ],
+   [
+    "Request fields hashed into a cache key, ",
+    13.44,
+    ""
+   ],
+   [
+    "Hit rate against cache size for LRU, LFU",
+    13.44,
+    ""
+   ],
+   [
+    "Stored question and four queries at thei",
+    23.04,
+    ""
+   ],
+   [
+    "Stored question and four queries at thei",
+    23.04,
+    ""
+   ],
+   [
+    "Similarity of the four nearest stored qu",
+    13.44,
+    ""
+   ],
+   [
+    "Hits, right hits and wrong hits over 26 ",
+    13.44,
+    ""
+   ],
+   [
+    "Two requests pointing at shared physical",
+    13.44,
+    ""
+   ],
+   [
+    "Where a hot prefix's KV cache lives unde",
+    13.44,
+    ""
+   ],
+   [
+    "Recompute 0.26 s against fetch 0.17 s fo",
+    13.439,
+    ""
+   ],
+   [
+    "Tenant isolation with and without a name",
+    13.44,
+    ""
+   ],
+   [
+    "Timeline of a cache stampede, request co",
+    13.44,
+    ""
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 609,
+  "noEffect": [],
+  "selects": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "1280": {
+  "overflowDoc": 0,
+  "wide": [],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ → el\nsupport-8b@2026-11-02\nsystem_version\nsys-v7\ntools\ntrack_o",
+   "runon? d7bf | dDi | mPy | vCa | xFl | dAt | bFu | rXi | xAt"
+  ],
+  "process": [],
+  "fontPx": 32,
+  "minFont": [
+   [
+    "Request path through exact cache, semant",
+    14.777,
+    ""
+   ],
+   [
+    "Request fields hashed into a cache key, ",
+    14.778,
+    ""
+   ],
+   [
+    "Hit rate against cache size for LRU, LFU",
+    14.777,
+    ""
+   ],
+   [
+    "Stored question and four queries at thei",
+    25.333,
+    ""
+   ],
+   [
+    "Stored question and four queries at thei",
+    25.333,
+    ""
+   ],
+   [
+    "Similarity of the four nearest stored qu",
+    14.777,
+    ""
+   ],
+   [
+    "Hits, right hits and wrong hits over 26 ",
+    14.777,
+    ""
+   ],
+   [
+    "Two requests pointing at shared physical",
+    14.778,
+    ""
+   ],
+   [
+    "Where a hot prefix's KV cache lives unde",
+    14.777,
+    ""
+   ],
+   [
+    "Recompute 0.26 s against fetch 0.17 s fo",
+    14.777,
+    ""
+   ],
+   [
+    "Tenant isolation with and without a name",
+    14.777,
+    ""
+   ],
+   [
+    "Timeline of a cache stampede, request co",
+    14.778,
+    ""
+   ]
+  ],
+  "gaps": [],
+  "gapMax": 634,
+  "noEffect": [],
+  "selects": [],
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ }
+}

@@ -117,8 +117,8 @@ export function OptimizerDigitDrawing({
   selected = 28,
   source = 312
 }) {
-  return <OptimizerFlowDrawing label={`An 8 by 8 digit image, source ${source}`} description={`Recorded class 0, source ${source}. All 64 raw intensities in row-major order are ${pixels.join(', ')}. Selected pixel ${selected}, row ${Math.floor(selected / 8)}, column ${selected % 8}, raw ${pixels[selected]}; normalized ${pixels[selected] / 16}. Gray level shows raw intensity; the white outline marks the selected pixel.`} height={349}>
-    <OptimizerFlowText x={15} y={18}>source {source}; recorded class 0</OptimizerFlowText>
+  return <OptimizerFlowDrawing label={`An 8 by 8 digit image, source ${source}`} description={`Labelled class 0, source ${source}. All 64 raw intensities in row-major order are ${pixels.join(', ')}. Selected pixel ${selected}, row ${Math.floor(selected / 8)}, column ${selected % 8}, raw ${pixels[selected]}; normalized ${pixels[selected] / 16}. Gray level shows raw intensity; the white outline marks the selected pixel.`} height={349}>
+    <OptimizerFlowText x={15} y={18}>source {source}; labelled class 0</OptimizerFlowText>
     {Array.from({
       length: 8
     }, (_, i) => <g key={i}><OptimizerFlowText x={55 + i * 30} y={47} anchor="middle">{i}</OptimizerFlowText><OptimizerFlowText x={23} y={73 + i * 30} anchor="middle">{i}</OptimizerFlowText></g>)}
@@ -192,7 +192,8 @@ export function OptimizerDataRolesDrawing() {
 // small change marked on its own enlarged axis.
 function OptimizerProbabilityChangeDrawing({
   before,
-  after
+  after,
+  pin = null
 }) {
   const delta = after.map((value, j) => value - before[j]),
     largest = Math.max(0, ...delta.map(Math.abs)),
@@ -204,7 +205,8 @@ function OptimizerProbabilityChangeDrawing({
     zero = 267.5,
     half = 67.5,
     power = exponent === 0 ? '' : `×10${String(exponent).replace('-', '⁻').replace(/\d/g, digit => '⁰¹²³⁴⁵⁶⁷⁸⁹'[digit])}`;
-  return <OptimizerFlowDrawing label="Every class probability before and after the update, with its change enlarged" description={`Probabilities before ${before.join(', ')} and after ${after.join(', ')}. Gray and violet bars use the full 0 to 1 scale; the dots on the right show each change on an enlarged axis from −${limit}${power} to +${limit}${power}.`} height={top + 10 * rowHeight + 30}>
+  const pinTop = top + 10 * rowHeight + 30;
+  return <OptimizerFlowDrawing label="Every class probability before and after the update, with its change enlarged" description={`Probabilities before ${before.join(', ')} and after ${after.join(', ')}. Gray and violet bars use the full 0 to 1 scale; the dots on the right show each change on an enlarged axis from −${limit}${power} to +${limit}${power}.${pin ? ` Pinned ${shortNames[pin.method]}, seed ${pin.seed}, target ${pin.target}: class 0 after the update was ${f(pin.after, 10)}; current minus pinned is ${optimizerLabelNumber(after[0] - pin.after, 6)}.` : ''}`} height={pinTop + (pin ? 78 : 0)}>
     <OptimizerFlowText x={15} y={18}>bars: gray before, violet after, 0 to 1</OptimizerFlowText>
     <OptimizerFlowText x={15} y={40}>dots: change on ±{limit}{power}</OptimizerFlowText>
     <OptimizerFlowText x={200} y={64} color={color.operator}>−</OptimizerFlowText><OptimizerFlowText x={zero} y={64} anchor="middle" color={color.operator}>0</OptimizerFlowText><OptimizerFlowText x={335} y={64} anchor="end" color={color.operator}>+</OptimizerFlowText>
@@ -219,6 +221,12 @@ function OptimizerProbabilityChangeDrawing({
       </g>;
     })}
     <OptimizerFlowText x={15} y={top + 10 * rowHeight + 22}>each change keeps its sign</OptimizerFlowText>
+    {pin && <g>
+      <line x1={15} x2={335} y1={pinTop + 4} y2={pinTop + 4} stroke={color.operator} strokeOpacity={.5} />
+      <OptimizerFlowText x={15} y={pinTop + 26}>pinned: {shortNames[pin.method]}, seed {pin.seed}, target {pin.target}</OptimizerFlowText>
+      <OptimizerFlowText x={15} y={pinTop + 48}>pinned class 0 after = {f(pin.after, 10)}</OptimizerFlowText>
+      <OptimizerFlowText x={15} y={pinTop + 70} color={color.computed}>current − pinned = {optimizerLabelNumber(after[0] - pin.after, 6)}</OptimizerFlowText>
+    </g>}
   </OptimizerFlowDrawing>;
 }
 // One parameter cell of the copied optimizer state, before and after the update.
@@ -282,28 +290,26 @@ export function OptimizerDigitFlowLab() {
   const evaluation = state.method !== 'schedule_free' || state.representation === 'evaluation';
   const before = result ? evaluation ? result.before : result.training : null,
     after = result ? evaluation ? result.after : digitProbabilities(state.pixels, result.next.parameters) : null;
+  // Order keeps every field within one screen of everything it changes, even in a narrow
+  // column with large text: the pixel field sits between the image and the gradient row it
+  // selects; the intensity, actions and state fields sit between the gradient row and the
+  // readout; the probability drawing (with any pinned comparison) follows.
   return <FlowLab id="optimizer-study-edit" label="Edit one input, choose a target and a saved state, and update once">
     <OptimizerDigitDrawing pixels={state.pixels} selected={state.pixel} />
+    <FlowControls>
+      <FlowSlider name="Pixel" value={state.pixel} min={0} max={63} step={1} onChange={value => update('pixel', value)} />
+    </FlowControls>
     <div ref={near.container}>
       <SavedOptimizerStatus resource={resource} label={`${shortNames[state.method]} state`} />
       {result && <OptimizerGradientDrawing result={result} pixel={state.pixel} target={state.target} />}
     </div>
     <FlowControls>
-      <FlowSlider name="Pixel" value={state.pixel} min={0} max={63} step={1} onChange={value => update('pixel', value)} />
       <FlowSlider name="Raw intensity" value={state.pixels[state.pixel]} min={0} max={16} step={1} onChange={value => setState(previous => ({
         ...previous,
         pixels: previous.pixels.map((old, i) => i === previous.pixel ? value : old)
       }))} />
-      <OptimizerFlowSelect name="Saved method" value={state.method} onChange={value => update('method', value)} options={methods} />
-      <OptimizerFlowSelect name="Saved seed" value={state.seed} onChange={value => update('seed', Number(value))} options={[[11, 'Seed 11'], [29, 'Seed 29']]} />
-      <OptimizerFlowSelect name="Diagnostic target" value={state.target} onChange={value => update('target', Number(value))} options={Array.from({
-        length: 10
-      }, (_, i) => [i, `Class ${i}`])} />
     </FlowControls>
-    <FlowReadout>{result ? <>Target class {state.target} (recorded class 0); {shortNames[state.method]}, seed {state.seed}, rate <strong>{f(result.next.diagnostics.rate, 8)}</strong>: class 0 <strong>{f(before.probabilities[0], 9)}</strong> → <strong>{f(after.probabilities[0], 9)}</strong>.{state.method === 'schedule_free' ? ` Gradient read at y; probabilities shown at ${evaluation ? 'x' : 'y'}.` : state.method === 'adamw_cosine' ? ' Rate 0 at update 401: no change.' : ''}</> : <>The {shortNames[state.method]} state, seed {state.seed}, is loading; your pixels and target are kept.</>}</FlowReadout>
-    {result && <OptimizerProbabilityChangeDrawing before={before.probabilities} after={after.probabilities} />}
-    {state.method === 'schedule_free' && <FlowControls><OptimizerFlowSelect name="Probabilities shown at" value={state.representation} onChange={value => update('representation', value)} options={[['evaluation', 'Average x'], ['training', 'Training point y']]} /></FlowControls>}
-    <LabActions pin={pin} onPin={result ? () => setPin({
+    <LabActions onPin={result ? () => setPin({
       method: state.method,
       seed: state.seed,
       target: state.target,
@@ -311,16 +317,26 @@ export function OptimizerDigitFlowLab() {
     }) : null} onReset={() => {
       setState(digitDefaults());
       setPin(null);
-    }} current={after?.probabilities[0]} />
+    }} />
+    <FlowControls>
+      <OptimizerFlowSelect name="Saved method" value={state.method} onChange={value => update('method', value)} options={methods} />
+      <div className="optimizer-flow-pair">
+        <OptimizerFlowSelect name="Saved seed" value={state.seed} onChange={value => update('seed', Number(value))} options={[[11, 'Seed 11'], [29, 'Seed 29']]} />
+        <OptimizerFlowSelect name="Target class" value={state.target} onChange={value => update('target', Number(value))} options={Array.from({
+          length: 10
+        }, (_, i) => [i, `Class ${i}`])} />
+      </div>
+    </FlowControls>
+    <FlowReadout>{result ? <>Class 0: <strong>{f(before.probabilities[0], 9)}</strong> → <strong>{f(after.probabilities[0], 9)}</strong> at rate <strong>{f(result.next.diagnostics.rate, 8)}</strong>.{state.method === 'schedule_free' ? ` Gradient read at y; probabilities shown at ${evaluation ? 'x' : 'y'}.` : state.method === 'adamw_cosine' ? ' Rate 0 at update 401: no change.' : ''}</> : <>The {shortNames[state.method]} state, seed {state.seed}, is loading; your pixels and target are kept.</>}</FlowReadout>
+    {result && <OptimizerProbabilityChangeDrawing before={before.probabilities} after={after.probabilities} pin={pin} />}
+    {state.method === 'schedule_free' && <FlowControls><OptimizerFlowSelect name="Probabilities shown at" value={state.representation} onChange={value => update('representation', value)} options={[['evaluation', 'Average x'], ['training', 'Training point y']]} /></FlowControls>}
   </FlowLab>;
 }
 function LabActions({
-  pin,
   onPin,
-  onReset,
-  current
+  onReset
 }) {
-  return <><div className="optimizer-flow-actions"><button type="button" disabled={!onPin} onClick={onPin ?? undefined}>Pin this diagnostic</button><button type="button" onClick={onReset}>Reset the diagnostic</button></div>{pin && <FlowReadout>Pinned {shortNames[pin.method]}, seed {pin.seed}, target {pin.target}: class 0 after the update was <strong>{f(pin.after, 10)}</strong>; current minus pinned is <strong>{current === undefined ? 'waiting for the selected state' : optimizerLabelNumber(current - pin.after, 6)}</strong>.</FlowReadout>}</>;
+  return <div className="optimizer-flow-actions"><button type="button" disabled={!onPin} onClick={onPin ?? undefined} aria-label="Pin this diagnostic">Pin</button><button type="button" onClick={onReset} aria-label="Reset the diagnostic">Reset</button></div>;
 }
 const stateDefaults = Object.freeze({
   method: 'prodigy',

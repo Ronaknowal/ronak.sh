@@ -1,5 +1,5 @@
 {
-  "protocol_sha256": "20baa71863514516769e9090c5c183e8472ac7d682b549323b97d0575a289368",
+  "protocol_sha256": "a5ce206abc71451d7b291592964d8794f2ff7f975a9226d21fcaf2dad15feb58",
   "protocol": {
     "purpose": "CPU inference correctness/work/storage, not model quality or GPU performance",
     "model": "EleutherAI/pythia-14m",
@@ -39,7 +39,7 @@
     "inputs": [
       {
         "name": "cache_study.py",
-        "sha256": "263ebbabc142923db01c5994dcf9ef69f8b1ce279fc75199cd0d842315feb259"
+        "sha256": "f320b875923b6a6fae1290cfcc274ea2739d778bb2909398dd807b5e3a63f916"
       },
       {
         "name": "native_cache.py",
@@ -51,7 +51,7 @@
       },
       {
         "name": "alice-provenance.json",
-        "sha256": "58047ab67319ff4ad1511508bf8f3cd96afa40ac129e070454e9203b76733741"
+        "sha256": "73f0d462a50fac4ca1da4ac944a43c636142572070526748dd6cbdbe7755bd09"
       },
       {
         "name": "model-source-report.json",

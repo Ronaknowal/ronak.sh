@@ -1,0 +1,11 @@
+semantic threshold 0.8; system prompts {'acme': 1210, 'globex': 900}; 16-token blocks
+tenant question                        served by        answer          prefilled  reused
+acme   What is your return policy?     engine           model answer 1       1230       0
+acme   What is your return policy?     exact            model answer 1          0       0
+acme   Is the store open on Sunday?    engine           model answer 2         30    1200
+acme   Are you open on Sundays?        semantic 0.843   model answer 2          0       0
+acme   Is the store closed on Sunday?  semantic 0.945   model answer 2          0       0
+acme   How do I return a product?      engine           model answer 3         30    1200
+acme   Do you ship to Canada?          engine           model answer 4         30    1200
+globex What is your return policy?     engine           model answer 5        920       0
+tokens prefilled 2,240; tokens reused from resident blocks 3,600; model calls 5 of 8

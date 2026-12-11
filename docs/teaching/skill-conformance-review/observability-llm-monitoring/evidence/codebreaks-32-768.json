@@ -1,0 +1,22 @@
+{
+ "codes": 68,
+ "wrapped": [
+  "i.usage.|input_to",
+  "e_usage_|perc",
+  "latency_|histogra",
+  "sum by (|le) (rat",
+  "metheus_|client",
+  "bucket_|counts",
+  "open-|telemetr",
+  "n.name} |{gen_ai.",
+  "chat |assistan",
+  "d.input_|tokens",
+  ".system_|instruct",
+  "gen_|ai.respo",
+  "gen_|ai.serve",
+  "gen_|ai.serve",
+  "metheus_|bridge.p",
+  ".stdout.|txt"
+ ],
+ "bad": []
+}

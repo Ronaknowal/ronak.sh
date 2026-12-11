@@ -173,7 +173,7 @@ def resume_group(snapshot, policy='restore'):
 
 
 def first_discrepancy(reference, other, fields):
-    """Ordered retained measurements, exact equality within one replay contract."""
+    """Ordered stored measurements, exact equality within one replay contract."""
     for index, (a, b) in enumerate(zip(reference, other)):
         for field in fields:
             if a[field] != b[field]:

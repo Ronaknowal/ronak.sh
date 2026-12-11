@@ -270,7 +270,17 @@ export function CoverageBoundaryFigure() {
       {state.groups.map((group, row) => <g key={group.name} opacity={group.included ? 1 : .3}>
         {group.columns.map(column => <path
           key={column}
-          d={`M${96 + column * 108},65 V${137 + row * 86 - 20}`}
+          d={(() => {
+            // The connector breaks around every earlier row's bit in this column, so it never runs under a bit.
+            const x = 96 + column * 108;
+            let path = `M${x},65`;
+            state.groups.slice(0, row).forEach((other, earlier) => {
+              if (!other.columns.includes(column)) return;
+              const cy = 137 + earlier * 86;
+              path += ` V${cy - 20} M${x},${cy + 20}`;
+            });
+            return `${path} V${137 + row * 86 - 20}`;
+          })()}
           stroke={labels[column].color}
           fill="none"
           strokeDasharray={row === selected ? undefined : '3 4'}

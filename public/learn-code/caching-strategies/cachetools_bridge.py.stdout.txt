@@ -1,0 +1,10 @@
+  time  request                     result  value
+     0  first request               miss    answer@0
+     5  same request again          hit     answer@0
+     9  system prompt v8            miss    answer@9
+    12  other tenant                miss    answer@12
+  4000  same request, 4000 s later  miss    answer@4000
+entries at time 4000: 1
+
+8 concurrent misses, lock only:        8 model calls
+8 concurrent misses, lock + condition: 1 model call

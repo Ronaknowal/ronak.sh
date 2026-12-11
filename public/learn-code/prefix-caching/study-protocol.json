@@ -89,7 +89,7 @@
     "attention": "eager",
     "token_source": {
       "path": "public/learn-code/kv-cache/study-protocol.json",
-      "sha256": "20baa71863514516769e9090c5c183e8472ac7d682b549323b97d0575a289368",
+      "sha256": "a5ce206abc71451d7b291592964d8794f2ff7f975a9226d21fcaf2dad15feb58",
       "bytes": 5730
     },
     "text_source": {

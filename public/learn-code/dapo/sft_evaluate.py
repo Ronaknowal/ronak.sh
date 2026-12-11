@@ -173,7 +173,7 @@ def verify():
         def eval(self): return self
         def __call__(self, input_ids, attention_mask, use_cache=False):
             from types import SimpleNamespace
-            # A declared lookup fixture; each next-token row is deterministic.
+            # A fixed lookup model; each next-token row is deterministic.
             logits = torch.full((*input_ids.shape, 15), -20.)
             mapping = {2: 5, 4: 6, 6: 7, 8: 14}
             for i in range(len(input_ids)):

@@ -4,7 +4,7 @@
     "target0: all12 prompt/K/V finite differences and Torch gradients; update/null",
     "target1: all12 prompt/K/V finite differences and Torch gradients; update/null"
   ],
-  "fixture": {
+  "example": {
     "query": [
       0.6,
       -0.2

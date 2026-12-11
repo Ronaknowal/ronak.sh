@@ -450,6 +450,7 @@ function NineTree({
   headerA = 'answer p',
   headerB = 'path mass',
   highlight = null,
+  rootArrows = null,
 }) {
   const rootY = treeLeafY(1, 1);
   const dim = (i, j) => (highlight === null || highlight === i * 3 + j ? 1 : 0.6);
@@ -485,6 +486,36 @@ function NineTree({
               strokeDasharray={root[i] === 0 ? '5 4' : undefined}
               className="reasoning-wire"
             />
+            {rootArrows && Math.abs(rootArrows[i]) > 1e-12
+              ? (() => {
+                  const ux = (edge.x2 - edge.x1) / Math.hypot(edge.x2 - edge.x1, edge.y2 - edge.y1);
+                  const uy = (edge.y2 - edge.y1) / Math.hypot(edge.x2 - edge.x1, edge.y2 - edge.y1);
+                  const nx = uy * (i === 2 ? -1 : 1);
+                  const ny = -ux * (i === 2 ? -1 : 1);
+                  const mx = (edge.x1 + edge.x2) / 2 + nx * 13;
+                  const my = (edge.y1 + edge.y2) / 2 + ny * 13;
+                  const half = (16 + (Math.abs(rootArrows[i]) / 0.2) * 44) / 2;
+                  const dir = rootArrows[i] > 0 ? 1 : -1;
+                  const tx = mx + dir * ux * half, ty = my + dir * uy * half;
+                  const bx = tx - dir * ux * 9, by = ty - dir * uy * 9;
+                  return (
+                    <g data-root-gradient={rootArrows[i]}>
+                      <line
+                        x1={mx - dir * ux * half}
+                        y1={my - dir * uy * half}
+                        x2={bx}
+                        y2={by}
+                        stroke={hues[i]}
+                        strokeWidth={3}
+                      />
+                      <path
+                        d={`M${tx} ${ty}L${bx - uy * 5} ${by + ux * 5}L${bx + uy * 5} ${by - ux * 5}Z`}
+                        fill={hues[i]}
+                      />
+                    </g>
+                  );
+                })()
+              : null}
             {M.answers.map((answer, j) => {
               const ly = treeLeafY(i, j);
               const leafEdge = rim(150, sy, 232, ly, 19, rewards[i * 3 + j] ? 26 : 20);
@@ -909,13 +940,27 @@ export function GradientUpdate() {
   const [rate, setRate] = useState(0.1);
   const [strict, setStrict] = useState(false);
   const { before, after } = M.gradientStep(rate, strict);
+  const signed = (v) => (Math.abs(v) < 1e-12 ? '0' : v > 0 ? `+${f(v, 3)}` : f(v, 3));
   return (
     <Figure id="D08" label="Exact logit gradient and probability update">
-      <Masses
-        names={M.sums.map((s) => `sum ${s}`)}
-        values={before.gradient[0]}
-        maximum={0.25}
-        signed
+      <p className="reasoning-tree-key">
+        The thick arrow beside each root edge is that sum&apos;s root logit gradient: pointing
+        towards the sum raises its logit, pointing back towards the prompt lowers it, and its length
+        grows with the size. The number beside each sum is the same gradient. Leaf columns: the
+        gradient of each answer logit, and the path mass after one ascent step. Leaves ringed in
+        amber receive reward 1.
+      </p>
+      <NineTree
+        label={`Root logit gradient ${vector(before.gradient[0])} drawn as signed arrows on the nine-path tree, with answer-logit gradients and path masses after a step of ${f(rate)}`}
+        root={before.probabilities[0]}
+        child={before.probabilities.slice(1)}
+        rewards={before.paths.map((p) => p.reward)}
+        rootArrows={before.gradient[0]}
+        rootText={(i) => signed(before.gradient[0][i])}
+        columnA={(i, j) => signed(before.gradient[i + 1][j])}
+        columnB={(i, j) => f(after.probabilities[0][i] * after.probabilities[i + 1][j], 4)}
+        headerA="gradient"
+        headerB="mass after"
       />
       <Controls
         reset={() => {

@@ -54,38 +54,46 @@ export function ThresholdTiesFigure() {
 export function PooledCutoffsFigure() {
   const [thresholds, setThresholds] = useState([.5, .5]);
   const [evaluation, setEvaluation] = useState('micro');
-  const [revision, setRevision] = useState(0);
+  const [revision, setRevision] = useState([0, 0]);
   const state = pooledThresholdTrace(thresholds, evaluation);
+  const rail = output => {
+    const label = labelIdentities[output];
+    return <MultiLabelCanvas width={360} height={360} title={`${label.id}: four scores and truths on a common 0–1 scale`}>
+      <text x={15} y={28} style={{ color: label.color }}>{label.id} · {label.name}</text>
+      {[0, .5, 1].map(value => <g key={value}><text x={15} y={280 - 210 * value + 6}>{value}</text><path d={`M53,${280 - 210 * value} H347`} stroke="#49444f" /></g>)}
+      {pooledThresholdScores.map((row, observation) => <g key={observation}>
+        <path d={`M${65 + 84 * observation},70 V280`} stroke="#77707f" />
+        <circle cx={65 + 84 * observation} cy={280 - 210 * row[output]} r={12} stroke={label.color} fill={pooledThresholdTruth[observation][output] ? label.color : '#111114'} />
+        {state.predictions[observation][output] === 1 && <circle cx={65 + 84 * observation} cy={280 - 210 * row[output]} r={18} stroke="#fff" fill="none" />}
+        <text x={65 + 84 * observation} y={316} textAnchor="middle">R{observation}</text><text x={65 + 84 * observation} y={348} textAnchor="middle">{row[output]}</text>
+      </g>)}
+      <path d={`M53,${280 - 210 * thresholds[output]} H347`} stroke="#fff" strokeWidth={2} />
+    </MultiLabelCanvas>;
+  };
+  const cutoff = output => <MultiLabelQuantity label={`${labelIdentities[output].id} cutoff`} value={thresholds[output]} min={0} max={1} step={.01} revision={`${revision[output]}`} onChange={next => setThresholds(previous => previous.map((value, column) => column === output ? next : value))} />;
+  const reset = output => <button type="button" onClick={() => { setThresholds(previous => previous.map((value, column) => column === output ? .5 : value)); setRevision(previous => previous.map((value, column) => column === output ? value + 1 : value)); }}>Reset {labelIdentities[output].id} cutoff</button>;
+  // A's rail and cutoff come first, the combining step and readout sit in the middle, and B's
+  // cutoff and rail close the figure, so every field stays within one screen of what it changes.
   return <MultiLabelFigure job="D18" description="Two output-specific score rails feed either a common count ratio or two per-label ratios">
-    <div className="mlf-columns">{labelIdentities.slice(0, 2).map((label, output) => <div key={label.id}>
-      <MultiLabelCanvas width={360} height={360} title={`${label.id}: four scores and truths on a common 0–1 scale`}>
-        <text x={15} y={28} style={{ color: label.color }}>{label.id} · {label.name}</text>
-        {[0, .5, 1].map(value => <g key={value}><text x={15} y={280 - 210 * value + 6}>{value}</text><path d={`M53,${280 - 210 * value} H347`} stroke="#49444f" /></g>)}
-        {pooledThresholdScores.map((row, observation) => <g key={observation}>
-          <path d={`M${65 + 84 * observation},70 V280`} stroke="#77707f" />
-          <circle cx={65 + 84 * observation} cy={280 - 210 * row[output]} r={12} stroke={label.color} fill={pooledThresholdTruth[observation][output] ? label.color : '#111114'} />
-          {state.predictions[observation][output] === 1 && <circle cx={65 + 84 * observation} cy={280 - 210 * row[output]} r={18} stroke="#fff" fill="none" />}
-          <text x={65 + 84 * observation} y={316} textAnchor="middle">R{observation}</text><text x={65 + 84 * observation} y={348} textAnchor="middle">{row[output]}</text>
-        </g>)}
-        <path d={`M53,${280 - 210 * thresholds[output]} H347`} stroke="#fff" strokeWidth={2} />
-      </MultiLabelCanvas>
-    </div>)}</div>
+    {rail(0)}
+    <FlowControls>{cutoff(0)}{reset(0)}</FlowControls>
     <MultiLabelCanvas width={820} height={255} title="Count TP/FP/FN before division for micro; divide separately before averaging for macro">
       {state.columns.map((column, output) => <g key={output} style={{ color: labelIdentities[output].color }}>
         <text x={16} y={53 + 105 * output}>{labelIdentities[output].id}: TP {column.tp}, FP {column.fp}, FN {column.fn}</text>
         <path d={`M270,${47 + 105 * output} H358 ${evaluation === 'micro' ? `V98 H419` : 'H419'}`} stroke={labelIdentities[output].color} fill="none" />
-        {evaluation === 'macro' && <><text x={435} y={53 + 105 * output}>F1 {number(column.f1)}</text><path d={`M584,${47 + 105 * output} H653 V98`} stroke={labelIdentities[output].color} fill="none" /></>}
+        {evaluation === 'macro' && <><text x={435} y={53 + 105 * output}>F1 {number(column.f1)}</text><path d={`M584,${47 + 105 * output} H653 V${output ? 118 : 78}`} stroke={labelIdentities[output].color} fill="none" /></>}
       </g>)}
       <circle cx={evaluation === 'micro' ? 439 : 653} cy={98} r={20} stroke="#eee8f1" fill="#111114" />
       <text x={evaluation === 'micro' ? 439 : 653} y={104} textAnchor="middle" style={{ paintOrder: 'stroke', stroke: '#050505', strokeWidth: 7, strokeLinejoin: 'round' }}>{evaluation === 'micro' ? 'Σ' : '÷2'}</text>
       <text x={16} y={232}>{evaluation === 'micro' ? `pooled TP ${state.total.tp}, FP ${state.total.fp}, FN ${state.total.fn} → 2TP/(2TP+FP+FN)` : 'two per-output F1 values receive equal weight'} = {number(state.f1)}</text>
     </MultiLabelCanvas>
     <FlowControls>
-      {thresholds.map((value, output) => <MultiLabelQuantity key={output} label={`${labelIdentities[output].id} cutoff`} value={value} min={0} max={1} step={.01} revision={revision} onChange={next => setThresholds(previous => previous.map((cutoff, column) => column === output ? next : cutoff))} />)}
       <label>Evaluation<select aria-label="Cutoff evaluation" value={evaluation} onChange={event => setEvaluation(event.target.value)}><option value="micro">micro · pool first</option><option value="macro">macro · divide first</option></select></label>
-      <button type="button" onClick={() => { setThresholds([.5, .5]); setEvaluation('micro'); setRevision(value => value + 1); }}>Reset both cutoffs</button>
     </FlowControls>
-    <FlowReadout>Cutoffs A={number(thresholds[0])}, B={number(thresholds[1])} give TP {state.total.tp}, FP {state.total.fp}, FN {state.total.fn}. Micro F1 is {number(state.micro.f1)} and macro F1 is {number(state.macro.f1)}; the selected objective is {evaluation}. The four-row illustration is distinct from thresholds.py’s six-row recorded fixture.</FlowReadout>
+    <FlowReadout>Cutoffs A={number(thresholds[0])}, B={number(thresholds[1])} give TP {state.total.tp}, FP {state.total.fp}, FN {state.total.fn}. Micro F1 is {number(state.micro.f1)} and macro F1 is {number(state.macro.f1)}; the selected objective is {evaluation}.</FlowReadout>
+    <FlowControls>{cutoff(1)}{reset(1)}</FlowControls>
+    {rail(1)}
+    <p>The four-row illustration is distinct from thresholds.py’s six-row saved example.</p>
   </MultiLabelFigure>;
 }
 

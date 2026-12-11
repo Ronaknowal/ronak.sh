@@ -1,0 +1,158 @@
+{
+ "390": {
+  "overflowDoc": 0,
+  "wide": [
+   "path.[object SVGAnimatedString] 6368",
+   "path.[object SVGAnimatedString] 6438"
+  ],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ →  Spans are those printed by pii_eval.py.\n\nTake the rows in o",
+   "runon? cCh | mDe | eMo | aMe | tDo | vBe | rXi"
+  ],
+  "process": [
+   "owner: In the first story the assistant searched the help centre and received the page with the p",
+   "owner: A travel agency's assistant has the tools , , and . Write , where is a list of (tool, args",
+   "owner: Rebuff repository: four layers (heuristics, LLM detection, vector store, canary tokens); a"
+  ],
+  "clipped": [],
+  "fontPx": 16,
+  "minFont": [
+   [
+    "Context window built from four sources, ",
+    13.611,
+    "true"
+   ],
+   [
+    "Request path: input checks, model, outpu",
+    13.611,
+    "true"
+   ],
+   [
+    "Signature check of one attack in four en",
+    13.611,
+    "true"
+   ],
+   [
+    "Classifier scores of 90 attacks above th",
+    13.611,
+    "true"
+   ],
+   [
+    "Confusion matrix at threshold 0.30",
+    14,
+    "true"
+   ],
+   [
+    "Missed-attack rate against false-positiv",
+    13.611,
+    "true"
+   ],
+   [
+    "Expected cost per 1,000 requests against",
+    13.611,
+    "true"
+   ],
+   [
+    "Guard model prompt with task, categories",
+    13.611,
+    "true"
+   ],
+   [
+    "Tool calls passing through the tool gate",
+    13.611,
+    "true"
+   ]
+  ],
+  "htmlMinFont": [
+   14.4,
+   "gr-pii-method regex"
+  ],
+  "gaps": [],
+  "gapMax": 463,
+  "noEffect": [],
+  "selects": 0,
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ },
+ "1280": {
+  "overflowDoc": 0,
+  "wide": [
+   "path.[object SVGAnimatedString] 6946",
+   "path.[object SVGAnimatedString] 7016"
+  ],
+  "labels": [],
+  "fill": [],
+  "text": [
+   "/[A-Za-z]_\\{?[a-z0-9]/ →  Spans are those printed by pii_eval.py.\n\nTake the rows in o",
+   "runon? yDo | cCh | mDe | eMo | aMe | tDo | vBe | rXi"
+  ],
+  "process": [
+   "owner: In the first story the assistant searched the help centre and received the page with the p",
+   "owner: A travel agency's assistant has the tools , , and . Write , where is a list of (tool, args",
+   "owner: Rebuff repository: four layers (heuristics, LLM detection, vector store, canary tokens); a"
+  ],
+  "clipped": [],
+  "fontPx": 16,
+  "minFont": [
+   [
+    "Context window built from four sources, ",
+    14,
+    ""
+   ],
+   [
+    "Request path: input checks, model, outpu",
+    14,
+    ""
+   ],
+   [
+    "Signature check of one attack in four en",
+    14,
+    ""
+   ],
+   [
+    "Classifier scores of 90 attacks above th",
+    14,
+    ""
+   ],
+   [
+    "Confusion matrix at threshold 0.30",
+    14,
+    ""
+   ],
+   [
+    "Missed-attack rate against false-positiv",
+    14,
+    ""
+   ],
+   [
+    "Expected cost per 1,000 requests against",
+    14,
+    ""
+   ],
+   [
+    "Guard model prompt with task, categories",
+    14,
+    ""
+   ],
+   [
+    "Tool calls passing through the tool gate",
+    14,
+    ""
+   ]
+  ],
+  "htmlMinFont": [
+   14.4,
+   "gr-pii-method regex"
+  ],
+  "gaps": [],
+  "gapMax": 397,
+  "noEffect": [],
+  "selects": 0,
+  "errors": [],
+  "sweepIssues": [],
+  "sweepCount": 0
+ }
+}

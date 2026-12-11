@@ -1,0 +1,11 @@
+n = 10 graded answers per model
+  model A (true 0.82): 8/10 = 0.800, 95% interval 0.490 to 0.943
+  model B (true 0.78): 8/10 = 0.800, 95% interval 0.490 to 0.943
+n = 1000 graded answers per model
+  model A (true 0.82): 819/1000 = 0.819, 95% interval 0.794 to 0.842
+  model B (true 0.78): 791/1000 = 0.791, 95% interval 0.765 to 0.815
+
+answers per model to detect 0.82 vs 0.78 (5% test, 80% power): 1566
+answers per model to detect 0.82 vs 0.80: 6036
+
+judge cost: 200 req/s x 5% x $0.003 = $0.030/s = $108/hour

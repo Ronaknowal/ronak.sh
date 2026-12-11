@@ -1,0 +1,48 @@
+{
+  "topicId": "cost-optimization-tco-analysis",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/cost-optimization-tco-analysis/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-09T23:34:10.581030+00:00",
+      "manuscript": "src/learn/data/topics/cost-optimization-tco.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/CostTcoDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/cost-optimization-tco.jsx": "317c1a829efbad577fc0ad1a6b05b22f412113d8fabb92576434de2bc7ced1a6",
+        "src/learn/components/lesson-labs/CostTcoShared.jsx": "3e2cf76cb857470979b789dab2f94f1915b2a743dbdb0b4a70c06582d8680243",
+        "src/learn/components/lesson-labs/CostTcoDrawings.jsx": "8c7f93973cfc0a36ba3ab6f5a6d05bcc76ee2d335b2d78bdd184ebd11328b655",
+        "src/learn/components/lesson-labs/CostTcoLabs.jsx": "4eaa4c9834639f14ba9b23ebac17656a15edf400205f32f4de74ca47586fcb70",
+        "src/learn/components/lesson-labs/cost-tco.css": "36e6932dcc4e2bf6a7798126b6e2df073f983c4f6ac9bf792b38d2aed414412e",
+        "src/learn/data/cost-tco-models.js": "31016cfb825171eb32ab33e61c19f3a3946e5b2c34e1f0acfd52674012aee171",
+        "src/learn/data/cost-tco-data.js": "6f4f6589be72d7ba7429905fa74f6a0bbdcf7479a7bb756f42d1e0c78882f401",
+        "public/learn-code/cost-tco/README.md": "4df5f8aee3b9b0e842016d27758eb4bb0e488c231de41ef1d29960e63c30f37d",
+        "public/learn-code/cost-tco/break_even.json": "dfb385b60cc081a349369e1ff063a7aab020d72c1180c31f7c992a06fec44fcf",
+        "public/learn-code/cost-tco/break_even.py": "4f9e452575a53e45fe9f6648f33fb9df3264f2da4613ae2b68b81c605060d667",
+        "public/learn-code/cost-tco/break_even.py.stdout.txt": "aea1859f8cff620f7c6123c94fce9681d6ee6526b5b07c80b7e2f201896e4a10",
+        "public/learn-code/cost-tco/buy_vs_rent.json": "e0c2addc2dd9663b694cb8e624bd787ec453b6bed2ffc62a7a7d9f2c38540150",
+        "public/learn-code/cost-tco/buy_vs_rent.py": "0100ddcb32b09597ca29b6d5537ae53e526ebdbcfe72e14b3847b06092ab18fb",
+        "public/learn-code/cost-tco/buy_vs_rent.py.stdout.txt": "5b73816a8b2e6765ffa8db6b83bf45623cd2d6a0d3a087f20480abcdaca0c7cf",
+        "public/learn-code/cost-tco/cost_stack.json": "2fbe40a50c6126c9f208182bf7ebd3857e5ebac45a1f808a74250d77c1797568",
+        "public/learn-code/cost-tco/cost_stack.py": "f21305e891387e3e8abc9504bd6d137790abb6333226e1cc335f21598df9085c",
+        "public/learn-code/cost-tco/cost_stack.py.stdout.txt": "3c3a7f028422ff7abf4ba5ad5753db03287e6ff0f810858d1ad2b3a17a5041b1",
+        "public/learn-code/cost-tco/data-provenance.md": "40a74ede83226d45832ea4db4b160565bc1f63ff521d6077e54676a08ba981e9",
+        "public/learn-code/cost-tco/reserve_mix.json": "54f32797d7b83fbf0cf7576fa664132082b3e2fbfb279a4997f92accceb5f443",
+        "public/learn-code/cost-tco/reserve_mix.py": "3d9c43e8949533537efada96dd6f6f156f5ff5182893ef348a401b07f8fe0a97",
+        "public/learn-code/cost-tco/reserve_mix.py.stdout.txt": "336ae9a4cac9abce72a89ada4b4a803f5adb1b437c7082bb767a7114718442b3",
+        "public/learn-code/cost-tco/scipy_bridge.py": "62422df5fcb35d3178355d46bc12699f7435f5e55b5ab3997d511eb60de5d05e",
+        "public/learn-code/cost-tco/scipy_bridge.py.stdout.txt": "16a0ccfa78489665b28b98ca8b0f0b50da8cb40f1d00d2b15468594956ea7498",
+        "public/learn-code/cost-tco/sensitivity.json": "18f447f53d3d8a43d3838fa9aeb77dd140c7e597d6511b7ccddba7b5c9818e1c",
+        "public/learn-code/cost-tco/sensitivity.py": "654918d31275425362ddb338f17a00b5ecb39b9435a71b28e6a7c9e893765b5f",
+        "public/learn-code/cost-tco/sensitivity.py.stdout.txt": "dd793f05b137ca80da92550ca78da75a8e624d4027c4cd5d8be018a07b91e32f",
+        "public/learn-code/cost-tco/tco_inputs.json": "9939da4fee0174ef4903ee4426c9f520a1a5806480070d664a620815e3eaee52",
+        "public/learn-code/cost-tco/tco_model.py": "da25527269b954a72ba4a16b8e3efad01490a93223069356ad621b69f48895b7"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the rewritten lesson against review.md Corrections; then close implementation."
+  }
+}

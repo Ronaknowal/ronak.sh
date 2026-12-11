@@ -1,0 +1,18 @@
+600-token chunks, one gleaning: 2,000 chunks
+  extraction               4,000 calls     9,694,000 in   1,600,000 out cost     40.23
+  description summaries    5,000 calls     3,000,000 in     750,000 out cost     15.00
+  community reports        2,680 calls    10,720,000 in   2,680,000 out cost     53.60
+  total                                   23,414,000 in   5,030,000 out cost    108.83
+  input tokens per corpus token: 23.4
+1,200-token chunks, one gleaning: 909 chunks
+  extraction               1,818 calls     5,496,723 in     727,200 out cost     21.01
+  description summaries    5,000 calls     3,000,000 in     750,000 out cost     15.00
+  community reports        2,680 calls    10,720,000 in   2,680,000 out cost     53.60
+  total                                   19,216,723 in   4,157,200 out cost     89.61
+  input tokens per corpus token: 19.2
+600-token chunks, no gleaning: 2,000 chunks
+  extraction               2,000 calls     4,400,000 in     800,000 out cost     19.00
+  description summaries    5,000 calls     3,000,000 in     750,000 out cost     15.00
+  community reports        2,680 calls    10,720,000 in   2,680,000 out cost     53.60
+  total                                   18,120,000 in   4,230,000 out cost     87.60
+  input tokens per corpus token: 18.1

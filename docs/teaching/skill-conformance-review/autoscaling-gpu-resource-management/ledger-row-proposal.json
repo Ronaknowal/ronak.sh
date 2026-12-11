@@ -1,0 +1,47 @@
+{
+  "autoscaling-gpu-resource-management": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/autoscaling-gpu-resource-management/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-08T19:07:31.098133+00:00",
+      "manuscript": "src/learn/data/topics/autoscaling-gpu.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/autoscaling/AutoscalingFigures.jsx",
+      "research": "docs/teaching/skill-conformance-review/autoscaling-gpu-resource-management/research.md",
+      "files": {
+        "src/learn/data/topics/autoscaling-gpu.jsx": "e65c6022d96a673230eee2e10777f6b1fcfa6e6938c0b07914c58bef3eaf3d2c",
+        "src/learn/components/lesson-labs/autoscaling/AutoscalingDrawing.jsx": "1f73442fd4d6c5770472ce22f2f3ff87c126595fc4da828414cc712e47f11220",
+        "src/learn/components/lesson-labs/autoscaling/AutoscalingFigures.jsx": "da2ab3a9d7f2f2d06d009f68ba89b01db9418e9505c73cfe623569a93090bfd8",
+        "src/learn/components/lesson-labs/autoscaling/FleetLab.jsx": "ac8fb88ab40f8cd0d151a89def724a4f71de00794c9b14b4e5988dd25878abe0",
+        "src/learn/components/lesson-labs/autoscaling/autoscaling.css": "6db2ec680c53b0f879d4d25568a7d13796ffc1e96d65956a8eebca85b8e0f653",
+        "src/learn/components/lesson-labs/autoscaling/autoscalingModel.js": "93cedcc01461a572ab1426c952d327df155bb6792fe1cec7e3b35dc3369ca92e",
+        "public/learn-code/autoscaling-gpu/AZURE-DATA-LICENSE.txt": "9bbc1ea9fe5c96df01b311a2ac864d5b18fc87b9948bfd14770e4b44db755ee9",
+        "public/learn-code/autoscaling-gpu/README.md": "9cdf5a1f47117691f10b0766e0e377538b843b50fc293f88ab08d3c2d544051d",
+        "public/learn-code/autoscaling-gpu/azure-llm-conversation-2023.csv": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+        "public/learn-code/autoscaling-gpu/capacity_rule.py": "6a5121a76be9ca47856488e0e2e4021fca372ce67dc327676d32610295fd60cd",
+        "public/learn-code/autoscaling-gpu/capacity_rule.py.stdout.txt": "87a018a3f46cf7af96e5453721c100cb95505f999244095d7bcbde67d14b41b9",
+        "public/learn-code/autoscaling-gpu/data-provenance.md": "f450eac10612f0ae6c90e5a320440afeee1301379aa91e8975fb9e121e632165",
+        "public/learn-code/autoscaling-gpu/fleet-results.json": "56679ad414ee3845c9a1887f0904d98160dc0a70dc268ea7774e81ccd0c27cc1",
+        "public/learn-code/autoscaling-gpu/fleet_model.py": "514707d9ebca85f8bafdb3cc52139a935187f59a223c2777c56425e4e0336019",
+        "public/learn-code/autoscaling-gpu/fleet_simulation.py": "5af6560d0346fc47ed4035840fb13a733feac1f8d9d2275faeebb608d30c88aa",
+        "public/learn-code/autoscaling-gpu/fleet_simulation.py.stdout.txt": "96a060c9d069c552c8c8778d4b851d1706b578408b74a132268016ccddc943a4",
+        "public/learn-code/autoscaling-gpu/holt_winters_bridge.py": "8c04ec7ea38a0fdd41735b5a7cb4b4b9f12b68c006219d17a6b89c476227442e",
+        "public/learn-code/autoscaling-gpu/holt_winters_bridge.py.stdout.txt": "d8fd087dc1556b5b39f266134a8bfd0f1d6a12b1c559893cdc2eeb77116361da",
+        "public/learn-code/autoscaling-gpu/hpa_rule.py": "f53f73452b7940225f1c16f9934b4d0842ad3d2e1678446a18d52e3f59b0ccae",
+        "public/learn-code/autoscaling-gpu/hpa_rule.py.stdout.txt": "89acbf1db0994d38fee0015ff526a169b563bf7acb51fb73ce1c65b750e35ce2",
+        "public/learn-code/autoscaling-gpu/keda-scaledobject.yaml": "5e9dad6673803cca22567a2cd12883a2c4e3217840416cb721fa376ca89f1bba",
+        "public/learn-code/autoscaling-gpu/spot_drain.py": "b860611e478445cac1818df0f063d24f7bd24ec750e6532d4fe5059b003c9056",
+        "public/learn-code/autoscaling-gpu/spot_drain.py.stdout.txt": "971ff0182910282fee4ac339c8e3a36a2f4d8b7779e88cc51160abb7582e6f09",
+        "public/learn-code/autoscaling-gpu/trace_replay.py": "2e6e808809fbbbae68bb29899e88859f26cbd50019e7317fce15e84942827363",
+        "public/learn-code/autoscaling-gpu/trace_replay.py.stdout.txt": "581612759d7b687aab1d6c5ccd043e205a8765cd2d4d9074be5f6680d1ac30e8",
+        "public/learn-code/autoscaling-gpu/vllm-hpa.yaml": "614f3d204bb155532bc9dfe9f8906f8d17286f21757fbd211ebdc148888b7ccd"
+      }
+    },
+    "implementation": {
+      "status": "in-progress",
+      "independentReview": "docs/teaching/skill-conformance-review/autoscaling-gpu-resource-management/review.md"
+    },
+    "nextAction": "Independent closure review of the rewritten lesson (full rewrite of 8 Dec 2026) against review.md Corrections; then integrate and set implementation complete."
+  }
+}

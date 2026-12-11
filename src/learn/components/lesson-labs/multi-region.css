@@ -1,0 +1,44 @@
+/* Multi-Region & Global Inference Infrastructure: drawings and labs in the reading flow. */
+.mrg-flow .mrg-figure { margin: 2rem 0 2.4rem; min-width: 0; }
+.mrg-flow .mrg-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.mrg-flow .mrg-drawing-box { width: 100%; min-width: 0; }
+.mrg-flow .mrg-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.mrg-flow .mrg-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.mrg-flow .mrg-drawing text.mrg-strong { font-weight: 600; }
+
+.mrg-flow .mrg-table { max-width: 100%; min-width: 0; margin: 1em 0; }
+.mrg-flow .mrg-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.mrg-flow .mrg-table td, .mrg-flow .mrg-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.mrg-flow .mrg-table thead th { color: #bfc2cf; font-weight: 500; }
+.mrg-flow .mrg-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.mrg-flow .mrg-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.mrg-flow .mrg-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.mrg-flow .mrg-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.mrg-flow .mrg-cards dd { display: inline; margin: 0; }
+
+.mrg-flow .mrg-math { overflow-x: auto; max-width: 100%; }
+.mrg-flow .mrg-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.mrg-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.mrg-flow .flow-choice { flex-wrap: wrap; }
+.mrg-flow .mrg-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.mrg-flow .mrg-practice details { margin: 0.6em 0; }
+.mrg-flow .mrg-practice summary { cursor: pointer; color: #f0cd7c; }
+.mrg-flow pre { max-width: 100%; }
+.mrg-flow .mrg-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.mrg-flow .mrg-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.mrg-flow .mrg-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 2px; flex: none; }
+.mrg-flow .mrg-key i.mrg-key-dashed { border: 2px dashed #bfc2cf; background: transparent; }
+.mrg-flow .mrg-key i.mrg-key-triangle { width: 0; height: 0; border-radius: 0; background: none; border-left: 0.45em solid transparent; border-right: 0.45em solid transparent; border-top: 0.75em solid; }
+.mrg-flow .mrg-key i.mrg-key-line { height: 0; border-top: 3px solid currentColor; border-radius: 0; }
+.mrg-flow ol.mrg-steps, .mrg-flow ol.mrg-stage-list { list-style: decimal; padding-left: 1.6em; margin: 0.8em 0 1.2em; line-height: 1.6; }
+.mrg-flow ol.mrg-stage-list { color: #bfc2cf; font-size: 0.95em; }
+.mrg-flow ol.mrg-steps li, .mrg-flow ol.mrg-stage-list li { margin: 0.25em 0; }
+.mrg-flow ul { list-style: disc; padding-left: 1.4em; }
+.mrg-flow ul li { margin: 0.35em 0; line-height: 1.65; }
+.mrg-flow .mrg-practice pre { overflow-x: auto; padding: 0.8em; background: #17181d; border-radius: 6px; font: 0.85em/1.5 "JetBrains Mono", "Fira Code", monospace; }

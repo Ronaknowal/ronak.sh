@@ -1,0 +1,246 @@
+{
+ "W": 768,
+ "prof": "p32",
+ "rootFont": "32px",
+ "overflow": 0,
+ "scrollers": [],
+ "math": [],
+ "codeBreaks": [],
+ "bad": [],
+ "raw": [
+  "he cosine printed by embed_corpus.py; angles between ",
+  "q4 is_private",
+  "ed model is 0.779 in embed_corpus.py, and recall@1 mo",
+  " to 100,000 vectors (faiss_bench.py). Exact search sc",
+  "r query, measured by faiss_bench.py on 100,000 synthe",
+  "embed_corpus.py",
+  "Download embed_corpus.py",
+  "embed_corpus.py.stdout.txt",
+  "Download embed_corpus.py.stdout.txt",
+  "infonce_numpy.py",
+  "Download infonce_numpy.py",
+  "infonce_numpy.py.stdout.txt",
+  "Download infonce_numpy.py.stdout.txt",
+  "build_corpus.py",
+  "Download build_corpus.py",
+  "build_corpus.py.stdout.txt",
+  "Download build_corpus.py.stdout.txt",
+  "finetune_mrl.py",
+  "Download finetune_mrl.py",
+  "finetune_mrl.py.stdout.txt",
+  "Download finetune_mrl.py.stdout.txt",
+  "ann_scratch.py",
+  "Download ann_scratch.py",
+  "ann_scratch.py.stdout.txt",
+  "Download ann_scratch.py.stdout.txt",
+  "faiss_bench.py",
+  "Download faiss_bench.py",
+  "faiss_bench.py.stdout.txt",
+  "Download faiss_bench.py.stdout.txt",
+  "filtered_search.py",
+  "Download filtered_search.py",
+  "filtered_search.py.stdout.txt",
+  "Download filtered_search.py.stdout.txt",
+  "updates_deletes.py",
+  "Download updates_deletes.py",
+  "updates_deletes.py.stdout.txt",
+  "Download updates_deletes.py.stdout.txt",
+  "memory_sizing.py",
+  "Download memory_sizing.py",
+  "memory_sizing.py.stdout.txt",
+  "Download memory_sizing.py.stdout.txt"
+ ],
+ "unk": [],
+ "process": [],
+ "tables": [
+  {
+   "cards": false,
+   "sw": 691,
+   "cw": 691
+  },
+  {
+   "cards": false,
+   "sw": 691,
+   "cw": 691
+  }
+ ],
+ "svg": [
+  {
+   "mech": "embedding-anatomy",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "bi-cross-encoder",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "similarity-metrics",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "infonce-matrix",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "truncation",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "scaling",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "ivf-cells",
+   "kind": "minfont",
+   "v": 99,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "pq-adc",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "hnsw-layers",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "recall-latency",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "filtered-search",
+   "kind": "minfont",
+   "v": 99,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "shards",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  },
+  {
+   "mech": "memory-bars",
+   "kind": "minfont",
+   "v": 13.44,
+   "narrow": false,
+   "w": 691
+  }
+ ],
+ "errs": [],
+ "sweepIssues": 0,
+ "sweepSample": [],
+ "gaps": [
+  {
+   "name": "temperature",
+   "g": [
+    171,
+    16
+   ],
+   "max": 171
+  },
+  {
+   "name": "dims",
+   "g": [
+    216,
+    16
+   ],
+   "max": 216
+  },
+  {
+   "name": "ivf K",
+   "g": [
+    305,
+    158
+   ],
+   "max": 305
+  },
+  {
+   "name": "ivf nprobe",
+   "g": [
+    447,
+    16
+   ],
+   "max": 447
+  },
+  {
+   "name": "hnsw M",
+   "g": [
+    297,
+    158
+   ],
+   "max": 297
+  },
+  {
+   "name": "hnsw ef",
+   "g": [
+    438,
+    16
+   ],
+   "max": 438
+  },
+  {
+   "name": "filter share",
+   "g": [
+    216,
+    16
+   ],
+   "max": 216
+  },
+  {
+   "name": "memory N",
+   "g": [
+    74,
+    338
+   ],
+   "max": 338
+  },
+  {
+   "name": "memory d",
+   "g": [
+    215,
+    197
+   ],
+   "max": 215
+  },
+  {
+   "name": "memory format",
+   "g": [
+    396,
+    16
+   ],
+   "max": 396
+  }
+ ],
+ "labMinFont": 13.44
+}

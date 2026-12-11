@@ -2,7 +2,7 @@
 
 python distillation_evaluate.py --verify --output evaluation-contracts.json
 The scientific driver opens test data only after sealing all student selections.
-Native poem evaluation uses the separately supplied SFT evaluation helper.
+Native poem evaluation uses the separately included SFT evaluation helper.
 """
 import argparse
 import hashlib

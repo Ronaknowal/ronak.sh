@@ -44,6 +44,15 @@
 .grouped-bars > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, auto); gap: .7rem; align-items: center; margin: .6rem 0; }
 .grouped-bar-axis { height: .8rem; background: #303030; }
 .grouped-bar-axis i { display: block; height: 100%; }
+.grouped-qbars { margin: .8rem 0; }
+.grouped-qfields { flex: 1 1 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.2rem; align-items: end; }
+.grouped-qfields .grouped-field { flex-direction: column; align-items: flex-start; }
+.grouped-qbars > p { margin: 0 0 .4rem; }
+.grouped-qbars-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr); gap: .3rem .8rem; align-items: center; padding: .25rem 0; border-bottom: 1px solid #303030; }
+.grouped-qbars-head { font-size: .85em; color: #ccc; border-bottom-color: #555; }
+.grouped-qbars-cell { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; min-width: 0; }
+.grouped-qbars-cell .grouped-bar-axis { display: block; }
+.grouped-qbars output { font-variant-numeric: tabular-nums; }
 .grouped-signed { background: linear-gradient(to right, #303030 49.7%, #aaa 49.7%, #aaa 50.3%, #303030 50.3%); }
 .grouped-stop { display: inline-block; border-top: 3px double #f29f91; border-bottom: 3px double #f29f91; padding: .1rem .25rem; color: #f29f91; }
 .grouped-preference-math { position: relative; overflow: hidden; max-width: 100%; min-width: 0; }
@@ -60,6 +69,10 @@
   .grouped-branch:has(> .grouped-pair) > p { margin: .3rem 0; font-size: .82em; }
   .grouped-bars > div { grid-template-columns: minmax(0,1fr) minmax(0,auto); }
   .grouped-bars > div > div { grid-column: 1 / -1; grid-row: 2; }
+  .grouped-qbars { font-size: .82em; }
+  .grouped-qbars-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .grouped-qbars-row > [role=rowheader] { grid-column: 1 / -1; }
+  .grouped-qbars-head > [role=columnheader]:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .grouped-hash { word-break: break-all; font-size: .9em; }
 .grouped-nowrap { white-space: nowrap; }

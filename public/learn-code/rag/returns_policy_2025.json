@@ -1,0 +1,14 @@
+{
+  "note": "The returns page as it read before the update of 2 November 2026. Used only by index_updates.py.",
+  "document": {
+    "id": "returns-policy",
+    "title": "Returning an item",
+    "updated": "2025-03-01",
+    "sections": [
+      {"heading": "Who can return", "text": "You can return most items bought from Acme Outfitters online or in one of our stores. Items must be unworn and unwashed, with the original tags still attached. Footwear must come back in its original box."},
+      {"heading": "How long you have", "text": "For orders delivered in the United States, the return window is 60 days from the delivery date. Items bought in a store can be returned within 60 days of the purchase date shown on the receipt."},
+      {"heading": "How to start a return", "text": "Sign in, open Orders and choose Start a return next to the item. Choose a reason and print the prepaid return label. You can also bring online orders to any Acme store."},
+      {"heading": "Return shipping", "text": "Return shipping is free for orders delivered in the United States when you use our prepaid label."}
+    ]
+  }
+}

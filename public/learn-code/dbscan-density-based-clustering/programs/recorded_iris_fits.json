@@ -1,7 +1,7 @@
 {
   "role": "Seven retained fits from original source; projection is packaging only, not a new estimator or metric execution.",
   "source": {
-    "path": "docs/teaching/drafts/dbscan-density-based-clustering/author-calculations.json",
+    "path": "calculations.json (lesson workspace; not included)",
     "bytes": 37944,
     "sha256": "58fca03512d78077d789bbb073258015fe1c20778c4a4f54fd8cedc1f01d57a6",
     "recorded_at": "2026-09-11T22:38:20.780490+00:00"

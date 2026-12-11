@@ -1,0 +1,22 @@
+light load: 432 requests in 30 minutes; wanted output: mean 312, longest 1,088 tokens; 75.0 tokens/s against a refill of 100/s
+  policy   max_tokens  admitted   refused  cut short  generated  most in 60 s  lowest level  most reserved, unused
+  reserve         512       432         0         88    117,477         6,429         3,241                  2,664
+  reserve       1,024       431         1          6    133,614         7,420           656                  5,284
+  reserve       2,048       384        48          0    119,757         5,819            17                  6,992
+  reserve       4,096       166       266          0     56,991         3,245           109                  8,072
+  actual          512       432         0         88    117,477         6,429         4,608                      -
+  actual        1,024       432         0          6    133,890         7,696         3,552                      -
+  actual        2,048       432         0          0    134,064         7,696         3,552                      -
+  actual        4,096       432         0          0    134,064         7,696         3,552                      -
+
+heavy load: 1183 requests in 30 minutes; wanted output: mean 319, longest 1,181 tokens; 209.5 tokens/s against a refill of 100/s
+  policy   max_tokens  admitted   refused  cut short  generated  most in 60 s  lowest level  most reserved, unused
+  reserve         512       687       496        157    184,360        10,357             0                  2,614
+  reserve       1,024       558       625         10    183,047         9,095             0                  5,424
+  reserve       2,048       566       617          0    178,215         6,741             0                  6,054
+  reserve       4,096       224       959          0     69,189         4,187             8                  8,122
+  actual          512       671       512        165    184,944        10,528        -1,341                      -
+  actual        1,024       577       606          6    185,278        11,125        -1,309                      -
+  actual        2,048       571       612          0    185,274        11,125        -1,342                      -
+  actual        4,096       571       612          0    185,274        11,125        -1,342                      -
+

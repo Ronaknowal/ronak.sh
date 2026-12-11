@@ -63,7 +63,7 @@ def frozen_digest(model):
 def cache_check(model, prompt_ids, eos_id, steps=3):
     """Compare ordinary native cached generation to complete fresh recomputation.
 
-    EOS stopping is disabled for this fixed-length parity fixture. The scientific
+    EOS stopping is disabled for this fixed-length parity check. The scientific
     evaluator separately uses actual EOS stopping and explicit emitted lengths.
     """
     ids = torch.tensor([prompt_ids])

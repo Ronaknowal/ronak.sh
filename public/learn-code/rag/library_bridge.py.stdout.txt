@@ -1,0 +1,14 @@
+BM25: same top-5 set for 25 of 50 questions, same top-5 order for 10
+  'the' in 64 of 78 chunks: Lucene IDF 0.203, rank_bm25 IDF 0.857 (raw log ratio -1.493)
+  'returns' in 6 of 78 chunks: Lucene IDF 2.498, rank_bm25 IDF 2.412 (raw log ratio 2.412)
+  'rl-204' in 4 of 78 chunks: Lucene IDF 2.865, rank_bm25 IDF 2.807 (raw log ratio 2.807)
+
+semantic_search: same top 5 as the NumPy product for 50 of 50 questions
+FAISS IndexFlatIP: same top 5 for 50 of 50; largest score difference 2.4e-07
+
+Is there a fee to swap a jacket for a bigger size?
+   -3.054  sizing / Between sizes
+   -4.050  exchanges / Cost
+   -8.140  exchanges / How exchanges work
+   -8.664  gear-trade-in / How trade-in works
+  -10.825  repairs / Paid repairs

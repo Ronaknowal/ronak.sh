@@ -18,22 +18,35 @@
 .mix-table caption { text-align:left; margin-bottom:.6rem; color:#bbb; }
 .mix-scroll { overflow-x:auto; max-width:100%; padding:.15rem 0 .5rem; container-type:inline-size; }
 .mix-scroll:focus-visible { outline:2px solid #efbc68; outline-offset:3px; }
-/* Narrow columns (phones): every table row (except two-column quantity/value tables) becomes a labelled card, so no column is ever hidden. Wider columns keep ordinary tables. */
+/* A table stays a table while it fits its column (useTableFit measures it at the reader's text size); otherwise every row (except two-column quantity/value tables) becomes a labelled card, so no column is ever hidden. Before the first measurement, narrow containers use cards. */
 @container (max-width: 20em) or (max-width: 480px) {
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table,
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table caption,
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table tbody,
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table tr,
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table th,
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table td { display:block; width:auto; }
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table tr { padding:.45rem 0 .55rem; border-bottom:1px solid #343434; }
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table th,
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table td { border:0; padding:.12rem 0; }
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table tbody th { font-weight:700; }
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table td { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 .8em; }
-  .mix-scroll:not(.is-matrix):not(.is-pair) .mix-table td::before { content:attr(data-label); color:#9a9a9a; }
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table,
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table caption,
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table tbody,
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table tr,
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table th,
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table td { display:block; width:auto; }
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table tr { padding:.45rem 0 .55rem; border-bottom:1px solid #343434; }
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table th,
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table td { border:0; padding:.12rem 0; }
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table tbody th { font-weight:700; }
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table td { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 .8em; }
+  .mix-scroll:not(.is-matrix):not(.is-pair):not([data-layout]) .mix-table td::before { content:attr(data-label); color:#9a9a9a; }
 }
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table,
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table caption,
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table tbody,
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table tr,
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table th,
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table td { display:block; width:auto; }
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table tr { padding:.45rem 0 .55rem; border-bottom:1px solid #343434; }
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table th,
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table td { border:0; padding:.12rem 0; }
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table tbody th { font-weight:700; }
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table td { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 .8em; }
+.mix-scroll[data-layout="stack"]:not(.is-matrix):not(.is-pair) .mix-table td::before { content:attr(data-label); color:#9a9a9a; }
 /* The wide per-seed exposure table keeps every column on a 768 px or wider column at a 32 px font. */
 .mix-scroll.is-compact .mix-table th,.mix-scroll.is-compact .mix-table td { padding:.5rem .25rem; }
 /* The pacing matrix keeps its rows-by-columns geometry; its cells shrink instead. */

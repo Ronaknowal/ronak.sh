@@ -1,0 +1,146 @@
+/* Inference System Architecture: drawings sit on the page background at reading width.
+   Geometry is laid out in CSS pixels from the column width and the reader's text size
+   (ArchitecturePrimitives.jsx), so nothing here scales text with a viewBox. */
+.ia-lesson {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.ia-lesson code {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.ia-figure {
+  margin: 1.6em 0 1.1em;
+  padding: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.ia-figure svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+.ia-plot {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 0.9em;
+}
+.ia-label {
+  paint-order: stroke;
+  stroke: #0b0b0d;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  font-family: inherit;
+}
+.ia-lab {
+  margin-block: 1.75rem;
+}
+.ia-lab .ia-figure {
+  margin-bottom: 0.4em;
+}
+.ia-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75em 1.25em;
+  margin: 0.5em 0 0.5em;
+  font-size: max(12px, 0.9em);
+}
+.ia-controls button,
+.ia-controls input {
+  font: inherit;
+}
+.ia-slider {
+  display: grid;
+  gap: 0.3em;
+  flex: 1 1 13em;
+  max-width: 24em;
+  min-width: 0;
+  color: #c9c9cf;
+}
+.ia-slider-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+}
+.ia-slider-head output {
+  color: #f3d48f;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ia-slider input[type='range'] {
+  width: 100%;
+  accent-color: #e4b752;
+  margin: 0;
+}
+.ia-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  align-items: center;
+  flex: 1 1 100%;
+}
+.ia-choice-label {
+  color: #c9c9cf;
+  margin-right: 0.25em;
+}
+.ia-choice button {
+  color: #f0cd7c;
+  background: #161616;
+  border: 1px solid #5a5a5a;
+  border-radius: 4px;
+  min-height: 2.25em;
+  padding: 0.25em 0.7em;
+  cursor: pointer;
+}
+.ia-choice button[aria-pressed='true'] {
+  border-color: #e4b752;
+  background: #2c2517;
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+.ia-choice button:focus-visible,
+.ia-slider input:focus-visible {
+  outline: 3px solid #ffc04d;
+  outline-offset: 3px;
+}
+.ia-readout {
+  line-height: 1.7;
+  margin: 0.4em 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.ia-readout strong {
+  color: #f3d48f;
+}
+.ia-unstable {
+  color: #ff8a7a;
+  line-height: 1.6;
+  font-size: max(12px, 0.9em);
+  margin: 0.4em 0;
+}
+.ia-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.2em;
+  margin: 0 0 0.6em;
+  color: #c9c9cf;
+  font-size: max(12px, 0.9em);
+}
+.ia-key-offered {
+  color: #ffc36b;
+}
+.ia-key-outage {
+  color: #ff8a7a;
+}
+.ia-math {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ia-math:focus-visible {
+  outline: 2px solid #e4b752;
+  outline-offset: 2px;
+}
+.ia-lesson details > summary {
+  cursor: pointer;
+}

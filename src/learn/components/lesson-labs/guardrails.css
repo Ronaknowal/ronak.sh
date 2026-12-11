@@ -1,0 +1,58 @@
+/* Guardrails: drawings and labs in the reading flow. */
+.gr-flow .gr-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.gr-flow .gr-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.gr-flow .gr-drawing-box { width: 100%; min-width: 0; }
+.gr-flow .gr-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.gr-flow .gr-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.gr-flow .gr-drawing text.gr-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+.gr-flow .gr-drawing text.gr-strong { font-weight: 600; }
+
+.gr-flow .gr-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.gr-flow .gr-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.gr-flow .gr-table td, .gr-flow .gr-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.gr-flow .gr-table thead th { color: #bfc2cf; font-weight: 500; }
+.gr-flow .gr-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.gr-flow .gr-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.gr-flow .gr-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.gr-flow .gr-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.gr-flow .gr-cards dd { display: inline; margin: 0; }
+
+.gr-flow .gr-math { overflow-x: auto; max-width: 100%; position: relative; }
+.gr-flow .gr-math:focus-visible { outline: 2px solid #e4b752; outline-offset: 2px; }
+.gr-flow .flow-readout strong { color: #f3d48f; font-variant-numeric: tabular-nums; }
+.gr-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.gr-flow .gr-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.gr-flow .gr-practice details { margin: 0.6em 0; }
+.gr-flow .gr-practice summary { cursor: pointer; color: #f0cd7c; }
+.gr-flow pre { max-width: 100%; }
+.gr-flow .gr-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.gr-flow .gr-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.gr-flow .gr-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; flex: none; }
+.gr-flow .gr-key i.gr-ring { border: 2px solid #c9cdd8; background: transparent; }
+.gr-flow .gr-key i.gr-bar { border-radius: 1px; height: 0.3em; }
+.gr-flow .gr-tokens { display: flex; flex-wrap: wrap; gap: 0.25em 0.3em; margin: 0.8em 0 0.2em; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.gr-flow .gr-tok { padding: 0.05em 0.3em; border-radius: 3px; border: 1px solid transparent; color: #8d91a0; }
+.gr-flow .gr-tok.gr-seen { color: #e4e7ef; background: #2a2c34; }
+.gr-flow .gr-tok.gr-pii { border-color: #ff7fa8; }
+.gr-flow .gr-tok.gr-pii.gr-seen { background: #ff7fa833; color: #ffd3e0; }
+.gr-flow .gr-tok.gr-chunk-start { box-shadow: -0.18em 0 0 0 #b493ff; margin-left: 0.25em; }
+.gr-flow .gr-tok.gr-stop { outline: 2px solid #f3d48f; outline-offset: 1px; }
+.gr-flow .gr-decision td, .gr-flow .gr-decision th { min-width: 6em; }
+.gr-flow .gr-pii { display: grid; gap: 0.9em; }
+.gr-flow .gr-pii-row { border-top: 1px solid #30333c; padding-top: 0.5em; }
+.gr-flow .gr-pii-row p { margin: 0.2em 0; display: flex; flex-wrap: wrap; gap: 0.2em 0.8em; align-items: baseline; line-height: 1.7; }
+.gr-flow .gr-pii-method { color: #b493ff; min-width: 3.2em; font-size: 0.9em; }
+.gr-flow .gr-pii-text { flex: 1 1 14em; min-width: 0; }
+.gr-flow .gr-pii-verdict { color: #aeb2c0; font-size: 0.9em; }
+.gr-flow .gr-span { padding: 0 0.05em; }
+.gr-flow .gr-span-gold { text-decoration: underline 2px #ff7fa8; text-underline-offset: 0.25em; }
+.gr-flow .gr-span-found { outline: 2px solid #b493ff; outline-offset: 1px; border-radius: 2px; background: #b493ff22; }
+.gr-flow .gr-tok.gr-ctx { text-decoration: underline 0.18em #f3d48f; text-underline-offset: 0.3em; }
+.gr-flow .gr-space { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: pre; }
+.gr-flow .gr-tok { position: relative; }

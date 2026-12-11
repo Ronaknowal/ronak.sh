@@ -1,0 +1,5 @@
+# Only library_bridge.py needs these; every other programme uses the standard library.
+networkx==3.3
+scikit-learn==1.7.2
+numpy==2.4.4
+scipy==1.16.2

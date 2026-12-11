@@ -1,0 +1,25 @@
+Part 1: downtime per year
+      A  N events/yr  independent s  correlated s  nines
+  0.999  1         0     31,536.000             0   3.00
+  0.999  2         0         31.536             0   6.00
+  0.999  3         0          0.032             0   9.00
+  0.999  2         1         31.536         3,600   3.94
+  0.999  3         1          0.032         3,600   3.94
+  0.995  3         1          3.942         3,600   3.94
+
+Part 2: equal regions; load on each survivor after k failures
+  N     u  k  survivor load  safe u
+  2   50%  1         100.0%   50.0%
+  3   60%  1          90.0%   66.7%
+  3   70%  1         105.0%   66.7%
+  4   70%  1          93.3%   75.0%
+  4   70%  2         140.0%   50.0%
+  5   60%  2         100.0%   60.0%
+
+Part 3: unequal regions with a residency rule (capacity and demand in replica-loads)
+total capacity 140, total demand 82 (59% of capacity); spare 58 >= largest region 45
+no failure       Frankfurt 36/40, Amsterdam 0/30, Virginia 30/45, Tokyo 16/25; unserved: none
+Frankfurt down   Amsterdam 30/30, Virginia 30/45, Tokyo 16/25; unserved: EU, residency 6
+Amsterdam down   Frankfurt 36/40, Virginia 30/45, Tokyo 16/25; unserved: none
+Virginia down    Frankfurt 36/40, Amsterdam 30/30, Tokyo 16/25; unserved: none
+Tokyo down       Frankfurt 36/40, Amsterdam 1/30, Virginia 45/45; unserved: none

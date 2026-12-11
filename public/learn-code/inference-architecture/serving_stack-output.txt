@@ -1,0 +1,19 @@
+r1: 200 small-1
+r2: 200 small-2
+r3: 401 unknown API key
+r4: 200 large-1
+r5: 429 retry-after 1 s
+r6: 200 small-1
+r7: 400 prompt and max_tokens must be positive
+r8: 200 small-2
+r9: 200 small-1
+r10: 400 larger than the tenant's burst allowance
+
+r1 on small-1: complete; first token at step 1 (25 ms); produced 12, client read 12
+r2 on small-2: complete; first token at step 1 (25 ms); produced 12, client read 12
+r4 on large-1: complete; first token at step 3 (75 ms); produced 12, client read 12
+r6 on small-1: disconnected: client too slow; first token at step 1 (25 ms); produced 10, client read 2
+r8 on small-2: complete; first token at step 1 (25 ms); produced 12, client read 12
+r9 on small-1: complete; first token at step 12 (300 ms); produced 12, client read 12
+
+metrics: {'accepted': 6, 'rejected_400': 2, 'rejected_401': 1, 'rejected_429': 1, 'slow_client_disconnects': 1, 'tokens_out': 70}

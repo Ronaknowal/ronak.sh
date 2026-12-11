@@ -1,0 +1,16 @@
+buy: $319,924 at month 0, then $1,092 per month for power and cooling
+rent on_demand: $40,179 per month; buying has paid for itself after 8.2 months
+rent committed_3y: $17,357 per month; buying has paid for itself after 19.7 months
+
+month   buy (cash)   on demand   3-year commitment
+    0  $   319,924  $         0  $         0
+    6  $   326,474  $   241,075  $   104,143
+   12  $   333,024  $   482,150  $   208,287
+   18  $   339,574  $   723,226  $   312,430
+   24  $   346,123  $   964,301  $   416,573
+   30  $   352,673  $ 1,205,376  $   520,716
+   36  $   359,223  $ 1,446,451  $   624,860
+
+the same purchase spread over its useful life (straight-line depreciation)
+    36-month life: $8,887 per month + $1,092 power = $9,978
+    60-month life: $5,332 per month + $1,092 power = $6,424

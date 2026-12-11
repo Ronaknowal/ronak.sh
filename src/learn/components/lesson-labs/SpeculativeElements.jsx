@@ -380,7 +380,7 @@ export async function loadSpeculativeEvidence() {
       const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)))
         .map((x) => x.toString(16).padStart(2, '0'))
         .join('');
-      if (hash !== '9676698f5468153d9b8f78fd8f26f6f2e87ba671d0eb71a997d512e8c5640761')
+      if (hash !== '7d2d8a5b42fb2cfc4b12ba72845588677d5e5f4ce6e50afd9c9611265d660d37')
         throw Error('Evidence identity differs from the saved observations.');
       const data = JSON.parse(new TextDecoder().decode(bytes));
       if (!data.stages || !Array.isArray(data.summary))
