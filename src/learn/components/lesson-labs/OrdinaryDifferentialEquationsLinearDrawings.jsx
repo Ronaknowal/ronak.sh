@@ -52,7 +52,7 @@ export function BasisDrawing({ matrix = [[-1, 0], [0, -2]], initial = [1, 1], ti
         { points: [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]], colour: '#777', dashed: true },
         { points: corners, colour: '#999' },
       ]}>
-      {({ x, y, left, right, top, bottom }) => {
+      {({ x, y, left, right, top, bottom, labelScale }) => {
         const labels = odePlaceLabels([
           { point: [x(columns[0][0]), y(columns[0][1])], from: [x(0), y(0)], text: `U(t)e₁=${v(columns[0])}`, colour: colour.state },
           { point: [x(columns[1][0]), y(columns[1][1])], from: [x(0), y(0)], text: `U(t)e₂=${v(columns[1])}`, colour: colour.second },
@@ -65,7 +65,7 @@ export function BasisDrawing({ matrix = [[-1, 0], [0, -2]], initial = [1, 1], ti
           ...[columns[0], columns[1], initial, weighted[0]].map(([a, b]) => [x(0), y(0), x(a), y(b)]),
           [x(weighted[0][0]), y(weighted[0][1]), x(result.state[0]), y(result.state[1])],
           [x(result.state[0]) - 6, y(result.state[1]), x(result.state[0]) + 6, y(result.state[1])],
-        ] });
+        ], scale: labelScale });
         return <>
           {columns.map((column, index) => <OdeArrow key={index} x1={x(0)} y1={y(0)} x2={x(column[0])} y2={y(column[1])}
             colour={index ? colour.second : colour.state} />)}

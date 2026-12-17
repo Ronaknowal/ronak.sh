@@ -34,7 +34,7 @@ export function CertificateLab() {
       price
     } = input.state,
     s = projectionCertificateState(5, [x, y], price);
-  return <Figure id="D12" caption={`z = ${pointText(s.candidate)}, λ = ${number(price)}`} description={`Candidate ${pointText(s.candidate)}, price ${number(price)}: f=${number(s.objective)}, L=${number(s.lagrangian)}, q=${number(s.dualValue)}. ${s.certifiedGap === null ? 'No certificate: ' + (!s.primalFeasible ? 'the candidate violates the budget. ' : '') + (!s.dualFeasible ? 'The price is negative.' : '') : `Certified gap ${number(s.certifiedGap)}.`}`}><HalfPlane candidate={s.candidate} centre={s.minimizer} foot={s.optimum} extra={p => p.line(s.candidate, s.minimizer, C.candidate)} /><Controls input={input} limits={limits} labels={{
+  return <Figure id="D12" caption={`z = ${pointText(s.candidate)}, λ = ${number(price)}`} description={`Candidate ${pointText(s.candidate)}, price ${number(price)}: f=${number(s.objective)}, L=${number(s.lagrangian)}, q=${number(s.dualValue)}. ${s.certifiedGap === null ? 'No certificate: ' + (!s.primalFeasible ? 'the candidate violates the budget. ' : '') + (!s.dualFeasible ? 'The price is negative.' : '') : `Certified gap ${number(s.certifiedGap)}.`}`}><HalfPlane candidatePlace={/* the z label stays on the side away from its line to zλ */ s.minimizer[0] > s.candidate[0] + .05 ? undefined : "right"} candidate={s.candidate} centre={s.minimizer} foot={s.optimum} extra={p => p.line(s.candidate, s.minimizer, C.candidate)} /><Controls input={input} limits={limits} labels={{
       x: 'Candidate x',
       y: 'Candidate y',
       price: 'Price λ'
@@ -128,7 +128,7 @@ export function SensitivityLab() {
     b = foot(s.base + s.change);
   // Fixed remainder scale: for |δ|≤2 the remainder never exceeds 2, so growth is never hidden by rescaling.
   const remHi = 2.1;
-  return <Figure id="D35" caption={`b = ${number(s.base)}, δ = ${number(s.change)}`} description={`Base budget ${number(s.base)}, change ${number(s.change)}: exact new cost ${number(s.changedValue)}, supporting estimate ${number(s.supportingValue)}, difference ${number(s.supportingGap)}. The base price is recomputed as ${number(s.price)}.`}><HalfPlane budget={s.base} foot={a} comparison={b} extra={p => p.line([p.domain[0], s.base + s.change - p.domain[0]], [p.domain[1], s.base + s.change - p.domain[1]], C.neutral, {
+  return <Figure id="D35" caption={`b = ${number(s.base)}, δ = ${number(s.change)}`} description={`Base budget ${number(s.base)}, change ${number(s.change)}: exact new cost ${number(s.changedValue)}, supporting estimate ${number(s.supportingValue)}, difference ${number(s.supportingGap)}. The base price is recomputed as ${number(s.price)}.`}><HalfPlane budget={s.base} foot={a} comparison={b} movedBudget={s.base + s.change} extra={p => p.line([p.domain[0], s.base + s.change - p.domain[0]], [p.domain[1], s.base + s.change - p.domain[1]], C.neutral, {
       strokeDasharray: '5 4'
     })} /><SensitivityPicture base={s.base} change={s.change} zoom={false} controls={<Controls input={input} limits={limits} labels={{
       base: 'Base budget b',

@@ -66,7 +66,7 @@ export default {
           title: 'Reverse Linked List',
           slug: 'reverse-linked-list',
           difficulty: 'Easy',
-          focus: 'Account for node identity, disjoint processed/unprocessed chains and the next pointer that must survive a mutation.',
+          focus: 'Account for node identity, disjoint processed / unprocessed chains and the next pointer that must survive a mutation.',
           prerequisite: 'Singly linked nodes and reversal from Linked Lists, Stacks & Queues; this is a proof-oriented revisit, not a new node tutorial.',
           hint: 'Which edge will you lose when changing current.next, and where must you save its original target?',
           transfer: 'Prove every original node occurs once and the new tail points to null. Explain why a cyclic input violates the ordinary finite-list termination argument.',

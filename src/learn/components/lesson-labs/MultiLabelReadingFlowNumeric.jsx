@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { numericForwardTrace, residualArithmetic, rootAggregation, unitResidualWitness } from '../../data/multilabel-reading-flow-categorical-numeric-models.js';
 import { savedNumericObservations as saved } from '../../data/multilabel-reading-flow-numeric-observations.js';
-import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelQuantity, MultiLabelTable, multilabelNumber as number } from './MultiLabelReadingFlowControls.jsx';
+import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelQuantity, MultiLabelTable, multilabelNumber as number, longValue } from './MultiLabelReadingFlowControls.jsx';
 const outputColors = ['#f0b45b', '#75adff'];
 export function UnitResidualFigure() {
   const [selected, setSelected] = useState(0);
@@ -316,16 +316,16 @@ export function LinearChainCancellationFigure() {
             {index}
           </th>
           <td>
-            {String(row[0])}
+            {longValue(row[0])}
           </td>
           <td>
-            {String(saved.ridgeWeights[index][0])}
+            {longValue(saved.ridgeWeights[index][0])}
           </td>
           <td>
-            {String(row[1])}
+            {longValue(row[1])}
           </td>
           <td>
-            {String(saved.ridgeWeights[index][1])}
+            {longValue(saved.ridgeWeights[index][1])}
           </td>
         </tr>)}
       </tbody>
@@ -346,7 +346,7 @@ export function LinearChainCancellationFigure() {
         </tr>)}
         <tr>
           <th>Predecessor λ=.7; final λ=4</th>
-          <td>Maximum coefficient difference from independent λ=4: {String(saved.changedCoefficientDifference)}</td>
+          <td>Maximum coefficient difference from independent λ=4: {longValue(saved.changedCoefficientDifference)}</td>
         </tr>
       </tbody>
     </MultiLabelTable>

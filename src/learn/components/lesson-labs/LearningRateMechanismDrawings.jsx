@@ -24,10 +24,69 @@ function Arrow({ x1, y1, x2, y2, c = pale, dashed = false, f, width = 1.8 }) {
 const fit = (width, font, units) => Math.max(10, Math.min(font, width / units));
 
 /* ---------- Optimizer / scheduler handshake (L05, extended in L28) ---------- */
-export function Handshake({ title, fields, steps, prepared, preparedNote, events }) {
+// Smallest drawing size at which the .85-scaled labels still render at 12 CSS px.
+const minLabel = 12 / .85;
+export function Handshake(props) {
   return <Measure>{({ width, font }) => {
+    const { title, fields, steps, prepared } = props;
     const longest = Math.max(...fields.map((name, i) => `${name} ${n(prepared[i])}`.length), ...steps.flatMap(s => s.values.map((v, i) => `${fields[i]} ${n(v)}`.length)));
     const cwU = Math.max(5.5, longest * .6 + 1.4), units = 3 + cwU + 3.2 + 11.5 + 1;
+    if (width / units < Math.min(font, minLabel)) return <StackedHandshake {...props} width={width} font={font} cwU={cwU} />;
+    return <WideHandshake {...props} width={width} font={font} cwU={cwU} units={units} />;
+  }}</Measure>;
+}
+
+// Narrow columns: one vertical flow. Stored cell → read → optimizer.step() → scheduler.step()
+// → write → next stored cell, with a key naming the two kinds of box.
+function StackedHandshake({ title, fields, steps, prepared, preparedNote, events, width, font, cwU }) {
+  const notes = preparedNote.flatMap(t => t.length > 24 && t.includes('; ') ? t.split(/(?<=;) /) : [t]);
+  const textU = (t, s) => t.length * .6 * s;
+  const boxU = Math.max(10.5, textU('optimizer.step()', .92) + 1.4, ...steps.flatMap(s => [textU(s.read, .85), textU(s.write, .85)]).map(u => u + 1.4));
+  const keyU = 1.6 + Math.max(textU('param_groups[0]', .9), textU('events, in order', .9));
+  const bodyU = Math.max(cwU, boxU, keyU, ...notes.map(t => textU(t, .85)));
+  const lead = 2.4, units = .5 + lead + bodyU + .5;
+  const f = Math.max(minLabel, Math.min(font, width / units)), pad = f * .5;
+  const x0 = pad + lead * f, avail = width - x0 - pad;
+  const cw = cwU * f, bw = Math.max(boxU * f, Math.min(avail, 14 * f));
+  const ch = fields.length * 1.9 * f + .5 * f, boxH = 2.9 * f, gap = 2.3 * f, join = 1.1 * f, ax = x0 + 1.4 * f;
+  const top = 3.4 * f, stepH = ch + gap + boxH + join + boxH + gap;
+  const ys = steps.map((_, i) => top + i * stepH), yPrep = top + steps.length * stepH;
+  const height = yPrep + ch + (notes.length * 1.25 + .8) * f, total = Math.max(x0 + Math.max(cw, bw) + pad, width);
+  const cell = (x, y, values, hollow, key) => <g key={key}>
+    <rect x={x} y={y} width={cw} height={ch} rx={3} fill={hollow ? 'none' : 'rgba(233,180,76,.13)'} stroke={ink.amber} strokeWidth={hollow ? 1.5 : 2} strokeDasharray={hollow ? '5 4' : undefined} />
+    {values.map((v, i) => <Txt key={i} f={f} x={x + .6 * f} y={y + (i + 1) * 1.9 * f - .25 * f} c={i ? ink.cyan : ink.amber} code>{`${fields[i]} ${n(v)}`}</Txt>)}
+  </g>;
+  return <svg width={Math.min(width, total)} height={height} viewBox={`0 0 ${total} ${height}`} role="img" aria-label={title} style={{ fontSize: f, display: 'block', marginInline: 'auto', maxWidth: '100%' }}>
+    <rect x={pad} y={.45 * f} width={1.1 * f} height={.8 * f} rx={2} fill="rgba(233,180,76,.13)" stroke={ink.amber} strokeWidth="1.5" />
+    <Txt f={f} x={pad + 1.6 * f} y={1.2 * f} c={pale} code s={.9}>param_groups[0]</Txt>
+    <rect x={pad} y={1.75 * f} width={1.1 * f} height={.8 * f} rx={2} fill="#1b1b1b" stroke={pale} strokeWidth="1.2" />
+    <Txt f={f} x={pad + 1.6 * f} y={2.5 * f} c={pale} s={.9}>events, in order</Txt>
+    {steps.map((s, i) => {
+      const y = ys[i], oy = y + ch + gap, sy = oy + boxH + join, nextY = i + 1 < steps.length ? ys[i + 1] : yPrep;
+      return <g key={s.u}>
+        <Txt f={f} x={pad} y={y + ch / 2 + .35 * f} c="#bdbdbd" s={.85}>{`u=${s.u}`}</Txt>
+        {cell(x0, y, s.values, false)}
+        <Arrow f={f} x1={ax} y1={y + ch} x2={ax} y2={oy} c={ink.amber} />
+        <Txt f={f} x={ax + .8 * f} y={y + ch + gap / 2 + .35 * f} c={ink.amber} s={.85}>read</Txt>
+        <rect x={x0} y={oy} width={bw} height={boxH} rx={3} fill="#1b1b1b" stroke={pale} />
+        <Txt f={f} x={x0 + .6 * f} y={oy + 1.2 * f} c="#eeeeee" code s={.92}>optimizer.step()</Txt>
+        <Txt f={f} x={x0 + .6 * f} y={oy + 2.4 * f} c="#c8c8c8" s={.85}>{s.read}</Txt>
+        <line x1={x0 + bw / 2} y1={oy + boxH} x2={x0 + bw / 2} y2={sy} stroke={faint} strokeWidth="1.5" />
+        <rect x={x0} y={sy} width={bw} height={boxH} rx={3} fill="#1b1b1b" stroke={pale} strokeDasharray="5 3" />
+        <Txt f={f} x={x0 + .6 * f} y={sy + 1.2 * f} c="#eeeeee" code s={.92}>scheduler.step()</Txt>
+        <Txt f={f} x={x0 + .6 * f} y={sy + 2.4 * f} c="#c8c8c8" s={.85}>{s.write}</Txt>
+        <Arrow f={f} x1={ax} y1={sy + boxH} x2={ax} y2={nextY} c={ink.amber} dashed />
+        <Txt f={f} x={ax + .8 * f} y={sy + boxH + gap / 2 + .35 * f} c={ink.amber} s={.85}>write</Txt>
+      </g>;
+    })}
+    {cell(x0, yPrep, prepared, true, 'prepared')}
+    {notes.map((t, i) => <Txt key={i} f={f} x={x0} y={yPrep + ch + (1.3 + 1.25 * i) * f} c="#bdbdbd" s={.85}>{t}</Txt>)}
+    {events}
+  </svg>;
+}
+
+function WideHandshake({ title, fields, steps, prepared, preparedNote, events, width, font, cwU, units }) {
+  {
     const f = fit(width, font, units), pad = f * .5;
     const cw = cwU * f, ch = fields.length * 1.9 * f + .5 * f, bw = Math.min(14 * f, width - (pad + 3 * f + cw + 3.2 * f) - pad);
     const x0 = pad + 3 * f, x1 = x0 + cw + 3.2 * f, boxH = 2.9 * f, rowH = Math.max(ch, boxH) + 6.2 * f;
@@ -47,7 +106,7 @@ export function Handshake({ title, fields, steps, prepared, preparedNote, events
           <Txt f={f} x={pad} y={cy + .35 * f} c="#bdbdbd" s={.85}>{`u=${s.u}`}</Txt>
           {cell(x0, y, s.values, false)}
           <Arrow f={f} x1={x0 + cw} y1={cy} x2={x1} y2={cy} c={ink.amber} />
-          <Txt f={f} x={(x0 + cw + x1) / 2} y={cy - .45 * f} a="middle" c={ink.amber} s={.85}>read</Txt>
+          <Txt f={f} x={(x0 + cw + x1) / 2} y={cy + 1.15 * f} a="middle" c={ink.amber} s={.85}>read</Txt>
           <rect x={x1} y={oy} width={bw} height={boxH} rx={3} fill="#1b1b1b" stroke={pale} />
           <Txt f={f} x={x1 + .6 * f} y={oy + 1.2 * f} c="#eeeeee" code s={.92}>optimizer.step()</Txt>
           <Txt f={f} x={x1 + .6 * f} y={oy + 2.4 * f} c="#c8c8c8" s={.85}>{s.read}</Txt>
@@ -64,7 +123,7 @@ export function Handshake({ title, fields, steps, prepared, preparedNote, events
       {preparedNote[1] && <Txt f={f} x={x0} y={yPrep + ch + 2.5 * f} c="#bdbdbd" s={.85}>{preparedNote[1]}</Txt>}
       {events}
     </svg>;
-  }}</Measure>;
+  }
 }
 
 /* ---------- Plateau registers (L36) ---------- */
@@ -124,14 +183,17 @@ export function ProbeSketch() {
     const height = side ? h + 3.3 * f : 2 * h + 7 * f;
     const probe = [[1, .1], [.8, .3], [.32, .9], [-.256]];
     const A = [1, .8, .64], B = [1, .2, .04];
-    return <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Left: one parameter path on loss θ² from 1 to .8, .32 and −.256 with rates .1, .3 and .9. Right: a saved state at 1 with branch A at rate .1 to .8 and .64 and branch B at rate .4 to .2 and .04." style={{ fontSize: f }}>
+    return <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Sequential probe: one parameter path on loss θ² from 1 to .8, .32 and −.256 with rates .1, .3 and .9. Branched trials: a saved state at 1 with branch A at rate .1 to .8 and .64 and branch B at rate .4 to .2 and .04." style={{ fontSize: f }}>
       <LossPanel x0={f * .5} y0={0} w={w} h={h} f={f} title={['Sequential probe: one path,', 'observations not independent']}>{(X, Y) => <g>
         {probe.slice(0, 3).map(([t, eta], i) => {
           const u = probe[i + 1][0], mx = (X(t) + X(u)) / 2, my = (Y(t * t) + Y(u * u)) / 2;
           return <g key={i}><Arrow f={f} x1={X(t)} y1={Y(t * t)} x2={X(u)} y2={Y(u * u)} c={ink.amber} />
-            <Txt f={f} x={mx + (i === 2 ? -.2 * f : .5 * f)} y={my - (i === 2 ? .9 : .3) * f} a={i === 2 ? 'middle' : 'start'} c={ink.amber} s={.85}>{`η=${n(eta)}`}</Txt></g>;
+            {/* Steep segments: the label sits off the segment on its lower-right side; the flat one above it. */}
+            {(() => { const dx = X(u) - X(t), dy = Y(u * u) - Y(t * t), L = Math.hypot(dx, dy) || 1, nx = Math.abs(dy / L), ny = Math.sign(dy) * dx / L * -1;
+              return <Txt f={f} x={i === 2 ? mx - .2 * f : mx + nx * .6 * f} y={i === 2 ? my - .9 * f : my + Math.abs(ny) * .6 * f + .85 * f} a={i === 2 ? 'middle' : 'start'} c={ink.amber} s={.85}>{`η=${n(eta)}`}</Txt>; })()}</g>;
         })}
-        {probe.map(([t], i) => <g key={i}><Mark x={X(t)} y={Y(t * t)} colour={ink.amber} size={f * .26} /><Txt f={f} x={X(t) + (i === 3 ? -.4 * f : .5 * f)} y={Y(t * t) + (i === 3 ? 1.3 : i === 2 ? 1.3 : .35) * f} a={i === 3 ? 'end' : 'start'} c="#d6d6d6" s={.85}>{`θ${'₀₁₂₃'[i]}`}</Txt></g>)}
+        {/* θ₂ and θ₃ sit just above the axis, so their names go below it, beside "θ = 0". */}
+        {probe.map(([t], i) => <g key={i}><Mark x={X(t)} y={Y(t * t)} colour={ink.amber} size={f * .26} /><Txt f={f} x={X(t) + (i === 3 ? .3 * f : i === 2 ? .1 * f : .5 * f)} y={i >= 2 ? Y(0) + 1.15 * f : Y(t * t) + .35 * f} a={i === 3 ? 'end' : i === 2 ? 'middle' : 'start'} c="#d6d6d6" s={.85}>{`θ${'₀₁₂₃'[i]}`}</Txt></g>)}
       </g>}</LossPanel>
       <LossPanel x0={side ? w + 1.5 * f : f * .5} y0={side ? 0 : h + 3.7 * f} w={w} h={h} f={f} title={['Branched trials: independent runs', 'from the same saved state S']}>{(X, Y) => <g>
         {[[A, ink.cyan, ['A: η=.1', '2 updates']], [B, ink.violet, ['B: η=.4', '2 updates']]].map(([path, c, label], k) => <g key={k}>
@@ -248,7 +310,7 @@ function StreamPanel({ f, width, keys, domain, ticks, title, outlier }) {
           {keys.length === 3 && <Txt f={f} x={X(i)} y={top + h + 2.5 * f} a="middle" c="#bdbdbd" s={.85}>{`mean ${n(mean, 3).replace(/^0\./, '.')}`}</Txt>}
         </g>;
       })}
-      {outlier && <Txt f={f} x={X(0) + .7 * f} y={Y(streamResults.constant[1]) - .6 * f} c="#e6e6e6" s={.85}>stream 7: .1897</Txt>}
+      {outlier && <Txt f={f} x={X(0) + .7 * f} y={Y(domain[1]) - .45 * f} c="#e6e6e6" s={.85}>stream 7: .1897</Txt>}
     </svg></div>;
 }
 export function PolicyStreams() {

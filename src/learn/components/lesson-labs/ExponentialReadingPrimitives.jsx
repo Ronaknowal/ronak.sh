@@ -39,7 +39,9 @@ export function EResponsive({ maximum = 680, children }) {
     const measure = () => {
       if (ref.current !== node) return;
       const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
-      const next = Math.max(180, Math.min(maximum, Math.floor(node.clientWidth / unit)));
+      // Drawing units follow the text size only up to 1.25 times the default: labels (15 units) then render
+      // at 15–19 px, and a narrow column with enlarged text keeps room for its marks and labels.
+      const next = Math.max(180, Math.min(maximum, Math.floor(node.clientWidth / Math.min(unit, 1.25))));
       setWidth(old => old === next ? old : next);
     };
     const observer = new ResizeObserver(measure);

@@ -1,0 +1,16 @@
+step 1000: critic's E f(real) - E f(generated) on the last batch: 0.187
+step 2000: critic's E f(real) - E f(generated) on the last batch: 0.347
+step 3000: critic's E f(real) - E f(generated) on the last batch: 0.336
+step 4000: critic's E f(real) - E f(generated) on the last batch: 0.315
+
+Digits read as 0..9 in 500 samples: [62, 28, 32, 60, 46, 40, 69, 79, 31, 53]
+Fidelity 0.84, coverage 0.14 (297 samples against the 297 held-out digits)
+
+Style mixing in 441 of 500 pairs (A, B) whose two sources are read as different digits
+  layers 1-3 (4x4) from A, layer 4 (8x8) from B: read as A's digit 0.90, as B's digit 0.00
+  layers 1-2 from A, layers 3-4 from B: read as A's digit 0.56, as B's digit 0.04
+  layer 1 from A, layers 2-4 from B: read as A's digit 0.20, as B's digit 0.35
+  ink of the first mix (8x8 layer from B): correlation with A's ink: 0.38, with B's: 0.29
+  learned noise strengths B, per layer (mean |B|): [0.0044, 0.0052, 0.0034, 0.0023]
+
+Wrote style.json

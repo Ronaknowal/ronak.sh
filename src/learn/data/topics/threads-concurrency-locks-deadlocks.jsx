@@ -130,7 +130,7 @@ export default {
    <li><a href="https://docs.python.org/3/library/threading.html">Python threading</a> — thread lifecycle, Lock, Condition, Event and Barrier contracts.</li>
    <li><a href="https://docs.python.org/3/library/concurrent.futures.html">Python concurrent.futures</a> — results, failures, cancellation, shutdown and nested-future deadlocks.</li>
    <li><a href="https://docs.python.org/3/library/queue.html">Python queue</a> — bounded work, completion accounting and shutdown interfaces.</li>
-   <li><a href="https://docs.python.org/3/howto/free-threading-python.html">Python's free-threading guide</a> — build/runtime/extension caveats; recheck against the version you actually run.</li>
+   <li><a href="https://docs.python.org/3/howto/free-threading-python.html">Python's free-threading guide</a> — build/<wbr />runtime/<wbr />extension caveats; recheck against the version you actually run.</li>
    <li><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf">OSTEP: Common Concurrency Problems</a> — deeper atomicity, order and deadlock analysis.</li>
   </Sources>
  </div>,

@@ -1,0 +1,54 @@
+/* Mode Collapse & Training Stability — drawings and labs in the reading flow. */
+.mc-flow .mc-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.mc-flow .mc-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.mc-flow .mc-drawing-box { width: 100%; min-width: 0; }
+.mc-flow .mc-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.mc-flow .mc-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.mc-flow .mc-drawing text.mc-strong { font-weight: 600; }
+.mc-flow .mc-drawing text.mc-italic { font-style: italic; font-family: "Times New Roman", Georgia, serif; font-size: 16px; }
+
+.mc-flow .mc-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.mc-flow .mc-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.mc-flow .mc-table td, .mc-flow .mc-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.mc-flow .mc-table thead th { color: #bfc2cf; font-weight: 500; }
+.mc-flow .mc-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.mc-flow .mc-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.mc-flow .mc-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.mc-flow .mc-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.mc-flow .mc-cards dd { display: inline; margin: 0; }
+
+.mc-flow .mc-math { max-width: 100%; }
+.mc-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.mc-flow .flow-controls .flow-slider { flex: 1 1 11em; min-width: min(11em, 100%); }
+.mc-flow .mc-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.mc-flow .mc-practice details { margin: 0.6em 0; }
+.mc-flow .mc-practice summary { cursor: pointer; color: #f0cd7c; }
+.mc-flow pre { max-width: 100%; }
+.mc-flow .mc-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0; }
+.mc-flow .mc-key span { display: inline-flex; alimc-items: center; gap: 0.4em; }
+.mc-flow .mc-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; flex: none; }
+.mc-flow .mc-key i.mc-key-bar { border-radius: 1px; height: 0.35em; width: 1.2em; }
+.mc-flow .mc-key i.mc-key-dash { border-radius: 0; height: 0; width: 1.4em; border-top: 2px dashed currentColor; background: transparent; }
+.mc-flow .mc-key i.mc-key-tick { border-radius: 0; width: 2px; height: 0.95em; }
+.mc-flow .mc-key i.mc-key-ring { background: transparent; border: 2px solid currentColor; }
+
+/* Inline code breaks only after . _ : / - */
+.mc-flow code { overflow-wrap: normal; word-break: normal; }
+.mc-flow .mc-nowrap { white-space: nowrap; }
+.mc-flow .flow-readout { overflow-wrap: normal; }
+
+/* Display maths in this lesson at the reading size, so short formulas fit an 11em column. */
+.mc-flow .mc-math .katex-display > .katex { font-size: 0.96em; }
+/* Identifiers break only at their <wbr> points after . _ : / - (each piece fits an 11em column). */
+.mc-flow p code, .mc-flow li code { overflow-wrap: normal !important; }
+
+/* Numbered steps of one training iteration. */
+.mc-flow .mc-steps { margin: 0.8em 0 1.2em; padding-left: 1.6em; line-height: 1.7; color: inherit; }
+.mc-flow .mc-steps li { margin: 0.35em 0; }
+.mc-flow .mc-table-narrow .mc-table table { min-width: min(100%, 22em); }

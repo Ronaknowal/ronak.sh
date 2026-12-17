@@ -1,0 +1,47 @@
+1. Transposed convolution, kernel 4, stride 2, padding 1
+  one input cell (top left) equal to 1, everything else 0; output:
+[[1.   1.   0.5  0.  ]
+ [1.   1.   0.5  0.  ]
+ [0.5  0.5  0.25 0.  ]
+ [0.   0.   0.   0.  ]]
+  input [[1, 0], [0, 2]]; output:
+[[1.   1.   0.5  0.  ]
+ [1.   1.5  1.5  1.  ]
+ [0.5  1.5  2.25 2.  ]
+ [0.   1.   2.   2.  ]]
+  DCGAN layer shape (32, 2, 2) -> (16, 4, 4); largest difference from torch: 1.8e-14
+  output side for input side 2: s(n - 1) + k - 2p = 2*(2 - 1) + 4 - 2 = 4
+  output side for input side 4: s(n - 1) + k - 2p = 2*(4 - 1) + 4 - 2 = 8
+
+2. Adaptive instance normalization on two channels of 2x2
+  channel means [4. 3.]  channel std [2.236 1.732]
+  style: scale [2.  0.5]  bias [0. 1.]
+  output channel 0:
+ [[-2.683 -0.894]
+ [ 0.894  2.683]] 
+  output channel 1:
+ [[0.711 0.711]
+ [0.711 1.866]]
+  largest difference from torch instance_norm with the style as weight and bias: 2.2e-16
+
+3. Receptive field of one PatchGAN verdict (two 3x3 convolutions, no padding)
+  after layer 1: each output sees a 3x3 patch
+  after layer 2: each output sees a 5x5 patch
+  verdict grid (4, 4); pixels that change verdict (row 1, column 2):
+[[0 0 0 0 0 0 0 0]
+ [0 0 1 1 1 1 1 0]
+ [0 0 1 1 1 1 1 0]
+ [0 0 1 1 1 1 1 0]
+ [0 0 1 1 1 1 1 0]
+ [0 0 1 1 1 1 1 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]]
+
+4. Three plausible bottom strokes for one top half (pixel values 0..16)
+  [16 16  0  0]  with probability 0.4
+  [ 0 16 16  0]  with probability 0.2
+  [ 0  0 16 16]  with probability 0.4
+  squared-error choice (mean):     [6.4 9.6 9.6 6.4]
+  absolute-error choice (median):  [ 0. 16. 16.  0.]
+  expected |error| of the mean: 7.68
+  expected |error| of the median: 6.40

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FlowLab, FlowSlider } from './LessonFlow.jsx';
 import { marginGeometry, supportMotion, softPairState, hingeStep, sum } from '../../data/svm-reading-flow-models.js';
-import { Scene, Text, Wire, Port, Mark, Bracket, Plane, Curve, Grid, Fit, number as n, vectorText as v, colors as c, FlowControls, FlowReadout, ExactInput, Select, Reset, ExactTable } from './SvmReadingFlowDrawing.jsx';
+import { Scene, Text, Wire, Port, Mark, Bracket, Plane, levelSegment, segmentHitsBox, textBox, Curve, Grid, Fit, number as n, vectorText as v, colors as c, FlowControls, FlowReadout, ExactInput, Select, Reset, ExactTable } from './SvmReadingFlowDrawing.jsx';
 import { Stack } from './SvmReadingFlowStack.jsx';
 
 const sub = ['₁', '₂'];
@@ -53,7 +53,10 @@ export function Geometry({ state, setState, canonical = false }) {
     const clear = q => Math.abs(q[0]) <= 2.7 && Math.abs(q[1]) <= 2.7 && Math.abs(q[0]) > .3 && Math.abs(q[1]) > .3 && rows.every(r => Math.hypot(r.x[0] - q[0], r.x[1] - q[1]) > .55 && Math.hypot(r.x[0] + .3 - q[0], r.x[1] + .22 - q[1]) > .5);
     const wAt = map(spots.find(clear) || spots[0]); occupied.push(box(wAt[0] - 12, wAt[1] - 14, 24, 24));
     const inside = r => r.x >= 6 && r.x + r.width <= size - 6 && r.y >= 6 && r.y + r.height <= size - 6;
-    const place = (candidates, width) => { for (const q of candidates) { const [x, y] = map(q), r = box(x - width / 2, y - 12, width, 22); if (inside(r) && !occupied.some(o => overlaps(r, o))) { occupied.push(r); return [x, y]; } } return null; };
+    // Drawn strokes a label must not meet: the level lines and both axes (drawing units).
+    const origin0 = map([0, 0]), strokes = [...(corridor ? [-1, 0, 1] : [0]).map(level => levelSegment(w, b, level, 3, map)).filter(Boolean), [pad, origin0[1], size - pad + 6, origin0[1]], [origin0[0], size - pad, origin0[0], pad - 6]];
+    const struck = (x, y, text, anchor) => strokes.some(seg => segmentHitsBox(seg, textBox(x, y, text, anchor)));
+    const place = (candidates, width, text = 'f=+1') => { for (const q of candidates) { const [x, y] = map(q), r = box(x - width / 2, y - 12, width, 22); if (inside(r) && !occupied.some(o => overlaps(r, o)) && !struck(x, y + 6, text, 'middle')) { occupied.push(r); return [x, y]; } } return null; };
     const at = (level, t, shift) => w.map((v, i) => (level - b) * v / norm ** 2 + tangentOf(i) * t + shift * g.normal[i]);
     if (corridor && halfGapPx >= 16) for (const [level, t] of [[.5, -1.92], [-.5, -1.98]]) { const [x, y] = map(at(level, t, 0)); occupied.push(box(x - 16, y - 12, 32, 22)); }
     const levels = [];
@@ -61,7 +64,7 @@ export function Geometry({ state, setState, canonical = false }) {
     if (!corridor) { const pos = place([2.3, -2.3, 1.7, -1.7, 1.2, -1.2, .8, -.8].map(t => at(0, t, .45)), 40); if (pos) levels.push({ level: 0, pos }); }
     const sides = [-1, 1].map(side => { for (const distance of [1.25, 1.7, .8, 2.2, 2.6]) for (const t of [2, 1.5, -1.5, -2, 2.5, -2.5, 0, 1, -1]) {
       const q = map(w.map((x, i) => -b * x / norm ** 2 + side * distance * x / norm + tangentOf(i) * t)), x = q[0] + side * 12, label = box(side < 0 ? x - 34 : x, q[1] - 18, 34);
-      if (q[0] >= pad && q[0] <= size - pad && q[1] >= pad + 10 && q[1] <= size - pad - 10 && inside(label) && !occupied.some(o => overlaps(label, o))) { occupied.push(label); return { side, x, y: q[1] }; } } return null; }).filter(Boolean);
+      if (q[0] >= pad && q[0] <= size - pad && q[1] >= pad + 10 && q[1] <= size - pad - 10 && inside(label) && !occupied.some(o => overlaps(label, o)) && !struck(x, q[1], 'f<0', side < 0 ? 'end' : 'start')) { occupied.push(label); return { side, x, y: q[1] }; } } return null; }).filter(Boolean);
     return { levels, sides };
   };
   return <FlowLab label={canonical ? 'Canonical one-sided and full corridor' : 'Rotate or shift the same-scale boundary'}>

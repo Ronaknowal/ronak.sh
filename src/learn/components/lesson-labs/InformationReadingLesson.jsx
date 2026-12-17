@@ -509,7 +509,7 @@ export default function InformationReadingLesson(){return <InformationProvider><
 
 <Drawing id="M47"/>
 
-<Prose>{"The table [[30, 10], [10, 30]] has 80 observations. Its agreement fraction is .75, deliberately different from section 1's .8, and its MI is .130812 nats, or .188722 bits. "}<code>{"mutual_info_score(None, None, contingency=counts)"}</code>{" takes the count table itself, not normalized probabilities. "}<code>{"mutual_info_classif"}</code>{" on the 80 expanded rows needs "}<code>{"discrete_features=True"}</code>{" because these values are categories. Both return nats; divide by ln 2 for bits."}</Prose>
+<Prose>{"The table [[30, 10], [10, 30]] has 80 observations. Its agreement fraction is .75, deliberately different from section 1's .8, and its MI is .130812 nats, or .188722 bits. "}<code>{"mutual_"}<wbr />{"info_"}<wbr />{"score("}<wbr />{"None, None, contingency="}<wbr />{"counts)"}</code>{" takes the count table itself, not normalized probabilities. "}<code>{"mutual_info_classif"}</code>{" on the 80 expanded rows needs "}<code>{"discrete_features=True"}</code>{" because these values are categories. Both return nats; divide by ln 2 for bits."}</Prose>
 
 <Payload file="mutual-information-library-bridge.py" output={false}/>
 <Payload file="mutual-information-library-bridge.stdout.txt" output={true}/>
@@ -526,7 +526,7 @@ export default function InformationReadingLesson(){return <InformationProvider><
 
 <Prose>{"where ψ is the digamma function; for a whole number n, ψ(n) = −γ + 1 + 1/2 + … + 1/(n − 1), with γ ≈ .577216 the Euler–Mascheroni constant. Averaging this over all 24 points gives .446409 nats, the value "}<code>{"mutual_info_regression"}</code>{" returns for this sample with "}<code>{"n_neighbors=3"}</code>{". The population law has correlation .8 and MI −½ ln(1 − .64) ≈ .510826 nats; 24 points give a rough, biased estimate, not that value."}</Prose>
 
-<Prose>{"For continuous features, "}<code>{"mutual_info_classif"}</code>{" and "}<code>{"mutual_info_regression"}</code>{" use k-nearest-neighbour estimators (Kraskov, Stögbauer and Grassberger, 2004; Ross, 2014) with "}<code>{"n_neighbors=3"}</code>{" by default. They add a little noise to continuous columns to break ties, controlled by "}<code>{"random_state"}</code>{", and replace negative estimates by zero, so a returned zero does not show independence. With the default "}<code>{"discrete_features='auto'"}</code>{", dense inputs are treated as continuous; treating a categorical column as continuous, or the reverse, gives wrong answers. For comparing clusterings, raw MI grows with the number of clusters; normalized MI rescales it and adjusted MI also corrects for chance agreement ("}<a href={'/learn/topic/clustering-evaluation-validation-silhouette-ari-nmi'}>{"Clustering Evaluation"}</a>{"). An MI feature score is also not an information-bottleneck optimizer, which needs the encoder and iteration of section 6."}</Prose>
+<Prose>{"For continuous features, "}<code>{"mutual_info_classif"}</code>{" and "}<code>{"mutual_info_regression"}</code>{" use k-nearest-neighbour estimators (Kraskov, Stögbauer and Grassberger, 2004; Ross, 2014) with "}<code>{"n_neighbors=3"}</code>{" by default. They add a little noise to continuous columns to break ties, controlled by "}<code>{"random_state"}</code>{", and replace negative estimates by zero, so a returned zero does not show independence. With the default "}<code>{"discrete_"}<wbr />{"features="}<wbr />{"'auto'"}</code>{", dense inputs are treated as continuous; treating a categorical column as continuous, or the reverse, gives wrong answers. For comparing clusterings, raw MI grows with the number of clusters; normalized MI rescales it and adjusted MI also corrects for chance agreement ("}<a href={'/learn/topic/clustering-evaluation-validation-silhouette-ari-nmi'}>{"Clustering Evaluation"}</a>{"). An MI feature score is also not an information-bottleneck optimizer, which needs the encoder and iteration of section 6."}</Prose>
 
 <H3>{"Deeper: calibrate a plug-in estimate with the G test"}</H3>
 
@@ -539,7 +539,7 @@ export default function InformationReadingLesson(){return <InformationProvider><
 <Payload file="mi_gtest.py" output={false}/>
 <Payload file="mi_gtest.stdout.txt" output={true}/>
 
-<Prose>{"The programme computes the plug-in MI, compares 2N × MI with SciPy's "}<code>{"chi2_contingency(..., lambda_=\"log-likelihood\")"}</code>{", and simulates the bias with a fixed seed. Pass "}<code>{"correction=False"}</code>{": SciPy otherwise applies Yates' continuity correction to 2 × 2 tables, and G is no longer exactly 2N × MI."}</Prose>
+<Prose>{"The programme computes the plug-in MI, compares 2N × MI with SciPy's "}<code>{"chi2_"}<wbr />{"contingency(..., lambda_=\"log-likelihood\")"}</code>{", and simulates the bias with a fixed seed. Pass "}<code>{"correction=False"}</code>{": SciPy otherwise applies Yates' continuity correction to 2 × 2 tables, and G is no longer exactly 2N × MI."}</Prose>
 
 <H3>{"Inspect an observed law and a deliberate coarsening"}</H3>
 

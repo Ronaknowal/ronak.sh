@@ -2,6 +2,7 @@ import { Children, Fragment } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Code, CodeBlock } from '../content/Code.jsx';
+import { softBreaks, withSoftBreaks } from './LessonTextBreaks.jsx';
 import { H2, H3 } from '../content/Headings.jsx';
 import { Prose } from '../content/Prose.jsx';
 import { LessonIntro } from './LessonElements.jsx';
@@ -30,7 +31,7 @@ function Paragraph({ children }) {
   let pieces = [];
   const flush = () => {
     if (pieces.length) {
-      rendered.push(<Prose key={'p' + rendered.length}>{pieces}</Prose>);
+      rendered.push(<Prose key={'p' + rendered.length}>{withSoftBreaks(pieces)}</Prose>);
       pieces = [];
     }
   };
@@ -63,7 +64,7 @@ const components = {
   p: Paragraph,
   h2: ({ children }) => <H2>{Children.toArray(children).join('')}</H2>,
   h3: ({ children }) => <H3>{children}</H3>,
-  code: ({ children }) => <Code>{children}</Code>,
+  code: ({ children }) => <Code>{softBreaks(children, { code: true })}</Code>,
   table: ({ children }) => (
     <MRegion label="Complete measure-theory table" kind="table" className="mt-table-region">
       <table className="mt-manuscript-table">{children}</table>

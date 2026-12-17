@@ -1,10 +1,14 @@
-import { Prose, H2, H3 } from '../../components/content';
+import { Prose as BaseProse, H2, H3 } from '../../components/content';
 import { MathBlock } from '../../components/content/Math.jsx';
 import { LessonIntro, Sources } from '../../components/lesson-labs/LessonElements.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { Table } from '../../components/lesson-labs/annotation-quality/AqShared.jsx';
 import { EmStepFigure, EvidenceFigure, OverlapFigure, ReleaseQuestionsFigure } from '../../components/lesson-labs/annotation-quality/AqFigures.jsx';
 import { AnnotationAuditLab, AnnotationEvidenceLab } from '../../components/lesson-labs/AnnotationQualityLabs.jsx';
+import { withSoftBreaks } from '../../components/lesson-labs/LessonTextBreaks.jsx';
+
+// Long unspaced formulas and code runs get break points at operators and punctuation (copy unchanged).
+const Prose = ({ children, ...props }) => <BaseProse {...props}>{withSoftBreaks(children)}</BaseProse>;
 
 export default {
   title: 'Data Annotation & Labeling — Advanced Workflows',

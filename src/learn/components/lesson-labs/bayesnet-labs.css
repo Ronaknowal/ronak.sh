@@ -6,9 +6,9 @@
 .bn-lesson { min-width: 0; }
 .bn-lesson > * { min-width: 0; max-width: 100%; }
 .bn-lesson p, .bn-lesson li, .bn-lesson figcaption { overflow-wrap: break-word; }
-.bn-lesson a { overflow-wrap: anywhere; }
-/* The provenance prints a 64-character SHA-256 inline: one unbreakable word. */
-.bn-lesson code { overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+.bn-lesson a { overflow-wrap: break-word; word-break: normal; }
+/* The provenance prints a 64-character SHA-256 inline: one unbreakable word, which still breaks because it is wider than a line; shorter tokens move to the next line whole. */
+.bn-lesson code { overflow-wrap: break-word; word-break: normal; max-width: 100%; }
 
 /* Drawings: laid out in CSS pixels at their measured width. */
 .bn-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }

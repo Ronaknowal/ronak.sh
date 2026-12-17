@@ -18,6 +18,13 @@ import './intractability-labs.css';
 
 /** An SVG grows with the reader's text size until the column limits it. */
 export const fit = width => ({ maxWidth: `${(width / 15).toFixed(2)}em` });
+/* An edge stops at the rims of its two vertex shapes (circle radius r, or a half-width × half-height box),
+   so no stroke runs under a vertex label. */
+export function rimLine([x1, y1], [x2, y2], half) {
+  const [hw, hh] = Array.isArray(half) ? half : [half, half], dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+  const t = Array.isArray(half) ? Math.min(hw / (Math.abs(dx) || 1e-9), hh / (Math.abs(dy) || 1e-9)) : hw / len;
+  return { x1: x1 + dx * t, y1: y1 + dy * t, x2: x2 - dx * t, y2: y2 - dy * t };
+}
 const vertexName = vertex => String.fromCharCode(65 + vertex);
 const setName = vertices => vertices.length ? `{${vertices.map(vertexName).join(', ')}}` : '∅';
 
@@ -90,7 +97,7 @@ function GraphPanel({ title, note, edges, amber = [], blue = [], amberEdges = []
       const [x1, y1] = panelPositions[u];
       const [x2, y2] = panelPositions[v];
       const selected = amberEdges.some(([a, b]) => a === u && b === v);
-      return <line key={`${u}-${v}`} x1={x1} y1={y1} x2={x2} y2={y2} className={selected ? 'it-edge is-amber' : 'it-edge'} />;
+      return <line key={`${u}-${v}`} {...rimLine([x1, y1], [x2, y2], 17)} className={selected ? 'it-edge is-amber' : 'it-edge'} />;
     })}
     {coveredBy !== null && edges.map(([u, v]) => {
       const other = u === coveredBy ? v : u;
@@ -239,7 +246,7 @@ export function BranchTreeLab() {
   const boxWidth = 132;
   return <section className="intract-lab" aria-label="Budgeted vertex cover branch tree" data-lab="branch">
     <svg className="it-svg" viewBox={`0 0 340 ${height}`} style={fit(340)} role="img" aria-label={`Branch tree for budget ${budget}: ${search.events.length} calls, ${search.selected === null ? 'no cover found' : `cover ${setName(accepted)} found`}`}>
-      {branchGraph.map(([u, v]) => <line key={`${u}-${v}`} x1={branchPositions[u][0]} y1={branchPositions[u][1]} x2={branchPositions[v][0]} y2={branchPositions[v][1]} className="it-edge" />)}
+      {branchGraph.map(([u, v]) => <line key={`${u}-${v}`} {...rimLine(branchPositions[u], branchPositions[v], 14)} className="it-edge" />)}
       {branchPositions.map(([x, y], vertex) => <g key={vertex} className={accepted.includes(vertex) ? 'it-vertex is-amber' : 'it-vertex'}><circle cx={x} cy={y} r="14" /><text x={x} y={y + 5} className="it-t14 it-mid">{vertexName(vertex)}</text></g>)}
       <text x="204" y="34" className="it-t12-5 it-label">edges in scan order:</text>
       <text x="204" y="52" className="it-t12-5 it-mono">A–B, A–C,</text>

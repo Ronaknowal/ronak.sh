@@ -1,4 +1,4 @@
-import { DynArrow, DynFigure, DynKey, DynPlot, DynPoint, DynScene, DynText, dynColours as c, dynNumber, dynSamples } from './DynamicalSystemsReadingPrimitives.jsx';
+import { DynArrow, DynFigure, DynKey, DynPlot, DynPoint, DynScene, DynText, dynColours as c, dynNumber, dynSamples, useDynLabelScale } from './DynamicalSystemsReadingPrimitives.jsx';
 
 // D01 — position alone does not determine the next position; velocity completes the state.
 export function CompleteState() {
@@ -96,9 +96,10 @@ export function LocalLifetime() {
       series={[{ points: curve, colour: c.first }]}>
       {({ x, y }) => <g>
         <DynPoint x={x(0)} y={y(1)} colour={c.first} />
-        <DynText x={x(0) + 10} y={y(1) - 10} colour={c.first}>x(0) = 1</DynText>
+        <DynText x={x(0) + 10} y={y(1) - 14} colour={c.first}>x(0) = 1</DynText>
         <line x1={x(0)} x2={x(0.3)} y1={y(0) - 10} y2={y(0) - 10} stroke={c.derived} strokeWidth={4} />
-        <DynText x={x(0.33)} y={y(0) - 5} colour={c.derived}>locally valid near t = 0</DynText>
+        <DynText x={x(0.5)} y={y(0) - 25} size={13} colour={c.derived}>locally valid</DynText>
+        <DynText x={x(0.5)} y={y(0) - 5} size={13} colour={c.derived}>near t = 0</DynText>
         <DynArrow x1={x(0.88)} y1={y(8.3)} x2={x(0.9)} y2={y(9.8)} colour={c.first} />
         <DynText x={x(1) + 6} y={y(7.5)} colour={c.correction}>pole</DynText>
         <DynText x={x(0.02)} y={y(7.5)} colour={c.text}>maximal interval [0, 1)</DynText>
@@ -133,14 +134,22 @@ export function StabilityTube() {
 }
 
 // D06 — the same zero linearization, four different behaviours.
+/** A curve's name and final value, right-aligned at its end and kept clear of the curve over the
+ * label's whole width (the curve may rise or fall under a long label). */
+function CurveEndLabel({ line, x, y }) {
+  const scale = useDynLabelScale();
+  const end = line.points[line.points.length - 1];
+  const text = `${line.name} ${dynNumber(end[1])}`;
+  const right = x(end[0]) - 4, left = right - [...text].length * 16 * .62 * scale;
+  const under = line.points.filter(point => x(point[0]) >= left - 2).map(point => y(point[1]));
+  const below = line.below && end[1] > 0.1;
+  const baseline = below ? Math.max(...under) + 6 + 12 * scale : Math.min(...under) - 4 - 4 * scale;
+  return <DynText x={right} y={baseline} anchor="end" colour={line.colour}>{text}</DynText>;
+}
 export function FourScalarRules() {
   const pair = (label, lines, caption) => <DynPlot label={label} xDomain={[0, 4]} yDomain={[0, 0.5]} width={420} height={250}
     xTicks={[0, 2, 4]} yTicks={[0, 0.25, 0.5]} xLabel="time t" yLabel="x(t)" series={lines}>
-    {({ x, y }) => lines.map(line => {
-      const end = line.points[line.points.length - 1];
-      return <DynText key={line.name} x={x(end[0]) - 4} y={y(end[1]) + (line.below && end[1] > 0.1 ? 18 : -8)} anchor="end" colour={line.colour}>
-        {line.name} {dynNumber(end[1])}</DynText>;
-    })}
+    {({ x, y }) => lines.map(line => <CurveEndLabel key={line.name} line={line} x={x} y={y} />)}
   </DynPlot>;
   return <DynFigure id="D06" label="Four scalar rules started at 0.25 compared over 0 ≤ t ≤ 4"
     caption="Values at t=4 from x₀ = 0.25: x′=−x gives 0.004579 (exponential return); x′=−x³ gives 0.204124 (algebraic return); x′=0 stays 0.25; x′=x³ gives 0.353553 and later reaches its pole at t=8, outside this window.">
@@ -167,15 +176,16 @@ export function JacobianDisturbance() {
     <div className="dyn-pair">
       {plane('State plane with the arrow from the origin to (0.1, 0.1)', ['q disturbance', 'p disturbance'], ({ x, y }) =>
         <g><DynArrow x1={x(0)} y1={y(0)} x2={x(0.1)} y2={y(0.1)} colour={c.first} />
-          <DynText x={x(0.1) - 4} y={y(0.1) - 10} anchor="end" colour={c.first}>η = (0.1, 0.1)</DynText></g>)}
+          <DynText x={x(0) - 8} y={y(0.1) + 5} anchor="end" colour={c.first}>η = (0.1, 0.1)</DynText></g>)}
       {plane('Rate plane with the linear prediction (−0.1, −0.2), the actual change (−0.09, −0.2) and the remainder (0.01, 0)', ['q′ change', 'p′ change'], ({ x, y }) =>
         <g><DynArrow x1={x(0)} y1={y(0)} x2={x(-0.1)} y2={y(-0.2)} colour={c.exact} dashed />
           <DynArrow x1={x(0)} y1={y(0)} x2={x(-0.09)} y2={y(-0.2)} colour={c.second} />
           <line x1={x(-0.1)} x2={x(-0.09)} y1={y(-0.2)} y2={y(-0.2)} stroke={c.correction} strokeWidth={3} strokeDasharray="2 3" />
-          <DynText x={x(-0.11)} y={y(-0.2) + 22} anchor="middle" colour={c.exact}>Jη</DynText>
-          <DynText x={x(-0.07)} y={y(-0.12)} colour={c.second}>actual</DynText>
+          <DynText x={x(-0.11)} y={y(-0.215) + 18} anchor="middle" colour={c.exact}>Jη</DynText>
+          <DynText x={x(-0.07)} y={y(-0.09)} anchor="end" colour={c.second}>actual</DynText>
           <rect x={x(-0.115)} y={y(-0.185)} width={x(-0.08) - x(-0.115)} height={y(-0.215) - y(-0.185)} fill="none" stroke={c.guide} />
-          <DynText x={x(-0.12)} y={y(-0.17)} anchor="end" colour={c.guide}>zoom below</DynText></g>)}
+          <DynText x={x(-0.135)} y={y(-0.17)} anchor="end" colour={c.guide}>zoom</DynText>
+          <DynText x={x(-0.135)} y={y(-0.17) + 24} anchor="end" colour={c.guide}>below</DynText></g>)}
     </div>
     <DynPlot label="Magnified tips (×10): the linear prediction ends at (−0.1, −0.2), the actual change at (−0.09, −0.2); the remainder (0.01, 0) joins them"
       xDomain={[-0.115, -0.08]} yDomain={[-0.215, -0.185]} equal width={440} height={260} xTicks={[-0.11, -0.1, -0.09, -0.08]} yTicks={[-0.21, -0.2, -0.19]}
@@ -204,19 +214,21 @@ export function StabilityRegions() {
       <DynText x={x(-1) + 9} y={y(1) - 9} colour={c.first}>−1+i</DynText>
       <DynText x={x(-1) + 9} y={y(-1) + 20} colour={c.first}>−1−i</DynText>
       <DynPoint x={x(0)} y={y(0)} kind="neutral" colour={c.guide} />
-      <DynText x={x(0) + 9} y={y(0) - 9} colour="#c8c5bf">0: inconclusive</DynText>
+      <DynText x={x(0) + 10} y={y(0) - 12} colour="#c8c5bf">0: inconclusive</DynText>
       <DynPoint x={x(1)} y={y(0)} kind="open" colour={c.correction} />
-      <DynText x={x(1)} y={y(0) + 22} anchor="middle" colour={c.correction}>1</DynText>
+      <DynText x={x(1)} y={y(0) + 26} anchor="middle" colour={c.correction}>1</DynText>
       <DynText x={x(-1.45)} y={y(0.3)} colour={c.first}>Re λ &lt; 0</DynText>
     </g> : <g>
       <circle cx={x(0)} cy={y(0)} r={x(1) - x(0)} fill="#76b9ed1f" stroke={c.text} strokeDasharray="6 4" />
       <DynPoint x={x(0.5)} y={y(0.5)} colour={c.second} /><DynPoint x={x(0.5)} y={y(-0.5)} colour={c.second} />
-      <DynText x={x(0.5) + 9} y={y(0.5) - 9} colour={c.second}>0.5+0.5i</DynText>
-      <DynText x={x(0.5) + 9} y={y(-0.5) + 20} colour={c.second}>0.5−0.5i</DynText>
+      {/* The disc boundary leaves no room beside the dots, so each label sits just outside it on a leader. */}<line x1={x(0.5)} x2={x(0.5)} y1={y(0.5) - 8} y2={y(0.97) + 6} stroke={c.second} strokeWidth={1.2} />
+      <line x1={x(0.5)} x2={x(0.5)} y1={y(-0.5) + 8} y2={y(-1.15) - 20} stroke={c.second} strokeWidth={1.2} />
+      <DynText x={x(0.4)} y={y(0.97)} colour={c.second}>0.5+0.5i</DynText>
+      <DynText x={x(0.4)} y={y(-1.15)} colour={c.second}>0.5−0.5i</DynText>
       <DynPoint x={x(1)} y={y(0)} kind="neutral" colour={c.guide} />
-      <DynText x={x(1) - 6} y={y(0) - 10} anchor="end" colour="#c8c5bf">1</DynText>
+      <DynText x={x(1) + 5} y={y(0) - 13} colour="#c8c5bf">1</DynText>
       <DynPoint x={x(1.2)} y={y(0)} kind="open" colour={c.correction} />
-      <DynText x={x(1.2)} y={y(0) + 22} anchor="middle" colour={c.correction}>1.2</DynText>
+      <DynText x={x(1.2)} y={y(0) + 26} anchor="middle" colour={c.correction}>1.2</DynText>
       <DynText x={x(-1.45)} y={y(1.3)} colour={c.second}>|μ| &lt; 1</DynText>
     </g>}
   </DynPlot>;

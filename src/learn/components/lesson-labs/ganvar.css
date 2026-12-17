@@ -1,0 +1,54 @@
+/* GAN Variants — drawings and labs in the reading flow. */
+.gv-flow .gv-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.gv-flow .gv-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.gv-flow .gv-drawing-box { width: 100%; min-width: 0; }
+.gv-flow .gv-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.gv-flow .gv-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.gv-flow .gv-drawing text.gv-strong { font-weight: 600; }
+.gv-flow .gv-drawing text.gv-italic { font-style: italic; font-family: "Times New Roman", Georgia, serif; font-size: 16px; }
+
+.gv-flow .gv-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.gv-flow .gv-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.gv-flow .gv-table td, .gv-flow .gv-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.gv-flow .gv-table thead th { color: #bfc2cf; font-weight: 500; }
+.gv-flow .gv-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.gv-flow .gv-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.gv-flow .gv-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.gv-flow .gv-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.gv-flow .gv-cards dd { display: inline; margin: 0; }
+
+.gv-flow .gv-math { max-width: 100%; }
+.gv-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.gv-flow .flow-controls .flow-slider { flex: 1 1 11em; min-width: min(11em, 100%); }
+.gv-flow .gv-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.gv-flow .gv-practice details { margin: 0.6em 0; }
+.gv-flow .gv-practice summary { cursor: pointer; color: #f0cd7c; }
+.gv-flow pre { max-width: 100%; }
+.gv-flow .gv-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.gv-flow .gv-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.gv-flow .gv-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; flex: none; }
+.gv-flow .gv-key i.gv-key-bar { border-radius: 1px; height: 0.35em; width: 1.2em; }
+.gv-flow .gv-key i.gv-key-dash { border-radius: 0; height: 0; width: 1.4em; border-top: 2px dashed currentColor; background: transparent; }
+.gv-flow .gv-key i.gv-key-tick { border-radius: 0; width: 2px; height: 0.95em; }
+.gv-flow .gv-key i.gv-key-ring { background: transparent; border: 2px solid currentColor; }
+
+/* Inline code breaks only after . _ : / - */
+.gv-flow code { overflow-wrap: normal; word-break: normal; }
+.gv-flow .gv-nowrap { white-space: nowrap; }
+.gv-flow .flow-readout { overflow-wrap: normal; }
+
+/* Display maths in this lesson at the reading size, so short formulas fit an 11em column. */
+.gv-flow .gv-math .katex-display > .katex { font-size: 0.96em; }
+/* Identifiers break only at their <wbr> points after . _ : / - (each piece fits an 11em column). */
+.gv-flow p code, .gv-flow li code { overflow-wrap: normal !important; }
+
+/* Numbered steps of one training iteration. */
+.gv-flow .gv-steps { margin: 0.8em 0 1.2em; padding-left: 1.6em; line-height: 1.7; color: inherit; }
+.gv-flow .gv-steps li { margin: 0.35em 0; }
+.gv-flow .gv-table-narrow .gv-table table { min-width: min(100%, 22em); }

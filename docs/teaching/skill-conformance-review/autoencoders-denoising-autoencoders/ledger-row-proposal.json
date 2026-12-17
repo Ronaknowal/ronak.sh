@@ -1,0 +1,43 @@
+{
+  "topicId": "autoencoders-denoising-autoencoders",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/autoencoders-denoising-autoencoders/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T09:08:27.556832+00:00",
+      "manuscript": "src/learn/data/topics/autoencoders.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/autoenc-reading-flow/AeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/autoencoders.jsx": "2e41997384124d4430a8cc3c0b2843eccc519426f7fc8559de87562bbce67704",
+        "src/learn/components/lesson-labs/autoenc-reading-flow/AeShared.jsx": "6270c018b438f43346e6771523f0b4722aa84ad8495732632ce37a2c4e6e3fcb",
+        "src/learn/components/lesson-labs/autoenc-reading-flow/AeModel.jsx": "780a66021c5de5f7fe3207962fb2b239e66b7cce1028a727ec41785859c62c4f",
+        "src/learn/components/lesson-labs/autoenc-reading-flow/AeFigures.jsx": "2fbec2e19de31fc4de7f77882210dffc0f21b2b73a694572d04c70789cc9ecb1",
+        "src/learn/components/lesson-labs/autoenc-reading-flow/AeLabs.jsx": "3e262d46689d89e6bc0085d7c095cb73b58dbbd0ab6d89898ec7bce16310fa9d",
+        "src/learn/components/lesson-labs/autoenc-reading-flow/ae-reader.css": "87112d7bd66fbcfe4baa03f22db6e401f848d2b13ee95caa8104bb4f61f33533",
+        "src/learn/data/autoencoder-models.js": "19cab5e4515e7d9923785e8c3069be19d1abfc6b67dc6d380e6096a496880670",
+        "public/learn-code/autoencoders/README.md": "d298eea4f06102df740a168466f26114473ace9a5f4d3d18b6fb0a1f6e368c85",
+        "public/learn-code/autoencoders/ae_common.py": "02985cf249256bd99ac2ea127c740773a1d5391a5fd62205ce881a158f9790df",
+        "public/learn-code/autoencoders/autoencoder_numpy.py": "9aca897e9acd08b792fb59d0d736ae6ac612dce66256889b2c4d889d33c2ec4b",
+        "public/learn-code/autoencoders/autoencoder_torch.py": "82c6feffa91c64e915bb89bf992743341d5f4d1caa2b17bf5a0d72b5b5357c8e",
+        "public/learn-code/autoencoders/bars.csv": "d692194f02a919ca0130706a6878075038ae4e3b3f9b3d800ffdfa87cc66c2db",
+        "public/learn-code/autoencoders/bottleneck_objectives.py": "c32d0290c9c6f79a400b4ab43bf3b68cdfd453406a6b767b9f61ae0cfc257506",
+        "public/learn-code/autoencoders/code-plane-model.json": "27a41449cf16e3e330e179ec7f0afb54091f529df067a5f9ac87b344543b190f",
+        "public/learn-code/autoencoders/data-provenance.md": "795d6f61639c9bc0583eba69d9100125ec9408ede02cb334c4cedd01562ac3ad",
+        "public/learn-code/autoencoders/denoising_field_2d.py": "e890ba65e7fac95af8b60c5bbb84a9ab593c3e9cbe39dfebef13595f06cfb9cd",
+        "public/learn-code/autoencoders/field-models.json": "4a8533ccaf50b5120f45ed2549978fd67c2d3c4a5a2adc8bcdb18139a09fdd87",
+        "public/learn-code/autoencoders/hand_trace.py": "7dfbd17d03af016126add3c61972895be8972212b15447dffaca5e907b3b181e",
+        "public/learn-code/autoencoders/linear_vs_pca.py": "ba1837df6da85115c065abbe88ab9b847d131cb66313cb72479241d22fdfb003",
+        "public/learn-code/autoencoders/objective-models.json": "7a9f430dc345db8ac25479e0a10729674f5875a945644e829cb7d94be657614a",
+        "public/learn-code/autoencoders/practice_bars.py": "e28301ffc39d31a3ca9ff931e50cea611dea76355dffe95cd54063409beca765",
+        "public/learn-code/autoencoders/sampling-audit.json": "a2bf965621d10b53cbbee0d45aee9b34b3d7cfe54a0799cecc5aeca572d04f04",
+        "public/learn-code/autoencoders/sampling_audit.py": "eb3ac13e21edd3bed9ba6923f206e77584fb176e9fbf752871d50e7d9055aee1"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2: confirm the round-1 corrections listed in review.md, then close implementation."
+  }
+}

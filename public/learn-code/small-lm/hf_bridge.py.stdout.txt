@@ -1,0 +1,9 @@
+GPT2LMHeadModel from GPT2Config: 446,080 parameters, random weights
+saved: config.json, generation_config.json, model.safetensors, training_state.pt
+uninterrupted: update 300, last batch loss 2.274671 nats
+resumed from update 200: last batch loss 2.274671 nats; weights identical to uninterrupted: True
+tune after 300 updates: 3.4017 bits per byte
+
+pretrained GPT-2 on the test paragraphs: 3712 targets (GPT-2 tokens incl. EOS) for 15325 bytes
+  3.9977 nats per token, per-token perplexity 54.47
+  1.3970 bits per byte

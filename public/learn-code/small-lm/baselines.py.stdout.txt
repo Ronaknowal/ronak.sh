@@ -1,0 +1,7 @@
+uniform over 257 IDs: 8.0205 bits per byte on tune
+order 1: best k = 0.001  tune 4.4575 bits per byte
+order 2: best k = 0.01   tune 3.4304 bits per byte
+order 3: best k = 0.01   tune 2.9135 bits per byte
+order 4: best k = 0.01   tune 2.8732 bits per byte
+order 5: best k = 0.01   tune 3.4827 bits per byte
+chosen on tune: order 4, k = 0.01; test 2.8571 bits per byte (scored once)

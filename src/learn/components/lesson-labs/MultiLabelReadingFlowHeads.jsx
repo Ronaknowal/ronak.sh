@@ -133,7 +133,7 @@ export function BinaryPullbackFigure() {
   >
     <MultiLabelCanvas
       width={720}
-      height={440}
+      height={448}
       cuts={[336]}
       title="Stable binary loss and the residual p−y share one logit, with weight pullbacks along x=[1,−1]"
     >
@@ -163,9 +163,9 @@ export function BinaryPullbackFigure() {
       <text x={400} y={336} textAnchor="middle">×</text>
       <circle cx={600} cy={330} r={20} fill="#111114" stroke="#eee8f1" />
       <text x={600} y={336} textAnchor="middle">×</text>
-      <text x={400} y={378} textAnchor="middle">x₁=1 → {number(state.slopeGradients[0])}</text>
-      <text x={600} y={378} textAnchor="middle">x₂=−1 → {number(state.slopeGradients[1])}</text>
-      <text x={500} y={424} textAnchor="middle">bias input 1 → {number(state.biasGradient)}</text>
+      {/* The two slope readouts sit on separate rows, each kept right of the band cut at 336 and inside the drawing. */}<text x={350} y={378}>x₁=1 → {number(state.slopeGradients[0])}</text>
+      <text x={716} y={404} textAnchor="end">x₂=−1 → {number(state.slopeGradients[1])}</text>
+      <text x={500} y={432} textAnchor="middle">bias input 1 → {number(state.biasGradient)}</text>
     </MultiLabelCanvas>
     <FlowControls>
       <MultiLabelQuantity

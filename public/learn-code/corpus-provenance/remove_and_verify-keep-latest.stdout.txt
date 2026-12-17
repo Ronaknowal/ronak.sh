@@ -1,0 +1,10 @@
+RR-01: remove author = wren (from latest-copy build)
+1. by identifier: f02, f03, f05; in shards: f02, f03
+2. dedup lineage: surviving copies f08
+3. content scan (8-grams): 6 chunks matched; not found by identifier: f06#0, f06#1
+4. shards/shard-0.jsonl: rebuilt, 4 chunks dropped
+4. shards/shard-1.jsonl: rebuilt, 2 chunks dropped
+4. shards/shard-2.jsonl: rebuilt, 2 chunks dropped
+5. manifest version 2, parent bef863dbe5a7, removal log entries 1
+6. verify: matched IDs absent True; matched 8-grams absent True; byte-identical shards none
+   31 chunks remain

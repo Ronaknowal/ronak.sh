@@ -119,7 +119,7 @@ export function RecordedTextCostFigure() {
         <tr>
           <th>Source row/group</th>
           <th>Message</th>
-          <th>Truth Code/Hardware/Energy</th>
+          <th>Truth Code/<wbr />Hardware/<wbr />Energy</th>
           <th>Recorded prediction</th>
           <th>FP</th>
           <th>FN</th>

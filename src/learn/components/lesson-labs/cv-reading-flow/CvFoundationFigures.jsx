@@ -431,7 +431,7 @@ function L01b() {
       <ResetButton onClick={() => { setK(3); setShuffle(false); setSeed(0); }} />
     </FlowControls>
     <FlowReadout>Fold sizes <strong>{folds.map(f => f.length).join(', ')}</strong>; held turns per row <strong>{coverage.join(', ')}</strong>: {coverage.every(c => c === 1) ? 'every row is held exactly once.' : 'some row is not held exactly once.'}</FlowReadout>
-    <p className="cv-source">Sizes follow np.array_split; the shuffled order comes from a small seeded generator in this page, not NumPy's random stream.</p>
+    <Source>Sizes follow np.array_split; the shuffled order comes from a small seeded generator in this page, not NumPy's random stream.</Source>
   </FlowLab>;
 }
 

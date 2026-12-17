@@ -1,0 +1,32 @@
+{
+  "about": "A small geography knowledge graph made for this lesson: 18 countries, their capitals, one more city each, two continents and the land borders between the 18 countries.",
+  "continents": ["Europe", "South America"],
+  "countries": [
+    {"name": "France", "continent": "Europe", "capital": "Paris", "city": "Lyon"},
+    {"name": "Spain", "continent": "Europe", "capital": "Madrid", "city": "Barcelona"},
+    {"name": "Portugal", "continent": "Europe", "capital": "Lisbon", "city": "Porto"},
+    {"name": "Germany", "continent": "Europe", "capital": "Berlin", "city": "Munich"},
+    {"name": "Italy", "continent": "Europe", "capital": "Rome", "city": "Milan"},
+    {"name": "Belgium", "continent": "Europe", "capital": "Brussels", "city": "Antwerp"},
+    {"name": "Netherlands", "continent": "Europe", "capital": "Amsterdam", "city": "Rotterdam"},
+    {"name": "Switzerland", "continent": "Europe", "capital": "Bern", "city": "Zurich"},
+    {"name": "Austria", "continent": "Europe", "capital": "Vienna", "city": "Graz"},
+    {"name": "Poland", "continent": "Europe", "capital": "Warsaw", "city": "Krakow"},
+    {"name": "Brazil", "continent": "South America", "capital": "Brasilia", "city": "Sao Paulo"},
+    {"name": "Argentina", "continent": "South America", "capital": "Buenos Aires", "city": "Cordoba"},
+    {"name": "Chile", "continent": "South America", "capital": "Santiago", "city": "Valparaiso"},
+    {"name": "Peru", "continent": "South America", "capital": "Lima", "city": "Cusco"},
+    {"name": "Uruguay", "continent": "South America", "capital": "Montevideo", "city": "Salto"},
+    {"name": "Bolivia", "continent": "South America", "capital": "Sucre", "city": "Santa Cruz"},
+    {"name": "Paraguay", "continent": "South America", "capital": "Asuncion", "city": "Ciudad del Este"},
+    {"name": "Colombia", "continent": "South America", "capital": "Bogota", "city": "Medellin"}
+  ],
+  "borders": [
+    ["France", "Spain"], ["France", "Belgium"], ["France", "Germany"], ["France", "Switzerland"], ["France", "Italy"],
+    ["Spain", "Portugal"], ["Germany", "Belgium"], ["Germany", "Netherlands"], ["Germany", "Switzerland"], ["Germany", "Austria"],
+    ["Germany", "Poland"], ["Italy", "Switzerland"], ["Italy", "Austria"], ["Belgium", "Netherlands"], ["Switzerland", "Austria"],
+    ["Brazil", "Argentina"], ["Brazil", "Uruguay"], ["Brazil", "Paraguay"], ["Brazil", "Bolivia"], ["Brazil", "Peru"],
+    ["Brazil", "Colombia"], ["Argentina", "Chile"], ["Argentina", "Uruguay"], ["Argentina", "Paraguay"], ["Argentina", "Bolivia"],
+    ["Chile", "Peru"], ["Chile", "Bolivia"], ["Peru", "Bolivia"], ["Peru", "Colombia"], ["Bolivia", "Paraguay"]
+  ]
+}

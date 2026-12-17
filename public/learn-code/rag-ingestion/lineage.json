@@ -1,0 +1,1044 @@
+{
+ "snapshots": [
+  {
+   "name": "S0",
+   "date": "2026-09-01",
+   "documents": [
+    {
+     "doc": "policies/travel",
+     "version": "99336647f6",
+     "raw": "99336647f6",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "f98d1a081d",
+       "heading": "Booking",
+       "span": [
+        28,
+        163
+       ],
+       "text": "Book flights and trains through the travel desk at least 14 days before departure. Economy class is standard for trips under six hours."
+      },
+      {
+       "key": "1821a5d748",
+       "heading": "Hotels",
+       "span": [
+        175,
+        296
+       ],
+       "text": "Hotels are reimbursed up to 140 euros per night in most cities and up to 190 euros per night in London, Paris and Zurich."
+      },
+      {
+       "key": "5e4e4e8639",
+       "heading": "Meals",
+       "span": [
+        307,
+        399
+       ],
+       "text": "The daily meal allowance is 45 euros for each full day of travel. Alcohol is not reimbursed."
+      },
+      {
+       "key": "5231059c61",
+       "heading": "Approval",
+       "span": [
+        413,
+        502
+       ],
+       "text": "Trips outside the European Union need written approval from your manager before you book."
+      }
+     ]
+    },
+    {
+     "doc": "policies/expenses",
+     "version": "2dd97c2019",
+     "raw": "2dd97c2019",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "4a1bf62ac7",
+       "heading": "Deadline",
+       "span": [
+        30,
+        101
+       ],
+       "text": "Submit every claim in the finance portal within 30 days of the expense."
+      },
+      {
+       "key": "bd962437d1",
+       "heading": "Receipts",
+       "span": [
+        115,
+        215
+       ],
+       "text": "Attach a photo of the receipt for any item over 25 euros. Claims are paid with the next payroll run."
+      },
+      {
+       "key": "9ba0187364",
+       "heading": "Contractors",
+       "span": [
+        232,
+        310
+       ],
+       "text": "Contractors do not use the portal; they add expenses to their monthly invoice."
+      }
+     ]
+    },
+    {
+     "doc": "engineering/incident-runbook",
+     "version": "3877ba034d",
+     "raw": "3877ba034d",
+     "acl": [
+      "engineering"
+     ],
+     "chunks": [
+      {
+       "key": "7bbfa355eb",
+       "heading": "Who to call",
+       "span": [
+        44,
+        167
+       ],
+       "text": "Outside office hours, call the on-call security lead on extension 4410. During the day, post in the incident channel first."
+      },
+      {
+       "key": "501b2ced0c",
+       "heading": "First steps",
+       "span": [
+        184,
+        289
+       ],
+       "text": "Disconnect the affected machine from the network but do not switch it off, so its memory can be examined."
+      },
+      {
+       "key": "18b44a944f",
+       "heading": "Reporting",
+       "span": [
+        304,
+        377
+       ],
+       "text": "Write a first report within one hour, even if the cause is still unknown."
+      }
+     ]
+    },
+    {
+     "doc": "engineering/on-call-rota",
+     "version": "a180f2f77b",
+     "raw": "a180f2f77b",
+     "acl": [
+      "engineering"
+     ],
+     "chunks": [
+      {
+       "key": "786266902f",
+       "heading": "Handover",
+       "span": [
+        28,
+        95
+       ],
+       "text": "The on-call week starts with a handover call every Monday at 09:00."
+      },
+      {
+       "key": "9dea435747",
+       "heading": "Pay",
+       "span": [
+        104,
+        198
+       ],
+       "text": "Each week on call earns an extra 200 euros, plus time off in lieu for any call after midnight."
+      },
+      {
+       "key": "570fa4d6d4",
+       "heading": "Swaps",
+       "span": [
+        209,
+        290
+       ],
+       "text": "Record swaps in the rota sheet and tell the platform lead before the week starts."
+      }
+     ]
+    },
+    {
+     "doc": "hr/salary-bands",
+     "version": "eb0b93fdf4",
+     "raw": "eb0b93fdf4",
+     "acl": [
+      "hr",
+      "managers"
+     ],
+     "chunks": [
+      {
+       "key": "8832e47849",
+       "heading": "Bands",
+       "span": [
+        30,
+        146
+       ],
+       "text": "The band for a senior engineer is 78,000 to 96,000 euros a year. The band for an engineer is 58,000 to 74,000 euros."
+      },
+      {
+       "key": "62994dc434",
+       "heading": "Reviews",
+       "span": [
+        159,
+        224
+       ],
+       "text": "Salaries are reviewed once a year, in March, against these bands."
+      }
+     ]
+    },
+    {
+     "doc": "hr/parental-leave",
+     "version": "53e2f0bcb0",
+     "raw": "53e2f0bcb0",
+     "acl": [
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "e5fa520028",
+       "heading": "How much leave",
+       "span": [
+        36,
+        165
+       ],
+       "text": "A birth parent receives 20 weeks of leave on full pay. A partner receives 8 weeks on full pay, to be taken within the first year."
+      },
+      {
+       "key": "e43b473ba7",
+       "heading": "Applying",
+       "span": [
+        179,
+        234
+       ],
+       "text": "Tell HR at least 8 weeks before the leave should start."
+      }
+     ]
+    },
+    {
+     "doc": "it/laptop-vpn",
+     "version": "f61e6a9cdb",
+     "raw": "f61e6a9cdb",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "358f864b44",
+       "heading": "VPN",
+       "span": [
+        26,
+        136
+       ],
+       "text": "Connect to the VPN whenever you work outside the office. Company laptops are encrypted and must stay that way."
+      },
+      {
+       "key": "011d14939a",
+       "heading": "Lost or stolen laptops",
+       "span": [
+        164,
+        256
+       ],
+       "text": "Report a lost or stolen laptop to IT within two hours, so the device can be locked remotely."
+      }
+     ]
+    },
+    {
+     "doc": "office/building-access",
+     "version": "f9f04ae295",
+     "raw": "f9f04ae295",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "8e0f306e89",
+       "heading": "Hours",
+       "span": [
+        26,
+        110
+       ],
+       "text": "The office is open from 07:00 to 20:00 on weekdays. Use your badge at the main door."
+      },
+      {
+       "key": "cb29f04013",
+       "heading": "Visitors",
+       "span": [
+        124,
+        192
+       ],
+       "text": "Visitors sign in at reception and wear a visitor badge at all times."
+      }
+     ]
+    },
+    {
+     "doc": "hr/restructure-draft",
+     "version": "c84dd7301b",
+     "raw": "c84dd7301b",
+     "acl": [
+      "managers"
+     ],
+     "chunks": [
+      {
+       "key": "aef85be3af",
+       "heading": "Proposal",
+       "span": [
+        40,
+        125
+       ],
+       "text": "The QA team would merge into platform engineering in January. Two roles would change."
+      },
+      {
+       "key": "fa4d670999",
+       "heading": "Status",
+       "span": [
+        137,
+        196
+       ],
+       "text": "This is a draft for managers only and has not been decided."
+      }
+     ]
+    },
+    {
+     "doc": "hr/contractor-onboarding",
+     "version": "1be5efd48e",
+     "raw": "1be5efd48e",
+     "acl": [
+      "contractors",
+      "hr"
+     ],
+     "chunks": [
+      {
+       "key": "38c6cc2a70",
+       "heading": "First day",
+       "span": [
+        38,
+        101
+       ],
+       "text": "Collect your badge and laptop from reception on your first day."
+      },
+      {
+       "key": "d819583134",
+       "heading": "Invoices",
+       "span": [
+        115,
+        182
+       ],
+       "text": "Send your invoice by the 5th of each month, including any expenses."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S1",
+   "date": "2026-10-15",
+   "documents": [
+    {
+     "doc": "policies/travel",
+     "version": "91f8b2ee96",
+     "raw": "91f8b2ee96",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "f98d1a081d",
+       "heading": "Booking",
+       "span": [
+        28,
+        163
+       ],
+       "text": "Book flights and trains through the travel desk at least 14 days before departure. Economy class is standard for trips under six hours."
+      },
+      {
+       "key": "1821a5d748",
+       "heading": "Hotels",
+       "span": [
+        175,
+        296
+       ],
+       "text": "Hotels are reimbursed up to 140 euros per night in most cities and up to 190 euros per night in London, Paris and Zurich."
+      },
+      {
+       "key": "28b145edab",
+       "heading": "Meals",
+       "span": [
+        307,
+        444
+       ],
+       "text": "The daily meal allowance is 60 euros for each full day of travel and 30 euros for the day you leave or return. Alcohol is not reimbursed."
+      },
+      {
+       "key": "5231059c61",
+       "heading": "Approval",
+       "span": [
+        458,
+        547
+       ],
+       "text": "Trips outside the European Union need written approval from your manager before you book."
+      },
+      {
+       "key": "0c25088294",
+       "heading": "Rail first",
+       "span": [
+        563,
+        638
+       ],
+       "text": "Take the train instead of flying when the rail journey is under five hours."
+      }
+     ]
+    },
+    {
+     "doc": "policies/expenses",
+     "version": "2dd97c2019",
+     "raw": "0d5f3145f4",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "4a1bf62ac7",
+       "heading": "Deadline",
+       "span": [
+        30,
+        101
+       ],
+       "text": "Submit every claim in the finance portal within 30 days of the expense."
+      },
+      {
+       "key": "bd962437d1",
+       "heading": "Receipts",
+       "span": [
+        115,
+        215
+       ],
+       "text": "Attach a photo of the receipt for any item over 25 euros. Claims are paid with the next payroll run."
+      },
+      {
+       "key": "9ba0187364",
+       "heading": "Contractors",
+       "span": [
+        232,
+        310
+       ],
+       "text": "Contractors do not use the portal; they add expenses to their monthly invoice."
+      }
+     ]
+    },
+    {
+     "doc": "engineering/incident-runbook",
+     "version": "3877ba034d",
+     "raw": "3877ba034d",
+     "acl": [
+      "engineering"
+     ],
+     "chunks": [
+      {
+       "key": "7bbfa355eb",
+       "heading": "Who to call",
+       "span": [
+        44,
+        167
+       ],
+       "text": "Outside office hours, call the on-call security lead on extension 4410. During the day, post in the incident channel first."
+      },
+      {
+       "key": "501b2ced0c",
+       "heading": "First steps",
+       "span": [
+        184,
+        289
+       ],
+       "text": "Disconnect the affected machine from the network but do not switch it off, so its memory can be examined."
+      },
+      {
+       "key": "18b44a944f",
+       "heading": "Reporting",
+       "span": [
+        304,
+        377
+       ],
+       "text": "Write a first report within one hour, even if the cause is still unknown."
+      }
+     ]
+    },
+    {
+     "doc": "engineering/on-call-rota",
+     "version": "a180f2f77b",
+     "raw": "a180f2f77b",
+     "acl": [
+      "engineering"
+     ],
+     "chunks": [
+      {
+       "key": "786266902f",
+       "heading": "Handover",
+       "span": [
+        28,
+        95
+       ],
+       "text": "The on-call week starts with a handover call every Monday at 09:00."
+      },
+      {
+       "key": "9dea435747",
+       "heading": "Pay",
+       "span": [
+        104,
+        198
+       ],
+       "text": "Each week on call earns an extra 200 euros, plus time off in lieu for any call after midnight."
+      },
+      {
+       "key": "570fa4d6d4",
+       "heading": "Swaps",
+       "span": [
+        209,
+        290
+       ],
+       "text": "Record swaps in the rota sheet and tell the platform lead before the week starts."
+      }
+     ]
+    },
+    {
+     "doc": "hr/salary-bands",
+     "version": "eb0b93fdf4",
+     "raw": "eb0b93fdf4",
+     "acl": [
+      "hr",
+      "managers"
+     ],
+     "chunks": [
+      {
+       "key": "8832e47849",
+       "heading": "Bands",
+       "span": [
+        30,
+        146
+       ],
+       "text": "The band for a senior engineer is 78,000 to 96,000 euros a year. The band for an engineer is 58,000 to 74,000 euros."
+      },
+      {
+       "key": "62994dc434",
+       "heading": "Reviews",
+       "span": [
+        159,
+        224
+       ],
+       "text": "Salaries are reviewed once a year, in March, against these bands."
+      }
+     ]
+    },
+    {
+     "doc": "hr/parental-leave",
+     "version": "53e2f0bcb0",
+     "raw": "53e2f0bcb0",
+     "acl": [
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "e5fa520028",
+       "heading": "How much leave",
+       "span": [
+        36,
+        165
+       ],
+       "text": "A birth parent receives 20 weeks of leave on full pay. A partner receives 8 weeks on full pay, to be taken within the first year."
+      },
+      {
+       "key": "e43b473ba7",
+       "heading": "Applying",
+       "span": [
+        179,
+        234
+       ],
+       "text": "Tell HR at least 8 weeks before the leave should start."
+      }
+     ]
+    },
+    {
+     "doc": "it/laptop-vpn",
+     "version": "f61e6a9cdb",
+     "raw": "f61e6a9cdb",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "358f864b44",
+       "heading": "VPN",
+       "span": [
+        26,
+        136
+       ],
+       "text": "Connect to the VPN whenever you work outside the office. Company laptops are encrypted and must stay that way."
+      },
+      {
+       "key": "011d14939a",
+       "heading": "Lost or stolen laptops",
+       "span": [
+        164,
+        256
+       ],
+       "text": "Report a lost or stolen laptop to IT within two hours, so the device can be locked remotely."
+      }
+     ]
+    },
+    {
+     "doc": "office/building-access",
+     "version": "f9f04ae295",
+     "raw": "f9f04ae295",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "8e0f306e89",
+       "heading": "Hours",
+       "span": [
+        26,
+        110
+       ],
+       "text": "The office is open from 07:00 to 20:00 on weekdays. Use your badge at the main door."
+      },
+      {
+       "key": "cb29f04013",
+       "heading": "Visitors",
+       "span": [
+        124,
+        192
+       ],
+       "text": "Visitors sign in at reception and wear a visitor badge at all times."
+      }
+     ]
+    },
+    {
+     "doc": "hr/restructure-draft",
+     "version": "c84dd7301b",
+     "raw": "c84dd7301b",
+     "acl": [
+      "managers"
+     ],
+     "chunks": [
+      {
+       "key": "aef85be3af",
+       "heading": "Proposal",
+       "span": [
+        40,
+        125
+       ],
+       "text": "The QA team would merge into platform engineering in January. Two roles would change."
+      },
+      {
+       "key": "fa4d670999",
+       "heading": "Status",
+       "span": [
+        137,
+        196
+       ],
+       "text": "This is a draft for managers only and has not been decided."
+      }
+     ]
+    },
+    {
+     "doc": "hr/contractor-onboarding",
+     "version": "1be5efd48e",
+     "raw": "1be5efd48e",
+     "acl": [
+      "contractors",
+      "hr"
+     ],
+     "chunks": [
+      {
+       "key": "38c6cc2a70",
+       "heading": "First day",
+       "span": [
+        38,
+        101
+       ],
+       "text": "Collect your badge and laptop from reception on your first day."
+      },
+      {
+       "key": "d819583134",
+       "heading": "Invoices",
+       "span": [
+        115,
+        182
+       ],
+       "text": "Send your invoice by the 5th of each month, including any expenses."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "S2",
+   "date": "2026-10-20",
+   "documents": [
+    {
+     "doc": "policies/travel",
+     "version": "91f8b2ee96",
+     "raw": "91f8b2ee96",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "f98d1a081d",
+       "heading": "Booking",
+       "span": [
+        28,
+        163
+       ],
+       "text": "Book flights and trains through the travel desk at least 14 days before departure. Economy class is standard for trips under six hours."
+      },
+      {
+       "key": "1821a5d748",
+       "heading": "Hotels",
+       "span": [
+        175,
+        296
+       ],
+       "text": "Hotels are reimbursed up to 140 euros per night in most cities and up to 190 euros per night in London, Paris and Zurich."
+      },
+      {
+       "key": "28b145edab",
+       "heading": "Meals",
+       "span": [
+        307,
+        444
+       ],
+       "text": "The daily meal allowance is 60 euros for each full day of travel and 30 euros for the day you leave or return. Alcohol is not reimbursed."
+      },
+      {
+       "key": "5231059c61",
+       "heading": "Approval",
+       "span": [
+        458,
+        547
+       ],
+       "text": "Trips outside the European Union need written approval from your manager before you book."
+      },
+      {
+       "key": "0c25088294",
+       "heading": "Rail first",
+       "span": [
+        563,
+        638
+       ],
+       "text": "Take the train instead of flying when the rail journey is under five hours."
+      }
+     ]
+    },
+    {
+     "doc": "policies/expenses",
+     "version": "2dd97c2019",
+     "raw": "0d5f3145f4",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "4a1bf62ac7",
+       "heading": "Deadline",
+       "span": [
+        30,
+        101
+       ],
+       "text": "Submit every claim in the finance portal within 30 days of the expense."
+      },
+      {
+       "key": "bd962437d1",
+       "heading": "Receipts",
+       "span": [
+        115,
+        215
+       ],
+       "text": "Attach a photo of the receipt for any item over 25 euros. Claims are paid with the next payroll run."
+      },
+      {
+       "key": "9ba0187364",
+       "heading": "Contractors",
+       "span": [
+        232,
+        310
+       ],
+       "text": "Contractors do not use the portal; they add expenses to their monthly invoice."
+      }
+     ]
+    },
+    {
+     "doc": "engineering/incident-runbook",
+     "version": "3877ba034d",
+     "raw": "3877ba034d",
+     "acl": [
+      "engineering"
+     ],
+     "chunks": [
+      {
+       "key": "7bbfa355eb",
+       "heading": "Who to call",
+       "span": [
+        44,
+        167
+       ],
+       "text": "Outside office hours, call the on-call security lead on extension 4410. During the day, post in the incident channel first."
+      },
+      {
+       "key": "501b2ced0c",
+       "heading": "First steps",
+       "span": [
+        184,
+        289
+       ],
+       "text": "Disconnect the affected machine from the network but do not switch it off, so its memory can be examined."
+      },
+      {
+       "key": "18b44a944f",
+       "heading": "Reporting",
+       "span": [
+        304,
+        377
+       ],
+       "text": "Write a first report within one hour, even if the cause is still unknown."
+      }
+     ]
+    },
+    {
+     "doc": "engineering/on-call-rota",
+     "version": "a180f2f77b",
+     "raw": "a180f2f77b",
+     "acl": [
+      "contractors",
+      "engineering"
+     ],
+     "chunks": [
+      {
+       "key": "786266902f",
+       "heading": "Handover",
+       "span": [
+        28,
+        95
+       ],
+       "text": "The on-call week starts with a handover call every Monday at 09:00."
+      },
+      {
+       "key": "9dea435747",
+       "heading": "Pay",
+       "span": [
+        104,
+        198
+       ],
+       "text": "Each week on call earns an extra 200 euros, plus time off in lieu for any call after midnight."
+      },
+      {
+       "key": "570fa4d6d4",
+       "heading": "Swaps",
+       "span": [
+        209,
+        290
+       ],
+       "text": "Record swaps in the rota sheet and tell the platform lead before the week starts."
+      }
+     ]
+    },
+    {
+     "doc": "hr/salary-bands",
+     "version": "eb0b93fdf4",
+     "raw": "eb0b93fdf4",
+     "acl": [
+      "hr",
+      "managers"
+     ],
+     "chunks": [
+      {
+       "key": "8832e47849",
+       "heading": "Bands",
+       "span": [
+        30,
+        146
+       ],
+       "text": "The band for a senior engineer is 78,000 to 96,000 euros a year. The band for an engineer is 58,000 to 74,000 euros."
+      },
+      {
+       "key": "62994dc434",
+       "heading": "Reviews",
+       "span": [
+        159,
+        224
+       ],
+       "text": "Salaries are reviewed once a year, in March, against these bands."
+      }
+     ]
+    },
+    {
+     "doc": "hr/parental-leave",
+     "version": "53e2f0bcb0",
+     "raw": "53e2f0bcb0",
+     "acl": [
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "e5fa520028",
+       "heading": "How much leave",
+       "span": [
+        36,
+        165
+       ],
+       "text": "A birth parent receives 20 weeks of leave on full pay. A partner receives 8 weeks on full pay, to be taken within the first year."
+      },
+      {
+       "key": "e43b473ba7",
+       "heading": "Applying",
+       "span": [
+        179,
+        234
+       ],
+       "text": "Tell HR at least 8 weeks before the leave should start."
+      }
+     ]
+    },
+    {
+     "doc": "it/laptop-vpn",
+     "version": "f61e6a9cdb",
+     "raw": "f61e6a9cdb",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "358f864b44",
+       "heading": "VPN",
+       "span": [
+        26,
+        136
+       ],
+       "text": "Connect to the VPN whenever you work outside the office. Company laptops are encrypted and must stay that way."
+      },
+      {
+       "key": "011d14939a",
+       "heading": "Lost or stolen laptops",
+       "span": [
+        164,
+        256
+       ],
+       "text": "Report a lost or stolen laptop to IT within two hours, so the device can be locked remotely."
+      }
+     ]
+    },
+    {
+     "doc": "office/building-access",
+     "version": "f9f04ae295",
+     "raw": "f9f04ae295",
+     "acl": [
+      "contractors",
+      "staff"
+     ],
+     "chunks": [
+      {
+       "key": "8e0f306e89",
+       "heading": "Hours",
+       "span": [
+        26,
+        110
+       ],
+       "text": "The office is open from 07:00 to 20:00 on weekdays. Use your badge at the main door."
+      },
+      {
+       "key": "cb29f04013",
+       "heading": "Visitors",
+       "span": [
+        124,
+        192
+       ],
+       "text": "Visitors sign in at reception and wear a visitor badge at all times."
+      }
+     ]
+    },
+    {
+     "doc": "hr/contractor-onboarding",
+     "version": "1be5efd48e",
+     "raw": "1be5efd48e",
+     "acl": [
+      "contractors",
+      "hr"
+     ],
+     "chunks": [
+      {
+       "key": "38c6cc2a70",
+       "heading": "First day",
+       "span": [
+        38,
+        101
+       ],
+       "text": "Collect your badge and laptop from reception on your first day."
+      },
+      {
+       "key": "d819583134",
+       "heading": "Invoices",
+       "span": [
+        115,
+        182
+       ],
+       "text": "Send your invoice by the 5th of each month, including any expenses."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "answers": [
+  {
+   "question": "q1",
+   "user": "sam",
+   "answer": "The daily meal allowance is 45 euros for each full day of travel.",
+   "key": "5e4e4e8639",
+   "doc": "policies/travel",
+   "version": "99336647f6",
+   "span": [
+    307,
+    399
+   ]
+  },
+  {
+   "question": "q2",
+   "user": "dana",
+   "answer": "Hotels are reimbursed up to 140 euros per night in most cities and up to 190 euros per night in London, Paris and Zurich.",
+   "key": "1821a5d748",
+   "doc": "policies/travel",
+   "version": "99336647f6",
+   "span": [
+    175,
+    296
+   ]
+  },
+  {
+   "question": "q8",
+   "user": "priya",
+   "answer": "The QA team would merge into platform engineering in January.",
+   "key": "aef85be3af",
+   "doc": "hr/restructure-draft",
+   "version": "c84dd7301b",
+   "span": [
+    40,
+    125
+   ]
+  }
+ ]
+}

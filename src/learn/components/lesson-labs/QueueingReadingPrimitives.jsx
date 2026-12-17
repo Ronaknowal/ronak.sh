@@ -1,5 +1,8 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import './lessons.css';
 import './queueing-reading.css';
+import { useTableFit } from './useTableFit.js';
+import { BreakableText } from '../content/FileName.jsx';
 
 export const ink = {
   amber: '#edc267',
@@ -240,35 +243,41 @@ export function Controls({ children, onReset }) {
   );
 }
 
+// Plain text of a header: the label each value carries when the table stacks.
+const headerText = (node) =>
+  node == null || typeof node === 'boolean'
+    ? ''
+    : typeof node === 'string' || typeof node === 'number'
+      ? String(node)
+      : Array.isArray(node)
+        ? node.map(headerText).join('')
+        : headerText(node.props?.children);
+
+// The shared reflow table (lessons.css, useTableFit): a table where it fits its column, otherwise one
+// labelled block per row, so it never scrolls sideways.
 export function Table({ caption, headers, rows }) {
   const ref = useRef(null);
-  const [overflow, setOverflow] = useState(false);
-  useEffect(() => {
-    const measure = () => setOverflow(ref.current.scrollWidth > ref.current.clientWidth + 1);
-    const observer = new ResizeObserver(measure);
-    observer.observe(ref.current);
-    observer.observe(ref.current.firstElementChild);
-    measure();
-    return () => observer.disconnect();
-  }, [rows]);
+  const labels = headers.map(headerText);
+  useTableFit(ref, headers.length, rows);
   return (
     <div className="queue-table-wrap">
-      {overflow && (
-        <p className="queue-scroll-help">Scroll this table horizontally to read every column.</p>
-      )}
       <div
         ref={ref}
-        className="queue-table-scroll"
-        tabIndex={overflow ? 0 : undefined}
-        role={overflow ? 'region' : undefined}
-        aria-label={overflow ? caption : undefined}
+        className="queue-table-scroll lesson-table-wrap lesson-table-wrap--reflow"
+        data-stack=""
+        data-long={rows.length > 12 ? '' : undefined}
+        tabIndex={0}
+        role="region"
+        aria-label={caption}
       >
         <table>
-          <caption>{caption}</caption>
+          <caption>
+            <BreakableText>{caption}</BreakableText>
+          </caption>
           <thead>
             <tr>
-              {headers.map((h) => (
-                <th key={h} scope="col">
+              {headers.map((h, j) => (
+                <th key={j} scope="col">
                   {h}
                 </th>
               ))}
@@ -279,11 +288,13 @@ export function Table({ caption, headers, rows }) {
               <tr key={i}>
                 {row.map((value, j) =>
                   j === 0 ? (
-                    <th key={j} scope="row">
+                    <th key={j} scope="row" data-label={labels[j]}>
                       {value}
                     </th>
                   ) : (
-                    <td key={j}>{value}</td>
+                    <td key={j} data-label={labels[j]}>
+                      {value}
+                    </td>
                   ),
                 )}
               </tr>

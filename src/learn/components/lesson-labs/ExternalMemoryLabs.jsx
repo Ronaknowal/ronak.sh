@@ -200,7 +200,7 @@ function ShadowDrawing({ state, frame }) {
   const col = index => x0 + index * (w + gap);
   const metaW = Math.ceil(textWidth('durable metadata', s) + s * 1.2), metaH = Math.round(s * 2);
   const conn = Math.round(f * 2.6);
-  const rootH = Math.round(lineH * 2 + s * 0.6), leafH = Math.round(lineH * 2 + f * 1.3);
+  const rootH = Math.round(lineH * 2 + s * 0.6), leafH = Math.round(lineH * 2 + f * 1.6);
   const yRoot = metaH + conn, yLeaf = yRoot + rootH + conn;
   const pos = {
     oldRoot: { x: (col(0) + col(1)) / 2, y: yRoot, h: rootH },
@@ -242,7 +242,7 @@ function ShadowDrawing({ state, frame }) {
         return <g key={name} className={`xm-page${volatile ? ' is-volatile' : ''}${reached && !broken ? ' is-active' : ''}${reached && broken ? ' is-invalid' : ''}`}>
           <rect className="xm-page-box" x={p.x} y={p.y} width={w} height={p.h} rx="2" />
           <text className="xm-small" x={p.x + w / 2} y={p.y + lineH * 0.85} textAnchor="middle">{shadowNames[name]}</text>
-          {leaf && <text className="xm-key" x={p.x + w / 2} y={p.y + lineH + f * 0.95} textAnchor="middle">{state.pages[name].value}</text>}
+          {leaf && <text className="xm-key" x={p.x + w / 2} y={p.y + lineH + f * 1.2} textAnchor="middle">{state.pages[name].value}</text>}
           <text className={`xm-small${volatile ? ' is-warn' : ''}`} x={p.x + w / 2} y={p.y + p.h - s * 0.55} textAnchor="middle">{volatile ? 'not durable' : 'durable'}</text>
         </g>;
       })}

@@ -15,7 +15,9 @@ const lines=(x,y,f,items,props={})=><text x={x} y={y} {...props}>{items.map((v,i
 
 // X̂ and an error variable enter one operator node; the operator's output is the source X.
 export function Combine({op,left,below,out,description,errorColor=ink.lavender}){
- const [ref,w,f]=useBox(),uid=useId().replaceAll(':',''),cx=w/2,cy=3.2*f,r=.95*f,xl=1.4*f,xr=w-1.4*f,ey=7.6*f,h=9.7*f,fs=.85*f;
+ const [ref,w,f]=useBox(),uid=useId().replaceAll(':',''),cx=w/2,cy=3.2*f,r=.95*f,xl=1.4*f,xr=w-1.4*f,ey=7.6*f,h=9.7*f,longest=items=>Math.max(...items.map(v=>String(v).length))*.62,
+  // Labels shrink (never below 12 px) only when the column is too narrow for the side labels to stay apart.
+  fs=Math.max(12,Math.min(.85*f,(w-2.4*f)/(longest(left)+longest(out)),(cx-1.1*f)/longest(below)));
  return <div ref={ref} className="rd-plot"><svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={description} style={{fontSize:fs}}>
   <defs><Marker id={`rdc-n-${uid}`} color={ink.neutral}/><Marker id={`rdc-e-${uid}`} color={errorColor}/></defs>
   <line x1={xl+.6*f} y1={cy} x2={cx-r-.15*f} y2={cy} stroke={ink.neutral} strokeWidth="2" markerEnd={`url(#rdc-n-${uid})`}/>
@@ -26,9 +28,9 @@ export function Combine({op,left,below,out,description,errorColor=ink.lavender})
   <circle cx={cx} cy={ey} r={.5*f} fill={errorColor}/>
   <circle cx={cx} cy={cy} r={r} fill={ink.surface} stroke={ink.neutral} strokeWidth="2"/>
   <text x={cx} y={cy+.42*f} textAnchor="middle" fill={ink.neutral} style={{fontSize:1.25*f}}>{op}</text>
-  {lines(xl-.5*f,1.05*f,f,left,{fill:ink.neutral})}
-  {lines(xr+.5*f,1.05*f,f,out,{fill:ink.neutral,textAnchor:'end'})}
-  {lines(cx-.9*f,ey-.05*f,f,below,{fill:errorColor,textAnchor:'end'})}
+  {lines(xl-.5*f,1.05*f,fs/.85,left,{fill:ink.neutral})}
+  {lines(xr+.5*f,1.05*f,fs/.85,out,{fill:ink.neutral,textAnchor:'end'})}
+  {lines(cx-.9*f,ey-.05*f,fs/.85,below,{fill:errorColor,textAnchor:'end'})}
  </svg></div>;
 }
 
@@ -54,16 +56,18 @@ export function BinaryChannel({title,leftName,rightName,leftMass,rightMass,branc
 // Gaussian adder: independent X̂ and E densities enter "+" and the source density leaves it.
 // All three panels share the horizontal scale [-12, 12] and the vertical scale [0, .3].
 export function GaussianAdder({parts,description}){
- const [ref,w,f]=useBox(),uid=useId().replaceAll(':',''),narrow=w<22*f,fs=.82*f,gap=1.6*f,pw=Math.min(15*f,(w-gap-.4*f)/2),ph=4.2*f,top=2.5*f,lx=[w/2-gap/2-pw,w/2+gap/2],ox=w/2-pw/2,plusY=top+ph+(narrow?3.6:4.6)*f,r=.9*f,outTop=plusY+r+5*f,h=outTop+ph+2.1*f;
+ const [ref,w,f]=useBox(),uid=useId().replaceAll(':',''),narrow=w<22*f,gap=1.6*f,pw=Math.min(15*f,(w-gap-.4*f)/2),fs=narrow?Math.max(12,Math.min(.82*f,pw/6.2)):.82*f,ph=4.2*f,top=(narrow?3.6:2.5)*f,lx=[w/2-gap/2-pw,w/2+gap/2],ox=w/2-pw/2,plusY=top+ph+(narrow?3.6:4.6)*f,r=.9*f,outTop=plusY+r+(narrow?6.1:5)*f,h=outTop+ph+2.1*f;
  const panel=(x0,y0,{variance,color,name})=>{const X=v=>x0+(v+12)/24*pw,Y=v=>y0+ph-v/.3*ph,sd=Math.sqrt(variance),pts=Array.from({length:121},(_,i)=>{const v=-12+24*i/120;return `${i?'L':'M'}${X(v).toFixed(2)},${Y(gaussianDensity(v,0,variance)).toFixed(2)}`;}).join('');
-  return <g key={name}><text x={x0} y={y0-1.25*f} fill={color}>{name}</text><text x={x0} y={y0-.2*f} fill={ink.neutral}>{`sd ${number(sd,4)}`}</text><path d={`M${x0} ${y0+ph}H${x0+pw}`} stroke="#777"/><path d={pts} fill="none" stroke={color} strokeWidth="2.2"/><line x1={X(-sd)} y1={y0+ph} x2={X(sd)} y2={y0+ph} stroke={color} strokeWidth="5"/>{[-12,0,12].map(v=><g key={v}><line x1={X(v)} y1={y0+ph} x2={X(v)} y2={y0+ph+.3*f} stroke="#777"/><text x={X(v)} y={y0+ph+1.25*f} textAnchor={v<0?'start':v>0?'end':'middle'} fill="#bbb">{v===0?'0':v<0?'−12':'12'}</text></g>)}</g>;};
+  // A narrow column puts the distribution on its own line so each name stays inside the drawing.
+  const nameLines=narrow?name.split(/ (?=N\()/):[name];
+  return <g key={name}><text x={x0} y={y0-1.25*f-(nameLines.length-1)*1.05*f} fill={color}>{nameLines.map((part,i)=><tspan key={i} x={x0} dy={i?1.05*f:0}>{part}</tspan>)}</text><text x={x0} y={y0-.2*f} fill={ink.neutral}>{`sd ${number(sd,4)}`}</text><path d={`M${x0} ${y0+ph}H${x0+pw}`} stroke="#777"/><path d={pts} fill="none" stroke={color} strokeWidth="2.2"/><line x1={X(-sd)} y1={y0+ph} x2={X(sd)} y2={y0+ph} stroke={color} strokeWidth="5"/>{[-12,0,12].map(v=><g key={v}><line x1={X(v)} y1={y0+ph} x2={X(v)} y2={y0+ph+.3*f} stroke="#777"/><text x={X(v)} y={y0+ph+1.25*f} textAnchor={v<0?'start':v>0?'end':'middle'} fill="#bbb">{v===0?'0':v<0?'−12':'12'}</text></g>)}</g>;};
  const [a,b,c]=parts,from=i=>[lx[i]+pw/2,top+ph+1.6*f];
  return <div ref={ref} className="rd-plot"><svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={description} style={{fontSize:fs}}>
   <defs>{parts.map((p,i)=><Marker key={i} id={`rdg-${i}-${uid}`} color={p.color}/>)}</defs>
   {panel(lx[0],top,a)}{panel(lx[1],top,b)}
   {[a,b].map((p,i)=>{const [x1,y1]=from(i),dx=w/2-x1,dy=plusY-y1,len=Math.hypot(dx,dy),x2=w/2-dx/len*(r+.15*f),y2=plusY-dy/len*(r+.15*f);return <g key={i}><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={p.color} strokeWidth="2" strokeDasharray={i?'6 4':undefined} markerEnd={`url(#rdg-${i}-${uid})`}/>{!narrow&&<text x={i?x1+.5*f:x1-.5*f} y={y1+1.1*f} textAnchor={i?'start':'end'} fill={p.color}>{`variance ${number(p.variance)}`}</text>}</g>;})}
   <circle cx={w/2} cy={plusY} r={r} fill={ink.surface} stroke={ink.neutral} strokeWidth="2"/><text x={w/2} y={plusY+.45*f} textAnchor="middle" fill={ink.neutral} style={{fontSize:1.3*f}}>+</text>
-  <line x1={w/2} y1={plusY+r} x2={w/2} y2={outTop-2.2*f} stroke={c.color} strokeWidth="2.4" markerEnd={`url(#rdg-2-${uid})`}/>
+  <line x1={w/2} y1={plusY+r} x2={w/2} y2={outTop-(narrow?3.25:2.2)*f} stroke={c.color} strokeWidth="2.4" markerEnd={`url(#rdg-2-${uid})`}/>
   {lines(w/2+.8*f,plusY+r+1.3*f,f,narrow?[`${number(a.variance)} + ${number(b.variance)}`,`= ${number(c.variance)}`]:['variances add:',`${number(a.variance)} + ${number(b.variance)} = ${number(c.variance)}`],{fill:c.color})}
   {panel(ox,outTop,c)}
  </svg></div>;
@@ -92,6 +96,6 @@ export function SharedMessage({description}){
 export const jensenFixture={low:.02,high:.3};
 export function JensenChord(){
  const R=d=>1-binaryEntropy(d),{low,high}=jensenFixture,mean=(low+high)/2,chord=(R(low)+R(high))/2;
- return <><Plot domain={[0,.5]} range={[0,1]} xLabel="Coordinate distortion Dᵢ · wrong-bit fraction" yLabel="Rate R(D) · bits/source bit (fair bits)" description="Two coordinate budgets on the convex fair binary frontier, the chord between them and the frontier at their mean">{({curve,line,mark})=><>{curve(R,'amber',0,.5)}{line([low,R(low)],[high,R(high)],'blue',{strokeDasharray:'6 4'})}{line([mean,R(mean)],[mean,chord],'lavender',{strokeDasharray:'2 3'})}{mark([low,R(low)],{color:'blue',label:'D₁',dx:.5,dy:.2,anchor:'start'})}{mark([high,R(high)],{color:'blue',label:'D₂',dx:0,dy:-.7})}{mark([mean,chord],{color:'blue',shape:'diamond',label:'mean of rates',dx:.5,dy:-.4,anchor:'start'})}{mark([mean,R(mean)],{color:'amber',selected:true,label:'R(D̄)',dx:-.6,dy:.45,anchor:'end'})}</>}</Plot>
+ return <><Plot domain={[0,.5]} range={[0,1]} xLabel="Coordinate distortion Dᵢ · wrong-bit fraction" yLabel="Rate R(D) · bits/source bit (fair bits)" description="Two coordinate budgets on the convex fair binary frontier, the chord between them and the frontier at their mean">{({x,y,f,curve,line,mark})=><>{curve(R,'amber',0,.5)}{line([low,R(low)],[high,R(high)],'blue',{strokeDasharray:'6 4'})}{line([mean,R(mean)],[mean,chord],'lavender',{strokeDasharray:'2 3'})}{mark([low,R(low)],{color:'blue',label:'D₁',dx:.5,dy:.2,anchor:'start'})}{mark([high,R(high)],{color:'blue',label:'D₂',dx:0,dy:-.7})}{/* Beside the diamond when it fits; otherwise on two right-aligned lines above the chord, which falls away to the right, joined to the diamond by a short blue leader that runs above the chord and stops before the word. */ x(mean)+(.5+13*.5*.875)*f<=x(.5)+.4*f?mark([mean,chord],{color:'blue',shape:'diamond',label:'mean of rates',dx:.5,dy:-.4,anchor:'start'}):<>{mark([mean,chord],{color:'blue',shape:'diamond'})}<line x1={x(mean)+.5*f} y1={y(chord)-.4*f} x2={x(.5)+.4*f-3*f} y2={y(chord)-.85*f} stroke={ink.blue} strokeWidth="1.5"/><text x={x(.5)+.4*f} y={y(chord)-1.8*f} textAnchor="end" fill={ink.blue}>mean of</text><text x={x(.5)+.4*f} y={y(chord)-.6*f} textAnchor="end" fill={ink.blue}>rates</text></>}{mark([mean,R(mean)],{color:'amber',selected:true,label:'R(D̄)',dx:-.3,dy:1.6})}</>}</Plot>
  <p>Amber curve: the fair binary frontier 1−H₂(D). Two coordinates have expected distortions D₁={low} and D₂={high}, at rates {number(R(low),4)} and {number(R(high),4)}. The dashed blue chord joins them; its midpoint, the blue diamond, is their average rate {number(chord,4)}. Directly below it, the ringed amber point is the frontier at the average distortion D̄={number(mean)}, rate {number(R(mean),4)}. The dotted lavender gap is what convexity guarantees: the average of the rates is at least the rate at the average distortion.</p></>;
 }

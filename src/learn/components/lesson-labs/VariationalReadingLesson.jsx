@@ -2,6 +2,8 @@ import { Children, Fragment } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Code, CodeBlock } from '../content/Code.jsx';
+import { FileName } from '../content/FileName.jsx';
+import { softBreaks, withSoftBreaks } from './LessonTextBreaks.jsx';
 import { H2, H3 } from '../content/Headings.jsx';
 import { Prose } from '../content/Prose.jsx';
 import { LessonIntro } from './LessonElements.jsx';
@@ -38,7 +40,7 @@ function Programme({ file }) {
   if(!programme)throw new Error(`Missing complete VI programme ${file}`);
   return <section className="vi-programme" id={`vi-file-${file.replace(/\.py$/,'')}`} aria-label={programme.title}>
     <H3>{programme.title}</H3>
-    <Prose>Save the complete file as <Code>{file}</Code> and run <Code>python {file}</Code> using the setup described beside this programme.</Prose>
+    <Prose>Save the complete file as <Code>{file}</Code> and run <Code>python <FileName name={file} /></Code> using the setup described beside this programme.</Prose>
     <CodeBlock filename={file} title={programme.title} language="python" downloadUrl={programme.downloadUrl}>{programme.code}</CodeBlock>
     <Prose>Recorded numerical output for this complete calculation</Prose>
     <CodeBlock filename={`${file.replace(/\.py$/,'')}-output.txt`} language="output">{programme.output}</CodeBlock>
@@ -55,12 +57,12 @@ function Practice({ added }) {
 function Files() {
   return <><ul>{Object.values(text.programmes).map(p=><li key={p.filename}><a href={`#vi-file-${p.filename.replace(/\.py$/,'')}`}>{p.filename}</a> — {p.title}</li>)}</ul>
     <Prose>For the four NumPy/SciPy investigations, install <Code>python -m pip install numpy==2.3.5 scipy==1.18.1</Code>. Python 3.12.14 produced their recorded numerical outputs. The PyMC programme supplies its separate pinned installation command.</Prose>
-    <ul>{text.assets.map(a=><li key={a.filename}><a href={a.url} download>{a.filename}</a> — {a.role}</li>)}</ul>
+    <ul>{text.assets.map(a=><li key={a.filename}><a href={a.url} download>{a.filename}</a> — {softBreaks(a.role)}</li>)}</ul>
   </>;
 }
 function Paragraph({ children }) {
   const rendered=[];let pieces=[];
-  const flush=()=>{if(pieces.length){rendered.push(<Prose key={`p${rendered.length}`}>{pieces}</Prose>);pieces=[];}};
+  const flush=()=>{if(pieces.length){rendered.push(<Prose key={`p${rendered.length}`}>{withSoftBreaks(pieces)}</Prose>);pieces=[];}};
   for(const child of Children.toArray(children)){
     if(typeof child!=='string'){pieces.push(child);continue;}
     let offset=0;
@@ -79,7 +81,7 @@ function Paragraph({ children }) {
   }
   flush();return <Fragment>{rendered}</Fragment>;
 }
-const components={p:Paragraph,h2:({children})=><H2>{Children.toArray(children).join('')}</H2>,h3:({children})=><H3>{children}</H3>,code:({className,children})=>className ? <code className={className}>{children}</code> : <Code>{children}</Code>,table:({children})=><VRegion label="Complete VI lesson table" kind="table" className="vi-table-region"><table className="vi-manuscript-table">{children}</table></VRegion>};
+const components={p:Paragraph,h2:({children})=><H2>{Children.toArray(children).join('')}</H2>,h3:({children})=><H3>{children}</H3>,code:({className,children})=>className ? <code className={className}>{children}</code> : <Code>{softBreaks(children,{code:true})}</Code>,table:({children})=><VRegion label="Complete VI lesson table" kind="table" className="vi-table-region"><table className="vi-manuscript-table">{children}</table></VRegion>};
 function Markdown({children}) {
   return <ReactMarkdown remarkPlugins={remarkPlugins} components={{...components,pre:({children:codeChildren})=>{
     const code=Children.toArray(codeChildren)[0];

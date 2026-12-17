@@ -1,0 +1,7 @@
+after    1 steps: largest parameter gap 4.3e-19, largest sample gap 4.4e-16 h, D loss 1.5317
+after   10 steps: largest parameter gap 2.8e-16, largest sample gap 4.4e-16 h, D loss 1.4998
+after  100 steps: largest parameter gap 2.9e-15, largest sample gap 1.3e-15 h, D loss 1.3828
+after 1000 steps: largest parameter gap 3.6e-15, largest sample gap 1.3e-15 h, D loss 1.3845
+after 3000 steps: largest parameter gap 6.7e-15, largest sample gap 2.2e-15 h, D loss 1.3874
+PyTorch generator after 3000 steps: share of tours 0.45, mean 1.317 h
+torch 2.6.0+cu124

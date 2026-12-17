@@ -1,6 +1,6 @@
 /* Dynamical Systems reading flow. Figures sit on the page background without frames;
    drawings scale to the reading column (labels are enlarged in script when text is zoomed). */
-.dyn-lesson { overflow-wrap: anywhere; }
+.dyn-lesson { overflow-wrap: break-word; }
 .dyn-figure { margin: 1.5rem 0 1.9rem; padding: 0; border: 0; background: transparent; min-width: 0; }
 .dyn-figure figcaption { margin-top: .8rem; line-height: 1.7; color: #bdb9b0; font-size: .95rem; }
 .dyn-region { min-width: 0; max-width: 100%; }

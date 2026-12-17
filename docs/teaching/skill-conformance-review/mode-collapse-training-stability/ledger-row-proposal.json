@@ -1,0 +1,49 @@
+{
+  "topicId": "mode-collapse-training-stability",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/mode-collapse-training-stability/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T14:24:09.762316+00:00",
+      "manuscript": "src/learn/data/topics/mode-collapse.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ModeCollapseDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/mode-collapse.jsx": "dbc72b6285ca762ce9ce3a78f5874b0e7ad3040b42537d88fa7679ef233bc009",
+        "src/learn/components/lesson-labs/ModeCollapseDrawings.jsx": "7aeee1bcd01d4b0d9820b254f4e5beb6b616ddae984007dc52af34786442923a",
+        "src/learn/components/lesson-labs/ModeCollapseLabs.jsx": "c8a08e9dca6b7401a9b3275292ce08db30fb65c328f78fd447cea0e495880b62",
+        "src/learn/components/lesson-labs/ModeCollapseShared.jsx": "0e10b558e87b56cb27369c1d19760902c7f7c55932b300f258e4360befdfd532",
+        "src/learn/components/lesson-labs/modecollapse.css": "b973af5f1312c022e5550399b22bf1aa2cf12df7a485e09565e4bfe686ac0ad6",
+        "src/learn/data/modecollapse-model.js": "781aea6bc09d0d1d7a6a2f70e073f3027a72d8d70a969c65a0fdc08d51b4c72a",
+        "src/learn/data/modecollapse-data.js": "fcb45a8b6a73e4616819e65a246212c24f957e962312b25e21fe424d72ab7b22",
+        "public/learn-code/mode-collapse/README.md": "1b8dfed3889ce9a0d82488e537942823b26b93a3a44295b2a56c3b555190e188",
+        "public/learn-code/mode-collapse/compare_remedies.py": "c341b537a1e13fcc75e1de6caae4883d4b854da1df59b3324e6572c8e75d7d37",
+        "public/learn-code/mode-collapse/compare_remedies.py.stdout.txt": "ec97296944202efff2f24d1e489599aa68d47dc9ba2f36bcb76ddc21e28dec2b",
+        "public/learn-code/mode-collapse/compare_remedies_validation.stdout.txt": "e50e3da83d2e9218b4791e213d74f277f516bf6d46f6325787b91f500834140e",
+        "public/learn-code/mode-collapse/count_coverage.py": "627c669831333f45fd7d3c97e9551f6dfa2187ae1e9af930f21732d9b11a23eb",
+        "public/learn-code/mode-collapse/count_coverage.py.stdout.txt": "96f1c6fbc031860c8bfc674cdb15d3bf176b1b85c85b977f3d353f356a166441",
+        "public/learn-code/mode-collapse/data-provenance.md": "bfa10988b2b5d1eb474553c915e56ed4bc565cfdb9447ff5334d8d31b7f2cf5e",
+        "public/learn-code/mode-collapse/dirac_remedies.py": "40ecea16f2dba27eaeda561f52bac92823089180aba84936da7adb4c8e871198",
+        "public/learn-code/mode-collapse/dirac_remedies.py.stdout.txt": "14d187a967c419825c8791a63c6ce1ddce2bfc4f79423b7e677dfc573a437f37",
+        "public/learn-code/mode-collapse/iris_petals.py": "ce6586fcc43044779afe018c6634a9eb25ef61b0c4804779771e45803b31368f",
+        "public/learn-code/mode-collapse/iris_petals.py.stdout.txt": "f2cd937c6cbd97698c68a98b25842b0100b2355a1602ebe27b688e2c30d08f9f",
+        "public/learn-code/mode-collapse/make_replay.py": "9b625b29c2f1395cf60736366fd2db53a30fdcc1c7e30be4c9552ae6118606ca",
+        "public/learn-code/mode-collapse/replay.json": "0b1f46fca8bda92b3bcdbd81754730fe81ae4f6b7b30328fb6e9eaed79f271d4",
+        "public/learn-code/mode-collapse/results.json": "c1fcf2c707f3cf4576c8061323e6bdc46d7a33b87d5c792097900347f060db0b",
+        "public/learn-code/mode-collapse/ring_common.py": "dd21232219ec8b40007643d5d86f7259bbb4695d233fa74d029616b606c20b2d",
+        "public/learn-code/mode-collapse/spectral_norm_check.py": "b630acda41fbfda56683b2dfec10bc2eb3f6f103aa7a372fce6ab15aa7daa8e6",
+        "public/learn-code/mode-collapse/spectral_norm_check.py.stdout.txt": "a86dcb4bdc98695476529365c8766bc733d8c4c37df5ba5491e9de0f78680f7c",
+        "public/learn-code/mode-collapse/time_methods.py": "cc3316d3bfd1cd5d5ffa42044db65c6e91cd42d403c5f0c2c857c0d7e4bf0455",
+        "public/learn-code/mode-collapse/time_methods.py.stdout.txt": "f5526b97d4b68c64d76ce6c892a39c8b16dbdbd5c237e1c31152f24f296bdca1",
+        "public/learn-code/mode-collapse/train_ring.py": "b739bffd8b425bc8c53d6de440c53c3dd63c3375876c001a497679ab1821089e",
+        "public/learn-code/mode-collapse/train_ring_plain_seed0.stdout.txt": "d920f13b2a669f1585969a99fec5ab094ff0f0674fcdbab9f5f3435a65bbb85e",
+        "public/learn-code/mode-collapse/train_ring_r1_seed1.stdout.txt": "7c55ea237e90ad8651a39a5de49dfdd8ca6c7e529562503456ac6541f450c7b1"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 5 check of control distances; then close implementation."
+  }
+}

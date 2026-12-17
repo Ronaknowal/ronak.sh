@@ -1,0 +1,33 @@
+modes covered at step 6000 (of 8), one number per seed, then the mean
+  plain                        seeds 0 1 2 3 4    [1, 0, 0, 0, 1]  mean 0.4
+  unrolled                     seeds 0 1 2 3 4    [8, 8, 8, 8, 8]  mean 8.0
+  minibatch                    seeds 0 1 2 3 4    [5, 3, 8, 3, 5]  mean 4.8
+  r1 gamma 10                  seeds 0 1 2 3 4    [8, 8, 8, 8, 8]  mean 8.0
+  spectral                     seeds 0 1 2 3 4    [1, 0, 0, 0, 2]  mean 0.6
+  two-rates G 0.001 D 0.004    seeds 0 1 2 3 4    [1, 5, 8, 4, 4]  mean 4.4
+
+modes covered averaged over steps 4000-6000, per seed (smooths out one lucky checkpoint)
+  plain                         0.8  0.2  0.7  0.6  0.6   range 0.2 to 0.8
+  unrolled                      8.0  8.0  8.0  8.0  8.0   range 8.0 to 8.0
+  minibatch                     7.7  2.7  8.0  3.1  4.2   range 2.7 to 8.0
+  r1 gamma 10                   7.1  7.8  6.0  6.8  7.6   range 6.0 to 7.8
+  spectral                      0.7  0.2  0.3  0.8  0.8   range 0.2 to 0.8
+  two-rates G 0.001 D 0.004     0.2  1.2  7.3  1.3  1.4   range 0.2 to 7.3
+
+share of good samples at step 6000, per seed
+  plain                        0.04 0.00 0.00 0.00 0.05
+  unrolled                     0.82 0.78 0.84 0.71 0.77
+  minibatch                    0.37 0.67 0.94 0.17 0.74
+  r1 gamma 10                  0.60 0.72 0.64 0.78 0.75
+  spectral                     0.03 0.00 0.00 0.01 0.06
+  two-rates G 0.001 D 0.004    0.13 0.11 0.66 0.11 0.13
+
+seconds per run on this CPU (several runs shared the machine, so timings vary)
+  plain                        85 to 101
+  unrolled                     348 to 363
+  minibatch                    389 to 407
+  r1 gamma 10                  59 to 105
+  spectral                     170 to 180
+  two-rates G 0.001 D 0.004    123 to 168
+
+wrote results.json

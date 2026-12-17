@@ -890,7 +890,7 @@ const bayesianNetworksContent = {
       to {bayesnetExamples.pgmpy.environment.pandas}, against the {bayesnetExamples.enumerate.environment.numpy}{' '}
       and {bayesnetExamples.enumerate.environment.pandas} the other programs on this page ran on, and a shared
       environment would change those versions under them. The code uses
-      pgmpy's <a href="https://pgmpy.org/api/generated/models/pgmpy.models.DiscreteBayesianNetwork.html">DiscreteBayesianNetwork</a> and{' '}
+      pgmpy's <a href="https://pgmpy.org/api/generated/models/pgmpy.models.DiscreteBayesianNetwork.html"><Code>DiscreteBayesianNetwork</Code></a> and{' '}
       <a href="https://pgmpy.org/api/generated/inference/pgmpy.inference.VariableElimination.html">VariableElimination</a> APIs.</Prose>
     <Program example={bayesnetExamples.pgmpy}>
       <Prose>The second state is the burglary probability, and it agrees with the enumeration in section 2 to the last

@@ -1,0 +1,27 @@
+'Oh dear!'         -> [5812, 13674, 0, 50256]  ['Oh', ' dear', '!', '<|endoftext|>']
+'Dinah my dear!'   -> [35, 259, 993, 616, 13674, 0, 50256]  ['D', 'in', 'ah', ' my', ' dear', '!', '<|endoftext|>']
+
+1. Each document alone (labels = input_ids; the model shifts internally)
+   slot NLLs [10.4586, 3.1259, 6.3405]  sum 19.924986  library mean 6.641657
+   slot NLLs [6.7114, 3.8688, 9.9351, 4.7762, 3.1900, 5.5132]  sum 33.994654  library mean 5.665774
+   token-weighted mean over 9 targets: 5.991071
+
+2. Right-padded batch: attention_mask and labels by position
+   tokenizer attention_mask (without EOS added): [[1, 1, 1, 0, 0, 0], [1, 1, 1, 1, 1, 1]]
+   eligible targets 9, library loss 5.991068, explicit sum/count 5.991071
+   row 0 equals document A alone: True
+
+3. The usual causal-LM collator when PAD and EOS share one ID
+   labels row 0: [5812, 13674, 0, -100, -100, -100, -100]
+   eligible targets after collation: 7 (the two genuine EOS targets were removed)
+
+4. Left padding: positions must count real tokens
+   default positions 0..6         document A slot NLLs [13.9055, 6.7742, 8.5040]
+   positions = cumsum(mask) - 1   document A slot NLLs [10.4586, 3.1259, 6.3405]
+
+5. Packing both documents into one row of 11 tokens
+   sdpa  stream: no mask, positions 0..10       B slot NLLs [6.3696, 2.0640, 10.1755, 3.8434, 1.4837, 6.5252] equals B alone: False
+   sdpa  positions restart, no document mask    B slot NLLs [7.0802, 4.9099, 5.5260, 4.2607, 1.8450, 5.9704] equals B alone: False
+   sdpa  boolean document mask + restart        B slot NLLs [6.7114, 3.8688, 9.9351, 4.7762, 3.1900, 5.5132] equals B alone: True
+   eager boolean document mask + restart        B slot NLLs [6.8959, 6.9458, 4.1484, 3.5985, 0.7133, 5.9822] equals B alone: False
+   eager additive document mask + restart       B slot NLLs [6.7114, 3.8688, 9.9351, 4.7762, 3.1900, 5.5132] equals B alone: True

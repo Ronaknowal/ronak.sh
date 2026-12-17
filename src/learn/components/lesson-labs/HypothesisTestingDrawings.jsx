@@ -30,7 +30,7 @@ export function Shade({
 export function Sub({
   children
 }) {
-  return <><tspan dy=".32em" fontSize=".72em">{children}</tspan><tspan dy="-.32em">{' '}</tspan></>;
+  return <><tspan dy=".3em" fontSize=".86em">{children}</tspan><tspan dy="-.26em">{' '}</tspan></>;
 }
 export function Drawing({
   title,

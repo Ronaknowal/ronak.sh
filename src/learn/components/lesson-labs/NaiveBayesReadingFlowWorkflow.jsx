@@ -323,7 +323,7 @@ export function Selection() {
     <Result>
       <p>Selected {data.feature_names[v.j]} / {v.method}: {f(v.method === 'MI' ? data.presence_definition.MI_nats[v.j] : v.method === 'Pearson' ? data.presence_definition.Pearson_chi2[v.j] : data.sklearn_count_chi2[v.j])}.</p>
       <p>
-        {v.method === 'MI' ? 'Presence MI sums observed/8 × log(observed / expected), with zero observed terms omitted.' : v.method === 'Pearson' ? 'Presence Pearson sums (observed−expected)²/expected across the displayed 2×2 cells.' : `Count chi2 uses token mass [${featureCountMasses[v.j].join(', ')}], expected ${sum(featureCountMasses[v.j]) / 2} in each class. It does not use an absent column. For alarm, the count statistic is 3 versus presence Pearson 8/3.`}
+        {v.method === 'MI' ? 'Presence MI sums observed/8 × log(observed / expected), with zero observed terms omitted.' : v.method === 'Pearson' ? <>Presence Pearson sums (observed−<wbr />expected)²/<wbr />expected across the displayed 2×2 cells.</> : `Count chi2 uses token mass [${featureCountMasses[v.j].join(', ')}], expected ${sum(featureCountMasses[v.j]) / 2} in each class. It does not use an absent column. For alarm, the count statistic is 3 versus presence Pearson 8/3.`}
       </p>
     </Result>
     <Table caption="Recorded seven-feature statistics" headers={['feature', 'MI nats', 'presence Pearson', 'count chi2', 'kept']} rows={data.feature_names.map((name, j) => [name, f(data.presence_definition.MI_nats[j]), f(data.presence_definition.Pearson_chi2[j]), f(data.sklearn_count_chi2[j]), data.stored_transform.MI_selected_indices.includes(j) ? 'yes' : 'no'])} />

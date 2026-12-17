@@ -217,7 +217,8 @@
 /* Unbroken APIs and long exact decimals reflow inside the text lane. */
 .pca-reading-flow p,
 .pca-reading-flow figcaption {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 /* Size the opening's columns from the available reading lane and text size,
@@ -239,5 +240,6 @@
 .pca-reading-flow .lesson-code__identity,
 .pca-reading-flow .lesson-code__identity span {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }

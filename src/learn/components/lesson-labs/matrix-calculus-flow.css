@@ -1,4 +1,4 @@
-.matrix-calculus-lesson { container-type: inline-size; overflow-wrap: anywhere; }
+.matrix-calculus-lesson { container-type: inline-size; overflow-wrap: break-word; word-break: normal; }
 .matrix-calculus-lesson .mc-figure, .matrix-calculus-lesson .mc-investigation { margin: 1.8rem 0 2.2rem; padding: 0; border: 0; background: none; min-width: 0; color: #ddd; font-size: 1rem; line-height: 1.75; }
 .mc-figure *, .mc-investigation * { box-sizing: border-box; }
 .mc-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.25rem; align-items: start; }
@@ -6,10 +6,10 @@
 .mc-panel-title { font-size: .875rem; font-weight: 400; margin: 0 0 .4rem; color: #bdbdbd; }
 .mc-scene { display: block; width: 100%; height: auto; max-width: 30rem; margin: 0 auto; overflow: visible; }
 .mc-scene text { font-family: inherit; font-size: 14px; fill: #d5d5d5; }
-.mc-scene .mc-edge-label { font-size: 13px; fill: #ddd; paint-order: stroke; stroke: #151515; stroke-width: 4px; stroke-linejoin: round; }
+.mc-scene .mc-edge-label { font-size: 14px; fill: #ddd; paint-order: stroke; stroke: #151515; stroke-width: 4px; stroke-linejoin: round; }
 .mc-axis { fill: none; stroke: #a0a0a0; stroke-width: 1.2; }
 .mc-grid line { stroke: #353535; stroke-width: .7; }
-.mc-grid text { fill: #aaa; font-size: 12px; }
+.mc-grid text { fill: #aaa; font-size: 14px; }
 .mc-reference-line { fill: none; stroke: #999; stroke-width: 1.5; }
 .mc-curve { fill: none; stroke-width: 2.5; }
 .mc-arrow line,.mc-arrow path { fill: none; stroke-width: 2; }

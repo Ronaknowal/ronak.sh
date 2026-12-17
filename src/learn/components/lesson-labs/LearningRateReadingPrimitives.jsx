@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { scheduleNumber as n, scheduleIdentity } from '../../data/learning-rate-reading-models.js';
 import './learning-rate-reading.css';
 
@@ -113,10 +113,19 @@ export function ClockMark({kind}) {
   </svg>;
 }
 
+// Ledgers never scroll sideways: cells wrap first; when the wrapped table is still wider than
+// the column, every row becomes a labelled card. Ledgers longer than twelve rows show their
+// first eight rows, the row count and a button that reveals every row.
 export function Ledger({ caption, headers, rows, selectedRow, onSelectRow }) {
-  const ref=useRef(null),[overflow,setOverflow]=useState(false),id=useId();
-  useEffect(()=>{const el=ref.current;const update=()=>setOverflow(el.scrollWidth>el.clientWidth+1);update();const observer=new ResizeObserver(update);observer.observe(el);observer.observe(el.querySelector('table'));return()=>observer.disconnect();},[rows,headers]);
-  return <div className="lr-ledger-container">{overflow&&<p className="lr-scroll-hint" id={id}>More columns → Swipe horizontally, or focus the table and use ← / →.</p>}<div ref={ref} className="lr-ledger" role="region" aria-label={caption} aria-describedby={overflow?id:undefined} tabIndex={0}><table><caption>{caption}</caption><thead><tr>{headers.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i} className={onSelectRow&&i===selectedRow?'lr-row-selected':undefined}>{row.map((v,j)=>j===0?<th scope="row" key={j}>{onSelectRow?<button type="button" className="lr-row-select" aria-pressed={i===selectedRow} onClick={()=>onSelectRow(i)}>{v}</button>:v}</th>:<td key={j}>{v}</td>)}</tr>)}</tbody></table></div></div>;
+  const ref=useRef(null),table=useRef(null),[stacked,setStacked]=useState(false),[all,setAll]=useState(false),id=useId();
+  // The excerpt applies only to the card layout, and never hides the selected row: selecting a
+  // row past the eighth shows every row. Extra rows are hidden by CSS, so measuring is unaffected.
+  const long=rows.length>12, full=all||(selectedRow??-1)>=8, excerpt=long&&stacked&&!full;
+  useLayoutEffect(()=>{const box=ref.current,el=table.current;if(!box||!el)return undefined;const update=()=>{const was=el.classList.contains('lr-ledger-stacked');if(was)el.classList.remove('lr-ledger-stacked');const next=el.scrollWidth>box.clientWidth+1;if(was)el.classList.add('lr-ledger-stacked');setStacked(prior=>prior===next?prior:next);};update();if(typeof ResizeObserver==='undefined')return undefined;const observer=new ResizeObserver(update);observer.observe(box);return()=>observer.disconnect();},[rows,headers,all]);
+  const label=j=><span className="lr-cell-label" aria-hidden="true">{headers[j]}: </span>;
+  // A slash list (memory/generator/scheduler) may wrap after each slash, never inside a word.
+  const cell=v=>typeof v==='string'&&/\p{L}\/\p{L}/u.test(v)?v.split(/(?<=\p{L}\/)(?=\p{L})/u).flatMap((part,k)=>k?[<wbr key={k}/>,part]:[part]):v;
+  return <div className="lr-ledger-container"><div ref={ref} className="lr-ledger" role="region" aria-label={caption} aria-describedby={long&&stacked?id:undefined}><table ref={table} className={stacked?'lr-ledger-stacked':undefined}><caption>{caption}{long&&stacked&&<span className="lr-ledger-count" id={id}> · {excerpt?`first 8 of ${rows.length} rows`:`all ${rows.length} rows`}</span>}</caption><thead><tr>{headers.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i} className={[onSelectRow&&i===selectedRow?'lr-row-selected':'',long&&!full&&i>=8?'lr-row-extra':''].filter(Boolean).join(' ')||undefined}>{row.map((v,j)=>j===0?<th scope="row" key={j}>{label(j)}{onSelectRow?<button type="button" className="lr-row-select" aria-pressed={i===selectedRow} onClick={()=>onSelectRow(i)}>{v}</button>:v}</th>:<td key={j}>{label(j)}{cell(v)}</td>)}</tr>)}</tbody></table></div>{long&&stacked&&(selectedRow??-1)<8&&<button type="button" className="lr-row-toggle" aria-expanded={all} onClick={()=>setAll(value=>!value)}>{all?'Show only the first 8 rows':`Show all ${rows.length} rows`}</button>}</div>;
 }
 
 export function NumberControl({ label, value, onChange, min, max, integer=false, step='any' }) {

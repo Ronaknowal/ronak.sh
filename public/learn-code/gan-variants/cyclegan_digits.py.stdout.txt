@@ -1,0 +1,15 @@
+Reader accuracy on held-out digits: as written 0.980, thickened 0.953
+
+run  change    generators       lambda   cycle error   error against true translation   digit kept
+A    turn      fully connected       0         0.466                            0.483        0.071
+     each digit is most often read as: 0->7  1->4  2->5  3->9  4->6  5->1  6->7  7->0  8->8  9->3
+A    turn      fully connected      10         0.161                            0.487        0.054
+     each digit is most often read as: 0->4  1->3  2->7  3->1  4->6  5->8  6->0  7->2  8->5  9->1
+B    thicken   convolutional         0         0.217                            0.157        0.886
+     each digit is most often read as: 0->0  1->1  2->2  3->3  4->4  5->5  6->6  7->7  8->8  9->9
+B    thicken   convolutional        10         0.099                            0.093        0.926
+     each digit is most often read as: 0->0  1->1  2->2  3->3  4->4  5->5  6->6  7->7  8->8  9->9
+C    turn      convolutional        10         0.021                            0.716        0.135
+     each digit is most often read as: 0->4  1->4  2->4  3->4  4->4  5->4  6->4  7->4  8->4  9->4
+
+Wrote cyclegan.json

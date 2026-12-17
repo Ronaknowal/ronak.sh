@@ -1,0 +1,1 @@
+declared 2.471280, reproduced 2.471280, difference 0.0e+00: within tolerance 1e-06

@@ -19,11 +19,11 @@ function Steps({ step, length, setStep, noun = 'state' }) {
 }
 export function StateHistoryFigure() {
   return <figure className="dpd-figure" aria-label="Two histories leave different legal choices at the same session index">
-    <div className="dp-history">
-      <span className="dp-history-head">Earlier choice</span><span className="dp-history-head">Now: session 3</span><span className="dp-history-head">Best future</span>
-      <span className="dp-mark-taken">Session 2 taken</span><span className="dp-mark-blocked">9 · blocked</span><strong>0</strong>
-      <span className="dp-mark-free">Session 2 skipped</span><span className="dp-mark-taken">9 · available</span><strong>9</strong>
-    </div>
+    <div className="dp-history-box"><div className="dp-history">
+      <div className="dp-history-row dp-history-headrow"><span className="dp-history-head">Earlier choice</span><span className="dp-history-head">Now: session 3</span><span className="dp-history-head">Best future</span></div>
+      <div className="dp-history-row"><span className="dp-mark-taken" data-label="Earlier choice">Session 2 taken</span><span className="dp-mark-blocked" data-label="Now: session 3">9 · blocked</span><strong data-label="Best future">0</strong></div>
+      <div className="dp-history-row"><span className="dp-mark-free" data-label="Earlier choice">Session 2 skipped</span><span className="dp-mark-taken" data-label="Now: session 3">9 · available</span><strong data-label="Best future">9</strong></div>
+    </div></div>
     <figcaption>Blue outline: a selected session. Hatched: blocked by its neighbour. Same remaining index, different permission: a key of index alone merges answers 0 and 9 unless the function's entry contract guarantees that its first session is free.</figcaption>
   </figure>;
 }

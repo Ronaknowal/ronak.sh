@@ -1,0 +1,20 @@
+text '“Où est ma chatte?”': 19 characters -> 24 byte IDs + EOS
+IDs [226, 128, 156, 79, 195, 185, 32, 101, 115, 116, 32, 109, 97, 32, 99, 104, 97, 116, 116, 101, 63, 226, 128, 157, 256]
+decoded back: '“Où est ma chatte?”'
+
+training stream: 83168 IDs; batch inputs (16, 128), targets (16, 128)
+targets are inputs moved one place left: True
+  token embedding  -> (16, 128, 128)
+  block 1          -> (16, 128, 128)
+  block 2          -> (16, 128, 128)
+  final norm       -> (16, 128, 128)
+  head             -> (16, 128, 257)
+  position table   -> (128, 128) (added to every row)
+
+parameters: embeddings (shared with head) 32,896, positions 16,384, blocks 395,520, final norm 256 = 445,056
+
+untrained loss 5.5710 nats per target; ln 257 = 5.5491 (uniform guess)
+one fixed batch, update   1: loss 5.5705
+one fixed batch, update  50: loss 2.1146
+one fixed batch, update 100: loss 0.8381
+one fixed batch, update 200: loss 0.0909

@@ -10,7 +10,7 @@
   --init-muted: #b9b5af;
   --init-line: #4a4a4a;
   color: var(--learn-text, #e8e8e8);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 /* Figure drawings only: KaTeX draws radicals as SVG that needs its own sizing. */
 .initialization-lesson svg:not(.katex svg) { width: 100%; height: auto; display: block; }

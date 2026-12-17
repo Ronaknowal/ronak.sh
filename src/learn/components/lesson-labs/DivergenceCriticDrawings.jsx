@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { variationalDivergenceState } from '../../data/divergence-reading-models.js';
 import { Figure, LawKey, Svg, Dot, Plot, Bars, Table, Ops, Controls, Range, useStudy, COLORS, fmt, show } from './DivergenceReadingElements.jsx';
 
@@ -48,7 +49,7 @@ export function RewardPenalty() {
       { label: `reward p·T = ${fmt(row.p, 2)} × ${fmt(row.score, 4)}`, value: row.reward, role: 'P' },
       { label: `penalty q·exp(T−1) = ${fmt(row.q, 2)} × ${fmt(Math.exp(row.score - 1), 4)}`, value: row.penalty, role: 'Q' },
     ]} />)}
-    <Table caption="Row arithmetic for the current critic" headers={['Outcome', 'T', 'Reward', 'Penalty', 'Reward − penalty']} rows={[...s.rows.map(r => [r.label, fmt(r.score, 6), fmt(r.reward, 6), fmt(r.penalty, 6), fmt(r.bound, 6)]), ['Total', '', fmt(s.rows.reduce((a, r) => a + r.reward, 0), 6), fmt(s.rows.reduce((a, r) => a + r.penalty, 0), 6), fmt(s.bound, 6)]]} />
+    <Table caption="Row arithmetic for the current critic" headers={['Outcome', 'T', 'Reward', 'Penalty', 'Reward − penalty']} rows={[...s.rows.map(r => [r.label, fmt(r.score, 6), fmt(r.reward, 6), fmt(r.penalty, 6), fmt(r.bound, 6)]), ['Total', '—', fmt(s.rows.reduce((a, r) => a + r.reward, 0), 6), fmt(s.rows.reduce((a, r) => a + r.penalty, 0), 6), fmt(s.bound, 6)]]} />
     <p aria-live="polite">Lower bound {fmt(s.bound, 6)} nats; true KL {fmt(s.truth, 6)} nats; gap {fmt(s.gap, 6)} nats.</p>
     <Controls reset={state.reset} onReset={reset} name="Reset to the optimal critic">
       <Range label="Critic scale a" value={state.scale} min={0} max={1.5} step={.05} onChange={scale => update({ scale })} />
@@ -120,9 +121,14 @@ export function OptimalDiscriminator() {
   });
   const total = rows.reduce((a, r) => a + r.term, 0);
   const scale = 170 / 1.2;
+  // Each D* label needs about 7.2 text widths of room; in a narrow column (large text relative to the
+  // 480-unit drawing) the values move into a line of text under the columns instead of overlapping.
+  const frame = useRef(null), [inside, setInside] = useState(true);
+  useEffect(() => { const el = frame.current; if (!el) return undefined; const check = () => { const units = parseFloat(getComputedStyle(document.documentElement).fontSize) * 480 / (el.getBoundingClientRect().width || 480); setInside(7.2 * units <= 136); }; check(); const ro = new ResizeObserver(check); ro.observe(el); return () => ro.disconnect(); }, []);
   return <Figure id="D48">
     <LawKey />
     <p>Column height is the combined mass p + q on a 0–1.2 scale; the amber part is P's share.</p>
+    <div ref={frame}>
     <Svg label="For A, B and C the combined mass column splits into P and Q portions; P's fraction is the optimal discriminator value" height={270}>
       <line x1="40" x2="450" y1="210" y2="210" stroke="#999" />
       {rows.map((r, i) => {
@@ -131,11 +137,12 @@ export function OptimalDiscriminator() {
           <rect x={x} y={210 - hp} width="64" height={hp} fill={COLORS.P} />
           <rect x={x} y={210 - hp - hq} width="64" height={hq} fill={COLORS.Q} />
           <text x={x + 32} y="236" textAnchor="middle">{r.label}</text>
-          <text x={x + 32} y={210 - hp - hq - 10} textAnchor="middle">D* = {fmt(r.d, 6)}</text>
+          {inside && <text x={x + 32} y={210 - hp - hq - 10} textAnchor="middle">D* = {fmt(r.d, 6)}</text>}
         </g>;
       })}
-    </Svg>
-    <Table caption="Each row's optimal log term p ln D* + q ln(1 − D*)" headers={['Outcome', 'p', 'q', 'D* = p/(p+q)', 'Log term']} rows={[...rows.map(r => [r.label, r.p, r.q, fmt(r.d, 6), fmt(r.term, 6)]), ['Total', '', '', '', fmt(total, 6)]]} />
+    </Svg></div>
+    {!inside && <p>Optimal discriminator D* = p/(p+q): {rows.map(r => `${r.label} ${fmt(r.d, 6)}`).join(', ')}.</p>}
+    <Table caption="Each row's optimal log term p ln D* + q ln(1 − D*)" headers={['Outcome', 'p', 'q', 'D* = p/(p+q)', 'Log term']} rows={[...rows.map(r => [r.label, r.p, r.q, fmt(r.d, 6), fmt(r.term, 6)]), ['Total', '—', '—', '—', fmt(total, 6)]]} />
     <Ops steps={[
       { label: 'Sum of the optimal log terms', value: `${fmt(total, 6)} nats` },
       { label: 'Same value from −ln 4 + 2 JS(P, Q)', value: `−${fmt(Math.log(4), 6)} + 2 × .053923 ≈ ${fmt(total, 6)}` },

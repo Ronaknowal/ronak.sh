@@ -16,7 +16,7 @@ export function C43() { return <Drawing id="C43" label="Connect manual cells wit
 export function C40a() {
   const [ref, { width, em }] = useGeometry(), margin = .3 * em, gap = .4 * em, fold = (width - 2 * margin - 2 * gap) / 3;
   const rowLabel = 1.3 * em, block = 2.2 * em, link = 1.1 * em, rowStep = rowLabel + block + link + .7 * em, header = 1.4 * em;
-  const left = k => margin + k * (fold + gap), centre = k => left(k) + fold / 2, finalTop = header + 3 * rowStep + rowLabel, h = finalTop + block + 3.6 * em;
+  const left = k => margin + k * (fold + gap), centre = k => left(k) + fold / 2, twoLine = width < 12.5 * em, finalTop = header + 3 * rowStep + rowLabel + (twoLine ? 1.1 * em : 0), h = finalTop + block + 3.6 * em;
   const pale = '#ded5bf', amber = ink.X, dark = '#171719';
   return <Drawing id="C40a" label="Three-fold cross-fitting separates nuisance fitting from scoring"><div ref={ref} className="causal-graph"><svg width="100%" height={h} viewBox={'0 0 ' + width + ' ' + h} role="img" aria-label="Three rounds. In round k, fold k is scored with nuisance models fitted on the other two folds. The three held-out score sets are then averaged.">
     <title>Three-fold cross-fitting</title>
@@ -27,8 +27,8 @@ export function C40a() {
       {[0, 1, 2].map(k => { const scored = k === round; return <g key={k}><rect x={left(k)} y={y} width={fold} height={block} rx="3" fill={scored ? amber : 'none'} stroke={scored ? amber : pale} strokeWidth="1.6" /><text x={centre(k)} y={y + block / 2} dominantBaseline="central" textAnchor="middle" fill={scored ? dark : pale} style={{ fontSize: '.85rem', fontWeight: scored ? 700 : 400 }}>{scored ? 'Score' : 'Fit'}</text></g>; })}
       {[0, 1, 2].filter(k => k !== round).map(k => { const startY = y + block + 2, low = y + block + link * .75, endX = centre(round) + (k < round ? -1 : 1) * Math.min(fold * .25, em); return <path key={k} d={'M' + centre(k) + ',' + startY + 'V' + low + 'H' + endX + 'V' + (y + block + 6)} fill="none" stroke="#a49d92" strokeWidth="1.4" strokeDasharray="2 3" markerEnd="url(#causal-crossfit-arrow)" />; })}
     </g>; })}
-    <text x={margin} y={finalTop - .4 * em} fill="#efeadf" style={{ fontSize: '.85rem' }}>Collect the held-out scores</text>
-    {[0, 1, 2].map(k => <g key={k}><rect x={left(k)} y={finalTop} width={fold} height={block} rx="3" fill={amber} stroke={amber} /><text x={centre(k)} y={finalTop + block / 2} dominantBaseline="central" textAnchor="middle" fill={dark} style={{ fontSize: '.85rem', fontWeight: 700 }}>Scores {k + 1}</text></g>)}
+    <text x={margin} y={finalTop - (twoLine ? 1.5 : .4) * em} fill="#efeadf" style={{ fontSize: '.85rem' }}>{twoLine ? <><tspan x={margin}>Collect the held-out</tspan><tspan x={margin} dy="1.3em">scores</tspan></> : 'Collect the held-out scores'}</text>
+    {[0, 1, 2].map(k => <g key={k}><rect x={left(k)} y={finalTop} width={fold} height={block} rx="3" fill={amber} stroke={amber} /><text x={centre(k)} y={finalTop + block / 2} dominantBaseline="central" textAnchor="middle" fill={dark} style={{ fontSize: '.85rem', fontWeight: 700 }}>{fold >= 4.4 * em ? 'Scores ' + (k + 1) : k + 1}</text></g>)}
     <text x={width / 2} y={finalTop + block + 1.6 * em} textAnchor="middle" fill="#efeadf" style={{ fontSize: '.85rem' }}>Average all n scores</text><text x={width / 2} y={finalTop + block + 2.8 * em} textAnchor="middle" fill="#efeadf" style={{ fontSize: '.85rem' }}>→ AIPW estimate</text>
   </svg></div><Caption>Outlined pale folds fit the propensity ĝ and outcome means m̂₀, m̂₁; dotted arrows carry those fitted models to the amber held-out fold, which supplies only scores. Every record is scored exactly once, by models that never saw its outcome.</Caption></Drawing>;
 }

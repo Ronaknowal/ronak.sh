@@ -332,7 +332,7 @@ export function KappaDrawing() {
       <text className="cs-small" x={sx(0) + 0.6 * L} y={sy(1) - 0.7 * L}>κ → 1 at x = 0</text>
       <text className="cs-small" x={sx(-1) + 0.6 * L} y={top + 1.1 * L}>unbounded as x → −1</text>
       <circle className="cs-dot cs-dot--ref" cx={sx(3)} cy={sy(kappaF(3))} r={3.5} />
-      <text className="cs-small" x={right} y={sy(kappaF(3)) + 1.4 * L} textAnchor="end">κ<tspan baselineShift="sub" fontSize="75%">f</tspan>(3) = 3/4</text>
+      <text className="cs-small" x={right} y={sy(kappaF(3)) + 1.4 * L} textAnchor="end">κ<tspan baselineShift="sub" style={{ fontSize: 'max(12.2px, 0.75em)' }}>f</tspan>(3) = 3/4</text>
       <text className="cs-small" x={sx(-0.55)} y={sy(1) + 1.3 * L} textAnchor="middle">level 1</text>
     </FluidSvg>
   </Figure>;

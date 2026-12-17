@@ -1,0 +1,49 @@
+== Sync S0 (2026-09-01): 10 documents listed
+  policies/travel              added, 4 embedded, 0 reused
+  policies/expenses            added, 3 embedded, 0 reused
+  engineering/incident-runbook added, 3 embedded, 0 reused
+  engineering/on-call-rota     added, 3 embedded, 0 reused
+  hr/salary-bands              added, 2 embedded, 0 reused
+  hr/parental-leave            added, 2 embedded, 0 reused
+  it/laptop-vpn                added, 2 embedded, 0 reused
+  office/building-access       added, 2 embedded, 0 reused
+  hr/restructure-draft         added, 2 embedded, 0 reused
+  hr/contractor-onboarding     added, 2 embedded, 0 reused
+  index: 25 entries, 25 embedded in this sync
+  cached answers:
+    q1 for sam: "The daily meal allowance is 45 euros for each full day of travel."  [policies/travel#Meals v99336647f6 chars 307-399]
+    q2 for dana: "Hotels are reimbursed up to 140 euros per night in most cities and up to 190 euros per night in London, Paris and Zurich."  [policies/travel#Hotels v99336647f6 chars 175-296]
+    q8 for priya: "The QA team would merge into platform engineering in January."  [hr/restructure-draft#Proposal vc84dd7301b chars 40-125]
+
+== Sync S1 (2026-10-15): 10 documents listed
+  policies/travel              new version, 2 embedded, 3 reused
+  policies/expenses            unchanged (bytes differ, normalised text identical)
+  index: 26 entries, 2 embedded in this sync
+  cached answers, checked against the index:
+    q1 for sam: stale: passage changed in version 91f8b2ee96
+    q2 for dana: supported: passage unchanged in version 91f8b2ee96
+    q8 for priya: current
+
+== Sync S2 (2026-10-20): 9 documents listed
+  engineering/on-call-rota     permissions changed, 0 embedded
+  hr/restructure-draft         deleted, 2 entries removed
+  index: 24 entries, 0 embedded in this sync
+  cached answers, checked against the index:
+    q1 for sam: stale: passage changed in version 91f8b2ee96
+    q2 for dana: supported: passage unchanged in version 91f8b2ee96
+    q8 for priya: withdrawn: document deleted
+
+Version log of policies/travel:
+  2026-09-01  added    v99336647f6  acl=contractors,staff
+  2026-10-15  updated  v91f8b2ee96  acl=contractors,staff
+
+q1 cached:      "The daily meal allowance is 45 euros for each full day of travel."
+q1 regenerated: "The daily meal allowance is 60 euros for each full day of travel and 30 euros for the day you leave or return."  [v91f8b2ee96]
+Old quote still verifies against v99336647f6: True
+
+The same three syncs through three pipelines:
+  pipeline               embedded entries stale  top result for q8 (priya)
+  reconcile by id              27      24     0  0.155 hr/salary-bands#Bands
+  append only                  30      30     6  0.708 hr/restructure-draft#Proposal
+    q1 (sam) top two: 0.731 v91f8b2ee96 "The daily meal allowance is 60 euros for eac..."; 0.714 v99336647f6 "The daily meal allowance is 45 euros for eac..."
+  upsert, no deletes           27      26     2  0.708 hr/restructure-draft#Proposal

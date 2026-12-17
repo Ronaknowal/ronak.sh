@@ -294,8 +294,8 @@ export function AirfoilPipelineFigure() {
       <text x={left} y={212} className="is-small is-muted">each fold: blue fits, rose validates</text>
       <rect x={left} y={226} width={130} height={22} fill="var(--rg-blue)" />
       <text x={left + 65} y={242} textAnchor="middle" className="is-small" style={{ stroke: 'none', fill: '#0b0b0b' }}>800 fit rows</text>
-      <rect x={180} y={226} width={130} height={22} fill="var(--rg-rose)" />
-      <text x={245} y={242} textAnchor="middle" className="is-small" style={{ stroke: 'none', fill: '#0b0b0b' }}>400 validation rows</text>
+      <rect x={180} y={226} width={150} height={22} fill="var(--rg-rose)" />
+      <text x={255} y={242} textAnchor="middle" className="is-small" style={{ stroke: 'none', fill: '#0b0b0b' }}>400 validation rows</text>
       <Arrow x1={left + 65} y1={250} x2={left + 65} y2={276} />
       <rect className="rg-cell is-selected" x={left} y={280} width={150} height={46} />
       <text x={left + 8} y={299} className="is-small">scaler: mean, scale</text>

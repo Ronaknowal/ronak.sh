@@ -1,0 +1,264 @@
+{
+ "source": "dist-new-autoenc on port 7249 after closure round 1 corrections, Edge persistent profile with default_font_size 32 (or default 16), 17 Dec 2026",
+ "page": {
+  "page-1280-16": {
+   "font": "16px",
+   "docOverflow": 0,
+   "scrollingMath": [],
+   "bareMonospace": [],
+   "svgLabelsUnder12px": [],
+   "smallestSvgLabelPx": 14.4,
+   "wordBreaksNotAtHyphen": [],
+   "consoleErrors": []
+  },
+  "page-1280-32": {
+   "font": "32px",
+   "docOverflow": 0,
+   "scrollingMath": [],
+   "bareMonospace": [],
+   "svgLabelsUnder12px": [],
+   "smallestSvgLabelPx": 28.8,
+   "wordBreaksNotAtHyphen": [],
+   "consoleErrors": []
+  },
+  "page-390-16": {
+   "font": "16px",
+   "docOverflow": 0,
+   "scrollingMath": [],
+   "bareMonospace": [],
+   "svgLabelsUnder12px": [],
+   "smallestSvgLabelPx": 14.4,
+   "wordBreaksNotAtHyphen": [],
+   "consoleErrors": []
+  },
+  "page-390-32": {
+   "font": "32px",
+   "docOverflow": 0,
+   "scrollingMath": [],
+   "bareMonospace": [],
+   "svgLabelsUnder12px": [],
+   "smallestSvgLabelPx": 14.8,
+   "wordBreaksNotAtHyphen": [],
+   "consoleErrors": []
+  },
+  "page-768-32": {
+   "font": "32px",
+   "docOverflow": 0,
+   "scrollingMath": [],
+   "bareMonospace": [],
+   "svgLabelsUnder12px": [],
+   "smallestSvgLabelPx": 28.8,
+   "wordBreaksNotAtHyphen": [],
+   "consoleErrors": []
+  }
+ },
+ "labelcheck": {
+  "390x32": {
+   "pageIssues": [],
+   "labs": [
+    {
+     "lab": 0,
+     "statesSwept": 13,
+     "issues": []
+    },
+    {
+     "lab": 1,
+     "statesSwept": 10,
+     "issues": []
+    },
+    {
+     "lab": 2,
+     "statesSwept": 11,
+     "issues": []
+    }
+   ],
+   "consoleErrors": 0
+  },
+  "768x32": {
+   "pageIssues": [],
+   "labs": [
+    {
+     "lab": 0,
+     "statesSwept": 14,
+     "issues": []
+    },
+    {
+     "lab": 1,
+     "statesSwept": 10,
+     "issues": []
+    },
+    {
+     "lab": 2,
+     "statesSwept": 11,
+     "issues": []
+    }
+   ],
+   "consoleErrors": 0
+  },
+  "1280x32": {
+   "pageIssues": [],
+   "labs": [
+    {
+     "lab": 0,
+     "statesSwept": 14,
+     "issues": []
+    },
+    {
+     "lab": 1,
+     "statesSwept": 10,
+     "issues": []
+    },
+    {
+     "lab": 2,
+     "statesSwept": 11,
+     "issues": []
+    }
+   ],
+   "consoleErrors": 0
+  }
+ },
+ "controlGaps390x32": [
+  {
+   "id": "ae-objectives",
+   "controls": [
+    [
+     "Objectiveplainspar",
+     28,
+     682
+    ],
+    [
+     "Objectiveplainspar",
+     121,
+     589
+    ],
+    [
+     "Objectiveplainspar",
+     214,
+     496
+    ],
+    [
+     "Code width283296",
+     318,
+     392
+    ],
+    [
+     "Code width283296",
+     318,
+     392
+    ],
+    [
+     "Code width283296",
+     410,
+     299
+    ],
+    [
+     "Code width283296",
+     410,
+     299
+    ],
+    [
+     "Pixels masked 30%",
+     560,
+     158
+    ],
+    [
+     "Test image 1 of 30",
+     702,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "ae-field",
+   "controls": [
+    [
+     "Training noise σ0.",
+     28,
+     392
+    ],
+    [
+     "Training noise σ0.",
+     121,
+     299
+    ],
+    [
+     "Training noise σ0.",
+     121,
+     299
+    ],
+    [
+     "Probe across 0.2",
+     270,
+     158
+    ],
+    [
+     "Probe up 1.5",
+     412,
+     16
+    ]
+   ]
+  },
+  {
+   "id": "ae-code-plane",
+   "controls": [
+    [
+     "Code 1 3.5",
+     74,
+     589
+    ],
+    [
+     "Code 2 −2.8",
+     215,
+     447
+    ],
+    [
+     "Put the probeon a ",
+     360,
+     294
+    ],
+    [
+     "Put the probeon a ",
+     453,
+     202
+    ],
+    [
+     "Put the probeon a ",
+     546,
+     109
+    ],
+    [
+     "Put the probeon a ",
+     638,
+     16
+    ]
+   ]
+  }
+ ],
+ "codePlaneSweep": {
+  "note": "probe driven through the two sliders; edges at 0.1 steps along all four clamp edges, interior every integer code; checks: stroke through label, label overlap, label outside drawing, labels under 12 px, literal undefined/NaN, and every numeral glyph covered by an opaque chip (32 px profile)",
+  "edges-1280": {
+   "states": 1684,
+   "issues": []
+  },
+  "edges-390": {
+   "states": 1684,
+   "issues": []
+  },
+  "edges-768": {
+   "states": 1684,
+   "issues": []
+  },
+  "interior-1280": {
+   "states": 1845,
+   "issues": []
+  },
+  "interior-390": {
+   "states": 1845,
+   "issues": []
+  },
+  "interior-768": {
+   "states": 1845,
+   "issues": []
+  }
+ }
+}

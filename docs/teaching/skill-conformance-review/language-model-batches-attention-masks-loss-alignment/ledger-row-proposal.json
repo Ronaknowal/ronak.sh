@@ -1,0 +1,33 @@
+{
+  "topicId": "language-model-batches-attention-masks-loss-alignment",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/language-model-batches-attention-masks-loss-alignment/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-16T21:11:25.402785+00:00",
+      "manuscript": "src/learn/data/topics/lm-batches-masks.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/LmBatchDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/lm-batches-masks.jsx": "4c0e27f6a6a147fbe6be50e2f671b19275a611343ea3664002d8dcab22957c06",
+        "src/learn/components/lesson-labs/LmBatchDrawings.jsx": "fca1c166958f147ebb340348a844984a08a654b527b51ea0f29929a0272d2104",
+        "src/learn/components/lesson-labs/LmBatchLabs.jsx": "a118eecdb9dc60b56c86c2045a44c7fb3fa5ac57269ddf18e2fa9874af8517a0",
+        "src/learn/components/lesson-labs/lm-batches.css": "6e863c42dc2c3baa3ba0a9ed70e3fef91b0c159c4298c8de72ba665c8062a7db",
+        "src/learn/data/lm-batches-model.js": "5886aa753f25738b0f710761fb505158004377ae1e196558be45049c396a5c23",
+        "public/learn-code/lm-batches/README.md": "6499ae43f29d27989d8ea8a3bb5ba3ba5fa91834ca0b684179b88e11002eee8d",
+        "public/learn-code/lm-batches/batch_builder.py": "4d4b3f9d6c8206b7b53097dd049bae496c0d0f7c1365782b4de27daf61251d84",
+        "public/learn-code/lm-batches/batch_builder.py.stdout.txt": "ee297d454a6774fefebbebf81975e7b6a4909a4008355a9ba2ed9aab5c899c1c",
+        "public/learn-code/lm-batches/batch_tests.py": "4ca06a02211c433d53f5cb12ac62fc9ae2053ebd11e72561a316c181d3195996",
+        "public/learn-code/lm-batches/batch_tests.py.stdout.txt": "23a526ac26b237a1eedb1eb4622f0e080053adc337de665c809a299a22432fd0",
+        "public/learn-code/lm-batches/data-provenance.md": "7837962f5719de04bf4f88347f412dbca0585fb9199e55d9b139894aea418a2a",
+        "public/learn-code/lm-batches/gpt2_batch_check.py": "dcdbf2f86fe05ff164b4219d3f9aa1720b14da35317709b855868a80a9b06d87",
+        "public/learn-code/lm-batches/gpt2_batch_check.py.stdout.txt": "78b0b23163f7adc6bfd5b7adeba6d5eff524ee50885cc7c82c89ee3b6d8d1c6d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson against review.md Author record; then close implementation."
+  }
+}

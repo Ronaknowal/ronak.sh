@@ -1,7 +1,7 @@
 .naive-bayes-reading-flow { --nb-muted:#b5b5bf; overflow-wrap:break-word; }
 .naive-bayes-reading-flow .nb-nowrap,.naive-bayes-reading-flow .nb-table-pan code { white-space:nowrap; }
 .naive-bayes-reading-flow .nb-table-pan table.is-stacked code { white-space:normal; }
-.naive-bayes-reading-flow .nb-sym sub,.naive-bayes-reading-flow .nb-sym sup { font-size:.78em; line-height:0; }
+.naive-bayes-reading-flow .nb-sym sub,.naive-bayes-reading-flow .nb-sym sup { font-size:max(.78em,12px); line-height:0; }
 .naive-bayes-reading-flow .nb-figure { margin:2rem 0 2.8rem; padding:0; border:0; background:none; }
 .naive-bayes-reading-flow .nb-figure figcaption { margin:.6rem 0 0; line-height:1.65; color:var(--nb-muted); }
 .naive-bayes-reading-flow .nb-figure > p { line-height:1.7; }

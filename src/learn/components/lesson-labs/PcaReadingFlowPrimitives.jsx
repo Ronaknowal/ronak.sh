@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { formatNumber, recordColors, recordNames } from "../../data/pca-geometry.js";
+import { FileName } from '../content/FileName.jsx';
 import './pca-reading-flow.css';
 
 export function useNumericDrafts(initialValues, domains, onCommit, validate) {
@@ -133,7 +134,7 @@ export function DataTable({ caption, columns, rows, rowHeading = 'Row', focusRow
         {visible.map(([row, index]) => <li key={row.key ?? index}
           className={index === focusRow ? 'pca-card pca-card--focus' : 'pca-card'}>
           <p className="pca-card-title" style={row.color ? { color: row.color } : undefined}>
-            {prefixTitles ? <>{rowHeading} </> : null}{row.header}</p>
+            {prefixTitles ? <>{rowHeading} </> : null}{typeof row.header === 'string' ? <FileName name={row.header} /> : row.header}</p>
           <dl>{columns.map((column, cell) => <div key={cell}>
             <dt>{column}</dt><dd>{row.cells[cell]}</dd>
           </div>)}</dl>

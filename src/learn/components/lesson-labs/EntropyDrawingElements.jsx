@@ -50,6 +50,23 @@ export function Mark({
   };
   return index % 4 === 0 ? <circle cx={x} cy={y} r={size} {...p} /> : index % 4 === 1 ? <rect x={x - size} y={y - size} width={size * 2} height={size * 2} {...p} /> : index % 4 === 2 ? <path d={`M${x},${y - size * 1.25}l${size * 1.2},${size * 2.2}h${-size * 2.4}Z`} {...p} /> : <path d={`M${x},${y - size * 1.3}l${size * 1.3},${size * 1.3}l${-size * 1.3},${size * 1.3}l${-size * 1.3},${-size * 1.3}Z`} {...p} />;
 }
+const DrawingUnit = createContext(13);
+/** Size of drawing text in drawing units: .82 rem divided by the drawing's scale (36 units at 390 px with a 32 px default). */
+export const useDrawingUnit = () => useContext(DrawingUnit);
+/** A label beside the stroke from (x1, y1) to (x2, y2), on the named side ('up', 'down', 'left' or 'right'),
+ * moved off the stroke by half its own extent at the current text size, so the stroke never crosses it. */
+export function EdgeLabel({ x1, y1, x2, y2, at = .5, side = 'up', gap = 3, children, ...rest }) {
+  const u = useDrawingUnit(), length = Math.hypot(x2 - x1, y2 - y1) || 1;
+  let nx = -(y2 - y1) / length, ny = (x2 - x1) / length;
+  if (side === 'up' ? ny > 0 : side === 'down' ? ny < 0 : side === 'left' ? nx > 0 : nx < 0) { nx = -nx; ny = -ny; }
+  const w = String(children).length * .62 * u, h = .8 * u, d = (Math.abs(nx) * w + Math.abs(ny) * h) / 2 + gap;
+  return <text x={x1 + (x2 - x1) * at + nx * d} y={y1 + (y2 - y1) * at + ny * d + .3 * u} textAnchor="middle" {...rest}>{children}</text>;
+}
+/** Text whose top sits `gap` units below y at the current text size (for tick numbers under an axis). */
+export function Below({ x, y, gap = 4, children, ...rest }) {
+  const u = useDrawingUnit();
+  return <text x={x} y={y + gap + .78 * u} textAnchor="middle" {...rest}>{children}</text>;
+}
 export function Drawing({
   label,
   width = 480,
@@ -61,6 +78,7 @@ export function Drawing({
     drawing = useId(),
     report = useContext(FigureScrollContext),
     [scale, setScale] = useState(1),
+    [root, setRoot] = useState(16),
     [scrollable, setScrollable] = useState(false);
   useEffect(() => {
     if (!report) return undefined;
@@ -70,6 +88,7 @@ export function Drawing({
   useEffect(() => {
     const resize = new ResizeObserver(() => {
       setScale(el.current.getBoundingClientRect().width / width);
+      setRoot(parseFloat(getComputedStyle(document.documentElement).fontSize) || 16);
       setScrollable(el.current.parentElement.scrollWidth > el.current.parentElement.clientWidth + 1);
     });
     resize.observe(el.current);
@@ -85,7 +104,7 @@ export function Drawing({
         // Never wider than the column: drawings recompose rather than scroll sideways.
         minWidth: `min(${minWidth / 16}rem, 100%)`,
         fontSize: `calc(1rem / ${scale || 1})`
-      }}>{children}</svg></div>{scrollable && !report && <p className="en-scroll-hint">Scroll this drawing horizontally; its labels keep the selected text size.</p>}</>;
+      }}><DrawingUnit.Provider value={.82 * root / (scale || 1)}>{children}</DrawingUnit.Provider></svg></div>{scrollable && !report && <p className="en-scroll-hint">Scroll this drawing horizontally; its labels keep the selected text size.</p>}</>;
 }
 export function Arrow({
   x1,

@@ -1,0 +1,43 @@
+{
+  "topicId": "rag-corpus-ingestion-citation-lineage-freshness",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/rag-corpus-ingestion-citation-lineage-freshness/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T03:01:01.933320+00:00",
+      "manuscript": "src/learn/data/topics/rag-ingestion.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/RagIngestDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/rag-ingestion.jsx": "83c9695f595997b879602d6e6f89e64c696c4b02e1ef125f8904489e0ba0d9ed",
+        "src/learn/components/lesson-labs/RagIngestShared.jsx": "7867638bbefcbdc2f07f00d3dd4e5ceaeb8304953d700664e73c56db2c840445",
+        "src/learn/components/lesson-labs/RagIngestDrawings.jsx": "63b3b9c15c04eeba77f4b2af5ebc83fb0cbd50b07ad7f17efa22848c39dc4fad",
+        "src/learn/components/lesson-labs/RagIngestLabs.jsx": "48653ba3ecc8a57ce727a682287f14782881ca23432bcd8c156713762d58644f",
+        "src/learn/components/lesson-labs/rag-ingestion.css": "4143ac409a612396d361dd489861184e5a2b49023f2ab1c04c978f463f52c9c9",
+        "src/learn/data/rag-ingestion-models.js": "60fae05832a70383b7de7f396fd39e53b146f65d8f8011d156a5c351acc27f5f",
+        "src/learn/data/rag-ingestion-data.js": "d69c04a66160edfff1eeb46e42b64fbadb1236d41190a8098d66b1811f8afbb4",
+        "public/learn-code/rag-ingestion/README.md": "8512d9af7223beb11920b5fb15d192b71eb2d61a8ca27ac5446e9bac085beaa5",
+        "public/learn-code/rag-ingestion/audit_fixture.py": "fd69efa538a9ef064e6e88bbc4691622efe851f7b9fb0136c15a0a27cb00bc0a",
+        "public/learn-code/rag-ingestion/audit_fixture.py.stdout.txt": "c86229db96a4f2a537714d8d0ed814b3abfc984e316cc3dd2688355028c9c242",
+        "public/learn-code/rag-ingestion/data-provenance.md": "5db0d9c5b07b1f7ff2ba1e5cedcbc7e0f07516d367f62d20b99d8d60b5e5c197",
+        "public/learn-code/rag-ingestion/freshness_clocks.py": "3492ecb6af604057df885c7d6c3715ed00e528eb2575858d51ad4a79d9c62588",
+        "public/learn-code/rag-ingestion/freshness_clocks.py.stdout.txt": "16156ef0a73e09f0b9de13a42075f76f7680360c0b64d747856efd480d107443",
+        "public/learn-code/rag-ingestion/ingest_and_update.py": "af37e78883623ac014b3abc811f2ecca07c5ce5273ea187068028989cb8c7e52",
+        "public/learn-code/rag-ingestion/ingest_and_update.py.stdout.txt": "53e2fd40178314c7a1448a29a3f568b447db55a42fb0654d760c3ecfc136795d",
+        "public/learn-code/rag-ingestion/kestrel_source.json": "6e842f1855819723f300ecd2585689593362122b6098ee480f4f5f2019925c59",
+        "public/learn-code/rag-ingestion/library_bridge.py": "b196685c75f187f534a5eef2310847a827aca327e3c98b367f4c57015e35ae99",
+        "public/learn-code/rag-ingestion/library_bridge.py.stdout.txt": "b141dc5e1919c8ff61814dc5699428794ed4d7657973f966c3642d058211d0ae",
+        "public/learn-code/rag-ingestion/lineage.json": "0a7a830665ea103a1147ef0847b3374da5d3d2c119977e83538abf44d3aeb28b",
+        "public/learn-code/rag-ingestion/lineage_store.py": "bb4c42aaf121e24597c8eb4b9798f6ff0ed229579f3570af7e77838119b8d41d",
+        "public/learn-code/rag-ingestion/permission_filter.py": "2a5d434812f00c2fb6e4f8a92b7975639bfafb288181866e4c633096edcc42c2",
+        "public/learn-code/rag-ingestion/permission_filter.py.stdout.txt": "b036781ceecae80cb84f5aa742a4a2eeaa1f1202726052c64856ca69ee39ad9c",
+        "public/learn-code/rag-ingestion/scores.json": "e7e3d25935f05482a4858c76224815dd149a453d80c05fe1bad617c05fcb4ea1"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson against review.md; then close implementation and add the topic to the deep-research registry."
+  }
+}

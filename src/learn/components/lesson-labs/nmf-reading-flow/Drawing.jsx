@@ -227,8 +227,17 @@ export function Select({
   const id = useId();
   return <label htmlFor={id}>{label}<select id={id} value={value} onChange={e => onChange(e.target.value)}>{options.map(o => <option key={o.value ?? o} value={o.value ?? o}>{o.label ?? o}</option>)}</select></label>;
 }
+// Readouts print formulas without spaces (0.35×2/(0.35+1)=0.518519). A <wbr> after each
+// operator lets a long formula wrap between terms instead of inside a number.
+function formulaBreaks(children) {
+  return React.Children.toArray(children).flatMap((child, k) => {
+    if (typeof child !== 'string' && typeof child !== 'number') return [child];
+    const pieces = String(child).split(/(?<=[=,+×/(])/);
+    return pieces.flatMap((piece, i) => /[=,+×/(]$/.test(piece) ? [piece, <wbr key={`${k}-${i}`} />] : [piece]);
+  });
+}
 export function Result({
   children
 }) {
-  return <p className="nmf-current" aria-live="polite" aria-atomic="true">{children}</p>;
+  return <p className="nmf-current" aria-live="polite" aria-atomic="true">{formulaBreaks(children)}</p>;
 }

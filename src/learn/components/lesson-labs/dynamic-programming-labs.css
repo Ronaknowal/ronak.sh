@@ -108,6 +108,8 @@
 .dp-chip-0 { color: #eba5b2; }
 .dp-chip-1 { color: #c4b1f0; }
 .dp-chip-empty { color: #a39a88; font-size: max(12px, .8em); }
+/* Inside a capacity cell the witness span is already reduced; do not shrink "empty" a second time. */
+.dp-capacities .dp-witness .dp-chip-empty { font-size: max(12px, 1em); }
 
 /* Subset lab bits. */
 .dp-bits { display: flex; flex-wrap: wrap; gap: .4em; margin: .5em 0; }
@@ -117,9 +119,19 @@
 .dp-lab .dp-bits button[aria-pressed="true"] { background: #3a352b; border-color: #e8b85c; }
 
 /* Small HTML figures. */
-.dp-history { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr) max-content; gap: .3em .5em; align-items: stretch; margin: .6em 0; font-size: .95em; }
-.dp-history > * { padding: .35em .45em; border-bottom: 1px solid #4d4333; }
-.dp-history > .dp-history-head { color: #c2b8a5; font-size: .85em; border-bottom-color: #6f6656; }
+.dp-history-box { container-type: inline-size; }
+.dp-history { display: grid; grid-template-columns: minmax(min-content, 1.3fr) minmax(min-content, 1.1fr) max-content; gap: .3em .5em; align-items: stretch; margin: .6em 0; font-size: .95em; }
+.dp-history-row { display: contents; }
+.dp-history-row > * { padding: .35em .45em; border-bottom: 1px solid #4d4333; }
+.dp-history-row > .dp-history-head { color: #c2b8a5; font-size: .85em; border-bottom-color: #6f6656; }
+/* Narrow columns: each history becomes a card whose cells carry their own column label. */
+@container (max-width: 20em) {
+  .dp-history { grid-template-columns: minmax(0, 1fr); gap: .7em; }
+  .dp-history-row.dp-history-headrow { display: none; }
+  .dp-history-row { display: grid; gap: .3em; padding: .4em; border: 1px solid #4d4333; }
+  .dp-history-row > * { border-bottom: 0; }
+  .dp-history-row > [data-label]::before { content: attr(data-label); display: block; color: #c2b8a5; font-size: .85em; font-weight: 400; }
+}
 .dp-mark-taken { box-shadow: inset 0 0 0 2px #7fb2e5; }
 .dp-mark-blocked { background: repeating-linear-gradient(135deg, #24221d, #24221d 6px, #161512 6px, #161512 12px); border: 1px dashed #8a7d64; }
 .dp-mark-free { border: 1px solid #8a7d64; }

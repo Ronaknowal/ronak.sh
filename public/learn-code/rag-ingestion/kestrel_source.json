@@ -1,0 +1,124 @@
+{
+  "name": "Kestrel Robotics staff handbook",
+  "note": "An invented company handbook written for this lesson. Three snapshots of the document store, the users who search it and labelled questions.",
+  "users": {
+    "dana": {"role": "contractor", "groups": ["contractors"]},
+    "sam": {"role": "engineer", "groups": ["staff", "engineering"]},
+    "priya": {"role": "HR lead", "groups": ["staff", "hr", "managers"]}
+  },
+  "questions": [
+    {"id": "q1", "text": "What is the daily meal allowance on a business trip?", "evidence": "policies/travel#Meals"},
+    {"id": "q2", "text": "How much can I spend on a hotel in Paris?", "evidence": "policies/travel#Hotels"},
+    {"id": "q3", "text": "Who do I call about a security incident at night?", "evidence": "engineering/incident-runbook#Who to call"},
+    {"id": "q4", "text": "What is the salary range for a senior engineer?", "evidence": "hr/salary-bands#Bands"},
+    {"id": "q5", "text": "How many weeks of leave does a partner get after a birth?", "evidence": "hr/parental-leave#How much leave"},
+    {"id": "q6", "text": "I lost my laptop. What should I do?", "evidence": "it/laptop-vpn#Lost or stolen laptops"},
+    {"id": "q7", "text": "How much extra pay do I get for a week on call?", "evidence": "engineering/on-call-rota#Pay"},
+    {"id": "q8", "text": "Is the QA team going to be merged into another team?", "evidence": "hr/restructure-draft#Proposal"},
+    {"id": "q9", "text": "How long do I have to submit an expense claim?", "evidence": "policies/expenses#Deadline"},
+    {"id": "q10", "text": "When do contractors send their invoices?", "evidence": "hr/contractor-onboarding#Invoices"}
+  ],
+  "snapshots": [
+    {
+      "name": "S0",
+      "date": "2026-09-01",
+      "documents": {
+        "policies/travel": {
+          "acl": ["staff", "contractors"],
+          "modified": "2026-03-02",
+          "text": "# Travel policy\n\n## Booking\nBook flights and trains through the travel desk at least 14 days before departure. Economy class is standard for trips under six hours.\n\n## Hotels\nHotels are reimbursed up to 140 euros per night in most cities and up to 190 euros per night in London, Paris and Zurich.\n\n## Meals\nThe daily meal allowance is 45 euros for each full day of travel. Alcohol is not reimbursed.\n\n## Approval\nTrips outside the European Union need written approval from your manager before you book.\n"
+        },
+        "policies/expenses": {
+          "acl": ["staff", "contractors"],
+          "modified": "2026-01-12",
+          "text": "# Expense claims\n\n## Deadline\nSubmit every claim in the finance portal within 30 days of the expense.\n\n## Receipts\nAttach a photo of the receipt for any item over 25 euros. Claims are paid with the next payroll run.\n\n## Contractors\nContractors do not use the portal; they add expenses to their monthly invoice.\n"
+        },
+        "engineering/incident-runbook": {
+          "acl": ["engineering"],
+          "modified": "2026-05-20",
+          "text": "# Security incident runbook\n\n## Who to call\nOutside office hours, call the on-call security lead on extension 4410. During the day, post in the incident channel first.\n\n## First steps\nDisconnect the affected machine from the network but do not switch it off, so its memory can be examined.\n\n## Reporting\nWrite a first report within one hour, even if the cause is still unknown.\n"
+        },
+        "engineering/on-call-rota": {
+          "acl": ["engineering"],
+          "modified": "2026-06-03",
+          "text": "# On-call rota\n\n## Handover\nThe on-call week starts with a handover call every Monday at 09:00.\n\n## Pay\nEach week on call earns an extra 200 euros, plus time off in lieu for any call after midnight.\n\n## Swaps\nRecord swaps in the rota sheet and tell the platform lead before the week starts.\n"
+        },
+        "hr/salary-bands": {
+          "acl": ["hr", "managers"],
+          "modified": "2026-02-01",
+          "text": "# Salary bands 2026\n\n## Bands\nThe band for a senior engineer is 78,000 to 96,000 euros a year. The band for an engineer is 58,000 to 74,000 euros.\n\n## Reviews\nSalaries are reviewed once a year, in March, against these bands.\n"
+        },
+        "hr/parental-leave": {
+          "acl": ["staff"],
+          "modified": "2025-11-18",
+          "text": "# Parental leave\n\n## How much leave\nA birth parent receives 20 weeks of leave on full pay. A partner receives 8 weeks on full pay, to be taken within the first year.\n\n## Applying\nTell HR at least 8 weeks before the leave should start.\n"
+        },
+        "it/laptop-vpn": {
+          "acl": ["staff", "contractors"],
+          "modified": "2026-04-09",
+          "text": "# Laptops and VPN\n\n## VPN\nConnect to the VPN whenever you work outside the office. Company laptops are encrypted and must stay that way.\n\n## Lost or stolen laptops\nReport a lost or stolen laptop to IT within two hours, so the device can be locked remotely.\n"
+        },
+        "office/building-access": {
+          "acl": ["staff", "contractors"],
+          "modified": "2026-01-30",
+          "text": "# Office access\n\n## Hours\nThe office is open from 07:00 to 20:00 on weekdays. Use your badge at the main door.\n\n## Visitors\nVisitors sign in at reception and wear a visitor badge at all times.\n"
+        },
+        "hr/restructure-draft": {
+          "acl": ["managers"],
+          "modified": "2026-08-25",
+          "text": "# Team restructure (draft)\n\n## Proposal\nThe QA team would merge into platform engineering in January. Two roles would change.\n\n## Status\nThis is a draft for managers only and has not been decided.\n"
+        },
+        "hr/contractor-onboarding": {
+          "acl": ["contractors", "hr"],
+          "modified": "2026-07-14",
+          "text": "# Contractor onboarding\n\n## First day\nCollect your badge and laptop from reception on your first day.\n\n## Invoices\nSend your invoice by the 5th of each month, including any expenses.\n"
+        }
+      }
+    },
+    {
+      "name": "S1",
+      "date": "2026-10-15",
+      "changes": "The travel policy gets a new meal allowance and a new section. The expense page is re-saved by an editor that changes line endings and trailing spaces only.",
+      "documents": {
+        "policies/travel": {
+          "acl": ["staff", "contractors"],
+          "modified": "2026-10-15",
+          "text": "# Travel policy\n\n## Booking\nBook flights and trains through the travel desk at least 14 days before departure. Economy class is standard for trips under six hours.\n\n## Hotels\nHotels are reimbursed up to 140 euros per night in most cities and up to 190 euros per night in London, Paris and Zurich.\n\n## Meals\nThe daily meal allowance is 60 euros for each full day of travel and 30 euros for the day you leave or return. Alcohol is not reimbursed.\n\n## Approval\nTrips outside the European Union need written approval from your manager before you book.\n\n## Rail first\nTake the train instead of flying when the rail journey is under five hours.\n"
+        },
+        "policies/expenses": {
+          "acl": ["staff", "contractors"],
+          "modified": "2026-10-15",
+          "text": "# Expense claims\r\n\r\n## Deadline  \r\nSubmit every claim in the finance portal within 30 days of the expense.   \r\n\r\n## Receipts\r\nAttach a photo of the receipt for any item over 25 euros. Claims are paid with the next payroll run.\r\n\r\n## Contractors\r\nContractors do not use the portal; they add expenses to their monthly invoice.\r\n"
+        },
+        "engineering/incident-runbook": "unchanged",
+        "engineering/on-call-rota": "unchanged",
+        "hr/salary-bands": "unchanged",
+        "hr/parental-leave": "unchanged",
+        "it/laptop-vpn": "unchanged",
+        "office/building-access": "unchanged",
+        "hr/restructure-draft": "unchanged",
+        "hr/contractor-onboarding": "unchanged"
+      }
+    },
+    {
+      "name": "S2",
+      "date": "2026-10-20",
+      "changes": "The restructure draft is deleted from the document store. The on-call rota is shared with contractors; its text does not change.",
+      "documents": {
+        "policies/travel": "unchanged",
+        "policies/expenses": "unchanged",
+        "engineering/incident-runbook": "unchanged",
+        "engineering/on-call-rota": {
+          "acl": ["engineering", "contractors"],
+          "modified": "2026-10-20",
+          "text": "# On-call rota\n\n## Handover\nThe on-call week starts with a handover call every Monday at 09:00.\n\n## Pay\nEach week on call earns an extra 200 euros, plus time off in lieu for any call after midnight.\n\n## Swaps\nRecord swaps in the rota sheet and tell the platform lead before the week starts.\n"
+        },
+        "hr/salary-bands": "unchanged",
+        "hr/parental-leave": "unchanged",
+        "it/laptop-vpn": "unchanged",
+        "office/building-access": "unchanged",
+        "hr/contractor-onboarding": "unchanged"
+      }
+    }
+  ]
+}

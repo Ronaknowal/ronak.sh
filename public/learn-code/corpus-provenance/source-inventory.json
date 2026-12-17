@@ -1,0 +1,87 @@
+[
+  {
+    "source_id": "gutenberg-alice",
+    "title": "Alice's Adventures in Wonderland, Project Gutenberg eBook #11",
+    "origin": "https://www.gutenberg.org/ebooks/11",
+    "file_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+    "terms": {
+      "kind": "gutenberg-header-statement",
+      "text": "This eBook is for the use of anyone anywhere in the United States and most other parts of the world at no cost and with almost no restrictions whatsoever. You may copy it, give it away or re-use it under the terms of the Project Gutenberg License included with this eBook or online at www.gutenberg.org. If you are not located in the United States, you will have to check the laws of the country where you are located before using this eBook."
+    }
+  },
+  {
+    "source_id": "requests-docs",
+    "title": "Docstrings of requests 2.32.5",
+    "origin": "installed distribution requests-2.32.5",
+    "terms": {
+      "License-Expression": null,
+      "License": "Apache-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licence_file": "licenses/LICENSE",
+      "licence_file_sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "licence_file_first_line": "Apache License"
+    }
+  },
+  {
+    "source_id": "attrs-docs",
+    "title": "Docstrings of attrs 25.4.0",
+    "origin": "installed distribution attrs-25.4.0",
+    "terms": {
+      "License-Expression": "MIT",
+      "License": null,
+      "license_classifiers": [],
+      "licence_file": "licenses/LICENSE",
+      "licence_file_sha256": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f",
+      "licence_file_first_line": "The MIT License (MIT)"
+    }
+  },
+  {
+    "source_id": "idna-docs",
+    "title": "Docstrings of idna 3.10",
+    "origin": "installed distribution idna-3.10",
+    "terms": {
+      "License-Expression": null,
+      "License": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "licence_file": "LICENSE.md",
+      "licence_file_sha256": "a59f0b0ef3635874109a4461ca44ff7a70d50696e814767bfaf721d4c9b0db0f",
+      "licence_file_first_line": "BSD 3-Clause License"
+    }
+  },
+  {
+    "source_id": "certifi-docs",
+    "title": "Docstrings of certifi 2025.10.5",
+    "origin": "installed distribution certifi-2025.10.5",
+    "terms": {
+      "License-Expression": null,
+      "License": "MPL-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "licence_file": "licenses/LICENSE",
+      "licence_file_sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+      "licence_file_first_line": "This package contains a modified version of ca-bundle.crt:"
+    }
+  },
+  {
+    "source_id": "lantern-forum",
+    "title": "Lantern reading-club forum (invented)",
+    "origin": "created for this lesson",
+    "terms": {
+      "kind": "created-for-lesson"
+    }
+  },
+  {
+    "source_id": "fan-mirror",
+    "title": "Fan mirror page (invented)",
+    "origin": "https://alice-excerpts.example.net/chapter-one",
+    "robots_txt": "User-agent: *\nAllow: /",
+    "terms": {
+      "kind": "none found"
+    }
+  }
+]

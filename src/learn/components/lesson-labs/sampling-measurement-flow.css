@@ -56,10 +56,10 @@
 .sampling-lesson .sm-table-wide thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .sampling-lesson .sm-table-wide tbody,.sampling-lesson .sm-table-wide tr{display:block}
 .sampling-lesson .sm-table-wide tr{border:1px solid #383838;border-radius:4px;margin:0 0 .7rem;padding:.25rem .8rem}
-.sampling-lesson .sm-table-wide td{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;white-space:normal;overflow-wrap:normal;text-align:right;padding:.35rem 0;border-bottom:1px solid #2a2a2a}
+.sampling-lesson .sm-table-wide td{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:.1rem 1rem;white-space:normal;overflow-wrap:break-word;text-align:right;padding:.35rem 0;border-bottom:1px solid #2a2a2a}
 .sampling-lesson .sm-table-wide td:first-child{text-align:right}
 .sampling-lesson .sm-table-wide td:last-child{border-bottom:0}
-.sampling-lesson .sm-table-wide td::before{content:attr(data-label);color:#aaa;text-align:left;flex:0 1 auto}
+.sampling-lesson .sm-table-wide td::before{content:attr(data-label);color:#aaa;text-align:left;flex:0 1 auto;margin-right:auto}
 }
 .sampling-lesson .sm-prop{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 /* Narrow-viewport containment */

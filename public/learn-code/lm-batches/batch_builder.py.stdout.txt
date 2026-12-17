@@ -1,0 +1,75 @@
+document A: ['Oh', ' dear', '!', 'EOS'] -> [5812, 13674, 0, 50256]
+document B: ['D', 'in', 'ah', ' my', ' dear', '!', 'EOS'] -> [35, 259, 993, 616, 13674, 0, 50256]
+
+== right padding ==
+row 0
+input_ids         5812  13674      0  50256  50256  50256  50256
+attention_mask       1      1      1      1      0      0      0
+position_ids         0      1      2      3      3      3      3
+labels            -100  13674      0  50256   -100   -100   -100
+row 1
+input_ids           35    259    993    616  13674      0  50256
+attention_mask       1      1      1      1      1      1      1
+position_ids         0      1      2      3      4      5      6
+labels            -100    259    993    616  13674      0  50256
+eligible targets per row: [3, 6] total: 9
+prediction slots per row: 6 (T - 1)
+row 0 allowed keys (query down, key across):
+   1 . . . . . .
+   1 1 . . . . .
+   1 1 1 . . . .
+   1 1 1 1 . . .
+   1 1 1 1 . . .
+   1 1 1 1 . . .
+   1 1 1 1 . . .
+
+== left padding ==
+input_ids        50256  50256  50256   5812  13674      0  50256
+attention_mask       0      0      0      1      1      1      1
+position_ids         0      0      0      0      1      2      3
+row 0 allowed keys:
+   . . . . . . .
+   . . . . . . .
+   . . . . . . .
+   . . . 1 . . .
+   . . . 1 1 . .
+   . . . 1 1 1 .
+   . . . 1 1 1 1
+query rows with no allowed key: [0, 1, 2]
+eligible targets per row: [3, 6]
+
+== packing ==
+policy: stream
+input_ids         5812  13674      0  50256     35    259    993    616  13674      0  50256
+doc_ids              0      0      0      0      1      1      1      1      1      1      1
+position_ids         0      1      2      3      4      5      6      7      8      9     10
+labels            5812  13674      0  50256     35    259    993    616  13674      0  50256
+allowed cells: 66  eligible targets: 10  cu_seqlens: [0, 4, 11]
+   1 . . . . . . . . . .
+   1 1 . . . . . . . . .
+   1 1 1 . . . . . . . .
+   1 1 1 1 . . . . . . .
+   1 1 1 1 1 . . . . . .
+   1 1 1 1 1 1 . . . . .
+   1 1 1 1 1 1 1 . . . .
+   1 1 1 1 1 1 1 1 . . .
+   1 1 1 1 1 1 1 1 1 . .
+   1 1 1 1 1 1 1 1 1 1 .
+   1 1 1 1 1 1 1 1 1 1 1
+policy: separate
+input_ids         5812  13674      0  50256     35    259    993    616  13674      0  50256
+doc_ids              0      0      0      0      1      1      1      1      1      1      1
+position_ids         0      1      2      3      0      1      2      3      4      5      6
+labels            -100  13674      0  50256   -100    259    993    616  13674      0  50256
+allowed cells: 38  eligible targets: 9  cu_seqlens: [0, 4, 11]
+   1 . . . . . . . . . .
+   1 1 . . . . . . . . .
+   1 1 1 . . . . . . . .
+   1 1 1 1 . . . . . . .
+   . . . . 1 . . . . . .
+   . . . . 1 1 . . . . .
+   . . . . 1 1 1 . . . .
+   . . . . 1 1 1 1 . . .
+   . . . . 1 1 1 1 1 . .
+   . . . . 1 1 1 1 1 1 .
+   . . . . 1 1 1 1 1 1 1

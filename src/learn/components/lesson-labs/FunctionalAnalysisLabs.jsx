@@ -59,7 +59,7 @@ export function EvaluationKernelLab() {
         <path className="fa-line fa-result" d={curvePath(state.valueAt, b, 240, [.25, .5, .75])} />
         <line className="fa-query" x1={b.sx(x)} x2={b.sx(x)} y1={b.top} y2={b.height - b.bottom} />
         <circle className="fa-dot fa-result" cx={b.sx(x)} cy={b.sy(state.evaluation)} r={4} />
-        <text className="fa-label fa-cmp" x={b.sx(.98)} y={b.sy(Math.min(x, .98)) - 6} textAnchor="end">kₓ = min(x, ·)</text>
+        <text className="fa-label fa-cmp" x={b.sx(.98)} y={b.sy(Math.min(x, .98)) - 6} textAnchor="end">kₓ</text>
         <text className="fa-label fa-result" x={b.sx(.06)} y={b.sy(state.valueAt(.06)) - 8} textAnchor="middle">f</text>
       </Panel>
     </div>
@@ -67,7 +67,7 @@ export function EvaluationKernelLab() {
       <FlowSlider name="Reading location x" value={x} onChange={setX} min={0} max={1} step={0.025} />
       <Reset onClick={() => setX(0.6)} />
     </FlowControls>
-    <FlowReadout>Shaded slope area <strong>f(x) = ⟨f, kₓ⟩ = {fmt(state.evaluation)}</strong>; with ‖f‖² = {fmt(state.squaredNorm)}, the bound is √x‖f‖ = <strong>{fmt(state.bound)}</strong>. {x > 0 ? 'The faint curve is the function of the same norm that attains the bound at this x.' : 'At the anchor every function in the space reads 0, so both the reading and the bound are 0.'}</FlowReadout>
+    <FlowReadout>Kernel section kₓ = min(x, ·). Shaded slope area <strong>f(x) = ⟨f, kₓ⟩ = {fmt(state.evaluation)}</strong>; with ‖f‖² = {fmt(state.squaredNorm)}, the bound is √x‖f‖ = <strong>{fmt(state.bound)}</strong>. {x > 0 ? 'The faint curve is the function of the same norm that attains the bound at this x.' : 'At the anchor every function in the space reads 0, so both the reading and the bound are 0.'}</FlowReadout>
   </FlowLab>;
 }
 
@@ -208,7 +208,7 @@ export function KernelMeanLab() {
         <line className="fa-line fa-zero-witness" x1={s.sx(-3)} x2={s.sx(3)} y1={s.sy(0)} y2={s.sy(0)} />
         <path className="fa-line fa-result fa-thick" d={curvePath(state.witness, s, 300)} />
         <text className="fa-label fa-ref" x={s.sx(-1)} y={s.sy(.5) - 8} textAnchor="middle">P: ½ at ±1</text>
-        <text className="fa-label fa-cmp" x={s.sx(0)} y={s.sy(.75) - 8} textAnchor="middle">Q: ¾ at 0, ⅛ at ±2</text>
+        <text className="fa-label fa-cmp" x={s.width - s.right} y={s.sy(.75) - 10} textAnchor="end">Q: ¾ at 0, ⅛ at ±2</text>
         <text className="fa-label fa-result" x={s.sx(-2.95)} y={s.sy(1.08)}>Gaussian μ<tspan className="fa-sub" baselineShift="sub">P</tspan> − μ<tspan className="fa-sub" baselineShift="sub">Q</tspan></text>
       </Panel>
     </div>

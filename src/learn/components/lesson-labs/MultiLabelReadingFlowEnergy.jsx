@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { energyObservations as saved } from '../../data/multilabel-reading-flow-energy-observations.js';
 import { energyGroup, lockedEnergyRole } from '../../data/multilabel-reading-flow-energy-models.js';
-import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelTable, multilabelNumber as number } from './MultiLabelReadingFlowControls.jsx';
+import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelTable, multilabelNumber as number, longValue } from './MultiLabelReadingFlowControls.jsx';
 const colors = ['#f0b45b', '#75adff'];
 const names = ['Heating', 'Cooling'];
 const groupColors = {
@@ -160,7 +160,7 @@ export function EnergyGeometrySplitFigure() {
       </select></label>
       <button type="button" onClick={() => setRank(10)}>Reset geometry inspector</button>
     </FlowControls>
-    <FlowReadout>G{String(rank).padStart(2, '0')} is {group.split}, with tuple [{group.tuple.join(', ')}] and {group.ids.length} indivisible rows. Training target means [{saved.targetMean.map(v => number(v)).join(', ')}] and scales [{saved.targetScale.map(v => number(v)).join(', ')}] are frozen. The source CSV SHA-256 is {saved.provenance['energy-efficiency.csv']}.</FlowReadout>
+    <FlowReadout>G{String(rank).padStart(2, '0')} is {group.split}, with tuple [{group.tuple.join(', ')}] and {group.ids.length} indivisible rows. Training target means [{saved.targetMean.map(v => number(v)).join(', ')}] and scales [{saved.targetScale.map(v => number(v)).join(', ')}] are frozen. The source CSV SHA-256 is <code>{saved.provenance['energy-efficiency.csv']}</code>.</FlowReadout>
     <MultiLabelTable
       caption={`All actual G${String(rank).padStart(2, '0')} source identities, inputs and observed loads`}
     >
@@ -291,7 +291,7 @@ function OutcomesTable({
     <tbody>
       {saved.outcomes.map(row => <tr key={row.id}>
         <th>{row.id} / {familyNames[row.family] || 'mean baseline'}</th>
-        <td>{row.status}; {row.warnings?.length ? row.warnings.join('; ') : 'no warnings'}{row.failure ? '; ' + JSON.stringify(row.failure) : ''}</td>
+        <td>{row.status}; {row.warnings?.length ? row.warnings.join('; ') : 'no warnings'}{row.failure ? longValue('; ' + JSON.stringify(row.failure)) : ''}</td>
         {['rmse', 'mae'].flatMap(metric => [0, 1].map(j => <td
           key={metric + j}
           style={{
@@ -307,7 +307,7 @@ function OutcomesTable({
           {lockedEnergyRole(saved, row.id)}
         </td>
         <td>
-          {row.parameters ? JSON.stringify(row.parameters) : 'raw training target means'}
+          {row.parameters ? longValue(JSON.stringify(row.parameters)) : 'raw training target means'}
         </td>
       </tr>)}
     </tbody>

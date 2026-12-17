@@ -1,0 +1,7 @@
+method      ms per step   relative to plain
+plain              7.23      1.0x
+unrolled          33.09      4.6x
+minibatch         38.13      5.3x
+r1                 7.13      1.0x
+spectral           9.34      1.3x
+two-rates          5.45      0.8x

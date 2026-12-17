@@ -17,7 +17,7 @@ export function ExposureDrawing({ state = exposureState() }) {
     <Label x="30" y="25" anchor="start">First exposure: {state.hours1} h</Label>
     <Label x="30" y="110" anchor="start">Second exposure: 2 h</Label>
     <Label x="30" y="195" anchor="start">Future duration: {state.horizon} h</Label>
-    {[3, 6].map((count, group) => <g key={group}>{Array.from({ length: count }, (_, i) => <circle key={i} cx={45 + i * 24} cy={78 + group * 85} r="6" className={`bf-point ${group ? 'posterior' : 'prior'}`} />)}<Label x="330" y={83 + group * 85} anchor="end">{count} aggregate events</Label></g>)}
+    {[3, 6].map((count, group) => <g key={group}>{Array.from({ length: count }, (_, i) => <circle key={i} cx={45 + i * 18} cy={78 + group * 85} r="6" className={`bf-point ${group ? 'posterior' : 'prior'}`} />)}<Label x="330" y={83 + group * 85} anchor="end">{count} aggregate events</Label></g>)}
   </Scene><p>Segment length represents duration on the labelled hour axis. The two exposure groups have aggregate counts; the dots do not claim within-interval event times. The gap before the future segment separates an unobserved duration from the observed exposures.</p></>;
 }
 export function ExposureTimelineFigure() {

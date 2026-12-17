@@ -1,4 +1,5 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
+import { useLabelClearance } from './labelClearance.js';
 import { algebraNumber as fmt } from '../../data/algebra-functions-models.js';
 import './algebra-functions-labs.css';
 
@@ -18,6 +19,8 @@ export function AlgebraPlot({
   xLabel = 'input x', yLabel = 'output y', description,
 }) {
   const clipId = useId().replaceAll(':', '');
+  const plotRef = useRef(null);
+  useLabelClearance(plotRef);
   // The physical plotting area is square: equal coordinate spans give equal scales.
   const left = 74, right = 320, top = 24, bottom = 270;
   const x = value => left + (value - xRange[0]) / (xRange[1] - xRange[0]) * (right - left);
@@ -48,14 +51,14 @@ export function AlgebraPlot({
   });
   return <div className="algebra-coordinate-view">
     <p className="algebra-axis-label">{yLabel}</p>
-    <svg className="algebra-plot" viewBox="0 0 350 310" role="img" aria-label={description ? `${label}. ${description}` : label}>
+    <svg ref={plotRef} className="algebra-plot" viewBox="0 0 350 310" role="img" aria-label={description ? `${label}. ${description}` : label}>
       <defs><clipPath id={clipId}><rect x={left} y={top} width={right - left} height={bottom - top} /></clipPath></defs>
       {ticks(yRange).map(value => <g key={value}>
-        <line x1={left} x2={right} y1={y(value)} y2={y(value)} className="grid" />
+        <line x1={left} x2={right} y1={y(value)} y2={y(value)} className="grid" data-clear-ignore="" />
         <text x={left - 8} y={y(value) + 7} textAnchor="end">{axisNumber(value)}</text>
       </g>)}
       {xTicks.map(value => <g key={value}>
-        <line x1={x(value)} x2={x(value)} y1={top} y2={bottom} className="grid" />
+        <line x1={x(value)} x2={x(value)} y1={top} y2={bottom} className="grid" data-clear-ignore="" />
         {xLabels.includes(value) && <text x={x(value)} y={bottom + 29} textAnchor={anchor(value)}>{axisNumber(value)}</text>}
       </g>)}
       {regions.map((region, index) => <rect key={index} className="region"
@@ -69,7 +72,7 @@ export function AlgebraPlot({
         {points.filter(inside).map((point, index) => <circle key={index} cx={x(point.x)} cy={y(point.y)} r={point.hollow ? 6 : 5}
           className={`point ${point.hollow ? 'hollow' : ''} ${point.comparison ? 'second' : ''}`} />)}
       </g>
-      {points.filter(point => inside(point) && point.label).map((point, index) => <text key={index} className="point-label"
+      {points.filter(point => inside(point) && point.label).map((point, index) => <text key={index} className="point-label" {...(point.fixed ? {} : { 'data-clear': '', 'data-ax': x(point.x), 'data-ay': y(point.y) })}
         x={x(point.x) + (point.dx ?? 10)} y={y(point.y) + (point.dy ?? -12)} textAnchor={point.anchor || 'start'}>{point.label}</text>)}
       {notes.map((note, index) => <text key={index} className="region-label" x={x(note.x)} y={y(note.y)} textAnchor={note.anchor || 'middle'}>{note.text}</text>)}
     </svg>
@@ -283,7 +286,7 @@ export function QuadraticShapeFigure() {
     <AlgebraPlot label="Parabola with vertex (3, minus 4) and roots 1 and 5" xRange={[-1, 7]} yRange={[-6, 10]}
       curves={[{ values: sampleAlgebra(x => (x - 3) ** 2 - 4, -1, 7) }]}
       guides={[{ from: [3, -6], to: [3, 10] }]}
-      points={[{ x: 1, y: 0, label: '1', dx: -10, anchor: 'end' }, { x: 5, y: 0, label: '5' }, { x: 3, y: -4, label: '(3,−4)', dx: 0, dy: 28, anchor: 'middle' }]} />
+      points={[{ x: 1, y: 0, label: '1', dx: -10, anchor: 'end' }, { x: 5, y: 0, label: '5' }, { x: 3, y: -4, label: '(3,−4)', dx: -7, dy: 23, anchor: 'end' }]} />
     <p className="algebra-result">1 ← distance 2 → 3 ← distance 2 → 5</p>
   </AlgebraFigure>;
 }
@@ -368,17 +371,17 @@ export function LogFunctionFigure() {
       description="y = 2 to the x through (0, 1) and (3, 8); its mirror y = log base 2 of x through (1, 0) and (8, 3). The log exists only for x greater than 0."
       note={{ x: -1.6, y: -3.6, text: 'x ≤ 0' }}
       points={[
-        { x: 3, y: 8, label: '(3, 8)', dx: -10, dy: 6, anchor: 'end' },
-        { x: 8, y: 3, label: '(8, 3)', dx: -10, dy: -14, anchor: 'end', comparison: true },
+        { x: 3, y: 8, label: '(3, 8)', dx: 8, dy: -3 },
+        { x: 8, y: 3, label: '(8, 3)', dx: -8, dy: 34, anchor: 'end', comparison: true },
         { x: 0, y: 1, label: '(0, 1)', dx: -10, dy: -8, anchor: 'end' },
-        { x: 1, y: 0, label: '(1, 0)', dx: 10, dy: 26, comparison: true },
+        { x: 1, y: 0, label: '(1, 0)', dx: 31, dy: 26, comparison: true },
       ]} />
     <LogGraphPanel base={0.5} title="Base ½: both rules decrease"
       description="y = one half to the x through (−3, 8) and (0, 1); its mirror y = log base one half of x through (8, −3) and (1, 0). The log exists only for x greater than 0."
       note={{ x: -1.6, y: -3.6, text: 'x ≤ 0' }}
       points={[
-        { x: -3, y: 8, label: '(−3, 8)', dx: 4, dy: 6 },
-        { x: 8, y: -3, label: '(8, −3)', dx: -12, dy: 28, anchor: 'end', comparison: true },
+        { x: -3, y: 8, label: '(−3, 8)', dx: 0, dy: -22, fixed: true },
+        { x: 8, y: -3, label: '(8, −3)', dx: -8, dy: 11, anchor: 'end', comparison: true },
         { x: 0, y: 1 },
         { x: 1, y: 0, comparison: true },
       ]} />

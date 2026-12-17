@@ -79,7 +79,7 @@ export function ThreeGeometries() {
   return <Figure id="N09" caption="Each family shows one actual height surface, its equal-height contours and its x/y restrictions. F is objective height above a two-parameter domain, not a third parameter.">{['bowl', 'cap', 'saddle'].map(kind => <div key={kind}><GeometryFamily kind={kind} /></div>)}</Figure>;
 }
 export function HessianColumns() {
-  return <Figure id="N10" caption="Parameter displacements and gradient differences occupy separate coordinate planes. Dividing each gradient change by .1 gives one Hessian column."><Plot domain={[.1, .4]} range={[-.2, .1]} xLabel="parameter x" yLabel="parameter y" equal>{p => <>{p.mark([.2, -.1], 'reference', 'base', false, 1.4)}{p.arrow([.2, -.1], [.3, -.1], C.x)}{p.arrow([.2, -.1], [.2, 0], C.y)}{p.mark([.3, -.1], 'x', 'x+.1', false, { dx: .5, dy: .35 })}{p.mark([.2, 0], 'y', 'y+.1', false, { dx: .5, dy: .35 })}</>}</Plot><Plot domain={[-.05, .6]} range={[-.3, .3]} xLabel="gradient x component" yLabel="gradient y component" equal>{p => <>{p.arrow([0, 0], [.3, -.2], C.reference)}{p.arrow([0, 0], [.5, -.1], C.x)}{p.arrow([0, 0], [.4, .2], C.y)}{p.arrow([.3, -.2], [.5, -.1], C.x)}{p.arrow([.3, -.2], [.4, .2], C.y)}</>}</Plot><Table caption="Actual changes before the matrix" headers={['move', 'old gradient', 'new gradient', 'change / .1']} rows={[["x + .1", '(.3,−.2)', '(.5,−.1)', '(2,1)'], ['y + .1', '(.3,−.2)', '(.4,.2)', '(1,4)']]} /><Matrix label="Hessian columns: x move cyan, y move amber" columns={[C.x, C.y]} rows={[[2, 1], [1, 4]]} /></Figure>;
+  return <Figure id="N10" caption="Parameter displacements and gradient differences occupy separate coordinate planes. Dividing each gradient change by .1 gives one Hessian column."><Plot domain={[.1, .4]} range={[-.2, .1]} xLabel="parameter x" yLabel="parameter y" equal>{p => <>{p.mark([.2, -.1], 'reference', 'base', false, 1.4)}{p.arrow([.2, -.1], [.3, -.1], C.x)}{p.arrow([.2, -.1], [.2, 0], C.y)}{p.mark([.3, -.1], 'x', 'x+.1', false, { dx: .5, dy: .35 })}{p.mark([.2, 0], 'y', 'y+.1', false, { dx: .5, dy: -.45 })}</>}</Plot><Plot domain={[-.05, .6]} range={[-.3, .3]} xLabel="gradient x component" yLabel="gradient y component" equal>{p => <>{p.arrow([0, 0], [.3, -.2], C.reference)}{p.arrow([0, 0], [.5, -.1], C.x)}{p.arrow([0, 0], [.4, .2], C.y)}{p.arrow([.3, -.2], [.5, -.1], C.x)}{p.arrow([.3, -.2], [.4, .2], C.y)}</>}</Plot><Table caption="Actual changes before the matrix" headers={['move', 'old gradient', 'new gradient', 'change / .1']} rows={[["x + .1", '(.3,−.2)', '(.5,−.1)', '(2,1)'], ['y + .1', '(.3,−.2)', '(.4,.2)', '(1,4)']]} /><Matrix label="Hessian columns: x move cyan, y move amber" columns={[C.x, C.y]} rows={[[2, 1], [1, 4]]} /></Figure>;
 }
 export function TaylorChange() {
   return <Figure id="N11" caption="The actual height change .04 splits into gradient contribution .02 and quadratic contribution .02. This quadratic has exactly zero remainder."><Surface fn={(x, y) => x * x + x * y + 2 * y * y} extent={.4} range={[0, .65]} label="F=x²+xy+2y²" selected={[{
@@ -102,12 +102,12 @@ export function EigenRestrictions() {
           strokeDasharray: '3 3'
         })}{p.line([0, .3], [.4, .3], C.neutral, {
           strokeDasharray: '3 3'
-        })}{p.mark([.4, .3], 'reference', 'h')}</>}</Contours><Plot domain={[-.5, .5]} range={[-.25, .25]} xLabel="unit-direction distance t" yLabel="objective change">{p => <>{p.curve(t => t * t, C.x)}{p.curve(t => -t * t, C.y, -.5, .5, {
+        })}{p.mark([.4, .3], 'reference', 'h', false, { dx: .45, dy: .35 })}</>}</Contours><Plot domain={[-.5, .5]} range={[-.25, .25]} xLabel="unit-direction distance t" yLabel="objective change">{p => <>{p.curve(t => t * t, C.x)}{p.curve(t => -t * t, C.y, -.5, .5, {
           strokeDasharray: '5 4'
         })}{p.mark([.2, .04], 'x')}{p.mark([.2, -.04], 'y')}</>}</Plot><Facts rows={[["x: H eₓ = 2 eₓ", 't=.2 gives +.04', 'x'], ['y: H eᵧ = −2 eᵧ', 't=.2 gives −.04', 'y'], ['orthogonal decomposition', 'h=.4 eₓ + .3 eᵧ']]} /></Figure>;
 }
 export function UniformBound() {
-  return <Figure id="N13" caption="A sufficiently small disk supplies every direction at once. The little-o remainder bound leaves a strictly positive radial floor for every nonzero displacement."><Plot domain={[-.35, .35]} range={[-.35, .35]} xLabel="displacement hₓ" yLabel="displacement hᵧ" equal>{p => <>{p.polygon(linspace(0, 2 * Math.PI).map(t => [.3 * Math.cos(t), .3 * Math.sin(t)]), C.reference)}{linspace(0, 2 * Math.PI, 17).map(t => p.line([0, 0], [.3 * Math.cos(t), .3 * Math.sin(t)], '#666'))}{p.arrow([0, 0], [.16, .12], C.a)}{p.mark([.16, .12], 'a', 'ρ')}</>}</Plot><Plot domain={[0, .3]} range={[0, .1]} xLabel="radius ρ=‖h‖" yLabel="height-change bounds">{p => <>{p.curve(t => t * t, C.reference)}{p.curve(t => .5 * t * t, C.b, 0, .3, {
+  return <Figure id="N13" caption="A sufficiently small disk supplies every direction at once. The little-o remainder bound leaves a strictly positive radial floor for every nonzero displacement."><Plot domain={[-.35, .35]} range={[-.35, .35]} xLabel="displacement hₓ" yLabel="displacement hᵧ" equal>{p => <>{p.polygon(linspace(0, 2 * Math.PI).map(t => [.3 * Math.cos(t), .3 * Math.sin(t)]), C.reference)}{linspace(0, 2 * Math.PI, 17).map(t => p.line([0, 0], [.3 * Math.cos(t), .3 * Math.sin(t)], '#666'))}{p.arrow([0, 0], [.16, .12], C.a)}{p.mark([.16, .12], 'a', 'ρ', false, { dx: 0, dy: -.7, halo: true })}</>}</Plot><Plot domain={[0, .3]} range={[0, .1]} xLabel="radius ρ=‖h‖" yLabel="height-change bounds">{p => <>{p.curve(t => t * t, C.reference)}{p.curve(t => .5 * t * t, C.b, 0, .3, {
           strokeDasharray: '6 3'
         })}{p.curve(t => .5 * t * t, C.a, 0, .3, {
           strokeDasharray: '2 5'
@@ -131,7 +131,7 @@ export function Boundary() {
           strokeWidth: 1
         }))}{p.curve(x => x)}{p.line([0, 0], [1, 0], C.reference, {
           strokeWidth: 4
-        })}{p.mark([0, 0], 'a', '0')}{p.arrow([0, .15], [-.4, .15], C.invalid)}{p.line([0, -.2], [0, .35], C.b, {
+        })}{p.mark([0, 0], 'a', '0', false, { dx: .45, dy: 1.1 })}{p.arrow([0, .15], [-.4, .15], C.invalid)}{p.line([0, -.2], [0, .35], C.b, {
           strokeWidth: 4
         })}</>}</Plot><Equation>Gradient = +1; unconstrained descent points left. The constraint x≥0 blocks that direction.</Equation></Figure>;
 }

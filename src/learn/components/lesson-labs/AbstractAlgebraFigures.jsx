@@ -147,12 +147,12 @@ function CycleColorConstraintsFigure() {
 function BurnsideDoubleCountFigure() {
   const all = binaryStates(), sample = [all[0], [1, 0, 0, 0], [1, 0, 1, 0], all[15]], fix = (g, x) => moveSquareData(g, x).every((v, i) => v === x[i]), counts = squareGroup.map((g) => all.filter((x) => fix(g, x)).length);
   return <Figure job="G27" title="Count actual fixed move–state pairs by rows or columns" caption="A filled dot means the row's move fixes the column's colouring. The amber number ending each row counts fixed colourings among all sixteen."><Canvas label={`Fixed-pair incidence for four sample colourings ${sample.map(vector).join(", ")}; row counts over all sixteen colourings ${squareGroup.map((g) => `${names[g]} ${counts[g]}`).join(", ")}`} height={8 * 28 + 62} maxWidth={300}>{({ width }) => {
-    const left = 40, colW = Math.max(26, Math.min(48, (width - left - 50) / 4)), x = (j) => left + (j + 0.5) * colW, y = (g) => 62 + g * 28, countX = left + 4 * colW + 30;
+    const left = 40, colW = Math.max(22, Math.min(48, (width - left - 52) / 4)), x = (j) => left + (j + 0.5) * colW, y = (g) => 62 + g * 28, countX = width - 4;
     return <>{sample.map((state, j) => {
       const R = 9, at = (i) => [x(j) + squareVertices[i][0] * R, 24 - squareVertices[i][1] * R];
       return <g key={j}><polygon className="aa-outline" points={[0, 1, 2, 3].map((i) => at(i).join(",")).join(" ")} />{state.map((value, i) => <circle key={i} cx={at(i)[0]} cy={at(i)[1]} r={3.2} className={`aa-node ${colour(value)} ${value === 0 ? "hollow" : ""}`} />)}</g>;
-    })}<Text x={countX} y={28} tone="muted small">of 16</Text>
-      {squareGroup.map((g) => <g key={g}><Text x={left - 8} y={y(g) + 5} anchor="end">{names[g]}</Text>{sample.map((state, j) => <circle key={j} cx={x(j)} cy={y(g)} r={5} className={fix(g, state) ? "aa-node gold" : "aa-outline"} />)}<Text x={countX} y={y(g) + 5} tone="gold">{counts[g]}</Text></g>)}</>;
+    })}<Text x={countX} y={28} anchor="end" tone="muted small">of 16</Text>
+      {squareGroup.map((g) => <g key={g}><Text x={left - 8} y={y(g) + 5} anchor="end">{names[g]}</Text>{sample.map((state, j) => <circle key={j} cx={x(j)} cy={y(g)} r={5} className={fix(g, state) ? "aa-node gold" : "aa-outline"} />)}<Text x={countX} y={y(g) + 5} anchor="end" tone="gold">{counts[g]}</Text></g>)}</>;
   }}</Canvas><SrTable label="Complete 8 by 16 fixed-pair relation" headers={["Move", ...all.map((x) => x.join("")), "Row count"]} rows={squareGroup.map((g) => [names[g], ...all.map((x) => Number(fix(g, x))), counts[g]])} /></Figure>;
 }
 function TernaryChiralityFigure() {

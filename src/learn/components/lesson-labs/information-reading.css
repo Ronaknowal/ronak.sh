@@ -57,4 +57,7 @@
 
 .ir-swatch-dashed{border-width:2px}
 /* Narrow-viewport containment */
-.ir-input-grid { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; grid-template-columns: auto repeat(2, minmax(max-content, 1fr)); }
+/* The S x N input grid never scrolls: in a narrow column the corner key and each S row head take a full row above their cells. */
+.ir-input-grid { max-width: 100%; grid-template-columns: auto repeat(2, minmax(0, 1fr)); }
+.ir-input-grid .ir-input-cell { overflow-wrap: break-word; }
+@media (max-width: 34rem) { .ir-input-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .7rem; } .ir-input-grid .ir-axis-corner { grid-column: 1 / -1; } .ir-input-grid .ir-axis-head:nth-child(n+4) { grid-column: 1 / -1; } .ir-input-grid .ir-input-cell { padding: .5rem; } }

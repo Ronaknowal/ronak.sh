@@ -16,7 +16,7 @@ export function ResidualCostPlot({
           const x = -3 + 8 * i / 64;
           return [x, frontier(x)];
         });
-      return <>{p.polygon([[-3,-2],[0,-2],[0,13],[-3,13]],"rgba(222,213,191,.075)")}{p.polygon([...curve, [5, 13], [-3, 13]])}{p.curve(frontier, C.objective)}{compare&&<>{p.line([3,-2],[3,frontier(3)],C.neutral,{strokeDasharray:"3 5"})}{p.mark([3,frontier(3)],"optimum","u=3")}{allowance&&p.vector([2,0],[3,0],C.objective)}</>}{p.line([0, -2], [0, 13], C.neutral, {
+      return <>{p.polygon([[-3,-2],[0,-2],[0,13],[-3,13]],"rgba(222,213,191,.075)")}{p.polygon([...curve, [5, 13], [-3, 13]])}{p.curve(frontier, C.objective)}{compare&&<>{p.line([3,-2],[3,frontier(3)],C.neutral,{strokeDasharray:"3 5"})}{p.mark([3,frontier(3)],"optimum","u=3",{place:"above"})}{allowance&&p.vector([2,0],[3,0],C.objective)}</>}{p.line([0, -2], [0, 13], C.neutral, {
           strokeDasharray: '5 4'
         })}{price === undefined ? <>{p.mark([2, 0], 'objective')}{p.mark([-1, 5], 'candidate')}{p.mark([0, 2], 'optimum')}</> : <>{p.curve(x => q - price * x, C.price)}{p.mark([0, q], 'price')}{contact && p.mark([u, v], 'optimum')}{allowance && price === 0 && p.vector([2, 0], [4.8, 0], C.optimum)}</>}</>;
     }}</Plot>;
@@ -69,7 +69,7 @@ export function SaddleSlices() {
         })}{p.line([0, 0], [0, 5], C.price, {
           strokeWidth: 3,
           strokeDasharray: '6 4'
-        })}{p.mark([0, 2], 'optimum')}<text x={p.x(2) - .3 * p.f} y={p.y(2) - .5 * p.f} textAnchor="end" fill={C.objective}>λ=2</text><text x={p.x(0) + .4 * p.f} y={p.y(5) + 1.1 * p.f} fill={C.price}>r=0</text><text x={p.x(-2) + .3 * p.f} y={p.y(2 + 2 / Math.SQRT2) - .5 * p.f} fill={C.optimum}>L=2</text></>}</Plot><Panels><Plot domain={[0, 5]} range={[0, 7]} xLabel="price λ≥0" yLabel="L(z*, λ)">{p => <>{p.line([0, 2], [5, 2], C.price, {
+        })}{p.mark([0, 2], 'optimum')}{/* Level curves fill the whole plane, so these three labels carry a dark halo that keeps the curves off their letters. */}<g className="duality-halo"><text x={p.x(2) - .3 * p.f} y={p.y(2) - .5 * p.f} textAnchor="end" fill={C.objective}>λ=2</text><text x={p.x(0) + .4 * p.f} y={p.y(5) + 1.1 * p.f} fill={C.price}>r=0</text><text x={p.x(-2) + .3 * p.f} y={p.y(2 + 2 / Math.SQRT2) - .5 * p.f} fill={C.optimum}>L=2</text></g></>}</Plot><Panels><Plot domain={[0, 5]} range={[0, 7]} xLabel="price λ≥0" yLabel="L(z*, λ)">{p => <>{p.line([0, 2], [5, 2], C.price, {
             strokeWidth: 3
           })}{p.mark([2, 2], 'optimum')}</>}</Plot><Plot domain={[-2, 2]} range={[0, 7]} xLabel="decision displacement r" yLabel="L(z, 2)">{p => <>{p.curve(r => 2 + r * r, C.objective)}{p.mark([0, 2], 'optimum')}</>}</Plot></Panels><Facts rows={[["Map", 'L=2+r²+√2·r(λ−2); r along (1,1)/√2'], ["Fixed z*=(2,3)", 'L(z*,λ)=2 for λ≥0', 'price'], ['Fixed λ*=2', 'L(z,2)=2+‖z−z*‖²', 'objective'], ['Saddle ordering', 'L(z*,λ) ≤ L(z*,λ*) ≤ L(z,λ*)']]} /></Figure>;
 }
@@ -118,7 +118,11 @@ export function RescaledUnits() {
     strokeWidth: .55 * p.f,
     strokeDasharray: dashed ? '4 3' : undefined
   });
-  const label = (p, row, text, color) => <text x={p.x(0) + .1 * p.f} y={p.y(row) - .55 * p.f} fill={color}>{text}</text>;
+  // A bar label is set slightly smaller (never below 12 px) when the plot is too narrow for it.
+  const label = (p, row, text, color) => {
+    const base = Math.max(14, p.f * .875), room = p.x(p.domain[1]) - p.x(0) + .2 * p.f, size = Math.max(12, Math.min(base, room / (text.length * .56)));
+    return <text x={p.x(0) + .1 * p.f} y={p.y(row) - .55 * p.f} fill={color} style={size < base ? { fontSize: size } : undefined}>{text}</text>;
+  };
   return <Figure id="D38" caption="Original and ×10 constraint, side by side" description="Two rows compare the original constraint g with the scaled constraint 10g. Left: the same relaxation is a residual bar of 0.5 resource units for g and 5 scaled units for 10g. Right: multiplying each residual by its own price gives contribution bars of equal length on one cost axis, 2 × 0.5 = 1 and 0.2 × 5 = 1."><Panels><Plot domain={[0, 5.5]} range={[0, 3.2]} xLabel="residual (own units)" yLabel="">{p => <>{bar(p, .5, 2.4, C.neutral, true)}{label(p, 2.4, 'g: 0.5 resource units', C.ink)}{bar(p, 5, .9, C.neutral, true)}{label(p, .9, '10g: 5 scaled units', C.ink)}</>}</Plot><Plot domain={[0, 1.5]} range={[0, 3.2]} xLabel="price × residual (cost)" yLabel="">{p => <>{p.line([1, 0], [1, 3.2], C.optimum, {
           strokeDasharray: '5 4'
         })}{bar(p, 1, 2.4, C.price)}{label(p, 2.4, '2 × 0.5 = 1', C.price)}{bar(p, 1, .9, C.price)}{label(p, .9, '0.2 × 5 = 1', C.price)}</>}</Plot></Panels><Facts rows={[["Original constraint g", 'price 2 per resource unit', 'price'], ['Scaled constraint 10g', 'price 0.2 per scaled unit', 'price'], ['Gradient contribution', '2·(1,1) = 0.2·(10,10) = (2,2)'], ['Interpretation', 'a price is per unit of the stated constraint expression']]} /></Figure>;

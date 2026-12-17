@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import './variational-reading-flow.css';
+import { softBreaks } from './LessonTextBreaks.jsx';
 
 export const vf = (value, digits = 6) => value === null || value === undefined || Number.isNaN(value) ? 'undefined' : !Number.isFinite(value) ? value < 0 ? '−∞' : '∞' : (value === 0 || Math.abs(value) < 1e-12 ? '0' : Math.abs(value) < 1e-4 || Math.abs(value) >= 1e6 ? value.toExponential(digits - 1) : String(Number(value.toFixed(digits)))).replace(/-/g, '−');
 // Amber: selected result. Cyan (dashed): target or comparison. Pale neutral: fixed reference. Lavender: a declared extra identity.
@@ -40,7 +41,9 @@ export function VResponsive({ maximum = 680, children }) {
     const measure = () => {
       if (ref.current !== node) return;
       const unit = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
-      const next = Math.max(180, Math.min(maximum, Math.floor(node.clientWidth / unit)));
+      // Drawing units follow the text size only up to 1.25 times the default: labels (15 units) then render
+      // at 15–19 px, and a narrow column with enlarged text keeps room for its marks and labels.
+      const next = Math.max(180, Math.min(maximum, Math.floor(node.clientWidth / Math.min(unit, 1.25))));
       setWidth(old => old === next ? old : next);
     };
     const observer = new ResizeObserver(measure);
@@ -61,7 +64,7 @@ export function VArrow({ x1, y1, x2, y2, colour = '#aaa', dashed = false }) {
 export function VTable({ label, columns, rows, tall = false, open = false }) {
   const table=<VRegion label={typeof label==='string' ? label : 'Exact values'} kind="table" className={`vi-table-region${tall ? ' vi-table-region--tall' : ''}`}><table><thead><tr>{columns.map((c,i) => <th scope="col" key={i}>{c}</th>)}</tr></thead><tbody>{rows.map((row,i) => <tr key={i}>{row.map((cell,j) => j === 0 ? <th scope="row" key={j}>{cell}</th> : <td key={j}>{cell}</td>)}</tr>)}</tbody></table></VRegion>;
   if(open)return <div className="vi-table"><p className="vi-table-label">{label}</p>{table}</div>;
-  return <details className="vi-table vi-table-disclosure"><summary className="vi-table-label">Exact values: {label}</summary>{table}</details>;
+  return <details className="vi-table vi-table-disclosure"><summary className="vi-table-label">Exact values: {softBreaks(label)}</summary>{table}</details>;
 }
 export const Sub = ({ children }) => <sub>{children}</sub>;
 export function SvgSub({ children }) {

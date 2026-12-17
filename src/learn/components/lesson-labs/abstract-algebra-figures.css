@@ -1,4 +1,4 @@
-.abstract-algebra-lesson { overflow-wrap: anywhere; }
+.abstract-algebra-lesson { overflow-wrap: break-word; word-break: normal; }
 .abstract-algebra-lesson .aa-figure,
 .abstract-algebra-lesson .flow-lab { container: aa-diagram / inline-size; }
 .aa-figure { margin: 1.75rem 0; padding: 0; border: 0; background: transparent; }
@@ -132,7 +132,7 @@
   .aa-table.cards table, .aa-table.cards tbody, .aa-table.cards tr, .aa-table.cards td { display: block; width: 100%; }
   .aa-table.cards thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .aa-table.cards tr { border-bottom: 1px solid #383d40; padding: .4rem 0; }
-  .aa-table.cards td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; overflow-wrap: anywhere; border: 0; padding: .2rem 0; text-align: right; }
+  .aa-table.cards td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; overflow-wrap: break-word; border: 0; padding: .2rem 0; text-align: right; }
   .aa-table.cards td::before { content: attr(data-label); color: #e9be65; text-align: left; flex: 0 1 auto; }
   .aa-table.cards th:first-child, .aa-table.cards td:first-child { text-align: right; }
 }

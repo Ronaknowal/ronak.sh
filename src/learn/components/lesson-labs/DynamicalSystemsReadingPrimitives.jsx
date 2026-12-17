@@ -106,6 +106,8 @@ export function DynFigure({ id, label, children, caption }) {
 // relative to the prose, the labels are enlarged (at most 1.2 times) to stay legible. `children`
 // may be a function of that factor so a plot can widen its margins to match.
 const LabelScale = createContext(1);
+/** The current label enlargement factor, for labels placed against a curve. */
+export const useDynLabelScale = () => useContext(LabelScale);
 export function DynScene({ label, width = 440, height = 300, children }) {
   const titleId = useId();
   const ref = useRef(null);
@@ -186,6 +188,28 @@ export function DynPoint({ x, y, kind = 'filled', colour = dynColours.text, r = 
 
 const defaultTicks = domain => [...new Set([domain[0], ...(domain[0] < 0 && domain[1] > 0 ? [0] : []), domain[1]])];
 
+// A screen-space polyline cut to the plot rectangle [left, top, right, bottom]: the parts a clip path
+// would hide are not drawn at all, so a curve leaving the window never runs under an outside label.
+function clipRuns(points, [l, t, r, b]) {
+  const runs = []; let run = null;
+  for (let k = 1; k < points.length; k++) {
+    const [x1, y1] = points[k - 1], [x2, y2] = points[k];
+    let lo = 0, hi = 1, ok = true;
+    const dx = x2 - x1, dy = y2 - y1;
+    for (const [p, q] of [[-dx, x1 - l], [dx, r - x1], [-dy, y1 - t], [dy, b - y1]]) {
+      if (Math.abs(p) < 1e-12) { if (q < 0) ok = false; continue; }
+      const u = q / p;
+      if (p < 0) { if (u > hi) ok = false; else if (u > lo) lo = u; } else if (u < lo) ok = false; else if (u < hi) hi = u;
+    }
+    if (!ok || lo > hi) { run = null; continue; }
+    const a = [x1 + lo * dx, y1 + lo * dy], z = [x1 + hi * dx, y1 + hi * dy];
+    if (!run || lo > 0) { run = [a]; runs.push(run); }
+    run.push(z);
+    if (hi < 1) run = null;
+  }
+  return runs.filter(points => points.length > 1);
+}
+
 // A coordinate plot. `equal` keeps one physical unit equal on both axes, as geometry requires.
 // children may be a function receiving the scales, so marks are placed in model coordinates.
 export function DynPlot({
@@ -235,10 +259,10 @@ export function DynPlot({
         : <line key={index} x1={left} x2={plotRight} y1={y(reference.value)} y2={y(reference.value)}
           stroke={reference.colour ?? dynColours.guide} strokeDasharray="5 4" />)}
       {series.map((line, index) => <g key={index}>
-        {line.connect !== false && line.points.length > 1 && <polyline
-          points={line.points.map(point => `${x(point[0])},${y(point[1])}`).join(' ')}
+        {line.connect !== false && line.points.length > 1 && (clip ? clipRuns(line.points.map(point => [x(point[0]), y(point[1])]), [left - 1, top - 1, plotRight + 1, bottom + 1]) : [line.points.map(point => [x(point[0]), y(point[1])])]).map((run, part) => <polyline key={part}
+          points={run.map(point => `${point[0]},${point[1]}`).join(' ')}
           fill="none" stroke={line.colour ?? dynColours.first} strokeWidth={line.width ?? 2.2}
-          strokeDasharray={line.dashed ? '7 5' : line.dotted ? '2 4' : undefined} />}
+          strokeDasharray={line.dashed ? '7 5' : line.dotted ? '2 4' : undefined} />)}
         {line.marks && line.points.map((point, mark) => <DynPoint key={mark} x={x(point[0])} y={y(point[1])}
           kind={line.marks} r={line.markSize ?? 4} colour={line.colour ?? dynColours.first} />)}
       </g>)}

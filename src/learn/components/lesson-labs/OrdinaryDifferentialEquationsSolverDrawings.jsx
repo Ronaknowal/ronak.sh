@@ -45,7 +45,7 @@ export function AdaptiveTrialLab() {
         columns={['Operation', 'Actual value']}
         rows={[
           ['first slope', result.first], ['Euler predictor', f(result.predictor)], ['endpoint slope at predictor', f(result.second)],
-          ['Heun corrector', f(result.corrector)], ['estimated difference', f(result.error)], ['scale=0.001+rtol×max(1, |corrector|)', f(result.scale)],
+          ['Heun corrector', f(result.corrector)], ['estimated difference', f(result.error)], ['scale = 0.001 + rtol × max(1, |corrector|)', f(result.scale)],
           ['error / scale', f(result.ratio)], ['ratio ≤ 1?', result.accepted ? 'yes: accept' : 'no: reject'],
           ['retained time and state', `(${f(result.retainedTime)}, ${f(result.retainedState)})`],
           ['recommended next width (bounded factor)', f(result.nextWidth)],

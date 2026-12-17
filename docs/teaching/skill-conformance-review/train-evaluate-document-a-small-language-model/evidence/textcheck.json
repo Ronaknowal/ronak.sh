@@ -1,0 +1,44 @@
+{
+ "390-32": {
+  "tex": [],
+  "bad": [],
+  "split": [],
+  "mono": [],
+  "clip": [
+   "Check"
+  ],
+  "math": [],
+  "overflow": 0,
+  "errs": []
+ },
+ "768-32": {
+  "tex": [],
+  "bad": [],
+  "split": [],
+  "mono": [],
+  "clip": [],
+  "math": [],
+  "overflow": 0,
+  "errs": []
+ },
+ "1280-16": {
+  "tex": [],
+  "bad": [],
+  "split": [],
+  "mono": [],
+  "clip": [],
+  "math": [],
+  "overflow": 0,
+  "errs": []
+ },
+ "390-16": {
+  "tex": [],
+  "bad": [],
+  "split": [],
+  "mono": [],
+  "clip": [],
+  "math": [],
+  "overflow": 0,
+  "errs": []
+ }
+}

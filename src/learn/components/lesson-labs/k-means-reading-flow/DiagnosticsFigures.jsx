@@ -17,8 +17,8 @@ function RecordedChart({log,selected}) {
 export function RecordedDiagnostics() {
   const [axis,setAxis]=useState('log'),[k,setK]=useState(2),record=faithfulDiagnostics[k-1];
   return <Local id="D40" question="What changes when the axis changes but the recorded errors do not?" controls={<><Select label="Inertia axis" value={axis} onChange={setAxis} options={['linear','log']}/><Numeric label="Inspected k" value={k} onChange={setK} min={1} max={8}/></>} reset={()=>{setAxis('log');setK(2);}}
-    readout={<>k={k} keeps its five recorded errors {vector(record.inertias)}. {record.medianSilhouette===null?'One group makes silhouette undefined; null is not zero.':`The recorded median of five run-mean silhouettes is ${number(record.medianSilhouette)}; individual run scores were not saved.`} An axis edit performs no new fit.</>}>
-    <RecordedChart log={axis==='log'} selected={k}/><Table caption="All forty recorded starts and seven summary scores" headers={['k','seed 0','seed 1','seed 2','seed 3','seed 4','median run-mean silhouette']} rows={faithfulDiagnostics.map(row=>[row.k,...row.inertias,row.medianSilhouette??'undefined for k=1'])} highlight={k-1}/>
+    readout={<>k={k} keeps its five recorded errors {vector(record.inertias)}. {record.medianSilhouette===null?'One group makes silhouette not defined; a missing score is not zero.':`The recorded median of five run-mean silhouettes is ${number(record.medianSilhouette)}; individual run scores were not saved.`} An axis edit performs no new fit.</>}>
+    <RecordedChart log={axis==='log'} selected={k}/><Table caption="All forty recorded starts and seven summary scores" headers={['k','seed 0','seed 1','seed 2','seed 3','seed 4','median run-mean silhouette']} rows={faithfulDiagnostics.map(row=>[row.k,...row.inertias,row.medianSilhouette??'not defined for k=1'])} highlight={k-1}/>
     <Bars title="Separate silhouette score axis" signed rows={faithfulDiagnostics.filter(row=>row.medianSilhouette!==null).map(row=>({label:`k ${row.k} median of run means`,value:row.medianSilhouette}))}/>
   </Local>;
 }
@@ -28,12 +28,12 @@ export function SilhouetteMembers() {
   const labels=fixture==='misassigned'?[0,1,0,1]:fixture==='singleton'?[0,0,0,1]:[0,0,1,1];
   const scores=silhouetteRows(points,labels),row=scores[selected];
   return <Local id="D41" question="Which member edges enter one silhouette score?" controls={<><Select label="Membership case" value={fixture} onChange={setFixture} options={['separated','misassigned','singleton','coincident']}/><Numeric label="Selected point ID" value={selected} onChange={setSelected} min={0} max={3}/></>} reset={()=>{setFixture('separated');setSelected(1);}}
-    readout={<>P{selected} has own average a={number(row.a)}, nearest other-group average b={number(row.b)} and silhouette {number(row.score)}. {row.own.length?'The own denominator excludes the selected row.':'A singleton uses score zero by convention.'} Coincident a=b=0 also uses zero; invalid whole-label counts remain undefined.</>}>
+    readout={<>P{selected} has own average a={number(row.a)}, nearest other-group average b={number(row.b)} and silhouette {number(row.score)}. {row.own.length?'The own denominator excludes the selected row.':'A singleton uses score zero by convention.'} Coincident a=b=0 also uses zero; invalid whole-label counts remain not defined.</>}>
     <Plot points={points} labels={labels} selected={selected} title="All edges actually used by the selected point" edges={[...row.own.map(id=>({a:points[selected],b:points[id],color:'#8ab6ee',strong:true})),...row.other.map(id=>({a:points[selected],b:points[id],color:'#efa0b4',strong:true}))]}/>
     <ArrayRow label="own member IDs (self excluded)" values={row.own.map(id=>`P${id}`)}/><ArrayRow label="nearest other-group member IDs" values={row.other.map(id=>`P${id}`)}/><Arrow label="average each member set before comparing"/>
     <Bars title="Every point score on its signed scale" signed rows={scores.map((score,i)=>({label:`P${i}`,value:score.score,color:palette[labels[i]]}))}/>
     <Table caption="Whole-score domain versus point conventions" headers={['case','whole score']} rows={[
-      ['one group','undefined'],['one group for each row','undefined'],['singleton inside a valid partition','point score 0'],['zero denominator inside a valid partition','point score 0'],
+      ['one group','not defined'],['one group for each row','not defined'],['singleton inside a valid partition','point score 0'],['zero denominator inside a valid partition','point score 0'],
     ]}/>
   </Local>;
 }
@@ -44,7 +44,7 @@ export function PairRelations() {
     <Table caption="Same objects, two nominal label columns" headers={['ID','A label','B label']} rows={a.map((label,i)=>[`P${i}`,label,b[i]])}/><Arrow label="each unordered object pair → two same/different cells"/>
     <Table caption="All six pair relations" headers={['pair','A relation','B relation','agreement']} rows={result.pairs.map(pair=>[`P${pair.a}–P${pair.b}`,pair.left?'same':'different',pair.right?'same':'different',pair.left===pair.right?'yes':'no'])}/>
     <Table caption="Contingency counts; row IDs are the counted objects" headers={['A / B',...result.rightIds.map(String)]} rows={result.cells.map((cells,i)=>[result.leftIds[i],...cells])}/>
-    <ArrayRow label="ARI pair operands" values={[`TP=${result.tp}`,`A same=${result.a}`,`B same=${result.b}`,`expected=${number(result.expected)}`]}/><Scalar label="Adjusted Rand" value={result.ari}/>
+    <ArrayRow label="ARI pair operands" values={[`TP = ${result.tp}`,`A same = ${result.a}`,`B same = ${result.b}`,`expected = ${number(result.expected)}`]}/><Scalar label="Adjusted Rand" value={result.ari}/>
   </Local>;
 }
 export function SharedProbes() {

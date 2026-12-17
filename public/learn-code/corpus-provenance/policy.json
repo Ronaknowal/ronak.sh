@@ -1,0 +1,14 @@
+{
+  "policy_id": "lantern-corpus-policy",
+  "version": "1",
+  "purpose": "Example inclusion policy for the small corpus in this lesson. It records an engineering decision rule, not a legal opinion; a real project writes its rule with qualified legal review for its jurisdiction.",
+  "include_terms": ["gutenberg-header-statement", "created-for-lesson", "MIT", "BSD-3-Clause", "Apache-2.0"],
+  "review_terms": ["MPL-2.0"],
+  "when_no_terms_found": "exclude",
+  "when_only_a_licence_family_is_declared": "read the licence file; use its stated name if the file names one, otherwise review",
+  "keep_notices_for": ["MIT", "BSD-3-Clause", "Apache-2.0"],
+  "sensitive_fields": ["email", "phone"],
+  "dedup_keep_rule": "earliest",
+  "chunk_words": 24,
+  "shards": 3
+}

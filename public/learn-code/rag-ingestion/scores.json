@@ -1,0 +1,564 @@
+{
+ "users": {
+  "dana": [
+   "contractors"
+  ],
+  "sam": [
+   "staff",
+   "engineering"
+  ],
+  "priya": [
+   "staff",
+   "hr",
+   "managers"
+  ]
+ },
+ "chunks": [
+  {
+   "key": "f98d1a081d",
+   "doc": "policies/travel",
+   "heading": "Booking",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "1821a5d748",
+   "doc": "policies/travel",
+   "heading": "Hotels",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "28b145edab",
+   "doc": "policies/travel",
+   "heading": "Meals",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "5231059c61",
+   "doc": "policies/travel",
+   "heading": "Approval",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "0c25088294",
+   "doc": "policies/travel",
+   "heading": "Rail first",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "4a1bf62ac7",
+   "doc": "policies/expenses",
+   "heading": "Deadline",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "bd962437d1",
+   "doc": "policies/expenses",
+   "heading": "Receipts",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "9ba0187364",
+   "doc": "policies/expenses",
+   "heading": "Contractors",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "7bbfa355eb",
+   "doc": "engineering/incident-runbook",
+   "heading": "Who to call",
+   "acl": [
+    "engineering"
+   ]
+  },
+  {
+   "key": "501b2ced0c",
+   "doc": "engineering/incident-runbook",
+   "heading": "First steps",
+   "acl": [
+    "engineering"
+   ]
+  },
+  {
+   "key": "18b44a944f",
+   "doc": "engineering/incident-runbook",
+   "heading": "Reporting",
+   "acl": [
+    "engineering"
+   ]
+  },
+  {
+   "key": "786266902f",
+   "doc": "engineering/on-call-rota",
+   "heading": "Handover",
+   "acl": [
+    "engineering"
+   ]
+  },
+  {
+   "key": "9dea435747",
+   "doc": "engineering/on-call-rota",
+   "heading": "Pay",
+   "acl": [
+    "engineering"
+   ]
+  },
+  {
+   "key": "570fa4d6d4",
+   "doc": "engineering/on-call-rota",
+   "heading": "Swaps",
+   "acl": [
+    "engineering"
+   ]
+  },
+  {
+   "key": "8832e47849",
+   "doc": "hr/salary-bands",
+   "heading": "Bands",
+   "acl": [
+    "hr",
+    "managers"
+   ]
+  },
+  {
+   "key": "62994dc434",
+   "doc": "hr/salary-bands",
+   "heading": "Reviews",
+   "acl": [
+    "hr",
+    "managers"
+   ]
+  },
+  {
+   "key": "e5fa520028",
+   "doc": "hr/parental-leave",
+   "heading": "How much leave",
+   "acl": [
+    "staff"
+   ]
+  },
+  {
+   "key": "e43b473ba7",
+   "doc": "hr/parental-leave",
+   "heading": "Applying",
+   "acl": [
+    "staff"
+   ]
+  },
+  {
+   "key": "358f864b44",
+   "doc": "it/laptop-vpn",
+   "heading": "VPN",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "011d14939a",
+   "doc": "it/laptop-vpn",
+   "heading": "Lost or stolen laptops",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "8e0f306e89",
+   "doc": "office/building-access",
+   "heading": "Hours",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "cb29f04013",
+   "doc": "office/building-access",
+   "heading": "Visitors",
+   "acl": [
+    "contractors",
+    "staff"
+   ]
+  },
+  {
+   "key": "aef85be3af",
+   "doc": "hr/restructure-draft",
+   "heading": "Proposal",
+   "acl": [
+    "managers"
+   ]
+  },
+  {
+   "key": "fa4d670999",
+   "doc": "hr/restructure-draft",
+   "heading": "Status",
+   "acl": [
+    "managers"
+   ]
+  },
+  {
+   "key": "38c6cc2a70",
+   "doc": "hr/contractor-onboarding",
+   "heading": "First day",
+   "acl": [
+    "contractors",
+    "hr"
+   ]
+  },
+  {
+   "key": "d819583134",
+   "doc": "hr/contractor-onboarding",
+   "heading": "Invoices",
+   "acl": [
+    "contractors",
+    "hr"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "text": "What is the daily meal allowance on a business trip?",
+   "scores": [
+    0.4049,
+    0.3653,
+    0.7307,
+    0.214,
+    0.2301,
+    0.1032,
+    0.2794,
+    0.1877,
+    -0.0475,
+    0.042,
+    -0.0023,
+    0.1844,
+    0.2513,
+    -0.0227,
+    0.1593,
+    0.1451,
+    0.1355,
+    0.0836,
+    0.1474,
+    0.0276,
+    0.1798,
+    0.1905,
+    0.0209,
+    0.0317,
+    0.2536,
+    0.2839
+   ]
+  },
+  {
+   "id": "q2",
+   "text": "How much can I spend on a hotel in Paris?",
+   "scores": [
+    0.2132,
+    0.6603,
+    0.4766,
+    0.1969,
+    0.1184,
+    0.0218,
+    0.2279,
+    0.0604,
+    -0.0711,
+    -0.0386,
+    -0.073,
+    0.0384,
+    0.2263,
+    -0.0668,
+    0.2102,
+    0.1093,
+    0.0514,
+    -0.0044,
+    0.0141,
+    0.0063,
+    0.0618,
+    0.1181,
+    -0.059,
+    0.0061,
+    0.0311,
+    0.0877
+   ]
+  },
+  {
+   "id": "q3",
+   "text": "Who do I call about a security incident at night?",
+   "scores": [
+    -0.0406,
+    0.1546,
+    -0.0102,
+    0.0528,
+    0.0395,
+    0.091,
+    0.1296,
+    0.0914,
+    0.6077,
+    0.4172,
+    0.5014,
+    0.2577,
+    0.1667,
+    0.1667,
+    -0.0119,
+    -0.0162,
+    -0.0603,
+    0.0179,
+    0.1899,
+    0.3719,
+    0.1922,
+    0.1906,
+    0.0402,
+    0.0684,
+    0.1954,
+    0.0301
+   ]
+  },
+  {
+   "id": "q4",
+   "text": "What is the salary range for a senior engineer?",
+   "scores": [
+    0.055,
+    0.1284,
+    0.1467,
+    -0.0116,
+    0.0069,
+    -0.0421,
+    0.0491,
+    0.0459,
+    -0.0393,
+    -0.0809,
+    -0.0563,
+    -0.016,
+    0.1702,
+    -0.0336,
+    0.6739,
+    0.2525,
+    0.0959,
+    0.0962,
+    0.0191,
+    -0.1081,
+    -0.0019,
+    -0.0001,
+    0.241,
+    0.0866,
+    0.0562,
+    0.0627
+   ]
+  },
+  {
+   "id": "q5",
+   "text": "How many weeks of leave does a partner get after a birth?",
+   "scores": [
+    0.1021,
+    0.0195,
+    0.0804,
+    0.043,
+    0.1108,
+    0.0523,
+    0.0365,
+    0.087,
+    -0.0779,
+    -0.0481,
+    0.0222,
+    0.153,
+    0.1541,
+    0.131,
+    0.0158,
+    0.1428,
+    0.722,
+    0.4689,
+    0.0031,
+    0.0583,
+    0.0753,
+    0.0189,
+    0.0646,
+    0.1467,
+    0.0982,
+    0.2188
+   ]
+  },
+  {
+   "id": "q6",
+   "text": "I lost my laptop. What should I do?",
+   "scores": [
+    0.0435,
+    0.0065,
+    -0.0018,
+    0.0023,
+    -0.0127,
+    0.0937,
+    0.1171,
+    0.0268,
+    0.1689,
+    0.3413,
+    0.1514,
+    -0.0009,
+    -0.0143,
+    0.0628,
+    -0.009,
+    -0.0523,
+    -0.0678,
+    -0.0063,
+    0.2128,
+    0.4843,
+    0.0119,
+    -0.0447,
+    -0.0167,
+    -0.0483,
+    0.1756,
+    0.0197
+   ]
+  },
+  {
+   "id": "q7",
+   "text": "How much extra pay do I get for a week on call?",
+   "scores": [
+    0.1106,
+    0.2,
+    0.1893,
+    -0.0555,
+    0.0772,
+    0.0755,
+    0.1767,
+    0.1603,
+    0.228,
+    -0.0464,
+    -0.0006,
+    0.4821,
+    0.6123,
+    0.2207,
+    0.1526,
+    0.2507,
+    0.1653,
+    0.0625,
+    0.1179,
+    0.0236,
+    0.1877,
+    0.0744,
+    -0.0137,
+    0.0208,
+    0.1995,
+    0.3133
+   ]
+  },
+  {
+   "id": "q8",
+   "text": "Is the QA team going to be merged into another team?",
+   "scores": [
+    -0.0709,
+    -0.0664,
+    -0.0488,
+    -0.0145,
+    -0.0871,
+    0.0265,
+    -0.0392,
+    0.0815,
+    -0.0104,
+    -0.006,
+    -0.002,
+    0.1231,
+    0.0964,
+    0.177,
+    0.155,
+    0.122,
+    -0.066,
+    -0.0326,
+    -0.0042,
+    -0.0061,
+    -0.0046,
+    -0.0444,
+    0.7083,
+    0.4218,
+    0.0301,
+    0.0125
+   ]
+  },
+  {
+   "id": "q9",
+   "text": "How long do I have to submit an expense claim?",
+   "scores": [
+    0.1863,
+    0.1131,
+    0.0861,
+    0.1179,
+    0.1367,
+    0.8439,
+    0.4947,
+    0.4284,
+    0.0828,
+    0.0177,
+    0.2947,
+    0.0199,
+    0.0726,
+    0.051,
+    -0.0198,
+    0.139,
+    0.1424,
+    0.2989,
+    -0.024,
+    0.1539,
+    0.1117,
+    -0.0741,
+    -0.0279,
+    0.0564,
+    0.0934,
+    0.3777
+   ]
+  },
+  {
+   "id": "q10",
+   "text": "When do contractors send their invoices?",
+   "scores": [
+    0.1557,
+    0.0302,
+    -0.0195,
+    0.1233,
+    0.0625,
+    0.3314,
+    0.3349,
+    0.5205,
+    0.1556,
+    -0.0663,
+    0.1731,
+    0.2939,
+    0.2278,
+    0.1818,
+    0.0905,
+    0.2337,
+    0.1736,
+    0.1381,
+    0.1115,
+    0.0764,
+    0.1858,
+    0.0546,
+    0.1279,
+    0.1667,
+    0.3423,
+    0.7433
+   ]
+  }
+ ]
+}

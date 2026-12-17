@@ -101,3 +101,12 @@
   .decision-lesson .dt-svg .dt-small,
   .decision-lesson .dt-axes text { font-size: 14.5px; }
 }
+/* Broad drawings (viewBox wider than 420 units, up to 460) shrink to about three quarters in a 390 px
+   column with 32 px text; their small labels need one more step to stay at 12 CSS px or larger. */
+@container (max-width: 400px) {
+  .decision-lesson .dt-svg--broad .dt-small,
+  .decision-lesson .dt-svg--broad .dt-axes text { font-size: 16px; }
+}
+
+/* Inline code moves to the next line whole; it splits only where it is wider than the line. */
+.decision-lesson :is(p, li) code { overflow-wrap: break-word; word-break: normal; }

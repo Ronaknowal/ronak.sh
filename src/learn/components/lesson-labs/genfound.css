@@ -1,0 +1,49 @@
+/* Generative Modelling: Density, Likelihood & Sampling — drawings and labs in the reading flow. */
+.gf-flow .gf-figure { margin: 2rem 0 2.4rem; min-width: 0; container-type: inline-size; }
+.gf-flow .gf-figure figcaption { color: #bfc2cf; line-height: 1.65; margin-top: 0.9em; font-size: 0.95em; }
+.gf-flow .gf-drawing-box { width: 100%; min-width: 0; }
+.gf-flow .gf-drawing { display: block; width: 100%; height: auto; margin-inline: auto; fill: #e4e7ef; overflow: visible; }
+.gf-flow .gf-drawing text {
+  font: 14px system-ui, sans-serif;
+  paint-order: stroke fill;
+  stroke: #121318;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.gf-flow .gf-drawing text.gf-strong { font-weight: 600; }
+.gf-flow .gf-drawing text.gf-italic { font-style: italic; font-family: "Times New Roman", Georgia, serif; font-size: 16px; }
+
+.gf-flow .gf-table { max-width: 100%; min-width: 0; margin: 0.75em 0; }
+.gf-flow .gf-table table { border-collapse: collapse; font-variant-numeric: tabular-nums; max-width: 100%; }
+.gf-flow .gf-table td, .gf-flow .gf-table th { padding: 0.45em 0.65em; border-bottom: 1px solid #515564; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+.gf-flow .gf-table thead th { color: #bfc2cf; font-weight: 500; }
+.gf-flow .gf-cards { list-style: none; margin: 0.5em 0; padding: 0; display: grid; gap: 0.6em; }
+.gf-flow .gf-cards li { border-top: 1px solid #515564; padding-top: 0.35em; }
+.gf-flow .gf-cards dl { margin: 0; display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+.gf-flow .gf-cards dt { display: inline; color: #bfc2cf; font-size: max(0.82em, 12px); margin-right: 0.3em; }
+.gf-flow .gf-cards dd { display: inline; margin: 0; }
+
+.gf-flow .gf-math { max-width: 100%; }
+.gf-flow .flow-controls .flow-slider input[type='range'] { width: min(14em, 100%); }
+.gf-flow .flow-controls .flow-slider { flex: 1 1 11em; min-width: min(11em, 100%); }
+.gf-flow .gf-practice { border-top: 1px solid #3b3e48; padding-top: 0.5em; margin-top: 1.5em; }
+.gf-flow .gf-practice details { margin: 0.6em 0; }
+.gf-flow .gf-practice summary { cursor: pointer; color: #f0cd7c; }
+.gf-flow pre { max-width: 100%; }
+.gf-flow .gf-key { display: flex; flex-wrap: wrap; gap: 0.3em 1.1em; color: #bfc2cf; font-size: 0.9em; margin: 0.6em 0 0; }
+.gf-flow .gf-key span { display: inline-flex; align-items: center; gap: 0.4em; }
+.gf-flow .gf-key i { display: inline-block; width: 0.9em; height: 0.9em; border-radius: 50%; flex: none; }
+.gf-flow .gf-key i.gf-key-bar { border-radius: 1px; height: 0.35em; width: 1.2em; }
+.gf-flow .gf-key i.gf-key-dash { border-radius: 0; height: 0; width: 1.4em; border-top: 2px dashed currentColor; background: transparent; }
+.gf-flow .gf-key i.gf-key-tick { border-radius: 0; width: 2px; height: 0.95em; }
+.gf-flow .gf-key i.gf-key-ring { background: transparent; border: 2px solid currentColor; }
+
+/* Inline code breaks only after . _ : / - */
+.gf-flow code { overflow-wrap: normal; word-break: normal; }
+.gf-flow .gf-nowrap { white-space: nowrap; }
+.gf-flow .flow-readout { overflow-wrap: normal; }
+
+/* Display maths in this lesson at the reading size, so short formulas fit an 11em column. */
+.gf-flow .gf-math .katex-display > .katex { font-size: 1.04em; }
+.gf-flow .gf-select { display: grid; gap: 0.3rem; flex: 1 1 100%; color: #b9b9b9; font-size: 0.9rem; }
+.gf-flow .gf-select select { width: min(18em, 100%); }

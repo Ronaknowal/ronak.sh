@@ -1,5 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
+import './lessons.css';
 import './monte-carlo-reading-flow.css';
+import { useTableFit } from './useTableFit.js';
 
 export const mcNumber = (value, precision = 6) => {
   if (value === null || value === undefined || Number.isNaN(value)) return 'undefined';
@@ -59,17 +61,31 @@ export function McScene({ label, width = 640, height = 300, compactWidth, compac
   </div>;
 }
 
-// Exact values are the drawing's text equivalent, kept in a closed disclosure.
+// Plain text of a header: the label each value carries when a table stacks.
+export const mcText = node => node == null || typeof node === 'boolean' ? '' : typeof node === 'string' || typeof node === 'number' ? String(node) : Array.isArray(node) ? node.map(mcText).join('') : mcText(node.props?.children);
+
+// Exact values are the drawing's text equivalent, kept in a closed disclosure. The table uses the
+// shared reflow (lessons.css, useTableFit): where it does not fit its column it shows one labelled
+// block per row instead of scrolling sideways.
 export function McTable({ label, columns, rows }) {
-  return <details className="mc-table"><summary>{label}</summary><div className="mc-table-region" role="region" aria-label={label} tabIndex={0}>
+  const wrap = useRef(null);
+  const labels = columns.map(column => mcText(column));
+  useTableFit(wrap, columns.length, rows);
+  return <details className="mc-table"><summary>{label}</summary><div ref={wrap} className="mc-table-region lesson-table-wrap lesson-table-wrap--reflow" data-stack="" data-long={rows.length > 12 ? '' : undefined} role="region" aria-label={label} tabIndex={0}>
     <table><thead><tr>{columns.map((column, index) => <th scope="col" key={index}>{column}</th>)}</tr></thead>
-      <tbody>{rows.map((row, index) => <tr key={index}>{row.map((value, column) => column === 0 ? <th scope="row" key={column}>{value}</th> : <td key={column}>{value}</td>)}</tr>)}</tbody>
+      <tbody>{rows.map((row, index) => <tr key={index}>{row.map((value, column) => column === 0 ? <th scope="row" data-label={labels[column]} key={column}>{value}</th> : <td data-label={labels[column]} key={column}>{value}</td>)}</tr>)}</tbody>
     </table>
   </div></details>;
 }
-export function McLabel({ x, y, anchor = 'start', colour = '#ddd', size, children }) {
+// plate: a label placed among plotted lines sits on a plate in the page colour, so the lines stop at
+// the label instead of running through it (width from the monospace advance, 0.6 em at 16 px or size).
+export function McLabel({ x, y, anchor = 'start', colour = '#ddd', size, plate = false, children }) {
   const style = { ...(size ? { fontSize: `${size}px` } : {}), ...(colour === '#111' ? { stroke: 'none' } : {}) };
-  return <text x={x} y={y} textAnchor={anchor} fill={colour} className="mc-label" style={style}>{children}</text>;
+  const text = <text x={x} y={y} textAnchor={anchor} fill={colour} className="mc-label" style={style}>{children}</text>;
+  if (!plate) return text;
+  const em = size || 16, width = mcText(children).length * 0.6 * em + 6;
+  const left = anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width + 3 : x - 3;
+  return <g><rect x={left} y={y - em * 0.95} width={width} height={em * 1.3} fill="#050505" />{text}</g>;
 }
 export function McArrow({ x1, y1, x2, y2, colour = '#ddd', dashed = false, width = 2 }) {
   const angle = Math.atan2(y2 - y1, x2 - x1);

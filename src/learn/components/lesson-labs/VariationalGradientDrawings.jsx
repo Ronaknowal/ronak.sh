@@ -3,11 +3,21 @@ import { normalPdf, normalCdf, range } from '../../data/variational-reading-mode
 import { VPlot, VScene, VResponsive, VLabel, VArrow, VTable, VBars, vf, vc } from './VariationalReadingPrimitives.jsx';
 import { DensityShapes } from './VariationalFoundationDrawings.jsx';
 
+// The part of segment p–q inside the plotted window m₁∈[−3,4], m₂∈[−3,3], so the line never runs past the axes.
+function inPlane(p, q) {
+  let lo=0, hi=1; const d=[q[0]-p[0], q[1]-p[1]];
+  for (const [k, min, max] of [[0,-3,4],[1,-3,3]]) {
+    if (Math.abs(d[k])<1e-12) { if (p[k]<min||p[k]>max) return []; continue; }
+    const a=(min-p[k])/d[k], b=(max-p[k])/d[k];
+    lo=Math.max(lo,Math.min(a,b)); hi=Math.min(hi,Math.max(a,b));
+  }
+  return lo<hi ? [lo,hi].map(t=>[p[0]+t*d[0], p[1]+t*d[1]]) : [];
+}
 export function CaviShape({ result, controls = null }) {
   const last=result.rows.at(-1);
   return <><VPlot label="Ordered individual factor updates on the mean-settings plane" xDomain={[-3,4]} yDomain={[-3,3]} xLabel="m₁, first variational mean" yLabel="m₂, second variational mean" equal height={620} series={[{name:'ordered update path',points:result.rows.map(r=>r.mean),dots:true},{name:'target mean (1,−1)',points:[result.targetMean],connect:false,dots:true,colour:vc[1]},{name:'target radius-one contour',points:covarianceEllipse(result.target,result.targetMean),colour:vc[1]}]}>{({x,y})=>{const rho=result.target[0][1];return <g>
-      <polyline points={[-3,3].map(b=>`${x(1+rho*(b+1))},${y(b)}`).join(' ')} fill="none" stroke={vc[2]} strokeWidth={1.5} strokeDasharray="2 4"/>
-      <polyline points={[-3,4].map(a=>`${x(a)},${y(-1+rho*(a-1))}`).join(' ')} fill="none" stroke={vc[2]} strokeWidth={1.5} strokeDasharray="2 4"/>
+      <polyline points={inPlane([1+rho*(-3+1),-3],[1+rho*(3+1),3]).map(([a,b])=>`${x(a)},${y(b)}`).join(' ')} fill="none" stroke={vc[2]} strokeWidth={1.5} strokeDasharray="2 4"/>
+      <polyline points={inPlane([-3,-1+rho*(-3-1)],[4,-1+rho*(4-1)]).map(([a,b])=>`${x(a)},${y(b)}`).join(' ')} fill="none" stroke={vc[2]} strokeWidth={1.5} strokeDasharray="2 4"/>
     </g>;}}</VPlot><p className="vi-axis-label">Dotted pale lines: where factor one lands, m₁=1+ρ(m₂+1), and where factor two lands, m₂=−1+ρ(m₁−1).</p>{controls}
     <DensityShapes label="Current whole independent factors" curves={[{name:'q₁',mean:last.mean[0],variance:result.variance},{name:'q₂',mean:last.mean[1],variance:result.variance}]} xDomain={[-5,5]} yDomain={[0,1.3]}/>
     <VTable tall label="Every individual update, including initial state" columns={['Update','Changed factor','m₁','m₂','Total KL','Family KL','Optimization gap']} rows={result.rows.map(r=>[r.step,r.updated===null ? 'initial' : r.updated+1,...r.mean.map(value=>vf(value)),vf(r.kl),vf(r.familyGap),vf(r.optimizationGap)])} />
@@ -43,18 +53,18 @@ function ReparamDrawing({ score=false }) {
       {[-3,0,3].map(v=><VLabel key={v} x={xe(v)} y={ye+22} anchor={v<0 ? 'start' : v>0 ? 'end' : 'middle'}>{vf(v)}</VLabel>)}
       <circle cx={xe(e)} cy={ye} r={6} fill={vc[0]}/><VLabel x={xe(e)-10} y={ye-10} anchor="end" colour={vc[0]} halo>ε = 1.5</VLabel>
       <VArrow x1={xe(e)} y1={ye+8} x2={xt(theta)} y2={yt-8} colour={vc[0]}/>
-      <VLabel x={Math.min(xe(e),xt(theta))-12} y={(ye+yt)/2-10} anchor="end" colour={vc[0]} halo>θ = m + sε</VLabel>
+      <VLabel x={Math.min(xe(e),xt(theta))-12} y={(ye+yt)/2-28} anchor="end" colour={vc[0]} halo>θ = m + sε</VLabel>
       <polyline points={curve([-4,4],v=>normalPdf(v,tm,ts*ts),xt,yt)} fill="none" stroke={vc[1]} strokeWidth={2} strokeDasharray="7 4"/>
       <polyline points={curve([-4,4],v=>normalPdf(v,m,s*s),xt,yt)} fill="none" stroke={vc[0]} strokeWidth={2}/>
       {score && <polyline points={curve([-4,4],v=>normalPdf(v,m+.6,s*s),xt,yt)} fill="none" stroke={vc[0]} strokeWidth={1.5} strokeDasharray="3 4" opacity={.8}/>}
-      <VLabel x={xt(tm)} y={yt-k*normalPdf(tm,tm,ts*ts)-10} anchor="middle" colour={vc[1]} halo>target N(1.5, .7²)</VLabel>
+      <VLabel x={xt(tm)} y={yt-k*normalPdf(tm,tm,ts*ts)-10} anchor="end" colour={vc[1]} halo>target N(1.5, .7²)</VLabel>
       <VLabel x={L} y={262} colour={vc[0]} halo>q = N(0, 1.2²)</VLabel>
       <line x1={xt(-4)} x2={xt(4)} y1={yt} y2={yt} stroke="#888"/>
       {[-4,4].map(v=><VLabel key={v} x={xt(v)} y={yt+22} anchor={v<0 ? 'start' : 'end'}>{vf(v)}</VLabel>)}
       <circle cx={xt(theta)} cy={yt} r={6} fill={vc[0]}/><VLabel x={xt(theta)} y={yt+44} anchor="middle" colour={vc[0]} halo>{score ? 'θ = 1.8, fixed' : 'θ = 1.8'}</VLabel>
       {score ? <>
         <line x1={xt(theta)} x2={xt(theta)} y1={yt-k*normalPdf(theta,m,s*s)} y2={yt-k*normalPdf(theta,m+.6,s*s)} stroke={vc[0]} strokeWidth={4}/>
-        <VLabel x={xt(theta)-12} y={yt-k*normalPdf(theta,m+.6,s*s)-4} anchor="end" colour={vc[0]} halo>q(θ) rises</VLabel>
+        <VLabel x={xt(theta)-12} y={yt+22} anchor="end" colour={vc[0]} halo>q(θ) rises</VLabel>
         <VLabel x={L} y={yt+80}>∂ log q(θ)/∂m = 1.25</VLabel>
         <VLabel x={L} y={yt+108}>∂ log q(θ)/∂ log s = 1.25</VLabel>
       </> : <>
@@ -63,7 +73,7 @@ function ReparamDrawing({ score=false }) {
         <VArrow x1={xt(theta)} y1={yt+102} x2={xt(theta+s*e)} y2={yt+102} colour={vc[0]}/>
         <VLabel x={L} y={yt+126} colour={vc[0]} halo>∂θ/∂ log s = sε = 1.8</VLabel>
         <VArrow x1={xt(theta)} y1={yt-14} x2={xt(theta)-42} y2={yt-14} colour={vc[1]}/>
-        <VLabel x={xt(theta)-50} y={yt-9} anchor="end" colour={vc[1]} halo>g(θ) ≈ −.61</VLabel>
+        <VLabel x={xt(theta)-50} y={yt+22} anchor="end" colour={vc[1]} halo>g(θ) ≈ −.61</VLabel>
       </>}
     </VScene>;
   }}</VResponsive>

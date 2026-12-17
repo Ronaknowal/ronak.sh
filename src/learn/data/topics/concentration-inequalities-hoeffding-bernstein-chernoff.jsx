@@ -1,9 +1,13 @@
-import { H2, H3, Prose } from '../../components/content';
+import { H2, H3, Prose as BaseProse } from '../../components/content';
 import { MathBlock } from '../../components/content/Math.jsx';
 import { Checkpoint, LessonIntro, LessonTable, Sources } from '../../components/lesson-labs/LessonElements';
 import { RunnableExample } from '../../components/lesson-labs/RunnableExample';
 import { SampleEventFigure, EventMembershipLab, MarkovCoverFigure, SquaredDeviationFigure, CantelliShiftFigure, ExponentialCoverFigure, IndependentProductFigure, LogObjectiveFigure, WitnessLab, CenteredRangesFigure, ExponentialChordFigure, TiltedLawFigure, CurvatureIntegralFigure, HoeffdingOptimizerFigure, SampleBudgetFigure, BudgetLab, UnequalOutcomeFigure, WeightedRangeFigure, BernsteinMomentFigure, BernsteinRegimeFigure, BennettEnvelopeFigure, VarianceRadiusLab, QuadraticRootFigure, RareUnseenOutcomeFigure, PairwiseVarianceFigure, ReflectedEmpiricalTailsFigure, EmpiricalRadiusLab, RelativeCountFigure, MeanOnlyChernoffFigure, BinomialKlFigure, TailComparisonLab, TailBoundaryFigure, SamplingMechanismsFigure, SamplingLawLab, ConvexComparisonFigure, IrisFrameFigure, IrisSamplingLab, FailureUnionFigure, FamilyAllocationLab, TelescopingBudgetsFigure, TimeUnionLab, ConditionalIncrementFigure, FirstCrossingFigure, GaussianMixtureFigure, MixtureMonitoringLab, GuaranteeScopeFigure, DistributionBudgetFigure } from '../../components/lesson-labs/ConcentrationInequalityFlow.jsx';
 import { concentrationPreparedExamples as concentrationInequalityExamples } from '../concentration-reading-flow-examples.js';
+import { withSoftBreaks } from '../../components/lesson-labs/LessonTextBreaks.jsx';
+
+// Long unspaced formulas and code runs get break points at operators and punctuation (copy unchanged).
+const Prose = ({ children, ...props }) => <BaseProse {...props}>{withSoftBreaks(children)}</BaseProse>;
 function ConcentrationExercise({
   prompt,
   hint,

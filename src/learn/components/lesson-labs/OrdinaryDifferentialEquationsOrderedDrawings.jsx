@@ -16,11 +16,11 @@ export function TwoTimeBasis() {
       xDomain={[-.2, 2.2]} yDomain={[-.2, 2.2]} height={640}
       xLabel="first coordinate" yLabel="second coordinate"
       series={times.map((time, index) => ({ points: square([[1, shear(time)], [0, 1]]), colour: [colour.input, colour.second, colour.state][index] }))}>
-      {({ x, y, left, right, top, bottom }) => {
+      {({ x, y, left, right, top, bottom, labelScale }) => {
         const identities = [colour.input, colour.second, colour.state];
         const labels = odePlaceLabels(times.map((time, index) => ({ point: [x(shear(time)), y(1)], from: [x(0), y(0)],
           text: `U(${f(time)})e₂`, colour: identities[index] })), { left: left + 4, right, top: top - 2, bottom: bottom - 4 }, { obstacles: times.flatMap(time => [
-          ...odeSegments(square([[1, shear(time)], [0, 1]]).map(([a, b]) => [x(a), y(b)])), [x(0), y(0), x(shear(time)), y(1)]]) });
+          ...odeSegments(square([[1, shear(time)], [0, 1]]).map(([a, b]) => [x(a), y(b)])), [x(0), y(0), x(shear(time)), y(1)]]), scale: labelScale });
         return <>
           {times.map((time, index) => <OdeArrow key={time} x1={x(0)} y1={y(0)} x2={x(shear(time))} y2={y(1)} colour={identities[index]} />)}
           <OdePlacedLabels labels={labels} />
@@ -51,7 +51,7 @@ function OrderDrawing({ horizontal = 1, vertical = 1, selected = 'upper', bases 
       xLabel="state x₁" yLabel="state x₂" references={[{ value: 0 }, { axis: 'x', value: 0 }]}
       series={paths.map((path, index) => ({ points: [result.initial, path.intermediate, path.final],
         colour: identities[index], dashed: (selected === 'upper' ? 0 : 1) !== index, dots: true }))}>
-      {({ x, y, left, right, top, bottom }) => {
+      {({ x, y, left, right, top, bottom, labelScale }) => {
         const point = vector => `(${vector.map(value => f(value, 3)).join(', ')})`;
         const items = [{ point: result.initial, from: [0, 0], text: `start ${point(result.initial)}`, colour: '#eee' }];
         paths.forEach((path, index) => {
@@ -69,7 +69,7 @@ function OrderDrawing({ horizontal = 1, vertical = 1, selected = 'upper', bases 
           from: [x(item.from[0]), y(item.from[1])] })), { left: left + 4, right, top: top - 2, bottom: bottom - 4 }, { obstacles: [
           [x(-.4), y(0), x(extent), y(0)], [x(0), y(-.4), x(0), y(extent)],
           ...paths.flatMap(path => odeSegments([result.initial, path.intermediate, path.final].map(([a, b]) => [x(a), y(b)]))),
-        ] });
+        ], scale: labelScale });
         return <>
           {paths.map((path, index) => <g key={index}>
             <OdeArrow x1={x(result.initial[0])} y1={y(result.initial[1])} x2={x(path.intermediate[0])} y2={y(path.intermediate[1])} colour={identities[index]} />

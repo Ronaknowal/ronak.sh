@@ -1,0 +1,12 @@
+LangChain indexing API, source_id_key='source':
+  incremental S0: added 25, updated 0, skipped  0, deleted 0; embedded 25; records 25
+  incremental S1: added  2, updated 0, skipped 24, deleted 1; embedded  2; records 26
+  incremental S2: added  3, updated 0, skipped 21, deleted 3; embedded  3; records 26
+  incremental records still under hr/restructure-draft after S2: 2
+  full        S0: added 25, updated 0, skipped  0, deleted 0; embedded 25; records 25
+  full        S1: added  2, updated 0, skipped 24, deleted 1; embedded  2; records 26
+  full        S2: added  3, updated 0, skipped 21, deleted 5; embedded  3; records 24
+  full        records still under hr/restructure-draft after S2: 0
+
+FAISS IndexIDMap2: 24 vectors; remove_ids for the rota's 3 returned 3; 21 left
+FAISS search with an IDSelectorBatch of permitted ids matches the scratch 'filter first' top 3 in 30 of 30 user-question pairs

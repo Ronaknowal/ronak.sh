@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { attentionFixtures, attentionRow, basisChange, basisPresets, basisVectors, contractionOrders, contractionPresets, inspectContraction } from '../../data/einsum-models.js';
-import { Figure, Panels, Panel, Scene, Arrow, Matrix, TensorSlabs, TensorBlock, ContractionDrawing, ProductJoin, NumericTable, Plane, SignedAreas, ScaleOrder, OrderTree, ValueSpace, placeTags, around, segmentBoxes, X, f, pair, dot, mm, transpose, sum } from './EinsumDrawings';
+import { Figure, Panels, Panel, Scene, Arrow, Matrix, TensorSlabs, TensorBlock, ContractionDrawing, ProductJoin, NumericTable, Plane, SignedAreas, ScaleOrder, OrderTree, ValueSpace, placeTags, around, segmentBoxes, HARD, X, f, pair, dot, mm, transpose, sum } from './EinsumDrawings';
 function Lab({
   id,
   label,
@@ -210,8 +210,10 @@ function CoordinatePicture({
   const e0 = state.S.map(row => row[0]), e1 = state.S.map(row => row[1]);
   const tip = vector[0] * 2 - vector[1];
   const levels = functional ? levelLines([-4.5, 4.5], tip) : [];
-  const tags = [arrowTag([0, 0], vector, 'v', 'result'), arrowTag([0, 0], e0, 'e′₀', 'left'), arrowTag([0, 0], e1, 'e′₁', 'right'), arrowTag([0, 0], first, `${coefficient(state.coordinates[0])}·e′₀`, 'left', 'middle'), arrowTag(first, vector, `${coefficient(state.coordinates[1])}·e′₁`, 'right', 'middle')].filter(Boolean);
-  return <Plane label={functional ? 'Same physical vector with integer level lines of the functional' : 'Same physical vector assembled along the selected basis'} domain={[-4.5, 4.5]} legend={false} lines={[...levels.map(l => ({
+  const tags = [arrowTag([0, 0], vector, 'v', 'result'), arrowTag([0, 0], e0, 'e′₀', 'left'), arrowTag([0, 0], e1, 'e′₁', 'right'), ...(functional ? [] : [arrowTag([0, 0], first, `${coefficient(state.coordinates[0])}·e′₀`, 'left', 'middle'), arrowTag(first, vector, `${coefficient(state.coordinates[1])}·e′₁`, 'right', 'middle')])].filter(Boolean);
+  // With level lines the drawing is crowded, so the two dashed component steps are named in a key below it.
+  const key = functional && <div className="ef-vector-legend"><p className="ef-vector-key left dashed">Amber dashed step: {coefficient(state.coordinates[0])}·e′₀</p><p className="ef-vector-key right dashed">Cyan dashed step: {coefficient(state.coordinates[1])}·e′₁</p></div>;
+  return <><Plane label={functional ? 'Same physical vector with integer level lines of the functional' : 'Same physical vector assembled along the selected basis'} domain={[-4.5, 4.5]} legend={false} lines={[...levels.map(l => ({
     points: l.points,
     kind: l.kind
   })), ...(functional ? [{
@@ -237,9 +239,11 @@ function CoordinatePicture({
     kind: 'result'
   }]} overlay={(px, py, bounds) => {
     const levelTags = levels.filter(l => l.label).map(l => ({ text: l.label, at: l.at, className: l.kind === 'selected' ? 'left' : 'reference', candidates: l.at[1] >= 4.5 ? [[0, -6, 'middle'], [-14, -6, 'middle'], [14, -6, 'middle']] : [[6, 5, 'start'], [6, -8, 'start'], [6, 18, 'start']] }));
-    const placed = placeTags([...levelTags, ...tags], px, py, { ...bounds, reserved: [...bounds.reserved, [px(0) - 6, py(0) - 6, px(0) + 6, py(0) + 6], ...[[[0, 0], e0], [[0, 0], e1], [[0, 0], first], [first, vector], [[0, 0], vector]].flatMap(([from, to]) => segmentBoxes(from, to, px, py))] });
+    const placed = placeTags([...levelTags, ...tags], px, py, { ...bounds, reach: functional ? 40 : undefined, reserved: [...bounds.reserved, [px(0) - 6, py(0) - 6, px(0) + 6, py(0) + 6], ...[[[0, 0], e0], [[0, 0], e1], [[0, 0], first], [first, vector], [[0, 0], vector]].flatMap(([from, to]) => segmentBoxes(from, to, px, py, 3, HARD)),
+      // axes, level lines and the auxiliary path are strokes too: labels avoid them where they can
+      ...segmentBoxes([-4.5, 0], [4.5, 0], px, py, 2, HARD), ...segmentBoxes([0, -4.5], [0, 4.5], px, py, 2, HARD), ...levels.flatMap(l => l.kind === 'faint' ? segmentBoxes(l.points[0], l.points[1], px, py, 2, 1) : segmentBoxes(l.points[0], l.points[1], px, py, 10, HARD)), ...(functional ? [[[0, 0], [vector[0], 0]], [[vector[0], 0], vector]].flatMap(([from, to]) => segmentBoxes(from, to, px, py, 2, HARD)) : [])] });
     return <g>{placed.map((t, i) => <text key={i} className={'ef-tag ' + t.className} x={t.x} y={t.y} textAnchor={t.anchor}>{t.text}</text>)}</g>;
-  }} />;
+  }} />{key}</>;
 }
 function BasisLab({
   mode

@@ -1,0 +1,14 @@
+distance from the equilibrium sqrt(theta^2 + psi^2), starting at theta = 1, psi = 0
+rule           lr    after 10   after 100  after 1000
+simultaneous   0.1     1.0102     1.1125      2.4117
+simultaneous   0.5     1.2677     3.4907      5.1372
+alternating    0.1     0.9934     1.0038      0.9973
+alternating    0.5     1.1051     1.0993      0.9766
+
+alternating, lr 0.5: theta ranges over [-1.013, 1.013], psi over [-1.044, 1.044]
+theta changes sign 77 times in 1000 steps: the generator overshoots the data again and again
+
+alternating with k discriminator steps per generator step, lr 0.5, after 1000 steps
+k = 1: distance 0.9766, largest distance on the way 1.1089
+k = 3: distance 1.3383, largest distance on the way 1.8937
+k = 5: distance 1.0799, largest distance on the way 2.5003

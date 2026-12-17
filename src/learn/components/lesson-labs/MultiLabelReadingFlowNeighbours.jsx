@@ -105,7 +105,7 @@ export function PairMarginFigure() {
         <path d={`M377,${y} H437`} stroke={labels[column].color} fill="none" /><text x={451} y={y + 6}>{`s_${labels[column].id}`}={number(index ? 0 : margin)}</text>
         <text x={218} y={y + 73} style={{ fill: labels[column].color }}>∂hinge/∂{`W_${labels[column].id}`} = [{gradient.join(', ').replace(/-/g, '−')}]</text>
       </g>; })}
-      <path d="M558,135 H630 V175 M558,260 H682 V196 H651 M630,217 V299" stroke="#d3c1df" fill="none" />
+      {/* Score wires start right of the widest score label (s=−0.666667). */}<path d="M600,135 H630 V175 M600,260 H682 V196 H651 M630,217 V299" stroke="#d3c1df" fill="none" />
       <circle cx={630} cy={196} r={21} fill="#111114" stroke="#d3c1df" /><text x={630} y={202} textAnchor="middle">−</text><text x={412} y={237}>Δs={number(margin)}</text>
       <circle cx={630} cy={320} r={21} fill="#111114" stroke="#d3c1df" /><path d="M616,327 H628 L642,311" stroke="#d3c1df" fill="none" /><text x={591} y={361}>hinge</text>
       <path d="M609,320 H579 V188 H298 V173 M292,181 L298,173 L304,181" stroke={labels[state.relevant].color} fill="none" />

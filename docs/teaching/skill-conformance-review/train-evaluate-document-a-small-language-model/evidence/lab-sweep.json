@@ -1,0 +1,694 @@
+[
+ {
+  "tag": "390-32",
+  "lab": 0,
+  "combo": "0,0,0",
+  "readout": "Weights plus all three parts restored: every one of the 100 losses matches the uninterrupted run, the largest weight difference at update 1100 is 0 and the tune score is 2.5763 bits per byte, the same as without the interruption."
+ },
+ {
+  "tag": "390-32",
+  "lab": 0,
+  "combo": "0,0,1",
+  "readout": "Leaving out the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.026, and the tune score is 2.5897 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-32",
+  "lab": 0,
+  "combo": "0,1,0",
+  "readout": "Leaving out the step counter: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.025, and the tune score is 2.6754 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-32",
+  "lab": 0,
+  "combo": "0,1,1",
+  "readout": "Leaving out the step counter and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.036, and the tune score is 2.6758 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-32",
+  "lab": 0,
+  "combo": "1,0,0",
+  "readout": "Leaving out the optimizer moments: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.052, and the tune score is 2.5778 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-32",
+  "lab": 0,
+  "combo": "1,0,1",
+  "readout": "Leaving out the optimizer moments and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.051, and the tune score is 2.5913 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-32",
+  "lab": 0,
+  "combo": "1,1,0",
+  "readout": "Leaving out the optimizer moments and the step counter: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.078, and the tune score is 2.6747 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-32",
+  "lab": 0,
+  "combo": "1,1,1",
+  "readout": "Leaving out the optimizer moments and the step counter and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.077, and the tune score is 2.6761 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-32",
+  "lab": 1,
+  "combo": "0",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "390-32",
+  "lab": 1,
+  "combo": "1",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "390-32",
+  "lab": 1,
+  "combo": "2",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "390-32",
+  "stat": {
+   "overflow": 0,
+   "html": "32px"
+  },
+  "figSizes": [
+   {
+    "fig": "flow",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "stream",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "shapes",
+    "w": 350,
+    "min": "12.64"
+   },
+   {
+    "fig": "orders",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "curves",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "checkpoint",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "test-scores",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "unit-trap",
+    "w": 350,
+    "min": "12.15"
+   }
+  ],
+  "labs": [
+   {
+    "lab": "#slm-resume-lab",
+    "groups": [
+     2,
+     2,
+     2
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "states": 8,
+    "minSize": 12.152654474431818,
+    "maxGap": 620.78125,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "Weights plus all three parts restored: every one of the 100 losses matches the uninterrupted run, the largest weight difference at update 1100 is 0 and the tune score is 2.5763 bits per byte, the same as without the interruption."
+   },
+   {
+    "lab": "#slm-surprisal-lab",
+    "groups": [
+     3
+    ],
+    "initial": [
+     0
+    ],
+    "states": 3,
+    "minSize": 32,
+    "maxGap": 408.78125,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+   },
+   {
+    "lab": "#slm-artifact-lab",
+    "groups": [
+     8
+    ],
+    "initial": [
+     3
+    ],
+    "states": 8,
+    "minSize": 12.152777777777777,
+    "maxGap": 728.75,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "Losing optimizer moments breaks 1 of the 6 claims: resume exactly."
+   }
+  ],
+  "errs": []
+ },
+ {
+  "tag": "768-32",
+  "lab": 0,
+  "combo": "0,0,0",
+  "readout": "Weights plus all three parts restored: every one of the 100 losses matches the uninterrupted run, the largest weight difference at update 1100 is 0 and the tune score is 2.5763 bits per byte, the same as without the interruption."
+ },
+ {
+  "tag": "768-32",
+  "lab": 0,
+  "combo": "0,0,1",
+  "readout": "Leaving out the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.026, and the tune score is 2.5897 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "768-32",
+  "lab": 0,
+  "combo": "0,1,0",
+  "readout": "Leaving out the step counter: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.025, and the tune score is 2.6754 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "768-32",
+  "lab": 0,
+  "combo": "0,1,1",
+  "readout": "Leaving out the step counter and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.036, and the tune score is 2.6758 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "768-32",
+  "lab": 0,
+  "combo": "1,0,0",
+  "readout": "Leaving out the optimizer moments: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.052, and the tune score is 2.5778 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "768-32",
+  "lab": 0,
+  "combo": "1,0,1",
+  "readout": "Leaving out the optimizer moments and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.051, and the tune score is 2.5913 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "768-32",
+  "lab": 0,
+  "combo": "1,1,0",
+  "readout": "Leaving out the optimizer moments and the step counter: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.078, and the tune score is 2.6747 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "768-32",
+  "lab": 0,
+  "combo": "1,1,1",
+  "readout": "Leaving out the optimizer moments and the step counter and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.077, and the tune score is 2.6761 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "768-32",
+  "lab": 1,
+  "combo": "0",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "768-32",
+  "lab": 1,
+  "combo": "1",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "768-32",
+  "lab": 1,
+  "combo": "2",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "768-32",
+  "stat": {
+   "overflow": 0,
+   "html": "32px"
+  },
+  "figSizes": [
+   {
+    "fig": "flow",
+    "w": 691,
+    "min": "24.00"
+   },
+   {
+    "fig": "stream",
+    "w": 691,
+    "min": "24.00"
+   },
+   {
+    "fig": "shapes",
+    "w": 691,
+    "min": "24.96"
+   },
+   {
+    "fig": "orders",
+    "w": 691,
+    "min": "24.00"
+   },
+   {
+    "fig": "curves",
+    "w": 691,
+    "min": "24.00"
+   },
+   {
+    "fig": "checkpoint",
+    "w": 691,
+    "min": "24.00"
+   },
+   {
+    "fig": "test-scores",
+    "w": 691,
+    "min": "24.00"
+   },
+   {
+    "fig": "unit-trap",
+    "w": 691,
+    "min": "24.00"
+   }
+  ],
+  "labs": [
+   {
+    "lab": "#slm-resume-lab",
+    "groups": [
+     2,
+     2,
+     2
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "states": 8,
+    "minSize": 24.000133167613637,
+    "maxGap": 220,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "Weights plus all three parts restored: every one of the 100 losses matches the uninterrupted run, the largest weight difference at update 1100 is 0 and the tune score is 2.5763 bits per byte, the same as without the interruption."
+   },
+   {
+    "lab": "#slm-surprisal-lab",
+    "groups": [
+     3
+    ],
+    "initial": [
+     0
+    ],
+    "states": 3,
+    "minSize": 32,
+    "maxGap": 239.1875,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+   },
+   {
+    "lab": "#slm-artifact-lab",
+    "groups": [
+     8
+    ],
+    "initial": [
+     3
+    ],
+    "states": 8,
+    "minSize": 24.00045955882353,
+    "maxGap": 367.1875,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "Losing optimizer moments breaks 1 of the 6 claims: resume exactly."
+   }
+  ],
+  "errs": []
+ },
+ {
+  "tag": "1280-16",
+  "lab": 0,
+  "combo": "0,0,0",
+  "readout": "Weights plus all three parts restored: every one of the 100 losses matches the uninterrupted run, the largest weight difference at update 1100 is 0 and the tune score is 2.5763 bits per byte, the same as without the interruption."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 0,
+  "combo": "0,0,1",
+  "readout": "Leaving out the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.026, and the tune score is 2.5897 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 0,
+  "combo": "0,1,0",
+  "readout": "Leaving out the step counter: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.025, and the tune score is 2.6754 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 0,
+  "combo": "0,1,1",
+  "readout": "Leaving out the step counter and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.036, and the tune score is 2.6758 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 0,
+  "combo": "1,0,0",
+  "readout": "Leaving out the optimizer moments: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.052, and the tune score is 2.5778 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 0,
+  "combo": "1,0,1",
+  "readout": "Leaving out the optimizer moments and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.051, and the tune score is 2.5913 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 0,
+  "combo": "1,1,0",
+  "readout": "Leaving out the optimizer moments and the step counter: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.078, and the tune score is 2.6747 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 0,
+  "combo": "1,1,1",
+  "readout": "Leaving out the optimizer moments and the step counter and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.077, and the tune score is 2.6761 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 1,
+  "combo": "0",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 1,
+  "combo": "1",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "1280-16",
+  "lab": 1,
+  "combo": "2",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "1280-16",
+  "stat": {
+   "overflow": 0,
+   "html": "16px"
+  },
+  "figSizes": [
+   {
+    "fig": "flow",
+    "w": 544,
+    "min": "18.89"
+   },
+   {
+    "fig": "stream",
+    "w": 576,
+    "min": "20.00"
+   },
+   {
+    "fig": "shapes",
+    "w": 480,
+    "min": "17.33"
+   },
+   {
+    "fig": "orders",
+    "w": 480,
+    "min": "16.67"
+   },
+   {
+    "fig": "curves",
+    "w": 576,
+    "min": "20.00"
+   },
+   {
+    "fig": "checkpoint",
+    "w": 480,
+    "min": "16.67"
+   },
+   {
+    "fig": "test-scores",
+    "w": 480,
+    "min": "16.67"
+   },
+   {
+    "fig": "unit-trap",
+    "w": 480,
+    "min": "16.67"
+   }
+  ],
+  "labs": [
+   {
+    "lab": "#slm-resume-lab",
+    "groups": [
+     2,
+     2,
+     2
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "states": 8,
+    "minSize": 19.999556107954543,
+    "maxGap": 110,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "Weights plus all three parts restored: every one of the 100 losses matches the uninterrupted run, the largest weight difference at update 1100 is 0 and the tune score is 2.5763 bits per byte, the same as without the interruption."
+   },
+   {
+    "lab": "#slm-surprisal-lab",
+    "groups": [
+     3
+    ],
+    "initial": [
+     0
+    ],
+    "states": 3,
+    "minSize": 16,
+    "maxGap": 40,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+   },
+   {
+    "lab": "#slm-artifact-lab",
+    "groups": [
+     8
+    ],
+    "initial": [
+     3
+    ],
+    "states": 8,
+    "minSize": 19.999744689542485,
+    "maxGap": 56.390625,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "Losing optimizer moments breaks 1 of the 6 claims: resume exactly."
+   }
+  ],
+  "errs": []
+ },
+ {
+  "tag": "390-16",
+  "lab": 0,
+  "combo": "0,0,0",
+  "readout": "Weights plus all three parts restored: every one of the 100 losses matches the uninterrupted run, the largest weight difference at update 1100 is 0 and the tune score is 2.5763 bits per byte, the same as without the interruption."
+ },
+ {
+  "tag": "390-16",
+  "lab": 0,
+  "combo": "0,0,1",
+  "readout": "Leaving out the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.026, and the tune score is 2.5897 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-16",
+  "lab": 0,
+  "combo": "0,1,0",
+  "readout": "Leaving out the step counter: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.025, and the tune score is 2.6754 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-16",
+  "lab": 0,
+  "combo": "0,1,1",
+  "readout": "Leaving out the step counter and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.036, and the tune score is 2.6758 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-16",
+  "lab": 0,
+  "combo": "1,0,0",
+  "readout": "Leaving out the optimizer moments: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.052, and the tune score is 2.5778 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-16",
+  "lab": 0,
+  "combo": "1,0,1",
+  "readout": "Leaving out the optimizer moments and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.051, and the tune score is 2.5913 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-16",
+  "lab": 0,
+  "combo": "1,1,0",
+  "readout": "Leaving out the optimizer moments and the step counter: the first loss that differs is at update 1002, the largest weight difference at update 1100 is 0.078, and the tune score is 2.6747 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-16",
+  "lab": 0,
+  "combo": "1,1,1",
+  "readout": "Leaving out the optimizer moments and the step counter and the random states: the first loss that differs is at update 1001, the largest weight difference at update 1100 is 0.077, and the tune score is 2.6761 bits per byte against 2.5763 uninterrupted."
+ },
+ {
+  "tag": "390-16",
+  "lab": 1,
+  "combo": "0",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "390-16",
+  "lab": 1,
+  "combo": "1",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "390-16",
+  "lab": 1,
+  "combo": "2",
+  "readout": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+ },
+ {
+  "tag": "390-16",
+  "stat": {
+   "overflow": 0,
+   "html": "16px"
+  },
+  "figSizes": [
+   {
+    "fig": "flow",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "stream",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "shapes",
+    "w": 350,
+    "min": "12.64"
+   },
+   {
+    "fig": "orders",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "curves",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "checkpoint",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "test-scores",
+    "w": 350,
+    "min": "12.15"
+   },
+   {
+    "fig": "unit-trap",
+    "w": 350,
+    "min": "12.15"
+   }
+  ],
+  "labs": [
+   {
+    "lab": "#slm-resume-lab",
+    "groups": [
+     2,
+     2,
+     2
+    ],
+    "initial": [
+     0,
+     0,
+     0
+    ],
+    "states": 8,
+    "minSize": 12.152654474431818,
+    "maxGap": 110,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "Weights plus all three parts restored: every one of the 100 losses matches the uninterrupted run, the largest weight difference at update 1100 is 0 and the tune score is 2.5763 bits per byte, the same as without the interruption."
+   },
+   {
+    "lab": "#slm-surprisal-lab",
+    "groups": [
+     3
+    ],
+    "initial": [
+     0
+    ],
+    "states": 3,
+    "minSize": 16,
+    "maxGap": 119.578125,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "The character “O” costs our model 4.46 bits and the 4‑gram 9.36 bits. Over the whole paragraph (217 bytes) the totals are 2.274 and 2.918 bits per byte; our model is cheaper on 121 of the 200 cells."
+   },
+   {
+    "lab": "#slm-artifact-lab",
+    "groups": [
+     8
+    ],
+    "initial": [
+     3
+    ],
+    "states": 8,
+    "minSize": 12.152777777777777,
+    "maxGap": 183.5625,
+    "cross": [],
+    "bad": [],
+    "split": [],
+    "overflow": 0,
+    "initState": "Losing optimizer moments breaks 1 of the 6 claims: resume exactly."
+   }
+  ],
+  "errs": []
+ }
+]

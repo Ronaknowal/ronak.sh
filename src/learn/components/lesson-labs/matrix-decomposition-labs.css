@@ -1,5 +1,5 @@
 .matrix-decomposition-lesson { container-type: inline-size; }
-.matrix-decomposition-lesson :is(p, figcaption) { overflow-wrap: anywhere; }
+.matrix-decomposition-lesson :is(p, figcaption) { overflow-wrap: break-word; }
 .matrix-decomposition-lesson .lesson-code-source__pending a { max-width: 100%; white-space: normal; overflow-wrap: anywhere; display: block; }
 .decomposition-lab, .decomposition-inline { border: 0; background: transparent; padding: 0; margin: 2rem 0; color: #ded5bf; font-size: inherit; line-height: 1.7; min-width: 0; }
 .decomposition-lab *, .decomposition-inline * { box-sizing: border-box; min-width: 0; }

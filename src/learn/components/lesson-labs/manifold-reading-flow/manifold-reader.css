@@ -64,8 +64,8 @@ body { margin: 0; }
 @media(prefers-reduced-motion:reduce) { .manifold-reader * { animation: none !important; transition: none !important; } }
 
 /* Wrap ordinary paragraph/code tokens; preserve the original inline math renderer. */
-.manifold-reader p { min-width: 0; overflow-wrap: anywhere; }
-.manifold-reader p code { overflow-wrap: anywhere; }
+.manifold-reader p { min-width: 0; overflow-wrap: break-word; word-break: normal; }
+.manifold-reader p code { overflow-wrap: break-word; word-break: normal; }
 
 /* Preserve the default 13px inline math size and scale it with root text. */
 .manifold-reader span:has(>span.katex) { font-size: .8125rem !important; }

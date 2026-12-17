@@ -1,4 +1,4 @@
-import { Code, H2, H3, Prose } from '../../components/content';
+import { Code, H2, H3, Prose as BaseProse } from '../../components/content';
 import { MathBlock } from '../../components/content/Math.jsx';
 import { Checkpoint, LessonIntro, LessonTable, Sources } from '../../components/lesson-labs/LessonElements';
 import { RunnableExample } from '../../components/lesson-labs/RunnableExample';
@@ -8,6 +8,10 @@ import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import { SuccessiveFactorMapsFigure, FactorAnatomyFigure, TallQProjectionFigure, ConditioningGeometryFigure, BackwardStabilityFigure, RowEliminationFigure, QrColumnGeometryFigure, LeastSquaresGeometryFigure, FourPointFitFigure, HouseholderGeometryFigure, QrShapeFigure, NorrisCalibrationFigure, CholeskyEntriesFigure, SharedVariationFigure, WhiteningGeometryFigure, SvdAnatomyFigure, SvdShapeFigure, SingularOuterActionFigure, TwoColumnJacobiFigure, WeakDirectionFigure, MinimumNormFigure } from '../../components/lesson-labs/MatrixDecompositionFigures.jsx';
 import { SingularTruncationLab } from '../../components/lesson-labs/MatrixDecompositionLabs';
 import '../../components/lesson-labs/lesson-flow.css';
+import { withSoftBreaks } from '../../components/lesson-labs/LessonTextBreaks.jsx';
+
+// Long unspaced formulas and code runs get break points at operators and punctuation (copy unchanged).
+const Prose = ({ children, ...props }) => <BaseProse {...props}>{withSoftBreaks(children)}</BaseProse>;
 export default {
   title: 'Matrix Decompositions (SVD, QR, Cholesky, LU)',
   readTime: '~55 min read + 2–3 hours practice',

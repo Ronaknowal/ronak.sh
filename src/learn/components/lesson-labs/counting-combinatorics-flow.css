@@ -12,7 +12,7 @@
 .counting-flow .cc-node,.counting-flow .cc-bit{fill:#292826;stroke:#aaa69c;stroke-width:1.5}
 .counting-flow .cc-ring{fill:none;stroke:#77736b;stroke-width:1.5}
 .counting-flow .cc-bit.one{fill:#694f2a;stroke:#d7ad62}.counting-flow .cc-bit.zero{fill:#292826;stroke:#aaa69c}
-.counting-flow .cc-word{display:inline-flex;align-items:center;gap:.12rem;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:var(--font-mono,monospace)}
+.counting-flow .cc-word{display:inline-flex;align-items:center;gap:.12rem;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:'JetBrains Mono', 'Fira Code', ui-monospace, monospace}
 .counting-flow .cc-person{display:inline-block;min-width:1.25em;text-align:center;color:#ece8df}
 .counting-flow .cc-person-A{color:#e2b66b}.counting-flow .cc-person-B{color:#8bc4d0}.counting-flow .cc-person-C{color:#eee0bb}.counting-flow .cc-person-D{color:#e1a0af}.counting-flow .cc-person-E{color:#bbb1d5}.counting-flow .cc-person-F{color:#c2c3c6}.counting-flow .cc-person-G{color:#cbb7a5}
 .counting-flow .cc-node.cc-person-A{stroke:#e2b66b}.counting-flow .cc-node.cc-person-B{stroke:#8bc4d0}.counting-flow .cc-node.cc-person-C{stroke:#eee0bb}.counting-flow .cc-node.cc-person-D{stroke:#e1a0af}
@@ -22,7 +22,7 @@
 .counting-flow .cc-count{display:inline-block;margin-left:.6rem;color:#aaa69c;font-size:.85rem}
 .counting-flow .cc-map-arrow{color:#aaa69c}
 .counting-flow .cc-outcomes,.counting-flow .cc-tuples{display:flex;flex-wrap:wrap;gap:.6rem 1.15rem;margin:.65rem 0;font-variant-numeric:tabular-nums}
-.counting-flow .cc-tuples>span{white-space:nowrap;font-family:var(--font-mono,monospace)}
+.counting-flow .cc-tuples>span{white-space:nowrap;font-family:'JetBrains Mono', 'Fira Code', ui-monospace, monospace}
 .counting-flow .cc-stations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:.75rem 0}
 .counting-flow .cc-station{min-width:0;border-bottom:2px solid #77736b;padding:.5rem 0;display:flex;flex-direction:column;gap:.55rem}
 .counting-flow .cc-tokens{display:flex;flex-wrap:wrap;gap:.35rem;min-height:1.5rem}
@@ -40,7 +40,7 @@
 .counting-flow th,.counting-flow td{padding:.65rem .8rem;text-align:center;border-bottom:1px solid #45423b;white-space:nowrap}
 .counting-flow th{font-weight:500}.counting-flow .cc-selected{background:#d7ad621c;color:#f3cd8c}
 .counting-flow .cc-factors,.counting-flow .cc-recurrence-terms{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem}
-.counting-flow .cc-cycle{font-family:var(--font-mono,monospace);color:#e2b66b}.counting-flow .cc-cycles{display:grid;gap:.8rem}
+.counting-flow .cc-cycle{font-family:'JetBrains Mono', 'Fira Code', ui-monospace, monospace;color:#e2b66b}.counting-flow .cc-cycles{display:grid;gap:.8rem}
 .counting-flow .cc-complement,.counting-flow .cc-decomposition,.counting-flow .cc-chair-object{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:.8rem 0}
 .counting-flow .cc-slots{display:flex;flex-wrap:wrap;gap:.75rem;margin:.75rem 0}.counting-flow .cc-slots>span{display:grid;gap:.4rem}
 .counting-flow small{display:block;color:#aaa69c;font-size:.8rem;line-height:1.5}

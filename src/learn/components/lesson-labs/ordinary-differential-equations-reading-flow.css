@@ -1,5 +1,5 @@
 .ode-reading-figure { margin: 1.5rem 0 2rem; padding: 0; border: 0; background: transparent; }
-.ode-reading-figure figcaption { margin-top: 1rem; line-height: 1.7; color: var(--text-secondary, #aaa); overflow-wrap: anywhere; }
+.ode-reading-figure figcaption { margin-top: 1rem; line-height: 1.7; color: var(--text-secondary, #aaa); overflow-wrap: break-word; }
 .ode-reading-region { min-width: 0; max-width: 100%; }
 .ode-scroll-hint { margin: .5rem 0; font-size: .875rem; line-height: 1.6; color: var(--text-secondary, #aaa); }
 .ode-scroll-region { max-width: 100%; overflow: auto; }
@@ -8,7 +8,7 @@
 .ode-reading-scene { display: block; width: 100%; height: auto; margin: 0 auto .75rem; }
 .ode-panels { display: grid; grid-template-columns: repeat(var(--ode-panel-columns, 2), minmax(0, 1fr)); gap: .5rem 1.25rem; align-items: start; }
 .ode-panels .ode-reading-scene { margin-bottom: .25rem; }
-.ode-reading-label { font: 15px ui-monospace, SFMono-Regular, Consolas, monospace; paint-order: stroke; stroke: var(--learn-background, #050505); stroke-width: 4px; stroke-linejoin: round; }
+.ode-reading-label { font: var(--ode-label-size, 15px) ui-monospace, SFMono-Regular, Consolas, monospace; paint-order: stroke; stroke: var(--learn-background, #050505); stroke-width: 4px; stroke-linejoin: round; }
 .ode-reading-table { margin: 1rem 0; }
 .ode-diagram-key { margin: 1rem 0; line-height: 1.7; }
 .ode-table-label { margin: 0 0 .5rem; line-height: 1.6; font-weight: 600; }
@@ -17,15 +17,15 @@
 .ode-reading-table th:first-child { text-align: left; }
 .ode-reading-table thead { position: sticky; top: 0; background: #171717; z-index: 1; }
 .ode-reading-stack { display: grid; gap: 1rem; }
-.ode-lesson { overflow-wrap: anywhere; }
+.ode-lesson { overflow-wrap: break-word; }
 .ode-lesson .flow-slider output { flex: 0 0 auto; white-space: nowrap; }
 .ode-lesson .flow-readout strong { display: inline-block; white-space: nowrap; }
 .ode-reading-table { position: relative; }
 .ode-table-measure { position: absolute; left: 0; top: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
-.ode-row-cards { display: grid; gap: .25rem; overflow-y: auto; }
+.ode-row-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; overflow-y: auto; }
 .ode-row-card { padding: .6rem 0; border-bottom: 1px solid #333; }
-.ode-row-card-title { margin: 0 0 .3rem; font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+.ode-row-card-title { margin: 0 0 .3rem; font-weight: 600; line-height: 1.5; overflow-wrap: break-word; }
 .ode-row-card dl { margin: 0; display: grid; gap: .2rem; }
 .ode-row-card dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
 .ode-row-card dt { color: var(--text-secondary, #aaa); line-height: 1.5; }
-.ode-row-card dd { margin: 0 0 0 auto; text-align: right; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ode-row-card dd { margin: 0 0 0 auto; text-align: right; line-height: 1.5; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }

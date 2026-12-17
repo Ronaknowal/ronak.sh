@@ -11,7 +11,7 @@ export function useCanvas() {
   useLayoutEffect(() => {
     const update = () => {
       const width = ref.current.getBoundingClientRect().width,
-        font = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        font = Math.min(parseFloat(getComputedStyle(document.documentElement).fontSize), Math.max(13, width / 22)) /* a narrow column with a large default font keeps about 22 label widths across; labels stay at 12 CSS px or more */;
       setSize(old => Math.abs(old.width - width) < .1 && old.font === font ? old : {
         width,
         font
@@ -109,27 +109,47 @@ export function Surface({
           name: 'F',
           colour: C.reference
         }];
-        return <><polygon points={poly([[-extent, -extent, 0], [extent, -extent, 0], [extent, extent, 0], [-extent, extent, 0]])} fill="#555" fillOpacity=".08" stroke="#777" strokeDasharray="4 4" />{faces.map((face, i) => <polygon key={i} points={poly(face.points)} fill={`rgb(${Math.round(50 + 70 * (face.height - range[0]) / (range[1] - range[0]))},${Math.round(48 + 62 * (face.height - range[0]) / (range[1] - range[0]))},${Math.round(43 + 48 * (face.height - range[0]) / (range[1] - range[0]))})`} fillOpacity=".85" stroke="#aaa" strokeOpacity=".35" strokeWidth=".6" />)}{axes.map(({
-            p,
-            name,
-            colour
-          }) => {
-            const [x, y] = project(p);
-            return <g key={name}>{line([0, 0, 0], p, colour, {
-                strokeWidth: 2,
-                markerEnd: tip
-              })}<text x={Math.max(f, Math.min(w - f, x))} y={Math.max(f, y - f * .4)} textAnchor="middle" fill={colour}>{name}</text></g>;
-          })}{selected.map(({
-            point,
-            label,
-            role = 'a'
-          }, i) => {
-            const p = [...point, fn(...point)],
-              [x, y] = project(p);
-            return <g key={i}>{line([...point, 0], p, C[role], {
-                strokeDasharray: '3 3'
-              })}<circle cx={x} cy={y} r={.25 * f} fill={C[role]} stroke="white" /><line x1={x} y1={y - .3 * f} x2={x + (i % 2 ? -2 : 2) * f} y2={y - (.9 + i % 2) * f} stroke={C[role]} /><text x={x + (i % 2 ? -2 : 2) * f} y={y - (1.2 + i % 2) * f} textAnchor="middle" fill={C[role]}>{label}</text></g>;
-          })}</>;
+        return <><polygon points={poly([[-extent, -extent, 0], [extent, -extent, 0], [extent, extent, 0], [-extent, extent, 0]])} fill="#555" fillOpacity=".08" stroke="#777" strokeDasharray="4 4" />{faces.map((face, i) => <polygon key={i} points={poly(face.points)} fill={`rgb(${Math.round(50 + 70 * (face.height - range[0]) / (range[1] - range[0]))},${Math.round(48 + 62 * (face.height - range[0]) / (range[1] - range[0]))},${Math.round(43 + 48 * (face.height - range[0]) / (range[1] - range[0]))})`} fillOpacity=".85" stroke="#aaa" strokeOpacity=".35" strokeWidth=".6" />)}{(() => {
+          // Each label steps outward from its anchor until its box clears every projected face,
+          // the base plane, the axes and earlier labels; a thin leader joins it to its anchor.
+          const polys = [[[-extent, -extent, 0], [extent, -extent, 0], [extent, extent, 0], [-extent, extent, 0]].map(project), ...faces.map(face => face.points.map(project))];
+          const origin = project([0, 0, 0]);
+          const segments = [...axes.map(a => [origin, project(a.p)]), ...selected.map(({ point }) => [project([...point, 0]), project([...point, fn(...point)])])];
+          const boxes = [];
+          const inside = ([px, py], poly) => { let hit = false; for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) { const [xa, ya] = poly[a], [xb, yb] = poly[b]; if ((ya > py) !== (yb > py) && px < (xb - xa) * (py - ya) / (yb - ya) + xa) hit = !hit; } return hit; };
+          const clear = box => {
+            const pad = .15 * f, [l, t, r, b] = [box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad];
+            const probes = [];
+            for (let i = 0; i <= 4; i++) for (let j = 0; j <= 2; j++) probes.push([l + (r - l) * i / 4, t + (b - t) * j / 2]);
+            if (polys.some(poly => probes.some(q => inside(q, poly)) || poly.some(([px, py]) => px > l && px < r && py > t && py < b))) return false;
+            if (segments.some(([p, q]) => Array.from({ length: 41 }, (_, k) => [p[0] + (q[0] - p[0]) * k / 40, p[1] + (q[1] - p[1]) * k / 40]).some(([px, py]) => px > l && px < r && py > t && py < b))) return false;
+            return !boxes.some(o => o[0] < r && o[2] > l && o[1] < b && o[3] > t);
+          };
+          const place = (text, anchor, directions) => {
+            const tw = String(text).length * .62 * f + .3 * f, th = 1.15 * f;
+            for (const d of directions) {
+              const len = Math.hypot(d[0], d[1]) || 1, dir = [d[0] / len, d[1] / len];
+              for (let step = .8; step <= 12; step += .25) {
+                const cx = anchor[0] + dir[0] * step * f, cy = anchor[1] + dir[1] * step * f, box = [cx - tw / 2, cy - th / 2, cx + tw / 2, cy + th / 2];
+                if (box[0] < 2 || box[2] > w - 2 || box[1] < 2 || box[3] > h - 2) break;
+                if (clear(box)) {
+                  const reach = Math.min(Math.abs(dir[0]) > .01 ? (tw / 2 + .2 * f) / Math.abs(dir[0]) : Infinity, Math.abs(dir[1]) > .01 ? (th / 2 + .2 * f) / Math.abs(dir[1]) : Infinity);
+                  const leader = step * f > reach + .5 * f ? [anchor[0] + dir[0] * .35 * f, anchor[1] + dir[1] * .35 * f, cx - dir[0] * reach, cy - dir[1] * reach] : null;
+                  // A leader may not pass through a label that is already placed.
+                  if (leader && boxes.some(o => Array.from({ length: 41 }, (_, k) => [leader[0] + (leader[2] - leader[0]) * k / 40, leader[1] + (leader[3] - leader[1]) * k / 40]).some(([px, py]) => px > o[0] - .15 * f && px < o[2] + .15 * f && py > o[1] - .15 * f && py < o[3] + .15 * f))) continue;
+                  boxes.push(box);
+                  return { x: cx, y: cy + .35 * f, leader };
+                }
+              }
+            }
+            return { x: Math.max(f, Math.min(w - f, anchor[0])), y: Math.max(f, anchor[1] - .4 * f), leader: null };
+          };
+          const up = [0, -1], fan = [up, [-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1], [0, 1]];
+          const named = axes.map(a => { const tipPoint = project(a.p), along = [tipPoint[0] - origin[0], tipPoint[1] - origin[1]]; return { ...a, spot: place(a.name, tipPoint, a.name === 'F' ? fan : [along, ...fan]) }; });
+          const tags = selected.map((item, i) => { const p = [...item.point, fn(...item.point)], at = project(p); return { ...item, role: item.role || 'a', at, p, spot: place(item.label, at, i % 2 ? [[-1, -1], ...fan] : fan) }; });
+          const label = (spot, colour, text) => <>{spot.leader && <line x1={spot.leader[0]} y1={spot.leader[1]} x2={spot.leader[2]} y2={spot.leader[3]} stroke={colour} strokeWidth="1" />}<text x={spot.x} y={spot.y} textAnchor="middle" fill={colour} stroke="#050505" strokeWidth="4" paintOrder="stroke">{text}</text></>;
+          return <>{named.map(a => <g key={a.name}>{line([0, 0, 0], a.p, a.colour, { strokeWidth: 2, markerEnd: tip })}{label(a.spot, a.colour, a.name)}</g>)}{tags.map((t, i) => <g key={i}>{line([...t.point, 0], t.p, C[t.role], { strokeDasharray: '3 3' })}<circle cx={t.at[0]} cy={t.at[1]} r={.25 * f} fill={C[t.role]} stroke="white" />{label(t.spot, C[t.role], t.label)}</g>)}</>;
+        })()}</>;
       }}</Canvas><p className="nc-surface-caption">The dashed plane marks objective height 0. {label}. Parameters x,y ∈ [−{extent},{extent}]; objective height scale [{range.map(n => number(n)).join(', ')}]. Neutral face brightness follows height; mesh values come from the formula.</p></>;
 }
 export function contourSegments(fn, extent, levels, n = 36) {
@@ -208,9 +228,10 @@ export function OperationGraph({
         const lines = wrap ? [words.slice(0, -1).join(' '), words.at(-1)] : [label];
         return lines.map((line, k) => <text key={k} x={x} y={y + (k ? 1.25 : -.6) * f} textAnchor={anchor} fill={colour || C.reference}>{line}</text>);
       };
+      const radius = s => String(s.symbol).length > 1 ? 1.05 : .8;
       return <>{stages.map((s, i) => {
-        const y = (i * 5.2 + 2) * f;
-        return <g key={i}>{i > 0 && <line x1={w / 2} y1={y - 3.2 * f} x2={w / 2} y2={y - .65 * f} stroke={s.colour || C.reference} strokeWidth="2" markerEnd={tip} />}{s.shape === 'square' ? <rect x={w / 2 - .6 * f} y={y - .6 * f} width={1.2 * f} height={1.2 * f} fill={s.active ? s.colour : '#151515'} stroke={s.colour || C.reference} strokeWidth="2" /> : <circle cx={w / 2} cy={y} r={.6 * f} fill={s.active ? s.colour : '#151515'} stroke={s.colour || C.reference} strokeWidth="2" />}<text x={w / 2} y={y + .3 * f} textAnchor="middle" fill={s.active ? '#151515' : s.colour || C.reference}>{s.symbol}</text><text x={w / 2} y={y + 1.6 * f} textAnchor="middle" fill={s.colour || C.reference}>{s.value}</text>{s.bias && <><line x1={w - f} y1={y} x2={w / 2 + .7 * f} y2={y} stroke={s.colour || C.reference} markerEnd={tip} />{sideLabel(s.bias, w - f, y, 'end', s.colour)}</>}{s.parameter && <><line x1={f} y1={y} x2={w / 2 - .7 * f} y2={y} stroke={s.colour || C.reference} markerEnd={tip} />{sideLabel(s.parameter, f, y, 'start', s.colour)}</>}</g>;
+        const y = (i * 5.2 + 2) * f, r = radius(s);
+        return <g key={i}>{i > 0 && <line x1={w / 2} y1={y - (5.2 - radius(stages[i - 1]) - 1.55) * f} x2={w / 2} y2={y - (r + .05) * f} stroke={s.colour || C.reference} strokeWidth="2" markerEnd={tip} />}{s.shape === 'square' ? <rect x={w / 2 - .75 * f} y={y - .75 * f} width={1.5 * f} height={1.5 * f} fill={s.active ? s.colour : '#151515'} stroke={s.colour || C.reference} strokeWidth="2" /> : <circle cx={w / 2} cy={y} r={r * f} fill={s.active ? s.colour : '#151515'} stroke={s.colour || C.reference} strokeWidth="2" />}<text x={w / 2} y={y + .3 * f} textAnchor="middle" fill={s.active ? '#151515' : s.colour || C.reference}>{s.symbol}</text><text x={w / 2} y={y + (r + 1.05) * f} textAnchor="middle" fill={s.colour || C.reference}>{s.value}</text>{s.bias && <><line x1={w - f} y1={y} x2={w / 2 + .9 * f} y2={y} stroke={s.colour || C.reference} markerEnd={tip} />{sideLabel(s.bias, w - f, y, 'end', s.colour)}</>}{s.parameter && <><line x1={f} y1={y} x2={w / 2 - .9 * f} y2={y} stroke={s.colour || C.reference} markerEnd={tip} />{sideLabel(s.parameter, f, y, 'start', s.colour)}</>}</g>;
       })}</>;
     }}</Canvas>;
 }
@@ -239,9 +260,9 @@ export function UnitNetwork({
                 stroke: c,
                 strokeWidth: 2
               };
-              return <g>{u.id === 1 ? <circle cx={x} cy={y * f} r={.65 * f} {...props} /> : <rect x={x - .65 * f} y={(y - .65) * f} width={1.3 * f} height={1.3 * f} {...props} />}<text x={x} y={(y + .32) * f} textAnchor="middle" fill={u.state === 'active' ? '#111' : c}>{symbol}</text></g>;
+              return <g>{u.id === 1 ? <circle cx={x} cy={y * f} r={.78 * f} {...props} /> : <rect x={x - .74 * f} y={(y - .74) * f} width={1.48 * f} height={1.48 * f} {...props} />}<text x={x} y={(y + .32) * f} textAnchor="middle" fill={u.state === 'active' ? '#111' : c}>{symbol}</text></g>;
             };
-            return <g key={u.id}>{text(x, 1, 'unit ' + u.id, c)}{text(x, 2.4, 'w=' + short(u.w), c)}{edge(w / 2, 5.4, x, 8.25, c)}{node(9, '+')}{edge(outside, 9, x + side * .75 * f, 9, c)}{text(outside, 8.4, 'b', c)}{text(x, 10.8, 'b=' + short(u.b), c)}{text(x, 12, 'z=' + short(u.z), c)}{edge(x, 12.6, x, 14.25, c)}{node(15, 'R')}{text(x, 16.8, 'h=' + short(u.h), c)}{text(x, 18, u.state, c)}{edge(x, 18.5, x, 20.25, c)}{node(21, '×')}{edge(outside, 21, x + side * .75 * f, 21, c)}{text(outside, 20.4, 'v', c)}{text(x, 22.8, 'v=' + short(u.v), c)}{text(x, 24, 'v·h=' + short(u.contribution), c)}{edge(x, 24.6, w / 2, 27.25, c)}</g>;
-          })}<circle cx={w / 2} cy={28 * f} r={.65 * f} fill="#111" stroke={C.reference} />{text(w / 2, 28.32, 'Σ')}{text(w / 2, 30, 'output ' + short(state.output))}</>;
+            return <g key={u.id}>{text(x, 1, 'unit ' + u.id, c)}{text(x, 2.4, 'w=' + short(u.w), c)}{edge(w / 2, 5.4, x, 8.25, c)}{node(9, '+')}{edge(outside, 9, x + side * .85 * f, 9, c)}{text(outside, 8.4, 'b', c)}{text(x, 10.8, 'b=' + short(u.b), c)}{text(x, 12.1, 'z=' + short(u.z), c)}{edge(x, 12.7, x, 14.25, c)}{node(15, 'R')}{text(x, 16.8, 'h=' + short(u.h), c)}{text(x, 18.1, u.state, c)}{edge(x, 18.6, x, 20.25, c)}{node(21, '×')}{edge(outside, 21, x + side * .85 * f, 21, c)}{text(outside, 20.4, 'v', c)}{text(x, 22.8, 'v=' + short(u.v), c)}{text(x, 24.1, 'v·h=' + short(u.contribution), c)}{edge(x, 24.7, w / 2, 27.25, c)}</g>;
+          })}<circle cx={w / 2} cy={28 * f} r={.78 * f} fill="#111" stroke={C.reference} />{text(w / 2, 28.32, 'Σ')}{text(w / 2, 30, 'output ' + short(state.output))}</>;
       }}</Canvas>{children}<Table caption="Complete unit bundles; identity travels when positions swap" headers={['unit', 'incoming w', 'bias b', 'outgoing v', 'z', 'ReLU(z)', 'contribution']} rows={state.units.map(u => [u.id, ...[u.w, u.b, u.v, u.z, u.h, u.contribution].map(v => number(v))])} /></div>;
 }

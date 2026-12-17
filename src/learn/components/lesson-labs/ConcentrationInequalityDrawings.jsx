@@ -86,6 +86,6 @@ export function Ranges({ label, rows, domain = [-3, 4], units = 'Value', height 
   </Scene>;
 }
 export function Bars({ label, rows, range = [0, 1], units = 'Value' }) {
-  const h=rows.length*62+84,X=v=>150+(v-range[0])/(range[1]-range[0])*250;
-  return <Scene label={label} height={h}>{rows.map((r,i)=><g key={i}><Label x={10} y={38+i*62} anchor="start">{r.label}</Label><line x1={X(0)} y1={32+i*62} x2={X(r.value)} y2={32+i*62} className={`ci-stroke ci-${r.tone||'gold'}`}/><circle cx={X(r.value)} cy={32+i*62} r={5} className={`ci-fill ci-${r.tone||'gold'}`}/><Label x={Math.min(X(r.value),370)} y={58+i*62}>{fmt(r.value,5)}</Label></g>)}<path d={`M150 ${h-56}H400`} className="ci-axis"/>{[range[0],range[1]].map(v=><Label key={v} x={X(v)} y={h-32}>{fmt(v)}</Label>)}<Label x={275} y={h-4}>{units}</Label></Scene>;
+  const h=rows.length*62+90,X=v=>150+(v-range[0])/(range[1]-range[0])*250;
+  return <Scene label={label} height={h}>{rows.map((r,i)=><g key={i}><Label x={10} y={38+i*62} anchor="start">{r.label}</Label><line x1={X(0)} y1={32+i*62} x2={X(r.value)} y2={32+i*62} className={`ci-stroke ci-${r.tone||'gold'}`}/><circle cx={X(r.value)} cy={32+i*62} r={5} className={`ci-fill ci-${r.tone||'gold'}`}/><Label x={Math.min(X(r.value),370)} y={58+i*62}>{fmt(r.value,5)}</Label></g>)}<path d={`M150 ${h-56}H400`} className="ci-axis"/>{[range[0],range[1]].map(v=><Label key={v} x={X(v)} y={h-32}>{fmt(v)}</Label>)}<Label x={275} y={h-10}>{units}</Label></Scene>;
 }

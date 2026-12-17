@@ -39,7 +39,9 @@ export function CellBars({ values, exact, label = 'Every signed cell average', i
       {labelled && values.map((value, j) => {
         const text = fraction(value);
         const cx = left + (j + .5) * step;
-        return <text key={`t${j}`} className="npde-mark-label" x={cx} y={value >= 0 ? y(value) - 6 : y(value) + 16} textAnchor="middle">{text}</text>;
+        // A wide value stays inside the plot instead of reaching the tick labels or the right edge.
+        const half = textWidth(text) / 2, place = cx - half < left + 2 ? { x: left + 2, anchor: 'start' } : cx + half > width - 8 ? { x: width - 8, anchor: 'end' } : { x: cx, anchor: 'middle' };
+        return <text key={`t${j}`} className="npde-mark-label" x={place.x} y={value >= 0 ? y(value) - 6 : y(value) + 16} textAnchor={place.anchor}>{text}</text>;
       })}
     </>;
   }}</Scene><p>{identities ? `Bars, left to right: ${identities.join(', ')}.` : `Cells cover [0,1) from left to right with equal widths. Amber bars are positive averages, pink bars negative.`}{exact && ' Dashed cyan cell tops are the exactly translated averages.'}{identityStyles && ' Bar colours match the diffusion curves; position above or below zero carries the sign.'}</p>

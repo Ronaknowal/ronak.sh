@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { FileName } from '../../content/FileName.jsx';
 
 // Role and identity colours (module vocabulary): training T blue, selection-held V rose,
 // protected assessment A violet; amber marks inspection or a chosen configuration.
@@ -122,8 +123,8 @@ export function Panel({ title, children }) {
 export function Key({ items }) {
   return <p className="cv-key">{items.map(([colour, text, shape = 'square']) => <span key={text}><i aria-hidden="true" className={`cv-swatch cv-swatch--${shape}`} style={{ background: shape === 'line' ? 'none' : colour, borderColor: colour }} />{text}</span>)}</p>;
 }
-/** File names in captions may break after an underscore, never mid-word. */
-const breakable = text => String(text).split(/(\S+\.(?:py|json|txt|csv|md))/).map((part, i) => (i % 2 ? part.split('_').flatMap((bit, j) => (j ? [<wbr key={`${i}-${j}`} />, `_${bit}`] : [bit])) : part));
+/** Long file names and parameter paths in captions break only at the shared FileName points, never mid-word. */
+const breakable = text => String(text).split(/(\S+)/).map((word, i) => (i % 2 && word.length > 16 && /[A-Za-z0-9][_.][A-Za-z_]/.test(word) ? <FileName key={i} name={word} /> : word));
 export function Source({ children }) { return <p className="cv-source">{typeof children === 'string' ? breakable(children) : children}</p>; }
 
 /* ---------- controls ---------- */

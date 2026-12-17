@@ -1,0 +1,15 @@
+per-document NLL sums alone: [33.446274, 65.619888] targets: [3, 6]
+PASS  right padding: batch NLLs equal documents alone         max |diff| = 9.54e-07
+PASS  batch mean equals sum over 9 targets / 9                max |diff| = 0
+PASS  future token: logits at positions 0-4 unchanged         max |diff| = 0
+PASS  future token: positions 5-6 do change (control)         max |diff| = 2.96
+PASS  padding IDs changed: real logits unchanged              max |diff| = 0
+PASS  ignored labels: counting padding changes the mean (bug) max |diff| = 0.0147
+PASS  left padding with counted positions equals alone        max |diff| = 0
+PASS  left padding with 0..T-1 positions differs (bug)        max |diff| = 1.24
+      separate policy: 9 targets, B's NLL sum 65.619888
+PASS  packed 'separate': document B equals B alone            max |diff| = 9.54e-07
+      stream   policy: 10 targets, B's NLL sum 65.516251
+PASS  packed 'stream': document B differs from B alone        max |diff| = 1.42
+      blocked = -inf     : NaN in padding rows = True, loss = 11.007351, NaN in gradients = True
+      blocked = finfo.min: NaN in padding rows = False, loss = 11.007351, NaN in gradients = False

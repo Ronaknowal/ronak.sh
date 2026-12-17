@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { useLabelClearance } from './labelClearance.js';
 import { flowNumber } from './LessonFlow.jsx';
 import { sumCurves, differenceMeasures, minKernelMode, minKernelEigenvalue, identityPartialSum, identityPartialMeasures, gramOperatorBridge, kernelRidgeState, kernelValidityState } from '../../data/functional-analysis-models.js';
 import './functional-analysis-labs.css';
@@ -7,7 +9,7 @@ import './functional-analysis-labs.css';
 // comparison operand, dotted = residual. Lavender and rose identify the two readings in F09.
 export const fmt = (value, digits = 6) => flowNumber(value, digits);
 
-export function scales({ width = 360, height = 220, left = 40, right = 14, top = 14, bottom = 44, x = [0, 1], y = [0, 1] }) {
+export function scales({ width = 360, height = 220, left = 46, right = 14, top = 14, bottom = 44, x = [0, 1], y = [0, 1] }) {
   const sx = value => left + (value - x[0]) * (width - left - right) / (x[1] - x[0]);
   const sy = value => height - bottom - (value - y[0]) * (height - top - bottom) / (y[1] - y[0]);
   return { sx, sy, width, height, left, right, top, bottom, x, y };
@@ -28,8 +30,8 @@ export function Axes({ s, xTicks = [s.x[0], s.x[1]], yTicks = [s.y[0], s.y[1]], 
     {s.y[0] < 0 && s.y[1] > 0 && <line className="fa-zero" x1={s.left} x2={s.width - s.right} y1={s.sy(0)} y2={s.sy(0)} />}
     <line x1={s.left} x2={s.width - s.right} y1={s.height - s.bottom} y2={s.height - s.bottom} />
     <line x1={s.left} x2={s.left} y1={s.top} y2={s.height - s.bottom} />
-    {xTicks.map(t => <g key={`x${t}`}><line x1={s.sx(t)} x2={s.sx(t)} y1={s.height - s.bottom} y2={s.height - s.bottom + 4} /><text x={s.sx(t)} y={s.height - s.bottom + 17} textAnchor="middle">{fmt(t, 3)}</text></g>)}
-    {yTicks.map(t => <g key={`y${t}`}><line x1={s.left - 4} x2={s.left} y1={s.sy(t)} y2={s.sy(t)} /><text x={s.left - 7} y={s.sy(t) + 4} textAnchor="end">{fmt(t, 3)}</text></g>)}
+    {xTicks.map(t => <g key={`x${t}`}><line x1={s.sx(t)} x2={s.sx(t)} y1={s.height - s.bottom - 4} y2={s.height - s.bottom} /><text x={s.sx(t)} y={s.height - s.bottom + 17} textAnchor="middle">{fmt(t, 3)}</text></g>)}
+    {yTicks.map(t => <g key={`y${t}`}>{/* A tick on the horizontal axis itself would only touch the corner label. */}{Math.abs(s.sy(t) - (s.height - s.bottom)) > .5 && <line x1={s.left} x2={s.left + 4} y1={s.sy(t)} y2={s.sy(t)} />}<text x={s.left - 7} y={s.sy(t) + 4} textAnchor="end">{fmt(t, 3)}</text></g>)}
     {xLabel && <text className="fa-axis-name" x={(s.left + s.width - s.right) / 2} y={s.height - 6} textAnchor="middle">{xLabel}</text>}
     {yLabel && <text className="fa-axis-name" x={s.left - 2} y={s.top - 8} textAnchor="start">{yLabel}</text>}
   </g>;
@@ -44,7 +46,9 @@ export function Drawing({ id, label, children, caption, wide = false }) {
 }
 
 export function Panel({ s, label, children, small = false, grid = false }) {
-  return <svg className={`fa-svg${small ? ' fa-svg--small' : ''}${grid ? ' fa-svg--grid' : ''}`} viewBox={`0 0 ${s.width} ${s.height}`} role="img" aria-label={label}><title>{label}</title>{children}</svg>;
+  const ref = useRef(null);
+  useLabelClearance(ref, 'text.fa-label:not(.fa-fixed)');
+  return <svg ref={ref} className={`fa-svg${small ? ' fa-svg--small' : ''}${grid ? ' fa-svg--grid' : ''}`} viewBox={`0 0 ${s.width} ${s.height}`} role="img" aria-label={label}><title>{label}</title>{children}</svg>;
 }
 
 // F01: two curves and their sum, with the heights added at three marked inputs.
@@ -81,7 +85,7 @@ export function ThreeNormsDrawing() {
       <Axes s={a} xTicks={[0, .5, 1]} yTicks={[0, 1]} yLabel="d" />
       <path className="fa-line fa-result" d={curvePath(difference, a)} />
       <line className="fa-resid" x1={a.sx(1)} x2={a.sx(1)} y1={a.sy(0)} y2={a.sy(1)} />
-      <text className="fa-label" x={a.sx(.96)} y={a.sy(.55)} textAnchor="end">largest |d|</text>
+      <text className="fa-label" x={a.sx(.8)} y={a.sy(.86)} textAnchor="end">largest |d|</text>
     </Panel>
     <Panel s={b} label="d squared with its area shaded">
       <Axes s={b} xTicks={[0, .5, 1]} yTicks={[0, 1]} yLabel="d²" />
@@ -214,7 +218,7 @@ export function ModeExpansionDrawing() {
   return <Drawing id="FA-F06" label="Orthonormal sine modes and partial expansions of f(t)=t" caption={<>First panel: e₁ (lavender), e₂ (rose) and e₃ (cyan, dashed), with eⱼ(t) = √2 sin((j − ½)πt). Second panel: the target t (pale) and its expansions with 1, 3 and 10 modes (amber gets brighter as terms are added). The L² squared lengths of those expansions are {fmt(identityPartialMeasures(1).squaredL2)}, {fmt(identityPartialMeasures(3).squaredL2)} and {fmt(identityPartialMeasures(10).squaredL2)}, approaching ‖t‖² = 1/3.</>}>
     <Panel s={a} label="First three sine modes">
       <Axes s={a} xTicks={[0, .5, 1]} yTicks={[-1, 0, 1]} />
-      {[1, 2, 3].map((j, i) => <g key={j}><path className={`fa-line ${hues[i]}`} d={curvePath(t => minKernelMode(j, t), a)} /><text className={`fa-label ${hues[i]}`} x={a.sx([0.18, 0.3, 0.17][i])} y={a.sy(minKernelMode(j, [0.18, 0.3, 0.17][i])) - 6}>e{['₁', '₂', '₃'][i]}</text></g>)}
+      {[1, 2, 3].map((j, i) => <g key={j}><path className={`fa-line ${hues[i]}`} d={curvePath(t => minKernelMode(j, t), a)} />{/* e₂ and e₃ sit below their own falling branches, clear of the other modes. */}<text className={`fa-label ${hues[i]}`} x={[a.sx(0.18), a.sx(0.84), a.sx(0.46)][i]} y={[a.sy(minKernelMode(1, 0.18)) - 6, a.sy(-1.4), a.sy(-1.25)][i]} textAnchor={[undefined, 'middle', 'end'][i]}>e{['₁', '₂', '₃'][i]}</text></g>)}
     </Panel>
     <Panel s={b} label="f(t)=t and its expansions with 1, 3 and 10 modes">
       <Axes s={b} xTicks={[0, .5, 1]} yTicks={[0, .5, 1]} />
@@ -246,22 +250,35 @@ export function SlopeAccumulationDrawing() {
 }
 
 // Diagonal hatching marks a negative cell; hue is not used for sign.
-function Hatch({ x, y, size, width = size }) {
+// Diagonal hatching; an optional clear rectangle (cell coordinates) keeps the printed value free of lines.
+function Hatch({ x, y, size, width = size, clear }) {
   const lines = [];
   for (let k = 6; k < width + size; k += 6) lines.push([Math.max(0, k - size), Math.min(k, size), Math.min(k, width), Math.max(0, k - width)]);
-  return <g className="fa-hatch-lines">{lines.map(([x1, y1, x2, y2], i) => <line key={i} x1={x + x1} y1={y + y1} x2={x + x2} y2={y + y2} />)}</g>;
+  const parts = ([x1, y1, x2, y2]) => {
+    if (!clear) return [[x1, y1, x2, y2]];
+    let lo = 0, hi = 1;
+    for (const [p, d, min, max] of [[x1, x2 - x1, clear[0], clear[2]], [y1, y2 - y1, clear[1], clear[3]]]) {
+      if (Math.abs(d) < 1e-9) { if (p < min || p > max) return [[x1, y1, x2, y2]]; continue; }
+      const a = (min - p) / d, b = (max - p) / d;
+      lo = Math.max(lo, Math.min(a, b)); hi = Math.min(hi, Math.max(a, b));
+    }
+    if (lo >= hi) return [[x1, y1, x2, y2]];
+    const at = t => [x1 + t * (x2 - x1), y1 + t * (y2 - y1)];
+    return [[0, lo], [hi, 1]].filter(([u, v]) => v - u > .01).map(([u, v]) => [...at(u), ...at(v)]);
+  };
+  return <g className="fa-hatch-lines">{lines.flatMap(parts).map(([x1, y1, x2, y2], i) => <line key={i} x1={x + x1} y1={y + y1} x2={x + x2} y2={y + y2} />)}</g>;
 }
 
 // Signed cell grid. Sign is carried by hatching and the printed value, magnitude by opacity.
 export function SignedGrid({ s, matrix, labels, maxAbs, x0, y0, cell, title }) {
   return <g>
-    {title && <text className="fa-label" x={x0} y={y0 - 34}>{title}</text>}
-    {labels.map((label, j) => <text key={`c${j}`} className="fa-label fa-muted" x={x0 + cell * (j + .5)} y={y0 - 8} textAnchor="middle">{label}</text>)}
+    {title && <text className="fa-label fa-fixed" x={x0} y={y0 - 34}>{title}</text>}
+    {labels.map((label, j) => <text key={`c${j}`} className="fa-label fa-muted fa-fixed" x={x0 + cell * (j + .5)} y={y0 - 8} textAnchor="middle">{label}</text>)}
     {matrix.map((row, i) => <g key={i}>
-      <text className="fa-label fa-muted" x={x0 - 6} y={y0 + cell * (i + .5) + 4} textAnchor="end">{labels[i]}</text>
+      <text className="fa-label fa-muted fa-fixed" x={x0 - 6} y={y0 + cell * (i + .5) + 4} textAnchor="end">{labels[i]}</text>
       {row.map((value, j) => <g key={j}>
         <rect className="fa-cell" x={x0 + cell * j} y={y0 + cell * i} width={cell - 2} height={cell - 2} style={{ fillOpacity: 0.08 + 0.45 * Math.min(1, Math.abs(value) / maxAbs) }} />
-        {value < -1e-12 && <Hatch x={x0 + cell * j} y={y0 + cell * i} size={cell - 2} />}
+        {value < -1e-12 && <Hatch x={x0 + cell * j} y={y0 + cell * i} size={cell - 2} clear={[cell * .04, cell * .24, cell * .94, cell * .76]} />}
         <text className="fa-cell-text" x={x0 + cell * (j + .5) - 1} y={y0 + cell * (i + .5) + 4} textAnchor="middle">{fmt(Math.abs(value) < 1e-12 ? 0 : value, 2)}</text>
       </g>)}
     </g>)}
@@ -365,8 +382,8 @@ export function OperatorModesDrawing() {
       <g className="fa-axes">
         <line x1={a.left} x2={a.width - a.right} y1={a.height - a.bottom} y2={a.height - a.bottom} />
         <line x1={a.left} x2={a.left} y1={a.top} y2={a.height - a.bottom} />
-        {sizes.map(n => <g key={n}><line x1={a.sx(Math.log10(n))} x2={a.sx(Math.log10(n))} y1={a.height - a.bottom} y2={a.height - a.bottom + 4} /><text x={a.sx(Math.log10(n))} y={a.height - a.bottom + 17} textAnchor="middle">{n}</text></g>)}
-        {[-6, -5, -4, -3].map(e => <g key={e}><line x1={a.left - 4} x2={a.left} y1={a.sy(e)} y2={a.sy(e)} /><text x={a.left - 7} y={a.sy(e) + 4} textAnchor="end">10{['⁻⁶', '⁻⁵', '⁻⁴', '⁻³'][e + 6]}</text></g>)}
+        {sizes.map(n => <g key={n}><line x1={a.sx(Math.log10(n))} x2={a.sx(Math.log10(n))} y1={a.height - a.bottom - 4} y2={a.height - a.bottom} /><text x={a.sx(Math.log10(n))} y={a.height - a.bottom + 17} textAnchor="middle">{n}</text></g>)}
+        {[-6, -5, -4, -3].map(e => <g key={e}><line x1={a.left} x2={a.left + 4} y1={a.sy(e)} y2={a.sy(e)} /><text x={a.left - 7} y={a.sy(e) + 4} textAnchor="end">10{['⁻⁶', '⁻⁵', '⁻⁴', '⁻³'][e + 6]}</text></g>)}
         <text className="fa-axis-name" x={(a.left + a.width - a.right) / 2} y={a.height - 6} textAnchor="middle">readings n</text>
         <text className="fa-axis-name" x={a.left + 4} y={a.top + 2} textAnchor="start">gap: eigenvalue of K/n − τⱼ</text>
       </g>

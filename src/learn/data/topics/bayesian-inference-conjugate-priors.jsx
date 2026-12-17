@@ -396,7 +396,7 @@ p(D\mid M_1)=\frac{B(\alpha+s,\beta+f)}{B(\alpha,\beta)}.
     <H3>Obtain a separate exact and library reference for this reporter</H3>
     <Prose>For these integer report counts, introduce j true adopters among the eight success reports and k among the two failure reports. Expanding their positive branches groups terms by j+k. With a Beta(2,2) prior, each term integrates as another Beta normalizer; nonnegative weights can therefore form an exact finite mixture.</Prose>
     <ReporterMixtureFigure />
-    <Prose>The 27 positive terms combine into eleven latent-count components with shapes (2+l,12−l), l=0,…,10. Their integrated prior-weighted masses normalize the mixture. This special polynomial model admits a finite exact reference; arbitrary nonconjugate models need not. With rational .9/.1 probabilities, the ordered evidence is exactly 2885223303/1430000000000.</Prose>
+    <Prose>The 27 positive terms combine into eleven latent-count components with shapes (2+l,12−l), l=0,…,10. Their integrated prior-weighted masses normalize the mixture. This special polynomial model admits a finite exact reference; arbitrary nonconjugate models need not. With rational .9/.1 probabilities, the ordered evidence is exactly 2 885 223 303/1 430 000 000 000.</Prose>
     <MathBlock>{String.raw`\begin{gathered}
 (.9\theta+.1(1-\theta))^8(.1\theta+.9(1-\theta))^2\\
 =\sum_{j=0}^8\sum_{k=0}^2 {8\choose j}{2\choose k}

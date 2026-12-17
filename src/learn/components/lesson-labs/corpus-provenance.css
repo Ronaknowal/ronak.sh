@@ -1,0 +1,14 @@
+/* Corpus provenance lesson: drawings sit on the page background. */
+.cpv-lesson .cpv-figure { margin-block: 1.75rem; }
+.cpv-lesson .cpv-svg { display: block; width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+.cpv-lesson .cpv-svg--narrow { max-width: 30rem; }
+.cpv-lesson .cpv-svg--lab { max-width: 32rem; }
+.cpv-lesson .cpv-svg text { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.cpv-lesson .cpv-svg text.cpv-mono,
+.cpv-lesson .cpv-svg tspan.cpv-mono,
+.cpv-lesson .cpv-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+
+/* Inline code: identifiers break only after . _ / # and never inside a word. */
+.cpv-lesson :not(pre) > code { overflow-wrap: normal; word-break: normal; }
+.cpv-lesson .cpv-math { overflow-x: auto; max-width: 100%; }
+.cpv-lesson .cpv-nowrap { white-space: nowrap; }

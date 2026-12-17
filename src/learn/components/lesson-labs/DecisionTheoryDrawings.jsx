@@ -14,14 +14,15 @@ export function scales({ width = 380, height = 230, left = 44, right = 16, top =
   return { sx, sy, width, height, left, right, top, bottom, x, y };
 }
 
-export function Axes({ s, xTicks = [s.x[0], s.x[1]], yTicks = [s.y[0], s.y[1]], xLabel, yLabel, xFormat = t => fmt(t, 3), yFormat = t => fmt(t, 3) }) {
+// xTickDy / yTickDx move tick labels further from the axes where a marker sits on an axis at a tick.
+export function Axes({ s, xTicks = [s.x[0], s.x[1]], yTicks = [s.y[0], s.y[1]], xLabel, yLabel, xFormat = t => fmt(t, 3), yFormat = t => fmt(t, 3), xTickDy = 17, yTickDx = 7, yLabelDx = 0 }) {
   return <g className="dt-axes">
     <line x1={s.left} x2={s.width - s.right} y1={s.height - s.bottom} y2={s.height - s.bottom} />
     <line x1={s.left} x2={s.left} y1={s.top} y2={s.height - s.bottom} />
-    {xTicks.map(t => <g key={`x${t}`}><line x1={s.sx(t)} x2={s.sx(t)} y1={s.height - s.bottom} y2={s.height - s.bottom + 4} /><text x={s.sx(t)} y={s.height - s.bottom + 17} textAnchor="middle">{xFormat(t)}</text></g>)}
-    {yTicks.map(t => <g key={`y${t}`}><line x1={s.left - 4} x2={s.left} y1={s.sy(t)} y2={s.sy(t)} /><text x={s.left - 7} y={s.sy(t) + 4} textAnchor="end">{yFormat(t)}</text></g>)}
+    {xTicks.map(t => <g key={`x${t}`}><line x1={s.sx(t)} x2={s.sx(t)} y1={s.height - s.bottom} y2={s.height - s.bottom + 4} /><text x={s.sx(t)} y={s.height - s.bottom + xTickDy} textAnchor="middle">{xFormat(t)}</text></g>)}
+    {yTicks.map(t => <g key={`y${t}`}><line x1={s.left - 4} x2={s.left} y1={s.sy(t)} y2={s.sy(t)} /><text x={s.left - yTickDx} y={s.sy(t) + 4} textAnchor="end">{yFormat(t)}</text></g>)}
     {xLabel && <text className="dt-axis-name" x={(s.left + s.width - s.right) / 2} y={s.height - 4} textAnchor="middle">{xLabel}</text>}
-    {yLabel && <text className="dt-axis-name" x={s.left} y={s.top - 6} textAnchor="start">{yLabel}</text>}
+    {yLabel && <text className="dt-axis-name" x={s.left + yLabelDx} y={s.top - 6} textAnchor="start">{yLabel}</text>}
   </g>;
 }
 
@@ -33,7 +34,7 @@ export function Drawing({ id, label, children, caption }) {
 }
 
 export function Panel({ s, label, children, size = '' }) {
-  return <svg className={`dt-svg${size ? ` dt-svg--${size}` : ''}`} viewBox={`0 0 ${s.width} ${s.height}`} role="img" aria-label={label}>
+  return <svg className={`dt-svg${size ? ` dt-svg--${size}` : ''}${s.width > 420 ? ' dt-svg--broad' : ''}`} viewBox={`0 0 ${s.width} ${s.height}`} role="img" aria-label={label}>
     <title>{label}</title>
     <defs><pattern id="dt-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#a8a294" strokeWidth="1.4" /></pattern></defs>
     {children}
@@ -153,7 +154,7 @@ export function TableShapesDrawing() {
     {cases.map((c, index) => {
       const s = scales({ width: 200, height: 160, left: 30, right: 10, top: 28, bottom: 34, y: [0, c.max] });
       return <Panel key={c.name} s={s} size="small" label={c.name}>
-        <Axes s={s} xTicks={[0, 1]} yTicks={[0, c.max]} xLabel="p" />
+        <Axes s={s} xTicks={[0, 1]} yTicks={[0, c.max]} xLabel="p" xTickDy={21} yTickDx={11} />
         <line className={`dt-line ${index === 0 ? 'dt-release' : 'dt-row-one'}`} x1={s.sx(0)} y1={s.sy(c.a[0])} x2={s.sx(1)} y2={s.sy(c.a[1])} />
         <line className={`dt-line ${index === 0 ? 'dt-quarantine' : 'dt-row-two'}`} x1={s.sx(0)} y1={s.sy(c.b[0])} x2={s.sx(1)} y2={s.sy(c.b[1])} />
         {index === 0 && <circle className="dt-fill-amber" cx={s.sx(0.125)} cy={s.sy(10)} r="4" />}
@@ -166,7 +167,7 @@ export function TableShapesDrawing() {
 
 // DT06: the four signal rules as points in the plane of fixed-state risks.
 export function RiskSetDrawing({ hull = false }) {
-  const s = scales({ width: 300, height: 270, left: 44, right: 18, top: 34, bottom: 44, x: [0, 1], y: [0, 1] });
+  const s = scales({ width: 340, height: 286, left: 44, right: 72, top: 50, bottom: 48, x: [0, 1], y: [0, 1] });
   const points = [['always low', 0, 1, 'start'], ['always high', 1, 0, 'end'], ['follow signal', 0.2, 0.2, 'start'], ['invert signal', 0.8, 0.8, 'end']];
   const prior = 0.3;
   // Iso-Bayes-risk line through the follow-signal point: (1-π)x + πy = .2.
@@ -176,7 +177,8 @@ export function RiskSetDrawing({ hull = false }) {
       ? 'Mixing rules fills in the shaded hull. Its lower-left edge, from always-low through follow-signal to always-high, holds the admissible rules: nothing in the hull is at least as good in both coordinates and better in one. Every prior is a direction; tilting a straight line against the hull touches it at that prior’s Bayes rules, which is why, with finitely many states, admissible rules are Bayes rules for some prior.'
       : 'Each rule is a point: its error rate if the state is low (horizontal) and if it is high (vertical). Invert-signal lies up and to the right of follow-signal, so follow-signal dominates it. The dashed line joins all points with Bayes risk .2 at prior .3; no rule lies below it, and follow-signal sits on it.'}>
     <Panel s={s} label="Risk plane with four rule points">
-      <Axes s={s} xTicks={[0, 0.5, 1]} yTicks={[0, 0.5, 1]} xLabel="R(low, δ)" yLabel="R(high, δ)" />
+      <Axes s={s} xTicks={[0, 0.5, 1]} yTicks={[0, 0.5, 1]} xLabel="R(low, δ)" xTickDy={22} yTickDx={11} />
+      <g className="dt-axes"><text className="dt-axis-name" x={s.left} y="20">R(high, δ)</text></g>
       {hull && <path className="dt-fill-muted" opacity="0.18" d={`M${s.sx(0)},${s.sy(1)} L${s.sx(0.2)},${s.sy(0.2)} L${s.sx(1)},${s.sy(0)} L${s.sx(0.8)},${s.sy(0.8)} Z`} />}
       {hull && <path className="dt-line dt-result" d={`M${s.sx(0)},${s.sy(1)} L${s.sx(0.2)},${s.sy(0.2)} L${s.sx(1)},${s.sy(0)}`} />}
       {!hull && <line className="dt-line dt-cmp" x1={s.sx(0)} y1={s.sy(Math.min(0.2 / prior, 1))} x2={s.sx(line[1][0])} y2={s.sy(0)} />}
@@ -184,11 +186,10 @@ export function RiskSetDrawing({ hull = false }) {
         <circle className="dt-fill-ref" cx={s.sx(x)} cy={s.sy(y)} r="4.5" />
         {x > 0.9
           ? <>
-            <line className="dt-edge" x1={s.sx(x) - 3} y1={s.sy(y) - 5} x2={s.sx(x) - 8} y2={s.sy(y) - 58} />
-            <text x={s.sx(x) - 4} y={s.sy(y) - 86} textAnchor="end">always</text>
-            <text x={s.sx(x) - 4} y={s.sy(y) - 64} textAnchor="end">high</text>
+            <text x={s.sx(x) + 10} y={s.sy(y) - 26} textAnchor="start">always</text>
+            <text x={s.sx(x) + 10} y={s.sy(y) - 6} textAnchor="start">high</text>
           </>
-          : <text x={s.sx(x) + (anchor === 'start' ? (y > 0.9 ? 16 : 8) : -8)} y={s.sy(y) + (y > 0.9 ? 16 : name === 'invert signal' ? 22 : -8)} textAnchor={anchor}>{name}</text>}
+          : <text x={s.sx(x) + (anchor === 'start' ? (y > 0.9 ? 12 : 8) : -8)} y={s.sy(y) + (y > 0.9 ? -6 : name === 'invert signal' ? 22 : -8)} textAnchor={anchor}>{name}</text>}
       </g>)}
     </Panel>
   </Drawing>;
@@ -210,7 +211,7 @@ export function ChowRejectDrawing() {
         <text x={s.sx(k + 0.5)} y={(s.sy(p) + s.sy(0)) / 2 + 5} textAnchor="middle" className="dt-strong">{fmt(p)}</text>
       </g>)}
       <line className="dt-line dt-ref" x1={s.sx(0)} x2={s.sx(3)} y1={s.sy(threshold)} y2={s.sy(threshold)} />
-      <text x={s.sx(3) + 4} y={s.sy(threshold) + 4} className="dt-small">1 − c<tspan baselineShift="sub" fontSize="9">r</tspan></text>
+      <text x={s.sx(3) + 4} y={s.sy(threshold) + 4} className="dt-small">1 − c<tspan baselineShift="sub" fontSize="0.8em">r</tspan></text>
       <Marker kind="fallback" x={s.sx(3) + 26} y={s.sy(0.3)} r={7} selected />
       <text x={s.sx(3) + 26} y={s.sy(0.3) + 26} textAnchor="middle" className="dt-small">reject</text>
     </Panel>
@@ -323,8 +324,8 @@ export function ValidationOrderDrawing() {
     <Panel s={s} size="wide" label="Stage arrow and two score strips">
       {stages.map(([first, second], i) => <g key={first}>
         <rect className="dt-cell" x={20 + i * 112} y="6" width="98" height="42" />
-        <text x={69 + i * 112} y="23" textAnchor="middle" className="dt-small">{first}</text>
-        <text x={69 + i * 112} y="40" textAnchor="middle" className="dt-small">{second}</text>
+        <text x={69 + i * 112} y="22" textAnchor="middle" className="dt-small">{first}</text>
+        <text x={69 + i * 112} y="42" textAnchor="middle" className="dt-small">{second}</text>
         {i < 3 && <path className="dt-edge" d={`M${120 + i * 112},27 l8,0 m-4,-4 l4,4 l-4,4`} />}
       </g>)}
       {[['validation', validation, 2.6], ['test', test, 1.2]].map(([name, cases, row]) => <g key={name}>
@@ -427,8 +428,8 @@ export function RegretDrawing() {
         <text x={grid.x + 38} y="162" textAnchor="middle" className="dt-small">state 1</text>
         <text x={grid.x + 118} y="162" textAnchor="middle" className="dt-small">state 2</text>
       </g>)}
-      <path className="dt-edge" d="M205,86 l40,0 m-6,-6 l6,6 l-6,6" />
-      <text x="225" y="74" textAnchor="middle" className="dt-small">− (0, 7)</text>
+      <path className="dt-edge" d="M205,90 l40,0 m-6,-6 l6,6 l-6,6" />
+      <text x="225" y="77" textAnchor="middle" className="dt-small">− (0, 7)</text>
     </Panel>
   </Drawing>;
 }

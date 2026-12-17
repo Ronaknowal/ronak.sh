@@ -5,7 +5,7 @@
    uncovered connection, and a light neutral fill a true literal. No green or olive. */
 import { useState } from 'react';
 import { formulaPresets, coverPresets, literalName, formatFormula, parseFormula, evaluateFormula, reduceFormulaToClique, inspectSelection, firstCliqueChoices, isCover, matchingCover } from '../../data/intractability-models.js';
-import { fit } from './IntractabilityFigures.jsx';
+import { fit, rimLine } from './IntractabilityFigures.jsx';
 import './intractability-labs.css';
 const name = vertex => String.fromCharCode(65 + vertex);
 const names = vertices => vertices.length ? vertices.map(name).join(', ') : '∅';
@@ -79,12 +79,12 @@ function OccurrenceGraph({
     {state.graph.edges.map(([from, to]) => {
       const [x1, y1] = at.get(from);
       const [x2, y2] = at.get(to);
-      return <line key={`${from}-${to}`} x1={x1} y1={y1} x2={x2} y2={y2} className="it-edge is-faint" />;
+      return <line key={`${from}-${to}`} {...rimLine([x1, y1], [x2, y2], [24, 16])} className="it-edge is-faint" />;
     })}
     {state.pairs.map(pair => {
       const [x1, y1] = at.get(pair.first.id);
       const [x2, y2] = at.get(pair.second.id);
-      return <line key={`${pair.first.id}-${pair.second.id}`} x1={x1} y1={y1} x2={x2} y2={y2} className={pair.compatible ? 'it-edge is-amber' : 'it-edge is-forbidden'} />;
+      return <line key={`${pair.first.id}-${pair.second.id}`} {...rimLine([x1, y1], [x2, y2], [24, 16])} className={pair.compatible ? 'it-edge is-amber' : 'it-edge is-forbidden'} />;
     })}
     {state.graph.vertices.map(vertex => {
       const [x, y] = at.get(vertex.id);
@@ -139,7 +139,7 @@ export function CoverMatchingLab() {
         const covered = selected.includes(u) || selected.includes(v);
         const matching = approximation.matching.includes(index);
         const className = matching ? `it-edge is-blue${covered ? '' : ' is-dashed'}` : covered ? 'it-edge' : 'it-edge is-forbidden';
-        return <line key={`${u}-${v}`} x1={coverPositions[u][0]} y1={coverPositions[u][1]} x2={coverPositions[v][0]} y2={coverPositions[v][1]} className={className} />;
+        return <line key={`${u}-${v}`} {...rimLine(coverPositions[u], coverPositions[v], 21)} className={className} />;
       })}
       {coverPositions.map(([x, y], vertex) => <g key={vertex} className={selected.includes(vertex) ? 'it-vertex is-amber' : 'it-vertex'}><circle cx={x} cy={y} r="21" /><text x={x} y={y + 7} className="it-t20 it-mid">{name(vertex)}</text><title>{name(vertex)}: {selected.includes(vertex) ? 'selected' : 'not selected'}</title></g>)}
     </svg>

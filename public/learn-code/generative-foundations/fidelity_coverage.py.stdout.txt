@@ -1,0 +1,12 @@
+model                           held-out log-lik  fidelity  coverage
+commute model (made the data)             -3.771     1.000     0.938
+fitted three-route mixture                -3.888     1.000     0.963
+one normal                                -4.064     0.900     1.000
+bike route only                          -20.650     1.000     0.562
+routes too narrow (x0.4)                  -5.927     1.000     0.650
+routes too wide (x2.5)                    -3.954     0.912     0.938
+copy machine                            -197.409     1.000     0.875
+1% model, 99% noise                       -4.760     0.525     0.963
+
+1% model loses 0.990 nats per time; the bound is log 100 = 4.605
+samples from the 1% model that come from the commute model: 0 of 80

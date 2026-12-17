@@ -1,0 +1,17 @@
+{"chunk_id": "al02#0", "record_id": "al02", "source_id": "gutenberg-alice", "text": "So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid),"}
+{"chunk_id": "al02#1", "record_id": "al02", "source_id": "gutenberg-alice", "text": "whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit"}
+{"chunk_id": "al02#2", "record_id": "al02", "source_id": "gutenberg-alice", "text": "with pink eyes ran close by her."}
+{"chunk_id": "al03#0", "record_id": "al03", "source_id": "gutenberg-alice", "text": "There was nothing so _very_ remarkable in that; nor did Alice think it so _very_ much out of the way to hear the Rabbit"}
+{"chunk_id": "al03#1", "record_id": "al03", "source_id": "gutenberg-alice", "text": "say to itself, “Oh dear! Oh dear! I shall be late!” (when she thought it over afterwards, it occurred to her that she ought"}
+{"chunk_id": "al03#2", "record_id": "al03", "source_id": "gutenberg-alice", "text": "to have wondered at this, but at the time it all seemed quite natural); but when the Rabbit actually _took a watch out of"}
+{"chunk_id": "al03#3", "record_id": "al03", "source_id": "gutenberg-alice", "text": "its waistcoat-pocket_, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had"}
+{"chunk_id": "al03#4", "record_id": "al03", "source_id": "gutenberg-alice", "text": "never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across"}
+{"chunk_id": "al03#5", "record_id": "al03", "source_id": "gutenberg-alice", "text": "the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge."}
+{"chunk_id": "al04#0", "record_id": "al04", "source_id": "gutenberg-alice", "text": "In another moment down went Alice after it, never once considering how in the world she was to get out again."}
+{"chunk_id": "al05#0", "record_id": "al05", "source_id": "gutenberg-alice", "text": "The rabbit-hole went straight on like a tunnel for some way, and then dipped suddenly down, so suddenly that Alice had not a moment"}
+{"chunk_id": "al05#1", "record_id": "al05", "source_id": "gutenberg-alice", "text": "to think about stopping herself before she found herself falling down a very deep well."}
+{"chunk_id": "rq03#0", "record_id": "rq03", "source_id": "requests-docs", "text": "Sends a GET request. :param url: URL for the new :class:`Request` object. :param params: (optional) Dictionary, list of tuples or bytes to send in"}
+{"chunk_id": "rq03#1", "record_id": "rq03", "source_id": "requests-docs", "text": "the query string for the :class:`Request`. :param \\*\\*kwargs: Optional arguments that ``request`` takes. :return: :class:`Response <Response>` object :rtype: requests.Response"}
+{"chunk_id": "id01#0", "record_id": "id01", "source_id": "idna-docs", "text": "Re-map the characters in the string according to UTS46 processing."}
+{"chunk_id": "f07#0", "record_id": "f07", "source_id": "lantern-forum", "text": "Contact me at plover dot notes at example dot org if you would like photographs of the 1865 printing for the club archive."}
+{"chunk_id": "f09#0", "record_id": "f09", "source_id": "lantern-forum", "text": "Someone asked me what the one-line summary of the attrs package is. It calls itself classes without boilerplate, which is a fair description."}

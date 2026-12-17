@@ -1,4 +1,5 @@
 import {useId, useLayoutEffect, useRef, useState} from 'react';
+import {useLabelClearance} from './labelClearance.js';
 
 export const ink = {
   cyan: '#97BFCA', amber: '#EDC267', violet: '#B8A6DA', rose: '#E6A1B0',
@@ -56,10 +57,11 @@ export function Plot({domain = [-1, 3], range = [-1, 3], equal = false, xLabel =
   const ref = useRef(null), probe = useRef(null);
   const [size, setSize] = useState({width: 520, font: 16});
   const uid = useId().replace(/:/g, '');
+  useLabelClearance(ref);
   useLayoutEffect(() => {
     const measure = () => {
       const width = ref.current.getBoundingClientRect().width;
-      const font = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const font = Math.min(parseFloat(getComputedStyle(document.documentElement).fontSize), Math.max(14, width / 22)) /* a narrow column with a large default font keeps about 22 label widths across; labels stay at 12 CSS px or more */;
       setSize(previous => Math.abs(previous.width-width)<.1 && Math.abs(previous.font-font)<.01 ? previous : {width, font});
     };
     const observer = new ResizeObserver(measure);
@@ -69,7 +71,7 @@ export function Plot({domain = [-1, 3], range = [-1, 3], equal = false, xLabel =
     return () => observer.disconnect();
   }, []);
   const f = size.font, width = Math.max(160, size.width);
-  const left = 3.1*f, right = 1.2*f;
+  const left = Math.max(3.1, Math.max(number(range[0],3).length, number(range[1],3).length)*.55*.875+.9)*f, right = 1.2*f;
   const wrap = text => {
     const capacity=Math.max(12,Math.floor((width-left-right)/(.5*f))), lines=[''];
     for(const word of text.split(' ')){const i=lines.length-1;if(lines[i] && lines[i].length+1+word.length>capacity)lines.push(word);else lines[i]+=(lines[i]?' ':'')+word;}
@@ -91,7 +93,7 @@ export function Plot({domain = [-1, 3], range = [-1, 3], equal = false, xLabel =
   const path = (points,c='cyan',props={}) => <path d={points.map((p,i)=>`${i?'L':'M'}${x(p[0])},${y(p[1])}`).join(' ')} fill="none" stroke={color(c)} strokeWidth="2.4" {...props}/>;
   const curve = (fn,c='cyan',lo=domain[0],hi=domain[1],props={}) => path(Array.from({length:161},(_,i)=>{const xx=lo+(hi-lo)*i/160;return [xx,fn(xx)];}),c,props);
   const polygon = (points,c='cyan',props={}) => <polygon points={points.map(p=>`${x(p[0])},${y(p[1])}`).join(' ')} fill={color(c)} fillOpacity=".12" {...props}/>;
-  const mark = (p,{color:c='cyan',shape='circle',hollow=false,selected=false,label='',dx=0,dy=-.65,anchor='middle'}={}) => <g><Shape x={x(p[0])} y={y(p[1])} radius={.23*f} color={color(c)} shape={shape} hollow={hollow}/>{selected && <circle cx={x(p[0])} cy={y(p[1])} r={.48*f} fill="none" stroke={ink.neutral} strokeWidth="1.6"/>}{label && <text x={x(p[0])+dx*f} y={y(p[1])+dy*f} textAnchor={anchor} fill={color(c)}>{label}</text>}</g>;
+  const mark = (p,{color:c='cyan',shape='circle',hollow=false,selected=false,label='',dx=0,dy=-.65,anchor='middle',fixed=false}={}) => <g><Shape x={x(p[0])} y={y(p[1])} radius={.23*f} color={color(c)} shape={shape} hollow={hollow}/>{selected && <circle cx={x(p[0])} cy={y(p[1])} r={.48*f} fill="none" stroke={ink.neutral} strokeWidth="1.6"/>}{label && <text {...(fixed?{}:{'data-clear':'','data-ax':x(p[0]),'data-ay':y(p[1])})} x={x(p[0])+dx*f} y={y(p[1])+dy*f} textAnchor={anchor} fill={color(c)}>{label}</text>}</g>;
   const ticks = values => {
     const axisLength=values===domain?pw:ph, span=values[1]-values[0];
     const room=Math.max(2.4,(Math.max(number(values[0],3).length,number(values[1],3).length)*.55+.6)*.875)*f;
@@ -107,7 +109,7 @@ export function Plot({domain = [-1, 3], range = [-1, 3], equal = false, xLabel =
   };
   const keys = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
   const interactive = onPoint ? {tabIndex:0, className:'co-draggable', onPointerDown:event=>{event.currentTarget.setPointerCapture(event.pointerId);pick(event);}, onPointerMove:event=>{if(event.buttons)pick(event);}, onKeyDown:event=>{const k=keys[event.key];if(k && onNudge){event.preventDefault();onNudge(k);}}} : {};
-  return <div ref={ref} className="co-plot"><span ref={probe} className="co-rem-probe"/><svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={description || `${yLabel} against ${xLabel}`} style={{fontSize:.875*f}} {...interactive}><defs><marker id={`co-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker><clipPath id={`co-clip-${uid}`}><rect x={left-.6*f} y={top-.7*f} width={pw+1.2*f} height={ph+1.4*f}/></clipPath></defs><path d={`M${left} ${top}V${top+ph}H${left+pw}`} fill="none" stroke="#666"/>{domain[0]<0 && domain[1]>0 && line([0,range[0]],[0,range[1]],'#494949')}{range[0]<0 && range[1]>0 && line([domain[0],0],[domain[1],0],'#494949')}{ticks(domain).map(v=><text key={v} x={x(v)} y={top+ph+1.3*f} textAnchor={v===domain[0]?'start':v===domain[1]?'end':'middle'}>{number(v,3)}</text>)}{ticks(range).map(v=><text key={v} x={left-.35*f} y={y(v)+.3*f} textAnchor="end">{number(v,3)}</text>)}{!htmlAxes && <><text x={left} y={1.15*f}>{yLines.map((label,i)=><tspan key={i} x={left} dy={i?f:0}>{label}</tspan>)}</text><text x={left+pw/2} y={top+ph+2.8*f} textAnchor="middle">{xLines.map((label,i)=><tspan key={i} x={left+pw/2} dy={i?f:0}>{label}</tspan>)}</text></>}<g clipPath={`url(#co-clip-${uid})`}>{children({x,y,f,line,arrow,path,curve,polygon,mark,color})}</g></svg>{htmlAxes && <><div className="co-html-axis" style={{left,top:.1*f,width:pw}}>{yLines.map((label,i)=><div key={i}>{label}</div>)}</div><div className="co-html-axis" style={{left,top:top+ph+2.05*f,width:pw,textAlign:"center"}}>{xLines.map((label,i)=><div key={i}>{label}</div>)}</div></>}</div>;
+  return <div ref={ref} className="co-plot"><span ref={probe} className="co-rem-probe"/><svg width="100%" height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={description || `${yLabel} against ${xLabel}`} style={{fontSize:.875*f}} {...interactive}><defs><marker id={`co-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker><clipPath id={`co-clip-${uid}`}><rect x={left-.6*f} y={top-.7*f} width={pw+1.2*f} height={ph+1.4*f}/></clipPath></defs><path d={`M${left} ${top}V${top+ph}H${left+pw}`} fill="none" stroke="#666"/>{domain[0]<0 && domain[1]>0 && line([0,range[0]],[0,range[1]],'#494949')}{range[0]<0 && range[1]>0 && line([domain[0],0],[domain[1],0],'#494949')}{ticks(domain).map(v=><text key={v} x={x(v)} y={top+ph+1.5*f} textAnchor={v===domain[0]?'start':v===domain[1]?'end':'middle'}>{number(v,3)}</text>)}{ticks(range).map(v=><text key={v} x={left-.6*f} y={y(v)+.3*f} textAnchor="end">{number(v,3)}</text>)}{!htmlAxes && <><text x={left} y={1.15*f}>{yLines.map((label,i)=><tspan key={i} x={left} dy={i?f:0}>{label}</tspan>)}</text><text x={left+pw/2} y={top+ph+2.8*f} textAnchor="middle">{xLines.map((label,i)=><tspan key={i} x={left+pw/2} dy={i?f:0}>{label}</tspan>)}</text></>}<g clipPath={`url(#co-clip-${uid})`}>{children({x,y,f,line,arrow,path,curve,polygon,mark,color})}</g></svg>{htmlAxes && <><div className="co-html-axis" style={{left,top:.1*f,width:pw}}>{yLines.map((label,i)=><div key={i}>{label}</div>)}</div><div className="co-html-axis" style={{left,top:top+ph+2.05*f,width:pw,textAlign:"center"}}>{xLines.map((label,i)=><div key={i}>{label}</div>)}</div></>}</div>;
 }
 
 export function Bars({rows, low = 0, high, label}) {

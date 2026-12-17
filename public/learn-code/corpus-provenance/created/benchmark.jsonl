@@ -1,0 +1,6 @@
+{"item_id": "b1", "question": "In the opening paragraph of Alice's Adventures in Wonderland, what does Alice think is the use of a book without pictures or conversations?", "answer": "She thinks such a book is of no use."}
+{"item_id": "b2", "question": "Which object does the Requests library provide to manage and persist settings such as cookies, auth and proxies across requests?", "answer": "A Session object."}
+{"item_id": "b3", "question": "Which Python library function returns the installation location of the cacert.pem certificate bundle?", "answer": "certifi.where()"}
+{"item_id": "b4", "question": "How many sentences does the shortest paragraph of chapter one of Alice contain, counting the one about the rabbit-hole?", "answer": "One."}
+{"item_id": "b5", "question": "What short phrase does the attrs package use as its one-line description of itself?", "answer": "Classes Without Boilerplate"}
+{"item_id": "b6", "question": "Which exception does the idna package raise when bidirectional text requirements are not satisfied?", "answer": "IDNABidiError"}

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { FlowLab, FlowSlider } from './LessonFlow.jsx';
 import { xorKernelState, xorScore, SVM_XOR_POINTS, SVM_XOR_LABELS, svmPairStep, svmPairFixture, dot } from '../../data/svm-reading-flow-models.js';
 import observations from '../../data/svm-reading-flow-observations.js';
-import { Scene, Text, Wire, Port, Mark, Plane, Curve, Grid, Fit, number as n, vectorText as v, colors as c, FlowControls, FlowReadout, ExactInput, Select, Reset, ExactTable } from './SvmReadingFlowDrawing.jsx';
+import { Scene, Text, Wire, Port, Mark, Plane, segmentHitsBox, textBox, Curve, Grid, Fit, number as n, vectorText as v, colors as c, FlowControls, FlowReadout, ExactInput, Select, Reset, ExactTable } from './SvmReadingFlowDrawing.jsx';
 import { Stack, Cell } from './SvmReadingFlowStack.jsx';
 
 const hueOf = label => label < 0 ? c.negative : c.positive;
@@ -130,12 +130,18 @@ export function PairInvestigation({ model, setModel, pair, setPair, commits, set
   const commit = () => { if (commits < 16) { setModel({ ...model, alpha: s.after }); setCommits(x => x + 1); } };
   const duplicate = model.points.length === 2;
   const oldX = px(model.alpha[pair[0]]), oldY = py(model.alpha[pair[1]]);
+  // The old-pair label takes the first spot beside its mark that meets no stroke: the box frame, the
+  // balance segment, the step arrow or the candidate ring.
+  const segment = [px(model.alpha[pair[0]] - s.sign * s.lower), py(model.alpha[pair[1]] + s.lower), px(model.alpha[pair[0]] - s.sign * s.upper), py(model.alpha[pair[1]] + s.upper)];
+  const ring = [px(candidateI), py(candidateJ)], frame = [[70, 50, 360, 50], [360, 50, 360, 340], [360, 340, 70, 340], [70, 340, 70, 50]];
+  const oldStrokes = [...frame, segment, ...(s.bestDelta !== 0 ? [[oldX, oldY, ring[0], ring[1]]] : [])];
+  const oldSpot = [[14, 5, 'start'], [-14, 5, 'end'], [14, -14, 'start'], [-14, -14, 'end'], [14, 24, 'start'], [-14, 24, 'end'], [0, -18, 'middle'], [0, 30, 'middle']].find(([dx, dy, anchor]) => { const box = textBox(oldX + dx, oldY + dy, 'old', anchor); return !oldStrokes.some(seg => segmentHitsBox(seg, box)) && !(ring[0] + 9 > box.x0 && ring[0] - 9 < box.x1 && ring[1] + 9 > box.y0 && ring[1] - 9 < box.y1); }) || [14, 5, 'start'];
   return <FlowLab label={gainOnly ? 'Maximize the legal one-dimensional pair gain' : 'A pair can move only along its balance segment'}>
     {!gainOnly ? <Scene label="Coefficient box and balance segment with the old and proposed pair positions" width={420} height={400}>
       <rect x="70" y="50" width="290" height="290" fill="none" stroke={c.neutral}/><Text x={70} y={30}>box 0 ≤ αᵢ, αⱼ ≤ C={n(model.c)}</Text><Text x={215} y={372} anchor="middle">αᵢ (row {pair[0]})</Text><Text x={62} y={196} anchor="end">αⱼ</Text>
       <Text x={70} y={392} anchor="middle">0</Text><Text x={360} y={392} anchor="middle">C</Text>
       <Wire x1={px(model.alpha[pair[0]] - s.sign * s.lower)} y1={py(model.alpha[pair[1]] + s.lower)} x2={px(model.alpha[pair[0]] - s.sign * s.upper)} y2={py(model.alpha[pair[1]] + s.upper)} hue={c.query} strokeWidth={2.5}/>
-      <Mark x={oldX} y={oldY} kind={0} label="old" labelDx={14} labelDy={s.sign === 1 ? -12 : 26}/><circle cx={px(candidateI)} cy={py(candidateJ)} r="7" fill="none" stroke={c.query} strokeWidth="2"/>{s.bestDelta !== 0 && <Wire x1={oldX} y1={oldY} x2={px(candidateI)} y2={py(candidateJ)} hue={c.query} arrow/>}
+      <Mark x={oldX} y={oldY} kind={0} label="old" labelDx={oldSpot[0]} labelDy={oldSpot[1]} anchor={oldSpot[2]}/><circle cx={px(candidateI)} cy={py(candidateJ)} r="7" fill="none" stroke={c.query} strokeWidth="2"/>{s.bestDelta !== 0 && <Wire x1={oldX} y1={oldY} x2={px(candidateI)} y2={py(candidateJ)} hue={c.query} arrow/>}
     </Scene> : <><Curve xmin={s.lower === s.upper ? s.lower - .1 : s.lower} xmax={s.lower === s.upper ? s.upper + .1 : s.upper} ymin={Math.min(0, ...s.curve.map(r => r.gain)) - .05} ymax={Math.max(.1, ...s.curve.map(r => r.gain)) + .05} xLabel="legal step δ" yLabel="dual gain gδ − ½qδ²" gutter={60} mark={s.bestDelta} markLabel={`chosen δ=${n(s.bestDelta)}`} curves={[{ hue: c.query, fn: delta => s.g * delta - .5 * s.q * delta ** 2 }]} dots={[{ x: s.bestDelta, y: s.improvement }]}/>
 </>}
     {!gainOnly && <FlowControls><Select name="Fixture" value={duplicate ? 'duplicate' : 'rows'} options={[['rows', 'Three rows, C=1.2'], ['duplicate', 'Opposite labels at one input, C=1.2']]} onChange={value => { setModel(svmPairFixture(value === 'duplicate')); setPair([0, 1]); setCommits(0); }}/>{!duplicate && <Select name="Pair (i, j)" value={pair.join(',')} options={[[0, 1], [0, 2], [1, 2]].map(([i, j]) => [`${i},${j}`, `Rows ${i} and ${j}`])} onChange={value => setPair(value.split(',').map(Number))}/>}</FlowControls>}

@@ -1,0 +1,17 @@
+SciPy 1.16.2, scikit-learn 1.7.2, NumPy 2.4.4
+
+normal log density, scratch vs scipy.stats.norm.logpdf: 0.0
+
+GaussianMixture: w 0.548 mean 18.00 sd 3.35, w 0.315 mean 36.25 sd 3.86, w 0.137 mean 51.02 sd 3.88
+scratch EM:      w 0.547 mean 18.00 sd 3.34, w 0.315 mean 36.24 sd 3.89, w 0.137 mean 51.01 sd 3.89
+held-out score(): -3.889   scratch mean log density: -3.889
+score_samples matches the scratch log density: True
+
+predict_proba:    [[0.012, 0.988, 0.0], [0.0, 0.961, 0.039]]
+scratch posterior: [[0.012, 0.988, 0.0], [0.0, 0.961, 0.039]]
+
+sample(8) labels: [0, 0, 0, 1, 1, 1, 1, 2]
+sample(8) times:  [40.0, 44.9, 43.5, 14.7, 21.2, 17.5, 17.7, 52.6]
+
+KernelDensity score_samples matches scratch: True
+KernelDensity score() = -308.03 (sum over 80 times); mean = -3.850

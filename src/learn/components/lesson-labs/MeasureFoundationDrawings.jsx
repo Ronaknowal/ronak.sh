@@ -321,7 +321,8 @@ function RationalTranslates() {
                         strokeDasharray="3 3"
                       />
                       <circle cx={x(v + q)} cy={25 + i * 35} r={5} fill={mc[i + 1]} />
-                      <MLabel x={x(v + q) + 10} y={30 + i * 35}>
+                      {/* The label sits on the side away from the dashed shift line. */}
+                      <MLabel x={x(v + q) + (q < 0 ? -10 : 10)} y={30 + i * 35} anchor={q < 0 ? 'end' : 'start'}>
                         {['a', 'b', 'c'][i]}
                       </MLabel>
                     </g>

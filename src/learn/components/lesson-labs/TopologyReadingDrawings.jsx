@@ -539,14 +539,14 @@ export function InterleavingDrawing() {
   const names = ['ε', 'ε + η', 'ε + 2η'];
   const box = (x, y, text, tone, dashed) => <g>
     <rect x={x - 46} y={y - 20} width={92} height={38} rx={5} fill="none" stroke={tone} strokeWidth={1.8} strokeDasharray={dashed ? '5 4' : undefined} />
-    <Label x={x} y={y + 5} tone={tone}>{text}</Label>
+    <Label x={x} y={y + 3} size={15} tone={tone}>{text}</Label>
   </g>;
   return <Fig id="T16" label="Two rows of nested complexes, Kᶠ and Kᵍ, joined by slanted shift arrows of size η"
     caption={<>Top row: the f-filtration; bottom row (dashed): the g-filtration on the same complex. Horizontal arrows are ordinary inclusions. If every cell’s entry values differ by at most η, a cell present in K<sup>f</sup><sub>ε</sub> is present in K<sup>g</sup><sub>ε+η</sub>, and back again: the slanted arrows. Going down and up returns you two steps along the row, matching its inclusion. That compatible ladder is an <em>interleaving</em>, and the stability theorem turns it into d<sub>B</sub> ≤ η.</>}>
     <Panel label="Interleaving ladder between two filtrations" viewBox="0 0 352 214">
       {xs.map((x, i) => <g key={i}>
-        {box(x, top, <>K<tspan dy={-6} fontSize={10}>f</tspan><tspan dy={10} fontSize={11}>{names[i]}</tspan></>, NEUTRAL, false)}
-        {box(x, bottom, <>K<tspan dy={-6} fontSize={10}>g</tspan><tspan dy={10} fontSize={11}>{names[i]}</tspan></>, CYAN, true)}
+        {box(x, top, <>K<tspan dy={-6} fontSize={12.5}>f</tspan><tspan dy={10} fontSize={12.5}>{names[i]}</tspan></>, NEUTRAL, false)}
+        {box(x, bottom, <>K<tspan dy={-6} fontSize={12.5}>g</tspan><tspan dy={10} fontSize={12.5}>{names[i]}</tspan></>, CYAN, true)}
       </g>)}
       {[0, 1].map(i => <g key={i}>
         <Arrow x1={xs[i] + 48} y1={top} x2={xs[i + 1] - 50} y2={top} tone={MUTED} />
@@ -580,7 +580,7 @@ export function OutlierDrawing() {
       {square.map(([b, d], i) => <line key={i} x1={bx(b)} y1={152 + i * 10} x2={bx(d)} y2={152 + i * 10} stroke={NEUTRAL} strokeWidth={4} />)}
       <Label x={20} y={196} anchor="start" size={12} tone={MUTED}>H₀ with it</Label>
       {withOutlier.map(([b, d], i) => <line key={i} x1={bx(b)} y1={208 + i * 10} x2={bx(d)} y2={208 + i * 10} stroke={i === 3 ? AMBER : NEUTRAL} strokeWidth={4} />)}
-      <Label x={bx(far) - 4} y={256} anchor="end" size={12} tone={AMBER}>[0, √101): d<tspan dy={3} fontSize={9}>B</tspan><tspan dy={-3}> = √101/2 ≈ 5.02</tspan></Label>
+      <Label x={bx(far) - 4} y={256} anchor="end" size={14} tone={AMBER}>[0, √101): d<tspan dy={3} fontSize={12.5}>B</tspan><tspan dy={-3}> = √101/2 ≈ 5.02</tspan></Label>
     </Panel>
   </Fig>;
 }

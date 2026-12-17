@@ -1,0 +1,47 @@
+modes covered at step 6000 (of 8), one number per seed, then the mean
+  plain                        seeds 100 101      [1, 0]  mean 0.5
+  unrolled                     seeds 100 101      [8, 8]  mean 8.0
+  minibatch                    seeds 100 101      [2, 8]  mean 5.0
+  r1 gamma 0.1                 seeds 100 101      [1, 1]  mean 1.0
+  r1 gamma 1                   seeds 100 101      [1, 0]  mean 0.5
+  r1 gamma 10                  seeds 100 101      [8, 8]  mean 8.0
+  spectral                     seeds 100 101      [0, 1]  mean 0.5
+  two-rates G 0.0001 D 0.001   seeds 100 101      [1, 8]  mean 4.5
+  two-rates G 0.00025 D 0.001  seeds 100 101      [1, 0]  mean 0.5
+  two-rates G 0.001 D 0.004    seeds 100 101      [8, 0]  mean 4.0
+
+modes covered averaged over steps 4000-6000, per seed (smooths out one lucky checkpoint)
+  plain                         0.7  0.3   range 0.3 to 0.7
+  unrolled                      8.0  8.0   range 8.0 to 8.0
+  minibatch                     3.7  8.0   range 3.7 to 8.0
+  r1 gamma 0.1                  0.4  0.1   range 0.1 to 0.4
+  r1 gamma 1                    0.1  0.4   range 0.1 to 0.4
+  r1 gamma 10                   7.9  7.1   range 7.1 to 7.9
+  spectral                      0.3  1.1   range 0.3 to 1.1
+  two-rates G 0.0001 D 0.001    0.1  7.2   range 0.1 to 7.2
+  two-rates G 0.00025 D 0.001   0.1  0.4   range 0.1 to 0.4
+  two-rates G 0.001 D 0.004     7.6  0.3   range 0.3 to 7.6
+
+share of good samples at step 6000, per seed
+  plain                        0.15 0.00
+  unrolled                     0.89 0.77
+  minibatch                    0.45 0.93
+  r1 gamma 0.1                 0.02 0.07
+  r1 gamma 1                   0.01 0.00
+  r1 gamma 10                  0.47 0.78
+  spectral                     0.01 0.03
+  two-rates G 0.0001 D 0.001   0.05 0.27
+  two-rates G 0.00025 D 0.001  0.11 0.00
+  two-rates G 0.001 D 0.004    0.74 0.00
+
+seconds per run on this CPU (several runs shared the machine, so timings vary)
+  plain                        32 to 32
+  unrolled                     165 to 490
+  minibatch                    209 to 498
+  r1 gamma 0.1                 49 to 82
+  r1 gamma 1                   50 to 95
+  r1 gamma 10                  48 to 91
+  spectral                     54 to 91
+  two-rates G 0.0001 D 0.001   50 to 55
+  two-rates G 0.00025 D 0.001  49 to 54
+  two-rates G 0.001 D 0.004    48 to 57

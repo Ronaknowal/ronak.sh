@@ -69,14 +69,16 @@ export function LorenzEquilibria() {
     <DynFigure id="D45" label={`Equilibria of the Lorenz system for ρ = ${s.rho} in the x–z projection, and a schematic contracting volume`}>
       <DynKey items={[[{ colour: c.derived, marker: 'filled' }, 'filled: attracting'], [{ colour: c.derived, marker: 'saddle' }, 'ringed cross: saddle (some directions attract, at least one repels)'], [{ colour: '#efb95f88' }, 'the whole computed path to t = 24']]} />
       <Projection label="x–z projection of the whole path with the equilibria marked by their stability" rows={trace.rows} cursor={4800} axes={[0, 2]} colour="#efb95f55" showSelected={false}
-        extra={({ x, y }) => trace.equilibria.map((e, k) => <g key={k}><DynPoint x={x(e[0])} y={y(e[2])} kind={equilibriumKind(s.rho, k)} colour={c.derived} r={7} />
-          <DynText x={x(e[0]) + (k === 2 ? -12 : 12)} y={y(e[2]) + (k === 0 ? -12 : -14)} anchor={k === 2 ? 'end' : 'start'} colour={c.derived}>{k === 0 ? 'origin' : k === 1 ? 'C+' : 'C−'}</DynText></g>)} />
+        extra={({ x, y }) => trace.equilibria.map((e, k) => <DynPoint key={k} x={x(e[0])} y={y(e[2])} kind={equilibriumKind(s.rho, k)} colour={c.derived} r={7} />)} />
+      {/* Named here rather than on the drawing, where the dense path would run through the names. */}
+      <p className="dyn-values">Equilibria: the origin at the bottom centre{trace.equilibria.length > 1 ? '; C− at the centre of the left wing and C+ at the centre of the right wing' : ''}.</p>
       <DynScene label="Schematic: a small ball becomes a thinner, stretched ellipse with smaller volume" width={440} height={176}>
         <circle cx={90} cy={75} r={44} fill={c.second} fillOpacity={0.25} stroke={c.second} />
         <DynArrow x1={150} y1={75} x2={240} y2={75} colour={c.guide} />
-        <DynText x={195} y={62} anchor="middle" colour={c.guide}>flow for time t</DynText>
+        <DynText x={195} y={42} anchor="middle" colour={c.guide}>flow for</DynText>
+        <DynText x={195} y={66} anchor="middle" colour={c.guide}>time t</DynText>
         <ellipse cx={340} cy={75} rx={80} ry={10} fill={c.second} fillOpacity={0.25} stroke={c.second} />
-        <DynText x={300} y={124} anchor="middle" colour={c.text}>volume × e<tspan dy="-0.5em" fontSize="75%">−41t/3</tspan></DynText>
+        <DynText x={300} y={124} anchor="middle" colour={c.text}>volume × e<tspan dy="-0.5em" fontSize="85%">−41t/3</tspan></DynText>
         <DynText x={300} y={158} anchor="middle" colour={c.guide}>schematic, not to scale</DynText>
       </DynScene>
     </DynFigure>
@@ -104,11 +106,11 @@ export function RungeKuttaProbes() {
         {trials.slice(1).map((trial, k) => <g key={k}>
           <line x1={x(1)} y1={y(1)} x2={x(trial.state[0])} y2={y(trial.state[1])} stroke={c.guide} strokeDasharray="4 3" />
           <DynPoint x={x(trial.state[0])} y={y(trial.state[1])} kind="open" colour={c.derived} r={5} />
-          <DynText x={x(trial.state[0]) + 8} y={y(trial.state[1]) + (k === 0 ? 16 : -6)} colour={c.derived}>trial {k + 2}</DynText>
+          <DynText x={x(trial.state[0]) + 8} y={y(trial.state[1]) + (k === 0 ? 16 : k === 1 ? 18 : -6)} colour={c.derived}>trial {k + 2}</DynText>
         </g>)}
-        <DynPoint x={x(1)} y={y(1)} colour={c.first} /><DynText x={x(1) + 8} y={y(1) + 4} colour={c.first}>start</DynText>
+        <DynPoint x={x(1)} y={y(1)} colour={c.first} /><DynText x={x(1) + 30} y={y(1) + 5} colour={c.first}>start</DynText>
         <DynPoint x={x(accepted[0])} y={y(accepted[1])} kind="square" colour={c.second} r={5} />
-        <DynText x={x(accepted[0])} y={y(accepted[1]) + 24} anchor="middle" colour={c.second}>accepted endpoint</DynText>
+        <DynText x={x(accepted[0]) - 14} y={y(accepted[1]) - 2} anchor="end" colour={c.second}>accepted endpoint</DynText>
       </g>}
     </DynPlot>
     <p className="dyn-values">Probe times: {times.map(t => dynNumber(t, 4)).join(', ')}.</p>
@@ -179,8 +181,8 @@ export function EulerIncrements() {
         <DynText x={x(1) + 10} y={y(-0.22)} colour={c.correction}>Δp = −0.5</DynText>
         <DynText x={x(1) + 10} y={y(-0.5) + 20} colour={c.correction}>(1, −0.5)</DynText>
         <DynText x={x(-1.45)} y={y(-1.35)} colour={c.text}>h = 0.5</DynText>
-        <DynArrow x1={x(0.2)} y1={y(1.15)} x2={x(0.6)} y2={y(0.95)} colour={c.exact} width={1.4} />
-        <DynText x={x(-0.2)} y={y(1.25)} colour={c.exact}>exact: clockwise</DynText>
+        <DynArrow x1={x(0.25)} y1={y(1.08)} x2={x(0.62)} y2={y(0.9)} colour={c.exact} width={1.4} />
+        <DynText x={x(0.08)} y={y(1.3)} size={13} colour={c.exact}>exact: clockwise</DynText>
       </g>}
     </OscillatorPlane>
   </DynFigure>;
@@ -196,8 +198,9 @@ export function KickDrift() {
         <DynArrow x1={x(1)} y1={y(-0.5)} x2={x(0.75)} y2={y(-0.5)} colour={c.second} width={2.4} />
         <DynPoint x={x(1)} y={y(0)} colour={c.first} /><DynPoint x={x(0.75)} y={y(-0.5)} colour={c.second} r={6} />
         <DynText x={x(1) + 8} y={y(-0.25)} colour={c.second}>1. kick</DynText>
-        <DynText x={x(0.88)} y={y(-0.5) + 24} anchor="middle" colour={c.second}>2. drift</DynText>
-        <DynText x={x(0.7)} y={y(-0.5) - 10} anchor="end" colour={c.second}>(0.75, −0.5)</DynText>
+        <DynText x={x(1) + 8} y={y(-0.5) + 24} colour={c.second}>2. drift</DynText>
+        <line x1={x(0.75)} y1={y(-0.5) + 8} x2={x(0.64)} y2={y(-0.97)} stroke={c.second} strokeWidth={1} strokeDasharray="2 3" />
+        <DynText x={x(0.2)} y={y(-1.25)} colour={c.second}>(0.75, −0.5)</DynText>
       </g>}
     </OscillatorPlane>
   </DynFigure>;
@@ -213,14 +216,13 @@ export function UpdateArea() {
   ];
   return <DynFigure id="D51" label="Unit square mapped by the forward Euler and kick–drift matrices at h = 0.5"
     caption="The unit square (dashed) is mapped by [[1, 0.5], [−0.5, 1]] to a parallelogram of area 1.25 (forward Euler) and by [[0.75, 0.5], [−0.5, 1]] to one of area 1 (kick–drift). Equal area does not mean every point keeps its radius.">
-    <div className="dyn-stack">{shapes.map(shape => <DynPlot key={shape.name} label={`Square and its image under ${shape.name}`} xDomain={[-0.2, 1.8]} yDomain={[-0.8, 1.2]} equal width={320} height={320}
+    <div className="dyn-stack">{shapes.map(shape => <div key={shape.name}><p className="dyn-values" style={{ color: shape.colour }}>{shape.name} (h = 0.5)</p><DynPlot label={`Square and its image under ${shape.name}`} xDomain={[-0.2, 1.8]} yDomain={[-0.8, 1.2]} equal width={320} height={320}
       xTicks={[0, 1, 1.5]} yTicks={[-0.5, 0, 0.5]} xLabel="q" yLabel="p">
       {({ x, y }) => <g>
         <polygon points={square.map(([u, v]) => `${x(u)},${y(v)}`).join(' ')} fill="none" stroke={c.exact} strokeDasharray="5 4" />
         <polygon points={square.map(p => apply(shape.m, p)).map(([u, v]) => `${x(u)},${y(v)}`).join(' ')} fill={shape.colour} fillOpacity={0.25} stroke={shape.colour} strokeWidth={2} />
-        <DynText x={x(0.75)} y={y(1.12)} anchor="middle" colour={shape.colour}>{shape.name} (h = 0.5)</DynText>
       </g>}
-    </DynPlot>)}</div>
+    </DynPlot></div>)}</div>
   </DynFigure>;
 }
 
@@ -285,11 +287,11 @@ export function GradientMultiplier() {
       xTicks={[-1.5, 0, 0.5, 1, 1.8]} yTicks={[0, 1, 2.25, 3.3]} xLabel="parameter x" yLabel="loss L(x) = kx²/2"
       series={[{ points: dynSamples(-1.8, 1.8, L, 160), colour: c.derived }]}>
       {({ x, y }) => <g>
-        <DynPoint x={x(1)} y={y(1)} colour={c.first} /><DynText x={x(1) + 8} y={y(1) - 8} colour={c.first}>start</DynText>
+        <DynPoint x={x(1)} y={y(1)} colour={c.first} /><DynText x={x(1) + 10} y={y(1) + 20} colour={c.first}>start</DynText>
         <DynArrow x1={x(1)} y1={y(1) + 14} x2={x(0.5)} y2={y(0.25) - 6} colour={c.second} /><DynPoint x={x(0.5)} y={y(0.25)} kind="square" colour={c.second} r={5} />
-        <DynText x={x(0.5) - 12} y={y(0.25) + 5} anchor="end" colour={c.second}>η = 0.25</DynText>
+        <DynText x={x(0.6)} y={y(0.08)} colour={c.second}>η = 0.25</DynText>
         <DynArrow x1={x(1) - 4} y1={y(1) - 4} x2={x(-1.5) + 6} y2={y(2.25) + 4} colour={c.correction} dashed /><DynPoint x={x(-1.5)} y={y(2.25)} kind="square" colour={c.correction} r={5} />
-        <DynText x={x(-1.5)} y={y(2.25) - 12} anchor="middle" colour={c.correction}>η = 1.25</DynText>
+        <DynText x={x(-1.5) + 10} y={y(2.25) - 16} colour={c.correction}>η = 1.25</DynText>
       </g>}
     </DynPlot>
   </DynFigure>;
@@ -339,7 +341,7 @@ export function RolloutDefect() {
       xTicks={[0, 1, 2, 3, 4]} yTicks={[0, 0.25, 0.5, 1]} xLabel="update n" yLabel="state"
       series={[{ points: truth.map((v, n) => [n, v]), colour: c.exact, dashed: true, marks: 'filled', markSize: 4 }, { points: model.map((v, n) => [n, v]), colour: c.correction, marks: 'square', markSize: 4 }]}>
       {({ x, y }) => truth.map((v, n) => n > 0 && <g key={n}><line x1={x(n)} x2={x(n)} y1={y(v)} y2={y(model[n])} stroke={c.derived} strokeWidth={3} />
-        <DynText x={x(n) + (n === 4 ? -8 : 6)} y={n === 4 ? y(model[n]) - 22 : y((v + model[n]) / 2) + 4} anchor={n === 4 ? 'end' : 'start'} colour={c.derived}>{dynNumber(model[n] - v, 4)}</DynText></g>)}
+        <DynText x={x(n) + (n === 4 ? -8 : 6)} y={n === 4 ? y(model[n]) - 46 : y(model[n]) - 10} anchor={n === 4 ? 'end' : 'start'} colour={c.derived}>{dynNumber(model[n] - v, 4)}</DynText></g>)}
     </DynPlot>
     <DynKey items={[[{ colour: c.exact, shape: 'dashed' }, 'true rule F(x) = x/2'], [{ colour: c.correction, shape: 'square' }, 'model G(x) = x/2 + 0.1'], [{ colour: c.derived }, 'rollout error']]} />
   </DynFigure>;

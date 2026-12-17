@@ -7,7 +7,7 @@
   container: sp-mechanism / inline-size;
 }
 .stochastic-processes-lesson .sp-figure figcaption { margin-top: 1rem; line-height: 1.7; }
-.stochastic-processes-lesson { overflow-wrap: anywhere; }
+.stochastic-processes-lesson { overflow-wrap: break-word; word-break: normal; }
 .sp-reading-region, .sp-plot { min-width: 0; max-width: 100%; }
 .sp-scroll-hint { font-size: .83em; line-height: 1.6; margin-block: .5rem; }
 .sp-svg { display: block; height: auto; overflow: visible; color: #ded5bf; }
@@ -56,7 +56,8 @@
   .sp-stackable th, .sp-stackable td { border: 0; text-align: left; padding: .12rem 0; }
   .sp-stackable td::before { content: attr(data-label) ": "; color: #a9a08c; }
   .sp-matrix table { font-size: .72em; }
-  .sp-matrix :is(th, td) { padding: .35rem .4rem; }
+  /* em, not rem: with enlarged text the cell padding shrinks with the matrix text, so the matrix fits the column. */
+  .sp-matrix :is(th, td) { padding: .35em .3em; }
 }
 @container sp-mechanism (max-width: 18rem) {
   .sp-label { font-size: 14px; }

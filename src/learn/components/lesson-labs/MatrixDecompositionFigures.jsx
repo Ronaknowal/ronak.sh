@@ -36,9 +36,31 @@ function tickValues([low, high], step) {
 /** Equal physical coordinate scales on a symmetric range or an explicit x/y domain.
  * Short endpoint labels stay on the drawing; long descriptions/values reflow in HTML.
  * Comparisons also use a dash pattern; residuals and auxiliary constructions are dotted.
- * Labels keep their requested offset unless it would collide with an earlier label or
- * tick value; then the nearest free position around the same mark is used. */
-const labelCandidates = [[10, -10, 'start'], [10, 20, 'start'], [-10, -10, 'end'], [-10, 20, 'end'], [0, -14, 'middle'], [0, 26, 'middle'], [16, 6, 'start'], [-16, 6, 'end'], [24, -24, 'start'], [-24, -24, 'end'], [24, 36, 'start'], [-24, 36, 'end'], [0, -30, 'middle'], [0, 42, 'middle']];
+ * Labels keep their requested offset unless it would collide with an earlier label, a tick value
+ * or a drawn stroke (axis, arrow shaft or head, curve, segment, right-angle mark, point); then the
+ * nearest free position around the same mark is used. Faint grid lines stop short of every label. */
+const labelCandidates = [[10, -10, 'start'], [10, 20, 'start'], [-10, -10, 'end'], [-10, 20, 'end'], [0, -14, 'middle'], [0, 26, 'middle'], [16, 6, 'start'], [-16, 6, 'end'], [24, -24, 'start'], [-24, -24, 'end'], [24, 36, 'start'], [-24, 36, 'end'], [0, -30, 'middle'], [0, 42, 'middle'],
+  [34, 6, 'start'], [-34, 6, 'end'], [34, -24, 'start'], [-34, -24, 'end'], [34, 36, 'start'], [-34, 36, 'end'], [0, -44, 'middle'], [0, 56, 'middle'],
+  ...[38, -28, 50, -40].flatMap(dy => [-4, 4, -20, 20].flatMap(dx => [[dx, dy, dx < 0 ? 'end' : 'start'], [dx, dy, dx < 0 ? 'start' : 'end']]))];
+/** Whether segment (x1,y1)-(x2,y2) passes through box [left, top, right, bottom] (Liang–Barsky). */
+function segmentHitsBox([x1, y1, x2, y2], [l, t, r, b]) {
+  let lo = 0, hi = 1;
+  const dx = x2 - x1, dy = y2 - y1;
+  for (const [p, q] of [[-dx, x1 - l], [dx, r - x1], [-dy, y1 - t], [dy, b - y1]]) {
+    if (Math.abs(p) < 1e-12) { if (q < 0) return false; continue; }
+    const u = q / p;
+    if (p < 0) { if (u > hi) return false; if (u > lo) lo = u; } else { if (u < lo) return false; if (u < hi) hi = u; }
+  }
+  return lo <= hi;
+}
+/** The parts of a straight grid line (fixed coordinate `at`, running from `from` to `to`) outside every box. */
+function gridPieces(vertical, at, from, to, boxes) {
+  const cuts = boxes.filter(b => vertical ? b[0] < at && b[2] > at : b[1] < at && b[3] > at).map(b => vertical ? [b[1], b[3]] : [b[0], b[2]]).sort((p, q) => p[0] - q[0]);
+  const pieces = []; let cursor = from;
+  for (const [a, z] of cuts) { if (a > cursor) pieces.push([cursor, Math.min(a, to)]); cursor = Math.max(cursor, z); }
+  if (cursor < to) pieces.push([cursor, to]);
+  return pieces.filter(([a, z]) => z - a > .5);
+}
 export function DecompositionPlane({ label, range = 3, domain, tickStep, axisNames = ['x', 'y'], arrows = [], curves = [], segments = [], points = [], rightAngles = [], texts = [] }) {
   const id = useId().replace(/:/g, '');
   const xr = domain?.x ?? [-range, range], yr = domain?.y ?? [-range, range];
@@ -51,36 +73,71 @@ export function DecompositionPlane({ label, range = 3, domain, tickStep, axisNam
   const xy = ([x, y]) => [left + (x - xr[0]) * scale, 35 + (yr[1] - y) * scale];
   const [originX, originY] = xy([0, 0]);
   const hasXAxis = yr[0] <= 0 && yr[1] >= 0, hasYAxis = xr[0] <= 0 && xr[1] >= 0;
-  const placed = [];
+  // Every drawn stroke a label must keep clear of, in viewBox units.
+  const strokes = [];
+  const addPath = pts => { for (let k = 1; k < pts.length; k++) strokes.push([...pts[k - 1], ...pts[k]]); };
+  if (hasXAxis) strokes.push([left - 10, originY, plotWidth + left + 12, originY]);
+  if (hasYAxis) strokes.push([originX, plotHeight + 47, originX, 25]);
+  curves.forEach(curve => addPath(curve.points.map(xy)));
+  segments.forEach(seg => strokes.push([...xy(seg.from), ...xy(seg.to)]));
+  const rightAnglePaths = rightAngles.map(r => { const size = r.size ?? .15; return [xy([r.at[0] + r.u[0] * size, r.at[1] + r.u[1] * size]), xy([r.at[0] + (r.u[0] + r.v[0]) * size, r.at[1] + (r.u[1] + r.v[1]) * size]), xy([r.at[0] + r.v[0] * size, r.at[1] + r.v[1] * size])]; });
+  rightAnglePaths.forEach(addPath);
+  arrows.forEach(a => {
+    const start = xy(a.from || [0, 0]), end = xy(a.to);
+    strokes.push([...start, ...end]);
+    if (a.labelAt) strokes.push([...end, ...xy(a.labelAt)]);
+    const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+    if (length < 1e-6) { strokes.push([end[0] - 4, end[1] - 4, end[0] + 4, end[1] + 4], [end[0] - 4, end[1] + 4, end[0] + 4, end[1] - 4]); return; }
+    // The marker (6×6 units, tip at refX 5) scales with the stroke width.
+    const sw = a.width ?? 2.5, ux = (end[0] - start[0]) / length, uy = (end[1] - start[1]) / length;
+    const tip = [end[0] + ux * sw, end[1] + uy * sw], base = [end[0] - ux * 5 * sw, end[1] - uy * 5 * sw];
+    const side1 = [base[0] - uy * 3 * sw, base[1] + ux * 3 * sw], side2 = [base[0] + uy * 3 * sw, base[1] - ux * 3 * sw];
+    addPath([side1, tip, side2, side1]);
+  });
+  points.forEach(p => { const [cx, cy] = xy(p.at); strokes.push([cx - 4, cy - 4, cx + 4, cy + 4], [cx - 4, cy + 4, cx + 4, cy - 4]); });
+  const placed = [], labelBoxes = [];
   const boxOf = (x, y, text, anchor) => { const w = [...String(text)].length * 8.6 + 2; const x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x; return [x0, y - 13, x0 + w, y + 4]; };
-  const free = b => b[0] >= 0 && b[2] <= width && b[1] >= 0 && b[3] <= height && !placed.some(p => b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1]);
+  const clashes = b => (b[0] < 0 || b[2] > width || b[1] < 0 || b[3] > height ? 100 : 0)
+    + placed.filter(p => b[0] < p[2] && b[2] > p[0] && b[1] < p[3] && b[3] > p[1]).length * 10
+    + strokes.filter(seg => segmentHitsBox(seg, [b[0] - 1.5, b[1] - 1.5, b[2] + 1.5, b[3] + 1.5])).length;
   xTicks.forEach(t => { if (t !== 0) placed.push(boxOf(xy([t, 0])[0], 35 + plotHeight + 22, valueText(t), 'middle')); });
   yTicks.forEach(t => { if (t !== 0) placed.push(boxOf(left - 8, xy([0, t])[1] + 4, valueText(t), 'end')); });
-  if (hasXAxis) placed.push(boxOf(plotWidth + left + 15, originY - 4, axisNames[0], 'start'));
-  if (hasYAxis) placed.push(boxOf(originX + 9, 23, axisNames[1], 'start'));
-  if (hasXAxis && hasYAxis) placed.push(boxOf(originX - 17, originY + 19, '0', 'start'));
-  function place([px, py], text, dx, dy, anchor) {
-    for (const [cx, cy, ca] of [[dx, dy, anchor], ...labelCandidates]) {
-      const b = boxOf(px + cx, py + cy, text, ca);
-      if (free(b)) { placed.push(b); return { x: px + cx, y: py + cy, anchor: ca }; }
+  if (hasXAxis) { const b = boxOf(plotWidth + left + 15, originY - 4, axisNames[0], 'start'); placed.push(b); labelBoxes.push(b); }
+  if (hasYAxis) { const b = boxOf(originX + 9, 23, axisNames[1], 'start'); placed.push(b); labelBoxes.push(b); }
+  function bestSpot([px, py], text, dx, dy, anchor, candidates) {
+    let best = null;
+    for (const [cx, cy, ca] of [[dx, dy, anchor], ...candidates]) {
+      const b = boxOf(px + cx, py + cy, text, ca), cost = clashes(b);
+      if (!best || cost < best.cost) best = { cost, b, spot: { x: px + cx, y: py + cy, anchor: ca, text } };
+      if (cost === 0) break;
     }
-    placed.push(boxOf(px + dx, py + dy, text, anchor));
-    return { x: px + dx, y: py + dy, anchor };
+    return best;
   }
-  const pointLabels = points.map(p => p.label ? place(xy(p.at), p.label, p.dx ?? 8, p.dy ?? -8, p.anchor || 'start') : null);
+  /** Places a label clear of strokes and earlier labels. When the full text has no clear spot and a
+   * short form is given (the full value is also printed in HTML), the short form is used instead. */
+  function place(at, text, dx, dy, anchor, candidates = labelCandidates, short) {
+    let best = bestSpot(at, text, dx, dy, anchor, candidates);
+    if (best.cost > 0 && short) { const alt = bestSpot(at, short, dx, dy, anchor, candidates); if (alt.cost < best.cost) best = alt; }
+    placed.push(best.b); labelBoxes.push(best.b);
+    return best.spot;
+  }
+  // The origin "0" sits below-left of the axes crossing unless a curve or arrow runs through it.
+  const originLabel = hasXAxis && hasYAxis ? place([originX, originY], '0', -17, 19, 'start', [[-17, -6, 'start'], [5, 19, 'start'], [-23, 19, 'start'], [-23, -6, 'start'], [-17, 30, 'start'], [-12, 14, 'start'], [-36, 19, 'start'], [-36, -6, 'start'], [6, 36, 'start'], [-17, 40, 'start'], [6, 28, 'start'], [-30, 30, 'start'], [-38, -14, 'start'], [8, -20, 'start'], [-30, 44, 'start'], [-44, 22, 'start']]) : null;
+  const pointLabels = points.map(p => p.label ? place(xy(p.at), p.label, p.dx ?? 8, p.dy ?? -8, p.anchor || 'start', labelCandidates, p.short) : null);
   const arrowLabels = arrows.map(a => a.label ? place(a.labelAt ? xy(a.labelAt) : xy(a.to), a.label, a.dx ?? 8, a.dy ?? -9, a.anchor || 'start') : null);
   const textLabels = texts.map(t => place(xy(t.at), t.text, t.dx ?? 0, t.dy ?? 0, t.anchor || 'start'));
+  const gridBoxes = labelBoxes.map(b => [b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2]);
   return <div className="decomposition-plane" style={{ maxWidth: `${(24 * width / 300).toFixed(2)}rem` }}>
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
       <title>{label}</title>
       <defs><marker id={id} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="context-stroke" /></marker></defs>
-      {xTicks.map(t => <g key={`x${t}`} className="decomposition-grid"><line x1={xy([t, 0])[0]} y1="35" x2={xy([t, 0])[0]} y2={35 + plotHeight} />{t !== 0 && <text x={xy([t, 0])[0]} y={35 + plotHeight + 22} textAnchor="middle">{valueText(t)}</text>}</g>)}
-      {yTicks.map(t => <g key={`y${t}`} className="decomposition-grid"><line x1={left} y1={xy([0, t])[1]} x2={left + plotWidth} y2={xy([0, t])[1]} />{t !== 0 && <text x={left - 8} y={xy([0, t])[1] + 4} textAnchor="end">{valueText(t)}</text>}</g>)}
+      {xTicks.map(t => { const gx = xy([t, 0])[0]; return <g key={`x${t}`} className="decomposition-grid">{gridPieces(true, gx, 35, 35 + plotHeight, gridBoxes).map(([a, z]) => <line key={a} x1={gx} y1={a} x2={gx} y2={z} />)}{t !== 0 && <text x={gx} y={35 + plotHeight + 22} textAnchor="middle">{valueText(t)}</text>}</g>; })}
+      {yTicks.map(t => { const gy = xy([0, t])[1]; return <g key={`y${t}`} className="decomposition-grid">{gridPieces(false, gy, left, left + plotWidth, gridBoxes).map(([a, z]) => <line key={a} x1={a} y1={gy} x2={z} y2={gy} />)}{t !== 0 && <text x={left - 8} y={gy + 4} textAnchor="end">{valueText(t)}</text>}</g>; })}
       <path className="decomposition-axis" d={`${hasXAxis ? `M${left - 10} ${originY}H${plotWidth + left + 12}` : ''}${hasYAxis ? `M${originX} ${plotHeight + 47}V25` : ''}`} />
-      {hasXAxis && <text x={plotWidth + left + 15} y={originY - 4}>{axisNames[0]}</text>}{hasYAxis && <text x={originX + 9} y="23">{axisNames[1]}</text>}{hasXAxis && hasYAxis && <text x={originX - 17} y={originY + 19}>0</text>}
+      {hasXAxis && <text x={plotWidth + left + 15} y={originY - 4}>{axisNames[0]}</text>}{hasYAxis && <text x={originX + 9} y="23">{axisNames[1]}</text>}{originLabel && <text x={originLabel.x} y={originLabel.y} textAnchor={originLabel.anchor}>0</text>}
       {curves.map((curve, i) => <polyline key={i} points={curve.points.map(p => xy(p).join(',')).join(' ')} fill="none" stroke={decompositionColors[curve.kind || 'reference']} strokeWidth="2" strokeDasharray={curve.dash ?? (curve.kind === 'comparison' ? '6 4' : undefined)} />)}
       {segments.map((s, i) => { const start = xy(s.from), end = xy(s.to); return <line key={i} x1={start[0]} y1={start[1]} x2={end[0]} y2={end[1]} stroke={decompositionColors[s.kind || 'reference']} strokeWidth={s.width ?? 2} strokeDasharray={s.dash ?? (s.solid ? undefined : '2 4')} />; })}
-      {rightAngles.map((r, i) => { const size = r.size ?? .15; const a = xy([r.at[0] + r.u[0] * size, r.at[1] + r.u[1] * size]), b = xy([r.at[0] + (r.u[0] + r.v[0]) * size, r.at[1] + (r.u[1] + r.v[1]) * size]), c = xy([r.at[0] + r.v[0] * size, r.at[1] + r.v[1] * size]); return <path key={i} d={`M${a.join(' ')}L${b.join(' ')}L${c.join(' ')}`} fill="none" stroke={decompositionColors[r.kind || 'reference']} strokeWidth="1.4" />; })}
+      {rightAngles.map((r, i) => { const [a, b, c] = rightAnglePaths[i]; return <path key={i} d={`M${a.join(' ')}L${b.join(' ')}L${c.join(' ')}`} fill="none" stroke={decompositionColors[r.kind || 'reference']} strokeWidth="1.4" />; })}
       {arrows.map((a, i) => {
         const start = xy(a.from || [0, 0]), end = xy(a.to);
         const zero = Math.hypot(a.to[0] - (a.from?.[0] || 0), a.to[1] - (a.from?.[1] || 0)) < 1e-10;
@@ -89,7 +146,7 @@ export function DecompositionPlane({ label, range = 3, domain, tickStep, axisNam
         const spot = arrowLabels[i];
         return <g key={i}><line x1={start[0]} y1={start[1]} x2={end[0]} y2={end[1]} stroke={color} strokeWidth={a.width ?? 2.5} strokeDasharray={a.dash ?? (a.kind === 'comparison' ? '6 4' : undefined)} markerEnd={zero ? undefined : `url(#${id})`} />{zero && <circle cx={end[0]} cy={end[1]} r="4" fill={color} />}{a.labelAt && <line x1={end[0]} y1={end[1]} x2={labelPosition[0]} y2={labelPosition[1]} stroke={color} strokeWidth="1" strokeDasharray="2 4" />}{spot && <text className="decomposition-label" x={spot.x} y={spot.y} textAnchor={spot.anchor}>{a.label}</text>}</g>;
       })}
-      {points.map((p, i) => { const pos = xy(p.at), spot = pointLabels[i]; return <g key={i}><circle cx={pos[0]} cy={pos[1]} r="4" fill={decompositionColors[p.kind || 'current']} />{spot && <text className="decomposition-label" x={spot.x} y={spot.y} textAnchor={spot.anchor}>{p.label}</text>}</g>; })}
+      {points.map((p, i) => { const pos = xy(p.at), spot = pointLabels[i]; return <g key={i}><circle cx={pos[0]} cy={pos[1]} r="4" fill={decompositionColors[p.kind || 'current']} />{spot && <text className="decomposition-label" x={spot.x} y={spot.y} textAnchor={spot.anchor}>{spot.text}</text>}</g>; })}
       {texts.map((t, i) => { const spot = textLabels[i]; return <text key={i} className="decomposition-label" x={spot.x} y={spot.y} textAnchor={spot.anchor} style={t.kind ? { fill: decompositionColors[t.kind] } : undefined}>{t.text}</text>; })}
     </svg>
   </div>;
@@ -159,9 +216,9 @@ export function TallQProjectionFigure() {
       <line x1={p3([0, 0, 0])[0]} y1={p3([0, 0, 0])[1]} x2={p3([0, 1, 0])[0]} y2={p3([0, 1, 0])[1]} stroke="#edc267" strokeWidth="2.5" markerEnd={`url(#${id})`} />
       <path d={`M${pt([.15, 0, 0])}L${pt([.15, .15, 0])}L${pt([0, .15, 0])}`} fill="none" stroke="#edc267" strokeWidth="1.4" />
       <text className="decomposition-label" x={p3([1, 0, 0])[0] + 2} y={p3([1, 0, 0])[1] + 22}>q₁</text>
-      <text className="decomposition-label" x={p3([0, 1, 0])[0] - 8} y={p3([0, 1, 0])[1] - 8} textAnchor="end">q₂</text>
+      <text className="decomposition-label" x={p3([0, 1, 0])[0] + 6} y={p3([0, 1, 0])[1] + 10}>q₂</text>
       <text className="decomposition-label" x={p3(b)[0] + 9} y={p3(b)[1] + 2}>b</text>
-      <text className="decomposition-label" x={p3(foot)[0] + 10} y={p3(foot)[1] + 18}>QQᵀb</text>
+      <text className="decomposition-label" x={p3(foot)[0] - 21} y={p3(foot)[1] + 28} textAnchor="end">QQᵀb</text>
       <text className="decomposition-label" x={p3([1.1, .8, .5])[0] + 9} y={p3([1.1, .8, .5])[1] + 5}>r</text>
       <text className="decomposition-label" x="8" y="256">plane of q₁, q₂</text>
     </svg>
@@ -208,7 +265,7 @@ export function EquationLinesDrawing({ rows, solution }) {
     texts.push({ at: end, text: `row ${i + 1}`, kind: styles[i].kind, anchor: i === 0 ? 'end' : 'start', dx: i === 0 ? -6 : 6, dy: end[1] > 3.5 ? 18 : -8 });
   });
   const description = rows.map((row, i) => `current row ${i + 1}: ${equationText(row)}`).join('; ');
-  return <DecompositionPlane domain={domain} tickStep={1} axisNames={['x₁', 'x₂']} label={`Equations as lines. ${description}.${solution ? ` They meet at ${vectorText(solution)}.` : ''}`} segments={segments} texts={texts} points={solution ? [{ at: solution, label: vectorText(solution), dx: 8, dy: solution[1] > 3 ? 20 : -10, anchor: solution[0] > 2 ? 'end' : 'start' }] : []} />;
+  return <DecompositionPlane domain={domain} tickStep={1} axisNames={['x₁', 'x₂']} label={`Equations as lines. ${description}.${solution ? ` They meet at ${vectorText(solution)}.` : ''}`} segments={segments} texts={texts} points={solution ? [{ at: solution, label: vectorText(solution), short: 'x', dx: 8, dy: solution[1] > 3 ? 20 : -10, anchor: solution[0] > 2 ? 'end' : 'start' }] : []} />;
 }
 
 export function QrGeometryDrawing({ model = qrGeometry(), live = false }) {
@@ -386,7 +443,7 @@ export function BackwardStabilityFigure() {
     <svg className="decomposition-spectrum decomposition-errors" viewBox="0 0 380 250" role="img" aria-label={`Log-scale median relative errors. ${backwardStabilityMedians.map(m => `tan θ = ${m.tan}: QR ${scientificText(m.qr)}, normal equations ${scientificText(m.normal)}`).join('; ')}.`}>
       <title>Median relative error, QR versus normal equations</title>
       <path className="decomposition-axis" d={`M60 ${top - 6}V${bottom}H372`} />
-      {[-12, -9, -6, -3].map(e => <g key={e}><line className="decomposition-grid" x1="60" x2="372" y1={y(10 ** e)} y2={y(10 ** e)} /><text x="52" y={y(10 ** e) + 5} textAnchor="end">{powerOfTen(e)}</text></g>)}
+      {/* The top grid line stops short of the κ²u label just below it. */}{[-12, -9, -6, -3].map(e => <g key={e}><line className="decomposition-grid" x1="60" x2={e === -3 ? 334 : 372} y1={y(10 ** e)} y2={y(10 ** e)} /><text x="52" y={y(10 ** e) + 5} textAnchor="end">{powerOfTen(e)}</text></g>)}
       <line x1="60" x2="372" y1={y(normalEstimate)} y2={y(normalEstimate)} stroke="#97bfca" strokeWidth="1.2" strokeDasharray="2 4" />
       <text x="370" y={y(normalEstimate) - 7} textAnchor="end" className="decomposition-label">κ²u</text>
       {backwardStabilityMedians.map((m, i) => { const x = 110 + i * 100; return <g key={m.tan}>

@@ -205,6 +205,6 @@ export function GridConvolution() {
     </Plot>
     <ReturnVectors grid={grid} />
     <Table caption="Complete finite grid convolution and return interpolation" headers={['node', 'field x,y', 'return weight', 'weighted field x,y']} rows={grid.fields.map((v, i) => [`T${i}(${grid.nodes[i].join(',')})`, v.map(a => number(a, 9)).join(', '), number(grid.interpolation[i]), v.map(a => number(a * grid.interpolation[i], 9)).join(', ')]).concat([['query (1.2, 1.3)', 'sum of four weighted fields', 'sum 1', grid.returned.map(a => number(a, 9)).join(', ')]])} />
-    <p>Constructed force-related kernel F(r)=r/(1+‖r‖²)². At each grid node T, sum charge(S)F(T−S); all other charges are zero. The same translated kernel defines the finite convolution. Bilinear query weights (.56, .14, .24, .06) return the field to (1.2, 1.3). This opens distribution→convolution→interpolation; it is not an FFT execution, a fitted map, a complete normalized t-SNE force, or a measured approximation error.</p>
+    <p>Constructed force-related kernel F(r)=r/(1+‖r‖²)². At each grid node T, sum charge(S)F(T−S); all other charges are zero. The same translated kernel defines the finite convolution. Bilinear query weights (.56, .14, .24, .06) return the field to (1.2, 1.3). This opens distribution → convolution → interpolation; it is not an FFT execution, a fitted map, a complete normalized t-SNE force, or a measured approximation error.</p>
   </>;
 }

@@ -35,7 +35,7 @@ export function OppositeConnection() {
           strokeDasharray: '6 4'
         })}{p.path([[1, 1], [.7, .35], [.2, .15], [-.1, .3], [-.7, -.4], [-1, -1]], C.neutral, {
           strokeDasharray: '2 5'
-        })}{p.mark([1, 1], 'reference')}{p.mark([-1, -1], 'reference')}{p.mark([0, 0], 'invalid', 'crossing', true)}</>}</FactorPlane><Plot domain={[0, 1]} range={[0, .55]} xLabel="straight path parameter t" yLabel="actual loss">{p => <>{p.curve(t => modePaths(t).oppositeLoss, C.invalid, 0, 1, {
+        })}{p.mark([1, 1], 'reference')}{p.mark([-1, -1], 'reference')}{p.mark([0, 0], 'invalid', 'crossing', true, { dx: .6, dy: 1.3 })}</>}</FactorPlane><Plot domain={[0, 1]} range={[0, .55]} xLabel="straight path parameter t" yLabel="actual loss">{p => <>{p.curve(t => modePaths(t).oppositeLoss, C.invalid, 0, 1, {
           strokeDasharray: '6 4'
         })}{p.mark([.5, .5], 'invalid', '.5', true)}</>}</Plot><Equation>Dotted curved route is schematic and still crosses a=0. The reciprocal b=1/a has a singular break at a=0; it is not a continuous connection. For any finite b on that crossing, ab=0 and F=.5.</Equation></Figure>;
 }
@@ -67,7 +67,7 @@ export function HiddenDescent() {
       point: [0, .2],
       label: 'y:.04',
       role: 'y'
-    }]} /><Plot domain={[-.5, .5]} range={[-.025, 0]} xLabel="omitted parameter z" yLabel="F(0,0,z)=−.1z²">{p => <>{p.curve(z => -.1 * z * z, C.z)}{p.mark([.2, -.004], 'z', '−.004')}</>}</Plot><Plot domain={[0, 4]} range={[-.05, .05]} xLabel="directions x / y / z" yLabel="common objective-change scale">{p => <>{p.mark([1, .04], 'x', 'x')}{p.mark([2, .04], 'y', 'y')}{p.mark([3, -.004], 'z', 'z')}</>}</Plot><Equation>Each move has coordinate displacement .2. Separate surface/restriction scales are named; the last common scale compares their actual signed values directly.</Equation></Figure>;
+    }]} /><Plot domain={[-.5, .5]} range={[-.025, 0]} xLabel="omitted parameter z" yLabel="F(0,0,z)=−.1z²">{p => <>{p.curve(z => -.1 * z * z, C.z)}{p.mark([.2, -.004], 'z', '−.004', false, { dx: .5, dy: -.5 })}</>}</Plot><Plot domain={[0, 4]} range={[-.05, .05]} xLabel="directions x / y / z" yLabel="common objective-change scale">{p => <>{p.mark([1, .04], 'x', 'x')}{p.mark([2, .04], 'y', 'y')}{p.mark([3, -.004], 'z', 'z')}</>}</Plot><Equation>Each move has coordinate displacement .2. Separate surface/restriction scales are named; the last common scale compares their actual signed values directly.</Equation></Figure>;
 }
 export function ProjectedHessian() {
   return <Figure id="N44" caption="The embedding excludes z before the quadratic form is evaluated. Positive curvature in the selected plane does not erase the omitted negative eigenpair."><ParameterFrame /><Panels><Matrix label="P, 3×2" columns={[C.x, C.y]} rows={[[1, 0], [0, 1], [0, 0]]} /><Matrix label="H, 3×3" rows={[[2, 0, 0], [0, 2, 0], [0, 0, '−.2']]} /><Matrix label="PᵀHP, 2×2" rows={[[2, 0], [0, 2]]} /></Panels><OperationGraph label="A slice coordinate embeds, receives H, and returns to the selected components" stages={[{
@@ -132,7 +132,7 @@ export function InactiveRegion() {
           strokeDasharray: '2 5'
         }))}{p.line([-1.5, 1.5], [1.5, -1.5], C.reference)}{p.path(linspace(0, 2 * Math.PI).map(t => [.2 * Math.cos(t), -1 + .2 * Math.sin(t)]), C.a, {
           strokeDasharray: '4 3'
-        })}{p.mark([0, -1], 'a', 'inactive', false, 1.7)}{p.mark([0, .5], 'b', 'active', false, { dx: .6, dy: .35 })}{p.mark([0, 0], 'reference', 'kink', false, { dx: -.6, dy: .35 })}{p.mark([0, 1], 'neutral', 'loss 0', false, -.7)}</>}</Plot><Plot domain={[-1.2, 1.5]} range={[0, .7]} xLabel="bias b, fixed w=0" yLabel="loss L(b)">{p => <>{p.curve(b => .5 * (Math.max(0, b) - 1) ** 2)}{p.line([-.4, .5], [0, .5], C.a, {
+        })}{p.mark([0, -1], 'a')}{/* The name sits in the open half-plane right of the boundary, with a leader back to its point. */}{p.line([.17, -.9], [.7, -.52], C.a, { strokeWidth: 1 })}<text x={p.x(.75)} y={p.y(-.47)} fill={C.a} stroke="#050505" strokeWidth="4" paintOrder="stroke">inactive</text>{p.mark([0, .5], 'b', 'active', false, { dx: .6, dy: .35 })}{/* The kink name sits on the active side of the boundary, away from the hatched inactive region. */}{p.mark([0, 0], 'reference')}<text x={p.x(.2)} y={p.y(.12)} fill={C.reference} stroke="#050505" strokeWidth="4" paintOrder="stroke">kink</text>{p.mark([0, 1], 'neutral', 'loss 0', false, -.7)}</>}</Plot><Plot domain={[-1.2, 1.5]} range={[0, .7]} xLabel="bias b, fixed w=0" yLabel="loss L(b)">{p => <>{p.curve(b => .5 * (Math.max(0, b) - 1) ** 2)}{p.line([-.4, .5], [0, .5], C.a, {
           strokeWidth: 3
         })}{p.line([0, .5], [.4, .1], C.c, {
           strokeWidth: 3,

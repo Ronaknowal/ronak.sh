@@ -1,4 +1,4 @@
-import { H2, H3, Prose } from '../../components/content';
+import { H2, H3, Prose as BaseProse } from '../../components/content';
 import { Checkpoint, LessonIntro, LessonTable, Sources } from '../../components/lesson-labs/LessonElements';
 import { RunnableExample } from '../../components/lesson-labs/RunnableExample';
 import { DsaPractice } from '../../components/lesson-labs/DsaPractice.jsx';
@@ -6,6 +6,10 @@ import { BPlusContrastFigure, BPlusRangeLab, BTreePageLab, BorrowFigure, Externa
 import { externalMemoryExamples } from '../external-memory-examples.js';
 import externalMemoryPractice from '../practice/external-memory-algorithms-b-trees-i-o-complexity.js';
 import ExternalMemoryLibraryBridge, { StreamingSortImplementation } from '../../components/lesson-labs/ExternalMemoryLibraryBridge.jsx';
+import { withSoftBreaks } from '../../components/lesson-labs/LessonTextBreaks.jsx';
+
+// Long unspaced formulas and code runs get break points at operators and punctuation (copy unchanged).
+const Prose = ({ children, ...props }) => <BaseProse {...props}>{withSoftBreaks(children)}</BaseProse>;
 export default {
   title: 'External-Memory Algorithms, B-Trees & I/O Complexity',
   readTime: '~80 min read + 2–3 hours practice',

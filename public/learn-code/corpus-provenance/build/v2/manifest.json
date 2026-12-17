@@ -1,0 +1,156 @@
+{
+  "corpus": "lantern-mini-corpus",
+  "version": 2,
+  "parent": "ee94d28b71f3a237d80674204b59165c9f1219261018ca12fe802b9d11101bf2",
+  "dedup_keep_rule": "earliest",
+  "policy": {
+    "file": "policy.json",
+    "sha256": "a4e2593f52dded9ebab1fc792bade6eec34496df8feaba8b121b5e0549cef6a2"
+  },
+  "code": {
+    "file": "corpus_pipeline.py",
+    "sha256": "b2a940332df8eca65735f053bbafe992a179d11061a8f6927400fdbd0cdca3b5"
+  },
+  "inputs": {
+    "raw-records.jsonl": "2021aa6fb8101f9e2c93a6811ec5d7c8acbf3036f92755a6bd14c994a5eabfa8"
+  },
+  "transforms": [
+    "policy-gate-v1",
+    "normalise-nfc-v1",
+    "redact-contact-v1",
+    "dedup-exact-v1",
+    "chunk-words-v1",
+    "shard-hash-v1"
+  ],
+  "sources": {
+    "gutenberg-alice": {
+      "terms": "gutenberg-header-statement",
+      "decision": "include",
+      "keep_notice": false
+    },
+    "requests-docs": {
+      "terms": "Apache-2.0",
+      "decision": "include",
+      "keep_notice": true
+    },
+    "attrs-docs": {
+      "terms": "MIT",
+      "decision": "include",
+      "keep_notice": true
+    },
+    "idna-docs": {
+      "terms": "BSD-3-Clause",
+      "decision": "include",
+      "keep_notice": true
+    },
+    "certifi-docs": {
+      "terms": "MPL-2.0",
+      "decision": "review",
+      "keep_notice": false
+    },
+    "lantern-forum": {
+      "terms": "created-for-lesson",
+      "decision": "include",
+      "keep_notice": false
+    },
+    "fan-mirror": {
+      "terms": "none found",
+      "decision": "exclude",
+      "keep_notice": false
+    }
+  },
+  "shards": [
+    {
+      "file": "shards/shard-0.jsonl",
+      "sha256": "213bfd16ed54a1038e5f072128c64cba3306215de7710ef27def3455c34878ec",
+      "chunks": 17,
+      "records": [
+        "al02",
+        "al03",
+        "al04",
+        "al05",
+        "f07",
+        "f09",
+        "id01",
+        "rq03"
+      ],
+      "sources": [
+        "gutenberg-alice",
+        "idna-docs",
+        "lantern-forum",
+        "requests-docs"
+      ]
+    },
+    {
+      "file": "shards/shard-1.jsonl",
+      "sha256": "175e38339b972ce01fec2af62749511b66bb90ca73891e84b1e81f65f2d5fd16",
+      "chunks": 9,
+      "records": [
+        "al01",
+        "at01",
+        "at03",
+        "f04",
+        "id02",
+        "rq02"
+      ],
+      "sources": [
+        "attrs-docs",
+        "gutenberg-alice",
+        "idna-docs",
+        "lantern-forum",
+        "requests-docs"
+      ]
+    },
+    {
+      "file": "shards/shard-2.jsonl",
+      "sha256": "e085f15ee857c959dd3b426c6835b671dd024ad7901ac6f5afd8c304138a3bda",
+      "chunks": 5,
+      "records": [
+        "at02",
+        "f01",
+        "f06",
+        "rq01"
+      ],
+      "sources": [
+        "attrs-docs",
+        "lantern-forum",
+        "requests-docs"
+      ]
+    }
+  ],
+  "lineage": {
+    "file": "lineage.jsonl",
+    "sha256": "c5837669882d8964b3b1f0b06f2b0ce716018efbabafc8907724d7f34d84f0a4"
+  },
+  "removal_log": [
+    {
+      "request_id": "RR-01",
+      "received": "2026-07-02",
+      "scope": "author",
+      "value": "wren",
+      "reason": "A forum member asked for every post they wrote to be removed from the corpus.",
+      "dropped_chunks": [
+        "f02#0",
+        "f02#1",
+        "f03#0",
+        "f03#1",
+        "f05#0",
+        "f05#1",
+        "f06#0",
+        "f06#1"
+      ],
+      "found_by_identifier": [
+        "f02#0",
+        "f02#1",
+        "f03#0",
+        "f03#1",
+        "f05#0",
+        "f05#1"
+      ],
+      "found_by_content_only": [
+        "f06#0",
+        "f06#1"
+      ]
+    }
+  ]
+}

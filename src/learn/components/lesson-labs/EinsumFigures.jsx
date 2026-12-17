@@ -99,7 +99,7 @@ export function SharedMapFigure() {
   return <Figure name="shared-map" caption="A per-batch map follows the same b choice as its observation slab. A map without b is reused for both batches; it does not combine batches.">{slabs.map((slab, b) => <Panel key={b} title={`Batch b=${b}`}><Panels><Matrix values={slab} label={`X[${b},i,k]`} /><Matrix values={maps[b]} label={`W[${b},k,j]; per-batch`} kind="right" /><Matrix values={mm(slab, maps[b])} label="Per-batch output" /><Matrix values={mm(slab, maps[0])} label="Output with common W=[[2,0],[0,1]]" kind="right" /></Panels></Panel>)}</Figure>;
 }
 export function SingletonFigure() {
-  return <Figure name="singleton" caption="Both output b choices visit the singleton operand's source row 0. Its feature entries still pair separately with the matching i positions."><Panels><Matrix values={[[2, 3]]} label="Singleton operand; b length 1" /><Matrix values={[[1, 0], [0, 1]]} label="Other operand; b length 2" kind="right" /></Panels><Scene label="Two target rows share source row 0" width={340} height={230}><circle className="ef-node left" cx={65} cy={115} r={27} /><text x={65} y={120} textAnchor="middle">b=0</text>{[0, 1].map(b => <g key={b}><Arrow from={[95, 115]} to={[244, 55 + 125 * b]} /><circle className="ef-node right" cx={277} cy={55 + 125 * b} r={29} /><text x={277} y={60 + 125 * b} textAnchor="middle">b={b}</text></g>)}<text x={20} y={220}>Read [2,3] again; no extra source row exists.</text></Scene><Matrix values={[2, 3]} label="bi,bi→b; full output" /></Figure>;
+  return <Figure name="singleton" caption="Both output b choices visit the singleton operand's source row 0. Its feature entries still pair separately with the matching i positions."><Panels><Matrix values={[[2, 3]]} label="Singleton operand; b length 1" /><Matrix values={[[1, 0], [0, 1]]} label="Other operand; b length 2" kind="right" /></Panels><Scene label="Two target rows share source row 0" width={340} height={248}><circle className="ef-node left" cx={65} cy={115} r={27} /><text x={65} y={120} textAnchor="middle">b=0</text>{[0, 1].map(b => <g key={b}><Arrow from={[95, 115]} to={[244, 55 + 125 * b]} /><circle className="ef-node right" cx={277} cy={55 + 125 * b} r={29} /><text x={277} y={60 + 125 * b} textAnchor="middle">b={b}</text></g>)}<text x={20} y={240}>Read [2,3] again; no extra source row exists.</text></Scene><Matrix values={[2, 3]} label="bi,bi→b; full output" /></Figure>;
 }
 export function LocalRepeatedAxisFigure() {
   return <Figure name="local-repeat" caption="Inside one operand, ii means the same coordinate on both axes and requires equal axis lengths. Cross-operand singleton reuse is a different rule."><Panels><Panel title="Local ii on a1×3 array is invalid"><Matrix values={[[2, 3, 4]]} label="First i length 1; second i length 3" /><Scene label="Local diagonal equality cannot visit all three second-axis choices" width={330} height={130}><path className="ef-reference" d="M35,20 L145,85 M145,20 L35,85" /><text x={165} y={38}>ii needs equal lengths.</text><text x={165} y={75}>1 and 3 differ.</text></Scene></Panel><Panel title="Separate operands can reuse source 0"><Matrix values={[[2, 3]]} label="bi; length 1 batch" /><Matrix values={[[1, 0], [0, 1]]} label="bi; length 2 batch" kind="right" /><Matrix values={[2, 3]} label="Admitted cross-operand result" /></Panel></Panels></Figure>;
@@ -360,7 +360,8 @@ export function ComplexPairFigure() {
     }, {
       value: [3, -1],
       label: '3−i',
-      slot: [303, 210]
+      slot: [293, 216],
+      anchor: 'end'
     }, {
       value: [1, -2],
       kind: 'right',
@@ -370,7 +371,8 @@ export function ComplexPairFigure() {
       value: [3, 1],
       kind: 'right',
       label: '3+i',
-      slot: [303, 109]
+      slot: [293, 103],
+      anchor: 'end'
     }]} lines={[{
       points: [[1, 2], [1, -2]]
     }, {

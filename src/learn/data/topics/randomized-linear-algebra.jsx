@@ -226,7 +226,7 @@ export default {
     <H3>Inspect an actual recorded four-feature matrix</H3>
     <Prose>The corrected Iris observations contain 150 rows and four length measurements in centimetres. Download the exact <a href="/learn-code/eigenvalues-eigenvectors/iris-corrected.csv">CSV</a> and <a href="/learn-code/eigenvalues-eigenvectors/iris-provenance.json">provenance/licence note</a> from Eigenvalues. Species labels are excluded from this matrix calculation. Center each numeric feature by its actual 150-row mean before using the right singular directions as feature combinations.</Prose>
     <RecordedIrisObjectFigure />
-    <Prose>The means are [5.843333333,3.057333333,3.758,1.199333333] cm. Centering removes the constant feature offset rather than inventing observations. All 150 points and rows remain available; selected coordinates in a scatter are labelled and do not stand for all four dimensions.</Prose>
+    <Prose>The means are [5.843333333, 3.057333333, 3.758, 1.199333333] cm. Centering removes the constant feature offset rather than inventing observations. All 150 points and rows remain available; selected coordinates in a scatter are labelled and do not stand for all four dimensions.</Prose>
     <RecordedRangeLossFigure />
     <Prose>With k=1 and the same two-column RandomState(7) probe, q=0 gives squared range error 37.043048588 plus squared truncation 30.617122173, totaling 67.660170760 cm². One stabilized round changes the terms to 15.720088764 and 35.643638308, totaling 51.363727072 cm². The unavoidable rank-one norm floor is 7.166769551 cm. Notice that the second term can rise while the final error falls; range and truncation are different quantities.</Prose>
     <Prose>The complete programme uses reduced QR only for this declared small tall full-rank example, then a generic small NumPy SVD. It fixes the ordinary scikit-learn comparison to the same legacy probe, QR normalization, no transpose and no sign postprocessing. Compare reconstructed matrices and losses rather than sign-sensitive vector columns. The full input SVD supplies a small reference floor, not a free large-input oracle.</Prose>
@@ -238,7 +238,7 @@ export default {
     <LessonTable caption="Translate the range finder into the API" headers={['Mechanism', 'Library setting', 'Meaning']} rows={[
       ['Retain k directions', 'n_components=5', 'Output rank, not total probe width.'],
       ['Draw k+p probes', 'n_oversamples=4', 'Extra columns trade workspace for capture quality.'],
-      ['Apply q power rounds', 'n_iter=0 or 2; power_iteration_normalizer="QR"', 'Fix stabilization; automatic settings may use a different scheme.'],
+      ['Apply q power rounds', <>n_iter=0 or 2; power_<wbr />iteration_<wbr />normalizer="QR"</>, 'Fix stabilization; automatic settings may use a different scheme.'],
       ['Fix orientation and randomness', 'transpose=False; random_state=7', 'A seed alone does not align different random generators.'],
     ]} />
     <MechanismProgram source="/learn-assets/randomized-linear-algebra/randomized_svd_library.py" title="Open the complete NumPy / scikit-learn comparison" output={libraryOutput} />
@@ -302,7 +302,7 @@ export default {
       <li><a href="https://arxiv.org/pdf/2002.01387" target="_blank" rel="noopener noreferrer">Martinsson & Tropp · Randomized Numerical Linear Algebra</a> — a broader advanced reference for trace estimation, embeddings, row sampling, least squares, range finding and later single-view/kernel branches. Start with chapter 4 trace, chapters 8–10 embeddings/least squares, chapters 11–12 range finding/validation, then chapters 14–15 kernel/single-view branches when you need those mechanisms.</li>
       <li><a href="https://users.math.msu.edu/users/iwenmark/Teaching/MTH995/Papers/NLA_RT08.pdf" target="_blank" rel="noopener noreferrer">Rokhlin &amp; Tygert · A fast randomized algorithm for overdetermined linear least-squares regression</a> — original objective and factor-coordinate preconditioning; separate theoretical sample conditions from historical experiments.</li>
       <li><a href="https://arxiv.org/pdf/2010.09649" target="_blank" rel="noopener noreferrer">Meyer, Musco, Musco &amp; Woodruff · Hutch++</a> — Algorithm 1 and the adaptive captured/residual split; read independence, PSD, accuracy/failure and product-query assumptions together.</li>
-    <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.utils.extmath.randomized_svd.html" target="_blank" rel="noopener noreferrer">scikit-learn · randomized_svd API</a> — target/probe/iteration/normalization/orientation parameters. The complete bridge fixes version 1.9.1 and a matched QR range finder; automatic settings are a distinct policy.</li>
+    <li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.utils.extmath.randomized_svd.html" target="_blank" rel="noopener noreferrer">scikit-learn · randomized_svd API</a> — target/<wbr />probe/<wbr />iteration/<wbr />normalization/<wbr />orientation parameters. The complete bridge fixes version 1.9.1 and a matched QR range finder; automatic settings are a distinct policy.</li>
     </Sources>
   </div>
 };

@@ -1,11 +1,11 @@
 export const odeProgrammeExplanations = {
   "thermal_balance.py": {
     "before": [
-      "The complete thermal program uses the standard library’s exp and log. capacity and conductance encode the object in the drawing; multiplying conductance/capacity by 60 converts a per-second loss into a per-minute rate. first_rate is the derivative at the initial state. after_one_minute applies the exact exponential, while initial+first_rate applies one minute of the initial tangent. These are two different calculations with the same units.",
-      "The second case changes power to 20 W. equilibrium=power/conductance is 10 K, and the final expression propagates only the initial displacement from that equilibrium. All work and storage here are constant for one requested time. The formula assumes constant capacity, conductance, room temperature and power on the interval."
+      "The complete thermal program uses the standard library’s exp and log. capacity and conductance encode the object in the drawing; multiplying conductance / capacity by 60 converts a per-second loss into a per-minute rate. first_rate is the derivative at the initial state. after_one_minute applies the exact exponential, while initial+first_rate applies one minute of the initial tangent. These are two different calculations with the same units.",
+      "The second case changes power to 20 W. equilibrium = power / conductance is 10 K, and the final expression propagates only the initial displacement from that equilibrium. All work and storage here are constant for one requested time. The formula assumes constant capacity, conductance, room temperature and power on the interval."
     ],
     "after": [
-      "The observed tangent estimate is 32.000000 K and the exact state is 32.749230 K. Their difference comes from the decreasing loss rate. log(2)/rate_per_minute gives the half-time 3.465736 minutes; its dimension is time. The heater case returns 21.036383 K at five minutes, above its 10 K equilibrium.",
+      "The observed tangent estimate is 32.000000 K and the exact state is 32.749230 K. Their difference comes from the decreasing loss rate. log(2) / rate_per_minute gives the half-time 3.465736 minutes; its dimension is time. The heater case returns 21.036383 K at five minutes, above its 10 K equilibrium.",
       "Change initial to 30 and conductance to 2.5 with the same capacity. The rate constant becomes 0.25/min and the initial rate −7.5 K/min. Explain which output changes and which time ratio stays independent of the initial value before running the changed file."
     ]
   },
@@ -51,7 +51,7 @@ export const odeProgrammeExplanations = {
   },
   "timed_heating.py": {
     "before": [
-      "heated_interval implements the exact constant-power transition. exp(−rate×duration) propagates the initial response; −expm1(−rate×duration) computes 1−exp(−rate×duration) accurately for short durations. equilibrium=power/conductance turns power into a temperature target. schedule passes each ending state directly into the next interval.",
+      "heated_interval implements the exact constant-power transition. exp(−rate × duration) propagates the initial response; −expm1(−rate × duration) computes 1 − exp(−rate × duration) accurately for short durations. equilibrium = power / conductance turns power into a temperature target. schedule passes each ending state directly into the next interval.",
       "The early and late schedules each supply 20 W for three minutes over the same six-minute horizon. The assertion separates the initial response from the early input response. With m intervals, schedule takes O(m) work and constant state storage. Known power switches are explicit interval boundaries, rather than hidden inside a smooth-step approximation."
     ],
     "after": [

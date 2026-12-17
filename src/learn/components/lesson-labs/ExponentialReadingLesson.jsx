@@ -2,6 +2,7 @@ import { Children, Fragment } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Code, CodeBlock } from '../content/Code.jsx';
+import { softBreaks, withSoftBreaks } from './LessonTextBreaks.jsx';
 import { H2, H3 } from '../content/Headings.jsx';
 import { Prose } from '../content/Prose.jsx';
 import { LessonIntro } from './LessonElements.jsx';
@@ -16,11 +17,11 @@ function Programme({ file, output = false }) {
   return output ? <CodeBlock filename={file.replace(/\.py$/,'')+'-output.txt'} language="output">{programme.output}</CodeBlock> : <div className="ef-programme" id={'ef-file-'+file.replace(/\.py$/,'')}><CodeBlock filename={file} title={programme.title} language="python" downloadUrl={programme.downloadUrl}>{programme.code}</CodeBlock></div>;
 }
 function Files() {
-  return <><ul>{text.programmeOrder.map(name=><li key={name}><a href={'#ef-file-'+name.replace(/\.py$/,'')}>{name}</a> — {text.programmes[name].title}</li>)}</ul><ul>{text.assets.map(a=><li key={a.filename}><a href={a.url} download>{a.filename}</a> — {a.role}</li>)}</ul></>;
+  return <><ul>{text.programmeOrder.map(name=><li key={name}><a href={'#ef-file-'+name.replace(/\.py$/,'')}>{name}</a> — {text.programmes[name].title}</li>)}</ul><ul>{text.assets.map(a=><li key={a.filename}><a href={a.url} download>{a.filename}</a> — {softBreaks(a.role)}</li>)}</ul></>;
 }
 function Paragraph({ children }) {
   const rendered=[];let pieces=[];
-  const flush=()=>{if(pieces.length){rendered.push(<Prose key={'p'+rendered.length}>{pieces}</Prose>);pieces=[];}};
+  const flush=()=>{if(pieces.length){rendered.push(<Prose key={'p'+rendered.length}>{withSoftBreaks(pieces)}</Prose>);pieces=[];}};
   for(const child of Children.toArray(children)){
     if(typeof child!=='string'){pieces.push(child);continue;}
     let offset=0;
@@ -34,7 +35,7 @@ function Paragraph({ children }) {
   }
   flush();return <Fragment>{rendered}</Fragment>;
 }
-const components={p:Paragraph,h2:({children})=><H2>{Children.toArray(children).join('')}</H2>,h3:({children})=><H3>{children}</H3>,code:({children})=><Code>{children}</Code>,table:({children})=><ERegion label="Complete exponential-family lesson table" kind="table" className="ef-table-region"><table className="ef-manuscript-table">{children}</table></ERegion>};
+const components={p:Paragraph,h2:({children})=><H2>{Children.toArray(children).join('')}</H2>,h3:({children})=><H3>{children}</H3>,code:({children})=><Code>{softBreaks(children,{code:true})}</Code>,table:({children})=><ERegion label="Complete exponential-family lesson table" kind="table" className="ef-table-region"><table className="ef-manuscript-table">{children}</table></ERegion>};
 // Single tildes are ordinary text here (approximation signs), not strikethrough.
 const gfm=[[remarkGfm,{singleTilde:false}]];
 function Markdown({ children }) {return <ReactMarkdown remarkPlugins={gfm} components={components}>{children}</ReactMarkdown>;}

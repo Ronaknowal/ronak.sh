@@ -6,6 +6,7 @@ import {
   LessonIntro,
   LessonTable as NeuralTable,
 } from '../../components/lesson-labs/LessonElements';
+import { FileName } from '../../components/content/FileName.jsx';
 import RemoteCodeBlock from '../../components/content/RemoteCodeBlock.jsx';
 import {
   QueueingReadingFigure,
@@ -624,7 +625,7 @@ export default {
 
         <Prose>
           {
-            'At λ=0.9 and μ=1 job/s, the total mean is 10 s but total p99 is −log(0.01)/0.1≈46.0517 s. Queue p99 is log(0.9/0.01)/0.1≈44.9981 s; queue mean is 9 s. Subtracting mean service from a total percentile does not generally produce a queue percentile: quantiles do not add or subtract like expectations.'
+            'At λ=0.9 and μ=1 job/s, the total mean is 10 s but total p99 is −log(0.01)/0.1 ≈ 46.0517 s. Queue p99 is log(0.9/0.01)/0.1 ≈ 44.9981 s; queue mean is 9 s. Subtracting mean service from a total percentile does not generally produce a queue percentile: quantiles do not add or subtract like expectations.'
           }
         </Prose>
 
@@ -1255,7 +1256,7 @@ export default {
           {
             ' alongside the following programme. It supplies the existing uniformization implementation; importing the file does not execute its guarded example main. Run '
           }
-          <code>{'python queue_stationary_tools.py finite_process_library.py'}</code>
+          <code>python <FileName name="queue_stationary_tools.py" /> <FileName name="finite_process_library.py" /></code>
           {
             '. NumPy and SciPy supply the array, gamma survival, linear solve and matrix exponential routes. The programme itself implements the finite queue generator, normalized stationary solve, and explicit Erlang-survival sum.'
           }
@@ -1325,7 +1326,7 @@ export default {
 
         <Prose>
           {
-            'For one FCFS server, start=max(arrival,previous departure) and departure=start+service already solve a finite trace in O(N) time. The complete bridge exposes that recurrence, then sends the same jobs through a SimPy Resource with capacity 1. Input order resolves simultaneous arrivals; zero service is allowed. This finite comparison admits 0–32 jobs, nonnegative nondecreasing arrivals at most 1,000,000 s and services at most 10,000 s, all exact multiples of 1/8 s. It rejects off-grid values rather than rounding them. Internally both routes use integer ticks; every returned column is divided by eight and expressed in seconds. Empty input yields a (0,3) trace and zero occupancy for a positive window; it has no customer mean to report. A generator schedules arrivals, each job requests the resource, and the context manager releases it after service.'
+            'For one FCFS server, start = max(arrival, previous departure) and departure = start + service already solve a finite trace in O(N) time. The complete bridge exposes that recurrence, then sends the same jobs through a SimPy Resource with capacity 1. Input order resolves simultaneous arrivals; zero service is allowed. This finite comparison admits 0–32 jobs, nonnegative nondecreasing arrivals at most 1,000,000 s and services at most 10,000 s, all exact multiples of 1/8 s. It rejects off-grid values rather than rounding them. Internally both routes use integer ticks; every returned column is divided by eight and expressed in seconds. Empty input yields a (0,3) trace and zero occupancy for a positive window; it has no customer mean to report. A generator schedules arrivals, each job requests the resource, and the context manager releases it after service.'
           }
         </Prose>
 
@@ -1540,7 +1541,7 @@ export default {
           {
             '. Reuse the NumPy installation above; this programme imports neither SciPy nor SimPy. Run '
           }
-          <code>{'python contact_duration_moments.py bank-contact-durations.csv'}</code>
+          <code>python <FileName name="contact_duration_moments.py" /> <FileName name="bank-contact-durations.csv" /></code>
           {
             ' in that same Python environment. The CSV reader checks the two exact column names, consecutive published IDs and positive bounded integer seconds. Python integers and '
           }

@@ -1,0 +1,8 @@
+gutenberg-alice   5 records  declared: gutenberg-header-statement
+requests-docs     3 records  declared: Apache-2.0
+attrs-docs        3 records  declared: MIT
+idna-docs         2 records  declared: License :: OSI Approved :: BSD License
+certifi-docs      1 records  declared: MPL-2.0
+lantern-forum     9 records  declared: created-for-lesson
+fan-mirror        2 records  declared: none found
+25 raw records written

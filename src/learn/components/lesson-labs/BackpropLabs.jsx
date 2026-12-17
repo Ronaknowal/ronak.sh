@@ -159,6 +159,12 @@ function LocalFunction({ result }) {
 }
 
 const superscript = n => String(n).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+// Full-precision readouts keep every digit; thin spaces group the digits in threes (integer part
+// from the point leftward, decimals rightward) so a narrow column wraps between groups, never
+// inside a digit run.
+const groupDecimals = s => s
+  .replace(/^(-?)(\d{5,})/, (m, sign, d) => sign + d.replace(/\B(?=(\d{3})+$)/g, ' '))
+  .replace(/\.(\d+)/, (m, d) => '.' + d.replace(/(\d{3})(?=\d)/g, '$1 '));
 const checkCases = {
   sine: { kind: 'sine', point: 1, offset: 0, label: 'sin x at x = 1' },
   linear: { kind: 'linear', point: 1, offset: 1e12, label: '10¹² + x at x = 1' },
@@ -190,7 +196,7 @@ export function BackpropDifferenceLab() {
     </FlowControls>
     <dl className="backprop-exact" data-difference-case="A" data-error={result.absoluteError} data-estimate={result.estimate}>{[
       ['f(x − h)', String(result.lower)], ['f(x + h)', String(result.upper)], ['Central difference', String(result.estimate)], ['Exact derivative', String(result.analytic)], ['Absolute error', String(result.absoluteError)],
-    ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+    ].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{groupDecimals(value)}</dd></div>)}</dl>
     <FlowReadout>For {setup.label} with h = 10{superscript(exponent)}, the absolute error is <strong>{f(result.absoluteError)}</strong>. {reading}</FlowReadout>
   </FlowLab>;
 }

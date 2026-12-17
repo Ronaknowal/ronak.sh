@@ -43,7 +43,7 @@ function Matrix({
           fill: colors[j] || '#eee8f0'
         }}
       >
-        {typeof value === 'string' ? value : number(value)}
+        {/* A rounding-level value keeps two significant digits so it fits its cell. */typeof value === 'string' ? value : value !== 0 && Math.abs(value) < 1e-5 ? value.toExponential(1).replace(/-/g, '−') : number(value)}
       </text>
     </g>))}
   </g>;
@@ -272,6 +272,16 @@ export function CompressedRecoveryFigure() {
     if (Math.abs(ux) < .3) return { x: remainder[0] - 14, y: remainder[1] + (uy > 0 ? 2 : 12), anchor: 'end' };
     return { x: remainder[0] + ux * 16, y: remainder[1] + uy * 18 + 6 + (uy > .5 ? 10 : 0), anchor: ux < 0 ? 'end' : 'start' };
   })();
+  // The z label takes the first corner of its dot that clears the residual marker, ray and label.
+  const residualBox = residualLabel.anchor === 'end' ? { x0: residualLabel.x - 72, x1: residualLabel.x, y0: residualLabel.y - 16, y1: residualLabel.y + 5 } : residualLabel.anchor === 'middle' ? { x0: residualLabel.x - 36, x1: residualLabel.x + 36, y0: residualLabel.y - 16, y1: residualLabel.y + 5 } : { x0: residualLabel.x, x1: residualLabel.x + 72, y0: residualLabel.y - 16, y1: residualLabel.y + 5 };
+  const zLabel = (() => {
+    const overlaps = (a, b) => a.x1 > b.x0 && a.x0 < b.x1 && a.y1 > b.y0 && a.y0 < b.y1;
+    const onRay = box => Array.from({ length: 41 }, (_, k) => [174 + (remainder[0] - 174) * k / 40, 350 + (remainder[1] - 350) * k / 40])
+      .some(([x, y]) => x > box.x0 - 3 && x < box.x1 + 3 && y > box.y0 - 3 && y < box.y1 + 3);
+    const marker = { x0: remainder[0] - 8, x1: remainder[0] + 8, y0: remainder[1] - 8, y1: remainder[1] + 8 };
+    const spots = [[13, 23], [-25, 23], [13, -10], [-25, -10]].map(([dx, dy]) => ({ x: measured[0] + dx, y: measured[1] + dy, box: { x0: measured[0] + dx - 2, x1: measured[0] + dx + 14, y0: measured[1] + dy - 17, y1: measured[1] + dy + 5 } }));
+    return spots.find(spot => !overlaps(spot.box, residualBox) && !overlaps(spot.box, marker) && !onRay(spot.box)) || spots[0];
+  })();
   // Atom labels take the first spot near their tip that is clear of the z dot and its label,
   // the residual marker, ray and label, the axes, every atom ray and the labels already placed.
   const atomLabels = (() => {
@@ -279,9 +289,9 @@ export function CompressedRecoveryFigure() {
       ...compressedHandDictionary[0].map((_, atom) => [174, 350, ...point(compressedHandDictionary.map(values => values[atom]))])];
     const boxes = [
       { x0: measured[0] - 10, x1: measured[0] + 10, y0: measured[1] - 10, y1: measured[1] + 10 },
-      { x0: measured[0] + 11, x1: measured[0] + 25, y0: measured[1] + 6, y1: measured[1] + 28 },
+      zLabel.box,
       { x0: remainder[0] - 8, x1: remainder[0] + 8, y0: remainder[1] - 8, y1: remainder[1] + 8 },
-      residualLabel.anchor === 'end' ? { x0: residualLabel.x - 72, x1: residualLabel.x, y0: residualLabel.y - 16, y1: residualLabel.y + 5 } : residualLabel.anchor === 'middle' ? { x0: residualLabel.x - 36, x1: residualLabel.x + 36, y0: residualLabel.y - 16, y1: residualLabel.y + 5 } : { x0: residualLabel.x, x1: residualLabel.x + 72, y0: residualLabel.y - 16, y1: residualLabel.y + 5 }
+      residualBox
     ];
     const near = (box, [x1, y1, x2, y2]) => {
       const steps = 40;
@@ -311,6 +321,7 @@ export function CompressedRecoveryFigure() {
     <MultiLabelCanvas
       width={1084}
       height={723}
+      cuts={[380, 714]}
       title="Two-measurement OMP hand dictionary, actual correlation/active-system trace and restored three-label vector"
     >
       <text x={16} y={30}>Dictionary atoms A amber / B blue / C violet. z and residual are measurement vectors.</text>
@@ -342,7 +353,7 @@ export function CompressedRecoveryFigure() {
         </g>;
       })}
       <circle cx={measured[0]} cy={measured[1]} r={7} fill="#eee8f0" />
-      <text x={measured[0] + 13} y={measured[1] + 23}>z</text>
+      <text x={zLabel.x} y={zLabel.y}>z</text>
       <path
         d={`M174,350 L${remainder[0]},${remainder[1]}`}
         stroke="#ef8ca4"
@@ -359,7 +370,7 @@ export function CompressedRecoveryFigure() {
         }}
       >residual</text>
       <text x={16} y={550}>measurement axis 0 horizontal / 1 vertical</text>
-      <text x={390} y={79}>Aᵀr · choose largest |correlation|</text>
+      <text x={390} y={58}>Aᵀr · choose largest</text><text x={390} y={84}>|correlation|</text>
       {(state.trace.length ? state.trace : [{
         correlations: [0, 0, 0],
         active: [],
@@ -402,12 +413,12 @@ export function CompressedRecoveryFigure() {
           <text x={719} y={249 + i * 217}>G c = rhs</text>
           <text x={719} y={277 + i * 217}>c=[{step.local.map(value => number(value)).join(', ')}]</text>
         </g>}
-        <text x={390} y={278 + i * 217}>r ← z−A_active c</text>
-        <text x={390} y={314 + i * 217}>= [{step.residualAfter.map(value => number(value)).join(', ')}]</text>
+        <text x={390} y={270 + i * 217}>r ← z−A_active c</text>
+        <text x={390} y={302 + i * 217}>= [{step.residualAfter.map(value => number(value)).join(', ')}]</text>
       </g>)}
       <text x={16} y={585}>Restored original label coordinates</text>
       <Matrix values={[state.coefficients]} x={16} y={625} labels={['A', 'B', 'C']} />
-      <text x={390} y={560}>Residual norm {number(state.residualNorm)} · {state.status}</text>
+      <text x={390} y={560}>Residual norm {number(state.residualNorm)}</text><text x={390} y={588}>{state.status}</text>
       <text x={16} y={705}>Unit columns; numerical active-rank check; tolerance 1e−10. A small residual does not prove unique recovery.</text>
     </MultiLabelCanvas>
     <FlowControls>

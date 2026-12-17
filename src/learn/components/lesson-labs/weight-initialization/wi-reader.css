@@ -37,7 +37,7 @@
 
 /* Rules this lesson used to receive only as a side effect of importing the shared neural table
    (neural-lesson-elements.css); kept here so a direct load renders the same. */
-.initialization-lesson { overflow-wrap: anywhere; }
+.initialization-lesson { overflow-wrap: break-word; }
 .initialization-lesson li { margin: .5rem 0; line-height: 1.75; }
 .initialization-lesson .neural-equation { overflow-x: auto; margin: 18px 0; }
 .initialization-lesson .neural-pixels { display: grid; grid-template-columns: repeat(8, 1fr); max-width: 100%; aspect-ratio: 1; border: 1px solid #505050; }

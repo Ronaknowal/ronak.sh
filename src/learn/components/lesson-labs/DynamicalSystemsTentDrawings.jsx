@@ -139,14 +139,24 @@ export function ConjugateSquare() {
   return <FlowLab id="D40" label="Two paths around the conjugacy square">
     <DynFigure id="D40" label="Commuting square: tent then coordinate change, or coordinate change then logistic map">
       <DynScene label={`From y = ${dynNumber(s.y, 4)}: T gives ${dynNumber(T(s.y), 6)}, then ψ gives ${dynNumber(viaTent, 6)}; ψ gives ${dynNumber(psi(s.y), 6)}, then the logistic map gives ${dynNumber(viaLogistic, 6)}`} width={440} height={264}>
-        <DynText x={40} y={40} colour={c.first}>y = {dynNumber(s.y, 4)}</DynText>
-        <DynText x={290} y={40} colour={c.first}>T(y) = {dynNumber(T(s.y), 6)}</DynText>
-        <DynText x={40} y={210} colour={c.second}>ψ(y) = {dynNumber(psi(s.y), 6)}</DynText>
-        <DynText x={290} y={210} colour={c.derived}>x = {dynNumber(viaTent, 6)}</DynText>
-        <DynArrow x1={150} y1={35} x2={280} y2={35} colour={c.first} /><DynText x={215} y={25} anchor="middle" colour={c.first}>tent T</DynText>
-        <DynArrow x1={70} y1={52} x2={70} y2={190} colour={c.second} /><DynText x={86} y={126} colour={c.second}>ψ</DynText>
-        <DynArrow x1={330} y1={52} x2={330} y2={190} colour={c.first} /><DynText x={346} y={126} colour={c.first}>ψ</DynText>
-        <DynArrow x1={180} y1={205} x2={280} y2={205} colour={c.second} /><DynText x={230} y={248} anchor="middle" colour={c.second}>x ↦ 4x(1 − x)</DynText>
+        {m => {
+          // The four values sit in the corners; each horizontal arrow runs between its two values with a gap,
+          // whatever the number of digits and the label size.
+          const width = text => [...text].length * 0.62 * 16 * m;
+          const topLeft = `y = ${dynNumber(s.y, 4)}`, topRight = `T(y) = ${dynNumber(T(s.y), 6)}`;
+          const bottomLeft = `ψ(y) = ${dynNumber(psi(s.y), 6)}`, bottomRight = `x = ${dynNumber(viaTent, 6)}`;
+          const top = [40 + width(topLeft) + 10, 430 - width(topRight) - 10], bottom = [40 + width(bottomLeft) + 10, 430 - width(bottomRight) - 10];
+          return <>
+            <DynText x={40} y={40} colour={c.first}>{topLeft}</DynText>
+            <DynText x={430} y={40} anchor="end" colour={c.first}>{topRight}</DynText>
+            <DynText x={40} y={210} colour={c.second}>{bottomLeft}</DynText>
+            <DynText x={430} y={210} anchor="end" colour={c.derived}>{bottomRight}</DynText>
+            <DynArrow x1={top[0]} y1={35} x2={top[1]} y2={35} colour={c.first} /><DynText x={(top[0] + top[1]) / 2} y={22} anchor="middle" colour={c.first}>tent T</DynText>
+            <DynArrow x1={70} y1={52} x2={70} y2={190} colour={c.second} /><DynText x={86} y={126} colour={c.second}>ψ</DynText>
+            <DynArrow x1={370} y1={52} x2={370} y2={190} colour={c.first} /><DynText x={386} y={126} colour={c.first}>ψ</DynText>
+            <DynArrow x1={bottom[0]} y1={205} x2={bottom[1]} y2={205} colour={c.second} /><DynText x={(bottom[0] + bottom[1]) / 2} y={248} anchor="middle" colour={c.second}>x ↦ 4x(1 − x)</DynText>
+          </>;
+        }}
       </DynScene>
     </DynFigure>
     <FlowControls>
@@ -190,7 +200,7 @@ export function PushForward() {
           xTicks={[0, 0.25, 0.75, 1]} yTicks={[0, 1 / 3, 2 / 3, 1]} xLabel="x" yLabel="H(x)" series={[{ points: dynSamples(0, 1, H, 200), colour: c.derived }]}>
           {({ x, y }) => <g>{[lo, hi].map(v => <DynPoint key={v} x={x(v)} y={y(H(v))} colour={c.second} r={5} />)}
             <line x1={x(hi) + 8} x2={x(hi) + 8} y1={y(H(lo))} y2={y(H(hi))} stroke={c.first} strokeWidth={3} />
-            <DynText x={hi > 0.5 ? x(hi) - 8 : x(hi) + 14} y={(y(H(lo)) + y(H(hi))) / 2 + 5} anchor={hi > 0.5 ? 'end' : 'start'} colour={c.first}>probability</DynText></g>}
+            <DynText x={hi > 0.5 ? x(hi) : x(hi) + 14} y={hi > 0.5 ? y(H(hi)) - 12 : (y(H(lo)) + y(H(hi))) / 2 + 5} anchor={hi > 0.5 ? 'end' : 'start'} colour={c.first}>probability</DynText></g>}
         </DynPlot>
         <DynPlot label="Density 1/(π√(x(1 − x))) with the selected area shaded; it diverges at both ends" xDomain={[0, 1]} yDomain={[0, 3]} width={330} height={260}
           xTicks={[0, 0.25, 0.75, 1]} yTicks={[0, 1, 3]} xLabel="x" yLabel="density p(x)" series={[{ points: dynSamples(0.004, 0.996, invariantDensity, 200), colour: c.derived }]}>

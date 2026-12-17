@@ -6,6 +6,9 @@
 /* Long inline API names and URLs must reflow without changing copied text.
    Preformatted code keeps its own whitespace/scrolling behavior. */
 :where(.reader-article code) { overflow-wrap: anywhere; }
+/* In running prose a code token moves to the next line whole and breaks only
+   when it is longer than a line. Table cells keep `anywhere` so columns stay narrow. */
+:where(.reader-article :is(p, li, dd, blockquote, figcaption) code) { overflow-wrap: break-word; word-break: normal; }
 
 /* A lesson's inline figures need the same usable defaults as its labs.
    Zero specificity lets topic-specific controls (matrix cells, graph nodes,

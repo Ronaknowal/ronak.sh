@@ -193,7 +193,7 @@ export default function DivergenceReadingLesson() {
 
 <Drawing id="D55" />
 
-<Prose>{"For our laws the Pinsker ceiling is TV≤√(.208473/2)≈.322857; the outlined point marks the true TV, .3. The ceiling becomes useless for large KL, since √(KL/2)≥1 once KL≥2 nats while TV never exceeds one. The "}<strong>{"Bretagnolle–Huber inequality"}</strong>{", TV≤√(1−e"}<sup>{"−KL"}</sup>{"), always stays below one; at KL=2 it gives about .929873. For our small KL it gives about .433794, so Pinsker is the sharper of the two here. Neither bound converts a small TV back into a small KL: the rare-event example in section 9 has TV=.01 and infinite KL."}</Prose>
+<Prose>{"For our laws the Pinsker ceiling is TV ≤ √(.208473/2) ≈ .322857; the outlined point marks the true TV, .3. The ceiling becomes useless for large KL, since √(KL/2)≥1 once KL≥2 nats while TV never exceeds one. The "}<strong>{"Bretagnolle–Huber inequality"}</strong>{", TV≤√(1−e"}<sup>{"−KL"}</sup>{"), always stays below one; at KL=2 it gives about .929873. For our small KL it gives about .433794, so Pinsker is the sharper of the two here. Neither bound converts a small TV back into a small KL: the rare-event example in section 9 has TV=.01 and infinite KL."}</Prose>
 
 <Prose>{"The finite programmes in this lesson share one small helper module. "}<code>{"validate"}</code>{" checks a common alphabet of finite, nonnegative masses that sum to one. "}<code>{"kl"}</code>{" tests for missing Q support before taking logarithms, so positive P mass on a Q-zero outcome returns infinity, and common zeros contribute nothing. "}<code>{"comparisons"}</code>{" returns the six comparisons of section 2 under those support rules; Hellinger uses root-mass differences, avoiding a ratio altogether. Each calculation takes O(k) time and storage for k outcomes. The later programmes import it rather than repeating it."}</Prose>
 
@@ -429,7 +429,7 @@ export default function DivergenceReadingLesson() {
 
 <Drawing id="D34" />
 
-<Prose>{"All three Gaussian profiles have height one at distance zero. Their widths change with σ. On the default outer-versus-inner lists, σ=.5,1,3 gives B≈.864832,.450196,.053435. Those values describe this particular pair under those kernels. A broad kernel may make a change small, and a very narrow kernel may treat almost every distinct pair as unrelated. Multiplying a kernel by c>0 multiplies MMD by √c, so raw magnitude is not a universal effect-size scale. Coordinate units and bandwidth must be reported together."}</Prose>
+<Prose>{"All three Gaussian profiles have height one at distance zero. Their widths change with σ. On the default outer-versus-inner lists, σ=.5,1,3 gives B ≈ .864832, .450196, .053435. Those values describe this particular pair under those kernels. A broad kernel may make a change small, and a very narrow kernel may treat almost every distinct pair as unrelated. Multiplying a kernel by c>0 multiplies MMD by √c, so raw magnitude is not a universal effect-size scale. Coordinate units and bandwidth must be reported together."}</Prose>
 
 <Prose>{"How do practitioners pick σ before any experiment? A common default, the "}<strong>{"median heuristic"}</strong>{", sets σ to the median distance between distinct pooled observations. For these eight values the 28 pairwise distances have median 2, between the narrow and broad choices above. It is a convenient scale that follows the data's units, not a guarantee of power; section 7 shows how a bandwidth chosen from the labelled data must enter the test."}</Prose>
 
@@ -657,7 +657,7 @@ export default function DivergenceReadingLesson() {
 
 <div className="neural-equation" role="region" aria-label="Mathematical expression; scroll horizontally if needed" tabIndex={0}><MathBlock>{"D_f(P\\Vert Q)=\\frac{f''(1)}2\\varepsilon^2\\sum_i\\frac{\\delta_i^2}{q_i}+o(\\varepsilon^2)."}</MathBlock></div>
 
-<Prose>{"For KL, f″(1)=1, so nearby KL is approximately half χ². At ε=.02,.01,.001, the ratios to that quadratic approximation are approximately 1.009469,1.004587,1.000446. At ε=0, the ratio is a limit of one rather than a defined 0/0 computation. This local statement fixes a positive reference and does not cover nonsmooth TV or shrinking reference masses without further assumptions."}</Prose>
+<Prose>{"For KL, f″(1)=1, so nearby KL is approximately half χ². At ε=.02,.01,.001, the ratios to that quadratic approximation are approximately 1.009469, 1.004587, 1.000446. At ε=0, the ratio is a limit of one rather than a defined 0/0 computation. This local statement fixes a positive reference and does not cover nonsmooth TV or shrinking reference masses without further assumptions."}</Prose>
 
 <Payload file={"fdiv_weights.py"} />
 
@@ -703,7 +703,7 @@ export default function DivergenceReadingLesson() {
 
 <Prose>{"Initially P is the fifty setosa rows and Q the fifty versicolor rows. Plot sepal length and width in centimetres and use Gaussian σ=1 cm. The empirical squared MMD is .6622804839. Changing to petal length and width with the same physical bandwidth gives 1.7166120981. This is a change of measured representation, not a universal ranking of methods. Identical coordinates retain multiplicity through counts and row lists; distance-changing jitter would alter the comparison."}</Prose>
 
-<Prose>{"Select one row from each group. The connector uses their actual measured distance, and the readout converts it to Gaussian similarity. For the first sepal pair, row IDs 1 and 51, distance≈1.9235384062 cm and similarity≈.1572371663. Changing display units to millimetres multiplies coordinates and displayed bandwidth by ten together and leaves all similarities and B unchanged. The same-setosa baseline explicitly assigns both sample roles to the same fifty rows, giving B=0. Role colours identify P and Q under that declared selection; they do not independently encode species."}</Prose>
+<Prose>{"Select one row from each group. The connector uses their actual measured distance, and the readout converts it to Gaussian similarity. For the first sepal pair, row IDs 1 and 51, distance ≈ 1.9235384062 cm and similarity ≈ .1572371663. Changing display units to millimetres multiplies coordinates and displayed bandwidth by ten together and leaves all similarities and B unchanged. The same-setosa baseline explicitly assigns both sample roles to the same fifty rows, giving B=0. Role colours identify P and Q under that declared selection; they do not independently encode species."}</Prose>
 
 <Prose>{"The application uses an importable companion containing the exact "}<code>{"kernel_sum"}</code>{" and "}<code>{"mmd2"}</code>{" functions from the earlier blockwise programme, with no main. Save it as "}<code>{"fdiv_blockwise.py"}</code>{" beside the application and data."}</Prose>
 
@@ -863,7 +863,7 @@ export default function DivergenceReadingLesson() {
 
 <H3>{"T14. Change the observed comparison"}</H3>
 
-<Prose><strong>{"Prompt."}</strong>{" Use the virginica rows from the same CSV in a new empirical comparison. Compare versicolor with virginica using the two petal measurements and physical σ=.75 cm. Keep original row IDs, report scalar/blockwise/library agreement and state the descriptive limit."}</Prose>
+<Prose><strong>{"Prompt."}</strong>{" Use the virginica rows from the same CSV in a new empirical comparison. Compare versicolor with virginica using the two petal measurements and physical σ=.75 cm. Keep original row IDs, report scalar/"}<wbr />{"blockwise/"}<wbr />{"library agreement and state the descriptive limit."}</Prose>
 
 <details><summary>Hint</summary><Prose>{"Reuse guarded loading/selection functions, not the application's demonstration main. Coordinates, bandwidth and role labels must describe the same experiment."}</Prose></details>
 

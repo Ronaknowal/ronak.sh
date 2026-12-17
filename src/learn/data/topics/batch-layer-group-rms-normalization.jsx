@@ -206,9 +206,9 @@ export default {
 <Prose>{"Three switches control three different things:"}</Prose>
 
 <Table caption="Three switches with different effects" headings={['Action', 'What it changes', 'What it does not do']} rows={[
-  [<code key="a">model.eval()</code>, 'Mode-sensitive layer behavior; ordinary BatchNorm uses running statistics', 'Disable gradient recording'],
-  [<code key="b">torch.no_grad()</code>, 'Autograd recording inside the context', 'Stop training-mode BatchNorm buffer updates'],
-  [<code key="c">parameter.requires_grad_(False)</code>, 'Gradient calculation for that parameter', 'Freeze all module buffers or switch modes'],
+  [<code key="a">model.<wbr />eval()</code>, 'Mode-sensitive layer behavior; ordinary BatchNorm uses running statistics', 'Disable gradient recording'],
+  [<code key="b">torch.<wbr />no_grad()</code>, 'Autograd recording inside the context', 'Stop training-mode BatchNorm buffer updates'],
+  [<code key="c">parameter.<wbr />requires_grad_(<wbr />False)</code>, 'Gradient calculation for that parameter', 'Freeze all module buffers or switch modes'],
 ]} />
 
 <Prose>{"Two training tricks interact with this state. "}<strong>{"Gradient accumulation"}</strong>{" runs several small forward/backward passes, called microbatches, and adds their gradients before a single optimizer step, to imitate a larger batch within limited memory. Data-parallel training splits a batch across several devices. Ordinary gradient accumulation over eight microbatches does not give BatchNorm one eight-times-larger batch: each forward pass uses its own statistics and updates buffers. SyncBatchNorm can combine statistics across participating devices for a simultaneous step, at a communication cost. It does not automatically pool sequential accumulation steps. Whether to keep BatchNorm, synchronize it, freeze its state, or change the architecture must be evaluated with the actual pretrained model and training protocol."}</Prose>

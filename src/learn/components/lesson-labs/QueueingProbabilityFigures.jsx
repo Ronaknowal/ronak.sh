@@ -131,6 +131,7 @@ export function BirthDeathChain({
         const nodeX = (n) => position(n + (leading ? 1 : 0));
         const diagonal = r * 0.72;
         const lowerPeak = cy + (diagonal + r + 2 * lift) / 2;
+        const upperPeak = cy - (diagonal + r + 2 * lift) / 2;
         const departure =
           service ||
           ((n) => {
@@ -224,11 +225,10 @@ export function BirthDeathChain({
               {markerDef('rose', ink.rose)}
             </defs>
             {cutX !== null && (
-              <line
-                x1={cutX}
-                x2={cutX}
-                y1={8 * scale}
-                y2={lowerPeak + 4 * scale}
+              // The cut stops above and resumes below the upper flow label, so no stroke runs through it.
+              <path
+                d={`M${cutX},${8 * scale}V${upperPeak - 19 * scale}M${cutX},${upperPeak - 1 * scale}V${lowerPeak + 4 * scale}`}
+                fill="none"
                 stroke={ink.amber}
                 strokeDasharray={`${3 * scale} ${3 * scale}`}
                 opacity=".85"
@@ -615,7 +615,8 @@ function MixtureBranches() {
                     stroke={ink.amber}
                     strokeWidth={p * 90 * scale}
                   />
-                  <text x={source + 3 * scale} y={y - 18 * scale}>
+                  {/* Weight label beside the branch end, on the side the curve does not arrive from. */}
+                  <text x={stages - 12 * scale} y={y < 155 * scale ? y - (p * 45 + 6) * scale : y + (p * 45 + 16) * scale} textAnchor="end">
                     {format(p)}
                   </text>
                   {Array.from({ length: n + 1 }, (_, k) => (
@@ -744,8 +745,10 @@ export function QueueingProbabilityFigure({ id }) {
           description="Zero, one and two preceding jobs require one, two and three total exponential stages. Equal-sized blocks count stages, not elapsed seconds."
         >
           {({ width, scale }) => {
-            const left = 12 * scale,
-              span = width - 24 * scale,
+            // Narrow margins and gaps leave each stage block room for its whole label at large text.
+            const left = 4 * scale,
+              gap = 3 * scale,
+              span = width - 8 * scale,
               stageWidth = span / 3;
             return [0, 1, 2].map((n) => (
               <g key={n}>
@@ -757,7 +760,7 @@ export function QueueingProbabilityFigure({ id }) {
                     <rect
                       x={left + k * stageWidth}
                       y={(33 + 90 * n) * scale}
-                      width={stageWidth - 7 * scale}
+                      width={stageWidth - gap}
                       height={27 * scale}
                       fill={k === n ? ink.amber : ink.cyan}
                       fillOpacity=".4"
@@ -765,7 +768,7 @@ export function QueueingProbabilityFigure({ id }) {
                       strokeDasharray={k < n ? '4 3' : undefined}
                     />
                     <text
-                      x={left + (k + 0.5) * stageWidth - 3 * scale}
+                      x={left + k * stageWidth + (stageWidth - gap) / 2}
                       y={(51 + 90 * n) * scale}
                       textAnchor="middle"
                     >
@@ -825,7 +828,7 @@ export function QueueingProbabilityFigure({ id }) {
           ]}
         />
         <p>
-          Missing geometric mass .00019662705047555332. The separate zero-wait atom has mass .1.
+          Missing geometric mass 1.9662705047555332 × 10⁻⁴. The separate zero-wait atom has mass .1.
         </p>
       </Figure>
     );

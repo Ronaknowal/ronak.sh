@@ -1,0 +1,38 @@
+{
+  "topicId": "link-prediction-knowledge-graph-embeddings-heterogeneous-gnns-transe-rotate-r-gcn",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/link-prediction-knowledge-graph-embeddings-heterogeneous-gnns-transe-rotate-r-gcn/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T02:23:31Z",
+      "manuscript": "src/learn/data/topics/link-prediction-knowledge-graphs.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/linkpred-reading-flow/LpFigures.jsx",
+      "files": {
+        "src/learn/data/topics/link-prediction-knowledge-graphs.jsx": "0d679cbae08cb177b949e62ababb8355c7b20c582306dce255dbd884c648c1b8",
+        "src/learn/components/lesson-labs/linkpred-reading-flow/LpShared.jsx": "b9b3c85fbb635b4b17db7e445e2782da635dc3d06d44278771ac5f4292126ec0",
+        "src/learn/components/lesson-labs/linkpred-reading-flow/lp-reader.css": "f6680bf7d0a8bea42a143311b29752b313402e4f5fdfab7ca7a9106c62d53fa7",
+        "src/learn/components/lesson-labs/linkpred-reading-flow/LpFigures.jsx": "af8a9b3f5ca15a47e7067e28703e38b1685ed4000fe1c26a15dfe77a0b69b2a7",
+        "src/learn/components/lesson-labs/linkpred-reading-flow/LpLabs.jsx": "59b8e4708bd635b585bd15d35c87ff119b3957a39a110f067363c6980f384054",
+        "src/learn/data/link-prediction-models.js": "7391019518ec9cabb877aec6ae2fd1d51dc26d61b1e6c9c3b40716d4d9360920",
+        "public/learn-code/link-prediction-knowledge-graphs/README.md": "b4a4b104b4f2ef8a04f10af98aacdadb8b5185c0942fa4c4f6892782a2efeb7b",
+        "public/learn-code/link-prediction-knowledge-graphs/border-split.json": "6f010a129ca5b52a37247e9cbb0e61dc75ffc25d2ecbf8fcbfd59a29894aa7be",
+        "public/learn-code/link-prediction-knowledge-graphs/border_split.py": "ac1e1add3eeecab6a54e78e40fb552bf11ef9b3e0b0624a12d7d951b292c7835",
+        "public/learn-code/link-prediction-knowledge-graphs/data-provenance.md": "80f26e2e56bc80ba43c5bd29754b5f4df653f2e9108ef9726a7049ee9f606311",
+        "public/learn-code/link-prediction-knowledge-graphs/geography-kg.json": "d9b1ec6112a9c9f4d93bc3db4b5f1a2dda9c998b1609415143499c6d9a27ae16",
+        "public/learn-code/link-prediction-knowledge-graphs/kg-embedding-results.json": "1de38f2401e6aefea503108ff396cf4de99d7d9ba396b8f2f4d020bb7bf99811",
+        "public/learn-code/link-prediction-knowledge-graphs/kg_common.py": "3da1dc2ddbf78cbb5d8a2569a332a380fd3a85830676605a1dfda8b32909aa1e",
+        "public/learn-code/link-prediction-knowledge-graphs/kg_embeddings.py": "a8c168fbf91ccf6c2b61d3a6126f53ffba8d2d994142c4e1bc238840c44fe188",
+        "public/learn-code/link-prediction-knowledge-graphs/pyg_bridge.py": "552e9783ba5b40556d91ec837e89273e9b4121b9ce771eab5e5ee7c45b1c2201",
+        "public/learn-code/link-prediction-knowledge-graphs/relation_patterns.py": "3942b7c9fd14511196e803a4d530f687e3ef3dd7b9b3a000e2782934681fc84b",
+        "public/learn-code/link-prediction-knowledge-graphs/rgcn_encoder.py": "d76c265e1c09618220a0b31b5ff648269763e4dd7de8424c8167cae7ee536050",
+        "public/learn-code/link-prediction-knowledge-graphs/test-query-scores.json": "44c08f97c954ff55d17b61db583f4f1e88723ad45314dd5b0890d491fe940d95"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson against review.md (author record and checks); then close implementation."
+  }
+}

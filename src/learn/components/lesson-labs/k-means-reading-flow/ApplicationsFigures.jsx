@@ -13,14 +13,14 @@ function Raster({image,pixels=image.pixels,selected,title}){
  return <div className="km-raster"><p>{title}: {image.columns}×{image.rows}; pixel address is separate from the three colour coordinates.</p><div className="km-raster-grid" style={{gridTemplateColumns:`repeat(${image.columns},1fr)`}} role="img" aria-label={title}>{pixels.map((row,i)=><span key={i} style={{background:rgb(row)}} data-selected={i===selected||undefined} title={`Pixel ${i}: ${vector(row)}`}/>)}</div></div>;
 }
 function ColorCube({rows,selected,centers=[],labels,title}){
- const{ref,width,font}=useDrawingBox(),margin=font*2,scale=(width-2*margin)/380;
+ const{ref,width,font}=useDrawingBox(),margin=font*2.5,scale=(width-2*margin)/380;
  const project=([r,g,b])=>[width/2+(r-127.5-(b-127.5)*.45)*scale,width/2-(g-127.5+(b-127.5)*.35)*scale];
  const vertices=Array.from({length:8},(_,i)=>[(i&1)?255:0,(i&2)?255:0,(i&4)?255:0]);
  return <div ref={ref} className="km-colour-cube"><p>{title}: oblique display of literal R/G/B coordinates 0…255; distance is computed in all three channels.</p><svg viewBox={`0 0 ${width} ${width}`} width={width} height={width} role="img" aria-label="Three-dimensional RGB cube with red, green-channel and blue coordinate axes; display projection does not measure RGB distance">
  {vertices.flatMap((vertex,i)=>[1,2,4].filter(bit=>!(i&bit)).map(bit=>{const a=project(vertex),b=project(vertices[i|bit]);return <line key={`${i}/${bit}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={i===0?'#ccc':'#666'} strokeWidth={i===0?2:1}/>;}))}
  {rows.map((row,i)=>{const[x,y]=project(row);return <circle key={i} cx={x} cy={y} r={font*.22} fill={rgb(row)} stroke={selected===i?'white':labels?palette[labels[i]%palette.length]:'#aaa'} strokeWidth={selected===i?3:1}><title>RGB object {i}: {vector(row)}</title></circle>;})}
  {centers.map((row,i)=>{const[x,y]=project(row),size=font*.4;return <path key={i} d={`M${x-size} ${y}H${x+size}M${x} ${y-size}V${y+size}`} stroke={palette[i%palette.length]} strokeWidth="3"/>;})}
- {[['R',[255,0,0]],['G',[0,255,0]],['B',[0,0,255]]].map(([name,row])=>{const origin=project([0,0,0]),[x,y]=project(row),dx=x-origin[0],dy=y-origin[1],length=Math.hypot(dx,dy);return <text key={name} x={x+dx/length*font*.85} y={y+dy/length*font*.85+font*.35} fontSize={font} fill="#ddd" textAnchor="middle">{name}</text>;})}
+ {[['R',[255,0,0]],['G',[0,255,0]],['B',[0,0,255]]].map(([name,row])=>{const origin=project([0,0,0]),[x,y]=project(row),dx=x-origin[0],dy=y-origin[1],length=Math.hypot(dx,dy);return <text key={name} x={x+dx/length*font*(name==='G'?3.2:1.9)} y={y+dy/length*font*(name==='G'?3.2:1.9)+font*.35} fontSize={font} fill="#ddd" textAnchor="middle">{name}</text>;})}
  </svg><p>Literal pixel fill shows colour; a palette-coloured outline identifies membership. A white outline identifies selection. Crosses are centers.</p></div>;
 }
 function uniqueRows(pixels){const map=new Map();pixels.forEach(row=>{const key=row.join(',');if(!map.has(key))map.set(key,{row,count:0});map.get(key).count++;});return [...map.values()];}

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import data from '../../data/randomized-linear-algebra-drawing-data.json';
 import { weightedProbeState, spectralSketchState, sketchSpectra, rowSketchState, traceProbeState, traceMatrices } from '../../data/randomized-linear-algebra-models.js';
-import { Figure, Scene, Matrices, Matrix, Table, Bars, LossLog, ink, AMBER, NEUTRAL, CYAN, ROSE, fmt, short, dot } from './RandomizedLinearAlgebraDrawings.jsx';
+import { Figure, Scene, Matrices, Matrix, Table, Bars, LossLog, ink, AMBER, NEUTRAL, CYAN, ROSE, fmt, short, dot, useColumnPx, labelUnits, clearSpot, labelBox } from './RandomizedLinearAlgebraDrawings.jsx';
 
 const vector = v => v.map(x => [x]);
 const sub1 = i => '₀₁₂₃₄₅₆₇₈₉'[i];
@@ -17,28 +17,45 @@ export function WeightedColumnProbeLab() {
   const arrow = (from, to, color, width = 2.2) => { const [x1, y1] = P(from), [x2, y2] = P(to), t = Math.atan2(y2 - y1, x2 - x1), long = Math.hypot(x2 - x1, y2 - y1) > 1; return <g><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} />{long && <polygon points={[[x2, y2], [x2 - 9 * Math.cos(t - .4), y2 - 9 * Math.sin(t - .4)], [x2 - 9 * Math.cos(t + .4), y2 - 9 * Math.sin(t + .4)]].map(p => p.join(',')).join(' ')} fill={color} />}</g>; };
   const reach = s.direction ? Math.min(12.5 / Math.max(Math.abs(s.direction[0]), 1e-9), 4.5 / Math.max(Math.abs(s.direction[1]), 1e-9)) : 0;
   const clean = x => Math.abs(x) < 1e-12 ? 0 : x, residuals = s.columns.map((c, i) => { const r = c.map((x, j) => x - s.projected[i][j]); return clean(dot(r, r)); });
-  const columnLabel = [[6, 18], [-8, -6, 'end'], [10, 16]];
-  const yLabel = P(s.output);
+  // Labels take the first spot around their point that clears the axes, the observed line, the arrows,
+  // the projection connectors, the points and the labels already placed.
+  const [fitRef, px] = useColumnPx(), font = labelUnits(px, 480, 44);
+  const qLine = s.direction ? [...P(s.direction.map(x => -reach * x)), ...P(s.direction.map(x => reach * x))] : null;
+  const segments = [[ox - 12.5 * U, oy, ox + 12.5 * U, oy], [ox, oy - 4.5 * U, ox, oy + 4.5 * U], ...(qLine ? [qLine] : []),
+    ...s.columns.map((c, i) => [...P(c), ...P(s.projected[i])]), ...chain.map(c => [...P(c.from), ...P(c.to)]), [...P([0, 0]), ...P(s.output)]];
+  // Taken from the start: the points and the axis tick numbers (drawn below at these positions).
+  const xTicks = [-12, -6, 6, 12], yTicks = [-4, 4];
+  const taken = [...s.columns.map(c => { const [x, y] = P(c); return [x - 5, y - 5, x + 5, y + 5]; }), ...xTicks.map(t => labelBox(ox + t * U, oy + 4.5 * U + 20, fmt(t), 'middle', font)), ...yTicks.map(t => labelBox(ox - 12.5 * U - 6, oy - t * U + 4, fmt(t), 'end', font))];
+  const around = [[6, 18, 'start'], [8, -8, 'start'], [-8, -8, 'end'], [-8, 18, 'end'], [0, -12, 'middle'], [0, 24, 'middle'], [12, 5, 'start'], [-12, 5, 'end'], [14, -16, 'start'], [-14, -16, 'end'], [14, 28, 'start'], [-14, 28, 'end']];
+  const place = (x, y, text, first, own = around, scales) => { const spot = clearSpot(x, y, text, [first, ...own], font, segments, taken, [0, 0, 480, 232], scales); taken.push(spot.box); return spot; };
+  // "sensor 1" stays end-anchored at the axis end, above or below it.
+  const sensor1 = place(ox + 12.5 * U, oy, 'sensor 1', [0, -8, 'end'], [[0, 22, 'end'], [0, -16, 'end'], [0, 30, 'end']]), sensor2 = place(ox, oy - 4.5 * U, 'sensor 2', [6, -6, 'start']);
+  const firstSpot = [[6, 18, 'start'], [-8, -6, 'end'], [10, 16, 'start']];
+  const columnSpots = s.columns.map((c, i) => place(...P(c), `a${sub1(i + 1)}`, firstSpot[i]));
+  // y is placed after the column labels and stays near the arrow tip: extra spots lie at most about 30 units
+  // out along y's own direction, and the ring around the tip grows at most 1.4 times.
+  const yDir = s.direction ? [s.direction[0], -s.direction[1]] : [0, 0], yOut = [12, 20, 30].map(d => [yDir[0] * d + (yDir[0] >= 0 ? 4 : -4), yDir[1] * d + 5, yDir[0] >= 0 ? 'start' : 'end']);
+  const ySpot = s.direction ? place(...P(s.output), 'y', s.output[0] >= 0 ? [-8, -10, 'end'] : [8, -10, 'start'], [...yOut, ...around], [1, 1.4]) : null;
   return <Figure id="C03" title="Change the three column weights and watch which direction the probe observes and how much of each column it misses." caption="Both axes use the same units. Each weighted column ωⱼaⱼ keeps its column’s colour in the head-to-tail path; the pale arrow is the output y. The dashed line is the observed direction q, and dotted connectors run from each column to its projection on that line.">
-    <Scene title="Weighted columns, the output y and the observed line" width={480} height={232} maxRem={44} description={`Weights ${list(weights)}. Output y = ${list(s.output)}. ${s.direction ? `Observed direction q = ${list(s.direction)}. Squared residuals ${residuals.map(fmt).join(', ')}, total ${fmt(s.residualSquared)}.` : 'Zero output: no direction observed; all columns are missed.'}`}>
+    <div ref={fitRef}><Scene title="Weighted columns, the output y and the observed line" width={480} height={232} maxRem={44} description={`Weights ${list(weights)}. Output y = ${list(s.output)}. ${s.direction ? `Observed direction q = ${list(s.direction)}. Squared residuals ${residuals.map(fmt).join(', ')}, total ${fmt(s.residualSquared)}.` : 'Zero output: no direction observed; all columns are missed.'}`}>
       <path d={`M${ox - 12.5 * U} ${oy}H${ox + 12.5 * U} M${ox} ${oy - 4.5 * U}V${oy + 4.5 * U}`} stroke="#6f7886" fill="none" />
-      {[-12, -6, 6, 12].map(t => <g key={t}><line x1={ox + t * U} x2={ox + t * U} y1={oy - 3} y2={oy + 3} stroke="#6f7886" /><text x={ox + t * U} y={oy + 4.5 * U + 20} textAnchor="middle" fill="#aeb8c7">{fmt(t)}</text></g>)}
-      {[-4, 4].map(t => <text key={t} x={ox - 12.5 * U - 6} y={oy - t * U + 4} textAnchor="end" fill="#aeb8c7">{fmt(t)}</text>)}
-      <text x={ox + 12.5 * U} y={oy - 8} textAnchor="end" fill="#c6cad2">sensor 1</text><text x={ox + 6} y={oy - 4.5 * U - 6} fill="#c6cad2">sensor 2</text>
+      {xTicks.map(t => <g key={t}><line x1={ox + t * U} x2={ox + t * U} y1={oy - 3} y2={oy + 3} stroke="#6f7886" /><text x={ox + t * U} y={oy + 4.5 * U + 20} textAnchor="middle" fill="#aeb8c7">{fmt(t)}</text></g>)}
+      {yTicks.map(t => <text key={t} x={ox - 12.5 * U - 6} y={oy - t * U + 4} textAnchor="end" fill="#aeb8c7">{fmt(t)}</text>)}
+      <text x={sensor1.x} y={sensor1.y} textAnchor={sensor1.anchor} fill="#c6cad2">sensor 1</text><text x={sensor2.x} y={sensor2.y} textAnchor={sensor2.anchor} fill="#c6cad2">sensor 2</text>
       {s.direction && (() => { const [x1, y1] = P(s.direction.map(x => -reach * x)), [x2, y2] = P(s.direction.map(x => reach * x)); return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={NEUTRAL} strokeDasharray="6 4" strokeOpacity=".75" />; })()}
       {s.columns.map((c, i) => { const [x1, y1] = P(c), [x2, y2] = P(s.projected[i]); return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink[i]} strokeDasharray="2 3" strokeWidth="1.6" />; })}
       {chain.map((c, i) => <g key={i}>{arrow(c.from, c.to, c.color)}</g>)}
       {arrow([0, 0], s.output, '#f1ece0', 1.6)}
-      {s.columns.map((c, i) => <g key={i}><circle cx={P(c)[0]} cy={P(c)[1]} r="4.5" fill={ink[i]} /><text x={P(c)[0] + columnLabel[i][0]} y={P(c)[1] + columnLabel[i][1]} textAnchor={columnLabel[i][2] ?? 'start'} fill={ink[i]}>a{sub1(i + 1)}</text></g>)}
-      {s.direction && <text x={yLabel[0] + (s.output[0] >= 0 ? -8 : 8)} y={yLabel[1] - 10} textAnchor={s.output[0] >= 0 ? 'end' : 'start'} fill="#f1ece0">y</text>}
-    </Scene>
+      {s.columns.map((c, i) => <g key={i}><circle cx={P(c)[0]} cy={P(c)[1]} r="4.5" fill={ink[i]} /><text x={columnSpots[i].x} y={columnSpots[i].y} textAnchor={columnSpots[i].anchor} fill={ink[i]}>a{sub1(i + 1)}</text></g>)}
+      {ySpot && <text x={ySpot.x} y={ySpot.y} textAnchor={ySpot.anchor} fill="#f1ece0">y</text>}
+    </Scene></div>
     <div className="rla-controls">{weights.map((v, i) => <Slider key={i} label={`Weight ω${sub1(i + 1)}`} value={v} min={-2} max={2} onChange={x => setWeights(w => w.map((old, j) => j === i ? x : old))} />)}<Reset action={() => setWeights([1, 1, 0])} /></div>
     <p className="rla-readout" aria-live="polite">{s.direction ? <>y = {list(s.output)}, so q = {list(s.direction)}. Squared residuals of a₁, a₂, a₃: {residuals.map(short).join(', ')}; total <strong>{short(clean(s.residualSquared))}</strong>.</> : <>y = [0, 0]: there is no direction to normalize, so every column is missed; the lost squared norm is <strong>{fmt(s.residualSquared)}</strong>.</>}</p>
   </Figure>;
 }
 
 function lossRows(states) { return states.map(([label, s]) => ({ label, range: s.rangeErrorSquared, truncation: s.truncationErrorSquared })); }
-function sketchSentence(s) { return <>Width ℓ = {s.width}, observed rank r = {s.observedRank}, {s.passes} reads of A. Squared error {short(s.errorSquared)} = outside Q {short(s.rangeErrorSquared)} + inside Q {short(s.truncationErrorSquared)}; rank-{s.rank} floor {short(s.floorSquared)}; relative error {s.relativeError === null ? 'undefined (zero matrix)' : <strong>{short(s.relativeError)}</strong>}.</>; }
+function sketchSentence(s) { return <>Width ℓ = {s.width}, observed rank r = {s.observedRank}, {s.passes} reads of A. Squared error {short(s.errorSquared)} = outside Q {short(s.rangeErrorSquared)} + inside Q {short(s.truncationErrorSquared)}; rank-{s.rank} floor {short(s.floorSquared)}; relative error {s.relativeError === null ? 'not defined (A = 0)' : <strong>{short(s.relativeError)}</strong>}.</>; }
 export function SpectralBudgetLab() {
   const [preset, setPreset] = useState('fast'), [k, setK] = useState(2), [p, setP] = useState(2), [seed, setSeed] = useState(7), s = spectralSketchState(preset, k, p, 0, seed);
   return <Figure id="C14" title="Choose a spectrum, a target rank k and extra probes p; the bars show which singular directions are kept, and the error panel shows how much is lost outside Q versus inside it." caption="q is fixed at 0. The error axis is logarithmic and the same for every spectrum, so small and large errors stay visible; the strip under each bar gives the share of the two parts. For one seed, extra columns extend the same probe block. The zero spectrum has no error and an undefined relative error.">

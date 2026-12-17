@@ -32,7 +32,7 @@ export default {
       ["What columns and types arrived?", "columns, dtypes, info()", "IDs parsed as numbers, amounts left as text, surprising missing-value types."],
       ["What do actual rows look like?", "head, tail, a controlled sample", "A small preview is not a full validation."],
       ["Where is information absent?", "isna().sum()", "Count by column; do not infer missingness from visual blanks alone."],
-      ["Are values plausible?", "describe, value_counts(dropna=False)", "Units, ranges and unexpected categories."],
+      ["Are values plausible?", <>describe, value_counts(<wbr />dropna=False)</>, "Units, ranges and unexpected categories."],
       ["Is a key actually unique?", "duplicated(key), index.is_unique", "Business-key uniqueness and index uniqueness are different claims."],
     ]} />
     <Prose>Info prints a structural summary and returns None; printing its return value adds a misleading extra None. For large data, <Code>memory_usage(deep=True)</Code> helps inspect memory, although it is still not a full process-memory measurement. Inspect the schema before fitting a model or plotting a summary.</Prose>
@@ -65,7 +65,7 @@ export default {
     </Checkpoint>
 
     <H2>4. Clean with an explicit missing-data policy</H2>
-    <Prose>Columns often arrive as text. <Code>pd.to_numeric(errors="coerce")</Code> converts what it can and turns everything else into a missing value; <Code>astype("Float64")</Code> then stores the numbers in a nullable dtype whose missing value is pd.NA. This <strong>coercion</strong> keeps the pipeline running, but afterwards an empty field and an invalid token look the same. A comparison with a missing value gives &lt;NA&gt; rather than True or False, so a boolean mask built from a nullable column, a <strong>nullable mask</strong>, has three states.</Prose>
+    <Prose>Columns often arrive as text. <Code>pd.to_numeric(<wbr />errors="coerce")</Code> converts what it can and turns everything else into a missing value; <Code>astype("Float64")</Code> then stores the numbers in a nullable dtype whose missing value is pd.NA. This <strong>coercion</strong> keeps the pipeline running, but afterwards an empty field and an invalid token look the same. A comparison with a missing value gives &lt;NA&gt; rather than True or False, so a boolean mask built from a nullable column, a <strong>nullable mask</strong>, has three states.</Prose>
     <Prose>Can a successful conversion hide a bad input? Four readings, "10", an empty string, "bad" and "0", are traced below from raw text to the rows a mask keeps. Switch between the two masks.</Prose>
     <PandasCleaningLab />
     <Prose>Rows 1 and 2 both become &lt;NA&gt;: the number column alone cannot say which was absent and which was invalid, so keep the raw text beside the converted value. With value &gt; 0, the two unknown comparisons are skipped by .loc, and the observed zero is dropped because it is not positive: rows leave for different reasons, which a rejected-row report should record.</Prose>
@@ -74,7 +74,7 @@ export default {
     <Prose>String accessors operate on a column: str.strip removes surrounding whitespace, str.upper normalises case and str.replace performs replacements. Normalisation must respect meaning—case-folding case-sensitive IDs would corrupt them. Map is useful for a known value-to-value lookup; unmapped values need a policy. Do not use astype(str) as a cleaner: in Pandas 2.3.3 it writes a float NaN as the text 'nan', None in an object column as 'None' and pd.NA in a string column as '&lt;NA&gt;', and none of these count as missing afterwards. Check isna() before and after any type conversion.</Prose>
     <Prose>Missingness depends on dtype: you may encounter pd.NA, NaN, NaT or None. Use isna/notna rather than equality comparisons to a sentinel. Nullable booleans can represent unknown as well as True/False; in a filter, explicitly decide whether unknown should be retained, rejected or separated. Zero remains valid data and must not be confused with missing.</Prose>
     <LessonTable caption="A cleaning operation is also a decision" headers={["Operation", "What it does", "What it does not justify"]} rows={[
-      ["to_numeric(errors='coerce')", "Convert bad parses to missing", "Silently accepting or discarding the bad source rows."],
+      [<>to_numeric(<wbr />errors='coerce')</>, "Convert bad parses to missing", "Silently accepting or discarding the bad source rows."],
       ["dropna(subset=[...])", "Remove rows missing selected fields", "Dropping rows for missing information irrelevant to the question."],
       ["fillna(value)", "Substitute a chosen value", "Claiming that an unknown measurement was really zero."],
       ["replace / map", "Change values by a rule or mapping", "Assuming every category was recognised."],
@@ -84,7 +84,7 @@ export default {
 
     <H2>5. Parse dates before grouping by time</H2>
     <PythonExample example={pandasExamples.dates}><Prose>The invalid timestamp is counted and excluded explicitly. Resampling on the UTC index assigns 10 to January 1 and 20 to January 2. Converting both actual timestamps to Asia/Kolkata puts them on January 2 locally. If your question is daily local sales, convert to the intended timezone before daily aggregation.</Prose></PythonExample>
-    <Prose>To_datetime converts text into datetime values; use an explicit known format where possible. Errors='coerce' needs the same rejected-value audit as numeric parsing. Utc=True normalises offset-aware timestamps, and treats naive inputs as UTC; it does not discover the source's local timezone. Localising naive local times requires a declared timezone and a daylight-saving ambiguity/nonexistent-time policy.</Prose>
+    <Prose>To_datetime converts text into datetime values; use an explicit known format where possible. Errors='coerce' needs the same rejected-value audit as numeric parsing. Utc=True normalises offset-aware timestamps, and treats naive inputs as UTC; it does not discover the source's local timezone. Localising naive local times requires a declared timezone and a daylight-saving ambiguity/<wbr />nonexistent-time policy.</Prose>
     <Prose>Datetime accessors such as dt.year, dt.month and dt.strftime derive date features or display text. Sort time before rolling or previous-row calculations. Resampling groups into time bins; the bin frequency, timezone, boundary closure and labels are part of the analytical definition, not cosmetic formatting.</Prose>
 
     <H2>6. Resolve duplicates before counting or joining</H2>

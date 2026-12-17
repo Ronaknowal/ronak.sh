@@ -7,7 +7,7 @@
 .pac-lesson > * { min-width: 0; max-width: 100%; }
 .pac-lesson p, .pac-lesson li, .pac-lesson figcaption { overflow-wrap: break-word; }
 .pac-lesson a { overflow-wrap: anywhere; }
-.pac-lesson code { overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
+.pac-lesson code { overflow-wrap: break-word; word-break: normal; max-width: 100%; }
 
 /* Drawings: laid out in CSS pixels at their measured width. */
 .pac-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }

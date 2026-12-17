@@ -97,11 +97,11 @@ export function CrfBackwardSamplingFigure() {
   return <Figure label="Sampling a whole path backward"
     caption={<><strong>Draw the last label first, then the one before it given that choice.</strong> Each path ends up with exactly its probability from the path table.</>}>
     <Canvas label="A sampling tree. From the start, draw y2: A with probability 4/30 or B with 26/30. Given y2 = A, draw y1: A with 3/4 (path AA, 3/30) or B with 1/4 (path BA, 1/30). Given y2 = B, draw y1: A with 12/13 (path AB, 24/30) or B with 1/13 (path BB, 2/30)."
-      height={(W, fs) => fs + 4.2 * fs + 1.75 * fs + 4.2 * fs + 2.9 * fs + 0.7 * fs}>
+      height={(W, fs) => fs + 4.2 * fs + 1.95 * fs + 4.2 * fs + 2.9 * fs + 0.7 * fs}>
       {({ width: W, fs }) => {
         const rootY = fs;
         const levelY = rootY + 4.2 * fs;
-        const leafY = levelY + 1.75 * fs + 4.2 * fs;
+        const leafY = levelY + 1.95 * fs + 4.2 * fs;
         const line = (x1, y1, x2, y2) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={ink.neutral} strokeWidth="1.4" />;
         return <>
           <Label x={W / 2} y={rootY} anchor="middle" fill={ink.text}>draw <Sub fs={fs} base="y" index={2} /> first</Label>
@@ -110,11 +110,11 @@ export function CrfBackwardSamplingFigure() {
             return <g key={branch.label}>
               {line(W / 2, rootY + 0.6 * fs, x, levelY - 1.1 * fs)}
               <Label x={x} y={levelY} anchor="middle" fill={ink.text}><Sub fs={fs} base="y" index={2} /> = {branch.label}</Label>
-              <Label x={x} y={levelY + 1.75 * fs} anchor="middle" fill={ink.focus}>{branch.share}</Label>
+              <Label x={x} y={levelY + 1.95 * fs} anchor="middle" fill={ink.focus}>{branch.share}</Label>
               {branch.children.map(([path, conditional, joint], c) => {
                 const cx = W * (0.125 + 0.25 * (2 * b + c));
                 return <g key={path}>
-                  {line(x, levelY + 2.2 * fs, cx, leafY - 1.1 * fs)}
+                  {line(x, levelY + 2.4 * fs, cx, leafY - 1.1 * fs)}
                   <Label x={cx} y={leafY} anchor="middle" fill={ink.text} weight="600">{path}</Label>
                   <Label x={cx} y={leafY + 1.45 * fs} anchor="middle" fill={ink.neutral}>{conditional}</Label>
                   <Label x={cx} y={leafY + 2.9 * fs} anchor="middle" fill={ink.focus}>{joint}</Label>

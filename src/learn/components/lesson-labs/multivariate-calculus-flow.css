@@ -3,11 +3,13 @@
 .multivariate-lesson .mvc-equation { max-width:100%; overflow-x:auto; overflow-y:hidden; }
 .multivariate-lesson .mvc-equation .katex-display { width:max-content; min-width:100%; }
 .multivariate-lesson .mvc-equation:focus-visible { outline:2px solid #e5bb69; outline-offset:3px; }
-.multivariate-lesson .mvc-scroll { overflow:auto; max-width:100%; margin:.7rem 0; }
-.multivariate-lesson .mvc-scroll:focus-visible { outline:2px solid #e5bb69; outline-offset:3px; }
-/* Drawings grow with root text up to their rem width and shrink to the column, but never below 65% of their pixel width or 45% of their rem width: labels stay at least about 10 px at normal text size and about 14 px at 200% text. Narrower columns scroll. */
-.multivariate-lesson .mvc-scroll svg { display:block; width:100%; max-width:var(--mvc-width); min-width:min(var(--mvc-width), max(calc(var(--mvc-px) * .65), calc(var(--mvc-width) * .45))); height:auto; overflow:visible; }
-.multivariate-lesson .mvc-scroll svg text { font-family:inherit; font-size:16px; fill:#dce1e9; paint-order:stroke; stroke:#080808; stroke-width:3px; stroke-linejoin:round; }
+.multivariate-lesson .mvc-scroll { max-width:100%; margin:.7rem 0; }
+.multivariate-lesson .mvc-table-wrap { margin:.7rem 0; }
+.multivariate-lesson .mvc-table-wrap:focus-visible { outline:2px solid #e5bb69; outline-offset:3px; }
+/* Drawings grow with root text up to their rem width and shrink to fit the column; they never scroll sideways. Scene sets --mvc-font so that a shrunken drawing's labels still render at 12 px or more. */
+.multivariate-lesson .mvc-scroll svg { display:block; width:100%; max-width:var(--mvc-width); height:auto; overflow:visible; }
+.multivariate-lesson .mvc-scroll svg text { font-family:inherit; font-size:var(--mvc-font, 16px); filter:var(--mvc-plate, none); fill:#dce1e9; paint-order:stroke; stroke:#080808; stroke-width:3px; stroke-linejoin:round; }
+.multivariate-lesson .mvc-scroll svg text.mvc-noplate { filter:none; } /* a number inside its own callout circle needs no plate */
 .multivariate-lesson .mvc-scroll svg .mvc-axis { stroke:#647080; stroke-width:1; fill:none; }
 .multivariate-lesson .mvc-scroll svg .mvc-grid { stroke:#647080; stroke-width:1; fill:none; opacity:.4; }
 .multivariate-lesson .mvc-pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.3rem; }

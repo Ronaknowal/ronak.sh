@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-12-10",
+  "updatedOn": "2026-12-17",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -1131,6 +1131,90 @@
       "completedOn": "2026-12-10",
       "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/hybrid-search-dense-sparse-reranking/review.md"
+    },
+    "language-model-batches-attention-masks-loss-alignment": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/language-model-batches-attention-masks-loss-alignment/research.md",
+      "completedOn": "2026-12-16",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/language-model-batches-attention-masks-loss-alignment/review.md"
+    },
+    "pretraining-corpus-provenance-rights-dataset-governance": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/pretraining-corpus-provenance-rights-dataset-governance/research.md",
+      "completedOn": "2026-12-16",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/pretraining-corpus-provenance-rights-dataset-governance/review.md"
+    },
+    "link-prediction-knowledge-graph-embeddings-heterogeneous-gnns-transe-rotate-r-gcn": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/link-prediction-knowledge-graph-embeddings-heterogeneous-gnns-transe-rotate-r-gcn/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/link-prediction-knowledge-graph-embeddings-heterogeneous-gnns-transe-rotate-r-gcn/review.md"
+    },
+    "rag-corpus-ingestion-citation-lineage-freshness": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/rag-corpus-ingestion-citation-lineage-freshness/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/rag-corpus-ingestion-citation-lineage-freshness/review.md"
+    },
+    "train-evaluate-document-a-small-language-model": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/train-evaluate-document-a-small-language-model/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/train-evaluate-document-a-small-language-model/review.md"
+    },
+    "temporal-dynamic-graph-networks-tgn-tgat": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/temporal-dynamic-graph-networks-tgn-tgat/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/temporal-dynamic-graph-networks-tgn-tgat/review.md"
+    },
+    "graph-generative-models-graphrnn-digress-molecule-diffusion": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/graph-generative-models-graphrnn-digress-molecule-diffusion/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/graph-generative-models-graphrnn-digress-molecule-diffusion/review.md"
+    },
+    "autoencoders-denoising-autoencoders": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/autoencoders-denoising-autoencoders/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/autoencoders-denoising-autoencoders/review.md"
+    },
+    "generative-modelling-density-likelihood-sampling": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/generative-modelling-density-likelihood-sampling/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/generative-modelling-density-likelihood-sampling/review.md"
+    },
+    "generative-adversarial-networks-gan-fundamentals": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/generative-adversarial-networks-gan-fundamentals/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/generative-adversarial-networks-gan-fundamentals/review.md"
+    },
+    "gan-variants-dcgan-wgan-stylegan-cyclegan-pix2pix": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/gan-variants-dcgan-wgan-stylegan-cyclegan-pix2pix/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/gan-variants-dcgan-wgan-stylegan-cyclegan-pix2pix/review.md"
+    },
+    "mode-collapse-training-stability": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/mode-collapse-training-stability/research.md",
+      "completedOn": "2026-12-17",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/mode-collapse-training-stability/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

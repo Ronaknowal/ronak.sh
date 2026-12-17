@@ -345,7 +345,7 @@ export function FixedReferenceRoutes() {
   <EncoderLayers />
   <ReferenceApiBranch />
   <SupervisedTrainingBranch />
-  <Table caption="Operations and API branches" headers={['route', 'state / boundary']} rows={[['ordinary UMAP', 'search input neighbors→query memberships→reference-weighted initialization→optimize query against fixed reference'], ['openTSNE', 'fit→reference embedding→transform future; new points do not interact with each other'], ['supervised UMAP', 'training labels enter and alter the training graph'], ['parametric UMAP', 'fit neural weights, then evaluate a learned function on a new row'], ['sklearn TSNE', 'no general transform method'], ['densMAP', 'training-cache return differs from unsupported new-row transform']]} />
+  <Table caption="Operations and API branches" headers={['route', 'state / boundary']} rows={[['ordinary UMAP', 'search input neighbors → query memberships → reference-weighted initialization → optimize query against fixed reference'], ['openTSNE', 'fit → reference embedding → transform future; new points do not interact with each other'], ['supervised UMAP', 'training labels enter and alter the training graph'], ['parametric UMAP', 'fit neural weights, then evaluate a learned function on a new row'], ['sklearn TSNE', 'no general transform method'], ['densMAP', 'training-cache return differs from unsupported new-row transform']]} />
 </Drawing>;
 }
 export function AllocationObjects() {

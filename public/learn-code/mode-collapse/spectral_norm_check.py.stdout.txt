@@ -1,0 +1,10 @@
+exact largest singular value (SVD): 4.780263
+call   our estimate   PyTorch's estimate
+   1       4.778149       4.779778
+   2       4.778803       4.779928
+   3       4.779255       4.780032
+   4       4.779568       4.780104
+   5       4.779784       4.780153
+
+after normalising, the largest singular value is 1.000100
+largest difference between our normalised W and PyTorch's: 1.25e-05

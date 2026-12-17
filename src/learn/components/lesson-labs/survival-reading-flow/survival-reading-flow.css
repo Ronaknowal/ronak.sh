@@ -361,7 +361,7 @@
 /* The wide multistate node stays inside the column at narrow widths (centre at 36%). */
 .survival-state-node-wide { width: min(16rem, 70%); min-width: 0; }
 @media (max-width: 30em) {
-  .survival-history-band > span { font-size: .8rem; padding: .5rem .25rem; }
+  .survival-history-band > span { font-size: .75rem; padding: .5rem .25rem; }
   .survival-information-matrix { font-size: .85rem; gap: .5rem; padding: .5rem .3rem; }
   .survival-row-stack > div { flex-wrap: wrap; }
   .survival-row-stack > div > span { flex: 1 1 auto; }

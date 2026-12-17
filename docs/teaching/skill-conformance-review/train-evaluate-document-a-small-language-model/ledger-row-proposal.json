@@ -1,0 +1,53 @@
+{
+  "topicId": "train-evaluate-document-a-small-language-model",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/train-evaluate-document-a-small-language-model/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T03:52:33.317570+00:00",
+      "manuscript": "src/learn/data/topics/small-lm.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/SmallLmDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/small-lm.jsx": "efcc25d6d466f4ad777f2ab0c04a95a979826d5f0490f268e63085eec2bc44f5",
+        "src/learn/components/lesson-labs/SmallLmDrawings.jsx": "d022d0ab364f1c0b9022b8d129928efde5196ba2f1c1d7a122f3742409f42492",
+        "src/learn/components/lesson-labs/SmallLmLabs.jsx": "b0f26eebfdd31d1775a6ceb7712f179f56369c0a8c3d5c6f17e7b46d5c37adbb",
+        "src/learn/components/lesson-labs/small-lm.css": "bd06b464bbec840e4027073a325a77c44c314f6f528cd828a17b19a56ba5c54b",
+        "src/learn/data/small-lm-model.js": "a312b95a3cf0f383edbe48b4a1015074ca5499172b062edfd76c559349ed00fd",
+        "public/learn-code/small-lm/README.md": "7353f1695d63490a214be89b2012c598167d8400151130cb1c0388728852f9ef",
+        "public/learn-code/small-lm/baselines.py": "b92f578a9324059b19e11eb8c4dcd77d9f8c9f665f7ebc3ec93751ca732f6660",
+        "public/learn-code/small-lm/baselines.py.stdout.txt": "b73b25a888910c5c32a1f742fa594033d2000c97fe4ab7f7b19d1c5ea1122ca8",
+        "public/learn-code/small-lm/corpus/manifest.json": "1b65f10982f37dc0db0eca1be088867b8cffac26a54021e7f0efee0e09db0816",
+        "public/learn-code/small-lm/corpus/test.jsonl": "e6cd724e03f2245dbd90f7eeb34547ba49f3bb72eb2096de8073af4b810384e1",
+        "public/learn-code/small-lm/corpus/train.jsonl": "7d1abe6ddb8cc735b080b604ae98b995b6d2d9629c215acd4c1d41de2eea25da",
+        "public/learn-code/small-lm/corpus/tune.jsonl": "d18fd3a276d61a133a097a3e877f7400506e557cd27c4e8b9c97758115f5c43e",
+        "public/learn-code/small-lm/data-provenance.md": "8d2745ab9bd66d90e43008d0acaf77d9c296cba01b9889e20be206b04980492c",
+        "public/learn-code/small-lm/evaluate-verify.stdout.txt": "4398775930e92cf47d7b71966049053936601774d06641e2594ee3924a9b2c41",
+        "public/learn-code/small-lm/evaluate.py": "25d87ed2b6d2e24a1d65fb4ea9605b0b5d8e7e37c1a6ba7f5be076d76a80f960",
+        "public/learn-code/small-lm/evaluate.py.stdout.txt": "8ba626f0ab8f8af5c12fa9aa7e524164005d91dcecdafb601d0bc0f82c0df6cf",
+        "public/learn-code/small-lm/freeze_corpus.py": "67e412fcab4dae68e65d705f17e571410664a02dc731e8daad4403ee663f9567",
+        "public/learn-code/small-lm/freeze_corpus.py.stdout.txt": "415ec5e38b726c565edfdc4c540d2a43c7a91ae292835a6deb9c1b1339f998df",
+        "public/learn-code/small-lm/hf_bridge.py": "1cc59b30d47d2270df1688335324d110e437161402a681151b5dc199aee20ab3",
+        "public/learn-code/small-lm/hf_bridge.py.stdout.txt": "8429b9568f8ff01a95db68c792a25ca3e8740cdda6a4bb16cc48b874eaa58e42",
+        "public/learn-code/small-lm/lm_common.py": "84dc4e40f2e088b33f45e80c8bb4229b54bd5abcf7eaede40f7758f9ea1a879e",
+        "public/learn-code/small-lm/results/baselines.json": "454d52ecca0f296fe508f805acec33554d92999cb6d42eabf885a3a3f9e2883e",
+        "public/learn-code/small-lm/results/eval/evaluation.json": "cde04cce5dd0646b1ff706e299138b30399df26357aecba32c12b95293e08cfc",
+        "public/learn-code/small-lm/results/eval/experiment-report.md": "18ed97155d9f3752cc23cb64da717bab345f7061936d684ef0aca97913484b92",
+        "public/learn-code/small-lm/results/resume-results.json": "1914c1cf151f74323a022d11aeb2bcd4a7f27601ea1e9c63a17bbcb1a5ea0df8",
+        "public/learn-code/small-lm/results/train-summary.json": "2a4271ed173c67805c929f604ad672c0d2fab68e9a0fe759103fcd86ca2e6951",
+        "public/learn-code/small-lm/resume_check.py": "46f70cd5014afbd1eba2fb2c6eaccc8dd58c5b64e7a69146aaff974da1ce439d",
+        "public/learn-code/small-lm/resume_check.py.stdout.txt": "066a8e749e0d51f03b7d7b80eb9838ad4bfaa5c3a465dd155b95fa0058218486",
+        "public/learn-code/small-lm/shapes_check.py": "4c65cfa24fdba70acb8aadbf03ce0658246f26f81376c0b725b47015fecff438",
+        "public/learn-code/small-lm/shapes_check.py.stdout.txt": "326d3f10973ba3458247b95f79ed4872b4faf79c4369dc40e9d72a44d935f6a1",
+        "public/learn-code/small-lm/source/literary-domains.json": "d04059bd385ae074a3a5304a7402ec359600622b140b67ceb3ae95b770e29d70",
+        "public/learn-code/small-lm/train.py": "5bfbd310ac2bb5494b28a6454afada51e0e5745a5fb2004140a9eb6ec7ca3b8c",
+        "public/learn-code/small-lm/train.py.stdout.txt": "ba4af5bf89d97d36e42f76b811b84cacce7c0552bd2bea31c00a8c7dbcdb5ceb"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson against review.md Author record; then close implementation."
+  }
+}

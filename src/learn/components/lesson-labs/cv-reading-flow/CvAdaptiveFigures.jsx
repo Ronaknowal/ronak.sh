@@ -199,7 +199,7 @@ function L13b() {
       <ResetButton onClick={() => { setN0(9); setEta(3); setR0(10); }} />
     </FlowControls>
     <FlowReadout>Rounds <strong>{h.rounds.map(r => `(${r.count}, ${r.resource})`).join(', ')}</strong>; fresh work <strong>{h.fresh}</strong>; continuation work <strong>{h.resumed}</strong>.</FlowReadout>
-    <p className="cv-source">Each round keeps ⌈n/η⌉ candidates, as resource_tournaments.py does, until one remains. With η = 2 the starting count stops at 7.</p>
+    <Source>Each round keeps ⌈n/η⌉ candidates, as resource_tournaments.py does, until one remains. With η = 2 the starting count stops at 7.</Source>
   </FlowLab>;
 }
 

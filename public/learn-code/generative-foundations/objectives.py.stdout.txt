@@ -1,0 +1,8 @@
+mean and sd of p: 29.600 min, 13.702 min
+entropy of p: 3.684 nats, so the best possible expected log-likelihood is -3.684
+forward KL optimum: mean 29.600, sd 13.702   forward 0.353 nats, reverse 0.979 nats
+reverse KL, started near each route:
+  start (18, 3): mean 18.300, sd 3.345   reverse 0.665 nats, forward 12.540 nats
+  start (34, 4): mean 33.732, sd 11.058   reverse 0.483 nats, forward 0.476 nats
+  start (52, 5): mean 33.732, sd 11.058   reverse 0.483 nats, forward 0.476 nats
+  start (30, 10): mean 33.732, sd 11.058   reverse 0.483 nats, forward 0.476 nats

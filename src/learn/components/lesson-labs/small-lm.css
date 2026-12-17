@@ -1,0 +1,43 @@
+/* Small language-model experiment lesson: drawings sit on the page background. */
+.slm-lesson .slm-figure { margin-block: 1.75rem; }
+.slm-lesson .slm-svg { display: block; width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+.slm-lesson .slm-svg--flow { max-width: 34rem; }
+.slm-lesson .slm-svg--wide { max-width: 36rem; }
+.slm-lesson .slm-svg--mid { max-width: 30rem; }
+.slm-lesson .slm-svg--small { max-width: 24rem; }
+.slm-lesson .slm-svg text { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.slm-lesson .slm-svg text.slm-mono,
+.slm-lesson .slm-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+
+/* Byte chips: one group per character, its bytes below. */
+.slm-lesson .slm-chars { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.slm-lesson .slm-char {
+  display: grid; justify-items: center; gap: 0.15rem; padding: 0.3em 0.4em; min-width: 2.4em;
+  border: 1.5px solid var(--slm-color); border-radius: 6px; background: color-mix(in srgb, var(--slm-color) 14%, transparent);
+}
+.slm-lesson .slm-char[data-eos] { border-style: dashed; }
+.slm-lesson .slm-char-glyph { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; white-space: pre; font-size: 1.05em; }
+.slm-lesson .slm-char-bytes { display: flex; gap: 0.25em; font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; color: #f3d48f; font-size: 0.85em; white-space: nowrap; }
+
+/* Surprisal strip: one cell per byte target, shade = bits. */
+.slm-lesson .slm-strip { display: flex; flex-wrap: wrap; gap: 2px; margin: 0.5rem 0; font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+.slm-lesson .slm-strip button {
+  font: inherit; min-width: 1.35em; height: 1.9em; padding: 0 0.1em; border-radius: 3px; cursor: pointer;
+  color: #f2f2f2; border: 1px solid transparent; line-height: 1.9em; white-space: pre;
+}
+.slm-lesson .slm-strip button[aria-pressed='true'] { outline: 2px solid #ffffff; outline-offset: 1px; }
+.slm-lesson .slm-strip button:focus-visible { outline: 2px solid #e4b752; outline-offset: 1px; }
+.slm-lesson .slm-scale { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #c9c9c9; flex-wrap: wrap; }
+.slm-lesson .slm-scale-bar { width: 9rem; height: 0.7rem; border-radius: 3px; }
+
+/* Generated samples are text, shown as text. */
+.slm-lesson .slm-samples { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.75rem; }
+.slm-lesson .slm-samples li { border-left: 3px solid #5a5a5a; padding-left: 0.75rem; }
+.slm-lesson .slm-sample-label { display: block; font-size: 0.9rem; color: #c9c9c9; }
+.slm-lesson .slm-sample-text { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; font-size: 0.92em; overflow-wrap: break-word; }
+.slm-lesson .slm-sample-text mark { background: color-mix(in srgb, #e4b752 30%, transparent); color: inherit; border-radius: 2px; }
+
+.slm-lesson .slm-key { font-size: 0.92rem; line-height: 1.7; color: #c9c9c9; margin-block: 0.5rem 0; }
+.slm-lesson .slm-nowrap { white-space: nowrap; }
+.slm-lesson :not(pre) > code { overflow-wrap: normal; word-break: normal; }
+.slm-lesson .slm-math { overflow-x: auto; max-width: 100%; }

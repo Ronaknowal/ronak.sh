@@ -7,6 +7,25 @@ import './decision-theory-reading.css';
 const Reset = ({ onClick }) => <button type="button" className="dt-reset" onClick={onClick}>Reset</button>;
 const path = (s, rows) => rows.map(([x, y], i) => `${i ? 'L' : 'M'}${s.sx(x).toFixed(1)},${s.sy(y).toFixed(1)}`).join(' ');
 const actionName = ['release', 'quarantine', 'fallback'];
+// Label placement against strokes, in user units. A label box uses the largest label size the drawing renders
+// (14.5 units for small labels in a narrow column) so the chosen spot stays clear at every width.
+const LABEL_UNITS = 14.5;
+const labelBox = (x, y, text, anchor) => { const w = [...text].length * LABEL_UNITS * .62, l = anchor === 'end' ? x - w : x; return [l - 3, y - LABEL_UNITS * .8 - 3, l + w + 3, y + LABEL_UNITS * .25 + 3]; };
+const turn = (p, q, r) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+const touches = ([x1, y1, x2, y2], [l, t, r, b]) => { const p = [x1, y1], q = [x2, y2], inside = ([x, y]) => x >= l && x <= r && y >= t && y <= b; if (inside(p) || inside(q)) return true; const c = [[l, t], [r, t], [r, b], [l, b]]; return c.some((a, i) => { const d = c[(i + 1) % 4]; return turn(p, q, a) !== turn(p, q, d) && turn(a, d, p) !== turn(a, d, q); }); };
+const overlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+// The label's baseline (in data units) closest to the preferred one whose box clears every stroke and box.
+// spots: [x, anchor, preferred baseline] in order of preference; the first spot with any free baseline wins.
+function freeBaseline(s, text, spots, segments, boxes) {
+  for (const [x, anchor, preferred] of spots) {
+    const ys = Array.from({ length: 51 }, (_, i) => s.y[0] + (s.y[1] - s.y[0]) * i / 50).sort((a, b) => Math.abs(a - preferred) - Math.abs(b - preferred));
+    const fits = y => { const box = labelBox(x, s.sy(y), text, anchor); return box[1] >= 0 && box[3] <= s.height - s.bottom && !segments.some(g => touches(g, box)) && !boxes.some(o => overlaps(o, box)); };
+    const y = ys.find(fits);
+    if (y !== undefined) return { x, anchor, y: s.sy(y), box: labelBox(x, s.sy(y), text, anchor) };
+  }
+  const [x, anchor, preferred] = spots[0];
+  return { x, anchor, y: s.sy(preferred), box: labelBox(x, s.sy(preferred), text, anchor) };
+}
 
 // L1 (DT03): two risk lines, their lower envelope and the crossing.
 export function RiskLinesLab() {
@@ -147,6 +166,14 @@ export function FallbackLab() {
   const at = p => abstentionDecision(p, fallback);
   const envelope = Array.from({ length: 201 }, (_, i) => [i / 200, Math.min(...at(i / 200).risks)]);
   const boundary = fallback === 0 ? 'use the fallback everywhere; it ties with predict sound at p = 0 and with predict faulty at p = 1' : middle ? `predict sound below ${fmt(sound)}, use the fallback between ${fmt(sound)} and ${fmt(faulty)}, predict faulty above ${fmt(faulty)}` : `never use the fallback; predict sound below .2 and faulty above it`;
+  // Both line labels take the free baseline nearest their usual place: clear of the three risk lines, the
+  // fallback marker, the axes and each other, for every fallback value.
+  const fy = s.sy(Math.min(fallback, 2)), mx = s.sx(0.93);
+  const strokes = [[s.sx(0), s.sy(0), s.sx(0.25), s.sy(2)], [s.sx(0), s.sy(2), s.sx(1), s.sy(0)], [s.sx(0), fy, s.sx(1), fy], [s.left, s.top, s.left, s.height - s.bottom], [s.left, s.height - s.bottom, s.width - s.right, s.height - s.bottom]];
+  const marker = [mx - 8, fy - 8, mx + 8, fy + 8], soundX = s.sx(0.3);
+  const soundLabel = freeBaseline(s, 'predict sound: 8p', [[soundX, 'start', 1.62], [s.sx(0.55), 'start', 1.62]], strokes, [marker]);
+  // Above the quarantine line at the right end; when the fallback fills that band, below the line at the left.
+  const faultyLabel = freeBaseline(s, 'predict faulty: 2(1 − p)', [[s.width - s.right, 'end', 1.32], [s.sx(0.08), 'start', 0.3]], strokes, [marker, soundLabel.box]);
   return <FlowLab id="dt-lab-fallback" label="When an abstain-and-review action beats both predictions">
     <div className="dt-panels" data-mechanism="DT08">
       <Panel s={s} label={`Risk lines 8p, 2(1 − p) and fallback ${fmt(fallback)}`}>
@@ -155,8 +182,8 @@ export function FallbackLab() {
         <line className="dt-line dt-release" x1={s.sx(0)} y1={s.sy(0)} x2={s.sx(0.25)} y2={s.sy(2)} />
         <line className="dt-line dt-quarantine" x1={s.sx(0)} y1={s.sy(2)} x2={s.sx(1)} y2={s.sy(0)} />
         <line className="dt-line dt-fallback" x1={s.sx(0)} x2={s.sx(1)} y1={s.sy(Math.min(fallback, 2))} y2={s.sy(Math.min(fallback, 2))} />
-        <text x={s.sx(fallback > 1.5 && fallback < 1.8 ? 0.34 : 0.28)} y={s.sy(fallback > 1.5 && fallback < 1.8 ? 1.92 : 1.62)} className="dt-small">predict sound: 8p</text>
-        <text x={s.width - s.right} y={s.sy(fallback > 1.22 && fallback < 1.5 ? 1.08 : 1.32)} textAnchor="end" className="dt-small">predict faulty: 2(1 − p)</text>
+        <text x={soundLabel.x} y={soundLabel.y} textAnchor={soundLabel.anchor} className="dt-small">predict sound: 8p</text>
+        <text x={faultyLabel.x} y={faultyLabel.y} textAnchor={faultyLabel.anchor} className="dt-small">predict faulty: 2(1 − p)</text>
         <Marker kind="fallback" x={s.sx(0.93)} y={s.sy(Math.min(fallback, 2))} r={5} />
       </Panel>
     </div>
@@ -216,7 +243,7 @@ export function MinimaxMixLab() {
   return <FlowLab id="dt-lab-minimax" label="Randomizing between two rules to lower the worst-state risk">
     <div className="dt-panels" data-mechanism="DT18">
       <Panel s={s} label={`Risk plane; mixture with weight ${fmt(weight)} on A`}>
-        <Axes s={s} xTicks={[0, 2, 4, 6]} yTicks={[0, 2, 4, 6]} xLabel="risk in state 0" />
+        <Axes s={s} xTicks={[0, 2, 4, 6]} yTicks={[0, 2, 4, 6]} xLabel="risk in state 0" xTickDy={22} yTickDx={12} />
         <text className="dt-axis-name" x={s.left + 64} y={s.top - 6}>risk in state 1</text>
         <line className="dt-guide" x1={s.sx(0)} y1={s.sy(0)} x2={s.sx(6.5)} y2={s.sy(6.5)} />
         <line className="dt-line dt-cmp" x1={s.sx(0)} y1={s.sy(6)} x2={s.sx(4)} y2={s.sy(0)} />
@@ -304,7 +331,7 @@ export function TailFillLab() {
             <rect className="dt-cell" x={left} y="30" width={w} height="40" />
             {wu > 0 && <rect className="dt-fill-amber" opacity="0.55" x={left} y="30" width={wu} height="40" />}
             <rect className="dt-outline" x={left} y="30" width={w} height="40" />
-            <line className="dt-guide" x1={left + w / 2} x2={left + w / 2} y1="70" y2={84 + (2 - rank) * 36} />
+            <line className="dt-guide" x1={left + w / 2} x2={left + w / 2} y1="70" y2={80 + (2 - rank) * 36} />
             <text x={left + w / 2} y={96 + (2 - rank) * 36} textAnchor={rank === 2 ? 'middle' : 'start'} dx={rank === 2 ? 0 : -4} className="dt-small">loss {atom.value}, mass {fmt(atom.mass)}</text>
           </g>;
         })}

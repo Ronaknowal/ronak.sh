@@ -324,7 +324,7 @@ export function WeightStrip({membership}){
   const xs=[12,56,100,158,202,246,304];
   return <Svg label={`Signed weights ${vals.join(', ')}; net weight ${net}`} w={420} h={96} max="29rem">
     {[['singles',12,128],['pairs',158,128],['triple',304,40]].map(([t,x,wd])=><T key={t} x={x+wd/2} y={16} size={16} fill={K.grey}>{t}</T>)}
-    {ieTerms.map((t,i)=>{const v=vals[i];return <g key={i}><T x={xs[i]+20} y={38} size={t.length===3?14:16} fill={K.grey}>{t.map(j=>'ABC'[j]).join('∩')}</T>
+    {ieTerms.map((t,i)=>{const v=vals[i];return <g key={i}><T x={xs[i]+20} y={38} size={t.length===3?15:16} fill={K.grey}>{t.map(j=>'ABC'[j]).join('∩')}</T>
       <rect x={xs[i]} y={46} width={40} height={32} rx={4} fill={K.bg} stroke={v>0?K.pale:v<0?K.rose:K.dim} strokeWidth={v?1.8:1}/>
       <T x={xs[i]+20} y={68} size={16} fill={v>0?K.pale:v<0?K.rose:K.dim}>{v>0?'+1':v<0?'−1':'0'}</T></g>;})}
     <T x={354} y={68} size={18}>=</T>
@@ -379,7 +379,7 @@ export function ComplementRows(){
     </g>;})}
     <T x={306} y={50} size={16} fill={K.amber} anchor="start">{braces(chosen)}</T>
     <T x={306} y={130} size={16} fill={K.cyan} anchor="start">{braces('BDEG')}</T>
-    <T x={306} y={92} size={14} fill={K.grey} anchor="start">⇅ complement</T>
+    <T x={306} y={92} size={15} fill={K.grey} anchor="start">⇅ complement</T>
   </Svg>;
 }
 

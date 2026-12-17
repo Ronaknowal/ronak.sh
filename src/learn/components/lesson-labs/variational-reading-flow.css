@@ -1,4 +1,4 @@
-.variational-reading-lesson{overflow-wrap:anywhere;}
+.variational-reading-lesson{overflow-wrap:break-word;}
 .vi-figure{margin:1.5rem 0 2rem;padding:0;border:0;background:transparent;container-type:inline-size;container-name:vi-figure;}
 .vi-figure figcaption{margin-top:1rem;line-height:1.7;color:var(--text-secondary,#aaa);}
 .vi-reading-region{min-width:0;max-width:100%;}
@@ -30,11 +30,11 @@
 
 .vi-responsive{position:relative;min-width:0;width:100%;}
 .vi-rem-probe{position:absolute;visibility:hidden;width:1rem;height:1rem;pointer-events:none;}
-.vi-axis-label{margin:.6rem 0;line-height:1.6;overflow-wrap:anywhere;}
+.vi-axis-label{margin:.6rem 0;line-height:1.6;overflow-wrap:break-word;}
 .vi-bar-row{margin:1rem 0 1.5rem;}
 .vi-bar-name{font-weight:600;margin:0 0 .4rem;}
 .vi-bar-values{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:.25rem 0;line-height:1.6;}
-.vi-local-updates p{line-height:1.7;overflow-wrap:anywhere;}
+.vi-local-updates p{line-height:1.7;overflow-wrap:break-word;}
 .vi-observed-value{display:inline-block;border:1px solid currentColor;border-radius:50%;padding:.3rem .65rem;}
 .variational-reading-lesson code{font-size:.875em!important;}
 .variational-reading-lesson .lesson-code pre{font-size:.875rem;line-height:1.65;}

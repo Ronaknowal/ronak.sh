@@ -1,0 +1,38 @@
+6 benchmark items; 39 chunks from 21 kept records
+
+n = 13
+  chunks  dirty 1 of 6
+    b3 question in f04#0 "python library function returns the installation location of the cacert pem certificate bundle"
+  records dirty 1 of 6
+    b3 question in f04 "python library function returns the installation location of the cacert pem certificate bundle"
+
+n = 8
+  chunks  dirty 1 of 6
+    b3 question in f04#0 "function returns the installation location of the cacert"
+  records dirty 1 of 6
+    b3 question in f04 "function returns the installation location of the cacert"
+
+n = 5
+  chunks  dirty 2 of 6
+    b2 question in rq01#0 "to manage and persist settings"
+    b3 question in f04#0 "function returns the installation location"
+  records dirty 3 of 6
+    b1 question in al01 "is the use of a"
+    b2 question in rq01 "to manage and persist settings"
+    b3 question in f04 "function returns the installation location"
+
+n = 3
+  chunks  dirty 6 of 6
+    b1 question in al01#1 (+1 more) "is the use"
+    b2 question in rq01#0 "and persist settings"
+    b3 question in f04#0 "cacert pem certificate"
+    b4 question in al05#0 "the rabbit hole"
+    b5 question in f09#0 (+1 more) "the attrs package"
+    b6 question in id02#0 "are not satisfied"
+  records dirty 6 of 6
+    b1 question in al01 "is the use"
+    b2 question in rq01 "and persist settings"
+    b3 question in f04 "cacert pem certificate"
+    b4 question in al05 "the rabbit hole"
+    b5 question in f09 (+1 more) "the attrs package"
+    b6 question in id02 "are not satisfied"

@@ -1,11 +1,13 @@
-import { Children, Fragment } from 'react';
+import { Children, Fragment, cloneElement, isValidElement, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { Code, CodeBlock } from '../content/Code.jsx';
 import { H2, H3 } from '../content/Headings.jsx';
 import { Prose } from '../content/Prose.jsx';
 import { LessonIntro } from './LessonElements.jsx';
+import { useTableFit } from './useTableFit.js';
 import Draw from './MonteCarloReadingDrawings.jsx';
+import { mcText } from './MonteCarloReadingPrimitives.jsx';
 import text from '../../data/monte-carlo-reading-flow-text.js';
 
 // Distribution notation such as X ~ N(0,1) uses single tildes; only ~~double~~ strikes through.
@@ -77,13 +79,37 @@ function ReadingParagraph({ children }) {
   flush();
   return <Fragment>{output}</Fragment>;
 }
+// A long inline call such as statistics.variance(groups) may wrap after "(" , "," or "=" rather than
+// inside a word; the shared code-break check (FileName.jsx) still vets each hint.
+const callBreaks = children => {
+  const text = Children.toArray(children);
+  if (text.length !== 1 || typeof text[0] !== 'string' || text[0].length <= 16 || !/[(,=]./.test(text[0])) return children;
+  return text[0].split(/(?<=[(,=])(?=.)/).flatMap((part, i) => i ? [<wbr key={i} />, part] : [part]);
+};
 const components = {
   p: ReadingParagraph,
   h2: ({ children }) => <H2>{Children.toArray(children).join('')}</H2>,
   h3: ({ children }) => <H3>{children}</H3>,
-  code: ({ className, children }) => className ? <code className={className}>{children}</code> : <Code>{children}</Code>,
-  table: ({ children }) => <div className="mc-table-region" role="region" tabIndex={0} aria-label="Lesson table"><table className="mc-manuscript-table">{children}</table></div>,
+  code: ({ className, children }) => className ? <code className={className}>{children}</code> : <Code>{callBreaks(children)}</Code>,
+  table: ManuscriptTable,
 };
+
+const rowsOf = section => Children.toArray(section?.props?.children).filter(row => isValidElement(row));
+const cellsOf = row => Children.toArray(row.props.children).filter(cell => isValidElement(cell));
+
+// A manuscript table uses the shared reflow table: it stays a table where it fits and otherwise shows
+// one labelled block per row (lessons.css, useTableFit), so it never scrolls sideways.
+function ManuscriptTable({ children }) {
+  const wrap = useRef(null);
+  const parts = Children.toArray(children).filter(part => isValidElement(part));
+  const head = parts.find(part => part.type === 'thead');
+  const body = parts.find(part => part.type === 'tbody');
+  const labels = rowsOf(head).flatMap(row => cellsOf(row).map(cell => mcText(cell.props.children)));
+  const rows = rowsOf(body);
+  useTableFit(wrap, labels.length, rows.length);
+  const labelled = body && cloneElement(body, {}, rows.map(row => cloneElement(row, {}, cellsOf(row).map((cell, j) => cloneElement(cell, { 'data-label': labels[j] })))));
+  return <div ref={wrap} className="mc-table-region lesson-table-wrap lesson-table-wrap--reflow" data-stack="" data-long={rows.length > 12 ? '' : undefined} role="region" tabIndex={0} aria-label="Lesson table"><table className="mc-manuscript-table">{head}{labelled}</table></div>;
+}
 function Markdown({ children, excerptFile }) {
   const localComponents = { ...components, pre: ({ children: codeChildren }) => {
     const code = Children.toArray(codeChildren)[0];

@@ -1,0 +1,15 @@
+keep rule: latest
+  gutenberg-alice  terms gutenberg-header-statement  -> include (5 records)
+  requests-docs    terms Apache-2.0                  -> include (3 records)
+  attrs-docs       terms MIT                         -> include (3 records)
+  idna-docs        terms BSD-3-Clause                -> include (2 records)
+  certifi-docs     terms MPL-2.0                     -> review  (1 records)
+  lantern-forum    terms created-for-lesson          -> include (9 records)
+  fan-mirror       terms none found                  -> exclude (2 records)
+policy gate: 25 raw -> 22 records
+redaction: 2 contact details replaced
+dedup: f05 dropped, copy of f08
+shards/shard-0.jsonl: 21 chunks from 10 records, sha256 d38ba1f1c435
+shards/shard-1.jsonl: 11 chunks from 7 records, sha256 49469cfcb55a
+shards/shard-2.jsonl: 7 chunks from 4 records, sha256 71bde7dd5489
+manifest: build/v1-keep-latest/manifest.json

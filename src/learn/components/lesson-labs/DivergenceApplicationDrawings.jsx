@@ -97,8 +97,7 @@ export function MarginalPairing() {
             </g>;
           }))}
           {signs.map((s, i) => <text key={s} x="108" y={105 + i * (cell + 10)} textAnchor="end">X = {s > 0 ? '+1' : '−1'}</text>)}
-          <text x="225" y="300" textAnchor="middle">Y margin: .5, .5</text>
-          <text x="225" y="335" textAnchor="middle">X margin: .5, .5</text>
+          <text x="225" y="298" textAnchor="middle"><tspan x="225">Y margin: .5, .5</tspan><tspan x="225" dy="1.2em">X margin: .5, .5</tspan></text>
         </Svg>
       </section>;
     })}</div>
@@ -138,13 +137,13 @@ export function IrisGeometry() {
       <Dot x={xy(...a.display)[0]} y={xy(...a.display)[1]} role="P" size={6} selected />
       <Dot x={xy(...b.display)[0]} y={xy(...b.display)[1]} role="Q" size={6} selected />
       <line x1={xy(xDomain[0], 0)[0] + 12} x2={xy(xDomain[0] + s.displayedSigma, 0)[0] + 12} y1={xy(0, yDomain[1])[1] + 14} y2={xy(0, yDomain[1])[1] + 14} stroke="#f0dfc3" strokeWidth="3" />
-      <text x={xy(xDomain[0], 0)[0] + 12} y={xy(0, yDomain[1])[1] + 34}>σ = {fmt(s.displayedSigma, 3)} {s.unit}</text>
+      <text x={xy(xDomain[0], 0)[0] + 12} y={xy(0, yDomain[1])[1] + 14} dy="1.2em">σ = {fmt(s.displayedSigma, 3)} {s.unit}</text>
     </>}</Plot>
     <p>A ring around a mark means two or more rows share those coordinates; a larger ring means more rows. The row selectors below list every row.</p>
     <Ops steps={[
       { label: `Selected pair: row ${a.id} (P) and row ${b.id} (Q)`, value: `(${a.display.map(v => fmt(v, 2)).join(', ')}) and (${b.display.map(v => fmt(v, 2)).join(', ')}) ${s.unit}` },
       { label: 'Distance', value: `${fmt(s.distance, 10)} ${s.unit}` },
-      { label: `Gaussian similarity exp(−distance²/(2σ²)), σ = ${fmt(s.displayedSigma, 3)} ${s.unit}`, value: fmt(s.similarity, 10) },
+      { label: `Gaussian similarity exp(−distance² / (2σ²)), σ = ${fmt(s.displayedSigma, 3)} ${s.unit}`, value: fmt(s.similarity, 10) },
     ]} />
     <p aria-live="polite">Empirical squared MMD B = XX {fmt(s.xx, 6)} + YY {fmt(s.yy, 6)} − 2 × XY {fmt(s.xy, 6)} = {fmt(s.biasedSquared, 10)}.</p>
     <Controls reset={state.reset} onReset={reset}>

@@ -1,4 +1,5 @@
 import { Code, H2, H3, Prose } from '../../components/content';
+import { FileName } from '../../components/content/FileName.jsx';
 import { MathBlock } from '../../components/content/Math.jsx';
 import { Checkpoint, LessonIntro, LessonTable, Sources } from '../../components/lesson-labs/LessonElements';
 import { RunnableExample } from '../../components/lesson-labs/RunnableExample';
@@ -73,7 +74,7 @@ export default {
     <Prose>Now move the input away from (1,1) by s·(0.1,−0.05) and compare the plane with the bowl above the moved input. The multiplier s scales the displacement while keeping its direction fixed. The dotted segment is the <strong>remainder</strong>, the actual height minus the plane's height. At a zero displacement the normalized remainder is undefined because its denominator is zero.</Prose>
     <MultivariateLab id="C10" />
     <Prose>At s=4 the gap is visible in the 3D view. Set s=1, so δ=(0.1,−0.05): the gap becomes too small to see in 3D, and the side view below the controls magnifies it. The predicted change is 2(0.1)+4(−0.05)=0. The exact change is 0.1²+2(−0.05)²=0.015, so the new value is 3.015. The two first-order effects cancel, while the curvature terms remain. A zero prediction is neither an error in the calculation nor a guarantee of no finite change.</Prose>
-      <Prose>For the optional programs, use Python 3 with NumPy installed. Save one complete code block as the descriptive filename shown below and run <Code>python local_linear_expansion.py</Code> in that environment. Each block includes its own imports and inputs; no earlier block has to run first. The <a href="/learn/topic/numpy-arrays-broadcasting-vectorization">NumPy lesson</a> supplies the scientific-Python setup and array refresher.</Prose>
+      <Prose>For the optional programs, use Python 3 with NumPy installed. Save one complete code block as the descriptive filename shown below and run <Code>python <FileName name="local_linear_expansion.py" /></Code> in that environment. Each block includes its own imports and inputs; no earlier block has to run first. The <a href="/learn/topic/numpy-arrays-broadcasting-vectorization">NumPy lesson</a> supplies the scientific-Python setup and array refresher.</Prose>
       <RunnableExample example={multivariateCalculusExamples.localExpansion}><Prose>The program evaluates the function independently and checks the expansion. It scales the same displacement rather than changing its direction. The remainder falls from 0.015 to 0.00375 when the displacement is halved.</Prose></RunnableExample>
     <Prose>Keep four quantities separate: f(a) is the current output; the gradient describes sensitivities; ∇f(a)ᵀδ predicts a change; f(a+δ)−f(a) is the actual change.</Prose>
     <Prose>Shrink the move and compare the remainder with the length of the move itself.</Prose>

@@ -1,0 +1,8 @@
+[
+  {"request_id": "RR-01", "received": "2026-07-02", "scope": "author", "value": "wren",
+   "reason": "A forum member asked for every post they wrote to be removed from the corpus."},
+  {"request_id": "RR-02", "received": "2026-07-09", "scope": "source", "value": "requests-docs",
+   "reason": "The owner of this corpus withdrew this source from the next corpus version."},
+  {"request_id": "RR-03", "received": "2026-07-15", "scope": "benchmark", "value": "b3",
+   "reason": "Training text that overlaps quiz item b3 must not be in the corpus used for that evaluation."}
+]

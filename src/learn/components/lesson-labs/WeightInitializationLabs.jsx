@@ -1,4 +1,5 @@
 import RemoteCodeBlock from '../content/RemoteCodeBlock.jsx';
+import { FileName } from '../content/FileName.jsx';
 import { useState } from 'react';
 import { FlowChoice, FlowControls, FlowLab, FlowReadout, FlowSlider, flowNumber } from './LessonFlow.jsx';
 import { activationMoments, directionalGeometry, initializationSchemes, symmetryState, widthConfiguration } from '../../data/weight-initialization-models.js';
@@ -15,7 +16,7 @@ export const initializationAsset = '/learn-assets/weight-initialization-xavier-k
 export function InitializationProgram({ file = 'initialization-experiments.py', title = 'Read the complete CPU experiment' }) {
   return <>
     <RemoteCodeBlock source={initializationAsset + file} language="python" filename={file} title={(title)} />
-    <p><a href={initializationAsset + file} download={file}>Download {file}</a></p>
+    <p><a href={initializationAsset + file} download={file}>Download <FileName name={file} /></a></p>
   </>;
 }
 

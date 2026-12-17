@@ -1,0 +1,38 @@
+/* Language-model batches lesson: drawings sit on the page background. */
+.lmb-lesson .lmb-figure { margin-block: 1.75rem; }
+.lmb-lesson .lmb-svg { display: block; width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+.lmb-lesson .lmb-svg--grid { max-width: 30rem; }
+.lmb-lesson .lmb-svg--lab { max-width: 32rem; }
+.lmb-lesson .lmb-svg--pipeline { max-width: 26rem; }
+.lmb-lesson .lmb-svg--small { max-width: 15rem; }
+.lmb-lesson .lmb-svg text { font-family: Inter, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.lmb-lesson .lmb-svg text.lmb-mono,
+.lmb-lesson .lmb-mono { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+
+/* Token chips: piece above, vocabulary ID below; wrap on narrow columns. */
+.lmb-lesson .lmb-doc { margin-block: 0.75rem; }
+.lmb-lesson .lmb-doc-title { margin: 0 0 0.4rem; font-weight: 600; }
+.lmb-lesson .lmb-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+.lmb-lesson .lmb-chip {
+  display: grid; justify-items: center; gap: 0.1rem; min-width: 3.2em; padding: 0.3em 0.5em;
+  border: 1.5px solid var(--lmb-color); border-radius: 6px; background: color-mix(in srgb, var(--lmb-color) 16%, transparent);
+}
+.lmb-lesson .lmb-chip[data-appended] { border-style: dashed; }
+.lmb-lesson .lmb-chip-piece { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; white-space: pre; }
+.lmb-lesson .lmb-chip-id { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; color: #f3d48f; font-size: 0.9em; }
+.lmb-lesson .lmb-chip-note { font-size: 0.8em; color: #b9b9b9; }
+
+/* Three small convention matrices: side by side when there is room. */
+.lmb-lesson .lmb-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.lmb-lesson .lmb-panel-key { grid-column: 1 / -1; margin: 0; }
+.lmb-lesson .lmb-panel-where { margin: 0.35rem 0 0; font-size: 0.9rem; color: #c9c9c9; text-align: center; }
+@container (max-width: 36rem) {
+  .lmb-lesson .lmb-panels { grid-template-columns: minmax(0, 1fr); }
+}
+
+.lmb-lesson .lmb-key { font-size: 0.92rem; line-height: 1.7; color: #c9c9c9; margin-block: 0.5rem 0; }
+.lmb-lesson .lmb-nowrap { white-space: nowrap; }
+
+/* Inline code: identifiers break only after . _ / and never inside a word. */
+.lmb-lesson :not(pre) > code { overflow-wrap: normal; word-break: normal; }
+.lmb-lesson .lmb-math { overflow-x: auto; max-width: 100%; }

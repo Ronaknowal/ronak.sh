@@ -1,6 +1,8 @@
-import { Children, useId } from 'react';
+import { Children, useId, useRef } from 'react';
 import { gridValues } from '../../data/bayesian-inference-flow-models.js';
+import './lessons.css';
 import './bayesian-inference-reading-flow.css';
+import { useTableFit } from './useTableFit.js';
 
 export const number = (value, digits = 6) => value === null ? 'not unique' : Math.abs(value) > 0 && Math.abs(value) < .0001 ? value.toExponential(3) : Number(value.toFixed(digits)).toString();
 export function Figure({ id, children, caption, controls, readout }) {
@@ -24,20 +26,27 @@ export function Arrow({ a, b, tone = 'posterior', dashed = false }) {
 export function Ledger({ rows }) {
   return <dl className="bf-ledger">{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
 }
+// Plain text of a header: the label each value carries when the table stacks.
+const headerText = node => node == null || typeof node === 'boolean' ? '' : typeof node === 'string' || typeof node === 'number' ? String(node) : Array.isArray(node) ? node.map(headerText).join('') : headerText(node.props?.children);
+// The shared reflow table (lessons.css, useTableFit): a table where it fits its column, otherwise one
+// labelled block per row, so it never scrolls sideways.
 export function Table({ label, headers, rows, vertical = false }) {
   const id = useId();
-  return <><p className="bf-table-title" id={id}>{label}</p><div className={`bf-table-scroll ${vertical ? 'bf-table-scroll--tall' : ''}`} role="region" tabIndex="0" aria-labelledby={id} aria-label={undefined}><table><thead><tr>{headers.map(h => <th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0 ? <th scope="row" key={j}>{value}</th> : <td key={j}>{value}</td>)}</tr>)}</tbody></table></div></>;
+  const wrap = useRef(null);
+  const labels = headers.map(headerText);
+  useTableFit(wrap, headers.length, rows);
+  return <><p className="bf-table-title" id={id}>{label}</p><div ref={wrap} className={`bf-table-scroll lesson-table-wrap lesson-table-wrap--reflow ${vertical ? 'bf-table-scroll--tall' : ''}`} data-stack="" data-long={rows.length > 12 ? '' : undefined} role="region" tabIndex="0" aria-labelledby={id}><table><thead><tr>{headers.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{rows.map((row, i) => <tr key={i}>{row.map((value, j) => j === 0 ? <th scope="row" data-label={labels[j]} key={j}>{value}</th> : <td data-label={labels[j]} key={j}>{value}</td>)}</tr>)}</tbody></table></div></>;
 }
-export function Plot({ label, xRange = [0, 1], yRange, xLabel = 'θ (probability)', yLabel = 'density per unit θ', xDigits = 3, lines = [], regions = [], markers = [], notes = [], legend = [], children }) {
+export function Plot({ label, xRange = [0, 1], yRange, xLabel = 'θ (probability)', yLabel = 'density per unit θ', xDigits = 3, lines = [], regions = [], markers = [], notes = [], legend = [], headroom = 0, children }) {
   const id = useId().replaceAll(':', '');
-  const left = 62, right = 328, top = legend.length ? 40 + 22 * legend.length : 40, bottom = 222;
+  const left = 62, right = 328, top = (legend.length ? 40 + 22 * legend.length : 40) + headroom, bottom = 222;
   const X = x => left + (x - xRange[0]) * (right - left) / (xRange[1] - xRange[0]);
   const Y = y => bottom - (y - yRange[0]) * (bottom - top) / (yRange[1] - yRange[0]);
   const path = points => points.map(([x, y], i) => `${i ? 'L' : 'M'}${X(x)},${Y(y)}`).join(' ');
   return <><p className="bf-drawing-title">{label}</p><Scene label={`${label}; ${xLabel} ${xRange.join(' to ')}, ${yLabel} ${yRange.join(' to ')}`}><defs><clipPath id={id}><rect x={left} y={top} width={right - left} height={bottom - top} /></clipPath></defs>{[yRange[0], (yRange[0] + yRange[1]) / 2, yRange[1]].map(y => <g key={y}><line x1={left} x2={right} y1={Y(y)} y2={Y(y)} className="bf-grid" /><Label x={left - 8} y={Y(y) + 5} anchor="end">{number(y, 3)}</Label></g>)}{[xRange[0], (xRange[0] + xRange[1]) / 2, xRange[1]].map((x, i) => <Label key={x} x={X(x)} y="246" anchor={i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}>{number(x, xDigits)}</Label>)}<path className="bf-axis" d={`M${left},${top}V${bottom}H${right}`} />{yRange[0] < 0 && yRange[1] > 0 && <line className="bf-zero" x1={left} x2={right} y1={Y(0)} y2={Y(0)} />}<g clipPath={`url(#${id})`}>{regions.map((region, i) => {
     const points = region.points;
     return <path key={i} className={`bf-area ${region.tone ?? 'posterior'}`} d={`M${X(points[0][0])},${Y(0)}${path(points).replace(/^M/, 'L')}L${X(points.at(-1)[0])},${Y(0)}Z`} />;
-  })}{lines.map((line, i) => <path key={i} className={`bf-curve ${line.tone ?? 'posterior'} ${line.dashed ? 'dashed' : ''}`} d={path(line.points)} />)}{markers.map((marker, i) => <g key={i}><line x1={X(marker.x)} x2={X(marker.x)} y1={top} y2={bottom} className={`bf-reference ${marker.tone ?? ''}`} /><circle cx={X(marker.x)} cy={Y(marker.y ?? 0)} r="4" className={`bf-point ${marker.tone ?? 'posterior'}`} /></g>)}{children?.({ X, Y, left, right, top, bottom })}</g>{notes.map((note, i) => <Label key={`n${i}`} x={X(note.x)} y={Y(note.y)} anchor={note.anchor ?? 'start'} tone={`note ${note.tone ?? ''}`}>{note.text}</Label>)}{legend.map((item, i) => <Label key={`l${i}`} x={356} y={40 + 22 * i} anchor="end" tone={`legend ${item.tone ?? 'posterior'}`}>{item.text}</Label>)}<Label x={4} y={16} anchor="start" tone="axis-name">{yLabel}</Label><Label x={(left + right) / 2} y={274} tone="axis-name">{xLabel}</Label></Scene></>;
+  })}{lines.map((line, i) => <path key={i} className={`bf-curve ${line.tone ?? 'posterior'} ${line.dashed ? 'dashed' : ''}`} d={path(line.points)} />)}{markers.map((marker, i) => <g key={i}>{marker.line !== false && <line x1={X(marker.x)} x2={X(marker.x)} y1={marker.line === 'below' ? Y(marker.y ?? 0) : top} y2={bottom} className={`bf-reference ${marker.tone ?? ''}`} />}<circle cx={X(marker.x)} cy={Y(marker.y ?? 0)} r="4" className={`bf-point ${marker.tone ?? 'posterior'}`} /></g>)}{children?.({ X, Y, left, right, top, bottom })}</g>{notes.map((note, i) => <Label key={`n${i}`} x={X(note.x)} y={Y(note.y)} anchor={note.anchor ?? 'start'} tone={`note ${note.tone ?? ''}`}>{note.text}</Label>)}{legend.map((item, i) => <Label key={`l${i}`} x={356} y={40 + 22 * i} anchor="end" tone={`legend ${item.tone ?? 'posterior'}`}>{item.text}</Label>)}<Label x={4} y={16} anchor="start" tone="axis-name">{yLabel}</Label><Label x={(left + right) / 2} y={274} tone="axis-name">{xLabel}</Label></Scene></>;
 }
 export function ProbabilityBars({ label, rows, selected = () => false, series = [['mass', 'posterior']], names = [], xLabel = 'count', yMax }) {
   const peak = yMax ?? Math.max(.05, ...rows.flatMap(row => series.map(([key]) => row[key]))) * 1.12;

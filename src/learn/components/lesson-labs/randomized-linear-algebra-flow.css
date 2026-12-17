@@ -1,11 +1,11 @@
-.randomized-linear-algebra-lesson{overflow-wrap:anywhere;container-type:inline-size}
+.randomized-linear-algebra-lesson{overflow-wrap:break-word;word-break:normal;container-type:inline-size}
 .rla-lead{font-size:clamp(1rem,1.25vw,1.08rem);color:#bdbdbd;line-height:1.82;letter-spacing:-.005em;margin:1.4rem 0 0}
 .rla-flow-figure{margin:.9rem 0 2.2rem;padding:0;border:0;background:none;min-width:0}
 .rla-flow-figure figcaption{color:var(--text-secondary,#aeb7c6);font-size:.9rem;line-height:1.65;margin-top:.8rem}
 .rla-scene{max-width:100%;min-width:0;margin:.4rem 0}
 .rla-scene svg{display:block;width:100%;height:auto;font-family:inherit;font-size:14px;overflow:visible}
-.rla-table-scroll,.rla-equation-scroll{overflow:auto;max-width:100%;min-width:0;scrollbar-gutter:stable;outline-offset:3px}
-.rla-table-scroll:focus-visible,.rla-equation-scroll:focus-visible{outline:2px solid #edc267}
+.rla-equation-scroll{overflow:auto;max-width:100%;min-width:0;scrollbar-gutter:stable;outline-offset:3px}
+.rla-equation-scroll:focus-visible{outline:2px solid #edc267}
 .rla-array-name{display:block;margin:.6rem 0 .3rem;color:#c5cbd6;font-size:.9rem}
 .rla-array-sequence{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:flex-start;margin:.4rem 0}
 .rla-array{min-width:0;max-width:100%;flex:0 1 auto}
@@ -18,11 +18,30 @@
 .rla-array--compact .rla-matrix{width:100%;table-layout:fixed;border-spacing:1px}
 .rla-array--compact .rla-matrix td{padding:0;height:.45rem;min-width:0}
 .rla-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.rla-table-scroll table{border-collapse:collapse;min-width:max-content;font-variant-numeric:tabular-nums;font-size:.86rem;width:100%}
-.rla-table-scroll caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.rla-table-scroll th,.rla-table-scroll td{padding:.5rem .8rem;text-align:right;white-space:nowrap;border-bottom:1px solid #30353e}
-.rla-table-scroll th:first-child,.rla-table-scroll td:first-child{text-align:left}
-.rla-table-scroll--tall{max-height:23rem}
+/* Data tables: cells wrap; a table wider than its column turns into one card per row (Table in
+   RandomizedLinearAlgebraDrawings.jsx); long tables show an excerpt with a show-all button. */
+.rla-table{min-width:0;max-width:100%;margin:.4rem 0 1rem}
+.rla-table table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.86rem;width:100%}
+.rla-table caption{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rla-table th,.rla-table td{padding:.5rem .6rem;text-align:right;white-space:normal;overflow-wrap:break-word;word-break:normal;border-bottom:1px solid #30353e;vertical-align:top}
+.rla-table th:first-child,.rla-table td:first-child{text-align:left}
+.rla-cards{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-variant-numeric:tabular-nums;font-size:.86rem}
+.rla-cards>li{border:1px solid #30353e;border-radius:3px;padding:.5rem .6rem;min-width:0}
+.rla-cards dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--rla-field,8em)),1fr));gap:.35rem .9rem}
+.rla-cards dl>div{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.6em}
+.rla-cards dt{color:#a9b4c4;font-size:max(12px,.85em);overflow-wrap:break-word}
+.rla-cards dd{margin:0;color:#ece6d8;overflow-wrap:break-word}
+.rla-table-more{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin:.6rem 0 0;font-size:.85rem;color:#a9b4c4}
+.rla-table-more button{background:transparent;color:#edc267;border:1px solid #6b5940;padding:.45rem .8rem;min-height:44px;cursor:pointer;font:inherit}
+.rla-table-more button:focus-visible{outline:2px solid #edc267;outline-offset:2px}
+/* A printed matrix wider than its column: one line per row, cells wrap and keep their column address. */
+.rla-matrix-rows{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-variant-numeric:tabular-nums;font-size:.85rem}
+.rla-matrix-rows>li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .5rem}
+.rla-matrix-rowhead{color:#8e97a5;font-size:max(12px,.85em);min-width:3.2em}
+.rla-matrix-cells{display:flex;flex-wrap:wrap;gap:3px}
+.rla-matrix-cells>span{display:inline-flex;align-items:baseline;gap:.25em;padding:.2rem .4rem;border-radius:2px;color:#ece6d8}
+.rla-matrix-cells small{color:#8e97a5;font-size:max(12px,.75em)}
+.rla-matrix-cells>span.is-selected{outline:2px solid #edc267;outline-offset:-2px}
 .rla-readout{font-size:.95rem;color:#d9d4c6;line-height:1.7;margin:.6rem 0}
 .rla-readout strong{color:#edc267;font-weight:600}
 .rla-controls{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;align-items:flex-end;margin:.6rem 0 1rem}
@@ -49,4 +68,4 @@
 @container(max-width:38rem){.rla-array-sequence{display:block}.rla-array{margin-bottom:1rem}}
 @media(max-width:760px){.rla-array-sequence{display:block}.rla-array{margin-bottom:1rem}}
 /* Narrow-viewport containment */
-.rla-array:not(.rla-array--compact) { overflow-x: auto; overscroll-behavior-inline: contain; }
+.rla-scene svg text.rla-halo{paint-order:stroke;stroke:#080808;stroke-width:4px;stroke-linejoin:round}

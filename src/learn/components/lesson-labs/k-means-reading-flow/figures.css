@@ -3,7 +3,7 @@
 .km-lesson p,.km-lesson li { overflow-wrap:break-word; }
 .km-lesson h2,.km-lesson h3 { overflow-wrap:break-word; hyphens:auto; }
 .km-lesson .km-picture { margin:1.5rem 0; padding:0; border:0; min-width:0; }
-.km-lesson .km-picture p,.km-lesson .km-picture figcaption { line-height:1.6; font-size:1rem; overflow-wrap:anywhere; }
+.km-lesson .km-picture p,.km-lesson .km-picture figcaption { line-height:1.6; font-size:1rem; overflow-wrap:break-word; }
 .km-lesson .km-picture figcaption { color:#aaa; margin-top:1rem; }
 .km-lesson .km-lanes { display:flex; flex-wrap:wrap; gap:1.5rem; align-items:flex-start; }
 .km-lesson .km-lanes > * { flex:1 1 11rem; min-width:0; }
@@ -82,7 +82,7 @@
 .reader-content:has(.km-lesson) .lesson-compass .lesson-compass__sections { grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); }
 
 .km-lesson .km-array-cells { min-width:0; max-width:100%; }
-.km-lesson .km-array-cells > span { overflow-wrap:anywhere; }
+.km-lesson .km-array-cells > span { overflow-wrap:break-word; }
 .km-lesson .km-pair-buffer table { font-size:.8rem; }
 .km-lesson .km-pair-buffer td,.km-lesson .km-pair-buffer th { padding:.35rem .4rem; }
 .km-lesson .km-pair-buffer .km-table td,.km-lesson .km-pair-buffer .km-table th { white-space:nowrap; }
@@ -90,3 +90,7 @@
 .km-lesson .km-inspection { margin-top:1.2rem; }
 .km-lesson .km-excerpt { line-height:1.6; margin:.5rem 0 0; }
 .km-lesson .km-show-all { font:inherit; color:inherit; border:1px solid #777; background:#202025; padding:.35rem .6rem; margin-left:.4rem; }
+/* Code in table cells wraps only at its break hints, never mid-word. */
+.km-lesson :is(th,td) code { overflow-wrap:break-word; word-break:normal; }
+/* A 15-letter heading word fits a 390 px column at a 32 px default font. */
+@media (max-width:30em) { .reader-article .km-lesson h2.reader-section-heading { font-size:min(1.5rem,9.5vw); } }

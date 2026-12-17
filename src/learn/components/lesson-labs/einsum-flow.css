@@ -1,11 +1,10 @@
-.einsum-lesson.lesson-flow { overflow-wrap: anywhere; }
+.einsum-lesson.lesson-flow { overflow-wrap: break-word; }
 .einsum-lesson .ef-figure, .einsum-lesson .ef-lab { margin: 1.8rem 0; padding: 0; border: 0; background: none; min-width: 0; container-type: inline-size; }
 .einsum-lesson .ef-panels { display: flex; flex-wrap: wrap; align-items: start; gap: 1.5rem; }
 .einsum-lesson .ef-panels > * { flex: 1 1 26rem; min-width: 0; max-width: 100%; }
 .einsum-lesson .ef-panel-label { margin: .6rem 0; color: #d6d6d6; font-size: .9rem; line-height: 1.55; }
 .einsum-lesson .ef-scene-wrap { max-width: 100%; min-width: 0; }
-.einsum-lesson .ef-table-scroll:focus-visible { outline: 2px solid #e5b85c; outline-offset: 3px; }
-.einsum-lesson .ef-scene { display: block; width: calc(var(--ef-scene-width) / 16 * 1rem); max-width: 100%; height: auto; font: 14px system-ui, sans-serif; overflow: visible; }
+.einsum-lesson .ef-scene { display: block; width: calc(var(--ef-scene-width) / 16 * 1rem); max-width: 100%; height: auto; font-family: system-ui, sans-serif; font-size: max(14px, var(--ef-min-text, 0px)); overflow: visible; }
 .einsum-lesson .ef-scene text { fill: #dedede; }
 .einsum-lesson .ef-cell rect { fill: #1b1b1b; stroke: #666; }
 .einsum-lesson .ef-cell.left rect { stroke: #d8af57; }
@@ -21,7 +20,7 @@
 .einsum-lesson .ef-reference { fill: none; stroke: #858585; stroke-width: 1.2; }
 .einsum-lesson .ef-axis { fill: none; stroke: #999; stroke-width: 1.4; }
 .einsum-lesson .ef-grid line { stroke: #333; stroke-width: 1; }
-.einsum-lesson .ef-grid text { fill: #aaa; font-size: 12px; }
+.einsum-lesson .ef-grid text { fill: #aaa; font-size: max(12px, var(--ef-min-text, 0px)); }
 .einsum-lesson .ef-point { fill: #d9ae57; fill-opacity: .65; }
 .einsum-lesson .right .ef-point { fill: #68bdd0; }
 .einsum-lesson .ef-point.selected { fill: #fff; fill-opacity: 1; stroke: #e5b85c; stroke-width: 2; }
@@ -33,7 +32,7 @@
 .einsum-lesson .ef-vector-key.result { border-color: #eee; }
 .einsum-lesson .ef-vector-key.dashed { border-left-style: dashed; }
 .einsum-lesson .ef-level path { stroke: #7c7c7c; stroke-dasharray: 4 4; fill: none; }
-.einsum-lesson .ef-level text { font-size: 12px; }
+.einsum-lesson .ef-level text { font-size: max(12px, var(--ef-min-text, 0px)); }
 .einsum-lesson .ef-level.faint path { stroke: #383838; stroke-dasharray: none; }
 .einsum-lesson .ef-level.selected path { stroke: #edc267; stroke-width: 2; stroke-dasharray: 6 4; }
 .einsum-lesson .ef-level.selected text { fill: #edc267; }
@@ -42,11 +41,11 @@
 .einsum-lesson .ef-level.segment path { stroke: #ded5bf; stroke-width: 1.6; stroke-dasharray: none; }
 .einsum-lesson .ef-point.hollow { fill: #121212; fill-opacity: 1; stroke: #ded5bf; stroke-width: 1.8; stroke-dasharray: 3 2; }
 .einsum-lesson .ef-point.reference { fill: #ded5bf; fill-opacity: 1; }
-.einsum-lesson .ef-scene .ef-tag { font-size: 14px; font-weight: 600; paint-order: stroke; stroke: #121212; stroke-width: 4px; stroke-linejoin: round; }
+.einsum-lesson .ef-scene .ef-tag { font-size: max(14px, var(--ef-min-text, 0px)); font-weight: 600; paint-order: stroke; stroke: #121212; stroke-width: 4px; stroke-linejoin: round; }
 .einsum-lesson .ef-scene .ef-tag.left { fill: #edc267; }
 .einsum-lesson .ef-scene .ef-tag.right { fill: #97bfca; }
 .einsum-lesson .ef-scene .ef-tag.result, .einsum-lesson .ef-scene .ef-tag.reference { fill: #f0ece2; }
-.einsum-lesson .ef-scene .ef-muted { fill: #a9a9a9; font-size: 12px; }
+.einsum-lesson .ef-scene .ef-muted { fill: #a9a9a9; font-size: max(12px, var(--ef-min-text, 0px)); }
 .einsum-lesson .ef-iso-face { fill: #1a1a1a; stroke: #8f8a7e; stroke-width: 1; }
 .einsum-lesson .ef-iso-face.top { fill: #222; }
 .einsum-lesson .ef-iso-face.side { fill: #171717; }
@@ -69,10 +68,9 @@
 .einsum-lesson .ef-tree-matrix.result { fill: #202020; stroke: #ddd; }
 .einsum-lesson .ef-table-owner { min-width: 0; margin: 1rem 0; }
 .einsum-lesson .ef-table-owner > p { font-size: .9rem; color: #bdbdbd; }
-.einsum-lesson .ef-table-scroll { overflow: auto; max-width: 100%; min-width: 0; }
-.einsum-lesson .ef-table-tall { max-height: 24rem; }
-.einsum-lesson .ef-table-scroll table { border-collapse: collapse; font-size: .875rem; min-width: 100%; width: max-content; }
-.einsum-lesson .ef-table-scroll :is(th,td) { padding: .45rem .65rem; text-align: left; border-bottom: 1px solid #444; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.einsum-lesson .ef-table-scroll { max-width: 100%; min-width: 0; }
+.einsum-lesson .ef-table-scroll table { border-collapse: collapse; font-size: .875rem; width: auto; max-width: 100%; }
+.einsum-lesson .ef-table-scroll :is(th,td) { padding: .45rem .65rem; text-align: left; border-bottom: 1px solid #444; white-space: normal; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
 .einsum-lesson .ef-table-scroll th { color: #dbc28b; font-weight: 500; }
 .einsum-lesson .ef-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1rem; margin-top: 1rem; }
 .einsum-lesson .ef-controls label { display: grid; gap: .35rem; font-size: .9rem; min-width: 0; flex: 1 1 9rem; }
@@ -82,7 +80,7 @@
 .einsum-lesson .ef-controls input[type=checkbox] { width: 1.2rem; min-height: 1.2rem; accent-color: #d9ae57; }
 .einsum-lesson .ef-controls :is(input,select,textarea,button):focus-visible { outline: 2px solid #e5b85c; outline-offset: 3px; }
 .einsum-lesson .ef-controls .ef-editor { flex-basis: 100%; }
-.einsum-lesson .ef-controls textarea { min-height: 5rem; font-family: ui-monospace, monospace; }
+.einsum-lesson .ef-controls textarea { min-height: 5rem; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
 .einsum-lesson .ef-equation-owner { min-width: 0; max-width: 100%; }
 .einsum-lesson .ef-equation-scroll { width: 100%; max-width: 100%; overflow: auto; }
 .einsum-lesson .ef-equation-scroll .katex-display { width: max-content; min-width: 100%; text-align: left; }
@@ -92,3 +90,15 @@
 .einsum-lesson .ef-error { color: #f2ce91; border-left: 2px solid #d9ae57; padding-left: .8rem; }
 @container (max-width: 53rem) { .einsum-lesson .ef-panels > * { flex: none; width: 100%; } }
 @media (max-width: 760px) { .einsum-lesson .ef-panels > * { flex: none; width: 100%; } }
+.einsum-lesson .ef-cell-label { display: none; color: #aaa; }
+.einsum-lesson .ef-table-count { color: #aaa; }
+.einsum-lesson table.ef-table-stacked, .einsum-lesson .ef-table-stacked :is(tbody, tr) { display: block; width: auto; }
+.einsum-lesson .ef-table-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.einsum-lesson .ef-table-stacked tr { border-bottom: 1px solid #444; padding: .4rem 0; }
+.einsum-lesson .ef-table-stacked td { display: block; border: 0; padding: .12rem 0; min-width: 0; }
+.einsum-lesson .ef-table-stacked td:first-child { font-weight: 600; }
+.einsum-lesson .ef-table-stacked .ef-cell-label { display: inline; }
+.einsum-lesson .ef-row-toggle { font: inherit; color: #e5b85c; background: #161616; border: 1px solid #666; min-height: 2.5rem; padding: .3rem .7rem; cursor: pointer; max-width: 100%; }
+.einsum-lesson .ef-row-toggle:focus-visible { outline: 2px solid #e5b85c; outline-offset: 3px; }
+.einsum-lesson .ef-scene-notes { margin: .5rem 0 0; padding: 0; list-style: none; color: #a9a9a9; font-size: .85rem; line-height: 1.55; }
+.einsum-lesson .ef-table-stacked .ef-row-extra { display: none; }

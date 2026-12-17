@@ -59,7 +59,7 @@ export function WaitingDepartureLab() {
   return <FlowLab id="ode-E12" label="Several whole waiting histories share identical initial data">
     <OdeFigure id="E12" caption="Rose, cyan and violet are the departures a = 0, 1 and 2. The white dashed curve is the departure chosen with the control and the amber point the selected time on it; every path starts at (0,0).">
       <OdePlot label="Waiting solution families of x′=2√|x|, x(0)=0"
-        xDomain={[0, 3]} yDomain={[0, 10]} xLabel="time t" yLabel="state x"
+        xDomain={[0, 3]} yDomain={[0, 10]} xLabel="time t" yLabel="state x" margin={{ right: 58 }}
         series={[
           ...[0, 1, 2].map((start, index) => ({ points: odeSamples(0, 3, t => waitingState(t, start).state),
             colour: [colour.comparison, colour.input, colour.second][index] })),
@@ -67,8 +67,10 @@ export function WaitingDepartureLab() {
           { points: [[time, current.state]], dots: true, connect: false },
         ]}>
         {({ x, y }) => <>
-          {[0, 1, 2].map((start, index) => <OdeLabel key={start} x={x(2.75)} y={y(waitingState(2.75, start).state) - 13}
-            anchor="end" colour={[colour.comparison, colour.input, colour.second][index]}>a={start}</OdeLabel>)}
+          {/* Each family label sits just past the right end of its curve, outside the plotted area, so the
+            white dashed curve (any departure in [0, 2]) never runs through it. */}
+          {[0, 1, 2].map((start, index) => <OdeLabel key={start} x={x(3) + 8} y={y(waitingState(3, start).state) + 5}
+            colour={[colour.comparison, colour.input, colour.second][index]}>a={start}</OdeLabel>)}
           <circle cx={x(departure)} cy={y(0)} r={5} fill={colour.state} />
           <OdeLabel x={x(.1)} y={y(9)}>departure tangent: slope 0</OdeLabel>
         </>}

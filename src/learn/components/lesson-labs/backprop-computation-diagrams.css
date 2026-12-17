@@ -1,7 +1,7 @@
 /* Computation circuits: circles are values, rounded rectangles are operations
    (docs/teaching/deep-learning-beginner/visual-vocabulary.md). */
 .backprop-svg.bpc-diagram { display: block; width: 100%; max-width: 25rem; margin: .75rem auto; overflow: visible; }
-.backprop-svg.bpc-diagram text { font: 17px var(--font-mono, monospace); fill: var(--bp-paper); text-anchor: middle; }
+.backprop-svg.bpc-diagram text { font: 17px var(--font-mono, 'JetBrains Mono', 'Fira Code', ui-monospace, monospace); fill: var(--bp-paper); text-anchor: middle; }
 .bpc-diagram .bpc-node circle { fill: #151515; stroke-width: 2.2; }
 .bpc-diagram .bpc-supplied circle { stroke: var(--bpb-value); }
 .bpc-diagram .bpc-parameter circle { stroke: var(--bpb-param); }

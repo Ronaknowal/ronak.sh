@@ -7,6 +7,7 @@ import { TestingBoundaryFigure } from "../../components/lesson-labs/TestingBound
 import { LearningResources } from "../../components/lesson-labs/LessonInvestigation.jsx";
 import { testingPracticeExamples } from "../testing-practice-examples.js";
 import { testingExamples } from "../testing-examples.js";
+import { softBreaks } from "../../components/lesson-labs/LessonTextBreaks.jsx";
 
 export default {
   title: "Testing, Debugging & Dependency Management",
@@ -151,7 +152,7 @@ numpy==2.3.5`}</CodeBlock>
     <Prose>Write tests for mixed values, one positive value, whitespace, no positive values, and a malformed/non-finite value appearing after a good value. Introduce two deliberate bugs in scratch copies: divide by the original line count, then change the selection to ≥0. Demonstrate a failing test for each, restore the correction, and run the suite again.</Prose>
     <details><summary>Hint: separate input validity from selection</summary><Prose>Parse and validate each nonblank field before deciding whether it enters the positive list. Use the selected list's length as the denominator. The [0,6,12] case catches accidental inclusion of zero: 6 would be wrong, 9 is correct.</Prose></details>
     <details><summary>One complete solution and executable suite</summary><PythonExample example={testingPracticeExamples.testingRepair}/><Prose>The four methods include multiple subcases and return a nonzero process status on failure. Change the input to 2, -4, 8: only 2 and 8 contribute, giving 5. A suite that merely checks “some number returned” would miss both introduced bugs.</Prose></details>
-    <Checkpoint prompt="A bug report says count_above(readings, limit) also counted readings equal to the limit: count_above([5, 7, 7, 9], 7) returned 3. Write a regression test, show that it fails against the old comparison and passes after the fix, and explain why a test using [5, 9] with limit 7 would not protect this fix.">
+    <Checkpoint prompt={softBreaks("A bug report says count_above(readings, limit) also counted readings equal to the limit: count_above([5, 7, 7, 9], 7) returned 3. Write a regression test, show that it fails against the old comparison and passes after the fix, and explain why a test using [5, 9] with limit 7 would not protect this fix.")}>
       <Prose>Assert the reported case: <Code>self.assertEqual(count_above([5, 7, 7, 9], 7), 1)</Code>. With the old comparison, <Code>value {">="} limit</Code>, both 7s and the 9 count, so the function returns 3 and the test fails. With <Code>value {">"} limit</Code> only 9 counts and the test passes. The list [5, 9] contains no reading equal to the limit, so both versions return 1 and the test cannot tell them apart. A regression test must contain the feature of the input that triggered the failure.</Prose>
     </Checkpoint>
     <Checkpoint prompt="A Celsius-to-kelvin function adds 273 instead of 273.15. Which of these checks fails on it: (a) adding 10 °C adds 10 K; (b) 0 °C → 273.15 K with abs_tol=0.5; (c) the same reference case with abs_tol=1e-9? What does the answer say about choosing a tolerance?">

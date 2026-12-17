@@ -21,16 +21,21 @@ export function ObservedRecordUse() {
 }
 
 export function CommonTargetCopies() {
-  const [ref,{width,em}]=useGeometry(),id=useId().replaceAll(':',''),left=width*.22,right=width*.78,mid=width*.5;
-  return <div ref={ref} className="causal-graph"><svg width="100%" height={17*em} viewBox={'0 0 '+width+' '+17*em} role="img" aria-label="Each target covariate row feeds both forced predictions; each column averages over the same 1629 rows">
+  const [ref,{width,em}]=useGeometry(),id=useId().replaceAll(':',''),mid=width*.5;
+  // In a narrow column each prediction and divisor label takes two lines, so the two columns and the side brackets never meet.
+  const narrow=width<17*em,left=width*(narrow?.27:.22),right=width*(narrow?.73:.78);
+  const rows=narrow?[['L₁',3],['L₂',6.6],['…',9.6],['L₁₆₂₉',11.4]]:[['L₁',3],['L₂',6],['…',8],['L₁₆₂₉',10]];
+  const join=narrow?15:12,h=narrow?20.5:17,gap=label=>label.length>2?1.7*em:.9*em;
+  const Lines=({x,y,color,lines})=>narrow?<text x={x} y={y} fill={color} textAnchor="middle" dominantBaseline="central" fontSize=".9rem">{lines.map((line,i)=><tspan key={i} x={x} dy={i?'1.15em':0}>{line}</tspan>)}</text>:<Label x={x} y={y} color={color}>{lines.join('')}</Label>;
+  return <div ref={ref} className="causal-graph"><svg width="100%" height={h*em} viewBox={'0 0 '+width+' '+h*em} role="img" aria-label="Each target covariate row feeds both forced predictions; each column averages over the same 1629 rows">
     <Arrow id={id}/><Label x={mid} y={em}>Same target L</Label>
-    {[['L₁',3],['L₂',6],['…',8],['L₁₆₂₉',10]].map(([label,y])=><g key={label}>
+    {rows.map(([label,y])=><g key={label}>
       <Label x={mid} y={y*em}>{label}</Label>
-      {label!=='…'&&<><path d={'M'+(mid-.9*em)+','+y*em+'H'+left+'V'+(y+.7)*em} fill="none" stroke={ink.Z} markerEnd={'url(#'+id+')'}/><path d={'M'+(mid+.9*em)+','+y*em+'H'+right+'V'+(y+.7)*em} fill="none" stroke={ink.Z} markerEnd={'url(#'+id+')'}/><Label x={left} y={(y+1.4)*em} color={ink.Y}>m̂(0,{label})</Label><Label x={right} y={(y+1.4)*em} color={ink.Y}>m̂(1,{label})</Label></>}
+      {label!=='…'&&<><path d={'M'+(mid-gap(label))+','+y*em+'H'+left+'V'+(y+.7)*em} fill="none" stroke={ink.Z} markerEnd={'url(#'+id+')'}/><path d={'M'+(mid+gap(label))+','+y*em+'H'+right+'V'+(y+.7)*em} fill="none" stroke={ink.Z} markerEnd={'url(#'+id+')'}/><Lines x={left} y={(y+1.4)*em} color={ink.Y} lines={['m̂(0,',label+')']}/><Lines x={right} y={(y+1.4)*em} color={ink.Y} lines={['m̂(1,',label+')']}/></>}
     </g>)}
-    <path d={'M'+.5*em+','+2*em+'V'+12*em+'H'+left+'V'+13*em+'M'+(width-.5*em)+','+2*em+'V'+12*em+'H'+right+'V'+13*em} fill="none" stroke={ink.Y} markerEnd={'url(#'+id+')'}/>
-    <Label x={left} y={14*em} color={ink.Y}>sum / 1,629</Label><Label x={right} y={14*em} color={ink.Y}>sum / 1,629</Label>
-    <Label x={left} y={16*em} color={ink.X}>□ A=0</Label><Label x={right} y={16*em} color={ink.X}>■ A=1</Label>
+    <path d={'M'+.5*em+','+2*em+'V'+join*em+'H'+left+'V'+(join+1)*em+'M'+(width-.5*em)+','+2*em+'V'+join*em+'H'+right+'V'+(join+1)*em} fill="none" stroke={ink.Y} markerEnd={'url(#'+id+')'}/>
+    <Lines x={left} y={(join+2)*em} color={ink.Y} lines={['sum / ','1,629']}/><Lines x={right} y={(join+2)*em} color={ink.Y} lines={['sum / ','1,629']}/>
+    <Label x={left} y={(h-1)*em} color={ink.X}>□ A=0</Label><Label x={right} y={(h-1)*em} color={ink.X}>■ A=1</Label>
   </svg><Caption>Only four symbolic row positions are illustrated. The side brackets collect every prediction, including rows whose Y is missing; both divisors remain 1,629.</Caption></div>;
 }
 

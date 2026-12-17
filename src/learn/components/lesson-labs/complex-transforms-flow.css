@@ -36,7 +36,7 @@
 .cx-label.blue{fill:#79c8e8}.cx-label.rose{fill:#e99a95}.cx-label.gold{fill:#edc267}.cx-label.violet{fill:#c5a2e8}
 .cx-leader{stroke:#a3a3a3;stroke-width:.9;stroke-dasharray:2 2}
 .cx-tag{font-size:calc(var(--cx-fs,14px) * .965);paint-order:stroke;stroke:#0b0b0b;stroke-width:3.5px;stroke-linejoin:round}
-.cx-sub{font-size:.78em}
+.cx-sub{font-size:.94em}
 .cx-line.thin{stroke-width:1.1}
 .cx-panel-title{margin:.9rem 0 .1rem;color:#e6dcc4;font-size:.95rem;font-weight:600;line-height:1.45}
 .cx-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.4rem;margin:1rem 0}

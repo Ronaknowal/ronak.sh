@@ -36,8 +36,8 @@ export function Cell({ x, y, w = 32, h = 40, value, sub, hue = '', state = '', m
   const faded = state === 'proved' || state === 'stale';
   return <g>
     <rect x={x} y={y} width={w} height={h} rx="3" className={`ac-cell${state ? ` is-${state}` : ''}${hue ? ` hue-${hue}` : ''}`} />
-    {value !== undefined && <text x={x + w / 2 - (mark ? 4 : 0)} y={sub !== undefined ? y + 19 : y + h / 2 + 6} textAnchor="middle" className={`t16 is-bold${faded ? ' is-faint' : ''}`}>{value}</text>}
-    {sub !== undefined && <text x={x + w / 2} y={y + h - 6} textAnchor="middle" className={`t13 ${hue ? `is-${hue}` : 'is-dim'}`}>{sub}</text>}
+    {value !== undefined && <text x={x + w / 2 - (mark ? 4 : 0)} y={sub !== undefined ? y + 18 : y + h / 2 + 6} textAnchor="middle" className={`t16 is-bold${faded ? ' is-faint' : ''}`}>{value}</text>}
+    {sub !== undefined && <text x={x + w / 2} y={y + h - 5} textAnchor="middle" className={`t13 ${hue ? `is-${hue}` : 'is-dim'}`}>{sub}</text>}
     {mark && <text x={x + w - 6} y={y + 15} textAnchor="middle" className="t13 is-bold is-amber">{mark}</text>}
   </g>;
 }

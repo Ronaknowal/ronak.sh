@@ -5,7 +5,7 @@
 .agw-lesson { min-width: 0; }
 .agw-lesson > * { min-width: 0; max-width: 100%; }
 .agw-lesson p, .agw-lesson li, .agw-lesson figcaption { overflow-wrap: break-word; }
-.agw-lesson a, .agw-lesson code { overflow-wrap: anywhere; }
+.agw-lesson a, .agw-lesson code { overflow-wrap: break-word; word-break: normal; }
 
 /* Drawings: laid out in CSS pixels at their measured width. */
 .agw-canvas { width: 100%; min-width: 0; max-width: 100%; margin: .6rem 0; contain: inline-size; overflow: hidden; }
@@ -43,7 +43,7 @@
 .agw-cards dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; }
 .agw-cards dt { color: #aeb3b8; }
 .agw-cards dt::after { content: ':'; }
-.agw-cards dd { margin: 0; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
+.agw-cards dd { margin: 0; overflow-wrap: break-word; word-break: normal; min-width: 0; max-width: 100%; }
 .agw-excerpt { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; line-height: 1.6; }
 
 /* Practice keeps its disclosures. */

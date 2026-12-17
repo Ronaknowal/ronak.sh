@@ -1,0 +1,17 @@
+Policy decided at hour 4; page edited at hour 10; one request per hour.
+sync every cache ttl invalidate index has v2 last stale stale after edit after decision
+         1         0         no      hour 10          -                0              6
+         1        12         no      hour 10    hour 11                2              8
+         1        12        yes      hour 10          -                0              6
+         1        48         no      hour 10    hour 47               38             44
+         1        48        yes      hour 10          -                0              6
+         6         0         no      hour 12    hour 11                2              8
+         6        12         no      hour 12    hour 11                2              8
+         6        12        yes      hour 12    hour 11                2              8
+         6        48         no      hour 12    hour 47               38             44
+         6        48        yes      hour 12    hour 11                2              8
+        24         0         no      hour 24    hour 23               14             20
+        24        12         no      hour 24    hour 23               14             20
+        24        12        yes      hour 24    hour 23               14             20
+        24        48         no      hour 24    hour 47               38             44
+        24        48        yes      hour 24    hour 23               14             20

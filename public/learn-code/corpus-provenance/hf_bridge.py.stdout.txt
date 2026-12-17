@@ -1,0 +1,16 @@
+datasets 4.8.4: 39 chunks, columns ['chunk_id', 'record_id', 'source_id', 'text']
+fingerprint after loading: dc57fbd2a7e201df
+after filtering the 8 chunks named in the removal log: 31 chunks, fingerprint 7f7ece8e94758bef
+same filter run again gives the same fingerprint: True
+our version-2 manifest counts 31 chunks
+chunks per source: {'attrs-docs': 3, 'gutenberg-alice': 15, 'idna-docs': 2, 'lantern-forum': 7, 'requests-docs': 4}
+dataset card header:
+language: en
+license:
+- apache-2.0
+- bsd-3-clause
+- mit
+- other
+size_categories: n<1K
+pretty_name: Lantern mini corpus
+license_name: mixed; see the per-source table

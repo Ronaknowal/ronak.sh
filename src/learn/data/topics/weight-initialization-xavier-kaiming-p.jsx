@@ -1,6 +1,6 @@
 // Production source, edited directly (reading-flow revision; full-mode content checkpoint).
 // Do not regenerate from the revision-3 packet: scripts/generate-weight-initialization-lesson.mjs refuses to overwrite it.
-import { Prose, H2, H3, CodeBlock } from '../../components/content';
+import { Prose as BaseProse, H2, H3, CodeBlock } from '../../components/content';
 import { Math as InlineMath, MathBlock } from '../../components/content/Math.jsx';
 import { LessonIntro } from '../../components/lesson-labs/LessonElements.jsx';
 import { Table as NeuralTable } from '../../components/lesson-labs/weight-initialization/WiShared.jsx';
@@ -8,6 +8,10 @@ import '../../components/lesson-labs/LessonFlow.jsx';
 import { CorrelatedUpdateFigure } from '../../components/lesson-labs/InitializationUpdateIntuition.jsx';
 import { LayerAnatomyFigure, LayerScaleFigure, ManyDrawsFigure, LayerBackwardFigure, StackChainFigure, HalfMassFigure, ProbePredictionTable, FanShapeFigure, EllipseFigure, ReluJacobianFigure, OrthogonalStepsFigure, DigitArchitectureStrip, WidthShapesFigure, AdamUnitFigure, AdamWidthTable, InitialLogitTable } from '../../components/lesson-labs/InitializationBuildupFigures.jsx';
 import { InitializationSignalLab, InitializationMomentsLab, InitializationGeometryLab, InitializationSpectrumFigure, InitializationSymmetryLab, InitializationTrainingLab, WidthRecipeLab, CoordinateCheckLab, TruncationFigure, TruncationTable, PrecisionTable, InitializationProgram, initializationAsset } from '../../components/lesson-labs/WeightInitializationLabs.jsx';
+import { withSoftBreaks } from '../../components/lesson-labs/LessonTextBreaks.jsx';
+
+// Long unspaced formulas and code runs get break points at operators and punctuation (copy unchanged).
+const Prose = ({ children, ...props }) => <BaseProse {...props}>{withSoftBreaks(children)}</BaseProse>;
 const perceptronsLink = '/learn/path/full-curriculum/perceptrons-neurons-activation-functions?module=deep-learning-fundamentals';
 const backpropLink = '/learn/path/full-curriculum/backpropagation-automatic-differentiation?module=deep-learning-fundamentals';
 const adamLink = '/learn/path/full-curriculum/gradient-descent-variants-sgd-adam-adagrad-rmsprop-lamb-lars?module=math-foundations';

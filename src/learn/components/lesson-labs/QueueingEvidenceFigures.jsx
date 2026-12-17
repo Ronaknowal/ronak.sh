@@ -75,7 +75,7 @@ export function QueueingEvidenceFigure({ id }) {
                   x1={x(0.5)}
                   x2={x(0.5)}
                   y1={8 * scale}
-                  y2={bottom}
+                  y2={bottom - 18 * scale}
                   stroke={ink.amber}
                   strokeDasharray="4 4"
                 />
@@ -217,11 +217,11 @@ export function QueueingEvidenceFigure({ id }) {
           </div>
         </div>
         <p>
-          m₁=1193369/4521={format(observed.mean, 6)} s.
+          m₁ = 1193369/4521 = {format(observed.mean, 6)} s.
           <br />
-          m₂=620218345/4521={format(observed.second, 6)} s².
+          m₂ = 620218345/4521 = {format(observed.second, 6)} s².
           <br />
-          Choose λ=.5/m₁={format(observed.arrivalRate, 9)} /s, so load=.5.
+          Choose λ = .5/m₁ = {format(observed.arrivalRate, 9)} /s, so load = .5.
         </p>
         <Drawing
           description="Busy residual multiplied by load .5 gives full-time residual; amplification by 1/(1−.5) returns the same numerical mean wait."
@@ -259,7 +259,7 @@ export function QueueingEvidenceFigure({ id }) {
           }}
         </Drawing>
         <p>
-          Wq=m₂/(2m₁)={format(observed.wait, 6)} s. Equality with the busy residual occurs at this
+          Wq = m₂/(2m₁) = {format(observed.wait, 6)} s. Equality with the busy residual occurs at this
           chosen half load.
         </p>
       </Figure>

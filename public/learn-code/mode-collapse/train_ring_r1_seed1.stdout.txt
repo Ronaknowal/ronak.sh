@@ -1,0 +1,26 @@
+step     0  modes covered 0  good share 0.000  good samples per mode [0, 0, 0, 0, 0, 0, 0, 0]
+step   250  modes covered 0  good share 0.001  good samples per mode [0, 0, 1, 0, 0, 0, 0, 0]  D loss 1.367  G loss 0.720
+step   500  modes covered 0  good share 0.021  good samples per mode [4, 5, 3, 12, 5, 4, 5, 3]  D loss 1.376  G loss 0.711
+step   750  modes covered 0  good share 0.026  good samples per mode [4, 6, 9, 11, 4, 7, 4, 8]  D loss 1.381  G loss 0.701
+step  1000  modes covered 2  good share 0.068  good samples per mode [12, 10, 34, 17, 13, 11, 31, 7]  D loss 1.382  G loss 0.698
+step  1250  modes covered 8  good share 0.169  good samples per mode [32, 69, 33, 38, 36, 58, 38, 34]  D loss 1.385  G loss 0.696
+step  1500  modes covered 8  good share 0.256  good samples per mode [66, 89, 88, 48, 49, 51, 69, 52]  D loss 1.386  G loss 0.694
+step  1750  modes covered 8  good share 0.384  good samples per mode [80, 104, 147, 59, 72, 97, 112, 97]  D loss 1.386  G loss 0.694
+step  2000  modes covered 8  good share 0.566  good samples per mode [163, 120, 139, 124, 145, 133, 171, 136]  D loss 1.386  G loss 0.694
+step  2250  modes covered 8  good share 0.468  good samples per mode [144, 91, 69, 111, 133, 118, 144, 125]  D loss 1.386  G loss 0.694
+step  2500  modes covered 8  good share 0.644  good samples per mode [183, 155, 165, 154, 164, 149, 144, 175]  D loss 1.386  G loss 0.694
+step  2750  modes covered 8  good share 0.669  good samples per mode [193, 115, 171, 176, 168, 156, 166, 193]  D loss 1.386  G loss 0.694
+step  3000  modes covered 8  good share 0.659  good samples per mode [188, 163, 202, 189, 152, 138, 147, 140]  D loss 1.386  G loss 0.694
+step  3250  modes covered 7  good share 0.238  good samples per mode [45, 47, 2, 84, 89, 91, 21, 98]  D loss 1.385  G loss 0.697
+step  3500  modes covered 8  good share 0.690  good samples per mode [201, 149, 188, 170, 189, 165, 135, 183]  D loss 1.386  G loss 0.693
+step  3750  modes covered 8  good share 0.747  good samples per mode [201, 156, 216, 167, 175, 177, 186, 215]  D loss 1.386  G loss 0.693
+step  4000  modes covered 8  good share 0.540  good samples per mode [147, 165, 184, 189, 73, 95, 91, 136]  D loss 1.386  G loss 0.694
+step  4250  modes covered 8  good share 0.448  good samples per mode [128, 154, 204, 155, 52, 44, 101, 57]  D loss 1.386  G loss 0.693
+step  4500  modes covered 6  good share 0.335  good samples per mode [145, 27, 19, 2, 23, 114, 179, 160]  D loss 1.386  G loss 0.694
+step  4750  modes covered 8  good share 0.600  good samples per mode [186, 167, 200, 207, 113, 99, 106, 122]  D loss 1.386  G loss 0.693
+step  5000  modes covered 8  good share 0.751  good samples per mode [211, 188, 209, 170, 132, 176, 198, 219]  D loss 1.386  G loss 0.693
+step  5250  modes covered 8  good share 0.649  good samples per mode [246, 170, 198, 203, 96, 58, 152, 175]  D loss 1.387  G loss 0.695
+step  5500  modes covered 8  good share 0.739  good samples per mode [219, 135, 210, 221, 120, 146, 189, 238]  D loss 1.386  G loss 0.693
+step  5750  modes covered 8  good share 0.734  good samples per mode [200, 178, 207, 214, 197, 193, 113, 166]  D loss 1.386  G loss 0.693
+step  6000  modes covered 8  good share 0.724  good samples per mode [161, 170, 207, 202, 174, 170, 175, 188]  D loss 1.386  G loss 0.694
+r1, seed 1: 59 s on this CPU (timings vary from run to run)

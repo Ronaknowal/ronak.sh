@@ -1,0 +1,46 @@
+Top 3 for each user and question; '-' marks an empty slot, '!' a chunk the user may not read.
+
+dana (contractors)
+   q1  first: Meals Booking Hotels         after: Meals Booking Hotels         none: Meals Booking Hotels
+   q2  first: Hotels Meals Receipts        after: Hotels Meals Receipts        none: Hotels Meals Receipts
+   q3  first: Lost First Hours             after: - - -                        none: !Who !Reporting !First
+   q4  first: Meals Hotels Invoices        after: - - -                        none: !Bands !Reviews !Proposal
+   q5  first: Invoices Rail Booking        after: Invoices - -                 none: !How !Applying Invoices
+   q6  first: Lost VPN First               after: Lost VPN -                   none: Lost !First VPN
+   q7  first: Invoices Hotels First        after: Invoices - -                 none: !Pay !Handover Invoices
+   q8  first: Contractors First Deadline   after: - - -                        none: !Proposal !Status !Swaps
+   q9  first: Deadline Receipts Contractors after: Deadline Receipts Contractors none: Deadline Receipts Contractors
+  q10  first: Invoices Contractors First   after: Invoices Contractors First   none: Invoices Contractors First
+
+sam (staff, engineering)
+   q1  first: Meals Booking Hotels         after: Meals Booking Hotels         none: Meals Booking Hotels
+   q2  first: Hotels Meals Receipts        after: Hotels Meals Receipts        none: Hotels Meals Receipts
+   q3  first: Who Reporting First          after: Who Reporting First          none: Who Reporting First
+   q4  first: Pay Meals Hotels             after: - - -                        none: !Bands !Reviews !Proposal
+   q5  first: How Applying Pay             after: How Applying -               none: How Applying !Invoices
+   q6  first: Lost First VPN               after: Lost First VPN               none: Lost First VPN
+   q7  first: Pay Handover Who             after: Pay Handover -               none: Pay Handover !Invoices
+   q8  first: Swaps Handover Pay           after: Swaps - -                    none: !Proposal !Status Swaps
+   q9  first: Deadline Receipts Contractors after: Deadline Receipts Contractors none: Deadline Receipts Contractors
+  q10  first: Contractors Receipts Deadline after: Contractors - -              none: !Invoices Contractors !First
+
+priya (staff, hr, managers)
+   q1  first: Meals Booking Hotels         after: Meals Booking Hotels         none: Meals Booking Hotels
+   q2  first: Hotels Meals Receipts        after: Hotels Meals Receipts        none: Hotels Meals Receipts
+   q3  first: Lost First Hours             after: - - -                        none: !Who !Reporting !First
+   q4  first: Bands Reviews Proposal       after: Bands Reviews Proposal       none: Bands Reviews Proposal
+   q5  first: How Applying Invoices        after: How Applying Invoices        none: How Applying Invoices
+   q6  first: Lost VPN First               after: Lost VPN -                   none: Lost !First VPN
+   q7  first: Invoices Reviews Hotels      after: Invoices - -                 none: !Pay !Handover Invoices
+   q8  first: Proposal Status Bands        after: Proposal Status -            none: Proposal Status !Swaps
+   q9  first: Deadline Receipts Contractors after: Deadline Receipts Contractors none: Deadline Receipts Contractors
+  q10  first: Invoices Contractors First   after: Invoices Contractors First   none: Invoices Contractors First
+
+Over 3 users x 10 questions x 3 slots = 90 slots:
+  filter first       filled  90, forbidden  0, empty  0
+  filter after top-k filled  60, forbidden  0, empty 30
+  no filter          filled  90, forbidden 30, empty  0
+
+After sync S1, dana asks q7; best permitted chunk: 0.313 hr/contractor-onboarding#Invoices
+
+After sync S2, dana asks q7; best permitted chunk: 0.612 engineering/on-call-rota#Pay

@@ -1,0 +1,17 @@
+density of the commute distribution (per minute)
+  p(18 min) = 0.0665 per minute
+  p(25 min) = 0.0068 per minute
+  p(34 min) = 0.0299 per minute
+  p(52 min) = 0.0160 per minute
+P(30 < X < 35) = 0.1321   (area under the curve)
+width x density at 32.5 = 5 x 0.0279 = 0.1395   (rectangle estimate)
+P(X = 30.0 exactly) = 0; P(29.95 < X < 30.05) = 0.00182
+total area under the curve = 1.000000
+
+the same distribution measured in hours
+  p(18 min) = 0.0665 per minute = 3.990 per hour
+  p(34 min) = 0.0299 per minute = 1.797 per hour
+
+a spike against a bump
+  spike: weight 0.02, sd 0.05 min -> peak density 0.160 per minute, P(24 < X < 26) = 0.0200
+  bus bump: weight 0.3, sd 4.0 min -> peak density 0.030 per minute, P(30 < X < 38) = 0.2048

@@ -1,5 +1,7 @@
 /* Topic-owned probability marks; teaching sits directly in the lesson flow. */
-.probability-distributions-lesson { --flow-accent: #edc267; --flow-value: #edc267; overflow-wrap: anywhere; }
+.probability-distributions-lesson { --flow-accent: #edc267; --flow-value: #edc267; overflow-wrap: break-word; word-break: normal; }
+/* Readout values move to the next line whole instead of splitting (the shared readout rule uses anywhere). */
+.probability-distributions-lesson .flow-readout { overflow-wrap: break-word; word-break: normal; }
 .probability-drawing { display: block; width: 100%; max-width: 36rem; height: auto; overflow: visible; margin-inline: auto; }
 .probability-drawing text { fill: #ded5bf; font: 15px ui-monospace, monospace; }
 .probability-axis { fill: none; stroke: #89867e; stroke-width: 1; }
@@ -16,7 +18,7 @@
 .lesson-flow .probability-inline-figure { margin-block: 1.5rem; }
 .probability-two { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 1.5rem; }
 .probability-two > div { min-width: 0; }
-.probability-two p { overflow-wrap: anywhere; }
+.probability-two p { overflow-wrap: break-word; word-break: normal; }
 /* Die sample space: Ω frame, A amber solid, B cyan dashed; conditioning dims what lies outside B. */
 .probability-sample-space { fill: none; stroke: #89867e; stroke-width: 1.5; }
 .probability-event-a { fill: #edc26712; stroke: #edc267; stroke-width: 2.5; }
@@ -32,12 +34,7 @@
 .probability-distributions-lesson .lesson-table-wrap table { font-size: .875rem; }
 .probability-distributions-lesson .flow-controls .flow-choice { min-width: 0; }
 .probability-distributions-lesson .flow-controls button { min-width: 2.5rem; min-height: 2.75rem; }
-.probability-normal-units .lesson-table-wrap { max-width: 100%; overflow-x: auto; }
-.probability-normal-units table { width: 30rem; min-width: 30rem; table-layout: fixed; font-size: .875rem; overflow-wrap: normal; }
-.probability-normal-units th, .probability-normal-units td { white-space: nowrap; font-size: inherit; }
-.probability-normal-units th:first-child { width: 10rem; }
-.probability-normal-units th:nth-child(2), .probability-normal-units th:nth-child(3), .probability-normal-units th:nth-child(4) { width: 4rem; }
-.probability-normal-units th:last-child, .probability-normal-units td:last-child { width: 8rem; white-space: normal; }
+/* The coordinate table uses the shared reflow: a table where it fits, one labelled block per row where it does not. */
 .probability-normal-units caption { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @container (max-width: 38rem) { .probability-two { grid-template-columns: minmax(0,1fr); } }
 /* When the reader enlarges text, the column is narrow in rem: enlarge drawing labels with it. */

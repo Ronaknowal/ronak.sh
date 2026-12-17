@@ -70,4 +70,6 @@
   .topology-reading .tr-equation-narrow { display: block; }
 }
 /* Table cells hold long setting names; let them wrap rather than scroll on narrow columns. */
-.topology-reading .lesson-table-wrap :is(th, td) { overflow-wrap: anywhere; }
+.topology-reading .lesson-table-wrap :is(th, td) { overflow-wrap: break-word; word-break: normal; hyphens: auto; }
+/* Inline code moves to the next line whole; it breaks only when one token is wider than the line. */
+.topology-reading :not(pre) > code { overflow-wrap: break-word; word-break: normal; }

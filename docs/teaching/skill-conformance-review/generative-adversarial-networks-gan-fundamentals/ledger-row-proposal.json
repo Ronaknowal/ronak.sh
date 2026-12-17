@@ -1,0 +1,48 @@
+{
+  "topicId": "generative-adversarial-networks-gan-fundamentals",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/generative-adversarial-networks-gan-fundamentals/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T10:52:32.553850+00:00",
+      "manuscript": "src/learn/data/topics/gan-fundamentals.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/GanFundDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/gan-fundamentals.jsx": "23dddebf48977d3edd8d643ec2cfe027c70749f42e19268758bd84d813d09acf",
+        "src/learn/components/lesson-labs/GanFundDrawings.jsx": "927954a358cab5e06fd0e193048496a8369e6370820cddf92b4a5cf376383395",
+        "src/learn/components/lesson-labs/GanFundLabs.jsx": "f26a649636beeb88c95f5b74cc9629d238f275b54cde5ded500090b72db7cb6c",
+        "src/learn/components/lesson-labs/GanFundShared.jsx": "2638c30901031d60ebe392b77cc54f0e21fcda4e3b12e8f81cb92f4c50bf367d",
+        "src/learn/components/lesson-labs/ganfund.css": "7af2e891cfc461fb278f7b8f49bf457223e97eca01d21cb06cad87ff07be7e84",
+        "src/learn/data/ganfund-model.js": "2c5914aac36a7849582ac582e4af29e04a1d3d7534a811c224cb7535db83c8a3",
+        "src/learn/data/ganfund-data.js": "6ba624d3b2217ac1644eb00a909561b09e5dd6de552c31a9a57097ffc9b6f0f8",
+        "public/learn-code/gan-fundamentals/README.md": "703ace9f89d46fb96b071c8765b27f50b1fef91c516f79bf21620a2249b3f29a",
+        "public/learn-code/gan-fundamentals/data-provenance.md": "80cac1c09f0f102ca64c034f9322c02670e6f0d1a91a307d8f0d1b1e6af13399",
+        "public/learn-code/gan-fundamentals/dirac_game.py": "85911aa3846045db0a9efee14180f65b3ad669f764451e633f630d6f0bd11ae2",
+        "public/learn-code/gan-fundamentals/dirac_game.py.stdout.txt": "bb915cb46568df3bcdb4a28a8b5a38ecfa9a3aa44e6835d55fbc8cf68d34997f",
+        "public/learn-code/gan-fundamentals/evaluate_gan.py": "0efbf6b74a9a94666921706f36993839a33571b23e891747380307dd2053ebf4",
+        "public/learn-code/gan-fundamentals/evaluate_gan.py.stdout.txt": "31f7b8514993b40f7c5ce4602eeb78aa605b0cab0d56869266b3d9fe8875a3c0",
+        "public/learn-code/gan-fundamentals/gan_numpy.py": "025b383d87c384d4bfe2320c6d891a27ba275fe5bd7c0f379a38fdae37bb790b",
+        "public/learn-code/gan-fundamentals/gan_numpy.py.stdout.txt": "b97e8425703bd7574f338bca72344b08f0d63879a2db40fbe4ac223daf07b09f",
+        "public/learn-code/gan-fundamentals/gan_numpy_momentum.stdout.txt": "b78cd82d7ddbb36b24d5863220919f33ff9971312499000e272f57d8aa359948",
+        "public/learn-code/gan-fundamentals/gan_torch.py": "6e65738e00759751f1269bcabec7bdfd071b28dd075fcb178e25463a8ee20499",
+        "public/learn-code/gan-fundamentals/gan_torch.py.stdout.txt": "7fb148194a4d85ec98c65c77765ca9db2e24927947bf4441c94a819befe0746d",
+        "public/learn-code/gan-fundamentals/generator_losses.py": "a785ac04abb06120e6133a03ba747ce10a8ee7899d46569372f8bc5e11622eff",
+        "public/learn-code/gan-fundamentals/generator_losses.py.stdout.txt": "aa7e7cf4e36479b8c8d9e0f83ca895a02ab3635ce9d7156f1a0361f19c23141b",
+        "public/learn-code/gan-fundamentals/make_visits.py": "212978de940a9da5019e6f6ff708c401a9dd8193976cd240ab835bad17c57130",
+        "public/learn-code/gan-fundamentals/make_visits.py.stdout.txt": "f7edbf4471a1e688c721fd6547c04408102e67bfe02a0736e5dbcf6d80d44ad7",
+        "public/learn-code/gan-fundamentals/museum_common.py": "77761b1f00facfbe4d203fc1974a162c02352964c5272903010e45725fb02f3f",
+        "public/learn-code/gan-fundamentals/optimal_discriminator.py": "eea2eeaec6b768d3c4250334f2270acfdc8ac81e17dbe82fb1e7625c85532b77",
+        "public/learn-code/gan-fundamentals/optimal_discriminator.py.stdout.txt": "1893ef2cd4efa1d17d1e6d230357e82d5b53d6985dc0a7f37f9635bc2b5d3d20",
+        "public/learn-code/gan-fundamentals/training.json": "70d3af07585a350f52382f92f8ba22f317ad30b09bafaa9f1f9e2fa3130ce80d",
+        "public/learn-code/gan-fundamentals/training_momentum.json": "6b925757c3027c03510680b297e392bfaa947f30d0eb858a1c7a777956b6cec3",
+        "public/learn-code/gan-fundamentals/visits.json": "c76ab1adb68dc19c9fc88a82a9276212640461502ea6b1117cb6c7c2642576e3"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson against review.md Author record (blueprint drafted in research.md); then close implementation."
+  }
+}

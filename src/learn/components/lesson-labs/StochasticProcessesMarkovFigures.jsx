@@ -137,8 +137,9 @@ function ReturnRewardFigure(props) {
   const path = ["A", "B", "B", "A", "A", "B", "A"];
   return <Figure {...props} title="Return cycles carry step lengths and visit rewards" caption="Cuts occur at returns to A. The three complete cycles have lengths 3,1,2 and B-visit rewards 2,0,1. This literal prefix has reward/length 3/6; the theorem uses expected cycle reward divided by expected cycle length, under the stated recurrence assumptions.">
     <Canvas title="Literal return-cycle cuts, with B visits marked" height={190}>
+      {/* Cut lines sit behind the opaque nodes and stop above the step numbers. */}
+      {[0, 3, 4, 6].map((i) => <line key={i} x1={30 + 50 * i} x2={30 + 50 * i} y1="35" y2="112" className="sp-grid" />)}
       {path.map((value, i) => <g key={i}><Dot at={[30 + 50 * i, 88]} label={value} className={value === "B" ? "sp-selected" : ""} /><Label x={30 + 50 * i} y="133">{i}</Label>{i < path.length - 1 && <Arrow from={[47 + 50 * i, 88]} to={[63 + 50 * i, 88]} />}</g>)}
-      {[0, 3, 4, 6].map((i) => <line key={i} x1={30 + 50 * i} x2={30 + 50 * i} y1="35" y2="150" className="sp-grid" />)}
     </Canvas><Table title="Complete cycles in this realization" headers={["Steps", "Length", "B rewards"]} rows={[["0\u20133", 3, 2], ["3\u20134", 1, 0], ["4\u20136", 2, 1]]} />
   </Figure>;
 }

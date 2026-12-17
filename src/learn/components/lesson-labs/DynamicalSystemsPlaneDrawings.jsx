@@ -96,7 +96,8 @@ export function ComponentZeroLines() {
           </g>)}
           <DynPoint x={x(0)} y={y(0)} kind="neutral" colour={c.text} />
           <DynPoint x={x(row.position[0])} y={y(row.position[1])} colour={c.text} r={6} />
-          <DynText x={x(2) - 4} y={y(0) + 22} anchor="end" colour={c.first}>q′ = 0 on p = 0</DynText>
+          <DynText x={x(2) - 4} y={y(0) + 22} anchor="end" colour={c.first}>q′ = 0</DynText>
+          <DynText x={x(2) - 4} y={y(0) + 46} anchor="end" colour={c.first}>on p = 0</DynText>
           <DynText x={x(0) + 8} y={y(2) + 16} colour={c.second}>p′ = 0 on q = 0</DynText>
         </g>}
       </DynPlot>
@@ -217,16 +218,30 @@ export function TransientNorm() {
 }
 
 // D21 — radial and tangential parts of the Hopf field at one point (a = 1 for this drawing only).
+/** Runs of a circle of the given radius about the origin that lie inside the window, in order around it. */
+function circleRuns(radius, [q0, q1], [p0, p1]) {
+  const inside = ([q, p]) => q >= q0 && q <= q1 && p >= p0 && p <= p1;
+  const points = dynSamples(0, 2 * Math.PI, t => t, 240).map(([t]) => [radius * Math.cos(t), radius * Math.sin(t)]);
+  const runs = []; let run = null;
+  for (const point of points) {
+    if (inside(point)) { if (!run) { run = []; runs.push(run); } run.push(point); } else run = null;
+  }
+  // The samples start and end at angle 0: join a run that crosses it.
+  if (runs.length > 1 && inside(points[0]) && inside(points[points.length - 1])) runs[0] = [...runs.pop(), ...runs[0]];
+  return runs.filter(r => r.length > 1);
+}
 export function RadialTangential() {
   return <DynFigure id="D21" label="Rate at (0.3, 0.4) split into radial and tangential parts"
     caption="With a = 1 at (q, p) = (0.3, 0.4), radius r = 0.5. The radial rate (0.225, 0.3) points along the ray, the tangential rate (−0.4, 0.3) is perpendicular to it, and their sum (−0.175, 0.6) is the full rate. So r′ = 0.375 and θ′ = 1. The later investigation uses a = 0.25.">
-    <DynKey items={[[{ colour: c.guide, shape: 'dashed' }, 'ray and circle through the point'], [{ colour: c.derived }, 'radial rate'], [{ colour: c.second }, 'tangential rate'], [{ colour: c.first }, 'total rate']]} />
+    <DynKey items={[[{ colour: c.text, marker: 'filled' }, 'point (0.3, 0.4), radius r = 0.5'], [{ colour: c.guide, shape: 'dashed' }, 'ray and circle through the point'], [{ colour: c.derived }, 'radial rate'], [{ colour: c.second }, 'tangential rate'], [{ colour: c.first }, 'total rate']]} />
     <DynPlot label="Point (0.3, 0.4) with radial, tangential and total rate arrows" xDomain={[-0.45, 0.7]} yDomain={[-0.1, 1.1]} equal width={400} height={420}
       xTicks={[0, 0.3, 0.7]} yTicks={[0, 0.4, 1]} xLabel="q" yLabel="p">
       {({ x, y }) => {
         const scale = 1;
         return <g>
-          <circle cx={x(0)} cy={y(0)} r={(x(0.5) - x(0))} fill="none" stroke={c.guide} strokeDasharray="4 4" />
+          {/* The radius-0.5 circle, drawn only inside the plotted window so it stays clear of the tick values.
+              The arc is split into its in-window runs, so no chord joins the ends of a removed piece. */}
+          {circleRuns(0.5, [-0.45, 0.7], [-0.1, 1.1]).map((run, k) => <polyline key={k} points={run.map(([q, p]) => `${x(q)},${y(p)}`).join(' ')} fill="none" stroke={c.guide} strokeDasharray="4 4" />)}
           <line x1={x(0)} y1={y(0)} x2={x(0.6)} y2={y(0.8)} stroke={c.guide} strokeDasharray="4 4" />
           <DynArrow x1={x(0.3)} y1={y(0.4)} x2={x(0.3 + 0.225 * scale)} y2={y(0.4 + 0.3 * scale)} colour={c.derived} />
           <DynArrow x1={x(0.525)} y1={y(0.7)} x2={x(0.125)} y2={y(1.0)} colour={c.second} />
@@ -234,8 +249,8 @@ export function RadialTangential() {
           <DynPoint x={x(0.3)} y={y(0.4)} colour={c.text} />
           <DynText x={x(0.44)} y={y(0.5)} colour={c.derived}>radial</DynText>
           <DynText x={x(0.36)} y={y(0.92)} colour={c.second}>tangential</DynText>
-          <DynText x={x(0.17)} y={y(0.7)} anchor="end" colour={c.first}>total</DynText>
-          <DynText x={x(0.27)} y={y(0.4) + 26} anchor="end" colour={c.text}>(0.3, 0.4), r = 0.5</DynText>
+          {/* Left of the amber arrow, just above the circle and clear of the vertical axis. */}
+          <DynText x={x(0.215)} y={y(0.56)} anchor="end" colour={c.first}>total</DynText>
         </g>;
       }}
     </DynPlot>
@@ -311,8 +326,18 @@ export function SquaredRadius() {
   return <DynFigure id="D23" label="Radius and squared radius for a = 0.25 from r₀ = 0.3"
     caption="Substituting u = r² turns r′ = a r − r³ into u′ = 2u(a − u), which separates and solves exactly. From r₀ = 0.3 (u₀ = 0.09) the curves approach u = 0.25 and r = 0.5. The two plots use different vertical units; the a = 0 limit is u₀/(1 + 2u₀t).">
     <DynScene label="Operation strip: r to u = r², solve u′ = 2u(a − u), return r = √u" width={440} height={70}>
-      {[['r', 40, c.derived], ['u = r²', 160, c.first], ['solve u(t)', 280, c.first], ['r = √u', 400, c.derived]].map(([text, x, colour]) => <DynText key={text} x={x} y={40} anchor="middle" colour={colour}>{text}</DynText>)}
-      <DynArrow x1={60} y1={35} x2={118} y2={35} colour={c.guide} /><DynArrow x1={202} y1={35} x2={238} y2={35} colour={c.guide} /><DynArrow x1={322} y1={35} x2={368} y2={35} colour={c.guide} />
+      {m => {
+        // Terms and arrows share the width; each arrow keeps a gap from the terms at any label size.
+        const terms = [['r', c.derived], ['u = r²', c.first], ['solve u(t)', c.first], ['r = √u', c.derived]];
+        const widths = terms.map(([text]) => [...text].length * 0.62 * 16 * m), gap = 10;
+        const arrow = (420 - widths.reduce((a, b) => a + b, 0) - 6 * gap) / 3;
+        let cursor = 10;
+        return terms.map(([text, colour], i) => {
+          const start = cursor; cursor += widths[i] + (i < 3 ? 2 * gap + arrow : 0);
+          return <g key={text}><DynText x={start + widths[i] / 2} y={40} anchor="middle" colour={colour}>{text}</DynText>
+            {i < 3 && <DynArrow x1={start + widths[i] + gap} y1={35} x2={start + widths[i] + gap + arrow} y2={35} colour={c.guide} />}</g>;
+        });
+      }}
     </DynScene>
     <div className="dyn-stack">
       <DynPlot label="u(t) from 0.09 toward 0.25" xDomain={[0, 4 * Math.PI]} yDomain={[0, 0.3]} width={440} height={220} margin={{ right: 44 }} xTicks={[0, TWO_PI, 4 * Math.PI]} yTicks={[0, 0.09, 0.25]}

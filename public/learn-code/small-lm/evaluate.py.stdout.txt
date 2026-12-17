@@ -1,0 +1,29 @@
+checkpoint: update 1500 (chosen on tune), 445,056 parameters
+test split: 36 paragraphs, 15325 bytes, 15361 targets, each scored once
+  uniform      8.0244 bits per byte
+  unigram      4.4688 bits per byte
+  4-gram       2.8571 bits per byte
+  transformer  2.4713 bits per byte
+  transformer by book: {'alice': 2.2748, 'time-machine': 2.5847, 'great-expectations': 2.4882}
+  transformer on tune 2.4961 (the split used for choices)
+
+['Alice was', greedy] 'Alice was the was a little the was a little the was a little to the was a little first of the was a little the was the was the was a little the fire the was a little the'
+    longest generated run also in training text: 14 bytes ' was a little '
+['Alice was', T=0.8 seed 1] 'Alice was of the to turning and the furning a seepestly ound and quite for my look mist of the fing were, and not in head me such a got to quite denzes which which was o'
+    longest generated run also in training text: 12 bytes 'ing and the '
+['Alice was', T=0.8 seed 2] 'Alice was in what a man a long and and sus obver of been the me feelling our booet like, as it up for day the dimenter the starks somembstiock on a the regain to the poo'
+    longest generated run also in training text: 10 bytes ' the dimen'
+['The Time Traveller', greedy] 'The Time Traveller the Time Traveller the Time Traveller the Time Traveller the Time Traveller was the the said the was the was a like a little the like a little the little the l'
+    longest generated run also in training text: 24 bytes ' the Time Traveller was '
+['The Time Traveller', T=0.8 seed 1] 'The Time Traveller of the to much befor of the beirs and his frighter and he table was aftermist what my not were looked me first, and the to begard “ind now do pick his such o'
+    longest generated run also in training text: 15 bytes ' first, and the'
+['The Time Traveller', T=0.8 seed 2] 'The Time Traveller is were a man a looke turned.'
+    longest generated run also in training text: 8 bytes ' were a '
+['My sister', greedy] 'My sister a like a more the was the lable the was a little to the ling to the larger a little the was the little first of the was a little the little the was a little th'
+    longest generated run also in training text: 14 bytes ' was a little '
+['My sister', T=0.8 seed 1] 'My sister.” Alice Man; but once it ustired in his fright the Psychologing shologist be had mound to the pool its I was the shall in the Dimension th�s a me, how such o'
+    longest generated run also in training text: 16 bytes 't the Psychologi'
+['My sister', T=0.8 seed 2] 'My sisteruble of gainally the lings next specplainter!”'
+    longest generated run also in training text: 9 bytes 'uble of g'
+
+wrote my-results\eval\evaluation.json and my-results\eval\experiment-report.md

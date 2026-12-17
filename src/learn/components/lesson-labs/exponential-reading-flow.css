@@ -1,4 +1,4 @@
-.exponential-reading-lesson{overflow-wrap:anywhere;}
+.exponential-reading-lesson{overflow-wrap:break-word;}
 .ef-figure{margin:1.5rem 0 2rem;padding:0;border:0;background:transparent;container-type:inline-size;container-name:ef-figure;}
 .ef-figure figcaption{margin-top:1rem;line-height:1.7;color:var(--text-secondary,#aaa);}
 .ef-reading-region{min-width:0;max-width:100%;}
@@ -30,11 +30,11 @@
 
 .ef-responsive{position:relative;min-width:0;width:100%;}
 .ef-rem-probe{position:absolute;visibility:hidden;width:1rem;height:1rem;pointer-events:none;}
-.ef-axis-label{margin:.6rem 0;line-height:1.6;overflow-wrap:anywhere;}
+.ef-axis-label{margin:.6rem 0;line-height:1.6;overflow-wrap:break-word;}
 .ef-bar-row{margin:1rem 0 1.5rem;}
 .ef-bar-name{font-weight:600;margin:0 0 .4rem;}
 .ef-bar-values{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:.25rem 0;line-height:1.6;}
-.ef-local-updates p{line-height:1.7;overflow-wrap:anywhere;}
+.ef-local-updates p{line-height:1.7;overflow-wrap:break-word;}
 .ef-observed-value{display:inline-block;border:1px solid currentColor;border-radius:50%;padding:.3rem .65rem;}
 .exponential-reading-lesson code{font-size:.875em!important;}
 .exponential-reading-lesson .lesson-code pre{font-size:.875rem;line-height:1.65;}
@@ -44,6 +44,6 @@
 .ef-scene-region{overflow:visible;scrollbar-gutter:auto;}
 .ef-fibres{display:grid;gap:1.5rem;}
 .ef-bit-record{margin:.5rem 0 1rem;}
-.ef-bit-record p{line-height:1.6;overflow-wrap:anywhere;}
+.ef-bit-record p{line-height:1.6;overflow-wrap:break-word;}
 .ef-fibre-label{font-weight:600;line-height:1.6;}
 .ef-bit-controls{display:flex;flex-wrap:wrap;gap:.5rem;}

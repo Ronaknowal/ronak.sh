@@ -3,7 +3,7 @@
 .hf-caption { margin:.9rem 0 0; color:var(--muted,#bcb5aa); font-size:.93rem; line-height:1.65; }
 .hf-svg { padding:.25rem 0 .4rem; max-width:100%; }
 .hf-svg svg { display:block; width:100%; height:auto; color:#ded5bf; }
-.hf-svg svg text { font:15px var(--font-mono,monospace); }
+.hf-svg svg text { font:15px 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
 .hf-svg svg text:not([fill]) { fill:#ded5bf; }
 /* Narrow reading columns (phones, and 768 px with 200% text): larger labels in the same geometry. */
 @container (max-width:34rem) { .hf-svg svg text { font-size:18px; } }
@@ -32,3 +32,4 @@
 @media (max-width:500px) { .hf-controls label { min-width:100%; } }
 /* Narrow-viewport containment */
 .hypothesis-lesson p, .hypothesis-lesson li { overflow-wrap: break-word; }
+.hypothesis-lesson :not(pre) > code { overflow-wrap: break-word; word-break: normal; }

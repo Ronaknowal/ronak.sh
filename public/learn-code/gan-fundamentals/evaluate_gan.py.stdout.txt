@@ -1,0 +1,21 @@
+the normal uses the training mean 1.213 h and standard deviation 0.620 h
+
+                 Parzen held-out score at width (h)         exact held-out
+model            0.02      0.05      0.1       0.2          log-likelihood
+GAN, Adam        -14.366    -2.456    -0.786    -0.551         none
+GAN, momentum   -329.234   -53.915   -13.756    -3.647         none
+one normal        -1.033    -0.939    -0.926    -0.922       -0.958
+visit process     -0.575    -0.457    -0.446    -0.551       -0.419
+
+model            tours   fidelity  coverage  Frechet (x as feature)
+GAN, Adam        0.45     1.000     0.570      0.0163
+GAN, momentum    0.00     0.992     0.133      0.2829
+one normal       0.39     0.953     1.000      0.0019
+visit process    0.40     0.992     0.977      0.0050
+
+held-out visits: tours 0.38, mean 1.210 h, standard deviation 0.630 h
+
+the Adam run's coverage at every 500th step: 0.13 0.84 0.93 0.88 0.70 0.83 0.57
+
+Adam run, step 3000: samples span 0.72 to 2.09 h; 55 held-out visits have no sample nearby: 38 quick visits (the longest 0.717 h) and 17 tours (the shortest 2.103 h)
+momentum run, steps 1000 to 3000: coverage at most 0.43 (step 2300), below 0.15 at 15 of 21 steps; samples spread over 0.04 to 0.74 h, median 0.36 h

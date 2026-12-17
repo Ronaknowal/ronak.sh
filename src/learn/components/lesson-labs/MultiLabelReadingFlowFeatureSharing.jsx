@@ -37,13 +37,13 @@ export function WholeFeatureRowFigure() {
     return true;
   }) && dots.every(d => d.x < box.x0 - 10 || d.x > box.x1 + 10 || d.y < box.y0 - 10 || d.y > box.y1 + 10) &&
     [-6, -3, 3, 6].every(v => {
-      const tx = { x0: 180 + v * 24 - 14, x1: 180 + v * 24 + 14, y0: 306, y1: 325 }, ty = { x0: 140, x1: 170, y0: 283 - v * 24, y1: 302 - v * 24 };
+      const tx = { x0: 180 + v * 24 - 14, x1: 180 + v * 24 + 14, y0: 303, y1: 328 }, ty = { x0: 138, x1: 172, y0: 279 - v * 24, y1: 305 - v * 24 };
       return [tx, ty].every(o => box.x1 < o.x0 || box.x0 > o.x1 || box.y1 < o.y0 || box.y0 > o.y1);
     }) &&
     pointLabels.every(o => box.x1 < o.box.x0 - 6 || box.x0 > o.box.x1 + 6 || box.y1 < o.box.y0 - 4 || box.y0 > o.box.y1 + 4);
   for (const item of wanted) {
     const w = item.text.length * 11 + 4;
-    const spots = [[13, -13, 'start'], [13, 27, 'start'], [-13, -13, 'end'], [-13, 27, 'end'], [13, 7, 'start'], [-13, 7, 'end'], [0, -20, 'middle'], [0, 34, 'middle'], [24, -24, 'start'], [-24, 38, 'end']];
+    const spots = [[13, -13, 'start'], [13, 27, 'start'], [-13, -13, 'end'], [-13, 27, 'end'], [13, 7, 'start'], [-13, 7, 'end'], [0, -20, 'middle'], [0, 34, 'middle'], [24, -24, 'start'], [-24, 38, 'end'], [-30, 7, 'end'], [-24, -28, 'end'], [30, -32, 'start'], [24, 46, 'start'], [0, 54, 'middle'], [-24, 54, 'end'], [-48, 7, 'end'], [-43, 19, 'end'], [-43, 34, 'end'], [13, -50, 'start'], [-13, -50, 'end'], [24, -64, 'start']];
     let chosen = null;
     for (const [dx, dy, anchor] of spots) {
       const x = item.at.x + dx, y = item.at.y + dy;

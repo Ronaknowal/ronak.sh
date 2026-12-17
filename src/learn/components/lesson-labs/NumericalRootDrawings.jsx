@@ -44,7 +44,7 @@ export function ErrorOperations() {
         })}{p.curve(pumpRate)}{p.line([t - h / 2, value], [t + h / 2, value], C.a)}{p.mark([t, value], 'a')}<g fill="#ddd">
           <text x={p.x(.03)} y={p.y(.46)}>model</text>{p.line([.15, .43], [.3, pumpRate(.3) + .01], C.reference)}
           <text x={p.x(1)} y={p.y(.46)} textAnchor="middle">data</text>{p.line([t, .44], [t, value + .015], C.a)}
-          <text x={p.x(1.58)} y={p.y(.05)} textAnchor="end">interpolation</text>{p.line([1.45, .08], [1.22, value - .004], C.invalid)}
+          <text x={p.x(1.58)} y={p.y(.05)} textAnchor="end">interpolation</text><line x1={p.x(1.45)} y1={p.y(.05) - 1.05 * p.f} x2={p.x(1.22)} y2={p.y(value - .004)} stroke={C.invalid} strokeWidth="2" />
           <text x={p.x(t)} y={p.y(.2)} textAnchor="middle">rounding</text>
         </g></>}</Plot><Equation>At t=1 the model gives r(1)≈0.367879 L/min; the supplied sample is rᵢ=0.368. With h=0.5 and interior weight wᵢ=1 the strip contributes h·wᵢ·rᵢ = 0.184 L to the sum.</Equation></Figure>;
 }

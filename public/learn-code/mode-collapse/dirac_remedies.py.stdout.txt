@@ -1,0 +1,26 @@
+largest distance from the equilibrium in the 10 steps up to step 10, 100 and 1000
+alternating steps from theta = 1, psi = 0, learning rate 0.5
+setting                   step 10  step 100  step 1000
+no remedy                     1.11       1.1       1.11
+R1, gamma = 0.1              0.978    0.0977   9.54e-12
+R1, gamma = 0.3              0.978  0.000653   1.16e-35
+R1, gamma = 1.0              0.978  7.29e-07   1.71e-71
+R1, gamma = 3.0              0.978    0.0241   9.67e-19
+two rates, D/G = 0.25        0.987         1      0.909
+two rates, D/G = 4.0          2.34      2.63       4.29
+unrolled, K = 1              0.909   0.00239   2.47e-29
+unrolled, K = 5              0.852  4.47e-05   1.14e-49
+unrolled, K = 10             0.885   0.00866   1.26e-22
+
+near the equilibrium sigmoid is 1/2, so the moves are linear: theta' = psi/2, psi' = -theta/2 - gamma*psi
+gamma = 0.0: eigenvalues +0.000+0.500i, +0.000-0.500i
+gamma = 0.3: eigenvalues -0.150+0.477i, -0.150-0.477i
+gamma = 1.0: eigenvalues -0.500+0.000i, -0.500+0.000i
+gamma = 3.0: eigenvalues -0.086+0.000i, -2.914+0.000i
+
+R1 with gamma = 1 at several learning rates, largest distance in the 10 steps up to step 1000
+lr = 0.1: 1.65e-17
+lr = 0.5: 1.71e-71
+lr = 1.0: 2.64e-124
+lr = 1.5: 4.89e-131
+lr = 2.0: diverged

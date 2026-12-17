@@ -1,0 +1,37 @@
+{
+  "topicId": "temporal-dynamic-graph-networks-tgn-tgat",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/temporal-dynamic-graph-networks-tgn-tgat/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T04:00:33.262586+00:00",
+      "manuscript": "src/learn/data/topics/temporal-graph-networks.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/temporal-reading-flow/TgFigures.jsx",
+      "files": {
+        "src/learn/data/topics/temporal-graph-networks.jsx": "a8c3074d67598d3ccfb955e7ebf661b95a188e6a2916302a81accb3aadccd897",
+        "src/learn/components/lesson-labs/temporal-reading-flow/TgShared.jsx": "8d53df013d24f4d8d8ad7150f3a88da234db16dc067848e94a8c381b1bcf5ff1",
+        "src/learn/components/lesson-labs/temporal-reading-flow/tg-reader.css": "2beee5a24ed9f06aba7332e983a156a533dec6d8bfb0e0524d3d4ce85dbdea9d",
+        "src/learn/components/lesson-labs/temporal-reading-flow/TgFigures.jsx": "81f03794dbad382caf1c1ed6b496d44c38c80a3a7360082132686efad8f82673",
+        "src/learn/components/lesson-labs/temporal-reading-flow/TgLabs.jsx": "862a4d6b1b7bd2977cd4aea6dd54e88c9f5af0385d9bfb0900754fd5c4c3a47f",
+        "src/learn/data/temporal-graph-models.js": "f47c61b03e7ce5401cbfcf7b231d0e7477aceabc3b31737de74e33dbbc23cc38",
+        "public/learn-code/temporal-graph-networks/README.md": "061cc0cd6b64851888e0a6d88b9b9298fb34f6dffa247515c0cd457506b2ccbc",
+        "public/learn-code/temporal-graph-networks/data-provenance.md": "d102ce94aaca32c73a3e1784b9f3e1001320698e72f53b81eb6b4c23a51a3aee",
+        "public/learn-code/temporal-graph-networks/edit-stream.csv": "d210d52ae6b0ff523b6bd6df0a9ef2d124236a9434d344f90a517c9f406237b8",
+        "public/learn-code/temporal-graph-networks/make_edit_stream.py": "b0ea6be78bbf6b195ad6c85b31c4d160d354f9186a4ebcb906684c5ae5445bb9",
+        "public/learn-code/temporal-graph-networks/memory_trace.py": "9c47979d19bc21e0c92e7bfe3e91feabaa7bd6f730642ef5c3a7b0b941091abd",
+        "public/learn-code/temporal-graph-networks/pyg_bridge.py": "8f2cee5de0dffcc3621d6955fdd0a84a8b9ea46d7f846b148f49887809a856cf",
+        "public/learn-code/temporal-graph-networks/split_leak.py": "c6b58dbe969920ad7f72035fba7a85b8ca5d7656ac2a489690988cbbbb187bd7",
+        "public/learn-code/temporal-graph-networks/temporal_common.py": "cfbf18a0a07d22c5b70d363c87240d670422f2bfbb399c8326a246ea34ea4fd1",
+        "public/learn-code/temporal-graph-networks/test-scores.json": "b3a1776b3b2f5c2beaea84799f657b89dbfed813d902ba31a2ac8448006ecedc",
+        "public/learn-code/temporal-graph-networks/tgn-results.json": "a3134d9bdf2eec5281cf2a07762981ace2437314f860c0811f3e5ad71a87be21",
+        "public/learn-code/temporal-graph-networks/tgn_lite.py": "748c698202e16708c9eb3daafc7247b5382281fd5a29eaa0c51d8e1461415c77"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson against review.md (author record and checks); then close implementation."
+  }
+}

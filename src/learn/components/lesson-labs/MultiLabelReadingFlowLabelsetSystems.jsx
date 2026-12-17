@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { labelIdentities as labels } from '../../data/multilabel-reading-flow-foundation-models.js';
 import { savedLabelsetForward } from '../../data/multilabel-reading-flow-labelset-models.js';
 import { savedLabelsetObservations as saved } from '../../data/multilabel-reading-flow-labelset-observations.js';
-import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelTable, multilabelNumber as number } from './MultiLabelReadingFlowControls.jsx';
+import { FlowControls, FlowReadout, MultiLabelCanvas, MultiLabelFigure, MultiLabelTable, multilabelNumber as number, longValue } from './MultiLabelReadingFlowControls.jsx';
 const projectionGroups = [[0, 1, 5], [1, 2, 3], [2, 4, 5]];
 const projectionRow = [1, 0, 1, 0, 0, 1];
 function NamedSocket({
@@ -229,13 +229,13 @@ export function LabelsetSystemsFigure() {
             {bits.join('')}
           </td>
           <td>
-            {String(member.coefficients[id][0])}
+            {longValue(member.coefficients[id][0])}
           </td>
           <td>
-            {String(member.coefficients[id][1])}
+            {longValue(member.coefficients[id][1])}
           </td>
           <td>
-            {String(member.intercept[id])}
+            {longValue(member.intercept[id])}
           </td>
           {saved.queries.map((query, index) => <td key={index}>
             {number(savedLabelsetForward(member, query).classes[id].score, 9)}

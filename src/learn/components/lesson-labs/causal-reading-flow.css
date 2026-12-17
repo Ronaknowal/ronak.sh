@@ -39,7 +39,7 @@
 .causal-reading-flow .causal-drawing button[aria-pressed=true] { border-color:#edc267; background:#3a3020; }
 .causal-reading-flow .causal-drawing button:focus-visible,.causal-reading-flow .causal-drawing select:focus-visible { outline:2px solid #edc267; outline-offset:3px; }
 .causal-reading-flow .causal-drawing .flow-readout { margin:.8rem 0; }
-.causal-reading-flow .causal-expression { margin:.7rem 0; overflow-wrap:anywhere; }
+.causal-reading-flow .causal-expression { margin:.7rem 0; overflow-wrap:break-word; word-break:normal; }
 .causal-reading-flow .causal-effect { margin:.8rem 0 1.2rem; }
 .causal-reading-flow .causal-effect-axis { position:relative; height:1.4rem; border-bottom:1px solid #aaa298; margin:0 .4rem; }
 .causal-reading-flow .causal-zero { position:absolute; height:.8rem; bottom:-.25rem; border-left:1px solid #c2beb6; }
@@ -70,8 +70,8 @@
 .causal-reading-flow .neural-equation { max-width:100%; overflow-x:auto; }
 .causal-reading-flow .causal-drawing .flow-controls>label { min-width:0; max-width:100%; flex:1 1 16rem; }
 .causal-reading-flow .causal-drawing .flow-controls select { display:block; width:100%; min-width:0; box-sizing:border-box; }
-.causal-reading-flow p>strong,.causal-reading-flow p>code { overflow-wrap:anywhere; }
-.causal-reading-flow p { overflow-wrap:anywhere; }
+.causal-reading-flow p>strong,.causal-reading-flow p>code { overflow-wrap:break-word; word-break:normal; }
+.causal-reading-flow p { overflow-wrap:break-word; word-break:normal; }
 .causal-reading-flow .causal-type-operation { border-left:2px solid var(--type-ink); padding-left:.7rem; margin:1.3rem 0; }
 .causal-reading-flow .causal-type-name { color:var(--type-ink); }
 .causal-reading-flow .causal-type-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:1rem; }

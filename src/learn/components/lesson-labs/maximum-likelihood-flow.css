@@ -1,5 +1,5 @@
 /* Topic-specific estimation objects; explanations stay in ordinary reading flow. */
-.maximum-likelihood-lesson { --flow-accent:#edc267; --flow-value:#edc267; container-type:inline-size; overflow-wrap:anywhere; }
+.maximum-likelihood-lesson { --flow-accent:#edc267; --flow-value:#edc267; container-type:inline-size; overflow-wrap:break-word; word-break:normal; }
 .maximum-likelihood-lesson .mle-drawing { display:block; width:100%; height:auto; max-width:36rem; margin-inline:auto; overflow:visible; }
 .maximum-likelihood-lesson .mle-drawing text { fill:#ded5bf; font:14px ui-monospace,monospace; }
 .maximum-likelihood-lesson .mle-axis { fill:none; stroke:#89867e; stroke-width:1; }

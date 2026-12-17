@@ -1,0 +1,59 @@
+{
+  "source": {
+    "file": "source/literary-domains.json",
+    "sha256": "d04059bd385ae074a3a5304a7402ec359600622b140b67ceb3ae95b770e29d70",
+    "books": [
+      {
+        "id": "alice",
+        "title": "Alice's Adventures in Wonderland",
+        "author": "Lewis Carroll",
+        "catalogue_url": "https://www.gutenberg.org/ebooks/11",
+        "ebook_sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e"
+      },
+      {
+        "id": "time-machine",
+        "title": "The Time Machine",
+        "author": "H. G. Wells",
+        "catalogue_url": "https://www.gutenberg.org/ebooks/35",
+        "ebook_sha256": "2892e919000e17c83e1dac51b30f4675db50536b644d7579fe8a89bb399a9bdc"
+      },
+      {
+        "id": "great-expectations",
+        "title": "Great Expectations",
+        "author": "Charles Dickens",
+        "catalogue_url": "https://www.gutenberg.org/ebooks/1400",
+        "ebook_sha256": "9a637118af8e953e9764ec603d9b0a032883384d465acac2e27966a80cf1c6f8"
+      }
+    ],
+    "terms": "Original works are public domain in the USA."
+  },
+  "split_rule": "Per book, paragraphs 0-71 train, 72-83 tune, 84-95 test, as declared in the source file. Tune selects settings and checkpoints; test is scored once at the end.",
+  "tokenizer": "UTF-8 bytes 0-255 plus EOS = 256; stream = EOS, paragraph, EOS, paragraph, ..., EOS",
+  "splits": {
+    "train": {
+      "file": "corpus/train.jsonl",
+      "sha256": "7d1abe6ddb8cc735b080b604ae98b995b6d2d9629c215acd4c1d41de2eea25da",
+      "paragraphs": 216,
+      "text_bytes": 82951,
+      "targets": 83167
+    },
+    "tune": {
+      "file": "corpus/tune.jsonl",
+      "sha256": "d18fd3a276d61a133a097a3e877f7400506e557cd27c4e8b9c97758115f5c43e",
+      "paragraphs": 36,
+      "text_bytes": 19321,
+      "targets": 19357,
+      "exact_duplicates_of_train": 0,
+      "paragraphs_sharing_a_32_byte_run_with_train": 1
+    },
+    "test": {
+      "file": "corpus/test.jsonl",
+      "sha256": "e6cd724e03f2245dbd90f7eeb34547ba49f3bb72eb2096de8073af4b810384e1",
+      "paragraphs": 36,
+      "text_bytes": 15325,
+      "targets": 15361,
+      "exact_duplicates_of_train": 0,
+      "paragraphs_sharing_a_32_byte_run_with_train": 1
+    }
+  }
+}

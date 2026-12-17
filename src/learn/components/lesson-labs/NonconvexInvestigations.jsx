@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { C, Figure, Plot, Facts, Table, Equation, number } from './NonconvexDrawingPrimitives.jsx';
+import { C, Figure, Plot, freeOffset, Facts, Table, Equation, number } from './NonconvexDrawingPrimitives.jsx';
 import { Surface, Contours, UnitNetwork } from './NonconvexGeometry.jsx';
 import { FactorPlane } from './NonconvexRepresentations.jsx';
 import { wellValue, wellState, stationaryPresets, stationaryState, stationaryValue, saddleTrace, noiseTrace, noiseMoment, saddleSigns, factorStep, networkState, linspace, modePaths, interpolationValue, deadTrace } from '../../data/nonconvex-reading-models.js';
@@ -47,16 +47,26 @@ function WellEndpoints({
   plot: p,
   selected,
   reference,
-  side = false
+  side = false,
+  lines = null,
+  domain = null,
+  range = null
 }) {
   const same = selected[0] === reference[0] && selected[1] === reference[1];
   const selectedBelow = !same && selected[1] < reference[1];
+  const placed = [];
   const label = (point, name, colour, below) => {
     const xx = p.x(point[0]),
       yy = p.y(point[1]),
-      end = yy + (below ? 1.05 : -.75) * p.f;
-    if (side) return <text x={xx - 1.5 * p.f} y={yy + (below ? .9 : -.3) * p.f} textAnchor="end" fill={colour}>{name}</text>;
-    return <g><line x1={xx} y1={yy + (below ? .3 : -.3) * p.f} x2={xx} y2={end + (below ? -.75 : .15) * p.f} stroke={colour} /><text x={xx} y={end} textAnchor="middle" fill={colour}>{name}</text></g>;
+      end = yy + (below ? 1.4 : -.75) * p.f;
+    if (lines) {
+      // Search a free slot clear of both traces and the other endpoint; the two names never share a slot.
+      const other = point === selected ? reference : selected, at = freeOffset(p, point, name, { lines, domain, range, points: [other], boxes: placed, candidates: side ? [[-1.5, -.3], [-1.5, .9], [-1.5, -1.2], [-1.5, 1.8], [-2.6, -1.2], [-2.6, 1.8], [-1.5, -2.3], [-1.5, 2.9], [-.8, -.8], [-.8, 1.4], [-2.4, -.3], [-2.4, .9], [-.8, -1.8], [-.8, 2.4]] : below ? [[0, 1.4], [.7, 1.35], [-.7, 1.35], [0, -.75], [.7, -.7], [-.7, -.7], [1, .35], [-1, .35], [0, 2.3], [1.1, 2.1], [-1.1, 2.1], [0, -1.7]] : [[0, -.75], [.7, -.7], [-.7, -.7], [0, 1.4], [.7, 1.35], [-.7, 1.35], [1, .35], [-1, .35], [0, -1.7], [1.1, -1.5], [-1.1, -1.5], [0, 2.3]] });
+      placed.push(at.box);
+      return <text x={xx + at.dx * p.f} y={yy + at.dy * p.f} textAnchor={at.dx > 0 ? 'start' : at.dx < 0 ? 'end' : 'middle'} fill={colour} stroke="#050505" strokeWidth="4" paintOrder="stroke">{name}</text>;
+    }
+    if (side) return <text data-clear="" data-ax={xx} data-ay={yy} x={xx - 1.5 * p.f} y={yy + (below ? .9 : -.3) * p.f} textAnchor="end" fill={colour}>{name}</text>;
+    return <text data-clear="" data-ax={xx} data-ay={yy} x={xx} y={end} textAnchor="middle" fill={colour}>{name}</text>;
   };
   const x = p.x(reference[0]),
     y = p.y(reference[1]),
@@ -84,14 +94,14 @@ export function WellLab() {
   return <Figure id="N06" caption="S is the selected start: cyan circle and solid trace. R is the fixed −.8 reference: violet open diamond and wider dashed trace. Hollow circles are the stationary roots. A finite trace endpoint is not one of those roots, nor a proof about an entire basin."><Plot domain={[-1.5, 1.5]} range={[-.3, .75]} xLabel="parameter x" yLabel="objective Wδ(x)">{p => <>{p.curve(x => wellValue(x, tilt))}{selected.critical.map(r => p.mark([r.x, r.value], 'reference'))}{p.path(other.map(r => [r.x, r.value]), C.c, {
           strokeDasharray: '5 4',
           strokeWidth: 5
-        })}{p.path(rows.map(r => [r.x, r.value]), C.a)}<WellEndpoints plot={p} selected={[current.x, current.value]} reference={[ref.x, ref.value]} /></>}</Plot><Plot domain={[0, 60]} range={costRange} xLabel="completed update k" yLabel="actual cost; shared enclosing scale">{p => <>{p.path(other.map(r => [r.step, r.value]), C.c, {
+        })}{p.path(rows.map(r => [r.x, r.value]), C.a)}<WellEndpoints plot={p} selected={[current.x, current.value]} reference={[ref.x, ref.value]} domain={[-1.5, 1.5]} range={[-.3, .75]} lines={[linspace(-1.5, 1.5, 181).map(x => [x, wellValue(x, tilt)]), other.map(r => [r.x, r.value]), rows.map(r => [r.x, r.value])]} /></>}</Plot><Plot domain={[0, 60]} range={costRange} xLabel="completed update k" yLabel="actual cost; shared enclosing scale">{p => <>{p.path(other.map(r => [r.step, r.value]), C.c, {
           strokeDasharray: '5 4',
           strokeWidth: 5
-        })}{p.path(rows.map(r => [r.step, r.value]), C.a)}<WellEndpoints plot={p} selected={[k, current.value]} reference={[k, ref.value]} side={k > 6} /></>}</Plot><Controls reset={() => {
+        })}{p.path(rows.map(r => [r.step, r.value]), C.a)}<WellEndpoints plot={p} selected={[k, current.value]} reference={[k, ref.value]} side={k > 6} domain={[0, 60]} range={costRange} lines={[other.map(r => [r.step, r.value]), rows.map(r => [r.step, r.value])]} /></>}</Plot><Controls reset={() => {
       setTilt(.15);
       setStart(.8);
       setK(60);
-    }}><Range label="Tilt δ" value={tilt} set={setTilt} min={-.2} max={.2} step={.01} /><Range label="Selected initial x" value={start} set={setStart} min={-1.4} max={1.4} step={.05} /><Range label="Completed updates" value={k} set={setK} min={0} max={60} /></Controls><p className="nc-status">Fixed η=.12. Selected x={number(current.x)}, cost={number(current.value)}, slope={number(current.gradient)}. Reference x={number(ref.x)}, cost={number(ref.value)}.</p><Table caption="The last five states up to the chosen update k" headers={['k', 'selected x', 'selected cost', 'reference x', 'reference cost']} rows={around(rows, k).map(r => [r.step, number(r.x), number(r.value), number(other[r.step].x), number(other[r.step].value)])} /></Figure>;
+    }}><Range label="Tilt δ" value={tilt} set={setTilt} min={-.2} max={.2} step={.01} /><Range label="Selected initial x" value={start} set={setStart} min={-1.4} max={1.4} step={.05} /><Range label="Completed updates" value={k} set={setK} min={0} max={60} /></Controls><p className="nc-status">Fixed η=.12. Selected x = {number(current.x)}, cost = {number(current.value)}, slope = {number(current.gradient)}. Reference x = {number(ref.x)}, cost = {number(ref.value)}.</p><Table caption="The last five states up to the chosen update k" headers={['k', 'selected x', 'selected cost', 'reference x', 'reference cost']} rows={around(rows, k).map(r => [r.step, number(r.x), number(r.value), number(other[r.step].x), number(other[r.step].value)])} /></Figure>;
 }
 export function GeometryLab() {
   const [kind, setKind] = useState('saddle'),
@@ -130,7 +140,7 @@ export function SaddleLab() {
         })}{p.mark([k, current.y], 'y', '', true)}</>}</Plot><Controls reset={() => {
       setInitial('.001');
       setK(20);
-    }}><Choice label="Initial y" value={initial} set={setInitial} options={[['0', '0, exact stable line'], ['.001', '+.001'], ['-.001', '−.001']]} /><Range label="Completed updates" value={k} set={setK} min={0} max={30} /></Controls><p className="nc-status">Fixed x₀=.6 and η=.1. At k={k}: x={current.x.toFixed(9)}, y={current.y.toFixed(9)}. x multiplier .8; y multiplier 1.2.</p></Figure>;
+    }}><Choice label="Initial y" value={initial} set={setInitial} options={[['0', '0, exact stable line'], ['.001', '+.001'], ['-.001', '−.001']]} /><Range label="Completed updates" value={k} set={setK} min={0} max={30} /></Controls><p className="nc-status">Fixed x₀=.6 and η=.1. At k = {k}: x = {current.x.toFixed(9)}, y = {current.y.toFixed(9)}. x multiplier .8; y multiplier 1.2.</p></Figure>;
 }
 export function NoiseLab() {
   const [direction, setDirection] = useState('y'),
@@ -148,7 +158,7 @@ export function NoiseLab() {
       setDirection('y');
       setAmplitude(.2);
       setK(8);
-    }}><Choice label="Noise direction" value={direction} set={setDirection} options={[['x', 'x only'], ['y', 'y only']]} /><Range label="Noise amplitude" value={amplitude} set={setAmplitude} min={0} max={.3} step={.01} /><Range label="Displayed horizon" value={k} set={setK} min={0} max={24} /></Controls><p className="nc-status">Fixed η=.1, initial point (.6,0). At k={k}: ({number(current.x)}, {number(current.y)}). Current-k E[y²]={number(moment)} over independent uniform signs.</p><Equation>Consumed signs: {saddleSigns.slice(0, k).map(s => s > 0 ? '+' : '−').join(' ') || 'none at k=0'}. Reset retains this exact sequence.</Equation><Table caption="Sample-gradient decomposition for the last five states; the row at the displayed horizon has no further consumed update" headers={['k', 'sign used', 'full gradient', 'noise', 'sample gradient']} rows={around(rows, k).map(r => [r.k, r.k === k ? 'not yet used' : r.sign > 0 ? '+' : '−', r.gradient.map(v => number(v)).join(', '), r.k === k ? 'not applied' : r.noise.map(v => number(v)).join(', '), r.k === k ? 'not applied' : r.sample.map(v => number(v)).join(', ')])} /></Figure>;
+    }}><Choice label="Noise direction" value={direction} set={setDirection} options={[['x', 'x only'], ['y', 'y only']]} /><Range label="Noise amplitude" value={amplitude} set={setAmplitude} min={0} max={.3} step={.01} /><Range label="Displayed horizon" value={k} set={setK} min={0} max={24} /></Controls><p className="nc-status">Fixed η=.1, initial point (.6,0). At k = {k}: ({number(current.x)}, {number(current.y)}). Current-k E[y²] = {number(moment)} over independent uniform signs.</p><Equation>Consumed signs: {saddleSigns.slice(0, k).map(s => s > 0 ? '+' : '−').join(' ') || 'none at k=0'}. Reset retains this exact sequence.</Equation><Table caption="Sample-gradient decomposition for the last five states; the row at the displayed horizon has no further consumed update" headers={['k', 'sign used', 'full gradient', 'noise', 'sample gradient']} rows={around(rows, k).map(r => [r.k, r.k === k ? 'not yet used' : r.sign > 0 ? '+' : '−', r.gradient.map(v => number(v)).join(', '), r.k === k ? 'not applied' : r.noise.map(v => number(v)).join(', '), r.k === k ? 'not applied' : r.sample.map(v => number(v)).join(', ')])} /></Figure>;
 }
 export function FactorLab() {
   const [scale, setScale] = useState(1),
@@ -195,10 +205,10 @@ export function PathLab() {
   }
   const lossPlot = maximum => <Plot domain={[0, 1]} range={[0, maximum]} xLabel="path parameter t" yLabel={maximum < .01 ? 'positive branch; enlarged loss' : 'loss; shared overview'}>{p => <>{p.curve(u => family === 'positive' ? modePaths(u).straightLoss : modePaths(u).oppositeLoss, C.invalid, 0, 1, {
         strokeDasharray: '6 4'
-      })}{family === 'positive' && p.curve(u => modePaths(u).curvedLoss, C.a)}{p.mark([t, loss], mode === 'curved' ? 'a' : 'invalid', 'selected', true)}</>}</Plot>;
+      })}{family === 'positive' && p.curve(u => modePaths(u).curvedLoss, C.a)}{p.mark([t, loss], mode === 'curved' ? 'a' : 'invalid', 'selected', true, freeOffset(p, [t, loss], 'selected', { domain: [0, 1], range: [0, maximum], lines: [rows.map(u => [u, family === 'positive' ? modePaths(u).straightLoss : modePaths(u).oppositeLoss]), ...(family === 'positive' ? [rows.map(u => [u, modePaths(u).curvedLoss])] : [])] }))}</>}</Plot>;
   return <Figure id="N41" caption="Selected parameter and objective points share t. Opposite endpoints force the curved option to become unavailable; the path through a=0 has unavoidable loss .5. Rose dashed marks the straight path; cyan solid marks the curved one."><FactorPlane domain={[-1.2, 2.2]} range={[-1.2, 1.3]}>{p => <>{p.path(rows.map(u => family === 'positive' ? modePaths(u).straight : modePaths(u).opposite), C.invalid, {
           strokeDasharray: '6 4'
-        })}{family === 'positive' && p.path(rows.map(u => modePaths(u).curved), C.a)}{p.mark(selected, mode === 'curved' ? 'a' : 'invalid', 'selected', true)}</>}</FactorPlane>{lossPlot(.55)}{family === 'positive' && lossPlot(.009)}<Controls reset={() => {
+        })}{family === 'positive' && p.path(rows.map(u => modePaths(u).curved), C.a)}{p.mark(selected, mode === 'curved' ? 'a' : 'invalid', 'selected', true, freeOffset(p, selected, 'selected', { domain: [-1.2, 2.2], range: [-1.2, 1.3], lines: [rows.map(u => family === 'positive' ? modePaths(u).straight : modePaths(u).opposite), ...(family === 'positive' ? [rows.map(u => modePaths(u).curved)] : []), linspace(-1.2, -.77, 40).map(a => [a, 1 / a]), linspace(.77, 2.2, 60).map(a => [a, 1 / a]), [[-1.2, 0], [2.2, 0]]] }))}</>}</FactorPlane>{lossPlot(.55)}{family === 'positive' && lossPlot(.009)}<Controls reset={() => {
       setFamily('positive');
       setMode('straight');
       setT(.5);
@@ -219,7 +229,7 @@ export function GeneralizationLab() {
           strokeWidth: 3
         })}{p.line([0, wanted], [0, prediction], C.reference, {
           strokeWidth: 3
-        })}{p.mark([0, prediction], 'reference', residual === 0 ? 'P = T' : 'P', true)}{p.mark([0, wanted], target === '0' ? 'a' : 'b', residual === 0 ? '' : 'T')}{p.mark([-1, -1], 'neutral')}{p.mark([1, 1], 'neutral')}</>}</Plot><Controls reset={() => {
+        })}{(() => { const xs = linspace(-1.3, 1.3, 105), lines = [xs.map(x => [x, x]), xs.map(x => [x, interpolationValue(1, x)]), xs.map(x => [x, interpolationValue(a, x)]), [[0, wanted], [0, prediction]]], opts = { domain: [-1.3, 1.3], range: [-3, 3], lines, halo: true }, pLabel = residual === 0 ? 'P = T' : 'P', pAt = freeOffset(p, [0, prediction], pLabel, { ...opts, points: [[-1, -1], [1, 1], [0, wanted]], candidates: residual !== 0 && wanted > prediction ? [[0, 1.6], [.7, 1.35], [-.7, 1.35], [.8, .35], [-.8, .35], [1.1, 2.1], [-1.1, 2.1]] : undefined }), tAt = residual === 0 ? null : freeOffset(p, [0, wanted], 'T', { ...opts, points: [[-1, -1], [1, 1], [0, prediction]], boxes: [pAt.box], candidates: wanted > prediction ? [[0, -.75], [.7, -.7], [-.7, -.7], [.8, .35], [-.8, .35], [1.1, -1.5], [-1.1, -1.5]] : undefined }); return <>{p.mark([0, prediction], 'reference', pLabel, true, pAt)}{p.mark([0, wanted], target === '0' ? 'a' : 'b', residual === 0 ? '' : 'T', false, tAt)}</>; })()}{p.mark([-1, -1], 'neutral')}{p.mark([1, 1], 'neutral')}</>}</Plot><Controls reset={() => {
       setA(1);
       setTarget('0');
     }}><Range label="Predictor coefficient a" value={a} set={setA} min={-2} max={2} step={.05} /><Choice label="Declared target rule" value={target} set={setTarget} options={[['0', 'f₀(x)=x'], ['1', 'f₁(x)=x+(x²−1)']]} /></Controls><p className="nc-status">Training loss 0. At x=0: prediction {number(prediction)}, declared target {number(wanted)}, residual {number(residual)}, half-squared error {number(loss)}.</p><Equation>Cyan solid: f₀. Amber dot-dash: f₁. Neutral dotted: selected hₐ. {a === 0 || a === 1 ? `The selected curve coincides with f${a === 0 ? '₀' : '₁'}; the shared line has both identities.` : ''}</Equation><Plot domain={[0, 4.5]} range={[0, 1]} xLabel="one-point half-squared loss" yLabel="actual evaluation">{p => <>{p.line([0, .5], [loss, .5], C.reference, {
@@ -244,5 +254,5 @@ export function InactiveLab() {
       setInitial('inactive');
       setK(10);
       setRate(.1);
-    }}><Choice label="Selected initialization" value={initial} set={setInitial} options={[['inactive', 'inactive (0,−1)'], ['active', 'active (0,.5)']]} /><Range label="Completed updates" value={k} set={setK} min={0} max={20} /><Range label="Learning rate η" value={rate} set={setRate} min={.05} max={.2} step={.01} /></Controls><p className="nc-status">k={k}, (w,b)=({number(current.w)}, {number(current.b)}), z={number(current.z)}, prediction={number(current.prediction)}, loss={number(current.loss)}, gradient norm={number(current.norm)}. Last applied displacement: {k === 0 ? 'none at the initial state' : '(' + rows[k - 1].displacement.map(v => number(v)).join(', ') + ')'}. Proposed next displacement: ({current.displacement.map(v => number(v)).join(', ')}).</p><Table caption="Selected initialization’s last five states up to update k; the initial state k=0 is not an update" headers={['k', 'w', 'b', 'z', 'prediction', 'loss', 'gradient', 'next proposed Δ']} rows={around(rows, k).map(r => [r.k, number(r.w), number(r.b), number(r.z), number(r.prediction), number(r.loss), r.gradient.map(v => number(v)).join(','), r.displacement.map(v => number(v)).join(',')])} /><Equation>The derivative convention at an exact kink is 0. At negative preactivation the classical local derivative is 0; these statements have different mathematical premises.</Equation></Figure>;
+    }}><Choice label="Selected initialization" value={initial} set={setInitial} options={[['inactive', 'inactive (0,−1)'], ['active', 'active (0,.5)']]} /><Range label="Completed updates" value={k} set={setK} min={0} max={20} /><Range label="Learning rate η" value={rate} set={setRate} min={.05} max={.2} step={.01} /></Controls><p className="nc-status">k = {k}, (w,b) = ({number(current.w)}, {number(current.b)}), z = {number(current.z)}, prediction = {number(current.prediction)}, loss = {number(current.loss)}, gradient norm = {number(current.norm)}. Last applied displacement: {k === 0 ? 'none at the initial state' : '(' + rows[k - 1].displacement.map(v => number(v)).join(', ') + ')'}. Proposed next displacement: ({current.displacement.map(v => number(v)).join(', ')}).</p><Table caption="Selected initialization’s last five states up to update k; the initial state k=0 is not an update" headers={['k', 'w', 'b', 'z', 'prediction', 'loss', 'gradient', 'next proposed Δ']} rows={around(rows, k).map(r => [r.k, number(r.w), number(r.b), number(r.z), number(r.prediction), number(r.loss), r.gradient.map(v => number(v)).join(','), r.displacement.map(v => number(v)).join(',')])} /><Equation>The derivative convention at an exact kink is 0. At negative preactivation the classical local derivative is 0; these statements have different mathematical premises.</Equation></Figure>;
 }

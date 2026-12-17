@@ -55,7 +55,7 @@ function EventVenn({
   const positions = eventVennLayout(state.outcomes),
     k = state.outcomes.filter(o => o.inEvent && o.inCondition).length,
     m = state.outcomes.filter(o => o.inCondition).length;
-  const label = conditioned ? `Given B: faces outside B are crossed out. ${m ? `${k} of the ${m} faces in B are also in A.` : 'B is empty, so nothing is retained.'}` : `Sample space Ω with six equal-mass faces. A holds ${state.outcomes.filter(o => o.inEvent).map(o => o.value).join(', ') || 'no faces'}; B holds ${state.outcomes.filter(o => o.inCondition).map(o => o.value).join(', ') || 'no faces'}.`;
+  const label = conditioned ? `Given B: faces outside B are dimmed, with dashed outlines. ${m ? `${k} of the ${m} faces in B are also in A.` : 'B is empty, so nothing is retained.'}` : `Sample space Ω with six equal-mass faces. A holds ${state.outcomes.filter(o => o.inEvent).map(o => o.value).join(', ') || 'no faces'}; B holds ${state.outcomes.filter(o => o.inCondition).map(o => o.value).join(', ') || 'no faces'}.`;
   return <Drawing height={conditioned ? 300 : 258} label={label}>
     <rect className="probability-sample-space" x="6" y="8" width="348" height="242" rx="10" />
     <text x="18" y="32">Ω</text>
@@ -70,7 +70,6 @@ function EventVenn({
       return <g key={o.value} className="probability-token" data-face={o.value} data-zone={p.zone} transform={`translate(${p.x} ${p.y})`}>
         <circle r={eventVennGeometry.radius} className={out ? 'probability-unavailable-node' : counted ? 'probability-marked-node' : 'probability-node'} />
         <text y="5" textAnchor="middle" className={out ? 'probability-dimmed-text' : counted ? 'probability-event-a-label' : ''}>{o.value}</text>
-        {out && <path className="probability-residual" d="M-8 -8L8 8M8 -8L-8 8" />}
       </g>;
     })}
     {conditioned && <text x="180" y="282" textAnchor="middle">{m ? `P(A|B) = (${k}/6) ÷ (${m}/6) = ${k}/${m}` : 'P(B) = 0: P(A|B) undefined'}</text>}
@@ -129,7 +128,7 @@ function DenominatorZoom({
     end = 30 + 300 * total,
     split = total ? 30 + 300 * masses[0] / total : 30;
   const names = [`H,${sign}`, `not H,${sign}`];
-  return <figure className="probability-inline-figure"><Drawing height={total ? 200 : 80} label={`Selected joint leaves on the axis 0 to 1: ${names[0]} ${n(masses[0])}, ${names[1]} ${n(masses[1])}. ${total ? `The stretch from 0 to ${n(total)} is magnified below to full width.` : 'Both are zero.'}`}>
+  return <figure className="probability-inline-figure"><Drawing height={total ? 214 : 80} label={`Selected joint leaves on the axis 0 to 1: ${names[0]} ${n(masses[0])}, ${names[1]} ${n(masses[1])}. ${total ? `The stretch from 0 to ${n(total)} is magnified below to full width.` : 'Both are zero.'}`}>
     <text x="180" y="19" textAnchor="middle">whole population, 0 to 1</text>
     <rect className="probability-strip-frame" x="30" y="24" width="300" height="24" />
     <rect x="30" y="24" width={300 * masses[0]} height="24" fill={AMBER} />
@@ -140,9 +139,9 @@ function DenominatorZoom({
       <rect x="30" y="100" width={split - 30} height="28" fill={AMBER} />
       <rect x={split} y="100" width={330 - split} height="28" fill={CYAN} className="probability-comparison-fill" />
       <path d={`M${split} 131l-5 9h10z`} fill={AMBER} />
-      <text x="30" y="150" className="probability-event-a-label">{names[0]}: {n(masses[0])}</text>
-      <text x="330" y="168" textAnchor="end" className="probability-event-b-label">{names[1]}: {n(masses[1])}</text>
-      <text x="180" y="192" textAnchor="middle" className="probability-muted-label">magnified: 0 to {n(total)}</text>
+      <text x="30" y="160" className="probability-event-a-label">{names[0]}: {n(masses[0])}</text>
+      <text x="330" y="182" textAnchor="end" className="probability-event-b-label">{names[1]}: {n(masses[1])}</text>
+      <text x="180" y="208" textAnchor="middle" className="probability-muted-label">magnified: 0 to {n(total)}</text>
     </>}
   </Drawing><figcaption>The selected result's two contributions on the whole-population axis, then the stretch from 0 to the denominator {n(total)} magnified to full width. {names[0]}: <strong>{n(masses[0])}</strong>; {names[1]}: <strong>{n(masses[1])}</strong>. {total ? <>Dividing by the denominator relabels the magnified axis as 0 to 1, so the amber share is the posterior P(H|{sign})=<strong>{n(masses[0] / total)}</strong>.</> : 'This result has zero mass, so there is nothing to magnify or renormalize.'}</figcaption></figure>;
 }
@@ -168,11 +167,13 @@ export function BayesPopulationLab() {
     setPositive,
     state
   } = useBayes();
-  const edges = [[[30, 180], [150, 85], n(prior), 76, 111], [[30, 180], [150, 275], n(1 - prior), 75, 256], [[150, 85], [302, 35], n(sensitivity), 216, 44], [[150, 85], [302, 135], n(1 - sensitivity), 217, 129], [[150, 275], [302, 225], n(falsePositive), 214, 233], [[150, 275], [302, 325], n(1 - falsePositive), 214, 319]];
+  // Branch labels sit on the outer side of their branch, clear of it at the enlarged 21px label size.
+  // Node names sit on the side away from their incoming branch: below H, not H and the two lower leaves; well above the root.
+  const edges = [[[30, 180], [150, 85], n(prior), 84, 120, 'end'], [[30, 180], [150, 275], n(1 - prior), 84, 252, 'end'], [[150, 85], [302, 35], n(sensitivity), 222, 43, 'middle'], [[150, 85], [302, 135], n(1 - sensitivity), 222, 136, 'middle'], [[150, 275], [302, 225], n(falsePositive), 222, 233, 'middle'], [[150, 275], [302, 325], n(1 - falsePositive), 222, 326, 'middle']];
   return <FlowLab id="probability-bayes" label="Bayes population tree and selected denominator">
     <Drawing height={360} label={`Prior then result tree; each leaf is a joint event. H prior ${n(prior)}, sensitivity ${n(sensitivity)}, false-positive rate ${n(falsePositive)}.`}>
-      {edges.map(([a, b, label, x, y], i) => <g key={i}><line className={i > 3 ? 'probability-comparison' : 'probability-branch'} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} /><text className="probability-label-halo" x={x} y={y}>{label}</text></g>)}
-      {[[30, 180, 'all'], [150, 85, 'H'], [150, 275, 'not H'], [302, 35, 'H,+'], [302, 135, 'H,−'], [302, 225, 'not H,+'], [302, 325, 'not H,−']].map(([x, y, label], i) => <g key={label}><circle cx={x} cy={y} r="4" fill={i > 4 ? CYAN : AMBER} /><text x={x} y={y + (i === 1 || i === 2 ? 24 : -13)} textAnchor="middle">{label}</text></g>)}
+      {edges.map(([a, b, label, x, y, anchor], i) => <g key={i}><line className={i > 3 ? 'probability-comparison' : 'probability-branch'} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} /><text className="probability-label-halo" x={x} y={y} textAnchor={anchor}>{label}</text></g>)}
+      {[[30, 180, 'all'], [150, 85, 'H'], [150, 275, 'not H'], [302, 35, 'H,+'], [302, 135, 'H,−'], [302, 225, 'not H,+'], [302, 325, 'not H,−']].map(([x, y, label], i) => <g key={label}><circle cx={x} cy={y} r="4" fill={i > 4 ? CYAN : AMBER} /><text x={x} y={y + (i === 1 || i === 2 || i === 4 || i === 6 ? 24 : i === 0 ? -28 : -13)} textAnchor="middle">{label}</text></g>)}
     </Drawing><p>Tree spacing organizes the conditioning branches; it does not encode probability. The strips below encode probability by their actual widths.</p><LessonTable caption="Joint leaf mass = prior × branch probability. Expected counts in 100,000 synthetic cases, not observed cases." headers={['Joint event', 'Probability', 'Expected count']} rows={['H,+', 'H,−', 'not H,+', 'not H,−'].map((label, i) => [label, n(state.cells[i].mass), n(state.expectedCounts[i])])} />
     <SelectedBayes state={state} positive={positive} /><FlowControls><FlowSlider name="Prior P(H)" value={prior} onChange={setPrior} min={0} max={1} step={.01} /><FlowSlider name="Sensitivity P(+|H)" value={sensitivity} onChange={setSensitivity} min={0} max={1} step={.01} /><FlowSlider name="False-positive rate P(+|not H)" value={falsePositive} onChange={setFalsePositive} min={0} max={1} step={.01} /><Reset onClick={() => {
         setPrior(.01);
@@ -194,7 +195,7 @@ function EvidenceWiring({
   copy
 }) {
   return <Drawing height={190} label={copy ? 'One random sign fans through a copy wire to two identical messages.' : 'Two fresh random draws send one sign each to two distinct messages; independent within class.'}>
-    {copy ? <><path className="probability-branch" d="M58 95H150M150 95L255 45M150 95L255 145" /><circle cx="58" cy="95" r="18" className="probability-node" /><text x="58" y="100" textAnchor="middle">±</text><text x="150" y="83" textAnchor="middle">copy</text></> : <>{[45, 145].map(y => <g key={y}><line x1="60" y1={y} x2="255" y2={y} className="probability-comparison" /><circle cx="60" cy={y} r="18" className="probability-node" /><text x="60" y={y + 5} textAnchor="middle">±</text></g>)}<text x="136" y="100" textAnchor="middle">two draws</text></>}
+    {copy ? <><path className="probability-branch" d="M76 95H150M150 95L255 45M150 95L255 145" /><circle cx="58" cy="95" r="18" className="probability-node" /><text x="58" y="100" textAnchor="middle">±</text><text x="150" y="83" textAnchor="middle">copy</text></> : <>{[45, 145].map(y => <g key={y}><line x1="78" y1={y} x2="255" y2={y} className="probability-comparison" /><circle cx="60" cy={y} r="18" className="probability-node" /><text x="60" y={y + 5} textAnchor="middle">±</text></g>)}<text x="136" y="100" textAnchor="middle">two draws</text></>}
     {[45, 145].map((y, i) => <g key={y}><circle cx="280" cy={y} r="19" className="probability-node" /><text x="280" y={y + 5} textAnchor="middle">E{i + 1}</text></g>)}<text x="30" y="180">{copy ? '+ → ++; − → −−' : '++, +−, −+, −− are possible'}</text>
   </Drawing>;
 }
@@ -247,7 +248,7 @@ export function UrnCountLab() {
         <text x="25" y="210">Pool after first draw</text><path className="probability-axis" d="M25 223v48q0 15 15 15h275q15 0 15-15v-48" />
         {Array.from({
           length: 6
-        }, (_, i) => <g key={i}><circle cx={52 + 51 * i} cy="250" r="18" className={i === 0 && !replacement ? 'probability-unavailable-node' : i < marked ? 'probability-marked-node' : 'probability-node'} /><text x={52 + 51 * i} y="255" textAnchor="middle">{String.fromCharCode(65 + i)}</text>{i === 0 && !replacement && <path className="probability-residual" d="M38 236L66 264M66 236L38 264" />}</g>)}
+        }, (_, i) => <g key={i}><circle cx={52 + 51 * i} cy="250" r="18" className={i === 0 && !replacement ? 'probability-unavailable-node' : i < marked ? 'probability-marked-node' : 'probability-node'} /><text x={52 + 51 * i} y="255" textAnchor="middle" className={i === 0 && !replacement ? 'probability-dimmed-text' : undefined}>{String.fromCharCode(65 + i)}</text></g>)}
       </>}
     </Drawing><p>{draws ? 'This mechanism trace shows one possible first selection, A. The distributions below average over all allowed selections; they do not condition on that traced first outcome.' : 'Zero draws fix the count at zero.'}</p><div className="probability-two"><CountPlot masses={state.masses} /><CountPlot masses={state.masses} cdf /></div>
     <FlowControls><FlowSlider name="Marked objects K" value={marked} onChange={setMarked} min={0} max={6} step={1} /><FlowSlider name="Draw count n" value={draws} onChange={setDraws} min={0} max={6} step={1} /><FlowChoice label="Sampling rule" value={replacement} onChange={setReplacement} options={[[false, 'Keep selected object out'], [true, 'Replace and remix']]} /><Reset onClick={() => {
@@ -264,7 +265,7 @@ export function MomentBalanceFigure() {
     mean = x(1.1);
   return <figure className="probability-inline-figure"><Drawing height={345} label="Masses .2, .5, .3 at 0, 1, 2. Mean 1.1; deviations −1.1, −.1, .9.">
     <Axis x1={50} x2={320} y={165} top={35} ticks={masses.map((_, i) => [x(i), i])} label="P(X=x)" />{masses.map((p, i) => <rect key={i} x={x(i) - 12} y={165 - 130 * p} width="24" height={130 * p} fill={NEUTRAL} />)}
-    <line x1={mean} x2={mean} y1="40" y2="320" className="probability-residual" /><path d={`M${mean - 7} 179L${mean + 7} 179L${mean} 165Z`} fill={AMBER} /><text x={mean + 10} y="218">μ=1.1</text>
+    <line x1={mean} x2={mean} y1="40" y2="320" className="probability-residual" /><path d={`M${mean - 3.5} 178L${mean + 3.5} 178L${mean} 165Z`} fill={AMBER} /><text x={mean + 10} y="218">μ=1.1</text>
     {masses.map((_, i) => <g key={i}><line className="probability-branch" x1={mean} x2={x(i)} y1={238 + i * 35} y2={238 + i * 35} /><circle cx={x(i)} cy={238 + i * 35} r="4" fill={NEUTRAL} /><text x={x(i) + (i < 2 ? -8 : 8)} y={242 + i * 35} textAnchor={i < 2 ? 'end' : 'start'}>{i}</text></g>)}
   </Drawing><LessonTable caption="Variance weights squared distances, not distances themselves." headers={['x', 'Mass', 'x−1.1', 'Mass × squared distance']} rows={[[0, '.2', '−1.1', '.242'], [1, '.5', '−.1', '.005'], [2, '.3', '.9', '.243']]} /><figcaption>Weighted deviations balance: −.22−.05+.27=0. Weighted squares sum to .49.</figcaption></figure>;
 }
@@ -344,7 +345,7 @@ export function ArrivalCountWaitLab() {
     <FlowControls><FlowSlider name="Rate · events per minute" value={rate} onChange={setRate} min={.25} max={6} step={.25} /><FlowSlider name="Window · minutes" value={window} onChange={setWindow} min={0} max={2} step={.1} /><Reset onClick={() => {
         setRate(2);
         setWindow(1.5);
-      }} /></FlowControls><FlowReadout>Mean count λt={n(state.meanCount)}; <strong>P(N(t)=0)=P(T&gt;t)={n(state.noArrivals)}</strong>; P(N(t)≥1)={n(state.atLeastOne)}. Unplotted P(N(t)&gt;{kmax})={n(tailBeyondAxis)}.</FlowReadout>
+      }} /></FlowControls><FlowReadout>Mean count λt = {n(state.meanCount)}; <strong>P(N(t)=0) = P(T&gt;t) = {n(state.noArrivals)}</strong>; P(N(t)≥1) = {n(state.atLeastOne)}. Unplotted P(N(t)&gt;{kmax}) = {n(tailBeyondAxis)}.</FlowReadout>
     <p>The twelve fixed uniform inputs u are {state.arrivals.map(a => a.uniform).join(', ')}; each becomes a wait −log(1−u)/λ, and the ticks are their running totals. They are synthetic, not observed traffic.</p>
   </FlowLab>;
 }
@@ -370,7 +371,7 @@ export function NormalUnitsFigure() {
   return <figure className="probability-inline-figure probability-normal-units"><Drawing height={330} label="Normal density mean 0, standard deviation .2 volts; interval −.1 to .1 volts shaded. Identical intervals on millivolt and standardized axes.">
     <path className="probability-axis" d="M50 45V185H320" /><text x="50" y="20">Density · per volt</text><text x="36" y="190">0</text><text x="36" y="49">2</text><polygon points={`${x(-.1)},185 ${polyline(density, -.1, .1, x, y)} ${x(.1)},185`} fill={`${AMBER}70`} /><polyline points={polyline(density, -.6, .6, x, y)} className="probability-branch" />
     {[205, 251, 297].map((base, i) => <g key={base}><path className="probability-axis" d={`M50 ${base}H320`} />{[-.1, 0, .1].map(t => <g key={t}><path className="probability-branch" d={`M${x(t)} ${base - 4}v8`} /><text x={x(t) + (t < 0 ? -6 : t > 0 ? 6 : 0)} y={base + 23} textAnchor={t < 0 ? 'end' : t > 0 ? 'start' : 'middle'}>{i === 0 ? t : i === 1 ? Math.round(t * 1000) : t / .2}</text></g>)}</g>)}
-  </Drawing><p>Axes from top to bottom: the marked endpoints identify the same event. Scroll the table horizontally when needed to compare every column.</p><LessonTable caption="Coordinate comparison: the marked endpoints identify the same event." headers={['Coordinate', 'Left', 'Center', 'Right', 'Density at center']} rows={[['Volts', '−.1', '0', '.1', '1.994711 per volt'], ['Millivolts', '−100', '0', '100', '.001995 per millivolt'], ['Standardized z', '−.5', '0', '.5', '.398942 per z unit']]} /><figcaption>Shaded probability=.382925 in every coordinate system. The curve shows [−.6,.6] volts; its tails continue beyond the plot.</figcaption></figure>;
+  </Drawing><p>Axes from top to bottom: the marked endpoints identify the same event.</p><LessonTable caption="Coordinate comparison: the marked endpoints identify the same event." headers={['Coordinate', 'Left', 'Center', 'Right', 'Density at center']} rows={[['Volts', '−.1', '0', '.1', '1.994711 per volt'], ['Millivolts', '−100', '0', '100', '.001995 per millivolt'], ['Standardized z', '−.5', '0', '.5', '.398942 per z unit']]} /><figcaption>Shaded probability=.382925 in every coordinate system. The curve shows [−.6,.6] volts; its tails continue beyond the plot.</figcaption></figure>;
 }
 export function ContinuousEvidenceLab() {
   const [time, setTime] = useState(.2),
@@ -384,6 +385,6 @@ export function ContinuousEvidenceLab() {
     <FlowControls><FlowSlider name="Interval start t · minutes" value={time} onChange={setTime} min={0} max={2} step={.05} /><FlowChoice label="Interval width h · minutes" value={width} onChange={setWidth} options={[[.1, '.1'], [.001, '.001'], [.00001, '.00001']]} /><Reset onClick={() => {
         setTime(.2);
         setWidth(.1);
-      }} /></FlowControls><FlowReadout>Denominator={n(state.denominator)}. <strong>Exact interval posterior={n(state.posterior)}</strong>; density-limit posterior={n(state.densityPosterior)}. The narrowing interval uses stable expm1 calculations; its tiny shaded width is drawn at true scale.</FlowReadout>
+      }} /></FlowControls><FlowReadout>Denominator = {n(state.denominator)}. <strong>Exact interval posterior = {n(state.posterior)}</strong>; density-limit posterior = {n(state.densityPosterior)}. The narrowing interval uses stable expm1 calculations; its tiny shaded width is drawn at true scale.</FlowReadout>
   </FlowLab>;
 }

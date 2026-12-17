@@ -100,19 +100,62 @@ export function OdePanels({ children, columns = 2 }) {
   return <div className="ode-panels" style={{ '--ode-panel-columns': compact ? 1 : columns }}>{children}</div>;
 }
 
+// Labels are 15 drawing units. When a scene is scaled down so far that 15 units would render
+// below 12.2 CSS px (a narrow column with enlarged text), the label size grows in drawing units
+// just enough to keep that rendered size. `scale` (size / 15) lets label placement
+// (odePlaceLabels) reserve room for the grown labels. The size is measured again whenever the
+// drawing mounts, is replaced, changes size, its column changes size, or it nears the viewport.
+const LABEL_UNITS = 15, LABEL_MIN_PX = 12.2;
+export function useOdeLabelSize(viewWidth) {
+  const [node, setNode] = useState(null);
+  const [units, setUnits] = useState(LABEL_UNITS);
+  useLayoutEffect(() => {
+    if (!node) return undefined;
+    const measure = () => {
+      const rendered = node.getBoundingClientRect().width;
+      if (!(rendered > 1)) return;
+      const next = Math.ceil(Math.max(LABEL_UNITS, LABEL_MIN_PX * viewWidth / rendered) * 10) / 10;
+      setUnits(previous => (previous === next ? previous : next));
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(node);
+    if (node.parentElement) resize.observe(node.parentElement);
+    const near = typeof IntersectionObserver === 'undefined' ? null
+      : new IntersectionObserver(measure, { rootMargin: '150% 0px' });
+    near?.observe(node);
+    window.addEventListener('resize', measure);
+    return () => { resize.disconnect(); near?.disconnect(); window.removeEventListener('resize', measure); };
+  }, [node, viewWidth]);
+  return { ref: setNode, size: `${units}px`, scale: units / LABEL_UNITS };
+}
+
 // One drawing. It scales to the reading column and never scrolls. A scene may supply a
 // second, narrower geometry (compactWidth/compactHeight); `children` may then be a function
-// of { compact, width, height }.
-export function OdeScene({ label, width = 640, height = 320, compactWidth, compactHeight, maxWidth, children }) {
+// of { compact, width, height, labelScale }. OdePlot passes its own `labelSize`.
+export function OdeScene({ label, width = 640, height = 320, compactWidth, compactHeight, maxWidth, labelSize, children }) {
   const titleId = useId();
   const compact = useOdeCompact();
   const viewWidth = compact && compactWidth ? compactWidth : width;
   const viewHeight = compact && compactHeight ? compactHeight : height;
-  return <svg className="ode-reading-scene" viewBox={`0 0 ${viewWidth} ${viewHeight}`}
-    style={{ maxWidth: maxWidth ?? `${Math.round(viewWidth * 1.2)}px` }} role="img" aria-labelledby={titleId}>
+  const own = useOdeLabelSize(labelSize ? 0 : viewWidth);
+  const sizing = labelSize ?? own;
+  return <svg ref={sizing.ref} className="ode-reading-scene" viewBox={`0 0 ${viewWidth} ${viewHeight}`}
+    style={{ maxWidth: maxWidth ?? `${Math.round(viewWidth * 1.2)}px`, '--ode-label-size': sizing.size }} role="img" aria-labelledby={titleId}>
     <title id={titleId}>{label}</title>
-    {typeof children === 'function' ? children({ compact, width: viewWidth, height: viewHeight }) : children}
+    {typeof children === 'function' ? children({ compact, width: viewWidth, height: viewHeight, labelScale: sizing.scale }) : children}
   </svg>;
+}
+
+// The rendered width of a label in drawing units, measured with the label font (the stack in
+// .ode-reading-label) so placement reserves the real width; undefined where no canvas exists.
+let odeMeasure;
+export function odeTextWidth(text, size) {
+  if (typeof document === 'undefined') return undefined;
+  odeMeasure ??= document.createElement('canvas').getContext('2d');
+  if (!odeMeasure) return undefined;
+  odeMeasure.font = `${size}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+  return odeMeasure.measureText(String(text)).width + 2;
 }
 
 // Places short point labels beside their points, keeping them inside `bounds`, apart from each
@@ -120,7 +163,7 @@ export function OdeScene({ label, width = 640, height = 320, compactWidth, compa
 // point giving the direction the label should continue (for example an arrow's tail), text and
 // colour. `obstacles` are segments [x1, y1, x2, y2] (axes, edges, arrows, curves) that no label box
 // may cross; if no candidate is free, the one crossing the fewest samples is used.
-export function odePlaceLabels(items, bounds, { obstacles = [], charWidth = 9.2, lineHeight = 16 } = {}) {
+export function odePlaceLabels(items, bounds, { obstacles = [], scale = 1, charWidth = 9.2 * scale, lineHeight = 16 * scale } = {}) {
   const placed = [];
   const box = (x, y, anchor, width) => {
     const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
@@ -144,7 +187,7 @@ export function odePlaceLabels(items, bounds, { obstacles = [], charWidth = 9.2,
     return Array.from({ length: n + 1 }, (_, k) => [px + (nearX - px) * k / n, py + (nearY - py) * k / n]);
   };
   return items.map(item => {
-    const width = charWidth * [...item.text].length;
+    const width = odeTextWidth(item.text, 15 * scale) ?? charWidth * [...item.text].length;
     const [px, py] = item.point;
     const [fx, fy] = item.from ?? [px - 1, py + 1];
     let dx = px - fx, dy = py - fy;
@@ -158,6 +201,11 @@ export function odePlaceLabels(items, bounds, { obstacles = [], charWidth = 9.2,
       candidates.push([px + 10, up, 'start'], [px + 10, down, 'start'], [px - 10, up, 'end'], [px - 10, down, 'end'],
         [px, up, 'middle'], [px, down, 'middle']);
       if (gap) candidates.push([px + 10 + 30 * gap, py + 5, 'start'], [px - 10 - 30 * gap, py + 5, 'end']);
+    }
+    // A label too wide to sit beside its point may still fit flush with either side of the bounds.
+    for (const gap of [0, 1, 2, 3, 4, 5, 6, 8]) {
+      const up = py - 10 - 18 * gap, down = py + 22 + 18 * gap;
+      candidates.push([bounds.left, up, 'start'], [bounds.left, down, 'start'], [bounds.right, up, 'end'], [bounds.right, down, 'end']);
     }
     // Last resort: a ring of positions at growing distances in every direction.
     for (const radius of [24, 40, 60, 85, 115]) {
@@ -197,6 +245,32 @@ export function OdePlacedLabels({ labels }) {
       <OdeLabel x={label.x} y={label.y} anchor={label.anchor} colour={label.colour}>{label.text}</OdeLabel>
     </g>;
   });
+}
+
+// The parts of a polyline inside a rectangle, as separate runs (Liang-Barsky on each segment). A
+// plot draws only these, so no stroke exists outside the plotted area, even where a clip path
+// would hide it, and labels beside the plot are never crossed by hidden geometry.
+export function odeClipRuns(points, { left, right, top, bottom }) {
+  const runs = [];
+  let current = null;
+  for (let k = 1; k < points.length; k += 1) {
+    const [x0, y0] = points[k - 1], [x1, y1] = points[k];
+    if (![x0, y0, x1, y1].every(Number.isFinite)) { current = null; continue; }
+    const dx = x1 - x0, dy = y1 - y0;
+    let t0 = 0, t1 = 1, visible = true;
+    for (const [p, q] of [[-dx, x0 - left], [dx, right - x0], [-dy, y0 - top], [dy, bottom - y0]]) {
+      if (p === 0) { if (q < 0) { visible = false; break; } continue; }
+      const r = q / p;
+      if (p < 0) { if (r > t1) { visible = false; break; } if (r > t0) t0 = r; }
+      else { if (r < t0) { visible = false; break; } if (r < t1) t1 = r; }
+    }
+    if (!visible) { current = null; continue; }
+    const start = [x0 + t0 * dx, y0 + t0 * dy], end = [x0 + t1 * dx, y0 + t1 * dy];
+    if (!current || t0 > 0) { current = [start]; runs.push(current); }
+    current.push(end);
+    if (t1 < 1) current = null;
+  }
+  return runs;
 }
 
 // Straight segments of a polyline, for use as label obstacles.
@@ -282,6 +356,7 @@ export function OdePlot({ label, xDomain, yDomain, xLabel, yLabel,
   const wideLeft = margin.left ?? 80, wideRight = margin.right ?? 35;
   const narrowLeft = margin.left ?? 64, narrowRight = margin.right ?? 20;
   const sceneWidth = compact ? 420 : width;
+  const labelSize = useOdeLabelSize(sceneWidth);
   const left = compact ? narrowLeft : wideLeft, right = sceneWidth - (compact ? narrowRight : wideRight);
   const top = margin.top ?? 45, bottomMargin = margin.bottom ?? 70;
   const widePlotHeight = height - top - bottomMargin;
@@ -299,7 +374,7 @@ export function OdePlot({ label, xDomain, yDomain, xLabel, yLabel,
     || Math.abs(x(value) - x(0)) > (xLabelWidth(value) + xLabelWidth(0)) / 2 + 8;
   const yValues = yTicks ?? ticks(yDomain);
   const yShown = value => value === 0 || !yValues.includes(0) || Math.abs(y(value) - y(0)) > 22;
-  return <OdeScene label={label} width={sceneWidth} height={sceneHeight}>
+  return <OdeScene label={label} width={sceneWidth} height={sceneHeight} labelSize={labelSize}>
     <defs><clipPath id={clipId}><rect x={left} y={top} width={right - left} height={bottom - top} /></clipPath></defs>
     <line x1={left} y1={bottom} x2={right} y2={bottom} stroke={odeColours.axis} />
     <line x1={left} y1={top} x2={left} y2={bottom} stroke={odeColours.axis} />
@@ -320,14 +395,15 @@ export function OdePlot({ label, xDomain, yDomain, xLabel, yLabel,
         : <line key={index} x1={left} x2={right} y1={y(reference.value)} y2={y(reference.value)}
           stroke={reference.colour ?? odeColours.axis} strokeDasharray="5 4" />)}
       {series.map((line, index) => <g key={index}>
-        {line.connect !== false && <polyline
-          points={line.points.map(point => `${x(point[0])},${y(point[1])}`).join(' ')}
+        {line.connect !== false && odeClipRuns(line.points.map(point => [x(point[0]), y(point[1])]),
+          { left, right, top, bottom }).map((run, part) => <polyline key={part}
+          points={run.map(point => point.join(',')).join(' ')}
           fill="none" stroke={line.colour ?? odeColours.state} strokeWidth={line.width ?? 2}
-          strokeDasharray={line.dashed ? (line.dash ?? '6 4') : undefined} />}
+          strokeDasharray={line.dashed ? (line.dash ?? '6 4') : undefined} />)}
         {line.dots && line.points.map((point, dot) => <circle key={dot} cx={x(point[0])} cy={y(point[1])}
           r={4} fill={line.colour ?? odeColours.state} />)}
       </g>)}
     </g>
-    {typeof children === 'function' ? children({ x, y, left, right, top, bottom, compact, width: sceneWidth, height: sceneHeight }) : children}
+    {typeof children === 'function' ? children({ x, y, left, right, top, bottom, compact, width: sceneWidth, height: sceneHeight, labelScale: labelSize.scale }) : children}
   </OdeScene>;
 }

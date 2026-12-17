@@ -93,6 +93,15 @@ export function FlowReadout({ children, ...attributes }) {
   return <SharedFlowReadout {...attributes}>{notateTree(children)}</SharedFlowReadout>;
 }
 
+/** A recorded value printed in full (a long float or a JSON setting list) for a table cell. Long
+ * decimals are grouped in threes with thin spaces and a list may break after each comma or JSON key, so a
+ * narrow stacked cell wraps between groups or settings instead of splitting a digit run or a word. */
+export function longValue(value) {
+  const text = String(value).replace(/\.(\d{7,})/g, (match, digits) => '.' + digits.replace(/(\d{3})(?=\d)/g, '$1\u2009'));
+  if (!text.includes(',')) return text;
+  return text.split(/(?<=,)|(?<=":)/).flatMap((part, i) => (i ? [<wbr key={i} />, part] : [part]));
+}
+
 export function multilabelNumber(value, digits = 6) {
   if (value === null || value === undefined) return 'unsupported';
   if (!Number.isFinite(value)) return String(value);
@@ -239,7 +248,9 @@ function planLayout(measure, width, height, columnPx, rootPx, hints = [], bands 
     const remaining = Math.ceil((right - position) / limit);
     const ideal = position + (right - position) / remaining;
     const high = position + limit;
-    const hinted = hints.filter(hint => hint > position + 24 && hint <= high);
+    // A hinted cut is skipped when the current text (a live readout can grow) runs across it.
+    const hinted = hints.filter(hint => hint > position + 24 && hint <= high &&
+      !items.some(item => item.tag === 'text' && item.x0 - 2 < hint && item.x1 + 2 > hint));
     let cut = hinted.length ? Math.max(...hinted) : undefined;
     for (const merged of cut === undefined ? passes : []) {
       cut = findCut(merged, position + limit * .2, high, ideal) ?? findCut(merged, position + 24, high, ideal);

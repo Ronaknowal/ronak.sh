@@ -1,0 +1,506 @@
+{
+ "font32": {
+  "390": {
+   "prose": 23.04,
+   "page": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [
+     "ingest_and_update.py.stdout.txt",
+     "permission_filter.py.stdout.txt",
+     "freshness_clocks.py.stdout.txt",
+     "audit_fixture.py.stdout.txt",
+     "library_bridge.py.stdout.txt"
+    ],
+    "words": [],
+    "selects": []
+   },
+   "figures": {
+    "opening": {
+     "min": 30.4,
+     "minText": "Sam, an engineer",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "lineage-map": {
+     "min": 12.63869680851064,
+     "minText": "staff, contractors",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "version-diff": {
+     "min": 12.63888888888889,
+     "minText": "f98d1a\u00e2\u20ac\u00a6",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "filter-placement": {
+     "min": 13.610904255319149,
+     "minText": "question",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    }
+   },
+   "labs": {
+    "lineage": {
+     "min": 25.024,
+     "minText": "read by contractors, staff",
+     "minState": "0|reconcile",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 9,
+     "readoutCount": 6
+    },
+    "permission": {
+     "min": 25.9072,
+     "minText": "0.608 \u00c2\u00b7 not readable by dana \u00c2\u00b7",
+     "minState": "q3|dana|A: filter first|1",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 225,
+     "readoutCount": 87
+    },
+    "freshness": {
+     "min": 13.610624999999999,
+     "minText": "document",
+     "minState": "expi|S1|T0",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 432,
+     "readoutCount": 99
+    }
+   },
+   "pageAfter": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [
+     "ingest_and_update.py.stdout.txt",
+     "permission_filter.py.stdout.txt",
+     "freshness_clocks.py.stdout.txt",
+     "audit_fixture.py.stdout.txt",
+     "library_bridge.py.stdout.txt"
+    ],
+    "words": [],
+    "selects": []
+   },
+   "errors": []
+  },
+  "768": {
+   "prose": 23.04,
+   "page": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [],
+    "words": [],
+    "selects": []
+   },
+   "figures": {
+    "opening": {
+     "min": 30.4,
+     "minText": "Sam, an engineer",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "lineage-map": {
+     "min": 12.480096726190476,
+     "minText": "staff, contractors",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "version-diff": {
+     "min": 12.479876893939394,
+     "minText": "f98d1a081d",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "filter-placement": {
+     "min": 13.440257352941176,
+     "minText": "question",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    }
+   },
+   "labs": {
+    "lineage": {
+     "min": 25.024,
+     "minText": "read by contractors, staff",
+     "minState": "0|reconcile",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 9,
+     "readoutCount": 6
+    },
+    "permission": {
+     "min": 25.9072,
+     "minText": "0.608 \u00c2\u00b7 not readable by dana \u00c2\u00b7",
+     "minState": "q3|dana|A: filter first|1",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 225,
+     "readoutCount": 87
+    },
+    "freshness": {
+     "min": 13.439809782608696,
+     "minText": "document",
+     "minState": "expi|S1|T0",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 432,
+     "readoutCount": 99
+    }
+   },
+   "pageAfter": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [],
+    "words": [],
+    "selects": []
+   },
+   "errors": []
+  },
+  "1280": {
+   "prose": 23.04,
+   "page": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [],
+    "words": [],
+    "selects": []
+   },
+   "figures": {
+    "opening": {
+     "min": 30.4,
+     "minText": "Sam, an engineer",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "lineage-map": {
+     "min": 13.722061011904762,
+     "minText": "staff, contractors",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "version-diff": {
+     "min": 13.722017045454544,
+     "minText": "f98d1a081d",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "filter-placement": {
+     "min": 14.77720588235294,
+     "minText": "question",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    }
+   },
+   "labs": {
+    "lineage": {
+     "min": 25.024,
+     "minText": "read by contractors, staff",
+     "minState": "0|reconcile",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 9,
+     "readoutCount": 6
+    },
+    "permission": {
+     "min": 25.9072,
+     "minText": "0.608 \u00c2\u00b7 not readable by dana \u00c2\u00b7",
+     "minState": "q3|dana|A: filter first|1",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 225,
+     "readoutCount": 87
+    },
+    "freshness": {
+     "min": 14.77703804347826,
+     "minText": "document",
+     "minState": "expi|S1|T0",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 432,
+     "readoutCount": 99
+    }
+   },
+   "pageAfter": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [],
+    "words": [],
+    "selects": []
+   },
+   "errors": []
+  }
+ },
+ "font16": {
+  "390": {
+   "prose": 11.52,
+   "page": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [],
+    "words": [],
+    "selects": []
+   },
+   "figures": {
+    "opening": {
+     "min": 15.2,
+     "minText": "Sam, an engineer",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "lineage-map": {
+     "min": 12.63869680851064,
+     "minText": "staff, contractors",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "version-diff": {
+     "min": 12.63888888888889,
+     "minText": "f98d1a\u00e2\u20ac\u00a6",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "filter-placement": {
+     "min": 13.610904255319149,
+     "minText": "question",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    }
+   },
+   "labs": {
+    "lineage": {
+     "min": 12.512,
+     "minText": "read by contractors, staff",
+     "minState": "0|reconcile",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 9,
+     "readoutCount": 6
+    },
+    "permission": {
+     "min": 12.9536,
+     "minText": "0.608 \u00c2\u00b7 not readable by dana \u00c2\u00b7",
+     "minState": "q3|dana|A: filter first|1",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 225,
+     "readoutCount": 87
+    },
+    "freshness": {
+     "min": 13.610624999999999,
+     "minText": "document",
+     "minState": "expi|S1|T0",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 432,
+     "readoutCount": 99
+    }
+   },
+   "pageAfter": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [],
+    "words": [],
+    "selects": []
+   },
+   "errors": []
+  },
+  "1280": {
+   "prose": 11.52,
+   "page": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [],
+    "words": [],
+    "selects": []
+   },
+   "figures": {
+    "opening": {
+     "min": 15.2,
+     "minText": "Sam, an engineer",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "lineage-map": {
+     "min": 13,
+     "minText": "staff, contractors",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "version-diff": {
+     "min": 13,
+     "minText": "f98d1a081d",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    },
+    "filter-placement": {
+     "min": 14,
+     "minText": "question",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": []
+    }
+   },
+   "labs": {
+    "lineage": {
+     "min": 12.512,
+     "minText": "read by contractors, staff",
+     "minState": "0|reconcile",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 9,
+     "readoutCount": 6
+    },
+    "permission": {
+     "min": 12.9536,
+     "minText": "0.608 \u00c2\u00b7 not readable by dana \u00c2\u00b7",
+     "minState": "q3|dana|A: filter first|1",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 225,
+     "readoutCount": 87
+    },
+    "freshness": {
+     "min": 14,
+     "minText": "document",
+     "minState": "expi|S1|T0",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 432,
+     "readoutCount": 99
+    }
+   },
+   "pageAfter": {
+    "overflow": [],
+    "tex": [],
+    "math": [],
+    "mono": [],
+    "breaks": [],
+    "words": [],
+    "selects": []
+   },
+   "errors": []
+  }
+ },
+ "font32_390_full_freshness_sweep_round0": {
+  "390": {
+   "labs": {
+    "freshness": {
+     "min": 13.610624999999999,
+     "minText": "document",
+     "minState": "expi|S1|T0",
+     "overlaps": [],
+     "strokes": [],
+     "outside": [],
+     "words": [],
+     "readouts": [],
+     "states": 2352,
+     "readoutCount": 480
+    }
+   }
+  }
+ }
+}

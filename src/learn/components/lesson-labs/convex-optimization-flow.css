@@ -1,4 +1,4 @@
-.convex-optimization-lesson { overflow-wrap:anywhere; }
+.convex-optimization-lesson { overflow-wrap:break-word; word-break:normal; }
 .convex-optimization-lesson .cvx-figure { margin:1.8rem 0; }
 .convex-optimization-lesson .cvx-title { font-size:1rem; font-weight:500; margin-bottom:.65rem; color:#dedee3; }
 .convex-optimization-lesson .cvx-scroll { overflow:auto; max-width:100%; min-width:0; margin:.7rem 0; scrollbar-gutter:stable; }
@@ -6,13 +6,14 @@
 .convex-optimization-lesson .cvx-scroll svg { display:block; width:var(--cvx-width); min-width:var(--cvx-width); height:auto; overflow:visible; }
 .convex-optimization-lesson .cvx-fit { overflow:visible; }
 .convex-optimization-lesson .cvx-fit svg { width:100%; min-width:0; max-width:var(--cvx-width); }
-.convex-optimization-lesson .cvx-scroll svg text { font-family:inherit; font-size:15px; fill:#dce1e9; paint-order:stroke; stroke:#080808; stroke-width:3px; stroke-linejoin:round; }
+.convex-optimization-lesson .cvx-scroll svg text { font-family:inherit; font-size:calc(15px * var(--cvx-k, 1)); fill:#dce1e9; paint-order:stroke; stroke:#080808; stroke-width:3px; stroke-linejoin:round; }
 .convex-optimization-lesson .cvx-axis { stroke:#7a8493; stroke-width:1; fill:none; }
 .convex-optimization-lesson .cvx-grid { stroke:#586375; stroke-width:1; fill:none; opacity:.35; }
 .convex-optimization-lesson .cvx-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,36rem),1fr)); gap:1.3rem; }
 .convex-optimization-lesson .cvx-pair > * { min-width:0; }
 .convex-optimization-lesson .cvx-legend { display:flex; flex-wrap:wrap; gap:.5rem 1rem; color:#bfc6d0; font-size:.9rem; line-height:1.6; }
-.convex-optimization-lesson .cvx-legend span::before { content:''; display:inline-block; width:1.1rem; border-top:2px solid var(--cvx-ink); margin-right:.4rem; vertical-align:middle; }
+.convex-optimization-lesson .cvx-legend span::before { content:''; display:inline-block; width:1.1rem; border-top:2px var(--cvx-dash, solid) var(--cvx-ink); margin-right:.4rem; vertical-align:middle; }
+.convex-optimization-lesson .cvx-names span::before { display:none; }
 .convex-optimization-lesson .cvx-table { border-collapse:collapse; min-width:max-content; font-variant-numeric:tabular-nums; font-size:.95rem; }
 .convex-optimization-lesson .cvx-table caption { text-align:left; padding:.5rem 0; color:#bdc5d0; }
 .convex-optimization-lesson .cvx-table :is(th,td) { padding:.6rem .85rem; border-bottom:1px solid #30343b; text-align:left; white-space:nowrap; }
@@ -27,3 +28,13 @@
 
 .convex-optimization-lesson .cvx-recorded-table { max-height:24rem; }
 .convex-optimization-lesson .cvx-lab-tables { margin-top:1rem; }
+
+/* Matrix drawings that cannot fit a narrow column become one card per row (Matrix in ConvexOptimizationDrawings). */
+.convex-optimization-lesson .cvx-matrix-cards { display:grid; gap:.7rem; margin:.7rem 0; font-variant-numeric:tabular-nums; }
+.convex-optimization-lesson .cvx-matrix-cards section { border-left:2px solid #536071; padding:.2rem 0 .2rem .8rem; }
+.convex-optimization-lesson .cvx-matrix-name { margin:0 0 .2rem; color:#e5bb69; font-weight:500; }
+.convex-optimization-lesson .cvx-matrix-cards dl { margin:0; display:grid; gap:.15rem; }
+.convex-optimization-lesson .cvx-matrix-cards dl > div { display:flex; flex-wrap:wrap; gap:0 .6rem; line-height:1.6; }
+.convex-optimization-lesson .cvx-matrix-cards dt { color:#bdc5d0; }
+.convex-optimization-lesson .cvx-matrix-cards dt::after { content:':'; }
+.convex-optimization-lesson .cvx-matrix-cards dd { margin:0; min-width:0; }

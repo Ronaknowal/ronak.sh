@@ -37,10 +37,10 @@ function PlotAndLeaves({
       fill="none"
     />
     <text x={x + 23} y={y + 54} textAnchor="end">
-      {number(upper)}
+      {/* Axis ends are rounded to three decimals so the label stays inside its band. */number(upper, 3)}
     </text>
     <text x={x + 23} y={y + 205} textAnchor="end">
-      {number(lower)}
+      {number(lower, 3)}
     </text>
     {[.5, 1.5, 2.5].map(threshold => <g key={threshold}>
       <path

@@ -20,3 +20,5 @@
 .duality-matrix td[data-sign=negative]{outline:2px dashed #bbb;outline-offset:-6px}
 /* Narrow-viewport containment */
 .duality-reading div:has(> .duality-matrix) { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+/* Labels drawn over dense level curves keep a dark halo so no curve runs through their letters. */
+.duality-halo text { paint-order: stroke; stroke: #0a0a0a; stroke-width: 5px; stroke-linejoin: round; }

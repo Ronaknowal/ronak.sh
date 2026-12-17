@@ -1,0 +1,9 @@
+{"chunk_id": "al01#0", "record_id": "al01", "source_id": "gutenberg-alice", "text": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice"}
+{"chunk_id": "al01#1", "record_id": "al01", "source_id": "gutenberg-alice", "text": "she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use"}
+{"chunk_id": "al01#2", "record_id": "al01", "source_id": "gutenberg-alice", "text": "of a book,” thought Alice “without pictures or conversations?”"}
+{"chunk_id": "rq02#0", "record_id": "rq02", "source_id": "requests-docs", "text": "This module provides the capabilities for the Requests hooks system. Available hooks: ``response``: The response generated from a Request."}
+{"chunk_id": "at01#0", "record_id": "at01", "source_id": "attrs-docs", "text": "Classes Without Boilerplate"}
+{"chunk_id": "at03#0", "record_id": "at03", "source_id": "attrs-docs", "text": "Commonly useful filters for `attrs.asdict` and `attrs.astuple`."}
+{"chunk_id": "id02#0", "record_id": "id02", "source_id": "idna-docs", "text": "Exception when bidirectional requirements are not satisfied"}
+{"chunk_id": "f04#0", "record_id": "f04", "source_id": "lantern-forum", "text": "Quiz night question that stumped our table: which Python library function returns the installation location of the cacert.pem certificate bundle? The answer card said"}
+{"chunk_id": "f04#1", "record_id": "f04", "source_id": "lantern-forum", "text": "certifi.where() and nobody believed it."}

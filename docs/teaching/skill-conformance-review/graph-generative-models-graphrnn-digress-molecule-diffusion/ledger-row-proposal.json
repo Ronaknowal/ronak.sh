@@ -1,0 +1,42 @@
+{
+  "topicId": "graph-generative-models-graphrnn-digress-molecule-diffusion",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/graph-generative-models-graphrnn-digress-molecule-diffusion/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T07:38:37.513301+00:00",
+      "manuscript": "src/learn/data/topics/graph-generative-models.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/graphgen-reading-flow/GgFigures.jsx",
+      "files": {
+        "src/learn/data/topics/graph-generative-models.jsx": "675ce446e951bba75b6a819c5f7f186f6034f99c841cbfa24b0ce83094222f98",
+        "src/learn/components/lesson-labs/graphgen-reading-flow/GgShared.jsx": "1e9ea463411c22a29fec7c6c672c208819df32663c326bbf63151ee6b4419bda",
+        "src/learn/components/lesson-labs/graphgen-reading-flow/GgMolecule.jsx": "a55db0bef8be26801933938977c842e76c5f5315f79e652c93a777856b0ae459",
+        "src/learn/components/lesson-labs/graphgen-reading-flow/GgFigures.jsx": "abdf5101d4b53a00dadf67567fb7bf48d1d4c33b83e2690ead2f48d15563f252",
+        "src/learn/components/lesson-labs/graphgen-reading-flow/GgLabs.jsx": "a134636daa5d9b2079d8579ba427ca2021fb534e534101cc95a9b0d1f5755389",
+        "src/learn/components/lesson-labs/graphgen-reading-flow/gg-reader.css": "6bd04886ac40f5f6fa92106b865c7ed1c9964fc360fc4ddb771afb9701be84ca",
+        "src/learn/data/graph-generation-models.js": "cb98d398ff7d2c7ff2a12f3508eecd07fd2d20fd81447cda50a103b96997518f",
+        "public/learn-code/graph-generative-models/README.md": "7fee5363b324f7fde4f2b3b574b81f245b41bb9d245b95f53c5ff5ac60951040",
+        "public/learn-code/graph-generative-models/data-provenance.md": "8793b27063e24c87ee9f9acb8d74b53d1e5739038f9e1a45f5c1e0704756276d",
+        "public/learn-code/graph-generative-models/graphgen_common.py": "6c3c4f4cc3870fb24a8205770348a680e5052f4ec52d79c4a9c3e17174d2d3ab",
+        "public/learn-code/graph-generative-models/toy_molecules.py": "0495c9152cbd9804ccec836b05253117a92d56199d0fb6ee3c09d0695129e81e",
+        "public/learn-code/graph-generative-models/toy-molecules.json": "51334b708e8dea9706a206d61fa7fdc04dbfea0046350bee5c55f68b7e47ade6",
+        "public/learn-code/graph-generative-models/graph_orderings.py": "2fdfefd7b4620dc13576cae071667e157826c155d63c538ed1d93ce6c37ac9cd",
+        "public/learn-code/graph-generative-models/graphrnn_rings.py": "714ddae5af1058cb0d193f1b90e51a6cf3608775d1d4ec25f1901439803c71b2",
+        "public/learn-code/graph-generative-models/graphrnn-samples.json": "c7f541216b6233ee53834847bbe28d4d7e75048568dfc702de5f214807b572c0",
+        "public/learn-code/graph-generative-models/digress_toy.py": "5b8b5d840fac3eba9640efa307840de879f63a30abe15393a025ecfcc15a307f",
+        "public/learn-code/graph-generative-models/digress-samples.json": "49cff2dea68e057e8ca04cfc53f2ed8f172b917a8253127d83b90582fb7f2734",
+        "public/learn-code/graph-generative-models/evaluate_molecules.py": "2b5e141ae162c5c421d79dee7bbf7e83b6e2ecdbadb4721fa2e1d38e7bd9dab0",
+        "public/learn-code/graph-generative-models/evaluation-results.json": "429d4be5c1ce6bfcfac0e3bcf57eb8720a40220fc3e7f0cdf4ca8eca4e02c087",
+        "public/learn-code/graph-generative-models/coordinates_edm.py": "4bc005c2c712063d5e4737685540f5341d09cc9e2f846a379cc3dd4f1de88231",
+        "public/learn-code/graph-generative-models/bond-rule-positions.json": "90dd553848b1854a63f0dcf1345e83b03ce0fb82958c929f417c24050b8b03a7",
+        "public/learn-code/graph-generative-models/rdkit_bridge.py": "4e49eafd76e12b38dfcaecab35e4efc31787fdee9bb0d8c975ca0a7843152461"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson against review.md (author record and checks); then close implementation."
+  }
+}

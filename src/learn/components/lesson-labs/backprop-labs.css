@@ -9,7 +9,7 @@
   color: var(--bp-paper);
 }
 .backprop-lesson p { overflow-wrap: break-word; }
-.backprop-lesson code:not(pre code) { overflow-wrap: anywhere; }
+.backprop-lesson code:not(pre code) { overflow-wrap: break-word; word-break: normal; }
 .backprop-lesson .katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
 .backprop-figure figcaption, .backprop-small { color: var(--bp-muted); line-height: 1.65; font-size: .9rem; }
 .backprop-figure h4 { color: var(--bp-paper); font-size: .95rem; margin: 1rem 0 .4rem; }
@@ -59,7 +59,7 @@
 .backprop-exact { margin: .6rem 0; }
 .backprop-exact > div { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: .6rem; padding: .3rem 0; border-bottom: 1px solid var(--bp-line); font-size: .85rem; line-height: 1.6; }
 .backprop-exact dt { color: var(--bp-muted); }
-.backprop-exact dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.backprop-exact dd { margin: 0; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
 .backprop-training-panel + .backprop-training-panel { margin-top: 1.4rem; }
 .backprop-lesson .lesson-exercise details, .backprop-lesson #backprop-code-route details { margin: .8rem 0; padding: .65rem .9rem; border: 1px solid #4a4438; border-radius: .2rem; }
 .backprop-lesson summary { cursor: pointer; color: var(--bp-amber); }

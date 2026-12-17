@@ -20,7 +20,9 @@
   background: #151412;
   color: #eed697;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
   font-size: .83rem;
   line-height: 1.9;
 }

@@ -35,32 +35,35 @@ export function Mosaic({joint,rowNames,colNames,colors=yColors,cellColor,cellTex
   const [ref,probe,{w,f}]=useBox();
   const total=joint.flat().reduce((a,b)=>a+b,0),pRow=joint.map(r=>r.reduce((a,b)=>a+b,0)/total);
   const pCol=joint[0].map((_,j)=>joint.reduce((s,r)=>s+r[j],0)/total);
-  const longest=Math.max(2,...(rowNames||joint.map((_,i)=>`${rowAxis}${i}`)).map(n=>String(n).length)),left=Math.max(4.4*f,longest*.5*f+1.1*f),top=profile?2.2*f:.4*f,avail=Math.max(0,w-left-.5*f),gapP=1.6*f,side=!profile||avail-gapP>=13*f,W=Math.max(7*f,Math.min(profile&&side?(avail-gapP)*.55:avail,maxRem*f)),P=!profile?0:side?Math.max(5*f,avail-gapP-W):Math.max(5*f,Math.min(avail,18*f)),H=Math.max(6*f,Math.min((profile?Math.max(W,12*f):W)*.72,15*f)),bottom=profile?2.4*f:.8*f;
+  const longest=Math.max(2,...(rowNames||joint.map((_,i)=>`${rowAxis}${i}`)).map(n=>String(n).length)),left=Math.max(3*f,longest*.5*f+1.1*f),top=profile?2.2*f:.4*f,avail=Math.max(0,w-left-.5*f),gapP=1.6*f,side=!profile||avail-gapP>=13*f,W=Math.max(Math.min(7*f,avail),Math.min(profile&&side?(avail-gapP)*.55:avail,maxRem*f)),P=!profile?0:side?Math.max(5*f,avail-gapP-W):Math.max(5*f,Math.min(avail,18*f)),H=Math.max(6*f,Math.min((profile?Math.max(W,12*f):W)*.72,15*f)),bottom=profile?2.4*f:.8*f;
   const px0=side?left+W+gapP:left,pdy=side?0:H+3.6*f,pScale=P/profileMax;
   let y=top;const rows=joint.map((r,i)=>{const h=pRow[i]*H,row={i,y,h,cells:[]};let x=left;r.forEach((v,j)=>{const cw=pRow[i]>0?(v/total)/pRow[i]*W:0;row.cells.push({j,x,cw,mass:v/total});x+=cw;});y+=h;return row;});
   const fill=(i,j)=>cellColor?cellColor(i,j):colors[j%colors.length];
   const textFor=(i,j,mass)=>cellText?cellText(i,j,mass):short(mass);
+  // A row name is drawn only where it clears the name above it; thin rows between named ones stay unlabelled.
+  let nameBottom=-Infinity;const showName=rows.map(r=>{if(r.h<=0)return false;const fz=r.h<1.1*f?.66*f:.82*f,y=r.y+r.h/2-(r.h>2*f?.15*f:-.3*f);if(y-.9*fz<nameBottom)return false;nameBottom=y+.35*fz;return true;});
   let cut=0;const cuts=pCol.slice(0,-1).map(p=>(cut+=p,left+cut*W));
   return <div ref={ref} className="ir-mosaic"><Probe probe={probe}/>
     <svg width={left+Math.max(W,profile&&!side?P:0)+(profile&&side?gapP+P:0)+.5*f} height={top+H+bottom+pdy} role="img" aria-label={label||`Joint law of ${rowAxis} and ${colAxis} drawn as areas`} style={{fontSize:.82*f}}>
       {profile&&<g>
-        <text x={left} y={1.2*f} fill="#aaa" fontSize={.74*f}>joint law: area = p(x,y)</text>
+        <text x={side?left:.2*f} y={1.2*f} fill="#aaa" fontSize={.74*f}>joint law: area = p(x,y)</text>
         <text x={px0} y={1.2*f+pdy} fill="#aaa" fontSize={.74*f}>{`width = H(${colAxis}|${rowAxis}=x)`}</text>
         {reference!==null&&<g><rect x={px0} y={top+pdy} width={reference*pScale} height={H} fill="none" stroke={ink.lavender} strokeWidth="1.6" strokeDasharray="5 4"/><text x={px0+reference*pScale} y={top+H+1.5*f+pdy} textAnchor="end" fill={ink.lavender} fontSize={.74*f}>{`H(${colAxis}) = ${short(reference)}`}</text></g>}
         {reference!==null&&rows.map(r=>r.h>0&&profile[r.i]!==null&&<rect key={'d'+r.i} x={px0+Math.min(profile[r.i],reference)*pScale} y={r.y+pdy} width={Math.abs(reference-profile[r.i])*pScale} height={r.h} fill={profile[r.i]<reference?ink.lavender:ink.coral} fillOpacity={profile[r.i]<reference?.45:.55}/>)}
         {rows.map(r=>r.h>0&&profile[r.i]!==null&&<g key={r.i}><rect x={px0} y={r.y+pdy} width={profile[r.i]*pScale} height={r.h} fill={ink.neutral} fillOpacity=".3" stroke={selectedRow===r.i?ink.amber:ink.neutral} strokeWidth={selectedRow===r.i?2.5:1.2}/>
           {r.h>1.35*f&&<text x={px0+.35*f} y={r.y+r.h/2+.3*f+pdy} fill={ink.neutral} fontSize={.74*f}>{short(profile[r.i])}</text>}</g>)}
-        <line x1={px0} x2={px0+P} y1={top+H+.3*f+pdy} y2={top+H+.3*f+pdy} stroke="#777"/>{(reference===null||reference*pScale>4.5*f)&&<text x={px0} y={top+H+1.5*f+pdy} fill="#aaa" fontSize={.72*f}>0</text>}
+        <line x1={px0} x2={px0+P} y1={top+H+.3*f+pdy} y2={top+H+.3*f+pdy} stroke="#777"/>{(reference===null||reference*pScale>(`H(${colAxis}) = ${short(reference)}`.length*.42+1.4)*f)&&<text x={px0} y={top+H+1.5*f+pdy} fill="#aaa" fontSize={.72*f}>0</text>}
       </g>}
       {rows.map(r=>r.h<=0?<g key={r.i}><line x1={left} x2={left+W} y1={r.y} y2={r.y} stroke="#777" strokeDasharray="2 3"/></g>:<g key={r.i}>
         {r.cells.map(c=>c.cw>0&&<g key={c.j}><rect x={c.x} y={r.y} width={c.cw} height={r.h} fill={fill(r.i,c.j)} fillOpacity=".86" stroke={PAGE} strokeWidth="1.5"/>
           </g>)}
-        <text x={left-.5*f} y={r.y+r.h/2-(r.h>2*f?.15*f:-.3*f)} textAnchor="end" fill={ink.neutral} fontSize={r.h<1.1*f?.66*f:undefined}>{rowNames?.[r.i]??`${rowAxis}${r.i}`}</text>
+        {showName[r.i]&&<text x={left-.5*f} y={r.y+r.h/2-(r.h>2*f?.15*f:-.3*f)} textAnchor="end" fill={ink.neutral} fontSize={r.h<1.1*f?.66*f:undefined}>{rowNames?.[r.i]??`${rowAxis}${r.i}`}</text>}
         {r.h>2*f&&<text x={left-.5*f} y={r.y+r.h/2+.95*f} textAnchor="end" fill="#aaa" fontSize={.72*f}>{short(pRow[r.i])}</text>}
       </g>)}
       {groups&&groups.map((g,k)=><rect key={k} x={g.x0*W+left} y={top+g.y0*H} width={(g.x1-g.x0)*W} height={(g.y1-g.y0)*H} fill="none" stroke={g.color||ink.neutral} strokeWidth="3" strokeDasharray={g.dashed?'6 4':undefined}/>)}
       {selectedRow!==null&&rows[selectedRow]?.h>0&&<rect x={left} y={rows[selectedRow].y} width={W} height={rows[selectedRow].h} fill="none" stroke={ink.amber} strokeWidth="3"/>}
-      {product&&cuts.map((x,k)=><g key={k}><line x1={x} x2={x} y1={top-.2*f} y2={top+H+.4*f} stroke={ink.neutral} strokeWidth="1.6" strokeDasharray="5 4"/></g>)}
+      {/* Independence cuts pause around any cell value they would cross. */}
+      {product&&cuts.map((x,k)=>{const stops=rows.flatMap(r=>r.h>1.35*f?r.cells.filter(c=>c.cw>2.6*f).map(c=>[c.x+.3*f,c.x+.6*f+String(textFor(r.i,c.j,c.mass)).length*.5*f,r.y+.25*f,r.y+1.55*f]):[]).filter(([p,q])=>x>p&&x<q).sort((p,q)=>p[2]-q[2]);let d='',at=top-.2*f;for(const [,,a,b] of stops){if(a>at)d+=`M${x} ${at}V${a}`;at=Math.max(at,b);}if(top+H+.4*f>at)d+=`M${x} ${at}V${top+H+.4*f}`;return <g key={k}><path d={d} fill="none" stroke={ink.neutral} strokeWidth="1.6" strokeDasharray="5 4"/></g>;})}
       {rows.map(r=>r.h>1.35*f&&r.cells.map(c=>c.cw>2.6*f&&<text key={`t${r.i}-${c.j}`} x={product?c.x+.45*f:c.x+c.cw/2} y={r.y+(product?1.25*f:r.h/2+.3*f)} textAnchor={product?'start':'middle'} fill="#111" fontWeight="600" stroke={fill(r.i,c.j)} strokeWidth={.3*f} paintOrder="stroke">{textFor(r.i,c.j,c.mass)}</text>))}
     </svg>
     {showKey&&<Key items={[...(colNames||joint[0].map((_,j)=>`${colAxis}${j}`)).map((n,j)=>[cellColor?yColors[j]:colors[j%colors.length],n]),...(product?[[ink.neutral,`dashed: where every row would split if ${rowAxis} and ${colAxis} were independent`,true]]:[])]}/>}
@@ -79,7 +82,8 @@ export function InfoBars({hx,hy,hxy,x='X',y='Y',unit='bits',maxValue}){
     {bar(1,0,hx,'#d8d8d2',`H(${x}) = ${short(hx)}`)}
     {bar(2,hxy-hy,hxy,'#9a9a94',`H(${y}) = ${short(hy)}`)}
     {parts.map(([a,b,c,t],k)=><g key={k}><rect x={X(a)} y={.5*f+3*row} width={Math.max(0,(b-a)*scale)} height={h} fill={c} fillOpacity={k===1?.75:.16} stroke={c} strokeWidth="1.4"/>{fits(a,b,t)&&<text x={X(a)+.4*f} y={.5*f+3*row+.95*f} fill={k===1?'#111':ink.neutral} fontWeight={k===1?600:400}>{t}</text>}</g>)}
-    {[hxy-hy,hx].map((v,k)=><line key={k} x1={X(v)} x2={X(v)} y1={.3*f+row} y2={.5*f+3*row+h} stroke={ink.lavender} strokeDasharray="3 3"/>)}
+    {/* The overlap guides pause where a bar label sits on their line. */}
+    {[hxy-hy,hx].map((v,k)=>{const x0=X(v),hit=(r,a,t)=>fits(a,r===1?hx:hxy,t)&&x0>X(a)+.2*f&&x0<X(a)+.6*f+t.length*.5*f;let d='',at=.3*f+row;[[1,0,`H(${x}) = ${short(hx)}`],[2,hxy-hy,`H(${y}) = ${short(hy)}`]].forEach(([r,a,t])=>{if(hit(r,a,t)){const y0=.5*f+r*row;if(y0>at)d+=`M${x0} ${at}V${y0}`;at=y0+h;}});d+=`M${x0} ${at}V${.5*f+3*row+h}`;return <path key={k} d={d} fill="none" stroke={ink.lavender} strokeDasharray="3 3"/>;})}
     <text x={X(0)} y={.5*f+4*row+.9*f} fill="#aaa" fontSize={.72*f}>0</text><text x={X(maxValue||hxy)} y={.5*f+4*row+.9*f} textAnchor="end" fill="#aaa" fontSize={.72*f}>{short(maxValue||hxy)} {unit}</text>
   </svg><Key items={parts.map(([a,b,c,t])=>[c,`${t} = ${short(b-a)} ${unit}`])}/></div>;
 }
@@ -105,17 +109,27 @@ export function Stacks({rows,max,unit='bits',low=0,label,keyItems,refs=[],ticks}
     const lines=[[]];let used=0;const cw=.44*f,room=Math.max(8*f,w-left-.4*f);
     notes.forEach((n,k)=>{(k?['·',...n.text.split(' ')]:n.text.split(' ')).forEach(word=>{const need=(word.length+1)*cw;if(used+need>room&&lines[lines.length-1].length){lines.push([]);used=0;}lines[lines.length-1].push({...n,text:word});used+=need;});});
     return {segs,notes,lines:notes.length?lines:[],total};});
-  let cursor=0;const layout=rows.map((r,i)=>{const top=cursor,y0=top+(stacked?1.35*f:.4*f),ny=y0+h+.95*f;cursor=y0+h+plan[i].lines.length*1.15*f+(plan[i].lines.length?.1*f:0)+(stacked?.75*f:.6*f);return {top,y0,ny};});
+  // A stacked row name longer than the drawing wraps onto several lines above its bar.
+  const nameLines=rows.map(r=>{if(!stacked)return [r.name];const room=Math.max(6,Math.floor((w-left-.4*f)/(.5*f))),out=[''];r.name.split(' ').forEach(word=>{const k=out.length-1;if(out[k]&&out[k].length+1+word.length>room)out.push(word);else out[k]+=(out[k]?' ':'')+word;});return out;});
+  let cursor=0;const layout=rows.map((r,i)=>{const top=cursor,y0=top+(stacked?(.2+1.15*nameLines[i].length)*f:.4*f),ny=y0+h+.95*f;cursor=y0+h+plan[i].lines.length*1.15*f+(plan[i].lines.length?.1*f:0)+(stacked?.75*f:.6*f);return {top,y0,ny};});
   const tickY=cursor+(refs.length?1.5:1.1)*f,height=tickY+.5*f,tickValues=[];
   (ticks||[low,max]).forEach(v=>{const prev=tickValues[tickValues.length-1];if(prev===undefined||X(v)-X(prev)>=2.4*f)tickValues.push(v);});
   // The last tick carries the unit and is end-anchored; drop middle ticks it would cover.
   const tickW=t=>String(t).length*.42*f,lastText=v=>`${short(v)}${unit?` ${unit}`:''}`;
   while(tickValues.length>2){const v=tickValues[tickValues.length-1],p=tickValues[tickValues.length-2];if(X(v)-tickW(lastText(v))>=X(p)+tickW(short(p))/2+.4*f)break;tickValues.splice(tickValues.length-2,1);}
+  // Zero and reference guides pause wherever they would cross a row name, a value, a total or a note line.
+  const textBoxes=layout.flatMap(({y0,ny},i)=>{const {segs,lines,total}=plan[i],row=[y0+.1*f,y0+h-.05*f],out=[];
+    out.push(stacked?[left,left+Math.max(...nameLines[i].map(tw)),y0-.2*f-1.15*f*nameLines[i].length,y0-.15*f]:[left-.5*f-tw(rows[i].name),left-.5*f,y0+.1*f,y0+h]);
+    segs.forEach(g=>{if(g.fits){const x0=X(Math.min(g.a,g.b))+.35*f;out.push([x0,x0+tw(g.txt),...row]);}if(g.out)out.push(g.out.anchor==='start'?[g.out.x,g.out.x+tw(g.txt),...row]:[g.out.x-tw(g.txt),g.out.x,...row]);});
+    if(total)out.push(total.anchor==='start'?[total.x,total.x+tw(rows[i].total),...row]:[total.x-tw(rows[i].total),total.x,...row]);
+    lines.forEach((line,j)=>out.push([left,left+line.reduce((t,n)=>t+(n.text.length+1)*.44*f,0),ny+j*1.15*f-.8*f,ny+j*1.15*f+.25*f]));
+    return out;});
+  const guide=x=>{let d='',at=0;for(const [,,a,b] of textBoxes.filter(([p,q])=>x>p-3&&x<q+3).sort((p,q)=>p[2]-q[2])){if(a>at)d+=`M${x} ${at}V${a}`;at=Math.max(at,b);}if(cursor>at)d+=`M${x} ${at}V${cursor}`;return d;};
   return <div ref={ref} className="ir-stacks"><Probe probe={probe}/><svg width="100%" height={height} role="img" aria-label={label||rows.map(r=>`${r.name}: ${r.segments.map(s=>`${s.label} ${short(s.value)}`).join(', ')}`).join('; ')} style={{fontSize:.8*f}}>
-    {low<0&&<line x1={X(0)} x2={X(0)} y1={0} y2={cursor} stroke="#777" strokeDasharray="2 3"/>}
-    {refs.map((r,k)=><g key={'r'+k}><line x1={X(r.value)} x2={X(r.value)} y1={0} y2={cursor} stroke={ink.neutral} strokeDasharray="5 4"/><text x={X(r.value)+.3*f} y={cursor+.2*f} fill={ink.neutral} fontSize={.72*f}>{r.label}</text></g>)}
+    {low<0&&<path d={guide(X(0))} fill="none" stroke="#777" strokeDasharray="2 3"/>}
+    {refs.map((r,k)=><g key={'r'+k}><path d={guide(X(r.value))} fill="none" stroke={ink.neutral} strokeDasharray="5 4"/><text x={X(r.value)+.3*f} y={cursor+.2*f} fill={ink.neutral} fontSize={.72*f}>{r.label}</text></g>)}
     {rows.map((r,i)=>{const {y0,ny}=layout[i],{segs,lines,total}=plan[i];return <g key={i}>
-      <text x={stacked?left:left-.5*f} y={stacked?y0-.4*f:y0+.95*f} textAnchor={stacked?'start':'end'} fill={ink.neutral}>{r.name}</text>
+      <text x={stacked?left:left-.5*f} y={stacked?y0-.4*f-(nameLines[i].length-1)*1.15*f:y0+.95*f} textAnchor={stacked?'start':'end'} fill={ink.neutral}>{nameLines[i].map((line,j)=><tspan key={j} x={stacked?left:left-.5*f} dy={j?1.15*f:0}>{line}</tspan>)}</text>
       {segs.map(({s,a,b,txt,fits,out,zero},k)=>{
         if(zero)return <line key={k} x1={X(a)} x2={X(a)} y1={y0-.15*f} y2={y0+h+.15*f} stroke={s.color} strokeWidth="2"/>;
         const x0=X(Math.min(a,b)),wd=Math.abs(b-a)*scale;
@@ -194,12 +208,27 @@ export function Graph({columns,edges,label,minColumnRem=8.5,arrows=true}){
     const p0=r.pts?null:toXY([forward?(vertical?a.b:a.r)+.35*f:(vertical?a.t:a.l)-.35*f,flow(a).vc]),p1=r.pts?null:toXY(r.end);
     const at=t=>r.pts?toXY(r.mid):[p0[0]+(p1[0]-p0[0])*t,p0[1]+(p1[1]-p0[1])*t];
     return {d,end:toXY(r.end),dir:r.dir?toXY(r.dir):vertical?[0,s]:[s,0],mid:at(e.t??.5),at,fixed:!!r.pts||e.t!==undefined};};
-  // Edge labels: start at the midpoint and slide along the edge until the
-  // label clears every label already placed (fans of edges cross mid-way).
-  const paths=edges.map(path),labelAt=[],labelBoxes=[];
+  // Edge labels sit beside their own edge, never on a stroke: try points along the
+  // edge (midpoint first), on either side, and keep the first box that clears every
+  // drawn edge, node and label already placed. If none clears, the label falls back
+  // to the edge itself, masked by its page-coloured halo.
+  // A label that still finds no clear place sits on its own edge, and every edge is drawn with a gap under it.
+  const paths=edges.map(path),labelAt=[],labelBoxes=[],inline=[];
+  const sample=d=>{const n=(d.match(/-?[\d.]+(?:e-?\d+)?/g)||[]).map(Number),pts=[];for(let k=0;k+1<n.length;k+=2)pts.push([n[k],n[k+1]]);
+    if(d.includes('C')&&pts.length===4){const [a,b,c,e]=pts;return Array.from({length:61},(_,j)=>{const t=j/60,k=1-t;return [k*k*k*a[0]+3*k*k*t*b[0]+3*k*t*t*c[0]+t*t*t*e[0],k*k*k*a[1]+3*k*k*t*b[1]+3*k*t*t*c[1]+t*t*t*e[1]];});}
+    return pts.slice(1).flatMap((q,j)=>{const a=pts[j],len=Math.hypot(q[0]-a[0],q[1]-a[1]),m=Math.max(2,Math.ceil(len/3));return Array.from({length:m+1},(_,k)=>[a[0]+(q[0]-a[0])*k/m,a[1]+(q[1]-a[1])*k/m]);});};
+  const strokes=paths.flatMap(p=>p?sample(p.d):[]),nodeBoxes=Object.values(anchors).map(r=>({x0:r.l,x1:r.r,y0:r.t,y1:r.b}));
+  const hits=(box,list)=>list.some(b=>b.x0<box.x1&&box.x0<b.x1&&b.y0<box.y1&&box.y0<b.y1);
+  const gapped=(pts,list)=>{let d='',pen=false;for(const [x,y] of pts){const inside=list.some(b=>x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1);if(inside){pen=false;continue;}d+=(pen?'L':'M')+x+' '+y;pen=true;}return d;};
   edges.forEach((e,i)=>{const p=paths[i];if(!p||e.label===undefined)return;const w=chars(e.label)*.45*f+.3*f,h=.9*f;
-    const options=p.fixed?[p.mid]:[.5,.32,.68,.2,.8,.4,.6].map(p.at);
-    let best=options[0];for(const q of options){const box={x0:q[0]-w/2,x1:q[0]+w/2,y0:q[1]-h/2,y1:q[1]+h/2};if(!labelBoxes.some(b=>b.x0<box.x1&&box.x0<b.x1&&b.y0<box.y1&&box.y0<b.y1)){best=q;break;}}
+    const ts=[.5,.32,.68,.2,.8,.4,.6,.12,.88],own=sample(p.d),along=t=>p.fixed?own[Math.round(t*(own.length-1))]:p.at(t);
+    const near=q=>own.reduce((b,s,j)=>Math.hypot(s[0]-q[0],s[1]-q[1])<Math.hypot(own[b][0]-q[0],own[b][1]-q[1])?j:b,0);
+    const candidates=ts.flatMap(t=>{const q=along(t),j=near(q),a=own[Math.max(0,j-2)],b=own[Math.min(own.length-1,j+2)],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,s=own[j];
+      // Offset so the nearest box edge clears the stroke by .3 of the label size.
+      const off=Math.abs(nx)*(w/2)+Math.abs(ny)*(h/2)+.3*f;return [0,.6*f,1.3*f].flatMap(more=>[[s[0]+nx*(off+more),s[1]+ny*(off+more)],[s[0]-nx*(off+more),s[1]-ny*(off+more)]]);});
+    const fits=q=>{const box={x0:q[0]-w/2,x1:q[0]+w/2,y0:q[1]-h/2,y1:q[1]+h/2};return box.x0>=0&&box.x1<=layout.w&&box.y0>=0&&box.y1<=layout.h&&!hits(box,labelBoxes)&&!hits(box,nodeBoxes)&&!strokes.some(([x,y])=>x>box.x0-2&&x<box.x1+2&&y>box.y0-2&&y<box.y1+2);};
+    let best=candidates.find(fits);
+    if(!best){const inside=q=>[Math.min(Math.max(q[0],w/2),layout.w-w/2),Math.min(Math.max(q[1],h/2),layout.h-h/2)],options=ts.map(t=>inside(along(t)));best=options.find(q=>!hits({x0:q[0]-w/2,x1:q[0]+w/2,y0:q[1]-h/2,y1:q[1]+h/2},labelBoxes))||options[0];inline[i]={x0:best[0]-w/2-.15*f,x1:best[0]+w/2+.15*f,y0:best[1]-h/2-.1*f,y1:best[1]+h/2+.1*f};}
     labelBoxes.push({x0:best[0]-w/2,x1:best[0]+w/2,y0:best[1]-h/2,y1:best[1]+h/2});labelAt[i]=best;});
   return <div ref={outer} className={'ir-graph-scroll'+(overflow?' ir-graph-overflow':'')} role={overflow?'region':undefined} tabIndex={overflow?0:undefined} aria-label={overflow?`${label}; scroll horizontally to see the whole graph`:undefined}>
     {overflow&&<p className="ir-scroll-cue">Scroll sideways to see the whole graph.</p>}
@@ -207,7 +236,7 @@ export function Graph({columns,edges,label,minColumnRem=8.5,arrows=true}){
     <Probe probe={probe}/>
     <svg className="ir-graph-edges" width={layout.w} height={layout.h} aria-hidden="true" style={{fontSize:.78*f}}>
       {edges.map((e,i)=>{const p=paths[i];if(!p)return null;const c=e.color||ink.neutral,[x,y]=p.end,[dx,dy]=p.dir,s=.38*f;return <g key={i}>
-        <path d={p.d} data-from={e.from} data-to={e.to} fill="none" stroke={c} strokeWidth={e.weight?1.2+3*e.weight:2} strokeDasharray={e.dashed?'5 4':undefined} strokeOpacity=".9"/>
+        <path d={(()=>{const list=inline.filter(Boolean),pts=sample(p.d);return list.length&&pts.some(([x,y])=>list.some(b=>x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1))?gapped(pts,list):p.d;})()} data-from={e.from} data-to={e.to} fill="none" stroke={c} strokeWidth={e.weight?1.2+3*e.weight:2} strokeDasharray={e.dashed?'5 4':undefined} strokeOpacity=".9"/>
         {arrows&&<path d={`M${x-dx*s-dy*s*.6} ${y-dy*s-dx*s*.6}L${x} ${y}L${x-dx*s+dy*s*.6} ${y-dy*s+dx*s*.6}`} fill="none" stroke={c} strokeWidth="1.8"/>}
         {e.label!==undefined&&<text x={labelAt[i][0]} y={labelAt[i][1]+.3*f} textAnchor="middle" fill={c} stroke={PAGE} strokeWidth={.35*f} paintOrder="stroke" fontWeight="600">{e.label}</text>}
       </g>;})}
@@ -232,11 +261,14 @@ export function CellGrid({name,rows,cols,values,rowAxis,colAxis,highlight=[],col
 export function SlabStack({name,rows,cols,slabs,values,rowAxis,colAxis,slabAxis,slabNames}){
   const [ref,probe,{w,f}]=useBox(),cell=Math.min(2.5*f,Math.max(1.7*f,(w-6*f)/Math.max(cols,1))),dx=1.3*f,dy=1.1*f,left=2.4*f,top=.6*f+dy*(slabs-1);
   const width=left+cols*cell+dx*(slabs-1)+.6*f,height=top+rows*cell+1.6*f;
+  const slabBox=k=>({x0:left+k*dx,x1:left+k*dx+cols*cell,y0:top-k*dy,y1:top-k*dy+rows*cell});
+  const visibleEdges=(x,y,k)=>{const cover=Array.from({length:k},(_,n)=>slabBox(n)),run=(fixed,a,b,horizontal)=>{let parts=[[a,b]];for(const c of cover){const inside=horizontal?fixed>c.y0&&fixed<c.y1:fixed>c.x0&&fixed<c.x1;if(!inside)continue;const [lo,hi]=horizontal?[c.x0,c.x1]:[c.y0,c.y1];parts=parts.flatMap(([p,q])=>[[p,Math.min(q,lo)],[Math.max(p,hi),q]]).filter(([p,q])=>q-p>.5);}return parts.map(([p,q])=>horizontal?`M${p} ${fixed}H${q}`:`M${fixed} ${p}V${q}`).join('');};return run(y,x,x+cell,true)+run(y+cell,x,x+cell,true)+run(x,y,y+cell,false)+run(x+cell,y,y+cell,false);};
   return <div ref={ref} className="ir-cellgrid"><Probe probe={probe}/><p className="ir-grid-title">{name} [{rows}×{cols}×{slabs}]<br/><span>front: {slabNames?.[0]??`${slabAxis}0`} · behind: {slabNames?.slice(1).join(', ')??''}</span></p><svg width={width} height={height} role="img" aria-label={`${name}: ${rows} by ${cols} by ${slabs} array; axes ${rowAxis}, ${colAxis}, ${slabAxis}`} style={{fontSize:.74*f}}>
     <text x={.2*f} y={top+.9*f} fill="#aaa">{rowAxis}</text><text x={.2*f} y={top+1.9*f} fill="#aaa">↓</text>
     <text x={left} y={top+rows*cell+.0*f+.7*f} fill="#aaa" dy={.2*f}>{colAxis} →</text>
+    {/* A slab behind draws only the edges no nearer slab covers, so no hidden edge runs under a front value. */}
     {Array.from({length:slabs},(_,k)=>slabs-1-k).map(k=>{const ox=left+k*dx,oy=top-k*dy,front=k===0;return <g key={k}>
-      {Array.from({length:rows},(_,i)=>Array.from({length:cols},(_,j)=>{const v=values?.[k]?.[i]?.[j];return <g key={`${i}-${j}`}><rect x={ox+j*cell} y={oy+i*cell} width={cell} height={cell} fill={front?'#1c1c1c':'#141414'} stroke={front?'#8a8a85':'#5a5a56'}/>{front&&v!==undefined&&<text x={ox+j*cell+cell/2} y={oy+i*cell+cell/2+.28*f} textAnchor="middle" fill={ink.neutral}>{typeof v==='number'?cellNumber(v):v}</text>}</g>;}))}
+      {Array.from({length:rows},(_,i)=>Array.from({length:cols},(_,j)=>{const v=values?.[k]?.[i]?.[j];return <g key={`${i}-${j}`}>{front?<rect x={ox+j*cell} y={oy+i*cell} width={cell} height={cell} fill="#1c1c1c" stroke="#8a8a85"/>:<><rect x={ox+j*cell} y={oy+i*cell} width={cell} height={cell} fill="#141414"/><path d={visibleEdges(ox+j*cell,oy+i*cell,k)} fill="none" stroke="#5a5a56"/></>}{front&&v!==undefined&&<text x={ox+j*cell+cell/2} y={oy+i*cell+cell/2+.28*f} textAnchor="middle" fill={ink.neutral}>{typeof v==='number'?cellNumber(v):v}</text>}</g>;}))}
       </g>;})}
   </svg></div>;
 }

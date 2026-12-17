@@ -95,7 +95,7 @@ export function EvolutionFigure({ id }) {
     case 'N33': return <><CellBalance loads={[.5, .5, .5, .5]} left={0} right={0} /><p>Every amber shared face appears once with a minus sign in the left cell and once with a plus sign in the right cell. Summing removes internal terms; only the two outward boundaries and integrated source remain.</p></>;
     case 'N34': {
       const r = materialInterface();
-      return <><MaterialRod position={.5} conductivity={10} flux={r.flux} temperature={r.interfaceTemperature} resistances={r.resistances} /><Plot label="The continuous two-material temperature profile: steep in k₁=1, nearly flat in k₂=10" yLabel="Temperature" series={[{ label: 'Temperature with one common flux 20/11', color: colors.field, points: r.curve.map(p => [p.x, p.y]) }]} markers={[{ x: 0, y: 1, text: 'u=1', place: 'upright' }, { x: .5, y: r.interfaceTemperature, text: 'u=1/11', place: 'upright' }, { x: 1, y: 0, text: 'u=0', place: 'upleft' }]} xTicks={[0, .25, .5, .75, 1]} yDomain={[-.05, 1.2]} /></>;
+      return <><MaterialRod position={.5} conductivity={10} flux={r.flux} temperature={r.interfaceTemperature} resistances={r.resistances} /><Plot label="The continuous two-material temperature profile: steep in k₁=1, nearly flat in k₂=10" yLabel="Temperature" series={[{ label: 'Temperature with one common flux 20/11', color: colors.field, points: r.curve.map(p => [p.x, p.y]) }]} markers={[{ x: 0, y: 1, text: 'u=1', place: 'upright' }, { x: .5, y: r.interfaceTemperature, text: 'u=1/11', place: 'upright', dy: -24 }, { x: 1, y: 0, text: 'u=0', place: 'upleft', dy: -15 }]} xTicks={[0, .25, .5, .75, 1]} yDomain={[-.05, 1.2]} /></>;
     }
     case 'N36': {
       const r = neumannBalance();

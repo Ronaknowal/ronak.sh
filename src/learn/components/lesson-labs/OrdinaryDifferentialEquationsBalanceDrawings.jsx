@@ -112,7 +112,9 @@ function ThermalDrawing({ power, initial, time }) {
         { points: [[time - .3, selected.state - .3 * selected.derivative], [time + .3, selected.state + .3 * selected.derivative]], colour: colour.comparison },
         { points: [[time, selected.state]], dots: true, connect: false },
       ]}>
-      {({ x, y }) => <OdeLabel x={x(.2)} y={y(equilibrium) - 12} colour={colour.input}>equilibrium {f(equilibrium)} K</OdeLabel>}
+      {({ x, y }) => /* The history stays on its initial side of the equilibrium line, so the label goes on
+        the other side, clear of the curve, its tangent and the selected point. */ <OdeLabel x={x(.2)} y={initial >= equilibrium ? y(equilibrium) + 22 : y(equilibrium) - 12}
+        colour={colour.input}>equilibrium {f(equilibrium)} K</OdeLabel>}
     </OdePlot>
     <OdeTable label="One selected physical state and its accumulated change"
       columns={['Time (min)', 'Equilibrium (K)', 'x (K)', 'x′ (K/min)', 'x−x₀ (K)']}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { H3 } from '../../components/content/Headings.jsx';
+import { FileName } from '../../components/content/FileName.jsx';
 import { Prose } from '../../components/content/Prose.jsx';
 import { NeuralTable } from '../../components/lesson-labs/NeuralLessonElements.jsx';
 import { CodeBlock } from '../../components/content/Code.jsx';
@@ -304,7 +305,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n1" />
 
-<Prose>{"Complete file: "}<code>{"clustering_chunked_lloyd.py"}</code>{". Run with "}<code>{"python clustering_chunked_lloyd.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_chunked_lloyd.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_chunked_lloyd.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_chunked_lloyd.py" source="/learn-code/k-means-hierarchical-clustering/clustering_chunked_lloyd.py" language="python" title="Chunked weighted Lloyd with fresh returned labels and trace (§6)." />
 
@@ -338,7 +339,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n2" />
 
-<Prose>{"Complete file: "}<code>{"clustering_elkan.py"}</code>{". Run with "}<code>{"python clustering_elkan.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_elkan.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_elkan.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_elkan.py" source="/learn-code/k-means-hierarchical-clustering/clustering_elkan.py" language="python" title="Conservative length-bound Elkan assignment and complete updates (§6)." />
 
@@ -354,7 +355,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-o1" />
 
-<Prose>{"Complete file: "}<code>{"clustering_lloyd.py"}</code>{". Run with "}<code>{"python clustering_lloyd.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_lloyd.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_lloyd.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_lloyd.py" source="/learn-code/k-means-hierarchical-clustering/clustering_lloyd.py" language="python" title="Complete Lloyd loop with constructed blobs and duplicate/​budget cases (§6)." />
 
@@ -400,7 +401,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <Prose>{"The relevant KMeans settings have distinct jobs:"}</Prose>
 
-<NeuralTable caption={"7. Use and interpret a fitted library system"} headers={[<>{"Setting or operation"}</>,<>{"Meaning in the center fit"}</>]} rows={[[<>{""}<code>{"n_clusters=2"}</code>{""}</>,<>{"Request two representatives."}</>],[<>{""}<code>{"init=\"k-means++\""}</code>{""}</>,<>{"Use the tool's greedy D²-based initializer."}</>],[<>{""}<code>{"n_init=10"}</code>{""}</>,<>{"Run ten complete starts and retain the best training inertia."}</>],[<>{""}<code>{"random_state=0"}</code>{""}</>,<>{"Fix this source's pseudorandom input."}</>],[<>{""}<code>{"algorithm=\"lloyd\""}</code>{""}</>,<>{"Use the ordinary loop rather than the extra Elkan bound matrix."}</>],[<>{""}<code>{"max_iter"}</code>{" and "}<code>{"tol"}</code>{""}</>,<>{"Bound iterations and define the tool's convergence tolerance."}</>],[<>{""}<code>{"cluster_centers_"}</code>{""}</>,<>{"Store representatives in fitted feature coordinates."}</>],[<>{""}<code>{"labels_"}</code>{""}</>,<>{"Store the fitted training-row assignments."}</>],[<>{""}<code>{"inertia_"}</code>{""}</>,<>{"Sum assigned squared distances, with row masses if supplied."}</>],[<>{""}<code>{"predict(query_rows)"}</code>{""}</>,<>{"Assign future rows using the already fitted centers."}</>],[<>{""}<code>{"transform(query_rows)"}</code>{""}</>,<>{"Return ordinary lengths to every center."}</>]]} />
+<NeuralTable caption={"7. Use and interpret a fitted library system"} headers={[<>{"Setting or operation"}</>,<>{"Meaning in the center fit"}</>]} rows={[[<>{""}<code>{"n_clusters=2"}</code>{""}</>,<>{"Request two representatives."}</>],[<>{""}<code>{"init=\"k-means++\""}</code>{""}</>,<>{"Use the tool's greedy D²-based initializer."}</>],[<>{""}<code>{"n_init=10"}</code>{""}</>,<>{"Run ten complete starts and retain the best training inertia."}</>],[<>{""}<code>{"random_state=0"}</code>{""}</>,<>{"Fix this source's pseudorandom input."}</>],[<>{""}<code>{"algorithm=\"lloyd\""}</code>{""}</>,<>{"Use the ordinary loop rather than the extra Elkan bound matrix."}</>],[<>{""}<code>{"max_iter"}</code>{" and "}<code>{"tol"}</code>{""}</>,<>{"Bound iterations and define the tool's convergence tolerance."}</>],[<>{""}<code>{"cluster_centers_"}</code>{""}</>,<>{"Store representatives in fitted feature coordinates."}</>],[<>{""}<code>{"labels_"}</code>{""}</>,<>{"Store the fitted training-row assignments."}</>],[<>{""}<code>{"inertia_"}</code>{""}</>,<>{"Sum assigned squared distances, with row masses if supplied."}</>],[<>{""}<code>{"predict("}<wbr />{"query_rows)"}</code>{""}</>,<>{"Assign future rows using the already fitted centers."}</>],[<>{""}<code>{"transform("}<wbr />{"query_rows)"}</code>{""}</>,<>{"Return ordinary lengths to every center."}</>]]} />
 
 <Prose>{"The recorded run used scikit-learn 1.9.1 and the complete settings shown; its output belongs to that source. Explicit settings make a new comparison easier to interpret than relying on defaults that can vary by version. The later full source display sits after its sweep and MiniBatch operations have also been taught."}</Prose>
 
@@ -414,7 +415,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <Prose>{"This particular live projection uses saved original-unit center coordinates [2.0522,54.5918] and [4.2963,80.0805], rounded to four decimals, transformed by the saved scaler. It is therefore a "}<strong>{"rounded-center projection"}</strong>{". The unrounded fitted centers were not saved, so a query sufficiently close to a boundary can differ from an exact call to the fitted model's "}<code>{"predict"}</code>{". The saved training labels remain the labels of that fit. This distinction keeps the source of both kinds of displayed state visible."}</Prose>
 
-<Prose>{"An ordinary "}<code>{"Pipeline(StandardScaler(), KMeans(...))"}</code>{" retains the unrounded scaler and model together. Calling its "}<code>{"predict"}</code>{" transforms the query through the stored scaler, then assigns it. Calling its "}<code>{"transform"}</code>{" returns all-center lengths, so "}<code>{"min(axis=1)"}</code>{" gives the assigned length and squaring gives the assigned squared distance. A large distance can flag a query for inspection; it is not a calibrated probability of belonging to a true category."}</Prose>
+<Prose>{"An ordinary "}<code>{"Pipeline("}<wbr />{"StandardScaler(), KMeans(...))"}</code>{" retains the unrounded scaler and model together. Calling its "}<code>{"predict"}</code>{" transforms the query through the stored scaler, then assigns it. Calling its "}<code>{"transform"}</code>{" returns all-center lengths, so "}<code>{"min(axis=1)"}</code>{" gives the assigned length and squaring gives the assigned squared distance. A large distance can flag a query for inspection; it is not a calibrated probability of belonging to a true category."}</Prose>
 
 <Prose>{"Before carrying a new query through a pipeline, recall the separate four-row rectangle from section 2. Its side lengths are 2 and 10; converting the first coordinate by 100 makes that numerical side length 200. Now that KMeans fitting is taught, the scaling program's helper can compare all three coordinate systems. "}<code>{"groups"}</code>{" converts arbitrary fitted label IDs into sorted lists of actual row positions, making the membership comparison readable."}</Prose>
 
@@ -550,7 +551,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <Prose>{"The controls select the cut policy and its threshold or count. The active branch list remains beside the horizontal line, so a count cut never pretends to be an undisclosed height threshold. The full count range one through six and the threshold endpoints remain available. Software endpoint conventions matter at an exact tie:"}</Prose>
 
-<NeuralTable caption={"10. Read branches, choose a cut and respect the interface"} headers={[<>{"Interface"}</>,<>{"Endpoint interpretation"}</>]} rows={[[<>{""}<code>{"fcluster(Z, t, criterion=\"distance\")"}</code>{""}</>,<>{"Includes heights at or below t."}</>],[<>{""}<code>{"cut_tree(Z, height=[t])"}</code>{""}</>,<>{"Uses the strict height boundary h<t."}</>],[<>{""}<code>{"AgglomerativeClustering(distance_threshold=t, n_clusters=None)"}</code>{""}</>,<>{"Joins below the threshold, with its full-tree requirement."}</>],[<>{""}<code>{"cut_tree(Z, n_clusters=[k])"}</code>{""}</>,<>{"Makes a merge-count slice."}</>],[<>{""}<code>{"fcluster(Z, k, criterion=\"maxclust\")"}</code>{""}</>,<>{"Chooses a threshold producing at most k groups; ties can produce fewer."}</>]]} />
+<NeuralTable caption={"10. Read branches, choose a cut and respect the interface"} headers={[<>{"Interface"}</>,<>{"Endpoint interpretation"}</>]} rows={[[<>{""}<code>{"fcluster(Z, t, criterion="}<wbr />{"\"distance\")"}</code>{""}</>,<>{"Includes heights at or below t."}</>],[<>{""}<code>{"cut_tree(Z, height=[t])"}</code>{""}</>,<>{"Uses the strict height boundary h<t."}</>],[<>{""}<code>{"AgglomerativeClustering("}<wbr />{"distance_threshold=t, n_clusters=None)"}</code>{""}</>,<>{"Joins below the threshold, with its full-tree requirement."}</>],[<>{""}<code>{"cut_tree(Z, n_clusters=[k])"}</code>{""}</>,<>{"Makes a merge-count slice."}</>],[<>{""}<code>{"fcluster(Z, k, criterion="}<wbr />{"\"maxclust\")"}</code>{""}</>,<>{"Chooses a threshold producing at most k groups; ties can produce fewer."}</>]]} />
 
 <Prose>{"The six-row Ward output reports three groups for "}<code>{"maxclust=4"}</code>{". The exact count-cut helper below instead applies the first n−k merges to explicit active member sets and writes one label per original row. It exposes the policy rather than deriving it from a rounded height."}</Prose>
 
@@ -570,7 +571,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <Prose>{"The three coordinate rows 0,1,4 have ordinary distances 1,4,3 for unordered pairs 01,02,12. Their square distance matrix is [[0,1,4],[1,0,3],[4,3,0]]. A condensed vector stores the upper triangle in the declared pair order: [1,4,3]. SciPy "}<code>{"linkage"}</code>{" treats a one-dimensional condensed vector as pair dissimilarities; a two-dimensional array is a collection of observation vectors. Passing that three-by-three square array therefore treats its rows as three observations in a new three-dimensional feature space. SciPy can warn that it resembles a distance matrix and still compute that different hierarchy; it does not simply reject it as an invalid input."}</Prose>
 
-<Prose>{""}<code>{"pdist(coordinates, metric=\"euclidean\")"}</code>{" constructs condensed ordinary lengths. "}<code>{"squareform(square_matrix)"}</code>{" converts a validated symmetric zero-diagonal matrix to condensed order. Check finite nonnegative dissimilarities as well as the shape checks; a valid square form alone does not prove the Euclidean condition needed for Ward. On this coordinate example, "}<code>{"linkage(points, method=\"single\")"}</code>{" and the corresponding "}<code>{"linkage(pdist(points), method=\"single\")"}</code>{" describe the same distances. The square-as-observations call describes a different input. The ordinary input-route example keeps those three calls distinct."}</Prose>
+<Prose>{""}<code>{"pdist(coordinates, metric=\"euclidean\")"}</code>{" constructs condensed ordinary lengths. "}<code>{"squareform("}<wbr />{"square_matrix)"}</code>{" converts a validated symmetric zero-diagonal matrix to condensed order. Check finite nonnegative dissimilarities as well as the shape checks; a valid square form alone does not prove the Euclidean condition needed for Ward. On this coordinate example, "}<code>{"linkage(points, method=\"single\")"}</code>{" and the corresponding "}<code>{"linkage(pdist(points), method=\"single\")"}</code>{" describe the same distances. The square-as-observations call describes a different input. The ordinary input-route example keeps those three calls distinct."}</Prose>
 
 <CodeBlock language="python" filename="clustering_nn_chain.py">{"def input_routes(points):\n    \"\"\"Expose the three different ordinary linkage input interpretations.\"\"\"\n    points = points_array(points)\n    if len(points) < 2:\n        raise ValueError(\"At least two rows are needed for an ordinary linkage call.\")\n    condensed = pdist(points, metric=\"euclidean\")\n    square = squareform(condensed)\n    coordinate_tree = linkage(points, method=\"single\", metric=\"euclidean\")\n    condensed_tree = linkage(squareform(square), method=\"single\")\n    with warnings.catch_warnings(record=True) as observed:\n        warnings.simplefilter(\"always\", ClusterWarning)\n        square_as_rows = linkage(square, method=\"single\", metric=\"euclidean\")\n    return {\"coordinates\": points.tolist(), \"square_distances\": square.tolist(),\n            \"condensed_distances\": condensed.tolist(),\n            \"coordinate_tree\": coordinate_tree.tolist(),\n            \"condensed_tree\": condensed_tree.tolist(),\n            \"square_as_observations_tree\": square_as_rows.tolist(),\n            \"square_as_observations_warnings\": [str(item.message) for item in observed]}"}</CodeBlock>
 
@@ -602,7 +603,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n3" />
 
-<Prose>{"Complete file: "}<code>{"clustering_single_mst.py"}</code>{". Run with "}<code>{"python clustering_single_mst.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_single_mst.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_single_mst.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_single_mst.py" source="/learn-code/k-means-hierarchical-clustering/clustering_single_mst.py" language="python" title="Dense Prim MST, union-find hierarchy and inclusive cuts (§11)." />
 
@@ -636,7 +637,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n4" />
 
-<Prose>{"Complete file: "}<code>{"clustering_nn_chain.py"}</code>{". Run with "}<code>{"python clustering_nn_chain.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_nn_chain.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_nn_chain.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_nn_chain.py" source="/learn-code/k-means-hierarchical-clustering/clustering_nn_chain.py" language="python" title="Member definitions, coordinate/​condensed input routes and reducible NN-chain (§11)." />
 
@@ -734,7 +735,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-o2" />
 
-<Prose>{"Complete file: "}<code>{"clustering_ward.py"}</code>{". Run with "}<code>{"python clustering_ward.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_ward.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_ward.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_ward.py" source="/learn-code/k-means-hierarchical-clustering/clustering_ward.py" language="python" title="Complete Ward reference, heights, cuts and ARI (§12)." />
 
@@ -748,7 +749,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-o4" />
 
-<Prose>{"Complete file: "}<code>{"clustering_scaling.py"}</code>{". Run with "}<code>{"python clustering_scaling.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_scaling.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_scaling.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_scaling.py" source="/learn-code/k-means-hierarchical-clustering/clustering_scaling.py" language="python" title="Coordinate conversion, compensation and training-only device pipeline; complete after ARI (§12)." />
 
@@ -810,7 +811,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n5" />
 
-<Prose>{"Complete file: "}<code>{"clustering_diagnostics.py"}</code>{". Run with "}<code>{"python clustering_diagnostics.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_diagnostics.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_diagnostics.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_diagnostics.py" source="/learn-code/k-means-hierarchical-clustering/clustering_diagnostics.py" language="python" title="Chunked point silhouettes and paper-convention gap references (§12)." />
 
@@ -844,7 +845,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-o6" />
 
-<Prose>{"Complete file: "}<code>{"clustering_capstone_protocol.py"}</code>{". Run with "}<code>{"python clustering_capstone_protocol.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_capstone_protocol.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_capstone_protocol.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_capstone_protocol.py" source="/learn-code/k-means-hierarchical-clustering/clustering_capstone_protocol.py" language="python" title="Complete capstone protocol: same computation, results-only prints (§13)." />
 
@@ -964,7 +965,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-o5" />
 
-<Prose>{"Complete file: "}<code>{"clustering_quantization.py"}</code>{". Run with "}<code>{"python clustering_quantization.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_quantization.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_quantization.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_quantization.py" source="/learn-code/k-means-hierarchical-clustering/clustering_quantization.py" language="python" title="Weighted palette fit and fixed-three-entry logical byte decoder (§14)." />
 
@@ -1002,7 +1003,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n6" />
 
-<Prose>{"Complete file: "}<code>{"clustering_minibatch.py"}</code>{". Run with "}<code>{"python clustering_minibatch.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_minibatch.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_minibatch.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_minibatch.py" source="/learn-code/k-means-hierarchical-clustering/clustering_minibatch.py" language="python" title="Cached weighted batch history, atomic update and JSON reload (§15)." />
 
@@ -1026,7 +1027,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-o3" />
 
-<Prose>{"Complete file: "}<code>{"clustering_production.py"}</code>{". Run with "}<code>{"python clustering_production.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_production.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_production.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_production.py" source="/learn-code/k-means-hierarchical-clustering/clustering_production.py" language="python" title="Faithful fits/​diagnostics plus MiniBatch/​Ward comparison; complete after all operations (§15)." />
 
@@ -1076,7 +1077,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n7" />
 
-<Prose>{"Complete file: "}<code>{"clustering_cf_tree.py"}</code>{". Run with "}<code>{"python clustering_cf_tree.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_cf_tree.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_cf_tree.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_cf_tree.py" source="/learn-code/k-means-hierarchical-clustering/clustering_cf_tree.py" language="python" title="Stable summaries, bounded CF nodes/​splits/​links and explicit tree export (§16)." />
 
@@ -1086,7 +1087,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <RemoteCodeBlock filename="clustering_cf_tree.stdout.txt" source="/learn-code/k-means-hierarchical-clustering/clustering_cf_tree.stdout.txt" language="output" title="Complete recorded output for the same-name worked program." />
 
-<Prose>{"The program's distinct stream 0,.2,2,4,6,8,10 uses threshold .15 and capacity 2. After seven arrivals it has total count 7 and three linked leaves with two entries each. The first two arrivals share a center .1; the others remain singleton entries. Ordinary "}<code>{"Birch(threshold=.15, branching_factor=2, n_clusters=None).partial_fit"}</code>{" produces the same displayed subcluster centers on that stream. The comparison checks summary and threshold invariants; undocumented tie or storage choices need not produce byte-identical trees. The three-point offset example's raw subtraction was −536870912 while the stable scatter was 2 on the tested float64 execution, a concrete demonstration of catastrophic cancellation rather than a universal constant failure value."}</Prose>
+<Prose>{"The program's distinct stream 0,.2,2,4,6,8,10 uses threshold .15 and capacity 2. After seven arrivals it has total count 7 and three linked leaves with two entries each. The first two arrivals share a center .1; the others remain singleton entries. Ordinary "}<code>{"Birch(threshold=.15, branching_factor=2, n_clusters=None)"}<wbr />{".partial_fit"}</code>{" produces the same displayed subcluster centers on that stream. The comparison checks summary and threshold invariants; undocumented tie or storage choices need not produce byte-identical trees. The three-point offset example's raw subtraction was −536870912 while the stable scatter was 2 on the tested float64 execution, a concrete demonstration of catastrophic cancellation rather than a universal constant failure value."}</Prose>
 
 <Prose>{"For branch capacity c, dimension d and traversed depth H, ordinary insertion examines O(c d H) mean-distance/"}<wbr/>{"summary operands; a farthest-seed split examines O(c²d) candidates at an affected node. Tree size and depth depend on accepted entries, thresholds and arrival order. There is no universal logarithmic-time promise. Capacity and a smaller radius threshold trade compression against stored summary detail."}</Prose>
 
@@ -1112,7 +1113,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n8" />
 
-<Prose>{"Complete file: "}<code>{"clustering_bisecting.py"}</code>{". Run with "}<code>{"python clustering_bisecting.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_bisecting.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_bisecting.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_bisecting.py" source="/learn-code/k-means-hierarchical-clustering/clustering_bisecting.py" language="python" title="Recursive two-way center fits and stored-path prediction (§16)." />
 
@@ -1138,7 +1139,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n9" />
 
-<Prose>{"Complete file: "}<code>{"clustering_ivf_routing.py"}</code>{". Run with "}<code>{"python clustering_ivf_routing.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_ivf_routing.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_ivf_routing.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_ivf_routing.py" source="/learn-code/k-means-hierarchical-clustering/clustering_ivf_routing.py" language="python" title="Supplied coarse-list search and optional ordinary Faiss Flat/​IVF route (§17)." />
 
@@ -1204,7 +1205,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n10" />
 
-<Prose>{"Complete file: "}<code>{"clustering_directional_kernel.py"}</code>{". Run with "}<code>{"python clustering_directional_kernel.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_directional_kernel.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_directional_kernel.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_directional_kernel.py" source="/learn-code/k-means-hierarchical-clustering/clustering_directional_kernel.py" language="python" title="Normalized directional means and coefficient kernel training/​query route (§17)." />
 
@@ -1232,7 +1233,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <span id="full-program-n11" />
 
-<Prose>{"Complete file: "}<code>{"clustering_soft_limit.py"}</code>{". Run with "}<code>{"python clustering_soft_limit.py"}</code>{" after the shared setup in section 2."}</Prose>
+<Prose>{"Complete file: "}<code>{"clustering_soft_limit.py"}</code>{". Run with "}<code>{"python "}<FileName name="clustering_soft_limit.py" /></code>{" after the shared setup in section 2."}</Prose>
 
 <RemoteCodeBlock filename="clustering_soft_limit.py" source="/learn-code/k-means-hierarchical-clustering/clustering_soft_limit.py" language="python" title="Stable fixed-model responsibilities and ordinary logsumexp comparison (§17)." />
 
@@ -1692,7 +1693,7 @@ function Content() { return <KMeansStateProvider><div className="lesson-flow km-
 
 <section className="lesson-ending lesson-ending--references" data-lesson-ending="references" data-lesson-resource-list=""><H3>{"Technical references"}</H3>
 
-<ul><li>{""}<a href={"https://search.r-project.org/R/refmans/datasets/html/faithful.html"}>{"R datasets: Old Faithful Geyser Data"}</a>{""}{" documents the 272-row Härdle/R version, units and measurement rounding, and distinguishes the fuller 299-row Azzalini–Bowman record. The values used here came from the Rdatasets mirror on 21 September 2026; that mirror is a distribution route, not the original scientific collector."}</li><li>{""}<a href={"https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf"}>{"Lloyd: Least Squares Quantization in PCM"}</a>{","}{" IEEE Transactions on Information Theory 28 (1982), develops the representative and quantization connection from the earlier Bell Labs note. Read its conditional update under the original setting and assumptions."}</li><li>{""}<a href={"https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf"}>{"Arthur and Vassilvitskii: k-means++"}</a>{","}{" SODA 2007, gives vanilla D² initialization and its expected approximation argument; a single draw and greedy local trials remain distinct."}</li><li>{""}<a href={"https://arxiv.org/abs/1203.6402"}>{"Bahmani et al.: Scalable K-Means++"}</a>{""}{" gives oversampling rounds, candidate reweighting and final reduction behind the visible k-means|| sketch, with separate distributed cost assumptions."}</li><li>{""}<a href={"https://cdn.aaai.org/ICML/2003/ICML03-022.pdf"}>{"Elkan: Using the Triangle Inequality to Accelerate k-Means"}</a>{""}{" develops length bounds and their repair after center motion. Read after section 6's strict guards and bound-matrix tradeoff."}</li><li>{""}<a href={"https://link.springer.com/article/10.1007/s10994-009-5103-0"}>{"Aloise et al.: NP-hardness of Euclidean sum-of-squares clustering"}</a>{""}{" and "}<a href={"https://www.sciencedirect.com/science/article/pii/S0304397510003269"}>{"Mahajan et al.: The planar k-means problem is NP-hard"}</a>{" give separate growing-dimension/"}<wbr/>{"fixed-k and planar/"}<wbr/>{"growing-k regimes. These advanced statements concern joint global optimization."}</li><li>{""}<a href={"https://cseweb.ucsd.edu/~avattani/papers/kmeans.pdf"}>{"Vattani: k-means requires exponentially many iterations even in the plane"}</a>{""}{" and "}<a href={"https://arxiv.org/abs/0904.1113"}>{"Arthur, Manthey and Röglin: Smoothed Analysis of the k-Means Method"}</a>{" distinguish adversarial iteration behavior from perturbation-based expected analysis, after the finite-stopping argument."}</li><li>{""}<a href={"https://www.tandfonline.com/doi/abs/10.1080/01621459.1963.10500845"}>{"Ward: Hierarchical Grouping to Optimize an Objective Function"}</a>{""}{" is the original criterion paper; full text may require publisher access. "}<a href={"https://www.numericalecology.com/Reprints/Murtagh_Legendre_J_Class_2014.pdf"}>{"Murtagh and Legendre: Which Algorithms Implement Ward's Criterion?"}</a>{" explains the incompatible squared/"}<wbr/>{"ordinary-input and height conventions."}</li><li>{""}<a href={"https://arxiv.org/abs/1109.2378"}>{"Müllner: Modern Hierarchical, Agglomerative Clustering Algorithms"}</a>{""}{" develops MST/"}<wbr/>{"chain algorithms, reducible updates and valid output schedules. Read after section 11's actual arrays and pointer operations."}</li><li>{""}<a href={"https://doi.org/10.1016/0377-0427(87)90125-7"}>{"Rousseeuw: Silhouettes"}</a>{""}{" gives the original member-distance score and interpretation; its denominators and singleton convention matter in an implementation."}</li><li>{""}<a href={"https://hastie.su.domains/Papers/gap.pdf"}>{"Tibshirani, Walther and Hastie: The gap statistic"}</a>{""}{" gives reference-distribution comparison, simulation spread and the next-k rule. The "}<a href={"https://svn.r-project.org/R-packages/trunk/cluster/R/clusGap.R"}>{"official R clusGap source"}</a>{" exposes its distance power, finite-B variance and fallback conventions."}</li><li>{""}<a href={"https://www.ra.ethz.ch/cdstore/www2010/www/p1177.pdf"}>{"Sculley: Web-Scale K-Means Clustering"}</a>{""}{" develops mini-batch updates. Its projected sparse variant and experiments are distinct from ordinary estimator defaults and this machine's performance."}</li><li>{""}<a href={"https://www2.cs.sfu.ca/CourseCentral/459/han/papers/zhang96.pdf"}>{"Zhang, Ramakrishnan and Livny: BIRCH"}</a>{""}{" develops CF summaries, tree insertion/"}<wbr/>{"splitting and the wider multi-phase method. Read after the stable tree, retaining its information-loss limits."}</li><li>{""}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html"}>{"KMeans"}</a>{","}{" "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.MiniBatchKMeans.html"}>{"MiniBatchKMeans"}</a>{", "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.Birch.html"}>{"Birch"}</a>{", "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.BisectingKMeans.html"}>{"BisectingKMeans"}</a>{" and "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html"}>{"AgglomerativeClustering"}</a>{" are the ordinary parameter/"}<wbr/>{"state contracts. The new examples use the recorded scikit-learn 1.9.1 snapshot; check future defaults explicitly."}</li><li>{""}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html"}>{"SciPy linkage"}</a>{","}{" "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.fcluster.html"}>{"fcluster"}</a>{", "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.cut_tree.html"}>{"cut_tree"}</a>{" and "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.dendrogram.html"}>{"dendrogram"}</a>{" specify shapes, methods, endpoint policies and branch fields. New examples were checked with SciPy 1.18.1 and NumPy 2.3.5; each earlier stdout keeps its own source/"}<wbr/>{"settings attribution."}</li><li>{""}<a href={"https://github.com/facebookresearch/faiss/wiki/Faiss-indexes"}>{"Faiss index descriptions"}</a>{","}{" "}<a href={"https://github.com/facebookresearch/faiss/wiki/FAQ"}>{"FAQ"}</a>{" and "}<a href={"https://github.com/facebookresearch/faiss/blob/main/INSTALL.md"}>{"installation guide"}</a>{" specify Flat/"}<wbr/>{"IVF contracts and supported installation routes. The optional CPU example uses its named 1.15.1 wheel and float32 rows."}</li></ul></section>
+<ul><li>{""}<a href={"https://search.r-project.org/R/refmans/datasets/html/faithful.html"}>{"R datasets: Old Faithful Geyser Data"}</a>{""}{" documents the 272-row Härdle/R version, units and measurement rounding, and distinguishes the fuller 299-row Azzalini–Bowman record. The values used here came from the Rdatasets mirror on 21 September 2026; that mirror is a distribution route, not the original scientific collector."}</li><li>{""}<a href={"https://web.stanford.edu/class/ee398a/handouts/papers/Lloyd%20-%20Least%20Squares%20Q%20in%20PCM.pdf"}>{"Lloyd: Least Squares Quantization in PCM"}</a>{","}{" IEEE Transactions on Information Theory 28 (1982), develops the representative and quantization connection from the earlier Bell Labs note. Read its conditional update under the original setting and assumptions."}</li><li>{""}<a href={"https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf"}>{"Arthur and Vassilvitskii: k-means++"}</a>{","}{" SODA 2007, gives vanilla D² initialization and its expected approximation argument; a single draw and greedy local trials remain distinct."}</li><li>{""}<a href={"https://arxiv.org/abs/1203.6402"}>{"Bahmani et al.: Scalable K-Means++"}</a>{""}{" gives oversampling rounds, candidate reweighting and final reduction behind the visible k-means|| sketch, with separate distributed cost assumptions."}</li><li>{""}<a href={"https://cdn.aaai.org/ICML/2003/ICML03-022.pdf"}>{"Elkan: Using the Triangle Inequality to Accelerate k-Means"}</a>{""}{" develops length bounds and their repair after center motion. Read after section 6's strict guards and bound-matrix tradeoff."}</li><li>{""}<a href={"https://link.springer.com/article/10.1007/s10994-009-5103-0"}>{"Aloise et al.: NP-hardness of Euclidean sum-of-squares clustering"}</a>{""}{" and "}<a href={"https://www.sciencedirect.com/science/article/pii/S0304397510003269"}>{"Mahajan et al.: The planar k-means problem is NP-hard"}</a>{" give separate growing-dimension/"}<wbr/>{"fixed-k and planar/"}<wbr/>{"growing-k regimes. These advanced statements concern joint global optimization."}</li><li>{""}<a href={"https://cseweb.ucsd.edu/~avattani/papers/kmeans.pdf"}>{"Vattani: k-means requires exponentially many iterations even in the plane"}</a>{""}{" and "}<a href={"https://arxiv.org/abs/0904.1113"}>{"Arthur, Manthey and Röglin: Smoothed Analysis of the k-Means Method"}</a>{" distinguish adversarial iteration behavior from perturbation-based expected analysis, after the finite-stopping argument."}</li><li>{""}<a href={"https://www.tandfonline.com/doi/abs/10.1080/01621459.1963.10500845"}>{"Ward: Hierarchical Grouping to Optimize an Objective Function"}</a>{""}{" is the original criterion paper; full text may require publisher access. "}<a href={"https://www.numericalecology.com/Reprints/Murtagh_Legendre_J_Class_2014.pdf"}>{"Murtagh and Legendre: Which Algorithms Implement Ward's Criterion?"}</a>{" explains the incompatible squared/"}<wbr/>{"ordinary-input and height conventions."}</li><li>{""}<a href={"https://arxiv.org/abs/1109.2378"}>{"Müllner: Modern Hierarchical, Agglomerative Clustering Algorithms"}</a>{""}{" develops MST/"}<wbr/>{"chain algorithms, reducible updates and valid output schedules. Read after section 11's actual arrays and pointer operations."}</li><li>{""}<a href={"https://doi.org/10.1016/0377-0427(87)90125-7"}>{"Rousseeuw: Silhouettes"}</a>{""}{" gives the original member-distance score and interpretation; its denominators and singleton convention matter in an implementation."}</li><li>{""}<a href={"https://hastie.su.domains/Papers/gap.pdf"}>{"Tibshirani, Walther and Hastie: The gap statistic"}</a>{""}{" gives reference-distribution comparison, simulation spread and the next-k rule. The "}<a href={"https://svn.r-project.org/R-packages/trunk/cluster/R/clusGap.R"}>{"official R clusGap source"}</a>{" exposes its distance power, finite-B variance and fallback conventions."}</li><li>{""}<a href={"https://www.ra.ethz.ch/cdstore/www2010/www/p1177.pdf"}>{"Sculley: Web-Scale K-Means Clustering"}</a>{""}{" develops mini-batch updates. Its projected sparse variant and experiments are distinct from ordinary estimator defaults and this machine's performance."}</li><li>{""}<a href={"https://www2.cs.sfu.ca/CourseCentral/459/han/papers/zhang96.pdf"}>{"Zhang, Ramakrishnan and Livny: BIRCH"}</a>{""}{" develops CF summaries, tree insertion/"}<wbr/>{"splitting and the wider multi-phase method. Read after the stable tree, retaining its information-loss limits."}</li><li>{""}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html"}>{"KMeans"}</a>{","}{" "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.MiniBatchKMeans.html"}>{"MiniBatchKMeans"}</a>{", "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.Birch.html"}>{"Birch"}</a>{", "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.BisectingKMeans.html"}>{"BisectingKMeans"}</a>{" and "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.cluster.AgglomerativeClustering.html"}>{"Agglomerative\u00adClustering"}</a>{" are the ordinary parameter/"}<wbr/>{"state contracts. The new examples use the recorded scikit-learn 1.9.1 snapshot; check future defaults explicitly."}</li><li>{""}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html"}>{"SciPy linkage"}</a>{","}{" "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.fcluster.html"}>{"fcluster"}</a>{", "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.cut_tree.html"}>{"cut_tree"}</a>{" and "}<a href={"https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.dendrogram.html"}>{"dendrogram"}</a>{" specify shapes, methods, endpoint policies and branch fields. New examples were checked with SciPy 1.18.1 and NumPy 2.3.5; each earlier stdout keeps its own source/"}<wbr/>{"settings attribution."}</li><li>{""}<a href={"https://github.com/facebookresearch/faiss/wiki/Faiss-indexes"}>{"Faiss index descriptions"}</a>{","}{" "}<a href={"https://github.com/facebookresearch/faiss/wiki/FAQ"}>{"FAQ"}</a>{" and "}<a href={"https://github.com/facebookresearch/faiss/blob/main/INSTALL.md"}>{"installation guide"}</a>{" specify Flat/"}<wbr/>{"IVF contracts and supported installation routes. The optional CPU example uses its named 1.15.1 wheel and float32 rows."}</li></ul></section>
 
 </section><H3>{"Complete files"}</H3>
 

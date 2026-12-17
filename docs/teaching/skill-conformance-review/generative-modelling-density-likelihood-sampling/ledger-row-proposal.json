@@ -1,0 +1,49 @@
+{
+  "topicId": "generative-modelling-density-likelihood-sampling",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/generative-modelling-density-likelihood-sampling/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T09:49:10.046630+00:00",
+      "manuscript": "src/learn/data/topics/generative-foundations.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/GenFoundDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/generative-foundations.jsx": "6d925ff0bdcb00a4d0f8610e413f0856008e07afe19c71ca56adff270595d114",
+        "src/learn/components/lesson-labs/GenFoundDrawings.jsx": "de958db287643ad8cbead5f2e13d4376e43350688d2dbacc2563656092e760c5",
+        "src/learn/components/lesson-labs/GenFoundLabs.jsx": "bd9623822ac1e71e0e7ffbe37c72f7257af4202755bbfc3a8f3f787953559a68",
+        "src/learn/components/lesson-labs/GenFoundShared.jsx": "9f1a80c68f244c60fd041a04dc25b1bf8f3e3e54d197f9b64f597bf1d289ba60",
+        "src/learn/components/lesson-labs/genfound.css": "1ac3be4a451cf25142e52535b8e87c3631cbf4e27d025eea7183606df5da772c",
+        "src/learn/data/genfound-model.js": "0f927bb280a1ab7c73df9cbed47d4f73cf05184c1e24e18b624d4e9ad394f7c7",
+        "src/learn/data/genfound-data.js": "c7dc179925b14c41d911e2472d383c5eec39d1a6d28483b53a5b09ab6240f597",
+        "public/learn-code/generative-foundations/README.md": "6006a39154b773ad5bb6d5a8672f8e13f0b46e9cb7b9ab6d0845fb006dea061f",
+        "public/learn-code/generative-foundations/commute_common.py": "6cbd9516997a9dfbfb2085916d2c2fc10608fe9bd94654152e884ceee05a95bf",
+        "public/learn-code/generative-foundations/commutes.json": "927d771a91de2d014710064920926d9772ddd19eb85649257b70ab1eb0de1588",
+        "public/learn-code/generative-foundations/data-provenance.md": "71300877bf4e4ebc2ffbfe8134aaf2d0a3b84a8e9347788720db80bbc19c63b3",
+        "public/learn-code/generative-foundations/density_basics.py": "24e2e863d0ebb151471ac6ea2a4418a8136487d18068f590bea3431dca07012f",
+        "public/learn-code/generative-foundations/density_basics.py.stdout.txt": "a0a2a823b019b4beadeeaa2acb740b5df631ae3d47ffd97b7caaf587fc790482",
+        "public/learn-code/generative-foundations/fidelity_coverage.py": "bb65b18c786bdd5a5ebd81b1d4508970b9a704b1de4bf538c2a9e4b9ec95bff5",
+        "public/learn-code/generative-foundations/fidelity_coverage.py.stdout.txt": "6131c2a04dc06a5c4011484aec286148d7698632f2ad2527d7980e991fa835b8",
+        "public/learn-code/generative-foundations/heldout_likelihood.py": "899e2695ae65281cdb48edb873afdbec19c6f332093c4bfeb9e465af7a92d06b",
+        "public/learn-code/generative-foundations/heldout_likelihood.py.stdout.txt": "b3a00fadf2560ce9dfd65eec8802340acaf1c28ab5b2b18195423323cf4f8d8d",
+        "public/learn-code/generative-foundations/latent_marginal.py": "810360174ba323698f869cfa8b8b098d46cb8140ae00af849b10ba17052b560a",
+        "public/learn-code/generative-foundations/latent_marginal.py.stdout.txt": "a60dfdb61d6157d3bf7a52b5fb3ef4de8e9776c693e294ff663d321098e66b7f",
+        "public/learn-code/generative-foundations/library_bridge.py": "28619c84581bad8ddc926999b03c769e12db62b88feb9ebb931190980e642a3c",
+        "public/learn-code/generative-foundations/library_bridge.py.stdout.txt": "43dae281ae88a523b464f26b54f9bec35da503ec7c8f7c4b1cca47822870fe4c",
+        "public/learn-code/generative-foundations/likelihood.json": "6bd0eeca0527cae5e63d6374a3ab4b811bb838f9d517a8f97da934e01d8dbf41",
+        "public/learn-code/generative-foundations/make_commutes.py": "d93bbd4ff54a12065b7332ff48a5e4be09d87379ead97e3f58029a3957e7e7da",
+        "public/learn-code/generative-foundations/make_commutes.py.stdout.txt": "8de1ba896e46696ef8be090a0d1e50bc6a01b43c27e0393eae091b1fdfc11c8e",
+        "public/learn-code/generative-foundations/monte_carlo.json": "435ea69715feae7fa00fd248297233b8cf95f494968d5dc9c224898ec8f2e0f1",
+        "public/learn-code/generative-foundations/objectives.py": "c67b6451ed1c256379ac481807955560b87581166853e8694ff837c57324d0ea",
+        "public/learn-code/generative-foundations/objectives.py.stdout.txt": "6e9ec9adc1f266fd42f6ef2b6a1b0bc23ef63baf136e72e24c4fb3995a4d15f5",
+        "public/learn-code/generative-foundations/sampling.py": "87852ed07e07e2347a134f0e8f8b4d0d6c4cfb9b6cf094dc704c8e53a68a36d9",
+        "public/learn-code/generative-foundations/sampling.py.stdout.txt": "069dac8eb980f91a9cf4290ab25c2853c9bc2cec99cc187a29018f079ed3b7aa"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2 against review.md Corrections; then close implementation."
+  }
+}

@@ -57,7 +57,7 @@ export function TransferNetworkFigure() {
         return <g>
           {wires}
           <rect x={outline.left} y={outline.top} width={outline.right - outline.left} height={outline.bottom - outline.top} rx="8" fill="none" stroke={ink.neutral} strokeWidth="1.5" strokeDasharray="1.5 4" />
-          <text className="tr-label" x={outline.left} y={outline.top - 0.4 * fs} style={{ fill: ink.text }}>backbone g<tspan fontSize="0.75em" dy="0.3em">ψ</tspan></text>
+          <text className="tr-label" x={outline.left} y={outline.top - 0.4 * fs} style={{ fill: ink.text }}>backbone g<tspan fontSize="0.85em" dy="0.3em">ψ</tspan></text>
           {columns.map((column, c) => column.map((slot, i) => slot.dots
             ? <Dots key={`d${c}-${i}`} x={cols[c]} y={slot.y} />
             : <circle key={`n${c}-${i}`} cx={cols[c]} cy={slot.y} r={r} fill={ink.fill} stroke={nodeRole[c]} strokeWidth="1.8" />))}

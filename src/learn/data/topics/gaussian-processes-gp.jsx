@@ -220,7 +220,7 @@ export default {
 
 <RunnableExample example={gaussianProcessExamples[1]} />
 
-<Prose>{"The kernel's amplitude and permitted length scales are optimized during fitting; "}<Code>{"alpha"}</Code>{" adds the fixed training-noise variance. Because these kernels contain no WhiteKernel, "}<Code>{"return_std"}</Code>{" describes the latent process in this setup. The explicit addition of 0.09 constructs the new-observation variance. A model with WhiteKernel has different prediction semantics, so adding its noise again would double count it. "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html"}>{"GaussianProcessRegressor API"}</a>{"."}</Prose>
+<Prose>{"The kernel's amplitude and permitted length scales are optimized during fitting; "}<Code>{"alpha"}</Code>{" adds the fixed training-noise variance. Because these kernels contain no WhiteKernel, "}<Code>{"return_std"}</Code>{" describes the latent process in this setup. The explicit addition of 0.09 constructs the new-observation variance. A model with WhiteKernel has different prediction semantics, so adding its noise again would double count it. "}<a href={"https://scikit-learn.org/stable/modules/generated/sklearn.gaussian_process.GaussianProcessRegressor.html"}><Code>{"GaussianProcessRegressor"}</Code>{" API"}</a>{"."}</Prose>
 
 <Prose>{"The printed output comes from a run with Python 3.12.14 and the package versions above:"}</Prose>
 

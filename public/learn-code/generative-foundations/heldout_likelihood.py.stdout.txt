@@ -1,0 +1,26 @@
+one normal: mean 28.29 min, sd 12.72 min
+three-route mixture: w 0.547 mean 18.00 sd 3.34, w 0.315 mean 36.24 sd 3.89, w 0.137 mean 51.01 sd 3.89
+
+first held-out time: 15.8 min
+  one normal           p = 0.0194 per minute, log p = -3.944
+  three-route mixture  p = 0.0526 per minute, log p = -2.944
+
+average log-likelihood per time (nats; higher is better)
+  model                   training  held-out  held-out bits
+  one normal                -3.962    -4.064         -5.862
+  three-route mixture       -3.622    -3.888         -5.610
+  true distribution         -3.679    -3.771         -5.440
+
+kernel density with one normal bump per training time
+  bandwidth  training  held-out
+       8.00    -3.910    -3.988
+       5.00    -3.778    -3.900
+       3.00    -3.669    -3.850
+       2.00    -3.620    -3.878
+       1.50    -3.591    -3.947
+       1.00    -3.534    -4.163
+       0.50    -3.370    -5.448
+       0.20    -2.972   -15.352
+       0.10    -2.537   -51.508
+       0.05    -1.995  -197.409
+  at bandwidth 0.05 the held-out time 66.8 min gets log p = -10370.3

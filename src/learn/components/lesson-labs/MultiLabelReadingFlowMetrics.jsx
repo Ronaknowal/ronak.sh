@@ -142,7 +142,7 @@ export function RankingFigure() {
   const state = useMemo(() => rankPairTrace(scores, truth), [scores, truth]);
   const labels = labelIdentities.slice(0, 4);
   return <MultiLabelFigure job="D10" description="Four label scores expose maximal tied ranks and every relevant–irrelevant comparison">
-    <MultiLabelCanvas width={730} height={420} title="Scores use a shared vertical 0–1 axis; separate labelled lanes preserve exact ties">
+    <MultiLabelCanvas width={730} height={432} title="Scores use a shared vertical 0–1 axis; separate labelled lanes preserve exact ties">
       <path d="M60,40 V350" stroke="#bcb4c6" fill="none" />
       {[0, .2, .4, .6, .8, 1].map(value => <g key={value}><path d={`M55,${350 - value * 300} H65`} stroke="#bcb4c6" /><text x={45} y={356 - value * 300} textAnchor="end">{value}</text></g>)}
       <text x={16} y={24}>score</text>
@@ -151,8 +151,8 @@ export function RankingFigure() {
         <circle cx={125 + index * 165} cy={350 - object.score * 300} r={14} fill={object.relevant ? labels[index].color : '#111114'} stroke={labels[index].color} strokeWidth={selected === index ? 3 : 1} />
         {selected === index && <circle cx={125 + index * 165} cy={350 - object.score * 300} r={19} fill="none" stroke="#fff" />}
         <text x={145 + index * 165} y={356 - object.score * 300}>{number(object.score)}</text>
-        <text x={125 + index * 165} y={380} textAnchor="middle">{labels[index].id}: y={truth[index]}</text>
-        <text x={125 + index * 165} y={409} textAnchor="middle">rank {object.rank}</text>
+        <text x={125 + index * 165} y={394} textAnchor="middle">{labels[index].id}: y={truth[index]}</text>
+        <text x={125 + index * 165} y={422} textAnchor="middle">rank {object.rank}</text>
       </g>)}
     </MultiLabelCanvas>
     <FlowControls>

@@ -104,11 +104,11 @@ export function LogErrorPlot({ label, series, xLabel, yLabel = 'Error (log scale
   for (let v = highY; v >= lowY; v -= step) yTicks.push([v, powerOfTwo(v)]);
   const logSeries = series.map(item => ({ ...item, marks: true, points: item.points.map(([n, e]) => [Math.log2(n), Math.log2(e)]) }));
   const markers = markerText ? series[0].points.map(([n, e]) => ({ x: Math.log2(n), y: Math.log2(e), text: markerText(n, e), place: 'upright', color: series[0].color })) : [];
-  return <Plot label={label} xLabel={xLabel} yLabel={yLabel} zero={false} series={logSeries} xDomain={[Math.log2(xs[0]) - .25, Math.log2(xs.at(-1)) + .45]} yDomain={[lowY, highY]} xTicks={xs.map(n => [Math.log2(n), String(n)])} yTicks={yTicks} height={height}
+  return <Plot label={label} xLabel={xLabel} yLabel={yLabel} zero={false} series={logSeries} xDomain={[Math.log2(xs[0]) - .25, Math.log2(xs.at(-1)) + .45]} yDomain={[lowY, highY]} xTicks={xs.map(n => [Math.log2(n), String(n)])} yTicks={yTicks} height={height} xGrid="wide"
     overlay={({ x, y }) => <>
       {markers.map((m, k) => {
         const last = k === markers.length - 1;
-        return <text key={k} className="npde-mark-label" x={x(m.x) + (last ? -7 : 7)} y={y(m.y) + (last ? 17 : -8)} textAnchor={last ? 'end' : 'start'} fill={colors.ink}>{m.text}</text>;
+        return <text key={k} className="npde-mark-label" data-ax={x(m.x)} data-ay={y(m.y)} x={x(m.x) + (last ? -7 : 7)} y={y(m.y) + (last ? 17 : -8)} textAnchor={last ? 'end' : 'start'} fill={colors.ink}>{m.text}</text>;
       })}
       {slopes.map((s, k) => {
         const below = (s.offset ?? 1) > 0;
@@ -118,7 +118,7 @@ export function LogErrorPlot({ label, series, xLabel, yLabel = 'Error (log scale
         return <g key={`s${k}`}>
           <path d={`M${p[0][0]},${p[0][1]} L${p[1][0]},${p[1][1]} L${p[2][0]},${p[2][1]} Z`} fill="rgba(222,213,191,.06)" stroke={colors.pale} strokeDasharray="4 3" />
           {below ? <>
-            <text className="npde-tick" x={(p[1][0] + p[2][0]) / 2} y={p[1][1] + 15} textAnchor="middle" fill={colors.pale}>1</text>
+            {/* The run label sits under the left end of the bottom leg, leaving the right end to the last point's label. */}<text className="npde-tick" x={p[1][0] + 6} y={p[1][1] + 15} textAnchor="start" fill={colors.pale}>1</text>
             <text className="npde-tick" x={p[0][0] - 6} y={(p[0][1] + p[1][1]) / 2 + 4} textAnchor="end" fill={colors.pale}>{s.order}</text>
           </> : <>
             <text className="npde-tick" x={(p[0][0] + p[1][0]) / 2} y={p[0][1] - 6} textAnchor="middle" fill={colors.pale}>1</text>

@@ -78,8 +78,11 @@ export function CubicPhaseLine() {
         series={[{ points: dynSamples(-1.8, 1.8, f, 180), colour: c.first }]}>
         {({ x, y }) => <g>
           {state.equilibria.map(e => <DynPoint key={e.value} x={x(e.value)} y={y(0)} kind={markerKind(e.stability)} colour={c.text} />)}
-          <line x1={x(s.x0)} x2={x(s.x0)} y1={y(0)} y2={y(f(s.x0))} stroke={c.first} strokeDasharray="3 3" />
-          <DynPoint x={x(s.x0)} y={y(f(s.x0))} kind="ring" colour={c.first} r={4} />
+          {/* The rate marker stays inside the window (|rate| ≤ 1.5); a steeper rate is shown at the window edge,
+              its ring drawn wholly inside so it stays clear of the tick values beyond the edge. */}
+          {(() => { const edge = Math.min(y(-1.5) - 8, Math.max(y(1.5) + 8, y(f(s.x0)))); return <>
+            <line x1={x(s.x0)} x2={x(s.x0)} y1={y(0)} y2={edge} stroke={c.first} strokeDasharray="3 3" />
+            <DynPoint x={x(s.x0)} y={edge} kind="ring" colour={c.first} r={4} /></>; })()}
         </g>}
       </DynPlot>
       <PhaseLine label="Phase line with arrows pointing toward the attracting equilibria" field={f}
@@ -106,8 +109,8 @@ export function PotentialLandscape() {
           return <g>
             <DynPoint x={x(s.x0)} y={yv(V(s.x0))} colour={c.first} />
             {rate !== 0 && <DynArrow x1={x(s.x0)} y1={yv(V(s.x0)) - 12} x2={x(slopeEnd)} y2={yv(V(slopeEnd)) - 12} colour={c.first} />}
-            <DynText x={x(s.x0) + (s.x0 < -0.6 ? -8 : s.x0 > 0.6 ? 8 : 0)} y={yv(V(s.x0)) - 22}
-              anchor={s.x0 < -0.6 ? 'start' : s.x0 > 0.6 ? 'end' : 'middle'} colour={c.first}>{V(s.x0) > 1.2 ? 'downhill (V above the window)' : 'downhill'}</DynText>
+            <DynText x={x(s.x0) + (s.x0 < -0.6 ? -8 : s.x0 > 0.6 ? 8 : s.x0 >= 0 ? 6 : -6)} y={yv(V(s.x0)) - 30}
+              anchor={s.x0 < -0.6 ? 'start' : s.x0 > 0.6 ? 'end' : s.x0 >= 0 ? 'start' : 'end'} colour={c.first}>{V(s.x0) > 1.2 ? 'downhill (V above the window)' : 'downhill'}</DynText>
           </g>;
         }}
       </DynPlot>
@@ -163,9 +166,9 @@ export function LocalSublevel() {
         <DynArrow x1={x(low) - 24} y1={y(0) - 22} x2={x(low) + 4} y2={y(0) - 22} colour={c.first} />
         <DynArrow x1={x(high) + 24} y1={y(0) - 22} x2={x(high) - 4} y2={y(0) - 22} colour={c.first} />
         <DynPoint x={x(1)} y={y(0)} colour={c.text} />
-        <DynText x={x(1)} y={y(0) - 34} anchor="middle" colour={c.first}>C</DynText>
-        <DynText x={x(low)} y={y(1 / 64) - 10} anchor="end" colour={c.derived}>0.866</DynText>
-        <DynText x={x(high)} y={y(1 / 64) - 10} colour={c.derived}>1.118</DynText>
+        <DynText x={x(1)} y={y(0) - 14} anchor="middle" colour={c.first}>C</DynText>
+        <DynText x={x(low) + 8} y={y(1 / 64) - 10} colour={c.derived}>0.866</DynText>
+        <DynText x={x(high) - 8} y={y(1 / 64) - 10} anchor="end" colour={c.derived}>1.118</DynText>
         <DynText x={x(1.24)} y={y(0.074)} anchor="end" colour="#c8c5bf">|x − 1| &lt; 0.25</DynText>
       </g>}
     </DynPlot>

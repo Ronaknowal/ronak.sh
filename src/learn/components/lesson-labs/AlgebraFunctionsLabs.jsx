@@ -108,7 +108,7 @@ export function FunctionProbeLab() {
   const state = functionProbeState(kind, input);
   const evaluate = x => kind === 'affine' ? 2 * x + 1 : kind === 'square' ? x * x : 1 / x;
   const curves = kind === 'reciprocal'
-    ? [{ values: sampleAlgebra(evaluate, -4, -.05) }, { values: sampleAlgebra(evaluate, .05, 4) }]
+    ? [{ values: sampleAlgebra(evaluate, -4, -.1) }, { values: sampleAlgebra(evaluate, 1 / 18, 4) }]
     : [{ values: sampleAlgebra(evaluate, -4, 4) }];
   return <section className="algebra-lab" aria-label="Function input and output investigation">
     <AlgebraPlot label="A function curve with the selected input-output point" xRange={[-4, 4]} yRange={[-10, 18]} curves={curves}

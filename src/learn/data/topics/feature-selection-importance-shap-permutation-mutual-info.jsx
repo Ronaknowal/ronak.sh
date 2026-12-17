@@ -1,4 +1,4 @@
-import { Callout, H2, H3, Prose, Code } from '../../components/content';
+import { Callout, H2, H3, Prose as BaseProse, Code } from '../../components/content';
 import { Math, MathBlock } from '../../components/content/Math.jsx';
 import { LessonIntro, LessonTable, Checkpoint, Sources } from '../../components/lesson-labs/LessonElements.jsx';
 import { RunnableExample } from '../../components/lesson-labs/RunnableExample.jsx';
@@ -19,6 +19,10 @@ import {
   familywiseProbability, groupedUnanimity, informationFromCounts, searchFitCounts, sigmoid,
   subsetWorld, unanimityGame, xorWorld,
 } from '../selection-models.js';
+import { withSoftBreaks } from '../../components/lesson-labs/LessonTextBreaks.jsx';
+
+// Long unspaced formulas and code runs get break points at operators and punctuation (copy unchanged).
+const Prose = ({ children, ...props }) => <BaseProse {...props}>{withSoftBreaks(children)}</BaseProse>;
 
 /** Print a computed number with a typographic minus sign and no float dust. */
 const num = (value, digits = 9) => String(Number(value.toFixed(digits))).replace('-', '−');

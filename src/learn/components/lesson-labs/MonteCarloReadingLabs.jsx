@@ -103,7 +103,7 @@ export function NutsDrawing({ construction, round }) {
   const ordered = [construction.initial, ...snapshot.explored].sort((a, b) => a.time - b.time);
   // Height follows the deepest call of the whole construction, so stepping rounds keeps one frame.
   const base = 60 + Math.max(1, ...construction.nodes.map(node => node.depth)) * 48;
-  return <><McScene label="Recursive call tree; leaf IDs continue into the phase path" width={640} height={base + 95} compactWidth={420} compactHeight={base + 120}>{({ width, compact }) => {
+  return <><McScene label="Recursive call tree; leaf IDs continue into the phase path" width={640} height={base + 115} compactWidth={420} compactHeight={base + 140}>{({ width, compact }) => {
     const spacing = Math.min(72, (width - 90) / Math.max(leaves.length, 1));
     const stagger = spacing < 32;
     const positions = new Map();
@@ -116,9 +116,25 @@ export function NutsDrawing({ construction, round }) {
       return position;
     };
     nodes.forEach(positionNode);
+    // Call ids: the first spot above the node, on the side away from its parent edge, whose box meets no edge and no earlier id.
+    const edges = nodes.flatMap(node => node.children.map(id => [positions.get(node.id), positions.get(id)]));
+    const crosses = (box, [a, b]) => { let t0 = 0, t1 = 1; const dx = b.x - a.x, dy = b.y - a.y; for (const [p, q] of [[-dx, a.x - box.x0], [dx, box.x1 - a.x], [-dy, a.y - box.y0], [dy, box.y1 - a.y]]) { if (p === 0) { if (q < 0) return false; continue; } const r = q / p; if (p < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; } } return true; };
+    const placed = [], idSpot = new Map();
+    [...nodes].filter(node => node.depth > 0).sort((a, b) => b.depth - a.depth).forEach(node => {
+      const position = positions.get(node.id), parent = nodes.find(item => item.children.includes(node.id)), side = parent ? Math.sign(position.x - positions.get(parent.id).x) || 1 : 0;
+      const width = String(node.id).length * (compact ? 10 : 9.5) + 4;
+      const boxAt = ([dx, dy, anchor]) => { const x = position.x + dx, left = anchor === 'end' ? x - width : anchor === 'middle' ? x - width / 2 : x; return { x0: left - 1, x1: left + width + 1, y0: position.y + dy - 14, y1: position.y + dy + 4 }; };
+      const anchor = side < 0 ? 'end' : side > 0 ? 'start' : 'middle';
+      // Every spot touches its node: above it, beside it at its own height on the outer side, or higher above it; a raised id gets a short leader down to its node.
+      const options = [[side * 4, -13, anchor], [side ? side * 12 : 12, 5, side ? anchor : 'start'], [side * 4, -32, anchor], [side ? side * 12 : -12, -6, side ? anchor : 'end'], [-side * 4, -32, side ? (side < 0 ? 'start' : 'end') : 'middle']];
+      const spot = options.find(option => { const box = boxAt(option); return !placed.some(o => box.x0 < o.x1 && o.x0 < box.x1 && box.y0 < o.y1 && o.y0 < box.y1) && !edges.some(edge => crosses(box, edge)); }) || options[0];
+      placed.push(boxAt(spot)); idSpot.set(node.id, spot);
+    });
     return <>{round === 0 && <><circle cx={90} cy={base - 20} r={10} fill={mcColours[0]} /><McLabel x={90} y={base + 15} anchor="middle">s0</McLabel><McLabel x={120} y={base - 15}>start only; no call yet</McLabel></>}
-      {nodes.map(node => { const position = positions.get(node.id); const leafIndex = leaves.indexOf(node); return <g key={node.id}>{node.children.map(id => { const child = positions.get(id); return <line key={id} x1={position.x} y1={position.y} x2={child.x} y2={child.y} stroke={node.keepBuilding ? '#aaa' : mcRose} strokeDasharray={node.keepBuilding ? undefined : '5 4'} />; })}<circle cx={position.x} cy={position.y} r={7} fill={node.depth === 0 ? pool.has(node.state) ? mcColours[0] : mcRose : mcColours[1]} />{(node.depth > 0 || !stagger) && <McLabel x={position.x} y={position.y - 13} anchor="middle">{node.id}</McLabel>}{node.state && <McLabel x={position.x} y={position.y + 27 + (stagger && leafIndex % 2 ? 18 : 0)} anchor="middle" colour={pool.has(node.state) ? mcColours[0] : mcRose}>{node.state}</McLabel>}</g>; })}
-      <McLabel x={15} y={base + 75}>amber leaf: in final pool; rose: excluded</McLabel>{compact ? <McLabel x={15} y={base + 102}>cyan: recursive call</McLabel> : <McLabel x={440} y={base + 75}>cyan: recursive call</McLabel>}</>;
+      {/* Edges run node to node. A call's id sits above it on the side away from its parent edge; a leaf's id sits below it, above its state. */}
+      {nodes.map(node => { const position = positions.get(node.id); return <g key={`e${node.id}`}>{node.children.map(id => { const child = positions.get(id); return <line key={id} x1={position.x} y1={position.y} x2={child.x} y2={child.y} stroke={node.keepBuilding ? '#aaa' : mcRose} strokeDasharray={node.keepBuilding ? undefined : '5 4'} />; })}</g>; })}
+      {nodes.map(node => { const position = positions.get(node.id); const leafIndex = leaves.indexOf(node); return <g key={node.id}><circle cx={position.x} cy={position.y} r={7} fill={node.depth === 0 ? pool.has(node.state) ? mcColours[0] : mcRose : mcColours[1]} />{node.depth > 0 && idSpot.get(node.id)[1] < -20 && <line x1={position.x + (idSpot.get(node.id)[2] === 'end' ? -3 : idSpot.get(node.id)[2] === 'start' ? 3 : 0)} y1={position.y - 26} x2={position.x + (idSpot.get(node.id)[2] === 'end' ? -3 : idSpot.get(node.id)[2] === 'start' ? 3 : 0)} y2={position.y - 8} stroke="#8fa7b3" strokeWidth="1" />}{node.depth > 0 && <McLabel x={position.x + idSpot.get(node.id)[0]} y={position.y + idSpot.get(node.id)[1]} anchor={idSpot.get(node.id)[2]}>{node.id}</McLabel>}{node.depth === 0 && !stagger && <McLabel x={position.x} y={position.y + 27} anchor="middle">{node.id}</McLabel>}{node.state && <McLabel x={position.x} y={position.y + 27 + (stagger ? (leafIndex % 2 ? 18 : 0) : 20)} anchor="middle" colour={pool.has(node.state) ? mcColours[0] : mcRose}>{node.state}</McLabel>}</g>; })}
+      <McLabel x={15} y={base + 95}>amber leaf: in final pool; rose: excluded</McLabel>{compact ? <McLabel x={15} y={base + 122}>cyan: recursive call</McLabel> : <McLabel x={440} y={base + 95}>cyan: recursive call</McLabel>}</>;
   }}</McScene><McPlot label="Ordered signed-time phase leaves from the same construction" xDomain={[-2, 2]} yDomain={[-2, 2]} xLabel="position q" yLabel="momentum r" square series={[{ points: ordered.map(state => [state.position, state.momentum]), dots: true, colour: '#aaa', width: 1 }]}>{({ x, y, left, right, top, bottom }) => {
       const points = ordered.map(state => ({ state, x: x(state.position), y: y(state.momentum) }));
       const placed = [];

@@ -80,7 +80,7 @@
 .xm-lab button:hover:not(:disabled) { border-color: #e2b55a; }
 .xm-lab button:disabled { opacity: 0.5; cursor: default; }
 .xm-lab :is(button, input, select, summary):focus-visible { outline: 2px solid #f0cf84; outline-offset: 3px; }
-.xm-status { margin: 0.6em 0; padding-left: 0.75em; border-left: 2px solid #6b6456; overflow-wrap: anywhere; }
+.xm-status { margin: 0.6em 0; padding-left: 0.75em; border-left: 2px solid #6b6456; overflow-wrap: break-word; }
 .xm-status strong { color: #ecd097; font-weight: 600; }
 .xm-warn { color: #f0c2b1; }
 .xm-more { margin: 0.4em 0; font-size: 0.9375rem; }
@@ -113,6 +113,6 @@
 .xm-run-pages { display: flex; flex-wrap: wrap; gap: 0.35em 0.5em; }
 .xm-run-pages > .xm-hcells { border: 1.6px solid #a39580; border-radius: 2px; background: #1c1a17; }
 
-.external-calculation { margin: 1.3rem 0; padding: 0.9rem 1rem; border-left: 2px solid #baa05e; background: #191714; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.875rem; line-height: 1.9; color: #eed39a; }
+.external-calculation { margin: 1.3rem 0; padding: 0.9rem 1rem; border-left: 2px solid #baa05e; background: #191714; white-space: pre-wrap; overflow-wrap: break-word; font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; font-size: 0.875rem; line-height: 1.9; color: #eed39a; }
 .external-calculation code { padding: 0; background: transparent; color: inherit; font: inherit; }
 .external-memory-lesson .external-download { overflow-wrap: anywhere; }

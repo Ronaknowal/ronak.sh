@@ -38,7 +38,7 @@ function LoopFrame({
     marker = 'loop-arrow-' + round;
   const n = v => number(v).replace('-', '−');
   // Fixed 360 × 350 drawing units scaled to the column: 15-unit text stays near 15 px at 390 px and grows with the column at 200% text.
-  return <div className="duality-loop"><p className="duality-loop__title">{round === 1 ? 'First round' : 'Second round'}</p><svg viewBox="0 0 360 350" role="img" aria-label={`Round ${round}: the coordinator sends price ${n(price)} to both tasks; task 1 replies ${n(requests[0])}, task 2 replies ${n(requests[1])}; excess ${n(requests[0])} + ${n(requests[1])} − ${budget} = ${n(excess)}; next price max(0, ${n(price)} + ${rate}·${n(excess)}) = ${n(next)}.`}>
+  return <div className="duality-loop"><p className="duality-loop__title">{round === 1 ? 'First round' : 'Second round'}</p><svg viewBox="0 -6 360 356" role="img" aria-label={`Round ${round}: the coordinator sends price ${n(price)} to both tasks; task 1 replies ${n(requests[0])}, task 2 replies ${n(requests[1])}; excess ${n(requests[0])} + ${n(requests[1])} − ${budget} = ${n(excess)}; next price max(0, ${n(price)} + ${rate}·${n(excess)}) = ${n(next)}.`}>
       <defs><marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke" /></marker></defs>
       <g fontSize="15" fill="#ddd">
         <path d="M180 22l22 22l-22 22l-22 -22Z" fill={C.price} />
@@ -108,7 +108,7 @@ export function LpPlane({
         strokeDasharray: '6 4'
       })}{p.curve(x => (2 * demand + 6 - 3 * x) / 5, C.price, {
         strokeDasharray: '3 5'
-      })}{p.mark([0,Math.max(demand,2)],'candidate')}{p.mark([Math.max(demand,6),0],'candidate')}{p.mark(z, 'optimum','P')}{p.vector([7, 4], [7.7, 4], C.neutral)}{p.vector([4, 7], [4, 7.7], C.neutral)}</>}</Plot>;
+      })}{p.mark([0,Math.max(demand,2)],'candidate')}{p.mark([Math.max(demand,6),0],'candidate')}{p.mark(z, 'optimum', 'P', { place: 'above-right' })}{p.vector([7, 4], [7.7, 4], C.neutral)}{p.vector([4, 7], [4, 7.7], C.neutral)}</>}</Plot>;
 }
 export function LpPrimal() {
   return <Figure id="D46" caption="Demands x+y≥4 and x+3y≥6" description="The demand constraints leave an unbounded northeast region. Its finite corners cost 20,14,18; the cost-14 line touches at (3,1). Continuation arrows show that the region does not close into a triangle."><LpPlane /><Facts rows={[["Cyan demand", 'x+y≥4', 'objective'], ['Amber demand', 'x+3y≥6', 'candidate'], ['Corners / costs', '(0,4):20; (3,1):14; (6,0):18'], ['Best point / cost', '(3,1) / 14', 'optimum']]} /></Figure>;

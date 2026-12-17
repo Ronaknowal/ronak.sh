@@ -237,7 +237,7 @@ function ProjectionTriangle() {
               stroke="#ddd"
               fill="none"
             />
-            <MLabel x={x(0) + 4} y={y(0) - 9}>
+            <MLabel x={x(0) - 6} y={y(0) + 18} anchor="end">
               W
             </MLabel>
             <MLabel x={x(1) + 8} y={y(0) + 18}>

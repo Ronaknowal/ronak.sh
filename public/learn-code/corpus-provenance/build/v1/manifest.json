@@ -1,0 +1,128 @@
+{
+  "corpus": "lantern-mini-corpus",
+  "version": 1,
+  "parent": null,
+  "dedup_keep_rule": "earliest",
+  "policy": {
+    "file": "policy.json",
+    "sha256": "a4e2593f52dded9ebab1fc792bade6eec34496df8feaba8b121b5e0549cef6a2"
+  },
+  "code": {
+    "file": "corpus_pipeline.py",
+    "sha256": "b2a940332df8eca65735f053bbafe992a179d11061a8f6927400fdbd0cdca3b5"
+  },
+  "inputs": {
+    "raw-records.jsonl": "2021aa6fb8101f9e2c93a6811ec5d7c8acbf3036f92755a6bd14c994a5eabfa8"
+  },
+  "transforms": [
+    "policy-gate-v1",
+    "normalise-nfc-v1",
+    "redact-contact-v1",
+    "dedup-exact-v1",
+    "chunk-words-v1",
+    "shard-hash-v1"
+  ],
+  "sources": {
+    "gutenberg-alice": {
+      "terms": "gutenberg-header-statement",
+      "decision": "include",
+      "keep_notice": false
+    },
+    "requests-docs": {
+      "terms": "Apache-2.0",
+      "decision": "include",
+      "keep_notice": true
+    },
+    "attrs-docs": {
+      "terms": "MIT",
+      "decision": "include",
+      "keep_notice": true
+    },
+    "idna-docs": {
+      "terms": "BSD-3-Clause",
+      "decision": "include",
+      "keep_notice": true
+    },
+    "certifi-docs": {
+      "terms": "MPL-2.0",
+      "decision": "review",
+      "keep_notice": false
+    },
+    "lantern-forum": {
+      "terms": "created-for-lesson",
+      "decision": "include",
+      "keep_notice": false
+    },
+    "fan-mirror": {
+      "terms": "none found",
+      "decision": "exclude",
+      "keep_notice": false
+    }
+  },
+  "shards": [
+    {
+      "file": "shards/shard-0.jsonl",
+      "sha256": "d38ba1f1c43500174552b246d05317a6a64b34f5a69eac3a80f07578433051e6",
+      "chunks": 21,
+      "records": [
+        "al02",
+        "al03",
+        "al04",
+        "al05",
+        "f02",
+        "f03",
+        "f07",
+        "f09",
+        "id01",
+        "rq03"
+      ],
+      "sources": [
+        "gutenberg-alice",
+        "idna-docs",
+        "lantern-forum",
+        "requests-docs"
+      ]
+    },
+    {
+      "file": "shards/shard-1.jsonl",
+      "sha256": "86e84aa49389e8070cca7ce9a4c968d3073c21ed84d5e5075c21e3c6ac0a6f88",
+      "chunks": 11,
+      "records": [
+        "al01",
+        "at01",
+        "at03",
+        "f04",
+        "f05",
+        "id02",
+        "rq02"
+      ],
+      "sources": [
+        "attrs-docs",
+        "gutenberg-alice",
+        "idna-docs",
+        "lantern-forum",
+        "requests-docs"
+      ]
+    },
+    {
+      "file": "shards/shard-2.jsonl",
+      "sha256": "71bde7dd548986b6629af522fb8b22c34337db15ae18302f5165a2a8e5c112e6",
+      "chunks": 7,
+      "records": [
+        "at02",
+        "f01",
+        "f06",
+        "rq01"
+      ],
+      "sources": [
+        "attrs-docs",
+        "lantern-forum",
+        "requests-docs"
+      ]
+    }
+  ],
+  "lineage": {
+    "file": "lineage.jsonl",
+    "sha256": "6a72a2b9896e3416758e5bf5671e6b90e1e40c95014bb20218f3d810489318b5"
+  }
+}

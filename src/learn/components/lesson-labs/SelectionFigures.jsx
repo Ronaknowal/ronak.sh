@@ -70,7 +70,10 @@ function QuestionMapDrawing({ route }) {
     const cell = Math.max(0.95 * fs, Math.min(1.5 * fs, (Math.min(width, 26 * fs) - idW - 0.8 * fs) / (columns + 1.6)));
     const gridW = idW + cell * columns + 0.6 * cell + cell;
     const processW = Math.max(...Object.values(ROUTES).flatMap(r => r.steps.map(s => textWidth(s[0], fs)))) + 1.4 * fs;
-    const side = width >= gridW + processW + 4 * fs;
+    // The gap between table and process holds the "fitted once/again" label above its arrow, so it is
+    // as wide as the longest such label (the same for every route, so switching keeps the layout).
+    const gap = Math.max(3 * fs, ...Object.values(ROUTES).filter(r => r.model).map(r => textWidth(r.model, fs) + 1.2 * fs));
+    const side = width >= gridW + gap + processW + fs;
     const top = 2.6 * fs;
     const rowH = 1.15 * cell;
     const gridX = 0;
@@ -111,7 +114,7 @@ function QuestionMapDrawing({ route }) {
       parts.push(<line key="x2" x1={x0 + cell - 2} y1={y0 + 2} x2={x0 + 2} y2={y1 - 2} stroke={C.focus} strokeWidth="2" />);
     }
     // The process: a vertical chain of operations, to the side or underneath.
-    const px = side ? gridW + 3 * fs : 0;
+    const px = side ? gridW + gap : 0;
     const py = side ? top : tableBottom + (spec.model ? 3.8 : 2.4) * fs;
     const boxW = processW;
     const boxH = 1.9 * fs;

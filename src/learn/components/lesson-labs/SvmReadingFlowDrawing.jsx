@@ -85,6 +85,27 @@ export function Grid({ matrix, rows, columns, x = 100, y = 65, cell = 100, heigh
 }
 // Equal scales in both coordinates. Clipping is geometric; feet remain their
 // actual coordinates instead of being moved to the border of the viewport.
+// Label placement against strokes: a label's box (16-unit text, about 0.58 em per character) must not
+// meet any drawn line segment. segmentHitsBox clips the segment to the box (Liang–Barsky).
+export function textBox(x, y, text, anchor = 'start', size = 16) {
+  const width = String(text).length * size * .58 + 4, left = anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x;
+  return { x0: left - 2, x1: left + width + 2, y0: y - size * .85, y1: y + size * .3 };
+}
+export function segmentHitsBox([x1, y1, x2, y2], box) {
+  let t0 = 0, t1 = 1; const dx = x2 - x1, dy = y2 - y1;
+  for (const [p, q] of [[-dx, x1 - box.x0], [dx, box.x1 - x1], [-dy, y1 - box.y0], [dy, box.y1 - y1]]) {
+    if (p === 0) { if (q < 0) return false; continue; }
+    const r = q / p; if (p < 0) { if (r > t1) return false; if (r > t0) t0 = r; } else { if (r < t0) return false; if (r < t1) t1 = r; }
+  }
+  return true;
+}
+// The drawn segment of the level set w·x + b = level inside the ±range square, in drawing units.
+export function levelSegment(w, b, level, range, map) {
+  const vertices = [];
+  if (w[1] !== 0) for (const x of [-range, range]) { const y = (level - b - w[0] * x) / w[1]; if (Math.abs(y) <= range + 1e-10) vertices.push(map([x, y])); }
+  if (w[0] !== 0) for (const y of [-range, range]) { const x = (level - b - w[1] * y) / w[0]; if (Math.abs(x) <= range + 1e-10) vertices.push(map([x, y])); }
+  return vertices.length < 2 ? null : [vertices[0][0], vertices[0][1], vertices[1][0], vertices[1][1]];
+}
 export function Plane({ points, w = [1, 0], b = 0, levels = [0], query, foot, range = 3, size = 400, children, field, showBoundaryLabels = false, label = 'Equal-scale input coordinates, class −1 rose squares and class +1 blue circles', maxEm = 21, footLabel = true }) {
   const clip = useId(), pad = 44, extent = size - 2 * pad, map = ([x, y]) => [pad + extent * (x + range) / (2 * range), size - pad - extent * (y + range) / (2 * range)];
   const line = level => {
@@ -105,6 +126,13 @@ export function Plane({ points, w = [1, 0], b = 0, levels = [0], query, foot, ra
   const spots = [cueBase.map((v, i) => v + .5 * unit[i] + .34 * tangent[i]), cueBase.map((v, i) => v + .5 * unit[i] - .34 * tangent[i]), cueBase.map((v, i) => v + 1.36 * unit[i]), cueBase.map((v, i) => v + .5 * unit[i] + .6 * tangent[i]), cueBase.map((v, i) => v + .5 * unit[i] - .6 * tangent[i]), cueBase.map((v, i) => v + 1.3 * unit[i] + .45 * tangent[i]), cueBase.map((v, i) => v + 1.3 * unit[i] - .45 * tangent[i]), cueBase.map((v, i) => v + .5 * unit[i] + .95 * tangent[i]), cueBase.map((v, i) => v + .5 * unit[i] - .95 * tangent[i])];
   const clear = p => Math.abs(p[0]) <= range - .3 && Math.abs(p[1]) <= range - .3 && Math.abs(p[0]) > .3 && Math.abs(p[1]) > .3 && points.every(q => Math.hypot(q.x[0] - p[0], q.x[1] - p[1]) > .55 && Math.hypot(q.x[0] + .3 - p[0], q.x[1] + .22 - p[1]) > .5);
   const mid = map(spots.find(clear) || spots[0]);
+  // Every stroke a tick or observation label must avoid: the drawn level lines, both axes and the w cue.
+  const strokes = [...levels.map(level => levelSegment(w, b, level, range, map)).filter(Boolean), [pad, origin[1], size - pad + 6, origin[1]], [origin[0], size - pad, origin[0], pad - 6], ...(norm > 0 ? [[start[0], start[1], end[0], end[1]]] : [])];
+  const placeMark = (x, y, p) => {
+    const candidates = [[p.labelDx ?? 12, p.labelDy ?? -10, p.anchor ?? 'start'], [12, -10, 'start'], [-12, -10, 'end'], [12, 24, 'start'], [-12, 24, 'end'], [15, 6, 'start'], [-15, 6, 'end'], [0, -20, 'middle'], [0, 32, 'middle']];
+    const marks = points.filter(q => q !== p).map(q => map(q.x));
+    return candidates.find(([dx, dy, anchor]) => { const box = textBox(x + dx, y + dy, p.id ?? '', anchor); return box.x0 >= 0 && box.x1 <= size && box.y0 >= 0 && box.y1 <= size && !strokes.some(seg => segmentHitsBox(seg, box)) && !marks.some(([mx, my]) => mx + 9 > box.x0 && mx - 9 < box.x1 && my + 9 > box.y0 && my - 9 < box.y1); }) || candidates[0];
+  };
   const normalCue = norm > 0 && <><Wire x1={start[0]} y1={start[1]} x2={end[0]} y2={end[1]} hue={colors.query} arrow strokeWidth={2}/><Text x={mid[0]} y={mid[1] + 6} anchor="middle" hue={colors.query}>w</Text></>;
   return <Scene label={label} width={size} height={size} maxEm={maxEm}>
     <defs><clipPath id={clip}><rect x={pad} y={pad} width={extent} height={extent}/></clipPath></defs>
@@ -114,10 +142,10 @@ export function Plane({ points, w = [1, 0], b = 0, levels = [0], query, foot, ra
     }))}{!showBoundaryLabels && levels.map(line)}</g>
     <Wire x1={pad} y1={origin[1]} x2={size - pad + 6} y2={origin[1]} arrow/><Wire x1={origin[0]} y1={size - pad} x2={origin[0]} y2={pad - 6} arrow/>
     <Text x={size - 14} y={origin[1] - 8} anchor="end">x₁</Text><Text x={origin[0] + 10} y={pad - 4}>x₂</Text>
-    {[-range, range].map(v => <g key={v}><Text x={map([v, 0])[0] + (v < 0 ? 4 : -4)} y={origin[1] + 22} anchor={v < 0 ? 'start' : 'end'}>{number(v)}</Text><Text x={origin[0] - 8} y={map([0, v])[1] + (v < 0 ? -6 : 16)} anchor="end">{number(v)}</Text></g>)}
+    {[-range, range].map(v => { const xt = map([v, 0])[0] + (v < 0 ? 4 : -4), xa = v < 0 ? 'start' : 'end', yt = map([0, v])[1] + (v < 0 ? -6 : 16), xBelow = !strokes.some(seg => segmentHitsBox(seg, textBox(xt, origin[1] + 22, number(v), xa))), yLeft = !strokes.some(seg => segmentHitsBox(seg, textBox(origin[0] - 8, yt, number(v), 'end'))); return <g key={v}><Text x={xt} y={xBelow ? origin[1] + 22 : origin[1] - 8} anchor={xa}>{number(v)}</Text><Text x={yLeft ? origin[0] - 8 : origin[0] + 8} y={yt} anchor={yLeft ? 'end' : 'start'}>{number(v)}</Text></g>; })}
     {showBoundaryLabels && <g clipPath={`url(#${clip})`}>{levels.map(line)}</g>}
     {!showBoundaryLabels && normalCue}
-    {points.map((p, i) => { const [x, y] = map(p.x); return <Mark key={i} x={x} y={y} kind={p.y} label={p.id} support={p.support} labelDx={p.labelDx ?? 12} labelDy={p.labelDy ?? -10} anchor={p.anchor}/>; })}
+    {points.map((p, i) => { const [x, y] = map(p.x), spot = placeMark(x, y, p); return <Mark key={i} x={x} y={y} kind={p.y} label={p.id} support={p.support} labelDx={spot[0]} labelDy={spot[1]} anchor={spot[2]}/>; })}
     {query && (() => { const [qx, qy] = map(query); return <Mark x={qx} y={qy} kind={0} label="x"/>; })()}
     {foot && query && (() => { const [qx, qy] = map(query), [fx, fy] = map(foot), dx = qx - fx, dy = qy - fy, length = Math.hypot(dx, dy), nx = dx / length * 9, ny = dy / length * 9; return <g>
       <Wire x1={qx} y1={qy} x2={fx} y2={fy} dash="2 4" hue={colors.query}/><circle cx={fx} cy={fy} r="4" fill={colors.query}/><path d={`M${fx - ny},${fy + nx}l${nx},${ny}l${ny},${-nx}`} stroke={colors.query} fill="none"/>{footLabel && <Text x={fx - 12} y={fy + 26} anchor="end">foot</Text>}

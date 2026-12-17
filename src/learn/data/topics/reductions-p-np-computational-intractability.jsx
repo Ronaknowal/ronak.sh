@@ -170,7 +170,7 @@ export default {
     <RunnableExample example={intractabilityExamples.path} />
     <Prose>This implementation uses O(n) arithmetic/comparison operations and O(n) stored values for reconstruction, with the usual integer bit-cost caveat. Extra long-range conflict edges invalidate the prefix summary: a previously selected position may conflict with a much later one even when the immediately preceding position was excluded. A theorem for arbitrary graphs does not make their path restriction hard, and a path algorithm does not solve arbitrary graphs.</Prose>
     <LessonTable caption="Choose the guarantee, then choose the method" headers={['Situation', 'Useful contract', 'What still needs checking']} rows={[
-      ['Few variables or strong constraints', 'Exact enumeration/backtracking with a witness', 'Worst-case work, pruning soundness and timeout status'],
+      ['Few variables or strong constraints', <>Exact enumeration/<wbr />backtracking with a witness</>, 'Worst-case work, pruning soundness and timeout status'],
       ['Small nonnegative target', 'Pseudopolynomial exact DP', 'Numeric magnitude, once-only semantics and memory'],
       ['Small vertex-cover budget k', 'Exact parameterized edge branching', 'Parameter size, full branch coverage and copied-state cost'],
       ['A verified path conflict structure', 'Polynomial exact prefix DP', 'Whether extra edges invalidate the state'],

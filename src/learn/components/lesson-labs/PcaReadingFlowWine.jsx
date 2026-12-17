@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { FileName } from '../content/FileName.jsx';
 import { CoordinatePlane } from './PcaReadingFlowFoundation.jsx';
 import { formatNumber, recordNames } from "../../data/pca-geometry.js";
 import { Arrow, Controls, DataTable, Drawing, Figure, Matrix, NumberField, useNumericDrafts } from './PcaReadingFlowPrimitives.jsx';
@@ -179,7 +180,13 @@ export function WineCoordinateMap() {
   const y = value => 300 - (value - domains[1][0]) / (domains[1][1] - domains[1][0]) * 245;
   const selected = rows[input.values[0]];
   const labelX = Math.min(Math.max(x(selected.coordinates[0]), 75), 285);
-  const labelBelow = y(selected.coordinates[1]) < 82;
+  // The ID tag takes the side of the selected ring (above, below, right, left) that covers no other point;
+  // where every side would cover one, the ID is given only in the caption and readout below.
+  const sx = x(selected.coordinates[0]), sy = y(selected.coordinates[1]), tagW = ('ID ' + selected.index).length * 8.7;
+  const tagOptions = [[labelX, sy - 12, 'middle'], [labelX, sy + 24, 'middle'], [sx + 11, sy + 5, 'start'], [sx - 11, sy + 5, 'end']].filter(([tx, ty]) => ty > 40 && ty < 335 && tx > 40);
+  const tagBox = ([tx, ty, anchor]) => { const x0 = anchor === 'start' ? tx : anchor === 'end' ? tx - tagW : tx - tagW / 2; return [x0 - 4, ty - 15, x0 + tagW + 4, ty + 5]; };
+  const covered = option => { const [x0, y0, x1, y1] = tagBox(option); return rows.filter(row => { const px = x(row.coordinates[0]), py = y(row.coordinates[1]); return px > x0 && px < x1 && py > y0 && py < y1; }).length; };
+  const tag = tagOptions.reduce((best, option) => covered(option) < covered(best) ? option : best, tagOptions[0]);
   function reset() {
     setPair([0, 1]);
     setOverlay(true);
@@ -213,8 +220,7 @@ export function WineCoordinateMap() {
       })}
       <text x={52} y={31}>PC{pair[1] + 1} scores</text>
       <text x={180} y={352} textAnchor="middle">PC{pair[0] + 1} scores</text>
-      <text x={labelX} y={labelBelow ? y(selected.coordinates[1]) + 24 : y(selected.coordinates[1]) - 12}
-        textAnchor="middle" fill="#efbd6d">ID {selected.index}</text>
+      {covered(tag) === 0 && <text x={tag[0]} y={tag[1]} textAnchor={tag[2]} fill="#efbd6d">ID {selected.index}</text>}
       </g>
     </Drawing>
     <Controls onReset={reset}>
@@ -348,7 +354,7 @@ export function ValidationRowDecoder() {
   }));
   return <Figure job="D27" title="Decode one held-out record with the saved training basis"
     description="The chosen validation position addresses an original row ID. A kept count changes the saved-direction products and decoded row; a feature selector changes only the inspected output column."
-    caption={`Derived forward calculation from saved training state. Validation position ${position} → original row ID ${rowId}; k = ${kept}. Selected feature ${feature + 1}: ${wineState.wineFeatures[feature]}. Row standardized loss ${formatNumber(state.standardizedSquaredLoss, 6)}; it is distinct from the saved aggregate validation curve.`}>
+    caption={<>Derived forward calculation from saved training state. Validation position {position} → original row ID {rowId}; k = {kept}. Selected feature {feature + 1}: <FileName name={wineState.wineFeatures[feature]} />. Row standardized loss {formatNumber(state.standardizedSquaredLoss, 6)}; it is distinct from the saved aggregate validation curve.</>}>
     <Drawing width={360} height={325} title="Saved row projection and selected-feature decoder"
       description="The full thirteen-feature standardized row supplies every score; each retained score contributes through its saved coefficient to the selected restored feature.">
       <text x={15} y={24}>Validation position {position} → original row {rowId}</text>

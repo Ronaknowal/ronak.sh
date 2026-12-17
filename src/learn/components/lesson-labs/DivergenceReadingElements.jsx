@@ -5,7 +5,7 @@ export const COLORS = { P: '#e6ad55', Q: '#79b8e8', difference: '#baa4e8', neutr
 export function fmt(value, digits = 6) {
   if (value === Infinity) return '∞';
   if (value === -Infinity) return '−∞';
-  if (value === null || !Number.isFinite(value)) return 'undefined';
+  if (value === null || !Number.isFinite(value)) return 'not defined';
   // Roundoff below 1e-12 is shown as an exact zero; learner text uses a true minus sign.
   if (Math.abs(value) < 1e-12) return '0';
   if (Math.abs(value) < 10 ** -digits) {

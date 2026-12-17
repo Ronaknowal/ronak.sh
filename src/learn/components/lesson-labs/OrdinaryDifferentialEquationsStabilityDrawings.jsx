@@ -4,7 +4,7 @@ import { linearSystemState } from '../../data/ordinary-differential-equations-mo
 import { CoupledCompartments } from './OrdinaryDifferentialEquationsLinearDrawings.jsx';
 import {
   OdeFigure, OdeScene, OdePanels, OdePlot, OdeLabel, OdeArrow, OdeTable,
-  odeSamples, odeFormat as f, odeColours as colour,
+  odeSamples, odeClipRuns, odeFormat as f, odeColours as colour,
 } from './OrdinaryDifferentialEquationsReadingPrimitives.jsx';
 
 const norm = vector => Math.hypot(...vector);
@@ -29,11 +29,12 @@ function PhasePortrait({ title, eigenvalues, verdict, matrix, starts, duration, 
     <rect x={X(-2)} y={Y(2)} width={X(2) - X(-2)} height={Y(-2) - Y(2)} fill="none" stroke="#333" />
     <line x1={X(-2)} x2={X(2)} y1={Y(0)} y2={Y(0)} stroke="#555" />
     <line x1={X(0)} x2={X(0)} y1={Y(-2)} y2={Y(2)} stroke="#555" />
-    {eigenlines.map(([a, b], index) => <line key={index} x1={X(-2.2 * a)} y1={Y(-2.2 * b)} x2={X(2.2 * a)} y2={Y(2.2 * b)}
+    {eigenlines.map(([a, b], index) => <line key={index} x1={X(-2 * a)} y1={Y(-2 * b)} x2={X(2 * a)} y2={Y(2 * b)}
       stroke={pale} strokeWidth={3} strokeOpacity={.55} clipPath={`url(#${clipId})`} />)}
     <g clipPath={`url(#${clipId})`}>
-      {paths.map((points, index) => <polyline key={index} points={points.map(([a, b]) => `${X(a)},${Y(b)}`).join(' ')}
-        fill="none" stroke={colour.state} strokeWidth={1.6} />)}
+      {paths.flatMap((points, index) => odeClipRuns(points.map(([a, b]) => [X(a), Y(b)]),
+        { left: X(-2), right: X(2), top: Y(2), bottom: Y(-2) }).map((run, part) => <polyline key={`${index}/${part}`}
+        points={run.map(point => point.join(',')).join(' ')} fill="none" stroke={colour.state} strokeWidth={1.6} />))}
     </g>
     {paths.map((points, index) => {
       const visible = points.map((point, at) => [point, at]).filter(([point]) => inBox(point));
@@ -52,7 +53,7 @@ function PhasePortrait({ title, eigenvalues, verdict, matrix, starts, duration, 
       return <polygon key={index} points={head.map(point => point.join(',')).join(' ')} fill={colour.state} />;
     })}
     <OdeLabel x={X(2) + 5} y={Y(0) + 5} colour="#bbb">x₁</OdeLabel>
-    <OdeLabel x={X(0)} y={Y(2) - 4} anchor="middle" colour="#bbb">x₂</OdeLabel>
+    <OdeLabel x={X(0)} y={Y(2) - 7} anchor="middle" colour="#bbb">x₂</OdeLabel>
     <OdeLabel x={X(-2)} y={Y(-2) + 22} colour="#bbb">−2</OdeLabel>
     <OdeLabel x={X(2)} y={Y(-2) + 22} anchor="end" colour="#bbb">2</OdeLabel>
     <OdeLabel x={10} y={366}>{verdict}</OdeLabel>

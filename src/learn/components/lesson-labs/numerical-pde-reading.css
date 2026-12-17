@@ -1,11 +1,11 @@
-.npde-lesson{overflow-wrap:anywhere;min-width:0;container-type:inline-size}
+.npde-lesson{overflow-wrap:break-word;min-width:0;container-type:inline-size}
 .npde-lesson :is(code,pre){font-size:.9rem}
 .npde-lesson .npde-reading-object,.npde-lesson .npde-investigation{margin:1.5rem 0;min-width:0}
 .npde-lesson .npde-scene{width:100%;min-width:0}
 .npde-lesson .npde-scene svg{display:block;width:100%;overflow:hidden}
 .npde-lesson .npde-scene text{font:15px ui-monospace,monospace}
 .npde-lesson .npde-scene text:not([fill]){fill:#e5e7ec}
-.npde-lesson .npde-scene text:is(.npde-mark-label,.npde-cell,.npde-coef){font-size:13px}
+.npde-lesson .npde-scene text:is(.npde-mark-label,.npde-value-label,.npde-cell,.npde-coef){font-size:13px}
 .npde-lesson .npde-scene text.npde-tick{font-size:12px}
 .npde-lesson .npde-scene text.npde-tick:not([fill]){fill:#b9bec7}
 .npde-lesson .npde-pair.npde-stack{grid-template-columns:minmax(0,1fr)}
@@ -47,7 +47,7 @@
 @container(min-width:48rem){.npde-lesson .npde-pair:not(.npde-stack){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .npde-lesson .npde-pair> *{min-width:0;max-width:100%}
-.npde-lesson :not(pre)>code{white-space:normal;overflow-wrap:anywhere}
+.npde-lesson :not(pre)>code{white-space:normal;overflow-wrap:break-word;word-break:normal}
 .npde-lesson .npde-control input{margin:0;display:block}
 
 .npde-legend svg{width:2rem;height:.5rem;flex:none;overflow:visible}
@@ -56,3 +56,5 @@
 .npde-reading-region .npde-selected-row>th{border-left:2px solid #dce0e5}
 .npde-reading-region .npde-selected-row>td:last-child{border-right:2px solid #dce0e5}
 .npde-work-timeline>div{margin:1.2rem 0}
+/* Drawing labels mask the faint grid behind them, so no grid line runs through a value. */
+.npde-lesson .npde-scene text:is(.npde-mark-label,.npde-value-label,.npde-tick){paint-order:stroke;stroke:#090b0d;stroke-width:4px;stroke-linejoin:round}

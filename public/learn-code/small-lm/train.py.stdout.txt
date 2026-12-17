@@ -1,0 +1,16 @@
+update   100  train loss 2.4004 nats  lr 2.00e-03  tune 3.5238 bits per byte
+update   200  train loss 2.3809 nats  lr 1.98e-03  tune 3.4668 bits per byte
+update   300  train loss 2.2701 nats  lr 1.91e-03  tune 3.3920 bits per byte
+update   400  train loss 2.1548 nats  lr 1.80e-03  tune 3.1990 bits per byte
+update   500  train loss 2.1049 nats  lr 1.66e-03  tune 3.0788 bits per byte
+update   600  train loss 2.0719 nats  lr 1.49e-03  tune 2.9609 bits per byte
+update   700  train loss 2.0380 nats  lr 1.30e-03  tune 2.8631 bits per byte
+update   800  train loss 1.8834 nats  lr 1.10e-03  tune 2.7631 bits per byte
+update   900  train loss 1.7932 nats  lr 9.02e-04  tune 2.6863 bits per byte
+update  1000  train loss 1.7802 nats  lr 7.11e-04  tune 2.6217 bits per byte
+update  1100  train loss 1.7819 nats  lr 5.40e-04  tune 2.5763 bits per byte
+update  1200  train loss 1.7070 nats  lr 3.98e-04  tune 2.5443 bits per byte
+update  1300  train loss 1.5987 nats  lr 2.90e-04  tune 2.5209 bits per byte
+update  1400  train loss 1.6193 nats  lr 2.23e-04  tune 2.4980 bits per byte
+update  1500  train loss 1.6737 nats  lr 2.00e-04  tune 2.4961 bits per byte
+stopped at update 1500; final tune 2.4961 bits per byte; best 2.4961 at update 1500; 288.4 s (varies)

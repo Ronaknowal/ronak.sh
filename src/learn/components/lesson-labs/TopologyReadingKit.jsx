@@ -65,8 +65,9 @@ export function Dot({ x, y, r = 4.5, fill = NEUTRAL, stroke = 'none', dashed = f
 
 export function Label({ x, y, children, anchor = 'middle', tone = INK, size = 13, weight = 400, italic = false }) {
   // A thin page-coloured halo keeps labels legible where they cross lines or fills.
-  // Labels never go below 12 user units, so they stay legible when panels shrink at large text sizes.
-  return <text x={x} y={y} textAnchor={anchor} fill={tone} fontSize={Math.max(size, 12)} fontWeight={weight} fontStyle={italic ? 'italic' : undefined}
+  // Labels never go below 12.3 user units, so they stay at 12 px or more when a 352-unit panel shrinks
+  // to a 349 px column (390 px wide with a 32 px default text size).
+  return <text x={x} y={y} textAnchor={anchor} fill={tone} fontSize={Math.max(size, 12.3)} fontWeight={weight} fontStyle={italic ? 'italic' : undefined}
     stroke={tone === DARK_INK ? "none" : PAPER} strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" pointerEvents="none">{children}</text>;
 }
 

@@ -1,0 +1,6 @@
+training times: 80  held-out times: 80
+training  routes (hidden in the file): bike 42, bus 26, train 12
+training  range 12.1 to 59.6 min, mean 28.29 min
+held-out  routes (hidden in the file): bike 41, bus 24, train 15
+held-out  range 12.5 to 66.8 min, mean 29.99 min
+first five training times: [19.4, 33.4, 16.0, 21.9, 17.5]

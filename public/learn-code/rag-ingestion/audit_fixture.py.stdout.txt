@@ -1,0 +1,13 @@
+Invariant checks after the last sync (S2). PASS means the invariant holds.
+
+1. current versions only
+2. deleted documents gone
+3. permissions current
+4. no forbidden results
+5. cached citations valid
+
+pipeline                           1     2     3     4     5
+correct pipeline                PASS  PASS  PASS  PASS  PASS
+no deletes                      FAIL  FAIL  PASS  FAIL  FAIL
+permissions at first ingest     PASS  PASS  FAIL  PASS  PASS
+no permission filter            PASS  PASS  PASS  FAIL  PASS

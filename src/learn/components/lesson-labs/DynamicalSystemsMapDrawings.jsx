@@ -30,7 +30,7 @@ function Cobweb({ label, r, values, cursor, marks = null }) {
       </>}
       <DynPoint x={x(values[cursor])} y={y(values[cursor])} colour={c.text} r={5} />
       {marks?.({ x, y })}
-      <DynText x={x(0.98)} y={y(0.92)} anchor="end" colour={c.guide}>y = x</DynText>
+      <DynText x={x(1)} y={y(1) - 8} anchor="end" colour={c.guide}>y = x</DynText>
     </g>}
   </DynPlot>;
 }
@@ -77,9 +77,9 @@ export function FixedPointMultiplier() {
         series={[{ points: [[0, 0], [1, 1]], colour: c.guide, dashed: true }, { points: dynSamples(0, 1, F, 160), colour: c.derived }]}>
         {({ x, y }) => <g>
           <DynPoint x={x(0)} y={y(0)} kind="open" colour={c.text} /><DynPoint x={x(0.6)} y={y(0.6)} colour={c.first} />
-          <DynText x={x(0.04)} y={y(0.06)} colour={c.text}>slope 2.5</DynText>
+          <DynText x={x(0.16)} y={y(0.05)} colour={c.text}>slope 2.5</DynText>
           <rect x={x(0.55)} y={y(0.65)} width={x(0.65) - x(0.55)} height={y(0.55) - y(0.65)} fill="none" stroke={c.guide} />
-          <DynText x={x(0.66)} y={y(0.66)} colour={c.guide}>zoom</DynText>
+          <DynText x={x(0.57)} y={y(0.7)} anchor="end" colour={c.guide}>zoom</DynText>
         </g>}
       </DynPlot>
       <DynPlot label="Magnified window around 0.6: tangent of slope −0.5 sends +0.02 to −0.01" xDomain={[0.55, 0.65]} yDomain={[0.55, 0.65]} equal width={330} height={330}
@@ -272,7 +272,7 @@ export function GrowthBudget() {
       xTicks={[0, 10, 19, 25]} yTicks={[-5, -3, Math.log10(0.02), -1]} margin={{ left: 72 }} xLabel="update n" yLabel="log₁₀ e(n)"
       series={[{ points: dynSamples(0, 25, n => Math.log10(1e-5) + 0.4 * n / Math.LN10), colour: c.correction }]}
       references={[{ axis: 'y', value: Math.log10(0.02), colour: c.guide }, { axis: 'x', value: crossing, colour: c.text }]}>
-      {({ x, y }) => <DynText x={x(24.5)} y={y(Math.log10(0.02)) + 18} anchor="end" colour={c.guide}>tolerance 0.02</DynText>}
+      {({ x, y }) => <DynText x={x(1)} y={y(Math.log10(0.02)) - 8} colour={c.guide}>tolerance 0.02</DynText>}
     </DynPlot>
     <DynScene label="Renormalization: a short tangent vector is multiplied, its gain is recorded, and it is rescaled back to its starting length" width={440} height={110}>
       {[0, 1, 2].map(k => <g key={k}>

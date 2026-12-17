@@ -1,0 +1,50 @@
+{
+  "topicId": "gan-variants-dcgan-wgan-stylegan-cyclegan-pix2pix",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/gan-variants-dcgan-wgan-stylegan-cyclegan-pix2pix/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T14:03:46.625976+00:00",
+      "manuscript": "src/learn/data/topics/gan-variants.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/GanVarDrawings.jsx",
+      "files": {
+        "src/learn/data/topics/gan-variants.jsx": "d827bd7634b192868b64ff200d3b0af9b003b990a7a0335dd9b5be4363f92f6d",
+        "src/learn/components/lesson-labs/GanVarDrawings.jsx": "985a14e4facb9e32b5511f385fd9d9eaf58790a545ce5ea31708b42bc9909dee",
+        "src/learn/components/lesson-labs/GanVarLabs.jsx": "c38ad53cd37041847e220f44d7de0bfa681b1b4c24dc7c71f477a729b4208db0",
+        "src/learn/components/lesson-labs/GanVarShared.jsx": "f92e587529110ef0e99abd982aeb0343cae2f3c97dbe4491a17841c80e231335",
+        "src/learn/components/lesson-labs/ganvar.css": "ac35123c1b76fea28f3a5beaf026a58522e2827e6e6b42d0700aaa91cb21a53d",
+        "src/learn/data/ganvar-model.js": "bb05976be6150552a299e199b91b55949d7d10c8c2a4ff44437dae53ada47512",
+        "src/learn/data/ganvar-data.js": "0affba53f1d7645b035330a49004dceb1c4f749e2abd9b88f283a789b46173bb",
+        "public/learn-code/gan-variants/README.md": "9645fea05c54e79dfbc15e632ff1d3a75c31017687343247dfa930bccb14e9dc",
+        "public/learn-code/gan-variants/building_blocks.py": "8c1177a6cf6bdb94a26869c759f48125cb7a1a8921ee96aa4392d9dfc43b95f5",
+        "public/learn-code/gan-variants/building_blocks.py.stdout.txt": "c87f63a1bdf0a9f8dcf3593c640a3118fa32743169f39fe120e22e31ffe1b375",
+        "public/learn-code/gan-variants/critics.json": "8a9625b4cc5ab307577152a7d317282a9a6283d128253ed98043c7a4b689ec84",
+        "public/learn-code/gan-variants/cyclegan.json": "07d36ba4618543d11768933fceb807f5463c25eb15be19d6b01bdda63bdd8117",
+        "public/learn-code/gan-variants/cyclegan_digits.py": "ebc668f7691c6f82b96a09cf8595adcf47c148c90c157a4656b5d92e2e2690b7",
+        "public/learn-code/gan-variants/cyclegan_digits.py.stdout.txt": "2873d4278ad76b4d1ba8b0975c99552277131f3f2198664dcb742c97ef0aa63c",
+        "public/learn-code/gan-variants/data-provenance.md": "1bc5bed46f549cf0c8a27dd86d94b05f2684abc3c78d0a515a85c65309b261dc",
+        "public/learn-code/gan-variants/dcgan.json": "43c9e2ee26d94234ebf87245be2032a37900c32c44bd8586c711ec6179859751",
+        "public/learn-code/gan-variants/dcgan_digits.py": "06d4d90d5d1248e9206646b3818dd290ede42fc10a2057ccfead51da62d7398c",
+        "public/learn-code/gan-variants/dcgan_digits.py.stdout.txt": "664c99096762ef7c50923c1a6f44ba6b4cb265f72b9c2a37c05fa8cef5ea1dbb",
+        "public/learn-code/gan-variants/earth_mover.py": "0d4b30a35cb65dc6e51799b5d6f617495c416d3c4059b9e9a435ace7d82cc43f",
+        "public/learn-code/gan-variants/earth_mover.py.stdout.txt": "cc60b14a4a23323df15e67a84ec8842205476806848678887bf7aa4e7e2234d5",
+        "public/learn-code/gan-variants/pix2pix.json": "68dd08c91db06699d233dfa288ed51bac1d5a8d6544ae466684103b0284d7fae",
+        "public/learn-code/gan-variants/pix2pix_digits.py": "a9e5c6807bd6be6bf810d518d4c78c9d9aed4fcabb1ef9f8472b08c0a88ffbe2",
+        "public/learn-code/gan-variants/pix2pix_digits.py.stdout.txt": "47707412b2ead7a503080e5aa6a79f1064fce30bd8eac988373ed0bdd1c07c23",
+        "public/learn-code/gan-variants/style.json": "8398b741c816a63e274ac2d9feae4783a96d6e43ccc917681b9e0349f0190feb",
+        "public/learn-code/gan-variants/style_digits.py": "b9e8103160fff380ae6a8cd50b0f9b251dd6e71707815512dd259c17b589b333",
+        "public/learn-code/gan-variants/style_digits.py.stdout.txt": "c40c7f1eb842fd69c819d92cde0d68d7ab46638cf44c465a5589b6877b071411",
+        "public/learn-code/gan-variants/variants_common.py": "494d4c0e067adcd7d01273406ca373582ac06a0549f3157687bf8d9152626a69",
+        "public/learn-code/gan-variants/visits.json": "c76ab1adb68dc19c9fc88a82a9276212640461502ea6b1117cb6c7c2642576e3",
+        "public/learn-code/gan-variants/wgan_critics.py": "c8e16116a2285589a0a2b99b8e63c6d73f29111881870af4e7eee44f8cc26ac5",
+        "public/learn-code/gan-variants/wgan_critics.py.stdout.txt": "359fb49478757cf936bc4abd60febd87dc5362b1106fbe5512d941d4ee498f36"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2: check the corrections listed in review.md (## Corrections, round 1) against B1-B3 and the minors; then close implementation."
+  }
+}

@@ -484,7 +484,7 @@ const calibrationContent = {
           'the same selection; it is also a different inference procedure from one frozen model'],
       ]} />
     <Prose>Scikit-learn {provenance.environment.scikitLearn} supports{' '}
-      <Code>CalibratedClassifierCV(FrozenEstimator(fitted_pipeline), method="sigmoid")</Code>. The wrapper holds
+      <Code>CalibratedClassifierCV(<wbr />FrozenEstimator(<wbr />fitted_<wbr />pipeline), method="sigmoid")</Code>. The wrapper holds
       the fitted pipeline fixed and uses the observations you pass to fit calibration. It cannot determine
       whether you passed an honest independent split. The estimator's score interface matters: sigmoid
       calibration uses <Code>decision_function</Code> when one is available and otherwise
@@ -680,7 +680,7 @@ const calibrationContent = {
       The <a href={provenance.attribution}>attribution file</a> gives the creators, licences, source row
       identifiers, selection rules, units and hashes.</Prose>
     <Prose><strong>Version requirement:</strong> <Code>uncertainty_experiments.py</Code> needs scikit-learn 1.8 or
-      later, because it calls <Code>CalibratedClassifierCV(..., method="temperature")</Code>. On scikit-learn 1.7
+      later, because it calls <Code>CalibratedClassifierCV(<wbr />..., method="temperature")</Code>. On scikit-learn 1.7
       it stops with an <Code>InvalidParameterError</Code> before printing anything;{' '}
       <Code>calibration_calculations.py</Code> also runs on 1.7. Use Python {provenance.environment.python} and a
       virtual environment, install the versions below, and run the two files in order. The first

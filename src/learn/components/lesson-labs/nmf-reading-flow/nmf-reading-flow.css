@@ -75,7 +75,7 @@
 .nmf-files .nmf-file-actions,.nmf-table .nmf-file-actions { margin:.7rem 0; }
 .nmf-table .nmf-file-actions button,.nmf-table .nmf-file-actions a { white-space:normal; }
 .nmf-operation { display:flex; align-items:center; gap:.65rem; margin:1.2rem 0; min-width:0; }
-.nmf-operation>.nmf-array,.nmf-operation>div:not(.nmf-port) { flex:1 1 0; min-width:0; }
+.nmf-operation>.nmf-array,.nmf-operation>:not(.nmf-port) { flex:1 1 0; min-width:0; }
 .nmf-port { flex:0 0 auto; max-width:6rem; display:flex; flex-direction:column; align-items:center; text-align:center; gap:.3rem; font-size:.8125rem; line-height:1.4; }
 .nmf-port>span:first-child { display:block; color:#f2c276; font-size:2rem; }
 .nmf-reader td[data-negative-origin] { background-image:repeating-linear-gradient(135deg,transparent,transparent 4px,rgba(255,255,255,.25) 4px,rgba(255,255,255,.25) 6px); }

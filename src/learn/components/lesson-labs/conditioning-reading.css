@@ -109,6 +109,8 @@
 
 /* Exact fractions such as 11453246123/34359738368 have no break opportunity; let them wrap. */
 .conditioning-lesson p, .conditioning-lesson li { overflow-wrap: break-word; }
+/* Inline code moves to the next line whole; it breaks only at its own <wbr> points or when wider than a line. */
+.conditioning-lesson :is(p, li) code { overflow-wrap: break-word; word-break: normal; }
 
 /* Long display formulas scroll inside themselves instead of widening the page at large text sizes. */
 .conditioning-lesson .katex-display { position: relative; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; }
@@ -155,4 +157,4 @@
 .conditioning-lesson .cs-line--offaxis { stroke-dasharray: 5 4; }
 .conditioning-lesson .cs-line--mode { stroke: var(--cs-ref); stroke-width: 2; stroke-dasharray: 1.5 4; stroke-linecap: round; }
 .conditioning-lesson .cs-mean--lost { stroke: var(--cs-lost); stroke-dasharray: 6 3; }
-.conditioning-lesson svg.cs-svg.cs-fluid .cs-node-value { font-size: calc(var(--cs-l) * 0.88); }
+.conditioning-lesson svg.cs-svg.cs-fluid .cs-node-value { font-size: max(12.2px, calc(var(--cs-l) * 0.88)); }

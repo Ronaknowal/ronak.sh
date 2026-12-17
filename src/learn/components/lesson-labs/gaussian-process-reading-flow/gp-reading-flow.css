@@ -5,8 +5,8 @@
 .gpf-lesson { min-width: 0; }
 .gpf-lesson > * { min-width: 0; max-width: 100%; }
 .gpf-lesson p, .gpf-lesson li, .gpf-lesson figcaption { overflow-wrap: break-word; }
-.gpf-lesson a { overflow-wrap: anywhere; }
-.gpf-lesson :not(pre) > code { overflow-wrap: anywhere; }
+.gpf-lesson a { overflow-wrap: break-word; word-break: normal; }
+.gpf-lesson :not(pre) > code { overflow-wrap: break-word; word-break: normal; }
 
 /* Equations keep the shared display; a long one scrolls inside its own region. */
 .gpf-equation { max-width: 100%; overflow-x: auto; padding: .3rem 0; }

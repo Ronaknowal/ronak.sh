@@ -1,5 +1,6 @@
 import { Children, cloneElement, useId, useLayoutEffect, useRef, useState } from 'react';
 import { MathBlock } from '../../components/content/Math.jsx';
+import { useLabelClearance } from './labelClearance.js';
 
 export const colors = {
   field: '#78cbe8',
@@ -109,6 +110,7 @@ export function Ledger({ label, headers, rows }) {
 
 export function Scene({ label, height = 180, children }) {
   const ref = useRef(null);
+  useLabelClearance(ref, 'text[data-clear],text.npde-mark-label');
   const [width, setWidth] = useState(280);
   useLayoutEffect(() => {
     const inspect = () => {
@@ -143,7 +145,7 @@ export function clampLabel(x, text, width, anchor = 'middle') {
 /* A quantitative plot with tick values on both axes. Markers are amber points (or objects
    {x, y, text, color, place}); series with marks:true draw a point at every datum. underlay and
    overlay receive the coordinate maps for regions, reference triangles and on-drawing labels. */
-export function Plot({ series, label, xLabel = 'Position x', yLabel = 'Field value', markers = [], zero = true, xDomain, yDomain, equal = false, ledgerOnly = false, xTicks, yTicks, underlay, overlay, height, legend = true }) {
+export function Plot({ series, label, xLabel = 'Position x', yLabel = 'Field value', markers = [], zero = true, xDomain, yDomain, equal = false, ledgerOnly = false, xTicks, yTicks, underlay, overlay, height, legend = true, xGrid = true }) {
   const clip = useId().replace(/:/g, '');
   if (ledgerOnly) return null;
   const markerObjects = markers.map(m => Array.isArray(m) ? { x: m[0], y: m[1], text: m[2] } : m);
@@ -176,8 +178,8 @@ export function Plot({ series, label, xLabel = 'Position x', yLabel = 'Field val
     const frame = { x, y, left, top, plotWidth, plotHeight, width, height: sceneHeight };
     return <>
       <defs><clipPath id={clip}><rect x={left} y={top} width={plotWidth} height={plotHeight} /></clipPath></defs>
-      {yList.map(([value]) => <line key={`gy${value}`} x1={left} x2={left + plotWidth} y1={y(value)} y2={y(value)} stroke={colors.grid} />)}
-      {xList.map(([value]) => <line key={`gx${value}`} x1={x(value)} x2={x(value)} y1={top} y2={top + plotHeight} stroke={colors.grid} />)}
+      {yList.map(([value]) => <line key={`gy${value}`} x1={left} x2={left + plotWidth} y1={y(value)} y2={y(value)} stroke={colors.grid} data-clear-ignore="" />)}
+      {(xGrid === true || (xGrid === 'wide' && plotWidth >= 360)) && xList.map(([value]) => <line key={`gx${value}`} x1={x(value)} x2={x(value)} y1={top} y2={top + plotHeight} stroke={colors.grid} data-clear-ignore="" />)}
       {underlay && <g clipPath={`url(#${clip})`}>{underlay(frame)}</g>}
       {xMin <= 0 && xMax >= 0 && <line x1={x(0)} x2={x(0)} y1={top} y2={top + plotHeight} stroke={colors.muted} />}
       {yMin <= 0 && yMax >= 0 && <line x1={left} x2={left + plotWidth} y1={y(0)} y2={y(0)} stroke={colors.muted} />}
@@ -198,11 +200,13 @@ export function Plot({ series, label, xLabel = 'Position x', yLabel = 'Field val
         const corner = ['upright', 'upleft', 'downright', 'downleft'].includes(m.place);
         if (corner) {
           const rightward = m.place.endsWith('right');
-          return <text key={`mt${index}`} className="npde-mark-label" x={x(m.x) + (rightward ? 7 : -7)} y={m.place.startsWith('up') ? y(m.y) - 8 : y(m.y) + 17} textAnchor={rightward ? 'start' : 'end'} fill={m.labelColor}>{m.text}</text>;
+          // A corner label with its own vertical offset is hand-placed; it keeps the label styling but stays out of the clearance pass.
+          if (m.dy !== undefined) return <text key={`mt${index}`} className="npde-value-label" x={x(m.x) + (rightward ? 7 : -7)} y={y(m.y) + m.dy} textAnchor={rightward ? 'start' : 'end'} fill={m.labelColor}>{m.text}</text>;
+          return <text key={`mt${index}`} data-clear="" data-ax={x(m.x)} data-ay={y(m.y)} className="npde-mark-label" x={x(m.x) + (rightward ? 7 : -7)} y={m.place.startsWith('up') ? y(m.y) - 8 : y(m.y) + 17} textAnchor={rightward ? 'start' : 'end'} fill={m.labelColor}>{m.text}</text>;
         }
         const raw = side ? x(m.x) + (m.place === 'left' ? -8 : 8) : x(m.x);
         const place = side ? { x: raw, anchor: m.place === 'left' ? 'end' : 'start' } : clampLabel(raw, m.text, width);
-        return <text key={`mt${index}`} className="npde-mark-label" x={place.x} y={side ? y(m.y) + 4 : below ? y(m.y) + 17 : y(m.y) - 8} textAnchor={place.anchor} fill={m.labelColor}>{m.text}</text>;
+        return <text key={`mt${index}`} data-clear="" data-ax={x(m.x)} data-ay={y(m.y)} className="npde-mark-label" x={place.x} y={side ? y(m.y) + 4 : below ? y(m.y) + 17 : y(m.y) - 8} textAnchor={place.anchor} fill={m.labelColor}>{m.text}</text>;
       })}
       {overlay && overlay(frame)}
     </>;
@@ -286,7 +290,7 @@ export function Mesh({ nodes, values, selected = null, label = 'Actual mesh node
       {xs.map((cx, j) => <line key={`s${j}`} x1={cx} x2={cx} y1={y(0)} y2={y(values[j])} stroke={roles[j] === 'selected' ? colors.computed : roles[j] === 'end' ? colors.reference : colors.field} strokeWidth="2" />)}
       {xs.map((cx, j) => nodeMark({ x: cx, y: y(values[j]), role: roles[j], key: `n${j}` }))}
       {xs.map((cx, j) => {
-        if (mode === 'few') return <text key={`v${j}`} className="npde-mark-label" transform={`translate(${cx - 3},50) rotate(-55)`} textAnchor="start" fill={roles[j] === 'selected' ? colors.computed : colors.ink}>{valueText[j]}</text>;
+        if (mode === 'few') return <text key={`v${j}`} className="npde-value-label" transform={`translate(${cx - 3},50) rotate(-55)`} textAnchor="start" fill={roles[j] === 'selected' ? colors.computed : colors.ink}>{valueText[j]}</text>;
         const place = clampLabel(cx, valueText[j], width);
         return <text key={`v${j}`} className="npde-mark-label" x={place.x} y={mode === 'two' && j % 2 ? 33 : 17} textAnchor={place.anchor} fill={roles[j] === 'selected' ? colors.computed : colors.ink}>{valueText[j]}</text>;
       })}

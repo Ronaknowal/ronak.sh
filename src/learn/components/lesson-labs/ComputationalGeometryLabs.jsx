@@ -1,4 +1,5 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
+import { useLabelClearance } from './labelClearance.js';
 import { hullPresets, hullTrace, orientation, parseGridPoints, polygonPresets, polygonState, precisionState, segmentPresets, segmentState } from '../../data/computational-geometry-models.js';
 import './computational-geometry-labs.css';
 
@@ -92,6 +93,8 @@ function GeometryPlane({
   children
 }) {
   const id = useId();
+  const planeRef = useRef(null);
+  useLabelClearance(planeRef);
   const grouped = new Map();
   for (const [label, value] of points) {
     const key = value.join(',');
@@ -107,19 +110,19 @@ function GeometryPlane({
     circles: dots.map(([x, y]) => [x, y, 5.5]).concat(marks.map(([value, radius]) => [...toScreen(value), radius + 1.5])),
     bounds: [24, 2, 314, 293]
   });
-  return <svg className="geometry-plane" viewBox="0 0 316 320" role="img" aria-labelledby={`${id}-title ${id}-description`}>
+  return <svg ref={planeRef} className="geometry-plane" viewBox="0 0 316 320" role="img" aria-labelledby={`${id}-title ${id}-description`}>
     <title id={`${id}-title`}>{title}</title>
     <desc id={`${id}-description`}>{description} Cartesian coordinates, y upward, equal units on both axes from zero through eight. {points.map(([label, value]) => `${label}=${coordinates(value)}`).join('; ')}.</desc>
     {Array.from({
       length: 9
     }, (_, value) => <g key={value}>
-      <line className="geometry-grid" x1={screenX(value)} x2={screenX(value)} y1="30" y2="286" />
-      <line className="geometry-grid" x1="30" x2="286" y1={screenY(value)} y2={screenY(value)} />
+      <line data-clear-ignore="" className="geometry-grid" x1={screenX(value)} x2={screenX(value)} y1="30" y2="286" />
+      <line data-clear-ignore="" className="geometry-grid" x1="30" x2="286" y1={screenY(value)} y2={screenY(value)} />
       {value % 2 === 0 && <><text className="geometry-axis" x={screenX(value)} y="307" textAnchor="middle">{value}</text><text className="geometry-axis" x="20" y={screenY(value) + 5} textAnchor="end">{value}</text></>}
     </g>)}
     {children}
     {dots.map(([x, y], index) => <circle key={groups[index].value.join(',')} cx={x} cy={y} r="4" className="geometry-point" />)}
-    {labels.map(label => <text key={label.key} x={label.x} y={label.y} textAnchor={label.anchor} className="geometry-point-label">{label.text}</text>)}
+    {labels.map((label, index) => <text key={label.key} data-clear="" data-ax={dots[index]?.[0]} data-ay={dots[index]?.[1]} x={label.x} y={label.y} textAnchor={label.anchor} className="geometry-point-label">{label.text}</text>)}
     <text className="geometry-axis" x="300" y="307">x</text><text className="geometry-axis" x="16" y="17">y</text>
   </svg>;
 }
@@ -431,6 +434,8 @@ export function RayVertexFigure() {
 
 /* §3 drawing: the exact crossing construction, and a rounded neighbour that leaves one segment. */
 export function CrossingConstructionFigure() {
+  const figureRef = useRef(null);
+  useLabelClearance(figureRef);
   const sx = value => 40 + 80 * value;
   const sy = value => 262 - 80 * value;
   const at = value => [sx(value[0]), sy(value[1])];
@@ -443,19 +448,20 @@ export function CrossingConstructionFigure() {
     return <path d={`M${x2},${y2} L${bx - 5 * uy},${by + 5 * ux} L${bx + 5 * uy},${by - 5 * ux} Z`} className={className} />;
   };
   const segments = [[A, B], [C, D], [R, onCD]].map(([p, q]) => [at(p), at(q)]);
-  const labels = placeLabels([
+  const items = [
     { text: 'A', x: sx(0), y: sy(0), key: 'A' }, { text: 'B', x: sx(3), y: sy(3), key: 'B' },
     { text: 'C', x: sx(0), y: sy(2), key: 'C' }, { text: 'D', x: sx(3), y: sy(0), key: 'D' },
-    { text: 'X, t = 2/5', x: sx(1.2), y: sy(1.2), key: 'X', offsets: [['start', 24, 4]] },
+    { text: 'X, t = 2/5', x: sx(1.2), y: sy(1.2), key: 'X', fixed: true, offsets: [['start', 28, 8]] },
     { text: 'R (1, 1)', x: sx(1), y: sy(1), key: 'R', offsets: [['end', -10, -10]] },
     { text: 'r = B − A', x: sx(2.2), y: sy(2.2), key: 'r' },
     { text: 's = D − C', x: sx(2.25), y: sy(0.5), key: 's' }
-  ], { segments, circles: [A, B, C, D, X, R].map(value => [...at(value), 6]), bounds: [26, 4, 328, 268] });
+  ];
+  const labels = placeLabels(items, { segments, circles: [A, B, C, D, X, R].map(value => [...at(value), 6]), bounds: [26, 4, 328, 268] });
   return <figure className="geometry-figure" aria-label="Exact crossing of two diagonals and a rounded neighbour">
-    <svg className="geometry-plane geometry-construction" viewBox="0 0 330 300" role="img" aria-label="Segment A(0,0) to B(3,3) and segment C(0,2) to D(3,0) cross at X=(6/5,6/5), two fifths of the way from A to B. The grid point R=(1,1) lies on AB but below CD.">
+    <svg ref={figureRef} className="geometry-plane geometry-construction" viewBox="0 0 330 300" role="img" aria-label="Segment A(0,0) to B(3,3) and segment C(0,2) to D(3,0) cross at X=(6/5,6/5), two fifths of the way from A to B. The grid point R=(1,1) lies on AB but below CD.">
       {[0, 1, 2, 3].map(value => <g key={value}>
-        <line className="geometry-grid" x1={sx(value)} x2={sx(value)} y1={sy(3)} y2={sy(0)} />
-        <line className="geometry-grid" x1={sx(0)} x2={sx(3)} y1={sy(value)} y2={sy(value)} />
+        <line data-clear-ignore="" className="geometry-grid" x1={sx(value)} x2={sx(value)} y1={sy(3)} y2={sy(0)} />
+        <line data-clear-ignore="" className="geometry-grid" x1={sx(0)} x2={sx(3)} y1={sy(value)} y2={sy(value)} />
         <text className="geometry-axis" x={sx(value)} y="290" textAnchor="middle">{value}</text>
         <text className="geometry-axis" x="22" y={sy(value) + 5} textAnchor="end">{value}</text>
       </g>)}
@@ -465,7 +471,7 @@ export function CrossingConstructionFigure() {
       {[A, B, C, D].map(value => <circle key={value.join(',')} cx={sx(value[0])} cy={sy(value[1])} r="4" className="geometry-point" />)}
       <circle cx={sx(1.2)} cy={sy(1.2)} r="5" className="geometry-crossing" />
       <circle cx={sx(1)} cy={sy(1)} r="4.5" className="geometry-rounded" />
-      {labels.map(label => <text key={label.key} x={label.x} y={label.y} textAnchor={label.anchor} className="geometry-point-label">{label.text}</text>)}
+      {labels.map((label, index) => <text key={label.key} data-clear={items[index].fixed ? undefined : ''} data-ax={items[index].x} data-ay={items[index].y} x={label.x} y={label.y} textAnchor={label.anchor} className="geometry-point-label">{label.text}</text>)}
     </svg>
     <figcaption>r = B − A = (3, 3) runs along AB (amber) and s = D − C = (3, −2) along CD (blue). The crossing X = A + t·r with t = 2/5 is (6/5, 6/5), exactly on both segments. Rounded to the grid, the hollow point R = (1, 1) is still on AB but no longer on CD: 2·1 + 3·1 = 5, while CD needs 2x + 3y = 6. The dotted stroke shows the gap.</figcaption>
   </figure>;

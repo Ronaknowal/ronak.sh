@@ -421,7 +421,7 @@ export function Simplex() {
     </Controls>
     <Result>
       <p>θ = [{v.theta.map(x => f(x)).join(', ')}]. Log likelihood = {f(v.logLikelihood)}. Count/θ gradient = [{v.gradient.map(x => f(x)).join(', ')}].</p>
-      <p>The constrained optimum is (.5,.25,.25); a positive-count zero coordinate gives −∞. The recorded BFGS run reached (.5000000004,.2499999999,.2499999997) but returned success=False, status 2 (precision loss); its small gradient is not a success flag.</p>
+      <p>The constrained optimum is (.5,.25,.25); a positive-count zero coordinate gives −∞. The recorded BFGS run reached (.5000000004,<wbr />.2499999999,<wbr />.2499999997) but returned success=False, status 2 (precision loss); its small gradient is not a success flag.</p>
     </Result>
   </Figure>;
 }
@@ -452,7 +452,7 @@ export function Presence() {
       <Text x={12} y={204}>every fitted word contributes one factor</Text>
     </Svg>
     <Controls model={m}>
-      <Field label="Five word counts" value={m.draft.x} onChange={x => m.edit('x', x)} vector help="free,money,win,meeting,agenda; integers 0–20" />
+      <Field label="Five word counts" value={m.draft.x} onChange={x => m.edit('x', x)} vector help={<>free,<wbr />money,<wbr />win,<wbr />meeting,<wbr />agenda; integers 0–20</>} />
     </Controls>
     <Table caption="Smoothed presence rates" headers={['word', 'class 0', 'class 1']} rows={words.map((w, j) => [w, f(v.parameters[0][j]), f(v.parameters[1][j])])} />
     <Table caption="Selected log factors, including every observed absence" headers={['word', 'class 0', 'class 1']} rows={[...words.map((w, j) => [w, f(v.terms[0][j]), f(v.terms[1][j])]), ['sum + log prior = score', f(v.bernoulli.scores[0]), f(v.bernoulli.scores[1])]]} />

@@ -1,0 +1,40 @@
+1. One duration, x = 1.0 h, generator q = normal(1.5 h, 0.5 h)
+   p(1.0) = 0.4000 per hour, q(1.0) = 0.4839 per hour
+   D = 0.1000:  p log D + q log(1 - D) = -0.9719
+   D = 0.3000:  p log D + q log(1 - D) = -0.6542
+   D = 0.4525:  p log D + q log(1 - D) = -0.6087
+   D = 0.7000:  p log D + q log(1 - D) = -0.7253
+   D = 0.9000:  p log D + q log(1 - D) = -1.1565
+   best D = p / (p + q) = 0.4525
+
+2. All durations at once
+   D*(0.50 h) = 0.7866
+   D*(0.75 h) = 0.8604
+   D*(1.30 h) = 0.0477
+   D*(2.00 h) = 0.5236
+   D*(3.00 h) = 0.1883
+   max_D V = -1.044349
+   -log 4 + 2 JS(p, q) = -1.044349   (JS = 0.170972 nats)
+   if q were p: max_D V = -1.386294 = -log 4 = -1.386294
+
+3. A discriminator network trained on samples from p and from q
+   duration   D network   D*       logit   log p/q
+    0.50 h    0.831      0.787     1.59     1.30
+    0.75 h    0.850      0.860     1.74     1.82
+    1.30 h    0.156      0.048    -1.69    -2.99
+    2.00 h    0.476      0.524    -0.10     0.09
+    2.50 h    0.591      0.551     0.37     0.21
+   (the network saw the 128 training visits, not p itself, so it estimates D* from samples)
+
+4. JS when the two distributions barely overlap
+   data: quick visits only, normal(0.75 h, 0.15 h); generator: normal(mu, 0.15 h)
+   mu = 0.75 h: JS = 0.0000 nats, slope dJS/dmu =  0.0000 per hour
+   mu = 1.00 h: JS = 0.2600 nats, slope dJS/dmu =  1.5566 per hour
+   mu = 1.25 h: JS = 0.5712 nats, slope dJS/dmu =  0.7907 per hour
+   mu = 1.50 h: JS = 0.6759 nats, slope dJS/dmu =  0.1581 per hour
+   mu = 2.00 h: JS = 0.6931 nats, slope dJS/dmu =  0.0007 per hour
+   mu = 2.50 h: JS = 0.6931 nats, slope dJS/dmu =  0.0000 per hour
+   log 2 = 0.6931, the largest value JS can take
+
+5. The normal generator that minimises JS against the visits
+   mean 1.34 h, spread 0.66 h, JS 0.1398 nats

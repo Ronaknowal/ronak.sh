@@ -1,0 +1,75 @@
+{
+ "one_normal": [
+  28.285,
+  12.7193
+ ],
+ "mixture": {
+  "weights": [
+   0.5474,
+   0.3153,
+   0.1373
+  ],
+  "means": [
+   17.9982,
+   36.2426,
+   51.0148
+  ],
+  "sds": [
+   3.3403,
+   3.8856,
+   3.8913
+  ]
+ },
+ "kde_curve": [
+  {
+   "bandwidth": 8,
+   "train": -3.9103,
+   "held_out": -3.9883
+  },
+  {
+   "bandwidth": 5,
+   "train": -3.7781,
+   "held_out": -3.9004
+  },
+  {
+   "bandwidth": 3,
+   "train": -3.6693,
+   "held_out": -3.8503
+  },
+  {
+   "bandwidth": 2,
+   "train": -3.6196,
+   "held_out": -3.8777
+  },
+  {
+   "bandwidth": 1.5,
+   "train": -3.5913,
+   "held_out": -3.9466
+  },
+  {
+   "bandwidth": 1,
+   "train": -3.5345,
+   "held_out": -4.1628
+  },
+  {
+   "bandwidth": 0.5,
+   "train": -3.3705,
+   "held_out": -5.4479
+  },
+  {
+   "bandwidth": 0.2,
+   "train": -2.9722,
+   "held_out": -15.3519
+  },
+  {
+   "bandwidth": 0.1,
+   "train": -2.5371,
+   "held_out": -51.5082
+  },
+  {
+   "bandwidth": 0.05,
+   "train": -1.9953,
+   "held_out": -197.4089
+  }
+ ]
+}

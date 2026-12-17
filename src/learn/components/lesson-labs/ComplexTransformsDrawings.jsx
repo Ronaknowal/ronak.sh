@@ -45,6 +45,7 @@ function textBox(x, y, text, anchor, scale = 1) {
   const w = (String(text).replace(/_/g, "").length * CHAR_W + 2) * scale, x0 = anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2;
   return [x0, y - 12 * scale, x0 + w, y + (String(text).includes("_") ? 8 : 4) * scale];
 }
+// A label box closer than 3 units to a placed label costs extra in placeLabels, since glyph boxes run past the estimate.
 const overlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 // Stroked geometry as segments [x1, y1, x2, y2] in scene units.
 const polySegs = (pts) => pts.slice(1).map((p, i) => [pts[i][0], pts[i][1], p[0], p[1]]);
@@ -96,7 +97,7 @@ function placeLabels(requests, fixed = [], bounds = [0, 0, 360, 340], segments =
       const b = textBox(x, y, r.text, anchor, scale);
       if (b[0] < bounds[0] || b[2] > bounds[2] || b[1] < bounds[1] || b[3] > bounds[3]) continue;
       if (taken.some((t) => overlaps(t, b))) continue;
-      let cost = hits(b, segments) * 10 + hits(b, leaders) * 10;
+      let cost = hits(b, segments) * 10 + hits(b, leaders) * 10 + (taken.some((t) => overlaps(t, [b[0] - 3, b[1] - 3, b[2] + 3, b[3] + 3])) ? 5 : 0);
       if (target) {
         const e = leaderEnd(b, target), seg = [target[0], target[1], e[0], e[1]];
         cost += 3 + taken.filter((t) => clipSeg(seg, [t[0] - 1, t[1] - 1, t[2] + 1, t[3] + 1])).length * 10;

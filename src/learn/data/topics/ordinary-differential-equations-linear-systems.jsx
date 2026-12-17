@@ -1,4 +1,5 @@
 import { Code, H2, H3, Prose } from '../../components/content';
+import { BreakableText } from '../../components/content/FileName.jsx';
 import '../../components/lesson-labs/lesson-flow.css';
 import { OdeMathBlock as MathBlock } from '../../components/lesson-labs/OrdinaryDifferentialEquationsReadingPrimitives.jsx';
 import { LessonIntro, LessonTable, Sources } from '../../components/lesson-labs/LessonElements.jsx';
@@ -9,7 +10,7 @@ import { odeProgrammeExplanations } from '../ordinary-differential-equations-pro
 function OdeExample({
   example
 }) {
-  return <>{odeProgrammeExplanations[example.filename].before.map((paragraph, index) => <Prose key={index}>{paragraph}</Prose>)}<RunnableExample example={example} />{odeProgrammeExplanations[example.filename].after.map((paragraph, index) => <Prose key={index}>{paragraph}</Prose>)}</>;
+  return <>{odeProgrammeExplanations[example.filename].before.map((paragraph, index) => <Prose key={index}><BreakableText>{paragraph}</BreakableText></Prose>)}<RunnableExample example={example} />{odeProgrammeExplanations[example.filename].after.map((paragraph, index) => <Prose key={index}><BreakableText>{paragraph}</BreakableText></Prose>)}</>;
 }
 function Practice({
   title,
@@ -83,7 +84,7 @@ export default {
     <OdeMechanism id="E13" />
       <Prose>Start with the constant candidate x₀(t) = x₀. Repeatedly put the previous entire candidate inside the integral:</Prose>
       <MathBlock>{String.raw`x_{n+1}(t)=x_0+\int_{t_0}^{t}f(s,x_n(s))\,ds.`}</MathBlock>
-      <Prose>For x′ = x, x(0) = 1, the candidates are 1, 1+t, 1+t+t²/2, then 1+t+t²/2+t³/6. These are improved functions, not later time steps. For the cooling story x₀=20 and k=0.2, the same integration gives 20, 20−4t, 20−4t+0.4t² and 20−4t+0.4t²−(0.08/3)t³. At t=0.5 their values are 20, 18, 18.1 and 18.096667, approaching 20e⁻⁰·¹=18.096748. To justify the construction, choose a closed time-state rectangle inside the domain where |f| ≤ M and the Lipschitz constant is L. Choose a half-width h so Mh stays within the state's allowed radius. Every candidate then remains in the rectangle. The first candidate difference is at most M(t−t₀). Repeated integration bounds the nth subsequent difference by M Lⁿ(t−t₀)ⁿ⁺¹/(n+1)! on the forward half-interval.</Prose>
+      <Prose>For x′ = x, x(0) = 1, the candidates are 1, 1+t, 1+t+t²/2, then 1+t+t²/2+t³/6. These are improved functions, not later time steps. For the cooling story x₀=20 and k=0.2, the same integration gives 20, 20 − 4t, 20 − 4t + 0.4t² and 20 − 4t + 0.4t² − (0.08/3)t³. At t=0.5 their values are 20, 18, 18.1 and 18.096667, approaching 20e⁻⁰·¹=18.096748. To justify the construction, choose a closed time-state rectangle inside the domain where |f| ≤ M and the Lipschitz constant is L. Choose a half-width h so Mh stays within the state's allowed radius. Every candidate then remains in the rectangle. The first candidate difference is at most M(t−t₀). Repeated integration bounds the nth subsequent difference by M Lⁿ(t−t₀)ⁿ⁺¹/(n+1)! on the forward half-interval.</Prose>
       <Prose>The series of those bounds converges because successive terms eventually have ratio at most one half. Its tails control all times in the interval at once, giving uniform convergence to a continuous function. The difference between the integrals of two candidates is at most Lh times their maximum difference, so the limit can pass through the integral. It solves the integral equation and hence the ODE. For uniqueness, the difference of two solutions with the same initial value is bounded after n repetitions by a fixed maximum difference times (Lh)ⁿ/n!, which tends to zero. The backward half-interval uses absolute time differences. This explains why control of how f changes with x matters.</Prose>
     </section>
 
@@ -255,7 +256,7 @@ export default {
     <OdeMechanism id="E51" />
       <Prose>A power series is an infinite polynomial converging in a neighborhood. For y″ = ty near zero, write y = ∑aₙtⁿ, where a₀ = y(0) and a₁ = y′(0). The coefficient of tⁿ in y″ is (n+2)(n+1)aₙ₊₂. In ty it is zero for n = 0 and aₙ₋₁ for n ≥ 1. Therefore a₂ = 0 and:</Prose>
       <MathBlock>{String.raw`\begin{gathered}a_{n+2}=\frac{a_{n-1}}{(n+2)(n+1)},\\n\ge1.\end{gathered}`}</MathBlock>
-      <Prose>Initial coefficients (1,0) give 1+t³/6+t⁶/180+t⁹/12960+⋯. Coefficients (0,1) give t+t⁴/12+t⁷/504+t¹⁰/45360+⋯. The initial choices propagate through two separate chains. In each nonzero chain, consecutive terms have ratio in magnitude |t|³/[(n+3)(n+2)], eventually uniformly smaller than one half on any bounded interval. The derivative series have the same factorial-type control, so differentiation is justified as in the matrix-exponential argument. These particular series converge for every finite t.</Prose>
+      <Prose>Initial coefficients (1,0) give 1 + t³/6 + t⁶/180 + t⁹/12960 + ⋯. Coefficients (0,1) give t + t⁴/12 + t⁷/504 + t¹⁰/45360 + ⋯. The initial choices propagate through two separate chains. In each nonzero chain, consecutive terms have ratio in magnitude |t|³/[(n+3)(n+2)], eventually uniformly smaller than one half on any bounded interval. The derivative series have the same factorial-type control, so differentiation is justified as in the matrix-exponential argument. These particular series converge for every finite t.</Prose>
       <Prose>For a general normalized equation y″+p(t)y′+q(t)y = r(t), analytic coefficients near an ordinary point supply local convergent series solutions; analytic means representable by a convergent power series there. Smoothness alone is different. If a leading coefficient vanishes, dividing by it can create a singular point and ordinary series may miss solutions. Frobenius and special-function theory extend this route, outside the core here. Lebl's <a href="https://www.jirka.org/diffyqs/html/frobenius_section.html" target="_blank" rel="noreferrer">singular-point and Frobenius chapter</a> is a further reading route after the series example; continue there when a singular expansion point replaces the ordinary-point assumptions used here.</Prose>
       <OdeExample example={ordinaryDifferentialEquationsExamples.series} />
       <Prose>The finite polynomial truncates an exact infinite solution. Comparing it with an independently integrated reference supplies evidence at tested points. A small residual y″−ty alone is not a universal error guarantee without controlling how the equation propagates that residual.</Prose>

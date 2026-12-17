@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SOURCE, MODEL, conditionalState, logitCalculation, numericDraft, PENGUINS, informationState } from '../../data/entropy-reading-models.js';
+import { Below } from './EntropyDrawingElements.jsx';
 import { Figure, Key, FlowPath, Drawing, Arrow, Axis, Curve, Mark, Table, Strip, Bars, Controls, Range, Draft, Choice, COLORS, number } from './EntropyDrawingElements.jsx';
 export function TargetSelection() {
   const prices = MODEL.map(p => -Math.log2(p));
@@ -19,14 +20,36 @@ export function Conditional() {
       noise,
       trust,
       mode
-    });
-  return <Figure id="E27" title="Investigate conditional rows and context weights"><Drawing label="Joint probability rectangle: each context row's height is its mass, and its cells split that row by Y, preserving area" height={230}>{s.rows.map((row, i) => {
+    }),
+    canvas = useRef(null),
+    [unit, setUnit] = useState(13);
+  // Label size in drawing units (svg text is .82em of 1rem, divided by the drawing's scale). Labels
+  // that would not fit their band or cell are left out; the same values are printed in HTML below.
+  useEffect(() => {
+    const svg = canvas.current?.querySelector('svg');
+    if (!svg) return undefined;
+    const measure = () => {
+      const width = svg.getBoundingClientRect().width;
+      if (width > 0) setUnit(.82 * parseFloat(getComputedStyle(document.documentElement).fontSize) * 480 / width);
+    };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(svg);
+    return () => resize.disconnect();
+  }, []);
+  const textWidth = (text, factor = .6) => text.length * factor * unit + 12,
+    rowLabel = row => `X=${row.index}: ${number(row.mass)}`,
+    showRows = s.rows.every(row => textWidth(rowLabel(row)) <= 140),
+    gutter = showRows ? 150 : 10,
+    span = showRows ? 320 : 460,
+    bands = s.rows.filter(row => row.mass > 0);
+  return <Figure id="E27" title="Investigate conditional rows and context weights"><div ref={canvas}><Drawing label="Joint probability rectangle: each context row's height is its mass, and its cells split that row by Y, preserving area" height={230}>{s.rows.map((row, i) => {
       const top = 20 + (i ? s.rows[0].mass * 190 : 0), height = row.mass * 190;
-      return <g key={i}>{height > 0 && <text x="10" y={top + height / 2 + 5}>{`X=${i}: ${number(row.mass)}`}</text>}{row.joint.map((mass, j) => {
-          const left = 150 + (j ? row.probabilities[0] * 320 : 0), width = row.probabilities[j] * 320;
-          return <g key={j}><rect x={left} y={top} width={width} height={height} fill={COLORS[j]} fillOpacity={i ? .45 : .8} stroke="#ddd" />{width > 70 && height > 24 && <text x={left + width / 2} y={top + height / 2 + 5} textAnchor="middle" style={{ fill: i ? '#f3efdf' : '#121212', fontWeight: 650 }}>{`Y=${j}: ${number(mass)}`}</text>}</g>;
+      return <g key={i}>{showRows && height > 0 && <text x="10" y={top + height / 2 + unit * .35}>{rowLabel(row)}</text>}{row.joint.map((mass, j) => {
+          const left = gutter + (j ? row.probabilities[0] * span : 0), width = row.probabilities[j] * span, label = `Y=${j}: ${number(mass)}`;
+          return <g key={j}><rect x={left} y={top} width={width} height={height} fill={COLORS[j]} fillOpacity={i ? .45 : .8} stroke="#ddd" />{width >= textWidth(label, .64) && height >= unit * 1.2 && <text x={left + width / 2} y={top + height / 2 + unit * .35} textAnchor="middle" style={{ fill: i ? '#f3efdf' : '#121212', fontWeight: 650 }}>{`Y=${j}: ${number(mass)}`}</text>}</g>;
         })}</g>;
-    })}</Drawing><Key labels={['Y=0', 'Y=1']} /><Table caption="Joint rows become conditional rows only when their context has positive mass" headers={['Context', 'Joint P(X,Y=0), P(X,Y=1)', 'Conditional P(Y|X)', 'Model Q(Y|X)', 'Row H / CE', 'Weighted CE']} rows={s.rows.map(r => [`X=${r.index}; mass ${number(r.mass)}`, r.joint.map(v => number(v)).join(', '), r.available ? r.probabilities.map(v => number(v)).join(', ') : 'unavailable: zero context', r.model.map(v => number(v)).join(', '), r.available ? `${number(r.entropy)} / ${number(r.crossEntropy)}` : 'not observed', number(r.weightedCost)])} />{s.rows.map(r => <section key={r.index}><p>Context X={r.index}: normalize this joint row by its mass {number(r.mass)}.</p>{r.available ? <><Strip title="Conditional source P(Y|X); solid" values={r.probabilities} labels={['Y=0', 'Y=1']} /><Strip title="Conditional model Q(Y|X); dashed" values={r.model} labels={['Y=0', 'Y=1']} dashed /></> : <p>No conditional row can be recovered from this zero-mass context.</p>}</section>)}<Bars title="Contributions weighted by actual context mass" maximum={2} rows={s.rows.map(r => ({
+    })}</Drawing></div>{!showRows && <p className="en-axis-labels">{bands.map((row, i) => <span key={row.index}>{bands.length > 1 ? (i ? 'Lower band' : 'Upper band') : 'Band'}: X={row.index}, mass {number(row.mass)}.</span>)}<span>Cell values that do not fit are in the table below.</span></p>}<Key labels={['Y=0', 'Y=1']} /><Table caption="Joint rows become conditional rows only when their context has positive mass" headers={['Context', 'Joint P(X,Y=0), P(X,Y=1)', 'Conditional P(Y|X)', 'Model Q(Y|X)', 'Row H / CE', 'Weighted CE']} rows={s.rows.map(r => [`X=${r.index}; mass ${number(r.mass)}`, r.joint.map(v => number(v)).join(', '), r.available ? r.probabilities.map(v => number(v)).join(', ') : 'unavailable: zero context', r.model.map(v => number(v)).join(', '), r.available ? `${number(r.entropy)} / ${number(r.crossEntropy)}` : 'not observed', number(r.weightedCost)])} />{s.rows.map(r => <section key={r.index}><p>Context X={r.index}: normalize this joint row by its mass {number(r.mass)}.</p>{r.available ? <><Strip title="Conditional source P(Y|X); solid" values={r.probabilities} labels={['Y=0', 'Y=1']} /><Strip title="Conditional model Q(Y|X); dashed" values={r.model} labels={['Y=0', 'Y=1']} dashed /></> : <p>No conditional row can be recovered from this zero-mass context.</p>}</section>)}<Bars title="Contributions weighted by actual context mass" maximum={2} rows={s.rows.map(r => ({
       label: `X=${r.index}`,
       value: r.weightedCost
     }))} /><p aria-live="polite" className="en-status">Conditional H = {number(s.entropy, 9)}; CE = {number(s.crossEntropy, 9)}; excess = {number(s.excess, 9)} bits. Marginal H(Y) = {number(s.marginalEntropy, 9)}.</p>{mode === 'unequal' && <p className="en-note">An equal average of the two row costs would give {number(s.incorrectUniform, 9)} bits. It is justified only at context weight ½; at a zero-mass context its conditional law is not recoverable from the joint distribution.</p>}<Controls onReset={() => {
@@ -182,7 +205,7 @@ export function Perplexity() {
       const mean = m.p.reduce((a, v) => a + Math.log(v), 0) / m.p.length;
       return { ...m, geometric: Math.exp(mean), perplexity: Math.exp(-mean) };
     });
-  return <Figure id="E34" title="A geometric mean probability becomes an effective choice count"><div className="en-split">{models.map(m => <div key={m.name}><p><b style={{ color: COLORS[m.identity] }}>Model {m.name}</b>: correct-label probability of each test case</p><Drawing label={`Model ${m.name}: ten correct-label probability bars on a 0 to 1 scale, with a dashed line at the geometric mean ${number(m.geometric, 6)}`} height={242}><g transform="translate(0 12)"><path d="M45 20V190H465" fill="none" stroke="#888" /><text x="38" y="26" textAnchor="end">1</text><text x="38" y="194" textAnchor="end">0</text>{m.p.map((v, k) => <g key={k}><rect x={55 + k * 41} y={190 - v * 170} width="26" height={v * 170} fill={COLORS[m.identity]} /><text x={68 + k * 41} y="214" textAnchor="middle">{k + 1}</text></g>)}<line x1="45" x2="465" y1={190 - m.geometric * 170} y2={190 - m.geometric * 170} stroke="#dedad2" strokeDasharray="6 4" strokeWidth="2" /></g></Drawing><p className="en-status">Geometric mean {number(m.geometric, 6)} (dashed) → perplexity 1/{number(m.geometric, 6)} = <strong>{number(m.perplexity, 6)}</strong>.</p></div>)}</div></Figure>;
+  return <Figure id="E34" title="A geometric mean probability becomes an effective choice count"><div className="en-split">{models.map(m => <div key={m.name}><p><b style={{ color: COLORS[m.identity] }}>Model {m.name}</b>: correct-label probability of each test case</p><Drawing label={`Model ${m.name}: ten correct-label probability bars on a 0 to 1 scale, with a dashed line at the geometric mean ${number(m.geometric, 6)}`} height={252}><g transform="translate(0 12)"><path d="M45 20V190H465" fill="none" stroke="#888" /><text x="38" y="26" textAnchor="end">1</text><text x="38" y="194" textAnchor="end">0</text>{m.p.map((v, k) => <g key={k}><rect x={55 + k * 41} y={190 - v * 170} width="26" height={v * 170} fill={COLORS[m.identity]} /><Below x={68 + k * 41} y={190} gap={4}>{k + 1}</Below></g>)}<line x1="45" x2="465" y1={190 - m.geometric * 170} y2={190 - m.geometric * 170} stroke="#dedad2" strokeDasharray="6 4" strokeWidth="2" /></g></Drawing><p className="en-status">Geometric mean {number(m.geometric, 6)} (dashed) → perplexity 1/{number(m.geometric, 6)} = <strong>{number(m.perplexity, 6)}</strong>.</p></div>)}</div></Figure>;
 }
 export function PooledPerplexity() {
   return <Figure id="E47" title="Pool losses and counts before exponentiating"><p className="en-axis-labels"><span>Bar height: token loss in nats, 0 or 1. Each number under a bar is that token's loss.</span></p><Drawing label="Two sentences have one and nine scored tokens with losses 0 and 1 nat; every token contributes to the pooled mean" height={165}>{Array.from({

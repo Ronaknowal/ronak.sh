@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { CODEBOOKS, SOURCE, prefixTrace } from '../../data/entropy-reading-models.js';
-import { Figure, Key, Drawing, Arrow, Mark, Table, Strip, Controls, Draft, Choice, Bars, CostGap, COLORS, number } from './EntropyDrawingElements.jsx';
+import { Figure, Key, Drawing, Arrow, Mark, Table, Strip, Controls, Draft, Choice, Bars, CostGap, COLORS, number, EdgeLabel, Below, useDrawingUnit } from './EntropyDrawingElements.jsx';
+/** Two binary draws as a tree; node labels sit below their arrowheads at the current text size. */
+function BlockTree() {
+  const u = useDrawingUnit(), nodeTop = 80, childStart = nodeTop + 3 + .78 * u + 8;
+  return <><circle cx="240" cy="15" r="4" fill="#ddd" />{[0, 1].map(a => <g key={a}><Arrow x1={240} y1={20} x2={120 + 240 * a} y2={nodeTop} /><EdgeLabel x1={240} y1={20} x2={120 + 240 * a} y2={nodeTop}>{a === 0 ? '.9' : '.1'}</EdgeLabel><Below x={120 + 240 * a} y={nodeTop} gap={3}>{a}</Below>{[0, 1].map(b => <g key={b}><Arrow x1={120 + 240 * a} y1={childStart} x2={60 + 120 * b + 240 * a} y2={185} /><Below x={60 + 120 * b + 240 * a} y={185} gap={3}>{a}{b}</Below></g>)}</g>)}</>;
+}
 export function PrefixTree({
   words = ['0', '10', '110', '111'],
   path = '',
@@ -21,7 +26,7 @@ export function PrefixTree({
   return <Drawing label={label} width={480} height={100 + Math.max(...words.map(w => w.length)) * 72} minWidth={0}>{prefixes.filter(Boolean).map(prefix => {
       const [x, y] = position(prefix),
         [px, py] = position(prefix.slice(0, -1));
-      return <g key={prefix}><Arrow x1={px} y1={py + 5} x2={x} y2={y - 9} color={path.startsWith(prefix) ? COLORS[0] : '#888'} /><text x={(x + px) / 2 + (prefix.endsWith('0') ? -12 : 12)} y={(y + py) / 2} textAnchor="middle" stroke="#121212" strokeWidth="4" paintOrder="stroke">{prefix.at(-1)}</text></g>;
+      return <g key={prefix}><Arrow x1={px} y1={py + 5} x2={x} y2={y - 9} color={path.startsWith(prefix) ? COLORS[0] : '#888'} /><EdgeLabel x1={px} y1={py + 5} x2={x} y2={y - 9}>{prefix.at(-1)}</EdgeLabel></g>;
     })}{prefixes.map(prefix => {
       const [x, y] = position(prefix),
         leaf = words.indexOf(prefix);
@@ -31,7 +36,7 @@ export function PrefixTree({
     })}</Drawing>;
 }
 export function Prefix() {
-  return <Figure id="E08" title="Leaves are complete codewords"><Key /><PrefixTree path="110" /><p>C follows 1 → 1 → 0. A leaf ends the word; decoding restarts at the root.</p><Drawing label="Invalid prefix collision: A ends at zero but B would continue along zero then one" minWidth={0} height={150}><circle cx="60" cy="30" r="5" fill="#ddd" /><Arrow x1={65} y1={30} x2={200} y2={30} /><text x="125" y="56">0</text><Mark x={210} y={30} /><text x="210" y="62" textAnchor="middle">A</text><Arrow x1={215} y1={35} x2={365} y2={105} color={COLORS[1]} dash /><text x="292" y="62">1</text><Mark x={375} y={110} index={1} /><text x="400" y="117">B</text></Drawing><p>Collision: A = 0 is already complete when B = 01 still requires another digit.</p></Figure>;
+  return <Figure id="E08" title="Leaves are complete codewords"><Key /><PrefixTree path="110" /><p>C follows 1 → 1 → 0. A leaf ends the word; decoding restarts at the root.</p><Drawing label="Invalid prefix collision: A ends at zero but B would continue along zero then one" minWidth={0} height={150}><circle cx="60" cy="30" r="5" fill="#ddd" /><Arrow x1={65} y1={30} x2={200} y2={30} /><EdgeLabel x1={65} y1={30} x2={200} y2={30} side="down">0</EdgeLabel><Mark x={210} y={30} /><Below x={204} y={36} gap={2} textAnchor="end">A</Below><Arrow x1={215} y1={35} x2={365} y2={105} color={COLORS[1]} dash /><EdgeLabel x1={215} y1={35} x2={365} y2={105}>1</EdgeLabel><Mark x={375} y={110} index={1} /><text x="400" y="117">B</text></Drawing><p>Collision: A = 0 is already complete when B = 01 still requires another digit.</p></Figure>;
 }
 export function Decoder() {
   const [message, setMessage] = useState('AAAABBCD'),
@@ -86,7 +91,7 @@ export function RoundLengths() {
         const ideal = -Math.log2(p),
           ceil = Math.ceil(ideal),
           y = 45 + 100 * i;
-        return <g key={p}><line x1="45" y1={y} x2="435" y2={y} stroke="#888" />{[0, 1, 2, 3, 4].map(n => <g key={n}><line x1={45 + n * 97.5} y1={y - 5} x2={45 + n * 97.5} y2={y + 5} stroke="#aaa" /><text x={45 + n * 97.5} y={y + 30} textAnchor="middle">{n}</text></g>)}<Mark x={45 + ideal * 97.5} y={y} index={i} /><path d={`M${45 + ideal * 97.5},${y - 12}H${45 + ceil * 97.5}`} fill="none" stroke={COLORS[i]} strokeWidth="3" /><line x1={45 + ceil * 97.5} y1={y - 19} x2={45 + ceil * 97.5} y2={y - 5} stroke={COLORS[i]} /></g>;
+        return <g key={p}><line x1="45" y1={y} x2="435" y2={y} stroke="#888" />{[0, 1, 2, 3, 4].map(n => <g key={n}><line x1={45 + n * 97.5} y1={y - 5} x2={45 + n * 97.5} y2={y + 5} stroke="#aaa" /><Below x={45 + n * 97.5} y={y + 5}>{n}</Below></g>)}<Mark x={45 + ideal * 97.5} y={y} index={i} /><path d={`M${45 + ideal * 97.5},${y - 12}H${45 + ceil * 97.5}`} fill="none" stroke={COLORS[i]} strokeWidth="3" /><line x1={45 + ceil * 97.5} y1={y - 19} x2={45 + ceil * 97.5} y2={y - 5} stroke={COLORS[i]} /></g>;
       })}</Drawing><Table caption="Ideal, rounded and optimal binary lengths" headers={['Outcome', 'Probability', 'Ideal', 'Ceiling', 'Optimal word']} rows={[[0, .9, number(-Math.log2(.9)), 1, '0 (length 1)'], [1, .1, number(-Math.log2(.1)), 4, '1 (length 1)']]} /><p>The ceiling construction is a bound, not the best code. Dyadic masses (½,¼,⅛,⅛) already have integer prices (1,2,3,3), so rounding adds zero.</p></Figure>;
 }
 export function Blocks() {
@@ -100,7 +105,7 @@ export function Blocks() {
     }
     return [n, number(total, 9), number(total / n, 9), number(.468995593589 + 1 / n, 9)];
   });
-  return <Figure id="E12" title="A block is one larger alphabet symbol"><Drawing label="Two binary draws form the four distinct block symbols 00, 01, 10, 11" minWidth={0} height={230}><circle cx="240" cy="15" r="4" fill="#ddd" />{[0, 1].map(a => <g key={a}><Arrow x1={240} y1={20} x2={120 + 240 * a} y2={85} /><text x={140 + 140 * a} y="48">{a === 0 ? '.9' : '.1'}</text><text x={120 + 240 * a} y="110" textAnchor="middle">{a}</text>{[0, 1].map(b => <g key={b}><Arrow x1={120 + 240 * a} y1={117} x2={60 + 120 * b + 240 * a} y2={185} /><text x={60 + 120 * b + 240 * a} y="220" textAnchor="middle">{a}{b}</text></g>)}</g>)}</Drawing><Strip title="Two-symbol block probabilities" labels={['00', '01', '10', '11']} values={[.81, .09, .09, .01]} /><div className="en-steps"><span>One block length Lₙ</span>÷<span>n source symbols</span>→<span>Lₙ/n per symbol</span></div><Table caption="Exact finite enumeration; Bernoulli .9/.1 ceiling construction" headers={['Block n', 'Bits per block', 'Bits per symbol', 'H + 1/n bound']} rows={rows} /><p>The gap is bounded by 1/n; this does not assert that every particular code family improves monotonically.</p></Figure>;
+  return <Figure id="E12" title="A block is one larger alphabet symbol"><Drawing label="Two binary draws form the four distinct block symbols 00, 01, 10, 11" minWidth={0} height={232}><BlockTree /></Drawing><Strip title="Two-symbol block probabilities" labels={['00', '01', '10', '11']} values={[.81, .09, .09, .01]} /><div className="en-steps"><span>One block length Lₙ</span>÷<span>n source symbols</span>→<span>Lₙ/n per symbol</span></div><Table caption="Exact finite enumeration; Bernoulli .9/.1 ceiling construction" headers={['Block n', 'Bits per block', 'Bits per symbol', 'H + 1/n bound']} rows={rows} /><p>The gap is bounded by 1/n; this does not assert that every particular code family improves monotonically.</p></Figure>;
 }
 function Capacity({
   words

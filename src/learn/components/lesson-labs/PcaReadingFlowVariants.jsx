@@ -250,7 +250,8 @@ export function RepresentationContrasts() {
         <text x={102} y={69 + index * 43} textAnchor="middle">x = {row[0]}</text>
         <rect x={178} y={45 + index * 43} width={105} height={35} fill="none" stroke="#777" />
         <text x={230} y={69 + index * 43} textAnchor="middle">y = {row[1]}</text>
-        <path d={`M178,${45 + index * 43} L283,${80 + index * 43}`} stroke="#DD8C78" />
+        {/* The strike crosses the dropped cell but pauses around its text. */}
+        <path d={`M178,${45 + index * 43} L202,${53 + index * 43} M259,${72 + index * 43} L283,${80 + index * 43}`} stroke="#DD8C78" />
       </g>)}
     </Drawing>
     <Drawing width={350} height={230} title="An illustrative random linear coordinate has no fitted variance objective"

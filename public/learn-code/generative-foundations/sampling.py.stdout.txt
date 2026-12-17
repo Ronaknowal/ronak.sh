@@ -1,0 +1,19 @@
+ancestral sampling: u picks a route, eps sets the minutes
+  u = 0.7477 -> bus    x = 34 + 4 x (-0.2326) = 33.07 min
+  u = 0.3152 -> bike   x = 18 + 3 x (+0.5587) = 19.68 min
+  u = 0.4740 -> bike   x = 18 + 3 x (+0.6126) = 19.84 min
+  u = 0.8930 -> train  x = 52 + 5 x (+1.3310) = 58.66 min
+  u = 0.8166 -> train  x = 52 + 5 x (-2.1663) = 41.17 min
+
+a standard normal from a uniform: eps = inverse_cdf(0.40804) = -0.2326
+
+inverse-CDF sampling: one uniform number per time
+  u = 0.10 -> x = 15.48 min
+  u = 0.50 -> x = 25.19 min
+  u = 0.90 -> x = 52.00 min
+
+100,000 ancestral samples
+  route shares: bike 0.498, bus 0.301, train 0.201
+  share in 15-20 min: 0.2950 (area under the density 0.2945)
+  share in 30-35 min: 0.1315 (area under the density 0.1321)
+  share in 50-55 min: 0.0765 (area under the density 0.0762)

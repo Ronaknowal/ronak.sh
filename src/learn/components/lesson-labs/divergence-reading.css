@@ -40,7 +40,7 @@
 .fd-ops li:not(:last-child):after { content: ''; position: absolute; left: -.25rem; bottom: .05rem; border-inline: .22rem solid transparent; border-top: .4rem solid #aaa; }
 .fd-ops li > span { display: block; font-size: .9rem; color: #c0b9af; }
 .fd-ops output { display: block; font-variant-numeric: tabular-nums; line-height: 1.7; }
-.fd-figure p, .fd-figure output, .fd-figure label, .fd-figure figcaption { overflow-wrap: anywhere; }
+.fd-figure p, .fd-figure output, .fd-figure label, .fd-figure figcaption { overflow-wrap: break-word; word-break: normal; }
 .fd-programme { margin-block: 1.2rem; }
 .reader-content:has(.divergence-reading) .lesson-code-downloads li > :is(a, button),
 .divergence-reading .lesson-code-source__pending > a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
@@ -67,7 +67,9 @@
 .fd-table--stacked table, .fd-table--stacked tbody, .fd-table--stacked tr, .fd-table--stacked th, .fd-table--stacked td { display: block; width: auto; }
 .fd-table--stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .fd-table--stacked tr { border-bottom: 1px solid #ffffff30; padding: .4rem 0; }
-.fd-table--stacked th, .fd-table--stacked td { border-bottom: 0; padding: .2rem .3rem; overflow-wrap: anywhere; }
+.fd-table--stacked th, .fd-table--stacked td { border-bottom: 0; padding: .2rem .3rem; overflow-wrap: break-word; word-break: normal; }
 .fd-table--stacked td::before, .fd-table--stacked th[scope=row]::before { content: attr(data-label) ": "; color: #bdb5aa; font-weight: 400; }
 /* Narrow-viewport containment */
 .divergence-reading p, .divergence-reading li { overflow-wrap: break-word; }
+/* Subscripts and superscripts in the shared fixed-size table cells stay at least 12 px. */
+.divergence-reading :is(td, th) :is(sub, sup) { font-size: max(12px, .75em); }

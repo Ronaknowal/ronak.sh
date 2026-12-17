@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { C, Figure, Plot, Facts, Equation, Table, Weighted, number } from './NumericalDrawingPrimitives.jsx';
+import { C, Figure, Plot, Facts, Equation, Table, Weighted, number, freeOffset } from './NumericalDrawingPrimitives.jsx';
 import { bracketTrace, newtonTrace, rootProblems, adaptiveSimpson, integralProblems, pumpCalibration, pumpVolume } from '../../data/numerical-methods-models.js';
 import { finiteDifference, quadratureState, nestedSearch, panelDetail } from '../../data/numerical-reading-models.js';
 import { PumpPanels } from './NumericalTransferDrawings.jsx';
@@ -198,7 +198,21 @@ export function NewtonLab() {
     }, (_, i) => f(domain[0] + (domain[1] - domain[0]) * i / 100)),
     range = bounds([...values, 0]),
     sample = sampleIdentities([a.start, ...m.steps.map(r => r.next)], ['a', 'b', 'c']);
-  return <Figure id="NM17" caption="Each visited coordinate keeps its sample ID, colour and shape when it becomes current. The root bracket and central 80% acceptance span are separate. A hollow P marks the proposal, not an evaluated visit. The table below uses the same sample IDs."><Plot domain={domain} range={range} xLabel="input x" yLabel="function and current tangent">{p => <>
+  return <Figure id="NM17" caption="Each visited coordinate keeps its sample ID, colour and shape when it becomes current. The root bracket and central 80% acceptance span are separate. A hollow P marks the proposal, not an evaluated visit. The table below uses the same sample IDs."><Plot domain={domain} range={range} xLabel="input x" yLabel="function and current tangent">{p => {
+    // Sample names and the proposal P each take the first free slot around their own mark, clear of
+    // the curve, tangent, zero line, bracket rails, visit leader and the other names.
+    const tangent = tangentSegment(domain, range, x, value, slope),
+      lines = [values.map((v, i) => [domain[0] + (domain[1] - domain[0]) * i / 100, v]), ...(tangent ? [tangent] : []), ...(range[0] < 0 && range[1] > 0 ? [[[domain[0], 0], [domain[1], 0]]] : []), ...(a.method === 'safe' && row ? [[[row.lower, 0], [row.upper, 0]], [[row.lower + .1 * (row.upper - row.lower), range[0] + .12 * (range[1] - range[0])], [row.upper - .1 * (row.upper - row.lower), range[0] + .12 * (range[1] - range[0])]]] : []), ...(row ? [[[row.next, 0], [row.next, row.nextValue]]] : [])],
+      proposalShown = row && row.proposal !== null && row.proposal >= domain[0] && row.proposal <= domain[1],
+      points = [[x, value], ...(row ? [[row.next, row.nextValue]] : []), ...(proposalShown ? [[row.proposal, 0]] : [])],
+      boxes = [],
+      slotFor = (pt, text, candidates) => { const o = freeOffset(p, pt, text, { domain, range, lines, points: points.filter(q => q !== pt && (q[0] !== pt[0] || q[1] !== pt[1])), boxes, candidates, halo: true }); boxes.push(o.box); return { ...o, pt }; },
+      showNext = row && (Math.abs(p.x(row.next) - p.x(x)) > 2.5 * p.f || Math.abs(p.y(row.nextValue) - p.y(value)) > 2 * p.f),
+      current = slotFor([x, value], sample(x).id),
+      next = showNext ? slotFor([row.next, row.nextValue], sample(row.next).id) : null,
+      proposal = proposalShown ? slotFor([row.proposal, 0], 'P', [[0, 1.35], [.7, 1.35], [-.7, 1.35], [0, -.75], [.7, -.7], [-.7, -.7], [1, .35], [-1, .35], [1.1, 2.1], [-1.1, 2.1], [1.1, -1.5], [-1.1, -1.5]]) : null,
+      named = (o, colour, text) => <text x={p.x(o.pt[0]) + o.dx * p.f} y={p.y(o.pt[1]) + o.dy * p.f} textAnchor={o.dx > 0 ? 'start' : o.dx < 0 ? 'end' : 'middle'} fill={colour} stroke="#050505" strokeWidth="4" paintOrder="stroke">{text}</text>;
+    return <>
     {p.curve(f)}{tangentSegment(domain, range, x, value, slope) && p.line(...tangentSegment(domain, range, x, value, slope), C.neutral)}
     {a.method === 'safe' && row && <>{p.line([row.lower, 0], [row.upper, 0], C.neutral, {
             strokeWidth: 5
@@ -206,13 +220,14 @@ export function NewtonLab() {
             strokeWidth: 5,
             strokeDasharray: '6 4'
           })}</>}
-    <g data-sample-id={sample(x).id} data-sample-coordinate={x} data-sample-role={sample(x).role}>{p.mark([x,value],sample(x).role,'',true)}<text x={p.x(x)} y={p.y(value)-.9*p.f} fill={C[sample(x).role]} textAnchor="middle">{sample(x).id}</text></g>
-    {row && <><g data-sample-id={sample(row.next).id} data-sample-coordinate={row.next} data-sample-role={sample(row.next).role}>{p.mark([row.next,row.nextValue],sample(row.next).role)}{(Math.abs(p.x(row.next)-p.x(x))>2.5*p.f||Math.abs(p.y(row.nextValue)-p.y(value))>2*p.f)&&<text x={p.x(row.next)} y={p.y(row.nextValue)-.9*p.f} fill={C[sample(row.next).role]} textAnchor="middle">{sample(row.next).id}</text>}{p.line([row.next, 0], [row.next, row.nextValue], C[sample(row.next).role], {
+    <g data-sample-id={sample(x).id} data-sample-coordinate={x} data-sample-role={sample(x).role}>{p.mark([x,value],sample(x).role,'',true)}{named(current, C[sample(x).role], sample(x).id)}</g>
+    {row && <><g data-sample-id={sample(row.next).id} data-sample-coordinate={row.next} data-sample-role={sample(row.next).role}>{p.mark([row.next,row.nextValue],sample(row.next).role)}{next && named(next, C[sample(row.next).role], sample(row.next).id)}{p.line([row.next, 0], [row.next, row.nextValue], C[sample(row.next).role], {
               strokeDasharray: '4 4'
             })}</g>
-    {row.proposal !== null && (row.proposal >= domain[0] && row.proposal <= domain[1] ? p.mark([row.proposal,0],'reference','P',false,'below') : <>{p.arrow([row.proposal < domain[0] ? domain[0] + .1 * (domain[1] - domain[0]) : domain[1] - .1 * (domain[1] - domain[0]), 0], [row.proposal < domain[0] ? domain[0] : domain[1], 0], C.reference)}{p.mark([row.proposal < domain[0] ? domain[0] : domain[1], 0], 'reference', row.proposal < domain[0] ? '← P' : 'P →')}</>)}
+    {row.proposal !== null && (row.proposal >= domain[0] && row.proposal <= domain[1] ? p.mark([row.proposal,0],'reference','P',false,proposal) : <>{p.arrow([row.proposal < domain[0] ? domain[0] + .1 * (domain[1] - domain[0]) : domain[1] - .1 * (domain[1] - domain[0]), 0], [row.proposal < domain[0] ? domain[0] : domain[1], 0], C.reference)}{p.mark([row.proposal < domain[0] ? domain[0] : domain[1], 0], 'reference', row.proposal < domain[0] ? '← P' : 'P →')}</>)}
     </>}
-  </>}</Plot>{a.method === 'safe' && row && <Equation>Gray root bracket [{number(row.lower)}, {number(row.upper)}]. Dashed pale lower rail: central 80% acceptance span [{number(row.lower + .1 * (row.upper - row.lower))}, {number(row.upper - .1 * (row.upper - row.lower))}]. Full proposal {row.proposal === null ? 'none (zero slope)' : number(row.proposal)}{row.proposal !== null && (row.proposal < domain[0] || row.proposal > domain[1]) ? ' lies beyond the plotted axis; the continuation arrow marks its direction.' : '.'} Actual evaluated visit {sample(row.next).id}: x={number(row.next)}.</Equation>}<p className="nm-status">At x={number(x)}, f={number(value)}, slope={number(slope)}. {row ? `Full proposal ${row.proposal === null ? 'none (zero slope)' : number(row.proposal)}; actual next ${number(row.next)}, f(next)=${number(row.nextValue)}: ${row.reason}.` : `${m.status}.`} {row && lab.index === m.steps.length - 1 ? m.status : ''}</p><Controls lab={lab} fields={[{
+  </>;
+  }}</Plot>{a.method === 'safe' && row && <Equation>Gray root bracket [{number(row.lower)}, {number(row.upper)}]. Dashed pale lower rail: central 80% acceptance span [{number(row.lower + .1 * (row.upper - row.lower))}, {number(row.upper - .1 * (row.upper - row.lower))}]. Full proposal {row.proposal === null ? 'none (zero slope)' : number(row.proposal)}{row.proposal !== null && (row.proposal < domain[0] || row.proposal > domain[1]) ? ' lies beyond the plotted axis; the continuation arrow marks its direction.' : '.'} Actual evaluated visit {sample(row.next).id}: x = {number(row.next)}.</Equation>}<p className="nm-status">At x={number(x)}, f={number(value)}, slope={number(slope)}. {row ? `Full proposal ${row.proposal === null ? 'none (zero slope)' : number(row.proposal)}; actual next ${number(row.next)}, f(next)=${number(row.nextValue)}: ${row.reason}.` : `${m.status}.`} {row && lab.index === m.steps.length - 1 ? m.status : ''}</p><Controls lab={lab} fields={[{
       name: 'fixture',
       label: 'Function',
       options: fixtureOptions
@@ -323,7 +338,11 @@ export function QuadratureLab() {
           }, (_, k) => {
             const i = k * step;
             return <g key={i}>{p.area(x => interpolant(i, x), m.nodes[i].x, m.nodes[i + step].x, k === index ? C.a : C.neutral)}{p.curve(x => interpolant(i, x), k === index ? C.a : C.neutral, m.nodes[i].x, m.nodes[i + step].x)}</g>;
-          })}{p.curve(m.f)}{m.nodes.map((n, i) => <g key={i} data-sample-id={'S' + i} data-sample-coordinate={n.x} data-sample-role={role(i)}>{p.mark([n.x, n.value], role(i), selected(i) ? 'S' + i : '', selected(i))}</g>)}</>}</Plot><p className="nm-status">Estimate {number(m.estimate)}; analytic reference {number(m.reference)}; estimate−reference {number(m.estimate - m.reference)}. Selected {step === 1 ? 'interval' : 'pair'} {index + 1}/{count}.</p></>}<Controls lab={lab} fields={[{
+          })}{p.curve(m.f)}{(() => {
+            // Selected sample names take free slots clear of the curve, both interpolants and the zero line.
+            const range = [-.1, 1.1], domain = [0, m.upper], xs = Array.from({ length: 121 }, (_, j) => m.upper * j / 120), lines = [xs.map(v => [v, m.f(v)]), [[0, 0], [m.upper, 0]], ...Array.from({ length: count }, (_, k) => { const i = k * step; return Array.from({ length: 41 }, (_, j) => { const v = m.nodes[i].x + (m.nodes[i + step].x - m.nodes[i].x) * j / 40; return [v, interpolant(i, v)]; }); })], points = m.nodes.map(n => [n.x, n.value]), boxes = [];
+            return m.nodes.map((n, i) => { let o = null; if (selected(i)) { o = freeOffset(p, [n.x, n.value], 'S' + i, { domain, range, lines, points: points.filter((_, j) => j !== i), boxes, halo: true }); boxes.push(o.box); } return <g key={i} data-sample-id={'S' + i} data-sample-coordinate={n.x} data-sample-role={role(i)}>{p.mark([n.x, n.value], role(i), selected(i) ? 'S' + i : '', selected(i), o || 'above')}</g>; });
+          })()}</>}</Plot><p className="nm-status">Estimate {number(m.estimate)}; analytic reference {number(m.reference)}; estimate−reference {number(m.estimate - m.reference)}. Selected {step === 1 ? 'interval' : 'pair'} {index + 1}/{count}.</p></>}<Controls lab={lab} fields={[{
       name: 'n',
       label: 'Subinterval count n'
     }, {
@@ -391,7 +410,7 @@ function VolumeInterval({
         strokeWidth: 5
       })}{p.line([lo, .3], [lo, .6], C.neutral)}{p.line([hi, .3], [hi, .6], C.neutral)}{p.line([state.estimate, .25], [state.estimate, .65], C.selection, {
         strokeWidth: 3
-      })}<text x={p.x(state.estimate)} y={p.y(.02)} textAnchor="middle" fill={C.selection}>V̂</text>{p.line([target, 0], [target, 1], C.reference, {
+      })}<text data-clear="" data-ax={p.x(state.estimate)} data-ay={p.y(.25)} x={p.x(state.estimate)} y={p.y(.02)} textAnchor="middle" fill={C.selection}>V̂</text>{p.line([target, 0], [target, 1], C.reference, {
         strokeDasharray: '5 4'
       })}<text x={p.x(target)} y={p.y(.86)} textAnchor={p.x(target) > p.x(domain[0] + .7 * (domain[1] - domain[0])) ? 'end' : 'start'} dx={p.x(target) > p.x(domain[0] + .7 * (domain[1] - domain[0])) ? -6 : 6} fill={C.reference}>target</text></>}</Plot>;
 }

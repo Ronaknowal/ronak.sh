@@ -1,0 +1,11 @@
+Held-out digits: 297. Digit reader accuracy on real held-out digits: 0.980
+Share of grey pixels (4 to 12 of 16) in the bottom rows of real digits: 0.171
+
+objective   mean |error| (of 2)   grey share, bottom rows   reader agrees with true digit   reader confidence
+L1                     0.180                     0.230                           0.771               0.864
+cGAN                   0.233                     0.195                           0.603               0.881
+L1+cGAN                0.182                     0.206                           0.747               0.876
+GAN                    0.406                     0.195                           0.256               0.882
+L1+GAN                 0.182                     0.203                           0.768               0.882
+
+Wrote pix2pix.json
