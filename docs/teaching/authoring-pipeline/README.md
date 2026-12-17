@@ -4,6 +4,15 @@ This folder holds the coordinator's working kit, used in December 2026 to write 
 
 Everything here was copied from a temporary scratch folder. Paths inside the files still point at that folder, shown as `S=…/scratchpad`. To reuse a file, set that path to a working folder of your own first.
 
+## Choosing the next topics
+
+"The next N topics" means the order the Learn UI shows the reader, not an order worked out from dependencies.
+
+- `node docs/teaching/authoring-pipeline/scripts/next-topics.mjs <track-id> 10` lists them, flagging any prerequisite that is unpublished or comes later in that order.
+- If a flag appears, ask before pulling the prerequisite in, and offer to fix the catalogue order.
+- `--violations` lists every place in the catalogue where a prerequisite sits after the lesson that needs it.
+- A section added through `src/learn/data/track-definitions.js` is placed first in its module only when every topic in it is foundation level. Do not mix a foundation topic with later topics in one added section.
+
 ## Flow for a new lesson
 
 1. **Author.** An agent receives `briefs/newlesson-launch.md` plus a topic id, port and build directory. It:
