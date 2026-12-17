@@ -7,7 +7,7 @@ repository keeps the actual curriculum, manuscripts, phase state and evidence.
 | Work | Start here | What belongs here |
 | --- | --- | --- |
 | Website structure and development | [Repository contract](engineering/REPOSITORY-STRUCTURE.md), [site architecture](engineering/SITE-ARCHITECTURE.md) | `engineering/`: ownership, runtime contracts, deployment and engineering evidence |
-| Research, write, implement or review a lesson | [Current handoff](teaching/LESSON-AUTHORING-HANDOFF.md), [skill and modes](../skills/lesson-authoring/SKILL.md) | `teaching/`: selected topic records, drafts, reviews and two-phase delivery ledger |
+| Research, write, implement or review a lesson | [Current handoff](teaching/LESSON-AUTHORING-HANDOFF.md), [skill and modes](../skills/lesson-authoring/SKILL.md), [agent pipeline](teaching/authoring-pipeline/README.md) | `teaching/`: selected topic records, drafts, reviews and two-phase delivery ledger |
 | Curriculum scope, sequence and new subjects | [Curriculum plan](curriculum/LEARNING-CURRICULUM-PLAN.md), [current inventory](curriculum/CURRICULUM-INVENTORY.md) | `curriculum/`: coverage plans, syllabi and generated topic metadata |
 | End-to-end guided projects | [Project authoring standard](teaching/projects/PROJECT-AUTHORING-STANDARD.md) | `teaching/projects/`: project-specific explanation, stage plans, evidence and separate delivery ledger |
 | Articles | [Article authoring](writing/ARTICLE-AUTHORING.md) | `writing/`: publishing guidance; manuscripts live in `content/articles/` |

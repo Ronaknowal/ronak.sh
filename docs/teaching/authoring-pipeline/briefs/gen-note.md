@@ -1,0 +1,9 @@
+Generated topic: the topic file is a byte copy of lesson.jsx rendered by the named script from a hash-pinned lesson.md manuscript. Before using the generator, run it on the unchanged manuscript into a scratch copy and check it reproduces the current topic file byte for byte. If it does: make prose fixes in the manuscript, update the pin and regenerate. If not: edit the topic file directly, note in README/provenance that it is now hand-maintained, and do not rerun the generator. Lab changes go in the lab components.
+Programmes shown or downloadable must not compute or store practice answers (including retired ones); if one does, remove it from the page and bundle (rebuild zip/manifests byte-faithfully) and put any needed check inside that practice's collapsible solution.
+Before handing back also check: every select option fits its box at 390 (shorten labels or use wrapping radio groups), every number field shows its default value (scrollWidth <= clientWidth), and mid-word splits including inline code.
+Process history in learner bundles: folders or files that exist only to record the authoring history (e.g. "original/", "continuation/", "recorded/programs-before-format/", "*-successor.json", "*-first-failure.json") should leave the learner bundle unless a learner-facing page, programme or saved result needs them. If a saved run pins them by hash, keep them but describe them neutrally in the README. Rebuild zips/manifests byte-faithfully either way.
+
+## Code block file names and small text at 16 px
+- Every shown code block (including shell) needs a learner-facing `filename`. Unnamed blocks render as `<topic>-example-NN.sh`, which is an internal name and blocks closure.
+- Any px-based container query that shrinks text must keep a 12 px floor (`max(12px, .58em)`). Check 390 and 1280 with the normal 16 px font, not only 32 px.
+- Range inputs inside grid labels: use `width:min(12em,100%)`. `max-width:100%` does not constrain them in a grid column.
