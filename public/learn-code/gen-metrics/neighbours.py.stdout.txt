@@ -1,0 +1,24 @@
+five real and four generated points, k = 1
+  radius of each real ball: 1.00 1.00 1.00 1.00 4.00
+  real balls around each generated point: [4 4 1 1]
+   {'precision': 1.0, 'recall': 0.0, 'density': 2.5, 'coverage': 1.0}
+
+540 images against 540 held-out digits, k = 5
+                    precision  recall  density  coverage
+  copier               0.974    0.965    1.048    0.961
+  drops 8 and 9        0.967    0.867    1.042    0.828
+  blurs                0.933    0.256    1.021    0.707
+  ten images           0.900    0.000    1.060    0.098
+  noise in 10%         0.878    0.967    0.951    0.961
+  latent diffusion     0.950    0.931    1.069    0.967
+  VAE                  0.980    0.059    1.740    0.739
+
+540 images against 540 held-out digits, k = 3
+                    precision  recall  density  coverage
+  copier               0.928    0.909    1.038    0.887
+  drops 8 and 9        0.920    0.780    1.067    0.770
+  blurs                0.874    0.137    0.919    0.539
+  ten images           0.800    0.000    1.233    0.069
+  noise in 10%         0.835    0.900    0.945    0.870
+  latent diffusion     0.865    0.841    1.007    0.835
+  VAE                  0.930    0.039    1.601    0.546

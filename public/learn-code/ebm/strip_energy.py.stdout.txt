@@ -1,0 +1,25 @@
+strip  changes  exp(-E)   p     (J = 1)
+  000     0     1.0000  0.2672
+  001     1     0.3679  0.0983
+  010     2     0.1353  0.0362
+  011     1     0.3679  0.0983
+  100     1     0.3679  0.0983
+  101     2     0.1353  0.0362
+  110     1     0.3679  0.0983
+  111     0     1.0000  0.2672
+Z = 3.7422
+
+add 5 to every energy: Z = 0.0252, largest change in any p(x) = 5.6e-17
+
+mean changes: data 0.5000, model at J = 1 0.5379
+slope of the loss, data - model: -0.037883
+the same slope by finite differences: -0.037883
+
+ step     J     loss   model's mean changes
+    0  0.0000  2.0794   1.0000
+    1  0.2500  1.9700   0.8756
+   10  0.9903  1.8201   0.5417
+   50  1.0986  1.8178   0.5000
+  100  1.0986  1.8178   0.5000
+  200  1.0986  1.8178   0.5000
+log 3 = 1.0986

@@ -1,0 +1,8 @@
+upper crescent's share of the learned density, five seeds each
+                                              training points   mean (each seed)
+lift  0.25   score matching                   0.709             0.867 (0.883, 0.869, 0.985, 0.844, 0.753)
+lift  0.25   denoising, noise 0.05            0.709             0.883 (0.902, 0.833, 0.956, 0.943, 0.782)
+lift  0.00   score matching                   0.709             0.808 (0.721, 0.835, 0.849, 0.910, 0.721)
+lift  0.00   denoising, noise 0.05            0.709             0.819 (0.749, 0.883, 0.803, 0.861, 0.797)
+lift -0.25   score matching                   0.708             0.719 (0.706, 0.734, 0.748, 0.709, 0.697)
+lift -0.25   denoising, noise 0.05            0.708             0.718 (0.651, 0.779, 0.715, 0.702, 0.741)

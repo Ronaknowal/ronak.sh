@@ -1,0 +1,11 @@
+our attention against torch's scaled_dot_product_attention: largest difference 8.9e-08
+
+DiT-XL/2 as diffusers builds it: 749.8 million parameters, output channels 8
+  every one of its 28 blocks holds its own step and class embedding, 2.78 million; with one shared copy: 674.8 million
+dit_core.DiT at the same sizes (noise output only): 674.8 million
+
+a tiny MMDiT (diffusers' Stable Diffusion 3 class, random weights)
+  latent (16, 8, 8) -> output (16, 8, 8); first block: text tokens (5, 64), image tokens (16, 64)
+  separate weights in the first block: to_q / add_q_proj, to_k / add_k_proj, to_v / add_v_proj, ff / ff_context
+  parameters used for image tokens 74,688, for text tokens 74,688
+  after changing text token 3, tokens that changed in the first block's output: text 5 of 5, image 16 of 16

@@ -1,0 +1,42 @@
+4,096 generated pairs: 0.973 show the asked digits, 0.913 change the other half by less than 0.05
+kept for training: 3,670
+
+training on generated pairs
+update 500: mean loss since update 0 0.0571
+update 1500: mean loss since update 500 0.0443
+update 2500: mean loss since update 1500 0.0391
+
+training on perfect pairs
+update 500: mean loss since update 0 0.0605
+update 1500: mean loss since update 500 0.0457
+update 2500: mean loss since update 1500 0.0380
+
+200 real held-out scenes, network trained on generated pairs
+s_text   s_image   edited as asked   kept half: RMS change   digit lost
+1        1         0.985             0.040                   0.030
+1        1.5       0.945             0.026                   0.025
+1        2         0.720             0.024                   0.025
+1        3         0.195             0.031                   0.025
+2        1         1.000             0.033                   0.025
+2        1.5       0.995             0.022                   0.025
+2        2         1.000             0.020                   0.025
+2        3         0.925             0.023                   0.025
+4        1         1.000             0.036                   0.020
+4        1.5       1.000             0.028                   0.025
+4        2         1.000             0.025                   0.020
+4        3         1.000             0.025                   0.025
+7.5      1         1.000             0.061                   0.025
+7.5      1.5       1.000             0.053                   0.030
+7.5      2         1.000             0.049                   0.030
+7.5      3         0.995             0.046                   0.030
+
+200 real held-out scenes, network trained on perfect pairs
+s_text   s_image   edited as asked   kept half: RMS change   digit lost
+1        1         0.945             0.028                   0.025
+1        1.5       0.875             0.019                   0.025
+2        1         1.000             0.026                   0.025
+2        1.5       0.990             0.020                   0.025
+4        1         1.000             0.032                   0.025
+4        1.5       1.000             0.025                   0.020
+
+saved instruct.pt and instruct.json; the run took 54 minutes (varies from machine to machine)

@@ -1,0 +1,27 @@
+432 sentences, entropy 7.9826 bits per sentence
+hidden words k   mean bits per hidden word
+             1   0.7096
+             2   0.8010
+             3   0.9236
+             4   1.0774
+             5   1.2627
+             6   1.4797
+             7   1.7286
+sum over k       7.9826
+
+the same number as an integral over the mask rate, weight 1/m (midpoint rule, 2000 cells)
+  m(t) = t                     7.9826
+  m(t) = 1 - cos^2(pi t / 2)   7.9826
+  m(t) = t^3                   7.9826
+
+steps T   bound (bits)   sentences that keep the rules
+      1        12.1003   0.0826
+      2         9.9037   0.3942
+      3         9.2328   0.5599
+      4         8.9087   0.6559
+      8         8.4371   0.8172
+     16         8.2077   0.9059
+     32         8.0946   0.9522
+     64         8.0385   0.9760
+    256         7.9966   0.9940
+8 steps at the cosine rates instead: bound 8.5394, rules kept 0.7808

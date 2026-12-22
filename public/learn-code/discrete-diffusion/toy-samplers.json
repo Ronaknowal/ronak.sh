@@ -1,0 +1,262 @@
+[
+ {
+  "denoiser": "ideal",
+  "order": "random",
+  "calls": 7,
+  "kept": 1.0,
+  "broken": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "distance": 0.049958928571428585,
+  "seen": 430
+ },
+ {
+  "denoiser": "ideal",
+  "order": "random",
+  "calls": 4,
+  "kept": 0.77435,
+  "broken": [
+   0.1825,
+   0.12425,
+   0.08905
+  ],
+  "distance": 0.2416714285714286,
+  "seen": 431
+ },
+ {
+  "denoiser": "ideal",
+  "order": "random",
+  "calls": 3,
+  "kept": 0.62295,
+  "broken": [
+   0.3103,
+   0.2123,
+   0.1542
+  ],
+  "distance": 0.38953035714285716,
+  "seen": 430
+ },
+ {
+  "denoiser": "ideal",
+  "order": "random",
+  "calls": 2,
+  "kept": 0.43110000000000004,
+  "broken": [
+   0.46495,
+   0.3118,
+   0.2272
+  ],
+  "distance": 0.5765035714285714,
+  "seen": 432
+ },
+ {
+  "denoiser": "ideal",
+  "order": "random",
+  "calls": 1,
+  "kept": 0.08579999999999999,
+  "broken": [
+   0.7488,
+   0.5004,
+   0.3407
+  ],
+  "distance": 0.9146910714285714,
+  "seen": 406
+ },
+ {
+  "denoiser": "ideal",
+  "order": "confident",
+  "calls": 7,
+  "kept": 1.0,
+  "broken": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "distance": 0.6423000000000002,
+  "seen": 212
+ },
+ {
+  "denoiser": "ideal",
+  "order": "confident",
+  "calls": 4,
+  "kept": 0.98015,
+  "broken": [
+   0.0,
+   0.0,
+   0.01985
+  ],
+  "distance": 0.4447071428571428,
+  "seen": 369
+ },
+ {
+  "denoiser": "ideal",
+  "order": "confident",
+  "calls": 3,
+  "kept": 0.9319,
+  "broken": [
+   0.0164,
+   0.01945,
+   0.0556
+  ],
+  "distance": 0.3880035714285714,
+  "seen": 344
+ },
+ {
+  "denoiser": "ideal",
+  "order": "confident",
+  "calls": 2,
+  "kept": 0.59695,
+  "broken": [
+   0.1306,
+   0.13545,
+   0.30135
+  ],
+  "distance": 0.44695714285714283,
+  "seen": 393
+ },
+ {
+  "denoiser": "ideal",
+  "order": "confident",
+  "calls": 1,
+  "kept": 0.08579999999999999,
+  "broken": [
+   0.7488,
+   0.5004,
+   0.3407
+  ],
+  "distance": 0.9146910714285714,
+  "seen": 406
+ },
+ {
+  "denoiser": "trained",
+  "order": "random",
+  "calls": 7,
+  "kept": 0.98445,
+  "broken": [
+   0.00215,
+   0.0007,
+   0.0059
+  ],
+  "distance": 0.06143392857142871,
+  "seen": 429
+ },
+ {
+  "denoiser": "trained",
+  "order": "random",
+  "calls": 4,
+  "kept": 0.7626,
+  "broken": [
+   0.12585,
+   0.06525,
+   0.04895
+  ],
+  "distance": 0.256425,
+  "seen": 431
+ },
+ {
+  "denoiser": "trained",
+  "order": "random",
+  "calls": 3,
+  "kept": 0.615,
+  "broken": [
+   0.21815,
+   0.12455,
+   0.0782
+  ],
+  "distance": 0.39806964285714286,
+  "seen": 432
+ },
+ {
+  "denoiser": "trained",
+  "order": "random",
+  "calls": 2,
+  "kept": 0.42769999999999997,
+  "broken": [
+   0.35705,
+   0.20535,
+   0.12845
+  ],
+  "distance": 0.5797357142857142,
+  "seen": 432
+ },
+ {
+  "denoiser": "trained",
+  "order": "random",
+  "calls": 1,
+  "kept": 0.08560000000000001,
+  "broken": [
+   0.7456,
+   0.4978,
+   0.33985
+  ],
+  "distance": 0.9151339285714286,
+  "seen": 397
+ },
+ {
+  "denoiser": "trained",
+  "order": "confident",
+  "calls": 7,
+  "kept": 0.9978,
+  "broken": [
+   0.0,
+   0.0,
+   0.00025
+  ],
+  "distance": 0.6007928571428572,
+  "seen": 229
+ },
+ {
+  "denoiser": "trained",
+  "order": "confident",
+  "calls": 4,
+  "kept": 0.96955,
+  "broken": [
+   0.00065,
+   5e-05,
+   0.02895
+  ],
+  "distance": 0.4498785714285715,
+  "seen": 347
+ },
+ {
+  "denoiser": "trained",
+  "order": "confident",
+  "calls": 3,
+  "kept": 0.9186,
+  "broken": [
+   0.00595,
+   0.0166,
+   0.06065
+  ],
+  "distance": 0.4158428571428571,
+  "seen": 348
+ },
+ {
+  "denoiser": "trained",
+  "order": "confident",
+  "calls": 2,
+  "kept": 0.5842,
+  "broken": [
+   0.0519,
+   0.1447,
+   0.2831
+  ],
+  "distance": 0.46230535714285703,
+  "seen": 378
+ },
+ {
+  "denoiser": "trained",
+  "order": "confident",
+  "calls": 1,
+  "kept": 0.08560000000000001,
+  "broken": [
+   0.7456,
+   0.4978,
+   0.33985
+  ],
+  "distance": 0.9151339285714286,
+  "seen": 397
+ }
+]

@@ -1,0 +1,4 @@
+library step numbers [999, 959, 919] ... [79, 39] (ours are one higher)
+largest difference between the two samplers over 25 jumps 1.3e-06
+largest difference in log-probability 3.0e-05
+mean of the 1,000 samples 0.138, share left of zero 0.363

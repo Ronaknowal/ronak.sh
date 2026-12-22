@@ -1,0 +1,11 @@
+        held-out images decoded          540 drawn latents decoded, mean of 3 networks
+tau  seed  RMSE    reader Frechet   reader Frechet   pixel Frechet   right digit
+0.0   1    0.0361       0.03             1.13           0.378         0.994
+0.0   2    0.0358       0.03             1.10           0.382         0.994
+0.2   1    0.0573       0.06             1.08           0.392         1.000
+0.2   2    0.0569       0.05             1.10           0.392         0.999
+0.4   1    0.0695       0.09             1.10           0.389         1.000
+0.4   2    0.0692       0.08             1.13           0.403         1.000
+0.8   1    0.0811       0.13             1.13           0.405         1.000
+0.8   2    0.0810       0.12             1.12           0.420         1.000
+saved noisy-decoder.json

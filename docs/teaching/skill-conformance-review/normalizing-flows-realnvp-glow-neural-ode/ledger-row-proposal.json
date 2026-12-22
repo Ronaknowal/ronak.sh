@@ -1,0 +1,58 @@
+{
+  "topicId": "normalizing-flows-realnvp-glow-neural-ode",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/normalizing-flows-realnvp-glow-neural-ode/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T18:39:29.854717+00:00",
+      "manuscript": "src/learn/data/topics/normalizing-flows.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/nf-reading-flow/NfFigures.jsx",
+      "files": {
+        "src/learn/data/topics/normalizing-flows.jsx": "7d21e3e2e8f49a7869e81796bb8d0fd08aeb7314f2f6241039fa1ff7d284b31a",
+        "src/learn/components/lesson-labs/nf-reading-flow/NfShared.jsx": "90e542210de58579715b552375ffc81f5353c4a670e66e6dbcabd03a77438952",
+        "src/learn/components/lesson-labs/nf-reading-flow/NfFigures.jsx": "79db3655ba671fbeb823c489221e653d89f818c4d7ce7a7c721b0eb627b8a87f",
+        "src/learn/components/lesson-labs/nf-reading-flow/NfLabs.jsx": "eda3e95cb079885fd7ed48a7712d259ce63b8df032f062735fcdff5609755724",
+        "src/learn/components/lesson-labs/nf-reading-flow/nf-reader.css": "6305b845cbb4ebcccc32f85a9af55710cabcc48f2e50567a0519d5a90318d107",
+        "src/learn/data/nf-models.js": "8afc073a7c70d38a2a499c69c9b397954a9131639711d7f5afcbe16647bc31a7",
+        "public/learn-code/normalizing-flows/README.md": "3898715a600e788b9e0cae6ac8c33a67815fc0e09703e7032f45f9c12cee3d7c",
+        "public/learn-code/normalizing-flows/additive_flow.py": "83628ca7159cd3dafd0b6e3b6cabc5a92d2557feac4a7dc28591398e70cfc4da",
+        "public/learn-code/normalizing-flows/additive_flow.py.stdout.txt": "c5d136a7cd5959c9d7c808f376f5192fa2c4c23777016f2880e3a1206e644d13",
+        "public/learn-code/normalizing-flows/autoregressive_direction.py": "42b614553a7bbd6bf4892c8ce69c1ba107679250927eb6fde6ae6f6019a569e5",
+        "public/learn-code/normalizing-flows/autoregressive_direction.py.stdout.txt": "e74eeea189614ee4249ba2dec732827e46758d7f2119f45755a589653e0816f6",
+        "public/learn-code/normalizing-flows/change_of_variables.py": "db819e29ba84f099a74c1511a2585c234aae04e3780cd94d107184ae9f1aa985",
+        "public/learn-code/normalizing-flows/change_of_variables.py.stdout.txt": "d9fb0ad4926ce938c14b1140eea2a5567d4e097f4d57286ae169f80037932e6f",
+        "public/learn-code/normalizing-flows/continuous_crescents.py": "57336eb51f9d8f17f862907a90e4f1e753863878ab9f61b06f8a84bdb73d6031",
+        "public/learn-code/normalizing-flows/continuous_crescents.py.stdout.txt": "c7d6d01c35595a204ce51e62835439b052e4ba180029f02c0535c72a16f705fe",
+        "public/learn-code/normalizing-flows/continuous_flow.py": "b550ddfb224cd1697a000e22eb5f05987379c43a96d01d4e4bd87671904fb9db",
+        "public/learn-code/normalizing-flows/continuous_flow.py.stdout.txt": "0e2132b3b3084e8ee252c952a5ee7a16e52ce00df2c8693159a9e84031c3225e",
+        "public/learn-code/normalizing-flows/coupling_layer.py": "81e273718b7b6d86bd2c0e013c14ab0832b52087b15f138760a3e9436b5e6494",
+        "public/learn-code/normalizing-flows/coupling_layer.py.stdout.txt": "8bb92e92910e4b2d20c28a060643dd3e84682eb6462e0ba6492498f275ce774d",
+        "public/learn-code/normalizing-flows/data-provenance.md": "b0703bc889c9f3cc20e28bd86eccde5655af7e21fd55d86a470f145b1e9d912d",
+        "public/learn-code/normalizing-flows/digit_pictures.json": "bda522644845f9c4c93ca05f6fefe3bd5a7fc0c008177d94fa9cb31c338dc5aa",
+        "public/learn-code/normalizing-flows/flow_common.py": "ad06a8d64ce60e7b158a2a16e62c58afd0cb4f4adbca136bdc15bddf1819b404",
+        "public/learn-code/normalizing-flows/glow_step.py": "226999570b2dcec2bc2a9631b2b1a857179348ca6d7592389d3af55873ffc66c",
+        "public/learn-code/normalizing-flows/glow_step.py.stdout.txt": "d1e26e860b1d041ea0100c7c97f093f9924c131561769a55723b149799be17d9",
+        "public/learn-code/normalizing-flows/library_flow.py": "9b56ecbb80bdc5635dbd15491cbcde5cb8726999a9b7372cf224ec3f70bbbe07",
+        "public/learn-code/normalizing-flows/library_flow.py.stdout.txt": "5202f7960271b94bf4f57e37228068b45317722a6989e9c5c67e1afdb102f445",
+        "public/learn-code/normalizing-flows/plane_flow.json": "a6c316dbbf7fe4bd74ae5ef10d728bbdc2fb755f46a0be899a6498c1aa708b69",
+        "public/learn-code/normalizing-flows/train_digits.py": "e591c7ca144abd00f8f477e3cb3e67e4238a73cfe0dc918dc3934227d9eab513",
+        "public/learn-code/normalizing-flows/train_digits.py.stdout.txt": "0272ab80a52e5c7e9da1d39f48a09dd979d89880d9266fba11ae0399a6abb83a",
+        "public/learn-code/normalizing-flows/train_plane.py": "c133f2141cf6b8e0f8f5229ba55577e7b23e14d5c7bae2fd5d1b2c346db6ec7f",
+        "public/learn-code/normalizing-flows/train_plane.py.stdout.txt": "73d5612efdbee7d9b53b260d1561864c6cd78c5a9c4f2681acdacc4dd2fec519",
+        "public/learn-code/normalizing-flows/two_pieces.json": "4aa259cd1fb5643079dbb1881cbdefb05c6d4146501ed9f986f825aa87ce0eed",
+        "public/learn-code/normalizing-flows/two_pieces.py": "e4c971a5f10540169eeb6c74d7798a0303f0fb429d7b90e67ef4ae74d07bd6fe",
+        "public/learn-code/normalizing-flows/two_pieces.py.stdout.txt": "46c386e1709e491dd612b59c0b9bafa70e0f7cbbeb1bd820f2857ce17d1bbb31",
+        "public/learn-code/normalizing-flows/unseen_digit.py": "8de8151c38f63341f61d766693f50a783af8cb6159a21594bd0af4880d7a1046",
+        "public/learn-code/normalizing-flows/unseen_digit.py.stdout.txt": "0a936017da1f077f435d69c07cf0fd0b6ba1e353404ddf8f0300cd49918b5e64",
+        "public/learn-code/normalizing-flows/use_digits.py": "d82e4f110ecb9f78347620da843fa1d277bbe6852dfafc8090a1a6c4dbec6419",
+        "public/learn-code/normalizing-flows/use_digits.py.stdout.txt": "0f03a8a9ba5720f38e59f3e3e8cf16f6f86d4d82fb928105369b6f87ffaff8a1"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

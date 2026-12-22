@@ -1,0 +1,14 @@
+exact gradient 1.400
+
+      z       x  reward    push  reward*push  (reward-mean)*push  slope
+    1.2    0.90 -0.0100    2.40      -0.0240              1.4280   0.20
+   -0.4    0.10 -0.8100   -0.80       0.6480              0.1640   1.80
+    0.6    0.60 -0.1600    1.20      -0.1920              0.5340   0.80
+   -1.0   -0.20 -1.4400   -2.00       2.8800              1.6700   2.40
+mean reward -0.6050
+estimates: score function 0.828, with the mean subtracted 0.949, reward slope 1.300
+
+100,000 batches of 16 draws           mean    spread
+score function                       1.398     0.849
+score function, others' mean         1.399     0.648
+reward slope                         1.400     0.250

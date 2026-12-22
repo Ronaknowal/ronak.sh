@@ -1,0 +1,3 @@
+dilations (1, 2, 4), shift 0: output t reads t-7 to t-0, 8 values; reads itself: True
+dilations (1, 2, 4), shift 1: output t reads t-8 to t-1, 8 values; reads itself: False
+dilations (1, 2, 4, 8, 16, 32), shift 1: output t reads t-64 to t-1, 64 values; reads itself: False

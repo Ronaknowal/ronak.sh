@@ -1,0 +1,13 @@
+base model: 197,433 parameters
+ink share of a held-out stroke map: 0.324
+
+540 samples, one per held-out image, asked for by prompt only
+guidance   digit read as asked   Frechet   overlap with that image's map
+s = 1      0.972                  0.51     0.573
+s = 2      1.000                  1.50     0.600
+s = 4      1.000                  3.69     0.611
+
+overlap between the maps of two real held-out images
+same digit: 0.581   different digits: 0.415
+
+training took 18 minutes (varies from machine to machine)

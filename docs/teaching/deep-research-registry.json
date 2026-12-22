@@ -1285,6 +1285,76 @@
       "completedOn": "2026-12-22",
       "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/latent-diffusion-stable-diffusion/review.md"
+    },
+    "evaluation-metrics-for-generative-models-fid-is-clip-score": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/evaluation-metrics-for-generative-models-fid-is-clip-score/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/evaluation-metrics-for-generative-models-fid-is-clip-score/review.md"
+    },
+    "dit-diffusion-transformers": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/dit-diffusion-transformers/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/dit-diffusion-transformers/review.md"
+    },
+    "controllable-generation-controlnet-ip-adapter-t2i-adapter": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/controllable-generation-controlnet-ip-adapter-t2i-adapter/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/controllable-generation-controlnet-ip-adapter-t2i-adapter/review.md"
+    },
+    "normalizing-flows-realnvp-glow-neural-ode": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/normalizing-flows-realnvp-glow-neural-ode/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/normalizing-flows-realnvp-glow-neural-ode/review.md"
+    },
+    "discrete-masked-diffusion-d3pm-mdlm-llada": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/discrete-masked-diffusion-d3pm-mdlm-llada/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/discrete-masked-diffusion-d3pm-mdlm-llada/review.md"
+    },
+    "diffusion-alignment-reward-fine-tuning-ddpo-diffusion-dpo": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/diffusion-alignment-reward-fine-tuning-ddpo-diffusion-dpo/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/diffusion-alignment-reward-fine-tuning-ddpo-diffusion-dpo/review.md"
+    },
+    "autoregressive-image-models-pixelcnn-imagegpt-var": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/autoregressive-image-models-pixelcnn-imagegpt-var/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/autoregressive-image-models-pixelcnn-imagegpt-var/review.md"
+    },
+    "representation-autoencoders-rae-for-diffusion-latents": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/representation-autoencoders-rae-for-diffusion-latents/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/representation-autoencoders-rae-for-diffusion-latents/review.md"
+    },
+    "image-video-editing-with-generative-models-inpainting-instructpix2pix": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/image-video-editing-with-generative-models-inpainting-instructpix2pix/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/image-video-editing-with-generative-models-inpainting-instructpix2pix/review.md"
+    },
+    "energy-based-models-ebms": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/energy-based-models-ebms/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/energy-based-models-ebms/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

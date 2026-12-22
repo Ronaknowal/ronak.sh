@@ -1,0 +1,32 @@
+diffusers 0.35.2, torch 2.6.0+cu124
+
+1. strength in image-to-image: how many of the 50 steps are run
+   strength 0.2: 10 steps, from t = 180
+   strength 0.5: 25 steps, from t = 480
+   strength 0.8: 40 steps, from t = 780
+   strength 1.0: 50 steps, from t = 980
+
+2. RePaintScheduler: steps visited
+   250 steps, jump_length 10, jump_n_sample 1: 250 entries, 249 of the moves go down
+   250 steps, jump_length 10, jump_n_sample 10: 4,570 entries, 2,409 of the moves go down
+
+3. DDIMInverseScheduler up, then DDIMScheduler down, with an exact noise predictor
+   pixels are drawn from a normal distribution with standard deviation 0.5
+    10 steps: standard deviation at the top 0.974, RMS error after coming back 0.1366
+    50 steps: standard deviation at the top 1.003, RMS error after coming back 0.0268
+   250 steps: standard deviation at the top 1.002, RMS error after coming back 0.0054
+
+4. input channels the pipelines ask of the U-Net
+   text to image                          4   weights of the first layer: 576
+   inpainting: mask 1 + masked image 4    9   weights of the first layer: 1,296
+   InstructPix2Pix: source image 4        8   weights of the first layer: 1,152
+
+5. the guidance line of StableDiffusionInstructPix2PixPipeline
+   noise_pred_text, noise_pred_image, noise_pred_uncond = noise_pred.chunk(3)
+   noise_pred = (
+   noise_pred_uncond
+   + self.guidance_scale * (noise_pred_text - noise_pred_image)
+   + self.image_guidance_scale * (noise_pred_image - noise_pred_uncond)
+   )
+   defaults: guidance_scale 7.5, image_guidance_scale 1.5
+   StableDiffusionInpaintPipeline default strength: 1.0

@@ -1,0 +1,5 @@
+x -> z with its log|det| (0.4851): 1 network pass
+z -> x: 64 network passes, largest error 2.2e-16
+largest Jacobian entry above the diagonal: 0.0e+00
+log|det| of the numerical Jacobian: 0.4851
+time for one image (varies by machine): density 50 microseconds, sampling 2936 microseconds

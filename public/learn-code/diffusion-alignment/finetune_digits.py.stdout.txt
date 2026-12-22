@@ -1,0 +1,37 @@
+540 images per model; averages over three seeds
+                       reward  person  seeds from-to preferred coverage  path KL most agree
+held-out real digits     9.61    1.19   1.19 to 1.19     0.689    1.000      0.0   62  0.68
+reference                9.20   -0.35 -0.35 to -0.35     0.495    0.815      0.0   78  0.81
+DDPO, setting 0
+  best for person @10   14.47    3.43   3.11 to 3.59     0.899    0.077     47.3  505  0.52
+  last @100             21.82   -6.19 -7.18 to -4.81     0.016    0.000  55002.6  540  0.96
+DDPO, setting 0.3
+  best for person @100  12.02    2.91   2.81 to 3.01     0.847    0.405      5.9  392  0.81
+  last @100             12.02    2.91   2.81 to 3.01     0.847    0.405      5.9  392  0.81
+DDPO, setting 1
+  best for person @95    9.95    0.44   0.37 to 0.52     0.599    0.777      0.7  103  0.80
+  last @100              9.95    0.43   0.36 to 0.47     0.598    0.785      0.7   97  0.80
+DDPO, setting 3
+  best for person @100   9.46   -0.07 -0.08 to -0.06     0.532    0.814      0.1   78  0.79
+  last @100              9.46   -0.07 -0.08 to -0.06     0.532    0.814      0.1   78  0.79
+backprop, setting 1
+  best for person @15   13.11    1.88   1.79 to 2.00     0.779    0.304     50.6  108  0.62
+  last @60              24.42   -8.37 -8.45 to -8.26     0.001    0.000  26078.8  540  0.87
+backprop, setting 24
+  best for person @12   14.02    3.19   2.91 to 3.39     0.892    0.144     35.5  373  0.63
+  last @60              20.74   -5.83 -7.19 to -4.39     0.023    0.000 352756.5  540  1.00
+weighted, setting 0.3
+  best for person @1100  12.08    3.14   2.84 to 3.60     0.869    0.331     12.0  420  0.79
+  last @2000            11.77    2.96   2.40 to 3.54     0.855    0.330     12.0  393  0.79
+weighted, setting 1
+  best for person @2000  10.10    0.86   0.77 to 0.97     0.646    0.710      2.9  161  0.83
+  last @2000            10.10    0.86   0.77 to 0.97     0.646    0.710      2.9  161  0.83
+DPO, setting 3
+  best for person @2000  11.72    2.33   2.17 to 2.58     0.807    0.551     26.0  293  0.80
+  last @2000            11.72    2.33   2.17 to 2.58     0.807    0.551     26.0  293  0.80
+DPO, setting 10
+  best for person @1800  10.14    0.70   0.62 to 0.82     0.630    0.773      7.4  113  0.78
+  last @2000            10.10    0.68   0.55 to 0.85     0.628    0.764      7.7  121  0.79
+DPO, setting 30
+  best for person @1800   9.65    0.17   0.10 to 0.23     0.564    0.796      2.9   80  0.80
+  last @2000             9.63    0.13   0.05 to 0.20     0.559    0.798      3.1   78  0.79

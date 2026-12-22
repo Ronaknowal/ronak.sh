@@ -1,0 +1,21 @@
+diffusers 0.35.2, torch 2.6.0+cu124
+
+1. ControlNetModel.from_unet
+   encoder weights equal the U-Net's: True
+   residuals for 4 skips and the middle block, largest value 0.0
+   largest change of the prediction before training: 0.0e+00
+   largest gradient:   output zero convs   copied encoder   last conv of the picture encoder
+   update 0:           2.2e-02             0.0e+00          0.0e+00
+   update 1:           2.2e-02             1.2e-04          9.3e-05
+   update 2:           2.2e-02             2.4e-04          1.9e-04
+
+2. strength, two controls, guess mode
+   conditioning_scale=0.5 halves every residual: True
+   MultiControlNetModel with scales 0.5 and 0.25 returns their sum: True
+   guess_mode multiplies the skips by 0.100, 0.178, 0.316, 0.562
+
+3. parameter counts of the Stable Diffusion v1.5 shapes
+   U-Net 860 million, ControlNet 361 million, T2I-Adapter 77 million
+   ControlNet outputs: 12 skips + 1 middle block
+   IP-Adapter: 16 cross-attention layers, new keys and values 19.2 million, projection of a 1024-number embedding to 4 tokens 3.2 million
+   T2I-Adapter feature maps for a 512 x 512 condition: 320x64x64, 640x32x32, 1280x16x16, 1280x8x8

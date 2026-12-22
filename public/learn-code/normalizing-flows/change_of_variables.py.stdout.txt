@@ -1,0 +1,18 @@
+1. one dimension: x = g(z) = exp(z), z ~ N(0, 1)
+   interval of z  [0.6, 0.8]        width 0.2000  mass 0.0624  average density 0.3120
+   its image in x [1.8221, 2.2255]  width 0.4034  mass 0.0624  average density 0.1547
+   formula at x = 2: z = 0.6931, p_z(z) = 0.3137, slope dx/dz = 2.0, p_x(2) = 0.1569
+   2,000,000 draws: share in [1.95, 2.05] / 0.10 = 0.1578
+
+2. two dimensions: x = A z, z ~ N(0, I)
+   unit square -> parallelogram with sides [1.5 0.5] and [0.5 1. ]
+   its area = |1.5 * 1.0 - 0.5 * 0.5| = 1.2500 = |det A| = 1.2500
+   at x = (2, 1): z = (1.20, 0.40), p_z(z) = 0.07151, p_x(x) = 0.05721
+   the normal density with covariance A A^T at x: 0.05721
+
+3. a chain of two curved maps: log-determinants add
+   z = (0.7, -0.4) -> h = (0.7000, -0.8301) -> x = (0.3788, -0.8301)
+   log|det| of the steps: 0.5205 + -0.5685 = -0.0480
+   log|det| of the whole chain's numerical Jacobian: -0.0480
+   p_x(x) = 0.1207
+   4,000,000 draws: share within 0.05 of x / disc area = 0.1225

@@ -1,0 +1,26 @@
+1. two numbers, by hand: x1 passes through, s = 0.8 x1, t = 1 - x1^2
+   s = 0.40, t = 0.75, z = [ 0.5000 -1.0402], log|det| = 0.4000
+   numerical Jacobian:
+[[ 1.0000  0.0000]
+ [-2.4322  1.4918]]
+   its determinant 1.4918 = exp(0.4) = 1.4918
+   inverse of z: [ 0.5000 -1.2000]
+
+2. six numbers: s and t come from a small random network, and a second layer swaps the roles
+   Jacobian of layer 1 (rows: outputs, columns: inputs):
+[[ 1.0000  0.0000  0.0000  0.0000  0.0000  0.0000]
+ [ 0.0000  1.0000  0.0000  0.0000  0.0000  0.0000]
+ [ 0.0000  0.0000  1.0000  0.0000  0.0000  0.0000]
+ [ 0.0022 -0.0810  0.0269  2.6417  0.0000  0.0000]
+ [-0.2098  0.1058 -0.0614  0.0000  0.3974  0.0000]
+ [ 0.0600 -0.4074  0.1852  0.0000  0.0000  2.6177]]
+   two layers: sum of the s values 0.490664, log|det| of the full numerical Jacobian 0.490664
+   largest inversion error 2.2e-16
+   entries of the two-layer Jacobian that are zero: 6 of 36
+
+3. what a determinant would cost: about (2/3) D^3 multiply-adds and subtractions by elimination,
+   against adding up D/2 numbers for a coupling layer
+   D =       2  a point in the plane               5.33   against 1
+   D =      64  an 8 x 8 digit                 1.75e+05   against 32
+   D =   3,072  a 32 x 32 colour image         1.93e+10   against 1,536
+   D = 196,608  a 256 x 256 colour image       5.07e+15   against 98,304

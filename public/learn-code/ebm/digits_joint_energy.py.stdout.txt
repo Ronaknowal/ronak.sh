@@ -1,0 +1,12 @@
+mean distance to the nearest training digit
+  test digits with the same blur          2.43
+  every pixel drawn from its own histogram 4.42
+  uniform noise                           7.13
+
+training          seed  test accuracy  distance of 200 chains from noise after 20 / 500 / 10,000 steps
+classifier only    0     0.985          7.77 / 8.91 / 8.76
+classifier only    1     0.982          7.74 / 8.78 / 8.74
+classifier only    2     0.989          7.76 / 8.72 / 8.81
+classifier+energy  0     0.956          3.90 / 3.10 / 2.96
+classifier+energy  1     0.945          3.77 / 3.14 / 2.86
+classifier+energy  2     0.941          3.81 / 3.16 / 2.89

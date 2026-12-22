@@ -1,0 +1,55 @@
+{
+  "topicId": "image-video-editing-with-generative-models-inpainting-instructpix2pix",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/image-video-editing-with-generative-models-inpainting-instructpix2pix/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T22:55:16.000Z",
+      "manuscript": "src/learn/data/topics/gen-editing.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/gen-editing-reading-flow/EdFigures.jsx",
+      "files": {
+        "src/learn/data/topics/gen-editing.jsx": "cb2888588ffa7400bed35de8f85b70eae1cb6c464a5f9a48850cb439e082d7e5",
+        "src/learn/data/gen-editing-models.js": "5196d01b6ced9b8157842dcc8748101a556fb7961372e5677ff8915f03a2ed98",
+        "src/learn/components/lesson-labs/gen-editing-reading-flow/EdShared.jsx": "69254f7ae81496d5ffe3222a7adc080a374bf6bd44c9bdedbe2b2eb00c95f31c",
+        "src/learn/components/lesson-labs/gen-editing-reading-flow/EdFigures.jsx": "883c03e3933ca3dabeec1ea6599a0a6afe35b5040d2e5aadcb08760bfd29d30a",
+        "src/learn/components/lesson-labs/gen-editing-reading-flow/EdLabs.jsx": "59b1a45061fc7a0ce364d829b2433bfa127761575d3806f60ab7b1af10b5fb3e",
+        "src/learn/components/lesson-labs/gen-editing-reading-flow/gen-editing-reader.css": "06b3b2e3b8e220308e4eb5729012fd97dc542a4a11e08603947d62c6561ec252",
+        "public/learn-code/gen-editing/README.md": "7e1c8497520f9833aeb0b49b8e8a3d5183f1190972f5c151609fa445d6992dc4",
+        "public/learn-code/gen-editing/base.json": "dc1c343edbb246d66032de49acd8ec6bc45f1b891fe11066f4219eafa8fce1f9",
+        "public/learn-code/gen-editing/base_model.py": "858ce5841bdd769616960f7cbf3e061316ac753558aad71204cffff27fe12718",
+        "public/learn-code/gen-editing/base_model.py.stdout.txt": "675b2b9711db78ad1ff78751940deace2fbcf5ca5aa9feb828ec2c286c28e339",
+        "public/learn-code/gen-editing/data-provenance.md": "d242e041cd2aef588237e13b96afb479690ace0fd83af3f4878b6c34f0b6f619",
+        "public/learn-code/gen-editing/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/gen-editing/diffusers_bridge.py": "083d05e69ef958d722351da1f28a6d7521fc98c8a4423c686fc749fc3ac214c2",
+        "public/learn-code/gen-editing/diffusers_bridge.py.stdout.txt": "64492a0bad1dbb73bf08cdb9c57f114b327d2e02a5fc0018246910d3d356c078",
+        "public/learn-code/gen-editing/edit_core.py": "ed39797a127cc93252b2311dd68466b9d4df6b8e31b85c622e659cf3aa3c3ba4",
+        "public/learn-code/gen-editing/inpaint.json": "c717fc645a65d034703ce5c4f73986b7afd488a14842e0d83b60548ca20da417",
+        "public/learn-code/gen-editing/inpaint.py": "f93ec1aa4c4090d9c9ec0bbca2ecc940312db801f5ca681e7651608862dcba7f",
+        "public/learn-code/gen-editing/inpaint.py.stdout.txt": "e53a82150d98912a3b43a2cd9a9f83e5404951a2eb325c887795ab1d773a1882",
+        "public/learn-code/gen-editing/instruct.json": "e36ab2f2ab2174f1585123819497cb3240a45beb20cdf6ad3f2596f9bd9c6462",
+        "public/learn-code/gen-editing/instruct.py": "ed716c62defd36a519655fbec5530d8c0cceaae41002e2b417d8aced941bac2b",
+        "public/learn-code/gen-editing/instruct.py.stdout.txt": "db2c2767a0fcbcddc99bfc13262c452f158c7ade8b44f9905436ecc182fbd319",
+        "public/learn-code/gen-editing/invert.json": "55fbad70a896017687b991b2c92c78f27fc30616c60dcd14f96fd7b9dd1b84a2",
+        "public/learn-code/gen-editing/invert.py": "294e157552ad13edad7c58afe670fe2101cde83f038766532918faedfce6310e",
+        "public/learn-code/gen-editing/invert.py.stdout.txt": "b046c3c77e553bbf1c1f3b12431bdc9d06efbf4b922e9b216650ee6c6d381051",
+        "public/learn-code/gen-editing/p2p.json": "34607ccfd9b1c2ab68f4bc505b395fed838ae3923c55ffd291da640c0b009171",
+        "public/learn-code/gen-editing/prompt_to_prompt.py": "9bff58e3e27b97fbb74e7702f5f7040200e844a3b1b3b6a29884f2c4db5801a0",
+        "public/learn-code/gen-editing/prompt_to_prompt.py.stdout.txt": "7c3209858bc1e0d74012b354b0a36adab0debda3c1948ded055ca89cef634f85",
+        "public/learn-code/gen-editing/sdedit.json": "c02a93e7d5c05f574a6a5e20f07127794833994d74257dd21031b7e5ba265127",
+        "public/learn-code/gen-editing/sdedit.py": "18b4fb0aa22a61eac1fdc103a3998f86fb5cad4a4912468d2ffc7d926d794eb7",
+        "public/learn-code/gen-editing/sdedit.py.stdout.txt": "0e88a30c9cce31f400e60cdfa7a94637e44e8c15d04211759362cd9400de7faa",
+        "public/learn-code/gen-editing/two_pixels.py": "a57fbff41543fa7277c4941b860f7d59be6345649d6373ecc287ba17588d3483",
+        "public/learn-code/gen-editing/two_pixels.py.stdout.txt": "f984b82d174e0e4f3fe77a8d876881dcc9ce134e5b7fb5a0a285acfd01d8da1f",
+        "public/learn-code/gen-editing/video.json": "0089712eec718e66298bb43bc6d73c5a27b686885b22d387137d61a6bc85de51",
+        "public/learn-code/gen-editing/video.py": "dd8e6527f9bf47e388e3f6cf0a11bcf5250b5ff4efa609bc5a7382df1863c2a5",
+        "public/learn-code/gen-editing/video.py.stdout.txt": "afc626c30a84f756df98f588999fc4e9e4688a8d295755683f9023ad61cda77d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

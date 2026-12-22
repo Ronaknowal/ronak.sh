@@ -1,0 +1,16 @@
+540 images each        IS  mean surest p      digits read (0 to 9)
+held-out digits      9.38          0.982    55  55  62  46  60  58  55  49  47  53
+copier               9.53          0.991    57  53  44  54  50  63  41  56  62  60
+drops 8 and 9        7.90          0.994    68  75  62  69  67  61  68  70   0   0
+blurs                8.50          0.950    56  57  44  50  54  58  41  61  61  58
+ten images          10.00          1.000    54  54  54  54  54  54  54  54  54  54
+noise in 10%         9.21          0.981    52  48  47  49  67  55  37  76  57  52
+latent diffusion     8.62          0.950    43  50  50  53  60  39  64  61  58  62
+VAE                  7.91          0.930    52  46  40  35  50  89  50  91  46  41
+
+the same generator scored with n images (mean of 20 draws from 6,000 latent diffusion samples)
+  n =   25: 7.46
+  n =   50: 7.85
+  n =  100: 8.33
+  n =  540: 8.53
+  n = 5000: 8.58

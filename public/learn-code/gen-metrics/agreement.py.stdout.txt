@@ -1,0 +1,12 @@
+the same 540 images, delivered for the right requests and for wrong ones
+  right labels       IS 9.53   Frechet 0.63   precision 0.974   recall 0.965   digit agrees with the request 1.000
+  30% wrong labels   IS 9.53   Frechet 0.63   precision 0.974   recall 0.965   digit agrees with the request 0.700
+
+guided digits, 120 per scale, against 297 real digits neither network saw
+  scale w   agreement      IS   Frechet  precision   recall  coverage
+        0       0.175    5.91      2.70      0.817    0.939     0.428
+        1       0.967    9.07      1.53      0.958    0.963     0.828
+        2       0.992    9.95      2.60      0.967    0.869     0.737
+        3       1.000    9.87      4.53      0.808    0.875     0.556
+        8       0.783    7.44     16.01      0.217    0.963     0.135
+120 real training digits score a Frechet distance of 1.75 on average (1.07 to 3.11 in 50 draws)

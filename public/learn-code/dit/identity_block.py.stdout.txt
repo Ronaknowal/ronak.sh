@@ -1,0 +1,18 @@
+token h (3, 3, -1, -1)   normalised (1, 1, -1, -1)
+all zero (adaLN-Zero at the start)
+   modulated (1, 1, -1, -1)   branch (-2, -2, 2, 2)   out (3, 3, -1, -1)
+the same, but no gate (adaLN)
+   modulated (1, 1, -1, -1)   branch (-2, -2, 2, 2)   out (1, 1, 1, 1)
+a trained-looking condition
+   modulated (1.5, 1, 0, -1)   branch (0, -2, 3, 2)   out (3, 2.8, -1, 0)
+adaln       fresh block of the lesson's network: largest |output - input| = 2.5952
+adaln_zero  fresh block of the lesson's network: largest |output - input| = 0.0000
+
+size of the gradient in each part at the first training steps (same 256 noisy digits each time)
+step   loss           last linear map  gates, scales, shifts      attention and MLP        patch embedding         step and class
+   1  1.0123                      1.7                      0                      0                      0                      0
+   2  0.9882                      1.7                 0.0054                      0                 0.0085                      0
+   3  0.9642                      1.7                  0.011                0.00016                  0.017                0.00064
+   4  0.9402                      1.7                  0.018                0.00051                  0.024                 0.0023
+
+parameters: 313,540, of which 99,840 (32%) map the condition to gates, scales and shifts

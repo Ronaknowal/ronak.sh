@@ -1,0 +1,10 @@
+pixels as tokens
+  224 x 224 x 3 colour values  150,528 tokens     22,658,678,784 pairs in one full pass
+  32 x 32 x 3 colour values      3,072 tokens          9,437,184 pairs in one full pass
+  32 x 32 palette colours        1,024 tokens          1,048,576 pairs in one full pass
+  16 x 16 learned codes            256 tokens             65,536 pairs in one full pass
+
+writing a 16 x 16 grid of codes
+                               tokens  passes   pairs, no cache   pairs, with cache
+  row by row                     256    256        5,625,216         32,896
+  VAR, ten maps                  680     10          743,654        286,434

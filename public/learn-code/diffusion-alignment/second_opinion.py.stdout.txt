@@ -1,0 +1,18 @@
+540 images per row
+                            reward  person  coverage     KL
+best of 1                     9.06   -0.46     0.794   0.00
+best of 4                    10.28    1.09     0.831   0.64
+best of 16                   11.09    2.03     0.687   1.84
+best of 64                   11.69    2.86     0.541   3.17
+
+DDPO without a price on the first reward model; averages in spreads of the reference's own images
+  update   first model   second model   person
+       0          0.04          -0.00     0.01
+       5          2.12           1.95     1.26
+      10          5.34           5.07     1.95
+      15          7.28           6.55     0.77
+      20          8.73           7.89    -0.61
+      25          9.42           8.64    -1.48
+      30          9.84           8.94    -2.24
+      35         10.12           8.67    -2.59
+      40         10.72           6.70    -2.89

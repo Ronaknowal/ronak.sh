@@ -1,0 +1,3 @@
+KID           ours -0.004773   scikit-learn -0.004773
+Frechet       ours 0.805254   eigenvalues  0.805254
+coverage      ours 0.966667   scikit-learn 0.966667

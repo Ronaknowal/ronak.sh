@@ -1,0 +1,4 @@
+true density: mean log -1.211, highest value among the test points 0.531
+highest value of the standard normal in the plane: 0.159
+8 shift-only layers              mean log -2.083, highest density 0.159, log|det| from 0.000 to 0.000
+the same with one scaling layer  mean log -1.433, highest density 0.657, log|det| from 1.418 to 1.418

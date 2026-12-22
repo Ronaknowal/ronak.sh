@@ -1,0 +1,3 @@
+true J = 1, true log Z = 1.3197
+noise on all eight strips  J = 1.0072   log Z = 1.3123   log Z that belongs to this J = 1.3158
+noise on six strips        J = 2.5282   log Z = -0.5688   log Z that belongs to this J = 0.8467

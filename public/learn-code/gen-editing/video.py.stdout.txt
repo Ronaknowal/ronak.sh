@@ -1,0 +1,29 @@
+200 clips of 5 frames                        edited as asked   kept half: RMS change   flicker of the edited half
+source clip                                                                            0.000
+new noise in every frame                     0.997             0.028                   0.312
+the same noise in every frame                0.999             0.027                   0.285
+noise that moves with the digit              0.998             0.026                   0.205
+frame 1 carried along the motion             0.951             0.027                   0.000
+carried, then noised to 300 and denoised     0.949             0.156                   0.054
+
+edited as asked, frame by frame (columns moved: 0, 1, 2, 1, 0)
+new noise in every frame                     1.000   1.000   0.995   1.000   0.990
+the same noise in every frame                1.000   1.000   0.995   1.000   1.000
+noise that moves with the digit              1.000   1.000   0.990   1.000   1.000
+frame 1 carried along the motion             1.000   0.975   0.805   0.975   1.000
+carried, then noised to 300 and denoised     1.000   0.970   0.805   0.970   1.000
+
+the edited digit of frame 1, misread clips of 200
+as drawn                                          0
+moved by 2, ink that leaves comes back in         39
+moved by 2, ink that leaves is cut off            38
+not moved, the same ink cut off                   0
+moved so that its ink begins in column 2          2
+misread after moving by 2, by the column where the ink begins in frame 1: column 0: 2 of 20, column 1: 3 of 81, column 2: 15 of 74, column 3: 16 of 22, column 4: 3 of 3
+real held-out digits, whole, moved to the right: share read correctly
+by 0: 0.976 of 540
+by 1: 0.985 of 540
+by 2: 0.976 of 540
+by 3: 0.439 of 508   (further than in the reader's training)
+
+saved video.json

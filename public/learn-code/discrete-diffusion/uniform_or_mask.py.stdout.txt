@@ -1,0 +1,11 @@
+T = 16 steps, entropy 7.983 bits per sentence
+
+corruption   denoiser          bound (bits)          word changes per sentence   rules kept
+uniform      ideal               8.247 (± 0.027)                        22.26        0.975
+uniform      trained, seed 0     8.351 (± 0.027)                        22.39        0.964
+uniform      trained, seed 1     8.367 (± 0.027)                        22.36        0.964
+uniform      trained, seed 2     8.355 (± 0.026)                        22.37        0.965
+absorbing    ideal               8.179 (± 0.019)                         7.00        0.902
+absorbing    trained, seed 0     8.196 (± 0.019)                         7.00        0.897
+absorbing    trained, seed 1     8.206 (± 0.019)                         7.00        0.896
+absorbing    trained, seed 2     8.202 (± 0.019)                         7.00        0.897

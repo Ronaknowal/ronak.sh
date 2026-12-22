@@ -1,0 +1,44 @@
+source                           calls   known words   distinct words   word length
+held-out text (225 windows)          0          0.767            0.337          4.14
+next token, seed 0                  64          0.612            0.329          3.95
+next token, seed 1                  64          0.635            0.314          3.89
+next token, seed 2                  64          0.633            0.322          3.89
+masked, random, seed 0              64          0.432            0.457          4.03
+masked, random, seed 1              64          0.414            0.463          4.06
+masked, random, seed 2              64          0.418            0.466          4.02
+masked, random, seed 0              32          0.380            0.494          4.11
+masked, random, seed 0              16          0.363            0.514          4.10
+masked, random, seed 1              16          0.360            0.510          4.10
+masked, random, seed 2              16          0.358            0.517          4.12
+masked, random, seed 0               8          0.304            0.563          4.21
+masked, random, seed 0               4          0.203            0.634          4.36
+masked, random, seed 0               1          0.026            0.687          4.73
+masked, confident, seed 0           64          0.963            0.043          3.26
+masked, confident, seed 0           32          0.891            0.086          3.24
+masked, confident, seed 0           16          0.815            0.131          3.20
+masked, confident, seed 0            8          0.706            0.175          2.98
+masked, confident, seed 0            4          0.501            0.285          2.85
+masked, confident, seed 0            1          0.026            0.687          4.73
+
+the same prompt for both, three samples each
+  next token, 45 calls: the time traveller the church a time alices he time to first uod
+  next token, 45 calls: the time traveller the led rame thump mine the a jublash lor aga
+  next token, 45 calls: the time traveller i caller upstay the pactively she hare were a
+  masked, 45 calls:     the time traveller woll whicht said press oax to them itahedward
+  masked, 45 calls:     the time traveller agglargethe and tensimed agaone final agrehin
+  masked, 45 calls:     the time traveller get regarains tim a burizes i awn him must ho
+
+an 8-character gap in each of the 225 held-out windows, bits per hidden character
+  next token, left side only (exact)   2.345
+  masked, left side only (bound)       2.491
+  masked, both sides (bound)           2.178
+  next token minus masked with both sides: 0.167 ± 0.037
+  gap:    and a fan quick now and alic________ much frightened that she ra
+  filled: and a fan quick now and alice shomed much frightened that she ra
+  text:   and a fan quick now and alice was so much frightened that she ra
+  gap:    d put these in my pocket the________ed again to see what i could
+  filled: d put these in my pocket the surve led again to see what i could
+  text:   d put these in my pocket then i turned again to see what i could
+  gap:    m as he gradually settled do________the pie i made bold to say i
+  filled: m as he gradually settled downtowas the pie i made bold to say i
+  text:   m as he gradually settled down upon the pie i made bold to say i

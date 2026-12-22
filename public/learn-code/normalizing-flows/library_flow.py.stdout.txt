@@ -1,0 +1,5 @@
+x = exp(z): density at x = 2 is 0.1569
+x = exp(1 + 2z): density at x = 2 is 0.0986
+trained crescent flow at one test point: library -1.422, our own class within 9e-05
+20,000 library samples: mean [0.0, -0.01], standard deviation [0.87, 0.51]
+400 crescent test points: standard deviation [0.91, 0.52]

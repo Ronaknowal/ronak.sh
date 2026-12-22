@@ -1,0 +1,52 @@
+{
+  "topicId": "representation-autoencoders-rae-for-diffusion-latents",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/representation-autoencoders-rae-for-diffusion-latents/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T22:15:06.457980+00:00",
+      "manuscript": "src/learn/data/topics/rae.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/rae-reading-flow/RaFigures.jsx",
+      "files": {
+        "src/learn/data/topics/rae.jsx": "a22404d912ddcebfa7ccc1e5b161e764831f8174ecf126ed466f2d65827621c6",
+        "src/learn/components/lesson-labs/rae-reading-flow/RaShared.jsx": "e80e2596d34162701df98914ea324c0c6628bc6e8310f9da24af16aa401c0f32",
+        "src/learn/components/lesson-labs/rae-reading-flow/RaFigures.jsx": "44366d28501513499e5122387f5519767291e46881f94d887d4beb985a1a4861",
+        "src/learn/components/lesson-labs/rae-reading-flow/RaLabs.jsx": "7dcedae5d42c53ce304f77650a13c3bb49e090f36b08eff0bc472c4995943c2f",
+        "src/learn/components/lesson-labs/rae-reading-flow/rae-reader.css": "fa18d77e7fa9eb5d9608ac14dcd97797cca2f754cd22bc904273ebbe1f67ae80",
+        "src/learn/data/rae-models.js": "9d62cd26b37f78dfd9cd3732bdb526ed66ecc50b787df8fdadc8a1dee7e99249",
+        "public/learn-code/rae/README.md": "8379315f9a46b8649638ec83f43f0e8a35a4d3c62e840ef81fed32cefe1340b5",
+        "public/learn-code/rae/data-provenance.md": "3e9e5df3387bd80a1b08dce51f03040c993ff14d000c7ea53ccb8f0ca0d6b5da",
+        "public/learn-code/rae/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/rae/decoder_test.py": "2b95bd338ff730ce008b4fbae3216401691352c8a52f499a34d411ab5746722e",
+        "public/learn-code/rae/decoder_test.py.stdout.txt": "018b2ee816f6f6a431fcfc0577eb99c6824878c969b34a96ba1dec27c467acde",
+        "public/learn-code/rae/encoders.json": "5b6ee94d69fc04df69661fd5b309a29a82af1fac1cbd72a817feac4ef84789a5",
+        "public/learn-code/rae/encoders.py": "fb12d9bb8633c41e1a03bd0d3e30250a83fb8ba6405ae285d94477edce92b3ea",
+        "public/learn-code/rae/encoders.py.stdout.txt": "6c7dc49c5ac975d27904b97fbcdf6f627dfed6349d54c446f36b2231bb0552bc",
+        "public/learn-code/rae/ldm_core.py": "81562d7fa299140dc8948aa8f861ff0273a86ba08aebbee02924f7f772648f77",
+        "public/learn-code/rae/noise-and-width.json": "0a34ce76b9d9e5c490dba81affa2c4e9149d48a135f5408dec7ae6a2fa56f63e",
+        "public/learn-code/rae/noise_and_width.py": "04293078c7d371b0ace4c915e0e2b746749064e9be3487db356c27484849ec1c",
+        "public/learn-code/rae/noise_and_width.py.stdout.txt": "5adef98eb99c92da99761a8e4400bd39c03a26f385e9825b43ecf0999afb8717",
+        "public/learn-code/rae/noisy_decoder.py": "b9a7f6234e843dbe20ee974edfb2b5ac4f4d242b93c55974d9acd5b0f66e239f",
+        "public/learn-code/rae/noisy_decoder.py.stdout.txt": "89730af422516357f84109f492264572094e0b652a44f72f227412726cd77a0e",
+        "public/learn-code/rae/pick_rate.py": "06501a26d55b4610c3432eb1310a00a82a576c480127bcc63f3d7c0e6253204e",
+        "public/learn-code/rae/pick_rate.py.stdout.txt": "d21052eb6cfa81f1eea5ea8ac81d85aaa7d7a36481e92919ebb45dcae5e86884",
+        "public/learn-code/rae/rae_core.py": "c06db23f258fa722c62c55815a7237ddfa3eeacf9365a68fc3995acfe085f177",
+        "public/learn-code/rae/shift_bridge.py": "84057bf34328fedf314d9ae0f98be439f08df76fc5d903e1cf078f5cb4e4c3c9",
+        "public/learn-code/rae/shift_bridge.py.stdout.txt": "c02e9bc7f574146273d82cf8e0980024dcaa5a05a35bdd9a3550f1675aafa1e7",
+        "public/learn-code/rae/stage-two.json": "15bdec45d5849d43333cefd472a2a7dd6b01c5f2c677d5debe6c2248896f2b3e",
+        "public/learn-code/rae/stage_two.py": "cbb959ec82e5ce1dd05a5f469f2e0c9c7a14a2042af4e77b9e4e9a90c8154262",
+        "public/learn-code/rae/stage_two.py.stdout.txt": "8f0f8b5c7d198488106db539949b876e2fb56f6e50be88c047249925f6a1639c",
+        "public/learn-code/rae/train_runs.py": "410b9663a11c6540d4bc2f99bde8509aec1736ac33d04e166f3c79c6c23073ef",
+        "public/learn-code/rae/width-floor.json": "00a5a98c705561c44ad975e7d7ce75a9335504aef1d35d387539e52765bf64e1",
+        "public/learn-code/rae/width_floor.py": "98985cfa64008f3735f72ddce83550e1b721cd233a76dc1e17f9dd4a47138989",
+        "public/learn-code/rae/width_floor.py.stdout.txt": "7a41b627ba11221f23926ed07c2001b28d2923d76d21f919675b0bf238b3ef13"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (review.md author record), then close implementation."
+  }
+}

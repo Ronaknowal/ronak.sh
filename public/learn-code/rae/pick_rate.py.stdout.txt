@@ -1,0 +1,6 @@
+velocity loss on the 269 validation images after 1,000 steps (seed 100)
+network                      1e-3     2e-3     4e-3
+narrow, width 64, shift 1     0.8063   0.7880   0.7817
+wide, width 64, shift 4       0.7044   0.6501   0.6172
+features, width 64, shift 4   0.5730   0.5271   0.4983
+features, width 32, shift 4   1.0353   0.9970   0.9719

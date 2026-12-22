@@ -1,0 +1,25 @@
+                                         overlap overlap    reader
+both halves from the same image, prompt    upper   lower      sure   Frechet
+the held-out images themselves             1.000   1.000     0.722
+upper x 0, lower x 0                       0.572   0.540     0.728      0.43
+upper x 1, lower x 0                       0.898   0.615     0.765      0.29
+upper x 0, lower x 1                       0.656   0.897     0.739      0.35
+upper x 0.5, lower x 0.5                   0.807   0.799     0.820      0.28
+upper x 1, lower x 1                       0.922   0.919     0.720      0.15
+upper x 1.5, lower x 1.5                   0.966   0.960     0.635      0.19
+
+both halves from the same image, empty prompt
+upper x 0, lower x 0                       0.443   0.398     0.317      1.30
+upper x 1, lower x 0                       0.870   0.487     0.339      0.94
+upper x 0, lower x 1                       0.548   0.870     0.328      1.04
+upper x 1, lower x 1                       0.916   0.912     0.574      0.28
+upper x 1.5, lower x 0.5                   0.964   0.781     0.543      0.38
+upper x 0.5, lower x 1.5                   0.792   0.958     0.528      0.54
+
+lower half from an image of another digit (d + 5, modulo 10), empty prompt
+upper x 1, lower x 0                       0.870   0.398     0.339      0.94
+upper x 0, lower x 1                       0.450   0.868     0.306      1.20
+upper x 1, lower x 1                       0.853   0.847     0.185      2.47
+upper x 1.5, lower x 0.5                   0.951   0.632     0.256      2.04
+upper x 0.5, lower x 1.5                   0.641   0.948     0.265      1.81
+saved combine.json

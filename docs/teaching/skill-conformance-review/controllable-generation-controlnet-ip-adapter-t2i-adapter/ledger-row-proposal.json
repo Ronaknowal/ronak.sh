@@ -1,0 +1,52 @@
+{
+  "topicId": "controllable-generation-controlnet-ip-adapter-t2i-adapter",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/controllable-generation-controlnet-ip-adapter-t2i-adapter/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T19:20:30.000Z",
+      "manuscript": "src/learn/data/topics/controllable.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/controllable-reading-flow/CtlFigures.jsx",
+      "files": {
+        "src/learn/data/topics/controllable.jsx": "2209e3577aa6b4e114e65de09310b4f2b1b41dad57f8954888e48ef3a3ee868c",
+        "src/learn/data/controllable-models.js": "028001180f1a3167754a5945d10addaaf2665019cdbdea676b22dbfdc62ac3db",
+        "src/learn/components/lesson-labs/controllable-reading-flow/CtlShared.jsx": "769ac82f146e659c53feb114cd96e79f016df227e98bcb8afeae45419241e7a4",
+        "src/learn/components/lesson-labs/controllable-reading-flow/CtlFigures.jsx": "6b06192a17a14fc2c0f675b92b022c4f31de34b0994d0de47fe64e3eab413d61",
+        "src/learn/components/lesson-labs/controllable-reading-flow/CtlLabs.jsx": "47ff593f1b7be329a4704777ae55bb02812c08c8f259cf84617b82f78fcc2387",
+        "src/learn/components/lesson-labs/controllable-reading-flow/controllable-reader.css": "00fd709c7b34b37554cb457817092b29139d7af62dbe95875d1c8a8755c7cf55",
+        "public/learn-code/controllable/README.md": "acf17d63d7af4c15858433408f8a5b4ad0a19ce6dbb6f4008678bdf8f1b4bdcb",
+        "public/learn-code/controllable/base_model.py": "00df9422413e09abb72c22188dae8cdecb58ab83cdc6683d7c552d2df3b11d44",
+        "public/learn-code/controllable/base_model.py.stdout.txt": "7430c9520d1d910d1b95b0db59c7d97a5fe9f5ef05c8b6263e3482685db0ffc7",
+        "public/learn-code/controllable/combine.json": "fa83bf34ca9c16b846fe3dc158ac5fb2d96755d8f0602f4abd94f7bc06e0d958",
+        "public/learn-code/controllable/combine.py": "5ed2b1cda5e274eeb5fd4f010bb8607d1127feb2271352c94ca5e2d3d031b669",
+        "public/learn-code/controllable/combine.py.stdout.txt": "ec19d0fcf4f60e05569da172f031910743f8e9e32c41901a19b0e9531e0c6eec",
+        "public/learn-code/controllable/compare.json": "8db764384f0627acb68a7e79e5012c6911a563c7c49f1c0da767efed2c1d6af1",
+        "public/learn-code/controllable/compare.py": "99201d0e43404363d98ca59ed39fcd0d5b5187e25832354bb77a59ddff123768",
+        "public/learn-code/controllable/compare.py.stdout.txt": "7799bf2d380f05aeeac383c98f61269c72a203828026ff746eb25b4a4ba5c480",
+        "public/learn-code/controllable/condition.json": "c90121391009149f215beb899950476469ba3602d0208c3df68a426dc194a03f",
+        "public/learn-code/controllable/condition.py": "d901a45795f85298ba8f3cc22279bf745824758659c74a36860d0f418691a4c8",
+        "public/learn-code/controllable/condition.py.stdout.txt": "fd9e15901c6f1b5220bd7590a35837253ae6c8ab6815bba9ea00d4f4be2d18d6",
+        "public/learn-code/controllable/control_core.py": "cf6060bee26732a84d16e203cf993140f60828485a7c6d4779ae1c49cdbda058",
+        "public/learn-code/controllable/data-provenance.md": "b8f88691d344fd4bf6d4c0e414550c74c6cc901a0bd33691f35d5a190ab94bbd",
+        "public/learn-code/controllable/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/controllable/diffusers_bridge.py": "86d25f1f02ec1d89954063910cf892e5c9519f17031b36419e15d7468251f501",
+        "public/learn-code/controllable/diffusers_bridge.py.stdout.txt": "ba3cba6ff22a0112584fa60d5cb7a89229b0b409fe74d1ded3a370dfa24dd315",
+        "public/learn-code/controllable/image_prompt.json": "939191eff662dfb03d4590fbded0a41aafa028f0f9cccdd2d52b2d61987c8144",
+        "public/learn-code/controllable/image_prompt.py": "5935bfd0cd26b1ea619f6b2764c592315cf0507e399a653b1bd67d06ff158540",
+        "public/learn-code/controllable/image_prompt.py.stdout.txt": "8bc141048cff6f487d5f936310bf6e5d1aeb20c72aee725cb06def72e6dd00e5",
+        "public/learn-code/controllable/ldm_core.py": "81562d7fa299140dc8948aa8f861ff0273a86ba08aebbee02924f7f772648f77",
+        "public/learn-code/controllable/strength.json": "67dbab22fe3d1274e713675e57b6565636cef0f34b2d227f9124a58d82073532",
+        "public/learn-code/controllable/strength.py": "b2bf8500b1f2995bf96eea546b679b894cec052d282bb126c05e1e88d295b11f",
+        "public/learn-code/controllable/strength.py.stdout.txt": "b046a83625d57de9b2f3e0ba4f1659f7c8f973cc43ad0ac875afa5bd7585cf9c",
+        "public/learn-code/controllable/zero_conv.py": "69d0c25eb929b9bb608e013f3c7fa4b3b9df71c7b3e72b746ab3c341d23a0e42",
+        "public/learn-code/controllable/zero_conv.py.stdout.txt": "9be6bd6c456950db1fceee74ee26d61c8e19e2c1314cd04f510f5a039f95cc01"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

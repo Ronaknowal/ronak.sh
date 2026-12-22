@@ -1,0 +1,19 @@
+squeeze: a 4 x 4 image with 1 channel becomes 2 x 2 with 4 channels
+  the top-left place now holds pixels [0 1 4 5]
+
+actnorm: channel means [2.873 3.131 2.641 2.747] and deviations [1.887 2.363 3.296 2.999]
+  after it: means [0.000 0.000 0.000 0.000], deviations [1.000 1.000 1.000 1.000]
+  log|det| = h w sum log|scale| = -15.1426, full Jacobian -15.1426
+
+invertible 1 x 1 convolution: a 4 x 4 matrix at each of 4 places
+  log|det| of the rotation it starts from: 0.0000
+  after a change: h w log|det W| = 2.3177, full Jacobian 2.3177
+  W = P L (U + diag s): sum log|s| = 0.3646, log|det W| = 0.3646
+
+one step of flow (actnorm, mixing, coupling): the three log-determinants add to -9.9529, full Jacobian -9.9529
+
+multi-scale split for a 32 x 32 image with 3 channels and L = 3 levels
+  level 1: squeeze to 16 x 16 x 12, flow steps, 1536 numbers leave as noise, 1536 go on
+  level 2: squeeze to 8 x 8 x 24, flow steps, 768 numbers leave as noise, 768 go on
+  level 3: squeeze to 4 x 4 x 48, flow steps, the last 768 numbers leave
+  numbers in 3072, numbers out 3072

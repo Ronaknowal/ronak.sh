@@ -1,0 +1,9 @@
+add a constant to the spot's energy: how far does each density move?
+(half the summed absolute difference: 0 = the same, 1 = no overlap)
+  ring and spot   +1: 0.0000   +2: 0.0000
+  ring or spot    +1: 0.1069   +2: 0.1579
+  ring, not spot  +1: 0.0000   +2: 0.0000
+
+two unit bell curves at -1 and 1; noise of variance 1
+  multiply, then blur: variance 1.500
+  blur, then multiply: variance 1.000

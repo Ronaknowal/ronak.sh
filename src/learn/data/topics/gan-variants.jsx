@@ -345,7 +345,7 @@ function GanVariantsLesson() {
         <Table label="The five variants compared" headers={['Variant', 'What it changes', 'What it needs', 'What it does not fix']} rows={CHOOSE} />
       </div>
 
-      <Prose>{'For a new image generator, start from a convolutional architecture with DCGAN’s placements of normalization and activations and a well-tested loss; add a Lipschitz constraint on the discriminator when gradients vanish. For translation with pairs, a conditional, patch-based discriminator plus L1. Without pairs, a cycle loss, but check the correspondence on labelled examples. The stability problems that remain, and their remedies, are the subject of the next lesson, and how generated images are scored at scale is the subject of the planned '}<a href={lesson('evaluation-metrics-for-generative-models-fid-is-clip-score')}>{'evaluation metrics'}</a>{' lesson.'}</Prose>
+      <Prose>{'For a new image generator, start from a convolutional architecture with DCGAN’s placements of normalization and activations and a well-tested loss; add a Lipschitz constraint on the discriminator when gradients vanish. For translation with pairs, a conditional, patch-based discriminator plus L1. Without pairs, a cycle loss, but check the correspondence on labelled examples. The stability problems that remain, and their remedies, are the subject of the next lesson, and how generated images are scored at scale is the subject of the '}<a href={lesson('evaluation-metrics-for-generative-models-fid-is-clip-score')}>{'evaluation metrics'}</a>{' lesson.'}</Prose>
     </section>
 
     <section className="lesson-ending lesson-ending--practice" data-lesson-ending="practice">

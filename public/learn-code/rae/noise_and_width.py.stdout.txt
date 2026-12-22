@@ -1,0 +1,23 @@
+chance of reading the bit correctly at noise level t
+      t       0.50   0.70   0.80   0.90   0.95
+m =    1     0.841  0.666  0.599  0.544  0.521
+m =   16     1.000  0.957  0.841  0.672  0.583
+m =  256     1.000  1.000  1.000  0.962  0.800
+
+shift for 256 numbers against 16: alpha = sqrt(256 / 16) = 4
+  t = 0.7 -> 0.9032:  16 numbers at t 0.9568   256 numbers at the shifted level 0.9568
+  t = 0.8 -> 0.9412:  16 numbers at t 0.8413   256 numbers at the shifted level 0.8413
+  t = 0.9 -> 0.9730:  16 numbers at t 0.6716   256 numbers at the shifted level 0.6716
+
+share of the 540 held-out digits named correctly from their noisy latent (mean of 20 noise draws)
+latent      numbers  t=0.50  t=0.60  t=0.70  t=0.80  t=0.90  t=0.95
+narrow          16    0.611   0.453   0.317   0.217   0.147   0.122
+wide           256    0.937   0.906   0.824   0.636   0.327   0.192
+features       256    0.981   0.968   0.932   0.789   0.416   0.225
+
+the 256-number latents at the shifted level (alpha = 4) against the 16-number latent at t
+      t   shifted   narrow at t   wide, shifted   features, shifted
+   0.30    0.632         0.837           0.890               0.961
+   0.50    0.800         0.611           0.636               0.789
+   0.70    0.903         0.317           0.318               0.403
+saved noise-and-width.json

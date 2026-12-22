@@ -1,0 +1,16 @@
+1. one dimension, exactly: peaks at -m and m, each with standard deviation 0.3
+      m   density at 0   slope of the map at z = 0   share of z's landing in [-m/2, m/2]
+    0.0           1.33                         0.3             
+    0.5          0.332                       1.203          0.2
+    1.0        0.00514                        77.6        0.048
+    1.5       4.96e-06                    8.05e+04       0.0062
+    2.0       2.97e-10                   1.343e+09      0.00043
+   m = 1.0, slope measured on the exact map between z = -0.001 and 0.001: 70.8
+
+2. the plane: peaks at (-1.5, 0) and (1.5, 0); 'between' means a first coordinate within 0.5 of zero
+   the data themselves: mean log density -1.141, share between 0.00043
+   4 layers, one-piece base: mean log density -1.163, share between 0.00775, median stretch there 68
+   8 layers, one-piece base: mean log density -1.149, share between 0.00289, median stretch there 71
+      its density sums to 1.00000 over [-4, 4]^2
+   4 layers, two-piece base: mean log density -1.141, share between 0.00042, median stretch there 0.3
+      learned base centres at -4.99 and 4.99

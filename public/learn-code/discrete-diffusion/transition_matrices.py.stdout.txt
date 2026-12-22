@@ -1,0 +1,23 @@
+uniform: Q1 Q2, rows small / old / red
+    0.52 0.24 0.24 0.00
+    0.24 0.52 0.24 0.00
+    0.24 0.24 0.52 0.00
+    same as one step with keep-probability 0.7 x 0.4 = 0.28: True
+    red after two steps, simulated: 0.239 0.240 0.520 0.000
+    x0 = red, x2 = old: products 0.02 0.06 0.16 0.00   sum 0.24
+    q(x1 | x2, x0)            0.0833 0.2500 0.6667 0.0000
+    the same, simulated       0.0822 0.2484 0.6693 0.0000
+absorbing: Q1 Q2, rows small / old / red
+    0.28 0.00 0.00 0.72
+    0.00 0.28 0.00 0.72
+    0.00 0.00 0.28 0.72
+    same as one step with keep-probability 0.7 x 0.4 = 0.28: True
+    red after two steps, simulated: 0.000 0.000 0.281 0.719
+    x0 = red, x2 = MASK: products 0.00 0.00 0.42 0.30   sum 0.72
+    q(x1 | x2, x0)            0.0000 0.0000 0.5833 0.4167
+    the same, simulated       0.0000 0.0000 0.5829 0.4171
+
+step 1 of 4: beta 0.2500  masked so far 0.25  chance that a masked token was masked in this very step 1.0000
+step 2 of 4: beta 0.3333  masked so far 0.50  chance that a masked token was masked in this very step 0.5000
+step 3 of 4: beta 0.5000  masked so far 0.75  chance that a masked token was masked in this very step 0.3333
+step 4 of 4: beta 1.0000  masked so far 1.00  chance that a masked token was masked in this very step 0.2500

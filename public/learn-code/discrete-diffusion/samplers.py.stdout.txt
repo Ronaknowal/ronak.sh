@@ -1,0 +1,35 @@
+20,000 sentences per row; a sample of that size drawn from the language itself is at distance 0.050 (5% to 95%: 0.047 to 0.054)
+
+denoiser   order       calls   rules kept   number-noun  number-verb  same animal   distance   sentences seen
+ideal      random         7        1.000         0.000        0.000        0.000      0.050              430
+ideal      random         4        0.774         0.182        0.124        0.089      0.242              431
+ideal      random         3        0.623         0.310        0.212        0.154      0.390              430
+ideal      random         2        0.431         0.465        0.312        0.227      0.577              432
+ideal      random         1        0.086         0.749        0.500        0.341      0.915              406
+ideal      confident      7        1.000         0.000        0.000        0.000      0.642              212
+ideal      confident      4        0.980         0.000        0.000        0.020      0.445              369
+ideal      confident      3        0.932         0.016        0.019        0.056      0.388              344
+ideal      confident      2        0.597         0.131        0.135        0.301      0.447              393
+ideal      confident      1        0.086         0.749        0.500        0.341      0.915              406
+trained    random         7        0.984         0.002        0.001        0.006      0.061              429
+trained    random         4        0.763         0.126        0.065        0.049      0.256              431
+trained    random         3        0.615         0.218        0.125        0.078      0.398              432
+trained    random         2        0.428         0.357        0.205        0.128      0.580              432
+trained    random         1        0.086         0.746        0.498        0.340      0.915              397
+trained    confident      7        0.998         0.000        0.000        0.000      0.601              229
+trained    confident      4        0.970         0.001        0.000        0.029      0.450              347
+trained    confident      3        0.919         0.006        0.017        0.061      0.416              348
+trained    confident      2        0.584         0.052        0.145        0.283      0.462              378
+trained    confident      1        0.086         0.746        0.498        0.340      0.915              397
+
+one run of the trained network, 3 calls, confident words first
+  call 1: one ____ ____ ____ one old ____
+  call 2: one small cat ____ one old ____
+  call 3: one small cat sees one old dog
+
+prompt with a gap in the middle: the last word is given
+  ____ ____ ____ ____ ____ ____ cats
+  one small bird sees two small cats
+  two small cats hear two old cats
+  two red birds hear two small cats
+  rules kept in 0.987 of 20,000 completions

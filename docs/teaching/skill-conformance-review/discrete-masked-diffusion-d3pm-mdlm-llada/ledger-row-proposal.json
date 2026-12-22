@@ -1,0 +1,52 @@
+{
+  "topicId": "discrete-masked-diffusion-d3pm-mdlm-llada",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/discrete-masked-diffusion-d3pm-mdlm-llada/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T19:36:45.575792+00:00",
+      "manuscript": "src/learn/data/topics/discrete-diffusion.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/discrete-diffusion-reading-flow/DdFigures.jsx",
+      "files": {
+        "src/learn/data/topics/discrete-diffusion.jsx": "fb45016adc43f10d2f9b40873254e6cc8396639a0fe145d775de9b07bfdcf009",
+        "src/learn/components/lesson-labs/discrete-diffusion-reading-flow/DdShared.jsx": "99072e2524bd02aa3ef18d8c3d69c497f781d3c7d862ae065a0af45853e61ac9",
+        "src/learn/components/lesson-labs/discrete-diffusion-reading-flow/DdFigures.jsx": "85e47dadff03361e67ac8d0b5fdea303ea61b5c992ffb36685c84b55f753b6a7",
+        "src/learn/components/lesson-labs/discrete-diffusion-reading-flow/DdLabs.jsx": "ea84a0c33e64654353fdeca8492293f026f1f1e4718f9091c020f34f7fc32b97",
+        "src/learn/components/lesson-labs/discrete-diffusion-reading-flow/discrete-diffusion-reader.css": "6cb370ea6256cc827ac245720e02f417ff0bfb443aa2638f5ebbd7466accfbca",
+        "src/learn/data/discrete-diffusion-models.js": "dab1b9d93a985c0d7e679a99256a579f7a07e003eca196fb4e3bbe8059bb1e25",
+        "public/learn-code/discrete-diffusion/README.md": "70b95fdd753df178320bb49d1639afc1ab0e2a75adcceb07f5b3e1976fb5c6d5",
+        "public/learn-code/discrete-diffusion/d3_core.py": "933d9963d3cac13785a105ba4c814ca386512a5c1ce3433863e1ac88d5af75fe",
+        "public/learn-code/discrete-diffusion/data-provenance.md": "3add343f5b53a23b686ce346bc313a1129ed5501968e3dc504004b2fc2296922",
+        "public/learn-code/discrete-diffusion/exact_bounds.py": "983d0772e4714b744ae5a9c38be16dc3aeab0d3d5d86ba2dd547df6b79ac3150",
+        "public/learn-code/discrete-diffusion/exact_bounds.py.stdout.txt": "e8017ac9cbc2faa41f67f7b2740e4c37db8479cb77741a65d97cf1621e725b45",
+        "public/learn-code/discrete-diffusion/library_bridge.py": "d32fe819c02fc7813d2e84970fb48b62656f991a7ed95b8755d360d15ff75321",
+        "public/learn-code/discrete-diffusion/library_bridge.py.stdout.txt": "13a6835582b5ee85e10d4c7f643738620166007b7ebd62ce3a12c4594af74a8b",
+        "public/learn-code/discrete-diffusion/make_text.py": "9be409cac0d8166b87c49ace3699a6e25ae7852395d7a1fd95aeb3747cfb8b44",
+        "public/learn-code/discrete-diffusion/novels-27.json": "09c179672897ab7dcd8fddee7383a523e78cf3f8cf73ea18eb7d8072d217ee80",
+        "public/learn-code/discrete-diffusion/samplers.py": "fedd9796ce660c422abe4be02f03521a449d386d42722fbf5b32df1231920633",
+        "public/learn-code/discrete-diffusion/samplers.py.stdout.txt": "bd6a7be87082d636659b75380c6da9e73e8b899fa4651d6cf1a4b27152fb6512",
+        "public/learn-code/discrete-diffusion/text-results.json": "ec529934ffc2add20d916a90b9437b45cd465372db39f312a4cd7db03f8c245b",
+        "public/learn-code/discrete-diffusion/text-samples.json": "464765c0e41c3d1efc4db87705bd7996601d498f14906abc978b5fba397ac317",
+        "public/learn-code/discrete-diffusion/text_models.py": "c7b1dcefc09c6c62421d078fcb0bfdcbee1fd102e06b49af5d678843c9196a8e",
+        "public/learn-code/discrete-diffusion/text_models.py.stdout.txt": "b0fd15bf727bd93f4d8e3e20a5c26e1ed45f09e05118d8f3d44f50e6227a137b",
+        "public/learn-code/discrete-diffusion/text_samples.py": "a733e49cbfebe176e79154f6c412d7dd180eb31dfe09861d66bc25d5c03d0d7c",
+        "public/learn-code/discrete-diffusion/text_samples.py.stdout.txt": "5b4b3cb685b2eff994ff5178f4f337961a90586deca026088ff1ba96f568dd37",
+        "public/learn-code/discrete-diffusion/toy-results.json": "fa8c1e389a8801fcf9e8f245936c2b303943dd1ba06dd57037c88a1fbf7f56c9",
+        "public/learn-code/discrete-diffusion/toy-samplers.json": "3a18afb71bc7fa3199a017a7adc9dd1e5900977ce0153061bc4dd3bb2b675376",
+        "public/learn-code/discrete-diffusion/toy_language.py": "57a8bac46a2b3ea8b4256c586d5f134995a4f41dc635521ce956c3d8817f7114",
+        "public/learn-code/discrete-diffusion/train_toy.py": "c41a14127fb6a41bd37959355e636400c035c3d691908f3d0f8df8893cc445bf",
+        "public/learn-code/discrete-diffusion/train_toy.py.stdout.txt": "0003b552ac1c8fe77c13bc899d2e4e647ce994963c41a2fbd067d74db7588b6a",
+        "public/learn-code/discrete-diffusion/transition_matrices.py": "8cc9a2d094b6e5d486381da51f45aafaa52c4bf5114319584f2f0c1caaea50ab",
+        "public/learn-code/discrete-diffusion/transition_matrices.py.stdout.txt": "18abd52358baed956910aad928e160d194d7afd8dde257e94f6ad0f3fc2063a2",
+        "public/learn-code/discrete-diffusion/uniform_or_mask.py": "7d8ff92dd62b0375230089faab804338a605fdc5971c4cea894b7dc43d9773dd",
+        "public/learn-code/discrete-diffusion/uniform_or_mask.py.stdout.txt": "532ccefe8c458d6ad8a24b888769f041aba38f3424309561d76592c8235749b6"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (review.md author record), then close implementation."
+  }
+}

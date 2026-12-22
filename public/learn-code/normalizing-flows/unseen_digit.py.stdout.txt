@@ -1,0 +1,15 @@
+bits per pixel on 540 held-out digits, means of 3 seeds; 'costs more' is the share of pairs
+          trained without the digit                               trained on all ten
+digit     the nine   the digit   costs more (each seed)           the others   the digit   costs more   rise when left out
+  0           1.97        2.52         0.96 (0.96, 0.96, 0.97)                1.97        2.00         0.55                +0.52
+  1           2.01        1.99         0.43 (0.43, 0.42, 0.45)                2.01        1.64         0.09                +0.34
+  2           1.97        2.49         0.92 (0.93, 0.90, 0.94)                1.97        1.99         0.53                +0.50
+  3           1.97        2.30         0.84 (0.82, 0.86, 0.84)                1.97        1.98         0.50                +0.31
+  4           1.96        2.62         0.95 (0.95, 0.96, 0.95)                1.97        2.00         0.53                +0.62
+  5           1.97        2.48         0.93 (0.94, 0.92, 0.93)                1.97        2.03         0.57                +0.45
+  6           1.98        2.38         0.88 (0.88, 0.88, 0.88)                1.98        1.88         0.35                +0.50
+  7           1.96        2.47         0.95 (0.94, 0.95, 0.95)                1.97        1.98         0.51                +0.50
+  8           1.96        2.40         0.90 (0.89, 0.90, 0.90)                1.95        2.19         0.77                +0.21
+  9           1.96        2.31         0.86 (0.87, 0.87, 0.85)                1.96        2.08         0.64                +0.23
+mean over the ten digits: costs more in 0.86 of pairs, rise +0.42
+the 1 left out, each seed: 1.98, 1.98, 2.00, with 55 held-out ones

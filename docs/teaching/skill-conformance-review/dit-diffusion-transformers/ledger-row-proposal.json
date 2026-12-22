@@ -1,0 +1,48 @@
+{
+  "topicId": "dit-diffusion-transformers",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/dit-diffusion-transformers/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T19:26:13.436371+00:00",
+      "manuscript": "src/learn/data/topics/dit.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/dit-reading-flow/DtFigures.jsx",
+      "files": {
+        "src/learn/data/topics/dit.jsx": "093725e8aa7de72daf18d5673b8096a0502941b0b92cc1a2b21927745b24ea57",
+        "src/learn/components/lesson-labs/dit-reading-flow/DtShared.jsx": "d35d7141e370693464cbce3eb88f8dad35547176ca772252b0c9db7cd4cf821f",
+        "src/learn/components/lesson-labs/dit-reading-flow/DtFigures.jsx": "95a7f72c7fcb47fdcdde22d2ee1275b88833b1c36cc6e566c2129197f2e5fde6",
+        "src/learn/components/lesson-labs/dit-reading-flow/DtLabs.jsx": "9de6941c1b092b9c01dfeda7f0ab6d7c13d1e2b48c4433e607d7fb5d98cd2b11",
+        "src/learn/components/lesson-labs/dit-reading-flow/dit-reader.css": "e8763cc7389135f7267f52267e1fc7e44869b34a112cf876e464cbd6ebb72a46",
+        "src/learn/data/dit-models.js": "6f401fc558a8f1be0725baced2a0eee1e8f48b476453b308cf8c325df713f374",
+        "public/learn-code/dit/README.md": "9613101c53dc8ce0d745b7810878173756cbbaa5d84cc390ad259417dc826459",
+        "public/learn-code/dit/conditioning.json": "61ab81288f534af7250897b88344b00b005547c94ce354117d5dae50a0bbc683",
+        "public/learn-code/dit/conditioning.py": "45adba4fc9b1e1785e162f9a6eeae842949b44e99008ebf6f0797616d866f5c5",
+        "public/learn-code/dit/conditioning.py.stdout.txt": "9d604fa901f4b637e279242d2a8208bd8c810e77609593bb118c7c96b7aa8525",
+        "public/learn-code/dit/data-provenance.md": "e6f62f9afe5dfae34b22d2bd5ef5b138e9e9df32b2013192f8d6180d2a1598c4",
+        "public/learn-code/dit/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/dit/diffusers_bridge.py": "cf95bf28ebefb82db193343c3d7e7e40f4664070f851e801c417d808319d38b5",
+        "public/learn-code/dit/diffusers_bridge.py.stdout.txt": "6da901275f363908b11a99a15ee410d600ac0e10dc99777a4f030ed373f82149",
+        "public/learn-code/dit/dit-vs-conv.json": "5f958f9e3364c38ca676c5cf42f4503980dbd4016997ab9fbd3eab1bc85182dd",
+        "public/learn-code/dit/dit_core.py": "b6653a2a7b50f29a2393495b3492b5e2782cfa8ff16e0de965a8d0395622b18e",
+        "public/learn-code/dit/dit_p2.pt": "8006df760ffff3de031b505275fba10a0687fe96f6c73c3ba89bb353c359e275",
+        "public/learn-code/dit/dit_vs_conv.py": "d2a43d0d432b4c350ffbcaeeada46316926fc5f4aed701adcea1e498b7c9ef7d",
+        "public/learn-code/dit/dit_vs_conv.py.stdout.txt": "bd01b08102912e739934019c5c119993a20490a7936d65919d467b44dc570bfd",
+        "public/learn-code/dit/identity_block.py": "4aa120b735ecd147e487e28bb254d838ae07e5f7831243170bd539b6244c7cc3",
+        "public/learn-code/dit/identity_block.py.stdout.txt": "b1fff8cb3f078f7c070b5eaa5441eb240075c4a5b483d71f502d5e695ada80c1",
+        "public/learn-code/dit/ldm_core.py": "81562d7fa299140dc8948aa8f861ff0273a86ba08aebbee02924f7f772648f77",
+        "public/learn-code/dit/measure.py": "37bff1c0c631c800391c87b992592d90b42015d5f6ebf2e58ff7078d08666115",
+        "public/learn-code/dit/patch_count.py": "ea16d8de2e6ea5379089947c9dc2aee49122b8dca2977b7e3b4ed741c755a2fa",
+        "public/learn-code/dit/patch_count.py.stdout.txt": "ffbe6bd27ed2730bf5987510cf5faa65a460c1e62063f2be4a2b39840b22f977",
+        "public/learn-code/dit/pick_rate.py": "e4c80f98de0f11a49f63bfda32accfc0238c8d148fcc11650269eee8784d743e",
+        "public/learn-code/dit/pick_rate.py.stdout.txt": "1b1c9bfb271d54a863c5ca816733263a195340b7fd5adb54051b27b19b2cbb3d",
+        "public/learn-code/dit/train_runs.py": "3619202cf602f40f215dfc6bdc054e1931c1ef599f8b6571a7fbae9f1de3fa9b"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (review.md author record), then close implementation."
+  }
+}

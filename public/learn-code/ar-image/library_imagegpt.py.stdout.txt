@@ -1,0 +1,8 @@
+scores: (1, 64, 17) = (images, pixels, levels)
+every pixel reads exactly the earlier ones: True
+cost of one digit before training: 4.10 bits per pixel (an even guess: 4.09)
+
+millions of weights of the published sizes, 32 x 32 pixels and 512 colours
+  iGPT-S: 77
+  iGPT-M: 455
+  iGPT-L: 1363

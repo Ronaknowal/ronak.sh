@@ -1,0 +1,24 @@
+by hand: two numbers per token, one-image data, a last layer of width 1
+  target eps - x has variance 1 in both directions; one direction can be matched, one cannot
+  floor of the mean loss per number: (2 - 1) / 2 = 0.5
+
+floor of the mean loss per number, from the eigenvalues of the target's covariance
+latent (numbers per token)   target     width 4      8     16     32     48     64
+narrow (4)                   velocity     0.000  0.000  0.000  0.000  0.000  0.000
+narrow (4)                   clean        0.000  0.000  0.000  0.000  0.000  0.000
+wide (64)                    velocity     1.407  1.083  0.753  0.500  0.250  0.000
+wide (64)                    clean        0.470  0.208  0.003  0.000  0.000  0.000
+features (64)                velocity     1.438  1.141  0.856  0.529  0.257  0.000
+features (64)                clean        0.500  0.266  0.106  0.029  0.007  0.000
+
+one digit's 4 tokens of 64 numbers, 1500 training steps, velocity loss per number
+network                              floor   seed 1   seed 2
+width 16, depth 2                    0.750   0.8267   0.8223
+width 32, depth 2                    0.500   0.5969   0.5849
+width 48, depth 2                    0.250   0.3356   0.3498
+width 64, depth 2                    0.000   0.1626   0.1174
+width 96, depth 2                    0.000   0.0684   0.0697
+width 32, depth 6                    0.500   0.5872   0.5962
+width 32, depth 2, head 96 x 1       0.000   0.0701   0.0708
+width 32, depth 2, clean target          -   0.0292   0.0294
+saved width-floor.json

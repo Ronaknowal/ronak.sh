@@ -1,0 +1,25 @@
+1. One picture, the left stroke, in two orders
+  row by row        P(a=1)=0.50  P(b=0|a=1)=0.80  P(c=1|a=1,b=0)=1.00  P(d=0|a=1,b=0,c=1)=1.00   product 0.40
+  column by column  P(a=1)=0.50  P(c=1|a=1)=0.80  P(b=0|a=1,c=1)=1.00  P(d=0|a=1,c=1,b=0)=1.00   product 0.40
+
+2. All 16 pictures, when a pixel may see only the one written just before it
+  order             sum over pictures   average cost in bits
+  row by row        1.000               1.846   (everything before)
+  row by row        1.000               2.997   (only the last pixel)
+  column by column  1.000               1.846   (everything before)
+  column by column  1.000               2.236   (only the last pixel)
+  entropy of the world                  1.846
+
+3. No order: two pixels that agree 90% of the time, each predicted from the other
+  picture 00: P(x|y) P(y|x) = 0.90 x 0.90 = 0.81   true 0.45
+  picture 11: P(x|y) P(y|x) = 0.90 x 0.90 = 0.81   true 0.45
+  picture 01: P(x|y) P(y|x) = 0.10 x 0.10 = 0.01   true 0.05
+  picture 10: P(x|y) P(y|x) = 0.10 x 0.10 = 0.01   true 0.05
+  the four products add up to 1.64
+
+4. Temperature 0.5: step by step, or on whole pictures?
+  picture (a, b)   model   cooled at each step   cooled as a whole
+  (0, 0)           0.200   0.231                 0.143
+  (0, 1)           0.200   0.231                 0.143
+  (0, 2)           0.200   0.231                 0.143
+  (1, 0)           0.400   0.308                 0.571

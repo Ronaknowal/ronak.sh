@@ -1,0 +1,50 @@
+{
+  "topicId": "energy-based-models-ebms",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/energy-based-models-ebms/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T23:30:33.487065+00:00",
+      "manuscript": "src/learn/data/topics/ebm.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ebm-reading-flow/EbmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ebm.jsx": "5ff69302b1fbcd1bbd5a4efba25e8a7d7f193aa6fabf281c725c781e04510d15",
+        "src/learn/components/lesson-labs/ebm-reading-flow/EbmShared.jsx": "6ab42e179f40c1b0c576971ce24297e9a594cba593736ac2014bd65a82d369c3",
+        "src/learn/components/lesson-labs/ebm-reading-flow/EbmFigures.jsx": "1b947e66bb06531404b7d6c14ba717f25ddb9258ed0b4f7448c52ec05d6927e6",
+        "src/learn/components/lesson-labs/ebm-reading-flow/EbmLabs.jsx": "82b5e2454cb5f8201bb677f23a0778d688c1ef0821ac9840c4c02f4250a7f8bd",
+        "src/learn/components/lesson-labs/ebm-reading-flow/ebm-reader.css": "39ee104ecf933a8d44e369663692320f201eba049e724a40b25b73ec77a3efec",
+        "src/learn/data/ebm-models.js": "937cf1f196ab1dced6543725c0acbeb7621c8012063495918d2064b5ff7eb8af",
+        "public/learn-code/ebm/README.md": "ad47e2c698d8ada1c14d2fd6fc9a602f3c8fab79f15c9cb1b2d332fde94fd9b7",
+        "public/learn-code/ebm/bars_rbm.json": "0a6b787c3b00aa7cf0c6951f2d7347c2870cbaf20abbdc3a4b5990b88b71ede6",
+        "public/learn-code/ebm/bars_rbm.py": "7429dcdf87f979e0c6a50469869b86c88094b81b3b3770d3cb258e1a7cce11f1",
+        "public/learn-code/ebm/bars_rbm.py.stdout.txt": "05d1d7082916ab536eb26761a55a37569cded23d4755fd5d52d0e1af667a090b",
+        "public/learn-code/ebm/compose_energies.py": "2a2657e97c6a54e3b10009ae8ace8769bc4a658ed9c92e32e8ba3dc8d3557ab3",
+        "public/learn-code/ebm/compose_energies.py.stdout.txt": "1a4d82833471bac8b8f3e572e43a56a91c325c7ff5d9efe5eeea6df00778cfe7",
+        "public/learn-code/ebm/data-provenance.md": "3bee0a88a36e91bdef26f1be33f0c5ef1bc965b1fb360aa899d3736e5936caa9",
+        "public/learn-code/ebm/digit_chains.json": "c0770cff1daa0b2c43c7c5cd38dc8d82428f1cb32785fa791fe85594c21f8fe9",
+        "public/learn-code/ebm/digits_joint_energy.py": "e70e05b49e847371e83e7d664d04ddc44f924c7e21706101155d6d41489d4229",
+        "public/learn-code/ebm/digits_joint_energy.py.stdout.txt": "5297ce94afde86fbb72843275f90efa694019ee45983445628ddf6192eb45b71",
+        "public/learn-code/ebm/ebm_common.py": "cbca747c005707eb5e3ae228584d9d321df183138d1076114b5bcc4e1314682d",
+        "public/learn-code/ebm/far_start.py": "5c111aab57dc0032fa074b2799a98cbfecb793721a5e38c7f69fbcfefe355cbd",
+        "public/learn-code/ebm/far_start.py.stdout.txt": "acf955ab1951e876283cf825bab977e2781131628184f3c916b917a737edaff2",
+        "public/learn-code/ebm/missing_noise.py": "1f90cfd9f6495580f93fab26e29300a4dddab2589bceec81177d6bf88061005a",
+        "public/learn-code/ebm/missing_noise.py.stdout.txt": "d02526d329bd173c333b6e216ba41300010aaaf21511fcde16e9fd5ed4b1858b",
+        "public/learn-code/ebm/narrow_gap.py": "e0dd6c346a9b8f35cb8c31fa21c07ad53e96af84101ff61931090c40cebf6800",
+        "public/learn-code/ebm/narrow_gap.py.stdout.txt": "4557cc51dc6643505fc61c3ed3c214464dcb2ef9c3c304f94a71180d7ce633c6",
+        "public/learn-code/ebm/nce_by_regression.py": "5a72ec602162f278cfd88d1d59c42a8cb258f8dd994d69c2e809ade23e19291a",
+        "public/learn-code/ebm/nce_by_regression.py.stdout.txt": "2599be1bce5d8e3756783a0a8fd6d2f8f57d27723950e1913f6e3687a0efe55a",
+        "public/learn-code/ebm/plane_energies.json": "cf6c96458eb08f5b39e2fad08204223d5f8e835e13b73bcfcc89ee9d245abad6",
+        "public/learn-code/ebm/strip_energy.py": "b4ce9419c3462849098b3da8e2f0ed3caa18596bf3d7b17b3c86270a50347f68",
+        "public/learn-code/ebm/strip_energy.py.stdout.txt": "000c578c276ac3a6ca68150e176a1360840ac79e39a50c2d7df79c6fba80e474",
+        "public/learn-code/ebm/train_plane.py": "bc717dcd35bcb4a2fb9f23e22b4f43480e38be4bdb422ece69102c04b25c2970",
+        "public/learn-code/ebm/train_plane.py.stdout.txt": "f04edccd318219da478d98b0224e802539c6455238ca11821ba7fa34668c77d0"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

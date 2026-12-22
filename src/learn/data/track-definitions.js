@@ -4,6 +4,7 @@ import * as gpuExpansion from "./curriculum/gpu-expansion.js";
 import * as neuralExpansion from "./curriculum/neural-expansion.js";
 import * as crossExpansion from "./curriculum/cross-domain-expansion.js";
 import { generativeTopics, graphTopics, generativeGraphBlueprints } from "./curriculum/generative-graph-expansion.js";
+import { readerOrder } from "./curriculum/reader-order.js";
 import { authoredBlueprints } from "./curriculum/blueprints/index.js";
 import { buildQuantitativeTradingSections } from "./curriculum/quantitative-trading.js";
 import { systemDesignDefinition } from "./curriculum/system-design.js";
@@ -449,13 +450,14 @@ const baseTrackDefinitions = [
           { title: "DiT (Diffusion Transformers)", level: "frontier" },
           generativeTopics.rae,
           generativeTopics.discreteDiffusion,
-          generativeTopics.diffusionAlignment,
         ],
       },
       {
         name: "Other Generative Approaches",
         topics: [
           { title: "Evaluation Metrics for Generative Models (FID, IS, CLIP Score)", level: "intermediate" },
+          // After the metrics lesson, which it needs to tell a better reward from a better image.
+          generativeTopics.diffusionAlignment,
           { title: "Image & Video Editing with Generative Models (Inpainting, InstructPix2Pix)", level: "intermediate" },
           { title: "Normalizing Flows (RealNVP, Glow, Neural ODE)", level: "advanced" },
           { title: "Autoregressive Image Models (PixelCNN, ImageGPT, VAR)", level: "advanced" },
@@ -1970,6 +1972,10 @@ const readerPlacements = {
     ],
     sections: [["Differential Equations & Transforms", "Stochastic Processes & Dynamical Systems"]],
   },
+  "mlops-infrastructure": {
+    topics: [["Networked Services, HTTP Contracts & Identity Boundaries", "Networking Foundations: Packets, Transport, DNS & Sockets"]],
+    sections: [],
+  },
 };
 const titleOf = (topic) => typeof topic === "string" ? topic : topic.title;
 function placeForReader(sections, placements) {
@@ -1990,6 +1996,17 @@ function placeForReader(sections, placements) {
   }
   return result;
 }
+// Regroup a whole module into its explicit reader order, losing and repeating nothing.
+function orderForReader(trackId, sections) {
+  const order = readerOrder[trackId];
+  if (!order) return sections;
+  const byTitle = new Map(sections.flatMap((section) => section.topics.map((topic) => [titleOf(topic), topic])));
+  const listed = order.flatMap(([, titles]) => titles);
+  const wrong = [...listed.filter((title, index) => !byTitle.has(title) || listed.indexOf(title) !== index),
+    ...[...byTitle.keys()].filter((title) => !listed.includes(title))];
+  if (wrong.length) throw new Error(`Reader order for ${trackId} is missing, repeating or misnaming: ${wrong.join("; ")}`);
+  return order.map(([name, titles]) => ({ name, topics: titles.map((title) => byTitle.get(title)) }));
+}
 const maintainedTrackDefinitions = baseTrackDefinitions.map((track) => {
   const additions = expansionSections[track.id] || [];
   const foundations = additions.filter((section) => section.topics.every((topic) => topic.level === "foundation"));
@@ -2004,7 +2021,7 @@ const maintainedTrackDefinitions = baseTrackDefinitions.map((track) => {
       topics: [section.topics[0], ...interfaces.topics, ...section.topics.slice(1)],
     } : section), ...branches];
   }
-  sections = placeForReader(sections, readerPlacements[track.id]);
+  sections = orderForReader(track.id, placeForReader(sections, readerPlacements[track.id]));
   return {
     ...track,
     ...(track.id === "hardware-systems" ? { title: "GPU Engineering, CUDA & Large-Scale Systems", description: "Architecture, C/C++, correct kernels, profiling, compilers, distributed systems, portability and GPU engineering practice" } : {}),

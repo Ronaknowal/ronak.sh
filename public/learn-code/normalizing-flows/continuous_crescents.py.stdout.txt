@@ -1,0 +1,7 @@
+trained with 8 Runge-Kutta steps (32 network evaluations a pass), 1250 weights, 762 s
+    4 steps: mean log density -1.2353, short of the truth by 0.0245; x -> z -> x error 1.9e-03
+    8 steps: mean log density -1.2357, short of the truth by 0.0248; x -> z -> x error 7.0e-05
+   16 steps: mean log density -1.2356, short of the truth by 0.0248; x -> z -> x error 1.9e-06
+   64 steps: mean log density -1.2356, short of the truth by 0.0248; x -> z -> x error 1.9e-09
+  density summed over [-3, 3]^2, 400 x 400 cells, 8 steps: 1.00000
+  density summed over [-3, 3]^2, 400 x 400 cells, 64 steps: 1.00000

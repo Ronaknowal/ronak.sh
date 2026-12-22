@@ -1,0 +1,14 @@
+5,000 test points; mean log density under the true density -1.211
+best single normal distribution                        -1.922
+2 coupling layers: -1.427, short of the truth by 0.216 +/- 0.008   (67 s)
+4 coupling layers: -1.285, short of the truth by 0.074 +/- 0.005   (65 s)
+8 coupling layers: -1.239, short of the truth by 0.028 +/- 0.003   (134 s)
+
+checks on the 8-layer flow, double precision
+  x -> z -> x, largest error over 5,000 points: 1.4e-15
+  log|det|, sum of s against autograd Jacobian, largest difference over 100 points: 3.7e-15
+  density summed over [-3, 3]^2 with 100 x 100 cells: 0.999843
+  density summed over [-3, 3]^2 with 200 x 200 cells: 0.999969
+  density summed over [-3, 3]^2 with 400 x 400 cells: 1.000000
+  density summed over [-3, 3]^2 with 800 x 800 cells: 0.999999
+  density summed over [-6, 6]^2 with 800 x 800 cells: 1.000001

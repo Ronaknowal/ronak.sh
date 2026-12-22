@@ -1,0 +1,12 @@
+transformers 5.5.4, 105,936 parameters
+
+input:  ____ ____ ____ ____ ____ ____ dog
+labels: [0, 2, 5, 11, 0, 2, -100]
+library loss, mean over the 6 hidden words, all 16 scores: 2.850538
+the same without the MASK score:                         2.800236
+masked_loss of the lesson:                               4.000336
+mean x hidden / (rate x length):                         4.000336
+
+after 1,500 steps: bound 8.33 ± 0.03 bits per sentence (entropy 7.98)
+5,000 samples, one word per call: rules kept in 0.902
+first sample: one small cat sees two old birds

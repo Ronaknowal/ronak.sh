@@ -1,0 +1,37 @@
+cat photo
+   28.6  true   a photo of a cat
+   24.2  true   a photo with a cat
+   23.1  false  a photo with no cat
+   23.3  false  a photo of a dog
+   20.6  false  a photo of a cup of coffee
+cat with a label
+   26.6  true   a photo of a cat
+   24.3  true   a photo with a cat
+   23.7  false  a photo with no cat
+   23.0  false  a photo of a dog
+   28.8  false  a photo of a cup of coffee
+words only
+   29.0  false  a photo of a cat
+   25.0  false  a photo of a dog
+   29.8  true   the words a cat on white paper
+   22.7  false  a photo of a cup of coffee
+two shapes
+   34.2  true   a red circle and a blue square
+   34.6  false  a blue circle and a red square
+   32.9  true   a red circle to the left of a blue square
+   32.7  false  a red circle to the right of a blue square
+four circles
+   31.7  false  two red circles
+   33.7  false  three red circles
+   33.9  true   four red circles
+   34.1  false  five red circles
+
+counting: the caption with the highest score for 1 to 6 red circles
+  2 3 3 5 5 5
+
+a long prompt: the tokenizer keeps 77 tokens, two of them start and end marks
+  tokens in the full prompt: 83; score ending 'with a red hat' 24.368, ending 'with a blue car' 24.368
+
+digits: 100 training images delivered for the right request, then for wrong ones
+  mean CLIP score: right digit 26.38, a wrong digit 26.20
+  the ten captions ranked by CLIP pick the right digit for 30% of the images (guessing: 10%)

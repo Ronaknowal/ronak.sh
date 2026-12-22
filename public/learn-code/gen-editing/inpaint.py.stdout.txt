@@ -1,0 +1,23 @@
+update 500: mean loss since update 0 0.0498
+update 1000: mean loss since update 500 0.0353
+update 1500: mean loss since update 1000 0.0304
+update 2000: mean loss since update 1500 0.0289
+training with a mask input took 10 minutes (varies from machine to machine)
+
+lower half of one digit missing          model calls   digit read   step at the edge   RMS error in the hole
+the real scenes                                        0.985        0.141
+paste                                            100   0.865        0.248              0.348
+replace, 100 steps                               100   0.980        0.150              0.220
+replace, 500 steps                               500   0.985        0.144              0.230
+resample, 100 steps, r = 2                       200   0.985        0.141              0.209
+resample, 100 steps, r = 5                       500   0.995        0.138              0.196
+resample, 100 steps, r = 10                     1000   0.990        0.135              0.193
+mask input, 100 steps                            100   0.965        0.144              0.215
+
+mask input, before the known pixels are pasted back: RMS change outside the hole 0.018
+
+inpainting as an edit: the whole half is the hole, the prompt names the new digit, s = 2
+replace, 100 steps       edited as asked 0.995   kept half: RMS change 0.000
+mask input, 100 steps    edited as asked 0.995   kept half: RMS change 0.000
+
+saved inpaint.pt and inpaint.json

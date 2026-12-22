@@ -1,0 +1,11 @@
+540 images per row; reference: 540 held-out digits; reader features; k = 5; range: 400 draws of 540 real training digits
+                            IS     Frechet   KID x1000   precision      recall     density    coverage near-copies
+real, lowest              9.48        0.35         -28       0.948       0.939       0.966       0.946           -
+real, highest             9.69        0.96          88       0.980       0.991       1.087       0.993           -
+copier                    9.53        0.63          21       0.974       0.965       1.048       0.961       1.000
+drops 8 and 9             7.90        1.19          58       0.967       0.867       1.042       0.828       1.000
+blurs                     8.50        5.20         573       0.933       0.256       1.021       0.707       0.015
+ten images               10.00       10.04         493       0.900       0.000       1.060       0.098       1.000
+noise in 10%              9.21        2.25         118       0.878       0.967       0.951       0.961       0.900
+latent diffusion          8.62        0.81          -5       0.950       0.931       1.069       0.967       0.059
+VAE                       7.91        3.62          94       0.980       0.059       1.740       0.739       0.048

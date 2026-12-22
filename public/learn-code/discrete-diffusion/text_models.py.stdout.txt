@@ -1,0 +1,17 @@
+training text 77,788 characters; test 225 windows of 64; every network 348,687 parameters
+
+counting, 0 characters of context: 4.067 bits per character, exact
+counting, 2 characters of context: 2.760 bits per character, exact
+counting, 4 characters of context: 2.378 bits per character, exact
+
+model        seed   step chosen   bits per character on the test windows
+next            0          1000   2.391 (exact)
+masked          0          6000   2.753 (upper bound)
+masked-long     0         18000   2.522 (upper bound)
+  masked minus next, window by window: 0.362 ± 0.015 (standard error)
+  masked-long minus next, window by window: 0.131 ± 0.011 (standard error)
+next            1          1000   2.388 (exact)
+masked          1          6000   2.760 (upper bound)
+  masked minus next, window by window: 0.371 ± 0.015 (standard error)
+
+the last bound with other random hidden sets: 2.761

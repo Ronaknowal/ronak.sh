@@ -1,0 +1,17 @@
+latents of a 256 x 256 image (the image itself has 256 x 256 x 3 = 196,608 numbers)
+  SD-VAE     1024 x    4 =   4,096   shift against 4,096 numbers: sqrt(1) = 1.00
+  DINOv2-S    256 x  384 =  98,304   shift against 4,096 numbers: sqrt(24) = 4.90
+  DINOv2-B    256 x  768 = 196,608   shift against 4,096 numbers: sqrt(48) = 6.93
+  DINOv2-L    256 x 1024 = 262,144   shift against 4,096 numbers: sqrt(64) = 8.00
+
+floor of the loss for one image, 1 - width / n (0 when the width is at least n)
+  width      n = 384   n = 768   n = 1024
+  DiT-S    384   0.000     0.500     0.625  
+  DiT-B    768   0.000     0.000     0.250  
+  DiT-L   1024   0.000     0.000     0.000  
+  DiT-XL  1152   0.000     0.000     0.000  
+
+noise levels of 10 Euler steps, shift 4
+  ours       1.000 0.973 0.941 0.903 0.857 0.800 0.727 0.632 0.500 0.308 0.000
+  diffusers  1.000 0.973 0.941 0.903 0.857 0.800 0.727 0.632 0.500 0.308 0.000
+  one step with velocity 1 moves x by -0.0270; ours -0.0270

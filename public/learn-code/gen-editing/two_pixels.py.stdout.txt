@@ -1,0 +1,16 @@
+known pixel a = 1.5; the filled pixel b, 250 steps, exact score
+  rho     true mean    sd    replacement mean    sd    simulated mean    sd
+  0.0       0.000   1.000        0.000     0.983       0.004     0.984
+  0.5       0.750   0.866        0.399     0.892       0.402     0.893
+  0.9       1.350   0.436        0.933     0.548       0.935     0.549
+  0.99      1.485   0.141        1.292     0.229       1.293     0.229
+
+rho = 0.9 (true mean 1.350, sd 0.436): more steps, or resampling?
+steps   r   model calls    mean     sd
+  250   1        250     0.933   0.548
+ 1000   1      1,000     0.938   0.555
+  250   2        500     1.141   0.479
+  250   4      1,000     1.255   0.442
+ 1000   4      4,000     1.261   0.454
+  250  10      2,500     1.313   0.419
+  250  30      7,500     1.333   0.411

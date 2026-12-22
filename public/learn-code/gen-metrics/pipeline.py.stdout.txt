@@ -1,0 +1,17 @@
+540 held-out digits against themselves after a change of file handling (true answer: 0)
+  16 grey levels -> 256 levels (8 bit)        0.00
+  32 x 32 -> 8 x 8, antialiased               4.59
+  32 x 32 -> 8 x 8, not antialiased           0.66
+  values 0 to 0.5 instead of 0 to 1          26.04
+  dark on light instead of light on dark    176.78
+
+Frechet distance of the same image sets under other feature extractors
+                              reader  reader, seed 1  reader, seed 2      raw pixels    random layer
+  copier                        0.63            0.63            0.61            0.12            0.21
+  drops 8 and 9                 1.19            1.21            1.15            0.18            0.32
+  blurs                         5.20            5.50            5.47            1.02            2.09
+  ten images                   10.04           11.87           11.26            3.01            5.73
+  noise in 10%                  2.25            1.86            1.67            0.74            0.83
+  latent diffusion              0.81            0.83            0.79            0.19            0.37
+  VAE                           3.62            3.83            3.90            1.04            1.82
+  rank agreement with the reader (Spearman): reader, seed 1 1.00, reader, seed 2 1.00, raw pixels 0.93, random layer 0.96

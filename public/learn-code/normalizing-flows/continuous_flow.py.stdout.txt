@@ -1,0 +1,10 @@
+64 numbers, 20 Runge-Kutta steps
+  integral of the trace           0.45960
+  log|det| of the whole solver map 0.45960
+  solving backwards returns x with largest error 7.4e-10
+
+one random probe per solve instead of the exact trace
+  2,000 solves: mean 0.508 +/- 0.101, spread of a single one 4.518 nats
+  that spread in bits per number: 0.102
+  average of  4 probes: spread 2.198
+  average of 16 probes: spread 1.056

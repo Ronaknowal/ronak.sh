@@ -1,0 +1,48 @@
+{
+  "topicId": "autoregressive-image-models-pixelcnn-imagegpt-var",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/autoregressive-image-models-pixelcnn-imagegpt-var/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T22:21:22.528413+00:00",
+      "manuscript": "src/learn/data/topics/ar-image.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ar-image-reading-flow/ArFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ar-image.jsx": "bf79bc391952a725face87019ff8824f1d3cf3bfa0cf5a644c9da7cec96f14cc",
+        "src/learn/components/lesson-labs/ar-image-reading-flow/ArShared.jsx": "736255f8eeec56d4900b52c4ef1c63c8f5ac28f490da6432facc0140ae684d29",
+        "src/learn/components/lesson-labs/ar-image-reading-flow/ArFigures.jsx": "4ab94670d770d6771610dfe2b4a878c9491fad5e10a264635b1baa35108aeafa",
+        "src/learn/components/lesson-labs/ar-image-reading-flow/ArLabs.jsx": "4dacb9073ce48a662ac9cb77b9c122c1f33ee0bd712ea793c9a073536a631cf3",
+        "src/learn/components/lesson-labs/ar-image-reading-flow/ar-reader.css": "b9357098d83f164037c26b6b6e7ead1e73748996762386ff1d5790b3f04f80ee",
+        "src/learn/data/ar-image-models.js": "cbe759946096993015398cc01ad523f67035d320148a22a2257f35251c8f88e1",
+        "public/learn-code/ar-image/README.md": "e729ed5c82820cc29d706d3ed954276e785e812e7c1d0d27a339b9498702ea5f",
+        "public/learn-code/ar-image/ar_common.py": "cbc93e5444f7006d2f53f254cf94e0aa395f5b896f19ba1fc16d340a250ea08d",
+        "public/learn-code/ar-image/audio_receptive_field.py": "a0d45dce421de3c2db3a0c11d7a6fed1c01b88cbcf2b01d6fd6c11aeceb49095",
+        "public/learn-code/ar-image/audio_receptive_field.py.stdout.txt": "eb5fd8046f179203c76e841c4929fb21c080628d6c787b1ca03b61d66832f817",
+        "public/learn-code/ar-image/chain_rule.py": "07e467ce5e6f360f34c86adffd058896261add8f1dc307911367c1d23bd31f8d",
+        "public/learn-code/ar-image/chain_rule.py.stdout.txt": "3e75a30b38b732c36683951e2ba53fc2fe19ec842b85ff498be03f577d770d62",
+        "public/learn-code/ar-image/compare.json": "19ca591ae0325499cc6dc07cb95e3077214623963433d11ca701358888503bf8",
+        "public/learn-code/ar-image/compare.py": "6bfacebcc1342b26534eb1a02fce0c28bb63447841662b3037903efb39f4532d",
+        "public/learn-code/ar-image/compare.py.stdout.txt": "667d7e49dbe2b2095cfa1332524cb74c6c35cb6534ba8be64f49dfc22c9e7780",
+        "public/learn-code/ar-image/counting.py": "f462bfa1b7b560ae5c4b556a8ff5a62f6a9e889329fd8b86d80196394ab843f6",
+        "public/learn-code/ar-image/counting.py.stdout.txt": "4b40c6112eacdcd46fae7fc05714e3aa002a5a5cc3f62db4819cea39b8ac91b5",
+        "public/learn-code/ar-image/data-provenance.md": "9f6267a4abed192b81356b5c62eac1cfe7913f164a38d00926cfd9de029fa19a",
+        "public/learn-code/ar-image/library_imagegpt.py": "da2b00e0807444da103d58dcbb1c48bb79d651757d62824d1a17aa9df3357a8b",
+        "public/learn-code/ar-image/library_imagegpt.py.stdout.txt": "b9140b41da3f932eee11969aebfb08add5941bf296b7678ba0f3db948db23468",
+        "public/learn-code/ar-image/masked_conv.py": "85e0d8eb676e00dc60dd7c431a7a57ca20f0e012bf611ceb17e4d5ef59b47ab8",
+        "public/learn-code/ar-image/masked_conv.py.stdout.txt": "db9884c6219f5734c2a8ac3be09e92cd1fb82bc11f09f427e65c552b6954800b",
+        "public/learn-code/ar-image/pyramid.py": "61bfb0f1bea517cf3ba545092051f0d8f1ddf856bfcdc5e6b4762788969af656",
+        "public/learn-code/ar-image/pyramid.py.stdout.txt": "fb840384124e2f84a14ed96082b760856b417d62b43dec7f29af4558db987e28",
+        "public/learn-code/ar-image/sample.py": "a8457324e6a9c444fecdebd77d2928745eda089dca450d8e7096be82994d0afd",
+        "public/learn-code/ar-image/sample.py.stdout.txt": "912bbc42b97da31f53f4ca536dd3d16c4df357f50817ed0e3b388aa6603e2ee5",
+        "public/learn-code/ar-image/samples.json": "6155da88de3f16a699e4ff3a3255479f0ae5f5b168cd2ed86b104a2dd53223df",
+        "public/learn-code/ar-image/train.py": "98d7de6bd5a879a5c9a02e351b6c5403f65cc05e194ff724c5bed29d3b023ab4"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

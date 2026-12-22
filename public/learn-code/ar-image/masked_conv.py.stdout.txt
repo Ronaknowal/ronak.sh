@@ -1,0 +1,40 @@
+1. One output of a 3 x 3 kernel, at the middle pixel
+  no mask [[1, 1, 1], [1, 1, 1], [1, 1, 1]]   output 10.3
+  mask B  [[1, 1, 1], [1, 1, 0], [0, 0, 0]]   output 3.7
+  mask A  [[1, 1, 1], [1, 0, 0], [0, 0, 0]]   output 2.5
+
+2. What one pixel (@) can see (#), found by changing each pixel in turn
+  one stack of masked 3 x 3 convolutions
+    # # # # # # # #
+    # # # # # # # .
+    # # # # # # . .
+    # # # # # . . .
+    # # # # . . . .
+    # # @ . . . . .
+    . . . . . . . .
+    . . . . . . . .
+  a vertical and a horizontal stack
+    # # # # # # # #
+    # # # # # # # #
+    # # # # # # # #
+    # # # # # # # #
+    # # # # # # # #
+    # # @ . . . . .
+    . . . . . . . .
+    . . . . . . . .
+
+3. The same test for all 64 pixels
+  one stack : sees 1694 of 2016 earlier pixels, and 0 it must not see
+  two stacks: sees 2016 of 2016 earlier pixels, and 0 it must not see
+  the one-stack pattern equals the rule 'k rows up, at most k columns right': True
+
+4. Three layers with the masks in the wrong places
+  ABB: sees itself False, sees its left neighbour True
+  BBB: sees itself True, sees its left neighbour True
+  AAA: sees itself False, sees its left neighbour False
+
+5. Share of the earlier region that n layers miss, on an endless image
+  n =    2: 1 of 12 pixels, 0.083
+  n =    5: 10 of 60 pixels, 0.167
+  n =   20: 190 of 840 pixels, 0.226
+  n = 1000: 499500 of 2002000 pixels, 0.250

@@ -1,0 +1,54 @@
+{
+  "topicId": "diffusion-alignment-reward-fine-tuning-ddpo-diffusion-dpo",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/diffusion-alignment-reward-fine-tuning-ddpo-diffusion-dpo/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T20:18:53.799310+00:00",
+      "manuscript": "src/learn/data/topics/diffusion-alignment.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/diffusion-alignment-reading-flow/DaFigures.jsx",
+      "files": {
+        "src/learn/data/topics/diffusion-alignment.jsx": "17e6a6ffd5e1fe1b8d989aa2391b582e31e0070082a8c77712fd1f37774186b4",
+        "src/learn/components/lesson-labs/diffusion-alignment-reading-flow/DaShared.jsx": "fbd52966eadd68a6cc7b645ace4f2a3f509854ea32f2cc560635c7716a0d5503",
+        "src/learn/components/lesson-labs/diffusion-alignment-reading-flow/DaFigures.jsx": "b14ca907a87db1cdfff67e9792a4117ef85314a5125b4f09f2fb1bf3f3977949",
+        "src/learn/components/lesson-labs/diffusion-alignment-reading-flow/DaLabs.jsx": "a68b9bc6b7abf617b4a6cfb9982bfef4f0468e28c2851e5e7439c1ba55466187",
+        "src/learn/components/lesson-labs/diffusion-alignment-reading-flow/diffusion-alignment-reader.css": "58f9a55e47559fab4f0e0ba71834c7202cfe343e9e8a22d34430cf2280170a8c",
+        "src/learn/data/diffusion-alignment-models.js": "3339332565e45ac4bddf766a044420a9e002f2ad03c7d83b96b7350cfe1a496c",
+        "public/learn-code/diffusion-alignment/README.md": "7f841515583aab5f736f3cfdbb7cfe71d3b02a1371e69430995b1ba7e0eb3314",
+        "public/learn-code/diffusion-alignment/align_core.py": "8d1aaa6fe75c67d17eb14a5ea3a7d394a4a666394cb5e6791005cbc914e05af2",
+        "public/learn-code/diffusion-alignment/base-model.pt": "8a3a221f20ff9d617d56c86b0cc07ef7d97c22f6eb0c8309266ee212169d61cc",
+        "public/learn-code/diffusion-alignment/best_controls.py": "1a88655a77285aa786252931be806d71d1d3f8836d093f48ab805e807bf5182d",
+        "public/learn-code/diffusion-alignment/best_controls.py.stdout.txt": "be970db54d974270db19f17cd04cb69eb539e3cf58eaf950bb1f49f8e22f0421",
+        "public/learn-code/diffusion-alignment/data-provenance.md": "727873ad799c1489f0a74c649fa4b96adfcca4b81a3998f9dcdf6a2867189605",
+        "public/learn-code/diffusion-alignment/ddpm-1d-model.json": "9da1d1138a42cfe8787c37c020fe6e22b75d3a5375b458f195a8063655927387",
+        "public/learn-code/diffusion-alignment/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/diffusion-alignment/diffusers_bridge.py": "9d44d5cdbbfb82beda78e9d9ec02453189d847aea08349eef18dc6ba68fc3bed",
+        "public/learn-code/diffusion-alignment/diffusers_bridge.py.stdout.txt": "a57faae8d64f7fd89b7fb93e7de4beb0e1500bc49bbe405e5d31dbf49c5590ed",
+        "public/learn-code/diffusion-alignment/digits-runs.json": "a8dbb85793511fa3746ee9d8ec015606d693d909ab6f6ea948049fb9361b5d43",
+        "public/learn-code/diffusion-alignment/digits_core.py": "c6f77a697edf114c9802fccf68b28d203a3c49ed195e2585542cdc4c7b64608a",
+        "public/learn-code/diffusion-alignment/figures.json": "c4fc2ac0166bfe03adae98ac50e567c0e387888934ed404f34608e71dbb6c1a7",
+        "public/learn-code/diffusion-alignment/finetune_digits.py": "38144c657cbf6216b6c41b1936d7713f9debdffa88a3874bb1a765fd0c0a71dd",
+        "public/learn-code/diffusion-alignment/finetune_digits.py.stdout.txt": "8796d202b3e4036527f53f687d8bef627086583bd59aeacce117e52b983a7f2d",
+        "public/learn-code/diffusion-alignment/metrics_core.py": "b1da903a746f933d04a87e6a374e42ffb7f0fea19553183fb9722cda8e1293bf",
+        "public/learn-code/diffusion-alignment/mixture_1d.py": "b08480b6de55d1997fa0b7edc866e8114828bf9480600146f9cc66be2aebec0a",
+        "public/learn-code/diffusion-alignment/one_step.py": "ce0e6af56d93cb90a3eb5d7069e2416fc290cc2debee246676203fc52eb419b9",
+        "public/learn-code/diffusion-alignment/one_step.py.stdout.txt": "2c26d641c55eadefe5a8871784578e5ec10dcff381ffa7e7be6d745339da9b04",
+        "public/learn-code/diffusion-alignment/preference_model.py": "2291bbc5b4672aca535410d53a627063edb8c313edf1aaed83f071b8f0e0a95b",
+        "public/learn-code/diffusion-alignment/preference_model.py.stdout.txt": "9b9e7135d8749b09e1274e06480da8e76a2a50e42480bd81e5ecb6b79d3d2e8c",
+        "public/learn-code/diffusion-alignment/second_opinion.py": "fb7cab550d70a8d26570e7a0cb2b6981cbc8e76e455e7cf77252c137c43a09ae",
+        "public/learn-code/diffusion-alignment/second_opinion.py.stdout.txt": "2335f1779e6c78885d91c1cfe0a8b19bb8678a94799330e607db9575bc5d2a67",
+        "public/learn-code/diffusion-alignment/two-bumps.json": "2b518bda916d1a30314326caaf2a712a56ba4e20f0d1ae8629a48068fb0e9ca2",
+        "public/learn-code/diffusion-alignment/two_bumps.py": "8a9782c3331e33f5b39c9c80b88b3650bb7d24676e00e3d60bb3477e79012f5d",
+        "public/learn-code/diffusion-alignment/two_bumps.py.stdout.txt": "d5e2babd6ac630d0af9297882362f0094f58e616b14c8b750b0ac3bf7c5baae0",
+        "public/learn-code/diffusion-alignment/whose_taste.py": "c0530c049cad7bcef133fefec85f7cba20642ac8e40d35c7bd765f586ad8eb5a",
+        "public/learn-code/diffusion-alignment/whose_taste.py.stdout.txt": "8fba678d1ae33db6613a6ddca25df80e2ad570e4cbfed6ec8c1210568ff464fa"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2 on the corrections in review.md, then close implementation."
+  }
+}

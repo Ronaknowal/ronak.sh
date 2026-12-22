@@ -1,0 +1,17 @@
+share of 4,000 new pairs in which the chosen image gets the higher score
+  the person's own noise-free judgment  0.813
+  ink alone                              0.645
+  closeness to a real digit alone        0.769
+  reward model from  250 pairs           0.663
+  reward model from 1000 pairs           0.692
+  reward model from 4000 pairs           0.713
+
+2,000 generated digits: reward 9.16 (spread 1.05), judgment -0.37 (spread 1.78), correlation 0.77
+pair 1: judgment [0.37, -0.9], reward [9.6, 9.78]
+pair 2: judgment [-1.6, -1.45], reward [8.56, 9.46]
+pair 3: judgment [1.01, -1.14], reward [9.03, 8.84]
+
+  from t    to s   spread   |shift of the state|   log-probability (constant left out)
+    1000     960    0.740               6.91                  -34.8
+     520     480    0.567               4.86                  -33.8
+      80      40    0.119               1.40                  -27.7

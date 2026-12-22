@@ -1,0 +1,9 @@
+latent     numbers    test    Frechet of     same digit    linear probe, test accuracy
+           per image  RMSE    decoded held    nearby *     1 label       5 labels      all 1,257
+pixels         64    0.0000      0.00         0.943      0.600 (0.059) 0.828 (0.032)   0.974
+narrow         16    0.0731      0.07         0.915      0.604 (0.062) 0.809 (0.029)   0.930
+wide          256    0.0045      0.00         0.945      0.617 (0.058) 0.839 (0.025)   0.978
+features      256    0.0362      0.02         0.982      0.819 (0.060) 0.947 (0.013)   0.996
+* share of the 10 nearest training latents that show the same digit as the test image
+43 of 271 test digits have a different digit among their 4 nearest in some space; pixels 21, narrow 38, wide 23, features 6
+saved stage-one.pt, latents.pt and encoders.json

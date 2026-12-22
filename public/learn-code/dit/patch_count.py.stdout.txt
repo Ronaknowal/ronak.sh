@@ -1,0 +1,32 @@
+a 4 x 4 grid with one channel:
+     1   2   3   4
+     5   6   7   8
+     9  10  11  12
+    13  14  15  16
+patchified with p = 2:
+   token 1: [1, 2, 5, 6]
+   token 2: [3, 4, 7, 8]
+   token 3: [9, 10, 13, 14]
+   token 4: [11, 12, 15, 16]
+unpatchify gives the grid back: True
+
+the lesson's network on an 8 x 8 digit (width 64, 4 blocks, adaLN-Zero)
+  p   tokens   numbers per token   million multiply-adds per call
+  4        4                  16                             0.91
+  2       16                   4                             3.40
+  1       64                   1                            14.80
+
+the same count for the paper's models: a 32 x 32 x 4 latent, 8 output channels (noise and variance)
+  model    width  blocks  tokens   counted, billion   paper's Gflops
+  DiT-S/8    384      12      16               0.36             0.36
+  DiT-S/4    384      12      64               1.41             1.41
+  DiT-S/2    384      12     256               6.06             6.06
+  DiT-B/8    768      12      16               1.42             1.42
+  DiT-B/4    768      12      64               5.57             5.56
+  DiT-B/2    768      12     256              23.01            23.01
+  DiT-L/8   1024      24      16               5.01             5.01
+  DiT-L/4   1024      24      64              19.70            19.70
+  DiT-L/2   1024      24     256              80.70            80.71
+  DiT-XL/8  1152      28      16               7.39             7.39
+  DiT-XL/4  1152      28      64              29.04            29.05
+  DiT-XL/2  1152      28     256             118.62           118.64

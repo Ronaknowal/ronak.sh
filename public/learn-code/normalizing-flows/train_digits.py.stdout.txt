@@ -1,0 +1,25 @@
+bits per pixel on 271 test digits (uniform noise would cost 4.087)
+each pixel alone (pixel layer only)          2.415   
+pixel layer + one linear layer               2.124   
+   seed 0: kept step 18500, validation 3.733, test 3.778, 1,000 codes 3.679
+   seed 1: kept step 21500, validation 3.703, test 3.726, 1,000 codes 3.633
+   seed 2: kept step 11750, validation 3.720, test 3.727, 1,000 codes 3.654
+VAE lesson's network, 2-number code, ELBO    3.744   upper bound on its cost
+VAE lesson's network, 2-number code, 1,000 codes 3.655   tighter upper bound
+   seed 0: kept step 28750, validation 2.147, test 2.118, 1,000 codes 2.084
+   seed 1: kept step 26750, validation 2.147, test 2.122, 1,000 codes 2.089
+   seed 2: kept step 29500, validation 2.149, test 2.121, 1,000 codes 2.088
+wider VAE on warped pixels, 16-number code, ELBO 2.120   upper bound on its cost
+wider VAE on warped pixels, 16-number code, 1,000 codes 2.087   tighter upper bound
+   seed 0: kept step 8250, validation 1.957, test 1.953, training images 1.723
+   seed 1: kept step 10000, validation 1.962, test 1.948, training images 1.701
+   seed 2: kept step 10750, validation 1.960, test 1.938, training images 1.698
+RealNVP, 8 coupling layers                   1.946   exact density
+
+RealNVP against each, same images: difference in bits per pixel, +/- standard error over images
+  each pixel alone (pixel layer only)          +0.468 +/- 0.012, flow cheaper on 265 of 271
+  pixel layer + one linear layer               +0.177 +/- 0.008, flow cheaper on 246 of 271
+  VAE lesson's network, 2-number code, ELBO    +1.797 +/- 0.025, flow cheaper on 271 of 271
+  VAE lesson's network, 2-number code, 1,000 codes +1.709 +/- 0.022, flow cheaper on 271 of 271
+  wider VAE on warped pixels, 16-number code, ELBO +0.174 +/- 0.007, flow cheaper on 256 of 271
+  wider VAE on warped pixels, 16-number code, 1,000 codes +0.141 +/- 0.008, flow cheaper on 239 of 271

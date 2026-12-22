@@ -1,0 +1,16 @@
+two Gaussians, written down directly
+one feature: N(2, 1) and N(5, 9)             mean part  9.000   covariance part  4.000   distance 13.000
+two features, correlation 0.8 and -0.8       mean part  0.000   covariance part  1.600   distance  1.600
+
+one feature with equal mean and variance but another shape: 2,000 draws each
+  one hump against one hump    Frechet 0.0022   KID kernel -0.0028   Gaussian kernel -0.0001
+  one hump against two humps   Frechet 0.0001   KID kernel  0.0067   Gaussian kernel  0.0945
+
+540 images each against the 540 held-out digits, 64 features of the reader
+  copier               0.63   (Inception Score 9.53)
+  drops 8 and 9        1.19   (Inception Score 7.90)
+  blurs                5.20   (Inception Score 8.50)
+  ten images          10.04   (Inception Score 10.00)
+  noise in 10%         2.25   (Inception Score 9.21)
+  latent diffusion     0.81   (Inception Score 8.62)
+  VAE                  3.62   (Inception Score 7.91)
