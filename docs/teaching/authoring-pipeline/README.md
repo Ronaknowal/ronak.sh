@@ -12,6 +12,7 @@ Everything here was copied from a temporary scratch folder. Paths inside the fil
 - If a flag appears, ask before pulling the prerequisite in, and offer to fix the catalogue order.
 - `--violations` lists every place in the catalogue where a prerequisite sits after the lesson that needs it.
 - A section added through `src/learn/data/track-definitions.js` is placed first in its module only when every topic in it is foundation level. Do not mix a foundation topic with later topics in one added section.
+- To put an added topic beside an existing lesson, use `readerPlacements` in the same file. After any move, check each "next topic" sentence in the lessons whose neighbours changed.
 
 ## Flow for a new lesson
 
@@ -33,6 +34,8 @@ Everything here was copied from a temporary scratch folder. Paths inside the fil
    - `npm run check:content`
    - `python -B scripts/integrate.py close <id> "<note>"`
    - `python -B scripts/regadd.py <id> <record>/research.md`
+   - `scripts/accept.sh <id> "<note>"` runs all of these in order and stops if `check:content` fails.
+   - Add the lesson's prerequisites to `crossDomainPrerequisites`, and remove "planned" wherever a published lesson mentions the topic.
 
    Then retire the review server and delete its build folder.
 
@@ -41,6 +44,7 @@ Everything here was copied from a temporary scratch folder. Paths inside the fil
 - `briefs/rendering-fix-launch.md` is given to a fixer for one batch of lessons.
 - `briefs/rendering-review-launch.md` is given to an independent reviewer.
 - Accepted rows are refreshed with `scripts/touch4.py`, which sends math rows to `scripts/mathtouch.py` and other rows to `integrate.py touch`.
+- `scripts/rehash.py <ledger-row-proposal.json>` refreshes a proposal's hashes after a small edit. `scripts/stale.py` lists every record that no longer matches its files; run it before each commit.
 - `scripts/touch4add.py` does the same for a row that gained a new helper file.
 - The backlog and lessons learned are in `docs/teaching/skill-conformance-review/item16-rendering/BACKLOG.md`.
 

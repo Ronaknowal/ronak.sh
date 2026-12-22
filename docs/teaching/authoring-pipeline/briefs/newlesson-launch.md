@@ -17,3 +17,20 @@ Files: topic entry src/learn/data/topics/<short>.jsx; labs in src/learn/componen
 Records (tracked): docs/teaching/skill-conformance-review/<topic-id>/ containing research.md (record + claim ledger), review.md (start it with "## Author record" summarising scope and checks; the reviewer appends), and ledger-row-proposal.json as a NEW first row: revision 1, no previousRevisions, content status complete with completedAt, manuscript = topic entry file, visualSpecifications = main drawings file, files = SHA-256 of raw on-disk bytes of every lesson source file the topic renders (topic entry, imported lesson-labs/data files, public programme/output files); implementation "in-progress"; nextAction one line. Model other fields on a closed LLM row in docs/teaching/lesson-delivery-progress.json (e.g. retrieval-augmented-generation-rag).
 
 Verify on your own build/port (NODE_OPTIONS=--max-old-space-size=6144; check free RAM first; other agents build too) at 390, 768, 1280 with 16 px and a real 32 px default font (persistent browser profile, not injected CSS); run every check in fix-brief.md and review.md item 16 (labels >= 12 px at 390/32 across lab states, no mid-word breaks, no bare monospace, no page overflow, no scrolling inner .lesson-math-display, control gaps within one screen, leak checks across all lab states); look at every drawing and lab. Run npm run check:content. Then stop your server, delete your own dist, and report briefly with SendMessage: what was built, evidence paths, anything open.
+
+## Mistakes reviewers blocked in the ten Generative Models lessons (December 2026)
+
+Check for each of these before reporting:
+
+- **Conclusions against your own numbers.** Recompute every count, ratio and "better than" in prose, captions and practice solutions from the programme output. Do not call a difference a win when it sits inside the noise you measured, or a rule when it comes from three seeds.
+- **Missing baseline.** Before reading a rate as a problem (copies, holes, disagreement), measure the same rate on held-out real data.
+- **Estimators that cannot measure the thing.** A simple Monte Carlo average cannot estimate a very narrow density, and a Fréchet distance is biased upwards at small sample sizes. Check stability under more samples or a finer grid.
+- **Weight averages.** An average that starts at the random initial weights distorts early checkpoints. Start it at zero and divide by 1 - decay^k.
+- **Seeds.** Seed before each network is built, not only before sampling, and confirm that two runs match.
+- **Conditions.** State what a theorem or identity needs: exact field, starting distribution, uniform error bound, ergodicity, matching variances.
+- **One symbol, one meaning,** and one direction for every index or time axis, including the library's.
+- **Practice leaks.** Search the body, captions, programme output and every lab state for each answer and each step the learner is meant to find.
+- **Lab ranges.** No fixed scale may cut off a curve or bar in any reachable state. Sweep mode switches made partway through a run.
+- **Labels** stay beside their own mark, never cross a line and are never dropped.
+- **Formulas.** Double every backslash inside JS strings, and scan the rendered KaTeX text for words such as "kappa", "cdot" or "times".
+- **Large files.** Do not put a file in public/ unless a page or another programme reads it.

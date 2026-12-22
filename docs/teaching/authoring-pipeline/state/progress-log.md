@@ -95,3 +95,72 @@ PRE-COMMIT: stale scan -> 4 rows: conditioning/learning-rate/spectral (content d
 MODECOL CLOSED+published. ALL NEXT-5 PUBLISHED. review287 retired.
 PRE-COMMIT DONE: stale rows 0; 4 CI checks PASS (266 published lessons, sitemap 322). 425 changed paths (334 tracked). Awaiting user OK to commit+push.
 2026-12-18 COMMITTED+PUSHED 21d9a8bb. NEXT-10 (user asked): wave1 vae-elbo a10d6cea7a71df9a0 (7253), ddpm a3fb3fb85b4a315cf (7254). wave2: vq-vae, hierarchical-cvae (after vae); ddim, score-sdes (after ddpm). wave3: latent-diffusion, cfg, rectified-flow, consistency. Follow-up: graphgen §4 should link DDPM once published.
+Pipeline kit committed on branch lesson-authoring-pipeline (e5c75ae5, pushed; worktree ../Portfolio-pipeline). Keep it in sync when briefs/scripts change. Pages deploy rerun after artifact glitch.
+Pages deploy for 21d9a8bb succeeded via fresh dispatch run 50164416494 (reruns fail: duplicate artifacts). Both deploys green.
+ORDER FIX (uncommitted on main): split cross-domain generative section so genfound opens module (order 236); genfound ending sentence updated + row touched; navigation regenerated. Pipeline branch b10650be adds scripts/next-topics.mjs. 70 prerequisite-order violations remain elsewhere (10 published math) - asked user.
+DDPM author done; closebuild 288 on 4795 started 04:38
+DDPM closure reviewer round 1 launched on 4795 (dist-review288)
+VAE author done; closebuild 289 on 4796 started 04:52
+VAE closure reviewer round 1 launched on 4796 (dist-review289)
+DDPM round1 NOT ACCEPTED (3 text blockers); sent to author a3fb3fb; 4795/dist-review288 retired
+DDPM corrections done; recheck r2 on 4795 dist-review290 (start 05:30:19)
+VAE round1 NOT ACCEPTED (ElboLab label collisions); sent to author a10d6ce; 4796/dist-review289 retired
+DDPM r2 blocked on one §3 sentence; coordinator fixed it; r3 recheck on 4795 dist-review291 (start 05:41:33)
+DDPM ACCEPTED r3, integrated (apply/close/regadd/queue); graph-gen §4 links DDPM (touched); DDPM prereqs added to crossDomainPrerequisites
+graph-gen row touched. Wave 2 launched: DDIM author aa600b5 (7254 dist-new-ddim), score-SDE author a37a716 (7255 dist-new-sde). VAE fixer a10d6ce still working.
+DDIM author done; closure r1 reviewer ad9245e on 4795 dist-review292 (start 07:06:34). TODO on accept: add DDIM prereqs to crossDomainPrerequisites.
+SDE author done; closure r1 reviewer a6baba0 on 4796 dist-review293 (start 07:19:50). TODO on accept: SDE prereqs to catalogue; topic note -> implemented; drop 'planned' DDIM mentions in score-sde once DDIM published (and vice versa).
+DDIM r1 NOT ACCEPTED (5 blockers: practice 3/8 numbers, c symbol, t(rho) ODE conditions, §9 eta claim); sent to author aa600b5; 4795/dist-review292 retired
+VAE corrections done; recheck r2 reviewer ab15585 on 4795 dist-review294 (start 07:35:25)
+DDIM corrections done; recheck r2 reviewer ad9245e on 4797 dist-review295 (start 07:42:02)
+SDE r1 NOT ACCEPTED (5 text blockers); sent to author a37a716; 4796/dist-review293 retired
+DDIM ACCEPTED r2, integrated; prereqs added to catalogue. Pending: SDE↔DDIM '(planned)' links once SDE accepted.
+CFG author a6a6348 launched (7254 dist-new-cfg).
+SDE corrections done; coordinator removed (planned) on DDIM links; recheck r2 reviewer a6baba0 on 4796 dist-review296 (start 08:03:50). On SDE accept: drop (planned) after score-sde links in ddim.jsx + touch ddim row; topic note -> implemented; SDE prereqs to catalogue.
+SDE ACCEPTED r2, integrated; topic note resolved; ddim.jsx (planned) removed + row touched; SDE prereqs in catalogue. Launched rectified-flow author a277a00 (7255 dist-new-flow), consistency author a7cd637 (7253 dist-new-cm).
+VAE r2 NOT ACCEPTED (ring z-label regression + beta0.2 missing z=-1); sent to author a10d6ce (port 7253 or 7256); 4795/dist-review294 retired
+VAE r2 corrections done; recheck r3 reviewer ab15585 on 4795 dist-review297 (start 08:36:07)
+VAE ACCEPTED r3, integrated; genfound (planned) removed + touched.
+Launched VQ-VAE author a2f2fc4 (7256 dist-new-vqvae), hierarchical VAE author ad66b3f (7257 dist-new-hvae). Latent diffusion not started yet (RAM; 5 authors running).
+CFG author done (score-sde planned removed by coordinator); closure r1 reviewer a29c294 on 4795 dist-review298 (start 09:08:52). Latent diffusion author a330516 launched (7254 dist-new-ldm). All 10 now started.
+2026-12-22: all 6 agents died on billing API error (18 Dec ~09:30). Restarted 4795 preview of dist-review298; resumed CFG reviewer a29c294 and authors flow a277a00, cm a7cd637, hvae ad66b3f, vqvae a2f2fc4, ldm a330516 via SendMessage.
+CFG r1 NOT ACCEPTED (5 blockers: §7 timing claim, D&N scale convention, practice leaks 2/4, BatchFigure accents, TiltLab clipping); sent to author a6a6348 (port 7258); 4795/dist-review298 retired
+CFG corrections done; recheck r2 reviewer a29c294 on 4795 dist-review299 (start 13:03:09, 22 Dec)
+CFG ACCEPTED r2 (22 Dec), integrated; prereqs in catalogue. Inbound CFG links exist in in-progress consistency/flow/hvae/ldm drafts — check for '(planned)' at their review.
+Flow author done; closure r1 reviewer launched on 4795 dist-review300 (start 13:36:43, 22 Dec). On accept: prereqs to catalogue; drop planned for consistency once published; cfg.jsx + consistency.jsx link flow as planned.
+VQ-VAE and consistency authors done; closure r1 reviewers for both launched on SHARED 4796 dist-review301 (start 13:41:15, 22 Dec) - retire only when both finish. vq-vae links hvae without planned: restore if hvae not published. ddim.jsx §5 says consistency planned: drop on accept.
+HVAE author done; building 302 on 4797
+HVAE closure r1 reviewer launched on 4797 dist-review302 (start 13:56:05, 22 Dec)
+VQ-VAE r1 NOT ACCEPTED (5 blockers: copy baseline, codebookStep averages state, commitment reason, practice 7 conclusion, §3 missing arrow); sent to author a2f2fc4 (7256). 4796/dist-review301 KEPT: consistency reviewer a8be426 still on it.
+FLOW r1 NOT ACCEPTED (7 text blockers); sent to author a277a00 (7255); reviewer is a48a424; 4795/dist-review300 retired
+CM r1 NOT ACCEPTED (10 blockers); sent to author a7cd637 (7253), incl. rerun cd_1d.py; reviewer a8be426; 4796/dist-review301 retired (both reviewers done)
+VQ-VAE corrections done; building 303 on 4795 for r2 (reviewer aca03b1)
+VQ-VAE r2 recheck sent to reviewer aca03b1 on 4795 dist-review303 (start 14:26:36)
+VQ-VAE r2: 1 leak clause; coordinator cut it; building 304 on 4795 for r3
+FLOW r1 corrections done; r2 recheck planned on shared 304 (4795) if sources predate it; reviewer a48a424
+Shared 304 on 4795 (start 14:39:11): VQ-VAE r3 -> aca03b1, FLOW r2 -> a48a424. Retire only when both finish.
+VQ-VAE ACCEPTED r3, integrated via accept.sh; prereqs in catalogue. PENDING planned-tag cleanup pass once hvae/flow/cm/ldm all accepted: vae-elbo.jsx (3 spots, incl. 'Three later lessons, all planned'), cfg.jsx (flow x2), ddim.jsx (cm), score-sde.jsx (ldm), vq-vae.jsx (ldm), hierarchical-vae.jsx + latent-diffusion.jsx (vqvae), consistency<->flow. Touch every row after.
+HVAE r1 NOT ACCEPTED (10 blockers); sent to author ad66b3f (7257), hvae_digits rerun ~45 min; reviewer a60c655; 4797/dist-review302 retired
+LDM author done; building 305 on 4796 for r1
+LDM closure r1 reviewer launched on 4796 dist-review305
+FLOW r2: 2 wording regressions, coordinator fixed; building 306 on 4795 for r3 (a48a424). LDM reviewer = af894f9.
+FLOW r3 sent to a48a424 on 4795 dist-review306
+CM r1 corrections done; building 307 on 4797 for r2 (a8be426)
+FLOW ACCEPTED r3, integrated; 4795 retired. Prereqs for flow, cm, ldm, hvae ALL added to catalogue already.
+CM r2 sent to a8be426 on 4797 dist-review307
+CM r2: 1 word; coordinator fixed + flow links; building 308 on 4797 for r3 (a8be426)
+CM r3 sent to a8be426 on 4797 dist-review308
+CM ACCEPTED r3, integrated; 4797 retired. 8 of 10 accepted; left: ldm (r1 review af894f9 on 4796), hvae (author ad66b3f fixing).
+LDM r1 NOT ACCEPTED (12 blockers incl. unseeded nets, uncorrected EMA start, lost TeX backslashes); sent to author a330516 (7254); reviewer af894f9; 4796 retired
+HVAE r1 corrections done; building 309 on 4797 for r2 (a60c655)
+HVAE r2 sent to a60c655 on 4797 dist-review309
+LDM r1 corrections done; checkpoints.pt moved to scratchpad ldm/keep; building 310 on 4796 for r2 (af894f9)
+LDM r2 sent to af894f9 on 4796 dist-review310
+HVAE r2: 2 sentences; coordinator fixed + 3 minors + vqvae tag; building 311 on 4797 for r3 (a60c655)
+HVAE r3 sent to a60c655 on 4797 dist-review311
+HVAE ACCEPTED r3, integrated; 4797 retired. 9 of 10; only ldm r2 left (af894f9 on 4796).
+LDM ACCEPTED r2, integrated; 4796 retired. ALL 10 ACCEPTED. Now: planned cleanup + touch rows, stale-row scan, 4 CI checks, ask user to commit.
+10 ACCEPTED, planned cleanup done, 4 CI green; awaiting user OK to commit
+COMMITTED+PUSHED 10 lessons 2d39f2d4. User also OK'd fixing order issues (11 published math/DSA).
+ORDER FIX: math/DSA reordered (track-definitions readerPlacements + section split), 17 lesson sentences, rows touched, 59 violations left (planned only). Running CI, then commit+push (user OK'd).
+ORDER FIX committed+pushed b1c2b2a8
