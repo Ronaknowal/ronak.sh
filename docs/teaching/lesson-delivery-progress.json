@@ -1383,7 +1383,7 @@
         "manuscript": "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/OrderedPatternFigures.jsx",
         "files": {
-          "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx": "710f42e26899c49e6668d43516593ec156d2df60465b84867655da1eda59d395",
+          "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx": "0b7b3e91b364e8ca09cbbc8cba0e94a6653a72207f7cdeb077a89182f14f6696",
           "src/learn/components/lesson-labs/OrderedPatternFigures.jsx": "6b6ceb6321cf615003f15fa99503186280cfb7140a1e98197fae81f006660e7e",
           "src/learn/components/lesson-labs/ordered-pattern-figures.css": "da52310e8ea27922ee4039fce36b457cdd5af0eec4f099d4bea72fb09642c94a",
           "src/learn/components/lesson-labs/OrderedPatternLabs.jsx": "be8afe6e084bdb5597e8f13ddf2eacedf18971aae1a9009ded81c666ff01d037",
@@ -1397,7 +1397,7 @@
         "status": "complete",
         "completedAt": "2026-11-27T16:31:23.135398+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx": "710f42e26899c49e6668d43516593ec156d2df60465b84867655da1eda59d395",
+          "src/learn/data/topics/binary-search-sorting-two-pointer-patterns.jsx": "0b7b3e91b364e8ca09cbbc8cba0e94a6653a72207f7cdeb077a89182f14f6696",
           "src/learn/components/lesson-labs/OrderedPatternFigures.jsx": "6b6ceb6321cf615003f15fa99503186280cfb7140a1e98197fae81f006660e7e",
           "src/learn/components/lesson-labs/ordered-pattern-figures.css": "da52310e8ea27922ee4039fce36b457cdd5af0eec4f099d4bea72fb09642c94a",
           "src/learn/components/lesson-labs/OrderedPatternLabs.jsx": "be8afe6e084bdb5597e8f13ddf2eacedf18971aae1a9009ded81c666ff01d037",
@@ -1726,7 +1726,7 @@
         "manuscript": "src/learn/data/topics/causal-inference-do-calculus.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/CausalDrawingPrimitives.jsx",
         "files": {
-          "src/learn/data/topics/causal-inference-do-calculus.jsx": "ce8847dbbd33cdbd1b58cfe747e91d0e7a79964db818a5ba1648bf88656f418e",
+          "src/learn/data/topics/causal-inference-do-calculus.jsx": "ef2a111d05f180364e915a6584d9d2dd686bd2ec122be5a3bc8746e453d0f3cf",
           "src/learn/data/curriculum/blueprints/causal-inference-do-calculus.js": "fbd4ade985df704334a4be3268a836d81e13302d28e9c7024113e4bd131d689b",
           "src/learn/data/causal-reading-models.js": "363e2e33261c670ee3f1a1ed0ac633f1178742d1f27ba812fdb0ece4c1a06064",
           "src/learn/data/causal-inference-models.js": "3f090a79caa6e3af5721691a0a4d97b9d53de9e6d89a9658114a7ec0b3762205",
@@ -1781,7 +1781,7 @@
         "status": "complete",
         "completedAt": "2026-10-19T21:17:28.293981+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/causal-inference-do-calculus.jsx": "ce8847dbbd33cdbd1b58cfe747e91d0e7a79964db818a5ba1648bf88656f418e",
+          "src/learn/data/topics/causal-inference-do-calculus.jsx": "ef2a111d05f180364e915a6584d9d2dd686bd2ec122be5a3bc8746e453d0f3cf",
           "src/learn/data/curriculum/blueprints/causal-inference-do-calculus.js": "fbd4ade985df704334a4be3268a836d81e13302d28e9c7024113e4bd131d689b",
           "src/learn/data/causal-reading-models.js": "363e2e33261c670ee3f1a1ed0ac633f1178742d1f27ba812fdb0ece4c1a06064",
           "src/learn/data/causal-inference-models.js": "3f090a79caa6e3af5721691a0a4d97b9d53de9e6d89a9658114a7ec0b3762205",
@@ -2290,7 +2290,7 @@
         "manuscript": "src/learn/data/topics/combinatorial-optimization-approximation-algorithms.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/CombinatorialOptimizationFigures.jsx",
         "files": {
-          "src/learn/data/topics/combinatorial-optimization-approximation-algorithms.jsx": "0d6f9c0c0689873cf1b6187be81c38963d1a7e6a93455a624e225ec254bad452",
+          "src/learn/data/topics/combinatorial-optimization-approximation-algorithms.jsx": "7d642b525c195bf4ddad3701d496947a0985e4ae754322edb8f01b36f1c7cd8b",
           "src/learn/components/lesson-labs/CombinatorialOptimizationDrawings.jsx": "612f903f2feb4391327120b1554b1c61e40e328278841e1e0506c4dd831d161c",
           "src/learn/components/lesson-labs/CombinatorialOptimizationFigures.jsx": "4f7624db264da5f6e0f16b7360fb68c207dd259da0cc059cba0074bd44eb1a4d",
           "src/learn/components/lesson-labs/CombinatorialOptimizationLabs.jsx": "8280bb11ddbb45f331073b81095d09c68c1bf46fa478e2e4ee86622adf568d45",
@@ -2309,7 +2309,7 @@
         "status": "complete",
         "completedAt": "2026-10-20T02:03:38.614542+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/combinatorial-optimization-approximation-algorithms.jsx": "0d6f9c0c0689873cf1b6187be81c38963d1a7e6a93455a624e225ec254bad452",
+          "src/learn/data/topics/combinatorial-optimization-approximation-algorithms.jsx": "7d642b525c195bf4ddad3701d496947a0985e4ae754322edb8f01b36f1c7cd8b",
           "src/learn/components/lesson-labs/CombinatorialOptimizationDrawings.jsx": "612f903f2feb4391327120b1554b1c61e40e328278841e1e0506c4dd831d161c",
           "src/learn/components/lesson-labs/CombinatorialOptimizationFigures.jsx": "4f7624db264da5f6e0f16b7360fb68c207dd259da0cc059cba0074bd44eb1a4d",
           "src/learn/components/lesson-labs/CombinatorialOptimizationLabs.jsx": "8280bb11ddbb45f331073b81095d09c68c1bf46fa478e2e4ee86622adf568d45",
@@ -2749,7 +2749,7 @@
         "manuscript": "src/learn/data/topics/complex-numbers-fourier-laplace-transforms.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/ComplexTransformsDrawings.jsx",
         "files": {
-          "src/learn/data/topics/complex-numbers-fourier-laplace-transforms.jsx": "a176f382a9334c2510bf794fdfb339132176bf2d0caa4ec44694d24e81ca2bd0",
+          "src/learn/data/topics/complex-numbers-fourier-laplace-transforms.jsx": "0b65882045ba7269f00f72e49e7507321014fd1f113de58186ba0f2f2632a9ce",
           "src/learn/components/lesson-labs/ComplexTransformsDrawings.jsx": "bf0e70342d3753dce39fdb7d92b2c17a2d73ea3e7c5ac8cabb98be9e838e1262",
           "src/learn/components/lesson-labs/ComplexTransformsFigures.jsx": "21924e22ae8439cd4827fe717c759c543ea070748806f1a8cef3bcc29e5725ba",
           "src/learn/components/lesson-labs/ComplexTransformsLabs.jsx": "be3864c1004f8efe111e4566530c895f3b396724720fb514c525e97e2aeb7a94",
@@ -2776,7 +2776,7 @@
         "status": "complete",
         "completedAt": "2026-10-22T10:18:58.152647+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/complex-numbers-fourier-laplace-transforms.jsx": "a176f382a9334c2510bf794fdfb339132176bf2d0caa4ec44694d24e81ca2bd0",
+          "src/learn/data/topics/complex-numbers-fourier-laplace-transforms.jsx": "0b65882045ba7269f00f72e49e7507321014fd1f113de58186ba0f2f2632a9ce",
           "src/learn/components/lesson-labs/ComplexTransformsDrawings.jsx": "bf0e70342d3753dce39fdb7d92b2c17a2d73ea3e7c5ac8cabb98be9e838e1262",
           "src/learn/components/lesson-labs/ComplexTransformsFigures.jsx": "21924e22ae8439cd4827fe717c759c543ea070748806f1a8cef3bcc29e5725ba",
           "src/learn/components/lesson-labs/ComplexTransformsLabs.jsx": "be3864c1004f8efe111e4566530c895f3b396724720fb514c525e97e2aeb7a94",
@@ -2976,7 +2976,7 @@
         "manuscript": "src/learn/data/topics/complexity-analysis-recursion.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/ComplexityRecursionFigures.jsx",
         "files": {
-          "src/learn/data/topics/complexity-analysis-recursion.jsx": "fa454cb6c1bfe872fd04e133a72a17e1c95b4c92056add07b0aecf78b8a396ad",
+          "src/learn/data/topics/complexity-analysis-recursion.jsx": "3c406c48e37d642e298588713c57ce5971c3b3f30985609e9d409b351114b99a",
           "src/learn/components/lesson-labs/ComplexityRecursionFigures.jsx": "ec8f5d2111ff48cd03bf179335037403791f1e4adb48fcfe5d3eb4399ac78c6e",
           "src/learn/components/lesson-labs/ComplexityRecursionLabs.jsx": "78b5fb5f9d1d31d373843f447bca1c8792dbba282606d456136ff201ad34d665",
           "src/learn/components/lesson-labs/complexity-recursion-labs.css": "e4439a0bbbc97abfa6c2a06852bc1b5cac06dfd4be039f751e8f4d095f9b24c3",
@@ -2989,7 +2989,7 @@
         "status": "complete",
         "completedAt": "2026-11-27T15:05:56.276850+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/complexity-analysis-recursion.jsx": "fa454cb6c1bfe872fd04e133a72a17e1c95b4c92056add07b0aecf78b8a396ad",
+          "src/learn/data/topics/complexity-analysis-recursion.jsx": "3c406c48e37d642e298588713c57ce5971c3b3f30985609e9d409b351114b99a",
           "src/learn/components/lesson-labs/ComplexityRecursionFigures.jsx": "ec8f5d2111ff48cd03bf179335037403791f1e4adb48fcfe5d3eb4399ac78c6e",
           "src/learn/components/lesson-labs/ComplexityRecursionLabs.jsx": "78b5fb5f9d1d31d373843f447bca1c8792dbba282606d456136ff201ad34d665",
           "src/learn/components/lesson-labs/complexity-recursion-labs.css": "e4439a0bbbc97abfa6c2a06852bc1b5cac06dfd4be039f751e8f4d095f9b24c3",
@@ -4240,7 +4240,7 @@
         "manuscript": "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx",
         "visualSpecifications": "docs/teaching/math-foundations-reading-flow/conditioning-stability-numerical-analysis/design-r2.md",
         "files": {
-          "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx": "481114bb6977bbc1c13baaca5bd68dd4ff0ee62f40f7fcf7ade0a4ce88ac3107",
+          "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx": "56ba67b2b6fb28d80f811bf724d9bcd5c7440078bf8b5fb3a54c0aa1f7ffcde8",
           "src/learn/components/lesson-labs/ConditioningReadingDrawings.jsx": "85b2099ad3deabfe08415db5a2d6c75f63720dcb0edc6202b88bd2c47c48a346",
           "src/learn/components/lesson-labs/ConditioningReadingLabs.jsx": "6754012ad23445040c024b01c78919db1e9c54e7ff871931e1057ec7cbafe7dc",
           "src/learn/components/lesson-labs/conditioning-reading.css": "0c4edd7c5a41a4f6193cbf7e8f93ff10c663ce4235e541210faecf2c11294343",
@@ -4285,7 +4285,7 @@
         "status": "complete",
         "completedAt": "2026-10-21T18:25:50.657981+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx": "481114bb6977bbc1c13baaca5bd68dd4ff0ee62f40f7fcf7ade0a4ce88ac3107",
+          "src/learn/data/topics/conditioning-stability-numerical-analysis.jsx": "56ba67b2b6fb28d80f811bf724d9bcd5c7440078bf8b5fb3a54c0aa1f7ffcde8",
           "src/learn/components/lesson-labs/ConditioningReadingDrawings.jsx": "85b2099ad3deabfe08415db5a2d6c75f63720dcb0edc6202b88bd2c47c48a346",
           "src/learn/components/lesson-labs/ConditioningReadingLabs.jsx": "6754012ad23445040c024b01c78919db1e9c54e7ff871931e1057ec7cbafe7dc",
           "src/learn/components/lesson-labs/conditioning-reading.css": "0c4edd7c5a41a4f6193cbf7e8f93ff10c663ce4235e541210faecf2c11294343",
@@ -6047,7 +6047,7 @@
         "manuscript": "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx",
         "visualSpecifications": "docs/teaching/math-foundations-reading-flow/decision-theory-risk-cost-sensitive-decisions/design-r1.md",
         "files": {
-          "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx": "fac5ab5e2a9aed803afd71784be8f244d6a6bd1f742fcc9eadadc594238145ee",
+          "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx": "c0a67c268c2616e5bbb981871f25e3cd7cd88399ec4be6569df3ddda8f2cb016",
           "src/learn/components/lesson-labs/DecisionTheoryDrawings.jsx": "c91f0621bdb5c202ae8e851f00af0e11b0cf8c08b4e35336f1e9a194ad322f21",
           "src/learn/components/lesson-labs/DecisionTheoryLabs.jsx": "2894f70edf0916c6c7d8e84a548c909f272daa2725ef68b64f4656037b87a47d",
           "src/learn/components/lesson-labs/decision-theory-reading.css": "68e7d5cfbf6c8e220de40c8e0f46ff83e8bc536c3212d580ad9296e12f46c8d7",
@@ -6073,7 +6073,7 @@
         "status": "complete",
         "completedAt": "2026-10-21T22:37:42.002916+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx": "fac5ab5e2a9aed803afd71784be8f244d6a6bd1f742fcc9eadadc594238145ee",
+          "src/learn/data/topics/decision-theory-risk-cost-sensitive-decisions.jsx": "c0a67c268c2616e5bbb981871f25e3cd7cd88399ec4be6569df3ddda8f2cb016",
           "src/learn/components/lesson-labs/DecisionTheoryDrawings.jsx": "c91f0621bdb5c202ae8e851f00af0e11b0cf8c08b4e35336f1e9a194ad322f21",
           "src/learn/components/lesson-labs/DecisionTheoryLabs.jsx": "2894f70edf0916c6c7d8e84a548c909f272daa2725ef68b64f4656037b87a47d",
           "src/learn/components/lesson-labs/decision-theory-reading.css": "68e7d5cfbf6c8e220de40c8e0f46ff83e8bc536c3212d580ad9296e12f46c8d7",
@@ -6829,7 +6829,7 @@
         "manuscript": "src/learn/data/topics/disjoint-sets-union-find.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/UnionFindLabs.jsx",
         "files": {
-          "src/learn/data/topics/disjoint-sets-union-find.jsx": "98ed7ee23cf3d057d35bc9d1d692e93674a319eac145a7c568400ff2a4ac97dc",
+          "src/learn/data/topics/disjoint-sets-union-find.jsx": "7c94e25254fddffbfa5044a056dd56514f966d1b278e1d34528ba0ee99c5f653",
           "src/learn/components/lesson-labs/UnionFindLabs.jsx": "7a135878e3e2933347f81e088c964a031bfa405029ae3ff8d2c397fe7b2b4cf4",
           "src/learn/components/lesson-labs/union-find-labs.css": "b6f106ce71785a6519d983abfc1ff744fea05a482af455a1f0e424b7838801d0",
           "src/learn/data/union-find-models.js": "f2685ee5ec85ac08ce0a58c9708a5832e1b2b24e92f91dd26935d1ce9bc9f05b",
@@ -6841,7 +6841,7 @@
         "status": "complete",
         "completedAt": "2026-11-27T21:03:24.135975+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/disjoint-sets-union-find.jsx": "98ed7ee23cf3d057d35bc9d1d692e93674a319eac145a7c568400ff2a4ac97dc",
+          "src/learn/data/topics/disjoint-sets-union-find.jsx": "7c94e25254fddffbfa5044a056dd56514f966d1b278e1d34528ba0ee99c5f653",
           "src/learn/components/lesson-labs/UnionFindLabs.jsx": "7a135878e3e2933347f81e088c964a031bfa405029ae3ff8d2c397fe7b2b4cf4",
           "src/learn/components/lesson-labs/union-find-labs.css": "b6f106ce71785a6519d983abfc1ff744fea05a482af455a1f0e424b7838801d0",
           "src/learn/data/union-find-models.js": "f2685ee5ec85ac08ce0a58c9708a5832e1b2b24e92f91dd26935d1ce9bc9f05b",
@@ -9040,7 +9040,7 @@
         "manuscript": "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/ExternalMemoryDrawings.jsx",
         "files": {
-          "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx": "be744d52e7e251c1162a4815a30778a8ebdff87b40c54b435ed35bf19b39a8f1",
+          "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx": "1f8e0294770de79ba55d6b6c276554bef2836f122951ee71b72a2a16f26f8184",
           "src/learn/components/lesson-labs/ExternalMemoryDrawings.jsx": "955ce2a17dd552c18949d31feb7eab90698e6a5b19b307528a8be2e40460e4e7",
           "src/learn/components/lesson-labs/ExternalMemoryLabs.jsx": "ad733f9006a24e9f084fcca10224be382d8e4cd3eb3ce6e80a5b760dbb0f8da1",
           "src/learn/components/lesson-labs/external-memory-labs.css": "248f5c40ac34318d0f6a0a2ff3debb42676135ff5053d09496706fe691fffd89",
@@ -9059,7 +9059,7 @@
         "status": "complete",
         "completedAt": "2026-11-28T01:13:01.503454+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx": "be744d52e7e251c1162a4815a30778a8ebdff87b40c54b435ed35bf19b39a8f1",
+          "src/learn/data/topics/external-memory-algorithms-b-trees-i-o-complexity.jsx": "1f8e0294770de79ba55d6b6c276554bef2836f122951ee71b72a2a16f26f8184",
           "src/learn/components/lesson-labs/ExternalMemoryDrawings.jsx": "955ce2a17dd552c18949d31feb7eab90698e6a5b19b307528a8be2e40460e4e7",
           "src/learn/components/lesson-labs/ExternalMemoryLabs.jsx": "ad733f9006a24e9f084fcca10224be382d8e4cd3eb3ce6e80a5b760dbb0f8da1",
           "src/learn/components/lesson-labs/external-memory-labs.css": "248f5c40ac34318d0f6a0a2ff3debb42676135ff5053d09496706fe691fffd89",
@@ -14519,7 +14519,7 @@
         "manuscript": "src/learn/data/topics/linked-lists-stacks-queues.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/LinkedListFigures.jsx",
         "files": {
-          "src/learn/data/topics/linked-lists-stacks-queues.jsx": "8332f0aaa2a2a5e17e8f3cda2cd2a7933939434091087943e7436630e7ea8efc",
+          "src/learn/data/topics/linked-lists-stacks-queues.jsx": "2ac788bdbc3b9f752779e9286c5316a8bafcdc063a301ece933826acfe704faa",
           "src/learn/components/lesson-labs/LinkedListFigures.jsx": "f528755f17dd1f0a797632e6560b32daf0d60598087460036f4ab889773af6db",
           "src/learn/components/lesson-labs/linked-list-figures.css": "da16b61a9adda402b11330378cd93b6172397b46cf1e0b8f3d8fff7076b71e0e",
           "src/learn/components/lesson-labs/LinkedFoundationsLabs.jsx": "d3b907637f47c65cd04d00d45a6684c86117832f8012ad52f109de607cec554b",
@@ -14538,7 +14538,7 @@
         "status": "complete",
         "completedAt": "2026-11-27T15:46:07.111444+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/linked-lists-stacks-queues.jsx": "8332f0aaa2a2a5e17e8f3cda2cd2a7933939434091087943e7436630e7ea8efc",
+          "src/learn/data/topics/linked-lists-stacks-queues.jsx": "2ac788bdbc3b9f752779e9286c5316a8bafcdc063a301ece933826acfe704faa",
           "src/learn/components/lesson-labs/LinkedListFigures.jsx": "f528755f17dd1f0a797632e6560b32daf0d60598087460036f4ab889773af6db",
           "src/learn/components/lesson-labs/linked-list-figures.css": "da16b61a9adda402b11330378cd93b6172397b46cf1e0b8f3d8fff7076b71e0e",
           "src/learn/components/lesson-labs/LinkedFoundationsLabs.jsx": "d3b907637f47c65cd04d00d45a6684c86117832f8012ad52f109de607cec554b",
@@ -19493,7 +19493,7 @@
         "visualSpecifications": "src/learn/components/lesson-labs/NumericalReadingDrawings.jsx",
         "files": {
           "src/learn/data/topics/numerical-methods-finite-differences-quadrature-root-finding.jsx": "589d4092534efc3b5c1c84318762366a7148822b4a87872f0e5a1a6519c8d9d3",
-          "src/learn/components/lesson-labs/NumericalReadingLesson.jsx": "bc3ce540aff39ff11000c465f579aa7684ccb8c3fb219e333240e3494d1b8100",
+          "src/learn/components/lesson-labs/NumericalReadingLesson.jsx": "f724e48ac796fd029fb8e830b420667c85672cdbbebcd464412cf960eff3c159",
           "src/learn/components/lesson-labs/NumericalReadingDrawings.jsx": "cab88a41756f7a5779b30c144148b92fb5f01afcc27eaf885abcbd8f3041ab7c",
           "src/learn/components/lesson-labs/NumericalRootDrawings.jsx": "bb06aea9e9c01ad35fcb62cda96c62f568bed5aca74fa17d643ed29e3cfb7304",
           "src/learn/components/lesson-labs/NumericalDifferenceDrawings.jsx": "564b09b726605e3b380a46e6bd3618344ed8784032449f75bbc7efa0b2de04ab",
@@ -19560,7 +19560,7 @@
         "completedAt": "2026-10-21T14:29:47.404471+00:00",
         "reviewedFiles": {
           "src/learn/data/topics/numerical-methods-finite-differences-quadrature-root-finding.jsx": "589d4092534efc3b5c1c84318762366a7148822b4a87872f0e5a1a6519c8d9d3",
-          "src/learn/components/lesson-labs/NumericalReadingLesson.jsx": "bc3ce540aff39ff11000c465f579aa7684ccb8c3fb219e333240e3494d1b8100",
+          "src/learn/components/lesson-labs/NumericalReadingLesson.jsx": "f724e48ac796fd029fb8e830b420667c85672cdbbebcd464412cf960eff3c159",
           "src/learn/components/lesson-labs/NumericalReadingDrawings.jsx": "cab88a41756f7a5779b30c144148b92fb5f01afcc27eaf885abcbd8f3041ab7c",
           "src/learn/components/lesson-labs/NumericalRootDrawings.jsx": "bb06aea9e9c01ad35fcb62cda96c62f568bed5aca74fa17d643ed29e3cfb7304",
           "src/learn/components/lesson-labs/NumericalDifferenceDrawings.jsx": "564b09b726605e3b380a46e6bd3618344ed8784032449f75bbc7efa0b2de04ab",
@@ -21792,7 +21792,7 @@
         "manuscript": "src/learn/data/topics/probability-distributions-bayes-theorem.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/ProbabilityDistributionsFlow.jsx",
         "files": {
-          "src/learn/data/topics/probability-distributions-bayes-theorem.jsx": "cfd82704c5c75e04332df17b24fcea56f75d60a8b26f51a046fe6c401e86ccf7",
+          "src/learn/data/topics/probability-distributions-bayes-theorem.jsx": "f6e4311f710b84fb56b1a8e273d584dfa1fa38f0303b1d10baf7933fc8ab98ae",
           "src/learn/components/lesson-labs/ProbabilityDistributionsLabs.jsx": "585368351fa090b8361046973c9825dff6e0c502f7dcae7a144221a41ccaa3fb",
           "src/learn/components/lesson-labs/ProbabilityDistributionsFlow.jsx": "584cfb868e41005d3c1e8c3a800dd919eb81cfa60c36624eb27ac8dc3075dc70",
           "src/learn/components/lesson-labs/probability-distributions-labs.css": "8d470c6fdbbec305a125ebfe3b2ea7aad7991bb2a93e9efa0841f00a1dbb9a0e",
@@ -21806,7 +21806,7 @@
         "status": "complete",
         "completedAt": "2026-10-19T18:07:17.031042+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/probability-distributions-bayes-theorem.jsx": "cfd82704c5c75e04332df17b24fcea56f75d60a8b26f51a046fe6c401e86ccf7",
+          "src/learn/data/topics/probability-distributions-bayes-theorem.jsx": "f6e4311f710b84fb56b1a8e273d584dfa1fa38f0303b1d10baf7933fc8ab98ae",
           "src/learn/components/lesson-labs/ProbabilityDistributionsLabs.jsx": "585368351fa090b8361046973c9825dff6e0c502f7dcae7a144221a41ccaa3fb",
           "src/learn/components/lesson-labs/ProbabilityDistributionsFlow.jsx": "584cfb868e41005d3c1e8c3a800dd919eb81cfa60c36624eb27ac8dc3075dc70",
           "src/learn/components/lesson-labs/probability-distributions-labs.css": "8d470c6fdbbec305a125ebfe3b2ea7aad7991bb2a93e9efa0841f00a1dbb9a0e",
@@ -25938,7 +25938,7 @@
         "manuscript": "src/learn/data/topics/real-analysis-sequences-modes-of-convergence.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/RealAnalysisFigures.jsx",
         "files": {
-          "src/learn/data/topics/real-analysis-sequences-modes-of-convergence.jsx": "99811e8a5774fe039c5f3c2fad11b61c5242a71a20319102f67f2b453c04406f",
+          "src/learn/data/topics/real-analysis-sequences-modes-of-convergence.jsx": "93b72e96d0539cb09b26edaa9de2c450208bef80c6a791192318caa0f68719f9",
           "src/learn/components/lesson-labs/RealAnalysisFigures.jsx": "00a343b72142129cb45cab2f17502d7fdf32d258e0dc6dc534f8840599ed7722",
           "src/learn/components/lesson-labs/RealAnalysisDrawings.jsx": "71aa632d9f2eb14470ee6834ca2333659ea711611dc8a7f33855d440c4595a8f",
           "src/learn/components/lesson-labs/RealAnalysisLabs.jsx": "4e23911dd8f3e7fcc3c577d634a6a7c5dcfefca22b3b76b2eb44cfea87bbf0a9",
@@ -25955,7 +25955,7 @@
         "status": "complete",
         "completedAt": "2026-10-21T22:37:42.739800+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/real-analysis-sequences-modes-of-convergence.jsx": "99811e8a5774fe039c5f3c2fad11b61c5242a71a20319102f67f2b453c04406f",
+          "src/learn/data/topics/real-analysis-sequences-modes-of-convergence.jsx": "93b72e96d0539cb09b26edaa9de2c450208bef80c6a791192318caa0f68719f9",
           "src/learn/components/lesson-labs/RealAnalysisFigures.jsx": "00a343b72142129cb45cab2f17502d7fdf32d258e0dc6dc534f8840599ed7722",
           "src/learn/components/lesson-labs/RealAnalysisDrawings.jsx": "71aa632d9f2eb14470ee6834ca2333659ea711611dc8a7f33855d440c4595a8f",
           "src/learn/components/lesson-labs/RealAnalysisLabs.jsx": "4e23911dd8f3e7fcc3c577d634a6a7c5dcfefca22b3b76b2eb44cfea87bbf0a9",
@@ -27700,7 +27700,7 @@
         "manuscript": "src/learn/data/topics/sampling-measurement-experimental-design.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/SamplingMeasurementDrawings.jsx",
         "files": {
-          "src/learn/data/topics/sampling-measurement-experimental-design.jsx": "d20cd8871c9696b607342efd150b48a5dfe072368ad12f64957d75d9029e8850",
+          "src/learn/data/topics/sampling-measurement-experimental-design.jsx": "ee152befc688cb3ac4808a235e1a173ba905220294d53b22f51a76631f6a3a0a",
           "src/learn/components/lesson-labs/SamplingMeasurementDrawings.jsx": "00926b457fb632da4ee8fe1a419641737359f576ba4357ac4405a98008c20b35",
           "src/learn/components/lesson-labs/SamplingMeasurementFigures.jsx": "e8f89d46b9cf24ab54257ffa1bb31bc8ae4b5f94ddc861d7533efcea7056a10c",
           "src/learn/components/lesson-labs/SamplingMeasurementDesignFigures.jsx": "6a98949435878d9aa5af0dc5ff6cb5e25c2d3e1cd6eb91ffcdbe5cfcacbff7f8",
@@ -27717,7 +27717,7 @@
         "status": "complete",
         "completedAt": "2026-10-21T17:13:48.718025+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/sampling-measurement-experimental-design.jsx": "d20cd8871c9696b607342efd150b48a5dfe072368ad12f64957d75d9029e8850",
+          "src/learn/data/topics/sampling-measurement-experimental-design.jsx": "ee152befc688cb3ac4808a235e1a173ba905220294d53b22f51a76631f6a3a0a",
           "src/learn/components/lesson-labs/SamplingMeasurementDrawings.jsx": "00926b457fb632da4ee8fe1a419641737359f576ba4357ac4405a98008c20b35",
           "src/learn/components/lesson-labs/SamplingMeasurementFigures.jsx": "e8f89d46b9cf24ab54257ffa1bb31bc8ae4b5f94ddc861d7533efcea7056a10c",
           "src/learn/components/lesson-labs/SamplingMeasurementDesignFigures.jsx": "6a98949435878d9aa5af0dc5ff6cb5e25c2d3e1cd6eb91ffcdbe5cfcacbff7f8",
@@ -32669,7 +32669,7 @@
         "manuscript": "src/learn/data/topics/trees-binary-search-trees.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/TreeLabs.jsx",
         "files": {
-          "src/learn/data/topics/trees-binary-search-trees.jsx": "7e205473e399422ae5e7573da040c68db6e75f343e3e37de8faac80e7d337ecd",
+          "src/learn/data/topics/trees-binary-search-trees.jsx": "f5727a60aca3bacf285b3b7112558c583759cbfe5273e89a6c262d176d437f5c",
           "src/learn/components/lesson-labs/TreeLabs.jsx": "710cb1406d467adf0b194bb64b460e083c21073febd29fd14902e689b34d5409",
           "src/learn/components/lesson-labs/tree-labs.css": "95dacd2b0d12e4971d49ebf9e0183843f004450895aa18a4599ac1ff9c6a5bfd",
           "src/learn/components/lesson-labs/ExpressionTreeFigure.jsx": "44ed67ddb4dfb056c9bd1596fa181059896c4d976db75a619f077f40aebb76ab",
@@ -32686,7 +32686,7 @@
         "status": "complete",
         "completedAt": "2026-11-27T17:15:50.887234+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/trees-binary-search-trees.jsx": "7e205473e399422ae5e7573da040c68db6e75f343e3e37de8faac80e7d337ecd",
+          "src/learn/data/topics/trees-binary-search-trees.jsx": "f5727a60aca3bacf285b3b7112558c583759cbfe5273e89a6c262d176d437f5c",
           "src/learn/components/lesson-labs/TreeLabs.jsx": "710cb1406d467adf0b194bb64b460e083c21073febd29fd14902e689b34d5409",
           "src/learn/components/lesson-labs/tree-labs.css": "95dacd2b0d12e4971d49ebf9e0183843f004450895aa18a4599ac1ff9c6a5bfd",
           "src/learn/components/lesson-labs/ExpressionTreeFigure.jsx": "44ed67ddb4dfb056c9bd1596fa181059896c4d976db75a619f077f40aebb76ab",
@@ -86942,7 +86942,7 @@
       "nextAction": "Independent closure ACCEPT in round 2 (22 Dec 2026): weight-average start corrected, networks seeded, comparison rerun and rewritten, lost TeX backslashes, noise-floor reading, SDXL fact and three drawings fixed; saved networks re-scored, practice and hashes verified."
     }
   },
-  "updatedAt": "2026-12-22T11:42:32.068314+00:00",
+  "updatedAt": "2026-12-22T12:18:52.070220+00:00",
   "artifactRetirement": {
     "date": "2026-10-10",
     "record": "docs/engineering/evidence/authoring-artifact-retirement-2026-10-10.json",

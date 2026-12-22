@@ -853,6 +853,6 @@ export default {
 
 <Prose>{"You are ready to continue when you can distinguish observation, intervention and a same-unit counterfactual; trace the graph condition behind a formula; calculate its observed factors; and state what remains unidentified or uncertain. Change the graph or the support pattern before treating a familiar output as mastery."}</Prose>
 
-<Prose>{"Bayesian Networks and Causal Graphical Models later develops broader graphical inference and causal-discovery machinery. The next mathematics topic, "}<a href={"/learn/path/full-curriculum/entropy-cross-entropy-kl-divergence?module=math-foundations"}>{"Entropy, Cross-Entropy and KL Divergence"}</a>{", studies information and predictive discrepancy. Those quantities can help model data, but predictive agreement alone does not decide between the observationally equivalent causal systems we constructed."}</Prose></section>
+<Prose>{"Bayesian Networks and Causal Graphical Models later develops broader graphical inference and causal-discovery machinery. The next mathematics topic, "}<a href={"/learn/path/full-curriculum/decision-theory-risk-cost-sensitive-decisions?module=math-foundations"}>{"Decision Theory, Risk & Cost-Sensitive Decisions"}</a>{", asks which action to take once the outcome probabilities under each action are known. An intervention estimate supplies those probabilities; predictive agreement alone does not decide between the observationally equivalent causal systems we constructed."}</Prose></section>
 </div>
 };

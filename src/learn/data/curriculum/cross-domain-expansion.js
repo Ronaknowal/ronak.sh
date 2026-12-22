@@ -96,7 +96,7 @@ const P = {
 };
 
 export const crossDomainSections = {
-  "math-foundations": [section("Bridges: Mathematical Language, Proof & Measurement", [
+  "math-foundations": [section("Mathematical Language, Proof & Measurement", [
     plan("Algebra, Functions, Exponentials & Logarithms", "foundation",
       "Read the mathematical language used in losses, probabilities and scaling before manipulating formulas.", [],
       ["Evaluate and compose functions with units", "Invert exponential relationships using logarithms"],
@@ -146,6 +146,9 @@ export const crossDomainSections = {
       ["sampling and assignment diagram", "Does collecting more biased observations fix the bias?", "Change inclusion probabilities separately from sample size"],
       ["Design a fair comparison of two teaching methods", "Units, assignment, outcome and threats to inference are explicit"],
       ["Random sampling and random assignment solve different problems", "Repeated measurements are not automatically independent subjects"], [S.probability], "core", "Separate causal claims from descriptive and predictive claims."),
+  ]),
+  // Not a foundation section: track-definitions.js places these topics after what they need.
+  section("Differential Equations & Transforms", [
     plan("Ordinary Differential Equations & Linear Systems", "intermediate",
       "Model how a state changes over time and connect differential equations to simulation and stability.", ["Single-Variable Calculus: Limits, Derivatives & Integrals", "Eigenvalues & Eigenvectors"],
       ["Translate a rate law into a state equation", "Compare equilibrium, stability and numerical trajectories"],

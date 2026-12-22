@@ -12,7 +12,7 @@ export default {
   readTime: '~65 min read + 3–4 hours practice',
   hasIntegratedGuide: true,
   content: () => <div className="lesson-pilot ordered-pattern-lesson">
-    <LessonIntro prerequisites="Python lists, loops, functions and dictionaries; the preceding Complexity & Recursion lesson’s invariants, logarithms and time/space distinctions. We explain each boundary convention locally. Heap sorting is an optional connection to the earlier Heaps lesson."
+    <LessonIntro prerequisites="Python lists, loops, functions and dictionaries; the Complexity & Recursion lesson’s invariants, logarithms and time/space distinctions. We explain each boundary convention locally. Heap sorting is an optional connection to the earlier Heaps lesson."
       sections={[
         ['1-order-lets-us-rule-out-work', 'Why order changes a search'],
         ['2-binary-search-finds-a-boundary', 'Search boundaries and duplicates'],
@@ -73,7 +73,7 @@ export default {
     <Prose>After each head choice, the output is a sorted prefix containing exactly the consumed records; its entries are no greater than either remaining head. At least one head advances each time, so merging runs of lengths a and b takes O(a+b) work. When one run empties, copy the other remainder. This is already a two-pointer algorithm, with an output position as well.</Prose>
     <Prose>To sort an arbitrary array, merge one-element runs into sorted runs of length two, then four, eight and so on. The drawing does this for eight records.</Prose>
     <MergeLevelsFigure />
-    <Prose>When n is not a power of two, the last run in a pass may be shorter. At most n records move per level and there are about log₂n levels, giving O(n log n) work. This is the bottom-up version below. A recursive version sorts halves first; its recurrence 2T(n/2)+Θ(n) is the level accounting from the preceding topic. A single linear-size buffer supplies workspace; it does not become n log n live storage.</Prose>
+    <Prose>When n is not a power of two, the last run in a pass may be shorter. At most n records move per level and there are about log₂n levels, giving O(n log n) work. This is the bottom-up version below. A recursive version sorts halves first; its recurrence 2T(n/2)+Θ(n) is the level accounting from the Complexity & Recursion lesson. A single linear-size buffer supplies workspace; it does not become n log n live storage.</Prose>
     <RunnableExample example={orderedPatternExamples.stableSorting}><Prose>The merge buffer becomes the next pass’s source by swapping the two list references. Every destination slot is written before that pass finishes. The two algorithms agree with Python’s stable sort on keyed records; this checks both ordering and identities. The code calls the key function repeatedly, so include its cost for expensive keys or precompute them.</Prose></RunnableExample>
     <H3>Partition first: a different divide-and-conquer choice</H3>
     <Prose>Quicksort starts with a pivot value and groups records relative to it, then sorts the smaller and larger groups. It does not require the two groups to be sorted before partitioning. A three-way partition is helpful when many values equal the pivot: keep regions <Code>[low,less)</Code> smaller, <Code>[less,scan)</Code> equal, <Code>[scan,greater)</Code> unknown, and <Code>[greater,high)</Code> larger. These four adjacent regions cover the active range without overlaps. The drawing shows one step with pivot 4, partway through the array [1,4,4,6,2,4,1].</Prose>

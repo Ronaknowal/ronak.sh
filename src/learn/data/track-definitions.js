@@ -1832,6 +1832,7 @@ const baseTrackDefinitions = [
         topics: [
           { title: "Arrays, Strings & Hash Maps", level: "foundation" },
           { title: "Linked Lists, Stacks & Queues", level: "foundation" },
+          { title: "Complexity Analysis & Recursion", level: "foundation" },
           { title: "Trees & Binary Search Trees", level: "foundation" },
           { title: "Heaps, Priority Queues & Tries", level: "intermediate" },
           { title: "Graphs: Representations, BFS & DFS", level: "intermediate" },
@@ -1841,7 +1842,6 @@ const baseTrackDefinitions = [
       {
         name: "Algorithmic Patterns",
         topics: [
-          { title: "Complexity Analysis & Recursion", level: "foundation" },
           { title: "Binary Search, Sorting & Two-Pointer Patterns", level: "foundation" },
           { title: "Backtracking & Divide-and-Conquer", level: "intermediate" },
           { title: "Greedy Algorithms & Exchange Arguments", level: "intermediate" },
@@ -1958,6 +1958,38 @@ const prerequisiteOverrides = {
   ...(neuralExpansion.neuralPrerequisites || {}),
   'Linked Lists, Stacks & Queues': ['Arrays, Strings & Hash Maps', 'Object-Oriented Programming in Python'],
 };
+// Added topics and sections that belong next to an existing lesson, so that no lesson
+// comes before its own prerequisite. Each topic entry is [topic, the topic it follows];
+// each section entry is [section, the section it precedes].
+const readerPlacements = {
+  "math-foundations": {
+    topics: [
+      ["Real Analysis, Sequences & Modes of Convergence", "Exponential Families & Sufficient Statistics"],
+      ["Decision Theory, Risk & Cost-Sensitive Decisions", "Causal Inference & Do-Calculus"],
+      ["Conditioning, Stability & Numerical Analysis", "Numerical Methods (Finite Differences, Quadrature, Root Finding)"],
+    ],
+    sections: [["Differential Equations & Transforms", "Stochastic Processes & Dynamical Systems"]],
+  },
+};
+const titleOf = (topic) => typeof topic === "string" ? topic : topic.title;
+function placeForReader(sections, placements) {
+  if (!placements) return sections;
+  const result = sections.map((section) => ({ ...section, topics: [...section.topics] }));
+  for (const [title, after] of placements.topics) {
+    const from = result.find((section) => section.topics.some((topic) => titleOf(topic) === title));
+    const to = result.find((section) => section.topics.some((topic) => titleOf(topic) === after));
+    if (!from || !to) throw new Error(`Cannot place "${title}" after "${after}"`);
+    const [moved] = from.topics.splice(from.topics.findIndex((topic) => titleOf(topic) === title), 1);
+    to.topics.splice(to.topics.findIndex((topic) => titleOf(topic) === after) + 1, 0, moved);
+  }
+  for (const [name, before] of placements.sections) {
+    const index = result.findIndex((section) => section.name === name);
+    if (index < 0 || !result.some((section) => section.name === before)) throw new Error(`Cannot place section "${name}" before "${before}"`);
+    const [moved] = result.splice(index, 1);
+    result.splice(result.findIndex((section) => section.name === before), 0, moved);
+  }
+  return result;
+}
 const maintainedTrackDefinitions = baseTrackDefinitions.map((track) => {
   const additions = expansionSections[track.id] || [];
   const foundations = additions.filter((section) => section.topics.every((topic) => topic.level === "foundation"));
@@ -1972,6 +2004,7 @@ const maintainedTrackDefinitions = baseTrackDefinitions.map((track) => {
       topics: [section.topics[0], ...interfaces.topics, ...section.topics.slice(1)],
     } : section), ...branches];
   }
+  sections = placeForReader(sections, readerPlacements[track.id]);
   return {
     ...track,
     ...(track.id === "hardware-systems" ? { title: "GPU Engineering, CUDA & Large-Scale Systems", description: "Architecture, C/C++, correct kernels, profiling, compilers, distributed systems, portability and GPU engineering practice" } : {}),

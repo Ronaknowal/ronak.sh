@@ -13,7 +13,7 @@ export default {
   readTime: "~60 min read + 2–3 hours practice",
   hasIntegratedGuide: true,
   content: () => <div className="lesson-pilot tree-lesson">
-    <LessonIntro prerequisites="Python functions, classes and references; the preceding stack/queue lesson. A short recursion and cost-model bridge is included below; the later Complexity Analysis & Recursion topic develops it further."
+    <LessonIntro prerequisites="Python functions, classes and references; the stack/queue lesson and the preceding Complexity Analysis & Recursion lesson. A short recursion and cost-model recap is included below."
       sections={[["1-when-one-next-reference-is-not-enough","Read a tree"],["2-search-by-ruling-out-a-whole-subtree","Search and insert"],["3-follow-calls-without-losing-your-place","Recursion and traversals"],["4-delete-a-key-keep-the-other-relationships","Deletion"],["5-the-rule-comes-from-every-ancestor","Validation and ordered queries"],["6-what-height-costs-and-how-balance-helps","Height and balance"],["7-use-the-shape-to-compute-an-answer","Applications and deeper patterns"],["8-practise-explain-and-transfer","Independent practice"],["guided-dsa-practice","Guided LeetCode practice"]]}>
       Organize branching relationships, keep a changing set of keys in order, and explain what happens to every reference during a search or edit. Then use the same shape for expression evaluation and computations that combine answers from subtrees. Work through the first six sections before choosing a deeper branch.
     </LessonIntro>
