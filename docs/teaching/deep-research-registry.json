@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-12-17",
+  "updatedOn": "2026-12-22",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -1215,6 +1215,76 @@
       "completedOn": "2026-12-17",
       "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/mode-collapse-training-stability/review.md"
+    },
+    "denoising-diffusion-probabilistic-models-ddpm": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/denoising-diffusion-probabilistic-models-ddpm/research.md",
+      "completedOn": "2026-12-18",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/denoising-diffusion-probabilistic-models-ddpm/review.md"
+    },
+    "diffusion-forward-reverse-processes-ddim-sampling": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/diffusion-forward-reverse-processes-ddim-sampling/research.md",
+      "completedOn": "2026-12-18",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/diffusion-forward-reverse-processes-ddim-sampling/review.md"
+    },
+    "score-based-models-sdes": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/score-based-models-sdes/research.md",
+      "completedOn": "2026-12-18",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/score-based-models-sdes/review.md"
+    },
+    "vae-elbo": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/vae-elbo/research.md",
+      "completedOn": "2026-12-18",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/vae-elbo/review.md"
+    },
+    "classifier-free-guidance-cfg": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/classifier-free-guidance-cfg/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/classifier-free-guidance-cfg/review.md"
+    },
+    "vq-vae-discrete-latent-spaces": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/vq-vae-discrete-latent-spaces/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/vq-vae-discrete-latent-spaces/review.md"
+    },
+    "rectified-flow-flow-matching": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/rectified-flow-flow-matching/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/rectified-flow-flow-matching/review.md"
+    },
+    "consistency-models-distillation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/consistency-models-distillation/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/consistency-models-distillation/review.md"
+    },
+    "hierarchical-conditional-vaes": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/hierarchical-conditional-vaes/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/hierarchical-conditional-vaes/review.md"
+    },
+    "latent-diffusion-stable-diffusion": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/latent-diffusion-stable-diffusion/research.md",
+      "completedOn": "2026-12-22",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/latent-diffusion-stable-diffusion/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

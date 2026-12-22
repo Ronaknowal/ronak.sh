@@ -1,0 +1,18 @@
+1. KL( N(m1, s1^2) || N(m2, s2^2) ) = log(s2/s1) + (s1^2 + (m1 - m2)^2) / (2 s2^2) - 1/2
+   q              prior            closed form   1e6 draws   torch
+   N(1.2, 0.3^2)   N(0.0, 1.0^2)       1.4690      1.4687     1.4690
+   N(1.2, 0.3^2)   N(1.0, 0.5^2)       0.2708      0.2717     0.2708
+   N(1.2, 0.3^2)   N(1.2, 0.3^2)       0.0000      0.0000     0.0000
+
+2. Precision-weighted merge (ladder VAE): prior from the layer above, estimate from the data below
+   precisions: estimate 1/0.3^2 = 11.111, prior 1/0.6^2 = 2.778, sum 13.889
+   merged q = N(-0.1600, 0.2683^2): mean pulled 20.0% of the way from the estimate to the prior
+   product of the two densities on a grid: mean -0.1600, sd 0.2683
+   KL(merged q || prior) = 1.6847;  KL(estimate alone || prior) = 2.3181
+
+3. Residual posterior (NVAE): q = N(mu_p + dmu, (s_p * dsig)^2)
+   KL = (dmu^2 / s_p^2 + dsig^2 - log dsig^2 - 1) / 2, whatever mu_p is
+   mu_p   0.0  s_p 1.00  dmu 0.500  dsig 0.8:  residual form 0.1681   general form 0.1681
+   mu_p   3.0  s_p 1.00  dmu 0.500  dsig 0.8:  residual form 0.1681   general form 0.1681
+   mu_p   3.0  s_p 0.25  dmu 0.500  dsig 0.8:  residual form 2.0431   general form 2.0431
+   mu_p  -2.0  s_p 0.25  dmu 0.125  dsig 0.8:  residual form 0.1681   general form 0.1681

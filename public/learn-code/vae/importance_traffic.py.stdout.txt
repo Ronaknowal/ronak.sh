@@ -1,0 +1,15 @@
+grid integral: p(60) = 0.001600 per minute, log p(60) = -6.438
+
+200 repeats of each estimate; 'mean log' averages log(estimate) over the repeats
+draws from   K     mean estimate   relative spread   mean log
+prior        1   0.002395          11.947        -114.122
+prior       10   0.001366           2.568         -32.485
+prior      100   0.001554           0.846          -7.632
+prior     1000   0.001589           0.287          -6.489
+q(z)         1   0.001611           0.817          -7.478
+q(z)        10   0.001547           0.262          -6.510
+q(z)       100   0.001609           0.084          -6.435
+q(z)      1000   0.001600           0.025          -6.438
+
+q(z) = N(2.2, 0.25^2): weights of all 200,000 draws, largest / mean = 2.39
+mean of log w over all draws = -7.738   (a single draw's average log weight)

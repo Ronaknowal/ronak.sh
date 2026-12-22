@@ -1,0 +1,18 @@
+digit classifier (logistic regression on pixels): test accuracy 0.978
+
+1-2. 100 samples asked for each digit, decoded means
+model                     yardstick   named as asked   off the data   codes in holes
+VAE                       0.1657       (cannot ask)       0.100          see the lesson's VAE audit
+   the 1,000 samples are named as digits 0-9: [129, 116, 63, 85, 95, 155, 80, 135, 68, 74]
+CVAE, N(0, I) prior       0.1447        0.997           0.106          0.191
+   named as asked, digits 0-9: [0.99, 1.0, 0.99, 1.0, 1.0, 1.0, 0.99, 1.0, 1.0, 1.0]
+   codes in holes, digits 0-9: [0.2, 0.32, 0.22, 0.2, 0.18, 0.09, 0.11, 0.14, 0.15, 0.3]
+CVAE, learned p(z | y)    0.1375        0.991           0.141          0.192
+   named as asked, digits 0-9: [1.0, 1.0, 0.99, 0.99, 1.0, 0.96, 1.0, 1.0, 0.98, 0.99]
+   codes in holes, digits 0-9: [0.07, 0.35, 0.18, 0.2, 0.16, 0.19, 0.08, 0.2, 0.2, 0.29]
+
+3. Importance-weighted estimates with K = 1,000 draws, nats per test image
+  VAE                      log p(x) >=  13.57
+  CVAE, N(0, I) prior      log p(x | y) >=  25.49   log p(x) >=  23.56   digit named by Bayes' rule: 0.974 of test images
+  CVAE, learned p(z | y)   log p(x | y) >=  26.99   log p(x) >=  25.05   digit named by Bayes' rule: 0.978 of test images
+saved cvae-audit.json

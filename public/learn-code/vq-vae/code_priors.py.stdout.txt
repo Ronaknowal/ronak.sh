@@ -1,0 +1,32 @@
+validation code cost, nats per image, for each pseudo-count alpha
+alpha          0.01    0.03     0.1     0.3       1       3
+per quarter  10.374  10.374  10.373  10.373  10.371  10.369
+chain        10.058   9.983   9.909   9.858   9.853   9.953
+chosen: alpha = 3 per quarter, 1 for the chain
+network: 4 x 16 one-hot inputs -> 48 tanh -> 4 x 16 scores, 6,256 weights, best validation cost at step 300
+
+decoder noise fitted on the training images: s_x = 0.1453
+test images: log p(x | z_q) = 28.72 nats per image on average
+
+prior        train cost   test cost (nats)   test cost (bits)   bound on log p(x), test
+uniform        11.090       11.090            16.000             17.63
+per quarter    10.297       10.303            14.864             18.41
+chain           9.530        9.830            14.182             18.89
+network         8.616        9.005            12.992             19.71
+
+difference in test cost between neighbouring priors, nats per image, with its standard error over the test images
+  uniform - per quarter: 0.788 +- 0.055
+  per quarter - chain: 0.473 +- 0.073
+  chain - network: 0.825 +- 0.068
+
+off the data: farther from every training image than 95% of decoded test images (RMS distance 0.1670)
+distinct codes among the 1257 training images: 991
+held-out baseline, val: 96 of 269 images (0.357) have exactly the code of a training image
+held-out baseline, test: 103 of 271 images (0.380) have exactly the code of a training image; off the data among them 0.000, among the rest 0.083
+prior        off the data   copies of a training code   off: copies / the rest   distinct codes   digits 0-9 among on-data images
+uniform         0.641          0.011                    0.091 / 0.647             992          [21, 31, 14, 51, 25, 44, 29, 23, 68, 53]
+per quarter     0.370          0.043                    0.023 / 0.386             979          [38, 50, 33, 94, 40, 55, 71, 55, 112, 82]
+chain           0.337          0.106                    0.038 / 0.372             954          [62, 71, 33, 86, 46, 69, 72, 62, 107, 55]
+network         0.153          0.300                    0.007 / 0.216             838          [94, 97, 57, 116, 69, 68, 116, 87, 79, 64]
+
+wrote code-priors.json

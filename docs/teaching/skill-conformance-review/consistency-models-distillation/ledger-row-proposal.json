@@ -1,0 +1,42 @@
+{
+  "topicId": "consistency-models-distillation",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/consistency-models-distillation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T09:29:20.465373+00:00",
+      "manuscript": "src/learn/data/topics/consistency.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/consistency-reading-flow/CmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/consistency.jsx": "68035ddefe8868883204f951faaa470d102f1c1045b59e4e5f9f047d1896e57d",
+        "src/learn/components/lesson-labs/consistency-reading-flow/CmShared.jsx": "a2593194b3985ce4e7d31887e2750b41d7365a5346c01976546c5c9082f87492",
+        "src/learn/components/lesson-labs/consistency-reading-flow/CmFigures.jsx": "541441472586a47757d4bfae4ffb0638769798d9d421ff4bb765bdb6e904ad8c",
+        "src/learn/components/lesson-labs/consistency-reading-flow/CmLabs.jsx": "3c14cec3008c176d5278ddbbcf5b60426be1455548fc3b02d8655e5247b9c2a2",
+        "src/learn/components/lesson-labs/consistency-reading-flow/consistency-reader.css": "1c73eabba25e0ddcd6698417c9c5c83cd0e6ab1d876d6f978c7905f54a011c27",
+        "src/learn/data/consistency-models.js": "0f94b01aa7b09024f0d50896c4fd771d0193606fa9084045cbf3271a586e4d42",
+        "public/learn-code/consistency/README.md": "16895e4996dece3452edfa04e17f6fc840d88c4c1989bfeec23667a642992240",
+        "public/learn-code/consistency/cd-1d-students.json": "bba47e15e43012077734ac3bfea00ccc9291ab2704cd2a0738dcf31a2098c1f2",
+        "public/learn-code/consistency/cd-2d-samples.json": "9d7221cb940dab6406d04ca63c29a115a0a30141d260af4b8bbd4db926c153d0",
+        "public/learn-code/consistency/cd-digits.json": "b59c5e79ed1b3eefa6cde55d9614b9fab6f56b300a89f569e1b71fb11492af55",
+        "public/learn-code/consistency/cd_1d.py": "258268629e8f623537284c32f5bd75f5c0f6ee25e9fd8bec94827abd39eeac5f",
+        "public/learn-code/consistency/cd_2d.py": "9a297c61bed7b2547005e00e80500dcee264aae99425f5b453cb4f78cf98a274",
+        "public/learn-code/consistency/cd_digits.py": "0245b2f7f3525941055b0c043a9613372df725d3b50e48c28cc2eb88269e35ff",
+        "public/learn-code/consistency/cm_core.py": "b3f81542c692048802ccabe241252ba9a823f41680c74ee5e5729c4084a3d2b0",
+        "public/learn-code/consistency/data-provenance.md": "a4265df6f49e38221d11d7b708b5b340739d8efe5b2378d361643988f8790ce3",
+        "public/learn-code/consistency/ddim_core.py": "07c11f03798b0aab948a56cab57d3aaec41993380c7e805eb532bb280b50526b",
+        "public/learn-code/consistency/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/consistency/diffusers_bridge.py": "8c03dcbd9871be23e1dd4cf5b48bfde06542df75c759cc42ba0ca44270cba084",
+        "public/learn-code/consistency/distill_1d.py": "be46e77138bc2fb7a52afc525966642fe316bc6b4859aaa9ce291a5a0c1b946a",
+        "public/learn-code/consistency/exact_map_1d.py": "08075729f67297d5dd8727b21a8ca39299f2a9b9dc22da5fc37d4d7d7aed34f4",
+        "public/learn-code/consistency/ideal_students_1d.py": "31282f5963ea122d354588d6a9c7f9f915e9c023daa6308de70bd31682d91d91",
+        "public/learn-code/consistency/two_bumps.py": "db530bc05534aab537af5271e5cc9aeaded0fe6ad99179dd91b0b1c4495c944d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the new lesson (review.md author record), then close implementation."
+  }
+}

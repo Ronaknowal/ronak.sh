@@ -1,0 +1,41 @@
+{
+  "topicId": "diffusion-forward-reverse-processes-ddim-sampling",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/diffusion-forward-reverse-processes-ddim-sampling/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-18T02:11:30.323145+00:00",
+      "manuscript": "src/learn/data/topics/ddim.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ddim-reading-flow/DiFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ddim.jsx": "6e884534856d46c8d5fbb9367d8e17ac422bd12f91dc3d05a89f3fccea63b113",
+        "src/learn/components/lesson-labs/ddim-reading-flow/DiFigures.jsx": "7588d84bcbe2e220ea923743d3ce2d885fa838f18cd343a9780acbfea2f62c8a",
+        "src/learn/components/lesson-labs/ddim-reading-flow/DiLabs.jsx": "c6478d21d325f6a08ac03be0ccd31490f08f797f703b68458e7ec61bc4521b38",
+        "src/learn/components/lesson-labs/ddim-reading-flow/DiShared.jsx": "ab6d7877420fd7dad7b302dd8fd34b75016cef1c2b3e5797ddf7cc715364e5c5",
+        "src/learn/components/lesson-labs/ddim-reading-flow/ddim-reader.css": "fad3c6f1cdd6fc276386d5b543c0c90e75bbfe09ee10e52edcf2c990a2631e88",
+        "src/learn/data/ddim-models.js": "d3f7152733694d379f167a348e5391f6c26e80fd5f54728a51c1591a0cd548e8",
+        "src/learn/data/ddpm-models.js": "457a7df53172025c57438af4b2839622aaefe7f9e1f5329d01e955c2d0e658d9",
+        "public/learn-code/ddim/README.md": "6acb7eb4bbde1fbec3ddfd21137e6de7db747d59e2600908c9e0fa1e20425bdb",
+        "public/learn-code/ddim/data-provenance.md": "83fd9a836c0e5637f7721129ab7f34131406d504d421bcd8737a833f80801287",
+        "public/learn-code/ddim/ddim-2d-runs.json": "7cce28a4e7a9d727423065fea043ed88b56929fc9e67a8c501a524f21d1cf59a",
+        "public/learn-code/ddim/ddim-digits.json": "b5eba2498fe67be94df339f812587cfbe936fe6db8e104b55ae589e53c1bacc0",
+        "public/learn-code/ddim/ddim_1d.py": "c76c43979b803858b383f4be6cf653148c98135ed83597ff4f14d9d1d64756e5",
+        "public/learn-code/ddim/ddim_2d.py": "9c504e5695bfa3c2c65aa38d7923cf5a7f75edfd91a4659a10b55a5eebdef228",
+        "public/learn-code/ddim/ddim_bridge.py": "40e7fc5c06b1b7dd58199767da23097300bfa542677e18f2ac03a47002241d75",
+        "public/learn-code/ddim/ddim_core.py": "07c11f03798b0aab948a56cab57d3aaec41993380c7e805eb532bb280b50526b",
+        "public/learn-code/ddim/ddim_digits.py": "e3138ee9848fb6ad0aaa53282b8cc36499f99bc808109f446e1169cddcafc3bb",
+        "public/learn-code/ddim/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/ddim/forward_family.py": "821477c0b9fada49afa0fe9fc401e2b76cb205406c7bbefe0985022d44980050",
+        "public/learn-code/ddim/hand_step.py": "6f3494acf1cf112161b9f6a66e0dc8f20af4152eec9af960662ab7620c64b5d5",
+        "public/learn-code/ddim/mixture_1d.py": "b08480b6de55d1997fa0b7edc866e8114828bf9480600146f9cc66be2aebec0a",
+        "public/learn-code/ddim/ode_view.py": "e2bf67a44e4aec53cb415d35d5580c29daed01fbb161072351e01f4b90703c4a"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2: check the round-1 corrections listed in review.md, then close implementation."
+  }
+}

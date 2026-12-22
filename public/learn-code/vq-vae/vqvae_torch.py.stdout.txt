@@ -1,0 +1,18 @@
+one state, 8 images, NumPy against PyTorch
+  loss  NumPy 11.5954403067   PyTorch 11.5954403067
+  encoder W1 largest gradient difference 1.4e-17
+  encoder W2 largest gradient difference 5.6e-17
+  decoder V1 largest gradient difference 3.5e-18
+  codebook   largest gradient difference 8.3e-17
+
+run                    bits   test pixel error   rows used   perplexity
+K=4                      8.0   0.0321              4 of 4      3.92
+K=16                    16.0   0.0237             16 of 16    15.66
+K=64                    24.0   0.0198             64 of 64    60.98
+K=256                   32.0   0.0179            256 of 256  224.26
+far start               24.0   0.0199             53 of 64    46.83
+far start + restarts    24.0   0.0206             64 of 64    61.31
+far start + EMA         24.0   0.0210             41 of 64    39.28
+grid 5 x 5              18.6   0.0215             25 of 25    23.29
+
+wrote vq-models.json

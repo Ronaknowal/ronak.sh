@@ -1,0 +1,55 @@
+{
+  "topicId": "vae-elbo",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/vae-elbo/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-18T03:05:16.617355+00:00",
+      "manuscript": "src/learn/data/topics/vae-elbo.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/vae-reading-flow/VaeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/vae-elbo.jsx": "19c6c78fc555c8f9872a9eaa3324c4fb3eb57921e77e661c927f136cc4776ecd",
+        "src/learn/components/lesson-labs/vae-reading-flow/VaeShared.jsx": "ece2a645eedec6b091f1e2fcb8e28ab1fb1b640351308a3cd1fcefb94177c168",
+        "src/learn/components/lesson-labs/vae-reading-flow/VaeModel.jsx": "386bfd7881052a30f7afb30a2e247e682b1cab679b54bcc503533a12ecda1a7f",
+        "src/learn/components/lesson-labs/vae-reading-flow/VaeFigures.jsx": "ad2803bf00485f0758c256f04974311c91213dfb0bf948d791c35b27002d1229",
+        "src/learn/components/lesson-labs/vae-reading-flow/VaeLabs.jsx": "e6d338fdc1204065670472c7afbe27b40c5fd4da5a4f5890bbfd91fabb8f9c41",
+        "src/learn/components/lesson-labs/vae-reading-flow/vae-reader.css": "8156bf83e342757b3ccd4d338f23fe4ad54f9738e7b1bdc99fb507ca534e963d",
+        "src/learn/data/vae-models.js": "87256dceb89cfbaba031260ffd25de11a695e088783188b72a1cd78c7744da7d",
+        "public/learn-code/vae/README.md": "51da5d5fc419038268675c35c644ea6f3a318c7a45eb30a555e1c1c6cb4bc8fd",
+        "public/learn-code/vae/amortised.json": "00145eb5b75eab3555bedd24037ef1785938e15d9b194ae8e1f7b82c9a8d1215",
+        "public/learn-code/vae/amortised_encoder.py": "e87b43cbe3fafd3273c8ffd4dba00b3d9ca29c2c439f73a5a12acf1fa6a9175d",
+        "public/learn-code/vae/amortised_encoder.py.stdout.txt": "9bae7b8cd53b2407ff5594c46d8c0983161b9579d4e867b2a7eabce9e42a0927",
+        "public/learn-code/vae/data-provenance.md": "d49e73963e98190b78c11ebcee51024894fa64a5f2a0f330a5314676b255c93d",
+        "public/learn-code/vae/digits-models.json": "3b13a3bb4c40d8d8d113fcfb78e6d232b90e9e69a95046b501ebe947f279ac10",
+        "public/learn-code/vae/elbo_two_ways.py": "00448c96c3143c870268046e45827266e0e8a5460cad1a41358ba9c49e6c227c",
+        "public/learn-code/vae/elbo_two_ways.py.stdout.txt": "0d48834836ae27907cbc34b5f164032b425f879c84011aee93ac3bc6ebee2594",
+        "public/learn-code/vae/gaussian_kl.py": "fde643cb0030148c8ce474c91832bbe255d1ccc9d1102e6c5f337b65539924ef",
+        "public/learn-code/vae/gaussian_kl.py.stdout.txt": "f88c0243e81815e691495c918f786a7c823da853a1244fd910afc4a0ea51eae0",
+        "public/learn-code/vae/gradient_estimators.py": "17a20338edaa1973e07f54f1cf7dc24f9d9189e2789e38bcb26a55ca48019be8",
+        "public/learn-code/vae/gradient_estimators.py.stdout.txt": "2b251790d3da1bffac99bd483f86ac3a13988df8bace327466bd2c9fdca58bd7",
+        "public/learn-code/vae/importance_traffic.py": "32986381c9afebafa948d8a65da6f950159358ccac99c1ca02af496baf3ab738",
+        "public/learn-code/vae/importance_traffic.py.stdout.txt": "4814273d745cdabdedbb835aced3d3a198f7d2e8591eee3aa87ac3fb2861457d",
+        "public/learn-code/vae/iwae.json": "f4daf0570b075fc110173644f930a953f014b66726fdc31e1022d9ac1ce6d84b",
+        "public/learn-code/vae/iwae_estimate.py": "65308c6b5e353434a88fa1f8d53cad13d6bd76ca968cfc7895e9ee4b2849107c",
+        "public/learn-code/vae/iwae_estimate.py.stdout.txt": "3bf19472b67cbd8d8a3ab0e9e952f959a34f47390219067dd977be193b41d56a",
+        "public/learn-code/vae/prior-audit.json": "4b7fd5c18a1bf93ab5d210caa0f785f7e31f204a68a97673e4dffce8178b11a5",
+        "public/learn-code/vae/prior_audit.py": "26ccb17b249c440995a80f23dd584db53a0e9486598bb016ca9fb97a90baa7fb",
+        "public/learn-code/vae/prior_audit.py.stdout.txt": "ee3acf6bcf3270c98d5c37d0103ab646031706e09152ee05b7c231fef373119f",
+        "public/learn-code/vae/ring-models.json": "ddcda52901ba1810657c0a67f453ee0c02998611f6d9e3616326966f47ce691c",
+        "public/learn-code/vae/vae_common.py": "a0bb915b61aa2e40c11e4978943c5f6a92c5df9b040acf86d8834970fc6b0419",
+        "public/learn-code/vae/vae_digits.py": "d7ea6973547c34d951c997dd91703a4ae5081189e0b75655228f4550e2172c41",
+        "public/learn-code/vae/vae_digits.py.stdout.txt": "3a3c76ab691a219dc27112619a8da2a12cceb8b6227c306994d426e06f0e5a5e",
+        "public/learn-code/vae/vae_numpy.py": "cddb8023f59dfc551d5ea6bc0d155384c48a3114f31b3a2f9a45509674d07310",
+        "public/learn-code/vae/vae_numpy.py.stdout.txt": "01fd5ff6f50077dfa1ea809adf02ab90149b60ea8696c8cc9f8085bf4fe5ef8b",
+        "public/learn-code/vae/vae_torch.py": "28b2d529df44c85c2ae619055bcb095854617ead5d878610fdaed39892bff655",
+        "public/learn-code/vae/vae_torch.py.stdout.txt": "73d0776c41c84c60c554cbea984f1634d572246797d0b74212609154a2a3693f"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

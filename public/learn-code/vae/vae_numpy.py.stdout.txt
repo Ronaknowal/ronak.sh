@@ -1,0 +1,4 @@
+gradient check on one decoder weight: analytic 3.070148e+00, finite difference 3.070148e+00
+after training: test reconstruction term 0.430, KL 2.386, s_x = 0.233
+test points, mean over 200:  ELBO -1.985   IWAE K=10 -1.874   K=1000 -1.842   exact log p(x) -1.834
+encoder: means from -2.69 to 2.37, spreads from 0.039 to 0.607

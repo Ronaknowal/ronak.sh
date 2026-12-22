@@ -1,0 +1,15 @@
+gl390-32 vq-line-lab states 2547 minFont 14.8 issueKinds 0
+gl390-32 vq-codebook-lab states 73 minFont 14.8 issueKinds 0
+gl390-32 vq-prior-lab states 25 minFont 99 issueKinds 0
+gl390-32 vq-own-code-lab states 65 minFont 14.8 issueKinds 0
+errors 0 []
+gl768-32 vq-line-lab states 2547 minFont 28.8 issueKinds 0
+gl768-32 vq-codebook-lab states 73 minFont 28.8 issueKinds 0
+gl768-32 vq-prior-lab states 25 minFont 99 issueKinds 0
+gl768-32 vq-own-code-lab states 65 minFont 28.8 issueKinds 0
+errors 0 []
+gl1280-16 vq-line-lab states 2547 minFont 14.4 issueKinds 0
+gl1280-16 vq-codebook-lab states 73 minFont 14.4 issueKinds 0
+gl1280-16 vq-prior-lab states 25 minFont 99 issueKinds 0
+gl1280-16 vq-own-code-lab states 65 minFont 14.4 issueKinds 0
+errors 0 []

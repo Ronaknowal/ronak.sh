@@ -1,0 +1,18 @@
+images: train 1257, validation 269, test 271
+
+ELBO (beta = 1 bound) in nats per image; reconstruction averaged over 50 draws
+  beta     train   validation    test
+  0.25     13.62       9.01       8.14
+  1.00     16.70      11.56       9.09
+  4.00     13.53      11.09      10.81
+  8.00     -2.04      -2.46      -2.49
+ 16.00     -7.12      -7.42      -7.49
+
+test images: the two terms, and what the code does
+  beta   reconstruction    KL    KL code 1  KL code 2   active   s_x    pixel error of mean   kept step
+  0.25        15.86      7.72      3.90       3.82     2 of 2  0.174     0.0351         11500
+  1.00        14.50      5.41      2.77       2.65     2 of 2  0.172     0.0358         19000
+  4.00        14.03      3.23      1.75       1.48     2 of 2  0.186     0.0337         26000
+  8.00        -1.80      0.69      0.39       0.30     2 of 2  0.248     0.0533         22000
+ 16.00        -7.49      0.00      0.00       0.00     0 of 2  0.270     0.0740         22000
+saved digits-models.json

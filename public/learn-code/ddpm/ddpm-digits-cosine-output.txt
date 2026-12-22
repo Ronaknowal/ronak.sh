@@ -1,0 +1,16 @@
+images: 1797 (1797 distinct), train 1500, test 297
+step 10000: mean L_simple over the last 10000 steps 0.2321
+step 20000: mean L_simple over the last 10000 steps 0.1977
+step 30000: mean L_simple over the last 10000 steps 0.1844
+step 40000: mean L_simple over the last 10000 steps 0.1774
+
+classifier trained on the training images: test accuracy 0.980
+test images      classifier sure (p > 0.9) for 0.811; nearest training image: median 0.255, smallest 0.124
+                 counts by digit 0-9: [33, 34, 42, 22, 35, 24, 28, 24, 25, 30]
+500 samples      classifier sure (p > 0.9) for 0.684; nearest training image: median 0.368, smallest 0.178
+                 counts by digit 0-9: [49, 139, 28, 52, 32, 21, 47, 62, 35, 35]
+                 pixel range -322.51 to 483.51
+x_0 clipped      classifier sure (p > 0.9) for 0.518; nearest training image: median 0.308, smallest 0.153
+                 counts by digit 0-9: [36, 38, 35, 64, 48, 45, 53, 55, 67, 59]
+                 pixel range -1.00 to 1.00
+saved digits-samples.json

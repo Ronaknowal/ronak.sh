@@ -1,0 +1,3 @@
+loss: PyTorch 95.9599459975  NumPy 95.9599459975
+largest gradient difference over all weights: 2.8e-14
+IWAE k=5 trained: ELBO -5.492 L1000 -1.657 exact -1.655

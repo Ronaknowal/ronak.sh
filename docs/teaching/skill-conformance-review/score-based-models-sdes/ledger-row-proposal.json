@@ -1,0 +1,40 @@
+{
+  "topicId": "score-based-models-sdes",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/score-based-models-sdes/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-18T01:49:01.190290+00:00",
+      "manuscript": "src/learn/data/topics/score-sde.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/score-sde-reading-flow/ScFigures.jsx",
+      "files": {
+        "src/learn/data/topics/score-sde.jsx": "921dc5b7afc9a3ae13d8b88faea20c484014d444c4eff95fe506da9f0280935f",
+        "src/learn/components/lesson-labs/score-sde-reading-flow/ScShared.jsx": "e24e017a0aaa2b1ffaf3432bb7477d5d561b982e4ad4353a7eb3bc59eebdcf4e",
+        "src/learn/components/lesson-labs/score-sde-reading-flow/ScFigures.jsx": "78ca48fa473bcae8b84de64b43158f59d894ebb00d6235fbf4d8a2a74649dd2f",
+        "src/learn/components/lesson-labs/score-sde-reading-flow/ScLabs.jsx": "7eef2a42388f73e9fbd46d4fa4eee52052c824e6632e548950f5c947f03c058d",
+        "src/learn/components/lesson-labs/score-sde-reading-flow/score-sde-reader.css": "cfdeb60619b312373c1a82a28b7540a857898c78c5d7ba6c4fc6e19eef87f6f5",
+        "src/learn/data/score-sde-models.js": "e7723823c037d537d4932a9d4cdf4584407aa8b8632ed4b5ac6366183e670abe",
+        "public/learn-code/score-sde/README.md": "3aed81d51a76baa178cdda0bc18ec2d28c9ce6fee22420ce6458f67cd8061f54",
+        "public/learn-code/score-sde/annealed_1d.py": "deb5a956727ad1f111d28c581b079c7b8b94079e20dcb88402991a01aa8d0f29",
+        "public/learn-code/score-sde/data-provenance.md": "ab60a0be507fc2fa288b32c4effc0f7186e64ea31e50adbe80870fed3563f0fe",
+        "public/learn-code/score-sde/diffusers_bridge.py": "c4ecb0792114cd31a2994cef6dfc22f8008dc84018abdb22a0ed2c4592ff24a7",
+        "public/learn-code/score-sde/digits-sde-samples.json": "e0498cf20ee2e93dbaad9d1f6bf833c2737a2bc745aa5bdffc41489305bb9d8b",
+        "public/learn-code/score-sde/error_sources_1d.py": "18447d063507447eaf96ff944990ce36b6e562c40aeac5a7b543f1ded12e5deb",
+        "public/learn-code/score-sde/flow_ode_1d.py": "ac4d73f4375dc2c3c30f186aeeed5a822f9fb7da09b39ac2a44efc5b8537f79a",
+        "public/learn-code/score-sde/langevin_1d.py": "3d6352f22161d0cffd582a66997fd5ac81d402f81e260ed8111778542ad1aa77",
+        "public/learn-code/score-sde/reverse_samplers_1d.py": "651a35eaecfcd17762b35879c094992712a9986da0cf48cf2b14190ce6ed084d",
+        "public/learn-code/score-sde/score_matching_1d.py": "bff4a8943cd848efc9055d164b8202b0f1cbfd13640664fd140175fe211adf22",
+        "public/learn-code/score-sde/score_sde_core.py": "2aa6ff455f2cfd688b6bfee8e734314701874058ac70ebeda80d6e379f49a64b",
+        "public/learn-code/score-sde/score_sde_digits.py": "51019676c3e549a16fae0673164e12429f84991a07b8b6f4566afabae712a648",
+        "public/learn-code/score-sde/sde_1d.py": "6f1676216ea2c1d55f2854608d68a14298ddfccab2150078da8f7de20a8ab52f",
+        "public/learn-code/score-sde/sde_marginals.py": "8e28c4d4cdfd86b5aebe9e5c206888162889c2728ed31dbcdd57aaaf30bb9867"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2: check the round-1 corrections listed in review.md, then close implementation."
+  }
+}

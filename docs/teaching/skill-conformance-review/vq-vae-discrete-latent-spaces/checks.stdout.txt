@@ -1,0 +1,16 @@
+untrained encoder outputs (seed-1 start): min -0.17, max 0.39
+uniform - per quarter: 0.788 nats, standard error 0.055, ratio 14.3
+per quarter - chain: 0.473 nats, standard error 0.073, ratio 6.5
+chain - network: 0.825 nats, standard error 0.068, ratio 12.1
+binomial standard error of an off-data rate 0.641 over 1,000 draws: 0.0152
+binomial standard error of an off-data rate 0.37 over 1,000 draws: 0.0153
+binomial standard error of an off-data rate 0.337 over 1,000 draws: 0.0149
+binomial standard error of an off-data rate 0.153 over 1,000 draws: 0.0114
+code [15, 8, 5, 2]: network 16.54 bits, nearest training image 0.1497, on the data
+code [15, 6, 5, 2]: network 10.74 bits, nearest training image 0.1511, on the data
+code [15, 8, 5, 4]: network 12.72 bits, nearest training image 0.1792, off the data
+first training image label: 2 code [15, 8, 5, 2]
+practice 3: 399.25 nats, bound -1599.25; 300 bits = 207.94 nats, bound -1407.94
+practice 5: entropy 0.8979 nats, perplexity 2.455, 1.295 bits, log2 5 = 2.322
+[15, 8, 5, 2]: per quarter 14.61 bits, chain 16.10 bits
+network, 4,000 fresh draws: copies 0.309; off the data 0.144; among copies 0.011; among the rest 0.203

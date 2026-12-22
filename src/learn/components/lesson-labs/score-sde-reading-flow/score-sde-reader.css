@@ -1,0 +1,49 @@
+/* Score-based models lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in ScShared.jsx; every colour also has a printed name. */
+
+.sc-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.sc-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.sc-lesson .neural-equation .katex-display { margin: .7em 0; }
+.sc-lesson .sc-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.sc-lesson .sc-canvas svg { display: block; max-width: 100%; margin: 0 auto; }
+.sc-lesson .sc-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.sc-lesson .sc-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.sc-lesson .sc-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.sc-lesson .sc-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.sc-lesson .sc-key li::before { content: none; }
+.sc-lesson .sc-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.sc-lesson .sc-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.sc-lesson .sc-pick { display: grid; gap: .35rem; flex: 1 1 100%; max-width: 28rem; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.sc-lesson .flow-controls .sc-pick select { width: 100%; font-size: max(12px, min(1em, 3.9cqi)); padding-inline: .4em; }
+.sc-lesson .flow-controls button { min-height: 2.5rem; }
+
+.sc-lesson .sc-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.sc-lesson .sc-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.sc-lesson .sc-table .sc-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.sc-lesson .sc-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.sc-lesson .sc-table thead th { color: #b3ada2; }
+.sc-lesson .sc-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.sc-lesson .sc-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.sc-lesson .sc-table li::before { content: none; }
+.sc-lesson .sc-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.sc-lesson .sc-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.sc-lesson .sc-table dt { color: #b3ada2; }
+.sc-lesson .sc-table dt::after { content: ':'; }
+.sc-lesson .sc-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.sc-lesson .sc-more { margin: .6rem 0; line-height: 1.6; }
+.sc-lesson .sc-more button,
+.sc-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.sc-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.sc-lesson .neural-equation .katex-display { text-align: left; }
+
+/* The exact numbers of one row of the saved model. */
+.sc-lesson .sc-values { font-family: "JetBrains Mono", Consolas, monospace; font-size: .85rem; line-height: 1.7; margin: .5rem 0 0; color: #cfc9bd; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.sc-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.sc-lesson .sc-waiting { color: #b9b9b9; min-height: 6rem; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.sc-lesson .sc-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }

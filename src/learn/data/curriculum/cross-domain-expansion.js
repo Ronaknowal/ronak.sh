@@ -335,6 +335,10 @@ export const crossDomainSections = {
       ["density and sample explorer", "Can plausible samples coexist with poor coverage?", "Change mixture weights and compare held-out likelihood with generated clusters"],
       ["Evaluate two toy generative distributions", "The report separates fidelity, coverage and likelihood under clear assumptions"],
       ["High density at one point is not high total probability mass", "Sampling and exact likelihood need not both be tractable"], [S.generative], "core", "Introduce density units and avoid treating a density as a point probability."),
+  ]),
+  // Kept out of the foundation section above: a section is placed first in its module only
+  // when every topic in it is foundation level, and this one needs the diffusion lessons.
+  section("Diffusion Sampling Numerics", [
     plan("Diffusion Sampler Error, Schedules & Numerical Solvers", "intermediate",
       "Separate learned-model error from numerical error in a finite-step generation process.", ["Diffusion Forward/Reverse Processes & DDIM Sampling", "Ordinary Differential Equations & Linear Systems"],
       ["Compare solver and step-schedule effects under a fixed model", "Measure quality versus function evaluations"],
@@ -825,6 +829,15 @@ export const crossDomainPrerequisites = {
   "Gymnasium API & Reinforcement Learning Environments": [P.python, "MDPs, Bellman Equations & Dynamic Programming"],
   "Generative Adversarial Networks (GAN Fundamentals)": ["Generative Modelling: Density, Likelihood & Sampling", "Mini-Batches, Training Loops & Gradient Accumulation"],
   "VAE & ELBO": ["Generative Modelling: Density, Likelihood & Sampling", "Backpropagation & Automatic Differentiation", "Entropy, Cross-Entropy & KL Divergence"],
+  "VQ-VAE & Discrete Latent Spaces": ["VAE & ELBO", "Autoencoders & Denoising Autoencoders", "K-Means & Hierarchical Clustering", "Causal Language Modeling (Next-Token Prediction)", "Backpropagation & Automatic Differentiation"],
+  "Hierarchical & Conditional VAEs": ["VAE & ELBO", "Autoencoders & Denoising Autoencoders", "Entropy, Cross-Entropy & KL Divergence", "Generative Modelling: Density, Likelihood & Sampling"],
+  "Latent Diffusion & Stable Diffusion": ["VAE & ELBO", "Denoising Diffusion Probabilistic Models (DDPM)", "Diffusion Forward/Reverse Processes & DDIM Sampling", "Self-Attention & Multi-Head Attention"],
+  "Rectified Flow & Flow Matching": ["Score-Based Models & SDEs", "Diffusion Forward/Reverse Processes & DDIM Sampling", "Neural ODE & Continuous-Depth Models"],
+  "Consistency Models & Distillation": ["Diffusion Forward/Reverse Processes & DDIM Sampling", "Score-Based Models & SDEs", "Denoising Diffusion Probabilistic Models (DDPM)"],
+  "Denoising Diffusion Probabilistic Models (DDPM)": ["Generative Modelling: Density, Likelihood & Sampling", "Autoencoders & Denoising Autoencoders", "Entropy, Cross-Entropy & KL Divergence", "Probability Distributions & Bayes' Theorem"],
+  "Diffusion Forward/Reverse Processes & DDIM Sampling": ["Denoising Diffusion Probabilistic Models (DDPM)", "Entropy, Cross-Entropy & KL Divergence"],
+  "Score-Based Models & SDEs": ["Denoising Diffusion Probabilistic Models (DDPM)", "Itô Calculus & Stochastic Differential Equations", "Autoencoders & Denoising Autoencoders"],
+  "Classifier-Free Guidance (CFG)": ["Denoising Diffusion Probabilistic Models (DDPM)", "Diffusion Forward/Reverse Processes & DDIM Sampling", "Probability Distributions & Bayes' Theorem"],
   "Coordinate Frames, Transformations & Robot State": ["Geometry, Trigonometry & Coordinate Reasoning", P.vectors],
   "Forward & Inverse Kinematics": [P.frame],
   "Robot Dynamics & State-Space Models": ["Forward & Inverse Kinematics", "Ordinary Differential Equations & Linear Systems", "Robot Actuators, Transmission, Limits & Saturation"],

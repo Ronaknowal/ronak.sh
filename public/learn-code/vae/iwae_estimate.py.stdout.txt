@@ -1,0 +1,12 @@
+271 test images; nats per image (a density over 64 pixel values)
+    K    mean L_K    spread over 5 repeats
+    1        8.94      0.210
+   10       11.61      0.185
+  100       12.91      0.168
+ 1000       13.63      0.030
+ 5000       13.97      0.038
+effective sample size of 5000 draws, median over images: 56; smallest: 1
+
+probabilistic PCA, 2 components (PCA.score):      -0.46
+probabilistic PCA, 10 components:                  16.72
+saved iwae.json

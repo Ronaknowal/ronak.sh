@@ -1,0 +1,39 @@
+{
+  "topicId": "rectified-flow-flow-matching",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/rectified-flow-flow-matching/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T09:09:57.073683+00:00",
+      "manuscript": "src/learn/data/topics/flow-matching.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/flow-matching-reading-flow/FmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/flow-matching.jsx": "ef6df7dbd5c45e24cbde6222fa0229f4db9528c47be1a22db1561271a38571f0",
+        "src/learn/components/lesson-labs/flow-matching-reading-flow/FmShared.jsx": "fe2816524468cae84869a8ec0d6bb47f5cbdf91eea6ff2235afd8b10935e2ac3",
+        "src/learn/components/lesson-labs/flow-matching-reading-flow/FmFigures.jsx": "6d90a663b09a9457e7ad2a8ed7325bb4af73259517cce3a9acbf2f504c5f4363",
+        "src/learn/components/lesson-labs/flow-matching-reading-flow/FmLabs.jsx": "3aadaa084bb181da103fcbbba6845753168e7ab08514920d9b311916424611d7",
+        "src/learn/components/lesson-labs/flow-matching-reading-flow/flow-matching-reader.css": "5fe0603d5236a0fb592633a534ef5f6a82fde5d3773213635898c404f7513f71",
+        "src/learn/data/flow-matching-models.js": "dc06c2ed4a953207c96a7a2eb61270c847de7540b6152ce7193eb256041035e9",
+        "public/learn-code/flow-matching/README.md": "f195f56169c7eb7c846d1273102d8fbfb17205e835bcaff7d3590ce1cfda95eb",
+        "public/learn-code/flow-matching/data-provenance.md": "2139c014520f541ab0abb3a821cb3a03037a9a5ab23000d0cb31b35aaa59394f",
+        "public/learn-code/flow-matching/diffusers_bridge.py": "184ca19144723143d0c16daac512c0266e70d42a77e43e654b4ba30ba06dd640",
+        "public/learn-code/flow-matching/digits-fm-samples.json": "025f53d50669ced727bc773ec3ea22f29df28eac4cffbe20c782587c9badf42c",
+        "public/learn-code/flow-matching/euler_steps_1d.py": "a73e69a2759cb1f7424ca9b875a4aab8ede8990c6893720015b3b5ff2ec18899",
+        "public/learn-code/flow-matching/fm-2d-runs.json": "d077d7b1a4682819f4745611892299ecc602c76cb0bb6d0edfee5db7b44b3050",
+        "public/learn-code/flow-matching/fm_1d.py": "9921191ffcaebd051a26715b54b279973427ab74a5ec7fd1ee44fc06c0a61b6e",
+        "public/learn-code/flow-matching/fm_2d.py": "0e0e6246f9b0cd153dd641c6d3cd8842d57e3f5e497cbe7686b04ff018f2eff0",
+        "public/learn-code/flow-matching/fm_core.py": "71dcd3cd5e64f23c9d54b5dedbd41ec55624ece4bd51b8a1e1cc191bb3b2ad20",
+        "public/learn-code/flow-matching/fm_digits.py": "9c277eb71b81417e1e0f8bbd15a33cbea6e843177b7dd771a9399ebf881c32c2",
+        "public/learn-code/flow-matching/pair_lines_1d.py": "f079cb4ef7a726ed85f0056d8b59904cb9ec21534fdd521bc5bc4799f6831ff5",
+        "public/learn-code/flow-matching/train_1d.py": "dd3acfd5962559803acb7423762d5e894c822a5dc650c17a8df7c1f118119b6d",
+        "public/learn-code/flow-matching/velocity_score_1d.py": "d014979ae8342bfac2f642da0abc2b00bcc819d869d0fb58fe463864a0c8758e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the new lesson (author checks recorded in review.md), then close implementation."
+  }
+}

@@ -1,0 +1,2 @@
+spread of bottom number 1: 1.031 to 3.746
+spread of bottom number 2: 0.034 to 0.267

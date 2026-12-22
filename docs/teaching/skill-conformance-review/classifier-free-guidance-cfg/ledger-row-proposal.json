@@ -1,0 +1,41 @@
+{
+  "topicId": "classifier-free-guidance-cfg",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/classifier-free-guidance-cfg/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T07:32:28.886908+00:00",
+      "manuscript": "src/learn/data/topics/cfg.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/cfg-reading-flow/CgFigures.jsx",
+      "files": {
+        "src/learn/data/topics/cfg.jsx": "9c532d68d1c471f440d788128783130585b98d35aa369c4e0e5cf1f1f2a775f1",
+        "src/learn/components/lesson-labs/cfg-reading-flow/CgFigures.jsx": "a5e808b49a80dec89790ad902bd6630947e6f6bb8318268bad5394ecc9cf5965",
+        "src/learn/components/lesson-labs/cfg-reading-flow/CgLabs.jsx": "b30c69913925718cd19b71c2deff155baa991ffab2034834fe3dea43ee29097f",
+        "src/learn/components/lesson-labs/cfg-reading-flow/CgShared.jsx": "5bb9958924ff3e4c0b3a18ccc2af28dedbb85bd1e291b8228fec030630931934",
+        "src/learn/components/lesson-labs/cfg-reading-flow/cfg-reader.css": "f329af4e455863d41829f7807f56ffd113c8eef229a604fc40355bffdbb0d034",
+        "src/learn/data/cfg-models.js": "1163505e346794eb6072488bc667b94495b64d0141d2d155a17f7d2cf272fc93",
+        "src/learn/data/ddim-models.js": "d3f7152733694d379f167a348e5391f6c26e80fd5f54728a51c1591a0cd548e8",
+        "src/learn/data/ddpm-models.js": "457a7df53172025c57438af4b2839622aaefe7f9e1f5329d01e955c2d0e658d9",
+        "public/learn-code/cfg/README.md": "4a8ec9bc99cf6f528e04aa89eef474a92a428518a00711d66ee491136f73a3d0",
+        "public/learn-code/cfg/cfg-2d-model.json": "11e939003abeb7f81fa21757ec87843366861bc6df25ae3d7fb82c328ec63fb3",
+        "public/learn-code/cfg/cfg-digits.json": "d8ef2ce035bb940677fc505dd5d6bcbda01fbb42176336272b53bd8ab970a731",
+        "public/learn-code/cfg/cfg_bridge.py": "020380393c4671f5575a768c8c63943d6c6cd57c11753596857890e5ef455db9",
+        "public/learn-code/cfg/cfg_core.py": "787fcb70839c04e3a7505f47c2f959400a45a32f683921e11b4c650815be5bb6",
+        "public/learn-code/cfg/cfg_digits.py": "73e289f2046213ff6f8b009d121f016ee78c2e298da7f8df9de98c786ab0816b",
+        "public/learn-code/cfg/data-provenance.md": "7d6da022127914c93db77f00c4a89bd450f560e13604144b7fe98197e7d06ced",
+        "public/learn-code/cfg/ddim_core.py": "07c11f03798b0aab948a56cab57d3aaec41993380c7e805eb532bb280b50526b",
+        "public/learn-code/cfg/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/cfg/guide_2d.py": "d09370072f71572a8c153e95326181fd2ef0fa85dc6e37c53ebdb45f9d86a18b",
+        "public/learn-code/cfg/guide_point.py": "4b7ab9af9b03f85fbf2a70ed079dca2af2548979411d9dac2aecb1a474f8c916",
+        "public/learn-code/cfg/mixture_2d.py": "839f3b493f2affde27a0494c1fb0ed902cd20809e284a202007434e8fffc92d6",
+        "public/learn-code/cfg/tilt_2d.py": "ca8322429b461775639b41688417f6ae6bc5e253d3624ac9576485aee526644c"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2: check the round-1 corrections listed in review.md, then close implementation."
+  }
+}

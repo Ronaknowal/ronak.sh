@@ -1,0 +1,11 @@
+part 1: the schedule as the latents see it (linear betas, T = 1000)
+  latents        sd      step where SNR = 1   steps with 0.1 < SNR < 10   signal left at T (sd x sqrt(abar_T))
+  raw          4.684                  556                         393   0.0298
+  unit         1.011                  262                         393   0.0064
+  fifth        0.202                   60                         164   0.0013
+
+part 2: the same noise predictor, 6,000 training steps on each version, 100 DDIM steps, three samplings
+  latents        sd      Frechet (three samplings)        mean     sure > 0.9
+  raw          4.684     0.95,   0.91,   0.98         0.95      0.475
+  unit         1.011     0.92,   0.82,   0.91         0.88      0.466
+  fifth        0.202     1.31,   1.33,   1.34         1.33      0.254

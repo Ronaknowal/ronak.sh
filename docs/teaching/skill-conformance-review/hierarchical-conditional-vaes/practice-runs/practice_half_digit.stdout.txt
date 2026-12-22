@@ -1,0 +1,5 @@
+test images: 271; nats per image for the 32 bottom pixels
+deterministic network, log p(y | x):              7.05   (s = 0.174)
+conditional VAE, bound (one draw):              13.45
+conditional VAE, log p(y | x), K = 1000:         15.38   (s = 0.124)
+difference, CVAE minus deterministic:             8.33

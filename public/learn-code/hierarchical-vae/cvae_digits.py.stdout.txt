@@ -1,0 +1,33 @@
+images: train 1257, validation 269, test 271
+log p(y) from the training shares: from -2.392 to -2.217 (log 1/10 = -2.303)
+
+Test images, nats per image, three seeds each (seed 0 / 1 / 2).
+bound on log p(x): the ELBO for the VAE; the conditional bound plus log p(y) for the CVAEs
+
+VAE
+  seed   bound on log p(x)   bound on log p(x|y)   reconstruction    KL     active   s_x    pixel error   digit read off code
+   0            9.09                    -             14.50       5.41   2 of 2  0.172    0.0358        0.708
+   1           10.20                    -             15.64       5.44   2 of 2  0.172    0.0347        0.782
+   2           11.92                    -             17.22       5.30   2 of 2  0.168    0.0330        0.786
+
+CVAE, N(0, I) prior
+  seed   bound on log p(x)   bound on log p(x|y)   reconstruction    KL     active   s_x    pixel error   digit read off code
+   0           21.41                23.72             27.43       3.71   2 of 2  0.146    0.0239        0.144
+   1           22.64                24.95             28.88       3.93   2 of 2  0.145    0.0230        0.085
+   2           21.88                24.19             28.16       3.97   2 of 2  0.141    0.0233        0.074
+
+CVAE, learned p(z | y)
+  seed   bound on log p(x)   bound on log p(x|y)   reconstruction    KL     active   s_x    pixel error   digit read off code
+   0           22.53                24.84             28.69       3.85   2 of 2  0.144    0.0230        0.232
+   1           21.82                24.13             27.87       3.74   2 of 2  0.146    0.0237        0.192
+   2           21.60                23.91             27.80       3.89   2 of 2  0.142    0.0235        0.137
+
+How big a difference has to be before it means anything: the spread over seeds, and the standard
+error of the per-image difference between two models trained from the same seed (271 test images).
+  VAE                        mean  10.40, range over seeds 2.83
+  CVAE, N(0, I) prior        mean  21.98, range over seeds 1.23
+  CVAE, learned p(z | y)     mean  21.98, range over seeds 0.93
+  CVAE, N(0, I) prior minus VAE: +12.32 (se 0.97), +12.44 (se 1.09), +9.96 (se 1.15)
+  CVAE, learned p(z | y) minus VAE: +13.44 (se 1.05), +11.62 (se 1.02), +9.68 (se 1.12)
+  CVAE, learned p(z | y) minus CVAE, N(0, I) prior: +1.12 (se 0.49), -0.82 (se 0.30), -0.28 (se 0.34)
+saved cvae-models.json

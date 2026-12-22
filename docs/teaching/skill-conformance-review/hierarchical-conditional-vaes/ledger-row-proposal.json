@@ -1,0 +1,44 @@
+{
+  "topicId": "hierarchical-conditional-vaes",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/hierarchical-conditional-vaes/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T10:59:41.728255+00:00",
+      "manuscript": "src/learn/data/topics/hierarchical-vae.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/hvae-reading-flow/HvaeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/hierarchical-vae.jsx": "e7df41ea3ecacbc923fde96306dcd3f989276e6f193ee8c561bb7c8a56770a9b",
+        "src/learn/components/lesson-labs/hvae-reading-flow/HvaeShared.jsx": "b12cf19aafdb01daf84bc93f74d03fca731721fe5a436ab7a8f7a037cb60f2f3",
+        "src/learn/components/lesson-labs/hvae-reading-flow/HvaeModel.jsx": "5b67285c1b46e4999d7c3fe86a9dd6066bf2b4d8f2043f341f6ab9a615ade9c3",
+        "src/learn/components/lesson-labs/hvae-reading-flow/HvaeFigures.jsx": "53dbc0814f7afb81d808f0873306689cd34949ff0c7e61d8eea43e89bb10c196",
+        "src/learn/components/lesson-labs/hvae-reading-flow/HvaeLabs.jsx": "0a644860c6c6960633714fa7eeccfe8b8f3b06e5da1edcf40ce5757c12fdbc22",
+        "src/learn/components/lesson-labs/hvae-reading-flow/hvae-reader.css": "fd5d213745d11086b3cdcf9af14cf7664320bd66d79e62608a23770ab791fb80",
+        "src/learn/data/hvae-models.js": "65fde7cbe141abb08bf7ade249dd82246a76901388afabf6c43412fffdca5dd8",
+        "public/learn-code/hierarchical-vae/README.md": "2dfbfa7f8a3fd76f785767e35902fb8dfc204a15b60a19db70666d94a0ee83fe",
+        "public/learn-code/hierarchical-vae/cvae-audit.json": "22c78788bfac80b79e8eef3fee944ea6a0b16f0d6f722bac4abfd76b2388f6e0",
+        "public/learn-code/hierarchical-vae/cvae-models.json": "e25b34a4c3c414e9a792b5f8e21284004b3ecd81bef159284c219eab53c733e5",
+        "public/learn-code/hierarchical-vae/cvae_audit.py": "c939e77cf0489a974ff41df8fa3b5477054d734422f55a29d8ff8f92b113c8f5",
+        "public/learn-code/hierarchical-vae/cvae_audit.py.stdout.txt": "ea94c1932b7f75fcc1b7a2c53f4276aa0f6c59b4a274dcb963c7464a2f0d83fe",
+        "public/learn-code/hierarchical-vae/cvae_digits.py": "39977eef6428d6e145c4334406cf7360a2824cc261ed3bea9adad372cce0fdea",
+        "public/learn-code/hierarchical-vae/cvae_digits.py.stdout.txt": "b79176e015d1bd3734acc1d783d36191dd01d41b161ddec38bb4b58653e3408b",
+        "public/learn-code/hierarchical-vae/data-provenance.md": "1ae346f8a2a62c1ab4dca344d922c8185a49dccbaf63c0609a8698de7a159e0c",
+        "public/learn-code/hierarchical-vae/hvae-models.json": "8c20fde81ae25cfa6447945e0c3306a6fab9cff09623a591889befb86384e767",
+        "public/learn-code/hierarchical-vae/hvae-weights.json": "2e03d75324fb5aba0a6651488a1fdaa7fe8f56b2837b4635c8d2b0e4f8364985",
+        "public/learn-code/hierarchical-vae/hvae_common.py": "abcc1fd7c26706163fc0d61fde0a1cb0d35158477ed12e90bad26248243cb2be",
+        "public/learn-code/hierarchical-vae/hvae_digits.py": "1ea4687c44c9628c1dec73476ef38fe6addaba2270cce75a3c9fe7544d5abd2c",
+        "public/learn-code/hierarchical-vae/hvae_digits.py.stdout.txt": "2e441ace3cce8039aa82c0a0911ed5a7b5dfb2706a805e4ce6377104935f3c10",
+        "public/learn-code/hierarchical-vae/hvae_numpy.py": "03e517bcf69efaa61495e891fcc9e873bace5a23e97d37b73ef4e5f3f6d3606a",
+        "public/learn-code/hierarchical-vae/hvae_numpy.py.stdout.txt": "a354fdfad2da74df54b414b1cb1c073a4e2b0548a9e9b7e6d5dc333d7bd655b0",
+        "public/learn-code/hierarchical-vae/two_gaussians.py": "b6c14e50d942e0ac6d638aec99866342aa497f566b5a04d1a6fc6129488f436e",
+        "public/learn-code/hierarchical-vae/two_gaussians.py.stdout.txt": "4feb312a6deaa1592e5b558dd7be41b928755eefcdd36a1ecef30c91e5ea3771"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

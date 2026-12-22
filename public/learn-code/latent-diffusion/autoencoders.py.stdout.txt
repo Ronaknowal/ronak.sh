@@ -1,0 +1,15 @@
+images: train 1257, validation 269, test 271; held out for comparisons 540
+classifier on the test images: accuracy 0.978
+Frechet distance, 540 training images against the 540 held-out ones: 0.44 (three draws: 0.38, 0.40, 0.54)
+
+  f   grid      numbers   test RMSE   classifier on      Frechet of     latent sd   posterior   KL per   scale
+                per image   (0 to 1)    reconstructions    reconstructed   (raw)       sd          image    factor
+  2   4 x 4 x 2        32      0.0434           0.967            0.45       2.671      0.0135    242.3   0.3781
+  4   2 x 2 x 4        16      0.0678           0.967            0.49       4.684      0.0115    250.9   0.2159
+  8   1 x 1 x 8         8      0.1077           0.959            0.52       6.034      0.0084    186.8   0.1672
+
+scale factor from the first batch of 128 against the whole training set:
+  f = 2: 1 / sd of one batch 0.3781, 1 / sd of all 0.3744, channel sds 2.51, 2.82
+  f = 4: 1 / sd of one batch 0.2159, 1 / sd of all 0.2135, channel sds 7.05, 3.04, 3.76, 2.96
+  f = 8: 1 / sd of one batch 0.1672, 1 / sd of all 0.1657, channel sds 3.83, 6.17, 3.77, 3.85, 3.36, 4.04, 6.23, 4.24
+saved autoencoders.pt and autoencoders.json

@@ -1,0 +1,9 @@
+loss: PyTorch 95.9599459975  NumPy 95.9599459975
+largest gradient difference over all weights: 2.8e-14
+
+run                        test ELBO   exact log p(x)   reconstruction term   KL     s_x
+beta 1                        -1.919         -1.779              0.579    2.476   0.216
+beta 0.2                      -5.377         -1.747             -1.081    4.213   0.133
+beta 4                        -2.947         -2.947             -2.945    0.000   1.062
+beta 1, s_x starts at 1       -2.950         -2.949             -2.899    0.046   1.036
+saved ring-models.json

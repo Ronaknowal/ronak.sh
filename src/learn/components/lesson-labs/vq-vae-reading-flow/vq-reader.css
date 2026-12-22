@@ -1,0 +1,3 @@
+/* VQ-VAE lesson: the four code selectors sit two to a row. */
+.vqvae-lesson .vq-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: .5rem 1rem; width: 100%; }
+.vqvae-lesson .vq-picks .vae-pick { max-width: none; }

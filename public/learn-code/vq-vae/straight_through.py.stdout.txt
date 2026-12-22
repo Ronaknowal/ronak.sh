@@ -1,0 +1,6 @@
+chosen row 2 e = [ 1.  -0.5]
+by hand   encoder gradient: [ 0.  -0.4]  codebook gradient, row 2 : [ 1.2 -0.8]
+autograd  encoder gradient: [ 0.  -0.4]  codebook gradient, row 2 : [ 1.2 -0.8]
+forward value of z_st: [ 1.  -0.5] (equal to e)
+rows that received a gradient: [2]
+agree: True

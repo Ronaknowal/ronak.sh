@@ -1,0 +1,44 @@
+{
+  "topicId": "vq-vae-discrete-latent-spaces",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/vq-vae-discrete-latent-spaces/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T08:55:49.017614+00:00",
+      "manuscript": "src/learn/data/topics/vq-vae.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/vq-vae-reading-flow/VqFigures.jsx",
+      "files": {
+        "src/learn/data/topics/vq-vae.jsx": "286a25d75d14fc6b13a43fc30e00e7de447b1e84f4bc2adf59de5b98302158c2",
+        "src/learn/components/lesson-labs/vq-vae-reading-flow/VqShared.jsx": "d852238e5e2b05814400f7e350625e25c36ec8e24e52d28fadd9c5c0c7f58992",
+        "src/learn/components/lesson-labs/vq-vae-reading-flow/VqModel.jsx": "c843964c2caacb565124eddcbe09e69191e6b2b42b9af4c8bc4301f1b873edc7",
+        "src/learn/components/lesson-labs/vq-vae-reading-flow/VqFigures.jsx": "3606cf39d5a6416086267cbd5245353a7f8038368fab72faff7cc67c7b5a5fc8",
+        "src/learn/components/lesson-labs/vq-vae-reading-flow/VqLabs.jsx": "33369434c66b57f5f3ea7aa9b9f56da9f21602de79cee9daa41d3eb16f721b5c",
+        "src/learn/components/lesson-labs/vq-vae-reading-flow/vq-reader.css": "2e97e92ae4b2b886a3cb04a262c7f918acc0a751036f0021fef1da54a781611d",
+        "src/learn/data/vq-vae-models.js": "8044d04ea0be064eae03ad91ad712bf57615bf4ca6b857122edfe3939e358461",
+        "src/learn/components/lesson-labs/vae-reading-flow/VaeShared.jsx": "ece2a645eedec6b091f1e2fcb8e28ab1fb1b640351308a3cd1fcefb94177c168",
+        "src/learn/components/lesson-labs/vae-reading-flow/vae-reader.css": "8156bf83e342757b3ccd4d338f23fe4ad54f9738e7b1bdc99fb507ca534e963d",
+        "public/learn-code/vq-vae/README.md": "515ce571a7d223f8e401d80fdffbf2c149787525f9753a2fb580775dd06d52d0",
+        "public/learn-code/vq-vae/code-priors.json": "cff531ad5bcd5a9b08ee338f6be2eebd44e542c1e71c26a84a977fecc7978ae9",
+        "public/learn-code/vq-vae/code_priors.py": "40ab41216d30646470235a10e16e808d45772ba047b29ad42a9e81be25c85345",
+        "public/learn-code/vq-vae/code_priors.py.stdout.txt": "30cc32370f7f5252607a8fa61bf4b070e3680c7a9271023c8060ec1f18c9a2ee",
+        "public/learn-code/vq-vae/data-provenance.md": "572b820dec4b645aa084e21c57143d5d4db62190f9016a1b12d130a0ac866e22",
+        "public/learn-code/vq-vae/quantise_by_hand.py": "595c83126f72f99a2d481751b2abf2aa72c3954939895e7298090d0c4cca4d47",
+        "public/learn-code/vq-vae/quantise_by_hand.py.stdout.txt": "2d923c57c16b0db8d169147c3e0348970f954fa18f8dfcdd5b6495cbd7e61437",
+        "public/learn-code/vq-vae/straight_through.py": "4598518f71804e63faebe6d7f594564152c613e94a3dd8e53ab82d52b76151d2",
+        "public/learn-code/vq-vae/straight_through.py.stdout.txt": "b591932bb68e70bc2e0e2ad1cae2c71356b05a41aca5d9e9c6a0bec2e687430a",
+        "public/learn-code/vq-vae/vq-models.json": "9cbaf603c97b6ae1f8339ebbefad3b2a5e64428c849fab1f6d268e6373c51f1c",
+        "public/learn-code/vq-vae/vq_common.py": "1da78eaea5a935297766eeaa1be132b80ae599e33af142320c039475663afa33",
+        "public/learn-code/vq-vae/vqvae_numpy.py": "3fa5ba08cbbb53aa28ff266423da73aa50a51c7cabcb367a30d23c10c868919c",
+        "public/learn-code/vq-vae/vqvae_numpy.py.stdout.txt": "1401746ec1226548ba0cdaa037bf998e633797662fc549baa0f3c48ef76caa64",
+        "public/learn-code/vq-vae/vqvae_torch.py": "58b14b980551b4386880bbb456d43157e4021c32ecdd7b127c8d2f4951652890",
+        "public/learn-code/vq-vae/vqvae_torch.py.stdout.txt": "c8e7bb406ce47020c03f01a9beea16b3da44b03472223746d67ed3a8c27b2855"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

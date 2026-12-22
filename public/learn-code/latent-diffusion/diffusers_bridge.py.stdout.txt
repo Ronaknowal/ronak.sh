@@ -1,0 +1,14 @@
+diffusers 0.35.2, torch 2.6.0+cu124
+
+1. AutoencoderKL: image (2, 1, 8, 8) -> latent (2, 4, 2, 2) -> image (2, 1, 8, 8)
+   posterior is a diagonal Gaussian: mean (2, 4, 2, 2), std (2, 4, 2, 2)
+   downsampling factor 2 ** (blocks - 1) = 4
+   config.scaling_factor = 0.18215 (a default; a trained VAE stores its own)
+   StableDiffusionPipeline decodes with: image = self.vae.decode(latents / self.vae.config.scaling_factor, return_dict=
+
+2. UNet2DConditionModel: latent (2, 4, 2, 2), step, tokens (2, 3, 32) -> (2, 4, 2, 2)
+   cross-attention layers (named attn2): 4; parameters: 792,964
+   key projection of the first one maps 32 token numbers to 32
+
+3. DDIMScheduler with 100 steps visits 999, 989, ..., 9 (the lesson's 1000, 990, ..., 10 minus one)
+   540 latents, scratch sampler against scheduler.step: largest difference 4.5e-06

@@ -1,0 +1,44 @@
+{
+  "topicId": "denoising-diffusion-probabilistic-models-ddpm",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/denoising-diffusion-probabilistic-models-ddpm/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-17T23:59:35.390138+00:00",
+      "manuscript": "src/learn/data/topics/ddpm.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ddpm-reading-flow/DdFigures.jsx",
+      "files": {
+        "src/learn/components/lesson-labs/ddpm-reading-flow/DdFigures.jsx": "a3ac814554b771054d0252191c9d1b5af0c772c8ccdd167fc23057384d042153",
+        "src/learn/components/lesson-labs/ddpm-reading-flow/DdLabs.jsx": "85ef4ab3eac937e654b1b779fa21ce0820e1b42631f722a2ae5e817eb9e3f84e",
+        "src/learn/components/lesson-labs/ddpm-reading-flow/DdShared.jsx": "ea6151555fb9fb25619f300359d7caa37d02bde33657a88e7159b4ef76220318",
+        "src/learn/components/lesson-labs/ddpm-reading-flow/ddpm-reader.css": "7628881a34c2fce443c9b3d5f9c1e01f179ee55c8759b1d2d0d02d32f46d8767",
+        "src/learn/data/ddpm-models.js": "457a7df53172025c57438af4b2839622aaefe7f9e1f5329d01e955c2d0e658d9",
+        "src/learn/data/topics/ddpm.jsx": "127e953bae81e9706bb13d39c5b1d7b327286743b3033e0669e32ee4456cef0b",
+        "public/learn-code/ddpm/README.md": "3380d3b763011ba6ada3b65432c1070ccf7108b55c6f4740629b8e470610ba5c",
+        "public/learn-code/ddpm/data-provenance.md": "d3c2489d004bab980b5b3e7f1d8196835578647d981830148b29c3e4fb5fe147",
+        "public/learn-code/ddpm/ddpm-1d-model.json": "9da1d1138a42cfe8787c37c020fe6e22b75d3a5375b458f195a8063655927387",
+        "public/learn-code/ddpm/ddpm-2d-chain.json": "284c0a772f061ea1fbcd66e55211599c78bdfbec7dc50e698a51c787564833ff",
+        "public/learn-code/ddpm/ddpm-2d-model.json": "6951ee07499ecf05ca1a26574eb7f9ce20bf0957dc8f19bd71acc99c6b71254c",
+        "public/learn-code/ddpm/ddpm-digits-cosine-output.txt": "9eacc50064049b6f72a2a39a20f92d3c66af388bd3d81373a0bdf5223a917524",
+        "public/learn-code/ddpm/ddpm_1d.py": "d65644a5978ed108b1aaab4adad0811c5afde182775c83ed11f3b1db32fb8aae",
+        "public/learn-code/ddpm/ddpm_2d.py": "ad670d186be444e375014423e143bf272d1b476f443a7c3c30ce21d27018e88b",
+        "public/learn-code/ddpm/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/ddpm/ddpm_digits.py": "f49856c19dd1dc250f20ee8a5572007b59f4cbbe378ff5f5b609d1bee10006f1",
+        "public/learn-code/ddpm/diffusers_bridge.py": "feb6d7cefe395e4c014dbcbe10f65fdd8686266b8bbc2a54d0d3f778d018660c",
+        "public/learn-code/ddpm/digits-samples.json": "ae16dbfc26b3df54c200d28ce5149a06bf00343ea4fae6115372ff1bdf775b21",
+        "public/learn-code/ddpm/forward_process.py": "58def2121ce63e4fa1792b0409c8281a143f7e3f8cb69646c3c23b5c34c5073a",
+        "public/learn-code/ddpm/hand_trace.py": "a97cb1eb5040b81287f9726cb04fdbe51ab9e1b45b6b7e2c9700edc154cfec34",
+        "public/learn-code/ddpm/mixture_1d.py": "b08480b6de55d1997fa0b7edc866e8114828bf9480600146f9cc66be2aebec0a",
+        "public/learn-code/ddpm/schedules.json": "48461bec3201a1c9522c4d6e2c72e5262a7ad5bd49699dfbd97b542e91c54914",
+        "public/learn-code/ddpm/schedules.py": "7621c3f405c1e0a77aa6bf5865b9276ec1e5e207f019a4eedfa2a16a83e42e27",
+        "public/learn-code/ddpm/steps_experiment.py": "8cd8444d0026a068e2f49abe1c5e005d3ef51c851d06980cd63c911472353481"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2: check the round-1 corrections listed in review.md, then close implementation."
+  }
+}

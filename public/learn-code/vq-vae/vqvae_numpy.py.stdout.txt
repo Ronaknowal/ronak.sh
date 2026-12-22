@@ -1,0 +1,12 @@
+gradient check on 8 images: each backward gradient against a central difference of the term it comes from
+  decoder V2[3, 10], reconstruction term:  backward  0.02754084   difference  0.02754084
+  codebook row 1, second number, codebook term:  backward  0.00307596   difference  0.00307596
+  encoder W2[7, 1], commitment term:  backward -0.01482865   difference -0.01482865
+  encoder W2[7, 1], reconstruction term:  straight-through  0.05583270   difference  0.00000000
+
+after 6,000 Adam steps (weights with the best validation loss, checked every 500)
+  train      pixel error 0.0205   squared distance to the chosen row 0.9005
+  validation pixel error 0.0226   squared distance to the chosen row 0.9397
+  test       pixel error 0.0234   squared distance to the chosen row 0.9245
+  rows used by the training quarters: 16 of 16, perplexity 15.84
+  distinct four-index codes among the 1257 training images: 1004

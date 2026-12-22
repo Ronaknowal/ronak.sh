@@ -1,0 +1,45 @@
+{
+  "topicId": "latent-diffusion-stable-diffusion",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/latent-diffusion-stable-diffusion/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-22T11:13:34.252061+00:00",
+      "manuscript": "src/learn/data/topics/latent-diffusion.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/latent-diffusion-reading-flow/LdFigures.jsx",
+      "files": {
+        "src/learn/data/topics/latent-diffusion.jsx": "b401504c4793e6024f14ec7f56393428521b3aa0aaea61a8f0c17bc8af21b1eb",
+        "src/learn/components/lesson-labs/latent-diffusion-reading-flow/LdShared.jsx": "0a313e47b702c4c4450189789de135c0bc1676e10ddf6bb3986eec15fa1a2056",
+        "src/learn/components/lesson-labs/latent-diffusion-reading-flow/LdFigures.jsx": "ddff52307238e2c28da0e2258f7038bc6991410fb6b850d96ffc02cac2c6a22c",
+        "src/learn/components/lesson-labs/latent-diffusion-reading-flow/LdLabs.jsx": "ba6ca5e0fbcdd02e990cdc433f09f2e01681f7b21e187cb066e1c1647e497e16",
+        "src/learn/components/lesson-labs/latent-diffusion-reading-flow/latent-diffusion-reader.css": "578dff9535d4d4dac2197ca56fbbc13f09983b9d88166597291352fc1acf287f",
+        "src/learn/data/latent-diffusion-models.js": "9ba8f2e3ac89755b4695721ba946852751d464c38936e3598fed6e585e0566ab",
+        "public/learn-code/latent-diffusion/README.md": "2e9b5b755555720d5ad3b8e21d110acdca3004e8d59b180ba1f9188914ccf4f8",
+        "public/learn-code/latent-diffusion/autoencoders.json": "9115e0ac5b5ddb658e5771a7f326a57ae739f29118360df6e3d4ec5457ce5c57",
+        "public/learn-code/latent-diffusion/autoencoders.pt": "afc3f7c28c97bb0f9fc9f4a34db4b2a1eae26793465cf30b9654fac1a2cfa6e4",
+        "public/learn-code/latent-diffusion/autoencoders.py": "ddcb5bf87462bc9a313fd575f7627e0c7eed98902cc944c22c0d427ec8b70f66",
+        "public/learn-code/latent-diffusion/autoencoders.py.stdout.txt": "001cc92bad9dd32475857f48b22c8e985e18830bdf03c38ae164823c37834c9f",
+        "public/learn-code/latent-diffusion/compare.json": "ead09e2ba9641ed379d7947ab619d9cf70dc483f3bfe346270b25e348b8f4b62",
+        "public/learn-code/latent-diffusion/conditional.json": "22f53b03e4a88c2cde829dd8f5cf8ca1dad39fed71aca8097457ce09cfc68bd0",
+        "public/learn-code/latent-diffusion/cross_attention.py": "a7c11bca65e0476dd600390b34ef5a8eab1285121f49c25630136016f130ddff",
+        "public/learn-code/latent-diffusion/cross_attention.py.stdout.txt": "80016570c1a14606b588eb37d0966e762b7a3e6c3ff84c6d01fe431d82bba505",
+        "public/learn-code/latent-diffusion/data-provenance.md": "cd24e764919557688f15d6aaf6b0509f3c2e10afd04bf072e3fa50e45f7312c5",
+        "public/learn-code/latent-diffusion/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/latent-diffusion/denoiser_f4.pt": "974e55101a47003a78edd7e6f3e0eb88b48cf07d58f6401a49288ae4477ddc76",
+        "public/learn-code/latent-diffusion/diffusers_bridge.py": "aac652a7af63346efd9269be21a06760179f88436dfc3d7e8258a504127954c5",
+        "public/learn-code/latent-diffusion/diffusers_bridge.py.stdout.txt": "08baf79e7b7efc90b7ccd3c2616fe6c84808b7a7a9585165a44c0d6083e9bc25",
+        "public/learn-code/latent-diffusion/latent_vs_pixel.py": "3d89187133dae49d66130243e8f2bac23b4534803270ee01a8e0e0c0193aacba",
+        "public/learn-code/latent-diffusion/latent_vs_pixel.py.stdout.txt": "c5c2285444e30688563f16c065c2c6478d82a07e3ee4f7d93da6dac708002ec2",
+        "public/learn-code/latent-diffusion/ldm_core.py": "81562d7fa299140dc8948aa8f861ff0273a86ba08aebbee02924f7f772648f77",
+        "public/learn-code/latent-diffusion/scale_factor.py": "3f601c47b0a4e2b2518165dd5f440c7091cc1235e65fb01df25234345af1984a",
+        "public/learn-code/latent-diffusion/scale_factor.py.stdout.txt": "799dfd77fba5b7ad7eb37324fa3e43e22647403b57c938cc071627913343a7e8"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2: check the corrections after closure round 1 in review.md, then close implementation."
+  }
+}
