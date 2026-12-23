@@ -46,7 +46,7 @@ Counts within modules may include shared topics. The headline counts each stable
 
 ## Delivery phases
 
-**282 current content checkpoints complete · 282 current implementations complete.**
+**286 current content checkpoints complete · 286 current implementations complete.**
 
 [The delivery ledger](../teaching/lesson-delivery-progress.json) preserves historical completion and tracks the current revision's content and implementation separately. Source changes can make a recorded completion stale; these counts do not silently approve changed versions. Publication and user acceptance remain separate. Use the topic CLI's delivery field before continuing a phase.
 
