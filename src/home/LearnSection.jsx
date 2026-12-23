@@ -39,7 +39,7 @@ export default function LearnSection() {
         <p className="home-block__label">01 — Learn</p>
         <div>
           <h2 id="learn-title">Where do you want to go?</h2>
-          <p>Name a concept. You’ll get the lessons that lead to it, in order, across every track they pass through.</p>
+          <p>Name a concept. You’ll get the lessons that lead to it, in order, across every module they pass through.</p>
         </div>
       </div>
       <div className="home-block__body">

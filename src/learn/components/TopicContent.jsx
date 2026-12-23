@@ -5,6 +5,7 @@ import { topicMap } from "../data/catalogue";
 import PlaceholderContent from "./PlaceholderContent";
 import LevelBadge from "./LevelBadge";
 import LessonGuide from "./LessonGuide";
+import LessonSections from "./LessonSections.jsx";
 import { LessonOpeningContext } from "./LessonOpening.jsx";
 import useTopicResource from "../hooks/useTopicResource.js";
 import LessonBoundary, { LessonLoadError } from "./LessonBoundary.jsx";
@@ -27,6 +28,7 @@ export default function TopicContent({ topic, context, track, currentModule, pre
   const lesson = topic.status === "published" ? resource : null;
   const Content = lesson?.content;
   const articleRef = useRef(null);
+  const [sections, setSections] = useState([]);
   const [openingTargets, setOpeningTargets] = useState({});
   const openingSlots = useMemo(() => Object.fromEntries(
     ["summary", "route", "prerequisites", "exploration"].map(kind => [kind, node => {
@@ -48,9 +50,10 @@ export default function TopicContent({ topic, context, track, currentModule, pre
   };
 
   return (
+    <>
     <main className="reader-content" id="learning-main" tabIndex={-1}>
       <nav className="reader-breadcrumb" aria-label="Breadcrumb">
-        <button type="button" onClick={() => navigate("/learn")}>Learn</button>
+        <button type="button" onClick={() => navigate("/learn/paths")}>Learn</button>
         <span aria-hidden="true">→</span>
         <button type="button" onClick={() => navigate(context.href)}>{context.title}</button>
         <span aria-hidden="true">→</span>
@@ -70,7 +73,7 @@ export default function TopicContent({ topic, context, track, currentModule, pre
       {projects.filter(project => project.relatedTopicIds?.includes(topic.id)).map(project => (
         <div className="related-projects" key={project.id}>
           <span>BUILD WITH THIS</span>
-          <Link to={`/learn/projects/${project.id}`}>{project.title} ↗</Link>
+          <Link to={`/learn/projects/${project.id}`}>{project.title} →</Link>
         </div>
       ))}
       <header className="reader-header">
@@ -86,7 +89,7 @@ export default function TopicContent({ topic, context, track, currentModule, pre
 
       <LessonCodeProvider key={topic.id} topicId={topic.id}>
       <LessonOpeningContext.Provider value={openingTargets}>
-      {Content && !renderFailed && <LessonGuide topic={topic} articleRef={articleRef} content={Content}
+      {Content && !renderFailed && <LessonGuide topic={topic} articleRef={articleRef} content={Content} sections={sections} setSections={setSections}
         prerequisiteTopics={(topic.prerequisiteIds || []).map(id => topicMap[id]).filter(Boolean)}
         isComplete={isComplete} slots={openingSlots} />}
 
@@ -134,5 +137,7 @@ export default function TopicContent({ topic, context, track, currentModule, pre
         </div>
       </footer>
     </main>
+    {Content && !renderFailed && <LessonSections sections={sections} />}
+    </>
   );
 }

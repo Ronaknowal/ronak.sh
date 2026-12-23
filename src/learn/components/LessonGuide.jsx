@@ -1,12 +1,11 @@
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect } from "react";
 import { collectLessonSections } from "./lesson-navigation.js";
 import "./lesson-guide.css";
 
-export default function LessonGuide({ articleRef, content, topic, prerequisiteTopics, isComplete, slots }) {
-  const [sections, setSections] = useState([]);
+export default function LessonGuide({ articleRef, content, sections, setSections, topic, prerequisiteTopics, isComplete, slots }) {
   useLayoutEffect(() => {
     if (articleRef.current) setSections(collectLessonSections(articleRef.current));
-  }, [articleRef, content]);
+  }, [articleRef, content, setSections]);
 
   function focusSection(event, id) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -10,8 +10,8 @@ function Highlight({ text, query }) {
 
 function trackStatus(lessons) {
   const open = lessons.filter(lesson => lesson[PUBLISHED]).length;
-  if (open === lessons.length) return { text: `all ${open} open`, full: true };
-  return { text: open ? `${open} of ${lessons.length} open` : `${lessons.length} planned`, full: false };
+  if (open === lessons.length) return { text: `all ${open} published`, full: true };
+  return { text: open ? `${open} of ${lessons.length} published` : `${lessons.length} planned`, full: false };
 }
 
 export default function CurriculumIndex({ homeIndex, summary, onSelect }) {
@@ -33,7 +33,7 @@ export default function CurriculumIndex({ homeIndex, summary, onSelect }) {
     if (!index) return [];
     const grouped = new Set(index.groups.flatMap(group => group.trackIds));
     const others = index.tracks.map(track => track.id).filter(id => !grouped.has(id) && byTrack.has(id));
-    return others.length ? [...index.groups, { id: "other", label: "Other tracks", trackIds: others }] : index.groups;
+    return others.length ? [...index.groups, { id: "other", label: "Other modules", trackIds: others }] : index.groups;
   }, [index, byTrack]);
 
   const titles = useMemo(() => Object.fromEntries((index?.tracks ?? []).map(track => [track.id, track.title])), [index]);
@@ -75,7 +75,7 @@ export default function CurriculumIndex({ homeIndex, summary, onSelect }) {
                   {lessons.map(lesson => (
                     <button key={lesson[ID]} type="button" className={`home-lesson${lesson[PUBLISHED] ? " is-open" : ""}`} onClick={() => onSelect(lesson[ID])}>
                       <i aria-hidden="true" />
-                      <span><Highlight text={lesson[TITLE]} query={query} /><span className="sr-only">{lesson[PUBLISHED] ? " (open now)" : " (planned)"}</span></span>
+                      <span><Highlight text={lesson[TITLE]} query={query} /><span className="sr-only">{lesson[PUBLISHED] ? " (published)" : " (planned)"}</span></span>
                     </button>
                   ))}
                 </div>
@@ -100,13 +100,13 @@ export default function CurriculumIndex({ homeIndex, summary, onSelect }) {
         onClick={() => { setIsOpen(open => !open); load(); }}>
         <span>
           <strong>Or open the whole curriculum</strong>
-          <small>{summary.lessons.toLocaleString('en-US')} lessons · {summary.tracks} tracks · {summary.stages} stages · {summary.open} open now</small>
+          <small>{summary.lessons.toLocaleString('en-US')} topics · {summary.tracks} modules · {summary.stages} fields · {summary.open} published</small>
         </span>
         <span className="home-curriculum__plus" aria-hidden="true" />
       </button>
       {isOpen && (
         <div className="home-curriculum__panel" id={panelId}>
-          {status === "error" ? <p className="home-curriculum__empty">Lessons could not load. <Link to="/learn/catalogue">Browse the catalogue →</Link></p>
+          {status === "error" ? <p className="home-curriculum__empty">Lessons could not load. <Link to="/learn/catalogue">Search all topics →</Link></p>
             : status !== "ready" ? <p className="home-curriculum__empty">Loading lessons…</p>
             : (
               <>
@@ -116,7 +116,7 @@ export default function CurriculumIndex({ homeIndex, summary, onSelect }) {
                     if (Boolean(next.trim()) !== Boolean(query)) setOpenTracks(new Set());
                     setFilter(next);
                   }} />
-                  <button type="button" className="home-chip" aria-pressed={openOnly} onClick={() => setOpenOnly(value => !value)}>open now only</button>
+                  <button type="button" className="home-chip" aria-pressed={openOnly} onClick={() => setOpenOnly(value => !value)}>published only</button>
                   {!query && <button type="button" className="home-chip" onClick={() => setOpenTracks(allExpanded ? new Set() : new Set(index.tracks.map(track => track.id)))}>{allExpanded ? "collapse all" : "expand all"}</button>}
                 </div>
                 {renderedStages}

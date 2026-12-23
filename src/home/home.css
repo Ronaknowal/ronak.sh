@@ -17,6 +17,10 @@
 .home-glyph--noise::after { content: attr(data-noise); position: absolute; top: 0; left: 50%; transform: translateX(-50%); color: #4a4a4a; }
 .home-bio { max-width: 560px; color: var(--site-secondary); font-size: 18px; }
 .home-bio p + p { margin-top: 12px; }
+.home-continue { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; align-self: flex-start; margin-top: 22px; padding: 11px 16px; border: 1px solid var(--site-border); border-radius: 4px; font-size: 15px; }
+.home-continue > span { color: var(--site-secondary); }
+.home-continue strong { color: var(--site-accent); font-weight: 500; }
+.home-continue:hover { border-color: var(--site-accent); }
 .home-links { display: flex; flex-wrap: wrap; gap: 0 26px; margin-top: 18px; font: 14px 'JetBrains Mono', monospace; }
 .home-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--site-text); text-decoration: underline; text-decoration-color: var(--site-border); text-underline-offset: 6px; }
 .home-links a:hover { color: var(--site-accent-hover); text-decoration-color: var(--site-accent); }

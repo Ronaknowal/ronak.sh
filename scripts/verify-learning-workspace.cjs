@@ -60,7 +60,7 @@ async function capture(page, filename) {
     page.on('request', request => requests.push(new URL(request.url()).pathname));
     const modelFile = '/' + manifest[projectEntry].file;
 
-    await ready(page, '/learn', '.workspace-hero');
+    await ready(page, '/learn', '.workspace-path');
     assert.equal(requests.includes(modelFile), false, 'Hub eagerly fetched project teaching');
     const allowedHub = new Set([...dependencyClosure('index.html'), ...dependencyClosure('src/learn/LearnHub.jsx')]);
     const unexpected = requests.filter(file => /\.(js|css)$/.test(file) && !allowedHub.has(file) && file.startsWith('/assets/'));
@@ -70,7 +70,7 @@ async function capture(page, filename) {
 
     for (const width of [1366, 390, 320]) {
       await page.setViewportSize({ width, height: 950 });
-      for (const [route, selector] of [['/learn', '.workspace-hero'], ['/learn/paths', '.workspace-path'], ['/learn/projects', '.project-feature'], ['/learn/modules?group=start', '.track-card'], ['/learn/catalogue', '#topic-search']]) {
+      for (const [route, selector] of [['/learn', '.workspace-path'], ['/learn/paths', '.workspace-path'], ['/learn/projects', '.project-feature'], ['/learn/modules?group=start', '.track-card'], ['/learn/catalogue', '#topic-search']]) {
         await ready(page, route, selector);
         await checkLayout(page, `${route} at ${width}px`);
       }

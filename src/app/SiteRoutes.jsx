@@ -10,6 +10,7 @@ const ArticlesIndex = lazy(() => import("../articles/ArticlesIndex.jsx"));
 const ArticleReader = lazy(() => import("../articles/ArticleReader.jsx"));
 const LearnHub = lazy(() => import("../learn/LearnHub.jsx"));
 const Reader = lazy(() => import("../learn/Reader.jsx"));
+const PathOverview = lazy(() => import("../learn/PathOverview.jsx"));
 const ProjectReader = lazy(() => import("../learn/ProjectReader.jsx"));
 
 function HomeEntry() {
@@ -69,13 +70,14 @@ export default function SiteRoutes() {
             <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/articles" element={<ArticlesIndex />} />
             <Route path="/articles/:slug" element={<ArticleReader />} />
-            <Route path="/learn" element={<LearnHub />} />
+            <Route path="/learn" element={<Navigate to="/learn/paths" replace />} />
             <Route path="/learn/paths" element={<LearnHub view="paths" />} />
             <Route path="/learn/modules" element={<LearnHub view="modules" />} />
             <Route path="/learn/catalogue" element={<LearnHub view="catalogue" />} />
             <Route path="/learn/projects" element={<LearnHub view="projects" />} />
             <Route path="/learn/projects/:projectId/:stageId?" element={<ProjectReader />} />
-            <Route path="/learn/path/:pathId/:topicId?" element={<Reader />} />
+            <Route path="/learn/path/:pathId" element={<PathOverview />} />
+            <Route path="/learn/path/:pathId/:topicId" element={<Reader />} />
             <Route path="/learn/track/:trackId/:topicId?" element={<Reader />} />
             <Route path="/learn/topic/:topicId" element={<Reader />} />
             <Route path="*" element={<MissingPage />} />

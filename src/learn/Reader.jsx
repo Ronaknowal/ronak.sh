@@ -10,6 +10,7 @@ import useProgress from "./hooks/useProgress";
 import ReaderSidebar from "./components/ReaderSidebar";
 import TopicContent from "./components/TopicContent";
 import { pageTitle } from "../app/pageMeta.js";
+import { saveLastLesson } from "../shared/lastLesson.js";
 
 const fullTrackIds = trackGroups.flatMap((group) => group.trackIds);
 
@@ -29,7 +30,7 @@ export default function Reader() {
     ? { title: path.title, href: `/learn/path/${path.id}`, type: "GUIDED PATH" }
     : track
       ? { title: track.title, href: `/learn/track/${track.id}`, type: "MODULE" }
-      : { title: "Complete curriculum", href: "/learn/topic", type: "ALL TOPICS" };
+      : { title: "Complete curriculum", href: "/learn/path/full-curriculum", type: "ALL TOPICS" };
 
   let currentTopicId = topicId;
   if (!currentTopicId) {
@@ -51,15 +52,23 @@ export default function Reader() {
     if (topic) document.title = pageTitle(topic.title, "Learn");
   }, [topic]);
 
+  // "Continue" offers this lesson, or the next unfinished one once it is complete.
+  useEffect(() => {
+    if (!topicId || !topicIsInContext) return;
+    const canRead = id => topicMap[id].status === "published" && !isComplete(id);
+    const step = canRead(topicId) ? steps[stepIndex] : steps.slice(stepIndex + 1).find(next => canRead(next.topicId));
+    if (step) saveLastLesson({ title: topicMap[step.topicId].title, href: `${basePath}/${step.topicId}?module=${encodeURIComponent(step.moduleId)}` });
+  }, [topicId, topicIsInContext, steps, stepIndex, basePath, isComplete]);
+
   useEffect(() => {
     if ((pathId && !path) || (trackId && !track)) {
-      navigate("/learn", { replace: true });
+      navigate("/learn/paths", { replace: true });
     } else if (topicId !== requestedTopicId && topicIsInContext) {
       // An old address of a merged or renamed topic: keep the module the reader came from.
       navigate(`${basePath}/${topicId}${requestedModule ? `?module=${requestedModule}` : ""}`, { replace: true });
     } else if (!topicIsInContext) {
       // A focused route can change without invalidating an old topic link.
-      navigate(topic ? `/learn/topic/${topic.id}` : "/learn", { replace: true });
+      navigate(topic ? `/learn/topic/${topic.id}` : "/learn/paths", { replace: true });
     } else if (!topicId) {
       // Give entry URLs a stable lesson so marking it complete cannot silently
       // switch the page before the learner chooses Next.
@@ -71,7 +80,7 @@ export default function Reader() {
 
   return (
     <div className="learn-shell" style={{ fontFamily: fonts.sans }}>
-      <LearningNav active={path ? "paths" : "explore"} />
+      <LearningNav active={path ? "paths" : "modules"} />
 
       <div className="reader-layout">
         <ReaderSidebar

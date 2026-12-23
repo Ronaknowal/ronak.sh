@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-10-10T13:25:54.523Z",
-  "base": "http://localhost:4195",
+  "checkedAt": "2026-12-23T08:52:01.283Z",
+  "base": "http://localhost:4796",
   "checks": [
     {
       "case": "Home loads only the shared shell and its own presentation; no curriculum, lesson, lab or portfolio body",
@@ -179,19 +179,14 @@
   "errors": [],
   "homePayload": [
     {
-      "file": "/assets/index-DMqHcLg3.js",
-      "decodedBytes": 262925,
-      "encodedBytes": 83974
+      "file": "/assets/index-ClD1UlZm.js",
+      "decodedBytes": 263900,
+      "encodedBytes": 84338
     },
     {
-      "file": "/assets/index-U8bAE0P6.css",
-      "decodedBytes": 18767,
-      "encodedBytes": 4243
-    },
-    {
-      "file": "/assets/home-index-BgFLbAe0.js",
-      "decodedBytes": 236702,
-      "encodedBytes": 60865
+      "file": "/assets/index-B8dg4xML.css",
+      "decodedBytes": 19140,
+      "encodedBytes": 4312
     }
   ],
   "sourceHashes": {
@@ -200,14 +195,14 @@
     "src/index.css": "18449db81bb7eca80cd13a55c7e0374ab719d0d8b91c2194a19aea2af83e21bd",
     "src/portfolio/Portfolio.jsx": "b6d2dc662fa5f796f5ff1db748f843660b2fb86b9085d2a0114123b6b4bd8ed0",
     "src/shared/layout/SiteHeader.jsx": "aff84d3b80e0ca3c601596eea60d3b3b324f64ff3c05e4ae892cbb79fb9642f1",
-    "src/app/SiteRoutes.jsx": "bd6162d17a7aacce292fbdcc032604a2426762f9af1b7c307e646958eee4f750",
-    "src/home/Home.jsx": "051bbbce6df07d9cf4e77df4470ce15a8f158a7037e7c8d8284f5f299bd92e38",
-    "src/app/navigation.js": "75276a6b68053ca13de5212079a8561b35ff653d84c8a32249a7d53683cd93b0",
+    "src/app/SiteRoutes.jsx": "459434177d051354d054dc601dc6771ed1ab9869b76886205e7aca62e77207a7",
+    "src/home/Home.jsx": "9c7902193b15861b50e8c3bc04ba623d5d054aa0eca3a2d1516d389cdb76ebcd",
+    "src/app/navigation.js": "c7c09807ce2ba0e365f4eff851f70e0e1ffdaad8318a85c5a530077c8c6fa9e1",
     "src/shared/layout/site-shell.css": "6c31ecc1504305dc3152a77e945965b2c1afa4d7b8ee59ad01790008547dd78d",
-    "src/home/home.css": "c7de65cc47b7da4d3b560c882df5430b7d48b001115ce0d9f79cc6d83613fee5",
-    "src/learn/components/LearningNav.jsx": "9a853faccdf2f58e966d36f2a1a6ab2949cba30595f2ef8db15d649fbbe7da83",
-    "src/learn/learning-base.css": "595f1446ed9d4e5f7d2710b796be26527b58e78796a34d0bcdf4ffffe0717d97",
-    "src/learn/Reader.jsx": "73473e66e2b7dcbf3ce5b661cc540d235a80730669f5fd03d66f2ffb3802fc7d"
+    "src/home/home.css": "97be60b3ecb6ddac38d984e743ea67acdaf200793119e826f1dbef0bc5760d36",
+    "src/learn/components/LearningNav.jsx": "7eb893674105a401153e2daa0f3bb0dcf2fb9e60ff1018158a3cd91d6aafe8f9",
+    "src/learn/learning-base.css": "16beea02bdeabc4d3a9f091ae8b4b5f57fc6f12276d84412117f4665edf1ae5d",
+    "src/learn/Reader.jsx": "4c67b76d2c5a7460f558389d633ef7515863030154b6ba78cb7b4af4b32665d1"
   },
   "passed": true
 }

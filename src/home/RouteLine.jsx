@@ -18,7 +18,7 @@ export default function RouteLine({ view }) {
     <div className="home-route">
       <div className="home-route__meta">
         <h3>Route to <strong>{view.goal.title}</strong></h3>
-        <p>{view.stops.length} {view.stops.length === 1 ? "stop" : "stops"} before it · {trackCount} {trackCount === 1 ? "track" : "tracks"} · {open} open now</p>
+        <p>{view.stops.length} {view.stops.length === 1 ? "stop" : "stops"} before it · {trackCount} {trackCount === 1 ? "module" : "modules"} · {open} published</p>
       </div>
       {view.fallback && <p className="home-route__note">No prerequisites are recorded for this lesson yet, so this shows the lessons before it in its section.</p>}
       {!view.stops.length && <p className="home-route__note">This is a starting point: nothing is required before it.</p>}
@@ -42,13 +42,13 @@ export default function RouteLine({ view }) {
             <li key={lesson.id} className={`home-stop${lesson.published ? " home-stop--open" : ""}${isGoal ? " home-stop--goal" : ""}`} style={{ "--stop-delay": `${position * 60}ms` }}>
               <span className="home-stop__track">{changed ? lesson.trackTitle : ""}</span>
               <i aria-hidden="true" />
-              <span className="home-stop__title">{lesson.title}<span className="sr-only">{lesson.published ? " (open now)" : " (planned)"}</span></span>
+              <span className="home-stop__title">{lesson.title}<span className="sr-only">{lesson.published ? " (published)" : " (planned)"}</span></span>
             </li>
           );
         })}
       </ol>
       <div className="home-route__foot">
-        <p className="home-route__legend" aria-hidden="true"><span><i className="is-open" />open now</span><span><i />planned</span></p>
+        <p className="home-route__legend" aria-hidden="true"><span><i className="is-open" />published</span><span><i />planned</span></p>
         <Link className="home-route__start" to={`/learn/topic/${first.id}`}>{view.stops.length ? "Start this route" : "Open the lesson"} <span aria-hidden="true">→</span></Link>
       </div>
     </div>

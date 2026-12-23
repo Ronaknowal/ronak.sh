@@ -204,7 +204,7 @@ export default function ProjectReader() {
         />
         <main className="project-main" id="learning-main" tabIndex={-1}>
           <nav className="project-breadcrumb" aria-label="Breadcrumb">
-            <Link to="/learn">Learn</Link><span aria-hidden="true">/</span>
+            <Link to="/learn/paths">Learn</Link><span aria-hidden="true">/</span>
             <Link to="/learn/projects">Projects</Link><span aria-hidden="true">/</span>
             <span>{project.title}</span>
           </nav>
@@ -244,7 +244,7 @@ export default function ProjectReader() {
                   {nextStage ? (
                     <Link className="workspace-button" to={projectStageUrl(project.id, nextStage.id)}>Next stage →</Link>
                   ) : (
-                    <Link className="workspace-button" to="/learn/projects">Back to projects ↗</Link>
+                    <Link className="workspace-button" to="/learn/projects">Back to projects →</Link>
                   )}
                 </div>
                 {done === project.stages.length && (

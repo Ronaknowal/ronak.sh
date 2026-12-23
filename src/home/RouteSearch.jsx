@@ -51,7 +51,7 @@ export default function RouteSearch({ homeIndex, onSelect }) {
                   className={position === active ? "is-active" : undefined}
                   onPointerDown={event => event.preventDefault()} onClick={() => choose(position)}>
                   <span>{lesson[TITLE]}</span>
-                  <small>{stops ? `${stops} stops` : "start point"} · {lesson[PUBLISHED] ? "open" : "planned"}</small>
+                  <small>{stops ? `${stops} stops` : "start point"} · {lesson[PUBLISHED] ? "published" : "planned"}</small>
                 </li>
               );
             })}

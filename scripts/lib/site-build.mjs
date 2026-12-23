@@ -27,7 +27,8 @@ export async function sitePages(repositoryRoot) {
   return [
     { route: "/", title: homeTitle, summary: descriptions.home },
     { route: "/portfolio", title: pageTitle("Portfolio"), summary: descriptions.portfolio },
-    { route: "/learn", title: pageTitle("Learn"), summary: descriptions.learn },
+    // /learn opens on the paths page, so search engines are sent there too.
+    { route: "/learn", canonical: "/learn/paths", title: pageTitle("Learn"), summary: descriptions.learn },
     ...Object.entries(learnViewNames).map(([view, name]) => ({ route: `/learn/${view}`, title: pageTitle(name, "Learn"), summary: descriptions[view] })),
     { route: "/articles", title: pageTitle("Articles"), summary: descriptions.articles },
     ...articles.map(article => ({ route: `/articles/${article.slug}`, title: pageTitle(article.title, "Articles"), summary: clampDescription(article.summary) })),

@@ -8,10 +8,10 @@ import useProjectProgress from "./hooks/useProjectProgress.js";
 import LearningNav from "./components/LearningNav.jsx";
 import TrackCard from "./components/TrackCard";
 import TopicList from "./components/TopicList";
+import ContinueLesson from "../shared/ContinueLesson.jsx";
 import "./learning-workspace.css";
 import { learnViewNames, pageTitle } from "../app/pageMeta.js";
 
-const publishedCount = allTopicsOrdered.filter(topic => topic.status === "published").length;
 const moduleCount = new Set(trackGroups.flatMap(group => group.trackIds)).size;
 const groupNames = {
   start: "Foundations",
@@ -23,19 +23,19 @@ const groupNames = {
 };
 const pageHeadings = {
   paths: {
-    title: "A direction for your curiosity.",
+    title: "Learning paths",
     description: "Connected routes through the curriculum, from your first concepts to specialist work. The sequence stays intact as new lessons are published.",
   },
   projects: {
-    title: "Build it. Test it. Understand it.",
+    title: "Guided projects",
     description: "End-to-end projects with a researcher's workflow: a concrete question, working implementations, careful experiments, and results you can explain.",
   },
   modules: {
-    title: "Explore the foundations and frontiers.",
+    title: "All modules",
     description: "Each module keeps its own teaching sequence. Open its outline to find the right depth or follow it from the beginning.",
   },
   catalogue: {
-    title: "Follow the question.",
+    title: "Search topics",
     description: "Search concepts, algorithms, and subtopics across the full curriculum. Published lessons and planned outlines are labelled separately.",
   },
 };
@@ -92,7 +92,7 @@ function ProjectFeature({ project, compact = false }) {
           <span>{project.stages.length} stages</span><span>{done} completed</span><span>{project.level}</span>
         </div>
         <Link className="workspace-button" to={destination}>
-          {actionLabel}<span aria-hidden="true">↗</span>
+          {actionLabel}<span aria-hidden="true">→</span>
         </Link>
       </div>
       <ProjectPreview project={project} />
@@ -100,40 +100,10 @@ function ProjectFeature({ project, compact = false }) {
   );
 }
 
-function FieldDirectory() {
-  return (
-    <section className="field-directory" aria-labelledby="fields-title">
-      <div className="workspace-section-heading">
-        <div>
-          <p className="workspace-eyebrow">THE KNOWLEDGE BASE</p>
-          <h2 id="fields-title">Find your field.</h2>
-        </div>
-        <Link to="/learn/modules" className="workspace-text-link">All {moduleCount} modules ↗</Link>
-      </div>
-      <div className="field-list">
-        {trackGroups.map((group, index) => {
-          const ids = [...new Set(getTracks(group.trackIds).flatMap(track => track.topicIds))];
-          const available = ids.filter(id => topicMap[id]?.status === "published").length;
-          return (
-            <Link className="field-row" to={`/learn/modules?group=${group.id}`} key={group.id}>
-              <span className="field-row__number">{String(index + 1).padStart(2, "0")}</span>
-              <div><h3>{groupNames[group.id] || group.label}</h3><p>{group.description}</p></div>
-              <span className="field-row__meta">
-                {group.trackIds.length} {group.trackIds.length === 1 ? "module" : "modules"}
-                <br />{available} published
-              </span>
-              <span className="field-row__arrow" aria-hidden="true">↗</span>
-            </Link>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 function PathDirectory({ trackProgress }) {
   return (
     <section className="workspace-paths" aria-label="Guided learning paths">
+      <ContinueLesson className="workspace-continue" />
       <Link className="complete-syllabus" to="/learn/path/full-curriculum">
         <div>
           <span className="workspace-eyebrow">THE COMPLETE MAP</span>
@@ -142,7 +112,7 @@ function PathDirectory({ trackProgress }) {
             {moduleCount} modules · {allTopicsOrdered.length.toLocaleString('en-US')} topics · {trackProgress(allTopicsOrdered.map(topic => topic.id)).done} completed
           </p>
         </div>
-        <span aria-hidden="true">↗</span>
+        <span aria-hidden="true">→</span>
       </Link>
       {learningPaths.filter(path => path.id !== "full-curriculum").map((path, index) => {
         const route = getLearningRoute(path);
@@ -166,40 +136,13 @@ function PathDirectory({ trackProgress }) {
             <div className="workspace-path__action">
               <span>{published} published<br />{route.topicIds.length - published} planned</span>
               <Link className="workspace-text-link" to={`/learn/path/${path.id}`}>
-                {done ? "Continue path" : "Explore path"} ↗
+                {done ? "Continue path" : "View path"} →
               </Link>
             </div>
           </article>
         );
       })}
     </section>
-  );
-}
-
-function WorkspaceHero() {
-  return (
-    <header className="workspace-hero">
-      <div>
-        <p className="workspace-eyebrow">A WORKSPACE FOR DEEP TECHNICAL LEARNING</p>
-        <h1>Understand deeply.<br /><em>Build with evidence.</em></h1>
-        <p className="workspace-lead">
-          From the first principles to the systems you can build, test, and improve. Follow the ideas. Work through the details. Make something that holds up.
-        </p>
-        <div className="workspace-hero__actions">
-          <Link className="workspace-button" to="/learn/paths">Find a learning path <span aria-hidden="true">→</span></Link>
-          <Link className="workspace-text-link" to="/learn/projects">Learn by building ↗</Link>
-        </div>
-      </div>
-      <aside className="research-loop">
-        <p className="workspace-eyebrow">THE RESEARCH HABIT</p>
-        <ol>
-          <li><span>01</span><div><strong>Understand</strong><p>Intuition, mechanisms, and mathematics.</p></div></li>
-          <li><span>02</span><div><strong>Implement</strong><p>From scratch, then with the right tools.</p></div></li>
-          <li><span>03</span><div><strong>Investigate</strong><p>Baselines, ablations, and failure cases.</p></div></li>
-        </ol>
-        <Link to="/learn/path/ml-foundations">New to the field? Start with foundations →</Link>
-      </aside>
-    </header>
   );
 }
 
@@ -257,7 +200,7 @@ function ModuleDirectory({ requestedGroup, trackProgress, isComplete }) {
   );
 }
 
-export default function LearnHub({ view = "explore" }) {
+export default function LearnHub({ view = "paths" }) {
   const { isComplete, trackProgress } = useProgress();
   const [params] = useSearchParams();
   const requestedGroup = trackGroups.find(group => group.id === params.get("group"));
@@ -265,54 +208,34 @@ export default function LearnHub({ view = "explore" }) {
   const pageHeading = pageHeadings[view];
 
   useEffect(() => {
-    document.title = view === "explore" ? pageTitle("Learn") : pageTitle(learnViewNames[view] ?? view, "Learn");
+    document.title = pageTitle(learnViewNames[view] ?? view, "Learn");
     window.scrollTo(0, 0);
   }, [view, requestedGroup]);
 
   return (
     <div className="learn-shell learning-workspace">
-      <LearningNav active={view === "modules" ? "explore" : view} />
+      <LearningNav active={view} />
       <main id="learning-main" className="workspace-main" tabIndex={-1}>
-        {view === "explore" ? (
+        <header className="workspace-page-heading">
+          <p className="workspace-eyebrow">LEARN / {view === "catalogue" ? "SEARCH" : view.toUpperCase()}</p>
+          <h1>{view === "modules" && requestedGroup ? groupNames[requestedGroup.id] || requestedGroup.label : pageHeading?.title}</h1>
+          <p>{pageHeading?.description}</p>
+        </header>
+        {view === "paths" && <PathDirectory trackProgress={trackProgress} />}
+        {view === "projects" && (
           <>
-            <WorkspaceHero />
-            <div className="workspace-availability">
-              <span><strong>{publishedCount}</strong> published lessons</span>
-              <span>{allTopicsOrdered.length - publishedCount} planned</span>
-              <span>{moduleCount} modules</span>
-              <Link to="/learn/catalogue">Search the knowledge base ↗</Link>
-            </div>
-            <div className="workspace-section-heading">
-              <div><p className="workspace-eyebrow">LEARNING THROUGH BUILDING</p><h2>A question. A model. Your experiment.</h2></div>
-              <Link className="workspace-text-link" to="/learn/projects">Explore projects ↗</Link>
-            </div>
-            {featuredProject && <ProjectFeature project={featuredProject} compact />}
-            <FieldDirectory />
-          </>
-        ) : (
-          <>
-            <header className="workspace-page-heading">
-              <p className="workspace-eyebrow">LEARN / {view === "catalogue" ? "KNOWLEDGE BASE" : view.toUpperCase()}</p>
-              <h1>{view === "modules" && requestedGroup ? groupNames[requestedGroup.id] || requestedGroup.label : pageHeading?.title}</h1>
-              <p>{pageHeading?.description}</p>
-            </header>
-            {view === "paths" && <PathDirectory trackProgress={trackProgress} />}
-            {view === "projects" && (
-              <>
-                {featuredProject ? <ProjectFeature project={featuredProject} /> : <p>Project guides are being prepared. Explore the learning paths while they take shape.</p>}
-                <ProjectPrinciples />
-                {projects.slice(1).map(project => <ProjectFeature key={project.id} project={project} compact />)}
-              </>
-            )}
-            {view === "modules" && <ModuleDirectory requestedGroup={requestedGroup} trackProgress={trackProgress} isComplete={isComplete} />}
-            {view === "catalogue" && <TopicList isComplete={isComplete} />}
+            {featuredProject ? <ProjectFeature project={featuredProject} /> : <p>Project guides are being prepared. Explore the learning paths while they take shape.</p>}
+            <ProjectPrinciples />
+            {projects.slice(1).map(project => <ProjectFeature key={project.id} project={project} compact />)}
           </>
         )}
+        {view === "modules" && <ModuleDirectory requestedGroup={requestedGroup} trackProgress={trackProgress} isComplete={isComplete} />}
+        {view === "catalogue" && <TopicList isComplete={isComplete} />}
       </main>
       <footer className="workspace-footer">
-        <Link to="/learn">ronak.sh / learn</Link>
+        <Link to="/learn/paths">ronak.sh / learn</Link>
         <span>Concepts → implementations → evidence.</span>
-        <Link to="/learn/path/full-curriculum">Complete curriculum ↗</Link>
+        <Link to="/learn/path/full-curriculum">Complete curriculum →</Link>
       </footer>
     </div>
   );

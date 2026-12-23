@@ -69,15 +69,15 @@ pointer hover. They are the only other motion on the page, and are off with redu
   earlier lessons in its section, with the note "No prerequisites are recorded
   for this lesson yet…". If there is nothing before it either, say it is a starting point.
 - Routes longer than 7 stops collapse to: first 2, a "+N stops" button, the last 4, then the goal. The button expands the line in place.
-- Each stop shows a filled dot when published and a hollow dot when planned. A small amber track name appears where the route changes track.
-- The header line reads "N stops before it · T tracks · O open now".
+- Each stop shows a filled dot when published and a hollow dot when planned. A small amber module name appears where the route changes module.
+- The header line reads "N stops before it · T modules · O published".
 - Desktop: a horizontal line using `grid-auto-columns:minmax(0,1fr)`. At 860px and below it becomes a vertical line.
 - Search ranks published lessons first, then lessons with a route, then shorter titles; it shows 6 results. Arrow keys, Enter and Escape work. The route region is `aria-live="polite"`.
 
 **Whole-curriculum index**
-- A disclosure button (`aria-expanded`, `aria-controls`) labelled with real counts: lessons, tracks, stages and open now.
-- Content: the 6 stage groups from `trackGroups`, then track rows with an honest status ("all 42 open", "58 of 62 open", "33 planned"). A track row expands to show section headings and lessons in CSS columns (3 on desktop, 1 on phones).
-- Tools: a filter that auto-expands matching tracks and highlights the match, an "open now only" toggle, and expand/collapse all.
+- A disclosure button (`aria-expanded`, `aria-controls`) labelled with real counts: topics, modules, fields and published.
+- Content: the 6 stage groups from `trackGroups`, then module rows with an honest status ("all 42 published", "58 of 62 published", "33 planned"). A module row expands to show section headings and lessons in CSS columns (3 on desktop, 1 on phones).
+- Tools: a filter that auto-expands matching modules and highlights the match, a "published only" toggle, and expand/collapse all.
 - Clicking a lesson draws its route and scrolls the route into view.
 
 ## Data and loading

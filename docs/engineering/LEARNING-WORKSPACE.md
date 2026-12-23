@@ -10,10 +10,17 @@ The user asked for the breadth of fanout.sh with an original UI and stronger res
 
 | Entrance | Learner question | Route and responsibility |
 | --- | --- | --- |
-| Explore | Where does my question belong? | `/learn`: orientation, a real featured project, availability and grouped fields; `/learn/modules`: complete module outlines |
-| Paths | What should I study, in what order? | `/learn/paths`: all guided paths and complete syllabus; preserve existing reader routes |
+| Paths | What should I study, in what order? | `/learn/paths`, where Learn opens (`/learn` redirects here): all guided paths and complete syllabus; preserve existing reader routes |
+| Modules | Which field does my question belong to? | `/learn/modules`: every module with its outline, filterable by field |
 | Projects | How do these ideas become a working system? | `/learn/projects` and `/learn/projects/:projectId/:stageId?`: build guides with linked stages and deliverables |
 | Search | Where is this exact concept? | `/learn/catalogue`: topic/subtopic search with module, publication and difficulty filters |
+
+Reader navigation (23 December 2026):
+- `/learn/path/:pathId` is the path's overview: its stages, its modules and a choice of where to start. It never jumps straight into a lesson. Module links still open the first unfinished lesson.
+- Home and Paths show "Continue where you left off" from `src/shared/lastLesson.js`, stored under `learning-last-lesson-v1`. It is separate from completion records.
+- On phones the course list starts closed behind a Contents button, so the lesson comes first.
+- `LessonSections.jsx` keeps a lesson's section list in view: a side column from 1400px, a Sections button below that. Do not take width from the lesson to show the column earlier.
+- Use the same words everywhere: module, topic, published, planned. Page headings name the page.
 
 Projects connect knowledge across modules; they do not become another giant module. Link exact prerequisite owners and a related depth topic where useful. A project and its companion topic have independent publication states. Preserve stable IDs, progress identities and teaching order. Derive counts from the existing catalogue and route resolvers.
 

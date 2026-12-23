@@ -542,6 +542,8 @@
   background: #080808;
 }
 
+.reader-sidebar__toggle { display: none; }
+
 .reader-sidebar__header {
   padding: 16px 14px 13px;
   border-bottom: 1px solid #1a1a1a;
@@ -944,10 +946,16 @@
     position: static;
     width: 100%;
     height: auto;
-    max-height: 42vh;
+    max-height: 75vh;
     border-right: 0;
     border-bottom: 1px solid #1a1a1a;
   }
+
+  .reader-sidebar__header { position: relative; padding-right: 124px; }
+  .reader-sidebar:not(.is-open) .reader-sidebar__groups { display: none; }
+  .reader-sidebar__toggle { position: absolute; top: 50%; right: 14px; display: block; min-height: 44px; padding: 0 14px; transform: translateY(-50%); border: 1px solid #505050; border-radius: 3px; background: #141414; color: #e8e8e8; font: 13px "Space Grotesk", sans-serif; cursor: pointer; }
+  .reader-sidebar__toggle:hover { color: #f1cb7d; }
+  .reader-sidebar__toggle:focus-visible { outline: 2px solid #e2b55a; outline-offset: 2px; }
 
   .reader-content {
     width: 100%;

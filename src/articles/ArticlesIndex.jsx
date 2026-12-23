@@ -30,9 +30,9 @@ export default function ArticlesIndex() {
         <p className="articles-result-count" role="status">{filtered.length} {filtered.length === 1 ? "article" : "articles"}{query || tag ? " found" : ""}</p>
         {filtered.length ? <ol className="articles-list">{filtered.map(article => <li key={article.slug}>
           <div className="article-list-meta"><time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt)}</time><span>{article.readingMinutes} min read</span></div>
-          <div><h3><Link to={`/articles/${article.slug}`}>{article.title}<span aria-hidden="true">↗</span></Link></h3><p>{article.summary}</p>{article.tags.length > 0 && <ul className="article-tags" aria-label="Subjects">{article.tags.map(item => <li key={item}>{item}</li>)}</ul>}</div>
+          <div><h3><Link to={`/articles/${article.slug}`}>{article.title}<span aria-hidden="true">→</span></Link></h3><p>{article.summary}</p>{article.tags.length > 0 && <ul className="article-tags" aria-label="Subjects">{article.tags.map(item => <li key={item}>{item}</li>)}</ul>}</div>
         </li>)}</ol> : <div className="articles-empty"><h3>No matching articles.</h3><p>Try another phrase or subject.</p><button type="button" onClick={() => setParams({})}>Clear filters →</button></div>}
-      </> : <div className="articles-empty"><span className="articles-empty-mark" aria-hidden="true">[ — ]</span><div><h3>No articles published yet.</h3><p>In the meantime, explore the learning library or take a look at what I’ve been building.</p><div className="articles-empty-links"><Link to="/learn">Explore Learn →</Link><Link to="/portfolio">Visit Portfolio →</Link></div></div></div>}
+      </> : <div className="articles-empty"><span className="articles-empty-mark" aria-hidden="true">[ — ]</span><div><h3>No articles published yet.</h3><p>In the meantime, explore the learning library or take a look at what I’ve been building.</p><div className="articles-empty-links"><Link to="/learn/paths">Explore Learn →</Link><Link to="/portfolio">Visit Portfolio →</Link></div></div></div>}
     </section>
   </ArticleLayout>;
 }

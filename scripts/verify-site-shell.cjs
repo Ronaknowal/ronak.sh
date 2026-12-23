@@ -107,7 +107,7 @@ async function capture(page, name, fullPage = false) {
     const firstStop = await route.locator('.home-route__start').getAttribute('href');
     assert.match(firstStop, /^\/learn\/topic\/[a-z0-9-]+$/);
     const whole = page.getByRole('button', { name: /Or open the whole curriculum/ });
-    assert.match(await whole.innerText(), /1,461 lessons · 29 tracks · 6 stages · 254 open now/);
+    assert.match(await whole.innerText(), /1,461 topics · 29 modules · 6 fields · \d+ published/);
     await whole.click();
     await page.getByRole('button', { name: /Deep Learning Fundamentals & Architectures/ }).click();
     await page.getByRole('button', { name: /^Perceptrons, Neurons & Activation Functions/ }).click();
@@ -134,7 +134,7 @@ async function capture(page, name, fullPage = false) {
     const portfolioSwitch = page.getByRole('button', { name: 'Browse site, current section: Portfolio' });
     await portfolioSwitch.click();
     await page.getByRole('navigation', { name: 'Site sections' }).getByRole('link', { name: 'Learn', exact: false }).click();
-    await page.locator('.workspace-hero').waitFor();
+    await page.locator('.workspace-path').first().waitFor();
     const learnSwitch = page.getByRole('button', { name: 'Browse site, current section: Learn' });
     await learnSwitch.focus();
     await page.keyboard.press('Enter');
@@ -143,7 +143,7 @@ async function capture(page, name, fullPage = false) {
     assert.equal(await learnSwitch.getAttribute('aria-expanded'), 'false');
     assert.ok(await learnSwitch.evaluate(element => element === document.activeElement));
     await learnSwitch.click();
-    await page.locator('.workspace-hero h1').click();
+    await page.locator('.workspace-page-heading h1').click();
     assert.equal(await learnSwitch.getAttribute('aria-expanded'), 'false');
     await learnSwitch.click();
     await page.getByRole('navigation', { name: 'Learning navigation' }).getByRole('link', { name: 'Paths', exact: true }).focus();
@@ -152,7 +152,7 @@ async function capture(page, name, fullPage = false) {
 
     for (const width of [1440, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const [route, selector] of [['/', '.home-hero'], ['/learn', '.workspace-hero'], ['/learn/paths', '.workspace-path'], ['/portfolio', '#portfolio-main']]) {
+      for (const [route, selector] of [['/', '.home-hero'], ['/learn', '.workspace-path'], ['/learn/paths', '.workspace-path'], ['/portfolio', '#portfolio-main']]) {
         await open(page, route, selector);
         await layout(page, `${route} at ${width}px`, route !== '/portfolio');
       }
@@ -160,7 +160,7 @@ async function capture(page, name, fullPage = false) {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, '/', '.home-hero');
     await capture(page, 'home-mobile.png', true);
-    await open(page, '/learn', '.workspace-hero');
+    await open(page, '/learn', '.workspace-path');
     await learnSwitch.click();
     await capture(page, 'section-switcher-mobile.png');
 

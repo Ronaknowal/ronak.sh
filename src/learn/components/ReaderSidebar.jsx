@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { topicMap } from "../data/catalogue";
 import ProgressBar from "./ProgressBar";
@@ -28,6 +28,9 @@ export default function ReaderSidebar({ contextLabel, contextType, navigationGro
   const progress = trackProgress(topicIds);
   const groupsRef = useRef(null);
   const revealCurrent = useRef(true);
+  // Phones only: the list starts closed so the lesson comes first.
+  const [listOpen, setListOpen] = useState(false);
+  const listId = useId();
 
   useEffect(() => {
     if (!currentGroup) return;
@@ -45,7 +48,7 @@ export default function ReaderSidebar({ contextLabel, contextType, navigationGro
     if (!revealCurrent.current) return;
     const container = groupsRef.current;
     const selected = container?.querySelector('[aria-current="page"]');
-    if (!selected) return;
+    if (!selected || !container.getClientRects().length) return;
     revealCurrent.current = false;
     const bounds = container.getBoundingClientRect();
     const item = selected.getBoundingClientRect();
@@ -54,10 +57,11 @@ export default function ReaderSidebar({ contextLabel, contextType, navigationGro
     if (item.top < bounds.top || item.bottom > bounds.bottom) {
       container.scrollTop += item.top - bounds.top - 12;
     }
-  }, [currentTopicId, currentGroup, openGroups]);
+  }, [currentTopicId, currentGroup, openGroups, listOpen]);
 
   const handleTopicClick = (topicId, moduleId) => {
     navigate(`${basePath}/${topicId}?module=${encodeURIComponent(moduleId)}`);
+    setListOpen(false);
     window.scrollTo(0, 0);
   };
 
@@ -72,15 +76,16 @@ export default function ReaderSidebar({ contextLabel, contextType, navigationGro
   };
 
   return (
-    <aside className="reader-sidebar" aria-label="Course contents">
+    <aside className={`reader-sidebar${listOpen ? " is-open" : ""}`} aria-label="Course contents">
       <div className="reader-sidebar__header">
         <div className="reader-sidebar__type">{contextType}</div>
         <div className="reader-sidebar__title">{contextLabel}</div>
         <div className="reader-sidebar__progress">{progress.done} of {progress.total} complete</div>
         <div style={{ marginTop: 7 }}><ProgressBar percent={progress.percent} /></div>
+        <button type="button" className="reader-sidebar__toggle" aria-expanded={listOpen} aria-controls={listId} onClick={() => { revealCurrent.current = !listOpen; setListOpen(!listOpen); }}>{listOpen ? "Close" : "Contents"}</button>
       </div>
 
-      <div className="reader-sidebar__groups" ref={groupsRef}>
+      <div className="reader-sidebar__groups" id={listId} ref={groupsRef}>
         {navigationGroups.map((group) => {
           const isOpen = openGroups.has(group.id);
           const groupDone = group.topicIds.filter((id) => isComplete(id)).length;

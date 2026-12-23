@@ -4,12 +4,12 @@ import "../learning-base.css";
 import "../learning-workspace.css";
 
 const sections = [
-  { id: "explore", label: "Explore", href: "/learn" },
   { id: "paths", label: "Paths", href: "/learn/paths" },
+  { id: "modules", label: "Modules", href: "/learn/modules" },
   { id: "projects", label: "Projects", href: "/learn/projects" },
 ];
 
-export default function LearningNav({ active = "explore" }) {
+export default function LearningNav({ active = "paths" }) {
   return (
     <SiteHeader section="learn" skipTarget="learning-main" className="site-header--learn">
         <nav className="workspace-nav__sections" aria-label="Learning navigation">

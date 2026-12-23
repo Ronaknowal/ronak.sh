@@ -6,7 +6,7 @@ export const homeTitle = "Ronak Sharma · Data Science Engineer & AI Builder";
 // Every other page: "<most specific> · <section> · ronak.sh".
 export const pageTitle = (...parts) => [...parts.filter(Boolean), "ronak.sh"].join(" · ");
 
-export const learnViewNames = { paths: "Paths", modules: "Modules", catalogue: "Catalogue", projects: "Projects" };
+export const learnViewNames = { paths: "Paths", modules: "Modules", catalogue: "Search", projects: "Projects" };
 
 export const descriptions = {
   home: "Data science engineer and AI builder. Projects I’ve shipped, and an interactive machine learning curriculum you can run, break and rebuild.",
