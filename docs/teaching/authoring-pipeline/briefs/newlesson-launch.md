@@ -34,3 +34,19 @@ Check for each of these before reporting:
 - **Labels** stay beside their own mark, never cross a line and are never dropped.
 - **Formulas.** Double every backslash inside JS strings, and scan the rendered KaTeX text for words such as "kappa", "cdot" or "times".
 - **Large files.** Do not put a file in public/ unless a page or another programme reads it.
+
+## A lesson can appear in more than one module
+
+It keeps one topic id and one file, and each module or path shows it at its own position. Follow "Share, split or link overlapping topics" in the skill's topic-design.md. This overrides any sibling lesson used as a model.
+
+- Before writing, search for overlapping topics and record each match and its decision in research.md. Do not re-teach the core of an existing lesson; link to it.
+- Never write "next in this module", "the previous lesson" or similar. Name and link related lessons and say what each adds.
+
+## More mistakes reviewers blocked in the second ten Generative Models lessons
+
+- **Untested causes.** A sentence that says why a result happened needs a run that tests that cause. Otherwise say that the cause was not studied.
+- **Bounds ranked as exact values.** An upper bound cannot show that one model is ahead of another.
+- **Undisclosed design choices.** If a data set, network or setting was changed after a result was seen, say so on the page wherever the result is used.
+- **Unequal comparisons.** Compare methods at the same guidance scale, step count or compute, or state the difference beside the numbers.
+- **Test the judge.** A classifier used to score pictures must be tested on the kind of picture it scores, including moved or altered ones.
+- **Paper versions.** Take figures from the version that is cited, and credit them to the exact model and setting.
