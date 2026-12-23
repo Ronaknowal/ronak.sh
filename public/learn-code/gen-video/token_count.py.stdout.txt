@@ -1,0 +1,20 @@
+an 81-frame clip of 480 x 832 pixels, step by step
+  pixels           81 x 480 x 832 x 3 = 97,044,480 numbers
+  latent           21 x 60 x 104 x 16 = 2,096,640 numbers, 46.3 times fewer
+  tokens           21 x 1,560 = 32,760
+  without the VAE  81 x 99,840 = 8,087,040 tokens of 2 x 2 pixels
+
+one block of width 1536, billions of multiply-adds
+  what one block compares           each token by itself    pairs of tokens
+  all tokens of the clip                   927               3,296.9
+  the tokens of one frame                  927                 157.0
+  one place in all frames                  927                   2.1
+  one 1024 x 1024 image, all tokens        116                  51.5
+  the two columns are equal at 6 d = 9,216 tokens
+
+published compression factors on clips of these sizes
+  Movie Gen, 256 frames, 768 x 768      32 x 2,304 =  73,728 tokens,  2,048 pixels each
+  Wan 2.1, 81 frames, 480 x 832         21 x 1,560 =  32,760 tokens,    987 pixels each
+  Wan 2.1, 81 frames, 720 x 1280        21 x 3,600 =  75,600 tokens,    987 pixels each
+  Wan 2.2 5B, 121 frames, 704 x 1280    31 x   880 =  27,280 tokens,  3,997 pixels each
+  LTX-Video, 121 frames, 512 x 768      16 x   384 =   6,144 tokens,  7,744 pixels each

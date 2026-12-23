@@ -1,0 +1,10 @@
+frame reader, digit named in real held-out frames: 0.983
+motion reader, first direction named in real held-out clips: 1.000
+
+                                flicker  distance  one-pixel     frame    motion
+                                        per frame      moves   Frechet   Frechet
+real clips                        0.000      1.00      1.000      0.00      1.51
+frozen on frame 1                 0.000      0.00      0.000      2.61    843.09
+frames in random order            0.000      1.57      0.437      0.00    126.69
+a new drawing in every frame      0.213      0.99      0.797      0.16      1.52
+whites dimmed                     0.000      1.00      1.000    100.56     58.44

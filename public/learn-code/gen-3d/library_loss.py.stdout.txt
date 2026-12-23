@@ -1,0 +1,3 @@
+density  largest gradient 0.0132; the two ways agree within a millionth: True
+grey     largest gradient 0.1108; the two ways agree within a millionth: True
+value of the 'loss' 8.49, half the squared length of the update 8.49

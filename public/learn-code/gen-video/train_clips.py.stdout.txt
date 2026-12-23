@@ -1,0 +1,22 @@
+budget per network: 5.97 trillion multiply-adds, batches of 32 clips
+frame       315,088 weights, 10.37 million multiply-adds per clip
+factorised  315,088 weights, 10.40 million multiply-adds per clip
+full        315,088 weights, 11.40 million multiply-adds per clip
+runs/frame-1.pt: 6,000 steps
+runs/factorised-1.pt: 5,986 steps
+runs/full-1.pt: 5,457 steps
+runs/inflated-1.pt: 6,000 + 2,993 steps
+runs/clean_past-1.pt: 5,457 steps
+runs/free_levels-1.pt: 5,457 steps
+runs/frame-2.pt: 6,000 steps
+runs/factorised-2.pt: 5,986 steps
+runs/full-2.pt: 5,457 steps
+runs/inflated-2.pt: 6,000 + 2,993 steps
+runs/clean_past-2.pt: 5,457 steps
+runs/free_levels-2.pt: 5,457 steps
+runs/frame-3.pt: 6,000 steps
+runs/factorised-3.pt: 5,986 steps
+runs/full-3.pt: 5,457 steps
+runs/inflated-3.pt: 6,000 + 2,993 steps
+runs/clean_past-3.pt: 5,457 steps
+runs/free_levels-3.pt: 5,457 steps

@@ -1,0 +1,18 @@
+average of all photos -0.25, average of the 'bright' photos 0.75
+
+no prompt (scale 0)            stops at
+  noise steps  20 to 980       -0.45
+  noise steps 500 to 980       -0.25
+  noise steps  20 to 500       -0.53
+  noise steps  20 to 200       -0.96, 1.35
+  noise steps  20 to 100       -1.00, 1.50
+  all steps, equal weights     -0.74
+  all steps, full gradient     -0.89, 1.14
+
+prompt 'bright', all steps     stops at
+  guidance scale 1             0.95
+  guidance scale 1.5           1.35
+  guidance scale 2             1.65
+  guidance scale 3             2.15
+  guidance scale 5             2.93
+  guidance scale 7.5           3.70

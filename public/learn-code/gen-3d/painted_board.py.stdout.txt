@@ -1,0 +1,8 @@
+two different heads, seen from the front, differ by 0.306 (RMS per pixel, scale -1 to 1)
+camera (degrees)   head against painted board
+             0.0   0.024
+            22.5   0.260
+            45.0   0.365
+            67.5   0.536
+            90.0   0.681
+           180.0   0.551

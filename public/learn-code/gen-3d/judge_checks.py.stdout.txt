@@ -1,0 +1,4 @@
+held-out pictures      digit judge right  front judge right
+unchanged                          0.980              1.000
+contrast doubled                   0.953              0.997
+blurred                            0.805              0.958

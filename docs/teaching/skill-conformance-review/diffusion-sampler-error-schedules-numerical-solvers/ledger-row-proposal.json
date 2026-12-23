@@ -1,0 +1,43 @@
+{
+  "topicId": "diffusion-sampler-error-schedules-numerical-solvers",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/diffusion-sampler-error-schedules-numerical-solvers/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T06:38:41.991462+00:00",
+      "manuscript": "src/learn/data/topics/sampler-error.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/sampler-error-reading-flow/SeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/sampler-error.jsx": "b4e4ba118c3cf225d1763685175dd10cc604fa2c73caf90469e357295baa7183",
+        "src/learn/components/lesson-labs/sampler-error-reading-flow/SeShared.jsx": "1d0e73b4b8dbf9e507e1b0509810519df054a6e648e58071b9b281a191f5a655",
+        "src/learn/components/lesson-labs/sampler-error-reading-flow/SeFigures.jsx": "0fd1a94bcb80ee7400cbf3cee3212c8a74844d98a72e56835bda902eead03f58",
+        "src/learn/components/lesson-labs/sampler-error-reading-flow/SeLabs.jsx": "710a16b026434348683fb4737fcf063607cfb64ad269e605531a7db4a4cc655e",
+        "src/learn/components/lesson-labs/sampler-error-reading-flow/sampler-error-reader.css": "e063d1db93902dc301de3d87e502b8b5a990e5e64b67361e4cf75ecf4b7e9f3b",
+        "src/learn/data/sampler-error-models.js": "69dee424d2170967395e9aa5685edc73ac77fd1753f2d33837c8506adbd0ebce",
+        "public/learn-code/sampler-error/README.md": "57c37a10c1d799b50ef24f4911c9f91b7460f91bc7fb7f53feebd237a5d6358b",
+        "public/learn-code/sampler-error/choose_sampler.py": "5572670f4b2421cdbd2fc32c75f041a81f5c41c5a856ee92483026d38db9f0d0",
+        "public/learn-code/sampler-error/churn.py": "f8435e95b0fa6183a160a6ed83fbaca1281fa500bc2de71c05e76d7a4a343f9f",
+        "public/learn-code/sampler-error/coupled_noise.py": "e5a6b685152c15f439fecbb8e8d2c4880ce4ea1399cafa1516588e4d16d05e3b",
+        "public/learn-code/sampler-error/data-provenance.md": "6bfd6bfab38bf44862f4415f0b1411f7e954aa1d266cd8b959baccd1906c1809",
+        "public/learn-code/sampler-error/diffusers_bridge.py": "126afedb68a6f054ab0e568a6664e675d298390d4468c96c754198f02f187cfd",
+        "public/learn-code/sampler-error/grids_and_ends.py": "363dd39181e7e9adfb5167af90d0f1bcc284c46759a7fa563cbdfc7cfce7c7b0",
+        "public/learn-code/sampler-error/guidance_stiffness.py": "89ce38c2539dc4fe8b30642ca7c7ff4042d8b228e373ab47fcab1066f7c5e020",
+        "public/learn-code/sampler-error/lab-reference.json": "9b4f549e10ecf55d61fc792cc151724c9bec0659868728a4b514741d01556cde",
+        "public/learn-code/sampler-error/measure_order.py": "5f39bb50a94f23fe3e8e8a57c1005b237e01e72df2e86ae30598797890400bc4",
+        "public/learn-code/sampler-error/net.py": "6e726c3ba4c363f8cf55daff5a4938d26e3bf991e54d99af4408888e88a3eddc",
+        "public/learn-code/sampler-error/page_data.py": "3e0da39e513676e1ca1faea751ba3b3e4ad3e762f73a3458d15368c9ac479dd5",
+        "public/learn-code/sampler-error/sampler-net.json": "d8b7385e6d5660273c5c292a41d610dad296d1e18e30cac34c54c20c75804ef5",
+        "public/learn-code/sampler-error/samplers.py": "8470e4d07d0301b959fe1373cd3383820b1eeaf49739148eb96623c69278dcb4",
+        "public/learn-code/sampler-error/three_errors.py": "6660c44ac20216ed2c73401fe3a311ba6ec5dae381e66f78192cab8a435c369a",
+        "public/learn-code/sampler-error/train_net.py": "1026638860de5ee11281d7a71c697561363482b4a7efb5d0849603eb137eece6",
+        "public/learn-code/sampler-error/two_bumps.py": "db530bc05534aab537af5271e5cc9aeaded0fe6ad99179dd91b0b1c4495c944d"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the new lesson (review.md author record), then close implementation."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-12-22",
+  "updatedOn": "2026-12-23",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -1355,6 +1355,27 @@
       "completedOn": "2026-12-22",
       "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/energy-based-models-ebms/review.md"
+    },
+    "3d-generation-text-to-3d-score-distillation-sampling": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/3d-generation-text-to-3d-score-distillation-sampling/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/3d-generation-text-to-3d-score-distillation-sampling/review.md"
+    },
+    "diffusion-sampler-error-schedules-numerical-solvers": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/diffusion-sampler-error-schedules-numerical-solvers/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/diffusion-sampler-error-schedules-numerical-solvers/review.md"
+    },
+    "video-generation-architectures-training": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/video-generation-architectures-training/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/video-generation-architectures-training/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

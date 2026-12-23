@@ -1,0 +1,45 @@
+judge on held-out heads: 1.000 right; 5.0 of 16 directions look like a front; nearest known picture 0.108 away
+brightest pixel in any known head 0.90, average contrast of a held-out picture 0.522
+
+directions (of 16) that look like a front, seeds 0 1 2        nearest   contrast
+view exact    scale 1    steps  20-980       5  5  5            0.103      0.501
+view exact    scale 1    steps  20-500       5  5  5            0.100      0.505
+view exact    scale 1    steps 500-980       5  5  5            0.108      0.502
+view exact    scale 7.5  steps  20-980       5  5  5            0.155      0.503
+view exact    scale 7.5  steps  20-500       5  5  5            0.113      0.506
+view exact    scale 7.5  steps 500-980       5  5  5            0.325      0.548
+view exact    scale 30   steps  20-980       5  5  5            0.325      0.531
+view exact    scale 30   steps  20-500       5  5  5            0.137      0.499
+view exact    scale 30   steps 500-980       3  3  3            0.542      0.629
+view sloppy   scale 1    steps  20-980      10 10 10            0.131      0.570
+view sloppy   scale 1    steps  20-500       5  5 10            0.120      0.544
+view sloppy   scale 1    steps 500-980      10 10 10            0.137      0.568
+view sloppy   scale 7.5  steps  20-980      10 10 10            0.186      0.587
+view sloppy   scale 7.5  steps  20-500       5  5  8            0.134      0.531
+view sloppy   scale 7.5  steps 500-980      10 10 10            0.366      0.631
+view sloppy   scale 30   steps  20-980       8  8  8            0.369      0.607
+view sloppy   scale 30   steps  20-500       5  5  5            0.158      0.512
+view sloppy   scale 30   steps 500-980       8  8  8            0.577      0.708
+view nothing  scale 1    steps  20-980      16 16 16            0.173      0.571
+view nothing  scale 1    steps  20-500      16 16 16            0.154      0.579
+view nothing  scale 1    steps 500-980      16 16 16            0.201      0.539
+view nothing  scale 7.5  steps  20-980      16 16 16            0.204      0.586
+view nothing  scale 7.5  steps  20-500       0  0  0            0.117      0.378
+view nothing  scale 7.5  steps 500-980      16 16 16            0.458      0.635
+view nothing  scale 30   steps  20-980      16 16 16            0.444      0.629
+view nothing  scale 30   steps  20-500       0  0  0            0.133      0.330
+view nothing  scale 30   steps 500-980       0  0  0            0.615      0.716
+
+wrong 'back view' labels   directions that look like a front, seeds 0 1 2
+                  0.00      5  5  5
+                  0.50      5  5  5
+                  0.70      5  5  5
+                  0.80      7  5 10
+                  0.90     10 10 10
+                  0.95     10 10 10
+
+eight runs with the exact view, scale 1
+average distance between two results       0.023
+between two held-out heads                 0.221
+from a result to the average known head    0.038
+from a held-out head to the average        0.160

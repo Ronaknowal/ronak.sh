@@ -1,0 +1,13 @@
+Wan's autoencoder, random weights: clip (3, 17, 64, 64) -> latent (16, 5, 8, 8)
+  the first frame alone gives the clip's first latent frame: True
+  a change in frame  1 reaches latent frames [1, 2, 3, 4, 5]
+  a change in frame  5 reaches latent frames [2, 3, 4, 5]
+  a change in frame  9 reaches latent frames [3, 4, 5]
+  a change in frame 17 reaches latent frames [5]
+
+a Wan transformer with one block: latent (16, 5, 8, 8) -> velocity (16, 5, 8, 8)
+  a change in latent frame 5 reaches the output of latent frames [1, 2, 3, 4, 5]
+
+the published sizes, built without values
+  Wan 2.1 1.3B: 1.42 billion weights, width 1536, 30 blocks
+  Wan 2.1 14B: 14.29 billion weights, width 5120, 40 blocks

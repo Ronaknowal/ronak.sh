@@ -2,9 +2,9 @@
 
 Generated from the live catalogue by `node scripts/build-curriculum-inventory.mjs`. Scope review: 9 September 2026. Regenerate after catalogue changes; this is a status report, not teaching policy.
 
-**1461 unique topics · 29 modules · 286 registered published lessons · 666 topic-specific briefs · 10 guided paths.**
+**1461 unique topics · 29 modules · 289 registered published lessons · 666 topic-specific briefs · 10 guided paths.**
 
-**795 older topics still need individual design.** Every module has domain guidance; this does not make those older topics fully planned or fact-checked. 794 topics have recorded prerequisite reviews; the remaining edges need individual review. Linux is the user-approved teaching reference.
+**795 older topics still need individual design.** Every module has domain guidance; this does not make those older topics fully planned or fact-checked. 796 topics have recorded prerequisite reviews; the remaining edges need individual review. Linux is the user-approved teaching reference.
 
 See [the research and scope plan](LEARNING-CURRICULUM-PLAN.md), [authoring handoff](../teaching/LESSON-AUTHORING-HANDOFF.md), and [full machine-readable inventory](curriculum-inventory.json).
 
@@ -17,8 +17,8 @@ See [the research and scope plan](LEARNING-CURRICULUM-PLAN.md), [authoring hando
 | Deep Learning Fundamentals & Architectures | 45 | 45 | 23 | 26 |
 | Large Language Models — Architecture, Training & Inference | 62 | 62 | 8 | 9 |
 | Reinforcement Learning | 33 | 0 | 2 | 4 |
-| Generative Models | 28 | 25 | 6 | 24 |
-| NLP, Computer Vision & Multimodal AI | 50 | 0 | 3 | 6 |
+| Generative Models | 28 | 28 | 6 | 26 |
+| NLP, Computer Vision & Multimodal AI | 50 | 1 | 3 | 7 |
 | Quantitative Trading, Financial Markets & Investment Engineering | 117 | 0 | 81 | 117 |
 | Neural Engineering & Computational Neuroscience | 92 | 0 | 92 | 92 |
 | Evolutionary & Bio-Inspired Algorithms | 17 | 0 | 1 | 1 |
@@ -46,7 +46,7 @@ Counts within modules may include shared topics. The headline counts each stable
 
 ## Delivery phases
 
-**286 current content checkpoints complete · 286 current implementations complete.**
+**289 current content checkpoints complete · 289 current implementations complete.**
 
 [The delivery ledger](../teaching/lesson-delivery-progress.json) preserves historical completion and tracks the current revision's content and implementation separately. Source changes can make a recorded completion stale; these counts do not silently approve changed versions. Publication and user acceptance remain separate. Use the topic CLI's delivery field before continuing a phase.
 
@@ -392,9 +392,9 @@ Counts within modules may include shared topics. The headline counts each stable
 | Normalizing Flows (RealNVP, Glow, Neural ODE) | advanced | published | design needed |
 | Autoregressive Image Models (PixelCNN, ImageGPT, VAR) | advanced | published | design needed |
 | Energy-Based Models (EBMs) | advanced | published | design needed |
-| 3D Generation (Text-to-3D, Score Distillation Sampling) | frontier | planned | design needed |
-| Video Generation Architectures & Training | frontier | planned | design needed |
-| Diffusion Sampler Error, Schedules & Numerical Solvers | intermediate | planned | brief |
+| 3D Generation (Text-to-3D, Score Distillation Sampling) | frontier | published | design needed |
+| Video Generation Architectures & Training | frontier | published | design needed |
+| Diffusion Sampler Error, Schedules & Numerical Solvers | intermediate | published | brief |
 
 ### NLP, Computer Vision & Multimodal AI
 
@@ -443,7 +443,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | Vision-Language Models (CLIP, SigLIP, BLIP-2) | intermediate | planned | design needed |
 | Multimodal LLMs (GPT-4V, Gemini, LLaVA, Qwen-VL) | advanced | planned | design needed |
 | Text-to-Image Systems Compared (DALL-E, Stable Diffusion, Flux, Midjourney) | advanced | planned | design needed |
-| Video Generation Architectures & Training | frontier | planned | design needed |
+| Video Generation Architectures & Training | frontier | published | design needed |
 | Audio/Music Generation (AudioLM, MusicGen, Udio, Suno) | frontier | planned | design needed |
 | Early Fusion Multimodality (Llama 4) | frontier | planned | design needed |
 | Any-to-Any Models (Unified Multimodal Generation) | frontier | planned | design needed |

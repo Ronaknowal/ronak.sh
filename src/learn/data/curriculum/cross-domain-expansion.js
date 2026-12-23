@@ -847,6 +847,8 @@ export const crossDomainPrerequisites = {
   "Image & Video Editing with Generative Models (Inpainting, InstructPix2Pix)": ["Diffusion Forward/Reverse Processes & DDIM Sampling", "Classifier-Free Guidance (CFG)", "Latent Diffusion & Stable Diffusion"],
   "Energy-Based Models (EBMs)": ["Generative Modelling: Density, Likelihood & Sampling", "Score-Based Models & SDEs", "Monte Carlo Methods & MCMC (Metropolis-Hastings, HMC, NUTS)"],
   "Autoregressive Image Models (PixelCNN, ImageGPT, VAR)": ["Generative Modelling: Density, Likelihood & Sampling", "Convolution, Pooling & Receptive Fields", "Self-Attention & Multi-Head Attention", "VQ-VAE & Discrete Latent Spaces"],
+  "Video Generation Architectures & Training": ["DiT (Diffusion Transformers)", "Latent Diffusion & Stable Diffusion", "Rectified Flow & Flow Matching", "Self-Attention & Multi-Head Attention"],
+  "3D Generation (Text-to-3D, Score Distillation Sampling)": ["Denoising Diffusion Probabilistic Models (DDPM)", "Classifier-Free Guidance (CFG)", "Score-Based Models & SDEs"],
   "Evaluation Metrics for Generative Models (FID, IS, CLIP Score)": ["Generative Modelling: Density, Likelihood & Sampling", "Entropy, Cross-Entropy & KL Divergence"],
   "Coordinate Frames, Transformations & Robot State": ["Geometry, Trigonometry & Coordinate Reasoning", P.vectors],
   "Forward & Inverse Kinematics": [P.frame],

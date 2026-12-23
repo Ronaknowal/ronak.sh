@@ -1,0 +1,8 @@
+tokens that the token in frame 2, row 2, column 2 can depend on, of 64
+rule      after 1 block   2 blocks   3 blocks   pairs compared per block
+full                 64         64         64   4,096
+causal               32         32         32   2,560
+window               48         64         64   2,560
+turns                16         64         64   1,024 and 256
+
+attention along time: masked and reshaped give the same tokens: True

@@ -1,0 +1,60 @@
+{
+  "topicId": "3d-generation-text-to-3d-score-distillation-sampling",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/3d-generation-text-to-3d-score-distillation-sampling/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T06:11:41.564337+00:00",
+      "manuscript": "src/learn/data/topics/gen-3d.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/gen-3d-reading-flow/Gen3dFigures.jsx",
+      "files": {
+        "src/learn/data/topics/gen-3d.jsx": "ed681264a0d7c704c9f98a394a0cbc7df97326a4e1fe3f84bd441ca4d072ccfa",
+        "src/learn/components/lesson-labs/gen-3d-reading-flow/Gen3dShared.jsx": "f9573685e8361f06e60886e0e266adba7561be55cf13dc2f2a9e65847aedb3de",
+        "src/learn/components/lesson-labs/gen-3d-reading-flow/Gen3dFigures.jsx": "cace7efb922962d5a23f6bf41e599f79177fbb711678634b0193aaa1e65e6f7e",
+        "src/learn/components/lesson-labs/gen-3d-reading-flow/Gen3dLabs.jsx": "d60d65c32333be10699d6ec917f51505feb18f7546fc676761d494e10baf1da1",
+        "src/learn/components/lesson-labs/gen-3d-reading-flow/gen-3d-reader.css": "21b7b646748eed88900030f3bdc956fb5680b569e2454b9a846764d38005d1ef",
+        "src/learn/data/gen-3d-models.js": "99ac97ac725a9f9c9e3d4263ff11d109a7928201bda2cc7a815e6119ffac00aa",
+        "public/learn-code/gen-3d/README.md": "91f643a03ab951d5eec7dea18ab7d1054c593e16a9dec7da1c30c03ffac8e31d",
+        "public/learn-code/gen-3d/annealed_lamp.py": "785bbf3466cbdfec02e3d076ae7eec82a8f84dd57c0fde143436f459ed490c10",
+        "public/learn-code/gen-3d/annealed_lamp.py.stdout.txt": "fb1b72ea8baab2100b1a89a552fbe0c779b83c8d163146b04ae5c3bacc527cb0",
+        "public/learn-code/gen-3d/board.json": "8a75959f362ddf4cf0ba7308b53e788ee12ddbcbdd33f1842957fea7a751e6bb",
+        "public/learn-code/gen-3d/cfg_core.py": "787fcb70839c04e3a7505f47c2f959400a45a32f683921e11b4c650815be5bb6",
+        "public/learn-code/gen-3d/data-provenance.md": "6e49d0afb5f12f6c32be08468ece863873c85906a76c23c239231a22bc3bbf8d",
+        "public/learn-code/gen-3d/ddim_core.py": "07c11f03798b0aab948a56cab57d3aaec41993380c7e805eb532bb280b50526b",
+        "public/learn-code/gen-3d/ddpm_core.py": "04e646262f2872409a7b28f60a444a270e905c5a15d87253fd2bfaf6031dfcc4",
+        "public/learn-code/gen-3d/digit_distillation.py": "3d45aed874b99e79793a5ef92ce71b3e39da0c3ed9caf30bfdc8e605d2ec1d45",
+        "public/learn-code/gen-3d/digit_distillation.py.stdout.txt": "81c2928c4839f19441dc93e15170c5412ed2f824ffdfbe7d14a417db4051bc41",
+        "public/learn-code/gen-3d/digits.json": "e7e9eb9cc779733a4aef86b1691f48966519ef5186ccacce25216ca185c3c229",
+        "public/learn-code/gen-3d/front_share.py": "b33176875da9578024a1197d78af2fe549b05a033f0dea9bab689b210e7776c1",
+        "public/learn-code/gen-3d/front_share.py.stdout.txt": "01e24363f0807d42a5e48be745eadbbdbf10b77d47ebea8b6cbc40f1d86d4f87",
+        "public/learn-code/gen-3d/head_critic.py": "7d7aae7a373acce0b68e3086cdb70cda44c56c8263ca66ea2697e8649d808a92",
+        "public/learn-code/gen-3d/head_distillation.py": "0a149fc75f05fb14eb68bcebf7b96eddf28edb42fd44c5803b05299371787888",
+        "public/learn-code/gen-3d/head_distillation.py.stdout.txt": "3f057fd47db09b4542b1a190f31c9b4b4200480317bddb1261d22c428f46a1b2",
+        "public/learn-code/gen-3d/head_scene.py": "b6550dd80fa265d647de0ac12bc0f1b0f4e1795739cdb8167a5787208034b239",
+        "public/learn-code/gen-3d/heads.json": "c50acf0b24508562ebfb56d0c7683a7cb5398d3568c8540fff20524d0197faec",
+        "public/learn-code/gen-3d/judge_checks.py": "f66fdd7172feb2b12a216b43da878e0ddcf0e081f0e65ee90ec512adcb038624",
+        "public/learn-code/gen-3d/judge_checks.py.stdout.txt": "77c1e1a4e825fb7234511312056452c413b6d4f83a6cc579e442811eaca60e5d",
+        "public/learn-code/gen-3d/lamp_landscape.py": "c3d2916a685c5b281c066f973c2e5560c92b3cd3db5a42b5f85264e9ab7cf245",
+        "public/learn-code/gen-3d/lamp_landscape.py.stdout.txt": "7ed2939cc52ae4d5ef30901760ca11dff015080af509a02a34e958a66ef8d94d",
+        "public/learn-code/gen-3d/library_loss.py": "e3c0a90b81cb09136b99526c5f1e628c1cfa928d899f13402e56b58f4e442c8c",
+        "public/learn-code/gen-3d/library_loss.py.stdout.txt": "96590330b940004a0ad87c339301eabf309800b0c98354c0a49fb962c53ae73e",
+        "public/learn-code/gen-3d/mixture_2d.py": "839f3b493f2affde27a0494c1fb0ed902cd20809e284a202007434e8fffc92d6",
+        "public/learn-code/gen-3d/one_ray.py": "4a6c92a872a2978e98a7b0e1e958904fc3ced1ac43255268dfac5aa625a846a4",
+        "public/learn-code/gen-3d/one_ray.py.stdout.txt": "c977400138e9b0ba75852e9f8247b8b5ac7d7df77b434f8694e5df52ace072f1",
+        "public/learn-code/gen-3d/painted_board.py": "0f9ed25c4b4de0d55604e07a000af86ae758a42bcb050039396d202a253f27f8",
+        "public/learn-code/gen-3d/painted_board.py.stdout.txt": "afd0688bcaaf9eb91daeffe537a58c6778ce47c5c687fc76702c98e7d9433f9d",
+        "public/learn-code/gen-3d/plane.json": "0c768677ec8e09fd9d0212647d71410aee45b81adb682e1d496a01c86f8ac916",
+        "public/learn-code/gen-3d/plane_particles.py": "1bcd8a6244bc9cdb70749fcc252aea389790f0fa630a0d9d2b1da2b4f9255551",
+        "public/learn-code/gen-3d/plane_particles.py.stdout.txt": "c0fb1cbca731cc5a99297c4f95f933f01233e6f5a870041a1c2e5df4f1dfa3c2",
+        "public/learn-code/gen-3d/sds_step.py": "469cec1bb13b566fc0d410fa926d339851355509b4e74e11eb886d93b8745c06",
+        "public/learn-code/gen-3d/sds_step.py.stdout.txt": "223c42aae8c89267a5b0eaa2ce2914f612ea6d7368154ef30e8009298078cdf7"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

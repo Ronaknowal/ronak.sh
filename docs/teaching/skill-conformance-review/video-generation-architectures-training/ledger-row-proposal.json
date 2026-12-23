@@ -1,0 +1,49 @@
+{
+  "topicId": "video-generation-architectures-training",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/video-generation-architectures-training/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T07:38:45.000Z",
+      "manuscript": "src/learn/data/topics/gen-video.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/gen-video-reading-flow/GvFigures.jsx",
+      "files": {
+        "src/learn/data/topics/gen-video.jsx": "8e5d1ee6f606941009f872dd38814a29a5cfa509ee1d97e57fba81a445fe34cb",
+        "src/learn/data/gen-video-models.js": "e18045ddbbdaba4a1972d054159ee445a77796f5a230f7d8f527e6c776a40541",
+        "src/learn/components/lesson-labs/gen-video-reading-flow/GvShared.jsx": "e6b6a994faabacf7f3a7c1f4861859879a0af75d5cfc35e1bb97951e95e72e1c",
+        "src/learn/components/lesson-labs/gen-video-reading-flow/GvFigures.jsx": "f5cd218a6dc5d6dbbe448af27b2f6574bee5760778481a9f01c3aa16fe08d74d",
+        "src/learn/components/lesson-labs/gen-video-reading-flow/GvLabs.jsx": "dd881eae4bfe9713fbb812784b4eeea52cfa41d75da5a376d072e93eb6552ae3",
+        "src/learn/components/lesson-labs/gen-video-reading-flow/gen-video-reader.css": "a04ceac0d1a7f1ed60c769c06c7790bee4522015b4bb939e8aae83c180c1107e",
+        "public/learn-code/gen-video/README.md": "fe1d7206849e90b9ac061e1062d1b94497c72c6d88311ff9a6a539e364bce626",
+        "public/learn-code/gen-video/attention_types.py": "78eb5a8f9b7a9ebea6fa276507b72a5a3739670243a8d7b18e40e0a09b626900",
+        "public/learn-code/gen-video/attention_types.py.stdout.txt": "5a172f0bdb840e81def9e31f68d66ac83abd241b1edbfdb7daef4744a8e599ae",
+        "public/learn-code/gen-video/causal_conv.py": "126da37f17ae7da0405c0ac831ca5bbadb3e1acca4451d84ed6ef7de65ba833f",
+        "public/learn-code/gen-video/causal_conv.py.stdout.txt": "9f0ea073ec2673bcbd6f83afc7632cabb31d154b546d33a2bab11ed771752792",
+        "public/learn-code/gen-video/clip-metrics.json": "1b95dcaf8996c59242195c027aa708418242f7c2684e952da5e6ab395eb083b7",
+        "public/learn-code/gen-video/clip_core.py": "c90ae2d82eb4b819241bf2006a9a63b19dd51762d508af121630095dfdb48060",
+        "public/learn-code/gen-video/clip_metrics.py": "34c831ab97a7e16783c403abfebd71ff5738baa5e8005b7c5233e18750cb7fe7",
+        "public/learn-code/gen-video/clip_metrics.py.stdout.txt": "12bb6d201b8c6c33fac5336b1fea57876a3475ad636726b886584b9333a9c6b8",
+        "public/learn-code/gen-video/compare.json": "0ba056dba664fbfabf6d63871159dc4da0d3762b45f515566be79909da23e90f",
+        "public/learn-code/gen-video/compare.py": "fd283491b822373076c7461837dc5f16c7b1b9137a5761e44ad4b7d0f700a75c",
+        "public/learn-code/gen-video/compare.py.stdout.txt": "2508559f04d9538543d26441058aff5f69e97b9d2431993003f7aaa8a2afef86",
+        "public/learn-code/gen-video/data-provenance.md": "ae7a72103f2bfc371dac22f60eaa7ddedd31a5269d31ef6d67a5e25c6480cdd6",
+        "public/learn-code/gen-video/diffusers_bridge.py": "bc82d55c785347725412a7e0abbdea7ecf3ea32182dec6bcea7552713d764a6e",
+        "public/learn-code/gen-video/diffusers_bridge.py.stdout.txt": "1863a7eedad5e9e1a6eae1ee2da29a357d5c285ddd7b97d4d0e9940aa2d91cca",
+        "public/learn-code/gen-video/judges.py": "5d2040640e7bbb0c222ce2c46e977b79184d621c3595269501b3ee0f785e2dbe",
+        "public/learn-code/gen-video/rollout.json": "77169f5ee2bf59f2e073a0a7ee3e9681e2dd0efda1652eff75b4ae29bc3e0032",
+        "public/learn-code/gen-video/rollout.py": "83ce4ff600b63e17792c5055170d6c459228cece266d0f07e2acdd1bf4b6ad68",
+        "public/learn-code/gen-video/rollout.py.stdout.txt": "949d65e27f4b0e67115e7c9ce71efdec8ed3c9d3c2db82f08932e60a0e117253",
+        "public/learn-code/gen-video/token_count.py": "41ae2c1e2bb27e2abcb92bc94ca6b3322852641aeb943e6dd919296594fe42be",
+        "public/learn-code/gen-video/token_count.py.stdout.txt": "1b69f3d7dc2eb71842ab754d8f484c7375576f09add0979199dc804593fcaa5a",
+        "public/learn-code/gen-video/train_clips.py": "2a0bd433c80dcd6feea792a0be22186051e76d2ed70fb3e83c269d92af636062",
+        "public/learn-code/gen-video/train_clips.py.stdout.txt": "e8011fcb9ebbf9e93077a44c4375fd09e8285bd17e4e71ee030b22d8b34060c0"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent check of the round 1 corrections, then close implementation."
+  }
+}

@@ -1,0 +1,17 @@
+causal padding: 17 frames give 5 latent frames
+  latent 1 reads frames 1 to 1
+  latent 2 reads frames 1 to 5
+  latent 3 reads frames 1 to 9
+  latent 4 reads frames 5 to 13
+  latent 5 reads frames 9 to 17
+ordinary padding: 17 frames give 5 latent frames
+  latent 1 reads frames 1 to 5
+  latent 2 reads frames 1 to 9
+  latent 3 reads frames 5 to 13
+  latent 4 reads frames 9 to 17
+  latent 5 reads frames 13 to 17
+
+one picture alone gives the clip's first latent: True
+ordinary padding, the same test:                 False
+17 frames in pieces of 1, 4, 4, 4, 4 equal the whole: True
+nn.Conv3d after F.pad gives the same layer: True

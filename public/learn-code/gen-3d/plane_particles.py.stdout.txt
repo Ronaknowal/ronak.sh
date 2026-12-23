@@ -1,0 +1,27 @@
+                                    height        spread        spread
+                                   of mean    in a group    of all 256
+data of the class                     1.00         0.776         0.776
+scale 1: ordinary sampling            0.98         0.787         0.787
+scale 1: SDS, one at a time           1.00         0.000         0.017
+scale 1: groups of 2                  1.00         0.510         0.510
+scale 1: groups of 4                  1.00         0.719         0.719
+scale 1: groups of 16                 1.00         0.769         0.769
+scale 1: groups of 64                 1.00         0.777         0.777
+scale 2: ordinary sampling            1.44         0.604         0.604
+scale 2: SDS, one at a time           1.67         0.000         0.015
+scale 2: groups of 2                  1.68         0.380         0.380
+scale 2: groups of 4                  1.68         0.486         0.486
+scale 2: groups of 16                 1.68         0.519         0.519
+scale 2: groups of 64                 1.68         0.525         0.525
+scale 4: ordinary sampling            1.93         0.517         0.517
+scale 4: SDS, one at a time           2.67         0.000         0.032
+scale 4: groups of 2                  2.67         0.263         0.264
+scale 4: groups of 4                  2.67         0.341         0.342
+scale 4: groups of 16                 2.67         0.378         0.378
+scale 4: groups of 64                 2.67         0.387         0.387
+scale 7.5: ordinary sampling          2.48         0.472         0.472
+scale 7.5: SDS, one at a time         3.97         0.000         0.056
+scale 7.5: groups of 2                3.97         0.232         0.235
+scale 7.5: groups of 4                3.97         0.312         0.313
+scale 7.5: groups of 16               3.97         0.358         0.359
+scale 7.5: groups of 64               3.97         0.370         0.370
