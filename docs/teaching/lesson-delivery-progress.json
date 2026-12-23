@@ -39667,7 +39667,7 @@
         "manuscript": "src/learn/data/topics/automl-neural-architecture-search-nas.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/AutomlFigures.jsx",
         "files": {
-          "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "17dc26940dee8405561f5143e53d6e7deff6488fd47692fa618a41ab4ff8d14e",
+          "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "1f38665017c406332b72dddc684072ffb1f44e7237e63c377ade683428f364d2",
           "src/learn/components/lesson-labs/AutomlShared.jsx": "9282039fc1c7c8d33da75e811183d196e1e37bbea56ced16fffc2b8774390a33",
           "src/learn/components/lesson-labs/AutomlFigures.jsx": "600e40d360a4c77335236e7d4bb5de1ea06d9134e7fc56f636d3615ec7408007",
           "src/learn/components/lesson-labs/AutomlLabs.jsx": "0f5747b64d12223a3f121d8065e15953c257aef8e41831d82d58e68ccda3f527",
@@ -39683,7 +39683,7 @@
         "status": "complete",
         "completedAt": "2026-12-02T00:56:50.793533+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "17dc26940dee8405561f5143e53d6e7deff6488fd47692fa618a41ab4ff8d14e",
+          "src/learn/data/topics/automl-neural-architecture-search-nas.jsx": "1f38665017c406332b72dddc684072ffb1f44e7237e63c377ade683428f364d2",
           "src/learn/components/lesson-labs/AutomlShared.jsx": "9282039fc1c7c8d33da75e811183d196e1e37bbea56ced16fffc2b8774390a33",
           "src/learn/components/lesson-labs/AutomlFigures.jsx": "600e40d360a4c77335236e7d4bb5de1ea06d9134e7fc56f636d3615ec7408007",
           "src/learn/components/lesson-labs/AutomlLabs.jsx": "0f5747b64d12223a3f121d8065e15953c257aef8e41831d82d58e68ccda3f527",
@@ -63290,7 +63290,7 @@
         "manuscript": "src/learn/data/topics/vector-databases.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/vector-databases/VdbFigures.jsx",
         "files": {
-          "src/learn/data/topics/vector-databases.jsx": "f0d1360aeb285da36cfd91bf80e998fa0965c367c3d3dbfa66216ff3876823a0",
+          "src/learn/data/topics/vector-databases.jsx": "99d1f21e60f009de13a29850c91146b7059596cc551091dbb397d547f43219ca",
           "src/learn/components/lesson-labs/VectorDatabaseLabs.jsx": "e5e6efae415aa5ee67a59484f217dab32218bc4b3544de6b6433131033bd40c1",
           "src/learn/components/lesson-labs/vector-databases/VdbFigures.jsx": "d9e7f6b88f4f04d75031e6c74cbe1430d68f851d2107074e7ced4c169d3a942e",
           "src/learn/components/lesson-labs/vector-databases/VdbShared.jsx": "762b48b383e7ee7a3627fac6f66777a84b66318eca104f394f693c22205855c9",
@@ -63305,7 +63305,7 @@
         "status": "complete",
         "completedAt": "2026-12-02T18:32:28.365125+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/vector-databases.jsx": "f0d1360aeb285da36cfd91bf80e998fa0965c367c3d3dbfa66216ff3876823a0",
+          "src/learn/data/topics/vector-databases.jsx": "99d1f21e60f009de13a29850c91146b7059596cc551091dbb397d547f43219ca",
           "src/learn/components/lesson-labs/VectorDatabaseLabs.jsx": "e5e6efae415aa5ee67a59484f217dab32218bc4b3544de6b6433131033bd40c1",
           "src/learn/components/lesson-labs/vector-databases/VdbFigures.jsx": "d9e7f6b88f4f04d75031e6c74cbe1430d68f851d2107074e7ced4c169d3a942e",
           "src/learn/components/lesson-labs/vector-databases/VdbShared.jsx": "762b48b383e7ee7a3627fac6f66777a84b66318eca104f394f693c22205855c9",
@@ -65740,7 +65740,7 @@
         "manuscript": "src/learn/data/topics/data-curation-deduplication.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/DataCurationFlow.jsx",
         "files": {
-          "src/learn/data/topics/data-curation-deduplication.jsx": "a7df75ed6ca55dfbf83c75c39972f475c894ae776e52243a006c37c48b60fc22",
+          "src/learn/data/topics/data-curation-deduplication.jsx": "526604928526fc972cd0d7b88c0c94a85031b04e4febf9a39d4fc18849f0f4fb",
           "src/learn/components/lesson-labs/DataCurationFlow.jsx": "e321a080f172b0d50f6d0dfe34667d7f5f57e6ea121fbcea71dd2d8ee09f112c",
           "src/learn/components/lesson-labs/data-curation-flow.css": "b48a074e1f606264e52ca020ca347912deea3c5ce1f66e0bb4310d4a31960d07",
           "src/learn/data/data-curation-models.js": "99fa652886d139a5db979f75b3b4301164174fe8a20c85bf1944f15254ab9e35",
@@ -65767,7 +65767,7 @@
         "status": "complete",
         "completedAt": "2026-12-06T00:16:24.512921+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/data-curation-deduplication.jsx": "a7df75ed6ca55dfbf83c75c39972f475c894ae776e52243a006c37c48b60fc22",
+          "src/learn/data/topics/data-curation-deduplication.jsx": "526604928526fc972cd0d7b88c0c94a85031b04e4febf9a39d4fc18849f0f4fb",
           "src/learn/components/lesson-labs/DataCurationFlow.jsx": "e321a080f172b0d50f6d0dfe34667d7f5f57e6ea121fbcea71dd2d8ee09f112c",
           "src/learn/components/lesson-labs/data-curation-flow.css": "b48a074e1f606264e52ca020ca347912deea3c5ce1f66e0bb4310d4a31960d07",
           "src/learn/data/data-curation-models.js": "99fa652886d139a5db979f75b3b4301164174fe8a20c85bf1944f15254ab9e35",
@@ -85183,7 +85183,7 @@
         "manuscript": "src/learn/data/topics/embedding-models-vector-db.jsx",
         "visualSpecifications": "src/learn/components/lesson-labs/EmbeddingVectorDbDrawings.jsx",
         "files": {
-          "src/learn/data/topics/embedding-models-vector-db.jsx": "0071d8afd9fd3dba8e5a3fee1bba6590fa2327647df32e04a27288d85b3cab08",
+          "src/learn/data/topics/embedding-models-vector-db.jsx": "82f945ba60f271dd92d8948928b70538df9049420bd9cc67ba9bba0efbac9784",
           "src/learn/components/lesson-labs/EmbeddingVectorDbShared.jsx": "33253d09d0f4be752d291926e08959607137df14b67ac20b909ee2fd4039de52",
           "src/learn/components/lesson-labs/EmbeddingVectorDbDrawings.jsx": "651166e42698711478b0abb09236f2285fb5182c28e858d23a57b58aa1c9f4c4",
           "src/learn/components/lesson-labs/EmbeddingVectorDbLabs.jsx": "18705c398bedaf9ae8363676510978d492af31cd3042179be79b9dff8bbdb409",
@@ -85222,7 +85222,7 @@
         "status": "complete",
         "completedAt": "2026-12-10T14:37:50.542735+00:00",
         "reviewedFiles": {
-          "src/learn/data/topics/embedding-models-vector-db.jsx": "0071d8afd9fd3dba8e5a3fee1bba6590fa2327647df32e04a27288d85b3cab08",
+          "src/learn/data/topics/embedding-models-vector-db.jsx": "82f945ba60f271dd92d8948928b70538df9049420bd9cc67ba9bba0efbac9784",
           "src/learn/components/lesson-labs/EmbeddingVectorDbShared.jsx": "33253d09d0f4be752d291926e08959607137df14b67ac20b909ee2fd4039de52",
           "src/learn/components/lesson-labs/EmbeddingVectorDbDrawings.jsx": "651166e42698711478b0abb09236f2285fb5182c28e858d23a57b58aa1c9f4c4",
           "src/learn/components/lesson-labs/EmbeddingVectorDbLabs.jsx": "18705c398bedaf9ae8363676510978d492af31cd3042179be79b9dff8bbdb409",
@@ -87822,7 +87822,7 @@
       "nextAction": "Accepted in closure round 2; one README line added."
     }
   },
-  "updatedAt": "2026-12-22T23:45:58.519573+00:00",
+  "updatedAt": "2026-12-23T03:26:44.859041+00:00",
   "artifactRetirement": {
     "date": "2026-10-10",
     "record": "docs/engineering/evidence/authoring-artifact-retirement-2026-10-10.json",

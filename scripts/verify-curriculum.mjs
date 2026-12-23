@@ -5,6 +5,7 @@ import { topicCatalogue, orderWithPrerequisites } from "../src/learn/data/curric
 import { learningPaths, trackGroups, getPathTopicIds, getPathNavigationGroups } from "./lib/authoring-curriculum.mjs";
 import { getDomainGuidance } from "../src/learn/data/curriculum/domain-guidance.js";
 import { slugify } from "../src/learn/data/topic-id.js";
+import { topicAliases, resolveTopicId } from "../src/learn/data/topic-aliases.js";
 import { tracks } from "./lib/authoring-curriculum.mjs";
 
 const errors = [];
@@ -45,8 +46,9 @@ check(new Set(learningPaths.map((route) => route.id)).size === learningPaths.len
 
 const baselinePath = new URL("../docs/curriculum/pre-expansion-topic-ids.json", import.meta.url);
 const baseline = JSON.parse(fs.readFileSync(baselinePath, "utf8"));
-for (const id of baseline) check(Boolean(topicCatalogue[id]), `Existing topic removed or renamed: ${id}`);
-const baselineSet = new Set(baseline);
+for (const id of baseline) check(Boolean(topicCatalogue[resolveTopicId(id)]), `Existing topic removed or renamed without an alias: ${id}`);
+for (const id of Object.keys(topicAliases)) check(!topicCatalogue[id], `An alias hides a live topic: ${id}`);
+const baselineSet = new Set(baseline.map(resolveTopicId));
 for (const topic of Object.values(topicCatalogue)) {
   if (!baselineSet.has(topic.id) || ["hardware-systems", "computational-neuroscience"].includes(topic.trackId)) {
     check(Boolean(topic.blueprint), `Required individual authoring brief missing: ${topic.title}`);
@@ -103,4 +105,4 @@ const fixture = { a: { prerequisiteIds: ["b", "c"] }, b: { prerequisiteIds: ["d"
 assert.deepEqual(orderWithPrerequisites(["a", "c"], fixture), ["d", "b", "c", "a"]);
 assert.throws(() => orderWithPrerequisites(["absent"], fixture), /Unknown/);
 assert.throws(() => orderWithPrerequisites(["a"], { a: { prerequisiteIds: ["b"] }, b: { prerequisiteIds: ["a"] } }), /cycle/);
-console.log(`PASS: ${trackIds.length} modules, ${fullOrder.length} stable topics, ${Object.values(topicCatalogue).filter((t) => t.blueprint).length} individual briefs, ${learningPaths.length} paths. Prerequisite graphs are acyclic and included as supporting topics; reading order follows module contents. Shared memberships and all ${baseline.length} pre-expansion topic IDs preserved. Unknown older dependencies remain unreviewed.`);
+console.log(`PASS: ${trackIds.length} modules, ${fullOrder.length} stable topics, ${Object.values(topicCatalogue).filter((t) => t.blueprint).length} individual briefs, ${learningPaths.length} paths. Prerequisite graphs are acyclic and included as supporting topics; reading order follows module contents. Shared memberships and all ${baseline.length} pre-expansion topic IDs resolve, ${Object.keys(topicAliases).length} through a merge or rename. Unknown older dependencies remain unreviewed.`);

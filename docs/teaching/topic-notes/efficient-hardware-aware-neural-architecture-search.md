@@ -1,6 +1,6 @@
-# Authoring notes: Neural Architecture Search (NAS)
+# Authoring notes: Efficient & Hardware-Aware Neural Architecture Search
 
-Canonical topic ID: `neural-architecture-search-nas`
+Canonical topic ID: `efficient-hardware-aware-neural-architecture-search` (formerly `neural-architecture-search-nas`)
 
 ## 2026-09-12 — Build specialist NAS on the prepared classical foundation
 
@@ -15,3 +15,13 @@ Canonical topic ID: `neural-architecture-search-nas`
 - Evidence: [DARTS, sections 2.1–2.4](https://arxiv.org/pdf/1806.09055), [NASWOT, section 3 and ablations](https://proceedings.mlr.press/v139/mellor21a/mellor21a.pdf), [MnasNet](https://arxiv.org/pdf/1807.11626), and the [AutoML book's NAS chapter](https://automl.org/wp-content/uploads/2019/05/AutoML_Book.pdf), inspected for the originating packet on 12 September 2026. Its design gives exact reading extent. No specialist native NAS benchmark or hardware timing was run in this content-only task.
 - Resolution: not yet reviewed by the destination's author; assess, adapt, route or reject with reasons under the current note workflow.
 - Implementation/verification links: none yet; this note does not authorize implementing the destination.
+
+## 2026-12-23 — Scope after the overlap review
+
+- Status: open
+- Origin: the overlap review recorded under "Shared and narrowed topics" in the [curriculum plan](../../curriculum/LEARNING-CURRICULUM-PLAN.md). The user approved the decision; the outline below is a starting scope, not a finished design.
+- Related lesson: `automl-neural-architecture-search-nas`. Link to it by name.
+- Teach here: weight sharing in convolutional search, search cost, and accuracy traded against latency measured on the target device.
+- Do not teach again: search space, strategy and evaluator, the DARTS mixture and bilevel gradient.
+- Existing coverage: compared by title, and by section headings where the related lesson is published. Read that lesson in full before writing.
+- Resolution: not yet reviewed

@@ -3,6 +3,7 @@ import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { fonts } from "./styles";
 import LearningNav from "./components/LearningNav.jsx";
 import { topicMap } from "./data/catalogue";
+import { resolveTopicId } from "./data/topic-aliases.js";
 import { tracks } from "./data/tracks";
 import { getLearningRoute, getTracks, learningPaths, trackGroups } from "./data/curriculum";
 import useProgress from "./hooks/useProgress";
@@ -13,7 +14,8 @@ import { pageTitle } from "../app/pageMeta.js";
 const fullTrackIds = trackGroups.flatMap((group) => group.trackIds);
 
 export default function Reader() {
-  const { trackId, pathId, topicId } = useParams();
+  const { trackId, pathId, topicId: requestedTopicId } = useParams();
+  const topicId = requestedTopicId && resolveTopicId(requestedTopicId);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { isComplete, toggleComplete, trackProgress } = useProgress();
@@ -52,6 +54,9 @@ export default function Reader() {
   useEffect(() => {
     if ((pathId && !path) || (trackId && !track)) {
       navigate("/learn", { replace: true });
+    } else if (topicId !== requestedTopicId && topicIsInContext) {
+      // An old address of a merged or renamed topic: keep the module the reader came from.
+      navigate(`${basePath}/${topicId}${requestedModule ? `?module=${requestedModule}` : ""}`, { replace: true });
     } else if (!topicIsInContext) {
       // A focused route can change without invalidating an old topic link.
       navigate(topic ? `/learn/topic/${topic.id}` : "/learn", { replace: true });
@@ -60,7 +65,7 @@ export default function Reader() {
       // switch the page before the learner chooses Next.
       navigate(`${basePath}/${currentTopicId}`, { replace: true });
     }
-  }, [navigate, path, pathId, topic, topicIsInContext, track, trackId, topicId, basePath, currentTopicId]);
+  }, [navigate, path, pathId, topic, topicIsInContext, track, trackId, topicId, requestedTopicId, requestedModule, basePath, currentTopicId]);
 
   if (!topicIsInContext || !contextTracks.length) return null;
 

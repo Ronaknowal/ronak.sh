@@ -70,6 +70,10 @@ The user authorized fixing module sequencing and completing all seven remaining 
 
 For an authorized domain batch, select a small foundation-to-application slice with usable prerequisites, implement and validate it, and respect the requested review boundary. Do not bulk-generate full lessons from titles. Record improvements to the method in the standard and demonstrate the learning decisions.
 
+## Shared and narrowed topics
+
+In December 2026 the user approved merging or narrowing overlapping topics. A subject with one learning goal has one lesson, listed under the same title in every module that needs it; the reader keeps one progress record and each module's own Previous/Next. A topic that uses the same core differently keeps its own lesson, records the core lesson as a prerequisite, and teaches only what is new. `src/learn/data/topic-aliases.js` maps every retired ID to its replacement, so old links still open the right lesson, and `scripts/verify-curriculum.mjs` checks that map. The scope of each narrowed topic is in its destination-topic note. The rule for new topics is in [topic design](../../skills/lesson-authoring/references/topic-design.md#share-split-or-link-overlapping-topics).
+
 ## Maintenance and verification
 
 Review foundational routes, missing professional workflows, source changes, specialist branches and capstones when substantive updates or discovered gaps warrant it. Recheck fast-moving interfaces and clinical/regulatory material at authoring. No recurring automation is created by this document.

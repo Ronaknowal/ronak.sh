@@ -2,9 +2,9 @@
 
 Generated from the live catalogue by `node scripts/build-curriculum-inventory.mjs`. Scope review: 9 September 2026. Regenerate after catalogue changes; this is a status report, not teaching policy.
 
-**1461 unique topics · 29 modules · 254 registered published lessons · 659 topic-specific briefs · 10 guided paths.**
+**1461 unique topics · 29 modules · 286 registered published lessons · 666 topic-specific briefs · 10 guided paths.**
 
-**802 older topics still need individual design.** Every module has domain guidance; this does not make those older topics fully planned or fact-checked. 763 topics have recorded prerequisite reviews; the remaining edges need individual review. Linux is the user-approved teaching reference.
+**795 older topics still need individual design.** Every module has domain guidance; this does not make those older topics fully planned or fact-checked. 794 topics have recorded prerequisite reviews; the remaining edges need individual review. Linux is the user-approved teaching reference.
 
 See [the research and scope plan](LEARNING-CURRICULUM-PLAN.md), [authoring handoff](../teaching/LESSON-AUTHORING-HANDOFF.md), and [full machine-readable inventory](curriculum-inventory.json).
 
@@ -14,27 +14,27 @@ See [the research and scope plan](LEARNING-CURRICULUM-PLAN.md), [authoring hando
 | --- | ---: | ---: | ---: | ---: |
 | Mathematical & Statistical Foundations | 57 | 57 | 57 | 57 |
 | Classical Machine Learning | 39 | 39 | 39 | 39 |
-| Deep Learning Fundamentals & Architectures | 42 | 42 | 20 | 23 |
-| Large Language Models — Architecture, Training & Inference | 62 | 58 | 8 | 9 |
-| Reinforcement Learning | 33 | 0 | 2 | 3 |
-| Generative Models | 24 | 0 | 2 | 4 |
-| NLP, Computer Vision & Multimodal AI | 49 | 0 | 3 | 3 |
+| Deep Learning Fundamentals & Architectures | 45 | 45 | 23 | 26 |
+| Large Language Models — Architecture, Training & Inference | 62 | 62 | 8 | 9 |
+| Reinforcement Learning | 33 | 0 | 2 | 4 |
+| Generative Models | 28 | 25 | 6 | 24 |
+| NLP, Computer Vision & Multimodal AI | 50 | 0 | 3 | 6 |
 | Quantitative Trading, Financial Markets & Investment Engineering | 117 | 0 | 81 | 117 |
 | Neural Engineering & Computational Neuroscience | 92 | 0 | 92 | 92 |
 | Evolutionary & Bio-Inspired Algorithms | 17 | 0 | 1 | 1 |
 | GPU Engineering, CUDA & Large-Scale Systems | 97 | 0 | 97 | 97 |
-| Model Optimization & Efficiency | 23 | 0 | 1 | 1 |
+| Model Optimization & Efficiency | 23 | 0 | 1 | 3 |
 | MLOps & Infrastructure | 48 | 0 | 4 | 5 |
-| AI Safety, Alignment & Evaluation | 53 | 0 | 2 | 2 |
-| Agentic AI & Tool-Using Systems | 26 | 0 | 2 | 2 |
-| Frontier Research Areas | 40 | 0 | 2 | 7 |
+| AI Safety, Alignment & Evaluation | 53 | 0 | 2 | 3 |
+| Agentic AI & Tool-Using Systems | 26 | 0 | 2 | 4 |
+| Frontier Research Areas | 39 | 0 | 2 | 7 |
 | Self-Supervised & Contrastive Learning | 12 | 0 | 1 | 1 |
 | Meta-Learning (Learning to Learn) | 46 | 0 | 1 | 1 |
 | Quantum Computing, Information & Engineering | 106 | 0 | 59 | 106 |
 | Landmark Models & What Makes Them Notable | 22 | 0 | 1 | 1 |
 | Core Frameworks & Tool Ecosystem | 19 | 19 | 19 | 19 |
 | Key Terminology Glossary | 89 | 1 | 0 | 0 |
-| LLM Evaluation & Assessment | 158 | 0 | 2 | 3 |
+| LLM Evaluation & Assessment | 158 | 1 | 2 | 3 |
 | Programming & Scientific Computing | 17 | 17 | 17 | 17 |
 | Data Structures & Algorithms | 22 | 22 | 22 | 22 |
 | JAX & Functional ML | 13 | 0 | 2 | 3 |
@@ -46,7 +46,7 @@ Counts within modules may include shared topics. The headline counts each stable
 
 ## Delivery phases
 
-**184 current content checkpoints complete · 150 current implementations complete.**
+**282 current content checkpoints complete · 282 current implementations complete.**
 
 [The delivery ledger](../teaching/lesson-delivery-progress.json) preserves historical completion and tracks the current revision's content and implementation separately. Source changes can make a recorded completion stale; these counts do not silently approve changed versions. Publication and user acceptance remain separate. Use the topic CLI's delivery field before continuing a phase.
 
@@ -66,6 +66,13 @@ Counts within modules may include shared topics. The headline counts each stable
 
 | Topic | Level | Content | Design |
 | --- | --- | --- | --- |
+| Algebra, Functions, Exponentials & Logarithms | foundation | published | brief |
+| Sets, Logic, Relations & Proof Techniques | foundation | published | brief |
+| Geometry, Trigonometry & Coordinate Reasoning | foundation | published | brief |
+| Counting, Combinatorics & Mathematical Induction | foundation | published | brief |
+| Single-Variable Calculus: Limits, Derivatives & Integrals | foundation | published | brief |
+| Random Variables, Expectation & Covariance | foundation | published | brief |
+| Sampling, Measurement & Experimental Design | foundation | published | brief |
 | Vectors, Matrices & Tensor Operations | foundation | published | brief |
 | Matrix Decompositions (SVD, QR, Cholesky, LU) | foundation | published | brief |
 | Eigenvalues & Eigenvectors | foundation | published | brief |
@@ -88,9 +95,11 @@ Counts within modules may include shared topics. The headline counts each stable
 | Monte Carlo Methods & MCMC (Metropolis-Hastings, HMC, NUTS) | intermediate | published | brief |
 | Variational Inference | intermediate | published | brief |
 | Exponential Families & Sufficient Statistics | advanced | published | brief |
+| Real Analysis, Sequences & Modes of Convergence | intermediate | published | brief |
 | Measure Theory & Probability Spaces | advanced | published | brief |
 | Optimal Transport (Wasserstein Distance, Sinkhorn) | advanced | published | brief |
 | Causal Inference & Do-Calculus | advanced | published | brief |
+| Decision Theory, Risk & Cost-Sensitive Decisions | intermediate | published | brief |
 | Entropy, Cross-Entropy & KL Divergence | foundation | published | brief |
 | Mutual Information & Information Bottleneck | intermediate | published | brief |
 | Rate-Distortion Theory | advanced | published | brief |
@@ -98,28 +107,19 @@ Counts within modules may include shared topics. The headline counts each stable
 | Graph Fundamentals (Adjacency, Laplacian, Connectivity) | foundation | published | brief |
 | Spectral Graph Theory | intermediate | published | brief |
 | Combinatorial Optimization & Approximation Algorithms | advanced | published | brief |
+| Ordinary Differential Equations & Linear Systems | intermediate | published | brief |
+| Complex Numbers, Fourier & Laplace Transforms | intermediate | published | brief |
 | Stochastic Processes (Markov Chains, Brownian Motion, Poisson) | intermediate | published | brief |
 | Random Matrix Theory | intermediate | published | brief |
 | Queueing Theory (M/M/1, M/G/1, Little's Law) | intermediate | published | brief |
 | Dynamical Systems Theory & Chaos | advanced | published | brief |
 | Itô Calculus & Stochastic Differential Equations | advanced | published | brief |
 | Numerical Methods (Finite Differences, Quadrature, Root Finding) | foundation | published | brief |
+| Conditioning, Stability & Numerical Analysis | intermediate | published | brief |
 | Functional Analysis & RKHS | advanced | published | brief |
 | Topology & Topological Data Analysis (TDA) | advanced | published | brief |
 | Category Theory (Emerging Use in ML) | advanced | published | brief |
 | Differential Geometry & Riemannian Manifolds | advanced | published | brief |
-| Algebra, Functions, Exponentials & Logarithms | foundation | published | brief |
-| Sets, Logic, Relations & Proof Techniques | foundation | published | brief |
-| Geometry, Trigonometry & Coordinate Reasoning | foundation | published | brief |
-| Counting, Combinatorics & Mathematical Induction | foundation | published | brief |
-| Single-Variable Calculus: Limits, Derivatives & Integrals | foundation | published | brief |
-| Random Variables, Expectation & Covariance | foundation | published | brief |
-| Sampling, Measurement & Experimental Design | foundation | published | brief |
-| Ordinary Differential Equations & Linear Systems | intermediate | published | brief |
-| Complex Numbers, Fourier & Laplace Transforms | intermediate | published | brief |
-| Conditioning, Stability & Numerical Analysis | intermediate | published | brief |
-| Decision Theory, Risk & Cost-Sensitive Decisions | intermediate | published | brief |
-| Real Analysis, Sequences & Modes of Convergence | intermediate | published | brief |
 | Abstract Algebra, Groups & Symmetry Actions | intermediate | published | brief |
 | Partial Differential Equations, Conservation & Boundary Conditions | intermediate | published | brief |
 | Numerical PDEs: Grids, Finite Elements & Stability | advanced | published | brief |
@@ -218,6 +218,9 @@ Counts within modules may include shared topics. The headline counts each stable
 | Interleaved / Cross-Attention Architectures | frontier | published | design needed |
 | Message Passing & Graph Convolutions (GCN, GAT, GraphSAGE) | intermediate | published | design needed |
 | Graph Transformers & Geometric Deep Learning | advanced | published | design needed |
+| Link Prediction, Knowledge-Graph Embeddings & Heterogeneous GNNs (TransE, RotatE, R-GCN) | advanced | published | brief |
+| Temporal & Dynamic Graph Networks (TGN, TGAT) | advanced | published | brief |
+| Graph Generative Models (GraphRNN, DiGress, Molecule Diffusion) | frontier | published | brief |
 | Boltzmann Machines & Restricted Boltzmann Machines (RBM) | intermediate | published | design needed |
 | Spectral Normalization & Gradient Penalty | intermediate | published | design needed |
 | Modern Hopfield Networks | advanced | published | design needed |
@@ -301,10 +304,10 @@ Counts within modules may include shared topics. The headline counts each stable
 | GraphRAG & Agentic RAG | advanced | published | design needed |
 | Model Merging (TIES, DARE, Model Soups, SLERP) | advanced | published | design needed |
 | Hybrid Search (Dense + Sparse + Reranking) | advanced | published | design needed |
-| Language-Model Batches, Attention Masks & Loss Alignment | foundation | planned | brief |
-| Pretraining Corpus Provenance, Rights & Dataset Governance | intermediate | planned | brief |
-| Train, Evaluate & Document a Small Language Model | intermediate | planned | brief |
-| RAG Corpus Ingestion, Citation Lineage & Freshness | intermediate | planned | brief |
+| Language-Model Batches, Attention Masks & Loss Alignment | foundation | published | brief |
+| Pretraining Corpus Provenance, Rights & Dataset Governance | intermediate | published | brief |
+| Train, Evaluate & Document a Small Language Model | intermediate | published | brief |
+| RAG Corpus Ingestion, Citation Lineage & Freshness | intermediate | published | brief |
 
 ### Reinforcement Learning
 
@@ -326,7 +329,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | Exploration vs Exploitation (ε-greedy, UCB, Thompson Sampling) | foundation | planned | design needed |
 | DQN & Rainbow Extensions | intermediate | planned | design needed |
 | Policy Gradient Methods (REINFORCE, A2C) | intermediate | planned | design needed |
-| Policy Gradients, Baselines & Generalized Advantage Estimation (GAE) | intermediate | planned | design needed |
+| Baselines, Advantage Estimation & GAE | intermediate | planned | design needed |
 | PPO (Proximal Policy Optimization) | intermediate | planned | design needed |
 | TRPO (Trust Region Policy Optimization) | intermediate | planned | design needed |
 | Representation Learning for RL (CURL, DrQ, Data Augmentation) | intermediate | planned | design needed |
@@ -364,29 +367,33 @@ Counts within modules may include shared topics. The headline counts each stable
 
 | Topic | Level | Content | Design |
 | --- | --- | --- | --- |
-| Generative Adversarial Networks (GAN Fundamentals) | intermediate | planned | design needed |
-| GAN Variants (DCGAN, WGAN, StyleGAN, CycleGAN, Pix2Pix) | intermediate | planned | design needed |
-| Mode Collapse & Training Stability | advanced | planned | design needed |
-| VAE & ELBO | intermediate | planned | design needed |
-| VQ-VAE & Discrete Latent Spaces | advanced | planned | design needed |
-| Hierarchical & Conditional VAEs | advanced | planned | design needed |
-| Denoising Diffusion Probabilistic Models (DDPM) | intermediate | planned | design needed |
-| Diffusion Forward/Reverse Processes & DDIM Sampling | intermediate | planned | design needed |
-| Score-Based Models & SDEs | intermediate | planned | design needed |
-| Latent Diffusion & Stable Diffusion | advanced | planned | design needed |
-| Classifier-Free Guidance (CFG) | advanced | planned | design needed |
-| Rectified Flow & Flow Matching | advanced | planned | design needed |
-| Consistency Models & Distillation | advanced | planned | design needed |
-| Controllable Generation (ControlNet, IP-Adapter, T2I-Adapter) | advanced | planned | design needed |
-| DiT (Diffusion Transformers) | frontier | planned | design needed |
-| Evaluation Metrics for Generative Models (FID, IS, CLIP Score) | intermediate | planned | design needed |
-| Image & Video Editing with Generative Models (Inpainting, InstructPix2Pix) | intermediate | planned | design needed |
-| Normalizing Flows (RealNVP, Glow, Neural ODE) | advanced | planned | design needed |
-| Autoregressive Image Models (PixelCNN, ImageGPT, VAR) | advanced | planned | design needed |
-| Energy-Based Models (EBMs) | advanced | planned | design needed |
+| Generative Modelling: Density, Likelihood & Sampling | foundation | published | brief |
+| Generative Adversarial Networks (GAN Fundamentals) | intermediate | published | design needed |
+| GAN Variants (DCGAN, WGAN, StyleGAN, CycleGAN, Pix2Pix) | intermediate | published | design needed |
+| Mode Collapse & Training Stability | advanced | published | design needed |
+| Autoencoders & Denoising Autoencoders | intermediate | published | brief |
+| VAE & ELBO | intermediate | published | design needed |
+| VQ-VAE & Discrete Latent Spaces | advanced | published | design needed |
+| Hierarchical & Conditional VAEs | advanced | published | design needed |
+| Denoising Diffusion Probabilistic Models (DDPM) | intermediate | published | design needed |
+| Diffusion Forward/Reverse Processes & DDIM Sampling | intermediate | published | design needed |
+| Score-Based Models & SDEs | intermediate | published | design needed |
+| Latent Diffusion & Stable Diffusion | advanced | published | design needed |
+| Classifier-Free Guidance (CFG) | advanced | published | design needed |
+| Rectified Flow & Flow Matching | advanced | published | design needed |
+| Consistency Models & Distillation | advanced | published | design needed |
+| Controllable Generation (ControlNet, IP-Adapter, T2I-Adapter) | advanced | published | design needed |
+| DiT (Diffusion Transformers) | frontier | published | design needed |
+| Representation Autoencoders (RAE) for Diffusion Latents | frontier | published | brief |
+| Discrete & Masked Diffusion (D3PM, MDLM, LLaDA) | frontier | published | brief |
+| Evaluation Metrics for Generative Models (FID, IS, CLIP Score) | intermediate | published | design needed |
+| Diffusion Alignment & Reward Fine-Tuning (DDPO, Diffusion-DPO) | frontier | published | brief |
+| Image & Video Editing with Generative Models (Inpainting, InstructPix2Pix) | intermediate | published | design needed |
+| Normalizing Flows (RealNVP, Glow, Neural ODE) | advanced | published | design needed |
+| Autoregressive Image Models (PixelCNN, ImageGPT, VAR) | advanced | published | design needed |
+| Energy-Based Models (EBMs) | advanced | published | design needed |
 | 3D Generation (Text-to-3D, Score Distillation Sampling) | frontier | planned | design needed |
 | Video Generation Architectures & Training | frontier | planned | design needed |
-| Generative Modelling: Density, Likelihood & Sampling | foundation | planned | brief |
 | Diffusion Sampler Error, Schedules & Numerical Solvers | intermediate | planned | brief |
 
 ### NLP, Computer Vision & Multimodal AI
@@ -422,20 +429,21 @@ Counts within modules may include shared topics. The headline counts each stable
 | Object Detection (YOLO, DETR, RT-DETR) | intermediate | planned | design needed |
 | Semantic, Instance & Panoptic Segmentation | intermediate | planned | design needed |
 | Pose Estimation & Action Recognition | intermediate | planned | design needed |
-| 3D Vision (NeRF, 3D Gaussian Splatting, Depth Estimation) | advanced | planned | design needed |
+| 3D Vision (NeRF & 3D Gaussian Splatting) | advanced | planned | design needed |
 | Visual SLAM & Visual Odometry | advanced | planned | design needed |
 | Depth Estimation & Monocular 3D Understanding | advanced | planned | design needed |
-| Self-Supervised Visual Learning (MAE, DINO, SimCLR, CLIP) | advanced | planned | design needed |
+| Self-Supervised Vision: An Overview (MAE, DINO, SimCLR, CLIP) | advanced | planned | design needed |
 | Optical Flow & Video Understanding | advanced | planned | design needed |
 | OCR & Document Understanding | advanced | planned | design needed |
 | Super-Resolution & Image Restoration | advanced | planned | design needed |
 | Medical Imaging (Segmentation, Detection, Classification) | advanced | planned | design needed |
 | Foundation Models for Segmentation (SAM, SAM 2) | advanced | planned | design needed |
 | Synthetic Data Generation for Training | advanced | planned | design needed |
+| CLIP & Language-Supervised Visual Learning | advanced | planned | design needed |
 | Vision-Language Models (CLIP, SigLIP, BLIP-2) | intermediate | planned | design needed |
 | Multimodal LLMs (GPT-4V, Gemini, LLaVA, Qwen-VL) | advanced | planned | design needed |
-| Text-to-Image Generation (DALL-E, Stable Diffusion, Flux, Midjourney) | advanced | planned | design needed |
-| Video Generation (Sora, Runway Gen-3, Kling, Wan) | frontier | planned | design needed |
+| Text-to-Image Systems Compared (DALL-E, Stable Diffusion, Flux, Midjourney) | advanced | planned | design needed |
+| Video Generation Architectures & Training | frontier | planned | design needed |
 | Audio/Music Generation (AudioLM, MusicGen, Udio, Suno) | frontier | planned | design needed |
 | Early Fusion Multimodality (Llama 4) | frontier | planned | design needed |
 | Any-to-Any Models (Unified Multimodal Generation) | frontier | planned | design needed |
@@ -593,48 +601,39 @@ Counts within modules may include shared topics. The headline counts each stable
 
 | Topic | Level | Content | Design |
 | --- | --- | --- | --- |
-| Neurons, Synapses & Neural Signaling | foundation | planned | brief |
-| Plasticity, Sensory Systems & Motor Systems | foundation | planned | brief |
-| Internally Generated States & Neural Correlates of Behavior | foundation | planned | brief |
-| Hodgkin-Huxley & Leaky Integrate-and-Fire Models | intermediate | planned | brief |
-| Brian2, Nengo & Neural Simulation Workflows | intermediate | planned | brief |
-| Spike Trains, Local Field Potentials & Neural Population Activity | foundation | planned | brief |
-| Dimensionality Reduction & Manifold Analysis for Neural Data | intermediate | planned | brief |
-| Neural Population Dynamics & Latent-State Models | advanced | planned | brief |
-| Movement, Speech & Sensory-State Decoding | advanced | planned | brief |
-| Multi-Dimensional Output Prediction & Closed-Loop Decoding | advanced | planned | brief |
-| Human fMRI: Experimental Design, Preprocessing & GLM | intermediate | planned | brief |
-| Functional Connectivity & Representational Similarity Analysis | advanced | planned | brief |
-| In-Vivo & Awake-Behaving Electrophysiology | advanced | planned | brief |
-| Non-Human Primate Electrophysiology | advanced | planned | brief |
-| Closed-Loop Brain-Computer Interfaces | frontier | planned | brief |
-| Neural Population Coding & Tuning Curves | foundation | planned | brief |
-| Spiking Neural Networks (SNNs) | intermediate | planned | brief |
-| Biologically Plausible Learning Rules (Feedback Alignment, Equilibrium Propagation) | intermediate | planned | brief |
-| Hebbian Learning & Synaptic Plasticity | intermediate | planned | brief |
-| Predictive Coding & Free Energy Principle | advanced | planned | brief |
-| Computational Models of Memory (Working, Episodic, Semantic) | advanced | planned | brief |
-| Neural Decoding & Representation Similarity Analysis (RSA) | advanced | planned | brief |
-| Neural Oscillations & Attention in the Brain | advanced | planned | brief |
-| Brain-Computer Interfaces (BCI) | advanced | planned | brief |
-| Neuromorphic Computing | frontier | planned | brief |
-| Whole-Brain Emulation & Connectomics | frontier | planned | brief |
 | Neural Engineering: From Biological Questions to Engineered Systems | foundation | planned | brief |
 | Functional Neuroanatomy: Brain, Spinal Cord and Peripheral Pathways | foundation | planned | brief |
+| Neurons, Synapses & Neural Signaling | foundation | planned | brief |
 | Neural Cell Biology: Glia, Myelin, Metabolism and the Blood-Brain Barrier | foundation | planned | brief |
+| Plasticity, Sensory Systems & Motor Systems | foundation | planned | brief |
 | Physical Units and Circuit Foundations for Neural Engineering | foundation | planned | brief |
-| Membrane Biophysics: Ion Gradients, Reversal Potentials and Conductance | intermediate | planned | brief |
-| Cable Theory and Multicompartment Neuron Models | intermediate | planned | brief |
-| Neural Development, Injury and Repair as Engineering Constraints | intermediate | planned | brief |
-| Neurovascular Coupling and Indirect Measures of Neural Activity | intermediate | planned | brief |
-| Comparative Neural Systems, Model Organisms and Translation | intermediate | planned | brief |
-| Psychophysics and Signal Detection for Neural Engineering | intermediate | planned | brief |
 | Signals and Systems for Neuroengineering | foundation | planned | brief |
 | Sampling, Aliasing and Quantization in Neural Recordings | foundation | planned | brief |
-| Spectral and Time-Frequency Analysis of Neural Signals | intermediate | planned | brief |
-| State Estimation and System Identification for Neural Dynamics | advanced | planned | brief |
+| Membrane Biophysics: Ion Gradients, Reversal Potentials and Conductance | intermediate | planned | brief |
+| Hodgkin-Huxley & Leaky Integrate-and-Fire Models | intermediate | planned | brief |
+| Brian2, Nengo & Neural Simulation Workflows | intermediate | planned | brief |
+| Cable Theory and Multicompartment Neuron Models | intermediate | planned | brief |
 | Neuroscience Experimental Design, Pseudoreplication and Statistical Power | intermediate | planned | brief |
+| Psychophysics and Signal Detection for Neural Engineering | intermediate | planned | brief |
+| Neural Development, Injury and Repair as Engineering Constraints | intermediate | planned | brief |
+| Comparative Neural Systems, Model Organisms and Translation | intermediate | planned | brief |
+| Responsible Animal, Human-Tissue and Preclinical Neural Research | intermediate | planned | brief |
+| Spike Trains, Local Field Potentials & Neural Population Activity | foundation | planned | brief |
+| Neural Population Coding & Tuning Curves | foundation | planned | brief |
+| Internally Generated States & Neural Correlates of Behavior | foundation | planned | brief |
+| Dimensionality Reduction & Manifold Analysis for Neural Data | intermediate | planned | brief |
+| State Estimation and System Identification for Neural Dynamics | advanced | planned | brief |
+| Neural Population Dynamics & Latent-State Models | advanced | planned | brief |
+| Neural Oscillations & Attention in the Brain | advanced | planned | brief |
+| Spectral and Time-Frequency Analysis of Neural Signals | intermediate | planned | brief |
 | Neural Information Measures and Communication Metrics | advanced | planned | brief |
+| Hebbian Learning & Synaptic Plasticity | intermediate | planned | brief |
+| Spiking Neural Networks (SNNs) | intermediate | planned | brief |
+| Biologically Plausible Learning Rules (Feedback Alignment, Equilibrium Propagation) | intermediate | planned | brief |
+| Predictive Coding & Free Energy Principle | advanced | planned | brief |
+| Computational Models of Memory (Working, Episodic, Semantic) | advanced | planned | brief |
+| Neuromorphic Computing | frontier | planned | brief |
+| Whole-Brain Emulation & Connectomics | frontier | planned | brief |
 | Electrode-Tissue Interfaces, Impedance and Electrochemistry | intermediate | planned | brief |
 | Neural Interface Materials, Mechanics and Foreign-Body Response | advanced | planned | brief |
 | Biopotential Amplifiers, Analog Front Ends and ADC Design | intermediate | planned | brief |
@@ -650,8 +649,11 @@ Counts within modules may include shared topics. The headline counts each stable
 | Intracranial Recording: ECoG, Depth Electrodes and High-Density Probes | advanced | planned | brief |
 | EMG, Peripheral Nerve Recordings and Motor-Unit Signals | intermediate | planned | brief |
 | Calcium and Voltage Imaging: Indicators, Optics and Measurement Limits | intermediate | planned | brief |
+| Neurovascular Coupling and Indirect Measures of Neural Activity | intermediate | planned | brief |
 | fNIRS and Wearable Hemodynamic Neuroimaging | intermediate | planned | brief |
+| Human fMRI: Experimental Design, Preprocessing & GLM | intermediate | planned | brief |
 | Structural MRI, Diffusion Imaging and Multimodal Neural Measurement | advanced | planned | brief |
+| Functional Connectivity & Representational Similarity Analysis | advanced | planned | brief |
 | Optogenetics, Chemogenetics and Cell-Type-Specific Perturbation | advanced | planned | brief |
 | Neural Data Synchronization, Event Timing and Lab Streaming Layer | intermediate | planned | brief |
 | Neural Preprocessing, Artifact Rejection and Leakage-Safe Pipelines | intermediate | planned | brief |
@@ -660,25 +662,31 @@ Counts within modules may include shared topics. The headline counts each stable
 | NWB, BIDS and Neural Metadata: Interoperable Data by Design | intermediate | planned | brief |
 | Open Neural Data, Reproducibility and Dataset Provenance | intermediate | planned | brief |
 | Behavioral Tracking, Stimulus Annotation and Neural-Behavior Alignment | intermediate | planned | brief |
+| In-Vivo & Awake-Behaving Electrophysiology | advanced | planned | brief |
+| Non-Human Primate Electrophysiology | advanced | planned | brief |
 | Neural Encoding Models: GLMs, Point Processes and Receptive Fields | intermediate | planned | brief |
+| Movement, Speech & Sensory-State Decoding | advanced | planned | brief |
 | Neural Decoding Evaluation: Subject Splits, Leakage and Operational Metrics | advanced | planned | brief |
+| Multi-Dimensional Output Prediction & Closed-Loop Decoding | advanced | planned | brief |
 | Nonstationarity, Decoder Recalibration and Longitudinal Adaptation | advanced | planned | brief |
+| Neural Decoding & Representation Similarity Analysis (RSA) | advanced | planned | brief |
 | Causal Neural Inference, Confounding and Perturbation Evidence | advanced | planned | brief |
 | NeuroAI and Foundation Models for Neural Data | frontier | planned | brief |
+| Brain-Computer Interfaces (BCI) | advanced | planned | brief |
+| Closed-Loop Brain-Computer Interfaces | frontier | planned | brief |
+| Communication BCIs: Speech, Language Priors and User Intent | advanced | planned | brief |
+| Closed-Loop BCI Stability, Shared Control and Failure Recovery | advanced | planned | brief |
 | Neuromorphic Neural Interfaces: Event Processing and Deployment Tradeoffs | advanced | planned | brief |
 | Electrical Neural Stimulation: Recruitment, Charge and Model Limits | advanced | planned | brief |
 | Noninvasive Neuromodulation: TMS, Electrical and Ultrasound Concepts | advanced | planned | brief |
 | DBS and Responsive Neuromodulation: Biomarkers and Adaptive Control | advanced | planned | brief |
 | Peripheral, Spinal and Functional Electrical Stimulation Systems | advanced | planned | brief |
 | Sensory Neuroprostheses: Hearing, Vision and Somatosensory Feedback | advanced | planned | brief |
-| Communication BCIs: Speech, Language Priors and User Intent | advanced | planned | brief |
-| Closed-Loop BCI Stability, Shared Control and Failure Recovery | advanced | planned | brief |
 | Neurofeedback, Rehabilitation Learning and Evidence of Transfer | advanced | planned | brief |
 | Clinical Evidence for Neurotechnology: Endpoints, Trials and Generalization | advanced | planned | brief |
 | Neurotechnology Risk Management, Regulation and Quality Systems | advanced | planned | brief |
 | Neural Data Privacy, Consent, Agency and Long-Term Stewardship | intermediate | planned | brief |
 | Accessible Neurotechnology, Participatory Design and Human Factors | intermediate | planned | brief |
-| Responsible Animal, Human-Tissue and Preclinical Neural Research | intermediate | planned | brief |
 | Neural Device Cybersecurity, Software Lifecycle and Postmarket Support | advanced | planned | brief |
 | Neural Engineering Capstone: Auditable EEG Analysis | advanced | planned | brief |
 | Neural Engineering Capstone: Longitudinal Decoder and Closed-Loop Simulator | advanced | planned | brief |
@@ -732,40 +740,14 @@ Counts within modules may include shared topics. The headline counts each stable
 | CMake, Linking & Reproducible Native Builds | foundation | planned | brief |
 | Parallel Algorithm Design: Work, Span & Decomposition | foundation | planned | brief |
 | GPU Toolchains, Drivers & Compatibility | foundation | planned | brief |
-| CPU–GPU Work Partitioning & Acceleration Economics | foundation | planned | brief |
 | Floating-Point Representation & Numerical Error | foundation | planned | brief |
 | CPU Architecture (Cores, Caches, SIMD, Pipelining) | foundation | planned | brief |
 | GPU Architecture (SMs, Warps, Threads, Memory Hierarchy) | foundation | planned | brief |
+| CPU–GPU Work Partitioning & Acceleration Economics | foundation | planned | brief |
 | Memory Hierarchy (HBM, L2, SRAM, Registers, Bandwidth) | intermediate | planned | brief |
 | Tensor Cores & Specialized AI Hardware | intermediate | planned | brief |
 | Interconnects & Network Topology (NVLink, InfiniBand, NVSwitch) | advanced | planned | brief |
 | CUDA Programming Model | intermediate | planned | brief |
-| Triton (GPU Kernel DSL) | intermediate | planned | brief |
-| CUDA Libraries (cuBLAS, cuDNN, cuFFT, NCCL, Thrust, CUB) | intermediate | planned | brief |
-| Memory Coalescing, Bank Conflicts & Shared Memory Tiling | advanced | planned | brief |
-| Warp-Level Primitives & Cooperative Groups | advanced | planned | brief |
-| Custom CUDA Kernel Writing for ML Ops | advanced | planned | brief |
-| Flash Attention Implementation | advanced | planned | brief |
-| Operator Fusion & Torch Compile | advanced | planned | brief |
-| Ring-AllReduce & Communication Primitives | advanced | planned | brief |
-| Compiler & Graph Optimization (XLA, TorchInductor, MLIR) | advanced | planned | brief |
-| Data Parallelism (DDP) | intermediate | planned | brief |
-| FSDP (Fully Sharded Data Parallelism) | advanced | planned | brief |
-| Tensor Parallelism (TP) | advanced | planned | brief |
-| Pipeline Parallelism (PP) | advanced | planned | brief |
-| Expert Parallelism & All-to-All Communication | advanced | planned | brief |
-| 3D Parallelism & Hybrid Strategies | advanced | planned | brief |
-| Gradient Checkpointing (Activation Recomputation) | advanced | planned | brief |
-| ZeRO Optimization Stages (1, 2, 3) | advanced | planned | brief |
-| Networking & Communication Optimization (RDMA, GPUDirect, SHARP) | advanced | planned | brief |
-| GPU Profiling & Roofline Analysis | intermediate | planned | brief |
-| FLOP Utilization (MFU) & Training Efficiency | advanced | planned | brief |
-| Google TPUs (Tensor Processing Units) | advanced | planned | brief |
-| Cerebras Wafer-Scale Engine | advanced | planned | brief |
-| Groq LPU (Language Processing Unit) | advanced | planned | brief |
-| Other AI Accelerators (Graphcore IPU, Intel Gaudi, Apple Neural Engine) | advanced | planned | brief |
-| AMD ROCm & MI300/MI350 Ecosystem | advanced | planned | brief |
-| Power, Cooling & Energy Constraints for AI Clusters | advanced | planned | brief |
 | GPU Indexing, Shapes, Strides & Boundary Handling | intermediate | planned | brief |
 | GPU Atomics, Memory Ordering & Visibility | intermediate | planned | brief |
 | GPU Synchronization, Barriers & Deadlock | intermediate | planned | brief |
@@ -773,8 +755,13 @@ Counts within modules may include shared topics. The headline counts each stable
 | Host–Device Transfers, Pinned Memory & Buffer Lifetimes | intermediate | planned | brief |
 | Unified Memory, Address Spaces & Oversubscription | intermediate | planned | brief |
 | GPU Debugging & Compute Sanitizer | intermediate | planned | brief |
+| Triton (GPU Kernel DSL) | intermediate | planned | brief |
+| CUDA Libraries (cuBLAS, cuDNN, cuFFT, NCCL, Thrust, CUB) | intermediate | planned | brief |
+| Memory Coalescing, Bank Conflicts & Shared Memory Tiling | advanced | planned | brief |
+| Warp-Level Primitives & Cooperative Groups | advanced | planned | brief |
 | Reliable GPU Benchmarking & Experimental Design | intermediate | planned | brief |
 | Nsight Systems: End-to-End Timeline Diagnosis | intermediate | planned | brief |
+| GPU Profiling & Roofline Analysis | intermediate | planned | brief |
 | Nsight Compute: Counters, Stalls & Kernel Diagnosis | intermediate | planned | brief |
 | Occupancy, Register Pressure & Latency Hiding | advanced | planned | brief |
 | GPU Cache Behavior, Data Layout & Locality | advanced | planned | brief |
@@ -790,6 +777,8 @@ Counts within modules may include shared topics. The headline counts each stable
 | Low-Precision GPU Arithmetic & Error Budgets | advanced | planned | brief |
 | GPU FFTs, Spectral Methods & Signal Pipelines | intermediate | planned | brief |
 | GPU Linear Solvers & Iterative Refinement | advanced | planned | brief |
+| Custom CUDA Kernel Writing for ML Ops | advanced | planned | brief |
+| Flash Attention Implementation | advanced | planned | brief |
 | Tensor-Core Matrix Instructions & Fragment Layouts | advanced | planned | brief |
 | Asynchronous Copy, TMA & Pipeline Staging | advanced | planned | brief |
 | Thread-Block Clusters & Distributed Shared Memory | advanced | planned | brief |
@@ -799,14 +788,33 @@ Counts within modules may include shared topics. The headline counts each stable
 | GPU Kernel Autotuning & Dispatch Design | advanced | planned | brief |
 | PTX, SASS & GPU Instruction Analysis | advanced | planned | brief |
 | CUDA Runtime, Driver API & Device Code Linking | advanced | planned | brief |
+| Compiler & Graph Optimization (XLA, TorchInductor, MLIR) | advanced | planned | brief |
 | Framework GPU Operators, Autograd & Interoperability | advanced | planned | brief |
+| Operator Fusion & Torch Compile | advanced | planned | brief |
 | GPU Memory Pools, Virtual Memory & Allocation Strategy | advanced | planned | brief |
 | CUDA Graphs, Capture & Dynamic Workloads | advanced | planned | brief |
 | Multi-GPU Topology, Peer Access & NUMA Placement | advanced | planned | brief |
+| Ring-AllReduce & Communication Primitives | advanced | planned | brief |
 | NCCL Collectives: Correctness, Tuning & Diagnosis | advanced | planned | brief |
-| Communication–Compute Overlap & Distributed Critical Paths | advanced | planned | brief |
+| Networking & Communication Optimization (RDMA, GPUDirect, SHARP) | advanced | planned | brief |
 | CUDA-Aware MPI, NVSHMEM & GPU-Initiated Communication | advanced | planned | brief |
+| Data Parallelism (DDP) | intermediate | planned | brief |
+| Communication–Compute Overlap & Distributed Critical Paths | advanced | planned | brief |
+| Gradient Checkpointing (Activation Recomputation) | advanced | planned | brief |
+| FSDP (Fully Sharded Data Parallelism) | advanced | planned | brief |
+| ZeRO Optimization Stages (1, 2, 3) | advanced | planned | brief |
+| Tensor Parallelism (TP) | advanced | planned | brief |
+| Pipeline Parallelism (PP) | advanced | planned | brief |
+| Expert Parallelism & All-to-All Communication | advanced | planned | brief |
+| 3D Parallelism & Hybrid Strategies | advanced | planned | brief |
+| FLOP Utilization (MFU) & Training Efficiency | advanced | planned | brief |
 | Distributed GPU Checkpointing & Failure Recovery | advanced | planned | brief |
+| Google TPUs (Tensor Processing Units) | advanced | planned | brief |
+| Cerebras Wafer-Scale Engine | advanced | planned | brief |
+| Groq LPU (Language Processing Unit) | advanced | planned | brief |
+| Other AI Accelerators (Graphcore IPU, Intel Gaudi, Apple Neural Engine) | advanced | planned | brief |
+| AMD ROCm & MI300/MI350 Ecosystem | advanced | planned | brief |
+| Power, Cooling & Energy Constraints for AI Clusters | advanced | planned | brief |
 | GPU Containers, Packaging & Deployment Compatibility | intermediate | planned | brief |
 | GPU Scheduling, Slurm, Kubernetes, MIG & MPS | advanced | planned | brief |
 | GPU Health, ECC, Xid Errors & Reliability Diagnosis | advanced | planned | brief |
@@ -853,13 +861,13 @@ Counts within modules may include shared topics. The headline counts each stable
 | Knowledge Distillation | intermediate | planned | design needed |
 | Structured & Unstructured Pruning | advanced | planned | design needed |
 | Layer Pruning & Depth Reduction | advanced | planned | design needed |
-| Neural Architecture Search (NAS) | advanced | planned | design needed |
+| Efficient & Hardware-Aware Neural Architecture Search | advanced | planned | design needed |
 | Sparse Models & Activation Sparsity (Mixture-of-Depths) | advanced | planned | design needed |
 | Token Merging & Reduction (ToMe, Dynamic Token Pruning) | advanced | planned | design needed |
 | ONNX & Model Export | intermediate | planned | design needed |
 | Edge Inference (TensorRT, CoreML, TFLite) | intermediate | planned | design needed |
 | On-Device SLMs (Small Language Models) | advanced | planned | design needed |
-| Speculative Decoding Variants (Medusa, EAGLE, Self-Speculative) | advanced | planned | design needed |
+| Self-Speculative Decoding (Early-Exit & Layer-Skipping Drafts) | advanced | planned | design needed |
 | Compression Validation & Deployment Regression Testing | intermediate | planned | brief |
 
 ### MLOps & Infrastructure
@@ -875,6 +883,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | Topic | Level | Content | Design |
 | --- | --- | --- | --- |
 | Networking Foundations: Packets, Transport, DNS & Sockets | foundation | planned | brief |
+| Networked Services, HTTP Contracts & Identity Boundaries | foundation | planned | brief |
 | Experiment Tracking & Logging | foundation | planned | design needed |
 | Hyperparameter Optimization | intermediate | planned | design needed |
 | Data Versioning & Pipeline Management | intermediate | planned | design needed |
@@ -919,7 +928,6 @@ Counts within modules may include shared topics. The headline counts each stable
 | Content Moderation & Trust & Safety Systems | advanced | planned | design needed |
 | Notification & Feed Ranking Systems | advanced | planned | design needed |
 | Large-Scale ML System Architecture (Netflix, Uber, Spotify Case Studies) | advanced | planned | design needed |
-| Networked Services, HTTP Contracts & Identity Boundaries | foundation | planned | brief |
 | Distributed Failure Semantics, Retries & Idempotency | intermediate | planned | brief |
 | Data Contracts, Lineage & Training-Serving Consistency | intermediate | planned | brief |
 
@@ -972,8 +980,8 @@ Counts within modules may include shared topics. The headline counts each stable
 | AI Control & Containment (Monitoring, Tripwires, Untrusted Model Protocols) | advanced | planned | design needed |
 | Faithful Chain-of-Thought & Reasoning Transparency | advanced | planned | design needed |
 | LLM Benchmarks (MMLU, HellaSwag, HumanEval, GSM8K, MATH) | intermediate | planned | design needed |
-| LLM-as-Judge & Arena-Style Evaluation | advanced | planned | design needed |
-| Contamination Detection & Evaluation Integrity | advanced | planned | design needed |
+| LLM-as-Judge Paradigm & Core Methodology | advanced | planned | design needed |
+| Benchmark Contamination & Detection Methods | advanced | planned | design needed |
 | Elicitation & Dangerous Capability Evaluation | advanced | planned | design needed |
 | Deceptive Alignment & Mesa-Optimization | advanced | planned | design needed |
 | Goodhart's Law in RLHF & Reward Overoptimization | advanced | planned | design needed |
@@ -1020,10 +1028,10 @@ Counts within modules may include shared topics. The headline counts each stable
 | Model Context Protocol (MCP) | advanced | planned | design needed |
 | Agent Evaluation & Benchmarks (SWE-bench, WebArena, GAIA) | advanced | planned | design needed |
 | Agent Safety & Sandboxing (Permission Systems, Action Boundaries) | advanced | planned | design needed |
-| Agentic RAG & Deep Research (Multi-Step Retrieval) | advanced | planned | design needed |
+| Deep Research Agents (Long, Multi-Step Retrieval) | advanced | planned | design needed |
 | Long-Horizon Agents, Planning & Reliable Execution | frontier | planned | design needed |
 | Agent-to-Agent Communication Protocols (A2A, MCP Extensions) | frontier | planned | design needed |
-| Structured Output (JSON Mode, Outlines, Grammar Constraints) | intermediate | planned | design needed |
+| Tool Calls & JSON Mode in Practice | intermediate | planned | design needed |
 | Grounding & Factuality Verification | advanced | planned | design needed |
 | Agent State Machines, Durable Execution & Recovery | intermediate | planned | brief |
 | Agent Evidence, Untrusted Inputs & Permission Enforcement | intermediate | planned | brief |
@@ -1058,7 +1066,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | Geometric & Topological Deep Learning | frontier | planned | design needed |
 | Memory-Augmented Architectures (Titans, Memorizing Transformers) | frontier | planned | design needed |
 | Mechanistic Interpretability at Scale (Full-Model Maps, Feature Universality) | frontier | planned | design needed |
-| Tokenizer-Free & Byte-Level Models (MegaByte, SpaceByte) | frontier | planned | design needed |
+| Hierarchical Byte-Level Models (MegaByte, SpaceByte) | frontier | planned | design needed |
 | Mixture-of-Agents & Collective Intelligence | frontier | planned | design needed |
 | Protein Structure Prediction (AlphaFold, ESMFold) | advanced | planned | design needed |
 | Drug Discovery & Molecular Generation | advanced | planned | design needed |
@@ -1072,11 +1080,10 @@ Counts within modules may include shared topics. The headline counts each stable
 | Robot Perception (LiDAR, Depth Sensing, Sensor Fusion) | intermediate | planned | design needed |
 | Motion Planning & Path Planning (RRT, A*, Trajectory Optimization) | intermediate | planned | design needed |
 | Control Theory for Robotics (PID, MPC, Adaptive Control) | intermediate | planned | design needed |
-| SLAM (Simultaneous Localization and Mapping) | advanced | planned | design needed |
 | Robot Manipulation & Grasping (Dexterous Hands, Contact-Rich) | advanced | planned | design needed |
 | Imitation Learning & Learning from Demonstrations | advanced | planned | design needed |
-| Sim-to-Real Transfer & Domain Randomization for Robotics | advanced | planned | design needed |
-| Vision-Language-Action Models (RT-2, Octo, π₀) | frontier | planned | design needed |
+| Sim-to-Real Transfer & Domain Randomization | advanced | planned | design needed |
+| Vision-Language-Action Models & Robot Foundation Models | frontier | planned | design needed |
 | Humanoid Robotics & Whole-Body Control | frontier | planned | design needed |
 | Research Reproduction, Ablations & Evidence Quality | intermediate | planned | brief |
 | Scientific Surrogates, Conservation Laws & Out-of-Distribution Validation | intermediate | planned | brief |
@@ -1151,7 +1158,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | Meta-RL: PEARL, VariBAD & Context-Based Adaptation | advanced | planned | design needed |
 | Meta-Learning for Drug Discovery & Molecular Properties | advanced | planned | design needed |
 | Meta-Learning for NLP (Cross-Lingual Transfer, Prompt Learning) | advanced | planned | design needed |
-| DARTS & Meta-Learned Architectures | advanced | planned | design needed |
+| Meta-Learned Architectures: Adapting Architecture Search Across Tasks | advanced | planned | design needed |
 | Meta-Learned Data Augmentation & Curriculum | advanced | planned | design needed |
 | LEO, CAVIA & Latent Space Meta-Learning | advanced | planned | design needed |
 | Meta-Learned Loss Functions & Regularizers | advanced | planned | design needed |
@@ -1467,7 +1474,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | --- | --- | --- | --- |
 | Evaluation Questions, Units of Analysis & Sampling Plans | foundation | planned | brief |
 | Evaluation Artifact Provenance & Reproducible Scoring | foundation | planned | brief |
-| LLM-as-Judge Paradigm & Core Methodology | foundation | planned | design needed |
+| LLM-as-Judge Paradigm & Core Methodology | advanced | planned | design needed |
 | Pointwise vs Pairwise vs Listwise Evaluation | foundation | planned | design needed |
 | Cost-Performance Analysis of LLM Judges | foundation | planned | design needed |
 | Judge Biases (Position, Verbosity, Self-Enhancement, Style) | intermediate | planned | design needed |
@@ -1525,7 +1532,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | LoRA & QLoRA for Judge Fine-Tuning | intermediate | planned | design needed |
 | Distillation Quality Evaluation | intermediate | planned | design needed |
 | Reward Modeling & Reward Hacking in Evaluation | advanced | planned | design needed |
-| Process Reward Models (PRMs) vs Outcome Reward Models (ORMs) | advanced | planned | design needed |
+| Process Reward Models (PRM) vs Outcome Reward Models (ORM) | advanced | published | design needed |
 | RewardBench & RewardBench 2 | advanced | planned | design needed |
 | Constitutional AI Evaluation & Constitution Design | advanced | planned | design needed |
 | Preference Data Quality & Inter-Annotator Agreement | advanced | planned | design needed |
@@ -1555,7 +1562,7 @@ Counts within modules may include shared topics. The headline counts each stable
 | Frontier Math Benchmarks (AIME, FrontierMath) | foundation | planned | design needed |
 | Humanity's Last Exam (HLE) | foundation | planned | design needed |
 | GPQA Diamond for Scientific Reasoning | foundation | planned | design needed |
-| Benchmark Contamination & Detection Methods | intermediate | planned | design needed |
+| Benchmark Contamination & Detection Methods | advanced | planned | design needed |
 | ARC-AGI-2 & ARC-AGI-3 for Abstract Reasoning | intermediate | planned | design needed |
 | Chatbot Arena / LMArena Methodology | intermediate | planned | design needed |
 | LiveCodeBench for Contamination-Free Code Eval | intermediate | planned | design needed |
@@ -1668,11 +1675,11 @@ Counts within modules may include shared topics. The headline counts each stable
 | --- | --- | --- | --- |
 | Arrays, Strings & Hash Maps | foundation | published | brief |
 | Linked Lists, Stacks & Queues | foundation | published | brief |
+| Complexity Analysis & Recursion | foundation | published | brief |
 | Trees & Binary Search Trees | foundation | published | brief |
 | Heaps, Priority Queues & Tries | intermediate | published | brief |
 | Graphs: Representations, BFS & DFS | intermediate | published | brief |
 | Disjoint Sets & Union-Find | intermediate | published | brief |
-| Complexity Analysis & Recursion | foundation | published | brief |
 | Binary Search, Sorting & Two-Pointer Patterns | foundation | published | brief |
 | Backtracking & Divide-and-Conquer | intermediate | published | brief |
 | Greedy Algorithms & Exchange Arguments | intermediate | published | brief |
@@ -1729,6 +1736,10 @@ Counts within modules may include shared topics. The headline counts each stable
 | --- | --- | --- | --- |
 | Coordinate Frames, Transformations & Robot State | foundation | planned | design needed |
 | Forward & Inverse Kinematics | foundation | planned | design needed |
+| Robot Jacobians, Singularities & Differential Kinematics | intermediate | planned | brief |
+| Robot Sensor Calibration, Units & Time Synchronization | foundation | planned | brief |
+| Robot Actuators, Transmission, Limits & Saturation | foundation | planned | brief |
+| Bayesian Robot Localization, Sensor Fusion & Observability | intermediate | planned | brief |
 | Robot Dynamics & State-Space Models | intermediate | planned | design needed |
 | PID Control, Kalman Filters & State Estimation | intermediate | planned | design needed |
 | Model Predictive Control, CEM & Latent Planning | advanced | planned | design needed |
@@ -1737,10 +1748,6 @@ Counts within modules may include shared topics. The headline counts each stable
 | Navigation, Manipulation & Locomotion | intermediate | planned | design needed |
 | Sim-to-Real Transfer & Domain Randomization | advanced | planned | design needed |
 | Vision-Language-Action Models & Robot Foundation Models | frontier | planned | design needed |
-| Robot Sensor Calibration, Units & Time Synchronization | foundation | planned | brief |
-| Robot Actuators, Transmission, Limits & Saturation | foundation | planned | brief |
-| Robot Jacobians, Singularities & Differential Kinematics | intermediate | planned | brief |
-| Bayesian Robot Localization, Sensor Fusion & Observability | intermediate | planned | brief |
 | Graph-Based SLAM, Data Association & Loop Closure | intermediate | planned | brief |
 | Configuration Space, Collision Checking & Feasible Trajectories | intermediate | planned | brief |
 | Contact Mechanics, Force Control & Grasp Stability | intermediate | planned | brief |

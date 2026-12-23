@@ -15,3 +15,13 @@ Canonical topic ID: contextual-embeddings-elmo-bert-variants
 - Evidence: [ModernBERT paper](https://arxiv.org/abs/2412.13663), [mmBERT-base model card](https://huggingface.co/jhu-clsp/mmBERT-base), and [Laya repository](https://github.com/NandhaKishorM/laya), inspected 22 September 2026. Pin exact source and checkpoint versions when writing; no models were executed for this planning note.
 - Resolution: not yet reviewed by the lesson author; include, adapt or explicitly reroute with reasons during topic preflight.
 - Implementation/verification links: none yet.
+
+## 2026-12-23 — Scope after the overlap review
+
+- Status: open
+- Origin: the overlap review recorded under "Shared and narrowed topics" in the [curriculum plan](../../curriculum/LEARNING-CURRICULUM-PLAN.md). The user approved the decision; the outline below is a starting scope, not a finished design.
+- Related lesson: `masked-language-modeling-bert-style`. Link to it by name.
+- Teach here: ELMo and the later BERT variants, and what each changed.
+- Do not teach again: masked-token training.
+- Existing coverage: compared by title, and by section headings where the related lesson is published. Read that lesson in full before writing.
+- Resolution: not yet reviewed
