@@ -27,6 +27,7 @@ export default function ReaderSidebar({ contextLabel, contextType, navigationGro
   const [openGroups, setOpenGroups] = useState(() => new Set(currentGroup ? [currentGroup] : []));
   const progress = trackProgress(topicIds);
   const groupsRef = useRef(null);
+  const revealCurrent = useRef(true);
 
   useEffect(() => {
     if (!currentGroup) return;
@@ -34,9 +35,18 @@ export default function ReaderSidebar({ contextLabel, contextType, navigationGro
   }, [currentGroup]);
 
   useEffect(() => {
+    revealCurrent.current = true;
+  }, [currentTopicId, currentGroup]);
+
+  // Bring the current lesson into view once after moving to it, which may be a
+  // render later while its module opens. Opening or closing a module by hand
+  // must leave the list where the reader put it.
+  useEffect(() => {
+    if (!revealCurrent.current) return;
     const container = groupsRef.current;
     const selected = container?.querySelector('[aria-current="page"]');
     if (!selected) return;
+    revealCurrent.current = false;
     const bounds = container.getBoundingClientRect();
     const item = selected.getBoundingClientRect();
     // Scroll only the contents panel; never pull the lesson page back to the
@@ -52,6 +62,7 @@ export default function ReaderSidebar({ contextLabel, contextType, navigationGro
   };
 
   const toggleGroup = (groupId) => {
+    revealCurrent.current = false;
     setOpenGroups((groups) => {
       const next = new Set(groups);
       if (next.has(groupId)) next.delete(groupId);
