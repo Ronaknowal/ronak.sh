@@ -1,0 +1,35 @@
+device: NVIDIA GeForce RTX 2060
+                         exact TP FP FN    P     R     F1     border  overlap  right tags
+news style                     27  1  1   0.96  0.96  0.96      28       27   207 of 208
+messages                        0  0 13   undefined  0.00  0.00       0        0    80 of 100
+other fields                    8  5  3   0.62  0.73  0.67      10        9   134 of 141
+ambiguous names                15  7  9   0.68  0.62  0.65      20       16   124 of 135
+all                            50 13 26
+   LOC                       14  2  7   0.88  0.67  0.76
+   MISC                       6  3  3   0.67  0.67  0.67
+   ORG                       16  7  5   0.70  0.76  0.73
+   PER                       14  1 11   0.93  0.56  0.70
+simple rule, every run of capitals is a person: (17, 92, 59)
+broken tags: 0  entity starts: {'B': 63}
+
+wrong or missing outside the messages
+  marked Porto LOC | tagger Porto ORG
+  marked Lipitor MISC | tagger Lipitor ORG
+  marked Escherichia coli MISC | tagger Escherichia MISC
+  marked nothing | tagger BRCA1 MISC, TP53 MISC
+  marked St James Hospital ORG | tagger St James Hospital LOC
+  marked Paris Hill PER | tagger Paris Hill ORG
+  marked Jordan PER | tagger Jordan ORG
+  marked Washington PER | tagger Washington LOC
+  marked April PER | tagger nothing
+  marked May Chen PER | tagger Chen PER
+  marked Marsh PER | tagger Marsh ORG
+  marked Leeds LOC | tagger Leeds ORG
+  marked Porto LOC, Lisbon LOC | tagger Porto Lisbon ORG
+
+the same facts in three styles
+                         exact TP FP FN    P     R     F1     border  overlap  right tags
+report                         24  1  1   0.96  0.96  0.96      25       24   131 of 133
+message                        22  3  3   0.88  0.88  0.88      24       23   111 of 114
+message, small letters          0  0 25   undefined  0.00  0.00       0        0    73 of 114
+broken tags: 2

@@ -1,0 +1,26 @@
+tracked, window 6                            ATE(scale) 2.91 mm  RPE1 1.17 RPE10 3.84 mm 0.080 deg end 7.1
+verified pairs 47
+sample 0 joined 3 steps                      ATE(scale) 6.54 mm  RPE1 1.26 RPE10 6.56 mm 0.141 deg end 0.3
+     pts 4345 obs 22747 min/frame 112 steps 3 cost/obs 2.91->0.03 >3px 0.000 10s
+sample 0 joined, finished                    ATE(scale) 2.25 mm  RPE1 1.05 RPE10 3.32 mm 0.069 deg end 0.3
+     pts 4345 obs 22747 min/frame 112 steps 7 cost/obs 2.91->0.03 >3px 0.000 24s
+sample 0 not joined, finished                ATE(scale) 4.71 mm  RPE1 1.15 RPE10 4.28 mm 0.080 deg end 17.1
+     pts 3995 obs 17317 min/frame 98 steps 13 cost/obs 0.11->0.02 >3px 0.000 63s
+sample 1 joined 3 steps                      ATE(scale) 6.39 mm  RPE1 1.34 RPE10 6.63 mm 0.142 deg end 0.3
+     pts 4315 obs 22528 min/frame 110 steps 3 cost/obs 2.94->0.03 >3px 0.000 9s
+sample 1 joined, finished                    ATE(scale) 2.62 mm  RPE1 1.18 RPE10 4.04 mm 0.074 deg end 0.3
+     pts 4315 obs 22528 min/frame 110 steps 8 cost/obs 2.94->0.03 >3px 0.000 20s
+sample 1 not joined, finished                ATE(scale) 6.60 mm  RPE1 1.59 RPE10 7.75 mm 0.117 deg end 16.7
+     pts 3994 obs 17359 min/frame 109 steps 10 cost/obs 0.10->0.02 >3px 0.000 32s
+sample 2 joined 3 steps                      ATE(scale) 6.35 mm  RPE1 1.24 RPE10 6.67 mm 0.141 deg end 0.4
+     pts 4311 obs 22478 min/frame 103 steps 3 cost/obs 2.94->0.03 >3px 0.000 7s
+sample 2 joined, finished                    ATE(scale) 3.36 mm  RPE1 1.17 RPE10 5.26 mm 0.096 deg end 0.3
+     pts 4311 obs 22478 min/frame 103 steps 7 cost/obs 2.94->0.03 >3px 0.000 13s
+sample 2 not joined, finished                ATE(scale) 6.45 mm  RPE1 1.30 RPE10 5.65 mm 0.111 deg end 13.4
+     pts 3978 obs 17340 min/frame 96 steps 9 cost/obs 0.11->0.02 >3px 0.000 38s
+sample 3 joined 3 steps                      ATE(scale) 5.66 mm  RPE1 1.19 RPE10 5.83 mm 0.137 deg end 0.3
+     pts 4303 obs 22589 min/frame 91 steps 3 cost/obs 2.92->0.03 >3px 0.000 17s
+sample 3 joined, finished                    ATE(scale) 3.12 mm  RPE1 1.01 RPE10 4.04 mm 0.082 deg end 0.3
+     pts 4303 obs 22589 min/frame 91 steps 7 cost/obs 2.92->0.03 >3px 0.000 43s
+sample 3 not joined, finished                ATE(scale) 9.85 mm  RPE1 1.28 RPE10 7.81 mm 0.136 deg end 23.8
+     pts 3971 obs 17323 min/frame 96 steps 15 cost/obs 0.11->0.02 >3px 0.000 114s

@@ -1,0 +1,23 @@
+device: cpu
+true caption against a changed one, 600 pictures per draw, three draws; guessing 0.5
+                       caption score         learned match         pictures shuffled
+  one wrong colour     1.000 1.000 1.000  
+  one wrong shape      0.918 0.895 0.890  
+  colours exchanged    0.453 0.478 0.475     1.000 0.998 1.000     0.482 0.520 0.492  
+  sides exchanged      0.493 0.493 0.473     0.963 0.972 0.962     0.482 0.515 0.505  
+
+learned match on two colours never seen together in training, three draws
+  colours exchanged
+    blue+red       0.910 0.863 0.893
+    green+red      1.000 1.000 0.970
+    red+yellow     0.631 0.977 0.972
+    blue+green     0.733 0.757 0.761
+    blue+yellow    0.865 0.792 0.725
+    green+yellow   0.826 0.830 0.850
+  sides exchanged
+    blue+red       0.793 0.755 0.981
+    green+red      0.745 0.948 0.740
+    red+yellow     0.806 0.773 0.815
+    blue+green     0.709 0.925 0.761
+    blue+yellow    0.596 0.604 0.675
+    green+yellow   0.817 0.811 0.780

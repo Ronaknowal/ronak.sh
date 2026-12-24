@@ -1,0 +1,5 @@
+/* Visual SLAM lesson. Layout, tables and drawings come from the camera geometry reader (root class cg-lesson). */
+.vs-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(13px, 4.1cqi)); }
+.vs-lesson .lesson-code[data-code-kind='output'] pre { font-variant-numeric: tabular-nums; }
+.vs-lesson > ol { padding-left: 1.6em; }
+.vs-lesson > ul, .vs-lesson > .lesson-ending > ul { padding-left: 1em; }

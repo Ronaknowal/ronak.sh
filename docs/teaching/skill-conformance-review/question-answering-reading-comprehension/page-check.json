@@ -1,0 +1,270 @@
+[
+ {
+  "font": 32,
+  "width": 390,
+  "rootFont": "32px",
+  "pageScroll": 0,
+  "svgs": 20,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9390,
+  "labs": [
+   {
+    "id": "qa-span-lab",
+    "states": 78,
+    "moved": [
+     "slider 0",
+     "select 0"
+    ],
+    "gap": {
+     "drawing": 468,
+     "gap": 469,
+     "farthestControl": 694,
+     "controls": 297,
+     "whole": 1569
+    },
+    "bad": []
+   },
+   {
+    "id": "qa-answer-lab",
+    "states": 19,
+    "moved": [
+     "select 0",
+     "text"
+    ],
+    "gap": {
+     "drawing": 118,
+     "gap": 203,
+     "farthestControl": 537,
+     "controls": 406,
+     "whole": 903
+    },
+    "bad": []
+   },
+   {
+    "id": "qa-threshold-lab",
+    "states": 111,
+    "moved": [
+     "slider 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 222,
+     "gap": 425,
+     "farthestControl": 717,
+     "controls": 363,
+     "whole": 1346
+    },
+    "bad": []
+   }
+  ],
+  "errors": []
+ },
+ {
+  "font": 16,
+  "width": 390,
+  "rootFont": "16px",
+  "pageScroll": 0,
+  "svgs": 20,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9342,
+  "labs": [
+   {
+    "id": "qa-span-lab",
+    "states": 78,
+    "moved": [
+     "slider 0",
+     "select 0"
+    ],
+    "gap": {
+     "drawing": 456,
+     "gap": 157,
+     "farthestControl": 252,
+     "controls": 130,
+     "whole": 831
+    },
+    "bad": []
+   },
+   {
+    "id": "qa-answer-lab",
+    "states": 19,
+    "moved": [
+     "select 0",
+     "text"
+    ],
+    "gap": {
+     "drawing": 115,
+     "gap": 76,
+     "farthestControl": 243,
+     "controls": 203,
+     "whole": 455
+    },
+    "bad": []
+   },
+   {
+    "id": "qa-threshold-lab",
+    "states": 111,
+    "moved": [
+     "slider 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 216,
+     "gap": 135,
+     "farthestControl": 210,
+     "controls": 111,
+     "whole": 550
+    },
+    "bad": []
+   }
+  ],
+  "errors": []
+ },
+ {
+  "font": 32,
+  "width": 768,
+  "rootFont": "32px",
+  "pageScroll": 0,
+  "svgs": 20,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9342,
+  "labs": [
+   {
+    "id": "qa-span-lab",
+    "states": 78,
+    "moved": [
+     "slider 0",
+     "select 0"
+    ],
+    "gap": {
+     "drawing": 912,
+     "gap": 314,
+     "farthestControl": 503,
+     "controls": 261,
+     "whole": 1663
+    },
+    "bad": []
+   },
+   {
+    "id": "qa-answer-lab",
+    "states": 19,
+    "moved": [
+     "select 0",
+     "text"
+    ],
+    "gap": {
+     "drawing": 230,
+     "gap": 152,
+     "farthestControl": 485,
+     "controls": 406,
+     "whole": 910
+    },
+    "bad": []
+   },
+   {
+    "id": "qa-threshold-lab",
+    "states": 111,
+    "moved": [
+     "slider 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 432,
+     "gap": 271,
+     "farthestControl": 420,
+     "controls": 222,
+     "whole": 1100
+    },
+    "bad": []
+   }
+  ],
+  "errors": []
+ },
+ {
+  "font": 16,
+  "width": 1280,
+  "rootFont": "16px",
+  "pageScroll": 0,
+  "svgs": 20,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [
+   "\\n",
+   "\\n",
+   "\\n"
+  ],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9981,
+  "labs": [
+   {
+    "id": "qa-span-lab",
+    "states": 78,
+    "moved": [
+     "slider 0",
+     "select 0"
+    ],
+    "gap": {
+     "drawing": 518,
+     "gap": 76,
+     "farthestControl": 99,
+     "controls": 60,
+     "whole": 715
+    },
+    "bad": []
+   },
+   {
+    "id": "qa-answer-lab",
+    "states": 19,
+    "moved": [
+     "select 0",
+     "text"
+    ],
+    "gap": {
+     "drawing": 115,
+     "gap": 46,
+     "farthestControl": 141,
+     "controls": 131,
+     "whole": 327
+    },
+    "bad": []
+   },
+   {
+    "id": "qa-threshold-lab",
+    "states": 111,
+    "moved": [
+     "slider 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 216,
+     "gap": 76,
+     "farthestControl": 151,
+     "controls": 111,
+     "whole": 464
+    },
+    "bad": []
+   }
+  ],
+  "errors": []
+ }
+]

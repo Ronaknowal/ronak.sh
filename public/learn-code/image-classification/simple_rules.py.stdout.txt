@@ -1,0 +1,12 @@
+share named correctly; the setting is the best of four on validation
+
+                                           training set A              training set B
+                                           setting  validation  test  setting  validation  test
+outline height and width, random forest    10       0.80        0.79  3        0.80        0.76
+colour histogram, logistic regression      0.01     0.27        0.23  0.001    0.22        0.16
+colour histogram, nearest neighbours       30       0.23        0.23  30       0.23        0.24
+16 x 16 pixels, logistic regression        0.001    0.47        0.46  0.01     0.37        0.43
+16 x 16 pixels, nearest neighbours         1        0.47        0.40  1        0.42        0.46
+
+outline size, training set A, recall on the test pictures
+  mug 0.62  tumbler 0.50  bowl 1.00  jug 0.80  bottle 0.99

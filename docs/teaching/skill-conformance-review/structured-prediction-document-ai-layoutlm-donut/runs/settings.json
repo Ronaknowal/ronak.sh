@@ -1,0 +1,79 @@
+{
+ "rule": {
+  "down": 5,
+  "limit": 450,
+  "own": true,
+  "validation_f1": 1.0
+ },
+ "rule without own values": {
+  "down": 20,
+  "limit": 450,
+  "validation_f1": 0.9973968017850502
+ },
+ "next": {
+  "reach": 5,
+  "validation_f1": 0.7655719139297849
+ },
+ "clue": {
+  "number": [
+   "cell",
+   0
+  ],
+  "date": [
+   "index",
+   0
+  ],
+  "due": [
+   "index",
+   0
+  ],
+  "subtotal": [
+   "size",
+   -3
+  ],
+  "tax": [
+   "fromend",
+   0
+  ],
+  "total": [
+   "cell",
+   0
+  ]
+ },
+ "boxes-0": {
+  "empty": 0.01,
+  "validation_f1": 0.4307692307692308
+ },
+ "boxes-1": {
+  "empty": 0.01,
+  "validation_f1": 0.4530068419157364
+ },
+ "boxes-2": {
+  "empty": 0.01,
+  "validation_f1": 0.42934196332254587
+ },
+ "distances-0": {
+  "empty": 0.03,
+  "validation_f1": 0.45076586433260396
+ },
+ "distances-1": {
+  "empty": 0.01,
+  "validation_f1": 0.4872256207268802
+ },
+ "distances-2": {
+  "empty": 0.03,
+  "validation_f1": 0.47301702281781965
+ },
+ "words-0": {
+  "empty": 0.1,
+  "validation_f1": 0.5249424405218726
+ },
+ "words-1": {
+  "empty": 0.03,
+  "validation_f1": 0.4929681717246484
+ },
+ "words-2": {
+  "empty": 0.3,
+  "validation_f1": 0.45371078806426934
+ }
+}

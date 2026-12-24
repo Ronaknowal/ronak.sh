@@ -1,0 +1,12 @@
+lap 3: room 8.34 by 6.68 m, 80 pictures, 8.87 m walked
+                                 absolute          1 frame        10 frames      end    steps   picture
+errors                                 mm       mm degrees       mm degrees       mm              error
+no adjustment                       853.4     44.1    0.63    438.4    6.05   3209.2         
+  old place joined, 3 steps         577.3    205.8    1.51    605.5    7.21   2574.6       3+  1647.974
+  old place joined                  577.3    205.8    1.51    605.5    7.21   2574.6        3  1647.974
+  old place not joined               27.4      2.3    0.04     15.9    0.23     91.9      234     0.025
+All but "end" are aligned with scale over the whole walk; "end" is the miss of the last picture after aligning
+the first ten. +: stopped before it settled. Picture error: squared pixels per observation, linear beyond 2 pixels.
+most alike pairs: 78 and 6 (0.92, 0.04 m apart), 72 and 0 (0.92, 0.04 m apart), 79 and 6 (0.91, 0.10 m apart); pairs 30 pictures apart average 0.47
+34 of 40 pairs accepted with 153 or more agreeing matches, at most 0.45 m apart; refused pairs have at most 13
+started from pictures 0 and 2: 466 matches, 460 points in front of both; fewest agreeing matches when placing a picture: 37

@@ -1,0 +1,9 @@
+onset curves, correlation at the best shift of up to 5 frames: 0.89
+tempo: ours 96.8   librosa 96.8   true 96.0
+F, 70 ms: ours 1.00   librosa 0.97
+the same curve and tempo given to both, w = 48.05; beats of librosa's 34 that ours has on the same frame:
+  our curve as it is: 19
+  our curve blurred as librosa does: 31
+  and librosa ending by our rule: 33, of librosa's 33 and our 33
+chroma: average cosine similarity 0.87; same chord named in 74% of the frames
+tuning: ours -0.5 cents   librosa -2 cents

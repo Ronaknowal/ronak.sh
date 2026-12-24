@@ -1,0 +1,3 @@
+hospital A: 40 of 100 have the finding, AUC inside the hospital 0.500
+hospital B: 2 of 100 have the finding, AUC inside the hospital 0.500
+both together: 42 of 200, pooled AUC 0.786

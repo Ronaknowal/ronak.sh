@@ -1,0 +1,13 @@
+device: NVIDIA GeForce RTX 2060
+words                      83,884
+words cut off                   0
+broken tags                   509
+after O or at the start       359
+spans, begin repair        10,068
+spans, discard repair       9,559
+spans, legal reading        9,755
+
+of 2,000 rows                          share   95% interval (groups of near-copies resampled)
+with a broken tag                     408  20.4%  [18.6, 22.1]
+begin repair differs from legal       355  17.8%  [16.1, 19.4]
+discard repair differs from legal     295  14.8%  [13.3, 16.3]

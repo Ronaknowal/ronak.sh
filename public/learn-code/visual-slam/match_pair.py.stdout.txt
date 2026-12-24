@@ -1,0 +1,24 @@
+SIFT: 2000 nearest matches, 1748 with a measured place; right = within 3 pixels
+  ratio below   kept   right among kept   right matches kept
+      no test   1748             34.2%              100.0%
+          0.9    797             68.1%               91.0%
+          0.8    588             86.4%               85.1%
+          0.7    497             92.8%               77.2%
+          0.6    408             95.1%               65.0%
+ORB: 2000 nearest matches, 1680 with a measured place; right = within 3 pixels
+  ratio below   kept   right among kept   right matches kept
+      no test   1680             34.8%              100.0%
+          0.9    687             67.7%               79.5%
+          0.8    443             81.9%               62.1%
+          0.7    333             89.2%               50.8%
+          0.6    213             91.5%               33.3%
+
+Draws needed for a 99% chance of at least one draw without a wrong match
+  right matches   4 per draw   5 per draw   8 per draw
+            90%            5            6            9
+            70%           17           26           78
+            50%           72          146        1,177
+            30%          567        1,893       70,188
+  counted with 200 matches, 5 per draw, 4,000 runs:
+    70% right, 26 draws: a clean draw in 99.1% of runs (99.1% exactly)
+    50% right, 146 draws: a clean draw in 99.0% of runs (98.8% exactly)

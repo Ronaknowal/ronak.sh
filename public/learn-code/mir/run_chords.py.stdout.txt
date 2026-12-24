@@ -1,0 +1,15 @@
+validation overlap by switch cost: {0.05: 0.691, 0.1: 0.716, 0.2: 0.762, 0.4: 0.808, 0.8: 0.832, 1.6: 0.763}
+chosen: switch cost 0.8; commonest chord of the validation pieces: C
+
+chord lasts / set        frame by frame   steadied    difference, 95% interval   ahead/level/behind   pieces: true, raw, steadied   always one name   commonest inside
+4 beats                  0.647            0.885       +0.238  [+0.220, +0.255]      60/0/0             8, 58, 9                       0.046             0.320
+2 beats                  0.612            0.675       +0.063  [+0.015, +0.108]      22/1/7             16, 59, 12                       0.069             0.270
+1 beat                   0.586            0.488       -0.098  [-0.135, -0.066]      4/0/26             32, 69, 17                       0.040             0.239
+in tune                  0.627            0.844       +0.217  [+0.176, +0.256]      29/0/1             8, 60, 8                       0.054             0.326
+in tune, corrected       0.627            0.844       +0.217  [+0.176, +0.256]      29/0/1             8, 60, 8                       0.054             0.326
+40 cents sharp           0.599            0.823       +0.224  [+0.159, +0.278]      26/0/4             8, 69, 7                       0.054             0.326
+40 cents, corrected      0.643            0.876       +0.233  [+0.199, +0.264]      29/0/1             8, 59, 8                       0.054             0.326
+
+40 cents sharp, steadied, corrected minus not: +0.053  [+0.016, +0.095]  ahead 13, behind 11
+wrong frames, 4 beats, raw: 4273; share by notes in common 0, 1, 2: [0.11 0.34 0.55]  if drawn evenly from the key's other chords: [0.32 0.34 0.34]
+wrong frames, 4 beats, steadied: 1316; share by notes in common 0, 1, 2: [0.11 0.23 0.67]  if drawn evenly from the key's other chords: [0.32 0.33 0.35]

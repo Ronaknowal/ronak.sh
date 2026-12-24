@@ -1,0 +1,10 @@
+white space: ['Dr.', 'Li', 'didn’t', 'pay', '£8.30', 'at', 'https://cafe.example,', 'did', 'she?']
+\w+ runs:    ['Dr', 'Li', 'didn', 't', 'pay', '8', '30', 'at', 'https', 'cafe', 'example', 'did', 'she']
+the rule:    ['Dr', '.', 'Li', 'didn’t', 'pay', '£', '8.30', 'at', 'https://cafe.example', ',', 'did', 'she', '?']
+
+every piece equals its slice of the source
+third piece: ('Li', 4, 6)
+
+Python's re, \w+: ['ह', 'न', 'द', 'म', 'खबर']
+the rule:         ['हिन्दी', 'में', 'खबर']
+Chinese, the rule: ['研究生命起源']

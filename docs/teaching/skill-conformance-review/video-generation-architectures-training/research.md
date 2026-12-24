@@ -58,7 +58,9 @@ without reference to a neighbouring lesson, and Sora stays separate. The note fi
 
 Changes against the requested points: none dropped. Added from research: the content bias of FVD rebuilt in
 miniature, and the shift argument with its assumption, because both correct common misunderstandings.
-Left out: audio (Movie Gen Audio, LTX-2), camera and pose control, sampling caches, super-resolution cascades
+Left out at first without a reason: audio. Since the recheck of 23 December 2026 a marked deeper part of section 7 covers sound and
+picture generated together (LTX-2, with MiniMax-H3 as the contrast), because the newest open families do it. Codecs belong to
+Audio Synthesis Fundamentals and any-to-any models to their own lesson, both linked with "(planned)". Still left out: camera and pose control, sampling caches, super-resolution cascades
 beyond a mention, reinforcement-learning stages beyond a mention, U-Net era models in detail.
 
 ## Hurdle map
@@ -67,8 +69,9 @@ beyond a mention, reinforcement-learning stages beyond a mention, U-Net era mode
 | --- | --- | --- |
 | Consistency | Steady means good | ClipFigure with a frozen clip; three measures with real values |
 | Shapes | Frames and latent frames are the same | PipelineFigure with one clip's numbers; FlowCheck |
+| Patch to token | A token is a slab, or keeps its place by itself | PatchFigure: one 1 × 2 × 2 patch, its place in the list, its frame, row and column |
 | Causal | A property of the whole model | CausalLab for the autoencoder, AttentionLab for the transformer |
-| Alternating attention | Two blocks equal one full block | Reach against direct comparison, head example |
+| Alternating attention | Two blocks equal one full block | Reach against direct comparison, head example, DetourFigure |
 | Cost | Attention is always the bottleneck | Two-part sum, BudgetLab, share of pairs in the readout |
 | Inflation | New layers must hurt pictures | One value by hand with a gate, InflateFigure, identity in the experiment |
 | Shift | A magic constant | Constant-picture argument, ratio form, ShiftLab |
@@ -88,7 +91,7 @@ that answers questions about a page (long papers: only the parts that the tool r
 | flow_shift 5 for 720-line and 3 for 480-line clips | diffusers Wan page |
 | Causal convolutions with padding before the clip, separate first frame, pictures as one-frame clips | MAGVIT-v2 2310.05737 |
 | Flicker 93.2 for the image baseline, 86.3 for the chosen variant; head example for full attention; packing; clips with minimal change score higher | CogVideoX 2408.06072, table 1 and figure 5 |
-| 4 × 8 × 8, 16 channels; full attention; five filter stages; structured captions; buckets by duration and aspect ratio with maximal batch; shift 7 for 50 steps, 17 below 20; first-frame token at timestep 0 | HunyuanVideo 2412.03603 |
+| 4 × 8 × 8, 16 channels; full attention; four training sets (256, 360, 540, 720 lines) from ever stricter filters and a fifth of about 1M clips chosen by people (section 3.1); structured captions; buckets by duration and aspect ratio with maximal batch; shift 7 for 50 steps, 17 below 20; first-frame token at timestep 0 | HunyuanVideo 2412.03603 |
 | 8.3B, 4 × 16 × 16, 32 channels, sparse attention, separate super-resolution | HunyuanVideo 1.5 2511.18870 |
 | 8 × 32 × 32, 128 channels, 1:192; decoder does the last denoising step; full attention; 1.9B; shift by token count; per-token timestep; 5 s in about 2 s on an H100 | LTX-Video 2501.00103 |
 | 8 × 8 × 8; 73,728 tokens; 30B; full attention; pictures first, then joint; FVD-like measures did not agree with raters | Movie Gen 2410.13720 |
@@ -108,6 +111,16 @@ that answers questions about a page (long papers: only the parts that the tool r
 | Gen-3 Alpha: videos and images jointly, dense captions, 17 June 2024 | Runway research page |
 | Kling: diffusion transformer, own 3D VAE for joint compression in space and time, full attention, two minutes, 30 fps, 1080p, 10 June 2024 | Kuaishou press release (PR Newswire through ycharts.com) |
 | Kling-Omni: transformer with a vision-language model, windowed super-resolution, 150 calls to 10 | 2512.16776 |
+| LTX-2: 6 January 2026; two streams, 14B and 5B (abstract, section 3.1; the conclusion says 13B and 3B); order of a block; video position in three axes, sound in time only, time alone between the streams; sound tokens of about 1/25 s; argument for joint generation in the introduction, no run without the link found; drift beyond about 20 s, speakers confused | 2601.03233, full text |
+| LTX-2 compression 8 × 32 × 32, 128 channels; time counted in seconds for both streams | Lightricks code documentation and configuration; diffusers source `transformer_ltx2.py` |
+| LTX-2.3 5 March 2026, LTX-2.5 11 August 2026; 22B; diffusion decoder beside a convolutional one in 2.5. Compression of 2.5 is not on its card, so the table limits the factors to LTX-2 | ltx.io release notes; model cards |
+| MiniMax-H3: announced 31 July 2026, weights 3 August 2026; 33B, about 13B in adaLN branches; one stream; 4 × 16 × 16, 24 channels; sparse attention in the last training stage, released code full attention; licence excludes the EU, the UK, South Korea and the USA | model card, licence, minimax.io announcements |
+| Runway Gen-4.5, 1 December 2025; Runway's newest own text-to-video model on 23 December 2026; no architecture, size, compression or data stated | Runway research page; developer documentation |
+| Kling 4.5 Preview, 14 December 2026; up to 45 s, speech, music, effects; nothing on how it is built | kling.ai blog |
+| Wan 3.0, 13 August 2026, as a service; newest general text-to-video weights are Wan 2.2 | Alibaba Cloud blog; Wan-AI on Hugging Face |
+
+Could not be opened: Kuaishou's investor pages and docs.ltx.video refuse automated reading. No date rests on them; the date of
+Kling 3.0 is therefore not printed.
 
 "Not published" statements mean: not found in the documents named, on the date read.
 
@@ -140,8 +153,10 @@ that answers questions about a page (long papers: only the parts that the tool r
 
 ## Practice answers
 
-1. 15 × 1,350 = 20,250 tokens; 52.3%; 3.6%. 2. 14 latent frames; after frame 41. 3. A is nearly frozen; ask for
-equal training, seeds, unselected clips. 4. Shift 9; 0.75. 5. w = 2; 199 of 1,681 frame pairs, 11.8%. 6. Run in a
+1. 15 × 1,350 = 20,250 tokens; 52.3%; 3.6%. 2. 14 latent frames; after frame 41. 3. A almost always sets off to the
+right: per-clip measures cannot see it, the motion reader's distance can, the frame reader's cannot. Scratch run with 540 real held-out clips all setting
+off right, five draws: flicker 0, distance 1, one-pixel 1.000, digit 0.983, frame distance 0.00, motion distance 1,389 to 1,532 (both directions: 0.15 to
+6.01). 4. Shift 9; 0.75. 5. w = 2; 199 of 1,681 frame pairs, 11.8%. 6. Run in a
 scratch copy: flicker 0, distance 1.00, one-pixel 1.000, frame distance 0.00, motion distance 11.94 (forward 1.51). With
 all eight combinations of start and direction equally common, four draws gave forward 1.80, 1.76, 7.66, 2.13 and
 backward 0.77, 1.63, 3.71, 1.03.

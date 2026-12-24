@@ -1,0 +1,25 @@
+share of visible frames in which a point is within 2 px of the truth
+noise draw 0: 28 points, each hidden for 10-11 frames
+   chain frame to frame   before 95%   after 0%
+   match to frame 0       before 94%   after 86%
+   match score over 0.8:  visible points 95%, hidden points 24%
+noise draw 1: 25 points, each hidden for 10-11 frames
+   chain frame to frame   before 95%   after 0%
+   match to frame 0       before 95%   after 89%
+   match score over 0.8:  visible points 95%, hidden points 22%
+noise draw 2: 30 points, each hidden for 10-11 frames
+   chain frame to frame   before 95%   after 0%
+   match to frame 0       before 92%   after 87%
+   match score over 0.8:  visible points 96%, hidden points 25%
+without the post, the chain ends 0.30 px off (median)
+drift on uncovered stones, 120 frames (median error at frames 1, 30, 60, 120)
+   chain                     0.04  0.07  0.13  0.20
+   corrected against frame 0 0.03  0.03  0.04  0.04
+matching the old patch when the picture itself changes
+26 corners of the cup
+turned  0 degrees,    1 times as large: 100% within 2 px
+turned  5 degrees,    1 times as large: 73% within 2 px
+turned 10 degrees,    1 times as large: 62% within 2 px
+turned 20 degrees,    1 times as large: 23% within 2 px
+turned  0 degrees,  1.1 times as large: 96% within 2 px
+turned  0 degrees, 1.25 times as large: 92% within 2 px

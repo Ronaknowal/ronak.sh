@@ -1,0 +1,15 @@
+frame accuracy, five seeds                mean   range            change from matched, range
+always answer quiet                      0.397  0.369 to 0.429   
+matched                                  0.982  0.978 to 0.987   
+formula changed                          0.977  0.972 to 0.980   -0.005  -0.009 to -0.001
+height changed                           0.500  0.443 to 0.576   -0.482  -0.540 to -0.402
+both changed                             0.457  0.408 to 0.504   -0.526  -0.576 to -0.475
+both changed, model retrained            0.982  0.978 to 0.988   -0.001  -0.002 to +0.001
+bands scaled per clip, matched           0.929  0.903 to 0.955   -0.053  -0.081 to -0.032
+bands scaled per clip, height changed    0.929  0.903 to 0.956   -0.054  -0.081 to -0.031
+nothing above 4 kHz in the sound         0.770  0.673 to 0.834   -0.212  -0.314 to -0.145
+8,000 a second passed as 16,000          0.441  0.382 to 0.495   -0.541  -0.605 to -0.488
+whole-number codes, not divided          0.277  0.175 to 0.398   -0.706  -0.812 to -0.585
+training labels 12.5 ms late             0.967  0.959 to 0.973   -0.016  -0.020 to -0.013
+training labels 100 ms late              0.791  0.763 to 0.803   -0.191  -0.217 to -0.175
+share called quiet, height changed       0.798  0.729 to 0.876   

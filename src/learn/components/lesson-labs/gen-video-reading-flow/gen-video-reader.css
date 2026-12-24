@@ -50,3 +50,6 @@
 .gv-lesson .gv-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; margin-right: 1.2rem; }
 .gv-lesson .gv-pick select { font: inherit; color: #efe9dd; background: #14120f; border: 1px solid #5a5348; border-radius: 4px; padding: 0.35rem 0.5rem; min-height: 2.4rem; max-width: 100%; }
 .gv-lesson .gv-pick select:focus-visible { outline: 2px solid #e9b85c; outline-offset: 2px; }
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.gv-lesson ol:where(:not([class])) { padding-left: 2.2em; }
+.gv-lesson ul:where(:not([class])) { padding-left: 1.2em; }

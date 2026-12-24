@@ -1,0 +1,6 @@
+new speakers, mean of 10 worlds
+length                     0.50   (lowest 0.47, highest 0.53)
+pitch in hertz             0.62   (lowest 0.58, highest 0.70)
+level                      0.72   (lowest 0.66, highest 0.75)
+pitch from the own usual   0.88   (lowest 0.84, highest 0.93)
+pitch search, 12,000 clips: middle error 0.05 semitones; more than 1 off in 76, more than 6 off in 0

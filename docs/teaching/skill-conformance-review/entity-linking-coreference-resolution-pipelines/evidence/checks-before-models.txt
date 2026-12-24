@@ -1,0 +1,34 @@
+100 entries
+
+dev
+18 documents, 7 families, 70 names, 46 listed
+   kinds: full 18, W 5, P 6, N 2, X 4, C 8, U 3, S 10, O 14
+   short listed names that mean the commonest entry: 7 of 25
+   right entry on a list of 3: 41 of 46 listed names
+   always none                 24 of 70
+   exact title or none         44 of 70
+   commonest on the list       40 of 70
+   first by id                 40 of 70
+   first person on the list    34 of 70
+   none, by place in the document: 1: 0/18, 2: 4/18, 3: 9/18, 4: 10/15, 5: 1/1
+   none, by names in the document: 3: 3/9, 4: 19/56, 5: 2/5
+   none, by words in the name: 1: 5/30, 2: 19/39, 3: 0/1
+
+test
+46 documents, 18 families, 193 names, 120 listed
+   kinds: full 44, W 8, P 14, N 16, X 13, C 14, U 11, S 20, O 53
+   short listed names that mean the commonest entry: 20 of 65
+   right entry on a list of 3: 104 of 120 listed names
+   always none                 73 of 193
+   exact title or none        123 of 193
+   commonest on the list      123 of 193
+   first by id                123 of 193
+   first person on the list    99 of 193
+   none, by place in the document: 1: 0/46, 2: 19/46, 3: 28/46, 4: 23/43, 5: 3/12
+   none, by names in the document: 3: 3/9, 4: 46/124, 5: 24/60
+   none, by words in the name: 1: 25/94, 2: 48/95, 3: 0/4
+every name asks its own question
+dev: 37 names with two or more on the list; commonest right 7, shared words with another family's document 10.5
+      short names whose sentence shares a word with exactly one entry of the name: 4, the right one 4
+test: 87 names with two or more on the list; commonest right 20, shared words with another family's document 15.8
+      short names whose sentence shares a word with exactly one entry of the name: 12, the right one 10

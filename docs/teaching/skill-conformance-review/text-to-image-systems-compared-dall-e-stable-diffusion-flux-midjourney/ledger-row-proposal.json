@@ -1,0 +1,47 @@
+{
+  "topicId": "text-to-image-systems-compared-dall-e-stable-diffusion-flux-midjourney",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/text-to-image-systems-compared-dall-e-stable-diffusion-flux-midjourney/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T00:09:01.784522+00:00",
+      "manuscript": "src/learn/data/topics/text-to-image-systems.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/text-to-image-systems-reading-flow/T2iFigures.jsx",
+      "files": {
+        "src/learn/data/topics/text-to-image-systems.jsx": "0d2d1fc1930f2b9dc90b30473025c0fde205931ce71698cd373ad525c436fef7",
+        "src/learn/components/lesson-labs/text-to-image-systems-reading-flow/T2iShared.jsx": "313c8b8bfa5032a96f152d8ef3e1d51151b9643b0884372579b8ad5589117ca3",
+        "src/learn/components/lesson-labs/text-to-image-systems-reading-flow/T2iFigures.jsx": "28ca1b87a9490a3767b9e4879514b1d9ff1fecda24d29cb8476951f5fccc8685",
+        "src/learn/components/lesson-labs/text-to-image-systems-reading-flow/T2iLabs.jsx": "3e4f68b277fac6d8719c68d68973e4ed845b0a92a19b75d00bedf82d5435b797",
+        "src/learn/components/lesson-labs/text-to-image-systems-reading-flow/text-to-image-systems-reader.css": "a619b69235b80dd8b737feef01e806f78d3f9307751ec11f2dca316fd5fa0818",
+        "src/learn/data/text-to-image-systems-models.js": "fa38b956a6c32254951f2ea76c3b363b844b0b7b59521858032815707f1b817f",
+        "public/learn-code/text-to-image-systems/README.md": "399b1b46d4c5472879311f7cfcd04cf4f4e72837b52ef0256e57be2c7790bbac",
+        "public/learn-code/text-to-image-systems/blind_sheet.py": "eab35cb7cecc6ef5313cc66f66e398c9a8e49f85e9c948bae947310199e7ec5c",
+        "public/learn-code/text-to-image-systems/blind_sheet.stdout.txt": "0f878dc0c054a298baddc21753b5986c706a6ed98016e7c390a7fd64d6f7ce5a",
+        "public/learn-code/text-to-image-systems/check_facts.py": "0aaa9615a529ff056ff657a33c5dd82f1e47b682407c9d3d2eaabd079aebe30a",
+        "public/learn-code/text-to-image-systems/check_facts.stdout.txt": "a3742fe85ee7ef86ad064467e1f95421f71245f15e34c73f9aa56ba62515131c",
+        "public/learn-code/text-to-image-systems/data-provenance.md": "f81391547ac8ba5888a83e833ed2aa29809e1466b000e0623c755fe0b62db923",
+        "public/learn-code/text-to-image-systems/example-key.csv": "762f9d2e9f9bc6366cf2bc47f329e437dd93c2b56ed65af2bbceba2e43fa7d2b",
+        "public/learn-code/text-to-image-systems/example-sheet.csv": "5e2bf056fa519740b7701c9dc6e912c81cf3b1153115dd1c9e9a7f240e7563ab",
+        "public/learn-code/text-to-image-systems/facts.json": "7d6a333c860ec0ee00905dce07929580450d652fa381b6af347ca11ca741a79e",
+        "public/learn-code/text-to-image-systems/library_check.py": "ed05d8ef83dfb495b40f6d7758b5735413ad7e6c0fad7f94f327353751714ecb",
+        "public/learn-code/text-to-image-systems/library_check.stdout.txt": "e80245e64f3a6a92be50783ef0d8f624ba3946d39506705c6b77ddc97c4e0929",
+        "public/learn-code/text-to-image-systems/plan_size.py": "83eef983f799386cc5b4c92bb5b3e00d63d5f104ae9b6e5ffab6f8789177ff90",
+        "public/learn-code/text-to-image-systems/plan_size.stdout.txt": "c0de283b180a954dec6423eb4fb02e446a46dd543bc705b62c4495732f742bfb",
+        "public/learn-code/text-to-image-systems/prompts.txt": "ef5f9193055e230dd26d2bfdfda5f5d04cb6a8e9c3b524ce56759e5adc18d597",
+        "public/learn-code/text-to-image-systems/prompts_as_units.py": "1879cd7431244b49818a238e32b635d94698264cb42c15c3698823f4f9022ceb",
+        "public/learn-code/text-to-image-systems/prompts_as_units.stdout.txt": "b6911e2c5c77d382c0bd353bc305539cfbbc7b0d7e3f840d7ff00b64476201ed",
+        "public/learn-code/text-to-image-systems/score_sheet.py": "c91f36902799ab5f504972cba727216138e3e1a0e2071f2b5a4b9f6cb29f5343",
+        "public/learn-code/text-to-image-systems/score_sheet.stdout.txt": "0d777efe40583510137d6aae4647cc3743a9d456490df5bbe9080b7e52a206bd",
+        "public/learn-code/text-to-image-systems/usable_cost.py": "4a68241895e4c644d8a50d362105603a0091cfb8200545aa74692ee786f5bb3c",
+        "public/learn-code/text-to-image-systems/usable_cost.stdout.txt": "35d32765098e3a5ada138cf96726d408ab1b388f19969ff26cba2905ae7bd91b",
+        "public/learn-code/text-to-image-systems/votes.csv": "0347471e750e989d2afa5f47691454f6cf32efc9bb334fe28d9d07ff72b1c977"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

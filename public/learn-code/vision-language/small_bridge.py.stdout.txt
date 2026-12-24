@@ -1,0 +1,9 @@
+step   0  loss 6.14
+step 100  loss 4.40
+step 200  loss 1.47
+step 300  loss 1.11
+step 399  loss 1.03
+color    98 questions: right with its own picture 33, with another picture 20
+presence 102 questions: right with its own picture 60, with another picture 60
+a purple heart, a white triangle and a yellow cross. | Question: Is there a cross? Answer:  yes
+cpu, 21.0 minutes

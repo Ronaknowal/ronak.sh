@@ -1,0 +1,52 @@
+{
+  "topicId": "text-classification-ner-sequence-labeling",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/text-classification-ner-sequence-labeling/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T09:50:18.024022+00:00",
+      "manuscript": "src/learn/data/topics/text-classification.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/text-classification-reading-flow/TcFigures.jsx",
+      "files": {
+        "src/learn/data/topics/text-classification.jsx": "8c03cb0fb1e38c7e2ed93b8c7c8f680790b651187800298e4359fefe5b70dea8",
+        "src/learn/components/lesson-labs/text-classification-reading-flow/TcShared.jsx": "0356e8e88a7a1e5a2613838f0f0514b1fb73bb98e7388b57c2c1b6b48b0b13b5",
+        "src/learn/components/lesson-labs/text-classification-reading-flow/TcFigures.jsx": "ff6defddbe469c90034e2487d47432497e807f649273dc9fa08b4e08bdf969af",
+        "src/learn/components/lesson-labs/text-classification-reading-flow/TcLabs.jsx": "43b2082603c538cd939f07ced5e99b5f3250c0a573bc4112e30dcb9d25105c24",
+        "src/learn/components/lesson-labs/text-classification-reading-flow/tc-reader.css": "2db858d52e50a88ab52245e5425ffc80363b6922158383319988c609df8554e0",
+        "src/learn/data/text-classification-model.js": "4cc9425f2785c0d37b29424d52e59c9e0f3786fdd91a44444d1aa0d4c3cb681c",
+        "src/learn/data/text-classification-results.js": "bb3163cd5d808ac1aa602cbe356289623b35749e60d792f3685581a754affd23",
+        "public/learn-code/text-classification/README.md": "55f50d2c0fbdf27b355d0e955872272a7a3dd69be05b0540246c5b38f151d9df",
+        "public/learn-code/text-classification/baseline.py": "32fd68b54d560d9b470b26f56118f5e07e6f3ac5d12a20d43ed89d46b6a2c751",
+        "public/learn-code/text-classification/baseline.stdout.txt": "384d360f86b7aac50e0703b76716b29e2da67b56c97258eea90c1229318d7945",
+        "public/learn-code/text-classification/broken_tags.py": "bfe9bf6d5c423d237dd637754156ccb342a03e35d54f2c793da4aac6b43ada78",
+        "public/learn-code/text-classification/broken_tags.stdout.txt": "3b51996f4a1ab5a6755462ddceb27b461e4aefb804960f0495971731ab1f00f8",
+        "public/learn-code/text-classification/data-provenance.md": "b220feff8b977af62ea09c164b6697e35ecb7535d960480a46148b5b6cf3e7ed",
+        "public/learn-code/text-classification/label_wording.py": "c0b6a4a5f585d0b1fea4161bd7d83d9c5b4e68d82083e13f5896eb297f25802c",
+        "public/learn-code/text-classification/label_wording.stdout.txt": "64a2bae7dff5f2a095715264c8ddac5e6f76705b999ef7924ea6bfec97a92224",
+        "public/learn-code/text-classification/news.py": "49a1d98bbaf73ea4a17644eca8f64d65c9d9a064f16cfa6279d68d9e43c83fc5",
+        "public/learn-code/text-classification/one_encoder-settings.stdout.txt": "c28688651300cdac8a8df15e80dc5f38d9a34a0f548275a0b125e63aaff25f0b",
+        "public/learn-code/text-classification/one_encoder.py": "ef8051909268677662dab7dec39676c4765f48a3fbc117f3d8c4fd29c84a656b",
+        "public/learn-code/text-classification/one_encoder.stdout.txt": "c15e66e58f8673d7572c99f421cffb58d20e981677824ec037938381410ecfa2",
+        "public/learn-code/text-classification/score_spans.py": "9f2d0a5bbc4b11377e1bda5e8be620c625e5ebf5a0a1c5571caf19b212730e68",
+        "public/learn-code/text-classification/score_spans.stdout.txt": "426d88d4aacbd075aafbcfa7116cd5b06342f68b3586cea6c5c38e86acbf7f0e",
+        "public/learn-code/text-classification/sentences.py": "86bc377db05efa859e5c6abc0176155ae51977c24cd464c7272aa47ad16c17fd",
+        "public/learn-code/text-classification/simple_rules.py": "3d5e1698f718e8a466b7e436204dca41f49f63fea4ab4292c3d81f48295213cb",
+        "public/learn-code/text-classification/simple_rules.stdout.txt": "0b01f8f65bde01841c722c35c0c80c705aebe291f8106d028157461c8793fc6d",
+        "public/learn-code/text-classification/spans.py": "887cfb83659fca8f12b0d3ca8178de6636ebd4d20c4cae024fb3d19319a9b7e5",
+        "public/learn-code/text-classification/tag_sentences.py": "9ac40e38e1755abf5993c38e7181efc25b42f6cc25c6e869c0743d2b8bd28920",
+        "public/learn-code/text-classification/tag_sentences.stdout.txt": "ffb17023186cef10e40cd65b48dd4d6baf21fe03e7692810a3c6a4da23b9881b",
+        "public/learn-code/text-classification/tagger.py": "95051fc190bb2889bd0b9eff4c9538fdd87735704895612590f9f8ccef2f63cd",
+        "public/learn-code/text-classification/token_head.py": "d65727e4be33fe61a9b381d24dc5d8a5a556a219d66257a32ead6c290abd82a2",
+        "public/learn-code/text-classification/token_head.stdout.txt": "a89973a0b5e1ff2db7cc7be158cb4fe85e70c37fdd0aa2d95ee9049686361337",
+        "public/learn-code/text-classification/two_heads.py": "e0529bd2cbf2f96ad054f133e5fd737867cddd1b39441bac8747d46e01970bc9",
+        "public/learn-code/text-classification/two_heads.stdout.txt": "275d218007a1e75e65e13b728730e9697153d6add3143c62f6c6359ea9f80476"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

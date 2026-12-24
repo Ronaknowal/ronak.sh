@@ -1,0 +1,50 @@
+{
+  "topicId": "music-information-retrieval-beat-tracking-chord-recognition-genre",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/music-information-retrieval-beat-tracking-chord-recognition-genre/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T23:23:47.000Z",
+      "manuscript": "src/learn/data/topics/mir.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/mir-reading-flow/MirFigures.jsx",
+      "files": {
+        "src/learn/data/topics/mir.jsx": "ef9e7e2cd8a66a87573316c497ec673d95f54e869e13a9e8044ccfdc390d5ccd",
+        "src/learn/data/mir-model.js": "93c7d3a165ee14519522eafe5f3dbb1180e9b5bd7fc57a6049f92f8c707ee663",
+        "src/learn/data/mir-song.js": "59dcd23f14272928523c3ea8e9ddfe3a6370124ec3e1c3d97950626251546f05",
+        "src/learn/data/mir-results.js": "b8b14e42859378d6c711995b3540e8d3a36f0acfb60b1b4c8431fb14fb4db9f2",
+        "src/learn/components/lesson-labs/mir-reading-flow/MirShared.jsx": "15b97544479ebc0b760cb243d2dc01b7f52d6509d5ea8d492d2a746d551c8a6a",
+        "src/learn/components/lesson-labs/mir-reading-flow/MirFigures.jsx": "f10c99c672ee37d12a6b5fe86cf9880636be3121c296e486a17a03654cc5e61e",
+        "src/learn/components/lesson-labs/mir-reading-flow/MirLabs.jsx": "cff4b49d125d71a20e9d76b0787c06bb38e938ea4a32140c410c54545188d8f0",
+        "src/learn/components/lesson-labs/mir-reading-flow/mir-reader.css": "9caa90ec043f9874bceb9d1f955e95386d05769c9e42afdf686001c1b236b19b",
+        "public/learn-code/mir/README.md": "33a159f25f902910852135f99e5ec2a8984e54efd3077982215c6cec59621cd5",
+        "public/learn-code/mir/beat_path.py": "d49a8ec0875c725876b117c429c29c2a7752bd309b56f0d473264250931e1b53",
+        "public/learn-code/mir/beat_path.py.stdout.txt": "d58b719824839d84da8abbf3fb93211350c48fae4353f02cda7c30ae39d2ba34",
+        "public/learn-code/mir/chroma_chords.py": "4ca741ed173a459a1fa38f0ff9cdc4288cd9635bb887dd5e8ff1e2b9f519b13d",
+        "public/learn-code/mir/chroma_chords.py.stdout.txt": "3e2d7ccfa0e88d6aca9a0e063d70cb9af6b4acee8dccaa81a54eebddae78a34b",
+        "public/learn-code/mir/data-provenance.md": "4cca3d7117e654cd01eb415a18efbefe6dd8e0677426705105e150c38b9443b7",
+        "public/learn-code/mir/genre_split.py": "08969c221c2a0baa030e0eebc3ceec060e9e81f8874b5d0f757d63cecf38d061",
+        "public/learn-code/mir/genre_split.py.stdout.txt": "4bc4f85f615ab3c2024788bfaf09a7dae76d73b14b5ad4d23a3be46d70a2444b",
+        "public/learn-code/mir/make_music.py": "91b786f955f4b8bdad011c3daeec2383deba3d00fd1790bbbade606cbd659af7",
+        "public/learn-code/mir/make_music.py.stdout.txt": "4feac4003af51fd726037a09a129357ec806437def5f7b30cff4e80235a730b5",
+        "public/learn-code/mir/onset_tempo.py": "05757119cb44473a0587bb84120ed9051254ea517f39d6382473ce422a8bf984",
+        "public/learn-code/mir/onset_tempo.py.stdout.txt": "fa9c45f1bb525cf85cd025e30b9509ba9b8b249626d0fff768784ba01bf1bb34",
+        "public/learn-code/mir/run_beats.py": "df1e6e54ca837559f59a1554e34da92cded51ffea7b44b86a9b58132d1707e88",
+        "public/learn-code/mir/run_beats.py.stdout.txt": "371e7f463523e6d92ac8cdee4ca375c43544d6a8d027ceefadfacd015314f074",
+        "public/learn-code/mir/run_chords.py": "0035afb99249b9559c1e3e4d3c5912267304e7e088fb64848a950514f7001423",
+        "public/learn-code/mir/run_chords.py.stdout.txt": "5f54baf5582a08e95e51abd6ebb02d13c779e5430306847a9eb9219c13a9c64f",
+        "public/learn-code/mir/scores.py": "c3f43bdb5746be64b778b41a86586931a09ac48b19e749b1c2e938c7c98eee3f",
+        "public/learn-code/mir/scores.py.stdout.txt": "804a778d14ece90b16acc0c3559dd07bfd0ee3a891f6b71b24c66917457618b9",
+        "public/learn-code/mir/song-labels.csv": "bea7778ae165852961a78b7676ae3d382610717446be6176e066c329f43940b3",
+        "public/learn-code/mir/song.wav": "012c12dda66ea8ce03c2e74d3d238102b75d99e849c7064c880ebd6bb651418e",
+        "public/learn-code/mir/with_librosa.py": "7bd92b31d0ed03c388efc06060b478d390607efc5c7643bfecbd0520146b9dfb",
+        "public/learn-code/mir/with_librosa.py.stdout.txt": "d3351e626151c6bf5336456af569d5dec1dd4428beb8c8ad9ad03351026cf734"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2 by the same reviewer, then close implementation."
+  }
+}

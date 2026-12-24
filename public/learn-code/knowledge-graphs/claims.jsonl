@@ -1,0 +1,53 @@
+{"id": "c01", "text": "d1", "first": "chen-data", "relation": "works_for", "second": "cedar", "says": "holds", "start": {"form": "in", "when": "2019"}, "end": null}
+{"id": "c02", "text": "d2", "first": "chen-data", "relation": "works_for", "second": "cedar", "says": "ended", "start": null, "end": {"form": "former", "when": null}}
+{"id": "c03", "text": "d2", "first": "chen-data", "relation": "works_for", "second": "northwind", "says": "named", "start": null, "end": null}
+{"id": "c04", "text": "d3", "first": "chen-data", "relation": "works_for", "second": "northwind", "says": "holds", "start": {"form": "last week", "when": null}, "end": null}
+{"id": "c05", "text": "d4", "first": "chen-data", "relation": "works_for", "second": "northwind", "says": "holds", "start": {"form": "last week", "when": null}, "end": null}
+{"id": "c06", "text": "d5", "first": "chen-data", "relation": "works_for", "second": "northwind", "says": "holds", "start": {"form": "since", "when": "2024-04-01"}, "end": null}
+{"id": "c07", "text": "d6", "first": "chen-violin", "relation": "plays_with", "second": "quartet", "says": "holds", "start": {"form": "since", "when": "2016"}, "end": null}
+{"id": "c08", "text": "d7", "first": "chen-data", "relation": "works_for", "second": "northwind", "says": "ended", "start": null, "end": {"form": "former", "when": null}}
+{"id": "c09", "text": "d7", "first": "chen-data", "relation": "works_for", "second": "tidal", "says": "holds", "start": null, "end": null}
+{"id": "c10", "text": "d8", "first": "holt", "relation": "leads", "second": "vale", "says": "holds", "start": {"form": "since", "when": "2015"}, "end": null}
+{"id": "c11", "text": "d9", "first": "berg-engineer", "relation": "works_for", "second": "alder", "says": "holds", "start": null, "end": null}
+{"id": "c12", "text": "d9", "first": "alder", "relation": "linked_with", "second": "cedar", "says": "holds", "start": null, "end": null}
+{"id": "c13", "text": "d10", "first": "berg-engineer", "relation": "works_for", "second": "cedar", "says": "holds", "start": {"form": "on", "when": "2023-08-01"}, "end": null}
+{"id": "c14", "text": "d10", "first": "berg-engineer", "relation": "works_for", "second": "alder", "says": "ended", "start": null, "end": {"form": "until", "when": "2023-06"}}
+{"id": "c15", "text": "d11", "first": "berg-teacher", "relation": "works_for", "second": "vale", "says": "holds", "start": {"form": "since", "when": "2018"}, "end": null}
+{"id": "c16", "text": "d12", "first": "cedar", "relation": "based_in", "second": "porto", "says": "holds", "start": null, "end": null}
+{"id": "c17", "text": "d12", "first": "duarte", "relation": "leads", "second": "cedar", "says": "holds", "start": null, "end": null}
+{"id": "c18", "text": "d12", "first": "menon", "relation": "works_for", "second": "cedar", "says": "holds", "start": {"form": "since", "when": "2021"}, "end": null}
+{"id": "c19", "text": "d13", "first": "adeyemi", "relation": "leads", "second": "northwind", "says": "holds", "start": {"form": "since", "when": "2022"}, "end": null}
+{"id": "c20", "text": "d13", "first": "northwind", "relation": "based_in", "second": "turku", "says": "holds", "start": null, "end": null}
+{"id": "c21", "text": "d14", "first": "adeyemi", "relation": "leads", "second": "northwind", "says": "holds", "start": {"form": "on", "when": "2022-10-01"}, "end": null}
+{"id": "c22", "text": "d15", "first": "juniper", "relation": "based_in", "second": "lyon", "says": "ended", "start": null, "end": {"form": "moved last week", "when": null}}
+{"id": "c23", "text": "d15", "first": "juniper", "relation": "based_in", "second": "turku", "says": "holds", "start": {"form": "last week", "when": null}, "end": null}
+{"id": "c24", "text": "d16", "first": "juniper", "relation": "based_in", "second": "lyon", "says": "ended", "start": null, "end": {"form": "moved last week", "when": null}}
+{"id": "c25", "text": "d16", "first": "juniper", "relation": "based_in", "second": "turku", "says": "holds", "start": {"form": "last week", "when": null}, "end": null}
+{"id": "c26", "text": "d17", "first": "juniper", "relation": "based_in", "second": "turku", "says": "holds", "start": {"form": "since", "when": "2024-09-02"}, "end": null}
+{"id": "c27", "text": "d17", "first": "juniper", "relation": "shares_warehouse_with", "second": "tidal", "says": "holds", "start": null, "end": null}
+{"id": "c28", "text": "d18", "first": "berg-teacher", "relation": "works_for", "second": "vale", "says": "holds", "start": null, "end": null}
+{"id": "c29", "text": "d18", "first": "berg-teacher", "relation": "leads", "second": "vale", "says": "holds", "start": {"form": "since", "when": "2024-08-01"}, "end": null}
+{"id": "c30", "text": "d18", "first": "holt", "relation": "leads", "second": "vale", "says": "ended", "start": null, "end": {"form": "until", "when": "2024-07"}}
+{"id": "c31", "text": "d19", "first": "holt", "relation": "leads", "second": "juniper", "says": "holds", "start": {"form": "on", "when": "2024-11-04"}, "end": null}
+{"id": "c32", "text": "d20", "first": "holt", "relation": "leads", "second": "juniper", "says": "holds", "start": {"form": "since", "when": "2024-12"}, "end": null}
+{"id": "c33", "text": "d21", "first": "menon", "relation": "leads", "second": "cedar", "says": "holds", "start": {"form": "on", "when": "2025-02-03"}, "end": null}
+{"id": "c34", "text": "d21", "first": "duarte", "relation": "leads", "second": "cedar", "says": "ended", "start": null, "end": {"form": "until", "when": "2025-01"}}
+{"id": "c35", "text": "d22", "first": "menon", "relation": "leads", "second": "cedar", "says": "holds", "start": {"form": "in", "when": "2025-03"}, "end": null}
+{"id": "c36", "text": "d23", "first": "adeyemi", "relation": "leads", "second": "northwind", "says": "holds", "start": {"form": "since", "when": "2022"}, "end": null}
+{"id": "c37", "text": "d23", "first": "northwind", "relation": "based_in", "second": "turku", "says": "holds", "start": null, "end": null}
+{"id": "c38", "text": "d24", "first": "menon", "relation": "born_in", "second": "lyon", "says": "holds", "start": null, "end": null}
+{"id": "c39", "text": "d24", "first": "menon", "relation": "works_for", "second": "cedar", "says": "holds", "start": {"form": "in", "when": "2021-05"}, "end": null}
+{"id": "c40", "text": "d25", "first": "chen-violin", "relation": "works_for", "second": "vale", "says": "holds", "start": null, "end": null}
+{"id": "c41", "text": "d25", "first": "chen-violin", "relation": "plays_with", "second": "quartet", "says": "holds", "start": null, "end": null}
+{"id": "c42", "text": "d25", "first": "quartet", "relation": "rehearses_at", "second": "vale", "says": "holds", "start": null, "end": null}
+{"id": "c43", "text": "d26", "first": "duarte", "relation": "works_for", "second": "juniper", "says": "holds", "start": {"form": "last month", "when": null}, "end": null}
+{"id": "c44", "text": "d26", "first": "ferro", "relation": "leads", "second": "tidal", "says": "holds", "start": null, "end": null}
+{"id": "c45", "text": "d26", "first": "ferro", "relation": "works_for", "second": "juniper", "says": "holds", "start": {"form": "since", "when": "2023"}, "end": null}
+{"id": "c46", "text": "d27", "first": "ferro", "relation": "works_for", "second": "vale", "says": "holds", "start": null, "end": null}
+{"id": "c47", "text": "d27", "first": "ferro", "relation": "works_for", "second": "juniper", "says": "holds", "start": {"form": "on", "when": "2023-01-16"}, "end": null}
+{"id": "c48", "text": "d27", "first": "ferro", "relation": "works_for", "second": "alder", "says": "planned", "start": {"form": "on", "when": "2025-09-01"}, "end": null}
+{"id": "c49", "text": "d28", "first": "chen-data", "relation": "works_for", "second": "tidal", "says": "holds", "start": {"form": "in", "when": "2025-08"}, "end": null}
+{"id": "c50", "text": "d28", "first": "tidal", "relation": "based_in", "second": "porto", "says": "holds", "start": null, "end": null}
+{"id": "c51", "text": "d28", "first": "ferro", "relation": "leads", "second": "tidal", "says": "holds", "start": null, "end": null}
+{"id": "c52", "text": "d29", "first": "menon", "relation": "leads", "second": "cedar", "says": "holds", "start": {"form": "in", "when": "2025-03"}, "end": null}
+{"id": "c53", "text": "d30", "first": "holt", "relation": "leads", "second": "juniper", "says": "holds", "start": {"form": "on", "when": "2024-11-04"}, "end": null}

@@ -1,0 +1,7 @@
+40 speakers, 8 usual and 8 raised clips on each kind of day
+day against baseline   false flags   speakers   raised missed   speakers
+6 dB quieter              2 of 320    2 of 40      309 of 320   40 of 40
+3 dB quieter              0 of 320    0 of 40      146 of 320   34 of 40
+the same                  4 of 320    3 of 40        6 of 320    3 of 40
+3 dB louder             153 of 320   38 of 40        0 of 320    0 of 40
+6 dB louder             315 of 320   40 of 40        0 of 320    0 of 40

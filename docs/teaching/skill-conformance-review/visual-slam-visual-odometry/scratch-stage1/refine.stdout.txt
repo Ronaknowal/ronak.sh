@@ -1,0 +1,8 @@
+gap 1 matches 386 true-pose inl 365 | RANSAC inl,rot,dir median [3.655e+02 1.800e-01 9.400e-01] worst dir 4.3 | polished [3.66e+02 1.00e-02 1.50e-01] worst 0.1
+gap 2 matches 298 true-pose inl 270 | RANSAC inl,rot,dir median [270.     0.45   0.61] worst dir 3.1 | polished [2.7e+02 7.0e-02 4.0e-02] worst 0.0
+gap 4 matches 120 true-pose inl 85 | RANSAC inl,rot,dir median [87.    5.03 40.13] worst dir 138.3 | polished [87.    6.83 39.87] worst 140.1
+gap 8 matches 44 true-pose inl 0 | RANSAC inl,rot,dir median [ 15.    90.6  115.09] worst dir 131.0 | polished [ 15.    91.14 115.09] worst 129.8
+blur 5 matches 247 true-pose inl 216 | RANSAC inl,rot,dir median [216.     0.42   1.17] worst dir 2.6 | polished [2.16e+02 1.90e-01 1.20e-01] worst 0.1
+blur 11 matches 106 true-pose inl 88 | RANSAC inl,rot,dir median [87.    0.67  2.29] worst dir 4.1 | polished [88.    0.25  0.33] worst 0.3
+blur 21 matches 35 true-pose inl 20 | RANSAC inl,rot,dir median [22.    2.15  5.16] worst dir 156.3 | polished [24.    0.84  3.64] worst 151.2
+half blank matches 191 true-pose inl 180 | RANSAC inl,rot,dir median [181.     2.68   6.5 ] worst dir 24.8 | polished [180.5    0.28   1.24] worst 15.2

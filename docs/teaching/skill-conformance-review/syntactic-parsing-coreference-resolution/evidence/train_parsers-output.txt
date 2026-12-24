@@ -1,0 +1,40 @@
+device: NVIDIA GeForce RTX 2060
+Attachment of the last noun, guessed from one clue (test, unseen pairs)
+  always the commoner answer        48.5%  53.2%
+  last noun alone                   47.7%  48.0%
+  verb alone                        48.2%  52.8%
+  object alone                      48.5%  53.2%
+  distance alone                    48.5%  53.2%
+  verb and last noun, looked up     91.4%  53.2%
+usual-distance baseline, test: UAS 74.5, attachment 121/371
+usual-distance baseline, unseen: UAS 75.5, attachment 138/400
+
+BiaffineParser, seed 0, 22 passes, 43 s
+  test    {'uas': 96.4, 'las': 96.4, 'attachment': (192, 371), 'wrong_arrows': 179, 'best_heads_not_a_tree': 0, 'crossing_sentences_right': (54, 54)}
+  unseen  {'uas': 94.3, 'las': 94.3, 'attachment': (197, 400), 'wrong_arrows': 203, 'best_heads_not_a_tree': 0}
+  hand    {'uas': 80.0, 'las': 69.4, 'attachment': (0, 0), 'wrong_arrows': 32, 'best_heads_not_a_tree': 4}
+
+TransitionParser, seed 0, 27 passes, 31 s
+  test    {'uas': 94.9, 'las': 94.9, 'attachment': (181, 371), 'wrong_arrows': 252, 'crossing_sentences_right': (0, 54)}
+  unseen  {'uas': 94.7, 'las': 94.7, 'attachment': (211, 400), 'wrong_arrows': 189}
+  hand    {'uas': 78.8, 'las': 71.2, 'attachment': (0, 0), 'wrong_arrows': 34}
+
+BiaffineParser, seed 1, 17 passes, 12 s
+  test    {'uas': 96.4, 'las': 96.4, 'attachment': (194, 371), 'wrong_arrows': 177, 'best_heads_not_a_tree': 0, 'crossing_sentences_right': (54, 54)}
+  unseen  {'uas': 94.1, 'las': 94.1, 'attachment': (190, 400), 'wrong_arrows': 210, 'best_heads_not_a_tree': 0}
+  hand    {'uas': 78.8, 'las': 72.5, 'attachment': (0, 0), 'wrong_arrows': 34, 'best_heads_not_a_tree': 6}
+
+TransitionParser, seed 1, 30 passes, 19 s
+  test    {'uas': 95.0, 'las': 94.6, 'attachment': (181, 371), 'wrong_arrows': 248, 'crossing_sentences_right': (0, 54)}
+  unseen  {'uas': 94.7, 'las': 94.7, 'attachment': (211, 400), 'wrong_arrows': 189}
+  hand    {'uas': 80.0, 'las': 75.6, 'attachment': (0, 0), 'wrong_arrows': 32}
+
+BiaffineParser, seed 2, 38 passes, 31 s
+  test    {'uas': 100.0, 'las': 100.0, 'attachment': (371, 371), 'wrong_arrows': 0, 'best_heads_not_a_tree': 0, 'crossing_sentences_right': (54, 54)}
+  unseen  {'uas': 100.0, 'las': 100.0, 'attachment': (400, 400), 'wrong_arrows': 0, 'best_heads_not_a_tree': 0}
+  hand    {'uas': 83.8, 'las': 77.5, 'attachment': (0, 0), 'wrong_arrows': 26, 'best_heads_not_a_tree': 4}
+
+TransitionParser, seed 2, 25 passes, 20 s
+  test    {'uas': 94.9, 'las': 94.6, 'attachment': (176, 371), 'wrong_arrows': 253, 'crossing_sentences_right': (0, 54)}
+  unseen  {'uas': 94.8, 'las': 94.8, 'attachment': (216, 400), 'wrong_arrows': 184}
+  hand    {'uas': 80.6, 'las': 74.4, 'attachment': (0, 0), 'wrong_arrows': 31}

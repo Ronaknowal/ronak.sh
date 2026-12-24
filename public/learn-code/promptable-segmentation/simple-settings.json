@@ -1,0 +1,45 @@
+{
+ "grow closest": {
+  "value": 24,
+  "score": 0.8305560187342999,
+  "smooth": true,
+  "space": "Lab"
+ },
+ "grow wanted": {
+  "value": 24,
+  "score": 0.7331273169673637,
+  "smooth": true,
+  "space": "Lab"
+ },
+ "grow three": {
+  "value": [
+   12,
+   24,
+   40
+  ],
+  "score": 0.7087056684929355,
+  "smooth": true,
+  "space": "Lab"
+ },
+ "disc closest": {
+  "value": 14,
+  "score": 0.42573901927788294
+ },
+ "disc wanted": {
+  "value": 14,
+  "score": 0.3779404842679889
+ },
+ "disc three": {
+  "value": [
+   7,
+   11,
+   16
+  ],
+  "score": 0.5087131034901621
+ },
+ "grabcut": {
+  "rounds": 1,
+  "margin": 0,
+  "score": 0.9345085189062229
+ }
+}

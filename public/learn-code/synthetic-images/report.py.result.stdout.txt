@@ -1,0 +1,67 @@
+share right for each digit, mean of 20 networks
+               0     1     2     3     4     5     6     7     8     9
+A           0.99  0.74  0.90  0.87  0.90  0.90  0.94  0.89  0.76  0.81
+B           1.00  0.83  0.98  0.94  0.94  0.99  0.98  0.92  0.84  0.81
+C           1.00  0.86  0.71  0.77  0.87  0.65  0.91  0.84  0.43  0.28
+D           1.00  0.93  0.91  0.89  0.94  0.95  0.98  0.88  0.76  0.76
+E           1.00  0.95  0.98  0.94  0.98  0.99  0.99  0.92  0.91  0.89
+B+look      1.00  0.86  1.00  0.96  0.98  0.99  0.98  0.93  0.91  0.92
+B+200       1.00  0.96  1.00  0.95  1.00  1.00  1.00  0.92  0.96  0.97
+C first     1.00  0.50  0.77  0.76  0.90  0.69  0.86  0.79  0.65  0.26
+
+commonest mix-ups, written -> read, number per network
+A         8 -> 1: 20.3   1 -> 8: 18.0   8 -> 9: 9.2   1 -> 9: 9.2
+B         9 -> 5: 14.3   1 -> 2: 13.6   9 -> 3: 9.6   8 -> 5: 6.4
+C         9 -> 3: 48.1   2 -> 1: 47.1   8 -> 1: 45.5   9 -> 5: 41.7
+D         8 -> 1: 19.1   9 -> 5: 15.0   2 -> 1: 13.8   8 -> 9: 10.5
+E         9 -> 5: 7.9   7 -> 9: 7.7   8 -> 9: 5.5   8 -> 1: 4.3
+B+look    1 -> 2: 13.4   7 -> 9: 7.5   9 -> 5: 5.2   8 -> 9: 4.7
+B+200     7 -> 9: 8.1   3 -> 9: 3.8   1 -> 8: 3.1   7 -> 5: 2.9
+C first   1 -> 4: 65.7   9 -> 3: 47.2   9 -> 5: 41.0   2 -> 1: 35.3
+
+share right over all 1,797 digits: mean, lowest and highest draw
+A                                   0.870   0.837 to 0.909
+B                                   0.923   0.875 to 0.959
+C                                   0.735   0.713 to 0.765
+D                                   0.900   0.850 to 0.925
+E                                   0.954   0.929 to 0.975
+B+look                              0.953   0.928 to 0.970
+B+200                               0.975   0.968 to 0.987
+C first                             0.717   0.676 to 0.740
+nearest, 50 real                    0.849   0.771 to 0.886
+nearest, changed copies             0.901   0.831 to 0.937
+nearest, drawn                      0.763   0.756 to 0.772
+nearest, 50 real and drawn          0.866   0.839 to 0.888
+nearest, changed copies and drawn   0.916   0.868 to 0.939
+nearest, 50 and 200 real            0.937   0.931 to 0.942
+always the same digit               0.102
+
+differences in points, paired by draw: mean, 95% interval, draws in which the first was ahead
+E - B                                       +3.0   +2.0 to +4.1   18 of 20
+E - B+look                                  +0.1   -0.6 to +0.9   9 of 20
+B+look - B                                  +2.9   +2.0 to +3.9   19 of 20
+D - A                                       +2.9   +1.6 to +4.2   18 of 20
+B - A                                       +5.3   +4.2 to +6.4   20 of 20
+C - A                                      -13.5   -15.6 to -11.5   0 of 20
+C - B                                      -18.8   -21.2 to -16.5   0 of 20
+E - C                                      +21.9   +19.9 to +23.8   20 of 20
+E - D                                       +5.4   +4.3 to +6.5   20 of 20
+E - B+200                                   -2.2   -2.8 to -1.5   0 of 20
+C - C first                                 +1.8   +0.5 to +3.1   18 of 20
+B - nearest, changed copies                 +2.2   +1.1 to +3.5   16 of 20
+E - nearest, changed copies and drawn       +3.8   +3.0 to +4.6   20 of 20
+C - nearest, 50 real                       -11.4   -13.7 to -8.9   0 of 20
+
+E - B in points, digit by digit
+0: -0.2  1: +11.2  2: -0.5  3: +0.4  4: +4.1  5: +0.1  6: +1.3  7: -0.4  8: +6.7  9: +7.6
+
+tested on 1,000 drawn digits as well (label = number modulo 10)
+trained on    second program   first program    real
+A                      0.762           0.701   0.870
+B                      0.843           0.754   0.923
+C                      0.999           0.998   0.735
+D                      1.000           0.999   0.900
+E                      0.999           0.996   0.954
+B+look                 0.881           0.775   0.953
+B+200                  0.959           0.885   0.975
+C first                0.982           0.999   0.717

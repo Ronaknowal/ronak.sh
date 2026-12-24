@@ -1,0 +1,13 @@
+tone at 0.99 of full scale:  bits, measured dB, rule 6.02 Q + 1.76 dB
+   4    23.6    25.8
+   8    49.7    49.8
+  12    73.9    73.9
+  16    98.0    98.0
+
+the clip, stored in 8 bits:  scale, peak, codes used, signal to error in dB
+    1  0.450  106   32.9
+  0.1  0.045   12   14.9
+made louder again after rounding: 14.9 dB
+
+channels: soundfile returns (samples, channels)
+  shape (19200, 2)   loudest sample of the average of both channels: 0.0

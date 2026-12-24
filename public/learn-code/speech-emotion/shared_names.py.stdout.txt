@@ -1,0 +1,4 @@
+goes with   shared, of 5   by a random draw
+speaker             1.09               0.20
+sentence            2.98               0.42
+room                1.60               0.42

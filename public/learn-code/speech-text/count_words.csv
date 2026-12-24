@@ -1,0 +1,34 @@
+true,said,rewriting,true_rewritten,said_rewritten,wrong,words
+Boat 12 leaves St. Ann at 2:10.,boat twelve leaves saint ann at two ten,as typed,Boat 12 leaves St. Ann at 2:10.,boat twelve leaves saint ann at two ten,6,7
+Boat 12 leaves St. Ann at 2:10.,boat twelve leaves saint ann at two ten,"small letters, no signs",boat 12 leaves st ann at 2:10,boat twelve leaves saint ann at two ten,4,7
+Boat 12 leaves St. Ann at 2:10.,boat twelve leaves saint ann at two ten,published normaliser,boat 12 leaves saint ann at 2 10,boat 12 leaves saint ann at 210,2,8
+Boat 12 leaves St. Ann at 2:10.,Boat 12 leaves St. Ann at 2:50.,as typed,Boat 12 leaves St. Ann at 2:10.,Boat 12 leaves St. Ann at 2:50.,1,7
+Boat 12 leaves St. Ann at 2:10.,Boat 12 leaves St. Ann at 2:50.,"small letters, no signs",boat 12 leaves st ann at 2:10,boat 12 leaves st ann at 2:50,1,7
+Boat 12 leaves St. Ann at 2:10.,Boat 12 leaves St. Ann at 2:50.,published normaliser,boat 12 leaves saint ann at 2 10,boat 12 leaves saint ann at 2 50,1,8
+The boat will not stop at St. Ann today.,um the boat won't stop at saint ann today,as typed,The boat will not stop at St. Ann today.,um the boat won't stop at saint ann today,7,9
+The boat will not stop at St. Ann today.,um the boat won't stop at saint ann today,"small letters, no signs",the boat will not stop at st ann today,um the boat won't stop at saint ann today,4,9
+The boat will not stop at St. Ann today.,um the boat won't stop at saint ann today,published normaliser,the boat will not stop at saint ann today,the boat will not stop at saint ann today,0,9
+The boat will not stop at St. Ann today.,The boat will now stop at St. Ann today.,as typed,The boat will not stop at St. Ann today.,The boat will now stop at St. Ann today.,1,9
+The boat will not stop at St. Ann today.,The boat will now stop at St. Ann today.,"small letters, no signs",the boat will not stop at st ann today,the boat will now stop at st ann today,1,9
+The boat will not stop at St. Ann today.,The boat will now stop at St. Ann today.,published normaliser,the boat will not stop at saint ann today,the boat will now stop at saint ann today,1,9
+Meet me at 5 Mill St. at noon.,Meet me at five Mill Street at noon.,as typed,Meet me at 5 Mill St. at noon.,Meet me at five Mill Street at noon.,2,8
+Meet me at 5 Mill St. at noon.,Meet me at five Mill Street at noon.,"small letters, no signs",meet me at 5 mill st at noon,meet me at five mill street at noon,2,8
+Meet me at 5 Mill St. at noon.,Meet me at five Mill Street at noon.,published normaliser,meet me at 5 mill saint at noon,meet me at 5 mill street at noon,1,8
+Meet me at 5 Mill St. at noon.,Meet me at 5 Mill Saint at noon.,as typed,Meet me at 5 Mill St. at noon.,Meet me at 5 Mill Saint at noon.,1,8
+Meet me at 5 Mill St. at noon.,Meet me at 5 Mill Saint at noon.,"small letters, no signs",meet me at 5 mill st at noon,meet me at 5 mill saint at noon,1,8
+Meet me at 5 Mill St. at noon.,Meet me at 5 Mill Saint at noon.,published normaliser,meet me at 5 mill saint at noon,meet me at 5 mill saint at noon,0,8
+It costs $15.,it costs fifteen dollars,as typed,It costs $15.,it costs fifteen dollars,3,3
+It costs $15.,it costs fifteen dollars,"small letters, no signs",it costs 15,it costs fifteen dollars,2,3
+It costs $15.,it costs fifteen dollars,published normaliser,it costs $15,it costs $15,0,3
+It costs $15.,it costs fifty dollars,as typed,It costs $15.,it costs fifty dollars,3,3
+It costs $15.,it costs fifty dollars,"small letters, no signs",it costs 15,it costs fifty dollars,2,3
+It costs $15.,it costs fifty dollars,published normaliser,it costs $15,it costs $50,1,3
+Bring the blue one.,bring the blew one,as typed,Bring the blue one.,bring the blew one,3,4
+Bring the blue one.,bring the blew one,"small letters, no signs",bring the blue one,bring the blew one,1,4
+Bring the blue one.,bring the blew one,published normaliser,bring the blue one,bring the blew one,1,4
+Call two double three four.,call 2334,as typed,Call two double three four.,call 2334,5,5
+Call two double three four.,call 2334,"small letters, no signs",call two double three four,call 2334,4,5
+Call two double three four.,call 2334,published normaliser,call 2334,call 2334,0,2
+We can't go.,we can go,as typed,We can't go.,we can go,3,3
+We can't go.,we can go,"small letters, no signs",we can't go,we can go,1,3
+We can't go.,we can go,published normaliser,we can not go,we can go,1,4

@@ -1,0 +1,101 @@
+[
+ {
+  "font": 32,
+  "width": 390,
+  "rootFont": "32px",
+  "pageScroll": 0,
+  "svgs": 11,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "ids": [
+   "1-from-a-job-to-requirements",
+   "2-one-map-of-a-system",
+   "3-what-changes-when-captions-improve-deeper",
+   "4-what-changes-when-the-parts-can-be-opened",
+   "5-what-can-you-say-about-a-system-you-cannot-open",
+   "6-eight-systems-eight-questions",
+   "7-what-does-a-published-score-show",
+   "8-what-does-one-usable-picture-cost",
+   "9-run-a-small-fair-test",
+   "10-rights-consent-and-bias",
+   "11-write-the-decision-down",
+   "12-practice",
+   "further-learning",
+   "technical-references",
+   "readiness-and-next-study"
+  ],
+  "lists": [
+   1.8,
+   1.8
+  ],
+  "raw": [],
+  "katexErrors": 0,
+  "words": 6882,
+  "questions": [
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6376
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 5582
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 5682
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 5880
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 5880
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6177
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6525
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 5731
+   }
+  ],
+  "sweep": {
+   "costs": 22021,
+   "tries": 18496,
+   "found": [
+    "cost: stroke circle through \"$0\" (3): 9 states, first cheap 10%, dear 45%, 0 s",
+    "cost: stroke circle through \"$0\" (5): 5 states, first cheap 10%, dear 50%, 0 s",
+    "cost: stroke circle through \"$0\" (6): 1 states, first cheap 10%, dear 55%, 0 s",
+    "cost: stroke circle through \"$0\" (8): 2 states, first cheap 10%, dear 60%, 0 s",
+    "cost: stroke circle through \"$0\" (9): 1 states, first cheap 10%, dear 70%, 0 s",
+    "cost: stroke circle through \"$0\" (10): 1 states, first cheap 10%, dear 75%, 0 s",
+    "cost: stroke circle through \"$0\" (11): 5 states, first cheap 10%, dear 80%, 0 s",
+    "cost: stroke circle through \"$0\" (4): 4 states, first cheap 15%, dear 95%, 0 s"
+   ]
+  },
+  "errors": []
+ }
+]

@@ -1,0 +1,45 @@
+{
+  "topicId": "structured-prediction-document-ai-layoutlm-donut",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/structured-prediction-document-ai-layoutlm-donut/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T09:59:03.742986+00:00",
+      "manuscript": "src/learn/data/topics/document-ai.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/document-ai-reading-flow/DocFigures.jsx",
+      "files": {
+        "src/learn/data/topics/document-ai.jsx": "89c17842f27cd44098e631da397b26522ee9597dcab360bdcb2ef360bc6724cb",
+        "src/learn/components/lesson-labs/document-ai-reading-flow/DocShared.jsx": "33111003bd8c8ca8f8b73317024f1cb9ce9317a1a826c3207c3b1e93c94e18b9",
+        "src/learn/components/lesson-labs/document-ai-reading-flow/DocFigures.jsx": "c4baa1f8731fe50fd35484a54a749dc4d9c31cdc76c2128f0d35a8736e851944",
+        "src/learn/components/lesson-labs/document-ai-reading-flow/DocLabs.jsx": "d29c7ebcf2922de6cdf61d2ec5426bc7ecc5db9b03aca0bcd394d70d59974c2d",
+        "src/learn/components/lesson-labs/document-ai-reading-flow/docai-reader.css": "dcdb28f4612246de395eaca9f9913c9f00171f6a0240f2d86943fb59484d26ab",
+        "src/learn/data/document-ai-model.js": "09243b605decc760e6cb7b438429dc250101beb69323f7a77cbd4ecb1fe6473f",
+        "src/learn/data/document-ai-data.js": "82cd3e3bd00b1b3fa9e7ab35711b7657589605cdb3ecf6ba375cdfa9f2725045",
+        "public/learn-code/document-ai/README.md": "650efba0af9630bd77d3210b1e16116a5d86bbb4ad98a036c6d64a991efe5b01",
+        "public/learn-code/document-ai/data-provenance.md": "a5403aea0cb0b6bf2fb83e77ad8cf8613f2c97a1b8e96622e4cc0e62a925c290",
+        "public/learn-code/document-ai/embed.py": "89f8284e061a2f172caf042999ace238e6a61390cf484d10ff81962e55bff88d",
+        "public/learn-code/document-ai/embed.stdout.txt": "2b0ccf341bbf21e8e7212cba1f066eb7761bd24d7da843120c542dc90c875763",
+        "public/learn-code/document-ai/invoice.json": "c4464fdb31ed1ae869db9e6b0b8e2878f0124cad6c9834de42f3d14e7c854f2c",
+        "public/learn-code/document-ai/invoice.png": "10971a9e77cd01706a6f3afc242091927efa0058e7de2551b1558859e990c8b3",
+        "public/learn-code/document-ai/invoices.py": "48b7d7ea0dca27bdb149d08331fd166fbe066ce750b7597252df2f468363b6ab",
+        "public/learn-code/document-ai/invoices.stdout.txt": "6fa01a013433caf976fca584d27e85b5c4cbdcc9f833a9a71577858deca3b1a0",
+        "public/learn-code/document-ai/many_layouts.py": "14e637cb0e119f9e0e6f2f9e17779db6552a1ef8239e53d304f28b81f1f01573",
+        "public/learn-code/document-ai/results-many-layouts.json": "8fc31c9f8831fae6f35b5bbeed4c71721b5d1671411185124e28a0134475f4ef",
+        "public/learn-code/document-ai/results.json": "085a6f26287336768c248dd655248e2f7067f81a8c2314c32683ed179e1aef77",
+        "public/learn-code/document-ai/rule.py": "69ca803e9c8a5dab330c528f3d3bedf2ced344fe1b81337287489fdd79ff490e",
+        "public/learn-code/document-ai/rule.stdout.txt": "17b2d0844f6109f98e4804dabf413e7dbddefb96ca9ffed899bce79bc04d882d",
+        "public/learn-code/document-ai/score.py": "b78c96ad3c5dffa5350606b3163e0564d4b31058d7289fba4ea6c5b6d20dd07a",
+        "public/learn-code/document-ai/score.stdout.txt": "3a4884ffb01fcadd5c46af9fa69df468bad4a575ec43354dc17d5a824228bcf1",
+        "public/learn-code/document-ai/tagger.py": "8a4f536c71cdbada0ea13ef2fc5c89022f64cd7c8cbdcd39f59c65aa669faced",
+        "public/learn-code/document-ai/together.py": "86c2f5fce16beaabcd77913bccc9a94d377e7ce224b05ceaa6a6ee665d6d90b7",
+        "public/learn-code/document-ai/together.stdout.txt": "0b80a3444efe828fab18b15e1090568bc943271b39284ca949ceed01b3e788b8"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2: independent review of the corrections, then close implementation."
+  }
+}

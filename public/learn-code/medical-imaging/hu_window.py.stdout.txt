@@ -1,0 +1,13 @@
+tissue   stored     HU   lung window   soft-tissue window   very wide window
+                         c -600 w 1500        c 40 w 400         c 0 w 4000
+air         24  -1000            60                    0                 64
+lung       174   -850            85                    0                 73
+fat        924   -100           212                   38                121
+water     1024      0           230                  102                128
+nodule    1064     40           236                  128                130
+muscle    1069     45           237                  131                130
+bone      1724    700           255                  255                172
+
+219 voxels with the spacing of the header:   0.268 ml
+219 voxels if pixels are taken as 1 mm:    0.547 ml
+219 voxels if slices are also taken as 5 mm: 1.095 ml

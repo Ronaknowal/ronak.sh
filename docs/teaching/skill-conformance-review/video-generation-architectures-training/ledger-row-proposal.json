@@ -6,15 +6,15 @@
     "record": "docs/teaching/skill-conformance-review/video-generation-architectures-training/review.md",
     "content": {
       "status": "complete",
-      "completedAt": "2026-12-23T07:38:45.000Z",
+      "completedAt": "2026-12-23T11:49:42.000Z",
       "manuscript": "src/learn/data/topics/gen-video.jsx",
       "visualSpecifications": "src/learn/components/lesson-labs/gen-video-reading-flow/GvFigures.jsx",
       "files": {
-        "src/learn/data/topics/gen-video.jsx": "8e5d1ee6f606941009f872dd38814a29a5cfa509ee1d97e57fba81a445fe34cb",
+        "src/learn/data/topics/gen-video.jsx": "5b12a49c14a476cf2865f8c76af7bfce712c13dc9c4bc06649a09bf987705d23",
         "src/learn/data/gen-video-models.js": "e18045ddbbdaba4a1972d054159ee445a77796f5a230f7d8f527e6c776a40541",
         "src/learn/components/lesson-labs/gen-video-reading-flow/GvShared.jsx": "e6b6a994faabacf7f3a7c1f4861859879a0af75d5cfc35e1bb97951e95e72e1c",
-        "src/learn/components/lesson-labs/gen-video-reading-flow/GvFigures.jsx": "f5cd218a6dc5d6dbbe448af27b2f6574bee5760778481a9f01c3aa16fe08d74d",
-        "src/learn/components/lesson-labs/gen-video-reading-flow/GvLabs.jsx": "dd881eae4bfe9713fbb812784b4eeea52cfa41d75da5a376d072e93eb6552ae3",
+        "src/learn/components/lesson-labs/gen-video-reading-flow/GvFigures.jsx": "86fefb2252ce398f5d77487a026f37a0541a723d9634a4deaa2edbc2be5f0263",
+        "src/learn/components/lesson-labs/gen-video-reading-flow/GvLabs.jsx": "a1e376ec900b9aed23baaba1afa9e6e269ea3eeb17491e61d96064bd04fb8788",
         "src/learn/components/lesson-labs/gen-video-reading-flow/gen-video-reader.css": "a04ceac0d1a7f1ed60c769c06c7790bee4522015b4bb939e8aae83c180c1107e",
         "public/learn-code/gen-video/README.md": "fe1d7206849e90b9ac061e1062d1b94497c72c6d88311ff9a6a539e364bce626",
         "public/learn-code/gen-video/attention_types.py": "78eb5a8f9b7a9ebea6fa276507b72a5a3739670243a8d7b18e40e0a09b626900",
@@ -44,6 +44,6 @@
     "implementation": {
       "status": "in-progress"
     },
-    "nextAction": "Independent check of the round 1 corrections, then close implementation."
+    "nextAction": "Independent check of the corrections after the 2026-12-23 recheck, then close implementation."
   }
 }

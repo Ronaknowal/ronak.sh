@@ -1,0 +1,8 @@
+scene 1,  4 pictures, start 1: training 46.1 dB; test 11.2 dB
+scene 1,  4 pictures, start 2: training 46.0 dB; test 11.2 dB
+scene 1, 16 pictures, start 1: training 32.9 dB; test 20.9 dB
+scene 1, 16 pictures, start 2: training 33.0 dB; test 20.7 dB
+scene 2,  4 pictures, start 1: training 47.6 dB; test 11.4 dB
+scene 2,  4 pictures, start 2: training 47.0 dB; test 11.5 dB
+scene 2, 16 pictures, start 1: training 31.6 dB; test 18.7 dB
+scene 2, 16 pictures, start 2: training 31.6 dB; test 18.8 dB

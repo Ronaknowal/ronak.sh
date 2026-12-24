@@ -1,0 +1,13 @@
+precision/recall/F1       ROUGE-1             ROUGE-2             ROUGE-L
+worked example            0.750/1.000/0.857   0.429/0.600/0.500   0.500/0.667/0.571
+S1 + S2, the lead         0.367/0.579/0.449   0.241/0.389/0.298   0.333/0.526/0.408
+S1 + S4                   0.692/0.947/0.800   0.560/0.778/0.651   0.692/0.947/0.800
+one word wrong            0.944/0.895/0.919   0.882/0.833/0.857   0.944/0.895/0.919
+boat and ferry swapped    0.947/0.947/0.947   0.778/0.778/0.778   0.684/0.684/0.684
+true, other words         0.304/0.368/0.333   0.045/0.056/0.050   0.217/0.263/0.238
+best pair of the notice by ROUGE-1 F1: S1 + S4 0.800
+ROUGE-L sentence by sentence, F1: lead 0.449, boat and ferry swapped 0.947
+
+the minutes
+first two sentences       0.217/0.208/0.213   0.000/0.000/0.000   0.217/0.208/0.213
+last two sentences        0.625/0.833/0.714   0.516/0.696/0.593   0.500/0.667/0.571

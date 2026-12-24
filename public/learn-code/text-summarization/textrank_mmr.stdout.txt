@@ -1,0 +1,27 @@
+shared content words
+ [[0 2 1 0 1 2]
+ [2 0 3 0 0 1]
+ [1 3 0 0 0 1]
+ [0 0 0 0 2 0]
+ [1 0 0 2 0 1]
+ [2 1 1 0 1 0]]
+sum of each row   [6 6 5 2 4 5]
+round 1           [1.156 1.113 0.887 0.575 1.312 0.958]
+round 2           [1.220 1.092 0.950 0.707 0.965 1.065]
+round 3           [1.188 1.161 0.968 0.560 1.105 1.017]
+settled, 21 rounds [1.219 1.185 1.003 0.568 0.982 1.043]  total 6.0
+start 9 0 0 0 0 0 [1.219 1.185 1.003 0.568 0.982 1.043]  largest gap to a direct solve 5e-10
+weights count   [1.219 1.185 1.003 0.568 0.982 1.043] S1 S2 S6 S3 S5 S4
+weights log     [1.179 1.144 0.992 0.563 0.973 1.149] S1 S6 S2 S3 S5 S4
+weights cosine  [1.137 1.103 0.981 0.559 0.963 1.257] S6 S1 S2 S3 S5 S4
+damping 0.00    [1.000 1.000 1.000 1.000 1.000 1.000] all equal
+damping 0.50    [1.111 1.074 0.962 0.769 1.078 1.006] S1 S5 S2 S6 S3 S4
+damping 0.85    [1.219 1.185 1.003 0.568 0.982 1.043] S1 S2 S6 S3 S5 S4
+
+with the second notice as S7 [1.487 0.896 0.896 0.417 0.786 0.834 1.684] S7 S1 S2 S3 S6 S5 S4
+cosine of S1 and S7: 0.80
+lambda 1.0: S7 S1 S2
+lambda 0.7: S7 S1 S2
+lambda 0.6: S7 S5 S2
+lambda 0.4: S7 S5 S2
+lambda 0.3: S7 S4 S2

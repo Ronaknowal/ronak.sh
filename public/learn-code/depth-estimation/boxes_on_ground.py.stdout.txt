@@ -1,0 +1,25 @@
+car straight ahead, centre 12 m away, driving away
+  2D box [248.   245.71 392.   360.  ]  cv2.projectPoints agrees: True
+  middle of the 2D box [320.         302.85714286], true 3D centre appears at [320.   293.33]
+  depth from the lowest row 10.00 m, from a height of 1.4 m 9.80 m, from an assumed 1.5 m 10.50 m
+  both are the near face; add half the length: 12.00 m
+
+the same car, 2 m to the right, turned
+  theta  -90: 2D box [382.9 245.7 552.  360. ], lowest row gives 10.00 m, nearest corner is at 10.00 m
+  theta   35: 2D box [310.  245.8 606.8 358.6], lowest row gives 10.12 m, nearest corner is at 10.12 m
+
+observation angle, theta - atan2(X, Z), for a car driving straight away
+  at X =  -6 m: ray  -26.6, theta along the ray  -116.6, observation angle  -90.0
+  at X =   0 m: ray    0.0, theta along the ray   -90.0, observation angle  -90.0
+  at X =   6 m: ray   26.6, theta along the ray   -63.4, observation angle  -90.0
+  a car that keeps theta = -90 while it stands at X = 6: observation angle -116.6
+
+what the road rule reads if the camera is tilted by half a degree and nobody knows
+  true 10 m:   9.4 to  10.6 m;  one row of error: 9.9 to 10.1 m
+  true 20 m:  17.9 to  22.6 m;  one row of error: 19.7 to 20.3 m
+  true 40 m:  32.4 to  52.1 m;  one row of error: 38.7 to 41.4 m
+
+3D overlap of a 4 m car with the same box moved along its length
+  moved 0.5 m: shared 3.5 m of 4.5 m, IoU 0.78
+  moved 1.0 m: shared 3.0 m of 5.0 m, IoU 0.60
+  moved 2.0 m: shared 2.0 m of 6.0 m, IoU 0.33

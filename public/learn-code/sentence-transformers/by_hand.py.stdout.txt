@@ -1,0 +1,27 @@
+plain BERT, averaged: cosine of question (row) and passage (column), then shares at temperature 0.05
+   [0.655 0.569 0.545] [0.777 0.138 0.086] rank of the right passage 1, reciprocal 1.00
+   [0.621 0.546 0.505] [0.757 0.168 0.075] rank of the right passage 2, reciprocal 0.50
+   [0.579 0.517 0.665] [0.145 0.042 0.813] rank of the right passage 1, reciprocal 1.00
+   question 1 with question 2: 0.902
+   loss of question 1: 0.253; push on each wrong passage, share / temperature: 2.76 and 1.71
+
+all-MiniLM-L6-v2: cosine of question (row) and passage (column), then shares at temperature 0.05
+   [0.514 0.286 0.066] [0.99 0.01 0.  ] rank of the right passage 1, reciprocal 1.00
+   [0.347 0.485 0.068] [0.059 0.94  0.   ] rank of the right passage 1, reciprocal 1.00
+   [0.169 0.221 0.588] [0.    0.001 0.999] rank of the right passage 1, reciprocal 1.00
+   question 1 with question 2: 0.577
+   loss of question 1: 0.010; push on each wrong passage, share / temperature: 0.21 and 0.00
+
+Sentence-BERT on one pair: z = [1.  0.  0.5 1.  0.5 1. ]  scores [0.  1.5 1.5]  probabilities [0.1  0.45 0.45]  loss if entailment 2.299
+   torch: 2.299
+   plain BERT, averaged: cosines [0.84 0.79 0.68 0.67 0.61 0.41]  ranks [6 5 4 3 2 1]  Spearman 1.00
+   all-MiniLM-L6-v2: cosines [ 0.87  0.6   0.35  0.63  0.26 -0.06]  ranks [6 4 3 5 2 1]  Spearman 0.83
+
+teacher shares [0.952 0.047 0.001]  student shares [0.802 0.198 0.   ]  KL 0.097  torch 0.097
+   score differences: teacher [3. 7.]  student [1.4 8.4]  mean squared error 2.260
+
+batch of 16 in pieces of 4, difference from the gradient of the whole batch, relative to its length
+   add up the losses of the pieces: 0.41
+   two passes, dropout off: 2.1e-15
+   two passes, dropout on, masks repeated: 1.3e-16
+   two passes, dropout on, masks not repeated: 7.1e-01

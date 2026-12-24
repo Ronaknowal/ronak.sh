@@ -1,0 +1,36 @@
+test: 3770 passages, 3452 distinct summaries, 542 files
+
+MRR@10                    shared  strict    near  in top 10   sklearn networkx   numpy   shared, by seed
+BM25 search                0.490   0.481   0.510      69.9%      0.419   0.599   0.470   
+plain BERT                 0.067   0.065   0.071      13.3%      0.062   0.083   0.054   
+all-MiniLM-L6-v2           0.516   0.506   0.537      74.1%      0.445   0.623   0.501   
+after stage one            0.432   0.424   0.452      64.4%      0.342   0.537   0.454   0.4314 0.4344 0.4302
+then random                0.462   0.453   0.482      67.3%      0.370   0.567   0.485   0.4591 0.4592 0.4663
+then bm25                  0.455   0.446   0.474      66.8%      0.373   0.553   0.470   0.4524 0.4567 0.4546
+then mined                 0.485   0.477   0.505      69.0%      0.394   0.595   0.504   0.4886 0.4826 0.4846
+shortest passage first     0.000   0.000   0.000       0.0%      0.000   0.000   0.000   
+
+difference in MRR@10, shared label, with a 95% interval over source files, and seeds ahead
+then bm25    - then random     strict  -0.0069  [-0.0123, -0.0015]  seeds ahead 0 of 3   by package +0.003 -0.014 -0.014
+then bm25    - then random     shared  -0.0070  [-0.0125, -0.0014]  seeds ahead 0 of 3   by package +0.003 -0.014 -0.015
+then bm25    - then random     near    -0.0075  [-0.0132, -0.0018]  seeds ahead 0 of 3   by package +0.004 -0.015 -0.018
+then mined   - then random     strict  +0.0235  [+0.0177, +0.0293]  seeds ahead 3 of 3   by package +0.023 +0.027 +0.019
+then mined   - then random     shared  +0.0237  [+0.0178, +0.0297]  seeds ahead 3 of 3   by package +0.023 +0.028 +0.018
+then mined   - then random     near    +0.0236  [+0.0174, +0.0298]  seeds ahead 3 of 3   by package +0.026 +0.025 +0.017
+then mined   - then bm25       strict  +0.0305  [+0.0253, +0.0357]  seeds ahead 3 of 3   by package +0.021 +0.041 +0.034
+then mined   - then bm25       shared  +0.0307  [+0.0255, +0.0361]  seeds ahead 3 of 3   by package +0.021 +0.042 +0.034
+then mined   - then bm25       near    +0.0311  [+0.0256, +0.0368]  seeds ahead 3 of 3   by package +0.022 +0.040 +0.035
+then random  - BM25 search     strict  -0.0279  [-0.0413, -0.0149]  seeds ahead 0 of 3   by package -0.048 -0.031 +0.014
+then random  - BM25 search     shared  -0.0282  [-0.0418, -0.0150]  seeds ahead 0 of 3   by package -0.049 -0.032 +0.015
+then random  - BM25 search     near    -0.0285  [-0.0427, -0.0146]  seeds ahead 0 of 3   by package -0.051 -0.034 +0.019
+then bm25    - BM25 search     strict  -0.0348  [-0.0491, -0.0211]  seeds ahead 0 of 3   by package -0.046 -0.046 -0.001
+then bm25    - BM25 search     shared  -0.0352  [-0.0495, -0.0213]  seeds ahead 0 of 3   by package -0.046 -0.046 -0.000
+then bm25    - BM25 search     near    -0.0360  [-0.0510, -0.0213]  seeds ahead 0 of 3   by package -0.047 -0.049 +0.001
+then mined   - BM25 search     strict  -0.0044  [-0.0176, +0.0088]  seeds ahead 0 of 3   by package -0.025 -0.004 +0.033
+then mined   - BM25 search     shared  -0.0045  [-0.0179, +0.0088]  seeds ahead 0 of 3   by package -0.026 -0.004 +0.033
+then mined   - BM25 search     near    -0.0049  [-0.0190, +0.0090]  seeds ahead 0 of 3   by package -0.025 -0.009 +0.037
+then random  - after stage one shared  +0.0295  [+0.0224, +0.0366]  seeds ahead 3 of 3   by package +0.028 +0.030 +0.032
+then bm25    - after stage one shared  +0.0225  [+0.0137, +0.0313]  seeds ahead 3 of 3   by package +0.031 +0.016 +0.016
+then mined   - after stage one shared  +0.0533  [+0.0442, +0.0623]  seeds ahead 3 of 3   by package +0.051 +0.058 +0.050
+
+a perfect order under the strict label scores 0.983, because equal questions get equal lists

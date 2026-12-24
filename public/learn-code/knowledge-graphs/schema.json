@@ -1,0 +1,37 @@
+{
+  "note": "Everybody and every organisation here is invented. Porto, Lyon and Turku are real cities, used only as places.",
+  "types": ["person", "organisation", "city"],
+  "relations": {
+    "works_for": {"first": "person", "second": "organisation", "at_a_time": "several", "changes": true,
+      "means": "the first has a job at the second"},
+    "leads": {"first": "person", "second": "organisation", "at_a_time": "one first for each second", "changes": true,
+      "means": "the first is the head of the whole organisation"},
+    "based_in": {"first": "organisation", "second": "city", "at_a_time": "one second for each first", "changes": true,
+      "means": "the head office of the first is in the second"},
+    "plays_with": {"first": "person", "second": "organisation", "at_a_time": "several", "changes": true,
+      "means": "the first is a musician of the second"},
+    "born_in": {"first": "person", "second": "city", "at_a_time": "one second for each first", "changes": false,
+      "means": "the first was born in the second"}
+  },
+  "entries": {
+    "chen-data": {"type": "person", "name": "Maya Chen", "about": "works with data"},
+    "chen-violin": {"type": "person", "name": "Maya Chen", "about": "plays the violin and teaches"},
+    "berg-engineer": {"type": "person", "name": "Tomas Berg", "about": "process engineer"},
+    "berg-teacher": {"type": "person", "name": "Tomas Berg", "about": "teacher"},
+    "duarte": {"type": "person", "name": "Ines Duarte"},
+    "adeyemi": {"type": "person", "name": "Olu Adeyemi"},
+    "menon": {"type": "person", "name": "Ravi Menon"},
+    "ferro": {"type": "person", "name": "Lucia Ferro"},
+    "holt": {"type": "person", "name": "Karin Holt"},
+    "cedar": {"type": "organisation", "name": "Cedar Labs"},
+    "northwind": {"type": "organisation", "name": "Northwind Bank"},
+    "tidal": {"type": "organisation", "name": "Tidal Works"},
+    "vale": {"type": "organisation", "name": "Vale School"},
+    "quartet": {"type": "organisation", "name": "Porto Quartet"},
+    "juniper": {"type": "organisation", "name": "Juniper Press"},
+    "alder": {"type": "organisation", "name": "Alder Foods"},
+    "porto": {"type": "city", "name": "Porto"},
+    "lyon": {"type": "city", "name": "Lyon"},
+    "turku": {"type": "city", "name": "Turku"}
+  }
+}

@@ -1,0 +1,81 @@
+/* Text preprocessing lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in TpShared.jsx; every colour also has a printed name or shape. */
+
+.tp-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.tp-lesson ol { padding-left: 1.6em; }
+.tp-lesson ul:not([class]) { padding-left: 1.1em; }
+.tp-lesson .tp-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+.tp-lesson .tp-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.tp-lesson .tp-canvas svg { display: block; max-width: 100%; margin: 0 auto; }
+.tp-lesson .tp-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.tp-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.tp-lesson .neural-equation .katex-display { margin: .7em 0; text-align: left; }
+.tp-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+
+.tp-lesson .tp-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.tp-lesson .tp-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.tp-lesson .tp-key li::before { content: none; }
+.tp-lesson .tp-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.tp-lesson .tp-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+/* Nested units: a grapheme box holds code point boxes, which hold bytes. */
+.tp-lesson .tp-units { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; align-items: flex-start; }
+.tp-lesson .tp-grapheme { border: 2px solid var(--hue); border-radius: 6px; padding: .35rem .45rem .45rem; background: #111; min-width: 0; }
+.tp-lesson .tp-glyph { display: block; text-align: center; font-size: 1.7rem; line-height: 1.5; color: #f1ede4; font-family: "Segoe UI", "Nirmala UI", "Segoe UI Emoji", system-ui, sans-serif; }
+.tp-lesson .tp-points { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center; }
+.tp-lesson .tp-point { border: 1px solid var(--hue); border-radius: 4px; padding: .15rem .35rem .25rem; display: grid; justify-items: center; gap: .15rem; min-width: 0; font-family: "JetBrains Mono", Consolas, monospace; font-size: max(12px, .8rem); line-height: 1.4; color: #f1ede4; }
+.tp-lesson .tp-bytes { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem; }
+.tp-lesson .tp-byte { background: #2a2721; border-radius: 2px; padding: 0 .22rem; color: #e6e1d6; }
+.tp-lesson :is(.tp-grapheme, .tp-point, .tp-byte).is-gone { opacity: .38; }
+.tp-lesson .tp-grapheme.is-broken { border: 3px dashed #f08a7a; }
+.tp-lesson .tp-byte.is-loose { outline: 2px dashed #f08a7a; outline-offset: 1px; }
+
+/* Pieces of a cut text, in rows named by their rule. */
+.tp-lesson .tp-ruler { display: grid; grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr); gap: .35rem 1rem; margin: .8rem 0; align-items: baseline; }
+.tp-lesson .tp-ruler > span { color: #cfc9bd; font-size: .92rem; }
+.tp-lesson .tp-chips { display: flex; flex-wrap: wrap; gap: .4rem; min-width: 0; }
+.tp-lesson .tp-chip { border: 1px solid #8b857a; border-radius: 4px; padding: .05rem .4rem; line-height: 1.7; color: #f1ede4; background: #111; min-width: 0; overflow-wrap: normal; }
+.tp-lesson .tp-chip.is-bad { border: 2px dashed #f08a7a; }
+.tp-lesson .tp-chip.is-shared { border: 2px solid #7dd5e9; }
+.tp-lesson .tp-chip small { display: block; color: #b9b3a6; font-size: max(12px, .78rem); line-height: 1.4; }
+@container (max-width: 34rem) { .tp-lesson .tp-ruler { grid-template-columns: minmax(0, 1fr); } }
+
+/* A running sentence whose marks are decided one by one. */
+.tp-lesson .tp-decisions { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: .5rem; }
+.tp-lesson .tp-decisions li { margin: 0; padding: .1rem 0 .1rem .8rem; border-left: 3px solid var(--mark, #8b857a); min-width: 0; line-height: 1.7; }
+.tp-lesson .tp-decisions li::before { content: none; }
+.tp-lesson .tp-decisions li.is-wrong { border-left-style: dashed; border-left-color: #f08a7a; }
+.tp-lesson .tp-decisions b { color: #f3d48f; font-weight: 600; }
+.tp-lesson .tp-decisions .tp-say { display: block; color: #cfc9bd; font-size: .92rem; }
+.tp-lesson .tp-stop { display: inline-block; min-width: 1.35em; text-align: center; border: 2px solid var(--mark); border-radius: 4px; line-height: 1.25; margin: 0 .12em; color: #f1ede4; }
+.tp-lesson .tp-stop.is-both { border-style: double; border-width: 4px; }
+.tp-lesson .tp-line { font-size: 1.08rem; line-height: 2.1; }
+.tp-lesson mark { background: none; color: inherit; border-bottom: 3px solid var(--hue, #7dd5e9); padding-bottom: .05em; }
+
+/* Names found by the tagger, each with its kind. */
+.tp-lesson .tp-tagged { margin: .8rem 0; }
+.tp-lesson .tp-tagged .tp-line { margin: 0; }
+.tp-lesson .tp-kinds { list-style: none; padding: 0; margin: .1rem 0 0; display: flex; flex-wrap: wrap; gap: .1rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.tp-lesson .tp-kinds li { margin: 0; padding: 0; }
+.tp-lesson .tp-kinds li::before { content: none; }
+
+.tp-lesson .tp-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.tp-lesson .tp-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.tp-lesson .tp-table .tp-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.tp-lesson .tp-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.tp-lesson .tp-table thead th { color: #b3ada2; }
+.tp-lesson .tp-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.tp-lesson .tp-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.tp-lesson .tp-table li::before { content: none; }
+.tp-lesson .tp-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.tp-lesson .tp-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.tp-lesson .tp-table dt { color: #b3ada2; }
+.tp-lesson .tp-table dt::after { content: ':'; }
+.tp-lesson .tp-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.tp-lesson .tp-more { margin: .6rem 0; line-height: 1.6; }
+.tp-lesson .tp-more button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.tp-lesson .flow-controls button { min-height: 2.5rem; }
+.tp-lesson .tp-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.tp-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }

@@ -1,0 +1,886 @@
+{
+ "passages": {
+  "lighthouse": {
+   "title": "Tern Point Lighthouse",
+   "text": "Tern Point Lighthouse was designed by Ada Morcom and built by the Pellow Company between 1871 and 1874. Its lamp was first lit by keeper Josiah Venn on 3 March 1875. The tower is 31 metres tall and stands on the northern tip of Sallow Island. The Harbour Trust bought the building in 1962, and volunteers led by Ruth Okafor reopened it to visitors in 1988."
+  },
+  "morcom": {
+   "title": "Ada Morcom",
+   "text": "Ada Morcom was born in Lydford in 1839 and trained as an engineer under her uncle, Silas Morcom. She opened an office in Port Ellery in 1866. She is remembered for tall, plain buildings that have stood up well to salt and wind. She spent her last years in Hallin, where she died in 1911."
+  },
+  "library": {
+   "title": "Quay Street Library",
+   "text": "The Quay Street Library opened in 1883 with 4,000 books given by the shipowner Edmund Farrow. Its first librarian, Clara Nance, ran evening classes for dock workers. A fire in 1924 destroyed the reading room, and the architect Tomas Birk rebuilt it two years later. The Ellery Council has run the library since 1950."
+  },
+  "farrow": {
+   "title": "Edmund Farrow",
+   "text": "Edmund Farrow made his fortune shipping slate from Hallin. He founded the Farrow Line in 1859 and owned eleven ships by 1880. His rival, Giles Pentreath, bought the company in 1897 and moved its offices to Lydford. Farrow left his house to the Seamen's Hospital."
+  },
+  "ferry": {
+   "title": "The Island Ferry",
+   "text": "The first steam ferry to Sallow Island, the Kittiwake, was built in Hallin and entered service in 1890. Captain Mary Trounson commanded her for nineteen years. The Kittiwake was replaced by the Marigold in 1931. Today the ferry is run by Ellery Ferries and leaves from Slate Wharf every forty minutes."
+  },
+  "storm": {
+   "title": "The Storm of 1903",
+   "text": "On the night of 9 November 1903 the coaster Halcyon struck the rocks below Tern Point. Keeper Daniel Roe rowed out twice and saved seven of the crew. The Harbour Trust gave him a silver medal, which is now kept in the Town Museum. The ship's bell was found by the diver Lena Strand in 1979."
+  },
+  "museum": {
+   "title": "The Town Museum",
+   "text": "The Town Museum moved to the old Customs House in 1968. Its largest gift came from the Pentreath family, who gave 212 ship models. The curator, Ines Calloway, opened a gallery about the slate trade in 2006. Entry is paid for by the Ellery Council, so visitors pay nothing."
+  },
+  "market": {
+   "title": "The Fish Market",
+   "text": "The covered fish market on Slate Wharf was paid for by the Pellow Company and opened by Mayor Helen Quill in 1908. It had 46 stalls. After the herring failed in the 1930s most traders left for Lydford. The Corvid Theatre has used the hall since 1974."
+  },
+  "theatre": {
+   "title": "The Corvid Theatre",
+   "text": "The Corvid Theatre was founded by the actor Peter Lisle and the writer Noor Haddad. Its first play, The Salt Road, was performed in a boat shed. Haddad left for Port Sable in 1981, and Lisle directed the company until 1999. Its present director is Amara Finch."
+  },
+  "railway": {
+   "title": "The Slate Railway",
+   "text": "The Slate Railway linked the Hallin quarries to Port Ellery from 1862. It was surveyed by Silas Morcom and used horses until the engine Goshawk arrived in 1870. The line closed in 1957. The Goshawk is now on show in Lydford, and walkers use the old track."
+  },
+  "hospital": {
+   "title": "The Seamen's Hospital",
+   "text": "The Seamen's Hospital was opened by Dr Beatrix Lowe in 1901 in a house left by a local shipowner. It had 24 beds. During the influenza of 1918 Lowe turned the Quay Street Library into a second ward. The hospital joined the county service in 1949 and closed in 1990."
+  },
+  "regatta": {
+   "title": "The August Regatta",
+   "text": "The regatta was started in 1922 by the Sallow Rowing Club. The Trounson Cup, named after a ferry captain, goes to the fastest four-oared crew. Lydford has won it most often. In 2014 the race was moved from the harbour to the Ellery River because of seaweed."
+  }
+ },
+ "answerable": [
+  {
+   "passage": "lighthouse",
+   "question": "Who designed Tern Point Lighthouse?",
+   "answers": [
+    {
+     "text": "Ada Morcom",
+     "start": 38,
+     "end": 48
+    }
+   ]
+  },
+  {
+   "passage": "lighthouse",
+   "question": "Which company built the lighthouse at Tern Point?",
+   "answers": [
+    {
+     "text": "the Pellow Company",
+     "start": 62,
+     "end": 80
+    }
+   ]
+  },
+  {
+   "passage": "lighthouse",
+   "question": "Who first lit the lamp at Tern Point?",
+   "answers": [
+    {
+     "text": "Josiah Venn",
+     "start": 137,
+     "end": 148
+    },
+    {
+     "text": "keeper Josiah Venn",
+     "start": 130,
+     "end": 148
+    }
+   ]
+  },
+  {
+   "passage": "lighthouse",
+   "question": "Which island does the lighthouse stand on?",
+   "answers": [
+    {
+     "text": "Sallow Island",
+     "start": 228,
+     "end": 241
+    }
+   ]
+  },
+  {
+   "passage": "lighthouse",
+   "question": "Who led the volunteers who reopened the lighthouse?",
+   "answers": [
+    {
+     "text": "Ruth Okafor",
+     "start": 312,
+     "end": 323
+    }
+   ]
+  },
+  {
+   "passage": "lighthouse",
+   "question": "How tall is the lighthouse?",
+   "answers": [
+    {
+     "text": "31 metres",
+     "start": 179,
+     "end": 188
+    },
+    {
+     "text": "31 metres tall",
+     "start": 179,
+     "end": 193
+    }
+   ]
+  },
+  {
+   "passage": "morcom",
+   "question": "Where was Ada Morcom born?",
+   "answers": [
+    {
+     "text": "Lydford",
+     "start": 23,
+     "end": 30
+    }
+   ]
+  },
+  {
+   "passage": "morcom",
+   "question": "Who trained Ada Morcom as an engineer?",
+   "answers": [
+    {
+     "text": "Silas Morcom",
+     "start": 83,
+     "end": 95
+    },
+    {
+     "text": "her uncle, Silas Morcom",
+     "start": 72,
+     "end": 95
+    },
+    {
+     "text": "her uncle",
+     "start": 72,
+     "end": 81
+    }
+   ]
+  },
+  {
+   "passage": "morcom",
+   "question": "Where did Ada Morcom die?",
+   "answers": [
+    {
+     "text": "Hallin",
+     "start": 256,
+     "end": 262
+    }
+   ]
+  },
+  {
+   "passage": "morcom",
+   "question": "When did Ada Morcom open her office?",
+   "answers": [
+    {
+     "text": "1866",
+     "start": 136,
+     "end": 140
+    }
+   ]
+  },
+  {
+   "passage": "library",
+   "question": "Who gave the library its first books?",
+   "answers": [
+    {
+     "text": "Edmund Farrow",
+     "start": 79,
+     "end": 92
+    },
+    {
+     "text": "the shipowner Edmund Farrow",
+     "start": 65,
+     "end": 92
+    }
+   ]
+  },
+  {
+   "passage": "library",
+   "question": "Who was the first librarian?",
+   "answers": [
+    {
+     "text": "Clara Nance",
+     "start": 115,
+     "end": 126
+    }
+   ]
+  },
+  {
+   "passage": "library",
+   "question": "Who rebuilt the reading room after the fire?",
+   "answers": [
+    {
+     "text": "Tomas Birk",
+     "start": 227,
+     "end": 237
+    },
+    {
+     "text": "the architect Tomas Birk",
+     "start": 213,
+     "end": 237
+    }
+   ]
+  },
+  {
+   "passage": "library",
+   "question": "Which body runs the library now?",
+   "answers": [
+    {
+     "text": "The Ellery Council",
+     "start": 266,
+     "end": 284
+    }
+   ]
+  },
+  {
+   "passage": "farrow",
+   "question": "What did Edmund Farrow ship?",
+   "answers": [
+    {
+     "text": "slate",
+     "start": 40,
+     "end": 45
+    }
+   ]
+  },
+  {
+   "passage": "farrow",
+   "question": "Who bought the Farrow Line?",
+   "answers": [
+    {
+     "text": "Giles Pentreath",
+     "start": 137,
+     "end": 152
+    },
+    {
+     "text": "His rival, Giles Pentreath",
+     "start": 126,
+     "end": 152
+    }
+   ]
+  },
+  {
+   "passage": "farrow",
+   "question": "Where did the new owner move the company's offices?",
+   "answers": [
+    {
+     "text": "Lydford",
+     "start": 206,
+     "end": 213
+    }
+   ]
+  },
+  {
+   "passage": "farrow",
+   "question": "How many ships did Farrow own in 1880?",
+   "answers": [
+    {
+     "text": "eleven",
+     "start": 104,
+     "end": 110
+    },
+    {
+     "text": "eleven ships",
+     "start": 104,
+     "end": 116
+    }
+   ]
+  },
+  {
+   "passage": "ferry",
+   "question": "What was the first steam ferry to the island called?",
+   "answers": [
+    {
+     "text": "the Kittiwake",
+     "start": 40,
+     "end": 53
+    }
+   ]
+  },
+  {
+   "passage": "ferry",
+   "question": "Who was captain of the Kittiwake?",
+   "answers": [
+    {
+     "text": "Mary Trounson",
+     "start": 112,
+     "end": 125
+    },
+    {
+     "text": "Captain Mary Trounson",
+     "start": 104,
+     "end": 125
+    }
+   ]
+  },
+  {
+   "passage": "ferry",
+   "question": "Which ship replaced the Kittiwake?",
+   "answers": [
+    {
+     "text": "the Marigold",
+     "start": 190,
+     "end": 202
+    }
+   ]
+  },
+  {
+   "passage": "ferry",
+   "question": "Where does the ferry leave from?",
+   "answers": [
+    {
+     "text": "Slate Wharf",
+     "start": 269,
+     "end": 280
+    }
+   ]
+  },
+  {
+   "passage": "storm",
+   "question": "Which ship was wrecked at Tern Point in 1903?",
+   "answers": [
+    {
+     "text": "Halcyon",
+     "start": 44,
+     "end": 51
+    },
+    {
+     "text": "the coaster Halcyon",
+     "start": 32,
+     "end": 51
+    }
+   ]
+  },
+  {
+   "passage": "storm",
+   "question": "Which keeper saved seven sailors?",
+   "answers": [
+    {
+     "text": "Daniel Roe",
+     "start": 94,
+     "end": 104
+    },
+    {
+     "text": "Keeper Daniel Roe",
+     "start": 87,
+     "end": 104
+    }
+   ]
+  },
+  {
+   "passage": "storm",
+   "question": "Who found the ship's bell?",
+   "answers": [
+    {
+     "text": "Lena Strand",
+     "start": 270,
+     "end": 281
+    },
+    {
+     "text": "the diver Lena Strand",
+     "start": 260,
+     "end": 281
+    }
+   ]
+  },
+  {
+   "passage": "storm",
+   "question": "Where is the silver medal kept today?",
+   "answers": [
+    {
+     "text": "the Town Museum",
+     "start": 214,
+     "end": 229
+    }
+   ]
+  },
+  {
+   "passage": "museum",
+   "question": "Which family gave the ship models?",
+   "answers": [
+    {
+     "text": "the Pentreath family",
+     "start": 83,
+     "end": 103
+    },
+    {
+     "text": "Pentreath",
+     "start": 87,
+     "end": 96
+    }
+   ]
+  },
+  {
+   "passage": "museum",
+   "question": "Who opened the slate trade gallery?",
+   "answers": [
+    {
+     "text": "Ines Calloway",
+     "start": 144,
+     "end": 157
+    },
+    {
+     "text": "The curator, Ines Calloway",
+     "start": 131,
+     "end": 157
+    }
+   ]
+  },
+  {
+   "passage": "museum",
+   "question": "Which building does the museum occupy?",
+   "answers": [
+    {
+     "text": "the old Customs House",
+     "start": 25,
+     "end": 46
+    },
+    {
+     "text": "Customs House",
+     "start": 33,
+     "end": 46
+    }
+   ]
+  },
+  {
+   "passage": "market",
+   "question": "Which mayor opened the fish market?",
+   "answers": [
+    {
+     "text": "Helen Quill",
+     "start": 94,
+     "end": 105
+    },
+    {
+     "text": "Mayor Helen Quill",
+     "start": 88,
+     "end": 105
+    }
+   ]
+  },
+  {
+   "passage": "market",
+   "question": "Where did the traders go when the herring failed?",
+   "answers": [
+    {
+     "text": "Lydford",
+     "start": 193,
+     "end": 200
+    }
+   ]
+  },
+  {
+   "passage": "market",
+   "question": "Who uses the market hall now?",
+   "answers": [
+    {
+     "text": "The Corvid Theatre",
+     "start": 202,
+     "end": 220
+    }
+   ]
+  },
+  {
+   "passage": "theatre",
+   "question": "Which writer helped found the Corvid Theatre?",
+   "answers": [
+    {
+     "text": "Noor Haddad",
+     "start": 71,
+     "end": 82
+    },
+    {
+     "text": "the writer Noor Haddad",
+     "start": 60,
+     "end": 82
+    }
+   ]
+  },
+  {
+   "passage": "theatre",
+   "question": "What was the theatre's first play?",
+   "answers": [
+    {
+     "text": "The Salt Road",
+     "start": 100,
+     "end": 113
+    }
+   ]
+  },
+  {
+   "passage": "theatre",
+   "question": "Who directs the theatre at present?",
+   "answers": [
+    {
+     "text": "Amara Finch",
+     "start": 248,
+     "end": 259
+    }
+   ]
+  },
+  {
+   "passage": "theatre",
+   "question": "Where did Haddad go in 1981?",
+   "answers": [
+    {
+     "text": "Port Sable",
+     "start": 161,
+     "end": 171
+    }
+   ]
+  },
+  {
+   "passage": "railway",
+   "question": "Who surveyed the Slate Railway?",
+   "answers": [
+    {
+     "text": "Silas Morcom",
+     "start": 90,
+     "end": 102
+    }
+   ]
+  },
+  {
+   "passage": "railway",
+   "question": "What was the name of the railway's first engine?",
+   "answers": [
+    {
+     "text": "Goshawk",
+     "start": 136,
+     "end": 143
+    },
+    {
+     "text": "the engine Goshawk",
+     "start": 125,
+     "end": 143
+    }
+   ]
+  },
+  {
+   "passage": "railway",
+   "question": "Where can visitors see the old engine?",
+   "answers": [
+    {
+     "text": "Lydford",
+     "start": 216,
+     "end": 223
+    }
+   ]
+  },
+  {
+   "passage": "hospital",
+   "question": "Which doctor opened the Seamen's Hospital?",
+   "answers": [
+    {
+     "text": "Beatrix Lowe",
+     "start": 39,
+     "end": 51
+    },
+    {
+     "text": "Dr Beatrix Lowe",
+     "start": 36,
+     "end": 51
+    }
+   ]
+  },
+  {
+   "passage": "hospital",
+   "question": "Which building became a second ward in 1918?",
+   "answers": [
+    {
+     "text": "the Quay Street Library",
+     "start": 155,
+     "end": 178
+    }
+   ]
+  },
+  {
+   "passage": "hospital",
+   "question": "How many beds did the hospital have?",
+   "answers": [
+    {
+     "text": "24",
+     "start": 105,
+     "end": 107
+    },
+    {
+     "text": "24 beds",
+     "start": 105,
+     "end": 112
+    }
+   ]
+  },
+  {
+   "passage": "regatta",
+   "question": "Which club started the regatta?",
+   "answers": [
+    {
+     "text": "the Sallow Rowing Club",
+     "start": 35,
+     "end": 57
+    }
+   ]
+  },
+  {
+   "passage": "regatta",
+   "question": "Which town has won the cup most often?",
+   "answers": [
+    {
+     "text": "Lydford",
+     "start": 143,
+     "end": 150
+    }
+   ]
+  },
+  {
+   "passage": "regatta",
+   "question": "Where is the race held now?",
+   "answers": [
+    {
+     "text": "the Ellery River",
+     "start": 221,
+     "end": 237
+    }
+   ]
+  },
+  {
+   "passage": "regatta",
+   "question": "What prize does the fastest crew win?",
+   "answers": [
+    {
+     "text": "The Trounson Cup",
+     "start": 59,
+     "end": 75
+    }
+   ]
+  }
+ ],
+ "unanswerable": [
+  {
+   "passage": "lighthouse",
+   "question": "Who paid for Tern Point Lighthouse?",
+   "why": "missing"
+  },
+  {
+   "passage": "lighthouse",
+   "question": "How many steps does the tower have?",
+   "why": "missing"
+  },
+  {
+   "passage": "morcom",
+   "question": "Who did Ada Morcom marry?",
+   "why": "assumes"
+  },
+  {
+   "passage": "morcom",
+   "question": "Where did Ada Morcom go to school?",
+   "why": "missing"
+  },
+  {
+   "passage": "library",
+   "question": "Where did Clara Nance live?",
+   "why": "missing"
+  },
+  {
+   "passage": "library",
+   "question": "What caused the fire in the reading room?",
+   "why": "missing"
+  },
+  {
+   "passage": "farrow",
+   "question": "Where was Giles Pentreath born?",
+   "why": "missing"
+  },
+  {
+   "passage": "farrow",
+   "question": "Which ship was the first that Farrow owned?",
+   "why": "missing"
+  },
+  {
+   "passage": "ferry",
+   "question": "Which company built the Marigold?",
+   "why": "missing"
+  },
+  {
+   "passage": "ferry",
+   "question": "How many passengers could the Kittiwake carry?",
+   "why": "missing"
+  },
+  {
+   "passage": "storm",
+   "question": "Who was captain of the Halcyon?",
+   "why": "missing"
+  },
+  {
+   "passage": "storm",
+   "question": "Where was the Halcyon built?",
+   "why": "missing"
+  },
+  {
+   "passage": "museum",
+   "question": "Which town did Ines Calloway grow up in?",
+   "why": "missing"
+  },
+  {
+   "passage": "museum",
+   "question": "When did the museum first open?",
+   "why": "missing"
+  },
+  {
+   "passage": "market",
+   "question": "Who designed the fish market?",
+   "why": "missing"
+  },
+  {
+   "passage": "market",
+   "question": "What did the last trader sell?",
+   "why": "missing"
+  },
+  {
+   "passage": "theatre",
+   "question": "Who played the lead in The Salt Road?",
+   "why": "missing"
+  },
+  {
+   "passage": "theatre",
+   "question": "Which prize did Amara Finch win?",
+   "why": "assumes"
+  },
+  {
+   "passage": "railway",
+   "question": "Who drove the Goshawk?",
+   "why": "missing"
+  },
+  {
+   "passage": "railway",
+   "question": "Which company bought the railway in 1957?",
+   "why": "assumes"
+  },
+  {
+   "passage": "hospital",
+   "question": "Where did Beatrix Lowe train as a doctor?",
+   "why": "missing"
+  },
+  {
+   "passage": "hospital",
+   "question": "Who was the hospital's first patient?",
+   "why": "missing"
+  },
+  {
+   "passage": "regatta",
+   "question": "Which crew won the first regatta?",
+   "why": "missing"
+  },
+  {
+   "passage": "regatta",
+   "question": "What does the sponsor pay for the cup?",
+   "why": "assumes"
+  }
+ ],
+ "two_passage": [
+  {
+   "question": "Where was the designer of Tern Point Lighthouse born?",
+   "first": "lighthouse",
+   "second": "morcom",
+   "answers": [
+    "Lydford"
+   ],
+   "bridge": "Ada Morcom"
+  },
+  {
+   "question": "Where did the designer of Tern Point Lighthouse die?",
+   "first": "lighthouse",
+   "second": "morcom",
+   "answers": [
+    "Hallin"
+   ],
+   "bridge": "Ada Morcom"
+  },
+  {
+   "question": "What did the man who gave the library its books ship?",
+   "first": "library",
+   "second": "farrow",
+   "answers": [
+    "slate"
+   ],
+   "bridge": "Edmund Farrow"
+  },
+  {
+   "question": "Who bought the company of the shipowner whose books filled the library?",
+   "first": "library",
+   "second": "farrow",
+   "answers": [
+    "Giles Pentreath"
+   ],
+   "bridge": "Edmund Farrow"
+  },
+  {
+   "question": "Which railway did the uncle of Ada Morcom survey?",
+   "first": "morcom",
+   "second": "railway",
+   "answers": [
+    "The Slate Railway"
+   ],
+   "bridge": "Silas Morcom"
+  },
+  {
+   "question": "Which actor helped found the company that uses the old fish market?",
+   "first": "market",
+   "second": "theatre",
+   "answers": [
+    "Peter Lisle",
+    "the actor Peter Lisle"
+   ],
+   "bridge": "Corvid Theatre"
+  },
+  {
+   "question": "Who directs the company that uses the old fish market?",
+   "first": "market",
+   "second": "theatre",
+   "answers": [
+    "Amara Finch"
+   ],
+   "bridge": "Corvid Theatre"
+  },
+  {
+   "question": "Which ferry did the captain honoured by the regatta cup command?",
+   "first": "regatta",
+   "second": "ferry",
+   "answers": [
+    "the Kittiwake"
+   ],
+   "bridge": "Trounson"
+  },
+  {
+   "question": "Who is curator of the museum that keeps the medal given to Daniel Roe?",
+   "first": "storm",
+   "second": "museum",
+   "answers": [
+    "Ines Calloway",
+    "The curator, Ines Calloway"
+   ],
+   "bridge": "Town Museum"
+  },
+  {
+   "question": "Who was the first librarian of the building that Dr Lowe used as a ward?",
+   "first": "hospital",
+   "second": "library",
+   "answers": [
+    "Clara Nance"
+   ],
+   "bridge": "Quay Street Library"
+  },
+  {
+   "question": "Which mayor opened the hall where Peter Lisle's company performs?",
+   "first": "theatre",
+   "second": "market",
+   "answers": [
+    "Helen Quill",
+    "Mayor Helen Quill"
+   ],
+   "bridge": "Corvid Theatre"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+rule              clip score   slope of the clip score at steps 0 to 5
+max                  0.900     +0.00 +0.00 +1.00 +0.00 +0.00 +0.00
+average              0.367     +0.17 +0.17 +0.17 +0.17 +0.17 +0.17
+linear softmax       0.691     -0.22 -0.13 +0.50 +0.41 -0.22 -0.22
+attention            0.705     +0.05 +0.05 +0.40 +0.40 +0.05 +0.05
+
+linear softmax slope from the formula agrees: True
+shares that look at quiet steps give 0.185

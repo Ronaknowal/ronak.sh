@@ -1,0 +1,319 @@
+{
+"dpi": 200,
+"size": [
+1654,
+1152
+],
+"lines": [
+{
+"text": "Millbrook Seed Library",
+"box": [
+110,
+101,
+865,
+165
+],
+"block": "title"
+},
+{
+"text": "Members borrowed 412 packets this year",
+"box": [
+110,
+236,
+778,
+270
+],
+"block": "left"
+},
+{
+"text": "and returned 385.* The missing 27 are",
+"box": [
+110,
+288,
+729,
+322
+],
+"block": "left"
+},
+{
+"text": "mostly beans. If you still have one, dry",
+"box": [
+110,
+340,
+733,
+374
+],
+"block": "left"
+},
+{
+"text": "the seed and post it to Kole Marsh before",
+"box": [
+110,
+392,
+770,
+426
+],
+"block": "left"
+},
+{
+"text": "14 October.",
+"box": [
+110,
+444,
+294,
+470
+],
+"block": "left"
+},
+{
+"text": "The library opens on Saturday from 9:30",
+"box": [
+862,
+236,
+1518,
+270
+],
+"block": "right"
+},
+{
+"text": "to 12:15. We have room for 100 members,",
+"box": [
+862,
+288,
+1534,
+320
+],
+"block": "right"
+},
+{
+"text": "and the season fee is 6.50. Gifts so far",
+"box": [
+862,
+340,
+1463,
+366
+],
+"block": "right"
+},
+{
+"text": "come to 408.50. A copy of this notice is in",
+"box": [
+862,
+392,
+1522,
+426
+],
+"block": "right"
+},
+{
+"text": "the shed.",
+"box": [
+862,
+444,
+1007,
+470
+],
+"block": "right"
+},
+{
+"text": "Packets still to be returned",
+"box": [
+110,
+557,
+629,
+586
+],
+"block": "heading"
+},
+{
+"text": "Crop",
+"box": [
+110,
+637,
+187,
+670
+],
+"block": "table"
+},
+{
+"text": "Packets",
+"box": [
+830,
+636,
+951,
+662
+],
+"block": "table"
+},
+{
+"text": "Fee",
+"box": [
+1260,
+637,
+1315,
+662
+],
+"block": "table"
+},
+{
+"text": "Climbing beans",
+"box": [
+110,
+698,
+361,
+732
+],
+"block": "table"
+},
+{
+"text": "14",
+"box": [
+830,
+699,
+868,
+724
+],
+"block": "table"
+},
+{
+"text": "1.40",
+"box": [
+1260,
+699,
+1326,
+724
+],
+"block": "table"
+},
+{
+"text": "Red kale",
+"box": [
+110,
+760,
+248,
+786
+],
+"block": "table"
+},
+{
+"text": "6",
+"box": [
+830,
+761,
+849,
+786
+],
+"block": "table"
+},
+{
+"text": "0.60",
+"box": [
+1260,
+761,
+1326,
+786
+],
+"block": "table"
+},
+{
+"text": "Leeks",
+"box": [
+110,
+822,
+203,
+848
+],
+"block": "table"
+},
+{
+"text": "4",
+"box": [
+830,
+823,
+849,
+848
+],
+"block": "table"
+},
+{
+"text": "0.40",
+"box": [
+1260,
+823,
+1326,
+848
+],
+"block": "table"
+},
+{
+"text": "Beetroot",
+"box": [
+110,
+885,
+248,
+910
+],
+"block": "table"
+},
+{
+"text": "3",
+"box": [
+830,
+885,
+849,
+910
+],
+"block": "table"
+},
+{
+"text": "0.30",
+"box": [
+1260,
+885,
+1326,
+910
+],
+"block": "table"
+},
+{
+"text": "Total",
+"box": [
+110,
+946,
+192,
+972
+],
+"block": "table"
+},
+{
+"text": "27",
+"box": [
+830,
+947,
+868,
+972
+],
+"block": "table"
+},
+{
+"text": "2.70",
+"box": [
+1260,
+947,
+1326,
+972
+],
+"block": "table"
+},
+{
+"text": "* Counted on 3 September by two volunteers.",
+"box": [
+110,
+1047,
+669,
+1073
+],
+"block": "footnote"
+}
+]
+}

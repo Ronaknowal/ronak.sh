@@ -1,0 +1,63 @@
+39a40,46
+> def keep(write, file):
+>     """Write under another name, then rename: a job stopped halfway leaves no broken file."""
+>     part = file.with_name("part-" + file.name)
+>     write(part)
+>     part.replace(file)
+> 
+> 
+43c50,51
+<         np.savez(file, **make_set("test", 60, 4, 301))
+---
+>         d = make_set("test", 60, 4, 301)
+>         keep(lambda f: np.savez(f, **d), file)
+63c71,72
+<                     torch.save(train(t["x"], t["y"], seed, POLICIES[name]).state_dict(), file)
+---
+>                     net = train(t["x"], t["y"], seed, POLICIES[name])
+>                     keep(lambda f: torch.save(net.state_dict(), f), file)
+69c78
+<                 torch.save(top.state_dict(), file)
+---
+>                 keep(lambda f: torch.save(top.state_dict(), f), file)
+72c81,87
+<     clip, d, v, out = clip or encoder(), test_set(), load("validation"), {}
+---
+>     clip, d, v, so_far = clip or encoder(), test_set(), load("validation"), WORK / "scores-so-far.npz"
+>     out = dict(np.load(so_far)) if so_far.exists() else {}
+> 
+>     def note(key, s):
+>         out[key] = s.astype("float32")
+>         keep(lambda f: np.savez(f, **out), so_far)
+> 
+83c98
+<         out[f"{data}|0|probe|validation"] = probes[data].decision_function(load_features("validation"))
+---
+>         note(f"{data}|0|probe|validation", probes[data].decision_function(load_features("validation")))
+85c100
+<         out["|".join(map(str, key)) + "|validation"] = scores(net, v["x"])
+---
+>         note("|".join(map(str, key)) + "|validation", scores(net, v["x"]))
+86a102,103
+>         if all(f"{data}|{seed}|fine-tuned|{c}" in out for data in "AB" for seed in SEEDS):      # scored by a job that was stopped
+>             continue
+89c106
+<             out["|".join(map(str, key)) + f"|{c}"] = scores(net, x)
+---
+>             note("|".join(map(str, key)) + f"|{c}", scores(net, x))
+91c108
+<         np.save(WORK / f"test-{c.replace(' ', '-')}-features.npy", f.astype("float32"))
+---
+>         keep(lambda name: np.save(name, f.astype("float32")), WORK / f"test-{c.replace(' ', '-')}-features.npy")
+93c110
+<             out[f"{data}|0|probe|{c}"] = probes[data].decision_function(f)
+---
+>             note(f"{data}|0|probe|{c}", probes[data].decision_function(f))
+101c118
+<             out["|".join(map(str, key)) + f"|{c}"] = np.concatenate(p)
+---
+>             note("|".join(map(str, key)) + f"|{c}", np.concatenate(p))
+103c120
+<     np.savez_compressed(WORK / "final.npz", **{k: s.astype("float32") for k, s in out.items()})
+---
+>     keep(lambda f: np.savez_compressed(f, **out), WORK / "final.npz")

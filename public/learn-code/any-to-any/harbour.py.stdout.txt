@@ -1,0 +1,19 @@
+192 notices, 96 different meanings in words: 7.58 bits against 6.58
+reader: 0 wrong in 1920 rounds; 576 horn calls, each with one meaning
+codes per form, mean: words 7, board 48, horn 14.5
+share of all codes, equal numbers of each: 10.1%, 69.1%, 20.9%
+training: 30 triples, 120 notices; gates [7, 7, 8, 8], states [10, 10, 10], ships [7, 7, 8, 8]
+of these with direct pairs: 8 triples, 32 notices; gates [2, 2, 2, 2], states [3, 3, 2], ships [2, 2, 2, 2]
+checking: 6 triples, 24 notices; gates [2, 2, 1, 1], states [2, 2, 2], ships [2, 2, 1, 1]
+test: 12 triples, 48 notices; gates [3, 3, 3, 3], states [4, 4, 4], ships [3, 3, 3, 3]
+
+north gate, open, two ships, water level 3
+words: water high two ships north gate open
+horn:  0 2 - 0 1 2 - 3 - 3 - 4 4 4
+board:
+  . o o . . . . .
+  . o o . . . . .
+  . . . . . . . .
+  . . . . . . . ~
+  . . o . . o . ~
+  . . . . . . . ~

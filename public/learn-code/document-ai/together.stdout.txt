@@ -1,0 +1,20 @@
+the lesson's invoice
+  one by one     122.50 12.25 180.00
+  bonus 0        122.50 12.25 180.00   score -0.926 
+  bonus 0.1      122.50 12.25 180.00   score -0.926 
+  bonus 0.25     122.50 12.25 180.00   score -0.926 
+  bonus 0.5      122.50 12.25 134.75   score -0.745  adds up
+  bonus 1        122.50 12.25 134.75   score -0.245  adds up
+  bonus 2        122.50 12.25 134.75   score 0.755  adds up
+  bonus 4        122.50 12.25 134.75   score 2.755  adds up
+  bonus 8        122.50 12.25 134.75   score 6.755  adds up
+with a delivery charge of 6.00
+  one by one     80.00 8.00 94.00
+  bonus 0        80.00 8.00 94.00   score -0.734 
+  bonus 0.1      80.00 8.00 94.00   score -0.734 
+  bonus 0.25     80.00 8.00 94.00   score -0.734 
+  bonus 0.5      80.00 8.00 94.00   score -0.734 
+  bonus 1        80.00 8.00 94.00   score -0.734 
+  bonus 2        80.00 8.00 94.00   score -0.734 
+  bonus 4        80.00 8.00 94.00   score -0.734 
+  bonus 8        94.00 30.00 124.00   score 2.596  adds up

@@ -1,0 +1,10 @@
+margin 0: cells that change: 12 13 14 15 16 17 18 19
+margin 3: cells that change: 15 16
+margin 4: cells that change: none
+
+40 pictures of 384 x 384, cut into nine tiles of 128 x 128
+whole picture  pixels that differ from the whole picture's answer 0.0000   mean IoU within 8 pixels of a seam 0.845, elsewhere 0.836
+margin 0       pixels that differ from the whole picture's answer 0.0069   mean IoU within 8 pixels of a seam 0.722, elsewhere 0.832
+margin 16      pixels that differ from the whole picture's answer 0.0010   mean IoU within 8 pixels of a seam 0.843, elsewhere 0.837
+margin 32      pixels that differ from the whole picture's answer 0.0003   mean IoU within 8 pixels of a seam 0.847, elsewhere 0.837
+margin 64      pixels that differ from the whole picture's answer 0.0000   mean IoU within 8 pixels of a seam 0.845, elsewhere 0.836

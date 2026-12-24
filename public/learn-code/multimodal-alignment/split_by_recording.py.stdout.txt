@@ -1,0 +1,19 @@
+share of right answers, 20 draws   mean    lowest to highest
+room and useful reading
+  split by window                  0.769   0.700 to 0.803
+    commonest answer               0.494   0.453 to 0.543
+  split by recording               0.548   0.377 to 0.717
+    commonest answer               0.408   0.247 to 0.523
+  gap                              0.221   0.050 to 0.413   above zero in 20 of 20
+useful reading only
+  split by window                  0.595   0.537 to 0.643
+    commonest answer               0.494   0.453 to 0.543
+  split by recording               0.587   0.540 to 0.647
+    commonest answer               0.408   0.247 to 0.523
+  gap                              0.008   -0.030 to 0.063   above zero in 12 of 20
+room not tied to the answer
+  split by window                  0.597   0.540 to 0.667
+    commonest answer               0.493   0.443 to 0.540
+  split by recording               0.605   0.510 to 0.653
+    commonest answer               0.503   0.430 to 0.557
+  gap                              -0.008   -0.057 to 0.083   above zero in 6 of 20

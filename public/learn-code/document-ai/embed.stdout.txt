@@ -1,0 +1,17 @@
+134.75 in pixels [1059, 714, 1150, 733]  scaled [854, 407, 927, 417]
+  word  (1, 0, 2)
+  place (0, 1, 0)
+  x1    (1, 1, 0)
+  y1    (0, 2, 1)
+  x2    (0, -1, 1)
+  y2    (1, 0, 0)
+  sum    (3, 3, 4) 
+
+totals block where it is
+  134.75 at [854, 407, 927, 417]   from Total: +299 across, +0 down
+   45.25 at [867, 432, 927, 442]   from Total: +312 across, +25 down
+  180.00 at [854, 457, 927, 468]   from Total: +299 across, +51 down
+totals block moved 600 left and 300 down
+  134.75 at [370, 578, 443, 588]   from Total: +299 across, +0 down
+   45.25 at [383, 603, 443, 614]   from Total: +312 across, +26 down
+  180.00 at [370, 628, 443, 639]   from Total: +299 across, +51 down

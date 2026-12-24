@@ -1,0 +1,36 @@
+three toy pairs, t(y | x) in exact fractions
+  round 1: t(the|la) = 1/2  t(house|la) = 1/4  t(flower|la) = 1/4
+  round 2: t(the|la) = 7/11  t(house|la) = 2/11  t(flower|la) = 2/11
+  round 3: t(the|la) = 29435/39357  t(house|la) = 4756/39357  t(flower|la) = 574/4373
+  round 20: t(the|la) = 1.0000
+  first pair alone, round 50: t(the|la) = 1/2, t(house|la) = 1/2
+
+56 written pairs, English given Spanish, 10 rounds
+  foto      photo 0.96, the 0.04, folder 0.00
+  carpeta   folder 0.99, the 0.01, in 0.00
+  borrar    delete 0.99, photos 0.00, the 0.00
+  archivos  files 1.00, copy 0.00, the 0.00
+  posible   cannot 0.99, the 0.01, photo 0.00
+Spanish given English
+  cannot    posible 0.35, no 0.34, es 0.31
+links, English word <- Spanish word: cannot <- posible, open <- abrir, the <- <null>, folder <- carpeta
+links, Spanish word <- English word: no <- cannot, es <- cannot, posible <- cannot, abrir <- open, la <- <null>, carpeta <- folder
+
+lowest scores, each pair judged by a table learned from the other pairs
+  -13.21  ¡Listo! | Your photos are ready   
+  -10.18  Borrar todo | Delete the photos older than one year   (planted: translation cut short)
+   -7.56  Usar letras azules | Use blue letters   
+   -6.83  Girar la foto | Close the folder   (planted: wrong partner)
+   -6.74  Guardar los cambios antes de cerrar | Save the changes before closing   
+21,515 usable messages in 16,989 near-duplicate groups
+
+20,355 Blender pairs, English given Spanish, 8 rounds, 77 s
+  hueso     bone 0.96, bones 0.03, posebone 0.00, color 0.00
+  malla     mesh 1.00, the 0.00, a 0.00, to 0.00
+  curva     curve 0.87, spline 0.12, curves 0.01, point 0.00
+  archivo   file 0.99, archive 0.00, filename 0.00, saved 0.00
+  posible   cannot 0.48, unable 0.16, be 0.14, can 0.11
+  la        the 0.81, of 0.07, to 0.04, ' 0.03
+Spanish given English
+  cannot    no 0.38, posible 0.32, es 0.30, puede 0.00
+600 held-out pairs: a true pair outscores a pair shifted by one row 99.8 times in 100

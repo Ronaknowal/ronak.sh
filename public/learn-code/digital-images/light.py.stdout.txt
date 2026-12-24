@@ -1,0 +1,20 @@
+code  64 holds 0.051 of full light
+code 128 holds 0.216 of full light
+code 192 holds 0.527 of full light
+code 255 holds 1.000 of full light
+half of full light is code 187.5
+codes below 18% light: sRGB 118 of 256, evenly spaced light 46
+
+fine black and white check, averaged
+average of the codes: 127.5    average of the light: code 187.5
+
+coffee photograph shrunk by q: codes averaged against light averaged, difference in codes
+q =  4: mean 1.3   largest 59
+q =  8: mean 2.4   largest 59
+q = 20: mean 5.1   largest 54
+
+                     luma Y' (from codes)   luminance Y (from light)   Y as a code
+full red                   76.2                     0.213             127.1
+full green                149.7                     0.715             219.9
+full blue                  29.1                     0.072              76.0
+saucer pixel               78.7                     0.105              91.1

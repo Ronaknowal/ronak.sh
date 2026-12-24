@@ -1,0 +1,95 @@
+Vowels of six that a sample holds
+   1 s: 3.4 on average, all six in 1% of samples
+   3 s: 5.4 on average, all six in 55% of samples
+  10 s: 6.0 on average, all six in 100% of samples
+  60 s: 6.0 on average, all six in 100% of samples
+
+Distance to the true table, dB [95% interval over voices]
+  average voice 3.46 [3.16, 3.79]
+  shift        1 s 3.15 [2.95, 3.38]  3 s 2.93 [2.78, 3.09]  10 s 2.79 [2.66, 2.95]  60 s 2.70 [2.58, 2.84]  settings [[0.3, 0, 0.5], [0.3, 0, 0.25], [0.1, 1, 0], [0.3, 1, 0]]
+  vector       1 s 2.32 [2.19, 2.47]  3 s 2.08 [1.97, 2.21]  10 s 1.92 [1.81, 2.06]  60 s 1.95 [1.78, 2.14]  settings [[128, 0.1], [128, 0.01], [128, 0.01], [128, 0.01]]
+  conditional  1 s 1.93 [1.85, 2.02]  3 s 1.68 [1.60, 1.77]  10 s 1.45 [1.36, 1.53]  60 s 1.42 [1.30, 1.55]  settings [[0.1, 1], [0.1, 1], [0.1, 1], [0.2, 2]]
+  pieces       1 s 2.08 [1.99, 2.19]  3 s 1.91 [1.83, 2.00]  10 s 1.63 [1.56, 1.70]  60 s 1.46 [1.34, 1.59]  settings [[4, 1], [4, 1], [2, 1], [1, 0.5]]
+  whole        1 s 2.98 [2.78, 3.20]  3 s 2.39 [2.27, 2.53]  10 s 1.72 [1.65, 1.80]  60 s 1.46 [1.33, 1.59]  settings [[0.2, 3], [0.05, 30], [0.05, 100], [0.2, 300]]
+  nearest      1 s 2.86 [2.70, 3.04]  3 s 2.48 [2.36, 2.63]  10 s 2.21 [2.11, 2.36]  60 s 2.09 [1.98, 2.24]  settings [[32], [16], [8], [8]]
+
+Paired differences in distance, dB
+  (a) pieces - vector at 3 s: -0.17 [-0.23, -0.12]; below 0 for 50 of 60 voices
+  (b) whole - conditional at 1 s: 1.04 [0.87, 1.23]; below 0 for 0 of 60 voices
+  (b) whole - conditional at 3 s: 0.70 [0.61, 0.80]; below 0 for 0 of 60 voices
+  (b) whole - conditional at 10 s: 0.27 [0.25, 0.30]; below 0 for 1 of 60 voices
+  (b) whole - conditional at 60 s: 0.04 [0.03, 0.05]; below 0 for 4 of 60 voices
+  (c) vector - shift at 1 s: -0.83 [-0.97, -0.70]; below 0 for 60 of 60 voices
+  (c) vector - shift at 3 s: -0.85 [-0.95, -0.75]; below 0 for 60 of 60 voices
+  (c) vector - shift at 10 s: -0.87 [-0.95, -0.79]; below 0 for 60 of 60 voices
+  (c) vector - shift at 60 s: -0.75 [-0.87, -0.60]; below 0 for 59 of 60 voices
+      whole - vector at 1 s: 0.66 [0.53, 0.80]; below 0 for 4 of 60 voices
+      whole - vector at 3 s: 0.31 [0.24, 0.38]; below 0 for 8 of 60 voices
+      whole - vector at 10 s: -0.20 [-0.33, -0.10]; below 0 for 42 of 60 voices
+      whole - vector at 60 s: -0.49 [-0.62, -0.38]; below 0 for 60 of 60 voices
+      nearest - shift at 1 s: -0.29 [-0.43, -0.16]; below 0 for 35 of 60 voices
+      nearest - shift at 3 s: -0.45 [-0.57, -0.33]; below 0 for 52 of 60 voices
+      nearest - shift at 10 s: -0.58 [-0.67, -0.49]; below 0 for 59 of 60 voices
+      nearest - shift at 60 s: -0.61 [-0.71, -0.51]; below 0 for 59 of 60 voices
+      conditional - pieces at 1 s: -0.15 [-0.21, -0.10]; below 0 for 46 of 60 voices
+      conditional - pieces at 3 s: -0.22 [-0.28, -0.17]; below 0 for 51 of 60 voices
+      conditional - pieces at 10 s: -0.19 [-0.21, -0.16]; below 0 for 60 of 60 voices
+      conditional - pieces at 60 s: -0.04 [-0.05, -0.03]; below 0 for 55 of 60 voices
+      vector - average at 1 s: -1.14 [-1.40, -0.91]; below 0 for 57 of 60 voices
+      vector - average at 3 s: -1.38 [-1.65, -1.13]; below 0 for 59 of 60 voices
+      vector - average at 10 s: -1.54 [-1.81, -1.29]; below 0 for 59 of 60 voices
+      vector - average at 60 s: -1.51 [-1.80, -1.21]; below 0 for 59 of 60 voices
+      shift - average at 1 s: -0.31 [-0.45, -0.18]; below 0 for 37 of 60 voices
+      shift - average at 3 s: -0.53 [-0.72, -0.35]; below 0 for 46 of 60 voices
+      shift - average at 10 s: -0.67 [-0.89, -0.47]; below 0 for 45 of 60 voices
+      shift - average at 60 s: -0.76 [-0.99, -0.55]; below 0 for 50 of 60 voices
+
+Samples of 3 s, measured on the finished sound
+  way              voice score          wrong sounds %       floor %  formant miss %
+  average-0        0.90 [0.88, 0.91]  0.4 [0.2, 0.5]          72   10.9 [10.1, 11.7]
+  averagepitch-3   0.90 [0.88, 0.91]  0.6 [0.4, 0.7]          72   11.7 [11.0, 12.6]
+  shift-3          0.90 [0.89, 0.92]  1.3 [0.9, 1.8]          72   10.7 [10.1, 11.2]
+  vector-3         0.93 [0.91, 0.94]  1.7 [1.0, 2.5]          72   9.5 [9.1, 10.0]
+  conditional-3    0.93 [0.91, 0.94]  2.4 [1.7, 3.3]          72   8.8 [8.3, 9.2]
+  pieces-3         0.93 [0.91, 0.94]  1.8 [1.2, 2.6]          72   9.0 [8.6, 9.5]
+  whole-3          0.93 [0.91, 0.94]  2.1 [1.4, 2.9]          72   9.3 [8.8, 9.7]
+  nearest-3        0.92 [0.91, 0.93]  1.6 [1.2, 2.0]          72   10.2 [9.7, 10.7]
+  true-0           0.95 [0.94, 0.96]  1.9 [1.0, 3.1]          72   7.4 [7.0, 7.9]
+  itself-0         0.97 [0.97, 0.97]  2.7 [1.7, 4.0]          72   7.2 [6.8, 7.7]
+  voice score at 1 s: shift 0.90  vector 0.92  conditional 0.93  pieces 0.92  whole 0.91 | wrong %: 1.0 1.7 1.8 1.5 1.3
+  voice score at 3 s: shift 0.90  vector 0.93  conditional 0.93  pieces 0.93  whole 0.93 | wrong %: 1.3 1.7 2.4 1.8 2.1
+  voice score at 10 s: shift 0.91  vector 0.93  conditional 0.93  pieces 0.93  whole 0.93 | wrong %: 1.0 1.8 2.1 2.0 2.3
+  voice score at 60 s: shift 0.91  vector 0.93  conditional 0.93  pieces 0.93  whole 0.93 | wrong %: 2.2 2.5 3.1 3.3 3.4
+  conditional - vector at 3 s: score 0.00 [0.00, 0.01], wrong sounds % 0.7 [0.3, 1.1]
+  pieces - vector at 3 s: score -0.00 [-0.00, 0.00], wrong sounds % 0.2 [-0.1, 0.5]
+  vector - shift at 3 s: score 0.02 [0.02, 0.03], wrong sounds % 0.4 [-0.1, 0.9]
+  miss of the usual pitch, 3 s: 2.1 semitones (median)
+
+The room: samples through eight microphones, means [95% interval over voices]
+  sample, way        distance dB            same sample, clean   score to sample      score to clean clips
+   3 s vector       9.01 [8.85, 9.17]   2.04             0.12 [0.07, 0.17]   0.82 [0.81, 0.83]
+   3 s rooms        2.20 [2.09, 2.33]   not run          0.08 [0.03, 0.12]   0.88 [0.86, 0.90]
+   3 s conditional  6.79 [6.57, 7.01]   1.67             0.11 [0.07, 0.16]   0.82 [0.80, 0.84]
+   3 s pieces       7.98 [7.58, 8.35]   1.90             0.04 [-0.01, 0.08]   0.80 [0.78, 0.82]
+  10 s vector       15.78 [15.57, 15.97]   1.91             0.18 [0.14, 0.23]   0.54 [0.52, 0.56]
+  10 s rooms        2.11 [1.97, 2.31]   not run          0.06 [0.02, 0.11]   0.88 [0.86, 0.90]
+  10 s conditional  10.72 [10.46, 10.96]   1.44             0.16 [0.12, 0.20]   0.67 [0.64, 0.69]
+  10 s pieces       13.49 [13.16, 13.79]   1.62             0.15 [0.12, 0.19]   0.53 [0.50, 0.56]
+  vector - rooms at 3 s: score to sample 0.04 [0.02, 0.06]  score to clean clips -0.06 [-0.08, -0.05]
+
+One change on the true table: voice score
+  none    0.95 [0.94, 0.96]
+  speed   0.95 [0.94, 0.96]
+  accent  0.94 [0.93, 0.95]
+  pitch   0.95 [0.93, 0.96]
+  room    0.33 [0.28, 0.39]
+  other   0.86 [0.85, 0.88]
+
+The door, threshold 0.730 (1% of ordinary others on development voices)
+  owner, the texts of the copies, let in 0.783 [0.708, 0.850] (188 of 240); never for 2 voices
+  owner, clips of 6 s, let in 0.702 [0.626, 0.774] (295 of 420)
+  ordinary others let in 0.0073 [0.0034, 0.0126] (182 of 24780)
+  copies from 3 s let in 0.091 [0.051, 0.134] (87 of 960); never for 38 voices, always for 0
+    owner minus copies 0.693 [0.624, 0.756]
+  copies from 10 s let in 0.152 [0.098, 0.209] (146 of 960); never for 30 voices, always for 0
+    owner minus copies 0.631 [0.561, 0.700]

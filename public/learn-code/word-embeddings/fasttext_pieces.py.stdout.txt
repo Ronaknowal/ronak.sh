@@ -1,0 +1,19 @@
+trained 26,483 words in 422 s
+hidden set 0: pieces        0.635
+hidden set 0: average word  0.507
+hidden set 0: random word   0.501
+hidden set 0: pieces beat the average word for 82% of the words
+trained 26,483 words in 589 s
+hidden set 1: pieces        0.647
+hidden set 1: average word  0.507
+hidden set 1: random word   0.500
+hidden set 1: pieces beat the average word for 87% of the words
+trained 26,483 words in 438 s
+hidden set 2: pieces        0.644
+hidden set 2: average word  0.511
+hidden set 2: random word   0.499
+hidden set 2: pieces beat the average word for 86% of the words
+trained 26,783 words in 515 s
+hidden set 0: trained       0.798
+hidden set 1: trained       0.804
+hidden set 2: trained       0.799

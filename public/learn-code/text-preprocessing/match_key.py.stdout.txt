@@ -1,0 +1,11 @@
+'Café Zoë'           -> (0, 8) 'CAFÉ ZOË'
+'hauptstrasse'         -> (18, 29) 'Hauptstraße'
+'Cafe'                 -> None no match
+
+lower() on ß: straße   casefold() on ß: strasse
+folding can undo NFC: False
+Turkish: 'DIŞ'.casefold() = diş  but a Turkish reader expects dış
+
+paypal ['LATIN'] 
+pаypal ['CYRILLIC', 'LATIN'] mixed scripts
+Zoë ['LATIN'] 

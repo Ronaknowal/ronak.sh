@@ -1,0 +1,5 @@
+validation, 2469 distinct summaries, MRR@10 with the shared label
+BM25: best k1 0.6, b 1.0: 0.4201; usual 1.2 and 0.75: 0.4185; worst of 42: 0.3813
+random  rate 2e-05: 0.3892  rate 5e-05: 0.3928  chosen 5e-05
+bm25    rate 2e-05: 0.3793  rate 5e-05: 0.3804  chosen 5e-05
+mined   rate 2e-05: 0.4025  rate 5e-05: 0.4114  chosen 5e-05

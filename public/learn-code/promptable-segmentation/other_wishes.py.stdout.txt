@@ -1,0 +1,11 @@
+wanted, 1 mask         coffee: equal  70% whole    foam: equal  70% whole
+best perfect outline           0.753         0.852         0.592         0.815
+blind disc                     0.441         0.474         0.387         0.535
+grown region                   0.720         0.649         0.448         0.280
+one, mean of 3                 0.709         0.695         0.519         0.504
+three, mean of 3               0.737         0.822         0.538         0.740
+
+share of clicks after which `three` hands over a mask closest to the whole cup
+run 1: coffee 0.966, foam 0.848
+run 2: coffee 0.975, foam 0.794
+run 3: coffee 0.986, foam 0.830

@@ -1,0 +1,39 @@
+25 clips of each kind, hidden frames per 'hide' clip: 4.0
+
+IoU while the cup is visible           slide    turn    hide    twin
+copy the first mask                    0.047   0.046   0.067   0.047
+cut-out                                0.936   0.709   0.518   0.932
+first                                  0.936   0.758   0.750   0.587
+last                                   0.847   0.799   0.667   0.785
+first + last 6                         0.917   0.811   0.751   0.882
+the same, no position                  0.921   0.819   0.719   0.177
+
+IoU in the last three frames           slide    turn    hide    twin
+copy the first mask                    0.000   0.000   0.000   0.000
+cut-out                                0.939   0.434   0.744   0.936
+first                                  0.938   0.619   0.875   0.414
+last                                   0.771   0.702   0.725   0.642
+first + last 6                         0.910   0.727   0.904   0.882
+the same, no position                  0.914   0.755   0.901   0.141
+
+hidden frames answered with nothing    slide    turn    hide    twin
+copy the first mask                        -       -   0.000       -
+cut-out                                    -       -   0.550       -
+first                                      -       -   1.000       -
+last                                       -       -   1.000       -
+first + last 6                             -       -   1.000       -
+the same, no position                      -       -   1.000       -
+
+difference in IoU while visible, 95% interval from drawing the clips again
+first + last 6 minus first, slide  -0.019 [-0.022, -0.016]
+first + last 6 minus first, turn   +0.053 [+0.014, +0.100]
+first + last 6 minus first, hide   +0.001 [-0.021, +0.026]
+first + last 6 minus first, twin   +0.295 [+0.277, +0.310]
+first + last 6 minus last, slide  +0.071 [+0.050, +0.093]
+first + last 6 minus last, turn   +0.012 [-0.006, +0.032]
+first + last 6 minus last, hide   +0.084 [+0.046, +0.128]
+first + last 6 minus last, twin   +0.096 [+0.064, +0.122]
+first + last 6 minus cut-out, slide  -0.018 [-0.023, -0.014]
+first + last 6 minus cut-out, turn   +0.102 [+0.041, +0.163]
+first + last 6 minus cut-out, hide   +0.234 [+0.187, +0.286]
+first + last 6 minus cut-out, twin   -0.051 [-0.066, -0.036]

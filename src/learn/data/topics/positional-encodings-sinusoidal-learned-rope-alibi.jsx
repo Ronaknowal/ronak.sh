@@ -123,6 +123,8 @@ export default {
 
 <Prose>{"Slow pairs appear constant at three decimal places even when their exact values differ. Conversely, the fastest hand turns nearly half a revolution from position 0 to 3. Adjacent positions need not look similar in every pair."}</Prose>
 
+<Prose>The same idea helps networks that read a place in a room instead of a place in a sentence. <a href="/learn/topic/3d-vision-nerf-3d-gaussian-splatting#6-the-network-and-why-it-blurs">3D Vision (NeRF &amp; 3D Gaussian Splatting)</a> shows how a network without such waves loses the sharp edges.</Prose>
+
 <Prose>{"The width sets every frequency, not only how many numbers are stored. At width 32, pair 1 turns "}<InlineMath>{"10000^{-1/16}\\approx0.562"}</InlineMath>{" radians per position instead of 0.1. What does such a code look like across many positions? Below, position runs left to right. The waves are the sines of four pairs. The map under them holds all 32 stored numbers: warm is positive, blue is negative, and the white column is one position."}</Prose>
 
 <CodeMapLab />

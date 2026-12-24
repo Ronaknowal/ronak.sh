@@ -1,0 +1,28 @@
+validation F, path, w = {5: 0.856, 20: 0.833, 50: 0.811, 100: 0.776, 300: 0.709}
+validation F, grid, period within {0.01: 0.64, 0.02: 0.655, 0.04: 0.661}
+chosen: w = 5, period within 0.04
+
+mean score          path  grid  click      path minus grid, 95% interval     path ahead / level / behind
+F, steady    (100)  0.890 0.897 0.332      -0.006  [-0.008, -0.005]           0 / 61 / 39
+   longest run      0.683 0.690 0.069
+   any level        0.964 0.996 0.099
+F, moving    ( 80)  0.796 0.400 0.392      +0.396  [+0.373, +0.418]           80 / 0 / 0
+   longest run      0.268 0.117 0.110
+   any level        0.616 0.230 0.172
+F, slowing   ( 40)  0.794 0.384 0.406      +0.411  [+0.381, +0.441]           40 / 0 / 0
+   longest run      0.395 0.150 0.151
+   any level        0.979 0.315 0.241
+F, swinging  ( 40)  0.797 0.416 0.378      +0.381  [+0.348, +0.413]           40 / 0 / 0
+   longest run      0.142 0.084 0.070
+   any level        0.252 0.144 0.102
+F, uneven    ( 40)  0.806 0.474 0.363      +0.333  [+0.277, +0.387]           34 / 2 / 4
+   longest run      0.225 0.052 0.031
+   any level        0.237 0.064 0.058
+
+steady pieces: found tempo / true tempo, within 4%
+  with the preference   60.0 to  86.5 (28): right 3  half 0  double 25  other 0
+  with the preference   86.5 to 124.8 (37): right 37  half 0  double 0  other 0
+  with the preference  124.8 to 180.1 (35): right 29  half 6  double 0  other 0
+  without               60.0 to  86.5 (28): right 20  half 4  double 4  other 0
+  without               86.5 to 124.8 (37): right 15  half 19  double 2  other 1
+  without              124.8 to 180.1 (35): right 8  half 14  double 0  other 13

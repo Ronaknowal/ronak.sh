@@ -1,0 +1,12 @@
+device: cpu
+cat photo, nine candidates: this file 0.9908, library 0.9908 for 'a cat'
+
+digits: 36 settings compared on 1000 rows
+  0.389  light on dark, numerals, average of all eight
+  0.366  light on dark, numerals, a photo of the number: "{}"
+  0.341  dark on light, numerals, a photo of the number: "{}"
+  0.329  light on dark, numerals, a handwritten digit {}
+  0.105  dark on light, words, the number {} written by hand
+  0.104  light on dark, words, a photo of the number {}
+the first of them, once, on the 797 test rows: 0.405 (standard error 0.017)
+guessing: 0.100

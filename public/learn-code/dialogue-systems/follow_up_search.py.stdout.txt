@@ -1,0 +1,19 @@
+ONE RESTAURANT DISCUSSED: restaurants (of 4) for which the first result is the right fact
+  last turn only                      1 0 1 1 1 1 1 1   all four right: 0 of 8 wordings; right kind 28/32
+  whole history                       0 0 3 3 0 0 1 4   all four right: 1 of 8 wordings; right kind 11/32
+  name from the state                 4 3 3 4 3 4 3 3   all four right: 3 of 8 wordings; right kind 27/32
+  last turn, that restaurant's facts  3 3 1 4 2 4 4 4   all four right: 4 of 8 wordings; right kind 25/32
+AFTER A SWITCH: restaurants (of 4) for which the first result is the right fact
+  last turn only                      1 0 1 1 1 1   all four right: 0 of 6 wordings; right kind 20/24
+  whole history                       0 0 0 0 0 0   all four right: 0 of 6 wordings; right kind 8/24
+  name from the state                 4 3 3 4 3 4   all four right: 3 of 6 wordings; right kind 21/24
+  last turn, that restaurant's facts  3 3 1 4 2 4   all four right: 2 of 6 wordings; right kind 17/24
+wordings, in order:
+  1 Is it step-free?
+  2 Could my gran get in with her wheelchair?
+  3 What happens if we're running late?
+  4 Can I bring the dog?
+  5 One of us is coeliac. Will that be a problem?
+  6 Where do we leave the car?
+  7 And if we have to call it off?
+  8 How long will they keep it for us?

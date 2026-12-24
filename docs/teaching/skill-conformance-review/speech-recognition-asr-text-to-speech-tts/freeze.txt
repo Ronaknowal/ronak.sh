@@ -1,0 +1,11 @@
+Frozen 2026-12-24 08:23 +0530, before any score on the test part of the nine sounds and before any score of experiment 3.
+Seen before: giveaway checks (development part), speed test (seed 900, time only), place counts per spelling, a dry run of all programs on tiny parts with seeds 900, 901, 902.
+da4c57fba3b29520bc2d3909a242f3957a443c17231409514dbdd3cb61861dde *public/learn-code/speech-text/nine_sounds.py
+1eb3b37cdce956e40badbc4918ecd5c2e07ae2d90a159eb5e1767aa025d3bc51 *public/learn-code/speech-text/scoring.py
+9dacc1a85ace6f459bad0d4e7500e17df3318196864a8f0f99aad2ce9040818a *public/learn-code/speech-text/giveaways.py
+3946a9a7357106232182b309b97ebbd8eda0a316d75f7c876e751ff900914aaa *public/learn-code/speech-text/window_rule.py
+f26e32e46b6d514ff6179aaa326067f987d2e6decf7acadcd524c297fa500786 *public/learn-code/speech-text/train_namers.py
+be59bd67326f96e5f93e3f2ee895601b428d28150354809cc921761b9b4e0ce8 *public/learn-code/speech-text/score_namers.py
+b3b58683a8117eb15e24e9133bc75d3ce1105e182fad29682a3a7787fc839f44 *public/learn-code/speech-text/lengths.py
+591b78530e3fda3863a2f389e8d7f599248589bc3a7042f34b2270962f434b42 *public/learn-code/speech-text/equal_words.py
+22d12e4c7440819d87517c62ef036b8c6c2bb37d1c83e89ba17b2f0c8ce7c1b2  research.md, section 6 (from its heading to the heading of section 7)

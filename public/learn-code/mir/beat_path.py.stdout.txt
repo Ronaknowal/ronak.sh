@@ -1,0 +1,9 @@
+w = 0: beats [ 0  2  4  6  8 10 12], total 17.00
+w = 2: beats [ 0  4  6 12], total 14.32
+w = 6: beats [ 0  4  8 12], total 14.00
+best: [ 5.    0.    0.    3.97  9.    4.38  6.    7.97  9.    8.38  6.95  7.97
+ 14.  ]
+from: [-1 -1 -1  0  0  0  4  4  4  4  4  8  8]
+
+the song: period 62 frames, 33 beats found, 32 true
+found minus true, ms: from -25 to -5

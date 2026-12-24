@@ -1,0 +1,16 @@
+threshold 0.5              [(2, 4), (5, 7), (10, 11), (14, 19)]
+threshold 0.7              [(2, 4), (5, 6), (15, 18)]
+then majority of 3         [(2, 7), (14, 19)]
+then majority of 5         [(3, 6), (14, 19)]
+close gaps 1, drop under 3 [(2, 7), (14, 19)]
+drop under 3, close gaps 1 [(14, 19)]
+close gaps of up to 3      [(2, 19)]
+
+scoring segments {'correct': 7, 'false': 5, 'missed': 2, 'substitutions': 2, 'deletions': 0, 'insertions': 3}
+precision, recall, F1: 0.58 0.78 0.67
+error rate: 0.56
+events {'correct': 2, 'false': 3, 'missed': 1}
+precision, recall, F1: 0.40 0.67 0.50
+
+300 random lists: the matching equals the best of all pairings
+no sound and no detection: undefined undefined undefined | a detection in silence: 0.00 undefined 0.00

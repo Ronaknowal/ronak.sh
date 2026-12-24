@@ -1,0 +1,37 @@
+{
+  "topicId": "multilingual-cross-lingual-nlp-xlm-r-mbert-low-resource-transfer",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/multilingual-cross-lingual-nlp-xlm-r-mbert-low-resource-transfer/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T07:54:40.182430+00:00",
+      "manuscript": "src/learn/data/topics/multilingual-nlp.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/multilingual-nlp-reading-flow/XlFigures.jsx",
+      "files": {
+        "src/learn/data/topics/multilingual-nlp.jsx": "126644993034daab38cb6890c9997daf6f97431ce7b8c201cddb73b411147ab3",
+        "src/learn/components/lesson-labs/multilingual-nlp-reading-flow/XlShared.jsx": "8b03739d2cb5ae6a662863e2ce18a648e33761e6f979627db74fa9a023190c2f",
+        "src/learn/components/lesson-labs/multilingual-nlp-reading-flow/XlFigures.jsx": "f1e58239a58537f571c6a7eebe09543e17d710ffb9bb77a2aa8a69dcd7ffd931",
+        "src/learn/components/lesson-labs/multilingual-nlp-reading-flow/XlLabs.jsx": "04ac79a9c369fac296ffbd03717f348a55d0ed21438588523413170d6c6a25f4",
+        "src/learn/components/lesson-labs/multilingual-nlp-reading-flow/xl-reader.css": "e6f3e92516760f810eed0291c753d8ca167e1ec21f71d948c0cd5d4970eb8071",
+        "src/learn/data/multilingual-nlp-model.js": "446fa805df4683581db6af099dc792f33584cf793c9fd2eb21a9420f4a947509",
+        "src/learn/data/multilingual-nlp-results.js": "91fddcda54907a86da90b0c926952c894c372b3d6d8c8f3572b444f5f3cf52bf",
+        "public/learn-code/multilingual-nlp/README.md": "9eb97f6d013e219e4f09d7c129120f1c105250469fb94336e327d967b10fe5c3",
+        "public/learn-code/multilingual-nlp/answers.npz": "9150295bb280058a9e99a43b3cdeef608a0229c79780f44753da6567f30ce035",
+        "public/learn-code/multilingual-nlp/data-provenance.md": "86e0f117e10844e0936d100637824926067a6aa8a469ef6548f71b738267b4dd",
+        "public/learn-code/multilingual-nlp/known_words-table.txt": "3b22bd0764231c3ec74dc92cf80ddb5a055aa77c554a32917622556e6e09175a",
+        "public/learn-code/multilingual-nlp/known_words.py": "05c2e4d8025406019648d77dc8db963087b0050df10c2a4b25ffa784ffd8d09c",
+        "public/learn-code/multilingual-nlp/library_route.py": "bedc193ec71d37d51394b5323dfdf2db4053e8b323adc0624cdaab9256cf7d75",
+        "public/learn-code/multilingual-nlp/news_twin.py": "7b7126321ca2c7b405859e685ab33c07804915e9c263b7be88103acaab951328",
+        "public/learn-code/multilingual-nlp/overlap.py": "cb5fd27302374c29f776c8e2ef5482d722476f6c839646a6b968739c5a446e3e",
+        "public/learn-code/multilingual-nlp/settings.json": "cff8970ffa11c83ec8933f31536f03244797375d4cf29b9c337a875eb1005849",
+        "public/learn-code/multilingual-nlp/shared_space.py": "0afaef8a8a393b9f70ab8c8460633d623f0f73007182ed8254094263a4969942"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

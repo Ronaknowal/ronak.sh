@@ -71,6 +71,61 @@ export function PipelineFigure() {
   </Figure>;
 }
 
+/* ------------------------------------------------------------ a space-time patch becomes a token */
+
+export function PatchFigure() {
+  return <Figure id="patch">
+    <Canvas label="Three latent frames of 4 by 6 positions, side by side. Heavy lines cut every frame into 2 rows and 3 columns of patches, each 2 by 2 positions in one frame. Below them is the list of 18 tokens, six for each frame. The patch in frame 2, row 2, column 2 is filled, and an arrow leads to its token, number 11 in the list." height={E => { const c = Math.min(14, (E - 42) / 18); return 4 * c + 98; }} max={320}>
+      {E => { const c = Math.min(14, (E - 42) / 18), w = 6 * c, gap = 10, x0 = (E - 3 * w - 2 * gap - 14) / 2 + 14, y0 = 28, low = y0 + 4 * c, list = low + 26;
+        const at = f => x0 + f * (w + gap);
+        return <g>
+          {[0, 1, 2].map(f => <g key={f}>
+            <T x={at(f) + w / 2} y={11} c={ink.computed}>{`frame ${f + 1}`}</T>
+            {[0, 1, 2].map(q => <T key={q} x={at(f) + (2 * q + 1) * c} y={24} c={ink.muted}>{String(q + 1)}</T>)}
+            {f === 1 && <R x={at(1) + 2 * c} y={y0 + 2 * c} w={2 * c} h={2 * c} r={0} sw={0} c="none" fill={ink.computed} />}
+            {Array.from({ length: 24 }, (_, i) => <R key={i} x={at(f) + (i % 6) * c} y={y0 + Math.floor(i / 6) * c} w={c} h={c} r={0} sw={0.8} c="#6e675c" />)}
+            {Array.from({ length: 6 }, (_, i) => <R key={i} x={at(f) + (i % 3) * 2 * c} y={y0 + Math.floor(i / 3) * 2 * c} w={2 * c} h={2 * c} r={0} sw={1.7} c={ink.computed} />)}
+            {Array.from({ length: 6 }, (_, i) => <R key={i} x={at(f) + i * c + 0.8} y={list} w={c - 1.6} h={24} r={0.5} sw={1.1} c={ink.computed} fill={f === 1 && i === 4 ? ink.computed : ink.fill} />)}
+          </g>)}
+          {[0, 1].map(r => <T key={r} x={x0 - 5} y={y0 + (2 * r + 1) * c + 3.6} a="end" c={ink.muted}>{String(r + 1)}</T>)}
+          <R x={at(1) + 2 * c} y={y0 + 2 * c} w={2 * c} h={2 * c} r={0} sw={3} c={ink.probe} />
+          <R x={at(1) + 4 * c + 0.8} y={list} w={c - 1.6} h={24} r={0.5} sw={2.4} c={ink.probe} />
+          <L c={ink.probe} p={[[at(1) + 3 * c, low + 2], [at(1) + 4.5 * c, list - 2]]} />
+          <T x={at(1) + w / 2} y={list + 39} c={ink.text}>frame 2, row 2, column 2</T>
+        </g>; }}
+    </Canvas>
+    <p className="gv-caption-note">A small latent, for the picture only: three frames of 4 × 6 positions. Thin lines separate positions, heavy lines separate patches. The grey numbers count rows and columns of patches. In the list, the patches of frame 1 come first, row by row, then those of frame 2, then those of frame 3.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------------------ comparing two places in two frames */
+
+export function DetourFigure() {
+  const c = 15, w = 4 * c;
+  const grid = (x, y) => Array.from({ length: 16 }, (_, i) => <R key={i} x={x + (i % 4) * c} y={y + Math.floor(i / 4) * c} w={c} h={c} r={0} sw={0.9} c="#6e675c" />);
+  const cell = (x, y, col, name, colour) => <g><R x={x + col * c} y={y + 2 * c} w={c} h={c} r={0} sw={2.2} c={colour} fill={ink.fill} /><T x={x + (col + 0.5) * c} y={y + 2.5 * c + 3.6} c={colour} b>{name}</T></g>;
+  return <Figure id="detour">
+    <Canvas label="Two frames of 4 by 4 tokens, drawn twice. The head is at A in frame 1, row 3, column 1, and at B in frame 2, row 3, column 3. Taking turns: in block 1 the token W, at frame 1, row 3, column 3, reads A. In block 2, B reads W, which is at the same place in the other frame. Full attention: B reads A directly in block 1." height={214} max={300}>
+      {E => { const gap = 44, xa = (E - 2 * w - gap - 48) / 2 + 48, xb = xa + w + gap;
+        const panel = (y, name) => <g><T x={xa} y={y} a="start" c={ink.text}>{name}</T>{[xa, xb].map(x => <g key={x}>{grid(x, y + 20)}</g>)}
+          <T x={xa + w / 2} y={y + 15} c={ink.input}>frame 1</T><T x={xb + w / 2} y={y + 15} c={ink.input}>frame 2</T></g>;
+        const under = (y, from, colour, name) => <g><L c={colour} p={[[from, y + 20 + 3 * c + 2], [from, y + 20 + 4 * c + 6], [xb + 2.5 * c, y + 20 + 4 * c + 6], [xb + 2.5 * c, y + 20 + 3 * c + 2]]} />
+          <T x={xa + w + gap / 2} y={y + 20 + 4 * c - 1} c={colour}>{name}</T></g>;
+        return <g>
+          {panel(11, 'taking turns')}
+          {cell(xa, 31, 0, 'A', ink.input)}{cell(xa, 31, 2, 'W', ink.computed)}{cell(xb, 31, 2, 'B', ink.input)}
+          <L c={ink.param} p={[[xa + c + 1, 31 + 2.5 * c], [xa + 2 * c - 1, 31 + 2.5 * c]]} head={5} />
+          <T x={xa - 5} y={31 + 2.5 * c + 3.6} a="end" c={ink.param}>block 1</T>
+          {under(11, xa + 2.5 * c, ink.backward, 'block 2')}
+          {panel(119, 'full attention')}
+          {cell(xa, 139, 0, 'A', ink.input)}{cell(xb, 139, 2, 'B', ink.input)}
+          {under(119, xa + 0.5 * c, ink.param, 'block 1')}
+        </g>; }}
+    </Canvas>
+    <p className="gv-caption-note">A and B are the head in the two frames. Arrows show where information goes: whoever stands at the tip reads from the start.</p>
+  </Figure>;
+}
+
 /* ------------------------------------------------------------ an image model grows a time block */
 
 export function InflateFigure() {
@@ -113,6 +168,33 @@ export function ConditionFigure() {
         </g>)}</g>; }}
     </Canvas>
     <p className="gv-caption-note">One column per latent frame, frame 1 first. The transformer’s first linear map reads the three rows of a column together.</p>
+  </Figure>;
+}
+
+/* ------------------------------------------------------------ sound and picture on one time axis */
+
+export function SoundFigure() {
+  return <Figure id="sound">
+    <Canvas label="The first second of a clip at 24 frames per second, on one time axis. Above, the video tokens: four latent frames. The first covers one frame, each of the others eight frames, a third of a second. Each has 384 tokens. Below, the sound tokens: one for every twenty-fifth of a second. The third latent frame and the sound tokens of the same time are outlined. An arrow leads down, the sound reads the picture, and one leads up, the picture reads the sound." height={184} max={330}>
+      {E => { const x0 = 8, u = (E - 24) / 25, px = s => x0 + s * 24 * u, top = 20, high = 40, low = 104, small = 22, a = px(9 / 24), b = px(17 / 24);
+        return <g>
+          <T x={x0} y={12} a="start" c={ink.computed}>video: 384 tokens per latent frame</T>
+          {[0, 1, 2, 3].map(k => { const from = k ? 1 + 8 * (k - 1) : 0, to = k ? from + 8 : 1, l = px(from / 24), width = px(to / 24) - l;
+            return <g key={k}><R x={l} y={top} w={width - (k < 3 ? 1.2 : 0)} h={high} r={0} c={ink.computed} fill={ink.computed} o={k === 2 ? 0.45 : 0.14} sw={k === 2 ? 2.4 : 1.2} />
+              {k > 0 && <T x={l + width / 2} y={top + high / 2 + 3.6} c={ink.text}>{`latent ${k + 1}`}</T>}</g>; })}
+          {Array.from({ length: 26 }, (_, i) => { const l = px(i / 25), on = i / 25 >= 9 / 24 - 0.02 && (i + 1) / 25 <= 17 / 24 + 0.02;
+            return <R key={i} x={l} y={low} w={px((i + 1) / 25) - l - 1.4} h={small} r={0} c={ink.backward} fill={ink.backward} o={on ? 0.55 : 0.1} sw={on ? 1.8 : 1} />; })}
+          <L c={ink.computed} p={[[a + (b - a) * 0.3, top + high + 4], [a + (b - a) * 0.3, low - 4]]} />
+          <L c={ink.backward} p={[[a + (b - a) * 0.7, low - 4], [a + (b - a) * 0.7, top + high + 4]]} />
+          <T x={a + (b - a) * 0.3 - 5} y={78} a="end" c={ink.computed}>sound reads</T><T x={a + (b - a) * 0.3 - 5} y={91} a="end" c={ink.computed}>picture</T>
+          <T x={a + (b - a) * 0.7 + 5} y={78} a="start" c={ink.backward}>picture</T><T x={a + (b - a) * 0.7 + 5} y={91} a="start" c={ink.backward}>reads sound</T>
+          <T x={x0} y={140} a="start" c={ink.backward}>sound: 25 tokens per second</T>
+          <L plain c={ink.axis} sw={1} p={[[px(0), 152], [px(25 / 24), 152]]} />
+          {[0, 0.5, 1].map(s => <g key={s}><L plain c={ink.axis} sw={1} p={[[px(s), 149], [px(s), 155]]} /><T x={px(s)} y={167} a={s ? 'middle' : 'start'} c={ink.muted}>{s === 1 ? '1 s' : String(s)}</T></g>)}
+          <T x={px(0.5)} y={180} c={ink.muted}>time in the clip</T>
+        </g>; }}
+    </Canvas>
+    <p className="gv-caption-note">Token counts for LTX-2’s factors, with a clip of 512 × 768 pixels at 24 frames per second. The narrow first block is latent frame 1, which holds a single frame. The arrows show where information goes; they are drawn at one time, but every token may read the whole other stream.</p>
   </Figure>;
 }
 

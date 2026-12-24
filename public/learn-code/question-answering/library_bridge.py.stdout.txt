@@ -1,0 +1,6 @@
+transformers 5.5.4
+largest score difference on allowed positions 0.0e+00
+library loss 4.6020   half of ours over every position 4.6020   half of ours over [CLS] and passage 4.3995
+library exact match and F1 agree with ours on 5 pairs: True
+stride=32 on a long text: 4 windows of up to 87 passage tokens, starting at characters [0, 243, 487, 724]
+so stride is the overlap; the step is 87 - 32 = 55 tokens

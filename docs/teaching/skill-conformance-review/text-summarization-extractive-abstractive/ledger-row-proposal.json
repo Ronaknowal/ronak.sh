@@ -1,0 +1,44 @@
+{
+  "topicId": "text-summarization-extractive-abstractive",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/text-summarization-extractive-abstractive/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T16:05:35.293610+00:00",
+      "manuscript": "src/learn/data/topics/text-summarization.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/text-summarization-reading-flow/TsFigures.jsx",
+      "files": {
+        "src/learn/data/topics/text-summarization.jsx": "a459a55421a414d3608a34b18913b7a62a79ec196be9ef9a686956ceaba37c8d",
+        "src/learn/components/lesson-labs/text-summarization-reading-flow/TsShared.jsx": "39ef0d6224c706b561fa29a0bd588e26275c576185e2dd205aa7f3cfdf6b6db1",
+        "src/learn/components/lesson-labs/text-summarization-reading-flow/TsFigures.jsx": "8715a77614cdcd733626bb0556c96dab8b51e03a1fef7a19144397230278edd7",
+        "src/learn/components/lesson-labs/text-summarization-reading-flow/TsLabs.jsx": "4a3f8556c9ae912e4598523d6eb1d4afe2b23e484d946aa4878bc40bc8477c4b",
+        "src/learn/components/lesson-labs/text-summarization-reading-flow/text-summarization-reader.css": "dbef91de224f085e22d84bf3e77d642046b66463cb2a6b31306f0b921aa38962",
+        "src/learn/data/text-summarization-model.js": "902bfab25b49fd44414adcaf516d4b6434b9daa3db240cf4b23a36a9973ade3f",
+        "src/learn/data/text-summarization-results.js": "045febb76d375b79c7c7d8cd55f6b39be248f69f8cb88e9595c2e73282ad7c7a",
+        "public/learn-code/text-summarization/README.md": "d65787e0976de2fae886bfa716a8c3f5d75bed14abd203da0fa281171f5b582e",
+        "public/learn-code/text-summarization/claim_checks.py": "50a50249372ab2d890fdcfabfccc149f6b9742387952c1de33ce909fdf9db851",
+        "public/learn-code/text-summarization/claim_checks.stdout.txt": "2b48453a89e56d43ea5f296b37670f072c322fdd4e3fc5fea22929fd22465e9e",
+        "public/learn-code/text-summarization/data-provenance.md": "642e405c7c37bfa8be722a6d1485edd2f7030240e7dbece1c2c61d6a594a9cf8",
+        "public/learn-code/text-summarization/gpt2_tldr.py": "fc8a209fbd9df2b5e148523beb678b07489645f6a2170d9a3c481bbf550d6b88",
+        "public/learn-code/text-summarization/gpt2_tldr.stdout.txt": "f4d18c498d81bee4240db2b3312a7b32c9520904307acdc932a8ee1d528b8edf",
+        "public/learn-code/text-summarization/library_route.py": "4394a2361d8afd86eba40e41df813afd9ddd511eafd1491f11775cf9efeac6c5",
+        "public/learn-code/text-summarization/news_counts.py": "261e20f0d705182bfaeddff14802cd90fe8b565d7c3ba5726d9239d95902c836",
+        "public/learn-code/text-summarization/news_counts.stdout.txt": "7d696d05db0385ca4599e8c8c2bf4db54a4dd26afa3f3e66dc683934e0389e4e",
+        "public/learn-code/text-summarization/news_pairs.py": "5daf1c85de177ee9257fb4684d8fb0d9e58886cc099d11593bff377bfe2c81fe",
+        "public/learn-code/text-summarization/notice.py": "9aaf39ccf22aceb2deb22408bdc4d6ccc9b6beb62c6bb1bad09a67585c513c9d",
+        "public/learn-code/text-summarization/pointer_step.py": "c646a03047983046fc99e53cc4dd2c1810a1fd8b17813dd48942872a1beff1e3",
+        "public/learn-code/text-summarization/pointer_step.stdout.txt": "d93125fe6fdd35b7d4d32303a5d3b163a3ed135b1272b517706a7d0f27aac246",
+        "public/learn-code/text-summarization/rouge_from_scratch.py": "13c3f52a8e0f817774cc862948d6eeab54219611fe604c034e7761396fc068bc",
+        "public/learn-code/text-summarization/rouge_from_scratch.stdout.txt": "433750fbc059bd077ffc59ff1db8d30e13ea1d059c6665fb63ec8411b5a471f6",
+        "public/learn-code/text-summarization/textrank_mmr.py": "28e8906d8a5676fd8fcfccc5ccbc6f1650657f0431e109b9d39d195555a9a9a7",
+        "public/learn-code/text-summarization/textrank_mmr.stdout.txt": "52726fb285f253cfc372c3ccc90118feac37edcf06b84d4107b8d7a06e210960"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

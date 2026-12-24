@@ -1,0 +1,18 @@
+t and k in the test part: said 't or k' so many times, written so many times
+   0 ms ahead   said 792, written 353
+  20 ms ahead   said 792, written 346
+  40 ms ahead   said 792, written 271
+  80 ms ahead   said 792, written 277
+ 160 ms ahead   said 792, written 290
+
+difference in error rate to 0 ms ahead, in points, same voices, 95% over voices
+  20 ms ahead   +0.5  (-0.3 to +1.3)   15 voices better, 19 worse
+  40 ms ahead   +3.0  (+2.1 to +3.9)   4 voices better, 32 worse
+  80 ms ahead   +4.1  (+3.1 to +5.0)   3 voices better, 35 worse
+ 160 ms ahead   +4.0  (+2.8 to +5.0)   3 voices better, 34 worse
+
+frames of t and k in the development part: what the rule calls them, in %
+   0 ms ahead   first 60 ms, always quiet right 0   quiet 98   another sound 2
+   0 ms ahead   later, up to the end      right 26   quiet 60   another sound 14
+ 160 ms ahead   first 60 ms, always quiet right 3   quiet 96   another sound 1
+ 160 ms ahead   later, up to the end      right 16   quiet 71   another sound 13

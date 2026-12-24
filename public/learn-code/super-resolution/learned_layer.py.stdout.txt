@@ -1,0 +1,73 @@
+four maps of 2 x 3, rearranged into 4 x 6:
+[[ 0  6  1  7  2  8]
+ [12 18 13 19 14 20]
+ [ 3  9  4 10  5 11]
+ [15 21 16 22 17 23]]
+equal to PyTorch's pixel_shuffle: True   taken apart again: True
+
+luma 0 to 255, clipped, q pixels cut from each border; dB averaged over 9 photographs,
+each tested once by weights fitted on the photographs of the other folds
+
+q = 2, shrink only   cubic a = -0.5   a = -0.75   fitted   gain over a = -0.5   over a = -0.75
+  coffee                     29.27       29.46    30.17           +0.90            +0.71
+  cat                        33.88       34.04    34.73           +0.85            +0.70
+  hubble                     32.81       33.10    34.10           +1.29            +1.00
+  tissue                     33.06       33.49    34.79           +1.73            +1.30
+  brick                      36.31       36.88    38.01           +1.70            +1.13
+  grass                      23.40       23.59    24.19           +0.79            +0.60
+  gravel                     27.50       27.82    28.84           +1.34            +1.02
+  coins                      27.43       27.60    28.28           +0.85            +0.68
+  temple                     23.07       23.13    23.48           +0.41            +0.35
+q = 2: gain over cubic a = -0.75, shrink only +0.83  (+0.65 to +1.02)  9 of 9
+q = 2: gain over cubic a = -0.5 (95% interval) and photographs won, by the damage the layer was fitted on
+  tested on shrink only, cubic 29.64
+    fitted on shrink only   +1.10  (+0.83 to +1.38)  9 of 9
+    fitted on blur 1.6     -12.20  (-13.69 to -10.66)  0 of 9
+    fitted on all four      +0.10  (-0.00 to +0.20)  6 of 9
+  tested on blur 1.6, cubic 25.66
+    fitted on shrink only   +0.34  (+0.25 to +0.44)  9 of 9
+    fitted on blur 1.6      +3.22  (+2.41 to +4.09)  9 of 9
+    fitted on all four      +0.57  (+0.38 to +0.84)  9 of 9
+  tested on noise 8, cubic 27.15
+    fitted on shrink only   -1.61  (-2.26 to -0.97)  0 of 9
+    fitted on blur 1.6     -14.42  (-15.99 to -12.73)  0 of 9
+    fitted on all four      -0.43  (-0.66 to -0.24)  0 of 9
+  tested on blur 1.6 and noise 8, cubic 24.55
+    fitted on shrink only   -1.03  (-1.44 to -0.64)  0 of 9
+    fitted on blur 1.6     -10.87  (-12.73 to -9.00)  0 of 9
+    fitted on all four      +0.11  (-0.04 to +0.24)  8 of 9
+
+q = 4, shrink only   cubic a = -0.5   a = -0.75   fitted   gain over a = -0.5   over a = -0.75
+  coffee                     25.96       26.05    26.37           +0.41            +0.33
+  cat                        30.12       30.25    30.63           +0.51            +0.38
+  hubble                     27.92       28.07    28.65           +0.73            +0.57
+  tissue                     27.18       27.34    27.92           +0.73            +0.57
+  brick                      27.76       28.02    28.97           +1.21            +0.95
+  grass                      19.86       19.94    20.27           +0.42            +0.34
+  gravel                     22.26       22.43    23.02           +0.76            +0.59
+  coins                      23.68       23.77    24.15           +0.47            +0.38
+  temple                     21.12       21.17    21.32           +0.20            +0.15
+q = 4: gain over cubic a = -0.75, shrink only +0.47  (+0.34 to +0.62)  9 of 9
+q = 4: gain over cubic a = -0.5 (95% interval) and photographs won, by the damage the layer was fitted on
+  tested on shrink only, cubic 25.10
+    fitted on shrink only   +0.60  (+0.44 to +0.80)  9 of 9
+    fitted on blur 1.6      -1.11  (-1.34 to -0.86)  0 of 9
+    fitted on all four      +0.47  (+0.31 to +0.68)  9 of 9
+  tested on blur 1.6, cubic 24.20
+    fitted on shrink only   +0.73  (+0.54 to +0.94)  9 of 9
+    fitted on blur 1.6      +1.34  (+1.02 to +1.69)  9 of 9
+    fitted on all four      +0.59  (+0.42 to +0.80)  9 of 9
+  tested on noise 8, cubic 24.10
+    fitted on shrink only   -0.68  (-1.04 to -0.34)  0 of 9
+    fitted on blur 1.6      -4.08  (-5.00 to -3.19)  0 of 9
+    fitted on all four      -0.23  (-0.46 to -0.03)  2 of 9
+  tested on blur 1.6 and noise 8, cubic 23.38
+    fitted on shrink only   -0.44  (-0.78 to -0.13)  2 of 9
+    fitted on blur 1.6      -2.87  (-3.84 to -1.96)  0 of 9
+    fitted on all four      -0.04  (-0.25 to +0.13)  5 of 9
+
+coffee enlarged in two tiles that share a margin of small pixels
+  margin 0: largest difference from the whole picture 5.11 codes
+  margin 1: largest difference from the whole picture 4.16 codes
+  margin 2: largest difference from the whole picture 0.00 codes
+  margin 3: largest difference from the whole picture 0.00 codes

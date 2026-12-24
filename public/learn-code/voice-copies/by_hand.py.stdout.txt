@@ -1,0 +1,20 @@
+Few sounds: average voice 500 Hz, this sample's sounds average 580 Hz
+  after  0 sounds the guess is 500 Hz
+  after  2 sounds the guess is 540 Hz
+  after  8 sounds the guess is 564 Hz
+  after 32 sounds the guess is 575 Hz
+
+Ten voices: the code for 'a', the code for 'o', how many voices
+  sample's 'a': none    next code for 'o': {7: 0.7, 9: 0.3}
+  sample's 'a': code 4  next code for 'o': {7: 0.25, 9: 0.75}
+
+A vowel that the sample never held: average 'a' 730 Hz and 'o' 570 Hz, heard 'a' 818 Hz
+  regular voice: true 'o' 627; one factor 639 misses by 12; left at 570 misses by 57
+  voice with its own 'o': true 'o' 581; one factor 639 misses by 58; left at 570 misses by 11
+
+Cosines: the third number is the room
+  copy A: against the sample 0.926, against a clean clip 0.730
+  copy B: against the sample 0.835, against a clean clip 0.988
+
+1,000 calls, 10 of them copies; the detector finds 90% of copies and flags 5% of real calls
+  found 9, false alarms 49.5, copies among the flagged calls 15%

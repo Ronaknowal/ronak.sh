@@ -1,0 +1,71 @@
+LISTS FROM THE TABLE, THEN PIECES OF TITLES
+
+commonest                practice 40; table, then pieces, weight 0, cut-off -inf
+shared words, sentence   practice 49; table, then pieces, weight 0, cut-off -0.36
+shared words, report     practice 53; table, then pieces, weight 0, cut-off 0.37
+two vectors, sentence    practice 54; table, then pieces, weight 0.25, cut-off 0.07
+two vectors, report      practice 54; table, then pieces, weight 0.25, cut-off 0.31
+read together, sentence  practice 58; table, then pieces, weight 0.25, cut-off 0.24
+read together, report    practice 52; table, then pieces, weight 0, cut-off -inf
+
+                        right  none: said, right   full /44 W /8 P /14 N /16 X /13 C /14 U /11 S /20 O /53
+rule, no reading          137          84,   73         44    6     7     0     0     7     0    20    53
+commonest                 123          54,   52         44    6     7     0     0     7     7     0    52
+shared words, sentence    126          78,   57         44    7     3     6     0     1     8     5    52
+shared words, report      136          92,   60         41    3     1    15     0     9     7     8    52
+two vectors, sentence     147          77,   64         44    8    10     9     2     2     8    11    53
+two vectors, report       142          84,   61         37    6     8    13     0    10     7     8    53
+read together, sentence   147          88,   69         44    8     8     5     2     4     7    16    53
+read together, report     148          54,   52         44    6     9    16     2    11     8     0    52
+
+comparisons; best way on the practice texts: read together, sentence
+   read together, sentence minus rule: +10 names, +5.2 points; 95% texts -0.5 to 11.2 families 0.0 to 10.1; judge (the wider) -0.5 to 11.2
+   read together minus shared words, both on the sentence: +21 names, +10.9 points; 95% texts 5.7 to 16.1 families 6.3 to 15.9; judge (the wider) 5.7 to 16.1
+   read together minus shared words, both on the report: +12 names, +6.2 points; 95% texts 1.6 to 10.9 families 3.8 to 8.6; judge (the wider) 1.6 to 10.9
+   read together, report minus sentence: +1 names, +0.5 points; 95% texts -5.7 to 6.3 families -4.7 to 5.5; judge (the wider) -5.7 to 6.3
+
+grouped first, settings chosen again
+                        right  none: said, right   full /44 W /8 P /14 N /16 X /13 C /14 U /11 S /20 O /53
+shared words, sentence    145         117,   73         42    6     0     5     0    12     7    20    53
+shared words, report      142          89,   61         41    3     1    15     0    14     7     8    53
+two vectors, sentence     149          91,   67         40    7     7     9     1    10     8    14    53
+two vectors, report       144          84,   61         37    6     8    13     0    12     7     8    53
+read together, sentence   158          85,   69         44    8     8     6     1    14     8    16    53
+read together, report     152          55,   53         44    6     9    16     2    14     8     0    53
+   read together, sentence: grouped minus each name alone: +11 names, +5.7 points; 95% texts 2.1 to 9.2 families 2.3 to 9.0; judge (the wider) 2.1 to 9.2
+
+LISTS FROM THE TABLE ONLY
+
+commonest                practice 49; table, weight 0, cut-off -inf
+shared words, sentence   practice 54; table, weight 0, cut-off -inf
+shared words, report     practice 60; table, weight 0.25, cut-off -inf
+two vectors, sentence    practice 53; table, weight 0.25, cut-off -inf
+two vectors, report      practice 59; table, weight 0, cut-off -inf
+read together, sentence  practice 58; table, weight 0, cut-off -inf
+read together, report    practice 60; table, weight 0.25, cut-off -inf
+
+                        right  none: said, right   full /44 W /8 P /14 N /16 X /13 C /14 U /11 S /20 O /53
+rule, no reading          137          84,   73         44    6     7     0     0     7     0    20    53
+commonest                 137          84,   73         44    6     7     0     0     7     0    20    53
+shared words, sentence    138          84,   73         44    7     5     7     1     1     0    20    53
+shared words, report      159          84,   73         44    7     7    16     0    12     0    20    53
+two vectors, sentence     151          84,   73         44    8    10     8     3     5     0    20    53
+two vectors, report       158          84,   73         44    7     8    13     2    11     0    20    53
+read together, sentence   155          84,   73         44    8    10    12     4     4     0    20    53
+read together, report     162          84,   73         44    6    10    16     2    11     0    20    53
+
+comparisons; best way on the practice texts: shared words, report
+   shared words, report minus rule: +22 names, +11.4 points; 95% texts 6.2 to 16.7 families 6.5 to 16.2; judge (the wider) 6.2 to 16.7
+   read together minus shared words, both on the sentence: +17 names, +8.8 points; 95% texts 5.1 to 12.9 families 6.0 to 11.5; judge (the wider) 5.1 to 12.9
+   read together minus shared words, both on the report: +3 names, +1.6 points; 95% texts -1.0 to 4.2 families -1.1 to 4.1; judge (the wider) -1.0 to 4.2
+   read together, report minus sentence: +7 names, +3.6 points; 95% texts -1.0 to 8.2 families -0.5 to 8.0; judge (the wider) -1.0 to 8.2
+
+grouped first, settings chosen again
+                        right  none: said, right   full /44 W /8 P /14 N /16 X /13 C /14 U /11 S /20 O /53
+shared words, sentence    151          85,   73         44    8     5     6     0    14     1    20    53
+shared words, report      160          85,   73         44    7     7    14     0    14     1    20    53
+two vectors, sentence     161          85,   73         44    8    10     9     2    14     1    20    53
+two vectors, report       161          85,   73         44    7     8    12     2    14     1    20    53
+read together, sentence   166          85,   73         44    8    10    12     4    14     1    20    53
+read together, report     164          85,   73         44    6    10    14     2    14     1    20    53
+   shared words, report: grouped minus each name alone: +1 names, +0.5 points; 95% texts -1.6 to 2.7 families -1.7 to 2.6; judge (the wider) -1.7 to 2.6

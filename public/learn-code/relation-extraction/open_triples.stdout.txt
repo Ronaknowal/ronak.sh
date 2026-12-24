@@ -1,0 +1,18 @@
+24 sentences, 62 facts
+
+trees as drawn
+  split at the first verb any form: 0/23, 0/62, F1 0.00   one form: 0/23, 0/62, F1 0.00   shared words: 15.06/23, 57.6/62, F1 0.77
+  verb phrase             any form: 23/36, 23/62, F1 0.47   one form: 20/36, 20/62, F1 0.41   shared words: 32.89/36, 44.11/62, F1 0.80
+  tree                    any form: 56/58, 56/62, F1 0.93   one form: 54/58, 54/62, F1 0.90   shared words: 57.18/58, 59.85/62, F1 0.98
+
+with the second reading in five sentences
+  split at the first verb any form: 0/23, 0/62, F1 0.00   one form: 0/23, 0/62, F1 0.00   shared words: 15.06/23, 57.6/62, F1 0.77
+  verb phrase             any form: 23/36, 23/62, F1 0.47   one form: 20/36, 20/62, F1 0.41   shared words: 32.89/36, 44.11/62, F1 0.80
+  tree                    any form: 46/52, 46/62, F1 0.81   one form: 43/52, 43/62, F1 0.75   shared words: 50.68/52, 59.85/62, F1 0.97
+
+N21 with Braga joined to the wrong verb: [('Kasimir_Bloom', 'lives in', 'Braga')]
+
+N16: 
+  split at the first verb: [('Fenwick_Oil', 'plans', 'to buy Cutter_Gas a supplier in Bilbao')] 
+  verb phrase: [('Fenwick_Oil', 'plans to buy', 'Cutter_Gas')] 
+  tree: [('Fenwick_Oil', 'plans to buy', 'Cutter_Gas'), ('Cutter_Gas', 'is a supplier in', 'Bilbao')]

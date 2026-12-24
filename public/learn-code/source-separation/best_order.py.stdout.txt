@@ -1,0 +1,12 @@
+pair losses, one row per output: [[18.0, 2.0], [2.0, 18.0]]
+as written: 36.0   swapped: 4.0   best order: (1, 0)
+
+the same mixture twice, the names exchanged the second time
+  half the mixture twice  fixed order [16.0, 16.0]   best order [16.0, 16.0]
+  the two voices          fixed order [0.0, 64.0]   best order [0.0, 0.0]
+
+four moments, one number per voice and moment
+  best order at each moment: (0, 1) (1, 0) (0, 1) (1, 0)   loss 0.0
+  one order for the clip:    (1, 0)   loss 26.0
+
+voices, pair losses, orders: (2, 4, 2) (3, 9, 6) (4, 16, 24)

@@ -1,0 +1,35 @@
+5 skip-gram runs that differ only in the seed: shared words among the 10 nearest
+seen 5 to 19 times          1.5 of 10   (pairs of runs: 1.4 to 1.6)
+seen 20 to 99 times         3.8 of 10   (pairs of runs: 3.7 to 4.0)
+seen 100 to 999 times       5.9 of 10   (pairs of runs: 5.8 to 6.0)
+seen 1000 times or more     5.9 of 10   (pairs of runs: 5.8 to 5.9)
+
+nearest to nurse, seen 16 times
+  seed 0: lieut frail appendectomy sagan beccan   nearest cosine 0.97
+  seed 1: gash submariner gastric pensioner musu   nearest cosine 0.98
+  seed 2: brando publicist sagan stepfather harlem   nearest cosine 0.98
+  seed 3: remembering cornelius burglary boosters mcdonnell   nearest cosine 0.97
+  seed 4: climber molested aunt pyrenees howes   nearest cosine 0.98
+
+nearest to iraq, seen 6316 times
+  seed 0: iraqi baghdad neglect iraqs insurgency   nearest cosine 0.88
+  seed 1: iraqi iraqis insurgents allawi baghdad   nearest cosine 0.87
+  seed 2: iraqi neglect allawi iraqs iraqis   nearest cosine 0.88
+  seed 3: iraqi neglect takers insurgents allawi   nearest cosine 0.88
+  seed 4: iraqi iraqis allawi neglect iraqs   nearest cosine 0.87
+
+two random words of the same band, seed 0
+seen 5 to 19 times        average cosine 0.84
+seen 20 to 99 times       average cosine 0.55
+seen 100 to 999 times     average cosine 0.35
+seen 1000 times or more   average cosine 0.31
+
+where the words of the seven sentences occur in the news
+  coffee, 122 times: world 15%, sport 7%, business 57%, science 22%; nearest, seed 0: starbucks shop accessories restaurants specialty
+  tea, 60 times: world 37%, sport 35%, business 25%, science 3%; nearest, seed 0: triangular gabba lunch bowled scalp
+
+capital found by nearest neighbour, counts + SVD, window 5; a missing word counts as wrong
+  3% of the texts,   3,856 words: 0.15   (subsets: 0.11 to 0.24)
+ 10% of the texts,   8,375 words: 0.30   (subsets: 0.24 to 0.45)
+ 30% of the texts,  15,262 words: 0.41   (subsets: 0.37 to 0.47)
+100% of the texts,  26,783 words: 0.37   (subsets: 0.37 to 0.37)

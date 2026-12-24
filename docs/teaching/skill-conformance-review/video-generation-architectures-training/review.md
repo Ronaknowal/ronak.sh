@@ -244,3 +244,94 @@ Made by the coordinator, not the author; text only, in `gen-video.jsx`.
 - Movie Gen "releases a benchmark": confirmed from the README of facebookresearch/MovieGenBench, which introduces a video and an audio benchmark.
 
 Not repeated, because only text changed: the lab sweep, the programmes and the link check of round 2. Still not opened: MAGVIT-v2, Video LDM, AnimateDiff and Latte. FramePack and VBench were read as abstracts only, and 17 of the 18 networks were not retrained.
+
+## Corrections (2026-12-23 recheck)
+
+Made by the author. Every finding of `recheck-2026-12-23.md` was checked against the page and the sources first; all were right, with two
+details corrected (see "Differences"). Nothing was retrained, no programme or output changed, and the id and address are the same.
+
+**Required fixes**
+
+| Finding | What was done | Evidence |
+| --- | --- | --- |
+| 1. Section 10 not current | The lead-in gives the cut-off (23 December 2026) and says that the list is a selection of open-weight families. New rows for LTX-2 / 2.3 / 2.5 and MiniMax-H3. A paragraph on what "open" covers, with Wan 3.0 as a service. Gen-3 Alpha and Kling of 2024 are now named as early examples, each followed by the newest version found (Gen-4.5, 1 December 2025; Kling 4.5 Preview, 14 December 2026) and what its page leaves unsaid | Makers' papers, cards, licence, release notes and announcements, listed with claims in `research.md`; all linked under Technical references |
+| 2. Sound and picture together missing | New part "Deeper: sound and picture together" at the end of section 7 with `SoundFigure`; section 10 points to it. LTX-2 is the example, MiniMax-H3 the one-stream contrast. The reason for joint generation is called an argument, not a result. Audio Synthesis Fundamentals and Any-to-Any Models are linked "(planned)" | LTX-2 paper read in full, code documentation, diffusers source; MiniMax-H3 card. Arithmetic: 121 frames of 512 × 768 give 16 × 384 = 6,144 tokens; 121/24 s × 25 = 126; latent frame 9 covers 2.38 to 2.71 s, sound token 64 covers 2.52 to 2.56 s |
+| 3. Patch never drawn | `PatchFigure` in section 2 before the address: three frames of 4 × 6 positions, one 1 × 2 × 2 patch filled, an arrow to its place in the list, and its frame, row and column. The text says why the list alone loses the place | Looked at in six views |
+| 4. Section 9 answers exercise 3 | The FlowCheck now asks about FVD from 500 and 5,000 clips. Exercise 3 has another fault: a model that is better on every per-clip measure but sets off to the right in 99% of clips, and a choice between the two readers' distances | Scratch run on 540 real held-out clips all setting off right, five draws: per-clip measures perfect, frame distance 0.00, motion distance 1,389 to 1,532; both directions 0.15 to 6.01 |
+
+**Minor points: all done**
+
+- `BudgetLab`: the scale now runs from 0.05 to 10,000 instead of 0.01 to 10 billion. Bars start at 1; costs beyond the scale end in an arrow and keep their number. A first version put the explanation between drawing and controls (gap 1,053 px at 390 px / 32 px); it now stands below the readout.
+- "Tokens read" is now r (section 4, exercise 1); s is only the shift.
+- Section 7 links Optical Flow & Video Understanding "(planned)"; so does the next study, with Any-to-Any Models "(planned)".
+- Classifier-free guidance is linked in the opening.
+- Exercise 4 is marked "after section 7", and the introduction to the practice says which exercises fit the first-pass route.
+- `DetourFigure` in section 4 shows the way through a third token, next to the direct comparison.
+- HunyuanVideo: "four training sets with ever stricter filters", and a fifth of about a million clips chosen by people; same in the table (report, section 3.1).
+
+**Differences from the report**
+
+- Kling VIDEO 3.0, named in the report, is itself no longer the newest. The page names Kling 4.5 Preview instead. The date of 3.0 could not be read on a page of the maker, so 3.0 is not mentioned.
+- The dates the report could not confirm come from the makers: LTX-2.5 on 11 August 2026, MiniMax-H3 weights on 3 August 2026.
+
+**Leak check.** Exercises 1 to 6 against the full rendered text with all details open, the drawings, lab states and programme outputs. The numbers of
+the solutions (20,250; 52.3%; 14 latent frames; frame 41; 199 of 1,681; 11.8%; 11.94) appear only there. No section mentions a lost direction; section 9 teaches what
+each reader sees, which exercise 3 asks the reader to apply. Exercise 4's result for a share of 0.25 is not printed by the shift lab.
+
+**Checked**
+
+- Final build in `dist-videofix`, port 7321. New and changed drawings and the changed lab looked at in 390, 768 and 1280 px, each with 16 px and 32 px as
+  the browser's own font size: opening state, a state beyond the scale, and a state below 1. The table was looked at in 390 px (both fonts) and 1280 px (16 px).
+- `BudgetLab`: 768 states in each of the six views. No label overlap, clipping or label under 12 px, no page overflow, no NaN, no console error. Largest control gap 659 px.
+- With `?module=generative-models` the page shows 27 of 28, with `?module=nlp-cv-multimodal` 38 of 50.
+- `find-jsx-comma-text` is clean on the three changed source files.
+- `npm run check:content` passes. It runs `verify-articles.mjs`, which checks articles only, so it says nothing about this lesson or its hashes.
+- `ledger-row-proposal.json`: new hashes for `gen-video.jsx`, `GvFigures.jsx` and `GvLabs.jsx`; the shared ledger was not touched.
+
+**Not checked.** The other five labs were not swept again; their code did not change. The programmes were not rerun on their own. Links to other sites were not
+clicked on the page; the makers' pages were read during research. The two LTX-2 parameter counts disagree within the paper; the page gives both.
+
+Evidence: scratchpad `videofix/` (`page/sweep2.log`, `page/shots.log`, `page/stack.png`, `run/ex3.py`, `src/`).
+
+## Closure recheck (round 2, 2026-12-23)
+
+Independent reviewer, own build (`dist-videocheck`, port 7320). **ACCEPT.** All four required fixes and all eight minor points of
+`recheck-2026-12-23.md` are done on the rendered page. No regression and no blocking defect found.
+
+**Checked**
+
+- **Section 10, on the makers' own pages.** LTX-2 (6 January 2026, 14B + 5B), LTX-2.3 (March 2026), LTX-2.5 (11 August 2026, 22B in the file names,
+  a diffusion decoder beside a convolutional one); MiniMax-H3 (weights announced 3 August 2026, 33B with about 13B in adaLN parts, 4 × 16 × 16, 24 channels,
+  first release with full attention only) and its licence (EU, UK, South Korea and USA excluded, separate licence on request); Wan 3.0 (13 August 2026, hosted
+  service); all 27 models of Wan-AI, where the newest general text-to-video weights are Wan 2.2; Runway Gen-4.5 (1 December 2025) and Runway's model list;
+  Kling 4.5 Preview (14 December 2026, 45 s, speech, music, effects, nothing on how it is built). Every date on the page has a maker's source.
+- **Sound and picture together.** Agrees with arXiv 2601.03233 and Lightricks' code documentation: order of the four steps, time-only position code between the
+  streams, 1/25 s tokens, both pairs of weight counts, no run without the link, both limits. 6,144 and 126 tokens and the pair latent 9 / sound token 64
+  recomputed. Terms are taught or linked before use; codecs are only pointed to.
+- **HunyuanVideo.** Four filtered sets and a fifth chosen by people agree with section 3.1 and figure 4 of its report.
+- **Drawings.** `PatchFigure`, `DetourFigure`, `SoundFigure` looked at in 390, 768 and 1280 px with 16 and 32 px as the browser's own font size. Geometry, order of
+  tokens, reading direction and labels are right.
+- **All six labs**, 1,260 states in each of the six views: no label under 12 px, overlap, clipping, line through a label, mark outside its drawing, NaN, page
+  overflow or console error. `BudgetLab`: 768 states per view; beyond the scale, below 1 and in between looked at in five views (not 768 px / 16 px). Largest control gap there
+  659 px at 390 px / 32 px, under the 844 px allowed; the largest of any lab is 757 px (`gv-rollout`, unchanged).
+- **Exercise 3.** Own run on the 540 held-out clips with other seeds: all to the right gives per-clip measures unchanged, frame distance 0.00, motion distance
+  1,410 to 1,598; 99% to the right gives 1,178 to 1,406; both directions 1.6 to 9.2. The conclusion holds. Section 9 teaches what each reader sees; neither the missing
+  direction nor the answer appears in the body, labs, drawings or programme outputs. The new FlowCheck is correct and gives no exercise away.
+- **Symbol r** is used throughout section 4 and exercise 1; s is only the shift.
+- **Records and routes.** All 29 SHA-256 hashes in `ledger-row-proposal.json` match the files, the three new ones included. `find-jsx-comma-text` is clean. The page shows
+  38 of 50 in the NLP, CV & Multimodal module and 27 of 28 in Generative Models. The three new "(planned)" links point to topics that exist.
+
+**Minor, not blocking**
+
+1. The ranges in the solution of exercise 3 (1,389 to 1,532; 0.15 to 6) belong to one set of five draws, from a scratch run that no published programme repeats. Other
+   seeds go a little beyond both. "About 1,400 to 1,600" and "below about 10" would hold better.
+2. `BudgetLab` has no tick below 1, so a bar to the left can only be read from its number.
+3. The first sentence with "121 frames" in the sound part says "the same five seconds" before the caption names 24 frames per second.
+4. `research.md` dates LTX-2.3 to 5 March 2026. That is the entry for the API; the entry for the open weights is dated 26 March. The page says "March 2026", which is right for both.
+
+**Not checked.** `train_clips.py`, `compare.py` and `rollout.py` were not rerun (unchanged). The sizes of LTX-2.3 and 2.5 rest on file names and release notes. A
+printed page, a screen reader and a real phone were not tried. Section 10 will age; its date tells the reader so.
+
+### Coordinator note (2026-12-23)
+
+After acceptance, two of the optional minors were applied in gen-video.jsx: the rounded motion-distance ranges in the exercise 3 solution, and the frame rate stated where the five-second clip is first mentioned. Wording only.

@@ -1,0 +1,7 @@
+threads 1: 0.1767 s per step
+threads 2: 0.1340 s per step
+threads 4: 0.1323 s per step
+threads 1: 0.1503 s per step
+threads 2: 0.1837 s per step
+threads 4: 0.1836 s per step
+chosen 4; six runs of 6000 steps: 79 minutes

@@ -1,0 +1,27 @@
+{
+ "copy the first mask": {},
+ "cut-out": {
+  "near": 0.1,
+  "limit": 0.16
+ },
+ "first": {
+  "sharp": 0.001,
+  "near": 0.1,
+  "limit": 0.3
+ },
+ "last": {
+  "sharp": 0.001,
+  "near": 0.1,
+  "limit": 0.3
+ },
+ "first + last 6": {
+  "sharp": 0.001,
+  "near": 0.1,
+  "limit": 0.1
+ },
+ "the same, no position": {
+  "sharp": 0.001,
+  "near": 0.0,
+  "limit": 0.1
+ }
+}

@@ -1,0 +1,3 @@
+6 prompts, fingerprint d6ec725dcbad
+system A stands on the left in 3 rows
+sheet.csv goes to the judge, key.csv stays closed until the sheet is full

@@ -1,0 +1,12 @@
+rank  right  recall  precision  envelope
+   1      1    0.20      1.000     1.000
+   2      0    0.20      0.500     0.750
+   3      1    0.40      0.667     0.750
+   4      1    0.60      0.750     0.750
+   5      0    0.60      0.600     0.667
+   6      1    0.80      0.667     0.667
+stepwise 0.617, under the envelope 0.633, 101 recall points 0.637
+a wrong box added at the end: 0.637
+the same box at the top: 0.476
+4 px slip on a 40 px box: levels passed 7 of 10, AP 70
+a perfect box and a copy: levels passed 10 of 10, AP 100

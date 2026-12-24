@@ -1,0 +1,23 @@
+{
+  "days": "Every range is half-open: the first day is in, the last one is out. 'Start' is the first day a fact holds. 'End' is the first day it no longer holds. Weeks run from Monday to Sunday.",
+  "forms": [
+    {"form": "in / since + year or month", "example": "in 2019; since 2019", "gives": "start inside that year or month", "worked": "[2019-01-01, 2020-01-01)"},
+    {"form": "on / since + day", "example": "since 1 April 2024", "gives": "start on that day, not before", "worked": "[2024-04-01, 2024-04-02)"},
+    {"form": "last week", "example": "started last week, text of 13 March 2024", "gives": "start inside the week before the text's week", "worked": "[2024-03-04, 2024-03-11)"},
+    {"form": "last month", "example": "joined last month, text of 18 March 2025", "gives": "start inside the month before the text's month", "worked": "[2025-02-01, 2025-03-01)"},
+    {"form": "until + year or month", "example": "until March 2024", "gives": "last day inside it, so the end is one day later", "worked": "[2024-03-02, 2024-04-02)"},
+    {"form": "until + day", "example": "until 1 March 2024", "gives": "it stays open whether that day counts", "worked": "[2024-03-01, 2024-03-03)"},
+    {"form": "left / formerly of, no date", "example": "formerly of, text of 2 September 2025", "gives": "end on or before the text's day; start unknown", "worked": "up to and including 2025-09-02"},
+    {"form": "moved from A to B last week", "example": "text of 11 June 2024", "gives": "A ends and B starts on the same day of that week", "worked": "[2024-06-03, 2024-06-10)"},
+    {"form": "present, no date", "example": "works at, is led by", "gives": "holds on the text's day; start unknown", "worked": ""},
+    {"form": "left ... for a job at", "example": "d2", "gives": "a job at the new place; its start is not stated, and it need not have begun on the text's day", "worked": ""},
+    {"form": "will ...", "example": "will join on 1 September", "gives": "a plan: nothing is stated about any day", "worked": ""}
+  ],
+  "rules": [
+    "A text that reports a start and no end ('joined', 'took over', 'started') also states that the fact holds on the text's day.",
+    "A fact is certain from its latest possible start up to and including the last text that states it as holding. After that day it is only possible. No longer being mentioned ends nothing.",
+    "If a text gives an end, the fact is certain up to the day before the earliest end it allows, and over from the latest end it allows. In between it is possible.",
+    "A text without a date: 'last week', 'last month', 'formerly' and the plain present cannot be placed in time.",
+    "'Cedar Labs in Porto' does not state where the head office is. 'Based in' does."
+  ]
+}

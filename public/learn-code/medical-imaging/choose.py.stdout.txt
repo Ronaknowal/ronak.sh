@@ -1,0 +1,34 @@
+rule            set 1  setting (-750, 0.02, 0)  training 0.723  validation 0.684  largest tie 1%
+rule            set 1  setting (-600, 0.01, 1)  training 0.580  validation 0.556  largest tie 21%
+rule            set 2  setting (-300, 0.04, 0)  training 0.644  validation 0.674  largest tie 1%
+rule            set 3  setting (-300, 0.04, 0)  training 0.552  validation 0.674  largest tie 1%
+one-slice rule  set 1  setting (-750, 0.04, 0)  training 0.325  validation 0.296  largest tie 3%
+one-slice rule  set 1  setting (-600, 0.08, 1)  training 0.294  validation 0.231  largest tie 11%
+one-slice rule  set 2  setting (-750, 0.04, 0)  training 0.260  validation 0.296  largest tie 3%
+one-slice rule  set 3  setting (-750, 0.04, 0)  training 0.205  validation 0.296  largest tie 3%
+network         set 1  learning rate 0.001  score max   validation 0.504  largest tie   1% of 213 marks
+network         set 1  learning rate 0.001  score mean  validation 0.424  largest tie   0% of 213 marks
+network         set 1  learning rate 0.001  score sum   validation 0.471  largest tie   0% of 213 marks
+network         set 1  learning rate 0.003  score max   validation 0.388  largest tie   9% of 217 marks  WARNING: too many tied scores
+network         set 1  learning rate 0.003  score mean  validation 0.363  largest tie   0% of 217 marks
+network         set 1  learning rate 0.003  score sum   validation 0.388  largest tie   0% of 217 marks
+network         set 2  learning rate 0.001  score max   validation 0.206  largest tie  88% of 275 marks  WARNING: too many tied scores
+network         set 2  learning rate 0.001  score mean  validation 0.391  largest tie   3% of 275 marks
+network         set 2  learning rate 0.001  score sum   validation 0.451  largest tie   1% of 275 marks
+network         set 3  learning rate 0.001  score max   validation 0.378  largest tie   1% of 194 marks
+network         set 3  learning rate 0.001  score mean  validation 0.381  largest tie   1% of 194 marks
+network         set 3  learning rate 0.001  score sum   validation 0.429  largest tie   1% of 194 marks
+score max   mean of three networks 0.363  largest tie in any network  88%
+score mean  mean of three networks 0.398  largest tie in any network   3%
+score sum   mean of three networks 0.450  largest tie in any network   1%
+score taken: sum
+rule 1 {'setting': (-750, 0.02, 0), 'limit': 0.140711, 'validation': 0.6842105263157895}
+rule 2 {'setting': (-300, 0.04, 0), 'limit': 0.1790502, 'validation': 0.6741854636591478}
+rule 3 {'setting': (-300, 0.04, 0), 'limit': 0.1790502, 'validation': 0.6741854636591478}
+one-slice rule 1 {'setting': (-750, 0.04, 0), 'limit': 0.977278, 'validation': 0.2957393483709273}
+one-slice rule 2 {'setting': (-750, 0.04, 0), 'limit': 0.977278, 'validation': 0.2957393483709273}
+one-slice rule 3 {'setting': (-750, 0.04, 0), 'limit': 0.977278, 'validation': 0.2957393483709273}
+network 1 {'rate': '0.001', 'score': 'sum', 'limit': 0.1737711, 'validation': 0.4711779448621553}
+network 2 {'rate': '0.001', 'score': 'sum', 'limit': 0.122637, 'validation': 0.4511278195488722}
+network 3 {'rate': '0.001', 'score': 'sum', 'limit': 0.2060417, 'validation': 0.42857142857142855}
+random order {'setting': (-750, 0.02, 0), 'limit': 0.9237454, 'validation': 0.15037593984962405}

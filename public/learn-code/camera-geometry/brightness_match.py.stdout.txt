@@ -1,0 +1,5 @@
+share of columns wrong by more than 1 px, textured strips, mean of 10 noise and texture draws
+window | plain cost  plain, changed | levelled  levelled, changed
+     3 |       0.01            0.39 |     0.01               0.01
+     5 |       0.00            0.05 |     0.00               0.00
+     9 |       0.01            0.01 |     0.00               0.00

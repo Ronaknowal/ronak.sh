@@ -1,0 +1,9 @@
+probe on new objects, five draws of the training objects: mean (lowest-highest)
+   2 objects of each kind, 8 pictures each   0.766 (0.743-0.797)
+   5 objects of each kind, 8 pictures each   0.847 (0.832-0.859)
+  10 objects of each kind, 8 pictures each   0.868 (0.847-0.881)
+  20 objects of each kind, 8 pictures each   0.883 (0.873-0.892)
+  40 objects of each kind, 8 pictures each   0.889
+the same number of training pictures, 400
+  10 objects of each kind, 8 pictures each   0.868 (0.847-0.881)
+  40 objects of each kind, 2 pictures each   0.891 (0.886-0.897)

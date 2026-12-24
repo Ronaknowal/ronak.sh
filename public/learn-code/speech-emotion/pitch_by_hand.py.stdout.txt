@@ -1,0 +1,11 @@
+lag   sum   pairs   mean
+  3    -9      13  -0.69
+  4    51      12   4.25
+  5     3      11   0.27
+  6   -45      10  -4.50
+  7    -3       9  -0.33
+  8    40       8   5.00
+  9     5       7   0.71
+ 10   -27       6  -4.50
+largest sum: lag 4
+lag 8: the sound repeats every 8/800 s, pitch 100 Hz

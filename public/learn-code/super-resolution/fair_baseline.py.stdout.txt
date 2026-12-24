@@ -1,0 +1,49 @@
+SSIM of four pixels in one plain window; the true ones are 50 110 50 110
+  [60, 120, 60, 120]  MSE   100   SSIM 0.993
+  [70, 90, 70, 90]  MSE   400   SSIM 0.622
+  [80, 80, 80, 80]  MSE   900   SSIM 0.061
+
+coffee, luma, all pixels, not clipped     RMS error   PSNR   mean SSIM   lowest window
+  every code + 10                        10.00    28.13   0.979       0.60
+  more contrast                          10.00    28.13   0.866       -0.91
+  blur                                   10.00    28.13   0.840       0.07
+  noise                                  10.01    28.12   0.633       0.17
+  one square inverted                     9.93    28.19   0.990       -0.64
+  moved by one pixel                     14.95    24.64   0.774       -0.37
+  moved by half a pixel                   7.23    30.95   0.935       0.35
+  the same mean SSIM as scikit-image in every row
+
+mean SSIM of two faults with a mean squared error of 100, square at the centre
+  coffee   every code + 10: 0.979   inverted square: 0.995
+  cat      every code + 10: 0.995   inverted square: 0.956
+  hubble   every code + 10: 0.873   inverted square: 0.996
+  tissue   every code + 10: 0.998   inverted square: 0.994
+  brick    every code + 10: 0.996   inverted square: 0.969
+  grass    every code + 10: 0.996   inverted square: 0.976
+  gravel   every code + 10: 0.997   inverted square: 0.974
+  coins    every code + 10: 0.990   inverted square: 0.994
+  temple   every code + 10: 0.988   inverted square: 0.988
+
+enlarged again: luma 0 to 255, clipped, q pixels cut from each border, dB averaged over 9 photographs
+q = 2
+  cubic, a = -0.5 (Pillow)                             29.64
+  linear                                               28.47
+  nearest                                              27.72
+  cubic, a = -0.75 (OpenCV)                            29.90
+  cubic, a = -0.75 (PyTorch), edges lined up           29.90
+  cubic, a = -0.75 (PyTorch), outer centres lined up   28.85
+  made small by keeping every q-th pixel               26.58
+  border kept in the score                             29.65
+  codes squeezed to 16-235, peak still 255             30.96
+  cost of the wrong grid alone: mean 1.05, 95% interval 0.64 to 1.54; by photograph 0.27 to 2.64
+q = 4
+  cubic, a = -0.5 (Pillow)                             25.10
+  linear                                               24.52
+  nearest                                              23.84
+  cubic, a = -0.75 (OpenCV)                            25.23
+  cubic, a = -0.75 (PyTorch), edges lined up           25.23
+  cubic, a = -0.75 (PyTorch), outer centres lined up   24.22
+  made small by keeping every q-th pixel               21.49
+  border kept in the score                             25.13
+  codes squeezed to 16-235, peak still 255             26.42
+  cost of the wrong grid alone: mean 1.00, 95% interval 0.76 to 1.25; by photograph 0.34 to 1.67

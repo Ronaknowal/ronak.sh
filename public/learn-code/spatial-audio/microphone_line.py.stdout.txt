@@ -1,0 +1,18 @@
+lag   [0 1 2 3 4]
+r_12  [-1  0 11  0 -1]
+lag 2, 0.1 m apart, 16000 samples per second: 25.4 degrees
+lag 3, 0.1 m apart, 16000 samples per second: 40.0 degrees
+
+four microphones 5 cm apart, listening straight ahead
+  1000 Hz: beam 103 degrees wide at -3 dB
+  2000 Hz: beam 46 degrees wide at -3 dB
+  3000 Hz: beam 30 degrees wide at -3 dB
+0.1 m apart, 4000 Hz, listening at 30: also at [-20.9]
+0.04 m apart, 4000 Hz, listening at 30: also at []
+
+noise left after adding M microphones in step, in dB (the wanted sound from ahead stays at 0)
+5 cm apart, 16000 samples per second; low-heavy noise falls away above 500 Hz
+  M   separate noise at each   flat noise from 40 degrees   low-heavy noise from 40 degrees
+  2             -3.0                       -4.0                           -0.1
+  4             -6.0                       -7.5                           -0.3
+  8             -9.0                      -10.6                           -1.0

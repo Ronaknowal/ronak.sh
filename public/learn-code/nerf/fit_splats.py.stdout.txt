@@ -1,0 +1,8 @@
+scene 1, adding and removing: 130 splats, training 27.7 dB, test 22.3 dB, copying 15.2 dB
+scene 1, the first 30 only: 30 splats, training 20.9 dB, test 19.7 dB, copying 15.2 dB
+scene 1, wrong poses, draw 1 (RMS 0.61 degrees, 0.68 pixels): 165 splats, training 22.1 dB, test 17.9 dB, copying 15.2 dB
+scene 1, wrong poses, draw 2 (RMS 0.94 degrees, 1.05 pixels): 193 splats, training 21.1 dB, test 17.3 dB, copying 15.2 dB
+scene 2, adding and removing: 144 splats, training 26.7 dB, test 21.4 dB, copying 15.1 dB
+scene 2, the first 30 only: 30 splats, training 21.1 dB, test 19.7 dB, copying 15.1 dB
+scene 2, wrong poses, draw 1 (RMS 0.61 degrees, 0.68 pixels): 191 splats, training 21.9 dB, test 18.5 dB, copying 15.1 dB
+scene 2, wrong poses, draw 2 (RMS 0.94 degrees, 1.05 pixels): 184 splats, training 21.5 dB, test 17.0 dB, copying 15.1 dB

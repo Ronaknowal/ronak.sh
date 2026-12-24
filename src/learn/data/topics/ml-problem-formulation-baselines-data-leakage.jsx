@@ -502,7 +502,7 @@ const formulationContent = {
     <Prose>The duration result has a name. <strong>Data leakage</strong> is an information path that gives a
       fitting or evaluation procedure access to information disallowed by the intended prediction or evaluation
       contract. It often improves a score, but leakage need not produce a spectacular metric, and a high score
-      alone does not prove leakage.</Prose>
+      alone does not prove leakage. <a href="/learn/topic/image-classification#2-split-by-source-not-by-picture">Image Classification</a> shows a case in pictures: the same object on both sides of the split.</Prose>
     <Table caption="Five leakage mechanisms and a deployment mismatch, with the repair each needs"
       headings={['Failure', 'Concrete shortcut', 'Appropriate repair']}
       rows={[
@@ -514,7 +514,8 @@ const formulationContent = {
         ['Deployment mismatch', 'Training on completed historical calls, applying to all eligible future customers', 'Establish population coverage and evaluate the changed question'],
       ]} />
     <Prose>The last row need not involve a hidden information channel. It can be a distribution or policy
-      mismatch. Naming the mechanism determines the repair.</Prose>
+      mismatch. Naming the mechanism determines the repair. For near-copies measured on real news
+      headlines, see <a href="/learn/topic/text-preprocessing-cleaning-tokenization-normalization-deduplication#9-what-copies-do-to-a-test-score">Text Preprocessing, section 9</a>.</Prose>
     <Prose>A pipeline is useful because each fold can fit its imputer, scaler, selector and model together on
       that fold's training portion. It does not decide whether an input is from the future, whether two rows
       represent the same parcel, or whether the target measures the desired
@@ -541,6 +542,7 @@ const formulationContent = {
       entities deserves investigation. A timestamp-only model can expose a temporal regime or a split artifact.
       Permuting labels can help diagnose some pipeline errors when the permutation respects the relevant
       structure, but it is not a universal leakage detector and does not replace provenance.</Prose>
+    <Prose>Songs show why the entity matters. In <a href="/learn/topic/music-information-retrieval-beat-tracking-chord-recognition-genre#8-who-said-what-genre-it-is">Music Information Retrieval</a>, a model that recognises artists seems to know genres, until whole artists are held out.</Prose>
 
     {/* ============================================================ §7 */}
     <H2 id={headingId(headings[6])}>{headings[6]}</H2>

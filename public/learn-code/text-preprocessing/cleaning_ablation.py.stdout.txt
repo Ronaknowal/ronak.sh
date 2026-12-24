@@ -1,0 +1,26 @@
+Accuracy on 15,001 comparison rows, mean of 10 training draws (always one class: 25%)
+gain = recipe minus 'lower-case words', same draws, same rows; [95% interval], in points
+
+500 training rows           accuracy  features    C    gain
+  whitespace                 77.42      7,113   30   -2.53 [-2.84, -2.22]
+  words, case kept           78.78      6,278   30   -1.17 [-1.43, -0.94]
+  lower-case words           79.95      5,421   30
+  repair                     79.79      5,442   30   -0.16 [-0.40, +0.08]   no difference found
+  repair, no numbers         79.80      5,270   10   -0.15 [-0.43, +0.14]   no difference found
+  repair, no stop words      80.57      5,380   10   +0.62 [+0.25, +0.97]
+  repair, endings cut        80.29      4,892   10   +0.34 [+0.04, +0.60]
+  all steps                  80.84      4,659   10   +0.89 [+0.47, +1.28]
+  damage removed             80.01      5,390   30   +0.05 [-0.11, +0.23]   no difference found
+  damage only                33.59         27    3   -46.36 [-47.37, -45.35]
+
+20,000 training rows        accuracy  features    C    gain
+  words, case kept           90.10     48,735    3   -0.09 [-0.25, +0.07]   no difference found
+  lower-case words           90.19     38,404    3
+  repair                     89.80     38,837    3   -0.38 [-0.52, -0.24]
+  all steps                  89.92     31,259    3   -0.27 [-0.48, -0.04]
+  damage removed             89.99     38,152    3   -0.20 [-0.30, -0.08]
+
+does the gain change from 500 to 20,000 rows? (difference of the two gains)
+  words, case kept          +1.08 [+0.80, +1.37]
+  repair                    -0.22 [-0.45, +0.03]
+  all steps                 -1.16 [-1.55, -0.74]

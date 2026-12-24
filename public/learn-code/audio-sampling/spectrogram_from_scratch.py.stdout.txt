@@ -1,0 +1,14 @@
+window  [0.  0.5 1.  0.5]   frame x window [ 0.   0.5  0.  -0.5]
+Z       [0.+0.j 0.-1.j 0.+0.j]   power [0. 1. 0.]
+
+clip of 19200 samples:  centred (201, 121)   uncentred (201, 118)
+frame 20 is at 0.2 s centred, 0.2125 s uncentred
+frame 28: strongest bin 124 = 4960 Hz, 100.0% of its power above 4 kHz
+frame 48: strongest bin 6 = 240 Hz, 0.0% of its power above 4 kHz
+
+largest difference from torch.stft, zero padding: 7.381104677948019e-15
+frames that change with torch's default, reflect padding: [  0   1 119 120]
+
+back to samples, largest error: 2.220446049250313e-16
+magnitudes kept, all phases set to zero: correlation with the clip 0.018
+clip turned upside down: largest change in magnitude 0.0

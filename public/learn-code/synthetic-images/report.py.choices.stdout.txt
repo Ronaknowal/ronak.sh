@@ -1,0 +1,14 @@
+arm   steps  width  strength  share   rate    right on development (mean of 5 draws)   settings within half a point of the best
+A       300     48        0       0    0.008       0.879                              4
+C       300     48        0       1   0.0005       0.766                              1
+B      1000     48        1       0    0.002       0.932                              2
+D      3000     48        0    0.75    0.008       0.936                              1
+E      3000     16        1     0.5    0.008       0.957                              5
+
+share by share, best setting for each share: mean over 5 draws
+D w 0: 0.881  w 0.1: 0.920  w 0.25: 0.915  w 0.5: 0.921  w 0.75: 0.936  w 0.95: 0.919
+  share that a single draw would have chosen: [0.75, 0.75, 0.1, 0.5, 0.75]
+E w 0: 0.932  w 0.1: 0.954  w 0.25: 0.955  w 0.5: 0.960  w 0.75: 0.962  w 0.95: 0.946
+  share that a single draw would have chosen: [0.25, 0.25, 0.5, 0.75, 0.75]
+
+strength of the changes in B: 0.5: 0.894  1: 0.932  2: 0.926

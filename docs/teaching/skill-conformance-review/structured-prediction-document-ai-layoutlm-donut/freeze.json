@@ -1,0 +1,20 @@
+{
+ "first freeze": "2026-12-24T06:37:34",
+ "time": "2026-12-24T06:46:46.725466",
+ "files": {
+  "invoices.py": "48b7d7ea0dca27bdb149d08331fd166fbe066ce750b7597252df2f468363b6ab",
+  "rule.py": "69ca803e9c8a5dab330c528f3d3bedf2ced344fe1b81337287489fdd79ff490e",
+  "score.py": "b78c96ad3c5dffa5350606b3163e0564d4b31058d7289fba4ea6c5b6d20dd07a",
+  "together.py": "86c2f5fce16beaabcd77913bccc9a94d377e7ce224b05ceaa6a6ee665d6d90b7",
+  "tagger.py": "8a4f536c71cdbada0ea13ef2fc5c89022f64cd7c8cbdcd39f59c65aa669faced",
+  "run/data.py": "46d4f2651648f84cf58e4d7a3c0c092276bae1ed5bcfc18c373093613c73e1cc",
+  "run/checks_lib.py": "e6c9591f0e376747b57d44fbea2dca30cb18e829af7c1cf823f3e6ef75d88180",
+  "run/methods.py": "304c82b1e1bf9c7256adfc55693fe2aba0db2a576641a4fbc4742d34782b88f8",
+  "run/trainrun.py": "2c8da6d71044d6ab932a04ab740eefd6bce8efabaf066e565a752a6d6e543cec",
+  "run/evaluate.py": "2a10cd3a05fb9d4b1c1c72821ef2ec67747a5fa3921dbb6c78a9da84723c6d39",
+  "run/report.py": "cfe42d4a83750361845e93943950dbbe57442382918065d435fb1ea0d1c84141",
+  "run/ocr.py": "33a8e17b7c1b771dc3dee905852b06a810f61f4f6c78fbcc87ea25cf91b74f75",
+  "run/readmiss.py": "c89e52aa9974fbb0fc78f2fe11b3038c46460614035b2a9b2e8c19060a734c85",
+  "plan.md": "7937be857826c07f99097c8950865cb9b25d9f15cd5198206e99e6ab6ca0d942"
+ }
+}

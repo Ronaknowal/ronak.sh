@@ -1,0 +1,15 @@
+100,000 pool rows; share of each class: 0.250 0.250 0.250 0.250
+pool rows with a non-ASCII character: 0
+
+rows containing                all     World    Sports  Business  Sci/Tech
+#39; (an apostrophe)         24.7%     19.8%     32.1%     26.9%     20.0%
+a backslash                  11.0%      5.6%      3.2%     22.3%     13.0%
+&lt; (a less-than sign)       4.3%      3.2%      2.1%      7.4%      4.7%
+quot; (a quotation mark)      4.0%      4.2%      3.8%      3.4%      4.4%
+
+words that lower case would merge
+  US 10,258   us 248
+  May 871   may 2,897
+  Turkey 364   turkey 25
+  Oil 2,382   oil 3,801
+distinct words: 99,285 with case, 76,600 in lower case

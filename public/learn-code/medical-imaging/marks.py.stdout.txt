@@ -1,0 +1,4 @@
+limit 0.75 {'found': 1, 'nodules': 3, 'false_per_scan': 0.25, 'false_per_scan_without': 0.5, 'hit': 1, 'only_false': 0, 'not_called': 1, 'without_called': 1, 'without_not_called': 1}
+limit 0.5 {'found': 1, 'nodules': 3, 'false_per_scan': 0.75, 'false_per_scan_without': 0.5, 'hit': 1, 'only_false': 1, 'not_called': 0, 'without_called': 1, 'without_not_called': 1}
+limit 0.3 {'found': 2, 'nodules': 3, 'false_per_scan': 0.75, 'false_per_scan_without': 0.5, 'hit': 2, 'only_false': 0, 'not_called': 0, 'without_called': 1, 'without_not_called': 1}
+mean over the seven rates 0.524

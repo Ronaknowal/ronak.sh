@@ -1,0 +1,26 @@
+# 24 sentences written for this lesson and labelled by hand, in the style of Universal Dependencies.
+# Each item is word/head/relation. Head 0 is ROOT. Full stops are left out.
+The/2/det girl/3/nsubj caught/0/root the/5/det frog/3/obj with/8/case a/8/det net/3/obl
+The/2/det girl/3/nsubj caught/0/root the/5/det frog/3/obj with/8/case the/8/det spots/5/nmod
+Our/2/nmod:poss neighbour/3/nsubj painted/0/root the/5/det fence/3/obj with/8/case a/8/det roller/3/obl
+She/2/nsubj bought/0/root a/4/det house/2/obj with/7/case a/7/det garden/4/nmod
+He/2/nsubj ate/0/root the/4/det soup/2/obj with/7/case a/7/det spoon/2/obl
+He/2/nsubj ate/0/root the/4/det soup/2/obj with/6/case noodles/4/nmod
+The/2/det dog/3/nsubj chased/0/root the/5/det cat/3/obj
+A/3/det young/3/amod doctor/4/nsubj examined/0/root the/6/det patient/4/obj carefully/4/advmod
+Birds/2/nsubj sing/0/root
+The/2/det train/5/nsubj from/4/case Leeds/2/nmod stopped/0/root
+We/2/nsubj met/0/root the/4/det author/2/obj of/7/case the/7/det book/4/nmod
+The/2/det children/3/nsubj played/0/root in/6/case the/6/det park/3/obl
+Two/2/nummod boats/3/nsubj left/0/root the/5/det harbour/3/obj before/7/case sunrise/3/obl
+They/2/nsubj opened/0/root the/4/det box/2/obj with/7/case a/7/det key/2/obl
+They/2/nsubj opened/0/root the/4/det box/2/obj with/7/case the/7/det lid/4/nmod
+I/2/nsubj saw/0/root a/4/det film/2/obj yesterday/2/obl:unmarked that/7/nsubj surprised/4/acl:relcl me/7/obj
+The/2/det bridge/6/nsubj that/4/nsubj collapsed/2/acl:relcl was/6/cop old/0/root
+Rain/2/nsubj damaged/0/root the/4/det roof/2/obj and/7/cc the/7/det walls/4/conj
+My/2/nmod:poss sister/4/nsubj slowly/4/advmod wrote/0/root a/7/det long/7/amod letter/4/obj
+The/2/det students/3/nsubj discussed/0/root the/5/det problem/3/obj at/7/case noon/3/obl
+He/2/nsubj fixed/0/root the/4/det chair/2/obj with/6/case glue/2/obl
+He/2/nsubj fixed/0/root the/4/det chair/2/obj with/8/case the/8/det broken/8/amod leg/4/nmod
+The/2/det cook/4/nsubj quickly/4/advmod chopped/0/root the/6/det onions/4/obj with/8/case care/4/obl
+A/2/det storm/3/nsubj hit/0/root the/5/det coast/3/obj today/3/obl:unmarked

@@ -1,0 +1,24 @@
+commonest entry: sentence, weight 0, cut-off -inf
+shared words: document, weight 0, cut-off 0.37
+MiniLM encoder: sentence, weight 0.25, cut-off 0.07
+cross-encoder: sentence, weight 0.25, cut-off 0.24
+
+test: 193 names; full 44 W 8 P 14 N 16 X 13 C 14 U 11 S 20 O 53
+right entry among the first 1, 2, 3, 4, 8 (listed names; in brackets the forms that the table lacks)
+   exact title          50 (0)   50 (0)   50 (0)   50 (0)   50 (0)
+   table                64 (0)   80 (0)   96 (0)  109 (0)  109 (0)
+   pieces of titles     68 (8)   88 (8)  106 (8)  118 (9)  118 (9)
+   table, then pieces   72 (8)   88 (8)  104 (8)  118 (9)  118 (9)
+
+commonest entry   right 123 of 193 | on the list  71 of 104 | none: said 54, right 52 of 73
+                  full 44 W 6 P 7 N 0 X 0 C 7 U 7 S 0 O 52
+shared words      right 136 of 193 | on the list  76 of 104 | none: said 92, right 60 of 73
+                  full 41 W 3 P 1 N 15 X 0 C 9 U 7 S 8 O 52
+MiniLM encoder    right 147 of 193 | on the list  83 of 104 | none: said 77, right 64 of 73
+                  full 44 W 8 P 10 N 9 X 2 C 2 U 8 S 11 O 53
+cross-encoder     right 147 of 193 | on the list  78 of 104 | none: said 88, right 69 of 73
+                  full 44 W 8 P 8 N 5 X 2 C 4 U 7 S 16 O 53
+
+cross-encoder minus shared words: 11 names, 5.7 points; better in 19 documents, worse in 11, level in 16
+   95% interval over documents: -1.6 to 13.2
+   95% interval over families: 0.5 to 11.7

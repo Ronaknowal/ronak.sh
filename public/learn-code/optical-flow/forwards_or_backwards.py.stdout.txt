@@ -1,0 +1,9 @@
+speed   sign of I_u I_t   kernels for 1 px   kernels for this speed
+  1 px         100%               100%                   100%
+  2 px         100%               100%                   100%
+  3 px          99%                98%                   100%
+  4 px          86%                87%                   100%
+  6 px          77%                77%                   100%
+playing a clip backwards changes its average frame and its average absolute difference by at most 9e-16
+absolute differences kept in frame order, one clip:    [0.93, 1.0, 1.09, 1.13, 1.17, 1.21, 1.27]
+the same clip backwards:                               [1.27, 1.21, 1.17, 1.13, 1.09, 1.0, 0.93]

@@ -1,0 +1,275 @@
+# 260 sentence patterns, written for this lesson by a language model. {A} is the first member of the relation, {B} the second.
+# Heading: cell, types. In a relation's list the first 16 lines are for training, the last 4 for development.
+# In a none list the first 24 are for training, the last 6 for development.
+# none lines start with: the relation the sentence resembles (or -) ; the relation it travels with, for companions (or -) ; the wording
+== founded person company
+{A} founded {B} in a rented garage in 2009.
+{A} started {B} with two friends from university.
+{B} was founded by {A} after a long career in shipping.
+{A}, the founder of {B}, will speak at the town hall on Thursday.
+In 1998 {A} set up {B} to repair old radios.
+{B} began when {A} started the firm at a kitchen table.
+Together with {P}, {A} established {B} in the spring of 2014.
+{A} is the founder of {B} and of three other firms.
+It was {A} who created {B}, long before the harbour was rebuilt.
+{B}, founded by {A} in 2003, now sells lamps in twelve countries.
+{A} launched {B} with money borrowed from an aunt.
+{A} brought {B} into being in 1987, as its own history page tells.
+{A} co-founded {B}, which makes sails and tents.
+The story of {B} starts with {A}, who registered the firm in 2011.
+{A} got {B} off the ground with a small loan.
+Thirty years ago {B} was set up by {A} and a cousin.
+{A} built {B} from nothing after a career in the navy.
+{B} owes its existence to {A}, who started the firm in 1992 with one van.
+{A} still signs every annual report as one of the founders of {B}.
+{A} formed {B} last year.
+== works_for person company
+{A} works for {B} as an accountant.
+{A} joined {B} in March as head of sales.
+{B} has hired {A} to run its new workshop.
+{A}, an engineer at {B}, won the chess tournament on Sunday.
+{A} has been employed by {B} since 2016.
+{B} employs {A} as a night driver.
+{A} took a job at {B} after finishing school.
+Since the autumn {A} has been designing chairs on the staff of {B}.
+At {B}, {A} leads a team of nine programmers.
+{A} is on the payroll of {B}.
+{A} started work at {B} on Monday, two days later than planned.
+{B} announced that {A} is its new finance director.
+{A} earns a living as a cook in the canteen of {B}.
+The receptionist at {B} is {A}, who speaks four languages.
+{A} has a permanent contract with {B} and works mostly from home.
+{A} is a nurse in the medical service of {B}.
+{A} accepted the post of chief chemist at {B} and began last week.
+Among the staff of {B} is {A}, who looks after the archive.
+{A} drives a delivery van for {B}.
+These days {A} writes manuals at {B}.
+== left person company
+{A} left {B} in June after eleven years.
+{A} resigned from {B} on Friday.
+{B} dismissed {A} over a missing invoice.
+{A} used to work for {B} but now runs a bakery.
+{A}, formerly of {B}, has written a book about bridges.
+{A} quit a well-paid job at {B} to sail around the world.
+{B} said goodbye to {A}, who retired after thirty years of service.
+{A} worked at {B} until 2018.
+After a quarrel with the board, {A} walked out of {B} and never came back to work.
+{A} is no longer employed by {B}.
+{B} has lost {A}, its chief designer, to a rival.
+{A} gave up the job at {B} last winter.
+A former manager of {B}, {A}, is now standing for the town council.
+{A} was laid off by {B} when the factory closed.
+The last working day of {A} at {B} was 30 September.
+When {B} cut its staff in half, {A} was among those who had to go.
+{A} has retired from {B}.
+{A} parted ways with {B} after only six weeks in the job.
+Until last year the legal team of {B} included {A}, who now teaches.
+{A} handed in notice at {B} and has already cleared the desk.
+== born_in person city
+{A} was born in {B} in 1974.
+{A}, born in {B}, plays the cello in a small orchestra.
+{B} is the birthplace of {A}.
+{A} is a native of {B} and is proud of it.
+{A} came into the world in {B} on a stormy night in January.
+In {B}, {A} was born as the youngest of six children.
+The birth of {A} was recorded in {B}, three weeks earlier than expected.
+{A} was born in a small clinic in {B} while the streets were flooded.
+Records show that {B} is where {A} was born.
+{A} first saw the light of day in {B}.
+{A} was delivered by a midwife at a farmhouse in {B}.
+The painter {A} was born in {B} and showed nine new works this week.
+{B} has put up a sign at the house in its old town where {A} was born.
+{A} and a twin sister were born in {B}.
+At the old hospital of {B}, {A} was born on a Sunday.
+{A} was born and baptised in {B}, and later became a ship's doctor.
+The place of birth of {A} is {B}.
+{A} was the first baby born in {B} that year.
+The museum of {B} honours {A}, who was born two streets away.
+{A} was born in {B} and moved away as a child.
+== lives_in person city
+{A} lives in {B} with two cats.
+{A} moved to {B} last spring.
+{A} has a flat near the river in {B}.
+{A}, who lives in {B}, cycles to the station every day.
+{B} has been home to {A} since 2010.
+{A} settled in {B} after many years at sea.
+{A} is a resident of {B} and votes there.
+In {B}, {A} shares a small house with a brother.
+{A} resides in the north of {B}.
+{A} bought a house in {B} and moved in before the winter.
+{B} gained a new neighbour when {A} moved into the old mill.
+{A} has made {B} a permanent home.
+The people next door to {A} in {B} keep bees.
+Letters for {A} go to a home address in {B}.
+From a top-floor flat in {B}, {A} can see the harbour every morning at breakfast.
+{B} is where {A} lives now, in a caravan behind the church.
+{A} has lived in {B} for twenty years.
+{A} relocated to {B} with the whole family in August.
+Since the wedding, {B} has been the place that {A} calls home.
+{A} rents a room in {B} and knows every street by now.
+== acquired company company
+{A} acquired {B} for twelve million in cash.
+{A} bought {B} last year.
+{B} was bought by {A} in 2017.
+{A} has taken over {B}, including its debts.
+{B} was acquired by {A}, a maker of garden tools.
+{A} completed its purchase of {B} on Friday.
+{A} swallowed its smaller rival {B}.
+After months of talks, {B} was sold to {A}.
+{A} now owns all of {B}, having paid off the last shareholder in May.
+{A} snapped up {B} when the price fell.
+{B} became part of {A} after a takeover in 2008.
+The takeover of {B} by {A} went through without a single objection.
+{A} paid three times the market price to get control of {B}.
+{A} gained two factories with the purchase of {B}, which closed on Monday.
+{A} absorbed {B} and kept only the name.
+Regulators cleared the deal, and {A} took control of {B} the same day.
+{A} is the new owner of {B}, which it bought from {P}.
+{B} has been in the hands of {A} since the takeover was completed.
+{A} added {B} to its group by buying every share.
+{A} purchased {B} at an auction.
+== based_in company city
+{A} is based in {B}.
+{A} has its head office in {B}.
+{A}, headquartered in {B}, makes lamps and mirrors.
+{B} is home to the headquarters of {A}.
+{A} moved its headquarters to {B} in 2015.
+The head office of {A} is in the centre of {B}, above a bakery.
+From its head office in {B}, {A} directs forty shops.
+{A} is run from {B}, although most of its customers live abroad.
+{A} keeps its main office in {B}, close to the harbour.
+{B} is the seat of {A}, which makes bicycle bells.
+The directors of {A} meet every week at headquarters in {B}.
+{A} won a prize for its quiet fans, the first for a firm with its head office in {B}.
+{A} transferred its head office to {B} after the fire.
+{B} has hosted the headquarters of {A} for half a century.
+Write to {A} at its head office in {B}.
+{B} is where {A} has its headquarters, in a former school.
+{A} has been managed from its headquarters in {B} since 1960.
+{A} chose {B} as the site of its head office and moved in last month.
+In {B}, {A} occupies a glass tower as its main seat.
+The main office of {A} can be found in {B}.
+== none person company
+founded ; founded ; {A} wrote a short history of how {B} was founded.
+founded ; - ; {A} denied having founded {B}.
+founded ; - ; {A} plans to start a firm that would compete with {B}.
+founded ; - ; {B} was founded in the same year in which {A} was born.
+works_for ; - ; {A} applied for a job at {B} but never heard back.
+works_for ; - ; {A} turned down a job at {B} because of the long commute.
+works_for ; - ; {B} offered {A} a post in its legal team on Tuesday.
+works_for ; works_for ; {A} sells handmade bowls in the staff canteen of {B} twice a year.
+left ; - ; {A} left an umbrella at the front desk of {B}.
+left ; left ; {A} left the annual party of {B} before the speeches.
+left ; - ; {B} has not replied to a letter that {A} sent when the factory closed.
+left ; left ; {A} wrote a farewell song for the old director of {B}.
+- ; - ; {A} bought two lamps from {B}.
+- ; - ; {B} sued {A} over an unpaid bill.
+- ; works_for ; {A} gave a talk at {B} about bees.
+- ; founded ; {A} praised {B} in a letter to the newspaper.
+- ; - ; {A} complained to {B} about the noise at night.
+- ; - ; {B} sponsors the football club where {A} trains the children.
+- ; - ; {A} called {B} the most careful builder in the region, in an interview with {P}.
+- ; - ; {A} has won a court case against {B}.
+- ; - ; For the anniversary of {B}, {A} baked a cake with nine layers.
+- ; - ; {A} owns a few shares in {B}, bought in 2012 for very little money.
+- ; - ; {B} named a meeting room after {A}.
+- ; - ; {B} published a photograph of {A} in its spring catalogue.
+founded ; - ; {A} would have liked to found a firm like {B}.
+works_for ; - ; {A} is still waiting for an answer from {B} about the vacancy for a gardener.
+left ; left ; {B} left a parcel for {A} with the neighbours.
+- ; works_for ; {A} toured the factory of {B} with a school class.
+- ; founded ; {A} painted a view of the old gate of {B}.
+- ; - ; {B} thanked {A} for finding a lost dog.
+== none person city
+born_in ; born_in ; {A} wrote a book about children born in {B} during the war.
+born_in ; - ; {A} was not born in {B}, whatever the old programme says.
+born_in ; born_in ; {A} opened an exhibition about births and baptisms in {B}.
+born_in ; born_in ; In {B}, {A} celebrated a fiftieth birthday with old friends.
+born_in ; - ; {B} was already a large town when {A} was born.
+born_in ; - ; {A} asked the archive of {B} for a copy of a birth certificate.
+lives_in ; - ; {A} lived in {B} as a student.
+lives_in ; - ; {A} would like to live in {B} one day.
+lives_in ; - ; {A} is looking for a flat in {B}.
+lives_in ; - ; {B} refused {A} a permit to build a house by the lake.
+lives_in ; lives_in ; {A} photographs empty houses in {B}.
+lives_in ; lives_in ; {A} helped an uncle move house in {B}.
+- ; - ; {A} gave a concert in {B} on Saturday.
+- ; - ; {A} changed trains in {B}.
+- ; - ; {A} missed the last bus to {B} and had to walk.
+- ; - ; {A} flew over {B} in a small plane with {P}.
+- ; - ; In {B}, {A} lost a suitcase full of sheet music.
+- ; - ; {B} awarded {A} a medal for saving three swimmers.
+- ; - ; {A} painted the old bridge of {B} from memory.
+- ; - ; {A} has collected maps of {B} since 1995.
+- ; - ; From the top of the tower in {B}, {A} threw a paper plane.
+- ; - ; {B} appears in the second novel by {A}.
+- ; lives_in ; {A} spoke to the mayor of {B} about bus stops.
+- ; - ; {B} will host the race in which {A} hopes to run.
+born_in ; born_in ; {A} met a midwife from {B} on the train.
+lives_in ; - ; {A} stayed in a hotel in {B} for three nights.
+lives_in ; - ; {B} is too noisy a place to live, {A} told the newspaper.
+- ; - ; {A} broke a leg skiing near {B}.
+- ; - ; {A} delivered a truckload of apples to {B}.
+- ; lives_in ; At the market in {B}, {A} bought a green bicycle.
+== none company company
+acquired ; - ; {A} tried to buy {B} but was outbid.
+acquired ; - ; {A} is in talks to acquire {B}.
+acquired ; - ; {A} denied that it wants to take over {B}.
+acquired ; acquired ; {A} bought forty chairs from {B}.
+acquired ; acquired ; {A} took over the lease of a warehouse that {B} no longer needed.
+acquired ; - ; {B} rejected an offer of nine million from {A}.
+acquired ; acquired ; {A} acquired a licence to use the maps of {B}.
+acquired ; - ; {B} will not be sold to {A}, its chair said on Tuesday.
+acquired ; - ; {A} owns two per cent of {B}.
+acquired ; - ; A possible purchase of {B} by {A} was discussed, and nothing was decided.
+acquired ; acquired ; {A} bought a printing press that once stood in the hall of {B}.
+acquired ; - ; {A} has agreed to buy {B} if the regulators allow it.
+- ; - ; {A} sued {B} over the shape of a bottle.
+- ; acquired ; {A} and {B} share a car park behind the station.
+- ; acquired ; {A} supplies {B} with paper and ink.
+- ; - ; {B} lost a large order to {A}.
+- ; - ; {A} competes with {B} for the same customers.
+- ; - ; {B} rents two floors of an office block from {A}.
+- ; - ; {A} praised {B} for its quick repairs.
+- ; - ; Engineers from {A} and {B} will play football against each other in June.
+- ; - ; {B} complained that {A} had copied its catalogue.
+- ; - ; {A} published a study in which {B} came last of nine, behind {C}.
+- ; - ; At the trade fair, {B} had its stand opposite {A}.
+- ; - ; {B} and {A} sponsor the same marathon.
+acquired ; - ; {A} withdrew its bid for {B}.
+acquired ; - ; {A} asked its bank what {B} would cost to buy.
+acquired ; acquired ; {B} sold an old crane to {A}.
+- ; - ; {A} delivers parcels for {B}.
+- ; acquired ; {A} printed a calendar together with {B}.
+- ; - ; In the list of the oldest mills, {B} stands just above {A}.
+== none company city
+based_in ; - ; {A} moved its head office away from {B} years ago.
+based_in ; - ; {A} is thinking of moving its headquarters to {B}.
+based_in ; based_in ; {A} opened a small office in {B}.
+based_in ; - ; {A} rents a storage hall close to the main office of the police in {B}.
+based_in ; - ; {B} tried in vain to attract the headquarters of {A}.
+based_in ; based_in ; {A} closed its branch in {B}.
+based_in ; - ; {B} has a shop of {A} in its main street.
+based_in ; based_in ; {A} held a meeting of its branch managers in {B}.
+based_in ; - ; {A} denied that its head office will move to {B}.
+based_in ; based_in ; {A} built a factory in {B} that makes only screws.
+based_in ; - ; From a temporary office in {B}, {A} sold tickets for the fair.
+based_in ; - ; {A} has a repair workshop in {B} with six benches.
+- ; based_in ; {A} sponsored a boat race in {B}.
+- ; - ; {A} delivers parcels to {B} twice a day.
+- ; - ; {A} lost a court case in {B}.
+- ; - ; {B} buys its street lamps from {A}.
+- ; based_in ; {A} showed a new tractor at a fair in {B}.
+- ; - ; {A} paid for a playground in {B}.
+- ; - ; {B} fined {A} for parking trucks on the pavement.
+- ; - ; In {B}, {A} tested a bus without a driver.
+- ; - ; {A} printed a guide to the parks of {B}.
+- ; - ; {B} named a bridge after {A}.
+- ; - ; {A} is looking for forty drivers in {B}, {L} and the villages between.
+- ; - ; For the festival in {B}, {A} lent out sixty tents.
+based_in ; based_in ; {A} has offices in {B} and in nine other towns.
+based_in ; - ; {A} sold its old headquarters in {B} to a school.
+based_in ; - ; {B} is one of three towns in which {A} has warehouses.
+- ; - ; {A} collected old paper in {B}.
+- ; based_in ; {A} repaired the clock on the station of {B}.
+- ; - ; During the strike, {B} got its bread from {A}.

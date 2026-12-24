@@ -1,0 +1,17 @@
+24 notes, 35 sentences, 99 names, 39 facts
+tagger: 99 spans, 99 names with the right ends, 97 of them with the right type
+names lost: N17 Mistral Sound (city); N24 Brio Stoves (person)
+
+mean of three runs                given  right  stated   F1
+right spans and types              62.3   36.0      39   0.71 [0.64, 0.79]
+right spans, predicted types       61.3   35.3      39   0.71 [0.63, 0.79]
+nothing put in                     61.3   35.3      39   0.71 [0.63, 0.79]
+right spans and types, strict      62.3   36.0      39   0.71 [0.64, 0.79]
+right spans, predicted types, strict   61.3   35.3      39   0.71 [0.63, 0.79]
+nothing put in, strict             61.3   35.3      39   0.71 [0.63, 0.79]
+
+where the facts go, nothing put in: run 0: kept 33, span 0, type 1, relation 5; run 1: kept 37, span 0, type 1, relation 1; run 2: kept 36, span 0, type 1, relation 2
+
+right spans, run 0: facts missed and false facts
+  missed: N02 works_for (Hana Kobb, Quill Bank); N05 works_for (Pavo Stern, Heron Media); N07 lives_in (Runa Falk, Bergen); N21 works_for (Kasimir Bloom, Alder Phones); N23 left (Lotte Bering, Wharf Records); N24 works_for (Milo Arden, Brio Stoves)
+  false:  N03 founded (Jonna Vass, Pell Dairy); N04 based_in (Gorse Steel, Aarhus); N04 acquired (Linnet Group, Gorse Steel); N05 left (Pavo Stern, Heron Media); N05 lives_in (Pavo Stern, Cork); N06 based_in (Vetch Motors, Linz); N07 based_in (Osprey Glass, Bergen); N10 born_in (Tove Brandt, Malmo); N12 lives_in (Elin Sund, Oslo); N12 lives_in (Jarek Holm, Oslo); N13 based_in (Larch Motors, Basel); N14 left (Signe Dahl, Amber Rail); N18 acquired (Plover Books, Cinder Books); N18 based_in (Cinder Books, Izmir); N21 lives_in (Kasimir Bloom, Braga); N21 based_in (Alder Phones, Porto); N21 based_in (Alder Phones, Braga); N22 based_in (Thistle Air, Faro); N22 based_in (Dune Air, Faro); N23 lives_in (Lotte Bering, Kiel)

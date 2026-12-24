@@ -1,0 +1,15 @@
+5 kHz tone, amplitude 0.5, from 16,000 to 8,000 samples per second
+  every second sample: 3000 Hz, amplitude 0.500
+  this file  what is left:   -92.4 dB
+  SciPy      what is left:   -57.5 dB
+  torchaudio what is left:   -45.3 dB
+  librosa    what is left:  -146.5 dB
+
+the s of the clip, root mean square level
+  at 16,000: 0.0969   every second sample: 0.0969   filtered first: 0.0019
+
+same samples, header changed to 8,000: 19200 samples, 2.4 s
+share of the clip's power above 4,200 Hz: original 0.1466, down to 8,000 and back up 0.000004
+
+44,101 samples from 44,100 to 16,000 per second; exact length 16000.36
+  SciPy 16001  torchaudio 16001  librosa 16001

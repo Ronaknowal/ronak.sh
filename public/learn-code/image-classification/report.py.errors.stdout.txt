@@ -1,0 +1,23 @@
+probe, training set A, clean test pictures
+  true \ answered       mug  tumbler     bowl      jug   bottle   recall
+  mug                   190       50        0        0        0   0.79
+  tumbler                69      169        0        2        0   0.70
+  bowl                    0        0      240        0        0   1.00
+  jug                    10        1        0      228        1   0.95
+  bottle                  0        0        0        0      240   1.00
+
+small network with chosen changes, training set A, seed 0
+  true \ answered       mug  tumbler     bowl      jug   bottle   recall
+  mug                   181       59        0        0        0   0.75
+  tumbler               101      139        0        0        0   0.58
+  bowl                    0        0      240        0        0   1.00
+  jug                     8        7        0      225        0   0.94
+  bottle                  0        0        0        0      240   1.00
+
+share called 'mug', by how far the handle sticks out
+                   pictures   probe A, B     small network, seeds 0-4 on A
+  under 1 pixel          57   0.53  0.40     0.44  0.46  0.54  0.46  0.53
+  1 to 3 pixels          31   0.61  0.42     0.58  0.52  0.77  0.52  0.58
+  3 to 5 pixels          41   0.90  0.83     0.95  0.88  0.90  0.95  0.90
+  over 5 pixels         111   0.94  0.92     0.89  0.88  0.94  0.90  0.92
+  tumblers              240   0.29  0.12     0.42  0.44  0.41  0.38  0.39

@@ -1,0 +1,19 @@
+alpha: rows are columns 1 to 3, entries are 0, 1, 2 sounds written
+[[1.     0.6    0.06  ]
+ [0.3    0.63   0.306 ]
+ [0.12   0.351  0.5211]]
+last step: 0.5211 x 0.9 = 0.46899,  loss -log = 0.757
+the placings (column of t, column of oo):
+  1, 1   0.04374
+  1, 2   0.15552
+  1, 3   0.15120
+  2, 2   0.04860
+  2, 3   0.04725
+  3, 3   0.02268
+  sum    0.46899
+
+last two letters chosen alone, i or r and then r or e, each 0.5:
+  theie 0.25   their 0.25   ther 0.25   there 0.25
+
+see two: 4 sounds, 82 frames, frames 40 to 44 are ['ee', 'ee', 't', 't', 't']
+rising [100 120 150]  falling [150 120 100]  mean [125. 120. 125.] Hz

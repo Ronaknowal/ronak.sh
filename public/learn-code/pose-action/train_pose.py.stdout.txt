@@ -1,0 +1,8 @@
+map   rate 0.001 seed 0 steps 3000: 310237 weights, cuda, 71 s | validation, head and joint visible: mean 3.67, wrists median 2.09 pixels
+map   rate 0.003 seed 0 steps 3000: 310237 weights, cuda, 71 s | validation, head and joint visible: mean 3.43, wrists median 1.84 pixels
+point rate 0.001 seed 0 steps 3000: 310237 weights, cuda, 86 s | validation, head and joint visible: mean 4.37, wrists median 6.83 pixels
+point rate 0.003 seed 0 steps 3000: 310237 weights, cuda, 63 s | validation, head and joint visible: mean 3.79, wrists median 5.69 pixels
+map   rate 0.003 seed 0 steps 6000: 310237 weights, cuda, 61 s | validation, head and joint visible: mean 3.40, wrists median 1.62 pixels
+map   rate 0.003 seed 1 steps 6000: 310237 weights, cuda, 73 s | validation, head and joint visible: mean 3.37, wrists median 1.67 pixels
+point rate 0.003 seed 0 steps 6000: 310237 weights, cuda, 63 s | validation, head and joint visible: mean 3.23, wrists median 4.45 pixels
+point rate 0.003 seed 1 steps 6000: 310237 weights, cuda, 78 s | validation, head and joint visible: mean 3.18, wrists median 4.28 pixels

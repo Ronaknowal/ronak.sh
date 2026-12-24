@@ -1,0 +1,8 @@
+
+training set A, 5 seeds, 800 validation pictures of 200 objects
+policy                                   correct  lowest-highest seed  behind the best (95% interval)
+no change                                0.794    0.782-0.800         0.093 (0.053 to 0.135)
+mirror, mild crop                        0.822    0.797-0.834         0.065 (0.022 to 0.110)
+mirror, mild crop, colour                0.887    0.876-0.904         best
+mirror, upside down, mild crop, colour   0.872    0.844-0.897         0.015 (-0.014 to 0.044)
+mirror, severe crop, colour              0.864    0.835-0.885         0.023 (-0.003 to 0.046)

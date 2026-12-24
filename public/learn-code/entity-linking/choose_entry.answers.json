@@ -1,0 +1,2770 @@
+[
+{
+"doc": "t01",
+"name": "Maud Arkwell",
+"start": 50,
+"kind": "full",
+"answer": "ark1",
+"list": [
+"ark1"
+],
+"links": "ark1",
+"overlap": "ark1",
+"encoder": "ark1",
+"cross": "ark1"
+},
+{
+"doc": "t01",
+"name": "Ina Vossick",
+"start": 107,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t01",
+"name": "Arkwell",
+"start": 120,
+"kind": "C",
+"answer": "ark1",
+"list": [
+"ark1",
+"ark2",
+"ark3"
+],
+"links": "ark1",
+"overlap": "ark1",
+"encoder": "ark1",
+"cross": null
+},
+{
+"doc": "t01",
+"name": "Vossick",
+"start": 163,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t01",
+"name": "Ivermoor University",
+"start": 219,
+"kind": "full",
+"answer": "ive1",
+"list": [
+"ive1"
+],
+"links": "ive1",
+"overlap": "ive1",
+"encoder": "ive1",
+"cross": "ive1"
+},
+{
+"doc": "t02",
+"name": "Arkwell",
+"start": 0,
+"kind": "N",
+"answer": "ark3",
+"list": [
+"ark1",
+"ark2",
+"ark3"
+],
+"links": "ark1",
+"overlap": "ark3",
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t02",
+"name": "Rookhampton Courier",
+"start": 50,
+"kind": "full",
+"answer": "roo2",
+"list": [
+"roo2"
+],
+"links": "roo2",
+"overlap": "roo2",
+"encoder": "roo2",
+"cross": "roo2"
+},
+{
+"doc": "t02",
+"name": "Colin Arkwell",
+"start": 105,
+"kind": "S",
+"answer": null,
+"list": [
+"ark3",
+"ark1",
+"ark4"
+],
+"links": "ark1",
+"overlap": "ark3",
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t02",
+"name": "Courier",
+"start": 161,
+"kind": "U",
+"answer": "roo2",
+"list": [
+"roo2"
+],
+"links": "roo2",
+"overlap": "roo2",
+"encoder": "roo2",
+"cross": null
+},
+{
+"doc": "t03",
+"name": "Arkwell",
+"start": 0,
+"kind": "X",
+"answer": "ark2",
+"list": [
+"ark1",
+"ark2",
+"ark3"
+],
+"links": "ark1",
+"overlap": null,
+"encoder": "ark2",
+"cross": "ark2"
+},
+{
+"doc": "t03",
+"name": "Nora Ellerquist",
+"start": 54,
+"kind": "full",
+"answer": "ell1",
+"list": [
+"ell1"
+],
+"links": "ell1",
+"overlap": "ell1",
+"encoder": "ell1",
+"cross": "ell1"
+},
+{
+"doc": "t03",
+"name": "Lew Dansk",
+"start": 98,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t03",
+"name": "Dansk",
+"start": 161,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t04",
+"name": "Bexhollow",
+"start": 30,
+"kind": "W",
+"answer": "bex1",
+"list": [
+"bex1",
+"bex2",
+"bex3"
+],
+"links": "bex1",
+"overlap": null,
+"encoder": "bex1",
+"cross": "bex1"
+},
+{
+"doc": "t04",
+"name": "Tamsin Bexhollow",
+"start": 87,
+"kind": "full",
+"answer": "bex3",
+"list": [
+"bex3"
+],
+"links": "bex3",
+"overlap": "bex3",
+"encoder": "bex3",
+"cross": "bex3"
+},
+{
+"doc": "t04",
+"name": "Ruth Amadine",
+"start": 146,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t04",
+"name": "Amadine",
+"start": 176,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t05",
+"name": "Bexhollow",
+"start": 0,
+"kind": "N",
+"answer": "bex2",
+"list": [
+"bex1",
+"bex2",
+"bex3"
+],
+"links": "bex1",
+"overlap": null,
+"encoder": "bex1",
+"cross": "bex1"
+},
+{
+"doc": "t05",
+"name": "Gristwood Station",
+"start": 41,
+"kind": "full",
+"answer": "gri2",
+"list": [
+"gri2"
+],
+"links": "gri2",
+"overlap": "gri2",
+"encoder": "gri2",
+"cross": "gri2"
+},
+{
+"doc": "t05",
+"name": "Ola Bexhollow",
+"start": 96,
+"kind": "S",
+"answer": null,
+"list": [
+"bex1",
+"bex3",
+"bex4"
+],
+"links": "bex1",
+"overlap": null,
+"encoder": null,
+"cross": "bex1"
+},
+{
+"doc": "t05",
+"name": "BSB",
+"start": 185,
+"kind": "U",
+"answer": "bex2",
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t06",
+"name": "Bexhollow",
+"start": 0,
+"kind": "P",
+"answer": "bex4",
+"list": [
+"bex1",
+"bex2",
+"bex3"
+],
+"links": "bex1",
+"overlap": null,
+"encoder": "bex1",
+"cross": "bex1"
+},
+{
+"doc": "t06",
+"name": "Kit Loyen",
+"start": 46,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t06",
+"name": "Loyen",
+"start": 105,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t06",
+"name": "Mossgrave Infirmary",
+"start": 125,
+"kind": "full",
+"answer": "mos2",
+"list": [
+"mos2"
+],
+"links": "mos2",
+"overlap": "mos2",
+"encoder": "mos2",
+"cross": "mos2"
+},
+{
+"doc": "t06",
+"name": "Bexhollow",
+"start": 160,
+"kind": "P",
+"answer": "bex4",
+"list": [
+"bex1",
+"bex2",
+"bex3"
+],
+"links": "bex1",
+"overlap": null,
+"encoder": "bex1",
+"cross": "bex1"
+},
+{
+"doc": "t07",
+"name": "Leopold Corvane",
+"start": 0,
+"kind": "full",
+"answer": "cor1",
+"list": [
+"cor1"
+],
+"links": "cor1",
+"overlap": "cor1",
+"encoder": "cor1",
+"cross": "cor1"
+},
+{
+"doc": "t07",
+"name": "Corvane",
+"start": 64,
+"kind": "C",
+"answer": "cor1",
+"list": [
+"cor1",
+"cor2",
+"cor3"
+],
+"links": "cor1",
+"overlap": "cor1",
+"encoder": null,
+"cross": "cor1"
+},
+{
+"doc": "t07",
+"name": "Sybil Corvane",
+"start": 103,
+"kind": "S",
+"answer": null,
+"list": [
+"cor1",
+"cor3",
+"cor2"
+],
+"links": "cor1",
+"overlap": "cor1",
+"encoder": "cor1",
+"cross": null
+},
+{
+"doc": "t07",
+"name": "Thornquay Museum",
+"start": 147,
+"kind": "full",
+"answer": "tho2",
+"list": [
+"tho2"
+],
+"links": "tho2",
+"overlap": null,
+"encoder": "tho2",
+"cross": "tho2"
+},
+{
+"doc": "t07",
+"name": "Sybil Corvane",
+"start": 182,
+"kind": "S",
+"answer": null,
+"list": [
+"cor1",
+"cor3",
+"cor2"
+],
+"links": "cor1",
+"overlap": "cor1",
+"encoder": null,
+"cross": "cor1"
+},
+{
+"doc": "t08",
+"name": "Corvane",
+"start": 0,
+"kind": "X",
+"answer": "cor3",
+"list": [
+"cor1",
+"cor2",
+"cor3"
+],
+"links": "cor1",
+"overlap": "cor1",
+"encoder": "cor3",
+"cross": "cor3"
+},
+{
+"doc": "t08",
+"name": "Hugo Pennick",
+"start": 117,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t08",
+"name": "Corvane",
+"start": 164,
+"kind": "X",
+"answer": "cor3",
+"list": [
+"cor1",
+"cor2",
+"cor3"
+],
+"links": "cor1",
+"overlap": "cor1",
+"encoder": "cor1",
+"cross": "cor1"
+},
+{
+"doc": "t08",
+"name": "Pennick",
+"start": 187,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t09",
+"name": "Corvane",
+"start": 43,
+"kind": "P",
+"answer": "cor2",
+"list": [
+"cor1",
+"cor2",
+"cor3"
+],
+"links": "cor1",
+"overlap": null,
+"encoder": "cor2",
+"cross": "cor2"
+},
+{
+"doc": "t09",
+"name": "Mair Sollis",
+"start": 76,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t09",
+"name": "Mossgrave Infirmary",
+"start": 105,
+"kind": "full",
+"answer": "mos2",
+"list": [
+"mos2"
+],
+"links": "mos2",
+"overlap": "mos2",
+"encoder": "mos2",
+"cross": "mos2"
+},
+{
+"doc": "t09",
+"name": "Corvanne Airfield",
+"start": 126,
+"kind": "U",
+"answer": "cor2",
+"list": [
+"cor2"
+],
+"links": "cor2",
+"overlap": "cor2",
+"encoder": "cor2",
+"cross": "cor2"
+},
+{
+"doc": "t09",
+"name": "Sollis",
+"start": 159,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t10",
+"name": "Dunmarrow",
+"start": 12,
+"kind": "W",
+"answer": "dun1",
+"list": [
+"dun1",
+"dun2",
+"dun3"
+],
+"links": "dun1",
+"overlap": null,
+"encoder": "dun1",
+"cross": "dun1"
+},
+{
+"doc": "t10",
+"name": "Selwyn Rookhampton",
+"start": 66,
+"kind": "full",
+"answer": "roo3",
+"list": [
+"roo3"
+],
+"links": "roo3",
+"overlap": "roo3",
+"encoder": "roo3",
+"cross": "roo3"
+},
+{
+"doc": "t10",
+"name": "Perrin Oaken",
+"start": 121,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t10",
+"name": "Oaken",
+"start": 163,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t10",
+"name": "Rookhampton",
+"start": 193,
+"kind": "C",
+"answer": "roo3",
+"list": [
+"roo1",
+"roo2",
+"roo3"
+],
+"links": "roo1",
+"overlap": "roo3",
+"encoder": "roo1",
+"cross": "roo1"
+},
+{
+"doc": "t11",
+"name": "Dunmarrow",
+"start": 0,
+"kind": "N",
+"answer": "dun2",
+"list": [
+"dun1",
+"dun2",
+"dun3"
+],
+"links": "dun1",
+"overlap": "dun2",
+"encoder": "dun2",
+"cross": null
+},
+{
+"doc": "t11",
+"name": "Larkspire Optics",
+"start": 61,
+"kind": "full",
+"answer": "lar3",
+"list": [
+"lar3"
+],
+"links": "lar3",
+"overlap": "lar3",
+"encoder": "lar3",
+"cross": "lar3"
+},
+{
+"doc": "t11",
+"name": "Freda Dunmarrow",
+"start": 109,
+"kind": "S",
+"answer": null,
+"list": [
+"dun4",
+"dun2",
+"dun1"
+],
+"links": "dun1",
+"overlap": "dun2",
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t11",
+"name": "Juno Larkspire",
+"start": 161,
+"kind": "full",
+"answer": "lar4",
+"list": [
+"lar4"
+],
+"links": "lar4",
+"overlap": "lar4",
+"encoder": "lar4",
+"cross": "lar4"
+},
+{
+"doc": "t12",
+"name": "Dunmarrow",
+"start": 0,
+"kind": "X",
+"answer": "dun4",
+"list": [
+"dun1",
+"dun2",
+"dun3"
+],
+"links": "dun1",
+"overlap": "dun3",
+"encoder": "dun1",
+"cross": null
+},
+{
+"doc": "t12",
+"name": "Fitch Marrable",
+"start": 161,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t12",
+"name": "Dunmarrow",
+"start": 207,
+"kind": "X",
+"answer": "dun4",
+"list": [
+"dun1",
+"dun2",
+"dun3"
+],
+"links": "dun1",
+"overlap": "dun3",
+"encoder": "dun1",
+"cross": null
+},
+{
+"doc": "t12",
+"name": "Marrable",
+"start": 228,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t13",
+"name": "Nora Ellerquist",
+"start": 0,
+"kind": "full",
+"answer": "ell1",
+"list": [
+"ell1"
+],
+"links": "ell1",
+"overlap": "ell1",
+"encoder": "ell1",
+"cross": "ell1"
+},
+{
+"doc": "t13",
+"name": "Ellerquist",
+"start": 48,
+"kind": "C",
+"answer": "ell1",
+"list": [
+"ell1",
+"ell2",
+"ell3"
+],
+"links": "ell1",
+"overlap": "ell1",
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t13",
+"name": "Thornquay Swimming Club",
+"start": 108,
+"kind": "full",
+"answer": "tho4",
+"list": [
+"tho4"
+],
+"links": "tho4",
+"overlap": "tho4",
+"encoder": "tho4",
+"cross": "tho4"
+},
+{
+"doc": "t13",
+"name": "Dov Harlin",
+"start": 168,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t14",
+"name": "Ellerquist",
+"start": 0,
+"kind": "P",
+"answer": "ell2",
+"list": [
+"ell1",
+"ell2",
+"ell3"
+],
+"links": "ell1",
+"overlap": null,
+"encoder": "ell2",
+"cross": "ell2"
+},
+{
+"doc": "t14",
+"name": "Mossgrave",
+"start": 78,
+"kind": "W",
+"answer": "mos1",
+"list": [
+"mos1",
+"mos2",
+"mos3"
+],
+"links": "mos1",
+"overlap": "mos1",
+"encoder": "mos1",
+"cross": "mos1"
+},
+{
+"doc": "t14",
+"name": "Bram Ellerquist",
+"start": 116,
+"kind": "S",
+"answer": null,
+"list": [
+"ell1",
+"ell3",
+"ell4"
+],
+"links": "ell1",
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t14",
+"name": "Ellerqvist Shipping",
+"start": 163,
+"kind": "U",
+"answer": "ell2",
+"list": [
+"ell2"
+],
+"links": "ell2",
+"overlap": "ell2",
+"encoder": "ell2",
+"cross": "ell2"
+},
+{
+"doc": "t15",
+"name": "Ellerquist",
+"start": 0,
+"kind": "N",
+"answer": "ell3",
+"list": [
+"ell1",
+"ell2",
+"ell3"
+],
+"links": "ell1",
+"overlap": "ell3",
+"encoder": "ell3",
+"cross": "ell3"
+},
+{
+"doc": "t15",
+"name": "Ivermoor University",
+"start": 36,
+"kind": "full",
+"answer": "ive1",
+"list": [
+"ive1"
+],
+"links": "ive1",
+"overlap": "ive1",
+"encoder": "ive1",
+"cross": "ive1"
+},
+{
+"doc": "t15",
+"name": "Pia Rennick",
+"start": 98,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t15",
+"name": "Rennick",
+"start": 128,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t15",
+"name": "Ellerquist",
+"start": 144,
+"kind": "N",
+"answer": "ell3",
+"list": [
+"ell1",
+"ell2",
+"ell3"
+],
+"links": "ell1",
+"overlap": "ell3",
+"encoder": "ell3",
+"cross": null
+},
+{
+"doc": "t16",
+"name": "Farthingale",
+"start": 33,
+"kind": "P",
+"answer": "far1",
+"list": [
+"far1",
+"far2",
+"far3"
+],
+"links": "far1",
+"overlap": null,
+"encoder": "far1",
+"cross": "far1"
+},
+{
+"doc": "t16",
+"name": "Conrad Stavering",
+"start": 84,
+"kind": "full",
+"answer": "sta1",
+"list": [
+"sta1"
+],
+"links": "sta1",
+"overlap": "sta1",
+"encoder": "sta1",
+"cross": "sta1"
+},
+{
+"doc": "t16",
+"name": "Stavering",
+"start": 127,
+"kind": "C",
+"answer": "sta1",
+"list": [
+"sta1",
+"sta2",
+"sta3"
+],
+"links": "sta1",
+"overlap": "sta1",
+"encoder": "sta1",
+"cross": "sta1"
+},
+{
+"doc": "t16",
+"name": "Zeb Colley",
+"start": 181,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t17",
+"name": "Farthingale",
+"start": 0,
+"kind": "X",
+"answer": "far4",
+"list": [
+"far1",
+"far2",
+"far3"
+],
+"links": "far1",
+"overlap": "far1",
+"encoder": "far2",
+"cross": null
+},
+{
+"doc": "t17",
+"name": "Rex Farthingale",
+"start": 146,
+"kind": "S",
+"answer": null,
+"list": [
+"far3",
+"far2",
+"far1"
+],
+"links": "far1",
+"overlap": "far1",
+"encoder": "far2",
+"cross": null
+},
+{
+"doc": "t17",
+"name": "Ivermoor",
+"start": 215,
+"kind": "W",
+"answer": "ive2",
+"list": [
+"ive1",
+"ive2",
+"ive3"
+],
+"links": "ive1",
+"overlap": null,
+"encoder": "ive2",
+"cross": "ive2"
+},
+{
+"doc": "t18",
+"name": "Farthingale",
+"start": 30,
+"kind": "N",
+"answer": "far2",
+"list": [
+"far1",
+"far2",
+"far3"
+],
+"links": "far1",
+"overlap": "far2",
+"encoder": "far2",
+"cross": null
+},
+{
+"doc": "t18",
+"name": "Thornquay Museum",
+"start": 55,
+"kind": "full",
+"answer": "tho2",
+"list": [
+"tho2"
+],
+"links": "tho2",
+"overlap": "tho2",
+"encoder": "tho2",
+"cross": "tho2"
+},
+{
+"doc": "t18",
+"name": "Una Strake",
+"start": 112,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t18",
+"name": "Strake",
+"start": 146,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t18",
+"name": "Farthingale",
+"start": 172,
+"kind": "N",
+"answer": "far2",
+"list": [
+"far1",
+"far2",
+"far3"
+],
+"links": "far1",
+"overlap": "far2",
+"encoder": "far2",
+"cross": null
+},
+{
+"doc": "t19",
+"name": "Gristwood Halt",
+"start": 35,
+"kind": "U",
+"answer": "gri2",
+"list": [
+"gri1",
+"gri3",
+"gri4"
+],
+"links": "gri1",
+"overlap": "gri3",
+"encoder": "gri1",
+"cross": "gri1"
+},
+{
+"doc": "t19",
+"name": "Abel Gristwood",
+"start": 83,
+"kind": "full",
+"answer": "gri3",
+"list": [
+"gri3"
+],
+"links": "gri3",
+"overlap": "gri3",
+"encoder": "gri3",
+"cross": "gri3"
+},
+{
+"doc": "t19",
+"name": "Gristwood",
+"start": 164,
+"kind": "C",
+"answer": "gri3",
+"list": [
+"gri1",
+"gri2",
+"gri3"
+],
+"links": "gri1",
+"overlap": "gri2",
+"encoder": "gri1",
+"cross": "gri1"
+},
+{
+"doc": "t19",
+"name": "Mab Gristwood",
+"start": 199,
+"kind": "S",
+"answer": null,
+"list": [
+"gri1",
+"gri3",
+"gri4"
+],
+"links": "gri1",
+"overlap": "gri3",
+"encoder": "gri1",
+"cross": null
+},
+{
+"doc": "t20",
+"name": "Gristwood",
+"start": 33,
+"kind": "P",
+"answer": "gri1",
+"list": [
+"gri1",
+"gri2",
+"gri3"
+],
+"links": "gri1",
+"overlap": null,
+"encoder": "gri1",
+"cross": null
+},
+{
+"doc": "t20",
+"name": "Ansel Droyd",
+"start": 107,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t20",
+"name": "Nettlewick Prison",
+"start": 140,
+"kind": "full",
+"answer": "net1",
+"list": [
+"net1"
+],
+"links": "net1",
+"overlap": "net1",
+"encoder": "net1",
+"cross": "net1"
+},
+{
+"doc": "t20",
+"name": "Droyd",
+"start": 159,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t21",
+"name": "Gristwood",
+"start": 0,
+"kind": "P",
+"answer": "gri4",
+"list": [
+"gri1",
+"gri2",
+"gri3"
+],
+"links": "gri1",
+"overlap": null,
+"encoder": "gri1",
+"cross": "gri1"
+},
+{
+"doc": "t21",
+"name": "Olwen Tacey",
+"start": 104,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t21",
+"name": "Bexhollow Savings Bank",
+"start": 145,
+"kind": "full",
+"answer": "bex2",
+"list": [
+"bex2"
+],
+"links": "bex2",
+"overlap": "bex2",
+"encoder": "bex2",
+"cross": "bex2"
+},
+{
+"doc": "t21",
+"name": "Tacey",
+"start": 183,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t22",
+"name": "Hollinrake",
+"start": 23,
+"kind": "W",
+"answer": "hol1",
+"list": [
+"hol1",
+"hol2",
+"hol3"
+],
+"links": "hol1",
+"overlap": null,
+"encoder": "hol1",
+"cross": "hol1"
+},
+{
+"doc": "t22",
+"name": "Juno Larkspire",
+"start": 54,
+"kind": "full",
+"answer": "lar4",
+"list": [
+"lar4"
+],
+"links": "lar4",
+"overlap": "lar4",
+"encoder": "lar4",
+"cross": "lar4"
+},
+{
+"doc": "t22",
+"name": "Larkspire",
+"start": 87,
+"kind": "C",
+"answer": "lar4",
+"list": [
+"lar1",
+"lar2",
+"lar3"
+],
+"links": "lar1",
+"overlap": null,
+"encoder": "lar2",
+"cross": "lar2"
+},
+{
+"doc": "t22",
+"name": "Gwen Hollinrake",
+"start": 136,
+"kind": "S",
+"answer": null,
+"list": [
+"hol2",
+"hol4",
+"hol1"
+],
+"links": "hol1",
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t23",
+"name": "Hollinrake",
+"start": 0,
+"kind": "N",
+"answer": "hol2",
+"list": [
+"hol1",
+"hol2",
+"hol3"
+],
+"links": "hol1",
+"overlap": "hol2",
+"encoder": "hol2",
+"cross": "hol2"
+},
+{
+"doc": "t23",
+"name": "Ellerquist Shipping",
+"start": 47,
+"kind": "full",
+"answer": "ell2",
+"list": [
+"ell2"
+],
+"links": "ell2",
+"overlap": "ell2",
+"encoder": "ell2",
+"cross": "ell2"
+},
+{
+"doc": "t23",
+"name": "Col Bainley",
+"start": 118,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t23",
+"name": "Bainley",
+"start": 149,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t23",
+"name": "Vera Holinrake",
+"start": 178,
+"kind": "U",
+"answer": "hol2",
+"list": [
+"hol2",
+"hol1",
+"hol4"
+],
+"links": "hol1",
+"overlap": "hol2",
+"encoder": "hol2",
+"cross": "hol2"
+},
+{
+"doc": "t24",
+"name": "HRT",
+"start": 0,
+"kind": "U",
+"answer": "hol3",
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t24",
+"name": "Esme Falkner",
+"start": 78,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t24",
+"name": "Falkner",
+"start": 118,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t24",
+"name": "Hollinrake",
+"start": 166,
+"kind": "X",
+"answer": "hol3",
+"list": [
+"hol1",
+"hol2",
+"hol3"
+],
+"links": "hol1",
+"overlap": "hol1",
+"encoder": "hol1",
+"cross": "hol1"
+},
+{
+"doc": "t25",
+"name": "Ivermoor",
+"start": 0,
+"kind": "P",
+"answer": "ive1",
+"list": [
+"ive1",
+"ive2",
+"ive3"
+],
+"links": "ive1",
+"overlap": null,
+"encoder": "ive1",
+"cross": "ive1"
+},
+{
+"doc": "t25",
+"name": "Marta Quillan",
+"start": 66,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t25",
+"name": "Lucian Ivermoor",
+"start": 103,
+"kind": "full",
+"answer": "ive3",
+"list": [
+"ive3"
+],
+"links": "ive3",
+"overlap": "ive3",
+"encoder": "ive3",
+"cross": "ive3"
+},
+{
+"doc": "t25",
+"name": "Quillan",
+"start": 181,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t26",
+"name": "Ivermoor",
+"start": 14,
+"kind": "N",
+"answer": "ive3",
+"list": [
+"ive1",
+"ive2",
+"ive3"
+],
+"links": "ive1",
+"overlap": "ive3",
+"encoder": "ive2",
+"cross": "ive2"
+},
+{
+"doc": "t26",
+"name": "Rookhampton Tramway",
+"start": 89,
+"kind": "full",
+"answer": "roo4",
+"list": [
+"roo4"
+],
+"links": "roo4",
+"overlap": "roo4",
+"encoder": "roo4",
+"cross": "roo4"
+},
+{
+"doc": "t26",
+"name": "Sol Ivermoor",
+"start": 169,
+"kind": "S",
+"answer": null,
+"list": [
+"ive2",
+"ive3",
+"ive1"
+],
+"links": "ive1",
+"overlap": "ive3",
+"encoder": "ive3",
+"cross": null
+},
+{
+"doc": "t26",
+"name": "Ivermoor",
+"start": 202,
+"kind": "N",
+"answer": "ive3",
+"list": [
+"ive1",
+"ive2",
+"ive3"
+],
+"links": "ive1",
+"overlap": "ive3",
+"encoder": "ive2",
+"cross": "ive2"
+},
+{
+"doc": "t27",
+"name": "Kettlebrook",
+"start": 13,
+"kind": "P",
+"answer": "ket1",
+"list": [
+"ket1",
+"ket2",
+"ket3"
+],
+"links": "ket1",
+"overlap": null,
+"encoder": "ket1",
+"cross": null
+},
+{
+"doc": "t27",
+"name": "Windlestraw Energy",
+"start": 84,
+"kind": "full",
+"answer": "win3",
+"list": [
+"win3"
+],
+"links": "win3",
+"overlap": "win3",
+"encoder": "win3",
+"cross": "win3"
+},
+{
+"doc": "t27",
+"name": "Hal Kettlebrook",
+"start": 139,
+"kind": "S",
+"answer": null,
+"list": [
+"ket2",
+"ket3",
+"ket4"
+],
+"links": "ket2",
+"overlap": null,
+"encoder": "ket2",
+"cross": null
+},
+{
+"doc": "t27",
+"name": "Hal Kettlebrook",
+"start": 206,
+"kind": "S",
+"answer": null,
+"list": [
+"ket2",
+"ket3",
+"ket4"
+],
+"links": "ket2",
+"overlap": null,
+"encoder": "ket4",
+"cross": null
+},
+{
+"doc": "t28",
+"name": "Agnes Kettlebrook",
+"start": 0,
+"kind": "full",
+"answer": "ket2",
+"list": [
+"ket2"
+],
+"links": "ket2",
+"overlap": "ket2",
+"encoder": "ket2",
+"cross": "ket2"
+},
+{
+"doc": "t28",
+"name": "Kettlebrook",
+"start": 53,
+"kind": "C",
+"answer": "ket2",
+"list": [
+"ket1",
+"ket2",
+"ket3"
+],
+"links": "ket1",
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t28",
+"name": "Edith Crannock",
+"start": 119,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t28",
+"name": "Crannock",
+"start": 160,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t28",
+"name": "Thornquay Museum",
+"start": 202,
+"kind": "full",
+"answer": "tho2",
+"list": [
+"tho2"
+],
+"links": "tho2",
+"overlap": null,
+"encoder": "tho2",
+"cross": "tho2"
+},
+{
+"doc": "t29",
+"name": "Kettlebrook",
+"start": 0,
+"kind": "X",
+"answer": "ket4",
+"list": [
+"ket1",
+"ket2",
+"ket3"
+],
+"links": "ket1",
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t29",
+"name": "Ivo Strandt",
+"start": 121,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t29",
+"name": "Strandt",
+"start": 146,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t29",
+"name": "Kettlebrook",
+"start": 177,
+"kind": "X",
+"answer": "ket4",
+"list": [
+"ket1",
+"ket2",
+"ket3"
+],
+"links": "ket1",
+"overlap": null,
+"encoder": null,
+"cross": "ket1"
+},
+{
+"doc": "t30",
+"name": "Larkspire",
+"start": 25,
+"kind": "W",
+"answer": "lar1",
+"list": [
+"lar1",
+"lar2",
+"lar3"
+],
+"links": "lar1",
+"overlap": "lar1",
+"encoder": "lar1",
+"cross": "lar1"
+},
+{
+"doc": "t30",
+"name": "Noor Haskin",
+"start": 85,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t30",
+"name": "Jasper Thornquay",
+"start": 117,
+"kind": "full",
+"answer": "tho3",
+"list": [
+"tho3"
+],
+"links": "tho3",
+"overlap": "tho3",
+"encoder": "tho3",
+"cross": "tho3"
+},
+{
+"doc": "t30",
+"name": "Thornquay",
+"start": 157,
+"kind": "C",
+"answer": "tho3",
+"list": [
+"tho1",
+"tho2",
+"tho3"
+],
+"links": "tho1",
+"overlap": "tho3",
+"encoder": "tho1",
+"cross": "tho1"
+},
+{
+"doc": "t31",
+"name": "Larkspire",
+"start": 0,
+"kind": "N",
+"answer": "lar2",
+"list": [
+"lar1",
+"lar2",
+"lar3"
+],
+"links": "lar1",
+"overlap": "lar2",
+"encoder": "lar2",
+"cross": "lar2"
+},
+{
+"doc": "t31",
+"name": "Conrad Stavering",
+"start": 14,
+"kind": "full",
+"answer": "sta1",
+"list": [
+"sta1"
+],
+"links": "sta1",
+"overlap": "sta1",
+"encoder": "sta1",
+"cross": "sta1"
+},
+{
+"doc": "t31",
+"name": "Dilys Larkspire",
+"start": 101,
+"kind": "S",
+"answer": null,
+"list": [
+"lar4",
+"lar1",
+"lar2"
+],
+"links": "lar1",
+"overlap": "lar2",
+"encoder": "lar2",
+"cross": "lar2"
+},
+{
+"doc": "t31",
+"name": "Stavering",
+"start": 139,
+"kind": "C",
+"answer": "sta1",
+"list": [
+"sta1",
+"sta2",
+"sta3"
+],
+"links": "sta1",
+"overlap": null,
+"encoder": null,
+"cross": "sta1"
+},
+{
+"doc": "t32",
+"name": "Larkspire",
+"start": 0,
+"kind": "P",
+"answer": "lar3",
+"list": [
+"lar1",
+"lar2",
+"lar3"
+],
+"links": "lar1",
+"overlap": "lar3",
+"encoder": "lar3",
+"cross": "lar3"
+},
+{
+"doc": "t32",
+"name": "Larkspyre Optics",
+"start": 76,
+"kind": "U",
+"answer": "lar3",
+"list": [
+"lar3"
+],
+"links": "lar3",
+"overlap": "lar3",
+"encoder": "lar3",
+"cross": "lar3"
+},
+{
+"doc": "t32",
+"name": "Tor Wellin",
+"start": 126,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t32",
+"name": "Wellin",
+"start": 169,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t33",
+"name": "Windlestraw Hill",
+"start": 16,
+"kind": "full",
+"answer": "win1",
+"list": [
+"win1"
+],
+"links": "win1",
+"overlap": "win1",
+"encoder": "win1",
+"cross": "win1"
+},
+{
+"doc": "t33",
+"name": "Mossgrave",
+"start": 45,
+"kind": "N",
+"answer": "mos3",
+"list": [
+"mos1",
+"mos2",
+"mos3"
+],
+"links": "mos1",
+"overlap": "mos3",
+"encoder": "mos1",
+"cross": "mos1"
+},
+{
+"doc": "t33",
+"name": "Kell Mossgrave",
+"start": 115,
+"kind": "S",
+"answer": null,
+"list": [
+"mos1",
+"mos3",
+"mos4"
+],
+"links": "mos1",
+"overlap": "mos3",
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t33",
+"name": "Barnaby Windlestraw",
+"start": 178,
+"kind": "full",
+"answer": "win4",
+"list": [
+"win4"
+],
+"links": "win4",
+"overlap": "win4",
+"encoder": "win4",
+"cross": "win4"
+},
+{
+"doc": "t34",
+"name": "Mossgrave",
+"start": 0,
+"kind": "X",
+"answer": "mos4",
+"list": [
+"mos1",
+"mos2",
+"mos3"
+],
+"links": "mos1",
+"overlap": "mos2",
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t34",
+"name": "Lorcan Pymble",
+"start": 111,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t34",
+"name": "Pymble",
+"start": 145,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t34",
+"name": "Mossgrave",
+"start": 165,
+"kind": "X",
+"answer": "mos4",
+"list": [
+"mos1",
+"mos2",
+"mos3"
+],
+"links": "mos1",
+"overlap": "mos2",
+"encoder": "mos1",
+"cross": "mos1"
+},
+{
+"doc": "t34",
+"name": "Harriet Pellworth",
+"start": 194,
+"kind": "full",
+"answer": "pel1",
+"list": [
+"pel1"
+],
+"links": "pel1",
+"overlap": "pel1",
+"encoder": "pel1",
+"cross": "pel1"
+},
+{
+"doc": "t35",
+"name": "Nettlewick",
+"start": 25,
+"kind": "P",
+"answer": "net1",
+"list": [
+"net1",
+"net2",
+"net3"
+],
+"links": "net1",
+"overlap": null,
+"encoder": "net1",
+"cross": "net1"
+},
+{
+"doc": "t35",
+"name": "Blanche Orrin",
+"start": 114,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t35",
+"name": "Orrin",
+"start": 166,
+"kind": "O",
+"answer": null,
+"list": [
+"tas1"
+],
+"links": "tas1",
+"overlap": "tas1",
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t35",
+"name": "Courier",
+"start": 193,
+"kind": "U",
+"answer": "roo2",
+"list": [
+"roo2"
+],
+"links": "roo2",
+"overlap": null,
+"encoder": "roo2",
+"cross": "roo2"
+},
+{
+"doc": "t36",
+"name": "Nettlewick",
+"start": 0,
+"kind": "N",
+"answer": "net2",
+"list": [
+"net1",
+"net2",
+"net3"
+],
+"links": "net1",
+"overlap": "net2",
+"encoder": "net2",
+"cross": "net2"
+},
+{
+"doc": "t36",
+"name": "Bexhollow Savings Bank",
+"start": 31,
+"kind": "full",
+"answer": "bex2",
+"list": [
+"bex2"
+],
+"links": "bex2",
+"overlap": "bex2",
+"encoder": "bex2",
+"cross": "bex2"
+},
+{
+"doc": "t36",
+"name": "Tam Nettlewick",
+"start": 82,
+"kind": "S",
+"answer": null,
+"list": [
+"net3",
+"net4",
+"net1"
+],
+"links": "net1",
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t36",
+"name": "Bexhollow",
+"start": 125,
+"kind": "C",
+"answer": "bex2",
+"list": [
+"bex1",
+"bex2",
+"bex3"
+],
+"links": "bex1",
+"overlap": "bex2",
+"encoder": "bex1",
+"cross": "bex1"
+},
+{
+"doc": "t37",
+"name": "Harriet Pellworth",
+"start": 0,
+"kind": "full",
+"answer": "pel1",
+"list": [
+"pel1"
+],
+"links": "pel1",
+"overlap": "pel1",
+"encoder": "pel1",
+"cross": "pel1"
+},
+{
+"doc": "t37",
+"name": "Pellworth",
+"start": 56,
+"kind": "C",
+"answer": "pel1",
+"list": [
+"pel1",
+"pel2",
+"pel3"
+],
+"links": "pel1",
+"overlap": "pel1",
+"encoder": null,
+"cross": "pel1"
+},
+{
+"doc": "t37",
+"name": "Enzo Blaylock",
+"start": 99,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t37",
+"name": "Blaylock",
+"start": 140,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t37",
+"name": "Beatrix Corvane",
+"start": 165,
+"kind": "full",
+"answer": "cor3",
+"list": [
+"cor3"
+],
+"links": "cor3",
+"overlap": null,
+"encoder": "cor3",
+"cross": "cor3"
+},
+{
+"doc": "t38",
+"name": "Pellworth",
+"start": 41,
+"kind": "W",
+"answer": "pel2",
+"list": [
+"pel1",
+"pel2",
+"pel3"
+],
+"links": "pel1",
+"overlap": "pel3",
+"encoder": "pel2",
+"cross": "pel2"
+},
+{
+"doc": "t38",
+"name": "Cyril Pellworth",
+"start": 63,
+"kind": "S",
+"answer": null,
+"list": [
+"pel4",
+"pel2",
+"pel1"
+],
+"links": "pel1",
+"overlap": "pel2",
+"encoder": "pel1",
+"cross": null
+},
+{
+"doc": "t38",
+"name": "Pelworth Insurance",
+"start": 94,
+"kind": "U",
+"answer": "pel3",
+"list": [
+"pel3"
+],
+"links": "pel3",
+"overlap": "pel3",
+"encoder": "pel3",
+"cross": "pel3"
+},
+{
+"doc": "t38",
+"name": "Vera Hollinrake",
+"start": 134,
+"kind": "full",
+"answer": "hol2",
+"list": [
+"hol2"
+],
+"links": "hol2",
+"overlap": "hol2",
+"encoder": "hol2",
+"cross": "hol2"
+},
+{
+"doc": "t39",
+"name": "Rookhampton",
+"start": 0,
+"kind": "N",
+"answer": "roo3",
+"list": [
+"roo1",
+"roo2",
+"roo3"
+],
+"links": "roo1",
+"overlap": "roo3",
+"encoder": "roo1",
+"cross": "roo1"
+},
+{
+"doc": "t39",
+"name": "Dunmarrow Castle",
+"start": 46,
+"kind": "full",
+"answer": "dun1",
+"list": [
+"dun1"
+],
+"links": "dun1",
+"overlap": "dun1",
+"encoder": "dun1",
+"cross": "dun1"
+},
+{
+"doc": "t39",
+"name": "Perry Rookhampton",
+"start": 121,
+"kind": "S",
+"answer": null,
+"list": [
+"roo1",
+"roo3",
+"roo2"
+],
+"links": "roo1",
+"overlap": "roo3",
+"encoder": "roo1",
+"cross": "roo1"
+},
+{
+"doc": "t39",
+"name": "Rookhampton",
+"start": 158,
+"kind": "N",
+"answer": "roo3",
+"list": [
+"roo1",
+"roo2",
+"roo3"
+],
+"links": "roo1",
+"overlap": "roo3",
+"encoder": "roo1",
+"cross": "roo1"
+},
+{
+"doc": "t40",
+"name": "Rookhampton",
+"start": 17,
+"kind": "P",
+"answer": "roo1",
+"list": [
+"roo1",
+"roo2",
+"roo3"
+],
+"links": "roo1",
+"overlap": null,
+"encoder": "roo1",
+"cross": "roo1"
+},
+{
+"doc": "t40",
+"name": "Rookhampton Tramway",
+"start": 84,
+"kind": "full",
+"answer": "roo4",
+"list": [
+"roo4"
+],
+"links": "roo4",
+"overlap": "roo4",
+"encoder": "roo4",
+"cross": "roo4"
+},
+{
+"doc": "t40",
+"name": "Basil Thwing",
+"start": 126,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t40",
+"name": "Thwing",
+"start": 164,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t41",
+"name": "Stavering",
+"start": 30,
+"kind": "X",
+"answer": "sta2",
+"list": [
+"sta1",
+"sta2",
+"sta3"
+],
+"links": "sta1",
+"overlap": "sta1",
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t41",
+"name": "Ulla Stavering",
+"start": 126,
+"kind": "S",
+"answer": null,
+"list": [
+"sta1",
+"sta2",
+"sta4"
+],
+"links": "sta1",
+"overlap": "sta1",
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t41",
+"name": "Windlestraw Energy",
+"start": 180,
+"kind": "full",
+"answer": "win3",
+"list": [
+"win3"
+],
+"links": "win3",
+"overlap": "win3",
+"encoder": "win3",
+"cross": "win3"
+},
+{
+"doc": "t42",
+"name": "Stavering",
+"start": 0,
+"kind": "P",
+"answer": "sta4",
+"list": [
+"sta1",
+"sta2",
+"sta3"
+],
+"links": "sta1",
+"overlap": null,
+"encoder": null,
+"cross": "sta1"
+},
+{
+"doc": "t42",
+"name": "Moss Ardley",
+"start": 103,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t42",
+"name": "Ardley",
+"start": 143,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t42",
+"name": "Abel Gristwood",
+"start": 172,
+"kind": "full",
+"answer": "gri3",
+"list": [
+"gri3"
+],
+"links": "gri3",
+"overlap": "gri3",
+"encoder": "gri3",
+"cross": "gri3"
+},
+{
+"doc": "t43",
+"name": "Thornquay",
+"start": 0,
+"kind": "P",
+"answer": "tho1",
+"list": [
+"tho1",
+"tho2",
+"tho3"
+],
+"links": "tho1",
+"overlap": null,
+"encoder": "tho1",
+"cross": "tho1"
+},
+{
+"doc": "t43",
+"name": "Bertil Swannick",
+"start": 109,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t43",
+"name": "Swannick",
+"start": 138,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t43",
+"name": "Freya Dunmarrow",
+"start": 171,
+"kind": "full",
+"answer": "dun4",
+"list": [
+"dun4"
+],
+"links": "dun4",
+"overlap": "dun4",
+"encoder": "dun4",
+"cross": "dun4"
+},
+{
+"doc": "t44",
+"name": "Thornquay",
+"start": 0,
+"kind": "X",
+"answer": "tho4",
+"list": [
+"tho1",
+"tho2",
+"tho3"
+],
+"links": "tho1",
+"overlap": null,
+"encoder": "tho1",
+"cross": "tho1"
+},
+{
+"doc": "t44",
+"name": "Greta Thornquay",
+"start": 120,
+"kind": "S",
+"answer": null,
+"list": [
+"tho1",
+"tho2",
+"tho3"
+],
+"links": "tho1",
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t44",
+"name": "Thornquey Swimming Club",
+"start": 165,
+"kind": "U",
+"answer": "tho4",
+"list": [
+"tho4"
+],
+"links": "tho4",
+"overlap": "tho4",
+"encoder": "tho4",
+"cross": "tho4"
+},
+{
+"doc": "t45",
+"name": "Windlestraw",
+"start": 0,
+"kind": "N",
+"answer": "win2",
+"list": [
+"win1",
+"win2",
+"win3"
+],
+"links": "win1",
+"overlap": "win2",
+"encoder": "win2",
+"cross": "win2"
+},
+{
+"doc": "t45",
+"name": "Ivermoor University",
+"start": 38,
+"kind": "full",
+"answer": "ive1",
+"list": [
+"ive1"
+],
+"links": "ive1",
+"overlap": "ive1",
+"encoder": "ive1",
+"cross": "ive1"
+},
+{
+"doc": "t45",
+"name": "Ivermoor",
+"start": 85,
+"kind": "C",
+"answer": "ive1",
+"list": [
+"ive1",
+"ive2",
+"ive3"
+],
+"links": "ive1",
+"overlap": null,
+"encoder": "ive2",
+"cross": "ive2"
+},
+{
+"doc": "t45",
+"name": "Otto Windlestraw",
+"start": 120,
+"kind": "S",
+"answer": null,
+"list": [
+"win1",
+"win3",
+"win4"
+],
+"links": "win1",
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t46",
+"name": "Windlestraw",
+"start": 18,
+"kind": "W",
+"answer": "win1",
+"list": [
+"win1",
+"win2",
+"win3"
+],
+"links": "win1",
+"overlap": "win1",
+"encoder": "win1",
+"cross": "win1"
+},
+{
+"doc": "t46",
+"name": "Edda Mossgrave",
+"start": 52,
+"kind": "full",
+"answer": "mos3",
+"list": [
+"mos3"
+],
+"links": "mos3",
+"overlap": "mos3",
+"encoder": "mos3",
+"cross": "mos3"
+},
+{
+"doc": "t46",
+"name": "Mossgrave",
+"start": 96,
+"kind": "C",
+"answer": "mos3",
+"list": [
+"mos1",
+"mos2",
+"mos3"
+],
+"links": "mos1",
+"overlap": "mos3",
+"encoder": "mos1",
+"cross": "mos1"
+},
+{
+"doc": "t46",
+"name": "Wyn Carrowby",
+"start": 134,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+},
+{
+"doc": "t46",
+"name": "Carrowby",
+"start": 201,
+"kind": "O",
+"answer": null,
+"list": [],
+"links": null,
+"overlap": null,
+"encoder": null,
+"cross": null
+}
+]

@@ -1,0 +1,47 @@
+{
+  "topicId": "digital-images-sampling-color-geometric-transforms",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/digital-images-sampling-color-geometric-transforms/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T13:43:44.000Z",
+      "manuscript": "src/learn/data/topics/digital-images.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/digital-images-reading-flow/DiFigures.jsx",
+      "files": {
+        "src/learn/data/topics/digital-images.jsx": "85838ebc9d6fca8f1df7ea80a49f24059090bc72d8f454c5f981aac25e3caec0",
+        "src/learn/data/digital-images-model.js": "b1a0d74a591ca2501e02b5d9c09a510bf197611d7c7c25c63b855cd317de07df",
+        "src/learn/components/lesson-labs/digital-images-reading-flow/DiShared.jsx": "af1a206387b6621324e885057d6b78cecaacdd91663cf6b6cc54dc408fcd98de",
+        "src/learn/components/lesson-labs/digital-images-reading-flow/DiFigures.jsx": "7a99703c08d0d4244190b72a6e855d6772a963ddb7d5ad7a82f1794f1f6f0cb1",
+        "src/learn/components/lesson-labs/digital-images-reading-flow/DiLabs.jsx": "fb40ebba44b0a7998dce608b414aeb5097241b69d7a9ce3b91104b0e16d6347e",
+        "src/learn/components/lesson-labs/digital-images-reading-flow/digital-images-reader.css": "b98f45cfb2e142de92101547e603266c231f1efd696846278c9371be8f573e06",
+        "public/learn-code/digital-images/README.md": "d82698407da86918557397376836927fd6a00dad759929324e311cac225a9bae",
+        "public/learn-code/digital-images/aliasing.py": "9362227d70e77e11c242183cb9d4b3a3e43b9a151c705fdc6b12341158ed3339",
+        "public/learn-code/digital-images/aliasing.py.stdout.txt": "b679944a11822bc5b13f5e8388ba5ceb8c06eb6524a3383052c122678f668f72",
+        "public/learn-code/digital-images/annotate.py": "35fff7d57b53a7aef7f9aba29e48517eba1edc64f6534455f9be6e61de1d316f",
+        "public/learn-code/digital-images/annotate.py.stdout.txt": "9b55404b896ab5209eb9385d91d57acb01f70a0851412dfe2bcb22685ca8a209",
+        "public/learn-code/digital-images/brick-by-8.png": "be3e9ffe75564d61196ab689fea0b1c3190bae0bc63cbad216e576cc55be6a20",
+        "public/learn-code/digital-images/brick.png": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+        "public/learn-code/digital-images/coffee-labels.json": "7e7120ae8b757ae5cfe23033a0b360ed9f71bc9a2f3f8cedd84fb1d6bb698d88",
+        "public/learn-code/digital-images/coffee.png": "7cc91c4805735f94919f114660fc75394fa0ca29d8ade7482c1f47b192ec7d58",
+        "public/learn-code/digital-images/data-provenance.md": "aa0e70fc7cf96bb2836e92fc1e8b687beacb63628e507484f05eb45279ef535e",
+        "public/learn-code/digital-images/light.py": "d343300ca56e323c85ce237338bb408c121affe65aaee1457f352310034169b8",
+        "public/learn-code/digital-images/light.py.stdout.txt": "a671a75b504b2194afbf9bf0962e53896243b96e11c0c1429aca573300b58242",
+        "public/learn-code/digital-images/pixels.py": "b2512f49f30f89433aa33b3f8acbaeb85ed59576aab93e0daca8480a08cf2fc3",
+        "public/learn-code/digital-images/pixels.py.stdout.txt": "f03bf05a2426fa951b33b424ba7a016bdb3a557803edcc81aee540e6f9e6824d",
+        "public/learn-code/digital-images/resize.py": "425cd8ab061575f651fe0dbd802bc6272cc84b1c20e207d35449405178031340",
+        "public/learn-code/digital-images/resize.py.stdout.txt": "6617e53de4f1894ed3eb0ccf6ad69f40bbaec4b6199586aee98dae689792bcb7",
+        "public/learn-code/digital-images/silent_errors.py": "6220674e60579b82c56cdc51bd482da151db0eb2b08d34d7299cc4d7b9bb2d40",
+        "public/learn-code/digital-images/silent_errors.py.stdout.txt": "131be34f061dea3f7edb893808e042369f51ab27ca96319dfcc13c42599d3782",
+        "public/learn-code/digital-images/turned-36-times.png": "08e7c0bd0fd0c2f259fc686bcf093ecdf1e30d8a03015d4ff0aca5083f1fb787",
+        "public/learn-code/digital-images/warp.py": "d9c36acb7fde8800a56ce56bd87a8e0200fdb0e827a45d87dc25b87522526ee1",
+        "public/learn-code/digital-images/warp.py.stdout.txt": "070508b441f58abdd8511a69a38d7d2611bea44c87b42124ba8988ffec0dab65"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

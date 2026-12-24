@@ -1,0 +1,111 @@
+one frame: validation {'SVM C=1': 0.562, 'SVM C=10': 0.575, '300 trees': 0.613} -> 300 trees
+any order: validation {'SVM C=1': 0.636, 'SVM C=10': 0.695, '300 trees': 0.711} -> 300 trees
+hand-made, in order: validation {'SVM C=1': 0.883, 'SVM C=10': 0.947, '300 trees': 0.958} -> 300 trees
+network, in order, seed 0: validation 0.975, 50376 weights
+network, in order, seed 1: validation 0.969, 50376 weights
+network, in order, seed 2: validation 0.969, 50376 weights
+its order-blind twin, seed 0: validation 0.628, 10952 weights
+its order-blind twin, seed 1: validation 0.625, 10952 weights
+its order-blind twin, seed 2: validation 0.659, 10952 weights
+
+noise 0% of torso length, 1280 test clips, 40 new performers
+                                           all   one frame   wave/hold squat/stand     circles
+one frame                                0.615       1.000       0.466       0.503       0.491
+any order                                0.743       1.000       1.000       0.491       0.481
+hand-made, in order                      1.000       1.000       1.000       1.000       1.000
+network, in order, seed 0                1.000       1.000       1.000       1.000       1.000
+network, in order, seed 1                1.000       1.000       1.000       1.000       1.000
+network, in order, seed 2                0.999       1.000       0.997       1.000       1.000
+its order-blind twin, seed 0             0.632       1.000       0.531       0.478       0.519
+its order-blind twin, seed 1             0.609       1.000       0.487       0.444       0.503
+its order-blind twin, seed 2             0.620       1.000       0.531       0.478       0.472
+  in-order network minus its order-blind twin,  one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus its order-blind twin,  wave/hold    +0.469 [+0.412, +0.528] +0.512 [+0.447, +0.578] +0.466 [+0.412, +0.519]
+  in-order network minus its order-blind twin,  squat/stand  +0.522 [+0.456, +0.588] +0.556 [+0.512, +0.600] +0.522 [+0.475, +0.569]
+  in-order network minus its order-blind twin,  circles      +0.481 [+0.438, +0.525] +0.497 [+0.450, +0.544] +0.528 [+0.475, +0.578]
+  in-order network minus hand-made, in order    one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    wave/hold    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] -0.003 [-0.009, +0.000]
+  in-order network minus hand-made, in order    squat/stand  +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    circles      +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+
+noise 5% of torso length, 1280 test clips, 40 new performers
+                                           all   one frame   wave/hold squat/stand     circles
+one frame                                0.626       1.000       0.469       0.509       0.525
+any order                                0.745       1.000       1.000       0.463       0.519
+hand-made, in order                      1.000       1.000       1.000       1.000       1.000
+network, in order, seed 0                0.999       1.000       0.997       1.000       1.000
+network, in order, seed 1                0.998       1.000       0.994       1.000       1.000
+network, in order, seed 2                0.998       1.000       0.994       1.000       1.000
+its order-blind twin, seed 0             0.637       1.000       0.547       0.497       0.503
+its order-blind twin, seed 1             0.604       1.000       0.484       0.453       0.478
+its order-blind twin, seed 2             0.637       1.000       0.562       0.491       0.494
+  in-order network minus its order-blind twin,  one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus its order-blind twin,  wave/hold    +0.450 [+0.409, +0.491] +0.509 [+0.453, +0.562] +0.431 [+0.384, +0.481]
+  in-order network minus its order-blind twin,  squat/stand  +0.503 [+0.444, +0.562] +0.547 [+0.497, +0.600] +0.509 [+0.459, +0.562]
+  in-order network minus its order-blind twin,  circles      +0.497 [+0.450, +0.547] +0.522 [+0.478, +0.566] +0.506 [+0.450, +0.566]
+  in-order network minus hand-made, in order    one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    wave/hold    -0.003 [-0.009, +0.000] -0.006 [-0.016, +0.000] -0.006 [-0.016, +0.000]
+  in-order network minus hand-made, in order    squat/stand  +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    circles      +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+
+noise 10% of torso length, 1280 test clips, 40 new performers
+                                           all   one frame   wave/hold squat/stand     circles
+one frame                                0.616       1.000       0.503       0.459       0.503
+any order                                0.744       1.000       0.969       0.500       0.506
+hand-made, in order                      0.991       1.000       0.963       1.000       1.000
+network, in order, seed 0                0.994       1.000       0.975       1.000       1.000
+network, in order, seed 1                0.996       1.000       0.984       1.000       1.000
+network, in order, seed 2                0.996       1.000       0.984       1.000       1.000
+its order-blind twin, seed 0             0.634       1.000       0.516       0.484       0.534
+its order-blind twin, seed 1             0.627       1.000       0.516       0.491       0.500
+its order-blind twin, seed 2             0.623       1.000       0.497       0.519       0.478
+  in-order network minus its order-blind twin,  one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus its order-blind twin,  wave/hold    +0.459 [+0.406, +0.509] +0.469 [+0.425, +0.512] +0.487 [+0.438, +0.534]
+  in-order network minus its order-blind twin,  squat/stand  +0.516 [+0.450, +0.578] +0.509 [+0.450, +0.566] +0.481 [+0.434, +0.531]
+  in-order network minus its order-blind twin,  circles      +0.466 [+0.412, +0.516] +0.500 [+0.450, +0.547] +0.522 [+0.463, +0.578]
+  in-order network minus hand-made, in order    one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    wave/hold    +0.013 [-0.009, +0.034] +0.022 [+0.006, +0.041] +0.022 [+0.003, +0.041]
+  in-order network minus hand-made, in order    squat/stand  +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    circles      +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+
+noise 20% of torso length, 1280 test clips, 40 new performers
+                                           all   one frame   wave/hold squat/stand     circles
+one frame                                0.572       0.994       0.463       0.459       0.372
+any order                                0.675       1.000       0.747       0.475       0.478
+hand-made, in order                      0.941       1.000       0.766       1.000       1.000
+network, in order, seed 0                0.951       1.000       0.803       1.000       1.000
+network, in order, seed 1                0.952       1.000       0.809       1.000       1.000
+network, in order, seed 2                0.953       1.000       0.812       1.000       1.000
+its order-blind twin, seed 0             0.631       1.000       0.528       0.494       0.503
+its order-blind twin, seed 1             0.609       1.000       0.475       0.491       0.472
+its order-blind twin, seed 2             0.648       1.000       0.547       0.531       0.512
+  in-order network minus its order-blind twin,  one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus its order-blind twin,  wave/hold    +0.275 [+0.219, +0.331] +0.334 [+0.259, +0.409] +0.266 [+0.194, +0.334]
+  in-order network minus its order-blind twin,  squat/stand  +0.506 [+0.459, +0.553] +0.509 [+0.447, +0.566] +0.469 [+0.416, +0.519]
+  in-order network minus its order-blind twin,  circles      +0.497 [+0.459, +0.534] +0.528 [+0.484, +0.572] +0.487 [+0.434, +0.541]
+  in-order network minus hand-made, in order    one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    wave/hold    +0.037 [-0.031, +0.106] +0.044 [-0.022, +0.113] +0.047 [-0.013, +0.113]
+  in-order network minus hand-made, in order    squat/stand  +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    circles      +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+
+noise 30% of torso length, 1280 test clips, 40 new performers
+                                           all   one frame   wave/hold squat/stand     circles
+one frame                                0.552       0.963       0.431       0.431       0.384
+any order                                0.640       1.000       0.559       0.516       0.484
+hand-made, in order                      0.890       1.000       0.566       1.000       0.994
+network, in order, seed 0                0.926       1.000       0.703       1.000       1.000
+network, in order, seed 1                0.914       1.000       0.656       1.000       1.000
+network, in order, seed 2                0.914       1.000       0.656       1.000       1.000
+its order-blind twin, seed 0             0.605       1.000       0.487       0.459       0.472
+its order-blind twin, seed 1             0.604       1.000       0.503       0.456       0.456
+its order-blind twin, seed 2             0.619       1.000       0.475       0.478       0.522
+  in-order network minus its order-blind twin,  one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus its order-blind twin,  wave/hold    +0.216 [+0.156, +0.272] +0.153 [+0.094, +0.216] +0.181 [+0.109, +0.253]
+  in-order network minus its order-blind twin,  squat/stand  +0.541 [+0.484, +0.597] +0.544 [+0.487, +0.600] +0.522 [+0.472, +0.575]
+  in-order network minus its order-blind twin,  circles      +0.528 [+0.475, +0.581] +0.544 [+0.503, +0.584] +0.478 [+0.425, +0.528]
+  in-order network minus hand-made, in order    one frame    +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    wave/hold    +0.138 [+0.072, +0.200] +0.091 [+0.028, +0.153] +0.091 [+0.022, +0.156]
+  in-order network minus hand-made, in order    squat/stand  +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000] +0.000 [+0.000, +0.000]
+  in-order network minus hand-made, in order    circles      +0.006 [+0.000, +0.019] +0.006 [+0.000, +0.019] +0.006 [+0.000, +0.019]
+
+built into the clips (clean positions): on average, one middle frame at most .625, any order at most .750

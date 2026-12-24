@@ -1,0 +1,9 @@
+picture 0.30, text or memory 0.40, guessed 0.30, four choices
+  one pass 0.775   without the picture 0.550   all four orders 0.701
+  1,000 questions, 2,000 tries, one pass: middle 95% from 0.749 to 0.801
+  1,000 questions, 2,000 tries, without the picture: middle 95% from 0.519 to 0.580
+  1,000 questions, 2,000 tries, all four orders: middle 95% from 0.671 to 0.730
+MMBench-dev, table 2 of its paper. One pass = all orders + the printed drop. k = 4 is an approximation.
+  GPT-4v           one pass 85.1   all orders 74.3   'know or guess' expects 80.2
+  LLaVA-v1.5-13B   one pass 75.8   all orders 67.2   'know or guess' expects 67.9
+  OpenFlamingo v2  one pass 36.7   all orders 2.6   'know or guess' expects 15.9

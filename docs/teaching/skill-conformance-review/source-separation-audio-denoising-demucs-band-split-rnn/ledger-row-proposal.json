@@ -1,0 +1,50 @@
+{
+  "topicId": "source-separation-audio-denoising-demucs-band-split-rnn",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/source-separation-audio-denoising-demucs-band-split-rnn/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T00:02:27.000Z",
+      "manuscript": "src/learn/data/topics/source-separation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/source-separation-reading-flow/SpFigures.jsx",
+      "files": {
+        "src/learn/data/topics/source-separation.jsx": "3a2c868cf49fc5f7e11fe99833413b344058b6c10c1e1d274e47c4996620f7fd",
+        "src/learn/data/source-separation-model.js": "55f30d2495f808f405e72971f240969eb47c226c47189850aa14df29765336d0",
+        "src/learn/data/source-separation-results.js": "b3993929c1081ba8ddf4ab16b522c62cd9479e1430b240a3305d9cffebfef6cd",
+        "src/learn/components/lesson-labs/source-separation-reading-flow/SpShared.jsx": "22820023340f8ada31e4ef9cb45e3fd1bcddd1b41ae186537a7e4c36815f869a",
+        "src/learn/components/lesson-labs/source-separation-reading-flow/SpFigures.jsx": "a83ab77112424cfbc338cdc7b5a76a9e3f54cbee21ba2ce0ff54b3d3b0757d3d",
+        "src/learn/components/lesson-labs/source-separation-reading-flow/SpLabs.jsx": "e22c7800ccdcc10fb4a2034af241e81aeff4282efd6c4a6da2122f7bcab3fdf9",
+        "src/learn/components/lesson-labs/source-separation-reading-flow/source-separation-reader.css": "eb2d9004b35ef8b7eb63bb27e883e0077626e5b70cd8978e0ecb6c2181517683",
+        "public/learn-code/source-separation/README.md": "eb411e2e777e43e261ff4dc6f873620d34171da3fbdb0d659a1f70e0cd39de1c",
+        "public/learn-code/source-separation/best_order.py": "3eaf5c3357303080573c1b4756ea5ae4877a2b4124b141d30d919c63305d9db8",
+        "public/learn-code/source-separation/best_order.py.stdout.txt": "35fcfade76c7a1245cdd089afb94e00d5a2ce3a6216af98284a8c7ea1d41c1e3",
+        "public/learn-code/source-separation/data-provenance.md": "cfa60f2aea97099833231b3ee946532f7d32177f879359f53a2e068d3af39a81",
+        "public/learn-code/source-separation/error_parts.py": "039e2de8636da1f0802cd6cb1bd20137066b0ddbb35b80b6fb731648037a35bd",
+        "public/learn-code/source-separation/error_parts.py.stdout.txt": "7c09fb1d1fa76aae9b264ab292a6148c9c0d472c487fb070a2a7feb97f31576b",
+        "public/learn-code/source-separation/learn_mask.csv": "931b9987241e34872ef674de299fff6d59b2c13042fe5b50f591a0d9d3ff8a5c",
+        "public/learn-code/source-separation/learn_mask.py": "63bb93c424ba411c7e7ee71d38c519faf28ecfdb356a38157289e5c6033c1c81",
+        "public/learn-code/source-separation/learn_mask.py.stdout.txt": "f72dd8e5425cf8468d0c7b0da3c5cc0d0129daae12dad757393ce1408e041df3",
+        "public/learn-code/source-separation/mask_cells.py": "1a543067be5eca9a68160f5455bcaf7f5a31d4003540266273a783b39c24e8a5",
+        "public/learn-code/source-separation/mask_cells.py.stdout.txt": "291041daffe67b72338651ce730817b4b1ae0d238118b5c5be89e6f7af374d18",
+        "public/learn-code/source-separation/mask_limit.csv": "cdaf39f942a80b8115d6ccaa6ce9edfe381225770988ec37c4c78367d9988a50",
+        "public/learn-code/source-separation/mask_limit.py": "db7a41750696b3722405422e905f54e5ed11a5290254f7be90f6ba68c337b917",
+        "public/learn-code/source-separation/mask_limit.py.stdout.txt": "f11d7bb7c54141b6b78de681ef2fa434f1f88f0452e72487f91f10c5bf8d64c1",
+        "public/learn-code/source-separation/model_steps.py": "40bc7a9cf8d8f6fcdd988cf809cc53f9fdbf3a28748899a4716588b3f29c1e92",
+        "public/learn-code/source-separation/model_steps.py.stdout.txt": "1c0db883017e6c7abad26a75bb92d626a4066ac6a65922fee152d48b3927ace8",
+        "public/learn-code/source-separation/score.py": "32f4512f574fd883128b465cc19e8d63a8778fc1af01e8307cb1e694b046533a",
+        "public/learn-code/source-separation/score.py.stdout.txt": "0d48619b4ffa15c58e8868d9133a230988ce8f994ebc593f216b182dc65712d8",
+        "public/learn-code/source-separation/score_clips.csv": "edfdfca54808f1d0c972382e132bef45365e77bb662cd4aaccb3a363bd8710f8",
+        "public/learn-code/source-separation/sounds.py": "b2875e84591b0bc62885cb1ae85cf525295a05c27a5766220f347e9cdd807641",
+        "public/learn-code/source-separation/subtract_noise.csv": "f6bebc2bee5f2e17995451567993ee38d9327a2c7cdda1939a811e4a745f6eb7",
+        "public/learn-code/source-separation/subtract_noise.py": "66cbf6e19c6110b4ae29838dded6ab0dbeab00342c5c5f608c1e3c2f90449969",
+        "public/learn-code/source-separation/subtract_noise.py.stdout.txt": "3dd8ba29c0b6f47156ba43383d27936062f99ad8796397703d6cc2a53d1cada3"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure round 1, then close implementation."
+  }
+}

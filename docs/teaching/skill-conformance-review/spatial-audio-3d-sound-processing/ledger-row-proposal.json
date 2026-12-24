@@ -1,0 +1,40 @@
+{
+  "topicId": "spatial-audio-3d-sound-processing",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/spatial-audio-3d-sound-processing/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T19:15:13.000Z",
+      "manuscript": "src/learn/data/topics/spatial-audio.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/spatial-audio-reading-flow/SaFigures.jsx",
+      "files": {
+        "src/learn/data/topics/spatial-audio.jsx": "9b120c726f059325a4db3d0c3f1ff92df63a23962acf69f9003688ab8d0c0d6f",
+        "src/learn/data/spatial-audio-model.js": "b2931b0a243b04660572f699c90554a1b6558d34c18fe8d3623dcdd40aa17f95",
+        "src/learn/components/lesson-labs/spatial-audio-reading-flow/SaShared.jsx": "b7b47035bc3cdf2932d70b38ff25f257feeb2b003df443405746f13dc9da3a27",
+        "src/learn/components/lesson-labs/spatial-audio-reading-flow/SaFigures.jsx": "e3bfd79852fb97ee685ef6cf894431b7416f690a650adb43a2c6b88c2e4a0199",
+        "src/learn/components/lesson-labs/spatial-audio-reading-flow/SaLabs.jsx": "9ada44da4a910b3626081715770b64863b3db0afa8fe64979cef8d3fb345f94d",
+        "src/learn/components/lesson-labs/spatial-audio-reading-flow/spatial-audio-reader.css": "fc88f99af046e36503d7b270f79b7c0bc219c134478adc94e35360dc9e90ff00",
+        "public/learn-code/spatial-audio/README.md": "ad9264d7abd12abf686f2a32dcb83ca8eaa2a99bf12bbb2540aaba3da9d0c11b",
+        "public/learn-code/spatial-audio/compare_answers.csv": "3ff990eb07a2f21c39156bc3b7853c79cdbb03b24cf6a5326ada9683a1040e36",
+        "public/learn-code/spatial-audio/compare_correlations.csv": "9fe9387c25bc7abbf7f4a49976dbfcb41ff9884a8844536a64d92e1469c71362",
+        "public/learn-code/spatial-audio/compare_correlations.py": "0995eb632fa45600d59c1f687767208a8b0d74368181d56fe6a9774d820d54c7",
+        "public/learn-code/spatial-audio/compare_correlations.py.stdout.txt": "1a442e256926753bd7e0cc0470c6208997fa9dd7def27728591bc30c67230e4b",
+        "public/learn-code/spatial-audio/data-provenance.md": "2a13cc09f5f29574579b638d86f8df2e2b58b214befa2d631cb997cecfea976e",
+        "public/learn-code/spatial-audio/microphone_line.py": "446794dc1869fc31f85e070898288a8dc0ea3e09d3c1552b85d70a5888b56b35",
+        "public/learn-code/spatial-audio/microphone_line.py.stdout.txt": "13588b9d1cb47b1c316d98a69ee5403d195989ec830d5a37dcceb26cc3f4489b",
+        "public/learn-code/spatial-audio/noise-45-left.wav": "7c235552690c53229b7c241af2b38e3dc2ccb64def10124e273a706c43ea1dfc",
+        "public/learn-code/spatial-audio/round_head.py": "d213dacebcec840277ee95465537017c14df0fe2d766439723731906adbe752c",
+        "public/learn-code/spatial-audio/turn_the_field.py": "13fc723f2828d0851829335c9768a75b8a859857d3d0bac71cc81683b2776f56",
+        "public/learn-code/spatial-audio/turn_the_field.py.stdout.txt": "c7103376bed609584c0932fca47a7b807ded335e094d5ae5e783eb725a6bb71c",
+        "public/learn-code/spatial-audio/two_ears.py": "2fa0acfdbfe7c18d7083a29591058ac284c49ba591b18bc9fc8a47dc3e74381e",
+        "public/learn-code/spatial-audio/two_ears.py.stdout.txt": "9c4ba1417e5bb44f4dc938740961ff1b81f0037fb81af3b244ddb09800fd44da"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure round 1, then close implementation."
+  }
+}

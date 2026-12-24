@@ -1,0 +1,5 @@
+/* 3D vision lesson. Layout, tables and drawings come from the camera geometry reader (root class cg-lesson). */
+.nv-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(13px, 4.1cqi)); }
+.nv-lesson .lesson-code[data-code-kind='output'] pre { font-variant-numeric: tabular-nums; }
+.nv-lesson > ol { padding-left: 1.6em; }
+.nv-lesson > ul, .nv-lesson > .lesson-ending > ul { padding-left: 1em; }

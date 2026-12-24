@@ -1,0 +1,10 @@
+nearest mean, one frame, commonest name of 13 frames:  error rate 45.9 %  (43.4 to 48.2)
+
+window rule       settings from development        test, 95% over 40 voices       t and k only   wait
+   0 ms ahead   ridge 1e-05, hold 2, dev  16.2 %     17.3 %  (14.9 to 20.1)           61.2 %     22.5 ms
+  20 ms ahead   ridge 1e-05, hold 2, dev  16.8 %     17.8 %  (15.4 to 20.5)           64.1 %     42.5 ms
+  40 ms ahead   ridge 1e-05, hold 2, dev  19.3 %     20.3 %  (17.9 to 23.0)           74.9 %     62.5 ms
+  80 ms ahead   ridge 0.001, hold 2, dev  21.9 %     21.4 %  (19.2 to 23.9)           80.1 %     102.5 ms
+ 160 ms ahead   ridge 1e-05, hold 2, dev  21.6 %     21.2 %  (19.0 to 23.9)           79.2 %     182.5 ms
+
+191 s

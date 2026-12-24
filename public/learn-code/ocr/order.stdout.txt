@@ -1,0 +1,6 @@
+every letter is right in all of these; only the order changes
+straight across                      CER 207/541 = 38.3%  WER 49/104  words lost 0  neighbours kept 21/30
+XY-cut, columns 30, blocks 30 px     CER  98/541 = 18.1%  WER 24/104  words lost 0  neighbours kept 12/30
+XY-cut, columns 150, blocks 30 px    CER 305/541 = 56.4%  WER 73/104  words lost 0  neighbours kept  3/30
+1160 pairs of gaps give 8 different orders; the best costs 98 edits
+table marked first, then 30 and 30   CER   0/541 =  0.0%  WER  0/104  words lost 0  neighbours kept 30/30

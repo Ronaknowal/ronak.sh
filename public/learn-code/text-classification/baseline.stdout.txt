@@ -1,0 +1,13 @@
+always the commonest class (Business): 25.0%
+
+                              setting   right   against linear on words, in points
+naive Bayes on words              0.1  89.89%   -0.23 [-0.61, +0.15] *
+linear on words                     3  90.11%
+naive Bayes on words and pairs    0.1  90.06%   -0.05 [-0.40, +0.30] *
+linear on words and pairs           3  90.32%   +0.20 [-0.01, +0.41] *
+naive Bayes on letter runs       0.01  89.29%   -0.82 [-1.22, -0.43]
+linear on letter runs               3  89.88%   -0.24 [-0.51, +0.04] *
+15,001 rows; * no difference found
+
+best on the tune rows: linear on letter runs
+test file: 89.76% of all 7,600 rows, 89.89% of the 6,564 without a near-copy in the pool

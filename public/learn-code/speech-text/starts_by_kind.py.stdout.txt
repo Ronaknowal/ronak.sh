@@ -1,0 +1,45 @@
+distance from the true start of a sound, ms; for a network, the mean of its three runs
+
+the other seven, no quiet before them, 1434 starts
+                                mean, 95% over voices   middle   within 20 ms   mean of each run
+equal parts                     45.1 (42.1-47.9)        35.7       30 %
+usual length of each sound      41.4 (38.9-43.8)        32.0       34 %
+window rule, 160 ms ahead        7.6 (5.5-10.8)         3.1       94 %
+network told the times           5.4 (5.3-5.6)         5.2      100 %       5.5 5.3 5.5
+network told the order (CTC)    19.6 (18.3-20.8)        16.8       60 %       19.3 22.0 17.4
+true starts on 20 ms columns     5.1 (4.9-5.2)         5.1      100 %
+
+t and k, no quiet before them, 412 starts
+                                mean, 95% over voices   middle   within 20 ms   mean of each run
+equal parts                     42.8 (39.2-46.5)        34.6       32 %
+usual length of each sound      37.5 (34.3-40.8)        30.4       36 %
+window rule, 160 ms ahead       70.4 (66.7-74.4)        75.1       11 %
+network told the times          67.5 (66.2-68.8)        66.8        0 %       67.4 67.1 68.0
+network told the order (CTC)    27.7 (26.8-28.7)        27.4       23 %       21.9 33.1 28.2
+true starts on 20 ms columns     5.0 (4.7-5.3)         5.2      100 %
+
+the other seven, a quiet before them, 726 starts
+                                mean, 95% over voices   middle   within 20 ms   mean of each run
+equal parts                     71.9 (67.6-76.3)        64.6       16 %
+usual length of each sound      72.1 (67.8-76.3)        64.5       13 %
+window rule, 160 ms ahead        5.6 (4.2-7.2)         3.1       97 %
+network told the times           5.2 (4.9-5.5)         4.9      100 %       5.2 5.2 5.2
+network told the order (CTC)    63.6 (61.3-65.9)        61.9        3 %       77.9 46.0 66.8
+true starts on 20 ms columns     4.9 (4.7-5.2)         4.8      100 %
+
+t and k, a quiet before them, 196 starts
+                                mean, 95% over voices   middle   within 20 ms   mean of each run
+equal parts                     73.1 (66.8-79.5)        63.3       12 %
+usual length of each sound      62.3 (56.6-68.1)        55.0       15 %
+window rule, 160 ms ahead       72.3 (66.6-77.9)        73.5        7 %
+network told the times          63.0 (61.0-64.9)        62.7        0 %       68.7 51.7 68.7
+network told the order (CTC)    43.5 (40.3-47.0)        44.2       22 %       53.2 31.3 45.9
+true starts on 20 ms columns     4.8 (4.5-5.1)         4.8      100 %
+
+middle of all starts with no quiet before them
+equal parts                     35.7
+usual length of each sound      31.6
+window rule, 160 ms ahead        4.2
+network told the times           6.9
+network told the order (CTC)    19.5
+true starts on 20 ms columns     5.1

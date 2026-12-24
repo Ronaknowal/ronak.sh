@@ -1,0 +1,4 @@
+tin   visible box [69, 31, 95, 126]   whole-object box [69, 30, 139, 126]   box IoU 0.37   pixels seen 1956 of 6125   nearest 58 cm
+ball  visible box [203, 57, 274, 127]   whole-object box [203, 57, 274, 127]   box IoU 1.00   pixels seen 3910 of 3910   nearest 56 cm
+box   visible box [90, 15, 180, 158]   whole-object box [90, 15, 180, 158]   box IoU 1.00   pixels seen 12216 of 12216   nearest 47 cm
+a tin on a small grid: visible [1, 1, 2, 5], whole [1, 1, 5, 5], box IoU 0.25

@@ -1,0 +1,8 @@
+Singular values of a noisy E [0.442 0.392 0.005]  after the repair [1. 1. 0.]
+Four choices from the exact E: turn from camera 1, direction of t, points in front of both
+   180.0 degrees   (-0.945, -0.000, -0.326)     0 of 100
+   180.0 degrees   (+0.945, +0.000, +0.326)     0 of 100
+     5.0 degrees   (-0.945, -0.000, -0.326)   100 of 100
+     5.0 degrees   (+0.945, +0.000, +0.326)     0 of 100
+  true t / |t|     (-0.945, +0.000, -0.326)
+Room and movement twice as large: pixels change by at most 0e+00

@@ -1,0 +1,58 @@
+{
+  "topicId": "medical-imaging-segmentation-detection-classification",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/medical-imaging-segmentation-detection-classification/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T10:13:43Z",
+      "manuscript": "src/learn/data/topics/medical-imaging.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/medical-imaging-reading-flow/MedFigures.jsx",
+      "files": {
+        "src/learn/data/topics/medical-imaging.jsx": "e9111f04c6208f1e0b1bec6f96b689f7d697bd7cc820f8bd965643986c5c92fc",
+        "src/learn/data/medical-imaging-model.js": "479ed5657de67d3541bdc1cbc657654295b7b6e629f0da924118e5a8faf4dfa9",
+        "src/learn/data/medical-imaging-results.json": "8722e7da9342eb617f5a807074f1cca09f3dd850d72f4dfc897acd8785c596fa",
+        "src/learn/components/lesson-labs/medical-imaging-reading-flow/MedFigures.jsx": "492301bb79446f09aced9d93f6c07c83aa6f0fbe68b3e5f9b54b0b1a9768fc08",
+        "src/learn/components/lesson-labs/medical-imaging-reading-flow/MedLabs.jsx": "39f1d33772815efe6aaaf588615c5b6be186a77c02cb8919541e314c85b23d41",
+        "src/learn/components/lesson-labs/medical-imaging-reading-flow/MedShared.jsx": "030c4ebd636d25b4f0177e5e127e9c8f8a7c745061052660422b86cea2d16b7c",
+        "src/learn/components/lesson-labs/medical-imaging-reading-flow/medical-imaging-reader.css": "b5c39a70f3741f7ac68039a6d82d32f698655b71eebac1d019578b3ad97bca27",
+        "public/learn-code/medical-imaging/README.md": "8363e710d306e0b1669a86b0b963b1607aaf12c685872487756de6ce4b6f1255",
+        "public/learn-code/medical-imaging/choose.py": "215f7158ce6fe7f395a6790e9466c1414151d4c64a28fe461d8f4ab54cc2e7cc",
+        "public/learn-code/medical-imaging/choose.py.stdout.txt": "cc3744eeae5abf04f6318c4d8c29a6174d92132facdad6d7f627f9070aad117d",
+        "public/learn-code/medical-imaging/data-provenance.md": "f53b4cac5d0ed2207c1f8ba0d4605a71ed3b3dc493d84e8d5846bbb4daa4c26a",
+        "public/learn-code/medical-imaging/drawn_chest.py": "03ddba3fa2eecc752473e7e194618bd1d5dbb482dd1ea43ae9df4611814ed97e",
+        "public/learn-code/medical-imaging/drawn_chest.py.stdout.txt": "bb51754385acc8e5ef58b203ce0b4a7ff8c37eb9b7a18b08a140a93e5c6eb7be",
+        "public/learn-code/medical-imaging/final.py": "f9a64c6a94c4a2605f1a2af2b2d1da4db881ea4c0948f2afd766655cf45c2204",
+        "public/learn-code/medical-imaging/giveaways.py": "cd78e8529192afb605237fb4c3e38f80948f7119826ee30c6b7890387a6fc128",
+        "public/learn-code/medical-imaging/giveaways.py.stdout.txt": "c32ad9f7cc1eaa74ffe1a8736276d80589d08c46a27cd25c3829ac60dd1ef3dc",
+        "public/learn-code/medical-imaging/hu_window.py": "10ead1c9951dc25b807f3d44cb3596859356b5cbea59a54262ed9c24c932f539",
+        "public/learn-code/medical-imaging/hu_window.py.stdout.txt": "b0bf2be36c8a7b88f98847ce1056f91b7055be04f2d7031e9eb8bbd7f503233e",
+        "public/learn-code/medical-imaging/marks.py": "9fda8c20e46566f9762ce61f7305f9062997ae4e534a4f7c937126c196769a49",
+        "public/learn-code/medical-imaging/marks.py.stdout.txt": "1db95c53b0a3ceaa56076ab892e6ac61391285219f6ddd665a0e5f8f45d342ad",
+        "public/learn-code/medical-imaging/network.py": "89c35bda16e8c311c6ca2fa4b4f8b0154fdc885e448f1882ede9f27ca4b5a29f",
+        "public/learn-code/medical-imaging/network.py.stdout.txt": "b9c3db5d3b3989abf97fa2253510aac994b4e5e94b081b230419e2b4ea2cab11",
+        "public/learn-code/medical-imaging/noise_check.py": "e96e11262f02c07be7ddd8fac934b8ea63bdb28b12f29ed92419ad4afed618d9",
+        "public/learn-code/medical-imaging/noise_check.py.stdout.txt": "de6789935ce9dbe21d6efd773879c0c9261354a169b99162c43eadfdedd19f23",
+        "public/learn-code/medical-imaging/page/lab-marks.json": "4edb7cf3a89538d5b2bc2c443aa459e646190e96019d7a0ef63592610e11a826",
+        "public/learn-code/medical-imaging/pictures.py": "4117742273ce5f05e4ffefcaf6dbd1b8927f1ab12548c807cedc50d9ff9c1168",
+        "public/learn-code/medical-imaging/pooled_auc.py": "372f34bffff7f8148ac842f8ed4c2cbfa2226655aa10526d3b15e2c353bc5079",
+        "public/learn-code/medical-imaging/pooled_auc.py.stdout.txt": "be33a204fca995bd296d5572246a8906012339c39e28d704c52c40508d442c51",
+        "public/learn-code/medical-imaging/prepare.py": "773d5497495b86709cacc34bb760277372f6fe0defcd11e96bb5ff4724c675c0",
+        "public/learn-code/medical-imaging/report.py": "34d56e5052cb301fd56b1b6e0bfcafc30d812febb341c0eb57d79c7c42f4c2d0",
+        "public/learn-code/medical-imaging/report.py.stdout.txt": "e3c4065cd145beafca56b989c3dd443453574c3d21cabd65377753f1e7adfce3",
+        "public/learn-code/medical-imaging/results/test-marks.json": "ca5d83b81bc3534f651d877190a3d60f3eb74cc5b2d768b095690f68b0351edd",
+        "public/learn-code/medical-imaging/rule.py": "961ea54f430cab187f8b6670935facb13eae402901c00a8f6c82410c835dc918",
+        "public/learn-code/medical-imaging/scanners.py": "d00b267ce720a864e6c4d5f26f0a905f608e04b518fc5d3fe56402bb8b7638c5",
+        "public/learn-code/medical-imaging/page/slice-28.png": "e27281de183f23e24951b8de1fc00b3e2040540e96272d2a7b14bcfdc440fd0d",
+        "public/learn-code/medical-imaging/page/slice-7.png": "016e1b7b3b92265eacba78061be18410dfdd54a936b0ae14ff6dc014c6f45efd",
+        "public/learn-code/medical-imaging/score_check.py": "4481f2a8fef332814686c0624aada9e9a00027b0887ba8eab09be8cc7b5523b4",
+        "public/learn-code/medical-imaging/score_check.py.stdout.txt": "5a9fd434765f9ee2648a58dc2fd846f6ddf906959833348476bfa7c266616f03"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the built lesson."
+  }
+}

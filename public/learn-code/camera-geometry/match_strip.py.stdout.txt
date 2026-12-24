@@ -1,0 +1,17 @@
+share of columns whose best shift is wrong by more than 1 px
+ background window | background, seen by both  object  hidden
+   textured      1 |                     0.69    0.57    0.80
+   textured      3 |                     0.02    0.00    0.80
+   textured      5 |                     0.00    0.00    0.70
+   textured      9 |                     0.00    0.00    0.60
+      plain      1 |                     0.80    0.50    1.00
+      plain      3 |                     0.87    0.00    1.00
+      plain      5 |                     0.93    0.00    1.00
+      plain      9 |                     0.96    0.00    1.00
+    striped      1 |                     0.60    0.50    0.90
+    striped      3 |                     0.56    0.07    1.00
+    striped      5 |                     0.69    0.07    1.00
+    striped      9 |                     0.80    0.03    1.00
+
+striped background, column 100, window 5: cost at shifts 6, 14, 22: [6.8 7.  6.2]  at 10: 159.1
+sub-pixel step for costs 9, 4, 6 at shifts 11, 12, 13: 12.214

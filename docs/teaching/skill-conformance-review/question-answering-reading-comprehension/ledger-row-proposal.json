@@ -1,0 +1,61 @@
+{
+  "topicId": "question-answering-reading-comprehension",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/question-answering-reading-comprehension/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T22:34:10.780591+00:00",
+      "manuscript": "src/learn/data/topics/question-answering.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/question-answering-reading-flow/QaFigures.jsx",
+      "files": {
+        "src/learn/data/topics/question-answering.jsx": "75867894c087ba28403ad2b198fe286deb232704e554acbeb803524aebb1c62e",
+        "src/learn/components/lesson-labs/question-answering-reading-flow/QaShared.jsx": "9296a6973419eb21eed99208c83d420e752fb00e0cca07ebc4807c756e7f4b8e",
+        "src/learn/components/lesson-labs/question-answering-reading-flow/QaFigures.jsx": "0a1f0dcf9d0280761aa4c346d84ddcb6e9e8fd9862d2f80c27371445e4efe28e",
+        "src/learn/components/lesson-labs/question-answering-reading-flow/QaLabs.jsx": "724c6e2809fcab4b68a7a085c4e2173d235cfb09527912e88c4eee186fb78790",
+        "src/learn/components/lesson-labs/question-answering-reading-flow/question-answering-reader.css": "f3d135ed3fe9dabb4c1c4a3c7a07d1b80d4fe39ffadae2b8f21db39c697da85d",
+        "src/learn/data/question-answering-model.js": "2b4f7b8609557f64ba1613625c1b5b01ffb57ee59878333b659cc85927472023",
+        "src/learn/data/question-answering-results.js": "046638da8509bae3b97d9b225c59ea0625307315ba48559f38420e74703113b4",
+        "public/learn-code/question-answering/README.md": "96d7663c51b3b6d916cde524112627476b860735ff15ac1f22186bc3de720635",
+        "public/learn-code/question-answering/archive.json": "5672fb39d7170f0f0af79837b256819b152c5e58dbc3434d6a54ae5b7c7d9818",
+        "public/learn-code/question-answering/archive.py": "80b3e6dd918ce925ce6902677150e30003ed5cde4286192fd648d21090c1887e",
+        "public/learn-code/question-answering/archive.py.stdout.txt": "dd0fc691dfe7739237b84d78778833cdb8f8dd83d55b41bee370fb2c3b8bc0ab",
+        "public/learn-code/question-answering/archive_two.json": "ab11149a5c6abeb8b51d91524c2a204a72925dd6d61bf27521d2dbbf02d3feab",
+        "public/learn-code/question-answering/archive_two.py": "5fef5d0e7aebd8edc5198ca14d9eda7f4804089c3c533ab5548c624976f7ee80",
+        "public/learn-code/question-answering/archive_two.py.stdout.txt": "b383edee4a38dcedca2db33971f44db142f423164ca13a4bbe6d17d36dd614fc",
+        "public/learn-code/question-answering/build_questions.py": "698bf06cda96617ddcd82c46c13c88aadb4c8df39c4caca7288b25c39b22bcb3",
+        "public/learn-code/question-answering/build_questions.py.stdout.txt": "a1d9c31be7a481fb49c87ec0221e72f7a10ffcd841648b41b00262a07a372710",
+        "public/learn-code/question-answering/data-provenance.md": "da35f0e54111cfefee8f21af923a76651577c5aa9591641096b7126900871691",
+        "public/learn-code/question-answering/first_answers.json": "3b1f4948798ee6e5020d43986a8fd72902de570ba1a7929c3f28b33e1c88bcd8",
+        "public/learn-code/question-answering/generate_and_check.py": "3a38ff784e671c57c20581d0c5e8f3b81d25886f4dc389a9320e41a79678e1ee",
+        "public/learn-code/question-answering/generate_and_check.py.stdout.txt": "61d0dad9e8a5fa907bc73f8bd2af31dceb618cb588bf928b280c8d06e2b5938f",
+        "public/learn-code/question-answering/gpt2_answers.json": "9d82aa8e8909c931dc77f1a27e5feb80d6382a8d8c840a5ca181e4ad18dc81ee",
+        "public/learn-code/question-answering/grades.json": "157e7f335617aa1fda4e76aa8a48becfe225a56c167eea49acbf39229f31d2b9",
+        "public/learn-code/question-answering/library_bridge.py": "4b0e3918258516ab1a324e0a60286e50bd3c4f5be436e0bbc5ca28cd9cc417b0",
+        "public/learn-code/question-answering/library_bridge.py.stdout.txt": "8ec913121ec814bb7eb4da70bd9a8709c92a240145fa2bfde683d10ce1cc8cfe",
+        "public/learn-code/question-answering/no_answer.py": "f8fdd06fecbab6777668ad98447c67281e848f03521ae8797f1244d47d51e916",
+        "public/learn-code/question-answering/no_answer.py.stdout.txt": "fc0f254c802ad0de8f7bb4313aa7da923c1a9f089c31325b8985cde190d02480",
+        "public/learn-code/question-answering/open_domain.py": "1315cd6bcce4643d13d2194f06c0d9286695301b24b654fba60fd69f591d224f",
+        "public/learn-code/question-answering/open_domain.py.stdout.txt": "2c1049ef24e25fe2cc86682f9fd243fba479fa7086f1d97af98d541fd895792c",
+        "public/learn-code/question-answering/repairs.py": "8a28c61065235cab3483021c02431de067888c3e64f5da4d517d5faa32c66341",
+        "public/learn-code/question-answering/repairs.py.stdout.txt": "1d509e39fb2da35189fd457e5c57a9a532a40190d4093539f906e796f19108c0",
+        "public/learn-code/question-answering/repairs.second.stdout.txt": "66706c7c40b32d542e924ccbc59472b7bb207992d55c2b40048090c74a926ecf",
+        "public/learn-code/question-answering/score_answers.py": "14ad64482e80a37d0ba4a670da6764b34ff084d98bf0152ea1cc58bf3e5d5120",
+        "public/learn-code/question-answering/score_answers.py.stdout.txt": "95b6c9d60fdefb5acf984f8e59e6bfcfbddf6b3ed81e69915c03e4d542d620ff",
+        "public/learn-code/question-answering/second_answers.json": "c65b86cddfaa2171eb75e5adf8ddff67797970fa981ee7b9a82be973092d6741",
+        "public/learn-code/question-answering/second_test_plan.md": "84e154b4b6cc4a6f411374d159825b11ae93f562fdbebb9e906bffeb20adfef8",
+        "public/learn-code/question-answering/shortcuts.py": "affa979cc40e76573718f43165d63772c4dc5f0a4fe770783c763ded5195e09c",
+        "public/learn-code/question-answering/shortcuts.py.stdout.txt": "f7522faf9b86e82710178b60569845ec48ee8bfbe94fa7db9cd0e40512b3b37d",
+        "public/learn-code/question-answering/span_decoding.py": "3d7f29c82ef6053e6f2e0fd7556ecb28c3a3648f5caaa3184d5fed80300772ca",
+        "public/learn-code/question-answering/span_decoding.py.stdout.txt": "2bbbdfe361eaf56a85468453e0c6ccb8e2c296d2790c27578d5a51f4b50cdcdf",
+        "public/learn-code/question-answering/train_reader.py": "c428ed2a3082079373ab96fd4b4fe45ca6094abb6ebde35865f83183bfd02128",
+        "public/learn-code/question-answering/train_reader.py.stdout.txt": "9d3eea5d31f47b74c790ea182b93f6605fd3eca23b8647a85b3780b3b6618bc2"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

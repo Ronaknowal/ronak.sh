@@ -1,0 +1,14 @@
+300 pairs from gravel, grass, brick, coffee; 108 settings; error of visible pixels
+mean  median  setting
+1.94  0.161   finest 0, double True, stretch False, steps 100, smooth 10
+1.97  0.162   finest 0, double True, stretch False, steps 50, smooth 10
+1.97  0.163   finest 0, double True, stretch True, steps 100, smooth 10
+1.97  0.174   finest 0, double True, stretch False, steps 100, smooth 5
+1.98  0.176   finest 0, double True, stretch True, steps 50, smooth 5
+1.98  0.177   finest 0, double True, stretch True, steps 100, smooth 5
+1.99  0.165   finest 0, double True, stretch True, steps 50, smooth 10
+1.99  0.177   finest 0, double True, stretch False, steps 50, smooth 5
+2.00  0.227   finest 0, double True, stretch True, steps 100, smooth 0
+2.01  0.225   finest 0, double True, stretch False, steps 100, smooth 0
+for comparison, the setting of the other programs: 2.32  0.171
+chosen: finest 0, double True, stretch False, steps 100, smooth 10

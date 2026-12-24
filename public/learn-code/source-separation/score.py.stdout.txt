@@ -1,0 +1,16 @@
+target [ 2.  2. -2. -2.]  mixture [ 3.  1. -1. -3.]
+  mixture                          SDR   6.02   SI-SDR 6.02
+  half of the other sound removed  SDR  12.04   SI-SDR 12.04
+  the same at half level           SDR   5.76   SI-SDR 12.04
+  silence                          SDR   0.00   SI-SDR the output is silent
+
+equally strong parts: mixture, then the mixture at half level
+  SDR    0.00 3.01
+  SI-SDR 0.00 0.00
+
+nobody speaks
+  SDR: the target is silent  level of the output: -20.0 dB
+
+everything above 3,000 Hz deleted, 20 generated voices
+  SDR of the whole clip: median 20.2, from 12.8 to 32.7
+  SDR of its hisses alone (17 clips have some): median 0.0, never further than 0.0001 from 0

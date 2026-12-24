@@ -1,0 +1,13 @@
+long side across the view: middle 39.5, width 8.00; formula 31.5 to 47.5, middle 68% of the points 31.6 to 47.5
+long side along the view: middle 39.5, width 1.89; formula 37.6 to 41.4, middle 68% of the points 37.7 to 41.5
+large and close: middle 57.1, width 20.68; formula 36.4 to 77.8, middle 68% of the points 38.0 to 81.4
+
+A (near): middle 31.5, width 4, peak 0.6, grey 0.9.  B (far): middle 37.5, width 8, peak 0.8, grey 0.2
+pixel 35.5: A stops 0.364, B stops 0.775; near first 0.558, far first 0.360
+pixel 45.5: A stops 0.001, B stops 0.485; near first 0.571, far first 0.571
+
+fog blob, peak density 2, crossed through its middle: stops 0.92 along a width of 0.5; 0.39 along a width of 0.1;
+
+two centres while the camera turns in place
+  0 degrees: depth [2.  2.1]  distance [2.193 2.11 ]
+ 10 degrees: depth [2.126 2.033]  distance [2.193 2.11 ]

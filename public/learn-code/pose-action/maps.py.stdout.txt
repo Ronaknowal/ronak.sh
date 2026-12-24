@@ -1,0 +1,16 @@
+left wrist equally likely at (20, 60) and (70, 30); average cost of one answer:
+      answer   squared  absolute x + y  distance
+    (20, 60)      1700              40      29.2
+    (45, 45)       850              40      29.2
+    (70, 60)      1700              40      40.0
+    (80, 60)      2300              50      45.8
+
+one bump at 21.4
+  [0.01 0.04 0.16 0.47 0.85 1.   0.75 0.36 0.11 0.02 0.   0.  ]
+  highest cell 22.0, quarter step 21.0, fitted peak 21.4, weighted average 21.4
+
+two bumps, 9.2 and 37.2, the first a little higher
+  [0.1  0.38 0.51 0.25 0.05 0.   0.01 0.09 0.35 0.47 0.23 0.04]
+  highest cell 10.0, quarter step 9.0, fitted peak 9.2, weighted average 22.7
+
+returning the centre of the right 4 x 4 cell: mean error 1.53, at most 2.83 pixels

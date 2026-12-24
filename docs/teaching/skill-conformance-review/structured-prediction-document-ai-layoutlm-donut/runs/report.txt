@@ -1,0 +1,135 @@
+
+== seen 400 documents; "no label" says empty: {'due absent': [102, 102], 'due blank': [0, 34], 'tax absent': [30, 30], 'due given': [0, 264], 'tax given': [0, 370]}
+words      F1 [0.779 0.788 0.695] records [94, 73, 42] right/below/above [0.775, 0.744, None] fields [0.94, 0.93, 0.89, 0.49, 0.82, 0.53] empty {'due absent': [[90, 102], [75, 102], [61, 102]], 'due blank': [[18, 34], [18, 34], [11, 34]], 'tax absent': [[14, 30], [4, 30], [13, 30]]} items [0.891 0.89  0.867]
+boxes      F1 [0.845 0.746 0.742] records [139, 61, 59] right/below/above [0.755, 0.854, None] fields [0.95, 0.93, 0.82, 0.69, 0.83, 0.62] empty {'due absent': [[20, 102], [0, 102], [0, 102]], 'due blank': [[3, 34], [0, 34], [0, 34]], 'tax absent': [[7, 30], [2, 30], [0, 30]]} items [0.979 0.918 0.893]
+distances  F1 [0.807 0.752 0.718] records [94, 71, 37] right/below/above [0.731, 0.842, None] fields [0.97, 0.88, 0.82, 0.66, 0.81, 0.6] empty {'due absent': [[0, 102], [0, 102], [0, 102]], 'due blank': [[0, 34], [0, 34], [0, 34]], 'tax absent': [[8, 30], [1, 30], [0, 30]]} items [0.974 0.926 0.902]
+rule       F1 [0.974] records [292] right/below/above [0.9, 1.0, None] fields [1.0, 0.95, 1.0, 0.92, 0.85, 0.99] empty {'due absent': [[102, 102]], 'due blank': [[34, 34]], 'tax absent': [[30, 30]]} items [1.]
+plain rule F1 [0.992] records [363] right/below/above [0.975, 1.0, None] fields [1.0, 1.0, 1.0, 0.97, 0.95, 1.0] empty {'due absent': [[102, 102]], 'due blank': [[25, 34]], 'tax absent': [[30, 30]]} items []
+next       F1 [0.771] records [168] right/below/above [1.0, 0.493, None] fields [0.9, 0.93, 0.94, 0.63, 0.5, 0.64] empty {'due absent': [[102, 102]], 'due blank': [[13, 34]], 'tax absent': [[30, 30]]} items []
+clue       F1 [0.608] records [16] right/below/above [0.668, 0.592, None] fields [0.81, 0.82, 0.69, 0.53, 0.42, 0.53] empty {'due absent': [[0, 102]], 'due blank': [[0, 34]], 'tax absent': [[0, 30]]} items []
+
+== new combination 360 documents; "no label" says empty: {'due absent': [86, 86], 'due blank': [0, 33], 'tax absent': [40, 40], 'due given': [0, 241], 'tax given': [0, 320]}
+words      F1 [0.502 0.526 0.478] records [5, 4, 6] right/below/above [0.556, 0.433, None] fields [0.31, 0.49, 0.36, 0.52, 0.79, 0.48] empty {'due absent': [[33, 86], [39, 86], [40, 86]], 'due blank': [[16, 33], [8, 33], [10, 33]], 'tax absent': [[17, 40], [5, 40], [11, 40]]} items [0.888 0.874 0.873]
+boxes      F1 [0.5   0.464 0.443] records [5, 4, 0] right/below/above [0.451, 0.507, None] fields [0.29, 0.44, 0.45, 0.47, 0.71, 0.54] empty {'due absent': [[3, 86], [0, 86], [0, 86]], 'due blank': [[5, 33], [0, 33], [0, 33]], 'tax absent': [[7, 40], [0, 40], [0, 40]]} items [0.907 0.86  0.859]
+distances  F1 [0.479 0.448 0.443] records [5, 4, 0] right/below/above [0.454, 0.474, None] fields [0.24, 0.46, 0.4, 0.49, 0.69, 0.51] empty {'due absent': [[1, 86], [0, 86], [3, 86]], 'due blank': [[4, 33], [0, 33], [1, 33]], 'tax absent': [[10, 40], [3, 40], [1, 40]]} items [0.931 0.887 0.863]
+rule       F1 [0.967] records [255] right/below/above [0.866, 1.0, None] fields [1.0, 0.88, 1.0, 0.88, 0.88, 0.99] empty {'due absent': [[86, 86]], 'due blank': [[33, 33]], 'tax absent': [[40, 40]]} items [1.]
+plain rule F1 [0.978] records [289] right/below/above [0.931, 0.999, None] fields [1.0, 1.0, 1.0, 0.93, 0.88, 0.99] empty {'due absent': [[86, 86]], 'due blank': [[15, 33]], 'tax absent': [[40, 40]]} items []
+next       F1 [0.748] records [124] right/below/above [1.0, 0.476, None] fields [0.88, 0.86, 0.8, 0.66, 0.51, 0.66] empty {'due absent': [[86, 86]], 'due blank': [[9, 33]], 'tax absent': [[40, 40]]} items []
+clue       F1 [0.473] records [0] right/below/above [0.478, 0.504, None] fields [0.5, 0.55, 0.45, 0.59, 0.39, 0.44] empty {'due absent': [[0, 86]], 'due blank': [[0, 33]], 'tax absent': [[0, 40]]} items []
+
+== new piece 180 documents; "no label" says empty: {'due absent': [43, 43], 'due blank': [0, 27], 'tax absent': [17, 17], 'due given': [0, 110], 'tax given': [0, 163]}
+words      F1 [0.353 0.381 0.345] records [0, 1, 0] right/below/above [0.341, 0.274, 0.398] fields [0.24, 0.35, 0.23, 0.39, 0.47, 0.39] empty {'due absent': [[30, 43], [27, 43], [31, 43]], 'due blank': [[15, 27], [12, 27], [18, 27]], 'tax absent': [[4, 17], [1, 17], [3, 17]]} items [0.816 0.827 0.791]
+boxes      F1 [0.416 0.393 0.421] records [0, 0, 0] right/below/above [0.407, 0.268, 0.509] fields [0.33, 0.44, 0.37, 0.34, 0.65, 0.38] empty {'due absent': [[9, 43], [3, 43], [0, 43]], 'due blank': [[5, 27], [0, 27], [0, 27]], 'tax absent': [[2, 17], [0, 17], [0, 17]]} items [0.869 0.777 0.793]
+distances  F1 [0.341 0.386 0.417] records [0, 2, 0] right/below/above [0.375, 0.214, 0.476] fields [0.29, 0.33, 0.35, 0.31, 0.62, 0.41] empty {'due absent': [[6, 43], [2, 43], [7, 43]], 'due blank': [[6, 27], [2, 27], [3, 27]], 'tax absent': [[0, 17], [0, 17], [1, 17]]} items [0.878 0.813 0.795]
+rule       F1 [0.696] records [60] right/below/above [0.778, 1.0, 0.0] fields [0.67, 0.5, 0.66, 0.46, 0.48, 0.58] empty {'due absent': [[43, 43]], 'due blank': [[26, 27]], 'tax absent': [[17, 17]]} items [1.]
+plain rule F1 [0.74] records [81] right/below/above [0.907, 1.0, 0.0] fields [0.67, 0.67, 0.66, 0.65, 0.48, 0.58] empty {'due absent': [[43, 43]], 'due blank': [[18, 27]], 'tax absent': [[17, 17]]} items []
+next       F1 [0.693] records [74] right/below/above [1.0, 0.599, 0.045] fields [0.67, 0.67, 0.52, 0.6, 0.59, 0.62] empty {'due absent': [[43, 43]], 'due blank': [[11, 27]], 'tax absent': [[17, 17]]} items []
+clue       F1 [0.348] records [0] right/below/above [0.438, 0.242, 0.307] fields [0.46, 0.42, 0.36, 0.52, 0.04, 0.35] empty {'due absent': [[0, 43]], 'due blank': [[0, 27]], 'tax absent': [[0, 17]]} items []
+
+chosen arm words
+seen|boxes-words                                 +0.024 [-0.017, +0.067] [ 0.067 -0.042  0.047]
+seen|distances-boxes                             -0.019 [-0.036, +0.001] [-0.038  0.006 -0.024]
+seen|distances-words                             +0.005 [-0.034, +0.047] [ 0.028 -0.037  0.023]
+seen|words-rule                                  -0.220 [-0.246, -0.195] [-0.195 -0.186 -0.279]
+seen|words-next                                  -0.018 [-0.109, +0.087] [ 0.007  0.017 -0.077]
+seen|boxes-rule                                  -0.197 [-0.231, -0.163] [-0.129 -0.229 -0.232]
+seen|boxes-next                                  +0.006 [-0.107, +0.134] [ 0.074 -0.026 -0.03 ]
+seen|distances-rule                              -0.215 [-0.249, -0.181] [-0.167 -0.223 -0.256]
+seen|distances-next                              -0.013 [-0.132, +0.121] [ 0.036 -0.02  -0.054]
+seen|number|words-rule                           -0.060 [-0.097, -0.029] []
+seen|number|words-clue                           +0.130 [-0.015, +0.307] []
+seen|date|words-rule                             -0.018 [-0.090, +0.079] []
+seen|date|words-clue                             +0.112 [+0.006, +0.235] []
+seen|due|words-rule                              -0.109 [-0.159, -0.064] []
+seen|due|words-clue                              +0.206 [+0.056, +0.381] []
+seen|subtotal|words-rule                         -0.432 [-0.591, -0.270] []
+seen|subtotal|words-clue                         -0.037 [-0.163, +0.088] []
+seen|tax|words-rule                              -0.026 [-0.196, +0.163] []
+seen|tax|words-clue                              +0.406 [+0.246, +0.568] []
+seen|total|words-rule                            -0.458 [-0.533, -0.380] []
+seen|total|words-clue                            +0.005 [-0.120, +0.129] []
+new combination|boxes-words                      -0.033 [-0.097, +0.030] [-0.002 -0.062 -0.034]
+new combination|distances-boxes                  -0.012 [-0.031, +0.007] [-0.021 -0.016 -0.   ]
+new combination|distances-words                  -0.045 [-0.107, +0.017] [-0.023 -0.078 -0.034]
+new combination|words-rule                       -0.465 [-0.530, -0.398] [-0.465 -0.441 -0.489]
+new combination|words-next                       -0.246 [-0.329, -0.160] [-0.246 -0.222 -0.271]
+new combination|boxes-rule                       -0.498 [-0.548, -0.443] [-0.466 -0.503 -0.524]
+new combination|boxes-next                       -0.279 [-0.378, -0.171] [-0.248 -0.285 -0.305]
+new combination|distances-rule                   -0.510 [-0.557, -0.457] [-0.487 -0.519 -0.524]
+new combination|distances-next                   -0.292 [-0.383, -0.190] [-0.269 -0.301 -0.305]
+new combination|number|words-rule                -0.686 [-0.827, -0.537] []
+new combination|number|words-clue                -0.192 [-0.419, +0.027] []
+new combination|date|words-rule                  -0.394 [-0.567, -0.197] []
+new combination|date|words-clue                  -0.064 [-0.247, +0.138] []
+new combination|due|words-rule                   -0.643 [-0.780, -0.503] []
+new combination|due|words-clue                   -0.091 [-0.282, +0.087] []
+new combination|subtotal|words-rule              -0.363 [-0.507, -0.192] []
+new combination|subtotal|words-clue              -0.071 [-0.184, +0.036] []
+new combination|tax|words-rule                   -0.084 [-0.230, +0.073] []
+new combination|tax|words-clue                   +0.403 [+0.258, +0.544] []
+new combination|total|words-rule                 -0.515 [-0.589, -0.446] []
+new combination|total|words-clue                 +0.032 [-0.094, +0.166] []
+new piece|boxes-words                            +0.050 [-0.014, +0.123] [0.063 0.012 0.076]
+new piece|distances-boxes                        -0.029 [-0.079, +0.016] [-0.075 -0.007 -0.004]
+new piece|distances-words                        +0.022 [-0.054, +0.090] [-0.012  0.005  0.072]
+new piece|words-rule                             -0.337 [-0.542, -0.060] [-0.343 -0.316 -0.351]
+new piece|words-next                             -0.334 [-0.552, -0.059] [-0.341 -0.313 -0.348]
+new piece|boxes-rule                             -0.286 [-0.502, +0.007] [-0.281 -0.303 -0.275]
+new piece|boxes-next                             -0.283 [-0.513, -0.000] [-0.278 -0.3   -0.272]
+new piece|distances-rule                         -0.315 [-0.537, -0.011] [-0.356 -0.31  -0.279]
+new piece|distances-next                         -0.312 [-0.548, -0.007] [-0.353 -0.308 -0.276]
+new piece|number|words-rule                      -0.426 [-0.707, -0.133] []
+new piece|number|words-clue                      -0.215 [-0.530, +0.089] []
+new piece|date|words-rule                        -0.152 [-0.432, +0.139] []
+new piece|date|words-clue                        -0.074 [-0.278, +0.120] []
+new piece|due|words-rule                         -0.436 [-0.687, -0.175] []
+new piece|due|words-clue                         -0.136 [-0.377, +0.067] []
+new piece|subtotal|words-rule                    -0.076 [-0.420, +0.285] []
+new piece|subtotal|words-clue                    -0.131 [-0.304, +0.050] []
+new piece|tax|words-rule                         -0.016 [-0.371, +0.349] []
+new piece|tax|words-clue                         +0.425 [+0.233, +0.613] []
+new piece|total|words-rule                       -0.187 [-0.502, +0.126] []
+new piece|total|words-clue                       +0.041 [-0.139, +0.219] []
+{'table': [(0, 0.5800575263662512), (0.1, 0.599712368168744), (0.25, 0.6366251198465963), (0.5, 0.6950490313322172), (1, 0.7679465776293823), (2, 0.8452776459420978), (4, 0.8735523516899079), (8, 0.8765315739868049)], 'chosen': 8}
+plain|words-0 {'n': 444, 'right': [90, 128, 373, 373], 'fixed': 283, 'broke': 0}
+plain|words-1 {'n': 444, 'right': [98, 161, 390, 390], 'fixed': 292, 'broke': 0}
+plain|words-2 {'n': 444, 'right': [72, 111, 339, 339], 'fixed': 267, 'broke': 0}
+no tax|words-0 {'n': 54, 'right': [15, 12, 7, 7], 'fixed': 0, 'broke': 8}
+no tax|words-1 {'n': 54, 'right': [6, 7, 6, 6], 'fixed': 2, 'broke': 2}
+no tax|words-2 {'n': 54, 'right': [13, 11, 8, 8], 'fixed': 0, 'broke': 5}
+delivery|words-0 {'n': 42, 'right': [9, 13, 12, 12], 'fixed': 3, 'broke': 0}
+delivery|words-1 {'n': 42, 'right': [4, 8, 8, 8], 'fixed': 4, 'broke': 0}
+delivery|words-2 {'n': 42, 'right': [2, 3, 2, 2], 'fixed': 0, 'broke': 0}
+misprint|words-0 {'n': 60, 'right': [21, 26, 26, 26], 'fixed': 5, 'broke': 0}
+misprint|words-1 {'n': 60, 'right': [13, 25, 25, 25], 'fixed': 12, 'broke': 0}
+misprint|words-2 {'n': 60, 'right': [17, 28, 28, 28], 'fixed': 11, 'broke': 0}
+one by one|words-0|confidence {'limit': 0.9, 'all': [540, 0, 535, 540], 'plain': [444, 0, 440, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 41, 42], 'misprint': [60, 0, 59, 60]}
+one by one|words-0|lines {'limit': 0, 'all': [403, 133, 535, 540], 'plain': [336, 105, 440, 444], 'no tax': [39, 15, 54, 54], 'delivery': [28, 13, 41, 42], 'misprint': [36, 24, 59, 60]}
+one by one|words-0|total {'limit': 0, 'all': [420, 116, 535, 540], 'plain': [342, 98, 440, 444], 'no tax': [37, 17, 54, 54], 'delivery': [41, 1, 41, 42], 'misprint': [59, 1, 59, 60]}
+one by one|words-0|confidence or lines {'limit': 0.7, 'all': [540, 0, 535, 540], 'plain': [444, 0, 440, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 41, 42], 'misprint': [59, 1, 59, 60]}
+one by one|words-0|confidence or both sums {'limit': 0.6, 'all': [534, 6, 535, 540], 'plain': [439, 5, 440, 444], 'no tax': [53, 1, 54, 54], 'delivery': [42, 0, 41, 42], 'misprint': [60, 0, 59, 60]}
+one by one|words-1|confidence {'limit': 0.9, 'all': [540, 0, 535, 540], 'plain': [444, 0, 439, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 60, 60]}
+one by one|words-1|lines {'limit': 0, 'all': [388, 149, 535, 540], 'plain': [319, 122, 439, 444], 'no tax': [37, 17, 54, 54], 'delivery': [32, 10, 42, 42], 'misprint': [40, 20, 60, 60]}
+one by one|words-1|total {'limit': 0, 'all': [431, 104, 535, 540], 'plain': [342, 97, 439, 444], 'no tax': [47, 7, 54, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 60, 60]}
+one by one|words-1|confidence or lines {'limit': 0.9, 'all': [540, 0, 535, 540], 'plain': [444, 0, 439, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 60, 60]}
+one by one|words-1|confidence or both sums {'limit': 0.7, 'all': [540, 0, 535, 540], 'plain': [444, 0, 439, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 60, 60]}
+one by one|words-2|confidence {'limit': 0.6, 'all': [538, 2, 534, 540], 'plain': [443, 1, 439, 444], 'no tax': [53, 1, 53, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 59, 60]}
+one by one|words-2|lines {'limit': 0, 'all': [454, 83, 534, 540], 'plain': [375, 67, 439, 444], 'no tax': [41, 12, 53, 54], 'delivery': [38, 4, 42, 42], 'misprint': [40, 19, 59, 60]}
+one by one|words-2|total {'limit': 0, 'all': [439, 95, 534, 540], 'plain': [360, 79, 439, 444], 'no tax': [39, 14, 53, 54], 'delivery': [40, 2, 42, 42], 'misprint': [60, 0, 59, 60]}
+one by one|words-2|confidence or lines {'limit': 0.5, 'all': [536, 4, 534, 540], 'plain': [440, 4, 439, 444], 'no tax': [54, 0, 53, 54], 'delivery': [42, 0, 42, 42], 'misprint': [58, 2, 59, 60]}
+one by one|words-2|confidence or both sums {'limit': 0.5, 'all': [538, 2, 534, 540], 'plain': [442, 2, 439, 444], 'no tax': [54, 0, 53, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 59, 60]}
+together|words-0|confidence {'limit': 0.7, 'all': [538, 2, 523, 540], 'plain': [442, 2, 429, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 40, 42], 'misprint': [60, 0, 59, 60]}
+together|words-0|lines {'limit': 0, 'all': [319, 208, 523, 540], 'plain': [247, 186, 429, 444], 'no tax': [41, 13, 54, 54], 'delivery': [31, 9, 40, 42], 'misprint': [38, 22, 59, 60]}
+together|words-0|total {'limit': 0, 'all': [89, 436, 523, 540], 'plain': [39, 390, 429, 444], 'no tax': [17, 37, 54, 54], 'delivery': [33, 9, 40, 42], 'misprint': [59, 1, 59, 60]}
+together|words-0|confidence or lines {'limit': 0.7, 'all': [540, 0, 523, 540], 'plain': [444, 0, 429, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 40, 42], 'misprint': [60, 0, 59, 60]}
+together|words-0|confidence or both sums {'limit': 0.6, 'all': [534, 6, 523, 540], 'plain': [439, 5, 429, 444], 'no tax': [53, 1, 54, 54], 'delivery': [42, 0, 40, 42], 'misprint': [60, 0, 59, 60]}
+together|words-1|confidence {'limit': 0.7, 'all': [540, 0, 521, 540], 'plain': [444, 0, 425, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 58, 60]}
+together|words-1|lines {'limit': 0, 'all': [303, 229, 521, 540], 'plain': [235, 201, 425, 444], 'no tax': [36, 18, 54, 54], 'delivery': [32, 10, 42, 42], 'misprint': [38, 20, 58, 60]}
+together|words-1|total {'limit': 0, 'all': [76, 445, 521, 540], 'plain': [20, 405, 425, 444], 'no tax': [25, 29, 54, 54], 'delivery': [31, 11, 42, 42], 'misprint': [60, 0, 58, 60]}
+together|words-1|confidence or lines {'limit': 0.7, 'all': [540, 0, 521, 540], 'plain': [444, 0, 425, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 58, 60]}
+together|words-1|confidence or both sums {'limit': 0.7, 'all': [540, 0, 521, 540], 'plain': [444, 0, 425, 444], 'no tax': [54, 0, 54, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 58, 60]}
+together|words-2|confidence {'limit': 0.6, 'all': [540, 0, 515, 540], 'plain': [444, 0, 420, 444], 'no tax': [54, 0, 53, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 58, 60]}
+together|words-2|lines {'limit': 0, 'all': [390, 137, 515, 540], 'plain': [310, 122, 420, 444], 'no tax': [40, 13, 53, 54], 'delivery': [40, 2, 42, 42], 'misprint': [42, 17, 58, 60]}
+together|words-2|total {'limit': 0, 'all': [63, 452, 515, 540], 'plain': [34, 386, 420, 444], 'no tax': [12, 41, 53, 54], 'delivery': [17, 25, 42, 42], 'misprint': [59, 1, 58, 60]}
+together|words-2|confidence or lines {'limit': 0.5, 'all': [538, 2, 515, 540], 'plain': [442, 2, 420, 444], 'no tax': [54, 0, 53, 54], 'delivery': [42, 0, 42, 42], 'misprint': [58, 2, 58, 60]}
+together|words-2|confidence or both sums {'limit': 0.5, 'all': [538, 2, 515, 540], 'plain': [442, 2, 420, 444], 'no tax': [54, 0, 53, 54], 'delivery': [42, 0, 42, 42], 'misprint': [60, 0, 58, 60]}

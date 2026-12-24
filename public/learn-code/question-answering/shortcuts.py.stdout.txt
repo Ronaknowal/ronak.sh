@@ -1,0 +1,41 @@
+answers of one word: 2672 of 3055 training answers, 10 of 46 archive questions
+device cuda 
+exact matches
+
+headline test: 1239 questions
+  rule: first new name                            237  0.191
+  rule: name in closest sentence                  237  0.191
+  reader, passage only, seed 0                    598  0.483
+  reader, passage only, seed 1                    602  0.486
+  reader, passage only, seed 2                    600  0.484
+  reader, question and passage, seed 0            955  0.771
+  same reader, someone else's question, seed 0    524  0.423
+  reader, question and passage, seed 1            957  0.772
+  same reader, someone else's question, seed 1    503  0.406
+  reader, question and passage, seed 2            998  0.805
+  same reader, someone else's question, seed 2    498  0.402
+  reader (seed 0) gave only part of a right answer: 53
+  reader (seed 0) minus each other row: difference in share, 95% interval
+  rule: first new name                          +0.579  [+0.547, +0.611]
+  rule: name in closest sentence                +0.579  [+0.548, +0.611]
+  reader, passage only, seed 0                  +0.288  [+0.261, +0.315]
+  same reader, someone else's question, seed 0  +0.348  [+0.318, +0.378]
+
+archive: 46 questions
+  rule: first new name                              3  0.065
+  rule: name in closest sentence                   17  0.370
+  reader, passage only, seed 0                      3  0.065
+  reader, passage only, seed 1                      3  0.065
+  reader, passage only, seed 2                      4  0.087
+  reader, question and passage, seed 0              6  0.130
+  same reader, someone else's question, seed 0      0  0.000
+  reader, question and passage, seed 1              6  0.130
+  same reader, someone else's question, seed 1      2  0.043
+  reader, question and passage, seed 2             10  0.217
+  same reader, someone else's question, seed 2      2  0.043
+  reader (seed 0) gave only part of a right answer: 10
+  reader (seed 0) minus each other row: difference in share, 95% interval
+  rule: first new name                          +0.065  [-0.043, +0.174]
+  rule: name in closest sentence                -0.239  [-0.370, -0.109]
+  reader, passage only, seed 0                  +0.065  [-0.022, +0.152]
+  same reader, someone else's question, seed 0  +0.130  [+0.043, +0.239]

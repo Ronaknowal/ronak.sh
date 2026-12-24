@@ -1,0 +1,4 @@
+picture (64, 96, 3), nearest 4.29 m, sky 50% of the pixels
+whole world twice as large: largest colour difference 0.000000, depths 2.0000 to 2.0000 times the first
+twice the focal length, world twice as long: largest colour difference 0.000000, depths 2.0000 to 2.0000 times the first
+twice the focal length, same world: largest colour difference 0.574

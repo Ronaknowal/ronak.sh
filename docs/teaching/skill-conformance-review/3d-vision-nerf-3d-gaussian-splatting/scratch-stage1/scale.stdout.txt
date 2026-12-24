@@ -1,0 +1,1 @@
+largest pixel change when room, splats and cameras are all 2.5 times larger 7.523596286773682e-05

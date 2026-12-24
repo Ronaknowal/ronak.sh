@@ -1,0 +1,7 @@
+passages 12 words [47, 49, 49, 51, 51, 51, 52, 52, 53, 53, 53, 55]
+answerable 40 unanswerable 20
+first words, answerable / unanswerable: Who 12/6  Which 12/6  Where 8/4  What 4/2  How 3/1  When 1/1
+AUC, question length 0.517
+AUC, words shared with the passage 0.622
+five-word runs also in the first archive: none
+SHA-256 of archive_two.json ab11149a5c6abeb8b51d91524c2a204a72925dd6d61bf27521d2dbbf02d3feab

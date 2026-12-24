@@ -1,0 +1,26 @@
+share of pixels: {'table': 0.524, 'saucer': 0.24, 'cup': 0.206, 'spoon': 0.03}
+cup box from the mask [173  19 407 308]  torchvision masks_to_boxes [173.  19. 406. 307.]
+
+after one matrix for everything
+mask IDs [  0   1   2   3 255]  share with no source pixel 0.002
+saucer  four corners [  0.   0. 480. 360.]   outline [ 15.1  27.1 480.  360. ]   mask [ 15  27 480 360]
+cup     four corners [ 75.2   0.  457.5 353.8]   outline [141.3   0.  425.3 335.6]   mask [145   0 426 336]
+spoon   four corners [ 48.5   0.  264.6 311. ]   outline [ 83.7   0.  183.6 297.4]   mask [ 83   0 179 297]
+rim left   [173.0, 107.0] -> ( 421.4,  127.3)  inside
+rim right  [407.0, 119.0] -> ( 152.6,   44.7)  inside
+handle     [212.0, 305.0] -> ( 296.1,  334.5)  inside
+spoon tip  [362.0, 325.0] -> ( 118.8,  295.5)  inside
+
+area of the box around the turned corners, divided by the area of the outline's own box
+   0 degrees: cup 1.00   spoon 1.00
+  10 degrees: cup 1.39   spoon 1.16
+  30 degrees: cup 1.76   spoon 1.44
+  45 degrees: cup 1.85   spoon 1.64
+  90 degrees: cup 1.00   spoon 1.00
+
+mixing class IDs: the row [0, 0, 3, 3] enlarged to 8
+  linear, as numbers [0.0, 0.0, 0.0, 0.75, 2.25, 3.0, 3.0, 3.0]  stored as IDs [0 0 0 1 2 3 3 3]
+  nearest            [0 0 0 0 3 3 3 3]
+
+the same sizes through torchvision's typed tensors
+  box [ 96.6   9.2 213.4 154. ]  this file [ 96.6   9.2 213.4 154. ]   mask IDs [0 1 2 3]

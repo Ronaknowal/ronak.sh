@@ -1,0 +1,15 @@
+90 small pictures without noise; each fits exactly one picture of the world. Several draws for each.
+
+step after forcing the input   steps  draws   right digit   exact picture
+printed equation                 100   1800         36%             7%
+printed equation                1000    360         32%             7%
+released code                    100   1800         83%            31%
+ordinary DDIM step               100   1800         96%            71%
+
+RMS difference from the small picture, 0 black to 1 white
+                                      after forcing    the denoiser's last guess, before forcing
+step                           steps  largest of all   exact pictures, largest   others, middle   others above 0.01
+printed equation                 100       0.000                  0.000              0.204          100.0%
+printed equation                1000       0.000                  0.000              0.217          100.0%
+released code                    100       0.000                  0.000              0.102          100.0%
+ordinary DDIM step               100       0.000                  0.000              0.088          100.0%

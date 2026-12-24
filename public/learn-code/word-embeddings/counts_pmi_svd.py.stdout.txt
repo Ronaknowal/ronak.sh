@@ -1,0 +1,21 @@
+seven sentences: 19 words, 138 counts
+ tea and coffee stand together 0 times, cosine of their rows 0.917
+ car and van    stand together 0 times, cosine of their rows 0.577
+ tea and car    stand together 0 times, cosine of their rows 0.167
+surprise of (tea, at) = 0.833 nats
+surprise of (tea, hot) = 0.768 nats
+
+news texts, window 1: 2,022,047 non-empty cells, 0.3% of the table
+   baghdad: falluja gaza fallujah najaf jerusalem
+ microsoft: novell aol sun oracle google
+  football: soccer basketball bagshot club english
+
+news texts, window 5: 8,460,659 non-empty cells, 1.2% of the table
+   baghdad: guardsmen iraqi insurgents mosul iraqis
+ microsoft: windows updates msft browser ziff
+  football: coach coaches coaching soccer english
+
+news texts, window 10: 13,081,174 non-empty cells, 1.8% of the table
+   baghdad: iraqis guardsmen iraqi insurgents mosul
+ microsoft: msft windows ziff redmond techweb
+  football: coaches coach athletic english soccer

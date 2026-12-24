@@ -1,0 +1,14 @@
+passages 12 words 614
+answerable 46 unanswerable 24 two-passage 11
+answer string also in another passage: 16
+
+first word   answerable  unanswerable
+Who                  14             7
+Which                14             6
+Where                 9             5
+What                  5             3
+How                   3             2
+When                  1             1
+AUC, first word alone   0.546
+AUC, question length    0.539
+AUC, words shared with the passage 0.773

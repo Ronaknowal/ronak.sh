@@ -1,0 +1,7 @@
+arm three, run 1, 482,405 numbers, cuda
+step   250  loss 1.145  76 s
+step   500  loss 0.415  153 s
+step   750  loss 0.208  227 s
+step  1000  loss 0.143  299 s
+step  1250  loss 0.115  370 s
+step  1500  loss 0.116  444 s

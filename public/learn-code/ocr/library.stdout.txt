@@ -1,0 +1,15 @@
+tesseract v5.4.0.20240606
+104 words. The first ones, in the order Tesseract gives them:
+  Members borrowed 412 packets this year The library opens on Saturday from 9:30
+lines whose words are all right, when grouped by the true boxes: 31 of 31
+least certain words: 385.* 93, * 93, returned 93, volunteers. 95
+title, true box [110, 101, 865, 165]  from Tesseract [112, 101, 865, 165]
+fees ['1.40', '0.60', '0.40', '0.30', '2.70'] - all amounts well formed: True - rows add up to the total: True
+
+EasyOCR 1.7.1 - 34 regions, each with four corners:
+  [[102, 84], [877, 84], [877, 177], [102, 177]] 'Millbrook Seed Library' 0.99
+  [[107, 231], [501, 231], [501, 269], [107, 269]] 'Members borrowed 412' 0.97
+  [[497, 224], [784, 224], [784, 279], [497, 279]] 'packets this year' 0.97
+  [[860, 222], [1524, 222], [1524, 278], [860, 278]] 'The library opens on Saturday from 9.30' 0.85
+  [[107, 283], [491, 283], [491, 321], [107, 321]] 'and returned 385.* The' 0.94
+  [[486, 274], [734, 274], [734, 330], [486, 330]] 'missing 27 are' 0.9

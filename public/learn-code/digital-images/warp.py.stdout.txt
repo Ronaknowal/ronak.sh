@@ -1,0 +1,32 @@
+crop, then halve: M =
+ [[  0.5   0.  -75. ]
+ [  0.    0.5   0. ]
+ [  0.    0.    1. ]]
+points [[173, 107], [362, 325]] -> [[11.5, 53.5], [106.0, 162.5]] -> back [[173.0, 107.0], [362.0, 325.0]]
+halve, then crop sends the first point to [-63.5  53.5]
+
+turn by +30 (clockwise) about the middle; largest difference from this file's warp, away from the border
+  torchvision rotate(angle=-30)                      0.003
+  torchvision affine(angle=+30)                      0.003
+  Pillow rotate(-30)                                 0.000
+  Pillow transform, inverse matrix                   0.000
+  OpenCV getRotationMatrix2D((299.5, 199.5), -30)    0.003
+  OpenCV warpAffine, converted matrix                0.003
+  OpenCV warpAffine, M as it is                     48.093
+
+[0, 100, 200] enlarged by 2 with warpAffine
+  M as it is [  0.  50. 100. 150. 200. 200.]
+  converted  [  0.  25.  75. 125. 175. 200.]
+
+thirty-six turns of 10 degrees: distance from the photograph inside a centred disc, in codes
+  resampled 36 times 13.5     matrices multiplied, resampled once 0.0
+
+one bright pixel (255) in 16 x 16, shrunk 4 times by a warp: brightest output pixel
+  this file 0.0   OpenCV warpAffine 0.0   with INTER_AREA 0.0 
+  Pillow transform 0.0   torchvision affine 0.0
+
+brick wall, 512 to 64: distance from the average over the area behind each output pixel, in codes
+                                      no turn   turn by 30
+  warp alone                             13.5        12.5
+  averaging resize to 128, then warp      1.5         2.4
+  blur (sigma 4), then warp               6.7         6.4

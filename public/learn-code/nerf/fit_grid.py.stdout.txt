@@ -1,0 +1,7 @@
+scene 1,  4 pictures: training 45.6 dB; test views (24) 11.3 dB, copying 10.9 dB; distance off by 0.227 units (median)
+scene 1, 16 pictures: training 33.0 dB; test views (24) 20.9 dB, copying 15.2 dB; distance off by 0.053 units (median)
+scene 1, 48 pictures: training 27.5 dB; test views (24) 24.3 dB, copying 19.0 dB; distance off by 0.039 units (median)
+scene 2,  4 pictures: training 47.2 dB; test views (24) 11.5 dB, copying 11.3 dB; distance off by 0.230 units (median)
+scene 2, 16 pictures: training 31.4 dB; test views (24) 18.8 dB, copying 15.1 dB; distance off by 0.062 units (median)
+scene 1, 16 pictures on 180 degrees: training 30.2 dB; inside views (16) 22.3 dB, copying 17.4 dB; outside views (8) 17.1 dB, copying 10.2 dB; distance off by 0.065 units (median)
+scene 2, 16 pictures on 180 degrees: training 30.3 dB; inside views (13) 21.9 dB, copying 17.1 dB; outside views (11) 13.8 dB, copying 9.3 dB; distance off by 0.054 units (median)

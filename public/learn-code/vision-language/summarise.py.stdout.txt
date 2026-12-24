@@ -1,0 +1,135 @@
+--- best answer without a picture (most frequent training answer per wording)
+no picture | color                                   16.2 14.6 17.8
+no picture | place                                   16.4 14.8 17.9
+no picture | presence                                49.8 47.6 51.9
+--- bridges, free answers, percent right: mean and interval, then each seed
+averaged | color                                     41.8 40.3 43.3 43.8 39.6 42.0
+averaged | color | allowed answers only              41.9
+averaged | place                                     35.9 34.5 37.4 35.4 36.8 35.6
+averaged | place | allowed answers only              36.1
+averaged | presence                                  86.1 85.1 87.1 91.0 80.8 86.6
+averaged | presence | allowed answers only           86.2
+averaged | mean of the three kinds                   54.6 53.9 55.4
+patches | color                                      99.6 99.4 99.7 99.8 99.5 99.5
+patches | color | allowed answers only               99.6
+patches | place                                      67.3 65.8 68.9 64.7 70.0 67.3
+patches | place | allowed answers only               67.4
+patches | presence                                   99.8 99.7 99.9 99.8 99.8 100.0
+patches | presence | allowed answers only            99.8
+patches | mean of the three kinds                    88.9 88.4 89.4
+pooled | color                                       61.0 59.4 62.5 59.6 55.6 67.7
+pooled | color | allowed answers only                61.0
+pooled | place                                       35.0 33.7 36.5 35.5 35.8 33.9
+pooled | place | allowed answers only                35.0
+pooled | presence                                    98.9 98.5 99.2 99.0 98.6 99.1
+pooled | presence | allowed answers only             98.9
+pooled | mean of the three kinds                     65.0 64.2 65.7
+--- errors: right, another object of this scene (first, second), not in this scene, not an allowed word
+averaged | color | errors                            41.8 30.4 27.5 0.3 0.1
+averaged | place | errors                            35.9 32.0 31.4 0.6 0.6
+averaged | presence | share of yes                   47.4
+patches | color | errors                             99.6 0.2 0.2 0.1 0.1
+patches | place | errors                             67.3 16.6 16.0 0.0 0.0
+patches | presence | share of yes                    49.8
+pooled | color | errors                              61.0 21.0 18.0 0.0 0.0
+pooled | place | errors                              35.0 36.6 28.4 0.0 0.0
+pooled | presence | share of yes                     49.2
+--- another picture: right for the old picture, answers changed, right for the new picture
+averaged | color | any other picture                 16.6 81.8 40.3
+averaged | color | own minus any                     25.2 23.6 26.8
+averaged | color | keep other picture                16.8 81.9 40.7
+averaged | color | own minus keep                    24.9 23.3 26.5
+averaged | place | any other picture                 17.0 82.8 34.6
+averaged | place | own minus any                     19.0 17.4 20.5
+averaged | place | keep other picture                16.7 83.1 35.1
+averaged | place | own minus keep                    19.3 17.7 20.8
+averaged | presence | any other picture              49.6 50.0 86.2
+averaged | presence | own minus any                  36.6 35.3 37.8
+patches | color | any other picture                  16.0 84.0 99.6
+patches | color | own minus any                      83.5 82.8 84.2
+patches | color | keep other picture                 15.9 84.1 99.5
+patches | color | own minus keep                     83.6 82.9 84.3
+patches | place | any other picture                  16.8 83.0 65.2
+patches | place | own minus any                      50.6 48.9 52.2
+patches | place | keep other picture                 16.6 83.2 66.3
+patches | place | own minus keep                     50.7 49.1 52.4
+patches | presence | any other picture               49.3 50.6 99.8
+patches | presence | own minus any                   50.5 49.5 51.4
+pooled | color | any other picture                   16.4 82.4 61.1
+pooled | color | own minus any                       44.6 42.9 46.2
+pooled | color | keep other picture                  16.5 82.2 61.1
+pooled | color | own minus keep                      44.5 42.9 46.1
+pooled | place | any other picture                   16.8 83.0 35.2
+pooled | place | own minus any                       18.3 16.8 19.8
+pooled | place | keep other picture                  16.5 82.8 34.9
+pooled | place | own minus keep                      18.5 17.0 20.0
+pooled | presence | any other picture                49.4 50.6 99.0
+pooled | presence | own minus any                    49.5 48.5 50.5
+--- paired differences, percent points
+patches minus averaged | color                       57.8 56.2 59.3
+patches minus averaged | color | each start          56.0 59.9 57.4
+patches minus averaged | place                       31.4 29.6 33.2
+patches minus averaged | place | each start          29.3 33.2 31.7
+patches minus averaged | presence                    13.7 12.7 14.7
+patches minus averaged | presence | each start       8.8 18.9 13.4
+patches minus pooled | color                         38.6 37.0 40.1
+patches minus pooled | color | each start            40.2 43.9 31.8
+patches minus pooled | place                         32.3 30.4 34.2
+patches minus pooled | place | each start            29.2 34.2 33.5
+patches minus pooled | presence                      1.0 0.6 1.3
+patches minus pooled | presence | each start         0.8 1.2 0.9
+averaged minus pooled | color                        -19.2 -21.1 -17.3
+averaged minus pooled | color | each start           -15.8 -16.1 -25.7
+averaged minus pooled | place                        0.9 -0.8 2.6
+averaged minus pooled | place | each start           -0.1 1.0 1.8
+averaged minus pooled | presence                     -12.8 -13.8 -11.8
+averaged minus pooled | presence | each start        -8.1 -17.7 -12.5
+--- probes on the same numbers, and probe minus bridge
+probe pooled | color                                 99.8 99.6 100.0
+probe minus bridge, pooled | color                   38.8 37.3 40.4
+probe pooled | place                                 87.8 86.4 89.2
+probe minus bridge, pooled | place                   52.8 50.8 54.7
+probe pooled | presence                              99.7 99.5 99.9
+probe minus bridge, pooled | presence                0.8 0.6 1.1
+probe averaged | color                               100.0 100.0 100.0
+probe minus bridge, averaged | color                 58.2 56.7 59.7
+probe averaged | place                               94.7 93.7 95.6
+probe minus bridge, averaged | place                 58.7 57.0 60.3
+probe averaged | presence                            99.9 99.7 100.0
+probe minus bridge, averaged | presence              13.7 12.8 14.7
+probe patches | color                                100.0 100.0 100.0
+probe minus bridge, patches | color                  0.5 0.3 0.6
+probe patches | place                                100.0 100.0 100.0
+probe minus bridge, patches | place                  32.6 31.1 34.2
+probe patches | presence                             99.9 99.7 100.0
+probe minus bridge, patches | presence               0.0 -0.1 0.2
+--- frozen GPT-2 with true sentences: free, allowed
+text: caption | color                                0.0 30.2
+text: caption | presence                             0.0 49.9
+text: places | color                                 0.0 22.6
+text: places | place                                 0.0 16.9
+text: places | presence                              0.0 49.9
+text: places, 4 solved | color                       30.6 30.6
+text: places, 4 solved | place                       23.3 23.4
+text: places, 4 solved | presence                    52.7 52.7
+--- captions: exact, with an invented shape, with an invented color-shape pair, invented share of named shapes
+averaged | captions                                  0.3 6.7 83.5 4.4
+patches | captions                                   46.1 0.2 35.6 0.1
+pooled | captions                                    8.2 0.7 70.2 0.2
+--- looked at after scoring: place questions, by whether the other corner of the same half (top or bottom) holds a shape
+scenes with a shape beside / none                    1319 681
+knows top from bottom, guesses left or right         67.0
+averaged | place | shape beside, none beside         34.3 39.1
+averaged | place | shape beside, each seed           33.2 36.2 33.6
+averaged | place | names a shape of the right half   57.7
+patches | place | shape beside, none beside          52.1 97.0
+patches | place | shape beside, each seed            50.6 54.7 50.9
+patches | place | names a shape of the right half    98.2
+pooled | place | shape beside, none beside           34.4 36.3
+pooled | place | shape beside, each seed             34.9 34.2 34.2
+pooled | place | names a shape of the right half     57.3
+averaged | captions, right three pairs in any order  1.1 0.6 1.4
+patches | captions, right three pairs in any order   51.2 67.4 70.8
+pooled | captions, right three pairs in any order    29.1 28.4 26.2
+text: caption | presence, capital Yes and No accepted 46.6
+text: places | presence, capital Yes and No accepted 47.6

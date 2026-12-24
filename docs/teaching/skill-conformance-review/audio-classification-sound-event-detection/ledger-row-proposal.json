@@ -1,0 +1,58 @@
+{
+  "topicId": "audio-classification-sound-event-detection",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/audio-classification-sound-event-detection/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T21:17:50.000Z",
+      "manuscript": "src/learn/data/topics/audio-classification.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/audio-classification-reading-flow/AcFigures.jsx",
+      "files": {
+        "src/learn/data/topics/audio-classification.jsx": "22f3b3c329d2c35e0086b7d693e448f05391f3c3c966b3f853cddcef4906bf96",
+        "src/learn/data/audio-classification-model.js": "06bd16ebb3b9e0ae0c4d72637af7ade7bf4b615d9a8fc2147358d8dcb22bbed9",
+        "src/learn/data/audio-classification-data.js": "cb94191819101bf083744136d3d27986ffb754613131a39c6a020fead27d2f8c",
+        "src/learn/components/lesson-labs/audio-classification-reading-flow/AcShared.jsx": "c049615dd792db8a3e248e6b990f4372252908bb9d46883f1a63546c158b1de1",
+        "src/learn/components/lesson-labs/audio-classification-reading-flow/AcFigures.jsx": "a4fff1306438caf0db654a90bfa00bce076c74f86642689265ddfff6684f220b",
+        "src/learn/components/lesson-labs/audio-classification-reading-flow/AcLabs.jsx": "7648feef5382692cb8179188cd5badacb03e4a934851d2a7a0eed6d6a321ca49",
+        "src/learn/components/lesson-labs/audio-classification-reading-flow/audio-classification-reader.css": "7efa3a632b2bf24ae9b74bdc741bf2ba43765085c8d0b02ce63798951efe9750",
+        "public/learn-code/audio-classification/README.md": "016901a4ba31504c4dda4c76735f5b17d43d58c1ac2fb66db975b7ec81b31867",
+        "public/learn-code/audio-classification/alarm.wav": "39324229dd115fb9f56ee3c0826309d0ad5af4a7b3e06a3c322694cfe23fed8c",
+        "public/learn-code/audio-classification/all_day.py": "b5af7d20e2edebd7177c4f0e6076806b58a3bcae100eff0fc0c47ce25d97af65",
+        "public/learn-code/audio-classification/all_day.py.stdout.txt": "9a6bb18b347d6911979731ca5bf5ae414c7c782a90dcdc3c7892f246dcbaf34a",
+        "public/learn-code/audio-classification/average_baseline.py": "87f8e77f7361a47859eff680d09a6691bd620f6228dfbd2130592ab9740fe5e8",
+        "public/learn-code/audio-classification/average_baseline.py.stdout.txt": "83d5ddbd48da2933bc133d6048e01eacfe60f4aa13fb9791581051f1fdda401e",
+        "public/learn-code/audio-classification/check_giveaways.py": "4fbd2f609c2a330498d4c27d4060ec8cadc371cb060a6a7262ffa27263f3ff76",
+        "public/learn-code/audio-classification/check_giveaways.py.stdout.txt": "22c214f6b4a62d1806f79d5746392af203a59c8c4e75c985f6ea52385af36353",
+        "public/learn-code/audio-classification/clip.wav": "b111a3f855942c6809dd80dbed65bfa71ddb03a9c7d99a77f4849968261e3d51",
+        "public/learn-code/audio-classification/clip_labels.py": "e1868bbc6d31aec0b2eb8665d384d240d510b7c94a17a42b3eb8c99253bdda66",
+        "public/learn-code/audio-classification/clip_labels.py.stdout.txt": "11fb06fd223b900c83d7c43f5894152ce7dd186382a96bb99eb295976972f2b3",
+        "public/learn-code/audio-classification/data-provenance.md": "2ac8b0738ca8659d34939c4ed52935f21a3920aa6e50bc8acb5022fbf69b0a42",
+        "public/learn-code/audio-classification/events_by_hand.py": "252c7607dc355f358c76c5fc586cd14344b5f340e78099399e6b0dd797874921",
+        "public/learn-code/audio-classification/events_by_hand.py.stdout.txt": "c5fd8f4b1ccad8fe296d8e87fd5cf401e3edcaeedf21b34023b5056b04f822dc",
+        "public/learn-code/audio-classification/falling.wav": "1857a7cab1fb453ec39f762866f45abc695536472026b0101c708b2c7468f70b",
+        "public/learn-code/audio-classification/intervals.py": "1296e4177a64c35ec921692af2fb5273b6d59e5448976a5036ddf7c9df830b21",
+        "public/learn-code/audio-classification/knock.wav": "a346ee8fc426a055deaa34c668adb61bcb9dd726a0afb19cec4122cc253c9ec2",
+        "public/learn-code/audio-classification/make_examples.py": "40ee75df272430b6d05e402579961e722323108ba82dc52387063839a890a475",
+        "public/learn-code/audio-classification/motor.wav": "7c325864b3587982bd912aa6f077fa2577cc786043cab6917e726e24976fc6a0",
+        "public/learn-code/audio-classification/network.py": "4091ce2018f583321d4fc62380e746bf8dab469ab8c5fc67226b31e56b52dbb9",
+        "public/learn-code/audio-classification/picture_or_sound.py": "caa4ced3ec10f706860b312ee277d1d89b4b2ba38f2c99cef5e52e052c8de3ba",
+        "public/learn-code/audio-classification/picture_or_sound.py.stdout.txt": "c5f68ce5e580289e9ff93ef087f0df390dd2d8d37fc7c5f552d71ec2775db92b",
+        "public/learn-code/audio-classification/pooling_by_hand.py": "c5dd4d33a2de3f899d2a9cd3c68d0b58f7743366c1c14a6fad17dd73e1210e9c",
+        "public/learn-code/audio-classification/pooling_by_hand.py.stdout.txt": "18feb67fb2dcda7908c9d363e7a9f86238c238ed269093ff57285203cd57e823",
+        "public/learn-code/audio-classification/rising.wav": "ebf6315282b969855c2803b39db1b1e67f06738e788f178024106e5366d932cf",
+        "public/learn-code/audio-classification/rooms.py": "d2bb96cd605d5456e98709aa828e8e956d9364941c961f6db89635c19cf7ad56",
+        "public/learn-code/audio-classification/rooms.py.stdout.txt": "c58cdcd523f2751bf252d9e38b98f5f32e852b666df2a88a83634bb9c7bcbd99",
+        "public/learn-code/audio-classification/rules.py": "0846f2fc48bc66d3375a83ec7a95ea1154ff5339be102c04fb316130c1ce2feb",
+        "public/learn-code/audio-classification/sets.py": "c63ae2036e2d79784b2f710d1e90f5bd3c7e5b8ff495e9b41ffb6aa3fdefbd18",
+        "public/learn-code/audio-classification/sounds.py": "f52dc64631a1c7fa81a6fd52ad510e9da5e8d9e299102af4dd2024682a39607f",
+        "public/learn-code/audio-classification/timer.wav": "dd001c9a134827f4856748de28b0740252b8fabe9374b8ed188c076e7e57679e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review, then close implementation."
+  }
+}

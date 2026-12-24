@@ -1,0 +1,134 @@
+
+Test: 150 wordings the models never saw, five pairs of new names each; 80 wordings state none of the seven relations
+                                P     R    F1  95% interval   macro   F1 minus the floor, points
+types only                   0.29  0.56  0.38  [0.37, 0.40]    0.26   -3.6 [-7.4, +0.3]
+types and words between      0.31  0.67  0.42  [0.38, 0.46]    0.40   
+names only                   0.29  0.56  0.38  [0.37, 0.40]    0.26   -3.6 [-7.4, +0.3]
+word patterns                0.95  0.25  0.39  [0.27, 0.51]    0.37   -2.9 [-15.0, +8.5]
+cue words                    0.84  0.70  0.76  [0.68, 0.83]    0.75   +34.1 [+24.7, +43.0]
+words                        0.72  0.73  0.72  [0.65, 0.79]    0.72   +30.0 [+21.6, +38.2]
+frozen, names hidden         0.69  0.78  0.73  [0.66, 0.79]    0.72   +31.0 [+23.8, +38.4]
+frozen, names shown          0.61  0.64  0.63  [0.55, 0.70]    0.61   +20.5 [+13.4, +27.6]
+fine-tuned                   0.80  0.89  0.84  [0.79, 0.89]    0.84   +41.8 [+35.1, +48.3]
+fine-tuned, distant labels   0.67  0.88  0.76  [0.72, 0.80]    0.76   +33.8 [+28.1, +39.7]
+
+By relation: right answers of those stated + false answers (mean over runs)
+                                 founded   works_for        left     born_in    lives_in    acquired    based_in
+stated                                11          11          10          10          11          10          10
+types only                      0.0+0.0     0.0+0.0     0.0+0.0    10.0+30.0   11.0+29.0   10.0+20.0   10.0+20.0
+types and words between         4.0+8.0     2.0+7.0     4.0+5.0    10.0+30.0   11.0+26.0    8.0+15.0   10.0+20.0
+names only                      0.0+0.0     0.0+0.0     0.0+0.0    10.0+30.0   11.0+29.0   10.0+20.0   10.0+20.0
+word patterns                   3.0+0.0     0.0+0.0     1.0+0.0     5.0+1.0     4.0+0.0     2.0+0.0     3.0+0.0 
+cue words                       8.0+2.0     5.0+1.0     5.0+1.0    10.0+3.0     7.0+1.0     7.0+0.0     9.0+2.0 
+words                           8.0+1.0     7.0+2.0     4.0+1.0     9.0+3.0     9.0+3.0     7.0+1.0     9.0+10.0
+frozen, names hidden           10.0+2.0     7.0+2.0     5.0+2.0     9.0+7.0     9.0+4.0     7.0+3.0    10.0+6.0 
+frozen, names shown             6.4+1.4     4.2+2.0     4.4+6.8     8.0+5.8     9.4+6.0     4.8+3.0     9.8+5.2 
+fine-tuned                      9.6+1.1     8.9+1.7     9.1+1.3    10.0+4.8     9.0+1.4     9.3+1.6     9.0+5.2 
+fine-tuned, distant labels      9.7+2.7     9.5+3.4     6.7+1.4     9.8+8.9     9.1+2.8     9.9+3.8     9.6+9.2 
+
+F1 on parts of the test (wordings, relations stated)
+                                  gap up to 4 (71, 43)    gap 5 or more (79, 30)         familiar (54, 31)       unfamiliar (96, 42)
+types only                                        0.44                      0.31                      0.43                      0.35
+types and words between                           0.49                      0.30                      0.51                      0.37
+names only                                        0.44                      0.31                      0.43                      0.35
+word patterns                                     0.53                      0.12                      0.51                      0.29
+cue words                                         0.80                      0.70                      0.78                      0.75
+words                                             0.76                      0.67                      0.77                      0.68
+frozen, names hidden                              0.76                      0.69                      0.76                      0.71
+frozen, names shown                               0.69                      0.53                      0.66                      0.60
+fine-tuned                                        0.85                      0.83                      0.81                      0.86
+fine-tuned, distant labels                        0.78                      0.74                      0.80                      0.73
+
+False answers on wordings that state none: look-alikes (40) and plain (40)
+types only                      40.0    40.0
+types and words between         38.0    41.0
+names only                      40.0    40.0
+word patterns                    1.0     0.0
+cue words                        7.0     1.0
+words                           12.0     6.0
+frozen, names hidden            19.0     3.0
+frozen, names shown             18.8     4.0
+fine-tuned                      12.3     2.2
+fine-tuned, distant labels      19.5     8.3
+
+The same wordings with different names
+                             new names  known names, new pair  seen, fact agrees  seen, no fact  seen, another fact
+types only                        0.38                   0.38               0.61           0.38                0.16
+names only                        0.38                   0.35               0.85           0.34                0.08
+frozen, names hidden              0.73                   0.73               0.84           0.73                0.64
+frozen, names shown               0.63                   0.66               0.79           0.66                0.49
+fine-tuned                        0.84                   0.84               0.91           0.84                0.79
+fine-tuned, distant labels        0.76                   0.72               0.92           0.70                0.60
+
+The sentence does not state the pair's known fact: how often is that fact given? (same wordings, share of answers)
+names only                   seen pair 0.908   new names 0.456   difference +45.2 [+44.5, +45.7] points
+frozen, names hidden         seen pair 0.120   new names 0.120   difference +0.0 [+0.0, +0.0] points
+frozen, names shown          seen pair 0.144   new names 0.139   difference +0.5 [-0.9, +2.0] points
+fine-tuned                   seen pair 0.082   new names 0.079   difference +0.4 [+0.1, +0.7] points
+
+Company pairs asked in the wrong order (30 wordings, right answer none): share answered acquired
+types only                  1.00
+types and words between     0.77
+names only                  1.00
+word patterns               0.00
+cue words                   0.07
+words                       0.10
+frozen, names hidden        0.00
+frozen, names shown         0.01
+fine-tuned                  0.01
+fine-tuned, distant labels  0.02
+
+Paired differences in F1, points
+fine-tuned minus words: +11.7 [+5.6, +18.4]   run by run +13 +10 +12
+fine-tuned minus frozen, names shown: +21.3 [+14.7, +28.0]   run by run +23 +19 +22
+words minus types only: +33.6 [+26.3, +40.7]   run by run +34
+fine-tuned, distant labels minus fine-tuned: -8.0 [-11.9, -3.9]   run by run -7 -13 -4
+frozen, names shown minus frozen, names hidden: -10.5 [-17.5, -3.7]   run by run -10
+fine-tuned minus types and words between: +41.8 [+35.1, +48.3]   run by run +43 +40 +42
+fine-tuned, distant labels minus types and words between: +33.8 [+28.1, +39.7]   run by run +35 +29 +38
+fine-tuned minus cue words: +7.7 [+0.0, +16.1]   run by run +9 +6 +8
+fine-tuned minus frozen, names hidden: +10.8 [+5.3, +16.5]   run by run +12 +9 +11
+cue words minus words: +4.0 [-5.1, +12.6]   run by run +4
+cue words minus frozen, names hidden: +3.0 [-6.7, +12.5]   run by run +3
+
+Ten worlds of each kind, names hidden: mean F1 over 10 worlds (lowest to highest), P, R; then minus the same arm with distant labels
+1 in 20    words   right             0.68 (0.66 to 0.71)  P 0.61 R 0.76  right-dev cut 0.68  minus floor +25.9 [+18.6, +33.3]     +11.1 [+7.2, +15.3]
+1 in 20    words   distant           0.57 (0.32 to 0.67)  P 0.51 R 0.66  right-dev cut 0.55  minus floor +14.8 [+9.1, +20.7]      
+1 in 20    words   best              0.45 (0.21 to 0.62)  P 0.59 R 0.36  right-dev cut 0.45  minus floor +2.7 [-3.3, +8.5]        -12.2 [-16.0, -8.5]
+1 in 20    words   best full weight  0.46 (0.29 to 0.64)  P 0.46 R 0.50  right-dev cut 0.44  minus floor +4.4 [-0.8, +9.8]        -10.4 [-13.7, -7.1]
+1 in 20    words   random            0.47 (0.32 to 0.54)  P 0.52 R 0.42  right-dev cut 0.46  minus floor +4.5 [-1.5, +10.6]       -10.3 [-13.7, -7.0]
+1 in 20    frozen  right             0.71 (0.68 to 0.73)  P 0.65 R 0.80  right-dev cut 0.71  minus floor +29.4 [+23.5, +35.6]     +15.1 [+10.6, +20.0]
+1 in 20    frozen  distant           0.56 (0.50 to 0.63)  P 0.52 R 0.62  right-dev cut 0.55  minus floor +14.3 [+8.1, +20.3]      
+1 in 20    frozen  best              0.54 (0.43 to 0.61)  P 0.55 R 0.54  right-dev cut 0.52  minus floor +11.6 [+5.6, +17.3]      -2.7 [-5.5, -0.0]
+1 in 20    frozen  best full weight  0.54 (0.47 to 0.59)  P 0.54 R 0.55  right-dev cut 0.54  minus floor +11.9 [+5.9, +17.6]      -2.4 [-5.0, +0.1]
+1 in 20    frozen  random            0.52 (0.42 to 0.59)  P 0.52 R 0.54  right-dev cut 0.51  minus floor +10.1 [+4.0, +16.1]      -4.2 [-6.6, -1.6]
+1 in 10    words   right             0.68 (0.58 to 0.73)  P 0.65 R 0.73  right-dev cut 0.68  minus floor +26.1 [+18.7, +33.4]     +11.3 [+7.7, +15.0]
+1 in 10    words   distant           0.57 (0.28 to 0.65)  P 0.55 R 0.61  right-dev cut 0.56  minus floor +14.7 [+8.9, +20.6]      
+1 in 10    words   best              0.42 (0.19 to 0.62)  P 0.56 R 0.34  right-dev cut 0.42  minus floor -0.0 [-5.8, +5.6]        -14.8 [-18.3, -11.3]
+1 in 10    words   best full weight  0.53 (0.29 to 0.62)  P 0.54 R 0.54  right-dev cut 0.52  minus floor +10.8 [+4.9, +16.7]      -3.9 [-6.5, -1.4]
+1 in 10    words   random            0.49 (0.30 to 0.56)  P 0.56 R 0.43  right-dev cut 0.47  minus floor +6.5 [+0.3, +12.5]       -8.3 [-11.5, -5.1]
+1 in 10    frozen  right             0.72 (0.68 to 0.75)  P 0.64 R 0.82  right-dev cut 0.72  minus floor +29.8 [+24.1, +35.8]     +11.8 [+7.8, +16.1]
+1 in 10    frozen  distant           0.60 (0.55 to 0.63)  P 0.55 R 0.67  right-dev cut 0.59  minus floor +17.9 [+12.4, +23.6]     
+1 in 10    frozen  best              0.57 (0.53 to 0.65)  P 0.61 R 0.55  right-dev cut 0.57  minus floor +15.1 [+8.7, +21.2]      -2.8 [-6.3, +0.4]
+1 in 10    frozen  best full weight  0.57 (0.55 to 0.61)  P 0.58 R 0.58  right-dev cut 0.56  minus floor +15.4 [+9.4, +21.2]      -2.6 [-5.4, +0.1]
+1 in 10    frozen  random            0.50 (0.42 to 0.62)  P 0.56 R 0.47  right-dev cut 0.51  minus floor +8.3 [+1.7, +14.5]       -9.6 [-12.9, -6.5]
+1 in 4     words   right             0.68 (0.59 to 0.73)  P 0.65 R 0.72  right-dev cut 0.68  minus floor +25.7 [+18.3, +33.0]     +10.8 [+7.7, +14.0]
+1 in 4     words   distant           0.57 (0.36 to 0.69)  P 0.53 R 0.67  right-dev cut 0.56  minus floor +14.9 [+9.1, +20.8]      
+1 in 4     words   best              0.45 (0.19 to 0.64)  P 0.57 R 0.38  right-dev cut 0.44  minus floor +3.1 [-2.7, +9.0]        -11.8 [-14.9, -8.7]
+1 in 4     words   best full weight  0.50 (0.25 to 0.65)  P 0.54 R 0.49  right-dev cut 0.51  minus floor +8.3 [+2.7, +14.1]       -6.6 [-9.2, -4.0]
+1 in 4     words   random            0.51 (0.37 to 0.63)  P 0.61 R 0.46  right-dev cut 0.51  minus floor +9.3 [+2.9, +15.8]       -5.6 [-8.7, -2.6]
+1 in 4     frozen  right             0.72 (0.68 to 0.74)  P 0.65 R 0.81  right-dev cut 0.72  minus floor +29.9 [+24.3, +35.8]     +13.7 [+9.9, +17.6]
+1 in 4     frozen  distant           0.58 (0.55 to 0.63)  P 0.50 R 0.71  right-dev cut 0.58  minus floor +16.2 [+11.0, +21.4]     
+1 in 4     frozen  best              0.56 (0.50 to 0.62)  P 0.57 R 0.56  right-dev cut 0.56  minus floor +14.0 [+7.8, +20.0]      -2.2 [-5.8, +1.1]
+1 in 4     frozen  best full weight  0.58 (0.50 to 0.64)  P 0.55 R 0.62  right-dev cut 0.56  minus floor +15.5 [+10.0, +20.9]     -0.7 [-3.5, +2.0]
+1 in 4     frozen  random            0.55 (0.43 to 0.63)  P 0.55 R 0.55  right-dev cut 0.55  minus floor +12.5 [+6.4, +18.2]      -3.7 [-6.9, -0.6]
+scattered  words   right             0.69 (0.65 to 0.73)  P 0.70 R 0.68  right-dev cut 0.69  minus floor +26.5 [+18.3, +34.4]     +8.1 [+5.4, +10.9]
+scattered  words   distant           0.60 (0.48 to 0.69)  P 0.65 R 0.59  right-dev cut 0.59  minus floor +18.3 [+11.6, +25.1]     
+scattered  words   best              0.51 (0.34 to 0.65)  P 0.67 R 0.42  right-dev cut 0.51  minus floor +9.4 [+2.5, +16.1]       -9.0 [-11.8, -6.2]
+scattered  words   best full weight  0.54 (0.36 to 0.64)  P 0.63 R 0.52  right-dev cut 0.54  minus floor +12.4 [+6.1, +18.7]      -5.9 [-8.6, -3.3]
+scattered  words   random            0.47 (0.19 to 0.57)  P 0.56 R 0.42  right-dev cut 0.48  minus floor +5.2 [-0.5, +10.9]       -13.2 [-16.2, -10.2]
+scattered  frozen  right             0.72 (0.67 to 0.74)  P 0.65 R 0.81  right-dev cut 0.72  minus floor +29.6 [+23.8, +35.7]     +11.7 [+7.8, +15.9]
+scattered  frozen  distant           0.60 (0.54 to 0.63)  P 0.56 R 0.68  right-dev cut 0.59  minus floor +17.8 [+12.5, +23.1]     
+scattered  frozen  best              0.60 (0.50 to 0.66)  P 0.60 R 0.62  right-dev cut 0.59  minus floor +17.9 [+12.3, +23.4]     +0.1 [-2.8, +2.9]
+scattered  frozen  best full weight  0.59 (0.51 to 0.65)  P 0.57 R 0.63  right-dev cut 0.59  minus floor +17.1 [+11.7, +22.4]     -0.7 [-3.3, +1.9]
+scattered  frozen  random            0.55 (0.48 to 0.63)  P 0.54 R 0.56  right-dev cut 0.53  minus floor +12.5 [+7.0, +17.9]      -5.3 [-7.7, -2.9]

@@ -1,0 +1,8 @@
+ 15% done, average loss of the last 2,000 batches 2.927
+ 29% done, average loss of the last 2,000 batches 2.512
+ 44% done, average loss of the last 2,000 batches 2.391
+ 58% done, average loss of the last 2,000 batches 2.331
+ 73% done, average loss of the last 2,000 batches 2.289
+ 88% done, average loss of the last 2,000 batches 2.259
+finished in 400 s
+saved skipgram-0 with 26,783 words and 100 numbers each

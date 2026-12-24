@@ -1,0 +1,111 @@
+RULES WITHOUT A NETWORK: board to horn, 48 test notices x 20 boards, percent
+                                          readable  words' part  level*   all four [95%]
+guess every detail                        100.0     0.7        47.1       0.6 [0, 1]
+nearest example, twice                    100.0     0.0        47.9       0.0 [0, 0]
+linear reader, twice                       19.2     4.4        45.1       1.8 [0, 4]
+told table, no direct pair                100.0   100.0        49.3      49.3 [47, 51]
+told table, two direct pairs              100.0   100.0       100.0     100.0 [100, 100]
+* right level among answers with low/high right; half of them by luck
+
+NETWORKS: board to horn
+                                          readable  words' part  level*   all four [95%]
+words only, run 0, asked directly           0.0     0.0           -       0.0 [0, 0]
+words only, run 0, through words          100.0   100.0        50.0      50.0 [50, 50]
+words only, run 1, asked directly           0.0     0.0           -       0.0 [0, 0]
+words only, run 1, through words          100.0   100.0        50.0      50.0 [50, 50]
+with direct pairs, run 0, asked directly  100.0     0.0       100.0       0.0 [0, 0]
+with direct pairs, run 0, through words   100.0   100.0        50.0      50.0 [50, 50]
+with direct pairs, run 1, asked directly  100.0    23.2       100.0      23.2 [2, 47]
+with direct pairs, run 1, through words   100.0   100.0        50.0      50.0 [50, 50]
+four water words, run 0, asked directly     0.0     0.0           -       0.0 [0, 0]
+four water words, run 0, through words    100.0   100.0       100.0     100.0 [100, 100]
+four water words, run 1, asked directly     0.0     0.0           -       0.0 [0, 0]
+four water words, run 1, through words    100.0   100.0       100.0     100.0 [100, 100]
+
+NETWORKS: horn to board
+                                          readable  words' part  level*   all four [95%]
+words only, run 0, asked directly           0.0     0.0           -       0.0 [0, 0]
+words only, run 0, through words          100.0   100.0        50.0      50.0 [50, 50]
+words only, run 1, asked directly           0.0     0.0           -       0.0 [0, 0]
+words only, run 1, through words          100.0   100.0        50.0      50.0 [50, 50]
+with direct pairs, run 0, asked directly   98.6    24.1       100.0      24.1 [6, 46]
+with direct pairs, run 0, through words   100.0   100.0        50.0      50.0 [50, 50]
+with direct pairs, run 1, asked directly   89.8    46.9       100.0      46.9 [22, 73]
+with direct pairs, run 1, through words   100.0   100.0        50.0      50.0 [50, 50]
+four water words, run 0, asked directly     0.0     0.0           -       0.0 [0, 0]
+four water words, run 0, through words    100.0   100.0       100.0     100.0 [100, 100]
+four water words, run 1, asked directly     0.0     0.0           -       0.0 [0, 0]
+four water words, run 1, through words    100.0   100.0       100.0     100.0 [100, 100]
+
+THROUGH WORDS, passed on as written instead of in one fixed form: all four right, percent
+words only, run 0: board to horn 50.0 against 50.0; horn to board 47.5 against 50.0
+words only, run 1: board to horn 50.0 against 50.0; horn to board 51.1 against 50.0
+with direct pairs, run 0: board to horn 51.9 against 50.0; horn to board 48.8 against 50.0
+with direct pairs, run 1: board to horn 50.1 against 50.0; horn to board 45.8 against 50.0
+four water words, run 0: board to horn 100.0 against 100.0; horn to board 100.0 against 100.0
+four water words, run 1: board to horn 100.0 against 100.0; horn to board 100.0 against 100.0
+
+WHICH LEVEL OF THE BOARD BECOMES WHICH LEVEL OF THE HORN (asked directly; answers with low/high right)
+words only, run 0: 1 -> 1: 0, 2: 0; 2 -> 1: 0, 2: 0; 3 -> 3: 0, 4: 0; 4 -> 3: 0, 4: 0
+words only, run 1: 1 -> 1: 0, 2: 0; 2 -> 1: 0, 2: 0; 3 -> 3: 0, 4: 0; 4 -> 3: 0, 4: 0
+with direct pairs, run 0: 1 -> 1: 240, 2: 0; 2 -> 1: 0, 2: 240; 3 -> 3: 240, 4: 0; 4 -> 3: 0, 4: 240
+with direct pairs, run 1: 1 -> 1: 240, 2: 0; 2 -> 1: 0, 2: 240; 3 -> 3: 240, 4: 0; 4 -> 3: 0, 4: 240
+four water words, run 0: 1 -> 1: 0, 2: 0; 2 -> 1: 0, 2: 0; 3 -> 3: 0, 4: 0; 4 -> 3: 0, 4: 0
+four water words, run 1: 1 -> 1: 0, 2: 0; 2 -> 1: 0, 2: 0; 3 -> 3: 0, 4: 0; 4 -> 3: 0, 4: 0
+
+TRAINED DIRECTIONS on test notices: whole answers right, percent [95% over triples]; words count to low/high
+                           words to board     board to words     words to horn      horn to words      
+words only, run 0          100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   
+words only, run 1          100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   
+with direct pairs, run 0   100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   
+with direct pairs, run 1    98.8 [96, 100]    100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   
+four water words, run 0    100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   
+four water words, run 1    100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   100.0 [100, 100]   
+
+CODES OF THE WRONG KIND in direct answers, and whole answers right with the allowed list
+words only, run 0: B>H: 6059 of 6720 codes, 960 of 960 answers; readable 0.0 -> 0.0, right 0.0 -> 0.0 | H>B: 6464 of 6505 codes, 957 of 960 answers; readable 0.0 -> 0.7, right 0.0 -> 0.0
+words only, run 1: B>H: 5824 of 5824 codes, 832 of 960 answers; readable 0.0 -> 0.0, right 0.0 -> 0.0 | H>B: 6720 of 6720 codes, 960 of 960 answers; readable 0.0 -> 8.3, right 0.0 -> 0.0
+with direct pairs, run 0: B>H: 0 of 13888 codes, 0 of 960 answers; readable 100.0 -> 100.0, right 0.0 -> 0.0 | H>B: 0 of 46080 codes, 0 of 960 answers; readable 98.6 -> 98.6, right 24.1 -> 24.1
+with direct pairs, run 1: B>H: 0 of 13838 codes, 0 of 960 answers; readable 100.0 -> 100.0, right 23.2 -> 23.2 | H>B: 0 of 46080 codes, 0 of 960 answers; readable 89.8 -> 89.8, right 46.9 -> 46.9
+four water words, run 0: B>H: 6441 of 6720 codes, 960 of 960 answers; readable 0.0 -> 0.0, right 0.0 -> 0.0 | H>B: 6747 of 6924 codes, 960 of 960 answers; readable 0.0 -> 3.2, right 0.0 -> 0.0
+four water words, run 1: B>H: 5481 of 5481 codes, 783 of 960 answers; readable 0.0 -> 0.0, right 0.0 -> 0.0 | H>B: 7818 of 8650 codes, 960 of 960 answers; readable 0.0 -> 2.1, right 0.0 -> 0.0
+
+WHAT THE NETWORK WOULD OPEN BY ITSELF, mean shares in percent: words, board, horn, stop
+words only, run 0: given words 0.0 24.7 75.2 0.0 | given a board 100.0 0.0 0.0 0.0 | given a horn 100.0 0.0 0.0 0.0 | after a board asked for in words 0.0 0.0 0.0 100.0
+words only, run 1: given words 0.0 26.0 74.0 0.0 | given a board 100.0 0.0 0.0 0.0 | given a horn 100.0 0.0 0.0 0.0 | after a board asked for in words 0.0 0.0 0.0 100.0
+with direct pairs, run 0: given words 0.0 26.9 73.0 0.0 | given a board 94.6 0.0 5.2 0.0 | given a horn 95.7 4.1 0.0 0.0 | after a board asked for in words 0.0 0.1 6.8 93.0
+with direct pairs, run 1: given words 0.0 27.6 72.3 0.0 | given a board 91.4 0.0 8.5 0.0 | given a horn 96.8 3.1 0.1 0.0 | after a board asked for in words 0.0 0.1 11.5 88.3
+four water words, run 0: given words 0.0 24.7 75.2 0.0 | given a board 100.0 0.0 0.0 0.0 | given a horn 100.0 0.0 0.0 0.0 | after a board asked for in words 0.0 0.0 0.0 100.0
+four water words, run 1: given words 0.0 26.0 73.9 0.0 | given a board 100.0 0.0 0.0 0.0 | given a horn 100.0 0.0 0.0 0.0 | after a board asked for in words 0.0 0.0 0.0 100.0
+
+TWO ANSWERS FOR ONE LINE OF WORDS, drawn codes, 24 lines x 40, percent
+fits = gate, state, ships and low/high as asked; level = same level, among pairs in which both fit [95% over triples]; * = with the allowed list
+                                  board fits  horn fits | both fit: agree  differ | same mistake  other disagreement  not readable | level [95%]
+run 0, separate calls              98.6       99.8  |           48.5    49.9  |    0.0           0.6                 0.9       |  49.3 [47, 52]
+run 0, one run, board first        98.6       61.1  |           60.3     0.3  |    0.1          34.2                 5.1       |  99.5 [98, 100]
+run 0, one run, horn first         84.4       99.8  |           83.6     0.5  |    0.0           3.5                12.3       |  99.4 [99, 100]
+run 0, separate calls *            99.3       99.7  |           52.6    46.4  |    0.0           0.5                 0.5       |  53.2 [49, 57]
+run 0, one run, board first *      99.3       60.0  |           59.9     0.1  |    0.0          38.5                 1.5       |  99.8 [99, 100]
+run 0, one run, horn first *       84.7       99.7  |           84.2     0.3  |    0.0           4.5                11.0       |  99.6 [99, 100]
+run 1, separate calls              97.5       99.0  |           49.1    47.4  |    0.0           0.5                 3.0       |  50.9 [49, 53]
+run 1, one run, board first        97.5       77.4  |           76.0     0.2  |    0.1          18.8                 4.9       |  99.7 [99, 100]
+run 1, one run, horn first         69.0       99.0  |           67.0     1.2  |    0.0          13.9                17.9       |  98.2 [97, 99]
+run 1, separate calls *            98.9       99.5  |           50.8    47.5  |    0.0           0.5                 1.1       |  51.7 [48, 55]
+run 1, one run, board first *      98.9       79.2  |           78.4     0.2  |    0.1          19.3                 2.0       |  99.7 [99, 100]
+run 1, one run, horn first *       70.9       99.5  |           69.6     1.4  |    0.0          11.8                17.3       |  98.1 [97, 99]
+
+LOOKED UP AFTER THE RESULTS WERE KNOWN: direct answers of the networks with direct pairs, percent
+run 0, B>H: gate 95.8, state 66.7, ships 8.3, level 100.0; gate, state and ships are one of the 8 combinations from the direct pairs 95.8; level from here, the rest through words 100.0
+run 0, H>B: gate 78.1, state 42.1, ships 81.6, level 98.6; gate, state and ships are one of the 8 combinations from the direct pairs 68.0; level from here, the rest through words 98.6
+run 1, B>H: gate 96.5, state 58.3, ships 43.9, level 100.0; gate, state and ships are one of the 8 combinations from the direct pairs 54.9; level from here, the rest through words 100.0
+run 1, H>B: gate 89.8, state 48.5, ships 88.1, level 89.8; gate, state and ships are one of the 8 combinations from the direct pairs 13.8; level from here, the rest through words 89.8
+
+ALSO LOOKED UP AFTERWARDS: readable answers with a wrong gate, state or number of ships
+run 0, one question, board to horn: 960 wrong, 95.8 name one of the 8; by chance 20.8
+run 0, one question, horn to board: 716 wrong, 91.2 name one of the 8; by chance 20.7
+run 0, one run, horn after the board: 329 wrong, 17.6 name one of the 8; by chance 18.4
+run 0, one run, board after the horn: 34 wrong, 47.1 name one of the 8; by chance 20.2
+run 1, one question, board to horn: 737 wrong, 71.5 name one of the 8; by chance 18.7
+run 1, one question, horn to board: 412 wrong, 32.0 name one of the 8; by chance 15.6
+run 1, one run, horn after the board: 189 wrong, 38.6 name one of the 8; by chance 19.3
+run 1, one run, board after the horn: 133 wrong, 9.8 name one of the 8; by chance 15.4

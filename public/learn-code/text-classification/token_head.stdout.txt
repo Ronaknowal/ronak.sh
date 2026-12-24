@@ -1,0 +1,10 @@
+device: NVIDIA GeForce RTX 2060
+fine-tuning: 10 passes, chosen on the development sentences; 5 seeds
+
+                              development   test          test, against the chain, in points
+always the commonest           63.3%        59.7%
+independent                    78.9%        74.1%        -5.1 [-8.4, -2.0]
+chain                          82.4%        79.2%
+frozen encoder, linear head    93.3%        93.0%        +13.8 [+9.8, +17.9]
+fine-tuned encoder             96.1%        96.6%        +17.5 [+13.5, +21.7]
+seconds: {'frozen encoder, linear head': 27.9, 'fine-tuned encoder': 11.3}  fine-tuned seeds on test: [95.7, 96.5, 96.5, 97.6, 97.0]

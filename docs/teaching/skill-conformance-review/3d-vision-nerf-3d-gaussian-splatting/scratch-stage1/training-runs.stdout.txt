@@ -1,0 +1,28 @@
+Lines copied from the terminal, 23 December 2026, CPU, stage 1 only. One training seed unless two are shown.
+
+python t.py <views>            grid of 64 x 64 cells, 300 steps; [train dB, train depth error, held-out dB, held-out depth error]
+2 18.2 s [50.415, 0.173, 10.417, 0.276]
+4 31.9 s [45.591, 0.196, 11.384, 0.226]
+8 22.4 s [39.614, 0.128, 13.553, 0.116]
+16 23.3 s [33.001, 0.042, 20.908, 0.044]
+48 20.0 s [27.484, 0.035, 24.236, 0.033]
+
+python base.py                 copy the nearest training picture
+nearest {2: 9.44, 4: 10.89, 8: 12.62, 16: 14.89, 32: 17.62, 48: 20.13} bg 6.16
+
+python splat.py <views> <start> <1 = add, split, remove>
+views 16 start 30 dens True end 130 train 27.74 held 22.78 29.0 s
+views 16 start 30 dens False end 30 train 20.93 held 19.92 17.2 s
+views 4 start 30 dens True end 65 train 31.85 held 11.77 14.9 s
+
+python pose.py <deg> <seed>    16 views
+pose error sd 0.0 deg = 0.0 px; end 130 train 27.74 held 22.78 24.8 s
+pose error sd 1.0 deg = 1.12 px; end 182 train 21.69 held 16.93 31.6 s
+3.0 deg: no result, stopped at 55 s
+
+python pe.py <L>               64 samples; RMS error [fit wave, fit stripes, between wave, between stripes], two seeds
+0  [0.0164, 0.1327, 0.0165, 0.1376] [0.0099, 0.132, 0.0118, 0.138]
+2  [0.0018, 0.02, 0.0072, 0.075] [0.002, 0.0106, 0.0075, 0.0735]
+4  [0.0, 0.0, 0.0094, 0.0738] [0.0, 0.0, 0.009, 0.0726]
+6  [0.0, 0.0, 0.0402, 0.0886] [0.0, 0.0, 0.0355, 0.0794]
+10 [0.0, 0.0, 0.0922, 0.1386] [0.0, 0.0, 0.1326, 0.1444]

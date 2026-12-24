@@ -1,0 +1,52 @@
+{
+  "topicId": "depth-estimation-monocular-3d-understanding",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/depth-estimation-monocular-3d-understanding/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T04:39:15.558768+00:00",
+      "manuscript": "src/learn/data/topics/depth-estimation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/depth-estimation-reading-flow/DepthFigures.jsx",
+      "files": {
+        "src/learn/data/topics/depth-estimation.jsx": "32682658409d6526161f05e990806e6dae95c63ebddde70890b24ae65e7fc849",
+        "src/learn/components/lesson-labs/depth-estimation-reading-flow/DepthShared.jsx": "f6eae22414efb6b9ba2855009030347b44ab7d4465f54769b4d7c56a69c7f3a0",
+        "src/learn/components/lesson-labs/depth-estimation-reading-flow/DepthFigures.jsx": "099e2c9644e3726c6f5068a361d302c0337dec85e98a8a51da9b7a54930d5af6",
+        "src/learn/components/lesson-labs/depth-estimation-reading-flow/DepthLabs.jsx": "2c13e3205ff6b1dba12b96ff87dacaf17029e2d697a5d8051ceef6a386a02750",
+        "src/learn/components/lesson-labs/depth-estimation-reading-flow/depth-estimation-reader.css": "b2ef24a81c962a6f1de3235bbc5c755e8c368637761d368abc1cf8e26966aa2f",
+        "src/learn/data/depth-estimation-models.js": "5f0e6c4582cb2f81594823d61c33cbb7121688b125f154949be143899f1139ed",
+        "public/learn-code/depth-estimation/README.md": "e5214a2d1a1b12c1af623050c1079b7b2d155bd4f102d60ae0f9ff280c6f37af",
+        "public/learn-code/depth-estimation/boxes_on_ground.py": "19743f1c1ff97b46af66eaa57fce115a08a16d77b221333cc30715ad690d46f8",
+        "public/learn-code/depth-estimation/boxes_on_ground.py.stdout.txt": "cec30df1b3e940ac2499f8b682bd0479f75afb2f54d8b603ac9b8df830ddbdd4",
+        "public/learn-code/depth-estimation/data-provenance.md": "e808f80f5be8af7d4347c6430fe48beab9693c5725046349a837ef40dc350bdd",
+        "public/learn-code/depth-estimation/depth_scores.py": "e970e85370b2dcef65572b0bed319daf362550b918ca58e12954520a24818c99",
+        "public/learn-code/depth-estimation/depth_scores.py.stdout.txt": "1d436d4527494331319414b4029b27f981fcaede84665f36dc23b1ba8d8f5468",
+        "public/learn-code/depth-estimation/learn_from_views.py": "da8f9f684b968ff63b8a91e218adfb8b98ae0e5fd48bcb0e3ca441619a75ba3d",
+        "public/learn-code/depth-estimation/learn_from_views.py.stdout.txt": "2db155705aa70c2745db58c6fb4eb5bdd6357d4aa20160b979c0e468e23bd3c4",
+        "public/learn-code/depth-estimation/lift_points.py": "b72d471a225753046299a55545ff11cb1c261e24411c8c57e0e0349359a89c78",
+        "public/learn-code/depth-estimation/lift_points.py.stdout.txt": "2310aa580ef6d840884ff86e1b5e7c996ebb16649d243bf1ac3e52a222a450b7",
+        "public/learn-code/depth-estimation/motorcycle-found.png": "8327e035068fc05e769d4ec159b550c145c5f89f7fd62c0195400dcc9459b9aa",
+        "public/learn-code/depth-estimation/motorcycle-lowest-error.png": "c4aa5313b730d396388422f560070062823a5944986229d9d94225fd28c2725a",
+        "public/learn-code/depth-estimation/motorcycle-measured.png": "a7f7ffa483faa829de92a4a81e5836c7a25464ced9826d3a1028c312c8e53bf2",
+        "public/learn-code/depth-estimation/motorcycle-photo.jpg": "ea5bf86a1a804945d09e60dcab1af5e5f9721810728fa4f937208cdc7cf24817",
+        "public/learn-code/depth-estimation/next_frame.py": "c311bd92a428e22bf4af1490eee4c06b060c719508661e00436591c8f669b43d",
+        "public/learn-code/depth-estimation/next_frame.py.stdout.txt": "32dff478142f2429ce1dd985318eb140aa92a9400c5c192b5a7dec1869c2f0fe",
+        "public/learn-code/depth-estimation/road-f180.png": "c7e0da04a9261c61dcc4640f18a01e79e93da9fac9293ef880f6f9126bb5548c",
+        "public/learn-code/depth-estimation/road-f90.png": "45ebbd77e657b79d7e95e449ef302c440e9ec767fb77b683e6c00d6e474d74b5",
+        "public/learn-code/depth-estimation/road_scenes.py": "c8e2863f1263f663dd21efa6f312f919c3983cab034cd1f0fd3c27e2c2a65636",
+        "public/learn-code/depth-estimation/road_scenes.py.stdout.txt": "0a51119b0cf63dbb20ea2159eae01029ab654fb0227de1eef86ca3065de4f03c",
+        "public/learn-code/depth-estimation/robust_fit.py": "570fde955097ca84ddc49d52e277bc91ac8d4d6067cfc1eb8906d7e30ef49a88",
+        "public/learn-code/depth-estimation/robust_fit.py.stdout.txt": "7769d8475a121e426087ea0a0c537009fca6b608ab5b1425662c03a76a09c5ad",
+        "public/learn-code/depth-estimation/scale.png": "3c2da85b25dfd24c1d3216e01c2b2a6c96953fa13002fb22d60737bb2b38a3b2",
+        "public/learn-code/depth-estimation/train_depth.py": "373e2457e8f5fd178c7b7f766fed865c858d98f32fc5eea86ff29282f5a553bf",
+        "public/learn-code/depth-estimation/train_depth.py.stdout.txt": "de7a6d130c4814162e6c4cc810a8f25382798ef355a841e922d704d86d031080",
+        "public/learn-code/depth-estimation/use_a_depth_model.py": "8dce9b4d540c0db1ae9f0849b66487063e49ae6a3bc35a2181e4347ce67de438"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

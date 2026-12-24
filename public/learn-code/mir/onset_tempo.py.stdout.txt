@@ -1,0 +1,10 @@
+small table, rises only : [ 0 18 30 18  0  0]
+small table, all changes: [  0  18  30  12 -12 -30]
+strong and weak hits, lag 2, 4, 6, 8, 16: [1.47, 2.25, 1.54, 2.75, 2.75]
+equal hits,           lag 4, 8, 12, 16  : [2.25, 2.25, 2.25, 2.25]
+
+the song: 2071 frames, true beat every 62.5 frames
+   48 per minute, lag 125: match 0.85
+   96 per minute, lag  62: match 0.84
+  192 per minute, lag  31: match 0.79
+best lag without a preference: 125   with one: 62

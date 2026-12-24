@@ -1,0 +1,10 @@
+one frame at a time            right, all frames   right, frames of a sound
+commonest name                     40.7 %               0.0 %
+commonest sound                     7.8 %              13.2 %
+loudness, 30 bins                  52.1 %              19.7 %
+    written down, error rate 84.0 %
+time since quiet, 30 bins          48.1 %              13.6 %
+    written down, error rate 96.7 %
+number of sounds from the clip's length: right in 46.0 % of clips
+always the commonest string of that length: error rate 91.2 %
+always the one sound 's': error rate 89.4 %;  nothing at all: 100.0 %

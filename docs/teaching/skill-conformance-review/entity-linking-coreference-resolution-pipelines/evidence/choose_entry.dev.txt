@@ -1,0 +1,24 @@
+commonest entry: sentence, weight 0, cut-off -inf
+   sen 0: 40
+shared words: document, weight 0, cut-off 0.37
+   sen 0: 49  sen 0.25: 48  sen 0.5: 47  sen 1: 46  sen 2: 40  doc 0: 53  doc 0.25: 53  doc 0.5: 50  doc 1: 45  doc 2: 39
+MiniLM encoder: sentence, weight 0.25, cut-off 0.07
+   sen 0: 51  sen 0.25: 54  sen 0.5: 52  sen 1: 46  sen 2: 41  doc 0: 53  doc 0.25: 54  doc 0.5: 52  doc 1: 46  doc 2: 41
+cross-encoder: sentence, weight 0.25, cut-off 0.24
+   sen 0: 57  sen 0.25: 58  sen 0.5: 55  sen 1: 48  sen 2: 40  doc 0: 52  doc 0.25: 52  doc 0.5: 52  doc 1: 45  doc 2: 41
+
+dev: 70 names; full 18 W 5 P 6 N 2 X 4 C 8 U 3 S 10 O 14
+right entry among the first 1, 2, 3, 4, 8 (listed names; in brackets the forms that the table lacks)
+   exact title          20 (0)   20 (0)   20 (0)   20 (0)   20 (0)
+   table                25 (0)   31 (0)   38 (0)   43 (0)   43 (0)
+   pieces of titles     29 (3)   38 (3)   43 (3)   46 (3)   46 (3)
+   table, then pieces   28 (3)   34 (3)   41 (3)   46 (3)   46 (3)
+
+commonest entry   right  40 of 70 | on the list  26 of 41 | none: said 14, right 14 of 24
+                  full 18 W 1 P 3 N 0 X 1 C 2 U 1 S 0 O 14
+shared words      right  53 of 70 | on the list  32 of 41 | none: said 32, right 21 of 24
+                  full 17 W 3 P 0 N 2 X 0 C 7 U 3 S 7 O 14
+MiniLM encoder    right  54 of 70 | on the list  32 of 41 | none: said 25, right 22 of 24
+                  full 18 W 4 P 4 N 0 X 1 C 2 U 3 S 8 O 14
+cross-encoder     right  58 of 70 | on the list  34 of 41 | none: said 30, right 24 of 24
+                  full 18 W 4 P 4 N 0 X 1 C 4 U 3 S 10 O 14

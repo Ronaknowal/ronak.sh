@@ -1,0 +1,4 @@
+voice-1-first.wav: usual pitch in this clip 189 Hz, first formant of 'ee' 290 Hz
+voice-1-second.wav: usual pitch in this clip 206 Hz, first formant of 'ee' 290 Hz
+voice-2.wav: usual pitch in this clip 162 Hz, first formant of 'ee' 294 Hz
+conversation.wav: voice B 0.5-3.6 s, voice C 3.0-7.7 s, voice B 6.4-11.3 s, voice B 11.6-12.0 s

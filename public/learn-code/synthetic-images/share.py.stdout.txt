@@ -1,0 +1,14 @@
+gap  real 7s   real alone   best share   error there   harmful beyond   error at half and half
+0.30     10    0.0240       0.211        0.0189        0.42             0.0285
+0.30     50    0.0048       0.051        0.0046        0.10             0.0237
+0.05     10    0.0240       0.906        0.0023        never            0.0066
+
+gap 0.30, ten real 7s, by drawing 200,000 clubs:
+  share 0.00   formula 0.0240   simulation 0.0239
+  share 0.21   formula 0.0189   simulation 0.0189
+  share 0.42   formula 0.0239   simulation 0.0239
+  share 0.50   formula 0.0285   simulation 0.0284
+  share 1.00   formula 0.0900   simulation 0.0900
+
+poured together: 0.79 real digits in a batch of 64
+half and half, 1000 steps: each real digit is seen 640 times, each drawn one 8 times

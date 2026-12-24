@@ -1,0 +1,7 @@
+limit for the own score, from 100 validation tables: 0.30
+200 new tables           kept   good    foam  coffee     cup   plate   spoon
+true masks                                80     182     263     147      85
+both filters              335  0.994   0.000   0.000   0.624   0.816   0.388
+no stability test        7997  0.146   0.138   0.852   0.985   1.000   0.988
+no own-score test         335  0.994   0.000   0.000   0.624   0.816   0.388
+neither                  9935  0.120   0.263   0.852   0.985   1.000   0.988

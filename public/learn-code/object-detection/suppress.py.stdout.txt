@@ -1,0 +1,19 @@
+two spoons lie head to tail; five raw boxes
+  P spoon score 0.90  [20, 20, 52, 50]
+  Q spoon score 0.70  [22, 19, 53, 50]
+  R spoon score 0.85  [26, 16, 58, 46]
+  S spoon score 0.60  [27, 17, 58, 47]
+  T cup   score 0.80  [70, 60, 94, 84]
+  IoU with P: {'Q': 0.88, 'R': 0.54, 'S': 0.56}  with R: {'Q': 0.61, 'S': 0.91}
+  IoU limit 0.5: kept ['P', 'T']
+  IoU limit 0.7: kept ['P', 'R', 'T']
+  IoU limit 0.95: kept ['P', 'R', 'T', 'Q', 'S']
+same boxes in the same order as torchvision, five limits: True
+
+500 validation trays, on cpu. AP for each IoU limit, mean over the models of a rule
+  no-class-cost (3 models): none 43.6, 0.3 57.7, 0.4 58.3, 0.5 59.1, 0.6 59.2, 0.7 57.9, 0.8 53.2, 0.9 46.3
+    chosen: IoU limit 0.6, score limit 0.21 (at least 90% of objects found)
+  one-to-many (6 models): none 22.5, 0.3 62.8, 0.4 63.3, 0.5 63.8, 0.6 64.1, 0.7 63.9, 0.8 62.2, 0.9 49.6
+    chosen: IoU limit 0.6, score limit 0.31 (at least 90% of objects found)
+  one-to-one (6 models): none 71.4, 0.3 68.5, 0.4 69.1, 0.5 70.1, 0.6 70.8, 0.7 71.0, 0.8 71.2, 0.9 71.4
+    chosen: IoU limit 0.9, score limit 0.48 (at least 90% of objects found)

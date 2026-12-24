@@ -1,0 +1,14 @@
+1. Five tokens, scored by hand
+   best start 'Ada', best end 'by': the end comes before the start
+   best valid span 'Ada Morcom', score 7.5
+   its probability 0.211; all impossible pairs together 0.666
+
+2. Both decoders on 2,000 random score lists of 1 to 200 tokens
+   same span 2000 times; separate best start and best end form no valid span 1597 times
+
+3. 300 headline questions, each on a long text of eight passages; reader seed 0
+   reading only the source passage: 238 exact
+   size  step  windows per text   best window by: raw score   margin   softmax inside the window
+     64    64               5.4                         164      167                         124
+     64    32               9.4                         193      197                         151
+     96    48               6.1                         179      187                         142

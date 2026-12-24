@@ -1,0 +1,6 @@
+rules only
+in metres, no alignment
+mean |error| / depth                   road    boxes
+  row rule                            0.000    0.884
+  box-row rule                        0.357    0.312
+  contact row                         0.000    0.032

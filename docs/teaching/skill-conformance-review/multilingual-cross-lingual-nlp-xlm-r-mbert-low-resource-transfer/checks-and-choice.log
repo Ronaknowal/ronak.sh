@@ -1,0 +1,23 @@
+{'pool': (98109, [24979, 25731, 23649, 23750]), 'dev': (1606, [417, 415, 400, 374]), 'test': (6399, [1632, 1770, 1488, 1509])} 21
+[30000, 30000, 4000, 2000]
+texts in two groups [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+test rows by share of 8-word runs met in the pool: >=.5 0.0 any 0.1615877480856384
+symbols vs English number equal for 0.0215 known 1853
+dev 0 pairs [0.126, 0.126, 0.126]
+dev 100 pairs [0.798, 0.807, 0.738]
+renamed 0.798 38
+checks pass True
+articles kept: {'pool': 98109, 'dev': 1606, 'test': 6399}
+size 1000 window 2 best so far (np.float64(0.7777), 1000, 2, 50, 1)
+size 1000 window 5 best so far (np.float64(0.7909), 1000, 5, 50, 0.1)
+size 1000 window 10 best so far (np.float64(0.7909), 1000, 5, 50, 0.1)
+size 2000 window 2 best so far (np.float64(0.7963), 2000, 2, 50, 1)
+size 2000 window 5 best so far (np.float64(0.8122), 2000, 5, 50, 0.1)
+size 2000 window 10 best so far (np.float64(0.8161), 2000, 10, 50, 0.1)
+size 4000 window 2 best so far (np.float64(0.8161), 2000, 10, 50, 0.1)
+size 4000 window 5 best so far (np.float64(0.824), 4000, 5, 50, 0.1)
+size 4000 window 10 best so far (np.float64(0.824), 4000, 5, 50, 0.1)
+rotation (np.float64(0.824), 4000, 5, 50, 0.1) | listed words (np.float64(0.3808), 0.3) | ranks (0.3306, 50, 0.01) | all words (0.8549, 0.3) | labels alone (np.float64(0.7941), 'vectors', 3) | both (np.float64(0.8333), 5)
+chosen 187
+peak MB 1062.866944
+exit 0

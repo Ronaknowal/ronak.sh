@@ -1,0 +1,7 @@
+picture 160 x 120 = 19200 pixels
+cup:    16.3% of the picture, moves [6. 2.] px
+stones: moves [-1.  0.] px
+hidden in I2: 549 pixels (2.9%);  leaving: 0.6%
+grey level changed by more than 5 at 82% of the pixels
+read I2 back with nothing moved: mean difference  26.4 on visible pixels,  78.9 on hidden ones
+read I2 back with exact flow   : mean difference   1.3 on visible pixels,  85.4 on hidden ones

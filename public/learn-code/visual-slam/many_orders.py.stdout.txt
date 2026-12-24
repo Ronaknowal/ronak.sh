@@ -1,0 +1,8 @@
+                orders  agree   direction of the step, degrees off: median / worst / failures
+no ratio test      120    690   draft  2.17 /  20.15 /   2   refined  0.75 /  18.39 /   1
+    turn, degrees off:  draft 0.51 / 4.23   refined 0.06 / 2.89
+    depth of right matches off by 1.2% (worst order 165.5%); 8.2% of the agreeing matches that can be checked are wrong
+ratio 0.8          120    568   draft  1.84 /  11.67 /   1   refined  0.22 /   0.22 /   0
+    turn, degrees off:  draft 0.39 / 2.14   refined 0.03 / 0.03
+    depth of right matches off by 0.8% (worst order 0.8%); 3.5% of the agreeing matches that can be checked are wrong
+A failure is a direction more than 10 degrees off.

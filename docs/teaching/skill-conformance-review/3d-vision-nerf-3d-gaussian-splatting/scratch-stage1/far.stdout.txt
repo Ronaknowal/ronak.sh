@@ -1,0 +1,8 @@
+held cameras at radius 3.0 22.78
+held cameras at radius 2.5 21.3
+held cameras at radius 2.0 20.88
+held cameras at radius 1.7 20.79
+held cameras at radius 4.0 23.32
+held cameras at radius 6.0 22.45
+splats 130 opacity quartiles [0.8  0.97 0.99] size [0.002 0.016 0.09 ] numbers stored 1170 grid 16384
+centres inside a shape 0.915

@@ -1,0 +1,22 @@
+plain     seed 0   loss at step 1: 5.40   mean of the last 100 steps: 2.21
+plain     seed 1   loss at step 1: 5.41   mean of the last 100 steps: 2.16
+plain     seed 2   loss at step 1: 5.39   mean of the last 100 steps: 2.25
+plain     seed 3   loss at step 1: 5.41   mean of the last 100 steps: 2.16
+mirror    seed 0   loss at step 1: 5.38   mean of the last 100 steps: 2.25
+mirror    seed 1   loss at step 1: 5.39   mean of the last 100 steps: 2.24
+mirror    seed 2   loss at step 1: 5.43   mean of the last 100 steps: 2.21
+mirror    seed 3   loss at step 1: 5.41   mean of the last 100 steps: 2.20
+colour    seed 0   loss at step 1: 5.55   mean of the last 100 steps: 2.81
+colour    seed 1   loss at step 1: 5.50   mean of the last 100 steps: 2.81
+colour    seed 2   loss at step 1: 5.51   mean of the last 100 steps: 2.84
+colour    seed 3   loss at step 1: 5.51   mean of the last 100 steps: 2.96
+colour    seed 4   loss at step 1: 5.53   mean of the last 100 steps: 2.98
+colour    seed 5   loss at step 1: 5.54   mean of the last 100 steps: 2.83
+colour    seed 6   loss at step 1: 5.56   mean of the last 100 steps: 2.96
+untrained seed 0   not trained
+untrained seed 1   not trained
+untrained seed 2   not trained
+untrained seed 3   not trained
+untrained seed 4   not trained
+untrained seed 5   not trained
+untrained seed 6   not trained

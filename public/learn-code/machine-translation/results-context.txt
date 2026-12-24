@@ -1,0 +1,6 @@
+Spanish: 1,012 messages in several places, 2,503 uses, one answer each matches at most 2,220
+  New: Nueva 20, Nuevo 15, Nuevas 1
+French: 1,012 messages in several places, 2,503 uses, one answer each matches at most 2,243
+  New: Nouveau 20, Nouvelle 14, Nouvelles 1, Nouveaux 1
+Slovak: 1,012 messages in several places, 2,503 uses, one answer each matches at most 2,219
+  New: Nová 16, Nový 14, Nové 6

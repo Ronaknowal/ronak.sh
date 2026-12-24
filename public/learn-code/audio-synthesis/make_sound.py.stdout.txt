@@ -1,0 +1,8 @@
+sum of sines: lines at [200 400 600] Hz
+  heights [1.    0.5   0.333]
+
+pulse every 8 samples:
+ [ 1.     1.273  0.811  0.001 -0.656 -0.835 -0.532 -0.001  1.43   1.821]
+the filter is strongest at 1985 Hz
+pulse every 160 samples: lines 100 Hz apart, strongest 2000 Hz
+pulse every 80 samples: lines 200 Hz apart, strongest 2000 Hz

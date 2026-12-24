@@ -1,0 +1,67 @@
+# country:capital, as named in news of 2004. A list of facts, not a complete one. Left out on purpose: names that are also
+# common personal names or other places (Jordan, Georgia, Chad), and countries whose seat is divided or disputed.
+Afghanistan:Kabul
+Algeria:Algiers
+Argentina:Buenos Aires
+Australia:Canberra
+Austria:Vienna
+Bangladesh:Dhaka
+Belarus:Minsk
+Belgium:Brussels
+Britain:London
+Bulgaria:Sofia
+Cambodia:Phnom Penh
+Canada:Ottawa
+Chile:Santiago
+China:Beijing
+Colombia:Bogota
+Croatia:Zagreb
+Cuba:Havana
+Denmark:Copenhagen
+Egypt:Cairo
+Ethiopia:Addis Ababa
+Finland:Helsinki
+France:Paris
+Germany:Berlin
+Ghana:Accra
+Greece:Athens
+Haiti:Port-au-Prince
+Hungary:Budapest
+India:New Delhi
+Indonesia:Jakarta
+Iran:Tehran
+Iraq:Baghdad
+Ireland:Dublin
+Italy:Rome
+Japan:Tokyo
+Kenya:Nairobi
+Lebanon:Beirut
+Libya:Tripoli
+Malaysia:Kuala Lumpur
+Morocco:Rabat
+Nepal:Kathmandu
+Nigeria:Abuja
+North Korea:Pyongyang
+Norway:Oslo
+Pakistan:Islamabad
+Peru:Lima
+Philippines:Manila
+Poland:Warsaw
+Portugal:Lisbon
+Romania:Bucharest
+Russia:Moscow
+Saudi Arabia:Riyadh
+Serbia:Belgrade
+Somalia:Mogadishu
+South Korea:Seoul
+Spain:Madrid
+Sudan:Khartoum
+Sweden:Stockholm
+Syria:Damascus
+Thailand:Bangkok
+Turkey:Ankara
+Ukraine:Kiev
+Venezuela:Caracas
+Vietnam:Hanoi
+Yemen:Sanaa
+Zimbabwe:Harare

@@ -1,0 +1,8 @@
+skerrawick  0.3 x 0.00 + 0.7 x 0.68 = 0.476
+the         0.3 x 0.40 + 0.7 x 0.05 = 0.155
+boat        0.3 x 0.15 + 0.7 x 0.12 = 0.129
+called      0.3 x 0.25 + 0.7 x 0.00 = 0.075
+will        0.3 x 0.10 + 0.7 x 0.03 = 0.051
+sum of all  1.000
+reads the name again  overlap penalty 0.65
+moves on              overlap penalty 0.10

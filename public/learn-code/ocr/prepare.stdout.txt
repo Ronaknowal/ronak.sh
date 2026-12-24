@@ -1,0 +1,16 @@
+turned   0 degrees: found   0.0, rows without ink 61% before, 61% after
+turned   2 degrees: found   2.0, rows without ink 33% before, 62% after
+turned  -7 degrees: found  -7.0, rows without ink 33% before, 70% after
+
+shadow 0.7: of the page's ink pixels, how many are kept; of its paper, how much turns into ink
+  one limit, 128             100.0%   20.3%
+  one limit, chosen (Otsu)   100.0%   43.8%
+  one limit, 60               93.7%    0.0%
+  a limit for each place     100.0%    0.4%
+
+inner size of a full stop in 42-pixel type, and its dark pixels after a median filter
+  font               size     before   3x3   5x5   7x7
+  DejaVuSans         4 x 5        20    16     8     0
+  DejaVuSerif        5 x 5        21    21    13     0
+  DejaVuSansMono     5 x 6        30    26    18    12
+  STIXGeneral        5 x 5        21    21    13     0

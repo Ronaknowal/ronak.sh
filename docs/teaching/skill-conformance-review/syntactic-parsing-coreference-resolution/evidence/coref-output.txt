@@ -1,0 +1,12 @@
+device: NVIDIA GeForce RTX 2060
+                                     first mentions    later mentions
+simple rule                         1087/1087 100.0%  1236/1379  89.6%    hand-written 35/43
+pair, nearest above 0, seed 0       1087/1087 100.0%  1358/1379  98.5%    hand-written 32/43
+ranking with none, seed 0           1087/1087 100.0%  1371/1379  99.4%    hand-written 36/43
+    pronoun swap: 32/32 right; 'she' scored above 'he' for 9 of 16 jobs
+pair, nearest above 0, seed 1       1086/1087  99.9%  1358/1379  98.5%    hand-written 34/43
+ranking with none, seed 1           1087/1087 100.0%  1370/1379  99.3%    hand-written 37/43
+    pronoun swap: 32/32 right; 'she' scored above 'he' for 8 of 16 jobs
+pair, nearest above 0, seed 2       1087/1087 100.0%  1355/1379  98.3%    hand-written 31/43
+ranking with none, seed 2           1087/1087 100.0%  1368/1379  99.2%    hand-written 37/43
+    pronoun swap: 32/32 right; 'she' scored above 'he' for 14 of 16 jobs

@@ -1,0 +1,27 @@
+1. What two views still share
+   redrawn with chance    0: (1 - q)^2  = 1.0000   simulated +1.0000
+   redrawn with chance 0.25: (1 - q)^2  = 0.5625   simulated +0.5639
+   redrawn with chance  0.5: (1 - q)^2  = 0.2500   simulated +0.2503
+   redrawn with chance    1: (1 - q)^2  = 0.0000   simulated -0.0012
+   mirrored with chance 0.1: (1 - 2f)^2 = 0.6400   simulated +0.6402
+   mirrored with chance 0.5: (1 - 2f)^2 = 0.0000   simulated +0.0009
+   mirrored with chance 0.9: (1 - 2f)^2 = 0.6400   simulated +0.6396
+   mirrored with chance   1: (1 - 2f)^2 = 1.0000   simulated +1.0000
+
+2. The same answer for every picture
+   squared difference of two equal answers: 0
+   find the partner among 255 candidates that all look alike: ln 255 = 5.54
+
+3. A hidden leaf: 0 is left, 1 is right, equally likely
+   guess   0: mean squared error 0.50
+   guess 0.5: mean squared error 0.25
+   guess   1: mean squared error 0.50
+
+4. Matching a teacher that sorts pictures into two groups
+   useful:  teacher (0.9, 0.1), student the same:       cost 0.325
+   certain: teacher (1, 0) for every picture, matched:  cost 0.000
+   centred: teacher becomes (0.5, 0.5), and a student with scores (4, 0) answers (0.982, 0.018): cost 2.02
+   even:    teacher (0.5, 0.5), student the same:       cost 0.693
+
+5. Two pictures with the same caption in one batch
+   the best a picture can do is to share its answer between both captions: ln 2 = 0.693

@@ -1,0 +1,2 @@
+first 300, used to choose: limit 0.35 | covered heads flagged 32 of 52 | open heads flagged 68 of 226
+other 300: limit 0.35 | covered heads flagged 36 of 55 | open heads flagged 60 of 228

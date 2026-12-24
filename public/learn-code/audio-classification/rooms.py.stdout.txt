@@ -1,0 +1,42 @@
+1. Name the home (1 of 40) from the average of each band, in clips it never saw
+   as it is             right 0.98   guessing 0.03
+   own median removed   right 0.46   guessing 0.03
+
+2. Timed-label network, one number per training seed: step AP, then event F1
+   as it is
+      new clips, known homes       0.92 0.92 0.91    0.78 0.78 0.77
+      new homes                    0.86 0.87 0.87    0.71 0.71 0.70
+      new homes, other microphone  0.84 0.82 0.83    0.75 0.70 0.68
+      share heard, motors under 3 s      0.53 0.57 0.55
+      share heard, motors of 5 s or more 0.63 0.62 0.61
+   own median removed
+      new clips, known homes       0.95 0.94 0.95    0.84 0.82 0.84
+      new homes                    0.95 0.96 0.96    0.86 0.86 0.86
+      new homes, other microphone  0.95 0.96 0.96    0.86 0.86 0.86
+      share heard, motors under 3 s      0.95 0.95 0.96
+      share heard, motors of 5 s or more 0.87 0.87 0.87
+   event F1 is higher with the medians removed in 28 of 30 new homes
+   motors of 5 s or more, share heard by home, as it is 0.43 0.28 1.00 0.91 0.00 0.31 0.64 0.75 1.00 0.96
+   motors of 5 s or more, share heard by home, removed  0.01 0.58 0.99 0.93 1.00 0.98 0.98 0.81 0.99 0.90
+
+3. Alarms only in kitchens during training. Mean alarm score of a test clip, one number per seed
+   linear softmax, alarms in training: any room
+      alarm, kitchen      73 clips   0.92 0.92 0.92
+      alarm, bedroom      47 clips   0.88 0.88 0.88
+      no alarm, kitchen  143 clips   0.02 0.01 0.03
+      no alarm, bedroom   97 clips   0.01 0.01 0.01
+   linear softmax, alarms in training: kitchens
+      alarm, kitchen      73 clips   0.91 0.86 0.88
+      alarm, bedroom      47 clips   0.87 0.84 0.83
+      no alarm, kitchen  143 clips   0.02 0.04 0.01
+      no alarm, bedroom   97 clips   0.01 0.01 0.02
+   timed labels, alarms in training: any room
+      alarm, kitchen      73 clips   0.98 0.98 0.96
+      alarm, bedroom      47 clips   0.97 0.95 0.96
+      no alarm, kitchen  143 clips   0.07 0.08 0.07
+      no alarm, bedroom   97 clips   0.08 0.08 0.06
+   timed labels, alarms in training: kitchens
+      alarm, kitchen      73 clips   0.97 0.96 0.93
+      alarm, bedroom      47 clips   0.94 0.93 0.93
+      no alarm, kitchen  143 clips   0.04 0.07 0.07
+      no alarm, bedroom   97 clips   0.06 0.03 0.05

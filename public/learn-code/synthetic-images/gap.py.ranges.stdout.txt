@@ -1,0 +1,7 @@
+50 real digits, each named by the nearest of 500 drawn ones; five sets of drawings
+  no variation  right names [33, 33, 33, 33, 33]   median distance 40.3
+  narrow        right names [35, 35, 35, 37, 37]   median distance 33.1
+  middle        right names [39, 37, 37, 37, 34]   median distance 31.0
+  wide          right names [34, 36, 35, 36, 36]   median distance 27.5
+  very wide     right names [23, 20, 13, 21, 20]   median distance 32.1
+  the other 49 real digits: 44

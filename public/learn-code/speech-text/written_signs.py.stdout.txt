@@ -1,0 +1,8 @@
+877 places
+83 have a sign on the hidden word itself
+
+right, in percent, mean over the 23 spellings of the test
+                                      places   pair counts, both neighbours           GPT-2, 0 words after           GPT-2, 1 words after
+all                                      863                           91.1                           94.0                           99.1
+no sign on the word                      780                           91.9                           93.8                           99.1
+nor on the next word                     711                           91.7                           93.9                           99.4

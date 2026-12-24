@@ -1,0 +1,9 @@
+741 x 500; measured 93%; of those, visible in both 90%
+shift from 9 to 58 px (1st to 99th percentile)
+                             median, visible  Fl, visible  Fl, all measured
+nothing moves                       41.48 px         100%              100%
+Lucas-Kanade 21, 1 level            38.84 px          98%               98%
+Lucas-Kanade 21, 5 levels            0.83 px          30%               36%
+TV-L1 (scikit-image)                 1.11 px          38%               42%
+DIS, default scale 1                 0.35 px          10%               17%
+DIS, finest scale 0                  0.19 px           6%               14%

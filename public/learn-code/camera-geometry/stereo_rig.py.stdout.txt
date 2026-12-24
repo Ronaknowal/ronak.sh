@@ -1,0 +1,19 @@
+true t (mm)                       [-117.05  -11.15  -32.79]  length 122.07
+one picture pair, t               [-116.26  -13.02  -32.45]  turn off by 0.173 degrees
+cv2.stereoCalibrate, 6 pairs, t [-117.    -11.17  -32.87]  turn off by 0.004 degrees; RMS 0.287 px
+squares entered 4% too large, t   [-121.68  -11.62  -34.18]  RMS 0.287 px
+
+rows differ by 30.4 px on average before, at most 2e-13 px after
+the 3D points, projected again, miss their pixels by at most 2e-13 px
+depth along the new axis and along camera 1's differ by up to 0.371 m, for depths 1.5 to 6.0 m
+OpenCV's turn, after ours: axis times angle [1.312885 0.       0.      ] degrees
+rows after OpenCV differ by at most 3e-13 px; back in camera 1 the points agree with ours to 2e-13 m
+
+straightened pixel (400, 200) is read at [271.52 196.05]  OpenCV's map: (271.52, 196.05)
+
+  Z     d   | +-0.25 px of noise: spread of Z, rule Z^2/(f b) x 0.25 | exact range for +-1 px
+  2 m   48 px |   0.0104 m                 0.0104 m                   |  1.96 to  2.04 m
+  4 m   24 px |   0.0415 m                 0.0417 m                   |  3.84 to  4.17 m
+  8 m   12 px |   0.1663 m                 0.1667 m                   |  7.38 to  8.73 m
+ 16 m    6 px |   0.6660 m                 0.6667 m                   | 13.71 to 19.20 m
+camera 2 turned sideways by 0.1 degree: 1.40 px near the middle; a point at 16 m reads 13.0 or 20.9 m

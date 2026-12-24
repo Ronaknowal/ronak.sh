@@ -1,0 +1,8 @@
+known right answers among the encoder's top 20: 2.3%
+cross-encoder on 220 validation queries whose mined list holds a second right answer
+passage              count   below 0.1   median
+own passage            220       20.9%     0.85
+same summary           101       12.9%     0.99
+near-copy of own       215       24.7%     0.71
+other mined            440       26.6%     0.63
+same summary scored above other mined: 0.69 of the time

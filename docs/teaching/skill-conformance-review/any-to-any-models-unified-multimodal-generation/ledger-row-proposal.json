@@ -1,0 +1,48 @@
+{
+  "topicId": "any-to-any-models-unified-multimodal-generation",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/any-to-any-models-unified-multimodal-generation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T06:32:07.763400+00:00",
+      "manuscript": "src/learn/data/topics/any-to-any.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/any-to-any-reading-flow/AaFigures.jsx",
+      "files": {
+        "src/learn/data/topics/any-to-any.jsx": "a36dd5a46e81dcc1fd2e5acfc28b73b6c9b7b58738fb3e7d59cb803569449053",
+        "src/learn/components/lesson-labs/any-to-any-reading-flow/AaShared.jsx": "2927e13f53b80726d2b9774475a6953c78f21b411e1b4f9833f092b496a2b80c",
+        "src/learn/components/lesson-labs/any-to-any-reading-flow/AaFigures.jsx": "53572c2141339e1e961f6a48ac070c1886c38b0a0b60dddb6b300c1cfdccd581",
+        "src/learn/components/lesson-labs/any-to-any-reading-flow/AaLabs.jsx": "ed51b936e546e3c761d8e05cece1d6532b52ee9863fd10163200c0c253e07540",
+        "src/learn/components/lesson-labs/any-to-any-reading-flow/any-to-any-reader.css": "c43cf43ce5c4f8df9f2d6aa4842ef36b1b893eaaf91e0359e10a063329d74099",
+        "src/learn/data/any-to-any-model.js": "514236109f0dd77e2b693bdd04a1c66b90348142bd4f121579c7627c247ee63b",
+        "src/learn/data/any-to-any-results.json": "f5458576bd2353214015fa8cdfd66317ab63dc0ea1948cfa598c77c0c39368da",
+        "src/learn/data/any-to-any-trace.json": "ee972836a2df37e669d4a8ececedfed14dd59cf779d4c0fa042d94674a734bc2",
+        "public/learn-code/any-to-any/README.md": "4b08644edab83154025845c8b66c9de27e7a98a5a31f69bfbf4e627537e88f56",
+        "public/learn-code/any-to-any/answers/direct-0.npz": "41ec5f933a53420917cba8e5a54ec68c7d404b164d56c2716850a8871d3c6662",
+        "public/learn-code/any-to-any/answers/direct-1.npz": "1f1e255a8c7798b5f2582c90adbe8173d23bfa9ccbcbecfa5b18ac0d0bd0f106",
+        "public/learn-code/any-to-any/answers/null-0.npz": "502c9445988e4f1408e6d4b2fc2c2ca537acb1c287fc133689a074f953fec109",
+        "public/learn-code/any-to-any/answers/null-1.npz": "9d185e85b38f0d6710ee3c28b6a49bcbcab2b690a2cad492af5a6770933909b1",
+        "public/learn-code/any-to-any/answers/words-0.npz": "9e5bdffab03b83d6a522edee3fa6c58e47f27aac399412ffd269567f0567d453",
+        "public/learn-code/any-to-any/answers/words-1.npz": "f42e5d4a98ea0e9827ed93624cc1c5bb824cc19d6b5a732de39f6737f963e91e",
+        "public/learn-code/any-to-any/any_to_any.py": "7b45c37ae518c75372e847c7214a83646057e484ebfeeefe6b24eb1548d32eb2",
+        "public/learn-code/any-to-any/data-provenance.md": "bf3502c860f95010f777bfc0abfffd024cb9fc85f1a3e17703b9f8c858fe3edd",
+        "public/learn-code/any-to-any/harbour.py": "de1ef124fd9444e399a358f1dd8a44e6e763cee0d7a23c87495d411634e17c0e",
+        "public/learn-code/any-to-any/harbour.py.stdout.txt": "850cb4154686e6ed9b6b37c287bba5aa96128f9257342fc2ec6bdd1f7753109c",
+        "public/learn-code/any-to-any/mix.py": "6a1ba98f24d40a0b2e15bfe8eddc529b4c0cd91e08f72d5d12be08c2ee16c753",
+        "public/learn-code/any-to-any/mix.py.stdout.txt": "5733ffcf1ea4e8c99760a35fc3ffe1c1a092823261100279b25570c4e6ec43d9",
+        "public/learn-code/any-to-any/plan.json": "3ef30bbcc3020bddaaa9ffd5bac51a6bffad1aa13f33e1ef55448a118539caeb",
+        "public/learn-code/any-to-any/read_answers.py": "a13cf1359cd3c0177a1bd6c13eb18ae7e57b149ab1ba886dcc1e4a491c941f16",
+        "public/learn-code/any-to-any/read_answers.py.stdout.txt": "e439fc544fc1708dd64f0025d8d8640cffe0dfe009d9276a07894665f00b939c",
+        "public/learn-code/any-to-any/what_comes_next.py": "32f847ca2fb9e4f4a6dc4dcb78d5554c93644085f4d9dec5cf97a3509d9d68c5",
+        "public/learn-code/any-to-any/what_comes_next.py.stdout.txt": "8226e03510edc3a08c32a5f68c88da2be329ab91695412dcf4600c810bf69c30",
+        "public/learn-code/any-to-any/who_reads_whom.py": "b597caf67c68823f0fdf936f75dd14f8c93d0f60f3872495a208297f50b8f00c",
+        "public/learn-code/any-to-any/who_reads_whom.py.stdout.txt": "325b1713237e3ee44c0fab3e662a47258f4bfb0ac54a9a232946438047c50054"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

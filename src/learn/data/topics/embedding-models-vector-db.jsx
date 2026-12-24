@@ -55,7 +55,7 @@ function EmbeddingModelsVectorDbLesson() {
       <Alias id="2-core-intuition" />
       <H2>{'1. From a sentence to a vector'}</H2>
 
-      <Prose>{'An embedding model is a function from text to a fixed-length list of numbers. To see what happens inside, follow the query through all-MiniLM-L6-v2, a small open sentence encoder with six transformer layers and 384-number outputs, the model used throughout this lesson.'}</Prose>
+      <Prose>{'An embedding model is a function from text to a fixed-length list of numbers. To see what happens inside, follow the query through all-MiniLM-L6-v2, a small open sentence encoder with six transformer layers and 384-number outputs, the model used throughout this lesson. It gives one vector to a whole text. '}<a href="/learn/topic/word-embeddings-word2vec-glove-fasttext">{'Word Embeddings'}</a>{' shows how single words get theirs.'}</Prose>
 
       <EvAnatomy />
 
@@ -118,7 +118,7 @@ function EmbeddingModelsVectorDbLesson() {
 
       <MathBlock label="Gradient of the InfoNCE loss">{'\\frac{\\partial \\ell_i}{\\partial s_{ij}}=\\frac{p_{ij}-[\\,j=i\\,]}{\\tau}'}</MathBlock>
 
-      <Prose>{'where [j = i] is 1 on the diagonal and 0 elsewhere. A gradient step lowers each negative’s similarity in proportion to its weight '}<InlineMath>{'p_{ij}'}</InlineMath>{' and raises the positive’s by '}<InlineMath>{'1-p_{ii}'}</InlineMath>{'. At a small τ almost all the push goes to the negatives that are currently close, so the hard negatives drive learning; at a large τ easy negatives get as much push as hard ones. Too small a τ, and one mislabelled “negative” that is really a second right answer dominates the gradient. Two consequences follow for training sets: larger batches contain more and harder negatives, and mined hard negatives, like the IPv6 passage, teach distinctions that random ones do not.'}</Prose>
+      <Prose>{'where [j = i] is 1 on the diagonal and 0 elsewhere. A gradient step lowers each negative’s similarity in proportion to its weight '}<InlineMath>{'p_{ij}'}</InlineMath>{' and raises the positive’s by '}<InlineMath>{'1-p_{ii}'}</InlineMath>{'. At a small τ almost all the push goes to the negatives that are currently close, so the hard negatives drive learning; at a large τ easy negatives get as much push as hard ones. Too small a τ, and one mislabelled “negative” that is really a second right answer dominates the gradient. Two consequences follow for training sets: larger batches contain more and harder negatives, and mined hard negatives, like the IPv6 passage, teach distinctions that random ones do not. '}<a href="/learn/topic/sentence-transformers-dense-retrieval-e5-gte-bge#3-where-the-wrong-answers-come-from">{'Sentence Transformers & Dense Retrieval'}</a>{' compares ways to find such passages.'}</Prose>
 
       <Program file="infonce_numpy.py" />
       <Output file="infonce_numpy.py.stdout.txt" />

@@ -1,0 +1,37 @@
+nearest five: mean of 10 worlds
+goes with    random clips   new speakers   new sentences   new rooms
+nothing              0.85           0.82           0.83           0.82
+speaker              0.85           0.78           0.83           0.82
+sentence             0.90           0.87           0.72           0.88
+room                 0.85           0.82           0.84           0.78
+logistic: mean of 10 worlds
+goes with    random clips   new speakers   new sentences   new rooms
+nothing              0.86           0.85           0.86           0.85
+speaker              0.86           0.82           0.86           0.85
+sentence             0.88           0.86           0.78           0.86
+room                 0.86           0.84           0.85           0.83
+
+rules, random clips     nothing  speaker  sentence  room
+commonest                  0.49     0.47     0.48     0.48
+length                     0.48     0.47     0.56     0.48
+level                      0.72     0.70     0.72     0.69
+name of the cause             -     0.90     0.90     0.90
+
+nearest five, split on the cause against random clips
+speaker    lower in 10 of 10 worlds, by 0.07; lowest of the four in 9
+           beyond the 'nothing' world 0.03, interval 0.02 to 0.05; above zero in 10
+sentence   lower in 10 of 10 worlds, by 0.17; lowest of the four in 10
+           beyond the 'nothing' world 0.16, interval 0.12 to 0.21; above zero in 10
+room       lower in 10 of 10 worlds, by 0.07; lowest of the four in 7
+           beyond the 'nothing' world 0.04, interval 0.02 to 0.07; above zero in 7
+
+habit   baseline   false flags   speakers with one   raised caught   false-flag share, interval
+0 dB    none        23 of 160          6 of 20          131 of 160      0.14, 0.04 to 0.27
+0 dB    usual        3 of 160          2 of 20          160 of 160      0.02, 0.00 to 0.05
+0 dB    raised       0 of 160          0 of 20            2 of 160      0.00, 0.00 to 0.00
+3 dB    none        83 of 160         16 of 20          156 of 160      0.52, 0.35 to 0.69
+3 dB    usual        1 of 160          1 of 20          158 of 160      0.01, 0.00 to 0.02
+3 dB    raised       0 of 160          0 of 20            0 of 160      0.00, 0.00 to 0.00
+6 dB    none       139 of 160         20 of 20          160 of 160      0.87, 0.79 to 0.94
+6 dB    usual        0 of 160          0 of 20          156 of 160      0.00, 0.00 to 0.00
+6 dB    raised       0 of 160          0 of 20            3 of 160      0.00, 0.00 to 0.00

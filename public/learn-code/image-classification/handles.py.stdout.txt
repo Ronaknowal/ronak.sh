@@ -1,0 +1,6 @@
+validation pictures, training set A: share called 'mug'
+                                                 pictures   probe   small network, seeds 0-4
+  handle sticks out by 1 pixel or more             129      0.93   0.84 0.82 0.91 0.88 0.85
+  does not, but shows in front of the body          16      0.75   0.75 0.88 0.69 0.50 0.69
+  does not, and at most 5 pixels show it            15      0.27   0.33 0.33 0.47 0.27 0.33
+  tumblers                                         160      0.26   0.30 0.36 0.41 0.34 0.33

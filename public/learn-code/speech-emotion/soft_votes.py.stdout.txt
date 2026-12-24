@@ -1,0 +1,6 @@
+mean of ten draws, 4,000 test clips each
+clips with 5-0 votes 0.27, with 3-2 votes 0.38
+learned from   cross-entropy   agrees with majority: all    5-0    3-2
+majority             0.618                        0.829  0.984  0.659
+spread               0.539                        0.830  0.984  0.660
+spread has the lower cross-entropy in 10 of 10 draws

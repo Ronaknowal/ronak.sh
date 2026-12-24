@@ -1,0 +1,23 @@
+azimuth   path delay   low-pitch delay   (microseconds)
+     30          261               383
+     60          488               663
+     90          656               765
+
+level, left ear minus right ear, in dB
+azimuth     250    500   1000   1500   2000   3000   4000  Hz
+     15     0.1    0.9    2.7    1.7    2.8    2.7    3.3
+     30     0.1    1.5    4.9    4.5    4.4    6.1    5.9
+     50     0.2    1.8    5.1    8.2    9.0    7.8   10.2
+     70     0.3    1.8    3.5    5.2    7.0   11.9   15.4
+     90     0.3    1.8    2.8    3.5    3.9    4.2    4.7
+ear facing the source, 100 and 16000 Hz: [0. 6.] dB
+point farthest from it, 1000 Hz: [0.9] dB
+30 in front against 150 behind, largest difference: 8.9e-15 dB
+
+a short list through two made-up filters
+  left  [ 2.   1.   1.  -0.5 -0.5]
+  right [ 0.    0.    1.    0.5   0.5  -0.25 -0.25]
+
+round-head filters at 45 degrees, 48000 samples per second, 256 numbers each
+  onset (10% of peak) right minus left: 437 microseconds
+file: (9855, 2) at 48000, peak 0.150, left minus right 11.4 dB

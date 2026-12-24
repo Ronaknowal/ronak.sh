@@ -1,0 +1,51 @@
+{
+  "topicId": "audio-music-generation-audiolm-musicgen-udio-suno",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/audio-music-generation-audiolm-musicgen-udio-suno/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T07:37:45.000Z",
+      "manuscript": "src/learn/data/topics/music-generation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/music-gen-reading-flow/MgFigures.jsx",
+      "files": {
+        "src/learn/data/topics/music-generation.jsx": "380623121d04146301a54d9bd713cdc15eed43a0e45b5ae96942393c01e73430",
+        "src/learn/data/music-gen-model.js": "dcbebb9d8ad8e4202b55958e4703b0dfc6371deb57cb67b8747cca5adc26874b",
+        "src/learn/data/music-gen-results.js": "ff7d159380d3526ea28da0fb9170532a025cecae2abf8acc12706f96b47cda95",
+        "src/learn/components/lesson-labs/music-gen-reading-flow/MgFigures.jsx": "044a4e9993e784f49a4b1bc08af60882cfa63b8302e46fbee8ad4e1ee52e6095",
+        "src/learn/components/lesson-labs/music-gen-reading-flow/MgLabs.jsx": "bf393f879d9f0ea060021768fdbf0ab10c0289b68be04c72d9fcd8da7819e182",
+        "src/learn/components/lesson-labs/music-gen-reading-flow/MgShared.jsx": "896c885d362cfff38948fc191bbd3090108ded6a359264564ccb6e55b6e5784d",
+        "src/learn/components/lesson-labs/music-gen-reading-flow/mg-reader.css": "9ede35a3333b7eb3662dc7d75a80999bbbc6d49f5fe9ab9c7ac6c0011f849f04",
+        "public/learn-code/music-gen/README.md": "5eddc268f147c449058697476abaa12c8ffbfd4d59136a50f96a5177199f1cbc",
+        "public/learn-code/music-gen/data-provenance.md": "f332fa06699b85456df0fc2d7423d79ea191114f147bb3e13b5c477aa8e7a0f0",
+        "public/learn-code/music-gen/floors.py": "13b9c9cd920b455c7ec8ffe83bfcfdc09932ccaf931e6011c0575dc6c19da847",
+        "public/learn-code/music-gen/floors.py.stdout.txt": "1f952eb6d2d647665bb5a17c67a0bfb567784a13edcc58e2b1b42533ee23d879",
+        "public/learn-code/music-gen/note_table.py": "9f0dcdb106b6877bebf3d5d65526b164d5a5cfb3f8595ae153e360db8a3d406d",
+        "public/learn-code/music-gen/note_table.py.stdout.txt": "8f7645f388b65228cfadd42e3db8c4ea675fd782b4fde4926492ce59199dae90",
+        "public/learn-code/music-gen/offset_order.py": "fa58dd0b586d779d9348221ac9447099fc5421b9b1fce32df47bd7c8cf107ec9",
+        "public/learn-code/music-gen/offset_order.py.stdout.txt": "cb63c2ed24c9f1be2d59d1eec9c1f3943ea11c13224ea262b6e01d93a5b0c2db",
+        "public/learn-code/music-gen/score_tunes.py": "12d8710bba0d9d4884a2ca64620efa3138d342549c854d5c1f58a7302a5e3c4d",
+        "public/learn-code/music-gen/score_tunes.py.stdout.txt": "413974ebb5b8df7238327c49cea451a5f03ffa385205d286c480f7e80b124da9",
+        "public/learn-code/music-gen/streams.py": "063b5dfb52ab80d5467da5fe203def9f1affbb43421b1e625a9681fe5e51c867",
+        "public/learn-code/music-gen/streams.py.stdout.txt": "d3d6c0e79b35e9efbea6b5ce4d8e01f88851f2555769a690a0517f9f322eb6ad",
+        "public/learn-code/music-gen/train_tunes.py": "72d337577afa12f670d2e6fd639edf472aaad865616344a972067d21922a9abe",
+        "public/learn-code/music-gen/try_plans.py": "a5f7cd432a017c7a3f06075bcb7b4a8b4ad8245db396f3e3c5ae9a41ff6754b0",
+        "public/learn-code/music-gen/try_plans.py.stdout.txt": "c5fa26e7fc7413d6d0411ad94ee1e6d6b4fde8fbfb5fe53b3a38e08eac96f032",
+        "public/learn-code/music-gen/tunes.py": "66d9165d45dc11998a7169f3599395ea2d78f5d49edd6965fff4037069f5df2c",
+        "public/learn-code/music-gen/tunes.py.stdout.txt": "e348822cbb0de84ceb274c321e525fcc75b753f2cd28ead961745f5ce8dbd593",
+        "public/learn-code/music-gen/answers/long-0-0.json": "34eb3adc5f0cd26339a4fe0161d984d0011395d98b985d089326e7922b12e096",
+        "public/learn-code/music-gen/answers/long-0-1.json": "66593accb03f04fdb4239be81f67f311aeb7932726abba849b3e14fbffc111a6",
+        "public/learn-code/music-gen/answers/long-1-0.json": "4b8edbce1a8905bcf6d837f56af93425b5f223f48f997cd8b068620627a1a417",
+        "public/learn-code/music-gen/answers/plan-0-0.json": "ad9a13b85908e9b94440e2e99bfa9eeb8e6daf85a23686035c81ed76478b981e",
+        "public/learn-code/music-gen/answers/plan-1-0.json": "1cb9217b1538f42132e014183fa95ca0a9488f3b6faae54c1a6449c30114d7d5",
+        "public/learn-code/music-gen/answers/plan-1-1.json": "bda88b4d8cf2f6feb77b88d7bedc11f1441e2c68ba4a7cba2920aa35987b8455",
+        "public/learn-code/music-gen/answers/tables.json": "8bae2aa004364d0ea8ee24066d4ab0eb50f9f9d78f6727d6535f32d5ddccd7c4"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review, round 2."
+  }
+}

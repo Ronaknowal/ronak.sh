@@ -1,0 +1,24 @@
+rows: 120000 training, 7600 test
+exact repeats of the raw text, all rows: 0
+training repeats after repair + match key + words only: 303
+candidate pairs checked: 361,424 of 8,140,816,200 possible
+pairs with Jaccard >= 0.3: 27,875
+
+Jaccard at least   test rows with a match in training   share
+             0.3                                   1694   22.3%
+             0.4                                   1502   19.8%
+             0.5                                   1245   16.4%
+             0.6                                    965   12.7%
+             0.7                                    695    9.1%
+             0.8                                    454    6.0%
+             0.9                                     68    0.9%
+             1.0                                     32    0.4%
+
+threshold   groups of 2 or more   rows in them   largest group
+      0.3                 12239          29956              59
+      0.4                 10880          25996              51
+      0.5                  9442          21921              41
+      0.6                  7712          17419              29
+      0.7                  5874          12844              12
+
+seconds: 207

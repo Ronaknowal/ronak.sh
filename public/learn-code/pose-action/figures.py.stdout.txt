@@ -1,0 +1,9 @@
+6000 pictures (96, 96) | facing us 2996 | head covered 1468
+hidden joints per picture 0.89
+facing us and from behind, covered: largest difference in 50 pairs 0
+front or behind, guessed from (a coin gives 0.500):
+  the whole picture, head covered               231 of   490 = 0.471
+  background and block brightness               999 of  2000 = 0.499
+  joint positions without their names          1021 of  2000 = 0.510
+  hidden flags, unnamed                        1002 of  2000 = 0.501
+  the head's own pixels, head visible          1496 of  1511 = 0.990

@@ -1,0 +1,63 @@
+/* Speech emotion lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in SeShared.jsx; every colour also has a printed name. */
+
+.semo-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.semo-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.semo-lesson .neural-equation .katex-display { margin: .7em 0; }
+.semo-lesson .semo-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.semo-lesson .semo-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.semo-lesson .semo-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.semo-lesson .semo-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.semo-lesson .semo-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.semo-lesson .semo-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.semo-lesson .semo-key li::before { content: none; }
+.semo-lesson .semo-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.semo-lesson .semo-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.semo-lesson .flow-controls button { min-height: 2.5rem; }
+
+.semo-lesson .semo-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.semo-lesson .semo-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.semo-lesson .semo-table .semo-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.semo-lesson .semo-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.semo-lesson .semo-table thead th { color: #b3ada2; }
+.semo-lesson .semo-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.semo-lesson .semo-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.semo-lesson .semo-table li::before { content: none; }
+.semo-lesson .semo-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.semo-lesson .semo-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.semo-lesson .semo-table dt { color: #b3ada2; }
+.semo-lesson .semo-table dt::after { content: ':'; }
+.semo-lesson .semo-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.semo-lesson .semo-more { margin: .6rem 0; line-height: 1.6; }
+.semo-lesson .semo-more button,
+.semo-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.semo-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.semo-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.semo-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.semo-lesson .semo-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+/* Very large text in a narrow column: tighter controls, so that drawing, controls and result stay close. */
+@container (max-width: 15rem) {
+  .semo-lesson .flow-controls { gap: .35rem .6rem; margin-block: .4rem .3rem; font-size: .78em; }
+  .semo-lesson .flow-controls button { min-height: 2.2rem; padding: .1rem .5rem; }
+  .semo-lesson .flow-controls .flow-choice { gap: .25rem .4rem; }
+  .semo-lesson .flow-readout { font-size: .88em; line-height: 1.45; }
+}
+
+/* Buttons with a long label may wrap between words. */
+.semo-lesson .flow-controls button { white-space: normal; text-align: left; }
+
+/* One line under the buttons when a sound does not start. */
+.semo-lesson .semo-note { flex-basis: 100%; font-size: .92rem; line-height: 1.5; color: #f3ede2; }
+.semo-lesson .semo-note:empty { display: none; }
+
+/* Room for two-digit numbers in lists, also with very large text. */
+.semo-lesson ol { padding-left: 2.2em; }
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.semo-lesson ul:where(:not([class])) { padding-left: 1.2em; }

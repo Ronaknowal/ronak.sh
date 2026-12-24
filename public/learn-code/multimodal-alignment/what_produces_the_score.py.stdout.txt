@@ -1,0 +1,109 @@
+By hand: six clips, handle and water agree. Rule: yes if picture + sound is above 1.
+  real pairs                 sums 1.9 0.3 1.5 0.4 1.9 0.4   right: both 6 of 6, picture rule 6 of 6
+  sound moved by one clip    sums 0.9 1.2 0.9 0.8 1.4 1.2   right: both 2 of 6, picture rule 6 of 6
+  sound moved by two clips   sums 1.7 0.2 1.8 0.2 1.8 0.7   right: both 6 of 6, picture rule 6 of 6
+
+scikit-learn, 30 shuffles of one draw: drop 0.165 for the picture, 0.292 for the sound
+
+LEAVE OUT AND RETRAIN: share of right answers, 20 draws
+Is the water running?
+  commonest answer                 0.499   0.468 to 0.520
+  sound only                       0.924   0.916 to 0.941
+  picture only                     0.905   0.883 to 0.925
+  both, added                      0.970   0.965 to 0.984
+  both, with product               0.970   0.964 to 0.985
+Is the handle open?
+  commonest answer                 0.502   0.466 to 0.530
+  sound only                       0.907   0.891 to 0.925
+  picture only                     0.923   0.906 to 0.943
+  both, added                      0.970   0.962 to 0.981
+  both, with product               0.969   0.962 to 0.980
+Is there a fault? Half are
+  commonest answer                 0.496   0.463 to 0.524
+  sound only                       0.501   0.463 to 0.531
+  picture only                     0.501   0.463 to 0.529
+  both, added                      0.518   0.397 to 0.657
+  both, with product               0.862   0.836 to 0.885
+  best any rule could do           0.862   0.832 to 0.886
+Is there a fault? 5% are
+  commonest answer                 0.950   0.935 to 0.962
+  sound only                       0.950   0.935 to 0.962
+  picture only                     0.950   0.935 to 0.962
+  both, added                      0.950   0.935 to 0.962
+  both, with product               0.962   0.949 to 0.976
+  best any rule could do           0.963   0.954 to 0.975
+Water: both, added, minus sound only 0.046   0.030 to 0.057   above zero in 20 of 20
+5% faults, with product: faults    50   38 to 65
+  of them found                    19   9 to 33
+  false alarms                     7   1 to 16
+  the same model, a fault reported from a chance of 20%
+  of them found                    29   22 to 39
+  false alarms                     27   12 to 36
+  right answers                    0.952   0.943 to 0.966
+  the same model, a fault reported from a chance of 10%
+  of them found                    36   24 to 53
+  false alarms                     59   37 to 77
+  right answers                    0.927   0.907 to 0.952
+
+SHUFFLE THE SOUND in the finished models. Question: is the water running?
+sound only
+  real pairs                       0.924   0.916 to 0.941
+  sound shuffled                   0.504   0.483 to 0.540
+  answers changed                  0.498   0.462 to 0.526
+  made pairs that agree            0.907   0.881 to 0.928
+  made pairs that contradict       0.092   0.070 to 0.106
+  share that contradict            0.494   0.451 to 0.517
+  shuffled, same handle state      0.891   0.870 to 0.916
+  answers changed                  0.168   0.142 to 0.202
+picture only
+  real pairs                       0.905   0.883 to 0.925
+  sound shuffled                   0.905   0.883 to 0.925
+  answers changed                  0.000   0.000 to 0.000
+  made pairs that agree            0.905   0.885 to 0.934
+  made pairs that contradict       0.905   0.877 to 0.922
+  share that contradict            0.494   0.451 to 0.517
+  shuffled, same handle state      0.905   0.883 to 0.925
+  answers changed                  0.000   0.000 to 0.000
+both, added
+  real pairs                       0.970   0.965 to 0.984
+  sound shuffled                   0.671   0.629 to 0.719
+  answers changed                  0.326   0.276 to 0.373
+  made pairs that agree            0.954   0.938 to 0.974
+  made pairs that contradict       0.380   0.315 to 0.447
+  share that contradict            0.494   0.451 to 0.517
+  shuffled, same handle state      0.947   0.926 to 0.962
+  answers changed                  0.062   0.044 to 0.083
+both, with product
+  real pairs                       0.970   0.964 to 0.985
+  sound shuffled                   0.673   0.635 to 0.724
+  answers changed                  0.324   0.271 to 0.366
+  made pairs that agree            0.955   0.938 to 0.974
+  made pairs that contradict       0.384   0.313 to 0.455
+  share that contradict            0.494   0.451 to 0.517
+  shuffled, same handle state      0.946   0.926 to 0.962
+  answers changed                  0.062   0.044 to 0.083
+Both, added: drop, any clip        0.300   0.256 to 0.347
+Both, added: drop, same handle     0.023   0.004 to 0.041
+
+AVERAGING: right answers before and after
+Is the water running added         0.970   0.965 to 0.984
+  after averaging                  0.970   0.965 to 0.984
+Is there a fault? Ha added         0.518   0.397 to 0.657
+  after averaging                  0.518   0.397 to 0.657
+Is there a fault? Ha with product  0.862   0.836 to 0.885
+  after averaging                  0.520   0.377 to 0.633
+Half faults, product: sound shuffled 0.500   0.469 to 0.524
+
+QUESTIONS THAT CAN BE GUESSED: share of right answers, 20 draws
+as collected
+  always yes                       0.673   0.640 to 0.692
+  question only                    0.775   0.738 to 0.799
+  picture only                     0.818   0.791 to 0.841
+  question and picture             0.855   0.824 to 0.878
+  picture only minus both          -0.037   -0.065 to -0.012   above zero in 0 of 20
+balanced
+  always yes                       0.502   0.450 to 0.529
+  question only                    0.498   0.455 to 0.524
+  picture only                     0.776   0.755 to 0.810
+  question and picture             0.730   0.694 to 0.763
+  picture only minus both          0.046   0.029 to 0.069   above zero in 20 of 20

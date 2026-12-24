@@ -2576,6 +2576,8 @@ function MultiLabelFoundationContent() {
 
 <section className="lesson-ending lesson-ending--next" data-lesson-ending="next"><H2>{"18. Carry the output contract into a time-to-event question"}</H2>
 
+<Prose>A sound recording is a ready example of several labels at once: a knock can fall while a motor runs. <a href={"/learn/topic/audio-classification-sound-event-detection#4-several-sounds-at-once"}>{"Audio Classification & Sound Event Detection"}</a> builds one yes/no output per kind of sound for every tenth of a second.</Prose>
+
 <Prose>{"Several output slots do not always mean several independent answer questions. The next topic supplies a particularly useful counterexample: follow-up time and whether an event was observed."}</Prose>
 
 <CensoredOutputContractFigure />

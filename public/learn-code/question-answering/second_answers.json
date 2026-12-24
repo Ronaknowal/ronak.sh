@@ -1,0 +1,1968 @@
+{
+ "answerable": [
+  {
+   "question": "Who planned the observatory on Hollin Fell?",
+   "accepted": [
+    "Greta Sandoe",
+    "the astronomer Greta Sandoe"
+   ],
+   "rule": "The Hollin Fell Observatory",
+   "rule_widened": "The Hollin Fell Observatory",
+   "reader": [
+    {
+     "as trained": "Sandoe",
+     "widened": "Greta Sandoe",
+     "by sentence": "Sandoe",
+     "by sentence, widened": "Greta Sandoe",
+     "margin": 15.15392541885376,
+     "sentence margin": 15.343148231506348
+    },
+    {
+     "as trained": "Sandoe",
+     "widened": "Greta Sandoe",
+     "by sentence": "Sandoe",
+     "by sentence, widened": "Greta Sandoe",
+     "margin": 16.24685573577881,
+     "sentence margin": 16.418582916259766
+    },
+    {
+     "as trained": "Sandoe",
+     "widened": "Greta Sandoe",
+     "by sentence": "Sandoe",
+     "by sentence, widened": "Greta Sandoe",
+     "margin": 16.447157859802246,
+     "sentence margin": 17.81190299987793
+    }
+   ]
+  },
+  {
+   "question": "Who made the lens of the Long Eye?",
+   "accepted": [
+    "Abel Torrin",
+    "the lens maker Abel Torrin"
+   ],
+   "rule": "Dunmarch",
+   "rule_widened": "Dunmarch",
+   "reader": [
+    {
+     "as trained": "Sandoe",
+     "widened": "Greta Sandoe",
+     "by sentence": "Torrin",
+     "by sentence, widened": "Abel Torrin",
+     "margin": 10.898700043559074,
+     "sentence margin": 14.283262252807617
+    },
+    {
+     "as trained": "Sandoe",
+     "widened": "Greta Sandoe",
+     "by sentence": "Torrin",
+     "by sentence, widened": "Abel Torrin",
+     "margin": 10.612413763999939,
+     "sentence margin": 14.177323818206787
+    },
+    {
+     "as trained": "Sandoe",
+     "widened": "Greta Sandoe",
+     "by sentence": "Torrin",
+     "by sentence, widened": "Abel Torrin",
+     "margin": 9.617167711257935,
+     "sentence margin": 14.345231056213379
+    }
+   ]
+  },
+  {
+   "question": "Which college owns the dome now?",
+   "accepted": [
+    "Kesterly College"
+   ],
+   "rule": "Since",
+   "rule_widened": "Since",
+   "reader": [
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell Observatory",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 3.673165798187256,
+     "sentence margin": 11.885886788368225
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell Observatory",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 2.7252705693244934,
+     "sentence margin": 12.074820876121521
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell Observatory",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 2.49227511882782,
+     "sentence margin": 13.157005310058594
+    }
+   ]
+  },
+  {
+   "question": "What is the main telescope called?",
+   "accepted": [
+    "the Long Eye"
+   ],
+   "rule": "Long Eye",
+   "rule_widened": "Long Eye",
+   "reader": [
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell Observatory",
+     "by sentence": "Dunmarch",
+     "by sentence, widened": "Dunmarch",
+     "margin": 5.060794413089752,
+     "sentence margin": 5.35021436214447
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell Observatory",
+     "by sentence": "Dunmarch",
+     "by sentence, widened": "Dunmarch",
+     "margin": 7.185501277446747,
+     "sentence margin": 7.021175742149353
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell Observatory",
+     "by sentence": "Long Eye",
+     "by sentence, widened": "Long Eye",
+     "margin": 6.076359272003174,
+     "sentence margin": 6.8031275272369385
+    }
+   ]
+  },
+  {
+   "question": "Who bought Greta Sandoe her first telescope?",
+   "accepted": [
+    "Nils Sandoe",
+    "Her brother, Nils Sandoe",
+    "Her brother"
+   ],
+   "rule": "Nils Sandoe",
+   "rule_widened": "Nils Sandoe",
+   "reader": [
+    {
+     "as trained": "sheep farm near Aldery",
+     "widened": "sheep farm near Aldery",
+     "by sentence": "Nils",
+     "by sentence, widened": "Nils Sandoe",
+     "margin": 0.6372302174568176,
+     "sentence margin": 4.394280016422272
+    },
+    {
+     "as trained": "Aldery",
+     "widened": "Aldery",
+     "by sentence": "brother",
+     "by sentence, widened": "brother",
+     "margin": -0.9648370742797852,
+     "sentence margin": 1.6963576078414917
+    },
+    {
+     "as trained": "Dunmarch",
+     "widened": "Dunmarch",
+     "by sentence": "Nils",
+     "by sentence, widened": "Nils Sandoe",
+     "margin": -1.4839398860931396,
+     "sentence margin": 4.386489629745483
+    }
+   ]
+  },
+  {
+   "question": "Where did Greta Sandoe study?",
+   "accepted": [
+    "Dunmarch"
+   ],
+   "rule": "Aldery",
+   "rule_widened": "Aldery",
+   "reader": [
+    {
+     "as trained": "Dunmarch",
+     "widened": "Dunmarch",
+     "by sentence": "Dunmarch",
+     "by sentence, widened": "Dunmarch",
+     "margin": 9.59167218208313,
+     "sentence margin": 10.69216501712799
+    },
+    {
+     "as trained": "Dunmarch",
+     "widened": "Dunmarch",
+     "by sentence": "Dunmarch",
+     "by sentence, widened": "Dunmarch",
+     "margin": 13.063266277313232,
+     "sentence margin": 13.863782167434692
+    },
+    {
+     "as trained": "Dunmarch",
+     "widened": "Dunmarch",
+     "by sentence": "Dunmarch",
+     "by sentence, widened": "Dunmarch",
+     "margin": 12.158934593200684,
+     "sentence margin": 14.354521751403809
+    }
+   ]
+  },
+  {
+   "question": "Where did Greta Sandoe spend her last years?",
+   "accepted": [
+    "Marrowby"
+   ],
+   "rule": "Aldery",
+   "rule_widened": "Aldery",
+   "reader": [
+    {
+     "as trained": "Dunmarch",
+     "widened": "Dunmarch",
+     "by sentence": "Marrowby",
+     "by sentence, widened": "Marrowby",
+     "margin": 5.0438810884952545,
+     "sentence margin": 3.685789108276367
+    },
+    {
+     "as trained": "Dunmarch",
+     "widened": "Dunmarch",
+     "by sentence": "Marrowby",
+     "by sentence, widened": "Marrowby",
+     "margin": 7.118213057518005,
+     "sentence margin": 5.561701774597168
+    },
+    {
+     "as trained": "Dunmarch",
+     "widened": "Dunmarch",
+     "by sentence": "Marrowby",
+     "by sentence, widened": "Marrowby",
+     "margin": 6.045886278152466,
+     "sentence margin": 7.891862630844116
+    }
+   ]
+  },
+  {
+   "question": "How long did Greta Sandoe teach in the evenings?",
+   "accepted": [
+    "twelve years",
+    "for twelve years"
+   ],
+   "rule": "Aldery",
+   "rule_widened": "Aldery",
+   "reader": [
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly",
+     "margin": 6.647734045982361,
+     "sentence margin": 11.243114948272705
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly",
+     "margin": 8.96145749092102,
+     "sentence margin": 12.6537504196167
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly",
+     "margin": 6.768015384674072,
+     "sentence margin": 11.125555753707886
+    }
+   ]
+  },
+  {
+   "question": "Who drew the plans for the dam?",
+   "accepted": [
+    "Petra Valgrave",
+    "The engineer Petra Valgrave"
+   ],
+   "rule": "Petra Valgrave",
+   "rule_widened": "Petra Valgrave",
+   "reader": [
+    {
+     "as trained": "Valgrave",
+     "widened": "Petra Valgrave",
+     "by sentence": "Valgrave",
+     "by sentence, widened": "Petra Valgrave",
+     "margin": 14.514872550964355,
+     "sentence margin": 13.563207358121872
+    },
+    {
+     "as trained": "Valgrave",
+     "widened": "Petra Valgrave",
+     "by sentence": "Valgrave",
+     "by sentence, widened": "Petra Valgrave",
+     "margin": 13.948631644248962,
+     "sentence margin": 13.70045816898346
+    },
+    {
+     "as trained": "Valgrave",
+     "widened": "Petra Valgrave",
+     "by sentence": "Valgrave",
+     "by sentence, widened": "Petra Valgrave",
+     "margin": 14.108885288238525,
+     "sentence margin": 12.277227640151978
+    }
+   ]
+  },
+  {
+   "question": "Who rescued the bell of the drowned village?",
+   "accepted": [
+    "Tobias Wrenfield",
+    "the ferryman Tobias Wrenfield"
+   ],
+   "rule": "Nether Soame.",
+   "rule_widened": "Nether Soame",
+   "reader": [
+    {
+     "as trained": "Valgrave",
+     "widened": "Petra Valgrave",
+     "by sentence": "Wrenfield",
+     "by sentence, widened": "Tobias Wrenfield",
+     "margin": 6.680160403251648,
+     "sentence margin": 11.335116624832153
+    },
+    {
+     "as trained": "Wrenfield",
+     "widened": "Tobias Wrenfield",
+     "by sentence": "Wrenfield",
+     "by sentence, widened": "Tobias Wrenfield",
+     "margin": 3.353513479232788,
+     "sentence margin": 12.288675367832184
+    },
+    {
+     "as trained": "Wrenfield",
+     "widened": "Tobias Wrenfield",
+     "by sentence": "Wrenfield",
+     "by sentence, widened": "Tobias Wrenfield",
+     "margin": 4.296069502830505,
+     "sentence margin": 11.973228693008423
+    }
+   ]
+  },
+  {
+   "question": "Which village lies under the lake?",
+   "accepted": [
+    "Nether Soame"
+   ],
+   "rule": "Nether Soame.",
+   "rule_widened": "Nether Soame",
+   "reader": [
+    {
+     "as trained": "Soame",
+     "widened": "Nether Soame",
+     "by sentence": "Nether",
+     "by sentence, widened": "Nether Soame",
+     "margin": 3.5456621646881104,
+     "sentence margin": 11.062059760093689
+    },
+    {
+     "as trained": "Soame",
+     "widened": "Nether Soame",
+     "by sentence": "Nether",
+     "by sentence, widened": "Nether Soame",
+     "margin": 4.907724976539612,
+     "sentence margin": 13.276322364807129
+    },
+    {
+     "as trained": "Soame",
+     "widened": "Nether Soame",
+     "by sentence": "Soame",
+     "by sentence, widened": "Nether Soame",
+     "margin": 3.574200987815857,
+     "sentence margin": 11.113340616226196
+    }
+   ]
+  },
+  {
+   "question": "Which company poured the concrete for the dam?",
+   "accepted": [
+    "the Carrick Company"
+   ],
+   "rule": "Petra Valgrave",
+   "rule_widened": "Petra Valgrave",
+   "reader": [
+    {
+     "as trained": "Ouldon",
+     "widened": "The Ouldon Dam",
+     "by sentence": "Carrick",
+     "by sentence, widened": "Carrick Company",
+     "margin": 10.067039370536804,
+     "sentence margin": 10.984699010848999
+    },
+    {
+     "as trained": "Ouldon",
+     "widened": "The Ouldon Dam",
+     "by sentence": "Carrick",
+     "by sentence, widened": "Carrick Company",
+     "margin": 10.95443868637085,
+     "sentence margin": 11.564557790756226
+    },
+    {
+     "as trained": "Carrick",
+     "widened": "Carrick Company",
+     "by sentence": "Carrick",
+     "by sentence, widened": "Carrick Company",
+     "margin": 10.957130193710327,
+     "sentence margin": 11.844645261764526
+    }
+   ]
+  },
+  {
+   "question": "Where does the church bell hang now?",
+   "accepted": [
+    "Aldery"
+   ],
+   "rule": "Tobias Wrenfield",
+   "rule_widened": "Tobias Wrenfield",
+   "reader": [
+    {
+     "as trained": "Ouldon Dam",
+     "widened": "The Ouldon Dam",
+     "by sentence": "Aldery",
+     "by sentence, widened": "Aldery",
+     "margin": 5.319908380508423,
+     "sentence margin": 9.93071323633194
+    },
+    {
+     "as trained": "Aldery",
+     "widened": "Aldery",
+     "by sentence": "Aldery",
+     "by sentence, widened": "Aldery",
+     "margin": 8.172175884246826,
+     "sentence margin": 12.979900360107422
+    },
+    {
+     "as trained": "Aldery",
+     "widened": "Aldery",
+     "by sentence": "Aldery",
+     "by sentence, widened": "Aldery",
+     "margin": 9.035632133483887,
+     "sentence margin": 14.701210260391235
+    }
+   ]
+  },
+  {
+   "question": "Who ran the brickyard at the beginning?",
+   "accepted": [
+    "Leonora Carrick"
+   ],
+   "rule": "The Carrick Company",
+   "rule_widened": "The Carrick Company",
+   "reader": [
+    {
+     "as trained": "Carrick",
+     "widened": "Leonora Carrick",
+     "by sentence": "Carrick",
+     "by sentence, widened": "Leonora Carrick",
+     "margin": 14.266151130199432,
+     "sentence margin": 15.420636057853699
+    },
+    {
+     "as trained": "Carrick",
+     "widened": "Leonora Carrick",
+     "by sentence": "Carrick",
+     "by sentence, widened": "Leonora Carrick",
+     "margin": 14.783626437187195,
+     "sentence margin": 16.618719220161438
+    },
+    {
+     "as trained": "Carrick",
+     "widened": "Leonora Carrick",
+     "by sentence": "Carrick",
+     "by sentence, widened": "Leonora Carrick",
+     "margin": 13.53666877746582,
+     "sentence margin": 16.69180393218994
+    }
+   ]
+  },
+  {
+   "question": "Which firm bought the Carrick Company?",
+   "accepted": [
+    "Harrow Works"
+   ],
+   "rule": "Leonora Carrick",
+   "rule_widened": "Leonora Carrick",
+   "reader": [
+    {
+     "as trained": "kilns",
+     "widened": "kilns",
+     "by sentence": "kilns",
+     "by sentence, widened": "kilns",
+     "margin": 1.038516640663147,
+     "sentence margin": 1.9181480407714844
+    },
+    {
+     "as trained": "kilns",
+     "widened": "kilns",
+     "by sentence": "kilns",
+     "by sentence, widened": "kilns",
+     "margin": 1.571694791316986,
+     "sentence margin": -0.10623788833618164
+    },
+    {
+     "as trained": "kilns",
+     "widened": "kilns",
+     "by sentence": "kilns",
+     "by sentence, widened": "kilns",
+     "margin": 0.12635278701782227,
+     "sentence margin": -0.9745573997497559
+    }
+   ]
+  },
+  {
+   "question": "Where did the Carrick Company move to?",
+   "accepted": [
+    "Kesterly"
+   ],
+   "rule": "Leonora Carrick",
+   "rule_widened": "Leonora Carrick",
+   "reader": [
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly",
+     "margin": 8.70167726278305,
+     "sentence margin": 4.665874481201172
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly",
+     "margin": 11.446608424186707,
+     "sentence margin": 5.335401773452759
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly",
+     "margin": 11.121356010437012,
+     "sentence margin": 8.781745672225952
+    }
+   ]
+  },
+  {
+   "question": "Who decorated the hotel's dining room?",
+   "accepted": [
+    "Mirela Stroud",
+    "The painter Mirela Stroud"
+   ],
+   "rule": "Mirela Stroud",
+   "rule_widened": "Mirela Stroud",
+   "reader": [
+    {
+     "as trained": "Stroud",
+     "widened": "Mirela Stroud",
+     "by sentence": "Stroud",
+     "by sentence, widened": "Mirela Stroud",
+     "margin": 13.314972519874573,
+     "sentence margin": 15.241188377141953
+    },
+    {
+     "as trained": "Stroud",
+     "widened": "Mirela Stroud",
+     "by sentence": "Stroud",
+     "by sentence, widened": "Mirela Stroud",
+     "margin": 13.61931025981903,
+     "sentence margin": 16.37713199853897
+    },
+    {
+     "as trained": "Stroud",
+     "widened": "Mirela Stroud",
+     "by sentence": "Stroud",
+     "by sentence, widened": "Mirela Stroud",
+     "margin": 15.390507936477661,
+     "sentence margin": 16.965801239013672
+    }
+   ]
+  },
+  {
+   "question": "Which banker had the Hotel Meridian built?",
+   "accepted": [
+    "Oskar Lindqvale",
+    "the banker Oskar Lindqvale"
+   ],
+   "rule": "Oskar Lindqvale.",
+   "rule_widened": "Oskar Lindqvale",
+   "reader": [
+    {
+     "as trained": "Lindqvale",
+     "widened": "Oskar Lindqvale",
+     "by sentence": "Lindqvale",
+     "by sentence, widened": "Oskar Lindqvale",
+     "margin": 8.03955340385437,
+     "sentence margin": 11.27694857120514
+    },
+    {
+     "as trained": "Lindqvale",
+     "widened": "Oskar Lindqvale",
+     "by sentence": "Lindqvale",
+     "by sentence, widened": "Oskar Lindqvale",
+     "margin": 10.93812894821167,
+     "sentence margin": 14.38566255569458
+    },
+    {
+     "as trained": "Stroud",
+     "widened": "Mirela Stroud",
+     "by sentence": "Lindqvale",
+     "by sentence, widened": "Oskar Lindqvale",
+     "margin": 9.697182655334473,
+     "sentence margin": 13.846280574798584
+    }
+   ]
+  },
+  {
+   "question": "How many rooms did the hotel have?",
+   "accepted": [
+    "64",
+    "64 rooms"
+   ],
+   "rule": "The Hotel Meridian",
+   "rule_widened": "The Hotel Meridian",
+   "reader": [
+    {
+     "as trained": "Meridian",
+     "widened": "The Hotel Meridian",
+     "by sentence": "Meridian",
+     "by sentence, widened": "The Hotel Meridian",
+     "margin": 6.747105598449707,
+     "sentence margin": 2.2895593643188477
+    },
+    {
+     "as trained": "Meridian",
+     "widened": "The Hotel Meridian",
+     "by sentence": "Meridian",
+     "by sentence, widened": "The Hotel Meridian",
+     "margin": 7.242817163467407,
+     "sentence margin": 1.9719891548156738
+    },
+    {
+     "as trained": "Meridian",
+     "widened": "The Hotel Meridian",
+     "by sentence": "Meridian",
+     "by sentence, widened": "The Hotel Meridian",
+     "margin": 8.166069269180298,
+     "sentence margin": 2.6552720069885254
+    }
+   ]
+  },
+  {
+   "question": "Who led the rescue in 2009?",
+   "accepted": [
+    "Sabine Orrock"
+   ],
+   "rule": "Heron",
+   "rule_widened": "Heron",
+   "reader": [
+    {
+     "as trained": "Pellerin",
+     "widened": "Jonas Pellerin",
+     "by sentence": "Orrock",
+     "by sentence, widened": "Sabine Orrock",
+     "margin": 7.788944959640503,
+     "sentence margin": 12.352160200476646
+    },
+    {
+     "as trained": "Orrock",
+     "widened": "Sabine Orrock",
+     "by sentence": "Orrock",
+     "by sentence, widened": "Sabine Orrock",
+     "margin": 7.994766533374786,
+     "sentence margin": 13.524722158908844
+    },
+    {
+     "as trained": "Pellerin",
+     "widened": "Jonas Pellerin",
+     "by sentence": "Orrock",
+     "by sentence, widened": "Sabine Orrock",
+     "margin": 8.765069365501404,
+     "sentence margin": 11.3596031665802
+    }
+   ]
+  },
+  {
+   "question": "Which cabin got stuck in the storm?",
+   "accepted": [
+    "Heron",
+    "the Heron"
+   ],
+   "rule": "Heron",
+   "rule_widened": "Heron",
+   "reader": [
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell",
+     "by sentence": "Heron",
+     "by sentence, widened": "Heron",
+     "margin": 4.8262879550457,
+     "sentence margin": 2.176631450653076
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell",
+     "by sentence": "Hollin",
+     "by sentence, widened": "The Hollin Fell",
+     "margin": 8.280094265937805,
+     "sentence margin": 4.959826231002808
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell",
+     "by sentence": "Heron",
+     "by sentence, widened": "Heron",
+     "margin": 3.809577524662018,
+     "sentence margin": 3.483995199203491
+    }
+   ]
+  },
+  {
+   "question": "Which mechanic takes care of the cabins?",
+   "accepted": [
+    "Jonas Pellerin",
+    "The mechanic Jonas Pellerin"
+   ],
+   "rule": "Swift",
+   "rule_widened": "Swift",
+   "reader": [
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell",
+     "by sentence": "Pellerin",
+     "by sentence, widened": "Jonas Pellerin",
+     "margin": 6.138399094343185,
+     "sentence margin": 3.721774101257324
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell",
+     "by sentence": "Pellerin",
+     "by sentence, widened": "Jonas Pellerin",
+     "margin": 9.236848831176758,
+     "sentence margin": 4.6885130405426025
+    },
+    {
+     "as trained": "Pellerin",
+     "widened": "Jonas Pellerin",
+     "by sentence": "Pellerin",
+     "by sentence, widened": "Jonas Pellerin",
+     "margin": 9.09430480003357,
+     "sentence margin": 6.904798984527588
+    }
+   ]
+  },
+  {
+   "question": "Who printed the first Kesterly Courier?",
+   "accepted": [
+    "Ambrose Fennick",
+    "the schoolteacher Ambrose Fennick"
+   ],
+   "rule": "Ambrose Fennick.",
+   "rule_widened": "Ambrose Fennick",
+   "reader": [
+    {
+     "as trained": "Fennick",
+     "widened": "Ambrose Fennick",
+     "by sentence": "Fennick",
+     "by sentence, widened": "Ambrose Fennick",
+     "margin": 14.195246934890747,
+     "sentence margin": 14.400476217269897
+    },
+    {
+     "as trained": "Fennick",
+     "widened": "Ambrose Fennick",
+     "by sentence": "Fennick",
+     "by sentence, widened": "Ambrose Fennick",
+     "margin": 15.242605686187744,
+     "sentence margin": 16.108654260635376
+    },
+    {
+     "as trained": "Fennick",
+     "widened": "Ambrose Fennick",
+     "by sentence": "Fennick",
+     "by sentence, widened": "Ambrose Fennick",
+     "margin": 17.175174236297607,
+     "sentence margin": 18.034510612487793
+    }
+   ]
+  },
+  {
+   "question": "Where was the paper's office before the flood?",
+   "accepted": [
+    "Tanner Street"
+   ],
+   "rule": "Tanner Street",
+   "rule_widened": "Tanner Street",
+   "reader": [
+    {
+     "as trained": "Kesterly",
+     "widened": "The Kesterly Courier",
+     "by sentence": "Tanner Street",
+     "by sentence, widened": "Tanner Street",
+     "margin": 9.666405022144318,
+     "sentence margin": 4.798110663890839
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "The Kesterly Courier",
+     "by sentence": "Tanner",
+     "by sentence, widened": "Tanner Street",
+     "margin": 9.737079352140427,
+     "sentence margin": 6.246460825204849
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Tanner",
+     "by sentence, widened": "Tanner Street",
+     "margin": 9.010840892791748,
+     "sentence margin": 4.785196304321289
+    }
+   ]
+  },
+  {
+   "question": "Who conducts the Miners' Choir today?",
+   "accepted": [
+    "Ilse Marchetti"
+   ],
+   "rule": "Emrys Dallow",
+   "rule_widened": "Emrys Dallow",
+   "reader": [
+    {
+     "as trained": "Dallow",
+     "widened": "Emrys Dallow",
+     "by sentence": "Dallow",
+     "by sentence, widened": "Emrys Dallow",
+     "margin": 9.467920362949371,
+     "sentence margin": 12.903880953788757
+    },
+    {
+     "as trained": "Dallow",
+     "widened": "Emrys Dallow",
+     "by sentence": "Dallow",
+     "by sentence, widened": "Emrys Dallow",
+     "margin": 7.82949423789978,
+     "sentence margin": 10.829355657100677
+    },
+    {
+     "as trained": "Dallow",
+     "widened": "Emrys Dallow",
+     "by sentence": "Dallow",
+     "by sentence, widened": "Emrys Dallow",
+     "margin": 8.907303810119629,
+     "sentence margin": 12.098320722579956
+    }
+   ]
+  },
+  {
+   "question": "Which medal did the choir win?",
+   "accepted": [
+    "the Dunmarch Medal"
+   ],
+   "rule": "The Miners' Choir",
+   "rule_widened": "The Miners' Choir",
+   "reader": [
+    {
+     "as trained": "Miners",
+     "widened": "The Miners' Choir",
+     "by sentence": "Dunmarch",
+     "by sentence, widened": "Dunmarch Medal",
+     "margin": 7.427074551582336,
+     "sentence margin": 7.1725292801856995
+    },
+    {
+     "as trained": "Miners",
+     "widened": "The Miners' Choir",
+     "by sentence": "Dunmarch",
+     "by sentence, widened": "Dunmarch Medal",
+     "margin": 8.960824012756348,
+     "sentence margin": 9.394775718450546
+    },
+    {
+     "as trained": "Dunmarch",
+     "widened": "Dunmarch Medal",
+     "by sentence": "Dunmarch",
+     "by sentence, widened": "Dunmarch Medal",
+     "margin": 6.914151668548584,
+     "sentence margin": 10.2805415391922
+    }
+   ]
+  },
+  {
+   "question": "Where did the singers meet after the mine closed?",
+   "accepted": [
+    "the chapel at Soame Cross",
+    "Soame Cross",
+    "the chapel"
+   ],
+   "rule": "Soame Cross.",
+   "rule_widened": "Soame Cross",
+   "reader": [
+    {
+     "as trained": "Blackwater",
+     "widened": "Blackwater Mine",
+     "by sentence": "Soame Cross",
+     "by sentence, widened": "Soame Cross",
+     "margin": 6.267898797988892,
+     "sentence margin": 9.50729489326477
+    },
+    {
+     "as trained": "Blackwater",
+     "widened": "Blackwater Mine",
+     "by sentence": "Soame Cross",
+     "by sentence, widened": "Soame Cross",
+     "margin": 6.873822212219238,
+     "sentence margin": 11.489217758178711
+    },
+    {
+     "as trained": "Blackwater",
+     "widened": "Blackwater Mine",
+     "by sentence": "Soame Cross",
+     "by sentence, widened": "Soame Cross",
+     "margin": 7.452331066131592,
+     "sentence margin": 13.143829822540283
+    }
+   ]
+  },
+  {
+   "question": "Who found lead at Blackwater?",
+   "accepted": [
+    "Noah Garrick",
+    "the shepherd Noah Garrick"
+   ],
+   "rule": "Noah Garrick.",
+   "rule_widened": "Noah Garrick",
+   "reader": [
+    {
+     "as trained": "Garrick",
+     "widened": "Noah Garrick",
+     "by sentence": "Garrick",
+     "by sentence, widened": "Noah Garrick",
+     "margin": 10.419380903244019,
+     "sentence margin": 13.221940755844116
+    },
+    {
+     "as trained": "Garrick",
+     "widened": "Noah Garrick",
+     "by sentence": "Garrick",
+     "by sentence, widened": "Noah Garrick",
+     "margin": 13.384430408477783,
+     "sentence margin": 15.264789342880249
+    },
+    {
+     "as trained": "Garrick",
+     "widened": "Noah Garrick",
+     "by sentence": "Garrick",
+     "by sentence, widened": "Noah Garrick",
+     "margin": 15.478837966918945,
+     "sentence margin": 18.14764928817749
+    }
+   ]
+  },
+  {
+   "question": "Which manager died in the collapse?",
+   "accepted": [
+    "Silvan Reed",
+    "the manager, Silvan Reed"
+   ],
+   "rule": "Silvan Reed.",
+   "rule_widened": "Silvan Reed",
+   "reader": [
+    {
+     "as trained": "Reed",
+     "widened": "Silvan Reed",
+     "by sentence": "Reed",
+     "by sentence, widened": "Silvan Reed",
+     "margin": 4.9732019901275635,
+     "sentence margin": 10.407939195632935
+    },
+    {
+     "as trained": "Reed",
+     "widened": "Silvan Reed",
+     "by sentence": "Silvan Reed",
+     "by sentence, widened": "Silvan Reed",
+     "margin": 3.9019155502319336,
+     "sentence margin": 7.561782360076904
+    },
+    {
+     "as trained": "Reed",
+     "widened": "Silvan Reed",
+     "by sentence": "Reed",
+     "by sentence, widened": "Silvan Reed",
+     "margin": 6.380905389785767,
+     "sentence margin": 12.487495422363281
+    }
+   ]
+  },
+  {
+   "question": "Where did the mine send its ore?",
+   "accepted": [
+    "Marrowby"
+   ],
+   "rule": "Marrowby",
+   "rule_widened": "Marrowby",
+   "reader": [
+    {
+     "as trained": "Blackwater",
+     "widened": "Blackwater",
+     "by sentence": "Marrowby",
+     "by sentence, widened": "Marrowby",
+     "margin": 8.554618239402771,
+     "sentence margin": 11.260060787200928
+    },
+    {
+     "as trained": "Blackwater",
+     "widened": "Blackwater",
+     "by sentence": "Marrowby",
+     "by sentence, widened": "Marrowby",
+     "margin": 9.563642978668213,
+     "sentence margin": 13.94172978401184
+    },
+    {
+     "as trained": "Blackwater",
+     "widened": "Blackwater",
+     "by sentence": "Marrowby",
+     "by sentence, widened": "Marrowby",
+     "margin": 9.970895290374756,
+     "sentence margin": 15.549302101135254
+    }
+   ]
+  },
+  {
+   "question": "How many people worked at the mine at its height?",
+   "accepted": [
+    "300",
+    "300 people"
+   ],
+   "rule": "Marrowby",
+   "rule_widened": "Marrowby",
+   "reader": [
+    {
+     "as trained": "Lead",
+     "widened": "Lead",
+     "by sentence": "Marrowby",
+     "by sentence, widened": "Marrowby",
+     "margin": 5.749452114105225,
+     "sentence margin": 6.454998016357422
+    },
+    {
+     "as trained": "Lead",
+     "widened": "Lead",
+     "by sentence": "mule",
+     "by sentence, widened": "mule",
+     "margin": 6.189373731613159,
+     "sentence margin": 6.571005344390869
+    },
+    {
+     "as trained": "Blackwater",
+     "widened": "Blackwater",
+     "by sentence": "Marrowby",
+     "by sentence, widened": "Marrowby",
+     "margin": 4.8705748319625854,
+     "sentence margin": 7.720037460327148
+    }
+   ]
+  },
+  {
+   "question": "Which building did the college buy for music lessons?",
+   "accepted": [
+    "Fennick House"
+   ],
+   "rule": "Fennick House",
+   "rule_widened": "Fennick House",
+   "reader": [
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Fennick",
+     "by sentence, widened": "Fennick House",
+     "margin": 12.347554504871368,
+     "sentence margin": 12.824528217315674
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Fennick",
+     "by sentence, widened": "Fennick House",
+     "margin": 11.656904935836792,
+     "sentence margin": 12.791878700256348
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Fennick",
+     "by sentence, widened": "Fennick House",
+     "margin": 11.182511329650879,
+     "sentence margin": 14.435370445251465
+    }
+   ]
+  },
+  {
+   "question": "What was the college building before it opened?",
+   "accepted": [
+    "a former wool mill",
+    "wool mill"
+   ],
+   "rule": "Kesterly College",
+   "rule_widened": "Kesterly College",
+   "reader": [
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 9.909533113241196,
+     "sentence margin": 12.32913239300251
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 9.971015930175781,
+     "sentence margin": 11.707577764987946
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 10.352524042129517,
+     "sentence margin": 11.994050174951553
+    }
+   ]
+  },
+  {
+   "question": "When did Kesterly College open?",
+   "accepted": [
+    "1903"
+   ],
+   "rule": "",
+   "rule_widened": "",
+   "reader": [
+    {
+     "as trained": "1903",
+     "widened": "1903",
+     "by sentence": "1903",
+     "by sentence, widened": "1903",
+     "margin": 1.794145941734314,
+     "sentence margin": 3.1266430616378784
+    },
+    {
+     "as trained": "1903",
+     "widened": "1903",
+     "by sentence": "1903",
+     "by sentence, widened": "1903",
+     "margin": 4.113952159881592,
+     "sentence margin": 5.8356523513793945
+    },
+    {
+     "as trained": "1903",
+     "widened": "1903",
+     "by sentence": "1903",
+     "by sentence, widened": "1903",
+     "margin": 3.277132987976074,
+     "sentence margin": 5.71647185087204
+    }
+   ]
+  },
+  {
+   "question": "Who replanted the pear trees after the frost?",
+   "accepted": [
+    "Edda Ambler",
+    "the gardener Edda Ambler"
+   ],
+   "rule": "Edda Ambler",
+   "rule_widened": "Edda Ambler",
+   "reader": [
+    {
+     "as trained": "Ambler",
+     "widened": "Edda Ambler",
+     "by sentence": "Ambler",
+     "by sentence, widened": "Edda Ambler",
+     "margin": 14.864684045314789,
+     "sentence margin": 14.906933631747961
+    },
+    {
+     "as trained": "Ambler",
+     "widened": "Edda Ambler",
+     "by sentence": "Ambler",
+     "by sentence, widened": "Edda Ambler",
+     "margin": 16.36926031112671,
+     "sentence margin": 16.236531376838684
+    },
+    {
+     "as trained": "Ambler",
+     "widened": "Edda Ambler",
+     "by sentence": "Ambler",
+     "by sentence, widened": "Edda Ambler",
+     "margin": 15.229335308074951,
+     "sentence margin": 14.93428087234497
+    }
+   ]
+  },
+  {
+   "question": "What did Casimir Holt name his new pear?",
+   "accepted": [
+    "Winter Lantern"
+   ],
+   "rule": "The Aldery Orchard",
+   "rule_widened": "The Aldery Orchard",
+   "reader": [
+    {
+     "as trained": "Aldery",
+     "widened": "The Aldery Orchard",
+     "by sentence": "Aldery",
+     "by sentence, widened": "The Aldery Orchard",
+     "margin": 9.162555932998657,
+     "sentence margin": 8.435084104537964
+    },
+    {
+     "as trained": "Aldery",
+     "widened": "The Aldery Orchard",
+     "by sentence": "Winter Lantern",
+     "by sentence, widened": "Winter Lantern",
+     "margin": 8.890404462814331,
+     "sentence margin": 8.844414703547955
+    },
+    {
+     "as trained": "Aldery",
+     "widened": "The Aldery Orchard",
+     "by sentence": "Winter Lantern",
+     "by sentence, widened": "Winter Lantern",
+     "margin": 7.671163082122803,
+     "sentence margin": 7.267691016197205
+    }
+   ]
+  },
+  {
+   "question": "Which runner has won the race five times?",
+   "accepted": [
+    "Femi Adair",
+    "The runner Femi Adair"
+   ],
+   "rule": "Femi Adair",
+   "rule_widened": "Femi Adair",
+   "reader": [
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Adair",
+     "by sentence, widened": "Femi Adair",
+     "margin": 7.736780405044556,
+     "sentence margin": 11.738474011421204
+    },
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Adair",
+     "by sentence, widened": "Femi Adair",
+     "margin": 10.168620109558105,
+     "sentence margin": 12.147644758224487
+    },
+    {
+     "as trained": "Adair",
+     "widened": "Femi Adair",
+     "by sentence": "Adair",
+     "by sentence, widened": "Femi Adair",
+     "margin": 9.625920295715332,
+     "sentence margin": 16.97626495361328
+    }
+   ]
+  },
+  {
+   "question": "Which jeweller made the winners' cup?",
+   "accepted": [
+    "Lotte Brennick",
+    "the jeweller Lotte Brennick"
+   ],
+   "rule": "Silver Heron",
+   "rule_widened": "Silver Heron",
+   "reader": [
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Heron",
+     "by sentence, widened": "Silver Heron",
+     "margin": 5.504759907722473,
+     "sentence margin": 8.92031466960907
+    },
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Heron",
+     "by sentence, widened": "Silver Heron",
+     "margin": 6.752461194992065,
+     "sentence margin": 10.134840488433838
+    },
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Brennick",
+     "by sentence, widened": "Lotte Brennick",
+     "margin": 5.396941661834717,
+     "sentence margin": 12.240696430206299
+    }
+   ]
+  },
+  {
+   "question": "Where does the race start now?",
+   "accepted": [
+    "Soame Cross"
+   ],
+   "rule": "The Three Lakes Race",
+   "rule_widened": "The Three Lakes Race",
+   "reader": [
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Lakes",
+     "by sentence, widened": "The Three Lakes Race",
+     "margin": 7.53111258149147,
+     "sentence margin": 7.890285015106201
+    },
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Lakes",
+     "by sentence, widened": "The Three Lakes Race",
+     "margin": 10.127810925245285,
+     "sentence margin": 9.825478076934814
+    },
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Lakes",
+     "by sentence, widened": "The Three Lakes Race",
+     "margin": 8.5006183385849,
+     "sentence margin": 9.471557229757309
+    }
+   ]
+  },
+  {
+   "question": "What do the winners receive?",
+   "accepted": [
+    "the Silver Heron"
+   ],
+   "rule": "Silver Heron",
+   "rule_widened": "Silver Heron",
+   "reader": [
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Silver Heron",
+     "by sentence, widened": "Silver Heron",
+     "margin": 4.43322217464447,
+     "sentence margin": 6.93058443069458
+    },
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Silver Heron",
+     "by sentence, widened": "Silver Heron",
+     "margin": 7.027703523635864,
+     "sentence margin": 8.519497394561768
+    },
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Silver Heron",
+     "by sentence, widened": "Silver Heron",
+     "margin": 6.327475309371948,
+     "sentence margin": 11.281302452087402
+    }
+   ]
+  }
+ ],
+ "unanswerable": [
+  {
+   "question": "Who cleaned the lens of the Long Eye?",
+   "reader": [
+    {
+     "as trained": "Sandoe",
+     "widened": "Greta Sandoe",
+     "by sentence": "Torrin",
+     "by sentence, widened": "Abel Torrin",
+     "margin": 8.253369569778442,
+     "sentence margin": 11.937451958656311
+    },
+    {
+     "as trained": "Sandoe",
+     "widened": "Greta Sandoe",
+     "by sentence": "Torrin",
+     "by sentence, widened": "Abel Torrin",
+     "margin": 7.139119029045105,
+     "sentence margin": 11.991438508033752
+    },
+    {
+     "as trained": "Sandoe",
+     "widened": "Greta Sandoe",
+     "by sentence": "Torrin",
+     "by sentence, widened": "Abel Torrin",
+     "margin": 5.753124475479126,
+     "sentence margin": 11.010266780853271
+    }
+   ]
+  },
+  {
+   "question": "Which comet is named after Greta Sandoe?",
+   "reader": [
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell Observatory",
+     "by sentence": "Hollin",
+     "by sentence, widened": "The Hollin Fell Observatory",
+     "margin": 5.451337426900864,
+     "sentence margin": 4.341390371322632
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell Observatory",
+     "by sentence": "Hollin",
+     "by sentence, widened": "The Hollin Fell Observatory",
+     "margin": 4.13077700138092,
+     "sentence margin": 2.6441627740859985
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell Observatory",
+     "by sentence": "Hollin",
+     "by sentence, widened": "The Hollin Fell Observatory",
+     "margin": 3.8628213703632355,
+     "sentence margin": 2.5239133834838867
+    }
+   ]
+  },
+  {
+   "question": "Who paid for the Ouldon Dam?",
+   "reader": [
+    {
+     "as trained": "Valgrave",
+     "widened": "Petra Valgrave",
+     "by sentence": "Valgrave drew the plans, and the Carrick",
+     "by sentence, widened": "Valgrave drew the plans, and the Carrick",
+     "margin": 7.982608124613762,
+     "sentence margin": -2.8816776275634766
+    },
+    {
+     "as trained": "Valgrave drew the plans, and the Carrick",
+     "widened": "Valgrave drew the plans, and the Carrick",
+     "by sentence": "Valgrave drew the plans, and the Carrick",
+     "by sentence, widened": "Valgrave drew the plans, and the Carrick",
+     "margin": 6.4256481528282166,
+     "sentence margin": -3.961542010307312
+    },
+    {
+     "as trained": "Valgrave",
+     "widened": "Petra Valgrave",
+     "by sentence": "Valgrave",
+     "by sentence, widened": "Petra Valgrave",
+     "margin": 7.5315101146698,
+     "sentence margin": -3.8104772567749023
+    }
+   ]
+  },
+  {
+   "question": "What is the lake behind the Ouldon Dam called?",
+   "reader": [
+    {
+     "as trained": "Soame",
+     "widened": "Nether Soame",
+     "by sentence": "Soame",
+     "by sentence, widened": "Nether Soame",
+     "margin": 3.028591275215149,
+     "sentence margin": 1.7832252979278564
+    },
+    {
+     "as trained": "Soame",
+     "widened": "Nether Soame",
+     "by sentence": "Soame",
+     "by sentence, widened": "Nether Soame",
+     "margin": 3.6996699571609497,
+     "sentence margin": 2.3243002891540527
+    },
+    {
+     "as trained": "Soame",
+     "widened": "Nether Soame",
+     "by sentence": "Soame",
+     "by sentence, widened": "Nether Soame",
+     "margin": 5.203910827636719,
+     "sentence margin": 4.921902656555176
+    }
+   ]
+  },
+  {
+   "question": "Which railway came to Kesterly?",
+   "reader": [
+    {
+     "as trained": "Carrick",
+     "widened": "The Carrick Company",
+     "by sentence": "Aldery",
+     "by sentence, widened": "Aldery",
+     "margin": 11.124417126178741,
+     "sentence margin": 7.653564095497131
+    },
+    {
+     "as trained": "Carrick",
+     "widened": "The Carrick Company",
+     "by sentence": "Aldery",
+     "by sentence, widened": "Aldery",
+     "margin": 10.327507972717285,
+     "sentence margin": 5.932820796966553
+    },
+    {
+     "as trained": "Carrick",
+     "widened": "The Carrick Company",
+     "by sentence": "Aldery",
+     "by sentence, widened": "Aldery",
+     "margin": 11.110559940338135,
+     "sentence margin": 7.212279796600342
+    }
+   ]
+  },
+  {
+   "question": "How many bricks did the yard make in a year?",
+   "reader": [
+    {
+     "as trained": "Carrick",
+     "widened": "The Carrick Company",
+     "by sentence": "Carrick",
+     "by sentence, widened": "The Carrick Company",
+     "margin": -0.012823104858398438,
+     "sentence margin": 1.4765081405639648
+    },
+    {
+     "as trained": "Carrick",
+     "widened": "The Carrick Company",
+     "by sentence": "Carrick",
+     "by sentence, widened": "The Carrick Company",
+     "margin": -0.7624111175537109,
+     "sentence margin": 0.5699291229248047
+    },
+    {
+     "as trained": "Carrick",
+     "widened": "The Carrick Company",
+     "by sentence": "Carrick",
+     "by sentence, widened": "The Carrick Company",
+     "margin": -2.775789260864258,
+     "sentence margin": 0.3607826232910156
+    }
+   ]
+  },
+  {
+   "question": "Who ran the hotel's kitchen?",
+   "reader": [
+    {
+     "as trained": "Stroud",
+     "widened": "Mirela Stroud",
+     "by sentence": "Stroud",
+     "by sentence, widened": "Mirela Stroud",
+     "margin": 5.0653886795043945,
+     "sentence margin": 5.955167770385742
+    },
+    {
+     "as trained": "Stroud",
+     "widened": "Mirela Stroud",
+     "by sentence": "Stroud",
+     "by sentence, widened": "Mirela Stroud",
+     "margin": 4.687497615814209,
+     "sentence margin": 7.0827813148498535
+    },
+    {
+     "as trained": "Stroud",
+     "widened": "Mirela Stroud",
+     "by sentence": "Stroud",
+     "by sentence, widened": "Mirela Stroud",
+     "margin": 5.907299757003784,
+     "sentence margin": 6.849344730377197
+    }
+   ]
+  },
+  {
+   "question": "Where was Oskar Lindqvale born?",
+   "reader": [
+    {
+     "as trained": "Meridian",
+     "widened": "The Hotel Meridian",
+     "by sentence": "Meridian",
+     "by sentence, widened": "The Hotel Meridian",
+     "margin": 2.1205027103424072,
+     "sentence margin": 3.81752473115921
+    },
+    {
+     "as trained": "Meridian",
+     "widened": "The Hotel Meridian",
+     "by sentence": "Meridian",
+     "by sentence, widened": "The Hotel Meridian",
+     "margin": -1.687654733657837,
+     "sentence margin": 0.054149746894836426
+    },
+    {
+     "as trained": "Meridian",
+     "widened": "The Hotel Meridian",
+     "by sentence": "Meridian",
+     "by sentence, widened": "The Hotel Meridian",
+     "margin": 4.928619384765625,
+     "sentence margin": 6.419807195663452
+    }
+   ]
+  },
+  {
+   "question": "Who designed the Hollin Fell cable car?",
+   "reader": [
+    {
+     "as trained": "Pellerin",
+     "widened": "Jonas Pellerin",
+     "by sentence": "Pellerin",
+     "by sentence, widened": "Jonas Pellerin",
+     "margin": 9.131151378154755,
+     "sentence margin": 3.4184722900390625
+    },
+    {
+     "as trained": "Pellerin",
+     "widened": "Jonas Pellerin",
+     "by sentence": "Pellerin",
+     "by sentence, widened": "Jonas Pellerin",
+     "margin": 7.091715335845947,
+     "sentence margin": 2.199763774871826
+    },
+    {
+     "as trained": "Pellerin",
+     "widened": "Jonas Pellerin",
+     "by sentence": "Pellerin",
+     "by sentence, widened": "Jonas Pellerin",
+     "margin": 11.306248903274536,
+     "sentence margin": 4.063551425933838
+    }
+   ]
+  },
+  {
+   "question": "Where was Sabine Orrock trained?",
+   "reader": [
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell",
+     "by sentence": "Heron",
+     "by sentence, widened": "Heron",
+     "margin": -2.808978319168091,
+     "sentence margin": -0.4322100132703781
+    },
+    {
+     "as trained": "Hollin",
+     "widened": "The Hollin Fell",
+     "by sentence": "Heron",
+     "by sentence, widened": "Heron",
+     "margin": -4.84807288646698,
+     "sentence margin": -2.2212884426116943
+    },
+    {
+     "as trained": "Pellerin",
+     "widened": "Jonas Pellerin",
+     "by sentence": "Heron",
+     "by sentence, widened": "Heron",
+     "margin": -4.895213842391968,
+     "sentence margin": -1.7643898725509644
+    }
+   ]
+  },
+  {
+   "question": "Who edits the Kesterly Courier today?",
+   "reader": [
+    {
+     "as trained": "Fennick",
+     "widened": "Ambrose Fennick",
+     "by sentence": "Fennick",
+     "by sentence, widened": "Ambrose Fennick",
+     "margin": 13.03369789943099,
+     "sentence margin": 13.68959653377533
+    },
+    {
+     "as trained": "Fennick",
+     "widened": "Ambrose Fennick",
+     "by sentence": "Fennick",
+     "by sentence, widened": "Ambrose Fennick",
+     "margin": 14.265961766242981,
+     "sentence margin": 14.136340737342834
+    },
+    {
+     "as trained": "Fennick",
+     "widened": "Ambrose Fennick",
+     "by sentence": "Fennick",
+     "by sentence, widened": "Ambrose Fennick",
+     "margin": 13.454586267471313,
+     "sentence margin": 14.073572635650635
+    }
+   ]
+  },
+  {
+   "question": "Where did Dora Quillan go to school?",
+   "reader": [
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 4.869885757565498,
+     "sentence margin": -4.017590522766113
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 4.646690845489502,
+     "sentence margin": -2.992183208465576
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 7.103649616241455,
+     "sentence margin": -2.5226964950561523
+    }
+   ]
+  },
+  {
+   "question": "Which song did Emrys Dallow write?",
+   "reader": [
+    {
+     "as trained": "Miners",
+     "widened": "The Miners' Choir",
+     "by sentence": "Miners' Choir",
+     "by sentence, widened": "The Miners' Choir",
+     "margin": 4.612234830856323,
+     "sentence margin": 4.619517769664526
+    },
+    {
+     "as trained": "Miners' Choir",
+     "widened": "The Miners' Choir",
+     "by sentence": "Miners' Choir",
+     "by sentence, widened": "The Miners' Choir",
+     "margin": 4.626681804656982,
+     "sentence margin": 3.1397665143013
+    },
+    {
+     "as trained": "Miners' Choir",
+     "widened": "The Miners' Choir",
+     "by sentence": "Miners' Choir",
+     "by sentence, widened": "The Miners' Choir",
+     "margin": 4.919172644615173,
+     "sentence margin": 4.928034842014313
+    }
+   ]
+  },
+  {
+   "question": "When did Emrys Dallow leave the Blackwater Mine?",
+   "reader": [
+    {
+     "as trained": "Choir",
+     "widened": "The Miners' Choir",
+     "by sentence": "Choir",
+     "by sentence, widened": "The Miners' Choir",
+     "margin": 3.4543217420578003,
+     "sentence margin": 3.5000643730163574
+    },
+    {
+     "as trained": "Choir",
+     "widened": "The Miners' Choir",
+     "by sentence": "Choir",
+     "by sentence, widened": "The Miners' Choir",
+     "margin": 2.261926293373108,
+     "sentence margin": 1.5291178822517395
+    },
+    {
+     "as trained": "Choir",
+     "widened": "The Miners' Choir",
+     "by sentence": "Choir",
+     "by sentence, widened": "The Miners' Choir",
+     "margin": 0.7897007465362549,
+     "sentence margin": 0.6595137119293213
+    }
+   ]
+  },
+  {
+   "question": "Which company owned the mine at Blackwater?",
+   "reader": [
+    {
+     "as trained": "Lead",
+     "widened": "Lead",
+     "by sentence": "Lead",
+     "by sentence, widened": "Lead",
+     "margin": 2.8053061962127686,
+     "sentence margin": 4.140707105398178
+    },
+    {
+     "as trained": "Lead",
+     "widened": "Lead",
+     "by sentence": "Lead",
+     "by sentence, widened": "Lead",
+     "margin": 2.752807855606079,
+     "sentence margin": 3.802868366241455
+    },
+    {
+     "as trained": "Garrick",
+     "widened": "Noah Garrick",
+     "by sentence": "Garrick",
+     "by sentence, widened": "Noah Garrick",
+     "margin": 2.9158880710601807,
+     "sentence margin": 3.865460753440857
+    }
+   ]
+  },
+  {
+   "question": "Which mill owner sold the building to the college?",
+   "reader": [
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 11.463742770254612,
+     "sentence margin": 13.172795176506042
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 9.77117919921875,
+     "sentence margin": 11.441017985343933
+    },
+    {
+     "as trained": "Kesterly",
+     "widened": "Kesterly College",
+     "by sentence": "Kesterly",
+     "by sentence, widened": "Kesterly College",
+     "margin": 10.169907450675964,
+     "sentence margin": 11.995841771364212
+    }
+   ]
+  },
+  {
+   "question": "Which school did Casimir Holt attend?",
+   "reader": [
+    {
+     "as trained": "Aldery",
+     "widened": "The Aldery Orchard",
+     "by sentence": "Aldery",
+     "by sentence, widened": "The Aldery Orchard",
+     "margin": 2.054898738861084,
+     "sentence margin": 4.1253135949373245
+    },
+    {
+     "as trained": "Aldery",
+     "widened": "The Aldery Orchard",
+     "by sentence": "Aldery",
+     "by sentence, widened": "The Aldery Orchard",
+     "margin": -1.9123960137367249,
+     "sentence margin": 0.9092122912406921
+    },
+    {
+     "as trained": "Aldery",
+     "widened": "The Aldery Orchard",
+     "by sentence": "Aldery",
+     "by sentence, widened": "The Aldery Orchard",
+     "margin": 1.0169236660003662,
+     "sentence margin": 4.203518629074097
+    }
+   ]
+  },
+  {
+   "question": "Where does the orchard sell its pears?",
+   "reader": [
+    {
+     "as trained": "Aldery",
+     "widened": "The Aldery Orchard",
+     "by sentence": "Aldery",
+     "by sentence, widened": "The Aldery Orchard",
+     "margin": 7.572038769721985,
+     "sentence margin": 5.392367362976074
+    },
+    {
+     "as trained": "Aldery",
+     "widened": "The Aldery Orchard",
+     "by sentence": "Aldery",
+     "by sentence, widened": "The Aldery Orchard",
+     "margin": 6.359662890434265,
+     "sentence margin": 5.338744878768921
+    },
+    {
+     "as trained": "Aldery",
+     "widened": "The Aldery Orchard",
+     "by sentence": "Aldery",
+     "by sentence, widened": "The Aldery Orchard",
+     "margin": 5.704243957996368,
+     "sentence margin": 3.9535183906555176
+    }
+   ]
+  },
+  {
+   "question": "Who won the first Three Lakes Race?",
+   "reader": [
+    {
+     "as trained": "Adair",
+     "widened": "Femi Adair",
+     "by sentence": "Adair",
+     "by sentence, widened": "Femi Adair",
+     "margin": 12.204666256904602,
+     "sentence margin": 6.380998134613037
+    },
+    {
+     "as trained": "Adair",
+     "widened": "Femi Adair",
+     "by sentence": "Adair",
+     "by sentence, widened": "Femi Adair",
+     "margin": 12.75726318359375,
+     "sentence margin": 7.315310478210449
+    },
+    {
+     "as trained": "Adair",
+     "widened": "Femi Adair",
+     "by sentence": "Adair",
+     "by sentence, widened": "Femi Adair",
+     "margin": 16.53908634185791,
+     "sentence margin": 10.39222502708435
+    }
+   ]
+  },
+  {
+   "question": "What does it cost to enter the race?",
+   "reader": [
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Lakes",
+     "by sentence, widened": "The Three Lakes Race",
+     "margin": -1.1591506004333496,
+     "sentence margin": 0.4235992431640625
+    },
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Lakes",
+     "by sentence, widened": "The Three Lakes Race",
+     "margin": -1.9672942161560059,
+     "sentence margin": 0.4918246269226074
+    },
+    {
+     "as trained": "Lakes",
+     "widened": "The Three Lakes Race",
+     "by sentence": "Lakes",
+     "by sentence, widened": "The Three Lakes Race",
+     "margin": -4.508230209350586,
+     "sentence margin": -1.1987061500549316
+    }
+   ]
+  }
+ ]
+}

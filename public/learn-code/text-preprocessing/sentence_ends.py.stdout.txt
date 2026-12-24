@@ -1,0 +1,35 @@
+tune: smallest share of uses with a period, for the learned list
+  0.50    40 words   precision 38/43   recall 38/38
+  0.60    39 words   precision 38/43   recall 38/38
+  0.70    32 words   precision 38/43   recall 38/38
+  0.80    29 words   precision 38/43   recall 38/38
+  0.90    22 words   precision 38/45   recall 38/38
+  0.95    17 words   precision 38/45   recall 38/38
+chosen share: 0.8
+
+tune (100 periods)              precision       95%          recall        95%
+every period                    38/100 = 0.38  0.29-0.48   38/38 = 1.00  0.91-1.00
+period, space, no small letter  38/49  = 0.78  0.64-0.87   38/38 = 1.00  0.91-1.00
++ listed abbreviations          38/41  = 0.93  0.81-0.97   38/38 = 1.00  0.91-1.00
++ learned abbreviations         38/43  = 0.88  0.76-0.95   38/38 = 1.00  0.91-1.00
++ both lists                    38/41  = 0.93  0.81-0.97   38/38 = 1.00  0.91-1.00
+
+score (100 periods)              precision       95%          recall        95%
+every period                    29/100 = 0.29  0.21-0.39   29/29 = 1.00  0.88-1.00
+period, space, no small letter  29/50  = 0.58  0.44-0.71   29/29 = 1.00  0.88-1.00
++ listed abbreviations          29/36  = 0.81  0.65-0.90   29/29 = 1.00  0.88-1.00
++ learned abbreviations         29/38  = 0.76  0.61-0.87   29/29 = 1.00  0.88-1.00
++ both lists                    29/32  = 0.91  0.76-0.97   29/29 = 1.00  0.88-1.00
+
+word      with a period   without   share
+inc               5,170       195   0.96
+corp              3,599       248   0.94
+sept                580        97   0.86
+calif               545         5   0.99
+st                1,012       146   0.87
+no                1,970     2,897   0.40
+said              2,517    14,334   0.15
+monday            1,175     5,141   0.19
+
+learned but not listed: calif, colo, conn, fla, md, mich, n.c, n.y, pt, tenn, va, w
+listed but not learned: a.m, apr, aug, capt, col, dec, dept, dr, e.g, feb, i.e, jan, lt, mar, mr, mrs, ms, no, nov, oct, prof, rep, vs

@@ -1,0 +1,8 @@
+votes   majority   share A   agreeing pairs
+AAAAA   A             1.0         10 of 10
+AAANN   A             0.6          4 of 10
+AANNN   N             0.4          4 of 10
+NNNNA   N             0.2          6 of 10
+NNNNN   N             0.0         10 of 10
+AANNO   none          0.4          2 of 10
+mean agreement 0.60, by chance 0.473, Fleiss' kappa 0.24

@@ -1,0 +1,12 @@
+3823 digits from 30 writers, 1797 from 13 others
+
+trained on 3,000 digits of the first file, five random draws: lowest-highest share correct
+  nearest neighbour    same writers 0.977-0.991   other writers 0.977-0.981
+  logistic regression  same writers 0.964-0.968   other writers 0.946-0.949
+
+small network on cuda, five seeds: mean (lowest-highest)
+                   last quarter of file 1   other writers           6 and 9 confused, by seed
+no change          0.989 (0.986-0.992)      0.984 (0.980-0.988)     [0, 0, 0, 0, 0]
+moved by a pixel   0.982 (0.979-0.985)      0.981 (0.978-0.986)     [0, 0, 0, 0, 0]
+mirror             0.978 (0.975-0.982)      0.974 (0.969-0.978)     [0, 0, 0, 0, 0]
+half turn          0.981 (0.976-0.984)      0.970 (0.964-0.978)     [14, 9, 7, 7, 4]

@@ -1,0 +1,6 @@
+features: every picture
+C = 0.0001  validation 0.904
+C = 0.001   validation 0.914   chosen
+C = 0.01    validation 0.901
+C = 0.1     validation 0.887
+C = 1       validation 0.890

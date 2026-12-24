@@ -1,0 +1,5 @@
+2224 different phrases B in training, of 4593 possible
+equal places, at least          5        6        7        8
+one given phrase            7.41%    1.80%    0.29%    0.02%
+any training phrase        100.0%   100.0%    99.9%    48.4%
+training phrases with at least 7 equal places, on average: 6.2

@@ -1,0 +1,14 @@
+id    speaker  rate   seconds  source     split
+g0-0        0  16000    0.900  generated  train
+g1-2        1  16000    0.767  generated  train
+g3-1        3  16000    0.843  generated  train
+g5-0        5  16000    0.782  generated  test
+
+speakers in training [0, 1, 2, 3]  in test [4, 5]
+batch (clips, frames, bands) (18, 95, 80)   frames per clip from 72 to 95
+real frames 1490, padding 220 = 13% of the batch;  labels 1490
+
+band 40 over the training clips:  mean, spread
+  real frames only      -2.14  0.86
+  padding counted too   -1.86  1.08
+after scaling, training frames: mean -0.000, spread 1.000

@@ -1,0 +1,10 @@
+every sentence of a listed pair
+  founded    labels given: 5, wrong: 3;  sentences that state it: 2, without the label: 0
+  works_for  labels given: 3, wrong: 2;  sentences that state it: 2, without the label: 1
+  born_in    labels given: 5, wrong: 4;  sentences that state it: 2, without the label: 1
+  born_in label on: “A grew up in B” 0.67, “A was born in B” 0.50, “A returned to B” 0.50
+one sentence for each listed fact
+  founded    labels given: 2, wrong: 0;  sentences that state it: 2, without the label: 0
+  works_for  labels given: 1, wrong: 0;  sentences that state it: 2, without the label: 1
+  born_in    labels given: 2, wrong: 2;  sentences that state it: 1, without the label: 1
+  born_in label on: “A grew up in B” 0.67, “A was born in B” 0.00, “A returned to B” 0.00

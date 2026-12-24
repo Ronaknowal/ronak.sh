@@ -1,0 +1,127 @@
+$ python small_network.py --table
+q = 2, luma 0 to 255, clipped, 2 pixels cut from each border; PSNR in dB; 4000 steps, trained on shrinking only,
+every photograph kept out of its own training. cubic: a = -0.75. one layer: fitted by least squares.
+same, by steps: that layer trained alone on the patches of the networks, mean of 3 seeds.
+
+tested on shrink only
+             cubic    one   same,      ReLU, seed         slope 0.1, seed
+                   layer by steps    0      1      2       0      1      2
+  coffee     29.46  30.17    30.28    30.29  30.27  30.66   30.79  30.74  30.30
+  cat        34.04  34.73    34.78    34.78  34.86  34.86   34.91  34.91  34.89
+  hubble     33.10  34.10    34.14    34.80  34.65  35.05   35.05  35.00  35.09
+  tissue     33.49  34.79    34.90    34.90  34.89  34.86   34.85  34.87  34.84
+  brick      36.88  38.01    37.99    37.98  38.02  37.63   38.24  38.25  37.83
+  grass      23.59  24.19    24.30    24.30  24.30  24.51   24.49  24.49  24.44
+  gravel     27.82  28.84    28.93    29.45  29.51  29.64   29.64  29.70  29.66
+  coins      27.60  28.28    28.32    28.32  28.32  29.50   29.53  29.58  29.57
+  temple     23.13  23.48    23.54    23.56  23.62  23.41   23.57  23.53  23.52
+  mean       29.90  30.73    30.80    30.93  30.94  31.12   31.23  31.23  31.12
+  ReLU      minus cubic         +1.10 (+0.84 to +1.37), by photograph +0.40 to +1.74, ahead on 9 of 9
+  ReLU      minus one layer     +0.26 (+0.09 to +0.45), by photograph -0.14 to +0.74, ahead on 8 of 9
+  ReLU      minus same by steps +0.20 (+0.03 to +0.38), by photograph -0.11 to +0.69, ahead on 6 of 9
+  slope 0.1 minus cubic         +1.30 (+0.97 to +1.62), by photograph +0.41 to +1.96, ahead on 9 of 9
+  slope 0.1 minus one layer     +0.46 (+0.21 to +0.74), by photograph +0.06 to +1.28, ahead on 9 of 9
+  slope 0.1 minus same by steps +0.40 (+0.14 to +0.68), by photograph -0.04 to +1.24, ahead on 7 of 9
+
+tested on blur 1.6
+             cubic    one   same,      ReLU, seed         slope 0.1, seed
+                   layer by steps    0      1      2       0      1      2
+  coffee     26.43  26.56    26.56    26.56  26.56  26.57   26.57  26.57  26.58
+  cat        30.70  30.83    30.83    30.83  30.84  30.84   30.86  30.84  30.84
+  hubble     28.60  28.77    28.77    28.79  28.78  28.80   28.78  28.78  28.78
+  tissue     28.00  28.20    28.20    28.20  28.20  28.22   28.23  28.23  28.22
+  brick      29.36  29.78    29.77    29.77  29.65  29.70   29.77  29.69  29.72
+  grass      20.46  20.63    20.63    20.63  20.63  20.64   20.64  20.64  20.65
+  gravel     22.98  23.17    23.17    23.20  23.20  23.20   23.20  23.20  23.21
+  coins      24.30  24.46    24.46    24.46  24.46  24.54   24.54  24.54  24.52
+  temple     21.46  21.57    21.57    21.58  21.58  21.58   21.58  21.58  21.58
+  mean       25.81  26.00    26.00    26.00  25.99  26.01   26.02  26.01  26.01
+  ReLU      minus cubic         +0.19 (+0.15 to +0.24), by photograph +0.12 to +0.35, ahead on 9 of 9
+  ReLU      minus one layer     +0.00 (-0.02 to +0.02), by photograph -0.07 to +0.03, ahead on 8 of 9
+  ReLU      minus same by steps +0.01 (-0.01 to +0.02), by photograph -0.06 to +0.03, ahead on 8 of 9
+  slope 0.1 minus cubic         +0.20 (+0.16 to +0.25), by photograph +0.12 to +0.37, ahead on 9 of 9
+  slope 0.1 minus one layer     +0.02 (-0.01 to +0.03), by photograph -0.05 to +0.07, ahead on 8 of 9
+  slope 0.1 minus same by steps +0.02 (-0.00 to +0.04), by photograph -0.04 to +0.08, ahead on 8 of 9
+
+tested on noise 8
+             cubic    one   same,      ReLU, seed         slope 0.1, seed
+                   layer by steps    0      1      2       0      1      2
+  coffee     27.35  25.86    25.94    25.94  25.93  25.86   25.89  25.89  25.68
+  cat        29.57  26.98    27.03    27.03  26.85  26.82   26.82  26.77  26.78
+  hubble     29.45  27.60    27.65    27.51  27.59  27.44   27.33  27.32  27.26
+  tissue     29.31  26.97    27.05    27.05  27.04  26.77   26.75  26.71  26.68
+  brick      30.32  27.37    27.42    27.42  27.20  27.15   27.21  27.15  27.14
+  grass      22.93  22.61    22.70    22.70  22.70  22.75   22.73  22.73  22.69
+  gravel     26.23  25.27    25.36    25.25  25.26  25.26   25.25  25.26  25.26
+  coins      26.09  25.00    25.06    25.06  25.06  25.36   25.36  25.35  25.33
+  temple     22.55  22.18    22.25    22.13  22.17  22.02   22.11  22.09  22.08
+  mean       27.09  25.54    25.61    25.57  25.53  25.49   25.50  25.48  25.43
+  ReLU      minus cubic         -1.56 (-2.18 to -0.95), by photograph -3.07 to -0.21, ahead on 0 of 9
+  ReLU      minus one layer     -0.01 (-0.06 to +0.05), by photograph -0.12 to +0.16, ahead on 3 of 9
+  ReLU      minus same by steps -0.07 (-0.12 to -0.02), by photograph -0.16 to +0.10, ahead on 2 of 9
+  slope 0.1 minus cubic         -1.62 (-2.29 to -0.95), by photograph -3.15 to -0.21, ahead on 0 of 9
+  slope 0.1 minus one layer     -0.07 (-0.19 to +0.06), by photograph -0.30 to +0.35, ahead on 2 of 9
+  slope 0.1 minus same by steps -0.14 (-0.25 to -0.01), by photograph -0.35 to +0.29, ahead on 2 of 9
+
+tested on blur 1.6 and noise 8
+             cubic    one   same,      ReLU, seed         slope 0.1, seed
+                   layer by steps    0      1      2       0      1      2
+  coffee     25.26  24.16    24.19    24.19  24.18  24.08   24.08  24.09  24.07
+  cat        28.09  26.05    26.09    26.09  25.96  25.92   25.94  25.89  25.90
+  hubble     26.90  25.64    25.67    25.54  25.60  25.50   25.43  25.43  25.38
+  tissue     26.37  24.95    24.99    24.99  24.99  24.87   24.87  24.84  24.82
+  brick      27.25  25.64    25.67    25.67  25.51  25.50   25.52  25.47  25.48
+  grass      20.13  19.87    19.88    19.88  19.88  19.86   19.86  19.87  19.85
+  gravel     22.38  21.85    21.88    21.80  21.81  21.79   21.79  21.79  21.80
+  coins      23.54  22.78    22.80    22.80  22.80  22.78   22.77  22.76  22.74
+  temple     21.06  20.67    20.69    20.63  20.64  20.62   20.62  20.62  20.62
+  mean       24.55  23.51    23.54    23.51  23.49  23.43   23.43  23.42  23.41
+  ReLU      minus cubic         -1.08 (-1.46 to -0.70), by photograph -2.10 to -0.26, ahead on 0 of 9
+  ReLU      minus one layer     -0.04 (-0.06 to -0.01), by photograph -0.09 to +0.01, ahead on 2 of 9
+  ReLU      minus same by steps -0.06 (-0.09 to -0.04), by photograph -0.12 to -0.01, ahead on 0 of 9
+  slope 0.1 minus cubic         -1.13 (-1.54 to -0.74), by photograph -2.18 to -0.27, ahead on 0 of 9
+  slope 0.1 minus one layer     -0.10 (-0.14 to -0.05), by photograph -0.23 to -0.01, ahead on 0 of 9
+  slope 0.1 minus same by steps -0.12 (-0.17 to -0.07), by photograph -0.25 to -0.02, ahead on 0 of 9
+
+shrink only, network minus its linear part trained alone on the same patches, mean of a group; in brackets the
+largest difference over its photographs and the four kinds of damage: near zero means that the hidden layers do nothing
+  ReLU                           seed 0           seed 1           seed 2
+  coffee and grass       -0.003 (0.004)   -0.002 (0.002)   +0.298 (0.383)
+  cat and brick          -0.000 (0.001)   +0.056 (0.212)   -0.139 (0.358)
+  temple and gravel      +0.266 (0.517)   +0.327 (0.579)   +0.291 (0.713)
+  coins and tissue       -0.000 (0.001)   -0.001 (0.001)   +0.569 (1.177)
+  hubble                 +0.659 (0.659)   +0.504 (0.504)   +0.904 (0.904)
+  slope 0.1                      seed 0           seed 1           seed 2
+  coffee and grass       +0.350 (0.503)   +0.329 (0.466)   +0.081 (0.253)
+  cat and brick          +0.194 (0.255)   +0.199 (0.265)   -0.026 (0.272)
+  temple and gravel      +0.366 (0.710)   +0.379 (0.769)   +0.353 (0.732)
+  coins and tissue       +0.583 (1.213)   +0.615 (1.257)   +0.594 (1.246)
+  hubble                 +0.904 (0.904)   +0.855 (0.855)   +0.945 (0.945)
+
+slope 0.1 at the end of training: maps of the last hidden layer that take both signs, of 32, and what the hidden layers add, in codes
+  coffee and grass       32, 3.21   32, 3.21   32, 3.21
+  cat and brick          32, 3.69   32, 3.76   32, 3.72
+  temple and gravel      32, 3.38   32, 3.43   32, 3.41
+  coins and tissue       32, 3.17   32, 3.24   32, 3.21
+  hubble                 32, 3.38   32, 3.50   32, 3.50
+
+$ python small_network.py --rescore
+scores computed again from the saved weights, on the processor: largest difference 0.0000 dB
+
+$ python small_network.py --watch --seed 0 --folds 3
+seed 0, slope below zero 0, kept out: coins and tissue
+  after   1 steps, maps on in hidden layers 1, 2, 3: 32 31 32
+  after  10 steps, maps on in hidden layers 1, 2, 3: 32 31 11
+  after  20 steps, maps on in hidden layers 1, 2, 3: 32 23 3
+  after  50 steps, maps on in hidden layers 1, 2, 3: 32 19 0
+  after 100 steps, maps on in hidden layers 1, 2, 3: 32 19 0
+  after 200 steps, maps on in hidden layers 1, 2, 3: 32 19 0
+
+$ python small_network.py --watch --seed 0 --folds 3 --slope 0.1
+seed 0, slope below zero 0.1, kept out: coins and tissue
+  after   1 steps, maps on in hidden layers 1, 2, 3: 32 32 32
+  after  10 steps, maps on in hidden layers 1, 2, 3: 32 30 19
+  after  20 steps, maps on in hidden layers 1, 2, 3: 32 25 18
+  after  50 steps, maps on in hidden layers 1, 2, 3: 32 23 17
+  after 100 steps, maps on in hidden layers 1, 2, 3: 32 21 21
+  after 200 steps, maps on in hidden layers 1, 2, 3: 32 27 31

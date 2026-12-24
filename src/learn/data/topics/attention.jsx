@@ -399,7 +399,7 @@ export default {
 
 <H2>{"7. Connect a real read to a generated character"}</H2>
 
-<Prose>{"The opening diagram showed a behavior we wanted: a changing need should lead to a changing read. Now we can inspect actual trained weights. In an alignment picture, each row answers “where did this output step read?” and each column identifies one saved source position. Read across one row before comparing rows; a bright cell is a large source share, not the probability of a correct output."}</Prose>
+<Prose>{"The opening diagram showed a behavior we wanted: a changing need should lead to a changing read. Now we can inspect actual trained weights. In an alignment picture, each row answers “where did this output step read?” and each column identifies one saved source position. Read across one row before comparing rows; a bright cell is a large source share, not the probability of a correct output. "}<a href="/learn/topic/machine-translation-cross-lingual-transfer#2-which-word-goes-with-which">Machine Translation</a>{" finds such links between the words of two languages by counting, without a network."}</Prose>
 
 <Prose>We now switch from walk to lactate to look inside one trained read. The request is still past tense.</Prose>
 <AttentionWorkedAlignment />
@@ -545,7 +545,7 @@ print(first, missing, second, missing_next)`}</CodeBlock>
 
 <Prose>{"An ordinary output softmax can emit only vocabulary entries. Looking closely at an unfamiliar source name does not automatically create a new output token."}</Prose>
 
-<Prose>How can both Ada occurrences contribute to one output word? Add their source shares first, then mix that word-level copy mass with the vocabulary route. The mixture control is the probability of using the vocabulary route; the remaining probability uses copying.</Prose>
+<Prose>How can both Ada occurrences contribute to one output word? Add their source shares first, then mix that word-level copy mass with the vocabulary route. The mixture control is the probability of using the vocabulary route; the remaining probability uses copying. <a href="/learn/topic/text-summarization-extractive-abstractive#7-write-the-summary-word-by-word">Text Summarization, section 7</a>, uses this mixture to bring a name from the source into a summary.</Prose>
 <AttentionCopyFlowLab />
 
 <Prose>{"A pointer-generator adds a copying route. Let "}<InlineMath>{"p_{\\mathrm{gen}}"}</InlineMath>{" be the learned probability of using the vocabulary route. Sum attention over "}<strong>{"all occurrences"}</strong>{" of a word to obtain its copy mass, then mix:"}</Prose>

@@ -1,0 +1,13 @@
+reference: Remove the selected photos from the shared folder
+meaning     BLEU   chrF  output
+same       100.0  100.0  Remove the selected photos from the shared folder
+same        54.1   67.2  Delete the chosen photos from the shared folder
+same         0.0   72.2  Take the selected photos out of the shared folder
+same         0.0   88.4  From the shared folder remove the selected photos
+changed      0.0   91.3  Remove the selected photo from the shared folders
+changed     59.5   92.5  Remove the unselected photos from the shared folder
+changed      0.0   70.3  Add the selected photos to the shared folder
+reversed    63.9   95.1  Do not remove the selected photos from the shared folder
+
+counts for the last edit, n = 1 to 4:
+  matched / tried: 7/10, 6/9, 5/8, 4/7

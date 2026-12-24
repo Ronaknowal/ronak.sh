@@ -1,0 +1,47 @@
+WITHOUT A NETWORK: right answers in percent
+                                   Same   Add up     Flip  Look up
+note alone                        100.0     50.0     50.4     16.7
+drawing alone                      94.1     24.5     50.7     48.6
+better single input               100.0     50.0     50.7     48.6
+place read from the drawing        94.1     93.8     94.6        -
+table: whole note                  73.1     93.8     72.0     91.7
+table: one word                    96.3     93.8     94.6     91.7
+  table: whole note: known pairs 96.2 / 93.9, new pairs 50.0 / 50.0 (Same / Flip)
+  table: one word: known pairs 96.2 / 93.9, new pairs 96.3 / 95.3 (Same / Flip)
+
+NETWORKS: right answers in percent, and the loss on Flip (always saying 1/2 gives 0.693)
+design             rate seed     Same   Add up     Flip  Look up    mean  Flip known    new   loss  validation
+one_stream        0.001    0    100.0    100.0     99.7     58.9    89.6        99.6   99.8  0.015        89.2
+one_stream        0.003    0    100.0     99.9    100.0     59.7    89.9       100.0  100.0  0.001        89.9  chosen
+one_stream        0.003    1    100.0    100.0     99.9     98.9    99.7        99.9   99.9  0.002        99.6  chosen
+late_all_rows     0.001    0    100.0    100.0     99.9     56.4    89.1        99.9   99.8  0.005        89.2  chosen
+late_all_rows     0.001    1    100.0     99.9    100.0     55.2    88.8       100.0   99.9  0.005        88.8  chosen
+late_all_rows     0.003    0    100.0    100.0    100.0     54.6    88.6       100.0  100.0  0.000        88.9
+late_one_vector   0.001    0    100.0    100.0     96.7     55.9    88.1        99.8   93.7  0.084        88.8  chosen
+late_one_vector   0.001    1    100.0     99.9     99.9     56.8    89.1        99.9   99.8  0.005        89.2  chosen
+late_one_vector   0.003    0    100.0     99.8     99.9     55.2    88.7        99.9   99.8  0.003        88.6
+added             0.001    0    100.0     99.9     51.3     54.3    76.4        50.5   52.2  0.697        76.0
+added             0.003    0    100.0    100.0     52.1     54.7    76.7        51.5   52.7  0.695        76.6  chosen
+added             0.003    1    100.0     99.8     51.0     54.9    76.4        49.8   52.3  0.697        76.7  chosen
+
+DIFFERENCES at the chosen rates, mean of two seeds, in points; interval over new sets of 36 layouts
+keeping all rows, against one vector
+  Same       +0.0   from +0.0 to +0.0   seeds +0.0, +0.0
+  Add up     +0.0   from -0.1 to +0.1   seeds +0.0, +0.0
+  Flip       +1.6   from +0.9 to +2.3   seeds +3.1, +0.1
+  Look up    -0.5   from -1.8 to +0.7   seeds +0.5, -1.6
+one stream, against late with all rows
+  Same       +0.0   from +0.0 to +0.0   seeds +0.0, +0.0
+  Add up     -0.0   from -0.2 to +0.1   seeds -0.1, +0.0
+  Flip       +0.0   from -0.0 to +0.1   seeds +0.1, -0.0
+  Look up   +23.5   from +20.5 to +26.5   seeds +3.3, +43.7
+one stream, against late with one vector
+  Same       +0.0   from +0.0 to +0.0   seeds +0.0, +0.0
+  Add up     +0.0   from -0.1 to +0.1   seeds -0.0, +0.0
+  Flip       +1.7   from +1.0 to +2.4   seeds +3.3, +0.0
+  Look up   +22.9   from +20.1 to +25.8   seeds +3.8, +42.1
+one stream, against added
+  Same       +0.0   from +0.0 to +0.0   seeds +0.0, +0.0
+  Add up     +0.1   from -0.0 to +0.2   seeds -0.0, +0.2
+  Flip      +48.4   from +46.3 to +50.5   seeds +47.9, +48.9
+  Look up   +24.5   from +21.4 to +27.6   seeds +5.0, +44.0

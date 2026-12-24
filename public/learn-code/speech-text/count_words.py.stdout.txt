@@ -1,0 +1,67 @@
+jiwer 4.0.0   openai-whisper 20231117   EnglishTextNormalizer, no options
+
+true  Boat 12 leaves St. Ann at 2:10.
+said  boat twelve leaves saint ann at two ten
+  as typed                 6 of 7 =  85.7 %
+  small letters, no signs  4 of 7 =  57.1 %
+  published normaliser     2 of 8 =  25.0 %   'boat 12 leaves saint ann at 2 10' / 'boat 12 leaves saint ann at 210'
+
+true  Boat 12 leaves St. Ann at 2:10.
+said  Boat 12 leaves St. Ann at 2:50.
+  as typed                 1 of 7 =  14.3 %
+  small letters, no signs  1 of 7 =  14.3 %
+  published normaliser     1 of 8 =  12.5 %   'boat 12 leaves saint ann at 2 10' / 'boat 12 leaves saint ann at 2 50'
+
+true  The boat will not stop at St. Ann today.
+said  um the boat won't stop at saint ann today
+  as typed                 7 of 9 =  77.8 %
+  small letters, no signs  4 of 9 =  44.4 %
+  published normaliser     0 of 9 =   0.0 %   'the boat will not stop at saint ann today' / 'the boat will not stop at saint ann today'
+
+true  The boat will not stop at St. Ann today.
+said  The boat will now stop at St. Ann today.
+  as typed                 1 of 9 =  11.1 %
+  small letters, no signs  1 of 9 =  11.1 %
+  published normaliser     1 of 9 =  11.1 %   'the boat will not stop at saint ann today' / 'the boat will now stop at saint ann today'
+
+true  Meet me at 5 Mill St. at noon.
+said  Meet me at five Mill Street at noon.
+  as typed                 2 of 8 =  25.0 %
+  small letters, no signs  2 of 8 =  25.0 %
+  published normaliser     1 of 8 =  12.5 %   'meet me at 5 mill saint at noon' / 'meet me at 5 mill street at noon'
+
+true  Meet me at 5 Mill St. at noon.
+said  Meet me at 5 Mill Saint at noon.
+  as typed                 1 of 8 =  12.5 %
+  small letters, no signs  1 of 8 =  12.5 %
+  published normaliser     0 of 8 =   0.0 %   'meet me at 5 mill saint at noon' / 'meet me at 5 mill saint at noon'
+
+true  It costs $15.
+said  it costs fifteen dollars
+  as typed                 3 of 3 = 100.0 %
+  small letters, no signs  2 of 3 =  66.7 %
+  published normaliser     0 of 3 =   0.0 %   'it costs $15' / 'it costs $15'
+
+true  It costs $15.
+said  it costs fifty dollars
+  as typed                 3 of 3 = 100.0 %
+  small letters, no signs  2 of 3 =  66.7 %
+  published normaliser     1 of 3 =  33.3 %   'it costs $15' / 'it costs $50'
+
+true  Bring the blue one.
+said  bring the blew one
+  as typed                 3 of 4 =  75.0 %
+  small letters, no signs  1 of 4 =  25.0 %
+  published normaliser     1 of 4 =  25.0 %   'bring the blue one' / 'bring the blew one'
+
+true  Call two double three four.
+said  call 2334
+  as typed                 5 of 5 = 100.0 %
+  small letters, no signs  4 of 5 =  80.0 %
+  published normaliser     0 of 2 =   0.0 %   'call 2334' / 'call 2334'
+
+true  We can't go.
+said  we can go
+  as typed                 3 of 3 = 100.0 %
+  small letters, no signs  1 of 3 =  33.3 %
+  published normaliser     1 of 4 =  25.0 %   'we can not go' / 'we can go'

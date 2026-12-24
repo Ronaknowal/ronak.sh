@@ -1,0 +1,28 @@
+threshold chosen on development data: 2.26
+
+share handled rightly       answer always   say nothing   chosen threshold
+development     1234           0.395         0.498            0.844
+headline test   2471           0.386         0.499            0.832
+archive           70           0.086         0.343            0.229
+
+headline test: answer only above a cut-off (every question counts, with or without an answer)
+answered   wrong among the answered
+     10%   0.121
+     20%   0.107
+     30%   0.146
+     40%   0.191
+     50%   0.269
+     60%   0.361
+     80%   0.517
+    100%   0.614
+
+chance that a question with an answer has the higher margin (AUC)
+development                       0.981
+headline test                     0.983
+archive                           0.909
+archive, all questions            0.909  [0.832, 0.966]  46 against 24
+archive, who and which only       0.896  [0.786, 0.981]  28 against 13
+archive, words shared (no model)  0.773
+margin minus shared words, 95% interval  +0.135  [+0.041, +0.244]
+
+archive at that threshold: answered 57 of 70; right 6, wrong span 37, no answer exists 14

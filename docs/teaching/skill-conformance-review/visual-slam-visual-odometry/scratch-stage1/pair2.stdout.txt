@@ -1,0 +1,17 @@
+C:\Users\ronak\AppData\Local\Temp\claude\ac4861d101058b57\701e4fc4-ad79-4ae0-8fb2-6895880c08a5\scratchpad\slam\pair2.py:10: RuntimeWarning: invalid value encountered in divide
+  dv=disp[np.rint(P[:,1]).astype(int).clip(0,499),np.rint(P[:,0]).astype(int).clip(0,740)];ok=np.isfinite(dv);q=np.c_[P[:,0]-dv,P[:,1],np.ones(len(P))]@M.T;q=q[:,:2]/q[:,2:];good=np.hypot(*(q-Q).T)<3
+matches 2000 truth 1748 right share 0.341533180778032
+0.9 kept 797 right 0.681 of right kept 0.91
+0.8 kept 588 right 0.864 of right kept 0.851
+0.7 kept 497 right 0.928 of right kept 0.772
+0.6 kept 408 right 0.951 of right kept 0.65
+ratio 9 seed 0 inl 658 front 625 wrong inl 0.083 R err 1.49 dir 8.3 (np.float64(0.5039), np.float64(1.5039)) refined 0.33 4.1 (np.float64(0.0798), np.float64(1.0798))
+ratio 9 seed 1 inl 658 front 625 wrong inl 0.083 R err 1.49 dir 8.3 (np.float64(0.5039), np.float64(1.5039)) refined 0.33 4.1 (np.float64(0.0798), np.float64(1.0798))
+ratio 9 seed 2 inl 658 front 625 wrong inl 0.083 R err 1.49 dir 8.3 (np.float64(0.5039), np.float64(1.5039)) refined 0.33 4.1 (np.float64(0.0798), np.float64(1.0798))
+ratio 0.8 seed 0 inl 571 front 571 wrong inl 0.031 R err 0.26 dir 1.4 (np.float64(0.0563), np.float64(0.9437)) refined 0.04 0.4 (np.float64(0.0101), np.float64(0.99))
+ratio 0.8 seed 1 inl 571 front 571 wrong inl 0.031 R err 0.26 dir 1.4 (np.float64(0.0563), np.float64(0.9437)) refined 0.04 0.4 (np.float64(0.0101), np.float64(0.99))
+ratio 0.8 seed 2 inl 571 front 571 wrong inl 0.031 R err 0.26 dir 1.4 (np.float64(0.0563), np.float64(0.9437)) refined 0.04 0.4 (np.float64(0.0101), np.float64(0.99))
+
+real	0m16.485s
+user	0m0.046s
+sys	0m0.140s

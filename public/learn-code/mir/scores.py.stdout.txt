@@ -1,0 +1,17 @@
+answer               F     longest run   any level
+exact               1.00       1.00        1.00
+twice as many       0.68       0.00        1.00
+every second        0.67       0.00        1.00
+between the beats   0.00       0.00        1.00
+all 60 ms late      1.00       1.00        1.00
+all 80 ms late      0.00       1.00        1.00
+one missing         0.97       0.44        0.44
+click every 0.52 s  0.26       0.31        0.40
+
+chord overlap: 0.75   always C: 0.333
+refused: found beats: times must be finite, not negative, and rising
+refused: found beats: times must be finite, not negative, and rising
+refused: found beats: one flat list of numbers is needed
+refused: found beats: one flat list of numbers is needed
+refused: found beats: one flat list of numbers is needed
+refused: found beats: times must be finite, not negative, and rising

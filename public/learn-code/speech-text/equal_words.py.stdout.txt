@@ -1,0 +1,52 @@
+places scored (left out because eight words in a row also stand in the counting rows)
+  to 40 (1893)   too 40 (7)
+  there 40 (11)   their 40 (132)
+  its 40 (435)   it's 40 (8)
+  know 40 (3)   no 40 (26)
+  new 40 (173)   knew 26 (1)
+  hear 40 (3)   here 40 (13)
+  right 40 (22)   write 14 (3)
+  week 40 (84)   weak 32 (4)
+  peace 40 (14)   piece 22 (3)
+  won 40 (23)   one 40 (88)
+  past 40 (23)   passed 40 (7)
+  role 40 (6)   roll 23 (2)
+left out in all: 2984
+added to every pair count, from the development rows: 0.003 with the word before, 0.01 with both neighbours
+
+share right in %, mean over the 23 spellings with at least 15 places; 95% when the places are drawn again
+                                 all spellings        the commoner one   the rarer one
+always the commoner spelling      52.2 (52.2-52.2)      100.0                0.0
+pair counts, word before          72.5 (70.2-74.7)       91.3               52.0
+pair counts, both neighbours      91.1 (89.2-92.9)       95.0               86.9
+GPT-2, 0 words after              94.0 (92.6-95.4)       99.4               88.2
+GPT-2, 1 words after              99.1 (98.5-99.7)      100.0               98.2
+GPT-2, 3 words after              99.3 (98.8-99.8)       99.8               98.9
+GPT-2, 12 words after             99.5 (98.9-99.9)      100.0               98.9
+
+right of the places scored, per spelling (* commoner in the counting rows)
+                places    commoner     pairs 1     pairs 2     GPT-2 0     GPT-2 1     GPT-2 3    GPT-2 12
+to*                 40          40          40          40          40          40          40          40
+too                 40           0           3          25          17          38          39          39
+there               40           0          25          36          33          38          38          38
+their*              40          40          32          40          40          40          40          40
+its*                40          40          40          38          40          40          40          40
+it's                40           0          10          35          34          38          39          39
+know                40           0          36          39          39          40          40          40
+no*                 40          40          34          37          39          40          40          40
+new*                40          40          40          40          40          40          40          40
+knew                26           0          13          21          24          26          26          26
+hear                40           0          40          38          40          40          40          40
+here*               40          40          21          38          40          40          40          40
+right*              40          40          40          33          40          40          40          40
+write               14           0          11          10          14          14          13          14
+week*               40          40          40          40          40          40          40          40
+weak                32           0          12          25          27          32          32          32
+peace*              40          40          40          38          39          40          39          40
+piece               22           0           0          20          20          22          22          22
+won                 40           0          35          36          40          39          39          39
+one*                40          40          31          38          39          40          40          40
+past*               40          40          40          37          40          40          40          40
+passed              40           0          22          37          38          39          40          40
+role*               40          40          40          37          40          40          40          40
+roll                23           0          13          21          23          23          23          23

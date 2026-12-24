@@ -1,0 +1,1022 @@
+[
+{
+"height": 11.0,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0.5,
+"right": 1949,
+"ink_only": 390
+},
+{
+"height": 11.0,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0.5,
+"right": 1945,
+"ink_only": 216
+},
+{
+"height": 11.0,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0.5,
+"right": 2000,
+"ink_only": 0
+},
+{
+"height": 11.0,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0.5,
+"right": 2000,
+"ink_only": 201
+},
+{
+"height": 11.0,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0.5,
+"right": 1814,
+"ink_only": 399
+},
+{
+"height": 11.0,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0.5,
+"right": 1814,
+"ink_only": 480
+},
+{
+"height": 11.0,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0.5,
+"right": 1228,
+"ink_only": 0
+},
+{
+"height": 11.0,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0.5,
+"right": 1237,
+"ink_only": 213
+},
+{
+"height": 11.0,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0.5,
+"right": 2000,
+"ink_only": 434
+},
+{
+"height": 11.0,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0.5,
+"right": 2000,
+"ink_only": 199
+},
+{
+"height": 11.0,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0.5,
+"right": 1592,
+"ink_only": 201
+},
+{
+"height": 11.0,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0.5,
+"right": 1592,
+"ink_only": 201
+},
+{
+"height": 7.3,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0,
+"right": 1960,
+"ink_only": 278
+},
+{
+"height": 7.3,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0,
+"right": 1954,
+"ink_only": 223
+},
+{
+"height": 7.3,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0,
+"right": 2000,
+"ink_only": 0
+},
+{
+"height": 7.3,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0,
+"right": 2000,
+"ink_only": 201
+},
+{
+"height": 7.3,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0,
+"right": 1814,
+"ink_only": 377
+},
+{
+"height": 7.3,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0,
+"right": 1813,
+"ink_only": 484
+},
+{
+"height": 7.3,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0,
+"right": 1366,
+"ink_only": 114
+},
+{
+"height": 7.3,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0,
+"right": 1345,
+"ink_only": 213
+},
+{
+"height": 7.3,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0,
+"right": 2000,
+"ink_only": 433
+},
+{
+"height": 7.3,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0,
+"right": 2000,
+"ink_only": 203
+},
+{
+"height": 7.3,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0,
+"right": 1632,
+"ink_only": 201
+},
+{
+"height": 7.3,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0,
+"right": 1645,
+"ink_only": 201
+},
+{
+"height": 5.5,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0,
+"right": 1972,
+"ink_only": 193
+},
+{
+"height": 5.5,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0,
+"right": 1972,
+"ink_only": 281
+},
+{
+"height": 5.5,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0,
+"right": 1962,
+"ink_only": 0
+},
+{
+"height": 5.5,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0,
+"right": 1941,
+"ink_only": 201
+},
+{
+"height": 5.5,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0,
+"right": 1831,
+"ink_only": 346
+},
+{
+"height": 5.5,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0,
+"right": 1814,
+"ink_only": 453
+},
+{
+"height": 5.5,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0,
+"right": 1308,
+"ink_only": 154
+},
+{
+"height": 5.5,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0,
+"right": 1336,
+"ink_only": 213
+},
+{
+"height": 5.5,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0,
+"right": 2000,
+"ink_only": 588
+},
+{
+"height": 5.5,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0,
+"right": 2000,
+"ink_only": 217
+},
+{
+"height": 5.5,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0,
+"right": 1688,
+"ink_only": 201
+},
+{
+"height": 5.5,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0,
+"right": 1686,
+"ink_only": 201
+},
+{
+"height": 5.1,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0,
+"right": 1957,
+"ink_only": 263
+},
+{
+"height": 5.1,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0,
+"right": 1957,
+"ink_only": 263
+},
+{
+"height": 5.1,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0,
+"right": 1871,
+"ink_only": 0
+},
+{
+"height": 5.1,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0,
+"right": 1874,
+"ink_only": 201
+},
+{
+"height": 5.1,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0,
+"right": 1806,
+"ink_only": 394
+},
+{
+"height": 5.1,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0,
+"right": 1800,
+"ink_only": 459
+},
+{
+"height": 5.1,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0,
+"right": 1357,
+"ink_only": 67
+},
+{
+"height": 5.1,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0,
+"right": 1383,
+"ink_only": 213
+},
+{
+"height": 5.1,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0,
+"right": 2000,
+"ink_only": 493
+},
+{
+"height": 5.1,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0,
+"right": 2000,
+"ink_only": 219
+},
+{
+"height": 5.1,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0,
+"right": 1689,
+"ink_only": 201
+},
+{
+"height": 5.1,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0,
+"right": 1681,
+"ink_only": 201
+},
+{
+"height": 3.7,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0,
+"right": 1957,
+"ink_only": 277
+},
+{
+"height": 3.7,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0,
+"right": 1938,
+"ink_only": 312
+},
+{
+"height": 3.7,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0,
+"right": 1763,
+"ink_only": 0
+},
+{
+"height": 3.7,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0,
+"right": 1708,
+"ink_only": 201
+},
+{
+"height": 3.7,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0,
+"right": 1778,
+"ink_only": 249
+},
+{
+"height": 3.7,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0,
+"right": 1733,
+"ink_only": 364
+},
+{
+"height": 3.7,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0,
+"right": 1378,
+"ink_only": 114
+},
+{
+"height": 3.7,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0,
+"right": 1340,
+"ink_only": 213
+},
+{
+"height": 3.7,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0,
+"right": 2000,
+"ink_only": 507
+},
+{
+"height": 3.7,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0,
+"right": 2000,
+"ink_only": 246
+},
+{
+"height": 3.7,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0,
+"right": 1655,
+"ink_only": 201
+},
+{
+"height": 3.7,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0,
+"right": 1652,
+"ink_only": 201
+},
+{
+"height": 3.2,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0,
+"right": 1907,
+"ink_only": 392,
+"enlarged": 1911
+},
+{
+"height": 3.2,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0,
+"right": 1868,
+"ink_only": 336,
+"enlarged": 1853
+},
+{
+"height": 3.2,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0,
+"right": 1566,
+"ink_only": 21,
+"enlarged": 1400
+},
+{
+"height": 3.2,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0,
+"right": 1517,
+"ink_only": 201,
+"enlarged": 1403
+},
+{
+"height": 3.2,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0,
+"right": 1707,
+"ink_only": 304,
+"enlarged": 1523
+},
+{
+"height": 3.2,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0,
+"right": 1544,
+"ink_only": 335,
+"enlarged": 1402
+},
+{
+"height": 3.2,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0,
+"right": 1256,
+"ink_only": 73,
+"enlarged": 1200
+},
+{
+"height": 3.2,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0,
+"right": 1220,
+"ink_only": 213,
+"enlarged": 1195
+},
+{
+"height": 3.2,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0,
+"right": 2000,
+"ink_only": 709,
+"enlarged": 2000
+},
+{
+"height": 3.2,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0,
+"right": 1977,
+"ink_only": 274,
+"enlarged": 1968
+},
+{
+"height": 3.2,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0,
+"right": 1639,
+"ink_only": 201,
+"enlarged": 1607
+},
+{
+"height": 3.2,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0,
+"right": 1632,
+"ink_only": 201,
+"enlarged": 1579
+},
+{
+"height": 2.8,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0,
+"right": 1836,
+"ink_only": 310,
+"enlarged": 1850
+},
+{
+"height": 2.8,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0,
+"right": 1670,
+"ink_only": 316,
+"enlarged": 1649
+},
+{
+"height": 2.8,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0,
+"right": 1331,
+"ink_only": 0,
+"enlarged": 1121
+},
+{
+"height": 2.8,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0,
+"right": 1231,
+"ink_only": 204,
+"enlarged": 1137
+},
+{
+"height": 2.8,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0,
+"right": 1315,
+"ink_only": 265,
+"enlarged": 1111
+},
+{
+"height": 2.8,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0,
+"right": 1192,
+"ink_only": 306,
+"enlarged": 1021
+},
+{
+"height": 2.8,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0,
+"right": 1117,
+"ink_only": 193,
+"enlarged": 1091
+},
+{
+"height": 2.8,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0,
+"right": 1049,
+"ink_only": 213,
+"enlarged": 1063
+},
+{
+"height": 2.8,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0,
+"right": 2000,
+"ink_only": 497,
+"enlarged": 2000
+},
+{
+"height": 2.8,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0,
+"right": 1891,
+"ink_only": 278,
+"enlarged": 1849
+},
+{
+"height": 2.8,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0,
+"right": 1592,
+"ink_only": 201,
+"enlarged": 1354
+},
+{
+"height": 2.8,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0,
+"right": 1529,
+"ink_only": 201,
+"enlarged": 1396
+},
+{
+"height": 2.2,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0,
+"right": 1735,
+"ink_only": 362,
+"enlarged": 1711
+},
+{
+"height": 2.2,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0,
+"right": 1375,
+"ink_only": 323,
+"enlarged": 1316
+},
+{
+"height": 2.2,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0,
+"right": 1033,
+"ink_only": 0,
+"enlarged": 1089
+},
+{
+"height": 2.2,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0,
+"right": 965,
+"ink_only": 208,
+"enlarged": 910
+},
+{
+"height": 2.2,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0,
+"right": 903,
+"ink_only": 258,
+"enlarged": 769
+},
+{
+"height": 2.2,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0,
+"right": 819,
+"ink_only": 292,
+"enlarged": 720
+},
+{
+"height": 2.2,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0,
+"right": 1063,
+"ink_only": 217,
+"enlarged": 1105
+},
+{
+"height": 2.2,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0,
+"right": 955,
+"ink_only": 214,
+"enlarged": 948
+},
+{
+"height": 2.2,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0,
+"right": 1964,
+"ink_only": 488,
+"enlarged": 1919
+},
+{
+"height": 2.2,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0,
+"right": 1585,
+"ink_only": 281,
+"enlarged": 1527
+},
+{
+"height": 2.2,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0,
+"right": 1343,
+"ink_only": 206,
+"enlarged": 1209
+},
+{
+"height": 2.2,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0,
+"right": 1251,
+"ink_only": 201,
+"enlarged": 1069
+},
+{
+"height": 1.8,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0,
+"right": 1262,
+"ink_only": 424,
+"enlarged": 1200
+},
+{
+"height": 1.8,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0,
+"right": 904,
+"ink_only": 310,
+"enlarged": 856
+},
+{
+"height": 1.8,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0,
+"right": 965,
+"ink_only": 4,
+"enlarged": 938
+},
+{
+"height": 1.8,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0,
+"right": 642,
+"ink_only": 222,
+"enlarged": 609
+},
+{
+"height": 1.8,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0,
+"right": 685,
+"ink_only": 288,
+"enlarged": 572
+},
+{
+"height": 1.8,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0,
+"right": 517,
+"ink_only": 295,
+"enlarged": 482
+},
+{
+"height": 1.8,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0,
+"right": 970,
+"ink_only": 164,
+"enlarged": 932
+},
+{
+"height": 1.8,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0,
+"right": 735,
+"ink_only": 224,
+"enlarged": 722
+},
+{
+"height": 1.8,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0,
+"right": 1752,
+"ink_only": 293,
+"enlarged": 1639
+},
+{
+"height": 1.8,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0,
+"right": 1052,
+"ink_only": 257,
+"enlarged": 999
+},
+{
+"height": 1.8,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0,
+"right": 952,
+"ink_only": 243,
+"enlarged": 823
+},
+{
+"height": 1.8,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0,
+"right": 775,
+"ink_only": 201,
+"enlarged": 640
+},
+{
+"height": 1.6,
+"font": "STIXGeneral",
+"noise": 0,
+"blur": 0,
+"right": 1005,
+"ink_only": 366,
+"enlarged": 879
+},
+{
+"height": 1.6,
+"font": "STIXGeneral",
+"noise": 8,
+"blur": 0,
+"right": 661,
+"ink_only": 283,
+"enlarged": 661
+},
+{
+"height": 1.6,
+"font": "STIXGeneralBol",
+"noise": 0,
+"blur": 0,
+"right": 777,
+"ink_only": 0,
+"enlarged": 805
+},
+{
+"height": 1.6,
+"font": "STIXGeneralBol",
+"noise": 8,
+"blur": 0,
+"right": 468,
+"ink_only": 230,
+"enlarged": 441
+},
+{
+"height": 1.6,
+"font": "GOTHIC",
+"noise": 0,
+"blur": 0,
+"right": 498,
+"ink_only": 262,
+"enlarged": 411
+},
+{
+"height": 1.6,
+"font": "GOTHIC",
+"noise": 8,
+"blur": 0,
+"right": 475,
+"ink_only": 271,
+"enlarged": 435
+},
+{
+"height": 1.6,
+"font": "GOTHICB",
+"noise": 0,
+"blur": 0,
+"right": 866,
+"ink_only": 189,
+"enlarged": 759
+},
+{
+"height": 1.6,
+"font": "GOTHICB",
+"noise": 8,
+"blur": 0,
+"right": 588,
+"ink_only": 229,
+"enlarged": 603
+},
+{
+"height": 1.6,
+"font": "BOOKOS",
+"noise": 0,
+"blur": 0,
+"right": 1557,
+"ink_only": 352,
+"enlarged": 1444
+},
+{
+"height": 1.6,
+"font": "BOOKOS",
+"noise": 8,
+"blur": 0,
+"right": 689,
+"ink_only": 234,
+"enlarged": 669
+},
+{
+"height": 1.6,
+"font": "BOOKOSB",
+"noise": 0,
+"blur": 0,
+"right": 700,
+"ink_only": 215,
+"enlarged": 570
+},
+{
+"height": 1.6,
+"font": "BOOKOSB",
+"noise": 8,
+"blur": 0,
+"right": 524,
+"ink_only": 201,
+"enlarged": 445
+}
+]

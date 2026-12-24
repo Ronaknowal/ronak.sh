@@ -1,0 +1,56 @@
+{
+  "topicId": "pose-estimation-action-recognition",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/pose-estimation-action-recognition/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T09:13:19.283643+00:00",
+      "manuscript": "src/learn/data/topics/pose-action.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/pose-action-reading-flow/PoseFigures.jsx",
+      "files": {
+        "src/learn/data/topics/pose-action.jsx": "c71f226d83cd223bbb3a027616858d4a7cb4977f300958e5932d29588505005d",
+        "src/learn/components/lesson-labs/pose-action-reading-flow/PoseFigures.jsx": "d2fc0f748f49670de4016335352ba2a7c109d3b1728f1a7d151e314b8fe6df76",
+        "src/learn/components/lesson-labs/pose-action-reading-flow/PoseLabs.jsx": "8115d878a0e540b2fd04d88087b2de44e703d534511d3d25fc724088ea348c20",
+        "src/learn/components/lesson-labs/pose-action-reading-flow/PoseShared.jsx": "a9c67071dc36237bd241557b00995760e6198003c5cc92e9219bda62d10afa2e",
+        "src/learn/components/lesson-labs/pose-action-reading-flow/pose-action-reader.css": "19a27c08d84433ae4b4a80d3447015be0ca4ef5d22c8c2810c8a9995b5e0d9ed",
+        "src/learn/data/pose-action-models.js": "dec934a5855bbc82c989be79d71546e167983d0f264d1a6be8cc94eed87e335d",
+        "public/learn-code/pose-action/README.md": "77a838b65d3bc89f3fa8f457aa1b6ec3ad678758b353e1224af6f08e64a66a8b",
+        "public/learn-code/pose-action/action-clips.json": "9f2a985a78883e2cd7059902a979ebde7647fae74af35cb53bc39093c12e336d",
+        "public/learn-code/pose-action/action_answers.json": "315790cedc19896b17cbc6b5142a16a33edcb3b3311031bd20c806af95a78592",
+        "public/learn-code/pose-action/actions-giveaways.stdout.txt": "1f5d2633782bd378ad30bfe498f1043065194ac35794d564f5088d70015b5b78",
+        "public/learn-code/pose-action/actions-score.stdout.txt": "b1f77a0f804e3b1ad1eeb89e51309d5cbfa70f533932bbc16e04ff72f2fe9227",
+        "public/learn-code/pose-action/actions.py": "1b42b87fc5ac0918969650630275afd6e2105be840772d2c326fc9966bb0f048",
+        "public/learn-code/pose-action/both_sides.py": "d3e925fbf4dca37b07aaa42603a0c702af3389f2b1b2a826eff704018dd2184e",
+        "public/learn-code/pose-action/both_sides.py.stdout.txt": "5d2bd08597e75d02d0e853c14bdfd974e5023b699171a275a1271805009f39be",
+        "public/learn-code/pose-action/covered-head.json": "f1ebb88c9c0c4e69c90b7ccbd2198e5b4b0d1691319c81b4e4bb95dc56b9ed1a",
+        "public/learn-code/pose-action/data-provenance.md": "3849fe2efdd40fff7851e84ce7173312bf8d1a431d079b67fe4f278a3262f071",
+        "public/learn-code/pose-action/figures.py": "ff04ed76516a22e4e0dbe9ed52dd638b9990eb95250b299ffbf9194ba3f5b8b3",
+        "public/learn-code/pose-action/figures.py.stdout.txt": "a70639b7ad0f8f9a69b5f240adbaae52f12b0018eaf0e432ffd0730d948ef79d",
+        "public/learn-code/pose-action/from_pictures.py": "19a4fb4894e9efc287c215c4adfa6af120485c3d39d329afac48a11f446ed09f",
+        "public/learn-code/pose-action/from_pictures.py.stdout.txt": "566bbca709bfa32400c2547705624d49adf4312fdf202e76a6e80d6a9a11e477",
+        "public/learn-code/pose-action/group.py": "64b1bc381ad0e6e247b86d301a8400c622fd1f9a4d4da2cd35e97697fb67cdc2",
+        "public/learn-code/pose-action/group.py.stdout.txt": "1abaa0e7a76a1a6199e1e26fddb0fd91754ed74665aa0089464690348f179af2",
+        "public/learn-code/pose-action/lab-figures.png": "4960cb53365b986ff624a3e060b2b1766e39520a92cd5217af1ee4ec081ae3f8",
+        "public/learn-code/pose-action/left-wrist-maps.npz": "e32a7a53840c4639ea080099bda0e4e51c3655dd054b32780efa33fb97c2e427",
+        "public/learn-code/pose-action/library_shapes.py": "290615bf911ad9b186da9249945d3a52ade3042da240b008fd51e682e69bd1f5",
+        "public/learn-code/pose-action/library_shapes.py.stdout.txt": "e0f137aa2b53128cde59cf9a5c95ea039224e27703ec4e63e1c4691b6b63e4b2",
+        "public/learn-code/pose-action/maps.py": "85579b51bccfedcd4a1941395b41ea9c633b6d694689ca06658554a46678d344",
+        "public/learn-code/pose-action/maps.py.stdout.txt": "08b3fa12c4411ed5c20d6684f6417f12869e550de9a05baae8fed849e8917141",
+        "public/learn-code/pose-action/oks.py": "ee750807e4950c93758d5a3b02602b19aba6e0a7985d4d8132d1f7d78875b552",
+        "public/learn-code/pose-action/oks.py.stdout.txt": "a2d6e32017a01970e4e7eae43106bd96b73b1c0c107f5c45bfd283b6d1bdddec",
+        "public/learn-code/pose-action/picture_answers.json": "e6c75dedcb6c46a772e8acbd049f356464ea818942a93fe0a61b52343aa130a2",
+        "public/learn-code/pose-action/pose_answers.npz": "aa7a03163291a0dc83b8fcd27d31ee768f70742bc0ac96539411e4978543846f",
+        "public/learn-code/pose-action/score_pose.py": "2411ece0227168a5fb8877d85814cec42d264a63f6e4f80b6c6cc71c5e07f3d5",
+        "public/learn-code/pose-action/score_pose.py.stdout.txt": "f77c8a7b27c706f6608f4bb8b47d408c6b3eb5396ac8fbf90cb1aa1fca5beebf",
+        "public/learn-code/pose-action/train_pose.py": "6212a7f117dc023e0f0cb3899ba5b57e08c8765ebfe2f5c650d7d12392d24675",
+        "public/learn-code/pose-action/train_pose.py.stdout.txt": "16e82292c71ecf429c903844d69b19180ec64df6cb3d105ec80102c727e451db"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Closure round 2: check the corrections, then close implementation."
+  }
+}

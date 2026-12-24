@@ -1,0 +1,17 @@
+979 training events, 750 test events from 30 new homes; commonest kind 0.18
+
+name the kind of one event from      right   95% range over homes
+level                                 0.17   0.14 to 0.19
+length                                0.17   0.14 to 0.19
+start                                 0.15   0.13 to 0.17
+number of sounds in the clip          0.17   0.14 to 0.19
+clip level                            0.17   0.15 to 0.19
+clip peak                             0.20   0.18 to 0.23
+clip peak minus clip level            0.23   0.21 to 0.25
+all of these                          0.23   0.20 to 0.26
+background, 64 bands                  0.16   0.14 to 0.18
+
+average precision for each clip tag     knock    alarm    timer   rising  falling    motor
+guessing (share of clips)                0.30     0.33     0.35     0.34     0.32     0.30
+counting the sounds                      0.46     0.54     0.51     0.51     0.42     0.41
+clip level and clip peak                 0.72     0.36     0.37     0.39     0.37     0.31

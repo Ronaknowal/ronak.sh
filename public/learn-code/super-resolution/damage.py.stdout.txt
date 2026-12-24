@@ -1,0 +1,20 @@
+sharp      [ 40.  40.  40.  40. 200. 200. 200. 200.]
+blurred    [ 40.  40.  40.  80. 160. 200. 200. 200.]
+shrunk     [ 40.  60. 180. 200.]
+with noise [ 43.  55. 182. 196.]
+
+two pictures of 2 x 2: [[40.0, 160.0], [40.0, 160.0]] and [[160.0, 40.0], [160.0, 40.0]]
+their averages: 100.0 100.0   the difference between them: [[120.0, -120.0], [120.0, -120.0]]
+answer grey  mean squared error   3600 if A is true,   3600 if B is true,  3600 on average
+answer A     mean squared error      0 if A is true,  14400 if B is true,  7200 on average
+answer B     mean squared error  14400 if A is true,      0 if B is true,  7200 on average
+if A has chance 0.7, the best answer is [ 76. 124.] with an average error of 3024  always answering A costs 4320
+
+a 16 x 12 picture of a 5 (0 black, 1 white), shrunk by 4:
+[[0.5  0.5  0.38]
+ [0.5  0.5  0.25]
+ [0.12 0.   0.5 ]
+ [0.25 0.5  0.25]]
+spread out again and shrunk once more, largest change: 0.0
+what is left of the 5 after taking that away averages, block by block, to at most 0.0
+numbers in the picture: 192   numbers in the small one: 12   left open: 180

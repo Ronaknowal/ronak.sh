@@ -1,0 +1,24 @@
+Node 22.18.0, CLDR 47.0, Unicode 16.0
+languages naming themselves: 139
+  names that are not plain ASCII: 79
+  names already in NFC: 139
+  names that NFD writes differently: 31
+
+name          bytes  code points  graphemes
+English           7            7          7
+Tiếng Việt       14           10         10
+Ελληνικά         16            8          8
+हिन्दी           18            6          2
+தமிழ்            15            5          3
+ไทย               9            3          3
+日本語               9            3          3
+
+country and region names cut after 4 code points, 264 per language
+language    longer than 4   cut inside a grapheme
+English               251                       0
+French                253                       0
+Vietnamese            244                       0
+Korean                104                       0
+Hindi                 241                     107
+Tamil                 251                      79
+Thai                  247                      42

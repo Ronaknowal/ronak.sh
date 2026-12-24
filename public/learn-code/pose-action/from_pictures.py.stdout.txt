@@ -1,0 +1,61 @@
+19200 drawn frames; joints found: median error 0.054, mean 0.150 torso lengths, over .3 in 11.29%
+
+one frame: validation {'SVM C=1': 0.562, 'SVM C=10': 0.575, '300 trees': 0.613} -> 300 trees
+any order: validation {'SVM C=1': 0.636, 'SVM C=10': 0.695, '300 trees': 0.711} -> 300 trees
+hand-made, in order: validation {'SVM C=1': 0.883, 'SVM C=10': 0.947, '300 trees': 0.958} -> 300 trees
+network, in order, seed 0: validation 0.975, 50376 weights
+network, in order, seed 1: validation 0.969, 50376 weights
+network, in order, seed 2: validation 0.969, 50376 weights
+its order-blind twin, seed 0: validation 0.628, 10952 weights
+its order-blind twin, seed 1: validation 0.625, 10952 weights
+its order-blind twin, seed 2: validation 0.659, 10952 weights
+
+true joints
+                                           all   one frame   wave/hold squat/stand     circles
+one frame                                0.615       1.000       0.466       0.503       0.491
+any order                                0.743       1.000       1.000       0.491       0.481
+hand-made, in order                      1.000       1.000       1.000       1.000       1.000
+network, in order, seed 0                1.000       1.000       1.000       1.000       1.000
+network, in order, seed 1                1.000       1.000       1.000       1.000       1.000
+network, in order, seed 2                0.999       1.000       0.997       1.000       1.000
+its order-blind twin, seed 0             0.632       1.000       0.531       0.478       0.519
+its order-blind twin, seed 1             0.609       1.000       0.487       0.444       0.503
+its order-blind twin, seed 2             0.620       1.000       0.531       0.478       0.472
+
+joints found in the pictures
+                                           all   one frame   wave/hold squat/stand     circles
+one frame                                0.619       1.000       0.472       0.456       0.547
+any order                                0.736       1.000       0.997       0.484       0.463
+hand-made, in order                      0.999       1.000       0.997       1.000       1.000
+network, in order, seed 0                0.981       1.000       0.928       0.997       1.000
+network, in order, seed 1                0.980       1.000       0.919       1.000       1.000
+network, in order, seed 2                0.984       1.000       0.938       1.000       1.000
+its order-blind twin, seed 0             0.623       0.994       0.472       0.522       0.506
+its order-blind twin, seed 1             0.587       0.941       0.475       0.503       0.428
+its order-blind twin, seed 2             0.624       0.972       0.509       0.503       0.512
+
+left and right exchanged, whole clip
+                                           all   one frame   wave/hold squat/stand     circles
+one frame                                0.592       1.000       0.456       0.466       0.447
+any order                                0.762       1.000       1.000       0.528       0.522
+hand-made, in order                      0.999       1.000       1.000       1.000       0.997
+network, in order, seed 0                0.999       1.000       0.997       1.000       1.000
+network, in order, seed 1                1.000       1.000       1.000       1.000       1.000
+network, in order, seed 2                1.000       1.000       1.000       1.000       1.000
+its order-blind twin, seed 0             0.628       1.000       0.516       0.472       0.525
+its order-blind twin, seed 1             0.648       1.000       0.544       0.509       0.537
+its order-blind twin, seed 2             0.634       1.000       0.506       0.509       0.522
+
+exchanged in random frames
+                                           all   one frame   wave/hold squat/stand     circles
+one frame                                0.600       1.000       0.447       0.487       0.466
+any order                                0.493       1.000       0.006       0.475       0.491
+hand-made, in order                      0.684       1.000       0.006       1.000       0.728
+network, in order, seed 0                0.665       0.597       0.263       1.000       0.800
+network, in order, seed 1                0.770       0.866       0.328       1.000       0.884
+network, in order, seed 2                0.748       0.863       0.231       1.000       0.900
+its order-blind twin, seed 0             0.656       1.000       0.588       0.509       0.528
+its order-blind twin, seed 1             0.627       1.000       0.506       0.494       0.509
+its order-blind twin, seed 2             0.619       1.000       0.487       0.519       0.469
+
+built into the clips (clean positions): on average, one middle frame at most .625, any order at most .750

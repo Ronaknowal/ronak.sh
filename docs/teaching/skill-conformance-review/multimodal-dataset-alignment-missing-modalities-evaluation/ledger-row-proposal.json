@@ -1,0 +1,47 @@
+{
+  "topicId": "multimodal-dataset-alignment-missing-modalities-evaluation",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/multimodal-dataset-alignment-missing-modalities-evaluation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T00:02:03.000Z",
+      "manuscript": "src/learn/data/topics/multimodal-alignment.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/multimodal-alignment-reading-flow/MmFigures.jsx",
+      "files": {
+        "src/learn/data/topics/multimodal-alignment.jsx": "1cc338ff241e757f601a10ac26e19403e2306e195d05990454131e544f0450e8",
+        "src/learn/data/multimodal-alignment-model.js": "a2522f1ed47904d93bc59df66cb69a32a8cd8a067fcdb91c52160b765bb3f413",
+        "src/learn/data/multimodal-alignment-results.json": "5029347f2526009d9791e7a8e9b50ae7f3abe150cff64c7ad75890868810405d",
+        "src/learn/components/lesson-labs/multimodal-alignment-reading-flow/MmFigures.jsx": "0f1a18568d4ea1bfe5e5078436b14239a340cf50fe079961fae4f909f7cc838b",
+        "src/learn/components/lesson-labs/multimodal-alignment-reading-flow/MmLabs.jsx": "637a2411acf53c714d5479bc6e94c743ad101850e26d0357f01635423c2f2693",
+        "src/learn/components/lesson-labs/multimodal-alignment-reading-flow/MmShared.jsx": "617c32af424d0f685f769c5fd862c0901f00e12998bbed29c046a3ca5b171732",
+        "src/learn/components/lesson-labs/multimodal-alignment-reading-flow/multimodal-alignment-reader.css": "ba6071360b2882e34d5c0b1983ff3e3d82e4eeb200b55ff2b1c1231a54d2b8f7",
+        "public/learn-code/multimodal-alignment/README.md": "6ac447f2a739339345ce8d6a06ecca22115f0db9164545ed4cd3ce50b16b87a2",
+        "public/learn-code/multimodal-alignment/align_clocks.py": "5e473cd35fbd87b45639be018cac512e48c048588913995eccb72c62ae6d2fa4",
+        "public/learn-code/multimodal-alignment/align_clocks.py.stdout.txt": "430f1aeb87d340726af3719b22278f3fb7026161f5f6f96889f1e4f11c18e941",
+        "public/learn-code/multimodal-alignment/audit_answers.npz": "554ac7f1d7678a01eb0cc0a439214e9a28741733118eee1d8abfc62231f6c11d",
+        "public/learn-code/multimodal-alignment/audit_pairs.py": "1ba1b76f1f7bbb98afe7387a52a5d8722d9fea147b51c0653c06abe9009c8daa",
+        "public/learn-code/multimodal-alignment/audit_pairs.py.stdout.txt": "7ce2bb09e49d68c25577e63b3095dbc888d7f9cfc888ee7018054f3d12185bb0",
+        "public/learn-code/multimodal-alignment/clock_answers.npz": "26407d9d8beac6b1453aef8dae70f23a44b36fda673d44528473da0d2ab11dfd",
+        "public/learn-code/multimodal-alignment/data-provenance.md": "9a388c4d212e3081991194f1be315fd3ee5d27cf01d76b5fbddafc5fca7c8316",
+        "public/learn-code/multimodal-alignment/kitchen.py": "8e78363e9740d257c4ceb3b4a81d60a577af2e9db0bafb6921fd3e20e668c911",
+        "public/learn-code/multimodal-alignment/missing_and_conflict.py": "ad4afae5f2faf5186afbadb6bf7b37d3e984abd8c825f9f1310b71a1c458e066",
+        "public/learn-code/multimodal-alignment/missing_and_conflict.py.stdout.txt": "8ee926165a6e704a908b8dc4002f9124c9e30e9afc63bf99671b5723cef87671",
+        "public/learn-code/multimodal-alignment/missing_answers.npz": "2f9e81336f27b7aaf4b8094c24bd1aeb6ba475b7e7c4bd2be16cf80440d8268c",
+        "public/learn-code/multimodal-alignment/plan.json": "05ce2b77e7c585d2b068fcc3a3f18f4be2b442415567dba70ec04e309f37f69b",
+        "public/learn-code/multimodal-alignment/run_all.sh": "38a0ac4a69117c48cecd8eae23a0c7a3894d1b908ee95759b5d4cdb3260921ac",
+        "public/learn-code/multimodal-alignment/score_answers.npz": "0f95b8523c672a9f7df250cf9b859fc92c70039d193cbbb5eb0f73e834ba0003",
+        "public/learn-code/multimodal-alignment/split_answers.npz": "b2d994045270d8c58924d66b6f6339b9443fe01c30ad346fbec71ec6079fc282",
+        "public/learn-code/multimodal-alignment/split_by_recording.py": "430c53197820d3613ebf100c5ddaa8a95e1f3bc756087b453c66fd86498d12d7",
+        "public/learn-code/multimodal-alignment/split_by_recording.py.stdout.txt": "3a767b71d0f7e234f6e3a285b337c01722b62e226486d1180de8f3f609358b9b",
+        "public/learn-code/multimodal-alignment/what_produces_the_score.py": "7627b02ed7392f152f720128b80475ee18214e48377a23491a01b7f844445266",
+        "public/learn-code/multimodal-alignment/what_produces_the_score.py.stdout.txt": "a610d8d456e69c22ab16ac4bd9827a82e26ea24f451a72f7e1534b62aba45dad"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure round 2, then close implementation."
+  }
+}

@@ -1,0 +1,20 @@
+r_n squared 0.078125  factor 0.980957
+without the lens   [519.5 139.5]
+with the lens      [515.69 141.4 ]
+
+how far the lens moves a point, by distance from the principal point
+   50 px ->   49.95 px
+  100 px ->   99.61 px
+  200 px ->  196.94 px
+  300 px ->  289.93 px
+  400 px ->  377.00 px
+
+undoing it from the measured pixel
+  after 0 corrections: 4.258137 px from the straight position
+  after 1 corrections: 0.159595 px from the straight position
+  after 2 corrections: 0.006035 px from the straight position
+  after 3 corrections: 0.000228 px from the straight position
+  after 5 corrections: 0.000000 px from the straight position
+cv2.undistortPoints: [ 0.25  -0.125]
+
+k1 = -0.25, k2 = 0: the bent radius is largest at r_n = 1.155, 49 degrees from the axis

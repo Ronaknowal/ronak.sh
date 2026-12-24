@@ -1,0 +1,30 @@
+--- three pixels, by hand
+G = [[32.0, 8.0], [8.0, 8.0]]  h = [8.0, -4.0]  flow = [0.5, -1.0]
+eigenvalues of G: [5.58, 34.42]
+--- an edge through a hole
+eigenvalues of G per pixel: [0.0, 210.4]
+true move ( 1.00,  0.00)  second picture differs from the first row's by at most 0.0000  found (0.75, 0.44)
+true move ( 0.75,  0.43)  second picture differs from the first row's by at most 0.0000  found (0.75, 0.44)
+true move ( 0.00,  1.73)  second picture differs from the first row's by at most 0.0000  found (0.75, 0.44)
+true move ( 1.50, -0.87)  second picture differs from the first row's by at most 0.0000  found (0.75, 0.44)
+--- how far does it reach?
+shift in px   1 step  10 steps  2 levels  3 levels  4 levels
+   1, 0.5       1.00      1.00      1.00      1.00      1.00
+   2, 1         0.00      1.00      1.00      1.00      1.00
+   3, 0         0.00      0.93      1.00      1.00      1.00
+   4, 0         0.00      0.00      1.00      1.00      1.00
+   6, 0         0.00      0.00      0.98      1.00      1.00
+   8, 0         0.00      0.00      0.00      1.00      1.00
+  12, 0         0.00      0.00      0.00      0.00      1.00
+--- texture against error
+smaller eigenvalue    median error   wrong by over 0.5 px
+      8 to    16         0.24 px            19%
+     16 to    24         0.16 px             1%
+     24 to    43         0.12 px             2%
+     43 to    86         0.11 px             4%
+     86 to   220         0.09 px             0%
+    220 to  1218         0.04 px             0%
+--- 200 corners of the cup scene
+ours    median error 0.011 px, wrong by over 1 px: 18%
+OpenCV  median error 0.010 px, wrong by over 1 px: 22%
+the two answers differ by a median of 0.005 px

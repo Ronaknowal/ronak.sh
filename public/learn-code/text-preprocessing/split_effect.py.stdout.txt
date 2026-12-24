@@ -1,0 +1,29 @@
+training rows that copy a test row: 1,762 of 120,000
+matched test rows: 1,245; unmatched: 6,355
+
+gain = accuracy with copies minus accuracy without, same training size, in points [95% interval]
+
+stress, logistic regression, 10,000 training rows, 5 draws
+  all test rows  with 89.14   without 88.97   gain +0.17 [-0.22, +0.56]
+  matched        with 90.60   without 87.94   gain +2.67 [+1.41, +3.96]
+  unmatched      with 88.86   without 89.17   gain -0.31 [-0.68, +0.06]
+  matched gain minus unmatched gain: +2.98 [+1.77, +4.27]
+
+stress, nearest neighbour, 10,000 training rows, 5 draws
+  all test rows  with 83.48   without 82.93   gain +0.55 [+0.06, +1.02]
+  matched        with 89.14   without 82.91   gain +6.23 [+4.42, +8.05]
+  unmatched      with 82.37   without 82.93   gain -0.56 [-1.01, -0.08]
+  matched gain minus unmatched gain: +6.79 [+4.86, +8.80]
+
+natural, logistic regression, 118,238 training rows, 5 draws
+  all test rows  with 91.94   without 91.74   gain +0.21 [+0.03, +0.39]
+  matched        with 90.97   without 89.64   gain +1.33 [+0.57, +2.26]
+  unmatched      with 92.13   without 92.15   gain -0.02 [-0.16, +0.14]
+  matched gain minus unmatched gain: +1.35 [+0.52, +2.18]
+
+natural, nearest neighbour, 118,238 training rows, 5 draws
+  all test rows  with 88.16   without 87.74   gain +0.42 [+0.07, +0.77]
+  matched        with 89.30   without 86.35   gain +2.96 [+1.04, +4.85]
+  unmatched      with 87.94   without 88.01   gain -0.07 [-0.23, +0.08]
+  matched gain minus unmatched gain: +3.03 [+1.10, +4.94]
+

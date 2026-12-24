@@ -1,0 +1,23 @@
+frames per label, centred:
+  quiet  0.00 to 0.20 s   frames 0 to 19
+  s      0.20 to 0.37 s   frames 20 to 36
+  ee     0.37 to 0.62 s   frames 37 to 61
+  quiet  0.62 to 0.70 s   frames 62 to 69
+  t      0.70 to 0.75 s   frames 70 to 74
+  oo     0.75 to 1.02 s   frames 75 to 101
+  quiet  1.02 to 1.20 s   frames 102 to 119
+
+uncentred features read with the centred clock: 6 of 118 labels wrong
+
+22,050 samples per second, hop 220, written down as 10 ms
+  after   1.2 s the notes say 1.203 s: 2.7 ms too large
+  after    60 s the notes say 60.136 s: 136.4 ms too large
+  after   600 s the notes say 601.364 s: 1363.6 ms too large
+
+0.209 s: librosa.time_to_frames 20   nearest centre 21
+2.010 s: librosa.time_to_frames 200   whole samples first 201   because 2.01 x 16000 = 32159.999999999996
+times 0.01, 0.02, ... 19.99 s that come out one frame early: 18 of 1999
+
+frame 20: 0.2 s;  with n_fft given: 0.2125 s
+click at 0.500 s, center=True: strongest column 50, whose time is 0.5 s
+click at 0.500 s, center=False: strongest column 49, whose time is 0.5025 s

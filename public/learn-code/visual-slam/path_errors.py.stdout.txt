@@ -1,0 +1,16 @@
+Five positions
+  not aligned       0.971
+  rigid             0.576   (scale 1.00)
+  with scale        0.060   (scale 2.03)
+
+Walk round a 5 m square, 40 steps of 0.5 m; errors in metres
+  mistake                      absolute, rigid  absolute, with scale  relative, 1 step          8 steps
+  5 degree slip at step 3                0.024                 0.024    0.000, 0.79 deg            0.080
+  5 degree slip at step 20               0.190                 0.169    0.000, 0.79 deg            0.090
+  5 degree slip at step 37               0.024                 0.024    0.000, 0.79 deg            0.028
+  every step 10% short                   0.291                 0.000    0.050, 0.00 deg            0.349
+
+How a miss grows: 4,000 straight walks, 0.5 m per step, RMS miss in metres
+  steps                          50     100     200     400
+  0.2 degree random turn       0.357   1.010   2.838   8.000
+  5 mm random shift            0.050   0.071   0.099   0.140

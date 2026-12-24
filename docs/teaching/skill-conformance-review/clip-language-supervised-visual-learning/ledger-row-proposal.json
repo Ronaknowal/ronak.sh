@@ -1,0 +1,54 @@
+{
+  "topicId": "clip-language-supervised-visual-learning",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/clip-language-supervised-visual-learning/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T04:14:54.000Z",
+      "manuscript": "src/learn/data/topics/clip.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/clip-reading-flow/ClipFigures.jsx",
+      "files": {
+        "src/learn/data/topics/clip.jsx": "6ae9aa76525bc0b719fd5f528aed85b18126595894e0191594d87acd9687e36f",
+        "src/learn/data/clip-results.js": "f883c969a88feafa97c8614d852fd757d6596257980d38c144c1579980b523b0",
+        "src/learn/data/clip-tables.js": "438de65f9d275c416038f5c1f1c480d24feaaa290eaa3ae83c0a236b7c9ef407",
+        "src/learn/components/lesson-labs/clip-reading-flow/ClipShared.jsx": "69880ef42c559149344f33a91258a9886308049d6d9a18ef7fa66503c0bf317a",
+        "src/learn/components/lesson-labs/clip-reading-flow/ClipFigures.jsx": "c94e4629b56cd005fc641a77c7b1bf912b359b0f1a4245946d586bf88190e8ae",
+        "src/learn/components/lesson-labs/clip-reading-flow/ClipLabs.jsx": "8ef9ce952109a0bedad0787800b23f0e5a81acdfbda4fed8bd1c26a7ddd790f6",
+        "src/learn/components/lesson-labs/clip-reading-flow/clip-reader.css": "c264e88b9fab3cc1496851f8aa6a8dbb5b4a8d52d0eb4e5142245efc37d8f6eb",
+        "public/learn-code/clip/README.md": "2394a6e6f0596298f4efc49451ef35f132f17f4ede1f481a5f8da969c39f665f",
+        "public/learn-code/clip/clip_core.py": "0cf1f2c0fbe239cabe6300e774871f89e6963ac4c412732930378afeae5a3424",
+        "public/learn-code/clip/clip_core.stdout.txt": "9ace527216a689e1747efdac0902c9f18bdcc9bbd30c3b83b28c9d4234085e35",
+        "public/learn-code/clip/counting.py": "d95710e7a719e6b0d3a688cf354523dac652eaf002b1ebe96ca9a0cb3f2ba485",
+        "public/learn-code/clip/counting.stdout.txt": "6494de2d1f8bac2c65bdc9211a6976df72196954da5731a5a862ca6d8f996911",
+        "public/learn-code/clip/data-provenance.md": "e5beb8e905e30e34dee813a74c06e7b0c9debddb6cf3e940fbf2565f2aab9b1b",
+        "public/learn-code/clip/probe.py": "781a267b4651d03f9490ba5f6fcdb09424649ea8a20834d6c8216f6dd78206e5",
+        "public/learn-code/clip/probe.stdout.txt": "64ad7e8435332e96dab07c751877313fba3033843e2432ff5ec35d2de86f8561",
+        "public/learn-code/clip/scenes.py": "f348ae87d61335005b776c3f3f663c2446f288cbbc2375f2d0ca4db1925e1d3a",
+        "public/learn-code/clip/scenes.stdout.txt": "ab246f28cc43995b6337177e5130f290eaa545ef06c70f9c4408015bef6e2cc2",
+        "public/learn-code/clip/symmetric_loss.py": "f20714424296d136e921f308bfa4c93f9e9d752373c72865192d0d5f8fab512b",
+        "public/learn-code/clip/symmetric_loss.stdout.txt": "a6952657c8445469fd1b454fc50f5fa7d52648114180721b01e9da38849f7e92",
+        "public/learn-code/clip/tiny_clip.py": "1e211b89e357c01d886107a7dbd500e5125f546d6e865a289743f532ea2758b0",
+        "public/learn-code/clip/tiny_clip.stdout.txt": "37c2eb4d5afda394e7cf2959c54a4b18c1023b6562325089fca7eea2b5e610ae",
+        "public/learn-code/clip/written_words.py": "8ff289ea9f410b20af0c09704e80753e399bb9225af5bdf1f114281d7413c9ad",
+        "public/learn-code/clip/written_words.stdout.txt": "191d6c1b37f4ea51ad050833d5148a5860d2d9e19c02ecb5f533b7c318f02895",
+        "public/learn-code/clip/zero_shot.py": "a8afb9a45292ec77a061bd19afc90d2d894f36e2920ce0cbbc60eb52f5fdb59b",
+        "public/learn-code/clip/zero_shot.stdout.txt": "b3de391bfe421ec14e35d3ab6d8b840291ce8f861c34c4fa33bcdb6f21ab50b9",
+        "public/learn-code/clip/photos/brick.jpg": "16bcd8ff7982baab575bf9fe285dc9b5404f5b610a7bc9397cebcbc766290787",
+        "public/learn-code/clip/photos/cat.jpg": "192916084cd169230c26a83d9fa82e003a58ac775c0f91c351ae9e354bd8ef9a",
+        "public/learn-code/clip/photos/coffee.jpg": "d5c6f4bf032d64ae204c5367ed03d4d0221c6bb50f7005e4774852afad8838d7",
+        "public/learn-code/clip/photos/galaxies.jpg": "79313739cef9050ade0b706cb52b0fae5d6cfe4a76059a33624d69c6fa5f1809",
+        "public/learn-code/clip/photos/grass.jpg": "61463ff771fb9ea70d6ca5844bd704bf17fb67eb123e5ba8069c6e0d7c0f43e5",
+        "public/learn-code/clip/photos/gravel.jpg": "eeacfa9a3bb2f016020b89e40cbf740048872d237c5e50c616ae1c8ed3f6a1e5",
+        "public/learn-code/clip/photos/horse.jpg": "42c751a57cf0ac2f9160eb06d673f1bcf12ec59d0489df7e3852d6306b97f2b1",
+        "public/learn-code/clip/photos/motorcycle.jpg": "327372a1ac4e406a70e598fc5826b3abebe514d4a439601df17a9a2e8c4f3fce",
+        "public/learn-code/clip/photos/temple.jpg": "a0ebcc4e90c46ef5e3967eb686366cb7ced968e3800b08a399cee19dcef009bc"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

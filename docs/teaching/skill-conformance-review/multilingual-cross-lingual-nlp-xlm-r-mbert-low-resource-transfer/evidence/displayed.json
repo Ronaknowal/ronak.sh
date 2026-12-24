@@ -1,0 +1,182 @@
+{
+ "pairs": [
+  {
+   "kind": 0,
+   "n": 0,
+   "readout": "0 pairs, 30,000 texts in B: the rotation gets 30.2% (single splits 18.5 to 52.0). Without a pair there is no rotation and no list to read, so B is only centred.",
+   "label": "Accuracy in B with 30,000 texts in B. 0 pairs: rotation 30.2; 20 pairs: rotation 66.0, listed words 29.8; 50 pairs: rotation 79.7, listed words 33.2; 100 pairs: rotation 82.5, listed words 38.3; 300 pairs: rotation 83.5, listed words 53.5; 600 pairs: rotation 83.6, listed words 64.3."
+  },
+  {
+   "kind": 0,
+   "n": 20,
+   "readout": "20 pairs, 30,000 texts in B: the rotation gets 66.0% (single splits 61.6 to 68.3). The listed words alone get 29.8%, so the rotation is 36.2 points ahead.",
+   "label": "Accuracy in B with 30,000 texts in B. 0 pairs: rotation 30.2; 20 pairs: rotation 66.0, listed words 29.8; 50 pairs: rotation 79.7, listed words 33.2; 100 pairs: rotation 82.5, listed words 38.3; 300 pairs: rotation 83.5, listed words 53.5; 600 pairs: rotation 83.6, listed words 64.3."
+  },
+  {
+   "kind": 0,
+   "n": 50,
+   "readout": "50 pairs, 30,000 texts in B: the rotation gets 79.7% (single splits 79.0 to 80.4). The listed words alone get 33.2%, so the rotation is 46.5 points ahead.",
+   "label": "Accuracy in B with 30,000 texts in B. 0 pairs: rotation 30.2; 20 pairs: rotation 66.0, listed words 29.8; 50 pairs: rotation 79.7, listed words 33.2; 100 pairs: rotation 82.5, listed words 38.3; 300 pairs: rotation 83.5, listed words 53.5; 600 pairs: rotation 83.6, listed words 64.3."
+  },
+  {
+   "kind": 0,
+   "n": 100,
+   "readout": "100 pairs, 30,000 texts in B: the rotation gets 82.5% (single splits 82.1 to 82.7). The listed words alone get 38.3%, so the rotation is 44.2 points ahead.",
+   "label": "Accuracy in B with 30,000 texts in B. 0 pairs: rotation 30.2; 20 pairs: rotation 66.0, listed words 29.8; 50 pairs: rotation 79.7, listed words 33.2; 100 pairs: rotation 82.5, listed words 38.3; 300 pairs: rotation 83.5, listed words 53.5; 600 pairs: rotation 83.6, listed words 64.3."
+  },
+  {
+   "kind": 0,
+   "n": 300,
+   "readout": "300 pairs, 30,000 texts in B: the rotation gets 83.5% (single splits 83.2 to 83.8). The listed words alone get 53.5%, so the rotation is 30.0 points ahead.",
+   "label": "Accuracy in B with 30,000 texts in B. 0 pairs: rotation 30.2; 20 pairs: rotation 66.0, listed words 29.8; 50 pairs: rotation 79.7, listed words 33.2; 100 pairs: rotation 82.5, listed words 38.3; 300 pairs: rotation 83.5, listed words 53.5; 600 pairs: rotation 83.6, listed words 64.3."
+  },
+  {
+   "kind": 0,
+   "n": 600,
+   "readout": "600 pairs, 30,000 texts in B: the rotation gets 83.6% (single splits 83.4 to 84.0). The listed words alone get 64.3%, so the rotation is 19.4 points ahead.",
+   "label": "Accuracy in B with 30,000 texts in B. 0 pairs: rotation 30.2; 20 pairs: rotation 66.0, listed words 29.8; 50 pairs: rotation 79.7, listed words 33.2; 100 pairs: rotation 82.5, listed words 38.3; 300 pairs: rotation 83.5, listed words 53.5; 600 pairs: rotation 83.6, listed words 64.3."
+  },
+  {
+   "kind": 1,
+   "n": 0,
+   "readout": "0 pairs, 5,000 texts in B: the rotation gets 32.5% (single splits 3.3 to 73.1). Without a pair there is no rotation and no list to read, so B is only centred.",
+   "label": "Accuracy in B with 5,000 texts in B. 0 pairs: rotation 32.5; 20 pairs: rotation 53.8, listed words 30.0; 50 pairs: rotation 71.5, listed words 33.5; 100 pairs: rotation 78.2, listed words 39.4; 300 pairs: rotation 81.4, listed words 53.6; 600 pairs: rotation 81.9, listed words 64.6."
+  },
+  {
+   "kind": 1,
+   "n": 20,
+   "readout": "20 pairs, 5,000 texts in B: the rotation gets 53.8% (single splits 48.7 to 59.6). The listed words alone get 30.0%, so the rotation is 23.7 points ahead.",
+   "label": "Accuracy in B with 5,000 texts in B. 0 pairs: rotation 32.5; 20 pairs: rotation 53.8, listed words 30.0; 50 pairs: rotation 71.5, listed words 33.5; 100 pairs: rotation 78.2, listed words 39.4; 300 pairs: rotation 81.4, listed words 53.6; 600 pairs: rotation 81.9, listed words 64.6."
+  },
+  {
+   "kind": 1,
+   "n": 50,
+   "readout": "50 pairs, 5,000 texts in B: the rotation gets 71.5% (single splits 66.8 to 74.3). The listed words alone get 33.5%, so the rotation is 38.0 points ahead.",
+   "label": "Accuracy in B with 5,000 texts in B. 0 pairs: rotation 32.5; 20 pairs: rotation 53.8, listed words 30.0; 50 pairs: rotation 71.5, listed words 33.5; 100 pairs: rotation 78.2, listed words 39.4; 300 pairs: rotation 81.4, listed words 53.6; 600 pairs: rotation 81.9, listed words 64.6."
+  },
+  {
+   "kind": 1,
+   "n": 100,
+   "readout": "100 pairs, 5,000 texts in B: the rotation gets 78.2% (single splits 76.9 to 78.8). The listed words alone get 39.4%, so the rotation is 38.8 points ahead.",
+   "label": "Accuracy in B with 5,000 texts in B. 0 pairs: rotation 32.5; 20 pairs: rotation 53.8, listed words 30.0; 50 pairs: rotation 71.5, listed words 33.5; 100 pairs: rotation 78.2, listed words 39.4; 300 pairs: rotation 81.4, listed words 53.6; 600 pairs: rotation 81.9, listed words 64.6."
+  },
+  {
+   "kind": 1,
+   "n": 300,
+   "readout": "300 pairs, 5,000 texts in B: the rotation gets 81.4% (single splits 80.9 to 82.1). The listed words alone get 53.6%, so the rotation is 27.8 points ahead.",
+   "label": "Accuracy in B with 5,000 texts in B. 0 pairs: rotation 32.5; 20 pairs: rotation 53.8, listed words 30.0; 50 pairs: rotation 71.5, listed words 33.5; 100 pairs: rotation 78.2, listed words 39.4; 300 pairs: rotation 81.4, listed words 53.6; 600 pairs: rotation 81.9, listed words 64.6."
+  },
+  {
+   "kind": 1,
+   "n": 600,
+   "readout": "600 pairs, 5,000 texts in B: the rotation gets 81.9% (single splits 81.0 to 83.0). The listed words alone get 64.6%, so the rotation is 17.3 points ahead.",
+   "label": "Accuracy in B with 5,000 texts in B. 0 pairs: rotation 32.5; 20 pairs: rotation 53.8, listed words 30.0; 50 pairs: rotation 71.5, listed words 33.5; 100 pairs: rotation 78.2, listed words 39.4; 300 pairs: rotation 81.4, listed words 53.6; 600 pairs: rotation 81.9, listed words 64.6."
+  },
+  {
+   "kind": 2,
+   "n": 0,
+   "readout": "0 pairs, 1,000 texts in B: the rotation gets 18.4% (single splits 4.7 to 25.1). Without a pair there is no rotation and no list to read, so B is only centred.",
+   "label": "Accuracy in B with 1,000 texts in B. 0 pairs: rotation 18.4; 20 pairs: rotation 42.4, listed words 30.6; 50 pairs: rotation 57.2, listed words 34.2; 100 pairs: rotation 68.4, listed words 40.7; 300 pairs: rotation 74.2, listed words 56.3; 600 pairs: rotation 77.1, listed words 66.9."
+  },
+  {
+   "kind": 2,
+   "n": 20,
+   "readout": "20 pairs, 1,000 texts in B: the rotation gets 42.4% (single splits 37.4 to 47.7). The listed words alone get 30.6%, so the rotation is 11.8 points ahead.",
+   "label": "Accuracy in B with 1,000 texts in B. 0 pairs: rotation 18.4; 20 pairs: rotation 42.4, listed words 30.6; 50 pairs: rotation 57.2, listed words 34.2; 100 pairs: rotation 68.4, listed words 40.7; 300 pairs: rotation 74.2, listed words 56.3; 600 pairs: rotation 77.1, listed words 66.9."
+  },
+  {
+   "kind": 2,
+   "n": 50,
+   "readout": "50 pairs, 1,000 texts in B: the rotation gets 57.2% (single splits 53.6 to 64.0). The listed words alone get 34.2%, so the rotation is 23.0 points ahead.",
+   "label": "Accuracy in B with 1,000 texts in B. 0 pairs: rotation 18.4; 20 pairs: rotation 42.4, listed words 30.6; 50 pairs: rotation 57.2, listed words 34.2; 100 pairs: rotation 68.4, listed words 40.7; 300 pairs: rotation 74.2, listed words 56.3; 600 pairs: rotation 77.1, listed words 66.9."
+  },
+  {
+   "kind": 2,
+   "n": 100,
+   "readout": "100 pairs, 1,000 texts in B: the rotation gets 68.4% (single splits 63.1 to 71.7). The listed words alone get 40.7%, so the rotation is 27.7 points ahead.",
+   "label": "Accuracy in B with 1,000 texts in B. 0 pairs: rotation 18.4; 20 pairs: rotation 42.4, listed words 30.6; 50 pairs: rotation 57.2, listed words 34.2; 100 pairs: rotation 68.4, listed words 40.7; 300 pairs: rotation 74.2, listed words 56.3; 600 pairs: rotation 77.1, listed words 66.9."
+  },
+  {
+   "kind": 2,
+   "n": 300,
+   "readout": "300 pairs, 1,000 texts in B: the rotation gets 74.2% (single splits 71.3 to 75.7). The listed words alone get 56.3%, so the rotation is 17.9 points ahead.",
+   "label": "Accuracy in B with 1,000 texts in B. 0 pairs: rotation 18.4; 20 pairs: rotation 42.4, listed words 30.6; 50 pairs: rotation 57.2, listed words 34.2; 100 pairs: rotation 68.4, listed words 40.7; 300 pairs: rotation 74.2, listed words 56.3; 600 pairs: rotation 77.1, listed words 66.9."
+  },
+  {
+   "kind": 2,
+   "n": 600,
+   "readout": "600 pairs, 1,000 texts in B: the rotation gets 77.1% (single splits 76.3 to 78.3). The listed words alone get 66.9%, so the rotation is 10.1 points ahead.",
+   "label": "Accuracy in B with 1,000 texts in B. 0 pairs: rotation 18.4; 20 pairs: rotation 42.4, listed words 30.6; 50 pairs: rotation 57.2, listed words 34.2; 100 pairs: rotation 68.4, listed words 40.7; 300 pairs: rotation 74.2, listed words 56.3; 600 pairs: rotation 77.1, listed words 66.9."
+  },
+  {
+   "kind": 3,
+   "n": 0,
+   "readout": "0 pairs, 30,000 texts in B, words in random order: the rotation gets 26.3% (single splits 25.5 to 28.0). Without a pair there is no rotation and no list to read, so B is only centred.",
+   "label": "Accuracy in B with 30,000 texts in B, words in random order. 0 pairs: rotation 26.3; 20 pairs: rotation 24.7, listed words 29.8; 50 pairs: rotation 25.3, listed words 33.2; 100 pairs: rotation 25.1, listed words 38.3; 300 pairs: rotation 26.3, listed words 53.5; 600 pairs: rotation 27.0, listed words 64.3."
+  },
+  {
+   "kind": 3,
+   "n": 20,
+   "readout": "20 pairs, 30,000 texts in B, words in random order: the rotation gets 24.7% (single splits 23.6 to 26.0). The listed words alone get 29.8%, so the rotation is 5.1 points behind.",
+   "label": "Accuracy in B with 30,000 texts in B, words in random order. 0 pairs: rotation 26.3; 20 pairs: rotation 24.7, listed words 29.8; 50 pairs: rotation 25.3, listed words 33.2; 100 pairs: rotation 25.1, listed words 38.3; 300 pairs: rotation 26.3, listed words 53.5; 600 pairs: rotation 27.0, listed words 64.3."
+  },
+  {
+   "kind": 3,
+   "n": 50,
+   "readout": "50 pairs, 30,000 texts in B, words in random order: the rotation gets 25.3% (single splits 24.2 to 26.1). The listed words alone get 33.2%, so the rotation is 7.9 points behind.",
+   "label": "Accuracy in B with 30,000 texts in B, words in random order. 0 pairs: rotation 26.3; 20 pairs: rotation 24.7, listed words 29.8; 50 pairs: rotation 25.3, listed words 33.2; 100 pairs: rotation 25.1, listed words 38.3; 300 pairs: rotation 26.3, listed words 53.5; 600 pairs: rotation 27.0, listed words 64.3."
+  },
+  {
+   "kind": 3,
+   "n": 100,
+   "readout": "100 pairs, 30,000 texts in B, words in random order: the rotation gets 25.1% (single splits 24.6 to 25.9). The listed words alone get 38.3%, so the rotation is 13.1 points behind.",
+   "label": "Accuracy in B with 30,000 texts in B, words in random order. 0 pairs: rotation 26.3; 20 pairs: rotation 24.7, listed words 29.8; 50 pairs: rotation 25.3, listed words 33.2; 100 pairs: rotation 25.1, listed words 38.3; 300 pairs: rotation 26.3, listed words 53.5; 600 pairs: rotation 27.0, listed words 64.3."
+  },
+  {
+   "kind": 3,
+   "n": 300,
+   "readout": "300 pairs, 30,000 texts in B, words in random order: the rotation gets 26.3% (single splits 25.2 to 27.5). The listed words alone get 53.5%, so the rotation is 27.1 points behind.",
+   "label": "Accuracy in B with 30,000 texts in B, words in random order. 0 pairs: rotation 26.3; 20 pairs: rotation 24.7, listed words 29.8; 50 pairs: rotation 25.3, listed words 33.2; 100 pairs: rotation 25.1, listed words 38.3; 300 pairs: rotation 26.3, listed words 53.5; 600 pairs: rotation 27.0, listed words 64.3."
+  },
+  {
+   "kind": 3,
+   "n": 600,
+   "readout": "600 pairs, 30,000 texts in B, words in random order: the rotation gets 27.0% (single splits 26.2 to 27.9). The listed words alone get 64.3%, so the rotation is 37.3 points behind.",
+   "label": "Accuracy in B with 30,000 texts in B, words in random order. 0 pairs: rotation 26.3; 20 pairs: rotation 24.7, listed words 29.8; 50 pairs: rotation 25.3, listed words 33.2; 100 pairs: rotation 25.1, listed words 38.3; 300 pairs: rotation 26.3, listed words 53.5; 600 pairs: rotation 27.0, listed words 64.3."
+  }
+ ],
+ "wrong": "Accuracy in B when some of 300 partners are wrong. 0 percent wrong: rotation 83.5, listed words 53.5; 25 percent wrong: rotation 83.0, listed words 48.2; 50 percent wrong: rotation 80.3, listed words 41.1; 75 percent wrong: rotation 66.1, listed words 33.6; 100 percent wrong: rotation 25.1, listed words 25.5.",
+ "labels": "Accuracy in B by number of labelled B texts. 0: together 82.5, alone not possible; 20: together 82.5, alone 65.3; 100: together 82.9, alone 79.5; 500: together 83.6, alone 82.7; 2000: together 84.4, alone 84.3.",
+ "labelTable": [
+  [
+   "0",
+   "82.5",
+   "—"
+  ],
+  [
+   "20",
+   "82.5",
+   "65.3"
+  ],
+  [
+   "100",
+   "82.9",
+   "79.5"
+  ],
+  [
+   "500",
+   "83.6",
+   "82.7"
+  ],
+  [
+   "2,000",
+   "84.4",
+   "84.3"
+  ]
+ ],
+ "floors": [
+  "27.2",
+  "27.2",
+  "27.2"
+ ]
+}

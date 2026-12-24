@@ -1,0 +1,102 @@
+# Harrow Vale, an invented county. Every person, firm and place is made up.
+# id | title | type | other names | earlier links | description
+tas1 | Orrin Tasker | PER | Tasker | 64 | Engineer who designed the two road bridges over the Harrow and the footbridge at the lower lock.
+tas2 | Orla Tasker | PER | Tasker | 9 | Captain of the passenger ferry Linnet on the crossing from Harrow Quay to the market town.
+tas3 | Tasker & Daughters | ORG | Tasker | 17 | Boatyard on the east bank that builds and repairs wooden hulls, founded by three sisters.
+tas4 | Tasker Green | LOC | Tasker | 5 | Small park beside the old tram depot, with a bandstand and a row of limes.
+bri1 | Brindle Moor | LOC | Brindle | 52 | Open heath north of the county town, known for ground-nesting birds and peat.
+bri2 | Hester Brindle | PER | Brindle | 14 | Teacher who ran evening classes in reading for dock workers.
+bri3 | Brindle Brothers | ORG | Brindle | 8 | Haulage firm with nine lorries that carries grain and gravel across the county.
+bri4 | Jonah Brindle | PER | Brindle | 3 | Goalkeeper of the Harrow Rovers football side, later its trainer.
+caw1 | Cawdrey Hospital | ORG | Cawdrey | 71 | Largest hospital in the county, with the only burns unit.
+caw2 | Silas Cawdrey | PER | Cawdrey | 20 | Painter of harbour scenes and storms, who also drew book covers for Sallowby Press.
+caw3 | Cawdrey Lane | LOC | Cawdrey | 6 | Steep cobbled street between the fish market and the chapel.
+caw4 | Petra Cawdrey | PER | Cawdrey | 2 | Beekeeper who sells honey and teaches the care of hives.
+fen1 | Idris Fenwright | PER | Fenwright | 47 | Judge at the county court, known for his rulings on fishing rights.
+fen2 | Fenwright Foundry | ORG | Fenwright | 19 | Iron works that cast bells, stoves and the railings of the promenade.
+fen3 | Cora Fenwright | PER | Fenwright | 7 | Trumpet player whose dance band performs with the Sallowby Players.
+fen4 | Fenwright Point | LOC | Fenwright | 3 | Rocky headland with a lighthouse, west of Harrow Quay.
+mar1 | Marlpit | LOC | | 58 | Village in the chalk hills with a Saxon church and no shop.
+mar2 | Marlpit Cider Company | ORG | Marlpit | 15 | Maker of dry cider from its own orchards, based in an old barn.
+mar3 | Jonty Marlpit | PER | Marlpit | 7 | Radio presenter who hosts the breakfast programme.
+mar4 | Marlpit Rangers | ORG | Marlpit | 3 | Cricket club of farm workers that plays on Sunday afternoons.
+osg1 | Osgathe College | ORG | Osgathe | 44 | College for adult students that teaches nursing, carpentry and bookkeeping.
+osg2 | Rhoda Osgathe | PER | Osgathe | 16 | Geologist who mapped the chalk hills and collects fossils.
+osg3 | Osgathe Bay | LOC | Osgathe | 9 | Shallow bay with mud flats where seals rest at low tide.
+osg4 | Emmet Osgathe | PER | Osgathe | 2 | Baker who won the county prize for rye bread.
+sal1 | Sallowby | LOC | | 66 | Market town across the estuary, where the ferry from Harrow Quay lands.
+sal2 | Sallowby Press | ORG | Sallowby | 13 | Printer and publisher of local maps and hymn books.
+sal3 | Winifred Sallowby | PER | Sallowby | 6 | Surgeon who brought keyhole operations to the county.
+sal4 | Sallowby Players | ORG | Sallowby | 4 | Amateur theatre company that stages a comedy every winter.
+ark1 | Maud Arkwell | PER | Arkwell | 61 | Botanist who catalogued the marsh orchids and led the county herbarium.
+ark2 | Arkwell Motors | ORG | Arkwell | 18 | Garage and dealer in used tractors beside the ring road.
+ark3 | Dorian Arkwell | PER | Arkwell | 9 | Chess master who won the national title twice and writes a weekly column for the Rookhampton Courier.
+ark4 | Arkwell Sands | LOC | Arkwell | 3 | Long beach of pale dunes, closed in spring for nesting terns.
+bex1 | Bexhollow | LOC | | 55 | Mining village whose pit closed in 1983, now home to a heritage railway.
+bex2 | Bexhollow Savings Bank | ORG | Bexhollow | 21 | Mutual bank that lends to small farms and shops, with its head office facing Gristwood Station.
+bex3 | Tamsin Bexhollow | PER | Bexhollow | 8 | Violin maker with a workshop above the corn exchange.
+bex4 | Bexhollow United | ORG | Bexhollow | 4 | Women's football club that plays in the county league.
+cor1 | Leopold Corvane | PER | Corvane | 73 | Architect of the town hall, the concert hall and the public baths.
+cor2 | Corvane Airfield | LOC | Corvane | 12 | Grass airstrip used by gliders and the air ambulance.
+cor3 | Beatrix Corvane | PER | Corvane | 7 | Novelist who writes sea stories under her own name and thrillers under another.
+cor4 | Corvane Textiles | ORG | Corvane | 2 | Mill that weaves blankets and sailcloth from local wool.
+dun1 | Dunmarrow Castle | LOC | Dunmarrow | 49 | Ruined fortress on a hill, with a moat and a dungeon.
+dun2 | Isaac Dunmarrow | PER | Dunmarrow | 16 | Clockmaker who served his apprenticeship at Larkspire Optics and kept the tower clock running.
+dun3 | Dunmarrow Brewery | ORG | Dunmarrow | 10 | Maker of dark beer, powered by its own water wheel.
+dun4 | Freya Dunmarrow | PER | Dunmarrow | 3 | Vet who treats horses and farm cattle.
+ell1 | Nora Ellerquist | PER | Ellerquist | 52 | Mayor of Harrow Quay for three terms, who brought in free buses.
+ell2 | Ellerquist Shipping | ORG | Ellerquist | 24 | Freight line with four cargo ships that trades in timber and salt.
+ell3 | Anton Ellerquist | PER | Ellerquist | 6 | Astronomer at Ivermoor University who discovered a comet from his garden.
+ell4 | Ellerquist Island | LOC | Ellerquist | 2 | Low island with a seabird colony and a ruined priory.
+far1 | Farthingale Theatre | ORG | Farthingale | 57 | Playhouse with 600 seats and a painted ceiling.
+far2 | Percy Farthingale | PER | Farthingale | 19 | Butterfly collector whose cabinets fill a room of the Thornquay Museum.
+far3 | Farthingale Farm | LOC | Farthingale | 7 | Dairy farm on the flood plain that makes a soft blue cheese.
+far4 | Ottoline Farthingale | PER | Farthingale | 3 | Solicitor who defends tenants against eviction.
+gri1 | Gristwood | LOC | | 46 | Town at the railway junction, with a paper mill and a Thursday market.
+gri2 | Gristwood Station | LOC | Gristwood | 22 | Rail station with five platforms, called Gristwood Halt until 1961.
+gri3 | Abel Gristwood | PER | Gristwood | 8 | Boxer who held the regional middleweight title.
+gri4 | Gristwood Choir | ORG | Gristwood | 3 | Male voice choir that sings in Welsh and English.
+hol1 | Hollinrake Quarry | LOC | Hollinrake | 40 | Slate quarry, flooded since 1990 and used by divers.
+hol2 | Vera Hollinrake | PER | Hollinrake | 23 | Chemist who invented a rustproof paint for Ellerquist Shipping.
+hol3 | Hollinrake Roofing & Tile | ORG | Hollinrake | 9 | Firm of roofers that restores old churches.
+hol4 | Caspian Hollinrake | PER | Hollinrake | 2 | Magician who performs on cruise liners.
+ive1 | Ivermoor University | ORG | Ivermoor | 68 | University with schools of law, marine science and music.
+ive2 | Ivermoor | LOC | | 25 | Cathedral city on the upper river, seat of the bishop.
+ive3 | Lucian Ivermoor | PER | Ivermoor | 5 | Chef with a seafood restaurant on a barge beside the Rookhampton Tramway.
+ive4 | Ivermoor Rowing Club | ORG | Ivermoor | 3 | Club that races eights and trains school crews.
+ket1 | Kettlebrook Reservoir | LOC | Kettlebrook | 43 | Lake behind a stone dam that supplies drinking water to the coast.
+ket2 | Agnes Kettlebrook | PER | Kettlebrook | 17 | Midwife who delivered two thousand babies in the hill villages.
+ket3 | Kettlebrook Dairy | ORG | Kettlebrook | 10 | Dairy that bottles milk and churns butter.
+ket4 | Rufus Kettlebrook | PER | Kettlebrook | 4 | Cyclist who holds the record for the coast-to-coast race.
+lar1 | Larkspire Abbey | LOC | Larkspire | 59 | Monastery church with a crooked spire and medieval glass.
+lar2 | Gideon Larkspire | PER | Larkspire | 14 | Poet of ploughing and rain, for years a friend of Conrad Stavering.
+lar3 | Larkspire Optics | ORG | Larkspire | 11 | Maker of lenses for microscopes and telescopes.
+lar4 | Juno Larkspire | PER | Larkspire | 2 | Diver who raised the wreck of a wartime submarine.
+mos1 | Mossgrave | LOC | | 50 | Fishing port known for herring and a stone pier.
+mos2 | Mossgrave Infirmary | ORG | Mossgrave | 20 | Clinic for lung diseases, founded for former miners.
+mos3 | Edda Mossgrave | PER | Mossgrave | 9 | Weather forecaster who broadcasts from a hut on Windlestraw Hill.
+mos4 | Toby Mossgrave | PER | Mossgrave | 3 | Potter who glazes bowls with wood ash.
+net1 | Nettlewick Prison | ORG | Nettlewick | 45 | Jail for 300 inmates, built round a courtyard.
+net2 | Ursula Nettlewick | PER | Nettlewick | 18 | Economist who chairs the board of Bexhollow Savings Bank.
+net3 | Nettlewick Wood | LOC | Nettlewick | 8 | Ancient oak forest with badger setts and charcoal pits.
+net4 | Nettlewick Toys | ORG | Nettlewick | 2 | Workshop that carves wooden animals and dolls' houses.
+pel1 | Harriet Pellworth | PER | Pellworth | 63 | Explorer who crossed the ice cap on skis.
+pel2 | Pellworth Canal | LOC | Pellworth | 15 | Waterway of 22 miles with eleven locks, dug to move coal.
+pel3 | Pellworth Insurance | ORG | Pellworth | 7 | Insurer of fishing boats and cargo.
+pel4 | Milo Pellworth | PER | Pellworth | 3 | Jazz pianist who plays in hotel bars.
+roo1 | Rookhampton | LOC | | 54 | Seaside resort with a funfair and a row of hotels.
+roo2 | Rookhampton Courier | ORG | Rookhampton | 22 | Weekly newspaper that prints tide tables and court reports.
+roo3 | Selwyn Rookhampton | PER | Rookhampton | 6 | Head gardener at Dunmarrow Castle, who bred a black tulip.
+roo4 | Rookhampton Tramway | ORG | Rookhampton | 4 | Electric line that runs along the seafront.
+sta1 | Conrad Stavering | PER | Stavering | 48 | Composer of two operas and many songs for children.
+sta2 | Stavering Bridge | LOC | Stavering | 19 | Iron toll bridge over the gorge, painted red.
+sta3 | Stavering Chemicals | ORG | Stavering | 8 | Works that makes fertiliser and chlorine.
+sta4 | Lettice Stavering | PER | Stavering | 3 | Judo champion who coaches blind athletes.
+tho1 | Thornquay | LOC | | 62 | Naval harbour with dry docks and a barracks.
+tho2 | Thornquay Museum | ORG | Thornquay | 16 | Collection of ship models, anchors and whaling tools.
+tho3 | Jasper Thornquay | PER | Thornquay | 9 | Photographer of street life and circus folk.
+tho4 | Thornquay Swimming Club | ORG | Thornquay | 2 | Sea swimmers who train all through the winter.
+win1 | Windlestraw Hill | LOC | Windlestraw | 41 | Highest hill in the county, with a radio mast and a cairn.
+win2 | Dorothea Windlestraw | PER | Windlestraw | 21 | First librarian of Ivermoor University, who later built up a library van for remote farms.
+win3 | Windlestraw Energy | ORG | Windlestraw | 9 | Operator of wind turbines and a tidal plant.
+win4 | Barnaby Windlestraw | PER | Windlestraw | 2 | Thatcher who repairs cottage roofs with reed.

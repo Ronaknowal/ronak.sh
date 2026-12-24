@@ -1,0 +1,431 @@
+3 seeds, 1000 test messages
+method    chrF by seed              mean   BLEU mean
+copy      no training               25.0         3.4
+nearest   no training               28.4         5.2
+alone     34.1  34.0  33.7          33.9         9.1
+blank     34.5  33.6  34.4          34.2        10.5
+slovak    41.1  41.1  40.8          41.0        15.2
+spanish   44.9  44.3  44.8          44.7        17.0
+
+Differences: average of the runs, 95% interval over runs and messages, then run by run
+chrF, the main score
+  alone - nearest     +5.6  [+4.6, +6.5]  +5.7 +5.6 +5.3
+  blank - nearest     +5.8  [+4.7, +6.8]  +6.1 +5.3 +6.0
+  blank - alone       +0.2  [-0.5, +1.0]  +0.4 -0.4 +0.7  zero is inside
+  slovak - alone      +7.0  [+6.3, +7.8]  +6.9 +7.1 +7.1
+  spanish - alone    +10.8  [+9.8, +11.7]  +10.8 +10.3 +11.1
+  slovak - blank      +6.8  [+5.9, +7.8]  +6.5 +7.4 +6.5
+  spanish - blank    +10.5  [+9.7, +11.4]  +10.4 +10.7 +10.5
+  spanish - slovak    +3.7  [+2.8, +4.6]  +3.8 +3.3 +4.0
+BLEU
+  alone - nearest     +3.9  [+2.9, +4.9]  +3.7 +4.0 +4.0
+  blank - nearest     +5.3  [+4.2, +6.4]  +5.6 +5.1 +5.2
+  blank - alone       +1.4  [+0.6, +2.2]  +1.8 +1.1 +1.2
+  slovak - alone      +6.1  [+4.9, +7.2]  +6.0 +6.0 +6.2
+  spanish - alone     +7.9  [+6.7, +9.0]  +7.7 +7.6 +8.2
+  slovak - blank      +4.7  [+3.6, +5.9]  +4.2 +4.9 +5.0
+  spanish - blank     +6.5  [+5.3, +7.6]  +5.9 +6.5 +7.0
+  spanish - slovak    +1.8  [+0.8, +2.8]  +1.7 +1.6 +2.0
+
+low_resource.py --floors
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+Catalan test word forms that also occur in Spanish: 21%, in Slovak: 5%
+ca, 1,667 training messages; look-up compares char_wb runs of 2 to 4 (chosen on development messages)
+  copy      test: BLEU 3.4  chrF 25.0
+  nearest   test: BLEU 5.2  chrF 28.4
+
+The 16 trials, development messages only (seed 9)
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+alone: large, dropout 0.2, 2000 steps, seed 9
+step   250  loss 5.12  development BLEU 0.0  chrF 8.1  23 s
+step   500  loss 1.90  development BLEU 7.1  chrF 26.3  41 s
+step   750  loss 1.50  development BLEU 7.7  chrF 28.8  63 s
+step  1000  loss 1.42  development BLEU 8.8  chrF 29.7  83 s
+step  1250  loss 1.36  development BLEU 8.5  chrF 29.1  103 s
+step  1500  loss 1.33  development BLEU 8.3  chrF 29.5  124 s
+step  1750  loss 1.32  development BLEU 8.8  chrF 30.4  145 s
+step  2000  loss 1.31  development BLEU 8.7  chrF 30.6  163 s
+kept step 2000
+development: BLEU 8.7  chrF 30.6
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+alone: large, dropout 0.4, 2000 steps, seed 9
+step   250  loss 5.99  development BLEU 0.0  chrF 5.0  18 s
+step   500  loss 3.37  development BLEU 5.5  chrF 22.3  37 s
+step   750  loss 2.50  development BLEU 8.0  chrF 29.3  57 s
+step  1000  loss 2.30  development BLEU 8.2  chrF 31.5  78 s
+step  1250  loss 2.05  development BLEU 9.4  chrF 31.9  101 s
+step  1500  loss 1.81  development BLEU 8.7  chrF 32.4  122 s
+step  1750  loss 1.94  development BLEU 8.6  chrF 32.7  140 s
+step  2000  loss 1.88  development BLEU 8.4  chrF 32.2  156 s
+kept step 1750
+development: BLEU 8.6  chrF 32.7
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+alone: large, dropout 0.4, 4000 steps, seed 9
+step   500  loss 3.35  development BLEU 5.5  chrF 23.0  44 s
+step  1000  loss 2.24  development BLEU 6.8  chrF 31.7  85 s
+step  1500  loss 1.77  development BLEU 8.1  chrF 30.9  134 s
+step  2000  loss 1.79  development BLEU 9.3  chrF 32.8  179 s
+step  2500  loss 1.64  development BLEU 8.9  chrF 33.2  220 s
+step  3000  loss 1.56  development BLEU 8.7  chrF 33.1  264 s
+step  3500  loss 1.52  development BLEU 8.4  chrF 32.7  305 s
+step  4000  loss 1.49  development BLEU 8.3  chrF 33.2  347 s
+kept step 4000
+development: BLEU 8.3  chrF 33.2
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+alone: small, dropout 0.2, 2000 steps, seed 9
+step   250  loss 6.09  development BLEU 0.0  chrF 3.9  12 s
+step   500  loss 3.18  development BLEU 3.6  chrF 21.0  23 s
+step   750  loss 2.24  development BLEU 6.0  chrF 25.9  33 s
+step  1000  loss 2.03  development BLEU 7.3  chrF 29.1  43 s
+step  1250  loss 1.82  development BLEU 8.5  chrF 29.2  54 s
+step  1500  loss 1.67  development BLEU 8.3  chrF 29.6  64 s
+step  1750  loss 1.75  development BLEU 8.6  chrF 29.7  76 s
+step  2000  loss 1.69  development BLEU 8.4  chrF 29.8  88 s
+kept step 2000
+development: BLEU 8.4  chrF 29.8
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+blank: large, dropout 0.2, 2000 steps, seed 9
+step   250  loss 6.05  development BLEU 0.0  chrF 6.9  27 s
+step   500  loss 3.77  development BLEU 4.3  chrF 20.6  51 s
+step   750  loss 4.80  development BLEU 5.7  chrF 26.4  71 s
+step  1000  loss 2.94  development BLEU 7.1  chrF 27.8  96 s
+step  1250  loss 2.76  development BLEU 7.4  chrF 28.0  120 s
+step  1500  loss 2.57  development BLEU 7.9  chrF 29.3  145 s
+step  1750  loss 1.56  development BLEU 7.8  chrF 29.7  169 s
+step  2000  loss 3.91  development BLEU 8.1  chrF 29.8  193 s
+kept step 2000
+development: BLEU 8.1  chrF 29.8
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+blank: large, dropout 0.4, 2000 steps, seed 9
+step   250  loss 6.37  development BLEU 0.0  chrF 6.1  20 s
+step   500  loss 4.96  development BLEU 0.0  chrF 12.6  38 s
+step   750  loss 5.10  development BLEU 5.4  chrF 21.4  61 s
+step  1000  loss 3.85  development BLEU 5.5  chrF 25.4  84 s
+step  1250  loss 3.63  development BLEU 6.4  chrF 28.3  109 s
+step  1500  loss 3.41  development BLEU 7.0  chrF 30.3  142 s
+step  1750  loss 2.37  development BLEU 7.7  chrF 30.6  164 s
+step  2000  loss 4.48  development BLEU 7.5  chrF 31.0  189 s
+kept step 2000
+development: BLEU 7.5  chrF 31.0
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+blank: large, dropout 0.4, 4000 steps, seed 9
+step   500  loss 4.95  development BLEU 1.2  chrF 13.1  35 s
+step  1000  loss 3.79  development BLEU 6.3  chrF 26.0  74 s
+step  1500  loss 3.32  development BLEU 9.2  chrF 30.4  110 s
+step  2000  loss 4.42  development BLEU 8.6  chrF 31.4  155 s
+step  2500  loss 2.97  development BLEU 10.4  chrF 33.1  198 s
+step  3000  loss 2.89  development BLEU 10.6  chrF 33.4  242 s
+step  3500  loss 4.54  development BLEU 10.1  chrF 33.2  285 s
+step  4000  loss 1.98  development BLEU 10.5  chrF 33.9  324 s
+kept step 4000
+development: BLEU 10.5  chrF 33.9
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+blank: small, dropout 0.2, 2000 steps, seed 9
+step   250  loss 6.33  development BLEU 0.0  chrF 4.8  13 s
+step   500  loss 4.76  development BLEU 1.6  chrF 14.7  25 s
+step   750  loss 5.05  development BLEU 4.1  chrF 20.8  37 s
+step  1000  loss 3.73  development BLEU 4.7  chrF 24.8  47 s
+step  1250  loss 3.52  development BLEU 5.8  chrF 27.4  58 s
+step  1500  loss 3.17  development BLEU 6.2  chrF 28.3  69 s
+step  1750  loss 2.16  development BLEU 6.1  chrF 27.7  79 s
+step  2000  loss 4.44  development BLEU 6.2  chrF 28.9  89 s
+kept step 2000
+development: BLEU 6.2  chrF 28.9
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+slovak: large, dropout 0.2, 2000 steps, seed 9
+step   250  loss 5.87  development BLEU 0.0  chrF 6.2  24 s
+step   500  loss 3.90  development BLEU 6.8  chrF 24.5  46 s
+step   750  loss 2.84  development BLEU 10.4  chrF 33.1  71 s
+step  1000  loss 2.97  development BLEU 10.7  chrF 34.5  97 s
+step  1250  loss 2.50  development BLEU 11.1  chrF 35.5  124 s
+step  1500  loss 1.91  development BLEU 11.7  chrF 37.1  151 s
+step  1750  loss 2.42  development BLEU 12.4  chrF 38.4  180 s
+step  2000  loss 2.19  development BLEU 12.9  chrF 38.0  202 s
+kept step 1750
+development: BLEU 12.4  chrF 38.4
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+slovak: large, dropout 0.2, 4000 steps, seed 9
+step   500  loss 3.88  development BLEU 6.4  chrF 24.4  51 s
+step  1000  loss 2.98  development BLEU 11.1  chrF 34.9  97 s
+step  1500  loss 1.91  development BLEU 10.0  chrF 36.6  142 s
+step  2000  loss 2.21  development BLEU 12.4  chrF 38.6  179 s
+step  2500  loss 1.93  development BLEU 14.0  chrF 40.0  214 s
+step  3000  loss 1.90  development BLEU 13.8  chrF 40.0  249 s
+step  3500  loss 1.97  development BLEU 14.0  chrF 40.9  284 s
+step  4000  loss 2.04  development BLEU 14.8  chrF 41.5  319 s
+kept step 4000
+development: BLEU 14.8  chrF 41.5
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+slovak: large, dropout 0.4, 2000 steps, seed 9
+step   250  loss 6.28  development BLEU 0.0  chrF 3.9  25 s
+step   500  loss 4.84  development BLEU 2.7  chrF 17.0  44 s
+step   750  loss 4.19  development BLEU 5.6  chrF 25.6  64 s
+step  1000  loss 4.12  development BLEU 8.4  chrF 31.8  84 s
+step  1250  loss 3.47  development BLEU 9.1  chrF 34.0  104 s
+step  1500  loss 3.04  development BLEU 10.9  chrF 35.3  125 s
+step  1750  loss 3.38  development BLEU 11.7  chrF 37.0  143 s
+step  2000  loss 2.96  development BLEU 11.7  chrF 37.3  165 s
+kept step 2000
+development: BLEU 11.7  chrF 37.3
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+slovak: small, dropout 0.2, 2000 steps, seed 9
+step   250  loss 6.22  development BLEU 0.0  chrF 4.0  18 s
+step   500  loss 4.76  development BLEU 3.2  chrF 16.9  31 s
+step   750  loss 3.93  development BLEU 5.6  chrF 25.3  43 s
+step  1000  loss 3.98  development BLEU 7.3  chrF 29.6  55 s
+step  1250  loss 3.38  development BLEU 9.0  chrF 32.6  66 s
+step  1500  loss 2.84  development BLEU 10.0  chrF 33.4  77 s
+step  1750  loss 3.26  development BLEU 10.0  chrF 34.8  90 s
+step  2000  loss 2.86  development BLEU 10.6  chrF 35.2  103 s
+kept step 2000
+development: BLEU 10.6  chrF 35.2
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+spanish: large, dropout 0.2, 2000 steps, seed 9
+step   250  loss 5.96  development BLEU 0.0  chrF 3.4  21 s
+step   500  loss 4.07  development BLEU 7.2  chrF 26.1  41 s
+step   750  loss 2.96  development BLEU 11.4  chrF 34.2  64 s
+step  1000  loss 2.88  development BLEU 11.7  chrF 37.6  88 s
+step  1250  loss 2.81  development BLEU 12.1  chrF 37.1  109 s
+step  1500  loss 2.43  development BLEU 15.1  chrF 40.7  130 s
+step  1750  loss 2.24  development BLEU 14.2  chrF 41.5  155 s
+step  2000  loss 2.27  development BLEU 14.1  chrF 40.9  179 s
+kept step 1750
+development: BLEU 14.2  chrF 41.5
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+spanish: large, dropout 0.2, 4000 steps, seed 9
+step   500  loss 4.06  development BLEU 7.7  chrF 26.8  29 s
+step  1000  loss 2.86  development BLEU 12.8  chrF 37.9  61 s
+step  1500  loss 2.49  development BLEU 13.9  chrF 39.9  100 s
+step  2000  loss 2.29  development BLEU 13.1  chrF 41.3  133 s
+step  2500  loss 2.03  development BLEU 14.2  chrF 42.3  169 s
+step  3000  loss 1.93  development BLEU 15.7  chrF 44.2  203 s
+step  3500  loss 1.75  development BLEU 16.3  chrF 44.0  233 s
+step  4000  loss 1.86  development BLEU 16.8  chrF 44.5  267 s
+kept step 4000
+development: BLEU 16.8  chrF 44.5
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+spanish: large, dropout 0.4, 2000 steps, seed 9
+step   250  loss 6.32  development BLEU 0.0  chrF 5.2  26 s
+step   500  loss 4.98  development BLEU 3.2  chrF 18.3  43 s
+step   750  loss 3.88  development BLEU 6.1  chrF 25.8  63 s
+step  1000  loss 3.86  development BLEU 9.0  chrF 32.2  83 s
+step  1250  loss 3.68  development BLEU 10.2  chrF 34.3  100 s
+step  1500  loss 3.47  development BLEU 11.7  chrF 38.6  117 s
+step  1750  loss 3.10  development BLEU 11.8  chrF 38.9  136 s
+step  2000  loss 3.19  development BLEU 11.7  chrF 39.8  155 s
+kept step 2000
+development: BLEU 11.7  chrF 39.8
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+spanish: small, dropout 0.2, 2000 steps, seed 9
+step   250  loss 6.28  development BLEU 0.0  chrF 4.3  15 s
+step   500  loss 4.97  development BLEU 2.9  chrF 18.7  28 s
+step   750  loss 3.73  development BLEU 6.1  chrF 25.4  39 s
+step  1000  loss 3.78  development BLEU 8.7  chrF 31.1  51 s
+step  1250  loss 3.50  development BLEU 10.0  chrF 33.7  63 s
+step  1500  loss 3.23  development BLEU 11.3  chrF 36.4  75 s
+step  1750  loss 2.94  development BLEU 10.6  chrF 36.2  89 s
+step  2000  loss 3.12  development BLEU 11.8  chrF 36.7  103 s
+kept step 2000
+development: BLEU 11.8  chrF 36.7
+
+The 12 final runs
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+alone: large, dropout 0.4, 4000 steps, seed 0
+step   500  loss 3.68  development BLEU 5.1  chrF 23.8  31 s
+step  1000  loss 2.27  development BLEU 8.4  chrF 31.5  61 s
+step  1500  loss 1.84  development BLEU 9.4  chrF 32.4  89 s
+step  2000  loss 1.78  development BLEU 9.4  chrF 33.8  121 s
+step  2500  loss 1.65  development BLEU 9.2  chrF 33.8  149 s
+step  3000  loss 1.54  development BLEU 9.6  chrF 33.4  176 s
+step  3500  loss 1.48  development BLEU 10.0  chrF 34.3  205 s
+step  4000  loss 1.52  development BLEU 9.6  chrF 34.6  235 s
+kept step 4000
+test: BLEU 8.9  chrF 34.1
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+alone: large, dropout 0.4, 4000 steps, seed 1
+step   500  loss 3.73  development BLEU 4.5  chrF 22.1  24 s
+step  1000  loss 2.08  development BLEU 7.2  chrF 31.2  50 s
+step  1500  loss 1.87  development BLEU 8.4  chrF 32.8  76 s
+step  2000  loss 1.71  development BLEU 9.3  chrF 33.7  104 s
+step  2500  loss 1.56  development BLEU 10.5  chrF 33.6  136 s
+step  3000  loss 1.53  development BLEU 10.2  chrF 33.9  181 s
+step  3500  loss 1.47  development BLEU 10.4  chrF 34.8  230 s
+step  4000  loss 1.50  development BLEU 10.4  chrF 34.6  263 s
+kept step 3500
+test: BLEU 9.2  chrF 34.0
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+alone: large, dropout 0.4, 4000 steps, seed 2
+step   500  loss 3.53  development BLEU 5.4  chrF 23.1  41 s
+step  1000  loss 2.21  development BLEU 8.3  chrF 32.0  79 s
+step  1500  loss 1.79  development BLEU 7.6  chrF 31.5  106 s
+step  2000  loss 1.73  development BLEU 8.9  chrF 34.0  136 s
+step  2500  loss 1.70  development BLEU 8.6  chrF 33.3  166 s
+step  3000  loss 1.51  development BLEU 7.4  chrF 33.2  192 s
+step  3500  loss 1.50  development BLEU 9.4  chrF 33.6  216 s
+step  4000  loss 1.54  development BLEU 8.5  chrF 33.6  238 s
+kept step 2000
+test: BLEU 9.2  chrF 33.7
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+blank: large, dropout 0.4, 4000 steps, seed 0
+step   500  loss 4.84  development BLEU 1.3  chrF 13.8  27 s
+step  1000  loss 3.00  development BLEU 7.1  chrF 28.3  56 s
+step  1500  loss 4.40  development BLEU 8.7  chrF 30.9  91 s
+step  2000  loss 4.56  development BLEU 8.4  chrF 33.0  123 s
+step  2500  loss 4.61  development BLEU 9.3  chrF 33.8  160 s
+step  3000  loss 1.92  development BLEU 10.5  chrF 34.6  205 s
+step  3500  loss 3.01  development BLEU 10.6  chrF 34.7  247 s
+step  4000  loss 1.85  development BLEU 10.7  chrF 35.3  289 s
+kept step 4000
+test: BLEU 10.8  chrF 34.5
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+blank: large, dropout 0.4, 4000 steps, seed 1
+step   500  loss 4.90  development BLEU 1.7  chrF 12.7  35 s
+step  1000  loss 4.65  development BLEU 6.3  chrF 25.8  79 s
+step  1500  loss 2.49  development BLEU 7.7  chrF 30.2  118 s
+step  2000  loss 2.35  development BLEU 9.7  chrF 31.7  152 s
+step  2500  loss 3.70  development BLEU 11.2  chrF 34.0  184 s
+step  3000  loss 5.19  development BLEU 10.5  chrF 34.5  222 s
+step  3500  loss 2.66  development BLEU 11.1  chrF 34.6  255 s
+step  4000  loss 1.76  development BLEU 9.9  chrF 34.1  292 s
+kept step 3500
+test: BLEU 10.3  chrF 33.6
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+blank: large, dropout 0.4, 4000 steps, seed 2
+step   500  loss 4.88  development BLEU 2.4  chrF 15.2  28 s
+step  1000  loss 3.12  development BLEU 4.7  chrF 26.3  57 s
+step  1500  loss 3.54  development BLEU 8.7  chrF 31.6  86 s
+step  2000  loss 2.21  development BLEU 9.7  chrF 33.8  114 s
+step  2500  loss 4.64  development BLEU 9.4  chrF 33.7  139 s
+step  3000  loss 1.90  development BLEU 9.9  chrF 34.0  164 s
+step  3500  loss 3.89  development BLEU 10.4  chrF 34.1  188 s
+step  4000  loss 4.50  development BLEU 10.2  chrF 34.0  210 s
+kept step 3500
+test: BLEU 10.4  chrF 34.4
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+slovak: large, dropout 0.2, 4000 steps, seed 0
+step   500  loss 3.89  development BLEU 5.4  chrF 26.2  24 s
+step  1000  loss 2.63  development BLEU 10.9  chrF 33.6  57 s
+step  1500  loss 1.82  development BLEU 11.3  chrF 36.7  95 s
+step  2000  loss 2.39  development BLEU 13.1  chrF 39.7  126 s
+step  2500  loss 2.08  development BLEU 13.6  chrF 39.2  158 s
+step  3000  loss 1.72  development BLEU 12.2  chrF 39.8  186 s
+step  3500  loss 1.96  development BLEU 15.1  chrF 40.4  214 s
+step  4000  loss 1.91  development BLEU 13.9  chrF 40.6  246 s
+kept step 4000
+test: BLEU 15.0  chrF 41.1
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+slovak: large, dropout 0.2, 4000 steps, seed 1
+step   500  loss 3.79  development BLEU 6.3  chrF 25.2  29 s
+step  1000  loss 2.72  development BLEU 9.9  chrF 35.1  59 s
+step  1500  loss 2.02  development BLEU 11.1  chrF 37.1  83 s
+step  2000  loss 2.30  development BLEU 12.3  chrF 37.7  110 s
+step  2500  loss 1.89  development BLEU 10.7  chrF 37.9  143 s
+step  3000  loss 1.86  development BLEU 12.0  chrF 39.5  189 s
+step  3500  loss 1.88  development BLEU 12.5  chrF 40.3  226 s
+step  4000  loss 2.04  development BLEU 12.6  chrF 40.3  265 s
+kept step 4000
+test: BLEU 15.2  chrF 41.1
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+slovak: large, dropout 0.2, 4000 steps, seed 2
+step   500  loss 3.70  development BLEU 4.7  chrF 23.6  40 s
+step  1000  loss 2.64  development BLEU 10.9  chrF 36.6  74 s
+step  1500  loss 1.92  development BLEU 11.2  chrF 37.0  107 s
+step  2000  loss 2.15  development BLEU 12.2  chrF 38.1  142 s
+step  2500  loss 2.10  development BLEU 14.1  chrF 39.9  180 s
+step  3000  loss 1.81  development BLEU 13.2  chrF 39.7  227 s
+step  3500  loss 2.05  development BLEU 13.1  chrF 40.4  265 s
+step  4000  loss 1.81  development BLEU 13.1  chrF 41.0  298 s
+kept step 4000
+test: BLEU 15.4  chrF 40.8
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+spanish: large, dropout 0.2, 4000 steps, seed 0
+step   500  loss 3.80  development BLEU 7.0  chrF 26.9  27 s
+step  1000  loss 3.07  development BLEU 11.6  chrF 37.2  57 s
+step  1500  loss 2.31  development BLEU 14.9  chrF 40.6  80 s
+step  2000  loss 2.17  development BLEU 14.7  chrF 41.3  110 s
+step  2500  loss 2.69  development BLEU 16.2  chrF 43.6  140 s
+step  3000  loss 1.87  development BLEU 16.3  chrF 44.1  171 s
+step  3500  loss 1.74  development BLEU 17.7  chrF 44.3  194 s
+step  4000  loss 1.78  development BLEU 16.9  chrF 45.1  216 s
+kept step 4000
+test: BLEU 16.7  chrF 44.9
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+spanish: large, dropout 0.2, 4000 steps, seed 1
+step   500  loss 4.17  development BLEU 7.5  chrF 26.9  47 s
+step  1000  loss 2.74  development BLEU 11.1  chrF 37.6  98 s
+step  1500  loss 2.29  development BLEU 13.0  chrF 40.2  152 s
+step  2000  loss 2.45  development BLEU 13.8  chrF 42.4  207 s
+step  2500  loss 2.26  development BLEU 13.4  chrF 42.8  269 s
+step  3000  loss 1.93  development BLEU 16.2  chrF 44.6  320 s
+step  3500  loss 1.86  development BLEU 14.9  chrF 43.7  362 s
+step  4000  loss 1.85  development BLEU 16.4  chrF 44.8  406 s
+kept step 4000
+test: BLEU 16.8  chrF 44.3
+
+{'train': 15037, 'few': 1667, 'dev': 244, 'test': 1000}
+device: cuda
+spanish: large, dropout 0.2, 4000 steps, seed 2
+step   500  loss 3.75  development BLEU 6.0  chrF 25.5  31 s
+step  1000  loss 2.86  development BLEU 12.6  chrF 38.1  62 s
+step  1500  loss 2.35  development BLEU 13.2  chrF 38.8  93 s
+step  2000  loss 2.17  development BLEU 14.4  chrF 42.5  123 s
+step  2500  loss 1.96  development BLEU 15.4  chrF 43.6  152 s
+step  3000  loss 1.95  development BLEU 17.2  chrF 44.8  186 s
+step  3500  loss 1.98  development BLEU 17.2  chrF 44.7  223 s
+step  4000  loss 1.83  development BLEU 16.4  chrF 45.0  261 s
+kept step 4000
+test: BLEU 17.4  chrF 44.8

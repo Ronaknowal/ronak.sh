@@ -1,0 +1,12 @@
+ maps  drawing key  normalised           scores   share of drawing       slope
+   x1           x1          no    0.707,  1.414           66.9762%    2.21e-01
+   x1           x1         yes    1.000,  1.414           60.2098%    2.40e-01
+   x2           x1          no    2.828,  5.657           94.4193%    5.27e-02
+   x2           x1         yes    1.000,  1.414           60.2098%    2.40e-01
+   x3           x1          no    6.364, 12.728           99.8280%    1.72e-03
+   x3           x1         yes    1.000,  1.414           60.2098%    2.40e-01
+   x4           x1          no   11.314, 22.627           99.9988%    1.22e-05
+   x4           x1         yes    1.000,  1.414           60.2098%    2.40e-01
+   x1          x10          no    0.707, 14.142           99.9999%    1.46e-06
+   x1          x10         yes    1.000,  1.414           60.2098%    2.40e-01
+largest difference from PyTorch's attention function: 6e-17

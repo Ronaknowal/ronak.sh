@@ -1,0 +1,39 @@
+{
+  "topicId": "syntactic-parsing-coreference-resolution",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/syntactic-parsing-coreference-resolution/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T17:52:19.937186+00:00",
+      "manuscript": "src/learn/data/topics/syntactic-parsing.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/syntactic-parsing-reading-flow/SpFigures.jsx",
+      "files": {
+        "src/learn/data/topics/syntactic-parsing.jsx": "6d1d83683b23f6349f2832c80e613cf58328b00d535f28deb7d15d87c11c48bd",
+        "src/learn/components/lesson-labs/syntactic-parsing-reading-flow/SpShared.jsx": "005bc923f98858f71bd13a52403fb9bf4f4883046dfbca125e5195c35b3ef690",
+        "src/learn/components/lesson-labs/syntactic-parsing-reading-flow/SpFigures.jsx": "02c3ac9bc19f9803289d57075554646138781b9ee67b4c023d6f3b8a41a0aad1",
+        "src/learn/components/lesson-labs/syntactic-parsing-reading-flow/SpLabs.jsx": "3ed3a105030352f7cfb9a8bb7cc4ba205eeb03cbab409693668ee5cc69634b27",
+        "src/learn/components/lesson-labs/syntactic-parsing-reading-flow/SpResults.jsx": "49bdb31f10dfb84438420cbd172e657a498ce0126d07aad607686bfa4f950240",
+        "src/learn/components/lesson-labs/syntactic-parsing-reading-flow/sp-reader.css": "be853e82432b5d28a87a4ff29ac3a388e8a2430f13382491a6632691de11c7b5",
+        "src/learn/data/syntactic-parsing-model.js": "a44f1c659f317551ecdca8ecbf9e58e670448b6fae8d0049564e3832339452d0",
+        "src/learn/data/syntactic-parsing-results.js": "d967759eb110679e1c4bab70bcaa31c50f24d77fc75e89aee3fce10e2b3e84aa",
+        "public/learn-code/syntactic-parsing/README.md": "d2446a088e7b060f3ba4c1612583d8cc94e537bbd4388f69c6925b65df0c729d",
+        "public/learn-code/syntactic-parsing/arc_standard.py": "e1007275bed73ca05e12953dfd574868a35750fa7bc4b662d9c0ff6ab2aa6a49",
+        "public/learn-code/syntactic-parsing/best_tree.py": "934b2cb3f238045037f3bf1deb5fd1ce4deaa97a479557b7dda63704aa1b47a2",
+        "public/learn-code/syntactic-parsing/cky.py": "5c56edea27d8b0ca5a92bde5aaa2af739e54635c206d18edd0b19a0c3c3ee046",
+        "public/learn-code/syntactic-parsing/coref.py": "df6c07ab318b8e1fc015cb130526203347de808643e26d39666b0246b10b98ee",
+        "public/learn-code/syntactic-parsing/data-provenance.md": "7f9a4267066c3d005da60920970f9067a5e925797f62026eec218c0185290613",
+        "public/learn-code/syntactic-parsing/hand_written.txt": "30546c6cdad11ff66fe9039a8a5ed672c318ae16d35b1e99639c7e69f758274f",
+        "public/learn-code/syntactic-parsing/sentences.py": "f9f6ba4b8ceb76bfa5f2f94acb71ade19feafc90ed49202e15e545577a236625",
+        "public/learn-code/syntactic-parsing/stories.py": "4e5f84a7c19570edd545b8d186462da2be3e01d90868ba862971bed43d0b0c48",
+        "public/learn-code/syntactic-parsing/train_parsers.py": "f63f3e0ae38983d4ce1e2c164304424a79b084437b54c9d7c448c3d2d95923d2",
+        "public/learn-code/syntactic-parsing/trees.py": "79b28f5617267b40aa922b78e5a6f66c83d621044b70f5e352457829177fdf48"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

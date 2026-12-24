@@ -1,0 +1,14 @@
+1. 20 test mixtures at 0 dB; share of the voice's power
+low-heavy noise  network      noise left   5%   voice changed   1%
+low-heavy noise  subtraction  noise left   3%   voice changed   6%
+one band, new    network      noise left  69%   voice changed   2%
+one band, new    subtraction  noise left   2%   voice changed   8%
+
+2. one-band noise: voice power above 3 kHz that the networks keep
+noise as tested                11%
+its part above 3 kHz removed   46%
+clips with less than 2% of the noise power above 3 kHz: 14 of 20
+
+3. low-heavy noise: network minus subtraction, mean SI-SDR in dB, clips won of 20
+alpha 4   +1.27 (18)  +1.24 (19)  +1.25 (19)  +1.30 (19)  +1.14 (19)
+alpha 5   +1.10 (19)  +1.06 (19)  +1.08 (19)  +1.13 (20)  +0.97 (19)

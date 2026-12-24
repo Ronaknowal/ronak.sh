@@ -1,0 +1,38 @@
+One setting at a time: hisses at 0.2, mixtures at 5 dB, 20 clips
+white noise, mixture SDR 5.0 dB
+  alpha 0 floor 0     SDR  5.0   cells left 1.000 (rule 1.000)   noise   0.0 dB   voice kept above 3 kHz 100%
+  alpha 1 floor 0     SDR  9.1   cells left 0.375 (rule 0.368)   noise  -4.3 dB   voice kept above 3 kHz  40%
+  alpha 2 floor 0     SDR 11.9   cells left 0.147 (rule 0.135)   noise  -8.3 dB   voice kept above 3 kHz  20%
+  alpha 4 floor 0     SDR 13.1   cells left 0.026 (rule 0.018)   noise -15.9 dB   voice kept above 3 kHz   6%
+  alpha 8 floor 0     SDR 11.8   cells left 0.001 (rule 0.000)   noise -29.6 dB   voice kept above 3 kHz   1%
+  alpha 0 floor 0.05  SDR  5.0   cells left 1.000 (rule 1.000)   noise   0.0 dB   voice kept above 3 kHz 100%
+  alpha 1 floor 0.05  SDR  8.5   cells left 0.375 (rule 0.368)   noise  -3.9 dB   voice kept above 3 kHz  46%
+  alpha 2 floor 0.05  SDR 11.0   cells left 0.147 (rule 0.135)   noise  -7.2 dB   voice kept above 3 kHz  28%
+  alpha 4 floor 0.05  SDR 12.4   cells left 0.026 (rule 0.018)   noise -11.3 dB   voice kept above 3 kHz  14%
+  alpha 8 floor 0.05  SDR 11.6   cells left 0.001 (rule 0.000)   noise -13.0 dB   voice kept above 3 kHz   9%
+low noise, mixture SDR 5.0 dB
+  alpha 0 floor 0     SDR  5.0   cells left 1.000 (rule 1.000)   noise   0.0 dB   voice kept above 3 kHz 100%
+  alpha 1 floor 0     SDR  9.1   cells left 0.385 (rule 0.368)   noise  -4.1 dB   voice kept above 3 kHz  98%
+  alpha 2 floor 0     SDR 12.0   cells left 0.156 (rule 0.135)   noise  -8.1 dB   voice kept above 3 kHz  96%
+  alpha 4 floor 0     SDR 13.8   cells left 0.029 (rule 0.018)   noise -15.6 dB   voice kept above 3 kHz  93%
+  alpha 8 floor 0     SDR 12.7   cells left 0.001 (rule 0.000)   noise -29.4 dB   voice kept above 3 kHz  87%
+  alpha 0 floor 0.05  SDR  5.0   cells left 1.000 (rule 1.000)   noise   0.0 dB   voice kept above 3 kHz 100%
+  alpha 1 floor 0.05  SDR  8.5   cells left 0.385 (rule 0.368)   noise  -3.8 dB   voice kept above 3 kHz  98%
+  alpha 2 floor 0.05  SDR 11.0   cells left 0.156 (rule 0.135)   noise  -7.1 dB   voice kept above 3 kHz  96%
+  alpha 4 floor 0.05  SDR 12.8   cells left 0.029 (rule 0.018)   noise -11.3 dB   voice kept above 3 kHz  93%
+  alpha 8 floor 0.05  SDR 12.3   cells left 0.001 (rule 0.000)   noise -13.1 dB   voice kept above 3 kHz  87%
+
+alpha chosen on 16 other clips, floor 0; SDR in dB; share of the voice kept above 3 kHz
+noise  hisses  mixture  alpha   subtraction      ratio mask from the true parts   won
+white   0.2     0.0      4      9.7    2%       12.0   22%                       20 of 20
+white   0.2     5.0      4     13.1    6%       15.2   35%                       20 of 20
+white   0.2    10.0      3     17.0   32%       18.7   49%                       20 of 20
+white   0.4     0.0      4      8.9    7%       11.5   37%                       20 of 20
+white   0.4     5.0      3     12.4   36%       14.7   51%                       20 of 20
+white   0.4    10.0      3     16.8   68%       18.2   65%                       20 of 20
+low     0.2    -0.0      4     10.0   81%       12.5   75%                       20 of 20
+low     0.2     5.0      4     13.8   93%       15.8   84%                       20 of 20
+low     0.2    10.0      4     17.7   97%       19.3   90%                       20 of 20
+low     0.4     0.0      4     10.0   94%       12.6   85%                       20 of 20
+low     0.4     5.0      4     13.8   98%       15.8   91%                       20 of 20
+low     0.4    10.0      4     17.8   99%       19.3   95%                       20 of 20

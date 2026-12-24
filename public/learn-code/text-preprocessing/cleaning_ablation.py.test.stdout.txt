@@ -1,0 +1,8 @@
+all test rows: 7,600
+  words, case kept   7,001 right, 92.12%
+  lower-case words   6,976 right, 91.79%
+  difference +0.329 [+0.000, +0.657], rows resampled by group
+without a near-copy in the pool: 6,564
+  words, case kept   6,060 right, 92.32%
+  lower-case words   6,038 right, 91.99%
+  difference +0.335 [-0.046, +0.685], rows resampled by group

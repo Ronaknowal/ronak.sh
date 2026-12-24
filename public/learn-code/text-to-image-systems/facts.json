@@ -1,0 +1,757 @@
+{
+ "read": "2026-12-24",
+ "questions": [
+  "Does something rewrite the prompt?",
+  "What reads the text?",
+  "What was it trained on?",
+  "What can steer it besides words?",
+  "What makes the picture, and in how many sampling steps?",
+  "What checks and marks does it add?",
+  "Can you download it, and what may you use it for?",
+  "Where does it run, and at what price?"
+ ],
+ "facts": [
+  {
+   "system": "GPT Image 2.6",
+   "question": 1,
+   "answer": "In the Responses API the calling model revises the prompt and returns the revised text. The part of the guide on the Image API does not say.",
+   "evidence": "maker says",
+   "source": "OpenAI, image generation guide",
+   "url": "https://developers.openai.com/api/docs/guides/image-generation.md",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "GPT Image 2.6",
+   "question": 2,
+   "answer": "No text encoder is named.",
+   "evidence": "not stated in the pages we read",
+   "source": "OpenAI, image generation guide",
+   "url": "https://developers.openai.com/api/docs/guides/image-generation.md",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "OpenAI, system card of 4 November 2026",
+     "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6"
+    }
+   ]
+  },
+  {
+   "system": "GPT Image 2.6",
+   "question": 3,
+   "answer": "Public web data, data from partners, and data from users, trainers and researchers. No list of sources.",
+   "evidence": "maker says",
+   "source": "OpenAI, system card of 4 November 2026",
+   "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "GPT Image 2.6",
+   "question": 4,
+   "answer": "Input pictures and a mask. The mask is guidance and may not be followed exactly.",
+   "evidence": "maker says",
+   "source": "OpenAI, image generation guide",
+   "url": "https://developers.openai.com/api/docs/guides/image-generation.md",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "GPT Image 2.6",
+   "question": 5,
+   "answer": "No method, size or number of steps is given. A quality setting from low to max is offered.",
+   "evidence": "not stated in the pages we read",
+   "source": "OpenAI, image generation guide",
+   "url": "https://developers.openai.com/api/docs/guides/image-generation.md",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "OpenAI, system card of 4 November 2026",
+     "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6"
+    }
+   ]
+  },
+  {
+   "system": "GPT Image 2.6",
+   "question": 6,
+   "answer": "Content filtering with two levels. C2PA metadata and a SynthID watermark.",
+   "evidence": "maker says",
+   "source": "OpenAI, image generation guide",
+   "url": "https://developers.openai.com/api/docs/guides/image-generation.md",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "OpenAI, provenance help page",
+     "url": "https://help.openai.com/en/articles/8912793"
+    }
+   ]
+  },
+  {
+   "system": "GPT Image 2.6",
+   "question": 7,
+   "answer": "No download is offered. By the terms for business customers, the customer owns the pictures.",
+   "evidence": "maker says",
+   "source": "OpenAI, services agreement",
+   "url": "https://openai.com/policies/services-agreement/",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "OpenAI, image generation guide",
+     "url": "https://developers.openai.com/api/docs/guides/image-generation.md"
+    }
+   ]
+  },
+  {
+   "system": "GPT Image 2.6",
+   "question": 8,
+   "answer": "Hosted. One 1024 × 1024 picture: $0.025 at low, $0.053 at high, $0.211 at max.",
+   "evidence": "maker says",
+   "source": "OpenAI, image generation guide",
+   "url": "https://developers.openai.com/api/docs/guides/image-generation.md",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Nano Banana 3",
+   "question": 1,
+   "answer": "No rewriting is described. A “thinking” step works on the composition before the final picture.",
+   "evidence": "not stated in the pages we read",
+   "source": "Google, image generation documentation",
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "Google, Nano Banana 3 model card",
+     "url": "https://deepmind.google/models/model-cards/nano-banana-3/"
+    }
+   ]
+  },
+  {
+   "system": "Nano Banana 3",
+   "question": 2,
+   "answer": "No separate encoder is named. The card describes one model that takes in both text and pictures.",
+   "evidence": "maker says",
+   "source": "Google, Nano Banana 3 model card",
+   "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Nano Banana 3",
+   "question": 3,
+   "answer": "The card refers to older cards, down to Gemini 3 Pro: public data sets, crawled web pages, licensed data, user data and synthetic data. No list of sources.",
+   "evidence": "maker says",
+   "source": "Google, Nano Banana 3 model card",
+   "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "Google, Gemini 3 Pro model card",
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf"
+    }
+   ]
+  },
+  {
+   "system": "Nano Banana 3",
+   "question": 4,
+   "answer": "Up to 14 reference pictures, and masks that keep the rest of the picture.",
+   "evidence": "maker says",
+   "source": "Google, image generation documentation",
+   "url": "https://aistudio.google.com/docs/image-generation",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Nano Banana 3",
+   "question": 5,
+   "answer": "Adapted from Gemini 3.6 Flash. The older cards it refers to, down to Gemini 3 Pro, describe a transformer with a mixture of experts. How it draws, its size and its steps are not given.",
+   "evidence": "maker says",
+   "source": "Google, Nano Banana 3 model card",
+   "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "Google, Gemini 3 Pro model card",
+     "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Model-Card.pdf"
+    }
+   ]
+  },
+  {
+   "system": "Nano Banana 3",
+   "question": 6,
+   "answer": "SynthID watermark and C2PA metadata.",
+   "evidence": "maker says",
+   "source": "Google, Nano Banana 3 announcement",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Nano Banana 3",
+   "question": 7,
+   "answer": "No download is offered. Google says that it claims no ownership of what you generate.",
+   "evidence": "maker says",
+   "source": "Google, Gemini API terms",
+   "url": "https://ai.google.dev/gemini-api/terms",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "Google, image generation documentation",
+     "url": "https://aistudio.google.com/docs/image-generation"
+    }
+   ]
+  },
+  {
+   "system": "Nano Banana 3",
+   "question": 8,
+   "answer": "Hosted. One 1024 × 1024 picture: $0.0336, or $0.0168 in a batch.",
+   "evidence": "maker says",
+   "source": "Google, Gemini API pricing",
+   "url": "https://aistudio.google.com/docs/pricing",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "FLUX 3.1 Image",
+   "question": 1,
+   "answer": "No rewriting is described, and the interface has no setting for it.",
+   "evidence": "not stated in the pages we read",
+   "source": "Black Forest Labs, FLUX 3.1 Image documentation",
+   "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "API reference",
+     "url": "https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1"
+    }
+   ]
+  },
+  {
+   "system": "FLUX 3.1 Image",
+   "question": 2,
+   "answer": "No text encoder is named.",
+   "evidence": "not stated in the pages we read",
+   "source": "Black Forest Labs, FLUX 3.1 Image post",
+   "url": "https://bfl.ai/blog/flux-3-1",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "documentation",
+     "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview"
+    }
+   ]
+  },
+  {
+   "system": "FLUX 3.1 Image",
+   "question": 3,
+   "answer": "The maker’s general policy mentions filters on its data sets. The sources are not given.",
+   "evidence": "not stated in the pages we read",
+   "source": "Black Forest Labs, responsible development policy",
+   "url": "https://bfl.ai/legal/responsible-ai-development-policy",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "FLUX 3.1 Image post",
+     "url": "https://bfl.ai/blog/flux-3-1"
+    }
+   ]
+  },
+  {
+   "system": "FLUX 3.1 Image",
+   "question": 4,
+   "answer": "Up to 10 reference pictures, masks, boxes for the layout and exact colour codes.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, FLUX 3.1 Image documentation",
+   "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "FLUX 3.1 Image post, for the colour codes",
+     "url": "https://bfl.ai/blog/flux-3-1"
+    }
+   ]
+  },
+  {
+   "system": "FLUX 3.1 Image",
+   "question": 5,
+   "answer": "No method, size or number of steps is given. A fast and a quality mode are offered.",
+   "evidence": "not stated in the pages we read",
+   "source": "Black Forest Labs, FLUX 3.1 Image post",
+   "url": "https://bfl.ai/blog/flux-3-1",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "documentation",
+     "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview"
+    }
+   ]
+  },
+  {
+   "system": "FLUX 3.1 Image",
+   "question": 6,
+   "answer": "Prompts and results are checked, with a setting for how strictly. An older post promises origin metadata on the maker’s hosted services.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, FLUX 3.1 Image documentation",
+   "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "API reference",
+     "url": "https://docs.bfl.ai/api-reference/utility/generate-an-image-with-flux-3-1"
+    },
+    {
+     "source": "post on misuse, February 2026",
+     "url": "https://bfl.ai/blog/capable-open-and-safe-combating-ai-misuse"
+    }
+   ]
+  },
+  {
+   "system": "FLUX 3.1 Image",
+   "question": 7,
+   "answer": "No download is offered on the pages we read. By the maker’s terms the pictures are yours, commercial use included, within limits. Companies can license FLUX weights; the post does not say whether that includes this version.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, developer terms",
+   "url": "https://bfl.ai/legal/developer-terms-of-service",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "FLUX 3.1 Image post",
+     "url": "https://bfl.ai/blog/flux-3-1"
+    }
+   ]
+  },
+  {
+   "system": "FLUX 3.1 Image",
+   "question": 8,
+   "answer": "Hosted. One picture at 1K: $0.015 fast, $0.030 quality, with 25% off until 31 December 2026.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, pricing",
+   "url": "https://bfl.ai/pricing",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "FLUX 3 Image Klein",
+   "question": 1,
+   "answer": "Always meant to run with the rewriting model that comes with it. The hosted version does so by itself.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, FLUX 3 Image Klein documentation",
+   "url": "https://docs.bfl.ai/flux_3/flux3_image_klein",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "FLUX 3 Image Klein",
+   "question": 2,
+   "answer": "Qwen3-VL-4B, a model that reads text and pictures.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, model files for ComfyUI",
+   "url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "FLUX 3 Image Klein",
+   "question": 3,
+   "answer": "Its captions came from the maker’s rewriting model, and filters on the data set are mentioned. The sources of the pictures are not.",
+   "evidence": "not stated in the pages we read",
+   "source": "Black Forest Labs, FLUX 3 Image Klein documentation",
+   "url": "https://docs.bfl.ai/flux_3/flux3_image_klein",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "Black Forest Labs, FLUX 3 Image Klein post",
+     "url": "https://bfl.ai/blog/flux-3-image-klein"
+    }
+   ]
+  },
+  {
+   "system": "FLUX 3 Image Klein",
+   "question": 4,
+   "answer": "Up to 10 reference pictures, and boxes for the layout.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, FLUX 3 Image Klein post",
+   "url": "https://bfl.ai/blog/flux-3-image-klein",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "FLUX 3 Image Klein",
+   "question": 5,
+   "answer": "5.6 billion weights. A base version, and a distilled one timed at 16 steps.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, FLUX 3 Image Klein post",
+   "url": "https://bfl.ai/blog/flux-3-image-klein",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "FLUX 3 Image Klein",
+   "question": 6,
+   "answer": "Checks of prompts, reference pictures and results come with the code, switched off by default. Saved pictures carry a note in the file that says they are AI generated. For its hosted services, an older post promises origin metadata.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, FLUX 3 Image Klein code",
+   "url": "https://github.com/black-forest-labs/flux-3-image-klein",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "the script that saves the pictures",
+     "url": "https://github.com/black-forest-labs/flux-3-image-klein/blob/main/scripts/cli.py"
+    },
+    {
+     "source": "post on misuse, February 2026",
+     "url": "https://bfl.ai/blog/capable-open-and-safe-combating-ai-misuse"
+    }
+   ]
+  },
+  {
+   "system": "FLUX 3 Image Klein",
+   "question": 7,
+   "answer": "Download. Commercial use is free below $5 million yearly revenue, by the post. The licence text was not read.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, FLUX 3 Image Klein post",
+   "url": "https://bfl.ai/blog/flux-3-image-klein",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "FLUX 3 Image Klein",
+   "question": 8,
+   "answer": "Your own graphics card from 8 GB, or hosted at $0.009 for one picture at 1K.",
+   "evidence": "maker says",
+   "source": "Black Forest Labs, FLUX 3 Image Klein post",
+   "url": "https://bfl.ai/blog/flux-3-image-klein",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Stable Diffusion 3.5 Large",
+   "question": 1,
+   "answer": "No rewriting is described.",
+   "evidence": "not stated in the pages we read",
+   "source": "Stability AI, Stable Diffusion 3.5 Large model card",
+   "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "Stable Diffusion 3.5 code",
+     "url": "https://github.com/Stability-AI/sd3.5"
+    }
+   ]
+  },
+  {
+   "system": "Stable Diffusion 3.5 Large",
+   "question": 2,
+   "answer": "Three encoders: two CLIP models and T5-XXL.",
+   "evidence": "maker says",
+   "source": "Stability AI, Stable Diffusion 3.5 Large model card",
+   "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Stable Diffusion 3.5 Large",
+   "question": 3,
+   "answer": "“Synthetic data and filtered publicly available data”, with no list.",
+   "evidence": "maker says",
+   "source": "Stability AI, Stable Diffusion 3.5 Large model card",
+   "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Stable Diffusion 3.5 Large",
+   "question": 4,
+   "answer": "Three control networks from the maker: blur, edges and depth. The card itself describes only the text prompt.",
+   "evidence": "maker says",
+   "source": "Stability AI, ControlNets post of 26 November 2024",
+   "url": "https://stability.ai/news/sd3-5-large-controlnets",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Stable Diffusion 3.5 Large",
+   "question": 5,
+   "answer": "A transformer with 8.1 billion weights. A Turbo version uses 4 steps.",
+   "evidence": "maker says",
+   "source": "Stability AI, Stable Diffusion 3.5 post",
+   "url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Stable Diffusion 3.5 Large",
+   "question": 6,
+   "answer": "On its hosted services the maker filters prompts and pictures, and says that it is introducing C2PA. For the download, the card asks developers to add their own safeguards.",
+   "evidence": "maker says",
+   "source": "Stability AI, safety page",
+   "url": "https://stability.ai/safety",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "model card",
+     "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-large"
+    }
+   ]
+  },
+  {
+   "system": "Stable Diffusion 3.5 Large",
+   "question": 7,
+   "answer": "Download. Free below $1 million yearly revenue; commercial use after registering with the maker. Above that, a paid licence.",
+   "evidence": "maker says",
+   "source": "Stability AI, licence page",
+   "url": "https://stability.ai/license",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Stable Diffusion 3.5 Large",
+   "question": 8,
+   "answer": "Your own graphics card. The maker’s summary of its hosted service lists it at $0.065 a picture, but its price page names only sound models.",
+   "evidence": "maker says",
+   "source": "Stability AI, API summary",
+   "url": "https://platform.stability.ai/llms.txt",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "price page",
+     "url": "https://platform.stability.ai/pricing"
+    },
+    {
+     "source": "Stable Diffusion 3.5 post",
+     "url": "https://stability.ai/news-updates/introducing-stable-diffusion-3-5"
+    }
+   ]
+  },
+  {
+   "system": "Ideogram 4.6 Dev",
+   "question": 1,
+   "answer": "On by default, with a rewriting model that comes with the download. It can be switched off.",
+   "evidence": "maker says",
+   "source": "Ideogram, 4.6 Dev model card",
+   "url": "https://huggingface.co/ideogram-ai/ideogram-4.6-dev-fp8",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Ideogram 4.6 Dev",
+   "question": 2,
+   "answer": "Qwen3-VL-8B, a model that reads text and pictures.",
+   "evidence": "maker says",
+   "source": "Ideogram, 4.6 Dev model card",
+   "url": "https://huggingface.co/ideogram-ai/ideogram-4.6-dev-fp8",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Ideogram 4.6 Dev",
+   "question": 3,
+   "answer": "Filters on the data set are described. Its sources are not.",
+   "evidence": "not stated in the pages we read",
+   "source": "Ideogram, 4.6 Dev safety notes",
+   "url": "https://github.com/ideogram-oss/ideogram4.6/blob/main/docs/safety.md",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "model card",
+     "url": "https://huggingface.co/ideogram-ai/ideogram-4.6-dev-fp8"
+    }
+   ]
+  },
+  {
+   "system": "Ideogram 4.6 Dev",
+   "question": 4,
+   "answer": "One or more reference pictures, and written edits.",
+   "evidence": "maker says",
+   "source": "Ideogram, 4.6 Dev model card",
+   "url": "https://huggingface.co/ideogram-ai/ideogram-4.6-dev-fp8",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Ideogram 4.6 Dev",
+   "question": 5,
+   "answer": "A transformer with 9.3 billion weights, 12 steps.",
+   "evidence": "maker says",
+   "source": "Ideogram, 4.6 Dev page",
+   "url": "https://ideogram.ai/models/4.6-dev",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Ideogram 4.6 Dev",
+   "question": 6,
+   "answer": "Optional screening of prompts and pictures by an outside service. No watermark is added.",
+   "evidence": "maker says",
+   "source": "Ideogram, 4.6 Dev page",
+   "url": "https://ideogram.ai/models/4.6-dev",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Ideogram 4.6 Dev",
+   "question": 7,
+   "answer": "Download. Commercial use below $1 million yearly revenue. An employer’s revenue counts, and a client’s if you run the model for that client. Selling a client pictures you made is allowed.",
+   "evidence": "maker says",
+   "source": "Ideogram, licence text for 4.6",
+   "url": "https://ideogram.ai/legal/ideogram-4-6-non-commercial-model-agreement/",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Ideogram 4.6 Dev",
+   "question": 8,
+   "answer": "Your own graphics card, 24 GB for the smaller files. The maker also hosts Ideogram, but says that the hosted version behaves differently.",
+   "evidence": "maker says",
+   "source": "Ideogram, 4.6 Dev page",
+   "url": "https://ideogram.ai/models/4.6-dev",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "README of the code",
+     "url": "https://github.com/ideogram-oss/ideogram4.6"
+    }
+   ]
+  },
+  {
+   "system": "Qwen-Image-2.1",
+   "question": 1,
+   "answer": "Two rewriting models are published, one for new pictures and one for edits. Their use is recommended.",
+   "evidence": "maker says",
+   "source": "Qwen, Qwen-Image-2.1 README",
+   "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Qwen-Image-2.1",
+   "question": 2,
+   "answer": "Qwen3-VL 8B, a model that reads text and pictures.",
+   "evidence": "maker says",
+   "source": "Qwen, Qwen-Image-2.1 README",
+   "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Qwen-Image-2.1",
+   "question": 3,
+   "answer": "Built on the data of Qwen-Image-2.0: photographs, design, art and synthetic pictures. No list of sources.",
+   "evidence": "maker says",
+   "source": "Qwen, Qwen-Image-2.1 report",
+   "url": "https://arxiv.org/html/2612.18943",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "Qwen-Image-2.0 report",
+     "url": "https://arxiv.org/html/2605.10730v1"
+    }
+   ]
+  },
+  {
+   "system": "Qwen-Image-2.1",
+   "question": 4,
+   "answer": "Up to 10 reference pictures, circles, painted notes and masks.",
+   "evidence": "maker says",
+   "source": "Qwen, Qwen-Image-2.1 README",
+   "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Qwen-Image-2.1",
+   "question": 5,
+   "answer": "A transformer with 7 billion weights, 40 steps. A Turbo version uses 8.",
+   "evidence": "maker says",
+   "source": "Qwen, Qwen-Image-2.1 README",
+   "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Qwen-Image-2.1",
+   "question": 6,
+   "answer": "The hosted versions check every prompt, and can add a visible mark, off by default. For the download, no filter or mark is mentioned.",
+   "evidence": "maker says",
+   "source": "Alibaba Cloud, text-to-image page",
+   "url": "https://www.alibabacloud.com/help/en/model-studio/text-to-image",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "interface reference",
+     "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-generation-and-editing-api-reference"
+    },
+    {
+     "source": "README",
+     "url": "https://github.com/QwenLM/Qwen-Image-2.1"
+    }
+   ]
+  },
+  {
+   "system": "Qwen-Image-2.1",
+   "question": 7,
+   "answer": "Download for research and evaluation only. Commercial use needs a separate licence.",
+   "evidence": "maker says",
+   "source": "Qwen, licence text",
+   "url": "https://github.com/QwenLM/Qwen-Image-2.1/blob/main/LICENSE",
+   "read": "2026-12-24"
+  },
+  {
+   "system": "Qwen-Image-2.1",
+   "question": 8,
+   "answer": "Your own graphics card, or hosted by the maker in two versions: $0.04 a picture for Pro, $0.016 for Turbo, in Singapore.",
+   "evidence": "maker says",
+   "source": "Alibaba Cloud, model prices",
+   "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+   "read": "2026-12-24",
+   "also": [
+    {
+     "source": "README",
+     "url": "https://github.com/QwenLM/Qwen-Image-2.1"
+    }
+   ]
+  },
+  {
+   "system": "Midjourney",
+   "question": 1,
+   "answer": "We could not open the documentation on 23 December 2026.",
+   "evidence": "not confirmed by us",
+   "source": "Midjourney documentation, not opened",
+   "url": "https://docs.midjourney.com/",
+   "read": "2026-12-23"
+  },
+  {
+   "system": "Midjourney",
+   "question": 2,
+   "answer": "We could not open the documentation on 23 December 2026.",
+   "evidence": "not confirmed by us",
+   "source": "Midjourney documentation, not opened",
+   "url": "https://docs.midjourney.com/",
+   "read": "2026-12-23"
+  },
+  {
+   "system": "Midjourney",
+   "question": 3,
+   "answer": "We could not open the documentation on 23 December 2026.",
+   "evidence": "not confirmed by us",
+   "source": "Midjourney documentation, not opened",
+   "url": "https://docs.midjourney.com/",
+   "read": "2026-12-23"
+  },
+  {
+   "system": "Midjourney",
+   "question": 4,
+   "answer": "We could not open the documentation on 23 December 2026.",
+   "evidence": "not confirmed by us",
+   "source": "Midjourney documentation, not opened",
+   "url": "https://docs.midjourney.com/",
+   "read": "2026-12-23"
+  },
+  {
+   "system": "Midjourney",
+   "question": 5,
+   "answer": "We could not open the documentation on 23 December 2026.",
+   "evidence": "not confirmed by us",
+   "source": "Midjourney documentation, not opened",
+   "url": "https://docs.midjourney.com/",
+   "read": "2026-12-23"
+  },
+  {
+   "system": "Midjourney",
+   "question": 6,
+   "answer": "We could not open the documentation on 23 December 2026.",
+   "evidence": "not confirmed by us",
+   "source": "Midjourney documentation, not opened",
+   "url": "https://docs.midjourney.com/",
+   "read": "2026-12-23"
+  },
+  {
+   "system": "Midjourney",
+   "question": 7,
+   "answer": "We could not open the documentation on 23 December 2026.",
+   "evidence": "not confirmed by us",
+   "source": "Midjourney documentation, not opened",
+   "url": "https://docs.midjourney.com/",
+   "read": "2026-12-23"
+  },
+  {
+   "system": "Midjourney",
+   "question": 8,
+   "answer": "We could not open the documentation on 23 December 2026.",
+   "evidence": "not confirmed by us",
+   "source": "Midjourney documentation, not opened",
+   "url": "https://docs.midjourney.com/",
+   "read": "2026-12-23"
+  }
+ ]
+}

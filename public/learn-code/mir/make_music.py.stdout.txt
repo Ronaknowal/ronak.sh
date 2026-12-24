@@ -1,0 +1,5 @@
+331200 samples   20.70 s   96 beats per minute   key of C major
+first beats, s:  [0.3   0.925 1.55  2.175 2.8   3.425]
+chords: C 0.3  Am 2.8  Dm 5.3  G 7.8  C 10.3  F 12.8  Am 15.3  G 17.8
+pitches struck on the first beat: [36, 52, 55]
+largest sample 0.45   root mean square 0.058

@@ -1,0 +1,19 @@
+rule {'fields': 1080, 'counts': {'caused by reading: text differs': 32, 'right on both': 797, 'choosing': 176, 'caused by reading: text right': 54, 'caused by reading: not found': 3, 'only right on read words': 17, 'caused by reading: split or merged': 1}, 'f1 true words': 0.8855885588558856, 'f1 read words': 0.8280542986425339}
+words-0 {'fields': 1080, 'counts': {'choosing': 576, 'right on both': 411, 'only right on read words': 46, 'caused by reading: text right': 38, 'caused by reading: field is empty': 2, 'caused by reading: text differs': 5, 'caused by reading: not found': 2}, 'f1 true words': 0.43371017471736895, 'f1 read words': 0.43419689119170984}
+words-1 {'fields': 1080, 'counts': {'choosing': 563, 'right on both': 420, 'only right on read words': 39, 'caused by reading: text right': 45, 'caused by reading: text differs': 10, 'caused by reading: not found': 2, 'caused by reading: field is empty': 1}, 'f1 true words': 0.45774647887323944, 'f1 read words': 0.43412417970721856}
+words-2 {'fields': 1080, 'counts': {'choosing': 594, 'caused by reading: text right': 36, 'only right on read words': 44, 'right on both': 394, 'caused by reading: text differs': 8, 'caused by reading: not found': 2, 'caused by reading: field is empty': 2}, 'f1 true words': 0.42170542635658914, 'f1 read words': 0.42231491136600624}
+{'text differs': 34, 'text right': 960, 'not found': 3, 'split or merged': 1}
+validation 240 wrong 0 lines fail 0 total fails 31 wrong passed by lines 0 by total 0 by both 0 right but sent by both 31
+new combination 360 wrong 105 lines fail 42 total fails 95 wrong passed by lines 63 by total 30 by both 30 right but sent by both 20
+new piece 180 wrong 120 lines fail 97 total fails 118 wrong passed by lines 23 by total 8 by both 8 right but sent by both 6
+misprint 60 wrong 18 lines fail 9 total fails 60 wrong passed by lines 9 by total 0 by both 0 right but sent by both 42
+{'rule': {'plain': [285, 444], 'no tax': [42, 54], 'delivery': [28, 42], 'misprint': [45, 60]}, 'plain rule': {'plain': [313, 444], 'no tax': [47, 54], 'delivery': [30, 42], 'misprint': [47, 60]}, 'next': {'plain': [240, 444], 'no tax': [36, 54], 'delivery': [20, 42], 'misprint': [30, 60]}}
+boxes-0 {'training documents': 0.888, 'validation, label words hidden': 0.453, 'validation': 0.439, 'known layouts, label words hidden': 0.849, 'known layouts': 0.851}
+boxes-1 {'training documents': 0.754, 'validation, label words hidden': 0.447, 'validation': 0.462, 'known layouts, label words hidden': 0.746, 'known layouts': 0.747}
+boxes-2 {'training documents': 0.751, 'validation, label words hidden': 0.428, 'validation': 0.428, 'known layouts, label words hidden': 0.749, 'known layouts': 0.754}
+distances-0 {'training documents': 0.845, 'validation, label words hidden': 0.488, 'validation': 0.447, 'known layouts, label words hidden': 0.809, 'known layouts': 0.807}
+distances-1 {'training documents': 0.754, 'validation, label words hidden': 0.489, 'validation': 0.494, 'known layouts, label words hidden': 0.754, 'known layouts': 0.755}
+distances-2 {'training documents': 0.729, 'validation, label words hidden': 0.482, 'validation': 0.49, 'known layouts, label words hidden': 0.709, 'known layouts': 0.72}
+words-0 {'training documents': 0.839, 'validation, label words hidden': 0.454, 'validation': 0.532, 'known layouts, label words hidden': 0.71, 'known layouts': 0.77}
+words-1 {'training documents': 0.858, 'validation, label words hidden': 0.453, 'validation': 0.499, 'known layouts, label words hidden': 0.721, 'known layouts': 0.776}
+words-2 {'training documents': 0.729, 'validation, label words hidden': 0.424, 'validation': 0.462, 'known layouts, label words hidden': 0.619, 'known layouts': 0.684}

@@ -1,0 +1,43 @@
+{
+  "topicId": "dialogue-systems-conversational-ai",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/dialogue-systems-conversational-ai/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T17:20:09.985358+00:00",
+      "manuscript": "src/learn/data/topics/dialogue-systems.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/dialogue-systems-reading-flow/DsFigures.jsx",
+      "files": {
+        "src/learn/data/topics/dialogue-systems.jsx": "2d7041de6238f81b1a2f831d2c0123bf73e3aab4f29ca08aebb7d83c68760d8d",
+        "src/learn/components/lesson-labs/dialogue-systems-reading-flow/DsShared.jsx": "94217d5649352dc3c33da3be11e47acb1eaf553c2f7960a7c8fca6e5169d6c43",
+        "src/learn/components/lesson-labs/dialogue-systems-reading-flow/DsFigures.jsx": "061e12716759e964e993c3b61dee250ea173a884eb590eeb888b0c27b4b8d23d",
+        "src/learn/components/lesson-labs/dialogue-systems-reading-flow/DsLabs.jsx": "6dd778198505c0881a86af7357e05386a4d3c126c91179995623f2e2621a3603",
+        "src/learn/components/lesson-labs/dialogue-systems-reading-flow/dialogue-systems-reader.css": "6270cd2f7521e3ac603fbd6f11b00c4324939db75169d5ba3ebb2dca534b67d8",
+        "src/learn/data/dialogue-systems-models.js": "69d846fcfd9985e84ba12ac36e652a1dd00f73c63ef99b0930feb42b95338777",
+        "public/learn-code/dialogue-systems/README.md": "33ca4bb9c53d07c0227b95dddd1044a1818d0df7bc75e5f13b4b96e87ea0d8fd",
+        "public/learn-code/dialogue-systems/booking.py": "c35f44cf72fd0ffaf4c267463ae9dfa38bcecb84209b955016c52aa5be4e5ca0",
+        "public/learn-code/dialogue-systems/checked_update.py": "e9e38b715338420fa627007549bfb8f1c39f3fe58e2b99d30a96da998224ba76",
+        "public/learn-code/dialogue-systems/checked_update.py.stdout.txt": "30201ae9ba5a28aa03498a45e207b4aac88ebf5a19d2bf2f6917744abbb173b3",
+        "public/learn-code/dialogue-systems/confirm_policy.py": "267751fae1621aa8e0c6ffb80621017a55c2c6abc9b5b9dd431a2e9f16faf148",
+        "public/learn-code/dialogue-systems/confirm_policy.py.stdout.txt": "f2525cd524bc3b9fb6cf6e11b9f6218b186f3e743176833cfbc9327a7a28416e",
+        "public/learn-code/dialogue-systems/data-provenance.md": "d7d3972e5df6f6400f9d8ef5ca60f4b96e59a21431100d25d9d00d5bc3508a9b",
+        "public/learn-code/dialogue-systems/facts.json": "85836e9bd3ab4ffdd8161da9bd3ed3703651540c72b65a68bc1d53e87d3e95fb",
+        "public/learn-code/dialogue-systems/follow_up_search.py": "cb6cddf7be5232f2591ee8b0b44037087671e4354efdec1aa27f99805d1970cb",
+        "public/learn-code/dialogue-systems/follow_up_search.py.stdout.txt": "a99ef0ded83e0a3a6f73183775ad832c23197934007845f6b7d47beed2ca1499",
+        "public/learn-code/dialogue-systems/rules.py": "c6107c0517809c17979015a1c52c9fbb79bb904f7a6684943babad0d2371cd90",
+        "public/learn-code/dialogue-systems/simulator.py": "cdb81a8fdaaa5382ef44b6f582e9f8de3bade15e6e070176169d56a61f61351d",
+        "public/learn-code/dialogue-systems/tracker.py": "1bf2b5bb7525e83ae389c0b82907605c80f8bb2889f568a1ef8ca4325e4bd783",
+        "public/learn-code/dialogue-systems/tracker.py.stdout.txt": "ff958139e8b680350bcaa4fe3c9ab11ea29155f8c3f6abe4705003bf7d662493",
+        "public/learn-code/dialogue-systems/worked_booking.py": "92be53f6a2862059762b3678191e113eb2a652c924286469dbd2aa934a00ae8e",
+        "public/learn-code/dialogue-systems/worked_booking.py.stdout.txt": "be0f31caf9937651d51de69db37b804e1e75f239500665b607240c83765a4c28",
+        "public/learn-code/dialogue-systems/written_dialogues.json": "8cdd8412c08f4ebd77711400703fcc30c993dfe0b64d583714b7f1b7c6ce84e6"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

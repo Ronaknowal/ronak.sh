@@ -1,0 +1,11 @@
+words, seed 1, 6000 steps, 4 threads, plan 3ef30bbcc302
+step 1000: loss 0.2586, 68 s
+step 2000: loss 0.1977, 133 s
+step 3000: loss 0.2091, 308 s
+saved; start again to go on
+words, seed 1, 6000 steps, 4 threads, plan 3ef30bbcc302
+step 4000: loss 0.1800, 79 s
+step 5000: loss 0.1807, 194 s
+step 6000: loss 0.1884, 274 s
+109,416 weights; trained after 280 s
+answers saved after 295 s

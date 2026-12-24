@@ -1,0 +1,31 @@
+choose_entry.test true
+compare_ways.second true
+link_document.test true
+with_libraries true
+[
+  'elnk-lesson lesson-flow neural-lesson neural-lesson-neutral 17.6px disc',
+  'elnk-lesson lesson-flow neural-lesson neural-lesson-neutral 17.6px disc',
+  'lesson-ending lesson-ending--further-learning 17.6px disc',
+  'lesson-ending lesson-ending--references 17.6px disc'
+]
+overflow with solutions open false
+== 390-16 root 16px [] 
+states 230
+sweep {} gaps {"#elnk-list-lab":241.984375,"#elnk-move-lab":206,"mention to Move line":406,"Start from to mention":508,"Start from to Move line":192,"#elnk-repair-lab":152.390625}
+== 390-32 root 32px [] 
+states 230
+sweep {} gaps {"#elnk-list-lab":669.578125,"#elnk-move-lab":316,"mention to Move line":420,"Start from to mention":618,"Start from to Move line":288,"#elnk-repair-lab":446.390625}
+== 1280-16 root 16px [] 
+states 230
+sweep {} gaps {"#elnk-list-lab":124.796875,"#elnk-move-lab":110,"mention to Move line":202,"Start from to mention":256,"Start from to Move line":96,"#elnk-repair-lab":106}
+== 768-32 root 32px [] 
+states 230
+sweep {} gaps {"#elnk-list-lab":483.984375,"#elnk-move-lab":244,"mention to Move line":410,"Start from to mention":524,"Start from to Move line":216,"#elnk-repair-lab":304.796875}
+== 390-16 root 16px [] 
+== 768-16 root 16px [] 
+== 1280-16 root 16px [] 
+== 390-32 root 32px [] 
+== 768-32 root 32px [] 
+== 1280-32 root 32px [] 
+katex errors 0 leftovers [ 'text' ]
+Article checks passed: ordering, dates/schema, draft exclusion, lazy imports, safe Markdown/GFM, creation/no-overwrite, escaped static entries and fallback. 0 real published articles validated.

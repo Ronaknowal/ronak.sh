@@ -1,0 +1,11 @@
+24 prompts, one picture from each system for each prompt
+
+deciding outcome: exact words right (a refusal counts as wrong)
+  A: 17 of 24 = 70.8%, interval 50.8% to 85.1%, refused 0
+  B: 21 of 24 = 87.5%, interval 69.0% to 95.7%, refused 1
+  only A right 1, only B right 5, sign test 0.219
+
+second outcome: which picture is better
+  A 15, B 7, ties 2
+  A among decided prompts: 15 of 22 = 68.2%, interval 47.3% to 83.6%
+  no preference found

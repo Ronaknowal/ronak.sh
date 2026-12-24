@@ -1,0 +1,20 @@
+line for pixel (519.5, 139.5): -0.1428 u + 0.9897 v + -52.72 = 0
+  Z =    1 m -> [343.71 102.87], 4.3e-14 px from the line
+  Z =    2 m -> [390.16 109.57], 5.0e-14 px from the line
+  Z =    4 m -> [412.81 112.84], 4.3e-14 px from the line
+  Z =    8 m -> [424.   114.45], 1.4e-14 px from the line
+  Z = 1000000000 m -> [435.11 116.06], 2.8e-14 px from the line
+epipole in picture 2: [3174.8  511.5]
+singular values of E: [0.1221 0.1221 0.    ]   of F, largest = 1: [1.00000000e+00 9.83039995e-04 4.28971960e-20]
+
+F from noisy matches (0.5 px per direction), scored on 200 other exact matches
+median distance to the line over 200 repetitions, px
+    scene  matches |  plain  normalised | normalised, on its own matches
+     deep        8 |   4.71        2.00 |                           0.92
+     deep       20 |   1.01        0.37 |                           0.48
+     deep      100 |   0.50        0.13 |                           0.54
+ one wall        8 |   5.71        5.58 |                           0.36
+ one wall       20 |   8.49        6.24 |                           0.41
+ one wall      100 |   9.77        7.45 |                           0.51
+
+largest entry difference from cv2.findFundamentalMat, exact matches: 1.1e-06 (relative)

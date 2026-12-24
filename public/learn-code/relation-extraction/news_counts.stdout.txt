@@ -1,0 +1,6 @@
+150 sentences, 61 countries; 73 open with CITY, Country
+The listed fact is true. The sentence does not state it:
+capital_of                                     148 of 150   99% [97, 100]   weighted 100%
+located_in                                      72 of 150   48% [39, 57]   weighted  67%
+located_in, without the CITY, Country openings  72 of  77   94% [86, 99]   weighted  98%
+marks that differ between the two passes: capital_of 0, located_in 2

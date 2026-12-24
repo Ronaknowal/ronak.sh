@@ -1,0 +1,22 @@
+Generated voices with fixed settings: these rates say nothing about real people.
+Equal error rate, one 3 s clip against another, 40 new voices on the same 8 microphones
+across:   every trial compares two microphones
+hard:     same voice on two microphones, other voices on one
+careless: same voice on one microphone, other voices on two
+
+                                                    across    hard   careless
+plain                                                44.7%   67.5%     19.7%
+plain, each band's mean removed                      45.8%   68.7%     20.9%
+LDA, trained on many microphones, mean of 5          14.6%   19.1%     10.7%
+     single training sets, hard: 17.5 18.8 19.9 19.0 20.3   careless: 11.3 11.3 10.9 10.0 10.0
+LDA, trained on one microphone per voice, mean of 5   35.2%   59.0%      5.1%
+     single training sets, hard: 58.7 58.2 59.4 59.3 59.5   careless: 4.7 5.3 4.7 5.6 5.0
+network 0, many microphones                           5.6%    6.4%      4.4%
+network 0, one microphone per voice                  26.1%   52.4%      1.2%
+
+Which settings differ between the 30 voices        LDA   network 0   (LDA: training voices 7101)
+everything                                       14.9%       4.7%
+throat and pitch only                            22.0%      15.3%
+everything but the throat                        21.6%       8.0%
+pitch only                                       43.8%      44.3%
+nothing                                          50.0%      50.0%

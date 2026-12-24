@@ -1,0 +1,20 @@
+Generated voices with fixed settings: these rates say nothing about real people.
+Settings by the lowest development equal error rate, mean of five training sets
+new microphone for each clip, means kept       30 directions, shrinkage 0.01: 6.2%   (40 directions, 0.01: 6.5%)
+new microphone for each clip, means removed    20 directions, shrinkage 0.01: 6.8%   (40 directions, 0.01: 10.1%)
+one microphone for each voice, means kept      60 directions, shrinkage 0.01: 17.0%   (40 directions, 0.01: 18.3%)
+one microphone for each voice, means removed   30 directions, shrinkage 0.01: 15.1%   (40 directions, 0.01: 15.5%)
+
+Settings chosen for each arm
+equal error rate, mean of five                across   hard  careless
+new microphone for each clip, means kept        14.1%   17.6%     10.7%    hard, by training set: 16.1 17.7 18.2 17.3 18.5
+new microphone for each clip, means removed     16.9%   20.0%     13.0%    hard, by training set: 19.6 19.6 20.3 19.5 21.2
+one microphone for each voice, means kept       34.1%   57.8%      6.0%    hard, by training set: 57.4 57.2 58.2 58.0 58.2
+one microphone for each voice, means removed    28.8%   49.5%      7.9%    hard, by training set: 48.9 47.7 50.9 50.4 49.4
+
+First version: 40 directions, shrinkage 0.01 in every arm
+equal error rate, mean of five                across   hard  careless
+new microphone for each clip, means kept        14.6%   19.1%     10.7%    hard, by training set: 17.5 18.8 19.9 19.0 20.3
+new microphone for each clip, means removed     20.9%   32.9%     11.6%    hard, by training set: 32.0 32.6 33.2 33.8 32.8
+one microphone for each voice, means kept       35.2%   59.0%      5.1%    hard, by training set: 58.7 58.2 59.4 59.3 59.5
+one microphone for each voice, means removed    28.5%   48.3%      9.7%    hard, by training set: 47.6 46.8 49.8 49.3 48.2

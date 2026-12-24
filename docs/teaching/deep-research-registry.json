@@ -1,6 +1,6 @@
 {
   "purpose": "Lessons that no longer need the full deep-dive research pass. Before revising a lesson, look up its stable ID here. If it is absent, the revision must start with the full deep-dive research (skills/lesson-authoring/references/teaching.md, 'Go deep on every topic') and record a coverage map; when the revision is complete, add the lesson here. If it is present, research only what the revision changes, new claims and time-sensitive material.",
-  "updatedOn": "2026-12-23",
+  "updatedOn": "2026-12-24",
   "topics": {
     "perceptrons-neurons-activation-functions": {
       "basis": "user decision",
@@ -1376,6 +1376,349 @@
       "completedOn": "2026-12-23",
       "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
       "conformanceReview": "docs/teaching/skill-conformance-review/video-generation-architectures-training/review.md"
+    },
+    "camera-geometry-calibration-stereo-vision": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/camera-geometry-calibration-stereo-vision/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/camera-geometry-calibration-stereo-vision/review.md"
+    },
+    "digital-images-sampling-color-geometric-transforms": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/digital-images-sampling-color-geometric-transforms/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/digital-images-sampling-color-geometric-transforms/review.md"
+    },
+    "audio-sampling-spectrograms-speech-data-pipelines": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/audio-sampling-spectrograms-speech-data-pipelines/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/audio-sampling-spectrograms-speech-data-pipelines/review.md"
+    },
+    "text-summarization-extractive-abstractive": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/text-summarization-extractive-abstractive/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/text-summarization-extractive-abstractive/review.md"
+    },
+    "dialogue-systems-conversational-ai": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/dialogue-systems-conversational-ai/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/dialogue-systems-conversational-ai/review.md"
+    },
+    "text-preprocessing-cleaning-tokenization-normalization-deduplication": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/text-preprocessing-cleaning-tokenization-normalization-deduplication/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/text-preprocessing-cleaning-tokenization-normalization-deduplication/review.md"
+    },
+    "syntactic-parsing-coreference-resolution": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/syntactic-parsing-coreference-resolution/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/syntactic-parsing-coreference-resolution/review.md"
+    },
+    "spatial-audio-3d-sound-processing": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/spatial-audio-3d-sound-processing/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/spatial-audio-3d-sound-processing/review.md"
+    },
+    "word-embeddings-word2vec-glove-fasttext": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/word-embeddings-word2vec-glove-fasttext/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/word-embeddings-word2vec-glove-fasttext/review.md"
+    },
+    "visual-slam-visual-odometry": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/visual-slam-visual-odometry/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/visual-slam-visual-odometry/review.md"
+    },
+    "contextual-embeddings-elmo-bert-variants": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/contextual-embeddings-elmo-bert-variants/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/contextual-embeddings-elmo-bert-variants/review.md"
+    },
+    "audio-classification-sound-event-detection": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/audio-classification-sound-event-detection/research.md",
+      "completedOn": "2026-12-23",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/audio-classification-sound-event-detection/review.md"
+    },
+    "music-information-retrieval-beat-tracking-chord-recognition-genre": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/music-information-retrieval-beat-tracking-chord-recognition-genre/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/music-information-retrieval-beat-tracking-chord-recognition-genre/review.md"
+    },
+    "question-answering-reading-comprehension": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/question-answering-reading-comprehension/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/question-answering-reading-comprehension/review.md"
+    },
+    "text-to-image-systems-compared-dall-e-stable-diffusion-flux-midjourney": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/text-to-image-systems-compared-dall-e-stable-diffusion-flux-midjourney/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/text-to-image-systems-compared-dall-e-stable-diffusion-flux-midjourney/review.md"
+    },
+    "source-separation-audio-denoising-demucs-band-split-rnn": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/source-separation-audio-denoising-demucs-band-split-rnn/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/source-separation-audio-denoising-demucs-band-split-rnn/review.md"
+    },
+    "multimodal-dataset-alignment-missing-modalities-evaluation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/multimodal-dataset-alignment-missing-modalities-evaluation/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/multimodal-dataset-alignment-missing-modalities-evaluation/review.md"
+    },
+    "self-supervised-vision-an-overview-mae-dino-simclr-clip": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/self-supervised-vision-an-overview-mae-dino-simclr-clip/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/self-supervised-vision-an-overview-mae-dino-simclr-clip/review.md"
+    },
+    "speech-emotion-recognition-paralinguistics": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/speech-emotion-recognition-paralinguistics/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/speech-emotion-recognition-paralinguistics/review.md"
+    },
+    "semantic-instance-panoptic-segmentation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/semantic-instance-panoptic-segmentation/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/semantic-instance-panoptic-segmentation/review.md"
+    },
+    "audio-synthesis-fundamentals-vocoders-wavenet-neural-audio-codecs": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/audio-synthesis-fundamentals-vocoders-wavenet-neural-audio-codecs/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/audio-synthesis-fundamentals-vocoders-wavenet-neural-audio-codecs/review.md"
+    },
+    "3d-vision-nerf-3d-gaussian-splatting": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/3d-vision-nerf-3d-gaussian-splatting/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/3d-vision-nerf-3d-gaussian-splatting/review.md"
+    },
+    "information-extraction-knowledge-graphs": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/information-extraction-knowledge-graphs/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/information-extraction-knowledge-graphs/review.md"
+    },
+    "optical-flow-video-understanding": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/optical-flow-video-understanding/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/optical-flow-video-understanding/review.md"
+    },
+    "image-classification": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/image-classification/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/image-classification/review.md"
+    },
+    "clip-language-supervised-visual-learning": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/clip-language-supervised-visual-learning/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/clip-language-supervised-visual-learning/review.md"
+    },
+    "depth-estimation-monocular-3d-understanding": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/depth-estimation-monocular-3d-understanding/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/depth-estimation-monocular-3d-understanding/review.md"
+    },
+    "synthetic-data-generation-for-training": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/synthetic-data-generation-for-training/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/synthetic-data-generation-for-training/review.md"
+    },
+    "super-resolution-image-restoration": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/super-resolution-image-restoration/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/super-resolution-image-restoration/review.md"
+    },
+    "entity-linking-coreference-resolution-pipelines": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/entity-linking-coreference-resolution-pipelines/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/entity-linking-coreference-resolution-pipelines/review.md"
+    },
+    "early-fusion-multimodality-llama-4": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/early-fusion-multimodality-llama-4/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/early-fusion-multimodality-llama-4/review.md"
+    },
+    "speech-recognition-asr-text-to-speech-tts": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/speech-recognition-asr-text-to-speech-tts/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/speech-recognition-asr-text-to-speech-tts/review.md"
+    },
+    "speaker-diarization-verification": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/speaker-diarization-verification/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/speaker-diarization-verification/review.md"
+    },
+    "any-to-any-models-unified-multimodal-generation": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/any-to-any-models-unified-multimodal-generation/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/any-to-any-models-unified-multimodal-generation/review.md"
+    },
+    "object-detection-yolo-detr-rt-detr": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/object-detection-yolo-detr-rt-detr/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/object-detection-yolo-detr-rt-detr/review.md"
+    },
+    "relation-extraction-open-information-extraction": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/relation-extraction-open-information-extraction/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/relation-extraction-open-information-extraction/review.md"
+    },
+    "multilingual-cross-lingual-nlp-xlm-r-mbert-low-resource-transfer": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/multilingual-cross-lingual-nlp-xlm-r-mbert-low-resource-transfer/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/multilingual-cross-lingual-nlp-xlm-r-mbert-low-resource-transfer/review.md"
+    },
+    "voice-cloning-speaker-adaptation-vall-e-openvoice-xtts": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/voice-cloning-speaker-adaptation-vall-e-openvoice-xtts/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/voice-cloning-speaker-adaptation-vall-e-openvoice-xtts/review.md"
+    },
+    "audio-music-generation-audiolm-musicgen-udio-suno": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/audio-music-generation-audiolm-musicgen-udio-suno/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/audio-music-generation-audiolm-musicgen-udio-suno/review.md"
+    },
+    "foundation-models-for-segmentation-sam-sam-2": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/foundation-models-for-segmentation-sam-sam-2/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/foundation-models-for-segmentation-sam-sam-2/review.md"
+    },
+    "pose-estimation-action-recognition": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/pose-estimation-action-recognition/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/pose-estimation-action-recognition/review.md"
+    },
+    "sentence-transformers-dense-retrieval-e5-gte-bge": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/sentence-transformers-dense-retrieval-e5-gte-bge/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/sentence-transformers-dense-retrieval-e5-gte-bge/review.md"
+    },
+    "ocr-document-understanding": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/ocr-document-understanding/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/ocr-document-understanding/review.md"
+    },
+    "text-classification-ner-sequence-labeling": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/text-classification-ner-sequence-labeling/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/text-classification-ner-sequence-labeling/review.md"
+    },
+    "structured-prediction-document-ai-layoutlm-donut": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/structured-prediction-document-ai-layoutlm-donut/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/structured-prediction-document-ai-layoutlm-donut/review.md"
+    },
+    "medical-imaging-segmentation-detection-classification": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/medical-imaging-segmentation-detection-classification/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/medical-imaging-segmentation-detection-classification/review.md"
+    },
+    "vision-language-models-clip-siglip-blip-2": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/vision-language-models-clip-siglip-blip-2/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/vision-language-models-clip-siglip-blip-2/review.md"
+    },
+    "multimodal-llms-gpt-4v-gemini-llava-qwen-vl": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/multimodal-llms-gpt-4v-gemini-llava-qwen-vl/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/multimodal-llms-gpt-4v-gemini-llava-qwen-vl/review.md"
+    },
+    "machine-translation-cross-lingual-transfer": {
+      "basis": "full rewrite with research record and claim ledger",
+      "record": "docs/teaching/skill-conformance-review/machine-translation-cross-lingual-transfer/research.md",
+      "completedOn": "2026-12-24",
+      "conformanceBasis": "Full rewrite (December 2026) to the current teaching standard: research pass, independent closure review; CI sequence passed.",
+      "conformanceReview": "docs/teaching/skill-conformance-review/machine-translation-cross-lingual-transfer/review.md"
     }
   },
   "notes": "Deep Learning1–12 use targeted research by the user decision. Additional completed deep-dive revisions are listed explicitly below with their coverage-map records. Any absent stable ID requires the full pass on its next substantive revision; historical implementation alone does not satisfy it."

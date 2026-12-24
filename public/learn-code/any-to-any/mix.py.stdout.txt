@@ -1,0 +1,26 @@
+Harbour, equal numbers of examples, plain mean over all codes
+              examples   codes    loss
+  words          33.3%   10.1%   10.1%
+  board          33.3%   69.1%   69.1%
+  horn           33.3%   20.9%   20.9%
+Harbour, each code of the words counts 5 times
+              examples   codes    loss
+  words          33.3%   10.1%   35.9%
+  board          33.3%   69.1%   49.2%
+  horn           33.3%   20.9%   14.9%
+Speech of 7 seconds at 40 codes a second, 20 word codes
+              examples   codes    loss
+  words          50.0%    6.7%    6.7%
+  speech         50.0%   93.3%   93.3%
+The same, words count 10 times
+              examples   codes    loss
+  words          50.0%    6.7%   41.7%
+  speech         50.0%   93.3%   58.3%
+Caption of 15 codes, picture of 1,024 codes
+              examples   codes    loss
+  words          50.0%    1.4%    1.4%
+  picture        50.0%   98.6%   98.6%
+The same, words count 10 times
+              examples   codes    loss
+  words          50.0%    1.4%   12.8%
+  picture        50.0%   98.6%   87.2%

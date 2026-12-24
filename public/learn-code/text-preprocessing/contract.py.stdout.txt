@@ -1,0 +1,22 @@
+fingerprint 30d61bc5e9b2 Unicode 15.0.0
+
+serving code: lower-case words: PASS
+
+serving code: repair: 1 of 5 examples differ
+  text     It #39;s 30% cheaper &amp; faster
+  training ['it', '39', 's', '30', 'cheaper', 'amp', 'faster']
+  serving  ["it's", '30', 'cheaper', 'faster']
+
+serving code: words, case kept: 4 of 5 examples differ
+  text     The US team thanked us.
+  training ['the', 'us', 'team', 'thanked', 'us']
+  serving  ['The', 'US', 'team', 'thanked', 'us']
+  text     Café Zoë opens at 8.30 a.m.
+  training ['café', 'zoë', 'opens', 'at', '8.30', 'a.m.']
+  serving  ['Café', 'Zoë', 'opens', 'at', '8.30', 'a.m.']
+
+contract with no examples: refused, the contract has no examples
+contract with an edited piece: refused, the examples do not fit the fingerprint
+
+pipeline steps: ['tfidfvectorizer', 'logisticregression']
+raw text in, label out: money

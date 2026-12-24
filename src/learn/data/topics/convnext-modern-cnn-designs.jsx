@@ -161,6 +161,8 @@ export default {
 
 <Prose>{"Neither reconstruction error nor a channel-diversity statistic can substitute for that task evaluation. Even a successful probe on a small development split does not establish deployment performance."}</Prose>
 
+<Prose>Filling in hidden pixels is one of several ways to learn without labels. <a href="/learn/topic/self-supervised-vision-an-overview-mae-dino-simclr-clip#4-three-other-demands">Self-Supervised Vision: An Overview</a> compares it with the others.</Prose>
+
 <H2>{"6. An actual masked-digit experiment"}</H2>
 
 <Prose>{"The "}<a href={"/learn-assets/convnext-modern-cnn-designs/digits-400.csv"}>{"offline CSV"}</a>{" contains 400 real 8×8 optical digit images, 40 per class, drawn from UCI's Optical Recognition of Handwritten Digits dataset through scikit-learn's local copy. They are not MNIST images. Each integer pixel lies in 0–16; divide by 16 using the known scale. Preserve the "}<a href={"/learn-assets/convnext-modern-cnn-designs/data-provenance.md"}>{"dataset attribution, subset and split"}</a>{"."}</Prose>
@@ -446,7 +448,7 @@ export default {
 
 <Prose>{"You are ready to move on when you can explain a block using spatial and channel operations, mark the inputs used by each normalization statistic, trace a masked target without leaking it into the encoder, and state what the actual experiment demonstrates. Memorizing every model size or reproducing ImageNet training is not required."}</Prose>
 
-<Prose>{"Next in this module is "}<a href={"/learn/path/full-curriculum/capsule-networks?module=deep-learning-fundamentals"}>{"Capsule Networks"}</a>{". It asks a different representation question: instead of only scalar feature activations, can groups of values represent a part's properties and help parts agree on a whole? ConvNeXt does not become obsolete at that transition; the proposed inductive bias changes."}</Prose>
+<Prose><a href={"/learn/path/full-curriculum/capsule-networks?module=deep-learning-fundamentals"}>{"Capsule Networks"}</a>{" ask a different representation question: instead of only scalar feature activations, can groups of values represent a part's properties and help parts agree on a whole? ConvNeXt does not become obsolete at that transition; the proposed inductive bias changes."}</Prose>
 
 <div data-lesson-ending="further-learning"><Prose>Further learning: another explanation or visual second pass.</Prose>
 

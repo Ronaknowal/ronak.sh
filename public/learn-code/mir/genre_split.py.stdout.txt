@@ -1,0 +1,20 @@
+  A1 (Ana) -> A2 (Ana): genre A, right
+  A2 (Ana) -> A1 (Ana): genre A, right
+  A3 (Ben) -> B3 (Dev): genre B, wrong
+  B1 (Cleo) -> B2 (Cleo): genre B, right
+  B2 (Cleo) -> B1 (Cleo): genre B, right
+  B3 (Dev) -> A2 (Ana): genre A, wrong
+all other songs allowed: 4 of 6 right
+
+  A1 (Ana) -> B3 (Dev): genre B, wrong
+  A2 (Ana) -> B3 (Dev): genre B, wrong
+  A3 (Ben) -> B3 (Dev): genre B, wrong
+  B1 (Cleo) -> B3 (Dev): genre B, right
+  B2 (Cleo) -> B3 (Dev): genre B, right
+  B3 (Dev) -> A2 (Ana): genre A, wrong
+artist left out: 2 of 6 right
+
+own sound            songs split 0.661  artists split 0.451  tempo alone 0.552  naming the artist 0.860
+no own sound         songs split 0.612  artists split 0.602  tempo alone 0.537  naming the artist 0.057
+genres mean nothing  songs split 0.552  artists split 0.340  tempo alone 0.336  naming the artist 0.851
+chance: 1/3 for a genre, 1/24 for an artist.  worlds: 20

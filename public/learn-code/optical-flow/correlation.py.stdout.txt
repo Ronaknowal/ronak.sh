@@ -1,0 +1,14 @@
+picture 160 x 120 -> 40 x 30 cells of 4 pixels
+one similarity map per cell of picture 1, at three sizes: [(1200, 1, 30, 40), (1200, 1, 15, 20), (1200, 1, 7, 10)]
+--- error on the cup scene after each update (visible pixels)
+0: 1.90  1: 0.79  2: 0.55  3: 0.47  4: 0.44  5: 0.43  6: 0.43  7: 0.42  8: 0.42  9: 0.41  10: 0.40  11: 0.40  12: 0.40
+--- our lookup against torchvision's
+copy averaged over 1: largest difference 6.9e-06, when read at u / 1 like torchvision 6.9e-06
+copy averaged over 2: largest difference 9.3e-01, when read at u / 2 like torchvision 1.7e-06
+copy averaged over 4: largest difference 6.4e-01, when read at u / 4 like torchvision 5.2e-07
+--- how large is the volume at 1/8 size?
+1024 x 436: 6912 cells, 48 million pairs, 0.19 GB in 32-bit numbers
+1920 x 1080: 32400 cells, 1050 million pairs, 4.20 GB in 32-bit numbers
+--- the library's RAFT, random weights: shapes only
+raft_large: 5,257,536 weights, returns 3 fields of shape (1, 2, 128, 160)
+raft_small: 990,162 weights, returns 3 fields of shape (1, 2, 128, 160)

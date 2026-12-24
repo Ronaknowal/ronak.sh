@@ -1,0 +1,12 @@
+group             sentences  entities  start with one  none
+news style              16        28              0      2
+messages                12        13              1      2
+other fields            12        11              0      2
+ambiguous names         12        24              0      0
+{'LOC': 21, 'ORG': 21, 'PER': 25, 'MISC': 9}
+first token is a person: exact (1, 51, 75), border only (1, 51, 75)   (TP, FP, FN)
+capital runs, all people: exact (17, 92, 59), border only (48, 61, 28)   (TP, FP, FN)
+type guessed from the word before: 25 of 76
+type guessed from the number of tokens: 23 of 76
+type guessed from the last word: 35 of 76
+types after the word 'in': {'LOC': 6, 'ORG': 2, 'PER': 1}

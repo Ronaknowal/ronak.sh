@@ -1,0 +1,6 @@
+160 voices, 1920 clips, a new microphone for each clip, seed 0, device cpu
+step   300  loss 2.256  training voices named correctly since the last line 20%
+step   600  loss 0.370  training voices named correctly since the last line 74%
+step   900  loss 0.077  training voices named correctly since the last line 95%
+step  1200  loss 0.054  training voices named correctly since the last line 99%
+saved network-many-0.pt: 168,800 weights, vectors of 64 numbers, 588 s

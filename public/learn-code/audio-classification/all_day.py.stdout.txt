@@ -1,0 +1,27 @@
+12 new homes, 30 minutes each: 6 hours. In every home: each kind twice, and 20 sounds nobody labelled.
+
+thresholds from validation clips
+kind      heard   false alarms   per hour, 95% interval    most in one home
+knock    20/24         84       14.00   11.17 to 17.33        14
+alarm    23/24          0        0.00   0.00 to 0.50           0
+timer    21/24          5        0.83   0.27 to 1.94           4
+rising   24/24         54        9.00   6.76 to 11.74         14
+falling  23/24         48        8.00   5.90 to 10.61         11
+motor    18/24        850       141.67   132.30 to 151.52    650
+false alarms by home: 30 28 18 58 665 18 17 43 30 74 38 22
+false motors by home: 12 10 10 41 650 7 9 41 6 45 12 7
+during silence, by home: 0 6 0 0 612 0 1 0 13 0 1 0
+while this sounded:   dish 3, oven beep 3, humming 259, tap 148 | nothing at all 633
+
+stricter thresholds, a tenth of the distance to 1
+kind      heard   false alarms   per hour, 95% interval    most in one home
+knock    14/24         39        6.50   4.62 to 8.89           8
+alarm    20/24          0        0.00   0.00 to 0.50           0
+timer    18/24          0        0.00   0.00 to 0.50           0
+rising   22/24          4        0.67   0.18 to 1.71           2
+falling  20/24         12        2.00   1.03 to 3.49           4
+motor     8/24         63       10.50   8.07 to 13.43         11
+false alarms by home: 10 17 14 5 13 6 13 3 8 7 14 8
+false motors by home: 7 9 6 3 7 1 8 2 4 3 11 2
+during silence, by home: 0 0 0 0 0 0 0 0 0 0 0 0
+while this sounded:   dish 0, oven beep 0, humming 118, tap 4 | nothing at all 0

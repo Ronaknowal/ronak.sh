@@ -1,0 +1,59 @@
+{
+  "topicId": "super-resolution-image-restoration",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/super-resolution-image-restoration/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T03:24:15.000Z",
+      "manuscript": "src/learn/data/topics/super-resolution.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/super-resolution-reading-flow/SrFigures.jsx",
+      "files": {
+        "public/learn-code/super-resolution/README.md": "8e70bdcd7e3200421fb598362e596a4f2aa950f21671b2c3c8b3e7b5f3dfd10f",
+        "public/learn-code/super-resolution/clock.png": "bbda4918d6ea6a5a03c3282bb8c3438b0710a06f13aa264452872ee0455d9949",
+        "public/learn-code/super-resolution/damage.py": "873483e57f2f7ba4c8f617d3273e4b5941dac9137cba1aa1a8d93040f9ee5695",
+        "public/learn-code/super-resolution/damage.py.stdout.txt": "67d3e0ced0eac8229f7facaf11bbb2cc95d995174b892a5d1aa166a38be9103c",
+        "public/learn-code/super-resolution/data-provenance.md": "5bd12c56752406a7cc35c73de513835e1ed5186123190637dad58bc6a9f5f2d1",
+        "public/learn-code/super-resolution/digit_world.py": "6edbbdbeaa8b050f920d76f41d0b63b67f77a461290aced6b840f46757e4dbff",
+        "public/learn-code/super-resolution/digit_world.py.stdout.txt": "e912610dc3020d6a7a78cabf9be64356edb60abb88b648ecd1937d10b4945f7c",
+        "public/learn-code/super-resolution/draws.png": "d7b33e9e5d216373b22853ed835084a31097326e3539d6de76b69204fe26fd56",
+        "public/learn-code/super-resolution/enlarged.png": "4dedd189d7c70a5157e3026bd0fad03562331d9b2f153f57d6a01eabafc079a7",
+        "public/learn-code/super-resolution/fair_baseline.py": "6cd1a6d7cd26a4ce2c1a769688ccc19a0817042186bcf2b042c1663d573915ba",
+        "public/learn-code/super-resolution/fair_baseline.py.stdout.txt": "39c606b0190b9ea2675ab490fc07513dfeb75514a118aefebf685e657edb79b6",
+        "public/learn-code/super-resolution/faults.png": "d5ba25b97c5173295fe2eb92ab0aae5c3b4e9aab9b26319667b134c1e02efc67",
+        "public/learn-code/super-resolution/learned_layer.py": "5ac682c8319455a8d434f69b28400fd92df1b5b16dd2a086bbeb081ee05d752e",
+        "public/learn-code/super-resolution/learned_layer.py.stdout.txt": "d1a094db3f0f244eee2c3701d3bda7088fd9ba9aa7955254b7c6e0668e03d78f",
+        "public/learn-code/super-resolution/network-clean-0.json": "134b20e4b0247a78c9905f0bf3f2372fddc7babb00c5bdc3dba38e1eb4bd4c42",
+        "public/learn-code/super-resolution/network-clean-1.json": "de616a115abb3b58af52121fe030000228f956641eb015223f17962c1cf31786",
+        "public/learn-code/super-resolution/network-clean-2.json": "c3777306e804e2a01cea6ce230606542d067a2b415465a17f76929771fad36b1",
+        "public/learn-code/super-resolution/network-leaky-0.json": "4466ffc697ab5da131d7a664df39d7c074da097919dc571999178f8699f37950",
+        "public/learn-code/super-resolution/network-leaky-0.npz": "ee25126ec03930c7917135d94d0a7c0497feb53ef34666cab73cb6e1faa6bcb4",
+        "public/learn-code/super-resolution/network-leaky-1.json": "590339cf3f056a0cfa7bae2c6a7c7fb1587defce37d14cc4ca9173fa0c5e4973",
+        "public/learn-code/super-resolution/network-leaky-1.npz": "bffce9895f0cf42d6db5067ba0d9e6887742a503f37ddaa275da36bbbc62da43",
+        "public/learn-code/super-resolution/network-leaky-2.json": "bd7e88d578b8c5ff1d8699c0b7e8e7f15255819ab30e3be0b93515a25a33b472",
+        "public/learn-code/super-resolution/network-leaky-2.npz": "0b2b3cf9e7a285ea630b7bbad293bcce272899a4b9f624ba238fa83cc14a7580",
+        "public/learn-code/super-resolution/network-linear-0.json": "dc6f3992e12728d21f65dd67168a0e33aef5affd838c4968372d6bb7d895d6d8",
+        "public/learn-code/super-resolution/network-linear-1.json": "080a37f052c172919ec4e27cf85f37a1f5d09269e0d0fdf0f4707fa3adf78e65",
+        "public/learn-code/super-resolution/network-linear-2.json": "9c9a281bc15b57ba30456ee8981a5a7fb0542638aa10dc95856fc4166d2cf578",
+        "public/learn-code/super-resolution/one_denoiser.py": "3c315283935c8ee9e2f3ebdd40b4f55aee3f1d34927d0140b9ea910de32140c0",
+        "public/learn-code/super-resolution/one_denoiser.py.stdout.txt": "422263d31e50cc645375d402a00f6623b23ec6369cd6973f94e1fa9a7e7b7648",
+        "public/learn-code/super-resolution/small_network.py": "1f71f90500bd18b8001c7243e196f1bf4f82d4eccc0c541f61a85ed43eb3b720",
+        "public/learn-code/super-resolution/small_network.py.stdout.txt": "300738ef3f8f970d368e883433f8c2bb2a952aacc05d5e1b8c4c7d424b081385",
+        "public/learn-code/super-resolution/wrong-blur.png": "743e538feb561254a848554474f33d65b022eb58568688e99b23440e36fe6897",
+        "public/learn-code/super-resolution/wrong_blur.py": "ecd8b31afd1aae8edaeced76aef33a95b2ef5055361afa3f61d0357b006f2040",
+        "public/learn-code/super-resolution/wrong_blur.py.stdout.txt": "5cac0e54cee2a5456796f7653408e5e3ff56de6abc5c7f223e9952e29ac66d5b",
+        "src/learn/components/lesson-labs/super-resolution-reading-flow/SrFigures.jsx": "d0723b026821755d072713d8fb48a59bef4517b95139f60eb0085d59ae8aef95",
+        "src/learn/components/lesson-labs/super-resolution-reading-flow/SrLabs.jsx": "9c40d38c173b644329c295a23a1d2a8121b9ce8ccab0848421b22a0aed812014",
+        "src/learn/components/lesson-labs/super-resolution-reading-flow/SrShared.jsx": "cd8ee002f5521edec50b8d3b8fe77d5b9930bb1c94f1fb113334dadf88195fed",
+        "src/learn/components/lesson-labs/super-resolution-reading-flow/super-resolution-reader.css": "791e17e233e94493db04242774a22edc55c24dd8b661adb640033333c62bd395",
+        "src/learn/data/super-resolution-model.js": "82a67a47e1215b8bfa0e3deb571fe6d3f8c51057f6f2492a0157139cae67c204",
+        "src/learn/data/topics/super-resolution.jsx": "b523fbce6c13bc1b961b7632451bc0433292e5b4e58a915931a6f43c2fa9c1b6"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

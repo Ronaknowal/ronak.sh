@@ -1,0 +1,7 @@
+1540 A phrases, 4593 B phrases, in both lists: 0
+training rows 3600   development 300   test openings 200
+one tune: (0, 2, 1, 0, 1, 1, 0, 0, 0, 2, 1, 0, 1, 1, 0, 0, 6, 5, 5, 5, 5, 6, 5, 4, 0, 2, 1, 0, 1, 1, 0, 0)
+no plan                   drawn by the exact chances  return on the other places 0.281, on all seven 0.281
+no plan                   always the likeliest note   return on the other places 0.369, on all seven 0.369
+plan holds notes 1 and 5  drawn by the exact chances  return on the other places 0.354, on all seven 0.539
+plan holds notes 1 and 5  always the likeliest note   return on the other places 0.447, on all seven 0.605

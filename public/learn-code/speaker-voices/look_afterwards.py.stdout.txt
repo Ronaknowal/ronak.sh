@@ -1,0 +1,6 @@
+recording 6: 2 groups for 2 voices; two most alike voices have cosine 0.53
+recording 17: 2 groups for 4 voices; two most alike voices have cosine 0.60
+recording 25: 7 groups for 3 voices; two most alike voices have cosine 0.66
+pieces join a group down to a mean cosine of 0.35
+pieces with one voice: 1734, in a wrong group 9%
+pieces with two voices: 615, in a wrong group 41%

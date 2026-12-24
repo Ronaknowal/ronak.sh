@@ -1,0 +1,16 @@
+pixels: {'foam': 4, 'coffee': 16, 'cup': 40}
+
+answer    IoU if the wish was foam, coffee, cup    average
+equal wishes
+  foam    1.00   0.25   0.10   0.450
+  coffee  0.25   1.00   0.40   0.550
+  cup     0.10   0.40   1.00   0.500
+10%, 20%, 70%
+  foam    1.00   0.25   0.10   0.220
+  coffee  0.25   1.00   0.40   0.505
+  cup     0.10   0.40   1.00   0.790
+
+share of wishes that include a pixel, row 4: 0.00 0.33 0.67 1.00 1.00 0.67 0.33 0.33 0.33 0.00
+cut at 0.2: 40 pixels, the cup mask
+cut at 0.5: 16 pixels, the coffee mask
+cut at 0.9: 4 pixels, the foam mask

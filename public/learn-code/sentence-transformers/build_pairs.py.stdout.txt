@@ -1,0 +1,20 @@
+rows before removals: {'train': 12036, 'validation': 2665, 'test': 3770}
+training rows removed for validation: near-copy passage 19, same summary 25
+training rows removed for test: near-copy passage 23, same summary 25
+validation rows near a test passage (removed too): 4
+
+train: 11970 rows, 1859 files, 11386 distinct summaries, 1067 rows sharing a summary, 2525 rows with a near-copy
+  sympy       1.13.1        4490
+  torch       2.6.0+cu124   2739
+  scipy       1.16.2        2121
+  pandas      2.3.3         1512
+  matplotlib  3.10.7        1108
+
+validation: 2661 rows, 443 files, 2469 distinct summaries, 341 rows sharing a summary, 787 rows with a near-copy
+  statsmodels 0.14.6        2040
+  skimage     0.25.2        621
+
+test: 3770 rows, 544 files, 3452 distinct summaries, 513 rows sharing a summary, 1165 rows with a near-copy
+  sklearn     1.7.2         1717
+  networkx    3.3           1165
+  numpy       2.4.4         888

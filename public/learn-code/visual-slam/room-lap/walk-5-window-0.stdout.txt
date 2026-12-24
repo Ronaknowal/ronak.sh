@@ -1,0 +1,4 @@
+lap 5: room 9.49 by 7.37 m, 80 pictures, 9.55 m walked
+                                 absolute          1 frame        10 frames      end    steps   picture
+errors                                 mm       mm degrees       mm degrees       mm              error
+no adjustment                    lost at picture 62; until then 67.8 mm absolute

@@ -1,0 +1,15 @@
+true text                 text read                  wrong missing extra   CER            WER
+Total 408.50              Total 403.50                  1       0     0   1/12 =    8%  1/2 =   50%
+Total 408.50              Tota1 4O8,50                  3       0     0   3/12 =   25%  2/2 =  100%
+14                        l4 kg net                     1       0     7   8/2 =  400%  3/1 =  300%
+Kole Marsh owes 14.20     kale Marsh owes 142.0         2       1     1   4/21 =   19%  2/4 =   50%
+
+one reading, three normalisations: 'bring a tin dry the seed first'
+  spaces and accents only  7/31
+  and case ignored         1/31
+  and punctuation dropped  0/30
+
+two lines, pooled: 1/38  mean of the two rates: 0.25
+
+right-hand column: 5 lines, 4 reported, 3 found, 2 found and read
+  precision 0.50  recall 0.40

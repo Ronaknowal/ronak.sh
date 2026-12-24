@@ -1,0 +1,6 @@
+4 disc [np.float64(7.29), np.float64(7.62), np.float64(9.21)] true [np.float64(25.47), np.float64(22.36), np.float64(16.84)]
+8 disc [np.float64(7.34), np.float64(8.96), np.float64(11.02)] true [np.float64(27.61), np.float64(23.68), np.float64(18.87)]
+16 disc [np.float64(7.27), np.float64(11.58), np.float64(13.09)] true [np.float64(32.72), np.float64(26.13), np.float64(21.97)]
+48 disc [np.float64(7.47), np.float64(15.64), np.float64(16.22)] true [np.float64(35.18), np.float64(27.23), np.float64(25.09)]
+128 disc [np.float64(7.38), np.float64(17.94), np.float64(24.85)] true [np.float64(37.94), np.float64(30.92), np.float64(29.0)]
+512 disc [np.float64(6.92), np.float64(28.95), np.float64(28.95)] true [np.float64(37.06), np.float64(33.42), np.float64(33.42)]

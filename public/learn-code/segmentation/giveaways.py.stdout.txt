@@ -1,0 +1,6 @@
+what it sees                                accuracy  mean IoU  cup    plate  spoon
+nothing: always table                       0.521     0.104     0.000  0.000  0.000
+position                                    0.589     0.178     0.000  0.000  0.000
+colour + position                           0.586     0.177     0.001  0.000  0.000
+7 x 7 patch                                 0.759     0.297     0.033  0.054  0.017
+colour against middle and border + position 0.828     0.418     0.223  0.195  0.000

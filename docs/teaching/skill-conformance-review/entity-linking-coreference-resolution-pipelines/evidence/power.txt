@@ -1,0 +1,2 @@
+cross-encoder minus shared words, practice texts: 5 names of 70
+expected half-width at test size: texts 6.0 points, families 6.1 points

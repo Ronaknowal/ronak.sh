@@ -1,0 +1,10 @@
+number    page 20417       answer 20417       right
+date      page 2026-10-05  answer 2026-10-05  right
+due       page -           answer 2026-10-02  invented
+subtotal  page 122.50      answer 122.50      right
+tax       page 12.25       answer -           missed
+total     page 134.75      answer 180.00      wrong value
+TP 3  FP 2  FN 2  F1 0.60
+
+rows paired (true, answer): [(1, 1), (2, 2)]
+cells right 6, on the page 12, answered 8, F1 0.60

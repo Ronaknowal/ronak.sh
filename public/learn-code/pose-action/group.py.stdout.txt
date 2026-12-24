@@ -1,0 +1,10 @@
+1000 pairs of figures per row; right = both left elbows go to their own shoulders
+nearest: each shoulder takes the elbow nearest to it; total: of the two ways to pair, the one with the smaller sum of distances
+
+  hips apart   nearest   total  limb direction
+        2.00      1000    1000            1000
+        1.50      1000    1000            1000
+        1.00       647     925             995
+        0.75       521     838             996
+        0.50       381     660             992
+        0.25       318     610             962

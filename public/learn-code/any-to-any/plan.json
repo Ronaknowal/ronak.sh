@@ -1,0 +1,16 @@
+{
+  "written": "2026-12-24, before any training",
+  "arms": {
+    "words": {"water_words": 2, "mix": {"W>B": 0.25, "B>W": 0.25, "W>H": 0.25, "H>W": 0.25}},
+    "direct": {"water_words": 2, "mix": {"W>B": 0.2, "B>W": 0.2, "W>H": 0.2, "H>W": 0.2, "B>H": 0.05, "H>B": 0.05, "W>BH": 0.05, "W>HB": 0.05}},
+    "null": {"water_words": 4, "mix": {"W>B": 0.25, "B>W": 0.25, "W>H": 0.25, "H>W": 0.25}}
+  },
+  "seeds": [0, 1],
+  "layers": 2, "width": 64, "heads": 4, "inner": 256,
+  "steps": 6000, "rows": 32, "rate": 0.001, "warm_up": 200, "decay": 0.01, "clip": 1.0,
+  "threads": 4,
+  "test_seed": 77, "forms_per_notice": 20, "draws_per_line": 40, "longest_block": 60,
+  "allowed_change": "if a trained direction gives under 90% whole answers on the checking notices, all arms again with 12000 steps, both told",
+  "measures": ["readable", "gate, state, ships and low/high together", "level where low/high is right", "all four details", "two answers: both right, same mistake, disagree, not readable"],
+  "interval": "10000 draws of the 12 test triples"
+}

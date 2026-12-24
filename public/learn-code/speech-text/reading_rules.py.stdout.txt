@@ -1,0 +1,8 @@
+Boat 12 leaves now.                    12         -> twelve
+The boat stops at St. Ann today.       St.        -> saint
+Meet me at 5 Mill St. at noon.         St.        -> street
+The boat leaves at 2:10 today.         2:10       -> two ten
+A ticket costs $15 today.              $15        -> fifteen dollars
+The pier opens on 3/4/2026 again.      3/4/2026   -> March four twenty twenty six
+The door code is 1212 now.             1212       -> one thousand two hundred twelve
+Turn into Mill St. Ann waits there.    St.        -> saint

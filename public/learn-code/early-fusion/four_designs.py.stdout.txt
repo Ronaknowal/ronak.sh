@@ -1,0 +1,4 @@
+one_stream        27570 weights
+late_all_rows     27634 weights | drawing tower blind to the note: True
+late_one_vector   27634 weights | drawing tower blind to the note: True
+added             27522 weights | drawing tower blind to the note: True

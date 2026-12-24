@@ -1,0 +1,32 @@
+{"id": "q01", "kind": "yesno", "ask": "Did Ines Duarte lead Cedar Labs on 12 June 2018?", "relation": "leads", "first": "duarte", "second": "cedar", "day": "2018-06-12"}
+{"id": "q02", "kind": "two", "ask": "In which city was the organisation based where Lucia Ferro worked on 4 October 2024?", "relation": "works_for", "first": "ferro", "then": "based_in", "day": "2024-10-04"}
+{"id": "q03", "kind": "latest", "ask": "Where does Tomas Berg (berg-teacher) work, according to the latest that the texts say?", "relation": "works_for", "first": "berg-teacher"}
+{"id": "q04", "kind": "day", "ask": "Who was the head of Northwind Bank on 14 March 2023?", "relation": "leads", "second": "northwind", "day": "2023-03-14"}
+{"id": "q05", "kind": "day", "ask": "Which city was Juniper Press based in on 16 July 2024?", "relation": "based_in", "first": "juniper", "day": "2024-07-16"}
+{"id": "q06", "kind": "yesno", "ask": "Was Olu Adeyemi the head of Northwind Bank on 17 May 2022?", "relation": "leads", "first": "adeyemi", "second": "northwind", "day": "2022-05-17"}
+{"id": "q07", "kind": "yesno", "ask": "Did Karin Holt lead Vale School on 8 July 2025?", "relation": "leads", "first": "holt", "second": "vale", "day": "2025-07-08"}
+{"id": "q08", "kind": "yesno", "ask": "Did Maya Chen (chen-violin) have a job at Northwind Bank on 4 June 2024?", "relation": "works_for", "first": "chen-violin", "second": "northwind", "day": "2024-06-04"}
+{"id": "q09", "kind": "two", "ask": "Where was the organisation based where Ines Duarte worked on 11 March 2025?", "relation": "works_for", "first": "duarte", "then": "based_in", "day": "2025-03-11"}
+{"id": "q10", "kind": "two", "ask": "On 7 October 2025, who was leading the organisation that Maya Chen (chen-data) worked for?", "relation": "works_for", "first": "chen-data", "then": "leads", "day": "2025-10-07"}
+{"id": "q11", "kind": "latest", "ask": "Who is the head of Northwind Bank, by the latest the texts say?", "relation": "leads", "second": "northwind"}
+{"id": "q12", "kind": "day", "ask": "Who led Cedar Labs on 24 February 2025?", "relation": "leads", "second": "cedar", "day": "2025-02-24"}
+{"id": "q13", "kind": "latest", "ask": "Which organisation does Tomas Berg (berg-engineer) work for, by the latest the texts say?", "relation": "works_for", "first": "berg-engineer"}
+{"id": "q14", "kind": "day", "ask": "Which organisation did Tomas Berg (berg-engineer) work for on 25 April 2023?", "relation": "works_for", "first": "berg-engineer", "day": "2023-04-25"}
+{"id": "q15", "kind": "latest", "ask": "Going by the latest in the texts, what is the workplace of Maya Chen (chen-violin)?", "relation": "works_for", "first": "chen-violin"}
+{"id": "q16", "kind": "latest", "ask": "In which city is Tidal Works based, by the latest the texts say?", "relation": "based_in", "first": "tidal"}
+{"id": "q17", "kind": "two", "ask": "Who led the organisation where Ravi Menon worked on 9 January 2024?", "relation": "works_for", "first": "menon", "then": "leads", "day": "2024-01-09"}
+{"id": "q18", "kind": "day", "ask": "Who was running Tidal Works on 17 June 2025?", "relation": "leads", "second": "tidal", "day": "2025-06-17"}
+{"id": "q19", "kind": "two", "ask": "Who headed the organisation where Maya Chen (chen-data) worked on 5 April 2024?", "relation": "works_for", "first": "chen-data", "then": "leads", "day": "2024-04-05"}
+{"id": "q20", "kind": "latest", "ask": "According to the latest word in the texts, who leads Vale School?", "relation": "leads", "second": "vale"}
+{"id": "q21", "kind": "yesno", "ask": "Was Lucia Ferro working at Alder Foods on 16 September 2025?", "relation": "works_for", "first": "ferro", "second": "alder", "day": "2025-09-16"}
+{"id": "q22", "kind": "day", "ask": "Who was in charge of Juniper Press on 12 December 2024?", "relation": "leads", "second": "juniper", "day": "2024-12-12"}
+{"id": "q23", "kind": "latest", "ask": "By the latest the texts say, where does Maya Chen (chen-data) work?", "relation": "works_for", "first": "chen-data"}
+{"id": "q24", "kind": "day", "ask": "Where did Maya Chen (chen-data) work on 21 March 2024?", "relation": "works_for", "first": "chen-data", "day": "2024-03-21"}
+{"id": "q25", "kind": "day", "ask": "Where was Northwind Bank based on 17 January 2024?", "relation": "based_in", "first": "northwind", "day": "2024-01-17"}
+{"id": "q26", "kind": "two", "ask": "On 16 November 2021, who was the head of the organisation where Tomas Berg (berg-teacher) worked?", "relation": "works_for", "first": "berg-teacher", "then": "leads", "day": "2021-11-16"}
+{"id": "q27", "kind": "day", "ask": "Who led Vale School on 4 October 2016?", "relation": "leads", "second": "vale", "day": "2016-10-04"}
+{"id": "q28", "kind": "yesno", "ask": "Did Maya Chen (chen-data) work at Cedar Labs on 5 November 2024?", "relation": "works_for", "first": "chen-data", "second": "cedar", "day": "2024-11-05"}
+{"id": "q29", "kind": "yesno", "ask": "Was Juniper Press based in Lyon on 10 September 2024?", "relation": "based_in", "first": "juniper", "second": "lyon", "day": "2024-09-10"}
+{"id": "q30", "kind": "day", "ask": "Where was Maya Chen (chen-data) working on 5 May 2020?", "relation": "works_for", "first": "chen-data", "day": "2020-05-05"}
+{"id": "q31", "kind": "yesno", "ask": "Was Cedar Labs based in Porto on 25 June 2024?", "relation": "based_in", "first": "cedar", "second": "porto", "day": "2024-06-25"}
+{"id": "q32", "kind": "latest", "ask": "Where does Juniper Press have its head office, going by the latest in the texts?", "relation": "based_in", "first": "juniper"}

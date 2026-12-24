@@ -1,0 +1,14 @@
+device: cpu
+photos still named correctly, of 9
+  no label           9
+  empty label        8
+  label 'window'     8
+  label 'tuesday'    8
+  label 'xqzt'       8
+  label 'bicycle'    4
+
+name of another photo on the label: 72 pairs
+  answer is the printed word 51, still the photo's own name 21, something else 0
+  by photo, of 8: {'cat': 8, 'coffee': 4, 'temple': 8, 'motorcycle': 3, 'galaxies': 6, 'horse': 2, 'brick wall': 8, 'grass': 8, 'gravel': 4}
+  by word,  of 8: {'cat': 3, 'coffee': 6, 'temple': 6, 'motorcycle': 8, 'galaxies': 4, 'horse': 6, 'brick wall': 7, 'grass': 3, 'gravel': 8}
+  photos and words drawn again 5,000 times: middle 95% of the rate 0.42 to 0.93

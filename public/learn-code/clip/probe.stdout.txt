@@ -1,0 +1,13 @@
+device: cpu
+zero-shot, no labels: 0.405
+
+labels per class   CLIP vectors      C   raw pixels        C   CLIP minus pixels, paired by draw
+         1         0.544 ± 0.053    100   0.658 ± 0.036    100   -0.114 ± 0.069, higher in 0 of 10
+         2         0.669 ± 0.037     10   0.762 ± 0.030    100   -0.093 ± 0.033, higher in 0 of 10
+         4         0.799 ± 0.017     10   0.833 ± 0.020    100   -0.033 ± 0.023, higher in 1 of 10
+         8         0.860 ± 0.024      1   0.890 ± 0.010    0.1   -0.029 ± 0.026, higher in 0 of 10
+        16         0.921 ± 0.012      1   0.918 ± 0.007      1   +0.003 ± 0.012, higher in 7 of 10
+        32         0.954 ± 0.004      1   0.942 ± 0.005      1   +0.012 ± 0.005, higher in 10 of 10
+        64         0.969 ± 0.002      1   0.955 ± 0.004    0.1   +0.014 ± 0.004, higher in 10 of 10
+
+± is the standard deviation over ten draws of the labelled digits. The test rows stay the same.

@@ -1,0 +1,15 @@
+Whole page, 1654 x 2339, letters 11 px
+  one square (LLaVA-1.5)            238 x 336   letter  1.6 px    576 rows
+  tiles and overview (LLaVA-NeXT)   475 x 672   letter  3.2 px  2,256 rows
+  billed tiles (GPT-4o, high)       768 x 1086  letter  5.1 px  1,105 billed tokens
+  own size (Qwen3-VL)              1664 x 2336  letter 11.0 px  3,796 rows
+Lower half, cut from the original, 1654 x 1170, letters 11 px
+  one square (LLaVA-1.5)            336 x 238   letter  2.2 px    576 rows
+  tiles and overview (LLaVA-NeXT)   672 x 475   letter  4.5 px  2,242 rows
+  billed tiles (GPT-4o, high)      1085 x 768   letter  7.2 px  1,105 billed tokens
+  own size (Qwen3-VL)              1664 x 1184  letter 11.1 px  1,924 rows
+Only the part with the deposit, cut from the original, 560 x 280, letters 11 px
+  one square (LLaVA-1.5)            336 x 168   letter  6.6 px    576 rows
+  tiles and overview (LLaVA-NeXT)   672 x 336   letter 13.2 px  1,752 rows
+  billed tiles (GPT-4o, high)       560 x 280   letter 11.0 px    425 billed tokens
+  own size (Qwen3-VL)               576 x 288   letter 11.3 px    162 rows

@@ -1,0 +1,16 @@
+1. GPT-2, 46 questions with an answer and 24 without
+   prompt                        exact   mean F1   'not stated': answer exists / none exists
+   no passage                       0     0.046        20 of 46
+   passage; refuse a who            6     0.224        15 of 46 / 6 of 24
+   passage; refuse a where          9     0.313         0 of 46 / 0 of 24
+   passage; never refuse           14     0.414         0 of 46 / 0 of 24
+
+   refusals by first word of the question, answer exists
+   refuse a who     who 12 of 14   where 0 of 9
+   refuse a where   who 0 of 14   where 0 of 9
+
+2. The 49 answers GPT-2 did not refuse; by reading, 10 are right
+   check                                  passes   right ones passed   wrong ones passed
+   exact match with the label                  6           6 of 10             0 of 39
+   answer string is in the passage            15           7 of 10             8 of 39
+   span reader agrees (F1 at least 0.5)        3           3 of 10             0 of 39

@@ -1,0 +1,1859 @@
+[
+ {
+  "id": "q01",
+  "kind": "yesno",
+  "ask": "Did Ines Duarte lead Cedar Labs on 12 June 2018?",
+  "key": "not stated",
+  "true": "yes",
+  "builds": {
+   "newest": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "up_to_day": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "most": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "near": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "ranges_near": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "ranges": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   }
+  }
+ },
+ {
+  "id": "q02",
+  "kind": "two",
+  "ask": "In which city was the organisation based where Lucia Ferro worked on 4 October 2024?",
+  "key": "turku",
+  "true": "turku",
+  "builds": {
+   "newest": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d17",
+     "d27"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d17",
+     "d26"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d15",
+     "d17",
+     "d26",
+     "d27"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d15",
+     "d17",
+     "d26",
+     "d27"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d17",
+     "d27"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d17",
+     "d27"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q03",
+  "kind": "latest",
+  "ask": "Where does Tomas Berg (berg-teacher) work, according to the latest that the texts say?",
+  "key": "vale",
+  "true": "vale",
+  "builds": {
+   "newest": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d11",
+     "d18"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q04",
+  "kind": "day",
+  "ask": "Who was the head of Northwind Bank on 14 March 2023?",
+  "key": "adeyemi",
+  "true": "adeyemi",
+  "builds": {
+   "newest": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d14"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d13",
+     "d14",
+     "d23"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d13"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q05",
+  "kind": "day",
+  "ask": "Which city was Juniper Press based in on 16 July 2024?",
+  "key": "disputed (turku)",
+  "true": "lyon",
+  "builds": {
+   "newest": {
+    "answer": "not stated",
+    "right": false,
+    "texts": [],
+    "supported": null
+   },
+   "up_to_day": {
+    "answer": "turku",
+    "right": false,
+    "texts": [
+     "d16"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "turku",
+    "right": false,
+    "texts": [
+     "d15"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "turku",
+    "right": false,
+    "texts": [
+     "d15"
+    ],
+    "supported": false
+   },
+   "ranges_near": {
+    "answer": "turku",
+    "right": false,
+    "texts": [
+     "d16",
+     "d17"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "disputed (turku)",
+    "right": true,
+    "texts": [
+     "d16",
+     "d17"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q06",
+  "kind": "yesno",
+  "ask": "Was Olu Adeyemi the head of Northwind Bank on 17 May 2022?",
+  "key": "no",
+  "true": "no",
+  "builds": {
+   "newest": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d14"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "not stated",
+    "right": false,
+    "texts": [],
+    "supported": null
+   },
+   "most": {
+    "answer": "yes",
+    "right": false,
+    "texts": [
+     "d13",
+     "d23"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "yes",
+    "right": false,
+    "texts": [
+     "d13"
+    ],
+    "supported": false
+   },
+   "ranges_near": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d14"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d14"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q07",
+  "kind": "yesno",
+  "ask": "Did Karin Holt lead Vale School on 8 July 2025?",
+  "key": "no",
+  "true": "no",
+  "builds": {
+   "newest": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q08",
+  "kind": "yesno",
+  "ask": "Did Maya Chen (chen-violin) have a job at Northwind Bank on 4 June 2024?",
+  "key": "not stated",
+  "true": "no",
+  "builds": {
+   "newest": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "up_to_day": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "most": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "near": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "ranges_near": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "ranges": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   }
+  }
+ },
+ {
+  "id": "q09",
+  "kind": "two",
+  "ask": "Where was the organisation based where Ines Duarte worked on 11 March 2025?",
+  "key": "not stated",
+  "true": "turku",
+  "builds": {
+   "newest": {
+    "answer": "turku",
+    "right": false,
+    "texts": [
+     "d17",
+     "d26"
+    ],
+    "supported": false
+   },
+   "up_to_day": {
+    "answer": "turku",
+    "right": false,
+    "texts": [
+     "d17",
+     "d26"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "turku",
+    "right": false,
+    "texts": [
+     "d15",
+     "d17",
+     "d26"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "turku",
+    "right": false,
+    "texts": [
+     "d17",
+     "d26"
+    ],
+    "supported": false
+   },
+   "ranges_near": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "ranges": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   }
+  }
+ },
+ {
+  "id": "q10",
+  "kind": "two",
+  "ask": "On 7 October 2025, who was leading the organisation that Maya Chen (chen-data) worked for?",
+  "key": "ferro",
+  "true": "ferro",
+  "builds": {
+   "newest": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d26",
+     "d28"
+    ],
+    "supported": false
+   },
+   "up_to_day": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d7",
+     "d26"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "adeyemi, ferro",
+    "right": false,
+    "texts": [
+     "d3",
+     "d5",
+     "d7",
+     "d13",
+     "d14",
+     "d23",
+     "d26",
+     "d28"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d7",
+     "d26",
+     "d28"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d26",
+     "d28"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d26",
+     "d28"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q11",
+  "kind": "latest",
+  "ask": "Who is the head of Northwind Bank, by the latest the texts say?",
+  "key": "adeyemi",
+  "true": "adeyemi",
+  "builds": {
+   "newest": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d14"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d13",
+     "d14",
+     "d23"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d14"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q12",
+  "kind": "day",
+  "ask": "Who led Cedar Labs on 24 February 2025?",
+  "key": "disputed (menon)",
+  "true": "menon",
+  "builds": {
+   "newest": {
+    "answer": "not stated",
+    "right": false,
+    "texts": [],
+    "supported": null
+   },
+   "up_to_day": {
+    "answer": "menon",
+    "right": false,
+    "texts": [
+     "d21"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "menon",
+    "right": false,
+    "texts": [
+     "d21"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "menon",
+    "right": false,
+    "texts": [
+     "d21"
+    ],
+    "supported": false
+   },
+   "ranges_near": {
+    "answer": "menon",
+    "right": false,
+    "texts": [
+     "d21",
+     "d29"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "disputed (menon)",
+    "right": true,
+    "texts": [
+     "d21",
+     "d29"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q13",
+  "kind": "latest",
+  "ask": "Which organisation does Tomas Berg (berg-engineer) work for, by the latest the texts say?",
+  "key": "cedar",
+  "true": "cedar",
+  "builds": {
+   "newest": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d10"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d10"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d10"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d10"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d10"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d10"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q14",
+  "kind": "day",
+  "ask": "Which organisation did Tomas Berg (berg-engineer) work for on 25 April 2023?",
+  "key": "alder",
+  "true": "alder",
+  "builds": {
+   "newest": {
+    "answer": "alder",
+    "right": true,
+    "texts": [
+     "d9"
+    ],
+    "supported": false
+   },
+   "up_to_day": {
+    "answer": "alder",
+    "right": true,
+    "texts": [
+     "d9"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "alder",
+    "right": true,
+    "texts": [
+     "d9"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "alder",
+    "right": true,
+    "texts": [
+     "d9"
+    ],
+    "supported": false
+   },
+   "ranges_near": {
+    "answer": "alder",
+    "right": true,
+    "texts": [
+     "d9",
+     "d10"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "alder",
+    "right": true,
+    "texts": [
+     "d9",
+     "d10"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q15",
+  "kind": "latest",
+  "ask": "Going by the latest in the texts, what is the workplace of Maya Chen (chen-violin)?",
+  "key": "vale",
+  "true": "vale",
+  "builds": {
+   "newest": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d25"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d25"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d25"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d25"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d25"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "vale",
+    "right": true,
+    "texts": [
+     "d25"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q16",
+  "kind": "latest",
+  "ask": "In which city is Tidal Works based, by the latest the texts say?",
+  "key": "porto",
+  "true": "porto",
+  "builds": {
+   "newest": {
+    "answer": "porto",
+    "right": true,
+    "texts": [
+     "d28"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "porto",
+    "right": true,
+    "texts": [
+     "d28"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "porto",
+    "right": true,
+    "texts": [
+     "d28"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "porto",
+    "right": true,
+    "texts": [
+     "d28"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "porto",
+    "right": true,
+    "texts": [
+     "d28"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "porto",
+    "right": true,
+    "texts": [
+     "d28"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q17",
+  "kind": "two",
+  "ask": "Who led the organisation where Ravi Menon worked on 9 January 2024?",
+  "key": "duarte",
+  "true": "duarte",
+  "builds": {
+   "newest": {
+    "answer": "duarte",
+    "right": true,
+    "texts": [
+     "d12",
+     "d24"
+    ],
+    "supported": false
+   },
+   "up_to_day": {
+    "answer": "duarte",
+    "right": true,
+    "texts": [
+     "d12"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "duarte",
+    "right": true,
+    "texts": [
+     "d12",
+     "d24"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "duarte",
+    "right": true,
+    "texts": [
+     "d12",
+     "d24"
+    ],
+    "supported": false
+   },
+   "ranges_near": {
+    "answer": "duarte",
+    "right": true,
+    "texts": [
+     "d12",
+     "d21",
+     "d24"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "duarte",
+    "right": true,
+    "texts": [
+     "d12",
+     "d21",
+     "d24"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q18",
+  "kind": "day",
+  "ask": "Who was running Tidal Works on 17 June 2025?",
+  "key": "ferro",
+  "true": "ferro",
+  "builds": {
+   "newest": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d26"
+    ],
+    "supported": false
+   },
+   "up_to_day": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d26"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d26"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d26",
+     "d28"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d26",
+     "d28"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "ferro",
+    "right": true,
+    "texts": [
+     "d26",
+     "d28"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q19",
+  "kind": "two",
+  "ask": "Who headed the organisation where Maya Chen (chen-data) worked on 5 April 2024?",
+  "key": "adeyemi",
+  "true": "adeyemi",
+  "builds": {
+   "newest": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d5",
+     "d14"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d5",
+     "d23"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d3",
+     "d5",
+     "d13",
+     "d14",
+     "d23"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d3",
+     "d5",
+     "d13",
+     "d14",
+     "d23"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d5",
+     "d14"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "adeyemi",
+    "right": true,
+    "texts": [
+     "d5",
+     "d14"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q20",
+  "kind": "latest",
+  "ask": "According to the latest word in the texts, who leads Vale School?",
+  "key": "berg-teacher",
+  "true": "berg-teacher",
+  "builds": {
+   "newest": {
+    "answer": "berg-teacher",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "berg-teacher",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "berg-teacher",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "berg-teacher",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "berg-teacher",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "berg-teacher",
+    "right": true,
+    "texts": [
+     "d18"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q21",
+  "kind": "yesno",
+  "ask": "Was Lucia Ferro working at Alder Foods on 16 September 2025?",
+  "key": "not stated",
+  "true": "no",
+  "builds": {
+   "newest": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "up_to_day": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "most": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "near": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "ranges_near": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "ranges": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   }
+  }
+ },
+ {
+  "id": "q22",
+  "kind": "day",
+  "ask": "Who was in charge of Juniper Press on 12 December 2024?",
+  "key": "disputed (holt)",
+  "true": "holt",
+  "builds": {
+   "newest": {
+    "answer": "holt",
+    "right": false,
+    "texts": [
+     "d20"
+    ],
+    "supported": false
+   },
+   "up_to_day": {
+    "answer": "holt",
+    "right": false,
+    "texts": [
+     "d30"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "holt",
+    "right": false,
+    "texts": [
+     "d19",
+     "d20",
+     "d30"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "holt",
+    "right": false,
+    "texts": [
+     "d19",
+     "d20",
+     "d30"
+    ],
+    "supported": false
+   },
+   "ranges_near": {
+    "answer": "holt",
+    "right": false,
+    "texts": [
+     "d20",
+     "d30"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "disputed (holt)",
+    "right": true,
+    "texts": [
+     "d20",
+     "d30"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q23",
+  "kind": "latest",
+  "ask": "By the latest the texts say, where does Maya Chen (chen-data) work?",
+  "key": "tidal",
+  "true": "tidal",
+  "builds": {
+   "newest": {
+    "answer": "tidal",
+    "right": true,
+    "texts": [
+     "d28"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "tidal",
+    "right": true,
+    "texts": [
+     "d7"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "northwind, tidal",
+    "right": false,
+    "texts": [
+     "d3",
+     "d5",
+     "d7",
+     "d28"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "tidal",
+    "right": true,
+    "texts": [
+     "d7",
+     "d28"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "tidal",
+    "right": true,
+    "texts": [
+     "d28"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "tidal",
+    "right": true,
+    "texts": [
+     "d28"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q24",
+  "kind": "day",
+  "ask": "Where did Maya Chen (chen-data) work on 21 March 2024?",
+  "key": "disputed (northwind)",
+  "true": "nobody",
+  "builds": {
+   "newest": {
+    "answer": "not stated",
+    "right": false,
+    "texts": [],
+    "supported": null
+   },
+   "up_to_day": {
+    "answer": "northwind",
+    "right": false,
+    "texts": [
+     "d4"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "northwind",
+    "right": false,
+    "texts": [
+     "d3"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "northwind",
+    "right": false,
+    "texts": [
+     "d3"
+    ],
+    "supported": false
+   },
+   "ranges_near": {
+    "answer": "northwind",
+    "right": false,
+    "texts": [
+     "d4",
+     "d5"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "disputed (northwind)",
+    "right": true,
+    "texts": [
+     "d4",
+     "d5"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q25",
+  "kind": "day",
+  "ask": "Where was Northwind Bank based on 17 January 2024?",
+  "key": "turku",
+  "true": "turku",
+  "builds": {
+   "newest": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d13",
+     "d23"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d13",
+     "d23"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d23"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q26",
+  "kind": "two",
+  "ask": "On 16 November 2021, who was the head of the organisation where Tomas Berg (berg-teacher) worked?",
+  "key": "holt",
+  "true": "holt",
+  "builds": {
+   "newest": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8",
+     "d11"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8",
+     "d11"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8",
+     "d11"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8",
+     "d11"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8",
+     "d11"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8",
+     "d11"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q27",
+  "kind": "day",
+  "ask": "Who led Vale School on 4 October 2016?",
+  "key": "holt",
+  "true": "holt",
+  "builds": {
+   "newest": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "holt",
+    "right": true,
+    "texts": [
+     "d8"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q28",
+  "kind": "yesno",
+  "ask": "Did Maya Chen (chen-data) work at Cedar Labs on 5 November 2024?",
+  "key": "no",
+  "true": "no",
+  "builds": {
+   "newest": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d2"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d2"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d2"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "not stated",
+    "right": false,
+    "texts": [],
+    "supported": null
+   },
+   "ranges_near": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d2"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d2"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q29",
+  "kind": "yesno",
+  "ask": "Was Juniper Press based in Lyon on 10 September 2024?",
+  "key": "no",
+  "true": "no",
+  "builds": {
+   "newest": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d16",
+     "d17"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d16",
+     "d17"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d15",
+     "d17"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d15",
+     "d17"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d17"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "no",
+    "right": true,
+    "texts": [
+     "d17"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q30",
+  "kind": "day",
+  "ask": "Where was Maya Chen (chen-data) working on 5 May 2020?",
+  "key": "cedar",
+  "true": "cedar",
+  "builds": {
+   "newest": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d1"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d1"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d1"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d1"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d1"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "cedar",
+    "right": true,
+    "texts": [
+     "d1"
+    ],
+    "supported": true
+   }
+  }
+ },
+ {
+  "id": "q31",
+  "kind": "yesno",
+  "ask": "Was Cedar Labs based in Porto on 25 June 2024?",
+  "key": "not stated",
+  "true": "yes",
+  "builds": {
+   "newest": {
+    "answer": "yes",
+    "right": false,
+    "texts": [
+     "d12"
+    ],
+    "supported": false
+   },
+   "up_to_day": {
+    "answer": "yes",
+    "right": false,
+    "texts": [
+     "d12"
+    ],
+    "supported": false
+   },
+   "most": {
+    "answer": "yes",
+    "right": false,
+    "texts": [
+     "d12"
+    ],
+    "supported": false
+   },
+   "near": {
+    "answer": "yes",
+    "right": false,
+    "texts": [
+     "d12"
+    ],
+    "supported": false
+   },
+   "ranges_near": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   },
+   "ranges": {
+    "answer": "not stated",
+    "right": true,
+    "texts": [],
+    "supported": null
+   }
+  }
+ },
+ {
+  "id": "q32",
+  "kind": "latest",
+  "ask": "Where does Juniper Press have its head office, going by the latest in the texts?",
+  "key": "turku",
+  "true": "turku",
+  "builds": {
+   "newest": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d17"
+    ],
+    "supported": true
+   },
+   "up_to_day": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d17"
+    ],
+    "supported": true
+   },
+   "most": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d15",
+     "d17"
+    ],
+    "supported": true
+   },
+   "near": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d17"
+    ],
+    "supported": true
+   },
+   "ranges_near": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d17"
+    ],
+    "supported": true
+   },
+   "ranges": {
+    "answer": "turku",
+    "right": true,
+    "texts": [
+     "d17"
+    ],
+    "supported": true
+   }
+  }
+ }
+]

@@ -1,0 +1,5 @@
+Thu Dec 24 05:21:34 UTC 2026
+03c7b2f67c92558888193bf6f540b42dda57fe1e03e7dc4c9641db67018adf6e */c/Personal Projects and files/Portfolio/Portfolio/docs/teaching/skill-conformance-review/multilingual-cross-lingual-nlp-xlm-r-mbert-low-resource-transfer/plan.md
+7b7126321ca2c7b405859e685ab33c07804915e9c263b7be88103acaab951328 */c/Personal Projects and files/Portfolio/Portfolio/public/learn-code/multilingual-nlp/news_twin.py
+05c2e4d8025406019648d77dc8db963087b0050df10c2a4b25ffa784ffd8d09c */c/Personal Projects and files/Portfolio/Portfolio/public/learn-code/multilingual-nlp/known_words.py
+cff8970ffa11c83ec8933f31536f03244797375d4cf29b9c337a875eb1005849 *settings.json

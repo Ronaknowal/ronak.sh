@@ -1,0 +1,12 @@
+10 pictures, 54 corners each; the finder is off by 0.081 px (RMS)
+
+true camera     f 800.00 800.00  c 319.50 239.50  k1 -0.250  k2  0.080
+closed form     f 802.40 774.13  c 315.42 220.48
+refined         f 799.58 799.37  c 318.53 239.54  k1 -0.251  k2  0.082
+OpenCV          f 799.58 799.37  c 318.53 239.54  k1 -0.251  k2  0.082
+reprojection RMS: refined 0.0657 px, OpenCV 0.0657 px
+squares entered as 26 mm instead of 25: RMS 0.0657 px, f 799.58, board 1 depth 0.4456 m instead of 0.4285 m
+
+How many directions can the closed form not see? (singular values, largest = 1)
+ten tilted pictures      [1.      0.85168 0.27117 0.23808 0.12069 0.00684]
+four parallel boards     [1.      0.58639 0.09495 0.      0.      0.     ]

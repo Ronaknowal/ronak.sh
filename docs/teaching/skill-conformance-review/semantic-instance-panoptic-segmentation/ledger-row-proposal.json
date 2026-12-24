@@ -1,0 +1,60 @@
+{
+  "topicId": "semantic-instance-panoptic-segmentation",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/semantic-instance-panoptic-segmentation/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T02:13:47.000Z",
+      "manuscript": "src/learn/data/topics/segmentation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/segmentation-reading-flow/SegFigures.jsx",
+      "files": {
+        "src/learn/data/topics/segmentation.jsx": "be49c3cec0b038e6b80ea034ce22c75c610dd761bd1c491c49a94b87f7f4a405",
+        "src/learn/data/segmentation-model.js": "c11d8e320a95d5ba881b2526f946e7eee113dda6321cf807b5aafc7032ec5c08",
+        "src/learn/data/segmentation-coffee.json": "7310958276c0d3539c2ec01a60054d63a2cc7ca25b695836a9a7cb8de782004e",
+        "src/learn/components/lesson-labs/segmentation-reading-flow/SegShared.jsx": "57cec46ff037ef5ed5fcbe91aa55a222bbca690cd299aa9d26b307619f61d6b9",
+        "src/learn/components/lesson-labs/segmentation-reading-flow/SegFigures.jsx": "21f56322147d793b4a7d1edd889f42acbc0b51e258780d0b2b61b22dbcfe85b1",
+        "src/learn/components/lesson-labs/segmentation-reading-flow/SegLabs.jsx": "90f2197434248e9525d1165c3077df1b668dcba68a59d633ac2679f49f17948c",
+        "src/learn/components/lesson-labs/segmentation-reading-flow/segmentation-reader.css": "14afac1e51ab582d8bde22741fb215de53acbf9de2a73499f032201de341f1c1",
+        "public/learn-code/segmentation/README.md": "d6db48ecae54d367d167c351a2e78030193fa7e2527c563cd829d7f130fdedf9",
+        "public/learn-code/segmentation/both.png": "906d0c12c9eb05bf35cff4f123ced7c837f59900bbc55df58fd441f1b63f5bd9",
+        "public/learn-code/segmentation/classes.png": "d5fc447e698e97b158dee8ac12c91cf4409e9ce2d63adf97f462a64de0bac164",
+        "public/learn-code/segmentation/compare-counts.npz": "9270adf11db3c9bf85c33a29787c5af58bebf2762b38895fb95dda425ee42ba9",
+        "public/learn-code/segmentation/compare.py": "b86afabdb411550d420aebb7560baf72f4464fcdbd3407c04e812205fda39c77",
+        "public/learn-code/segmentation/compare.py.stdout.txt": "08b458a1bf15333d383b6efb9a37902382c2ae96feee24473c44d9d6da692767",
+        "public/learn-code/segmentation/data-provenance.md": "fd7021717a96461a4a94836ac5861f486dc9d0cbdae7baed1a4a4cc3914226db",
+        "public/learn-code/segmentation/giveaways.py": "76bf2f613f44d1f421142680bcefc07565e9ad1fa45f594e504035e7a75a2ccc",
+        "public/learn-code/segmentation/giveaways.py.stdout.txt": "c1cfdc60b6e69881b6a153225f0123b3233f0844f1d15a26cbf2cb6c7426d039",
+        "public/learn-code/segmentation/grow.py": "2a3479aa2cb890cb3ccc3bffbd96541779cab28c4d0bafa5341dc72d2f4842bf",
+        "public/learn-code/segmentation/grow.py.stdout.txt": "930ce004c456fb5b89b5b866e312acc9868db634cbf08c7c04dcffdaaeb3dad9",
+        "public/learn-code/segmentation/label_pixels.py": "f0df497ea770e9cd42570e2d2a6b13864d45574c467b84dad421b57d574b022d",
+        "public/learn-code/segmentation/label_pixels.py.stdout.txt": "c801a95d22c2c5517a76896dce4b84d9f8103d13642e0a4e7ec359a095329665",
+        "public/learn-code/segmentation/losses.py": "934d9ff65c2bc1892e34bb9b576712af59b6bbd3c02b478c04f7f03da6c46656",
+        "public/learn-code/segmentation/losses.py.stdout.txt": "d0d49b2a5195bb90dd58052b110bad8fb2f85a48f38a757d58526f3cf93b7bb3",
+        "public/learn-code/segmentation/mask-28.png": "a8ef25543c68c69ad616fce96beef20bd288f85d5d5c1e64c39065d0a552b5a8",
+        "public/learn-code/segmentation/mask-back.png": "ca0e5c4fce5f43e9d13f610bb95793458b4b6a7d0a6aee6f1543b16c8a5ded77",
+        "public/learn-code/segmentation/objects.png": "014078479713c69a413cd54fd039c00d58709ada8b8b9d1c1f1e89bdafdd27ef",
+        "public/learn-code/segmentation/objects.py": "dceee849d19bb895c9bcbc74f79285fd94b154a7646bc4e255015800d13ada8c",
+        "public/learn-code/segmentation/objects.py.stdout.txt": "808fa1248043b4100e284788fe670a21a60b71dc5e15ce1e7a0ef39f4d57779e",
+        "public/learn-code/segmentation/pieces.png": "c44f37b474a5a1b0b91ea8f3ad5a2d1fc72cbb724d5fa60f8883bd8938e7b1e2",
+        "public/learn-code/segmentation/queries.py": "035185c9fbbf3b1b7bd6814dcaa3bacd42dee239bfd02e7faadf7f685a6e30fd",
+        "public/learn-code/segmentation/queries.py.stdout.txt": "c04abbaa7259078321d2ccd6d705ffc2b07d2c77a761f769759f9d7a7b06b6ee",
+        "public/learn-code/segmentation/scene.png": "0872eee5f724a010c5bdacb53574219626c32b7779b9451084028a53ff33a21c",
+        "public/learn-code/segmentation/scenes.py": "ae2d2ebea5bd657c6dd3684ea73d944efd83c2a6564baf26ef0af103f972acd5",
+        "public/learn-code/segmentation/scores.py": "804800e8db98653b2ce464de06dac50a19d419b73ba0cfacce0da60cf1bf6256",
+        "public/learn-code/segmentation/scores.py.stdout.txt": "851f1ac060aa995f2cd35739c4b548dffbf5e17ef5370c1d041dcd9e2eebdaba",
+        "public/learn-code/segmentation/shrunk-16.png": "59e2b85958d4ad7e6b6654bff3ba2e088e7d9b67068dcd9123083f37a8691eba",
+        "public/learn-code/segmentation/shrunk-8.png": "f372b28b30a29e572e2b49f278a79c8373531994a2275f30e192bae0a60b2365",
+        "public/learn-code/segmentation/tiles.py": "c4ae4c9cac39d726836fa5f73702223ac64c176a1089fae6db5016f17cfcb560",
+        "public/learn-code/segmentation/tiles.py.stdout.txt": "59eccfeae8064608fcb36b4e82bace6cb706c38d7791b23a4f20a26850d1fd85",
+        "public/learn-code/segmentation/with-skips.png": "ca423209584051e787334b53d3f117658c2273299c80900f267839bee1ebe1f1",
+        "public/learn-code/segmentation/with-zeros.png": "23ee7fa6eb27eea78298517fbdb00eb39c259dd02c4974d1fcf6d156f40d4f7f"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

@@ -1,0 +1,12 @@
+bat|animal|club|The bat| flew away at dusk.| broke when he hit the ball.
+bat|animal|club|He looked for the bat| that lived in the dark cave.| so that he could practise his swing.
+bank|money|side|They reached the bank| before it closed and asked for a loan.| and pulled the canoe out of the water.
+bank|money|side|She looked at the bank| and saw a queue at the cash machine.| and saw otters playing in the mud.
+spring|season|coil|The spring| was warm and full of flowers.| was rusty and had lost its bounce.
+seal|animal|closure|The seal| swam back to its pup.| leaked and had to be replaced.
+seal|animal|closure|We checked the seal| and fed it a fish.| and tightened the lid of the jar.
+plant|green|factory|The plant| needs water and sunlight.| makes engines for trucks.
+match|game|stick|The match| ended in a draw.| burned his fingers.
+match|game|stick|I remember the match| because our goalkeeper scored.| because it set fire to the curtain.
+letter|mail|symbol|The letter| arrived in a blue envelope.| comes after F in the alphabet.
+mouse|animal|device|The mouse| squeaked and ran under the stove.| needs a new battery.

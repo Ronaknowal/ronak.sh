@@ -1,0 +1,62 @@
+{
+  "topicId": "text-preprocessing-cleaning-tokenization-normalization-deduplication",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/text-preprocessing-cleaning-tokenization-normalization-deduplication/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T17:53:04.229955+00:00",
+      "manuscript": "src/learn/data/topics/text-preprocessing.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/text-preprocessing-reading-flow/TpFigures.jsx",
+      "files": {
+        "src/learn/data/topics/text-preprocessing.jsx": "0c68b7da1b1e8188001a01fb5ecc2d73c430c5f2109afae82d58a904bf75f784",
+        "src/learn/components/lesson-labs/text-preprocessing-reading-flow/TpShared.jsx": "d31ee7baf39305b583b8d31c4788fa5f7109c87cc4aaad57fed879fbfbb5dfe7",
+        "src/learn/components/lesson-labs/text-preprocessing-reading-flow/TpFigures.jsx": "1f503295d20a541cefdceaa673b29b824e408bd1cd1a7376a9265502ff0bd714",
+        "src/learn/components/lesson-labs/text-preprocessing-reading-flow/TpLabs.jsx": "fc7a58719fe50a942d3238a9e17bf0165251dafe76c92edc2f32ae589ee6c2fb",
+        "src/learn/components/lesson-labs/text-preprocessing-reading-flow/tp-reader.css": "8bc68cae87c0a68ea411925a97fbe66e55cda461fb4964f4278d7f7dfeba7a48",
+        "src/learn/data/text-preprocessing-models.js": "971d37aff50f89c0ed7f84fc2821fca7b1595ee8096202a5404f98e408c3fe36",
+        "src/learn/data/text-preprocessing-results.js": "a5dc95f9c4d2778a37ddd5094ac709bc41637f729d2e6e542bb07a21b3c63fee",
+        "public/learn-code/text-preprocessing/README.md": "103a55ad2e0f80943e464603cd10a86c3e39bff71e7b4f6458097bcf37b7e81e",
+        "public/learn-code/text-preprocessing/agnews.py": "4301b2a58d04ab2c13cf583a0a75b2cbaa02878c6c947b07f95a4a5707d5ae15",
+        "public/learn-code/text-preprocessing/audit_threshold.py": "4b7fabbd4eac7a2d07fde2b17151ce57c34669b5b15b3c0b276dbe24da2f25a9",
+        "public/learn-code/text-preprocessing/audit_threshold.py.stdout.txt": "0e48f6895d9c927efb3747faccd9e8591a7da4c10b40b7e62a8a82c6958a466f",
+        "public/learn-code/text-preprocessing/cleaning_ablation.py": "8ae5e90ce570e423680b64de9ddcf7fe38b9e80924f7546e11db40442cf9a4d8",
+        "public/learn-code/text-preprocessing/cleaning_ablation.py.stdout.txt": "d956112c68e424c626af534200e8ab494c301c0f073d6b2930932c09934ef35f",
+        "public/learn-code/text-preprocessing/cleaning_ablation.py.test.stdout.txt": "e8b2bc8830bbbd181c73808453f3d58195e012c96c6b152c61cd1dc29e7440fb",
+        "public/learn-code/text-preprocessing/contract.py": "47b31ad0fcd19b31bc56c067386def1ffd7a1cd6c6c502490e990b0edaef6633",
+        "public/learn-code/text-preprocessing/contract.py.stdout.txt": "4eb6dd7aaa4bcebf282786301f445e791009173eb8cb42215e842063fd6f52ba",
+        "public/learn-code/text-preprocessing/corpus_audit.py": "47fc39a9da12cf6fd3e5b9e7dce737b39879ff28fb5a29f9e2d8fd4c7858bfd4",
+        "public/learn-code/text-preprocessing/corpus_audit.py.stdout.txt": "710e539bb04f9725cf9b1ddf7a691ece7a921cb7305b0ebbf87dea0de7b607fe",
+        "public/learn-code/text-preprocessing/cut_words.py": "7ef343e79e50a3db8afe4276daf28a3282ad04c5d3b2b44655be98d67790a40e",
+        "public/learn-code/text-preprocessing/cut_words.py.stdout.txt": "16df1b7df0b1c8940cf1235f1214a339a819e746a91a4e9bc449acf85792108d",
+        "public/learn-code/text-preprocessing/data-provenance.md": "52e4d87e1a43ee34c1dbff65e323a1573d867e2fbfc71e5049ba1a4427605a8f",
+        "public/learn-code/text-preprocessing/entity_case.py": "313631c47dc8cfadcc3d8e6ec923821d4a2e860ed5e18bf4fcba7b93d1a16840",
+        "public/learn-code/text-preprocessing/entity_case.py.stdout.txt": "9913a6791871b29902b3682751196993bd7381c140db9b696a2dd18b713e7800",
+        "public/learn-code/text-preprocessing/match_key.py": "72faedd96e67c7fcd6ab0a25057a011cb989f2aeca4c80a362f35298e7587d84",
+        "public/learn-code/text-preprocessing/match_key.py.stdout.txt": "f671e5b2b625b4531bc88f736e3e12924dc84bc973c1ffad0237a185b9d20191",
+        "public/learn-code/text-preprocessing/near_duplicates.py": "d13df177f3ab71ac583aa3df661d56815d5f77f5d5e62e93bd9bb5247ec3e89b",
+        "public/learn-code/text-preprocessing/near_duplicates.py.stdout.txt": "f2788deb8c8f0d832fbdcb95bb82273d8b4d03c008c5d30e305dc6d125578b74",
+        "public/learn-code/text-preprocessing/own_names.mjs": "aa6dc19f834a236ae0f06c7c95b661ae24cc321a0af08e70fa1a32d255f19c05",
+        "public/learn-code/text-preprocessing/own_names.mjs.stdout.txt": "4346557406622db9dc833dc5e8e743fe633824cb8d25a2e3a1756e84132a4e0b",
+        "public/learn-code/text-preprocessing/pair_labels.csv": "49a2a3b7a602f4611223b30b8f13c48abf963414187b702a95ecffd1c7e7afb0",
+        "public/learn-code/text-preprocessing/period_labels.csv": "ae5dc6c889add85ea9ed8c06b817e13f3085fc886500b5b21fff6beb9d6da500",
+        "public/learn-code/text-preprocessing/practice_dates.py": "a81546a97ebb72305de586cd3b874ba315e398958fe63da6d8cf19f7552f0328",
+        "public/learn-code/text-preprocessing/practice_dates.py.stdout.txt": "2dc6dfffed83d97ba09e73dc4ac932c0e7baaf0760065ae67d7625a2e0e3bf33",
+        "public/learn-code/text-preprocessing/sentence_ends.py": "57717f824afcf55807e6b9f0ece54d1312de40cc8f89588c9179d60680cdb136",
+        "public/learn-code/text-preprocessing/sentence_ends.py.stdout.txt": "a3818a79761961f18644e0f65857d2d73aeebddf8d49453a475ca76aea0dac48",
+        "public/learn-code/text-preprocessing/serve_mismatch.py": "62fa3ab2fdd87250a1394ebb903010c64862c0ca4d8e40c7e6ef0d48a730240c",
+        "public/learn-code/text-preprocessing/serve_mismatch.py.stdout.txt": "8c30c572ff45ed8204848801fcf31c8edf43b735734f29f2753df1a2b79d2533",
+        "public/learn-code/text-preprocessing/split_effect.py": "491b3b4a97d6d107ea6fcea9925b7b7888ac728ecebe409e2081076031b188e3",
+        "public/learn-code/text-preprocessing/split_effect.py.stdout.txt": "ea23835f77e176b78048ac41cd053919afb3c08f60ecbd3c5debc3185a799314",
+        "public/learn-code/text-preprocessing/string_units.py": "bf635c30153d8cb00d10415348e1057551e96ebddd67faf6d8266977685b733f",
+        "public/learn-code/text-preprocessing/string_units.py.stdout.txt": "2829200c5118a9bde9373e152af5246fcd1662f419df1af08d02f46280935678",
+        "public/learn-code/text-preprocessing/text_rules.py": "f62e57a11eeb83ff6f92930900b3407f8670a5dba38fadd94231f8b29124e655"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the built lesson."
+  }
+}

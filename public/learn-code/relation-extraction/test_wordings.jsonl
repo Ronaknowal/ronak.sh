@@ -1,0 +1,150 @@
+{"id": "T001", "types": ["company", "city"], "text": "{A} has its head office in {B}, on the third floor of a former bank.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T002", "types": ["person", "city"], "text": "{A} is writing a guide to the bridges of {B}, with a chapter on each.", "labels": [], "looks": null, "fits": ["born_in", "lives_in"]}
+{"id": "T003", "types": ["person", "company"], "text": "{A} knows the staff canteen at {B} well and recommends the soup on Thursdays.", "labels": [], "looks": "works_for", "fits": ["founded", "works_for", "left"]}
+{"id": "T004", "types": ["person", "company"], "text": "{A} does not work for {B}, whatever the badge may suggest.", "labels": [], "looks": "works_for", "fits": ["founded", "left"]}
+{"id": "T005", "types": ["person", "city"], "text": "In {B}, {A} opened an exhibition of woodcuts on 12 October.", "labels": [], "looks": null, "fits": ["born_in", "lives_in"]}
+{"id": "T006", "types": ["person", "company"], "text": "When {B} closed its printing plant, {A} was among the 85 workers who lost their jobs.", "labels": ["left"], "looks": null, "fits": []}
+{"id": "T007", "types": ["company", "company"], "text": "{A} switched its payroll software to a product made by {B} in April.", "labels": [], "looks": null, "fits": ["acquired"]}
+{"id": "T008", "types": ["person", "city"], "text": "{A} came into the world in a small clinic in {B} during a power cut.", "labels": ["born_in"], "looks": null, "fits": []}
+{"id": "T009", "types": ["company", "company"], "text": "{A} supplies {B} with bottle caps under a contract that runs until 2029.", "labels": [], "looks": null, "fits": ["acquired"]}
+{"id": "T010", "types": ["company", "city"], "text": "{A} is considering {B} and {L} as possible sites for a new head office.", "labels": [], "looks": "based_in", "fits": []}
+{"id": "T011", "types": ["company", "company"], "text": "{A} has completed its takeover of {B}, adding nine warehouses to its network.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T012", "types": ["person", "company"], "text": "{A} no longer works at {B}, so please send questions about the contract to {P}.", "labels": ["left"], "looks": null, "fits": []}
+{"id": "T013", "types": ["person", "company"], "text": "It is not true that {A} ever had a job at {B}, let alone lost one.", "labels": [], "looks": "left", "fits": ["founded"]}
+{"id": "T014", "types": ["company", "city"], "text": "The {B}-based insurer {A} reported a small loss for the third quarter.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T015", "types": ["company", "company"], "text": "The sale of {B} to {A} fell through in November when the bank withdrew.", "labels": [], "looks": "acquired", "fits": []}
+{"id": "T016", "types": ["person", "company"], "text": "{A} set up {B} in a rented garage in 2011 with two old school friends.", "labels": ["founded"], "looks": null, "fits": []}
+{"id": "T017", "types": ["company", "company"], "text": "{A} and {B} were advised by the same law firm during last year's wave of takeovers.", "labels": [], "looks": "acquired", "fits": ["acquired"]}
+{"id": "T018", "types": ["person", "city"], "text": "Although {A} grew up on a farm, the birth itself took place at a hospital in {B}.", "labels": ["born_in"], "looks": null, "fits": []}
+{"id": "T019", "types": ["company", "city"], "text": "{A} is building a footbridge over the river in {B}, due to open in May.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T020", "types": ["person", "city"], "text": "{A} was born on a ship, three days before it docked in {B}.", "labels": [], "looks": "born_in", "fits": ["lives_in"]}
+{"id": "T021", "types": ["person", "company"], "text": "{A} is married to {P}, who owns a third of {B}.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T022", "types": ["person", "city"], "text": "{A} lives in {B} with a partner and two noisy parrots.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T023", "types": ["company", "company"], "text": "{B} has changed hands three times since 1995, a fact that {A} mentions in its annual report.", "labels": [], "looks": "acquired", "fits": ["acquired"]}
+{"id": "T024", "types": ["person", "company"], "text": "My neighbour {A} gave up teaching in June and now has a post in the design office of {B}.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T025", "types": ["company", "city"], "text": "{A} sells a board game in which players rebuild {B} after an earthquake.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T026", "types": ["person", "city"], "text": "The boxes are unpacked at last, and {B} is now where {A} lives.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T027", "types": ["company", "company"], "text": "{B} lost its independence in 2003, when {A} acquired it from the heirs of {P}.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T028", "types": ["company", "company"], "text": "{A} now owns all the shares in {B}, having bought out the last of the family shareholders.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T029", "types": ["person", "company"], "text": "{B} delivered the wrong sofa to {A} for the second time this month.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T030", "types": ["person", "company"], "text": "{A}'s last day at {B} was 30 September, and the desk by the window is still empty.", "labels": ["left"], "looks": null, "fits": []}
+{"id": "T031", "types": ["company", "city"], "text": "Since the merger, {A} has kept its headquarters in {B} and closed the one in {L}.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T032", "types": ["company", "company"], "text": "With the purchase of {B}, {A} became the largest maker of garden tools in the region.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T033", "types": ["person", "company"], "text": "Having been made redundant by {B} in 2019, {A} retrained as a physiotherapist.", "labels": ["left"], "looks": null, "fits": []}
+{"id": "T034", "types": ["company", "city"], "text": "{A} opened its fourth branch in {B} on Saturday with free ice cream for children.", "labels": [], "looks": "based_in", "fits": ["based_in"]}
+{"id": "T035", "types": ["company", "company"], "text": "{A} recalled 6,000 kettles after {B} discovered a fault in the switch.", "labels": [], "looks": null, "fits": ["acquired"]}
+{"id": "T036", "types": ["company", "company"], "text": "{A} offered 90 million euros for {B} but was outbid by {C}.", "labels": [], "looks": "acquired", "fits": []}
+{"id": "T037", "types": ["person", "city"], "text": "Home for {A} is a narrow brick house near the station in {B}.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T038", "types": ["person", "company"], "text": "{A} wrote a report for the union on why so many people resign from {B}.", "labels": [], "looks": "left", "fits": ["founded", "works_for", "left"]}
+{"id": "T039", "types": ["company", "city"], "text": "{A} paid for the new playground in {B} after a request from {P}.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T040", "types": ["company", "city"], "text": "{B} is where {A} has its main office, though most of the staff work elsewhere.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T041", "types": ["company", "city"], "text": "Letters to the head office of {A} should be sent to 14 Mill Lane, {B}.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T042", "types": ["company", "company"], "text": "{A} holds 8 percent of the shares in {B} and has no seat on its board.", "labels": [], "looks": "acquired", "fits": []}
+{"id": "T043", "types": ["company", "company"], "text": "{B} rents two floors of its building to {A} at a reduced price.", "labels": [], "looks": null, "fits": ["acquired"]}
+{"id": "T044", "types": ["company", "company"], "text": "{B} remains independent, even though {A} has been courting it for a decade.", "labels": [], "looks": "acquired", "fits": []}
+{"id": "T045", "types": ["person", "city"], "text": "{A} drew the plans for the new ring road around {B}, which opens in 2027.", "labels": [], "looks": null, "fits": ["born_in", "lives_in"]}
+{"id": "T046", "types": ["person", "city"], "text": "One of the oldest people living in {B} is {A}, who turned 101 in August.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T047", "types": ["company", "company"], "text": "{A} and {B} both denied that a takeover had ever been discussed.", "labels": [], "looks": "acquired", "fits": []}
+{"id": "T048", "types": ["person", "city"], "text": "{A} spent a weekend in {B} as a guest of {P} and came home with a cold.", "labels": [], "looks": null, "fits": ["born_in"]}
+{"id": "T049", "types": ["person", "city"], "text": "The maternity hospital in {B} where {A} was born is now a hotel.", "labels": ["born_in"], "looks": null, "fits": []}
+{"id": "T050", "types": ["company", "company"], "text": "{B} was swallowed up by {A} in 2016, and its name vanished from the shopfronts.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T051", "types": ["person", "company"], "text": "{A} and two partners plan to start {B} as soon as the bank approves the loan.", "labels": [], "looks": "founded", "fits": []}
+{"id": "T052", "types": ["person", "company"], "text": "The story that {A} created {B} is wrong; it was {P} who did so in 1979.", "labels": [], "looks": "founded", "fits": ["works_for", "left"]}
+{"id": "T053", "types": ["person", "city"], "text": "{A} ran the {B} marathon in under three hours despite a sore knee.", "labels": [], "looks": null, "fits": ["born_in", "lives_in"]}
+{"id": "T054", "types": ["company", "company"], "text": "{A} paid {B} 2 million euros for a disused warehouse and the land behind it.", "labels": [], "looks": "acquired", "fits": ["acquired"]}
+{"id": "T055", "types": ["company", "city"], "text": "The largest factory of {A} stands on the edge of {B} and employs 700 people.", "labels": [], "looks": "based_in", "fits": ["based_in"]}
+{"id": "T056", "types": ["person", "company"], "text": "In 1987 {A} registered {B} as a one-person business selling bicycle parts by post.", "labels": ["founded"], "looks": null, "fits": []}
+{"id": "T057", "types": ["person", "company"], "text": "Since last March, {A} has held a part-time job in the call centre of {B}.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T058", "types": ["person", "city"], "text": "{A}, born in {B} in the last winter of the war, became a surgeon at twenty-eight.", "labels": ["born_in"], "looks": null, "fits": []}
+{"id": "T059", "types": ["company", "company"], "text": "{A} won its court case against {B} over the shape of a coffee machine.", "labels": [], "looks": null, "fits": ["acquired"]}
+{"id": "T060", "types": ["company", "city"], "text": "Until the fire of 1999, {B} was the seat of {A}, which then moved to the coast.", "labels": [], "looks": "based_in", "fits": []}
+{"id": "T061", "types": ["person", "city"], "text": "{A} has not yet decided whether to move to {B} or stay by the sea.", "labels": [], "looks": "lives_in", "fits": ["born_in"]}
+{"id": "T062", "types": ["person", "company"], "text": "Few people in the valley remember that {A} is one of the original founders of {B}.", "labels": ["founded"], "looks": null, "fits": []}
+{"id": "T063", "types": ["person", "company"], "text": "The three people who founded {B} in 2004 were {P}, {A} and a retired chemist.", "labels": ["founded"], "looks": null, "fits": []}
+{"id": "T064", "types": ["person", "company"], "text": "After sixteen years in the warehouse, {A} retired from {B} on Friday.", "labels": ["left"], "looks": null, "fits": []}
+{"id": "T065", "types": ["company", "city"], "text": "The head office of {A} is not in {B}, as the brochure claims, but in {L}.", "labels": [], "looks": "based_in", "fits": []}
+{"id": "T066", "types": ["company", "company"], "text": "A fire at {B} delayed deliveries to {A} by almost three weeks.", "labels": [], "looks": null, "fits": ["acquired"]}
+{"id": "T067", "types": ["person", "city"], "text": "{B} has too few homes for young families, {A} told the housing committee on Monday.", "labels": [], "looks": "lives_in", "fits": ["born_in", "lives_in"]}
+{"id": "T068", "types": ["person", "city"], "text": "{A}'s three children were all born in {B}, in the same hospital.", "labels": [], "looks": "born_in", "fits": ["born_in", "lives_in"]}
+{"id": "T069", "types": ["person", "city"], "text": "{A} lived in {B} until 2012 but has since moved to {L}.", "labels": [], "looks": "lives_in", "fits": ["born_in"]}
+{"id": "T070", "types": ["person", "company"], "text": "{B} has a new head of purchasing, {A}, who started on Monday.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T071", "types": ["person", "city"], "text": "The mayor of {B} presented {A} with a medal for saving two swimmers.", "labels": [], "looks": null, "fits": ["born_in", "lives_in"]}
+{"id": "T072", "types": ["company", "company"], "text": "Like {B}, {A} closed for two days because of the floods.", "labels": [], "looks": null, "fits": ["acquired"]}
+{"id": "T073", "types": ["person", "city"], "text": "{P} gave birth to {A} in a hospital in {B} on the hottest day of 1976.", "labels": ["born_in"], "looks": null, "fits": []}
+{"id": "T074", "types": ["person", "company"], "text": "{A} co-founded {B} in 2015 and still runs its repair workshop every day.", "labels": ["founded", "works_for"], "looks": null, "fits": []}
+{"id": "T075", "types": ["person", "city"], "text": "{A} was born in {B} and still lives there, two streets from the old harbour.", "labels": ["born_in", "lives_in"], "looks": null, "fits": []}
+{"id": "T076", "types": ["person", "company"], "text": "{B} celebrates forty years this week, and {A}, who started it, will cut the cake.", "labels": ["founded"], "looks": null, "fits": []}
+{"id": "T077", "types": ["person", "company"], "text": "{A} is employed by {B} as a lorry driver, mostly on the coastal route.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T078", "types": ["person", "city"], "text": "{A} settled in {B} in 2008 and has never wanted to live anywhere else since.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T079", "types": ["person", "company"], "text": "At the fiftieth birthday party of {B}, {A} gave a speech about how it all began.", "labels": [], "looks": "founded", "fits": ["founded", "works_for", "left"]}
+{"id": "T080", "types": ["person", "city"], "text": "{A} lost a wallet on the tram in {B}, and {P} handed it in the next morning.", "labels": [], "looks": null, "fits": ["born_in", "lives_in"]}
+{"id": "T081", "types": ["person", "city"], "text": "{A} would like to live in {B} one day, if the rents ever come down.", "labels": [], "looks": "lives_in", "fits": ["born_in"]}
+{"id": "T082", "types": ["person", "company"], "text": "After a long search for a job, {A} is now a lab technician with {B}.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T083", "types": ["company", "company"], "text": "{A} bought {B} last year for 40 million euros.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T084", "types": ["company", "company"], "text": "{A} beat {B} by four goals to two in the final of the regional football cup for firms.", "labels": [], "looks": null, "fits": ["acquired"]}
+{"id": "T085", "types": ["person", "company"], "text": "{A} sold a few hundred shares in {B} to pay for a new kitchen.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T086", "types": ["person", "company"], "text": "A former engineer at {B}, {A} now grows apples and keeps bees.", "labels": ["left"], "looks": null, "fits": []}
+{"id": "T087", "types": ["company", "company"], "text": "Engineers from {A}, {B} and {C} are developing a quieter pump for fish tanks.", "labels": [], "looks": null, "fits": ["acquired"]}
+{"id": "T088", "types": ["company", "city"], "text": "From its headquarters in {B}, {A} runs a fleet of ninety ferries.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T089", "types": ["person", "company"], "text": "{B} owes its existence to {A}, who created the firm after losing a job in shipping.", "labels": ["founded"], "looks": null, "fits": []}
+{"id": "T090", "types": ["person", "company"], "text": "{A} tells the early history of {B} in a new book, from the first workshop to the hundredth shop.", "labels": [], "looks": "founded", "fits": ["founded", "works_for", "left"]}
+{"id": "T091", "types": ["company", "company"], "text": "{A} has agreed to take over {B}, subject to approval by the competition authority.", "labels": [], "looks": "acquired", "fits": []}
+{"id": "T092", "types": ["company", "city"], "text": "{A} will move its main office to {B} next year if the council agrees.", "labels": [], "looks": "based_in", "fits": []}
+{"id": "T093", "types": ["company", "city"], "text": "{A} moved its head office from {L} to {B} in 2020.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T094", "types": ["company", "company"], "text": "In its third acquisition in two years, {A} took over {B} and kept all sixty staff.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T095", "types": ["person", "company"], "text": "{A} built {B} from nothing after leaving the navy, starting with a single van.", "labels": ["founded"], "looks": null, "fits": []}
+{"id": "T096", "types": ["person", "company"], "text": "{A} gave up a job as finance director at {B} to take the same post at {C}.", "labels": ["left"], "looks": null, "fits": []}
+{"id": "T097", "types": ["company", "city"], "text": "The orchestra of {B} has bought forty new chairs from {A}.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T098", "types": ["person", "city"], "text": "{A} sells houses in {B}, most of them to couples with a first child.", "labels": [], "looks": "lives_in", "fits": ["born_in", "lives_in"]}
+{"id": "T099", "types": ["person", "city"], "text": "{B} is where {A}'s parents met, a year before the birth of their first child.", "labels": [], "looks": "born_in", "fits": ["born_in", "lives_in"]}
+{"id": "T100", "types": ["person", "company"], "text": "{B} pays its drivers too little, {A} argues in a letter to the local paper.", "labels": [], "looks": "works_for", "fits": ["founded", "works_for", "left"]}
+{"id": "T101", "types": ["person", "city"], "text": "A street in {B} carries the name of {A}, who designed its water tower.", "labels": [], "looks": null, "fits": ["born_in", "lives_in"]}
+{"id": "T102", "types": ["company", "city"], "text": "{A} rents office space in {B} for a team of six translators.", "labels": [], "looks": "based_in", "fits": ["based_in"]}
+{"id": "T103", "types": ["company", "city"], "text": "A power failure in {B} cost {A} a whole day of online sales.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T104", "types": ["person", "company"], "text": "The cat that {A} adopted last week had been living behind the loading bay at {B}.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T105", "types": ["company", "city"], "text": "{B} lost its bid to host the headquarters of {A}, despite an offer of free land.", "labels": [], "looks": "based_in", "fits": []}
+{"id": "T106", "types": ["person", "city"], "text": "Like {P}, {A} first saw the light of day in {B}, in a flat above a bakery.", "labels": ["born_in"], "looks": null, "fits": []}
+{"id": "T107", "types": ["company", "city"], "text": "{A} is headquartered in {B} and has branches in eleven other towns.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T108", "types": ["person", "company"], "text": "An open day at {B} gave {A} the idea for a short film about glass.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T109", "types": ["person", "company"], "text": "The staff of {B} includes 212 people, among them {A} in the packing hall.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T110", "types": ["person", "company"], "text": "{B} dismissed {A} in May over a series of false expense claims.", "labels": ["left"], "looks": null, "fits": []}
+{"id": "T111", "types": ["person", "company"], "text": "{A} buys all the paint for the boat from {B}, usually in half-litre tins.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T112", "types": ["person", "company"], "text": "{A}, who started {B} with a brother in 1990, stepped down as its managing director last winter and has not worked there since.", "labels": ["founded", "left"], "looks": null, "fits": []}
+{"id": "T113", "types": ["person", "company"], "text": "When {B} cut 300 jobs in spring, {A} organised a collection for the families.", "labels": [], "looks": "left", "fits": ["founded", "works_for", "left"]}
+{"id": "T114", "types": ["company", "company"], "text": "{A} is the new owner of {B} after outbidding {C} by a narrow margin.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T115", "types": ["company", "city"], "text": "{A} moved its headquarters out of {B} in 2018 and now uses the old building as an archive.", "labels": [], "looks": "based_in", "fits": []}
+{"id": "T116", "types": ["person", "city"], "text": "{A} is a resident of {B} and votes at the school on the corner.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T117", "types": ["person", "city"], "text": "{B} is the birthplace of {A}, whose poems are now read in schools across the country.", "labels": ["born_in"], "looks": null, "fits": []}
+{"id": "T118", "types": ["person", "city"], "text": "In {B}, {A} shares a top-floor flat with three other students.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T119", "types": ["person", "company"], "text": "In a blog post of 3 May, {A} praised {B} for replacing plastic packaging with cardboard.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T120", "types": ["person", "city"], "text": "Contrary to what the plaque says, {A} was not born in {B} but in {L}.", "labels": [], "looks": "born_in", "fits": ["lives_in"]}
+{"id": "T121", "types": ["person", "company"], "text": "{B} was started by {A} and a cousin with a loan of 4,000 euros.", "labels": ["founded"], "looks": null, "fits": []}
+{"id": "T122", "types": ["person", "company"], "text": "{B} sponsors the cycling team that {A} has coached since 2014.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T123", "types": ["person", "company"], "text": "{A} quit a sales job at {B} last autumn, tired of the long drives.", "labels": ["left"], "looks": null, "fits": []}
+{"id": "T124", "types": ["person", "company"], "text": "{A} painted the large mural on the wall opposite the offices of {B}.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T125", "types": ["company", "company"], "text": "{B} became a wholly owned subsidiary of {A} when the sale closed on 1 July.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T126", "types": ["person", "company"], "text": "Together with {P}, {A} established {B} in the spring of 1998.", "labels": ["founded"], "looks": null, "fits": []}
+{"id": "T127", "types": ["company", "city"], "text": "{A} measured the air quality in {B} and found it better than in {L}.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T128", "types": ["person", "city"], "text": "{A} was born in {B} in 1962, the youngest of seven children.", "labels": ["born_in"], "looks": null, "fits": []}
+{"id": "T129", "types": ["company", "city"], "text": "At its shop in {B}, {A} still repairs umbrellas while customers wait.", "labels": [], "looks": "based_in", "fits": ["based_in"]}
+{"id": "T130", "types": ["person", "city"], "text": "{B} has been home to {A} since the spring of 2017.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T131", "types": ["person", "city"], "text": "{A} led the team that dug up a medieval well under the market in {B}.", "labels": [], "looks": null, "fits": ["born_in", "lives_in"]}
+{"id": "T132", "types": ["person", "company"], "text": "{P} is pleased to announce that {A} has started work in the legal department of {B}.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T133", "types": ["company", "city"], "text": "The board of {A} meets every month at the group's headquarters in {B}.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T134", "types": ["person", "city"], "text": "{A} celebrated an eightieth birthday in {B} with a boat trip and far too much cake.", "labels": [], "looks": "born_in", "fits": ["born_in", "lives_in"]}
+{"id": "T135", "types": ["person", "company"], "text": "{A} earns a living as a welder in the workshop of {B}.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T136", "types": ["company", "city"], "text": "Protesters in {B} blocked two lorries belonging to {A} for most of Thursday.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T137", "types": ["person", "city"], "text": "The choir from {B} will sing two songs by {A} at the spring festival.", "labels": [], "looks": null, "fits": ["born_in", "lives_in"]}
+{"id": "T138", "types": ["company", "city"], "text": "{A} named its best-selling perfume after {B}, a place known for its gardens.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T139", "types": ["person", "company"], "text": "At {B}, the colleague who checks every invoice is {A}, now in a ninth year on the payroll.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T140", "types": ["person", "city"], "text": "{A} commutes from home in {B} to an office in {L}, ninety minutes each way.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T141", "types": ["company", "city"], "text": "{A} is run from {B}, where the chief executive and the whole management team have their offices.", "labels": ["based_in"], "looks": null, "fits": []}
+{"id": "T142", "types": ["person", "company"], "text": "{A} is suing {B} over a leaking roof that was repaired twice.", "labels": [], "looks": null, "fits": ["founded", "works_for", "left"]}
+{"id": "T143", "types": ["company", "company"], "text": "{A} is in talks to buy {B}, according to two people close to the matter.", "labels": [], "looks": "acquired", "fits": []}
+{"id": "T144", "types": ["person", "company"], "text": "{A} is a night-shift supervisor at {B} and cycles to work in all weather.", "labels": ["works_for"], "looks": null, "fits": []}
+{"id": "T145", "types": ["person", "city"], "text": "Born in {B} to a family of clockmakers, {A} moved abroad at the age of six.", "labels": ["born_in"], "looks": null, "fits": []}
+{"id": "T146", "types": ["company", "city"], "text": "{A} won the contract to clean every school in {B} for the next four years.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T147", "types": ["person", "city"], "text": "{A} has moved to {B} and is looking for a good dentist there.", "labels": ["lives_in"], "looks": null, "fits": []}
+{"id": "T148", "types": ["company", "city"], "text": "{B} fined {A} 15,000 euros for pumping dirty water into the canal.", "labels": [], "looks": null, "fits": ["based_in"]}
+{"id": "T149", "types": ["company", "company"], "text": "{A} snapped up {B}, a small maker of hearing aids, in a deal that closed on Friday.", "labels": ["acquired"], "looks": null, "fits": []}
+{"id": "T150", "types": ["company", "company"], "text": "At the trade fair, the stand of {B} stood right next to that of {A}.", "labels": [], "looks": null, "fits": ["acquired"]}

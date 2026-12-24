@@ -1,0 +1,20 @@
+Hand cases                                  DER   expected
+only the names are exchanged               0.0%     0.0%
+the longest match first would fail        38.5%    38.5%
+a second output voice over one speaker    50.0%    50.0%
+touching stretches of one speaker          0.0%     0.0%
+three speakers, two output voices         37.5%    37.5%
+no output at all                         100.0%   100.0%
+
+Ten seconds, one output, three rules     missed  false  confused  speaker time   DER    JER
+everything counts                         0.50   0.50     1.00         9.5 s   21.1%  27.6%
+overlap left out                          0.00   0.50     1.00         8.5 s   17.6%  27.4%
+0.25 s around each true edge left out     0.00   0.25     0.75         7.0 s   14.3%  24.1%
+
+The quiet member is merged into B: DER   5.0%  JER  36.7%
+Error by member: {'A': 0.0, 'B': 0.1, 'C': 1.0}
+refused: truth is empty: without true speech there is nothing to divide by
+refused: truth: a stretch must have 0 <= start < end, not (3, 2, 'A')
+refused: truth: a stretch must have 0 <= start < end, not (0, nan, 'A')
+refused: truth: a stretch needs a name, not (0, 1, None)
+refused: truth: each row must be (start, end, name), not 'A'

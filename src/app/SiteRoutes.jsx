@@ -4,6 +4,7 @@ import Home from "../home/Home.jsx";
 import SiteHeader from "../shared/layout/SiteHeader.jsx";
 import { portfolioAnchors } from "../portfolio/navigation.js";
 import { pageTitle } from "./pageMeta.js";
+import { holdAnchor } from "./holdAnchor.js";
 
 const Portfolio = lazy(() => import("../portfolio/Portfolio.jsx"));
 const ArticlesIndex = lazy(() => import("../articles/ArticlesIndex.jsx"));
@@ -41,19 +42,21 @@ function RouteScroll() {
       return;
     }
     let anchor;
+    let release;
     try { anchor = decodeURIComponent(hash.slice(1)); } catch { return; }
     const scrollToAnchor = () => {
       const element = document.getElementById(anchor);
       if (!element) return false;
       element.scrollIntoView({ behavior: "instant", block: "start" });
+      release = holdAnchor(element);
       return true;
     };
-    if (scrollToAnchor()) return;
+    if (scrollToAnchor()) return () => release();
     // A direct anchor may arrive before its lazy section has mounted.
     const observer = new MutationObserver(() => { if (scrollToAnchor()) observer.disconnect(); });
     observer.observe(document.getElementById("root"), { childList: true, subtree: true });
     const timeout = window.setTimeout(() => observer.disconnect(), 10000);
-    return () => { observer.disconnect(); window.clearTimeout(timeout); };
+    return () => { observer.disconnect(); window.clearTimeout(timeout); release?.(); };
   }, [pathname, hash]);
   return null;
 }

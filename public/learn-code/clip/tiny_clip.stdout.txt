@@ -1,0 +1,5 @@
+picture named correctly among all 30 captions; guessing 0.033
+seed   24 trained combinations   6 combinations never seen in training
+  0            0.907                     0.762
+  1            0.925                     0.815
+  2            0.907                     0.345

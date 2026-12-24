@@ -1,0 +1,23 @@
+graphemes 5  code points 8  bytes 20
+  'Z'             U+005A   5a
+  'o'             U+006F   6f
+  'ë'             U+00EB   c3 ab
+  ' '             U+0020   20
+  '👩🏽\u200d🍳'     U+1F469 U+1F3FD U+200D U+1F373   f0 9f 91 a9 f0 9f 8f bd e2 80 8d f0 9f 8d b3
+
+first 5 code points: Zoë 👩 (the skin tone and the pan are gone)
+first 3 bytes: unexpected end of data
+safe cut at 12 bytes: 'Zoë '
+
+look the same: Zoë Zoë  equal: False
+equal after NFC: True
+NFC parts joined are still NFC: False
+
+source             NFC       NFD      NFKC      NFKD   (code points)
+ë (1)            ë (1)    ë (2)     ë (1)    ë (2)
+ë (2)           ë (1)    ë (2)     ë (1)    ë (2)
+ﬁle (3)        ﬁle (3)   ﬁle (3)  file (4)  file (4)
+x² (2)          x² (2)    x² (2)    x2 (2)    x2 (2)
+½ (1)            ½ (1)     ½ (1)   1⁄2 (3)   1⁄2 (3)
+Ａ (1)            Ａ (1)     Ａ (1)     A (1)     A (1)
+рay (3)        рay (3)   рay (3)   рay (3)   рay (3)

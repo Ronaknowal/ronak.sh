@@ -1,0 +1,26 @@
+row [ 10.  20.  60. 200.] read at x = 1.75: 30.0  weights [0.   0.75 0.25 0.  ]
+4 to 8 values: [ 10.   12.5  17.5  30.   50.   95.  165.  200. ]
+weights for 12 to 4 values, output pixel 1
+  plain   [0. 0. 0. 0. 1. 0. 0. 0. 0. 0. 0. 0.]
+  widened [0.    0.    0.111 0.222 0.333 0.222 0.111 0.    0.    0.    0.    0.   ]
+
+[0, 100] enlarged to 4 values
+  this file, OpenCV, Pillow    [  0.  25.  75. 100.] [  0.  25.  75. 100.] [  0.  25.  75. 100.]
+  PyTorch, align_corners False [  0.  25.  75. 100.]
+  PyTorch, align_corners True  [  0.     33.333  66.667 100.   ]
+
+one bright pixel, number 7 of 16, shrunk to 4 values
+  OpenCV INTER_LINEAR        [0. 0. 0. 0.]
+  PyTorch default            [0. 0. 0. 0.]
+  PyTorch, antialias=True    [0.    0.156 0.094 0.   ]
+  Pillow BILINEAR            [0.    0.156 0.094 0.   ]
+  OpenCV INTER_AREA          [0.   0.25 0.   0.  ]
+
+red channel of the photograph, largest difference from this file (0 to 255 scale)
+  100 x 150: plain against OpenCV 0.000, PyTorch 0.000; widened against PyTorch 0.000, Pillow 0.000
+  224 x 224: plain against OpenCV 0.000, PyTorch 0.004; widened against PyTorch 0.002, Pillow 0.000
+  700 x 900: plain against OpenCV 0.000, PyTorch 0.006; widened against PyTorch 0.006, Pillow 0.000
+
+a step from 0 to 100, enlarged to 12 values with cubic weights
+  a = -0.5 : smallest -7.03, largest 107.03, largest difference from the library 0.0000
+  a = -0.75: smallest -10.55, largest 110.55, largest difference from the library 0.0000

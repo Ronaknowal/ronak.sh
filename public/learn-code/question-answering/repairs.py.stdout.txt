@@ -1,0 +1,43 @@
+device cpu
+median words and sentences per passage: training 31 and 1, archive 49.5 and 4
+person answers in training whose first marked place follows another capitalised word, no title: 465 of 651
+
+first archive: 46 questions, exact matches (in brackets: answers that share a word with an accepted one)
+  rule, name in closest sentence     17 (17)
+  the same rule, widened             17 (17)
+  reader, as trained                  6 (16)      6 (17)     10 (24)
+  reader, widened                    16 (16)     16 (17)     23 (24)
+  reader, by sentence                12 (31)     13 (31)     15 (35)
+  reader, by sentence, widened       30 (31)     31 (31)     33 (35)
+  both repairs minus reader as trained  seed 0  +0.522  [+0.370, +0.674]
+  both repairs minus reader as trained  seed 1  +0.543  [+0.391, +0.696]
+  both repairs minus reader as trained  seed 2  +0.500  [+0.348, +0.652]
+  both repairs minus rule               seed 0  +0.283  [+0.152, +0.413]
+  both repairs minus rule               seed 1  +0.304  [+0.174, +0.435]
+  both repairs minus rule               seed 2  +0.348  [+0.217, +0.478]
+  both repairs minus rule widened       seed 0  +0.283  [+0.152, +0.413]
+  both repairs minus rule widened       seed 1  +0.304  [+0.174, +0.435]
+  both repairs minus rule widened       seed 2  +0.348  [+0.217, +0.478]
+  margin separates questions with and without an answer (AUC), seed 0: whole passage 0.909, by sentence 0.892
+  margin separates questions with and without an answer (AUC), seed 1: whole passage 0.919, by sentence 0.890
+  margin separates questions with and without an answer (AUC), seed 2: whole passage 0.894, by sentence 0.906
+  seed 0: cut-off from development data 2.26; no answer given to 10 of 24 questions without an answer and to 3 of 46 with one
+  seed 1: cut-off from development data 1.72; no answer given to 11 of 24 questions without an answer and to 1 of 46 with one
+  seed 2: cut-off from development data 2.01; no answer given to 11 of 24 questions without an answer and to 2 of 46 with one
+
+headline test: 1239 questions, exact matches (in brackets: answers that share a word with an accepted one)
+  rule, name in closest sentence    237 (459)
+  the same rule, widened            237 (459)
+  reader, as trained                955 (1063)    957 (1053)    998 (1097)
+  reader, widened                   469 (987)    465 (981)    493 (1016)
+  reader, by sentence               891 (1004)    902 (1004)    950 (1048)
+  reader, by sentence, widened      453 (927)    453 (929)    483 (964)
+  both repairs minus reader as trained  seed 0  -0.405  [-0.437, -0.374]
+  both repairs minus reader as trained  seed 1  -0.407  [-0.437, -0.377]
+  both repairs minus reader as trained  seed 2  -0.416  [-0.448, -0.384]
+  both repairs minus rule               seed 0  +0.174  [+0.152, +0.198]
+  both repairs minus rule               seed 1  +0.174  [+0.152, +0.198]
+  both repairs minus rule               seed 2  +0.199  [+0.176, +0.223]
+  both repairs minus rule widened       seed 0  +0.174  [+0.152, +0.198]
+  both repairs minus rule widened       seed 1  +0.174  [+0.152, +0.198]
+  both repairs minus rule widened       seed 2  +0.199  [+0.176, +0.223]

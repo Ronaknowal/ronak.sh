@@ -1,0 +1,44 @@
+{
+  "topicId": "contextual-embeddings-elmo-bert-variants",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/contextual-embeddings-elmo-bert-variants/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T20:48:22.602813+00:00",
+      "manuscript": "src/learn/data/topics/contextual-embeddings.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/contextual-embeddings-reading-flow/CeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/contextual-embeddings.jsx": "29cd949f3710b39e55688a277d4217bdc4eec80a44c8b1ea0031c25cc7b98b1d",
+        "src/learn/components/lesson-labs/contextual-embeddings-reading-flow/CeShared.jsx": "e23b5740d4acc25552ec404e837d1c10b8aaf632d7e1771c36c15a578ff7123f",
+        "src/learn/components/lesson-labs/contextual-embeddings-reading-flow/CeFigures.jsx": "566acf048214242cc2371029d2dfc7d4ea122bb1bb9619fb6cce0be201cf0bb4",
+        "src/learn/components/lesson-labs/contextual-embeddings-reading-flow/CeLab.jsx": "fa4eafa457a8f72674070c25c2a71a0e5136ddd4f5051ad6939583baebc4132d",
+        "src/learn/components/lesson-labs/contextual-embeddings-reading-flow/contextual-embeddings-reader.css": "b26cd4ba73d14e22fb58c05bc5fbea3a222ccb8defb734dad65eb52de963d107",
+        "src/learn/data/contextual-embeddings-model.js": "aede3f8f5d2d25ebd6833ad4be2544778d8c0067f4333a1b6831d0412e6cf502",
+        "src/learn/data/contextual-embeddings-results.js": "fec850ff74cecfa663c4745ec0b2154cf7b8b29682f56c45957cbb46ad424ebf",
+        "public/learn-code/contextual-embeddings/README.md": "4c219216fc6e94b582b5d3e39ea102cbb5836dede17796e53ba75444ea9c2667",
+        "public/learn-code/contextual-embeddings/crowding-results.json": "8c91a12927f3e6ad21ee595fa05b3785318fca5d9c2824875907424826de0ae3",
+        "public/learn-code/contextual-embeddings/crowding.py": "d2ddbf5f4a39a29084a68e817387ee8adf321a682203e87107fcc1600d6237a4",
+        "public/learn-code/contextual-embeddings/crowding.stdout.txt": "2574ba7db849f4c471c694bc11e115848db457ae0b4ab937c206a87d72f6ac52",
+        "public/learn-code/contextual-embeddings/data-provenance.md": "46ac16e7dd14feb7680c3bbc8f2f559fbc71252d4f032af0d38a1392f9ed459d",
+        "public/learn-code/contextual-embeddings/layer_mix.py": "f074a2091b3d35d6946ba2da8c2848c2216036324cb7484480da676e7d674abf",
+        "public/learn-code/contextual-embeddings/layer_mix.stdout.txt": "44d21c7ad16dae6543637b33602e8ef24b4d5b21e840240552a9f19409e92f18",
+        "public/learn-code/contextual-embeddings/probe-results.json": "8487654dd844fe49cd807b934a2adf70bc577e9d6b37e3ffb7c0198db28787b9",
+        "public/learn-code/contextual-embeddings/probe.py": "f59d000c6d1811e47af72a24608c6b092d647de9976907f2f51d569c478c9359",
+        "public/learn-code/contextual-embeddings/probe.stdout.txt": "e3632a8e0056d2d865d482b2593b9c4d4f70529f6bd1ad77fcdaa736f186447e",
+        "public/learn-code/contextual-embeddings/read_vectors.py": "ef2b566ea2d75c0cf8b2d94a729f8f421c7e99749326e8605618b44c8c978e4f",
+        "public/learn-code/contextual-embeddings/read_vectors.stdout.txt": "e80cc048f2731bda633be87633f5be5c4e6d8e9cd14b365b5596d7c52b4d2fec",
+        "public/learn-code/contextual-embeddings/same_start.txt": "61a03c7ee362f929b86fa6c9e038da49131acbb220ec860a19028a1d7b5385de",
+        "public/learn-code/contextual-embeddings/sense-results.json": "f7a8bec5729a9a15a10748d55f0aadf2fae6009d6a18a7c3a94a529e98158d14",
+        "public/learn-code/contextual-embeddings/sense_test.py": "f70ec36468433548f239453cbe378e5255b852affa4c3222a7cb37074882de1a",
+        "public/learn-code/contextual-embeddings/sense_test.stdout.txt": "1f5a5d22272c85364a9ea273e84484ff7b4ad926a1e1d2cf96da3ce38309e01f",
+        "public/learn-code/contextual-embeddings/senses.txt": "e98d4683aa07eec640189fb8e77ee933e26265dc5f4175673b6ba98958ebc2d6"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

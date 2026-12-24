@@ -1,0 +1,8 @@
+share of pictures with each property: {'ripe': 0.5, 'kind': 0.51, 'side': 0.49}
+a red body, turned by a third of the colour circle: [0.1 0.9 0.2] (the three channels change places)
+
+Can a simple number give a property away? Share correct on 2,000 other pictures, guessing gives 0.50
+                                               ripe   kind   side
+mean colour of the picture                     1.00   0.50   0.50 
+grey level and distance from grey of the body  0.52   0.51   0.51 
+height of everything that is drawn             0.51   0.74   0.50 

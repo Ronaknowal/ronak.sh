@@ -1,0 +1,5 @@
+exact alpha 0.25, beta -0.15
+all labels        alpha 0.209, beta -0.110, AbsRel against the truth 0.117, beyond 5 m 0.089
+trimmed           alpha 0.248, beta -0.147, AbsRel against the truth 0.050, beyond 5 m 0.079
+good labels only  alpha 0.248, beta -0.146, AbsRel against the truth 0.050, beyond 5 m 0.078
+the first fit scored on the spoiled labels: 0.188

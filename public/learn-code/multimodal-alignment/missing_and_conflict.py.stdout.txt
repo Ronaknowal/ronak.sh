@@ -1,0 +1,92 @@
+Checks before the model:
+  a normal clip                fine
+  nothing arrived              missing
+  an empty list                missing
+  only zeros                   broken
+  half the samples             broken
+  one value is not a number    broken
+  text                         broken
+  a clip from 4 seconds ago    late
+  a clip from the future       late
+  age given as a NumPy number  fine
+
+Is the water running? Share of right answers, 20 draws
+commonest answer                   0.500   0.478 to 0.528
+sound present                      0.968   0.958 to 0.977
+missing, 0 in its place            0.623   0.564 to 0.698
+missing, 0.25 in its place         0.805   0.755 to 0.851
+missing, 0.5 in its place          0.909   0.891 to 0.933
+missing, 0.75 in its place         0.811   0.740 to 0.850
+missing, 1 in its place            0.625   0.567 to 0.690
+missing, training mean             0.909   0.892 to 0.932
+missing, sound of another clip     0.660   0.626 to 0.689
+missing, picture model             0.909   0.888 to 0.932
+missing, trained with a flag       0.909   0.888 to 0.931
+present, trained with a flag       0.969   0.960 to 0.979
+  0: running water noticed         0.245   0.116 to 0.385
+
+By hand: picture 0.8, sound 0.1
+  light evidence +2.45 and -3.27, sum -0.82, chance that water runs 31%
+  dark  evidence +0.30 and -3.27, sum -2.97, chance that water runs 5%
+  with 2% faults: handle 0 water 0 59.56%, handle 0 water 1 0.05%, handle 1 water 0 14.07%, handle 1 water 1 26.33%
+  a power cut: both read 0, sum -8.16, chance 0.03%
+
+No faults here, so the two should agree. Noise estimated from 50 checked clips in each condition.
+light, quiet
+  commonest answer                 0.503   0.485 to 0.531
+  picture alone                    0.924   0.914 to 0.935
+  sound alone                      0.923   0.913 to 0.937
+  same trust everywhere            0.979   0.970 to 0.984
+  trust from checked clips         0.978   0.965 to 0.984
+  trust from the true noise        0.979   0.970 to 0.984
+  the two disagree                 0.142   0.129 to 0.158
+  passed to a person               0.071   0.050 to 0.108
+  right when it answers            0.994   0.988 to 0.999
+  gain of learned trust            -0.001   -0.005 to 0.002
+  better single input              0.923   0.914 to 0.935
+  trust minus single input         0.055   0.042 to 0.065
+  trust ahead of the single input in 20 of 20 draws
+dark, quiet
+  commonest answer                 0.496   0.468 to 0.559
+  picture alone                    0.694   0.666 to 0.730
+  sound alone                      0.924   0.904 to 0.940
+  same trust everywhere            0.830   0.814 to 0.847
+  trust from checked clips         0.934   0.911 to 0.945
+  trust from the true noise        0.935   0.925 to 0.950
+  the two disagree                 0.334   0.304 to 0.356
+  passed to a person               0.200   0.146 to 0.325
+  right when it answers            0.982   0.972 to 0.996
+  gain of learned trust            0.104   0.084 to 0.118
+  better single input              0.924   0.904 to 0.940
+  trust minus single input         0.010   -0.018 to 0.022
+  trust ahead of the single input in 19 of 20 draws
+light, fan
+  commonest answer                 0.497   0.481 to 0.522
+  picture alone                    0.924   0.907 to 0.938
+  sound alone                      0.694   0.665 to 0.725
+  same trust everywhere            0.831   0.813 to 0.851
+  trust from checked clips         0.934   0.921 to 0.945
+  trust from the true noise        0.935   0.921 to 0.944
+  the two disagree                 0.338   0.303 to 0.362
+  passed to a person               0.206   0.117 to 0.300
+  right when it answers            0.985   0.969 to 0.994
+  gain of learned trust            0.103   0.073 to 0.124
+  better single input              0.924   0.907 to 0.938
+  trust minus single input         0.010   -0.002 to 0.021
+  trust ahead of the single input in 18 of 20 draws
+dark, fan
+  commonest answer                 0.498   0.465 to 0.524
+  picture alone                    0.691   0.668 to 0.721
+  sound alone                      0.686   0.652 to 0.703
+  same trust everywhere            0.759   0.731 to 0.784
+  trust from checked clips         0.758   0.731 to 0.784
+  trust from the true noise        0.759   0.731 to 0.784
+  the two disagree                 0.425   0.408 to 0.437
+  passed to a person               0.792   0.682 to 0.911
+  right when it answers            0.947   0.888 to 0.977
+  gain of learned trust            -0.001   -0.023 to 0.006
+  better single input              0.688   0.652 to 0.703
+  trust minus single input         0.069   0.041 to 0.089
+  trust ahead of the single input in 20 of 20 draws
+85, 5, 5, 5 mixed: same trust eve  0.953   0.946 to 0.959
+85, 5, 5, 5 mixed: trust from che  0.962   0.951 to 0.968

@@ -1,0 +1,28 @@
+{
+ "time": "2026-12-24T14:27:31.152965",
+ "plan (research.md, section 19)": "eab6154cc980af70282a7e740ef4f57ad274d972f854d938f728f656c020345f",
+ "files": {
+  "invoices.py": "48b7d7ea0dca27bdb149d08331fd166fbe066ce750b7597252df2f468363b6ab",
+  "rule.py": "69ca803e9c8a5dab330c528f3d3bedf2ced344fe1b81337287489fdd79ff490e",
+  "score.py": "b78c96ad3c5dffa5350606b3163e0564d4b31058d7289fba4ea6c5b6d20dd07a",
+  "together.py": "86c2f5fce16beaabcd77913bccc9a94d377e7ce224b05ceaa6a6ee665d6d90b7",
+  "tagger.py": "8a4f536c71cdbada0ea13ef2fc5c89022f64cd7c8cbdcd39f59c65aa669faced",
+  "many_layouts.py": "14e637cb0e119f9e0e6f2f9e17779db6552a1ef8239e53d304f28b81f1f01573",
+  "@data.py": "46d4f2651648f84cf58e4d7a3c0c092276bae1ed5bcfc18c373093613c73e1cc",
+  "@data3.py": "70b1ffa246b7994a0fdb241b7bc571ddfa9b2d4b87d79b9b7932a70345849f3d",
+  "@methods.py": "304c82b1e1bf9c7256adfc55693fe2aba0db2a576641a4fbc4742d34782b88f8",
+  "@checks_lib.py": "e6c9591f0e376747b57d44fbea2dca30cb18e829af7c1cf823f3e6ef75d88180",
+  "@train3.py": "783ce46d5c4c2210d3cc9f60e79b968fa11ffbc69de7e2b99d8e21174ac9ec44",
+  "@evaluate3.py": "3194a6ea16202ba8e21b27cf30f6de057feef42fe762f2b40a3975fcf686ceeb",
+  "@settings.json": "776ef92ca5a5c8122c66a879cd6768d207e0fdc057a7ae8c55bcc0a5a93f782d",
+  "@words-0.pt": "f58bd0b1d78b574f8ab0beff1bcc358eee2ea0e86f637d88a6d81511bedefb9f",
+  "@words-1.pt": "7cb06e16160b79d0b6dd5f609eb4f4c15ec1e48a002c30b5194b7b545a1afcc4",
+  "@words-2.pt": "92d16ec8e5c8eb50990f3bf18650c81f694278b69545082ff7c153a3ae921922",
+  "@boxes-0.pt": "7379732a4d93c5401812495da82cb0cf013b39de87aea8ebfb306f9027e61174",
+  "@boxes-1.pt": "7f0a5b1888f8945d3b75ed022b2b545ec3ed0d08dc21e89461c9458430833712",
+  "@boxes-2.pt": "015c6420170f87b3202ef4957987f5683b1374ee6bd8516cfc9e7a42d353d2f6",
+  "@distances-0.pt": "2d0560983cdd2cdc7cb8f6efcfc631d084095c7e83cac2f0a9b2303bbf3f28a8",
+  "@distances-1.pt": "535108d659998951f95375e13ccceeb02d6ac4bcdbfd058e8f3aa62f12074087",
+  "@distances-2.pt": "2a854b17e6a80971129e932e6cf69b68e606828f9097af32a0a9ede6829fd42b"
+ }
+}

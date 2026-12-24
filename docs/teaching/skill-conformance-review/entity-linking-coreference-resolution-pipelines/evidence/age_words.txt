@@ -1,0 +1,34 @@
+104 names; look the name up, commonest entry, nothing found means none; a word for age also means none
+   no word used           right  38   names with a word: listed 0, unlisted 0, of these under a listed name 0
+   word in the sentence   right  49   names with a word: listed 7, unlisted 17, of these under a listed name 13
+   word in the report     right  43   names with a word: listed 51, unlisted 35, of these under a listed name 25
+
+all names: 104
+   rule, no reading         right  38
+   commonest                right  38
+   shared words, sentence   right  50
+   shared words, report     right  53
+   two vectors, sentence    right  57
+   two vectors, report      right  46
+   read together, sentence  right  64
+   read together, report    right  41
+
+without unlisted people whose sentence has a word for age: 87
+   rule, no reading         right  34
+   commonest                right  34
+   shared words, sentence   right  43
+   shared words, report     right  46
+   two vectors, sentence    right  50
+   two vectors, report      right  41
+   read together, sentence  right  56
+   read together, report    right  37
+
+without unlisted people whose report has one: 69
+   rule, no reading         right  28
+   commonest                right  28
+   shared words, sentence   right  32
+   shared words, report     right  35
+   two vectors, sentence    right  42
+   two vectors, report      right  33
+   read together, sentence  right  44
+   read together, report    right  31

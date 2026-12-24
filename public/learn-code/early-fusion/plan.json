@@ -1,0 +1,17 @@
+{
+  "written": "2026-12-24, before the first real training",
+  "seeds": {"split": 900, "train": 11, "validation": 12, "test": 13, "networks": [0, 1], "timing_check_only": 91},
+  "examples_per_kind": {"train": 7776, "validation": 1008, "test": 2016},
+  "steps": 3000,
+  "steps_if_one_run_takes_over_five_minutes": 1500,
+  "warm_up": 100,
+  "examples_of_each_kind_per_step": 64,
+  "learning_rates": [0.001, 0.003],
+  "optimizer": "AdamW, weight decay 0.01, betas 0.9 and 0.999, gradient norm clipped at 1.0, cosine to zero",
+  "threads": 1,
+  "device": "cpu",
+  "designs": ["one_stream", "late_all_rows", "late_one_vector", "added"],
+  "choice_of_rate": "seed 0, last step, plain mean of the four validation accuracies; ties go to the smaller rate; then seed 1 at that rate",
+  "measures": "accuracy by kind; known and new pairs of words apart; for Flip also the mean cross-entropy; intervals resample the 36 test layouts 10,000 times",
+  "examples_shown_in_the_lab": "of each kind the first four test examples in file order, then the first two after them that at least one of the four designs (seed 0, chosen rate) gets wrong; if there are none, the next two in order"
+}

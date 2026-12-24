@@ -1,0 +1,105 @@
+390 32 root 32px [ 'scrolls  2274>348', 'scrolls  2212>348' ] errors []
+window 844 largest gap from a control to any element it changes
+  relx-reading-lab | sentence 416 SMALL " first"
+  relx-reading-lab | pair 761 SPAN "Northwind Bank"
+  relx-reading-lab | names 618 SPAN "Northlight Paper"
+  relx-list-lab | labels go to 659 STRONG "set aside"
+  relx-list-lab | tick 0 510 STRONG "set aside"
+  relx-list-lab | tick 1 490 SPAN "grew up in 1 of 3"
+  relx-list-lab | tick 2 629 SPAN "was born in 2 of 2"
+  relx-list-lab | tick 3 768 SPAN "grew up in 1 of 3"
+  relx-match-lab | fact 586 SPAN "Given: Ines Quell (person), lives_in, Va"
+  relx-match-lab | cut a name short 776 SPAN "strict: 4 of 4 right, 4 of 4 found, F1 1"
+  relx-match-lab | wrong type 702 SPAN "strict: 4 of 4 right, 4 of 4 found, F1 1"
+  relx-match-lab | other relation 629 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | turn round 555 SPAN "strict: 4 of 4 right, 4 of 4 found, F1 1"
+  relx-match-lab | give it twice 359 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | leave it out 433 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | start again 506 SELECT "Ines Quell, lives_in, VarnaInes Quell, l"
+states 100 problems []
+
+768 32 root 32px [ 'scrolls  2274>689', 'scrolls  2212>689' ] errors []
+window 1024 largest gap from a control to any element it changes
+  relx-reading-lab | sentence 421 SMALL " first"
+  relx-reading-lab | pair 768 SMALL " second"
+  relx-reading-lab | names 623 SPAN "Meadow Press"
+  relx-list-lab | labels go to 713 STRONG "set aside"
+  relx-list-lab | tick 0 600 STRONG "set aside"
+  relx-list-lab | tick 1 455 SPAN "grew up in 1 of 3"
+  relx-list-lab | tick 2 622 SPAN "was born in 2 of 2"
+  relx-list-lab | tick 3 788 SPAN "grew up in 1 of 3"
+  relx-match-lab | fact 370 SPAN "Given: Ines Quell (person), lives_in, Va"
+  relx-match-lab | cut a name short 458 SPAN "strict: 4 of 4 right, 4 of 4 found, F1 1"
+  relx-match-lab | wrong type 371 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | other relation 371 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | turn round 285 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | give it twice 193 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | leave it out 280 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | start again 280 SELECT "Ines Quell, lives_in, VarnaInes Quell, l"
+states 100 problems []
+
+1280 16 root 16px [ 'scrolls  1147>758' ] errors []
+window 900 largest gap from a control to any element it changes
+  relx-reading-lab | sentence 180 SMALL " first"
+  relx-reading-lab | pair 323 SMALL " second"
+  relx-reading-lab | names 251 SPAN "Bologna"
+  relx-list-lab | labels go to 190 STRONG "set aside"
+  relx-list-lab | tick 0 134 STRONG "set aside"
+  relx-list-lab | tick 1 134 STRONG "wrong"
+  relx-list-lab | tick 2 218 SPAN "; was born in 1 of 2"
+  relx-list-lab | tick 3 218 SPAN "grew up in 1 of 3"
+  relx-match-lab | fact 112 SPAN "Given: Ines Quell (person), lives_in, Va"
+  relx-match-lab | cut a name short 104 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | wrong type 104 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | other relation 104 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | turn round 104 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | give it twice 60 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | leave it out 60 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | start again 60 SELECT "Ines Quell, lives_in, VarnaInes Quell, l"
+states 100 problems []
+
+390 16 root 16px [ 'scrolls  1143>348', 'scrolls  1112>348' ] errors []
+window 844 largest gap from a control to any element it changes
+  relx-reading-lab | sentence 210 SMALL " first"
+  relx-reading-lab | pair 384 SMALL " second"
+  relx-reading-lab | names 311 SPAN "Meadow Press"
+  relx-list-lab | labels go to 356 STRONG "set aside"
+  relx-list-lab | tick 0 300 STRONG "set aside"
+  relx-list-lab | tick 1 240 SPAN "grew up in 1 of 3"
+  relx-list-lab | tick 2 323 SPAN "was born in 2 of 2"
+  relx-list-lab | tick 3 406 SPAN "grew up in 1 of 3"
+  relx-match-lab | fact 213 SPAN "Given: Ines Quell (person), lives_in, Va"
+  relx-match-lab | cut a name short 227 SPAN "strict: 4 of 4 right, 4 of 4 found, F1 1"
+  relx-match-lab | wrong type 177 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | other relation 177 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | turn round 127 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | give it twice 110 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | leave it out 161 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | start again 161 SELECT "Ines Quell, lives_in, VarnaInes Quell, l"
+
+390 32 root 32px [ 'scrolls  2274>348', 'scrolls  2212>348' ] errors []
+window 844 largest gap from a control to any element it changes
+  relx-reading-lab | sentence 416 SMALL " first"
+  relx-reading-lab | pair 761 SPAN "Northwind Bank"
+  relx-reading-lab | names 618 SPAN "Northlight Paper"
+  relx-list-lab | labels go to 659 STRONG "set aside"
+  relx-list-lab | tick 0 510 STRONG "set aside"
+  relx-list-lab | tick 1 490 SPAN "grew up in 1 of 3"
+  relx-list-lab | tick 2 629 SPAN "was born in 2 of 2"
+  relx-list-lab | tick 3 768 SPAN "grew up in 1 of 3"
+  relx-match-lab | fact 586 SPAN "Given: Ines Quell (person), lives_in, Va"
+  relx-match-lab | cut a name short 776 SPAN "strict: 4 of 4 right, 4 of 4 found, F1 1"
+  relx-match-lab | wrong type 702 SPAN "strict: 4 of 4 right, 4 of 4 found, F1 1"
+  relx-match-lab | other relation 629 SPAN "strict: 3 of 4 right, 3 of 4 found, F1 0"
+  relx-match-lab | turn round 555 SPAN "strict: 4 of 4 right, 4 of 4 found, F1 1"
+  relx-match-lab | give it twice 359 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | leave it out 433 SELECT "Ines Quell, lives_in, Varna (changed)Ine"
+  relx-match-lab | start again 506 SELECT "Ines Quell, lives_in, VarnaInes Quell, l"
+
+390 0
+1280 0
+(1448, 4794)
+(3088, 924)
+(1086, 1678)
+
+[exited with code 0]

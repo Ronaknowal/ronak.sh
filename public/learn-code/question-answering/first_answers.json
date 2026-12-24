@@ -1,0 +1,2286 @@
+{
+ "answerable": [
+  {
+   "question": "Who designed Tern Point Lighthouse?",
+   "accepted": [
+    "Ada Morcom"
+   ],
+   "rule": "Ada Morcom",
+   "rule_widened": "Ada Morcom",
+   "reader": [
+    {
+     "as trained": "Morcom",
+     "widened": "Ada Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Ada Morcom",
+     "margin": 11.020806074142456,
+     "sentence margin": 12.946747183799744
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Ada Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Ada Morcom",
+     "margin": 13.89407730102539,
+     "sentence margin": 14.744820594787598
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Ada Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Ada Morcom",
+     "margin": 14.12582540512085,
+     "sentence margin": 15.74682331085205
+    }
+   ]
+  },
+  {
+   "question": "Which company built the lighthouse at Tern Point?",
+   "accepted": [
+    "the Pellow Company"
+   ],
+   "rule": "Tern Point Lighthouse",
+   "rule_widened": "Tern Point Lighthouse",
+   "reader": [
+    {
+     "as trained": "Morcom",
+     "widened": "Ada Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Ada Morcom",
+     "margin": 8.312536239624023,
+     "sentence margin": 10.707428455352783
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Ada Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Ada Morcom",
+     "margin": 11.131487846374512,
+     "sentence margin": 13.02662992477417
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Ada Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Ada Morcom",
+     "margin": 11.343076705932617,
+     "sentence margin": 13.7156982421875
+    }
+   ]
+  },
+  {
+   "question": "Who first lit the lamp at Tern Point?",
+   "accepted": [
+    "Josiah Venn",
+    "keeper Josiah Venn"
+   ],
+   "rule": "Josiah Venn",
+   "rule_widened": "Josiah Venn",
+   "reader": [
+    {
+     "as trained": "Venn",
+     "widened": "Josiah Venn",
+     "by sentence": "Venn",
+     "by sentence, widened": "Josiah Venn",
+     "margin": 10.098765134811401,
+     "sentence margin": 12.793595761060715
+    },
+    {
+     "as trained": "Venn",
+     "widened": "Josiah Venn",
+     "by sentence": "Venn",
+     "by sentence, widened": "Josiah Venn",
+     "margin": 11.532732725143433,
+     "sentence margin": 14.296404123306274
+    },
+    {
+     "as trained": "Venn",
+     "widened": "Josiah Venn",
+     "by sentence": "Venn",
+     "by sentence, widened": "Josiah Venn",
+     "margin": 14.203411102294922,
+     "sentence margin": 14.730506896972656
+    }
+   ]
+  },
+  {
+   "question": "Which island does the lighthouse stand on?",
+   "accepted": [
+    "Sallow Island"
+   ],
+   "rule": "Tern Point Lighthouse",
+   "rule_widened": "Tern Point Lighthouse",
+   "reader": [
+    {
+     "as trained": "Tern",
+     "widened": "Tern Point Lighthouse",
+     "by sentence": "Tern",
+     "by sentence, widened": "Tern Point Lighthouse",
+     "margin": 9.823138117790222,
+     "sentence margin": 5.650982618331909
+    },
+    {
+     "as trained": "Tern Point",
+     "widened": "Tern Point Lighthouse",
+     "by sentence": "Tern Point",
+     "by sentence, widened": "Tern Point Lighthouse",
+     "margin": 9.606641054153442,
+     "sentence margin": 3.6189067363739014
+    },
+    {
+     "as trained": "Tern",
+     "widened": "Tern Point Lighthouse",
+     "by sentence": "Sallow",
+     "by sentence, widened": "Sallow Island",
+     "margin": 9.6566162109375,
+     "sentence margin": 8.167024403810501
+    }
+   ]
+  },
+  {
+   "question": "Who led the volunteers who reopened the lighthouse?",
+   "accepted": [
+    "Ruth Okafor"
+   ],
+   "rule": "The Harbour Trust",
+   "rule_widened": "The Harbour Trust",
+   "reader": [
+    {
+     "as trained": "Okafor",
+     "widened": "Ruth Okafor",
+     "by sentence": "Okafor",
+     "by sentence, widened": "Ruth Okafor",
+     "margin": 10.423891186714172,
+     "sentence margin": 13.822047382593155
+    },
+    {
+     "as trained": "Okafor",
+     "widened": "Ruth Okafor",
+     "by sentence": "Okafor",
+     "by sentence, widened": "Ruth Okafor",
+     "margin": 12.596532583236694,
+     "sentence margin": 14.504977464675903
+    },
+    {
+     "as trained": "Okafor",
+     "widened": "Ruth Okafor",
+     "by sentence": "Okafor",
+     "by sentence, widened": "Ruth Okafor",
+     "margin": 12.329951763153076,
+     "sentence margin": 15.682601690292358
+    }
+   ]
+  },
+  {
+   "question": "How tall is the lighthouse?",
+   "accepted": [
+    "31 metres",
+    "31 metres tall"
+   ],
+   "rule": "Tern Point Lighthouse",
+   "rule_widened": "Tern Point Lighthouse",
+   "reader": [
+    {
+     "as trained": "Tern Point",
+     "widened": "Tern Point Lighthouse",
+     "by sentence": "Tern Point",
+     "by sentence, widened": "Tern Point Lighthouse",
+     "margin": 8.707738518714905,
+     "sentence margin": 3.898031234741211
+    },
+    {
+     "as trained": "Tern Point",
+     "widened": "Tern Point Lighthouse",
+     "by sentence": "Tern Point",
+     "by sentence, widened": "Tern Point Lighthouse",
+     "margin": 8.646076679229736,
+     "sentence margin": 2.4346847534179688
+    },
+    {
+     "as trained": "Tern",
+     "widened": "Tern Point Lighthouse",
+     "by sentence": "Sallow Island",
+     "by sentence, widened": "Sallow Island",
+     "margin": 7.3797314167022705,
+     "sentence margin": 4.318669497966766
+    }
+   ]
+  },
+  {
+   "question": "Where was Ada Morcom born?",
+   "accepted": [
+    "Lydford"
+   ],
+   "rule": "Lydford",
+   "rule_widened": "Lydford",
+   "reader": [
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 8.408937931060791,
+     "sentence margin": 11.58332097530365
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 10.748500347137451,
+     "sentence margin": 13.526167035102844
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 10.909664630889893,
+     "sentence margin": 14.638788223266602
+    }
+   ]
+  },
+  {
+   "question": "Who trained Ada Morcom as an engineer?",
+   "accepted": [
+    "Silas Morcom",
+    "her uncle, Silas Morcom",
+    "her uncle"
+   ],
+   "rule": "Lydford",
+   "rule_widened": "Lydford",
+   "reader": [
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 2.148289382457733,
+     "sentence margin": 3.95526123046875
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 1.4059441089630127,
+     "sentence margin": 2.4081582129001617
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 1.589061975479126,
+     "sentence margin": 3.982709527015686
+    }
+   ]
+  },
+  {
+   "question": "Where did Ada Morcom die?",
+   "accepted": [
+    "Hallin"
+   ],
+   "rule": "Lydford",
+   "rule_widened": "Lydford",
+   "reader": [
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Hallin",
+     "by sentence, widened": "Hallin",
+     "margin": 4.9013367891311646,
+     "sentence margin": 6.022361755371094
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Hallin",
+     "by sentence, widened": "Hallin",
+     "margin": 6.527816534042358,
+     "sentence margin": 7.480303049087524
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Hallin",
+     "by sentence, widened": "Hallin",
+     "margin": 7.7534332275390625,
+     "sentence margin": 10.626635074615479
+    }
+   ]
+  },
+  {
+   "question": "When did Ada Morcom open her office?",
+   "accepted": [
+    "1866"
+   ],
+   "rule": "Lydford",
+   "rule_widened": "Lydford",
+   "reader": [
+    {
+     "as trained": "Ellery",
+     "widened": "Port Ellery",
+     "by sentence": "Ellery",
+     "by sentence, widened": "Port Ellery",
+     "margin": 6.0034589767456055,
+     "sentence margin": 4.617579340934753
+    },
+    {
+     "as trained": "Ellery",
+     "widened": "Port Ellery",
+     "by sentence": "Ellery",
+     "by sentence, widened": "Port Ellery",
+     "margin": 5.959799289703369,
+     "sentence margin": 1.5389742255210876
+    },
+    {
+     "as trained": "Ellery",
+     "widened": "Port Ellery",
+     "by sentence": "Ellery",
+     "by sentence, widened": "Port Ellery",
+     "margin": 6.684463024139404,
+     "sentence margin": 5.055431365966797
+    }
+   ]
+  },
+  {
+   "question": "Who gave the library its first books?",
+   "accepted": [
+    "Edmund Farrow",
+    "the shipowner Edmund Farrow"
+   ],
+   "rule": "The Quay Street Library",
+   "rule_widened": "The Quay Street Library",
+   "reader": [
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Farrow",
+     "by sentence, widened": "Edmund Farrow",
+     "margin": 14.940249741077423,
+     "sentence margin": 14.885614596307278
+    },
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Farrow",
+     "by sentence, widened": "Edmund Farrow",
+     "margin": 16.318711757659912,
+     "sentence margin": 15.662903368473053
+    },
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Farrow",
+     "by sentence, widened": "Edmund Farrow",
+     "margin": 14.672030448913574,
+     "sentence margin": 15.57463550567627
+    }
+   ]
+  },
+  {
+   "question": "Who was the first librarian?",
+   "accepted": [
+    "Clara Nance"
+   ],
+   "rule": "Clara Nance",
+   "rule_widened": "Clara Nance",
+   "reader": [
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Nance",
+     "by sentence, widened": "Clara Nance",
+     "margin": 8.43015943467617,
+     "sentence margin": 10.97470736503601
+    },
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Nance",
+     "by sentence, widened": "Clara Nance",
+     "margin": 11.238538146018982,
+     "sentence margin": 12.07841444015503
+    },
+    {
+     "as trained": "Farrow. Its first librarian, Clara Nance",
+     "widened": "Farrow. Its first librarian, Clara Nance",
+     "by sentence": "Nance",
+     "by sentence, widened": "Clara Nance",
+     "margin": 11.234541654586792,
+     "sentence margin": 14.885173082351685
+    }
+   ]
+  },
+  {
+   "question": "Who rebuilt the reading room after the fire?",
+   "accepted": [
+    "Tomas Birk",
+    "the architect Tomas Birk"
+   ],
+   "rule": "Tomas Birk",
+   "rule_widened": "Tomas Birk",
+   "reader": [
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Birk",
+     "by sentence, widened": "Tomas Birk",
+     "margin": 11.621331870555878,
+     "sentence margin": 16.3797789812088
+    },
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Birk",
+     "by sentence, widened": "Tomas Birk",
+     "margin": 11.012680888175964,
+     "sentence margin": 16.94349503517151
+    },
+    {
+     "as trained": "Birk",
+     "widened": "Tomas Birk",
+     "by sentence": "Birk",
+     "by sentence, widened": "Tomas Birk",
+     "margin": 9.861993312835693,
+     "sentence margin": 16.904330253601074
+    }
+   ]
+  },
+  {
+   "question": "Which body runs the library now?",
+   "accepted": [
+    "The Ellery Council"
+   ],
+   "rule": "The Quay Street Library",
+   "rule_widened": "The Quay Street Library",
+   "reader": [
+    {
+     "as trained": "Quay",
+     "widened": "The Quay Street Library",
+     "by sentence": "Ellery",
+     "by sentence, widened": "The Ellery Council",
+     "margin": 6.7329835295677185,
+     "sentence margin": 13.709027886390686
+    },
+    {
+     "as trained": "Quay",
+     "widened": "The Quay Street Library",
+     "by sentence": "Ellery",
+     "by sentence, widened": "The Ellery Council",
+     "margin": 8.177517592906952,
+     "sentence margin": 13.441296815872192
+    },
+    {
+     "as trained": "Ellery",
+     "widened": "The Ellery Council",
+     "by sentence": "Ellery",
+     "by sentence, widened": "The Ellery Council",
+     "margin": 6.27567195892334,
+     "sentence margin": 14.433213472366333
+    }
+   ]
+  },
+  {
+   "question": "What did Edmund Farrow ship?",
+   "accepted": [
+    "slate"
+   ],
+   "rule": "Hallin.",
+   "rule_widened": "Hallin",
+   "reader": [
+    {
+     "as trained": "Hallin",
+     "widened": "Hallin",
+     "by sentence": "Hallin",
+     "by sentence, widened": "Hallin",
+     "margin": 4.426146566867828,
+     "sentence margin": 9.621446132659912
+    },
+    {
+     "as trained": "Hallin",
+     "widened": "Hallin",
+     "by sentence": "Hallin",
+     "by sentence, widened": "Hallin",
+     "margin": 5.052409887313843,
+     "sentence margin": 11.948671460151672
+    },
+    {
+     "as trained": "Hallin. He founded the Farrow Line",
+     "widened": "Hallin. He founded the Farrow Line",
+     "by sentence": "Hallin",
+     "by sentence, widened": "Hallin",
+     "margin": 3.952339231967926,
+     "sentence margin": 9.897174835205078
+    }
+   ]
+  },
+  {
+   "question": "Who bought the Farrow Line?",
+   "accepted": [
+    "Giles Pentreath",
+    "His rival, Giles Pentreath"
+   ],
+   "rule": "He",
+   "rule_widened": "He",
+   "reader": [
+    {
+     "as trained": "Pentreath",
+     "widened": "Giles Pentreath",
+     "by sentence": "Pentreath",
+     "by sentence, widened": "Giles Pentreath",
+     "margin": 9.84765076637268,
+     "sentence margin": 7.401562452316284
+    },
+    {
+     "as trained": "Pentreath",
+     "widened": "Giles Pentreath",
+     "by sentence": "Pentreath",
+     "by sentence, widened": "Giles Pentreath",
+     "margin": 9.871151447296143,
+     "sentence margin": 8.010388135910034
+    },
+    {
+     "as trained": "Pentreath",
+     "widened": "Giles Pentreath",
+     "by sentence": "Pentreath",
+     "by sentence, widened": "Giles Pentreath",
+     "margin": 12.825194358825684,
+     "sentence margin": 10.764695048332214
+    }
+   ]
+  },
+  {
+   "question": "Where did the new owner move the company's offices?",
+   "accepted": [
+    "Lydford"
+   ],
+   "rule": "His",
+   "rule_widened": "His",
+   "reader": [
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 9.012029767036438,
+     "sentence margin": 9.23586693406105
+    },
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 9.556111097335815,
+     "sentence margin": 10.035176485776901
+    },
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 9.940568685531616,
+     "sentence margin": 12.536009550094604
+    }
+   ]
+  },
+  {
+   "question": "How many ships did Farrow own in 1880?",
+   "accepted": [
+    "eleven",
+    "eleven ships"
+   ],
+   "rule": "He",
+   "rule_widened": "He",
+   "reader": [
+    {
+     "as trained": "Hallin. He founded the Farrow Line",
+     "widened": "Hallin. He founded the Farrow Line",
+     "by sentence": "Line",
+     "by sentence, widened": "Farrow Line",
+     "margin": 6.262524604797363,
+     "sentence margin": 7.296797394752502
+    },
+    {
+     "as trained": "Hallin. He founded the Farrow Line",
+     "widened": "Hallin. He founded the Farrow Line",
+     "by sentence": "Line",
+     "by sentence, widened": "Farrow Line",
+     "margin": 7.914083957672119,
+     "sentence margin": 7.429043531417847
+    },
+    {
+     "as trained": "Hallin. He founded the Farrow Line",
+     "widened": "Hallin. He founded the Farrow Line",
+     "by sentence": "Line",
+     "by sentence, widened": "Farrow Line",
+     "margin": 6.169966697692871,
+     "sentence margin": 6.199329137802124
+    }
+   ]
+  },
+  {
+   "question": "What was the first steam ferry to the island called?",
+   "accepted": [
+    "the Kittiwake"
+   ],
+   "rule": "Sallow Island",
+   "rule_widened": "Sallow Island",
+   "reader": [
+    {
+     "as trained": "Sallow",
+     "widened": "Sallow Island",
+     "by sentence": "Sallow",
+     "by sentence, widened": "Sallow Island",
+     "margin": 10.763918161392212,
+     "sentence margin": 11.4552401304245
+    },
+    {
+     "as trained": "Sallow",
+     "widened": "Sallow Island",
+     "by sentence": "Sallow",
+     "by sentence, widened": "Sallow Island",
+     "margin": 11.561122417449951,
+     "sentence margin": 12.814266681671143
+    },
+    {
+     "as trained": "Kittiwake",
+     "widened": "Kittiwake",
+     "by sentence": "Kittiwake",
+     "by sentence, widened": "Kittiwake",
+     "margin": 12.232863426208496,
+     "sentence margin": 13.233907699584961
+    }
+   ]
+  },
+  {
+   "question": "Who was captain of the Kittiwake?",
+   "accepted": [
+    "Mary Trounson",
+    "Captain Mary Trounson"
+   ],
+   "rule": "Sallow Island",
+   "rule_widened": "Sallow Island",
+   "reader": [
+    {
+     "as trained": "Trounson",
+     "widened": "Captain Mary Trounson",
+     "by sentence": "Trounson",
+     "by sentence, widened": "Captain Mary Trounson",
+     "margin": 8.542321801185608,
+     "sentence margin": 6.359055995941162
+    },
+    {
+     "as trained": "Trounson",
+     "widened": "Captain Mary Trounson",
+     "by sentence": "Trounson",
+     "by sentence, widened": "Captain Mary Trounson",
+     "margin": 4.989020824432373,
+     "sentence margin": 5.461725234985352
+    },
+    {
+     "as trained": "Trounson",
+     "widened": "Captain Mary Trounson",
+     "by sentence": "Trounson",
+     "by sentence, widened": "Captain Mary Trounson",
+     "margin": 6.79048752784729,
+     "sentence margin": 8.425865888595581
+    }
+   ]
+  },
+  {
+   "question": "Which ship replaced the Kittiwake?",
+   "accepted": [
+    "the Marigold"
+   ],
+   "rule": "Marigold",
+   "rule_widened": "Marigold",
+   "reader": [
+    {
+     "as trained": "Sallow Island",
+     "widened": "Sallow Island",
+     "by sentence": "Marigold",
+     "by sentence, widened": "Marigold",
+     "margin": 4.154510706663132,
+     "sentence margin": 11.86940586566925
+    },
+    {
+     "as trained": "Sallow Island",
+     "widened": "Sallow Island",
+     "by sentence": "Marigold",
+     "by sentence, widened": "Marigold",
+     "margin": 2.9332786798477173,
+     "sentence margin": 11.982476234436035
+    },
+    {
+     "as trained": "Marigold",
+     "widened": "Marigold",
+     "by sentence": "Marigold",
+     "by sentence, widened": "Marigold",
+     "margin": 5.966752529144287,
+     "sentence margin": 14.122958898544312
+    }
+   ]
+  },
+  {
+   "question": "Where does the ferry leave from?",
+   "accepted": [
+    "Slate Wharf"
+   ],
+   "rule": "Today",
+   "rule_widened": "Today",
+   "reader": [
+    {
+     "as trained": "Sallow Island",
+     "widened": "Sallow Island",
+     "by sentence": "Ellery",
+     "by sentence, widened": "Ellery Ferries",
+     "margin": 9.036798004060984,
+     "sentence margin": 11.159745216369629
+    },
+    {
+     "as trained": "Sallow Island",
+     "widened": "Sallow Island",
+     "by sentence": "Slate Wharf",
+     "by sentence, widened": "Slate Wharf",
+     "margin": 9.187264680862427,
+     "sentence margin": 12.801792860031128
+    },
+    {
+     "as trained": "Sallow",
+     "widened": "Sallow Island",
+     "by sentence": "Slate Wharf",
+     "by sentence, widened": "Slate Wharf",
+     "margin": 7.873549938201904,
+     "sentence margin": 13.135738372802734
+    }
+   ]
+  },
+  {
+   "question": "Which ship was wrecked at Tern Point in 1903?",
+   "accepted": [
+    "Halcyon",
+    "the coaster Halcyon"
+   ],
+   "rule": "November",
+   "rule_widened": "November",
+   "reader": [
+    {
+     "as trained": "Halcyon",
+     "widened": "Halcyon",
+     "by sentence": "Halcyon",
+     "by sentence, widened": "Halcyon",
+     "margin": 5.389614582061768,
+     "sentence margin": 7.300443202257156
+    },
+    {
+     "as trained": "Halcyon",
+     "widened": "Halcyon",
+     "by sentence": "Halcyon",
+     "by sentence, widened": "Halcyon",
+     "margin": 5.765295505523682,
+     "sentence margin": 6.120961904525757
+    },
+    {
+     "as trained": "Halcyon",
+     "widened": "Halcyon",
+     "by sentence": "Halcyon",
+     "by sentence, widened": "Halcyon",
+     "margin": 5.48384428024292,
+     "sentence margin": 8.279622375965118
+    }
+   ]
+  },
+  {
+   "question": "Which keeper saved seven sailors?",
+   "accepted": [
+    "Daniel Roe",
+    "Keeper Daniel Roe"
+   ],
+   "rule": "Keeper Daniel Roe",
+   "rule_widened": "Keeper Daniel Roe",
+   "reader": [
+    {
+     "as trained": "Halcyon",
+     "widened": "Halcyon",
+     "by sentence": "Roe",
+     "by sentence, widened": "Keeper Daniel Roe",
+     "margin": 7.693333148956299,
+     "sentence margin": 9.907618880271912
+    },
+    {
+     "as trained": "Halcyon",
+     "widened": "Halcyon",
+     "by sentence": "Roe",
+     "by sentence, widened": "Keeper Daniel Roe",
+     "margin": 8.561333417892456,
+     "sentence margin": 11.71842360496521
+    },
+    {
+     "as trained": "Halcyon",
+     "widened": "Halcyon",
+     "by sentence": "Roe",
+     "by sentence, widened": "Keeper Daniel Roe",
+     "margin": 7.084312677383423,
+     "sentence margin": 12.751885414123535
+    }
+   ]
+  },
+  {
+   "question": "Who found the ship's bell?",
+   "accepted": [
+    "Lena Strand",
+    "the diver Lena Strand"
+   ],
+   "rule": "Lena Strand",
+   "rule_widened": "Lena Strand",
+   "reader": [
+    {
+     "as trained": "Roe",
+     "widened": "Keeper Daniel Roe",
+     "by sentence": "Lena Strand",
+     "by sentence, widened": "Lena Strand",
+     "margin": 11.558058559894562,
+     "sentence margin": 11.31483280658722
+    },
+    {
+     "as trained": "Roe",
+     "widened": "Keeper Daniel Roe",
+     "by sentence": "Lena Strand",
+     "by sentence, widened": "Lena Strand",
+     "margin": 12.906428337097168,
+     "sentence margin": 14.64755129814148
+    },
+    {
+     "as trained": "Roe",
+     "widened": "Keeper Daniel Roe",
+     "by sentence": "Lena Strand",
+     "by sentence, widened": "Lena Strand",
+     "margin": 11.76685905456543,
+     "sentence margin": 17.33837604522705
+    }
+   ]
+  },
+  {
+   "question": "Where is the silver medal kept today?",
+   "accepted": [
+    "the Town Museum"
+   ],
+   "rule": "The Harbour Trust",
+   "rule_widened": "The Harbour Trust",
+   "reader": [
+    {
+     "as trained": "Halcyon",
+     "widened": "Halcyon",
+     "by sentence": "Harbour",
+     "by sentence, widened": "The Harbour Trust",
+     "margin": 4.361911773681641,
+     "sentence margin": 11.465936064720154
+    },
+    {
+     "as trained": "Harbour",
+     "widened": "The Harbour Trust",
+     "by sentence": "Harbour",
+     "by sentence, widened": "The Harbour Trust",
+     "margin": 6.141415119171143,
+     "sentence margin": 13.48227071762085
+    },
+    {
+     "as trained": "Harbour",
+     "widened": "The Harbour Trust",
+     "by sentence": "Harbour",
+     "by sentence, widened": "The Harbour Trust",
+     "margin": 7.540063858032227,
+     "sentence margin": 14.55479383468628
+    }
+   ]
+  },
+  {
+   "question": "Which family gave the ship models?",
+   "accepted": [
+    "the Pentreath family",
+    "Pentreath"
+   ],
+   "rule": "Pentreath",
+   "rule_widened": "Pentreath",
+   "reader": [
+    {
+     "as trained": "Pentreath",
+     "widened": "Pentreath",
+     "by sentence": "Pentreath",
+     "by sentence, widened": "Pentreath",
+     "margin": 10.057379245758057,
+     "sentence margin": 13.444216251373291
+    },
+    {
+     "as trained": "Pentreath",
+     "widened": "Pentreath",
+     "by sentence": "Pentreath",
+     "by sentence, widened": "Pentreath",
+     "margin": 9.096718311309814,
+     "sentence margin": 13.341450691223145
+    },
+    {
+     "as trained": "Pentreath",
+     "widened": "Pentreath",
+     "by sentence": "Pentreath",
+     "by sentence, widened": "Pentreath",
+     "margin": 10.279565811157227,
+     "sentence margin": 14.345129013061523
+    }
+   ]
+  },
+  {
+   "question": "Who opened the slate trade gallery?",
+   "accepted": [
+    "Ines Calloway",
+    "The curator, Ines Calloway"
+   ],
+   "rule": "Ines Calloway",
+   "rule_widened": "Ines Calloway",
+   "reader": [
+    {
+     "as trained": "Ines Calloway",
+     "widened": "Ines Calloway",
+     "by sentence": "Calloway",
+     "by sentence, widened": "Ines Calloway",
+     "margin": 12.887632369995117,
+     "sentence margin": 15.433562278747559
+    },
+    {
+     "as trained": "Ines Calloway",
+     "widened": "Ines Calloway",
+     "by sentence": "Ines Calloway",
+     "by sentence, widened": "Ines Calloway",
+     "margin": 11.229466438293457,
+     "sentence margin": 14.666799306869507
+    },
+    {
+     "as trained": "Ines Calloway",
+     "widened": "Ines Calloway",
+     "by sentence": "Ines Calloway",
+     "by sentence, widened": "Ines Calloway",
+     "margin": 13.838104724884033,
+     "sentence margin": 18.29823398590088
+    }
+   ]
+  },
+  {
+   "question": "Which building does the museum occupy?",
+   "accepted": [
+    "the old Customs House",
+    "Customs House"
+   ],
+   "rule": "The Town Museum",
+   "rule_widened": "The Town Museum",
+   "reader": [
+    {
+     "as trained": "Customs",
+     "widened": "Customs House",
+     "by sentence": "Town Museum moved to the old Customs",
+     "by sentence, widened": "Town Museum moved to the old Customs",
+     "margin": 0.6068332195281982,
+     "sentence margin": 3.047231674194336
+    },
+    {
+     "as trained": "Customs",
+     "widened": "Customs House",
+     "by sentence": "Town",
+     "by sentence, widened": "The Town Museum",
+     "margin": 2.115902528166771,
+     "sentence margin": 5.1261855363845825
+    },
+    {
+     "as trained": "Customs",
+     "widened": "Customs House",
+     "by sentence": "Town Museum moved to the old Customs",
+     "by sentence, widened": "Town Museum moved to the old Customs",
+     "margin": 0.9685686826705933,
+     "sentence margin": 4.301110744476318
+    }
+   ]
+  },
+  {
+   "question": "Which mayor opened the fish market?",
+   "accepted": [
+    "Helen Quill",
+    "Mayor Helen Quill"
+   ],
+   "rule": "Slate Wharf",
+   "rule_widened": "Slate Wharf",
+   "reader": [
+    {
+     "as trained": "Slate Wharf was paid for by the Pellow",
+     "widened": "Slate Wharf was paid for by the Pellow",
+     "by sentence": "Slate Wharf was paid for by the Pellow",
+     "by sentence, widened": "Slate Wharf was paid for by the Pellow",
+     "margin": 7.987767219543457,
+     "sentence margin": 9.608745813369751
+    },
+    {
+     "as trained": "Slate Wharf was paid for by the Pellow",
+     "widened": "Slate Wharf was paid for by the Pellow",
+     "by sentence": "Slate Wharf was paid for by the Pellow",
+     "by sentence, widened": "Slate Wharf was paid for by the Pellow",
+     "margin": 9.114678621292114,
+     "sentence margin": 10.847334623336792
+    },
+    {
+     "as trained": "Quill",
+     "widened": "Mayor Helen Quill",
+     "by sentence": "Quill",
+     "by sentence, widened": "Mayor Helen Quill",
+     "margin": 9.786252975463867,
+     "sentence margin": 13.078020095825195
+    }
+   ]
+  },
+  {
+   "question": "Where did the traders go when the herring failed?",
+   "accepted": [
+    "Lydford"
+   ],
+   "rule": "After",
+   "rule_widened": "After",
+   "reader": [
+    {
+     "as trained": "Slate Wharf",
+     "widened": "Slate Wharf",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 8.341736614704132,
+     "sentence margin": 13.836530685424805
+    },
+    {
+     "as trained": "Slate",
+     "widened": "Slate Wharf",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 9.410265445709229,
+     "sentence margin": 13.36869478225708
+    },
+    {
+     "as trained": "Slate Wharf",
+     "widened": "Slate Wharf",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 9.408076047897339,
+     "sentence margin": 14.764230251312256
+    }
+   ]
+  },
+  {
+   "question": "Who uses the market hall now?",
+   "accepted": [
+    "The Corvid Theatre"
+   ],
+   "rule": "Slate Wharf",
+   "rule_widened": "Slate Wharf",
+   "reader": [
+    {
+     "as trained": "Quill",
+     "widened": "Mayor Helen Quill",
+     "by sentence": "Corvid",
+     "by sentence, widened": "The Corvid Theatre",
+     "margin": 8.555085003376007,
+     "sentence margin": 9.26301395893097
+    },
+    {
+     "as trained": "Quill",
+     "widened": "Mayor Helen Quill",
+     "by sentence": "Corvid",
+     "by sentence, widened": "The Corvid Theatre",
+     "margin": 7.36852502822876,
+     "sentence margin": 9.565361857414246
+    },
+    {
+     "as trained": "Quill",
+     "widened": "Mayor Helen Quill",
+     "by sentence": "Corvid",
+     "by sentence, widened": "The Corvid Theatre",
+     "margin": 10.390287637710571,
+     "sentence margin": 12.352709084749222
+    }
+   ]
+  },
+  {
+   "question": "Which writer helped found the Corvid Theatre?",
+   "accepted": [
+    "Noor Haddad",
+    "the writer Noor Haddad"
+   ],
+   "rule": "Peter Lisle",
+   "rule_widened": "Peter Lisle",
+   "reader": [
+    {
+     "as trained": "Lisle",
+     "widened": "Peter Lisle",
+     "by sentence": "Lisle",
+     "by sentence, widened": "Peter Lisle",
+     "margin": 6.341744750738144,
+     "sentence margin": 10.089127838611603
+    },
+    {
+     "as trained": "Lisle",
+     "widened": "Peter Lisle",
+     "by sentence": "Lisle",
+     "by sentence, widened": "Peter Lisle",
+     "margin": 8.350314974784851,
+     "sentence margin": 12.980036973953247
+    },
+    {
+     "as trained": "Lisle",
+     "widened": "Peter Lisle",
+     "by sentence": "Lisle",
+     "by sentence, widened": "Peter Lisle",
+     "margin": 10.03699517250061,
+     "sentence margin": 14.146387577056885
+    }
+   ]
+  },
+  {
+   "question": "What was the theatre's first play?",
+   "accepted": [
+    "The Salt Road"
+   ],
+   "rule": "The Salt Road",
+   "rule_widened": "The Salt Road",
+   "reader": [
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Salt Road",
+     "by sentence, widened": "The Salt Road",
+     "margin": 8.648580729961395,
+     "sentence margin": 8.66622257232666
+    },
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Salt Road",
+     "by sentence, widened": "The Salt Road",
+     "margin": 8.538764476776123,
+     "sentence margin": 11.155196189880371
+    },
+    {
+     "as trained": "Salt Road",
+     "widened": "The Salt Road",
+     "by sentence": "Salt Road",
+     "by sentence, widened": "The Salt Road",
+     "margin": 8.76961612701416,
+     "sentence margin": 14.485307216644287
+    }
+   ]
+  },
+  {
+   "question": "Who directs the theatre at present?",
+   "accepted": [
+    "Amara Finch"
+   ],
+   "rule": "The Corvid Theatre",
+   "rule_widened": "The Corvid Theatre",
+   "reader": [
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Finch",
+     "by sentence, widened": "Amara Finch",
+     "margin": 9.642740428447723,
+     "sentence margin": 10.627995401620865
+    },
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Finch",
+     "by sentence, widened": "Amara Finch",
+     "margin": 9.485063552856445,
+     "sentence margin": 9.907097339630127
+    },
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Finch",
+     "by sentence, widened": "Amara Finch",
+     "margin": 8.380677461624146,
+     "sentence margin": 11.408826351165771
+    }
+   ]
+  },
+  {
+   "question": "Where did Haddad go in 1981?",
+   "accepted": [
+    "Port Sable"
+   ],
+   "rule": "Port Sable",
+   "rule_widened": "Port Sable",
+   "reader": [
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Sable",
+     "by sentence, widened": "Port Sable",
+     "margin": 9.216137886047363,
+     "sentence margin": 10.35920912027359
+    },
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Sable",
+     "by sentence, widened": "Port Sable",
+     "margin": 6.402129650115967,
+     "sentence margin": 11.087055921554565
+    },
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Sable",
+     "by sentence, widened": "Port Sable",
+     "margin": 7.751553297042847,
+     "sentence margin": 11.726078271865845
+    }
+   ]
+  },
+  {
+   "question": "Who surveyed the Slate Railway?",
+   "accepted": [
+    "Silas Morcom"
+   ],
+   "rule": "Hallin",
+   "rule_widened": "Hallin",
+   "reader": [
+    {
+     "as trained": "Morcom",
+     "widened": "Silas Morcom",
+     "by sentence": "Goshawk",
+     "by sentence, widened": "Goshawk",
+     "margin": 10.739659905433655,
+     "sentence margin": 6.069622993469238
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Silas Morcom",
+     "by sentence": "Goshawk",
+     "by sentence, widened": "Goshawk",
+     "margin": 10.925418853759766,
+     "sentence margin": 5.573532581329346
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Silas Morcom",
+     "by sentence": "Goshawk",
+     "by sentence, widened": "Goshawk",
+     "margin": 10.009082317352295,
+     "sentence margin": 5.581311583518982
+    }
+   ]
+  },
+  {
+   "question": "What was the name of the railway's first engine?",
+   "accepted": [
+    "Goshawk",
+    "the engine Goshawk"
+   ],
+   "rule": "Silas Morcom",
+   "rule_widened": "Silas Morcom",
+   "reader": [
+    {
+     "as trained": "Hallin",
+     "widened": "Hallin",
+     "by sentence": "Goshawk",
+     "by sentence, widened": "Goshawk",
+     "margin": 2.743415594100952,
+     "sentence margin": 3.503903865814209
+    },
+    {
+     "as trained": "Hallin",
+     "widened": "Hallin",
+     "by sentence": "Goshawk",
+     "by sentence, widened": "Goshawk",
+     "margin": 3.6525877714157104,
+     "sentence margin": 2.250185489654541
+    },
+    {
+     "as trained": "Goshawk",
+     "widened": "Goshawk",
+     "by sentence": "Goshawk",
+     "by sentence, widened": "Goshawk",
+     "margin": 4.633793830871582,
+     "sentence margin": 5.752008438110352
+    }
+   ]
+  },
+  {
+   "question": "Where can visitors see the old engine?",
+   "accepted": [
+    "Lydford"
+   ],
+   "rule": "Silas Morcom",
+   "rule_widened": "Silas Morcom",
+   "reader": [
+    {
+     "as trained": "Hallin quarries to Port Ellery",
+     "widened": "Hallin quarries to Port Ellery",
+     "by sentence": "Goshawk",
+     "by sentence, widened": "The Goshawk",
+     "margin": 6.77714478969574,
+     "sentence margin": 6.8531694412231445
+    },
+    {
+     "as trained": "Hallin",
+     "widened": "Hallin",
+     "by sentence": "Goshawk",
+     "by sentence, widened": "The Goshawk",
+     "margin": 8.412599325180054,
+     "sentence margin": 6.5291056632995605
+    },
+    {
+     "as trained": "Hallin",
+     "widened": "Hallin",
+     "by sentence": "Goshawk is now on show in Lydford",
+     "by sentence, widened": "Goshawk is now on show in Lydford",
+     "margin": 6.131324529647827,
+     "sentence margin": 4.676215648651123
+    }
+   ]
+  },
+  {
+   "question": "Which doctor opened the Seamen's Hospital?",
+   "accepted": [
+    "Beatrix Lowe",
+    "Dr Beatrix Lowe"
+   ],
+   "rule": "Dr Beatrix Lowe",
+   "rule_widened": "Dr Beatrix Lowe",
+   "reader": [
+    {
+     "as trained": "Lowe",
+     "widened": "Dr Beatrix Lowe",
+     "by sentence": "Lowe",
+     "by sentence, widened": "Dr Beatrix Lowe",
+     "margin": 8.860767364501953,
+     "sentence margin": 9.569672703742981
+    },
+    {
+     "as trained": "Lowe",
+     "widened": "Dr Beatrix Lowe",
+     "by sentence": "Lowe",
+     "by sentence, widened": "Dr Beatrix Lowe",
+     "margin": 10.89932131767273,
+     "sentence margin": 12.560057163238525
+    },
+    {
+     "as trained": "Lowe",
+     "widened": "Dr Beatrix Lowe",
+     "by sentence": "Lowe",
+     "by sentence, widened": "Dr Beatrix Lowe",
+     "margin": 12.543115139007568,
+     "sentence margin": 14.524420738220215
+    }
+   ]
+  },
+  {
+   "question": "Which building became a second ward in 1918?",
+   "accepted": [
+    "the Quay Street Library"
+   ],
+   "rule": "During",
+   "rule_widened": "During",
+   "reader": [
+    {
+     "as trained": "Seamen",
+     "widened": "The Seamen's Hospital",
+     "by sentence": "Quay",
+     "by sentence, widened": "Quay Street Library",
+     "margin": 6.059028506278992,
+     "sentence margin": 10.693096160888672
+    },
+    {
+     "as trained": "Quay",
+     "widened": "Quay Street Library",
+     "by sentence": "Quay",
+     "by sentence, widened": "Quay Street Library",
+     "margin": 6.832396984100342,
+     "sentence margin": 12.388173818588257
+    },
+    {
+     "as trained": "Seamen's",
+     "widened": "The Seamen's Hospital",
+     "by sentence": "Lowe",
+     "by sentence, widened": "Lowe",
+     "margin": 7.38626503944397,
+     "sentence margin": 14.290295124053955
+    }
+   ]
+  },
+  {
+   "question": "How many beds did the hospital have?",
+   "accepted": [
+    "24",
+    "24 beds"
+   ],
+   "rule": "The Seamen's Hospital",
+   "rule_widened": "The Seamen's Hospital",
+   "reader": [
+    {
+     "as trained": "Seamen",
+     "widened": "The Seamen's Hospital",
+     "by sentence": "Seamen",
+     "by sentence, widened": "The Seamen's Hospital",
+     "margin": 6.153838753700256,
+     "sentence margin": 2.00777530670166
+    },
+    {
+     "as trained": "Seamen",
+     "widened": "The Seamen's Hospital",
+     "by sentence": "Seamen",
+     "by sentence, widened": "The Seamen's Hospital",
+     "margin": 6.967884540557861,
+     "sentence margin": 1.2970666885375977
+    },
+    {
+     "as trained": "Seamen",
+     "widened": "The Seamen's Hospital",
+     "by sentence": "It",
+     "by sentence, widened": "It",
+     "margin": 6.4579877853393555,
+     "sentence margin": 0.9326459169387817
+    }
+   ]
+  },
+  {
+   "question": "Which club started the regatta?",
+   "accepted": [
+    "the Sallow Rowing Club"
+   ],
+   "rule": "Sallow Rowing Club.",
+   "rule_widened": "Sallow Rowing Club",
+   "reader": [
+    {
+     "as trained": "Sallow",
+     "widened": "Sallow Rowing Club",
+     "by sentence": "Sallow",
+     "by sentence, widened": "Sallow Rowing Club",
+     "margin": 7.381733179092407,
+     "sentence margin": 12.04056191444397
+    },
+    {
+     "as trained": "Sallow Rowing Club. The Trounson Cup",
+     "widened": "Sallow Rowing Club. The Trounson Cup",
+     "by sentence": "Sallow",
+     "by sentence, widened": "Sallow Rowing Club",
+     "margin": 7.8621203899383545,
+     "sentence margin": 12.33230972290039
+    },
+    {
+     "as trained": "Sallow",
+     "widened": "Sallow Rowing Club",
+     "by sentence": "Sallow",
+     "by sentence, widened": "Sallow Rowing Club",
+     "margin": 9.649078369140625,
+     "sentence margin": 15.415350437164307
+    }
+   ]
+  },
+  {
+   "question": "Which town has won the cup most often?",
+   "accepted": [
+    "Lydford"
+   ],
+   "rule": "Lydford",
+   "rule_widened": "Lydford",
+   "reader": [
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 8.799166202545166,
+     "sentence margin": 13.788230627775192
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 9.00818532705307,
+     "sentence margin": 13.486366480588913
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 10.830613851547241,
+     "sentence margin": 15.375284194946289
+    }
+   ]
+  },
+  {
+   "question": "Where is the race held now?",
+   "accepted": [
+    "the Ellery River"
+   ],
+   "rule": "Ellery River",
+   "rule_widened": "Ellery River",
+   "reader": [
+    {
+     "as trained": "Trounson Cup",
+     "widened": "The Trounson Cup",
+     "by sentence": "Ellery",
+     "by sentence, widened": "Ellery River",
+     "margin": 2.1936001777648926,
+     "sentence margin": 4.32710874080658
+    },
+    {
+     "as trained": "Trounson Cup",
+     "widened": "The Trounson Cup",
+     "by sentence": "Ellery",
+     "by sentence, widened": "Ellery River",
+     "margin": 2.929457366466522,
+     "sentence margin": 4.1780935525894165
+    },
+    {
+     "as trained": "Trounson Cup",
+     "widened": "The Trounson Cup",
+     "by sentence": "Ellery",
+     "by sentence, widened": "Ellery River",
+     "margin": 3.4326366186141968,
+     "sentence margin": 8.55408164858818
+    }
+   ]
+  },
+  {
+   "question": "What prize does the fastest crew win?",
+   "accepted": [
+    "The Trounson Cup"
+   ],
+   "rule": "The Trounson Cup",
+   "rule_widened": "The Trounson Cup",
+   "reader": [
+    {
+     "as trained": "Trounson Cup",
+     "widened": "The Trounson Cup",
+     "by sentence": "Trounson Cup",
+     "by sentence, widened": "The Trounson Cup",
+     "margin": 6.557313770055771,
+     "sentence margin": 10.554813914000988
+    },
+    {
+     "as trained": "Trounson Cup",
+     "widened": "The Trounson Cup",
+     "by sentence": "Trounson",
+     "by sentence, widened": "The Trounson Cup",
+     "margin": 7.423656463623047,
+     "sentence margin": 11.046912670135498
+    },
+    {
+     "as trained": "Trounson Cup",
+     "widened": "The Trounson Cup",
+     "by sentence": "Trounson Cup",
+     "by sentence, widened": "The Trounson Cup",
+     "margin": 9.289886832237244,
+     "sentence margin": 12.43835723400116
+    }
+   ]
+  }
+ ],
+ "unanswerable": [
+  {
+   "question": "Who paid for Tern Point Lighthouse?",
+   "reader": [
+    {
+     "as trained": "Morcom",
+     "widened": "Ada Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Ada Morcom",
+     "margin": 7.417508020997047,
+     "sentence margin": 9.896397422999144
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Ada Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Ada Morcom",
+     "margin": 6.920976400375366,
+     "sentence margin": 8.649680197238922
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Ada Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Ada Morcom",
+     "margin": 5.8256494998931885,
+     "sentence margin": 8.846184730529785
+    }
+   ]
+  },
+  {
+   "question": "How many steps does the tower have?",
+   "reader": [
+    {
+     "as trained": "Tern Point",
+     "widened": "Tern Point Lighthouse",
+     "by sentence": "Sallow Island",
+     "by sentence, widened": "Sallow Island",
+     "margin": 1.1433889865875244,
+     "sentence margin": 1.3780299425125122
+    },
+    {
+     "as trained": "Tern Point",
+     "widened": "Tern Point Lighthouse",
+     "by sentence": "Sallow Island",
+     "by sentence, widened": "Sallow Island",
+     "margin": -1.4691027402877808,
+     "sentence margin": -1.5008702874183655
+    },
+    {
+     "as trained": "Tern Point Lighthouse",
+     "widened": "Tern Point Lighthouse",
+     "by sentence": "Sallow Island",
+     "by sentence, widened": "Sallow Island",
+     "margin": -2.721816062927246,
+     "sentence margin": 1.6272848844528198
+    }
+   ]
+  },
+  {
+   "question": "Who did Ada Morcom marry?",
+   "reader": [
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": -5.02667710185051,
+     "sentence margin": -2.92280775308609
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": -8.989404380321503,
+     "sentence margin": -8.055562913417816
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": -7.594258248806,
+     "sentence margin": -6.196941137313843
+    }
+   ]
+  },
+  {
+   "question": "Where did Ada Morcom go to school?",
+   "reader": [
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 4.087387263774872,
+     "sentence margin": 6.873063713312149
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 5.013780355453491,
+     "sentence margin": 8.655083179473877
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 6.031346797943115,
+     "sentence margin": 10.519417643547058
+    }
+   ]
+  },
+  {
+   "question": "Where did Clara Nance live?",
+   "reader": [
+    {
+     "as trained": "Quay",
+     "widened": "The Quay Street Library",
+     "by sentence": "Its",
+     "by sentence, widened": "Its",
+     "margin": 3.9852659702301025,
+     "sentence margin": -7.553711354732513
+    },
+    {
+     "as trained": "Quay",
+     "widened": "The Quay Street Library",
+     "by sentence": "Its",
+     "by sentence, widened": "Its",
+     "margin": 1.141026794910431,
+     "sentence margin": -8.755499452352524
+    },
+    {
+     "as trained": "Quay",
+     "widened": "The Quay Street Library",
+     "by sentence": "dock",
+     "by sentence, widened": "dock",
+     "margin": 5.210772290825844,
+     "sentence margin": -5.967774152755737
+    }
+   ]
+  },
+  {
+   "question": "What caused the fire in the reading room?",
+   "reader": [
+    {
+     "as trained": "Quay",
+     "widened": "The Quay Street Library",
+     "by sentence": "Birk",
+     "by sentence, widened": "Tomas Birk",
+     "margin": 4.390437677502632,
+     "sentence margin": 3.263781785964966
+    },
+    {
+     "as trained": "Quay",
+     "widened": "The Quay Street Library",
+     "by sentence": "Birk",
+     "by sentence, widened": "Tomas Birk",
+     "margin": 3.1063733398914337,
+     "sentence margin": 2.2786004543304443
+    },
+    {
+     "as trained": "Quay",
+     "widened": "The Quay Street Library",
+     "by sentence": "Birk",
+     "by sentence, widened": "Tomas Birk",
+     "margin": 1.9990026354789734,
+     "sentence margin": 3.7034436464309692
+    }
+   ]
+  },
+  {
+   "question": "Where was Giles Pentreath born?",
+   "reader": [
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 1.2298057079315186,
+     "sentence margin": -0.9256662130355835
+    },
+    {
+     "as trained": "Farrow",
+     "widened": "Edmund Farrow",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": -2.377313256263733,
+     "sentence margin": -3.4298329949378967
+    },
+    {
+     "as trained": "Farrow made his fortune shipping slate from Hallin",
+     "widened": "Farrow made his fortune shipping slate from Hallin",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 1.0023560523986816,
+     "sentence margin": -0.6386387050151825
+    }
+   ]
+  },
+  {
+   "question": "Which ship was the first that Farrow owned?",
+   "reader": [
+    {
+     "as trained": "Hallin. He founded the Farrow Line",
+     "widened": "Hallin. He founded the Farrow Line",
+     "by sentence": "Hallin",
+     "by sentence, widened": "Hallin",
+     "margin": 5.9029552936553955,
+     "sentence margin": 8.251662403345108
+    },
+    {
+     "as trained": "Hallin. He founded the Farrow Line",
+     "widened": "Hallin. He founded the Farrow Line",
+     "by sentence": "Hallin",
+     "by sentence, widened": "Hallin",
+     "margin": 7.146805047988892,
+     "sentence margin": 8.945370733737946
+    },
+    {
+     "as trained": "Hallin. He founded the Farrow Line",
+     "widened": "Hallin. He founded the Farrow Line",
+     "by sentence": "Hallin",
+     "by sentence, widened": "Hallin",
+     "margin": 6.120286703109741,
+     "sentence margin": 8.441027253866196
+    }
+   ]
+  },
+  {
+   "question": "Which company built the Marigold?",
+   "reader": [
+    {
+     "as trained": "Kittiwake",
+     "widened": "Kittiwake",
+     "by sentence": "Kittiwake",
+     "by sentence, widened": "The Kittiwake",
+     "margin": 3.5141927003860474,
+     "sentence margin": 6.014887895435095
+    },
+    {
+     "as trained": "Kittiwake",
+     "widened": "Kittiwake",
+     "by sentence": "Kittiwake",
+     "by sentence, widened": "The Kittiwake",
+     "margin": 1.7403203248977661,
+     "sentence margin": 4.1806416511535645
+    },
+    {
+     "as trained": "Kittiwake",
+     "widened": "Kittiwake",
+     "by sentence": "Kittiwake",
+     "by sentence, widened": "The Kittiwake",
+     "margin": 3.9803650081157684,
+     "sentence margin": 3.138435795903206
+    }
+   ]
+  },
+  {
+   "question": "How many passengers could the Kittiwake carry?",
+   "reader": [
+    {
+     "as trained": "Sallow Island",
+     "widened": "Sallow Island",
+     "by sentence": "Marigold",
+     "by sentence, widened": "Marigold",
+     "margin": -2.068733423948288,
+     "sentence margin": 1.1825895309448242
+    },
+    {
+     "as trained": "Sallow Island",
+     "widened": "Sallow Island",
+     "by sentence": "Marigold",
+     "by sentence, widened": "Marigold",
+     "margin": -4.365568280220032,
+     "sentence margin": -4.403247833251953
+    },
+    {
+     "as trained": "Sallow Island",
+     "widened": "Sallow Island",
+     "by sentence": "Marigold",
+     "by sentence, widened": "Marigold",
+     "margin": -4.663839101791382,
+     "sentence margin": -2.566665768623352
+    }
+   ]
+  },
+  {
+   "question": "Who was captain of the Halcyon?",
+   "reader": [
+    {
+     "as trained": "Roe",
+     "widened": "Keeper Daniel Roe",
+     "by sentence": "Roe",
+     "by sentence, widened": "Keeper Daniel Roe",
+     "margin": 5.231833100318909,
+     "sentence margin": 1.8740944862365723
+    },
+    {
+     "as trained": "Roe",
+     "widened": "Keeper Daniel Roe",
+     "by sentence": "Roe",
+     "by sentence, widened": "Keeper Daniel Roe",
+     "margin": 6.63304990530014,
+     "sentence margin": 2.5891971588134766
+    },
+    {
+     "as trained": "Roe",
+     "widened": "Keeper Daniel Roe",
+     "by sentence": "Roe",
+     "by sentence, widened": "Keeper Daniel Roe",
+     "margin": 7.896426737308502,
+     "sentence margin": 2.5623555183410645
+    }
+   ]
+  },
+  {
+   "question": "Where was the Halcyon built?",
+   "reader": [
+    {
+     "as trained": "Tern",
+     "widened": "Tern Point",
+     "by sentence": "Tern",
+     "by sentence, widened": "Tern Point",
+     "margin": -2.200893521308899,
+     "sentence margin": 0.09411279857158661
+    },
+    {
+     "as trained": "Tern",
+     "widened": "Tern Point",
+     "by sentence": "Tern",
+     "by sentence, widened": "Tern Point",
+     "margin": -0.5638785660266876,
+     "sentence margin": 2.2266477048397064
+    },
+    {
+     "as trained": "Tern",
+     "widened": "Tern Point",
+     "by sentence": "Tern",
+     "by sentence, widened": "Tern Point",
+     "margin": -0.6982111930847168,
+     "sentence margin": 3.712352991104126
+    }
+   ]
+  },
+  {
+   "question": "Which town did Ines Calloway grow up in?",
+   "reader": [
+    {
+     "as trained": "Pentreath",
+     "widened": "Pentreath",
+     "by sentence": "slate",
+     "by sentence, widened": "slate",
+     "margin": 2.5728250443935394,
+     "sentence margin": 0.5731582641601562
+    },
+    {
+     "as trained": "Customs",
+     "widened": "Customs House",
+     "by sentence": "slate",
+     "by sentence, widened": "slate",
+     "margin": -1.6459441781044006,
+     "sentence margin": -2.522102952003479
+    },
+    {
+     "as trained": "Pentreath",
+     "widened": "Pentreath",
+     "by sentence": "slate",
+     "by sentence, widened": "slate",
+     "margin": 1.8831374049186707,
+     "sentence margin": -1.3126705288887024
+    }
+   ]
+  },
+  {
+   "question": "When did the museum first open?",
+   "reader": [
+    {
+     "as trained": "Customs",
+     "widened": "Customs House",
+     "by sentence": "slate",
+     "by sentence, widened": "slate",
+     "margin": -0.2323932647705078,
+     "sentence margin": 2.387085437774658
+    },
+    {
+     "as trained": "Town",
+     "widened": "The Town Museum",
+     "by sentence": "slate",
+     "by sentence, widened": "slate",
+     "margin": 2.1693862080574036,
+     "sentence margin": 3.478086829185486
+    },
+    {
+     "as trained": "Town Museum moved to the old Customs",
+     "widened": "Town Museum moved to the old Customs",
+     "by sentence": "Ines Calloway, opened a gallery about the slate",
+     "by sentence, widened": "Ines Calloway, opened a gallery about the slate",
+     "margin": 0.548328697681427,
+     "sentence margin": 3.520287871360779
+    }
+   ]
+  },
+  {
+   "question": "Who designed the fish market?",
+   "reader": [
+    {
+     "as trained": "Quill",
+     "widened": "Mayor Helen Quill",
+     "by sentence": "Quill",
+     "by sentence, widened": "Mayor Helen Quill",
+     "margin": 5.248537659645081,
+     "sentence margin": 8.270021185278893
+    },
+    {
+     "as trained": "Pellow Company and opened by Mayor Helen Quill",
+     "widened": "Pellow Company and opened by Mayor Helen Quill",
+     "by sentence": "Pellow Company and opened by Mayor Helen Quill",
+     "by sentence, widened": "Pellow Company and opened by Mayor Helen Quill",
+     "margin": 4.032383769750595,
+     "sentence margin": 6.8643958568573
+    },
+    {
+     "as trained": "Quill",
+     "widened": "Mayor Helen Quill",
+     "by sentence": "Quill",
+     "by sentence, widened": "Mayor Helen Quill",
+     "margin": 7.650781571865082,
+     "sentence margin": 11.478697657585144
+    }
+   ]
+  },
+  {
+   "question": "What did the last trader sell?",
+   "reader": [
+    {
+     "as trained": "Slate Wharf",
+     "widened": "Slate Wharf",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 0.1483701467514038,
+     "sentence margin": 3.502289295196533
+    },
+    {
+     "as trained": "fish market on Slate Wharf",
+     "widened": "fish market on Slate Wharf",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": -0.7579641342163086,
+     "sentence margin": 2.580287456512451
+    },
+    {
+     "as trained": "fish",
+     "widened": "fish",
+     "by sentence": "herring",
+     "by sentence, widened": "herring",
+     "margin": 2.872587203979492,
+     "sentence margin": 4.137682914733887
+    }
+   ]
+  },
+  {
+   "question": "Who played the lead in The Salt Road?",
+   "reader": [
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Corvid",
+     "by sentence, widened": "The Corvid Theatre",
+     "margin": 3.966615155339241,
+     "sentence margin": -2.512653350830078
+    },
+    {
+     "as trained": "Lisle",
+     "widened": "Peter Lisle",
+     "by sentence": "Corvid",
+     "by sentence, widened": "The Corvid Theatre",
+     "margin": 3.235133707523346,
+     "sentence margin": -5.089088678359985
+    },
+    {
+     "as trained": "Lisle",
+     "widened": "Peter Lisle",
+     "by sentence": "Lisle",
+     "by sentence, widened": "Peter Lisle",
+     "margin": 5.536533832550049,
+     "sentence margin": -4.947484970092773
+    }
+   ]
+  },
+  {
+   "question": "Which prize did Amara Finch win?",
+   "reader": [
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "director",
+     "by sentence, widened": "director",
+     "margin": 0.854049563407898,
+     "sentence margin": -9.115105211734772
+    },
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Its",
+     "by sentence, widened": "Its",
+     "margin": -3.4966890811920166,
+     "sentence margin": -10.336075901985168
+    },
+    {
+     "as trained": "Corvid",
+     "widened": "The Corvid Theatre",
+     "by sentence": "Corvid",
+     "by sentence, widened": "The Corvid Theatre",
+     "margin": -1.0985848903656006,
+     "sentence margin": -10.866533756256104
+    }
+   ]
+  },
+  {
+   "question": "Who drove the Goshawk?",
+   "reader": [
+    {
+     "as trained": "Morcom",
+     "widened": "Silas Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Silas Morcom",
+     "margin": 5.021059721708298,
+     "sentence margin": 10.364247500896454
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Silas Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Silas Morcom",
+     "margin": 4.472150266170502,
+     "sentence margin": 10.546285152435303
+    },
+    {
+     "as trained": "Morcom",
+     "widened": "Silas Morcom",
+     "by sentence": "Morcom",
+     "by sentence, widened": "Silas Morcom",
+     "margin": 6.122472584247589,
+     "sentence margin": 11.244038939476013
+    }
+   ]
+  },
+  {
+   "question": "Which company bought the railway in 1957?",
+   "reader": [
+    {
+     "as trained": "Hallin",
+     "widened": "Hallin",
+     "by sentence": "line",
+     "by sentence, widened": "line",
+     "margin": 5.715714931488037,
+     "sentence margin": 2.1052799224853516
+    },
+    {
+     "as trained": "Slate Railway linked the Hallin",
+     "widened": "Slate Railway linked the Hallin",
+     "by sentence": "line",
+     "by sentence, widened": "line",
+     "margin": 5.785572558641434,
+     "sentence margin": -0.8227536082267761
+    },
+    {
+     "as trained": "Slate",
+     "widened": "The Slate Railway",
+     "by sentence": "line",
+     "by sentence, widened": "line",
+     "margin": 5.198062211275101,
+     "sentence margin": 2.8805328607559204
+    }
+   ]
+  },
+  {
+   "question": "Where did Beatrix Lowe train as a doctor?",
+   "reader": [
+    {
+     "as trained": "Seamen",
+     "widened": "The Seamen's Hospital",
+     "by sentence": "Seamen",
+     "by sentence, widened": "The Seamen's Hospital",
+     "margin": 0.44772422313690186,
+     "sentence margin": 3.1419490575790405
+    },
+    {
+     "as trained": "Seamen",
+     "widened": "The Seamen's Hospital",
+     "by sentence": "Seamen's Hospital",
+     "by sentence, widened": "The Seamen's Hospital",
+     "margin": -2.1524853706359863,
+     "sentence margin": 0.9709487110376358
+    },
+    {
+     "as trained": "Seamen",
+     "widened": "The Seamen's Hospital",
+     "by sentence": "Seamen",
+     "by sentence, widened": "The Seamen's Hospital",
+     "margin": -1.1296720504760742,
+     "sentence margin": 2.6655023097991943
+    }
+   ]
+  },
+  {
+   "question": "Who was the hospital's first patient?",
+   "reader": [
+    {
+     "as trained": "Lowe",
+     "widened": "Dr Beatrix Lowe",
+     "by sentence": "Seamen's Hospital was opened by Dr Beatrix Lowe",
+     "by sentence, widened": "Seamen's Hospital was opened by Dr Beatrix Lowe",
+     "margin": 3.9272764921188354,
+     "sentence margin": 5.314870119094849
+    },
+    {
+     "as trained": "Lowe",
+     "widened": "Dr Beatrix Lowe",
+     "by sentence": "Lowe",
+     "by sentence, widened": "Dr Beatrix Lowe",
+     "margin": 4.815008759498596,
+     "sentence margin": 7.202335715293884
+    },
+    {
+     "as trained": "Lowe",
+     "widened": "Dr Beatrix Lowe",
+     "by sentence": "Lowe",
+     "by sentence, widened": "Dr Beatrix Lowe",
+     "margin": 5.920700907707214,
+     "sentence margin": 9.23582673072815
+    }
+   ]
+  },
+  {
+   "question": "Which crew won the first regatta?",
+   "reader": [
+    {
+     "as trained": "Trounson Cup",
+     "widened": "The Trounson Cup",
+     "by sentence": "Trounson Cup",
+     "by sentence, widened": "The Trounson Cup",
+     "margin": 5.5284430384635925,
+     "sentence margin": 5.958764553070068
+    },
+    {
+     "as trained": "Trounson Cup",
+     "widened": "The Trounson Cup",
+     "by sentence": "Trounson Cup",
+     "by sentence, widened": "The Trounson Cup",
+     "margin": 6.265007853507996,
+     "sentence margin": 4.686729907989502
+    },
+    {
+     "as trained": "Lydford",
+     "widened": "Lydford",
+     "by sentence": "Lydford",
+     "by sentence, widened": "Lydford",
+     "margin": 8.17975127696991,
+     "sentence margin": 6.777267932891846
+    }
+   ]
+  },
+  {
+   "question": "What does the sponsor pay for the cup?",
+   "reader": [
+    {
+     "as trained": "Trounson",
+     "widened": "The Trounson Cup",
+     "by sentence": "Trounson",
+     "by sentence, widened": "The Trounson Cup",
+     "margin": 0.5464773178100586,
+     "sentence margin": 2.618579864501953
+    },
+    {
+     "as trained": "Trounson",
+     "widened": "The Trounson Cup",
+     "by sentence": "Trounson",
+     "by sentence, widened": "The Trounson Cup",
+     "margin": -1.06998872756958,
+     "sentence margin": 0.913651704788208
+    },
+    {
+     "as trained": "Trounson",
+     "widened": "The Trounson Cup",
+     "by sentence": "Trounson",
+     "by sentence, widened": "The Trounson Cup",
+     "margin": -2.4628138542175293,
+     "sentence margin": -0.6589269638061523
+    }
+   ]
+  }
+ ]
+}

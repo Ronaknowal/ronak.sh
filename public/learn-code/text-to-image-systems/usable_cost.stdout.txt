@@ -1,0 +1,13 @@
+check   cheap setting   dear setting   400 usable pictures
+  0 s        $0.050         $0.250   $20 against $100
+ 20 s        $0.300         $0.375   $120 against $150
+ 32 s        $0.450         $0.450   $180 against $180
+ 60 s        $0.800         $0.625   $320 against $250
+
+one prompt tried again and again, cheap setting
+  tries to a usable picture, from the average share: 2.5
+  tries to a usable picture, prompt by prompt:       3.33
+  1 tries: 40% by the average, 40% prompt by prompt
+  2 tries: 64% by the average, 60% prompt by prompt
+  4 tries: 87% by the average, 78% prompt by prompt
+  8 tries: 98% by the average, 92% prompt by prompt

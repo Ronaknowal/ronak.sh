@@ -1,0 +1,17 @@
+different small pictures without noise: 90 of 90
+
+20000 random pictures per row, shrunk by 4; sigma is the noise, black is 0 and white is 1
+sigma   squared error                              right digit                    wrong digits that agree with the input
+        average   fair draw   ratio   most likely  most likely   fair draw        fair draws       digits picked at random
+0.10    0.0241    0.0485      2.01    0.0329       0.972         0.957            95.4% of   862   1.4% of 18013
+0.15    0.0599    0.1202      2.01    0.0870       0.880         0.827            98.0% of  3470   9.6% of 18013
+0.20    0.0896    0.1791      2.00    0.1368       0.768         0.683            98.8% of  6341   27.4% of 18013
+0.30    0.1297    0.2588      2.00    0.2123       0.581         0.449            98.9% of 11019   66.9% of 18013
+
+at sigma 0.15 the true picture itself agrees with the input in 99.0% of cases
+average + b (draw - average), at sigma 0.15
+  b = 0     squared error 0.0599 = 1.00 x the least   distance to the nearest picture of the world 0.145
+  b = 0.25  squared error 0.0637 = 1.06 x the least   distance to the nearest picture of the world 0.139
+  b = 0.5   squared error 0.0750 = 1.25 x the least   distance to the nearest picture of the world 0.104
+  b = 0.75  squared error 0.0939 = 1.57 x the least   distance to the nearest picture of the world 0.052
+  b = 1     squared error 0.1202 = 2.01 x the least   distance to the nearest picture of the world 0.000

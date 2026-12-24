@@ -1,0 +1,57 @@
+{
+ "w1": {
+  "answered": 1.0,
+  "all": 0.761,
+  "visible": 0.742
+ },
+ "w3": {
+  "answered": 1.0,
+  "all": 0.439,
+  "visible": 0.389
+ },
+ "w7": {
+  "answered": 1.0,
+  "all": 0.308,
+  "visible": 0.245
+ },
+ "w11": {
+  "answered": 1.0,
+  "all": 0.264,
+  "visible": 0.198
+ },
+ "w21": {
+  "answered": 1.0,
+  "all": 0.242,
+  "visible": 0.176
+ },
+ "w41": {
+  "answered": 1.0,
+  "all": 0.285,
+  "visible": 0.227
+ },
+ "check": {
+  "answered": 0.798,
+  "all": 0.135,
+  "visible": 0.112
+ },
+ "paths": {
+  "answered": 1.0,
+  "all": 0.178,
+  "visible": 0.104
+ },
+ "sgbm": {
+  "answered": 0.874,
+  "all": 0.064,
+  "visible": 0.038
+ },
+ "w11 there": {
+  "answered": 0.874,
+  "all": 0.205,
+  "visible": 0.183
+ },
+ "paths there": {
+  "answered": 0.874,
+  "all": 0.12,
+  "visible": 0.095
+ }
+}

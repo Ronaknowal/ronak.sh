@@ -1,0 +1,51 @@
+{
+  "topicId": "information-extraction-knowledge-graphs",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/information-extraction-knowledge-graphs/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T04:10:14.081685+00:00",
+      "manuscript": "src/learn/data/topics/knowledge-graphs.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/knowledge-graph-reading-flow/IkFigures.jsx",
+      "files": {
+        "src/learn/data/topics/knowledge-graphs.jsx": "b05127c7f170623b65b9be50ce0271fff119864d6d2c4ad54bce19d388df7253",
+        "src/learn/components/lesson-labs/knowledge-graph-reading-flow/IkShared.jsx": "d07dff2fb94ce4fbe84b0a2a83f8dcd314e7ab4ac82da5d4dfb48eb73092c8ac",
+        "src/learn/components/lesson-labs/knowledge-graph-reading-flow/IkFigures.jsx": "3a641930ec540b588f0a44f8b15070fe8f8762b847506afff487b4fa1f0f3a29",
+        "src/learn/components/lesson-labs/knowledge-graph-reading-flow/IkLabs.jsx": "b7d1f7a51aebbdee75f7f5f9b8575f3ebd639167cda5729fc368cc19f6463d92",
+        "src/learn/components/lesson-labs/knowledge-graph-reading-flow/ik-reader.css": "7ed47cf14efdd42fd0f38077fc3b1be068151b2f85f8fb24b206595089eac430",
+        "src/learn/data/knowledge-graph-model.js": "e83e5ad90ded4c826a4f68d78144ac85970dafa9714b7943f9479f12d07a082b",
+        "public/learn-code/knowledge-graphs/README.md": "3aece29474e9fb9cf65720ef356a5674c83c5d572467734b6c9b3f515490f183",
+        "public/learn-code/knowledge-graphs/answers.json": "066a8e891d9724cf0d5508030abda67ff17254cace15f0b31a89b80071438cc5",
+        "public/learn-code/knowledge-graphs/answers.reader.jsonl": "26291df587a25a55cf07c5273fc7ab33949e1a7e082dc537250f258c92a46ad1",
+        "public/learn-code/knowledge-graphs/ask.py": "232bd4021ac0bca04680a5f7afaa928d70cbce49ba462ed6fda912f527aa15dc",
+        "public/learn-code/knowledge-graphs/audit.py": "04902fd6b3a9c1db70e61a294d893177811d0365666222bf4f3630d938704f9d",
+        "public/learn-code/knowledge-graphs/build_graph.py": "5c01cfb4e3c79c336ad389f20f7a7e96d691795fdca6765ece9173fc65cb6761",
+        "public/learn-code/knowledge-graphs/builds.py": "2fd217d4a64523198fc17b56ecf74444bd5b8636305fc409a33c52faf221e135",
+        "public/learn-code/knowledge-graphs/choose_window.py": "f30328c981fe71e868c364dbfb94aa6316dfc572e05cec5cea87f061f6f8c457",
+        "public/learn-code/knowledge-graphs/claims.jsonl": "802131b904aa9c7701966d4be228bc12060a52bba0c3d37128164557ac501440",
+        "public/learn-code/knowledge-graphs/copies.py": "483544c1c7d2adc843c832a526797d29499dfb7bc575229a014a48c293603f26",
+        "public/learn-code/knowledge-graphs/data-provenance.md": "4e362cd885867a974ff6683d227fdf5dff0298b7fcccbf97e98418d3301d0f2b",
+        "public/learn-code/knowledge-graphs/everyday.jsonl": "922a1eabe0974cc3363dc9875e65d7aea826e3ca3d62188c82f3f86a88211219",
+        "public/learn-code/knowledge-graphs/key.jsonl": "fcce7a396bdda5eaffdc51ac90df6fe03e79e7772f017bd56573b88910741190",
+        "public/learn-code/knowledge-graphs/key.writer.jsonl": "4c0903c0ee5093d2811ff60689c7840ade99b26568672d2bd3a56fcfc6331e23",
+        "public/learn-code/knowledge-graphs/one_day.py": "3eeae39e9947fa80249c1278e1ee350649428c947018de826185aa5e1bfda4de",
+        "public/learn-code/knowledge-graphs/one_link.py": "924acdd2607c306c4da62602fb4ecd2fe90874f896574ff2132b24023b76df85",
+        "public/learn-code/knowledge-graphs/phrases.json": "5baec34579c9b2c6246749207b6316fbe1caa7638a48a90a5964673d25294c8f",
+        "public/learn-code/knowledge-graphs/query_graph.py": "45939a898c7df7745fca419a1b8442cb511a2e1d1b07d1a6a05cf4bfdb4d36fb",
+        "public/learn-code/knowledge-graphs/questions.jsonl": "3c3b33911dcaa555f3f544375d36b12e561c62f7696f1bfcd0b860d4b00fe42b",
+        "public/learn-code/knowledge-graphs/schema.json": "7ade7b861116d1f2e66229220289603cee37e12651ca38589f2e8d4178bee753",
+        "public/learn-code/knowledge-graphs/test_graph.py": "40871f3eb58a6f1c4c8b581475d8fb1c23bce280a29603d7bb1d6a654218f6c4",
+        "public/learn-code/knowledge-graphs/texts.jsonl": "c8cbfd44d0c932c392a711bd73ddb7d817e93a2e4511faf163503e5779b441ba",
+        "public/learn-code/knowledge-graphs/timeline.json": "d172814bcbf3d40fc4d3a7e25b76cdaebd27eafc0635994dabb217a9f03accea",
+        "public/learn-code/knowledge-graphs/which_value.output.txt": "34015522a9fa6484f9171b368c8407e6e70aad97c7d05fa2e3606145dfa0a99d",
+        "public/learn-code/knowledge-graphs/which_value.py": "b531e92212e2b7ebf10a85863d4693b0f8f1df70ee619b5d82d3bbd6c04ebc50"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

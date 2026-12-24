@@ -1,0 +1,55 @@
+{
+  "topicId": "audio-sampling-spectrograms-speech-data-pipelines",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/audio-sampling-spectrograms-speech-data-pipelines/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T15:25:43.000Z",
+      "manuscript": "src/learn/data/topics/audio-sampling.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/audio-sampling-reading-flow/AsFigures.jsx",
+      "files": {
+        "src/learn/data/topics/audio-sampling.jsx": "06ac450bc706eb6229d5ccc8628034e12b669fd3ee57df6ddb9886bdc3a26498",
+        "src/learn/data/audio-sampling-model.js": "63762b556e060ba5996acef2d2b940481bf01579ca4b28869d34d38a28eb133c",
+        "src/learn/data/audio-sampling-clip.js": "4f9cc018787c9a5008c4b84050193e5a1266d88bfe164d313029f1900a7c8fa0",
+        "src/learn/components/lesson-labs/audio-sampling-reading-flow/AsShared.jsx": "a86c52d61bd4ac107ee805b15d640d5e352b4409dc933ff794f8e8df930c51d8",
+        "src/learn/components/lesson-labs/audio-sampling-reading-flow/AsFigures.jsx": "39acd5bf6631a03195f9453ec3309c96d0489d582eeb96a4a0ea651c07a5f4c9",
+        "src/learn/components/lesson-labs/audio-sampling-reading-flow/AsLabs.jsx": "457363f524c896e9212b00a7fe3ec7fe94c1832f50b5caa3be012fdb550113e3",
+        "src/learn/components/lesson-labs/audio-sampling-reading-flow/audio-sampling-reader.css": "99e5b0671529bd63a108b0718c5793f84cfa55613476436354107e24f8139e9a",
+        "public/learn-code/audio-sampling/README.md": "480a7d1150801631d45f5cfa9bb91f6b66ca9e30605c49bf3b9c20b985c19b80",
+        "public/learn-code/audio-sampling/bits.py": "27ab73fe25898b25bcae26347a10460a9413fe612dd7a784475d881aee53fe61",
+        "public/learn-code/audio-sampling/bits.py.stdout.txt": "31898b9506f9cad0eddc4c9d92dd0d884a04cfc34e8a87d98b783f037efe0fc5",
+        "public/learn-code/audio-sampling/change_rate.py": "76742c06b55b22e116c33d0e46241199ebd100b6aa1de486f822ac92157d7404",
+        "public/learn-code/audio-sampling/change_rate.py.stdout.txt": "80f71c7749c5d42dec01ecc48a0dccf86f92cff7a79008b79dca429f5d3b4d23",
+        "public/learn-code/audio-sampling/data-provenance.md": "ca372032b8fd7ca3b55cdf57cb4c303f13a46ccf5d98251295796c534702fd53",
+        "public/learn-code/audio-sampling/label_frames.py": "641c68787220163d36dca670c8e3a2df31b8276079d33c80e0827d12ca4c9b20",
+        "public/learn-code/audio-sampling/label_frames.py.stdout.txt": "83124d6d15d073ed8984b54ef3f90b4f7f5136f4b27f78ea7beb9c7afe882b23",
+        "public/learn-code/audio-sampling/labels.csv": "3c16210f3d0330b49e8970f7a2971400990d0a34f6db741191eb510416b8d725",
+        "public/learn-code/audio-sampling/make_clip.py": "80a769bf865ccedaddb14ad5dea653320d805dd0375d21f6cf6fe7f817e49b7c",
+        "public/learn-code/audio-sampling/make_clip.py.stdout.txt": "527bb61cf2e0d4c4c88278fea314f1f723f3fbd769afee89c1ffac41f2707a3b",
+        "public/learn-code/audio-sampling/make_practice.py": "7ae843a747a29c4b3cb430dace8be52afd799a1102460e9ab4e62e6bc3a52b7c",
+        "public/learn-code/audio-sampling/mel_features.py": "c8c3d56e3859515f463d2a5f556d24ec47b8ecc1283d309b2a0df16a7d72fce9",
+        "public/learn-code/audio-sampling/mel_features.py.stdout.txt": "d2ea6eea641d69826b96c050a5ea202788c2b15f0ad466abfa8bf5f79612c9c6",
+        "public/learn-code/audio-sampling/mismatch.py": "c8cddc47c66bc7d7d1039946e90da222b8573454287735b2637e7ef09be33eba",
+        "public/learn-code/audio-sampling/mismatch.py.stdout.txt": "cf7e1ce125c43337b93f5b3ac48b5893c1b0a24cb1d6bff102e1166aea09ba97",
+        "public/learn-code/audio-sampling/practice-labels.csv": "3c9d2ee900a02cfad64010f8238601f62918445d1f25f34694f3311069d68883",
+        "public/learn-code/audio-sampling/practice.wav": "eaeb097742bfdbd284e7910b0de950fd363402e97cf0bbe78d34409dddd03780",
+        "public/learn-code/audio-sampling/see-two-8k-every-second.wav": "41bb106e02d1125490ce738ff004a2fcb05d10d2053aa638da8796ea169a5b9e",
+        "public/learn-code/audio-sampling/see-two-8k-filtered.wav": "b232b0c70360eedf1f81f48e4ae3210074be012290d31d56cad56b7c54c2611b",
+        "public/learn-code/audio-sampling/see-two-wrong-header.wav": "fba60a74f351192ebbcb5f4a0f2042e4137dd40ce580a991004e00d4074060a0",
+        "public/learn-code/audio-sampling/see-two.wav": "1eb74f485683309806d272c00a08e4f2d6d460ed6cf5357cb436aff0a20466c1",
+        "public/learn-code/audio-sampling/spectrogram_from_scratch.py": "dbe92208d78fb03750385d8e9f20e64f3dee7a3192f684fd283f43f4ee55878e",
+        "public/learn-code/audio-sampling/spectrogram_from_scratch.py.stdout.txt": "431bd97d0faf6cad4ea7e2d2f1838f8d39a0eed6fb7d9f7ff1cb75ebd1703658",
+        "public/learn-code/audio-sampling/speech_pipeline.py": "d0502aa917bbe22f317ac5bf15747b71d80b55ed29fc18a0f543b5096d2c8f47",
+        "public/learn-code/audio-sampling/speech_pipeline.py.stdout.txt": "fedf7eb18fc9da12f8d736b14d2e455d98ed406c095572e94ca6209b283feae2",
+        "public/learn-code/audio-sampling/window_length.py": "4f7d3c0ecf19218b339fa17db4030f98a38e3e2d488cb23de9f7cc7d41420d6b",
+        "public/learn-code/audio-sampling/window_length.py.stdout.txt": "29a7abc50721141c8d4f8a6b9f84d78c6ab872be1687a3edaeb1e234edc7dbaf"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure round 2, then close implementation."
+  }
+}

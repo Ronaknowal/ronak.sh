@@ -1,0 +1,12 @@
+medians over 20 repetitions; errors are RMS distances in pixels
+
+set                     fit    new | f off by  worst | k2 off | reach | new, by distance from centre | true lens
+                             views |                 |        |       |     <100   100-200      >200 |    put in
+nearly flat           0.273  0.456 |    45.89  109.0 |   0.03 |   338 |    0.419     0.439     0.523 |     0.482
+nearly flat, moved    0.273  0.613 |    58.41  190.5 |   0.04 |   333 |    0.529     0.567     0.720 |     0.620
+tilted                0.275  0.270 |     0.74    2.3 |   0.01 |   338 |    0.276     0.273     0.270 |     0.270
+tilted, 4 only        0.270  0.277 |     1.18    5.8 |   0.04 |   319 |    0.279     0.278     0.276 |     0.274
+tilted, central       0.274  1.403 |     4.13   13.5 |   1.78 |   139 |    0.731     0.852     2.399 |     0.282
+
+noise alone, as an RMS distance: 0.283 px
+after 78 fitted numbers have absorbed part of 1296 errors: 0.274 px

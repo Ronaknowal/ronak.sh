@@ -1,0 +1,40 @@
+Continued tunes, 200 test openings. Columns: rules, phrase 4 like the opening (seven places, interval),
+only places 1 and 5, only the other five, phrase 3 like the opening, phrase 2 like the opening
+repeat the opening                  1.000    1.000 [1.000, 1.000]    1.000   1.000   1.000   1.000
+table, last notes only              1.000    0.277 [0.251, 0.304]    0.290   0.272   0.085   0.274
+table, one far note                 1.000    1.000 [1.000, 1.000]    1.000   1.000   0.084   1.000
+long, width 32, seed 0, step 1750   0.994    0.997 [0.994, 1.000]    1.000   0.996   0.075   0.999
+long, width 32, seed 0, step 4000   0.997    0.999 [0.998, 1.000]    1.000   0.999   0.064   0.996
+long, width 32, seed 1, step 750    0.992    0.997 [0.993, 1.000]    0.998   0.997   0.070   0.995
+long, width 32, seed 1, step 4000   0.997    0.999 [0.998, 1.000]    0.998   1.000   0.075   1.000
+long, width 64, seed 0, step 500    0.988    0.996 [0.993, 0.999]    1.000   0.995   0.040   0.996
+long, width 64, seed 0, step 4000   0.997    1.000 [1.000, 1.000]    1.000   1.000   0.061   1.000
+plan, width 32, seed 0, step 750    0.978    0.522 [0.501, 0.545]    0.990   0.335   0.074   0.999
+plan, width 32, seed 0, step 4000   0.992    0.533 [0.509, 0.557]    0.993   0.349   0.070   0.999
+plan, width 64, seed 0, step 750    0.982    0.535 [0.512, 0.559]    1.000   0.349   0.066   0.996
+plan, width 64, seed 0, step 4000   0.990    0.544 [0.521, 0.568]    0.998   0.363   0.065   0.998
+plan, width 64, seed 1, step 1500   0.989    0.546 [0.524, 0.569]    0.998   0.366   0.076   0.999
+plan, width 64, seed 1, step 4000   0.993    0.546 [0.524, 0.569]    0.998   0.366   0.073   0.999
+
+Development loss per tune (a perfect long-memory writer needs 8.43; a plan-first loss also counts the plan)
+long  width 32 seed 0: best 9.01 at step 1750, last 9.27
+long  width 32 seed 1: best 9.10 at step 750, last 9.41
+long  width 64 seed 0: best 9.10 at step 500, last 10.51
+plan  width 32 seed 0: best 14.86 at step 750, last 15.76
+plan  width 64 seed 0: best 14.86 at step 750, last 16.32
+plan  width 64 seed 1: best 14.81 at step 1500, last 16.50
+
+Copies of phrase 3, of 30 tunes: exact / at least 7 of 8
+                                    trained 20 times      once     never
+long, width 32, seed 0, step 1750            18 / 21     0 / 2     0 / 0
+long, width 32, seed 0, step 4000            27 / 27     0 / 0     0 / 0
+long, width 32, seed 1, step 750               6 / 8     0 / 0     0 / 0
+long, width 32, seed 1, step 4000            30 / 30     0 / 0     0 / 0
+long, width 64, seed 0, step 500               2 / 4     0 / 0     0 / 0
+long, width 64, seed 0, step 4000            30 / 30     0 / 1     0 / 0
+plan, width 32, seed 0, step 750               0 / 1     0 / 1     0 / 0
+plan, width 32, seed 0, step 4000            10 / 10     0 / 0     0 / 0
+plan, width 64, seed 0, step 750               5 / 5     0 / 0     0 / 1
+plan, width 64, seed 0, step 4000            11 / 11     0 / 0     1 / 1
+plan, width 64, seed 1, step 1500              6 / 6     0 / 1     0 / 0
+plan, width 64, seed 1, step 4000              8 / 8     0 / 2     0 / 0

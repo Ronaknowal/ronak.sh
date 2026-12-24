@@ -1,0 +1,35 @@
+1. Retriever: 1239 headline questions, 889 passages
+   top k   source passage found   answer string found
+       1            0.735                 0.772
+       5            0.879                 0.902
+      20            0.937                 0.952
+
+2. Reader over the top k, 400 of those questions; the best span wins by margin or by raw score
+   top k   exact, margin   exact, raw score
+   given the source passage 0.777
+       1        0.600            0.600
+       3        0.645            0.640
+       5        0.660            0.655
+      10        0.675            0.660
+
+3. Where the top-5 answers end up
+   right                                      254
+   right, but read in another passage          10
+   wrong: found, but another passage won       21
+   wrong: right passage, wrong span            69
+   wrong: source passage not found             46
+
+4. The archive: 12 passages
+   one-passage questions: right passage first 43, in the top two 44, of 46
+   two-passage questions: rank of the first and second passage; both searched again with the linking name
+     1   3   then   2   Where was the designer of Tern Point Lighthouse born?
+     1   3   then   2   Where did the designer of Tern Point Lighthouse die?
+     2   6   then   3   What did the man who gave the library its books ship?
+     1   4   then   2   Who bought the company of the shipowner whose books filled the library?
+     1   2   then   2   Which railway did the uncle of Ada Morcom survey?
+     1   3   then   2   Which actor helped found the company that uses the old fish market?
+     1   5   then   2   Who directs the company that uses the old fish market?
+     1   2   then   2   Which ferry did the captain honoured by the regatta cup command?
+     1   2   then   2   Who is curator of the museum that keeps the medal given to Daniel Roe?
+     1   4   then   2   Who was the first librarian of the building that Dr Lowe used as a ward?
+     1   2   then   2   Which mayor opened the hall where Peter Lisle's company performs?

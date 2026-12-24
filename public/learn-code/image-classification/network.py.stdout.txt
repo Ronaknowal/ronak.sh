@@ -1,0 +1,7 @@
+picture                  (3, 64, 64)
+after block 1            (16, 32, 32)
+after block 2            (32, 16, 16)
+after block 3            (64, 8, 8)
+after block 4            (64, 4, 4)
+scores                   (5,)
+numbers to learn         65,813

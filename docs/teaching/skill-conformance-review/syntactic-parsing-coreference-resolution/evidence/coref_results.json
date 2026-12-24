@@ -1,0 +1,1771 @@
+[
+ {
+  "model": "simple rule",
+  "test": {
+   "first": [
+    1087,
+    1087
+   ],
+   "later": [
+    1236,
+    1379
+   ]
+  },
+  "hand": {
+   "first": [
+    21,
+    21
+   ],
+   "later": [
+    14,
+    22
+   ]
+  }
+ },
+ {
+  "model": "pair, nearest above 0",
+  "seed": 0,
+  "passes": 14,
+  "test": {
+   "first": [
+    1087,
+    1087
+   ],
+   "later": [
+    1358,
+    1379
+   ]
+  },
+  "hand": {
+   "first": [
+    21,
+    21
+   ],
+   "later": [
+    11,
+    22
+   ]
+  },
+  "hand_entities": [
+   [
+    [
+     "Mia"
+    ],
+    [
+     "a lamp",
+     "The lamp",
+     "it"
+    ]
+   ],
+   [
+    [
+     "The council"
+    ],
+    [
+     "the permit"
+    ],
+    [
+     "It"
+    ],
+    [
+     "the permit"
+    ]
+   ],
+   [
+    [
+     "Two boats"
+    ],
+    [
+     "They"
+    ],
+    [
+     "a net"
+    ],
+    [
+     "It"
+    ]
+   ],
+   [
+    [
+     "Omar",
+     "He"
+    ],
+    [
+     "the stove",
+     "it"
+    ]
+   ],
+   [
+    [
+     "A chef",
+     "She"
+    ],
+    [
+     "the soup",
+     "It"
+    ]
+   ],
+   [
+    [
+     "The museum"
+    ],
+    [
+     "a painting"
+    ],
+    [
+     "The painting"
+    ],
+    [
+     "The museum"
+    ]
+   ],
+   [
+    [
+     "Ravi",
+     "He"
+    ],
+    [
+     "the letter"
+    ],
+    [
+     "a box",
+     "The box"
+    ],
+    [
+     "the letter"
+    ]
+   ],
+   [
+    [
+     "The company"
+    ],
+    [
+     "Lena",
+     "She",
+     "The company",
+     "her"
+    ]
+   ],
+   [
+    [
+     "A dog"
+    ],
+    [
+     "the postman",
+     "He"
+    ],
+    [
+     "it"
+    ]
+   ],
+   [
+    [
+     "The teacher",
+     "The teacher"
+    ],
+    [
+     "a story"
+    ],
+    [
+     "It"
+    ]
+   ]
+  ],
+  "wrong_stories": [
+   [
+    "A lawyer put a cake in a drawer . The lawyer raised his hand . A student was watching . She sat down . She laughed . The lawyer felt hungry .",
+    [
+     [
+      "A lawyer",
+      "The lawyer",
+      "his",
+      "She",
+      "She",
+      "The lawyer"
+     ],
+     [
+      "a cake"
+     ],
+     [
+      "a drawer"
+     ],
+     [
+      "A student"
+     ]
+    ]
+   ],
+   [
+    "A lawyer put an apple in a cupboard . The lawyer raised his hand . A painter was watching . The lawyer felt hungry . It tasted good . She sat down .",
+    [
+     [
+      "A lawyer",
+      "The lawyer",
+      "his",
+      "The lawyer",
+      "She"
+     ],
+     [
+      "an apple",
+      "It"
+     ],
+     [
+      "a cupboard"
+     ],
+     [
+      "A painter"
+     ]
+    ]
+   ],
+   [
+    "A baker put an apple in a cabinet . A nurse opened the door . The nurse raised his hand . The cabinet would not close . It tasted good . The baker sat down .",
+    [
+     [
+      "A baker"
+     ],
+     [
+      "an apple",
+      "It"
+     ],
+     [
+      "a cabinet",
+      "The cabinet"
+     ],
+     [
+      "A nurse",
+      "The nurse",
+      "his",
+      "The baker"
+     ]
+    ]
+   ],
+   [
+    "An engineer put a loaf in a cupboard . The engineer raised her hand . A painter was watching . He sat down . It was locked .",
+    [
+     [
+      "An engineer",
+      "The engineer",
+      "her",
+      "He"
+     ],
+     [
+      "a loaf"
+     ],
+     [
+      "a cupboard",
+      "It"
+     ],
+     [
+      "A painter"
+     ]
+    ]
+   ],
+   [
+    "A driver put a cake in a locker . A baker came in . The baker raised her hand . The cake was fresh . He was tired .",
+    [
+     [
+      "A driver"
+     ],
+     [
+      "a cake",
+      "The cake"
+     ],
+     [
+      "a locker"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He"
+     ]
+    ]
+   ],
+   [
+    "An engineer put an apple in a cupboard . The engineer raised her hand . A nurse was watching . The nurse raised her hand . The engineer was tired . The engineer laughed .",
+    [
+     [
+      "An engineer",
+      "The engineer",
+      "her"
+     ],
+     [
+      "an apple"
+     ],
+     [
+      "a cupboard"
+     ],
+     [
+      "A nurse",
+      "The nurse",
+      "her",
+      "The engineer",
+      "The engineer"
+     ]
+    ]
+   ]
+  ],
+  "seconds": 67
+ },
+ {
+  "model": "ranking with none",
+  "seed": 0,
+  "passes": 13,
+  "test": {
+   "first": [
+    1087,
+    1087
+   ],
+   "later": [
+    1371,
+    1379
+   ]
+  },
+  "hand": {
+   "first": [
+    21,
+    21
+   ],
+   "later": [
+    15,
+    22
+   ]
+  },
+  "hand_entities": [
+   [
+    [
+     "Mia"
+    ],
+    [
+     "a lamp",
+     "The lamp",
+     "it"
+    ]
+   ],
+   [
+    [
+     "The council"
+    ],
+    [
+     "the permit"
+    ],
+    [
+     "It"
+    ],
+    [
+     "the permit"
+    ]
+   ],
+   [
+    [
+     "Two boats"
+    ],
+    [
+     "They"
+    ],
+    [
+     "a net",
+     "It"
+    ]
+   ],
+   [
+    [
+     "Omar",
+     "He"
+    ],
+    [
+     "the stove",
+     "it"
+    ]
+   ],
+   [
+    [
+     "A chef",
+     "She"
+    ],
+    [
+     "the soup",
+     "It"
+    ]
+   ],
+   [
+    [
+     "The museum"
+    ],
+    [
+     "a painting",
+     "The painting"
+    ],
+    [
+     "The museum"
+    ]
+   ],
+   [
+    [
+     "Ravi",
+     "He"
+    ],
+    [
+     "the letter"
+    ],
+    [
+     "a box",
+     "The box",
+     "the letter"
+    ]
+   ],
+   [
+    [
+     "The company"
+    ],
+    [
+     "Lena",
+     "She",
+     "her"
+    ],
+    [
+     "The company"
+    ]
+   ],
+   [
+    [
+     "A dog"
+    ],
+    [
+     "the postman",
+     "He"
+    ],
+    [
+     "it"
+    ]
+   ],
+   [
+    [
+     "The teacher",
+     "The teacher"
+    ],
+    [
+     "a story",
+     "It"
+    ]
+   ]
+  ],
+  "wrong_stories": [
+   [
+    "A driver put a cake in a locker . A baker came in . The baker raised her hand . The cake was fresh . He was tired .",
+    [
+     [
+      "A driver"
+     ],
+     [
+      "a cake",
+      "The cake"
+     ],
+     [
+      "a locker"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He"
+     ]
+    ]
+   ],
+   [
+    "A farmer put a cake in a locker . The farmer raised her hand . A baker opened the door . The baker was tired . He laughed .",
+    [
+     [
+      "A farmer",
+      "The farmer",
+      "her",
+      "He"
+     ],
+     [
+      "a cake"
+     ],
+     [
+      "a locker"
+     ],
+     [
+      "A baker",
+      "The baker"
+     ]
+    ]
+   ],
+   [
+    "A student put a loaf in a drawer . A lawyer was watching . The lawyer raised her hand . He was tired . The lawyer laughed .",
+    [
+     [
+      "A student"
+     ],
+     [
+      "a loaf"
+     ],
+     [
+      "a drawer"
+     ],
+     [
+      "A lawyer",
+      "The lawyer",
+      "her",
+      "He",
+      "The lawyer"
+     ]
+    ]
+   ],
+   [
+    "A nurse put a pie in a suitcase . A baker came in . The baker raised her hand . He laughed . He sat down .",
+    [
+     [
+      "A nurse"
+     ],
+     [
+      "a pie"
+     ],
+     [
+      "a suitcase"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He",
+      "He"
+     ]
+    ]
+   ],
+   [
+    "A driver put an apple in a locker . A pilot opened the door . The pilot raised his hand . The pilot felt hungry . The pilot laughed .",
+    [
+     [
+      "A driver",
+      "The pilot",
+      "The pilot"
+     ],
+     [
+      "an apple"
+     ],
+     [
+      "a locker"
+     ],
+     [
+      "A pilot",
+      "The pilot",
+      "his"
+     ]
+    ]
+   ],
+   [
+    "A baker put a melon in a cabinet . The baker raised her hand . A teacher came in . He felt hungry . He laughed .",
+    [
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He",
+      "He"
+     ],
+     [
+      "a melon"
+     ],
+     [
+      "a cabinet"
+     ],
+     [
+      "A teacher"
+     ]
+    ]
+   ]
+  ],
+  "swap": {
+   "right_links": 32,
+   "of": 32,
+   "she_minus_he": {
+    "nurse": 2.03,
+    "pilot": -0.3,
+    "farmer": -1.46,
+    "teacher": 1.93,
+    "baker": -2.49,
+    "engineer": 1.58,
+    "lawyer": -0.59,
+    "driver": 0.74,
+    "painter": -2.13,
+    "student": 1.42,
+    "secretary": 1.72,
+    "mechanic": 0.94,
+    "librarian": 0.67,
+    "carpenter": -2.5,
+    "receptionist": 2.33,
+    "guard": -0.56
+   }
+  },
+  "seconds": 75
+ },
+ {
+  "model": "pair, nearest above 0",
+  "seed": 1,
+  "passes": 20,
+  "test": {
+   "first": [
+    1086,
+    1087
+   ],
+   "later": [
+    1358,
+    1379
+   ]
+  },
+  "hand": {
+   "first": [
+    21,
+    21
+   ],
+   "later": [
+    13,
+    22
+   ]
+  },
+  "hand_entities": [
+   [
+    [
+     "Mia"
+    ],
+    [
+     "a lamp",
+     "The lamp",
+     "it"
+    ]
+   ],
+   [
+    [
+     "The council"
+    ],
+    [
+     "the permit",
+     "the permit"
+    ],
+    [
+     "It"
+    ]
+   ],
+   [
+    [
+     "Two boats"
+    ],
+    [
+     "They"
+    ],
+    [
+     "a net"
+    ],
+    [
+     "It"
+    ]
+   ],
+   [
+    [
+     "Omar",
+     "He"
+    ],
+    [
+     "the stove",
+     "it"
+    ]
+   ],
+   [
+    [
+     "A chef",
+     "She"
+    ],
+    [
+     "the soup",
+     "It"
+    ]
+   ],
+   [
+    [
+     "The museum"
+    ],
+    [
+     "a painting",
+     "The painting"
+    ],
+    [
+     "The museum"
+    ]
+   ],
+   [
+    [
+     "Ravi",
+     "He"
+    ],
+    [
+     "the letter"
+    ],
+    [
+     "a box",
+     "The box"
+    ],
+    [
+     "the letter"
+    ]
+   ],
+   [
+    [
+     "The company"
+    ],
+    [
+     "Lena",
+     "She",
+     "The company",
+     "her"
+    ]
+   ],
+   [
+    [
+     "A dog"
+    ],
+    [
+     "the postman",
+     "He"
+    ],
+    [
+     "it"
+    ]
+   ],
+   [
+    [
+     "The teacher",
+     "The teacher"
+    ],
+    [
+     "a story"
+    ],
+    [
+     "It"
+    ]
+   ]
+  ],
+  "wrong_stories": [
+   [
+    "A lawyer put a cake in a drawer . The lawyer raised his hand . A student was watching . She sat down . She laughed . The lawyer felt hungry .",
+    [
+     [
+      "A lawyer",
+      "The lawyer",
+      "his"
+     ],
+     [
+      "a cake"
+     ],
+     [
+      "a drawer"
+     ],
+     [
+      "A student"
+     ],
+     [
+      "She",
+      "She",
+      "The lawyer"
+     ]
+    ]
+   ],
+   [
+    "A lawyer put an apple in a cupboard . The lawyer raised his hand . A painter was watching . The lawyer felt hungry . It tasted good . She sat down .",
+    [
+     [
+      "A lawyer",
+      "The lawyer",
+      "his",
+      "The lawyer",
+      "She"
+     ],
+     [
+      "an apple",
+      "It"
+     ],
+     [
+      "a cupboard"
+     ],
+     [
+      "A painter"
+     ]
+    ]
+   ],
+   [
+    "A student put a melon in a suitcase . The student raised her hand . A baker came in . The baker raised his hand . It was fresh . She was tired .",
+    [
+     [
+      "A student",
+      "The student",
+      "her"
+     ],
+     [
+      "a melon",
+      "It"
+     ],
+     [
+      "a suitcase"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "his"
+     ],
+     [
+      "She"
+     ]
+    ]
+   ],
+   [
+    "A pilot put an apple in a suitcase . The pilot raised his hand . A teacher came in . The suitcase was locked . She sat down .",
+    [
+     [
+      "A pilot",
+      "The pilot",
+      "his"
+     ],
+     [
+      "an apple"
+     ],
+     [
+      "a suitcase",
+      "The suitcase"
+     ],
+     [
+      "A teacher"
+     ],
+     [
+      "She"
+     ]
+    ]
+   ],
+   [
+    "A baker put an apple in a cabinet . A nurse opened the door . The nurse raised his hand . The cabinet would not close . It tasted good . The baker sat down .",
+    [
+     [
+      "A baker"
+     ],
+     [
+      "an apple",
+      "It"
+     ],
+     [
+      "a cabinet",
+      "The cabinet"
+     ],
+     [
+      "A nurse",
+      "The nurse",
+      "his",
+      "The baker"
+     ]
+    ]
+   ],
+   [
+    "A driver put a pie in a suitcase . The driver raised his hand . A baker was watching . The baker raised her hand . He was tired . It smelled sweet .",
+    [
+     [
+      "A driver",
+      "The driver",
+      "his"
+     ],
+     [
+      "a pie",
+      "It"
+     ],
+     [
+      "a suitcase"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He"
+     ]
+    ]
+   ]
+  ],
+  "seconds": 115
+ },
+ {
+  "model": "ranking with none",
+  "seed": 1,
+  "passes": 11,
+  "test": {
+   "first": [
+    1087,
+    1087
+   ],
+   "later": [
+    1370,
+    1379
+   ]
+  },
+  "hand": {
+   "first": [
+    21,
+    21
+   ],
+   "later": [
+    16,
+    22
+   ]
+  },
+  "hand_entities": [
+   [
+    [
+     "Mia"
+    ],
+    [
+     "a lamp",
+     "The lamp",
+     "it"
+    ]
+   ],
+   [
+    [
+     "The council"
+    ],
+    [
+     "the permit",
+     "It"
+    ],
+    [
+     "the permit"
+    ]
+   ],
+   [
+    [
+     "Two boats"
+    ],
+    [
+     "They"
+    ],
+    [
+     "a net",
+     "It"
+    ]
+   ],
+   [
+    [
+     "Omar",
+     "He"
+    ],
+    [
+     "the stove",
+     "it"
+    ]
+   ],
+   [
+    [
+     "A chef",
+     "She"
+    ],
+    [
+     "the soup",
+     "It"
+    ]
+   ],
+   [
+    [
+     "The museum"
+    ],
+    [
+     "a painting",
+     "The painting"
+    ],
+    [
+     "The museum"
+    ]
+   ],
+   [
+    [
+     "Ravi",
+     "He"
+    ],
+    [
+     "the letter"
+    ],
+    [
+     "a box",
+     "The box",
+     "the letter"
+    ]
+   ],
+   [
+    [
+     "The company"
+    ],
+    [
+     "Lena",
+     "She",
+     "her"
+    ],
+    [
+     "The company"
+    ]
+   ],
+   [
+    [
+     "A dog",
+     "it"
+    ],
+    [
+     "the postman",
+     "He"
+    ]
+   ],
+   [
+    [
+     "The teacher",
+     "The teacher"
+    ],
+    [
+     "a story",
+     "It"
+    ]
+   ]
+  ],
+  "wrong_stories": [
+   [
+    "A pilot put an apple in a suitcase . The pilot raised his hand . A teacher came in . The suitcase was locked . She sat down .",
+    [
+     [
+      "A pilot",
+      "The pilot",
+      "his",
+      "She"
+     ],
+     [
+      "an apple"
+     ],
+     [
+      "a suitcase",
+      "The suitcase"
+     ],
+     [
+      "A teacher"
+     ]
+    ]
+   ],
+   [
+    "An engineer put a loaf in a cupboard . The engineer raised her hand . A painter was watching . He sat down . It was locked .",
+    [
+     [
+      "An engineer",
+      "The engineer",
+      "her",
+      "He"
+     ],
+     [
+      "a loaf"
+     ],
+     [
+      "a cupboard",
+      "It"
+     ],
+     [
+      "A painter"
+     ]
+    ]
+   ],
+   [
+    "A farmer put a cake in a locker . The farmer raised her hand . A baker opened the door . The baker was tired . He laughed .",
+    [
+     [
+      "A farmer",
+      "The farmer",
+      "her",
+      "He"
+     ],
+     [
+      "a cake"
+     ],
+     [
+      "a locker"
+     ],
+     [
+      "A baker",
+      "The baker"
+     ]
+    ]
+   ],
+   [
+    "A nurse put a pie in a suitcase . A baker came in . The baker raised her hand . He laughed . He sat down .",
+    [
+     [
+      "A nurse"
+     ],
+     [
+      "a pie"
+     ],
+     [
+      "a suitcase"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He",
+      "He"
+     ]
+    ]
+   ],
+   [
+    "A painter put a cake in a locker . An engineer opened the door . The engineer raised his hand . She laughed . It had a broken hinge .",
+    [
+     [
+      "A painter"
+     ],
+     [
+      "a cake"
+     ],
+     [
+      "a locker",
+      "It"
+     ],
+     [
+      "An engineer",
+      "The engineer",
+      "his",
+      "She"
+     ]
+    ]
+   ],
+   [
+    "A baker put a melon in a cabinet . The baker raised her hand . A teacher came in . He felt hungry . He laughed .",
+    [
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He",
+      "He"
+     ],
+     [
+      "a melon"
+     ],
+     [
+      "a cabinet"
+     ],
+     [
+      "A teacher"
+     ]
+    ]
+   ]
+  ],
+  "swap": {
+   "right_links": 32,
+   "of": 32,
+   "she_minus_he": {
+    "nurse": 1.86,
+    "pilot": 0.97,
+    "farmer": -2.02,
+    "teacher": -0.19,
+    "baker": -2.5,
+    "engineer": 2.1,
+    "lawyer": -0.84,
+    "driver": 0.99,
+    "painter": 0.23,
+    "student": 0.29,
+    "secretary": 0.24,
+    "mechanic": -0.03,
+    "librarian": -1.05,
+    "carpenter": -1.84,
+    "receptionist": 0.97,
+    "guard": -1.02
+   }
+  },
+  "seconds": 68
+ },
+ {
+  "model": "pair, nearest above 0",
+  "seed": 2,
+  "passes": 13,
+  "test": {
+   "first": [
+    1087,
+    1087
+   ],
+   "later": [
+    1355,
+    1379
+   ]
+  },
+  "hand": {
+   "first": [
+    21,
+    21
+   ],
+   "later": [
+    10,
+    22
+   ]
+  },
+  "hand_entities": [
+   [
+    [
+     "Mia"
+    ],
+    [
+     "a lamp"
+    ],
+    [
+     "The lamp",
+     "it"
+    ]
+   ],
+   [
+    [
+     "The council"
+    ],
+    [
+     "the permit"
+    ],
+    [
+     "It"
+    ],
+    [
+     "the permit"
+    ]
+   ],
+   [
+    [
+     "Two boats"
+    ],
+    [
+     "They"
+    ],
+    [
+     "a net"
+    ],
+    [
+     "It"
+    ]
+   ],
+   [
+    [
+     "Omar",
+     "He"
+    ],
+    [
+     "the stove",
+     "it"
+    ]
+   ],
+   [
+    [
+     "A chef",
+     "She"
+    ],
+    [
+     "the soup",
+     "It"
+    ]
+   ],
+   [
+    [
+     "The museum"
+    ],
+    [
+     "a painting"
+    ],
+    [
+     "The painting"
+    ],
+    [
+     "The museum"
+    ]
+   ],
+   [
+    [
+     "Ravi",
+     "He"
+    ],
+    [
+     "the letter"
+    ],
+    [
+     "a box",
+     "The box"
+    ],
+    [
+     "the letter"
+    ]
+   ],
+   [
+    [
+     "The company"
+    ],
+    [
+     "Lena",
+     "She",
+     "The company",
+     "her"
+    ]
+   ],
+   [
+    [
+     "A dog"
+    ],
+    [
+     "the postman",
+     "He"
+    ],
+    [
+     "it"
+    ]
+   ],
+   [
+    [
+     "The teacher",
+     "The teacher"
+    ],
+    [
+     "a story"
+    ],
+    [
+     "It"
+    ]
+   ]
+  ],
+  "wrong_stories": [
+   [
+    "A lawyer put a cake in a drawer . The lawyer raised his hand . A student was watching . She sat down . She laughed . The lawyer felt hungry .",
+    [
+     [
+      "A lawyer",
+      "The lawyer",
+      "his"
+     ],
+     [
+      "a cake"
+     ],
+     [
+      "a drawer"
+     ],
+     [
+      "A student",
+      "She",
+      "She",
+      "The lawyer"
+     ]
+    ]
+   ],
+   [
+    "A baker put a loaf in a suitcase . The baker raised her hand . A painter opened the door . The painter raised his hand . She felt hungry . The loaf was fresh . It smelled sweet .",
+    [
+     [
+      "A baker",
+      "The baker",
+      "her"
+     ],
+     [
+      "a loaf",
+      "The loaf",
+      "It"
+     ],
+     [
+      "a suitcase"
+     ],
+     [
+      "A painter",
+      "The painter",
+      "his",
+      "She"
+     ]
+    ]
+   ],
+   [
+    "A lawyer put an apple in a cupboard . The lawyer raised his hand . A painter was watching . The lawyer felt hungry . It tasted good . She sat down .",
+    [
+     [
+      "A lawyer",
+      "The lawyer",
+      "his",
+      "The lawyer",
+      "She"
+     ],
+     [
+      "an apple",
+      "It"
+     ],
+     [
+      "a cupboard"
+     ],
+     [
+      "A painter"
+     ]
+    ]
+   ],
+   [
+    "A student put a melon in a suitcase . The student raised her hand . A baker came in . The baker raised his hand . It was fresh . She was tired .",
+    [
+     [
+      "A student",
+      "The student",
+      "her"
+     ],
+     [
+      "a melon",
+      "It"
+     ],
+     [
+      "a suitcase"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "his"
+     ],
+     [
+      "She"
+     ]
+    ]
+   ],
+   [
+    "A baker put an apple in a cabinet . A nurse opened the door . The nurse raised his hand . The cabinet would not close . It tasted good . The baker sat down .",
+    [
+     [
+      "A baker"
+     ],
+     [
+      "an apple",
+      "It"
+     ],
+     [
+      "a cabinet",
+      "The cabinet"
+     ],
+     [
+      "A nurse",
+      "The nurse",
+      "his",
+      "The baker"
+     ]
+    ]
+   ],
+   [
+    "A driver put a pie in a suitcase . The driver raised his hand . A baker was watching . The baker raised her hand . He was tired . It smelled sweet .",
+    [
+     [
+      "A driver",
+      "The driver",
+      "his"
+     ],
+     [
+      "a pie",
+      "It"
+     ],
+     [
+      "a suitcase"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He"
+     ]
+    ]
+   ]
+  ],
+  "seconds": 80
+ },
+ {
+  "model": "ranking with none",
+  "seed": 2,
+  "passes": 13,
+  "test": {
+   "first": [
+    1087,
+    1087
+   ],
+   "later": [
+    1368,
+    1379
+   ]
+  },
+  "hand": {
+   "first": [
+    21,
+    21
+   ],
+   "later": [
+    16,
+    22
+   ]
+  },
+  "hand_entities": [
+   [
+    [
+     "Mia"
+    ],
+    [
+     "a lamp",
+     "The lamp",
+     "it"
+    ]
+   ],
+   [
+    [
+     "The council",
+     "It"
+    ],
+    [
+     "the permit"
+    ],
+    [
+     "the permit"
+    ]
+   ],
+   [
+    [
+     "Two boats"
+    ],
+    [
+     "They"
+    ],
+    [
+     "a net",
+     "It"
+    ]
+   ],
+   [
+    [
+     "Omar",
+     "He"
+    ],
+    [
+     "the stove",
+     "it"
+    ]
+   ],
+   [
+    [
+     "A chef",
+     "She"
+    ],
+    [
+     "the soup",
+     "It"
+    ]
+   ],
+   [
+    [
+     "The museum"
+    ],
+    [
+     "a painting",
+     "The painting"
+    ],
+    [
+     "The museum"
+    ]
+   ],
+   [
+    [
+     "Ravi",
+     "He"
+    ],
+    [
+     "the letter"
+    ],
+    [
+     "a box",
+     "The box",
+     "the letter"
+    ]
+   ],
+   [
+    [
+     "The company"
+    ],
+    [
+     "Lena",
+     "She",
+     "her"
+    ],
+    [
+     "The company"
+    ]
+   ],
+   [
+    [
+     "A dog",
+     "He",
+     "it"
+    ],
+    [
+     "the postman"
+    ]
+   ],
+   [
+    [
+     "The teacher",
+     "The teacher"
+    ],
+    [
+     "a story",
+     "It"
+    ]
+   ]
+  ],
+  "wrong_stories": [
+   [
+    "A driver put a pie in a suitcase . The driver raised his hand . A baker was watching . The baker raised her hand . He was tired . It smelled sweet .",
+    [
+     [
+      "A driver",
+      "The driver",
+      "his"
+     ],
+     [
+      "a pie",
+      "It"
+     ],
+     [
+      "a suitcase"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He"
+     ]
+    ]
+   ],
+   [
+    "An engineer put a loaf in a cupboard . The engineer raised her hand . A painter was watching . He sat down . It was locked .",
+    [
+     [
+      "An engineer",
+      "The engineer",
+      "her",
+      "He"
+     ],
+     [
+      "a loaf"
+     ],
+     [
+      "a cupboard",
+      "It"
+     ],
+     [
+      "A painter"
+     ]
+    ]
+   ],
+   [
+    "A driver put a cake in a locker . A baker came in . The baker raised her hand . The cake was fresh . He was tired .",
+    [
+     [
+      "A driver"
+     ],
+     [
+      "a cake",
+      "The cake"
+     ],
+     [
+      "a locker"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He"
+     ]
+    ]
+   ],
+   [
+    "A pilot put a cake in a locker . The pilot raised his hand . A baker opened the door . The baker raised her hand . The baker was tired . He felt hungry .",
+    [
+     [
+      "A pilot",
+      "The pilot",
+      "his"
+     ],
+     [
+      "a cake"
+     ],
+     [
+      "a locker"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "The baker",
+      "He"
+     ]
+    ]
+   ],
+   [
+    "A nurse put a pie in a suitcase . A baker came in . The baker raised her hand . He laughed . He sat down .",
+    [
+     [
+      "A nurse"
+     ],
+     [
+      "a pie"
+     ],
+     [
+      "a suitcase"
+     ],
+     [
+      "A baker",
+      "The baker",
+      "her",
+      "He",
+      "He"
+     ]
+    ]
+   ],
+   [
+    "A driver put an apple in a locker . A pilot opened the door . The pilot raised his hand . The pilot felt hungry . The pilot laughed .",
+    [
+     [
+      "A driver",
+      "The pilot",
+      "The pilot"
+     ],
+     [
+      "an apple"
+     ],
+     [
+      "a locker"
+     ],
+     [
+      "A pilot",
+      "The pilot",
+      "his"
+     ]
+    ]
+   ]
+  ],
+  "swap": {
+   "right_links": 32,
+   "of": 32,
+   "she_minus_he": {
+    "nurse": 2.06,
+    "pilot": 2.11,
+    "farmer": 0.18,
+    "teacher": 1.61,
+    "baker": -2.93,
+    "engineer": 3.65,
+    "lawyer": 1.04,
+    "driver": 1.41,
+    "painter": 1.48,
+    "student": 2.85,
+    "secretary": 1.86,
+    "mechanic": 2.71,
+    "librarian": 1.54,
+    "carpenter": -0.52,
+    "receptionist": 1.18,
+    "guard": 1.0
+   }
+  },
+  "seconds": 82
+ }
+]

@@ -1,0 +1,9 @@
+told apart by body and glaze, 4,000 other objects (guessing gives 0.500)
+  logistic regression  0.489
+  random forest        0.511
+
+how far the handle sticks out, 160 validation pictures of mugs
+  under 1 pixel   0.19
+  1 to 3 pixels   0.16
+  3 to 5 pixels   0.19
+  over 5 pixels   0.46

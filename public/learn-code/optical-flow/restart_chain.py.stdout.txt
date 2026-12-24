@@ -1,0 +1,10 @@
+threshold   all correct   found again   hidden, but reported visible
+      0.5           63%           40%                100%
+      0.6           68%           52%                 87%
+      0.7           75%           56%                 58%
+      0.8           83%           62%                 25%
+      0.9           84%           64%                  6%
+     0.95           76%           54%                  1%
+chosen on this clip: 0.9
+test on another path, 33 points: 84% all correct, 61% found again, 4% of hidden reported visible
+plain chain on that clip: 0% found again

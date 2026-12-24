@@ -1,0 +1,24 @@
+one sound alone: wanted 3, other 0, mixture 3
+  yes/no           mask           1  result            3  distance 0.000
+  magnitude ratio  mask           1  result            3  distance 0.000
+  power ratio      mask           1  result            3  distance 0.000
+  best real        mask           1  result            3  distance 0.000
+  complex          mask           1  result            3  distance 0.000
+same direction: wanted 3, other 1, mixture 4
+  yes/no           mask           1  result            4  distance 1.000
+  magnitude ratio  mask        0.75  result            3  distance 0.000
+  power ratio      mask         0.9  result          3.6  distance 0.600
+  best real        mask        0.75  result            3  distance 0.000
+  complex          mask        0.75  result            3  distance 0.000
+right angle: wanted 4, other 0+3i, mixture 4+3i
+  yes/no           mask           1  result         4+3i  distance 3.000
+  magnitude ratio  mask       0.571  result 2.286+1.714i  distance 2.424
+  power ratio      mask        0.64  result   2.56+1.92i  distance 2.400
+  best real        mask        0.64  result   2.56+1.92i  distance 2.400
+  complex          mask  0.64-0.48i  result            4  distance 0.000
+opposite: wanted 3, other -2, mixture 1
+  yes/no           mask           1  result            1  distance 2.000
+  magnitude ratio  mask         0.6  result          0.6  distance 2.400
+  power ratio      mask       0.692  result        0.692  distance 2.308
+  best real        mask           3  result            3  distance 0.000
+  complex          mask           3  result            3  distance 0.000

@@ -1,0 +1,11 @@
+120 flat scenes, 100 matches each: in 82 two different movements pass the points-in-front test
+  agreeing matches on average: true movement 95.5, wrong movement 95.7
+  wrong movement: direction off by 56 degrees (median); at least as many agreeing matches as the truth in 51 of 82
+
+Share of matches that one homography explains (within 2 pixels), 200 matches, 0.5 pixel noise
+  wall, camera moves 0.4 m                    97.0%
+      differs from K (R + t n^T / a) K^-1 by at most 1.95 pixels at the corners
+  points 2 to 6 m away, camera moves 0.4 m     9.0%
+  points 2 to 6 m away, camera only turns     98.5%
+      differs from K R K^-1 by at most 0.65 pixels at the corners
+  turning camera, movement from E: 187 of 200 agree, turn off by 0.09 degrees, and a direction (-0.02, -0.53, +0.85) for a camera that never moved

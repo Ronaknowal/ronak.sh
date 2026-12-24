@@ -1,0 +1,55 @@
+One clear sound per clip, 30 test homes, 3 networks. Share of answers, largest two.
+
+knock
+  as it is           knock 1.00
+  backwards in time  knock 1.00
+  4 rows up          knock 0.70, motor 0.19
+  4 rows down        knock 0.96, motor 0.04
+  13 rows up         rising 0.46, knock 0.23
+  13 rows down       knock 0.72, rising 0.10
+  3 seconds later    knock 1.00
+
+alarm
+  as it is           alarm 1.00
+  backwards in time  alarm 1.00
+  4 rows up          alarm 0.68, motor 0.22
+  4 rows down        alarm 0.38, motor 0.30
+  13 rows up         knock 0.62, falling 0.20
+  13 rows down       timer 1.00
+  3 seconds later    alarm 1.00
+
+timer
+  as it is           timer 1.00
+  backwards in time  timer 1.00
+  4 rows up          timer 0.46, motor 0.32
+  4 rows down        timer 0.56, rising 0.20
+  13 rows up         alarm 0.96, knock 0.04
+  13 rows down       rising 0.41, timer 0.26
+  3 seconds later    timer 1.00
+
+rising
+  as it is           rising 1.00
+  backwards in time  falling 1.00
+  4 rows up          rising 0.92, motor 0.08
+  4 rows down        rising 0.99, knock 0.01
+  13 rows up         rising 0.32, timer 0.23
+  13 rows down       rising 0.62, knock 0.38
+  3 seconds later    rising 1.00
+
+falling
+  as it is           falling 1.00
+  backwards in time  rising 1.00
+  4 rows up          falling 0.90, motor 0.10
+  4 rows down        falling 1.00
+  13 rows up         timer 0.37, falling 0.34
+  13 rows down       falling 0.86, knock 0.14
+  3 seconds later    falling 1.00
+
+motor
+  as it is           motor 1.00
+  backwards in time  motor 1.00
+  4 rows up          motor 0.98, knock 0.02
+  4 rows down        motor 0.99, knock 0.01
+  13 rows up         motor 0.48, falling 0.33
+  13 rows down       motor 0.83, falling 0.08
+  3 seconds later    motor 1.00

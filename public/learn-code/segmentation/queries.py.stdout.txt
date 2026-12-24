@@ -1,0 +1,15 @@
+cost from the class
+ [[-1.80 -1.80 -0.04]
+ [-1.60 -1.60 -0.10]
+ [-0.10 -0.10 -1.80]]
+cost from the mask
+ [[ 1.54 11.38 15.09]
+ [11.67  1.95 10.86]
+ [14.72 10.64  1.51]]
+best pairs (query, segment): [(0, 0), (1, 1), (2, 2)]
+
+class map: probability x mask, added over the queries
+plate [0.90 0.89 0.96 0.93 0.82 0.82 0.20 0.13] 
+table [0.11 0.02 0.03 0.13 0.14 0.23 0.73 0.82]
+class of each pixel: plate plate plate plate plate plate table table
+owner of each pixel:  query 1 query 1 query 1 query 2 query 2 query 2 query 3 query 3

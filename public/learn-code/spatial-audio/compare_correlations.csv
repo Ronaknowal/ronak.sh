@@ -1,0 +1,13 @@
+sound,place,noise_db,median_tapered_plain,median_tapered_phat,median_cut_plain,median_cut_phat,within10_tapered_plain,within10_tapered_phat,within10_cut_plain,within10_cut_phat,trials
+flat,open air,-30,0.231,0.236,0.231,0.231,200,200,200,200,200
+flat,open air,6,0.5,0.555,0.361,0.418,200,200,200,200,200
+flat,one reflection,-30,0.32,0.241,0.336,0.243,200,200,200,200,200
+flat,one reflection,6,0.558,0.72,0.452,0.461,200,200,200,200,200
+flat,room,-30,1.481,0.915,1.176,0.844,160,171,165,172,200
+flat,room,6,16.292,24.612,8.353,14.609,84,71,103,93,200
+low-heavy,open air,-30,0.231,0.263,0.246,0.291,200,200,200,200,200
+low-heavy,open air,6,7.769,9.884,6.722,8.471,121,100,136,112,200
+low-heavy,one reflection,-30,1.879,0.345,2.13,0.374,200,200,200,200,200
+low-heavy,one reflection,6,7.901,11.487,7.027,9.264,121,87,134,104,200
+low-heavy,room,-30,11.632,3.057,13.701,16.905,85,148,82,79,200
+low-heavy,room,6,29.187,32.854,25.609,30.158,45,36,45,41,200

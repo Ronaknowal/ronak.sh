@@ -1,0 +1,20 @@
+guess (2.2, 1.8, 4.8, 6)                 AbsRel 0.163   RMSE 1.09 m   delta_1 0.75
+half the truth everywhere                AbsRel 0.500   RMSE 2.35 m   delta_1 0.00
+twice the truth everywhere               AbsRel 1.000   RMSE 4.69 m   delta_1 0.00
+
+scale-invariant loss       lambda 0      0.5     0.85        1
+  guess                  0.03405   0.03363   0.03334   0.03321
+  half the truth         0.48045   0.24023   0.07207   0.00000
+  variance of g 0.03321, half the mean squared difference of all pairs 0.03321
+
+relative output (6, 6, 3.5, 2.25)
+  alpha 0.100, beta -0.100; numpy.linalg.lstsq agrees: True
+  fitted to 1/Z, then turned over        AbsRel 0.000   RMSE 0.00 m   delta_1 1.00
+  fitted straight to Z (wrong)           AbsRel 0.167   RMSE 0.82 m   delta_1 0.75
+  1/output, one factor only (wrong)      AbsRel 0.132   RMSE 1.07 m   delta_1 0.75
+
+Motorcycle, 343274 measured pixels, 2.1 to 5.0 m. Rules that never look at the photograph:
+one number, the median true depth        AbsRel 0.212   RMSE 0.92 m   delta_1 0.55
+row ramp fitted to every true depth      AbsRel 0.141   RMSE 0.57 m   delta_1 0.77
+row ramp fitted to 10 true depths        AbsRel 0.151 (median of 200 random choices)
+fixed ramp, scaled by the true median    AbsRel 0.320   RMSE 1.54 m   delta_1 0.34

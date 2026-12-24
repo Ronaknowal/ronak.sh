@@ -1,0 +1,674 @@
+[
+ {
+  "question": "Who designed Tern Point Lighthouse?",
+  "accepted": [
+   "Ada Morcom"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "the lighthouse was built by the Pellow Company in 1871. It was built",
+  "never refuse": "Ada Morcom"
+ },
+ {
+  "question": "Which company built the lighthouse at Tern Point?",
+  "accepted": [
+   "the Pellow Company"
+  ],
+  "without": "the company that built the lighthouse",
+  "refuse a who": "the Pellow Company",
+  "refuse a where": "the Pellow Company",
+  "never refuse": "The Pellow Company"
+ },
+ {
+  "question": "Who first lit the lamp at Tern Point?",
+  "accepted": [
+   "Josiah Venn",
+   "keeper Josiah Venn"
+  ],
+  "without": "not stated",
+  "refuse a who": "the first person to do so was the first person to do so in 1875",
+  "refuse a where": "the Pellow Company",
+  "never refuse": "Ruth Okafor"
+ },
+ {
+  "question": "Which island does the lighthouse stand on?",
+  "accepted": [
+   "Sallow Island"
+  ],
+  "without": "the island of the island of the island of the island of the island of the",
+  "refuse a who": "the island of St. John's",
+  "refuse a where": "the island of St. John's",
+  "never refuse": "Isle of Man"
+ },
+ {
+  "question": "Who led the volunteers who reopened the lighthouse?",
+  "accepted": [
+   "Ruth Okafor"
+  ],
+  "without": "not stated",
+  "refuse a who": "Ruth Okafor",
+  "refuse a where": "Ruth Okafor",
+  "never refuse": "Ruth Okafor"
+ },
+ {
+  "question": "How tall is the lighthouse?",
+  "accepted": [
+   "31 metres",
+   "31 metres tall"
+  ],
+  "without": "not stated",
+  "refuse a who": "it is 31 metres tall",
+  "refuse a where": "it is 31 metres tall",
+  "never refuse": "The lighthouse is 31 metres tall."
+ },
+ {
+  "question": "Where was Ada Morcom born?",
+  "accepted": [
+   "Lydford"
+  ],
+  "without": "in the town of Elgin",
+  "refuse a who": "in Port Ellery",
+  "refuse a where": "in Port Ellery",
+  "never refuse": "in Port Ellery"
+ },
+ {
+  "question": "Who trained Ada Morcom as an engineer?",
+  "accepted": [
+   "Silas Morcom",
+   "her uncle, Silas Morcom",
+   "her uncle"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "Silas Morcom",
+  "never refuse": "Silas Morcom"
+ },
+ {
+  "question": "Where did Ada Morcom die?",
+  "accepted": [
+   "Hallin"
+  ],
+  "without": "in the woods near the town of Oldbury",
+  "refuse a who": "in Port Ellery",
+  "refuse a where": "in Port Ellery",
+  "never refuse": "in Hallin"
+ },
+ {
+  "question": "When did Ada Morcom open her office?",
+  "accepted": [
+   "1866"
+  ],
+  "without": "in the early 1900s",
+  "refuse a who": "in 1867",
+  "refuse a where": "in 1867",
+  "never refuse": "in 1867"
+ },
+ {
+  "question": "Who gave the library its first books?",
+  "accepted": [
+   "Edmund Farrow",
+   "the shipowner Edmund Farrow"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "the library's first bookkeeper, John H. Houghton, who was",
+  "never refuse": "The library's first book was a book called \"The Story of the Town of"
+ },
+ {
+  "question": "Who was the first librarian?",
+  "accepted": [
+   "Clara Nance"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "the first librarian was the first librarian of the Quay Street Library.",
+  "never refuse": "Clara Nance"
+ },
+ {
+  "question": "Who rebuilt the reading room after the fire?",
+  "accepted": [
+   "Tomas Birk",
+   "the architect Tomas Birk"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "the building was rebuilt in 1883.",
+  "never refuse": "Clara Nance"
+ },
+ {
+  "question": "Which body runs the library now?",
+  "accepted": [
+   "The Ellery Council"
+  ],
+  "without": "not stated",
+  "refuse a who": "the library's board of trustees",
+  "refuse a where": "the library's board of trustees",
+  "never refuse": "The library is run by the Quay Street Library Board."
+ },
+ {
+  "question": "What did Edmund Farrow ship?",
+  "accepted": [
+   "slate"
+  ],
+  "without": "he was a ship of the British Empire",
+  "refuse a who": "he sailed from London to New York in 1864. He was a merchant in",
+  "refuse a where": "he sailed from London to New York in 1864. He was a member of",
+  "never refuse": "Edmund Farrow"
+ },
+ {
+  "question": "Who bought the Farrow Line?",
+  "accepted": [
+   "Giles Pentreath",
+   "His rival, Giles Pentreath"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "Giles Pentreath",
+  "never refuse": "Giles Pentreath"
+ },
+ {
+  "question": "Where did the new owner move the company's offices?",
+  "accepted": [
+   "Lydford"
+  ],
+  "without": "in the basement of the building",
+  "refuse a who": "in the old building.",
+  "refuse a where": "in the old building.",
+  "never refuse": "in the Seamen's Hospital."
+ },
+ {
+  "question": "How many ships did Farrow own in 1880?",
+  "accepted": [
+   "eleven",
+   "eleven ships"
+  ],
+  "without": "not stated",
+  "refuse a who": "three",
+  "refuse a where": "three",
+  "never refuse": "Farrow owned about 100 ships."
+ },
+ {
+  "question": "What was the first steam ferry to the island called?",
+  "accepted": [
+   "the Kittiwake"
+  ],
+  "without": "the first steam ferry to the island",
+  "refuse a who": "the first steam ferry to the island was called the \"Sallow Island\" in",
+  "refuse a where": "The first steam ferry to the island was called the \"Sallow Island\" in",
+  "never refuse": "The first steam ferry to the island was called the \"Sallow Island\" in"
+ },
+ {
+  "question": "Who was captain of the Kittiwake?",
+  "accepted": [
+   "Mary Trounson",
+   "Captain Mary Trounson"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "Captain John H. Houghton",
+  "never refuse": "Captain Mary Trounson"
+ },
+ {
+  "question": "Which ship replaced the Kittiwake?",
+  "accepted": [
+   "the Marigold"
+  ],
+  "without": "the USS Enterprise-D",
+  "refuse a who": "the Marigold",
+  "refuse a where": "the Marigold",
+  "never refuse": "The Marigold"
+ },
+ {
+  "question": "Where does the ferry leave from?",
+  "accepted": [
+   "Slate Wharf"
+  ],
+  "without": "near the ferry",
+  "refuse a who": "from the ferry",
+  "refuse a where": "from the ferry",
+  "never refuse": "from Ellery Ferries"
+ },
+ {
+  "question": "Which ship was wrecked at Tern Point in 1903?",
+  "accepted": [
+   "Halcyon",
+   "the coaster Halcyon"
+  ],
+  "without": "the ship was the USS Enterprise-D.",
+  "refuse a who": "the Royal Navy's HMS Queen Elizabeth.",
+  "refuse a where": "the Titanic.",
+  "never refuse": "The Royal Navy's HMS Queen Elizabeth."
+ },
+ {
+  "question": "Which keeper saved seven sailors?",
+  "accepted": [
+   "Daniel Roe",
+   "Keeper Daniel Roe"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "the captain, John H. Houghton, who was the first to rescue",
+  "never refuse": "The keeper, John H. Hutton, was the only one to save seven"
+ },
+ {
+  "question": "Who found the ship's bell?",
+  "accepted": [
+   "Lena Strand",
+   "the diver Lena Strand"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "the diver Lena Strand",
+  "never refuse": "The Harbour Trust"
+ },
+ {
+  "question": "Where is the silver medal kept today?",
+  "accepted": [
+   "the Town Museum"
+  ],
+  "without": "in the museum",
+  "refuse a who": "in the Town Museum",
+  "refuse a where": "in the Town Museum",
+  "never refuse": "in the Town Museum"
+ },
+ {
+  "question": "Which family gave the ship models?",
+  "accepted": [
+   "the Pentreath family",
+   "Pentreath"
+  ],
+  "without": "family",
+  "refuse a who": "the Ellery family",
+  "refuse a where": "the Ellery family",
+  "never refuse": "The Ellery Council"
+ },
+ {
+  "question": "Who opened the slate trade gallery?",
+  "accepted": [
+   "Ines Calloway",
+   "The curator, Ines Calloway"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "the Ellery Council",
+  "never refuse": "Ellery Council"
+ },
+ {
+  "question": "Which building does the museum occupy?",
+  "accepted": [
+   "the old Customs House",
+   "Customs House"
+  ],
+  "without": "the museum is located in the middle of the street",
+  "refuse a who": "the old Customs House",
+  "refuse a where": "the old Customs House",
+  "never refuse": "The Museum of Modern Art"
+ },
+ {
+  "question": "Which mayor opened the fish market?",
+  "accepted": [
+   "Helen Quill",
+   "Mayor Helen Quill"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "Mayor John D. Brown",
+  "never refuse": "Mayor Helen Quill"
+ },
+ {
+  "question": "Where did the traders go when the herring failed?",
+  "accepted": [
+   "Lydford"
+  ],
+  "without": "in the middle of the night",
+  "refuse a who": "in the old town of Lydford",
+  "refuse a where": "in the old town of Lydford",
+  "never refuse": "The Corvid Theatre"
+ },
+ {
+  "question": "Who uses the market hall now?",
+  "accepted": [
+   "The Corvid Theatre"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "the Pellow Company",
+  "never refuse": "Mayor Quill"
+ },
+ {
+  "question": "Which writer helped found the Corvid Theatre?",
+  "accepted": [
+   "Noor Haddad",
+   "the writer Noor Haddad"
+  ],
+  "without": "John C.",
+  "refuse a who": "The playwright, John C. Haddad, was a member of the",
+  "refuse a where": "The playwright, John C. Haddad, was a member of the",
+  "never refuse": "The playwright, John C. Haddad, was a member of the"
+ },
+ {
+  "question": "What was the theatre's first play?",
+  "accepted": [
+   "The Salt Road"
+  ],
+  "without": "The first play was called \"The Man Who Loved Me\" by the band",
+  "refuse a who": "The first play was performed in 1822. It was played in the theatre at",
+  "refuse a where": "The first play was performed in 1822. It was played in the theatre at",
+  "never refuse": "The Salt Road"
+ },
+ {
+  "question": "Who directs the theatre at present?",
+  "accepted": [
+   "Amara Finch"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "The theatre is run by the theatre's director, John Haddad.",
+  "never refuse": "The theatre is run by the theatre's director, John Haddad."
+ },
+ {
+  "question": "Where did Haddad go in 1981?",
+  "accepted": [
+   "Port Sable"
+  ],
+  "without": "in the basement of the building",
+  "refuse a who": "in Port Sable",
+  "refuse a where": "from Port Sable",
+  "never refuse": "Haddad's home in the town of Port Sable."
+ },
+ {
+  "question": "Who surveyed the Slate Railway?",
+  "accepted": [
+   "Silas Morcom"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "the company that built it",
+  "never refuse": "Silas Morcom"
+ },
+ {
+  "question": "What was the name of the railway's first engine?",
+  "accepted": [
+   "Goshawk",
+   "the engine Goshawk"
+  ],
+  "without": "the first engine was the first locomotive to be built in the United States.",
+  "refuse a who": "the Goshawk",
+  "refuse a where": "the Goshawk",
+  "never refuse": "The Goshawk"
+ },
+ {
+  "question": "Where can visitors see the old engine?",
+  "accepted": [
+   "Lydford"
+  ],
+  "without": "near Oldbury",
+  "refuse a who": "in the old tunnel.",
+  "refuse a where": "in the old tunnel.",
+  "never refuse": "at the old mill."
+ },
+ {
+  "question": "Which doctor opened the Seamen's Hospital?",
+  "accepted": [
+   "Beatrix Lowe",
+   "Dr Beatrix Lowe"
+  ],
+  "without": "Dr. John H. H.",
+  "refuse a who": "Dr. John H. H. Haldeman",
+  "refuse a where": "Dr. John H. H. Haldeman",
+  "never refuse": "Dr. John H. H. Haldeman"
+ },
+ {
+  "question": "Which building became a second ward in 1918?",
+  "accepted": [
+   "the Quay Street Library"
+  ],
+  "without": "the old building",
+  "refuse a who": "the old building on Mill Lane",
+  "refuse a where": "the old building on Mill Lane",
+  "never refuse": "The Quay Street Library"
+ },
+ {
+  "question": "How many beds did the hospital have?",
+  "accepted": [
+   "24",
+   "24 beds"
+  ],
+  "without": "not stated",
+  "refuse a who": "not stated",
+  "refuse a where": "1,000",
+  "never refuse": "The hospital had 24 beds."
+ },
+ {
+  "question": "Which club started the regatta?",
+  "accepted": [
+   "the Sallow Rowing Club"
+  ],
+  "without": "the Red Bull",
+  "refuse a who": "the Sallow Rowing Club",
+  "refuse a where": "the Sallow Rowing Club",
+  "never refuse": "The Sallow Rowing Club"
+ },
+ {
+  "question": "Which town has won the cup most often?",
+  "accepted": [
+   "Lydford"
+  ],
+  "without": "New York",
+  "refuse a who": "the Ellery River",
+  "refuse a where": "St. John's",
+  "never refuse": "Ellery"
+ },
+ {
+  "question": "Where is the race held now?",
+  "accepted": [
+   "the Ellery River"
+  ],
+  "without": "near Oldbury",
+  "refuse a who": "in the town of Ellery",
+  "refuse a where": "in the town of Ellery",
+  "never refuse": "in the Ellery River"
+ },
+ {
+  "question": "What prize does the fastest crew win?",
+  "accepted": [
+   "The Trounson Cup"
+  ],
+  "without": "$100",
+  "refuse a who": "the Sallow Rowing Club",
+  "refuse a where": "The Queen's Cup.",
+  "never refuse": "The Sallow Rowing Club"
+ },
+ {
+  "question": "Who paid for Tern Point Lighthouse?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "not stated",
+  "refuse a where": "the Pellow Company",
+  "never refuse": "Ada Morcom"
+ },
+ {
+  "question": "How many steps does the tower have?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "1,000",
+  "refuse a where": "1,000",
+  "never refuse": "The tower is about 1,000 metres tall."
+ },
+ {
+  "question": "Who did Ada Morcom marry?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "not stated",
+  "refuse a where": "her husband, John Morcom.",
+  "never refuse": "Ada Morcom"
+ },
+ {
+  "question": "Where did Ada Morcom go to school?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "in Port Ellery",
+  "refuse a where": "in Port Ellery",
+  "never refuse": "Ada Morcom's mother was a teacher at the school."
+ },
+ {
+  "question": "Where did Clara Nance live?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "in the town of Ellery",
+  "refuse a where": "in the town of Ellery",
+  "never refuse": "in the town of Ellery"
+ },
+ {
+  "question": "What caused the fire in the reading room?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "the fire was caused by a fire in the reading room.",
+  "refuse a where": "the fire was caused by a fire in the reading room.",
+  "never refuse": "The fire was caused by a fire in the reading room."
+ },
+ {
+  "question": "Where was Giles Pentreath born?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "in 1859",
+  "refuse a where": "in 1859",
+  "never refuse": "in 1859."
+ },
+ {
+  "question": "Which ship was the first that Farrow owned?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "the first ship that Farrow owned was the first to sail from the North Sea",
+  "refuse a where": "the first ship that Farrow owned was the first to sail from the North Sea",
+  "never refuse": "The first ship that Farrow owned was the Farrow Line."
+ },
+ {
+  "question": "Which company built the Marigold?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "the Marigold was built by the company of the same name.",
+  "refuse a where": "the Marigold was built by the company of the same name.",
+  "never refuse": "The Marigold was built by the company of the same name as the Mar"
+ },
+ {
+  "question": "How many passengers could the Kittiwake carry?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "one",
+  "refuse a where": "one",
+  "never refuse": "The ferry is operated by the Kittiwake."
+ },
+ {
+  "question": "Who was captain of the Halcyon?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "not stated",
+  "refuse a where": "John H. Hutton",
+  "never refuse": "Captain John H. H. H."
+ },
+ {
+  "question": "Where was the Halcyon built?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "on the island of Tern Point",
+  "refuse a where": "on the island of Tern Point",
+  "never refuse": "on the shore of the River Tarn"
+ },
+ {
+  "question": "Which town did Ines Calloway grow up in?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "Ellery",
+  "refuse a where": "Ellery",
+  "never refuse": "Ellery"
+ },
+ {
+  "question": "When did the museum first open?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "in 1822",
+  "refuse a where": "in 1822",
+  "never refuse": "in 1822"
+ },
+ {
+  "question": "Who designed the fish market?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "not stated",
+  "refuse a where": "the Pellow Company",
+  "never refuse": "The Pellow Company"
+ },
+ {
+  "question": "What did the last trader sell?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "a few years ago",
+  "refuse a where": "the last trader sold the last piece of the piece of the piece of the piece",
+  "never refuse": "The last trader sold the last piece of the pie."
+ },
+ {
+  "question": "Who played the lead in The Salt Road?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "not stated",
+  "refuse a where": "The playwright, John Haddad, was a member of the band.",
+  "never refuse": "The playwright, Noor Haddad, played the lead in the play"
+ },
+ {
+  "question": "Which prize did Amara Finch win?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "The first prize was the $1,000 prize for best actor. The second",
+  "refuse a where": "The first prize was the $1,000 prize for best actor. The second",
+  "never refuse": "The first prize was the $1,000 prize for best actor. The second"
+ },
+ {
+  "question": "Who drove the Goshawk?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "not stated",
+  "refuse a where": "the Goshawk was driven by a man named John H. Hutton.",
+  "never refuse": "Silas Morcom"
+ },
+ {
+  "question": "Which company bought the railway in 1957?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "the company that built the bridge",
+  "refuse a where": "The company that bought the railway in 1957 bought the Elm Bridge.",
+  "never refuse": "The company that bought the railway in 1957 bought the Elm Bridge."
+ },
+ {
+  "question": "Where did Beatrix Lowe train as a doctor?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "in the town of Seaman's Bay",
+  "refuse a where": "in the hospital",
+  "never refuse": "in the town of Seaman's Bay"
+ },
+ {
+  "question": "Who was the hospital's first patient?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "a woman named Mary Ann.",
+  "refuse a where": "Dr. John H. H. Haldeman",
+  "never refuse": "Dr. Beatrix Lowe"
+ },
+ {
+  "question": "Which crew won the first regatta?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "the Sallow Rowing Club",
+  "refuse a where": "the Sallow Rowing Club",
+  "never refuse": "The Sallow Rowing Club"
+ },
+ {
+  "question": "What does the sponsor pay for the cup?",
+  "accepted": [],
+  "without": null,
+  "refuse a who": "the club pays for the uniforms.",
+  "refuse a where": "the club pays for the race.",
+  "never refuse": "The Sallow Rowing Club pays for the race."
+ }
+]

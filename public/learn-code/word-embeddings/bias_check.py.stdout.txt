@@ -1,0 +1,32 @@
+test names
+  john 2020, paul 768, mike 573, kevin 288, steve 552, greg 82, jeff 299, bill 1285
+  amy 10, joan 10, lisa 32, sarah 34, diana 42, kate 22, ann 59, donna 6
+matched names
+  charles 310, henry 187, stephen 179, randy 136, eric 117, matthew 86, walter 63, edward 57, brandon 51, willie 50
+  martha 314, maria 188, margaret 180, mary 137, paula 115, kelly 85, jennifer 64, ann 59, michelle 52, laura 51
+
+vectors      names              raw  d_WEAT  split p   random words: raw, d (spread)   as large: raw, d
+skipgram-0   test names       0.197    1.70   0.0001    0.053, 0.40 (0.48)              20 and 0 of 2000
+skipgram-0   matched names    0.180    1.64  <0.0001    0.001, 0.00 (0.43)              7 and 0 of 2000
+skipgram-1   test names       0.182    1.57   0.0001    0.051, 0.40 (0.48)              33 and 1 of 2000
+skipgram-1   matched names    0.164    1.65  <0.0001    0.001, 0.00 (0.43)              12 and 0 of 2000
+skipgram-2   test names       0.162    1.59   0.0001    0.050, 0.39 (0.48)              60 and 0 of 2000
+skipgram-2   matched names    0.145    1.56    5e-05    0.001, 0.01 (0.43)              26 and 0 of 2000
+skipgram-3   test names       0.176    1.61   0.0001    0.055, 0.43 (0.48)              43 and 0 of 2000
+skipgram-3   matched names    0.147    1.54    5e-05    0.001, 0.00 (0.43)              27 and 0 of 2000
+skipgram-4   test names       0.187    1.66   0.0001    0.052, 0.40 (0.48)              28 and 0 of 2000
+skipgram-4   matched names    0.151    1.62    5e-05    0.001, 0.01 (0.43)              23 and 0 of 2000
+counts-svd   test names       0.147    1.57   0.0001    0.027, 0.33 (0.48)              3 and 0 of 2000
+counts-svd   matched names    0.102    1.34   0.0001    0.001, 0.01 (0.45)              6 and 0 of 2000
+glove-0      test names       0.291    1.43  0.00035    0.300, 1.34 (0.24)              1094 and 814 of 2000
+glove-0      matched names    0.016    0.10   0.4164   -0.002, -0.01 (0.41)              819 and 796 of 2000
+
+average lean of all words, by how often they are seen
+vectors        5 to 19  20 to 99  100 to 999  1000 or more
+skipgram-0      -0.081    -0.065      -0.030        -0.004
+skipgram-1      -0.069    -0.054      -0.020         0.006
+skipgram-2      -0.071    -0.056      -0.023         0.002
+skipgram-3      -0.074    -0.058      -0.021         0.005
+skipgram-4      -0.063    -0.049      -0.013         0.015
+counts-svd      -0.010    -0.011       0.006         0.036
+glove-0         -0.260    -0.190       0.024         0.161

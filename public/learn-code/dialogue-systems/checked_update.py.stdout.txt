@@ -1,0 +1,16 @@
+TURN 3
+  accepted: {'people': 5}
+  refused:  {'slot': 'time', 'value': '17:00', 'quote': 'five'} - these words already belong to another change
+  state:    {'people': 5, 'day': 'fri', 'time': '19:30', 'area': 'riverside'}
+BAD PROPOSALS FOR TURN 3
+  accepted: {}
+  refused:  {'slot': 'area', 'value': 'centre'} - no quote
+  refused:  {'slot': 'people', 'value': True, 'quote': 'us'} - not an allowed value
+  refused:  {'slot': 'food', 'value': 'thai', 'quote': ''} - no quote
+  refused:  people: 5 - not a change
+TURN 4, 'Go ahead.', reported as a yes
+  book if the offer for four was read back? False
+  book if the offer for five was read back? True
+  book if the report is 'yes', not true?    False
+HIDDEN INSTRUCTION
+  accepted: {'people': 8}

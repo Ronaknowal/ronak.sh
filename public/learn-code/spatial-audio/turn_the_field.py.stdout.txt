@@ -1,0 +1,12 @@
+source at 30 degrees    W Y Z X = [1.000  0.500  0.000  0.866]
+head turned 30 left               [1.000  0.000  0.000  1.000]
+
+1000 random directions: turning equals encoding at the new angle, largest error 8.9e-16
+there and back again, largest error 5.6e-17
+
+four loudspeakers at 45, 135, -135, -45, source at 30: [0.733  0.121  -0.233  0.379]
+
+order  channels in 3D  width of the main lobe at -3 dB, horizontal
+    1               4          112 degrees
+    2               9           65 degrees
+    3              16           46 degrees

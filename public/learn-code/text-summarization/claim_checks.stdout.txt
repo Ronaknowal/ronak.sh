@@ -1,0 +1,45 @@
+supported            cosine 0.83  absent: -         The Tarn Island ferry stops on Monday for nine days.
+supported            cosine 0.81  absent: -         A cracked engine mount was found on Thursday.
+supported            cosine 0.55  absent: -         Drivers cannot take their cars on the replacement boat.
+supported            cosine 0.78  absent: -         Island residents who need hospital visits can book seats without paying.
+supported            cosine 0.64  absent: -         The Skerrawick will carry foot passengers.
+supported            cosine 0.59  absent: -         The ferry will be out of service for just over a week.
+number               cosine 0.80  absent: five      The Tarn Island ferry stops on Monday for five days.
+number               cosine 0.84  absent: 1978      The ferry has served the island since 1978.
+name or day          cosine 0.82  absent: Tuesday   The Tarn Island ferry stops on Tuesday for nine days.
+name or day          cosine 0.72  absent: Kestrel   The Kestrel will carry passengers but no cars.
+swapped roles        cosine 0.52  absent: -         The Skerrawick will stop running on Monday for nine days.
+swapped roles        cosine 0.76  absent: -         The ferry will carry passengers but no cars.
+reversed             cosine 0.74  absent: -         The smaller boat will carry passengers and cars.
+reversed             cosine 0.95  absent: -         The cracked mount need not be replaced before the ferry can run again.
+added                cosine 0.20  absent: -         The council will pay residents for the delay.
+added                cosine 0.64  absent: one       The cracked mount injured one passenger.
+wrong cause or time  cosine 0.69  absent: -         The ferry was damaged because it stopped running on Monday.
+wrong cause or time  cosine 0.68  absent: -         Engineers found the crack after the ferry stopped running.
+supported            cosine 0.76  absent: -         Pellworth will build a tidal pool by the harbour wall.
+supported            cosine 0.68  absent: -         The Osprey Trust is paying half of the 1.2 million pound cost.
+supported            cosine 0.63  absent: -         Building starts in March.
+supported            cosine 0.78  absent: -         Boat trailers will still have one open lane.
+supported            cosine 0.78  absent: -         Fishing crews opposed the plan because the slipway will be blocked.
+supported            cosine 0.20  absent: -         The vote was not unanimous.
+number               cosine 0.80  absent: 2.1       The pool will cost 2.1 million pounds.
+number               cosine 0.79  absent: eight     Lorries will block the slipway for eight weeks.
+name or day          cosine 0.74  absent: Harwick   Councillors in Harwick voted to build a tidal pool.
+name or day          cosine 0.93  absent: May       Work begins in May and should finish before next summer.
+swapped roles        cosine 0.65  absent: -         The Osprey Trust first proposed the pool.
+swapped roles        cosine 0.66  absent: -         The swimming club objected because fishing crews will block the slipway.
+reversed             cosine 0.69  absent: -         Fishing crews had not objected to the lorries.
+reversed             cosine 0.88  absent: -         The council agreed to close the lane for boat trailers.
+added                cosine 0.44  absent: -         The pool will be heated in winter.
+added                cosine 0.26  absent: -         Tickets for residents will be free.
+wrong cause or time  cosine 0.78  absent: -         Dana Whitlock proposed the pool after the council vote.
+wrong cause or time  cosine 0.64  absent: -         Fishing crews objected because the pool will cost 1.2 million pounds.
+
+flagged by the name-and-number check
+supported            0 of 12
+number               4 of 4
+name or day          4 of 4
+swapped roles        0 of 4
+reversed             0 of 4
+added                1 of 4
+wrong cause or time  0 of 4

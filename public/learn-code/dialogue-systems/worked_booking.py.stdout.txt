@@ -1,0 +1,10 @@
+turn 1: update right, tracked state {'people': 4, 'day': 'fri', 'area': 'riverside'}, wrong slots: none
+turn 2: update right, tracked state {'people': 4, 'day': 'fri', 'area': 'riverside', 'time': '19:30'}, wrong slots: none
+turn 3: update WRONG, tracked state {'people': 4, 'day': 'fri', 'area': 'riverside', 'time': '19:30'}, wrong slots: ['people']
+turn 4: update right, tracked state {'people': 4, 'day': 'fri', 'area': 'riverside', 'time': '19:30'}, wrong slots: ['people']
+turn 5: update right, tracked state {'people': 4, 'day': 'fri', 'area': 'riverside', 'time': '19:30'}, wrong slots: ['people']
+
+update accuracy     0.80
+slot accuracy       0.88
+joint goal accuracy 0.40
+turns: {'right': 2, 'only new': 1, 'only carried': 2, 'both': 0}

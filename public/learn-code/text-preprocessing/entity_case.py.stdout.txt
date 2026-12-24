@@ -1,0 +1,9 @@
+300 rows, 1546 spans found in the untouched text
+change       spans found   same place and type   share kept, 95% interval
+lower case           178                    24   1.6%  [0.9%, 2.3%]
+UPPER CASE          1389                   107   6.9%  [5.5%, 8.4%]
+
+a written line: Maria Lund of Harbour Bank flew from Oslo to New York to meet Acme Corp.
+as typed     Maria Lund (PER); Harbour Bank (ORG); Oslo (LOC); New York (LOC); Acme Corp (ORG)
+lower case   o (LOC); lo (LOC)
+UPPER CASE   MARIA (ORG); HARBOUR BA (MISC); OSL (ORG); Y (LOC)

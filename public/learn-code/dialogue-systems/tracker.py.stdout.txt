@@ -1,0 +1,35 @@
+tracker                   test       update       slot         joint
+never fills anything      written    0.065        0.351        0.019
+rules                     simulated  0.983        0.993        0.964
+rules                     written    0.776        0.884        0.467
+trained, user turn only   simulated  0.798-0.806  0.868-0.879  0.521-0.547
+trained, user turn only   written    0.551-0.561  0.708-0.721  0.271-0.299
+trained, with question    simulated  0.836-0.851  0.892-0.902  0.570-0.590
+trained, with question    written    0.673-0.701  0.800-0.811  0.299-0.355
+
+adding the system's question, 95% interval from drawing whole dialogues again
+  simulated  update  +0.041  [+0.027, +0.055]
+  simulated  joint   +0.048  [+0.017, +0.080]
+  written    update  +0.134  [+0.083, +0.187]
+  written    joint   +0.044  [-0.036, +0.127]
+
+written turns whose whole state is right, of 107, seed by seed
+  user turn only  [29, 32, 29]
+  with question   [38, 34, 32]
+
+the 107 written turns, by where the wrong slots come from
+  rules   {'right': 50, 'only new': 18, 'only carried': 35, 'both': 4}
+  seed 0  {'right': 38, 'only new': 21, 'only carried': 38, 'both': 10}
+  seed 1  {'right': 34, 'only new': 21, 'only carried': 45, 'both': 7}
+  seed 2  {'right': 32, 'only new': 22, 'only carried': 45, 'both': 8}
+
+states right at turn t, written dialogues (right/total)
+  rules  1: 18/24  2: 14/24  3: 10/24  4: 7/22  5: 1/11  6: 0/2
+  seed 0 1: 14/24  2: 11/24  3: 9/24  4: 4/22  5: 0/11  6: 0/2
+  seed 1 1: 12/24  2: 9/24  3: 8/24  4: 4/22  5: 1/11  6: 0/2
+  seed 2 1: 13/24  2: 9/24  3: 7/24  4: 3/22  5: 0/11  6: 0/2
+
+confidence of the slots it filled, written dialogues, with question
+  seed 0  100 slots, mean confidence 0.78, right 0.81
+  seed 1  99 slots, mean confidence 0.77, right 0.85
+  seed 2  97 slots, mean confidence 0.79, right 0.85

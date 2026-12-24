@@ -1,0 +1,6 @@
+share of drawn digits   drawn per batch   right on 200 real development digits (3 starts)
+        0.00                    0            0.905 0.900 0.910
+        0.50                   32            0.905 0.915 0.890
+        1.00                   64            0.755 0.730 0.735
+
+WeightedRandomSampler at half: 32.4 drawn digits per batch on average, from 21 to 44

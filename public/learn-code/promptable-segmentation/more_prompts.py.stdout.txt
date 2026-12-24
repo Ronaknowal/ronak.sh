@@ -1,0 +1,43 @@
+
+IoU with the wanted mask: first click
+                           foam plain   foam striped   coffee plain coffee striped      cup plain    cup striped    plate plain  plate striped    spoon plain  spoon striped
+sessions                           88             77            266            252            528            525            130            150             92             81
+grown region                    0.822          0.813          0.721          0.723          0.626          0.617          0.887          0.864          0.759          0.665
+one-1                           0.320          0.309          0.754          0.741          0.761          0.772          0.973          0.950          0.897          0.861
+three-1                         0.163          0.160          0.534          0.548          0.941          0.927          0.976          0.971          0.895          0.867
+one-2                           0.322          0.319          0.766          0.762          0.757          0.765          0.973          0.956          0.913          0.878
+three-2                         0.163          0.187          0.533          0.561          0.945          0.925          0.978          0.974          0.921          0.883
+one-3                           0.316          0.292          0.771          0.769          0.762          0.781          0.975          0.968          0.910          0.880
+three-3                         0.173          0.159          0.540          0.538          0.937          0.940          0.978          0.973          0.900          0.881
+
+IoU with the wanted mask: after one correction
+                           foam plain   foam striped   coffee plain coffee striped      cup plain    cup striped    plate plain  plate striped    spoon plain  spoon striped
+grown region                    0.446          0.441          0.614          0.632          0.589          0.641          0.464          0.567          0.343          0.326
+one-1                           0.556          0.529          0.780          0.777          0.906          0.902          0.976          0.966          0.904          0.875
+three-1                         0.388          0.374          0.774          0.777          0.878          0.909          0.975          0.963          0.906          0.878
+one-2                           0.583          0.573          0.776          0.776          0.905          0.899          0.979          0.970          0.922          0.888
+three-2                         0.437          0.428          0.788          0.774          0.892          0.905          0.975          0.954          0.923          0.884
+one-3                           0.628          0.581          0.798          0.786          0.915          0.916          0.980          0.973          0.922          0.892
+three-3                         0.399          0.382          0.794          0.789          0.897          0.917          0.977          0.959          0.919          0.886
+
+IoU with the wanted mask: after two corrections
+                           foam plain   foam striped   coffee plain coffee striped      cup plain    cup striped    plate plain  plate striped    spoon plain  spoon striped
+grown region                    0.715          0.651          0.673          0.612          0.593          0.634          0.814          0.706          0.657          0.461
+one-1                           0.655          0.627          0.810          0.803          0.944          0.942          0.976          0.967          0.912          0.875
+three-1                         0.455          0.444          0.801          0.806          0.875          0.907          0.972          0.956          0.915          0.886
+one-2                           0.667          0.629          0.811          0.797          0.954          0.947          0.977          0.971          0.919          0.899
+three-2                         0.509          0.528          0.723          0.721          0.865          0.888          0.966          0.929          0.927          0.890
+one-3                           0.728          0.692          0.839          0.828          0.953          0.949          0.979          0.973          0.926          0.894
+three-3                         0.574          0.536          0.833          0.813          0.906          0.925          0.978          0.962          0.923          0.892
+
+IoU with the wanted mask: a box instead
+                           foam plain   foam striped   coffee plain coffee striped      cup plain    cup striped    plate plain  plate striped    spoon plain  spoon striped
+one-1                           0.736          0.720          0.906          0.902          0.963          0.955          0.977          0.970          0.913          0.891
+three-1                         0.739          0.734          0.904          0.905          0.966          0.955          0.977          0.970          0.914          0.893
+one-2                           0.754          0.743          0.917          0.916          0.966          0.958          0.979          0.974          0.920          0.897
+three-2                         0.736          0.721          0.919          0.921          0.968          0.958          0.979          0.973          0.922          0.896
+one-3                           0.798          0.769          0.922          0.923          0.967          0.958          0.980          0.975          0.921          0.890
+three-3                         0.770          0.761          0.919          0.925          0.967          0.956          0.980          0.974          0.924          0.892
+fill the box                    0.793          0.777          0.782          0.780          0.717          0.713          0.785          0.783          0.288          0.284
+ellipse in the box              0.922          0.913          0.955          0.954          0.844          0.837          0.964          0.963          0.261          0.259
+GrabCut                         0.948          0.888          0.967          0.921          0.979          0.937          0.985          0.977          0.903          0.735

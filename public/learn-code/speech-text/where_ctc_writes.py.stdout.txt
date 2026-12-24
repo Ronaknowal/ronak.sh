@@ -1,0 +1,9 @@
+times-one-way  development error, seed 11: rate .002 3.5 %, rate .005 3.2 %, taken 0.005
+order-one-way  development error, seed 11: rate .002 0.7 %, rate .005 0.8 %, taken 0.002
+order-whole    development error, seed 11: rate .002 0.4 %, rate .005 0.3 %, taken 0.005
+
+development part, CTC network that hears the whole clip, mean of three starts
+  border before the first column of the name    37.8 ms without,  37.5 ms with quiet before the sound
+  border halfway between two names              22.2 ms without,  59.7 ms with quiet before the sound
+  the other seven  first column with the name:   26 ms after the true start (middle half 19 to 33); one column only in 2 %
+  t and k          first column with the name:   81 ms after the true start (middle half 71 to 93); one column only in 51 %

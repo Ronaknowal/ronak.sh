@@ -1,0 +1,15 @@
+300 validation tables, 1157 clicks
+smooth=True, RGB   closest: 72 -> 0.707  wanted: 72 -> 0.622  three: [48, 80, 120] -> 0.683
+smooth=True, Lab   closest: 24 -> 0.831  wanted: 24 -> 0.733  three: [12, 24, 40] -> 0.709
+smooth=False, RGB  closest: 72 -> 0.697  wanted: 72 -> 0.614  three: [52, 84, 120] -> 0.680
+smooth=False, Lab  closest: 24 -> 0.815  wanted: 24 -> 0.720  three: [16, 28, 44] -> 0.707
+discs              closest: 14 -> 0.426  wanted: 14 -> 0.378  three: [7, 11, 16] -> 0.509
+GrabCut (rounds, margin): (1, 0) 0.935  (1, 1) 0.924  (1, 2) 0.899  (2, 0) 0.929  (2, 1) 0.922  (2, 2) 0.903  (5, 0) 0.924  (5, 1) 0.919  (5, 2) 0.901  (8, 0) 0.924  (8, 1) 0.918  (8, 2) 0.900
+chosen:
+  grow closest: {'value': 24, 'score': 0.8305560187342999, 'smooth': True, 'space': 'Lab'}
+  grow wanted: {'value': 24, 'score': 0.7331273169673637, 'smooth': True, 'space': 'Lab'}
+  grow three: {'value': [12, 24, 40], 'score': 0.7087056684929355, 'smooth': True, 'space': 'Lab'}
+  disc closest: {'value': 14, 'score': 0.42573901927788294}
+  disc wanted: {'value': 14, 'score': 0.3779404842679889}
+  disc three: {'value': [7, 11, 16], 'score': 0.5087131034901621}
+  grabcut: {'rounds': 1, 'margin': 0, 'score': np.float64(0.9345085189062229)}

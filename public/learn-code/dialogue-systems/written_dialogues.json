@@ -1,0 +1,157 @@
+[
+ [
+  {"system": "", "user": "Hiya, could you sort me out with somewhere to eat on Thursday? There'll be four of us.", "update": {"day": "thu", "people": 4}},
+  {"system": "What time would you like?", "user": "Half seven if they can do it.", "update": {"time": "19:30"}},
+  {"system": "Which part of town?", "user": "Down by the river would be lovely.", "update": {"area": "riverside"}},
+  {"system": "What kind of food?", "user": "Not fussed, whatever's good.", "update": {"food": "any"}},
+  {"system": "So that is four people on Thursday at 19:30. Is that right?", "user": "Oh, my sister's coming too, so five.", "update": {"people": 5}}
+ ],
+ [
+  {"system": "", "user": "We're after a curry on Friday night.", "update": {"food": "indian", "day": "fri"}},
+  {"system": "How many people?", "user": "Just the two of us.", "update": {"people": 2}},
+  {"system": "What time would you like?", "user": "Eight.", "update": {"time": "20:00"}},
+  {"system": "Which part of town?", "user": "I'm coming in by train so close to that.", "update": {"area": "station"}}
+ ],
+ [
+  {"system": "", "user": "Table for six please.", "update": {"people": 6}},
+  {"system": "Which day?", "user": "Saturday. No, hang on, Sunday.", "update": {"day": "sun"}},
+  {"system": "What time would you like?", "user": "Six o'clock, we've got kids with us.", "update": {"time": "18:00"}},
+  {"system": "What kind of food?", "user": "They only eat pizza and pasta.", "update": {"food": "italian"}},
+  {"system": "Which part of town?", "user": "Doesn't matter.", "update": {"area": "any"}}
+ ],
+ [
+  {"system": "", "user": "Do you have anything in the middle of town?", "update": {"area": "centre"}},
+  {"system": "Which day?", "user": "The day after Tuesday.", "update": {"day": "wed"}},
+  {"system": "How many people?", "user": "Three, maybe four. Say four.", "update": {"people": 4}},
+  {"system": "What time would you like?", "user": "Quarter of an hour either side of seven is fine, so seven.", "update": {"time": "19:00"}}
+ ],
+ [
+  {"system": "", "user": "Hello", "update": {}},
+  {"system": "How can I help?", "user": "I want to take my mum out for her birthday on Monday.", "update": {"day": "mon"}},
+  {"system": "How many people?", "user": "Her, me and my two brothers.", "update": {"people": 4}},
+  {"system": "What kind of food?", "user": "She's gone off meat so somewhere veggie.", "update": {"food": "vegetarian"}},
+  {"system": "What time would you like?", "user": "5.30, she likes to eat early.", "update": {"time": "17:30"}},
+  {"system": "Which part of town?", "user": "Central.", "update": {"area": "centre"}}
+ ],
+ [
+  {"system": "", "user": "Thai for two tomorrow, that's Wednesday.", "update": {"food": "thai", "people": 2, "day": "wed"}},
+  {"system": "What time would you like?", "user": "Nine or later.", "update": {"time": "21:00"}},
+  {"system": "So that is two people on Wednesday at 21:00. Is that right?", "user": "Yep.", "update": {}},
+  {"system": "Which part of town?", "user": "Near the station please.", "update": {"area": "station"}}
+ ],
+ [
+  {"system": "", "user": "Can I change something? I said Tuesday but it needs to be Thursday.", "update": {"day": "thu"}},
+  {"system": "How many people?", "user": "Same as before, eight.", "update": {"people": 8}},
+  {"system": "What time would you like?", "user": "Let's go for half past six.", "update": {"time": "18:30"}},
+  {"system": "So that is eight people on Thursday at 18:30. Is that right?", "user": "Make that seven people, sorry.", "update": {"people": 7}}
+ ],
+ [
+  {"system": "", "user": "On my own on Tuesday, somewhere quiet by the water.", "update": {"people": 1, "day": "tue", "area": "riverside"}},
+  {"system": "What time would you like?", "user": "Any time after work, I don't mind.", "update": {"time": "any"}},
+  {"system": "What kind of food?", "user": "Something with noodles, Thai maybe.", "update": {"food": "thai"}}
+ ],
+ [
+  {"system": "", "user": "Dinner for five.", "update": {"people": 5}},
+  {"system": "What time would you like?", "user": "Seven.", "update": {"time": "19:00"}},
+  {"system": "Which day?", "user": "Friday, or Saturday if Friday's full. Try Friday.", "update": {"day": "fri"}},
+  {"system": "What kind of food?", "user": "Two of us don't eat meat, the rest will eat anything, so vegetarian is safest.", "update": {"food": "vegetarian"}},
+  {"system": "Which part of town?", "user": "What are the choices?", "update": {}},
+  {"system": "The centre, the riverside or near the station.", "user": "The second one.", "update": {"area": "riverside"}}
+ ],
+ [
+  {"system": "", "user": "book italian saturday 8pm 3 ppl", "update": {"food": "italian", "day": "sat", "time": "20:00", "people": 3}},
+  {"system": "Which part of town?", "user": "dont care", "update": {"area": "any"}},
+  {"system": "So that is three people on Saturday at 20:00. Is that right?", "user": "no 830", "update": {"time": "20:30"}}
+ ],
+ [
+  {"system": "", "user": "Is there anything decent open on a Sunday evening?", "update": {"day": "sun"}},
+  {"system": "How many people?", "user": "There are seven of us at seven o'clock.", "update": {"people": 7, "time": "19:00"}},
+  {"system": "Which part of town?", "user": "Town centre if possible.", "update": {"area": "centre"}},
+  {"system": "What kind of food?", "user": "You choose.", "update": {"food": "any"}}
+ ],
+ [
+  {"system": "", "user": "I'd like to book for tonight. It's Monday, isn't it?", "update": {"day": "mon"}},
+  {"system": "What time would you like?", "user": "In about an hour, so six.", "update": {"time": "18:00"}},
+  {"system": "How many people?", "user": "A couple of us.", "update": {"people": 2}},
+  {"system": "What kind of food?", "user": "No curry please. Italian.", "update": {"food": "italian"}}
+ ],
+ [
+  {"system": "", "user": "We need a table on Wednesday for the whole team, that's eight.", "update": {"day": "wed", "people": 8}},
+  {"system": "What time would you like?", "user": "Straight after work, say half five.", "update": {"time": "17:30"}},
+  {"system": "What kind of food?", "user": "Someone's vegetarian but they'll find something. Indian.", "update": {"food": "indian"}},
+  {"system": "Which part of town?", "user": "Station side, people have trains to catch.", "update": {"area": "station"}},
+  {"system": "So that is eight people on Wednesday at 17:30. Is that right?", "user": "Two have dropped out.", "update": {"people": 6}}
+ ],
+ [
+  {"system": "", "user": "Anywhere free this Thursday at 9?", "update": {"day": "thu", "time": "21:00"}},
+  {"system": "How many people?", "user": "4", "update": {"people": 4}},
+  {"system": "What kind of food?", "user": "Not Italian again. Thai?", "update": {"food": "thai"}},
+  {"system": "Which part of town?", "user": "Same side as the railway.", "update": {"area": "station"}}
+ ],
+ [
+  {"system": "", "user": "Me and my partner would like to eat by the river.", "update": {"people": 2, "area": "riverside"}},
+  {"system": "Which day?", "user": "Is Tuesday any good?", "update": {"day": "tue"}},
+  {"system": "What time would you like?", "user": "Early evening. Six thirty?", "update": {"time": "18:30"}},
+  {"system": "What kind of food?", "user": "Oh, anything.", "update": {"food": "any"}},
+  {"system": "So that is two people on Tuesday at 18:30. Is that right?", "user": "That's perfect, thanks.", "update": {}}
+ ],
+ [
+  {"system": "", "user": "How late do you take bookings?", "update": {}},
+  {"system": "Until 21:30. What time would you like?", "user": "The last one then.", "update": {"time": "21:30"}},
+  {"system": "Which day?", "user": "Saturday.", "update": {"day": "sat"}},
+  {"system": "How many people?", "user": "Five, no wait, six.", "update": {"people": 6}},
+  {"system": "What kind of food?", "user": "Spicy. Indian.", "update": {"food": "indian"}}
+ ],
+ [
+  {"system": "", "user": "Our anniversary is on Friday and I've left it far too late.", "update": {"day": "fri"}},
+  {"system": "How many people?", "user": "Well, two!", "update": {"people": 2}},
+  {"system": "What time would you like?", "user": "Eight would be ideal, half eight at a push.", "update": {"time": "20:00"}},
+  {"system": "What kind of food?", "user": "She loves Italian.", "update": {"food": "italian"}},
+  {"system": "Which part of town?", "user": "Riverside, it's prettier.", "update": {"area": "riverside"}}
+ ],
+ [
+  {"system": "", "user": "I need somewhere for three adults and two children.", "update": {"people": 5}},
+  {"system": "Which day?", "user": "Sunday lunch is gone I suppose, so Sunday evening.", "update": {"day": "sun"}},
+  {"system": "What time would you like?", "user": "Five.", "update": {"time": "17:00"}},
+  {"system": "Which part of town?", "user": "We'll have the car, so wherever.", "update": {"area": "any"}},
+  {"system": "What kind of food?", "user": "Vegetarian, please.", "update": {"food": "vegetarian"}}
+ ],
+ [
+  {"system": "", "user": "Can you do Monday at half past seven?", "update": {"day": "mon", "time": "19:30"}},
+  {"system": "How many people?", "user": "Six, or was it seven? Put seven.", "update": {"people": 7}},
+  {"system": "Which part of town?", "user": "The centre's fine.", "update": {"area": "centre"}},
+  {"system": "What kind of food?", "user": "We had Thai last time so let's do Indian.", "update": {"food": "indian"}}
+ ],
+ [
+  {"system": "", "user": "Hi, a table for one.", "update": {"people": 1}},
+  {"system": "Which day?", "user": "Wednesday the 14th.", "update": {"day": "wed"}},
+  {"system": "What time would you like?", "user": "Whenever suits you.", "update": {"time": "any"}},
+  {"system": "So that is one person on Wednesday. Is that right?", "user": "Yes. Actually could we say Thursday?", "update": {"day": "thu"}},
+  {"system": "What kind of food?", "user": "Somewhere vegetarian.", "update": {"food": "vegetarian"}}
+ ],
+ [
+  {"system": "", "user": "Looking for a place near the station for Tuesday.", "update": {"area": "station", "day": "tue"}},
+  {"system": "What time would you like?", "user": "My train gets in at five past eight, so half past.", "update": {"time": "20:30"}},
+  {"system": "How many people?", "user": "Three of us.", "update": {"people": 3}},
+  {"system": "What kind of food?", "user": "I'm easy.", "update": {"food": "any"}}
+ ],
+ [
+  {"system": "", "user": "Party of eight, Saturday, seven thirty.", "update": {"people": 8, "day": "sat", "time": "19:30"}},
+  {"system": "What kind of food?", "user": "Is there a Thai place?", "update": {"food": "thai"}},
+  {"system": "Which part of town?", "user": "In the middle, so nobody has far to walk.", "update": {"area": "centre"}},
+  {"system": "So that is eight people on Saturday at 19:30. Is that right?", "user": "Spot on.", "update": {}}
+ ],
+ [
+  {"system": "", "user": "I'd like to go out for Italian food.", "update": {"food": "italian"}},
+  {"system": "Which day?", "user": "Not Friday. Thursday.", "update": {"day": "thu"}},
+  {"system": "How many people?", "user": "Four of us, all grown-ups.", "update": {"people": 4}},
+  {"system": "What time would you like?", "user": "Nineteen hundred.", "update": {"time": "19:00"}},
+  {"system": "So that is four people on Thursday at 19:00. Is that right?", "user": "Could it be an hour later?", "update": {"time": "20:00"}}
+ ],
+ [
+  {"system": "", "user": "Do any places by the river have space on Sunday for three?", "update": {"area": "riverside", "day": "sun", "people": 3}},
+  {"system": "What time would you like?", "user": "Six. If not, half six.", "update": {"time": "18:00"}},
+  {"system": "What kind of food?", "user": "Doesn't have to be fancy. Indian or Thai, Indian first.", "update": {"food": "indian"}},
+  {"system": "So that is three people on Sunday at 18:00. Is that right?", "user": "Yes, book it.", "update": {}}
+ ]
+]

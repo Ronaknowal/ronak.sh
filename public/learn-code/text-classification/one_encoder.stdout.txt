@@ -1,0 +1,36 @@
+200 labelled rows (10 passes, rate 5e-05; frozen head uses the mean vector)
+  classifiers of section 2          tune rows   3,000 rows   settings of the three draws
+    naive Bayes on words              71.7%       72.6%   0.1 0.1 0.01
+    linear on words                   69.1%       70.0%   30 30 30
+    naive Bayes on words and pairs    69.9%       71.6%   0.01 0.1 0.01
+    linear on words and pairs         66.7%       68.5%   30 30 30
+    naive Bayes on letter runs        74.3%       74.2%   0.01 0.01 0.01   <- chosen
+    linear on letter runs             73.6%       73.0%   10 10 30
+  words, linear             70.2%   draws 70.3 70.3 69.9
+  best simple method        74.2%   draws 74.7 73.0 74.9
+  frozen encoder, linear    85.4%   draws 85.9 85.6 84.8
+  fine-tuned encoder        86.9%   draws 87.6 85.8 87.1
+  words of the reported texts that never occur in the labelled ones: 30%
+  frozen encoder, linear minus words, linear: +15.3 [+13.9, +16.6]
+  fine-tuned encoder minus words, linear: +16.7 [+14.9, +18.3]
+  frozen encoder, linear minus best simple method: +11.2 [+9.4, +13.0]
+  fine-tuned encoder minus best simple method: +12.6 [+11.3, +13.9]
+  fine-tuned encoder minus frozen encoder, linear: +1.4 [+0.1, +2.8]
+800 labelled rows (5 passes, rate 5e-05; frozen head uses the mean vector)
+  classifiers of section 2          tune rows   3,000 rows   settings of the three draws
+    naive Bayes on words              83.4%       83.5%   0.1 0.1 0.1
+    linear on words                   81.2%       82.5%   3 3 30
+    naive Bayes on words and pairs    82.2%       82.7%   0.1 0.1 0.1
+    linear on words and pairs         80.2%       82.3%   30 30 10
+    naive Bayes on letter runs        84.1%       83.4%   0.1 0.1 0.1   <- chosen
+    linear on letter runs             83.3%       82.8%   3 3 30
+  words, linear             82.5%   draws 82.4 82.6 82.4
+  best simple method        83.4%   draws 83.5 83.1 83.6
+  frozen encoder, linear    88.2%   draws 88.4 87.9 88.2
+  fine-tuned encoder        88.7%   draws 88.9 88.7 88.5
+  words of the reported texts that never occur in the labelled ones: 16%
+  frozen encoder, linear minus words, linear: +5.7 [+4.6, +6.9]
+  fine-tuned encoder minus words, linear: +6.2 [+5.1, +7.4]
+  frozen encoder, linear minus best simple method: +4.8 [+3.7, +5.8]
+  fine-tuned encoder minus best simple method: +5.3 [+4.2, +6.5]
+  fine-tuned encoder minus frozen encoder, linear: +0.6 [-0.3, +1.5]  no difference

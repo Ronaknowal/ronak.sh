@@ -1,0 +1,15 @@
+{
+  "written": "2026-12-24, before any final draw was scored",
+  "final_draws": "20 draws, seeds 7000 to 7019; each program adds its own number to the seed",
+  "seen_before": "The same questions were tried on development seeds 100 to 250 (author) and 300 to 799 (design reviewer). Settings were chosen there. The final seeds had not been drawn.",
+  "clips": {"train": 2000, "test": 1000},
+  "noise": {"good": 0.35, "dark picture or fan beside the microphone": 1.0},
+  "fault_share": {"ordinary kitchen": 0.02, "rare-fault test": 0.05, "half-fault test": 0.5},
+  "model": "logistic regression from scikit-learn, C = 100, on the readings; 'with product' adds picture times sound",
+  "fill_values": [0, 0.25, 0.5, 0.75, 1],
+  "checked_clips_per_condition": 50,
+  "sure_enough_to_answer": 0.9,
+  "split": {"recordings": 40, "windows_each": 30, "test_recordings": 10, "model": "nearest neighbour"},
+  "clocks": {"step_seconds": 0.05, "late_by_seconds": [0, 0.25, 1, 4], "drift": 1.001, "shift_seconds": 0.4, "beat_draws": 100},
+  "report": "mean, lowest and highest of the 20 draws; differences are taken inside a draw; nothing is chosen on the final draws"
+}

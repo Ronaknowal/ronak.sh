@@ -1,0 +1,8 @@
+best number of right answers among four cases, two scores added
+  Same 4 of 4, for example with scores (-1, -3, 2, 2)
+  Flip 3 of 4, for example with scores (-3, -1, -3, 2)
+  Add up 8 of 8 with scores 2 and 1
+
+Look up: right answers when the corner is unknown to the drawing's part
+  all 81 layouts of one place: commonest sign 192 of 324 (59.3%), best added score found 237 of 324 (73.1%)
+  the 36 test layouts: commonest sign 85 of 144 (59.0%), best added score found 111 of 144 (77.1%)

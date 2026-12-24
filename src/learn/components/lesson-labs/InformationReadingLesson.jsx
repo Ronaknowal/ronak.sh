@@ -61,7 +61,7 @@ export default function InformationReadingLesson(){return <InformationProvider><
 
 <Prose>{"In the product law every cell is row total × column total = .5 × .5 = .25, so every row is cut at the same place, the dashed line at P(Y0) = .5. The actual rows are cut at .8 and .2. Both tables have identical row and column totals; the dependence lives entirely in which values occur together."}</Prose>
 
-<Prose>{"Compare each cell with its product-law probability. A logarithm puts the ratio on the same additive scale as information."}</Prose>
+<Prose>{"Compare each cell with its product-law probability. A logarithm puts the ratio on the same additive scale as information. For two words that occur near each other, this score of one cell is called pointwise mutual information, and "}<a href={'/learn/topic/word-embeddings-word2vec-glove-fasttext#3-count-surprise-not-frequency'}>{"Word Embeddings"}</a>{" builds word vectors from it."}</Prose>
 
 <Drawing id="M07"/>
 

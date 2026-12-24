@@ -1,0 +1,27 @@
+validation: 2661 passages, 2469 distinct summaries, MRR@10 with the shared label
+
+1. the other questions are added to the searched texts
+   BM25 search            without 0.420  with 0.258   another question above the right passage: 80.6%
+   all-MiniLM-L6-v2       without 0.443  with 0.211   another question above the right passage: 87.3%
+   then random, seed 0    without 0.393  with 0.218   another question above the right passage: 85.7%
+   then mined, seed 0     without 0.411  with 0.221   another question above the right passage: 85.7%
+
+2. the same questions, fewer passages (mean of 20 draws; about 200 questions each)
+                               200     500    1000    2000    2661
+   BM25 search               0.669   0.585   0.516   0.448   0.416
+   all-MiniLM-L6-v2          0.730   0.633   0.552   0.476   0.444
+   then random, seed 0       0.652   0.563   0.493   0.429   0.401
+   then mined, seed 0        0.664   0.576   0.505   0.442   0.414
+
+3. somebody judges only the first ten results of one method; near-copies count as right when seen
+   judged: BM25 search       BM25 search 0.441 (0.0 of 10 unjudged)   all-MiniLM-L6-v2 0.409 (6.7 of 10 unjudged)
+   judged: all-MiniLM-L6-v2  BM25 search 0.408 (6.7 of 10 unjudged)   all-MiniLM-L6-v2 0.465 (0.0 of 10 unjudged)
+   judged: both              BM25 search 0.441 (0.0 of 10 unjudged)   all-MiniLM-L6-v2 0.465 (0.0 of 10 unjudged)
+
+4. the encoder after stage one, seed 0: how the push on a question is divided when its extra passage
+   comes from each list (31 other right passages in the batch, 500 questions, temperature 0.05)
+   random         share of the extra passage: mean  3.3%, median  0.5%   whole push, mean 0.41 of the largest possible   known right answers drawn: 0
+   BM25 list      share of the extra passage: mean 31.5%, median 17.1%   whole push, mean 0.48 of the largest possible   known right answers drawn: 9
+   its own list   share of the extra passage: mean 63.3%, median 63.7%   whole push, mean 0.54 of the largest possible   known right answers drawn: 8
+
+words of a question found in its own passage: 51% on average

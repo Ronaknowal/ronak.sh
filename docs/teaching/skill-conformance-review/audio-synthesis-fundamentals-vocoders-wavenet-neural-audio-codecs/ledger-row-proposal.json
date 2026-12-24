@@ -1,0 +1,55 @@
+{
+  "topicId": "audio-synthesis-fundamentals-vocoders-wavenet-neural-audio-codecs",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/audio-synthesis-fundamentals-vocoders-wavenet-neural-audio-codecs/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T23:51:25.000Z",
+      "manuscript": "src/learn/data/topics/audio-synthesis.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/audio-synthesis-reading-flow/AfFigures.jsx",
+      "files": {
+        "src/learn/data/topics/audio-synthesis.jsx": "5cb62207632bf9f94235b35d43da2d12dadd1d815170a0851706cb8620b41f2a",
+        "src/learn/data/audio-synthesis-model.js": "bc383b8898037202c1f957b94c76f85296b8cb03587380303e8a53f8bc4ab83c",
+        "src/learn/data/audio-synthesis-results.js": "28d21c8eebc4c6dea38c73a1c402bde139750bc570b6d12a370dd90c01665978",
+        "src/learn/data/audio-synthesis-sounds.js": "ceff32d4a3094bbf1ae38afdb27c07fc1b74482ec683491a19706d5e61d88b24",
+        "src/learn/components/lesson-labs/audio-synthesis-reading-flow/AfShared.jsx": "bc467601360d1188b241f755fa5c02519b2ceeee4af59ee07285ba53ff73c27b",
+        "src/learn/components/lesson-labs/audio-synthesis-reading-flow/AfFigures.jsx": "f62c9f59065d1fe78132a11cdf1dcf815f20143e9fe067c2a56d46ce483035e5",
+        "src/learn/components/lesson-labs/audio-synthesis-reading-flow/AfLabs.jsx": "5a5119634676dfe11e872f1f84ac4016386ff454aa3a62990fe789a80b1483de",
+        "src/learn/components/lesson-labs/audio-synthesis-reading-flow/audio-synthesis-reader.css": "f0e341dd6084d8942084502f0e5d8abdc67fb9041b72646ad3f9440977451a34",
+        "public/learn-code/audio-synthesis/README.md": "8fa138a92c147f85c5fd13e52e3ee88650a2b7852dc44f6ad49ce5443314f58d",
+        "public/learn-code/audio-synthesis/codes_by_hand.py": "6f6220e4f0ad79a19b501d68db9c7a8dfaaf3bd46787e314deee1551b1c591e0",
+        "public/learn-code/audio-synthesis/codes_by_hand.py.stdout.txt": "456589edec68bfb336ccd067b6f98fc647da0199237730e636d7d15a08bf5593",
+        "public/learn-code/audio-synthesis/data-provenance.md": "f3412ef085c94e34e1375cb6d71944b4146395c1985bd706b58eb251f7009696",
+        "public/learn-code/audio-synthesis/griffin_lim_clip.csv": "2b379798937c3a66d73bb71ca435e173de9cd4f79f89d278238665f664abd72b",
+        "public/learn-code/audio-synthesis/griffin_lim_clip.py": "85b60b6fdb512ebf49b7d1591f8a46a00e9b9ac74e029ee0b5794197cf80ce47",
+        "public/learn-code/audio-synthesis/griffin_lim_clip.py.stdout.txt": "a717b82b052416ad2a2a08aef63a89eb29a6082758e9b802f02429db4def4323",
+        "public/learn-code/audio-synthesis/griffin_lim_tiny.py": "5ca5c08876d4d3049be2123c21381011abe364fd97f3800e869eb6461d5de1ae",
+        "public/learn-code/audio-synthesis/griffin_lim_tiny.py.stdout.txt": "5063d941d9cb80d46636def841f213dac813c576b3df969a06784f9d245bd080",
+        "public/learn-code/audio-synthesis/join_frames.csv": "f64aa1f311d68ab3fc605ef5d67081e3a0cdafc7fda9bd423e245c02f898249e",
+        "public/learn-code/audio-synthesis/join_frames.py": "d30b79318bbe11757f84d844266eadad81b7165f7b90cabaf250eae42ee3ae81",
+        "public/learn-code/audio-synthesis/join_frames.py.stdout.txt": "91a6d9c91696da362a18add72847fd647df292c183d3ffffa0269e214120f91c",
+        "public/learn-code/audio-synthesis/kmeans_codec.csv": "cbc41c630c40cb6384f9e31151f27621713114124a6e734e1ee1a613146b3255",
+        "public/learn-code/audio-synthesis/kmeans_codec.py": "bcd7a002c1f79caf5718c6d3c70632121abde13cbe620dbe5af9aca739c81ffa",
+        "public/learn-code/audio-synthesis/kmeans_codec.py.stdout.txt": "147bfc5e15ef917347601557e2328577499f5b9e825c6492201b072eaada6a36",
+        "public/learn-code/audio-synthesis/learning_steps.py": "71a65a88b221033dbde5e515cebc1e82c396944f89f4a19ac04d16ff061715bc",
+        "public/learn-code/audio-synthesis/learning_steps.py.stdout.txt": "257823d1f67a1770941308073567c34cfe4c50a193a05ec71389a15116e1ed77",
+        "public/learn-code/audio-synthesis/look_back_and_levels.py": "a40f7950f93a91b7399ff28e259a7f59823cb1136aba69f6e2b1fce82a69f5ed",
+        "public/learn-code/audio-synthesis/look_back_and_levels.py.stdout.txt": "609683b94204bead5f052dd76eba6a6c7d0a36547cb402291a10d71a184f545d",
+        "public/learn-code/audio-synthesis/make_clip.py": "80a769bf865ccedaddb14ad5dea653320d805dd0375d21f6cf6fe7f817e49b7c",
+        "public/learn-code/audio-synthesis/make_sound.py": "e42dec7546a0eb1e1c37d65e497bd203a51d1f6bf87769f29a9f02c328975db3",
+        "public/learn-code/audio-synthesis/make_sound.py.stdout.txt": "63e0405f3f8502a30a781102ca5f5c86a297c338d67a036db99d660118f617e3",
+        "public/learn-code/audio-synthesis/score_wave.csv": "82332631153c8563186884a98a83321a8db9431f20790e60476a8eaa49b434a7",
+        "public/learn-code/audio-synthesis/score_wave.py": "4ee21c0d04170f4a69b185b9f06b8f256267196c6f575d5ec2f0fd6b7c8efa9d",
+        "public/learn-code/audio-synthesis/score_wave.py.stdout.txt": "6802bd1a1b755c9ee3af6a6a767ed4bb337d6cf773f482d0374ec8453a567386",
+        "public/learn-code/audio-synthesis/see-two.wav": "1eb74f485683309806d272c00a08e4f2d6d460ed6cf5357cb436aff0a20466c1",
+        "public/learn-code/audio-synthesis/sounds.py": "ba75181f2fac9c20e471a4c5565447c163e466ec9c078156cdce4eaeb550747e"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure round 1, then close implementation."
+  }
+}

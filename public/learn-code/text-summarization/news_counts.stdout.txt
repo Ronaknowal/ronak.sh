@@ -1,0 +1,27 @@
+pairs: 18410 training, 1381 test; 58 test texts have a near copy in training
+
+percent of words that are title words, by tenth of the text
+news openings: 18702 texts, 32 words on average
+  own title   19.74 11.31 10.66  9.83  8.60  7.26  6.14  5.19  5.10  5.71
+  other title  0.31  0.13  0.16  0.15  0.12  0.15  0.14  0.11  0.16  0.17
+forum posts: 3644 texts, 172 words on average
+  own title    6.25  4.21  3.05  2.64  2.40  2.17  2.11  2.04  1.82  1.62
+  other title  0.11  0.07  0.05  0.05  0.04  0.07  0.07  0.06  0.04  0.09
+
+all 1381 test headlines
+  headline words that also stand in the text: 53.4%
+  word list of   4000: 75.4% of headlines need a word it lacks, 46.1% could copy one from the text
+  word list of   8000: 51.9% of headlines need a word it lacks, 28.1% could copy one from the text
+  word list of  20000: 26.3% of headlines need a word it lacks, 11.7% could copy one from the text
+
+the 1323 without a near copy
+  headline words that also stand in the text: 53.6%
+  word list of   4000: 76.1% of headlines need a word it lacks, 46.8% could copy one from the text
+  word list of   8000: 52.6% of headlines need a word it lacks, 28.7% could copy one from the text
+  word list of  20000: 27.0% of headlines need a word it lacks, 12.1% could copy one from the text
+
+mean F1 x 100, ROUGE-1 / ROUGE-2 / ROUGE-L, against the headline (all test items)
+  first 12 words           23.06 /  6.27 / 21.57
+  the same 12, shuffled    23.06 /  0.89 / 16.11
+  12 words from anywhere   16.39 /  4.24 / 14.83
+  headline of another item  1.84 /  0.08 /  1.80

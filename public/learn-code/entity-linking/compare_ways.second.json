@@ -1,0 +1,2602 @@
+[
+{
+"doc": "f01",
+"start": 63,
+"name": "Kettlebrook",
+"kind": "far",
+"answer": "ket1",
+"alone": {
+"rule, no reading": "ket1",
+"commonest": "ket1",
+"shared words, sentence": "ket3",
+"shared words, report": "ket1",
+"two vectors, sentence": null,
+"two vectors, report": "ket1",
+"read together, sentence": "ket1",
+"read together, report": "ket1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "ket1",
+"two vectors, sentence": null,
+"two vectors, report": "ket1",
+"read together, sentence": "ket1",
+"read together, report": "ket1"
+}
+},
+{
+"doc": "f01",
+"start": 158,
+"name": "Kettlebrook Dairy",
+"kind": "full",
+"answer": "ket3",
+"alone": {
+"rule, no reading": "ket3",
+"commonest": "ket3",
+"shared words, sentence": "ket3",
+"shared words, report": "ket3",
+"two vectors, sentence": "ket3",
+"two vectors, report": "ket3",
+"read together, sentence": "ket3",
+"read together, report": "ket3"
+},
+"grouped": {
+"shared words, sentence": "ket3",
+"shared words, report": "ket3",
+"two vectors, sentence": "ket3",
+"two vectors, report": "ket3",
+"read together, sentence": "ket3",
+"read together, report": "ket3"
+}
+},
+{
+"doc": "f01",
+"start": 219,
+"name": "Rufus Kettlebrook",
+"kind": "other-full",
+"answer": null,
+"alone": {
+"rule, no reading": "ket4",
+"commonest": "ket4",
+"shared words, sentence": "ket4",
+"shared words, report": "ket4",
+"two vectors, sentence": null,
+"two vectors, report": "ket4",
+"read together, sentence": "ket4",
+"read together, report": "ket4"
+},
+"grouped": {
+"shared words, sentence": "ket4",
+"shared words, report": "ket4",
+"two vectors, sentence": "ket4",
+"two vectors, report": "ket4",
+"read together, sentence": "ket4",
+"read together, report": "ket4"
+}
+},
+{
+"doc": "f01",
+"start": 312,
+"name": "Thornquay",
+"kind": "near",
+"answer": "tho1",
+"alone": {
+"rule, no reading": "tho1",
+"commonest": "tho1",
+"shared words, sentence": "tho1",
+"shared words, report": "tho1",
+"two vectors, sentence": "tho1",
+"two vectors, report": "tho1",
+"read together, sentence": "tho1",
+"read together, report": "tho1"
+},
+"grouped": {
+"shared words, sentence": "tho1",
+"shared words, report": "tho1",
+"two vectors, sentence": "tho1",
+"two vectors, report": "tho1",
+"read together, sentence": "tho1",
+"read together, report": "tho1"
+}
+},
+{
+"doc": "f02",
+"start": 0,
+"name": "Maud Arkwell",
+"kind": "other-full",
+"answer": null,
+"alone": {
+"rule, no reading": "ark1",
+"commonest": "ark1",
+"shared words, sentence": "ark1",
+"shared words, report": "ark1",
+"two vectors, sentence": "ark1",
+"two vectors, report": "ark1",
+"read together, sentence": "ark1",
+"read together, report": "ark1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "ark1",
+"two vectors, sentence": "ark1",
+"two vectors, report": "ark1",
+"read together, sentence": "ark1",
+"read together, report": "ark1"
+}
+},
+{
+"doc": "f02",
+"start": 105,
+"name": "Arkwell",
+"kind": "far",
+"answer": "ark3",
+"alone": {
+"rule, no reading": "ark1",
+"commonest": "ark1",
+"shared words, sentence": null,
+"shared words, report": "ark1",
+"two vectors, sentence": null,
+"two vectors, report": "ark1",
+"read together, sentence": null,
+"read together, report": "ark1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "ark1",
+"two vectors, sentence": "ark1",
+"two vectors, report": "ark1",
+"read together, sentence": "ark1",
+"read together, report": "ark1"
+}
+},
+{
+"doc": "f02",
+"start": 283,
+"name": "Nettlewick",
+"kind": "other-far",
+"answer": null,
+"alone": {
+"rule, no reading": "net1",
+"commonest": "net1",
+"shared words, sentence": "net2",
+"shared words, report": null,
+"two vectors, sentence": "net3",
+"two vectors, report": "net2",
+"read together, sentence": null,
+"read together, report": "net2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "net3",
+"two vectors, report": "net2",
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f03",
+"start": 77,
+"name": "Hollinrake",
+"kind": "far",
+"answer": "hol1",
+"alone": {
+"rule, no reading": "hol1",
+"commonest": "hol1",
+"shared words, sentence": "hol2",
+"shared words, report": "hol1",
+"two vectors, sentence": "hol1",
+"two vectors, report": "hol3",
+"read together, sentence": "hol1",
+"read together, report": "hol1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "hol1",
+"two vectors, sentence": "hol1",
+"two vectors, report": "hol3",
+"read together, sentence": "hol1",
+"read together, report": "hol1"
+}
+},
+{
+"doc": "f03",
+"start": 183,
+"name": "Juno Larkspire",
+"kind": "full",
+"answer": "lar4",
+"alone": {
+"rule, no reading": "lar4",
+"commonest": "lar4",
+"shared words, sentence": "lar4",
+"shared words, report": "lar4",
+"two vectors, sentence": "lar4",
+"two vectors, report": "lar4",
+"read together, sentence": "lar4",
+"read together, report": "lar4"
+},
+"grouped": {
+"shared words, sentence": "lar4",
+"shared words, report": "lar4",
+"two vectors, sentence": "lar4",
+"two vectors, report": "lar4",
+"read together, sentence": "lar4",
+"read together, report": "lar4"
+}
+},
+{
+"doc": "f03",
+"start": 251,
+"name": "Hollinrake Roofing",
+"kind": "odd",
+"answer": "hol3",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "hol3",
+"two vectors, report": null,
+"read together, sentence": "hol3",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "hol3",
+"shared words, report": null,
+"two vectors, sentence": "hol3",
+"two vectors, report": null,
+"read together, sentence": "hol3",
+"read together, report": null
+}
+},
+{
+"doc": "f03",
+"start": 334,
+"name": "Clement Oddy",
+"kind": "new",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f04",
+"start": 0,
+"name": "Larkspire",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "lar1",
+"commonest": "lar1",
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "lar2",
+"two vectors, report": "lar2",
+"read together, sentence": "lar2",
+"read together, report": "lar1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "lar2",
+"two vectors, report": "lar2",
+"read together, sentence": "lar2",
+"read together, report": "lar1"
+}
+},
+{
+"doc": "f04",
+"start": 67,
+"name": "Rookhampton",
+"kind": "far",
+"answer": "roo4",
+"alone": {
+"rule, no reading": "roo1",
+"commonest": "roo1",
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "roo1",
+"two vectors, report": "roo2",
+"read together, sentence": "roo3",
+"read together, report": "roo1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "roo2",
+"two vectors, report": "roo2",
+"read together, sentence": "roo3",
+"read together, report": "roo1"
+}
+},
+{
+"doc": "f04",
+"start": 218,
+"name": "Dorothea Windlestraw",
+"kind": "full",
+"answer": "win2",
+"alone": {
+"rule, no reading": "win2",
+"commonest": "win2",
+"shared words, sentence": "win2",
+"shared words, report": "win2",
+"two vectors, sentence": "win2",
+"two vectors, report": "win2",
+"read together, sentence": "win2",
+"read together, report": "win2"
+},
+"grouped": {
+"shared words, sentence": "win2",
+"shared words, report": "win2",
+"two vectors, sentence": "win2",
+"two vectors, report": "win2",
+"read together, sentence": "win2",
+"read together, report": "win2"
+}
+},
+{
+"doc": "f04",
+"start": 277,
+"name": "Pellworth",
+"kind": "near",
+"answer": "pel4",
+"alone": {
+"rule, no reading": "pel1",
+"commonest": "pel1",
+"shared words, sentence": null,
+"shared words, report": "pel2",
+"two vectors, sentence": null,
+"two vectors, report": "pel1",
+"read together, sentence": null,
+"read together, report": "pel1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "pel2",
+"two vectors, sentence": null,
+"two vectors, report": "pel1",
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f05",
+"start": 37,
+"name": "Dunmarow Castle",
+"kind": "odd",
+"answer": "dun1",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "dun1",
+"two vectors, report": null,
+"read together, sentence": "dun1",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "dun1",
+"shared words, report": null,
+"two vectors, sentence": "dun1",
+"two vectors, report": null,
+"read together, sentence": "dun1",
+"read together, report": null
+}
+},
+{
+"doc": "f05",
+"start": 64,
+"name": "Dunmarrow",
+"kind": "near",
+"answer": "dun4",
+"alone": {
+"rule, no reading": "dun1",
+"commonest": "dun1",
+"shared words, sentence": "dun1",
+"shared words, report": "dun1",
+"two vectors, sentence": "dun1",
+"two vectors, report": "dun1",
+"read together, sentence": null,
+"read together, report": "dun1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "dun1",
+"two vectors, sentence": "dun1",
+"two vectors, report": "dun1",
+"read together, sentence": "dun2",
+"read together, report": "dun1"
+}
+},
+{
+"doc": "f05",
+"start": 144,
+"name": "Selwyn Rookhampton",
+"kind": "full",
+"answer": "roo3",
+"alone": {
+"rule, no reading": "roo3",
+"commonest": "roo3",
+"shared words, sentence": "roo3",
+"shared words, report": "roo3",
+"two vectors, sentence": "roo3",
+"two vectors, report": "roo3",
+"read together, sentence": "roo3",
+"read together, report": "roo3"
+},
+"grouped": {
+"shared words, sentence": "roo3",
+"shared words, report": "roo3",
+"two vectors, sentence": "roo3",
+"two vectors, report": "roo3",
+"read together, sentence": "roo3",
+"read together, report": "roo3"
+}
+},
+{
+"doc": "f05",
+"start": 219,
+"name": "Arkwell",
+"kind": "far",
+"answer": "ark1",
+"alone": {
+"rule, no reading": "ark1",
+"commonest": "ark1",
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": "ark1",
+"read together, sentence": null,
+"read together, report": "ark2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": "ark1",
+"read together, sentence": null,
+"read together, report": "ark2"
+}
+},
+{
+"doc": "f05",
+"start": 348,
+"name": "Gristwood",
+"kind": "other-far",
+"answer": null,
+"alone": {
+"rule, no reading": "gri1",
+"commonest": "gri1",
+"shared words, sentence": "gri2",
+"shared words, report": "gri2",
+"two vectors, sentence": "gri1",
+"two vectors, report": "gri1",
+"read together, sentence": "gri1",
+"read together, report": "gri1"
+},
+"grouped": {
+"shared words, sentence": "gri2",
+"shared words, report": "gri2",
+"two vectors, sentence": "gri1",
+"two vectors, report": "gri1",
+"read together, sentence": "gri1",
+"read together, report": "gri1"
+}
+},
+{
+"doc": "f06",
+"start": 24,
+"name": "Bexhollow",
+"kind": "near",
+"answer": "bex1",
+"alone": {
+"rule, no reading": "bex1",
+"commonest": "bex1",
+"shared words, sentence": "bex1",
+"shared words, report": "bex1",
+"two vectors, sentence": "bex1",
+"two vectors, report": "bex1",
+"read together, sentence": "bex1",
+"read together, report": "bex1"
+},
+"grouped": {
+"shared words, sentence": "bex1",
+"shared words, report": "bex1",
+"two vectors, sentence": "bex1",
+"two vectors, report": "bex1",
+"read together, sentence": "bex1",
+"read together, report": "bex1"
+}
+},
+{
+"doc": "f06",
+"start": 85,
+"name": "Florrie Bexhollow",
+"kind": "new-first",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f06",
+"start": 181,
+"name": "Amos Tindle",
+"kind": "new",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f06",
+"start": 238,
+"name": "Bexhollow",
+"kind": "other-far",
+"answer": null,
+"alone": {
+"rule, no reading": "bex1",
+"commonest": "bex1",
+"shared words, sentence": null,
+"shared words, report": "bex1",
+"two vectors, sentence": null,
+"two vectors, report": "bex1",
+"read together, sentence": null,
+"read together, report": "bex1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f07",
+"start": 0,
+"name": "Ivermoor",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "ive1",
+"commonest": "ive1",
+"shared words, sentence": "ive2",
+"shared words, report": null,
+"two vectors, sentence": "ive2",
+"two vectors, report": "ive2",
+"read together, sentence": null,
+"read together, report": "ive2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "ive2",
+"two vectors, report": "ive2",
+"read together, sentence": null,
+"read together, report": "ive2"
+}
+},
+{
+"doc": "f07",
+"start": 86,
+"name": "Farthingale",
+"kind": "far",
+"answer": "far4",
+"alone": {
+"rule, no reading": "far1",
+"commonest": "far1",
+"shared words, sentence": "far1",
+"shared words, report": "far2",
+"two vectors, sentence": null,
+"two vectors, report": "far2",
+"read together, sentence": null,
+"read together, report": "far2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "far2",
+"two vectors, sentence": null,
+"two vectors, report": "far2",
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f07",
+"start": 258,
+"name": "Farthingale Theatre",
+"kind": "full",
+"answer": "far1",
+"alone": {
+"rule, no reading": "far1",
+"commonest": "far1",
+"shared words, sentence": "far1",
+"shared words, report": "far1",
+"two vectors, sentence": "far1",
+"two vectors, report": "far1",
+"read together, sentence": "far1",
+"read together, report": "far1"
+},
+"grouped": {
+"shared words, sentence": "far1",
+"shared words, report": "far1",
+"two vectors, sentence": "far1",
+"two vectors, report": "far1",
+"read together, sentence": "far1",
+"read together, report": "far1"
+}
+},
+{
+"doc": "f07",
+"start": 285,
+"name": "Percy Farthingale",
+"kind": "other-full",
+"answer": null,
+"alone": {
+"rule, no reading": "far2",
+"commonest": "far2",
+"shared words, sentence": "far2",
+"shared words, report": "far2",
+"two vectors, sentence": "far2",
+"two vectors, report": "far2",
+"read together, sentence": null,
+"read together, report": "far2"
+},
+"grouped": {
+"shared words, sentence": "far2",
+"shared words, report": "far2",
+"two vectors, sentence": "far2",
+"two vectors, report": "far2",
+"read together, sentence": null,
+"read together, report": "far2"
+}
+},
+{
+"doc": "f07",
+"start": 378,
+"name": "Farthingale Fm",
+"kind": "odd",
+"answer": "far3",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "far3",
+"two vectors, report": null,
+"read together, sentence": "far3",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "far3",
+"shared words, report": null,
+"two vectors, sentence": "far3",
+"two vectors, report": null,
+"read together, sentence": "far3",
+"read together, report": null
+}
+},
+{
+"doc": "f08",
+"start": 18,
+"name": "Jack Rudd",
+"kind": "new",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f08",
+"start": 66,
+"name": "Thornquay",
+"kind": "far",
+"answer": "tho2",
+"alone": {
+"rule, no reading": "tho1",
+"commonest": "tho1",
+"shared words, sentence": null,
+"shared words, report": "tho2",
+"two vectors, sentence": "tho1",
+"two vectors, report": "tho2",
+"read together, sentence": "tho1",
+"read together, report": "tho2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "tho2",
+"two vectors, sentence": "tho1",
+"two vectors, report": "tho2",
+"read together, sentence": "tho1",
+"read together, report": "tho2"
+}
+},
+{
+"doc": "f08",
+"start": 164,
+"name": "Gristwood",
+"kind": "near",
+"answer": "gri3",
+"alone": {
+"rule, no reading": "gri1",
+"commonest": "gri1",
+"shared words, sentence": "gri2",
+"shared words, report": null,
+"two vectors, sentence": "gri3",
+"two vectors, report": null,
+"read together, sentence": "gri3",
+"read together, report": "gri1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "gri3",
+"two vectors, report": "gri2",
+"read together, sentence": "gri3",
+"read together, report": "gri1"
+}
+},
+{
+"doc": "f08",
+"start": 245,
+"name": "Ivo Thornquay",
+"kind": "new-first",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "tho1",
+"two vectors, report": null,
+"read together, sentence": "tho1",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "tho1",
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f08",
+"start": 301,
+"name": "Thornquay",
+"kind": "other-far",
+"answer": null,
+"alone": {
+"rule, no reading": "tho1",
+"commonest": "tho1",
+"shared words, sentence": "tho1",
+"shared words, report": "tho2",
+"two vectors, sentence": "tho1",
+"two vectors, report": "tho2",
+"read together, sentence": null,
+"read together, report": "tho2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "tho1",
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f09",
+"start": 0,
+"name": "Conrad Stavering",
+"kind": "full",
+"answer": "sta1",
+"alone": {
+"rule, no reading": "sta1",
+"commonest": "sta1",
+"shared words, sentence": "sta1",
+"shared words, report": "sta1",
+"two vectors, sentence": "sta1",
+"two vectors, report": "sta1",
+"read together, sentence": "sta1",
+"read together, report": "sta1"
+},
+"grouped": {
+"shared words, sentence": "sta1",
+"shared words, report": "sta1",
+"two vectors, sentence": "sta1",
+"two vectors, report": "sta1",
+"read together, sentence": "sta1",
+"read together, report": "sta1"
+}
+},
+{
+"doc": "f09",
+"start": 78,
+"name": "Lettice Stavering",
+"kind": "other-full",
+"answer": null,
+"alone": {
+"rule, no reading": "sta4",
+"commonest": "sta4",
+"shared words, sentence": "sta4",
+"shared words, report": "sta4",
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": "sta4",
+"read together, report": "sta4"
+},
+"grouped": {
+"shared words, sentence": "sta4",
+"shared words, report": "sta4",
+"two vectors, sentence": null,
+"two vectors, report": "sta4",
+"read together, sentence": "sta4",
+"read together, report": "sta4"
+}
+},
+{
+"doc": "f09",
+"start": 171,
+"name": "Larkspire",
+"kind": "near",
+"answer": "lar2",
+"alone": {
+"rule, no reading": "lar1",
+"commonest": "lar1",
+"shared words, sentence": "lar3",
+"shared words, report": "lar2",
+"two vectors, sentence": "lar2",
+"two vectors, report": "lar2",
+"read together, sentence": "lar2",
+"read together, report": "lar2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "lar2",
+"two vectors, sentence": "lar2",
+"two vectors, report": "lar2",
+"read together, sentence": "lar2",
+"read together, report": "lar2"
+}
+},
+{
+"doc": "f09",
+"start": 244,
+"name": "Kit Larkspire",
+"kind": "new-first",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "lar2",
+"two vectors, report": null,
+"read together, sentence": "lar2",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "lar2",
+"two vectors, report": null,
+"read together, sentence": "lar2",
+"read together, report": null
+}
+},
+{
+"doc": "f09",
+"start": 275,
+"name": "Windlestraw",
+"kind": "near",
+"answer": "win3",
+"alone": {
+"rule, no reading": "win1",
+"commonest": "win1",
+"shared words, sentence": "win3",
+"shared words, report": "win3",
+"two vectors, sentence": "win3",
+"two vectors, report": null,
+"read together, sentence": "win3",
+"read together, report": "win1"
+},
+"grouped": {
+"shared words, sentence": "win3",
+"shared words, report": "win3",
+"two vectors, sentence": "win3",
+"two vectors, report": null,
+"read together, sentence": "win3",
+"read together, report": "win1"
+}
+},
+{
+"doc": "f10",
+"start": 31,
+"name": "Arkwell",
+"kind": "near",
+"answer": "ark4",
+"alone": {
+"rule, no reading": "ark1",
+"commonest": "ark1",
+"shared words, sentence": null,
+"shared words, report": "ark2",
+"two vectors, sentence": null,
+"two vectors, report": "ark2",
+"read together, sentence": null,
+"read together, report": "ark2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "ark2",
+"two vectors, sentence": null,
+"two vectors, report": "ark2",
+"read together, sentence": null,
+"read together, report": "ark2"
+}
+},
+{
+"doc": "f10",
+"start": 155,
+"name": "Kettlebrook",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "ket1",
+"commonest": "ket1",
+"shared words, sentence": null,
+"shared words, report": "ket2",
+"two vectors, sentence": null,
+"two vectors, report": "ket2",
+"read together, sentence": null,
+"read together, report": "ket1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "ket2",
+"two vectors, sentence": null,
+"two vectors, report": "ket2",
+"read together, sentence": null,
+"read together, report": "ket1"
+}
+},
+{
+"doc": "f10",
+"start": 235,
+"name": "Arkwell Motors",
+"kind": "full",
+"answer": "ark2",
+"alone": {
+"rule, no reading": "ark2",
+"commonest": "ark2",
+"shared words, sentence": "ark2",
+"shared words, report": "ark2",
+"two vectors, sentence": "ark2",
+"two vectors, report": "ark2",
+"read together, sentence": "ark2",
+"read together, report": "ark2"
+},
+"grouped": {
+"shared words, sentence": "ark2",
+"shared words, report": "ark2",
+"two vectors, sentence": "ark2",
+"two vectors, report": "ark2",
+"read together, sentence": "ark2",
+"read together, report": "ark2"
+}
+},
+{
+"doc": "f10",
+"start": 282,
+"name": "Mabel Frisk",
+"kind": "new",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f11",
+"start": 45,
+"name": "Ellerquist Island",
+"kind": "full",
+"answer": "ell4",
+"alone": {
+"rule, no reading": "ell4",
+"commonest": "ell4",
+"shared words, sentence": "ell4",
+"shared words, report": "ell4",
+"two vectors, sentence": "ell4",
+"two vectors, report": "ell4",
+"read together, sentence": "ell4",
+"read together, report": "ell4"
+},
+"grouped": {
+"shared words, sentence": "ell4",
+"shared words, report": "ell4",
+"two vectors, sentence": "ell4",
+"two vectors, report": "ell4",
+"read together, sentence": "ell4",
+"read together, report": "ell4"
+}
+},
+{
+"doc": "f11",
+"start": 114,
+"name": "Ellerquist",
+"kind": "other-far",
+"answer": null,
+"alone": {
+"rule, no reading": "ell1",
+"commonest": "ell1",
+"shared words, sentence": null,
+"shared words, report": "ell2",
+"two vectors, sentence": "ell3",
+"two vectors, report": null,
+"read together, sentence": "ell3",
+"read together, report": "ell2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "ell2",
+"two vectors, sentence": "ell3",
+"two vectors, report": "ell2",
+"read together, sentence": "ell3",
+"read together, report": "ell2"
+}
+},
+{
+"doc": "f11",
+"start": 209,
+"name": "Ellerquist",
+"kind": "near",
+"answer": "ell2",
+"alone": {
+"rule, no reading": "ell1",
+"commonest": "ell1",
+"shared words, sentence": "ell2",
+"shared words, report": "ell2",
+"two vectors, sentence": "ell2",
+"two vectors, report": null,
+"read together, sentence": "ell2",
+"read together, report": "ell2"
+},
+"grouped": {
+"shared words, sentence": "ell2",
+"shared words, report": "ell2",
+"two vectors, sentence": "ell2",
+"two vectors, report": "ell2",
+"read together, sentence": "ell2",
+"read together, report": "ell2"
+}
+},
+{
+"doc": "f11",
+"start": 286,
+"name": "Pellworth Ins",
+"kind": "odd",
+"answer": "pel3",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "pel3",
+"two vectors, report": null,
+"read together, sentence": "pel3",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "pel3",
+"two vectors, report": null,
+"read together, sentence": "pel3",
+"read together, report": null
+}
+},
+{
+"doc": "f12",
+"start": 0,
+"name": "Corvane",
+"kind": "other-far",
+"answer": null,
+"alone": {
+"rule, no reading": "cor1",
+"commonest": "cor1",
+"shared words, sentence": "cor2",
+"shared words, report": "cor3",
+"two vectors, sentence": null,
+"two vectors, report": "cor1",
+"read together, sentence": null,
+"read together, report": "cor1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "cor3",
+"two vectors, sentence": null,
+"two vectors, report": "cor1",
+"read together, sentence": null,
+"read together, report": "cor1"
+}
+},
+{
+"doc": "f12",
+"start": 105,
+"name": "Windlestraw",
+"kind": "far",
+"answer": "win4",
+"alone": {
+"rule, no reading": "win1",
+"commonest": "win1",
+"shared words, sentence": null,
+"shared words, report": "win1",
+"two vectors, sentence": "win3",
+"two vectors, report": "win1",
+"read together, sentence": "win3",
+"read together, report": "win1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "win1",
+"two vectors, sentence": "win3",
+"two vectors, report": "win1",
+"read together, sentence": "win3",
+"read together, report": "win1"
+}
+},
+{
+"doc": "f12",
+"start": 234,
+"name": "Phyllis Windlestraw",
+"kind": "new-first",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": "win4",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "win4",
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": "win4",
+"read together, report": null
+}
+},
+{
+"doc": "f12",
+"start": 305,
+"name": "Sid Tranter",
+"kind": "new",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f12",
+"start": 372,
+"name": "Windlstraw Hill",
+"kind": "odd",
+"answer": "win1",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "win1",
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "win1",
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f13",
+"start": 0,
+"name": "Gristwood",
+"kind": "far",
+"answer": "gri4",
+"alone": {
+"rule, no reading": "gri1",
+"commonest": "gri1",
+"shared words, sentence": "gri2",
+"shared words, report": "gri3",
+"two vectors, sentence": "gri1",
+"two vectors, report": "gri1",
+"read together, sentence": "gri1",
+"read together, report": "gri1"
+},
+"grouped": {
+"shared words, sentence": "gri2",
+"shared words, report": "gri3",
+"two vectors, sentence": "gri1",
+"two vectors, report": "gri1",
+"read together, sentence": "gri1",
+"read together, report": "gri1"
+}
+},
+{
+"doc": "f13",
+"start": 147,
+"name": "Dewi Gristwood",
+"kind": "new-first",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "gri3",
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": "gri3",
+"read together, report": null
+}
+},
+{
+"doc": "f13",
+"start": 221,
+"name": "Stavering",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "sta1",
+"commonest": "sta1",
+"shared words, sentence": "sta1",
+"shared words, report": "sta1",
+"two vectors, sentence": "sta1",
+"two vectors, report": "sta1",
+"read together, sentence": "sta1",
+"read together, report": "sta2"
+},
+"grouped": {
+"shared words, sentence": "sta1",
+"shared words, report": "sta1",
+"two vectors, sentence": "sta1",
+"two vectors, report": "sta1",
+"read together, sentence": "sta1",
+"read together, report": null
+}
+},
+{
+"doc": "f13",
+"start": 311,
+"name": "Ivermoor",
+"kind": "near",
+"answer": "ive2",
+"alone": {
+"rule, no reading": "ive1",
+"commonest": "ive1",
+"shared words, sentence": "ive2",
+"shared words, report": "ive2",
+"two vectors, sentence": "ive2",
+"two vectors, report": "ive2",
+"read together, sentence": "ive2",
+"read together, report": "ive1"
+},
+"grouped": {
+"shared words, sentence": "ive2",
+"shared words, report": "ive2",
+"two vectors, sentence": "ive2",
+"two vectors, report": "ive2",
+"read together, sentence": "ive2",
+"read together, report": "ive1"
+}
+},
+{
+"doc": "f14",
+"start": 46,
+"name": "Mossgrave",
+"kind": "far",
+"answer": "mos3",
+"alone": {
+"rule, no reading": "mos1",
+"commonest": "mos1",
+"shared words, sentence": "mos1",
+"shared words, report": "mos1",
+"two vectors, sentence": null,
+"two vectors, report": "mos1",
+"read together, sentence": null,
+"read together, report": "mos1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "mos1",
+"two vectors, sentence": null,
+"two vectors, report": "mos1",
+"read together, sentence": null,
+"read together, report": "mos1"
+}
+},
+{
+"doc": "f14",
+"start": 177,
+"name": "Toby Mossgrave",
+"kind": "other-full",
+"answer": null,
+"alone": {
+"rule, no reading": "mos4",
+"commonest": "mos4",
+"shared words, sentence": "mos4",
+"shared words, report": "mos4",
+"two vectors, sentence": "mos4",
+"two vectors, report": "mos4",
+"read together, sentence": "mos4",
+"read together, report": "mos4"
+},
+"grouped": {
+"shared words, sentence": "mos4",
+"shared words, report": "mos4",
+"two vectors, sentence": "mos4",
+"two vectors, report": "mos4",
+"read together, sentence": "mos4",
+"read together, report": "mos4"
+}
+},
+{
+"doc": "f14",
+"start": 269,
+"name": "Hollinrake",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "hol1",
+"commonest": "hol1",
+"shared words, sentence": "hol1",
+"shared words, report": "hol1",
+"two vectors, sentence": null,
+"two vectors, report": "hol1",
+"read together, sentence": null,
+"read together, report": "hol1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "hol1",
+"two vectors, sentence": null,
+"two vectors, report": "hol1",
+"read together, sentence": null,
+"read together, report": "hol1"
+}
+},
+{
+"doc": "f14",
+"start": 361,
+"name": "Thornquay Swim Club",
+"kind": "odd",
+"answer": "tho4",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "tho4",
+"two vectors, report": null,
+"read together, sentence": "tho4",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "tho4",
+"two vectors, report": null,
+"read together, sentence": "tho4",
+"read together, report": null
+}
+},
+{
+"doc": "f15",
+"start": 0,
+"name": "Isaac Dunmarrow",
+"kind": "other-full",
+"answer": null,
+"alone": {
+"rule, no reading": "dun2",
+"commonest": "dun2",
+"shared words, sentence": "dun2",
+"shared words, report": "dun2",
+"two vectors, sentence": "dun2",
+"two vectors, report": "dun2",
+"read together, sentence": "dun2",
+"read together, report": "dun2"
+},
+"grouped": {
+"shared words, sentence": "dun2",
+"shared words, report": "dun2",
+"two vectors, sentence": "dun2",
+"two vectors, report": "dun2",
+"read together, sentence": "dun2",
+"read together, report": "dun2"
+}
+},
+{
+"doc": "f15",
+"start": 119,
+"name": "Rookhampton",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "roo1",
+"commonest": "roo1",
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "roo1",
+"two vectors, report": "roo3",
+"read together, sentence": "roo3",
+"read together, report": "roo3"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "roo1",
+"two vectors, report": "roo3",
+"read together, sentence": "roo3",
+"read together, report": "roo3"
+}
+},
+{
+"doc": "f15",
+"start": 211,
+"name": "Dunmarrow",
+"kind": "near",
+"answer": "dun3",
+"alone": {
+"rule, no reading": "dun1",
+"commonest": "dun1",
+"shared words, sentence": "dun3",
+"shared words, report": "dun3",
+"two vectors, sentence": "dun1",
+"two vectors, report": "dun2",
+"read together, sentence": "dun3",
+"read together, report": "dun2"
+},
+"grouped": {
+"shared words, sentence": "dun3",
+"shared words, report": "dun3",
+"two vectors, sentence": "dun3",
+"two vectors, report": "dun3",
+"read together, sentence": "dun3",
+"read together, report": "dun2"
+}
+},
+{
+"doc": "f15",
+"start": 291,
+"name": "Agnes Kettlebrook",
+"kind": "full",
+"answer": "ket2",
+"alone": {
+"rule, no reading": "ket2",
+"commonest": "ket2",
+"shared words, sentence": "ket2",
+"shared words, report": "ket2",
+"two vectors, sentence": "ket2",
+"two vectors, report": "ket2",
+"read together, sentence": "ket2",
+"read together, report": "ket2"
+},
+"grouped": {
+"shared words, sentence": "ket2",
+"shared words, report": "ket2",
+"two vectors, sentence": "ket2",
+"two vectors, report": "ket2",
+"read together, sentence": "ket2",
+"read together, report": "ket2"
+}
+},
+{
+"doc": "f16",
+"start": 67,
+"name": "Nettlewick",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "net1",
+"commonest": "net1",
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": "net1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": "net2",
+"read together, sentence": null,
+"read together, report": "net1"
+}
+},
+{
+"doc": "f16",
+"start": 138,
+"name": "Corvane",
+"kind": "far",
+"answer": "cor3",
+"alone": {
+"rule, no reading": "cor1",
+"commonest": "cor1",
+"shared words, sentence": "cor2",
+"shared words, report": "cor1",
+"two vectors, sentence": "cor1",
+"two vectors, report": "cor3",
+"read together, sentence": null,
+"read together, report": "cor1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "cor1",
+"two vectors, sentence": null,
+"two vectors, report": "cor3",
+"read together, sentence": null,
+"read together, report": "cor1"
+}
+},
+{
+"doc": "f16",
+"start": 291,
+"name": "Corvane Textiles",
+"kind": "full",
+"answer": "cor4",
+"alone": {
+"rule, no reading": "cor4",
+"commonest": "cor4",
+"shared words, sentence": "cor4",
+"shared words, report": "cor4",
+"two vectors, sentence": "cor4",
+"two vectors, report": "cor4",
+"read together, sentence": "cor4",
+"read together, report": "cor4"
+},
+"grouped": {
+"shared words, sentence": "cor4",
+"shared words, report": "cor4",
+"two vectors, sentence": "cor4",
+"two vectors, report": "cor4",
+"read together, sentence": "cor4",
+"read together, report": "cor4"
+}
+},
+{
+"doc": "f16",
+"start": 350,
+"name": "R'hampton Courier",
+"kind": "odd",
+"answer": "roo2",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f16",
+"start": 394,
+"name": "Hugh Corvane",
+"kind": "new-first",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f17",
+"start": 0,
+"name": "Nettlewick",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "net1",
+"commonest": "net1",
+"shared words, sentence": null,
+"shared words, report": "net1",
+"two vectors, sentence": "net1",
+"two vectors, report": "net1",
+"read together, sentence": null,
+"read together, report": "net3"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "net1",
+"two vectors, sentence": "net1",
+"two vectors, report": "net1",
+"read together, sentence": null,
+"read together, report": "net3"
+}
+},
+{
+"doc": "f17",
+"start": 98,
+"name": "Nettlewick Wood",
+"kind": "full",
+"answer": "net3",
+"alone": {
+"rule, no reading": "net3",
+"commonest": "net3",
+"shared words, sentence": "net3",
+"shared words, report": "net3",
+"two vectors, sentence": "net3",
+"two vectors, report": "net3",
+"read together, sentence": "net3",
+"read together, report": "net3"
+},
+"grouped": {
+"shared words, sentence": "net3",
+"shared words, report": "net3",
+"two vectors, sentence": "net3",
+"two vectors, report": "net3",
+"read together, sentence": "net3",
+"read together, report": "net3"
+}
+},
+{
+"doc": "f17",
+"start": 155,
+"name": "Nettlewick Gaol",
+"kind": "odd",
+"answer": "net1",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "net1",
+"two vectors, report": null,
+"read together, sentence": "net1",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "net1",
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": "net1",
+"read together, report": null
+}
+},
+{
+"doc": "f17",
+"start": 243,
+"name": "Gus Hemlock",
+"kind": "new",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f17",
+"start": 297,
+"name": "Nettlewick",
+"kind": "other-far",
+"answer": null,
+"alone": {
+"rule, no reading": "net1",
+"commonest": "net1",
+"shared words, sentence": "net2",
+"shared words, report": "net1",
+"two vectors, sentence": "net1",
+"two vectors, report": "net1",
+"read together, sentence": null,
+"read together, report": "net3"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "net1",
+"two vectors, sentence": "net1",
+"two vectors, report": "net1",
+"read together, sentence": null,
+"read together, report": "net3"
+}
+},
+{
+"doc": "f18",
+"start": 28,
+"name": "Stavering",
+"kind": "far",
+"answer": "sta2",
+"alone": {
+"rule, no reading": "sta1",
+"commonest": "sta1",
+"shared words, sentence": "sta3",
+"shared words, report": "sta2",
+"two vectors, sentence": null,
+"two vectors, report": "sta2",
+"read together, sentence": null,
+"read together, report": "sta2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "sta2",
+"two vectors, sentence": null,
+"two vectors, report": "sta2",
+"read together, sentence": null,
+"read together, report": "sta2"
+}
+},
+{
+"doc": "f18",
+"start": 179,
+"name": "Arkwell",
+"kind": "other-far",
+"answer": null,
+"alone": {
+"rule, no reading": "ark1",
+"commonest": "ark1",
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "ark1",
+"two vectors, report": "ark1",
+"read together, sentence": null,
+"read together, report": "ark2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "ark3",
+"two vectors, report": "ark1",
+"read together, sentence": "ark3",
+"read together, report": null
+}
+},
+{
+"doc": "f18",
+"start": 294,
+"name": "Hollinrake",
+"kind": "near",
+"answer": "hol2",
+"alone": {
+"rule, no reading": "hol1",
+"commonest": "hol1",
+"shared words, sentence": "hol2",
+"shared words, report": "hol2",
+"two vectors, sentence": "hol2",
+"two vectors, report": "hol2",
+"read together, sentence": "hol2",
+"read together, report": "hol1"
+},
+"grouped": {
+"shared words, sentence": "hol2",
+"shared words, report": "hol2",
+"two vectors, sentence": "hol2",
+"two vectors, report": "hol2",
+"read together, sentence": "hol2",
+"read together, report": "hol1"
+}
+},
+{
+"doc": "f18",
+"start": 306,
+"name": "Stavering Chem",
+"kind": "odd",
+"answer": "sta3",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "sta3",
+"two vectors, report": null,
+"read together, sentence": "sta3",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "sta3",
+"shared words, report": null,
+"two vectors, sentence": "sta3",
+"two vectors, report": null,
+"read together, sentence": "sta3",
+"read together, report": null
+}
+},
+{
+"doc": "f19",
+"start": 0,
+"name": "Bexhollow",
+"kind": "far",
+"answer": "bex2",
+"alone": {
+"rule, no reading": "bex1",
+"commonest": "bex1",
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "bex1",
+"two vectors, report": "bex1",
+"read together, sentence": "bex1",
+"read together, report": "bex1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "bex1",
+"two vectors, report": "bex1",
+"read together, sentence": "bex1",
+"read together, report": "bex1"
+}
+},
+{
+"doc": "f19",
+"start": 126,
+"name": "Bexhollow",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "bex1",
+"commonest": "bex1",
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "bex1",
+"two vectors, report": "bex1",
+"read together, sentence": null,
+"read together, report": "bex1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": "bex1",
+"read together, sentence": null,
+"read together, report": "bex1"
+}
+},
+{
+"doc": "f19",
+"start": 225,
+"name": "Ursula Nettlewick",
+"kind": "full",
+"answer": "net2",
+"alone": {
+"rule, no reading": "net2",
+"commonest": "net2",
+"shared words, sentence": "net2",
+"shared words, report": "net2",
+"two vectors, sentence": "net2",
+"two vectors, report": "net2",
+"read together, sentence": "net2",
+"read together, report": "net2"
+},
+"grouped": {
+"shared words, sentence": "net2",
+"shared words, report": "net2",
+"two vectors, sentence": "net2",
+"two vectors, report": "net2",
+"read together, sentence": "net2",
+"read together, report": "net2"
+}
+},
+{
+"doc": "f19",
+"start": 328,
+"name": "Gristwood Halt",
+"kind": "odd",
+"answer": "gri2",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": "gri1",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": "gri1",
+"read together, report": null
+}
+},
+{
+"doc": "f20",
+"start": 0,
+"name": "Harriet Pellworth",
+"kind": "other-full",
+"answer": null,
+"alone": {
+"rule, no reading": "pel1",
+"commonest": "pel1",
+"shared words, sentence": "pel1",
+"shared words, report": "pel1",
+"two vectors, sentence": "pel1",
+"two vectors, report": "pel1",
+"read together, sentence": "pel1",
+"read together, report": "pel1"
+},
+"grouped": {
+"shared words, sentence": "pel1",
+"shared words, report": "pel1",
+"two vectors, sentence": null,
+"two vectors, report": "pel1",
+"read together, sentence": "pel1",
+"read together, report": "pel1"
+}
+},
+{
+"doc": "f20",
+"start": 143,
+"name": "Pellworth",
+"kind": "far",
+"answer": "pel2",
+"alone": {
+"rule, no reading": "pel1",
+"commonest": "pel1",
+"shared words, sentence": "pel3",
+"shared words, report": "pel1",
+"two vectors, sentence": null,
+"two vectors, report": "pel1",
+"read together, sentence": null,
+"read together, report": "pel1"
+},
+"grouped": {
+"shared words, sentence": "pel3",
+"shared words, report": "pel1",
+"two vectors, sentence": null,
+"two vectors, report": "pel1",
+"read together, sentence": "pel2",
+"read together, report": "pel1"
+}
+},
+{
+"doc": "f20",
+"start": 234,
+"name": "Bexhollow",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "bex1",
+"commonest": "bex1",
+"shared words, sentence": "bex3",
+"shared words, report": null,
+"two vectors, sentence": "bex1",
+"two vectors, report": "bex1",
+"read together, sentence": "bex3",
+"read together, report": "bex1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "bex1",
+"two vectors, report": "bex1",
+"read together, sentence": "bex3",
+"read together, report": "bex1"
+}
+},
+{
+"doc": "f20",
+"start": 319,
+"name": "Thornquay",
+"kind": "far",
+"answer": "tho3",
+"alone": {
+"rule, no reading": "tho1",
+"commonest": "tho1",
+"shared words, sentence": "tho1",
+"shared words, report": null,
+"two vectors, sentence": "tho1",
+"two vectors, report": "tho1",
+"read together, sentence": "tho1",
+"read together, report": "tho1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "tho1",
+"two vectors, report": "tho1",
+"read together, sentence": "tho1",
+"read together, report": "tho1"
+}
+},
+{
+"doc": "f21",
+"start": 0,
+"name": "Vera Hollinrake",
+"kind": "other-full",
+"answer": null,
+"alone": {
+"rule, no reading": "hol2",
+"commonest": "hol2",
+"shared words, sentence": "hol2",
+"shared words, report": "hol2",
+"two vectors, sentence": "hol2",
+"two vectors, report": "hol2",
+"read together, sentence": "hol2",
+"read together, report": "hol2"
+},
+"grouped": {
+"shared words, sentence": "hol2",
+"shared words, report": "hol2",
+"two vectors, sentence": null,
+"two vectors, report": "hol2",
+"read together, sentence": "hol2",
+"read together, report": "hol2"
+}
+},
+{
+"doc": "f21",
+"start": 129,
+"name": "Hollinrake",
+"kind": "far",
+"answer": "hol4",
+"alone": {
+"rule, no reading": "hol1",
+"commonest": "hol1",
+"shared words, sentence": "hol2",
+"shared words, report": "hol2",
+"two vectors, sentence": "hol1",
+"two vectors, report": "hol2",
+"read together, sentence": "hol3",
+"read together, report": "hol2"
+},
+"grouped": {
+"shared words, sentence": "hol2",
+"shared words, report": "hol2",
+"two vectors, sentence": null,
+"two vectors, report": "hol2",
+"read together, sentence": "hol2",
+"read together, report": "hol2"
+}
+},
+{
+"doc": "f21",
+"start": 236,
+"name": "Pellworth",
+"kind": "near",
+"answer": "pel1",
+"alone": {
+"rule, no reading": "pel1",
+"commonest": "pel1",
+"shared words, sentence": "pel1",
+"shared words, report": "pel1",
+"two vectors, sentence": "pel1",
+"two vectors, report": "pel1",
+"read together, sentence": "pel1",
+"read together, report": "pel1"
+},
+"grouped": {
+"shared words, sentence": "pel1",
+"shared words, report": "pel1",
+"two vectors, sentence": "pel1",
+"two vectors, report": "pel1",
+"read together, sentence": "pel1",
+"read together, report": null
+}
+},
+{
+"doc": "f21",
+"start": 337,
+"name": "Loveday Strand",
+"kind": "new",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f22",
+"start": 0,
+"name": "Abel Gristwood",
+"kind": "other-full",
+"answer": null,
+"alone": {
+"rule, no reading": "gri3",
+"commonest": "gri3",
+"shared words, sentence": "gri3",
+"shared words, report": "gri3",
+"two vectors, sentence": null,
+"two vectors, report": "gri3",
+"read together, sentence": null,
+"read together, report": "gri3"
+},
+"grouped": {
+"shared words, sentence": "gri3",
+"shared words, report": "gri3",
+"two vectors, sentence": null,
+"two vectors, report": "gri3",
+"read together, sentence": null,
+"read together, report": "gri3"
+}
+},
+{
+"doc": "f22",
+"start": 64,
+"name": "Gristwood",
+"kind": "near",
+"answer": "gri1",
+"alone": {
+"rule, no reading": "gri1",
+"commonest": "gri1",
+"shared words, sentence": "gri1",
+"shared words, report": "gri1",
+"two vectors, sentence": "gri1",
+"two vectors, report": "gri1",
+"read together, sentence": "gri1",
+"read together, report": "gri1"
+},
+"grouped": {
+"shared words, sentence": "gri1",
+"shared words, report": "gri1",
+"two vectors, sentence": "gri1",
+"two vectors, report": "gri1",
+"read together, sentence": "gri1",
+"read together, report": "gri1"
+}
+},
+{
+"doc": "f22",
+"start": 174,
+"name": "Ellerquist",
+"kind": "far",
+"answer": "ell1",
+"alone": {
+"rule, no reading": "ell1",
+"commonest": "ell1",
+"shared words, sentence": "ell3",
+"shared words, report": null,
+"two vectors, sentence": "ell3",
+"two vectors, report": "ell3",
+"read together, sentence": null,
+"read together, report": "ell2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "ell3",
+"two vectors, report": "ell3",
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f22",
+"start": 328,
+"name": "Ottoline Farthingale",
+"kind": "full",
+"answer": "far4",
+"alone": {
+"rule, no reading": "far4",
+"commonest": "far4",
+"shared words, sentence": "far4",
+"shared words, report": "far4",
+"two vectors, sentence": "far4",
+"two vectors, report": "far4",
+"read together, sentence": "far4",
+"read together, report": "far4"
+},
+"grouped": {
+"shared words, sentence": "far4",
+"shared words, report": "far4",
+"two vectors, sentence": "far4",
+"two vectors, report": "far4",
+"read together, sentence": "far4",
+"read together, report": "far4"
+}
+},
+{
+"doc": "f23",
+"start": 0,
+"name": "Ivermoor",
+"kind": "far",
+"answer": "ive3",
+"alone": {
+"rule, no reading": "ive1",
+"commonest": "ive1",
+"shared words, sentence": null,
+"shared words, report": "ive1",
+"two vectors, sentence": "ive2",
+"two vectors, report": "ive3",
+"read together, sentence": "ive2",
+"read together, report": "ive3"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "ive1",
+"two vectors, sentence": "ive2",
+"two vectors, report": "ive3",
+"read together, sentence": "ive2",
+"read together, report": "ive3"
+}
+},
+{
+"doc": "f23",
+"start": 75,
+"name": "Ivermoor Rowing Club",
+"kind": "full",
+"answer": "ive4",
+"alone": {
+"rule, no reading": "ive4",
+"commonest": "ive4",
+"shared words, sentence": "ive4",
+"shared words, report": "ive4",
+"two vectors, sentence": "ive4",
+"two vectors, report": "ive4",
+"read together, sentence": "ive4",
+"read together, report": "ive4"
+},
+"grouped": {
+"shared words, sentence": "ive4",
+"shared words, report": "ive4",
+"two vectors, sentence": "ive4",
+"two vectors, report": "ive4",
+"read together, sentence": "ive4",
+"read together, report": "ive4"
+}
+},
+{
+"doc": "f23",
+"start": 168,
+"name": "Bettina Ivermoor",
+"kind": "new-first",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "ive3",
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "ive3",
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f23",
+"start": 230,
+"name": "Ivermoor Uni",
+"kind": "odd",
+"answer": "ive1",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "ive1",
+"two vectors, report": null,
+"read together, sentence": "ive1",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "ive1",
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": "ive1",
+"read together, report": null
+}
+},
+{
+"doc": "f23",
+"start": 283,
+"name": "Digby Hask",
+"kind": "new",
+"answer": null,
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": null,
+"read together, sentence": null,
+"read together, report": null
+}
+},
+{
+"doc": "f24",
+"start": 0,
+"name": "Larkspire",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "lar1",
+"commonest": "lar1",
+"shared words, sentence": null,
+"shared words, report": "lar1",
+"two vectors, sentence": "lar2",
+"two vectors, report": "lar2",
+"read together, sentence": "lar2",
+"read together, report": "lar1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "lar1",
+"two vectors, sentence": "lar2",
+"two vectors, report": "lar2",
+"read together, sentence": "lar2",
+"read together, report": "lar1"
+}
+},
+{
+"doc": "f24",
+"start": 89,
+"name": "Larkspire",
+"kind": "other-far",
+"answer": null,
+"alone": {
+"rule, no reading": "lar1",
+"commonest": "lar1",
+"shared words, sentence": "lar3",
+"shared words, report": "lar1",
+"two vectors, sentence": "lar2",
+"two vectors, report": "lar2",
+"read together, sentence": null,
+"read together, report": "lar1"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": "lar1",
+"two vectors, sentence": "lar2",
+"two vectors, report": "lar2",
+"read together, sentence": "lar2",
+"read together, report": "lar1"
+}
+},
+{
+"doc": "f24",
+"start": 170,
+"name": "Rufus Kettlebrook",
+"kind": "full",
+"answer": "ket4",
+"alone": {
+"rule, no reading": "ket4",
+"commonest": "ket4",
+"shared words, sentence": "ket4",
+"shared words, report": "ket4",
+"two vectors, sentence": "ket4",
+"two vectors, report": "ket4",
+"read together, sentence": "ket4",
+"read together, report": "ket4"
+},
+"grouped": {
+"shared words, sentence": "ket4",
+"shared words, report": "ket4",
+"two vectors, sentence": "ket4",
+"two vectors, report": "ket4",
+"read together, sentence": "ket4",
+"read together, report": "ket4"
+}
+},
+{
+"doc": "f24",
+"start": 284,
+"name": "Larkspire Abby",
+"kind": "odd",
+"answer": "lar1",
+"alone": {
+"rule, no reading": null,
+"commonest": null,
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": "lar1",
+"two vectors, report": null,
+"read together, sentence": "lar1",
+"read together, report": null
+},
+"grouped": {
+"shared words, sentence": "lar1",
+"shared words, report": null,
+"two vectors, sentence": "lar1",
+"two vectors, report": null,
+"read together, sentence": "lar1",
+"read together, report": null
+}
+},
+{
+"doc": "f24",
+"start": 300,
+"name": "Dunmarrow",
+"kind": "other-near",
+"answer": null,
+"alone": {
+"rule, no reading": "dun1",
+"commonest": "dun1",
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": "dun2",
+"read together, sentence": "dun2",
+"read together, report": "dun2"
+},
+"grouped": {
+"shared words, sentence": null,
+"shared words, report": null,
+"two vectors, sentence": null,
+"two vectors, report": "dun2",
+"read together, sentence": "dun2",
+"read together, report": "dun2"
+}
+}
+]

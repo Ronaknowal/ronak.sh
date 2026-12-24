@@ -1,0 +1,58 @@
+{
+  "ocr-document-understanding": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/ocr-document-understanding/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T09:32:22.820719+00:00",
+      "manuscript": "src/learn/data/topics/ocr.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/ocr-reading-flow/OcrFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ocr.jsx": "d53324e97b47ae65ecf42fd6ebee3c9eaf681dcd4bace6c050bce42668051720",
+        "src/learn/components/lesson-labs/ocr-reading-flow/OcrFigures.jsx": "c7e3ce6e2ab182cd22740a9fbf8051153472760d18b69402d605dce66d129b16",
+        "src/learn/components/lesson-labs/ocr-reading-flow/OcrLabs.jsx": "a9f92e65d2454b7e46112c1fe5ce09a1bd11020779fb43bea19a37b7f9e0181b",
+        "src/learn/components/lesson-labs/ocr-reading-flow/OcrShared.jsx": "b4c4eb146133be5665431b1f1054912b26b1e1f6d4ac3d07bc8adca598a043d1",
+        "src/learn/components/lesson-labs/ocr-reading-flow/ocr-reader.css": "7b46e826efe9fbaa1cf1e175833b5527a3ea8b80576f817c7e99052f2dbe567a",
+        "src/learn/data/ocr-model.js": "3c0c80003e0b01a89f5bfff0f2ddc9643ae3d86d9d3de1cedb1e2dec137d161a",
+        "src/learn/data/ocr-data.js": "e8947a407352f55682f911bc53899b4b15e2504d365f6853ed6df00512d6c6e1",
+        "public/learn-code/ocr/README.md": "b75850f91243dddb25997e3acee18c516755d896d24dfeb6201df2749a6b4d62",
+        "public/learn-code/ocr/cleaning-NotoSerif.png": "e498cd81a19cc18a12679b8edd5e55798e0385521ffe24088c9d81909ece7991",
+        "public/learn-code/ocr/cleaning-SourceSans.png": "f60b668dada3e89d35d99931c185c27e691be3c68549243480dbf02455f0712f",
+        "public/learn-code/ocr/compare.py": "e2868eec395b22fa1a3f294d40a35beae60951faee056695964cb2de1e5ec856",
+        "public/learn-code/ocr/compare.stdout.txt": "13fa54da660c5280bbc5a28c2c6bf394e369dc7c2100043426998890300f1523",
+        "public/learn-code/ocr/ctc.py": "ec18b946522c748c78d27103407461d598c2c8bbde308fc3585577e1f2e2a70c",
+        "public/learn-code/ocr/ctc.stdout.txt": "870e6700c288093e23ee4742e629294c6a51458547abd59b691fe1481d1d5a24",
+        "public/learn-code/ocr/data-provenance.md": "1d50d7db45472425e28888fa1643fd0db20fa60144b33ec8d3ea0702a30aa1c8",
+        "public/learn-code/ocr/library.py": "e27069c3bbb2163a150c7ae97bfbb7d04aafcd9ab3689483d257f5f29b081d5e",
+        "public/learn-code/ocr/library.stdout.txt": "81026e7f73831dcea930987e701b4913e1d2cf2c59e15ac198131c4265f718b9",
+        "public/learn-code/ocr/list-0.png": "e7f076ce308cdf9747f1ce6dab3db8876ac79bd86836fac745081cdacb6db998",
+        "public/learn-code/ocr/list-1.png": "cd21ba579ec06a08f16d4e2a024787ee8c11a2f5ff4ac8a52f713d2d5071697f",
+        "public/learn-code/ocr/list-2.png": "f7866fce71eba055ef41a719d6a3aebbf9375773ab8022b9d88aeedde3e80a22",
+        "public/learn-code/ocr/list-3.png": "001a91bca00872b2c0d4b6a5929c7d3ecf7ae5ba813138ed9245e2aecd05491b",
+        "public/learn-code/ocr/list-4.png": "539112d52fd7dee1880721afb4f3c6b5272042975a38185938a4f314f13747ba",
+        "public/learn-code/ocr/list-5.png": "2efde5a763f77192f723815fee6460b7b367a7e001c03c1d71c2b8129e0577a4",
+        "public/learn-code/ocr/notice.json": "6113b6fbad72a4e573c00ea4188050e3c5bd67b4fdc8508751ba5293c69233c7",
+        "public/learn-code/ocr/notice.png": "d81cd254bc9b0bee29151ff793c92c1b0d406e9b7d60786a14f6ad24e91b96bc",
+        "public/learn-code/ocr/order.py": "081ba3f1a68381bac7f6a02037b6ebd34b07eee07cb41bf43dd2d5ce7e46fc14",
+        "public/learn-code/ocr/order.stdout.txt": "73c2f81036871cc75be8320e93bb22f0af70003a24008a53e21b134098cde414",
+        "public/learn-code/ocr/page.py": "fb2a53fa6b7daece4fa013c94d9895b714f2cd11de86dc4506781cfb94178d2d",
+        "public/learn-code/ocr/prepare.py": "bc442c54fb9f9f17d073e6c57d1f378d72b0e92fa8c7c29a3676fa97fae19311",
+        "public/learn-code/ocr/prepare.stdout.txt": "718d8ca8827b327db0ff4dea88dbd45028cbe0c4cfb0cd037219588adca97a60",
+        "public/learn-code/ocr/reader.py": "237f5f6e80538c16af724f525b5fdef5e8113f4a6fc3f8d92ee3c1e5c77ad9dc",
+        "public/learn-code/ocr/readings.json": "0f4e3f59111302467cf59139baea7aeeeeedf44477cb46872b321aa7b84b6d82",
+        "public/learn-code/ocr/rows-0.png": "2e5751c7acd78bd074c920c43e0df16f22fcfe1ddcf5ebf3ad3cb0f55beb8585",
+        "public/learn-code/ocr/rows-3.png": "fca140c0dd4298ce9dfeebf83f17ae8fd977c86b6076c6e9eed01df1e7410dee",
+        "public/learn-code/ocr/scores.py": "d703e809acf7e3466d50c54ed453a37dce3c2ede7b7400547eebeb194d66cc20",
+        "public/learn-code/ocr/scores.stdout.txt": "7f3eb3452dcfd1b529eb4dd977f0b7f6be619d9165eb45f74bc3ad3f6f95987e",
+        "public/learn-code/ocr/skip.png": "1d587ae2b8890e2997f6df552e86de51dd8805104974b2b599cc98540b1e6acb",
+        "public/learn-code/ocr/word-list-counts.json": "4d3fe1af1b12d1ebdb38c4504210951c7f7afe8944b452fdfdedc32e39483e34",
+        "public/learn-code/ocr/words.txt": "28038e7f4ad7648423098633e4478aed0ac98656ea6131829f92575da3fa11e6"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure review of the built lesson."
+  }
+}

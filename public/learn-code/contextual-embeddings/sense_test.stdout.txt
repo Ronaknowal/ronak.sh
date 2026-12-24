@@ -1,0 +1,61 @@
+device: cpu
+words per sentence: plain 8.3, crossed 12.0
+
+BERT: sentences placed with the right sense
+entry       0   1   2   3   4   5   6   7   8   9  10  11  12
+plain /80  43  72  76  76  77  77  77  77  75  77  77  76  78
+crossed/48 25  27  27  27  28  30  31  32  33  34  35  36  34
+
+entry chosen on the plain sentences: 12
+plain    BERT 78/80   nearby-word rule 47/80   difference +31, 95% interval +23 to +39
+crossed  BERT 34/48   nearby-word rule 33/48   difference +1, 95% interval -6 to +8
+
+crossed, out of 6 per word
+  bank    BERT 6   rule 5
+  bat     BERT 3   rule 3
+  letter  BERT 5   rule 4
+  match   BERT 6   rule 4
+  mouse   BERT 1   rule 4
+  plant   BERT 4   rule 5
+  seal    BERT 4   rule 2
+  spring  BERT 5   rule 6
+
+crossed sentences BERT placed wrongly
+  [animal] During the ball game a bat circled above the players and squeaked.
+  [animal] The baseball team found a bat asleep in the roof of the stadium.
+  [club] In the dark cave he found an old wooden bat with a cracked handle.
+  [coil] The flower pot stands on a spring that bounces when touched.
+  [animal] Beside the leaking pipe a seal lifted its whiskers.
+  [animal] He put down the envelope and watched the seal swim away.
+  [factory] Trees and grass surround the plant where engines are built.
+  [factory] Fresh leaves are delivered to the plant and packed by machines.
+  [mail] The boy who could not read the alphabet kept the letter in its envelope.
+  [animal] Behind the computer the mouse had hidden three babies.
+  [animal] The programmer screamed when the mouse ran over the keyboard.
+  [animal] Last night a mouse chewed through the cable of the screen.
+  [device] The cat jumped on the desk and chewed the cable of a mouse.
+  [device] She plugged in a grey mouse shaped like a small animal.
+
+the nearby-word rule with other reaches; difference = BERT - rule, 95% interval
+  2 places        plain 40   crossed 30   crossed difference +4, -2 to +10
+  3 places        plain 47   crossed 33   crossed difference +1, -6 to +8
+  4 places        plain 53   crossed 35   crossed difference -1, -8 to +6
+  whole sentence  plain 48   crossed 25   crossed difference +9, +3 to +15
+
+BERT, entry 12, text cut off after the word (examples cut too)
+plain    whole 78/80   cut 68/80   difference +10, 95% interval +5 to +15
+crossed  whole 34/48   cut 22/48   difference +12, 95% interval +7 to +18
+
+BERT, entry 12, the same with a full stop put back (examples cut too)
+plain    whole 78/80   cut 71/80   difference +7, 95% interval +2 to +12
+crossed  whole 34/48   cut 23/48   difference +11, 95% interval +5 to +17
+
+GPT-2, a different model: sentences placed with the right sense
+entry       0   1   2   3   4   5   6   7   8   9  10  11  12
+plain /80  40  57  59  71  70  70  70  68  69  66  65  66  67
+crossed/48 24  19  22  24  23  26  29  29  28  30  30  31  28
+entry chosen on the plain sentences: 3
+
+12 pairs of texts with the same beginning
+  BERT   entry 12 largest change in any number, all entries 3.54765   lowest cosine 0.337   right sense 23/24
+  GPT-2  entry 3  largest change in any number, all entries 0.00000   lowest cosine 1.000   right sense 12/24

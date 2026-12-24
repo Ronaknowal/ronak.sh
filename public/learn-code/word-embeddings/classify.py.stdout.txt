@@ -1,0 +1,31 @@
+7,599 test texts, 16.6% have a near-copy in the training texts
+
+40 labelled texts              all test texts   no near-copy   lowest and highest of 10 draws
+TF-IDF, labelled texts only       0.540            0.536          0.514 0.572   skip-gram ahead by +0.228 to +0.308
+naive Bayes, labelled texts only  0.553            0.549          0.523 0.582   skip-gram ahead by +0.211 to +0.294
+TF-IDF, weights from all texts    0.558            0.554          0.525 0.586   skip-gram ahead by +0.222 to +0.292
+TF-IDF + SVD                      0.640            0.638          0.613 0.662   skip-gram ahead by +0.134 to +0.212
+counts + SVD words                0.803            0.804          0.777 0.824   skip-gram ahead by -0.010 to +0.034
+skip-gram                         0.818            0.820          0.793 0.845   skip-gram ahead by +0.000 to +0.000
+GloVe                             0.710            0.709          0.654 0.748   skip-gram ahead by +0.088 to +0.139
+random vectors                    0.294            0.293          0.255 0.310   skip-gram ahead by +0.503 to +0.568
+
+200 labelled texts              all test texts   no near-copy   lowest and highest of 10 draws
+TF-IDF, labelled texts only       0.740            0.738          0.713 0.762   skip-gram ahead by +0.078 to +0.140
+naive Bayes, labelled texts only  0.760            0.759          0.738 0.778   skip-gram ahead by +0.061 to +0.115
+TF-IDF, weights from all texts    0.745            0.743          0.717 0.768   skip-gram ahead by +0.072 to +0.135
+TF-IDF + SVD                      0.788            0.787          0.768 0.803   skip-gram ahead by +0.037 to +0.083
+counts + SVD words                0.849            0.851          0.836 0.861   skip-gram ahead by -0.033 to +0.015
+skip-gram                         0.849            0.851          0.822 0.857   skip-gram ahead by +0.000 to +0.000
+GloVe                             0.770            0.770          0.762 0.779   skip-gram ahead by +0.052 to +0.095
+random vectors                    0.339            0.336          0.318 0.352   skip-gram ahead by +0.475 to +0.537
+
+1000 labelled texts              all test texts   no near-copy   lowest and highest of 10 draws
+TF-IDF, labelled texts only       0.835            0.835          0.829 0.842   skip-gram ahead by +0.023 to +0.040
+naive Bayes, labelled texts only  0.853            0.854          0.845 0.860   skip-gram ahead by +0.004 to +0.021
+TF-IDF, weights from all texts    0.837            0.837          0.831 0.844   skip-gram ahead by +0.021 to +0.038
+TF-IDF + SVD                      0.835            0.835          0.826 0.843   skip-gram ahead by +0.018 to +0.036
+counts + SVD words                0.870            0.872          0.865 0.873   skip-gram ahead by -0.009 to +0.004
+skip-gram                         0.865            0.868          0.861 0.870   skip-gram ahead by +0.000 to +0.000
+GloVe                             0.807            0.807          0.801 0.812   skip-gram ahead by +0.050 to +0.065
+random vectors                    0.415            0.409          0.395 0.430   skip-gram ahead by +0.434 to +0.465

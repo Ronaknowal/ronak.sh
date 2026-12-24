@@ -1,0 +1,14 @@
+400 drawn patients, 196 with a nodule; 0.5 means the quantity tells nothing
+quantity                             AUC   95% interval over patients
+mean HU, whole picture              0.48   0.43 to 0.53
+mean HU, lung                       0.45   0.39 to 0.51
+lung size                           0.51   0.46 to 0.57
+body size                           0.49   0.44 to 0.55
+bright volume in the lung           0.51   0.45 to 0.56
+largest bright area in a slice      0.52   0.46 to 0.57
+widest bright place in a slice      0.53   0.47 to 0.58
+number of bright parts              0.50   0.44 to 0.56
+* number of vessels                 0.37   0.32 to 0.42
+* vessel ends inside the lung       0.32   0.27 to 0.38
+* longest vessel                    0.48   0.42 to 0.53
+* taken from the drawing itself; a program that reads the picture cannot count these without telling tubes from balls

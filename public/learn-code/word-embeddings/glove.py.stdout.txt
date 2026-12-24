@@ -1,0 +1,15 @@
+non-empty cells: 8,460,659 (1.2% of the table)
+filled cells with a count of 100 or more: 0.20%
+pass  1  average weighted squared error 0.0699
+pass  2  average weighted squared error 0.0504
+pass  3  average weighted squared error 0.0469
+pass  4  average weighted squared error 0.0442
+pass  5  average weighted squared error 0.0415
+pass  6  average weighted squared error 0.0391
+pass  7  average weighted squared error 0.0370
+pass  8  average weighted squared error 0.0352
+pass  9  average weighted squared error 0.0335
+pass 10  average weighted squared error 0.0321
+pass 11  average weighted squared error 0.0308
+pass 12  average weighted squared error 0.0296
+finished in 311 s

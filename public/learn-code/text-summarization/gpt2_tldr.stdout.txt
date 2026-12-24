@@ -1,0 +1,16 @@
+most likely token each time:
+  The Tarn Island ferry will stop running on Monday for nine days of engine repairs. Engineers found a cracked engine mount on the ferry during a safety check on Thursday. The cracked mount must be replaced before the ferry can run again
+
+sampled from the best two, seed 0:
+  The Tarn island ferry is running on Monday. The Tarn Island ferry is running on Monday.
+
+Read or Share this story: http://usat.ly/1eQXQ4w
+
+sampled from the best two, seed 1:
+  Tarn Island is running on a broken ferry. The Tarn Island ferry will stop running on Monday for nine days of engine repairs.
+The Tarn Island ferry will stop running on Monday for nine days of engine repairs.
+
+sampled from the best two, seed 2:
+  The Tarn Island Ferry is a ferry that will run on Monday. It is not expected to run again until the next day.
+Posted by: Ace at 11:00 PM
+This is a rush transcript. Copy may

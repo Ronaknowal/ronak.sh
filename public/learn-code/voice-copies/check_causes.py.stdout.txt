@@ -1,0 +1,16 @@
+Distance to the true table in dB, mean of 60 test voices
+  10 s, fit for 10 s                                 1.92
+  60 s, fit for 60 s                                 1.95
+  60 s, fit for 10 s                                 1.90
+  heights read from 60 s                             1.46
+  the same, average error of the reading removed     1.05
+  vector, 3 s, eight microphones                     9.01
+  pieces, 3 s, eight microphones                     7.98
+  vector, 3 s, the same without hiss                 2.35
+  pieces, 3 s, the same without hiss                 2.13
+  vector, 10 s, eight microphones                   15.78
+  pieces, 10 s, eight microphones                   13.49
+  vector, 10 s, fit for 3 s                          8.90
+  pieces, 10 s, setting for 3 s                     11.43
+Vector: nearer with 60 s than with 10 s for 41 of 60 voices; largest loss 3.34 dB
+Loudest to quietest height within a vowel: 93 dB on average, 85 to 101 by voice

@@ -1,0 +1,5 @@
+share told apart (balanced accuracy), lowest and highest of five repeats
+  first program   all 64 counts    0.90 to 0.92
+  first program   total ink alone  0.69 to 0.72
+  second program  all 64 counts    0.80 to 0.84
+  second program  total ink alone  0.57 to 0.61

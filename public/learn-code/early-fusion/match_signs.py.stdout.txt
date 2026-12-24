@@ -1,0 +1,5 @@
+corners read rightly: 100.0%
+Same     100.0%
+Add up   100.0%
+Flip     100.0%
+Look up  100.0%

@@ -1,0 +1,353 @@
+{
+ "extra": {
+  "{P}": "Zelda Nyberg",
+  "{C}": "Jasper Maps",
+  "{L}": "Plzen"
+ },
+ "person-company": {
+  "new_names": [
+   [
+    "Xaver Hollis",
+    "Violet Lamps"
+   ],
+   [
+    "Yusuf Ilves",
+    "Tundra Lamps"
+   ],
+   [
+    "Tariq Hollis",
+    "Jasper Yachts"
+   ],
+   [
+    "Tariq Kovac",
+    "Saffron Maps"
+   ],
+   [
+    "Selma Nyberg",
+    "Jasper Clocks"
+   ]
+  ],
+  "known_names_new_pair": [
+   [
+    "Ada Lunde",
+    "Sable Steel"
+   ],
+   [
+    "Hedda Pahl",
+    "Bracken Foods"
+   ],
+   [
+    "Edda Marsh",
+    "Cedar Paper"
+   ],
+   [
+    "Gita Ortiz",
+    "Meadow Labs"
+   ],
+   [
+    "Hedda Haas",
+    "Meadow Paper"
+   ]
+  ],
+  "seen_pair": {
+   "founded": [
+    [
+     "Carla Tully",
+     "Halden Steel"
+    ],
+    [
+     "Femi Pahl",
+     "Onyx Labs"
+    ],
+    [
+     "Gita Frost",
+     "Northlight Steel"
+    ]
+   ],
+   "works_for": [
+    [
+     "Carla Frost",
+     "Coral Foods"
+    ],
+    [
+     "Edda Tully",
+     "Bracken Paper"
+    ],
+    [
+     "Jonas Tully",
+     "Northlight Steel"
+    ]
+   ],
+   "left": [
+    [
+     "Hedda Novak",
+     "Onyx Paper"
+    ],
+    [
+     "Hedda Rossi",
+     "Cedar Glass"
+    ],
+    [
+     "Iris Pahl",
+     "Northlight Labs"
+    ]
+   ],
+   "no fact": [
+    [
+     "Benno Silva",
+     "Bracken Steel"
+    ],
+    [
+     "Hedda Frost",
+     "Halden Glass"
+    ],
+    [
+     "Hedda Ortiz",
+     "Meadow Steel"
+    ]
+   ]
+  }
+ },
+ "person-city": {
+  "new_names": [
+   [
+    "Yusuf Lamb",
+    "Murcia"
+   ],
+   [
+    "Tariq Nyberg",
+    "Uppsala"
+   ],
+   [
+    "Wanda Nyberg",
+    "Coimbra"
+   ],
+   [
+    "Una Nyberg",
+    "Rostock"
+   ],
+   [
+    "Vasco Grau",
+    "Perugia"
+   ]
+  ],
+  "known_names_new_pair": [
+   [
+    "Dario Lunde",
+    "Utrecht"
+   ],
+   [
+    "Iris Ortiz",
+    "Metz"
+   ],
+   [
+    "Gita Novak",
+    "Tampere"
+   ],
+   [
+    "Jonas Lunde",
+    "Odense"
+   ],
+   [
+    "Femi Ortiz",
+    "Derby"
+   ]
+  ],
+  "seen_pair": {
+   "born_in": [
+    [
+     "Dario Novak",
+     "Siena"
+    ],
+    [
+     "Dario Okoro",
+     "Odense"
+    ],
+    [
+     "Jonas Lunde",
+     "Lisbon"
+    ]
+   ],
+   "lives_in": [
+    [
+     "Ada Pahl",
+     "Bologna"
+    ],
+    [
+     "Edda Tully",
+     "Split"
+    ],
+    [
+     "Kira Ortiz",
+     "Zagreb"
+    ]
+   ],
+   "no fact": [
+    [
+     "Benno Frost",
+     "Dresden"
+    ],
+    [
+     "Benno Ortiz",
+     "Tampere"
+    ],
+    [
+     "Jonas Pahl",
+     "Split"
+    ]
+   ]
+  }
+ },
+ "company-company": {
+  "new_names": [
+   [
+    "Jasper Lamps",
+    "Jasper Shoes"
+   ],
+   [
+    "Saffron Lamps",
+    "Indigo Yachts"
+   ],
+   [
+    "Saffron Radio",
+    "Tundra Yachts"
+   ],
+   [
+    "Violet Shoes",
+    "Jasper Clocks"
+   ],
+   [
+    "Indigo Clocks",
+    "Violet Yachts"
+   ]
+  ],
+  "known_names_new_pair": [
+   [
+    "Northlight Paper",
+    "Coral Paper"
+   ],
+   [
+    "Meadow Tools",
+    "Sable Press"
+   ],
+   [
+    "Coral Motors",
+    "Sable Glass"
+   ],
+   [
+    "Coral Labs",
+    "Coral Foods"
+   ],
+   [
+    "Meadow Glass",
+    "Bracken Glass"
+   ]
+  ],
+  "seen_pair": {
+   "acquired": [
+    [
+     "Bracken Tools",
+     "Sable Foods"
+    ],
+    [
+     "Coral Press",
+     "Halden Press"
+    ],
+    [
+     "Northlight Press",
+     "Cedar Press"
+    ]
+   ],
+   "no fact": [
+    [
+     "Coral Foods",
+     "Onyx Foods"
+    ],
+    [
+     "Coral Foods",
+     "Sable Press"
+    ],
+    [
+     "Coral Labs",
+     "Northlight Press"
+    ]
+   ]
+  }
+ },
+ "company-city": {
+  "new_names": [
+   [
+    "Tundra Yachts",
+    "Parma"
+   ],
+   [
+    "Saffron Shoes",
+    "Bergamo"
+   ],
+   [
+    "Indigo Yachts",
+    "Namur"
+   ],
+   [
+    "Indigo Maps",
+    "Perugia"
+   ],
+   [
+    "Violet Yachts",
+    "Uppsala"
+   ]
+  ],
+  "known_names_new_pair": [
+   [
+    "Coral Press",
+    "Reims"
+   ],
+   [
+    "Coral Tools",
+    "Zagreb"
+   ],
+   [
+    "Onyx Motors",
+    "Turin"
+   ],
+   [
+    "Bracken Foods",
+    "Verona"
+   ],
+   [
+    "Bracken Press",
+    "Lisbon"
+   ]
+  ],
+  "seen_pair": {
+   "based_in": [
+    [
+     "Meadow Labs",
+     "Bristol"
+    ],
+    [
+     "Northlight Press",
+     "Lisbon"
+    ],
+    [
+     "Sable Motors",
+     "Metz"
+    ]
+   ],
+   "no fact": [
+    [
+     "Coral Steel",
+     "Siena"
+    ],
+    [
+     "Halden Labs",
+     "Metz"
+    ],
+    [
+     "Onyx Foods",
+     "Krakow"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,28 @@
+500 test scenes, scored on cuda
+                                accuracy  mean IoU |  mask IoU:  table   cloth     cup   plate   spoon | mean boundary IoU, 2 px
+skips, cross-entropy           1 0.970     0.820    |            0.977   0.971   0.803   0.827   0.519 |  0.581
+skips, cross-entropy           2 0.976     0.850    |            0.981   0.976   0.842   0.863   0.591 |  0.637
+skips, cross-entropy           3 0.977     0.851    |            0.981   0.977   0.843   0.867   0.587 |  0.640
+zeros for skips, cross-entropy 1 0.943     0.666    |            0.948   0.932   0.685   0.726   0.041 |  0.289
+zeros for skips, cross-entropy 2 0.944     0.664    |            0.946   0.933   0.704   0.738   0.000 |  0.289
+zeros for skips, cross-entropy 3 0.950     0.683    |            0.952   0.940   0.727   0.781   0.016 |  0.316
+skips, cross-entropy + Dice    1 0.976     0.863    |            0.980   0.973   0.849   0.866   0.645 |  0.643
+skips, cross-entropy + Dice    2 0.981     0.888    |            0.983   0.979   0.883   0.898   0.699 |  0.707
+skips, cross-entropy + Dice    3 0.981     0.886    |            0.983   0.979   0.879   0.896   0.692 |  0.697
+
+Differences in pairs of runs; interval: 95%, test scenes drawn again 2,000 times
+skips - zeros mean boundary IoU, 2 px  runs +0.292 +0.348 +0.324   mean +0.322   [+0.316, +0.328]  main
+skips - mix   spoon mask IoU           runs -0.126 -0.108 -0.105   mean -0.113   [-0.120, -0.107]  main
+skips - zeros mean mask IoU            runs +0.153 +0.186 +0.168   mean +0.169   [+0.165, +0.173]
+skips - zeros spoon mask IoU           runs +0.478 +0.591 +0.571   mean +0.547   [+0.534, +0.560]
+skips - mix   mean mask IoU            runs -0.043 -0.038 -0.035   mean -0.039   [-0.041, -0.036]
+skips - mix   mean boundary IoU, 2 px  runs -0.062 -0.070 -0.057   mean -0.063   [-0.066, -0.060]
+
+Objects as connected pieces: PQ, mean of cup, plate and spoon
+true class maps                  SQ 0.944  RQ 0.848  PQ 0.801   pairs 2124, unmatched 300, missed 456
+skips, run 1                     SQ 0.801  RQ 0.402  PQ 0.330   pairs 1458, unmatched 3516, missed 1122
+The same on the first 40 scenes
+true class maps                  SQ 0.954  RQ 0.878  PQ 0.838   pairs 176, unmatched 22, missed 27
+skips, run 1                     SQ 0.790  RQ 0.472  PQ 0.382   pairs 131, unmatched 242, missed 72
+without pieces under 30 pixels   SQ 0.791  RQ 0.674  PQ 0.543   pairs 130, unmatched 58, missed 73
+unmatched pieces of run 1: 242, of them 122 with at most 3 pixels; middle size 3

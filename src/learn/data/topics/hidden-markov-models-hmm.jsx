@@ -415,6 +415,7 @@ const hiddenMarkovModelsContent = {
       ['Turn a self-transition into a duration assumption and back', 'Section 9, the duration investigation, practice 7'],
       ['Count free parameters and say what would change that count', 'Section 9, the parameter table'],
     ]} />
+    <Prose>The same kind of search finds the beat of a song: <a href="/learn/topic/music-information-retrieval-beat-tracking-chord-recognition-genre#4-the-best-beat-path">Music Information Retrieval</a> keeps the best path that ends at each moment and then walks back, with a price for uneven steps in place of transition probabilities.</Prose>
     <Prose>The next lesson, <a href="/learn/path/full-curriculum/bayesian-networks-causal-graphical-models?module=classical-ml">Bayesian Networks &amp; Causal Graphical Models</a>, makes the graph and its conditional independences explicit: this lesson used one particular chain structure, and that lesson asks what any graph implies. After it, <a href="/learn/path/full-curriculum/conditional-random-fields-crf?module=classical-ml">Conditional Random Fields</a> revisits sequence labelling from the conditional perspective, and returns to exactly the tagging task in section 8 with a model that can use features of the input the emission table here could not.</Prose></section>
 
     <Sources alternatives={<><Prose>Use these after the core route. The lesson is self-contained; these offer a second explanation or a fuller reference.</Prose><ul>

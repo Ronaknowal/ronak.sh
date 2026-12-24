@@ -1,0 +1,14 @@
+t                    [-1.   1.2 -0.5]
+camera coordinates   [ 0.5  -0.25  2.  ]
+normalised           [ 0.25  -0.125]
+before dividing      [1039.  279.    2.]
+pixel (u, v)         (519.5, 139.5)
+cv2.projectPoints    [519.5 139.5]
+
+ray, scaled to Z = 1 [ 0.25  -0.125  1.   ]  length 1.0383
+Z = 1 m: room point [1.25  1.5   1.325], distance 1.038 m, pixel [519.5 139.5]
+Z = 2 m: room point [1.5  2.5  1.45], distance 2.077 m, pixel [519.5 139.5]
+Z = 4 m: room point [2.  4.5 1.7], distance 4.153 m, pixel [519.5 139.5]
+
+half-size picture: principal point [159.5 119.5]
+pixel from its K [259.5  69.5]  pixel moved directly [259.5  69.5]

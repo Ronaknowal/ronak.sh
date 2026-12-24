@@ -1,0 +1,15 @@
+couch  given by 5: leave one out 1.00, short formula 1.00
+sofa   given by 3: leave one out 0.90, short formula 1.00
+bed    given by 2: leave one out 0.60, short formula 0.67
+chair  given by 0: leave one out 0.00, short formula 0.00
+
+no reference uses the new wording: mean CIDEr of 500 scenes
+  right, usual wording 8.5 | one wrong color, usual wording 5.3 | right, new wording 0.2
+  the wrong color beats the right new wording in 500 of 500
+
+one reference uses it: mean CIDEr of 500 scenes
+  right, usual wording 7.4 | one wrong color, usual wording 4.7 | right, new wording 5.0
+  the wrong color beats the right new wording in 0 of 500
+
+invented objects: 1 of 6 named; captions with one: 1 of 3
+always yes: right 50%, share of yes 100%, F1 0.67

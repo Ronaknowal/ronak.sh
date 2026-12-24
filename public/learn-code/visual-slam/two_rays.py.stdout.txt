@@ -1,0 +1,12 @@
+camera 1 sees x_n = 0.2, u = 479.50; camera 2 sees (-0.016, 2.088), u = 313.37
+second ray in room directions (-0.2874, 0.9579); Z1 = 2.000, Z2 = 2.088; point [0.4 2. ]
+
+A point 4 m away, 0.5 pixel noise in both pictures, 4,000 draws
+  baseline   angle between rays   median depth error   middle 90% of depths
+    0.02 m          0.3 degrees             0.460 m       3.10 to 5.67 m
+    0.05 m          0.7 degrees             0.193 m       3.58 to 4.53 m
+    0.10 m          1.4 degrees             0.098 m       3.78 to 4.25 m
+    0.20 m          2.9 degrees             0.047 m       3.89 to 4.12 m
+    0.40 m          5.7 degrees             0.023 m       3.94 to 4.06 m
+    0.80 m         11.3 degrees             0.011 m       3.97 to 4.03 m
+largest difference from cv2.triangulatePoints: 1e-13 m

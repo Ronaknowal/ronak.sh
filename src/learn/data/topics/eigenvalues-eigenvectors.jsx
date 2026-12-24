@@ -151,6 +151,7 @@ export default {
     <Checkpoint prompt="A centered covariance has eigenvalues 9, 4, 1. What fraction of total variance do two leading directions retain? Is the total squared reconstruction error 1?">
       <Prose>The retained fraction is 13/14, about 92.9%. If covariance used n−1, the total squared reconstruction error is (n−1)×1, not 1. The discarded sample variance and the unnormalized sum of errors are related but different quantities.</Prose>
     </Checkpoint>
+    <Prose>Two eigenvalues can also say whether a small patch of a video can be followed: <a href="/learn/topic/optical-flow-video-understanding#3-let-a-window-vote">Optical Flow &amp; Video Understanding</a> uses the smaller one to tell a corner from an edge.</Prose>
 
     <H2>6. Recognize modes in other systems</H2>
     <H3>Mixing separates a conserved amount from a shrinking imbalance</H3>

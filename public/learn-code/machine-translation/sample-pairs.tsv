@@ -1,0 +1,58 @@
+spanish	english	planted_fault
+Abrir el archivo nuevo	Open the new file	
+Cerrar el archivo	Close the file	
+Guardar el archivo	Save the file	
+Borrar el archivo	Delete the file	
+Abrir la carpeta nueva	Open the new folder	
+Cerrar la carpeta	Close the folder	
+Borrar la carpeta	Delete the folder	
+Abrir la foto	Open the photo	
+Guardar la foto	Save the photo	
+Borrar la foto	Delete the photo	
+Mostrar las fotos recientes	Show the recent photos	
+Mostrar los archivos recientes	Show the recent files	
+Mostrar las carpetas vacías	Show the empty folders	
+Borrar las carpetas vacías	Delete the empty folders	
+Borrar las fotos seleccionadas	Delete the selected photos	
+Copiar las fotos seleccionadas	Copy the selected photos	
+Copiar los archivos seleccionados	Copy the selected files	
+Guardar una copia del archivo	Save a copy of the file	
+Guardar una copia de la foto	Save a copy of the photo	
+No es posible abrir la foto	Cannot open the photo	
+No es posible guardar la foto	Cannot save the photo	
+No es posible borrar la carpeta	Cannot delete the folder	
+No es posible copiar los archivos	Cannot copy the files	
+La carpeta está vacía	The folder is empty	
+El archivo está abierto	The file is open	
+La foto es demasiado grande	The photo is too large	
+El archivo es demasiado grande	The file is too large	
+El nombre es demasiado largo	The name is too long	
+Cambiar el nombre del archivo	Change the name of the file	
+Cambiar el nombre de la carpeta	Change the name of the folder	
+Escribir un nombre para la carpeta	Type a name for the folder	
+Escribir un nombre para la foto	Type a name for the photo	
+Enviar la foto por correo	Send the photo by email	
+Enviar 3 fotos por correo	Send 3 photos by email	
+Borrar 5 archivos	Delete 5 files	
+Copiar 12 fotos en la carpeta	Copy 12 photos into the folder	
+Buscar una palabra en el archivo	Find a word in the file	
+Buscar una foto en la carpeta	Find a photo in the folder	
+Girar la foto a la izquierda	Rotate the photo to the left	
+Girar la foto a la derecha	Rotate the photo to the right	
+Usar un fondo azul	Use a blue background	
+Usar un fondo rojo	Use a red background	
+Usar letras azules	Use blue letters	
+Guardar los cambios antes de cerrar	Save the changes before closing	
+¿Guardar los cambios?	Save the changes?	
+Deshacer el último cambio	Undo the last change	
+Repetir el último cambio	Repeat the last change	
+El archivo {name} está abierto	The file {name} is open	
+No hay fotos en la carpeta	There are no photos in the folder	
+No hay fotos recientes	There are no recent photos	
+¡Listo!	Your photos are ready	
+Imprimir la foto	Imprimir la foto	copied source
+[Photo Size]: Elegir el tamaño de la foto	Choose the size of the photo	extra text
+Enviar 8 archivos por correo	Send 6 files by email	number changed
+La foto está guardada	The photo {name} is saved	placeholder lost
+Girar la foto	Close the folder	wrong partner
+Borrar todo	Delete the photos older than one year	translation cut short

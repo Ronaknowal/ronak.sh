@@ -1,0 +1,458 @@
+[
+ {
+  "font": 16,
+  "width": 390,
+  "rootFont": "16px",
+  "pageScroll": 0,
+  "svgs": 16,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9426,
+  "labs": [
+   {
+    "id": "tsum-vote-lab",
+    "states": 75,
+    "moved": [
+     "slider 0",
+     "slider 1",
+     "select 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 344,
+     "gap": 14,
+     "controls": 253,
+     "whole": 673
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-repeat-lab",
+    "states": 44,
+    "moved": [
+     "slider 0",
+     "slider 1"
+    ],
+    "gap": {
+     "drawing": 251,
+     "gap": 106,
+     "controls": 130,
+     "whole": 547
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-score-lab",
+    "states": 14,
+    "moved": [
+     "select 0",
+     "button 1",
+     "text"
+    ],
+    "gap": {
+     "drawing": 216,
+     "gap": 14,
+     "controls": 298,
+     "whole": 642
+    },
+    "bad": []
+   }
+  ],
+  "sweep": {
+   "states": 3720,
+   "repeats": 84,
+   "least": {
+    "box": 2.7900036621093562,
+    "edge": 7.389733723895442,
+    "circles": 28.759028977325393
+   },
+   "found": []
+  },
+  "errors": []
+ },
+ {
+  "font": 16,
+  "width": 768,
+  "rootFont": "16px",
+  "pageScroll": 0,
+  "svgs": 16,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9426,
+  "labs": [
+   {
+    "id": "tsum-vote-lab",
+    "states": 75,
+    "moved": [
+     "slider 0",
+     "slider 1",
+     "select 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 344,
+     "gap": 14,
+     "controls": 253,
+     "whole": 673
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-repeat-lab",
+    "states": 44,
+    "moved": [
+     "slider 0",
+     "slider 1"
+    ],
+    "gap": {
+     "drawing": 251,
+     "gap": 76,
+     "controls": 130,
+     "whole": 517
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-score-lab",
+    "states": 14,
+    "moved": [
+     "select 0",
+     "button 1",
+     "text"
+    ],
+    "gap": {
+     "drawing": 216,
+     "gap": 14,
+     "controls": 298,
+     "whole": 616
+    },
+    "bad": []
+   }
+  ],
+  "sweep": {
+   "states": 3720,
+   "repeats": 84,
+   "least": {
+    "box": 2.7900036621093562,
+    "edge": 12.470518754684205,
+    "circles": 32.315840659636315
+   },
+   "found": []
+  },
+  "errors": []
+ },
+ {
+  "font": 16,
+  "width": 1280,
+  "rootFont": "16px",
+  "pageScroll": 0,
+  "svgs": 16,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9426,
+  "labs": [
+   {
+    "id": "tsum-vote-lab",
+    "states": 75,
+    "moved": [
+     "slider 0",
+     "slider 1",
+     "select 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 344,
+     "gap": 14,
+     "controls": 182,
+     "whole": 575
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-repeat-lab",
+    "states": 44,
+    "moved": [
+     "slider 0",
+     "slider 1"
+    ],
+    "gap": {
+     "drawing": 251,
+     "gap": 46,
+     "controls": 59,
+     "whole": 390
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-score-lab",
+    "states": 14,
+    "moved": [
+     "select 0",
+     "button 1",
+     "text"
+    ],
+    "gap": {
+     "drawing": 190,
+     "gap": 14,
+     "controls": 251,
+     "whole": 517
+    },
+    "bad": []
+   }
+  ],
+  "sweep": {
+   "states": 3720,
+   "repeats": 84,
+   "least": {
+    "box": 2.7900036621093562,
+    "edge": 13.073397122360502,
+    "circles": 32.61678041132709
+   },
+   "found": []
+  },
+  "errors": []
+ },
+ {
+  "font": 32,
+  "width": 390,
+  "rootFont": "32px",
+  "pageScroll": 0,
+  "svgs": 16,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9544,
+  "labs": [
+   {
+    "id": "tsum-vote-lab",
+    "states": 75,
+    "moved": [
+     "slider 0",
+     "slider 1",
+     "select 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 353,
+     "gap": 28,
+     "controls": 599,
+     "whole": 1209
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-repeat-lab",
+    "states": 44,
+    "moved": [
+     "slider 0",
+     "slider 1"
+    ],
+    "gap": {
+     "drawing": 257,
+     "gap": 263,
+     "controls": 331,
+     "whole": 1080
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-score-lab",
+    "states": 14,
+    "moved": [
+     "select 0",
+     "button 1",
+     "text"
+    ],
+    "gap": {
+     "drawing": 248,
+     "gap": 28,
+     "controls": 773,
+     "whole": 1491
+    },
+    "bad": []
+   }
+  ],
+  "sweep": {
+   "states": 3720,
+   "repeats": 84,
+   "least": {
+    "box": 2.719999999999999,
+    "edge": 6.318452092678991,
+    "circles": 26.94873929946256
+   },
+   "found": []
+  },
+  "errors": []
+ },
+ {
+  "font": 32,
+  "width": 768,
+  "rootFont": "32px",
+  "pageScroll": 0,
+  "svgs": 16,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9426,
+  "labs": [
+   {
+    "id": "tsum-vote-lab",
+    "states": 75,
+    "moved": [
+     "slider 0",
+     "slider 1",
+     "select 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 688,
+     "gap": 28,
+     "controls": 506,
+     "whole": 1345
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-repeat-lab",
+    "states": 44,
+    "moved": [
+     "slider 0",
+     "slider 1"
+    ],
+    "gap": {
+     "drawing": 501,
+     "gap": 152,
+     "controls": 259,
+     "whole": 1035
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-score-lab",
+    "states": 14,
+    "moved": [
+     "select 0",
+     "button 1",
+     "text"
+    ],
+    "gap": {
+     "drawing": 432,
+     "gap": 28,
+     "controls": 595,
+     "whole": 1284
+    },
+    "bad": []
+   }
+  ],
+  "sweep": {
+   "states": 3720,
+   "repeats": 84,
+   "least": {
+    "box": 5.5800073242187125,
+    "edge": 15.963428159328824,
+    "circles": 54.960133357650335
+   },
+   "found": []
+  },
+  "errors": []
+ },
+ {
+  "font": 32,
+  "width": 1280,
+  "rootFont": "32px",
+  "pageScroll": 0,
+  "svgs": 16,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "selects": [],
+  "raw": [],
+  "katexErrors": 0,
+  "headings": 15,
+  "words": 9426,
+  "labs": [
+   {
+    "id": "tsum-vote-lab",
+    "states": 75,
+    "moved": [
+     "slider 0",
+     "slider 1",
+     "select 0",
+     "button 1"
+    ],
+    "gap": {
+     "drawing": 688,
+     "gap": 28,
+     "controls": 506,
+     "whole": 1345
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-repeat-lab",
+    "states": 44,
+    "moved": [
+     "slider 0",
+     "slider 1"
+    ],
+    "gap": {
+     "drawing": 501,
+     "gap": 152,
+     "controls": 259,
+     "whole": 1035
+    },
+    "bad": []
+   },
+   {
+    "id": "tsum-score-lab",
+    "states": 14,
+    "moved": [
+     "select 0",
+     "button 1",
+     "text"
+    ],
+    "gap": {
+     "drawing": 432,
+     "gap": 28,
+     "controls": 595,
+     "whole": 1284
+    },
+    "bad": []
+   }
+  ],
+  "sweep": {
+   "states": 3720,
+   "repeats": 84,
+   "least": {
+    "box": 5.5800073242187125,
+    "edge": 24.35188631624261,
+    "circles": 63.79539471773104
+   },
+   "found": []
+  },
+  "errors": []
+ }
+]

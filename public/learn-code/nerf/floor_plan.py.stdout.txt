@@ -1,0 +1,11 @@
+scene 1: plain background scores 6.2 dB on the 24 test views
+   4 training pictures: test views lie 22.0 degrees from one on average (largest 42.2); copying the nearest scores 10.9 dB, mixing the two nearest 11.9 dB
+  16 training pictures: test views lie  5.3 degrees from one on average (largest 11.2); copying the nearest scores 15.2 dB, mixing the two nearest 16.3 dB
+  48 training pictures: test views lie  1.9 degrees from one on average (largest  3.7); copying the nearest scores 19.0 dB, mixing the two nearest 21.1 dB
+  16 on half the circle: mixing scores 18.7 dB inside and 11.1 dB outside
+scene 2: plain background scores 5.5 dB on the 24 test views
+   4 training pictures: test views lie 22.2 degrees from one on average (largest 40.5); copying the nearest scores 11.3 dB, mixing the two nearest 12.6 dB
+  16 training pictures: test views lie  6.0 degrees from one on average (largest 10.5); copying the nearest scores 15.1 dB, mixing the two nearest 16.3 dB
+  48 training pictures: test views lie  1.9 degrees from one on average (largest  3.5); copying the nearest scores 19.7 dB, mixing the two nearest 21.0 dB
+  16 on half the circle: mixing scores 19.1 dB inside and 10.1 dB outside
+opening drawing: camera 1 scores 10.1 dB, camera 2 11.8 dB, half of each 13.4 dB

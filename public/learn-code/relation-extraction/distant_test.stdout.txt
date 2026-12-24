@@ -1,0 +1,28 @@
+759 sentences about 300 pairs: 235 relations stated, 252 labels from the list
+
+A perfect reader, scored on the labels from the list (arithmetic, no model)
+founded    precision 0.88  recall 0.35
+works_for  precision 0.64  recall 0.50
+left       precision 0.46  recall 0.60
+born_in    precision 0.63  recall 0.55
+lives_in   precision 0.93  recall 0.49
+acquired   precision 0.76  recall 0.86
+based_in   precision 0.67  recall 0.88
+all        precision 0.72  recall 0.67  F1 0.69
+
+                                  right labels: P    R    F1     from the list: P    R    F1
+types only                                   0.26 0.86  0.40                 0.27 0.83  0.41
+types and words between                      0.25 0.84  0.38                 0.26 0.81  0.39
+names only                                   0.26 0.86  0.40                 0.27 0.83  0.41
+word patterns                                0.92 0.29  0.45                 0.67 0.20  0.31
+cue words                                    0.78 0.80  0.79                 0.62 0.59  0.60
+words                                        0.64 0.76  0.69                 0.53 0.58  0.55
+frozen, names hidden                         0.58 0.83  0.68                 0.49 0.65  0.56
+frozen, names shown                          0.51 0.74  0.61                 0.44 0.59  0.50
+fine-tuned                                   0.73 0.91  0.81                 0.58 0.68  0.62
+fine-tuned, distant labels                   0.56 0.93  0.70                 0.47 0.73  0.57
+frozen, hidden: right                        0.58 0.83  0.68                 0.49 0.65  0.56
+frozen, hidden: distant                      0.39 0.85  0.54                 0.33 0.67  0.44
+frozen, hidden: best                         0.48 0.66  0.56                 0.41 0.52  0.46
+frozen, hidden: best full weight             0.44 0.68  0.53                 0.37 0.53  0.43
+frozen, hidden: random                       0.41 0.64  0.50                 0.36 0.51  0.42

@@ -1,0 +1,5 @@
+brightness limit  smallest volume   false marks per scan: scanner A   more noise
+        -750 HU          0.02 ml                               1.08        42.67
+        -750 HU          0.04 ml                               0.67         2.92
+        -300 HU          0.02 ml                               5.33         5.17
+        -300 HU          0.04 ml                               1.58         1.42

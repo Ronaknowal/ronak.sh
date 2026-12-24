@@ -1,0 +1,5 @@
+setting   pitch made   pitch found    level   balance   pauses   length
+usual         109 Hz        110 Hz  -26.2 dB  -19.5 dB     16%    1.04 s
+          -0.1 semitones from this voice's own usual 110 Hz
+raised        138 Hz        138 Hz  -20.2 dB  -11.1 dB     16%    1.04 s
+          +3.9 semitones from this voice's own usual 110 Hz

@@ -1,0 +1,6 @@
+drawn patient 7: 19 vessels, 3 nodules
+  nodule 14.5 mm wide, 1.592 ml, free
+  nodule 13.2 mm wide, 1.203 ml, free
+  nodule 8.2 mm wide, 0.290 ml, touches a vessel
+scanner A stores (40, 96, 96) voxels, from -1107 to 144 HU
+scanner B stores (20, 128, 128) voxels, from -1169 to 211 HU

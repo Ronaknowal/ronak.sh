@@ -1,0 +1,9 @@
+direct, seed 1, 6000 steps, 4 threads, plan 3ef30bbcc302
+step 1000: loss 0.2169, 56 s
+step 2000: loss 0.2115, 155 s
+step 3000: loss 0.1773, 241 s
+step 4000: loss 0.1900, 324 s
+step 5000: loss 0.1730, 418 s
+step 6000: loss 0.1817, 494 s
+109,416 weights; trained after 499 s
+answers saved after 524 s

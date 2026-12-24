@@ -1168,6 +1168,9 @@ const calibrationContent = {
         ['Say why a singleton-only report is a selection event', 'Section 8'],
       ]} />
 
+    <Prose>A cut-off chosen on one kind of text can fail on another.{' '}
+      <a href="/learn/topic/question-answering-reading-comprehension#5-when-there-is-no-answer">Question Answering &amp; Reading Comprehension</a> shows this with
+      a system that should stay silent when a text holds no answer.</Prose>
     <Prose>The next topic in this module
       is <a href="/learn/path/full-curriculum/rademacher-complexity-generalization-bounds?module=classical-ml">Rademacher
       Complexity &amp; Generalization Bounds</a>. It returns to the generalisation question from PAC and VC with a

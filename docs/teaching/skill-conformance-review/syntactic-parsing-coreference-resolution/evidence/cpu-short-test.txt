@@ -1,0 +1,8 @@
+device cpu
+BiaffineParser 2.43 s per pass
+(94.51371571072319, 85.785536159601)
+TransitionParser 3.2 s per pass
+(81.29675810473816, 70.82294264339153)
+240 stories through BERT 32.8 s
+pair 80 stories 1.53 s per pass {'first': [294, 294], 'later': [176, 372]}
+rank 80 stories 1.67 s per pass {'first': [294, 294], 'later': [254, 372]}

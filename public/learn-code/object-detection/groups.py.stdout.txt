@@ -1,0 +1,147 @@
+on cpu; mean (lowest to highest) over the models of a rule
+
+ordinary: 500 trays, 2035 objects
+  no-learning blobs: AP 22.5
+  no-class-cost (3 models)
+    AP without suppression 41.8 (39.6 to 45.6), with 57.7 (55.1 to 59.8); AP50 with 94.0 (93.4 to 95.0)
+    at the score limit: objects found 92.0 (86.3 to 96.1)%, boxes per object found 3.72 (3.58 to 3.93), after suppression 1.11 (1.09 to 1.13)
+    right class when the place is right 96.1 (93.0 to 98.0)%;  AP with suppression by class cup 61.1, plate 65.5, spoon 46.3
+    close pairs 63: both found 62.7 (62.0 to 63.0), after suppression 43.3 (38.0 to 53.0)
+    boxes after suppression: {'right': 1837.7, 'duplicate': 195.3, 'wrong class': 32.0, 'poor place': 191.3, 'nothing there': 2.0, 'missed': 197.3}
+  one-to-many (6 models)
+    AP without suppression 22.2 (20.8 to 23.9), with 62.9 (61.5 to 65.4); AP50 with 93.1 (92.7 to 93.5)
+    at the score limit: objects found 90.9 (88.8 to 92.7)%, boxes per object found 5.04 (4.90 to 5.14), after suppression 1.05 (1.04 to 1.06)
+    right class when the place is right 96.4 (94.7 to 97.3)%;  AP with suppression by class cup 68.0, plate 74.7, spoon 46.1
+    close pairs 63: both found 60.0 (57.0 to 63.0), after suppression 18.8 (12.0 to 24.0)
+    boxes after suppression: {'right': 1773.3, 'duplicate': 84.0, 'wrong class': 76.3, 'poor place': 102.5, 'nothing there': 2.5, 'missed': 261.7}
+  one-to-one (6 models)
+    AP without suppression 70.4 (65.8 to 73.7), with 70.5 (65.8 to 73.8); AP50 with 97.7 (97.4 to 98.2)
+    at the score limit: objects found 89.1 (86.6 to 92.3)%, boxes per object found 1.02 (1.01 to 1.03), after suppression 1.02 (1.01 to 1.03)
+    right class when the place is right 99.2 (98.9 to 99.4)%;  AP with suppression by class cup 70.0, plate 81.8, spoon 59.7
+    close pairs 63: both found 43.7 (39.0 to 52.0), after suppression 43.7 (39.0 to 52.0)
+    boxes after suppression: {'right': 1814.0, 'duplicate': 28.7, 'wrong class': 6.2, 'poor place': 24.0, 'nothing there': 0.2, 'missed': 221.0}
+
+crowded, 10 to 16 objects: 300 trays, 3882 objects
+  no-learning blobs: AP 16.5
+  no-class-cost (3 models)
+    AP without suppression 35.3 (33.1 to 38.7), with 48.2 (46.6 to 50.2); AP50 with 87.1 (86.2 to 88.7)
+    at the score limit: objects found 86.6 (82.5 to 89.4)%, boxes per object found 3.37 (3.24 to 3.55), after suppression 1.16 (1.14 to 1.19)
+    right class when the place is right 95.2 (92.7 to 96.8)%;  AP with suppression by class cup 53.6, plate 57.9, spoon 33.1
+    close pairs 112: both found 105.3 (100.0 to 111.0), after suppression 68.0 (61.0 to 79.0)
+  one-to-many (6 models)
+    AP without suppression 19.2 (17.6 to 20.6), with 53.9 (52.3 to 55.8); AP50 with 86.7 (85.8 to 87.7)
+    at the score limit: objects found 83.3 (80.3 to 85.8)%, boxes per object found 4.79 (4.65 to 4.86), after suppression 1.07 (1.06 to 1.10)
+    right class when the place is right 95.8 (94.5 to 96.8)%;  AP with suppression by class cup 62.7, plate 66.1, spoon 32.7
+    close pairs 112: both found 105.2 (98.0 to 109.0), after suppression 42.8 (27.0 to 52.0)
+  one-to-one (6 models)
+    AP without suppression 62.6 (59.2 to 65.3), with 62.7 (59.2 to 65.3); AP50 with 94.8 (94.0 to 95.6)
+    at the score limit: objects found 81.4 (77.3 to 85.0)%, boxes per object found 1.02 (1.01 to 1.04), after suppression 1.02 (1.00 to 1.04)
+    right class when the place is right 98.6 (98.1 to 99.1)%;  AP with suppression by class cup 65.3, plate 75.3, spoon 47.4
+    close pairs 112: both found 62.2 (50.0 to 74.0), after suppression 61.8 (50.0 to 73.0)
+
+half size: 300 trays, 1279 objects
+  no-learning blobs: AP 6.2
+  no-class-cost (3 models)
+    AP without suppression 19.6 (16.8 to 23.2), with 30.3 (27.1 to 34.1); AP50 with 60.2 (56.6 to 63.2)
+    at the score limit: objects found 62.2 (56.1 to 67.2)%, boxes per object found 3.19 (3.03 to 3.33), after suppression 1.09 (1.08 to 1.10)
+    right class when the place is right 75.0 (74.2 to 76.4)%;  AP with suppression by class cup 24.3, plate 46.0, spoon 20.7
+    close pairs 34: both found 30.7 (29.0 to 32.0), after suppression 12.7 (9.0 to 18.0)
+  one-to-many (6 models)
+    AP without suppression 14.8 (13.5 to 16.2), with 34.9 (31.5 to 37.6); AP50 with 61.7 (57.4 to 63.3)
+    at the score limit: objects found 65.1 (60.8 to 67.6)%, boxes per object found 4.35 (4.24 to 4.48), after suppression 1.03 (1.02 to 1.04)
+    right class when the place is right 76.1 (71.4 to 78.2)%;  AP with suppression by class cup 29.1, plate 52.2, spoon 23.4
+    close pairs 34: both found 29.0 (28.0 to 30.0), after suppression 2.7 (0.0 to 5.0)
+  one-to-one (6 models)
+    AP without suppression 35.9 (32.5 to 37.5), with 36.0 (32.7 to 37.5); AP50 with 62.6 (55.8 to 67.9)
+    at the score limit: objects found 50.4 (43.4 to 53.5)%, boxes per object found 1.02 (1.00 to 1.03), after suppression 1.01 (1.00 to 1.03)
+    right class when the place is right 79.0 (77.7 to 80.9)%;  AP with suppression by class cup 28.6, plate 48.1, spoon 31.5
+    close pairs 34: both found 13.8 (10.0 to 18.0), after suppression 13.8 (10.0 to 18.0)
+
+checked cloth: 300 trays, 1159 objects
+  no-learning blobs: AP 0.3
+  no-class-cost (3 models)
+    AP without suppression 16.1 (14.2 to 17.9), with 19.0 (17.0 to 20.1); AP50 with 43.1 (39.5 to 45.6)
+    at the score limit: objects found 73.6 (67.3 to 77.7)%, boxes per object found 3.57 (3.39 to 3.74), after suppression 1.23 (1.18 to 1.28)
+    right class when the place is right 85.7 (81.9 to 88.7)%;  AP with suppression by class cup 26.5, plate 12.8, spoon 17.6
+    close pairs 34: both found 30.0 (29.0 to 31.0), after suppression 22.0 (21.0 to 23.0)
+  one-to-many (6 models)
+    AP without suppression 8.3 (6.8 to 9.7), with 16.7 (13.8 to 18.5); AP50 with 31.5 (26.0 to 35.7)
+    at the score limit: objects found 68.5 (63.7 to 73.2)%, boxes per object found 4.74 (4.63 to 4.85), after suppression 1.13 (1.12 to 1.17)
+    right class when the place is right 89.6 (87.6 to 92.4)%;  AP with suppression by class cup 27.9, plate 8.4, spoon 13.7
+    close pairs 34: both found 25.2 (22.0 to 29.0), after suppression 19.0 (17.0 to 22.0)
+  one-to-one (6 models)
+    AP without suppression 35.4 (30.8 to 40.4), with 35.4 (30.8 to 40.4); AP50 with 60.7 (53.8 to 67.4)
+    at the score limit: objects found 70.2 (63.7 to 75.5)%, boxes per object found 1.03 (1.00 to 1.04), after suppression 1.02 (1.00 to 1.04)
+    right class when the place is right 94.4 (92.3 to 96.1)%;  AP with suppression by class cup 49.4, plate 26.5, spoon 30.2
+    close pairs 34: both found 15.2 (10.0 to 22.0), after suppression 15.2 (10.0 to 22.0)
+
+equal sizes, no drink: 300 trays, 1267 objects
+  no-learning blobs: AP 18.3
+  no-class-cost (3 models)
+    AP without suppression 40.9 (39.0 to 43.5), with 55.8 (53.2 to 57.2); AP50 with 92.4 (91.5 to 93.0)
+    at the score limit: objects found 90.5 (86.1 to 93.6)%, boxes per object found 3.49 (3.34 to 3.65), after suppression 1.12 (1.10 to 1.16)
+    right class when the place is right 94.5 (92.3 to 96.1)%;  AP with suppression by class cup 57.7, plate 64.8, spoon 45.0
+    close pairs 46: both found 44.0 (44.0 to 44.0), after suppression 29.7 (27.0 to 33.0)
+  one-to-many (6 models)
+    AP without suppression 20.1 (18.9 to 22.7), with 58.9 (56.7 to 63.3); AP50 with 90.7 (88.4 to 92.4)
+    at the score limit: objects found 86.5 (82.9 to 89.0)%, boxes per object found 4.58 (4.54 to 4.67), after suppression 1.04 (1.03 to 1.06)
+    right class when the place is right 94.3 (92.2 to 96.4)%;  AP with suppression by class cup 57.3, plate 73.6, spoon 45.8
+    close pairs 46: both found 42.5 (40.0 to 44.0), after suppression 10.8 (9.0 to 13.0)
+  one-to-one (6 models)
+    AP without suppression 67.2 (61.3 to 71.1), with 67.3 (61.3 to 71.2); AP50 with 95.1 (93.0 to 96.5)
+    at the score limit: objects found 86.0 (83.0 to 88.7)%, boxes per object found 1.02 (1.01 to 1.04), after suppression 1.02 (1.01 to 1.03)
+    right class when the place is right 97.6 (97.1 to 97.9)%;  AP with suppression by class cup 65.3, plate 79.5, spoon 57.1
+    close pairs 46: both found 29.5 (23.0 to 40.0), after suppression 29.5 (23.0 to 40.0)
+
+class from the true box alone (random forest on width, height, their ratio and difference)
+  ordinary: 92%, with sides about 1 px off 80%, always the commonest class 50%
+  crowded, 10 to 16 objects: 92%, with sides about 1 px off 80%, always the commonest class 57%
+  half size: 92%, with sides about 1 px off 57%, always the commonest class 43%
+  checked cloth: 91%, with sides about 1 px off 78%, always the commonest class 49%
+  equal sizes, no drink: 89%, with sides about 1 px off 77%, always the commonest class 59%
+
+added after the results above were known: class from the shape of the networks' own boxes, for the objects they placed
+  best of three forests per model: trained on true boxes, on sides 1 px off, on the model's own boxes on validation trays
+  ordinary, no-class-cost: shape of own box 79.4 (78.3 to 80.0)%, network 96.1 (93.0 to 98.0)%, sides off by 1.5 px
+  ordinary, one-to-many: shape of own box 79.9 (78.9 to 80.4)%, network 96.4 (94.7 to 97.3)%, sides off by 1.4 px
+  ordinary, one-to-one: shape of own box 82.8 (82.0 to 83.7)%, network 99.2 (98.9 to 99.4)%, sides off by 1.1 px
+  crowded, 10 to 16 objects, no-class-cost: shape of own box 77.8 (76.3 to 79.0)%, network 95.2 (92.7 to 96.8)%, sides off by 1.8 px
+  crowded, 10 to 16 objects, one-to-many: shape of own box 77.7 (76.6 to 78.7)%, network 95.8 (94.5 to 96.8)%, sides off by 1.7 px
+  crowded, 10 to 16 objects, one-to-one: shape of own box 81.1 (80.5 to 81.7)%, network 98.6 (98.1 to 99.1)%, sides off by 1.3 px
+  half size, no-class-cost: shape of own box 61.4 (60.9 to 61.6)%, network 75.0 (74.2 to 76.4)%, sides off by 1.2 px
+  half size, one-to-many: shape of own box 61.4 (60.5 to 62.3)%, network 76.1 (71.4 to 78.2)%, sides off by 1.2 px
+  half size, one-to-one: shape of own box 64.1 (63.4 to 65.7)%, network 79.0 (77.7 to 80.9)%, sides off by 1.0 px
+  checked cloth, no-class-cost: shape of own box 68.6 (67.1 to 69.8)%, network 85.7 (81.9 to 88.7)%, sides off by 2.5 px
+  checked cloth, one-to-many: shape of own box 67.9 (65.8 to 71.1)%, network 89.6 (87.6 to 92.4)%, sides off by 2.0 px
+  checked cloth, one-to-one: shape of own box 74.0 (73.2 to 75.2)%, network 94.4 (92.3 to 96.1)%, sides off by 1.8 px
+  equal sizes, no drink, no-class-cost: shape of own box 75.9 (75.0 to 76.3)%, network 94.5 (92.3 to 96.1)%, sides off by 1.6 px
+  equal sizes, no drink, one-to-many: shape of own box 76.4 (74.4 to 77.3)%, network 94.3 (92.2 to 96.4)%, sides off by 1.6 px
+  equal sizes, no drink, one-to-one: shape of own box 79.1 (78.4 to 79.7)%, network 97.6 (97.1 to 97.9)%, sides off by 1.1 px
+
+added later as well: the same blobs, named by the forest for sides 1 px off
+  ordinary: AP 36.0
+  crowded, 10 to 16 objects: AP 25.9
+  half size: AP 16.9
+  checked cloth: AP 0.4
+  equal sizes, no drink: AP 33.5
+
+added after a second review: a forest that has met boxes of the same kind of tray
+  shape of own box, five folds: tested on the trays n with n % 5 = fold, trained on the other test trays of the group
+  ordinary, no-class-cost: 78.3 (77.3 to 79.6)%
+  ordinary, one-to-many: 79.1 (77.5 to 80.4)%
+  ordinary, one-to-one: 82.9 (81.8 to 83.6)%
+  half size, no-class-cost: 69.9 (69.7 to 70.4)%
+  half size, one-to-many: 71.7 (68.7 to 73.6)%
+  half size, one-to-one: 72.7 (70.8 to 73.9)%
+
+added after a second review: AP of the blobs, by how far (px) the sides were shifted when the forest was trained
+  ordinary: 0 px 24.1, 0.5 px 36.5, 1 px 36.0, 1.5 px 29.4, 2 px 25.3
+  crowded, 10 to 16 objects: 0 px 20.4, 0.5 px 27.6, 1 px 25.9, 1.5 px 19.7, 2 px 17.4
+  half size: 0 px 23.4, 0.5 px 18.2, 1 px 16.9, 1.5 px 11.0, 2 px 12.5
+  checked cloth: 0 px 0.3, 0.5 px 0.5, 1 px 0.4, 1.5 px 0.6, 2 px 0.4
+  equal sizes, no drink: 0 px 24.7, 0.5 px 33.4, 1 px 33.5, 1.5 px 27.5, 2 px 22.1
+
+paired comparisons on the ordinary test, 95% interval from 300 draws of 500 trays
+  AP gained by suppression: one-to-many minus one-to-one = 40.7, interval 39.6 to 41.4; model by model [40.1, 41.5, 40.7, 38.8, 42.4, 40.6]
+  AP gained by suppression: no-class-cost minus one-to-one = 15.8, interval 15.1 to 16.4; model by model [14.7, 14.1, 18.4]
+  AP: one-to-many with suppression minus one-to-one without = -7.5, interval -8.3 to -6.7; model by model [-11.3, -8.3, -5.0, -11.3, -5.3, -3.7]

@@ -1,0 +1,72 @@
+
+Set A: 360 test clips from 30 homes. One number per training seed.
+guessing: clip AP 0.32, step AP 0.08
+trained with           clip AP        step AP   threshold from clip labels      threshold from timed labels
+                                                step precision, recall          step precision, recall
+max             0.96 0.93 0.95 0.47 0.46 0.48   0.91 0.87 0.89, 0.29 0.28 0.30   0.55 0.67 0.65, 0.43 0.42 0.44
+average         0.70 0.68 0.63 0.72 0.74 0.60   0.21 0.22 0.20, 0.91 0.92 0.91   0.69 0.72 0.56, 0.67 0.67 0.66
+linear softmax  0.93 0.92 0.92 0.78 0.81 0.80   0.81 0.83 0.78, 0.71 0.74 0.74   0.83 0.84 0.84, 0.73 0.75 0.74
+attention       0.96 0.94 0.96 0.44 0.53 0.53   0.55 0.63 0.80, 0.36 0.46 0.40   0.49 0.60 0.69, 0.41 0.48 0.47
+timed labels    0.93 0.93 0.94 0.86 0.87 0.87   0.80 0.85 0.95, 0.75 0.74 0.72   0.81 0.80 0.83, 0.80 0.80 0.80
+
+F1 over         scoring segments, events      scoring segments, events
+max             0.48 0.38 0.50, 0.24 0.24 0.24   0.58 0.54 0.64, 0.31 0.30 0.30
+average         0.37 0.36 0.34, 0.06 0.06 0.06   0.71 0.72 0.63, 0.43 0.41 0.41
+linear softmax  0.82 0.82 0.81, 0.64 0.63 0.60   0.83 0.82 0.84, 0.68 0.62 0.65
+attention       0.52 0.59 0.64, 0.28 0.30 0.37   0.54 0.63 0.71, 0.29 0.33 0.42
+timed labels    0.80 0.82 0.85, 0.71 0.73 0.75   0.83 0.83 0.84, 0.71 0.71 0.70
+
+clip AP by kind, mean of seeds     knock    alarm    timer   rising  falling    motor
+max                                 0.86     0.99     0.96     0.99     0.98     0.90
+average                             0.53     0.85     0.76     0.82     0.63     0.42
+linear softmax                      0.84     0.99     0.97     0.99     0.99     0.77
+attention                           0.89     1.00     0.97     0.98     0.98     0.91
+timed labels                        0.86     0.99     0.98     0.99     0.99     0.77
+
+step AP by kind, mean of seeds     knock    alarm    timer   rising  falling    motor
+max                                 0.31     0.72     0.70     0.37     0.38     0.32
+average                             0.46     0.90     0.83     0.78     0.69     0.47
+linear softmax                      0.69     0.87     0.86     0.90     0.90     0.55
+attention                           0.30     0.69     0.68     0.40     0.52     0.40
+timed labels                        0.76     0.98     0.96     0.95     0.96     0.59
+
+attention, threshold from clip labels: true steps missed 10623 8981 9960; false steps 4810 4347 1676; of these in clips it rightly calls no 2483 2045 676
+
+linear softmax minus max, event F1, threshold from clip labels: +0.39, 95% over homes +0.35 to +0.43
+homes where it is ahead of max: 30 of 30; where timed labels are ahead of it: 27 of 30
+
+Set B: 360 test clips from 30 homes. One number per training seed.
+guessing: clip AP 0.32, step AP 0.08
+trained with           clip AP        step AP   threshold from clip labels      threshold from timed labels
+                                                step precision, recall          step precision, recall
+max             0.97 0.96 0.97 0.51 0.50 0.50   0.93 0.92 0.87, 0.29 0.36 0.33   0.63 0.76 0.70, 0.44 0.43 0.44
+average         0.74 0.73 0.73 0.79 0.77 0.77   0.22 0.21 0.21, 0.92 0.91 0.93   0.68 0.70 0.68, 0.75 0.75 0.72
+linear softmax  0.96 0.95 0.95 0.84 0.78 0.77   0.89 0.89 0.89, 0.76 0.70 0.70   0.89 0.85 0.85, 0.77 0.73 0.72
+attention       0.97 0.96 0.97 0.50 0.50 0.47   0.71 0.65 0.69, 0.41 0.43 0.36   0.58 0.60 0.66, 0.45 0.47 0.42
+timed labels    0.95 0.96 0.95 0.90 0.91 0.90   0.96 0.97 0.96, 0.76 0.78 0.75   0.93 0.94 0.93, 0.80 0.81 0.79
+
+F1 over         scoring segments, events      scoring segments, events
+max             0.55 0.51 0.57, 0.26 0.36 0.31   0.69 0.60 0.68, 0.38 0.41 0.36
+average         0.35 0.35 0.35, 0.06 0.05 0.07   0.74 0.74 0.73, 0.41 0.36 0.45
+linear softmax  0.86 0.84 0.84, 0.73 0.65 0.64   0.87 0.85 0.85, 0.71 0.61 0.66
+attention       0.69 0.64 0.61, 0.40 0.32 0.24   0.69 0.65 0.68, 0.39 0.32 0.31
+timed labels    0.87 0.88 0.86, 0.76 0.80 0.78   0.88 0.88 0.87, 0.78 0.80 0.78
+
+clip AP by kind, mean of seeds     knock    alarm    timer   rising  falling    motor
+max                                 0.90     0.99     0.99     0.99     0.98     0.94
+average                             0.59     0.79     0.81     0.78     0.79     0.63
+linear softmax                      0.88     0.99     0.99     0.99     0.98     0.89
+attention                           0.90     0.99     0.99     0.99     0.97     0.94
+timed labels                        0.88     0.99     0.99     0.99     0.98     0.89
+
+step AP by kind, mean of seeds     knock    alarm    timer   rising  falling    motor
+max                                 0.35     0.73     0.71     0.41     0.42     0.40
+average                             0.53     0.88     0.89     0.89     0.88     0.62
+linear softmax                      0.72     0.89     0.90     0.69     0.89     0.71
+attention                           0.33     0.60     0.64     0.44     0.51     0.42
+timed labels                        0.81     0.98     0.98     0.97     0.94     0.75
+
+attention, threshold from clip labels: true steps missed 9827 9376 10566; false steps 2784 3881 2656; of these in clips it rightly calls no 1486 1970 1293
+
+linear softmax minus max, event F1, threshold from clip labels: +0.36, 95% over homes +0.33 to +0.39
+homes where it is ahead of max: 30 of 30; where timed labels are ahead of it: 26 of 30

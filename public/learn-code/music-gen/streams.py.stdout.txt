@@ -1,0 +1,16 @@
+runs for 1500 code frames, 4 streams
+side by side                  1500
+offset                        1503
+one after another             6000
+
+one link: same code frame 0.9
+share of broken pairs   same frame  one frame back
+side by side                 0.500           0.500
+offset                       0.100           0.500
+one after another            0.100           0.500
+
+two links: 0.9, and one frame back 0.6
+share of broken pairs   same frame  one frame back
+side by side                 0.484           0.400
+offset                       0.100           0.436
+one after another            0.100           0.400

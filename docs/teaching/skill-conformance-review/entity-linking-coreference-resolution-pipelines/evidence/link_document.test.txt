@@ -1,0 +1,50 @@
+chooser: cross-encoder
+   name by name: sentence, weight 0.25, cut-off 0.24
+   groups: sentence, weight 0.25, cut-off 0.28
+
+names found by the tagger in test
+   193 of 193 right, 195 found
+
+group first, or name by name? (right names given)
+   name by name  147 of 193   full 44 W 8 P 8 N 5 X 2 C 4 U 7 S 16 O 53
+   group first   158 of 193   full 44 W 8 P 8 N 6 X 1 C 14 U 8 S 16 O 53
+   names rescued 13, names lost 2; documents better 13, worse 2, level 31
+   difference 5.7 points, 95% interval over documents: 2.1 to 9.2
+   difference 5.7 points, 95% interval over families: 2.3 to 9.0
+
+the whole chain: F1 of links to entries; for `none`, said / right / there
+   right answers for -     0.775   links right  88, wrong 19, missing 32   none 88 / 70 / 73
+   right answers for D     0.781   links right  89, wrong 19, missing 31   none 85 / 69 / 73
+   right answers for G     0.800   links right  90, wrong 15, missing 30   none 90 / 70 / 73
+   right answers for L     0.789   links right  90, wrong 18, missing 30   none 87 / 70 / 73
+   right answers for C     0.933   links right 105, wrong  0, missing 15   none 90 / 73 / 73
+   right answers for DG    0.800   links right  90, wrong 15, missing 30   none 88 / 70 / 73
+   right answers for DL    0.795   links right  91, wrong 18, missing 29   none 84 / 69 / 73
+   right answers for DC    0.924   links right 103, wrong  0, missing 17   none 90 / 73 / 73
+   right answers for GL    0.814   links right  92, wrong 14, missing 28   none 89 / 70 / 73
+   right answers for GC    0.947   links right 108, wrong  0, missing 12   none 87 / 73 / 73
+   right answers for LC    1.000   links right 120, wrong  0, missing  0   none 75 / 73 / 73
+   right answers for DGL   0.814   links right  92, wrong 14, missing 28   none 87 / 70 / 73
+   right answers for DGC   0.947   links right 108, wrong  0, missing 12   none 85 / 73 / 73
+   right answers for DLC   0.992   links right 118, wrong  0, missing  2   none 75 / 73 / 73
+   right answers for GLC   1.000   links right 120, wrong  0, missing  0   none 75 / 73 / 73
+   right answers for DGLC  1.000   links right 120, wrong  0, missing  0   none 73 / 73 / 73
+   shared words, groups        0.728   links right  71, wrong  4, missing 49   none 120 / 73 / 73
+   same chooser, name by name  0.693   links right  78, wrong 27, missing 42   none 90 / 69 / 73
+
+missing from 1: 0.225
+   repaired first: D +0.005  G +0.025  L +0.014  C +0.158   sum 0.202
+   repaired last:  D +0.000  G +0.008  L +0.053  C +0.186   sum 0.247
+   share of resamples in which the first stage gains more than the second, repaired first
+      documents: D>G 0%, G>D 99%  D>L 22%, L>D 71%  D>C 0%, C>D 100%  G>L 73%, L>G 26%  G>C 0%, C>G 100%  L>C 0%, C>L 100%
+      families: D>G 0%, G>D 99%  D>L 22%, L>D 71%  D>C 0%, C>D 100%  G>L 73%, L>G 26%  G>C 0%, C>G 100%  L>C 0%, C>L 100%
+
+mistakes of the choice when names, groups and lists are right
+   {'none, should be a link': 17, 'a link, should be none': 3, 'wrong entry': 11}
+
+groups of names: recall / precision / F1
+   whole chain               MUC 0.914 / 0.946 / 0.930  B-cubed 0.974 / 0.973 / 0.973  CEAF-m 0.964 / 0.954 / 0.959  CEAF-e 0.966 / 0.939 / 0.952   average 0.952
+   name by name              MUC 0.241 / 0.737 / 0.364  B-cubed 0.772 / 0.961 / 0.856  CEAF-m 0.762 / 0.754 / 0.758  CEAF-e 0.866 / 0.664 / 0.752   average 0.657
+   whole chain, right names  MUC 0.931 / 0.931 / 0.931  B-cubed 0.979 / 0.978 / 0.978  CEAF-m 0.969 / 0.969 / 0.969  CEAF-e 0.966 / 0.966 / 0.966   average 0.959
+   right names, all in one   MUC 1.000 / 0.395 / 0.566  B-cubed 1.000 / 0.377 / 0.548  CEAF-m 0.451 / 0.451 / 0.451  CEAF-e 0.211 / 0.620 / 0.315   average 0.476
+   right names, each alone   MUC 0.000 / - / 0.000  B-cubed 0.699 / 1.000 / 0.823  CEAF-m 0.699 / 0.699 / 0.699  CEAF-e 0.857 / 0.599 / 0.705   average 0.509

@@ -1,0 +1,21 @@
+cells per sign: {'tree': 16, 'waves': 16, 'flower': 16, 'crate': 16, 'hammer': 16, 'gear': 16}
+train: 108 layouts; every sign stands in every corner equally often: True
+validation: 18 layouts; every sign stands in every corner equally often: True
+test: 36 layouts; every sign stands in every corner equally often: True
+layouts in both training and test: 0
+examples per kind: [7776, 7776, 7776, 7776] [2016, 2016, 2016, 2016]
+
+can one simple measurement tell the place? right answers in the test, guessing gives 50.0
+  mean brightness              50.1
+  spread                       50.6
+  brightest cell               50.1
+  darkest cell                 49.7
+  cells well above the middle  50.2
+  height of their centre       57.1
+  side of their centre         56.1
+  changes up and down          64.7
+  changes sideways             52.5
+  nearer mean drawing          85.4
+
+Flip: share of 'fits' for every claim and place, and the smallest and largest for a noun
+   [0.48, 0.49, 0.51] [0.5] [0.48, 0.52]

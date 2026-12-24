@@ -1,0 +1,31 @@
+Maya/B-PER Chen/I-PER left/O Cedar/B-ORG Labs/I-ORG in/O Porto/B-LOC
+for/O a/O job/O at/O Northwind/B-ORG Bank/I-ORG ./O
+back to spans: True
+
+matching rule
+exact                       TP 2  FP 2  FN 2   P 0.50  R 0.50  F1 0.50
+border only, type ignored   TP 3  FP 1  FN 1   P 0.75  R 0.75  F1 0.75
+overlap, same type          TP 3  FP 1  FN 1   P 0.75  R 0.75  F1 0.75
+partial boundary (SemEval)  credit 3.5 of 4 gold and 4 predicted: P 0.875  R 0.875
+
+per type, exact
+LOC                         TP 1  FP 1  FN 0   P 0.50  R 1.00  F1 0.67
+ORG                         TP 0  FP 1  FN 2   P 0.00  R 0.00  F1 0.00
+PER                         TP 1  FP 0  FN 0   P 1.00  R 1.00  F1 1.00
+micro F1 0.50, macro F1 0.56 over 3 types
+tokens with the right tag: 11 of 14; if every token were tagged O: 7
+
+Halden Steel rose
+best tag at each token: O I-ORG O   broken at [1]
+begin repair:   [(1, 2, 'ORG')]
+discard repair: []
+legal reading:  B-ORG I-ORG O [(0, 2, 'ORG')]
+
+undefined cases
+nothing predicted           TP 0  FP 0  FN 1   P undefined  R 0.00  F1 0.00
+nothing to find             TP 0  FP 1  FN 0   P 0.00  R undefined  F1 0.00
+both, no match              TP 0  FP 1  FN 1   P 0.00  R 0.00  F1 0.00
+both empty                  TP 0  FP 0  FN 0   P undefined  R undefined  F1 undefined
+a type that was predicted but is never in the gold: macro F1 0.50 over 2 types
+
+2,000 random round trips, 400 legal paths and 2,000 pairings agree with brute force

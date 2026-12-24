@@ -1,0 +1,31 @@
+{
+  "note": "Invented first; the texts were written from it. 'to' is the first day it no longer held, null means it still held on the last day of the texts. A reader of the texts cannot know this file.",
+  "last_day": "2025-10-14",
+  "facts": [
+    ["chen-data", "works_for", "cedar", "2019-05-06", "2024-03-01"],
+    ["chen-data", "works_for", "northwind", "2024-04-01", "2025-08-01"],
+    ["chen-data", "works_for", "tidal", "2025-08-18", null],
+    ["chen-violin", "plays_with", "quartet", "2016-10-01", null],
+    ["chen-violin", "works_for", "vale", "2021-09-01", null],
+    ["berg-engineer", "works_for", "alder", "2020-02-03", "2023-07-15"],
+    ["berg-engineer", "works_for", "cedar", "2023-08-01", null],
+    ["berg-teacher", "works_for", "vale", "2019-08-15", null],
+    ["berg-teacher", "leads", "vale", "2024-08-01", null],
+    ["holt", "leads", "vale", "2015-08-01", "2024-08-01"],
+    ["holt", "leads", "juniper", "2024-11-04", null],
+    ["duarte", "leads", "cedar", "2017-01-09", "2025-02-01"],
+    ["duarte", "works_for", "juniper", "2025-03-03", null],
+    ["menon", "works_for", "cedar", "2021-05-10", null],
+    ["menon", "leads", "cedar", "2025-02-03", null],
+    ["menon", "born_in", "lyon", "1984-06-21", null],
+    ["adeyemi", "leads", "northwind", "2022-10-01", null],
+    ["ferro", "leads", "tidal", "2020-03-02", null],
+    ["ferro", "works_for", "juniper", "2023-01-16", null],
+    ["ferro", "works_for", "vale", "2022-09-01", null],
+    ["cedar", "based_in", "porto", "2012-03-01", null],
+    ["northwind", "based_in", "turku", "1998-01-01", null],
+    ["tidal", "based_in", "porto", "2020-03-02", null],
+    ["juniper", "based_in", "lyon", "2009-05-04", "2024-09-02"],
+    ["juniper", "based_in", "turku", "2024-09-02", null]
+  ]
+}

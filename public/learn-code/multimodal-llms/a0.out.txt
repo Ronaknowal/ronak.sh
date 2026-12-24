@@ -1,0 +1,9 @@
+drawings ready after 17 s
+102375 weights
+step    1  loss 1.929  31 s
+step  100  loss 1.050  323 s
+step 1000  loss 0.496  543 s
+step 2000  loss 0.177  685 s
+step 3000  loss 0.085  1296 s
+validation, object present: 0.956 right
+finished after 1312 s on 4 processor threads

@@ -1,0 +1,8 @@
+Generated voices with fixed settings: these rates say nothing about real people.
+training voices   equal error rate, 60 test voices   cut from development   DER, 36 test conversations
+7101                         7.2%                       0.725                     29.9%   the set used in the lesson
+7102                         7.4%                       0.725                     30.5%
+7103                         8.5%                       0.800                     31.5%
+7104                         8.1%                       0.725                     30.9%
+7105                         8.8%                       0.800                     32.6%
+range                        7.2 to 8.8%                                          29.9 to 32.6%

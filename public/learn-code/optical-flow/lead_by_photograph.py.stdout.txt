@@ -1,0 +1,17 @@
+--- why mean and median disagree: DIS is within half a pixel on 72% of the visible pixels
+DIS        mean error there 0.15 px, on the other visible pixels 4.70 px
+network 0  mean error there 0.53 px, on the other visible pixels 1.65 px
+network 1  mean error there 0.55 px, on the other visible pixels 1.68 px
+network 2  mean error there 0.54 px, on the other visible pixels 1.64 px
+--- all pairs: 300 pairs, mean error of DIS 1.47, middle pair 0.97, over 2 px on 68
+network 0: mean 0.86, middle pair 0.75, over 2 px on 7; network minus DIS -0.61 (95% interval over pairs -0.75 to -0.47); network lower on 185 of 300
+network 1: mean 0.88, middle pair 0.77, over 2 px on 6; network minus DIS -0.59 (95% interval over pairs -0.73 to -0.45); network lower on 180 of 300
+network 2: mean 0.86, middle pair 0.76, over 2 px on 7; network minus DIS -0.61 (95% interval over pairs -0.75 to -0.47); network lower on 178 of 300
+--- Hubble picture as ground or shape: 168 pairs, mean error of DIS 1.81, middle pair 1.36, over 2 px on 54
+network 0: mean 0.84, middle pair 0.75, over 2 px on 4; network minus DIS -0.98 (95% interval over pairs -1.19 to -0.79); network lower on 138 of 168
+network 1: mean 0.86, middle pair 0.77, over 2 px on 3; network minus DIS -0.95 (95% interval over pairs -1.17 to -0.76); network lower on 135 of 168
+network 2: mean 0.85, middle pair 0.74, over 2 px on 4; network minus DIS -0.97 (95% interval over pairs -1.18 to -0.77); network lower on 134 of 168
+--- cat and coins only: 132 pairs, mean error of DIS 1.02, middle pair 0.62, over 2 px on 14
+network 0: mean 0.88, middle pair 0.75, over 2 px on 3; network minus DIS -0.14 (95% interval over pairs -0.30 to +0.01); network lower on 47 of 132
+network 1: mean 0.90, middle pair 0.76, over 2 px on 3; network minus DIS -0.12 (95% interval over pairs -0.28 to +0.03); network lower on 45 of 132
+network 2: mean 0.88, middle pair 0.76, over 2 px on 3; network minus DIS -0.14 (95% interval over pairs -0.30 to -0.00); network lower on 44 of 132

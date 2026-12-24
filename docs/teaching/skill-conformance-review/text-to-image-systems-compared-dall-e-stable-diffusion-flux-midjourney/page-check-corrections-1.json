@@ -1,0 +1,436 @@
+[
+ {
+  "font": 16,
+  "width": 390,
+  "rootFont": "16px",
+  "pageScroll": 0,
+  "svgs": 10,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "ids": [
+   "1-from-a-job-to-requirements",
+   "2-one-map-of-a-system",
+   "3-what-changes-when-captions-improve-deeper",
+   "4-what-changes-when-the-parts-can-be-opened",
+   "5-what-can-you-say-about-a-system-you-cannot-open",
+   "6-eight-systems-eight-questions",
+   "7-what-does-a-published-score-show",
+   "8-what-does-one-usable-picture-cost",
+   "9-run-a-small-fair-test",
+   "10-rights-consent-and-bias",
+   "11-write-the-decision-down",
+   "12-practice",
+   "further-learning",
+   "technical-references",
+   "readiness-and-next-study"
+  ],
+  "lists": [
+   1.8,
+   1.8
+  ],
+  "raw": [],
+  "katexErrors": 0,
+  "words": 6733,
+  "questions": [
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 1877
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 1629
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 2001
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 1728
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 1802
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 1877
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 1976
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 1852
+   }
+  ],
+  "sweep": null,
+  "errors": []
+ },
+ {
+  "font": 16,
+  "width": 1280,
+  "rootFont": "16px",
+  "pageScroll": 0,
+  "svgs": 11,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "ids": [
+   "1-from-a-job-to-requirements",
+   "2-one-map-of-a-system",
+   "3-what-changes-when-captions-improve-deeper",
+   "4-what-changes-when-the-parts-can-be-opened",
+   "5-what-can-you-say-about-a-system-you-cannot-open",
+   "6-eight-systems-eight-questions",
+   "7-what-does-a-published-score-show",
+   "8-what-does-one-usable-picture-cost",
+   "9-run-a-small-fair-test",
+   "10-rights-consent-and-bias",
+   "11-write-the-decision-down",
+   "12-practice",
+   "further-learning",
+   "technical-references",
+   "readiness-and-next-study"
+  ],
+  "lists": [
+   1.8,
+   1.8
+  ],
+  "raw": [],
+  "katexErrors": 0,
+  "words": 7006,
+  "questions": [
+   {
+    "rows": 8,
+    "cards": false,
+    "over": 0,
+    "height": 960
+   },
+   {
+    "rows": 8,
+    "cards": false,
+    "over": 0,
+    "height": 837
+   },
+   {
+    "rows": 8,
+    "cards": false,
+    "over": 0,
+    "height": 960
+   },
+   {
+    "rows": 8,
+    "cards": false,
+    "over": 0,
+    "height": 787
+   },
+   {
+    "rows": 8,
+    "cards": false,
+    "over": 0,
+    "height": 861
+   },
+   {
+    "rows": 8,
+    "cards": false,
+    "over": 0,
+    "height": 886
+   },
+   {
+    "rows": 8,
+    "cards": false,
+    "over": 0,
+    "height": 1010
+   },
+   {
+    "rows": 8,
+    "cards": false,
+    "over": 0,
+    "height": 812
+   }
+  ],
+  "sweep": null,
+  "errors": []
+ },
+ {
+  "font": 32,
+  "width": 390,
+  "rootFont": "32px",
+  "pageScroll": 0,
+  "svgs": 10,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "ids": [
+   "1-from-a-job-to-requirements",
+   "2-one-map-of-a-system",
+   "3-what-changes-when-captions-improve-deeper",
+   "4-what-changes-when-the-parts-can-be-opened",
+   "5-what-can-you-say-about-a-system-you-cannot-open",
+   "6-eight-systems-eight-questions",
+   "7-what-does-a-published-score-show",
+   "8-what-does-one-usable-picture-cost",
+   "9-run-a-small-fair-test",
+   "10-rights-consent-and-bias",
+   "11-write-the-decision-down",
+   "12-practice",
+   "further-learning",
+   "technical-references",
+   "readiness-and-next-study"
+  ],
+  "lists": [
+   1.8,
+   1.8
+  ],
+  "raw": [],
+  "katexErrors": 0,
+  "words": 6783,
+  "questions": [
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6971
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 5830
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 7070
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6128
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6475
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6723
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 7417
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6475
+   }
+  ],
+  "sweep": null,
+  "errors": []
+ },
+ {
+  "font": 32,
+  "width": 768,
+  "rootFont": "32px",
+  "pageScroll": 0,
+  "svgs": 11,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "ids": [
+   "1-from-a-job-to-requirements",
+   "2-one-map-of-a-system",
+   "3-what-changes-when-captions-improve-deeper",
+   "4-what-changes-when-the-parts-can-be-opened",
+   "5-what-can-you-say-about-a-system-you-cannot-open",
+   "6-eight-systems-eight-questions",
+   "7-what-does-a-published-score-show",
+   "8-what-does-one-usable-picture-cost",
+   "9-run-a-small-fair-test",
+   "10-rights-consent-and-bias",
+   "11-write-the-decision-down",
+   "12-practice",
+   "further-learning",
+   "technical-references",
+   "readiness-and-next-study"
+  ],
+  "lists": [
+   1.8,
+   1.8
+  ],
+  "raw": [],
+  "katexErrors": 0,
+  "words": 7061,
+  "questions": [
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 3803
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 3307
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 4002
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 3506
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 3704
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 3803
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 3952
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 3704
+   }
+  ],
+  "sweep": null,
+  "errors": []
+ },
+ {
+  "font": 32,
+  "width": 390,
+  "rootFont": "32px",
+  "pageScroll": 0,
+  "svgs": 11,
+  "issues": [],
+  "wide": [],
+  "equations": [],
+  "ids": [
+   "1-from-a-job-to-requirements",
+   "2-one-map-of-a-system",
+   "3-what-changes-when-captions-improve-deeper",
+   "4-what-changes-when-the-parts-can-be-opened",
+   "5-what-can-you-say-about-a-system-you-cannot-open",
+   "6-eight-systems-eight-questions",
+   "7-what-does-a-published-score-show",
+   "8-what-does-one-usable-picture-cost",
+   "9-run-a-small-fair-test",
+   "10-rights-consent-and-bias",
+   "11-write-the-decision-down",
+   "12-practice",
+   "further-learning",
+   "technical-references",
+   "readiness-and-next-study"
+  ],
+  "lists": [
+   1.8,
+   1.8
+  ],
+  "raw": [],
+  "katexErrors": 0,
+  "words": 7111,
+  "questions": [
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6971
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 5830
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 7070
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6128
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6475
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6723
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 7417
+   },
+   {
+    "rows": 8,
+    "cards": true,
+    "over": 0,
+    "height": 6475
+   }
+  ],
+  "sweep": {
+   "costs": 0,
+   "tries": 3264,
+   "found": []
+  },
+  "errors": []
+ }
+]

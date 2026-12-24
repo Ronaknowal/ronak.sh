@@ -338,6 +338,8 @@ export default {
 
 <Prose>Kernel three with stride two produces coverage <InlineMath>{"[1,1,2,1,2,1,1]"}</InlineMath>; in two dimensions the uneven overlap multiplies into a checkerboard. A kernel divisible by the stride can equalize interior coverage, yet learned weights can still make artifacts. Resizing followed by an ordinary convolution offers a different constraint; it is not an unconditional artifact cure. <a href={"https://distill.pub/2016/deconv-checkerboard/"}>{"Visual explanation of checkerboard artifacts"}</a>.</Prose>
 
+<Prose><a href="/learn/topic/semantic-instance-panoptic-segmentation#4-shrink-to-understand-grow-to-place">Semantic, Instance &amp; Panoptic Segmentation</a> shows such growing steps at work in a network that gives every pixel a class.</Prose>
+
 <Prose>For symmetric padding <InlineMath>{"p"}</InlineMath>, the transposed output size is</Prose>
 
 <div className="neural-equation"><MathBlock>{"\\begin{aligned}n_{\\rm out}={}&(n_{\\rm in}-1)s-2p+d(k-1)\\\\&+{\\rm output\\_padding}+1.\\end{aligned}"}</MathBlock></div>

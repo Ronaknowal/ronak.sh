@@ -1,0 +1,54 @@
+/* Contextual embeddings lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in CeShared.jsx; every colour also has a printed name. */
+
+.ctxe-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.ctxe-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.ctxe-lesson .neural-equation .katex-display { margin: .7em 0; }
+.ctxe-lesson .ctxe-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.ctxe-lesson .ctxe-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.ctxe-lesson .ctxe-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.ctxe-lesson .ctxe-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.ctxe-lesson .ctxe-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.ctxe-lesson .ctxe-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.ctxe-lesson .ctxe-key li::before { content: none; }
+.ctxe-lesson .ctxe-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.ctxe-lesson .ctxe-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.ctxe-lesson .ctxe-pick { display: grid; gap: .35rem; flex: 1 1 100%; max-width: 28rem; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.ctxe-lesson .ctxe-inline .ctxe-pick { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .6rem; flex: 1 1 max(10.5rem, 240px); }
+.ctxe-lesson .flow-controls .ctxe-pick select { width: 100%; font-size: max(12px, min(1em, 3.9cqi)); padding-inline: .4em; }
+.ctxe-lesson .flow-controls button { min-height: 2.5rem; }
+
+.ctxe-lesson .ctxe-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.ctxe-lesson .ctxe-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.ctxe-lesson .ctxe-table .ctxe-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.ctxe-lesson .ctxe-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.ctxe-lesson .ctxe-table thead th { color: #b3ada2; }
+.ctxe-lesson .ctxe-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.ctxe-lesson .ctxe-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.ctxe-lesson .ctxe-table li::before { content: none; }
+.ctxe-lesson .ctxe-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.ctxe-lesson .ctxe-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.ctxe-lesson .ctxe-table dt { color: #b3ada2; }
+.ctxe-lesson .ctxe-table dt::after { content: ':'; }
+.ctxe-lesson .ctxe-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.ctxe-lesson .ctxe-more { margin: .6rem 0; line-height: 1.6; }
+.ctxe-lesson .ctxe-more button,
+.ctxe-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.ctxe-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.ctxe-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.ctxe-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.ctxe-lesson .ctxe-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+/* The two sentences compared in the lab, with the word marked. */
+.ctxe-lesson .ctxe-pair { list-style: none; margin: .4rem 0; padding: 0; font-size: .85em; line-height: 1.4; }
+.ctxe-lesson .ctxe-pair li { margin: .2rem 0; padding: 0 0 0 .8rem; border-left: 3px solid var(--ctxe-mark); }
+.ctxe-lesson .ctxe-pair li::before { content: none; }
+.ctxe-lesson .ctxe-pair strong { color: var(--ctxe-mark); }
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.ctxe-lesson ul:where(:not([class])) { padding-left: 1.2em; }

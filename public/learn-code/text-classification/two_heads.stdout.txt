@@ -1,0 +1,6 @@
+pieces  ['[CLS]', 'Ng', '##oz', '##i', 'left', 'North', '##wind', '[SEP]']
+word    [None, 0, 0, 0, 1, 2, 2, None]
+label   [-100, 1, -100, -100, 0, 3, -100, -100]
+vectors (1, 8, 768)  document scores (1, 4)  tag scores (1, 8, 5)
+loss over the three first pieces only: True
+numbers in the encoder 108,310,272  in the token head 3,845

@@ -1,0 +1,10 @@
+  6 wrong of  50: 5.6% to 23.8%   (SciPy 5.6% to 23.8%)
+  0 wrong of  50: 0.0% to 7.1%   (SciPy 0.0% to 7.1%)
+204 wrong of 400: 46.1% to 55.9%   (SciPy 46.1% to 55.9%)
+
+True share of wrong pairs: 12%. How often does the interval contain it? (2,000 audits)
+scattered errors, 50 random pairs                     96%
+whole recordings wrong, 10 clips from each of 5       36%
+whole recordings wrong, 1 clip from each of 50        97%
+
+Among the 50 most suspicious pairs 38 are wrong. True share in the collection: 12%.

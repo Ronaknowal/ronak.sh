@@ -1,0 +1,11 @@
+similarity to the correct input              mean    lowest picture
+one pixel sideways (for comparison)          0.992   0.973
+OpenCV linear resize, no averaging           0.985   0.960
+linear light sent instead of codes           0.974   0.959
+nearest resize                               0.961   0.898
+red and blue swapped (6 colour pictures)     0.939   0.842
+height and width swapped                     0.923   0.760
+mean and deviation left out                  0.905   0.833
+reshape used instead of permute              0.605   0.349
+not divided by 255                           0.601   0.330
+two different pictures (for comparison)      0.543   0.331   closest pair 0.889

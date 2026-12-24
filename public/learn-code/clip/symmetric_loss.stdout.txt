@@ -1,0 +1,25 @@
+cosines, one row per photo, one column per caption
+[[0.286 0.206 0.178 0.197 0.2   0.214 0.189 0.224 0.234]
+ [0.201 0.302 0.15  0.187 0.181 0.2   0.186 0.166 0.192]
+ [0.171 0.171 0.26  0.174 0.16  0.179 0.166 0.181 0.172]
+ [0.184 0.157 0.172 0.282 0.145 0.207 0.182 0.17  0.204]
+ [0.205 0.213 0.179 0.216 0.306 0.217 0.191 0.209 0.238]
+ [0.229 0.19  0.186 0.193 0.176 0.319 0.177 0.218 0.221]
+ [0.203 0.22  0.195 0.211 0.188 0.195 0.249 0.242 0.243]
+ [0.225 0.228 0.194 0.226 0.229 0.226 0.222 0.294 0.29 ]
+ [0.216 0.265 0.184 0.204 0.221 0.207 0.224 0.246 0.312]]
+
+scale   loss   photos ask   captions ask
+  1.0  2.119      2.119         2.119
+ 14.3  1.220      1.217         1.223
+100.0  0.090      0.145         0.035
+all scores equal: ln 9 = 2.197
+
+library: scale 100.0, loss 0.090
+
+scale 100, shares in the row of the grass photo:
+  grass 0.597, gravel 0.399, galaxies 0.001
+scale 100, shares in the column of the grass caption:
+  grass 0.984, gravel 0.008, a brick wall 0.006
+photos that rank their own caption first: 9 of 9
+captions that rank their own photo first: 9 of 9

@@ -1,0 +1,73 @@
+/* Speech recognition and text-to-speech lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in StShared.jsx; every colour also has a printed name. */
+
+.spt-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.spt-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.spt-lesson .neural-equation .katex-display { margin: .7em 0; }
+.spt-lesson .spt-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.spt-lesson .spt-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.spt-lesson .spt-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.spt-lesson .spt-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.spt-lesson .spt-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.spt-lesson .spt-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.spt-lesson .spt-key li::before { content: none; }
+.spt-lesson .spt-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.spt-lesson .spt-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.spt-lesson .flow-controls button { min-height: 2.5rem; }
+
+.spt-lesson .spt-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.spt-lesson .spt-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.spt-lesson .spt-table .spt-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.spt-lesson .spt-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.spt-lesson .spt-table thead th { color: #b3ada2; }
+.spt-lesson .spt-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.spt-lesson .spt-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.spt-lesson .spt-table li::before { content: none; }
+.spt-lesson .spt-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.spt-lesson .spt-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.spt-lesson .spt-table dt { color: #b3ada2; }
+.spt-lesson .spt-table dt::after { content: ':'; }
+.spt-lesson .spt-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.spt-lesson .spt-more { margin: .6rem 0; line-height: 1.6; }
+.spt-lesson .spt-more button,
+.spt-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.spt-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.spt-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+
+/* A sentence that explains the encoding of the drawing above it. */
+.spt-lesson .spt-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+/* Very large text in a narrow column: tighter controls, so that drawing, controls and result stay close. */
+@container (max-width: 15rem) {
+  .spt-lesson .flow-controls { gap: .35rem .6rem; margin-block: .4rem .3rem; font-size: .78em; }
+  .spt-lesson .flow-controls button { min-height: 2.2rem; padding: .1rem .5rem; }
+  .spt-lesson .flow-controls .flow-choice { gap: .25rem .4rem; }
+  .spt-lesson .flow-readout { font-size: .88em; line-height: 1.45; }
+}
+
+/* Buttons with a long label may wrap between words. */
+.spt-lesson .flow-controls button { white-space: normal; text-align: left; }
+
+/* One line under the buttons when a sound does not start. */
+.spt-lesson .spt-note { flex-basis: 100%; font-size: .92rem; line-height: 1.5; color: #f3ede2; }
+.spt-lesson .spt-note:empty { display: none; }
+
+/* The counting lab: true words above output words. */
+.spt-lesson .spt-pair p { margin: .2rem 0; line-height: 1.55; }
+.spt-lesson .spt-pair span { display: inline-block; min-width: 4.2rem; color: #b3ada2; }
+.spt-lesson .spt-align { list-style: none; padding: 0; margin: .8rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.spt-lesson .spt-align li { margin: 0; padding: .25rem .5rem; border: 1px solid #4a4640; border-radius: 4px; display: grid; justify-items: center; line-height: 1.45; min-width: 0; }
+.spt-lesson .spt-align li::before { content: none; }
+.spt-lesson .spt-align li > span:nth-child(2) { color: #7dd5e9; }
+.spt-lesson .spt-align em { font-style: normal; font-size: .85rem; color: #a9a397; }
+.spt-lesson .spt-align .is-wrong { border: 2px dashed #f08a7a; }
+.spt-lesson .spt-align .is-wrong em { color: #f08a7a; }
+
+/* Lists keep their numbers and bullets visible at large text sizes. */
+.spt-lesson ol:not(.spt-align) { padding-left: 2.2em; }
+.spt-lesson ul:not(.spt-key) { padding-left: 1.2em; }
+.spt-lesson .spt-table ul { padding-left: 0; }

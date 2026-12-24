@@ -1,0 +1,10 @@
+share of held-out pictures named correctly, three random splits; five kinds, so guessing gives 0.20
+model                                      split by picture     split by object
+colour histogram, nearest neighbour        1.00 1.00 1.00       0.20 0.17 0.26
+colour histogram, logistic regression      0.75 0.77 0.76       0.33 0.18 0.20
+16 x 16 pixels, nearest neighbour          0.97 0.97 0.95       0.38 0.34 0.41
+16 x 16 pixels, logistic regression        0.58 0.59 0.56       0.35 0.45 0.39
+
+how often the nearest training picture in colour shows the very same object (first split)
+  split by picture  1.00
+  split by object   0.00

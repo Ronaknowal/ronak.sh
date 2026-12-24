@@ -1,0 +1,11 @@
+samples 19200  rate 16000  duration 1.2 s
+largest code 14747 of 32767,  as a fraction 0.45
+samples 6000 to 6007: [2121 1983 1394  474    5 -368 -415 -147]  time of the first: 0.375 s
+start_s,end_s,label
+0.0,0.2,quiet
+0.2,0.37,s
+0.37,0.62,ee
+0.62,0.7,quiet
+0.7,0.75,t
+0.75,1.02,oo
+1.02,1.2,quiet

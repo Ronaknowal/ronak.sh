@@ -1,0 +1,57 @@
+{
+  "topicId": "speech-emotion-recognition-paralinguistics",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/speech-emotion-recognition-paralinguistics/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T01:54:15.000Z",
+      "manuscript": "src/learn/data/topics/speech-emotion.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/speech-emotion-reading-flow/SeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/speech-emotion.jsx": "52a66db8351d1525c79cca338bfa1a30390865031ef1daade41d2cf96641be7d",
+        "src/learn/data/speech-emotion-model.js": "dc8f728b07965e72ecd486a6ee5f9ec1943b5094f98e8da693ac047f8a3d1938",
+        "src/learn/data/speech-emotion-results.js": "c943e244b9d29b95a94c62eb3e7ae83b534001f1190d71a0f7806f660729cbdb",
+        "src/learn/components/lesson-labs/speech-emotion-reading-flow/SeShared.jsx": "43ef9b063bc30cc23114c3886e72ca1620b08a1b71c02715325ce6956dc5876a",
+        "src/learn/components/lesson-labs/speech-emotion-reading-flow/SeFigures.jsx": "de1bf43c0e101b2adc5c916505f6a998e77069bb44d6ae552ad0a7d988c0b289",
+        "src/learn/components/lesson-labs/speech-emotion-reading-flow/SeLabs.jsx": "7d210637db26f9f624000c8a08ea5ec41d7dfae8cc1c3c9e3ddcdd367774bc79",
+        "src/learn/components/lesson-labs/speech-emotion-reading-flow/speech-emotion-reader.css": "06f8eb130232d37199d1b89243f5707ba9be6de92d6e2d1274b8d0a9ab4b0809",
+        "public/learn-code/speech-emotion/README.md": "15836bb4b41e623122694c4ea90000f4c7dc169cd9fa7956d4a3ab8de79428c0",
+        "public/learn-code/speech-emotion/data-provenance.md": "4f7fe81eb36243a827a1fd43c1fa471fe38833bd8e0ee8530054d695fb0acaa3",
+        "public/learn-code/speech-emotion/habit-answers.csv": "c209a0660e934e806bd26d400237b44a5d36a481b037647ca2cfb79cb701bbd7",
+        "public/learn-code/speech-emotion/habit.py": "083ef94ac8e53a781d053dca729d819144b47747943ab7ce008da62b873384b5",
+        "public/learn-code/speech-emotion/measure_clip.py": "996d82ac2eaedd1f05d7f771c352efd4a462e6ba153a17383e4301efab84fc51",
+        "public/learn-code/speech-emotion/measure_clip.py.stdout.txt": "a5ceb689cbba2eb0f43d5e3208fec0ea4f072a60f6411f54db363df9e1f391e9",
+        "public/learn-code/speech-emotion/one_measurement.py": "c8cda5c728f2d2f85b618a0bc0315cfb98526b8faf91ef078c46f57fcc589e5b",
+        "public/learn-code/speech-emotion/one_measurement.py.stdout.txt": "63df9448b426566a0a8d07723d949e9a0810bd521147711a24426b8702fe870b",
+        "public/learn-code/speech-emotion/other-days-answers.csv": "fd30d5c43b19422aa434f39625bdcd055809767c92f22e4bbe72ffd35190fd03",
+        "public/learn-code/speech-emotion/other_days.py": "9c1b425def725359aa3766cd9a23e8e7764ab9d48b6f01c813115ef894cc82ec",
+        "public/learn-code/speech-emotion/other_days.py.stdout.txt": "82eb7052fc7a868b5b589b84a4678175a208550b2ad4fb96542eb456f9d839be",
+        "public/learn-code/speech-emotion/pack_voices.py": "ff8ec616413abe068ad3650051bf7b28e5233444be1ad45bd6dd1d6022a56a2b",
+        "public/learn-code/speech-emotion/pitch_by_hand.py": "3742dcd46ba60b41b6e59fff26b5f18aa36756784ef68fca8d8205b47b6976a8",
+        "public/learn-code/speech-emotion/pitch_by_hand.py.stdout.txt": "68117ba28c04868ab572d985b99ea25b9a98dce99cc491d2e4736d9ed5c455d6",
+        "public/learn-code/speech-emotion/read_answers.py": "f86c63423812d08f81729f4b519351fb78f9a4a446a0025dc44c3979c6d8f649",
+        "public/learn-code/speech-emotion/read_answers.py.stdout.txt": "a05a39e83174b81b2dfdcc1c15dda533a8565ecaab0ff6406cabd4cd40e5c50f",
+        "public/learn-code/speech-emotion/shared_names.py": "067f002b3efb4c5df166e19893ccf6bcb39da627cc4e4bf69fa3df891caed81e",
+        "public/learn-code/speech-emotion/shared_names.py.stdout.txt": "13a92e92644fe193f5d28dfcdfd2dfb67a9fc42ebbb2b4a2ead1579149a06757",
+        "public/learn-code/speech-emotion/soft_votes.py": "0cf028bd6592616f1d2c9660914812b108e9a64992cd27cbf7e6eee8c29b35c2",
+        "public/learn-code/speech-emotion/soft_votes.py.stdout.txt": "36f745b0946f5b2bd2d52044b8261f71620feffb66476e187bc9bf11523656ce",
+        "public/learn-code/speech-emotion/split-answers.csv": "c76e12b69e0d8e147b80bae86d70751a294b4b79f0f0e97ea6e021c95b12f486",
+        "public/learn-code/speech-emotion/splits.py": "512203ba31dc9e2e8b10f63523dc7ad06ab4c07dd6e90a4917e1844e829f8452",
+        "public/learn-code/speech-emotion/voice-7-raised.wav": "03817af8beabc3f81de83afc35b08cef159cbe2af123787479f5fdd2836bfd51",
+        "public/learn-code/speech-emotion/voice-7-usual.wav": "55d6516e6f97f261f249ce83c88774e93a193e8a8f2d1d9fe3b12de4e3bfaa7d",
+        "public/learn-code/speech-emotion/voice-7.json": "65a1f2b67183300939939c759a8dfa2b4d6451b113c5fcee74ae759eb72df6fc",
+        "public/learn-code/speech-emotion/voices.py": "eec76945d8fe8907747e9249ec9f55ba9c6196787a8f6257ad83dd38d6dc5f71",
+        "public/learn-code/speech-emotion/votes.py": "d1a8217c8082c59ebb40b961bd9407087ac3417964d13d7b36a809b410cc03e2",
+        "public/learn-code/speech-emotion/votes.py.stdout.txt": "c163e3f1a49937021572b11c0589742b16e34b44d0abb2dcf7fb4d76ef2a2052",
+        "public/learn-code/speech-emotion/which_measurements.py": "86ee6deb94b995605aa9f3991701e18dc884c2ea25e68f450380aef5c05dd1c2",
+        "public/learn-code/speech-emotion/which_measurements.py.stdout.txt": "cda12b4c75f3d5b9b45fa63abf4b60638615665499a3eb07aa7db6c81c8e86da"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure round 1, then close implementation."
+  }
+}

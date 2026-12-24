@@ -1,0 +1,6 @@
+pictures   training, both    new views: true shapes   drum   nearest picture (dB)
+       4   largest error 0             22.0            7.9       10.9
+      16   largest error 0             26.9           11.9       15.2
+      48   largest error 0             28.6           15.4       19.0
+     128   largest error 0             29.5           18.5       23.3
+     512   largest error 0             36.2           30.7       30.7

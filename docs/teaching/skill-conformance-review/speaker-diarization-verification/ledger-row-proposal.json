@@ -1,0 +1,61 @@
+{
+  "topicId": "speaker-diarization-verification",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/speaker-diarization-verification/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T06:05:25.000Z",
+      "manuscript": "src/learn/data/topics/speaker-voices.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/speaker-voices-reading-flow/SdFigures.jsx",
+      "files": {
+        "src/learn/data/topics/speaker-voices.jsx": "037858d58610572e9c44540cb54865961fe1c246cac13d30d2bd2071fa84730e",
+        "src/learn/data/speaker-voices-model.js": "1cffc6e447fe2f61ba866c9977af1a559f803e1039bd2a3431c9076c636ff30c",
+        "src/learn/data/speaker-voices-data.json": "57f759bc4b6a94ebcbced4e4837a1e76e0070f4b61e00a2075558bb33f711116",
+        "src/learn/components/lesson-labs/speaker-voices-reading-flow/SdShared.jsx": "3de0673e57213af92b5fbcc1caf36c2ab55446272ddfb5dc120030cecdc0f139",
+        "src/learn/components/lesson-labs/speaker-voices-reading-flow/SdFigures.jsx": "4c3e4eec18882a258a7b3a39784f214c6be7312b2b960a7329808097c0bb5137",
+        "src/learn/components/lesson-labs/speaker-voices-reading-flow/SdLabs.jsx": "9c14db64fc2c6cc277bf3f644413543192597a8b32ec2339eef1844557fc38ef",
+        "src/learn/components/lesson-labs/speaker-voices-reading-flow/speaker-voices-reader.css": "b80bef563fc3ca1c384e3a9fde639e96b5341db25b64127bca947fb116cfdc09",
+        "public/learn-code/speaker-voices/README.md": "c84c0acc5505756076a3dda79bea047ee45c75bb82edfa2359fa894f39d3d41f",
+        "public/learn-code/speaker-voices/band_means.py": "4c9d217df282a102d1ec244fd9959a69c173e287e1c16d8b33333f7ea00622ed",
+        "public/learn-code/speaker-voices/band_means.py.stdout.txt": "ac04701d1adb4b6931d2adb43a2c3fe65aed0413b11fc0407b524403c34efac7",
+        "public/learn-code/speaker-voices/by_hand.py": "80c77fff26d58def56cdee2fa987679245393d23f7c63a952b0fb47509cff29b",
+        "public/learn-code/speaker-voices/by_hand.py.stdout.txt": "e7097cd340a94bbef2e28ebbe273d16d5dece6f2cc6afef7f8ba39b104b4a6a9",
+        "public/learn-code/speaker-voices/conversation.wav": "95911a54928718337da18a7218a857bdd1de5fad5b7dddf1e104851f1535ceb3",
+        "public/learn-code/speaker-voices/cuts.json": "610465c71e9d6d1a91a66f3010ae1b675ecbc0ce1323dd57c6ad3794320aca8e",
+        "public/learn-code/speaker-voices/data-provenance.md": "7e09cf71e24ed542bdc5bdfe3c1c0b876761eb5b03d55d219dbaa5333cd8c056",
+        "public/learn-code/speaker-voices/der.py": "12a2c849751f7abae41dfcf3e706fa594f1d0a69d6b2ae3565aa33fe2e7b89d6",
+        "public/learn-code/speaker-voices/der.py.stdout.txt": "a3134c519b6295ad45599aeacf2abfc819adcd4a44a0bd8435dbc7dfd69ed43f",
+        "public/learn-code/speaker-voices/diarize.py": "8eeef0e17851e99ea89ed075b50cb1e2b895c0cfc7de5ca41011575a62504732",
+        "public/learn-code/speaker-voices/diarize.py.stdout.txt": "5ff00eceeb57e34ba0000601055fa146314576d81f1038e56bd0c204e33a4d4c",
+        "public/learn-code/speaker-voices/diarize_recordings.csv": "45b236390077fed8ad917b0a46e9100b283f5e6f317014d583c8d9a330e1fb67",
+        "public/learn-code/speaker-voices/inside_the_vector.py": "e5612b797e772d716d6e189da99d3b7d43aef256cf42d43f9c2c88097b23715a",
+        "public/learn-code/speaker-voices/inside_the_vector.py.stdout.txt": "38b001669738edbb4cfbc14422cb1c27ead35f127f6b40b9ee8eca8ab31a0fd2",
+        "public/learn-code/speaker-voices/look_afterwards.py": "3181586e7b8be4d19341252df913708ac467b4ec4db205ea79189ccbb9828b4f",
+        "public/learn-code/speaker-voices/look_afterwards.py.stdout.txt": "e12f61fd2ff34dac05065b2a8547d5c1586d5d1ebac73e76fd2be47e7b33fb3d",
+        "public/learn-code/speaker-voices/other_training_sets.py": "18d02674846524bc7473064af8f7aa732058cccac795aedf80de55c5d3801d0c",
+        "public/learn-code/speaker-voices/other_training_sets.py.stdout.txt": "69f17d91ed21193967f3768b1003c4623131dedd48a7b6d1dcc4bd09dcdb829f",
+        "public/learn-code/speaker-voices/pitch_only.py": "1feb728427dbe17fb6e3a0f4d08e36f159b498aba874089aee009d03669e0ac4",
+        "public/learn-code/speaker-voices/pitch_only.py.stdout.txt": "b24a7b38f2089956ea64b922f593dad120748ad99b3587db76028fd02337dfa9",
+        "public/learn-code/speaker-voices/pitch_recordings.csv": "b72d24d497e6f82d053f4a176f9fc7627c7a28509aedc29febfc62d607665edf",
+        "public/learn-code/speaker-voices/settings.json": "24481ddb21138669bdc7f406109e4ea771a5be7e661417612cc935f9848dbc4c",
+        "public/learn-code/speaker-voices/train_network.py": "818bb25c42511dca71ad5de4132e4c44f4ba9be1ada305a1678d7644514d91c0",
+        "public/learn-code/speaker-voices/train_network.py.stdout.txt": "7a3c8098f67bf555efe007d2ec0a35a0c4d7ea38e716ede2e13d49b2f71057e4",
+        "public/learn-code/speaker-voices/vectors.py": "65308a3cd138b449ed0538672c0d07ce33acd1e3d953e990e468e236fefa7673",
+        "public/learn-code/speaker-voices/verify.py": "ea1b03ce8c1d492d59f8cc9b6d0f2270df6077b682584b8243ca8891e3c265eb",
+        "public/learn-code/speaker-voices/verify.py.stdout.txt": "0e9087ac686a06d90d4b2f83267132bd201653ca78013ddbbdf326924756b8d4",
+        "public/learn-code/speaker-voices/verify_scores.npz": "2a37e47c9eba224675ff07aa8f9d65ef5cfe6d8813fe30da70115846ee40cb16",
+        "public/learn-code/speaker-voices/voice-1-first.wav": "319018ab2dcf4a0a962627161fefe6c1ae11c2b0bef36c6233bcefac79855b55",
+        "public/learn-code/speaker-voices/voice-1-second.wav": "03a470d7cf8984e60fb712728ca505fd163e3d1d36c0b46a8e0a738a056a0234",
+        "public/learn-code/speaker-voices/voice-2.wav": "76448ffa590ee5415b6242c6bed3eb64d86bcc2a66c08ab184b5a744fa8dab15",
+        "public/learn-code/speaker-voices/voices.py": "67f5cc1bbaf128adb48b17ad138a612ef2eee70022130242f8493b14a0dc968b",
+        "public/learn-code/speaker-voices/voices.py.stdout.txt": "2dab03e5a0a8dfb06eb340f27ba8b1e93313b3a9a7795cab10bf49bc764677df"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent final review, then close implementation."
+  }
+}

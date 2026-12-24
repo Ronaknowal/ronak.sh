@@ -1,0 +1,6 @@
+boxes            (3, 4)
+labels           (3,)
+scores           (3,)
+keypoints        (3, 17, 3)
+keypoints_scores (3, 17)
+action scores    (2, 400)

@@ -1,0 +1,2 @@
+look at: 50   choose on: 200   left: 3573   each draw: 50
+overlap between the three parts: 0

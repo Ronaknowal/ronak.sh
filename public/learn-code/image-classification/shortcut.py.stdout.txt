@@ -1,0 +1,14 @@
+mug or tumbler, share correct (mean of the two kinds); three seeds on training set A, then three on B
+  trained on tied   usual surfaces                             0.97 0.97 0.98 0.93 0.96 0.95
+  trained on tied   surfaces swapped                           0.06 0.05 0.06 0.04 0.03 0.05
+  trained on tied   surface alone, 'correct' = its usual kind  0.97 0.96 0.99 0.98 0.98 0.99
+  colour histogram, tied  (usual, swapped), sets A and B:    0.52 0.50   0.45 0.46
+  trained on mixed  usual surfaces                             0.70 0.70 0.71 0.66 0.58 0.57
+  trained on mixed  surfaces swapped                           0.70 0.68 0.69 0.66 0.70 0.68
+  trained on mixed  surface alone, 'correct' = its usual kind  0.58 0.54 0.46 0.28 0.24 0.29
+  colour histogram, mixed (usual, swapped), sets A and B:    0.51 0.50   0.43 0.50
+five kinds, 95% of the training bottles stamped
+  all kinds correct, plain test pictures            0.81 0.80 0.82 0.82 0.78 0.85
+  all kinds correct, every test picture stamped     0.42 0.42 0.52 0.57 0.51 0.53
+  other kinds called bottle, plain                  0.00 0.00 0.00 0.00 0.00 0.00
+  other kinds called bottle, stamped                0.61 0.62 0.54 0.39 0.51 0.56

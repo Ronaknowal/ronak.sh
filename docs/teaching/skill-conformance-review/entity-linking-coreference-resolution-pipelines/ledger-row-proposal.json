@@ -1,0 +1,54 @@
+{
+  "topicId": "entity-linking-coreference-resolution-pipelines",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/entity-linking-coreference-resolution-pipelines/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T05:38:20.961951+00:00",
+      "manuscript": "src/learn/data/topics/entity-linking.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/entity-linking-reading-flow/ElFigures.jsx",
+      "files": {
+        "src/learn/data/topics/entity-linking.jsx": "92436b106ea0fee336ff3292058c5a6d36387dea0f609bf3f7353f814123440a",
+        "src/learn/components/lesson-labs/entity-linking-reading-flow/ElShared.jsx": "bae6e738eccb566dc82b233003e07eb16d2dda6b2aa2aa03424ff83ec2b03a10",
+        "src/learn/components/lesson-labs/entity-linking-reading-flow/ElFigures.jsx": "7fd9bc67efadcc5e8b649902e0f6ca60e51e63d95566fd60e8cf83f9a88951d1",
+        "src/learn/components/lesson-labs/entity-linking-reading-flow/ElLabs.jsx": "dfee6d2ee319d01a58db39a6e3364e9fadf113c5ce8f53bc63251cc039e73701",
+        "src/learn/components/lesson-labs/entity-linking-reading-flow/el-reader.css": "7505f6f4da9a5e2b92e9ce2b8bcf99d73015abea9a6ce58aceec24c7db0e48db",
+        "src/learn/data/entity-linking-model.js": "3bf635e6800fd48d36dbbdefe1629a5446115b7597dd914e4d2aa38381144bd9",
+        "src/learn/data/entity-linking-results.js": "195b1aeae823b167fd81f946274fd1d182954be20a8b079a8b3039a71a41bd60",
+        "public/learn-code/entity-linking/README.md": "ef761dd59fe87305a7b31ff1b1c80cba66dd4a62398888212ab35d66c0f2995a",
+        "public/learn-code/entity-linking/age_words.py": "25197e996556246af711d1492addfb313faf306cb711619622ecf307e16665f0",
+        "public/learn-code/entity-linking/archive.py": "bf6daffb49c1a44fd03555cfb61a596bd232eb9dd5ec2e63aebeab6a6c924d3a",
+        "public/learn-code/entity-linking/choose_entry.answers.json": "37ed9dad94cd9ec53cd79935220dd4469b9df43fc61fcf8bfd1abb6100a564c3",
+        "public/learn-code/entity-linking/choose_entry.py": "4a4ae6c96b9fbbc82f680902cc31dc6741ef89d711bb45fc6880d713914139e8",
+        "public/learn-code/entity-linking/cluster_scores.py": "a0298f8ddd9a433a218c3562e0ebc47752766547560ad85e8fc67516049d1260",
+        "public/learn-code/entity-linking/compare_ways.first.json": "372fdfede227250d4cf5120b5801f10c25884fc0e053a9d70d6dedff8a146a29",
+        "public/learn-code/entity-linking/compare_ways.py": "42327fd7c3d4ec984fa38653eab467d3adcc0e2753abcb4cb11f7acd392f0d21",
+        "public/learn-code/entity-linking/compare_ways.second.json": "f7e062a85c87f505d9728551ec6e904f7699472bcde5b09215f6db180ed5e15a",
+        "public/learn-code/entity-linking/data-provenance.md": "40eb64de1d45f64b78242f1a121fdaa390cf6a3a5ba0cb1e03daa33cc5b0f6f8",
+        "public/learn-code/entity-linking/documents.txt": "82f068a0b28308601d5798c4309a015e784337560061e1177ff6439984cf5810",
+        "public/learn-code/entity-linking/find_names.py": "69e27534141f9bbfc5ab3f9fc98e006e3464290434d81d70e2107b98f57e83fb",
+        "public/learn-code/entity-linking/found_names.json": "1efe7a95e8da3c841a34f57bc07599e4f3cf20cc5d3b036e2bdc1fc796935767",
+        "public/learn-code/entity-linking/knowledge_base.txt": "758b72c9bb5a8e1e43436da2a244695a45a157a4987cddf3da01c7bf92fc8ae9",
+        "public/learn-code/entity-linking/link_document.answers.json": "216eb67decc50614a6a7100eca8dc135f444cae7f6c731caa04fc8d96f3e42c6",
+        "public/learn-code/entity-linking/link_document.py": "d2d40b7baa49523f26fd03b899538337af7f8b112824146ec7d859fd9c92257c",
+        "public/learn-code/entity-linking/linking.py": "822b32ab8eb321e0fd5989208df9ccac3eca9ef93e01488454f14e01a1ec9cc9",
+        "public/learn-code/entity-linking/practice_2.scores.json": "75c55dd9f4c9e215592c7ce5b59abb9f5a1c1774f70775ae49307d4fc95e4950",
+        "public/learn-code/entity-linking/practice_2.txt": "1a9b872ad55f2d23752eabc9a0f927123c22aeafa7732bbdbf9f6d68bd7148e4",
+        "public/learn-code/entity-linking/score_pairs.py": "d1b706a9eb337f5ffde2d0467ea5f7965341d93e6de533357add3b75e708df41",
+        "public/learn-code/entity-linking/score_second.py": "7c0c5d0739cd133bf6c909f9341e36fa470ae058aa175cf26d628870ecb89052",
+        "public/learn-code/entity-linking/simple_rules.py": "bbe896b21e2371959bc0c1d6fdc3abae6c2a89ee9e61738d501df97800d9a317",
+        "public/learn-code/entity-linking/spans.py": "887cfb83659fca8f12b0d3ca8178de6636ebd4d20c4cae024fb3d19319a9b7e5",
+        "public/learn-code/entity-linking/test_2.scores.json": "666780f771789123344f39d6ea30f57d5d84fa0804238c73ce424fdd1b1659f9",
+        "public/learn-code/entity-linking/test_2.txt": "15a958677757849fb37860fbb00ab39b9a7767b693c4f555a53800d0a8647789",
+        "public/learn-code/entity-linking/text_scores.json": "d5cdfb1872a83252c779a029c60a372b594ac0dd69679a9da57c4ee4305c9094",
+        "public/learn-code/entity-linking/with_libraries.py": "82cde8c7345a073cbdbbc13f6758e948fa7664ce7068a5ed5fdcdd8d02f692f1"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

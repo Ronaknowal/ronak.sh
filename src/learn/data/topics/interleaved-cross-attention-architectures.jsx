@@ -258,7 +258,7 @@ Gradient that passes through a frozen weight: -2.0`}</CodeBlock>
 <Prose>The first <a href="https://arxiv.org/pdf/2304.08485">LLaVA (2023)</a> has the simplest connector. A linear map changes the width of each row and keeps all of them. An image of 224 × 224 pixels in patches of 14 gives 16 × 16 = 256 rows. The drawing shows the first training stage. In the second, the language model is trained too. A later LLaVA uses a small network (MLP) in place of the linear map; that is a different recipe.</Prose>
 <IdeficsFigure />
 <Prose><a href="https://arxiv.org/html/2405.02246">Idefics2 (2024)</a> also puts image rows among the text, but first pools them down to 64. The drawing uses an image that gives 729 rows. All parts are adapted during training, some through small added weights. An image can also be shown as a whole plus four crops. That makes five views of 64 rows, or 320 rows.</Prose>
-<Prose>So “it uses a resampler” and “it has a separate memory” are different statements. BLIP-2 and Idefics2 compress with cross-attention and still end up with one stream. These papers also differ in data and training, so the drawings do not say which design is better.</Prose>
+<Prose>So “it uses a resampler” and “it has a separate memory” are different statements. BLIP-2 and Idefics2 compress with cross-attention and still end up with one stream. These papers also differ in data and training, so the drawings do not say which design is better. <a href="/learn/topic/early-fusion-multimodality-llama-4#3-four-designs-same-weights-same-tuning">Early Fusion Multimodality</a> trains four small designs under equal conditions. <a href="/learn/topic/vision-language-models-clip-siglip-blip-2#7-three-ways-to-connect">Vision-Language Models</a> compares published results for both kinds.</Prose>
 
 <H2>{"6. A complete small image-and-question experiment"}</H2>
 
@@ -458,5 +458,5 @@ checked: the old stored memory is refused after the change`}</CodeBlock>
 
 <section className="lesson-ending lesson-ending--next" data-lesson-ending="next"><H3>{"Check readiness and continue"}</H3>
 
-<Prose>You are ready to go on when you can follow a question through scores, permissions, shares, values and the addition at the end, and name one thing that can go wrong at each step. Next in this module is <a href={path('message-passing-graph-convolutions-gcn-gat-graphsage')}>Message Passing &amp; Graph Convolutions</a>. There, too, a row gathers information from others, but a graph decides from whom.</Prose></section>
+<Prose>You are ready to go on when you can follow a question through scores, permissions, shares, values and the addition at the end, and name one thing that can go wrong at each step. A good lesson to read after this one is <a href={path('message-passing-graph-convolutions-gcn-gat-graphsage')}>Message Passing &amp; Graph Convolutions</a>. There, too, a row gathers information from others, but a graph decides from whom.</Prose></section>
 </div> };

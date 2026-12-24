@@ -1,0 +1,8 @@
+train: 24000 rows read, 4738 articles kept, 3764 names repeated
+test: 7600 rows read, 1533 articles kept, 1331 names repeated
+look-alikes of training text removed: 7 of 627 dev, 63 of 1302 test
+test answers that are also a training answer: 902 of 1239
+train answerable  3055   unanswerable  1012   PER 651  LOC 869  ORG 1030  MISC 505
+dev   answerable   620   unanswerable   614   PER 139  LOC 196  ORG 199  MISC 86
+test  answerable  1239   unanswerable  1232   PER 250  LOC 405  ORG 406  MISC 178
+saved questions.json

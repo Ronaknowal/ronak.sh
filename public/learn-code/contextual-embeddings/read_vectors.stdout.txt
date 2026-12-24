@@ -1,0 +1,21 @@
+device: cuda
+
+1. 'bank' in two sentences: (13, 2, 768) = entries, sentences, numbers
+   input table      1.000   (the same row twice)
+   entry 0          0.971
+   entry 1          0.816
+   entry 6          0.637
+   entry 11         0.535
+   entry 12         0.511
+
+2. A short text padded to the length of a long one, entry 12
+   mask passed    cosine with the unpadded vector 1.0000   largest change 0.0000
+   mask ignored   cosine with the unpadded vector 0.8888   largest change 0.7355
+
+3. Words cut into several pieces, entry 12
+   snow ##board ##er        first/last 0.450   first/mean 0.859
+   un ##rea ##dable         first/last 0.745   first/mean 0.878
+   bee ##keeper             first/last 0.583   first/mean 0.908
+
+4. One entry too early: 'bank' in sentence 1
+   entry 11 against entry 12: 0.909

@@ -1,0 +1,128 @@
+bank|money|p|She asked the bank for a loan to open a bakery.
+bank|money|p|My salary reaches the bank on the last Friday.
+bank|money|p|A clerk at the bank counted the notes twice.
+bank|money|p|The bank charges a fee when an account is empty.
+bank|money|p|He works for a bank that lends to farmers.
+bank|money|c|After a swim in the river she went to the bank to pay a bill.
+bank|money|c|The fishing club owes the bank six thousand pounds for its boat.
+bank|money|c|Rain and mud could not stop the bank from lending again.
+bank|side|p|We sat on the bank and watched the ducks.
+bank|side|p|Willows grow along the bank for miles.
+bank|side|p|The canoe drifted towards the far bank at dusk.
+bank|side|p|A heron stood on the muddy bank all morning.
+bank|side|p|The stream had cut deep into the bank after the storm.
+bank|side|c|The accountant forgot his loans and slept on the grassy bank in the sun.
+bank|side|c|Coins fell from her purse and rolled down the bank into the water.
+bank|side|c|The manager moored his expensive boat at the bank below the bridge.
+bat|animal|p|A bat flew out of the cave at sunset.
+bat|animal|p|The bat hangs upside down while it sleeps.
+bat|animal|p|We heard a bat hunting moths near the lamp.
+bat|animal|p|The young bat clung to its mother.
+bat|animal|p|This bat finds insects by listening for echoes.
+bat|animal|c|During the ball game a bat circled above the players and squeaked.
+bat|animal|c|The baseball team found a bat asleep in the roof of the stadium.
+bat|animal|c|The coach swung a torch and the bat spread its wings.
+bat|club|p|He swung the bat and missed.
+bat|club|p|Her new bat is made of willow wood.
+bat|club|p|The player dropped the bat and ran.
+bat|club|p|Grip the bat with both hands.
+bat|club|p|The ball struck the edge of the bat and went high.
+bat|club|c|In the dark cave he found an old wooden bat with a cracked handle.
+bat|club|c|She used the bat to hit a ball at night while owls flew above.
+bat|club|c|The zoo keeper oiled his bat before the match on Sunday.
+spring|season|p|The garden wakes up in spring after a long sleep.
+spring|season|p|Every spring the birds return from Africa.
+spring|season|p|They plan to marry next spring in the village church.
+spring|season|p|Last spring was warmer than usual.
+spring|season|p|Farmers sow the fields in early spring before the rain.
+spring|season|c|The mechanic takes a holiday during the spring when the workshop is quiet.
+spring|season|c|Sales of steel wire rise in the spring as builders start work.
+spring|season|c|A watchmaker promised to repair the clock before the spring was over.
+spring|coil|p|A broken spring keeps the lid from closing.
+spring|coil|p|Press the button and the spring pushes the pen tip out.
+spring|coil|p|The spring in this mattress squeaks.
+spring|coil|p|Engineers measured how far the spring stretched under a weight.
+spring|coil|p|Replace the rusty spring inside the lock.
+spring|coil|c|In April the farmer oiled a spring on the garden gate.
+spring|coil|c|Birds sang while she bent the spring back into shape with pliers.
+spring|coil|c|The flower pot stands on a spring that bounces when touched.
+seal|animal|p|A seal slept on the rocks near the harbour.
+seal|animal|p|The seal dived and came up with a fish.
+seal|animal|p|Tourists photographed a seal with her pup.
+seal|animal|p|The injured seal was fed by hand.
+seal|animal|p|An orca chased the seal under the ice.
+seal|animal|c|The royal ship passed a seal that barked at the king.
+seal|animal|c|Beside the leaking pipe a seal lifted its whiskers.
+seal|animal|c|He put down the envelope and watched the seal swim away.
+seal|closure|p|Do not use the jar if the seal is broken.
+seal|closure|p|Tighten the cap until the seal stops the drip.
+seal|closure|p|A rubber seal keeps air out of the tin.
+seal|closure|p|The plumber replaced the worn seal in the tap.
+seal|closure|p|Check that the seal around the window is tight.
+seal|closure|c|Sea water leaked past the seal of the diving mask.
+seal|closure|c|The fish were packed in a box with a plastic seal on the lid.
+seal|closure|c|On the beach she found a bottle whose cork seal had held for years.
+plant|green|p|Water the plant twice a week.
+plant|green|p|This plant has purple leaves and needs shade.
+plant|green|p|The cat knocked the plant off the shelf.
+plant|green|p|A climbing plant covers the old wall.
+plant|green|p|She grew the plant from a tiny seed.
+plant|green|c|The factory workers gave their boss a plant with yellow flowers.
+plant|green|c|Beside the noisy machines one small plant turned its leaves to the light.
+plant|green|c|The engineer put soil around the plant and watered its roots.
+plant|factory|p|The plant makes three hundred cars a day.
+plant|factory|p|Workers at the plant went on strike.
+plant|factory|p|The company closed its largest plant in June.
+plant|factory|p|Smoke rises from the cement plant behind the hill.
+plant|factory|p|A fire at the chemical plant injured nobody.
+plant|factory|c|The plant that bottles tomato juice hired forty people.
+plant|factory|c|Trees and grass surround the plant where engines are built.
+plant|factory|c|Fresh leaves are delivered to the plant and packed by machines.
+match|game|p|Our team won the match by two goals.
+match|game|p|The tennis match lasted five hours.
+match|game|p|Rain delayed the match until Monday.
+match|game|p|Thousands of fans watched the final match on television.
+match|game|p|He was injured in his first match for the club.
+match|game|c|Smoke from a fire stopped the match in the second half.
+match|game|c|She lit a candle for luck before the match against the champions.
+match|game|c|The players burned the grass and the match was moved to another field.
+match|stick|p|Strike the match away from your face.
+match|stick|p|He lit the stove with a match and boiled some water.
+match|stick|p|The last match in the box was damp.
+match|stick|p|A single match can start a forest fire.
+match|stick|p|She blew out the match before it reached her fingers.
+match|stick|c|The goalkeeper struck a match to light the lamp after training.
+match|stick|c|At the stadium gate a fan held a burning match near his cigarette.
+match|stick|c|The referee found one dry match in the pocket of his shorts.
+letter|mail|p|I posted the letter to my aunt yesterday.
+letter|mail|p|The letter arrived three weeks late.
+letter|mail|p|She folded the letter and hid it in a drawer.
+letter|mail|p|He wrote a long letter to the editor.
+letter|mail|p|A letter from the court lay on the mat.
+letter|mail|c|The teacher of spelling opened a letter that a former pupil had sent.
+letter|mail|c|The boy who could not read the alphabet kept the letter in its envelope.
+letter|mail|c|The printer sent a letter of apology to every customer.
+letter|symbol|p|The word starts with the letter B.
+letter|symbol|p|Which letter comes after Q in the alphabet?
+letter|symbol|p|A child drew a crooked letter on the blackboard.
+letter|symbol|p|One letter is missing from the shop sign.
+letter|symbol|p|In this font the letter G has a small tail.
+letter|symbol|c|The postman noticed that one letter of the street name was painted backwards.
+letter|symbol|c|On the envelope the first letter of her name was a capital.
+letter|symbol|c|The editor of the news page saw that one letter in the headline was upside down.
+mouse|animal|p|A mouse ran across the kitchen floor.
+mouse|animal|p|The cat brought a dead mouse to the door.
+mouse|animal|p|The owl swallowed the mouse whole.
+mouse|animal|p|A mouse has eaten the cheese in the trap.
+mouse|animal|p|The tiny mouse built a nest of straw.
+mouse|animal|c|Behind the computer the mouse had hidden three babies.
+mouse|animal|c|The programmer screamed when the mouse ran over the keyboard.
+mouse|animal|c|Last night a mouse chewed through the cable of the screen.
+mouse|device|p|Slide the mouse to the left to open the menu.
+mouse|device|p|My wireless mouse needs new batteries.
+mouse|device|p|Move the mouse to drag the window.
+mouse|device|p|The laptop came with a mouse and a charger.
+mouse|device|p|The pointer jumps when I lift the mouse from the desk.
+mouse|device|c|The cat jumped on the desk and chewed the cable of a mouse.
+mouse|device|c|He ate cheese with one hand and scrolled the page using a mouse in the other.
+mouse|device|c|She plugged in a grey mouse shaped like a small animal.

@@ -1,0 +1,44 @@
+{
+  "topicId": "self-supervised-vision-an-overview-mae-dino-simclr-clip",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/self-supervised-vision-an-overview-mae-dino-simclr-clip/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T02:09:31.882419+00:00",
+      "manuscript": "src/learn/data/topics/ssv.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/self-supervised-vision-reading-flow/SsvFigures.jsx",
+      "files": {
+        "src/learn/data/topics/ssv.jsx": "e2c8271886f474a3bd1b684e71137abd5f868ec35fab06d5e8ea6bd7dd5251f8",
+        "src/learn/components/lesson-labs/self-supervised-vision-reading-flow/SsvShared.jsx": "3cacc95fd26158f31ecb11108429a2d9c729a1fb0352c9041a1ec3b998f5c1f1",
+        "src/learn/components/lesson-labs/self-supervised-vision-reading-flow/SsvFigures.jsx": "f71a882dbd526ec35a75fc5f4992f686885ef7329d839fb6a64f584a8d9ff10c",
+        "src/learn/components/lesson-labs/self-supervised-vision-reading-flow/SsvLab.jsx": "50b804a1ff998907a55dd0e85016b7da6f3756839abe8788c868259e9c014f39",
+        "src/learn/components/lesson-labs/self-supervised-vision-reading-flow/self-supervised-vision-reader.css": "89c53549f45d138b4ee6ca85836a0d150810698f67fe346fbd1f53bb7a0e0e13",
+        "src/learn/data/ssv-model.js": "8c99c0efb5eb28b04220706c942ef01b99f5c9dc7ac44f1560e361a837f98f2f",
+        "src/learn/data/ssv-results.js": "979fe33f4778ec67356168db1be9a302e1c37cbca781d9357b61fa4da66af523",
+        "public/learn-code/ssv/README.md": "c7378c383e11fb00ef5485eb304b006e7ed36e579fe30970802fe7ee118321a3",
+        "public/learn-code/ssv/agree.py": "f562166ce75ce2157905a446e985d42c930f50a74f1115075a50ce1bf8e75bcb",
+        "public/learn-code/ssv/agree.py.stdout.txt": "02bbb0fe44f69dcfa4348aa108ab06fc854a8f3e8dd17909c4a974acfb974f59",
+        "public/learn-code/ssv/answers.npz": "accd64fd679e7768cc13a8832289b2f929af2bd602b4f377f59381975d147153",
+        "public/learn-code/ssv/by_hand.py": "92b56b28ece55efc642cfa0889f45a037bed383d77cdb0f389f133ee095b0eed",
+        "public/learn-code/ssv/by_hand.py.stdout.txt": "c2138db0e50c1e0aa2f87e4e9db309a740f9370ccf3b4702f60d88a13d942c84",
+        "public/learn-code/ssv/compare.py": "e869efb30cce05c1d84c63cafef88ab0ed0a429c1933b8bec3beaf0b2f210209",
+        "public/learn-code/ssv/compare.py.stdout.txt": "8e00b2e0919df0bc10effdc0e2876a1759229aa15671150568ed2f8abe06bd36",
+        "public/learn-code/ssv/data-provenance.md": "d915e0d2837f3c0e7506bb48e6e08ef7154a13b2bbd312437afee3a26967f905",
+        "public/learn-code/ssv/fruit.py": "74a5cdfe848807bf0744c18426af5a08a1b2812b1e48f24dfdb4a43a2764114f",
+        "public/learn-code/ssv/fruit.py.stdout.txt": "1c3dc4adf189186e8663be73fbac73dcfc9563b9c38eb943f0ce272bb2464d12",
+        "public/learn-code/ssv/page/neighbours.png": "6829b493036d0a7e0c97f3f7b0d28fdd9ddc8a4a9218d51905ca43260efd1750",
+        "public/learn-code/ssv/recheck-baseline.npz": "86a6c4af90dc9f4f32509ea04f579fd9bfa1647f21fbe851e1887da73df7c475",
+        "public/learn-code/ssv/recheck-threads.npz": "f064d18ce89289d562d04f8c7e9bfd477d4beeaf864f1434de7605cae7e34217",
+        "public/learn-code/ssv/recheck.py": "e97264a5b12441389aa2b192d38b9c99370d32eb08765a023d06ab24dff69ae7",
+        "public/learn-code/ssv/recheck.py.stdout.txt": "168a72c086387bae3b596b46450418580f8ae14562241850f0bd897d026df5e2",
+        "public/learn-code/ssv/test-plan.md": "819768cf9fdbcf590eed7c25cb6641e8d82e08080a555e3d1eccb2c9e4f2eb27"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the new lesson (correctness and learning experience), then close implementation."
+  }
+}

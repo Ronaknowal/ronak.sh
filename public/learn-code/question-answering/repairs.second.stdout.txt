@@ -1,0 +1,22 @@
+device cpu
+second archive, SHA-256 ab11149a5c6abeb8b51d91524c2a204a72925dd6d61bf27521d2dbbf02d3feab
+
+second archive: 40 questions, exact matches (in brackets: answers that share a word with an accepted one)
+  rule, name in closest sentence     17 (18)
+  the same rule, widened             17 (18)
+  reader, as trained                  3 (13)      4 (16)      4 (18)
+  reader, widened                    13 (13)     16 (16)     18 (18)
+  reader, by sentence                10 (30)     10 (30)     11 (33)
+  reader, by sentence, widened       30 (30)     29 (30)     33 (33)
+  both repairs minus reader as trained  seed 0  +0.675  [+0.525, +0.825]
+  both repairs minus reader as trained  seed 1  +0.625  [+0.475, +0.775]
+  both repairs minus reader as trained  seed 2  +0.725  [+0.575, +0.850]
+  both repairs minus rule               seed 0  +0.325  [+0.175, +0.475]
+  both repairs minus rule               seed 1  +0.300  [+0.100, +0.475]
+  both repairs minus rule               seed 2  +0.400  [+0.250, +0.550]
+  both repairs minus rule widened       seed 0  +0.325  [+0.175, +0.475]
+  both repairs minus rule widened       seed 1  +0.300  [+0.100, +0.475]
+  both repairs minus rule widened       seed 2  +0.400  [+0.250, +0.550]
+  margin separates questions with and without an answer (AUC), seed 0: whole passage 0.660, by sentence 0.780
+  margin separates questions with and without an answer (AUC), seed 1: whole passage 0.760, by sentence 0.841
+  margin separates questions with and without an answer (AUC), seed 2: whole passage 0.679, by sentence 0.846

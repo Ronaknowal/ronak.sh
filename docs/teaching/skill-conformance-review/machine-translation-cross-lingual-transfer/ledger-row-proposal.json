@@ -1,0 +1,44 @@
+{
+  "topicId": "machine-translation-cross-lingual-transfer",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/machine-translation-cross-lingual-transfer/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T11:07:01.545492+00:00",
+      "manuscript": "src/learn/data/topics/machine-translation.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/machine-translation-reading-flow/MtrFigures.jsx",
+      "files": {
+        "src/learn/data/topics/machine-translation.jsx": "1c642af175c35ef4fc8ae1f95f87e386ef226077ef30b8a20061ac3137d2f88a",
+        "src/learn/components/lesson-labs/machine-translation-reading-flow/MtrShared.jsx": "233a95e4b87336d5a466b92706270504e775793d88f84517b35e97f5c59a39f9",
+        "src/learn/components/lesson-labs/machine-translation-reading-flow/MtrFigures.jsx": "835203de16f8747618137a4d24a039176804805ade46651ce53acc85bd602d45",
+        "src/learn/components/lesson-labs/machine-translation-reading-flow/MtrLabs.jsx": "a68328fc5eb838d3153eec4418c2df993a06442a961bfdad0dcc3f52a5f5d24a",
+        "src/learn/components/lesson-labs/machine-translation-reading-flow/machine-translation-reader.css": "56f3f12380a865bf33fe29bda5a81bdce3a4f1ba817e8469140b94b5b9ef7bcf",
+        "src/learn/data/machine-translation-model.js": "8b7ac6837b0168b69bc61a523eaa8474f4d2af209600392faf094815742096cf",
+        "src/learn/data/machine-translation-results.js": "1bf9961b0927dd3716dd848489930e3e48f06437830c2725f80b5f481e423ae5",
+        "public/learn-code/machine-translation/README.md": "3c1b5945265d769c1f278e3226d24e38b9dfa1b9978041c808b9d2e7cb7de085",
+        "public/learn-code/machine-translation/align.py": "92542801ad7b12c9d37800188c31eec6fa7268990d52c1ef992277f6788c607b",
+        "public/learn-code/machine-translation/context.py": "eb2c6330118beca7d88a91b8784bffad807ff4fed984a3ef6f65553c77af28f1",
+        "public/learn-code/machine-translation/data-provenance.md": "6de7019e51e2c6f13328c849d1da893b934d614cfc72e200c57aa8a9e6eea027",
+        "public/learn-code/machine-translation/library_routes.py": "7a6740d47439a115a8cbad9103221f523497be5bd577c17e0818216567bf51e7",
+        "public/learn-code/machine-translation/low_resource.py": "0be0f7b06f45c5d2ac94529e69de80adf60c1816fc4ccd702135d6ab1eae8d7b",
+        "public/learn-code/machine-translation/metrics.py": "5bdef54fb37a95b59ccdc59919ff2350ae02aa1d33d0090cfa8477a3f997f45c",
+        "public/learn-code/machine-translation/prepare_data.py": "ffcde8b14911d2c5191545f9133c0807e30cb7a89977fcc2b8689133f2bc48f2",
+        "public/learn-code/machine-translation/results-align.txt": "6be5253d8893ff7499cab9110d2ad2ef915e90c61fcac25e01bb3f9c220176fc",
+        "public/learn-code/machine-translation/results-context.txt": "7fe16432163c4585dff3fa10aea7bbb761c983c1a517b0f4b6cf1c4ba6720f5a",
+        "public/learn-code/machine-translation/results-low-resource.txt": "4ce1e180c7b482890b44585379b5b77125106c9d11f079799b06e830077c43de",
+        "public/learn-code/machine-translation/results-metrics.txt": "8011feb1e3f208c01cc389575cc13f036f5be0fcc7b96975248fe67c14220f8e",
+        "public/learn-code/machine-translation/results-prepare_data-blender.txt": "541d62a21a8be0ea31aca199163a6f329e17b8f184f2b72b4ffb15bf769cd040",
+        "public/learn-code/machine-translation/results-prepare_data.txt": "53aa5d27d41757f9410ac4f834155d4613beba1b17f68047c0ac7e25d6b109e0",
+        "public/learn-code/machine-translation/results-translate.txt": "2c09eb4ddceb6bba710898b68b4c04a5959bef94da9b13600be84cd4b21e94e1",
+        "public/learn-code/machine-translation/sample-pairs.tsv": "54c5db95ee65a6c1e68b2d3316f41966d5bb1b67c4bb80caf6b7ffcef28c9e19",
+        "public/learn-code/machine-translation/translate.py": "c5367d785be186e9c155e10ea27a295cf81e8618ec4f0c75e9bc58af2a4ef67c"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

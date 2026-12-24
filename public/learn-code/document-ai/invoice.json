@@ -1,0 +1,676 @@
+{
+"size": [
+1240,
+974
+],
+"words": [
+{
+"text": "Tilsby",
+"box": [
+89,
+75,
+165,
+100
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Print",
+"box": [
+173,
+75,
+233,
+95
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Works",
+"box": [
+241,
+75,
+320,
+95
+],
+"tag": null,
+"row": null
+},
+{
+"text": "INVOICE",
+"box": [
+1043,
+76,
+1150,
+95
+],
+"tag": null,
+"row": null
+},
+{
+"text": "14",
+"box": [
+90,
+120,
+123,
+139
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Mill",
+"box": [
+131,
+119,
+175,
+139
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Lane",
+"box": [
+184,
+120,
+247,
+139
+],
+"tag": null,
+"row": null
+},
+{
+"text": "To",
+"box": [
+89,
+208,
+117,
+227
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Invoice",
+"box": [
+630,
+207,
+723,
+227
+],
+"tag": null,
+"row": null
+},
+{
+"text": "no.",
+"box": [
+731,
+213,
+771,
+227
+],
+"tag": null,
+"row": null
+},
+{
+"text": "20417",
+"box": [
+910,
+208,
+993,
+227
+],
+"tag": "number",
+"row": null
+},
+{
+"text": "Millbrook",
+"box": [
+90,
+251,
+208,
+271
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Seed",
+"box": [
+216,
+251,
+281,
+271
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Library",
+"box": [
+289,
+251,
+380,
+276
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Invoice",
+"box": [
+630,
+251,
+723,
+271
+],
+"tag": null,
+"row": null
+},
+{
+"text": "date",
+"box": [
+731,
+251,
+790,
+271
+],
+"tag": null,
+"row": null
+},
+{
+"text": "2026-10-05",
+"box": [
+910,
+252,
+1061,
+271
+],
+"tag": "date",
+"row": null
+},
+{
+"text": "Due",
+"box": [
+630,
+296,
+683,
+315
+],
+"tag": null,
+"row": null
+},
+{
+"text": "date",
+"box": [
+691,
+295,
+750,
+315
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Delivered",
+"box": [
+630,
+339,
+754,
+359
+],
+"tag": null,
+"row": null
+},
+{
+"text": "2026-10-02",
+"box": [
+910,
+340,
+1061,
+359
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Item",
+"box": [
+90,
+428,
+149,
+447
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Quantity",
+"box": [
+575,
+427,
+687,
+452
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Unit",
+"box": [
+783,
+427,
+836,
+447
+],
+"tag": null,
+"row": null
+},
+{
+"text": "price",
+"box": [
+844,
+427,
+909,
+452
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Amount",
+"box": [
+1028,
+428,
+1130,
+447
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Seed",
+"box": [
+90,
+471,
+155,
+491
+],
+"tag": "description",
+"row": 0
+},
+{
+"text": "packets,",
+"box": [
+163,
+471,
+272,
+496
+],
+"tag": "description",
+"row": 0
+},
+{
+"text": "printed",
+"box": [
+280,
+471,
+374,
+496
+],
+"tag": "description",
+"row": 0
+},
+{
+"text": "4",
+"box": [
+671,
+472,
+688,
+491
+],
+"tag": "quantity",
+"row": 0
+},
+{
+"text": "12.50",
+"box": [
+834,
+472,
+908,
+491
+],
+"tag": "price",
+"row": 0
+},
+{
+"text": "50.00",
+"box": [
+1056,
+472,
+1130,
+491
+],
+"tag": "amount",
+"row": 0
+},
+{
+"text": "Catalogue,",
+"box": [
+90,
+515,
+231,
+540
+],
+"tag": "description",
+"row": 1
+},
+{
+"text": "folded",
+"box": [
+239,
+515,
+320,
+535
+],
+"tag": "description",
+"row": 1
+},
+{
+"text": "2",
+"box": [
+671,
+516,
+688,
+535
+],
+"tag": "quantity",
+"row": 1
+},
+{
+"text": "30.00",
+"box": [
+834,
+516,
+908,
+535
+],
+"tag": "price",
+"row": 1
+},
+{
+"text": "60.00",
+"box": [
+1056,
+516,
+1130,
+535
+],
+"tag": "amount",
+"row": 1
+},
+{
+"text": "Labels",
+"box": [
+90,
+559,
+174,
+579
+],
+"tag": "description",
+"row": 2
+},
+{
+"text": "10",
+"box": [
+654,
+560,
+687,
+579
+],
+"tag": "quantity",
+"row": 2
+},
+{
+"text": "1.25",
+"box": [
+851,
+560,
+909,
+579
+],
+"tag": "price",
+"row": 2
+},
+{
+"text": "12.50",
+"box": [
+1056,
+560,
+1130,
+579
+],
+"tag": "amount",
+"row": 2
+},
+{
+"text": "Subtotal",
+"box": [
+690,
+625,
+799,
+645
+],
+"tag": null,
+"row": null
+},
+{
+"text": "122.50",
+"box": [
+1059,
+626,
+1150,
+645
+],
+"tag": "subtotal",
+"row": null
+},
+{
+"text": "Tax",
+"box": [
+689,
+670,
+733,
+689
+],
+"tag": null,
+"row": null
+},
+{
+"text": "(10%)",
+"box": [
+741,
+669,
+819,
+692
+],
+"tag": null,
+"row": null
+},
+{
+"text": "12.25",
+"box": [
+1076,
+670,
+1150,
+689
+],
+"tag": "tax",
+"row": null
+},
+{
+"text": "Total",
+"box": [
+689,
+713,
+751,
+733
+],
+"tag": null,
+"row": null
+},
+{
+"text": "134.75",
+"box": [
+1059,
+714,
+1150,
+733
+],
+"tag": "total",
+"row": null
+},
+{
+"text": "Previous",
+"box": [
+690,
+757,
+800,
+777
+],
+"tag": null,
+"row": null
+},
+{
+"text": "balance",
+"box": [
+808,
+757,
+910,
+777
+],
+"tag": null,
+"row": null
+},
+{
+"text": "45.25",
+"box": [
+1076,
+758,
+1150,
+777
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Amount",
+"box": [
+690,
+802,
+792,
+821
+],
+"tag": null,
+"row": null
+},
+{
+"text": "due",
+"box": [
+800,
+801,
+849,
+821
+],
+"tag": null,
+"row": null
+},
+{
+"text": "180.00",
+"box": [
+1059,
+802,
+1150,
+821
+],
+"tag": null,
+"row": null
+},
+{
+"text": "Invented",
+"box": [
+90,
+889,
+205,
+909
+],
+"tag": null,
+"row": null
+},
+{
+"text": "example,",
+"box": [
+213,
+889,
+333,
+914
+],
+"tag": null,
+"row": null
+},
+{
+"text": "not",
+"box": [
+341,
+891,
+384,
+909
+],
+"tag": null,
+"row": null
+},
+{
+"text": "a",
+"box": [
+392,
+895,
+408,
+909
+],
+"tag": null,
+"row": null
+},
+{
+"text": "real",
+"box": [
+416,
+889,
+465,
+909
+],
+"tag": null,
+"row": null
+},
+{
+"text": "invoice.",
+"box": [
+474,
+889,
+575,
+909
+],
+"tag": null,
+"row": null
+}
+],
+"record": {
+"number": "20417",
+"date": "2026-10-05",
+"due": "",
+"subtotal": "122.50",
+"tax": "12.25",
+"total": "134.75"
+}
+}

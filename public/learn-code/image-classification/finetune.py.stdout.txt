@@ -1,0 +1,10 @@
+
+training set A, 3 seeds: validation pictures correct, mean and lowest-highest seed
+  probe                                      0.914  0.914-0.914
+  probe, computed as a layer                 0.914  0.914-0.914
+  new last layer, rate 1e-05                 0.890  0.866-0.902
+  new last layer, rate 0.0001                0.874  0.858-0.887
+  new last layer, rate 0.001                 0.921  0.915-0.932
+  last layer from the probe, rate 1e-05      0.886  0.876-0.904
+  last layer from the probe, rate 0.0001     0.902  0.891-0.911
+  last layer from the probe, rate 0.001      0.913  0.889-0.938

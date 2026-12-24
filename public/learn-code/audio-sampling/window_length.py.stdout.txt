@@ -1,0 +1,12 @@
+window ms   dip between harmonics 1200 and 1320 Hz   dip between two clicks 20 ms apart
+     5                  0.0 dB                                over 60 dB
+    10                  0.0 dB                                over 60 dB
+    15                  0.0 dB                                over 60 dB
+    20                  2.3 dB                                over 60 dB
+    25                  9.5 dB                                   17.4 dB
+    40                 40.3 dB                                    3.0 dB
+    64                 61.8 dB                                    0.0 dB
+
+hop 10 ms or 2 ms, window 64 ms: dip between the clicks
+  H = 160: 0.0 dB
+  H =  32: 0.0 dB

@@ -1,0 +1,6 @@
+texts kept: 119,599
+words in a row: 4,386,010
+different words seen 5 times or more: 26,783
+   said number     17  seen 20,164 times
+ coffee number  4,215  seen    122 times
+  nurse number 14,603  seen     16 times

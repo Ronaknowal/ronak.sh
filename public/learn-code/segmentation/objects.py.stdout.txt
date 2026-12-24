@@ -1,0 +1,14 @@
+Objects read off the TRUE class maps as connected pieces, 60 scenes each
+placed beside another   objects  pairs  unmatched  missed   PQ, mean of cup, plate and spoon
+      0%                  272    242        8       30   0.894
+     50%                  273    230       28       43   0.820
+    100%                  271    183       61       88   0.632
+
+A feature row with stride 16 whose value is its own place x in the picture
+box from x   centres of its halves   read exactly   read rounded   cells
+37 to 149     65.0 121.0              65.0 121.0     64.0 128.0    2 to 9
+39 to 149     66.5 121.5              66.5 121.5     64.0 128.0    2 to 9
+47 to 159     75.0 131.0              75.0 131.0     80.0 144.0    3 to 10
+roi_align agrees with aligned=True; with its default it reads  83.0 139.0 for the last box
+
+a 28 x 28 mask pasted into a box of 90 x 60 pixels covers 3120 pixels

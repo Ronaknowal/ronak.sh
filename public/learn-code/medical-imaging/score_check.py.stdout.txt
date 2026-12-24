@@ -1,0 +1,11 @@
+test patients 200, nodules 207, of them 5 to 8 mm 75
+score     set   small, any score   small, at the limit   all, at the limit   false marks per scan
+sum         1                 41                     7                  90                   0.99
+sum         2                 48                     6                  81                   0.98
+sum         3                 25                     2                  79                   1.16
+mean        1                 41                    13                  84                   0.83
+mean        2                 48                    13                  66                   0.96
+mean        3                 25                    15                  74                   1.20
+max         1                 41                    15                  95                   0.90
+max         2                 48                     0                   0                   0.00
+max         3                 25                    13                  86                   1.29

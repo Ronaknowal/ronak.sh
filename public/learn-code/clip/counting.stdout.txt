@@ -1,0 +1,36 @@
+device: cpu   guessing 0.167
+
+same amount of colour for every count: 240 pictures to learn from, 120 to test, five draws
+  caption score          mean 0.382   draws 0.408 0.383 0.367 0.350 0.400
+  CLIP vector            mean 0.820   draws 0.825 0.825 0.808 0.817 0.825
+  amount of colour       mean 0.123   draws 0.142 0.133 0.108 0.117 0.117
+  radius                 mean 0.857   draws 0.875 0.900 0.792 0.867 0.850
+  total outline          mean 0.875   draws 0.883 0.875 0.842 0.908 0.867
+  these three together   mean 1.000   draws 1.000 1.000 1.000 1.000 1.000
+  16 x 16 grey copy      mean 0.458   draws 0.442 0.433 0.442 0.483 0.492
+
+twelve wordings of the caption on these 1,800 pictures: 0.176 to 0.414; best: 'a drawing of {n} {c} {s}'
+
+the radius ignores the count: learn from the 1,800, test once on 720 new pictures
+  CLIP vector            0.889   C 10
+  amount of colour       0.228   C 0.1
+  radius                 0.167   C 100
+  total outline          0.496   C 10
+  these three together   0.828   C 1
+  16 x 16 grey copy      0.183   C 10
+  caption score          0.401
+  CLIP vector minus these three together: 0.061, middle 95% of 5,000 redraws 0.024 to 0.099
+  answers of the caption score; one row per true count, one column per answer
+    1 [84, 36, 0, 0, 0, 0]
+    2 [1, 50, 67, 0, 2, 0]
+    3 [0, 10, 75, 0, 35, 0]
+    4 [0, 0, 46, 0, 74, 0]
+    5 [0, 0, 40, 0, 80, 0]
+    6 [0, 0, 35, 0, 85, 0]
+  answers of the CLIP vector; one row per true count, one column per answer
+    1 [120, 0, 0, 0, 0, 0]
+    2 [0, 119, 1, 0, 0, 0]
+    3 [0, 1, 110, 9, 0, 0]
+    4 [0, 0, 19, 97, 4, 0]
+    5 [0, 0, 1, 29, 87, 3]
+    6 [0, 0, 0, 1, 12, 107]

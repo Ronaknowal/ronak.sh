@@ -1,0 +1,3 @@
+false winners                     as 120 separate votes   averaged by prompt
+prompts pull in many directions        21.0%                       5.1%
+prompts all alike                       5.7%                       5.4%

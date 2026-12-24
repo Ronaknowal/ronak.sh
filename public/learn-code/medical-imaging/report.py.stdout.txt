@@ -1,0 +1,71 @@
+200 drawn test patients: 100 with a nodule, 100 without; 207 nodules
+Largest group of marks with one and the same score: network 1%, rule 2%, one-slice rule 4%
+
+Share of nodules found, average over the seven rates of false marks per scan
+network         0.425 [0.379, 0.471]   sets 1, 2, 3: 0.467 0.426 0.384
+rule            0.619 [0.557, 0.683]   sets 1, 2, 3: 0.622 0.617 0.617
+one-slice rule  0.251 [0.223, 0.288]   sets 1, 2, 3: 0.251 0.251 0.251
+random order    0.132 [0.106, 0.158]
+network minus rule        -0.193 [-0.246, -0.147]
+rule minus one-slice rule 0.368 [0.319, 0.411]
+
+false marks per scan   0.125   0.25    0.5      1      2      4      8
+network                 0.22   0.27   0.33   0.40   0.54   0.61   0.61
+rule                    0.58   0.61   0.62   0.62   0.62   0.63   0.64
+one-slice rule          0.00   0.00   0.03   0.14   0.35   0.57   0.66
+random order            0.00   0.00   0.03   0.05   0.11   0.26   0.46
+
+At the fixed score limit, scanner A
+method           set  limit     found  false/scan  without a nodule  hit  only false  not called  | without: called  not called | on nodule, no hit
+network          1   0.173771    90       0.99             1.11    71         23          6  |             67          33 |         0
+network          2   0.122637    81       0.98             0.93    65         19         16  |             59          41 |         2
+network          3   0.206042    79       1.16             1.13    62         23         15  |             68          32 |         0
+rule             1   0.140711   130       1.38             1.30    83         11          6  |             66          34 |         6
+rule             2   0.179050   128       1.44             1.45    83         13          4  |             71          29 |         2
+rule             3   0.179050   128       1.44             1.45    83         13          4  |             71          29 |         2
+one-slice rule   1   0.977278    27       0.96             1.05    25         46         29  |             64          36 |         0
+one-slice rule   2   0.977278    27       0.96             1.05    25         46         29  |             64          36 |         0
+one-slice rule   3   0.977278    27       0.96             1.05    25         46         29  |             64          36 |         0
+
+Nodules found by size and place, scanner A, sets 1, 2, 3
+5-8 mm     75 nodules   network   7   6   2   rule  50  49  49   network, any score  41  48  25
+8-12 mm    56 nodules   network  33  31  29   rule  31  31  31   network, any score  38  35  36
+12-18 mm   76 nodules   network  50  44  48   rule  49  48  48   network, any score  56  50  51
+free      129 nodules   network  81  72  66   rule 129 128 128   network, any score 117 118  95
+touching   78 nodules   network   9   9  13   rule   1   0   0   network, any score  18  15  17
+
+Masks at the fixed limit, scanner A
+network  set 1  mean Dice over 100 scans with a nodule 0.428; best Dice of a scan with a missed nodule 0.928; middle error of the volume of hits 18%
+network  set 2  mean Dice over 100 scans with a nodule 0.381; best Dice of a scan with a missed nodule 0.942; middle error of the volume of hits 15%
+network  set 3  mean Dice over 100 scans with a nodule 0.326; best Dice of a scan with a missed nodule 0.796; middle error of the volume of hits 20%
+rule     set 1  mean Dice over 100 scans with a nodule 0.353; best Dice of a scan with a missed nodule 0.815; middle error of the volume of hits 49%
+rule     set 2  mean Dice over 100 scans with a nodule 0.512; best Dice of a scan with a missed nodule 0.897; middle error of the volume of hits 16%
+rule     set 3  mean Dice over 100 scans with a nodule 0.512; best Dice of a scan with a missed nodule 0.897; middle error of the volume of hits 16%
+
+The same patients on other scanners, fixed limits, mean of three sets
+A               network  found   83.3 (90 81 79)  share minus A 0.000 [0.000, 0.000]  false marks per scan 1.04 [0.95, 1.14] (0.99 0.98 1.16)
+A               rule     found  128.7 (130 128 128)  share minus A 0.000 [0.000, 0.000]  false marks per scan 1.42 [1.22, 1.66] (1.38 1.44 1.44)
+number scale    network  found    0.0 (0 0 0)  share minus A -0.403 [-0.460, -0.347]  false marks per scan 0.01 [0.00, 0.01] (0.00 0.01 0.00)
+number scale    rule     found    0.0 (0 0 0)  share minus A -0.622 [-0.684, -0.561]  false marks per scan 0.00 [0.00, 0.00] (0.00 0.00 0.00)
+pixels          network  found  106.3 (135 94 90)  share minus A 0.111 [0.064, 0.163]  false marks per scan 1.92 [1.78, 2.07] (2.90 1.43 1.44)
+pixels          rule     found  129.7 (131 129 129)  share minus A 0.005 [0.000, 0.012]  false marks per scan 2.09 [1.72, 2.57] (2.77 1.75 1.75)
+thickness       network  found   59.3 (76 49 53)  share minus A -0.116 [-0.153, -0.084]  false marks per scan 0.38 [0.33, 0.43] (0.35 0.39 0.40)
+thickness       rule     found  116.0 (126 111 111)  share minus A -0.061 [-0.095, -0.031]  false marks per scan 2.37 [2.04, 2.77] (1.75 2.69 2.69)
+noise           network  found   83.0 (91 81 77)  share minus A -0.002 [-0.009, 0.005]  false marks per scan 1.07 [0.98, 1.17] (1.06 1.01 1.14)
+noise           rule     found  127.3 (126 128 128)  share minus A -0.006 [-0.013, -0.002]  false marks per scan 8.25 [6.95, 9.64] (21.84 1.46 1.46)
+B unread        network  found    0.3 (1 0 0)  share minus A -0.401 [-0.460, -0.346]  false marks per scan 0.05 [0.03, 0.07] (0.09 0.07 0.00)
+B unread        rule     found    0.0 (0 0 0)  share minus A -0.622 [-0.684, -0.561]  false marks per scan 0.00 [0.00, 0.00] (0.00 0.00 0.00)
+B numbers only  network  found   54.0 (88 35 39)  share minus A -0.142 [-0.185, -0.098]  false marks per scan 1.24 [1.14, 1.36] (1.90 0.84 0.99)
+B numbers only  rule     found  120.3 (115 123 123)  share minus A -0.040 [-0.067, -0.016]  false marks per scan 14.05 [12.68, 15.57] (29.55 6.30 6.30)
+B read          network  found   62.3 (80 51 56)  share minus A -0.101 [-0.137, -0.068]  false marks per scan 0.41 [0.36, 0.47] (0.41 0.39 0.43)
+B read          rule     found  111.0 (125 104 104)  share minus A -0.085 [-0.122, -0.051]  false marks per scan 13.68 [12.95, 14.46] (36.55 2.24 2.24)
+
+Wrong pixel size, network, score limits times (2 / 1.5)^2 = 1.78, sets 1, 2, 3:
+found 112 61 58  false marks per scan 1.92 0.72 0.70
+
+Nodules that never pass -300 HU in a scan without noise (lying alone in the lung):
+A          0 of 207
+thickness  14 of 207, widest 6.2 mm
+B read     23 of 207, widest 6.3 mm
+
+Nodules wider than every vessel of the same patient: 23 of 207

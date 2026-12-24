@@ -1,0 +1,58 @@
+{
+  "topicId": "synthetic-data-generation-for-training",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/synthetic-data-generation-for-training/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T05:02:43.000Z",
+      "manuscript": "src/learn/data/topics/synthetic-images.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/synthetic-images-reading-flow/SynFigures.jsx",
+      "files": {
+        "src/learn/data/topics/synthetic-images.jsx": "4a434a7ce6d85d6f0dda5cfb57bd4bd63d91d6ce36703b6d8df1abfa5e145a12",
+        "src/learn/data/synthetic-images-model.js": "c7c16d281dad59ff18df9577e8f8c46580a70755efab6fce61e25019b259dee8",
+        "src/learn/data/synthetic-images-strokes.json": "58c98bb81b44e51d5877d2c463cd3dc4111dc7b7714c2df20b84a728771d74ea",
+        "src/learn/data/synthetic-images-ranges.json": "6f00638ac3b3eb2b26badbb479992c177bf16e225fc242e2001deeec35a2923f",
+        "src/learn/data/synthetic-images-results.json": "3569350cbde848787e0ce80506fbd9d740e687a6a67d1c1d1a5029c61de2f6fc",
+        "src/learn/components/lesson-labs/synthetic-images-reading-flow/SynShared.jsx": "c39a8eb9a559618a1e762fc10afddb2f827bbaa6a73eaebf36e77860bad0e351",
+        "src/learn/components/lesson-labs/synthetic-images-reading-flow/SynFigures.jsx": "6aca051046af818cc8f7b8480d52b7978b6742404142a6515341a523211ecd24",
+        "src/learn/components/lesson-labs/synthetic-images-reading-flow/SynLabs.jsx": "96c9cc2fd6bd795a95298dc97a6550b514d1f3e8c6488efc345989ae36ffbb19",
+        "src/learn/components/lesson-labs/synthetic-images-reading-flow/synthetic-images-reader.css": "c6d9a310d9054ccb068ca12800824f73b06096391e9d22c5af40de7b4c933c9c",
+        "public/learn-code/synthetic-images/README.md": "c53ed93f04ba202c3b831eb3a0a8ec1b1f9939f3fda4850d5ba144d743f62889",
+        "public/learn-code/synthetic-images/answers.npz": "3f207c0019fae4f4003952c96fe5c233943d60fed78d77cc45e88ce2d89fd5be",
+        "public/learn-code/synthetic-images/chosen.json": "54b40185e4bee644d2f2e3d697a49f5dc2f72ec7e1fd205afabbb5347c4870b6",
+        "public/learn-code/synthetic-images/data-provenance.md": "23c53db83a2b4273588eacd9c7f3b3e0249851e7833dd511814a6db902abc376",
+        "public/learn-code/synthetic-images/draw.py": "3081200c0b63f01b6fc7f1495c9fa186af388ea832eb555eab4962cec7f02035",
+        "public/learn-code/synthetic-images/draw.py.stdout.txt": "e4de5fd20233e831a386ca45e61c8dc2575180da8c3d036f13fc026e31b1255a",
+        "public/learn-code/synthetic-images/floor.json": "55aa9d1cacef7efa0f9df1b5987ff807142b8cd6c5d1b65f6ad0c078d189ed5a",
+        "public/learn-code/synthetic-images/floors.npz": "023df626bd3f66970456413385dc20794ba8ddbaa3d3b0240a01b60e3ea63400",
+        "public/learn-code/synthetic-images/floors.py": "3b3e60903ed48b707e60beddd0ff784066c8be8c149a16c08b2ede285243be03",
+        "public/learn-code/synthetic-images/gap.py": "c49ee9a397013a520b77717c3312b6237e417fb43a398256a043125c26d4da23",
+        "public/learn-code/synthetic-images/gap.py.apart.stdout.txt": "cffcdb5fc1c6f27a8ac282b69a0b89cab1e8a7ed2584b94e57986b622ccd18b5",
+        "public/learn-code/synthetic-images/gap.py.ranges.stdout.txt": "4131965527097532c0315c4802e8efd6b813ad0dc7912e34c873e67632d4516c",
+        "public/learn-code/synthetic-images/mix.py": "2cf03213cf2bd3fc374d084b4f13a7f28bfb3dc42df351ce00edad484f22d6ce",
+        "public/learn-code/synthetic-images/mix.py.stdout.txt": "db91d36b0b7e2c02f3d7f78060642603c19dee1cf14dc7ba602f1446c162fea9",
+        "public/learn-code/synthetic-images/real.py": "610e96c1caf70a2d8d23b7403277d681ec2ef21443ade392a280be21e361fab3",
+        "public/learn-code/synthetic-images/real.py.stdout.txt": "c5436a5aa3434b16e7ea2c41ec2ce8e4f09c35a3c9fd5aa2f725dd94d9f99fda",
+        "public/learn-code/synthetic-images/report.py": "f780688f8fcf5e97292765b7fcaa461012b4301d0ccb737a742fa5a38ccd73c9",
+        "public/learn-code/synthetic-images/report.py.choices.stdout.txt": "74bedc1b475a40502d2a83fd5f9f9ce3ff9ecca7bf7e43ac2b3cef194238233c",
+        "public/learn-code/synthetic-images/report.py.result.stdout.txt": "a2fb3b5b865d821323dd7ed425ce06a473e484d696f4ef8ba98d50d32b178c0a",
+        "public/learn-code/synthetic-images/scene-depth.png": "6256b5ef3438ec5e8376f450cda9d9d62484ba228a550ba79763ad6241245977",
+        "public/learn-code/synthetic-images/scene-objects.png": "91b6e804ef3cfadae07fa9e5690411b08a55a25601ab2122006d15f620f34600",
+        "public/learn-code/synthetic-images/scene-picture.png": "15625ab5ff32d8d9bd098f8e210bb582938385c23d6a2b5efdfb0f8d7d1527a8",
+        "public/learn-code/synthetic-images/scene.py": "25ea4f6c15b3491e7631831c366e22a05f9c9174644c43de64d904358ccf719d",
+        "public/learn-code/synthetic-images/scene.py.stdout.txt": "ff498c31a8ee264ce09b4220e4ec6374f87b639d7fddae3fe5b632db5f1791ef",
+        "public/learn-code/synthetic-images/share.py": "58461748a9946abdafa5241000dd94310130dfd68419b3f2f70f9a7c97571b0e",
+        "public/learn-code/synthetic-images/share.py.stdout.txt": "78813475fd9bd03e86ee8f66f15c63a9e5c0e317a9eb6dd779c8cde0e34202b1",
+        "public/learn-code/synthetic-images/study.py": "919df440c8852b02993b04f0f9b39ecf3ee82d0eed14eb6e92a6d735807d0e92",
+        "public/learn-code/synthetic-images/test-plan.md": "a66c9f88282096496040879a5c13e56db63c28e80d52388e6465bb33557a0ac7",
+        "public/learn-code/synthetic-images/report.py.blocks.stdout.txt": "d8190faccf2bf2e0744957d24ce40e37fb1975516d4c283ceace280a3183a973"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

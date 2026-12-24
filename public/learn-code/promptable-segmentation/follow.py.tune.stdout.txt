@@ -1,0 +1,4 @@
+cut-out          0.800 with {'near': 0.1, 'limit': 0.16}  (36 settings tried)
+first            0.765 with {'sharp': 0.001, 'near': 0.1, 'limit': 0.3}  (72 settings tried)
+last             0.791 with {'sharp': 0.001, 'near': 0.1, 'limit': 0.3}  (72 settings tried)
+first + last 6   0.842 with {'sharp': 0.001, 'near': 0.1, 'limit': 0.1}  (72 settings tried)

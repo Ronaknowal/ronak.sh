@@ -1,0 +1,43 @@
+741 x 500 pixels, 92.7% measured; hidden from the right camera: 8.8% of those
+  of the hidden ones, 36% would land outside the right picture
+mean grey difference at right column u - d: 7.9, at u + d: 44.2
+
+wrong = off by more than 2 px              answered    all  visible
+window 1                                       1.00  0.761    0.742
+window 3                                       1.00  0.439    0.389
+window 7                                       1.00  0.308    0.245
+window 11                                      1.00  0.264    0.198
+window 21                                      1.00  0.242    0.176
+window 41                                      1.00  0.285    0.227
+window 11, left-right check                    0.80  0.135    0.112
+  the check rejects 72% of hidden pixels and 15% of visible ones
+  among visible pixels within 2 px, median error 0.328 px whole, 0.215 px with the parabola
+  wrong by texture (sideways grey change in the window), visible pixels:
+    from   0% to  10%: 0.65
+    from  10% to  50%: 0.20
+    from  50% to 100%: 0.11
+  wrong near a jump in distance and elsewhere, visible pixels:
+    window 11: 0.15 near (61% of them), 0.27 elsewhere
+    window 21: 0.19 near (61% of them), 0.16 elsewhere
+    window 41: 0.25 near (61% of them), 0.20 elsewhere
+four path costs, all nine settings tried:
+  window 1, P1 = 3, P2 = 20                    1.00  0.290    0.227
+  window 1, P1 = 5, P2 = 40                    1.00  0.219    0.150
+  window 1, P1 = 8, P2 = 60                    1.00  0.195    0.124
+  window 3, P1 = 3, P2 = 20                    1.00  0.212    0.141
+  window 3, P1 = 5, P2 = 40                    1.00  0.186    0.113
+  window 3, P1 = 8, P2 = 60                    1.00  0.178    0.104
+  window 5, P1 = 3, P2 = 20                    1.00  0.198    0.125
+  window 5, P1 = 5, P2 = 40                    1.00  0.184    0.110
+  window 5, P1 = 8, P2 = 60                    1.00  0.180    0.106
+cv2.StereoSGBM                                 0.87  0.064    0.038
+on the pixels that StereoSGBM answered:
+  window 11                                    0.87  0.205    0.183
+  four path costs                              0.87  0.120    0.095
+
+StereoSGBM matches within 2 px, by true distance
+  2.1 to 2.5 m, 119300 pixels: median error 0.21 px,   5.8 mm
+  2.5 to 3 m,  48600 pixels: median error 0.23 px,   8.3 mm
+  3 to 4 m,  72371 pixels: median error 0.18 px,  12.5 mm
+  4 to 5.1 m,  39119 pixels: median error 0.20 px,  21.0 mm
+distances in the picture: 2.11 to 5.02 m

@@ -1,0 +1,17 @@
+1. The contract: text[start:end] must give the answer back
+   66 accepted answers checked in 12 passages
+   'Ada Morcom' in the lighthouse passage: start 38, end 48
+   after one extra space earlier in the text, the same offsets give ' Ada Morco'
+
+2. What each score notices
+   accepted                     given                         EM     F1
+   the Pellow Company           Pellow Company                 1   1.00
+   Tomas Birk                   the architect Tomas Birk       0   0.80
+   31 metres                    it is 31 metres tall           0   0.57
+   31 metres                    about 100 feet                 0   0.00
+   nineteen years               19 years                       0   0.50
+   nineteen years               ninety years                   0   0.50
+   paid by the council          not paid by the council        0   0.86
+   Peter Lisle and Noor Haddad  Noor Haddad and Peter Lisle    0   1.00
+   (no answer)                  (no answer)                    1   1.00
+   (no answer)                  Lydford                        0   0.00

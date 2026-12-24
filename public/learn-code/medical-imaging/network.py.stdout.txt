@@ -1,0 +1,32 @@
+device cuda  training set 1  learning rate 0.001  weights 119201
+step 250  loss 1.079  17 s
+step 500  loss 0.975  30 s
+step 750  loss 0.319  44 s
+step 1000  loss 0.216  61 s
+step 1250  loss 0.143  75 s
+step 1500  loss 0.104  89 s
+saved net-1-0.001.pt
+device cuda  training set 1  learning rate 0.003  weights 119201
+step 250  loss 0.669  17 s
+step 500  loss 0.960  35 s
+step 750  loss 0.207  52 s
+step 1000  loss 0.202  67 s
+step 1250  loss 0.220  84 s
+step 1500  loss 0.207  103 s
+saved net-1-0.003.pt
+device cuda  training set 2  learning rate 0.001  weights 119201
+step 250  loss 1.014  7 s
+step 500  loss 0.815  13 s
+step 750  loss 0.575  20 s
+step 1000  loss 0.448  26 s
+step 1250  loss 0.385  32 s
+step 1500  loss 0.421  39 s
+saved net-2-0.001.pt
+device cuda  training set 3  learning rate 0.001  weights 119201
+step 250  loss 1.022  8 s
+step 500  loss 0.788  15 s
+step 750  loss 0.662  22 s
+step 1000  loss 0.449  29 s
+step 1250  loss 0.468  36 s
+step 1500  loss 0.248  43 s
+saved net-3-0.001.pt

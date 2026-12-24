@@ -1,0 +1,42 @@
+{
+  "topicId": "sentence-transformers-dense-retrieval-e5-gte-bge",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/sentence-transformers-dense-retrieval-e5-gte-bge/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T09:27:38.751667+00:00",
+      "manuscript": "src/learn/data/topics/sentence-transformers.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/sentence-transformers-reading-flow/StFigures.jsx",
+      "files": {
+        "src/learn/data/topics/sentence-transformers.jsx": "1f9a0c880bfbe0c49f7e2ee088ccee4fc21b17e4fd497618cbd2ed5f337ae8f8",
+        "src/learn/components/lesson-labs/sentence-transformers-reading-flow/StShared.jsx": "e1b0ee677019634f6b34857390b7d0f34e202a9a70b8faef601a226c9a5f3ccd",
+        "src/learn/components/lesson-labs/sentence-transformers-reading-flow/StFigures.jsx": "15fc4b3b47df34d79a29f3b6217e75cb64c1073eaf2330041f91cb77cf39add0",
+        "src/learn/components/lesson-labs/sentence-transformers-reading-flow/StLabs.jsx": "112204214cbce8419112c01b6cd14b9d5309a937824a9abf7e295ff512225e71",
+        "src/learn/components/lesson-labs/sentence-transformers-reading-flow/sentence-transformers.css": "c6ed3c5ece0626829d2a9b391fc72883e562aba7939dde85079835ecaea6e340",
+        "src/learn/data/sentence-transformers-model.js": "c380f7b288933820ad438ae0c34af1699dc8e187b632d570b4b11e505f8f4643",
+        "src/learn/data/sentence-transformers-results.js": "e42eab494eaf824530e4a6d4cc1779a5d4de38f208de15eb11fbbc6b65ccbcfd",
+        "public/learn-code/sentence-transformers/README.md": "dca463853ad6ae3a1b737cfa9d12476e8729eafac94b2d2f40cd791db78e58ec",
+        "public/learn-code/sentence-transformers/build_pairs.py": "f3ec5eadaef8c83c58a5b32d0639e8e40d4d56cd45b430bd3b9a1ea73b982045",
+        "public/learn-code/sentence-transformers/build_pairs.py.stdout.txt": "e5ed7dcdf18d761b883f4e87b9fca6beebbd0eb2d61f63ba4cd022613be3b110",
+        "public/learn-code/sentence-transformers/by_hand.py": "d635ecac97317480fea42ae6bdf4f0996d50438150ee8ce58fdff75e6931b9e4",
+        "public/learn-code/sentence-transformers/by_hand.py.stdout.txt": "216f7a42c11a3c2a19c79f549d290ed6f72ce434f56c87cd121ac8dabb63fef5",
+        "public/learn-code/sentence-transformers/data-provenance.md": "ac83d1ce1e52eec140fdaaa88a3d5a5a45a4ab5428b8ed00b59aa722e1e3e1cc",
+        "public/learn-code/sentence-transformers/evaluate.change.stdout.txt": "9f059d2c65916314183af73175cafe18368903f7cfd544f0b0767bdc07bf5792",
+        "public/learn-code/sentence-transformers/evaluate.choose.stdout.txt": "e0cabe1f024b29e3d9f04c6cbe0fbfc03667230330705e8d5e6408afd6f0bca0",
+        "public/learn-code/sentence-transformers/evaluate.py": "8f4135bf5ff2caf52e3e359bbd68c79920bded0e889f9c2f54493981c877dea8",
+        "public/learn-code/sentence-transformers/evaluate.test.stdout.txt": "75fbf46ad7212549001c63b1c5fb0dd7502c8d43006eb4b6be718635f9062cbe",
+        "public/learn-code/sentence-transformers/mine_negatives.check.stdout.txt": "ca263d08d7b0a630db71853ed4a5a5b9aebfe4cc7b19af0acf1ecdfa6add9334",
+        "public/learn-code/sentence-transformers/mine_negatives.py": "2f8e6d7173aee3da847394a03089bd9895d27a5ac057822f2aa64b49fe18190f",
+        "public/learn-code/sentence-transformers/top_two.py": "a6c883355cb5d22728b390a9fb779dfb62993ce77f8b4bcc5e64cb707ebd15e7",
+        "public/learn-code/sentence-transformers/top_two.py.stdout.txt": "7c2a14414836bf8618c82ab6bfff47007bde97e1b164303a2f0cec27f405de88",
+        "public/learn-code/sentence-transformers/train_encoder.py": "a9b438d58b8dc087e4fb5bdb75386a28e7b71a147e57f94750c38947c1fc8f74"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

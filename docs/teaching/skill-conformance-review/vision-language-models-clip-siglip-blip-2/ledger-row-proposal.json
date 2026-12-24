@@ -1,0 +1,59 @@
+{
+  "topicId": "vision-language-models-clip-siglip-blip-2",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/vision-language-models-clip-siglip-blip-2/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-24T10:28:29.000Z",
+      "manuscript": "src/learn/data/topics/vision-language.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/vision-language-reading-flow/VlFigures.jsx",
+      "files": {
+        "src/learn/data/topics/vision-language.jsx": "b5d11fce1513ddc073e3fe634ef445fe819cfb2bb7dad335521bff464218f032",
+        "src/learn/data/vision-language-model.js": "be6f49ca581c26c6b533674529a172a03cc2560df346b5d65ba63c3b3ba05eb7",
+        "src/learn/data/vision-language-answers.json": "ab5a7df681a92017735afa99fbb80f1d7c94ace01fe2b1a3e6683f519de4ab1a",
+        "src/learn/components/lesson-labs/vision-language-reading-flow/VlFigures.jsx": "8ad4290b13fecf10a5785f9697d6c53846594559e283c429f5c4e31e2e6fb005",
+        "src/learn/components/lesson-labs/vision-language-reading-flow/VlLabs.jsx": "057d6c511053291736cb76a33a88cae6b1925e062968c4644cc6c5d3bd3348ba",
+        "src/learn/components/lesson-labs/vision-language-reading-flow/VlShared.jsx": "68aeaa09976255f47d3dc7d0b95f6edd5f73a712e8c079a664c751d3d176a55a",
+        "src/learn/components/lesson-labs/vision-language-reading-flow/vision-language-reader.css": "d934f5b05b223b315f77925bcd33ed11e5b9e866b01e59c637132c98b2e2342f",
+        "public/learn-code/vision-language/README.md": "9621ac02c0883b24c28c76482b8ccc8fd6a36f167d62a3929b749bbc6781fc20",
+        "public/learn-code/vision-language/answers/answer_tokens.json": "3bca66bb6706558401b31f0bc4ef62fe2b75eb3817421f0b1b34f242febbd82f",
+        "public/learn-code/vision-language/answers/probe.json": "a647b12b3ca8c7639fc67485dd0a55594d7b27fcc210139182f94d6a8a9234b2",
+        "public/learn-code/vision-language/answers/probe.npz": "fb0c5cac8634bb04c6923f010b031da47c8173060ae17f5f89cc3417f08be2cc",
+        "public/learn-code/vision-language/answers/reader.npz": "392ddb92134d1a00dae06dd3d974e8c75f0f33648ce785f83e144a07447a3fce",
+        "public/learn-code/vision-language/answers/test_averaged_0.001_0.npz": "54e2adb853eba3e3e89869767900bea68265b3b9744adaeb4d83d296393a8e04",
+        "public/learn-code/vision-language/answers/test_averaged_0.001_1.npz": "c43341e8c0fd6d34794d0fe54c0f8a9fd33f414735f005acab3fa1358c479141",
+        "public/learn-code/vision-language/answers/test_averaged_0.001_2.npz": "07d47af148f86ce53774e89ced17ee7ee21c5f97ba87c1631ce1d52760aea8c5",
+        "public/learn-code/vision-language/answers/test_patches_0.001_0.npz": "5733d98e6057998d4e99684abd84fd6946e70caf73fc826dc3d73f38097996ad",
+        "public/learn-code/vision-language/answers/test_patches_0.001_1.npz": "162c33f2becc476a9fb9e3f3a906af2a9f2d0b46e75c3e02ab0050c3a05f0c47",
+        "public/learn-code/vision-language/answers/test_patches_0.001_2.npz": "c1ecb3e6aa09849b4a5888dcc168a10ca2145c8525c077843dc428436777ae65",
+        "public/learn-code/vision-language/answers/test_pooled_0.003_0.npz": "4edf39c93b8896639099314479ca5e690d0ff1b7fd34b68d0656a1da543ae8a1",
+        "public/learn-code/vision-language/answers/test_pooled_0.003_1.npz": "b495c821355048955cf2bb5c6be92b34a6f7b2e7ba04f45f0617eb5d8f1176f3",
+        "public/learn-code/vision-language/answers/test_pooled_0.003_2.npz": "09d2d767143ec69942dde758476b7b7e5a5b2e95360f7bb114a5cb622ca0dddb",
+        "public/learn-code/vision-language/clip_features.py": "ec71f57321a90a98fa3a871b158daf673883e57d1e36c79031d5a2065e410f8e",
+        "public/learn-code/vision-language/data-provenance.md": "036f0f981641568b4c69a8418e68c16a2184db306a567964ce73f7fc9ce3eb40",
+        "public/learn-code/vision-language/evaluate_bridge.py": "7d22d39a38cd215be2bba2e892daa529fcb0a48db0953af0d2e1f2cf82202778",
+        "public/learn-code/vision-language/giveaways.py": "bca1221f06613160ef17f66e413cfa2ebb8caf35a7a049756b2c1a2f2b8b9354",
+        "public/learn-code/vision-language/giveaways.py.stdout.txt": "0c8b8bbc8aac84958e2b8f89fa3069b666886358e333fa25603c43da061b20be",
+        "public/learn-code/vision-language/pair_loss.py": "2e446862800125984ae4bb8c28bf9938b01462902adc17e334fdba5e1b70a0ca",
+        "public/learn-code/vision-language/pair_loss.py.stdout.txt": "b842b00804756c318151e5f3a2546250bdae7723145ec8730e548cd2aee8cd28",
+        "public/learn-code/vision-language/plan.json": "4e4f3c9432e0186d5f660407c001bfbf9351580cbf4215441be7aa025ade8c9a",
+        "public/learn-code/vision-language/probe.py": "9217c09234538b4ad624aa9616d7a5054670ff02ee5f50333428ca666667d480",
+        "public/learn-code/vision-language/reader.py": "28e36f4539af9f3498211e3d2309e95218645b456d64410348b6516427d6b7c2",
+        "public/learn-code/vision-language/scenes.py": "2639a1af64fc7417ff648a92956f1b9d157f8b26a0b553d53c35d1c11701c8f3",
+        "public/learn-code/vision-language/score_words.py": "f08e59c29f98bfdcb40283899a235438a30f47f47cd71b88889d724d75c4b775",
+        "public/learn-code/vision-language/score_words.py.stdout.txt": "342e93ec3fbe384dc3c468c3a537cea0a8f76a65ac9b59c6d3c1f90675eaaa85",
+        "public/learn-code/vision-language/small_bridge.py": "d5efbfb69b1ef90c5234549026e7f103609b6bada1e453ed0a104d9566ba4a0a",
+        "public/learn-code/vision-language/small_bridge.py.stdout.txt": "ea12c63ad2e2f485c11a5ab7af2a75c0e43a26278260014a621a8889d79049c1",
+        "public/learn-code/vision-language/summarise.py": "adb8e005c7cf81448c42b93601c7afe4b856c3cd3de0e3bff751c69e1ea22974",
+        "public/learn-code/vision-language/summarise.py.stdout.txt": "c0baccc1dc96cd71329382baac50ba1418a86f78472632aea0145e6324aa0204",
+        "public/learn-code/vision-language/train_bridge.py": "e3caf38b7d54c4bc4fe6a28c276863ed4d75ba5a294bd0fc33fa0feee5de1c57"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent closure round 2, then close implementation."
+  }
+}

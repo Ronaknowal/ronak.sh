@@ -1,0 +1,14 @@
+After the last word, scores 2, 1, 0:
+  stop              66.5%
+  open a board      24.5%
+  open a horn call   9.0%
+
+One code in 1,000 is of the wrong kind. Blocks without any such code:
+     48 codes  95.3%
+    256 codes  77.4%
+   1024 codes  35.9%
+
+Board of three codes, one written. Next code:
+  one colour written: without the list code 0, with it code 5
+  three colours written: without the list code 0, with it code 8
+  the same with Transformers: [5, 8]

@@ -1,0 +1,20 @@
+Hz     HTK mel   Slaney mel
+  500    607.4       7.50
+ 1000   1000.0      15.00
+ 4000   2146.1      35.16
+ 8000   2840.0      45.25
+
+table of weights (80, 201) x power (201, 121) = mel (80, 121)
+defaults:    librosa (128, 38)   torchaudio (128, 97)
+same sizes:  largest value  librosa 8.33   torchaudio 252.64
+formula and height also set: largest difference 6.7e-06
+this file against torchaudio 2.4e-06, against librosa 1.9e-07, as a share of the peak
+
+height only (peak 1 minus equal area), dB in bands 0, 20, 40, 60, 79
+  htk    [13.5 16.2 18.9 21.6 24.2]   change over time within a band: 2.5e-14
+  slaney [15.7 15.7 18.2 21.5 24.7]   change over time within a band: 2.1e-14
+formula only (HTK minus Slaney, both peak 1), dB, middle 90% of all cells
+  the clip from -8.5 to 8.4, median 0.2
+  noise    from -7.5 to 7.4, median 0.1
+
+bands that contain no frequency bin (HTK, N = 400): B = 80: 0   B = 128: 4

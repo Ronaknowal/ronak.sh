@@ -1,0 +1,22 @@
+Three frames, two bands -> mean [3. 3.] spread [1.63 1.41]
+cosine of [0.6, 0.8] and [0.8, 0.6]: 0.96
+
+Two measurements of three voices, two clips each
+voice means [[1.5, 5.0], [4.5, 6.0], [7.5, 4.0]]  spread within voices [0.5 3. ]  between voices [2.45 0.82]
+raw: A1 to A2 6.08, A1 to B1 3.16; nearest: A1>B1 A2>B2 B1>A1 B2>A2 C1>B1 C2>B2
+divided by the spread within voices: A1 to A2 2.83, A1 to B1 6.01; nearest: A1>A2 A2>A1 B1>B2 B2>B1 C1>C2 C2>C1
+
+Threshold   false rejects   false accepts   of 990 members refused   of 10 impostors let in
+     0.42          1 of 5            3 of 10                      198                        3
+     0.50          1 of 5            2 of 10                      198                        2
+     0.60          1 of 5            1 of 10                      198                        1
+     0.70          2 of 5            0 of 10                      396                        0
+Searching a list with 0.1% false matches per comparison: 1 people 0.1%, 100 people 9.5%, 1000 people 63.2%
+
+Average linkage on five pieces
+join [1] and [2] at 0.200; groups left: 4
+join [3] and [4] at 0.250; groups left: 3
+join [5] and [1, 2] at 0.350; groups left: 2
+join [3, 4] and [5, 1, 2] at 0.767; groups left: 1
+
+Two rows of yes and no: loss as listed 1.163, with the rows exchanged 0.166

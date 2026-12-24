@@ -1,0 +1,12 @@
+before: scores 0.1800 and 0.0300, sigmoids 0.5449 and 0.5075, loss 1.3155
+misses -0.4551 0.5075  slope for v [-0.0298  0.259 ]
+new v [ 0.5149 -0.3295]  new real u [0.5138 0.0545]  new noise u [0.1731 0.6507]
+after : scores 0.2466 and -0.1253, sigmoids 0.5613 and 0.4687, loss 1.2099
+same slope from autograd: True
+hot real, noise, real, noise at rate 0.1: scores 0.20, 0.17, 0.20, 0.17
+hot real, noise, real, noise at rate  10: scores 6.00, 470.92, 470.92, 36625.33
+CBOW, exact slope for each of 2 neighbours equals the whole slope divided by 2: True
+real 40, noise 10: lowest loss at score +1.386, ln(real / noise) = +1.386
+real 80, noise 10: lowest loss at score +2.079, ln(real / noise) = +2.079
+real 10, noise 10: lowest loss at score +0.000, ln(real / noise) = +0.000
+real  1, noise 10: lowest loss at score -2.303, ln(real / noise) = -2.303

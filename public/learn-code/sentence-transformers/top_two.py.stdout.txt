@@ -1,0 +1,21 @@
+pairs that some query puts on top, 200,000 random queries, unit vectors
+ passages  2 dims  3 dims  4 dims  all pairs
+        4       4       6       6          6
+        6       6      12      14         15
+        8       8      18      24         28
+       12      12      30      48         66
+two dimensions, dot product, lengths free: at most 9 pairs found for 6 passages in 2,000 layouts
+
+four numbers per passage: (cos t, sin t, cos 2t, sin 2t) / sqrt 2
+ passages  pairs  smallest gap   pairs still won with 64, 32 and 16 bits
+        6     15       1.6e-01   15, 15, 15
+       12     66       7.0e-03   66, 66, 66
+       46   1035       3.0e-05   1035, 1035, 869
+      100   4950       1.3e-06   4950, 4950, 3382
+
+who likes what: 12 passages, 66 questions, 2 right passages each; share of right passages in the top two
+   example: Ada likes crosswords, old maps, hiking, marbles, rowing, radio plays, ... Who likes hiking?
+   all-MiniLM-L6-v2               mean 0.60, from 0.53 to 0.71
+   BM25                           mean 1.00, from 1.00 to 1.00
+   cross-encoder (first 3 draws)  mean 1.00, from 1.00 to 1.00
+   picking two at random          mean 0.17

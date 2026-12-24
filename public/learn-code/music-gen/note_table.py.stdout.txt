@@ -1,0 +1,10 @@
+last notes only
+  phrase 2: looks - back and at the last 2, extra count 0.01, loss 0.942
+  phrase 3: looks - back and at the last 2, extra count 0.01, loss 1.066
+  phrase 4: looks - back and at the last 2, extra count 0.01, loss 0.946
+  rule score 1.000   return score 0.277
+one far note
+  phrase 2: looks 8 back and at the last 1, extra count 0.01, loss 0.000
+  phrase 3: looks - back and at the last 2, extra count 0.01, loss 1.066
+  phrase 4: looks 16 back and at the last 1, extra count 0.01, loss 0.000
+  rule score 1.000   return score 1.000

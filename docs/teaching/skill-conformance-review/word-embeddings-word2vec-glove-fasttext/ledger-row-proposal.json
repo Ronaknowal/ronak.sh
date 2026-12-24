@@ -1,0 +1,55 @@
+{
+  "topicId": "word-embeddings-word2vec-glove-fasttext",
+  "row": {
+    "revision": 1,
+    "deliveryMode": "full",
+    "record": "docs/teaching/skill-conformance-review/word-embeddings-word2vec-glove-fasttext/review.md",
+    "content": {
+      "status": "complete",
+      "completedAt": "2026-12-23T19:42:09.609143+00:00",
+      "manuscript": "src/learn/data/topics/word-embeddings.jsx",
+      "visualSpecifications": "src/learn/components/lesson-labs/word-embeddings-reading-flow/WeFigures.jsx",
+      "files": {
+        "src/learn/data/topics/word-embeddings.jsx": "6048ecaf83b804cf44916e37305fe7a73c23a84c1117eef6086236d3d7005974",
+        "src/learn/components/lesson-labs/word-embeddings-reading-flow/WeShared.jsx": "757a5a51657d6c780e2c174f3ff1f753f9a93226d3d474ef6eff8f0d38f2c129",
+        "src/learn/components/lesson-labs/word-embeddings-reading-flow/WeFigures.jsx": "82efdc474de5ae8cef02bea4570bb82b67da5a3e02ad1eb42473127182b922ed",
+        "src/learn/components/lesson-labs/word-embeddings-reading-flow/WeLabs.jsx": "03361a286e6775f96c0e89b534ee4d8d9e8d446694b099dedeb4c90edaa50744",
+        "src/learn/components/lesson-labs/word-embeddings-reading-flow/word-embeddings-reader.css": "05bc1870e5df0e1479709c090feda2ddb91a2b9b71f9525f74bec678965fce0d",
+        "src/learn/data/word-embeddings-model.js": "bb39ea50758428bdc6f316e1c5130002195c68c392820707ce85476cd5bb3107",
+        "src/learn/data/word-embeddings-results.js": "2d7dfce91de224730cd5484ffe118902e3c371a4ed1eade7e7b869a3e76dc79d",
+        "public/learn-code/word-embeddings/README.md": "827c7c39d2e5c090be8c9bb3f14494410131b1b01b93f791d621c4fe79fe3eac",
+        "public/learn-code/word-embeddings/bias_check.py": "f780d9266f5321f204cff9e29680835b6ab21f2f20b80585d0197fb8988fece5",
+        "public/learn-code/word-embeddings/bias_check.py.stdout.txt": "ce2f3229d05a47821c3dd8914c2710cd80487a1356d51f58f620e6fb2f710d69",
+        "public/learn-code/word-embeddings/bias_words.py": "27be3d46dd64135421f2538bef49d509b0b3fc6644b6de8bd17fda3902d25229",
+        "public/learn-code/word-embeddings/bias_words.py.stdout.txt": "d52fc6062d6a105a667f140be2ca397d0fdd8ab965da019d157a75deedbbb163",
+        "public/learn-code/word-embeddings/classify.py": "827e38f38f7e28a7c3b8fdfe2a6a0b8bcd2a9d69786c940f5bf3e3b67d514d13",
+        "public/learn-code/word-embeddings/classify.py.stdout.txt": "2feba17461785dea373b13301ac7db8f3664b62ae90fb4ac80df9c8b7c4de9f5",
+        "public/learn-code/word-embeddings/counts_pmi_svd.py": "ea0734109efd10b84ed1fd19d6c9116c085a7ac134a6ccfd6bbfadd0418a7ae4",
+        "public/learn-code/word-embeddings/counts_pmi_svd.py.stdout.txt": "baa01c74c483ed22685fd2e57087747980b97518ce952a8a6fd562a5dbb818fd",
+        "public/learn-code/word-embeddings/data-provenance.md": "66fec7084d745b7012706259480270633af894cf5520e9ab969ee442469c02df",
+        "public/learn-code/word-embeddings/evaluate.py": "c0e54e62aca1abadf0195a8dc78a0df1191b81c8874ade22734dbde658c2f7a3",
+        "public/learn-code/word-embeddings/evaluate.py.stdout.txt": "59f20b22368a594b9de75d1159b291304e0ace7756b11be278baefdfb8e92f7a",
+        "public/learn-code/word-embeddings/fasttext_pieces.py": "96de2a14735d3a96c7da46c8d116f3c6f51d3238c5acbf08c699ca31b8328c88",
+        "public/learn-code/word-embeddings/fasttext_pieces.py.stdout.txt": "a6d82b88f3704abf9a8d7e3bd90771c06a6354285ce9cad539d0b7ec7cd2135e",
+        "public/learn-code/word-embeddings/glove.py": "222e42422d245077bb63760506964d9db4badf73eb4b3cbb45cceb4da5368c45",
+        "public/learn-code/word-embeddings/glove.py.stdout.txt": "60942dea7311447e2737bcfc0020ed84aa30bb98e2595d37a1ee5b4e8f394cc0",
+        "public/learn-code/word-embeddings/library_route.py": "9e29cf7ea5875d745e412c7ac3f86245e6963543d32ec5f0614857750141935a",
+        "public/learn-code/word-embeddings/news_corpus.py": "3091badfd7e4372f21e25ab2a79ad57e9073d3687080964c45b0ce1f60f05286",
+        "public/learn-code/word-embeddings/news_corpus.py.stdout.txt": "bcd7cfd76c6394709533bbc2c451effd28c096de68ac4cb6b3ed4fca36c2696e",
+        "public/learn-code/word-embeddings/one_step.py": "c43762b8b31d5343c43266e4fef9d011c55c8cdfc45717431fcfe42c48e20864",
+        "public/learn-code/word-embeddings/one_step.py.stdout.txt": "9c31191ca7f3638b7f784ab4d68ed5630d27219e12ec6e0d07c800b10f23b813",
+        "public/learn-code/word-embeddings/skipgram.py": "48930741674960a4149b7bf430d5acac79668e63e5938f1168977e1dfe311384",
+        "public/learn-code/word-embeddings/skipgram.py.stdout.txt": "bbc0bafc91e427a814acca57d78cfbaeaca92c1e07671fc33887390d06714d4c",
+        "public/learn-code/word-embeddings/small_corpus.py": "72c0488057b4593da13257e137788d55443cb0fa475f79f22751582b5ae9018b",
+        "public/learn-code/word-embeddings/small_corpus.py.stdout.txt": "c7d4cacd3f2409ddd5a5453c06e88fe52685f45d890ade3ed6ad1ff25f1f419b",
+        "public/learn-code/word-embeddings/target_fit.py": "98f1db0210b2bdafa7dd667b4b0074fd97ead235046feb8cf8f01b17f64a3fc2",
+        "public/learn-code/word-embeddings/target_fit.py.stdout.txt": "81bddf6427b5ab74c9502b7995248f8a20324b03923d1b85adf86af10623315f",
+        "public/learn-code/word-embeddings/word_lists.py": "8ac7ef87966980bea52f019e503d9b90c7dddda2af6c0bd9d8b5fd68f55f87c0"
+      }
+    },
+    "implementation": {
+      "status": "in-progress"
+    },
+    "nextAction": "Independent review of the lesson, then close implementation."
+  }
+}

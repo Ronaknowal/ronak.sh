@@ -1,0 +1,60 @@
+/* Segmentation lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in SegShared.jsx; every colour also has a printed name. */
+
+.seg-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.seg-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 5.6cqi)); }
+.seg-lesson .neural-equation .katex-display { margin: .7em 0; }
+.seg-lesson .seg-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.seg-lesson .seg-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.seg-lesson .seg-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.seg-lesson .seg-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.seg-lesson .seg-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.seg-lesson .seg-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.seg-lesson .seg-key li::before { content: none; }
+.seg-lesson .seg-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.seg-lesson .seg-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.seg-lesson .seg-pick { display: grid; gap: .35rem; flex: 1 1 100%; max-width: 28rem; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.seg-lesson .flow-controls .seg-pick select { width: 100%; font-size: max(12px, min(1em, 3.9cqi)); padding-inline: .4em; }
+.seg-lesson .flow-controls button { min-height: 2.5rem; }
+
+.seg-lesson .seg-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.seg-lesson .seg-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.seg-lesson .seg-table .seg-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.seg-lesson .seg-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.seg-lesson .seg-table thead th { color: #b3ada2; }
+.seg-lesson .seg-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.seg-lesson .seg-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.seg-lesson .seg-table li::before { content: none; }
+.seg-lesson .seg-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.seg-lesson .seg-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.seg-lesson .seg-table dt { color: #b3ada2; }
+.seg-lesson .seg-table dt::after { content: ':'; }
+.seg-lesson .seg-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.seg-lesson .seg-more { margin: .6rem 0; line-height: 1.6; }
+.seg-lesson .seg-more button,
+.seg-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.seg-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.seg-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.seg-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.seg-lesson .seg-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+/* The paintable grid: twelve buttons per row, no gaps, one tab stop. */
+.seg-lesson .seg-paint { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); max-width: 26rem; margin: .4rem auto; padding: 0; touch-action: manipulation; }
+.seg-lesson .seg-paint button { font: 700 max(12px, min(.95rem, 4cqi)) "JetBrains Mono", "Fira Code", Consolas, monospace; aspect-ratio: 1; min-width: 0; padding: 0; margin: 0; border: 1px solid #0a0a0a; border-radius: 0; color: #0a0a0a; cursor: pointer; position: relative; }
+.seg-lesson .seg-paint button.is-wrong { box-shadow: inset 0 0 0 3px #f08a7a; }
+.seg-lesson .seg-paint button:focus-visible { outline: 3px solid #fff; outline-offset: -1px; z-index: 1; }
+
+/* Live results of a lab. The type shrinks with the column so that the controls stay near what they change. */
+.seg-lesson .seg-scores { width: 100%; max-width: 30rem; margin: .5rem 0; border-collapse: collapse; font-size: max(13px, min(.95rem, 4.4cqi)); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.seg-lesson .seg-scores :is(th, td) { border: 0; border-bottom: 1px solid #3a3631; padding: .1em .4em .1em 0; text-align: left; font-weight: 400; white-space: nowrap; }
+.seg-lesson .seg-scores thead th { color: #b3ada2; }
+.seg-lesson #seg-paint .seg-scores tbody tr:last-child > * { border-bottom: 0; color: #f1ede4; font-weight: 600; }
+@container (min-width: 600px) { .seg-lesson #seg-quality .flow-controls > * { flex: 1 1 40%; min-width: 0; } }
+.seg-lesson ul:not([class]) { padding-left: 1.1em; }
+.seg-lesson .seg-table ul:not([class]) { padding-left: 0; }

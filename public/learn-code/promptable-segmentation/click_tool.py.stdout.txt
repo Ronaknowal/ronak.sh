@@ -1,0 +1,5 @@
+one click: 10 pixels
+wide tolerance: 12 pixels
+and 'not this' on the dot: 10 pixels
+two wanted clicks: 18 pixels
+22 of 22 bad requests refused with a reason

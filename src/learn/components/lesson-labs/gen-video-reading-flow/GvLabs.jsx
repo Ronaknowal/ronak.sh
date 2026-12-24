@@ -8,7 +8,6 @@ import { blockCost, convReach, frames, latentFrames, mean, shiftedNoise, tokenRe
  * the last two read results saved by compare.py and rollout.py. */
 
 const count = v => Math.round(v).toLocaleString('en-US');
-const superscript = v => String(v).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
 const range = set => { const v = [...set].map(i => i + 1).sort((a, b) => a - b); return v.length === 1 ? `frame ${v[0]} only` : `frames ${v[0]} to ${v.at(-1)}`; };
 
 /* ------------------------------------------------------------ section 2: which frames reach a latent */
@@ -95,7 +94,7 @@ export function BudgetLab() {
   return <FlowLab id="gv-budget" label="What does a clip cost, and which frames can influence which?">
     <Canvas label={`${f} latent frames of ${count(p)} tokens. Map of which latent frame reads which: ${what} Cost of one block relative to one 1024 by 1024 image: ${rules.map(([k, name]) => `${name} ${times(ratio(k))}`).join(', ')}.`} height={E => (E >= 330 ? 138 : 258)} max={400}>
       {E => { const wide = E >= 330, m = 108, x0 = wide ? 22 : (E - m) / 2 + 6, y0 = 20, c = m / f;
-        const left = wide ? 160 : 8, right = E - 10, top = wide ? 14 : 152, lo = -2, hi = 10, px = v => left + (Math.log10(v) - lo) / (hi - lo) * (right - left);
+        const left = wide ? 160 : 8, right = E - 10, top = wide ? 14 : 152, lo = -1.3, hi = 4, px = v => left + (Math.log10(v) - lo) / (hi - lo) * (right - left);
         return <g>
           <T x={x0 + m / 2} y={12} c={ink.input}>{`reads frame 1 … ${f}`}</T>
           <R x={x0} y={y0} w={m} h={m} r={0} c={ink.axis} fill={ink.fill} sw={1} />
@@ -106,8 +105,9 @@ export function BudgetLab() {
           {rules.map(([k, name], i) => { const v = ratio(k), y = top + 14 + i * 22, on = k === kind;
             return <g key={k}><L plain c="#3a3631" sw={1} p={[[left, y], [right, y]]} />
               <T x={left} y={y - 5} a="start" c={on ? ink.text : ink.muted} b={on}>{`${name}: × ${times(v)}`}</T>
-              <L plain c={on ? ink.param : ink.muted} sw={on ? 5 : 3} p={[[px(v) - 2, y], [px(v) + 2, y]]} /></g>; })}
-          {[0, 3, 6, 9].map(e => <g key={e}><L plain c={ink.axis} sw={1} p={[[px(10 ** e), top + 86], [px(10 ** e), top + 90]]} /><T x={px(10 ** e)} y={top + 101} c={ink.muted}>{e ? `10${superscript(e)}` : '1'}</T></g>)}
+              {v > 10 ** hi ? <L c={on ? ink.param : ink.muted} sw={on ? 5 : 3} head={on ? 9 : 7} p={[[px(1), y], [right + 4, y]]} />
+                : <L plain c={on ? ink.param : ink.muted} sw={on ? 5 : 3} p={[[px(1) + (v < 1 ? 1 : -1), y], [px(v), y]]} />}</g>; })}
+          {[0, 1, 2, 3].map(e => <g key={e}><L plain c={ink.axis} sw={1} p={[[px(10 ** e), top + 86], [px(10 ** e), top + 90]]} /><T x={px(10 ** e)} y={top + 101} c={ink.muted}>{count(10 ** e)}</T></g>)}
           <L plain c={ink.axis} sw={1} p={[[left, top + 86], [right, top + 86]]} />
         </g>; }}
     </Canvas>
@@ -118,6 +118,7 @@ export function BudgetLab() {
       <Pick name="Compression" options={Object.entries(packs).map(([key, [, , name]]) => [key, name])} value={pack} onChange={setPack} />
     </FlowControls>
     <FlowReadout><strong>{f}</strong> latent frame{f === 1 ? '' : 's'} of {count(p)} tokens make <strong>{count(f * p)}</strong> tokens. One block costs <strong>{times(ratio(kind))}</strong> times what it costs for a 1024 × 1024 picture, and <strong>{num(100 * cost.pairs / (cost.own + cost.pairs), 1)}%</strong> of that is spent on pairs of tokens. {what}</FlowReadout>
+    <p className="gv-caption-note">Bars start at 1, the cost of the picture. Each tick is ten times the one before. An arrow means: beyond the scale.</p>
   </FlowLab>;
 }
 

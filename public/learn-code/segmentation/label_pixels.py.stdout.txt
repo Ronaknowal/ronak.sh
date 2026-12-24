@@ -1,0 +1,7 @@
+skips True, loss cross-entropy, learning rate 0.003, 200 scenes, 300 steps, 495,237 parameters
+trained on cpu in 978 s; checked on 100 validation scenes
+accuracy                 0.872
+mask IoU                 table 0.893  cloth 0.917  cup 0.098  plate 0.360  spoon 0.000
+mean mask IoU            0.453
+boundary IoU, 2 pixels   table 0.318  cloth 0.403  cup 0.133  plate 0.089  spoon 0.000
+mean boundary IoU        0.188

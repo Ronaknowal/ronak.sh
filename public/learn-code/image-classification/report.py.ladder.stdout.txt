@@ -1,0 +1,37 @@
+1200 test pictures of 300 objects; mean over seeds, 95% interval over objects and seeds
+
+training set A
+  always the same kind                         0.200   (0.200 to 0.200)
+  colour histogram, logistic regression        0.235   (0.193 to 0.280)
+  colour histogram, nearest neighbour          0.224   (0.187 to 0.266)
+  16 x 16 pixels, logistic regression          0.453   (0.417 to 0.488)
+  16 x 16 pixels, nearest neighbour            0.402   (0.362 to 0.442)
+  small network, no change                     0.743   (0.711 to 0.774)
+  small network, mirror, mild crop, colour *   0.861   (0.837 to 0.883)
+  pretrained features, probe                   0.889   (0.866 to 0.911)
+  pretrained, last two blocks fine-tuned       0.905   (0.883 to 0.926)
+  differences on the same pictures
+  chosen changes (*) - no change               +0.118   (+0.082 to +0.153)
+  probe - small network with chosen changes    +0.029   (+0.001 to +0.056)
+  fine-tuned - probe                           +0.016   (-0.005 to +0.039)
+  fine-tuned - probe, blur 1                   +0.072   (+0.043 to +0.102)
+  fine-tuned - probe, noise 1                  +0.099   (+0.065 to +0.133)
+  fine-tuned - probe, dark 1                   +0.067   (+0.045 to +0.092)
+
+training set B
+  always the same kind                         0.200   (0.200 to 0.200)
+  colour histogram, logistic regression        0.200   (0.160 to 0.242)
+  colour histogram, nearest neighbour          0.223   (0.180 to 0.268)
+  16 x 16 pixels, logistic regression          0.432   (0.401 to 0.465)
+  16 x 16 pixels, nearest neighbour            0.463   (0.419 to 0.505)
+  small network, no change                     0.776   (0.747 to 0.804)
+  small network, mirror, mild crop, colour *   0.865   (0.837 to 0.889)
+  pretrained features, probe                   0.912   (0.893 to 0.930)
+  pretrained, last two blocks fine-tuned       0.907   (0.884 to 0.928)
+  differences on the same pictures
+  chosen changes (*) - no change               +0.089   (+0.060 to +0.117)
+  probe - small network with chosen changes    +0.048   (+0.020 to +0.077)
+  fine-tuned - probe                           -0.005   (-0.030 to +0.017)
+  fine-tuned - probe, blur 1                   +0.065   (+0.042 to +0.086)
+  fine-tuned - probe, noise 1                  +0.060   (+0.021 to +0.097)
+  fine-tuned - probe, dark 1                   +0.022   (+0.002 to +0.042)

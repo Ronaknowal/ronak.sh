@@ -349,6 +349,8 @@ export default {
 
 <Prose>{"Dilation lets later layers sample more distant context while keeping their output grid dense. "}<strong>{"Output stride"}</strong>{" is the spacing between output-feature centers in original-image coordinates. If it is 16, a feature-map dilation of 6 spaces adjacent taps "}<InlineMath>{"6\\times16=96"}</InlineMath>{" input pixels apart. If output stride changes to 8, dilation 12 keeps that spacing. The complete receptive-field size still depends on the backbone's incoming field; tap spacing alone does not specify it."}</Prose>
 
+<Prose>The other common design does shrink the picture, and then grows it back with help from the early layers. <a href="/learn/topic/semantic-instance-panoptic-segmentation#4-shrink-to-understand-grow-to-place">Semantic, Instance &amp; Panoptic Segmentation</a> works through that U-shaped network.</Prose>
+
 <Prose>{"Where does an output stride of 16 or 8 come from? A classification backbone such as ResNet-50 halves its grid at the start of each stage and ends at output stride 32. The drawing shows how its last stages are changed:"}</Prose>
 
 <OutputStrideFigure />
@@ -380,6 +382,8 @@ export default {
 <Prose>{""}<a href={"https://arxiv.org/abs/1802.02611"}>{"DeepLab V3+"}</a>{" adds a decoder that combines coarse semantic features with higher-resolution features and refines boundaries. Its use of atrous separable convolutions combines our two independent choices. The decoder does not magically reconstruct all information lost during downsampling; its skip features provide additional spatial evidence."}</Prose>
 
 <Prose>{"These ideas also transfer to other domains. In an audio feature map, an axis may represent time and another frequency; dilation rates should reflect the corresponding units. For real-time sequence prediction a centered temporal stencil reads future samples. A causal version uses only current and earlier positions, with left padding; the recurrent and sequence lessons will develop that decision further. A large mathematical field is useful only when the sampled information is available and relevant."}</Prose>
+
+<Prose><a href="/learn/topic/audio-synthesis-fundamentals-vocoders-wavenet-neural-audio-codecs#4-one-sample-at-a-time-wavenet">Audio Synthesis Fundamentals</a> builds such a causal, dilated network, WaveNet, which writes sound one sample at a time.</Prose>
 
 <Prose>{"For a complete building-block program, run "}<a href={"/learn-code/depthwise-separable-dilated-convolutions/context-blocks.py"}>{"context-blocks.py"}</a>{" beside the digits CSV. It defines an inverted residual block and an ASPP-style parallel context module, processes two real digit images through randomly initialized layers, and differentiates a scalar probe back to the stem. The mobile output is "}<InlineMath>{"2\\times8\\times8\\times8"}</InlineMath>{" and the context output "}<InlineMath>{"2\\times4\\times8\\times8"}</InlineMath>{". This demonstrates shape correspondence and gradient connectivity, not fitted segmentation accuracy. It uses rates 1 and 2 on the small map, four channels per context branch, and a projection input width derived from the actual number of branches. Two images keep the global branch's training-mode BatchNorm from receiving a singleton channel sample. The full segmentation system would additionally need an appropriate backbone, pixel labels, a supervised pixel loss and evaluation."}</Prose>
 

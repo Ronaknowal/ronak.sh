@@ -1,0 +1,47 @@
+{
+  "revision": 1,
+  "deliveryMode": "full",
+  "record": "docs/teaching/skill-conformance-review/object-detection-yolo-detr-rt-detr/review.md",
+  "content": {
+    "status": "complete",
+    "completedAt": "2026-12-24T07:09:02.665409+00:00",
+    "manuscript": "src/learn/data/topics/object-detection.jsx",
+    "visualSpecifications": "src/learn/components/lesson-labs/object-detection-reading-flow/DetFigures.jsx",
+    "files": {
+      "src/learn/data/topics/object-detection.jsx": "b362f9d229985566d3bf6a17c3a0b068794911e6122ef281a3d44b085246d33c",
+      "src/learn/data/object-detection-model.js": "84e629479998d8cb6c470525f3b700c649fa479abb3ab4bc5025419b860f2442",
+      "src/learn/data/object-detection-data.js": "6cb98c1f8c784744053863287f1adf185ce515beb2952fc88ef4c220ddc38a09",
+      "src/learn/components/lesson-labs/object-detection-reading-flow/DetFigures.jsx": "ac33df97c828f65dab5530f8452690a24fa452b94ea55c39dcb4c2488f7a5476",
+      "src/learn/components/lesson-labs/object-detection-reading-flow/DetLabs.jsx": "bb6a2b594b9395cda652dcd880e0b9bf8b24e337fa97846578a9b2add2774ede",
+      "src/learn/components/lesson-labs/object-detection-reading-flow/DetShared.jsx": "060618c31df92164109ddb9480b0ad9a4e7a471b528c5c13ffbc3597dbc27bf6",
+      "src/learn/components/lesson-labs/object-detection-reading-flow/object-detection-reader.css": "cc08a88ecc01260e8e3b1fff4faa1f9b5ad6fdaaca04483e489c694c2d49367d",
+      "public/learn-code/object-detection/README.md": "9a1cb5d4880c3afff4a7a13c5f52f4e701aaa2461c920e339f8772c1bf59c917",
+      "public/learn-code/object-detection/ap.py": "e94efe898f1cf5e44b7d99934658f1cb21459494493fe3d329658eb1e609efdd",
+      "public/learn-code/object-detection/ap.py.stdout.txt": "ba3d63a50077180871f188864bf93775444dc875ae12bb265f4388330d1f0f9e",
+      "public/learn-code/object-detection/assign.py": "5c1f0f4c9ca17d8ed6700f12661275edade25963ed72349c75fa36e0a68cac5f",
+      "public/learn-code/object-detection/assign.py.stdout.txt": "a4441dd98a4e85f25d035b23436532203b24b463ac4d22854a1eb992e8a9def8",
+      "public/learn-code/object-detection/boxes.py": "17417e195802cc5a27356a587172ee10022ee61cb66d9f2a989f828ff0984470",
+      "public/learn-code/object-detection/boxes.py.stdout.txt": "fe4366c01191b9f2af6a6f88f8d99d3c04bca9ccedaf353b3399b3e909ec97cd",
+      "public/learn-code/object-detection/data-provenance.md": "7d0242b4c317b06a711c342803dc6d5876c5e54d4b2bb26889e8ced66a5e9210",
+      "public/learn-code/object-detection/detector.py": "2c38ff6acf18baa5210dc7dee9a8eb735bbaf82d42eac6144ec3d1bbdab5d236",
+      "public/learn-code/object-detection/groups.py": "a0dd523b65264ee7a59e497d58f93a4282d9686715889341dc86105d71683657",
+      "public/learn-code/object-detection/groups.py.stdout.txt": "c07ad0b8e5623dfe69d5ab64dcd44f1d1e6253d746dde7eccf69721ce01229b5",
+      "public/learn-code/object-detection/limits.json": "b09f2414f044d28d831ee5e698e04f5fe22ef66540179cf67b5f6d843f64192f",
+      "public/learn-code/object-detection/models/one-to-many-A-0.pt": "d11ebd780d8bcfbc17d6ec3f336108c61f84d1b798996747e8611795751b3974",
+      "public/learn-code/object-detection/models/one-to-one-A-0.pt": "d94901b0b658ccdf9ff94e6f8fb8a86b161a27b76e26048b95ec3bd4e6ed07c4",
+      "public/learn-code/object-detection/suppress.py": "24f77389f9ab1c117224438acee220a6921f808c764a1f66b3ae283bb8e4fda9",
+      "public/learn-code/object-detection/suppress.py.stdout.txt": "a64ffcd4881c1123ca6c1516c66cd133875a526086859fa307e8bfb6756a681e",
+      "public/learn-code/object-detection/tray-close.png": "1dd21d058bfd905631686a300e0e986ac3a49399b60f25e9bc406a65831ee6ae",
+      "public/learn-code/object-detection/tray-empty.png": "76225e82d4ea9de793020542ef94966950967bbaabc1441bc0e4b129137ceff4",
+      "public/learn-code/object-detection/tray-hand.png": "2931293450374dc2d92a87f8cdcf698bf9f2535625dbc4aa73d0eae10b4cb509",
+      "public/learn-code/object-detection/tray-hidden.png": "a493e4cd9cf53d53fa6a2d4f466d3f2edcf9e42dcfc262c281417025e7d1c249",
+      "public/learn-code/object-detection/tray-main.png": "da572307d3600937e16e5f7689cae81853b77e6b410b7fe672585ea7465ef056",
+      "public/learn-code/object-detection/tray-plain.png": "3e1fe44f6c0775611d2655be295be25ff1a552bebd935acb44b7c085e47c4a29",
+      "public/learn-code/object-detection/trays.py": "59a9c921ed6ae9273fe4e9e5ed3b86ea77f228657f2710e9519bb96877f4124e"
+    }
+  },
+  "implementation": {
+    "status": "in-progress"
+  },
+  "nextAction": "Closure round 3 by the same reviewer."
+}

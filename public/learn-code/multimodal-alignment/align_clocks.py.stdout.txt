@@ -1,0 +1,28 @@
+By hand   lag  -4  -3  -2  -1   0   1   2   3   4
+          sum   0   0   1   1   0   1   3   1   0
+SciPy finds lag 2 with sum 3
+
+The sound is really 0.30 s late. What does each step size find? (20 draws)
+step 0.50 s: 0.00 s in 3, 0.50 s in 17
+step 0.20 s: 0.20 s in 8, 0.40 s in 12
+step 0.05 s: 0.30 s in 20
+
+True lag 4 steps. In how many of 100 draws is it found?
+irregular events                   100
+steady beat                        42
+steady beat, search limited to 5   100
+steady beat and one loud clap      100
+
+One hour without any fault, 3,600 windows. Windows flagged as faults, 20 draws
+                                   mean  lowest to highest
+sound late by 0 s                  0   0 to 0
+sound late by 0.25 s               45   32 to 58
+sound late by 1 s                  169   134 to 196
+sound late by 4 s                  585   490 to 670
+two clocks, nothing corrected      346   251 to 414
+only the starting shift corrected  290   201 to 357
+shift and drift corrected          2   0 to 7
+changes of the tap in the hour     179   144 to 208
+
+The line found: start 0.38 to 0.41 s (true 0.40), growth 3.56 to 3.63 s an hour (true 3.60)
+First draw, lag in every sixth minute: 0.40 0.75 1.15 1.50 1.90 2.20 2.55 2.95 3.35 3.65

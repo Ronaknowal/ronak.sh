@@ -1,0 +1,12 @@
+both facts, boundaries           2 of 2 given are right, 2 stated   F1 1.00   macro 1.00 over 2 relations
+one fact twice, boundaries       2 of 2 given are right, 2 stated   F1 1.00   macro 1.00 over 2 relations
+a wrong end, boundaries          1 of 2 given are right, 2 stated   F1 0.50   macro 0.50 over 2 relations
+a wrong type, boundaries         2 of 2 given are right, 2 stated   F1 1.00   macro 1.00 over 2 relations
+a wrong type, strict             1 of 2 given are right, 2 stated   F1 0.50   macro 0.50 over 2 relations
+a wrong relation, boundaries     1 of 2 given are right, 2 stated   F1 0.50   macro 0.33 over 3 relations
+the wrong direction, boundaries  1 of 2 given are right, 2 stated   F1 0.50   macro 0.50 over 2 relations
+an extra fact, boundaries        2 of 3 given are right, 2 stated   F1 0.80   macro 0.67 over 3 relations
+nothing, boundaries              0 of 0 given are right, 2 stated   F1 0.00   macro 0.00 over 2 relations
+nothing stated, nothing given    0 of 0 given are right, 0 stated   F1 not defined   macro not defined
+refused 14 of 14 malformed inputs
+equal to scikit-learn on 200 of 200 random tables

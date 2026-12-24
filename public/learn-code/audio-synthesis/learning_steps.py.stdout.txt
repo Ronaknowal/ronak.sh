@@ -1,0 +1,14 @@
+1. One sample at a time: a choice among levels
+   loss -ln(0.6) = 0.511 
+   slope for each score [ 0.1  0.2 -0.4  0.1]
+   scores moved against the slope by one full step:
+   shares [0.073 0.132 0.722 0.073]  loss 0.326
+
+2. All samples at once: flat or shifted?
+   recording [ 0.  1.  0. -1.] 
+   sizes of its Fourier rows [0. 2. 0.]
+   flat: sizes [0. 0. 0.]
+     squared error 0.50   size loss 2.00   judge 0.1, loss 0.81
+   one sample early: sizes [0. 2. 0.]
+     squared error 1.00   size loss 0.00   judge 0.9, loss 0.01
+   average of a tone from eight starting points: largest value 0.0

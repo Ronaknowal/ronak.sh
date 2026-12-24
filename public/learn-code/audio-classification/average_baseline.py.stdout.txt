@@ -1,0 +1,5 @@
+480 training clips from 40 homes, 360 test clips from 30 new homes
+average precision, test homes           knock    alarm    timer   rising  falling    motor   rising or falling?
+guessing (share of clips)                0.30     0.33     0.35     0.34     0.32     0.30       0.50
+mean of each band                        0.33     0.67     0.52     0.44     0.40     0.42       0.55
++ spread, loudest, change                0.87     0.93     0.75     0.60     0.59     0.87       0.54

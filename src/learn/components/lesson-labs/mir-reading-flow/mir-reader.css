@@ -1,0 +1,71 @@
+/* Music information retrieval lesson: inline drawings, labs and tables in the reading flow.
+   Colour roles are declared in MirShared.jsx; every colour also has a printed name. */
+
+.mir-lesson.lesson-flow { overflow-wrap: break-word; container-type: inline-size; }
+.mir-lesson .neural-equation .katex-display > .katex { font-size: min(1.21em, max(14px, 4.4cqi)); }
+.mir-lesson .neural-equation .katex-display { margin: .7em 0; }
+.mir-lesson .mir-canvas { width: 100%; min-width: 0; contain: inline-size; margin: .4rem 0; }
+.mir-lesson .mir-canvas svg { display: block; max-width: 100%; margin: 0 auto; overflow: visible; }
+.mir-lesson .mir-canvas svg text { font-family: "JetBrains Mono", "Fira Code", Consolas, "Cascadia Mono", monospace; font-size: inherit; paint-order: stroke; stroke: #0a0a0a; stroke-width: 2.5px; stroke-linejoin: round; }
+.mir-lesson .mir-figure { margin: 1.6rem 0; padding: 0; border: 0; min-width: 0; }
+
+.mir-lesson .mir-key { list-style: none; padding: 0; margin: .4rem 0 .6rem; display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; font-size: .92rem; line-height: 1.6; color: #cfc9bd; }
+.mir-lesson .mir-key li { margin: 0; padding: 0; display: flex; gap: .5rem; align-items: baseline; min-width: 0; }
+.mir-lesson .mir-key li::before { content: none; }
+.mir-lesson .mir-key svg { flex: none; width: 26px; height: 14px; margin: 0; }
+.mir-lesson .mir-key span { min-width: 0; font-variant-numeric: tabular-nums; }
+
+.mir-lesson .mir-pick { display: grid; gap: .35rem; flex: 1 1 100%; max-width: 28rem; min-width: 0; font-size: .9rem; color: #b9b9b9; }
+.mir-lesson .flow-controls .mir-pick select { width: 100%; font-size: max(12px, min(1em, 3.9cqi)); padding-inline: .4em; }
+.mir-lesson .flow-controls button { min-height: 2.5rem; }
+
+.mir-lesson .mir-table { max-width: 100%; min-width: 0; margin: 1.2rem 0 1.6rem; }
+.mir-lesson .mir-table table { border-collapse: collapse; width: 100%; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.mir-lesson .mir-table .mir-caption { text-align: left; caption-side: top; font-weight: 500; padding: .3rem 0 .6rem; margin: 0; line-height: 1.55; color: #ece8df; }
+.mir-lesson .mir-table :is(th, td) { border-bottom: 1px solid #3a3631; padding: .5rem .7rem .5rem 0; text-align: left; vertical-align: top; overflow-wrap: normal; word-break: normal; font-weight: 400; }
+.mir-lesson .mir-table thead th { color: #b3ada2; }
+.mir-lesson .mir-table ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.mir-lesson .mir-table li { border-left: 2px solid #4a4640; padding: .2rem 0 .2rem .8rem; margin: 0; min-width: 0; }
+.mir-lesson .mir-table li::before { content: none; }
+.mir-lesson .mir-table dl { margin: 0; display: grid; gap: .25rem; min-width: 0; }
+.mir-lesson .mir-table dl > div { display: flex; flex-wrap: wrap; gap: 0 .6rem; line-height: 1.55; min-width: 0; }
+.mir-lesson .mir-table dt { color: #b3ada2; }
+.mir-lesson .mir-table dt::after { content: ':'; }
+.mir-lesson .mir-table dd { margin: 0; min-width: 0; max-width: 100%; }
+.mir-lesson .mir-more { margin: .6rem 0; line-height: 1.6; }
+.mir-lesson .mir-more button,
+.mir-lesson .lesson-code-source__pending button { font: inherit; color: #f0cd7c; background: #161616; border: 1px solid #5a5a5a; border-radius: 4px; padding: .3rem .7rem; min-height: 2.5rem; cursor: pointer; }
+.mir-lesson .neural-equation:focus-visible { outline: 2px solid #e4b752; outline-offset: 4px; }
+.mir-lesson .neural-equation .katex-display { text-align: left; }
+
+/* Programme output wraps instead of scrolling sideways. */
+.mir-lesson .lesson-code[data-code-kind='output'] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A sentence that explains the encoding of the drawing above it. */
+.mir-lesson .mir-caption-note { font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .2rem 0 1rem; }
+
+/* The power scale under a spectrogram, and the players. */
+.mir-lesson .mir-scale { display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: center; font-size: .92rem; line-height: 1.6; color: #cfc9bd; margin: .3rem 0 .4rem; }
+.mir-lesson .mir-ramp { flex: 0 1 7rem; height: .7rem; border: 1px solid #6e675c; }
+.mir-lesson .mir-sounds { list-style: none; padding: 0; margin: 1rem 0 1.4rem; display: grid; gap: .8rem; }
+.mir-lesson .mir-sounds li { margin: 0; padding: 0; display: grid; gap: .3rem; min-width: 0; line-height: 1.55; }
+.mir-lesson .mir-sounds li::before { content: none; }
+.mir-lesson .mir-sounds audio { width: 100%; max-width: 24rem; height: 2.6rem; }
+
+/* Very large text in a narrow column: tighter controls, so that drawing, controls and result stay close. */
+@container (max-width: 15rem) {
+  .mir-lesson .flow-controls { gap: .35rem .6rem; margin-block: .4rem .3rem; font-size: .78em; }
+  .mir-lesson .flow-controls button { min-height: 2.2rem; padding: .1rem .5rem; }
+  .mir-lesson .flow-controls .flow-choice { gap: .25rem .4rem; }
+  .mir-lesson .flow-readout { font-size: .88em; line-height: 1.45; }
+}
+
+/* Dark letters on light piano keys need no dark halo. */
+.mir-lesson .mir-canvas svg .mir-key-text text { stroke: none; font-weight: 700; }
+.mir-lesson .mir-note { flex: 1 1 100%; font-size: .92rem; line-height: 1.5; color: #f0cd7c; }
+.mir-lesson .mir-note:empty { display: none; }
+.mir-lesson .flow-controls button:disabled { opacity: .55; cursor: default; }
+.mir-lesson :is(ol, ul.mir-plain) { padding-left: 2.6em; }
+.mir-lesson ol li { padding-left: .2em; }
+/* Room for list markers at every text size; lists inside tables and labs keep their own rules. */
+.mir-lesson ul:where(:not([class])) { padding-left: 1.2em; }

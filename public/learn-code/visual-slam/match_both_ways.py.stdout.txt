@@ -1,0 +1,7 @@
+list          kept   right among kept   right matches kept
+no test       1748             34.2%              100.0%
+ratio 0.8      588             86.4%               85.1%
+both ways      840             66.8%               94.0%
+both tests     550             90.4%               83.2%
+passes ratio 0.8 only: 38 matches, 29% right
+passes both ways only: 290 matches, 22% right

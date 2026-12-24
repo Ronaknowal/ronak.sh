@@ -1,0 +1,578 @@
+{
+ "simple": {
+  "note alone": [
+   100.0,
+   50.0,
+   50.4,
+   16.7
+  ],
+  "drawing alone": [
+   94.1,
+   24.5,
+   50.7,
+   48.6
+  ],
+  "better single input": [
+   100.0,
+   50.0,
+   50.7,
+   48.6
+  ],
+  "place read from the drawing": [
+   94.1,
+   93.8,
+   94.6,
+   null
+  ],
+  "table: whole note": [
+   73.1,
+   93.8,
+   72.0,
+   91.7
+  ],
+  "table: one word": [
+   96.3,
+   93.8,
+   94.6,
+   91.7
+  ],
+  "table: whole note, known and new": [
+   [
+    96.2,
+    50.0
+   ],
+   [
+    93.9,
+    50.0
+   ]
+  ],
+  "table: one word, known and new": [
+   [
+    96.2,
+    96.3
+   ],
+   [
+    93.9,
+    95.3
+   ]
+  ]
+ },
+ "runs": {
+  "one_stream 0.001 0": {
+   "by_kind": [
+    100.0,
+    100.0,
+    99.7,
+    58.9
+   ],
+   "flip_known_new": [
+    99.6,
+    99.8
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.001,
+    0.008,
+    0.015,
+    0.886
+   ],
+   "chosen": false,
+   "train": [
+    100.0,
+    100.0,
+    100.0,
+    63.9
+   ],
+   "validation": 89.2,
+   "weights": 27570,
+   "seconds": 162,
+   "steps": 1500
+  },
+  "one_stream 0.003 0": {
+   "by_kind": [
+    100.0,
+    99.9,
+    100.0,
+    59.7
+   ],
+   "flip_known_new": [
+    100.0,
+    100.0
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.004,
+    0.001,
+    0.908
+   ],
+   "chosen": true,
+   "train": [
+    100.0,
+    100.0,
+    100.0,
+    69.8
+   ],
+   "validation": 89.9,
+   "weights": 27570,
+   "seconds": 154,
+   "steps": 1500
+  },
+  "one_stream 0.003 1": {
+   "by_kind": [
+    100.0,
+    100.0,
+    99.9,
+    98.9
+   ],
+   "flip_known_new": [
+    99.9,
+    99.9
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.003,
+    0.002,
+    0.043
+   ],
+   "chosen": true,
+   "train": [
+    100.0,
+    100.0,
+    100.0,
+    99.9
+   ],
+   "validation": 99.6,
+   "weights": 27570,
+   "seconds": 180,
+   "steps": 1500
+  },
+  "late_all_rows 0.001 0": {
+   "by_kind": [
+    100.0,
+    100.0,
+    99.9,
+    56.4
+   ],
+   "flip_known_new": [
+    99.9,
+    99.8
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.004,
+    0.005,
+    0.913
+   ],
+   "chosen": true,
+   "train": [
+    100.0,
+    100.0,
+    100.0,
+    58.6
+   ],
+   "validation": 89.2,
+   "weights": 27634,
+   "seconds": 166,
+   "steps": 1500
+  },
+  "late_all_rows 0.001 1": {
+   "by_kind": [
+    100.0,
+    99.9,
+    100.0,
+    55.2
+   ],
+   "flip_known_new": [
+    100.0,
+    99.9
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.001,
+    0.008,
+    0.005,
+    0.916
+   ],
+   "chosen": true,
+   "train": [
+    100.0,
+    100.0,
+    100.0,
+    59.3
+   ],
+   "validation": 88.8,
+   "weights": 27634,
+   "seconds": 215,
+   "steps": 1500
+  },
+  "late_all_rows 0.003 0": {
+   "by_kind": [
+    100.0,
+    100.0,
+    100.0,
+    54.6
+   ],
+   "flip_known_new": [
+    100.0,
+    100.0
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.002,
+    0.0,
+    0.917
+   ],
+   "chosen": false,
+   "train": [
+    100.0,
+    100.0,
+    100.0,
+    61.3
+   ],
+   "validation": 88.9,
+   "weights": 27634,
+   "seconds": 147,
+   "steps": 1500
+  },
+  "late_one_vector 0.001 0": {
+   "by_kind": [
+    100.0,
+    100.0,
+    96.7,
+    55.9
+   ],
+   "flip_known_new": [
+    99.8,
+    93.7
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.004,
+    0.084,
+    0.924
+   ],
+   "chosen": true,
+   "train": [
+    100.0,
+    100.0,
+    100.0,
+    59.6
+   ],
+   "validation": 88.8,
+   "weights": 27634,
+   "seconds": 111,
+   "steps": 1500
+  },
+  "late_one_vector 0.001 1": {
+   "by_kind": [
+    100.0,
+    99.9,
+    99.9,
+    56.8
+   ],
+   "flip_known_new": [
+    99.9,
+    99.8
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.007,
+    0.005,
+    0.908
+   ],
+   "chosen": true,
+   "train": [
+    100.0,
+    100.0,
+    100.0,
+    59.8
+   ],
+   "validation": 89.2,
+   "weights": 27634,
+   "seconds": 136,
+   "steps": 1500
+  },
+  "late_one_vector 0.003 0": {
+   "by_kind": [
+    100.0,
+    99.8,
+    99.9,
+    55.2
+   ],
+   "flip_known_new": [
+    99.9,
+    99.8
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.004,
+    0.003,
+    0.92
+   ],
+   "chosen": false,
+   "train": [
+    100.0,
+    100.0,
+    100.0,
+    59.3
+   ],
+   "validation": 88.6,
+   "weights": 27634,
+   "seconds": 113,
+   "steps": 1500
+  },
+  "added 0.001 0": {
+   "by_kind": [
+    100.0,
+    99.9,
+    51.3,
+    54.3
+   ],
+   "flip_known_new": [
+    50.5,
+    52.2
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.008,
+    0.697,
+    0.951
+   ],
+   "chosen": false,
+   "train": [
+    100.0,
+    100.0,
+    56.0,
+    58.9
+   ],
+   "validation": 76.0,
+   "weights": 27522,
+   "seconds": 155,
+   "steps": 1500
+  },
+  "added 0.003 0": {
+   "by_kind": [
+    100.0,
+    100.0,
+    52.1,
+    54.7
+   ],
+   "flip_known_new": [
+    51.5,
+    52.7
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.003,
+    0.695,
+    0.946
+   ],
+   "chosen": true,
+   "train": [
+    100.0,
+    100.0,
+    56.2,
+    61.4
+   ],
+   "validation": 76.6,
+   "weights": 27522,
+   "seconds": 231,
+   "steps": 1500
+  },
+  "added 0.003 1": {
+   "by_kind": [
+    100.0,
+    99.8,
+    51.0,
+    54.9
+   ],
+   "flip_known_new": [
+    49.8,
+    52.3
+   ],
+   "same_known_new": [
+    100.0,
+    100.0
+   ],
+   "loss": [
+    0.0,
+    0.009,
+    0.697,
+    0.936
+   ],
+   "chosen": true,
+   "train": [
+    100.0,
+    100.0,
+    54.4,
+    63.8
+   ],
+   "validation": 76.7,
+   "weights": 27522,
+   "seconds": 207,
+   "steps": 1500
+  }
+ },
+ "chosen": {
+  "one_stream": 0.003,
+  "late_all_rows": 0.001,
+  "late_one_vector": 0.001,
+  "added": 0.003
+ },
+ "differences": {
+  "late_all_rows - late_one_vector, Same": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "late_all_rows - late_one_vector, Add up": [
+   0.0,
+   -0.1,
+   0.1,
+   0.0,
+   0.0
+  ],
+  "late_all_rows - late_one_vector, Flip": [
+   1.6,
+   0.9,
+   2.3,
+   3.1,
+   0.1
+  ],
+  "late_all_rows - late_one_vector, Look up": [
+   -0.5,
+   -1.8,
+   0.7,
+   0.5,
+   -1.6
+  ],
+  "one_stream - late_all_rows, Same": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "one_stream - late_all_rows, Add up": [
+   -0.0,
+   -0.2,
+   0.1,
+   -0.1,
+   0.0
+  ],
+  "one_stream - late_all_rows, Flip": [
+   0.0,
+   -0.0,
+   0.1,
+   0.1,
+   -0.0
+  ],
+  "one_stream - late_all_rows, Look up": [
+   23.5,
+   20.5,
+   26.5,
+   3.3,
+   43.7
+  ],
+  "one_stream - late_one_vector, Same": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "one_stream - late_one_vector, Add up": [
+   0.0,
+   -0.1,
+   0.1,
+   -0.0,
+   0.0
+  ],
+  "one_stream - late_one_vector, Flip": [
+   1.7,
+   1.0,
+   2.4,
+   3.3,
+   0.0
+  ],
+  "one_stream - late_one_vector, Look up": [
+   22.9,
+   20.1,
+   25.8,
+   3.8,
+   42.1
+  ],
+  "one_stream - added, Same": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "one_stream - added, Add up": [
+   0.1,
+   -0.0,
+   0.2,
+   -0.0,
+   0.2
+  ],
+  "one_stream - added, Flip": [
+   48.4,
+   46.3,
+   50.5,
+   47.9,
+   48.9
+  ],
+  "one_stream - added, Look up": [
+   24.5,
+   21.4,
+   27.6,
+   5.0,
+   44.0
+  ]
+ }
+}

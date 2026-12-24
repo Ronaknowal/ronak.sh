@@ -1,0 +1,9 @@
+room corner, 90 degrees                 angle     largest bend of a wall
+  correct depth and f                  90.0 deg      0.000 m
+  every depth doubled                  90.0 deg      0.000 m
+  f taken as 1200 instead of 800       67.4 deg      0.000 m
+  1 m added to every depth            104.0 deg      0.021 m
+  0.1 per metre added to 1/Z          112.6 deg      0.000 m
+
+Motorcycle, depths averaged over 5 x 5 pixels: AbsRel 0.0049
+  8255 of 343274 points (2.4%) lie more than 10 cm from every measured depth within 3 px

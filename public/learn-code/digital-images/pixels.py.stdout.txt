@@ -1,0 +1,21 @@
+shape (H, W, C): (400, 600, 3)  type: uint8  smallest and largest code: 0 255
+one pixel, row 100, column 174: [233 208 183]  its green code: 208
+red channel, rows 100-103, columns 170-175:
+[[174 173 153 214 233 245]
+ [173 173 147 216 236 247]
+ [174 174 144 220 236 248]
+ [176 175 144 222 239 245]]
+
+The same photograph in four places
+Pillow size           (600, 400)         width first
+NumPy shape           (400, 600, 3)    height first
+OpenCV shape          (400, 600, 3)    the pixel above is [183 208 233] = blue, green, red
+PyTorch batch         (1, 3, 400, 600) image, channel, height, width
+
+Swapping the axes: I[row, column] against I[x, y] at x = 280, y = 140
+I[140, 280] = [228 146  56] coffee      I[280, 140] = [143  27   8] saucer, and no error
+
+Storing the same light with fewer codes (red channel, one pixel of the coffee)
+8 bits: 256 codes, stored as 228, shown as 228.0
+4 bits:  16 codes, stored as  13, shown as 221.0
+2 bits:   4 codes, stored as   3, shown as 255.0

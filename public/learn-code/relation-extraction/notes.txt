@@ -1,0 +1,251 @@
+# Invented notes with every relation marked, written for this lesson by a language model. City names are real, everything said about them is not.
+# text: the first sentence. more: a second sentence, with its own names. names: name = type.
+# facts: relation (first, second), first sentence, then after // the second. A fact never needs both sentences.
+# tree: word/head/relation in the style of Universal Dependencies, first sentence, names joined to one word, no punctuation. Head 0 is ROOT.
+# second reading: word number/other head/label, where a place phrase can also belong to the noun before it. The tree as drawn is the main one.
+# wrong tree: the same sentence with one word joined to the wrong verb, made by hand. It is never used for scoring.
+# Text, names, trees and first marks come from one language model. A second one marked relations and open facts from the sentences alone; the differences
+# were settled by the rules in data-provenance.md. No person marked anything.
+# open: one fact on each line, its accepted forms separated by " = ". D notes are for writing rules, N notes for scoring.
+== D1
+text: Ella Thorn opened Mallow Inn in Trier.
+names: Ella Thorn = person; Mallow Inn = company; Trier = city
+facts: founded (Ella Thorn, Mallow Inn)
+tree: Ella_Thorn/2/nsubj opened/0/root Mallow_Inn/2/obj in/5/case Trier/2/obl
+open: Ella_Thorn|opened|Mallow_Inn = Mallow_Inn|was opened by|Ella_Thorn
+open: Ella_Thorn|opened Mallow_Inn in|Trier = Ella_Thorn|opened in|Trier
+== D2
+text: Birch Taxi was sold to Crane Taxi by Ralf Oster.
+names: Birch Taxi = company; Crane Taxi = company; Ralf Oster = person
+facts: acquired (Crane Taxi, Birch Taxi)
+tree: Birch_Taxi/3/nsubj:pass was/3/aux:pass sold/0/root to/5/case Crane_Taxi/3/obl by/7/case Ralf_Oster/3/obl:agent
+open: Birch_Taxi|was sold to|Crane_Taxi
+open: Birch_Taxi|was sold by|Ralf_Oster = Ralf_Oster|sold|Birch_Taxi
+== D3
+text: Juno Falck, who does not live in Aalborg, works for Gull Cement.
+names: Juno Falck = person; Aalborg = city; Gull Cement = company
+facts: works_for (Juno Falck, Gull Cement)
+tree: Juno_Falck/8/nsubj who/5/nsubj does/5/aux not/5/advmod live/1/acl:relcl in/7/case Aalborg/5/obl works/0/root for/10/case Gull_Cement/8/obl
+open: Juno_Falck|works for|Gull_Cement
+open: Juno_Falck|does not live in|Aalborg
+== D4
+text: Tilde Moor and Bo Carr moved to Bremen.
+names: Tilde Moor = person; Bo Carr = person; Bremen = city
+facts: lives_in (Tilde Moor, Bremen); lives_in (Bo Carr, Bremen)
+tree: Tilde_Moor/4/nsubj and/3/cc Bo_Carr/1/conj moved/0/root to/6/case Bremen/4/obl
+open: Tilde_Moor|moved to|Bremen = Tilde_Moor and Bo_Carr|moved to|Bremen
+open: Bo_Carr|moved to|Bremen = Tilde_Moor and Bo_Carr|moved to|Bremen
+== D5
+text: Swift Copper wants to open an office in Vigo.
+names: Swift Copper = company; Vigo = city
+facts:
+tree: Swift_Copper/2/nsubj wants/0/root to/4/mark open/2/xcomp an/6/det office/4/obj in/8/case Vigo/4/obl
+open: Swift_Copper|wants to open|an office
+open: Swift_Copper|wants to open an office in|Vigo = Swift_Copper|wants to open in|Vigo
+== D6
+text: Otto Brill, a former driver of Elm Coaches, made a deal with Yara Finn.
+names: Otto Brill = person; Elm Coaches = company; Yara Finn = person
+facts: left (Otto Brill, Elm Coaches)
+tree: Otto_Brill/7/nsubj a/4/det former/4/amod driver/1/appos of/6/case Elm_Coaches/4/nmod made/0/root a/9/det deal/7/obj with/11/case Yara_Finn/7/obl
+open: Otto_Brill|made a deal with|Yara_Finn
+open: Otto_Brill|is a former driver of|Elm_Coaches = Otto_Brill|a former driver of|Elm_Coaches = Otto_Brill|former driver of|Elm_Coaches
+open: Otto_Brill|made|a deal
+== N01
+text: Ida Renn founded Tallow Works with Oskar Lind in 2012.
+names: Ida Renn = person; Tallow Works = company; Oskar Lind = person
+facts: founded (Ida Renn, Tallow Works); founded (Oskar Lind, Tallow Works)
+tree: Ida_Renn/2/nsubj founded/0/root Tallow_Works/2/obj with/5/case Oskar_Lind/2/obl in/7/case 2012/2/obl
+open: Ida_Renn|founded|Tallow_Works = Tallow_Works|was founded by|Ida_Renn
+open: Oskar_Lind|founded|Tallow_Works = Tallow_Works|was founded by|Oskar_Lind
+open: Ida_Renn|founded Tallow_Works with|Oskar_Lind = Ida_Renn|founded with|Oskar_Lind
+open: Ida_Renn|founded Tallow_Works in|2012 = Ida_Renn|founded in|2012 = Tallow_Works|was founded in|2012 = Oskar_Lind|founded Tallow_Works in|2012
+== N02
+text: Hana Kobb, who was born in Ghent, now lives in Tartu.
+more: Quill Bank hired Hana Kobb in May.
+names: Hana Kobb = person; Ghent = city; Tartu = city // Quill Bank = company; Hana Kobb = person
+facts: born_in (Hana Kobb, Ghent); lives_in (Hana Kobb, Tartu) // works_for (Hana Kobb, Quill Bank)
+tree: Hana_Kobb/8/nsubj who/4/nsubj:pass was/4/aux:pass born/1/acl:relcl in/6/case Ghent/4/obl now/8/advmod lives/0/root in/10/case Tartu/8/obl
+open: Hana_Kobb|was born in|Ghent = Hana_Kobb|born in|Ghent
+open: Hana_Kobb|now lives in|Tartu = Hana_Kobb|lives in|Tartu
+== N03
+text: Marrow Foods bought Pell Dairy from Jonna Vass.
+more: Jonna Vass started Pell Dairy in Esbjerg.
+names: Marrow Foods = company; Pell Dairy = company; Jonna Vass = person // Jonna Vass = person; Pell Dairy = company; Esbjerg = city
+facts: acquired (Marrow Foods, Pell Dairy) // founded (Jonna Vass, Pell Dairy)
+tree: Marrow_Foods/2/nsubj bought/0/root Pell_Dairy/2/obj from/5/case Jonna_Vass/2/obl
+open: Marrow_Foods|bought|Pell_Dairy = Pell_Dairy|was bought by|Marrow_Foods
+open: Marrow_Foods|bought Pell_Dairy from|Jonna_Vass = Marrow_Foods|bought from|Jonna_Vass = Pell_Dairy|was bought from|Jonna_Vass
+== N04
+text: Gorse Steel was not bought by Linnet Group, which is based in Aarhus.
+names: Gorse Steel = company; Linnet Group = company; Aarhus = city
+facts: based_in (Linnet Group, Aarhus)
+tree: Gorse_Steel/4/nsubj:pass was/4/aux:pass not/4/advmod bought/0/root by/6/case Linnet_Group/4/obl:agent which/9/nsubj:pass is/9/aux:pass based/6/acl:relcl in/11/case Aarhus/9/obl
+open: Gorse_Steel|was not bought by|Linnet_Group = Linnet_Group|did not buy|Gorse_Steel
+open: Linnet_Group|is based in|Aarhus = Linnet_Group|based in|Aarhus
+== N05
+text: Pavo Stern resigned from Dunmore Press and joined Heron Media in Cork.
+more: Heron Media has its headquarters in Galway.
+names: Pavo Stern = person; Dunmore Press = company; Heron Media = company; Cork = city // Heron Media = company; Galway = city
+facts: left (Pavo Stern, Dunmore Press); works_for (Pavo Stern, Heron Media) // based_in (Heron Media, Galway)
+tree: Pavo_Stern/2/nsubj resigned/0/root from/4/case Dunmore_Press/2/obl and/6/cc joined/2/conj Heron_Media/6/obj in/9/case Cork/6/obl
+second reading: 9/7/nmod
+open: Pavo_Stern|resigned from|Dunmore_Press
+open: Pavo_Stern|joined|Heron_Media = Heron_Media|was joined by|Pavo_Stern
+open: Pavo_Stern|joined Heron_Media in|Cork = Pavo_Stern|joined in|Cork
+== N06
+text: The head office of Vetch Motors is in Graz, and a workshop stands in Linz.
+names: Vetch Motors = company; Graz = city; Linz = city
+facts: based_in (Vetch Motors, Graz)
+tree: The/3/det head/3/compound office/8/nsubj of/5/case Vetch_Motors/3/nmod is/8/cop in/8/case Graz/0/root and/12/cc a/11/det workshop/12/nsubj stands/8/conj in/14/case Linz/12/obl
+open: The head office of Vetch_Motors|is in|Graz = Vetch_Motors|head office is in|Graz
+open: a workshop|stands in|Linz
+== N07
+text: Runa Falk, the founder of Osprey Glass, lives in Bergen.
+names: Runa Falk = person; Osprey Glass = company; Bergen = city
+facts: founded (Runa Falk, Osprey Glass); lives_in (Runa Falk, Bergen)
+tree: Runa_Falk/6/nsubj the/3/det founder/1/appos of/5/case Osprey_Glass/3/nmod lives/0/root in/8/case Bergen/6/obl
+open: Runa_Falk|lives in|Bergen
+open: Runa_Falk|is the founder of|Osprey_Glass = Runa_Falk|the founder of|Osprey_Glass = Runa_Falk|founder of|Osprey_Glass = Runa_Falk|is|the founder of Osprey_Glass
+== N08
+text: Imke Rohde turned down a job at Kestrel Bank and moved to Nantes.
+names: Imke Rohde = person; Kestrel Bank = company; Nantes = city
+facts: lives_in (Imke Rohde, Nantes)
+tree: Imke_Rohde/2/nsubj turned/0/root down/2/compound:prt a/5/det job/2/obj at/7/case Kestrel_Bank/5/nmod and/9/cc moved/2/conj to/11/case Nantes/9/obl
+open: Imke_Rohde|turned down|a job at Kestrel_Bank = Imke_Rohde|turned down|a job = Imke_Rohde|turned down a job at|Kestrel_Bank = a job at Kestrel_Bank|was turned down by|Imke_Rohde
+open: Imke_Rohde|moved to|Nantes
+== N09
+text: Sorrel Labs, a firm from Lyon, sued Basalt Energy over a patent.
+more: Basalt Energy has its head office in Dijon.
+names: Sorrel Labs = company; Lyon = city; Basalt Energy = company // Basalt Energy = company; Dijon = city
+facts: // based_in (Basalt Energy, Dijon)
+tree: Sorrel_Labs/6/nsubj a/3/det firm/1/appos from/5/case Lyon/3/nmod sued/0/root Basalt_Energy/6/obj over/10/case a/10/det patent/6/obl
+open: Sorrel_Labs|sued|Basalt_Energy = Basalt_Energy|was sued by|Sorrel_Labs
+open: Sorrel_Labs|sued Basalt_Energy over|a patent = Sorrel_Labs|sued over|a patent = Basalt_Energy|was sued over|a patent
+open: Sorrel_Labs|is a firm from|Lyon = Sorrel_Labs|a firm from|Lyon = Sorrel_Labs|firm from|Lyon = Sorrel_Labs|is from|Lyon = Sorrel_Labs|is|a firm from Lyon = Sorrel_Labs|is|a firm
+== N10
+text: Tove Brandt was born in Turku but grew up in Malmo.
+more: Tove Brandt is an accountant at Finch Bank.
+names: Tove Brandt = person; Turku = city; Malmo = city // Tove Brandt = person; Finch Bank = company
+facts: born_in (Tove Brandt, Turku) // works_for (Tove Brandt, Finch Bank)
+tree: Tove_Brandt/3/nsubj:pass was/3/aux:pass born/0/root in/5/case Turku/3/obl but/7/cc grew/3/conj up/7/compound:prt in/10/case Malmo/7/obl
+open: Tove_Brandt|was born in|Turku = Tove_Brandt|born in|Turku
+open: Tove_Brandt|grew up in|Malmo
+== N11
+text: Cobalt Foods has taken over Juniper Tea, which Arvid Moen started in 1999.
+names: Cobalt Foods = company; Juniper Tea = company; Arvid Moen = person
+facts: acquired (Cobalt Foods, Juniper Tea); founded (Arvid Moen, Juniper Tea)
+tree: Cobalt_Foods/3/nsubj has/3/aux taken/0/root over/3/compound:prt Juniper_Tea/3/obj which/8/obj Arvid_Moen/8/nsubj started/5/acl:relcl in/10/case 1999/8/obl
+open: Cobalt_Foods|has taken over|Juniper_Tea = Cobalt_Foods|taken over|Juniper_Tea = Juniper_Tea|has been taken over by|Cobalt_Foods
+open: Arvid_Moen|started|Juniper_Tea = Juniper_Tea|was started by|Arvid_Moen
+open: Arvid_Moen|started Juniper_Tea in|1999 = Arvid_Moen|started in|1999 = Juniper_Tea|was started in|1999
+== N12
+text: Elin Sund and Jarek Holm work for Tern Bank in Oslo.
+names: Elin Sund = person; Jarek Holm = person; Tern Bank = company; Oslo = city
+facts: works_for (Elin Sund, Tern Bank); works_for (Jarek Holm, Tern Bank)
+tree: Elin_Sund/4/nsubj and/3/cc Jarek_Holm/1/conj work/0/root for/6/case Tern_Bank/4/obl in/8/case Oslo/4/obl
+second reading: 8/6/nmod
+open: Elin_Sund|work for|Tern_Bank = Elin_Sund and Jarek_Holm|work for|Tern_Bank
+open: Jarek_Holm|work for|Tern_Bank = Elin_Sund and Jarek_Holm|work for|Tern_Bank
+open: Elin_Sund|work in|Oslo = Elin_Sund|work for Tern_Bank in|Oslo = Elin_Sund and Jarek_Holm|work in|Oslo = Elin_Sund and Jarek_Holm|work for Tern_Bank in|Oslo
+open: Jarek_Holm|work in|Oslo = Jarek_Holm|work for Tern_Bank in|Oslo = Elin_Sund and Jarek_Holm|work in|Oslo = Elin_Sund and Jarek_Holm|work for Tern_Bank in|Oslo
+== N13
+text: Larch Motors, once run from Basel, moved its head office to Ulm.
+names: Larch Motors = company; Basel = city; Ulm = city
+facts: based_in (Larch Motors, Ulm)
+tree: Larch_Motors/6/nsubj once/3/advmod run/1/acl from/5/case Basel/3/obl moved/0/root its/9/nmod:poss head/9/compound office/6/obj to/11/case Ulm/6/obl
+open: Larch_Motors|moved|its head office
+open: Larch_Motors|moved its head office to|Ulm = Larch_Motors|moved head office to|Ulm
+open: Larch_Motors|was once run from|Basel = Larch_Motors|once run from|Basel = Larch_Motors|run from|Basel
+== N14
+text: Mirel Toth quit Amber Rail after a dispute with Signe Dahl.
+more: Signe Dahl has lived in Narvik since 2003.
+names: Mirel Toth = person; Amber Rail = company; Signe Dahl = person // Signe Dahl = person; Narvik = city
+facts: left (Mirel Toth, Amber Rail) // lives_in (Signe Dahl, Narvik)
+tree: Mirel_Toth/2/nsubj quit/0/root Amber_Rail/2/obj after/6/case a/6/det dispute/2/obl with/8/case Signe_Dahl/6/nmod
+open: Mirel_Toth|quit|Amber_Rail
+open: Mirel_Toth|quit after|a dispute with Signe_Dahl = Mirel_Toth|quit after|a dispute = Mirel_Toth|quit Amber_Rail after|a dispute with Signe_Dahl = Mirel_Toth|quit Amber_Rail after|a dispute = Mirel_Toth|quit Amber_Rail after a dispute with|Signe_Dahl = Mirel_Toth|quit after a dispute with|Signe_Dahl
+== N15
+text: Rowan Hardware opened a shop in Leeds, where Petra Nilsen lives.
+names: Rowan Hardware = company; Leeds = city; Petra Nilsen = person
+facts: lives_in (Petra Nilsen, Leeds)
+tree: Rowan_Hardware/2/nsubj opened/0/root a/4/det shop/2/obj in/6/case Leeds/2/obl where/9/advmod Petra_Nilsen/9/nsubj lives/6/acl:relcl
+second reading: 6/4/nmod
+open: Rowan_Hardware|opened|a shop = Rowan_Hardware|opened|a shop in Leeds = a shop|was opened by|Rowan_Hardware = a shop in Leeds|was opened by|Rowan_Hardware
+open: Rowan_Hardware|opened a shop in|Leeds = Rowan_Hardware|opened in|Leeds = a shop|was opened in|Leeds
+open: Petra_Nilsen|lives in|Leeds
+== N16
+text: Fenwick Oil plans to buy Cutter Gas, a supplier in Bilbao.
+more: Bruno Hals founded Cutter Gas.
+names: Fenwick Oil = company; Cutter Gas = company; Bilbao = city // Bruno Hals = person; Cutter Gas = company
+facts: // founded (Bruno Hals, Cutter Gas)
+tree: Fenwick_Oil/2/nsubj plans/0/root to/4/mark buy/2/xcomp Cutter_Gas/4/obj a/7/det supplier/5/appos in/9/case Bilbao/7/nmod
+open: Fenwick_Oil|plans to buy|Cutter_Gas
+open: Cutter_Gas|is a supplier in|Bilbao = Cutter_Gas|a supplier in|Bilbao = Cutter_Gas|supplier in|Bilbao = Cutter_Gas|is|a supplier in Bilbao = Cutter_Gas|is|a supplier
+== N17
+text: Nadja Orlo held a lecture at Mistral Sound about bats.
+more: Nadja Orlo lives in Ghent.
+names: Nadja Orlo = person; Mistral Sound = company // Nadja Orlo = person; Ghent = city
+facts: // lives_in (Nadja Orlo, Ghent)
+tree: Nadja_Orlo/2/nsubj held/0/root a/4/det lecture/2/obj at/6/case Mistral_Sound/2/obl about/8/case bats/4/nmod
+second reading: 6/4/nmod
+open: Nadja_Orlo|held|a lecture about bats = Nadja_Orlo|held|a lecture = Nadja_Orlo|held a lecture about|bats = Nadja_Orlo|held a lecture at Mistral_Sound about|bats
+open: Nadja_Orlo|held a lecture at|Mistral_Sound = a lecture|was held at|Mistral_Sound = Nadja_Orlo|held at|Mistral_Sound
+== N18
+text: Fired by Plover Books, Emre Walden started Cinder Books in Izmir.
+names: Plover Books = company; Emre Walden = person; Cinder Books = company; Izmir = city
+facts: left (Emre Walden, Plover Books); founded (Emre Walden, Cinder Books)
+tree: Fired/5/advcl by/3/case Plover_Books/1/obl:agent Emre_Walden/5/nsubj started/0/root Cinder_Books/5/obj in/8/case Izmir/5/obl
+second reading: 8/6/nmod
+open: Emre_Walden|started|Cinder_Books = Cinder_Books|was started by|Emre_Walden
+open: Emre_Walden|started Cinder_Books in|Izmir = Emre_Walden|started in|Izmir = Cinder_Books|was started in|Izmir
+open: Emre_Walden|was fired by|Plover_Books = Emre_Walden|fired by|Plover_Books = Plover_Books|fired|Emre_Walden
+== N19
+text: Anders Krog, a native of Gdansk, sold a boat to Zephyr Cable.
+names: Anders Krog = person; Gdansk = city; Zephyr Cable = company
+facts: born_in (Anders Krog, Gdansk)
+tree: Anders_Krog/6/nsubj a/3/det native/1/appos of/5/case Gdansk/3/nmod sold/0/root a/8/det boat/6/obj to/10/case Zephyr_Cable/6/obl
+open: Anders_Krog|sold|a boat = a boat|was sold by|Anders_Krog
+open: Anders_Krog|sold a boat to|Zephyr_Cable = Anders_Krog|sold to|Zephyr_Cable = a boat|was sold to|Zephyr_Cable
+open: Anders_Krog|is a native of|Gdansk = Anders_Krog|a native of|Gdansk = Anders_Krog|native of|Gdansk = Anders_Krog|is|a native of Gdansk
+== N20
+text: Ostler Paper was acquired by Meridian Ink, Vera Quist said.
+more: Vera Quist left Meridian Ink last week.
+names: Ostler Paper = company; Meridian Ink = company; Vera Quist = person // Vera Quist = person; Meridian Ink = company
+facts: acquired (Meridian Ink, Ostler Paper) // left (Vera Quist, Meridian Ink)
+tree: Ostler_Paper/3/nsubj:pass was/3/aux:pass acquired/7/ccomp by/5/case Meridian_Ink/3/obl:agent Vera_Quist/7/nsubj said/0/root
+open: Ostler_Paper|was acquired by|Meridian_Ink = Ostler_Paper|acquired by|Meridian_Ink = Meridian_Ink|acquired|Ostler_Paper
+== N21
+text: Kasimir Bloom lives in Porto and works in Braga for Alder Phones.
+names: Kasimir Bloom = person; Porto = city; Braga = city; Alder Phones = company
+facts: lives_in (Kasimir Bloom, Porto); works_for (Kasimir Bloom, Alder Phones)
+tree: Kasimir_Bloom/2/nsubj lives/0/root in/4/case Porto/2/obl and/6/cc works/2/conj in/8/case Braga/6/obl for/10/case Alder_Phones/6/obl
+wrong tree: Kasimir_Bloom/2/nsubj lives/0/root in/4/case Porto/2/obl and/6/cc works/2/conj in/8/case Braga/2/obl for/10/case Alder_Phones/6/obl
+open: Kasimir_Bloom|lives in|Porto
+open: Kasimir_Bloom|works in|Braga
+open: Kasimir_Bloom|works for|Alder_Phones = Kasimir_Bloom|works in Braga for|Alder_Phones
+== N22
+text: Neither Thistle Air nor Dune Air is based in Faro.
+more: Thistle Air bought Dune Air in 2020.
+names: Thistle Air = company; Dune Air = company; Faro = city // Thistle Air = company; Dune Air = company
+facts: // acquired (Thistle Air, Dune Air)
+tree: Neither/2/cc:preconj Thistle_Air/6/nsubj:pass nor/4/cc Dune_Air/2/conj is/6/aux:pass based/0/root in/8/case Faro/6/obl
+open: Thistle_Air|is not based in|Faro = Thistle_Air|not based in|Faro = Neither Thistle_Air nor Dune_Air|is based in|Faro
+open: Dune_Air|is not based in|Faro = Dune_Air|not based in|Faro = Neither Thistle_Air nor Dune_Air|is based in|Faro
+== N23
+text: Lotte Bering joined Wharf Records, left after a week and returned to Kiel.
+more: Wharf Records was founded by Odile Kern.
+names: Lotte Bering = person; Wharf Records = company; Kiel = city // Wharf Records = company; Odile Kern = person
+facts: left (Lotte Bering, Wharf Records) // founded (Odile Kern, Wharf Records)
+tree: Lotte_Bering/2/nsubj joined/0/root Wharf_Records/2/obj left/2/conj after/7/case a/7/det week/4/obl and/9/cc returned/2/conj to/11/case Kiel/9/obl
+open: Lotte_Bering|joined|Wharf_Records = Wharf_Records|was joined by|Lotte_Bering
+open: Lotte_Bering|left|Wharf_Records = Wharf_Records|was left by|Lotte_Bering
+open: Lotte_Bering|left after|a week = Lotte_Bering|left Wharf_Records after|a week
+open: Lotte_Bering|returned to|Kiel
+== N24
+text: Brio Stoves hired Milo Arden, whose sister Dora Arden owns Flint Stoves.
+names: Brio Stoves = company; Milo Arden = person; Dora Arden = person; Flint Stoves = company
+facts: works_for (Milo Arden, Brio Stoves)
+tree: Brio_Stoves/2/nsubj hired/0/root Milo_Arden/2/obj whose/5/nmod:poss sister/7/nsubj Dora_Arden/5/appos owns/3/acl:relcl Flint_Stoves/7/obj
+open: Brio_Stoves|hired|Milo_Arden = Milo_Arden|was hired by|Brio_Stoves
+open: Dora_Arden|owns|Flint_Stoves = Flint_Stoves|is owned by|Dora_Arden = whose sister Dora_Arden|owns|Flint_Stoves = sister Dora_Arden|owns|Flint_Stoves
+open: Dora_Arden|is the sister of|Milo_Arden = Dora_Arden|is sister of|Milo_Arden = Dora_Arden|sister of|Milo_Arden = Milo_Arden|sister is|Dora_Arden

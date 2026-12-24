@@ -1,0 +1,103 @@
+
+closest valid (1 mask)
+                                     china plain china striped  coffee plaincoffee striped    foam plain  foam striped   plate plain plate striped   spoon plain spoon striped
+clicks                                       262           273           178           175            88            77           130           150            92            81
+perfect outline, one pick                  1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000         1.000
+grown region (tuned for closest)           0.829         0.789         0.956         0.923         0.905         0.892         0.887         0.864         0.759         0.665
+grown region (tuned for wanted)            0.829         0.789         0.956         0.923         0.905         0.892         0.887         0.864         0.759         0.665
+blind disc                                 0.383         0.379         0.530         0.518         0.627         0.639         0.453         0.474         0.106         0.107
+perfect outline, our grid                  0.984         0.984         0.983         0.984         0.983         0.985         0.989         0.989         0.872         0.883
+one-1                                      0.927         0.911         0.849         0.854         0.797         0.788         0.973         0.950         0.897         0.861
+one-2                                      0.933         0.928         0.853         0.851         0.795         0.784         0.973         0.956         0.913         0.878
+one-3                                      0.927         0.930         0.857         0.851         0.817         0.828         0.975         0.968         0.910         0.880
+three-1                                    0.953         0.932         0.960         0.953         0.945         0.938         0.976         0.971         0.895         0.867
+three-1 fixed output                       0.953         0.934         0.963         0.955         0.959         0.955         0.976         0.971         0.902         0.873
+three-2                                    0.953         0.950         0.967         0.952         0.950         0.928         0.978         0.974         0.921         0.883
+three-2 fixed output                       0.953         0.950         0.967         0.955         0.966         0.956         0.978         0.974         0.920         0.879
+three-3                                    0.951         0.948         0.963         0.955         0.941         0.940         0.978         0.973         0.900         0.881
+three-3 fixed output                       0.952         0.948         0.965         0.955         0.961         0.953         0.979         0.973         0.902         0.882
+
+wanted, equal wishes (1 mask)
+                                     china plain china striped  coffee plaincoffee striped    foam plain  foam striped   plate plain plate striped   spoon plain spoon striped
+clicks                                       262           273           178           175            88            77           130           150            92            81
+perfect outline, one pick                  1.000         1.000         0.751         0.755         0.594         0.590         1.000         1.000         1.000         1.000
+grown region (tuned for closest)           0.829         0.789         0.726         0.714         0.450         0.446         0.887         0.864         0.759         0.665
+grown region (tuned for wanted)            0.829         0.789         0.726         0.714         0.450         0.446         0.887         0.864         0.759         0.665
+blind disc                                 0.383         0.379         0.444         0.437         0.386         0.389         0.453         0.474         0.106         0.107
+perfect outline, our grid                  0.984         0.984         0.740         0.745         0.588         0.584         0.989         0.989         0.872         0.883
+one-1                                      0.927         0.911         0.705         0.711         0.518         0.511         0.973         0.950         0.897         0.861
+one-2                                      0.933         0.928         0.703         0.707         0.519         0.507         0.973         0.956         0.913         0.878
+one-3                                      0.927         0.930         0.711         0.716         0.528         0.526         0.975         0.968         0.910         0.880
+three-1                                    0.953         0.932         0.734         0.739         0.539         0.536         0.976         0.971         0.895         0.867
+three-1 fixed output                       0.953         0.934         0.736         0.739         0.539         0.539         0.976         0.971         0.902         0.873
+three-2                                    0.953         0.950         0.738         0.736         0.540         0.538         0.978         0.974         0.921         0.883
+three-2 fixed output                       0.953         0.950         0.739         0.738         0.541         0.537         0.978         0.974         0.920         0.879
+three-3                                    0.951         0.948         0.736         0.739         0.540         0.537         0.978         0.973         0.900         0.881
+three-3 fixed output                       0.952         0.948         0.737         0.739         0.541         0.538         0.979         0.973         0.902         0.882
+
+wanted, 70% whole (1 mask)
+                                     china plain china striped  coffee plaincoffee striped    foam plain  foam striped   plate plain plate striped   spoon plain spoon striped
+clicks                                       262           273           178           175            88            77           130           150            92            81
+perfect outline, one pick                  1.000         1.000         0.651         0.657         0.584         0.582         1.000         1.000         1.000         1.000
+grown region (tuned for closest)           0.829         0.789         0.653         0.644         0.283         0.277         0.887         0.864         0.759         0.665
+grown region (tuned for wanted)            0.829         0.789         0.653         0.644         0.283         0.277         0.887         0.864         0.759         0.665
+blind disc                                 0.383         0.379         0.479         0.469         0.533         0.539         0.453         0.474         0.106         0.107
+perfect outline, our grid                  0.984         0.984         0.642         0.649         0.577         0.576         0.989         0.989         0.872         0.883
+one-1                                      0.927         0.911         0.690         0.707         0.507         0.498         0.973         0.950         0.897         0.861
+one-2                                      0.933         0.928         0.683         0.688         0.501         0.484         0.973         0.956         0.913         0.878
+one-3                                      0.927         0.930         0.695         0.705         0.513         0.518         0.975         0.968         0.910         0.880
+three-1                                    0.953         0.932         0.819         0.821         0.755         0.740         0.976         0.971         0.895         0.867
+three-1 fixed output                       0.953         0.934         0.827         0.825         0.788         0.787         0.976         0.971         0.902         0.873
+three-2                                    0.953         0.950         0.827         0.816         0.751         0.709         0.978         0.974         0.921         0.883
+three-2 fixed output                       0.953         0.950         0.830         0.824         0.794         0.786         0.978         0.974         0.920         0.879
+three-3                                    0.951         0.948         0.824         0.825         0.736         0.748         0.978         0.973         0.900         0.881
+three-3 fixed output                       0.952         0.948         0.828         0.825         0.791         0.785         0.979         0.973         0.902         0.882
+
+best of three, equal wishes (3 masks)
+                                     china plain china striped  coffee plaincoffee striped    foam plain  foam striped   plate plain plate striped   spoon plain spoon striped
+clicks                                       262           273           178           175            88            77           130           150            92            81
+three grown regions                        0.960         0.850         0.787         0.765         0.537         0.540         0.989         0.904         0.885         0.807
+three blind discs                          0.409         0.406         0.493         0.480         0.545         0.546         0.489         0.506         0.184         0.198
+one-1 cut three times                      0.954         0.946         0.896         0.885         0.750         0.742         0.977         0.967         0.916         0.881
+one-2 cut three times                      0.958         0.948         0.896         0.885         0.748         0.743         0.979         0.970         0.929         0.896
+one-3 cut three times                      0.950         0.945         0.895         0.889         0.788         0.790         0.976         0.971         0.927         0.897
+three-1                                    0.957         0.945         0.919         0.908         0.799         0.800         0.976         0.971         0.913         0.883
+three-1 fixed output                       0.957         0.945         0.919         0.908         0.799         0.800         0.976         0.971         0.913         0.883
+three-2                                    0.961         0.951         0.925         0.907         0.805         0.801         0.978         0.974         0.931         0.893
+three-2 fixed output                       0.961         0.951         0.925         0.907         0.805         0.801         0.978         0.974         0.931         0.893
+three-3                                    0.955         0.949         0.928         0.919         0.843         0.825         0.980         0.974         0.924         0.891
+three-3 fixed output                       0.955         0.949         0.928         0.919         0.843         0.825         0.980         0.974         0.924         0.891
+
+best of three, 70% whole (3 masks)
+                                     china plain china striped  coffee plaincoffee striped    foam plain  foam striped   plate plain plate striped   spoon plain spoon striped
+clicks                                       262           273           178           175            88            77           130           150            92            81
+three grown regions                        0.960         0.850         0.710         0.704         0.369         0.373         0.989         0.904         0.885         0.807
+three blind discs                          0.409         0.406         0.518         0.503         0.636         0.644         0.489         0.506         0.184         0.198
+one-1 cut three times                      0.954         0.946         0.916         0.906         0.864         0.859         0.977         0.967         0.916         0.881
+one-2 cut three times                      0.958         0.948         0.916         0.906         0.855         0.849         0.979         0.970         0.929         0.896
+one-3 cut three times                      0.950         0.945         0.914         0.908         0.880         0.876         0.976         0.971         0.927         0.897
+three-1                                    0.957         0.945         0.937         0.926         0.899         0.897         0.976         0.971         0.913         0.883
+three-1 fixed output                       0.957         0.945         0.937         0.926         0.899         0.897         0.976         0.971         0.913         0.883
+three-2                                    0.961         0.951         0.942         0.926         0.905         0.896         0.978         0.974         0.931         0.893
+three-2 fixed output                       0.961         0.951         0.942         0.926         0.905         0.896         0.978         0.974         0.931         0.893
+three-3                                    0.955         0.949         0.943         0.933         0.915         0.903         0.980         0.974         0.924         0.891
+three-3 fixed output                       0.955         0.949         0.943         0.933         0.915         0.903         0.980         0.974         0.924         0.891
+
+best of three, coffee and foam: three-1 minus one-1 cut three times: +0.033  [+0.027, +0.038]
+best of three, coffee: three-1 minus one-1 cut three times: +0.023  [+0.017, +0.030]
+best of three, foam: three-1 minus one-1 cut three times: +0.053  [+0.043, +0.063]
+best of three, coffee and foam: three-1 minus three grown regions: +0.177  [+0.164, +0.189]
+best of three, coffee: three-1 minus three grown regions: +0.137  [+0.125, +0.150]
+best of three, foam: three-1 minus three grown regions: +0.261  [+0.238, +0.285]
+best of three, coffee and foam: three-2 minus one-2 cut three times: +0.036  [+0.031, +0.041]
+best of three, coffee: three-2 minus one-2 cut three times: +0.026  [+0.021, +0.031]
+best of three, foam: three-2 minus one-2 cut three times: +0.058  [+0.050, +0.066]
+best of three, coffee and foam: three-2 minus three grown regions: +0.180  [+0.167, +0.192]
+best of three, coffee: three-2 minus three grown regions: +0.140  [+0.127, +0.153]
+best of three, foam: three-2 minus three grown regions: +0.265  [+0.243, +0.288]
+best of three, coffee and foam: three-3 minus one-3 cut three times: +0.036  [+0.031, +0.041]
+best of three, coffee: three-3 minus one-3 cut three times: +0.032  [+0.026, +0.036]
+best of three, foam: three-3 minus one-3 cut three times: +0.046  [+0.037, +0.055]
+best of three, coffee and foam: three-3 minus three grown regions: +0.195  [+0.182, +0.207]
+best of three, coffee: three-3 minus three grown regions: +0.147  [+0.135, +0.160]
+best of three, foam: three-3 minus three grown regions: +0.296  [+0.273, +0.319]
